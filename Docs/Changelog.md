@@ -4,6 +4,14 @@
 
 ## 2026-12-15
 
+### 脚本定义工具与执行期重入修复
+- 修复 `ToolRegistry::TryExecute` 持有处理器引用调用的问题：处理器内注册/注销工具
+  会使存储重新分配，改为先复制处理器再调用。
+- `ScriptBridge` 新增 `defineTool` 脚本宿主函数与 `DefineTool` C++ 接口：
+  用脚本注册 Agent 工具（参数数组 JSON、工具体、语言可选），支持工具体内重入定义。
+- `ScriptTool::ParseLanguage` 先去首尾空白再判断语言；去除多余捕获。
+- `Docs/Extensions.md` 新增 `defineTool` 与生命周期/重入说明。
+
 ### Extension/Agent 联动层
 - 新增 `Extension/Agent/ScriptBridge.h`：脚本内 `callTool` / `hasTool` / `listTools`，
   宿主侧 `RunScript` 将脚本返回值转为 JSON；回调不捕获桥自身，桥析构后仍可用。

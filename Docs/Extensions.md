@@ -66,6 +66,26 @@ engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
 - `RunScript(language, source, jsonOutput, error, printed?)`：宿主侧执行脚本并把
   返回值转换为 `Serialization::JsonValue`。
 
+### 脚本定义工具：`defineTool`
+
+脚本可以直接向同一个 `ToolRegistry` 注册新工具（C++ 侧等价调用
+`bridge.DefineTool(name, description, parametersJson, source, language)`）：
+
+```js
+defineTool(
+    "double",                       // 工具名（不可重名）
+    "Double an integer",            // 描述
+    [{name: "n", type: "integer"}], // 参数声明数组：string/integer/number/boolean/array/object
+    "args.n * 2"                    // 工具体；实参 JSON 对象作为全局 args
+);
+callTool("double", {n: 21});        // -> {"ok":true,"value":42}
+```
+
+- 参数数组也可直接传 JSON 字符串；省略第 5 个参数时语言为 `js`；
+- 工具体返回值经 `ScriptTool::Execute` 包成 `{"ok":true,"value":...}`；
+- 工具体内部还能继续 `defineTool` 或 `callTool`：`ToolRegistry::TryExecute`
+  在调用前复制处理器，因此处理器注册/注销工具不会使执行中的引用悬垂。
+
 ### ScriptTool：把脚本执行注册为 Agent 工具
 
 ```cpp
@@ -90,6 +110,14 @@ ASL::Agent::UtilityTools::RegisterAll(registry);
 | `mask_secret` | `Extension/Text/SecretMask` | `kind`（email/phone/token/id/bank/name）、`value` |
 | `render_template` | `Extension/Text/StringTemplate` | `template`、`variables`（JSON 对象文本） |
 | `json_diff` | `Extension/Formats/JsonDiff` | `left`、`right`（JSON 文档） |
+
+## 生命周期与重入约定
+
+- `ScriptBridge` 安装的宿主函数只捕获 `ToolRegistry*` 与 `ScriptEngine*`，
+  桥对象可先于引擎析构；
+- 工具处理器复制后再执行：允许在处理器内注册/注销工具（脚本 `defineTool`、
+  `registry.Unregister`），不会因容器重新分配而访问失效引用；
+- `run_script` 与脚本定义工具都会保存并恢复全局 `args`，共享引擎状态不被污染。
 
 ## 完整联动示例
 

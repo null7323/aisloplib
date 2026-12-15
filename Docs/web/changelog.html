@@ -93,6 +93,12 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-15">2026-12-15</h2>
+<h3 id="脚本定义工具与执行期重入修复">脚本定义工具与执行期重入修复</h3>
+<ul><li>修复 <code>ToolRegistry::TryExecute</code> 持有处理器引用调用的问题：处理器内注册/注销工具</li></ul>
+<p>会使存储重新分配，改为先复制处理器再调用。</p>
+<ul><li><code>ScriptBridge</code> 新增 <code>defineTool</code> 脚本宿主函数与 <code>DefineTool</code> C++ 接口：</li></ul>
+<p>用脚本注册 Agent 工具（参数数组 JSON、工具体、语言可选），支持工具体内重入定义。</p>
+<ul><li><code>ScriptTool::ParseLanguage</code> 先去首尾空白再判断语言；去除多余捕获。</li><li><code>Docs/Extensions.md</code> 新增 <code>defineTool</code> 与生命周期/重入说明。</li></ul>
 <h3 id="extension-agent-联动层">Extension/Agent 联动层</h3>
 <ul><li>新增 <code>Extension/Agent/ScriptBridge.h</code>：脚本内 <code>callTool</code> / <code>hasTool</code> / <code>listTools</code>，</li></ul>
 <p>宿主侧 <code>RunScript</code> 将脚本返回值转为 JSON；回调不捕获桥自身，桥析构后仍可用。</p>

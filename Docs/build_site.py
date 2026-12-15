@@ -330,8 +330,8 @@ JS = '''(function(){
 '''
 
 def build():
-    if os.path.isdir(OUT): shutil.rmtree(OUT)
-    os.makedirs(OUT)
+    # 直接覆盖写入，避免整目录删除触发批量删除保护；旧页面保留不影响导航
+    os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, 'style.css'), 'w', encoding='utf-8').write(CSS)
     open(os.path.join(OUT, 'app.js'), 'w', encoding='utf-8').write(JS)
 

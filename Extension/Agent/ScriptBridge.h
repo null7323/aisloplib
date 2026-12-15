@@ -17,6 +17,7 @@
 #include "../../ASL/Agent/ToolRegistry.h"
 #include "../../ASL/Scripting/ScriptEngine.h"
 #include "../../ASL/Scripting/NativeInterop.h"
+#include "ScriptTool.h"
 
 namespace ASL::Agent
 {
@@ -108,6 +109,71 @@ namespace ASL::Agent
                 {
                     return Scripting::JsonToScriptValue(runtime, registry->ToolsJson());
                 });
+
+            engine->RegisterFunction(
+                StringView("defineTool"),
+                [registry, engine](Scripting::ScriptRuntime& runtime,
+                                   const Scripting::ScriptValue* arguments,
+                                   SizeType count) -> Scripting::ScriptValue
+                {
+                    if (count < 4 || !arguments[0].IsString() ||
+                        !arguments[1].IsString() || !arguments[3].IsString())
+                    {
+                        runtime.SetHostError(String(
+                            "defineTool(name, description, params, source, language?): "
+                            "name/description/source must be strings"));
+                        return Scripting::ScriptValue::Undefined();
+                    }
+                    String paramsJson;
+                    if (arguments[2].IsString())
+                    {
+                        paramsJson = arguments[2].AsString();
+                    }
+                    else
+                    {
+                        paramsJson = Scripting::ScriptValueToJson(runtime, arguments[2]).ToText();
+                    }
+                    Scripting::ScriptLanguage language = Scripting::ScriptLanguage::JavaScript;
+                    if (count >= 5 && !arguments[4].IsUndefined() && !arguments[4].IsNull())
+                    {
+                        if (!arguments[4].IsString() ||
+                            !ScriptTool::ParseLanguage(arguments[4].AsStringView(), language))
+                        {
+                            runtime.SetHostError(String("defineTool: unsupported language"));
+                            return Scripting::ScriptValue::Undefined();
+                        }
+                    }
+                    String error;
+                    if (!ScriptBridge::DefineScriptTool(
+                            *registry, *engine, arguments[0].AsString(),
+                            arguments[1].AsString(), paramsJson,
+                            arguments[3].AsString(), language, &error))
+                    {
+                        runtime.SetHostError(error.IsEmpty() ? String("defineTool failed") : error);
+                        return Scripting::ScriptValue::Undefined();
+                    }
+                    return Scripting::ScriptValue::Boolean(true);
+                });
+        }
+
+        /// <summary>用脚本定义并注册一个 Agent 工具。</summary>
+        /// <param name="name">工具名（不能为空且不能与已注册工具重名）。</param>
+        /// <param name="description">工具描述。</param>
+        /// <param name="parametersJson">参数声明数组 JSON：
+        /// [{"name":"x","description":"...","type":"string","required":true}]，
+        /// type 支持 string/integer/number/boolean/array/object。</param>
+        /// <param name="source">工具体脚本源码；实参 JSON 对象作为全局 args 注入。</param>
+        /// <param name="language">脚本语言，默认 JavaScript。</param>
+        /// <param name="error">失败原因（可选）。</param>
+        /// <returns>注册成功返回 true。</returns>
+        [[nodiscard]] bool DefineTool(const String& name, const String& description,
+                                      const String& parametersJson, const String& source,
+                                      Scripting::ScriptLanguage language =
+                                          Scripting::ScriptLanguage::JavaScript,
+                                      String* error = nullptr)
+        {
+            return DefineScriptTool(*registry_, *engine_, name, description,
+                                    parametersJson, source, language, error);
         }
 
         /// <summary>宿主侧执行工具并解析 JSON 实参。</summary>
@@ -176,6 +242,105 @@ namespace ASL::Agent
         [[nodiscard]] Scripting::ScriptEngine& Engine() noexcept { return *engine_; }
 
     private:
+        [[nodiscard]] static bool DefineScriptTool(ToolRegistry& registry,
+                                                   Scripting::ScriptEngine& engine,
+                                                   const String& name,
+                                                   const String& description,
+                                                   const String& parametersJson,
+                                                   const String& source,
+                                                   Scripting::ScriptLanguage language,
+                                                   String* error)
+        {
+            if (name.IsEmpty())
+            {
+                if (error != nullptr) { *error = String("tool name must not be empty"); }
+                return false;
+            }
+            if (source.IsEmpty())
+            {
+                if (error != nullptr) { *error = String("tool source must not be empty"); }
+                return false;
+            }
+            if (registry.Contains(StringView(name)))
+            {
+                if (error != nullptr) { *error = String("tool already exists: ") + name; }
+                return false;
+            }
+            Serialization::JsonValue document;
+            String parseError;
+            if (!Serialization::JsonValue::TryParse(parametersJson, document, &parseError) ||
+                !document.IsArray())
+            {
+                if (error != nullptr)
+                {
+                    *error = parseError.IsEmpty()
+                                 ? String("parameters must be a JSON array")
+                                 : String("invalid parameters JSON: ") + parseError;
+                }
+                return false;
+            }
+            Collections::List<ToolSchema::Parameter> parameters;
+            const Serialization::JsonValue::ArrayStorage& items = document.Items();
+            for (SizeType index = 0; index < items.Count(); ++index)
+            {
+                const Serialization::JsonValue& entry = items[index];
+                if (!entry.IsObject())
+                {
+                    if (error != nullptr)
+                    {
+                        *error = String("parameter entries must be JSON objects");
+                    }
+                    return false;
+                }
+                ToolSchema::Parameter parameter;
+                parameter.Name = entry.Get("name").AsString();
+                parameter.Description = entry.Get("description").AsString();
+                const String type = entry.Get("type").AsString();
+                if (type == String("integer"))
+                {
+                    parameter.Type = ToolSchema::ValueType::Integer;
+                }
+                else if (type == String("number"))
+                {
+                    parameter.Type = ToolSchema::ValueType::Number;
+                }
+                else if (type == String("boolean"))
+                {
+                    parameter.Type = ToolSchema::ValueType::Boolean;
+                }
+                else if (type == String("array"))
+                {
+                    parameter.Type = ToolSchema::ValueType::Array;
+                }
+                else if (type == String("object"))
+                {
+                    parameter.Type = ToolSchema::ValueType::Object;
+                }
+                else
+                {
+                    parameter.Type = ToolSchema::ValueType::String;
+                }
+                const Serialization::JsonValue required = entry.Get("required");
+                parameter.Required = required.IsBoolean() ? required.AsBoolean() : true;
+                parameters.PushBack(parameter);
+            }
+            Scripting::ScriptEngine* enginePtr = &engine;
+            const String body = source;
+            const Scripting::ScriptLanguage scriptLanguage = language;
+            const bool registered = registry.Register(
+                name, description, parameters,
+                [enginePtr, scriptLanguage, body](const Serialization::JsonValue& callArguments)
+                {
+                    return ScriptTool::Execute(*enginePtr, scriptLanguage, body,
+                                               callArguments.ToText());
+                });
+            if (!registered && error != nullptr)
+            {
+                *error = String("failed to register tool: ") + name;
+            }
+            return registered;
+        }
+
         ToolRegistry* registry_ = nullptr;
         Scripting::ScriptEngine* engine_ = nullptr;
         bool installed_ = false;

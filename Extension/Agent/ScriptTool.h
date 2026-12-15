@@ -49,10 +49,11 @@ namespace ASL::Agent
         [[nodiscard]] static bool ParseLanguage(const StringView& text,
                                                 Scripting::ScriptLanguage& language)
         {
+            const String trimmed = String(text).Trim();
             String lower;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            for (SizeType index = 0; index < trimmed.Length(); ++index)
             {
-                char ch = text[index];
+                char ch = trimmed[index];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }
                 lower.PushBack(ch);
             }
@@ -149,9 +150,8 @@ namespace ASL::Agent
                     ToolHelpers::Text(String("arguments"),
                                       String("Optional JSON object passed as global 'args'."),
                                       false)}),
-                [&engine, &registry](const Serialization::JsonValue& callArguments)
+                [&engine](const Serialization::JsonValue& callArguments)
                 {
-                    (void)registry;
                     const String languageText = callArguments.Get("language").AsString();
                     Scripting::ScriptLanguage language = Scripting::ScriptLanguage::JavaScript;
                     if (!ParseLanguage(StringView(languageText), language))

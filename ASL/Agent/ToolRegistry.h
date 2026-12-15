@@ -275,7 +275,9 @@ namespace ASL::Agent
             {
                 return false;
             }
-            const Handler& handler = entries_[index].Handle;
+            // 复制处理器再调用：处理器内部可能注册/注销工具（例如脚本 defineTool），
+            // 使 entries_ 重新分配；持有引用会导致悬垂调用。
+            const Handler handler = entries_[index].Handle;
             if (handler.IsEmpty())
             {
                 return false;

@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 24 |
 | 类型 / 别名 | 43 |
-| 方法 / 函数 | 178 |
+| 方法 / 函数 | 179 |
 | 字段 | 79 |
 | 枚举值 | 6 |
-| 符号总数 | 306 |
-| 已文档化 | 306 |
+| 符号总数 | 307 |
+| 已文档化 | 307 |
 
 ## 头文件
 
@@ -2729,6 +2729,21 @@ void Install()
 
 安装脚本宿主函数（重复调用无副作用）。
 
+#### `ScriptBridge::DefineTool`（方法）
+
+```cpp
+bool DefineTool(const String& name, const String& description, const String& parametersJson, const String& source, Scripting::ScriptLanguage language = Scripting::ScriptLanguage::JavaScript, String* error = nullptr)
+```
+
+用脚本定义并注册一个 Agent 工具。
+
+- 参数 `name`：工具名（不能为空且不能与已注册工具重名）。
+- 参数 `description`：工具描述。
+- 参数 `parametersJson`：参数声明数组 JSON： [{"name":"x","description":"...","type":"string","required":true}]， type 支持 string/integer/number/boolean/array/object。
+- 参数 `source`：工具体脚本源码；实参 JSON 对象作为全局 args 注入。
+- 参数 `language`：脚本语言，默认 JavaScript。
+- 参数 `error`：失败原因（可选）。
+- 返回：注册成功返回 true。
 #### `ScriptBridge::TryCallTool`（方法）
 
 ```cpp

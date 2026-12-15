@@ -140,6 +140,17 @@ engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
 <p>工具不存在/参数非法时写入宿主错误，脚本执行失败。</p>
 <ul><li><code>hasTool(name)</code>：布尔查询。</li><li><code>listTools()</code>：函数定义数组（<code>name</code> / <code>description</code> / <code>parameters</code>）。</li><li><code>RunScript(language, source, jsonOutput, error, printed?)</code>：宿主侧执行脚本并把</li></ul>
 <p>返回值转换为 <code>Serialization::JsonValue</code>。</p>
+<h3 id="脚本定义工具definetool">脚本定义工具：<code>defineTool</code></h3>
+<p>脚本可以直接向同一个 <code>ToolRegistry</code> 注册新工具（C++ 侧等价调用 <code>bridge.DefineTool(name, description, parametersJson, source, language)</code>）：</p>
+<pre><code class="language-js">defineTool(
+    &quot;double&quot;,                       // 工具名（不可重名）
+    &quot;Double an integer&quot;,            // 描述
+    [{name: &quot;n&quot;, type: &quot;integer&quot;}], // 参数声明数组：string/integer/number/boolean/array/object
+    &quot;args.n * 2&quot;                    // 工具体；实参 JSON 对象作为全局 args
+);
+callTool(&quot;double&quot;, {n: 21});        // -&gt; {&quot;ok&quot;:true,&quot;value&quot;:42}</code></pre>
+<ul><li>参数数组也可直接传 JSON 字符串；省略第 5 个参数时语言为 <code>js</code>；</li><li>工具体返回值经 <code>ScriptTool::Execute</code> 包成 <code>{"ok":true,"value":...}</code>；</li><li>工具体内部还能继续 <code>defineTool</code> 或 <code>callTool</code>：<code>ToolRegistry::TryExecute</code></li></ul>
+<p>在调用前复制处理器，因此处理器注册/注销工具不会使执行中的引用悬垂。</p>
 <h3 id="scripttool把脚本执行注册为-agent-工具">ScriptTool：把脚本执行注册为 Agent 工具</h3>
 <pre><code class="language-cpp">ASL::Agent::ScriptTool::Register(registry, engine);   // 默认工具名 run_script</code></pre>
 <p>调用参数：<code>{"language":"js|ts|lua|bf","source":"...","arguments":"{...}"}</code>。</p>
@@ -152,6 +163,12 @@ engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
 <tr><td><code>render_template</code></td><td><code>Extension/Text/StringTemplate</code></td><td><code>template</code>、<code>variables</code>（JSON 对象文本）</td></tr>
 <tr><td><code>json_diff</code></td><td><code>Extension/Formats/JsonDiff</code></td><td><code>left</code>、<code>right</code>（JSON 文档）</td></tr>
 </tbody></table></div>
+<h2 id="生命周期与重入约定">生命周期与重入约定</h2>
+<ul><li><code>ScriptBridge</code> 安装的宿主函数只捕获 <code>ToolRegistry<em></code> 与 <code>ScriptEngine</em></code>，</li></ul>
+<p>桥对象可先于引擎析构；</p>
+<ul><li>工具处理器复制后再执行：允许在处理器内注册/注销工具（脚本 <code>defineTool</code>、</li></ul>
+<p><code>registry.Unregister</code>），不会因容器重新分配而访问失效引用；</p>
+<ul><li><code>run_script</code> 与脚本定义工具都会保存并恢复全局 <code>args</code>，共享引擎状态不被污染。</li></ul>
 <h2 id="完整联动示例">完整联动示例</h2>
 <pre><code class="language-cpp">#include &quot;Extension/Extension.h&quot;
 
