@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -1008,6 +1009,7 @@
 <pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;Timestamped&lt;T&gt;&gt;&gt; Timestamp( IObservable&lt;T&gt;&amp; source, VirtualTimeScheduler&amp; scheduler)</code></pre>
 <p>时间戳：把每个元素包装成"值 + 到达时的虚拟毫秒数"。</p>
 <ul><li>参数 <code>source</code>：上游流。</li><li>参数 <code>scheduler</code>：虚拟时钟，时间戳直接取它的 <code>NowMs()</code>。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：元素为 <code>Timestamped&lt;T&gt;</code> 的流。</li></ul></article>
+    
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>近期变更摘要 · ASL 文档</title>
+<title>变更摘要 · ASL 文档</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -87,208 +88,37 @@
 <a href="api-Xml.html">API · Xml</a>
 <a href="api-undocumented.html">待补文档</a></nav>
   <main id="content">
-    <article><h1 id="近期变更摘要">近期变更摘要</h1>
-<p>完整逐批记录（含验证数字、根因分析）见仓库根目录 <code>PROGRESS.md</code>。</p>
-<h2 id="第-598-批2026-12-15">第 598 批（2026-12-15）</h2>
-<ul><li>修 bug：<code>ContentDialog</code> 隐藏主/次按钮时，可见按钮槽位与键盘 Enter 结果错位；</li></ul>
-<p>现在按可见序列映射，Enter 触发首个可见按钮。</p>
-<ul><li>优化：<code>SelectableTextBlock::CharOffsetX</code> / <code>IndexAtX</code> 改为单遍累加，避免 O(n²)。</li><li>扩充：<code>OSLibrary/Windows/Windowing.h</code> 提供前台窗口、标题/类名、矩形、</li></ul>
-<p>枚举、显示/隐藏与请求关闭；非 Windows 平台安全空实现。</p>
-<ul><li>Round598 覆盖隐藏按钮、字符命中一致性、窗口查询安全（3 小节）。</li></ul>
-<h2 id="第-598-批2026-12-15">第 598 批（2026-12-15）</h2>
-<ul><li>修 bug：<code>ContentDialog</code> 隐藏主/次按钮时，可见按钮槽位与键盘 Enter 结果错位；</li></ul>
-<p>现在按可见序列映射，Enter 触发首个可见按钮。</p>
-<ul><li>优化：<code>SelectableTextBlock::CharOffsetX</code> / <code>IndexAtX</code> 改为单遍累加，避免 O(n²)。</li><li>扩充：<code>OSLibrary/Windows/Windowing.h</code> 提供前台窗口、标题/类名、矩形、</li></ul>
-<p>枚举、显示/隐藏与请求关闭；非 Windows 平台安全空实现。</p>
-<ul><li>Round598 覆盖隐藏按钮、字符命中一致性、窗口查询安全（3 小节）。</li></ul>
-<h2 id="第-597-批2026-12-15">第 597 批（2026-12-15）</h2>
-<ul><li>仓库名称统一为 <strong>AISlopLibrary</strong>（跟踪文件全量替换）。</li><li>新增 <code>ContentDialog</code>：模态遮罩、三按钮、结果枚举、Show/Hide、键盘快捷与 XAML 映射。</li><li>Round597 覆盖显示/结果、按钮与关闭通知、遮罩渲染、XAML（4 小节）。</li></ul>
-<h2 id="第-597-批2026-12-15">第 597 批（2026-12-15）</h2>
-<ul><li>仓库名称统一为 <strong>AISlopLibrary</strong>（跟踪文件全量替换）。</li><li>新增 <code>ContentDialog</code>：模态遮罩、三按钮、结果枚举、Show/Hide、键盘快捷与 XAML 映射。</li><li>Round597 覆盖显示/结果、按钮与关闭通知、遮罩渲染、XAML（4 小节）。</li></ul>
-<h2 id="第-596-批2026-12-15">第 596 批（2026-12-15）</h2>
-<ul><li>OSLibrary 新增 <code>Windows/InputDevices.h</code>：虚拟键/鼠标按钮枚举、<code>KeyboardState</code>、</li></ul>
-<p><code>KeyStateTracker</code>（边沿检测）、<code>Keyboard</code>（Tap/Chord/TypeText）、 <code>Mouse</code>（位置/点击/双击/滚轮/拖拽）；非 Windows 平台为安全空实现。</p>
-<ul><li>GUI 新增 <code>SelectableTextBlock</code>：拖选高亮、Ctrl+C 复制通知、Escape 清空、XAML 接入。</li><li>Round596 覆盖键映射/状态追踪、光标位置、拖选复制与 XAML（4 小节）。</li></ul>
-<h2 id="第-596-批2026-12-15">第 596 批（2026-12-15）</h2>
-<ul><li>OSLibrary 新增 <code>Windows/InputDevices.h</code>：虚拟键/鼠标按钮枚举、<code>KeyboardState</code>、</li></ul>
-<p><code>KeyStateTracker</code>（边沿检测）、<code>Keyboard</code>（Tap/Chord/TypeText）、 <code>Mouse</code>（位置/点击/双击/滚轮/拖拽）；非 Windows 平台为安全空实现。</p>
-<ul><li>GUI 新增 <code>SelectableTextBlock</code>：拖选高亮、Ctrl+C 复制通知、Escape 清空、XAML 接入。</li><li>Round596 覆盖键映射/状态追踪、光标位置、拖选复制与 XAML（4 小节）。</li></ul>
-<h2 id="第-595-批2026-12-15">第 595 批（2026-12-15）</h2>
-<ul><li>新增 <code>DockingManager</code> / <code>DockPane</code>：四边停靠 + 中央内容，边缘尺寸/显隐、</li></ul>
-<p>分隔条拖动、激活窗格、关闭通知；XAML 依 <code>DockPanel.Dock</code> 映射边。</p>
-<ul><li>Round595 覆盖布局尺寸、拖动/激活、关闭与渲染、XAML（4 小节）。</li></ul>
-<h2 id="第-595-批2026-12-15">第 595 批（2026-12-15）</h2>
-<ul><li>新增 <code>DockingManager</code> / <code>DockPane</code>：四边停靠 + 中央内容，边缘尺寸/显隐、</li></ul>
-<p>分隔条拖动、激活窗格、关闭通知；XAML 依 <code>DockPanel.Dock</code> 映射边。</p>
-<ul><li>Round595 覆盖布局尺寸、拖动/激活、关闭与渲染、XAML（4 小节）。</li></ul>
-<h2 id="第-594-批2026-12-15">第 594 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Formats/MimeMultipart.h</code>：multipart 解析/生成（boundary 提取、</li></ul>
-<p>前言/分段/结尾、头部折行与大小写不敏感查找、CRLF 归一化、Build 往返）；</p>
-<ul><li>Round594 覆盖 boundary、分段解析、折行与边界片段、非法输入、Build 往返（46 checks）。</li></ul>
-<h2 id="第-593-批2026-12-15">第 593 批（2026-12-15）</h2>
-<ul><li>新增 <code>Accordion</code>：多段折叠面板（单展开/多展开、子元素按段折叠、</li></ul>
-<p>点击标题与上下键/空格切换、焦点框、<code>ExpandedChanged</code> 回调）；</p>
-<ul><li>XAML 注册 <code>Accordion</code> 与 <code>Items</code>/<code>ExpandedIndex</code>/<code>HeaderHeight</code>/<code>IsSingleExpand</code>；</li><li>Round593 覆盖段布局/可见性、互斥展开、点击键盘、渲染与 XAML（75 checks）。</li></ul>
-<h2 id="第-592-批2026-12-15">第 592 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Formats/TorrentFile.h</code>：.torrent 元信息解析/生成（announce、</li></ul>
-<p>announce-list、comment、created by、creation date、单/多文件 info、 分块哈希、私有位、info 字典导出）；</p>
-<ul><li>Round592 覆盖单/多文件解析、Encode 往返与 info 字典、非法输入（63 checks）。</li></ul>
-<h2 id="第-591-批2026-12-15">第 591 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Formats/QrCode.h</code>：QR 版本 1–4 字节模式编码（L/M/Q/H、</li></ul>
-<p>Reed-Solomon 多块交错、8 种掩码罚分选优、BCH 格式信息、ASCII 导出）；</p>
-<ul><li>Round591 覆盖格式信息已知值/容量、功能图案、纠错级边界与确定性（88 checks）。</li></ul>
-<h2 id="第-590-批2026-12-15">第 590 批（2026-12-15）</h2>
-<ul><li>新增 <code>Carousel</code>：封面流轮播（居中项 + 两侧缩放变暗项、循环/钳制、</li></ul>
-<p>箭头/侧项点击、滚轮与方向键、<code>ItemRenderer</code> 自绘回调）；</p>
-<ul><li>XAML 注册 <code>Carousel</code> 并扩展 <code>Items</code>/<code>SelectedIndex</code>/<code>ItemWidth</code>/<code>ItemHeight</code>/</li></ul>
-<p><code>Spacing</code>/<code>IsLooping</code>，新增 <code>SideScalePercent</code>/<code>ShowArrows</code>；</p>
-<ul><li>Round590 覆盖矩形与循环偏移、选择翻页、渲染层次与 XAML（72 checks）。</li></ul>
-<h2 id="第-589-批2026-12-15">第 589 批（2026-12-15）</h2>
-<ul><li>新增 <code>Pivot</code>：页签条按文本自适应宽度、超出后水平滚动；选中指示条、</li></ul>
-<p>点击/左右键/Home/End/Page/滚轮，内容区由 <code>ContentRenderer</code> 回调绘制；</p>
-<ul><li>XAML 注册 <code>Pivot</code> 并扩展 <code>Items</code>/<code>SelectedIndex</code>，新增 <code>HeaderHeight</code>/</li></ul>
-<p><code>ItemPadding</code>/<code>IsLooping</code>；</p>
-<ul><li>Round589 覆盖宽度布局、选择与滚动、鼠标/键盘、渲染与 XAML（63 checks）。</li></ul>
-<h2 id="第-588-批2026-12-15">第 588 批（2026-12-15）</h2>
-<ul><li>新增 <code>RefreshContainer</code>：下拉刷新容器（拖动进度、阈值触发、刷新中下移、</li></ul>
-<p>Ctrl+R 发起、<code>RefreshRequested</code>/<code>RefreshingChanged</code> 回调）；</p>
-<ul><li>XAML 注册 <code>RefreshContainer</code> 与 <code>PullThreshold</code>/<code>IndicatorHeight</code>/</li></ul>
-<p><code>MaxPullDistance</code>/<code>IsRefreshing</code>；</p>
-<ul><li>Round588 覆盖拖动进度、阈值回弹、刷新状态、键盘与渲染（54 checks）。</li></ul>
-<h2 id="第-587-批2026-12-15">第 587 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Formats/Semver.h</code>：SemVer 2.0 解析/序列化、优先级比较（预发布</li></ul>
-<p>分段规则、构建元数据忽略）、递增与范围匹配（<code>^</code>/<code>~</code>/比较符/通配/<code>||</code>）；</p>
-<ul><li>Round587 覆盖解析边界、规范比较序列、递增与范围（82 checks）。</li></ul>
-<h2 id="第-586-批2026-12-15">第 586 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Formats/PdfWriter.h</code>：最小 PDF 1.4 生成器（多页、Helvetica 文本、</li></ul>
-<p>直线/矩形、正确的 xref/trailer/startxref），含文本转义与定点数格式化；</p>
-<ul><li>Round586 覆盖空文档、文本/转义/行距、图形与多页、xref 自洽、Clear（58 checks）。</li></ul>
-<h2 id="第-585-批2026-12-15">第 585 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Algorithms/LevenshteinAutomaton.h</code>：基于状态位图与 ε 闭包的</li></ul>
-<p>编辑距离自动机，支持整串距离/匹配、近似子串包含与邻域枚举；</p>
-<ul><li>Round585 覆盖整串匹配、阈值边界、近似包含、枚举与退化情形（50 checks）。</li></ul>
-<h2 id="第-584-批2026-12-15">第 584 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Algorithms/SuffixTree.h</code>：压缩后缀树（逐后缀插入 + 边分裂），</li></ul>
-<p>支持子串查找、出现次数（含后缀终止于内部节点的情形）、最长重复子串、 不同子串计数与重建/清空；</p>
-<ul><li>Round584 覆盖构建规模、查找与计数、最长重复/不同子串、重建（50 checks）。</li></ul>
-<h2 id="第-583-批2026-12-15">第 583 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Formats/Markdown.h</code>：Markdown 子集解析（标题、段落合并、</li></ul>
-<p>无序/有序列表、引用、围栏代码、分隔线；行内粗体/斜体/代码/链接）， 输出 HTML 或纯文本，含 HTML 转义与 CRLF 处理；</p>
-<ul><li>Round583 覆盖转义/行内、块级三段与纯文本降级（35 checks）。</li></ul>
-<h2 id="第-582-批2026-12-15">第 582 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Formats/Barcode.h</code>：EAN-13 / EAN-8 / UPC-A / Code 128（B 子集）</li></ul>
-<p>一维条码编码，输出 <code>'0'/'1'</code> 模块串； 含校验位计算、<code>ExpandRuns</code>/<code>Compact</code> 游程工具与 Code 128 完整码表；</p>
-<ul><li>Round582 覆盖校验位、保护符结构、码表完整性（107 项）、游程工具与</li></ul>
-<p>制式分派（177 checks）。</p>
-<h2 id="第-581-批2026-12-15">第 581 批（2026-12-15）</h2>
-<ul><li>新增 <code>ParallaxView</code>：按 <code>ScrollOffset × ParallaxFactor</code> 反向平移内容，</li></ul>
-<p>位移受 <code>MaxOffset</code> 钳制；支持水平/垂直模式、滚轮与方向键/Page/Home/End；</p>
-<ul><li>XAML 注册 <code>ParallaxView</code> 及 <code>ScrollOffset</code>/<code>ParallaxFactor</code>/<code>MaxOffset</code>/</li></ul>
-<p><code>IsHorizontal</code> 属性；</p>
-<ul><li>Round581 覆盖布局/位移、水平模式与比例钳制、滚动与键盘、命中测试/</li></ul>
-<p>渲染/XAML（60 checks）。</p>
-<h2 id="第-580-批2026-12-15">第 580 批（2026-12-15）</h2>
-<ul><li>新增 <code>ToggleSplitButton</code>：左侧主体切换 <code>IsChecked</code>、右侧箭头展开命令菜单；</li></ul>
-<p>菜单项悬浮/选中/触发，键盘 Space/Enter/Down/Up/Escape；</p>
-<ul><li>XAML 注册 <code>ToggleSplitButton</code>，并扩展 <code>IsOpen</code>/<code>IsChecked</code>/<code>Items</code>/<code>Text</code></li></ul>
-<p>同名处理器；</p>
-<ul><li>Round580 覆盖布局、切换与菜单、键盘、渲染与 XAML（37 checks）。</li></ul>
-<h2 id="第-579-批2026-12-15">第 579 批（2026-12-15）</h2>
-<ul><li>新增 <code>SwipeControl</code>：左右滑动露出操作按钮，按位移阈值展开；点击操作触发</li></ul>
-<p><code>ActionInvoked</code> 并自动收起；键盘左右/Escape/Enter；</p>
-<ul><li>XAML 注册 <code>SwipeControl</code> 与 <code>StartActions</code>/<code>EndActions</code> 逗号列表；</li><li>Round579 覆盖操作区布局、拖动/回调、键盘、渲染与 XAML（39 checks）。</li></ul>
-<h2 id="第-578-批2026-12-15">第 578 批（2026-12-15）</h2>
-<ul><li>新增 <code>ItemsView</code>：虚拟化 2D 网格，固定单元格大小，只绘制可视行；</li></ul>
-<p>支持选中、鼠标点击、方向键/Page/Home/End 与滚轮；</p>
-<ul><li>XAML 注册 <code>ItemsView</code>，并扩展 <code>ItemCount</code>/<code>ItemWidth</code>/<code>ItemHeight</code>/</li></ul>
-<p><code>ColumnSpacing</code>/<code>RowSpacing</code>/<code>SelectedIndex</code> 同名处理器；</p>
-<ul><li>Round578 覆盖列/行/内容高度、滚动钳制、选中、渲染与 XAML（45 checks）。</li></ul>
-<h2 id="第-577-批2026-12-15">第 577 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Gui/GuiWinUILayout.h</code>：<code>MasonryPanel</code> 瀑布流（按最短列放置、</li></ul>
-<p>固定/自动列数）与 <code>VirtualizingStackPanel</code> 固定行高虚拟化面板；</p>
-<ul><li>XAML 注册两个面板与 <code>Columns</code>/<code>MinColumnWidth</code>/<code>ColumnSpacing</code>/<code>RowSpacing</code>/</li></ul>
-<p><code>ItemHeight</code>/<code>ScrollOffset</code> 属性，并合并既有同名属性处理器避免覆盖；</p>
-<ul><li>Round577 覆盖列宽、最短列放置、视口测量、滚动/键盘与 XAML（47 checks）。</li></ul>
-<h2 id="第-576-批2026-12-15">第 576 批（2026-12-15）</h2>
-<ul><li>新增 <code>Extension/Algorithms/SubarrayClassics.h</code>：最大乘积连续子数组</li></ul>
-<p>（<code>MaximumProduct</code>）、最长湍流子数组（<code>LongestTurbulentLength</code>）、 环形数组最大子段和（<code>MaximumSumCircular</code>）；</p>
-<ul><li>空输入/单元素/全负/零值边界均覆盖，接入 <code>ASL.h</code> 与模块头清单；</li><li>Round576 共 3 小节 17 checks。</li></ul>
-<h2 id="第-575-批2026-12-15">第 575 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Gui/GuiWinUIColor.h</code>：<code>ColorSpectrum</code> 颜色光谱（饱和度/明度色板 +</li></ul>
-<p>色相条、鼠标取色、方向键/Page/Home/End 调色、HSV/ARGB 互转）；</p>
-<ul><li>XAML 注册 <code>ColorSpectrum</code> 与 <code>Hue</code>/<code>Saturation</code>/<code>Value</code> 属性；</li><li>Round575 覆盖转换、布局、鼠标/键盘、渲染取样与 XAML（59 checks）。</li></ul>
-<h2 id="第-574-批2026-12-15">第 574 批（2026-12-15）</h2>
-<ul><li>API 文档扫描范围从 <code>ASL/</code> 扩展到 <code>Extension/</code>（1 424 个头文件、41 960 个符号），</li></ul>
-<p>两棵目录统一纳入 100% 覆盖率闸口；</p>
-<ul><li>修复 <code>ApiDocGen</code> 三类误判：lambda/初始化列表内的 <code>;</code> 提前结束声明、</li></ul>
-<p>私有嵌套类型与字段被计入公开 API、外层 private 类未屏蔽内层 struct；</p>
-<ul><li>补齐 Extension 的 JSONPath、Tokenizer、LfuCache、Gorilla、认证挑战等</li></ul>
-<p>119 个公开符号的 XML 注释。</p>
-<h2 id="第-573-批2026-12-15">第 573 批（2026-12-15）</h2>
-<ul><li>新增 <code>Extension/Algorithms/FlowShopScheduling.h</code>：两机流水作业的 Johnson 规则</li></ul>
-<p>（<code>JohnsonOrder</code>）、任意顺序的 makespan 计算与 <code>OptimalPlan</code> 便捷入口；</p>
-<ul><li>负加工时间按 0、容量/空输入/越界下标均显式拒绝；</li><li>接入 <code>ASL.h</code> 与 <code>build.sh</code> 模块头清单，Round573 覆盖 31 checks。</li></ul>
-<h2 id="第-572-批2026-12-15">第 572 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Gui/GuiWinUIFlip.h</code>：<code>FlipView</code>（轮播、导航按钮、圆点、循环、</li></ul>
-<p>滚轮/键盘）与 <code>ViewSwitcher</code>（返回按钮、等宽视图项、选中下划线、Backspace）；</p>
-<ul><li>XAML 注册两个工厂与 <code>Items</code>/<code>SelectedIndex</code> 属性；</li><li>Round572 覆盖布局、切页/返回回调、禁用态、渲染与 XAML（82 checks）。</li></ul>
-<h2 id="第-571-批2026-12-15">第 571 批（2026-12-15）</h2>
-<ul><li>新增 <code>ASL/Algorithms/SequenceAlgorithms.h</code>：最大子段和（Kadane 返回区间）、</li></ul>
-<p>基于 LCS 的编辑脚本（Keep/Insert/Delete）、最短公共超序列、最长回文子序列 （长度与具体解）、最长双调子序列长度、最小覆盖窗口；</p>
-<ul><li>接入 <code>Algorithms.h</code>、<code>ASL.h</code> 与 <code>build.sh</code> 模块头清单；</li><li>Round571 覆盖 6 组算法与边界输入（55 checks）。</li></ul>
-<h2 id="第-570-批2026-12-15">第 570 批（2026-12-15）</h2>
-<ul><li>新增 <code>SelectorBar</code>（等宽分段选择、指示条、键盘/鼠标）、<code>RadioButtons</code></li></ul>
-<p>（单选组、圆环与选中圆点）、<code>AnnotatedScrollBar</code>（值映射、注释刻度、 轨道点击/滚轮/键盘）；</p>
-<ul><li>XAML 注册三个工厂、<code>Items</code>/<code>SelectedIndex</code>/<code>Value</code>/<code>Minimum</code>/<code>Maximum</code> 属性；</li><li>Round570 覆盖布局、选中回调、禁用态、渲染取样与 XAML 接入（106 checks）。</li></ul>
-<h2 id="第-569-批2026-12-15">第 569 批（2026-12-15）</h2>
-<ul><li>API 文档覆盖率达到 <strong>100%</strong>：42 429 个公共符号全部带 XML 注释，</li></ul>
-<p>未文档化清单归零，<code>build.sh</code> 的覆盖率闸口收紧为 <code>--max-undocumented=0</code>；</p>
-<ul><li>修复 <code>ApiDocGen</code> 的 6 类解析缺陷：声明中段文档块、多行 <code>requires</code> 约束、</li></ul>
-<p><code>requires</code> 表达式块、<code>__declspec</code> 修饰、单行内联函数体、<code>extern "C"</code> 块；</p>
-<ul><li>补齐 D3D11 输入布局/反射/诊断字段、JPEG 哈夫曼表、ODE Butcher 表、</li></ul>
-<p>小波滤波器系数、Vulkan 命令列表、脚本 Math/JSON 内建函数等缺失文档。</p>
-<h2 id="第-568-批2026-12-15">第 568 批（2026-12-15）</h2>
-<ul><li>新增 <code>CommandBar</code>：主要命令 + 溢出菜单，鼠标/键盘执行，禁用项跳过；</li><li>XAML 注册 <code>CommandBar</code> 与 <code>Items</code> 标签列表。</li></ul>
-<h2 id="第-567-批2026-12-15">第 567 批（2026-12-15）</h2>
-<ul><li>新增 <code>TabView</code>：可关闭标签条、加号请求、选中项调整、键盘左右/Home/End/Delete；</li><li>XAML 注册 <code>TabView</code>、<code>Items</code> 与 <code>SelectedIndex</code>。</li></ul>
-<h2 id="第-566-批2026-12-15">第 566 批（2026-12-15）</h2>
-<ul><li>新增 <code>InfoBadge</code>（圆点/数字/<code>99+</code>）与 <code>NumberBox</code>（钳制/步进/环绕/小数位/</li></ul>
-<p>后缀，按钮、方向键、PageUp/PageDown、Home/End 与滚轮）；</p>
-<ul><li>XAML 工厂与 <code>Value/Minimum/Maximum/Step/DecimalPlaces/Suffix/IsWrap</code> 等属性。</li></ul>
-<h2 id="第-565-批2026-12-15">第 565 批（2026-12-15）</h2>
-<ul><li>新增 <code>tools/ApiDocStub.py</code>：为未文档化符号自动补写结构化 XML 注释</li></ul>
-<p>（摘要 + 参数 + 返回值），逐文件即时解析保证行号一致，跳过多行宏续行；</p>
-<ul><li>653 个头文件、8 143 个符号完成补写，API 文档覆盖率从 80.41% 提升到 99.65%；</li><li>剩余 148 条为解析歧义的边缘声明，保留在待补清单并给出结构化说明。</li></ul>
-<h2 id="第-564-批2026-12-15">第 564 批（2026-12-15）</h2>
-<ul><li>新增 <code>tools/ApiDocGen.py</code>：扫描 1 300 个头文件的 XML 注释，为每个类型、</li></ul>
-<p>方法、自由函数、公开字段与枚举值生成 API 条目；</p>
-<ul><li>生成 <code>Docs/ApiReference.md</code>、<code>Docs/api/&lt;模块&gt;.md</code>（53 页）与</li></ul>
-<p><code>Docs/api/undocumented.md</code>（待补注释清单），覆盖率 80.41%；</p>
-<ul><li><code>Docs/build_site.py</code> 支持 API 页自动发现、侧栏分组与搜索索引。</li></ul>
-<h2 id="第-563-批2026-12-15">第 563 批（2026-12-15）</h2>
-<ul><li>新增 5 个 WinUI 风格控件：<code>PipsPager</code>、<code>TwoPaneView</code>、<code>DropDownButton</code>、</li></ul>
-<p><code>ItemsRepeater</code>（虚拟化）、<code>TeachingTip</code>；XAML 工厂与属性同步。</p>
-<ul><li>Docs/Gui.md、Changelog 与 Web 站点同步更新。</li></ul>
-<h2 id="第-561-批2026-12-14">第 561 批（2026-12-14）</h2>
-<ul><li><strong>XCL → ASL 全库更名</strong>：1 354 个文件改路径，命名空间/宏/包含卫哨/脚本/文档同步。</li><li>修复误伤 <code>EXCLUSIVE</code>（含子串 <code>XCL</code>）；ReedSolomon 测试向量重算。</li><li><code>SplitView</code> / <code>NavigationView</code> 补回键盘焦点轮廓。</li><li>历史向量例外：MLP 魔数 <code>ASLMLP01</code>；DSA 消息按原始字节保留；X.509 CN 后缀断言。</li></ul>
-<h2 id="第-560-批">第 560 批</h2>
-<ul><li><code>ControlBinding</code> 支持目标析构通知，<code>BindText</code> 自动传入 <code>&amp;target.Destroying</code>。</li><li><code>NavigationView</code> Up/Down/Home/End、Escape/Right；<code>SplitView</code> Escape/Enter。</li><li>修复 <code>NavigationView::AddItem</code> 默认选中落到分组标题的缺陷。</li></ul>
-<h2 id="第-559-批">第 559 批</h2>
-<ul><li><code>ObservableValue</code> / <code>RelayCommand</code> 新增 <code>Destroying</code>；<code>Binding</code> / <code>CommandBinding</code></li></ul>
-<p>跟踪存活状态，只对存活对象退订。</p>
-<ul><li><code>Ui::Navigation</code> 构造器。</li></ul>
-<h2 id="第-558-批">第 558 批</h2>
-<ul><li>共享尺寸组列/行隔离；<code>SharedSizeProbeWidth/Height</code> 可配。</li><li><code>Ui::Table</code> / <code>Scroll</code> / <code>Split</code>。</li><li><strong>修复绑定析构顺序 UAF</strong>（release 退出码 127 的根因）。</li></ul>
-<h2 id="第-557-批">第 557 批</h2>
-<ul><li><code>Grid.SharedSizeGroup</code>（跨网格共享列宽/行高）与 <code>UiSurface</code> 预扫描。</li><li><code>NavigationView</code> 分组标题、页脚、折叠与双向绑定。</li></ul>
-<h2 id="第-556-批">第 556 批</h2>
-<ul><li><code>TextBox.TextAlignment</code>（左/中/右）与统一的 <code>TextStartX()</code>。</li><li><code>SplitView.IsPaneOpen</code> 双向绑定；<code>NavigationView</code> 初版。</li></ul>
-<h2 id="第-555-批">第 555 批</h2>
-<ul><li><code>SplitView</code>：Inline/Overlay/Compact 模式、左右停靠、独立裁剪渲染。</li></ul>
-<h2 id="第-554-批">第 554 批</h2>
-<ul><li>修复 3 处「注释说覆盖、实现用 <code>Insert</code>」的注册表缺陷。</li><li><code>BindFunction</code> 返回类型包装与 <code>vector</code> 参数支持。</li><li><code>RelativePanel</code> 中心对齐。</li></ul>
-<h2 id="第-539553-批">第 539–553 批</h2>
-<ul><li>字节码常量折叠、WASM 统计/内存/全局、互操作深比较。</li><li>图标按钮与主题、ListView 键盘导航与列排序、字符串视图查找。</li><li>进程筛选汇总、描述列表读写、模块级字节码度量、位集查找、slug 校验。</li></ul></article>
+    <article><h1 id="变更摘要">变更摘要</h1>
+<p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2026-12-15">2026-12-15</h2>
+<h3 id="窗口管理增强与窗口类名修复">窗口管理增强与窗口类名修复</h3>
+<ul><li>修复 <code>OSLibrary/Windows/Windowing.h</code> 读取窗口类名恒为空的问题</li></ul>
+<p>（<code>GetClassNameW(hwnd, nullptr, 0)</code> 不返回长度，改为固定缓冲读取）。</p>
+<ul><li><code>Windowing</code> 新增 <code>SetBounds</code> / <code>Move</code> / <code>Resize</code>，支持移动与调整窗口矩形；</li></ul>
+<p>非 Windows 平台保持安全空实现。</p>
+<h3 id="contentdialog-隐藏按钮修复与文本命中优化">ContentDialog 隐藏按钮修复与文本命中优化</h3>
+<ul><li>修复 <code>ContentDialog</code> 隐藏主/次按钮时按钮槽位与 Enter 结果错位：</li></ul>
+<p>可见槽位与语义下标双向映射，Enter 触发首个可见按钮。</p>
+<ul><li><code>SelectableTextBlock::CharOffsetX</code> / <code>IndexAtX</code> 统一为单遍字符宽度累加，</li></ul>
+<p>命中检查由 O(n²) 降为 O(n)。</p>
+<h3 id="oslibrary-桌面自动化能力">OSLibrary 桌面自动化能力</h3>
+<ul><li>新增 <code>Windows/InputDevices.h</code>：虚拟键与鼠标按钮枚举、键盘状态与边沿追踪、</li></ul>
+<p>Unicode 文本注入、组合键、鼠标移动/点击/双击/滚轮/拖拽。</p>
+<ul><li>新增 <code>Windows/Windowing.h</code>：前台窗口、标题/类名查找、顶层窗口枚举、</li></ul>
+<p>矩形与可见性查询、显示/隐藏与 WM_CLOSE 请求。</p>
+<h3 id="模态对话框与停靠布局">模态对话框与停靠布局</h3>
+<ul><li>新增 <code>ContentDialog</code>：模态遮罩、标题、内容、三按钮、<code>DialogResult</code>、</li></ul>
+<p><code>Show</code>/<code>Hide</code>、Enter/Escape/Tab 与 XAML 映射。</p>
+<ul><li>新增 <code>DockingManager</code> / <code>DockPane</code>：四边停靠 + 中央区、边缘尺寸与显隐、</li></ul>
+<p>可拖动分隔条、激活窗格与关闭通知。</p>
+<ul><li>新增 <code>SelectableTextBlock</code>：只读文本拖选高亮、Ctrl+C 复制通知、Escape 清空。</li></ul>
+<h3 id="其余-gui-控件补全">其余 GUI 控件补全</h3>
+<ul><li>新增 <code>PipsPager</code>、<code>TwoPaneView</code>、<code>DropDownButton</code>、<code>ItemsRepeater</code>（虚拟化）、</li></ul>
+<p><code>TeachingTip</code>，并接入 XAML 工厂与属性映射。</p>
+<ul><li>修复 <code>TabControl</code> 键盘与鼠标在禁用标签上的选中问题。</li></ul>
+<h3 id="工程与文档">工程与文档</h3>
+<ul><li>仓库统一命名为 <strong>AISlopLibrary</strong>；测试、探针、Legacy 与示例输出仅保留本地。</li><li>文档扩充为 Markdown + 零依赖 Web 站点，支持全文搜索、深浅色、代码复制与上下页导航。</li><li>API 参考由头文件注释生成，公共符号文档覆盖率 100%。</li></ul></article>
+    <nav class="pager"><a class="prev" href="cheatsheet.html"><small>上一页</small>‹ API 速查</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

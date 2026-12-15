@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -5093,6 +5094,7 @@
 <pre><code class="language-cpp">static JsonPatchResult Apply(JsonNodePtr document, const JsonNode&amp; patch)</code></pre>
 <p>把 JSON Patch 应用到文档（原子操作）。</p>
 <ul><li>参数 <code>document</code>：原文档（移入）；失败时原样返回。</li><li>参数 <code>patch</code>：Patch 文档（必须是数组）。</li><li>返回：应用结果。</li></ul></article>
+    
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

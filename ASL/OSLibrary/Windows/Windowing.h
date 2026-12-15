@@ -188,10 +188,7 @@ namespace ASL::OSLibrary::Windows
                                       [hwnd](char16_t* buffer, Int32 length)
                                       { return ::GetWindowTextW(hwnd,
                                           reinterpret_cast<wchar_t*>(buffer), length); });
-                info.ClassName = ReadText([hwnd] { return ::GetClassNameW(hwnd, nullptr, 0); },
-                                          [hwnd](char16_t* buffer, Int32 length)
-                                          { return ::GetClassNameW(hwnd,
-                                              reinterpret_cast<wchar_t*>(buffer), length); });
+                info.ClassName = ReadClassName(hwnd);
                 RECT rect{};
                 if (::GetWindowRect(hwnd, &rect) != 0)
                 {
@@ -234,11 +231,7 @@ namespace ASL::OSLibrary::Windows
         {
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
             if (!handle.IsValid()) { return String(); }
-            HWND hwnd = static_cast<HWND>(handle.Native());
-            return ReadText([hwnd] { return ::GetClassNameW(hwnd, nullptr, 0); },
-                            [hwnd](char16_t* buffer, Int32 length)
-                            { return ::GetClassNameW(hwnd,
-                                reinterpret_cast<wchar_t*>(buffer), length); });
+            return ReadClassName(static_cast<HWND>(handle.Native()));
 #else
             (void)handle;
             return String();
@@ -280,6 +273,55 @@ namespace ASL::OSLibrary::Windows
 #endif
         }
 
+        /// <summary>移动并调整窗口矩形（不改变 Z 序与激活状态）。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <param name="rect">目标矩形（屏幕坐标）。</param>
+        /// <param name="repaint">是否立即重绘。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool SetBounds(WindowHandle handle, const WindowRect& rect,
+                                           bool repaint = true) noexcept
+        {
+#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
+            if (!handle.IsValid()) { return false; }
+            const UINT flags = SWP_NOZORDER | SWP_NOACTIVATE |
+                               (repaint ? 0u : SWP_NOREDRAW);
+            return ::SetWindowPos(static_cast<HWND>(handle.Native()), nullptr,
+                                  rect.X, rect.Y, rect.Width, rect.Height,
+                                  flags) != 0;
+#else
+            (void)handle;
+            (void)rect;
+            (void)repaint;
+            return false;
+#endif
+        }
+
+        /// <summary>相对移动窗口（保持大小）。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <param name="deltaX">X 增量。</param>
+        /// <param name="deltaY">Y 增量。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool Move(WindowHandle handle, Int32 deltaX,
+                                       Int32 deltaY) noexcept
+        {
+            const WindowRect current = GetRect(handle);
+            return SetBounds(handle, WindowRect(current.X + deltaX, current.Y + deltaY,
+                                                current.Width, current.Height));
+        }
+
+        /// <summary>调整窗口大小（保持位置）。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <param name="width">新宽度（不得为负）。</param>
+        /// <param name="height">新高度（不得为负）。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool Resize(WindowHandle handle, Int32 width,
+                                         Int32 height) noexcept
+        {
+            if (width < 0 || height < 0) { return false; }
+            const WindowRect current = GetRect(handle);
+            return SetBounds(handle, WindowRect(current.X, current.Y, width, height));
+        }
+
         /// <summary>显示或隐藏窗口。</summary>
         /// <param name="handle">窗口句柄。</param>
         /// <param name="visible">是否显示。</param>
@@ -318,6 +360,26 @@ namespace ASL::OSLibrary::Windows
             bool Exact = true;
             HWND Result = nullptr;
         };
+
+        /// <summary>类名不能用 GetClassNameW(hwnd,nullptr,0) 查长度，须给固定缓冲。</summary>
+        /// <param name="hwnd">窗口句柄。</param>
+        /// <returns>UTF-8 类名。</returns>
+        [[nodiscard]] static String ReadClassName(HWND hwnd) noexcept
+        {
+            char16_t buffer[256] = {};
+            const int written = static_cast<int>(::GetClassNameW(
+                hwnd, reinterpret_cast<wchar_t*>(buffer), 256));
+            if (written <= 0) { return String(); }
+            Collections::List<char> utf8;
+            if (Text::Utf8Codec::ConvertUtf16ToUtf8(
+                    Collections::Span<const char16_t>(buffer,
+                                                      static_cast<SizeType>(written)),
+                    utf8) != Text::ConversionResult::Success)
+            {
+                return String();
+            }
+            return String(utf8.Data(), utf8.Count());
+        }
 
         template <typename SizeFn, typename ReadFn>
         [[nodiscard]] static String ReadText(SizeFn sizeFn, ReadFn readFn) noexcept

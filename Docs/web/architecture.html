@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html" class="active">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -121,7 +122,8 @@ Scripting                                 VM、语言前端、宿主绑定</code
 <h2 id="6-序列化与兼容">6. 序列化与兼容</h2>
 <ul><li><code>Serialization</code> 提供二进制/文本框架；<code>Formats</code> 负责 JSON/XML/CSV/归档。</li><li>二进制格式带魔数与版本号；升级时保留旧读取路径。</li><li>机器学习模型序列化使用 <code>ASLMLP01</code> 魔数，读写两侧同步升级。</li></ul>
 <h2 id="7-测试与验证">7. 测试与验证</h2>
-<ul><li>每个批次对应 <code>tests/RoundNNN.inl</code>，用 <code>CHECK_SECTION</code> / <code>CHECK</code> 组织。</li><li>提交前至少跑：<code>./build.sh check</code>、<code>release</code>、<code>debug</code>。</li><li>全量基线：约 55 万项检查；12 项既有 IO 临时目录失败是环境相关，非回归。</li></ul></article>
+<ul><li>测试按主题拆分在本地 <code>tests/</code> 目录（不随仓库发布），用 <code>CHECK_SECTION</code> / <code>CHECK</code> 组织。</li><li>提交前至少跑：<code>./build.sh check</code>、<code>release</code>、<code>debug</code>。</li><li>全量基线：约 55 万项检查；12 项既有 IO 临时目录失败是环境相关，非回归。</li></ul></article>
+    <nav class="pager"><a class="prev" href="overview.html"><small>上一页</small>‹ 总览</a><a class="next" href="modules.html"><small>下一页</small>模块 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

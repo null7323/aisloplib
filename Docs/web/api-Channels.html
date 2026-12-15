@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -436,6 +437,7 @@
 <pre><code class="language-cpp">void Complete()</code></pre>
 <p>标记输入结束：完成 source 写端，并把完成状态随排空逐级向下游传播。</p>
 <ul><li>说明：1. 只完成「已经排空」的那一级：某一级还有未处理的元素时，它的下游不会 被提前完成，否则 TryWrite 会失败、尾巴数据被丢掉； 2. 返回后仍需继续 Step 把在途元素推完（或由消费线程消费）， 完全排空后末端 reader 才会观察到关闭； 3. 重复调用无副作用。</li></ul></article>
+    
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

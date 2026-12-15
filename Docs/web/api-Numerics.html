@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -2516,6 +2517,7 @@
 <pre><code class="language-cpp">static bool FitMultiple(const Collections::List&lt;Collections::List&lt;double&gt;&gt;&amp; features, const Collections::List&lt;double&gt;&amp; targets, MultiModel&amp; out)</code></pre>
 <p>拟合多元线性回归 y = b0 + b1·x1 + ... + bk·xk。</p>
 <ul><li>参数 <code>features</code>：特征矩阵，按行排列：每行一条观测，列数相同。</li><li>参数 <code>targets</code>：目标值，元素个数须等于 features 的行数。</li><li>参数 <code>out</code>：成功时写入结果；失败时保持原值不变。</li><li>返回：矩阵非奇异且参数合法时为 true，否则为 false。</li><li>说明：内部自动在特征矩阵左侧补一列 1（对应截距），用正规方程 AᵀA·β = Aᵀy 加部分主元高斯消元求解。判定奇异的阈值为主元绝对值 不超过矩阵最大元素的 1e-12 倍。以下情况直接返回 false：行数为 0、 行数与 targets 不等、某行特征数不一致、特征数为 0、观测数少于 参数个数（n 小于 k+1）。复杂度 O(n·k² + k³)。</li></ul></article>
+    
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

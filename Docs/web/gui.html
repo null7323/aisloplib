@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html" class="active">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -269,6 +270,7 @@ group.BindCommand(button, save);</code></pre>
 &lt;/DockingManager&gt;</code></pre>
 <h2 id="11-测试-gui-的常用手段">11. 测试 GUI 的常用手段</h2>
 <ul><li>直接调用 <code>Measure</code> + <code>Arrange</code> 断言 <code>GetFinalRect()</code>。</li><li><code>UiSurface::Render</code> 后读 <code>surface.Frame()</code> 像素做视觉断言。</li><li>构造 <code>MouseButtonEventArgs</code> / <code>KeyEventArgs</code> 直接调用控件的 <code>OnMousePressed</code> / <code>OnKeyPressed</code>。</li><li>注意：<code>UiSurface</code> 接管的控件不能再 <code>AddChild</code> 到另一个 root，否则双重释放。</li></ul></article>
+    <nav class="pager"><a class="prev" href="modules.html"><small>上一页</small>‹ 模块</a><a class="next" href="scripting.html"><small>下一页</small>脚本 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 29 |
 | 类型 / 别名 | 100 |
-| 方法 / 函数 | 448 |
+| 方法 / 函数 | 451 |
 | 字段 | 217 |
 | 枚举值 | 236 |
-| 符号总数 | 1001 |
-| 已文档化 | 1001 |
+| 符号总数 | 1004 |
+| 已文档化 | 1004 |
 
 ## 头文件
 
@@ -8838,6 +8838,42 @@ static bool IsVisible(WindowHandle handle) noexcept
 
 - 参数 `handle`：窗口句柄。
 - 返回：可见返回 true。
+#### `Windowing::SetBounds`（方法）
+
+```cpp
+static bool SetBounds(WindowHandle handle, const WindowRect& rect, bool repaint = true) noexcept
+```
+
+移动并调整窗口矩形（不改变 Z 序与激活状态）。
+
+- 参数 `handle`：窗口句柄。
+- 参数 `rect`：目标矩形（屏幕坐标）。
+- 参数 `repaint`：是否立即重绘。
+- 返回：成功返回 true。
+#### `Windowing::Move`（方法）
+
+```cpp
+static bool Move(WindowHandle handle, Int32 deltaX, Int32 deltaY) noexcept
+```
+
+相对移动窗口（保持大小）。
+
+- 参数 `handle`：窗口句柄。
+- 参数 `deltaX`：X 增量。
+- 参数 `deltaY`：Y 增量。
+- 返回：成功返回 true。
+#### `Windowing::Resize`（方法）
+
+```cpp
+static bool Resize(WindowHandle handle, Int32 width, Int32 height) noexcept
+```
+
+调整窗口大小（保持位置）。
+
+- 参数 `handle`：窗口句柄。
+- 参数 `width`：新宽度（不得为负）。
+- 参数 `height`：新高度（不得为负）。
+- 返回：成功返回 true。
 #### `Windowing::Show`（方法）
 
 ```cpp

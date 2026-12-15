@@ -31,4 +31,22 @@
   document.addEventListener('click', e => {
     if (!panel.contains(e.target) && e.target !== box) close();
   });
+    // 代码块一键复制
+  document.querySelectorAll('pre > code').forEach(code => {
+    const pre = code.parentElement;
+    const button = document.createElement('button');
+    button.className = 'copy-btn';
+    button.type = 'button';
+    button.textContent = '复制';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        button.textContent = '已复制';
+      } catch (error) {
+        button.textContent = '复制失败';
+      }
+      setTimeout(() => { button.textContent = '复制'; }, 1400);
+    });
+    pre.appendChild(button);
+  });
 })();

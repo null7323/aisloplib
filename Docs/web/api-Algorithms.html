@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -5385,6 +5386,7 @@
 <pre><code class="language-cpp">static bool Solve(UInt32 capacityA, UInt32 capacityB, UInt32 target, WaterJugStep* steps, SizeType capacity, SizeType&amp; count)</code></pre>
 <p>求量出目标水量的一条最短操作序列。</p>
 <ul><li>参数 <code>capacityA</code>：A 壶容量。</li><li>参数 <code>capacityB</code>：B 壶容量。</li><li>参数 <code>target</code>：目标水量。</li><li>参数 <code>steps</code>：输出缓冲，容量不足时只写前 <code>capacity</code> 步。</li><li>参数 <code>capacity</code>：输出缓冲可容纳的步数。</li><li>参数 <code>count</code>：输出实际写入的步数。</li><li>返回：可达返回 true。</li></ul></article>
+    
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

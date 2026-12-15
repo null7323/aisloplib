@@ -5,7 +5,6 @@ ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：53 个分域�
 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、数值与机器学习。
 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。
 
-仓库地址：<https://github.com/null7323/aisloplib.git>
 
 ## 快速开始
 
@@ -56,17 +55,15 @@ python Docs/build_site.py    # 生成 Docs/web 静态站点
 | [Conventions.md](Conventions.md) | 设计约定与代码规范 |
 | [ApiCheatsheet.md](ApiCheatsheet.md) | 常用模块的最小可用示例 |
 | [ApiReference.md](ApiReference.md) | 全量 API 参考（每个类型/函数/方法/字段/枚举值） |
-| [Changelog.md](Changelog.md) | 近期批次变更摘要 |
+| [Changelog.md](Changelog.md) | 近期功能、修复与验证摘要 |
 
 ## 目录结构
 
 ```
 ASL/                头文件（按分域目录组织）
 bench/              基准程序（每个文件一个场景）
-tests/              测试：ASL_Tests.cpp + Round*.inl
 tools/              构建/检查辅助脚本
-Examples/           可运行示例与截图
-Docs/               本目录
+Examples/           可运行示例源码（输出物不纳入版本库）
+Docs/               本目录（含 Web 静态站点）
 build.sh            单命令构建/检查/基准入口
-PROGRESS.md         逐批工作记录与验证数字
 ```

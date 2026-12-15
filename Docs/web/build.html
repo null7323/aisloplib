@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html" class="active">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -119,7 +120,7 @@
 </tbody></table></div>
 <blockquote>注意：历史变量前缀 <code>XCL_<em></code> 已随全库更名改为 <code>ASL_</em></code>；旧脚本请同步修改。</blockquote>
 <h2 id="4-测试组织">4. 测试组织</h2>
-<ul><li><code>tests/ASL_Tests.cpp</code>：测试主体 + 公共 CHECK 宏 + 环境变量解析。</li><li><code>tests/Round*.inl</code>：按批次拆分的用例，函数名 <code>TestRoundNNN</code>。</li><li><code>CHECK_SECTION("...")</code> / <code>CHECK(expr)</code> / <code>CHECK_STRING</code> / <code>CHECK_BYTES</code>。</li><li>按批次编写的好处：review 时能直接对应到 <code>PROGRESS.md</code> 的一条记录。</li></ul>
+<ul><li><code>tests/ASL_Tests.cpp</code>：测试主体 + 公共 CHECK 宏 + 环境变量解析。</li><li><code>tests/Round*.inl</code>：按主题拆分的用例，函数名 <code>TestRoundNNN</code>。</li><li><code>CHECK_SECTION("...")</code> / <code>CHECK(expr)</code> / <code>CHECK_STRING</code> / <code>CHECK_BYTES</code>。</li><li>按主题编写的好处：定位回归与审阅覆盖范围更直接。</li></ul>
 <h2 id="5-提交前验证基线">5. 提交前验证基线</h2>
 <div class="table-wrap"><table><thead><tr><th>项目</th><th>期望</th></tr></thead><tbody>
 <tr><td><code>./build.sh check</code></td><td>638 个模块头自包含通过；XML 块数约 4.4 万，<code>invalid=0</code></td></tr>
@@ -131,6 +132,7 @@
 <ol><li>在 <code>tests/</code> 新建 <code>RoundNNN.inl</code>，写 <code>static void TestRoundNNN()</code>。</li><li>在 <code>tests/ASL_Tests.cpp</code> 中 <code>#include "RoundNNN.inl"</code> 并 <code>RunTest("TestRoundNNN", ...)</code>。</li><li>本地用 <code>ASL_TEST_ONLY=RoundNNN ./build.sh debug</code> 快速迭代。</li><li>全量运行 release/debug，确认非 IO 失败仍为 0。</li></ol>
 <h2 id="7-头文件卫生">7. 头文件卫生</h2>
 <ul><li>每个模块头必须能独立编译（<code>check</code> 会验证 638 个）。</li><li>引入 <code>&lt;windows.h&gt;</code> 的头必须在末尾清理污染宏，否则 hygiene 检查失败。</li><li>新增模块要同时接入 <code>ASL/ASL.h</code> 与 <code>build.sh</code> 的 <code>MODULE_HEADERS</code> 清单。</li></ul></article>
+    <nav class="pager"><a class="prev" href="scripting.html"><small>上一页</small>‹ 脚本</a><a class="next" href="conventions.html"><small>下一页</small>设计约定 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

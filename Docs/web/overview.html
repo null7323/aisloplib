@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html" class="active">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -89,7 +90,6 @@
   <main id="content">
     <article><h1 id="aslaisloplibrary文档">ASL（AISlopLibrary）文档</h1>
 <p>ASL（AISlopLibrary）是一套 <strong>C++20 header-only</strong> 基础库：53 个分域模块、 1 322 个头文件， 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、数值与机器学习。 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。</p>
-<p>仓库地址：&lt;https://github.com/null7323/aisloplib.git&gt;</p>
 <h2 id="快速开始">快速开始</h2>
 <pre><code class="language-cpp">#include &quot;ASL/Core/Core.h&quot;
 #include &quot;ASL/Collections/Collections.h&quot;
@@ -121,17 +121,16 @@ python Docs/build_site.py    # 生成 Docs/web 静态站点</code></pre>
 <tr><td><a href="Conventions.html">Conventions.md</a></td><td>设计约定与代码规范</td></tr>
 <tr><td><a href="ApiCheatsheet.html">ApiCheatsheet.md</a></td><td>常用模块的最小可用示例</td></tr>
 <tr><td><a href="ApiReference.html">ApiReference.md</a></td><td>全量 API 参考（每个类型/函数/方法/字段/枚举值）</td></tr>
-<tr><td><a href="Changelog.html">Changelog.md</a></td><td>近期批次变更摘要</td></tr>
+<tr><td><a href="Changelog.html">Changelog.md</a></td><td>近期功能、修复与验证摘要</td></tr>
 </tbody></table></div>
 <h2 id="目录结构">目录结构</h2>
 <pre><code>ASL/                头文件（按分域目录组织）
 bench/              基准程序（每个文件一个场景）
-tests/              测试：ASL_Tests.cpp + Round*.inl
 tools/              构建/检查辅助脚本
-Examples/           可运行示例与截图
-Docs/               本目录
-build.sh            单命令构建/检查/基准入口
-PROGRESS.md         逐批工作记录与验证数字</code></pre></article>
+Examples/           可运行示例源码（输出物不纳入版本库）
+Docs/               本目录（含 Web 静态站点）
+build.sh            单命令构建/检查/基准入口</code></pre></article>
+    <nav class="pager"><a class="next" href="architecture.html"><small>下一页</small>架构 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

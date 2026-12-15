@@ -36,3 +36,33 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid va
 .search-results small{color:var(--muted);display:block}
 @media(max-width:860px){#nav{position:fixed;left:-260px;top:53px;z-index:25;transition:left .2s}#nav.open{left:0}main{padding:20px 16px 48px}.menu-btn{display:inline-block}}
 @media(min-width:861px){.menu-btn{display:none}}
+
+/* ---- 首页与阅读增强 ---- */
+.hero{margin:8px 0 26px;padding:28px 28px 24px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel) 60%)}
+.hero .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{margin:8px 0 8px;font-size:2.2em;line-height:1.2}
+.hero .lead{font-size:16px;color:var(--muted);max-width:760px;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.stats span{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);font-size:13px;color:var(--muted)}
+.stats b{color:var(--text);font-size:16px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:14px}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#08131a}
+html[data-theme="light"] .btn.primary{color:#fff}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 22px}
+.feature{padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.feature strong{display:block;margin-bottom:4px}
+.feature span{color:var(--muted);font-size:13px;line-height:1.6}
+.card span{line-height:1.55}
+.principles{margin:12px 0;padding-left:20px}
+.principles li{margin:4px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:14px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;max-width:48%}
+.pager a small{color:var(--muted);font-size:12px}
+.pager .prev{margin-right:auto}.pager .next{margin-left:auto;text-align:right}
+pre{position:relative}
+.copy-btn{position:absolute;top:8px;right:8px;padding:3px 8px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--muted);font-size:12px;cursor:pointer;opacity:0;transition:opacity .15s}
+pre:hover .copy-btn{opacity:1}
+.copy-btn:hover{color:var(--text);border-color:var(--accent)}
+

@@ -18,9 +18,21 @@ PAGES = [
 ]
 
 PAGE_GROUPS = {
-    'overview': '指南', 'architecture': '指南', 'modules': '指南',
-    'gui': '指南', 'scripting': '指南', 'build': '指南',
-    'conventions': '指南', 'cheatsheet': '指南', 'changelog': '指南',
+    'overview': '文档', 'architecture': '文档', 'modules': '文档',
+    'gui': '文档', 'scripting': '文档',
+    'build': '参考', 'conventions': '参考', 'cheatsheet': '参考', 'changelog': '参考',
+}
+
+PAGE_DESC = {
+    'overview': '项目定位、核心特性、快速开始与文档导航。',
+    'architecture': '分层结构、所有权约定、错误处理、平台抽象与测试基线。',
+    'modules': '53 个分域模块的职责说明与头文件统计。',
+    'gui': '控件目录、布局、XAML、绑定、主题、输入焦点与渲染后端。',
+    'scripting': 'JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM 与宿主互操作。',
+    'build': 'build.sh 模式、环境变量、测试筛选与验收基线。',
+    'conventions': '硬约束、命名规范、头文件卫生、事件生命周期与测试写法。',
+    'cheatsheet': '常用模块的最小可用代码示例与速查片段。',
+    'changelog': '近期批次的功能、修复与验证摘要。',
 }
 
 
@@ -179,6 +191,7 @@ TPL = '''<!DOCTYPE html>
   <nav id="nav">{nav}</nav>
   <main id="content">
     <article>{body}</article>
+    {pager}
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>
@@ -227,8 +240,37 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid va
 .search-results small{color:var(--muted);display:block}
 @media(max-width:860px){#nav{position:fixed;left:-260px;top:53px;z-index:25;transition:left .2s}#nav.open{left:0}main{padding:20px 16px 48px}.menu-btn{display:inline-block}}
 @media(min-width:861px){.menu-btn{display:none}}
-'''
 
+/* ---- 首页与阅读增强 ---- */
+.hero{margin:8px 0 26px;padding:28px 28px 24px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel) 60%)}
+.hero .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{margin:8px 0 8px;font-size:2.2em;line-height:1.2}
+.hero .lead{font-size:16px;color:var(--muted);max-width:760px;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.stats span{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);font-size:13px;color:var(--muted)}
+.stats b{color:var(--text);font-size:16px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:14px}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#08131a}
+html[data-theme="light"] .btn.primary{color:#fff}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 22px}
+.feature{padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.feature strong{display:block;margin-bottom:4px}
+.feature span{color:var(--muted);font-size:13px;line-height:1.6}
+.card span{line-height:1.55}
+.principles{margin:12px 0;padding-left:20px}
+.principles li{margin:4px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:14px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;max-width:48%}
+.pager a small{color:var(--muted);font-size:12px}
+.pager .prev{margin-right:auto}.pager .next{margin-left:auto;text-align:right}
+pre{position:relative}
+.copy-btn{position:absolute;top:8px;right:8px;padding:3px 8px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--muted);font-size:12px;cursor:pointer;opacity:0;transition:opacity .15s}
+pre:hover .copy-btn{opacity:1}
+.copy-btn:hover{color:var(--text);border-color:var(--accent)}
+
+'''
 JS = '''(function(){
   const saved = localStorage.getItem('asl-theme');
   if (saved) document.documentElement.dataset.theme = saved;
@@ -262,6 +304,24 @@ JS = '''(function(){
   document.addEventListener('click', e => {
     if (!panel.contains(e.target) && e.target !== box) close();
   });
+    // 代码块一键复制
+  document.querySelectorAll('pre > code').forEach(code => {
+    const pre = code.parentElement;
+    const button = document.createElement('button');
+    button.className = 'copy-btn';
+    button.type = 'button';
+    button.textContent = '复制';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        button.textContent = '已复制';
+      } catch (error) {
+        button.textContent = '复制失败';
+      }
+      setTimeout(() => { button.textContent = '复制'; }, 1400);
+    });
+    pre.appendChild(button);
+  });
 })();
 '''
 
@@ -289,8 +349,26 @@ def build():
                               'title': h['title'], 'text': ''})
 
     # 用每页正文纯文本补搜索内容
-    plain = {pid: re.sub(r'<[^>]+>', ' ', body)[:1200]
+    plain = {pid: ((PAGE_DESC.get(pid, '') + ' ' +
+                    re.sub(r'<[^>]+>', ' ', body))[:1200])
              for pid, (_, body, _) in converted.items()}
+
+    def pager_html(pid):
+        order = [(p, l) for md, p, l in pages[:base_count]]
+        for position, (current, label) in enumerate(order):
+            if current != pid:
+                continue
+            parts = []
+            if position > 0:
+                prev_pid, prev_label = order[position - 1]
+                parts.append('<a class="prev" href="%s.html"><small>上一页</small>‹ %s</a>'
+                             % (prev_pid, prev_label))
+            if position + 1 < len(order):
+                next_pid, next_label = order[position + 1]
+                parts.append('<a class="next" href="%s.html"><small>下一页</small>%s ›</a>'
+                             % (next_pid, next_label))
+            return '<nav class="pager">%s</nav>' % ''.join(parts)
+        return ''
 
     def nav_html(active=''):
         parts = []
@@ -307,7 +385,7 @@ def build():
         page_title = next((h['title'] for h in converted[pid][2]
                            if h['level'] == 1), label)
         html_text = TPL.format(title=page_title, nav=nav_html(pid),
-                               body=converted[pid][1])
+                               body=converted[pid][1], pager=pager_html(pid))
         open(os.path.join(OUT, pid + '.html'), 'w', encoding='utf-8').write(html_text)
 
     # 搜索索引：按页计入正文片段
@@ -316,15 +394,65 @@ def build():
     open(os.path.join(OUT, 'search-index.js'), 'w', encoding='utf-8').write(
         'window.ASL_SEARCH = ' + json.dumps(index, ensure_ascii=False) + ';')
 
-    # 站点入口
-    cards = ''.join('<a class="card" href="%s.html"><strong>%s</strong><span>%s</span></a>' % (
-        pid, label, next((h['title'] for h in converted[pid][2] if h['level'] == 1), label))
+    # 站点入口：介绍 + 能力 + 文档导航
+    module_count = 0
+    header_count = 0
+    asl_dir = os.path.join(ROOT, '..', 'ASL')
+    if os.path.isdir(asl_dir):
+        for entry in os.listdir(asl_dir):
+            if os.path.isdir(os.path.join(asl_dir, entry)):
+                module_count += 1
+        for _, _, files in os.walk(asl_dir):
+            header_count += sum(1 for name in files if name.endswith('.h'))
+
+    features = [
+        ('C++20 · header-only', '全部实现位于头文件，无外部依赖、无 GC、无运行时反射框架；按分域聚合头按需包含。'),
+        ('GUI 与 XAML', '100+ 控件、布局、主题、数据绑定、输入焦点、虚拟化列表与 XAML 加载器。'),
+        ('脚本与虚拟机', 'JavaScript/TypeScript/Lua/Brainfuck 前端、字节码 VM、WASM 解释器与宿主互操作。'),
+        ('系统与网络', 'Windows 平台封装（注册表/服务/进程/键鼠/窗口/显示器）、HTTP/WebSocket/DNS 与文件系统。'),
+        ('格式与算法', 'JSON/XML/CSV/归档/音视频元数据、压缩、密码学、图论、矩阵与机器学习。'),
+        ('工程化验证', '单命令构建/检查/基准；模块头自包含、XML 质量闸口与 API 文档 100% 覆盖。'),
+    ]
+    feature_html = ''.join('<div class="feature"><strong>%s</strong><span>%s</span></div>' % (t, d)
+                           for t, d in features)
+    cards = ''.join(
+        '<a class="card" href="%s.html"><strong>%s</strong><span>%s</span></a>'
+        % (pid, label, PAGE_DESC.get(pid, ''))
         for md, pid, label in pages[:base_count])
-    landing = TPL.format(title='总览', nav=nav_html(),
-                         body='<h1>ASL 文档</h1><p>C++20 header-only 基础库：53 个模块、约 1 300 个头文件。</p>'
-                              '<div class="cards">%s</div>' % cards)
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(
-        landing.replace('<article>', '<article><div class="home">').replace('</article>', '</div></article>'))
+    doc_cards = ''.join(
+        '<a class="card" href="%s.html"><strong>%s</strong><span>%s</span></a>'
+        % (pid, label, desc)
+        for _, pid, label, desc in [
+            ('', 'api', 'API 参考', '按模块浏览全部公共符号与签名（生成自头文件注释）。'),
+            ('', 'modules', '模块总览', '53 个分域模块的职责、头文件数与依赖方向。'),
+            ('', 'gui', 'GUI 指南', '控件目录、XAML 示例、绑定与渲染说明。'),
+        ] if pid in converted)
+    hero = (
+        '<div class="home">'
+        '<section class="hero">'
+        '<div class="eyebrow">C++20 · header-only · 零外部依赖</div>'
+        '<h1>ASL 文档</h1>'
+        '<p class="lead">AISlopLibrary（ASL）是一套面向系统编程、GUI、脚本与数据处理的基础库。'
+        '文档覆盖架构、模块、控件、脚本 VM、构建验收与完整 API 参考，支持全文搜索与深浅色阅读。</p>'
+        '<div class="stats"><span><b>%d</b>分域模块</span><span><b>%d</b>头文件</span>'
+        '<span><b>100%%</b>公共符号文档化</span><span><b>Ctrl+K</b>全文搜索</span></div>'
+        '<div class="hero-actions"><a class="btn primary" href="overview.html">开始阅读</a>'
+        '<a class="btn" href="api.html">API 参考</a>'
+        '<a class="btn" href="cheatsheet.html">API 速查</a></div>'
+        '</section>'
+        '<h2>核心能力</h2><div class="features">%s</div>'
+        '<h2>文档导航</h2><div class="cards">%s</div>'
+        '<h2>API 与专题</h2><div class="cards">%s</div>'
+        '<h2>设计原则</h2><ul class="principles">'
+        '<li>不引入 GC，生命周期由 RAII、<code>UniquePointer</code> 与容器值语义管理。</li>'
+        '<li>不伪造接口：每个公共成员都有真实调用方或测试覆盖。</li>'
+        '<li>热路径优先值语义与裸引用，避免不必要的共享所有权开销。</li>'
+        '<li>新模块必须接入聚合头、构建清单与测试，并通过模块头自包含检查。</li>'
+        '</ul>'
+        '</div>'
+    ) % (module_count, header_count, feature_html, cards, doc_cards)
+    landing = TPL.format(title='总览', nav=nav_html(), body=hero, pager='')
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(landing)
 
 if __name__ == '__main__':
     build()

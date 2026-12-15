@@ -405,10 +405,10 @@
       "module": "OSLibrary",
       "headers": 29,
       "types": 100,
-      "methods": 448,
+      "methods": 451,
       "fields": 217,
-      "symbols": 1001,
-      "documented": 1001,
+      "symbols": 1004,
+      "documented": 1004,
       "undocumented": 0
     },
     {

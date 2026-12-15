@@ -70,8 +70,15 @@ Win32/Release/
 .DS_Store
 Thumbs.db
 
-# 本地进度日志：精简后只留在本地，不推送远程
+# 仅本地保留、不上传远程
 PROGRESS.md
+tests/
+Legacy/
+Examples/output/
+/probe*.cpp
+/probe*.obj
+
+# 本地进度日志：精简后只留在本地，不推送远程
 
 # Windows 保留名误建文件（重定向到 nul 时产生）
 nul

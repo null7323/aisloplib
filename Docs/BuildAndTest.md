@@ -43,9 +43,9 @@
 ## 4. 测试组织
 
 - `tests/ASL_Tests.cpp`：测试主体 + 公共 CHECK 宏 + 环境变量解析。
-- `tests/Round*.inl`：按批次拆分的用例，函数名 `TestRoundNNN`。
+- `tests/Round*.inl`：按主题拆分的用例，函数名 `TestRoundNNN`。
 - `CHECK_SECTION("...")` / `CHECK(expr)` / `CHECK_STRING` / `CHECK_BYTES`。
-- 按批次编写的好处：review 时能直接对应到 `PROGRESS.md` 的一条记录。
+- 按主题编写的好处：定位回归与审阅覆盖范围更直接。
 
 ## 5. 提交前验证基线
 

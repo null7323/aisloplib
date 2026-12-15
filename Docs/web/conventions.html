@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html" class="active">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -109,7 +110,7 @@
 <tr><td>文件名</td><td>PascalCase</td><td><code>GuiContainers.h</code>、<code>NeuralNetwork.h</code></td></tr>
 </tbody></table></div>
 <h2 id="4-注释与文档">4. 注释与文档</h2>
-<ul><li>公共 API 使用 <code>/// &lt;summary&gt;</code> + <code>&lt;param&gt;</code> / <code>&lt;returns&gt;</code>，说明<strong>行为</strong>而非复述签名。</li><li>复杂算法在文件头写明：输入约束、复杂度、失败条件。</li><li>修复缺陷时在代码旁写明<strong>根因</strong>（例如「Insert 不覆盖已有键」），避免回归。</li><li>每批变更同步到 <code>PROGRESS.md</code>，包含验证数字与新增用例数。</li></ul>
+<ul><li>公共 API 使用 <code>/// &lt;summary&gt;</code> + <code>&lt;param&gt;</code> / <code>&lt;returns&gt;</code>，说明<strong>行为</strong>而非复述签名。</li><li>复杂算法在文件头写明：输入约束、复杂度、失败条件。</li><li>修复缺陷时在代码旁写明<strong>根因</strong>（例如「Insert 不覆盖已有键」），避免回归。</li><li>变更同步到本地进度记录，包含验证数字与新增用例数。</li></ul>
 <h2 id="5-布局与渲染">5. 布局与渲染</h2>
 <ul><li><code>Measure</code> 只计算期望尺寸，不修改子元素位置；<code>Arrange</code> 才定位。</li><li>布局与绘制使用同一套字体度量（<code>GuiFontMetrics</code>），否则光标/选区会漂移。</li><li>覆写 <code>RenderSelfAndChildren</code> 的容器必须自行处理：裁剪、可见性、焦点轮廓、透明度。</li><li>子元素所有权归父容器；<code>RemoveChildAt</code> 必须同步维护容器的索引表（如 <code>TabControl::tabs</code>）。</li></ul>
 <h2 id="6-事件与生命周期">6. 事件与生命周期</h2>
@@ -119,7 +120,8 @@
 <h2 id="7-错误与诊断">7. 错误与诊断</h2>
 <ul><li>可恢复错误返回 <code>bool</code> + 输出参数；不要用异常表达业务失败。</li><li><code>ASL_THROW</code> 仅用于违反前置条件等编程错误。</li><li>诊断文本保留上下文（文件、行号、行列、键名），不要只返回 "failed"。</li></ul>
 <h2 id="8-测试">8. 测试</h2>
-<ul><li>每个修复/特性至少一个 <code>CHECK_SECTION</code>，名字包含批次号。</li><li>断言要针对<strong>可观察行为</strong>（矩形、像素、返回值、状态变化），不要断言实现细节。</li><li>像素断言选稳定位置（边角、纯色块中心），避开字体抗锯齿边缘。</li></ul></article>
+<ul><li>每个修复/特性至少一个 <code>CHECK_SECTION</code>，名字说明覆盖的行为。</li><li>断言要针对<strong>可观察行为</strong>（矩形、像素、返回值、状态变化），不要断言实现细节。</li><li>像素断言选稳定位置（边角、纯色块中心），避开字体抗锯齿边缘。</li></ul></article>
+    <nav class="pager"><a class="prev" href="build.html"><small>上一页</small>‹ 构建与测试</a><a class="next" href="cheatsheet.html"><small>下一页</small>API 速查 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

@@ -14,12 +14,13 @@
   <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
 </header>
 <div class="layout">
-  <nav id="nav"><div class="group">指南</div>
+  <nav id="nav"><div class="group">文档</div>
 <a href="overview.html">总览</a>
 <a href="architecture.html">架构</a>
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
 <a href="cheatsheet.html">API 速查</a>
@@ -528,6 +529,7 @@
 <pre><code class="language-cpp">static String Write(const Collections::List&lt;FastaRecord&gt;&amp; records, SizeType lineWidth = 60)</code></pre>
 <p>按固定宽度折行输出 FASTA 文本。</p>
 <ul><li>参数 <code>records</code>：记录列表；空列表返回空文本。</li><li>参数 <code>lineWidth</code>：序列行宽度；传 0 表示不折行（整条序列写在一行）。</li><li>返回：以 '\n' 结尾的 FASTA 文本：每条记录先写 <code>&gt;Name[ 空格 Description]</code>， 再按 lineWidth 切分序列写行。序列中的换行不会被额外插入，也不会被清理， 因此调用方应保证 Sequence 本身不含空白（Parse/Write 往返时天然成立）。</li></ul></article>
+    
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

@@ -62,6 +62,6 @@ GUI 的绑定类（`Binding`、`ControlBinding`、`CommandBinding`、`XamlBindin
 
 ## 7. 测试与验证
 
-- 每个批次对应 `tests/RoundNNN.inl`，用 `CHECK_SECTION` / `CHECK` 组织。
+- 测试按主题拆分在本地 `tests/` 目录（不随仓库发布），用 `CHECK_SECTION` / `CHECK` 组织。
 - 提交前至少跑：`./build.sh check`、`release`、`debug`。
 - 全量基线：约 55 万项检查；12 项既有 IO 临时目录失败是环境相关，非回归。
