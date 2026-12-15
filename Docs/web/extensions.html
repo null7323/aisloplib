@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension 扩展层 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">文档</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="extensions.html" class="active">扩展</a>
+<a href="extensions.html" class="active">扩展</a>
+<div class="group">参考</div>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="extension-扩展层">Extension 扩展层</h1>
+<p><code>Extension/</code> 是建立在 ASL 本体之上的可选扩展层：头文件只依赖 <code>ASL/</code> 与标准库， 命名空间按功能归入 <code>ASL::Text</code> / <code>ASL::Serialization</code> / <code>ASL::Utility</code> / <code>ASL::Agent</code>， <strong>不增加额外的 Extension 命名空间</strong>。按需包含 <code>Extension/Extension.h</code> 即可一次带入全部扩展。</p>
+<h2 id="模块划分">模块划分</h2>
+<div class="table-wrap"><table><thead><tr><th>目录</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>Extension/Agent</code></td><td>Agent 工具注册表与脚本/文本/格式工具的联动层（本轮新增）</td></tr>
+<tr><td><code>Extension/Algorithms</code></td><td>经典算法专题（数组、DP、图、回溯、排序等）</td></tr>
+<tr><td><code>Extension/Cli</code></td><td>命令行参数解析</td></tr>
+<tr><td><code>Extension/Configuration</code></td><td>配置档案、环境文件与开关</td></tr>
+<tr><td><code>Extension/Diagnostics</code></td><td>诊断辅助</td></tr>
+<tr><td><code>Extension/Drawing</code></td><td>绘图扩展</td></tr>
+<tr><td><code>Extension/Formats</code></td><td>CSV / INI / Gorilla / JSON Patch / JSON Pointer / JSON Lines</td></tr>
+<tr><td><code>Extension/IO</code></td><td>文件与流扩展</td></tr>
+<tr><td><code>Extension/Net</code></td><td>网络辅助</td></tr>
+<tr><td><code>Extension/Text</code></td><td>多模式匹配、模板、slug、脱敏、分词与文本差异</td></tr>
+<tr><td><code>Extension/Time</code></td><td>Cron 调度与重复规则</td></tr>
+<tr><td><code>Extension/Utility</code></td><td>表达式求值、熔断、重试、分页、货币与数字读法</td></tr>
+</tbody></table></div>
+<h2 id="agent-联动层extension-agent">Agent 联动层（<code>Extension/Agent</code>）</h2>
+<p>这一层把 <code>ASL/Agent</code> 的工具注册表接到脚本引擎与其它工具模块上，形成双向链路：</p>
+<pre><code>           +---------------------+         callTool / hasTool / listTools
+ 脚本代码  |  ScriptEngine       | &lt;--------------------------------------+
+           +---------------------+                                        |
+                    ^                                                   |
+                    | run_script（Agent 工具）                           |
+                    v                                                   |
+           +---------------------+      TryExecute      +----------------+
+ 模型/调用 |  ToolRegistry       | -------------------&gt; | ScriptBridge   |
+           +---------------------+                      +----------------+
+                    ^
+                    | UtilityTools（slugify / mask_secret / render_template / json_diff）
+                    +-&gt; Extension/Text、Extension/Formats</code></pre>
+<h3 id="scriptbridge在脚本里调用-agent-工具">ScriptBridge：在脚本里调用 Agent 工具</h3>
+<pre><code class="language-cpp">#include &quot;Extension/Agent/ScriptBridge.h&quot;
+
+ASL::Agent::ToolRegistry registry;
+ASL::BuiltinTools::RegisterAll(registry);
+
+ASL::Scripting::ScriptEngine engine;
+{
+    ASL::Agent::ScriptBridge bridge(registry, engine);
+    bridge.Install();          // 注册 callTool / hasTool / listTools
+}                              // 桥析构后回调仍安全：只捕获 registry/engine 指针
+
+ASL::Scripting::ScriptResult result;
+engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
+           ASL::StringView(&quot;hasTool(\&quot;text_stats\&quot;)&quot;), result);</code></pre>
+<ul><li><code>callTool(name, args)</code>：<code>args</code> 可为 JSON 字符串或脚本对象；返回工具结果文本；</li></ul>
+<p>工具不存在/参数非法时写入宿主错误，脚本执行失败。</p>
+<ul><li><code>hasTool(name)</code>：布尔查询。</li><li><code>listTools()</code>：函数定义数组（<code>name</code> / <code>description</code> / <code>parameters</code>）。</li><li><code>RunScript(language, source, jsonOutput, error, printed?)</code>：宿主侧执行脚本并把</li></ul>
+<p>返回值转换为 <code>Serialization::JsonValue</code>。</p>
+<h3 id="scripttool把脚本执行注册为-agent-工具">ScriptTool：把脚本执行注册为 Agent 工具</h3>
+<pre><code class="language-cpp">ASL::Agent::ScriptTool::Register(registry, engine);   // 默认工具名 run_script</code></pre>
+<p>调用参数：<code>{"language":"js|ts|lua|bf","source":"...","arguments":"{...}"}</code>。</p>
+<ul><li><code>arguments</code> 解析为 JSON 对象后作为脚本全局 <code>args</code> 注入；</li><li>调用前后保存/恢复原有 <code>args</code> 全局，避免污染共享引擎；</li><li>返回 <code>{"ok":true,"value":&lt;JSON&gt;,"printed":"..."}</code> 或 <code>{"ok":false,"error":"..."}</code>。</li></ul>
+<h3 id="utilitytools把扩展工具模块暴露给模型">UtilityTools：把扩展工具模块暴露给模型</h3>
+<pre><code class="language-cpp">ASL::Agent::UtilityTools::RegisterAll(registry);</code></pre>
+<div class="table-wrap"><table><thead><tr><th>工具</th><th>依赖模块</th><th>参数</th></tr></thead><tbody>
+<tr><td><code>slugify</code></td><td><code>Extension/Text/Slug</code></td><td><code>text</code></td></tr>
+<tr><td><code>mask_secret</code></td><td><code>Extension/Text/SecretMask</code></td><td><code>kind</code>（email/phone/token/id/bank/name）、<code>value</code></td></tr>
+<tr><td><code>render_template</code></td><td><code>Extension/Text/StringTemplate</code></td><td><code>template</code>、<code>variables</code>（JSON 对象文本）</td></tr>
+<tr><td><code>json_diff</code></td><td><code>Extension/Formats/JsonDiff</code></td><td><code>left</code>、<code>right</code>（JSON 文档）</td></tr>
+</tbody></table></div>
+<h2 id="完整联动示例">完整联动示例</h2>
+<pre><code class="language-cpp">#include &quot;Extension/Extension.h&quot;
+
+ASL::Agent::ToolRegistry registry;
+ASL::Agent::ScriptTool::Register(registry, engine);   // 模型 → 脚本
+ASL::Agent::UtilityTools::RegisterAll(registry);      // 模型 → 文本/格式工具
+
+ASL::Agent::ScriptBridge bridge(registry, engine);
+bridge.Install();                                     // 脚本 → 任意已注册工具</code></pre>
+<p>此时脚本里可以 <code>callTool("slugify", {text: "Hello World"})</code>， 模型侧也可以调用 <code>run_script</code> 执行脚本，脚本内部再调用同一个注册表里的工具。</p></article>
+    <nav class="pager"><a class="prev" href="scripting.html"><small>上一页</small>‹ 脚本</a><a class="next" href="extensions.html"><small>下一页</small>扩展 ›</a></nav>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

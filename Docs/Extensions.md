@@ -1,0 +1,108 @@
+# Extension 扩展层
+
+`Extension/` 是建立在 ASL 本体之上的可选扩展层：头文件只依赖 `ASL/` 与标准库，
+命名空间按功能归入 `ASL::Text` / `ASL::Serialization` / `ASL::Utility` / `ASL::Agent`，
+**不增加额外的 Extension 命名空间**。按需包含 `Extension/Extension.h` 即可一次带入全部扩展。
+
+## 模块划分
+
+| 目录 | 内容 |
+|---|---|
+| `Extension/Agent` | Agent 工具注册表与脚本/文本/格式工具的联动层（本轮新增） |
+| `Extension/Algorithms` | 经典算法专题（数组、DP、图、回溯、排序等） |
+| `Extension/Cli` | 命令行参数解析 |
+| `Extension/Configuration` | 配置档案、环境文件与开关 |
+| `Extension/Diagnostics` | 诊断辅助 |
+| `Extension/Drawing` | 绘图扩展 |
+| `Extension/Formats` | CSV / INI / Gorilla / JSON Patch / JSON Pointer / JSON Lines |
+| `Extension/IO` | 文件与流扩展 |
+| `Extension/Net` | 网络辅助 |
+| `Extension/Text` | 多模式匹配、模板、slug、脱敏、分词与文本差异 |
+| `Extension/Time` | Cron 调度与重复规则 |
+| `Extension/Utility` | 表达式求值、熔断、重试、分页、货币与数字读法 |
+
+## Agent 联动层（`Extension/Agent`）
+
+这一层把 `ASL/Agent` 的工具注册表接到脚本引擎与其它工具模块上，形成双向链路：
+
+```
+           +---------------------+         callTool / hasTool / listTools
+ 脚本代码  |  ScriptEngine       | <--------------------------------------+
+           +---------------------+                                        |
+                    ^                                                   |
+                    | run_script（Agent 工具）                           |
+                    v                                                   |
+           +---------------------+      TryExecute      +----------------+
+ 模型/调用 |  ToolRegistry       | -------------------> | ScriptBridge   |
+           +---------------------+                      +----------------+
+                    ^
+                    | UtilityTools（slugify / mask_secret / render_template / json_diff）
+                    +-> Extension/Text、Extension/Formats
+```
+
+### ScriptBridge：在脚本里调用 Agent 工具
+
+```cpp
+#include "Extension/Agent/ScriptBridge.h"
+
+ASL::Agent::ToolRegistry registry;
+ASL::BuiltinTools::RegisterAll(registry);
+
+ASL::Scripting::ScriptEngine engine;
+{
+    ASL::Agent::ScriptBridge bridge(registry, engine);
+    bridge.Install();          // 注册 callTool / hasTool / listTools
+}                              // 桥析构后回调仍安全：只捕获 registry/engine 指针
+
+ASL::Scripting::ScriptResult result;
+engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
+           ASL::StringView("hasTool(\"text_stats\")"), result);
+```
+
+- `callTool(name, args)`：`args` 可为 JSON 字符串或脚本对象；返回工具结果文本；
+  工具不存在/参数非法时写入宿主错误，脚本执行失败。
+- `hasTool(name)`：布尔查询。
+- `listTools()`：函数定义数组（`name` / `description` / `parameters`）。
+- `RunScript(language, source, jsonOutput, error, printed?)`：宿主侧执行脚本并把
+  返回值转换为 `Serialization::JsonValue`。
+
+### ScriptTool：把脚本执行注册为 Agent 工具
+
+```cpp
+ASL::Agent::ScriptTool::Register(registry, engine);   // 默认工具名 run_script
+```
+
+调用参数：`{"language":"js|ts|lua|bf","source":"...","arguments":"{...}"}`。
+
+- `arguments` 解析为 JSON 对象后作为脚本全局 `args` 注入；
+- 调用前后保存/恢复原有 `args` 全局，避免污染共享引擎；
+- 返回 `{"ok":true,"value":<JSON>,"printed":"..."}` 或 `{"ok":false,"error":"..."}`。
+
+### UtilityTools：把扩展工具模块暴露给模型
+
+```cpp
+ASL::Agent::UtilityTools::RegisterAll(registry);
+```
+
+| 工具 | 依赖模块 | 参数 |
+|---|---|---|
+| `slugify` | `Extension/Text/Slug` | `text` |
+| `mask_secret` | `Extension/Text/SecretMask` | `kind`（email/phone/token/id/bank/name）、`value` |
+| `render_template` | `Extension/Text/StringTemplate` | `template`、`variables`（JSON 对象文本） |
+| `json_diff` | `Extension/Formats/JsonDiff` | `left`、`right`（JSON 文档） |
+
+## 完整联动示例
+
+```cpp
+#include "Extension/Extension.h"
+
+ASL::Agent::ToolRegistry registry;
+ASL::Agent::ScriptTool::Register(registry, engine);   // 模型 → 脚本
+ASL::Agent::UtilityTools::RegisterAll(registry);      // 模型 → 文本/格式工具
+
+ASL::Agent::ScriptBridge bridge(registry, engine);
+bridge.Install();                                     // 脚本 → 任意已注册工具
+```
+
+此时脚本里可以 `callTool("slugify", {text: "Hello World"})`，
+模型侧也可以调用 `run_script` 执行脚本，脚本内部再调用同一个注册表里的工具。

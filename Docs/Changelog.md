@@ -4,6 +4,24 @@
 
 ## 2026-12-15
 
+### Extension/Agent 联动层
+- 新增 `Extension/Agent/ScriptBridge.h`：脚本内 `callTool` / `hasTool` / `listTools`，
+  宿主侧 `RunScript` 将脚本返回值转为 JSON；回调不捕获桥自身，桥析构后仍可用。
+- 新增 `Extension/Agent/ScriptTool.h`：`run_script` Agent 工具，支持 js/ts/lua/bf，
+  注入并恢复全局 `args`，返回标准 `{ok,value}` / `{ok,error}` JSON。
+- 新增 `Extension/Agent/UtilityTools.h`：`slugify`、`mask_secret`、`render_template`、
+  `json_diff` 四类适配器，联动 Extension/Text 与 Extension/Formats。
+- 文档新增 `Docs/Extensions.md` 并在 Web 站点加入“扩展”页面。
+
+### Extension/Agent 联动层
+- 新增 `Extension/Agent/ScriptBridge.h`：脚本内 `callTool` / `hasTool` / `listTools`，
+  宿主侧 `RunScript` 将脚本返回值转为 JSON；回调不捕获桥自身，桥析构后仍可用。
+- 新增 `Extension/Agent/ScriptTool.h`：`run_script` Agent 工具，支持 js/ts/lua/bf，
+  注入并恢复全局 `args`，返回标准 `{ok,value}` / `{ok,error}` JSON。
+- 新增 `Extension/Agent/UtilityTools.h`：`slugify`、`mask_secret`、`render_template`、
+  `json_diff` 四类适配器，联动 Extension/Text 与 Extension/Formats。
+- 文档新增 `Docs/Extensions.md` 并在 Web 站点加入“扩展”页面。
+
 ### 窗口状态控制与输入注入优化
 - `Keyboard::TypeText` 改为把整串字符的按下/释放事件合并为一次 `SendInput`，
   减少系统调用与逐字符注入的延迟。

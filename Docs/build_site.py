@@ -11,6 +11,8 @@ PAGES = [
     ('Modules.md', 'modules', '模块'),
     ('Gui.md', 'gui', 'GUI'),
     ('Scripting.md', 'scripting', '脚本'),
+    ('Extensions.md', 'extensions', '扩展'),
+    ('Extensions.md', 'extensions', '扩展'),
     ('BuildAndTest.md', 'build', '构建与测试'),
     ('Conventions.md', 'conventions', '设计约定'),
     ('ApiCheatsheet.md', 'cheatsheet', 'API 速查'),
@@ -19,7 +21,7 @@ PAGES = [
 
 PAGE_GROUPS = {
     'overview': '文档', 'architecture': '文档', 'modules': '文档',
-    'gui': '文档', 'scripting': '文档',
+    'gui': '文档', 'scripting': '文档', 'extensions': '文档',
     'build': '参考', 'conventions': '参考', 'cheatsheet': '参考', 'changelog': '参考',
 }
 
@@ -29,6 +31,8 @@ PAGE_DESC = {
     'modules': '53 个分域模块的职责说明与头文件统计。',
     'gui': '控件目录、布局、XAML、绑定、主题、输入焦点与渲染后端。',
     'scripting': 'JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM 与宿主互操作。',
+    'extensions': 'Extension 扩展层：Agent 工具桥、run_script 与文本/格式工具适配器。',
+    'extensions': 'Extension 扩展层：Agent 工具桥、run_script 与文本/格式工具适配器。',
     'build': 'build.sh 模式、环境变量、测试筛选与验收基线。',
     'conventions': '硬约束、命名规范、头文件卫生、事件生命周期与测试写法。',
     'cheatsheet': '常用模块的最小可用代码示例与速查片段。',

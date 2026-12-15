@@ -50,6 +50,7 @@ python Docs/build_site.py    # 生成 Docs/web 静态站点
 | [Modules.md](Modules.md) | 53 个模块的职责与头文件数 |
 | [Gui.md](Gui.md) | 控件、布局、XAML、主题、绑定、输入、渲染 |
 | [Scripting.md](Scripting.md) | JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM、宿主互操作 |
+| [Extensions.md](Extensions.md) | Extension 扩展层与 Agent↔Scripting/Text/Formats 联动 |
 | [BuildAndTest.md](BuildAndTest.md) | 构建模式、测试筛选、验证基线、已知失败 |
 | [Conventions.md](Conventions.md) | 设计约定与代码规范 |
 | [ApiCheatsheet.md](ApiCheatsheet.md) | 常用模块的最小可用示例 |

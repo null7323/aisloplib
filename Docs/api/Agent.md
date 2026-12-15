@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 20 |
-| 类型 / 别名 | 40 |
-| 方法 / 函数 | 162 |
+| 头文件 | 24 |
+| 类型 / 别名 | 43 |
+| 方法 / 函数 | 178 |
 | 字段 | 79 |
 | 枚举值 | 6 |
-| 符号总数 | 287 |
-| 已文档化 | 287 |
+| 符号总数 | 306 |
+| 已文档化 | 306 |
 
 ## 头文件
 
@@ -34,6 +34,10 @@
 - `ASL/Agent/ToolRegistry.h`
 - `ASL/Agent/ToolSandbox.h`
 - `ASL/Agent/ToolSchema.h`
+- `Extension/Agent/Agent.h`
+- `Extension/Agent/ScriptBridge.h`
+- `Extension/Agent/ScriptTool.h`
+- `Extension/Agent/UtilityTools.h`
 
 ## ASL/Agent/AgentClient.h
 
@@ -2697,3 +2701,201 @@ static StringView TypeName(ValueType type) noexcept
 
 - 参数 `type`：取值类型。
 - 返回：对应的类型名视图。
+## Extension/Agent/ScriptBridge.h
+
+#### `ScriptBridge`（类型）
+
+```cpp
+class ScriptBridge final {
+```
+
+把工具注册表暴露给脚本引擎的桥接器。
+
+#### `ScriptBridge::ScriptBridge`（方法）
+
+```cpp
+ScriptBridge(ToolRegistry& registry, Scripting::ScriptEngine& engine) noexcept : registry_(&registry), engine_(&engine)
+```
+
+构造桥接器（不立即注册函数）。
+
+- 参数 `registry`：工具注册表（须比脚本引擎活得久）。
+- 参数 `engine`：脚本引擎。
+#### `ScriptBridge::Install`（方法）
+
+```cpp
+void Install()
+```
+
+安装脚本宿主函数（重复调用无副作用）。
+
+#### `ScriptBridge::TryCallTool`（方法）
+
+```cpp
+bool TryCallTool(const StringView& name, const String& argsJson, String& result, String* error = nullptr) const
+```
+
+宿主侧执行工具并解析 JSON 实参。
+
+- 参数 `name`：工具名。
+- 参数 `argsJson`：JSON 对象文本。
+- 参数 `result`：结果文本（成功写回）。
+- 参数 `error`：失败原因（可选）。
+- 返回：工具存在且执行成功返回 true。
+#### `ScriptBridge::RunScript`（方法）
+
+```cpp
+bool RunScript(Scripting::ScriptLanguage language, const String& source, Serialization::JsonValue& output, String& error, String* printed = nullptr) const
+```
+
+执行脚本并把返回值转成 JSON 值。
+
+- 参数 `language`：脚本语言。
+- 参数 `source`：脚本源码。
+- 参数 `output`：JSON 结果（成功写回）。
+- 参数 `error`：失败时的诊断文本（成功时清空）。
+- 参数 `printed`：可选：接收脚本 print 输出。
+- 返回：执行成功返回 true。
+#### `ScriptBridge::Installed`（方法）
+
+```cpp
+bool Installed() const noexcept
+```
+
+是否已安装宿主函数。
+
+- 返回：已安装返回 true。
+#### `ScriptBridge::Tools`（方法）
+
+```cpp
+ToolRegistry& Tools() noexcept
+```
+
+关联的工具注册表。
+
+- 返回：注册表引用。
+#### `ScriptBridge::Engine`（方法）
+
+```cpp
+Scripting::ScriptEngine& Engine() noexcept
+```
+
+关联的脚本引擎。
+
+- 返回：引擎引用。
+## Extension/Agent/ScriptTool.h
+
+#### `ScriptTool`（类型）
+
+```cpp
+class ScriptTool final {
+```
+
+脚本执行工具的注册与执行辅助。
+
+#### `ScriptTool::LanguageName`（方法）
+
+```cpp
+static String LanguageName(Scripting::ScriptLanguage language)
+```
+
+语言枚举转工具参数文本。
+
+- 参数 `language`：语言。
+- 返回：js/ts/lua/bf。
+#### `ScriptTool::ParseLanguage`（方法）
+
+```cpp
+static bool ParseLanguage(const StringView& text, Scripting::ScriptLanguage& language)
+```
+
+工具参数文本转语言枚举。
+
+- 参数 `text`：js/ts/lua/bf（大小写不敏感）。
+- 参数 `language`：解析结果。
+- 返回：识别成功返回 true。
+#### `ScriptTool::Execute`（方法）
+
+```cpp
+static String Execute(Scripting::ScriptEngine& engine, Scripting::ScriptLanguage language, const String& source, const String& argumentsJson)
+```
+
+执行脚本并生成标准结果 JSON。
+
+- 参数 `engine`：复用的脚本引擎。
+- 参数 `language`：语言。
+- 参数 `source`：源码。
+- 参数 `argumentsJson`：JSON 对象文本（空 = 无参数）。
+- 返回：结果 JSON 文本。
+#### `ScriptTool::Register`（方法）
+
+```cpp
+static bool Register(ToolRegistry& registry, Scripting::ScriptEngine& engine, const String& name = String("run_script"))
+```
+
+注册 run_script 工具。
+
+- 参数 `registry`：目标注册表。
+- 参数 `engine`：执行脚本的引擎。
+- 参数 `name`：工具名（默认 run_script）。
+- 返回：注册成功返回 true；同名已存在返回 false。
+## Extension/Agent/UtilityTools.h
+
+#### `UtilityTools`（类型）
+
+```cpp
+class UtilityTools final {
+```
+
+把 Extension 工具模块注册为 Agent 工具。
+
+#### `UtilityTools::RegisterSlugify`（方法）
+
+```cpp
+static bool RegisterSlugify(ToolRegistry& registry)
+```
+
+注册 "slugify"：生成 URL 别名。
+
+- 参数 `registry`：目标注册表。
+- 返回：注册成功返回 true。
+#### `UtilityTools::RegisterMaskSecret`（方法）
+
+```cpp
+static bool RegisterMaskSecret(ToolRegistry& registry)
+```
+
+注册 "mask_secret"：按类型脱敏敏感信息。
+
+- 参数 `registry`：目标注册表。
+- 返回：注册成功返回 true。
+#### `UtilityTools::RegisterRenderTemplate`（方法）
+
+```cpp
+static bool RegisterRenderTemplate(ToolRegistry& registry)
+```
+
+注册 "render_template"：用 JSON 变量渲染模板。
+
+- 参数 `registry`：目标注册表。
+- 返回：注册成功返回 true。
+#### `UtilityTools::RegisterJsonDiff`（方法）
+
+```cpp
+static bool RegisterJsonDiff(ToolRegistry& registry)
+```
+
+注册 "json_diff"：生成 RFC 6902 Patch。
+
+- 参数 `registry`：目标注册表。
+- 返回：注册成功返回 true。
+#### `UtilityTools::RegisterAll`（方法）
+
+```cpp
+static bool RegisterAll(ToolRegistry& registry)
+```
+
+注册全部扩展工具。
+
+- 参数 `registry`：目标注册表。
+- 返回：全部注册成功返回 true（同名冲突不覆盖原处理器）。

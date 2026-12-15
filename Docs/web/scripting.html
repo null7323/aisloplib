@@ -20,6 +20,8 @@
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html" class="active">脚本</a>
+<a href="extensions.html">扩展</a>
+<a href="extensions.html">扩展</a>
 <div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
@@ -143,7 +145,7 @@ engine.RegisterFunction(StringView(&quot;sum&quot;), total);</code></pre>
 <ul><li>脚本只能看到显式注册的宿主函数与全局变量。</li><li>每个宿主函数自行决定参数校验；<code>BindFunction</code> 会检查参数个数。</li><li>脚本数组/对象是运行时池中的句柄，宿主取用应通过 <code>Interop</code>，不要长期持有裸指针。</li><li>绑定到 GUI 的脚本回调必须考虑控件生命周期：<code>XamlBinding</code> 已接入 <code>Destroying</code>。</li></ul>
 <h2 id="8-内省与调试">8. 内省与调试</h2>
 <ul><li><code>ScriptEngine::Functions()</code> / <code>Globals()</code>（按版本命名）用于列出可调用项。</li><li><code>Disassembler::Dump(module)</code> 输出可读指令。</li><li><code>ScriptResult::Diagnostics</code> 保留编译期行列号与消息。</li></ul></article>
-    <nav class="pager"><a class="prev" href="gui.html"><small>上一页</small>‹ GUI</a><a class="next" href="build.html"><small>下一页</small>构建与测试 ›</a></nav>
+    <nav class="pager"><a class="prev" href="gui.html"><small>上一页</small>‹ GUI</a><a class="next" href="extensions.html"><small>下一页</small>扩展 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

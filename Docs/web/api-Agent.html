@@ -20,6 +20,8 @@
 <a href="modules.html">模块</a>
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
+<a href="extensions.html">扩展</a>
+<a href="extensions.html">扩展</a>
 <div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
@@ -91,16 +93,16 @@
     <article><h1 id="asl-api-参考--agent">ASL API 参考 · Agent</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>20</td></tr>
-<tr><td>类型 / 别名</td><td>40</td></tr>
-<tr><td>方法 / 函数</td><td>162</td></tr>
+<tr><td>头文件</td><td>24</td></tr>
+<tr><td>类型 / 别名</td><td>43</td></tr>
+<tr><td>方法 / 函数</td><td>178</td></tr>
 <tr><td>字段</td><td>79</td></tr>
 <tr><td>枚举值</td><td>6</td></tr>
-<tr><td>符号总数</td><td>287</td></tr>
-<tr><td>已文档化</td><td>287</td></tr>
+<tr><td>符号总数</td><td>306</td></tr>
+<tr><td>已文档化</td><td>306</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Agent/Agent.h</code></li><li><code>ASL/Agent/AgentClient.h</code></li><li><code>ASL/Agent/AgentLoop.h</code></li><li><code>ASL/Agent/AgentMetrics.h</code></li><li><code>ASL/Agent/AgentSession.h</code></li><li><code>ASL/Agent/AiClients.h</code></li><li><code>ASL/Agent/BuiltinTools.h</code></li><li><code>ASL/Agent/ClientAdapter.h</code></li><li><code>ASL/Agent/JsonSchemaValidator.h</code></li><li><code>ASL/Agent/PromptBuilder.h</code></li><li><code>ASL/Agent/RequestBuilder.h</code></li><li><code>ASL/Agent/RetryChat.h</code></li><li><code>ASL/Agent/SseParser.h</code></li><li><code>ASL/Agent/StreamingToolCalls.h</code></li><li><code>ASL/Agent/SystemTools.h</code></li><li><code>ASL/Agent/TokenBudget.h</code></li><li><code>ASL/Agent/ToolHelpers.h</code></li><li><code>ASL/Agent/ToolRegistry.h</code></li><li><code>ASL/Agent/ToolSandbox.h</code></li><li><code>ASL/Agent/ToolSchema.h</code></li></ul>
+<ul><li><code>ASL/Agent/Agent.h</code></li><li><code>ASL/Agent/AgentClient.h</code></li><li><code>ASL/Agent/AgentLoop.h</code></li><li><code>ASL/Agent/AgentMetrics.h</code></li><li><code>ASL/Agent/AgentSession.h</code></li><li><code>ASL/Agent/AiClients.h</code></li><li><code>ASL/Agent/BuiltinTools.h</code></li><li><code>ASL/Agent/ClientAdapter.h</code></li><li><code>ASL/Agent/JsonSchemaValidator.h</code></li><li><code>ASL/Agent/PromptBuilder.h</code></li><li><code>ASL/Agent/RequestBuilder.h</code></li><li><code>ASL/Agent/RetryChat.h</code></li><li><code>ASL/Agent/SseParser.h</code></li><li><code>ASL/Agent/StreamingToolCalls.h</code></li><li><code>ASL/Agent/SystemTools.h</code></li><li><code>ASL/Agent/TokenBudget.h</code></li><li><code>ASL/Agent/ToolHelpers.h</code></li><li><code>ASL/Agent/ToolRegistry.h</code></li><li><code>ASL/Agent/ToolSandbox.h</code></li><li><code>ASL/Agent/ToolSchema.h</code></li><li><code>Extension/Agent/Agent.h</code></li><li><code>Extension/Agent/ScriptBridge.h</code></li><li><code>Extension/Agent/ScriptTool.h</code></li><li><code>Extension/Agent/UtilityTools.h</code></li></ul>
 <h2 id="asl-agent-agentclienth">ASL/Agent/AgentClient.h</h2>
 <h4 id="agentclient类型"><code>AgentClient</code>（类型）</h4>
 <pre><code class="language-cpp">class AgentClient final {</code></pre>
@@ -1128,7 +1130,82 @@
 <h4 id="toolschematypename方法"><code>ToolSchema::TypeName</code>（方法）</h4>
 <pre><code class="language-cpp">static StringView TypeName(ValueType type) noexcept</code></pre>
 <p>返回类型名：string / integer / number / boolean / array / object。</p>
-<ul><li>参数 <code>type</code>：取值类型。</li><li>返回：对应的类型名视图。</li></ul></article>
+<ul><li>参数 <code>type</code>：取值类型。</li><li>返回：对应的类型名视图。</li></ul>
+<h2 id="extension-agent-scriptbridgeh">Extension/Agent/ScriptBridge.h</h2>
+<h4 id="scriptbridge类型"><code>ScriptBridge</code>（类型）</h4>
+<pre><code class="language-cpp">class ScriptBridge final {</code></pre>
+<p>把工具注册表暴露给脚本引擎的桥接器。</p>
+<h4 id="scriptbridgescriptbridge方法"><code>ScriptBridge::ScriptBridge</code>（方法）</h4>
+<pre><code class="language-cpp">ScriptBridge(ToolRegistry&amp; registry, Scripting::ScriptEngine&amp; engine) noexcept : registry_(&amp;registry), engine_(&amp;engine)</code></pre>
+<p>构造桥接器（不立即注册函数）。</p>
+<ul><li>参数 <code>registry</code>：工具注册表（须比脚本引擎活得久）。</li><li>参数 <code>engine</code>：脚本引擎。</li></ul>
+<h4 id="scriptbridgeinstall方法"><code>ScriptBridge::Install</code>（方法）</h4>
+<pre><code class="language-cpp">void Install()</code></pre>
+<p>安装脚本宿主函数（重复调用无副作用）。</p>
+<h4 id="scriptbridgetrycalltool方法"><code>ScriptBridge::TryCallTool</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryCallTool(const StringView&amp; name, const String&amp; argsJson, String&amp; result, String* error = nullptr) const</code></pre>
+<p>宿主侧执行工具并解析 JSON 实参。</p>
+<ul><li>参数 <code>name</code>：工具名。</li><li>参数 <code>argsJson</code>：JSON 对象文本。</li><li>参数 <code>result</code>：结果文本（成功写回）。</li><li>参数 <code>error</code>：失败原因（可选）。</li><li>返回：工具存在且执行成功返回 true。</li></ul>
+<h4 id="scriptbridgerunscript方法"><code>ScriptBridge::RunScript</code>（方法）</h4>
+<pre><code class="language-cpp">bool RunScript(Scripting::ScriptLanguage language, const String&amp; source, Serialization::JsonValue&amp; output, String&amp; error, String* printed = nullptr) const</code></pre>
+<p>执行脚本并把返回值转成 JSON 值。</p>
+<ul><li>参数 <code>language</code>：脚本语言。</li><li>参数 <code>source</code>：脚本源码。</li><li>参数 <code>output</code>：JSON 结果（成功写回）。</li><li>参数 <code>error</code>：失败时的诊断文本（成功时清空）。</li><li>参数 <code>printed</code>：可选：接收脚本 print 输出。</li><li>返回：执行成功返回 true。</li></ul>
+<h4 id="scriptbridgeinstalled方法"><code>ScriptBridge::Installed</code>（方法）</h4>
+<pre><code class="language-cpp">bool Installed() const noexcept</code></pre>
+<p>是否已安装宿主函数。</p>
+<ul><li>返回：已安装返回 true。</li></ul>
+<h4 id="scriptbridgetools方法"><code>ScriptBridge::Tools</code>（方法）</h4>
+<pre><code class="language-cpp">ToolRegistry&amp; Tools() noexcept</code></pre>
+<p>关联的工具注册表。</p>
+<ul><li>返回：注册表引用。</li></ul>
+<h4 id="scriptbridgeengine方法"><code>ScriptBridge::Engine</code>（方法）</h4>
+<pre><code class="language-cpp">Scripting::ScriptEngine&amp; Engine() noexcept</code></pre>
+<p>关联的脚本引擎。</p>
+<ul><li>返回：引擎引用。</li></ul>
+<h2 id="extension-agent-scripttoolh">Extension/Agent/ScriptTool.h</h2>
+<h4 id="scripttool类型"><code>ScriptTool</code>（类型）</h4>
+<pre><code class="language-cpp">class ScriptTool final {</code></pre>
+<p>脚本执行工具的注册与执行辅助。</p>
+<h4 id="scripttoollanguagename方法"><code>ScriptTool::LanguageName</code>（方法）</h4>
+<pre><code class="language-cpp">static String LanguageName(Scripting::ScriptLanguage language)</code></pre>
+<p>语言枚举转工具参数文本。</p>
+<ul><li>参数 <code>language</code>：语言。</li><li>返回：js/ts/lua/bf。</li></ul>
+<h4 id="scripttoolparselanguage方法"><code>ScriptTool::ParseLanguage</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ParseLanguage(const StringView&amp; text, Scripting::ScriptLanguage&amp; language)</code></pre>
+<p>工具参数文本转语言枚举。</p>
+<ul><li>参数 <code>text</code>：js/ts/lua/bf（大小写不敏感）。</li><li>参数 <code>language</code>：解析结果。</li><li>返回：识别成功返回 true。</li></ul>
+<h4 id="scripttoolexecute方法"><code>ScriptTool::Execute</code>（方法）</h4>
+<pre><code class="language-cpp">static String Execute(Scripting::ScriptEngine&amp; engine, Scripting::ScriptLanguage language, const String&amp; source, const String&amp; argumentsJson)</code></pre>
+<p>执行脚本并生成标准结果 JSON。</p>
+<ul><li>参数 <code>engine</code>：复用的脚本引擎。</li><li>参数 <code>language</code>：语言。</li><li>参数 <code>source</code>：源码。</li><li>参数 <code>argumentsJson</code>：JSON 对象文本（空 = 无参数）。</li><li>返回：结果 JSON 文本。</li></ul>
+<h4 id="scripttoolregister方法"><code>ScriptTool::Register</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Register(ToolRegistry&amp; registry, Scripting::ScriptEngine&amp; engine, const String&amp; name = String(&quot;run_script&quot;))</code></pre>
+<p>注册 run_script 工具。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>engine</code>：执行脚本的引擎。</li><li>参数 <code>name</code>：工具名（默认 run_script）。</li><li>返回：注册成功返回 true；同名已存在返回 false。</li></ul>
+<h2 id="extension-agent-utilitytoolsh">Extension/Agent/UtilityTools.h</h2>
+<h4 id="utilitytools类型"><code>UtilityTools</code>（类型）</h4>
+<pre><code class="language-cpp">class UtilityTools final {</code></pre>
+<p>把 Extension 工具模块注册为 Agent 工具。</p>
+<h4 id="utilitytoolsregisterslugify方法"><code>UtilityTools::RegisterSlugify</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterSlugify(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "slugify"：生成 URL 别名。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true。</li></ul>
+<h4 id="utilitytoolsregistermasksecret方法"><code>UtilityTools::RegisterMaskSecret</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterMaskSecret(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "mask_secret"：按类型脱敏敏感信息。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true。</li></ul>
+<h4 id="utilitytoolsregisterrendertemplate方法"><code>UtilityTools::RegisterRenderTemplate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterRenderTemplate(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "render_template"：用 JSON 变量渲染模板。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true。</li></ul>
+<h4 id="utilitytoolsregisterjsondiff方法"><code>UtilityTools::RegisterJsonDiff</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterJsonDiff(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "json_diff"：生成 RFC 6902 Patch。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true。</li></ul>
+<h4 id="utilitytoolsregisterall方法"><code>UtilityTools::RegisterAll</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterAll(ToolRegistry&amp; registry)</code></pre>
+<p>注册全部扩展工具。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：全部注册成功返回 true（同名冲突不覆盖原处理器）。</li></ul></article>
     
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
