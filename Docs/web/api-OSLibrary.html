@@ -90,16 +90,16 @@
     <article><h1 id="asl-api-参考--oslibrary">ASL API 参考 · OSLibrary</h1>
 <blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>28</td></tr>
-<tr><td>类型 / 别名</td><td>96</td></tr>
-<tr><td>方法 / 函数</td><td>431</td></tr>
-<tr><td>字段</td><td>208</td></tr>
+<tr><td>头文件</td><td>29</td></tr>
+<tr><td>类型 / 别名</td><td>100</td></tr>
+<tr><td>方法 / 函数</td><td>448</td></tr>
+<tr><td>字段</td><td>217</td></tr>
 <tr><td>枚举值</td><td>236</td></tr>
-<tr><td>符号总数</td><td>971</td></tr>
-<tr><td>已文档化</td><td>971</td></tr>
+<tr><td>符号总数</td><td>1001</td></tr>
+<tr><td>已文档化</td><td>1001</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/OSLibrary/OSLibrary.h</code></li><li><code>ASL/OSLibrary/Windows/Certificates.h</code></li><li><code>ASL/OSLibrary/Windows/Clipboard.h</code></li><li><code>ASL/OSLibrary/Windows/ConsoleScreen.h</code></li><li><code>ASL/OSLibrary/Windows/Debugger.h</code></li><li><code>ASL/OSLibrary/Windows/Dialogs.h</code></li><li><code>ASL/OSLibrary/Windows/Environment.h</code></li><li><code>ASL/OSLibrary/Windows/Error.h</code></li><li><code>ASL/OSLibrary/Windows/FileVersion.h</code></li><li><code>ASL/OSLibrary/Windows/Handles.h</code></li><li><code>ASL/OSLibrary/Windows/InputDevices.h</code></li><li><code>ASL/OSLibrary/Windows/KernelObjects.h</code></li><li><code>ASL/OSLibrary/Windows/Memory.h</code></li><li><code>ASL/OSLibrary/Windows/Modules.h</code></li><li><code>ASL/OSLibrary/Windows/NamedPipe.h</code></li><li><code>ASL/OSLibrary/Windows/NetworkInterfaces.h</code></li><li><code>ASL/OSLibrary/Windows/ProcessMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Processes.h</code></li><li><code>ASL/OSLibrary/Windows/Registry.h</code></li><li><code>ASL/OSLibrary/Windows/Services.h</code></li><li><code>ASL/OSLibrary/Windows/SharedMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Shell.h</code></li><li><code>ASL/OSLibrary/Windows/SyncWait.h</code></li><li><code>ASL/OSLibrary/Windows/SystemInformation.h</code></li><li><code>ASL/OSLibrary/Windows/Volumes.h</code></li><li><code>ASL/OSLibrary/Windows/WindowsApi.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/Api.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h</code></li></ul>
+<ul><li><code>ASL/OSLibrary/OSLibrary.h</code></li><li><code>ASL/OSLibrary/Windows/Certificates.h</code></li><li><code>ASL/OSLibrary/Windows/Clipboard.h</code></li><li><code>ASL/OSLibrary/Windows/ConsoleScreen.h</code></li><li><code>ASL/OSLibrary/Windows/Debugger.h</code></li><li><code>ASL/OSLibrary/Windows/Dialogs.h</code></li><li><code>ASL/OSLibrary/Windows/Environment.h</code></li><li><code>ASL/OSLibrary/Windows/Error.h</code></li><li><code>ASL/OSLibrary/Windows/FileVersion.h</code></li><li><code>ASL/OSLibrary/Windows/Handles.h</code></li><li><code>ASL/OSLibrary/Windows/InputDevices.h</code></li><li><code>ASL/OSLibrary/Windows/KernelObjects.h</code></li><li><code>ASL/OSLibrary/Windows/Memory.h</code></li><li><code>ASL/OSLibrary/Windows/Modules.h</code></li><li><code>ASL/OSLibrary/Windows/NamedPipe.h</code></li><li><code>ASL/OSLibrary/Windows/NetworkInterfaces.h</code></li><li><code>ASL/OSLibrary/Windows/ProcessMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Processes.h</code></li><li><code>ASL/OSLibrary/Windows/Registry.h</code></li><li><code>ASL/OSLibrary/Windows/Services.h</code></li><li><code>ASL/OSLibrary/Windows/SharedMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Shell.h</code></li><li><code>ASL/OSLibrary/Windows/SyncWait.h</code></li><li><code>ASL/OSLibrary/Windows/SystemInformation.h</code></li><li><code>ASL/OSLibrary/Windows/Volumes.h</code></li><li><code>ASL/OSLibrary/Windows/Windowing.h</code></li><li><code>ASL/OSLibrary/Windows/WindowsApi.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/Api.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h</code></li></ul>
 <h2 id="asl-oslibrary-windows-certificatesh">ASL/OSLibrary/Windows/Certificates.h</h2>
 <h4 id="certificateinfo类型"><code>CertificateInfo</code>（类型）</h4>
 <pre><code class="language-cpp">struct CertificateInfo final {</code></pre>
@@ -3401,6 +3401,111 @@
 <pre><code class="language-cpp">static UInt64 GetFreeBytes(const String&amp; root)</code></pre>
 <p>卷的可用容量（字节）。</p>
 <ul><li>参数 <code>root</code>：根路径。</li><li>返回：可用容量；卷不可用时返回 0。</li></ul>
+<h2 id="asl-oslibrary-windows-windowingh">ASL/OSLibrary/Windows/Windowing.h</h2>
+<h4 id="windowrect类型"><code>WindowRect</code>（类型）</h4>
+<pre><code class="language-cpp">struct WindowRect final {</code></pre>
+<p>窗口矩形（屏幕坐标）。</p>
+<h4 id="windowrectx字段"><code>WindowRect::X</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 X</code></pre>
+<p>左上角 X。</p>
+<h4 id="windowrecty字段"><code>WindowRect::Y</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Y</code></pre>
+<p>左上角 Y。</p>
+<h4 id="windowrectwidth字段"><code>WindowRect::Width</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Width</code></pre>
+<p>宽度。</p>
+<h4 id="windowrectheight字段"><code>WindowRect::Height</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Height</code></pre>
+<p>高度。</p>
+<h4 id="windowhandle类型"><code>WindowHandle</code>（类型）</h4>
+<pre><code class="language-cpp">class WindowHandle final {</code></pre>
+<p>窗口句柄包装（不暴露 Win32 类型）。</p>
+<h4 id="windowhandlewindowhandle方法"><code>WindowHandle::WindowHandle</code>（方法）</h4>
+<pre><code class="language-cpp">WindowHandle() noexcept</code></pre>
+<p>默认构造空句柄。</p>
+<h4 id="windowhandlewindowhandle方法"><code>WindowHandle::WindowHandle</code>（方法）</h4>
+<pre><code class="language-cpp">explicit WindowHandle(void* value) noexcept : value(value)</code></pre>
+<p>从原生指针构造。</p>
+<ul><li>参数 <code>value</code>：原生句柄。</li></ul>
+<h4 id="windowhandleisvalid方法"><code>WindowHandle::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>句柄是否有效。</p>
+<h4 id="windowhandlenative方法"><code>WindowHandle::Native</code>（方法）</h4>
+<pre><code class="language-cpp">void* Native() const noexcept</code></pre>
+<p>原生句柄（仅在确认平台时使用）。</p>
+<h4 id="windowhandleoperator方法"><code>WindowHandle::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const WindowHandle&amp; other) const noexcept</code></pre>
+<p>相等比较。</p>
+<ul><li>参数 <code>other</code>：另一个句柄。</li><li>返回：相同返回 true。</li></ul>
+<h4 id="windowhandleoperator方法"><code>WindowHandle::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const WindowHandle&amp; other) const noexcept</code></pre>
+<p>不等比较。</p>
+<ul><li>参数 <code>other</code>：另一个句柄。</li><li>返回：不同返回 true。</li></ul>
+<h4 id="windowinfo类型"><code>WindowInfo</code>（类型）</h4>
+<pre><code class="language-cpp">struct WindowInfo final {</code></pre>
+<p>顶层窗口快照。</p>
+<h4 id="windowinfohandle字段"><code>WindowInfo::Handle</code>（字段）</h4>
+<pre><code class="language-cpp">WindowHandle Handle</code></pre>
+<p>窗口句柄。</p>
+<h4 id="windowinfotitle字段"><code>WindowInfo::Title</code>（字段）</h4>
+<pre><code class="language-cpp">String Title</code></pre>
+<p>窗口标题。</p>
+<h4 id="windowinfoclassname字段"><code>WindowInfo::ClassName</code>（字段）</h4>
+<pre><code class="language-cpp">String ClassName</code></pre>
+<p>窗口类名。</p>
+<h4 id="windowinforect字段"><code>WindowInfo::Rect</code>（字段）</h4>
+<pre><code class="language-cpp">WindowRect Rect</code></pre>
+<p>窗口矩形。</p>
+<h4 id="windowinfoisvisible字段"><code>WindowInfo::IsVisible</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsVisible = false</code></pre>
+<p>是否可见。</p>
+<h4 id="windowing类型"><code>Windowing</code>（类型）</h4>
+<pre><code class="language-cpp">class Windowing final {</code></pre>
+<p>顶层窗口查询与管理。</p>
+<h4 id="windowingforeground方法"><code>Windowing::Foreground</code>（方法）</h4>
+<pre><code class="language-cpp">static WindowHandle Foreground() noexcept</code></pre>
+<p>当前前台窗口。</p>
+<ul><li>返回：句柄；没有前台窗口时无效。</li></ul>
+<h4 id="windowingsetforeground方法"><code>Windowing::SetForeground</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SetForeground(WindowHandle handle) noexcept</code></pre>
+<p>把窗口置于前台。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="windowingfindbytitle方法"><code>Windowing::FindByTitle</code>（方法）</h4>
+<pre><code class="language-cpp">static WindowHandle FindByTitle(StringView title, bool exact = true) noexcept</code></pre>
+<p>按标题查找顶层窗口。</p>
+<ul><li>参数 <code>title</code>：标题文本。</li><li>参数 <code>exact</code>：是否要求完全一致；否则按子串匹配。</li><li>返回：找到的句柄。</li></ul>
+<h4 id="windowingfindbyclass方法"><code>Windowing::FindByClass</code>（方法）</h4>
+<pre><code class="language-cpp">static WindowHandle FindByClass(StringView className) noexcept</code></pre>
+<p>按窗口类名查找顶层窗口。</p>
+<ul><li>参数 <code>className</code>：类名（区分大小写）。</li><li>返回：找到的句柄。</li></ul>
+<h4 id="windowingenumeratetoplevel方法"><code>Windowing::EnumerateTopLevel</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;WindowInfo&gt; EnumerateTopLevel()</code></pre>
+<p>枚举全部顶层窗口。</p>
+<ul><li>返回：窗口快照列表（包含不可见窗口）。</li></ul>
+<h4 id="windowinggettitle方法"><code>Windowing::GetTitle</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetTitle(WindowHandle handle) noexcept</code></pre>
+<p>读取窗口标题。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：UTF-8 标题；失败返回空串。</li></ul>
+<h4 id="windowinggetclassname方法"><code>Windowing::GetClassName</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetClassName(WindowHandle handle) noexcept</code></pre>
+<p>读取窗口类名。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：UTF-8 类名；失败返回空串。</li></ul>
+<h4 id="windowinggetrect方法"><code>Windowing::GetRect</code>（方法）</h4>
+<pre><code class="language-cpp">static WindowRect GetRect(WindowHandle handle) noexcept</code></pre>
+<p>读取窗口矩形。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：矩形；失败返回全 0。</li></ul>
+<h4 id="windowingisvisible方法"><code>Windowing::IsVisible</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsVisible(WindowHandle handle) noexcept</code></pre>
+<p>窗口是否可见。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：可见返回 true。</li></ul>
+<h4 id="windowingshow方法"><code>Windowing::Show</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Show(WindowHandle handle, bool visible) noexcept</code></pre>
+<p>显示或隐藏窗口。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>参数 <code>visible</code>：是否显示。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="windowingclose方法"><code>Windowing::Close</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Close(WindowHandle handle) noexcept</code></pre>
+<p>请求窗口关闭（投递 WM_CLOSE，不强制终止）。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：投递成功返回 true。</li></ul>
 <h2 id="asl-oslibrary-windows-internal-apih">ASL/OSLibrary/Windows/Internal/Api.h</h2>
 <h4 id="nativehandle别名"><code>NativeHandle</code>（别名）</h4>
 <pre><code class="language-cpp">using NativeHandle = void*</code></pre>

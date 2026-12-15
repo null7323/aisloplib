@@ -35516,10 +35516,10 @@ UiRect PanelRect() const noexcept
 UiRect ButtonRect(Int32 index) const noexcept
 ```
 
-按钮矩形（下标 0=主、1=次、2=关闭）。
+可见按钮矩形（按下标 0..ButtonCount()-1 的排列顺序）。
 
-- 参数 `index`：按钮下标。
-- 返回：矩形；按钮不存在时宽高为 0。
+- 参数 `index`：可见按钮下标（非主/次/关闭的语义下标）。
+- 返回：矩形；越界或没有按钮时宽高为 0。
 #### `ContentDialog::MeasureOverride`（方法）
 
 ```cpp
@@ -35584,9 +35584,9 @@ Enter 主按钮、Escape 关闭、Tab 切换焦点按钮。
 void Activate(Int32 index)
 ```
 
-触发指定按钮的处理。
+触发指定语义按钮；该按钮隐藏时回退到首个可见按钮。
 
-- 参数 `index`：按钮下标。
+- 参数 `index`：语义下标（0=主、1=次、2=关闭）。
 ## ASL/Gui/GuiWinUIFlip.h
 
 #### `FlipView`（类型）

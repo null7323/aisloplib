@@ -361,6 +361,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Gui/GuiWinUIExtra.h"
         "ASL/Gui/GuiDocking.h"
         "ASL/OSLibrary/Windows/InputDevices.h"
+        "ASL/OSLibrary/Windows/Windowing.h"
         "ASL/Gui/GuiWinUIFlip.h"
         "ASL/Gui/GuiWinUIColor.h"
         "ASL/Gui/GuiWinUILayout.h"

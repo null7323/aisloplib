@@ -13840,8 +13840,8 @@
 <p>对话框面板矩形。</p>
 <h4 id="contentdialogbuttonrect方法"><code>ContentDialog::ButtonRect</code>（方法）</h4>
 <pre><code class="language-cpp">UiRect ButtonRect(Int32 index) const noexcept</code></pre>
-<p>按钮矩形（下标 0=主、1=次、2=关闭）。</p>
-<ul><li>参数 <code>index</code>：按钮下标。</li><li>返回：矩形；按钮不存在时宽高为 0。</li></ul>
+<p>可见按钮矩形（按下标 0..ButtonCount()-1 的排列顺序）。</p>
+<ul><li>参数 <code>index</code>：可见按钮下标（非主/次/关闭的语义下标）。</li><li>返回：矩形；越界或没有按钮时宽高为 0。</li></ul>
 <h4 id="contentdialogmeasureoverride方法"><code>ContentDialog::MeasureOverride</code>（方法）</h4>
 <pre><code class="language-cpp">UiSize MeasureOverride(const UiSize&amp; available) override</code></pre>
 <p>对话框铺满表面。</p>
@@ -13868,8 +13868,8 @@
 <ul><li>参数 <code>args</code>：键盘事件参数。</li><li>返回：已处理返回 true。</li></ul>
 <h4 id="contentdialogactivate方法"><code>ContentDialog::Activate</code>（方法）</h4>
 <pre><code class="language-cpp">void Activate(Int32 index)</code></pre>
-<p>触发指定按钮的处理。</p>
-<ul><li>参数 <code>index</code>：按钮下标。</li></ul>
+<p>触发指定语义按钮；该按钮隐藏时回退到首个可见按钮。</p>
+<ul><li>参数 <code>index</code>：语义下标（0=主、1=次、2=关闭）。</li></ul>
 <h2 id="asl-gui-guiwinuifliph">ASL/Gui/GuiWinUIFlip.h</h2>
 <h4 id="flipview类型"><code>FlipView</code>（类型）</h4>
 <pre><code class="language-cpp">class FlipView final : public UiElement {</code></pre>

@@ -89,6 +89,18 @@
   <main id="content">
     <article><h1 id="近期变更摘要">近期变更摘要</h1>
 <p>完整逐批记录（含验证数字、根因分析）见仓库根目录 <code>PROGRESS.md</code>。</p>
+<h2 id="第-598-批2026-12-15">第 598 批（2026-12-15）</h2>
+<ul><li>修 bug：<code>ContentDialog</code> 隐藏主/次按钮时，可见按钮槽位与键盘 Enter 结果错位；</li></ul>
+<p>现在按可见序列映射，Enter 触发首个可见按钮。</p>
+<ul><li>优化：<code>SelectableTextBlock::CharOffsetX</code> / <code>IndexAtX</code> 改为单遍累加，避免 O(n²)。</li><li>扩充：<code>OSLibrary/Windows/Windowing.h</code> 提供前台窗口、标题/类名、矩形、</li></ul>
+<p>枚举、显示/隐藏与请求关闭；非 Windows 平台安全空实现。</p>
+<ul><li>Round598 覆盖隐藏按钮、字符命中一致性、窗口查询安全（3 小节）。</li></ul>
+<h2 id="第-598-批2026-12-15">第 598 批（2026-12-15）</h2>
+<ul><li>修 bug：<code>ContentDialog</code> 隐藏主/次按钮时，可见按钮槽位与键盘 Enter 结果错位；</li></ul>
+<p>现在按可见序列映射，Enter 触发首个可见按钮。</p>
+<ul><li>优化：<code>SelectableTextBlock::CharOffsetX</code> / <code>IndexAtX</code> 改为单遍累加，避免 O(n²)。</li><li>扩充：<code>OSLibrary/Windows/Windowing.h</code> 提供前台窗口、标题/类名、矩形、</li></ul>
+<p>枚举、显示/隐藏与请求关闭；非 Windows 平台安全空实现。</p>
+<ul><li>Round598 覆盖隐藏按钮、字符命中一致性、窗口查询安全（3 小节）。</li></ul>
 <h2 id="第-597-批2026-12-15">第 597 批（2026-12-15）</h2>
 <ul><li>仓库名称统一为 <strong>AISlopLibrary</strong>（跟踪文件全量替换）。</li><li>新增 <code>ContentDialog</code>：模态遮罩、三按钮、结果枚举、Show/Hide、键盘快捷与 XAML 映射。</li><li>Round597 覆盖显示/结果、按钮与关闭通知、遮罩渲染、XAML（4 小节）。</li></ul>
 <h2 id="第-597-批2026-12-15">第 597 批（2026-12-15）</h2>

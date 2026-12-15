@@ -2875,8 +2875,13 @@ namespace ASL::Gui
         {
             if (index == 0 || Text.IsEmpty()) { return 0; }
             const SizeType count = index < Text.Length() ? index : Text.Length();
-            return GuiFontMetrics::MeasureWidth(
-                StringView(Text.Data(), count), FontScale);
+            Int32 offset = 0;
+            for (SizeType position = 0; position < count; ++position)
+            {
+                offset += GuiFontMetrics::MeasureWidth(
+                    StringView(Text.Data() + position, 1), FontScale);
+            }
+            return offset;
         }
 
         /// <summary>像素 X 对应的字符下标。</summary>
@@ -2884,10 +2889,14 @@ namespace ASL::Gui
         /// <returns>字符下标。</returns>
         [[nodiscard]] SizeType IndexAtX(Int32 x) const noexcept
         {
-            if (x <= 0) { return 0; }
-            for (SizeType index = 1; index <= Text.Length(); ++index)
+            if (x <= 0 || Text.IsEmpty()) { return 0; }
+            // 单次线性扫描：CharOffsetX 每次重新测前缀是 O(n^2)，这里只测当前字符
+            Int32 offset = 0;
+            for (SizeType index = 0; index < Text.Length(); ++index)
             {
-                if (CharOffsetX(index) > x) { return index - 1; }
+                offset += GuiFontMetrics::MeasureWidth(
+                    StringView(Text.Data() + index, 1), FontScale);
+                if (offset > x) { return index; }
             }
             return Text.Length();
         }
@@ -3103,14 +3112,14 @@ namespace ASL::Gui
             return UiRect(x, y, width, height);
         }
 
-        /// <summary>按钮矩形（下标 0=主、1=次、2=关闭）。</summary>
-        /// <param name="index">按钮下标。</param>
-        /// <returns>矩形；按钮不存在时宽高为 0。</returns>
+        /// <summary>可见按钮矩形（按下标 0..ButtonCount()-1 的排列顺序）。</summary>
+        /// <param name="index">可见按钮下标（非主/次/关闭的语义下标）。</param>
+        /// <returns>矩形；越界或没有按钮时宽高为 0。</returns>
         [[nodiscard]] UiRect ButtonRect(Int32 index) const noexcept
         {
             const UiRect panel = PanelRect();
             const Int32 count = ButtonCount();
-            if (count == 0 || index >= count) { return UiRect(); }
+            if (count <= 0 || index < 0 || index >= count) { return UiRect(); }
             const Int32 buttonWidth = panel.Width / (count + 1);
             const Int32 height = ButtonHeight > 0 ? ButtonHeight : 1;
             const Int32 y = panel.Y + panel.Height - height - 10;
@@ -3157,9 +3166,9 @@ namespace ASL::Gui
                 content->RenderSelfAndChildren(context);
                 context.PopClip();
             }
-            DrawButton(context, 0, PrimaryButtonText, PrimaryButtonBackground);
-            DrawButton(context, 1, SecondaryButtonText, Background);
-            DrawButton(context, 2, CloseButtonText, Background);
+            DrawButton(context, VisibleSlot(0), PrimaryButtonText, PrimaryButtonBackground);
+            DrawButton(context, VisibleSlot(1), SecondaryButtonText, Background);
+            DrawButton(context, VisibleSlot(2), CloseButtonText, Background);
         }
 
         /// <summary>打开时吞掉整个表面的命中（模态）。</summary>
@@ -3176,10 +3185,10 @@ namespace ASL::Gui
         bool OnMousePressed(const MouseButtonEventArgs& args) override
         {
             if (!IsOpen || args.Button != UiMouseButton::Left) { return IsOpen; }
-            for (Int32 index = 0; index < ButtonCount(); ++index)
+            for (Int32 slot = 0; slot < ButtonCount(); ++slot)
             {
-                if (!ButtonRect(index).Contains(args.Position)) { continue; }
-                Activate(index);
+                if (!ButtonRect(slot).Contains(args.Position)) { continue; }
+                Activate(KindAtSlot(slot));
                 return true;
             }
             return true;   // 模态：吞掉面板外部点击
@@ -3193,7 +3202,7 @@ namespace ASL::Gui
             if (!IsOpen) { return false; }
             if (args.Key == UiKey::Enter)
             {
-                if (ButtonCount() > 0) { Activate(0); }
+                if (ButtonCount() > 0) { Activate(KindAtSlot(0)); }
                 return true;
             }
             if (args.Key == UiKey::Escape)
@@ -3213,16 +3222,20 @@ namespace ASL::Gui
             return true;
         }
 
-        /// <summary>触发指定按钮的处理。</summary>
-        /// <param name="index">按钮下标。</param>
+        /// <summary>触发指定语义按钮；该按钮隐藏时回退到首个可见按钮。</summary>
+        /// <param name="index">语义下标（0=主、1=次、2=关闭）。</param>
         void Activate(Int32 index)
         {
-            if (index == 0)
+            const Int32 kind = VisibleSlot(index) < 0
+                                   ? KindAtSlot(0)
+                                   : index;
+            if (kind < 0) { return; }
+            if (kind == 0)
             {
                 (void)PrimaryButtonClick.Invoke(*this);
                 Hide(DialogResult::Primary);
             }
-            else if (index == 1)
+            else if (kind == 1)
             {
                 (void)SecondaryButtonClick.Invoke(*this);
                 Hide(DialogResult::Secondary);
@@ -3234,6 +3247,41 @@ namespace ASL::Gui
         }
 
     private:
+        /// <summary>语义按钮在可见序列中的下标（-1 = 隐藏）。</summary>
+        [[nodiscard]] Int32 VisibleSlot(Int32 kind) const noexcept
+        {
+            if (kind == 0) { return PrimaryButtonText.IsEmpty() ? -1 : 0; }
+            if (kind == 1)
+            {
+                return SecondaryButtonText.IsEmpty()
+                           ? -1
+                           : (PrimaryButtonText.IsEmpty() ? 0 : 1);
+            }
+            if (kind == 2)
+            {
+                if (CloseButtonText.IsEmpty()) { return -1; }
+                return ButtonCount() - 1;
+            }
+            return -1;
+        }
+
+        /// <summary>可见槽位对应的语义下标。</summary>
+        [[nodiscard]] Int32 KindAtSlot(Int32 slot) const noexcept
+        {
+            if (slot < 0 || slot >= ButtonCount()) { return -1; }
+            if (!PrimaryButtonText.IsEmpty())
+            {
+                if (slot == 0) { return 0; }
+                --slot;
+            }
+            if (!SecondaryButtonText.IsEmpty())
+            {
+                if (slot == 0) { return 1; }
+                --slot;
+            }
+            return 2;
+        }
+
         [[nodiscard]] Int32 ButtonCount() const noexcept
         {
             Int32 count = 0;

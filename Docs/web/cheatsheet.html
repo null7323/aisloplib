@@ -178,6 +178,26 @@ list.ScrollToItem(500);</code></pre>
 &lt;DropDownButton Text=&quot;菜单&quot; IsOpen=&quot;True&quot;/&gt;
 &lt;ItemsRepeater ItemCount=&quot;40&quot;/&gt;
 &lt;TeachingTip Title=&quot;标题&quot; Subtitle=&quot;正文&quot; IsOpen=&quot;True&quot;/&gt;</code></pre>
+<h2 id="oslibrary窗口查询">OSLibrary：窗口查询</h2>
+<pre><code class="language-cpp">#include &quot;ASL/OSLibrary/Windows/Windowing.h&quot;
+
+namespace OS = ASL::OSLibrary::Windows;
+const OS::WindowHandle foreground = OS::Windowing::Foreground();
+const ASL::String title = OS::Windowing::GetTitle(foreground);
+for (const OS::WindowInfo&amp; info : OS::Windowing::EnumerateTopLevel())
+{
+    if (info.IsVisible) { /* 记录可见窗口 */ }
+}</code></pre>
+<h2 id="oslibrary窗口查询">OSLibrary：窗口查询</h2>
+<pre><code class="language-cpp">#include &quot;ASL/OSLibrary/Windows/Windowing.h&quot;
+
+namespace OS = ASL::OSLibrary::Windows;
+const OS::WindowHandle foreground = OS::Windowing::Foreground();
+const ASL::String title = OS::Windowing::GetTitle(foreground);
+for (const OS::WindowInfo&amp; info : OS::Windowing::EnumerateTopLevel())
+{
+    if (info.IsVisible) { /* 记录可见窗口 */ }
+}</code></pre>
 <h2 id="模态对话框">模态对话框</h2>
 <pre><code class="language-cpp">ASL::Gui::ContentDialog dialog;
 dialog.Title = ASL::String(&quot;确认删除&quot;);

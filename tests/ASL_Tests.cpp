@@ -1234,6 +1234,7 @@ struct StreamServerJoinGuard final
 #include "Round595.inl"
 #include "Round596.inl"
 #include "Round597.inl"
+#include "Round598.inl"
 
 // ============================================================================
 //  Core —— Interning 与稀疏整数集合
@@ -55362,6 +55363,7 @@ int main()
     RunTest("TestRound595", TestRound595);
     RunTest("TestRound596", TestRound596);
     RunTest("TestRound597", TestRound597);
+    RunTest("TestRound598", TestRound598);
     RunTest("TestRound333", TestRound333);
     RunTest("TestRound334", TestRound334);
     RunTest("TestRound335", TestRound335);

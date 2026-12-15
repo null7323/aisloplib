@@ -22,4 +22,5 @@
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
     #include "Windows/WindowsApi.h"
     #include "Windows/InputDevices.h"
+    #include "Windows/Windowing.h"
 #endif

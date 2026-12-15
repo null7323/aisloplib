@@ -41,7 +41,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Net` | 75 | HTTP/1.1、HTTP/2、WebSocket、DNS、SMTP 等协议 |
 | `ASL/Network` | 10 | 套接字、地址、接口与抓包 |
 | `ASL/Numerics` | 52 | 大整数、定点/浮点、矩阵与多项式 |
-| `ASL/OSLibrary` | 28 | Windows 系统 API 封装（注册表、服务、进程、证书、键鼠输入） |
+| `ASL/OSLibrary` | 29 | Windows 系统 API 封装（注册表、服务、进程、证书、键鼠、窗口） |
 | `ASL/Reactive` | 4 | 可观察序列与操作符 |
 | `ASL/Reflection` | 10 | 类型信息、成员访问与序列化反射 |
 | `ASL/Resources` | 2 | 资源字典与本地化资源 |

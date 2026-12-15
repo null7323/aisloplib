@@ -2,6 +2,22 @@
 
 完整逐批记录（含验证数字、根因分析）见仓库根目录 `PROGRESS.md`。
 
+## 第 598 批（2026-12-15）
+- 修 bug：`ContentDialog` 隐藏主/次按钮时，可见按钮槽位与键盘 Enter 结果错位；
+  现在按可见序列映射，Enter 触发首个可见按钮。
+- 优化：`SelectableTextBlock::CharOffsetX` / `IndexAtX` 改为单遍累加，避免 O(n²)。
+- 扩充：`OSLibrary/Windows/Windowing.h` 提供前台窗口、标题/类名、矩形、
+  枚举、显示/隐藏与请求关闭；非 Windows 平台安全空实现。
+- Round598 覆盖隐藏按钮、字符命中一致性、窗口查询安全（3 小节）。
+
+## 第 598 批（2026-12-15）
+- 修 bug：`ContentDialog` 隐藏主/次按钮时，可见按钮槽位与键盘 Enter 结果错位；
+  现在按可见序列映射，Enter 触发首个可见按钮。
+- 优化：`SelectableTextBlock::CharOffsetX` / `IndexAtX` 改为单遍累加，避免 O(n²)。
+- 扩充：`OSLibrary/Windows/Windowing.h` 提供前台窗口、标题/类名、矩形、
+  枚举、显示/隐藏与请求关闭；非 Windows 平台安全空实现。
+- Round598 覆盖隐藏按钮、字符命中一致性、窗口查询安全（3 小节）。
+
 ## 第 597 批（2026-12-15）
 - 仓库名称统一为 **AISlopLibrary**（跟踪文件全量替换）。
 - 新增 `ContentDialog`：模态遮罩、三按钮、结果枚举、Show/Hide、键盘快捷与 XAML 映射。

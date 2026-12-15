@@ -7,8 +7,6 @@ ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：53 个分域�
 
 仓库地址：<https://github.com/null7323/aisloplib.git>
 
-仓库地址：<https://github.com/null7323/aisloplib.git>
-
 ## 快速开始
 
 ```cpp

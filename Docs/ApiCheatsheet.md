@@ -129,6 +129,34 @@ list.ScrollToItem(500);
 <TeachingTip Title="标题" Subtitle="正文" IsOpen="True"/>
 ```
 
+## OSLibrary：窗口查询
+
+```cpp
+#include "ASL/OSLibrary/Windows/Windowing.h"
+
+namespace OS = ASL::OSLibrary::Windows;
+const OS::WindowHandle foreground = OS::Windowing::Foreground();
+const ASL::String title = OS::Windowing::GetTitle(foreground);
+for (const OS::WindowInfo& info : OS::Windowing::EnumerateTopLevel())
+{
+    if (info.IsVisible) { /* 记录可见窗口 */ }
+}
+```
+
+## OSLibrary：窗口查询
+
+```cpp
+#include "ASL/OSLibrary/Windows/Windowing.h"
+
+namespace OS = ASL::OSLibrary::Windows;
+const OS::WindowHandle foreground = OS::Windowing::Foreground();
+const ASL::String title = OS::Windowing::GetTitle(foreground);
+for (const OS::WindowInfo& info : OS::Windowing::EnumerateTopLevel())
+{
+    if (info.IsVisible) { /* 记录可见窗口 */ }
+}
+```
+
 ## 模态对话框
 
 ```cpp

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 96 |
-| 方法 / 函数 | 431 |
-| 字段 | 208 |
+| 头文件 | 29 |
+| 类型 / 别名 | 100 |
+| 方法 / 函数 | 448 |
+| 字段 | 217 |
 | 枚举值 | 236 |
-| 符号总数 | 971 |
-| 已文档化 | 971 |
+| 符号总数 | 1001 |
+| 已文档化 | 1001 |
 
 ## 头文件
 
@@ -39,6 +39,7 @@
 - `ASL/OSLibrary/Windows/SyncWait.h`
 - `ASL/OSLibrary/Windows/SystemInformation.h`
 - `ASL/OSLibrary/Windows/Volumes.h`
+- `ASL/OSLibrary/Windows/Windowing.h`
 - `ASL/OSLibrary/Windows/WindowsApi.h`
 - `ASL/OSLibrary/Windows/Internal/Api.h`
 - `ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h`
@@ -8589,6 +8590,275 @@ static UInt64 GetFreeBytes(const String& root)
 
 - 参数 `root`：根路径。
 - 返回：可用容量；卷不可用时返回 0。
+## ASL/OSLibrary/Windows/Windowing.h
+
+#### `WindowRect`（类型）
+
+```cpp
+struct WindowRect final {
+```
+
+窗口矩形（屏幕坐标）。
+
+#### `WindowRect::X`（字段）
+
+```cpp
+Int32 X
+```
+
+左上角 X。
+
+#### `WindowRect::Y`（字段）
+
+```cpp
+Int32 Y
+```
+
+左上角 Y。
+
+#### `WindowRect::Width`（字段）
+
+```cpp
+Int32 Width
+```
+
+宽度。
+
+#### `WindowRect::Height`（字段）
+
+```cpp
+Int32 Height
+```
+
+高度。
+
+#### `WindowHandle`（类型）
+
+```cpp
+class WindowHandle final {
+```
+
+窗口句柄包装（不暴露 Win32 类型）。
+
+#### `WindowHandle::WindowHandle`（方法）
+
+```cpp
+WindowHandle() noexcept
+```
+
+默认构造空句柄。
+
+#### `WindowHandle::WindowHandle`（方法）
+
+```cpp
+explicit WindowHandle(void* value) noexcept : value(value)
+```
+
+从原生指针构造。
+
+- 参数 `value`：原生句柄。
+#### `WindowHandle::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+句柄是否有效。
+
+#### `WindowHandle::Native`（方法）
+
+```cpp
+void* Native() const noexcept
+```
+
+原生句柄（仅在确认平台时使用）。
+
+#### `WindowHandle::operator`（方法）
+
+```cpp
+bool operator==(const WindowHandle& other) const noexcept
+```
+
+相等比较。
+
+- 参数 `other`：另一个句柄。
+- 返回：相同返回 true。
+#### `WindowHandle::operator`（方法）
+
+```cpp
+bool operator!=(const WindowHandle& other) const noexcept
+```
+
+不等比较。
+
+- 参数 `other`：另一个句柄。
+- 返回：不同返回 true。
+#### `WindowInfo`（类型）
+
+```cpp
+struct WindowInfo final {
+```
+
+顶层窗口快照。
+
+#### `WindowInfo::Handle`（字段）
+
+```cpp
+WindowHandle Handle
+```
+
+窗口句柄。
+
+#### `WindowInfo::Title`（字段）
+
+```cpp
+String Title
+```
+
+窗口标题。
+
+#### `WindowInfo::ClassName`（字段）
+
+```cpp
+String ClassName
+```
+
+窗口类名。
+
+#### `WindowInfo::Rect`（字段）
+
+```cpp
+WindowRect Rect
+```
+
+窗口矩形。
+
+#### `WindowInfo::IsVisible`（字段）
+
+```cpp
+bool IsVisible = false
+```
+
+是否可见。
+
+#### `Windowing`（类型）
+
+```cpp
+class Windowing final {
+```
+
+顶层窗口查询与管理。
+
+#### `Windowing::Foreground`（方法）
+
+```cpp
+static WindowHandle Foreground() noexcept
+```
+
+当前前台窗口。
+
+- 返回：句柄；没有前台窗口时无效。
+#### `Windowing::SetForeground`（方法）
+
+```cpp
+static bool SetForeground(WindowHandle handle) noexcept
+```
+
+把窗口置于前台。
+
+- 参数 `handle`：窗口句柄。
+- 返回：成功返回 true。
+#### `Windowing::FindByTitle`（方法）
+
+```cpp
+static WindowHandle FindByTitle(StringView title, bool exact = true) noexcept
+```
+
+按标题查找顶层窗口。
+
+- 参数 `title`：标题文本。
+- 参数 `exact`：是否要求完全一致；否则按子串匹配。
+- 返回：找到的句柄。
+#### `Windowing::FindByClass`（方法）
+
+```cpp
+static WindowHandle FindByClass(StringView className) noexcept
+```
+
+按窗口类名查找顶层窗口。
+
+- 参数 `className`：类名（区分大小写）。
+- 返回：找到的句柄。
+#### `Windowing::EnumerateTopLevel`（方法）
+
+```cpp
+static Collections::List<WindowInfo> EnumerateTopLevel()
+```
+
+枚举全部顶层窗口。
+
+- 返回：窗口快照列表（包含不可见窗口）。
+#### `Windowing::GetTitle`（方法）
+
+```cpp
+static String GetTitle(WindowHandle handle) noexcept
+```
+
+读取窗口标题。
+
+- 参数 `handle`：窗口句柄。
+- 返回：UTF-8 标题；失败返回空串。
+#### `Windowing::GetClassName`（方法）
+
+```cpp
+static String GetClassName(WindowHandle handle) noexcept
+```
+
+读取窗口类名。
+
+- 参数 `handle`：窗口句柄。
+- 返回：UTF-8 类名；失败返回空串。
+#### `Windowing::GetRect`（方法）
+
+```cpp
+static WindowRect GetRect(WindowHandle handle) noexcept
+```
+
+读取窗口矩形。
+
+- 参数 `handle`：窗口句柄。
+- 返回：矩形；失败返回全 0。
+#### `Windowing::IsVisible`（方法）
+
+```cpp
+static bool IsVisible(WindowHandle handle) noexcept
+```
+
+窗口是否可见。
+
+- 参数 `handle`：窗口句柄。
+- 返回：可见返回 true。
+#### `Windowing::Show`（方法）
+
+```cpp
+static bool Show(WindowHandle handle, bool visible) noexcept
+```
+
+显示或隐藏窗口。
+
+- 参数 `handle`：窗口句柄。
+- 参数 `visible`：是否显示。
+- 返回：成功返回 true。
+#### `Windowing::Close`（方法）
+
+```cpp
+static bool Close(WindowHandle handle) noexcept
+```
+
+请求窗口关闭（投递 WM_CLOSE，不强制终止）。
+
+- 参数 `handle`：窗口句柄。
+- 返回：投递成功返回 true。
 ## ASL/OSLibrary/Windows/Internal/Api.h
 
 #### `NativeHandle`（别名）
