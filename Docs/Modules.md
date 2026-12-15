@@ -61,7 +61,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 
 ## API 参考
 
-`tools/ApiDocGen.py` 扫描全部 1 424 个头文件（`ASL/` 与 `Extension/`）的 XML 注释，
+本地文档生成工具扫描全部头文件（`ASL/` 与 `Extension/`）的 XML 注释，
 为每个类型、方法、自由函数、公开字段与枚举值生成条目（摘要、参数、返回值、说明），输出：
 
 - [API 参考总索引](ApiReference.md)：模块/头文件/符号数量与文档覆盖率；

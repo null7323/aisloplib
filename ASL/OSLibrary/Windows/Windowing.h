@@ -339,6 +339,102 @@ namespace ASL::OSLibrary::Windows
 #endif
         }
 
+        /// <summary>最小化窗口。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool Minimize(WindowHandle handle) noexcept
+        {
+            return ShowState(handle, SW_MINIMIZE);
+        }
+
+        /// <summary>最大化窗口。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool Maximize(WindowHandle handle) noexcept
+        {
+            return ShowState(handle, SW_MAXIMIZE);
+        }
+
+        /// <summary>还原窗口（从最小化/最大化恢复）。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool Restore(WindowHandle handle) noexcept
+        {
+            return ShowState(handle, SW_RESTORE);
+        }
+
+        /// <summary>窗口是否最小化。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <returns>最小化返回 true。</returns>
+        [[nodiscard]] static bool IsMinimized(WindowHandle handle) noexcept
+        {
+#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
+            return handle.IsValid() &&
+                   ::IsIconic(static_cast<HWND>(handle.Native())) != 0;
+#else
+            (void)handle;
+            return false;
+#endif
+        }
+
+        /// <summary>窗口是否最大化。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <returns>最大化返回 true。</returns>
+        [[nodiscard]] static bool IsMaximized(WindowHandle handle) noexcept
+        {
+#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
+            return handle.IsValid() &&
+                   ::IsZoomed(static_cast<HWND>(handle.Native())) != 0;
+#else
+            (void)handle;
+            return false;
+#endif
+        }
+
+        /// <summary>设置/取消置顶。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <param name="topmost">是否置顶。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool SetTopmost(WindowHandle handle, bool topmost) noexcept
+        {
+#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
+            if (!handle.IsValid()) { return false; }
+            return ::SetWindowPos(static_cast<HWND>(handle.Native()),
+                                  topmost ? HWND_TOPMOST : HWND_NOTOPMOST,
+                                  0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE) != 0;
+#else
+            (void)handle;
+            (void)topmost;
+            return false;
+#endif
+        }
+
+        /// <summary>设置窗口标题。</summary>
+        /// <param name="handle">窗口句柄。</param>
+        /// <param name="title">UTF-8 标题。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool SetTitle(WindowHandle handle, StringView title) noexcept
+        {
+#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
+            if (!handle.IsValid()) { return false; }
+            const String text(title);
+            Collections::List<char16_t> units;
+            if (Text::Utf8Codec::ConvertUtf8ToUtf16(
+                    Collections::Span<const char>(text.Data(), text.Length()),
+                    units) != Text::ConversionResult::Success)
+            {
+                return false;
+            }
+            units.PushBack(u'\0');
+            return ::SetWindowTextW(static_cast<HWND>(handle.Native()),
+                                    reinterpret_cast<LPCWSTR>(units.Data())) != 0;
+#else
+            (void)handle;
+            (void)title;
+            return false;
+#endif
+        }
+
         /// <summary>请求窗口关闭（投递 WM_CLOSE，不强制终止）。</summary>
         /// <param name="handle">窗口句柄。</param>
         /// <returns>投递成功返回 true。</returns>
@@ -360,6 +456,19 @@ namespace ASL::OSLibrary::Windows
             bool Exact = true;
             HWND Result = nullptr;
         };
+
+        /// <summary>按 ShowWindow 命令切换窗口显示状态。</summary>
+        [[nodiscard]] static bool ShowState(WindowHandle handle, Int32 command) noexcept
+        {
+#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
+            if (!handle.IsValid()) { return false; }
+            return ::ShowWindow(static_cast<HWND>(handle.Native()), command) != 0;
+#else
+            (void)handle;
+            (void)command;
+            return false;
+#endif
+        }
 
         /// <summary>类名不能用 GetClassNameW(hwnd,nullptr,0) 查长度，须给固定缓冲。</summary>
         /// <param name="hwnd">窗口句柄。</param>

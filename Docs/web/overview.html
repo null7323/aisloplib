@@ -109,8 +109,7 @@ int main()
 <h2 id="web-浏览">Web 浏览</h2>
 <p><code>Docs/web/</code> 是零依赖静态站点：直接用浏览器打开 <code>Docs/web/index.html</code> 即可， 支持侧栏、全文搜索（Ctrl+K）、深浅色切换与移动端布局。</p>
 <p>修改 <code>Docs/*.md</code> 后重新生成：</p>
-<pre><code class="language-bash">python tools/ApiDocGen.py    # 从源码 XML 注释生成 Docs/api/*.md
-python Docs/build_site.py    # 生成 Docs/web 静态站点</code></pre>
+<pre><code class="language-bash">python Docs/build_site.py    # 生成 Docs/web 静态站点</code></pre>
 <h2 id="文档导航">文档导航</h2>
 <div class="table-wrap"><table><thead><tr><th>文档</th><th>内容</th></tr></thead><tbody>
 <tr><td><a href="Architecture.html">Architecture.md</a></td><td>分层、所有权、错误处理、平台抽象</td></tr>
@@ -125,8 +124,6 @@ python Docs/build_site.py    # 生成 Docs/web 静态站点</code></pre>
 </tbody></table></div>
 <h2 id="目录结构">目录结构</h2>
 <pre><code>ASL/                头文件（按分域目录组织）
-bench/              基准程序（每个文件一个场景）
-tools/              构建/检查辅助脚本
 Examples/           可运行示例源码（输出物不纳入版本库）
 Docs/               本目录（含 Web 静态站点）
 build.sh            单命令构建/检查/基准入口</code></pre></article>

@@ -115,8 +115,8 @@ Scripting                                 VM、语言前端、宿主绑定</code
 <h2 id="4-平台抽象">4. 平台抽象</h2>
 <ul><li><code>ASL/OSLibrary/Windows</code>：注册表、服务、进程、证书、版本信息。</li><li><code>ASL/Graphics</code>：D3D11/12、OpenGL、Vulkan、Metal 后端。</li><li>平台绑定可整体关闭：<code>-DASL_ENABLE_PLATFORM_BINDINGS=0</code>；</li></ul>
 <p>也可单独关闭 <code>ASL_ENABLE_DRAWING=0</code>、<code>ASL_ENABLE_MEDIA=0</code>。</p>
-<ul><li>引入 <code>&lt;windows.h&gt;</code> 的头必须在末尾 <code>#undef</code> 污染宏，<code>tools/CheckWindowsHeaders.py</code></li></ul>
-<p>会在 <code>build.sh check</code> 中强制校验。</p>
+<ul><li>引入 <code>&lt;windows.h&gt;</code> 的头必须在末尾 <code>#undef</code> 污染宏，<code>build.sh check</code> 会执行</li></ul>
+<p>头文件卫生与模块头自包含校验。</p>
 <h2 id="5-并发模型">5. 并发模型</h2>
 <ul><li><code>Threading</code> 提供线程池、任务、锁、原子与并发容器。</li><li>定时与调度在 <code>Timers</code>，时区/日历在 <code>Time</code>。</li><li>GUI 不是线程安全的：所有控件操作都应在 UI 线程；后台结果通过事件队列回投。</li></ul>
 <h2 id="6-序列化与兼容">6. 序列化与兼容</h2>

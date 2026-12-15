@@ -4,6 +4,20 @@
 
 ## 2026-12-15
 
+### 窗口状态控制与输入注入优化
+- `Keyboard::TypeText` 改为把整串字符的按下/释放事件合并为一次 `SendInput`，
+  减少系统调用与逐字符注入的延迟。
+- `Windowing` 新增 `Minimize` / `Maximize` / `Restore`、`IsMinimized` /
+  `IsMaximized`、`SetTopmost`、`SetTitle`。
+- 文档结构与 API 参考不再依赖未发布的本地工具路径。
+
+### 窗口状态控制与输入注入优化
+- `Keyboard::TypeText` 改为把整串字符的按下/释放事件合并为一次 `SendInput`，
+  减少系统调用与逐字符注入的延迟。
+- `Windowing` 新增 `Minimize` / `Maximize` / `Restore`、`IsMinimized` /
+  `IsMaximized`、`SetTopmost`、`SetTitle`。
+- 文档结构与 API 参考不再依赖未发布的本地工具路径。
+
 ### 窗口管理增强与窗口类名修复
 - 修复 `OSLibrary/Windows/Windowing.h` 读取窗口类名恒为空的问题
   （`GetClassNameW(hwnd, nullptr, 0)` 不返回长度，改为固定缓冲读取）。

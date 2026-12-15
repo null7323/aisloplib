@@ -89,15 +89,15 @@
 <a href="api-undocumented.html">待补文档</a></nav>
   <main id="content">
     <article><h1 id="asl-api-参考--oslibrary">ASL API 参考 · OSLibrary</h1>
-<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
 <tr><td>头文件</td><td>29</td></tr>
 <tr><td>类型 / 别名</td><td>100</td></tr>
-<tr><td>方法 / 函数</td><td>451</td></tr>
+<tr><td>方法 / 函数</td><td>458</td></tr>
 <tr><td>字段</td><td>217</td></tr>
 <tr><td>枚举值</td><td>236</td></tr>
-<tr><td>符号总数</td><td>1004</td></tr>
-<tr><td>已文档化</td><td>1004</td></tr>
+<tr><td>符号总数</td><td>1011</td></tr>
+<tr><td>已文档化</td><td>1011</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
 <ul><li><code>ASL/OSLibrary/OSLibrary.h</code></li><li><code>ASL/OSLibrary/Windows/Certificates.h</code></li><li><code>ASL/OSLibrary/Windows/Clipboard.h</code></li><li><code>ASL/OSLibrary/Windows/ConsoleScreen.h</code></li><li><code>ASL/OSLibrary/Windows/Debugger.h</code></li><li><code>ASL/OSLibrary/Windows/Dialogs.h</code></li><li><code>ASL/OSLibrary/Windows/Environment.h</code></li><li><code>ASL/OSLibrary/Windows/Error.h</code></li><li><code>ASL/OSLibrary/Windows/FileVersion.h</code></li><li><code>ASL/OSLibrary/Windows/Handles.h</code></li><li><code>ASL/OSLibrary/Windows/InputDevices.h</code></li><li><code>ASL/OSLibrary/Windows/KernelObjects.h</code></li><li><code>ASL/OSLibrary/Windows/Memory.h</code></li><li><code>ASL/OSLibrary/Windows/Modules.h</code></li><li><code>ASL/OSLibrary/Windows/NamedPipe.h</code></li><li><code>ASL/OSLibrary/Windows/NetworkInterfaces.h</code></li><li><code>ASL/OSLibrary/Windows/ProcessMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Processes.h</code></li><li><code>ASL/OSLibrary/Windows/Registry.h</code></li><li><code>ASL/OSLibrary/Windows/Services.h</code></li><li><code>ASL/OSLibrary/Windows/SharedMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Shell.h</code></li><li><code>ASL/OSLibrary/Windows/SyncWait.h</code></li><li><code>ASL/OSLibrary/Windows/SystemInformation.h</code></li><li><code>ASL/OSLibrary/Windows/Volumes.h</code></li><li><code>ASL/OSLibrary/Windows/Windowing.h</code></li><li><code>ASL/OSLibrary/Windows/WindowsApi.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/Api.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h</code></li></ul>
@@ -3515,6 +3515,34 @@
 <pre><code class="language-cpp">static bool Show(WindowHandle handle, bool visible) noexcept</code></pre>
 <p>显示或隐藏窗口。</p>
 <ul><li>参数 <code>handle</code>：窗口句柄。</li><li>参数 <code>visible</code>：是否显示。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="windowingminimize方法"><code>Windowing::Minimize</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Minimize(WindowHandle handle) noexcept</code></pre>
+<p>最小化窗口。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="windowingmaximize方法"><code>Windowing::Maximize</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Maximize(WindowHandle handle) noexcept</code></pre>
+<p>最大化窗口。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="windowingrestore方法"><code>Windowing::Restore</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Restore(WindowHandle handle) noexcept</code></pre>
+<p>还原窗口（从最小化/最大化恢复）。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="windowingisminimized方法"><code>Windowing::IsMinimized</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsMinimized(WindowHandle handle) noexcept</code></pre>
+<p>窗口是否最小化。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：最小化返回 true。</li></ul>
+<h4 id="windowingismaximized方法"><code>Windowing::IsMaximized</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsMaximized(WindowHandle handle) noexcept</code></pre>
+<p>窗口是否最大化。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>返回：最大化返回 true。</li></ul>
+<h4 id="windowingsettopmost方法"><code>Windowing::SetTopmost</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SetTopmost(WindowHandle handle, bool topmost) noexcept</code></pre>
+<p>设置/取消置顶。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>参数 <code>topmost</code>：是否置顶。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="windowingsettitle方法"><code>Windowing::SetTitle</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SetTitle(WindowHandle handle, StringView title) noexcept</code></pre>
+<p>设置窗口标题。</p>
+<ul><li>参数 <code>handle</code>：窗口句柄。</li><li>参数 <code>title</code>：UTF-8 标题。</li><li>返回：成功返回 true。</li></ul>
 <h4 id="windowingclose方法"><code>Windowing::Close</code>（方法）</h4>
 <pre><code class="language-cpp">static bool Close(WindowHandle handle) noexcept</code></pre>
 <p>请求窗口关闭（投递 WM_CLOSE，不强制终止）。</p>

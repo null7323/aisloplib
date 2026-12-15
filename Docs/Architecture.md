@@ -45,8 +45,8 @@ GUI 的绑定类（`Binding`、`ControlBinding`、`CommandBinding`、`XamlBindin
 - `ASL/Graphics`：D3D11/12、OpenGL、Vulkan、Metal 后端。
 - 平台绑定可整体关闭：`-DASL_ENABLE_PLATFORM_BINDINGS=0`；
   也可单独关闭 `ASL_ENABLE_DRAWING=0`、`ASL_ENABLE_MEDIA=0`。
-- 引入 `<windows.h>` 的头必须在末尾 `#undef` 污染宏，`tools/CheckWindowsHeaders.py`
-  会在 `build.sh check` 中强制校验。
+- 引入 `<windows.h>` 的头必须在末尾 `#undef` 污染宏，`build.sh check` 会执行
+  头文件卫生与模块头自包含校验。
 
 ## 5. 并发模型
 

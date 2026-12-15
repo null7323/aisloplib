@@ -1,16 +1,16 @@
 # ASL API 参考 · OSLibrary
 
-> 本页由 `tools/ApiDocGen.py` 从源码 XML 注释自动生成，请勿手工编辑。
+> 本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。
 
 | 指标 | 数量 |
 |---|---:|
 | 头文件 | 29 |
 | 类型 / 别名 | 100 |
-| 方法 / 函数 | 451 |
+| 方法 / 函数 | 458 |
 | 字段 | 217 |
 | 枚举值 | 236 |
-| 符号总数 | 1004 |
-| 已文档化 | 1004 |
+| 符号总数 | 1011 |
+| 已文档化 | 1011 |
 
 ## 头文件
 
@@ -8884,6 +8884,78 @@ static bool Show(WindowHandle handle, bool visible) noexcept
 
 - 参数 `handle`：窗口句柄。
 - 参数 `visible`：是否显示。
+- 返回：成功返回 true。
+#### `Windowing::Minimize`（方法）
+
+```cpp
+static bool Minimize(WindowHandle handle) noexcept
+```
+
+最小化窗口。
+
+- 参数 `handle`：窗口句柄。
+- 返回：成功返回 true。
+#### `Windowing::Maximize`（方法）
+
+```cpp
+static bool Maximize(WindowHandle handle) noexcept
+```
+
+最大化窗口。
+
+- 参数 `handle`：窗口句柄。
+- 返回：成功返回 true。
+#### `Windowing::Restore`（方法）
+
+```cpp
+static bool Restore(WindowHandle handle) noexcept
+```
+
+还原窗口（从最小化/最大化恢复）。
+
+- 参数 `handle`：窗口句柄。
+- 返回：成功返回 true。
+#### `Windowing::IsMinimized`（方法）
+
+```cpp
+static bool IsMinimized(WindowHandle handle) noexcept
+```
+
+窗口是否最小化。
+
+- 参数 `handle`：窗口句柄。
+- 返回：最小化返回 true。
+#### `Windowing::IsMaximized`（方法）
+
+```cpp
+static bool IsMaximized(WindowHandle handle) noexcept
+```
+
+窗口是否最大化。
+
+- 参数 `handle`：窗口句柄。
+- 返回：最大化返回 true。
+#### `Windowing::SetTopmost`（方法）
+
+```cpp
+static bool SetTopmost(WindowHandle handle, bool topmost) noexcept
+```
+
+设置/取消置顶。
+
+- 参数 `handle`：窗口句柄。
+- 参数 `topmost`：是否置顶。
+- 返回：成功返回 true。
+#### `Windowing::SetTitle`（方法）
+
+```cpp
+static bool SetTitle(WindowHandle handle, StringView title) noexcept
+```
+
+设置窗口标题。
+
+- 参数 `handle`：窗口句柄。
+- 参数 `title`：UTF-8 标题。
 - 返回：成功返回 true。
 #### `Windowing::Close`（方法）
 

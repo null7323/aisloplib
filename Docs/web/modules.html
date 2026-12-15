@@ -146,7 +146,7 @@
 <tr><td><code>ASL/Xml</code></td><td>10</td><td>XML 解析、XPath 与序列化</td></tr>
 </tbody></table></div>
 <h2 id="api-参考">API 参考</h2>
-<p><code>tools/ApiDocGen.py</code> 扫描全部 1 424 个头文件（<code>ASL/</code> 与 <code>Extension/</code>）的 XML 注释， 为每个类型、方法、自由函数、公开字段与枚举值生成条目（摘要、参数、返回值、说明），输出：</p>
+<p>本地文档生成工具扫描全部头文件（<code>ASL/</code> 与 <code>Extension/</code>）的 XML 注释， 为每个类型、方法、自由函数、公开字段与枚举值生成条目（摘要、参数、返回值、说明），输出：</p>
 <ul><li><a href="ApiReference.html">API 参考总索引</a>：模块/头文件/符号数量与文档覆盖率；</li><li><code>api/&lt;模块&gt;.md</code>：每个模块一页（上方“API 参考”分组内可直接浏览）；</li><li><code>api/undocumented.md</code>：尚未补充 XML 注释的符号清单（持续收敛）。</li></ul>
 <p>文档覆盖率目前为 <strong>100%</strong>（42 077 个符号全部已文档化）；<code>build.sh check</code> 以 <code>--max-undocumented=0</code> 作为硬闸口，新增公共符号必须同时补上 XML 注释。</p>
 <h2 id="常用入口">常用入口</h2>

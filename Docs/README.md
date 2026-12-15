@@ -39,7 +39,6 @@ clang++ -std=c++20 -I<repo> main.cpp -o app
 修改 `Docs/*.md` 后重新生成：
 
 ```bash
-python tools/ApiDocGen.py    # 从源码 XML 注释生成 Docs/api/*.md
 python Docs/build_site.py    # 生成 Docs/web 静态站点
 ```
 
@@ -61,8 +60,6 @@ python Docs/build_site.py    # 生成 Docs/web 静态站点
 
 ```
 ASL/                头文件（按分域目录组织）
-bench/              基准程序（每个文件一个场景）
-tools/              构建/检查辅助脚本
 Examples/           可运行示例源码（输出物不纳入版本库）
 Docs/               本目录（含 Web 静态站点）
 build.sh            单命令构建/检查/基准入口

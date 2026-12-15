@@ -74,6 +74,8 @@ Thumbs.db
 PROGRESS.md
 tests/
 Legacy/
+tools/
+bench/
 Examples/output/
 /probe*.cpp
 /probe*.obj

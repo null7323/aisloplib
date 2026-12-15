@@ -20,6 +20,7 @@
 #include "../../String.h"
 #include "../../Collections/List.h"
 #include "../../Text/Encoding.h"
+#include <vector>
 
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
     #include "Internal/Api.h"
@@ -354,16 +355,31 @@ namespace ASL::OSLibrary::Windows
             const auto converted = Text::Utf8Codec::ConvertUtf8ToUtf16(
                 Collections::Span<const char>(text.Data(), text.Length()), utf16);
             if (converted != Text::ConversionResult::Success || utf16.IsEmpty()) { return false; }
-            bool ok = true;
+#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
+            // 批量投递：每个字符一对按下/释放，一次 SendInput 提交整串，
+            // 避免逐字符两次系统调用带来的延迟和输入丢失。
+            std::vector<INPUT> events;
+            events.reserve(utf16.Count() * 2);
             for (char16_t unit : utf16)
             {
-                if (!SendUnicodeUnit(unit, false) || !SendUnicodeUnit(unit, true))
-                {
-                    ok = false;
-                    break;
-                }
+                INPUT down{};
+                down.type = INPUT_KEYBOARD;
+                down.ki.wScan = static_cast<WORD>(unit);
+                down.ki.dwFlags = KEYEVENTF_UNICODE;
+                events.push_back(down);
+                INPUT up{};
+                up.type = INPUT_KEYBOARD;
+                up.ki.wScan = static_cast<WORD>(unit);
+                up.ki.dwFlags = KEYEVENTF_UNICODE | KEYEVENTF_KEYUP;
+                events.push_back(up);
             }
-            return ok;
+            const UINT total = static_cast<UINT>(events.size());
+            const UINT sent = ::SendInput(total, events.data(), sizeof(INPUT));
+            return sent == total;
+#else
+            (void)utf16;
+            return false;
+#endif
         }
 
     private:
@@ -384,21 +400,6 @@ namespace ASL::OSLibrary::Windows
 #endif
         }
 
-        [[nodiscard]] static bool SendUnicodeUnit(char16_t unit, bool release) noexcept
-        {
-#if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
-            INPUT input{};
-            input.type = INPUT_KEYBOARD;
-            input.ki.wVk = 0;
-            input.ki.wScan = static_cast<WORD>(unit);
-            input.ki.dwFlags = KEYEVENTF_UNICODE | (release ? KEYEVENTF_KEYUP : 0u);
-            return ::SendInput(1, &input, sizeof(INPUT)) == 1;
-#else
-            (void)unit;
-            (void)release;
-            return false;
-#endif
-        }
     };
 
     /// <summary>鼠标状态查询与输入注入。</summary>

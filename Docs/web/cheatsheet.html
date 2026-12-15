@@ -185,6 +185,16 @@ list.ScrollToItem(500);</code></pre>
 namespace OS = ASL::OSLibrary::Windows;
 const OS::WindowHandle foreground = OS::Windowing::Foreground();
 const ASL::String title = OS::Windowing::GetTitle(foreground);
+if (foreground.IsValid())
+{
+    (void)OS::Windowing::SetBounds(foreground,
+        OS::WindowRect(100, 100, 800, 600));
+}
+if (foreground.IsValid())
+{
+    (void)OS::Windowing::SetBounds(foreground,
+        OS::WindowRect(100, 100, 800, 600));
+}
 for (const OS::WindowInfo&amp; info : OS::Windowing::EnumerateTopLevel())
 {
     if (info.IsVisible) { /* 记录可见窗口 */ }

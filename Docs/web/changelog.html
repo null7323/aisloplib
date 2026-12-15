@@ -91,6 +91,18 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-15">2026-12-15</h2>
+<h3 id="窗口状态控制与输入注入优化">窗口状态控制与输入注入优化</h3>
+<ul><li><code>Keyboard::TypeText</code> 改为把整串字符的按下/释放事件合并为一次 <code>SendInput</code>，</li></ul>
+<p>减少系统调用与逐字符注入的延迟。</p>
+<ul><li><code>Windowing</code> 新增 <code>Minimize</code> / <code>Maximize</code> / <code>Restore</code>、<code>IsMinimized</code> /</li></ul>
+<p><code>IsMaximized</code>、<code>SetTopmost</code>、<code>SetTitle</code>。</p>
+<ul><li>文档结构与 API 参考不再依赖未发布的本地工具路径。</li></ul>
+<h3 id="窗口状态控制与输入注入优化">窗口状态控制与输入注入优化</h3>
+<ul><li><code>Keyboard::TypeText</code> 改为把整串字符的按下/释放事件合并为一次 <code>SendInput</code>，</li></ul>
+<p>减少系统调用与逐字符注入的延迟。</p>
+<ul><li><code>Windowing</code> 新增 <code>Minimize</code> / <code>Maximize</code> / <code>Restore</code>、<code>IsMinimized</code> /</li></ul>
+<p><code>IsMaximized</code>、<code>SetTopmost</code>、<code>SetTitle</code>。</p>
+<ul><li>文档结构与 API 参考不再依赖未发布的本地工具路径。</li></ul>
 <h3 id="窗口管理增强与窗口类名修复">窗口管理增强与窗口类名修复</h3>
 <ul><li>修复 <code>OSLibrary/Windows/Windowing.h</code> 读取窗口类名恒为空的问题</li></ul>
 <p>（<code>GetClassNameW(hwnd, nullptr, 0)</code> 不返回长度，改为固定缓冲读取）。</p>
