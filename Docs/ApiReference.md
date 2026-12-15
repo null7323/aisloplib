@@ -1,0 +1,83 @@
+# ASL API 参考
+
+> 自动生成：`python tools/ApiDocGen.py`。每个类型、方法、函数与公开字段
+> 均从源码 XML 注释提取摘要、参数、返回值与说明。
+
+| 指标 | 数量 |
+|---|---:|
+| 模块 | 59 |
+| 头文件 | 1445 |
+| 符号总数 | 42626 |
+| 已文档化 | 42626 |
+| 覆盖率 | 100.00% |
+
+## 模块索引
+
+| 模块 | 头文件 | 类型 | 方法 | 字段 | 符号 | 覆盖率 |
+|---|---:|---:|---:|---:|---:|---:|
+| [ASL.h](api-ASL.h.md) | 1 | 0 | 0 | 0 | 0 | 100.00% |
+| [Agent](api-Agent.md) | 20 | 40 | 162 | 79 | 287 | 100.00% |
+| [Algorithms](api-Algorithms.md) | 170 | 240 | 1024 | 202 | 1485 | 100.00% |
+| [Bioinformatics](api-Bioinformatics.md) | 6 | 17 | 57 | 30 | 126 | 100.00% |
+| [Buffers](api-Buffers.md) | 26 | 51 | 455 | 15 | 527 | 100.00% |
+| [Caching](api-Caching.md) | 6 | 30 | 146 | 17 | 201 | 100.00% |
+| [Channels](api-Channels.md) | 3 | 14 | 59 | 18 | 95 | 100.00% |
+| [Cli](api-Cli.md) | 1 | 1 | 15 | 0 | 16 | 100.00% |
+| [CodeDom](api-CodeDom.md) | 18 | 83 | 300 | 71 | 502 | 100.00% |
+| [Collections](api-Collections.md) | 109 | 333 | 2202 | 67 | 2607 | 100.00% |
+| [ComponentModel](api-ComponentModel.md) | 6 | 40 | 178 | 16 | 234 | 100.00% |
+| [Compression](api-Compression.md) | 24 | 50 | 241 | 49 | 347 | 100.00% |
+| [Configuration](api-Configuration.md) | 7 | 30 | 171 | 24 | 245 | 100.00% |
+| [Core](api-Core.md) | 28 | 166 | 752 | 54 | 1171 | 100.00% |
+| [Cryptography](api-Cryptography.md) | 38 | 140 | 555 | 136 | 883 | 100.00% |
+| [Data](api-Data.md) | 9 | 76 | 597 | 51 | 802 | 100.00% |
+| [Decimal.h](api-Decimal.h.md) | 1 | 21 | 231 | 55 | 311 | 100.00% |
+| [Diagnostics](api-Diagnostics.md) | 20 | 108 | 511 | 134 | 816 | 100.00% |
+| [Drawing](api-Drawing.md) | 26 | 64 | 494 | 100 | 727 | 100.00% |
+| [Dynamic](api-Dynamic.md) | 3 | 11 | 76 | 1 | 95 | 100.00% |
+| [Emulation](api-Emulation.md) | 32 | 96 | 435 | 277 | 1037 | 100.00% |
+| [Extension.h](api-Extension.h.md) | 1 | 0 | 0 | 0 | 0 | 100.00% |
+| [Formats](api-Formats.md) | 53 | 177 | 701 | 395 | 1452 | 100.00% |
+| [Geometry](api-Geometry.md) | 6 | 14 | 37 | 23 | 74 | 100.00% |
+| [Globalization](api-Globalization.md) | 17 | 42 | 196 | 105 | 375 | 100.00% |
+| [Graphics](api-Graphics.md) | 64 | 543 | 1757 | 1080 | 3568 | 100.00% |
+| [Gui](api-Gui.md) | 62 | 366 | 2952 | 1212 | 4684 | 100.00% |
+| [Hardware](api-Hardware.md) | 20 | 30 | 111 | 31 | 193 | 100.00% |
+| [IO](api-IO.md) | 47 | 202 | 1045 | 139 | 1499 | 100.00% |
+| [Imaging](api-Imaging.md) | 25 | 69 | 292 | 189 | 598 | 100.00% |
+| [Internal](api-Internal.md) | 1 | 0 | 0 | 0 | 0 | 100.00% |
+| [Linq](api-Linq.md) | 4 | 21 | 182 | 11 | 239 | 100.00% |
+| [MachineLearning](api-MachineLearning.md) | 29 | 82 | 287 | 106 | 506 | 100.00% |
+| [Mathematics](api-Mathematics.md) | 100 | 366 | 2031 | 652 | 3103 | 100.00% |
+| [Media](api-Media.md) | 4 | 17 | 76 | 19 | 120 | 100.00% |
+| [Memory](api-Memory.md) | 13 | 89 | 395 | 106 | 590 | 100.00% |
+| [Microsoft](api-Microsoft.md) | 1 | 3 | 35 | 0 | 45 | 100.00% |
+| [Net](api-Net.md) | 81 | 299 | 1184 | 553 | 2472 | 100.00% |
+| [Network](api-Network.md) | 10 | 29 | 190 | 46 | 308 | 100.00% |
+| [Numerics](api-Numerics.md) | 52 | 69 | 548 | 69 | 696 | 100.00% |
+| [OSLibrary](api-OSLibrary.md) | 28 | 96 | 431 | 208 | 971 | 100.00% |
+| [Reactive](api-Reactive.md) | 4 | 48 | 174 | 20 | 242 | 100.00% |
+| [Reflection](api-Reflection.md) | 10 | 35 | 333 | 47 | 503 | 100.00% |
+| [Resources](api-Resources.md) | 2 | 6 | 46 | 1 | 53 | 100.00% |
+| [ReverseEngineering](api-ReverseEngineering.md) | 7 | 35 | 60 | 118 | 339 | 100.00% |
+| [Runtime](api-Runtime.md) | 24 | 91 | 634 | 16 | 793 | 100.00% |
+| [Scripting](api-Scripting.md) | 24 | 82 | 446 | 106 | 754 | 100.00% |
+| [Security](api-Security.md) | 10 | 41 | 280 | 17 | 396 | 100.00% |
+| [Serialization](api-Serialization.md) | 13 | 53 | 408 | 56 | 549 | 100.00% |
+| [ServiceProcess](api-ServiceProcess.md) | 2 | 11 | 35 | 12 | 81 | 100.00% |
+| [SignalProcessing](api-SignalProcessing.md) | 15 | 54 | 163 | 192 | 444 | 100.00% |
+| [String.h](api-String.h.md) | 1 | 50 | 327 | 2 | 379 | 100.00% |
+| [Text](api-Text.md) | 69 | 159 | 685 | 176 | 1122 | 100.00% |
+| [Threading](api-Threading.md) | 32 | 121 | 717 | 68 | 911 | 100.00% |
+| [Time](api-Time.md) | 20 | 51 | 508 | 88 | 665 | 100.00% |
+| [Timers](api-Timers.md) | 5 | 18 | 69 | 16 | 109 | 100.00% |
+| [Transactions](api-Transactions.md) | 4 | 37 | 155 | 16 | 252 | 100.00% |
+| [Utility](api-Utility.md) | 21 | 41 | 243 | 36 | 344 | 100.00% |
+| [Xml](api-Xml.md) | 10 | 74 | 437 | 50 | 683 | 100.00% |
+
+## 重新生成
+
+```bash
+python tools/ApiDocGen.py
+python Docs/build_site.py
+```

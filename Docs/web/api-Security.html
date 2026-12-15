@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Security · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html" class="active">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--security">ASL API 参考 · Security</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>10</td></tr>
+<tr><td>类型 / 别名</td><td>41</td></tr>
+<tr><td>方法 / 函数</td><td>280</td></tr>
+<tr><td>字段</td><td>17</td></tr>
+<tr><td>枚举值</td><td>58</td></tr>
+<tr><td>符号总数</td><td>396</td></tr>
+<tr><td>已文档化</td><td>396</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Security/ChecksumAlgorithms.h</code></li><li><code>ASL/Security/Claims.h</code></li><li><code>ASL/Security/PasswordHasher.h</code></li><li><code>ASL/Security/PasswordStrength.h</code></li><li><code>ASL/Security/Principal.h</code></li><li><code>ASL/Security/SecretSharing.h</code></li><li><code>ASL/Security/Security.h</code></li><li><code>ASL/Security/Srp.h</code></li><li><code>ASL/Security/AccessControl/AccessControl.h</code></li><li><code>ASL/Security/Cryptography/X509Certificates.h</code></li></ul>
+<h2 id="asl-security-checksumalgorithmsh">ASL/Security/ChecksumAlgorithms.h</h2>
+<h4 id="checksumalgorithms类型"><code>ChecksumAlgorithms</code>（类型）</h4>
+<pre><code class="language-cpp">class ChecksumAlgorithms final {</code></pre>
+<p>校验与哈希算法集。</p>
+<h4 id="checksumalgorithmschecksumalgorithms方法"><code>ChecksumAlgorithms::ChecksumAlgorithms</code>（方法）</h4>
+<pre><code class="language-cpp">ChecksumAlgorithms()</code></pre>
+<p>构造 <code>ChecksumAlgorithms</code>：按参数初始化实例。</p>
+<h4 id="checksumalgorithmscrc16方法"><code>ChecksumAlgorithms::Crc16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Crc16(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>CRC16-CCITT（多项式 0x1021，初值 0xFFFF）。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：长度。</li><li>返回：16 位 CRC。</li></ul>
+<h4 id="checksumalgorithmsadler32方法"><code>ChecksumAlgorithms::Adler32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Adler32(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>Adler-32（zlib 校验和，初值 1）。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：长度。</li><li>返回：32 位校验和。</li></ul>
+<h4 id="checksumalgorithmsluhn方法"><code>ChecksumAlgorithms::Luhn</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Luhn(const char* digits, SizeType length) noexcept</code></pre>
+<p>Luhn 校验（信用卡号）。</p>
+<ul><li>参数 <code>digits</code>：数字串。</li><li>参数 <code>length</code>：长度。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="checksumalgorithmsdamm方法"><code>ChecksumAlgorithms::Damm</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Damm(const char* digits, SizeType length) noexcept</code></pre>
+<p>Damm 校验（防相邻换位）。</p>
+<ul><li>参数 <code>digits</code>：数字串。</li><li>参数 <code>length</code>：长度。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="checksumalgorithmsfnv1a32方法"><code>ChecksumAlgorithms::Fnv1a32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Fnv1a32(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>FNV-1a 32 位。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：长度。</li><li>返回：哈希。</li></ul>
+<h4 id="checksumalgorithmsmurmur3_32方法"><code>ChecksumAlgorithms::Murmur3_32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Murmur3_32(const UInt8* data, SizeType length, UInt32 seed = 0) noexcept</code></pre>
+<p>MurmurHash3 x86_32。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：长度。</li><li>参数 <code>seed</code>：种子。</li><li>返回：哈希。</li></ul>
+<h4 id="checksumalgorithmssiphash24方法"><code>ChecksumAlgorithms::SipHash24</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 SipHash24(const UInt8* data, SizeType length, UInt64 key0 = 0, UInt64 key1 = 0) noexcept</code></pre>
+<p>SipHash-2-4（带密钥，默认键 0）。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：长度。</li><li>参数 <code>key0</code>：密钥 0。</li><li>参数 <code>key1</code>：密钥 1。</li><li>返回：64 位哈希。</li></ul>
+<h4 id="checksumalgorithmsxxhash32方法"><code>ChecksumAlgorithms::XxHash32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 XxHash32(const UInt8* data, SizeType length, UInt32 seed = 0) noexcept</code></pre>
+<p>xxHash32。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：长度。</li><li>参数 <code>seed</code>：种子。</li><li>返回：哈希。</li></ul>
+<h2 id="asl-security-claimsh">ASL/Security/Claims.h</h2>
+<h4 id="claim类型"><code>Claim</code>（类型）</h4>
+<pre><code class="language-cpp">class Claim {</code></pre>
+<p>类型 <code>Claim</code>：职责与用法见下列公开成员。</p>
+<h4 id="claimclaim方法"><code>Claim::Claim</code>（方法）</h4>
+<pre><code class="language-cpp">Claim()</code></pre>
+<p>提供 <code>Claim</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimclaim方法"><code>Claim::Claim</code>（方法）</h4>
+<pre><code class="language-cpp">Claim(String claimType, String claimValue, String claimIssuer = String(&quot;LOCAL AUTHORITY&quot;), String claimOriginalIssuer = String()) : type(std::move(claimType)) , value(std::move(claimValue)) , issuer(std::move(claimIssuer)) , originalIssuer(claimOriginalIssuer.IsEmpty() ? issuer : std::move(claimO...</code></pre>
+<p>构造 <code>Claim</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>claimType</code>：输入参数 <code>claimType</code>。</li><li>参数 <code>claimValue</code>：输入参数 <code>claimValue</code>。</li><li>参数 <code>claimIssuer</code>：输入参数 <code>claimIssuer</code>。</li><li>参数 <code>claimOriginalIssuer</code>：输入参数 <code>claimOriginalIssuer</code>。</li></ul>
+<h4 id="claimtype方法"><code>Claim::Type</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Type() const noexcept</code></pre>
+<p>提供 <code>Type</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimvalue方法"><code>Claim::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const noexcept</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimissuer方法"><code>Claim::Issuer</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Issuer() const noexcept</code></pre>
+<p>提供 <code>Issuer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="claimoriginalissuer方法"><code>Claim::OriginalIssuer</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; OriginalIssuer() const noexcept</code></pre>
+<p>提供 <code>OriginalIssuer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimvaluetype方法"><code>Claim::ValueType</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ValueType() const noexcept</code></pre>
+<p>提供 <code>ValueType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsetvaluetype方法"><code>Claim::SetValueType</code>（方法）</h4>
+<pre><code class="language-cpp">void SetValueType(const String&amp; value_)</code></pre>
+<p>设置 <code>SetValueType</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value_</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypes类型"><code>ClaimTypes</code>（类型）</h4>
+<pre><code class="language-cpp">class ClaimTypes {</code></pre>
+<p>类型 <code>ClaimTypes</code>：职责与用法见下列公开成员。</p>
+<h4 id="claimtypesname方法"><code>ClaimTypes::Name</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Name() noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesrole方法"><code>ClaimTypes::Role</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Role() noexcept</code></pre>
+<p>提供 <code>Role</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesemail方法"><code>ClaimTypes::Email</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Email() noexcept</code></pre>
+<p>提供 <code>Email</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesnameidentifier方法"><code>ClaimTypes::NameIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* NameIdentifier() noexcept</code></pre>
+<p>提供 <code>NameIdentifier</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesgivenname方法"><code>ClaimTypes::GivenName</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* GivenName() noexcept</code></pre>
+<p>提供 <code>GivenName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypessurname方法"><code>ClaimTypes::Surname</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Surname() noexcept</code></pre>
+<p>提供 <code>Surname</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypescountry方法"><code>ClaimTypes::Country</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Country() noexcept</code></pre>
+<p>提供 <code>Country</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="claimtypesdateofbirth方法"><code>ClaimTypes::DateOfBirth</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* DateOfBirth() noexcept</code></pre>
+<p>提供 <code>DateOfBirth</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypespostalcode方法"><code>ClaimTypes::PostalCode</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* PostalCode() noexcept</code></pre>
+<p>提供 <code>PostalCode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesauthenticationmethod方法"><code>ClaimTypes::AuthenticationMethod</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* AuthenticationMethod() noexcept</code></pre>
+<p>提供 <code>AuthenticationMethod</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesauthenticationinstant方法"><code>ClaimTypes::AuthenticationInstant</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* AuthenticationInstant() noexcept</code></pre>
+<p>提供 <code>AuthenticationInstant</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesthumbprint方法"><code>ClaimTypes::Thumbprint</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Thumbprint() noexcept</code></pre>
+<p>提供 <code>Thumbprint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimtypesuri方法"><code>ClaimTypes::Uri</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Uri() noexcept</code></pre>
+<p>提供 <code>Uri</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentity类型"><code>ClaimsIdentity</code>（类型）</h4>
+<pre><code class="language-cpp">class ClaimsIdentity : public Principal::IIdentity {</code></pre>
+<p>类型 <code>ClaimsIdentity</code>：职责与用法见下列公开成员。</p>
+<h4 id="claimsidentityclaimsidentity方法"><code>ClaimsIdentity::ClaimsIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">ClaimsIdentity()</code></pre>
+<p>提供 <code>ClaimsIdentity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityclaimsidentity方法"><code>ClaimsIdentity::ClaimsIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">ClaimsIdentity(Collections::List&lt;Claim&gt; initialClaims, String authenticationType = String()) : claims(std::move(initialClaims)) , authenticationTypeName(std::move(authenticationType))</code></pre>
+<p>提供 <code>ClaimsIdentity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>initialClaims</code>：其类型与用途由方法签名决定。</li><li>参数 <code>authenticationType</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityclaimsidentity方法"><code>ClaimsIdentity::ClaimsIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">ClaimsIdentity(String name, String authenticationType) : authenticationTypeName(std::move(authenticationType))</code></pre>
+<p>提供 <code>ClaimsIdentity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>authenticationType</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityname方法"><code>ClaimsIdentity::Name</code>（方法）</h4>
+<pre><code class="language-cpp">String Name() const override</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityauthenticationtype方法"><code>ClaimsIdentity::AuthenticationType</code>（方法）</h4>
+<pre><code class="language-cpp">String AuthenticationType() const override</code></pre>
+<p>提供 <code>AuthenticationType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityisauthenticated方法"><code>ClaimsIdentity::IsAuthenticated</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAuthenticated() const override</code></pre>
+<p>判断 <code>IsAuthenticated</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="claimsidentityclaims方法"><code>ClaimsIdentity::Claims</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Claim&gt;&amp; Claims() const noexcept</code></pre>
+<p>提供 <code>Claims</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityaddclaim方法"><code>ClaimsIdentity::AddClaim</code>（方法）</h4>
+<pre><code class="language-cpp">void AddClaim(const Claim&amp; claim)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>claim</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityremoveclaim方法"><code>ClaimsIdentity::RemoveClaim</code>（方法）</h4>
+<pre><code class="language-cpp">void RemoveClaim(const Claim&amp; claim)</code></pre>
+<p>移除 <code>RemoveClaim</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>claim</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentityhasclaim方法"><code>ClaimsIdentity::HasClaim</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasClaim(const String&amp; claimType, const String&amp; claimValue) const</code></pre>
+<p>判断当前对象是否具有 <code>HasClaim</code> 描述的特征或成员。</p>
+<ul><li>参数 <code>claimType</code>：其类型与用途由方法签名决定。</li><li>参数 <code>claimValue</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="claimsidentityfindfirst方法"><code>ClaimsIdentity::FindFirst</code>（方法）</h4>
+<pre><code class="language-cpp">const Claim* FindFirst(const String&amp; claimType) const</code></pre>
+<p>提供 <code>FindFirst</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>claimType</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="claimsidentityfindall方法"><code>ClaimsIdentity::FindAll</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Claim&gt; FindAll(const String&amp; claimType) const</code></pre>
+<p>提供 <code>FindAll</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>claimType</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="claimsidentitysetlabel方法"><code>ClaimsIdentity::SetLabel</code>（方法）</h4>
+<pre><code class="language-cpp">void SetLabel(const String&amp; value)</code></pre>
+<p>设置 <code>SetLabel</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsidentitylabel方法"><code>ClaimsIdentity::Label</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Label() const noexcept</code></pre>
+<p>提供 <code>Label</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsprincipal类型"><code>ClaimsPrincipal</code>（类型）</h4>
+<pre><code class="language-cpp">class ClaimsPrincipal : public Principal::IPrincipal {</code></pre>
+<p>类型 <code>ClaimsPrincipal</code>：职责与用法见下列公开成员。</p>
+<h4 id="claimsprincipalclaimsprincipal方法"><code>ClaimsPrincipal::ClaimsPrincipal</code>（方法）</h4>
+<pre><code class="language-cpp">ClaimsPrincipal()</code></pre>
+<p>提供 <code>ClaimsPrincipal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsprincipalclaimsprincipal方法"><code>ClaimsPrincipal::ClaimsPrincipal</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ClaimsPrincipal(Collections::List&lt;ClaimsIdentity&gt; identities) : identities(std::move(identities))</code></pre>
+<p>提供 <code>ClaimsPrincipal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>identities</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsprincipalclaimsprincipal方法"><code>ClaimsPrincipal::ClaimsPrincipal</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ClaimsPrincipal(const ClaimsIdentity&amp; identity)</code></pre>
+<p>提供 <code>ClaimsPrincipal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>identity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsprincipalidentity方法"><code>ClaimsPrincipal::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::SharedPointer&lt;Principal::IIdentity&gt; Identity() const override</code></pre>
+<p>提供 <code>Identity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsprincipalisinrole方法"><code>ClaimsPrincipal::IsInRole</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInRole(const String&amp; role) const override</code></pre>
+<p>判断 <code>IsInRole</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>role</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="claimsprincipalidentities方法"><code>ClaimsPrincipal::Identities</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;ClaimsIdentity&gt;&amp; Identities() const noexcept</code></pre>
+<p>提供 <code>Identities</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="claimsprincipalfindall方法"><code>ClaimsPrincipal::FindAll</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Claim&gt; FindAll(const String&amp; claimType) const</code></pre>
+<p>提供 <code>FindAll</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>claimType</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="claimsprincipalfindfirst方法"><code>ClaimsPrincipal::FindFirst</code>（方法）</h4>
+<pre><code class="language-cpp">const Claim* FindFirst(const String&amp; claimType) const</code></pre>
+<p>提供 <code>FindFirst</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>claimType</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="claimsprincipalhasclaim方法"><code>ClaimsPrincipal::HasClaim</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasClaim(const String&amp; claimType, const String&amp; claimValue) const</code></pre>
+<p>判断当前对象是否具有 <code>HasClaim</code> 描述的特征或成员。</p>
+<ul><li>参数 <code>claimType</code>：其类型与用途由方法签名决定。</li><li>参数 <code>claimValue</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="claimsprincipaladdidentity方法"><code>ClaimsPrincipal::AddIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">void AddIdentity(const ClaimsIdentity&amp; identity)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>identity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-security-passwordhasherh">ASL/Security/PasswordHasher.h</h2>
+<h4 id="passwordhashoptions类型"><code>PasswordHashOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct PasswordHashOptions final {</code></pre>
+<p>口令哈希参数。</p>
+<h4 id="passwordhashoptionsiterations字段"><code>PasswordHashOptions::Iterations</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Iterations = 100000</code></pre>
+<p>PBKDF2 迭代次数，默认 100000（OWASP 2023 的 SHA256 下限）。</p>
+<h4 id="passwordhashoptionssaltbytes字段"><code>PasswordHashOptions::SaltBytes</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType SaltBytes = 16</code></pre>
+<p>盐长度（字节），默认 16。</p>
+<h4 id="passwordhashoptionshashbytes字段"><code>PasswordHashOptions::HashBytes</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType HashBytes = 32</code></pre>
+<p>派生密钥长度（字节），默认 32（等于 SHA256 摘要长度）。</p>
+<h4 id="passwordhasher类型"><code>PasswordHasher</code>（类型）</h4>
+<pre><code class="language-cpp">class PasswordHasher final {</code></pre>
+<p>口令哈希与校验。</p>
+<h4 id="passwordhasherisargon2record方法"><code>PasswordHasher::IsArgon2Record</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsArgon2Record(const String&amp; encoded)</code></pre>
+<p>记录是否采用 Argon2 格式（PHC 字符串）。</p>
+<ul><li>参数 <code>encoded</code>：记录文本。</li><li>返回：以 <code>$argon2</code> 开头时 true。</li></ul>
+<h4 id="passwordhasherhashargon2id方法"><code>PasswordHasher::HashArgon2id</code>（方法）</h4>
+<pre><code class="language-cpp">static String HashArgon2id(const String&amp; password, UInt32 memoryKiB = 65536, UInt32 iterations = 3, UInt32 parallelism = 4)</code></pre>
+<p>用 Argon2id 生成口令记录（PHC 字符串）。</p>
+<ul><li>参数 <code>password</code>：口令（UTF-8 原文）。</li><li>参数 <code>memoryKiB</code>：内存开销（KiB），默认 64 MiB。</li><li>参数 <code>iterations</code>：迭代轮数，默认 3。</li><li>参数 <code>parallelism</code>：并行度，默认 4。</li><li>返回：形如 <code>$argon2id$v=19$m=65536,t=3,p=4$salt$hash</code> 的记录； 参数非法或熵源失败时返回空串。</li></ul>
+<h4 id="passwordhasherhash方法"><code>PasswordHasher::Hash</code>（方法）</h4>
+<pre><code class="language-cpp">static String Hash(const String&amp; password)</code></pre>
+<p>用默认参数生成口令记录。</p>
+<ul><li>参数 <code>password</code>：口令（UTF-8 原文）。</li><li>返回：形如 <code>$pbkdf2-sha256$i=...$salt$hash</code> 的记录。</li></ul>
+<h4 id="passwordhasherhash方法"><code>PasswordHasher::Hash</code>（方法）</h4>
+<pre><code class="language-cpp">static String Hash(const String&amp; password, const PasswordHashOptions&amp; options)</code></pre>
+<p>用指定参数生成口令记录。</p>
+<ul><li>参数 <code>password</code>：口令（UTF-8 原文）。</li><li>参数 <code>options</code>：参数。</li><li>返回：记录文本；参数非法时返回空串。</li></ul>
+<h4 id="passwordhasherverify方法"><code>PasswordHasher::Verify</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Verify(const String&amp; password, const String&amp; encoded)</code></pre>
+<p>校验口令。</p>
+<ul><li>参数 <code>password</code>：口令原文。</li><li>参数 <code>encoded</code>：记录文本。</li><li>返回：匹配时 true；记录格式非法也返回 false。</li></ul>
+<h4 id="passwordhasherverify方法"><code>PasswordHasher::Verify</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Verify(const String&amp; password, const String&amp; encoded, const PasswordHashOptions&amp; options, bool&amp; needsRehash)</code></pre>
+<p>校验口令，并报告是否需要按新参数重算。</p>
+<ul><li>参数 <code>password</code>：口令原文。</li><li>参数 <code>encoded</code>：记录文本。</li><li>参数 <code>options</code>：当前策略参数。</li><li>参数 <code>needsRehash</code>：输出：记录参数低于策略时为 true。</li><li>返回：匹配时 true。</li></ul>
+<h4 id="passwordhasherneedsrehash方法"><code>PasswordHasher::NeedsRehash</code>（方法）</h4>
+<pre><code class="language-cpp">static bool NeedsRehash(const String&amp; encoded, const PasswordHashOptions&amp; options)</code></pre>
+<p>记录是否低于当前策略参数（需要重新哈希）。</p>
+<ul><li>参数 <code>encoded</code>：记录文本。</li><li>参数 <code>options</code>：当前策略参数。</li><li>返回：需要升级时 true；记录非法时也返回 true（应当重算）。</li></ul>
+<h4 id="passwordhasheriterationsof方法"><code>PasswordHasher::IterationsOf</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 IterationsOf(const String&amp; encoded)</code></pre>
+<p>记录中的迭代次数（用于诊断与统计）。</p>
+<ul><li>参数 <code>encoded</code>：记录文本。</li><li>返回：迭代次数；记录非法时返回 0。</li></ul>
+<h2 id="asl-security-passwordstrengthh">ASL/Security/PasswordStrength.h</h2>
+<h4 id="passwordstrengthresult类型"><code>PasswordStrengthResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct PasswordStrengthResult final {</code></pre>
+<p>口令强度评估结果。</p>
+<h4 id="passwordstrengthresultentropybits字段"><code>PasswordStrengthResult::EntropyBits</code>（字段）</h4>
+<pre><code class="language-cpp">double EntropyBits</code></pre>
+<p>估算熵（比特），已计入弱口令/连续序列的降权；空密码为 0。</p>
+<h4 id="passwordstrengthresultscore字段"><code>PasswordStrengthResult::Score</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Score</code></pre>
+<p>强度等级，0..4，依次对应 VeryWeak / Weak / Fair / Strong / VeryStrong。</p>
+<h4 id="passwordstrengthresultlabel字段"><code>PasswordStrengthResult::Label</code>（字段）</h4>
+<pre><code class="language-cpp">String Label</code></pre>
+<p>强度标签：VeryWeak / Weak / Fair / Strong / VeryStrong。</p>
+<h4 id="passwordstrengthresultwarnings字段"><code>PasswordStrengthResult::Warnings</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Warnings</code></pre>
+<p>告警列表：空密码、长度不足、常见弱口令、连续序列、重复字符。</p>
+<h4 id="passwordstrength类型"><code>PasswordStrength</code>（类型）</h4>
+<pre><code class="language-cpp">class PasswordStrength final {</code></pre>
+<p>口令强度评估器：纯函数式，无内部状态，不依赖正则表达式。</p>
+<ul><li>说明：调用 <code>Evaluate</code> 即可得到一条完整结果；所有辅助过程均为私有静态函数， 不引入任何全局可变状态，可安全地在多线程中并发调用。</li></ul>
+<h4 id="passwordstrengthevaluate方法"><code>PasswordStrength::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">static PasswordStrengthResult Evaluate(StringView password)</code></pre>
+<p>评估给定口令的强度。</p>
+<ul><li>参数 <code>password</code>：待评估口令的 UTF-8 只读视图。</li><li>返回：包含熵、分数、标签与告警的结果。</li></ul>
+<h2 id="asl-security-principalh">ASL/Security/Principal.h</h2>
+<h4 id="securityexception类型"><code>SecurityException</code>（类型）</h4>
+<pre><code class="language-cpp">class SecurityException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>SecurityException</code>：职责与用法见下列公开成员。</p>
+<h4 id="securityexceptionsecurityexception方法"><code>SecurityException::SecurityException</code>（方法）</h4>
+<pre><code class="language-cpp">SecurityException() noexcept : Runtime::SystemException(String(&quot;Security error&quot;))</code></pre>
+<p>提供 <code>SecurityException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="securityexceptionsecurityexception方法"><code>SecurityException::SecurityException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SecurityException(String text) noexcept : Runtime::SystemException(std::move(text))</code></pre>
+<p>提供 <code>SecurityException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iidentity类型"><code>IIdentity</code>（类型）</h4>
+<pre><code class="language-cpp">class IIdentity {</code></pre>
+<p>类型 <code>IIdentity</code>：职责与用法见下列公开成员。</p>
+<h4 id="iidentityiidentity方法"><code>IIdentity::~IIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IIdentity()</code></pre>
+<p>提供 <code>~IIdentity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iidentityname方法"><code>IIdentity::Name</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String Name() const</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iidentityauthenticationtype方法"><code>IIdentity::AuthenticationType</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String AuthenticationType() const</code></pre>
+<p>提供 <code>AuthenticationType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iidentityisauthenticated方法"><code>IIdentity::IsAuthenticated</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool IsAuthenticated() const</code></pre>
+<p>判断 <code>IsAuthenticated</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="iprincipal类型"><code>IPrincipal</code>（类型）</h4>
+<pre><code class="language-cpp">class IPrincipal {</code></pre>
+<p>类型 <code>IPrincipal</code>：职责与用法见下列公开成员。</p>
+<h4 id="iprincipaliprincipal方法"><code>IPrincipal::~IPrincipal</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IPrincipal()</code></pre>
+<p>提供 <code>~IPrincipal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iprincipalidentity方法"><code>IPrincipal::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Memory::SharedPointer&lt;IIdentity&gt; Identity() const</code></pre>
+<p>提供 <code>Identity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iprincipalisinrole方法"><code>IPrincipal::IsInRole</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool IsInRole(const String&amp; role) const</code></pre>
+<p>判断 <code>IsInRole</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>role</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="genericidentity类型"><code>GenericIdentity</code>（类型）</h4>
+<pre><code class="language-cpp">class GenericIdentity : public IIdentity {</code></pre>
+<p>类型 <code>GenericIdentity</code>：职责与用法见下列公开成员。</p>
+<h4 id="genericidentitygenericidentity方法"><code>GenericIdentity::GenericIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">GenericIdentity(String name, String authenticationType = String(&quot;Generic&quot;)) : identityName(std::move(name)) , authenticationTypeName(std::move(authenticationType))</code></pre>
+<p>提供 <code>GenericIdentity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>authenticationType</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericidentityname方法"><code>GenericIdentity::Name</code>（方法）</h4>
+<pre><code class="language-cpp">String Name() const override</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericidentityauthenticationtype方法"><code>GenericIdentity::AuthenticationType</code>（方法）</h4>
+<pre><code class="language-cpp">String AuthenticationType() const override</code></pre>
+<p>提供 <code>AuthenticationType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericidentityisauthenticated方法"><code>GenericIdentity::IsAuthenticated</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAuthenticated() const override</code></pre>
+<p>判断 <code>IsAuthenticated</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="genericidentitysetname方法"><code>GenericIdentity::SetName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetName(const String&amp; value)</code></pre>
+<p>设置 <code>SetName</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericidentitysetauthenticationtype方法"><code>GenericIdentity::SetAuthenticationType</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAuthenticationType(const String&amp; value)</code></pre>
+<p>设置 <code>SetAuthenticationType</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericprincipal类型"><code>GenericPrincipal</code>（类型）</h4>
+<pre><code class="language-cpp">class GenericPrincipal : public IPrincipal {</code></pre>
+<p>类型 <code>GenericPrincipal</code>：职责与用法见下列公开成员。</p>
+<h4 id="genericprincipalgenericprincipal方法"><code>GenericPrincipal::GenericPrincipal</code>（方法）</h4>
+<pre><code class="language-cpp">explicit GenericPrincipal(Memory::SharedPointer&lt;IIdentity&gt; identityValue, Collections::List&lt;String&gt; roleList = Collections::List&lt;String&gt;()) : identityPointer(std::move(identityValue)) , roles(std::move(roleList))</code></pre>
+<p>构造 <code>GenericPrincipal</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>identityValue</code>：输入参数 <code>identityValue</code>。</li><li>参数 <code>roleList</code>：输入参数 <code>roleList</code>。</li></ul>
+<h4 id="genericprincipalidentity方法"><code>GenericPrincipal::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::SharedPointer&lt;IIdentity&gt; Identity() const override</code></pre>
+<p>提供 <code>Identity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericprincipalisinrole方法"><code>GenericPrincipal::IsInRole</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInRole(const String&amp; role) const override</code></pre>
+<p>判断 <code>IsInRole</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>role</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="genericprincipalroles方法"><code>GenericPrincipal::Roles</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;String&gt;&amp; Roles() const noexcept</code></pre>
+<p>提供 <code>Roles</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericprincipaladdrole方法"><code>GenericPrincipal::AddRole</code>（方法）</h4>
+<pre><code class="language-cpp">void AddRole(const String&amp; role)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>role</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="genericprincipalclearroles方法"><code>GenericPrincipal::ClearRoles</code>（方法）</h4>
+<pre><code class="language-cpp">void ClearRoles()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsbuiltinrole类型"><code>WindowsBuiltInRole</code>（类型）</h4>
+<pre><code class="language-cpp">enum class WindowsBuiltInRole : Int32 {</code></pre>
+<p>类型 <code>WindowsBuiltInRole</code>：职责与用法见下列公开成员。</p>
+<h4 id="user枚举值"><code>User</code>（枚举值）</h4>
+<pre><code class="language-cpp">User = 1</code></pre>
+<p>枚举值 <code>User</code>。</p>
+<h4 id="administrator枚举值"><code>Administrator</code>（枚举值）</h4>
+<pre><code class="language-cpp">Administrator = 2</code></pre>
+<p>枚举值 <code>Administrator</code>。</p>
+<h4 id="guest枚举值"><code>Guest</code>（枚举值）</h4>
+<pre><code class="language-cpp">Guest = 3</code></pre>
+<p>枚举值 <code>Guest</code>。</p>
+<h4 id="poweruser枚举值"><code>PowerUser</code>（枚举值）</h4>
+<pre><code class="language-cpp">PowerUser = 4</code></pre>
+<p>枚举值 <code>PowerUser</code>。</p>
+<h4 id="accountoperator枚举值"><code>AccountOperator</code>（枚举值）</h4>
+<pre><code class="language-cpp">AccountOperator = 5</code></pre>
+<p>枚举值 <code>AccountOperator</code>。</p>
+<h4 id="systemoperator枚举值"><code>SystemOperator</code>（枚举值）</h4>
+<pre><code class="language-cpp">SystemOperator = 6</code></pre>
+<p>枚举值 <code>SystemOperator</code>。</p>
+<h4 id="printoperator枚举值"><code>PrintOperator</code>（枚举值）</h4>
+<pre><code class="language-cpp">PrintOperator = 7</code></pre>
+<p>枚举值 <code>PrintOperator</code>。</p>
+<h4 id="backupoperator枚举值"><code>BackupOperator</code>（枚举值）</h4>
+<pre><code class="language-cpp">BackupOperator = 8</code></pre>
+<p>枚举值 <code>BackupOperator</code>。</p>
+<h4 id="replicator枚举值"><code>Replicator</code>（枚举值）</h4>
+<pre><code class="language-cpp">Replicator = 9</code></pre>
+<p>枚举值 <code>Replicator</code>。</p>
+<h4 id="windowsidentity字段"><code>WindowsIdentity</code>（字段）</h4>
+<pre><code class="language-cpp">friend class WindowsIdentity</code></pre>
+<p>字段 <code>WindowsIdentity</code>：保存所属类型的状态。</p>
+<h4 id="windowsimpersonationcontext方法"><code>WindowsImpersonationContext</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsImpersonationContext()</code></pre>
+<p>提供 <code>WindowsImpersonationContext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsimpersonationcontext方法"><code>~WindowsImpersonationContext</code>（方法）</h4>
+<pre><code class="language-cpp">~WindowsImpersonationContext()</code></pre>
+<p>提供 <code>~WindowsImpersonationContext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsimpersonationcontext方法"><code>WindowsImpersonationContext</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsImpersonationContext(const WindowsImpersonationContext&amp;)</code></pre>
+<p>函数 <code>WindowsImpersonationContext</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const WindowsImpersonationContext&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsImpersonationContext&amp; operator=(const WindowsImpersonationContext&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="windowsimpersonationcontext方法"><code>WindowsImpersonationContext</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsImpersonationContext(WindowsImpersonationContext&amp;&amp; other) noexcept : undone(other.undone)</code></pre>
+<p>提供 <code>WindowsImpersonationContext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsImpersonationContext&amp; operator=(WindowsImpersonationContext&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="undo方法"><code>Undo</code>（方法）</h4>
+<pre><code class="language-cpp">void Undo()</code></pre>
+<p>提供 <code>Undo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isundone方法"><code>IsUndone</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUndone() const noexcept</code></pre>
+<p>判断 <code>IsUndone</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="undone字段"><code>undone</code>（字段）</h4>
+<pre><code class="language-cpp">bool undone = false</code></pre>
+<p>保存 <code>undone</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="windowsidentity类型"><code>WindowsIdentity</code>（类型）</h4>
+<pre><code class="language-cpp">class WindowsIdentity : public IIdentity {</code></pre>
+<p>类型 <code>WindowsIdentity</code>：职责与用法见下列公开成员。</p>
+<h4 id="windowsidentitywindowsidentity方法"><code>WindowsIdentity::WindowsIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsIdentity()</code></pre>
+<p>提供 <code>WindowsIdentity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsidentitywindowsidentity方法"><code>WindowsIdentity::~WindowsIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">~WindowsIdentity() override</code></pre>
+<p>提供 <code>~WindowsIdentity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsidentitywindowsidentity方法"><code>WindowsIdentity::WindowsIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsIdentity(const WindowsIdentity&amp;)</code></pre>
+<p>构造 <code>WindowsIdentity</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const WindowsIdentity&amp;</code>。</li></ul>
+<h4 id="windowsidentityoperator方法"><code>WindowsIdentity::operator</code>（方法）</h4>
+<pre><code class="language-cpp">WindowsIdentity&amp; operator=(const WindowsIdentity&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="windowsidentitygetcurrent方法"><code>WindowsIdentity::GetCurrent</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;WindowsIdentity&gt; GetCurrent()</code></pre>
+<p>当前进程令牌</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsidentitygetanonymous方法"><code>WindowsIdentity::GetAnonymous</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;WindowsIdentity&gt; GetAnonymous()</code></pre>
+<p>匿名令牌（不打开进程令牌，仅用于表示"未认证"）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsidentityname方法"><code>WindowsIdentity::Name</code>（方法）</h4>
+<pre><code class="language-cpp">String Name() const override</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsidentityauthenticationtype方法"><code>WindowsIdentity::AuthenticationType</code>（方法）</h4>
+<pre><code class="language-cpp">String AuthenticationType() const override</code></pre>
+<p>提供 <code>AuthenticationType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsidentityisauthenticated方法"><code>WindowsIdentity::IsAuthenticated</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAuthenticated() const override</code></pre>
+<p>判断 <code>IsAuthenticated</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="windowsidentitytoken方法"><code>WindowsIdentity::Token</code>（方法）</h4>
+<pre><code class="language-cpp">void* Token() const noexcept</code></pre>
+<p>提供 <code>Token</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="windowsidentityisinrole方法"><code>WindowsIdentity::IsInRole</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInRole(WindowsBuiltInRole role) const</code></pre>
+<p>是否属于某个内建角色</p>
+<ul><li>参数 <code>role</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="windowsidentityimpersonate方法"><code>WindowsIdentity::Impersonate</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::SharedPointer&lt;WindowsImpersonationContext&gt; Impersonate() const</code></pre>
+<p>模拟该身份；失败抛 SecurityException</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="windowsprincipal类型"><code>WindowsPrincipal</code>（类型）</h4>
+<pre><code class="language-cpp">class WindowsPrincipal : public IPrincipal {</code></pre>
+<p>类型 <code>WindowsPrincipal</code>：职责与用法见下列公开成员。</p>
+<h4 id="windowsprincipalwindowsprincipal方法"><code>WindowsPrincipal::WindowsPrincipal</code>（方法）</h4>
+<pre><code class="language-cpp">explicit WindowsPrincipal(Memory::SharedPointer&lt;WindowsIdentity&gt; identityValue) : windowsIdentity(std::move(identityValue))</code></pre>
+<p>提供 <code>WindowsPrincipal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>identityValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsprincipalidentity方法"><code>WindowsPrincipal::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::SharedPointer&lt;IIdentity&gt; Identity() const override</code></pre>
+<p>提供 <code>Identity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="windowsprincipalisinrole方法"><code>WindowsPrincipal::IsInRole</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInRole(const String&amp; role) const override</code></pre>
+<p>判断 <code>IsInRole</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>role</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="windowsprincipalisinrole方法"><code>WindowsPrincipal::IsInRole</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInRole(WindowsBuiltInRole role) const</code></pre>
+<p>判断 <code>IsInRole</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>role</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="windowsprincipalwindowsidentityvalue方法"><code>WindowsPrincipal::WindowsIdentityValue</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::SharedPointer&lt;WindowsIdentity&gt; WindowsIdentityValue() const</code></pre>
+<p>提供 <code>WindowsIdentityValue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-security-secretsharingh">ASL/Security/SecretSharing.h</h2>
+<h4 id="appendhexbyte方法"><code>AppendHexByte</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendHexByte(String&amp; target, UInt8 value)</code></pre>
+<p>把单个字节按两位小写十六进制写入字符串。</p>
+<ul><li>参数 <code>target</code>：目标字符串。</li><li>参数 <code>value</code>：待写入的字节。</li></ul>
+<h4 id="appenddecimal方法"><code>AppendDecimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendDecimal(String&amp; target, UInt32 value)</code></pre>
+<p>把无符号整数按十进制写入字符串（无前导零）。</p>
+<ul><li>参数 <code>target</code>：目标字符串。</li><li>参数 <code>value</code>：待写入的数值。</li></ul>
+<h4 id="parsedecimal方法"><code>ParseDecimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ParseDecimal(const String&amp; text, UInt32&amp; value)</code></pre>
+<p>解析纯十进制无符号整数（不接受符号、空串或非数字）。</p>
+<ul><li>参数 <code>text</code>：待解析文本。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：全部字符都是数字且未溢出时 true。</li></ul>
+<h4 id="hexnibble方法"><code>HexNibble</code>（方法）</h4>
+<pre><code class="language-cpp">inline int HexNibble(char character) noexcept</code></pre>
+<p>十六进制字符转半字节；非法字符返回 -1。</p>
+<ul><li>参数 <code>character</code>：待转换字符。</li><li>返回：0..15，或 -1。</li></ul>
+<h4 id="gf256类型"><code>Gf256</code>（类型）</h4>
+<pre><code class="language-cpp">class Gf256 final {</code></pre>
+<p>GF(2^8) 有限域运算（模多项式 0x11B，生成元 3）。</p>
+<ul><li>说明：所有成员都是无状态的静态函数，可并发调用。</li></ul>
+<h4 id="gf256gf256方法"><code>Gf256::Gf256</code>（方法）</h4>
+<pre><code class="language-cpp">Gf256()</code></pre>
+<p>禁用实例化，只提供域运算。</p>
+<h4 id="gf256multiply方法"><code>Gf256::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Multiply(UInt8 a, UInt8 b) noexcept</code></pre>
+<p>GF(2^8) 乘法。</p>
+<ul><li>参数 <code>a</code>：左操作数。</li><li>参数 <code>b</code>：右操作数。</li><li>返回：a·b mod 0x11B；任一操作数为 0 时结果为 0。</li></ul>
+<h4 id="gf256divide方法"><code>Gf256::Divide</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Divide(UInt8 a, UInt8 b) noexcept</code></pre>
+<p>GF(2^8) 除法。</p>
+<ul><li>参数 <code>a</code>：被除数。</li><li>参数 <code>b</code>：除数。</li><li>返回：a/b；b 为 0 时返回 0（调用方应先校验除数）。</li></ul>
+<h4 id="gf256inverse方法"><code>Gf256::Inverse</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Inverse(UInt8 a) noexcept</code></pre>
+<p>乘法逆元。</p>
+<ul><li>参数 <code>a</code>：操作数。</li><li>返回：a 的逆元；a 为 0 时返回 0（0 在域中没有逆元）。</li></ul>
+<h4 id="gf256power方法"><code>Gf256::Power</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Power(UInt8 a, UInt32 exponent) noexcept</code></pre>
+<p>幂运算（平方-乘，O(log exponent)）。</p>
+<ul><li>参数 <code>a</code>：底数。</li><li>参数 <code>exponent</code>：指数。</li><li>返回：a^exponent；0^0 按惯例为 1，0 的正数次幂为 0。</li></ul>
+<h4 id="share类型"><code>Share</code>（类型）</h4>
+<pre><code class="language-cpp">struct Share {</code></pre>
+<p>一份秘密份额：x 坐标与等长的 y 值序列。</p>
+<h4 id="shareindex字段"><code>Share::Index</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Index</code></pre>
+<p>x 坐标（1..255）。0 保留给秘密本身（即常数项），不能用作索引。</p>
+<h4 id="sharedata字段"><code>Share::Data</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;UInt8&gt; Data</code></pre>
+<p>各字节多项式在该 x 处的取值，长度与原始秘密相同。</p>
+<h4 id="sharetohex方法"><code>Share::ToHex</code>（方法）</h4>
+<pre><code class="language-cpp">String ToHex() const</code></pre>
+<p>渲染为便于阅读的十六进制文本。</p>
+<ul><li>返回：形如 <code>01:ab12...</code> 的字符串（索引两位、数据逐字节两位）。</li></ul>
+<h4 id="secretsharing类型"><code>SecretSharing</code>（类型）</h4>
+<pre><code class="language-cpp">class SecretSharing final {</code></pre>
+<p>Shamir 门限拆分与还原。</p>
+<h4 id="secretsharingsecretsharing方法"><code>SecretSharing::SecretSharing</code>（方法）</h4>
+<pre><code class="language-cpp">SecretSharing()</code></pre>
+<p>禁用实例化，全部为静态函数。</p>
+<h4 id="secretsharingsplit方法"><code>SecretSharing::Split</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Split(const UInt8* secret, SizeType length, UInt8 threshold, UInt8 shareCount, Collections::List&lt;Share&gt;&amp; out, String&amp; error, Delegate&lt;UInt8()&gt; random = nullptr)</code></pre>
+<p>把秘密拆分为多份份额。</p>
+<ul><li>参数 <code>secret</code>：秘密字节；长度可为 0（此时各份额数据为空）。</li><li>参数 <code>length</code>：秘密字节数。</li><li>参数 <code>threshold</code>：门限 t（2..255）：至少需要这么多份才能还原。</li><li>参数 <code>shareCount</code>：份额总数 n（t..255）。</li><li>参数 <code>out</code>：输出份额，索引依次为 1..n。</li><li>参数 <code>error</code>：失败原因；成功时为空。</li><li>参数 <code>random</code>：可选的随机字节源；为空时使用系统熵源。</li><li>返回：成功时 true。</li><li>说明：每个秘密字节独立生成次数为 t-1 的多项式，常数项为该字节；随机源必须 提供均匀的 0..255 字节，否则门限性质不成立。</li></ul>
+<h4 id="secretsharingcombine方法"><code>SecretSharing::Combine</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Combine(const Collections::List&lt;Share&gt;&amp; shares, UInt8 threshold, Collections::List&lt;UInt8&gt;&amp; secret, String&amp; error)</code></pre>
+<p>用份额还原秘密（拉格朗日插值在 x=0 求值）。</p>
+<ul><li>参数 <code>shares</code>：份额集合，至少 threshold 份。</li><li>参数 <code>threshold</code>：拆分时使用的门限 t。</li><li>参数 <code>secret</code>：输出秘密字节。</li><li>参数 <code>error</code>：失败原因；成功时为空。</li><li>返回：成功时 true。</li><li>说明：只使用前 threshold 份参与插值；但所有传入份额都会校验索引非 0、索引互异 且长度一致，以免混入损坏的分片。</li></ul>
+<h4 id="secretsharingsplitstring方法"><code>SecretSharing::SplitString</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SplitString(const String&amp; secret, UInt8 threshold, UInt8 shareCount, Collections::List&lt;Share&gt;&amp; out, String&amp; error)</code></pre>
+<p>按 UTF-8/字节原文拆分字符串秘密。</p>
+<ul><li>参数 <code>secret</code>：秘密文本（按字节拆分，不做编码转换）。</li><li>参数 <code>threshold</code>：门限 t（2..255）。</li><li>参数 <code>shareCount</code>：份额总数 n（t..255）。</li><li>参数 <code>out</code>：输出份额。</li><li>参数 <code>error</code>：失败原因；成功时为空。</li><li>返回：成功时 true。</li></ul>
+<h4 id="secretsharingcombinestring方法"><code>SecretSharing::CombineString</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CombineString(const Collections::List&lt;Share&gt;&amp; shares, UInt8 threshold, String&amp; secret, String&amp; error)</code></pre>
+<p>还原字符串秘密。</p>
+<ul><li>参数 <code>shares</code>：份额集合，至少 threshold 份。</li><li>参数 <code>threshold</code>：拆分时使用的门限 t。</li><li>参数 <code>secret</code>：输出文本（逐字节还原，可能包含任意字节）。</li><li>参数 <code>error</code>：失败原因；成功时为空。</li><li>返回：成功时 true。</li></ul>
+<h4 id="sharecodec类型"><code>ShareCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class ShareCodec final {</code></pre>
+<p>份额的文本序列化：<code>ASLSS1;&lt;threshold&gt;;&lt;index&gt;;&lt;hexdata&gt;</code>。</p>
+<h4 id="sharecodecsharecodec方法"><code>ShareCodec::ShareCodec</code>（方法）</h4>
+<pre><code class="language-cpp">ShareCodec()</code></pre>
+<p>禁用实例化。</p>
+<h4 id="sharecodecencode方法"><code>ShareCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Share&amp; share, UInt8 threshold)</code></pre>
+<p>把份额编码为单行文本。</p>
+<ul><li>参数 <code>share</code>：份额。</li><li>参数 <code>threshold</code>：该份额所属的门限 t。</li><li>返回：形如 <code>ASLSS1;3;2;9f0a</code> 的文本。</li></ul>
+<h4 id="sharecodecdecode方法"><code>ShareCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Share&amp; share, UInt8&amp; threshold, String&amp; error)</code></pre>
+<p>解析份额文本。</p>
+<ul><li>参数 <code>text</code>：编码文本。</li><li>参数 <code>share</code>：输出份额（失败时保持为空）。</li><li>参数 <code>threshold</code>：输出门限。</li><li>参数 <code>error</code>：失败原因；成功时为空。</li><li>返回：前缀、阈值、索引、十六进制数据全部合法时 true。</li></ul>
+<h2 id="asl-security-srph">ASL/Security/Srp.h</h2>
+<h4 id="srpgroup类型"><code>SrpGroup</code>（类型）</h4>
+<pre><code class="language-cpp">struct SrpGroup {</code></pre>
+<p>SRP 素数群。</p>
+<h4 id="srpgroupname字段"><code>SrpGroup::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>群名称（如 "RFC5054-1024"）。</p>
+<h4 id="srpgroupmodulus字段"><code>SrpGroup::Modulus</code>（字段）</h4>
+<pre><code class="language-cpp">ASL::Mathematics::BigInt Modulus</code></pre>
+<p>素数模数 N。</p>
+<h4 id="srpgroupgenerator字段"><code>SrpGroup::Generator</code>（字段）</h4>
+<pre><code class="language-cpp">ASL::Mathematics::BigInt Generator</code></pre>
+<p>生成元 g。</p>
+<h4 id="srpgroups类型"><code>SrpGroups</code>（类型）</h4>
+<pre><code class="language-cpp">class SrpGroups final {</code></pre>
+<p>RFC 5054 附录 A 推荐群。</p>
+<h4 id="srpgroupssrpgroups方法"><code>SrpGroups::SrpGroups</code>（方法）</h4>
+<pre><code class="language-cpp">SrpGroups()</code></pre>
+<p>禁用实例化，只提供内置群参数。</p>
+<h4 id="srpgroupsrfc5054_1024方法"><code>SrpGroups::Rfc5054_1024</code>（方法）</h4>
+<pre><code class="language-cpp">static SrpGroup Rfc5054_1024()</code></pre>
+<p>1024 位群（测试与兼容旧实现；新部署建议 2048+）。</p>
+<ul><li>返回：1024 位 SRP 群。</li></ul>
+<h4 id="srp6a类型"><code>Srp6a</code>（类型）</h4>
+<pre><code class="language-cpp">class Srp6a {</code></pre>
+<p>SRP-6a 会话（Hasher 决定 H）。</p>
+<h4 id="srp6asrp6a方法"><code>Srp6a::Srp6a</code>（方法）</h4>
+<pre><code class="language-cpp">Srp6a()</code></pre>
+<p>禁用实例化，协议步骤都是静态函数。</p>
+<h4 id="srp6agenerateprivatescalar方法"><code>Srp6a::GeneratePrivateScalar</code>（方法）</h4>
+<pre><code class="language-cpp">static ASL::Mathematics::BigInt GeneratePrivateScalar()</code></pre>
+<p>生成随机临时私钥（256 位随机数）。</p>
+<ul><li>返回：私钥标量 a / b。</li></ul>
+<h4 id="srp6agenerateverifier方法"><code>Srp6a::GenerateVerifier</code>（方法）</h4>
+<pre><code class="language-cpp">static ASL::Mathematics::BigInt GenerateVerifier(const SrpGroup&amp; group, const StringView&amp; identity, const StringView&amp; password, const Byte* salt, SizeType saltLength)</code></pre>
+<p>计算口令验证器 v = g^x mod N。</p>
+<ul><li>参数 <code>group</code>：SRP 群。</li><li>参数 <code>identity</code>：用户名 I。</li><li>参数 <code>password</code>：口令 P。</li><li>参数 <code>salt</code>：盐字节。</li><li>参数 <code>saltLength</code>：盐字节数。</li><li>返回：验证器 v。</li></ul>
+<h4 id="srp6agenerateclientpublic方法"><code>Srp6a::GenerateClientPublic</code>（方法）</h4>
+<pre><code class="language-cpp">static ASL::Mathematics::BigInt GenerateClientPublic(const SrpGroup&amp; group, const ASL::Mathematics::BigInt&amp; privateScalar)</code></pre>
+<p>客户端临时公钥 A = g^a mod N。</p>
+<ul><li>参数 <code>group</code>：SRP 群。</li><li>参数 <code>privateScalar</code>：私钥 a。</li><li>返回：公钥 A。</li></ul>
+<h4 id="srp6agenerateserverpublic方法"><code>Srp6a::GenerateServerPublic</code>（方法）</h4>
+<pre><code class="language-cpp">static ASL::Mathematics::BigInt GenerateServerPublic(const SrpGroup&amp; group, const ASL::Mathematics::BigInt&amp; verifier, const ASL::Mathematics::BigInt&amp; privateScalar)</code></pre>
+<p>服务端临时公钥 B = (k·v + g^b) mod N。</p>
+<ul><li>参数 <code>group</code>：SRP 群。</li><li>参数 <code>verifier</code>：验证器 v。</li><li>参数 <code>privateScalar</code>：私钥 b。</li><li>返回：公钥 B；非法（B ≡ 0）时返回 0。</li></ul>
+<h4 id="srp6atrycomputeclientsession方法"><code>Srp6a::TryComputeClientSession</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryComputeClientSession( const SrpGroup&amp; group, const StringView&amp; identity, const StringView&amp; password, const Byte* salt, SizeType saltLength, const ASL::Mathematics::BigInt&amp; clientPrivate, const ASL::Mathematics::BigInt&amp; clientPublic, const ASL::Mathematics::BigInt&amp; serverPublic, ASL...</code></pre>
+<p>客户端会话密钥 S = (B − k·g^x)^(a + u·x) mod N。</p>
+<ul><li>参数 <code>group</code>：SRP 群。</li><li>参数 <code>identity</code>：用户名。</li><li>参数 <code>password</code>：口令。</li><li>参数 <code>salt</code>：盐。</li><li>参数 <code>saltLength</code>：盐字节数。</li><li>参数 <code>clientPrivate</code>：客户端私钥 a。</li><li>参数 <code>clientPublic</code>：客户端公钥 A。</li><li>参数 <code>serverPublic</code>：服务端公钥 B。</li><li>参数 <code>premasterSecret</code>：输出预共享密钥 S。</li><li>返回：B 非法（≡0 或 ≡1）时 false。</li></ul>
+<h4 id="srp6atrycomputeserversession方法"><code>Srp6a::TryComputeServerSession</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryComputeServerSession( const SrpGroup&amp; group, const ASL::Mathematics::BigInt&amp; verifier, const ASL::Mathematics::BigInt&amp; clientPublic, const ASL::Mathematics::BigInt&amp; serverPublic, const ASL::Mathematics::BigInt&amp; serverPrivate, ASL::Mathematics::BigInt&amp; premasterSecret)</code></pre>
+<p>服务端会话密钥 S = (A · v^u)^b mod N。</p>
+<ul><li>参数 <code>group</code>：SRP 群。</li><li>参数 <code>verifier</code>：验证器 v。</li><li>参数 <code>clientPublic</code>：客户端公钥 A（必须非 0、非 ≡N）。</li><li>参数 <code>serverPublic</code>：服务端公钥 B。</li><li>参数 <code>serverPrivate</code>：服务端私钥 b。</li><li>参数 <code>premasterSecret</code>：输出预共享密钥 S。</li><li>返回：A 非法时 false（防 N-1 攻击）。</li></ul>
+<h4 id="srp6acomputek方法"><code>Srp6a::ComputeK</code>（方法）</h4>
+<pre><code class="language-cpp">static ASL::Mathematics::BigInt ComputeK(const SrpGroup&amp; group)</code></pre>
+<p>k = H(N | PAD(g))（PAD 到 N 的字节长度）。</p>
+<ul><li>参数 <code>group</code>：SRP 群。</li><li>返回：k 值。</li></ul>
+<h4 id="srp6acomputex方法"><code>Srp6a::ComputeX</code>（方法）</h4>
+<pre><code class="language-cpp">static ASL::Mathematics::BigInt ComputeX(const StringView&amp; identity, const StringView&amp; password, const Byte* salt, SizeType saltLength)</code></pre>
+<p>x = H(s | H(I ":" P))。</p>
+<ul><li>参数 <code>identity</code>：用户名。</li><li>参数 <code>password</code>：口令。</li><li>参数 <code>salt</code>：盐。</li><li>参数 <code>saltLength</code>：盐字节数。</li><li>返回：x 值。</li></ul>
+<h4 id="srp6acomputeu方法"><code>Srp6a::ComputeU</code>（方法）</h4>
+<pre><code class="language-cpp">static ASL::Mathematics::BigInt ComputeU(const SrpGroup&amp; group, const ASL::Mathematics::BigInt&amp; clientPublic, const ASL::Mathematics::BigInt&amp; serverPublic)</code></pre>
+<p>u = H(PAD(A) | PAD(B))。</p>
+<ul><li>参数 <code>group</code>：SRP 群。</li><li>参数 <code>clientPublic</code>：A。</li><li>参数 <code>serverPublic</code>：B。</li><li>返回：u 值。</li></ul>
+<h4 id="srp6aappendbigintpadded方法"><code>Srp6a::AppendBigIntPadded</code>（方法）</h4>
+<pre><code class="language-cpp">static void AppendBigIntPadded(Hasher&amp; hasher, const ASL::Mathematics::BigInt&amp; value, const ASL::Mathematics::BigInt&amp; modulus)</code></pre>
+<p>把 BigInt 以大端定长字节写入哈希（PAD 到 modulus 的字节数）。</p>
+<ul><li>参数 <code>hasher</code>：哈希实例。</li><li>参数 <code>value</code>：整数。</li><li>参数 <code>modulus</code>：用于确定 PAD 长度的模数。</li></ul>
+<h2 id="asl-security-accesscontrol-accesscontrolh">ASL/Security/AccessControl/AccessControl.h</h2>
+<h4 id="accesscontroltype类型"><code>AccessControlType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class AccessControlType : UInt8 {</code></pre>
+<p>类型 <code>AccessControlType</code>：职责与用法见下列公开成员。</p>
+<h4 id="allow枚举值"><code>Allow</code>（枚举值）</h4>
+<pre><code class="language-cpp">Allow = 0</code></pre>
+<p>枚举值 <code>Allow</code>。</p>
+<h4 id="deny枚举值"><code>Deny</code>（枚举值）</h4>
+<pre><code class="language-cpp">Deny = 1</code></pre>
+<p>枚举值 <code>Deny</code>。</p>
+<h4 id="inheritanceflags类型"><code>InheritanceFlags</code>（类型）</h4>
+<pre><code class="language-cpp">enum class InheritanceFlags : UInt8 {</code></pre>
+<p>类型 <code>InheritanceFlags</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="containerinherit枚举值"><code>ContainerInherit</code>（枚举值）</h4>
+<pre><code class="language-cpp">ContainerInherit = 1</code></pre>
+<p>枚举值 <code>ContainerInherit</code>。</p>
+<h4 id="objectinherit枚举值"><code>ObjectInherit</code>（枚举值）</h4>
+<pre><code class="language-cpp">ObjectInherit = 2</code></pre>
+<p>枚举值 <code>ObjectInherit</code>。</p>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline InheritanceFlags operator|(InheritanceFlags left, InheritanceFlags right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline InheritanceFlags&amp; operator|=(InheritanceFlags&amp; left, InheritanceFlags right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="propagationflags类型"><code>PropagationFlags</code>（类型）</h4>
+<pre><code class="language-cpp">enum class PropagationFlags : UInt8 {</code></pre>
+<p>类型 <code>PropagationFlags</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="nopropagateinherit枚举值"><code>NoPropagateInherit</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoPropagateInherit = 1</code></pre>
+<p>枚举值 <code>NoPropagateInherit</code>。</p>
+<h4 id="inheritonly枚举值"><code>InheritOnly</code>（枚举值）</h4>
+<pre><code class="language-cpp">InheritOnly = 2</code></pre>
+<p>枚举值 <code>InheritOnly</code>。</p>
+<h4 id="accesscontrolsections类型"><code>AccessControlSections</code>（类型）</h4>
+<pre><code class="language-cpp">enum class AccessControlSections : UInt8 {</code></pre>
+<p>类型 <code>AccessControlSections</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="owner枚举值"><code>Owner</code>（枚举值）</h4>
+<pre><code class="language-cpp">Owner = 1</code></pre>
+<p>枚举值 <code>Owner</code>。</p>
+<h4 id="group枚举值"><code>Group</code>（枚举值）</h4>
+<pre><code class="language-cpp">Group = 2</code></pre>
+<p>枚举值 <code>Group</code>。</p>
+<h4 id="access枚举值"><code>Access</code>（枚举值）</h4>
+<pre><code class="language-cpp">Access = 4</code></pre>
+<p>枚举值 <code>Access</code>。</p>
+<h4 id="audit枚举值"><code>Audit</code>（枚举值）</h4>
+<pre><code class="language-cpp">Audit = 8</code></pre>
+<p>枚举值 <code>Audit</code>。</p>
+<h4 id="all枚举值"><code>All</code>（枚举值）</h4>
+<pre><code class="language-cpp">All = 15</code></pre>
+<p>枚举值 <code>All</code>。</p>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline AccessControlSections operator|(AccessControlSections left, AccessControlSections right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="filesystemrights类型"><code>FileSystemRights</code>（类型）</h4>
+<pre><code class="language-cpp">enum class FileSystemRights : UInt32 {</code></pre>
+<p>与 System.Security.AccessControl.FileSystemRights 的数值保持一致</p>
+<h4 id="listdirectory枚举值"><code>ListDirectory</code>（枚举值）</h4>
+<pre><code class="language-cpp">ListDirectory = 0x1</code></pre>
+<p>枚举值 <code>ListDirectory</code>。</p>
+<h4 id="readdata枚举值"><code>ReadData</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadData = 0x1</code></pre>
+<p>枚举值 <code>ReadData</code>。</p>
+<h4 id="writedata枚举值"><code>WriteData</code>（枚举值）</h4>
+<pre><code class="language-cpp">WriteData = 0x2</code></pre>
+<p>枚举值 <code>WriteData</code>。</p>
+<h4 id="createfiles枚举值"><code>CreateFiles</code>（枚举值）</h4>
+<pre><code class="language-cpp">CreateFiles = 0x2</code></pre>
+<p>枚举值 <code>CreateFiles</code>。</p>
+<h4 id="appenddata枚举值"><code>AppendData</code>（枚举值）</h4>
+<pre><code class="language-cpp">AppendData = 0x4</code></pre>
+<p>枚举值 <code>AppendData</code>。</p>
+<h4 id="createdirectories枚举值"><code>CreateDirectories</code>（枚举值）</h4>
+<pre><code class="language-cpp">CreateDirectories = 0x4</code></pre>
+<p>枚举值 <code>CreateDirectories</code>。</p>
+<h4 id="readextendedattributes枚举值"><code>ReadExtendedAttributes</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadExtendedAttributes = 0x8</code></pre>
+<p>枚举值 <code>ReadExtendedAttributes</code>。</p>
+<h4 id="writeextendedattributes枚举值"><code>WriteExtendedAttributes</code>（枚举值）</h4>
+<pre><code class="language-cpp">WriteExtendedAttributes = 0x10</code></pre>
+<p>枚举值 <code>WriteExtendedAttributes</code>。</p>
+<h4 id="traverse枚举值"><code>Traverse</code>（枚举值）</h4>
+<pre><code class="language-cpp">Traverse = 0x20</code></pre>
+<p>枚举值 <code>Traverse</code>。</p>
+<h4 id="executefile枚举值"><code>ExecuteFile</code>（枚举值）</h4>
+<pre><code class="language-cpp">ExecuteFile = 0x20</code></pre>
+<p>枚举值 <code>ExecuteFile</code>。</p>
+<h4 id="deletesubdirectoriesandfiles枚举值"><code>DeleteSubdirectoriesAndFiles</code>（枚举值）</h4>
+<pre><code class="language-cpp">DeleteSubdirectoriesAndFiles = 0x40</code></pre>
+<p>枚举值 <code>DeleteSubdirectoriesAndFiles</code>。</p>
+<h4 id="readattributes枚举值"><code>ReadAttributes</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadAttributes = 0x80</code></pre>
+<p>枚举值 <code>ReadAttributes</code>。</p>
+<h4 id="writeattributes枚举值"><code>WriteAttributes</code>（枚举值）</h4>
+<pre><code class="language-cpp">WriteAttributes = 0x100</code></pre>
+<p>枚举值 <code>WriteAttributes</code>。</p>
+<h4 id="delete枚举值"><code>Delete</code>（枚举值）</h4>
+<pre><code class="language-cpp">Delete = 0x10000</code></pre>
+<p>枚举值 <code>Delete</code>。</p>
+<h4 id="readpermissions枚举值"><code>ReadPermissions</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadPermissions = 0x20000</code></pre>
+<p>枚举值 <code>ReadPermissions</code>。</p>
+<h4 id="changepermissions枚举值"><code>ChangePermissions</code>（枚举值）</h4>
+<pre><code class="language-cpp">ChangePermissions = 0x40000</code></pre>
+<p>枚举值 <code>ChangePermissions</code>。</p>
+<h4 id="takeownership枚举值"><code>TakeOwnership</code>（枚举值）</h4>
+<pre><code class="language-cpp">TakeOwnership = 0x80000</code></pre>
+<p>枚举值 <code>TakeOwnership</code>。</p>
+<h4 id="synchronize枚举值"><code>Synchronize</code>（枚举值）</h4>
+<pre><code class="language-cpp">Synchronize = 0x100000</code></pre>
+<p>枚举值 <code>Synchronize</code>。</p>
+<h4 id="fullcontrol枚举值"><code>FullControl</code>（枚举值）</h4>
+<pre><code class="language-cpp">FullControl = 0x1F01FF</code></pre>
+<p>枚举值 <code>FullControl</code>。</p>
+<h4 id="modify枚举值"><code>Modify</code>（枚举值）</h4>
+<pre><code class="language-cpp">Modify = 0x301BF</code></pre>
+<p>枚举值 <code>Modify</code>。</p>
+<h4 id="readandexecute枚举值"><code>ReadAndExecute</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadAndExecute = 0x200A9</code></pre>
+<p>枚举值 <code>ReadAndExecute</code>。</p>
+<h4 id="read枚举值"><code>Read</code>（枚举值）</h4>
+<pre><code class="language-cpp">Read = 0x20089</code></pre>
+<p>枚举值 <code>Read</code>。</p>
+<h4 id="write枚举值"><code>Write</code>（枚举值）</h4>
+<pre><code class="language-cpp">Write = 0x116</code></pre>
+<p>枚举值 <code>Write</code>。</p>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline FileSystemRights operator|(FileSystemRights left, FileSystemRights right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="wellknownsidtype类型"><code>WellKnownSidType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class WellKnownSidType : UInt8 {</code></pre>
+<p>知名 SID</p>
+<h4 id="worldsid枚举值"><code>WorldSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">WorldSid = 0,               // S-1-1-0</code></pre>
+<p>枚举值 <code>WorldSid</code>。</p>
+<h4 id="localsid枚举值"><code>LocalSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">LocalSid = 1,               // S-1-2-0</code></pre>
+<p>枚举值 <code>LocalSid</code>。</p>
+<h4 id="creatorownersid枚举值"><code>CreatorOwnerSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">CreatorOwnerSid = 2,        // S-1-3-0</code></pre>
+<p>枚举值 <code>CreatorOwnerSid</code>。</p>
+<h4 id="networksid枚举值"><code>NetworkSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">NetworkSid = 3,             // S-1-5-2</code></pre>
+<p>枚举值 <code>NetworkSid</code>。</p>
+<h4 id="localsystemsid枚举值"><code>LocalSystemSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">LocalSystemSid = 4,         // S-1-5-18</code></pre>
+<p>枚举值 <code>LocalSystemSid</code>。</p>
+<h4 id="localservicesid枚举值"><code>LocalServiceSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">LocalServiceSid = 5,        // S-1-5-19</code></pre>
+<p>枚举值 <code>LocalServiceSid</code>。</p>
+<h4 id="networkservicesid枚举值"><code>NetworkServiceSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">NetworkServiceSid = 6,      // S-1-5-20</code></pre>
+<p>枚举值 <code>NetworkServiceSid</code>。</p>
+<h4 id="builtinadministratorssid枚举值"><code>BuiltinAdministratorsSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">BuiltinAdministratorsSid = 7,   // S-1-5-32-544</code></pre>
+<p>枚举值 <code>BuiltinAdministratorsSid</code>。</p>
+<h4 id="builtinuserssid枚举值"><code>BuiltinUsersSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">BuiltinUsersSid = 8,            // S-1-5-32-545</code></pre>
+<p>枚举值 <code>BuiltinUsersSid</code>。</p>
+<h4 id="builtinguestssid枚举值"><code>BuiltinGuestsSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">BuiltinGuestsSid = 9,           // S-1-5-32-546</code></pre>
+<p>枚举值 <code>BuiltinGuestsSid</code>。</p>
+<h4 id="authenticatedusersid枚举值"><code>AuthenticatedUserSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">AuthenticatedUserSid = 10,      // S-1-5-11</code></pre>
+<p>枚举值 <code>AuthenticatedUserSid</code>。</p>
+<h4 id="anonymoussid枚举值"><code>AnonymousSid</code>（枚举值）</h4>
+<pre><code class="language-cpp">AnonymousSid = 11               // S-1-5-7</code></pre>
+<p>枚举值 <code>AnonymousSid</code>。</p>
+<h4 id="securityidentifier类型"><code>SecurityIdentifier</code>（类型）</h4>
+<pre><code class="language-cpp">class SecurityIdentifier {</code></pre>
+<p>类型 <code>SecurityIdentifier</code>：职责与用法见下列公开成员。</p>
+<h4 id="securityidentifiersecurityidentifier方法"><code>SecurityIdentifier::SecurityIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">SecurityIdentifier()</code></pre>
+<p>提供 <code>SecurityIdentifier</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="securityidentifiersecurityidentifier方法"><code>SecurityIdentifier::SecurityIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SecurityIdentifier(const String&amp; sidText) : text(sidText)</code></pre>
+<p>提供 <code>SecurityIdentifier</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>sidText</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="securityidentifierfromwellknown方法"><code>SecurityIdentifier::FromWellKnown</code>（方法）</h4>
+<pre><code class="language-cpp">static SecurityIdentifier FromWellKnown(WellKnownSidType type)</code></pre>
+<p>从输入构造或解析出 <code>FromWellKnown</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>type</code>：类型标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="securityidentifiertryparse方法"><code>SecurityIdentifier::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, SecurityIdentifier&amp; identifier)</code></pre>
+<p>尝试完成 <code>TryParse</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>identifier</code>：其类型与用途由方法签名决定。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="securityidentifiervalue方法"><code>SecurityIdentifier::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const noexcept</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="securityidentifierisempty方法"><code>SecurityIdentifier::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="securityidentifieriswellknown方法"><code>SecurityIdentifier::IsWellKnown</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsWellKnown(WellKnownSidType type) const</code></pre>
+<p>判断 <code>IsWellKnown</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>type</code>：类型标识。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="securityidentifiertostring方法"><code>SecurityIdentifier::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="securityidentifieroperator方法"><code>SecurityIdentifier::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const SecurityIdentifier&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="securityidentifieroperator方法"><code>SecurityIdentifier::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const SecurityIdentifier&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="identityreference类型"><code>IdentityReference</code>（类型）</h4>
+<pre><code class="language-cpp">class IdentityReference {</code></pre>
+<p>类型 <code>IdentityReference</code>：职责与用法见下列公开成员。</p>
+<h4 id="identityreferenceidentityreference方法"><code>IdentityReference::IdentityReference</code>（方法）</h4>
+<pre><code class="language-cpp">IdentityReference()</code></pre>
+<p>提供 <code>IdentityReference</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="identityreferenceidentityreference方法"><code>IdentityReference::IdentityReference</code>（方法）</h4>
+<pre><code class="language-cpp">explicit IdentityReference(const String&amp; value) : raw(value) , sidForm(value.StartsWith(&quot;S-1-&quot;))</code></pre>
+<p>提供 <code>IdentityReference</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="identityreferencevalue方法"><code>IdentityReference::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const noexcept</code></pre>
+<p>"DOMAIN\\user" 或 "S-1-5-21-..."</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="identityreferenceissidform方法"><code>IdentityReference::IsSidForm</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSidForm() const noexcept</code></pre>
+<p>判断 <code>IsSidForm</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="identityreferencetostring方法"><code>IdentityReference::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="identityreferencetranslatetosid方法"><code>IdentityReference::TranslateToSid</code>（方法）</h4>
+<pre><code class="language-cpp">String TranslateToSid() const</code></pre>
+<p>转成 SID 文本（NTAccount 形式需要查询本机账户）</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="identityreferencetosecurityidentifier方法"><code>IdentityReference::ToSecurityIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">SecurityIdentifier ToSecurityIdentifier() const</code></pre>
+<p>提供 <code>ToSecurityIdentifier</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="identityreferenceoperator方法"><code>IdentityReference::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const IdentityReference&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="filesystemaccessrule类型"><code>FileSystemAccessRule</code>（类型）</h4>
+<pre><code class="language-cpp">class FileSystemAccessRule {</code></pre>
+<p>类型 <code>FileSystemAccessRule</code>：职责与用法见下列公开成员。</p>
+<h4 id="filesystemaccessrulefilesystemaccessrule方法"><code>FileSystemAccessRule::FileSystemAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">FileSystemAccessRule()</code></pre>
+<p>提供 <code>FileSystemAccessRule</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulefilesystemaccessrule方法"><code>FileSystemAccessRule::FileSystemAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">FileSystemAccessRule(IdentityReference identity, FileSystemRights rights, AccessControlType type) : identityValue(std::move(identity)) , rightsValue(rights) , typeValue(type)</code></pre>
+<p>构造 <code>FileSystemAccessRule</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>identity</code>：输入参数 <code>identity</code>。</li><li>参数 <code>rights</code>：输入参数 <code>rights</code>。</li><li>参数 <code>type</code>：输入参数 <code>type</code>。</li></ul>
+<h4 id="filesystemaccessrulefilesystemaccessrule方法"><code>FileSystemAccessRule::FileSystemAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">FileSystemAccessRule(IdentityReference identity, FileSystemRights rights, InheritanceFlags inheritance, PropagationFlags propagation, AccessControlType type) : identityValue(std::move(identity)) , rightsValue(rights) , typeValue(type) , inheritanceValue(inheritance) , propagationValue(propagation)</code></pre>
+<p>构造 <code>FileSystemAccessRule</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>identity</code>：输入参数 <code>identity</code>。</li><li>参数 <code>rights</code>：输入参数 <code>rights</code>。</li><li>参数 <code>inheritance</code>：输入参数 <code>inheritance</code>。</li><li>参数 <code>propagation</code>：输入参数 <code>propagation</code>。</li><li>参数 <code>type</code>：输入参数 <code>type</code>。</li></ul>
+<h4 id="filesystemaccessruleidentity方法"><code>FileSystemAccessRule::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">const IdentityReference&amp; Identity() const noexcept</code></pre>
+<p>提供 <code>Identity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulerights方法"><code>FileSystemAccessRule::Rights</code>（方法）</h4>
+<pre><code class="language-cpp">FileSystemRights Rights() const noexcept</code></pre>
+<p>提供 <code>Rights</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessruleaccesscontroltypevalue方法"><code>FileSystemAccessRule::AccessControlTypeValue</code>（方法）</h4>
+<pre><code class="language-cpp">AccessControlType AccessControlTypeValue() const noexcept</code></pre>
+<p>提供 <code>AccessControlTypeValue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessruleinheritance方法"><code>FileSystemAccessRule::Inheritance</code>（方法）</h4>
+<pre><code class="language-cpp">InheritanceFlags Inheritance() const noexcept</code></pre>
+<p>提供 <code>Inheritance</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulepropagation方法"><code>FileSystemAccessRule::Propagation</code>（方法）</h4>
+<pre><code class="language-cpp">PropagationFlags Propagation() const noexcept</code></pre>
+<p>提供 <code>Propagation</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessruleisinherited方法"><code>FileSystemAccessRule::IsInherited</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInherited() const noexcept</code></pre>
+<p>判断 <code>IsInherited</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="filesystemaccessrulesetinherited方法"><code>FileSystemAccessRule::SetInherited</code>（方法）</h4>
+<pre><code class="language-cpp">void SetInherited(bool value) noexcept</code></pre>
+<p>设置 <code>SetInherited</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulesetidentity方法"><code>FileSystemAccessRule::SetIdentity</code>（方法）</h4>
+<pre><code class="language-cpp">void SetIdentity(const IdentityReference&amp; value)</code></pre>
+<p>设置 <code>SetIdentity</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulesetrights方法"><code>FileSystemAccessRule::SetRights</code>（方法）</h4>
+<pre><code class="language-cpp">void SetRights(FileSystemRights value) noexcept</code></pre>
+<p>设置 <code>SetRights</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulesetaccesscontroltype方法"><code>FileSystemAccessRule::SetAccessControlType</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAccessControlType(AccessControlType value) noexcept</code></pre>
+<p>设置 <code>SetAccessControlType</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulesetinheritance方法"><code>FileSystemAccessRule::SetInheritance</code>（方法）</h4>
+<pre><code class="language-cpp">void SetInheritance(InheritanceFlags value) noexcept</code></pre>
+<p>设置 <code>SetInheritance</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemaccessrulesetpropagation方法"><code>FileSystemAccessRule::SetPropagation</code>（方法）</h4>
+<pre><code class="language-cpp">void SetPropagation(PropagationFlags value) noexcept</code></pre>
+<p>设置 <code>SetPropagation</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecurity类型"><code>FileSystemSecurity</code>（类型）</h4>
+<pre><code class="language-cpp">class FileSystemSecurity {</code></pre>
+<p>类型 <code>FileSystemSecurity</code>：职责与用法见下列公开成员。</p>
+<h4 id="filesystemsecurityfilesystemsecurity方法"><code>FileSystemSecurity::FileSystemSecurity</code>（方法）</h4>
+<pre><code class="language-cpp">FileSystemSecurity()</code></pre>
+<p>提供 <code>FileSystemSecurity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecurityfilesystemsecurity方法"><code>FileSystemSecurity::FileSystemSecurity</code>（方法）</h4>
+<pre><code class="language-cpp">explicit FileSystemSecurity(String targetPath) : path(std::move(targetPath))</code></pre>
+<p>提供 <code>FileSystemSecurity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>targetPath</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecuritypath方法"><code>FileSystemSecurity::Path</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Path() const noexcept</code></pre>
+<p>提供 <code>Path</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecuritysetpath方法"><code>FileSystemSecurity::SetPath</code>（方法）</h4>
+<pre><code class="language-cpp">void SetPath(const String&amp; value)</code></pre>
+<p>设置 <code>SetPath</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecuritygetaccessrules方法"><code>FileSystemSecurity::GetAccessRules</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;FileSystemAccessRule&gt; GetAccessRules( bool includeExplicit, bool includeInherited) const</code></pre>
+<p>读取访问规则（includeExplicit / includeInherited 决定是否过滤）</p>
+<h4 id="filesystemsecuritygetaccessrules方法"><code>FileSystemSecurity::GetAccessRules</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;FileSystemAccessRule&gt; GetAccessRules() const</code></pre>
+<p>获取 <code>GetAccessRules</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="filesystemsecurityaddaccessrule方法"><code>FileSystemSecurity::AddAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">void AddAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>rule</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecurityremoveaccessrule方法"><code>FileSystemSecurity::RemoveAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">void RemoveAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>移除 <code>RemoveAccessRule</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>rule</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecuritysetaccessrule方法"><code>FileSystemSecurity::SetAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>设置 <code>SetAccessRule</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>rule</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecurityresetaccessrule方法"><code>FileSystemSecurity::ResetAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">void ResetAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>参数 <code>rule</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecuritypurgeaccessrules方法"><code>FileSystemSecurity::PurgeAccessRules</code>（方法）</h4>
+<pre><code class="language-cpp">void PurgeAccessRules(const IdentityReference&amp; identity)</code></pre>
+<p>提供 <code>PurgeAccessRules</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>identity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecurityhasaccessrule方法"><code>FileSystemSecurity::HasAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasAccessRule(const FileSystemAccessRule&amp; rule) const</code></pre>
+<p>判断当前对象是否具有 <code>HasAccessRule</code> 描述的特征或成员。</p>
+<ul><li>参数 <code>rule</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="filesystemsecuritygetowner方法"><code>FileSystemSecurity::GetOwner</code>（方法）</h4>
+<pre><code class="language-cpp">IdentityReference GetOwner() const</code></pre>
+<p>获取 <code>GetOwner</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="filesystemsecuritysetowner方法"><code>FileSystemSecurity::SetOwner</code>（方法）</h4>
+<pre><code class="language-cpp">void SetOwner(const IdentityReference&amp; owner)</code></pre>
+<p>设置 <code>SetOwner</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>owner</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecuritysetaccessruleprotection方法"><code>FileSystemSecurity::SetAccessRuleProtection</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAccessRuleProtection(bool isProtected, bool preserveInheritance)</code></pre>
+<p>把当前规则写回文件系统 对应 ObjectSecurity.SetAccessRuleProtection： isProtected = true 断开从父容器继承的 ACE； preserveInheritance = true 时把当前继承来的 ACE 复制成本对象的显式 ACE。</p>
+<ul><li>参数 <code>isProtected</code>：其类型与用途由方法签名决定。</li><li>参数 <code>preserveInheritance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecurityisdaclprotected方法"><code>FileSystemSecurity::IsDaclProtected</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsDaclProtected() const noexcept</code></pre>
+<p>判断 <code>IsDaclProtected</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="filesystemsecuritypersist方法"><code>FileSystemSecurity::Persist</code>（方法）</h4>
+<pre><code class="language-cpp">bool Persist(const String&amp; targetPath, AccessControlSections sections = AccessControlSections::Access)</code></pre>
+<p>函数 <code>Persist</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>targetPath</code>：输入参数 <code>targetPath</code>。</li><li>参数 <code>sections</code>：输入参数 <code>sections</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="filesystemsecuritypersist方法"><code>FileSystemSecurity::Persist</code>（方法）</h4>
+<pre><code class="language-cpp">bool Persist()</code></pre>
+<p>提供 <code>Persist</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesystemsecurityaddfullcontrol方法"><code>FileSystemSecurity::AddFullControl</code>（方法）</h4>
+<pre><code class="language-cpp">void AddFullControl(const IdentityReference&amp; identity)</code></pre>
+<p>添加一条允许完全控制的规则（常用快捷方式）</p>
+<ul><li>参数 <code>identity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesecurity类型"><code>FileSecurity</code>（类型）</h4>
+<pre><code class="language-cpp">class FileSecurity final : public FileSystemSecurity {</code></pre>
+<p>类型 <code>FileSecurity</code>：职责与用法见下列公开成员。</p>
+<h4 id="filesecurityfilesecurity方法"><code>FileSecurity::FileSecurity</code>（方法）</h4>
+<pre><code class="language-cpp">FileSecurity()</code></pre>
+<p>提供 <code>FileSecurity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="filesecurityfilesecurity方法"><code>FileSecurity::FileSecurity</code>（方法）</h4>
+<pre><code class="language-cpp">explicit FileSecurity(const String&amp; path) : FileSystemSecurity(path)</code></pre>
+<p>提供 <code>FileSecurity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="directorysecurity类型"><code>DirectorySecurity</code>（类型）</h4>
+<pre><code class="language-cpp">class DirectorySecurity final : public FileSystemSecurity {</code></pre>
+<p>类型 <code>DirectorySecurity</code>：职责与用法见下列公开成员。</p>
+<h4 id="directorysecuritydirectorysecurity方法"><code>DirectorySecurity::DirectorySecurity</code>（方法）</h4>
+<pre><code class="language-cpp">DirectorySecurity()</code></pre>
+<p>提供 <code>DirectorySecurity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="directorysecuritydirectorysecurity方法"><code>DirectorySecurity::DirectorySecurity</code>（方法）</h4>
+<pre><code class="language-cpp">explicit DirectorySecurity(const String&amp; path) : FileSystemSecurity(path)</code></pre>
+<p>提供 <code>DirectorySecurity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="towide方法"><code>ToWide</code>（方法）</h4>
+<pre><code class="language-cpp">inline std::wstring ToWide(const String&amp; text)</code></pre>
+<p>执行 <code>ToWide</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="fromwide方法"><code>FromWide</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FromWide(const wchar_t* text)</code></pre>
+<p>从输入构造或解析出 <code>FromWide</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sidtotext方法"><code>SidToText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String SidToText(PSID sid)</code></pre>
+<p>执行 <code>SidToText</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>sid</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="accountnametosid方法"><code>AccountNameToSid</code>（方法）</h4>
+<pre><code class="language-cpp">inline String AccountNameToSid(const String&amp; account)</code></pre>
+<p>用 LookupAccountName 把 "user" / "DOMAIN\\user" 转成 SID</p>
+<ul><li>参数 <code>account</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="rightsfrommask方法"><code>RightsFromMask</code>（方法）</h4>
+<pre><code class="language-cpp">inline FileSystemRights RightsFromMask(UInt32 mask) noexcept</code></pre>
+<p>执行 <code>RightsFromMask</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>mask</code>：位掩码。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="inheritancefrommask方法"><code>InheritanceFromMask</code>（方法）</h4>
+<pre><code class="language-cpp">inline InheritanceFlags InheritanceFromMask(Byte mask) noexcept</code></pre>
+<p>执行 <code>InheritanceFromMask</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>mask</code>：位掩码。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propagationfrommask方法"><code>PropagationFromMask</code>（方法）</h4>
+<pre><code class="language-cpp">inline PropagationFlags PropagationFromMask(Byte mask) noexcept</code></pre>
+<p>执行 <code>PropagationFromMask</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>mask</code>：位掩码。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="translatetosid方法"><code>TranslateToSid</code>（方法）</h4>
+<pre><code class="language-cpp">inline String IdentityReference::TranslateToSid() const</code></pre>
+<p>函数 <code>TranslateToSid</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="getaccessrules方法"><code>GetAccessRules</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;FileSystemAccessRule&gt; FileSystemSecurity::GetAccessRules( bool includeExplicit, bool includeInherited) const</code></pre>
+<p>函数 <code>GetAccessRules</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>includeExplicit</code>：输入参数 <code>includeExplicit</code>。</li><li>参数 <code>includeInherited</code>：输入参数 <code>includeInherited</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="persist方法"><code>Persist</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool FileSystemSecurity::Persist(const String&amp; targetPath, AccessControlSections sections)</code></pre>
+<p>函数 <code>Persist</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>targetPath</code>：输入参数 <code>targetPath</code>。</li><li>参数 <code>sections</code>：输入参数 <code>sections</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="addaccessrule方法"><code>AddAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::AddAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>AddAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="removeaccessrule方法"><code>RemoveAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::RemoveAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>RemoveAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="setaccessrule方法"><code>SetAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::SetAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>SetAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="resetaccessrule方法"><code>ResetAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::ResetAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>ResetAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="purgeaccessrules方法"><code>PurgeAccessRules</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::PurgeAccessRules(const IdentityReference&amp; identity)</code></pre>
+<p>函数 <code>PurgeAccessRules</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>identity</code>：输入参数 <code>identity</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="hasaccessrule方法"><code>HasAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool FileSystemSecurity::HasAccessRule(const FileSystemAccessRule&amp; rule) const</code></pre>
+<p>函数 <code>HasAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="getowner方法"><code>GetOwner</code>（方法）</h4>
+<pre><code class="language-cpp">inline IdentityReference FileSystemSecurity::GetOwner() const</code></pre>
+<p>函数 <code>GetOwner</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="setowner方法"><code>SetOwner</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::SetOwner(const IdentityReference&amp; value)</code></pre>
+<p>函数 <code>SetOwner</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="translatetosid方法"><code>TranslateToSid</code>（方法）</h4>
+<pre><code class="language-cpp">inline String IdentityReference::TranslateToSid() const</code></pre>
+<p>函数 <code>TranslateToSid</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="getaccessrules方法"><code>GetAccessRules</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;FileSystemAccessRule&gt; FileSystemSecurity::GetAccessRules( bool includeExplicit, bool includeInherited) const</code></pre>
+<p>函数 <code>GetAccessRules</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>includeExplicit</code>：输入参数 <code>includeExplicit</code>。</li><li>参数 <code>includeInherited</code>：输入参数 <code>includeInherited</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="persist方法"><code>Persist</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool FileSystemSecurity::Persist(const String&amp; targetPath, AccessControlSections sections)</code></pre>
+<p>函数 <code>Persist</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>targetPath</code>：输入参数 <code>targetPath</code>。</li><li>参数 <code>sections</code>：输入参数 <code>sections</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="addaccessrule方法"><code>AddAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::AddAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>AddAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="removeaccessrule方法"><code>RemoveAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::RemoveAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>RemoveAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="setaccessrule方法"><code>SetAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::SetAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>SetAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="resetaccessrule方法"><code>ResetAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::ResetAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<p>函数 <code>ResetAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="purgeaccessrules方法"><code>PurgeAccessRules</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::PurgeAccessRules(const IdentityReference&amp; identity)</code></pre>
+<p>函数 <code>PurgeAccessRules</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>identity</code>：输入参数 <code>identity</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="hasaccessrule方法"><code>HasAccessRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool FileSystemSecurity::HasAccessRule(const FileSystemAccessRule&amp; rule) const</code></pre>
+<p>函数 <code>HasAccessRule</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="getowner方法"><code>GetOwner</code>（方法）</h4>
+<pre><code class="language-cpp">inline IdentityReference FileSystemSecurity::GetOwner() const</code></pre>
+<p>函数 <code>GetOwner</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="setowner方法"><code>SetOwner</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FileSystemSecurity::SetOwner(const IdentityReference&amp; value)</code></pre>
+<p>函数 <code>SetOwner</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-security-cryptography-x509certificatesh">ASL/Security/Cryptography/X509Certificates.h</h2>
+<h4 id="cryptographicexception类型"><code>CryptographicException</code>（类型）</h4>
+<pre><code class="language-cpp">class CryptographicException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>CryptographicException</code>：职责与用法见下列公开成员。</p>
+<h4 id="cryptographicexceptioncryptographicexception方法"><code>CryptographicException::CryptographicException</code>（方法）</h4>
+<pre><code class="language-cpp">CryptographicException() noexcept : Runtime::SystemException(String(&quot;Cryptographic operation failed&quot;))</code></pre>
+<p>提供 <code>CryptographicException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cryptographicexceptioncryptographicexception方法"><code>CryptographicException::CryptographicException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CryptographicException(String text) noexcept : Runtime::SystemException(std::move(text))</code></pre>
+<p>提供 <code>CryptographicException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tohex方法"><code>ToHex</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToHex(const Collections::List&lt;Byte&gt;&amp; bytes, bool upperCase)</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>参数 <code>bytes</code>：其类型与用途由方法签名决定。</li><li>参数 <code>upperCase</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="attributeshortname方法"><code>AttributeShortName</code>（方法）</h4>
+<pre><code class="language-cpp">inline String AttributeShortName(const String&amp; oid)</code></pre>
+<p>OID -&gt; 短名（RFC 4514 / RFC 5280）</p>
+<ul><li>参数 <code>oid</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="signaturealgorithminfo类型"><code>SignatureAlgorithmInfo</code>（类型）</h4>
+<pre><code class="language-cpp">struct SignatureAlgorithmInfo {</code></pre>
+<p>签名算法 OID -&gt; 友好名 + 摘要 OID</p>
+<h4 id="signaturealgorithminfofriendlyname字段"><code>SignatureAlgorithmInfo::friendlyName</code>（字段）</h4>
+<pre><code class="language-cpp">String friendlyName</code></pre>
+<p>保存 <code>friendlyName</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="signaturealgorithminfodigestoid字段"><code>SignatureAlgorithmInfo::digestOid</code>（字段）</h4>
+<pre><code class="language-cpp">String digestOid</code></pre>
+<p>保存 <code>digestOid</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="signaturealgorithminfosupported字段"><code>SignatureAlgorithmInfo::supported</code>（字段）</h4>
+<pre><code class="language-cpp">bool supported = false</code></pre>
+<p>保存 <code>supported</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="describesignaturealgorithm方法"><code>DescribeSignatureAlgorithm</code>（方法）</h4>
+<pre><code class="language-cpp">inline SignatureAlgorithmInfo DescribeSignatureAlgorithm(const String&amp; oid)</code></pre>
+<p>执行 <code>DescribeSignatureAlgorithm</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>oid</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hashbyoid方法"><code>HashByOid</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;Byte&gt; HashByOid(const String&amp; digestOid, const void* data, SizeType length)</code></pre>
+<p>函数 <code>HashByOid</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>digestOid</code>：输入参数 <code>digestOid</code>。</li><li>参数 <code>data</code>：输入参数 <code>data</code>。</li><li>参数 <code>length</code>：输入参数 <code>length</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="digestinfoprefix方法"><code>DigestInfoPrefix</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;Byte&gt; DigestInfoPrefix(const String&amp; digestOid)</code></pre>
+<p>PKCS#1 v1.5 DigestInfo 的 DER 前缀（00 01 FF..FF 00 之后的部分）</p>
+<ul><li>参数 <code>digestOid</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="findtext方法"><code>FindText</code>（方法）</h4>
+<pre><code class="language-cpp">inline SizeType FindText(const String&amp; text, const String&amp; pattern, SizeType start)</code></pre>
+<p>从 start 起查找子串（String 没有带起点的 IndexOf(String)）</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>pattern</code>：其类型与用途由方法签名决定。</li><li>参数 <code>start</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="formatname方法"><code>FormatName</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FormatName(ASL::Cryptography::Asn1::DerReader nameReader)</code></pre>
+<p>执行 <code>FormatName</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>nameReader</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="readcertificatetime方法"><code>ReadCertificateTime</code>（方法）</h4>
+<pre><code class="language-cpp">inline DateTime ReadCertificateTime(ASL::Cryptography::Asn1::DerReader&amp; reader)</code></pre>
+<p>执行 <code>ReadCertificateTime</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>reader</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x500distinguishedname类型"><code>X500DistinguishedName</code>（类型）</h4>
+<pre><code class="language-cpp">class X500DistinguishedName {</code></pre>
+<p>类型 <code>X500DistinguishedName</code>：职责与用法见下列公开成员。</p>
+<h4 id="x500distinguishednamex500distinguishedname方法"><code>X500DistinguishedName::X500DistinguishedName</code>（方法）</h4>
+<pre><code class="language-cpp">X500DistinguishedName()</code></pre>
+<p>提供 <code>X500DistinguishedName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x500distinguishednamex500distinguishedname方法"><code>X500DistinguishedName::X500DistinguishedName</code>（方法）</h4>
+<pre><code class="language-cpp">explicit X500DistinguishedName(String value) : nameText(std::move(value))</code></pre>
+<p>提供 <code>X500DistinguishedName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x500distinguishednamename方法"><code>X500DistinguishedName::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x500distinguishednameformat方法"><code>X500DistinguishedName::Format</code>（方法）</h4>
+<pre><code class="language-cpp">String Format() const</code></pre>
+<p>提供 <code>Format</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="x509certificate2类型"><code>X509Certificate2</code>（类型）</h4>
+<pre><code class="language-cpp">class X509Certificate2 {</code></pre>
+<p>类型 <code>X509Certificate2</code>：职责与用法见下列公开成员。</p>
+<h4 id="x509certificate2x509certificate2方法"><code>X509Certificate2::X509Certificate2</code>（方法）</h4>
+<pre><code class="language-cpp">X509Certificate2()</code></pre>
+<p>提供 <code>X509Certificate2</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2createfromder方法"><code>X509Certificate2::CreateFromDer</code>（方法）</h4>
+<pre><code class="language-cpp">static X509Certificate2 CreateFromDer(const Byte* data, SizeType length)</code></pre>
+<p>构造并返回 <code>CreateFromDer</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2createfromder方法"><code>X509Certificate2::CreateFromDer</code>（方法）</h4>
+<pre><code class="language-cpp">static X509Certificate2 CreateFromDer(const Collections::List&lt;Byte&gt;&amp; data)</code></pre>
+<p>构造并返回 <code>CreateFromDer</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2trycreatefromder方法"><code>X509Certificate2::TryCreateFromDer</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryCreateFromDer(const Collections::List&lt;Byte&gt;&amp; data, X509Certificate2&amp; certificate) noexcept</code></pre>
+<p>函数 <code>TryCreateFromDer</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>data</code>：输入参数 <code>data</code>。</li><li>参数 <code>certificate</code>：输入参数 <code>certificate</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="x509certificate2createfrompem方法"><code>X509Certificate2::CreateFromPem</code>（方法）</h4>
+<pre><code class="language-cpp">static X509Certificate2 CreateFromPem(const String&amp; pem)</code></pre>
+<p>构造并返回 <code>CreateFromPem</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>pem</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2trycreatefrompem方法"><code>X509Certificate2::TryCreateFromPem</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryCreateFromPem(const String&amp; pem, X509Certificate2&amp; certificate)</code></pre>
+<p>尝试完成 <code>TryCreateFromPem</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>pem</code>：其类型与用途由方法签名决定。</li><li>参数 <code>certificate</code>：其类型与用途由方法签名决定。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="x509certificate2createfromfile方法"><code>X509Certificate2::CreateFromFile</code>（方法）</h4>
+<pre><code class="language-cpp">static X509Certificate2 CreateFromFile(const String&amp; path)</code></pre>
+<p>构造并返回 <code>CreateFromFile</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2frompembundle方法"><code>X509Certificate2::FromPemBundle</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;X509Certificate2&gt; FromPemBundle(const String&amp; pem)</code></pre>
+<p>从 PEM 文本里解析出全部证书（"-----BEGIN CERTIFICATE-----" 块）</p>
+<ul><li>参数 <code>pem</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2version方法"><code>X509Certificate2::Version</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Version() const noexcept</code></pre>
+<p>提供 <code>Version</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2subject方法"><code>X509Certificate2::Subject</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Subject() const noexcept</code></pre>
+<p>提供 <code>Subject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2issuer方法"><code>X509Certificate2::Issuer</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Issuer() const noexcept</code></pre>
+<p>提供 <code>Issuer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2notbefore方法"><code>X509Certificate2::NotBefore</code>（方法）</h4>
+<pre><code class="language-cpp">const DateTime&amp; NotBefore() const noexcept</code></pre>
+<p>提供 <code>NotBefore</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2notafter方法"><code>X509Certificate2::NotAfter</code>（方法）</h4>
+<pre><code class="language-cpp">const DateTime&amp; NotAfter() const noexcept</code></pre>
+<p>提供 <code>NotAfter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2signaturealgorithm方法"><code>X509Certificate2::SignatureAlgorithm</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; SignatureAlgorithm() const noexcept</code></pre>
+<p>提供 <code>SignatureAlgorithm</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2serialnumber方法"><code>X509Certificate2::SerialNumber</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; SerialNumber() const noexcept</code></pre>
+<p>提供 <code>SerialNumber</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2thumbprint方法"><code>X509Certificate2::Thumbprint</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Thumbprint() const noexcept</code></pre>
+<p>提供 <code>Thumbprint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2rawdata方法"><code>X509Certificate2::RawData</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Byte&gt;&amp; RawData() const noexcept</code></pre>
+<p>提供 <code>RawData</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2getrawcertdata方法"><code>X509Certificate2::GetRawCertData</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; GetRawCertData() const</code></pre>
+<p>获取 <code>GetRawCertData</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="x509certificate2hasprivatekey方法"><code>X509Certificate2::HasPrivateKey</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasPrivateKey() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasPrivateKey</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2hasrsapublickey方法"><code>X509Certificate2::HasRsaPublicKey</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasRsaPublicKey() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasRsaPublicKey</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2subjectname方法"><code>X509Certificate2::SubjectName</code>（方法）</h4>
+<pre><code class="language-cpp">X500DistinguishedName SubjectName() const</code></pre>
+<p>提供 <code>SubjectName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2issuername方法"><code>X509Certificate2::IssuerName</code>（方法）</h4>
+<pre><code class="language-cpp">X500DistinguishedName IssuerName() const</code></pre>
+<p>提供 <code>IssuerName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2getrsapublickey方法"><code>X509Certificate2::GetRSAPublicKey</code>（方法）</h4>
+<pre><code class="language-cpp">ASL::Cryptography::RsaPublicKey GetRSAPublicKey() const</code></pre>
+<p>获取 <code>GetRSAPublicKey</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="x509certificate2isvalidnow方法"><code>X509Certificate2::IsValidNow</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValidNow() const</code></pre>
+<p>当前时间是否落在有效期内</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="x509certificate2isselfsigned方法"><code>X509Certificate2::IsSelfSigned</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSelfSigned() const</code></pre>
+<p>判断 <code>IsSelfSigned</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2verify方法"><code>X509Certificate2::Verify</code>（方法）</h4>
+<pre><code class="language-cpp">bool Verify() const</code></pre>
+<p>自签名证书验签（主体 == 颁发者）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2verifysignature方法"><code>X509Certificate2::VerifySignature</code>（方法）</h4>
+<pre><code class="language-cpp">bool VerifySignature(const X509Certificate2&amp; issuerCertificate) const</code></pre>
+<p>用颁发者证书的公钥验签</p>
+<ul><li>参数 <code>issuerCertificate</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2tostring方法"><code>X509Certificate2::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="x509certificate2collection类型"><code>X509Certificate2Collection</code>（类型）</h4>
+<pre><code class="language-cpp">class X509Certificate2Collection {</code></pre>
+<p>类型 <code>X509Certificate2Collection</code>：职责与用法见下列公开成员。</p>
+<h4 id="x509certificate2collectionx509certificate2collection方法"><code>X509Certificate2Collection::X509Certificate2Collection</code>（方法）</h4>
+<pre><code class="language-cpp">X509Certificate2Collection()</code></pre>
+<p>提供 <code>X509Certificate2Collection</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2collectionadd方法"><code>X509Certificate2Collection::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const X509Certificate2&amp; certificate)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>certificate</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="x509certificate2collectioncount方法"><code>X509Certificate2Collection::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="x509certificate2collectionisempty方法"><code>X509Certificate2Collection::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2collectionoperator方法"><code>X509Certificate2Collection::operator</code>（方法）</h4>
+<pre><code class="language-cpp">X509Certificate2&amp; operator[](SizeType index)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="x509certificate2collectionoperator方法"><code>X509Certificate2Collection::operator</code>（方法）</h4>
+<pre><code class="language-cpp">const X509Certificate2&amp; operator[](SizeType index) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="x509certificate2collectionfindbysubject方法"><code>X509Certificate2Collection::FindBySubject</code>（方法）</h4>
+<pre><code class="language-cpp">X509Certificate2* FindBySubject(const String&amp; subject)</code></pre>
+<p>按主体名查找</p>
+<ul><li>参数 <code>subject</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2collectionfindbythumbprint方法"><code>X509Certificate2Collection::FindByThumbprint</code>（方法）</h4>
+<pre><code class="language-cpp">X509Certificate2* FindByThumbprint(const String&amp; thumbprint)</code></pre>
+<p>按指纹查找（大小写不敏感）</p>
+<ul><li>参数 <code>thumbprint</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="x509certificate2collectionclear方法"><code>X509Certificate2Collection::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

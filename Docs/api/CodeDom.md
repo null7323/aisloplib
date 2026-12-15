@@ -1,0 +1,4598 @@
+# ASL API 参考 · CodeDom
+
+> 本页由 `tools/ApiDocGen.py` 从源码 XML 注释自动生成，请勿手工编辑。
+
+| 指标 | 数量 |
+|---|---:|
+| 头文件 | 18 |
+| 类型 / 别名 | 83 |
+| 方法 / 函数 | 300 |
+| 字段 | 71 |
+| 枚举值 | 48 |
+| 符号总数 | 502 |
+| 已文档化 | 502 |
+
+## 头文件
+
+- `ASL/CodeDom/CodeBuilder.h`
+- `ASL/CodeDom/CodeFormatter.h`
+- `ASL/CodeDom/Compiler.h`
+- `ASL/CodeDom/CompilerParameters.h`
+- `ASL/CodeDom/ComputeShaderGenerator.h`
+- `ASL/CodeDom/DiagnosticParser.h`
+- `ASL/CodeDom/ExpressionCompiler.h`
+- `ASL/CodeDom/IncludeAnalyzer.h`
+- `ASL/CodeDom/IncrementalGenerator.h`
+- `ASL/CodeDom/IrBuilder.h`
+- `ASL/CodeDom/IrVerifier.h`
+- `ASL/CodeDom/Lexer.h`
+- `ASL/CodeDom/ParameterStructGenerator.h`
+- `ASL/CodeDom/Preprocessor.h`
+- `ASL/CodeDom/ShaderDiagnostic.h`
+- `ASL/CodeDom/SourceGenerator.h`
+- `ASL/CodeDom/StructuredBufferGenerator.h`
+- `ASL/CodeDom/UiMarkup.h`
+
+## ASL/CodeDom/CodeBuilder.h
+
+#### `CodeLanguage`（类型）
+
+```cpp
+enum class CodeLanguage : UInt8 {
+```
+
+目标语言；只影响关键字拼写与访问修饰符的写法，不影响缩进。
+
+#### `CSharp`（枚举值）
+
+```cpp
+CSharp = 0
+```
+
+C#：`using N;`、`public class C : B`、`public T P { get; set; }`。
+
+#### `Cpp`（枚举值）
+
+```cpp
+Cpp
+```
+
+C++：`using namespace N;`、`class C : public B`、`public:` 标签。
+
+#### `CodeWriter`（类型）
+
+```cpp
+class CodeWriter final {
+```
+
+带缩进状态的逐行文本写入器。
+
+- 说明：只负责"缩进 + 一行文本 + 换行"这一件事，不认识任何语言语法； 需要语法感知时用 `CodeBuilder`。 缩进层级从 0 起，`Unindent` 在 0 处保持不变， 因此多减几次不会出现负缩进，也不会写出负数量的空格。
+#### `CodeWriter::CodeWriter`（方法）
+
+```cpp
+explicit CodeWriter(String newLine = String("\n"), Int32 indentWidth = 4) : lineEnding(std::move(newLine)) , level(0) , width(indentWidth > 0 ? indentWidth : 0) , lineCount(0)
+```
+
+构造写入器。
+
+- 参数 `newLine`：行尾序列，默认 `"\n"`；Windows 目标可传 `"\r\n"`。
+- 参数 `indentWidth`：每一级缩进的空格数，默认 4；小于 0 时按 0 处理。
+#### `CodeWriter::Line`（方法）
+
+```cpp
+CodeWriter& Line(const String& text = String())
+```
+
+写入一行（按当前层级缩进）。
+
+- 参数 `text`：行内容；为空时写出一个完全空白的行（不写缩进空格）。
+- 返回：自身引用，便于链式调用。
+- 说明：文本内部的换行符不会被改写，`LineCount` 会把它们一并计数； 需要严格一行一条时请自行拆分文本。
+#### `CodeWriter::Indent`（方法）
+
+```cpp
+CodeWriter& Indent()
+```
+
+缩进层级加一。
+
+- 返回：自身引用。
+#### `CodeWriter::Unindent`（方法）
+
+```cpp
+CodeWriter& Unindent()
+```
+
+缩进层级减一；已经是 0 时保持不变。
+
+- 返回：自身引用。
+#### `CodeWriter::OpenBlock`（方法）
+
+```cpp
+CodeWriter& OpenBlock(const String& header)
+```
+
+写 `header + " {"`（K&R 风格）并缩进一层。
+
+- 参数 `header`：块头，例如 `if (ready)`；为空时只写 `{`。
+- 返回：自身引用。
+#### `CodeWriter::CloseBlock`（方法）
+
+```cpp
+CodeWriter& CloseBlock(const String& suffix = String("}"))
+```
+
+先减一层缩进，再写出收尾行。
+
+- 参数 `suffix`：收尾文本，默认 `}`；传空串则写一个空行。
+- 返回：自身引用。
+- 说明：缩进已在 0 时不会减到负数，只会在第 0 层写出收尾行。
+#### `CodeWriter::BlankLine`（方法）
+
+```cpp
+CodeWriter& BlankLine()
+```
+
+写出一个空行（不写缩进空格）。
+
+- 返回：自身引用。
+#### `CodeWriter::Text`（方法）
+
+```cpp
+const String& Text() const noexcept
+```
+
+已累积的全文。
+
+- 返回：常量引用；写入器销毁前一直有效。
+#### `CodeWriter::IndentLevel`（方法）
+
+```cpp
+Int32 IndentLevel() const noexcept
+```
+
+当前缩进层级（0 表示顶格）。
+
+- 返回：层级数。
+#### `CodeWriter::LineCount`（方法）
+
+```cpp
+SizeType LineCount() const noexcept
+```
+
+已写出的逻辑行数，含空行与文本内部的换行。
+
+- 返回：行数。
+#### `CodeWriter::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空文本与缩进状态，保留行尾序列与缩进宽度。
+
+#### `CodeBuilder`（类型）
+
+```cpp
+class CodeBuilder final {
+```
+
+C# / C++ 双风格的类骨架构建器：按调用顺序把 using、命名空间、类、 字段、属性、方法、构造函数写成文本。
+
+- 说明：状态是"当前文本 + 缩进 + 已打开的块层数"。打开命名空间后没有对应的 关闭接口，`Build` 会在副本上补齐仍处于打开状态的 `class` / `namespace` 的右花括号，因此产出的文本总是配平的； 副本操作保证 `Build` 可重复调用且不改变写入器状态。 语言差异：C# 用 `using N;` 与 `public class`，成员自带 访问修饰符；C++ 用 `using namespace N;` 与 `class C : public B`， 类体第一行自动写 `public:`，成员不再重复访问修饰符。
+#### `CodeBuilder::CodeBuilder`（方法）
+
+```cpp
+explicit CodeBuilder(CodeLanguage language = CodeLanguage::CSharp) : languageValue(language) , namespaceDepth(0) , classDepth(0) , hasHeaderLines(false)
+```
+
+构造构建器。
+
+- 参数 `language`：目标语言，默认 C#。
+#### `CodeBuilder::Using`（方法）
+
+```cpp
+CodeBuilder& Using(const String& ns)
+```
+
+写一条 using 指令。
+
+- 参数 `ns`：命名空间名；为空时忽略本次调用。
+- 返回：自身引用。
+- 说明：C# 写 `using N;`，C++ 写 `using namespace N;`。
+#### `CodeBuilder::Namespace`（方法）
+
+```cpp
+CodeBuilder& Namespace(const String& name)
+```
+
+打开一个命名空间块并缩进。
+
+- 参数 `name`：命名空间名；为空时忽略本次调用。
+- 返回：自身引用。
+- 说明：若之前写过 using，会在命名空间前补一个空行（只补一次）。 命名空间块由 `Build` 补齐右花括号。
+#### `CodeBuilder::BeginClass`（方法）
+
+```cpp
+CodeBuilder& BeginClass(const String& name, const String& base = String())
+```
+
+打开一个类声明块并缩进。
+
+- 参数 `name`：类名；为空时按 `Unnamed` 写出。
+- 参数 `base`：基类名；为空表示无基类。多个基类请改用 `Raw`。
+- 返回：自身引用。
+- 说明：输出形如 `public class Person : Entity`（C#）或 `class Person : public Entity`（C++）；C++ 还会在类体首行写出 `public:`。若此前没有打开命名空间，类直接写在顶层，不做补全。 允许嵌套类：每层各占一个缩进层级，各自拥有独立的成员排版状态。
+#### `CodeBuilder::EndClass`（方法）
+
+```cpp
+CodeBuilder& EndClass()
+```
+
+关闭最近一次打开的类块。
+
+- 返回：自身引用。
+- 说明：没有已打开的类时什么也不做（不抛异常），便于在分支里成对书写。
+#### `CodeBuilder::Field`（方法）
+
+```cpp
+CodeBuilder& Field(const String& type, const String& name, const String& modifiers = String("private"))
+```
+
+写一个字段。
+
+- 参数 `type`：字段类型，如 `string`。
+- 参数 `name`：字段名。
+- 参数 `modifiers`：访问修饰符，默认 `private`；C# 下原样前置，C++ 下忽略。
+- 返回：自身引用。
+- 说明：C++ 的访问级别由类体的 `public:` 标签统一控制，C++ 没有 行内 `private T x;` 语法，因此这里忽略 ； 需要切换访问级别时用 `Raw` 写访问标签。
+#### `CodeBuilder::Property`（方法）
+
+```cpp
+CodeBuilder& Property(const String& type, const String& name)
+```
+
+写一个属性及其 get/set 访问器。
+
+- 参数 `type`：属性类型。
+- 参数 `name`：属性名。
+- 返回：自身引用。
+- 说明：C# 生成自动属性单行：`public T Name { get; set; }`。 C++ 没有属性语法，改为生成一对内联访问器：`T GetName() const` 与 `void SetName(const T& value)`，两者读写同名的成员 `name`； 该成员需由调用方另行用 `Field` 声明（或本来就在类里）。 访问器名由属性名首字母大写得到。
+#### `CodeBuilder::Method`（方法）
+
+```cpp
+CodeBuilder& Method(const String& returnType, const String& name, const Collections::List<String>& parameters, const Collections::List<String>& bodyLines)
+```
+
+写一个方法定义。
+
+- 参数 `returnType`：返回类型。
+- 参数 `name`：方法名。
+- 参数 `parameters`：参数列表，每项写成 `类型 名字`（C++ 的默认值、引用符由调用方写进字符串）。
+- 参数 `bodyLines`：方法体，每项一行，按方法体缩进写出；为空则生成空方法体。
+- 返回：自身引用。
+- 说明：C# 前置 `public`；C++ 依赖类体的 `public:`，不再重复。
+#### `CodeBuilder::Constructor`（方法）
+
+```cpp
+CodeBuilder& Constructor(const String& className, const Collections::List<String>& parameters, const Collections::List<String>& bodyLines)
+```
+
+写一个构造函数。
+
+- 参数 `className`：类名，同时作为构造函数名。
+- 参数 `parameters`：参数列表，写法同 `Method`。
+- 参数 `bodyLines`：构造函数体，每项一行。
+- 返回：自身引用。
+- 说明：C# 写 `public Name(...)`；C++ 写 `Name(...)`。 不支持 C++ 的成员初始化列表，需要时把 `: a(1)` 拼进 的第一行之前，或用 `Raw` 手写整个构造函数。
+#### `CodeBuilder::Comment`（方法）
+
+```cpp
+CodeBuilder& Comment(const String& text)
+```
+
+写单行注释。
+
+- 参数 `text`：注释正文；含换行时逐行加前缀，为空时写一个 `//`。
+- 返回：自身引用。
+- 说明：C# 与 C++ 的行注释都是 `//`，因此两种语言下输出一致。 类内调用时：若上方已有成员，会先补一个空行把注释与上一成员隔开； 连续多次调用不会在注释之间插空行，紧跟其后的成员也不再补空行， 从而让注释紧贴它所描述的成员。
+#### `CodeBuilder::Raw`（方法）
+
+```cpp
+CodeBuilder& Raw(const String& text)
+```
+
+原样追加一行文本（仅套用当前缩进）。
+
+- 参数 `text`：行内容，不做任何改写。
+- 返回：自身引用。
+- 说明：不参与成员空行管理，适合写特性、访问标签、预处理指令等。
+#### `CodeBuilder::Build`（方法）
+
+```cpp
+String Build()
+```
+
+取当前文本。
+
+- 返回：完整源码；仍处于打开状态的类与命名空间会在副本上补齐右花括号， 因此结果始终是配平的。不重置状态，可重复调用且结果相同。
+#### `CodeBuilder::Language`（方法）
+
+```cpp
+CodeLanguage Language() const noexcept
+```
+
+目标语言。
+
+- 返回：构造时传入的语言。
+#### `IdentifierSanitizer`（类型）
+
+```cpp
+class IdentifierSanitizer final {
+```
+
+标识符处理：把任意文本清洗成合法标识符、判断关键字、生成不冲突的名字。
+
+- 说明：只按 ASCII 判定：UTF-8 多字节序列的每个字节都会变成下划线并被折叠， 所以中文标识符最终会退化成一个 `_`。这是有意的取舍—— 生成的代码要能同时在 C# 与 MSVC/clang 的 C++ 下解析。
+#### `IdentifierSanitizer::Sanitize`（方法）
+
+```cpp
+static String Sanitize(const String& text)
+```
+
+把任意文本转成合法标识符。
+
+- 参数 `text`：源文本。
+- 返回：非空标识符。
+- 说明：规则： ASCII 字母、数字、下划线保留，其余字节一律替换为 `_`； 连续的 `_` 折叠成一个； 结果以数字开头时在前面补 `_`； 结果为空时返回 `_`。 例：`"9lives!"` → `"_9lives_"`，`"a b"` → `"a_b"`， `"名前"` → `"_"`。
+#### `IdentifierSanitizer::IsKeyword`（方法）
+
+```cpp
+static bool IsKeyword(const String& text)
+```
+
+判断是否为 C# 或 C++ 关键字。
+
+- 参数 `text`：待检查的文本，区分大小写。
+- 返回：命中内置关键字表时 true。
+- 说明：表里合并了两种语言的关键字（含 C++20 的 `concept`/`requires`/`co_await`、 C# 的 `string`/`var` 等）；对目标语言多余的项只会让清洗更保守， 不影响正确性。上下文关键字（如 C# 的 `async`）不在表内。
+#### `IdentifierSanitizer::Unique`（方法）
+
+```cpp
+static String Unique(const String& base, const Collections::List<String>& existing)
+```
+
+在已有名字集合中生成不冲突的名字。
+
+- 参数 `base`：基础名；为空时按 `_` 处理。
+- 参数 `existing`：已占用的名字集合。
+- 返回：未被占用时原样返回，否则依次尝试 `base_2`、`base_3`……直到不冲突；极端情况下（候选耗尽）返回基础名。
+- 说明：例：`Unique("a", { "a", "a_2" })` 得到 `"a_3"`。 只做字面比较，不区分大小写、不做清洗，需要时先调用 `Sanitize`。
+#### `CodeSnippet`（类型）
+
+```cpp
+struct CodeSnippet {
+```
+
+一段带语言标签的源码文本，可直接转成 Markdown 围栏代码块。
+
+#### `CodeSnippet::Language`（字段）
+
+```cpp
+String Language
+```
+
+语言标签，如 `csharp`、`cpp`、`json`；可为空。
+
+#### `CodeSnippet::Text`（字段）
+
+```cpp
+String Text
+```
+
+片段正文，按原样保留（含缩进与换行）。
+
+#### `CodeSnippet::ToMarkdown`（方法）
+
+```cpp
+String ToMarkdown() const
+```
+
+转成 Markdown 围栏代码块。
+
+- 返回：````Language`、正文、````` 三段；正文末尾没有换行时补一个， 正文为空时得到 ````Language` 与紧接的 ````` 两行。
+- 说明：不校验语言标签是否合法，也不转义正文中的反引号。
+## ASL/CodeDom/CodeFormatter.h
+
+#### `CodeBraceStyle`（类型）
+
+```cpp
+enum class CodeBraceStyle : UInt8 {
+```
+
+大括号风格。
+
+#### `Allman`（枚举值）
+
+```cpp
+Allman = 0
+```
+
+左大括号另起一行。
+
+#### `Knr`（枚举值）
+
+```cpp
+Knr = 1
+```
+
+左大括号跟在语句末尾。
+
+#### `CodeFormatterOptions`（类型）
+
+```cpp
+struct CodeFormatterOptions final {
+```
+
+格式化选项。
+
+#### `CodeFormatterOptions::IndentWidth`（字段）
+
+```cpp
+UInt32 IndentWidth = 4
+```
+
+每级缩进空格数。
+
+#### `CodeFormatterOptions::BraceStyle`（字段）
+
+```cpp
+CodeBraceStyle BraceStyle = CodeBraceStyle::Allman
+```
+
+大括号风格。
+
+#### `CodeFormatterOptions::MaxBlankLines`（字段）
+
+```cpp
+UInt32 MaxBlankLines = 1
+```
+
+连续空行最多保留几行（0 表示删除所有空行）。
+
+#### `CodeFormatterOptions::SpaceAfterComma`（字段）
+
+```cpp
+bool SpaceAfterComma = true
+```
+
+逗号后是否补一个空格。
+
+#### `CodeFormatter`（类型）
+
+```cpp
+class CodeFormatter final {
+```
+
+确定性代码格式化器。
+
+#### `CodeFormatter::Format`（方法）
+
+```cpp
+static String Format(StringView source, const CodeFormatterOptions& options = CodeFormatterOptions{})
+```
+
+格式化一段 C 风格源码。
+
+- 参数 `source`：源码文本。
+- 参数 `options`：格式选项。
+- 返回：格式化后的文本；空输入返回空串。
+## ASL/CodeDom/Compiler.h
+
+#### `CodeDomException`（类型）
+
+```cpp
+class CodeDomException : public Runtime::SystemException {
+```
+
+类型 `CodeDomException`：职责与用法见下列公开成员。
+
+#### `CodeDomException::CodeDomException`（方法）
+
+```cpp
+explicit CodeDomException(String text) noexcept : Runtime::SystemException(std::move(text))
+```
+
+提供 `CodeDomException` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression`（类型）
+
+```cpp
+class CodeExpression {
+```
+
+类型 `CodeExpression`：职责与用法见下列公开成员。
+
+#### `CodeExpression::~CodeExpression`（方法）
+
+```cpp
+virtual ~CodeExpression()
+```
+
+提供 `~CodeExpression` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Emit`（方法）
+
+```cpp
+virtual String Emit() const
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Snippet`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Snippet(const String& text)
+```
+
+提供 `Snippet` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Literal`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Literal(Int64 value)
+```
+
+提供 `Literal` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Literal`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Literal(double value)
+```
+
+提供 `Literal` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Literal`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Literal(bool value)
+```
+
+提供 `Literal` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Literal`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Literal(const String& value)
+```
+
+提供 `Literal` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Literal`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Literal(const char* value)
+```
+
+提供 `Literal` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Null`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Null()
+```
+
+提供 `Null` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeExpression::Field`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Field(const String& target, const String& fieldName)
+```
+
+函数 `Field`：按参数完成对应操作。
+
+- 参数 `target`：输入参数 `target`。
+- 参数 `fieldName`：输入参数 `fieldName`。
+- 返回：操作结果。
+#### `CodeExpression::Property`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Property(const String& target, const String& name)
+```
+
+函数 `Property`：按参数完成对应操作。
+
+- 参数 `target`：输入参数 `target`。
+- 参数 `name`：输入参数 `name`。
+- 返回：操作结果。
+#### `CodeExpression::Invoke`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Invoke( const String& target, const String& methodName, const Collections::List<Memory::SharedPointer<CodeExpression>>& arguments)
+```
+
+函数 `Invoke`：按参数完成对应操作。
+
+- 参数 `target`：输入参数 `target`。
+- 参数 `methodName`：输入参数 `methodName`。
+- 参数 `arguments`：输入参数 `arguments`。
+- 返回：操作结果。
+#### `CodeExpression::Binary`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> Binary( const String& operation, const Memory::SharedPointer<CodeExpression>& left, const Memory::SharedPointer<CodeExpression>& right)
+```
+
+函数 `Binary`：按参数完成对应操作。
+
+- 参数 `operation`：输入参数 `operation`。
+- 参数 `left`：输入参数 `left`。
+- 参数 `right`：输入参数 `right`。
+- 返回：操作结果。
+#### `CodeExpression::New`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeExpression> New( const String& typeName, const Collections::List<Memory::SharedPointer<CodeExpression>>& arguments)
+```
+
+函数 `New`：按参数完成对应操作。
+
+- 参数 `typeName`：输入参数 `typeName`。
+- 参数 `arguments`：输入参数 `arguments`。
+- 返回：操作结果。
+#### `SnippetExpression`（类型）
+
+```cpp
+class SnippetExpression : public CodeExpression {
+```
+
+类型 `SnippetExpression`：职责与用法见下列公开成员。
+
+#### `SnippetExpression::SnippetExpression`（方法）
+
+```cpp
+explicit SnippetExpression(String text) : value(std::move(text))
+```
+
+提供 `SnippetExpression` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `SnippetExpression::Emit`（方法）
+
+```cpp
+String Emit() const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `LiteralExpression`（类型）
+
+```cpp
+class LiteralExpression : public CodeExpression {
+```
+
+类型 `LiteralExpression`：职责与用法见下列公开成员。
+
+#### `LiteralExpression::LiteralExpression`（方法）
+
+```cpp
+explicit LiteralExpression(String text) : value(std::move(text))
+```
+
+提供 `LiteralExpression` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `LiteralExpression::Emit`（方法）
+
+```cpp
+String Emit() const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ReferenceExpression`（类型）
+
+```cpp
+class ReferenceExpression : public CodeExpression {
+```
+
+类型 `ReferenceExpression`：职责与用法见下列公开成员。
+
+#### `ReferenceExpression::ReferenceExpression`（方法）
+
+```cpp
+ReferenceExpression(String targetValue, String memberValue, const char* separator) : target(std::move(targetValue)) , member(std::move(memberValue)) , join(separator)
+```
+
+提供 `ReferenceExpression` 相关的功能；具体语义见实现。
+
+- 参数 `targetValue`：其类型与用途由方法签名决定。
+- 参数 `memberValue`：其类型与用途由方法签名决定。
+- 参数 `separator`：分隔符。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ReferenceExpression::Emit`（方法）
+
+```cpp
+String Emit() const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `InvokeExpression`（类型）
+
+```cpp
+class InvokeExpression : public CodeExpression {
+```
+
+类型 `InvokeExpression`：职责与用法见下列公开成员。
+
+#### `InvokeExpression::InvokeExpression`（方法）
+
+```cpp
+InvokeExpression(String targetValue, String methodValue, const Collections::List<Memory::SharedPointer<CodeExpression>>& args) : target(std::move(targetValue)) , method(std::move(methodValue)) , arguments(args)
+```
+
+函数 `InvokeExpression`：按参数完成对应操作。
+
+- 参数 `targetValue`：输入参数 `targetValue`。
+- 参数 `methodValue`：输入参数 `methodValue`。
+- 参数 `args`：输入参数 `args`。
+- 返回：操作结果。
+#### `InvokeExpression::Emit`（方法）
+
+```cpp
+String Emit() const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `BinaryExpression`（类型）
+
+```cpp
+class BinaryExpression : public CodeExpression {
+```
+
+类型 `BinaryExpression`：职责与用法见下列公开成员。
+
+#### `BinaryExpression::BinaryExpression`（方法）
+
+```cpp
+BinaryExpression(String operationValue, Memory::SharedPointer<CodeExpression> leftValue, Memory::SharedPointer<CodeExpression> rightValue) : operation(std::move(operationValue)) , left(std::move(leftValue)) , right(std::move(rightValue))
+```
+
+函数 `BinaryExpression`：按参数完成对应操作。
+
+- 参数 `operationValue`：输入参数 `operationValue`。
+- 参数 `leftValue`：输入参数 `leftValue`。
+- 参数 `rightValue`：输入参数 `rightValue`。
+- 返回：操作结果。
+#### `BinaryExpression::Emit`（方法）
+
+```cpp
+String Emit() const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ObjectCreationExpression`（类型）
+
+```cpp
+class ObjectCreationExpression : public CodeExpression {
+```
+
+类型 `ObjectCreationExpression`：职责与用法见下列公开成员。
+
+#### `ObjectCreationExpression::ObjectCreationExpression`（方法）
+
+```cpp
+ObjectCreationExpression(String typeValue, const Collections::List<Memory::SharedPointer<CodeExpression>>& args) : typeName(std::move(typeValue)) , arguments(args)
+```
+
+函数 `ObjectCreationExpression`：按参数完成对应操作。
+
+- 参数 `typeValue`：输入参数 `typeValue`。
+- 参数 `args`：输入参数 `args`。
+- 返回：操作结果。
+#### `ObjectCreationExpression::Emit`（方法）
+
+```cpp
+String Emit() const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Snippet`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Snippet(const String& text)
+```
+
+函数 `Snippet`：按参数完成对应操作。
+
+- 参数 `text`：输入参数 `text`。
+- 返回：操作结果。
+#### `Literal`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Literal(Int64 value)
+```
+
+函数 `Literal`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Literal`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Literal(double value)
+```
+
+函数 `Literal`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Literal`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Literal(bool value)
+```
+
+函数 `Literal`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Literal`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Literal(const String& value)
+```
+
+函数 `Literal`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Literal`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Literal(const char* value)
+```
+
+函数 `Literal`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Null`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Null()
+```
+
+函数 `Null`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `Field`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Field(const String& target, const String& fieldName)
+```
+
+函数 `Field`：按参数完成对应操作。
+
+- 参数 `target`：输入参数 `target`。
+- 参数 `fieldName`：输入参数 `fieldName`。
+- 返回：操作结果。
+#### `Property`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Property(const String& target, const String& name)
+```
+
+函数 `Property`：按参数完成对应操作。
+
+- 参数 `target`：输入参数 `target`。
+- 参数 `name`：输入参数 `name`。
+- 返回：操作结果。
+#### `Invoke`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Invoke( const String& target, const String& methodName, const Collections::List<Memory::SharedPointer<CodeExpression>>& arguments)
+```
+
+函数 `Invoke`：按参数完成对应操作。
+
+- 参数 `target`：输入参数 `target`。
+- 参数 `methodName`：输入参数 `methodName`。
+- 参数 `arguments`：输入参数 `arguments`。
+- 返回：操作结果。
+#### `Binary`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::Binary( const String& operation, const Memory::SharedPointer<CodeExpression>& left, const Memory::SharedPointer<CodeExpression>& right)
+```
+
+函数 `Binary`：按参数完成对应操作。
+
+- 参数 `operation`：输入参数 `operation`。
+- 参数 `left`：输入参数 `left`。
+- 参数 `right`：输入参数 `right`。
+- 返回：操作结果。
+#### `New`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeExpression> CodeExpression::New( const String& typeName, const Collections::List<Memory::SharedPointer<CodeExpression>>& arguments)
+```
+
+函数 `New`：按参数完成对应操作。
+
+- 参数 `typeName`：输入参数 `typeName`。
+- 参数 `arguments`：输入参数 `arguments`。
+- 返回：操作结果。
+#### `CodeStatement`（类型）
+
+```cpp
+class CodeStatement {
+```
+
+类型 `CodeStatement`：职责与用法见下列公开成员。
+
+#### `CodeStatement::~CodeStatement`（方法）
+
+```cpp
+virtual ~CodeStatement()
+```
+
+提供 `~CodeStatement` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeStatement::Emit`（方法）
+
+```cpp
+virtual void Emit(StringBuilder& builder, Int32 indent) const
+```
+
+生成一行或多行语句；indent 是当前缩进层级
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeStatement::Expression`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> Expression( const Memory::SharedPointer<CodeExpression>& expression)
+```
+
+函数 `Expression`：按参数完成对应操作。
+
+- 参数 `expression`：输入参数 `expression`。
+- 返回：操作结果。
+#### `CodeStatement::Assign`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> Assign( const Memory::SharedPointer<CodeExpression>& left, const Memory::SharedPointer<CodeExpression>& right)
+```
+
+函数 `Assign`：按参数完成对应操作。
+
+- 参数 `left`：输入参数 `left`。
+- 参数 `right`：输入参数 `right`。
+- 返回：操作结果。
+#### `CodeStatement::Return`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> Return( const Memory::SharedPointer<CodeExpression>& expression)
+```
+
+函数 `Return`：按参数完成对应操作。
+
+- 参数 `expression`：输入参数 `expression`。
+- 返回：操作结果。
+#### `CodeStatement::Declare`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> Declare( const String& typeName, const String& variableName, const Memory::SharedPointer<CodeExpression>& initializer = Memory::SharedPointer<CodeExpression>())
+```
+
+函数 `Declare`：按参数完成对应操作。
+
+- 参数 `typeName`：输入参数 `typeName`。
+- 参数 `variableName`：输入参数 `variableName`。
+- 参数 `initializer`：输入参数 `initializer`。
+- 返回：操作结果。
+#### `CodeStatement::If`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> If( const Memory::SharedPointer<CodeExpression>& condition, const Collections::List<Memory::SharedPointer<CodeStatement>>& trueStatements, const Collections::List<Memory::SharedPointer<CodeStatement>>& falseStatements = Collections::List<Memory::SharedP...
+```
+
+函数 `If`：按参数完成对应操作。
+
+#### `CodeStatement::For`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> For( const String& initializer, const Memory::SharedPointer<CodeExpression>& condition, const String& increment, const Collections::List<Memory::SharedPointer<CodeStatement>>& statements)
+```
+
+函数 `For`：按参数完成对应操作。
+
+- 参数 `initializer`：输入参数 `initializer`。
+- 参数 `condition`：输入参数 `condition`。
+- 参数 `increment`：输入参数 `increment`。
+- 参数 `statements`：输入参数 `statements`。
+- 返回：操作结果。
+#### `CodeStatement::ForEach`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> ForEach( const String& typeName, const String& variableName, const String& collection, const Collections::List<Memory::SharedPointer<CodeStatement>>& statements)
+```
+
+函数 `ForEach`：按参数完成对应操作。
+
+- 参数 `typeName`：输入参数 `typeName`。
+- 参数 `variableName`：输入参数 `variableName`。
+- 参数 `collection`：输入参数 `collection`。
+- 参数 `statements`：输入参数 `statements`。
+- 返回：操作结果。
+#### `CodeStatement::While`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> While( const Memory::SharedPointer<CodeExpression>& condition, const Collections::List<Memory::SharedPointer<CodeStatement>>& statements)
+```
+
+函数 `While`：按参数完成对应操作。
+
+- 参数 `condition`：输入参数 `condition`。
+- 参数 `statements`：输入参数 `statements`。
+- 返回：操作结果。
+#### `CodeStatement::Snippet`（方法）
+
+```cpp
+static Memory::SharedPointer<CodeStatement> Snippet(const String& text)
+```
+
+提供 `Snippet` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Indent`（方法）
+
+```cpp
+inline void Indent(StringBuilder& builder, Int32 level)
+```
+
+执行 `Indent` 定义的操作；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `level`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `EmitBlock`（方法）
+
+```cpp
+inline void EmitBlock(StringBuilder& builder, Int32 indent, const Collections::List<Memory::SharedPointer<CodeStatement>>& statements)
+```
+
+函数 `EmitBlock`：按参数完成对应操作。
+
+- 参数 `builder`：输入参数 `builder`。
+- 参数 `indent`：输入参数 `indent`。
+- 参数 `statements`：输入参数 `statements`。
+- 返回：操作结果。
+#### `ExpressionStatement`（类型）
+
+```cpp
+class ExpressionStatement : public CodeStatement {
+```
+
+类型 `ExpressionStatement`：职责与用法见下列公开成员。
+
+#### `ExpressionStatement::ExpressionStatement`（方法）
+
+```cpp
+explicit ExpressionStatement(Memory::SharedPointer<CodeExpression> value) : expression(std::move(value))
+```
+
+提供 `ExpressionStatement` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ExpressionStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `AssignStatement`（类型）
+
+```cpp
+class AssignStatement : public CodeStatement {
+```
+
+类型 `AssignStatement`：职责与用法见下列公开成员。
+
+#### `AssignStatement::AssignStatement`（方法）
+
+```cpp
+AssignStatement(Memory::SharedPointer<CodeExpression> leftValue, Memory::SharedPointer<CodeExpression> rightValue) : left(std::move(leftValue)) , right(std::move(rightValue))
+```
+
+函数 `AssignStatement`：按参数完成对应操作。
+
+- 参数 `leftValue`：输入参数 `leftValue`。
+- 参数 `rightValue`：输入参数 `rightValue`。
+- 返回：操作结果。
+#### `AssignStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ReturnStatement`（类型）
+
+```cpp
+class ReturnStatement : public CodeStatement {
+```
+
+类型 `ReturnStatement`：职责与用法见下列公开成员。
+
+#### `ReturnStatement::ReturnStatement`（方法）
+
+```cpp
+explicit ReturnStatement(Memory::SharedPointer<CodeExpression> value) : expression(std::move(value))
+```
+
+提供 `ReturnStatement` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ReturnStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `DeclarationStatement`（类型）
+
+```cpp
+class DeclarationStatement : public CodeStatement {
+```
+
+类型 `DeclarationStatement`：职责与用法见下列公开成员。
+
+#### `DeclarationStatement::DeclarationStatement`（方法）
+
+```cpp
+DeclarationStatement(String typeValue, String nameValue, Memory::SharedPointer<CodeExpression> initializerValue) : typeName(std::move(typeValue)) , variableName(std::move(nameValue)) , initializer(std::move(initializerValue))
+```
+
+函数 `DeclarationStatement`：按参数完成对应操作。
+
+- 参数 `typeValue`：输入参数 `typeValue`。
+- 参数 `nameValue`：输入参数 `nameValue`。
+- 参数 `initializerValue`：输入参数 `initializerValue`。
+- 返回：操作结果。
+#### `DeclarationStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `IfStatement`（类型）
+
+```cpp
+class IfStatement : public CodeStatement {
+```
+
+类型 `IfStatement`：职责与用法见下列公开成员。
+
+#### `IfStatement::IfStatement`（方法）
+
+```cpp
+IfStatement(Memory::SharedPointer<CodeExpression> conditionValue, Collections::List<Memory::SharedPointer<CodeStatement>> trueValue, Collections::List<Memory::SharedPointer<CodeStatement>> falseValue) : condition(std::move(conditionValue)) , trueStatements(std::move(trueValue)) , falseStatements(...
+```
+
+函数 `IfStatement`：按参数完成对应操作。
+
+- 参数 `conditionValue`：输入参数 `conditionValue`。
+- 参数 `trueValue`：输入参数 `trueValue`。
+- 参数 `falseValue`：输入参数 `falseValue`。
+- 返回：操作结果。
+#### `IfStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ForStatement`（类型）
+
+```cpp
+class ForStatement : public CodeStatement {
+```
+
+类型 `ForStatement`：职责与用法见下列公开成员。
+
+#### `ForStatement::ForStatement`（方法）
+
+```cpp
+ForStatement(String initializerValue, Memory::SharedPointer<CodeExpression> conditionValue, String incrementValue, Collections::List<Memory::SharedPointer<CodeStatement>> body) : initializer(std::move(initializerValue)) , condition(std::move(conditionValue)) , increment(std::move(incrementValue))...
+```
+
+函数 `ForStatement`：按参数完成对应操作。
+
+- 参数 `initializerValue`：输入参数 `initializerValue`。
+- 参数 `conditionValue`：输入参数 `conditionValue`。
+- 参数 `incrementValue`：输入参数 `incrementValue`。
+- 参数 `body`：输入参数 `body`。
+- 返回：操作结果。
+#### `ForStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ForEachStatement`（类型）
+
+```cpp
+class ForEachStatement : public CodeStatement {
+```
+
+类型 `ForEachStatement`：职责与用法见下列公开成员。
+
+#### `ForEachStatement::ForEachStatement`（方法）
+
+```cpp
+ForEachStatement(String typeValue, String nameValue, String collectionValue, Collections::List<Memory::SharedPointer<CodeStatement>> body) : typeName(std::move(typeValue)) , variableName(std::move(nameValue)) , collection(std::move(collectionValue)) , statements(std::move(body))
+```
+
+函数 `ForEachStatement`：按参数完成对应操作。
+
+- 参数 `typeValue`：输入参数 `typeValue`。
+- 参数 `nameValue`：输入参数 `nameValue`。
+- 参数 `collectionValue`：输入参数 `collectionValue`。
+- 参数 `body`：输入参数 `body`。
+- 返回：操作结果。
+#### `ForEachStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `WhileStatement`（类型）
+
+```cpp
+class WhileStatement : public CodeStatement {
+```
+
+类型 `WhileStatement`：职责与用法见下列公开成员。
+
+#### `WhileStatement::WhileStatement`（方法）
+
+```cpp
+WhileStatement(Memory::SharedPointer<CodeExpression> conditionValue, Collections::List<Memory::SharedPointer<CodeStatement>> body) : condition(std::move(conditionValue)) , statements(std::move(body))
+```
+
+函数 `WhileStatement`：按参数完成对应操作。
+
+- 参数 `conditionValue`：输入参数 `conditionValue`。
+- 参数 `body`：输入参数 `body`。
+- 返回：操作结果。
+#### `WhileStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `SnippetStatement`（类型）
+
+```cpp
+class SnippetStatement : public CodeStatement {
+```
+
+类型 `SnippetStatement`：职责与用法见下列公开成员。
+
+#### `SnippetStatement::SnippetStatement`（方法）
+
+```cpp
+explicit SnippetStatement(String text) : value(std::move(text))
+```
+
+提供 `SnippetStatement` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `SnippetStatement::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Expression`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::Expression( const Memory::SharedPointer<CodeExpression>& expression)
+```
+
+函数 `Expression`：按参数完成对应操作。
+
+- 参数 `expression`：输入参数 `expression`。
+- 返回：操作结果。
+#### `Assign`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::Assign( const Memory::SharedPointer<CodeExpression>& left, const Memory::SharedPointer<CodeExpression>& right)
+```
+
+函数 `Assign`：按参数完成对应操作。
+
+- 参数 `left`：输入参数 `left`。
+- 参数 `right`：输入参数 `right`。
+- 返回：操作结果。
+#### `Return`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::Return( const Memory::SharedPointer<CodeExpression>& expression)
+```
+
+函数 `Return`：按参数完成对应操作。
+
+- 参数 `expression`：输入参数 `expression`。
+- 返回：操作结果。
+#### `Declare`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::Declare( const String& typeName, const String& variableName, const Memory::SharedPointer<CodeExpression>& initializer)
+```
+
+函数 `Declare`：按参数完成对应操作。
+
+- 参数 `typeName`：输入参数 `typeName`。
+- 参数 `variableName`：输入参数 `variableName`。
+- 参数 `initializer`：输入参数 `initializer`。
+- 返回：操作结果。
+#### `If`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::If( const Memory::SharedPointer<CodeExpression>& condition, const Collections::List<Memory::SharedPointer<CodeStatement>>& trueStatements, const Collections::List<Memory::SharedPointer<CodeStatement>>& falseStatements)
+```
+
+函数 `If`：按参数完成对应操作。
+
+- 参数 `condition`：输入参数 `condition`。
+- 参数 `trueStatements`：输入参数 `trueStatements`。
+- 参数 `falseStatements`：输入参数 `falseStatements`。
+- 返回：操作结果。
+#### `For`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::For( const String& initializer, const Memory::SharedPointer<CodeExpression>& condition, const String& increment, const Collections::List<Memory::SharedPointer<CodeStatement>>& statements)
+```
+
+函数 `For`：按参数完成对应操作。
+
+- 参数 `initializer`：输入参数 `initializer`。
+- 参数 `condition`：输入参数 `condition`。
+- 参数 `increment`：输入参数 `increment`。
+- 参数 `statements`：输入参数 `statements`。
+- 返回：操作结果。
+#### `ForEach`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::ForEach( const String& typeName, const String& variableName, const String& collection, const Collections::List<Memory::SharedPointer<CodeStatement>>& statements)
+```
+
+函数 `ForEach`：按参数完成对应操作。
+
+- 参数 `typeName`：输入参数 `typeName`。
+- 参数 `variableName`：输入参数 `variableName`。
+- 参数 `collection`：输入参数 `collection`。
+- 参数 `statements`：输入参数 `statements`。
+- 返回：操作结果。
+#### `While`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::While( const Memory::SharedPointer<CodeExpression>& condition, const Collections::List<Memory::SharedPointer<CodeStatement>>& statements)
+```
+
+函数 `While`：按参数完成对应操作。
+
+- 参数 `condition`：输入参数 `condition`。
+- 参数 `statements`：输入参数 `statements`。
+- 返回：操作结果。
+#### `Snippet`（方法）
+
+```cpp
+inline Memory::SharedPointer<CodeStatement> CodeStatement::Snippet(const String& text)
+```
+
+函数 `Snippet`：按参数完成对应操作。
+
+- 参数 `text`：输入参数 `text`。
+- 返回：操作结果。
+#### `CodeTypeMember`（类型）
+
+```cpp
+class CodeTypeMember {
+```
+
+类型 `CodeTypeMember`：职责与用法见下列公开成员。
+
+#### `CodeTypeMember::~CodeTypeMember`（方法）
+
+```cpp
+virtual ~CodeTypeMember()
+```
+
+提供 `~CodeTypeMember` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeMember::Name`（方法）
+
+```cpp
+const String& Name() const noexcept
+```
+
+提供 `Name` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeMember::Emit`（方法）
+
+```cpp
+virtual void Emit(StringBuilder& builder, Int32 indent) const
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberField`（类型）
+
+```cpp
+class CodeMemberField : public CodeTypeMember {
+```
+
+类型 `CodeMemberField`：职责与用法见下列公开成员。
+
+#### `CodeMemberField::CodeMemberField`（方法）
+
+```cpp
+CodeMemberField(String typeValue, String name, Memory::SharedPointer<CodeExpression> initializerValue = Memory::SharedPointer<CodeExpression>()) : CodeTypeMember(std::move(name)) , typeName(std::move(typeValue)) , initializer(std::move(initializerValue))
+```
+
+函数 `CodeMemberField`：按参数完成对应操作。
+
+- 参数 `typeValue`：输入参数 `typeValue`。
+- 参数 `name`：输入参数 `name`。
+- 参数 `initializerValue`：输入参数 `initializerValue`。
+- 返回：操作结果。
+#### `CodeMemberField::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberProperty`（类型）
+
+```cpp
+class CodeMemberProperty : public CodeTypeMember {
+```
+
+类型 `CodeMemberProperty`：职责与用法见下列公开成员。
+
+#### `CodeMemberProperty::CodeMemberProperty`（方法）
+
+```cpp
+CodeMemberProperty(String typeValue, String name) : CodeTypeMember(std::move(name)) , typeName(std::move(typeValue))
+```
+
+提供 `CodeMemberProperty` 相关的功能；具体语义见实现。
+
+- 参数 `typeValue`：其类型与用途由方法签名决定。
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberProperty::HasGetter`（方法）
+
+```cpp
+bool HasGetter() const noexcept
+```
+
+判断当前对象是否具有 `HasGetter` 描述的特征或成员。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `CodeMemberProperty::HasSetter`（方法）
+
+```cpp
+bool HasSetter() const noexcept
+```
+
+判断当前对象是否具有 `HasSetter` 描述的特征或成员。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `CodeMemberProperty::SetAutoProperty`（方法）
+
+```cpp
+void SetAutoProperty(bool value) noexcept
+```
+
+设置 `SetAutoProperty` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberProperty::AddGetStatement`（方法）
+
+```cpp
+void AddGetStatement(const Memory::SharedPointer<CodeStatement>& statement)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `statement`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberProperty::AddSetStatement`（方法）
+
+```cpp
+void AddSetStatement(const Memory::SharedPointer<CodeStatement>& statement)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `statement`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberProperty::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberMethod`（类型）
+
+```cpp
+class CodeMemberMethod : public CodeTypeMember {
+```
+
+类型 `CodeMemberMethod`：职责与用法见下列公开成员。
+
+#### `CodeMemberMethod::Parameter`（类型）
+
+```cpp
+struct Parameter {
+```
+
+类型 `Parameter`：职责与用法见下列公开成员。
+
+#### `CodeMemberMethod::Parameter::TypeName`（字段）
+
+```cpp
+String TypeName
+```
+
+保存 `TypeName` 的状态；类型与取值范围见声明。
+
+#### `CodeMemberMethod::Parameter::Name`（字段）
+
+```cpp
+String Name
+```
+
+保存 `Name` 的状态；类型与取值范围见声明。
+
+#### `CodeMemberMethod::Parameter::IsOut`（字段）
+
+```cpp
+bool IsOut = false
+```
+
+保存 `IsOut` 的状态；类型与取值范围见声明。
+
+#### `CodeMemberMethod::CodeMemberMethod`（方法）
+
+```cpp
+CodeMemberMethod(String returnTypeValue, String name) : CodeTypeMember(std::move(name)) , returnType(std::move(returnTypeValue))
+```
+
+提供 `CodeMemberMethod` 相关的功能；具体语义见实现。
+
+- 参数 `returnTypeValue`：其类型与用途由方法签名决定。
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberMethod::AddParameter`（方法）
+
+```cpp
+void AddParameter(const String& typeName, const String& name, bool isOut = false)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `typeName`：其类型与用途由方法签名决定。
+- 参数 `name`：名称标识。
+- 参数 `isOut`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberMethod::AddStatement`（方法）
+
+```cpp
+void AddStatement(const Memory::SharedPointer<CodeStatement>& statement)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `statement`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberMethod::SetComment`（方法）
+
+```cpp
+void SetComment(const String& value)
+```
+
+设置 `SetComment` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberMethod::SetIsStatic`（方法）
+
+```cpp
+void SetIsStatic(bool value) noexcept
+```
+
+设置 `SetIsStatic` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeMemberMethod::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const override
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeKind`（类型）
+
+```cpp
+enum class CodeTypeKind : UInt8 {
+```
+
+类型 `CodeTypeKind`：职责与用法见下列公开成员。
+
+#### `Class`（枚举值）
+
+```cpp
+Class = 0
+```
+
+枚举值 `Class`。
+
+#### `Struct`（枚举值）
+
+```cpp
+Struct
+```
+
+枚举值 `Struct`。
+
+#### `Interface`（枚举值）
+
+```cpp
+Interface
+```
+
+枚举值 `Interface`。
+
+#### `CodeTypeDeclaration`（类型）
+
+```cpp
+class CodeTypeDeclaration {
+```
+
+类型 `CodeTypeDeclaration`：职责与用法见下列公开成员。
+
+#### `CodeTypeDeclaration::CodeTypeDeclaration`（方法）
+
+```cpp
+explicit CodeTypeDeclaration(String name) : typeName(std::move(name))
+```
+
+提供 `CodeTypeDeclaration` 相关的功能；具体语义见实现。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::Name`（方法）
+
+```cpp
+const String& Name() const noexcept
+```
+
+提供 `Name` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::SetName`（方法）
+
+```cpp
+void SetName(const String& value)
+```
+
+设置 `SetName` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::Kind`（方法）
+
+```cpp
+CodeTypeKind Kind() const noexcept
+```
+
+提供 `Kind` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::SetKind`（方法）
+
+```cpp
+void SetKind(CodeTypeKind value) noexcept
+```
+
+设置 `SetKind` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::AddBaseType`（方法）
+
+```cpp
+void AddBaseType(const String& baseType)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `baseType`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::SetComment`（方法）
+
+```cpp
+void SetComment(const String& value)
+```
+
+设置 `SetComment` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::AddField`（方法）
+
+```cpp
+CodeMemberField& AddField( const String& type, const String& name, const Memory::SharedPointer<CodeExpression>& initializer = Memory::SharedPointer<CodeExpression>())
+```
+
+函数 `AddField`：按参数完成对应操作。
+
+- 参数 `type`：输入参数 `type`。
+- 参数 `name`：输入参数 `name`。
+- 参数 `initializer`：输入参数 `initializer`。
+- 返回：操作结果。
+#### `CodeTypeDeclaration::AddMethod`（方法）
+
+```cpp
+CodeMemberMethod& AddMethod(const String& returnType, const String& name)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `returnType`：其类型与用途由方法签名决定。
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::AddProperty`（方法）
+
+```cpp
+CodeMemberProperty& AddProperty(const String& type, const String& name)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `type`：类型标识。
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeTypeDeclaration::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder, Int32 indent) const
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `indent`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeNamespace`（类型）
+
+```cpp
+class CodeNamespace {
+```
+
+类型 `CodeNamespace`：职责与用法见下列公开成员。
+
+#### `CodeNamespace::CodeNamespace`（方法）
+
+```cpp
+explicit CodeNamespace(String name) : namespaceName(std::move(name))
+```
+
+提供 `CodeNamespace` 相关的功能；具体语义见实现。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeNamespace::Name`（方法）
+
+```cpp
+const String& Name() const noexcept
+```
+
+提供 `Name` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeNamespace::AddType`（方法）
+
+```cpp
+CodeTypeDeclaration& AddType(const String& name)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeNamespace::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder) const
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeCompileUnit`（类型）
+
+```cpp
+class CodeCompileUnit {
+```
+
+类型 `CodeCompileUnit`：职责与用法见下列公开成员。
+
+#### `CodeCompileUnit::AddNamespace`（方法）
+
+```cpp
+CodeNamespace& AddNamespace(const String& name)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeCompileUnit::AddUsing`（方法）
+
+```cpp
+void AddUsing(const String& name)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeCompileUnit::SetComment`（方法）
+
+```cpp
+void SetComment(const String& value)
+```
+
+设置 `SetComment` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeCompileUnit::Namespaces`（方法）
+
+```cpp
+const Collections::List<CodeNamespace>& Namespaces() const noexcept
+```
+
+提供 `Namespaces` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeCompileUnit::Emit`（方法）
+
+```cpp
+void Emit(StringBuilder& builder) const
+```
+
+提供 `Emit` 相关的功能；具体语义见实现。
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeDomProvider`（类型）
+
+```cpp
+class CodeDomProvider {
+```
+
+类型 `CodeDomProvider`：职责与用法见下列公开成员。
+
+#### `CodeDomProvider::~CodeDomProvider`（方法）
+
+```cpp
+virtual ~CodeDomProvider()
+```
+
+提供 `~CodeDomProvider` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeDomProvider::FileExtension`（方法）
+
+```cpp
+virtual String FileExtension() const
+```
+
+提供 `FileExtension` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeDomProvider::LanguageName`（方法）
+
+```cpp
+virtual String LanguageName() const
+```
+
+提供 `LanguageName` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CodeDomProvider::GenerateCodeFromCompileUnit`（方法）
+
+```cpp
+virtual String GenerateCodeFromCompileUnit(const CodeCompileUnit& unit) const
+```
+
+构造并返回 `GenerateCodeFromCompileUnit` 描述的新实例或结果。
+
+- 参数 `unit`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CSharpCodeProvider`（类型）
+
+```cpp
+class CSharpCodeProvider : public CodeDomProvider {
+```
+
+类型 `CSharpCodeProvider`：职责与用法见下列公开成员。
+
+#### `CSharpCodeProvider::FileExtension`（方法）
+
+```cpp
+String FileExtension() const override
+```
+
+提供 `FileExtension` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CSharpCodeProvider::LanguageName`（方法）
+
+```cpp
+String LanguageName() const override
+```
+
+提供 `LanguageName` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CSharpCodeProvider::GenerateCodeFromCompileUnit`（方法）
+
+```cpp
+String GenerateCodeFromCompileUnit(const CodeCompileUnit& unit) const override
+```
+
+构造并返回 `GenerateCodeFromCompileUnit` 描述的新实例或结果。
+
+- 参数 `unit`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/CodeDom/CompilerParameters.h
+
+#### `CompilerError`（类型）
+
+```cpp
+class CompilerError {
+```
+
+类型 `CompilerError`：职责与用法见下列公开成员。
+
+#### `CompilerError::CompilerError`（方法）
+
+```cpp
+CompilerError()
+```
+
+提供 `CompilerError` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerError::CompilerError`（方法）
+
+```cpp
+CompilerError(String file, Int32 line, Int32 column, String number, String text, bool warning = false) : fileName(std::move(file)) , lineNumber(line) , columnNumber(column) , errorNumber(std::move(number)) , errorText(std::move(text)) , isWarning(warning)
+```
+
+构造 `CompilerError`：按参数初始化实例。
+
+- 参数 `file`：输入参数 `file`。
+- 参数 `line`：输入参数 `line`。
+- 参数 `column`：输入参数 `column`。
+- 参数 `number`：输入参数 `number`。
+- 参数 `text`：输入参数 `text`。
+- 参数 `warning`：输入参数 `warning`。
+#### `CompilerError::FileName`（方法）
+
+```cpp
+const String& FileName() const noexcept
+```
+
+提供 `FileName` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerError::Line`（方法）
+
+```cpp
+Int32 Line() const noexcept
+```
+
+提供 `Line` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerError::Column`（方法）
+
+```cpp
+Int32 Column() const noexcept
+```
+
+提供 `Column` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerError::ErrorNumber`（方法）
+
+```cpp
+const String& ErrorNumber() const noexcept
+```
+
+输出 `ErrorNumber` 对应的日志级别消息。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerError::ErrorText`（方法）
+
+```cpp
+const String& ErrorText() const noexcept
+```
+
+输出 `ErrorText` 对应的日志级别消息。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerError::IsWarning`（方法）
+
+```cpp
+bool IsWarning() const noexcept
+```
+
+判断 `IsWarning` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `CompilerError::ToString`（方法）
+
+```cpp
+String ToString() const
+```
+
+返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。
+
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `CompilerParameters`（类型）
+
+```cpp
+class CompilerParameters {
+```
+
+类型 `CompilerParameters`：职责与用法见下列公开成员。
+
+#### `CompilerParameters::CompilerParameters`（方法）
+
+```cpp
+CompilerParameters()
+```
+
+提供 `CompilerParameters` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::CompilerParameters`（方法）
+
+```cpp
+explicit CompilerParameters(Collections::List<String> assemblies) : referencedAssemblies(std::move(assemblies))
+```
+
+提供 `CompilerParameters` 相关的功能；具体语义见实现。
+
+- 参数 `assemblies`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::OutputAssembly`（方法）
+
+```cpp
+const String& OutputAssembly() const noexcept
+```
+
+提供 `OutputAssembly` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetOutputAssembly`（方法）
+
+```cpp
+void SetOutputAssembly(const String& value)
+```
+
+设置 `SetOutputAssembly` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::GenerateExecutable`（方法）
+
+```cpp
+bool GenerateExecutable() const noexcept
+```
+
+构造并返回 `GenerateExecutable` 描述的新实例或结果。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetGenerateExecutable`（方法）
+
+```cpp
+void SetGenerateExecutable(bool value) noexcept
+```
+
+设置 `SetGenerateExecutable` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::GenerateInMemory`（方法）
+
+```cpp
+bool GenerateInMemory() const noexcept
+```
+
+构造并返回 `GenerateInMemory` 描述的新实例或结果。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetGenerateInMemory`（方法）
+
+```cpp
+void SetGenerateInMemory(bool value) noexcept
+```
+
+设置 `SetGenerateInMemory` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::IncludeDebugInformation`（方法）
+
+```cpp
+bool IncludeDebugInformation() const noexcept
+```
+
+提供 `IncludeDebugInformation` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetIncludeDebugInformation`（方法）
+
+```cpp
+void SetIncludeDebugInformation(bool value) noexcept
+```
+
+设置 `SetIncludeDebugInformation` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::TreatWarningsAsErrors`（方法）
+
+```cpp
+bool TreatWarningsAsErrors() const noexcept
+```
+
+提供 `TreatWarningsAsErrors` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetTreatWarningsAsErrors`（方法）
+
+```cpp
+void SetTreatWarningsAsErrors(bool value) noexcept
+```
+
+设置 `SetTreatWarningsAsErrors` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::WarningLevel`（方法）
+
+```cpp
+Int32 WarningLevel() const noexcept
+```
+
+提供 `WarningLevel` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetWarningLevel`（方法）
+
+```cpp
+void SetWarningLevel(Int32 value) noexcept
+```
+
+设置 `SetWarningLevel` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::CompilerOptions`（方法）
+
+```cpp
+const String& CompilerOptions() const noexcept
+```
+
+提供 `CompilerOptions` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetCompilerOptions`（方法）
+
+```cpp
+void SetCompilerOptions(const String& value)
+```
+
+设置 `SetCompilerOptions` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::MainClass`（方法）
+
+```cpp
+const String& MainClass() const noexcept
+```
+
+提供 `MainClass` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::SetMainClass`（方法）
+
+```cpp
+void SetMainClass(const String& value)
+```
+
+设置 `SetMainClass` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::ReferencedAssemblies`（方法）
+
+```cpp
+const Collections::List<String>& ReferencedAssemblies() const noexcept
+```
+
+提供 `ReferencedAssemblies` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerParameters::AddReferencedAssembly`（方法）
+
+```cpp
+void AddReferencedAssembly(const String& assembly)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `assembly`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults`（类型）
+
+```cpp
+class CompilerResults {
+```
+
+类型 `CompilerResults`：职责与用法见下列公开成员。
+
+#### `CompilerResults::CompilerResults`（方法）
+
+```cpp
+CompilerResults()
+```
+
+提供 `CompilerResults` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::PathToAssembly`（方法）
+
+```cpp
+const String& PathToAssembly() const noexcept
+```
+
+提供 `PathToAssembly` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::SetPathToAssembly`（方法）
+
+```cpp
+void SetPathToAssembly(const String& value)
+```
+
+设置 `SetPathToAssembly` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::NativeCompilerReturnValue`（方法）
+
+```cpp
+Int32 NativeCompilerReturnValue() const noexcept
+```
+
+提供 `NativeCompilerReturnValue` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::SetNativeCompilerReturnValue`（方法）
+
+```cpp
+void SetNativeCompilerReturnValue(Int32 value) noexcept
+```
+
+设置 `SetNativeCompilerReturnValue` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::Errors`（方法）
+
+```cpp
+const Collections::List<CompilerError>& Errors() const noexcept
+```
+
+提供 `Errors` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::AddError`（方法）
+
+```cpp
+void AddError(const CompilerError& error)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `error`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::Output`（方法）
+
+```cpp
+const String& Output() const noexcept
+```
+
+提供 `Output` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::SetOutput`（方法）
+
+```cpp
+void SetOutput(const String& value)
+```
+
+设置 `SetOutput` 对应的值；校验与副作用见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CompilerResults::HasErrors`（方法）
+
+```cpp
+bool HasErrors() const
+```
+
+判断当前对象是否具有 `HasErrors` 描述的特征或成员。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `ICodeCompiler`（类型）
+
+```cpp
+class ICodeCompiler {
+```
+
+编译契约：本库没有内置实现（见文件头说明）
+
+#### `ICodeCompiler::~ICodeCompiler`（方法）
+
+```cpp
+virtual ~ICodeCompiler()
+```
+
+提供 `~ICodeCompiler` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ICodeCompiler::CompileAssemblyFromSource`（方法）
+
+```cpp
+virtual CompilerResults CompileAssemblyFromSource( const CompilerParameters& parameters, const Collections::List<String>& sources)
+```
+
+函数 `CompileAssemblyFromSource`：按参数完成对应操作。
+
+- 参数 `parameters`：输入参数 `parameters`。
+- 参数 `sources`：输入参数 `sources`。
+- 返回：操作结果。
+## ASL/CodeDom/ComputeShaderGenerator.h
+
+#### `ComputeShaderLanguage`（类型）
+
+```cpp
+enum class ComputeShaderLanguage : UInt8 {
+```
+
+目标着色器语言。
+
+#### `Hlsl`（枚举值）
+
+```cpp
+Hlsl = 0
+```
+
+HLSL（D3D11/12）。
+
+#### `Glsl`（枚举值）
+
+```cpp
+Glsl = 1
+```
+
+GLSL（Vulkan/OpenGL）。
+
+#### `Wgsl`（枚举值）
+
+```cpp
+Wgsl = 2
+```
+
+WGSL（WebGPU）。
+
+#### `ComputeShaderDescriptor`（类型）
+
+```cpp
+struct ComputeShaderDescriptor final {
+```
+
+计算着色器生成描述。
+
+#### `ComputeShaderDescriptor::Language`（字段）
+
+```cpp
+ComputeShaderLanguage Language = ComputeShaderLanguage::Hlsl
+```
+
+目标语言。
+
+#### `ComputeShaderDescriptor::KernelName`（字段）
+
+```cpp
+String KernelName
+```
+
+内核函数名（HLSL/WGSL 使用）。
+
+#### `ComputeShaderDescriptor::GlobalX`（字段）
+
+```cpp
+UInt32 GlobalX = 1
+```
+
+全局线程数 X/Y/Z。
+
+#### `ComputeShaderDescriptor::GlobalY`（字段）
+
+```cpp
+UInt32 GlobalY = 1
+```
+
+字段 `GlobalY`：保存所属类型的状态。
+
+#### `ComputeShaderDescriptor::GlobalZ`（字段）
+
+```cpp
+UInt32 GlobalZ = 1
+```
+
+字段 `GlobalZ`：保存所属类型的状态。
+
+#### `ComputeShaderDescriptor::LocalX`（字段）
+
+```cpp
+UInt32 LocalX = 1
+```
+
+每组线程数 X/Y/Z。
+
+#### `ComputeShaderDescriptor::LocalY`（字段）
+
+```cpp
+UInt32 LocalY = 1
+```
+
+字段 `LocalY`：保存所属类型的状态。
+
+#### `ComputeShaderDescriptor::LocalZ`（字段）
+
+```cpp
+UInt32 LocalZ = 1
+```
+
+字段 `LocalZ`：保存所属类型的状态。
+
+#### `ComputeShaderDescriptor::BindingCount`（字段）
+
+```cpp
+UInt32 BindingCount
+```
+
+绑定槽数量。
+
+#### `ComputeShaderDescriptor::EmitBoundsCheck`（字段）
+
+```cpp
+bool EmitBoundsCheck = true
+```
+
+是否发出边界保护。
+
+#### `ComputeShaderGenerator`（类型）
+
+```cpp
+class ComputeShaderGenerator final {
+```
+
+确定性计算着色器生成器。
+
+#### `ComputeShaderGenerator::ComputeShaderGenerator`（方法）
+
+```cpp
+ComputeShaderGenerator()
+```
+
+构造 `ComputeShaderGenerator`：按参数初始化实例。
+
+#### `ComputeShaderGenerator::GenerateWorkgroupDeclaration`（方法）
+
+```cpp
+static String GenerateWorkgroupDeclaration(ComputeShaderLanguage language, UInt32 localX, UInt32 localY, UInt32 localZ)
+```
+
+生成线程组声明（HLSL 的 numthreads / GLSL 的 layout / WGSL 的注解）。
+
+#### `ComputeShaderGenerator::GenerateBoundsGuard`（方法）
+
+```cpp
+static String GenerateBoundsGuard(ComputeShaderLanguage language, UInt32 globalX, UInt32 globalY, UInt32 globalZ)
+```
+
+生成边界保护语句（不含前导缩进）。
+
+#### `ComputeShaderGenerator::Generate`（方法）
+
+```cpp
+static String Generate(const ComputeShaderDescriptor& descriptor)
+```
+
+生成完整计算着色器源码。
+
+## ASL/CodeDom/DiagnosticParser.h
+
+#### `DiagnosticSeverity`（类型）
+
+```cpp
+enum class DiagnosticSeverity : UInt8 {
+```
+
+诊断严重级。
+
+#### `Note`（枚举值）
+
+```cpp
+Note = 0
+```
+
+提示（note / remark）。
+
+#### `Warning`（枚举值）
+
+```cpp
+Warning
+```
+
+警告。
+
+#### `Error`（枚举值）
+
+```cpp
+Error
+```
+
+错误。
+
+#### `Fatal`（枚举值）
+
+```cpp
+Fatal
+```
+
+致命错误（编译立即中止）。
+
+#### `CompilerDiagnostic`（类型）
+
+```cpp
+struct CompilerDiagnostic final {
+```
+
+一条结构化诊断。
+
+#### `CompilerDiagnostic::File`（字段）
+
+```cpp
+String File
+```
+
+文件路径（可能为空，表示与具体位置无关）。
+
+#### `CompilerDiagnostic::Line`（字段）
+
+```cpp
+Int32 Line
+```
+
+行号，1 起；未知为 0。
+
+#### `CompilerDiagnostic::Column`（字段）
+
+```cpp
+Int32 Column
+```
+
+列号，1 起；未知为 0。
+
+#### `CompilerDiagnostic::Severity`（字段）
+
+```cpp
+DiagnosticSeverity Severity = DiagnosticSeverity::Error
+```
+
+严重级。
+
+#### `CompilerDiagnostic::Code`（字段）
+
+```cpp
+String Code
+```
+
+错误码（MSVC 的 `C2065`、GCC 的 `-Wunused`），可能为空。
+
+#### `CompilerDiagnostic::Message`（字段）
+
+```cpp
+String Message
+```
+
+消息正文（已去掉位置前缀与严重级）。
+
+#### `CompilerDiagnostic::Raw`（字段）
+
+```cpp
+String Raw
+```
+
+原始行，便于原样展示。
+
+#### `CompilerDiagnostic::IsError`（方法）
+
+```cpp
+bool IsError() const noexcept
+```
+
+是否属于"必须让构建失败"的级别。
+
+- 返回：Error 或 Fatal 时 true。
+#### `CompilerDiagnostic::Location`（方法）
+
+```cpp
+String Location() const
+```
+
+形如 `file:line:col` 的位置描述。
+
+- 返回：位置字符串；无文件时返回空串。
+#### `DiagnosticParser`（类型）
+
+```cpp
+class DiagnosticParser final {
+```
+
+编译器输出解析器。
+
+#### `DiagnosticParser::Name`（方法）
+
+```cpp
+static const char* Name(DiagnosticSeverity severity) noexcept
+```
+
+严重级的名字（小写，与编译器输出一致）。
+
+- 参数 `severity`：严重级。
+- 返回：字符串。
+#### `DiagnosticParser::TryParse`（方法）
+
+```cpp
+static bool TryParse(const String& line, CompilerDiagnostic& diagnostic)
+```
+
+解析一行编译器输出。
+
+- 参数 `line`：单行文本（不含换行符）。
+- 参数 `diagnostic`：输出。
+- 返回：是诊断行时 true。
+#### `DiagnosticParser::ParseAll`（方法）
+
+```cpp
+static SizeType ParseAll(const String& text, Collections::List<CompilerDiagnostic>& diagnostics)
+```
+
+解析多行输出，把能识别的行追加到列表。
+
+- 参数 `text`：完整输出。
+- 参数 `diagnostics`：输出列表。
+- 返回：识别出的诊断条数。
+#### `DiagnosticParser::HasErrors`（方法）
+
+```cpp
+static bool HasErrors(const Collections::List<CompilerDiagnostic>& diagnostics)
+```
+
+诊断列表里是否含错误。
+
+- 参数 `diagnostics`：诊断列表。
+- 返回：存在 Error/Fatal 时 true。
+#### `DiagnosticParser::SeverityFromKind`（方法）
+
+```cpp
+static DiagnosticSeverity SeverityFromKind(const String& kind)
+```
+
+把 `kind` 字段映射为严重级。
+
+- 参数 `kind`：JSON 中的 kind 值，如 `error`。
+- 返回：对应严重级；无法识别时按 Error 处理。
+#### `DiagnosticParser::FindObjectEnd`（方法）
+
+```cpp
+static SizeType FindObjectEnd(const String& text, SizeType start)
+```
+
+找出一段文本里从 处开始的 JSON 对象的结束位置。
+
+- 参数 `text`：文本。
+- 参数 `start`：`{` 所在下标。
+- 返回：匹配的 `}` 下标；不平衡时返回 `text.Length()`。
+#### `DiagnosticParser::TryParseJsonObject`（方法）
+
+```cpp
+static bool TryParseJsonObject(const String& slice, CompilerDiagnostic& diagnostic)
+```
+
+解析单个 JSON 诊断对象（GCC / Clang 的 `-fdiagnostics-format=json`）。
+
+- 参数 `slice`：完整的单个 JSON 对象文本。
+- 参数 `diagnostic`：输出。
+- 返回：结构可识别时 true。
+#### `DiagnosticParser::ParseAllJson`（方法）
+
+```cpp
+static SizeType ParseAllJson(const String& text, Collections::List<CompilerDiagnostic>& diagnostics)
+```
+
+解析 JSON 格式的诊断流（多个对象可直接拼接，无需分隔符）。
+
+- 参数 `text`：编译器输出。
+- 参数 `diagnostics`：输出列表。
+- 返回：成功解析的诊断条数；非 JSON 内容会被跳过。
+## ASL/CodeDom/ExpressionCompiler.h
+
+#### `ExpressionOpCode`（类型）
+
+```cpp
+enum class ExpressionOpCode : UInt8 {
+```
+
+表达式指令操作码。
+
+#### `PushConstant`（枚举值）
+
+```cpp
+PushConstant = 0
+```
+
+压入常量池第 Operand 项。
+
+#### `LoadVariable`（枚举值）
+
+```cpp
+LoadVariable = 1
+```
+
+压入第 Operand 个变量的值。
+
+#### `Negate`（枚举值）
+
+```cpp
+Negate = 2
+```
+
+一元取负。
+
+#### `Add`（枚举值）
+
+```cpp
+Add = 3
+```
+
+二元加。
+
+#### `Subtract`（枚举值）
+
+```cpp
+Subtract = 4
+```
+
+二元减。
+
+#### `Multiply`（枚举值）
+
+```cpp
+Multiply = 5
+```
+
+二元乘。
+
+#### `Divide`（枚举值）
+
+```cpp
+Divide = 6
+```
+
+二元除。
+
+#### `Modulo`（枚举值）
+
+```cpp
+Modulo = 7
+```
+
+二元取模（fmod）。
+
+#### `Power`（枚举值）
+
+```cpp
+Power = 8
+```
+
+二元幂（pow）。
+
+#### `ExpressionInstruction`（类型）
+
+```cpp
+struct ExpressionInstruction final {
+```
+
+一条表达式指令。
+
+#### `ExpressionInstruction::Op`（字段）
+
+```cpp
+ExpressionOpCode Op = ExpressionOpCode::PushConstant
+```
+
+操作码。
+
+#### `ExpressionInstruction::Operand`（字段）
+
+```cpp
+UInt32 Operand
+```
+
+常量池下标或变量下标。
+
+#### `ExpressionInstruction::Line`（字段）
+
+```cpp
+Int64 Line = 1
+```
+
+源码行（诊断用）。
+
+#### `ExpressionInstruction::Column`（字段）
+
+```cpp
+Int64 Column = 1
+```
+
+源码列（诊断用）。
+
+#### `ExpressionDiagnostic`（类型）
+
+```cpp
+struct ExpressionDiagnostic final {
+```
+
+表达式编译 / 求值诊断。
+
+#### `ExpressionDiagnostic::Message`（字段）
+
+```cpp
+String Message
+```
+
+错误消息；空表示成功。
+
+#### `ExpressionDiagnostic::Line`（字段）
+
+```cpp
+Int64 Line = 1
+```
+
+源码行（1 起）。
+
+#### `ExpressionDiagnostic::Column`（字段）
+
+```cpp
+Int64 Column = 1
+```
+
+源码列（1 起）。
+
+#### `CompiledExpression`（类型）
+
+```cpp
+class CompiledExpression final {
+```
+
+编译后的表达式（栈式指令 + 常量池）。
+
+#### `CompiledExpression::Compile`（方法）
+
+```cpp
+static bool Compile(StringView source, const StringView* variableNames, SizeType variableCount, CompiledExpression& compiled, ExpressionDiagnostic& diagnostic)
+```
+
+编译表达式。
+
+- 参数 `source`：表达式文本。
+- 参数 `variableNames`：变量名表（可为空）。
+- 参数 `variableCount`：变量个数。
+- 参数 `compiled`：输出编译结果。
+- 参数 `diagnostic`：输出诊断。
+- 返回：成功返回 true。
+#### `CompiledExpression::Evaluate`（方法）
+
+```cpp
+bool Evaluate(const Float64* variableValues, SizeType valueCount, Float64& result, ExpressionDiagnostic& diagnostic) const
+```
+
+求值。
+
+- 参数 `variableValues`：变量值数组，长度不小于编译时的变量数。
+- 参数 `valueCount`：提供的变量值个数。
+- 参数 `result`：输出结果。
+- 参数 `diagnostic`：输出诊断。
+- 返回：成功返回 true；变量不足或运行时除零返回 false。
+#### `CompiledExpression::Instructions`（方法）
+
+```cpp
+const std::vector<ExpressionInstruction>& Instructions() const noexcept
+```
+
+指令序列。
+
+#### `CompiledExpression::Constants`（方法）
+
+```cpp
+const std::vector<Float64>& Constants() const noexcept
+```
+
+常量池。
+
+#### `CompiledExpression::MaxStackDepth`（方法）
+
+```cpp
+SizeType MaxStackDepth() const noexcept
+```
+
+求值所需最大栈深度。
+
+#### `CompiledExpression::VariableCount`（方法）
+
+```cpp
+SizeType VariableCount() const noexcept
+```
+
+变量个数。
+
+#### `ParsePrimary`（方法）
+
+```cpp
+inline Int32 CompiledExpression::Parser::ParsePrimary(Int32 depth)
+```
+
+函数 `ParsePrimary`：按参数完成对应操作。
+
+- 参数 `depth`：输入参数 `depth`。
+- 返回：操作结果。
+#### `ParsePower`（方法）
+
+```cpp
+inline Int32 CompiledExpression::Parser::ParsePower(Int32 depth)
+```
+
+函数 `ParsePower`：按参数完成对应操作。
+
+- 参数 `depth`：输入参数 `depth`。
+- 返回：操作结果。
+#### `ParseUnary`（方法）
+
+```cpp
+inline Int32 CompiledExpression::Parser::ParseUnary(Int32 depth)
+```
+
+函数 `ParseUnary`：按参数完成对应操作。
+
+- 参数 `depth`：输入参数 `depth`。
+- 返回：操作结果。
+#### `ParseMultiplicative`（方法）
+
+```cpp
+inline Int32 CompiledExpression::Parser::ParseMultiplicative(Int32 depth)
+```
+
+函数 `ParseMultiplicative`：按参数完成对应操作。
+
+- 参数 `depth`：输入参数 `depth`。
+- 返回：操作结果。
+#### `ParseAdditive`（方法）
+
+```cpp
+inline Int32 CompiledExpression::Parser::ParseAdditive(Int32 depth)
+```
+
+函数 `ParseAdditive`：按参数完成对应操作。
+
+- 参数 `depth`：输入参数 `depth`。
+- 返回：操作结果。
+## ASL/CodeDom/IncludeAnalyzer.h
+
+#### `IncludeRecord`（类型）
+
+```cpp
+struct IncludeRecord final {
+```
+
+一条 include 记录。
+
+#### `IncludeRecord::Source`（字段）
+
+```cpp
+String Source
+```
+
+包含方路径。
+
+#### `IncludeRecord::Target`（字段）
+
+```cpp
+String Target
+```
+
+被包含路径（原文）。
+
+#### `IncludeRecord::Quoted`（字段）
+
+```cpp
+bool Quoted = false
+```
+
+true 表示引号形式（本地依赖）。
+
+#### `IncludeAnalyzer`（类型）
+
+```cpp
+class IncludeAnalyzer final {
+```
+
+头文件包含依赖图。
+
+#### `IncludeAnalyzer::IncludeAnalyzer`（方法）
+
+```cpp
+IncludeAnalyzer()
+```
+
+构造 `IncludeAnalyzer`：按参数初始化实例。
+
+#### `IncludeAnalyzer::AddSource`（方法）
+
+```cpp
+bool AddSource(StringView path, StringView content)
+```
+
+登记一个源文件并解析其 include。
+
+- 参数 `path`：源文件路径。
+- 参数 `content`：源码文本。
+- 返回：路径未登记过时返回 true。
+#### `IncludeAnalyzer::SourceCount`（方法）
+
+```cpp
+SizeType SourceCount() const noexcept
+```
+
+源文件数。
+
+#### `IncludeAnalyzer::IncludeCount`（方法）
+
+```cpp
+SizeType IncludeCount() const noexcept
+```
+
+解析到的 include 总数（含外部）。
+
+#### `IncludeAnalyzer::HasInclude`（方法）
+
+```cpp
+bool HasInclude(StringView source, StringView target) const noexcept
+```
+
+source 是否直接包含 target（原文匹配）。
+
+#### `IncludeAnalyzer::HasCycle`（方法）
+
+```cpp
+bool HasCycle() const
+```
+
+依赖图中是否存在环。
+
+#### `IncludeAnalyzer::BuildTopologicalOrder`（方法）
+
+```cpp
+bool BuildTopologicalOrder(std::vector<String>& output) const
+```
+
+依赖优先的拓扑序；有环返回 false。
+
+#### `IncludeAnalyzer::TransitiveClosureCount`（方法）
+
+```cpp
+SizeType TransitiveClosureCount(StringView source) const
+```
+
+从 source 出发可达的本地依赖数（不含自身）。
+
+## ASL/CodeDom/IncrementalGenerator.h
+
+#### `GenerationCache`（类型）
+
+```cpp
+class GenerationCache final {
+```
+
+代码生成结果缓存。
+
+#### `GenerationCache::Fingerprint`（别名）
+
+```cpp
+using Fingerprint = UInt64
+```
+
+输入指纹（FNV-1a 64）。
+
+#### `GenerationCache::GenerationCache`（方法）
+
+```cpp
+GenerationCache()
+```
+
+构造 `GenerationCache`：按参数初始化实例。
+
+#### `GenerationCache::FingerprintOf`（方法）
+
+```cpp
+static Fingerprint FingerprintOf(StringView text) noexcept
+```
+
+计算文本指纹（FNV-1a 64，offset basis 与质数固定）。
+
+#### `GenerationCache::ShouldGenerate`（方法）
+
+```cpp
+bool ShouldGenerate(StringView path, Fingerprint input) noexcept
+```
+
+是否需要生成；同时累计命中/未命中统计。
+
+#### `GenerationCache::Record`（方法）
+
+```cpp
+void Record(StringView path, Fingerprint input, StringView output)
+```
+
+记录一次生成结果。
+
+#### `GenerationCache::Get`（方法）
+
+```cpp
+StringView Get(StringView path) const noexcept
+```
+
+读取上次生成结果；未缓存返回空视图。
+
+#### `GenerationCache::Invalidate`（方法）
+
+```cpp
+bool Invalidate(StringView path)
+```
+
+使某个路径失效。
+
+#### `GenerationCache::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+缓存条目数。
+
+#### `GenerationCache::Hits`（方法）
+
+```cpp
+SizeType Hits() const noexcept
+```
+
+ShouldGenerate 命中次数。
+
+#### `GenerationCache::Misses`（方法）
+
+```cpp
+SizeType Misses() const noexcept
+```
+
+ShouldGenerate 未命中次数。
+
+#### `GenerationCache::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空缓存、任务统计（任务列表由流水线管理）。
+
+#### `GenerationTask`（类型）
+
+```cpp
+struct GenerationTask final {
+```
+
+一个待生成任务。
+
+#### `GenerationTask::Path`（字段）
+
+```cpp
+String Path
+```
+
+输出路径（缓存键）。
+
+#### `GenerationTask::Input`（字段）
+
+```cpp
+GenerationCache::Fingerprint Input
+```
+
+输入指纹。
+
+#### `GenerationPipeline`（类型）
+
+```cpp
+class GenerationPipeline final {
+```
+
+增量生成流水线。
+
+#### `GenerationPipeline::Generator`（别名）
+
+```cpp
+using Generator = Delegate<String(GenerationCache::Fingerprint)>
+```
+
+生成器：输入指纹，返回输出文本。
+
+#### `GenerationPipeline::GenerationPipeline`（方法）
+
+```cpp
+GenerationPipeline()
+```
+
+构造 `GenerationPipeline`：按参数初始化实例。
+
+#### `GenerationPipeline::AddTask`（方法）
+
+```cpp
+void AddTask(StringView path, GenerationCache::Fingerprint input)
+```
+
+添加任务。
+
+#### `GenerationPipeline::TaskCount`（方法）
+
+```cpp
+SizeType TaskCount() const noexcept
+```
+
+任务数。
+
+#### `GenerationPipeline::ClearTasks`（方法）
+
+```cpp
+void ClearTasks() noexcept
+```
+
+清空任务。
+
+#### `GenerationPipeline::Run`（方法）
+
+```cpp
+bool Run(GenerationCache& cache, const Generator& generator, SizeType& generated, SizeType& skipped)
+```
+
+执行：仅生成输入变化的任务。
+
+- 参数 `cache`：结果缓存。
+- 参数 `generator`：生成器（小闭包内联存储）。
+- 参数 `generated`：实际生成数（输出）
+- 参数 `skipped`：跳过数（输出）
+- 返回：没有生成器返回空串时返回 true。
+## ASL/CodeDom/IrBuilder.h
+
+#### `IrOpCode`（类型）
+
+```cpp
+enum class IrOpCode : UInt8 {
+```
+
+IR 操作码。
+
+#### `Nop`（枚举值）
+
+```cpp
+Nop = 0
+```
+
+占位，不执行。
+
+#### `Constant`（枚举值）
+
+```cpp
+Constant = 1
+```
+
+vDst = 立即数。
+
+#### `Add`（枚举值）
+
+```cpp
+Add = 2
+```
+
+vDst = vLeft + vRight。
+
+#### `Subtract`（枚举值）
+
+```cpp
+Subtract = 3
+```
+
+vDst = vLeft - vRight。
+
+#### `Multiply`（枚举值）
+
+```cpp
+Multiply = 4
+```
+
+vDst = vLeft × vRight。
+
+#### `Divide`（枚举值）
+
+```cpp
+Divide = 5
+```
+
+vDst = vLeft ÷ vRight。
+
+#### `Negate`（枚举值）
+
+```cpp
+Negate = 6
+```
+
+vDst = -vLeft。
+
+#### `Return`（枚举值）
+
+```cpp
+Return = 7
+```
+
+返回 vLeft。
+
+#### `Jump`（枚举值）
+
+```cpp
+Jump = 8
+```
+
+无条件跳转到 Target。
+
+#### `BranchIfTrue`（枚举值）
+
+```cpp
+BranchIfTrue = 9
+```
+
+vLeft 为真时跳转，否则顺序执行。
+
+#### `BranchIfFalse`（枚举值）
+
+```cpp
+BranchIfFalse = 10
+```
+
+vLeft 为假时跳转，否则顺序执行。
+
+#### `Halt`（枚举值）
+
+```cpp
+Halt = 11
+```
+
+停机。
+
+#### `IrInstruction`（类型）
+
+```cpp
+struct IrInstruction final {
+```
+
+一条三地址指令。
+
+#### `IrInstruction::Op`（字段）
+
+```cpp
+IrOpCode Op = IrOpCode::Nop
+```
+
+操作码。
+
+#### `IrInstruction::Destination`（字段）
+
+```cpp
+UInt32 Destination
+```
+
+目标虚拟寄存器。
+
+#### `IrInstruction::Left`（字段）
+
+```cpp
+UInt32 Left
+```
+
+左操作数。
+
+#### `IrInstruction::Right`（字段）
+
+```cpp
+UInt32 Right
+```
+
+右操作数。
+
+#### `IrInstruction::Immediate`（字段）
+
+```cpp
+Float64 Immediate = 0.0
+```
+
+立即数（Constant 使用）。
+
+#### `IrInstruction::Target`（字段）
+
+```cpp
+Int32 Target = -1
+```
+
+跳转目标（-1 表示未回填）。
+
+#### `IrBuilder`（类型）
+
+```cpp
+class IrBuilder final {
+```
+
+三地址 IR 构建器。
+
+#### `IrBuilder::InvalidValue`（字段）
+
+```cpp
+static constexpr UInt32 InvalidValue = 0xFFFFFFFFu
+```
+
+无效虚拟寄存器。
+
+#### `IrBuilder::EmitConstant`（方法）
+
+```cpp
+UInt32 EmitConstant(Float64 value)
+```
+
+发射常量定义。
+
+#### `IrBuilder::EmitBinary`（方法）
+
+```cpp
+UInt32 EmitBinary(IrOpCode op, UInt32 left, UInt32 right)
+```
+
+发射二元运算（常量操作数在构建期折叠）。
+
+#### `IrBuilder::EmitNegate`（方法）
+
+```cpp
+UInt32 EmitNegate(UInt32 value)
+```
+
+发射取负（常量折叠）。
+
+#### `IrBuilder::EmitCopy`（方法）
+
+```cpp
+UInt32 EmitCopy(UInt32 value) noexcept
+```
+
+复制一个值（IR 中直接复用源寄存器）。
+
+#### `IrBuilder::EmitReturn`（方法）
+
+```cpp
+void EmitReturn(UInt32 value)
+```
+
+发射返回。
+
+#### `IrBuilder::EmitHalt`（方法）
+
+```cpp
+void EmitHalt()
+```
+
+发射停机。
+
+#### `IrBuilder::EmitJump`（方法）
+
+```cpp
+SizeType EmitJump()
+```
+
+发射无条件跳转（目标待回填）。
+
+#### `IrBuilder::EmitBranchIfTrue`（方法）
+
+```cpp
+SizeType EmitBranchIfTrue(UInt32 condition)
+```
+
+发射“为真跳转”（目标待回填）。
+
+#### `IrBuilder::EmitBranchIfFalse`（方法）
+
+```cpp
+SizeType EmitBranchIfFalse(UInt32 condition)
+```
+
+发射“为假跳转”（目标待回填）。
+
+#### `IrBuilder::PatchJump`（方法）
+
+```cpp
+bool PatchJump(SizeType index, SizeType target) noexcept
+```
+
+回填跳转目标。
+
+- 返回：下标或目标非法返回 false。
+#### `IrBuilder::EmitCount`（方法）
+
+```cpp
+SizeType EmitCount() const noexcept
+```
+
+指令数。
+
+#### `IrBuilder::ValueCount`（方法）
+
+```cpp
+SizeType ValueCount() const noexcept
+```
+
+虚拟寄存器总数。
+
+#### `IrBuilder::TryGetConstant`（方法）
+
+```cpp
+bool TryGetConstant(UInt32 value, Float64& result) const noexcept
+```
+
+查询某个虚拟寄存器是否为编译期常量。
+
+#### `IrBuilder::Instructions`（方法）
+
+```cpp
+const std::vector<IrInstruction>& Instructions() const noexcept
+```
+
+只读指令序列。
+
+#### `IrBuilder::EliminateDeadCode`（方法）
+
+```cpp
+SizeType EliminateDeadCode()
+```
+
+删除无人使用且无副作用的定义（改为 Nop）。
+
+- 返回：删除的指令数。
+#### `IrBuilder::Dump`（方法）
+
+```cpp
+String Dump() const
+```
+
+文本化 IR（每条指令一行）。
+
+## ASL/CodeDom/IrVerifier.h
+
+#### `IrVerificationReport`（类型）
+
+```cpp
+struct IrVerificationReport final {
+```
+
+IR 校验结果。
+
+#### `IrVerificationReport::Ok`（字段）
+
+```cpp
+bool Ok = true
+```
+
+是否通过。
+
+#### `IrVerificationReport::InvalidIndex`（字段）
+
+```cpp
+SizeType InvalidIndex
+```
+
+第一个非法指令下标（通过时为 0）。
+
+#### `IrVerificationReport::Message`（字段）
+
+```cpp
+String Message
+```
+
+错误消息（通过时为空）。
+
+#### `IrVerifier`（类型）
+
+```cpp
+class IrVerifier final {
+```
+
+IR 校验器与基本块统计。
+
+#### `IrVerifier::IrVerifier`（方法）
+
+```cpp
+IrVerifier()
+```
+
+构造 `IrVerifier`：按参数初始化实例。
+
+#### `IrVerifier::Verify`（方法）
+
+```cpp
+static bool Verify(const std::vector<IrInstruction>& instructions, SizeType valueCount, IrVerificationReport& report)
+```
+
+校验指令序列。
+
+- 参数 `instructions`：指令序列。
+- 参数 `valueCount`：虚拟寄存器总数。
+- 参数 `report`：输出报告。
+- 返回：合法返回 true。
+#### `IrVerifier::CountBasicBlocks`（方法）
+
+```cpp
+static SizeType CountBasicBlocks( const std::vector<IrInstruction>& instructions) noexcept
+```
+
+基本块数（入口：0、跳转目标、终止指令的下一条）。
+
+## ASL/CodeDom/Lexer.h
+
+#### `TokenKind`（类型）
+
+```cpp
+enum class TokenKind : UInt8 {
+```
+
+词法单元种类。
+
+#### `Identifier`（枚举值）
+
+```cpp
+Identifier = 1
+```
+
+标识符。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 2
+```
+
+数字字面量。
+
+#### `String`（枚举值）
+
+```cpp
+String = 3
+```
+
+字符串字面量（含引号）。
+
+#### `Punctuator`（枚举值）
+
+```cpp
+Punctuator = 4
+```
+
+单字符标点。
+
+#### `Comment`（枚举值）
+
+```cpp
+Comment = 5
+```
+
+注释原文。
+
+#### `Invalid`（枚举值）
+
+```cpp
+Invalid = 6
+```
+
+无法归类的字符或未闭合字符串。
+
+#### `End`（枚举值）
+
+```cpp
+End = 7
+```
+
+输入结束。
+
+#### `Token`（类型）
+
+```cpp
+struct Token {
+```
+
+带源码位置的词法单元。
+
+#### `Token::Kind`（字段）
+
+```cpp
+TokenKind Kind = TokenKind::End
+```
+
+种类。
+
+#### `Token::Text`（字段）
+
+```cpp
+String Text
+```
+
+原文。
+
+#### `Token::Line`（字段）
+
+```cpp
+Int64 Line = 1
+```
+
+起始行（从 1 起）。
+
+#### `Token::Column`（字段）
+
+```cpp
+Int64 Column = 1
+```
+
+起始列（从 1 起）。
+
+#### `Lexer`（类型）
+
+```cpp
+class Lexer final {
+```
+
+增量词法分析器。
+
+#### `Lexer::Lexer`（方法）
+
+```cpp
+explicit Lexer(StringView source) noexcept : source_(source)
+```
+
+构造。
+
+#### `Lexer::Next`（方法）
+
+```cpp
+Token Next() noexcept
+```
+
+下一个 token（不含换行空白）。
+
+#### `Lexer::Position`（方法）
+
+```cpp
+SizeType Position() const noexcept
+```
+
+当前字符下标。
+
+#### `TokenStream`（类型）
+
+```cpp
+class TokenStream final {
+```
+
+一次性 token 序列，提供前瞻与期望匹配。
+
+#### `TokenStream::TokenStream`（方法）
+
+```cpp
+explicit TokenStream(StringView source)
+```
+
+构造时完成整段词法分析。
+
+#### `TokenStream::Peek`（方法）
+
+```cpp
+const Token& Peek(SizeType offset = 0) const noexcept
+```
+
+前瞻第 offset 个 token；越界返回 End。
+
+#### `TokenStream::Consume`（方法）
+
+```cpp
+Token Consume() noexcept
+```
+
+消费一个 token；越过 End 后重复返回 End。
+
+#### `TokenStream::Is`（方法）
+
+```cpp
+bool Is(TokenKind kind) const noexcept
+```
+
+当前 token 是否为指定种类。
+
+#### `TokenStream::IsText`（方法）
+
+```cpp
+bool IsText(StringView text) const noexcept
+```
+
+当前 token 文本是否等于 text。
+
+#### `TokenStream::Expect`（方法）
+
+```cpp
+bool Expect(TokenKind kind, Token& out) noexcept
+```
+
+匹配种类；成功则消费并写入 out。
+
+#### `TokenStream::Position`（方法）
+
+```cpp
+SizeType Position() const noexcept
+```
+
+已消费的 token 数。
+
+## ASL/CodeDom/ParameterStructGenerator.h
+
+#### `StructMember`（类型）
+
+```cpp
+struct StructMember final {
+```
+
+结构体成员描述。
+
+#### `StructMember::Type`（字段）
+
+```cpp
+Graphics::Compute::ParameterType Type = Graphics::Compute::ParameterType::Float
+```
+
+参数类型。
+
+#### `StructMember::Name`（字段）
+
+```cpp
+String Name
+```
+
+成员名。
+
+#### `ParameterStructGenerator`（类型）
+
+```cpp
+class ParameterStructGenerator final {
+```
+
+参数结构体镜像生成器。
+
+#### `ParameterStructGenerator::ParameterStructGenerator`（方法）
+
+```cpp
+ParameterStructGenerator()
+```
+
+构造 `ParameterStructGenerator`：按参数初始化实例。
+
+#### `ParameterStructGenerator::GenerateCppMirror`（方法）
+
+```cpp
+static String GenerateCppMirror( Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)
+```
+
+生成 C++ 镜像结构体与偏移断言。
+
+#### `ParameterStructGenerator::GenerateOffsetReport`（方法）
+
+```cpp
+static String GenerateOffsetReport( Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)
+```
+
+生成偏移报告（诊断用）。
+
+## ASL/CodeDom/Preprocessor.h
+
+#### `Preprocessor`（类型）
+
+```cpp
+class Preprocessor final {
+```
+
+C 风格行式预处理器。
+
+#### `Preprocessor::IncludeHandler`（别名）
+
+```cpp
+using IncludeHandler = bool (*)(StringView name, void* context, String& content)
+```
+
+#include 回调：返回 false 表示读取失败。
+
+#### `Preprocessor::SetIncludeHandler`（方法）
+
+```cpp
+void SetIncludeHandler(IncludeHandler handler, void* context) noexcept
+```
+
+设置 #include 回调。
+
+#### `Preprocessor::DefineObject`（方法）
+
+```cpp
+bool DefineObject(StringView name, StringView body)
+```
+
+定义对象宏。
+
+- 参数 `name`：宏名。
+- 参数 `body`：替换体。
+- 返回：名字合法返回 true。
+#### `Preprocessor::DefineFunction`（方法）
+
+```cpp
+bool DefineFunction(StringView name, StringView parameters, StringView body)
+```
+
+定义函数宏。
+
+- 参数 `name`：宏名。
+- 参数 `parameters`：逗号分隔的参数名。
+- 参数 `body`：替换体。
+- 返回：名字与参数合法返回 true。
+#### `Preprocessor::Undefine`（方法）
+
+```cpp
+bool Undefine(StringView name)
+```
+
+删除宏定义。
+
+#### `Preprocessor::IsDefined`（方法）
+
+```cpp
+bool IsDefined(StringView name) const noexcept
+```
+
+宏是否已定义。
+
+#### `Preprocessor::MacroCount`（方法）
+
+```cpp
+SizeType MacroCount() const noexcept
+```
+
+宏数量。
+
+#### `Preprocessor::Process`（方法）
+
+```cpp
+bool Process(StringView source, String& output, String& error)
+```
+
+处理一段源码。
+
+- 参数 `source`：源码文本。
+- 参数 `output`：输出文本。
+- 参数 `error`：失败原因。
+- 返回：成功返回 true。
+## ASL/CodeDom/ShaderDiagnostic.h
+
+#### `ShaderDiagnosticSeverity`（类型）
+
+```cpp
+enum class ShaderDiagnosticSeverity : UInt8 {
+```
+
+诊断级别。
+
+#### `Information`（枚举值）
+
+```cpp
+Information = 0
+```
+
+提示。
+
+#### `Warning`（枚举值）
+
+```cpp
+Warning = 1
+```
+
+警告。
+
+#### `Error`（枚举值）
+
+```cpp
+Error = 2
+```
+
+错误。
+
+#### `ShaderDiagnosticEntry`（类型）
+
+```cpp
+struct ShaderDiagnosticEntry final {
+```
+
+一条着色器诊断。
+
+#### `ShaderDiagnosticEntry::Severity`（字段）
+
+```cpp
+ShaderDiagnosticSeverity Severity = ShaderDiagnosticSeverity::Information
+```
+
+级别。
+
+#### `ShaderDiagnosticEntry::Code`（字段）
+
+```cpp
+UInt32 Code
+```
+
+诊断码。
+
+#### `ShaderDiagnosticEntry::File`（字段）
+
+```cpp
+String File
+```
+
+来源文件。
+
+#### `ShaderDiagnosticEntry::Line`（字段）
+
+```cpp
+UInt32 Line
+```
+
+行号。
+
+#### `ShaderDiagnosticEntry::Column`（字段）
+
+```cpp
+UInt32 Column
+```
+
+列号。
+
+#### `ShaderDiagnosticSink`（类型）
+
+```cpp
+class ShaderDiagnosticSink final {
+```
+
+诊断收集器。
+
+#### `ShaderDiagnosticSink::MaximumDiagnostics`（字段）
+
+```cpp
+static constexpr SizeType MaximumDiagnostics = 32
+```
+
+最大诊断条数。
+
+#### `ShaderDiagnosticSink::ShaderDiagnosticSink`（方法）
+
+```cpp
+ShaderDiagnosticSink()
+```
+
+构造 `ShaderDiagnosticSink`：按参数初始化实例。
+
+#### `ShaderDiagnosticSink::Add`（方法）
+
+```cpp
+bool Add(ShaderDiagnosticSeverity severity, UInt32 code, StringView file, UInt32 line, UInt32 column) noexcept
+```
+
+添加一条诊断；重复或满表时返回 false。
+
+#### `ShaderDiagnosticSink::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+诊断条数。
+
+#### `ShaderDiagnosticSink::CountOf`（方法）
+
+```cpp
+SizeType CountOf(ShaderDiagnosticSeverity severity) const noexcept
+```
+
+指定级别的条数。
+
+#### `ShaderDiagnosticSink::HasErrors`（方法）
+
+```cpp
+bool HasErrors() const noexcept
+```
+
+是否有错误。
+
+#### `ShaderDiagnosticSink::At`（方法）
+
+```cpp
+const ShaderDiagnosticEntry* At(SizeType index) const noexcept
+```
+
+第 index 条（越界返回 nullptr）。
+
+#### `ShaderDiagnosticSink::UniqueCount`（方法）
+
+```cpp
+SizeType UniqueCount() const noexcept
+```
+
+去重后的条数（Add 已去重，此函数用于诊断状态确认）。
+
+#### `ShaderDiagnosticSink::Format`（方法）
+
+```cpp
+String Format(SizeType index) const
+```
+
+格式化为 `file:line:col: severity E####: message ####`。
+
+#### `ShaderDiagnosticSink::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空。
+
+## ASL/CodeDom/SourceGenerator.h
+
+#### `FieldDescriptor`（类型）
+
+```cpp
+struct FieldDescriptor final {
+```
+
+字段描述：类型与名字。
+
+#### `FieldDescriptor::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型。
+
+#### `FieldDescriptor::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `StructDescriptor`（类型）
+
+```cpp
+struct StructDescriptor final {
+```
+
+结构体描述。
+
+#### `StructDescriptor::Name`（字段）
+
+```cpp
+String Name
+```
+
+结构体名。
+
+#### `StructDescriptor::Fields`（字段）
+
+```cpp
+std::vector<FieldDescriptor> Fields
+```
+
+字段列表。
+
+#### `EnumDescriptor`（类型）
+
+```cpp
+struct EnumDescriptor final {
+```
+
+枚举描述。
+
+#### `EnumDescriptor::Name`（字段）
+
+```cpp
+String Name
+```
+
+枚举名。
+
+#### `EnumDescriptor::Values`（字段）
+
+```cpp
+std::vector<String> Values
+```
+
+枚举值名列表。
+
+#### `SourceGenerator`（类型）
+
+```cpp
+class SourceGenerator final {
+```
+
+确定性 C++ 源码片段生成器。
+
+#### `SourceGenerator::SourceGenerator`（方法）
+
+```cpp
+SourceGenerator()
+```
+
+构造 `SourceGenerator`：按参数初始化实例。
+
+#### `SourceGenerator::GenerateStruct`（方法）
+
+```cpp
+static String GenerateStruct(const StructDescriptor& descriptor)
+```
+
+生成 struct 声明（字段默认初始化为空）。
+
+#### `SourceGenerator::GenerateEnumMapping`（方法）
+
+```cpp
+static String GenerateEnumMapping(const EnumDescriptor& descriptor)
+```
+
+生成枚举值到 const char* 的映射函数。
+
+#### `SourceGenerator::GenerateEquality`（方法）
+
+```cpp
+static String GenerateEquality(const StructDescriptor& descriptor)
+```
+
+生成逐字段相等的 operator==。
+
+#### `SourceGenerator::GenerateForwardDeclarations`（方法）
+
+```cpp
+static String GenerateForwardDeclarations(const std::vector<String>& names)
+```
+
+生成一组 struct 前向声明。
+
+- 参数 `names`：类型名列表；空名跳过。
+## ASL/CodeDom/StructuredBufferGenerator.h
+
+#### `StructuredBufferLanguage`（类型）
+
+```cpp
+enum class StructuredBufferLanguage : UInt8 {
+```
+
+目标着色器语言（与 ComputeShaderLanguage 的取值一致）。
+
+#### `Hlsl`（枚举值）
+
+```cpp
+Hlsl = 0
+```
+
+HLSL cbuffer。
+
+#### `Glsl`（枚举值）
+
+```cpp
+Glsl = 1
+```
+
+GLSL uniform block。
+
+#### `Wgsl`（枚举值）
+
+```cpp
+Wgsl = 2
+```
+
+WGSL struct。
+
+#### `StructuredBufferGenerator`（类型）
+
+```cpp
+class StructuredBufferGenerator final {
+```
+
+着色器端结构体生成器。
+
+#### `StructuredBufferGenerator::StructuredBufferGenerator`（方法）
+
+```cpp
+StructuredBufferGenerator()
+```
+
+构造 `StructuredBufferGenerator`：按参数初始化实例。
+
+#### `StructuredBufferGenerator::Generate`（方法）
+
+```cpp
+static String Generate(StructuredBufferLanguage language, Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)
+```
+
+生成结构体声明。
+
+## ASL/CodeDom/UiMarkup.h
+
+#### `UiMarkupDiagnostic`（类型）
+
+```cpp
+struct UiMarkupDiagnostic final {
+```
+
+标记解析 / 生成诊断。
+
+#### `UiMarkupDiagnostic::Message`（字段）
+
+```cpp
+String Message
+```
+
+错误消息。
+
+#### `UiMarkupDiagnostic::Line`（字段）
+
+```cpp
+Int64 Line = 1
+```
+
+源码行（1 起）。
+
+#### `UiMarkupDiagnostic::Column`（字段）
+
+```cpp
+Int64 Column = 1
+```
+
+源码列（1 起）。
+
+#### `UiMarkupDocument`（类型）
+
+```cpp
+struct UiMarkupDocument final {
+```
+
+构建结果：控件树 + 名字索引。
+
+#### `UiMarkupDocument::Root`（字段）
+
+```cpp
+std::unique_ptr<Graphics::Ui::UiElement> Root
+```
+
+根控件。
+
+#### `UiMarkupDocument::Names`（字段）
+
+```cpp
+std::vector<std::pair<String, Graphics::Ui::UiElement*>> Names
+```
+
+name 属性到控件的索引。
+
+#### `UiMarkupDocument::Find`（方法）
+
+```cpp
+Graphics::Ui::UiElement* Find(StringView name) const noexcept
+```
+
+按名字查找控件。
+
+#### `UiMarkup`（类型）
+
+```cpp
+class UiMarkup final {
+```
+
+标记语言解析与代码生成。
+
+#### `UiMarkup::Build`（方法）
+
+```cpp
+static bool Build(StringView source, UiMarkupDocument& document, UiMarkupDiagnostic& diagnostic)
+```
+
+解析并构建实时控件树。
+
+#### `UiMarkup::GenerateCpp`（方法）
+
+```cpp
+static bool GenerateCpp(StringView source, String& code, UiMarkupDiagnostic& diagnostic)
+```
+
+解析并生成等价 C++ 初始化代码。

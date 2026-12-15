@@ -1,0 +1,67 @@
+#pragma once
+
+// ============================================================================
+//  ASL/Formats/Formats.h
+//  Formats 门类汇总头（对应 System.Formats.*）
+//
+//    * Tar.h  —— TarEntry / TarWriter / TarReader（USTAR + PAX + GNU 长名）
+//    * Cbor.h —— CborWriter / CborReader（RFC 8949）
+//    * MessagePack.h —— MessagePackWriter / MessagePackReader（含 TimeStamp 扩展）
+//    * Nrbf.h —— NrbfDecoder（BinaryFormatter 的 NRBF 对象图）
+//    * Toml.h —— TOML 1.0 解析器（Parse / Document / Table / Value）
+//    * Bson.h —— BSON 1.1 编解码（JsonValue / JsonNode 互通 + ObjectId）
+//    * Yaml.h —— YAML 1.2 子集解析（块/流/锚点/块标量 → JsonValue）
+//    * PropertyList.h —— Apple plist（XML 与二进制 bplist00 双向读写）
+//
+//  与 .NET 的对应关系
+//  --------------------------------------------------------------------------
+//    System.Formats.Tar.TarEntry   → Formats::TarEntry
+//    System.Formats.Tar.TarWriter  → Formats::TarWriter
+//    System.Formats.Tar.TarReader  → Formats::TarReader
+//    System.Formats.Cbor.CborWriter → Formats::Cbor::CborWriter
+//    System.Formats.Cbor.CborReader → Formats::Cbor::CborReader
+//    （MongoDB）BSON               → Formats::Bson
+// ============================================================================
+
+#include "Tar.h"
+#include "Cbor.h"
+#include "Asn1.h"
+#include "MessagePack.h"
+#include "Nrbf.h"
+#include "Toml.h"
+#include "Bson.h"
+#include "PropertyList.h"
+#include "Yaml.h"
+#include "AsciiTable.h"
+#include "Csv.h"
+#include "Ini.h"
+#include "EnvFile.h"
+#include "ProtobufWire.h"
+#include "Bencode.h"
+#include "Barcode.h"
+#include "Markdown.h"
+#include "PdfWriter.h"
+#include "Semver.h"
+#include "QrCode.h"
+#include "TorrentFile.h"
+#include "MimeMultipart.h"
+#include "AvroBinary.h"
+#include "VCard.h"
+#include "SubRip.h"
+#include "WebVtt.h"
+#include "SubStationAlpha.h"
+#include "Sdp.h"
+#include "M3u.h"
+#include "Pcap.h"
+#include "StlMesh.h"
+#include "ObjModel.h"
+#include "ElfFile.h"
+#include "MidiFile.h"
+#include "GlbFile.h"
+#include "Dds.h"
+#include "Ebml.h"
+#include "OggPage.h"
+#include "FlacMetadata.h"
+#include "IccProfile.h"
+#include "ApeTag.h"
+#include "MatroskaInfo.h"

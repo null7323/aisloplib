@@ -1,0 +1,6854 @@
+# ASL API 参考 · Scripting
+
+> 本页由 `tools/ApiDocGen.py` 从源码 XML 注释自动生成，请勿手工编辑。
+
+| 指标 | 数量 |
+|---|---:|
+| 头文件 | 24 |
+| 类型 / 别名 | 82 |
+| 方法 / 函数 | 446 |
+| 字段 | 106 |
+| 枚举值 | 120 |
+| 符号总数 | 754 |
+| 已文档化 | 754 |
+
+## 头文件
+
+- `ASL/Scripting/BrainfuckInterpreter.h`
+- `ASL/Scripting/Bytecode.h`
+- `ASL/Scripting/BytecodeMetrics.h`
+- `ASL/Scripting/BytecodeVerifier.h`
+- `ASL/Scripting/ChunkCompactor.h`
+- `ASL/Scripting/CronBridge.h`
+- `ASL/Scripting/Disassembler.h`
+- `ASL/Scripting/EventLoop.h`
+- `ASL/Scripting/GraphicsBinding.h`
+- `ASL/Scripting/HostBindings.h`
+- `ASL/Scripting/HotPath.h`
+- `ASL/Scripting/JavaScriptCompiler.h`
+- `ASL/Scripting/LuaCompiler.h`
+- `ASL/Scripting/NameTable.h`
+- `ASL/Scripting/NativeBinding.h`
+- `ASL/Scripting/NativeInterop.h`
+- `ASL/Scripting/Optimizer.h`
+- `ASL/Scripting/Promise.h`
+- `ASL/Scripting/RegisterAllocator.h`
+- `ASL/Scripting/ScriptEngine.h`
+- `ASL/Scripting/ScriptValue.h`
+- `ASL/Scripting/Scripting.h`
+- `ASL/Scripting/TypedScript.h`
+- `ASL/Scripting/VirtualMachine.h`
+
+## ASL/Scripting/BrainfuckInterpreter.h
+
+#### `BrainfuckResult`（类型）
+
+```cpp
+struct BrainfuckResult {
+```
+
+Brainfuck 执行结果。
+
+#### `BrainfuckResult::Success`（字段）
+
+```cpp
+bool Success = false
+```
+
+是否成功。
+
+#### `BrainfuckResult::OutputChecksum`（字段）
+
+```cpp
+UInt64 OutputChecksum
+```
+
+输出字节校验和。
+
+#### `BrainfuckResult::OutputCount`（字段）
+
+```cpp
+SizeType OutputCount
+```
+
+输出字节数。
+
+#### `BrainfuckResult::Output`（字段）
+
+```cpp
+String Output
+```
+
+输出文本（最多 1 MiB，超出后只累计校验和）。
+
+#### `BrainfuckResult::Steps`（字段）
+
+```cpp
+SizeType Steps
+```
+
+执行指令数。
+
+#### `BrainfuckInterpreter`（类型）
+
+```cpp
+class BrainfuckInterpreter final {
+```
+
+Brainfuck 解释器。
+
+#### `BrainfuckInterpreter::BrainfuckInterpreter`（方法）
+
+```cpp
+BrainfuckInterpreter()
+```
+
+构造 `BrainfuckInterpreter`：按参数初始化实例。
+
+#### `BrainfuckInterpreter::Run`（方法）
+
+```cpp
+static BrainfuckResult Run(StringView program, StringView input)
+```
+
+执行一段程序。
+
+- 参数 `program`：程序文本。
+- 参数 `input`：输入文本。
+- 返回：执行结果。
+## ASL/Scripting/Bytecode.h
+
+#### `OpCode`（类型）
+
+```cpp
+enum class OpCode : UInt8 {
+```
+
+字节码操作码。
+
+#### `Constant`（枚举值）
+
+```cpp
+Constant = 0
+```
+
+压入常量（A 为常量下标）。
+
+#### `Undefined`（枚举值）
+
+```cpp
+Undefined
+```
+
+压入 undefined。
+
+#### `Null`（枚举值）
+
+```cpp
+Null
+```
+
+压入 null。
+
+#### `True`（枚举值）
+
+```cpp
+True
+```
+
+压入 true。
+
+#### `False`（枚举值）
+
+```cpp
+False
+```
+
+压入 false。
+
+#### `Dup`（枚举值）
+
+```cpp
+Dup
+```
+
+复制栈顶值。
+
+#### `Pop`（枚举值）
+
+```cpp
+Pop
+```
+
+弹出栈顶。
+
+#### `GetGlobal`（枚举值）
+
+```cpp
+GetGlobal
+```
+
+读全局（A 为名字常量下标）。
+
+#### `SetGlobal`（枚举值）
+
+```cpp
+SetGlobal
+```
+
+写全局（A 为名字常量下标，保留值）。
+
+#### `SetGlobalDiscard`（枚举值）
+
+```cpp
+SetGlobalDiscard
+```
+
+写全局并弹出值（后缀更新用）。
+
+#### `GetLocal`（枚举值）
+
+```cpp
+GetLocal
+```
+
+读局部槽（A 为槽号）。
+
+#### `GetCapture`（枚举值）
+
+```cpp
+GetCapture
+```
+
+读闭包捕获槽（A 为闭包环境槽号）。
+
+#### `GetLocalCapture`（枚举值）
+
+```cpp
+GetLocalCapture
+```
+
+读当前调用的逃逸局部槽（A 为局部环境槽号）。
+
+#### `SetCapture`（枚举值）
+
+```cpp
+SetCapture
+```
+
+写闭包捕获槽（A 为闭包环境槽号，保留值）。
+
+#### `SetLocalCapture`（枚举值）
+
+```cpp
+SetLocalCapture
+```
+
+写当前调用的逃逸局部槽（A 为局部环境槽号，保留值）。
+
+#### `SetCaptureDiscard`（枚举值）
+
+```cpp
+SetCaptureDiscard
+```
+
+写闭包捕获槽并弹出值。
+
+#### `SetLocalCaptureDiscard`（枚举值）
+
+```cpp
+SetLocalCaptureDiscard
+```
+
+写当前调用的逃逸局部槽并弹出值。
+
+#### `SetLocal`（枚举值）
+
+```cpp
+SetLocal
+```
+
+写局部槽（A 为槽号，保留值）。
+
+#### `SetLocalDiscard`（枚举值）
+
+```cpp
+SetLocalDiscard
+```
+
+写局部槽并弹出值（后缀更新用）。
+
+#### `IncLocal`（枚举值）
+
+```cpp
+IncLocal
+```
+
+局部槽自增/自减（A 为槽号，B 为增量，负值表示减），不改变操作数栈。
+
+- 说明：由优化器把 `GetLocal a; Constant 1; Add|Sub; SetLocalDiscard a` 这段四连融合而来，是循环增量最常见的形态。B>0 走 Add 语义 （字符串左值按拼接处理），B<0 走减法语义，与原地字节码完全等价。
+#### `IncField`（枚举值）
+
+```cpp
+IncField
+```
+
+属性自增/自减（A 为名字 ID，B 低位为方向、次低位为前后缀）。
+
+- 说明：栈上只需要 target：`o.x++` 编译成 GetLocal o; IncField，读取、加减、 写回合并成一条。B 的 bit0 为 1 表示自减，bit1 为 1 表示后缀 （返回旧值）。语义按 JS：先 ToNumber 再加一，结果写回属性。
+#### `IncFieldDiscard`（枚举值）
+
+```cpp
+IncFieldDiscard
+```
+
+属性自增并丢弃结果（语句级 `o.x++`）。
+
+#### `IncIndex`（枚举值）
+
+```cpp
+IncIndex
+```
+
+下标自增/自减（B 低位为方向、次低位为前后缀）。
+
+- 说明：栈上需要 target 与 index：`a[i]++` 编译成 GetLocal a; GetLocal i; IncIndex。 编码与语义同 IncField，且 target / index 只求值一次。
+#### `IncIndexDiscard`（枚举值）
+
+```cpp
+IncIndexDiscard
+```
+
+下标自增并丢弃结果（语句级 `a[i]++`）。
+
+#### `AddLocalLocal`（枚举值）
+
+```cpp
+AddLocalLocal
+```
+
+局部槽算术写回：dst = lhs + rhs（A 为目标槽，B 打包两个源槽）。
+
+- 说明：B 的低 16 位是 rhs、高 16 位是 lhs，因此要求三个槽号都小于 65536。 由优化器把 `GetLocal lhs; GetLocal rhs; Add; SetLocalDiscard dst` 融合而来，覆盖 `s += i` / `c = a + b` 这类循环累加，不改变操作数栈。
+#### `SubLocalLocal`（枚举值）
+
+```cpp
+SubLocalLocal
+```
+
+局部槽算术写回：dst = lhs - rhs。
+
+#### `MulLocalLocal`（枚举值）
+
+```cpp
+MulLocalLocal
+```
+
+局部槽算术写回：dst = lhs * rhs。
+
+#### `CompareLocalConst`（枚举值）
+
+```cpp
+CompareLocalConst
+```
+
+局部槽与常量比较并压入布尔结果。
+
+- 说明：A 为槽号，B 的 bit4..31 为常量下标、bit0..3 为比较种类 （0 Less / 1 LessEqual / 2 Greater / 3 GreaterEqual / 4 Equal / 5 NotEqual / 6 StrictEqual / 7 StrictNotEqual）。 由优化器把 `GetLocal a; Constant c; Less` 三连融合而来， 循环条件因此从四条指令降到两条。
+#### `ModLocalConst`（枚举值）
+
+```cpp
+ModLocalConst
+```
+
+局部槽与常量取模（A 为槽号，B 为常量下标），栈净效果为压入结果。
+
+- 说明：由优化器把 `GetLocal a; Constant c; Mod` 三连融合而来，是 `a[i % 4]` 这类下标计算的常见形态；语义复用 VM 的 ModuloValues。
+#### `SwitchJump`（枚举值）
+
+```cpp
+SwitchJump
+```
+
+常量 case 跳转表分派（A 为 chunk.SwitchTables 的下标）。
+
+- 说明：所有 case 都是编译期常量时，用一次表查找替代顺序比较链； 目标 IP 存在表里，压缩指令时必须一并重映射。
+#### `JumpIfIndexBeyondLength`（枚举值）
+
+```cpp
+JumpIfIndexBeyondLength
+```
+
+for...of 循环边界检查（A 为退出跳转目标，B 高 16 位为索引槽、低 16 位为数组槽）。
+
+- 说明：把 `GetLocal index; GetLocal array; GetField length; Less; JumpIfFalse` 五连合成一条；仍然**每轮读取 length**，因此循环体内修改数组时 语义不变，只是少 4 次 dispatch 与 4 次栈操作。
+#### `GetField`（枚举值）
+
+```cpp
+GetField
+```
+
+读属性（A 为名字常量下标）。
+
+#### `GetFieldKeep`（枚举值）
+
+```cpp
+GetFieldKeep
+```
+
+读属性但保留 target（复合赋值写回时还要用）。
+
+#### `SetField`（枚举值）
+
+```cpp
+SetField
+```
+
+写属性（A 为名字常量下标，栈为 target,value）。
+
+#### `SetFieldDiscard`（枚举值）
+
+```cpp
+SetFieldDiscard
+```
+
+写属性并丢弃赋值结果（语句级 `o.x = v`）。
+
+#### `GetIndex`（枚举值）
+
+```cpp
+GetIndex
+```
+
+读下标（栈为 target,index）。
+
+#### `GetIndexKeep`（枚举值）
+
+```cpp
+GetIndexKeep
+```
+
+读下标但保留 target 与 index（复合赋值写回时还要用）。
+
+#### `GetIndexLocalLocal`（枚举值）
+
+```cpp
+GetIndexLocalLocal
+```
+
+局部槽下标取值：dst = array[index]。
+
+- 说明：A 为目标槽，B 高 16 位为数组槽、低 16 位为索引槽。由优化器把 `GetLocal array; GetLocal index; GetIndex; SetLocalDiscard dst` 四连 融合而来：直接读写局部窗口，不经过操作数栈。for...of 的每轮取值 因此少 3 次 dispatch 与 3 次栈操作；取值语义完全复用 runtime.GetIndex。
+#### `SetIndex`（枚举值）
+
+```cpp
+SetIndex
+```
+
+写下标（栈为 target,index,value）。
+
+#### `SetIndexDiscard`（枚举值）
+
+```cpp
+SetIndexDiscard
+```
+
+写下标并丢弃赋值结果（语句级 `a[i] = v`）。
+
+#### `DeleteField`（枚举值）
+
+```cpp
+DeleteField
+```
+
+删除属性（A 为名字常量下标，栈为 target，结果压入布尔）。
+
+#### `DeleteIndex`（枚举值）
+
+```cpp
+DeleteIndex
+```
+
+删除下标（栈为 target,index，结果压入布尔；数组置为 undefined）。
+
+#### `HasProperty`（枚举值）
+
+```cpp
+HasProperty
+```
+
+属性存在判定（栈为 target,key，结果压入布尔）。
+
+#### `Add`（枚举值）
+
+```cpp
+Add
+```
+
+加法 / 字符串连接。
+
+#### `Sub`（枚举值）
+
+```cpp
+Sub
+```
+
+减法。
+
+#### `Mul`（枚举值）
+
+```cpp
+Mul
+```
+
+乘法。
+
+#### `Div`（枚举值）
+
+```cpp
+Div
+```
+
+除法。
+
+#### `Mod`（枚举值）
+
+```cpp
+Mod
+```
+
+取余。
+
+#### `FloorDiv`（枚举值）
+
+```cpp
+FloorDiv
+```
+
+Lua 向下取整除法。
+
+#### `Pow`（枚举值）
+
+```cpp
+Pow
+```
+
+幂运算（右操作数为指数）。
+
+#### `BitAnd`（枚举值）
+
+```cpp
+BitAnd
+```
+
+按位与（两侧先按 ToInt32 截断）。
+
+#### `BitOr`（枚举值）
+
+```cpp
+BitOr
+```
+
+按位或。
+
+#### `BitXor`（枚举值）
+
+```cpp
+BitXor
+```
+
+按位异或。
+
+#### `ShiftLeft`（枚举值）
+
+```cpp
+ShiftLeft
+```
+
+左移（移位量按 32 取模）。
+
+#### `ShiftRight`（枚举值）
+
+```cpp
+ShiftRight
+```
+
+算术右移（保留符号位）。
+
+#### `ShiftRightUnsigned`（枚举值）
+
+```cpp
+ShiftRightUnsigned
+```
+
+无符号右移（按 ToUint32 处理左侧）。
+
+#### `BitNot`（枚举值）
+
+```cpp
+BitNot
+```
+
+按位取反（ToInt32 后 ~）。
+
+#### `Neg`（枚举值）
+
+```cpp
+Neg
+```
+
+数值取负。
+
+#### `Not`（枚举值）
+
+```cpp
+Not
+```
+
+逻辑非。
+
+#### `Concat`（枚举值）
+
+```cpp
+Concat
+```
+
+字符串连接（Lua 的 ..）。
+
+#### `Length`（枚举值）
+
+```cpp
+Length
+```
+
+取长度（Lua 的 # / JS 的 length）。
+
+#### `Typeof`（枚举值）
+
+```cpp
+Typeof
+```
+
+typeof。
+
+#### `Equal`（枚举值）
+
+```cpp
+Equal
+```
+
+宽松相等（==）。
+
+#### `NotEqual`（枚举值）
+
+```cpp
+NotEqual
+```
+
+宽松不等（!=）。
+
+#### `StrictEqual`（枚举值）
+
+```cpp
+StrictEqual
+```
+
+严格相等（=== / Lua ==）。
+
+#### `StrictNotEqual`（枚举值）
+
+```cpp
+StrictNotEqual
+```
+
+严格不等（!== / Lua ~=）。
+
+#### `Less`（枚举值）
+
+```cpp
+Less
+```
+
+小于。
+
+#### `LessEqual`（枚举值）
+
+```cpp
+LessEqual
+```
+
+小于等于。
+
+#### `Greater`（枚举值）
+
+```cpp
+Greater
+```
+
+大于。
+
+#### `GreaterEqual`（枚举值）
+
+```cpp
+GreaterEqual
+```
+
+大于等于。
+
+#### `Jump`（枚举值）
+
+```cpp
+Jump
+```
+
+无条件跳转（A 为目标指令下标）。
+
+#### `JumpIfFalse`（枚举值）
+
+```cpp
+JumpIfFalse
+```
+
+弹栈判假则跳转。
+
+#### `JumpIfFalseKeep`（枚举值）
+
+```cpp
+JumpIfFalseKeep
+```
+
+保栈判假则跳转（&& 短路用）。
+
+#### `JumpIfTrueKeep`（枚举值）
+
+```cpp
+JumpIfTrueKeep
+```
+
+保栈判真则跳转（|| 短路用）。
+
+#### `JumpIfNotNullishKeep`（枚举值）
+
+```cpp
+JumpIfNotNullishKeep
+```
+
+栈顶非 null / undefined 时跳转并保留值（?? 与 ?. 用）。
+
+#### `MakeArray`（枚举值）
+
+```cpp
+MakeArray
+```
+
+构造数组（A 为元素个数）。
+
+#### `MakeObject`（枚举值）
+
+```cpp
+MakeObject
+```
+
+构造对象（A 为键值对个数，栈上按 key,value 排列）。
+
+#### `MakeObjectNamed`（枚举值）
+
+```cpp
+MakeObjectNamed
+```
+
+构造具名对象（A 为键值对个数，B 为名字 ID 表在常量池的下标）。
+
+- 说明：对象字面量 `{a: 1, b: 2}` 的键在编译期就已知，因此可以把键驻留成 名字 ID 一并放进常量池（每个 ID 用一个数值常量承载），运行时按 整数比较建字段，既不用构造临时 String 键，也不用做字符串比较。 键 ID 在栈上的布局是 value0, value1, ...（不再压 key）。
+#### `MakeFunction`（枚举值）
+
+```cpp
+MakeFunction
+```
+
+按 chunk 下标注册并压入函数值（A 为下标）。
+
+#### `Call`（枚举值）
+
+```cpp
+Call
+```
+
+调用（A 为实参个数）。
+
+#### `CallMethod`（枚举值）
+
+```cpp
+CallMethod
+```
+
+方法调用（A 为显式实参个数）。 栈布局为 receiver, callee, arg0..argN-1；执行时把 receiver 插到 实参列表首位后按 Call(A+1) 调用，用于 Lua 的 obj:method(args)。
+
+#### `Return`（枚举值）
+
+```cpp
+Return
+```
+
+返回当前帧。
+
+#### `ObjectKeys`（枚举值）
+
+```cpp
+ObjectKeys
+```
+
+枚举键：弹出值，压入键名数组（对象字段名 / 数组下标文本）。
+
+#### `Throw`（枚举值）
+
+```cpp
+Throw
+```
+
+抛出异常（弹出栈顶值）。
+
+#### `PushHandler`（枚举值）
+
+```cpp
+PushHandler
+```
+
+压入异常处理器（A 为 catch 入口指令下标）。
+
+#### `PopHandler`（枚举值）
+
+```cpp
+PopHandler
+```
+
+弹出最近压入的异常处理器。
+
+#### `Halt`（枚举值）
+
+```cpp
+Halt
+```
+
+停机。
+
+#### `Instruction`（类型）
+
+```cpp
+struct Instruction final {
+```
+
+一条定长指令。
+
+#### `Instruction::Op`（字段）
+
+```cpp
+OpCode Op = OpCode::Halt
+```
+
+操作码。
+
+#### `Instruction::A`（字段）
+
+```cpp
+Int32 A
+```
+
+主操作数（常量下标 / 跳转目标 / 槽号 / 个数）。
+
+#### `Instruction::B`（字段）
+
+```cpp
+Int32 B
+```
+
+备用操作数。
+
+#### `ScriptSwitchTable`（类型）
+
+```cpp
+struct ScriptSwitchTable final {
+```
+
+常量 case 的跳转表。
+
+#### `ScriptSwitchTable::SubjectSlot`（字段）
+
+```cpp
+UInt32 SubjectSlot
+```
+
+判别值所在的局部槽。
+
+#### `ScriptSwitchTable::Keys`（字段）
+
+```cpp
+std::vector<ScriptValue> Keys
+```
+
+case 常量（与 Targets 一一对应）。
+
+#### `ScriptSwitchTable::Targets`（字段）
+
+```cpp
+std::vector<Int32> Targets
+```
+
+命中后跳转的指令下标。
+
+#### `ScriptSwitchTable::DefaultTarget`（字段）
+
+```cpp
+Int32 DefaultTarget = -1
+```
+
+无命中时的跳转目标。
+
+#### `ScriptSwitchTable::SortedByNumber`（字段）
+
+```cpp
+bool SortedByNumber = false
+```
+
+Keys 是否全为数值且已按升序排序（可用二分查找）。
+
+#### `ScriptChunk`（类型）
+
+```cpp
+struct ScriptChunk final {
+```
+
+一段字节码（顶层脚本或一个函数体）。
+
+#### `ScriptChunk::Name`（字段）
+
+```cpp
+String Name
+```
+
+名字（顶层为 <main>）。
+
+#### `ScriptChunk::Constants`（字段）
+
+```cpp
+Collections::List<ScriptValue> Constants
+```
+
+常量池。
+
+#### `ScriptChunk::Code`（字段）
+
+```cpp
+Collections::List<Instruction> Code
+```
+
+指令流。
+
+#### `ScriptChunk::ParameterCount`（字段）
+
+```cpp
+UInt32 ParameterCount
+```
+
+形参个数。
+
+#### `ScriptChunk::LocalCount`（字段）
+
+```cpp
+UInt32 LocalCount
+```
+
+局部槽总数。
+
+#### `ScriptChunk::CaptureCount`（字段）
+
+```cpp
+UInt32 CaptureCount
+```
+
+闭包环境中捕获变量的数量。
+
+#### `ScriptChunk::LocalEnvironmentCount`（字段）
+
+```cpp
+UInt32 LocalEnvironmentCount
+```
+
+字段 `LocalEnvironmentCount`：保存所属类型的状态。
+
+#### `ScriptChunk::LocalCaptureSlots`（字段）
+
+```cpp
+std::vector<Int32> LocalCaptureSlots
+```
+
+被闭包捕获的局部槽到环境槽的映射，-1 表示未提升。
+
+#### `ScriptChunk::ObjectKeys`（字段）
+
+```cpp
+std::vector<UInt32> ObjectKeys
+```
+
+对象字面量的键 ID 表集合。
+
+- 说明：每个对象字面量占一段连续的 ID，`MakeObjectNamed` 的 B 操作数是 段起点。键在编译期就确定，运行时不构造字符串也不做名字比较。
+#### `ScriptChunk::Captures`（字段）
+
+```cpp
+std::vector<ScriptCapture> Captures
+```
+
+字段 `Captures`：保存所属类型的状态。
+
+#### `ScriptChunk::SwitchTables`（字段）
+
+```cpp
+std::vector<ScriptSwitchTable> SwitchTables
+```
+
+switch 跳转表（下标由 SwitchJump 的 A 引用）。
+
+#### `ScriptDiagnostic`（类型）
+
+```cpp
+struct ScriptDiagnostic final {
+```
+
+编译 / 运行诊断。
+
+#### `ScriptDiagnostic::Line`（字段）
+
+```cpp
+Int32 Line = 1
+```
+
+行号（1 基）。
+
+#### `ScriptDiagnostic::Column`（字段）
+
+```cpp
+Int32 Column = 1
+```
+
+列号（1 基）。
+
+#### `ScriptDiagnostic::Message`（字段）
+
+```cpp
+String Message
+```
+
+消息。
+
+#### `ScriptModule`（类型）
+
+```cpp
+struct ScriptModule final {
+```
+
+编译产物：可缓存、可重复执行。
+
+#### `ScriptModule::Chunks`（字段）
+
+```cpp
+Collections::List<ScriptChunk> Chunks
+```
+
+字节码块（下标 0 为顶层）。
+
+#### `ScriptModule::Success`（字段）
+
+```cpp
+bool Success = false
+```
+
+是否编译成功。
+
+#### `ScriptModule::LuaSemantics`（字段）
+
+```cpp
+bool LuaSemantics = false
+```
+
+是否使用 Lua 运行时语义（真值、取模、整除）。
+
+#### `ScriptModule::Diagnostics`（字段）
+
+```cpp
+Collections::List<ScriptDiagnostic> Diagnostics
+```
+
+诊断列表。
+
+#### `ScriptModule::Names`（字段）
+
+```cpp
+ScriptNameTable Names
+```
+
+模块级名字驻留表（指令里的名字 ID 指向这里）。
+
+#### `ChunkBuilder`（类型）
+
+```cpp
+class ChunkBuilder final {
+```
+
+Chunk 构造器：常量池、跳转回填、局部变量作用域。
+
+#### `ChunkBuilder::ChunkBuilder`（方法）
+
+```cpp
+explicit ChunkBuilder(ScriptChunk& target, ScriptNameTable* moduleNames) : chunk(target), names(moduleNames)
+```
+
+绑定到目标 chunk。
+
+- 参数 `target`：目标字节码块。
+#### `ChunkBuilder::Chunk`（方法）
+
+```cpp
+ScriptChunk& Chunk() const noexcept
+```
+
+目标 chunk。
+
+- 返回：字节码块引用。
+#### `ChunkBuilder::Emit`（方法）
+
+```cpp
+SizeType Emit(OpCode op, Int32 a = 0, Int32 b = 0)
+```
+
+追加一条指令。
+
+- 参数 `op`：操作码。
+- 参数 `a`：主操作数。
+- 参数 `b`：备用操作数。
+- 返回：指令下标。
+#### `ChunkBuilder::AddConstant`（方法）
+
+```cpp
+Int32 AddConstant(const ScriptValue& value)
+```
+
+加入常量（相同类型与值复用已有下标）。
+
+- 参数 `value`：常量值。
+- 返回：常量下标。
+- 说明：去重有两个作用：常量池不会因为同一个字面量反复出现而膨胀； 更重要的是让「相同的常量」在字节码里具有相同操作数，优化器才能 判定两段子序列完全一致（例如 `a[i % 4] = a[i % 4] + 1` 里的两处 i%4）。 数组 / 对象 / 函数常量带句柄，不参与去重。
+#### `ChunkBuilder::SameConstant`（方法）
+
+```cpp
+static bool SameConstant(const ScriptValue& left, const ScriptValue& right) noexcept
+```
+
+两个常量是否可视为同一项。
+
+- 参数 `left`：左常量。
+- 参数 `right`：右常量。
+- 返回：类型与值都相同时 true。
+#### `ChunkBuilder::AddName`（方法）
+
+```cpp
+Int32 AddName(const std::string& name)
+```
+
+加入名字字符串常量。
+
+- 参数 `name`：名字。
+- 返回：常量下标。
+#### `ChunkBuilder::InternName`（方法）
+
+```cpp
+UInt32 InternName(const std::string& name)
+```
+
+把名字驻留成 ID（供对象字面量的键使用）。
+
+- 参数 `name`：键名。
+- 返回：名字 ID。
+#### `ChunkBuilder::AppendObjectKeys`（方法）
+
+```cpp
+Int32 AppendObjectKeys(const std::vector<UInt32>& keys)
+```
+
+把一组键 ID 追加到 chunk 的键表，返回起始下标。
+
+- 参数 `keys`：键 ID 列表。
+- 返回：起始下标；空列表返回 0。
+#### `ChunkBuilder::Offset`（方法）
+
+```cpp
+Int32 Offset() const noexcept
+```
+
+当前指令数（回填目标用）。
+
+- 返回：下一条指令的下标。
+#### `ChunkBuilder::EmitJump`（方法）
+
+```cpp
+Int32 EmitJump(OpCode op)
+```
+
+发射占位跳转指令。
+
+- 参数 `op`：跳转操作码。
+- 返回：待回填的指令下标。
+#### `ChunkBuilder::Patch`（方法）
+
+```cpp
+void Patch(Int32 instruction, Int32 target = -1)
+```
+
+回填跳转目标。
+
+- 参数 `instruction`：占位指令下标。
+- 参数 `target`：目标指令下标，默认当前位置。
+#### `ChunkBuilder::ScopeDepth`（方法）
+
+```cpp
+SizeType ScopeDepth() const noexcept
+```
+
+进入作用域。
+
+#### `ChunkBuilder::BeginScope`（方法）
+
+```cpp
+void BeginScope()
+```
+
+函数 `BeginScope`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ChunkBuilder::EndScope`（方法）
+
+```cpp
+void EndScope()
+```
+
+退出作用域（槽不复用，保证调试期下标稳定）。
+
+#### `ChunkBuilder::DeclareLocal`（方法）
+
+```cpp
+Int32 DeclareLocal(const std::string& name)
+```
+
+声明局部变量。
+
+- 参数 `name`：变量名。
+- 返回：局部槽号。
+#### `ChunkBuilder::ResolveLocal`（方法）
+
+```cpp
+Int32 ResolveLocal(const std::string& name) const noexcept
+```
+
+解析局部变量。
+
+- 参数 `name`：变量名。
+- 返回：局部槽号；未声明返回 -1。
+#### `ChunkBuilder::ReserveLocals`（方法）
+
+```cpp
+void ReserveLocals(UInt32 count)
+```
+
+预留局部槽（函数参数）。
+
+- 参数 `count`：槽数。
+#### `ShareChunk`（方法）
+
+```cpp
+inline Memory::SharedPointer<const ScriptChunk> ShareChunk( const ScriptChunk& body)
+```
+
+把函数体 chunk 包成共享所有权（供 FunctionInfo::Body 使用）。
+
+- 参数 `body`：函数体。
+- 返回：共享指针；拷贝一次 chunk，之后多次调用共享同一份。
+## ASL/Scripting/BytecodeMetrics.h
+
+#### `BytecodeMetricsReport`（类型）
+
+```cpp
+struct BytecodeMetricsReport final {
+```
+
+字节码度量结果。
+
+#### `BytecodeMetricsReport::InstructionCount`（字段）
+
+```cpp
+SizeType InstructionCount
+```
+
+指令总数。
+
+#### `BytecodeMetricsReport::BasicBlockCount`（字段）
+
+```cpp
+SizeType BasicBlockCount
+```
+
+基本块数（入口数）。
+
+#### `BytecodeMetricsReport::BranchCount`（字段）
+
+```cpp
+SizeType BranchCount
+```
+
+分支指令数（含 switch 分派）。
+
+#### `BytecodeMetricsReport::BackEdgeCount`（字段）
+
+```cpp
+SizeType BackEdgeCount
+```
+
+带回边的分支指令数。
+
+#### `BytecodeMetricsReport::UnreachableCount`（字段）
+
+```cpp
+SizeType UnreachableCount
+```
+
+不可达指令数。
+
+#### `BytecodeMetricsReport::Histogram`（字段）
+
+```cpp
+UInt32 Histogram[256] = {}
+```
+
+按操作码统计的指令数（下标为 OpCode 值）。
+
+#### `BytecodeMetrics`（类型）
+
+```cpp
+class BytecodeMetrics final {
+```
+
+字节码静态度量器。
+
+#### `BytecodeMetrics::BytecodeMetrics`（方法）
+
+```cpp
+BytecodeMetrics()
+```
+
+构造 `BytecodeMetrics`：按参数初始化实例。
+
+#### `BytecodeMetrics::IsJump`（方法）
+
+```cpp
+static bool IsJump(OpCode op) noexcept
+```
+
+是否为带 A 目标的条件/无条件跳转。
+
+#### `BytecodeMetrics::Analyze`（方法）
+
+```cpp
+static bool Analyze(const ScriptChunk& chunk, BytecodeMetricsReport& report)
+```
+
+分析一个字节码块。
+
+- 参数 `chunk`：字节码块。
+- 参数 `report`：输出度量。
+- 返回：结构合法返回 true。
+#### `BytecodeMetrics::Analyze`（方法）
+
+```cpp
+static bool Analyze(const ScriptModule& module, BytecodeMetricsReport& report)
+```
+
+分析整个模块并把各 chunk 的度量累加到一份报告。
+
+- 参数 `module`：编译产物。
+- 参数 `report`：输出度量。
+- 返回：至少一个 chunk 且全部结构合法返回 true。
+#### `BytecodeMetrics::Count`（方法）
+
+```cpp
+static UInt32 Count(const BytecodeMetricsReport& report, OpCode op) noexcept
+```
+
+某操作码在直方图中的出现次数。
+
+- 参数 `report`：度量报告。
+- 参数 `op`：操作码。
+- 返回：出现次数。
+#### `BytecodeMetrics::Hottest`（方法）
+
+```cpp
+static OpCode Hottest(const BytecodeMetricsReport& report) noexcept
+```
+
+出现次数最多的操作码（并列取枚举值较小者）。
+
+- 参数 `report`：度量报告。
+- 返回：最常见的操作码；直方图为空时返回 Halt。
+## ASL/Scripting/BytecodeVerifier.h
+
+#### `BytecodeVerifier`（类型）
+
+```cpp
+class BytecodeVerifier final {
+```
+
+类型 `BytecodeVerifier`：职责与用法见下列公开成员。
+
+#### `BytecodeVerifier::BytecodeVerifier`（方法）
+
+```cpp
+BytecodeVerifier()
+```
+
+构造 `BytecodeVerifier`：按参数初始化实例。
+
+#### `BytecodeVerifier::Verify`（方法）
+
+```cpp
+static bool Verify(const ScriptModule& module, std::string& error)
+```
+
+函数 `Verify`：按参数完成对应操作。
+
+- 参数 `module`：输入参数 `module`。
+- 参数 `error`：输入参数 `error`。
+- 返回：操作结果。
+## ASL/Scripting/ChunkCompactor.h
+
+#### `ChunkCompactionReport`（类型）
+
+```cpp
+struct ChunkCompactionReport final {
+```
+
+单次压缩报告。
+
+#### `ChunkCompactionReport::Before`（字段）
+
+```cpp
+SizeType Before
+```
+
+压缩前指令数。
+
+#### `ChunkCompactionReport::After`（字段）
+
+```cpp
+SizeType After
+```
+
+压缩后指令数。
+
+#### `ChunkCompactionReport::Removed`（字段）
+
+```cpp
+SizeType Removed
+```
+
+移除的不可达指令数。
+
+#### `ChunkCompactor`（类型）
+
+```cpp
+class ChunkCompactor final {
+```
+
+字节码压缩器。
+
+#### `ChunkCompactor::ChunkCompactor`（方法）
+
+```cpp
+ChunkCompactor()
+```
+
+构造 `ChunkCompactor`：按参数初始化实例。
+
+#### `ChunkCompactor::Compact`（方法）
+
+```cpp
+static bool Compact(ScriptChunk& chunk, ChunkCompactionReport& report)
+```
+
+压缩一个字节码块。
+
+- 参数 `chunk`：目标字节码块。
+- 参数 `report`：输出报告。
+- 返回：结构合法返回 true；失败时 chunk 不被修改。
+#### `ChunkCompactor::CompactModule`（方法）
+
+```cpp
+static bool CompactModule(ScriptModule& module, SizeType& removedTotal)
+```
+
+压缩模块内所有字节码块。
+
+- 参数 `module`：编译产物。
+- 参数 `removedTotal`：输出总移除数。
+- 返回：全部 chunk 合法返回 true。
+## ASL/Scripting/CronBridge.h
+
+#### `ScriptCronBridge`（类型）
+
+```cpp
+class ScriptCronBridge final {
+```
+
+Cron → 脚本回调桥接器。
+
+#### `ScriptCronBridge::ScriptCronBridge`（方法）
+
+```cpp
+explicit ScriptCronBridge(ScriptEventLoop& loop) : loop_(loop)
+```
+
+构造桥接器。
+
+- 参数 `loop`：微任务入队目标（派发/错误统计复用它；回调经 loop 绑定的引擎派发）。
+#### `ScriptCronBridge::ScriptCronBridge`（方法）
+
+```cpp
+ScriptCronBridge(const ScriptCronBridge&)
+```
+
+构造 `ScriptCronBridge`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const ScriptCronBridge&`。
+#### `ScriptCronBridge::operator`（方法）
+
+```cpp
+ScriptCronBridge& operator=(const ScriptCronBridge&)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `const ScriptCronBridge&`。
+- 返回：操作结果。
+#### `ScriptCronBridge::AddJob`（方法）
+
+```cpp
+SizeType AddJob(StringView cronText, ScriptValue callback, const Time::DateTime& startFrom, StringView name = StringView())
+```
+
+注册定时规则。
+
+- 参数 `cronText`：5 或 6 段 Cron 表达式（非法抛异常）。
+- 参数 `callback`：到期时调用的脚本回调（必须可调用）。
+- 参数 `startFrom`：游标起点：只触发**严格晚于**它的时刻。
+- 参数 `name`：规则名（可为空）。
+- 返回：规则编号（CancelJob / LastFiredAt 用）。
+#### `ScriptCronBridge::CancelJob`（方法）
+
+```cpp
+bool CancelJob(SizeType index)
+```
+
+取消规则（不再产生新触发；编号保持不变）。
+
+- 参数 `index`：AddJob 返回的编号。
+- 返回：是否取消了活跃规则。
+#### `ScriptCronBridge::JobCount`（方法）
+
+```cpp
+SizeType JobCount() const noexcept
+```
+
+活跃规则数。
+
+#### `ScriptCronBridge::NameAt`（方法）
+
+```cpp
+const String& NameAt(SizeType index) const noexcept
+```
+
+规则名。
+
+#### `ScriptCronBridge::LastFiredAt`（方法）
+
+```cpp
+const Time::DateTime& LastFiredAt(SizeType index) const noexcept
+```
+
+规则的游标时刻（最后实际触发；未触发过 = startFrom）。
+
+#### `ScriptCronBridge::PumpUntil`（方法）
+
+```cpp
+SizeType PumpUntil(const Time::DateTime& now)
+```
+
+推进到 now：把每条规则 (LastFired, now] 内的全部到期时刻入队。
+
+- 参数 `now`：当前时刻（含）。
+- 返回：入队的微任务数量（即触发次数）。
+- 说明：入队顺序 = 按 (触发时刻, 规则编号) 升序；入队后调用方用 ScriptEventLoop::Pump 实际派发（本方法只入队不派发，便于与其他 任务源合并推进）。单条规则单次调用最多补跑 1024 个时刻。
+## ASL/Scripting/Disassembler.h
+
+#### `ScriptModuleSummary`（类型）
+
+```cpp
+struct ScriptModuleSummary final {
+```
+
+编译产物的规模汇总。
+
+#### `ScriptModuleSummary::ChunkCount`（字段）
+
+```cpp
+SizeType ChunkCount
+```
+
+字节码块数。
+
+#### `ScriptModuleSummary::InstructionCount`（字段）
+
+```cpp
+SizeType InstructionCount
+```
+
+指令总数。
+
+#### `ScriptModuleSummary::ConstantCount`（字段）
+
+```cpp
+SizeType ConstantCount
+```
+
+常量总数。
+
+#### `ScriptModuleSummary::NameCount`（字段）
+
+```cpp
+SizeType NameCount
+```
+
+驻留名字数。
+
+#### `ScriptModuleSummary::MaxLocalCount`（字段）
+
+```cpp
+SizeType MaxLocalCount
+```
+
+最大局部槽数。
+
+#### `Disassembler`（类型）
+
+```cpp
+class Disassembler final {
+```
+
+字节码反汇编器与静态统计。
+
+#### `Disassembler::Disassembler`（方法）
+
+```cpp
+Disassembler()
+```
+
+禁用实例化。
+
+#### `Disassembler::OpName`（方法）
+
+```cpp
+static const char* OpName(OpCode op) noexcept
+```
+
+取操作码名字。
+
+- 参数 `op`：操作码。
+- 返回：名字。
+#### `Disassembler::Histogram`（方法）
+
+```cpp
+static std::vector<UInt64> Histogram(const ScriptModule& module)
+```
+
+按操作码统计指令频次。
+
+- 参数 `module`：编译产物。
+- 返回：直方图，下标为 OpCode 枚举值。
+#### `Disassembler::Summarize`（方法）
+
+```cpp
+static ScriptModuleSummary Summarize(const ScriptModule& module)
+```
+
+汇总模块规模。
+
+- 参数 `module`：编译产物。
+- 返回：汇总数字。
+#### `Disassembler::Disassemble`（方法）
+
+```cpp
+static std::string Disassemble(const ScriptModule& module)
+```
+
+把模块反汇编成可读文本。
+
+- 参数 `module`：编译产物。
+- 返回：反汇编文本。
+## ASL/Scripting/EventLoop.h
+
+#### `ScriptEventLoop`（类型）
+
+```cpp
+class ScriptEventLoop final {
+```
+
+脚本事件循环：微任务（立即）与定时器（到期）两类任务源。
+
+#### `ScriptEventLoop::ClockFunction`（别名）
+
+```cpp
+using ClockFunction = std::function<Float64()>
+```
+
+时钟函数：返回单调递增的秒数（测试可注入虚拟时钟）。
+
+#### `ScriptEventLoop::ScriptEventLoop`（方法）
+
+```cpp
+explicit ScriptEventLoop(ScriptEngine& engine) : engine_(engine)
+```
+
+构造事件循环并绑定引擎。
+
+- 参数 `engine`：回调经此引擎派发。
+#### `ScriptEventLoop::ScriptEventLoop`（方法）
+
+```cpp
+ScriptEventLoop(const ScriptEventLoop&)
+```
+
+构造 `ScriptEventLoop`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const ScriptEventLoop&`。
+#### `ScriptEventLoop::operator`（方法）
+
+```cpp
+ScriptEventLoop& operator=(const ScriptEventLoop&)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `const ScriptEventLoop&`。
+- 返回：操作结果。
+#### `ScriptEventLoop::Engine`（方法）
+
+```cpp
+ScriptEngine& Engine() noexcept
+```
+
+回调派发所用引擎（Promise 等宿主设施借此创建 Native 回调）。
+
+- 返回：引擎引用。
+#### `ScriptEventLoop::SetClock`（方法）
+
+```cpp
+void SetClock(ClockFunction clock)
+```
+
+注入时钟（默认 steady_clock）。
+
+- 参数 `clock`：时钟函数。
+#### `ScriptEventLoop::NowSeconds`（方法）
+
+```cpp
+Float64 NowSeconds() const
+```
+
+当前时钟秒数。
+
+#### `ScriptEventLoop::SetMaxWorkPerPump`（方法）
+
+```cpp
+void SetMaxWorkPerPump(SizeType maxTimers, SizeType maxMicrotasks)
+```
+
+设置每次 Pump 的工作上限。
+
+- 参数 `maxTimers`：单次 Pump 派发的定时器上限（0 = 无上限）。
+- 参数 `maxMicrotasks`：单次 Pump 清空的微任务上限（0 = 无上限）。
+#### `ScriptEventLoop::SetTimeout`（方法）
+
+```cpp
+UInt64 SetTimeout(ScriptValue callback, Float64 delayMilliseconds, std::vector<ScriptValue> arguments = std::vector<ScriptValue>())
+```
+
+安排一次性回调（JS setTimeout 语义）。
+
+- 参数 `callback`：可调用值。
+- 参数 `delayMilliseconds`：延迟毫秒（负数按 0 处理，对齐 JS）。
+- 参数 `arguments`：派发时传给回调的实参。
+- 返回：定时器 id（可传给 CancelTimer）。
+#### `ScriptEventLoop::SetInterval`（方法）
+
+```cpp
+UInt64 SetInterval(ScriptValue callback, Float64 intervalMilliseconds, std::vector<ScriptValue> arguments = std::vector<ScriptValue>())
+```
+
+安排周期回调（JS setInterval 语义）。
+
+- 参数 `callback`：可调用值。
+- 参数 `intervalMilliseconds`：间隔毫秒（必须为正）。
+- 参数 `arguments`：派发时传给回调的实参。
+- 返回：定时器 id。
+#### `ScriptEventLoop::CancelTimer`（方法）
+
+```cpp
+bool CancelTimer(UInt64 timerId)
+```
+
+取消定时器（setTimeout/setInterval 通用）。
+
+- 参数 `timerId`：SetTimeout/SetInterval 返回的 id。
+- 返回：是否取消了活跃定时器。
+#### `ScriptEventLoop::QueueMicrotask`（方法）
+
+```cpp
+void QueueMicrotask(ScriptValue callback, std::vector<ScriptValue> arguments = std::vector<ScriptValue>())
+```
+
+入队微任务（JS queueMicrotask 语义：先于宏任务执行）。
+
+- 参数 `callback`：可调用值。
+- 参数 `arguments`：派发实参。
+#### `ScriptEventLoop::Pump`（方法）
+
+```cpp
+SizeType Pump()
+```
+
+推进一次：清空微任务，再派发所有到期定时器。
+
+- 返回：本次派发的回调总数（含失败的）。
+- 说明：顺序语义对齐 JS：微任务先于宏任务；到期定时器按到期时间升序派发。 回调中新增的微任务/定时器会在同一 Pump 内按上述规则继续处理 （受上限约束）。Pump 不可重入（回调里不应再 Pump）。
+#### `ScriptEventLoop::RunFor`（方法）
+
+```cpp
+SizeType RunFor(Float64 maxSeconds)
+```
+
+持续推进直到没有到期工作或超时（宿主驱动的主循环节拍）。
+
+- 参数 `maxSeconds`：最长推进的墙钟秒数（0 表示不限时）。
+- 返回：派发的回调总数。
+- 说明：定时器在未来到期时本方法不会忙等——没有到期工作即返回； 宿主应在返回后自行等待（如消息循环 GetMessage / 网络事件）。 **注意**：maxSeconds=0 时若脚本持续自哺（微任务里再入队微任务）， 本方法会一直推进到队列耗尽为止——自哺队列永不耗尽，调用会被 卡住；对不可信脚本请传入有限的 maxSeconds 或用 Pump 手动节拍。
+#### `ScriptEventLoop::HasDueWork`（方法）
+
+```cpp
+bool HasDueWork() const
+```
+
+是否有到期（或可立即执行）的工作。
+
+- 返回：微任务非空或存在到期定时器。
+#### `ScriptEventLoop::HasTimers`（方法）
+
+```cpp
+bool HasTimers() const
+```
+
+是否有未取消的定时器（含未来到期）。
+
+#### `ScriptEventLoop::PendingTimerCount`（方法）
+
+```cpp
+SizeType PendingTimerCount() const
+```
+
+活跃定时器数（含未来到期，不含已取消）。
+
+#### `ScriptEventLoop::PendingMicrotaskCount`（方法）
+
+```cpp
+SizeType PendingMicrotaskCount() const noexcept
+```
+
+待执行微任务数。
+
+#### `ScriptEventLoop::ErrorCount`（方法）
+
+```cpp
+SizeType ErrorCount() const noexcept
+```
+
+累计失败的回调次数。
+
+#### `ScriptEventLoop::LastError`（方法）
+
+```cpp
+const String& LastError() const noexcept
+```
+
+最近一次回调失败的错误文本。
+
+#### `ScriptEventLoop::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空全部任务（不清错误统计）。
+
+#### `ScriptEventLoop::InstallNatives`（方法）
+
+```cpp
+void InstallNatives()
+```
+
+安装脚本原语：setTimeout / setInterval / clearTimeout / clearInterval / queueMicrotask（绑定本循环实例）。
+
+## ASL/Scripting/GraphicsBinding.h
+
+#### `RootEntry`（类型）
+
+```cpp
+struct RootEntry {
+```
+
+一个脚本创建的根（带目标尺寸）。
+
+#### `RootEntry::Root`（字段）
+
+```cpp
+std::unique_ptr<Graphics::Ui::UiRoot> Root
+```
+
+字段 `Root`：保存所属类型的状态。
+
+#### `RootEntry::Width`（字段）
+
+```cpp
+Float32 Width = 0.0f
+```
+
+字段 `Width`：保存所属类型的状态。
+
+#### `RootEntry::Height`（字段）
+
+```cpp
+Float32 Height = 0.0f
+```
+
+字段 `Height`：保存所属类型的状态。
+
+#### `DeviceHolder`（类型）
+
+```cpp
+struct DeviceHolder {
+```
+
+共享图形设备与纹理池。
+
+- 说明：设备必须复用：GPU 资源不能跨设备使用，早先 ui.render 每次调用都新建 一个设备，脚本加载的图片纹理就无法在同一帧里采样。现在按需创建一次， 纹理放进 `Textures` 一并保活，`ui.reset` 时统一释放。
+#### `DeviceHolder::Device`（字段）
+
+```cpp
+Graphics::Ref<Graphics::IGraphicsDevice> Device
+```
+
+字段 `Device`：保存所属类型的状态。
+
+#### `DeviceHolder::Textures`（字段）
+
+```cpp
+std::vector<Graphics::Ref<Graphics::ITexture>> Textures
+```
+
+字段 `Textures`：保存所属类型的状态。
+
+#### `DeviceHolder::ReleaseTextures`（方法）
+
+```cpp
+void ReleaseTextures() noexcept
+```
+
+释放纹理池（设备保留复用）。
+
+- 说明：必须在 UI 元素销毁之后调用：Image 控件只借用纹理指针。
+#### `Device`（方法）
+
+```cpp
+inline DeviceHolder& Device()
+```
+
+共享设备与纹理池的全局实例。
+
+- 返回：引用。
+#### `EnsureDevice`（方法）
+
+```cpp
+inline Graphics::IGraphicsDevice* EnsureDevice(String& error)
+```
+
+取（必要时创建）共享设备。
+
+- 参数 `error`：失败原因。
+- 返回：设备；失败返回 nullptr。
+#### `UiEventKind`（类型）
+
+```cpp
+enum class UiEventKind : UInt8 {
+```
+
+事件类型。
+
+#### `Click`（枚举值）
+
+```cpp
+Click = 0
+```
+
+枚举值 `Click`。
+
+#### `Change`（枚举值）
+
+```cpp
+Change
+```
+
+枚举值 `Change`。
+
+#### `Input`（枚举值）
+
+```cpp
+Input
+```
+
+枚举值 `Input`。
+
+#### `Registry`（类型）
+
+```cpp
+struct Registry {
+```
+
+脚本 UI 的具柄表。
+
+#### `Registry::Roots`（字段）
+
+```cpp
+std::vector<RootEntry> Roots
+```
+
+字段 `Roots`：保存所属类型的状态。
+
+#### `Registry::ClickHandlers`（字段）
+
+```cpp
+std::vector<ScriptValue> ClickHandlers
+```
+
+各句柄注册的闭包（下标与 Elements 对齐；空值表示未注册）。
+
+#### `Registry::ChangeHandlers`（字段）
+
+```cpp
+std::vector<ScriptValue> ChangeHandlers
+```
+
+字段 `ChangeHandlers`：保存所属类型的状态。
+
+#### `Registry::InputHandlers`（字段）
+
+```cpp
+std::vector<ScriptValue> InputHandlers
+```
+
+字段 `InputHandlers`：保存所属类型的状态。
+
+#### `Registry::ClickBound`（字段）
+
+```cpp
+std::vector<bool> ClickBound
+```
+
+各句柄是否已经把原生回调挂到控件事件上。
+
+- 说明：Event::operator+= 不去重。重复 onClick(h, fn) 若每次都 += 一个 lambda， 点击一次会 Dispatch 多次、脚本回调执行多次。native 回调本身只做 Dispatch(handle, kind) 并按当前闭包分派，所以每个句柄挂一次即可； 重新绑定时只替换 ClickHandlers 里的闭包。
+#### `Registry::ChangeBound`（字段）
+
+```cpp
+std::vector<bool> ChangeBound
+```
+
+字段 `ChangeBound`：保存所属类型的状态。
+
+#### `Registry::InputBound`（字段）
+
+```cpp
+std::vector<bool> InputBound
+```
+
+字段 `InputBound`：保存所属类型的状态。
+
+#### `Registry::PendingEvents`（字段）
+
+```cpp
+std::vector<std::pair<int, UiEventKind>> PendingEvents
+```
+
+未安装派发器时的事件队列（元素句柄 + 类型）。
+
+#### `Registry::Add`（方法）
+
+```cpp
+int Add(Graphics::Ui::UiElement* element, int rootIndex = -1)
+```
+
+登记元素并返回句柄。
+
+- 参数 `element`：元素。
+- 返回：句柄（≥1）。
+#### `Registry::RootIndexOf`（方法）
+
+```cpp
+int RootIndexOf(double handle) const
+```
+
+按元素句柄取所属根的序号。
+
+- 参数 `handle`：元素句柄。
+- 返回：根序号；无效返回 -1。
+#### `Registry::Get`（方法）
+
+```cpp
+Graphics::Ui::UiElement* Get(double handle) const
+```
+
+按下标取元素。
+
+- 参数 `handle`：句柄。
+- 返回：元素；无效返回 nullptr。
+#### `Registry::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空。
+
+#### `Store`（方法）
+
+```cpp
+inline Registry& Store()
+```
+
+全局（每线程一份）具柄表。
+
+- 返回：表引用。
+#### `CallbackDispatcher`（别名）
+
+```cpp
+using CallbackDispatcher = std::function<bool(const ScriptValue&, String&)>
+```
+
+闭包派发器：把脚本函数送回脚本执行。
+
+#### `Dispatcher`（方法）
+
+```cpp
+inline CallbackDispatcher& Dispatcher()
+```
+
+全局派发器（未安装时事件走队列）。
+
+- 返回：派发器引用。
+#### `SetDispatcher`（方法）
+
+```cpp
+inline void SetDispatcher(CallbackDispatcher dispatcher)
+```
+
+安装派发器（通常包一层 ScriptEngine::Invoke）。
+
+- 参数 `dispatcher`：派发器；传空表示恢复轮询模式。
+#### `Element`（方法）
+
+```cpp
+inline Graphics::Ui::UiElement* Element(int handle)
+```
+
+取句柄对应的元素（宿主集成用）。
+
+- 参数 `handle`：句柄。
+- 返回：元素；无效返回 nullptr。
+#### `Dispatch`（方法）
+
+```cpp
+inline void Dispatch(int handle, UiEventKind kind)
+```
+
+派发一个事件：有派发器就直接调用闭包，否则入队等待 ui.nextEvent()。
+
+- 参数 `handle`：元素句柄。
+- 参数 `kind`：事件类型。
+#### `Number`（方法）
+
+```cpp
+inline Float64 Number(const ScriptValue* args, SizeType count, SizeType index, Float64 fallback = 0.0)
+```
+
+取数值参数。
+
+- 参数 `args`：参数数组。
+- 参数 `count`：个数。
+- 参数 `index`：下标。
+- 参数 `fallback`：缺省值。
+- 返回：数值。
+#### `Text`（方法）
+
+```cpp
+inline String Text(ScriptRuntime& runtime, const ScriptValue* args, SizeType count, SizeType index, const char* fallback = "")
+```
+
+取字符串参数。
+
+- 参数 `runtime`：运行时。
+- 参数 `args`：参数数组。
+- 参数 `count`：个数。
+- 参数 `index`：下标。
+- 参数 `fallback`：缺省值。
+- 返回：字符串。
+#### `ToColor`（方法）
+
+```cpp
+inline Graphics::Color ToColor(Float64 value)
+```
+
+把颜色整数（0xAARRGGBB）转成 Color。
+
+- 参数 `value`：打包颜色。
+- 返回：颜色。
+#### `InstallUiModule`（方法）
+
+```cpp
+inline void InstallUiModule(ScriptRuntime& runtime)
+```
+
+把 ui 对象安装到运行时（重复调用会重置旧状态）。
+
+- 参数 `runtime`：运行时。
+## ASL/Scripting/HostBindings.h
+
+#### `HostBindings`（类型）
+
+```cpp
+class HostBindings final {
+```
+
+宿主函数登记表（SBO 存储，零额外间接层）。
+
+#### `HostBindings::Function`（别名）
+
+```cpp
+using Function = Delegate<ScriptValue(ScriptRuntime&, const ScriptValue*, SizeType)>
+```
+
+宿主函数签名：参数视图由调用方直接提供，不复制。
+
+#### `HostBindings::HostBindings`（方法）
+
+```cpp
+HostBindings()
+```
+
+构造 `HostBindings`：按参数初始化实例。
+
+#### `HostBindings::Register`（方法）
+
+```cpp
+bool Register(StringView name, Function function)
+```
+
+注册宿主函数；名字重复返回 false。
+
+#### `HostBindings::Unregister`（方法）
+
+```cpp
+bool Unregister(StringView name)
+```
+
+注销；不存在返回 false。
+
+#### `HostBindings::Contains`（方法）
+
+```cpp
+bool Contains(StringView name) const noexcept
+```
+
+是否注册。
+
+#### `HostBindings::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+注册数。
+
+#### `HostBindings::Invoke`（方法）
+
+```cpp
+bool Invoke(StringView name, ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count, ScriptValue& out) const
+```
+
+按名字调用；失败返回 false 且不写 out。
+
+#### `HostBindings::IsInline`（方法）
+
+```cpp
+bool IsInline(StringView name) const noexcept
+```
+
+该函数的闭包是否内联存储（无堆分配）。
+
+#### `HostBindings::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空表。
+
+#### `HostBindings::BindFunction`（方法）
+
+```cpp
+static Function BindFunction(R (*native)(Args...))
+```
+
+把 C++ 函数包装成宿主函数（小函数指针必然内联）。
+
+## ASL/Scripting/HotPath.h
+
+#### `ScriptBasicBlock`（类型）
+
+```cpp
+struct ScriptBasicBlock final {
+```
+
+类型 `ScriptBasicBlock`：职责与用法见下列公开成员。
+
+#### `ScriptBasicBlock::Begin`（字段）
+
+```cpp
+SizeType Begin
+```
+
+字段 `Begin`：保存所属类型的状态。
+
+#### `ScriptBasicBlock::End`（字段）
+
+```cpp
+SizeType End
+```
+
+字段 `End`：保存所属类型的状态。
+
+#### `ScriptBasicBlock::HasBackEdge`（字段）
+
+```cpp
+bool HasBackEdge = false
+```
+
+字段 `HasBackEdge`：保存所属类型的状态。
+
+#### `ScriptHotPathPlanner`（类型）
+
+```cpp
+class ScriptHotPathPlanner final {
+```
+
+生成只读基本块计划，作为后续预解码/局部 JIT 的稳定输入。 不改变模块字节码，也不承担执行语义。
+
+#### `ScriptHotPathPlanner::ScriptHotPathPlanner`（方法）
+
+```cpp
+ScriptHotPathPlanner()
+```
+
+构造 `ScriptHotPathPlanner`：按参数初始化实例。
+
+#### `ScriptHotPathPlanner::Build`（方法）
+
+```cpp
+static std::vector<ScriptBasicBlock> Build( const ScriptChunk& chunk)
+```
+
+函数 `Build`：按参数完成对应操作。
+
+- 参数 `chunk`：输入参数 `chunk`。
+- 返回：操作结果。
+#### `ScriptHotPathOptions`（类型）
+
+```cpp
+struct ScriptHotPathOptions final {
+```
+
+类型 `ScriptHotPathOptions`：职责与用法见下列公开成员。
+
+#### `ScriptHotPathOptions::Enabled`（字段）
+
+```cpp
+bool Enabled = false
+```
+
+字段 `Enabled`：保存所属类型的状态。
+
+#### `ScriptHotPathOptions::Threshold`（字段）
+
+```cpp
+UInt32 Threshold = 1024
+```
+
+字段 `Threshold`：保存所属类型的状态。
+
+#### `ScriptHotPathReport`（类型）
+
+```cpp
+struct ScriptHotPathReport final {
+```
+
+类型 `ScriptHotPathReport`：职责与用法见下列公开成员。
+
+#### `ScriptHotPathReport::Executed`（字段）
+
+```cpp
+std::vector<UInt64> Executed
+```
+
+字段 `Executed`：保存所属类型的状态。
+
+#### `ScriptHotPathReport::BackEdges`（字段）
+
+```cpp
+std::vector<UInt64> BackEdges
+```
+
+字段 `BackEdges`：保存所属类型的状态。
+
+#### `ScriptHotPathReport::Blocks`（字段）
+
+```cpp
+std::vector<ScriptBasicBlock> Blocks
+```
+
+全局基本块描述（按 chunk 顺序拼接）。
+
+#### `ScriptHotPathReport::BlockChunk`（字段）
+
+```cpp
+std::vector<UInt32> BlockChunk
+```
+
+基本块所属 chunk 下标。
+
+#### `ScriptHotPathReport::TotalInstructions`（方法）
+
+```cpp
+UInt64 TotalInstructions() const noexcept
+```
+
+函数 `TotalInstructions`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptHotPathReport::HottestBlock`（方法）
+
+```cpp
+SizeType HottestBlock() const noexcept
+```
+
+取执行次数最多的基本块下标；无数据返回 Executed.size()。
+
+- 返回：全局基本块下标。
+#### `ScriptHotPathReport::HotBlockCount`（方法）
+
+```cpp
+SizeType HotBlockCount(UInt64 threshold) const noexcept
+```
+
+统计达到阈值的块数量（本地 JIT 的候选规模）。
+
+- 参数 `threshold`：执行次数阈值。
+- 返回：达标块数。
+## ASL/Scripting/JavaScriptCompiler.h
+
+#### `StaticType`（类型）
+
+```cpp
+enum class StaticType : UInt8 {
+```
+
+TypeScript 静态类型标签（编译期推断用）。
+
+#### `Any`（枚举值）
+
+```cpp
+Any = 0
+```
+
+未知 / any。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 1
+```
+
+number。
+
+#### `String`（枚举值）
+
+```cpp
+String = 2
+```
+
+string。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 3
+```
+
+boolean。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 4
+```
+
+null。
+
+#### `Undefined`（枚举值）
+
+```cpp
+Undefined = 5
+```
+
+undefined。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 6
+```
+
+数组。
+
+#### `Object`（枚举值）
+
+```cpp
+Object = 7
+```
+
+对象。
+
+#### `Function`（枚举值）
+
+```cpp
+Function = 8
+```
+
+函数。
+
+#### `Void`（枚举值）
+
+```cpp
+Void = 9
+```
+
+void。
+
+#### `JavaScriptCompiler`（类型）
+
+```cpp
+class JavaScriptCompiler final {
+```
+
+JavaScript / TypeScript 编译器。
+
+#### `JavaScriptCompiler::JavaScriptCompiler`（方法）
+
+```cpp
+JavaScriptCompiler()
+```
+
+禁用实例化。
+
+#### `JavaScriptCompiler::Compile`（方法）
+
+```cpp
+static ScriptModule Compile(const std::string& source, bool typeScript, bool typeChecking)
+```
+
+把源码编译为字节码模块。
+
+- 参数 `source`：源码文本。
+- 参数 `typeScript`：是否按 TypeScript 解析（类型注解）。
+- 参数 `typeChecking`：是否执行编译期类型检查。
+- 返回：编译产物；失败时 Success 为 false 且带诊断。
+## ASL/Scripting/LuaCompiler.h
+
+#### `LuaCompiler`（类型）
+
+```cpp
+class LuaCompiler final {
+```
+
+Lua 语法前端编译器。
+
+#### `LuaCompiler::LuaCompiler`（方法）
+
+```cpp
+LuaCompiler()
+```
+
+禁用实例化。
+
+#### `LuaCompiler::Compile`（方法）
+
+```cpp
+static ScriptModule Compile(const std::string& source)
+```
+
+把 Lua 源码编译为字节码模块。
+
+- 参数 `source`：源码文本。
+- 返回：编译产物。
+## ASL/Scripting/NativeBinding.h
+
+#### `IsSequence`（类型）
+
+```cpp
+struct IsSequence : std::false_type {}
+```
+
+识别序列容器（ASL::Collections::List 与 std::vector）。
+
+#### `IsSequence::IsSequence`（类型）
+
+```cpp
+struct IsSequence<Collections::List<T, Allocator>> : std::true_type {}
+```
+
+类型 `IsSequence`：职责与用法见下列公开成员。
+
+#### `IsSequence::IsSequence::IsSequence`（类型）
+
+```cpp
+struct IsSequence<std::vector<T, Allocator>> : std::true_type {}
+```
+
+类型 `IsSequence`：职责与用法见下列公开成员。
+
+#### `IsSequence::IsSequence::IsSequence::SequenceElement`（类型）
+
+```cpp
+struct SequenceElement<Collections::List<T, Allocator>> {
+```
+
+类型 `SequenceElement`：职责与用法见下列公开成员。
+
+#### `IsSequence::IsSequence::IsSequence::SequenceElement::Type`（别名）
+
+```cpp
+using Type = T
+```
+
+别名 `Type`：等价于声明中的目标类型。
+
+#### `IsSequence::IsSequence::IsSequence::SequenceElement`（类型）
+
+```cpp
+struct SequenceElement<std::vector<T, Allocator>> {
+```
+
+类型 `SequenceElement`：职责与用法见下列公开成员。
+
+#### `IsSequence::IsSequence::IsSequence::SequenceElement::Type`（别名）
+
+```cpp
+using Type = T
+```
+
+别名 `Type`：等价于声明中的目标类型。
+
+#### `IsSequence::IsSequence::IsSequence::AppendSequence`（方法）
+
+```cpp
+void AppendSequence(Container& container, Value&& value)
+```
+
+序列追加一个元素（List 用 PushBack，vector 用 push_back）。
+
+#### `IsSequence::IsSequence::IsSequence::ClearSequence`（方法）
+
+```cpp
+void ClearSequence(Container& container)
+```
+
+清空序列。
+
+#### `IsSequence::IsSequence::IsSequence::ReserveSequence`（方法）
+
+```cpp
+void ReserveSequence(Container& container, SizeType count)
+```
+
+预分配序列容量。
+
+#### `IsSequence::IsSequence::IsSequence::SequenceSize`（方法）
+
+```cpp
+SizeType SequenceSize(const Container& container)
+```
+
+序列长度。
+
+#### `IsSequence::IsSequence::IsSequence::ReadArgument`（方法）
+
+```cpp
+bool ReadArgument(const ScriptRuntime& runtime, const ScriptValue& value, T& out, String& error)
+```
+
+从脚本值读出一个 C++ 参数。
+
+- 参数 `runtime`：运行时（数组参数需要读长度与元素）。
+- 参数 `value`：脚本值。
+- 参数 `out`：输出参数。
+- 参数 `error`：失败原因。
+- 返回：成功时 true。
+#### `IsSequence::IsSequence::IsSequence::ReadAllArguments`（方法）
+
+```cpp
+bool ReadAllArguments(const ScriptRuntime& runtime, const ScriptValue* arguments, Tuple& values, String& error, std::index_sequence<Index...>)
+```
+
+逐个读取参数；任一失败即短路，错误里带上参数序号。
+
+- 参数 `runtime`：运行时。
+- 参数 `arguments`：参数数组。
+- 参数 `values`：输出元组。
+- 参数 `error`：失败原因。
+- 返回：全部成功时 true。
+#### `IsSequence::IsSequence::IsSequence::WrapResult`（方法）
+
+```cpp
+ScriptValue WrapResult(ScriptRuntime& runtime, const T& value)
+```
+
+把 C++ 返回值包装成脚本值。
+
+- 参数 `runtime`：运行时（数组返回值需要构造脚本数组）。
+- 参数 `value`：返回值。
+- 返回：脚本值。
+#### `IsSequence::IsSequence::IsSequence::CallWithValues`（方法）
+
+```cpp
+ScriptValue CallWithValues(ScriptRuntime& runtime, const Function& function, Tuple& values)
+```
+
+用元组调用并包装结果（void 返回 undefined）。
+
+- 参数 `runtime`：运行时。
+- 参数 `function`：目标函数。
+- 参数 `values`：已转换的参数。
+- 类型参数 `R`：返回类型。
+- 返回：脚本值。
+#### `IsSequence::IsSequence::MakeNativeFunction`（方法）
+
+```cpp
+HostFunction MakeNativeFunction(Delegate<R(Args...)> function)
+```
+
+把类型安全的 C++ 可调用对象包装成 HostFunction。
+
+- 参数 `function`：目标函数。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+- 返回：宿主函数；参数错误或异常会写入 runtime 的宿主错误。
+#### `IsSequence::IsSequence::MakeNativeFunction`（方法）
+
+```cpp
+HostFunction MakeNativeFunction(R (*function)(Args...))
+```
+
+把函数指针包装成 HostFunction。
+
+- 参数 `function`：函数指针。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+- 返回：宿主函数。
+#### `IsSequence::IsSequence::BindFunction`（方法）
+
+```cpp
+void BindFunction(Engine& engine, const StringView& name, R (*function)(Args...))
+```
+
+注册全局宿主函数。
+
+- 参数 `engine`：引擎。
+- 参数 `name`：脚本可见的名字。
+- 参数 `function`：函数指针。
+- 类型参数 `Engine`：引擎类型（ScriptEngine 或其兼容实现）。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+#### `IsSequence::IsSequence::BindFunction`（方法）
+
+```cpp
+void BindFunction(Engine& engine, const StringView& name, Delegate<R(Args...)> function)
+```
+
+注册全局宿主函数（可捕获 lambda）。
+
+- 参数 `engine`：引擎。
+- 参数 `name`：脚本可见的名字。
+- 参数 `function`：可调用对象。
+- 类型参数 `Engine`：引擎类型。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+#### `IsSequence::IsSequence::BindValue`（方法）
+
+```cpp
+void BindValue(Engine& engine, const StringView& name, const T& value)
+```
+
+注册全局值（标量 / 字符串）。
+
+- 参数 `engine`：引擎。
+- 参数 `name`：脚本可见的名字。
+- 参数 `value`：值。
+- 类型参数 `Engine`：引擎类型。
+- 类型参数 `T`：值类型。
+#### `IsSequence::IsSequence::NativeNamespaceBinder`（类型）
+
+```cpp
+class NativeNamespaceBinder final {
+```
+
+把一组宿主函数与常量挂到一个脚本对象上（避免污染全局）。
+
+- 说明：对象是句柄语义，因此先注册到全局、之后继续 `Function` / `Value` 也能立即可见，不需要重新赋值： auto math = BindNamespace(engine, "math"); math.Function("add", +[](double a, double b) { return a + b; }); math.Value("pi", 3.141592653589793);
+#### `IsSequence::IsSequence::NativeNamespaceBinder::NativeNamespaceBinder`（方法）
+
+```cpp
+explicit NativeNamespaceBinder(ScriptRuntime& runtime) : runtime(runtime)
+```
+
+构造绑定器（自动创建一个空对象）。
+
+- 参数 `runtime`：脚本运行时。
+#### `IsSequence::IsSequence::NativeNamespaceBinder::Function`（方法）
+
+```cpp
+NativeNamespaceBinder& Function(const char* name, R (*function)(Args...))
+```
+
+挂一个函数。
+
+- 参数 `name`：脚本可见的名字。
+- 参数 `function`：函数指针。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+- 返回：绑定器自身。
+#### `IsSequence::IsSequence::NativeNamespaceBinder::Function`（方法）
+
+```cpp
+NativeNamespaceBinder& Function(const char* name, Delegate<R(Args...)> function)
+```
+
+挂一个可捕获 lambda。
+
+- 参数 `name`：脚本可见的名字。
+- 参数 `function`：可调用对象。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+- 返回：绑定器自身。
+#### `IsSequence::IsSequence::NativeNamespaceBinder::Value`（方法）
+
+```cpp
+NativeNamespaceBinder& Value(const char* name, const T& value)
+```
+
+挂一个常量。
+
+- 参数 `name`：脚本可见的名字。
+- 参数 `value`：值。
+- 类型参数 `T`：值类型。
+- 返回：绑定器自身。
+#### `IsSequence::IsSequence::NativeNamespaceBinder::Build`（方法）
+
+```cpp
+ScriptValue Build() const
+```
+
+取脚本对象。
+
+- 返回：对象值。
+#### `IsSequence::IsSequence::BindNamespace`（方法）
+
+```cpp
+NativeNamespaceBinder BindNamespace(Engine& engine, const StringView& name)
+```
+
+创建命名空间绑定器，并立即挂到全局。
+
+- 参数 `engine`：引擎。
+- 参数 `name`：脚本可见的对象名。
+- 类型参数 `Engine`：引擎类型。
+- 返回：绑定器；后续 Function / Value 立即可见。
+#### `IsSequence::IsSequence::NativeObjectBinder`（类型）
+
+```cpp
+class NativeObjectBinder final {
+```
+
+把 C++ 对象的方法绑定成脚本对象。
+
+- 类型参数 `T`：对象类型。
+#### `IsSequence::IsSequence::NativeObjectBinder::NativeObjectBinder`（方法）
+
+```cpp
+NativeObjectBinder(ScriptRuntime& runtime, Delegate<T*()> accessor) : runtime(runtime), accessor(std::move(accessor))
+```
+
+构造绑定器。
+
+- 参数 `runtime`：脚本运行时（用于创建对象与宿主函数）。
+- 参数 `object`：被绑定的实例。
+#### `IsSequence::IsSequence::NativeObjectBinder::Method`（方法）
+
+```cpp
+NativeObjectBinder& Method(const char* name, R (T::*method)(Args...))
+```
+
+绑定普通成员函数。
+
+- 参数 `name`：脚本可见的方法名。
+- 参数 `method`：成员函数指针。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+- 返回：绑定器自身，便于链式调用。
+#### `IsSequence::IsSequence::NativeObjectBinder::ConstMethod`（方法）
+
+```cpp
+NativeObjectBinder& ConstMethod(const char* name, R (T::*method)(Args...) const)
+```
+
+绑定 const 成员函数。
+
+- 参数 `name`：脚本可见的方法名。
+- 参数 `method`：const 成员函数指针。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：参数类型。
+- 返回：绑定器自身。
+#### `IsSequence::IsSequence::NativeObjectBinder::Function`（方法）
+
+```cpp
+NativeObjectBinder& Function(const char* name, R (*function)(T&, Args...))
+```
+
+绑定「以对象为第一个参数」的自由函数。
+
+- 参数 `name`：脚本可见的方法名。
+- 参数 `function`：自由函数。
+- 类型参数 `R`：返回类型。
+- 类型参数 `Args`：其余参数类型。
+- 返回：绑定器自身。
+#### `IsSequence::IsSequence::NativeObjectBinder::Build`（方法）
+
+```cpp
+ScriptValue Build() const
+```
+
+生成脚本对象。
+
+- 返回：已挂好方法的对象值。
+#### `IsSequence::IsSequence::BindObject`（方法）
+
+```cpp
+NativeObjectBinder<T> BindObject(Engine& engine, Memory::SharedPointer<T> object)
+```
+
+创建对象绑定器。
+
+- 参数 `engine`：引擎。
+- 参数 `object`：被绑定的实例。
+- 类型参数 `Engine`：引擎类型。
+- 类型参数 `T`：对象类型。
+- 返回：绑定器；用 Method/ConstMethod 挂方法后 Build 取对象。
+#### `IsSequence::IsSequence::BindObject`（方法）
+
+```cpp
+NativeObjectBinder<T> BindObject(Engine& engine, std::shared_ptr<T> object)
+```
+
+绑定 STL shared_ptr 持有的对象（兼容重载）。
+
+- 参数 `engine`：引擎。
+- 参数 `object`：被绑定的实例。
+- 类型参数 `Engine`：引擎类型。
+- 类型参数 `T`：对象类型。
+- 返回：绑定器。
+#### `IsSequence::IsSequence::BindObject`（方法）
+
+```cpp
+NativeObjectBinder<T> BindObject(Engine& engine, T& object)
+```
+
+绑定由调用方保证生命周期的对象引用。
+
+- 参数 `engine`：引擎。
+- 参数 `object`：被绑定的实例（必须比引擎活得久）。
+- 类型参数 `Engine`：引擎类型。
+- 类型参数 `T`：对象类型。
+- 返回：绑定器。
+## ASL/Scripting/NativeInterop.h
+
+#### `Interop`（类型）
+
+```cpp
+class Interop final {
+```
+
+值转换工具。
+
+#### `Interop::Interop`（方法）
+
+```cpp
+Interop()
+```
+
+构造 `Interop`：按参数初始化实例。
+
+#### `Interop::ToInt`（方法）
+
+```cpp
+static Int64 ToInt(const ScriptValue& value) noexcept
+```
+
+取整数（非数值按 0）。
+
+#### `Interop::ToFloat`（方法）
+
+```cpp
+static Float64 ToFloat(const ScriptValue& value) noexcept
+```
+
+取浮点。
+
+#### `Interop::ToBool`（方法）
+
+```cpp
+static bool ToBool(const ScriptValue& value) noexcept
+```
+
+取布尔（非零为真）。
+
+#### `Interop::ToText`（方法）
+
+```cpp
+static String ToText(const ScriptValue& value)
+```
+
+取字符串（非字符串按空串）。
+
+#### `Interop::FromNumber`（方法）
+
+```cpp
+static ScriptValue FromNumber(Float64 value) noexcept
+```
+
+构造数值。
+
+#### `Interop::FromText`（方法）
+
+```cpp
+static ScriptValue FromText(const String& text)
+```
+
+构造字符串。
+
+#### `Interop::FromBool`（方法）
+
+```cpp
+static ScriptValue FromBool(bool value) noexcept
+```
+
+构造布尔。
+
+#### `Interop::ToValue`（方法）
+
+```cpp
+static ScriptValue ToValue(const T& value)
+```
+
+任意 C++ 值 → 脚本值。
+
+#### `Interop::FromValue`（方法）
+
+```cpp
+static T FromValue(const ScriptValue& value)
+```
+
+脚本值 → 任意 C++ 值。
+
+#### `Interop::IsCallable`（方法）
+
+```cpp
+static bool IsCallable(const ScriptValue& value) noexcept
+```
+
+值是否可调用（脚本函数或宿主函数）。
+
+- 参数 `value`：脚本值。
+- 返回：可调用返回 true。
+#### `Interop::CallableArity`（方法）
+
+```cpp
+static Int32 CallableArity(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本函数的形参个数；宿主函数或非函数返回 -1。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：脚本值。
+- 返回：形参个数，未知为 -1。
+#### `Interop::ToNumbers`（方法）
+
+```cpp
+static std::vector<Float64> ToNumbers(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本数组 → 数值向量（非数组返回空）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：数组值。
+- 返回：数值列表。
+#### `Interop::FromNumbers`（方法）
+
+```cpp
+static ScriptValue FromNumbers(ScriptRuntime& runtime, const std::vector<Float64>& numbers)
+```
+
+数值向量 → 脚本数组。
+
+- 参数 `runtime`：运行时。
+- 参数 `numbers`：数值列表。
+- 返回：脚本数组。
+#### `Interop::ToInts`（方法）
+
+```cpp
+static std::vector<Int32> ToInts(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本数组 → 32 位整数向量（非数组返回空，元素截断取整）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：数组值。
+- 返回：整数列表。
+#### `Interop::FromInts`（方法）
+
+```cpp
+static ScriptValue FromInts(ScriptRuntime& runtime, const std::vector<Int32>& numbers)
+```
+
+32 位整数向量 → 脚本数组。
+
+- 参数 `runtime`：运行时。
+- 参数 `numbers`：整数列表。
+- 返回：脚本数组。
+#### `Interop::ToInt64s`（方法）
+
+```cpp
+static std::vector<Int64> ToInt64s(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本数组 → 64 位整数向量（非数组返回空）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：数组值。
+- 返回：整数列表。
+#### `Interop::FromInt64s`（方法）
+
+```cpp
+static ScriptValue FromInt64s(ScriptRuntime& runtime, const std::vector<Int64>& numbers)
+```
+
+64 位整数向量 → 脚本数组。
+
+- 参数 `runtime`：运行时。
+- 参数 `numbers`：整数列表。
+- 返回：脚本数组。
+#### `Interop::ToBools`（方法）
+
+```cpp
+static std::vector<bool> ToBools(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本数组 → 布尔向量（非数组返回空，按真值转换）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：数组值。
+- 返回：布尔列表。
+#### `Interop::FromBools`（方法）
+
+```cpp
+static ScriptValue FromBools(ScriptRuntime& runtime, const std::vector<bool>& flags)
+```
+
+布尔向量 → 脚本数组。
+
+- 参数 `runtime`：运行时。
+- 参数 `flags`：布尔列表。
+- 返回：脚本数组。
+#### `Interop::ToTexts`（方法）
+
+```cpp
+static std::vector<String> ToTexts(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本数组 → 文本向量（非字符串元素转空串）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：数组值。
+- 返回：文本列表。
+#### `Interop::FieldCount`（方法）
+
+```cpp
+static SizeType FieldCount(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本对象字段数（非对象返回 0）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：对象值。
+- 返回：字段个数。
+#### `Interop::RenameField`（方法）
+
+```cpp
+static bool RenameField(ScriptRuntime& runtime, const ScriptValue& object, const String& from, const String& to)
+```
+
+重命名字段（保持插入位置）；缺失或新名为空返回 false。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：目标对象。
+- 参数 `from`：旧字段名。
+- 参数 `to`：新字段名。
+- 返回：改名成功返回 true。
+#### `Interop::RemoveField`（方法）
+
+```cpp
+static bool RemoveField(ScriptRuntime& runtime, const ScriptValue& object, const String& name)
+```
+
+删除字段；字段不存在或目标非对象返回 false。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：目标对象。
+- 参数 `name`：字段名。
+- 返回：删除成功返回 true。
+#### `Interop::ToFields`（方法）
+
+```cpp
+static std::vector<std::pair<String, ScriptValue>> ToFields( const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本对象 → 字段列表（非对象返回空）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：对象值。
+- 返回：键值对列表。
+#### `Interop::FromFields`（方法）
+
+```cpp
+static ScriptValue FromFields( ScriptRuntime& runtime, const std::vector<std::pair<String, ScriptValue>>& fields)
+```
+
+字段列表 → 脚本对象。
+
+- 参数 `runtime`：运行时。
+- 参数 `fields`：键值对列表。
+- 返回：脚本对象。
+#### `Interop::FromNumberFields`（方法）
+
+```cpp
+static ScriptValue FromNumberFields( ScriptRuntime& runtime, const std::vector<std::pair<String, Float64>>& fields)
+```
+
+数值字段列表 → 脚本对象。
+
+- 参数 `runtime`：运行时。
+- 参数 `fields`：键与数值。
+- 返回：脚本对象。
+#### `Interop::FromTexts`（方法）
+
+```cpp
+static ScriptValue FromTexts(ScriptRuntime& runtime, const std::vector<String>& texts)
+```
+
+文本向量 → 脚本数组。
+
+- 参数 `runtime`：运行时。
+- 参数 `texts`：文本列表。
+- 返回：脚本数组。
+#### `Interop::CloneValue`（方法）
+
+```cpp
+static ScriptValue CloneValue(ScriptRuntime& runtime, const ScriptValue& value, SizeType depthLimit = 64)
+```
+
+深拷贝脚本值：数组与对象逐层复制，标量原样返回。 循环引用靠 截断（到达上限时返回原引用）， 因此不会无限递归。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：源值。
+- 参数 `depthLimit`：剩余可复制层数。
+- 返回：拷贝后的值。
+#### `Interop::MergeFields`（方法）
+
+```cpp
+static SizeType MergeFields(ScriptRuntime& runtime, const ScriptValue& target, const ScriptValue& source, bool overwrite = true)
+```
+
+把源对象的字段合并进目标对象（浅合并；值是共享引用，需要隔离请先 用 `CloneValue`）。目标与源相同时先快照字段，避免边写边读。
+
+- 参数 `runtime`：运行时。
+- 参数 `target`：目标对象。
+- 参数 `source`：源对象。
+- 参数 `overwrite`：同名键是否覆盖。
+- 返回：实际写入的字段数。
+#### `Interop::KeysOf`（方法）
+
+```cpp
+static std::vector<String> KeysOf(const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+脚本对象的字段名列表（非对象返回空）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：对象值。
+- 返回：字段名列表。
+#### `Interop::TryGetField`（方法）
+
+```cpp
+static bool TryGetField(const ScriptRuntime& runtime, const ScriptValue& object, const String& name, ScriptValue& value)
+```
+
+按字段名取脚本值；字段缺失或目标非对象返回 false。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：对象值。
+- 参数 `name`：字段名。
+- 参数 `value`：输出字段值。
+- 返回：字段存在且值非 undefined 时 true。
+#### `Interop::GetNumberField`（方法）
+
+```cpp
+static Float64 GetNumberField(const ScriptRuntime& runtime, const ScriptValue& object, const String& name, Float64 fallback = 0.0)
+```
+
+取数值字段（缺失或非数值用回退值）。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：对象值。
+- 参数 `name`：字段名。
+- 参数 `fallback`：回退值。
+- 返回：字段数值或回退值。
+#### `Interop::GetTextField`（方法）
+
+```cpp
+static String GetTextField(const ScriptRuntime& runtime, const ScriptValue& object, const String& name, const String& fallback = String())
+```
+
+取文本字段（缺失或非字符串用回退值）。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：对象值。
+- 参数 `name`：字段名。
+- 参数 `fallback`：回退值。
+- 返回：字段文本或回退值。
+#### `Interop::GetBoolField`（方法）
+
+```cpp
+static bool GetBoolField(const ScriptRuntime& runtime, const ScriptValue& object, const String& name, bool fallback = false)
+```
+
+取布尔字段（按真值转换；缺失用回退值）。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：对象值。
+- 参数 `name`：字段名。
+- 参数 `fallback`：回退值。
+- 返回：字段真值或回退值。
+#### `Interop::SetNumberField`（方法）
+
+```cpp
+static bool SetNumberField(ScriptRuntime& runtime, const ScriptValue& object, const String& name, Float64 value)
+```
+
+写数值字段（目标不是对象返回 false）。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：对象值。
+- 参数 `name`：字段名。
+- 参数 `value`：数值。
+- 返回：写入返回 true。
+#### `Interop::SetTextField`（方法）
+
+```cpp
+static bool SetTextField(ScriptRuntime& runtime, const ScriptValue& object, const String& name, const String& text)
+```
+
+写文本字段（目标不是对象返回 false）。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：对象值。
+- 参数 `name`：字段名。
+- 参数 `text`：文本。
+- 返回：写入返回 true。
+#### `Interop::SetBoolField`（方法）
+
+```cpp
+static bool SetBoolField(ScriptRuntime& runtime, const ScriptValue& object, const String& name, bool flag)
+```
+
+写布尔字段（目标不是对象返回 false）。
+
+- 参数 `runtime`：运行时。
+- 参数 `object`：对象值。
+- 参数 `name`：字段名。
+- 参数 `flag`：真值。
+- 返回：写入返回 true。
+#### `Interop::DeepEquals`（方法）
+
+```cpp
+static bool DeepEquals(const ScriptRuntime& runtime, const ScriptValue& left, const ScriptValue& right)
+```
+
+结构深比较：数组逐元素、对象逐字段（字段顺序无关）。
+
+- 参数 `runtime`：运行时。
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：类型与内容都相同返回 true；NaN 与自身不相等。
+#### `Interop::GetPath`（方法）
+
+```cpp
+static ScriptValue GetPath(const ScriptRuntime& runtime, const ScriptValue& root, StringView path)
+```
+
+按点分路径读取属性（数组段用数字下标）。
+
+- 参数 `runtime`：运行时。
+- 参数 `root`：根值。
+- 参数 `path`：形如 `user.tags.0.name` 的路径；空路径返回根值。
+- 返回：路径末端值；任一段缺失返回 undefined。
+#### `Interop::SetPath`（方法）
+
+```cpp
+static bool SetPath(ScriptRuntime& runtime, const ScriptValue& root, StringView path, const ScriptValue& value)
+```
+
+按点分路径写属性（末端写入对象字段或数组下标）。
+
+- 参数 `runtime`：运行时。
+- 参数 `root`：根值。
+- 参数 `path`：点分路径。
+- 参数 `value`：新值。
+- 返回：父节点可写返回 true；中间段缺失或父节点非容器返回 false。
+#### `Interop::HasPath`（方法）
+
+```cpp
+static bool HasPath(const ScriptRuntime& runtime, const ScriptValue& root, StringView path)
+```
+
+路径是否存在且末端不是 undefined。
+
+- 参数 `runtime`：运行时。
+- 参数 `root`：根值。
+- 参数 `path`：点分路径。
+- 返回：存在返回 true。
+#### `Interop::ToJsonText`（方法）
+
+```cpp
+static String ToJsonText(ScriptRuntime& runtime, const ScriptValue& value, bool pretty = false)
+```
+
+脚本值 → JSON 文本（函数与 undefined 落成 null）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：脚本值。
+- 参数 `pretty`：是否缩进输出。
+- 返回：JSON 文本。
+#### `Interop::FromJsonText`（方法）
+
+```cpp
+static bool FromJsonText(ScriptRuntime& runtime, const String& text, ScriptValue& value, String& error)
+```
+
+JSON 文本 → 脚本值。
+
+- 参数 `runtime`：运行时。
+- 参数 `text`：JSON 文本。
+- 参数 `value`：输出脚本值；失败时保持原值。
+- 参数 `error`：失败原因。
+- 返回：解析成功返回 true。
+#### `CallableTraits`（类型）
+
+```cpp
+struct CallableTraits<R(*)(Args...)>
+```
+
+类型 `CallableTraits`：职责与用法见下列公开成员。
+
+#### `CallableTraits::Return`（别名）
+
+```cpp
+using Return = R
+```
+
+返回类型。
+
+#### `CallableTraits::Arguments`（别名）
+
+```cpp
+using Arguments = std::tuple<Args...>
+```
+
+参数元组。
+
+#### `CallableTraits`（类型）
+
+```cpp
+struct CallableTraits<R(C::*)(Args...) const>
+```
+
+类型 `CallableTraits`：职责与用法见下列公开成员。
+
+#### `CallableTraits::Return`（别名）
+
+```cpp
+using Return = R
+```
+
+返回类型。
+
+#### `CallableTraits::Arguments`（别名）
+
+```cpp
+using Arguments = std::tuple<Args...>
+```
+
+参数元组。
+
+#### `CallableTraits`（类型）
+
+```cpp
+struct CallableTraits<R(C::*)(Args...)>
+```
+
+类型 `CallableTraits`：职责与用法见下列公开成员。
+
+#### `CallableTraits::Return`（别名）
+
+```cpp
+using Return = R
+```
+
+返回类型。
+
+#### `CallableTraits::Arguments`（别名）
+
+```cpp
+using Arguments = std::tuple<Args...>
+```
+
+参数元组。
+
+#### `MakeHostFunctionImpl`（方法）
+
+```cpp
+HostFunction MakeHostFunctionImpl(Callable callable, std::tuple<Args...>*, std::index_sequence<Index...>)
+```
+
+把 lambda 包成带类型转换的宿主函数。
+
+#### `RegisterTyped`（方法）
+
+```cpp
+void RegisterTyped(ScriptEngine& engine, StringView name, Callable callable)
+```
+
+注册类型化宿主函数（参数/返回值自动转换）。
+
+#### `ScriptCallable`（类型）
+
+```cpp
+class ScriptCallable final {
+```
+
+可被宿主重复调用的脚本函数（模块 + 函数值）。
+
+#### `ScriptCallable::ScriptCallable`（方法）
+
+```cpp
+ScriptCallable()
+```
+
+构造 `ScriptCallable`：按参数初始化实例。
+
+#### `ScriptCallable::ScriptCallable`（方法）
+
+```cpp
+ScriptCallable(std::shared_ptr<const ScriptModule> module, ScriptValue function) : module_(std::move(module)), function_(std::move(function))
+```
+
+构造。
+
+#### `ScriptCallable::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+是否持有可调用值。
+
+#### `ScriptCallable::Call`（方法）
+
+```cpp
+bool Call(ScriptEngine& engine, const std::vector<ScriptValue>& arguments, ScriptResult& result) const
+```
+
+带实参调用。
+
+#### `ScriptCallable::Call`（方法）
+
+```cpp
+bool Call(ScriptEngine& engine, ScriptResult& result, Args&&... args) const
+```
+
+类型化调用（实参自动转脚本值）。
+
+## ASL/Scripting/Optimizer.h
+
+#### `ScriptOptimizer`（类型）
+
+```cpp
+class ScriptOptimizer final {
+```
+
+字节码后处理优化器。
+
+#### `ScriptOptimizer::ScriptOptimizer`（方法）
+
+```cpp
+ScriptOptimizer()
+```
+
+构造 `ScriptOptimizer`：按参数初始化实例。
+
+#### `ScriptOptimizer::Optimize`（方法）
+
+```cpp
+static void Optimize(ScriptModule& module)
+```
+
+优化整个模块的所有 chunk。
+
+- 参数 `module`：编译产物（就地修改）。
+## ASL/Scripting/Promise.h
+
+#### `PromiseState`（类型）
+
+```cpp
+enum class PromiseState : UInt8 {
+```
+
+Promise 状态。
+
+#### `Pending`（枚举值）
+
+```cpp
+Pending = 0
+```
+
+等待 settle。
+
+#### `Fulfilled`（枚举值）
+
+```cpp
+Fulfilled = 1
+```
+
+已成功（Result() 是兑现值）。
+
+#### `Rejected`（枚举值）
+
+```cpp
+Rejected = 2
+```
+
+已拒绝（Result() 是拒绝原因）。
+
+#### `Promise`（类型）
+
+```cpp
+class Promise final {
+```
+
+一次性 Promise：settle → 微任务派发回调 → 派生 Promise 传递结果。
+
+- 说明：回调是宿主侧 `std::function`（入参为兑现值/拒绝原因，返回值 resolve 派生链）——**不是**脚本函数值：脚本回调需要经 VM 调用， 而在微任务的宿主回调里再入 VM 属于嵌套 Invoke，本头不做。需要脚本 参与时，让宿主把脚本侧结果写成值再喂给 Promise。
+#### `Promise::Handler`（别名）
+
+```cpp
+using Handler = std::function<ScriptValue(const ScriptValue&)>
+```
+
+回调类型：入参为兑现值/拒绝原因，返回值 resolve 派生链。
+
+#### `Promise::Promise`（方法）
+
+```cpp
+explicit Promise(ScriptEventLoop& loop) : loop_(loop)
+```
+
+构造一个 Pending 的 Promise。
+
+- 参数 `loop`：事件循环（回调经其微任务派发；引用须活得比 本 Promise 及其派生链长）。
+#### `Promise::Resolved`（方法）
+
+```cpp
+static Promise Resolved(ScriptEventLoop& loop, ScriptValue value)
+```
+
+构造一个已兑现的 Promise。
+
+- 参数 `loop`：事件循环。
+- 参数 `value`：兑现值。
+- 返回：状态为 Fulfilled 的 Promise。
+#### `Promise::Rejected`（方法）
+
+```cpp
+static Promise Rejected(ScriptEventLoop& loop, ScriptValue reason)
+```
+
+构造一个已拒绝的 Promise。
+
+- 参数 `loop`：事件循环。
+- 参数 `reason`：拒绝原因。
+- 返回：状态为 Rejected 的 Promise。
+#### `Promise::Promise`（方法）
+
+```cpp
+Promise(const Promise&)
+```
+
+构造 `Promise`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const Promise&`。
+#### `Promise::operator`（方法）
+
+```cpp
+Promise& operator=(const Promise&)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `const Promise&`。
+- 返回：操作结果。
+#### `Promise::Promise`（方法）
+
+```cpp
+Promise(Promise&&)
+```
+
+构造 `Promise`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `Promise&&`。
+#### `Promise::operator`（方法）
+
+```cpp
+Promise& operator=(Promise&&)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `Promise&&`。
+- 返回：操作结果。
+#### `Promise::Resolve`（方法）
+
+```cpp
+void Resolve(ScriptValue value)
+```
+
+兑现（Pending → Fulfilled；已 settle 时为 no-op）。
+
+- 参数 `value`：兑现值。
+#### `Promise::Reject`（方法）
+
+```cpp
+void Reject(ScriptValue reason)
+```
+
+拒绝（Pending → Rejected；已 settle 时为 no-op）。
+
+- 参数 `reason`：拒绝原因。
+#### `Promise::Then`（方法）
+
+```cpp
+Promise& Then(Handler onFulfilled, Handler onRejected)
+```
+
+注册回调并返回派生 Promise（链式传递结果）。
+
+- 参数 `onFulfilled`：兑现回调（空 = 穿透兑现值）。
+- 参数 `onRejected`：拒绝回调（空 = 穿透拒绝原因）。
+- 返回：派生 Promise 的引用（由本 Promise 持有，随本链销毁）。
+- 说明：无论当时是否已 settle，回调都经**微任务**异步调用（A+ 2.2.4）。 回调内再 Resolve/Reject 其它 Promise、入队微任务都合法（同一 Pump 内按序处理，受事件循环上限约束）。
+#### `Promise::Catch`（方法）
+
+```cpp
+Promise& Catch(Handler onRejected)
+```
+
+只处理拒绝的便捷形态（等价 Then(nullptr, onRejected)）。
+
+- 参数 `onRejected`：拒绝回调。
+- 返回：派生 Promise 的引用。
+#### `Promise::GetState`（方法）
+
+```cpp
+PromiseState GetState() const noexcept
+```
+
+当前状态。
+
+#### `Promise::Result`（方法）
+
+```cpp
+const ScriptValue& Result() const noexcept
+```
+
+兑现值（Fulfilled）或拒绝原因（Rejected）；Pending 时为 Undefined。
+
+## ASL/Scripting/RegisterAllocator.h
+
+#### `LiveInterval`（类型）
+
+```cpp
+struct LiveInterval final {
+```
+
+一个虚拟寄存器的活跃区间（闭区间，单位：指令下标）。
+
+#### `LiveInterval::VirtualRegister`（字段）
+
+```cpp
+SizeType VirtualRegister
+```
+
+虚拟寄存器编号。
+
+#### `LiveInterval::Start`（字段）
+
+```cpp
+SizeType Start
+```
+
+区间起点（包含）。
+
+#### `LiveInterval::End`（字段）
+
+```cpp
+SizeType End
+```
+
+区间终点（包含）。
+
+#### `InterferenceGraph`（类型）
+
+```cpp
+struct InterferenceGraph final {
+```
+
+冲突图（邻接表，按虚拟寄存器编号索引）。
+
+#### `InterferenceGraph::NodeCount`（字段）
+
+```cpp
+SizeType NodeCount
+```
+
+节点数（= 最大虚拟寄存器编号 + 1）。
+
+#### `InterferenceGraph::Neighbors`（字段）
+
+```cpp
+std::vector<std::vector<SizeType>> Neighbors
+```
+
+每个节点的邻居列表（升序、无重复）。
+
+#### `InterferenceGraph::EdgeCount`（字段）
+
+```cpp
+SizeType EdgeCount
+```
+
+无向边数。
+
+#### `InterferenceGraph::Adjacent`（方法）
+
+```cpp
+bool Adjacent(SizeType left, SizeType right) const noexcept
+```
+
+两个节点之间是否存在冲突边。
+
+#### `InterferenceGraph::Degree`（方法）
+
+```cpp
+SizeType Degree(SizeType node) const noexcept
+```
+
+节点的度数；越界返回 0。
+
+#### `RegisterAllocation`（类型）
+
+```cpp
+struct RegisterAllocation final {
+```
+
+一次寄存器分配的结果。
+
+#### `RegisterAllocation::Registers`（字段）
+
+```cpp
+std::vector<Int32> Registers
+```
+
+按虚拟寄存器编号索引的物理寄存器编号；-1 表示溢出。
+
+#### `RegisterAllocation::Spilled`（字段）
+
+```cpp
+std::vector<SizeType> Spilled
+```
+
+被溢出的虚拟寄存器（升序）。
+
+#### `RegisterAllocation::RegisterCount`（字段）
+
+```cpp
+SizeType RegisterCount
+```
+
+实际使用的物理寄存器个数（编号恒为 0..RegisterCount-1）。
+
+#### `RegisterAllocation::RegisterOf`（方法）
+
+```cpp
+Int32 RegisterOf(SizeType virtualRegister) const noexcept
+```
+
+取虚拟寄存器对应的物理寄存器；未出现或溢出返回 -1。
+
+#### `RegisterAllocation::IsSpilled`（方法）
+
+```cpp
+bool IsSpilled(SizeType virtualRegister) const noexcept
+```
+
+虚拟寄存器是否被溢出。
+
+#### `RegisterAllocator`（类型）
+
+```cpp
+class RegisterAllocator final {
+```
+
+寄存器分配器。
+
+#### `RegisterAllocator::RegisterAllocator`（方法）
+
+```cpp
+RegisterAllocator()
+```
+
+构造 `RegisterAllocator`：按参数初始化实例。
+
+#### `RegisterAllocator::BuildInterference`（方法）
+
+```cpp
+static InterferenceGraph BuildInterference( const std::vector<LiveInterval>& intervals)
+```
+
+由活跃区间建立冲突图。
+
+#### `RegisterAllocator::LinearScan`（方法）
+
+```cpp
+static bool LinearScan(const std::vector<LiveInterval>& intervals, SizeType registerCount, RegisterAllocation& result)
+```
+
+线性扫描分配（Poletto–Sarkar）：按开始点排序；活动表满时溢出 结束最晚者。区间图上溢出数最优。
+
+#### `RegisterAllocator::GraphColoring`（方法）
+
+```cpp
+static bool GraphColoring( const std::vector<LiveInterval>& intervals, SizeType registerCount, RegisterAllocation& result)
+```
+
+图着色分配（Chaitin–Briggs）：按当前度数与寄存器数的关系反复 化简（度 < R 的节点先入栈），必要时选择度最大的节点作为 潜在溢出者，最后逆序着色。
+
+#### `RegisterAllocator::Validate`（方法）
+
+```cpp
+static bool Validate(const std::vector<LiveInterval>& intervals, const RegisterAllocation& allocation)
+```
+
+校验分配：区间不重叠或寄存器不同、溢出列表与 -1 一致、 寄存器编号落在 RegisterCount 内且首尾连续。
+
+#### `RegisterAllocator::MinimumRegisters`（方法）
+
+```cpp
+static SizeType MinimumRegisters( const std::vector<LiveInterval>& intervals)
+```
+
+区间图的最少寄存器数（= 最大重叠数 = 团数）。也用作任意分配 的溢出下界：R 个寄存器对大小为 M 的团至少溢出 M-R 个区间。
+
+## ASL/Scripting/ScriptEngine.h
+
+#### `ScriptLanguage`（类型）
+
+```cpp
+enum class ScriptLanguage : UInt8 {
+```
+
+脚本语言前端。
+
+#### `JavaScript`（枚举值）
+
+```cpp
+JavaScript = 0
+```
+
+JavaScript 子集。
+
+#### `TypeScript`（枚举值）
+
+```cpp
+TypeScript = 1
+```
+
+TypeScript 子集（类型注解擦除 + 可选静态类型检查）。
+
+#### `Lua`（枚举值）
+
+```cpp
+Lua = 2
+```
+
+Lua 子集。
+
+#### `Brainfuck`（枚举值）
+
+```cpp
+Brainfuck = 3
+```
+
+Brainfuck（解释执行；Run 直接产出输出文本）。
+
+#### `ScriptResult`（类型）
+
+```cpp
+struct ScriptResult final {
+```
+
+一次执行的结果。
+
+#### `ScriptResult::Success`（字段）
+
+```cpp
+bool Success = false
+```
+
+编译与执行是否全部成功。
+
+#### `ScriptResult::Value`（字段）
+
+```cpp
+ScriptValue Value
+```
+
+脚本最后一个表达式 / return 的值。
+
+#### `ScriptResult::Error`（字段）
+
+```cpp
+String Error
+```
+
+失败原因（编译失败为诊断摘要，运行失败为 VM 错误）。
+
+#### `ScriptResult::Output`（字段）
+
+```cpp
+String Output
+```
+
+脚本 print 产生的输出。
+
+#### `ScriptResult::Diagnostics`（字段）
+
+```cpp
+Collections::List<ScriptDiagnostic> Diagnostics
+```
+
+编译诊断。
+
+#### `ScriptEngine`（类型）
+
+```cpp
+class ScriptEngine final {
+```
+
+脚本引擎：持有运行时状态、宿主函数与编译选项。
+
+#### `ScriptEngine::ScriptEngine`（方法）
+
+```cpp
+ScriptEngine()
+```
+
+构造引擎并安装内建函数。
+
+#### `ScriptEngine::Runtime`（方法）
+
+```cpp
+ScriptRuntime& Runtime() noexcept
+```
+
+取运行时状态（用于构造数组 / 对象等复合值）。
+
+- 返回：运行时引用。
+#### `ScriptEngine::Runtime`（方法）
+
+```cpp
+const ScriptRuntime& Runtime() const noexcept
+```
+
+取运行时状态（只读）。
+
+- 返回：运行时常量引用。
+#### `ScriptEngine::SetGlobal`（方法）
+
+```cpp
+void SetGlobal(const StringView& name, const ScriptValue& value)
+```
+
+设置宿主全局变量。
+
+- 参数 `name`：变量名。
+- 参数 `value`：值。
+#### `ScriptEngine::GetGlobal`（方法）
+
+```cpp
+ScriptValue GetGlobal(const StringView& name) const
+```
+
+读取全局变量。
+
+- 参数 `name`：变量名。
+- 返回：变量值。
+#### `ScriptEngine::GlobalNames`（方法）
+
+```cpp
+std::vector<String> GlobalNames() const
+```
+
+枚举全部全局名（内建 + 脚本 + 宿主注册）。
+
+- 返回：名字列表（创建顺序）。
+#### `ScriptEngine::HasGlobal`（方法）
+
+```cpp
+bool HasGlobal(const StringView& name) const
+```
+
+是否存在指定全局。
+
+- 参数 `name`：名字。
+- 返回：存在返回 true。
+#### `ScriptEngine::RemoveGlobal`（方法）
+
+```cpp
+bool RemoveGlobal(const StringView& name)
+```
+
+删除指定全局（内建函数同样可删）。
+
+- 参数 `name`：名字。
+- 返回：删除成功返回 true。
+#### `ScriptEngine::RegisterFunction`（方法）
+
+```cpp
+void RegisterFunction(const StringView& name, HostFunction function)
+```
+
+注册宿主函数，脚本可直接调用。
+
+- 参数 `name`：脚本可见的名字。
+- 参数 `function`：C++ 回调。
+#### `ScriptEngine::RegisterNative`（方法）
+
+```cpp
+void RegisterNative(const StringView& name, NativeCallback callback, void* context = nullptr)
+```
+
+注册零类型擦除的原生函数（避免 Delegate 的间接调用）。
+
+- 参数 `name`：脚本可见的名字。
+- 参数 `callback`：函数指针。
+- 参数 `context`：宿主上下文，可为 nullptr。
+#### `ScriptEngine::SetTypeChecking`（方法）
+
+```cpp
+void SetTypeChecking(bool enabled) noexcept
+```
+
+开关 TypeScript 静态类型检查。
+
+- 参数 `enabled`：是否启用。
+#### `ScriptEngine::SetMaxSteps`（方法）
+
+```cpp
+void SetMaxSteps(SizeType limit) noexcept
+```
+
+设置单次执行的最大指令数。
+
+- 参数 `limit`：步数上限。
+#### `ScriptEngine::SetHotPathProfiling`（方法）
+
+```cpp
+void SetHotPathProfiling(bool enabled, UInt32 threshold = 1024) noexcept
+```
+
+开关执行期热点采样（基本块命中 / 回边）。
+
+- 参数 `enabled`：是否启用。
+- 参数 `threshold`：判定"热块"的执行次数阈值。
+- 说明：默认关闭，关闭时 VM 主循环只有一次布尔判断，不分配任何采样表。 打开后每次 Execute 会给出按基本块聚合的执行次数与回边次数， 是后续局部 JIT / 预解码的输入，而不改变执行语义。
+#### `ScriptEngine::HotPathReport`（方法）
+
+```cpp
+const ScriptHotPathReport& HotPathReport() const noexcept
+```
+
+最近一次执行的热点报告（未启用采样时为空）。
+
+- 返回：热点报告。
+#### `ScriptEngine::Output`（方法）
+
+```cpp
+const String& Output() const noexcept
+```
+
+取脚本输出。
+
+- 返回：print 累积的文本。
+#### `ScriptEngine::ClearOutput`（方法）
+
+```cpp
+void ClearOutput()
+```
+
+清空脚本输出。
+
+#### `ScriptEngine::Compile`（方法）
+
+```cpp
+ScriptModule Compile(ScriptLanguage language, const StringView& source) const
+```
+
+把源码编译为可缓存的字节码模块。
+
+- 参数 `language`：语言前端。
+- 参数 `source`：源码文本。
+- 返回：编译产物；Success 表示无诊断错误。
+#### `ScriptEngine::Execute`（方法）
+
+```cpp
+bool Execute(const ScriptModule& module, ScriptResult& result)
+```
+
+执行已编译的模块。
+
+- 参数 `module`：编译产物。
+- 参数 `result`：执行结果。
+- 返回：是否成功。
+#### `ScriptEngine::Invoke`（方法）
+
+```cpp
+bool Invoke(const ScriptModule& module, const ScriptValue& function, const std::vector<ScriptValue>& arguments, ScriptResult& result)
+```
+
+调用脚本函数（宿主 → 脚本）。典型用途：把 GUI 事件、定时器、 网络回调送回脚本闭包。
+
+- 参数 `module`：该函数所属的编译产物（闭包自带函数体时可传空模块）。
+- 参数 `function`：函数值（由脚本返回或存入宿主变量）。
+- 参数 `arguments`：实参数组。
+- 参数 `result`：执行结果（Value 为返回值）。
+- 返回：是否成功。
+- 说明：允许在脚本执行期间嵌套调用（VM 会保存并恢复外层栈与调用帧）， 因此窗口消息循环里直接派发点击是安全的。
+#### `ScriptEngine::Invoke`（方法）
+
+```cpp
+bool Invoke(const ScriptModule& module, const ScriptValue& function, ScriptResult& result)
+```
+
+调用脚本函数（无参便捷重载）。
+
+- 参数 `module`：编译产物。
+- 参数 `function`：函数值。
+- 参数 `result`：执行结果。
+- 返回：是否成功。
+#### `ScriptEngine::InvokeByName`（方法）
+
+```cpp
+bool InvokeByName(const ScriptModule& module, const StringView& name, const std::vector<ScriptValue>& arguments, ScriptResult& result)
+```
+
+按全局名调用脚本函数（宿主事件 → 脚本入口的常用形式）。
+
+- 参数 `module`：该函数所属的编译产物。
+- 参数 `name`：全局函数名。
+- 参数 `arguments`：实参数组。
+- 参数 `result`：执行结果（Value 为返回值）。
+- 返回：名字存在且可调用并执行成功时 true。
+#### `ScriptEngine::InvokeByName`（方法）
+
+```cpp
+bool InvokeByName(const ScriptModule& module, const StringView& name, ScriptResult& result)
+```
+
+按全局名调用无参脚本函数。
+
+- 参数 `module`：编译产物。
+- 参数 `name`：全局函数名。
+- 参数 `result`：执行结果。
+- 返回：是否成功。
+#### `ScriptEngine::Run`（方法）
+
+```cpp
+bool Run(ScriptLanguage language, const StringView& source, ScriptResult& result)
+```
+
+编译并立即执行（便捷入口）。
+
+- 参数 `language`：语言前端。
+- 参数 `source`：源码文本。
+- 参数 `result`：执行结果。
+- 返回：是否成功。
+#### `ScriptEngine::RunBrainfuck`（方法）
+
+```cpp
+bool RunBrainfuck(const StringView& program, const StringView& input, ScriptResult& result)
+```
+
+直接解释一段 Brainfuck（附加语言入口，非字节码 VM 路径）。
+
+- 参数 `program`：程序文本。
+- 参数 `input`：输入文本（',' 读取）。
+- 参数 `result`：执行结果；Output 为程序输出。
+- 返回：成功返回 true。
+## ASL/Scripting/ScriptValue.h
+
+#### `ScriptType`（类型）
+
+```cpp
+enum class ScriptType : UInt8 {
+```
+
+脚本值的动态类型标签。
+
+#### `Undefined`（枚举值）
+
+```cpp
+Undefined = 0
+```
+
+undefined。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 1
+```
+
+null。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 2
+```
+
+布尔。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 3
+```
+
+双精度数值。
+
+#### `String`（枚举值）
+
+```cpp
+String = 4
+```
+
+字符串（共享缓冲）。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 5
+```
+
+数组（句柄池）。
+
+#### `Object`（枚举值）
+
+```cpp
+Object = 6
+```
+
+对象（句柄池）。
+
+#### `Function`（枚举值）
+
+```cpp
+Function = 7
+```
+
+脚本函数（句柄池）。
+
+#### `Native`（枚举值）
+
+```cpp
+Native = 8
+```
+
+宿主 / 原生函数（句柄池）。
+
+#### `ScriptCapture`（类型）
+
+```cpp
+struct ScriptCapture final {
+```
+
+闭包捕获描述：函数值创建时从父环境抓取一个单元。
+
+#### `ScriptCapture::NameId`（字段）
+
+```cpp
+UInt32 NameId
+```
+
+字段 `NameId`：保存所属类型的状态。
+
+#### `ScriptCapture::FromLocalEnvironment`（字段）
+
+```cpp
+bool FromLocalEnvironment = false
+```
+
+字段 `FromLocalEnvironment`：保存所属类型的状态。
+
+#### `ScriptCapture::ParentSlot`（字段）
+
+```cpp
+UInt32 ParentSlot
+```
+
+字段 `ParentSlot`：保存所属类型的状态。
+
+#### `ScriptStringBuffer`（类型）
+
+```cpp
+class ScriptStringBuffer final {
+```
+
+字符串共享缓冲：拷贝 ScriptValue 时 AddRef，析构时 Release。
+
+#### `ScriptStringBuffer::ScriptStringBuffer`（方法）
+
+```cpp
+ScriptStringBuffer()
+```
+
+构造空缓冲。
+
+#### `ScriptStringBuffer::ScriptStringBuffer`（方法）
+
+```cpp
+explicit ScriptStringBuffer(const String& text) : value(text)
+```
+
+从文本构造。
+
+- 参数 `text`：文本。
+#### `ScriptStringBuffer::Value`（方法）
+
+```cpp
+const String& Value() const noexcept
+```
+
+文本内容。
+
+- 返回：只读文本。
+#### `ScriptStringBuffer::ReferenceCount`（方法）
+
+```cpp
+UInt32 ReferenceCount() const noexcept
+```
+
+引用计数（VM 热路径判断唯一所有权用）。
+
+- 返回：当前引用数。
+#### `ScriptStringBuffer::AppendInPlace`（方法）
+
+```cpp
+void AppendInPlace(const String& text)
+```
+
+原地追加文本（仅当缓冲唯一持有时由 VM 调用）。
+
+- 参数 `text`：追加内容。
+#### `ScriptStringBuffer::AddRef`（方法）
+
+```cpp
+void AddRef() const noexcept
+```
+
+增加引用。
+
+#### `ScriptStringBuffer::Release`（方法）
+
+```cpp
+void Release() const noexcept
+```
+
+减少引用，归零时销毁自身。
+
+#### `ScriptValue`（类型）
+
+```cpp
+class ScriptValue final {
+```
+
+脚本值：16 字节 tagged union，标量拷贝是位拷贝。
+
+#### `ScriptValue::InvalidHandle`（字段）
+
+```cpp
+static constexpr UInt32 InvalidHandle = 0xFFFFFFFFu
+```
+
+无效句柄。
+
+#### `ScriptValue::TryAppendInPlace`（方法）
+
+```cpp
+bool TryAppendInPlace(const ScriptValue& other)
+```
+
+原地追加（VM 热路径）：当自身是字符串且缓冲唯一持有时， 把 other（字符串）直接追加进自己的缓冲，避免 O(n) 拷贝新缓冲。
+
+- 参数 `other`：右操作数（仅支持字符串）。
+- 返回：完成原地追加返回 true；否则调用方回退到常规 Add。
+#### `ScriptValue::ScriptValue`（方法）
+
+```cpp
+ScriptValue()
+```
+
+构造 undefined。
+
+#### `ScriptValue::ScriptValue`（方法）
+
+```cpp
+ScriptValue(const ScriptValue& other) noexcept : type(other.type), payload(other.payload)
+```
+
+拷贝构造（字符串共享缓冲）。
+
+- 参数 `other`：源值。
+#### `ScriptValue::operator`（方法）
+
+```cpp
+ScriptValue& operator=(const ScriptValue& other) noexcept
+```
+
+拷贝赋值。
+
+- 参数 `other`：源值。
+- 返回：自身。
+#### `ScriptValue::ScriptValue`（方法）
+
+```cpp
+ScriptValue(ScriptValue&& other) noexcept : type(other.type), payload(other.payload)
+```
+
+移动构造（字符串指针直接转移）。
+
+- 参数 `other`：源值。
+#### `ScriptValue::operator`（方法）
+
+```cpp
+ScriptValue& operator=(ScriptValue&& other) noexcept
+```
+
+移动赋值。
+
+- 参数 `other`：源值。
+- 返回：自身。
+#### `ScriptValue::~ScriptValue`（方法）
+
+```cpp
+~ScriptValue()
+```
+
+析构（释放字符串缓冲引用）。
+
+#### `ScriptValue::HandleAssign`（方法）
+
+```cpp
+void HandleAssign(ScriptType targetType, UInt32 handle) noexcept
+```
+
+接管句柄（ScriptRuntime 的池创建路径专用）。
+
+- 参数 `targetType`：目标类型。
+- 参数 `handle`：池下标。
+#### `ScriptValue::Undefined`（方法）
+
+```cpp
+static ScriptValue Undefined() noexcept
+```
+
+构造 undefined。
+
+- 返回：undefined 值。
+#### `ScriptValue::Null`（方法）
+
+```cpp
+static ScriptValue Null() noexcept
+```
+
+构造 null。
+
+- 返回：null 值。
+#### `ScriptValue::Boolean`（方法）
+
+```cpp
+static ScriptValue Boolean(bool flag) noexcept
+```
+
+构造布尔。
+
+- 参数 `flag`：真值。
+- 返回：布尔值。
+#### `ScriptValue::Number`（方法）
+
+```cpp
+static ScriptValue Number(Float64 number) noexcept
+```
+
+构造数值。
+
+- 参数 `number`：数值。
+- 返回：数值。
+#### `ScriptValue::Text`（方法）
+
+```cpp
+static ScriptValue Text(const String& text)
+```
+
+构造字符串（新建共享缓冲）。
+
+- 参数 `text`：文本。
+- 返回：字符串值。
+#### `ScriptValue::Text`（方法）
+
+```cpp
+static ScriptValue Text(const std::string& text)
+```
+
+构造字符串（std::string 重载）。
+
+- 参数 `text`：文本。
+- 返回：字符串值。
+#### `ScriptValue::Type`（方法）
+
+```cpp
+ScriptType Type() const noexcept
+```
+
+类型标签。
+
+- 返回：类型。
+#### `ScriptValue::AsNumber`（方法）
+
+```cpp
+Float64 AsNumber() const noexcept
+```
+
+数值载荷。
+
+- 返回：数值。
+#### `ScriptValue::AsBoolean`（方法）
+
+```cpp
+bool AsBoolean() const noexcept
+```
+
+布尔载荷。
+
+- 返回：真值。
+#### `ScriptValue::HandleValue`（方法）
+
+```cpp
+UInt32 HandleValue() const noexcept
+```
+
+句柄池下标。
+
+- 返回：句柄。
+#### `ScriptValue::AsString`（方法）
+
+```cpp
+String AsString() const
+```
+
+字符串文本。
+
+- 返回：文本（非字符串类型为空）。
+#### `ScriptValue::AsStringView`（方法）
+
+```cpp
+std::string_view AsStringView() const
+```
+
+字符串视图。
+
+- 返回：std::string_view 视图。
+#### `ScriptValue::Length`（方法）
+
+```cpp
+SizeType Length() const
+```
+
+长度（字符串 = 字符数；其它 = 0）。
+
+- 返回：长度。
+#### `ScriptValue::IsUndefined`（方法）
+
+```cpp
+bool IsUndefined() const noexcept
+```
+
+类型判定。
+
+#### `ScriptValue::IsNull`（方法）
+
+```cpp
+bool IsNull() const noexcept
+```
+
+函数 `IsNull`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptValue::IsBoolean`（方法）
+
+```cpp
+bool IsBoolean() const noexcept
+```
+
+函数 `IsBoolean`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptValue::IsNumber`（方法）
+
+```cpp
+bool IsNumber() const noexcept
+```
+
+函数 `IsNumber`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptValue::IsString`（方法）
+
+```cpp
+bool IsString() const noexcept
+```
+
+函数 `IsString`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptValue::IsArray`（方法）
+
+```cpp
+bool IsArray() const noexcept
+```
+
+函数 `IsArray`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptValue::IsObject`（方法）
+
+```cpp
+bool IsObject() const noexcept
+```
+
+函数 `IsObject`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptValue::IsFunction`（方法）
+
+```cpp
+bool IsFunction() const noexcept
+```
+
+函数 `IsFunction`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ScriptValue::IsCallable`（方法）
+
+```cpp
+bool IsCallable() const noexcept
+```
+
+函数 `IsCallable`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `HostFunction`（别名）
+
+```cpp
+using HostFunction = std::function<ScriptValue(ScriptRuntime&, const ScriptValue*, SizeType)>
+```
+
+宿主函数类型：入参视图由 VM 的操作数栈直接提供（不复制）。
+
+#### `NativeCallback`（别名）
+
+```cpp
+using NativeCallback = ScriptValue (*)(ScriptRuntime&, const ScriptValue* arguments, SizeType count, void* context)
+```
+
+零类型擦除的原生函数指针（避免 std::function 间接层）。
+
+#### `ScriptNameTable`（类型）
+
+```cpp
+class ScriptNameTable final {
+```
+
+编译期名字驻留表：Intern 给出稳定 id，View 反查文本。
+
+#### `ScriptNameTable::Intern`（方法）
+
+```cpp
+UInt32 Intern(std::string_view name)
+```
+
+驻留一个名字（已存在则返回原 id）。
+
+- 参数 `name`：名字。
+- 返回：稳定 id（0 起）。
+#### `ScriptNameTable::View`（方法）
+
+```cpp
+std::string_view View(UInt32 id) const
+```
+
+反查名字文本。
+
+- 参数 `id`：驻留 id。
+- 返回：文本视图；越界为空。
+#### `ScriptNameTable::Names`（方法）
+
+```cpp
+const std::vector<std::string>& Names() const noexcept
+```
+
+驻留名字列表（ScriptGlobals::BindNames 绑定用）。
+
+- 返回：名字数组引用。
+#### `ScriptNameTable::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+已驻留名字数量。
+
+- 返回：数量。
+#### `ScriptNameTable::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空。
+
+- 返回：为空返回 true。
+#### `ScriptGlobals`（类型）
+
+```cpp
+class ScriptGlobals final {
+```
+
+槽式全局表：编译期用名字表把全局变量解析成槽下标（GetGlobalSlot / SetGlobalSlot），运行期宿主用名字读写（GetGlobal / SetGlobal）。
+
+#### `ScriptGlobals::BindNames`（方法）
+
+```cpp
+void BindNames(const std::vector<std::string>* table)
+```
+
+绑定模块名字表（槽下标与名字表下标一一对应）。 **持有副本**：传入的表通常属于临时的编译产物（ScriptModule）， 存指针会在模块销毁后悬垂。同名槽位继承既有值 —— 跨执行的全局 （前一轮脚本定义的函数 / 变量）必须在新模块下继续可见。
+
+- 参数 `table`：模块的名字表。
+#### `ScriptGlobals::GetGlobalSlot`（方法）
+
+```cpp
+ScriptValue GetGlobalSlot(UInt32 slot) const
+```
+
+读槽（按当前绑定名字表把槽 id 解析成名字，再到名字键控的 全局存储取值 —— 跨模块 / 跨执行的全局以名字为持久键）。
+
+- 参数 `slot`：槽下标（模块本地名字 id）。
+- 返回：值；无法解析为 undefined。
+#### `ScriptGlobals::SetGlobalSlot`（方法）
+
+```cpp
+void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
+```
+
+写槽（按名字键控；无名字上下文时退回位置槽）。
+
+- 参数 `slot`：槽下标。
+- 参数 `value`：值。
+#### `ScriptGlobals::GlobalCount`（方法）
+
+```cpp
+SizeType GlobalCount() const noexcept
+```
+
+全局数量（仅名字键控的动态全局，不含模块局部名）。
+
+- 返回：数量。
+#### `ScriptGlobals::GlobalNameAt`（方法）
+
+```cpp
+std::string_view GlobalNameAt(SizeType index) const
+```
+
+按位置取全局名。
+
+- 参数 `index`：下标。
+- 返回：名字视图；越界为空。
+#### `ScriptGlobals::HasGlobal`（方法）
+
+```cpp
+bool HasGlobal(std::string_view name) const
+```
+
+是否存在指定名字的全局。
+
+- 参数 `name`：名字。
+- 返回：存在返回 true。
+#### `ScriptGlobals::RemoveGlobal`（方法）
+
+```cpp
+bool RemoveGlobal(std::string_view name)
+```
+
+删除指定名字的全局，并修正绑定槽映射。
+
+- 参数 `name`：名字。
+- 返回：删除成功返回 true。
+#### `ScriptGlobals::GetGlobal`（方法）
+
+```cpp
+ScriptValue GetGlobal(std::string_view name) const
+```
+
+按名字读全局（宿主路径）。
+
+- 参数 `name`：名字。
+- 返回：值；不存在为 undefined。
+#### `ScriptGlobals::SetGlobal`（方法）
+
+```cpp
+void SetGlobal(std::string_view name, const ScriptValue& value)
+```
+
+按名字写全局（宿主路径；不存在则追加动态槽）。
+
+- 参数 `name`：名字。
+- 参数 `value`：值。
+#### `ScriptGlobals::NameOf`（方法）
+
+```cpp
+std::string_view NameOf(UInt32 id) const
+```
+
+反查名字表文本（GetFieldById 的热路径用）。
+
+- 参数 `id`：驻留 id。
+- 返回：文本视图；越界为空。
+#### `ScriptValueToJson`（方法）
+
+```cpp
+inline Serialization::JsonValue ScriptValueToJson( ScriptRuntime& runtime, const ScriptValue& value, UInt32 depth = 0)
+```
+
+脚本值 → JSON 文档（JSON.stringify 的转换核心）。
+
+- 参数 `runtime`：运行时（读数组 / 对象池）。
+- 参数 `value`：脚本值。
+- 参数 `depth`：递归深度（防环）。
+- 返回：JSON 文档。
+#### `JsonToScriptValue`（方法）
+
+```cpp
+inline ScriptValue JsonToScriptValue(ScriptRuntime& runtime, const Serialization::JsonValue& value)
+```
+
+JSON 文档 → 脚本值（JSON.parse 的转换核心）。
+
+- 参数 `runtime`：运行时（创建数组 / 对象）。
+- 参数 `value`：JSON 值。
+- 返回：脚本值。
+#### `ScriptRuntime`（类型）
+
+```cpp
+class ScriptRuntime final {
+```
+
+脚本运行时：句柄池、全局表、宿主函数表与执行预算。
+
+#### `ScriptRuntime::ScriptArray`（类型）
+
+```cpp
+struct ScriptArray final {
+```
+
+数组池元素。
+
+#### `ScriptRuntime::ScriptArray::Items`（字段）
+
+```cpp
+std::vector<ScriptValue> Items
+```
+
+元素。
+
+#### `ScriptRuntime::ScriptField`（类型）
+
+```cpp
+struct ScriptField final {
+```
+
+对象字段。
+
+#### `ScriptRuntime::ScriptField::Key`（字段）
+
+```cpp
+std::string Key
+```
+
+键（UTF-8）。
+
+#### `ScriptRuntime::ScriptField::Id`（字段）
+
+```cpp
+Int32 Id = -1
+```
+
+编译期驻留 id（-1 = 无）。
+
+#### `ScriptRuntime::ScriptField::Value`（字段）
+
+```cpp
+ScriptValue Value
+```
+
+值。
+
+#### `ScriptRuntime::ScriptObject`（类型）
+
+```cpp
+struct ScriptObject final {
+```
+
+对象池元素。
+
+#### `ScriptRuntime::ScriptObject::Fields`（字段）
+
+```cpp
+Collections::List<ScriptField> Fields
+```
+
+字段序列（插入序）。
+
+#### `ScriptRuntime::FunctionInfo`（类型）
+
+```cpp
+struct FunctionInfo final {
+```
+
+脚本函数池元素。
+
+#### `ScriptRuntime::FunctionInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+函数名（调试 / 错误信息）。
+
+#### `ScriptRuntime::FunctionInfo::ChunkIndex`（字段）
+
+```cpp
+UInt32 ChunkIndex
+```
+
+所属 chunk 下标（跨模块调用时可能无效）。
+
+#### `ScriptRuntime::FunctionInfo::OwnerModule`（字段）
+
+```cpp
+const void* OwnerModule = nullptr
+```
+
+所属模块（弱引用，仅用于同模块判定）。
+
+#### `ScriptRuntime::FunctionInfo::Body`（字段）
+
+```cpp
+Memory::SharedPointer<const struct ScriptChunk> Body
+```
+
+函数体（跨模块 / 闭包自带函数体）。
+
+#### `ScriptRuntime::FunctionInfo::ParameterCount`（字段）
+
+```cpp
+UInt32 ParameterCount
+```
+
+形参数量。
+
+#### `ScriptRuntime::FunctionInfo::Captures`（字段）
+
+```cpp
+std::vector<ScriptCapture> Captures
+```
+
+捕获描述（与闭包环境单元一一对应）。
+
+#### `ScriptRuntime::FunctionInfo::Environment`（字段）
+
+```cpp
+UInt32 Environment = InvalidEnvironment
+```
+
+闭包环境句柄（InvalidHandle = 无）。
+
+#### `ScriptRuntime::InvalidEnvironment`（字段）
+
+```cpp
+static constexpr UInt32 InvalidEnvironment = 0xFFFFFFFFu
+```
+
+无效环境句柄。
+
+#### `ScriptRuntime::ScriptRuntime`（方法）
+
+```cpp
+ScriptRuntime()
+```
+
+构造（安装标准库）。
+
+#### `ScriptRuntime::ScriptRuntime`（方法）
+
+```cpp
+ScriptRuntime(const ScriptRuntime&)
+```
+
+函数 `ScriptRuntime`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `const ScriptRuntime&`。
+- 返回：操作结果。
+#### `ScriptRuntime::operator`（方法）
+
+```cpp
+ScriptRuntime& operator=(const ScriptRuntime&)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `const ScriptRuntime&`。
+- 返回：操作结果。
+#### `ScriptRuntime::ResetSteps`（方法）
+
+```cpp
+void ResetSteps() noexcept
+```
+
+复位步数计数。
+
+#### `ScriptRuntime::Steps`（方法）
+
+```cpp
+SizeType Steps() const noexcept
+```
+
+读取已消耗的步数（供嵌套 Invoke 保存外层预算）。
+
+- 返回：步数。
+#### `ScriptRuntime::RestoreSteps`（方法）
+
+```cpp
+void RestoreSteps(SizeType value) noexcept
+```
+
+恢复步数计数（嵌套 Invoke 返回后恢复外层预算）。
+
+- 参数 `value`：步数。
+#### `ScriptRuntime::Tick`（方法）
+
+```cpp
+bool Tick() noexcept
+```
+
+步数预算推进。
+
+- 返回：未超预算返回 true。
+#### `ScriptRuntime::SetMaxSteps`（方法）
+
+```cpp
+void SetMaxSteps(SizeType limit) noexcept
+```
+
+设置单次执行的最大指令数。
+
+- 参数 `limit`：上限。
+#### `ScriptRuntime::MaxSteps`（方法）
+
+```cpp
+SizeType MaxSteps() const noexcept
+```
+
+读取步数上限。
+
+- 返回：上限。
+#### `ScriptRuntime::BeginExecution`（方法）
+
+```cpp
+void BeginExecution() noexcept
+```
+
+记录执行基线（进入 Execute / Invoke 时调用）。
+
+#### `ScriptRuntime::EndExecution`（方法）
+
+```cpp
+void EndExecution(const ScriptValue* root = nullptr) noexcept
+```
+
+结束执行（复位步数；可带结果根值）。
+
+- 参数 `root`：结果根值（保留其字符串缓冲语义）。
+#### `ScriptRuntime::Output`（方法）
+
+```cpp
+String& Output() noexcept
+```
+
+输出缓冲（print / io.write 落点）。
+
+- 返回：文本引用。
+#### `ScriptRuntime::Output`（方法）
+
+```cpp
+const String& Output() const noexcept
+```
+
+输出缓冲（只读）。
+
+- 返回：文本引用。
+#### `ScriptRuntime::ClearOutput`（方法）
+
+```cpp
+void ClearOutput() noexcept
+```
+
+清空输出。
+
+#### `ScriptRuntime::HostError`（方法）
+
+```cpp
+const String& HostError() const noexcept
+```
+
+宿主错误（Native 回调写入，VM 转成脚本错误）。
+
+- 返回：错误文本。
+#### `ScriptRuntime::SetHostError`（方法）
+
+```cpp
+void SetHostError(const String& message)
+```
+
+写入宿主错误。
+
+- 参数 `message`：错误文本。
+#### `ScriptRuntime::SetHostError`（方法）
+
+```cpp
+void SetHostError(const std::string& message)
+```
+
+写入宿主错误（std::string 重载）。
+
+- 参数 `message`：错误文本。
+#### `ScriptRuntime::ClearHostError`（方法）
+
+```cpp
+void ClearHostError() noexcept
+```
+
+清除宿主错误。
+
+#### `ScriptRuntime::CreateArray`（方法）
+
+```cpp
+ScriptValue CreateArray(const ScriptValue* items, SizeType count)
+```
+
+创建数组（拷贝入参元素）。
+
+- 参数 `items`：元素指针。
+- 参数 `count`：元素数。
+- 返回：数组值。
+#### `ScriptRuntime::KeysOf`（方法）
+
+```cpp
+ScriptValue KeysOf(const ScriptValue& value)
+```
+
+枚举一个值的键：对象按字段插入序返回字段名，数组返回下标文本， 其他类型返回空数组（for...in 的取键语义）。
+
+- 参数 `value`：被枚举的值。
+- 返回：键名数组。
+#### `ScriptRuntime::CreateObject`（方法）
+
+```cpp
+ScriptValue CreateObject()
+```
+
+创建空对象。
+
+- 返回：对象值。
+#### `ScriptRuntime::CreateNamedObject`（方法）
+
+```cpp
+ScriptValue CreateNamedObject(const UInt32* keyIds, const ScriptValue* values, SizeType pairs)
+```
+
+创建带初始字段的对象（对象字面量快路径；键为名字表 id）。
+
+- 参数 `keyIds`：键的名字表 id 数组。
+- 参数 `values`：值。
+- 参数 `pairs`：键值对数。
+- 返回：对象值。
+#### `ScriptRuntime::CreateEnvironment`（方法）
+
+```cpp
+UInt32 CreateEnvironment(const std::vector<ScriptValue>& cells)
+```
+
+创建闭包环境（单元槽）。
+
+- 参数 `cells`：初始单元。
+- 返回：环境句柄。
+#### `ScriptRuntime::CreateEnvironment`（方法）
+
+```cpp
+UInt32 CreateEnvironment(SizeType cellCount)
+```
+
+创建全 undefined 的闭包环境。
+
+- 参数 `cellCount`：单元数量。
+- 返回：环境句柄。
+#### `ScriptRuntime::GetCapture`（方法）
+
+```cpp
+ScriptValue GetCapture(UInt32 environment, UInt32 slot) const
+```
+
+读环境单元。
+
+- 参数 `environment`：环境句柄。
+- 参数 `slot`：单元槽。
+- 返回：值；无效句柄为 undefined。
+#### `ScriptRuntime::SetCapture`（方法）
+
+```cpp
+void SetCapture(UInt32 environment, UInt32 slot, const ScriptValue& value)
+```
+
+写环境单元。
+
+- 参数 `environment`：环境句柄。
+- 参数 `slot`：单元槽。
+- 参数 `value`：值。
+#### `ScriptRuntime::CreateFunction`（方法）
+
+```cpp
+ScriptValue CreateFunction(const FunctionInfo& info)
+```
+
+创建脚本函数值。
+
+- 参数 `info`：函数信息。
+- 返回：函数值。
+#### `ScriptRuntime::GetFunction`（方法）
+
+```cpp
+const FunctionInfo* GetFunction(UInt32 handle) const
+```
+
+读脚本函数信息。
+
+- 参数 `handle`：函数句柄。
+- 返回：信息指针；越界为 nullptr。
+#### `ScriptRuntime::CreateHostFunction`（方法）
+
+```cpp
+ScriptValue CreateHostFunction(HostFunction function)
+```
+
+创建宿主函数值（std::function 入池）。
+
+- 参数 `function`：宿主函数。
+- 返回：Native 值。
+#### `ScriptRuntime::RegisterHost`（方法）
+
+```cpp
+void RegisterHost(const std::string& name, HostFunction function)
+```
+
+注册全局宿主函数（等价 SetGlobal(name, CreateHostFunction)）。
+
+- 参数 `name`：脚本可见的名字。
+- 参数 `function`：宿主函数。
+#### `ScriptRuntime::RegisterNative`（方法）
+
+```cpp
+void RegisterNative(const std::string& name, NativeCallback callback, void* context = nullptr)
+```
+
+注册零类型擦除的原生函数（包一层入池）。
+
+- 参数 `name`：脚本可见的名字。
+- 参数 `callback`：函数指针。
+- 参数 `context`：宿主上下文。
+#### `ScriptRuntime::CallHost`（方法）
+
+```cpp
+ScriptValue CallHost(UInt32 handle, const ScriptValue* arguments, SizeType argumentCount)
+```
+
+调用宿主函数句柄。
+
+- 参数 `handle`：宿主函数句柄。
+- 参数 `arguments`：参数视图。
+- 参数 `argumentCount`：参数数。
+- 返回：返回值；越界句柄为 undefined。
+#### `ScriptRuntime::Arrays`（方法）
+
+```cpp
+std::vector<ScriptArray>& Arrays() noexcept
+```
+
+数组池。
+
+- 返回：池引用。
+#### `ScriptRuntime::Arrays`（方法）
+
+```cpp
+const std::vector<ScriptArray>& Arrays() const noexcept
+```
+
+数组池（只读）。
+
+- 返回：池引用。
+#### `ScriptRuntime::Objects`（方法）
+
+```cpp
+std::vector<ScriptObject>& Objects() noexcept
+```
+
+对象池。
+
+- 返回：池引用。
+#### `ScriptRuntime::Objects`（方法）
+
+```cpp
+const std::vector<ScriptObject>& Objects() const noexcept
+```
+
+对象池（只读）。
+
+- 返回：池引用。
+#### `ScriptRuntime::Globals`（方法）
+
+```cpp
+ScriptGlobals& Globals() noexcept
+```
+
+全局表。
+
+- 返回：全局表引用。
+#### `ScriptRuntime::BindNames`（方法）
+
+```cpp
+void BindNames(const std::vector<std::string>* names)
+```
+
+绑定模块名字表。
+
+- 参数 `names`：模块名字表（名字数组）。
+#### `ScriptRuntime::GetGlobal`（方法）
+
+```cpp
+ScriptValue GetGlobal(std::string_view name) const
+```
+
+读全局。
+
+- 参数 `name`：名字。
+- 返回：值。
+#### `ScriptRuntime::SetGlobal`（方法）
+
+```cpp
+void SetGlobal(std::string_view name, const ScriptValue& value)
+```
+
+写全局。
+
+- 参数 `name`：名字。
+- 参数 `value`：值。
+#### `ScriptRuntime::GlobalNames`（方法）
+
+```cpp
+std::vector<String> GlobalNames() const
+```
+
+枚举全局名（含内建函数与脚本全局，按创建顺序）。
+
+- 返回：名字列表。
+#### `ScriptRuntime::HasGlobal`（方法）
+
+```cpp
+bool HasGlobal(std::string_view name) const
+```
+
+是否存在指定全局。
+
+- 参数 `name`：名字。
+- 返回：存在返回 true。
+#### `ScriptRuntime::RemoveGlobal`（方法）
+
+```cpp
+bool RemoveGlobal(std::string_view name)
+```
+
+删除指定全局。
+
+- 参数 `name`：名字。
+- 返回：删除成功返回 true。
+#### `ScriptRuntime::GetGlobalSlot`（方法）
+
+```cpp
+ScriptValue GetGlobalSlot(UInt32 slot) const
+```
+
+读全局槽。
+
+- 参数 `slot`：槽下标。
+- 返回：值。
+#### `ScriptRuntime::SetGlobalSlot`（方法）
+
+```cpp
+void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
+```
+
+写全局槽。
+
+- 参数 `slot`：槽下标。
+- 参数 `value`：值。
+#### `ScriptRuntime::GetField`（方法）
+
+```cpp
+ScriptValue GetField(const ScriptValue& target, std::string_view name) const
+```
+
+读属性（length 特判 + 数组下标名）。
+
+- 参数 `target`：目标值。
+- 参数 `name`：属性名。
+- 返回：属性值。
+#### `ScriptRuntime::HasProperty`（方法）
+
+```cpp
+bool HasProperty(const ScriptValue& target, const ScriptValue& key) const
+```
+
+属性是否存在（`key in target`）：对象按字段名、数组按下标或 length、字符串按下标或 length；其他类型恒为 false。
+
+- 参数 `target`：目标值。
+- 参数 `key`：属性名 / 下标。
+- 返回：存在返回 true。
+#### `ScriptRuntime::GetFieldById`（方法）
+
+```cpp
+ScriptValue GetFieldById(const ScriptValue& target, UInt32 id) const
+```
+
+按驻留 id 读属性（VM 热路径）。
+
+- 参数 `target`：目标值。
+- 参数 `id`：名字 id。
+- 返回：属性值。
+#### `ScriptRuntime::SetField`（方法）
+
+```cpp
+void SetField(const ScriptValue& target, std::string_view name, const ScriptValue& value)
+```
+
+写属性。
+
+- 参数 `target`：目标值。
+- 参数 `name`：属性名。
+- 参数 `value`：值。
+#### `ScriptRuntime::SetFieldById`（方法）
+
+```cpp
+void SetFieldById(const ScriptValue& target, UInt32 id, const ScriptValue& value)
+```
+
+按驻留 id 写属性（VM 热路径）。
+
+- 参数 `target`：目标值。
+- 参数 `id`：名字 id。
+- 参数 `value`：值。
+#### `ScriptRuntime::DeleteField`（方法）
+
+```cpp
+bool DeleteField(const ScriptValue& target, std::string_view name)
+```
+
+删除对象字段（对应 JS 的 delete 运算符）。
+
+- 参数 `target`：目标值。
+- 参数 `name`：字段名。
+- 返回：目标是对象返回 true（字段不存在也算删除成功）。
+#### `ScriptRuntime::DeleteFieldById`（方法）
+
+```cpp
+bool DeleteFieldById(const ScriptValue& target, UInt32 id)
+```
+
+按驻留 id 删除对象字段（VM 热路径）。
+
+- 参数 `target`：目标值。
+- 参数 `id`：名字 id。
+- 返回：目标是对象返回 true。
+#### `ScriptRuntime::DeleteIndex`（方法）
+
+```cpp
+bool DeleteIndex(const ScriptValue& target, const ScriptValue& indexValue)
+```
+
+删除下标元素：数组置为 undefined，对象按字符串键删字段。
+
+- 参数 `target`：目标值。
+- 参数 `indexValue`：下标值。
+- 返回：删除成功返回 true。
+#### `ScriptRuntime::GetIndex`（方法）
+
+```cpp
+ScriptValue GetIndex(const ScriptValue& target, const ScriptValue& indexValue) const
+```
+
+按下标读（数组 / 对象字符串键 / 字符串字符）。
+
+- 参数 `target`：目标值。
+- 参数 `indexValue`：下标值。
+- 返回：元素值。
+#### `ScriptRuntime::SetIndex`（方法）
+
+```cpp
+void SetIndex(const ScriptValue& target, const ScriptValue& indexValue, const ScriptValue& value)
+```
+
+按下标写（数组自动扩容；对象字符串键）。
+
+- 参数 `target`：目标值。
+- 参数 `indexValue`：下标值。
+- 参数 `value`：值。
+#### `ScriptRuntime::Length`（方法）
+
+```cpp
+ScriptValue Length(const ScriptValue& target) const
+```
+
+length 语义（字符串 / 数组 / Lua 表 = 从 1 起连续整数键数）。
+
+- 参数 `target`：目标值。
+- 返回：长度值。
+#### `ScriptRuntime::Equals`（方法）
+
+```cpp
+bool Equals(const ScriptValue& left, const ScriptValue& right, bool deep) const
+```
+
+相等判定（=== / == 共用；deep = 递归比较数组 / 对象）。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 参数 `deep`：数组 / 对象逐元素比较。
+- 返回：是否相等。
+#### `ScriptRuntime::Add`（方法）
+
+```cpp
+ScriptValue Add(const ScriptValue& left, const ScriptValue& right) const
+```
+
+加法（数值加 / 字符串拼接；其余按数值）。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：结果。
+#### `ScriptRuntime::ToStringValue`（方法）
+
+```cpp
+String ToStringValue(const ScriptValue& value) const
+```
+
+文本化（print / 拼接 / JSON 键）。
+
+- 参数 `value`：值。
+- 返回：文本。
+#### `ScriptRuntime::ToNumber`（方法）
+
+```cpp
+static Float64 ToNumber(const ScriptValue& value) noexcept
+```
+
+数值化（静态）。
+
+- 参数 `value`：值。
+- 返回：数值。
+#### `ScriptRuntime::JavaScriptTruthy`（方法）
+
+```cpp
+static bool JavaScriptTruthy(const ScriptValue& value) noexcept
+```
+
+JavaScript 真值语义（静态）。
+
+- 参数 `value`：值。
+- 返回：真值。
+#### `ScriptRuntime::LuaTruthy`（方法）
+
+```cpp
+static bool LuaTruthy(const ScriptValue& value) noexcept
+```
+
+Lua 真值语义（只有 nil / false 为假；0 为真）。
+
+- 参数 `value`：值。
+- 返回：真值。
+#### `ScriptRuntime::FormatNumber`（方法）
+
+```cpp
+static String FormatNumber(Float64 number)
+```
+
+数值 → 文本（最短往返表示；整数不带小数点）。
+
+- 参数 `number`：数值。
+- 返回：文本。
+#### `ScriptRuntime::InstallStandardLibrary`（方法）
+
+```cpp
+void InstallStandardLibrary()
+```
+
+安装标准库（构造时调用一次）。
+
+#### `ArrayItems`（方法）
+
+```cpp
+inline const std::vector<ScriptValue>* ArrayItems( const ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+取数组池元素（类型不符返回 nullptr）。
+
+- 参数 `runtime`：运行时。
+- 参数 `value`：值。
+- 返回：元素指针；失败为 nullptr。
+#### `MutableArrayItems`（方法）
+
+```cpp
+inline std::vector<ScriptValue>* MutableArrayItems( ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+取数组池元素（可写）。
+
+#### `MissingArgument`（方法）
+
+```cpp
+inline ScriptValue MissingArgument(ScriptRuntime& runtime, const char* name)
+```
+
+参数不足时报错并返回 undefined。
+
+#### `NativeSplit`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeSplit(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+split(s, sep)：空分隔符按字符切。
+
+#### `NativeJoin`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeJoin(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+join(a, sep)。
+
+#### `NativeTrim`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeTrim(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+trim(s)。
+
+#### `NativeUpper`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeUpper(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+upper(s)。
+
+#### `NativeLower`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeLower(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+lower(s)。
+
+#### `NativeSubstr`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeSubstr(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+substr(s, start[, len])：len 缺省到结尾；负 start 按零处理。
+
+#### `NativeIndexOf`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeIndexOf(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+indexOf(容器, 值)：字符串首现位置 / 数组元素下标；无则 -1。
+
+#### `NativeReplace`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeReplace(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+replace(s, from, to)：替换第一处。
+
+#### `NativeRepeat`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeRepeat(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+repeat(s, n)。
+
+#### `NativeIncludes`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeIncludes(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+includes(s, needle)：字符串包含或数组按严格相等查找。
+
+#### `NativeStartsWith`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeStartsWith(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+startsWith(s, prefix)：字符串前缀判定（非字符串为 false）。
+
+#### `NativeEndsWith`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeEndsWith(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+endsWith(s, suffix)：字符串后缀判定（非字符串为 false）。
+
+#### `NativeLastIndexOf`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeLastIndexOf(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+lastIndexOf(s, needle)：字符串或数组的最后一个匹配下标。
+
+#### `PadText`（方法）
+
+```cpp
+static inline String PadText(const String& text, const String& pad, SizeType target, bool atStart)
+```
+
+把文本用 pad 重复填充到目标长度（padStart 用）。
+
+#### `NativePadStart`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativePadStart(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+padStart(s, length[, pad])：左侧填充到目标长度。
+
+#### `NativePadEnd`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativePadEnd(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+padEnd(s, length[, pad])：右侧填充到目标长度。
+
+#### `NativeTrimStart`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeTrimStart(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+trimStart(s)：去掉前导空白。
+
+#### `NativeTrimEnd`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeTrimEnd(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+trimEnd(s)：去掉尾部空白。
+
+#### `NativeSubstring`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeSubstring(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+substring(s, start[, end])：两端钳制，start 大于 end 时交换。
+
+#### `NativeCharAt`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeCharAt(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+charAt(s, index)：按字节返回单个字符；越界返回空串。
+
+#### `NativeCharCodeAt`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeCharCodeAt(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+charCodeAt(s, index)：返回字节值；越界返回 NaN。
+
+#### `NativeFromCharCode`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeFromCharCode(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+fromCharCode(...)：按 UTF-16 码元构造字符串（代理项各自编码）。
+
+#### `NativeCodePointAt`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeCodePointAt(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+codePointAt(s, index)：按 UTF-8 解码一个码点；越界返回 undefined。
+
+#### `NativeFromCodePoint`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeFromCodePoint(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+fromCodePoint(...)：按码点构造 UTF-8 文本；非法码点忽略。
+
+#### `NativeReplaceAll`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeReplaceAll(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+replaceAll(s, from, to)：替换全部非重叠出现。
+
+#### `AppendUtf8CodePoint`（方法）
+
+```cpp
+inline void ScriptRuntime::AppendUtf8CodePoint(String& text, UInt32 code)
+```
+
+按 UTF-8 写入一个码点（非法码点按 U+FFFD 处理）。
+
+#### `DecodeUtf8CodePoint`（方法）
+
+```cpp
+inline bool ScriptRuntime::DecodeUtf8CodePoint(const String& text, SizeType index, UInt32& code)
+```
+
+从字节下标解码一个 UTF-8 码点（非法序列按单字节处理）。
+
+#### `NativeConcat`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeConcat(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+concat(...)：数组参数展开、标量直接追加，返回新数组。
+
+#### `NativeFill`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeFill(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+fill(a, value[, start[, end]])：原地填充并返回数组本身。
+
+#### `FlattenInto`（方法）
+
+```cpp
+static inline void FlattenInto(ScriptRuntime& runtime, const ScriptValue& value, Int64 remaining, std::vector<ScriptValue>& items)
+```
+
+把值按剩余深度追加到展平结果。
+
+#### `NativeFlat`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeFlat(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+flat(a[, depth])：按深度展平嵌套数组。
+
+#### `NativePush`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativePush(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+push(a, ...)：追加并返回新长度。
+
+#### `NativePop`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativePop(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+pop(a)：弹出尾部元素。
+
+#### `NativeShift`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeShift(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+shift(a)：弹出头部元素。
+
+#### `NativeSlice`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeSlice(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+slice(a, start[, end])：负下标从尾部计；end 缺省到结尾（不含）。
+
+#### `NativeReverse`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeReverse(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+reverse(a)：原地反转并返回数组。
+
+#### `NativeSort`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeSort(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+sort(a)：按数值升序（非数值按文本）原地排序并返回数组。
+
+#### `NativeStr`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeStr(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+str(v)：文本化。
+
+#### `NativeTonumber`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeTonumber(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+tonumber(v)：数值化（NaN 表示不可转换）。
+
+#### `NativeSum`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeSum(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+sum(a)：数组元素数值求和。
+
+#### `NativeMin`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMin(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+min(a) / min(x, y)：数组最小元素或两值取小。
+
+#### `NativeMax`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMax(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+max(a) / max(x, y)：数组最大元素或两值取大。
+
+#### `NativeAbs`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeAbs(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+abs(x)。
+
+#### `NativeFirst`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeFirst(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+first(a)：数组首元素（空数组为 undefined）。
+
+#### `NativeLast`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeLast(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+last(a)：数组尾元素（空数组为 undefined）。
+
+#### `NativeRange`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeRange(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+range(n) / range(start, end[, step])：等差整数数组。
+
+#### `NativeLen`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeLen(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+len(v)：字符串 / 数组长度。
+
+#### `NativePrint`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativePrint(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+print(...)：文本化各参数（空格分隔）+ 换行，写入 Output。
+
+#### `NativeParseInt`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeParseInt(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+parseInt(s[, radix])：前缀解析；radix 支持 2..36。
+
+#### `NativeParseFloat`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeParseFloat(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+parseFloat(s)：前缀解析浮点。
+
+#### `NativeIsNaN`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeIsNaN(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+isNaN(x)。
+
+#### `NativeIsFinite`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeIsFinite(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+isFinite(x)。
+
+#### `NativeKeys`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeKeys(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+keys(obj) / Object.keys(obj)：插入序键数组。
+
+#### `NativeValues`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeValues(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+Object.values(obj)：插入序值数组。
+
+#### `NativeEntries`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeEntries(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+Object.entries(obj)：插入序 [key, value] 数组。
+
+#### `NativeAssign`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeAssign(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+Object.assign(target, ...sources)：浅拷贝字段并返回目标。
+
+#### `NativeObjectFromEntries`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeObjectFromEntries( ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+Object.fromEntries(pairs)：键值对数组 → 对象。
+
+#### `NativeObjectHasOwn`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeObjectHasOwn( ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+Object.hasOwn(target, key)：自身属性存在判定。
+
+#### `NativeArrayOf`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeArrayOf(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+Array.of(...)：按实参构造数组。
+
+#### `NativeArrayFrom`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeArrayFrom(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+Array.from(value)：复制数组或按字节拆字符串；其他类型返回空数组。
+
+#### `NativeNumberIsInteger`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeNumberIsInteger( ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Number.isInteger(value)：仅 Number 类型且为有限整数。
+
+#### `NativeNumberIsSafeInteger`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeNumberIsSafeInteger( ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Number.isSafeInteger(value)：整数且 |v| ≤ 2^53-1。
+
+#### `NativeIsArray`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeIsArray(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Array.isArray(value)。
+
+#### `NativeNumberIsFinite`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeNumberIsFinite( ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Number.isFinite(value)：只接受 Number 类型。
+
+#### `NativeNumberIsNaN`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeNumberIsNaN( ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Number.isNaN(value)：只接受 Number 类型。
+
+#### `NumberArgument`（方法）
+
+```cpp
+inline Float64 NumberArgument(const ScriptValue* arguments, SizeType count, SizeType index)
+```
+
+读一个数值参数（缺省 NaN）。
+
+#### `NativeMathAbs`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathAbs(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.abs：返回第一个参数的双精度绝对值。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：数值结果。
+#### `NativeMathFloor`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathFloor(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.floor：向下取整。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：取整后的数值。
+#### `NativeMathCeil`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathCeil(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.ceil：向上取整。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：取整后的数值。
+#### `NativeMathRound`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathRound(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.round：按 JS 语义向 +∞ 取半（round(1.5)=2，round(-1.5)=-1）。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：舍入后的数值。
+#### `NativeMathTrunc`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathTrunc(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.trunc：截断小数部分。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：截断后的数值。
+#### `NativeMathSign`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathSign(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.sign：返回 -1、0 或 1。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：符号值；NaN 输入返回 0。
+#### `NativeMathPow`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathPow(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.pow：计算第一个参数的第二个参数次幂。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：幂运算结果。
+#### `NativeMathLog`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathLog(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.log：自然对数。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：对数值。
+#### `NativeMathExp`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathExp(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.exp：自然指数。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：指数值。
+#### `NativeMathSin`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathSin(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.sin：正弦（弧度）。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：正弦值。
+#### `NativeMathCos`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathCos(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.cos：余弦（弧度）。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：余弦值。
+#### `NativeMathTan`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathTan(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.tan：正切（弧度）。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：正切值。
+#### `NativeMathAtan2`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathAtan2(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.atan2：按 y/x 返回反正切（弧度）。
+
+- 参数 `arguments`：调用实参数组（y、x）。
+- 参数 `count`：实参个数。
+- 返回：反正切值。
+#### `NativeMathHypot`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathHypot(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.hypot：返回两数平方和的平方根。
+
+- 参数 `arguments`：调用实参数组（x、y）。
+- 参数 `count`：实参个数。
+- 返回：欧几里得范数。
+#### `NativeMathSqrt`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathSqrt(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+Math.sqrt：平方根。
+
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：平方根；负数返回 NaN。
+#### `NativeMathRandom`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeMathRandom(ScriptRuntime& runtime, const ScriptValue*, SizeType)
+```
+
+Math.random：返回 [0,1) 之间的均匀随机数。
+
+- 参数 `runtime`：运行时，提供随机数引擎。
+- 参数 `arg2`：未使用。
+- 参数 `arg3`：未使用。
+- 返回：随机数。
+#### `NativeJsonStringify`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeJsonStringify(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+JSON.stringify：把第一个参数序列化为 JSON 文本；无参数返回 "null"。
+
+- 参数 `runtime`：运行时。
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：JSON 文本。
+#### `NativeJsonParse`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeJsonParse(ScriptRuntime& runtime, const ScriptValue* arguments, SizeType count)
+```
+
+JSON.parse：解析 JSON 文本；缺参或解析失败时设置宿主错误并返回 undefined。
+
+- 参数 `runtime`：运行时，用于写回错误。
+- 参数 `arguments`：调用实参数组。
+- 参数 `count`：实参个数。
+- 返回：解析得到的脚本值。
+#### `ScriptValueToJson`（方法）
+
+```cpp
+inline Serialization::JsonValue ScriptValueToJson( ScriptRuntime& runtime, const ScriptValue& value, UInt32 depth)
+```
+
+脚本值 → JSON 文档。
+
+#### `JsonToScriptValue`（方法）
+
+```cpp
+inline ScriptValue JsonToScriptValue(ScriptRuntime& runtime, const Serialization::JsonValue& value)
+```
+
+JSON 文档 → 脚本值。
+
+#### `ViewOf`（方法）
+
+```cpp
+inline std::string_view ViewOf(const String& text) noexcept
+```
+
+String → std::string_view（行内使用，不复制）。
+
+- 参数 `text`：文本。
+- 返回：视图。
+#### `FormatNumberValue`（方法）
+
+```cpp
+inline String FormatNumberValue(Float64 number)
+```
+
+数值 → 文本（FormatNumber 的自由函数别名）。
+
+- 参数 `number`：数值。
+- 返回：文本。
+#### `MakeScriptString`（方法）
+
+```cpp
+inline String MakeScriptString(const std::string& text)
+```
+
+std::string → ASL::String（诊断 / 错误信息桥接）。
+
+- 参数 `text`：文本。
+- 返回：文本。
+## ASL/Scripting/TypedScript.h
+
+#### `TsType`（类型）
+
+```cpp
+enum class TsType : UInt8 {
+```
+
+类型语言的值类型。
+
+#### `Void`（枚举值）
+
+```cpp
+Void = 0
+```
+
+无返回值。
+
+#### `Int`（枚举值）
+
+```cpp
+Int = 1
+```
+
+64 位有符号整数。
+
+#### `Float`（枚举值）
+
+```cpp
+Float = 2
+```
+
+64 位浮点。
+
+#### `Bool`（枚举值）
+
+```cpp
+Bool = 3
+```
+
+布尔。
+
+#### `TsDiagnostic`（类型）
+
+```cpp
+struct TsDiagnostic final {
+```
+
+编译 / 运行诊断。
+
+#### `TsDiagnostic::Message`（字段）
+
+```cpp
+String Message
+```
+
+错误消息。
+
+#### `TsDiagnostic::Line`（字段）
+
+```cpp
+Int64 Line = 1
+```
+
+源码行（1 起）。
+
+#### `TsDiagnostic::Column`（字段）
+
+```cpp
+Int64 Column = 1
+```
+
+源码列（1 起）。
+
+#### `TsValue`（类型）
+
+```cpp
+struct TsValue final {
+```
+
+运行时值。
+
+#### `TsValue::Type`（字段）
+
+```cpp
+TsType Type = TsType::Void
+```
+
+类型。
+
+#### `TsValue::Int`（字段）
+
+```cpp
+Int64 Int
+```
+
+整数值。
+
+#### `TsValue::Float`（字段）
+
+```cpp
+Float64 Float = 0.0
+```
+
+浮点值。
+
+#### `TsValue::Bool`（字段）
+
+```cpp
+bool Bool = false
+```
+
+布尔值。
+
+#### `TsValue::FromInt`（方法）
+
+```cpp
+static TsValue FromInt(Int64 value) noexcept
+```
+
+构造 int 值。
+
+#### `TsValue::FromFloat`（方法）
+
+```cpp
+static TsValue FromFloat(Float64 value) noexcept
+```
+
+构造 float 值。
+
+#### `TsValue::FromBool`（方法）
+
+```cpp
+static TsValue FromBool(bool value) noexcept
+```
+
+构造 bool 值。
+
+#### `TsValue::AsNumber`（方法）
+
+```cpp
+Float64 AsNumber() const noexcept
+```
+
+取数值（int 或 float）。
+
+#### `TypedScriptProgram`（类型）
+
+```cpp
+class TypedScriptProgram final {
+```
+
+已编译的静态类型程序。
+
+#### `TypedScriptProgram::Compile`（方法）
+
+```cpp
+static bool Compile(StringView source, TypedScriptProgram& program, TsDiagnostic& diagnostic)
+```
+
+编译源码。
+
+- 返回：成功返回 true；失败时 program 被清空。
+#### `TypedScriptProgram::Run`（方法）
+
+```cpp
+bool Run(TsDiagnostic& diagnostic, SizeType stepLimit = 1000000)
+```
+
+执行顶层语句。
+
+- 参数 `diagnostic`：输出诊断。
+- 参数 `stepLimit`：最大执行步数。
+- 返回：成功返回 true。
+#### `TypedScriptProgram::GetGlobal`（方法）
+
+```cpp
+bool GetGlobal(StringView name, TsValue& value) const
+```
+
+读取执行后的全局变量。
+
+## ASL/Scripting/VirtualMachine.h
+
+#### `VirtualMachine`（类型）
+
+```cpp
+class VirtualMachine final {
+```
+
+栈式字节码虚拟机（对外只有静态 Execute，内部状态为实例私有）。
+
+#### `VirtualMachine::Execute`（方法）
+
+```cpp
+static bool Execute(ScriptRuntime& runtime, const ScriptModule& module, ScriptValue& result, std::string& error, bool luaMode = false, const ScriptHotPathOptions* hotPath = nullptr, ScriptHotPathReport* hotPathReport = nullptr)
+```
+
+执行编译产物。
+
+- 参数 `runtime`：运行时状态。
+- 参数 `module`：编译产物。
+- 参数 `result`：脚本最后一个表达式的值。
+- 参数 `error`：失败原因。
+- 返回：是否执行成功。
+#### `VirtualMachine::Invoke`（方法）
+
+```cpp
+static bool Invoke(ScriptRuntime& runtime, const ScriptModule& module, const ScriptValue& function, const ScriptValue* arguments, SizeType argumentCount, ScriptValue& result, std::string& error, bool luaMode = false)
+```
+
+调用一个脚本函数（宿主 → 脚本）。可用于把 GUI 事件、定时器回调、 宿主异步结果送回脚本。
+
+- 参数 `runtime`：运行时状态。
+- 参数 `module`：该函数所属的编译产物（闭包自带函数体时可为空模块）。
+- 参数 `function`：函数值（Function 或 Native）。
+- 参数 `arguments`：实参数组，可为 nullptr。
+- 参数 `argumentCount`：实参个数。
+- 参数 `result`：返回值输出。
+- 参数 `error`：失败原因。
+- 参数 `luaMode`：是否按 Lua 语义执行（1 基索引等）。
+- 返回：是否成功。

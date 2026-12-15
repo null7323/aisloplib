@@ -1,0 +1,2722 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Extension">
+      <UniqueIdentifier>{00000001-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL">
+      <UniqueIdentifier>{00000002-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Cli">
+      <UniqueIdentifier>{00000003-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Configuration">
+      <UniqueIdentifier>{00000004-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Diagnostics">
+      <UniqueIdentifier>{00000005-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Drawing">
+      <UniqueIdentifier>{00000006-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Formats">
+      <UniqueIdentifier>{00000007-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\IO">
+      <UniqueIdentifier>{00000008-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Net">
+      <UniqueIdentifier>{00000009-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Text">
+      <UniqueIdentifier>{0000000A-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Time">
+      <UniqueIdentifier>{0000000B-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Utility">
+      <UniqueIdentifier>{0000000C-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Agent">
+      <UniqueIdentifier>{0000000D-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Algorithms">
+      <UniqueIdentifier>{0000000E-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Bioinformatics">
+      <UniqueIdentifier>{0000000F-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Buffers">
+      <UniqueIdentifier>{00000010-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Caching">
+      <UniqueIdentifier>{00000011-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Channels">
+      <UniqueIdentifier>{00000012-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\CodeDom">
+      <UniqueIdentifier>{00000013-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Collections">
+      <UniqueIdentifier>{00000014-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\ComponentModel">
+      <UniqueIdentifier>{00000015-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Configuration">
+      <UniqueIdentifier>{00000016-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Core">
+      <UniqueIdentifier>{00000017-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Cryptography">
+      <UniqueIdentifier>{00000018-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Data">
+      <UniqueIdentifier>{00000019-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Diagnostics">
+      <UniqueIdentifier>{0000001A-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Drawing">
+      <UniqueIdentifier>{0000001B-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Dynamic">
+      <UniqueIdentifier>{0000001C-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Formats">
+      <UniqueIdentifier>{0000001D-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Globalization">
+      <UniqueIdentifier>{0000001E-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics">
+      <UniqueIdentifier>{0000001F-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Gui">
+      <UniqueIdentifier>{00000020-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO">
+      <UniqueIdentifier>{00000021-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Imaging">
+      <UniqueIdentifier>{00000022-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Internal">
+      <UniqueIdentifier>{00000023-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Linq">
+      <UniqueIdentifier>{00000024-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\MachineLearning">
+      <UniqueIdentifier>{00000025-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Mathematics">
+      <UniqueIdentifier>{00000026-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Media">
+      <UniqueIdentifier>{00000027-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Memory">
+      <UniqueIdentifier>{00000028-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Microsoft">
+      <UniqueIdentifier>{00000029-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net">
+      <UniqueIdentifier>{0000002A-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Network">
+      <UniqueIdentifier>{0000002B-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Numerics">
+      <UniqueIdentifier>{0000002C-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\OSLibrary">
+      <UniqueIdentifier>{0000002D-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Reactive">
+      <UniqueIdentifier>{0000002E-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Reflection">
+      <UniqueIdentifier>{0000002F-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Resources">
+      <UniqueIdentifier>{00000030-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Runtime">
+      <UniqueIdentifier>{00000031-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Scripting">
+      <UniqueIdentifier>{00000032-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Security">
+      <UniqueIdentifier>{00000033-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Serialization">
+      <UniqueIdentifier>{00000034-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\ServiceProcess">
+      <UniqueIdentifier>{00000035-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\SignalProcessing">
+      <UniqueIdentifier>{00000036-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Text">
+      <UniqueIdentifier>{00000037-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Threading">
+      <UniqueIdentifier>{00000038-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Time">
+      <UniqueIdentifier>{00000039-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Timers">
+      <UniqueIdentifier>{0000003A-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Transactions">
+      <UniqueIdentifier>{0000003B-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Xml">
+      <UniqueIdentifier>{0000003C-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Extension\Net\Http">
+      <UniqueIdentifier>{0000003D-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Buffers\Binary">
+      <UniqueIdentifier>{0000003E-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Buffers\Text">
+      <UniqueIdentifier>{0000003F-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Collections\Concurrent">
+      <UniqueIdentifier>{00000040-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Collections\Frozen">
+      <UniqueIdentifier>{00000041-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Collections\Immutable">
+      <UniqueIdentifier>{00000042-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Collections\Implementation">
+      <UniqueIdentifier>{00000043-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Collections\ObjectModel">
+      <UniqueIdentifier>{00000044-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Data\Common">
+      <UniqueIdentifier>{00000045-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Diagnostics\Logging">
+      <UniqueIdentifier>{00000046-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Diagnostics\Tracing">
+      <UniqueIdentifier>{00000047-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Drawing\Codecs">
+      <UniqueIdentifier>{00000048-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Drawing\Drawing2D">
+      <UniqueIdentifier>{00000049-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics\Com">
+      <UniqueIdentifier>{0000004A-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics\Direct3D11">
+      <UniqueIdentifier>{0000004B-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics\Direct3D12">
+      <UniqueIdentifier>{0000004C-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics\Direct3D9">
+      <UniqueIdentifier>{0000004D-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics\OpenGL">
+      <UniqueIdentifier>{0000004E-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics\Ui">
+      <UniqueIdentifier>{0000004F-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Graphics\Vulkan">
+      <UniqueIdentifier>{00000050-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\Compression">
+      <UniqueIdentifier>{00000051-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\Enumeration">
+      <UniqueIdentifier>{00000052-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\Hashing">
+      <UniqueIdentifier>{00000053-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\IsolatedStorage">
+      <UniqueIdentifier>{00000054-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\MemoryMappedFiles">
+      <UniqueIdentifier>{00000055-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\Packaging">
+      <UniqueIdentifier>{00000056-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\Pipelines">
+      <UniqueIdentifier>{00000057-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\IO\Pipes">
+      <UniqueIdentifier>{00000058-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Linq\Expressions">
+      <UniqueIdentifier>{00000059-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Microsoft\Win32">
+      <UniqueIdentifier>{0000005A-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\Html">
+      <UniqueIdentifier>{0000005B-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\Http">
+      <UniqueIdentifier>{0000005C-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\Mail">
+      <UniqueIdentifier>{0000005D-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\Mqtt">
+      <UniqueIdentifier>{0000005E-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\NetworkInformation">
+      <UniqueIdentifier>{0000005F-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\Security">
+      <UniqueIdentifier>{00000060-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\Sockets">
+      <UniqueIdentifier>{00000061-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Net\WebSockets">
+      <UniqueIdentifier>{00000062-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\OSLibrary\Windows">
+      <UniqueIdentifier>{00000063-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Reflection\Emit">
+      <UniqueIdentifier>{00000064-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Reflection\Metadata">
+      <UniqueIdentifier>{00000065-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Runtime\Loader">
+      <UniqueIdentifier>{00000066-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Runtime\Serialization">
+      <UniqueIdentifier>{00000067-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Security\AccessControl">
+      <UniqueIdentifier>{00000068-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Security\Cryptography">
+      <UniqueIdentifier>{00000069-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Serialization\Json">
+      <UniqueIdentifier>{0000006A-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Text\Encodings">
+      <UniqueIdentifier>{0000006B-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Threading\Tasks">
+      <UniqueIdentifier>{0000006C-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Xml\Linq">
+      <UniqueIdentifier>{0000006D-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Xml\Resolvers">
+      <UniqueIdentifier>{0000006E-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Xml\Schema">
+      <UniqueIdentifier>{0000006F-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Xml\Serialization">
+      <UniqueIdentifier>{00000070-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Xml\Xsl">
+      <UniqueIdentifier>{00000071-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\OSLibrary\Windows\Internal">
+      <UniqueIdentifier>{00000072-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ASL\Threading\Tasks\Dataflow">
+      <UniqueIdentifier>{00000073-0000-0000-0000-000000000000}</UniqueIdentifier>
+    </Filter>
+    <ClInclude Include="ASL\Algorithms\MisraGries.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\CountingBloomFilter.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\IndexBinaryHeap.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\PackedBitset.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\RadixTree.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\ImageAttributes.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Drawing2D\Matrix.h">
+      <Filter>ASL\Drawing\Drawing2D</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\MacAddress.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\GraphicsAdvanced.h">
+      <Filter>ASL\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D11\D3D11Advanced.h">
+      <Filter>ASL\Graphics\Direct3D11</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D11\D3D11Compute.h">
+      <Filter>ASL\Graphics\Direct3D11</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D12\D3D12Advanced.h">
+      <Filter>ASL\Graphics\Direct3D12</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D9\D3D9Advanced.h">
+      <Filter>ASL\Graphics\Direct3D9</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\OpenGL\Gl46.h">
+      <Filter>ASL\Graphics\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\GuiContainers.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\GuiInputControls.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\GuiInteraction.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\GuiNavigation.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Caching\CacheStrategies.h">
+      <Filter>ASL\Caching</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Configuration\ConfigurationBuilder.h">
+      <Filter>ASL\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Dynamic\DynamicDispatch.h">
+      <Filter>ASL\Dynamic</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D11\D3D11Tessellation.h">
+      <Filter>ASL\Graphics\Direct3D11</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D12\D3D12Workloads.h">
+      <Filter>ASL\Graphics\Direct3D12</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\GuiBinding.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Linq\EnumerableMore.h">
+      <Filter>ASL\Linq</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Resources\ResourceBundle.h">
+      <Filter>ASL\Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\ServiceProcess\ServiceMonitor.h">
+      <Filter>ASL\ServiceProcess</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Bioinformatics\SequenceAlgorithms.h">
+      <Filter>ASL\Bioinformatics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Channels\ChannelPipeline.h">
+      <Filter>ASL\Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\CodeDom\CodeBuilder.h">
+      <Filter>ASL\CodeDom</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\ComponentModel\ChangeTracking.h">
+      <Filter>ASL\ComponentModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Data\QueryBuilder.h">
+      <Filter>ASL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Media\AudioCapture.h">
+      <Filter>ASL\Media</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Media\WaveResampler.h">
+      <Filter>ASL\Media</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\SlabPool.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\AdapterInfo.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Numerics\Statistics.h">
+      <Filter>ASL\Numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\SecretSharing.h">
+      <Filter>ASL\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Timers\RetryPolicy.h">
+      <Filter>ASL\Timers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\GraphAlgorithms.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Compression\Compression.h">
+      <Filter>ASL\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Compression\Deflate.h">
+      <Filter>ASL\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Compression\SimpleCodecs.h">
+      <Filter>ASL\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\PngCodec.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reactive\TimeOperators.h">
+      <Filter>ASL\Reactive</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\TextLayout.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Transactions\TransactionProtocols.h">
+      <Filter>ASL\Transactions</Filter>
+    </ClInclude>
+    <Filter Include="ASL\Compression">
+      <UniqueIdentifier>{2FAEC55E-120D-AA43-D7CC-0C5CD459103B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Extension\Cli\ArgumentParser.h">
+      <Filter>Extension\Cli</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Configuration\ConfigProfile.h">
+      <Filter>Extension\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Configuration\EnvFile.h">
+      <Filter>Extension\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Configuration\FeatureFlags.h">
+      <Filter>Extension\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Diagnostics\HealthCheck.h">
+      <Filter>Extension\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Diagnostics\ProgressGroup.h">
+      <Filter>Extension\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Diagnostics\ProgressReporter.h">
+      <Filter>Extension\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Diagnostics\StopwatchScope.h">
+      <Filter>Extension\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Drawing\AccessiblePalette.h">
+      <Filter>Extension\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Drawing\ColorSpaces.h">
+      <Filter>Extension\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Drawing\ThemeExport.h">
+      <Filter>Extension\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Extension.h">
+      <Filter>Extension</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\Csv.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\Gorilla.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\Ini.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\JsonDiff.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\JsonLines.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\JsonMergePatch.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\JsonPath.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Formats\JsonPointer.h">
+      <Filter>Extension\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\IO\Glob.h">
+      <Filter>Extension\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Net\Http\AuthenticationChallenges.h">
+      <Filter>Extension\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Net\Http\LinkHeader.h">
+      <Filter>Extension\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Net\HttpRouteTable.h">
+      <Filter>Extension\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Net\PathRouteTable.h">
+      <Filter>Extension\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Net\QueryString.h">
+      <Filter>Extension\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Net\UriTemplate.h">
+      <Filter>Extension\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\AhoCorasick.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\CaseConverter.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\Diff3.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\InvertedIndex.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\Markdown.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\SecretMask.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\Slug.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\StringDistance.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\StringTemplate.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\TextDiff.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\TextWrap.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\Tokenizer.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\Trie.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\UnifiedPatch.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Text\WordDiff.h">
+      <Filter>Extension\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Time\CronSchedule.h">
+      <Filter>Extension\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Time\RecurrenceRule.h">
+      <Filter>Extension\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\CircuitBreaker.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\ExpressionEvaluator.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\Humanize.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\LfuCache.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\LruCache.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\Money.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\NumberWords.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\Pagination.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\RetryPolicy.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\ScopeGuard.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\SemanticVersion.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\Signal.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\StateMachine.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\TextTable.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\TokenBucket.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\Ulid.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\UnitConverter.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\Utility.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\UuidV7.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\Validation.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Extension\Utility\VersionRange.h">
+      <Filter>Extension\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\Agent.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\AgentClient.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\AgentLoop.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\AgentMetrics.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\AgentSession.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\AiClients.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\BuiltinTools.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\ClientAdapter.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\JsonSchemaValidator.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\PromptBuilder.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\RequestBuilder.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\RetryChat.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\SseParser.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\StreamingToolCalls.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\SystemTools.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\TokenBudget.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\ToolHelpers.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\ToolRegistry.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\ToolSandbox.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Agent\ToolSchema.h">
+      <Filter>ASL\Agent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\Algorithm.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\Algorithms.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\MerkleTree.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\Monotonic.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\RadixSort.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\Search.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\Sort.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\SparseTable.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\SuffixArray.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\TopKHeap.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Algorithms\UnionFind.h">
+      <Filter>ASL\Algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Bioinformatics\Alignment.h">
+      <Filter>ASL\Bioinformatics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Bioinformatics\Bioinformatics.h">
+      <Filter>ASL\Bioinformatics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Bioinformatics\GeneticCode.h">
+      <Filter>ASL\Bioinformatics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Bioinformatics\Sequence.h">
+      <Filter>ASL\Bioinformatics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\ArrayBufferWriter.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\ArrayPool.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\ArrayPoolBufferWriter.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Binary\Binary.h">
+      <Filter>ASL\Buffers\Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Binary\BinaryPrimitives.h">
+      <Filter>ASL\Buffers\Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Binary\BitStream.h">
+      <Filter>ASL\Buffers\Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Binary\ByteStuffing.h">
+      <Filter>ASL\Buffers\Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Binary\Endian.h">
+      <Filter>ASL\Buffers\Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Binary\PrimitiveReaderWriter.h">
+      <Filter>ASL\Buffers\Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Buffers.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\MemoryExtensions.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\MemoryPool.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\OperationStatus.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\ScopedBuffer.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\SearchValues.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Sequence.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Base16.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Base32.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Base58.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Base64.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Base64Url.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\QuotedPrintable.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Text.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Utf8Formatter.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\Text\Utf8Parser.h">
+      <Filter>ASL\Buffers\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Buffers\VariableLength.h">
+      <Filter>ASL\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Caching\Caching.h">
+      <Filter>ASL\Caching</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Caching\LruTtlCache.h">
+      <Filter>ASL\Caching</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Caching\MemoryCache.h">
+      <Filter>ASL\Caching</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Caching\ObjectPool.h">
+      <Filter>ASL\Caching</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Caching\TieredCache.h">
+      <Filter>ASL\Caching</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Channels\Channel.h">
+      <Filter>ASL\Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Channels\Channels.h">
+      <Filter>ASL\Channels</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\CodeDom\Compiler.h">
+      <Filter>ASL\CodeDom</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\CodeDom\CompilerParameters.h">
+      <Filter>ASL\CodeDom</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\CodeDom\DiagnosticParser.h">
+      <Filter>ASL\CodeDom</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Array.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ArraySegment.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\BTree.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\BidirectionalMap.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\BitArray.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\BitMatrix.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\BitpackedVector.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\BloomFilter.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ChunkedArray.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\CircularArray.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\CircularBuffer.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Collections.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Concurrent\BlockingCollection.h">
+      <Filter>ASL\Collections\Concurrent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Concurrent\Concurrent.h">
+      <Filter>ASL\Collections\Concurrent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Concurrent\ConcurrentBag.h">
+      <Filter>ASL\Collections\Concurrent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Concurrent\ConcurrentDictionary.h">
+      <Filter>ASL\Collections\Concurrent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Concurrent\ConcurrentStack.h">
+      <Filter>ASL\Collections\Concurrent</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ContainerBackends.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\CuckooFilter.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Deque.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Dictionary.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\DisjointSet.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\DoubleEndedPriorityQueue.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\DynamicBitset.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\FenwickTree.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\FixedCapacityMap.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\FlatMap.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\FlatSet.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ForwardLinkedList.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Frozen\Frozen.h">
+      <Filter>ASL\Collections\Frozen</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Frozen\FrozenDictionary.h">
+      <Filter>ASL\Collections\Frozen</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Frozen\FrozenSet.h">
+      <Filter>ASL\Collections\Frozen</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\GapBuffer.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\HashSet.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Immutable\Immutable.h">
+      <Filter>ASL\Collections\Immutable</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Implementation\KeyExtractor.h">
+      <Filter>ASL\Collections\Implementation</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Implementation\OpenAddressTable.h">
+      <Filter>ASL\Collections\Implementation</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Implementation\RedBlackTree.h">
+      <Filter>ASL\Collections\Implementation</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\IntervalTree.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\IteratorAccess.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\LinkedList.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\List.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\MultiDictionary.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ObjectModel\KeyedCollection.h">
+      <Filter>ASL\Collections\ObjectModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ObjectModel\ObjectModel.h">
+      <Filter>ASL\Collections\ObjectModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ObjectModel\ObservableCollection.h">
+      <Filter>ASL\Collections\ObjectModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\ObjectModel\ReadOnlyCollection.h">
+      <Filter>ASL\Collections\ObjectModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\OrderedDictionary.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\PriorityQueue.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Queue.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\RoaringBitmap.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Rope.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\SegmentTree.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\SkipList.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\SortedDictionary.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\SortedList.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\SortedSet.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Span.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\SparseSet.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Specialized.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\SplayTree.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Stack.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\StaticVector.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Collections\Treap.h">
+      <Filter>ASL\Collections</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\ComponentModel\ComponentModel.h">
+      <Filter>ASL\ComponentModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\ComponentModel\DataAnnotations.h">
+      <Filter>ASL\ComponentModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\ComponentModel\TypeDescriptor.h">
+      <Filter>ASL\ComponentModel</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Configuration\ConfigurationManager.h">
+      <Filter>ASL\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Configuration\FeatureToggle.h">
+      <Filter>ASL\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Configuration\PolicyEvaluator.h">
+      <Filter>ASL\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\BitField.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\CallableTraits.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Core.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\CpuFeatures.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Delegate.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\EnumArray.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\EnumFlags.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Expected.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Features.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Half.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Hash.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\HashCode.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\IndexRange.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Interfaces.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Math.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\MathF.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\NativeHandle.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\StringComparison.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\StringComparisonTypes.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\StringInterner.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\SystemTypes.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Traits.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Tuple.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\TypeToken.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Types.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Utility.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Core\Version.h">
+      <Filter>ASL\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\AesCmac.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Argon2.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Asn1.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Base45.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Blake2.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Blake3.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\ChaCha20Poly1305.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\ConstantTime.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Crc.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\CryptoStream.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Cryptography.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Curves.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Dsa.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Ecdh.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Ecdsa.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Ed25519.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Encoding.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Encoding85.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Hash.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Hkdf.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\HmacDrbg.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\IncrementalHash.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\KeyWrap.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\OneTimePassword.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Operations.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Pbkdf2.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Poly1305.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Random.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Rsa.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Scrypt.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Sha3.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Sha384.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\SipHash.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Sm3Sm4.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Symmetric.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\X509Certificate.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\X509Verify.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Cryptography\Xoshiro.h">
+      <Filter>ASL\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Data\Common\DbCommon.h">
+      <Filter>ASL\Data\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Data\Data.h">
+      <Filter>ASL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Data\DataTable.h">
+      <Filter>ASL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Data\DataValue.h">
+      <Filter>ASL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Data\PropertyGraph.h">
+      <Filter>ASL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Data\SqlTypes.h">
+      <Filter>ASL\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Decimal.h">
+      <Filter>ASL</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Activity.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Benchmark.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\CodeAnalysis.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Debug.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Diagnostics.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\EventLog.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\HeapSnapshot.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\HexDump.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Logging\Logging.h">
+      <Filter>ASL\Diagnostics\Logging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Metrics.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Process.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\PrometheusExporter.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\StackTrace.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Stopwatch.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Trace.h">
+      <Filter>ASL\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Diagnostics\Tracing\EventSource.h">
+      <Filter>ASL\Diagnostics\Tracing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Bitmap.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\BmpCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\GifCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\IconCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\JpegCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\MetafileCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\PngCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\TgaCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Codecs\TiffCodec.h">
+      <Filter>ASL\Drawing\Codecs</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Color.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Dithering.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Drawing.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Drawing2D\GradientBrush.h">
+      <Filter>ASL\Drawing\Drawing2D</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Drawing2D\GraphicsPath.h">
+      <Filter>ASL\Drawing\Drawing2D</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Drawing2D\Region.h">
+      <Filter>ASL\Drawing\Drawing2D</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Font.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Graphics.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\ImageFormat.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Primitives.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\Quantization.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Drawing\TrueType.h">
+      <Filter>ASL\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Dynamic\ExpandoObject.h">
+      <Filter>ASL\Dynamic</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\AsciiTable.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Asn1.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Bson.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Cbor.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Formats.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\MessagePack.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Nrbf.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\PropertyList.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Tar.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Toml.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Formats\Yaml.h">
+      <Filter>ASL\Formats</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\AddressFormat.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\Calendar.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\CultureInfo.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\Globalization.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\ISOWeek.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\Iban.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\JulianDay.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\LocaleFallback.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\NumberSpelling.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\PhoneNumber.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\PluralRules.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\Punycode.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\RegionInfo.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Globalization\StringInfo.h">
+      <Filter>ASL\Globalization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Com\ComPtr.h">
+      <Filter>ASL\Graphics\Com</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D11\D3D11Backend.h">
+      <Filter>ASL\Graphics\Direct3D11</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D12\D3D12Backend.h">
+      <Filter>ASL\Graphics\Direct3D12</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Direct3D9\D3D9Backend.h">
+      <Filter>ASL\Graphics\Direct3D9</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Graphics.h">
+      <Filter>ASL\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\GraphicsDevice.h">
+      <Filter>ASL\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\GraphicsTypes.h">
+      <Filter>ASL\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\OpenGL\GlContext.h">
+      <Filter>ASL\Graphics\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\OpenGL\OpenGLBackend.h">
+      <Filter>ASL\Graphics\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\TextureLoader.h">
+      <Filter>ASL\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Ui\UiControls.h">
+      <Filter>ASL\Graphics\Ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Ui\UiElement.h">
+      <Filter>ASL\Graphics\Ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Ui\UiFontData.h">
+      <Filter>ASL\Graphics\Ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Ui\UiRenderer.h">
+      <Filter>ASL\Graphics\Ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Ui\UiWindow.h">
+      <Filter>ASL\Graphics\Ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Graphics\Vulkan\VulkanBackend.h">
+      <Filter>ASL\Graphics\Vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\Gui.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\GuiControls.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Gui\GuiPrimitives.h">
+      <Filter>ASL\Gui</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\AtomicFile.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Compression.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Deflate.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\DeltaCoding.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\GZip.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Huffman.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Lz4.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Lz4Frame.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Lzw.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Rle.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Snappy.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Compression\Zip.h">
+      <Filter>ASL\IO\Compression</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Directory.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Enumeration\Enumeration.h">
+      <Filter>ASL\IO\Enumeration</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Enumeration\FileSystemEnumerable.h">
+      <Filter>ASL\IO\Enumeration</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\File.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\FileEnums.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\FileLock.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\FileSystem.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\FileSystemInfo.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\FileSystemWatcher.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Hashing\Checksums.h">
+      <Filter>ASL\IO\Hashing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Hashing\Crc32C.h">
+      <Filter>ASL\IO\Hashing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Hashing\Hashing.h">
+      <Filter>ASL\IO\Hashing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Hashing\NonCryptographicHashAlgorithm.h">
+      <Filter>ASL\IO\Hashing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Hashing\XxHash3.h">
+      <Filter>ASL\IO\Hashing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\IO.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\IsolatedStorage\IsolatedStorageFile.h">
+      <Filter>ASL\IO\IsolatedStorage</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\LineTail.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\MemoryMappedFiles\MemoryMappedFile.h">
+      <Filter>ASL\IO\MemoryMappedFiles</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\MemoryMappedFiles\MemoryMappedFiles.h">
+      <Filter>ASL\IO\MemoryMappedFiles</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Packaging\Package.h">
+      <Filter>ASL\IO\Packaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Path.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\PathTemplate.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Pipelines\Pipe.h">
+      <Filter>ASL\IO\Pipelines</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Pipelines\Pipelines.h">
+      <Filter>ASL\IO\Pipelines</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Pipes\PipeStream.h">
+      <Filter>ASL\IO\Pipes</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Pipes\Pipes.h">
+      <Filter>ASL\IO\Pipes</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\RandomAccess.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Readers.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\RecordFraming.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\Stream.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\TempDirectory.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\IO\TextReader.h">
+      <Filter>ASL\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Analysis.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Descriptors.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Exif.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Features.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Geometry.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\ImageBuffer.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Imaging.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Morphology.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Processing.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Segmentation.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Watershed.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Imaging\Xmp.h">
+      <Filter>ASL\Imaging</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Internal\WindowsAnsiMapping.h">
+      <Filter>ASL\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Linq\Enumerable.h">
+      <Filter>ASL\Linq</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Linq\EnumerableExtensions.h">
+      <Filter>ASL\Linq</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Linq\Expressions\Expression.h">
+      <Filter>ASL\Linq\Expressions</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\AnomalyDetection.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Attention.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Classification.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Clustering.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\DbScan.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Decomposition.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Ensembles.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\FeatureSelection.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\LinearDiscriminantAnalysis.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\LinearModels.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\MachineLearning.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Metrics.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\MlDataView.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\NeuralNetwork.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Pipeline.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\SpectralClustering.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\SupportVectorMachines.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\TransformerBlock.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\TransformerDecoder.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\MachineLearning\Transforms.h">
+      <Filter>ASL\MachineLearning</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\AutoDiff.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\BigFloat.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\BigInt.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\BigIntCore.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\BoundaryValue.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Combinatorics.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\ComputationalGeometry.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\ConsistentHash.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\ConstrainedOptimization.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\CountMinSketch.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\DdSketch.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\DistributionFitting.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Distributions.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Dual.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Float.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Fourier.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\GeoSpatial.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\GraphAdvanced.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\GraphAlgorithms.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\GraphShortestPaths.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\HiddenMarkovModel.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\HyperLogLogSketch.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Int128.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Integer.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Interpolation.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Interval.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\IntervalSet.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\LinearProgramming.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\MarkovChain.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Mathematics.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Matrix.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\MatrixDecomposition.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\MinHash.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\MonteCarlo.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\NumberTheory.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Numerical.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\NumericalAlgebra.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Optimization.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Polynomial.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Rational.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\RationalApproximation.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\ReservoirSampler.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Sampling.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\ScalarTraits.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Series.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\SimHash.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Sketches.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\SparseLinearSystems.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\SpecialFunctions.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\SpecialMatrices.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Spline.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\StatisticalInference.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\Statistics.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\StreamingStatistics.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\SturmLiouville.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\TDigest.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Mathematics\TimeSeries.h">
+      <Filter>ASL\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Media\Media.h">
+      <Filter>ASL\Media</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\AddressRange.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\AlignedBuffer.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\AllocationDiagnostics.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\Allocator.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\BitCast.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\ConcurrentAllocators.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\Memory.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\MemoryView.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\Pointer.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Memory\RawMemory.h">
+      <Filter>ASL\Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Microsoft\Win32\Registry.h">
+      <Filter>ASL\Microsoft\Win32</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\DnsCache.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Html\HtmlParser.h">
+      <Filter>ASL\Net\Html</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\CachePolicy.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Chunked.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\ConditionalRequests.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\ContentDisposition.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\ContentNegotiation.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\CookieSession.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\CorsPolicy.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\ForwardedHeaders.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Headers.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Hpack.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Http.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Http2Connection.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Http2Framing.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Http2Priority.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\HttpClient.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\HttpDate.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\HttpServerCodec.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\Multipart.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\PercentEncoding.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\ProblemDetails.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\RangeRequests.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\RetryAfter.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\SecurityHeaders.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Http\UserAgentParser.h">
+      <Filter>ASL\Net\Http</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Mail\Mail.h">
+      <Filter>ASL\Net\Mail</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\MimeTypes.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Mqtt\MqttCodec.h">
+      <Filter>ASL\Net\Mqtt</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Net.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\NetworkInformation\NetworkInformation.h">
+      <Filter>ASL\Net\NetworkInformation</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Security\Jwt.h">
+      <Filter>ASL\Net\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Security\SslStream.h">
+      <Filter>ASL\Net\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Security\Tls13Client.h">
+      <Filter>ASL\Net\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Sockets\Sockets.h">
+      <Filter>ASL\Net\Sockets</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Uri.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\UriBuilder.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\Web.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\WebClient.h">
+      <Filter>ASL\Net</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Net\WebSockets\WebSockets.h">
+      <Filter>ASL\Net\WebSockets</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\Dns.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\DnsClient.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\EndPoint.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\IPAddress.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\Network.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\Socket.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\SocketPlatform.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\Tcp.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Network\Udp.h">
+      <Filter>ASL\Network</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Numerics\BitOperations.h">
+      <Filter>ASL\Numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Numerics\Complex.h">
+      <Filter>ASL\Numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Numerics\FixedPoint.h">
+      <Filter>ASL\Numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Numerics\Geometry.h">
+      <Filter>ASL\Numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Numerics\Numerics.h">
+      <Filter>ASL\Numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\OSLibrary.h">
+      <Filter>ASL\OSLibrary</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Clipboard.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\ConsoleScreen.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Debugger.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Dialogs.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Error.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Handles.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Internal\Api.h">
+      <Filter>ASL\OSLibrary\Windows\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Internal\StripWindowsMacros.h">
+      <Filter>ASL\OSLibrary\Windows\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\KernelObjects.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Memory.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Modules.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\NamedPipe.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\ProcessMemory.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Processes.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Registry.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Shell.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\SystemInformation.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\Volumes.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\OSLibrary\Windows\WindowsApi.h">
+      <Filter>ASL\OSLibrary\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reactive\Observable.h">
+      <Filter>ASL\Reactive</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reactive\Operators.h">
+      <Filter>ASL\Reactive</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reactive\Reactive.h">
+      <Filter>ASL\Reactive</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Activator.h">
+      <Filter>ASL\Reflection</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Emit\AssemblyBuilder.h">
+      <Filter>ASL\Reflection\Emit</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Emit\ILGenerator.h">
+      <Filter>ASL\Reflection\Emit</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Metadata\Metadata.h">
+      <Filter>ASL\Reflection\Metadata</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Metadata\MetadataAssembly.h">
+      <Filter>ASL\Reflection\Metadata</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Metadata\MetadataReader.h">
+      <Filter>ASL\Reflection\Metadata</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Metadata\PeImage.h">
+      <Filter>ASL\Reflection\Metadata</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\Reflection.h">
+      <Filter>ASL\Reflection</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\TypeInfo.h">
+      <Filter>ASL\Reflection</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Reflection\TypeRegistry.h">
+      <Filter>ASL\Reflection</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Resources\ResourceManager.h">
+      <Filter>ASL\Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\CompilerServices.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Console.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Convert.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Environment.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Exceptions.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\GarbageCollector.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Guid.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\InteropServices.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Lazy.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Loader\AssemblyLoadContext.h">
+      <Filter>ASL\Runtime\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Math.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Nullable.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Object.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\OperatingSystem.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Random.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Runtime.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\RuntimeInformation.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Serialization\Serialization.h">
+      <Filter>ASL\Runtime\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\Simd.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\SnowflakeId.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\TimeZoneInfo.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Runtime\WeakReference.h">
+      <Filter>ASL\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\Bytecode.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\BytecodeVerifier.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\CronBridge.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\Disassembler.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\EventLoop.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\GraphicsBinding.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\HotPath.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\JavaScriptCompiler.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\LuaCompiler.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\NameTable.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\NativeBinding.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\Optimizer.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\ScriptEngine.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\ScriptValue.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\Scripting.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Scripting\VirtualMachine.h">
+      <Filter>ASL\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\AccessControl\AccessControl.h">
+      <Filter>ASL\Security\AccessControl</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\Claims.h">
+      <Filter>ASL\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\Cryptography\X509Certificates.h">
+      <Filter>ASL\Security\Cryptography</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\PasswordHasher.h">
+      <Filter>ASL\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\PasswordStrength.h">
+      <Filter>ASL\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\Principal.h">
+      <Filter>ASL\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\Security.h">
+      <Filter>ASL\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Security\Srp.h">
+      <Filter>ASL\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\Json.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\Json\JsonCanonical.h">
+      <Filter>ASL\Serialization\Json</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\Json\JsonNode.h">
+      <Filter>ASL\Serialization\Json</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\JsonConverter.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\JsonDocument.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\JsonPatch.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\JsonSchema.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\JsonSerializer.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\Protobuf.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\Serialization.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\Utf8JsonReader.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Serialization\Utf8JsonWriter.h">
+      <Filter>ASL\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\ServiceProcess\ServiceController.h">
+      <Filter>ASL\ServiceProcess</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\SignalProcessing\DaubechiesWavelet.h">
+      <Filter>ASL\SignalProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\SignalProcessing\Filters.h">
+      <Filter>ASL\SignalProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\SignalProcessing\Resampling.h">
+      <Filter>ASL\SignalProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\SignalProcessing\SignalProcessing.h">
+      <Filter>ASL\SignalProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\SignalProcessing\Transforms.h">
+      <Filter>ASL\SignalProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\SignalProcessing\WaveletDenoising.h">
+      <Filter>ASL\SignalProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\SignalProcessing\Windows.h">
+      <Filter>ASL\SignalProcessing</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\String.h">
+      <Filter>ASL</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\AnsiText.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\Diff.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\DisplayWidth.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\Encoding.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\EncodingDetection.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\Encodings\WebEncoders.h">
+      <Filter>ASL\Text\Encodings</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\GraphemeClusters.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\LexicalCast.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\MarkdownRenderer.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\NaturalSort.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\RegularExpressions.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\RomanNumeral.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\SecretMasking.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\Slugify.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\StringAlgorithms.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\StringFormat.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\StringSimilarity.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\TemplateRenderer.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\Text.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\Unicode.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\UnicodeString.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Text\UnifiedDiff.h">
+      <Filter>ASL\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\AsyncEnumerable.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Barrier.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\CancellationToken.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\ConcurrentQueue.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Context.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\CountdownEvent.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\CountingSemaphore.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Deadline.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Interlocked.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Lock.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Parallel.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\RateLimitedQueue.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\RateLimiting.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Slim.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\SpinLock.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Synchronization.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Task.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\TaskExtensions.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Tasks\Dataflow\Dataflow.h">
+      <Filter>ASL\Threading\Tasks\Dataflow</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Thread.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\ThreadPool.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\Threading.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Threading\TokenBucketLimiter.h">
+      <Filter>ASL\Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\BusinessCalendar.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\CalendarMath.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\CronExpression.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\CronScheduler.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\DateOnly.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\DateTime.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\DateTimeFormat.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\DateTimeOffset.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\DateTimeParse.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\HolidayRules.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\Iso8601Duration.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\Time.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\TimeIntervalIndex.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\TimeOnly.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\TimeProvider.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Time\TimeSpan.h">
+      <Filter>ASL\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Timers\PeriodicTimer.h">
+      <Filter>ASL\Timers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Timers\Timer.h">
+      <Filter>ASL\Timers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Timers\TimerQueue.h">
+      <Filter>ASL\Timers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Timers\Timers.h">
+      <Filter>ASL\Timers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Transactions\Saga.h">
+      <Filter>ASL\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Transactions\Transactions.h">
+      <Filter>ASL\Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\ASL.h">
+      <Filter>ASL</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\Linq\XDocument.h">
+      <Filter>ASL\Xml\Linq</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\Resolvers\XmlResolver.h">
+      <Filter>ASL\Xml\Resolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\Schema\XmlSchema.h">
+      <Filter>ASL\Xml\Schema</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\Serialization\XmlSerializer.h">
+      <Filter>ASL\Xml\Serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\XPath.h">
+      <Filter>ASL\Xml</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\Xml.h">
+      <Filter>ASL\Xml</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\XmlNode.h">
+      <Filter>ASL\Xml</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\XmlReader.h">
+      <Filter>ASL\Xml</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\XmlWriter.h">
+      <Filter>ASL\Xml</Filter>
+    </ClInclude>
+    <ClInclude Include="ASL\Xml\Xsl\XslCompiledTransform.h">
+      <Filter>ASL\Xml\Xsl</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

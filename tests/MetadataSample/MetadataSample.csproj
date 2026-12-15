@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    元数据测试样本：故意覆盖各类结构，供 tests/MetadataAssemblyOracle.cs 与
+    C++ 侧 Reflection.Metadata 的对账使用。
+
+      dotnet build tests/MetadataSample -c Release
+
+    产物直接落到 tests/assets/MetadataRichSample.dll（不放 bin/ 中间目录）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MetadataRichSample</AssemblyName>
+    <RootNamespace>Sample</RootNamespace>
+    <OutputPath>$(MSBuildThisFileDirectory)..\assets\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+</Project>

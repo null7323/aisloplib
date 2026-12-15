@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Globalization · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html" class="active">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--globalization">ASL API 参考 · Globalization</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>17</td></tr>
+<tr><td>类型 / 别名</td><td>42</td></tr>
+<tr><td>方法 / 函数</td><td>196</td></tr>
+<tr><td>字段</td><td>105</td></tr>
+<tr><td>枚举值</td><td>32</td></tr>
+<tr><td>符号总数</td><td>375</td></tr>
+<tr><td>已文档化</td><td>375</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Globalization/AddressFormat.h</code></li><li><code>ASL/Globalization/Bcp47.h</code></li><li><code>ASL/Globalization/Calendar.h</code></li><li><code>ASL/Globalization/CultureInfo.h</code></li><li><code>ASL/Globalization/Globalization.h</code></li><li><code>ASL/Globalization/ISOWeek.h</code></li><li><code>ASL/Globalization/Iban.h</code></li><li><code>ASL/Globalization/JulianDay.h</code></li><li><code>ASL/Globalization/LocaleFallback.h</code></li><li><code>ASL/Globalization/NumberSpelling.h</code></li><li><code>ASL/Globalization/PhoneNumber.h</code></li><li><code>ASL/Globalization/PluralRules.h</code></li><li><code>ASL/Globalization/PosixTz.h</code></li><li><code>ASL/Globalization/Punycode.h</code></li><li><code>ASL/Globalization/RegionInfo.h</code></li><li><code>ASL/Globalization/StringInfo.h</code></li><li><code>ASL/Globalization/Tzif.h</code></li></ul>
+<h2 id="asl-globalization-addressformath">ASL/Globalization/AddressFormat.h</h2>
+<h4 id="addressparts类型"><code>AddressParts</code>（类型）</h4>
+<pre><code class="language-cpp">struct AddressParts final {</code></pre>
+<p>一条邮寄地址的各组成部分。</p>
+<h4 id="addresspartsname字段"><code>AddressParts::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>收件人姓名。</p>
+<h4 id="addresspartsline1字段"><code>AddressParts::Line1</code>（字段）</h4>
+<pre><code class="language-cpp">String Line1</code></pre>
+<p>地址第一行（街道、区、门牌等）。</p>
+<h4 id="addresspartsline2字段"><code>AddressParts::Line2</code>（字段）</h4>
+<pre><code class="language-cpp">String Line2</code></pre>
+<p>地址第二行（补充信息）。</p>
+<h4 id="addresspartscity字段"><code>AddressParts::City</code>（字段）</h4>
+<pre><code class="language-cpp">String City</code></pre>
+<p>城市 / 区县。</p>
+<h4 id="addresspartsregion字段"><code>AddressParts::Region</code>（字段）</h4>
+<pre><code class="language-cpp">String Region</code></pre>
+<p>省 / 州 / 都道府县。</p>
+<h4 id="addresspartspostalcode字段"><code>AddressParts::PostalCode</code>（字段）</h4>
+<pre><code class="language-cpp">String PostalCode</code></pre>
+<p>邮政编码。</p>
+<h4 id="addresspartscountry字段"><code>AddressParts::Country</code>（字段）</h4>
+<pre><code class="language-cpp">String Country</code></pre>
+<p>国家 / 地区名称或代码。</p>
+<h4 id="addressformat类型"><code>AddressFormat</code>（类型）</h4>
+<pre><code class="language-cpp">class AddressFormat final {</code></pre>
+<p>按国家或地区规则把 <code>AddressParts</code> 拼成多行地址，并做粗粒度校验。</p>
+<h4 id="addressformatnormalizecountry方法"><code>AddressFormat::NormalizeCountry</code>（方法）</h4>
+<pre><code class="language-cpp">static String NormalizeCountry(StringView code)</code></pre>
+<p>把国家代码 / 别名规范化为支持的 ISO 两位代码；不支持时返回空串。</p>
+<ul><li>参数 <code>code</code>：国家代码或别名。</li><li>返回："CN" / "US" / "JP" 等已支持代码，否则空串。</li><li>说明：大小写不敏感；接受三位代码、英文别名与常见中文别名（中国 / 美国 / 日本 / 英国）。</li></ul>
+<h4 id="addressformatformat方法"><code>AddressFormat::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(const AddressParts&amp; parts, StringView country = StringView())</code></pre>
+<p>按国家规则把地址各部分拼成多行字符串。</p>
+<ul><li>参数 <code>parts</code>：地址各部分。</li><li>参数 <code>country</code>：国家代码或别名；为空时使用通用顺序。</li><li>返回：格式化后的多行地址。</li><li>说明：CN：姓名行 + "国家 省 市 区 邮编" 单行； US：Name / Line1 / City, Region ZIP / Country； JP：姓名行 + "〒邮编" 行 + 地区行 + Country 行； 其它（含空 country 与未知代码）：Name / Line1 / Line2 / City Region Postal / Country。 空字段不会留下空行，末尾可能带换行符。</li></ul>
+<h4 id="addressformatvalidate方法"><code>AddressFormat::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Validate(const AddressParts&amp; parts, String&amp; error)</code></pre>
+<p>校验必填字段与国家相关的邮编形态。</p>
+<ul><li>参数 <code>parts</code>：地址各部分。</li><li>参数 <code>error</code>：失败时写入可读错误信息。</li><li>返回：全部通过时返回 true。</li><li>说明：Name 与 City 不可为空；CN 邮编为 6 位数字，US 为 5 位或 ZIP+4， JP 为 7 位且形如 3-4；其它国家不校验邮编。成功时清空 error。</li></ul>
+<h2 id="asl-globalization-bcp47h">ASL/Globalization/Bcp47.h</h2>
+<h4 id="languagetag类型"><code>LanguageTag</code>（类型）</h4>
+<pre><code class="language-cpp">struct LanguageTag final {</code></pre>
+<p>解析后的语言标签。</p>
+<h4 id="languagetaglanguage字段"><code>LanguageTag::Language</code>（字段）</h4>
+<pre><code class="language-cpp">std::string Language</code></pre>
+<p>主语言（小写）。</p>
+<h4 id="languagetagextlang字段"><code>LanguageTag::Extlang</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;std::string&gt; Extlang</code></pre>
+<p>扩展语言（每个 3 alpha，小写）。</p>
+<h4 id="languagetagscript字段"><code>LanguageTag::Script</code>（字段）</h4>
+<pre><code class="language-cpp">std::string Script</code></pre>
+<p>文字（4 alpha，规范为首字母大写）。</p>
+<h4 id="languagetagregion字段"><code>LanguageTag::Region</code>（字段）</h4>
+<pre><code class="language-cpp">std::string Region</code></pre>
+<p>地区（2 alpha 或 3 数字，规范为大写）。</p>
+<h4 id="languagetagvariants字段"><code>LanguageTag::Variants</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;std::string&gt; Variants</code></pre>
+<p>变体（小写）。</p>
+<h4 id="languagetagextensions字段"><code>LanguageTag::Extensions</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;std::pair&lt;char, std::vector&lt;std::string&gt;&gt;&gt; Extensions</code></pre>
+<p>扩展：单例 + 子标签。</p>
+<h4 id="languagetagprivateuse字段"><code>LanguageTag::PrivateUse</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;std::string&gt; PrivateUse</code></pre>
+<p>私有子标签（小写）。</p>
+<h4 id="bcp47类型"><code>Bcp47</code>（类型）</h4>
+<pre><code class="language-cpp">class Bcp47 final {</code></pre>
+<p>BCP 47 工具。</p>
+<h4 id="bcp47bcp47方法"><code>Bcp47::Bcp47</code>（方法）</h4>
+<pre><code class="language-cpp">Bcp47()</code></pre>
+<p>构造 <code>Bcp47</code>：按参数初始化实例。</p>
+<h4 id="bcp47parse方法"><code>Bcp47::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(const std::string&amp; text, LanguageTag&amp; tag)</code></pre>
+<p>解析标签；失败返回 false 且 tag 不变。</p>
+<h4 id="bcp47format方法"><code>Bcp47::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static std::string Format(const LanguageTag&amp; tag)</code></pre>
+<p>按规范大小写输出。</p>
+<h4 id="bcp47canonicalize方法"><code>Bcp47::Canonicalize</code>（方法）</h4>
+<pre><code class="language-cpp">static std::string Canonicalize(const std::string&amp; text)</code></pre>
+<p>解析并按规范大小写重写；非法返回空串。</p>
+<h4 id="bcp47isvalid方法"><code>Bcp47::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(const std::string&amp; text)</code></pre>
+<p>语法是否合法。</p>
+<h2 id="asl-globalization-calendarh">ASL/Globalization/Calendar.h</h2>
+<h4 id="calendarweekrule类型"><code>CalendarWeekRule</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CalendarWeekRule : UInt8 {</code></pre>
+<p>类型 <code>CalendarWeekRule</code>：职责与用法见下列公开成员。</p>
+<h4 id="firstday枚举值"><code>FirstDay</code>（枚举值）</h4>
+<pre><code class="language-cpp">FirstDay = 0</code></pre>
+<p>枚举值 <code>FirstDay</code>。</p>
+<h4 id="firstfullweek枚举值"><code>FirstFullWeek</code>（枚举值）</h4>
+<pre><code class="language-cpp">FirstFullWeek = 1</code></pre>
+<p>枚举值 <code>FirstFullWeek</code>。</p>
+<h4 id="firstfourdayweek枚举值"><code>FirstFourDayWeek</code>（枚举值）</h4>
+<pre><code class="language-cpp">FirstFourDayWeek = 2</code></pre>
+<p>枚举值 <code>FirstFourDayWeek</code>。</p>
+<h4 id="gregoriancalendartypes类型"><code>GregorianCalendarTypes</code>（类型）</h4>
+<pre><code class="language-cpp">enum class GregorianCalendarTypes : UInt8 {</code></pre>
+<p>类型 <code>GregorianCalendarTypes</code>：职责与用法见下列公开成员。</p>
+<h4 id="localized枚举值"><code>Localized</code>（枚举值）</h4>
+<pre><code class="language-cpp">Localized = 1</code></pre>
+<p>枚举值 <code>Localized</code>。</p>
+<h4 id="usenglish枚举值"><code>USEnglish</code>（枚举值）</h4>
+<pre><code class="language-cpp">USEnglish = 2</code></pre>
+<p>枚举值 <code>USEnglish</code>。</p>
+<h4 id="middleeastfrench枚举值"><code>MiddleEastFrench</code>（枚举值）</h4>
+<pre><code class="language-cpp">MiddleEastFrench = 9</code></pre>
+<p>枚举值 <code>MiddleEastFrench</code>。</p>
+<h4 id="arabic枚举值"><code>Arabic</code>（枚举值）</h4>
+<pre><code class="language-cpp">Arabic = 10</code></pre>
+<p>枚举值 <code>Arabic</code>。</p>
+<h4 id="transliteratedenglish枚举值"><code>TransliteratedEnglish</code>（枚举值）</h4>
+<pre><code class="language-cpp">TransliteratedEnglish = 11</code></pre>
+<p>枚举值 <code>TransliteratedEnglish</code>。</p>
+<h4 id="transliteratedfrench枚举值"><code>TransliteratedFrench</code>（枚举值）</h4>
+<pre><code class="language-cpp">TransliteratedFrench = 12</code></pre>
+<p>枚举值 <code>TransliteratedFrench</code>。</p>
+<h4 id="calendar类型"><code>Calendar</code>（类型）</h4>
+<pre><code class="language-cpp">class Calendar {</code></pre>
+<p>类型 <code>Calendar</code>：职责与用法见下列公开成员。</p>
+<h4 id="calendarcalendar方法"><code>Calendar::Calendar</code>（方法）</h4>
+<pre><code class="language-cpp">Calendar()</code></pre>
+<p>提供 <code>Calendar</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendarcalendar方法"><code>Calendar::~Calendar</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~Calendar()</code></pre>
+<p>提供 <code>~Calendar</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendarcalendar方法"><code>Calendar::Calendar</code>（方法）</h4>
+<pre><code class="language-cpp">Calendar(const Calendar&amp;)</code></pre>
+<p>构造 <code>Calendar</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Calendar&amp;</code>。</li></ul>
+<h4 id="calendaroperator方法"><code>Calendar::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Calendar&amp; operator=(const Calendar&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="calendarera方法"><code>Calendar::Era</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Int32 Era() const noexcept</code></pre>
+<p>提供 <code>Era</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendarisleapyear方法"><code>Calendar::IsLeapYear</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool IsLeapYear(Int32 year) const</code></pre>
+<p>判断 <code>IsLeapYear</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="calendardaysinmonth方法"><code>Calendar::DaysInMonth</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Int32 DaysInMonth(Int32 year, Int32 month) const</code></pre>
+<p>提供 <code>DaysInMonth</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>参数 <code>month</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendardaysinyear方法"><code>Calendar::DaysInYear</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Int32 DaysInYear(Int32 year) const</code></pre>
+<p>提供 <code>DaysInYear</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendargetyear方法"><code>Calendar::GetYear</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Int32 GetYear(const DateTime&amp; time) const</code></pre>
+<p>获取 <code>GetYear</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="calendargetmonth方法"><code>Calendar::GetMonth</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Int32 GetMonth(const DateTime&amp; time) const</code></pre>
+<p>获取 <code>GetMonth</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="calendargetdayofmonth方法"><code>Calendar::GetDayOfMonth</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Int32 GetDayOfMonth(const DateTime&amp; time) const</code></pre>
+<p>获取 <code>GetDayOfMonth</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="calendargetdayofweek方法"><code>Calendar::GetDayOfWeek</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Int32 GetDayOfWeek(const DateTime&amp; time) const</code></pre>
+<p>获取 <code>GetDayOfWeek</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="calendaradddays方法"><code>Calendar::AddDays</code>（方法）</h4>
+<pre><code class="language-cpp">virtual DateTime AddDays(const DateTime&amp; time, Int32 days) const</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>参数 <code>days</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendaraddhours方法"><code>Calendar::AddHours</code>（方法）</h4>
+<pre><code class="language-cpp">virtual DateTime AddHours(const DateTime&amp; time, Int32 hours) const</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>参数 <code>hours</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendaraddminutes方法"><code>Calendar::AddMinutes</code>（方法）</h4>
+<pre><code class="language-cpp">virtual DateTime AddMinutes(const DateTime&amp; time, Int32 minutes) const</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>参数 <code>minutes</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendaraddmonths方法"><code>Calendar::AddMonths</code>（方法）</h4>
+<pre><code class="language-cpp">virtual DateTime AddMonths(const DateTime&amp; time, Int32 months) const</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>参数 <code>months</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendaraddyears方法"><code>Calendar::AddYears</code>（方法）</h4>
+<pre><code class="language-cpp">virtual DateTime AddYears(const DateTime&amp; time, Int32 years) const</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>参数 <code>years</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="calendargetweekofyear方法"><code>Calendar::GetWeekOfYear</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 GetWeekOfYear(const DateTime&amp; time, CalendarWeekRule rule, ASL::Time::DayOfWeek firstDayOfWeek) const</code></pre>
+<p>函数 <code>GetWeekOfYear</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>time</code>：输入参数 <code>time</code>。</li><li>参数 <code>rule</code>：输入参数 <code>rule</code>。</li><li>参数 <code>firstDayOfWeek</code>：输入参数 <code>firstDayOfWeek</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="calendartodatetime方法"><code>Calendar::ToDateTime</code>（方法）</h4>
+<pre><code class="language-cpp">virtual DateTime ToDateTime(Int32 year, Int32 month, Int32 day, Int32 hour, Int32 minute, Int32 second, Int32 millisecond = 0) const</code></pre>
+<p>函数 <code>ToDateTime</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>year</code>：输入参数 <code>year</code>。</li><li>参数 <code>month</code>：输入参数 <code>month</code>。</li><li>参数 <code>day</code>：输入参数 <code>day</code>。</li><li>参数 <code>hour</code>：输入参数 <code>hour</code>。</li><li>参数 <code>minute</code>：输入参数 <code>minute</code>。</li><li>参数 <code>second</code>：输入参数 <code>second</code>。</li><li>参数 <code>millisecond</code>：输入参数 <code>millisecond</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="calendareras方法"><code>Calendar::Eras</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Collections::List&lt;Int32&gt; Eras() const</code></pre>
+<p>提供 <code>Eras</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="gregoriancalendar类型"><code>GregorianCalendar</code>（类型）</h4>
+<pre><code class="language-cpp">class GregorianCalendar final : public Calendar {</code></pre>
+<p>类型 <code>GregorianCalendar</code>：职责与用法见下列公开成员。</p>
+<h4 id="gregoriancalendargregoriancalendar方法"><code>GregorianCalendar::GregorianCalendar</code>（方法）</h4>
+<pre><code class="language-cpp">GregorianCalendar()</code></pre>
+<p>提供 <code>GregorianCalendar</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="gregoriancalendargregoriancalendar方法"><code>GregorianCalendar::GregorianCalendar</code>（方法）</h4>
+<pre><code class="language-cpp">explicit GregorianCalendar(GregorianCalendarTypes types) : calendarType(types)</code></pre>
+<p>提供 <code>GregorianCalendar</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>types</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="gregoriancalendarcalendartype方法"><code>GregorianCalendar::CalendarType</code>（方法）</h4>
+<pre><code class="language-cpp">GregorianCalendarTypes CalendarType() const noexcept</code></pre>
+<p>提供 <code>CalendarType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="gregoriancalendarsetcalendartype方法"><code>GregorianCalendar::SetCalendarType</code>（方法）</h4>
+<pre><code class="language-cpp">void SetCalendarType(GregorianCalendarTypes types) noexcept</code></pre>
+<p>设置 <code>SetCalendarType</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>types</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="gregoriancalendarisleapyear方法"><code>GregorianCalendar::IsLeapYear</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsLeapYear(Int32 year) const override</code></pre>
+<p>判断 <code>IsLeapYear</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="gregoriancalendardaysinmonth方法"><code>GregorianCalendar::DaysInMonth</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 DaysInMonth(Int32 year, Int32 month) const override</code></pre>
+<p>提供 <code>DaysInMonth</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>参数 <code>month</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="gregoriancalendardaysinyear方法"><code>GregorianCalendar::DaysInYear</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 DaysInYear(Int32 year) const override</code></pre>
+<p>提供 <code>DaysInYear</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="gregoriancalendardefault方法"><code>GregorianCalendar::Default</code>（方法）</h4>
+<pre><code class="language-cpp">static GregorianCalendar&amp; Default()</code></pre>
+<p>提供 <code>Default</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-globalization-cultureinfoh">ASL/Globalization/CultureInfo.h</h2>
+<h4 id="compareoptions类型"><code>CompareOptions</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CompareOptions : Int32 {</code></pre>
+<p>类型 <code>CompareOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="ignorecase枚举值"><code>IgnoreCase</code>（枚举值）</h4>
+<pre><code class="language-cpp">IgnoreCase = 1</code></pre>
+<p>枚举值 <code>IgnoreCase</code>。</p>
+<h4 id="ignorenonspace枚举值"><code>IgnoreNonSpace</code>（枚举值）</h4>
+<pre><code class="language-cpp">IgnoreNonSpace = 2</code></pre>
+<p>枚举值 <code>IgnoreNonSpace</code>。</p>
+<h4 id="ignoresymbols枚举值"><code>IgnoreSymbols</code>（枚举值）</h4>
+<pre><code class="language-cpp">IgnoreSymbols = 4</code></pre>
+<p>枚举值 <code>IgnoreSymbols</code>。</p>
+<h4 id="ignorekanatype枚举值"><code>IgnoreKanaType</code>（枚举值）</h4>
+<pre><code class="language-cpp">IgnoreKanaType = 8</code></pre>
+<p>枚举值 <code>IgnoreKanaType</code>。</p>
+<h4 id="ignorewidth枚举值"><code>IgnoreWidth</code>（枚举值）</h4>
+<pre><code class="language-cpp">IgnoreWidth = 16</code></pre>
+<p>枚举值 <code>IgnoreWidth</code>。</p>
+<h4 id="ordinal枚举值"><code>Ordinal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ordinal = 0x40000000</code></pre>
+<p>枚举值 <code>Ordinal</code>。</p>
+<h4 id="ordinalignorecase枚举值"><code>OrdinalIgnoreCase</code>（枚举值）</h4>
+<pre><code class="language-cpp">OrdinalIgnoreCase = 0x10000000 | 1</code></pre>
+<p>枚举值 <code>OrdinalIgnoreCase</code>。</p>
+<h4 id="stringsort枚举值"><code>StringSort</code>（枚举值）</h4>
+<pre><code class="language-cpp">StringSort = 0x20000000</code></pre>
+<p>枚举值 <code>StringSort</code>。</p>
+<h4 id="numericordering枚举值"><code>NumericOrdering</code>（枚举值）</h4>
+<pre><code class="language-cpp">NumericOrdering = 0x00000020</code></pre>
+<p>.NET 10 新增：数字按数值大小比较（"file10" &gt; "file2"）</p>
+<h4 id="compareoptionsextensions类型"><code>CompareOptionsExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">class CompareOptionsExtensions {</code></pre>
+<p>类型 <code>CompareOptionsExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="compareoptionsextensionshasflag方法"><code>CompareOptionsExtensions::HasFlag</code>（方法）</h4>
+<pre><code class="language-cpp">static inline bool HasFlag(CompareOptions value, CompareOptions flag) noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasFlag</code> 描述的特征或成员。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>flag</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="numberformatinfo类型"><code>NumberFormatInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class NumberFormatInfo {</code></pre>
+<p>类型 <code>NumberFormatInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="numberformatinfodecimalseparator字段"><code>NumberFormatInfo::DecimalSeparator</code>（字段）</h4>
+<pre><code class="language-cpp">String DecimalSeparator</code></pre>
+<p>保存 <code>DecimalSeparator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfogroupseparator字段"><code>NumberFormatInfo::GroupSeparator</code>（字段）</h4>
+<pre><code class="language-cpp">String GroupSeparator</code></pre>
+<p>保存 <code>GroupSeparator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfonegativesign字段"><code>NumberFormatInfo::NegativeSign</code>（字段）</h4>
+<pre><code class="language-cpp">String NegativeSign</code></pre>
+<p>保存 <code>NegativeSign</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfopositivesign字段"><code>NumberFormatInfo::PositiveSign</code>（字段）</h4>
+<pre><code class="language-cpp">String PositiveSign</code></pre>
+<p>保存 <code>PositiveSign</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfocurrencysymbol字段"><code>NumberFormatInfo::CurrencySymbol</code>（字段）</h4>
+<pre><code class="language-cpp">String CurrencySymbol</code></pre>
+<p>保存 <code>CurrencySymbol</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfonan字段"><code>NumberFormatInfo::NaN</code>（字段）</h4>
+<pre><code class="language-cpp">String NaN</code></pre>
+<p>保存 <code>NaN</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfopositiveinfinity字段"><code>NumberFormatInfo::PositiveInfinity</code>（字段）</h4>
+<pre><code class="language-cpp">String PositiveInfinity</code></pre>
+<p>保存 <code>PositiveInfinity</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfonegativeinfinity字段"><code>NumberFormatInfo::NegativeInfinity</code>（字段）</h4>
+<pre><code class="language-cpp">String NegativeInfinity</code></pre>
+<p>保存 <code>NegativeInfinity</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfonumberdecimaldigits字段"><code>NumberFormatInfo::NumberDecimalDigits</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 NumberDecimalDigits</code></pre>
+<p>保存 <code>NumberDecimalDigits</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfocurrencydecimaldigits字段"><code>NumberFormatInfo::CurrencyDecimalDigits</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 CurrencyDecimalDigits</code></pre>
+<p>保存 <code>CurrencyDecimalDigits</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfousegroupseparator字段"><code>NumberFormatInfo::UseGroupSeparator</code>（字段）</h4>
+<pre><code class="language-cpp">bool UseGroupSeparator</code></pre>
+<p>保存 <code>UseGroupSeparator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="numberformatinfonumberformatinfo方法"><code>NumberFormatInfo::NumberFormatInfo</code>（方法）</h4>
+<pre><code class="language-cpp">NumberFormatInfo() : DecimalSeparator(&quot;.&quot;) , GroupSeparator(&quot;,&quot;) , NegativeSign(&quot;-&quot;) , PositiveSign(&quot;&quot;) , CurrencySymbol(&quot;\u00A4&quot;) , NaN(&quot;NaN&quot;) , PositiveInfinity(&quot;Infinity&quot;) , NegativeInfinity(&quot;-Infinity&quot;) , NumberDecimalDigits(2) , CurrencyDecimalDigits(2) , UseGroupSeparator(true)</code></pre>
+<p>提供 <code>NumberFormatInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="numberformatinfoformatint64方法"><code>NumberFormatInfo::FormatInt64</code>（方法）</h4>
+<pre><code class="language-cpp">String FormatInt64(Int64 value) const</code></pre>
+<p>千分位分组：从右往左每 3 位插入 GroupSeparator</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="numberformatinfoformatdouble方法"><code>NumberFormatInfo::FormatDouble</code>（方法）</h4>
+<pre><code class="language-cpp">String FormatDouble(double value, Int32 decimalDigits = -1) const</code></pre>
+<p>提供 <code>FormatDouble</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>decimalDigits</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="numberformatinfotryparse方法"><code>NumberFormatInfo::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryParse(const String&amp; text, double&amp; value) const</code></pre>
+<p>解析（接受分组分隔符与正负号）；失败返回 false</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="datetimeformatinfo类型"><code>DateTimeFormatInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class DateTimeFormatInfo {</code></pre>
+<p>类型 <code>DateTimeFormatInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="datetimeformatinfoshortdatepattern字段"><code>DateTimeFormatInfo::ShortDatePattern</code>（字段）</h4>
+<pre><code class="language-cpp">String ShortDatePattern</code></pre>
+<p>保存 <code>ShortDatePattern</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfolongdatepattern字段"><code>DateTimeFormatInfo::LongDatePattern</code>（字段）</h4>
+<pre><code class="language-cpp">String LongDatePattern</code></pre>
+<p>保存 <code>LongDatePattern</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfoshorttimepattern字段"><code>DateTimeFormatInfo::ShortTimePattern</code>（字段）</h4>
+<pre><code class="language-cpp">String ShortTimePattern</code></pre>
+<p>保存 <code>ShortTimePattern</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfolongtimepattern字段"><code>DateTimeFormatInfo::LongTimePattern</code>（字段）</h4>
+<pre><code class="language-cpp">String LongTimePattern</code></pre>
+<p>保存 <code>LongTimePattern</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfodateseparator字段"><code>DateTimeFormatInfo::DateSeparator</code>（字段）</h4>
+<pre><code class="language-cpp">String DateSeparator</code></pre>
+<p>保存 <code>DateSeparator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfotimeseparator字段"><code>DateTimeFormatInfo::TimeSeparator</code>（字段）</h4>
+<pre><code class="language-cpp">String TimeSeparator</code></pre>
+<p>保存 <code>TimeSeparator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfoamdesignator字段"><code>DateTimeFormatInfo::AMDesignator</code>（字段）</h4>
+<pre><code class="language-cpp">String AMDesignator</code></pre>
+<p>保存 <code>AMDesignator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfopmdesignator字段"><code>DateTimeFormatInfo::PMDesignator</code>（字段）</h4>
+<pre><code class="language-cpp">String PMDesignator</code></pre>
+<p>保存 <code>PMDesignator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfomonthnames字段"><code>DateTimeFormatInfo::MonthNames</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; MonthNames</code></pre>
+<p>保存 <code>MonthNames</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfoabbreviatedmonthnames字段"><code>DateTimeFormatInfo::AbbreviatedMonthNames</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; AbbreviatedMonthNames</code></pre>
+<p>保存 <code>AbbreviatedMonthNames</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfodaynames字段"><code>DateTimeFormatInfo::DayNames</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; DayNames</code></pre>
+<p>保存 <code>DayNames</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfoabbreviateddaynames字段"><code>DateTimeFormatInfo::AbbreviatedDayNames</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; AbbreviatedDayNames</code></pre>
+<p>保存 <code>AbbreviatedDayNames</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="datetimeformatinfodatetimeformatinfo方法"><code>DateTimeFormatInfo::DateTimeFormatInfo</code>（方法）</h4>
+<pre><code class="language-cpp">DateTimeFormatInfo()</code></pre>
+<p>提供 <code>DateTimeFormatInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="datetimeformatinfoformat方法"><code>DateTimeFormatInfo::Format</code>（方法）</h4>
+<pre><code class="language-cpp">String Format(const Time::DateTime&amp; time, const String&amp; pattern) const</code></pre>
+<p>按自定义模式格式化（支持 y/M/d/H/h/m/s/f/t 与引号字面量）</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>参数 <code>pattern</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="textinfo类型"><code>TextInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class TextInfo {</code></pre>
+<p>类型 <code>TextInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="textinfotolowerchar方法"><code>TextInfo::ToLowerChar</code>（方法）</h4>
+<pre><code class="language-cpp">static char ToLowerChar(char character) noexcept</code></pre>
+<p>单字符小写（供比较使用，避免为每个字符构造 String）</p>
+<ul><li>参数 <code>character</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="textinfotoupperchar方法"><code>TextInfo::ToUpperChar</code>（方法）</h4>
+<pre><code class="language-cpp">static char ToUpperChar(char character) noexcept</code></pre>
+<p>提供 <code>ToUpperChar</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>character</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="textinfotoupper方法"><code>TextInfo::ToUpper</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToUpper(const String&amp; text)</code></pre>
+<p>提供 <code>ToUpper</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="textinfotolower方法"><code>TextInfo::ToLower</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToLower(const String&amp; text)</code></pre>
+<p>提供 <code>ToLower</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="textinfototitlecase方法"><code>TextInfo::ToTitleCase</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToTitleCase(const String&amp; text)</code></pre>
+<p>每个单词首字母大写、其余小写（以空格/连字符/下划线分词）</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="compareinfo类型"><code>CompareInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class CompareInfo {</code></pre>
+<p>类型 <code>CompareInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="compareinfocompare方法"><code>CompareInfo::Compare</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Compare(const String&amp; left, const String&amp; right, CompareOptions options = CompareOptions::None)</code></pre>
+<p>函数 <code>Compare</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="compareinfostartswith方法"><code>CompareInfo::StartsWith</code>（方法）</h4>
+<pre><code class="language-cpp">static bool StartsWith(const String&amp; source, const String&amp; value, CompareOptions options = CompareOptions::None)</code></pre>
+<p>函数 <code>StartsWith</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="compareinfoendswith方法"><code>CompareInfo::EndsWith</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EndsWith(const String&amp; source, const String&amp; value, CompareOptions options = CompareOptions::None)</code></pre>
+<p>函数 <code>EndsWith</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="compareinfoindexof方法"><code>CompareInfo::IndexOf</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOf(const String&amp; source, const String&amp; value, CompareOptions options = CompareOptions::None)</code></pre>
+<p>简单子串查找（不区分大小写时按小写比较）</p>
+<h4 id="cultureinfo类型"><code>CultureInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class CultureInfo {</code></pre>
+<p>类型 <code>CultureInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="cultureinfocultureinfo方法"><code>CultureInfo::CultureInfo</code>（方法）</h4>
+<pre><code class="language-cpp">CultureInfo() : cultureName(&quot;&quot;) , englishName(&quot;Invariant Language (Invariant Country)&quot;)</code></pre>
+<p>提供 <code>CultureInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfogetcultureinfo方法"><code>CultureInfo::GetCultureInfo</code>（方法）</h4>
+<pre><code class="language-cpp">static CultureInfo GetCultureInfo(const String&amp; name)</code></pre>
+<p>按名称取文化；未知名称保留名字并回退到不变格式</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfoinvariantculture方法"><code>CultureInfo::InvariantCulture</code>（方法）</h4>
+<pre><code class="language-cpp">static CultureInfo InvariantCulture()</code></pre>
+<p>提供 <code>InvariantCulture</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfocurrentculture方法"><code>CultureInfo::CurrentCulture</code>（方法）</h4>
+<pre><code class="language-cpp">static CultureInfo CurrentCulture()</code></pre>
+<p>提供 <code>CurrentCulture</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfoname方法"><code>CultureInfo::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfoenglishname方法"><code>CultureInfo::EnglishName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; EnglishName() const noexcept</code></pre>
+<p>提供 <code>EnglishName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfonumberformat方法"><code>CultureInfo::NumberFormat</code>（方法）</h4>
+<pre><code class="language-cpp">NumberFormatInfo&amp; NumberFormat() noexcept</code></pre>
+<p>提供 <code>NumberFormat</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfonumberformat方法"><code>CultureInfo::NumberFormat</code>（方法）</h4>
+<pre><code class="language-cpp">const NumberFormatInfo&amp; NumberFormat() const noexcept</code></pre>
+<p>提供 <code>NumberFormat</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfodatetimeformat方法"><code>CultureInfo::DateTimeFormat</code>（方法）</h4>
+<pre><code class="language-cpp">DateTimeFormatInfo&amp; DateTimeFormat() noexcept</code></pre>
+<p>提供 <code>DateTimeFormat</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfodatetimeformat方法"><code>CultureInfo::DateTimeFormat</code>（方法）</h4>
+<pre><code class="language-cpp">const DateTimeFormatInfo&amp; DateTimeFormat() const noexcept</code></pre>
+<p>提供 <code>DateTimeFormat</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cultureinfotostring方法"><code>CultureInfo::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString(Int64 value) const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="cultureinfotostring方法"><code>CultureInfo::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString(double value, Int32 decimalDigits = -1) const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>decimalDigits</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="cultureinfoformatshortdate方法"><code>CultureInfo::FormatShortDate</code>（方法）</h4>
+<pre><code class="language-cpp">String FormatShortDate(const Time::DateTime&amp; time) const</code></pre>
+<p>短日期（按文化的 ShortDatePattern）</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="cultureinfoformatlongdate方法"><code>CultureInfo::FormatLongDate</code>（方法）</h4>
+<pre><code class="language-cpp">String FormatLongDate(const Time::DateTime&amp; time) const</code></pre>
+<p>长日期</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="cultureinfoformatiso8601方法"><code>CultureInfo::FormatIso8601</code>（方法）</h4>
+<pre><code class="language-cpp">static String FormatIso8601(const Time::DateTime&amp; time)</code></pre>
+<p>ISO 8601（与区域性无关）</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h2 id="asl-globalization-isoweekh">ASL/Globalization/ISOWeek.h</h2>
+<h4 id="isoweek类型"><code>ISOWeek</code>（类型）</h4>
+<pre><code class="language-cpp">class ISOWeek {</code></pre>
+<p>类型 <code>ISOWeek</code>：职责与用法见下列公开成员。</p>
+<h4 id="isoweekgetweekofyear方法"><code>ISOWeek::GetWeekOfYear</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 GetWeekOfYear(const Time::DateTime&amp; time) noexcept</code></pre>
+<p>对应 ISOWeek.GetWeekOfYear</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isoweekgetyear方法"><code>ISOWeek::GetYear</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 GetYear(const Time::DateTime&amp; time) noexcept</code></pre>
+<p>对应 ISOWeek.GetYear：返回该周所属的 ISO 年份</p>
+<ul><li>参数 <code>time</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isoweektodatetime方法"><code>ISOWeek::ToDateTime</code>（方法）</h4>
+<pre><code class="language-cpp">static Time::DateTime ToDateTime(Int32 year, Int32 week, Time::DayOfWeek dayOfWeek)</code></pre>
+<p>对应 ISOWeek.ToDateTime：由 ISO 年 / 周 / 星期几构造日期</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>参数 <code>week</code>：其类型与用途由方法签名决定。</li><li>参数 <code>dayOfWeek</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isoweekgetyearend方法"><code>ISOWeek::GetYearEnd</code>（方法）</h4>
+<pre><code class="language-cpp">static Time::DateTime GetYearEnd(Int32 year) noexcept</code></pre>
+<p>该 ISO 年的最后一天</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isoweekgetyearstart方法"><code>ISOWeek::GetYearStart</code>（方法）</h4>
+<pre><code class="language-cpp">static Time::DateTime GetYearStart(Int32 year) noexcept</code></pre>
+<p>该 ISO 年的第一天</p>
+<ul><li>参数 <code>year</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-globalization-ibanh">ASL/Globalization/Iban.h</h2>
+<h4 id="iban类型"><code>Iban</code>（类型）</h4>
+<pre><code class="language-cpp">class Iban final {</code></pre>
+<p>IBAN 静态门面：无状态、全部公开 API 为 PascalCase 静态方法。</p>
+<h4 id="ibanibaninfo类型"><code>Iban::IbanInfo</code>（类型）</h4>
+<pre><code class="language-cpp">struct IbanInfo final {</code></pre>
+<p>一次解析的结构化结果：国家码、校验位、BBAN 三段分开保存。</p>
+<ul><li>说明：保留三段而不是只给规范串，是为了让调用方无需再次切分（避免重复解析）； Format() / PrintFormat() 可从任意来源（手工构造或 TryParse）还原输出。 注意：本结构只保证"字段存在"，字段是否构成合法 IBAN 由 TryParse 决定， 手工填写的字段不会自动做 mod-97 校验。</li></ul>
+<h4 id="ibanibaninfocountrycode字段"><code>Iban::IbanInfo::CountryCode</code>（字段）</h4>
+<pre><code class="language-cpp">String CountryCode</code></pre>
+<p>两位国家码（大写字母）。</p>
+<h4 id="ibanibaninfocheckdigits字段"><code>Iban::IbanInfo::CheckDigits</code>（字段）</h4>
+<pre><code class="language-cpp">String CheckDigits</code></pre>
+<p>两位校验位（数字字符）。</p>
+<h4 id="ibanibaninfobban字段"><code>Iban::IbanInfo::Bban</code>（字段）</h4>
+<pre><code class="language-cpp">String Bban</code></pre>
+<p>银行账号基本标识 BBAN（大写字母 + 数字）。</p>
+<h4 id="ibanibaninfoformat方法"><code>Iban::IbanInfo::Format</code>（方法）</h4>
+<pre><code class="language-cpp">String Format() const</code></pre>
+<p>还原为规范 IBAN（全大写、无空格）。</p>
+<ul><li>返回：国家码 + 校验位 + BBAN 拼接后的字符串。</li></ul>
+<h4 id="ibanibaninfoprintformat方法"><code>Iban::IbanInfo::PrintFormat</code>（方法）</h4>
+<pre><code class="language-cpp">String PrintFormat() const</code></pre>
+<p>还原为便于人眼阅读的打印格式：每 4 字符一组，空格分隔。</p>
+<ul><li>返回：带分组空格的字符串。</li><li>说明：最后一组可以不足 4 字符（例如英国 IBAN 末尾是 2 字符）。</li></ul>
+<h4 id="ibaniban方法"><code>Iban::Iban</code>（方法）</h4>
+<pre><code class="language-cpp">Iban()</code></pre>
+<p>构造 <code>Iban</code>：按参数初始化实例。</p>
+<h4 id="ibantryparse方法"><code>Iban::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const StringView&amp; text, IbanInfo&amp; result)</code></pre>
+<p>解析并完整校验 IBAN：去空白、统一大写、检查结构、执行 mod-97。</p>
+<ul><li>参数 <code>text</code>：待解析文本，可含空格、可大小写混合。</li><li>参数 <code>result</code>：成功时写入三段字段；失败时保持原样（不产生半解析结果）。</li><li>返回：是合法 IBAN 则 true。</li></ul>
+<h4 id="ibanisvalid方法"><code>Iban::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(const StringView&amp; text)</code></pre>
+<p>是否为合法 IBAN（TryParse 的便捷包装，不需要结构化结果时用）。</p>
+<ul><li>参数 <code>text</code>：待校验文本。</li><li>返回：是合法 IBAN 则 true。</li></ul>
+<h4 id="ibancomputecheckdigits方法"><code>Iban::ComputeCheckDigits</code>（方法）</h4>
+<pre><code class="language-cpp">static String ComputeCheckDigits(const StringView&amp; countryCode, const StringView&amp; bban)</code></pre>
+<p>按 ISO 13616 计算校验位：构造 BBAN + countryCode + "00"，mod-97 后取 98 - 余数。</p>
+<ul><li>参数 <code>countryCode</code>：两位国家码（大小写不敏感）。</li><li>参数 <code>bban</code>：BBAN（大小写不敏感，不含空格）。</li><li>返回：两位数字校验位；参数非法时返回空 String。</li><li>说明：countryCode 必须是恰好两位 ASCII 字母；bban 必须非空且只含 ASCII 字母/数字。 这里不接受空白（BBAN 的规范形式无空格），与 TryParse 的输入宽容度有意不同： 生成校验位是"写"操作，输入应当精确；解析是"读"操作，才需要容忍用户排版。 "00" 追加在末尾与验证时的"前 4 后移"互为逆运算，这是算法正确性的关键。</li></ul>
+<h4 id="ibanformat方法"><code>Iban::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(const StringView&amp; countryCode, const StringView&amp; checkDigits, const StringView&amp; bban)</code></pre>
+<p>拼接规范 IBAN：各段统一大写并剔除空白。</p>
+<ul><li>参数 <code>countryCode</code>：国家码。</li><li>参数 <code>checkDigits</code>：校验位。</li><li>参数 <code>bban</code>：BBAN。</li><li>返回：全大写、无空格的 IBAN。</li></ul>
+<h4 id="ibangetcountrycode方法"><code>Iban::GetCountryCode</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetCountryCode(const StringView&amp; text)</code></pre>
+<p>提取合法 IBAN 的国家码；非法输入返回空 String。</p>
+<ul><li>参数 <code>text</code>：待提取文本。</li><li>返回：两位大写国家码，或空 String。</li></ul>
+<h4 id="ibangetbban方法"><code>Iban::GetBban</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetBban(const StringView&amp; text)</code></pre>
+<p>提取合法 IBAN 的 BBAN；非法输入返回空 String。</p>
+<ul><li>参数 <code>text</code>：待提取文本。</li><li>返回：大写 BBAN，或空 String。</li></ul>
+<h4 id="ibaninfo别名"><code>IbanInfo</code>（别名）</h4>
+<pre><code class="language-cpp">using IbanInfo = Iban::IbanInfo</code></pre>
+<p>命名空间级别名：让 IbanInfo 既可写作 Iban::IbanInfo 也可写作 Globalization::IbanInfo。</p>
+<ul><li>说明：两者是同一类型；提供别名是为了兼容不同的使用习惯，不引入任何新类型。</li></ul>
+<h4 id="format方法"><code>Format</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Iban::IbanInfo::Format() const</code></pre>
+<p>函数 <code>Format</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="printformat方法"><code>PrintFormat</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Iban::IbanInfo::PrintFormat() const</code></pre>
+<p>函数 <code>PrintFormat</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="tryparse方法"><code>TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Iban::TryParse(const StringView&amp; text, IbanInfo&amp; result)</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="isvalid方法"><code>IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Iban::IsValid(const StringView&amp; text)</code></pre>
+<p>函数 <code>IsValid</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="computecheckdigits方法"><code>ComputeCheckDigits</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Iban::ComputeCheckDigits(const StringView&amp; countryCode, const StringView&amp; bban)</code></pre>
+<p>函数 <code>ComputeCheckDigits</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>countryCode</code>：输入参数 <code>countryCode</code>。</li><li>参数 <code>bban</code>：输入参数 <code>bban</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="format方法"><code>Format</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Iban::Format(const StringView&amp; countryCode, const StringView&amp; checkDigits, const StringView&amp; bban)</code></pre>
+<p>函数 <code>Format</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>countryCode</code>：输入参数 <code>countryCode</code>。</li><li>参数 <code>checkDigits</code>：输入参数 <code>checkDigits</code>。</li><li>参数 <code>bban</code>：输入参数 <code>bban</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="getcountrycode方法"><code>GetCountryCode</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Iban::GetCountryCode(const StringView&amp; text)</code></pre>
+<p>函数 <code>GetCountryCode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="getbban方法"><code>GetBban</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Iban::GetBban(const StringView&amp; text)</code></pre>
+<p>函数 <code>GetBban</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-globalization-juliandayh">ASL/Globalization/JulianDay.h</h2>
+<h4 id="juliandayparts类型"><code>JulianDayParts</code>（类型）</h4>
+<pre><code class="language-cpp">struct JulianDayParts final {</code></pre>
+<p>儒略日的分解结果：日历年月日 + 日内 UT 小数部分。</p>
+<ul><li>说明：对应一次 ToGregorian / ToJulian 调用的返回值。Fraction 与 Year/Month/Day 同属一个 JD 瞬时，关系恒为 JD = JDN(Year,Month,Day) - 0.5 + Fraction。</li></ul>
+<h4 id="juliandaypartsyear字段"><code>JulianDayParts::Year</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Year</code></pre>
+<p>天文年编号的年份（1 BC = 0，更早为负数）。</p>
+<h4 id="juliandaypartsday字段"><code>JulianDayParts::Day</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Month, Day</code></pre>
+<p>月份（1..12）与日（1..该月天数）。</p>
+<h4 id="juliandaypartsfraction字段"><code>JulianDayParts::Fraction</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Fraction</code></pre>
+<p>日内 UT 小数部分，取值 [0,1)；0 为当日 00:00 UT。</p>
+<h4 id="floordiv方法"><code>FloorDiv</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int64 FloorDiv(Int64 dividend, Int64 divisor) noexcept</code></pre>
+<p>对正除数做数学上的向下取整除法（floor division）。</p>
+<ul><li>参数 <code>dividend</code>：被除数，可为负。</li><li>参数 <code>divisor</code>：除数，必须为正。</li><li>返回：不大于 dividend/divisor 的最大整数。</li><li>说明：C++ 的整数除法向零截断，而 era 分解需要 floor 语义；负余数时把商 再减一即可。这是让公历 / 儒略历公式在公元前年份仍然正确的关键。</li></ul>
+<h4 id="isgregorianleapyear方法"><code>IsGregorianLeapYear</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsGregorianLeapYear(Int64 year) noexcept</code></pre>
+<p>判断天文年份是否为公历闰年（proleptic Gregorian）。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份。</li><li>返回：是闰年返回 true。</li><li>说明：能被 4 整除且（不能被 100 整除，或能被 400 整除）。year 为负数时 C++ 的 % 所得余数为负，但判零不受影响，故无需特殊处理。</li></ul>
+<h4 id="isjulianleapyear方法"><code>IsJulianLeapYear</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsJulianLeapYear(Int64 year) noexcept</code></pre>
+<p>判断天文年份是否为儒略历闰年。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份。</li><li>返回：是闰年返回 true。</li><li>说明：儒略历每 4 年一闰（无百年例外），这正是它与公历渐行渐远的原因， 也是 CalendarGap 每过一个公历百年（1700/1800/1900...）加一的根源。</li></ul>
+<h4 id="daysinmonth方法"><code>DaysInMonth</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 DaysInMonth(Int64 year, UInt8 month, bool gregorian) noexcept</code></pre>
+<p>返回指定历法下某年某月的天数。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份。</li><li>参数 <code>month</code>：月份，必须已在 [1,12] 内（由 ValidateDate 保证）。</li><li>参数 <code>gregorian</code>：true 用公历闰年规则，false 用儒略历。</li><li>返回：该月的天数（28/29/30/31）。</li><li>说明：供 ValidateDate 做日边界检查使用，避免越界访问月份表。</li></ul>
+<h4 id="validatedate方法"><code>ValidateDate</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ValidateDate(Int32 year, UInt8 month, UInt8 day, bool gregorian)</code></pre>
+<p>校验日历日期的月份与日是否合法。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份（任意 Int32 均合法）。</li><li>参数 <code>month</code>：月份，必须在 [1,12]。</li><li>参数 <code>day</code>：日，必须在 [1, 该月天数]。</li><li>参数 <code>gregorian</code>：用哪种历法的闰年规则检查 2 月。</li><li>返回：无返回值；非法时抛出 Runtime::ArgumentOutOfRangeException。</li><li>说明：年份不设边界：天文年编号允许 0 与负数。月份 / 日的越界统一走 ThrowHelper 的冷路径抛出，不污染正常转换的热路径代码尺寸。</li></ul>
+<h4 id="validatefraction方法"><code>ValidateFraction</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ValidateFraction(Float64 fraction)</code></pre>
+<p>校验日内小数是否位于 [0,1)。</p>
+<ul><li>参数 <code>fraction</code>：待校验的日内 UT 小数。</li><li>返回：无返回值；非法时抛出 Runtime::ArgumentOutOfRangeException。</li><li>说明：用 !(fraction &gt;= 0 &amp;&amp; fraction &lt; 1) 而非 fraction &lt; 0 || fraction &gt;= 1，这样 NaN 也会被判为非法，避免把 NaN 传进 JDN 计算。</li></ul>
+<h4 id="gregorianjdn方法"><code>GregorianJdn</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int64 GregorianJdn(Int32 year, UInt8 month, UInt8 day) noexcept</code></pre>
+<p>公历日期 → 整数儒略日数 JDN。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份。</li><li>参数 <code>month</code>：月份 [1,12]。</li><li>参数 <code>day</code>：日 [1, 该月天数]。</li><li>返回：该公历日中午对应的整数 JDN。</li><li>说明：采用 Fliegel &amp; Van Flandern (1968) 的 400 年 = 146097 日循环分解， 但以 era = floor(y/400) 平移得到恒为正的年内序号，从而对负年份也 成立。常数 1721120 = 2440588（1970-01-01 的 JDN） - 719468。</li></ul>
+<h4 id="julianjdn方法"><code>JulianJdn</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int64 JulianJdn(Int32 year, UInt8 month, UInt8 day) noexcept</code></pre>
+<p>儒略历日期 → 整数儒略日数 JDN。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份。</li><li>参数 <code>month</code>：月份 [1,12]。</li><li>参数 <code>day</code>：日 [1, 该月天数]。</li><li>返回：该儒略历日中午对应的整数 JDN。</li><li>说明：与公历同构，但循环是 4 年 = 1461 日（儒略历每 4 年一闰）。 常数 1721118 由 Fliegel-Van Flandern 儒略历形式（-32083）等价推出， 使儒略历 1582-10-05 与公历 1582-10-15 同得 JDN 2299161。</li></ul>
+<h4 id="gregorianfromjdn方法"><code>GregorianFromJdn</code>（方法）</h4>
+<pre><code class="language-cpp">inline JulianDayParts GregorianFromJdn(Int64 jdn) noexcept</code></pre>
+<p>整数 JDN → 公历日期（不含日内小数）。</p>
+<ul><li>参数 <code>jdn</code>：整数儒略日数。</li><li>返回：分解出的年月日，Fraction 置 0。</li><li>说明：Hinnant civil_from_days 的闭式逆变换，是 GregorianJdn 的严格逆运算。 全程整数运算，不用 Meeus 的 floor(365.25*y) 浮点式，故无舍入误差。</li></ul>
+<h4 id="julianfromjdn方法"><code>JulianFromJdn</code>（方法）</h4>
+<pre><code class="language-cpp">inline JulianDayParts JulianFromJdn(Int64 jdn) noexcept</code></pre>
+<p>整数 JDN → 儒略历日期（不含日内小数）。</p>
+<ul><li>参数 <code>jdn</code>：整数儒略日数。</li><li>返回：分解出的年月日，Fraction 置 0。</li><li>说明：经典 JDN→儒略历闭式逆式（先平移 +32082 再做 1461/153 分解）， 除法改用 FloorDiv 以覆盖公元前年份；是 JulianJdn 的严格逆运算。</li></ul>
+<h4 id="julianday类型"><code>JulianDay</code>（类型）</h4>
+<pre><code class="language-cpp">class JulianDay final {</code></pre>
+<p>儒略日工具类：公历 / 儒略历与儒略日（JD / JDN）之间的静态互转。</p>
+<ul><li>说明：全部函数为 static，类不可实例化。年份一律使用天文年编号（1 BC = 0）。 算法依据 Meeus《Astronomical Algorithms》Ch.7 与 Fliegel &amp; Van Flandern (1968) 的整数 JDN 公式；内部以 era + floor 除法实现以覆盖负年份。</li></ul>
+<h4 id="juliandayfromgregorian方法"><code>JulianDay::FromGregorian</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 FromGregorian(Int32 year, UInt8 month, UInt8 day, Float64 fraction = 0.0)</code></pre>
+<p>公历日期（可含日内小数）→ 儒略日 JD。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份（1 BC = 0，可为负）。</li><li>参数 <code>month</code>：月份 [1,12]。</li><li>参数 <code>day</code>：日 [1, 该月天数]。</li><li>参数 <code>fraction</code>：日内 UT 小数 [0,1)，0 为当日 00:00 UT。</li><li>返回：对应的儒略日 JD，例如 2000-01-01 12:00 UT → 2451545.0。</li><li>说明：JD = JDN - 0.5 + fraction。JDN 用 Fliegel-Van Flandern 的 400 年循环 整数式求得，故 1957-10-04.81 UT 精确得到 Meeus 的 2436116.31。 月份 / 日越界或 fraction 不在 [0,1) 抛 Runtime::ArgumentException。</li></ul>
+<h4 id="juliandaytogregorian方法"><code>JulianDay::ToGregorian</code>（方法）</h4>
+<pre><code class="language-cpp">static JulianDayParts ToGregorian(Float64 jd)</code></pre>
+<p>儒略日 JD → 公历日期 + 日内 UT 小数。</p>
+<ul><li>参数 <code>jd</code>：儒略日（有限值，且落在可表示的 JDN 范围内）。</li><li>返回：公历年月日与 Fraction，满足 FromGregorian(结果) == jd。</li><li>说明：令 shifted = jd + 0.5，JDN = floor(shifted)，Fraction = shifted - JDN， 再用闭式逆变换求年月日。有限性 / 范围检查防止 NaN 或超大值把 浮点转成 Int64 时产生未定义行为；非法 jd 抛 Runtime::ArgumentException。</li></ul>
+<h4 id="juliandayfromjulian方法"><code>JulianDay::FromJulian</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 FromJulian(Int32 year, UInt8 month, UInt8 day, Float64 fraction = 0.0)</code></pre>
+<p>儒略历日期（可含日内小数）→ 儒略日 JD。</p>
+<ul><li>参数 <code>year</code>：天文年编号的年份（1 BC = 0，可为负）。</li><li>参数 <code>month</code>：月份 [1,12]。</li><li>参数 <code>day</code>：日 [1, 该月天数]。</li><li>参数 <code>fraction</code>：日内 UT 小数 [0,1)。</li><li>返回：对应的儒略日 JD。</li><li>说明：与 FromGregorian 同构，仅 JDN 改由 4 年 = 1461 日的儒略历循环式求得。 儒略历 1582-10-05 与公历 1582-10-15 因此得到相同的 JDN 2299161。 非法月份 / 日 / fraction 抛 Runtime::ArgumentException。</li></ul>
+<h4 id="juliandaytojulian方法"><code>JulianDay::ToJulian</code>（方法）</h4>
+<pre><code class="language-cpp">static JulianDayParts ToJulian(Float64 jd)</code></pre>
+<p>儒略日 JD → 儒略历日期 + 日内 UT 小数。</p>
+<ul><li>参数 <code>jd</code>：儒略日（有限值，且落在可表示的 JDN 范围内）。</li><li>返回：儒略历年月日与 Fraction，满足 FromJulian(结果) == jd。</li><li>说明：拆分 JD 的方式与 ToGregorian 完全相同，仅日期逆变换换成儒略历 闭式式（+32082 平移 + FloorDiv），保障正负年份都能精确往返。 非法 jd 抛 Runtime::ArgumentException。</li></ul>
+<h4 id="juliandaycalendargap方法"><code>JulianDay::CalendarGap</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 CalendarGap(Int32 year, UInt8 month, UInt8 day)</code></pre>
+<p>某公历日期所处历法下，儒略历比公历超前（落后）的天数差。</p>
+<ul><li>参数 <code>year</code>：公历年份（天文年编号）。</li><li>参数 <code>month</code>：公历月份 [1,12]。</li><li>参数 <code>day</code>：公历日 [1, 该月天数]。</li><li>返回：1582-10-15 之前返回 0；之后返回 10/11/12/13/...</li><li>说明：1582-10-15 之前通行儒略历、无改历差，故返回 0。改历后按 Meeus Ch.7 的修正式 floor(Y/100) - floor(Y/400) - 2：1582 年为 10 天，1900 年起 为 13 天（每遇一个公历平百年 1700/1800/1900/2100... 再加一）。 非法日期抛 Runtime::ArgumentException。</li></ul>
+<h2 id="asl-globalization-localefallbackh">ASL/Globalization/LocaleFallback.h</h2>
+<h4 id="localefallback类型"><code>LocaleFallback</code>（类型）</h4>
+<pre><code class="language-cpp">class LocaleFallback final {</code></pre>
+<p>LocaleFallback —— BCP-47 风格语言标签的回退链生成与解析。</p>
+<h4 id="localefallbackchain方法"><code>LocaleFallback::Chain</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;String&gt; Chain( StringView tag, StringView finalTag = StringView(&quot;und&quot;))</code></pre>
+<p>生成 BCP-47 标签的回退链：逐级丢弃末段，再附上 finalTag。</p>
+<ul><li>参数 <code>tag</code>：BCP-47 风格标签，如 "zh-Hans-CN"。按 '-' 逐段截断；空段与 标准化后重复的子段会被忽略。传入空串时结果只有 {finalTag}。</li><li>参数 <code>finalTag</code>：回退链末项，默认 "und"。</li><li>返回：去重后的回退链，最具体的项在前。</li></ul>
+<h4 id="localefallbackresolve方法"><code>LocaleFallback::Resolve</code>（方法）</h4>
+<pre><code class="language-cpp">static String Resolve( StringView tag, const Collections::List&lt;String&gt;&amp; available, StringView finalTag = StringView(&quot;und&quot;))</code></pre>
+<p>从回退链中挑出第一个存在于 available 的项（OrdinalIgnoreCase 匹配）。</p>
+<ul><li>参数 <code>tag</code>：待解析的 BCP-47 风格标签。</li><li>参数 <code>available</code>：可用标签集合；匹配不区分大小写。</li><li>参数 <code>finalTag</code>：回退链末项，默认 "und"。</li><li>返回：第一个命中的链项；没有任何命中时返回空串。</li></ul>
+<h2 id="asl-globalization-numberspellingh">ASL/Globalization/NumberSpelling.h</h2>
+<h4 id="englishundertwenty字段"><code>EnglishUnderTwenty</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* EnglishUnderTwenty[] = { &quot;zero&quot;, &quot;one&quot;, &quot;two&quot;, &quot;three&quot;, &quot;four&quot;, &quot;five&quot;, &quot;six&quot;, &quot;seven&quot;, &quot;eight&quot;, &quot;nine&quot;, &quot;ten&quot;, &quot;eleven&quot;, &quot;twelve&quot;, &quot;thirteen&quot;, &quot;fourteen&quot;, &quot;fifteen&quot;, &quot;sixteen&quot;, &quot;seventeen&quot;, &quot;eighteen&quot;, &quot;nineteen&quot;}</code></pre>
+<p>0..19 的基数词。0 也放进来，小数逐位朗读时要用到。</p>
+<h4 id="englishtens字段"><code>EnglishTens</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* EnglishTens[] = { &quot;&quot;, &quot;&quot;, &quot;twenty&quot;, &quot;thirty&quot;, &quot;forty&quot;, &quot;fifty&quot;, &quot;sixty&quot;, &quot;seventy&quot;, &quot;eighty&quot;, &quot;ninety&quot;}</code></pre>
+<p>十位词；下标即十位数（0、1 留空，避免用值/10 时越界判断）。</p>
+<h4 id="englishscales字段"><code>EnglishScales</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* EnglishScales[] = { &quot;&quot;, &quot;thousand&quot;, &quot;million&quot;, &quot;billion&quot;, &quot;trillion&quot;, &quot;quadrillion&quot;, &quot;quintillion&quot;}</code></pre>
+<p>千分位组名，下标即组号（组 n 的权是 10^(3n)）。</p>
+<ul><li>说明：需求只要求到 trillion（10^12），但 Int64 最大 9.2×10^18 需要第 6 组， 所以补上 quadrillion / quintillion；UInt64 上限 1.8×10^19 也刚好落在 quintillion 内，7 个名字够用。</li></ul>
+<h4 id="englishscalecount字段"><code>EnglishScaleCount</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 EnglishScaleCount = 7</code></pre>
+<p>组名的个数（也是 UInt64 十进制下最多需要的组数）。</p>
+<h4 id="decimalplacevalues字段"><code>DecimalPlaceValues</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 DecimalPlaceValues[] = {1, 10, 100, 1000}</code></pre>
+<p>十的幂（0..3），用于从一节里取千 / 百 / 十 / 个位。</p>
+<h4 id="chinesedigits字段"><code>ChineseDigits</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* ChineseDigits[] = { &quot;零&quot;, &quot;一&quot;, &quot;二&quot;, &quot;三&quot;, &quot;四&quot;, &quot;五&quot;, &quot;六&quot;, &quot;七&quot;, &quot;八&quot;, &quot;九&quot;}</code></pre>
+<p>中文口语数字（0..9）。</p>
+<h4 id="chinesefinancialdigits字段"><code>ChineseFinancialDigits</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* ChineseFinancialDigits[] = { &quot;零&quot;, &quot;壹&quot;, &quot;贰&quot;, &quot;叁&quot;, &quot;肆&quot;, &quot;伍&quot;, &quot;陆&quot;, &quot;柒&quot;, &quot;捌&quot;, &quot;玖&quot;}</code></pre>
+<p>中文财务大写数字（0..9）。</p>
+<h4 id="chineseplaces字段"><code>ChinesePlaces</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* ChinesePlaces[] = {&quot;&quot;, &quot;十&quot;, &quot;百&quot;, &quot;千&quot;}</code></pre>
+<p>节内位名，下标即位号（0 个位、1 十、2 百、3 千）。</p>
+<h4 id="chinesefinancialplaces字段"><code>ChineseFinancialPlaces</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* ChineseFinancialPlaces[] = {&quot;&quot;, &quot;拾&quot;, &quot;佰&quot;, &quot;仟&quot;}</code></pre>
+<p>节内位名的财务大写形式。</p>
+<h4 id="chinesemyriad字段"><code>ChineseMyriad</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* ChineseMyriad = &quot;万&quot;</code></pre>
+<p>万位单位；财务体与口语体同形（简体不写"萬"）。</p>
+<h4 id="chinesebillionsuffixes字段"><code>ChineseBillionSuffixes</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr const char* ChineseBillionSuffixes[] = {&quot;&quot;, &quot;亿&quot;, &quot;亿亿&quot;}</code></pre>
+<p>亿节后缀，下标即亿节号（节 n 的权是 10^(8n)）。 亿节号直接决定"亿"重复几次：10^8 → "亿"，10^16 → "亿亿"。 采用 8 位一节的理由见文件头"约定 2"。</p>
+<h4 id="chinesebillionsectioncount字段"><code>ChineseBillionSectionCount</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 ChineseBillionSectionCount = 3</code></pre>
+<p>亿节个数：Int64 最大 9.2×10^18 只有 19 位，3 节足够。</p>
+<h4 id="chinesebillionsectionspan字段"><code>ChineseBillionSectionSpan</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 ChineseBillionSectionSpan = 100000000</code></pre>
+<p>一个亿节覆盖的数值跨度（10^8）。</p>
+<h4 id="chinesemyriadspan字段"><code>ChineseMyriadSpan</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 ChineseMyriadSpan = 10000</code></pre>
+<p>一个亿节里"万"以下的部分跨度（10^4）。</p>
+<h4 id="chinesebillionsectionminimum字段"><code>ChineseBillionSectionMinimum</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 ChineseBillionSectionMinimum = 10000000</code></pre>
+<p>一个亿节里千位以上才算"没缺高位"，低于此值要补"零"。</p>
+<h4 id="maxfractiondigits字段"><code>MaxFractionDigits</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MaxFractionDigits = 6</code></pre>
+<p>小数最多支持的位数。</p>
+<ul><li>说明：double 只有约 15~17 位有效数字，6 位小数已经能覆盖货币、汇率、赔率 等常见场景；再多的位只是把二进制噪声读出来。</li></ul>
+<h4 id="magnitudeof方法"><code>MagnitudeOf</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt64 MagnitudeOf(Int64 value) noexcept</code></pre>
+<p>取 Int64 的绝对值并以无符号返回。</p>
+<ul><li>参数 <code>value</code>：任意 Int64，包括 INT64_MIN。</li><li>返回：绝对值。</li><li>说明：不能直接写 <code>-value</code>：INT64_MIN 的相反数无法用 Int64 表示， 那是有符号溢出的未定义行为。先 +1 再取负，最后补回 1，全程不溢出。</li></ul>
+<h4 id="appendenglishbelowhundred方法"><code>AppendEnglishBelowHundred</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendEnglishBelowHundred(String&amp; text, UInt32 value)</code></pre>
+<p>追加 1..99 的英语基数词。</p>
+<ul><li>参数 <code>text</code>：输出串，直接追加在尾部。</li><li>参数 <code>value</code>：取值 1..99；调用方负责保证范围。</li></ul>
+<h4 id="appendenglishgroup方法"><code>AppendEnglishGroup</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendEnglishGroup(String&amp; text, UInt32 value)</code></pre>
+<p>追加 1..999 的英语基数词（不含更高位的组名）。</p>
+<ul><li>参数 <code>text</code>：输出串。</li><li>参数 <code>value</code>：取值 1..999。</li><li>说明：整百不加 and（100 → "one hundred"），有零头才加（101 → "one hundred and one"）。这条规则对每一个三位组都成立，所以 12345 中间的 "three hundred and forty-five" 自带一个 and。</li></ul>
+<h4 id="buildenglishcardinal方法"><code>BuildEnglishCardinal</code>（方法）</h4>
+<pre><code class="language-cpp">inline String BuildEnglishCardinal(UInt64 magnitude)</code></pre>
+<p>把无符号数读成英语基数词（不含符号前缀）。</p>
+<ul><li>参数 <code>magnitude</code>：数值，0..UInt64 上限。</li><li>返回：如 "twelve thousand three hundred and forty-five"。</li><li>说明：组间 "and" 的规则见文件头"约定 1"：只有最靠后的非零组、 且该组小于 100、且前面还有更高组时，才补一个 "and"。</li></ul>
+<h4 id="toordinalword方法"><code>ToOrdinalWord</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToOrdinalWord(const String&amp; word)</code></pre>
+<p>把单个基数词改写成序数词。</p>
+<ul><li>参数 <code>word</code>：一个基数词，如 "one"、"twenty"、"hundred"。</li><li>返回：对应的序数词。</li></ul>
+<h4 id="ordinalizelastword方法"><code>OrdinalizeLastWord</code>（方法）</h4>
+<pre><code class="language-cpp">inline String OrdinalizeLastWord(const String&amp; cardinal)</code></pre>
+<p>把一整串基数词的最后"一个词"改写成序数词。</p>
+<ul><li>参数 <code>cardinal</code>：完整的基数词串，如 "one hundred and twenty-one"。</li><li>返回：序数词串，如 "one hundred and twenty-first"。</li><li>说明：英语只把最后一个词变序数（one hundred and twenty-first），前面的 词保持基数形式。复合十位 "twenty-one" 是一个词但含连字符，真正的 词干在连字符之后，所以要再定位一次连字符。</li></ul>
+<h4 id="appendchinesesection方法"><code>AppendChineseSection</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendChineseSection(String&amp; text, UInt32 value, const char* const* digits, const char* const* places)</code></pre>
+<p>追加"万"以下一节（1..9999）的读法。</p>
+<ul><li>参数 <code>text</code>：输出串。</li><li>参数 <code>value</code>：取值 1..9999。</li><li>参数 <code>digits</code>：数字词表（口语或财务）。</li><li>参数 <code>places</code>：位名词表（口语或财务）。</li><li>说明：零的省略规则在这里落地：只有"前面已经读过数字"且"后面还有非零 数字"时才补一个"零"。于是 1001 → "一千零一"（不是"一千零零一"）， 1010 → "一千零一十"，1000 → "一千"（末尾零不读）。</li></ul>
+<h4 id="appendchinesebillionsection方法"><code>AppendChineseBillionSection</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendChineseBillionSection(String&amp; text, UInt32 value, const char* const* digits, const char* const* places)</code></pre>
+<p>追加一个亿节（1..99999999）的读法，节内的"万"在这里展开。</p>
+<ul><li>参数 <code>text</code>：输出串。</li><li>参数 <code>value</code>：取值 1..99999999。</li><li>参数 <code>digits</code>：数字词表（口语或财务）。</li><li>参数 <code>places</code>：位名词表（口语或财务）。</li><li>说明：亿节内部先读万位以上，再读"万"，最后读万位以下。万位以下不足四位 时要补"零"（10001 → "一万零一"）；不足三位（如 10010 的 0010） 也只要一个"零"，由 AppendChineseSection 保证。</li></ul>
+<h4 id="buildchinese方法"><code>BuildChinese</code>（方法）</h4>
+<pre><code class="language-cpp">inline String BuildChinese(UInt64 magnitude, bool financial)</code></pre>
+<p>把无符号数读成中文（口语基数或财务大写）。</p>
+<ul><li>参数 <code>magnitude</code>：数值，0..UInt64 上限。</li><li>参数 <code>financial</code>：true 用财务大写字形，false 用口语字形。</li><li>返回：如 "一万二千三百四十五" / "壹万贰仟叁佰肆拾伍"。</li><li>说明：按 8 位一节（亿节）拆分，节内再按"万"读，因此 1,2345,6789,0123 读作 "一万二千三百四十五亿六千七百八十九万零一百二十三"——与日常口语一致； 若改成 4 位一节（万/亿/万亿/亿亿）会读成"一万亿二千三百四十五亿…"， 同一个数出现两个"亿"，反而不像中文。10^12 仍读"一万亿"（亿节内的 一万 + 亿），10^16 读"一亿亿"（亿节号 2 → "亿"重复两次），与文件头 "约定 2"一致。口语体最后把开头的"一十"缩成"十"，财务体不缩写。</li></ul>
+<h4 id="spellfractiondigits方法"><code>SpellFractionDigits</code>（方法）</h4>
+<pre><code class="language-cpp">inline String SpellFractionDigits(UInt64 fractionValue, UInt32 digitCount)</code></pre>
+<p>逐位朗读小数部分，并抹掉尾随零。</p>
+<ul><li>参数 <code>fractionValue</code>：小数部分的定点整数表示（如 0.50 → 50）。</li><li>参数 <code>digitCount</code>：小数位数（含前导零，如 0.05 → 2）。</li><li>返回：如 "five"、"one four"；全零时返回空串。</li><li>说明：12.50 应读 "twelve point five" 而不是 "twelve point five zero"： 口语里不会把补位的零读出来。所以先补足位数，再从尾部删零。</li></ul>
+<h4 id="numberspelling类型"><code>NumberSpelling</code>（类型）</h4>
+<pre><code class="language-cpp">class NumberSpelling final {</code></pre>
+<p>数字的自然语言读法（英语 / 中文，基数 / 序数 / 财务大写）。</p>
+<h4 id="numberspellingtoenglish方法"><code>NumberSpelling::ToEnglish</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToEnglish(Int64 value)</code></pre>
+<p>英语基数词（英式，含 "and"）。</p>
+<ul><li>参数 <code>value</code>：任意 64 位有符号整数。</li><li>返回：如 12345 → "twelve thousand three hundred and forty-five"。</li><li>说明：负数加 "minus " 前缀；组间 "and" 的规则见文件头"约定 1"。</li></ul>
+<h4 id="numberspellingtoenglishordinal方法"><code>NumberSpelling::ToEnglishOrdinal</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToEnglishOrdinal(Int64 value)</code></pre>
+<p>英语序数词。</p>
+<ul><li>参数 <code>value</code>：任意 64 位有符号整数。</li><li>返回：如 21 → "twenty-first"、1000 → "one thousandth"。</li><li>说明：先取基数词，再把最后一个词改成序数形式：大数只有末词变化 （"one hundred and twenty-first"），前面的词保持基数。 负数读作 "minus …"，末词同样变序数（-5 → "minus fifth"）。</li></ul>
+<h4 id="numberspellingtochinese方法"><code>NumberSpelling::ToChinese</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToChinese(Int64 value)</code></pre>
+<p>中文基数词（简体口语）。</p>
+<ul><li>参数 <code>value</code>：任意 64 位有符号整数。</li><li>返回：如 12345 → "一万二千三百四十五"。</li><li>说明：负数前缀"负"；末尾零不读、连续零只读一个；开头"一十"缩成"十"； 统一用"二"不生成"两百"（见文件头"约定 3"）。</li></ul>
+<h4 id="numberspellingtochinesefinancial方法"><code>NumberSpelling::ToChineseFinancial</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToChineseFinancial(Int64 value)</code></pre>
+<p>中文财务大写（票据金额写法）。</p>
+<ul><li>参数 <code>value</code>：任意 64 位有符号整数。</li><li>返回：如 12345 → "壹万贰仟叁佰肆拾伍"。</li><li>说明：财务体与口语体只有字形不同，零的省略规则完全一致（10001 → "壹万零壹"）。但 10 必须写"壹拾"而不是"拾"：票据首位若是空的， "拾元"前面添一笔就能改成"贰拾元"，"壹拾元"没有这个空间——这正是 大写金额存在的目的，所以财务体不做"一十 → 十"的缩写。</li></ul>
+<h4 id="numberspellingtoenglishdecimal方法"><code>NumberSpelling::ToEnglishDecimal</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToEnglishDecimal(Float64 value, UInt32 fractionDigits = 2)</code></pre>
+<p>带小数的英语读法（整数部分按基数词，小数部分逐位朗读）。</p>
+<ul><li>参数 <code>value</code>：浮点数。</li><li>参数 <code>fractionDigits</code>：保留的小数位数，0..6，默认 2。</li><li>返回：如 12.5 → "twelve point five"、3.14 → "three point one four"。</li><li>说明：小数部分按位数四舍五入后逐位朗读，并去掉尾随零；因此 12.5 与 12.50 都读 "twelve point five"。超过 6 位的小数被截到 6 位， 因为 double 的有效数字本来就不足以支撑更长的读数。 非有限值无法用词读出，返回 "not a number" / "infinity" / "minus infinity"，而不是抛出异常——读数是展示层工具，调用方 不该为了一个 NaN 去写 try/catch。</li></ul>
+<h2 id="asl-globalization-phonenumberh">ASL/Globalization/PhoneNumber.h</h2>
+<h4 id="countryrule类型"><code>CountryRule</code>（类型）</h4>
+<pre><code class="language-cpp">struct CountryRule final {</code></pre>
+<p>一条国家码规则：国家码字符串 + 国内号码长度的闭区间。</p>
+<h4 id="countryrulecode字段"><code>CountryRule::Code</code>（字段）</h4>
+<pre><code class="language-cpp">const char* Code</code></pre>
+<p>国家码数字串（不含 '+'），长度 1..3。</p>
+<h4 id="countryruleminlength字段"><code>CountryRule::MinLength</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MinLength</code></pre>
+<p>国内号码最小长度（含端点）。</p>
+<h4 id="countryrulemaxlength字段"><code>CountryRule::MaxLength</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxLength</code></pre>
+<p>国内号码最大长度（含端点）。</p>
+<h4 id="countryrules字段"><code>CountryRules</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr CountryRule CountryRules[] = { { &quot;1&quot;, 10, 10 }, /// US / CA（NANP） { &quot;7&quot;, 10, 10 }, /// RU / KZ { &quot;33&quot;, 9, 9 }, /// FR { &quot;34&quot;, 9, 9 }, /// ES { &quot;39&quot;, 9, 10 }, /// IT { &quot;44&quot;, 9, 10 }, /// UK { &quot;49&quot;, 6, 11 }, /// DE { &quot;55&quot;, 10, 11 }, /// BR { &quot;61&quot;, 9, 9 }, /// AU { &quot;81&quot;, 9, 10 }, //...</code></pre>
+<p>已知国家码表。数据来自 ITU-T E.164 与各国编号规划； 「国内号码长度」一列即题设给定的区间，未列出的国家码按保守策略拒绝。</p>
+<h4 id="codelength方法"><code>CodeLength</code>（方法）</h4>
+<pre><code class="language-cpp">inline SizeType CodeLength(const char* code) noexcept</code></pre>
+<p>求以 NUL 结尾的国家码字面量的长度（避免引入 cstring 依赖）。</p>
+<ul><li>参数 <code>code</code>：国家码字面量。</li><li>返回：字符数。</li></ul>
+<h4 id="findrule方法"><code>FindRule</code>（方法）</h4>
+<pre><code class="language-cpp">inline const CountryRule* FindRule(const StringView&amp; countryCode) noexcept</code></pre>
+<p>精确查找国家码（用于 GetNationalNumberLengthRange）。</p>
+<ul><li>参数 <code>countryCode</code>：待查询的国家码。</li><li>返回：命中则指向表项，否则 nullptr。</li><li>说明：精确匹配而非前缀匹配：查询规则时必须给出完整国家码，避免 "1" 误命中 "234" 之类。</li></ul>
+<h4 id="matchlongestprefix方法"><code>MatchLongestPrefix</code>（方法）</h4>
+<pre><code class="language-cpp">inline const CountryRule* MatchLongestPrefix(const String&amp; digits, SizeType&amp; matchedLength) noexcept</code></pre>
+<p>从纯数字串的开头做「最长国家码」前缀匹配（E.164 国家码为 1..3 位）。</p>
+<ul><li>参数 <code>digits</code>：已剥离分隔符的纯数字串。</li><li>参数 <code>matchedLength</code>：成功时写回匹配到的国家码位数。</li><li>返回：命中则指向表项，否则 nullptr。</li><li>说明：从 3 位向 1 位递减，命中即返回，因此保证取到最长匹配。 本表内不存在互为前缀的国家码，但实现仍按最长匹配书写，以便未来扩表时保持正确。</li></ul>
+<h4 id="phonenumber类型"><code>PhoneNumber</code>（类型）</h4>
+<pre><code class="language-cpp">class PhoneNumber final {</code></pre>
+<p>PhoneNumber 静态门面：无状态，全部公开 API 为 PascalCase 静态方法。</p>
+<h4 id="phonenumberparsed类型"><code>PhoneNumber::Parsed</code>（类型）</h4>
+<pre><code class="language-cpp">struct Parsed final {</code></pre>
+<p>解析结果：国家码、国内号码与规范 E.164 三段。</p>
+<ul><li>说明：三个字段都只保存数字 / '+'，不含任何分隔符；因此 E164 可直接再次交给 TryParse， 构成幂等往返（这是本模块保证的核心不变量之一）。</li></ul>
+<h4 id="phonenumberparsedcountrycode字段"><code>PhoneNumber::Parsed::CountryCode</code>（字段）</h4>
+<pre><code class="language-cpp">String CountryCode</code></pre>
+<p>国家码数字串（如 "1" / "44" / "86"），不含 '+'。</p>
+<h4 id="phonenumberparsednationalnumber字段"><code>PhoneNumber::Parsed::NationalNumber</code>（字段）</h4>
+<pre><code class="language-cpp">String NationalNumber</code></pre>
+<p>国内号码，已去掉所有允许的分隔符，仅剩数字。</p>
+<h4 id="phonenumberparsede164字段"><code>PhoneNumber::Parsed::E164</code>（字段）</h4>
+<pre><code class="language-cpp">String E164</code></pre>
+<p>规范形式："+" + CountryCode + NationalNumber。</p>
+<h4 id="phonenumberphonenumber方法"><code>PhoneNumber::PhoneNumber</code>（方法）</h4>
+<pre><code class="language-cpp">PhoneNumber()</code></pre>
+<p>构造 <code>PhoneNumber</code>：按参数初始化实例。</p>
+<h4 id="phonenumbertryparse方法"><code>PhoneNumber::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(StringView text, Parsed&amp; result)</code></pre>
+<p>从「带 + 的国际格式」解析并校验：允许空格、'-'、'('、')'、'.' 作为分隔符。</p>
+<ul><li>参数 <code>text</code>：待解析文本，必须是国际格式（以 '+' 开头）。</li><li>参数 <code>result</code>：成功时写入三段字段；失败时保持原样，不产生半解析结果。</li><li>返回：符合 E.164 语法且国家码 / 长度均通过校验则 true。</li><li>说明：校验链（任一失败即返回 false，且不触碰 result）： 1. 首字符必须是 '+'；其后出现的任何 '+' 都视为非法（第二个 '+' 直接拒绝）。 2. 除数字与上述 5 种分隔符外的字符一律拒绝：字母、Tab、换行、NUL 等都不放行。 括号只当作可忽略的排版符号，不校验配对——E.123 中括号仅用于阅读分组， 不属于号码本体，强行校验配对只会让「只有左括号」这类无害排版被误判。 3. 数字总数 1..15（E.164 上限），且至少 1 位。 4. 数字串开头按「最长匹配」从已知国家码表中选出国家码；未命中即拒绝（保守策略）。 5. 国内号码长度必须落在该国家码的区间内，且 1..(15 - 国家码位数)。 注意：本函数不做国内格式解析，也不验证号码是否被分配。</li></ul>
+<h4 id="phonenumberisvalide164方法"><code>PhoneNumber::IsValidE164</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidE164(StringView text)</code></pre>
+<p>纯 E.164 语法校验：必须以 '+' 开头，其后只含数字，数字数 1..15。</p>
+<ul><li>参数 <code>text</code>：待校验的纯 E.164 文本。</li><li>返回：符合纯 E.164 语法则 true。</li><li>说明：这是「语法层」校验，刻意比 TryParse 宽松：不查国家码表、不查号码长度区间， 因此 "+1" 合法（语法层长度 2），"+999" 也合法。 E.164 规定国际号码最多 15 位数字（不含 '+'），故数字数上限定为 15。 任何空格、制表符、换行或第二个 '+' 都使校验失败——E.164 本体不含分隔符， 带分隔符的书写形式属于 E.123 表示层，须先由 TryParse 剥离。</li></ul>
+<h4 id="phonenumbertoe123方法"><code>PhoneNumber::ToE123</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToE123(const Parsed&amp; number)</code></pre>
+<p>按 E.123 风格输出 "+CC national"，其中国家码与国内号码之间以一个空格分隔。</p>
+<ul><li>参数 <code>number</code>：由 TryParse 得到的解析结果。</li><li>返回：E.123 风格的带空格字符串；空字段按原样输出，仅保证不崩溃。</li><li>说明：分组规则（必须明确说明，故在此写清楚）： - 国家码后恒定插入 1 个空格，与国内号码分开； - 国家码为 "1"（NANP）时，国内号码按 3-3-4 分组（NPA-NXX-XXXX）， 这与 E.123 示例中 "+1 202 555 0123" 的通行写法一致； - 其它国家码按「自左向右每 3 位一组，最后一组容纳剩余 1..3 位」的通用规则分组。 Parsed 只保存数字、不保留用户原始排版，因此 ToE123 不承诺还原输入的分组方式， 只保证输出稳定、可读且符合 E.123 的表示形式；本函数不重新校验号码合法性， 调用方应传入由 TryParse 产生的 Parsed（或自行保证字段为纯数字）。</li></ul>
+<h4 id="phonenumbergetnationalnumberlengthrange方法"><code>PhoneNumber::GetNationalNumberLengthRange</code>（方法）</h4>
+<pre><code class="language-cpp">static bool GetNationalNumberLengthRange(const StringView&amp; countryCode, UInt32&amp; minLength, UInt32&amp; maxLength)</code></pre>
+<p>查询已知国家码对应的国内号码长度闭区间 [minLength, maxLength]。</p>
+<ul><li>参数 <code>countryCode</code>：国家码数字串（不含 '+'）。</li><li>参数 <code>minLength</code>：成功时写回最小国内号码长度。</li><li>参数 <code>maxLength</code>：成功时写回最大国内号码长度。</li><li>返回：国家码在已知表内则 true。</li><li>说明：只做精确匹配，且表外国家码一律返回 false——这是有意的保守策略： 与其返回一个猜测的区间，不如让调用方显式扩展表并承担数据正确性责任。 失败时不修改两个输出参数，避免调用方误用上一次查询的残留值。</li></ul>
+<h4 id="tryparse方法"><code>TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool PhoneNumber::TryParse(StringView text, Parsed&amp; result)</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="isvalide164方法"><code>IsValidE164</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool PhoneNumber::IsValidE164(StringView text)</code></pre>
+<p>函数 <code>IsValidE164</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="toe123方法"><code>ToE123</code>（方法）</h4>
+<pre><code class="language-cpp">inline String PhoneNumber::ToE123(const Parsed&amp; number)</code></pre>
+<p>函数 <code>ToE123</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>number</code>：输入参数 <code>number</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="getnationalnumberlengthrange方法"><code>GetNationalNumberLengthRange</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool PhoneNumber::GetNationalNumberLengthRange(const StringView&amp; countryCode, UInt32&amp; minLength, UInt32&amp; maxLength)</code></pre>
+<p>函数 <code>GetNationalNumberLengthRange</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>countryCode</code>：输入参数 <code>countryCode</code>。</li><li>参数 <code>minLength</code>：输入参数 <code>minLength</code>。</li><li>参数 <code>maxLength</code>：输入参数 <code>maxLength</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-globalization-pluralrulesh">ASL/Globalization/PluralRules.h</h2>
+<h4 id="pluralcategory类型"><code>PluralCategory</code>（类型）</h4>
+<pre><code class="language-cpp">enum class PluralCategory : UInt8 {</code></pre>
+<p>CLDR 复数类别。</p>
+<h4 id="zero枚举值"><code>Zero</code>（枚举值）</h4>
+<pre><code class="language-cpp">Zero = 0</code></pre>
+<p>零（阿拉伯语等）。</p>
+<h4 id="one枚举值"><code>One</code>（枚举值）</h4>
+<pre><code class="language-cpp">One</code></pre>
+<p>单数。</p>
+<h4 id="two枚举值"><code>Two</code>（枚举值）</h4>
+<pre><code class="language-cpp">Two</code></pre>
+<p>双数（阿拉伯语等）。</p>
+<h4 id="few枚举值"><code>Few</code>（枚举值）</h4>
+<pre><code class="language-cpp">Few</code></pre>
+<p>少量（俄语 2~4、波兰语等）。</p>
+<h4 id="many枚举值"><code>Many</code>（枚举值）</h4>
+<pre><code class="language-cpp">Many</code></pre>
+<p>大量（俄语 5~20、波兰语等）。</p>
+<h4 id="other枚举值"><code>Other</code>（枚举值）</h4>
+<pre><code class="language-cpp">Other</code></pre>
+<p>其它（默认类别，所有语言都有）。</p>
+<h4 id="pluralrules类型"><code>PluralRules</code>（类型）</h4>
+<pre><code class="language-cpp">class PluralRules final {</code></pre>
+<p>CLDR 复数规则查询。</p>
+<h4 id="pluralrulesfornumber方法"><code>PluralRules::ForNumber</code>（方法）</h4>
+<pre><code class="language-cpp">static PluralCategory ForNumber(const String&amp; language, double value)</code></pre>
+<p>按语言与浮点数值选择复数类别。</p>
+<ul><li>参数 <code>language</code>：语言代码（大小写与地区后缀都不敏感）。</li><li>参数 <code>value</code>：数值。</li><li>返回：复数类别。</li></ul>
+<h4 id="pluralrulesforcount方法"><code>PluralRules::ForCount</code>（方法）</h4>
+<pre><code class="language-cpp">static PluralCategory ForCount(const String&amp; language, Int64 count)</code></pre>
+<p>按语言与整数选择复数类别（推荐入口，语义最明确）。</p>
+<ul><li>参数 <code>language</code>：语言代码。</li><li>参数 <code>count</code>：整数。</li><li>返回：复数类别。</li></ul>
+<h4 id="pluralrulesselect方法"><code>PluralRules::Select</code>（方法）</h4>
+<pre><code class="language-cpp">static PluralCategory Select(const String&amp; language, Int64 integer, bool hasFraction)</code></pre>
+<p>按语言、整数部分与"是否有小数"选择类别。</p>
+<ul><li>参数 <code>language</code>：语言代码。</li><li>参数 <code>integer</code>：整数部分。</li><li>参数 <code>hasFraction</code>：是否存在可见小数位。</li><li>返回：复数类别。</li></ul>
+<h4 id="pluralrulesordinalforcount方法"><code>PluralRules::OrdinalForCount</code>（方法）</h4>
+<pre><code class="language-cpp">static PluralCategory OrdinalForCount(const String&amp; language, Int64 count)</code></pre>
+<p>按语言与整数选择<strong>序数</strong>类别（1st / 2nd / 3rd）。</p>
+<ul><li>参数 <code>language</code>：语言代码（大小写与地区后缀都不敏感）。</li><li>参数 <code>count</code>：整数。</li><li>返回：序数类别；无专门规则的语言返回 Other。</li></ul>
+<h4 id="pluralruleshasordinalrules方法"><code>PluralRules::HasOrdinalRules</code>（方法）</h4>
+<pre><code class="language-cpp">static bool HasOrdinalRules(const String&amp; language)</code></pre>
+<p>该语言是否有专门的序数规则。</p>
+<ul><li>参数 <code>language</code>：语言代码。</li><li>返回：有专门规则（en / sv / ca / fr / it）时 true。</li></ul>
+<h4 id="pluralrulesname方法"><code>PluralRules::Name</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Name(PluralCategory category) noexcept</code></pre>
+<p>类别名（与 CLDR 关键字一致，可直接用于属性键）。</p>
+<ul><li>参数 <code>category</code>：类别。</li><li>返回：形如 <code>one</code> 的字符串。</li></ul>
+<h4 id="pluralrulesissupported方法"><code>PluralRules::IsSupported</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsSupported(const String&amp; language)</code></pre>
+<p>语言是否有专门的复数规则（否则退回英文规则）。</p>
+<ul><li>参数 <code>language</code>：语言代码。</li><li>返回：收录过则 true。</li></ul>
+<h2 id="asl-globalization-posixtzh">ASL/Globalization/PosixTz.h</h2>
+<h4 id="posixdaykind类型"><code>PosixDayKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class PosixDayKind : UInt8 {</code></pre>
+<p>DST 切换日的三种形式（POSIX §8.3）。</p>
+<h4 id="juliannoleap枚举值"><code>JulianNoLeap</code>（枚举值）</h4>
+<pre><code class="language-cpp">JulianNoLeap = 0</code></pre>
+<p>Jn：1-365，2 月 29 日从不计数（J60 永远是 3 月 1 日）。</p>
+<h4 id="zerobasedday枚举值"><code>ZeroBasedDay</code>（枚举值）</h4>
+<pre><code class="language-cpp">ZeroBasedDay = 1</code></pre>
+<p>n：0-365，闰年计 2 月 29 日。</p>
+<h4 id="monthweekday枚举值"><code>MonthWeekDay</code>（枚举值）</h4>
+<pre><code class="language-cpp">MonthWeekDay = 2</code></pre>
+<p>Mm.w.d：m 月第 w 个星期 d（w=5 表最后一个）。</p>
+<h4 id="posixdayrule类型"><code>PosixDayRule</code>（类型）</h4>
+<pre><code class="language-cpp">struct PosixDayRule final {</code></pre>
+<p>一条切换日期规则 + 当日时刻（秒）。</p>
+<h4 id="posixdayrulekind字段"><code>PosixDayRule::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">PosixDayKind Kind = PosixDayKind::MonthWeekDay</code></pre>
+<p>日期形式。</p>
+<h4 id="posixdayrulemonth字段"><code>PosixDayRule::Month</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Month = 3</code></pre>
+<p>M 形式的月（1-12）。</p>
+<h4 id="posixdayruleweek字段"><code>PosixDayRule::Week</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Week = 2</code></pre>
+<p>M 形式的第几周（1-5，5 = 最后一个）。</p>
+<h4 id="posixdayruledayofweek字段"><code>PosixDayRule::DayOfWeek</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 DayOfWeek</code></pre>
+<p>M 形式的星期（0 = 周日）。</p>
+<h4 id="posixdayruledayofyear字段"><code>PosixDayRule::DayOfYear</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 DayOfYear</code></pre>
+<p>Jn / n 形式的年内天数。</p>
+<h4 id="posixdayruletimeseconds字段"><code>PosixDayRule::TimeSeconds</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 TimeSeconds = 7200</code></pre>
+<p>当地墙钟时刻（秒，0 起算；缺省 2 点 = 7200）。</p>
+<h4 id="posixtzresult类型"><code>PosixTzResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct PosixTzResult final {</code></pre>
+<p>POSIX TZ 串的解析结果。</p>
+<h4 id="posixtzresultvalid字段"><code>PosixTzResult::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>解析成功。</p>
+<h4 id="posixtzresultstandardname字段"><code>PosixTzResult::StandardName</code>（字段）</h4>
+<pre><code class="language-cpp">String StandardName</code></pre>
+<p>标准时缩写（如 "EST"）。</p>
+<h4 id="posixtzresultstandardoffset字段"><code>PosixTzResult::StandardOffset</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 StandardOffset</code></pre>
+<p>标准时 UTC 偏移秒（东正西负；EST5 → -18000）。</p>
+<h4 id="posixtzresulthasdst字段"><code>PosixTzResult::HasDst</code>（字段）</h4>
+<pre><code class="language-cpp">bool HasDst = false</code></pre>
+<p>是否有夏令时。</p>
+<h4 id="posixtzresultdstname字段"><code>PosixTzResult::DstName</code>（字段）</h4>
+<pre><code class="language-cpp">String DstName</code></pre>
+<p>夏令时缩写（如 "EDT"）。</p>
+<h4 id="posixtzresultdstoffset字段"><code>PosixTzResult::DstOffset</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 DstOffset</code></pre>
+<p>夏令时 UTC 偏移秒（缺省 = 标准 + 3600）。</p>
+<h4 id="posixtzresultstart字段"><code>PosixTzResult::Start</code>（字段）</h4>
+<pre><code class="language-cpp">PosixDayRule Start</code></pre>
+<p>进入夏令时的规则。</p>
+<h4 id="posixtzresultend字段"><code>PosixTzResult::End</code>（字段）</h4>
+<pre><code class="language-cpp">PosixDayRule End</code></pre>
+<p>退出夏令时的规则。</p>
+<h4 id="posixtzresulterror字段"><code>PosixTzResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>错误说明（Valid=false 时非空）。</p>
+<h4 id="posixtimezone类型"><code>PosixTimeZone</code>（类型）</h4>
+<pre><code class="language-cpp">class PosixTimeZone final {</code></pre>
+<p>POSIX TZ 串的解析与求值（静态门面）。</p>
+<h4 id="posixtimezoneposixtimezone方法"><code>PosixTimeZone::PosixTimeZone</code>（方法）</h4>
+<pre><code class="language-cpp">PosixTimeZone()</code></pre>
+<p>禁用实例化。</p>
+<h4 id="posixtimezonetryparse方法"><code>PosixTimeZone::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const StringView&amp; text, PosixTzResult&amp; result)</code></pre>
+<p>解析 POSIX TZ 串。</p>
+<ul><li>参数 <code>text</code>：TZ 串（不含两侧换行）。</li><li>参数 <code>result</code>：解析结果；失败时 Valid=false 且 Error 说明。</li><li>返回：解析成功返回 true。</li><li>说明：DST 出现但没有规则段时，按 POSIX 惯例采用美国规则 （M3.2.0/2 与 M11.1.0/2）。缩写仅接受字母；&lt;...&gt; 引用形式拒绝。</li></ul>
+<h4 id="posixtimezoneisdstat方法"><code>PosixTimeZone::IsDstAt</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsDstAt(const PosixTzResult&amp; tz, Int64 unixSeconds)</code></pre>
+<p>某 Unix 时点是否处于夏令时。</p>
+<ul><li>参数 <code>tz</code>：已解析的 TZ。</li><li>参数 <code>unixSeconds</code>：Unix 时点。</li><li>返回：处于夏令时返回 true（无 DST 恒为 false）。</li><li>说明：对时点所在 UTC 年及其前后一年的切换区间各查一次，覆盖南半球 的区间环绕（startUtc &gt; endUtc）。</li></ul>
+<h4 id="posixtimezoneoffsetat方法"><code>PosixTimeZone::OffsetAt</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 OffsetAt(const PosixTzResult&amp; tz, Int64 unixSeconds)</code></pre>
+<p>某 Unix 时点的 UTC 偏移秒（东正西负）。</p>
+<ul><li>参数 <code>tz</code>：已解析的 TZ。</li><li>参数 <code>unixSeconds</code>：Unix 时点。</li><li>返回：生效偏移秒。</li></ul>
+<h4 id="posixtimezonetransitionsforyear方法"><code>PosixTimeZone::TransitionsForYear</code>（方法）</h4>
+<pre><code class="language-cpp">static void TransitionsForYear(const PosixTzResult&amp; tz, Int64 year, Int64&amp; startUtc, Int64&amp; endUtc)</code></pre>
+<p>计算某年的两个切换时刻（Unix 秒）。</p>
+<ul><li>参数 <code>tz</code>：已解析的 TZ。</li><li>参数 <code>year</code>：民用年（规则在该年的当地墙上时间生效）。</li><li>参数 <code>startUtc</code>：输出：进入夏令时的 UTC 时点。</li><li>参数 <code>endUtc</code>：输出：退出夏令时的 UTC 时点。</li><li>返回：有 DST 规则返回 true。</li><li>说明：进入时刻的墙钟按<strong>标准时</strong>解释（startUtc = local - 标准偏移）， 退出时刻按<strong>夏令时</strong>解释（endUtc = local - 夏令时偏移）——POSIX 的规定，两个偏移不同向时会出现"先退出再进入"的怪年（南半球）。</li></ul>
+<h2 id="asl-globalization-punycodeh">ASL/Globalization/Punycode.h</h2>
+<h4 id="punycode类型"><code>Punycode</code>（类型）</h4>
+<pre><code class="language-cpp">class Punycode final {</code></pre>
+<p>类型 <code>Punycode</code>：职责与用法见下列公开成员。</p>
+<h4 id="punycodeaceprefix字段"><code>Punycode::AcePrefix</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr const char* AcePrefix = &quot;xn--&quot;</code></pre>
+<p>ACE 前缀（ASCII Compatible Encoding）。</p>
+<h4 id="punycodebase字段"><code>Punycode::Base</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 Base = 36</code></pre>
+<p>base 参数。</p>
+<h4 id="punycodetmin字段"><code>Punycode::Tmin</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 Tmin = 1</code></pre>
+<p>tmin 参数。</p>
+<h4 id="punycodetmax字段"><code>Punycode::Tmax</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 Tmax = 26</code></pre>
+<p>tmax 参数。</p>
+<h4 id="punycodeskew字段"><code>Punycode::Skew</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 Skew = 38</code></pre>
+<p>skew 参数。</p>
+<h4 id="punycodedamp字段"><code>Punycode::Damp</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 Damp = 700</code></pre>
+<p>damp 参数（首个 adapt 用）。</p>
+<h4 id="punycodeinitialbias字段"><code>Punycode::InitialBias</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 InitialBias = 72</code></pre>
+<p>初始 bias。</p>
+<h4 id="punycodeinitialn字段"><code>Punycode::InitialN</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 InitialN = 0x80u</code></pre>
+<p>初始 n（第一个非 ASCII 码点）。</p>
+<h4 id="punycodepunycode方法"><code>Punycode::Punycode</code>（方法）</h4>
+<pre><code class="language-cpp">Punycode()</code></pre>
+<p>构造 <code>Punycode</code>：按参数初始化实例。</p>
+<h4 id="punycodeadapt方法"><code>Punycode::Adapt</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Adapt(UInt32 delta, SizeType pointCount, bool firstTime) noexcept</code></pre>
+<p>bias 适配函数（RFC 3492 6.1）。</p>
+<ul><li>参数 <code>delta</code>：累积 delta。</li><li>参数 <code>pointCount</code>：已输出码点数。</li><li>参数 <code>firstTime</code>：是否第一次（用 damp）。</li><li>返回：新的 bias。</li></ul>
+<h4 id="punycodedigitchar方法"><code>Punycode::DigitChar</code>（方法）</h4>
+<pre><code class="language-cpp">static char DigitChar(UInt32 value) noexcept</code></pre>
+<p>把 0..35 编码为 punycode 字符（0..25 → a..z，26..35 → 0..9）。</p>
+<ul><li>参数 <code>value</code>：数字值。</li><li>返回：对应字符。</li></ul>
+<h4 id="punycodetrydigitvalue方法"><code>Punycode::TryDigitValue</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDigitValue(char character, UInt32&amp; value) noexcept</code></pre>
+<p>解码一个 punycode 字符（大小写不敏感）；非法返回 false。</p>
+<ul><li>参数 <code>character</code>：字符。</li><li>参数 <code>value</code>：输出数字值。</li><li>返回：是否合法。</li></ul>
+<h4 id="punycodetryencode方法"><code>Punycode::TryEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryEncode(const StringView&amp; utf8Text, String&amp; output)</code></pre>
+<p>把 UTF-8 标签编码为 punycode ASCII（不带 xn-- 前缀）。</p>
+<ul><li>参数 <code>utf8Text</code>：UTF-8 编码的标签文本。</li><li>参数 <code>output</code>：输出 ASCII 文本；失败时不修改。</li><li>返回：输入含非法 UTF-8 时 false。</li></ul>
+<h4 id="punycodeencode方法"><code>Punycode::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const StringView&amp; utf8Text)</code></pre>
+<p>把 UTF-8 标签编码为 punycode；非法输入返回空串。</p>
+<ul><li>参数 <code>utf8Text</code>：UTF-8 编码的标签文本。</li><li>返回：ASCII punycode 文本（不含 xn-- 前缀）；失败时为空。</li></ul>
+<h4 id="punycodetrydecode方法"><code>Punycode::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const StringView&amp; ascii, String&amp; output)</code></pre>
+<p>把 punycode ASCII 标签解码为 UTF-8。</p>
+<ul><li>参数 <code>ascii</code>：punycode 文本（不含 xn-- 前缀）。</li><li>参数 <code>output</code>：输出 UTF-8 文本；失败时不修改。</li><li>返回：格式非法（非法字符 / 溢出 / 非法码点）时 false。</li></ul>
+<h4 id="punycodedecode方法"><code>Punycode::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Decode(const StringView&amp; ascii)</code></pre>
+<p>把 punycode ASCII 标签解码为 UTF-8；非法输入返回空串。</p>
+<ul><li>参数 <code>ascii</code>：punycode 文本（不含 xn-- 前缀）。</li><li>返回：UTF-8 文本；失败时为空。</li></ul>
+<h2 id="asl-globalization-regioninfoh">ASL/Globalization/RegionInfo.h</h2>
+<h4 id="regioninfo类型"><code>RegionInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class RegionInfo {</code></pre>
+<p>类型 <code>RegionInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="regioninforegioninfo方法"><code>RegionInfo::RegionInfo</code>（方法）</h4>
+<pre><code class="language-cpp">RegionInfo() noexcept : twoLetter(CurrentRegionName) , threeLetter(&quot;&quot;) , englishName(&quot;Invariant Country&quot;) , nativeName(&quot;Invariant Country&quot;) , currencySymbol(&quot;¤&quot;) , currencyCode(&quot;XXX&quot;) , metric(true)</code></pre>
+<p>不变文化对应的"世界"地区（对应 RegionInfo.CurrentRegion 的退化形式）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfocreate方法"><code>RegionInfo::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static RegionInfo Create(const String&amp; twoLetterCode)</code></pre>
+<p>按两位 ISO 代码构造；未知代码抛 ArgumentException（与 .NET 一致）</p>
+<ul><li>参数 <code>twoLetterCode</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfotrycreate方法"><code>RegionInfo::TryCreate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryCreate(const String&amp; twoLetterCode, RegionInfo&amp; result)</code></pre>
+<p>尝试完成 <code>TryCreate</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>twoLetterCode</code>：其类型与用途由方法签名决定。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="regioninfoname方法"><code>RegionInfo::Name</code>（方法）</h4>
+<pre><code class="language-cpp">String Name() const</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfotwoletterisoregionname方法"><code>RegionInfo::TwoLetterISORegionName</code>（方法）</h4>
+<pre><code class="language-cpp">String TwoLetterISORegionName() const</code></pre>
+<p>提供 <code>TwoLetterISORegionName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfothreeletterisoregionname方法"><code>RegionInfo::ThreeLetterISORegionName</code>（方法）</h4>
+<pre><code class="language-cpp">String ThreeLetterISORegionName() const</code></pre>
+<p>提供 <code>ThreeLetterISORegionName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfoenglishname方法"><code>RegionInfo::EnglishName</code>（方法）</h4>
+<pre><code class="language-cpp">String EnglishName() const</code></pre>
+<p>提供 <code>EnglishName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfonativename方法"><code>RegionInfo::NativeName</code>（方法）</h4>
+<pre><code class="language-cpp">String NativeName() const</code></pre>
+<p>提供 <code>NativeName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfocurrencysymbol方法"><code>RegionInfo::CurrencySymbol</code>（方法）</h4>
+<pre><code class="language-cpp">String CurrencySymbol() const</code></pre>
+<p>提供 <code>CurrencySymbol</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfoisocurrencysymbol方法"><code>RegionInfo::ISOCurrencySymbol</code>（方法）</h4>
+<pre><code class="language-cpp">String ISOCurrencySymbol() const</code></pre>
+<p>提供 <code>ISOCurrencySymbol</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfoismetric方法"><code>RegionInfo::IsMetric</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsMetric() const noexcept</code></pre>
+<p>是否使用公制</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfoisinvariantregion方法"><code>RegionInfo::IsInvariantRegion</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInvariantRegion() const noexcept</code></pre>
+<p>不变地区</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="regioninfoequals方法"><code>RegionInfo::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const RegionInfo&amp; other) const noexcept</code></pre>
+<p>提供 <code>Equals</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="regioninfooperator方法"><code>RegionInfo::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const RegionInfo&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="regioninfooperator方法"><code>RegionInfo::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const RegionInfo&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="regioninfotostring方法"><code>RegionInfo::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h2 id="asl-globalization-stringinfoh">ASL/Globalization/StringInfo.h</h2>
+<h4 id="stringinfo类型"><code>StringInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class StringInfo {</code></pre>
+<p>类型 <code>StringInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="stringinfostringinfo方法"><code>StringInfo::StringInfo</code>（方法）</h4>
+<pre><code class="language-cpp">StringInfo()</code></pre>
+<p>提供 <code>StringInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stringinfostringinfo方法"><code>StringInfo::StringInfo</code>（方法）</h4>
+<pre><code class="language-cpp">explicit StringInfo(const String&amp; text) : textValue(text)</code></pre>
+<p>提供 <code>StringInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stringinfosettext方法"><code>StringInfo::SetText</code>（方法）</h4>
+<pre><code class="language-cpp">void SetText(const String&amp; text)</code></pre>
+<p>设置 <code>SetText</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stringinfotext方法"><code>StringInfo::Text</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Text() const noexcept</code></pre>
+<p>提供 <code>Text</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stringinfolengthintextelements方法"><code>StringInfo::LengthInTextElements</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 LengthInTextElements(const String&amp; text)</code></pre>
+<p>文本元素个数</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stringinfolengthintextelements方法"><code>StringInfo::LengthInTextElements</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 LengthInTextElements() const</code></pre>
+<p>返回 <code>LengthInTextElements</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="stringinfoparsecombiningcharacters方法"><code>StringInfo::ParseCombiningCharacters</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;SizeType&gt; ParseCombiningCharacters(const String&amp; text)</code></pre>
+<p>每个元素的起始下标（等价于 .NET 的 ParseCombiningCharacters）</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="stringinfogetnexttextelement方法"><code>StringInfo::GetNextTextElement</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetNextTextElement(const String&amp; text, SizeType index, SizeType&amp; nextIndex)</code></pre>
+<p>取第 index 个文本元素</p>
+<h4 id="stringinfogetnexttextelement方法"><code>StringInfo::GetNextTextElement</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetNextTextElement(const String&amp; text, SizeType index)</code></pre>
+<p>获取 <code>GetNextTextElement</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="stringinfosubstringbytextelements方法"><code>StringInfo::SubstringByTextElements</code>（方法）</h4>
+<pre><code class="language-cpp">static String SubstringByTextElements(const String&amp; text, Int32 startingIndex, Int32 count)</code></pre>
+<p>按文本元素切片</p>
+<h4 id="stringinfosubstringbytextelements方法"><code>StringInfo::SubstringByTextElements</code>（方法）</h4>
+<pre><code class="language-cpp">String SubstringByTextElements(Int32 startingIndex, Int32 count) const</code></pre>
+<p>提供 <code>SubstringByTextElements</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>startingIndex</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="idnmapping类型"><code>IdnMapping</code>（类型）</h4>
+<pre><code class="language-cpp">class IdnMapping {</code></pre>
+<p>类型 <code>IdnMapping</code>：职责与用法见下列公开成员。</p>
+<h4 id="idnmappingidnmapping方法"><code>IdnMapping::IdnMapping</code>（方法）</h4>
+<pre><code class="language-cpp">IdnMapping()</code></pre>
+<p>提供 <code>IdnMapping</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="idnmappingallowunassigned方法"><code>IdnMapping::AllowUnassigned</code>（方法）</h4>
+<pre><code class="language-cpp">bool AllowUnassigned() const noexcept</code></pre>
+<p>提供 <code>AllowUnassigned</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="idnmappingsetallowunassigned方法"><code>IdnMapping::SetAllowUnassigned</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAllowUnassigned(bool value) noexcept</code></pre>
+<p>设置 <code>SetAllowUnassigned</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="idnmappinggetascii方法"><code>IdnMapping::GetAscii</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetAscii(const String&amp; unicode)</code></pre>
+<p>Unicode 域名 → ASCII（IDN）形式</p>
+<ul><li>参数 <code>unicode</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="idnmappinggetunicode方法"><code>IdnMapping::GetUnicode</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetUnicode(const String&amp; ascii)</code></pre>
+<p>ASCII（IDN）形式 → Unicode 域名</p>
+<ul><li>参数 <code>ascii</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="idnmappinggetasciiof方法"><code>IdnMapping::GetAsciiOf</code>（方法）</h4>
+<pre><code class="language-cpp">String GetAsciiOf(const String&amp; unicode) const</code></pre>
+<p>获取 <code>GetAsciiOf</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>unicode</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="idnmappinggetunicodeof方法"><code>IdnMapping::GetUnicodeOf</code>（方法）</h4>
+<pre><code class="language-cpp">String GetUnicodeOf(const String&amp; ascii) const</code></pre>
+<p>获取 <code>GetUnicodeOf</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>ascii</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h2 id="asl-globalization-tzifh">ASL/Globalization/Tzif.h</h2>
+<h4 id="tzifversion类型"><code>TzifVersion</code>（类型）</h4>
+<pre><code class="language-cpp">enum class TzifVersion : UInt8 {</code></pre>
+<p>TZif 版本（头部第 5 字节）。</p>
+<h4 id="v1枚举值"><code>V1</code>（枚举值）</h4>
+<pre><code class="language-cpp">V1 = &#x27;1&#x27;</code></pre>
+<p>v1：只有 32 位时间块。</p>
+<h4 id="v2枚举值"><code>V2</code>（枚举值）</h4>
+<pre><code class="language-cpp">V2 = &#x27;2&#x27;</code></pre>
+<p>v2：新增 64 位时间块 + POSIX 尾串。</p>
+<h4 id="v3枚举值"><code>V3</code>（枚举值）</h4>
+<pre><code class="language-cpp">V3 = &#x27;3&#x27;</code></pre>
+<p>v3：允许 footer 引用 %z 等扩展。</p>
+<h4 id="v4枚举值"><code>V4</code>（枚举值）</h4>
+<pre><code class="language-cpp">V4 = &#x27;4&#x27;</code></pre>
+<p>v4：同 v3（tzcode 新版标记）。</p>
+<h4 id="tziftransition类型"><code>TzifTransition</code>（类型）</h4>
+<pre><code class="language-cpp">struct TzifTransition final {</code></pre>
+<p>一条转换：从该 Unix 时点起切换到指定本地时间类型。</p>
+<h4 id="tziftransitionoccurrence字段"><code>TzifTransition::Occurrence</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Occurrence</code></pre>
+<p>切换发生的 Unix 秒（v2+ 为 64 位；v1 会有符号扩展）。</p>
+<h4 id="tziftransitiontypeindex字段"><code>TzifTransition::TypeIndex</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 TypeIndex</code></pre>
+<p>本地时间类型下标。</p>
+<h4 id="tziftype类型"><code>TzifType</code>（类型）</h4>
+<pre><code class="language-cpp">struct TzifType final {</code></pre>
+<p>一个本地时间类型（ttinfo）。</p>
+<h4 id="tziftypeutcoffset字段"><code>TzifType::UtcOffset</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 UtcOffset</code></pre>
+<p>UTC 偏移秒数（东正西负；如中国 +28800）。</p>
+<h4 id="tziftypeisdst字段"><code>TzifType::IsDst</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsDst = false</code></pre>
+<p>是否夏令时。</p>
+<h4 id="tziftypedesignation字段"><code>TzifType::Designation</code>（字段）</h4>
+<pre><code class="language-cpp">String Designation</code></pre>
+<p>指定缩写（已从指定名区解出，如 "CST"）。</p>
+<h4 id="tziftypeisstandard字段"><code>TzifType::IsStandard</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsStandard = false</code></pre>
+<p>standard/wall 指示位（isstdcnt 覆盖时才有意义）。</p>
+<h4 id="tziftypeisut字段"><code>TzifType::IsUt</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsUt = false</code></pre>
+<p>UT/local 指示位（isutcnt 覆盖时才有意义）。</p>
+<h4 id="tzifleapsecond类型"><code>TzifLeapSecond</code>（类型）</h4>
+<pre><code class="language-cpp">struct TzifLeapSecond final {</code></pre>
+<p>一条闰秒记录。</p>
+<h4 id="tzifleapsecondoccurrence字段"><code>TzifLeapSecond::Occurrence</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Occurrence</code></pre>
+<p>发生时刻（Unix 秒）。</p>
+<h4 id="tzifleapsecondcorrection字段"><code>TzifLeapSecond::Correction</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Correction</code></pre>
+<p>该时刻之后的累计修正秒数（正负均可）。</p>
+<h4 id="tzifresult类型"><code>TzifResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct TzifResult final {</code></pre>
+<p>TZif 解析结果。</p>
+<h4 id="tzifresultvalid字段"><code>TzifResult::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>解析成功。</p>
+<h4 id="tzifresultversion字段"><code>TzifResult::Version</code>（字段）</h4>
+<pre><code class="language-cpp">TzifVersion Version = TzifVersion::V1</code></pre>
+<p>版本。</p>
+<h4 id="tzifresulttransitions字段"><code>TzifResult::Transitions</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;TzifTransition&gt; Transitions</code></pre>
+<p>转换表（按发生时刻升序；来自 v2+ 的 64 位块）。</p>
+<h4 id="tzifresulttypes字段"><code>TzifResult::Types</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;TzifType&gt; Types</code></pre>
+<p>本地时间类型表。</p>
+<h4 id="tzifresultleapseconds字段"><code>TzifResult::LeapSeconds</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;TzifLeapSecond&gt; LeapSeconds</code></pre>
+<p>闰秒记录。</p>
+<h4 id="tzifresultfooterposix字段"><code>TzifResult::FooterPosix</code>（字段）</h4>
+<pre><code class="language-cpp">String FooterPosix</code></pre>
+<p>v2+ 的 POSIX TZ 尾串（不含两侧换行；v1 为空）。</p>
+<h4 id="tzifresulterror字段"><code>TzifResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>错误说明（Valid=false 时非空）。</p>
+<h4 id="tziflayout类型"><code>TzifLayout</code>（类型）</h4>
+<pre><code class="language-cpp">class TzifLayout final {</code></pre>
+<p>以只读视图方式解析 TZif 文件并做时点查询。</p>
+<ul><li>说明：全部多整数字段为<strong>大端</strong>。不分配整个文件的副本，数据来自调用方的 <code>Span</code>。解析失败以 Valid=false + Error 结束，绝不越界读。</li></ul>
+<h4 id="tziflayouttziflayout方法"><code>TzifLayout::TzifLayout</code>（方法）</h4>
+<pre><code class="language-cpp">TzifLayout()</code></pre>
+<p>禁止实例化。</p>
+<h4 id="tziflayoutread32方法"><code>TzifLayout::Read32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Read32(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 32 位大端；越界返回 0。</p>
+<h4 id="tziflayoutread64方法"><code>TzifLayout::Read64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Read64(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 64 位大端；越界返回 0。</p>
+<h4 id="tziflayoutread32signed方法"><code>TzifLayout::Read32Signed</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Read32Signed(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读有符号 32 位大端。</p>
+<h4 id="tziflayoutread64signed方法"><code>TzifLayout::Read64Signed</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 Read64Signed(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读有符号 64 位大端。</p>
+<h4 id="tziflayoutparse方法"><code>TzifLayout::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(Collections::Span&lt;const Byte&gt; image, TzifResult&amp; result)</code></pre>
+<p>解析 TZif 文件（v1/v2/v3/v4）。</p>
+<ul><li>参数 <code>image</code>：完整文件字节。</li><li>参数 <code>result</code>：解析结果；失败时 Valid=false 且 Error 说明。</li><li>返回：解析成功返回 true。</li><li>说明：v2+ 文件先携带一份 v1 兼容块（现代 tzdata 生成时通常为空），再 携带 64 位块；转换表取自 64 位块。RFC 8536 §3.2 的计数约束 （isutcnt/isstdcnt 为 0 或 typecnt；typecnt/charcnt 非零）全部校验。</li></ul>
+<h4 id="tziflayoutoffsetat方法"><code>TzifLayout::OffsetAt</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 OffsetAt(const TzifResult&amp; result, Int64 unixSeconds)</code></pre>
+<p>查询某 Unix 时点的 UTC 偏移（秒）。</p>
+<ul><li>参数 <code>result</code>：已解析的 TZif。</li><li>参数 <code>unixSeconds</code>：Unix 时点。</li><li>返回：生效类型的偏移；无类型可用返回 0。</li><li>说明：转换表按发生时刻升序：取最后一个 ≤ 时点的转换所属类型； 早于首个转换时用"第一个非 DST 类型"（没有则用类型 0）—— RFC 8536 §3.1 的规则。</li></ul>
+<h4 id="tziflayoutdesignationat方法"><code>TzifLayout::DesignationAt</code>（方法）</h4>
+<pre><code class="language-cpp">static String DesignationAt(const TzifResult&amp; result, Int64 unixSeconds)</code></pre>
+<p>查询某 Unix 时点的缩写。</p>
+<ul><li>参数 <code>result</code>：已解析的 TZif。</li><li>参数 <code>unixSeconds</code>：Unix 时点。</li><li>返回：生效类型的指定缩写；无类型可用返回空串。</li></ul>
+<h4 id="tziflayouttypeindexat方法"><code>TzifLayout::TypeIndexAt</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 TypeIndexAt(const TzifResult&amp; result, Int64 unixSeconds)</code></pre>
+<p>定位某 Unix 时点生效的类型下标。</p></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

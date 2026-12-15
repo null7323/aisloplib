@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html" class="active">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考">ASL API 参考</h1>
+<blockquote>自动生成：<code>python tools/ApiDocGen.py</code>。每个类型、方法、函数与公开字段 均从源码 XML 注释提取摘要、参数、返回值与说明。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>模块</td><td>59</td></tr>
+<tr><td>头文件</td><td>1445</td></tr>
+<tr><td>符号总数</td><td>42626</td></tr>
+<tr><td>已文档化</td><td>42626</td></tr>
+<tr><td>覆盖率</td><td>100.00%</td></tr>
+</tbody></table></div>
+<h2 id="模块索引">模块索引</h2>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th>头文件</th><th>类型</th><th>方法</th><th>字段</th><th>符号</th><th>覆盖率</th></tr></thead><tbody>
+<tr><td><a href="api-ASL.h.html">ASL.h</a></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100.00%</td></tr>
+<tr><td><a href="api-Agent.html">Agent</a></td><td>20</td><td>40</td><td>162</td><td>79</td><td>287</td><td>100.00%</td></tr>
+<tr><td><a href="api-Algorithms.html">Algorithms</a></td><td>170</td><td>240</td><td>1024</td><td>202</td><td>1485</td><td>100.00%</td></tr>
+<tr><td><a href="api-Bioinformatics.html">Bioinformatics</a></td><td>6</td><td>17</td><td>57</td><td>30</td><td>126</td><td>100.00%</td></tr>
+<tr><td><a href="api-Buffers.html">Buffers</a></td><td>26</td><td>51</td><td>455</td><td>15</td><td>527</td><td>100.00%</td></tr>
+<tr><td><a href="api-Caching.html">Caching</a></td><td>6</td><td>30</td><td>146</td><td>17</td><td>201</td><td>100.00%</td></tr>
+<tr><td><a href="api-Channels.html">Channels</a></td><td>3</td><td>14</td><td>59</td><td>18</td><td>95</td><td>100.00%</td></tr>
+<tr><td><a href="api-Cli.html">Cli</a></td><td>1</td><td>1</td><td>15</td><td>0</td><td>16</td><td>100.00%</td></tr>
+<tr><td><a href="api-CodeDom.html">CodeDom</a></td><td>18</td><td>83</td><td>300</td><td>71</td><td>502</td><td>100.00%</td></tr>
+<tr><td><a href="api-Collections.html">Collections</a></td><td>109</td><td>333</td><td>2202</td><td>67</td><td>2607</td><td>100.00%</td></tr>
+<tr><td><a href="api-ComponentModel.html">ComponentModel</a></td><td>6</td><td>40</td><td>178</td><td>16</td><td>234</td><td>100.00%</td></tr>
+<tr><td><a href="api-Compression.html">Compression</a></td><td>24</td><td>50</td><td>241</td><td>49</td><td>347</td><td>100.00%</td></tr>
+<tr><td><a href="api-Configuration.html">Configuration</a></td><td>7</td><td>30</td><td>171</td><td>24</td><td>245</td><td>100.00%</td></tr>
+<tr><td><a href="api-Core.html">Core</a></td><td>28</td><td>166</td><td>752</td><td>54</td><td>1171</td><td>100.00%</td></tr>
+<tr><td><a href="api-Cryptography.html">Cryptography</a></td><td>38</td><td>140</td><td>555</td><td>136</td><td>883</td><td>100.00%</td></tr>
+<tr><td><a href="api-Data.html">Data</a></td><td>9</td><td>76</td><td>597</td><td>51</td><td>802</td><td>100.00%</td></tr>
+<tr><td><a href="api-Decimal.h.html">Decimal.h</a></td><td>1</td><td>21</td><td>231</td><td>55</td><td>311</td><td>100.00%</td></tr>
+<tr><td><a href="api-Diagnostics.html">Diagnostics</a></td><td>20</td><td>108</td><td>511</td><td>134</td><td>816</td><td>100.00%</td></tr>
+<tr><td><a href="api-Drawing.html">Drawing</a></td><td>26</td><td>64</td><td>494</td><td>100</td><td>727</td><td>100.00%</td></tr>
+<tr><td><a href="api-Dynamic.html">Dynamic</a></td><td>3</td><td>11</td><td>76</td><td>1</td><td>95</td><td>100.00%</td></tr>
+<tr><td><a href="api-Emulation.html">Emulation</a></td><td>32</td><td>96</td><td>435</td><td>277</td><td>1037</td><td>100.00%</td></tr>
+<tr><td><a href="api-Extension.h.html">Extension.h</a></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100.00%</td></tr>
+<tr><td><a href="api-Formats.html">Formats</a></td><td>53</td><td>177</td><td>701</td><td>395</td><td>1452</td><td>100.00%</td></tr>
+<tr><td><a href="api-Geometry.html">Geometry</a></td><td>6</td><td>14</td><td>37</td><td>23</td><td>74</td><td>100.00%</td></tr>
+<tr><td><a href="api-Globalization.html">Globalization</a></td><td>17</td><td>42</td><td>196</td><td>105</td><td>375</td><td>100.00%</td></tr>
+<tr><td><a href="api-Graphics.html">Graphics</a></td><td>64</td><td>543</td><td>1757</td><td>1080</td><td>3568</td><td>100.00%</td></tr>
+<tr><td><a href="api-Gui.html">Gui</a></td><td>62</td><td>366</td><td>2952</td><td>1212</td><td>4684</td><td>100.00%</td></tr>
+<tr><td><a href="api-Hardware.html">Hardware</a></td><td>20</td><td>30</td><td>111</td><td>31</td><td>193</td><td>100.00%</td></tr>
+<tr><td><a href="api-IO.html">IO</a></td><td>47</td><td>202</td><td>1045</td><td>139</td><td>1499</td><td>100.00%</td></tr>
+<tr><td><a href="api-Imaging.html">Imaging</a></td><td>25</td><td>69</td><td>292</td><td>189</td><td>598</td><td>100.00%</td></tr>
+<tr><td><a href="api-Internal.html">Internal</a></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100.00%</td></tr>
+<tr><td><a href="api-Linq.html">Linq</a></td><td>4</td><td>21</td><td>182</td><td>11</td><td>239</td><td>100.00%</td></tr>
+<tr><td><a href="api-MachineLearning.html">MachineLearning</a></td><td>29</td><td>82</td><td>287</td><td>106</td><td>506</td><td>100.00%</td></tr>
+<tr><td><a href="api-Mathematics.html">Mathematics</a></td><td>100</td><td>366</td><td>2031</td><td>652</td><td>3103</td><td>100.00%</td></tr>
+<tr><td><a href="api-Media.html">Media</a></td><td>4</td><td>17</td><td>76</td><td>19</td><td>120</td><td>100.00%</td></tr>
+<tr><td><a href="api-Memory.html">Memory</a></td><td>13</td><td>89</td><td>395</td><td>106</td><td>590</td><td>100.00%</td></tr>
+<tr><td><a href="api-Microsoft.html">Microsoft</a></td><td>1</td><td>3</td><td>35</td><td>0</td><td>45</td><td>100.00%</td></tr>
+<tr><td><a href="api-Net.html">Net</a></td><td>81</td><td>299</td><td>1184</td><td>553</td><td>2472</td><td>100.00%</td></tr>
+<tr><td><a href="api-Network.html">Network</a></td><td>10</td><td>29</td><td>190</td><td>46</td><td>308</td><td>100.00%</td></tr>
+<tr><td><a href="api-Numerics.html">Numerics</a></td><td>52</td><td>69</td><td>548</td><td>69</td><td>696</td><td>100.00%</td></tr>
+<tr><td><a href="api-OSLibrary.html">OSLibrary</a></td><td>28</td><td>96</td><td>431</td><td>208</td><td>971</td><td>100.00%</td></tr>
+<tr><td><a href="api-Reactive.html">Reactive</a></td><td>4</td><td>48</td><td>174</td><td>20</td><td>242</td><td>100.00%</td></tr>
+<tr><td><a href="api-Reflection.html">Reflection</a></td><td>10</td><td>35</td><td>333</td><td>47</td><td>503</td><td>100.00%</td></tr>
+<tr><td><a href="api-Resources.html">Resources</a></td><td>2</td><td>6</td><td>46</td><td>1</td><td>53</td><td>100.00%</td></tr>
+<tr><td><a href="api-ReverseEngineering.html">ReverseEngineering</a></td><td>7</td><td>35</td><td>60</td><td>118</td><td>339</td><td>100.00%</td></tr>
+<tr><td><a href="api-Runtime.html">Runtime</a></td><td>24</td><td>91</td><td>634</td><td>16</td><td>793</td><td>100.00%</td></tr>
+<tr><td><a href="api-Scripting.html">Scripting</a></td><td>24</td><td>82</td><td>446</td><td>106</td><td>754</td><td>100.00%</td></tr>
+<tr><td><a href="api-Security.html">Security</a></td><td>10</td><td>41</td><td>280</td><td>17</td><td>396</td><td>100.00%</td></tr>
+<tr><td><a href="api-Serialization.html">Serialization</a></td><td>13</td><td>53</td><td>408</td><td>56</td><td>549</td><td>100.00%</td></tr>
+<tr><td><a href="api-ServiceProcess.html">ServiceProcess</a></td><td>2</td><td>11</td><td>35</td><td>12</td><td>81</td><td>100.00%</td></tr>
+<tr><td><a href="api-SignalProcessing.html">SignalProcessing</a></td><td>15</td><td>54</td><td>163</td><td>192</td><td>444</td><td>100.00%</td></tr>
+<tr><td><a href="api-String.h.html">String.h</a></td><td>1</td><td>50</td><td>327</td><td>2</td><td>379</td><td>100.00%</td></tr>
+<tr><td><a href="api-Text.html">Text</a></td><td>69</td><td>159</td><td>685</td><td>176</td><td>1122</td><td>100.00%</td></tr>
+<tr><td><a href="api-Threading.html">Threading</a></td><td>32</td><td>121</td><td>717</td><td>68</td><td>911</td><td>100.00%</td></tr>
+<tr><td><a href="api-Time.html">Time</a></td><td>20</td><td>51</td><td>508</td><td>88</td><td>665</td><td>100.00%</td></tr>
+<tr><td><a href="api-Timers.html">Timers</a></td><td>5</td><td>18</td><td>69</td><td>16</td><td>109</td><td>100.00%</td></tr>
+<tr><td><a href="api-Transactions.html">Transactions</a></td><td>4</td><td>37</td><td>155</td><td>16</td><td>252</td><td>100.00%</td></tr>
+<tr><td><a href="api-Utility.html">Utility</a></td><td>21</td><td>41</td><td>243</td><td>36</td><td>344</td><td>100.00%</td></tr>
+<tr><td><a href="api-Xml.html">Xml</a></td><td>10</td><td>74</td><td>437</td><td>50</td><td>683</td><td>100.00%</td></tr>
+</tbody></table></div>
+<h2 id="重新生成">重新生成</h2>
+<pre><code class="language-bash">python tools/ApiDocGen.py
+python Docs/build_site.py</code></pre></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脚本子系统 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html" class="active">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="脚本子系统">脚本子系统</h1>
+<p><code>ASL/Scripting</code> 提供：多种语言前端 → 字节码 → 虚拟机执行，以及宿主互操作与 WASM 支持。 设计目标是<strong>可嵌入、可缓存、零外部依赖</strong>。</p>
+<h2 id="1-支持的语言">1. 支持的语言</h2>
+<div class="table-wrap"><table><thead><tr><th><code>ScriptLanguage</code></th><th>说明</th></tr></thead><tbody>
+<tr><td><code>JavaScript</code></td><td>ES5 子集：函数、闭包、对象/数组、原型链、异常、<code>for-in</code>、位运算</td></tr>
+<tr><td><code>TypeScript</code></td><td>类型注解擦除 + 可选静态类型检查</td></tr>
+<tr><td><code>Lua</code></td><td>子集：表、元表、闭包、可变参数、位运算与幂运算</td></tr>
+<tr><td><code>Brainfuck</code></td><td>直接解释执行，<code>Run</code> 输出文本；<code>Compile</code> 会显式拒绝</td></tr>
+</tbody></table></div>
+<h2 id="2-最小示例">2. 最小示例</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Scripting/ScriptEngine.h&quot;
+
+using namespace ASL;
+using namespace ASL::Scripting;
+
+ScriptEngine engine;
+engine.SetGlobal(StringView(&quot;limit&quot;), ScriptValue::Number(3));
+
+ScriptResult result;
+if (!engine.Run(ScriptLanguage::JavaScript, StringView(
+        &quot;var sum = 0;&quot;
+        &quot;for (var i = 1; i &lt;= limit; i++) { sum += i; }&quot;
+        &quot;sum;&quot;), result))
+{
+    // result.Error 为诊断文本
+}
+const Float64 sum = result.Value.AsNumber();   // 6</code></pre>
+<ul><li><code>Compile</code> → <code>ScriptModule</code>：移植后可在不同全局变量下重复 <code>Execute</code>。</li><li><code>Run</code> = <code>Compile</code> + <code>Execute</code>。</li><li><code>InvokeByName(module, "main", result)</code>：调用脚本函数。</li><li><code>RunBrainfuck(program, input, result)</code>：带输入执行 BF，<code>result.Output</code> 为输出。</li></ul>
+<h2 id="3-宿主函数与互操作">3. 宿主函数与互操作</h2>
+<pre><code class="language-cpp">// 类型安全绑定：自动做参数个数检查与标量/容器转换
+auto add = HostBindings::BindFunction(+[](double a, double b) { return a + b; });
+engine.RegisterFunction(StringView(&quot;hostAdd&quot;), add);
+
+// 容器参数/返回：std::vector&lt;double&gt;、std::vector&lt;String&gt;
+auto total = HostBindings::BindFunction(&amp;SumNumbers);
+engine.RegisterFunction(StringView(&quot;sum&quot;), total);</code></pre>
+<p><code>Interop</code> 提供双向转换：</p>
+<div class="table-wrap"><table><thead><tr><th>方向</th><th>API</th></tr></thead><tbody>
+<tr><td>脚本数组 → <code>std::vector&lt;Float64&gt;</code></td><td><code>Interop::ToNumbers</code></td></tr>
+<tr><td><code>std::vector&lt;Float64&gt;</code> → 脚本数组</td><td><code>Interop::FromNumbers</code></td></tr>
+<tr><td>脚本数组 → <code>std::vector&lt;String&gt;</code></td><td><code>Interop::ToTexts</code></td></tr>
+<tr><td>脚本对象 → 键值对列表</td><td><code>Interop::ToFields</code></td></tr>
+<tr><td>字段列表 → 脚本对象</td><td><code>Interop::FromFields</code> / <code>FromNumberFields</code></td></tr>
+</tbody></table></div>
+<p>注意：<code>BindFunction</code> 的形参若写 <code>const std::vector&lt;T&gt;&amp;</code>，内部按 <code>decay_t</code> 判断与返回， 否则 <code>is_same</code> 分支不会命中且会返回悬挂引用——这条已在实现里处理。</p>
+<h2 id="4-字节码与虚拟机">4. 字节码与虚拟机</h2>
+<ul><li><code>Bytecode.h</code>：指令集、模块、常量池。</li><li><code>BytecodeVerifier</code>：加载前校验栈深度/跳转目标。</li><li><code>Optimizer</code> + <code>RegisterAllocator</code>：常量折叠、寄存器分配。</li><li><code>VirtualMachine</code>：解释执行，支持热路径统计（<code>HotPath</code>）。</li><li><code>BytecodeMetrics</code> / <code>Disassembler</code>：模块级度量与反汇编。</li><li><code>ChunkCompactor</code>：常量与指令压缩。</li></ul>
+<h2 id="5-事件循环promise-与定时">5. 事件循环、Promise 与定时</h2>
+<ul><li><code>EventLoop</code>：微任务/宏任务队列。</li><li><code>Promise</code>：then/catch 链。</li><li><code>CronBridge</code>：把 <code>Time</code> 的 Cron 表达式暴露给脚本。</li></ul>
+<h2 id="6-wasm">6. WASM</h2>
+<p><code>ASL/Scripting</code> 同时提供 WebAssembly 解释器（模块解析、验证、执行、内存/全局、 <code>call_indirect</code>、饱和截断、批量内存、<code>start</code> 与导出调用）。 它与 JS/Lua 字节码 VM 是两条独立路径，互不共享指令集。</p>
+<h2 id="7-互操作的安全边界">7. 互操作的安全边界</h2>
+<ul><li>脚本只能看到显式注册的宿主函数与全局变量。</li><li>每个宿主函数自行决定参数校验；<code>BindFunction</code> 会检查参数个数。</li><li>脚本数组/对象是运行时池中的句柄，宿主取用应通过 <code>Interop</code>，不要长期持有裸指针。</li><li>绑定到 GUI 的脚本回调必须考虑控件生命周期：<code>XamlBinding</code> 已接入 <code>Destroying</code>。</li></ul>
+<h2 id="8-内省与调试">8. 内省与调试</h2>
+<ul><li><code>ScriptEngine::Functions()</code> / <code>Globals()</code>（按版本命名）用于列出可调用项。</li><li><code>Disassembler::Dump(module)</code> 输出可读指令。</li><li><code>ScriptResult::Diagnostics</code> 保留编译期行列号与消息。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

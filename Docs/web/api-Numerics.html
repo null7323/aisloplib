@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Numerics · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html" class="active">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--numerics">ASL API 参考 · Numerics</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>52</td></tr>
+<tr><td>类型 / 别名</td><td>69</td></tr>
+<tr><td>方法 / 函数</td><td>548</td></tr>
+<tr><td>字段</td><td>69</td></tr>
+<tr><td>枚举值</td><td>10</td></tr>
+<tr><td>符号总数</td><td>696</td></tr>
+<tr><td>已文档化</td><td>696</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Numerics/AdaptiveThreshold.h</code></li><li><code>ASL/Numerics/BitOperations.h</code></li><li><code>ASL/Numerics/BitPackKernels.h</code></li><li><code>ASL/Numerics/BlockConvolution.h</code></li><li><code>ASL/Numerics/CannyKernels.h</code></li><li><code>ASL/Numerics/Complex.h</code></li><li><code>ASL/Numerics/ConnectedComponents.h</code></li><li><code>ASL/Numerics/Convolution.h</code></li><li><code>ASL/Numerics/DctKernels.h</code></li><li><code>ASL/Numerics/EdgeKernels.h</code></li><li><code>ASL/Numerics/FeatureScaler.h</code></li><li><code>ASL/Numerics/FftConvolution.h</code></li><li><code>ASL/Numerics/FftKernels.h</code></li><li><code>ASL/Numerics/FixedPoint.h</code></li><li><code>ASL/Numerics/Geometry.h</code></li><li><code>ASL/Numerics/HistogramKernels.h</code></li><li><code>ASL/Numerics/ImageFilters.h</code></li><li><code>ASL/Numerics/ImageKernels.h</code></li><li><code>ASL/Numerics/ImageProcessingFilter.h</code></li><li><code>ASL/Numerics/IntegralImage.h</code></li><li><code>ASL/Numerics/InterpolationKernels.h</code></li><li><code>ASL/Numerics/IntervalEnclosure.h</code></li><li><code>ASL/Numerics/LinearAlgebraKernels.h</code></li><li><code>ASL/Numerics/MatrixKernels.h</code></li><li><code>ASL/Numerics/MatrixMultiplyKernels.h</code></li><li><code>ASL/Numerics/MelFilterBank.h</code></li><li><code>ASL/Numerics/MfccKernels.h</code></li><li><code>ASL/Numerics/MorphologyKernels.h</code></li><li><code>ASL/Numerics/NoiseKernels.h</code></li><li><code>ASL/Numerics/NormalizationKernels.h</code></li><li><code>ASL/Numerics/NumericalMethods.h</code></li><li><code>ASL/Numerics/Numerics.h</code></li><li><code>ASL/Numerics/PitchKernels.h</code></li><li><code>ASL/Numerics/Polynomial.h</code></li><li><code>ASL/Numerics/PrefixScan.h</code></li><li><code>ASL/Numerics/QuantizeKernels.h</code></li><li><code>ASL/Numerics/RealFft.h</code></li><li><code>ASL/Numerics/ResampleKernels.h</code></li><li><code>ASL/Numerics/ReverseAutodiff.h</code></li><li><code>ASL/Numerics/RootFinding.h</code></li><li><code>ASL/Numerics/SignalKernels.h</code></li><li><code>ASL/Numerics/SignalStatsKernels.h</code></li><li><code>ASL/Numerics/SignalTransforms.h</code></li><li><code>ASL/Numerics/SimdLite.h</code></li><li><code>ASL/Numerics/SoaTransforms.h</code></li><li><code>ASL/Numerics/SparseKernels.h</code></li><li><code>ASL/Numerics/SpectrumKernels.h</code></li><li><code>ASL/Numerics/Statistics.h</code></li><li><code>ASL/Numerics/Stencil.h</code></li><li><code>ASL/Numerics/TransposeKernels.h</code></li><li><code>ASL/Numerics/VectorDistanceKernels.h</code></li><li><code>ASL/Numerics/WindowKernels.h</code></li></ul>
+<h2 id="asl-numerics-bitoperationsh">ASL/Numerics/BitOperations.h</h2>
+<h4 id="bitoperations类型"><code>BitOperations</code>（类型）</h4>
+<pre><code class="language-cpp">class BitOperations final {</code></pre>
+<p>类型 <code>BitOperations</code>：职责与用法见下列公开成员。</p>
+<h4 id="bitoperationspopcount方法"><code>BitOperations::PopCount</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 PopCount(UInt32 value) noexcept</code></pre>
+<p>移除 <code>PopCount</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationspopcount方法"><code>BitOperations::PopCount</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 PopCount(UInt64 value) noexcept</code></pre>
+<p>移除 <code>PopCount</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsleadingzerocount方法"><code>BitOperations::LeadingZeroCount</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 LeadingZeroCount(UInt32 value) noexcept</code></pre>
+<p>提供 <code>LeadingZeroCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsleadingzerocount方法"><code>BitOperations::LeadingZeroCount</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 LeadingZeroCount(UInt64 value) noexcept</code></pre>
+<p>提供 <code>LeadingZeroCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationstrailingzerocount方法"><code>BitOperations::TrailingZeroCount</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 TrailingZeroCount(UInt32 value) noexcept</code></pre>
+<p>提供 <code>TrailingZeroCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationstrailingzerocount方法"><code>BitOperations::TrailingZeroCount</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 TrailingZeroCount(UInt64 value) noexcept</code></pre>
+<p>提供 <code>TrailingZeroCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsrotateleft方法"><code>BitOperations::RotateLeft</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 RotateLeft(UInt32 value, Int32 offset) noexcept</code></pre>
+<p>提供 <code>RotateLeft</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsrotateleft方法"><code>BitOperations::RotateLeft</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 RotateLeft(UInt64 value, Int32 offset) noexcept</code></pre>
+<p>提供 <code>RotateLeft</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsrotateright方法"><code>BitOperations::RotateRight</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 RotateRight(UInt32 value, Int32 offset) noexcept</code></pre>
+<p>提供 <code>RotateRight</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsrotateright方法"><code>BitOperations::RotateRight</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 RotateRight(UInt64 value, Int32 offset) noexcept</code></pre>
+<p>提供 <code>RotateRight</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsispow2方法"><code>BitOperations::IsPow2</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsPow2(UInt32 value) noexcept</code></pre>
+<p>判断 <code>IsPow2</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="bitoperationsispow2方法"><code>BitOperations::IsPow2</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsPow2(UInt64 value) noexcept</code></pre>
+<p>判断 <code>IsPow2</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="bitoperationslog2方法"><code>BitOperations::Log2</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Log2(UInt32 value) noexcept</code></pre>
+<p>最高有效位下标；0 返回 0（与 .NET 一致）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="bitoperationslog2方法"><code>BitOperations::Log2</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Log2(UInt64 value) noexcept</code></pre>
+<p>提供 <code>Log2</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsrounduptopowerof2方法"><code>BitOperations::RoundUpToPowerOf2</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 RoundUpToPowerOf2(UInt32 value) noexcept</code></pre>
+<p>向上取整到 2 的幂（0 → 1）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsrounduptopowerof2方法"><code>BitOperations::RoundUpToPowerOf2</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 RoundUpToPowerOf2(UInt64 value) noexcept</code></pre>
+<p>提供 <code>RoundUpToPowerOf2</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsbitlength方法"><code>BitOperations::BitLength</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BitLength(UInt32 value) noexcept</code></pre>
+<p>返回表示 value 所需的最少位数（0 → 0；对应 C++20 <code>std::bit_width</code> / Boost.Core <code>bit_width</code>）。</p>
+<ul><li>参数 <code>value</code>：待测量的无符号整数。</li><li>返回：最高有效位下标加一；value 为 0 时返回 0。</li></ul>
+<h4 id="bitoperationsbitlength方法"><code>BitOperations::BitLength</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BitLength(UInt64 value) noexcept</code></pre>
+<p>返回表示 value 所需的最少位数（0 → 0；对应 C++20 <code>std::bit_width</code> / Boost.Core <code>bit_width</code>）。</p>
+<ul><li>参数 <code>value</code>：待测量的无符号整数。</li><li>返回：最高有效位下标加一；value 为 0 时返回 0。</li></ul>
+<h4 id="bitoperationsresetlowestsetbit方法"><code>BitOperations::ResetLowestSetBit</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ResetLowestSetBit(UInt32 value) noexcept</code></pre>
+<p>清除最低位的 1（Boost.Core <code>boost::core::reset_lowest_set_bit</code> 风格）；0 保持为 0。</p>
+<ul><li>参数 <code>value</code>：待处理的无符号整数。</li><li>返回：清掉最低位 1 之后的值。</li></ul>
+<h4 id="bitoperationsresetlowestsetbit方法"><code>BitOperations::ResetLowestSetBit</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ResetLowestSetBit(UInt64 value) noexcept</code></pre>
+<p>清除最低位的 1（Boost.Core <code>boost::core::reset_lowest_set_bit</code> 风格）；0 保持为 0。</p>
+<ul><li>参数 <code>value</code>：待处理的无符号整数。</li><li>返回：清掉最低位 1 之后的值。</li></ul>
+<h4 id="bitoperationscrc32c方法"><code>BitOperations::Crc32C</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32C(UInt32 crc, Byte data) noexcept</code></pre>
+<p>对应 .NET 10 <code>System.Numerics.BitOperations.Crc32C(uint, byte)</code>。</p>
+<ul><li>参数 <code>crc</code>：上一段数据的 CRC32C 累积值（不做初始/末尾取反）。</li><li>参数 <code>data</code>：参与计算的 1 字节数据。</li><li>返回：新的 CRC32C 累积值。</li></ul>
+<h4 id="bitoperationscrc32c方法"><code>BitOperations::Crc32C</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32C(UInt32 crc, UInt16 data) noexcept</code></pre>
+<p>对应 .NET 10 <code>System.Numerics.BitOperations.Crc32C(uint, ushort)</code>（小端逐字节）。</p>
+<ul><li>参数 <code>crc</code>：上一段数据的 CRC32C 累积值。</li><li>参数 <code>data</code>：参与计算的 2 字节数据。</li><li>返回：新的 CRC32C 累积值。</li></ul>
+<h4 id="bitoperationscrc32c方法"><code>BitOperations::Crc32C</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32C(UInt32 crc, UInt32 data) noexcept</code></pre>
+<p>对应 .NET 10 <code>System.Numerics.BitOperations.Crc32C(uint, uint)</code>（小端逐字节）。</p>
+<ul><li>参数 <code>crc</code>：上一段数据的 CRC32C 累积值。</li><li>参数 <code>data</code>：参与计算的 4 字节数据。</li><li>返回：新的 CRC32C 累积值。</li></ul>
+<h4 id="bitoperationscrc32c方法"><code>BitOperations::Crc32C</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32C(UInt32 crc, UInt64 data) noexcept</code></pre>
+<p>对应 .NET 10 <code>System.Numerics.BitOperations.Crc32C(uint, ulong)</code>（小端逐字节）。</p>
+<ul><li>参数 <code>crc</code>：上一段数据的 CRC32C 累积值。</li><li>参数 <code>data</code>：参与计算的 8 字节数据。</li><li>返回：新的 CRC32C 累积值。</li></ul>
+<h4 id="bitoperationscrc32cbyte方法"><code>BitOperations::Crc32CByte</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32CByte(UInt32 crc, Byte value) noexcept</code></pre>
+<p>无分支的反射 CRC32C 多项式（0x82F63B78）单字节推进。</p>
+<ul><li>参数 <code>crc</code>：当前累积值。</li><li>参数 <code>value</code>：当前字节。</li><li>返回：推进后的累积值。</li></ul>
+<h4 id="bitoperationscrc32cbytes方法"><code>BitOperations::Crc32CBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32CBytes(UInt32 crc, UInt64 data, Int32 byteCount) noexcept</code></pre>
+<p>按小端字节序推进指定字节数（与硬件 CRC32C 指令的增量语义一致）。</p>
+<ul><li>参数 <code>crc</code>：当前累积值。</li><li>参数 <code>data</code>：待处理数据，低字节在前。</li><li>参数 <code>byteCount</code>：要处理的字节数。</li><li>返回：推进后的累积值。</li></ul>
+<h4 id="bitoperationsbigmul方法"><code>BitOperations::BigMul</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 BigMul(UInt32 left, UInt32 right) noexcept</code></pre>
+<p>无符号 32×32 → 64 位乘法</p>
+<ul><li>参数 <code>left</code>：其类型与用途由方法签名决定。</li><li>参数 <code>right</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="bitoperationsbigmul方法"><code>BitOperations::BigMul</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 BigMul(UInt64 left, UInt64 right, UInt64&amp; high) noexcept</code></pre>
+<p>无符号 64×64 → 128 位乘法，高位通过 high 返回</p>
+<ul><li>参数 <code>left</code>：其类型与用途由方法签名决定。</li><li>参数 <code>right</code>：其类型与用途由方法签名决定。</li><li>参数 <code>high</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-numerics-complexh">ASL/Numerics/Complex.h</h2>
+<h4 id="complex类型"><code>Complex</code>（类型）</h4>
+<pre><code class="language-cpp">struct Complex {</code></pre>
+<p>类型 <code>Complex</code>：职责与用法见下列公开成员。</p>
+<h4 id="complexreal字段"><code>Complex::Real</code>（字段）</h4>
+<pre><code class="language-cpp">double Real</code></pre>
+<p>保存 <code>Real</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="compleximaginary字段"><code>Complex::Imaginary</code>（字段）</h4>
+<pre><code class="language-cpp">double Imaginary</code></pre>
+<p>保存 <code>Imaginary</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="complexcomplex方法"><code>Complex::Complex</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Complex() noexcept : Real(0.0) , Imaginary(0.0)</code></pre>
+<p>提供 <code>Complex</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexcomplex方法"><code>Complex::Complex</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Complex(double real, double imaginary) noexcept : Real(real) , Imaginary(imaginary)</code></pre>
+<p>提供 <code>Complex</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>real</code>：其类型与用途由方法签名决定。</li><li>参数 <code>imaginary</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexzero方法"><code>Complex::Zero</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Complex Zero() noexcept</code></pre>
+<p>提供 <code>Zero</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexone方法"><code>Complex::One</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Complex One() noexcept</code></pre>
+<p>提供 <code>One</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compleximaginaryone方法"><code>Complex::ImaginaryOne</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Complex ImaginaryOne() noexcept</code></pre>
+<p>提供 <code>ImaginaryOne</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexfrompolarcoordinates方法"><code>Complex::FromPolarCoordinates</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex FromPolarCoordinates(double magnitude, double phase)</code></pre>
+<p>从输入构造或解析出 <code>FromPolarCoordinates</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>magnitude</code>：其类型与用途由方法签名决定。</li><li>参数 <code>phase</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexmagnitude方法"><code>Complex::Magnitude</code>（方法）</h4>
+<pre><code class="language-cpp">double Magnitude() const</code></pre>
+<p>提供 <code>Magnitude</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexphase方法"><code>Complex::Phase</code>（方法）</h4>
+<pre><code class="language-cpp">double Phase() const</code></pre>
+<p>提供 <code>Phase</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexconjugate方法"><code>Complex::Conjugate</code>（方法）</h4>
+<pre><code class="language-cpp">Complex Conjugate() const</code></pre>
+<p>提供 <code>Conjugate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexnegate方法"><code>Complex::Negate</code>（方法）</h4>
+<pre><code class="language-cpp">Complex Negate() const</code></pre>
+<p>提供 <code>Negate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexreciprocal方法"><code>Complex::Reciprocal</code>（方法）</h4>
+<pre><code class="language-cpp">Complex Reciprocal() const</code></pre>
+<p>提供 <code>Reciprocal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex operator+(const Complex&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex operator-(const Complex&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex operator*(const Complex&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex operator/(const Complex&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex operator-() const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex&amp; operator+=(const Complex&amp; other)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex&amp; operator-=(const Complex&amp; other)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex&amp; operator*=(const Complex&amp; other)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Complex&amp; operator/=(const Complex&amp; other)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const Complex&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexoperator方法"><code>Complex::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const Complex&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="complexabs方法"><code>Complex::Abs</code>（方法）</h4>
+<pre><code class="language-cpp">static double Abs(const Complex&amp; value)</code></pre>
+<p>提供 <code>Abs</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexexp方法"><code>Complex::Exp</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Exp(const Complex&amp; value)</code></pre>
+<p>提供 <code>Exp</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexlog方法"><code>Complex::Log</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Log(const Complex&amp; value)</code></pre>
+<p>输出 <code>Log</code> 对应的日志级别消息。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexlog10方法"><code>Complex::Log10</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Log10(const Complex&amp; value)</code></pre>
+<p>提供 <code>Log10</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexsqrt方法"><code>Complex::Sqrt</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Sqrt(const Complex&amp; value)</code></pre>
+<p>提供 <code>Sqrt</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexpow方法"><code>Complex::Pow</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Pow(const Complex&amp; value, const Complex&amp; exponent)</code></pre>
+<p>提供 <code>Pow</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>exponent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexsin方法"><code>Complex::Sin</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Sin(const Complex&amp; value)</code></pre>
+<p>提供 <code>Sin</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexcos方法"><code>Complex::Cos</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Cos(const Complex&amp; value)</code></pre>
+<p>提供 <code>Cos</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complextan方法"><code>Complex::Tan</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Tan(const Complex&amp; value)</code></pre>
+<p>提供 <code>Tan</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexsinh方法"><code>Complex::Sinh</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Sinh(const Complex&amp; value)</code></pre>
+<p>双曲正弦 sinh(z) = (e^z − e^−z)/2（对应 <code>Complex.Sinh</code>）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexcosh方法"><code>Complex::Cosh</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Cosh(const Complex&amp; value)</code></pre>
+<p>双曲余弦 cosh(z) = (e^z + e^−z)/2（对应 <code>Complex.Cosh</code>）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complextanh方法"><code>Complex::Tanh</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Tanh(const Complex&amp; value)</code></pre>
+<p>双曲正切 tanh(z) = sinh(z)/cosh(z)（对应 <code>Complex.Tanh</code>）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexasin方法"><code>Complex::Asin</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Asin(const Complex&amp; value)</code></pre>
+<p>反正弦 asin(z) = −i·log(iz + √(1 − z²))（对应 <code>Complex.Asin</code>）。 与 .NET 的差异：.NET 对实部在 [−1,1] 之外的<strong>实参</strong>直接返回 NaN， 这里给出数学上正确的复数值（与 Python cmath 一致）。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexacos方法"><code>Complex::Acos</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Acos(const Complex&amp; value)</code></pre>
+<p>反余弦 acos(z) = π/2 − asin(z)（对应 <code>Complex.Acos</code>）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexatan方法"><code>Complex::Atan</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex Atan(const Complex&amp; value)</code></pre>
+<p>反正切 atan(z) = (i/2)·(log(1 − iz) − log(1 + iz))（对应 <code>Complex.Atan</code>）。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexisnan方法"><code>Complex::IsNaN</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNaN() const noexcept</code></pre>
+<p>任一分量是否为 NaN（对应 <code>Complex.IsNaN</code>）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexisinfinity方法"><code>Complex::IsInfinity</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInfinity() const noexcept</code></pre>
+<p>任一分量是否为无穷（对应 <code>Complex.IsInfinity</code>）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complexisfinite方法"><code>Complex::IsFinite</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFinite() const noexcept</code></pre>
+<p>两个分量是否都是有限值（对应 <code>Complex.IsFinite</code>）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complextostd方法"><code>Complex::ToStd</code>（方法）</h4>
+<pre><code class="language-cpp">std::complex&lt;double&gt; ToStd() const</code></pre>
+<p>提供 <code>ToStd</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="complexfromstd方法"><code>Complex::FromStd</code>（方法）</h4>
+<pre><code class="language-cpp">static Complex FromStd(const std::complex&lt;double&gt;&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromStd</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="complextostring方法"><code>Complex::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h2 id="asl-numerics-convolutionh">ASL/Numerics/Convolution.h</h2>
+<h4 id="convolution类型"><code>Convolution</code>（类型）</h4>
+<pre><code class="language-cpp">class Convolution final {</code></pre>
+<p>卷积内核（零填充、同尺寸输出）。</p>
+<h4 id="convolutionsimdavailable方法"><code>Convolution::SimdAvailable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SimdAvailable() noexcept</code></pre>
+<p>是否启用 SSE2 一维卷积路径。</p>
+<h4 id="convolutionconvolve1d方法"><code>Convolution::Convolve1D</code>（方法）</h4>
+<pre><code class="language-cpp">static void Convolve1D(const Float32* input, SizeType count, const Float32* kernel, SizeType kernelSize, Float32* output) noexcept</code></pre>
+<p>一维卷积（标量）。</p>
+<h4 id="convolutionconvolve1dsimd方法"><code>Convolution::Convolve1DSimd</code>（方法）</h4>
+<pre><code class="language-cpp">static void Convolve1DSimd(const Float32* input, SizeType count, const Float32* kernel, SizeType kernelSize, Float32* output) noexcept</code></pre>
+<p>一维卷积（SSE2 加速，尾部与边界自动回退标量）。</p>
+<h4 id="convolutionconvolve2d方法"><code>Convolution::Convolve2D</code>（方法）</h4>
+<pre><code class="language-cpp">static void Convolve2D(const Float32* input, SizeType width, SizeType height, const Float32* kernel, SizeType kernelWidth, SizeType kernelHeight, Float32* output) noexcept</code></pre>
+<p>二维直接卷积（任意核）。</p>
+<h4 id="convolutionconvolve2dseparable方法"><code>Convolution::Convolve2DSeparable</code>（方法）</h4>
+<pre><code class="language-cpp">static void Convolve2DSeparable(const Float32* input, SizeType width, SizeType height, const Float32* rowKernel, SizeType rowSize, const Float32* columnKernel, SizeType columnSize, Float32* output)</code></pre>
+<p>可分离二维卷积：先横向 rowKernel，再纵向 columnKernel。</p>
+<ul><li>说明：结果等价于用 outer(rowKernel, columnKernel) 做二维直接卷积（zero padding、 中心取 size/2）。内部临时图按 width×height 申请一次。</li></ul>
+<h4 id="convolutionboxblur2d方法"><code>Convolution::BoxBlur2D</code>（方法）</h4>
+<pre><code class="language-cpp">static void BoxBlur2D(const Float32* input, SizeType width, SizeType height, UInt32 radius, Float32* output)</code></pre>
+<p>盒式模糊：窗口半径 radius，边界按可用像素数取平均。</p>
+<ul><li>说明：积分图实现，复杂度 O(width×height)，与半径无关。</li></ul>
+<h2 id="asl-numerics-fixedpointh">ASL/Numerics/FixedPoint.h</h2>
+<h4 id="fixedpoint类型"><code>FixedPoint</code>（类型）</h4>
+<pre><code class="language-cpp">class FixedPoint final {</code></pre>
+<p>Q 格式定点数。</p>
+<ul><li>类型参数 <code>Storage</code>：底层整数类型（通常 Int64）。</li><li>类型参数 <code>FractionBits</code>：小数位数。</li></ul>
+<h4 id="fixedpointstoragetype别名"><code>FixedPoint::StorageType</code>（别名）</h4>
+<pre><code class="language-cpp">using StorageType = Storage</code></pre>
+<p>底层存储类型。</p>
+<h4 id="fixedpointfraction字段"><code>FixedPoint::Fraction</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Int32 Fraction = FractionBits</code></pre>
+<p>小数位数。</p>
+<h4 id="fixedpointhalf字段"><code>FixedPoint::Half</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Storage Half = One &gt;&gt; 1</code></pre>
+<p>半个 1.0，用于四舍五入。</p>
+<h4 id="fixedpointfixedpoint方法"><code>FixedPoint::FixedPoint</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint()</code></pre>
+<p>零值。</p>
+<h4 id="fixedpointfromraw方法"><code>FixedPoint::FromRaw</code>（方法）</h4>
+<pre><code class="language-cpp">static FixedPoint FromRaw(Storage value) noexcept</code></pre>
+<p>从原始缩放值构造。</p>
+<ul><li>参数 <code>value</code>：缩放值。</li><li>返回：定点数。</li></ul>
+<h4 id="fixedpointfrominteger方法"><code>FixedPoint::FromInteger</code>（方法）</h4>
+<pre><code class="language-cpp">static FixedPoint FromInteger(Int64 value) noexcept</code></pre>
+<p>从整数构造（精确）。</p>
+<ul><li>参数 <code>value</code>：整数。</li><li>返回：定点数。</li></ul>
+<h4 id="fixedpointfromdouble方法"><code>FixedPoint::FromDouble</code>（方法）</h4>
+<pre><code class="language-cpp">static FixedPoint FromDouble(double value) noexcept</code></pre>
+<p>从浮点构造（四舍五入到最近的缩放值）。</p>
+<ul><li>参数 <code>value</code>：浮点值。</li><li>返回：定点数。</li></ul>
+<h4 id="fixedpointtryparse方法"><code>FixedPoint::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, FixedPoint&amp; value)</code></pre>
+<p>从形如 <code>-12.5</code> 的十进制文本解析。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>参数 <code>value</code>：输出。</li><li>返回：解析失败时 false。</li></ul>
+<h4 id="fixedpointraw方法"><code>FixedPoint::Raw</code>（方法）</h4>
+<pre><code class="language-cpp">Storage Raw() const noexcept</code></pre>
+<p>原始缩放值。</p>
+<ul><li>返回：缩放值。</li></ul>
+<h4 id="fixedpointtodouble方法"><code>FixedPoint::ToDouble</code>（方法）</h4>
+<pre><code class="language-cpp">double ToDouble() const noexcept</code></pre>
+<p>转成 double（可能丢精度）。</p>
+<ul><li>返回：浮点值。</li></ul>
+<h4 id="fixedpointtointeger方法"><code>FixedPoint::ToInteger</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 ToInteger() const noexcept</code></pre>
+<p>转成整数（四舍五入到最近）。</p>
+<ul><li>返回：整数部分。</li></ul>
+<h4 id="fixedpointtostring方法"><code>FixedPoint::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString(Int32 decimals = 4) const</code></pre>
+<p>按指定小数位输出十进制文本（四舍五入）。</p>
+<ul><li>参数 <code>decimals</code>：小数位数，0 表示只输出整数。</li><li>返回：形如 <code>-12.50</code> 的文本。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint operator-() const noexcept</code></pre>
+<p>取负；最小值取负饱和到最大值（避免有符号溢出）。</p>
+<ul><li>返回：相反数。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint operator+(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>加法（精确）。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：和。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint operator-(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>减法（精确）。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：差。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint operator*(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>乘法（一次舍入）。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：积。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint operator/(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>除法（一次舍入）。除数为零时返回零。</p>
+<ul><li>参数 <code>other</code>：除数。</li><li>返回：商。</li></ul>
+<h4 id="fixedpointsaturatingadd方法"><code>FixedPoint::SaturatingAdd</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint SaturatingAdd(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>饱和加法：溢出时夹到可表示的最大值 / 最小值。</p>
+<ul><li>参数 <code>other</code>：加数。</li><li>返回：和，溢出时饱和。</li></ul>
+<h4 id="fixedpointsaturatingsub方法"><code>FixedPoint::SaturatingSub</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint SaturatingSub(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>饱和减法：溢出时夹到可表示的最大值 / 最小值。</p>
+<ul><li>参数 <code>other</code>：减数。</li><li>返回：差，溢出时饱和。</li></ul>
+<h4 id="fixedpointsaturatingmul方法"><code>FixedPoint::SaturatingMul</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint SaturatingMul(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>饱和乘法：真实值超出可表示范围时夹到端点。</p>
+<ul><li>参数 <code>other</code>：乘数。</li><li>返回：积，溢出时饱和。</li></ul>
+<h4 id="fixedpointissaturated方法"><code>FixedPoint::IsSaturated</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSaturated() const noexcept</code></pre>
+<p>是否处于可表示范围的端点（用于判断上一次运算是否饱和）。</p>
+<ul><li>返回：缩放值等于最大或最小时 true。</li></ul>
+<h4 id="fixedpointsaturatingnegate方法"><code>FixedPoint::SaturatingNegate</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint SaturatingNegate() const noexcept</code></pre>
+<p>取负，最小值取负时饱和到最大值。</p>
+<ul><li>返回：相反数。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint&amp; operator+=(const FixedPoint&amp; other) noexcept</code></pre>
+<p>复合赋值加法。</p>
+<ul><li>参数 <code>other</code>：加数。</li><li>返回：自身引用。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint&amp; operator-=(const FixedPoint&amp; other) noexcept</code></pre>
+<p>复合赋值减法。</p>
+<ul><li>参数 <code>other</code>：减数。</li><li>返回：自身引用。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint&amp; operator*=(const FixedPoint&amp; other) noexcept</code></pre>
+<p>复合赋值乘法。</p>
+<ul><li>参数 <code>other</code>：乘数。</li><li>返回：自身引用。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint&amp; operator/=(const FixedPoint&amp; other) noexcept</code></pre>
+<p>复合赋值除法。</p>
+<ul><li>参数 <code>other</code>：除数。</li><li>返回：自身引用。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>相等比较（按缩放值）。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：相等时 true。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>不等比较。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：不等时 true。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator&lt;(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>小于比较。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：小于时 true。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator&lt;=(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>小于等于比较。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：小于等于时 true。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator&gt;(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>大于比较。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：大于时 true。</li></ul>
+<h4 id="fixedpointoperator方法"><code>FixedPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator&gt;=(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>大于等于比较。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：大于等于时 true。</li></ul>
+<h4 id="fixedpointiszero方法"><code>FixedPoint::IsZero</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsZero() const noexcept</code></pre>
+<p>是否为零。</p>
+<ul><li>返回：为零时 true。</li></ul>
+<h4 id="fixedpointabs方法"><code>FixedPoint::Abs</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint Abs() const noexcept</code></pre>
+<p>取绝对值。</p>
+<ul><li>返回：绝对值。</li></ul>
+<h4 id="fixedpointmin方法"><code>FixedPoint::Min</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint Min(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>最小 / 最大。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：较小者。</li></ul>
+<h4 id="fixedpointmax方法"><code>FixedPoint::Max</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint Max(const FixedPoint&amp; other) const noexcept</code></pre>
+<p>取较大者。</p>
+<ul><li>参数 <code>other</code>：另一个定点数。</li><li>返回：较大者。</li></ul>
+<h4 id="fixedpointclamp方法"><code>FixedPoint::Clamp</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint Clamp(const FixedPoint&amp; low, const FixedPoint&amp; high) const noexcept</code></pre>
+<p>限制到区间 [low, high]。</p>
+<ul><li>参数 <code>low</code>：下界。</li><li>参数 <code>high</code>：上界。</li><li>返回：夹取后的值。</li></ul>
+<h4 id="fixedpointround方法"><code>FixedPoint::Round</code>（方法）</h4>
+<pre><code class="language-cpp">FixedPoint Round(Int32 decimals) const noexcept</code></pre>
+<p>四舍五入到指定<strong>十进制</strong>小数位（返回新的定点数）。</p>
+<ul><li>参数 <code>decimals</code>：保留的小数位。</li><li>返回：舍入后的值。</li></ul>
+<h4 id="q16_16别名"><code>Q16_16</code>（别名）</h4>
+<pre><code class="language-cpp">using Q16_16 = FixedPoint&lt;Int64, 16&gt;</code></pre>
+<p>常用的 Q16.16。</p>
+<h4 id="q32_32别名"><code>Q32_32</code>（别名）</h4>
+<pre><code class="language-cpp">using Q32_32 = FixedPoint&lt;Int64, 32&gt;</code></pre>
+<p>常用的 Q32.32（范围小、精度高）。</p>
+<h4 id="q8_24别名"><code>Q8_24</code>（别名）</h4>
+<pre><code class="language-cpp">using Q8_24 = FixedPoint&lt;Int32, 24&gt;</code></pre>
+<p>Q8.24，适合音频样本。</p>
+<h2 id="asl-numerics-geometryh">ASL/Numerics/Geometry.h</h2>
+<h4 id="vector2类型"><code>Vector2</code>（类型）</h4>
+<pre><code class="language-cpp">struct Vector2 {</code></pre>
+<p>类型 <code>Vector2</code>：职责与用法见下列公开成员。</p>
+<h4 id="vector2x字段"><code>Vector2::X</code>（字段）</h4>
+<pre><code class="language-cpp">float X</code></pre>
+<p>向量在 X 轴（水平方向）上的分量，单精度浮点；坐标系为库的默认二维笛卡尔系。</p>
+<h4 id="vector2y字段"><code>Vector2::Y</code>（字段）</h4>
+<pre><code class="language-cpp">float Y</code></pre>
+<p>向量在 Y 轴（垂直方向）上的分量，单精度浮点。</p>
+<h4 id="vector2vector2方法"><code>Vector2::Vector2</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Vector2() noexcept : X(0.0f), Y(0.0f)</code></pre>
+<p>构造零向量 (0, 0)。各分量确定为零，可作为累加初值或空位置使用；constexpr，可在编译期构造。</p>
+<h4 id="vector2vector2方法"><code>Vector2::Vector2</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Vector2(float x, float y) noexcept : X(x), Y(y)</code></pre>
+<p>用给定的 X、Y 分量构造二维向量，分量即笛卡尔坐标，无单位约束（由调用方约定是位置、方向还是纹理坐标）。</p>
+<ul><li>参数 <code>x</code>：X 轴分量，可为任意有限或无穷浮点值。</li><li>参数 <code>y</code>：Y 轴分量，可为任意有限或无穷浮点值。</li></ul>
+<h4 id="vector2zero方法"><code>Vector2::Zero</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector2 Zero() noexcept</code></pre>
+<p>返回零向量 (0, 0)，各分量皆为零；常作为归一化失败时的退化返回值。</p>
+<ul><li>返回：分量为 (0, 0) 的常量向量。</li></ul>
+<h4 id="vector2one方法"><code>Vector2::One</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector2 One() noexcept</code></pre>
+<p>返回各分量均为 1 的向量 (1, 1)，常用于按分量缩放的乘数。</p>
+<ul><li>返回：分量为 (1, 1) 的常量向量。</li></ul>
+<h4 id="vector2unitx方法"><code>Vector2::UnitX</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector2 UnitX() noexcept</code></pre>
+<p>返回 X 轴单位向量 (1, 0)，长度为 1，可作为水平基向量。</p>
+<ul><li>返回：分量为 (1, 0) 的常量单位向量。</li></ul>
+<h4 id="vector2unity方法"><code>Vector2::UnitY</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector2 UnitY() noexcept</code></pre>
+<p>返回 Y 轴单位向量 (0, 1)，长度为 1，可作为垂直基向量。</p>
+<ul><li>返回：分量为 (0, 1) 的常量单位向量。</li></ul>
+<h4 id="vector2lengthsquared方法"><code>Vector2::LengthSquared</code>（方法）</h4>
+<pre><code class="language-cpp">float LengthSquared() const noexcept</code></pre>
+<p>返回向量长度的平方（X²+Y²），避免开方，常用于距离比较与规范化前的判定。退化情形：零向量返回 0。</p>
+<ul><li>返回：非负的长度平方；零向量为 0，溢出时为无穷大。</li></ul>
+<h4 id="vector2length方法"><code>Vector2::Length</code>（方法）</h4>
+<pre><code class="language-cpp">float Length() const noexcept</code></pre>
+<p>返回欧几里得长度 √(X²+Y²)，采用标准 sqrt。退化情形：零向量长度为 0。</p>
+<ul><li>返回：非负长度；零向量返回 0。</li></ul>
+<h4 id="vector2dot方法"><code>Vector2::Dot</code>（方法）</h4>
+<pre><code class="language-cpp">static float Dot(const Vector2&amp; left, const Vector2&amp; right) noexcept</code></pre>
+<p>计算两个二维向量的点积（内积），结果等于两者长度乘积再乘夹角余弦。几何上可用于判断垂直（点积为 0）与同向/反向。</p>
+<ul><li>参数 <code>left</code>：第一个向量，可为任意方向。</li><li>参数 <code>right</code>：第二个向量，可为任意方向。</li><li>返回：点积标量：大于 0 表示夹角小于 90°，等于 0 表示垂直，小于 0 表示夹角大于 90°。</li></ul>
+<h4 id="vector2distance方法"><code>Vector2::Distance</code>（方法）</h4>
+<pre><code class="language-cpp">static float Distance(const Vector2&amp; left, const Vector2&amp; right) noexcept</code></pre>
+<p>计算两点之间的欧几里得距离，等价于 (left-right) 的长度。适合需要真实距离（含开方）的场合。</p>
+<ul><li>参数 <code>left</code>：第一个点的坐标。</li><li>参数 <code>right</code>：第二个点的坐标。</li><li>返回：非负距离；两点重合时为 0。若只想比较远近应使用 DistanceSquared 避免开方。</li></ul>
+<h4 id="vector2distancesquared方法"><code>Vector2::DistanceSquared</code>（方法）</h4>
+<pre><code class="language-cpp">static float DistanceSquared(const Vector2&amp; left, const Vector2&amp; right) noexcept</code></pre>
+<p>返回两点间距离的平方，避免开方运算。用于距离排序、半径比较等只需相对大小的场景。</p>
+<ul><li>参数 <code>left</code>：第一个点的坐标。</li><li>参数 <code>right</code>：第二个点的坐标。</li><li>返回：非负的距离平方；两点重合时为 0。</li></ul>
+<h4 id="vector2normalize方法"><code>Vector2::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">Vector2 Normalize() const noexcept</code></pre>
+<p>把向量归一化为长度 1 的单位向量，保持方向不变。退化情形：零向量无法定义方向，返回 Zero() 而非除零。</p>
+<ul><li>返回：单位向量；若原向量长度为 0 则返回零向量 (0, 0)。</li></ul>
+<h4 id="vector2lerp方法"><code>Vector2::Lerp</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector2 Lerp(const Vector2&amp; a, const Vector2&amp; b, float amount) noexcept</code></pre>
+<p>按分量在两向量之间做线性插值（a + (b-a)*amount）。amount 为 0 精确返回 a，为 1 精确返回 b，中间值按比例混合；不做夹取，超出范围会外插。</p>
+<ul><li>参数 <code>a</code>：插值起点，对应 amount=0。</li><li>参数 <code>b</code>：插值终点，对应 amount=1。</li><li>参数 <code>amount</code>：插值权重，通常在 [0, 1] 内；可超出以实现外插。</li><li>返回：各分量分别插值得到的向量。</li></ul>
+<h4 id="vector2min方法"><code>Vector2::Min</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector2 Min(const Vector2&amp; a, const Vector2&amp; b) noexcept</code></pre>
+<p>对两个向量逐分量取较小值，用于把点限制在矩形区域的左下边界。</p>
+<ul><li>参数 <code>a</code>：第一个向量。</li><li>参数 <code>b</code>：第二个向量。</li><li>返回：各分量均为两者对应分量较小者的向量。</li></ul>
+<h4 id="vector2max方法"><code>Vector2::Max</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector2 Max(const Vector2&amp; a, const Vector2&amp; b) noexcept</code></pre>
+<p>对两个向量逐分量取较大值，用于把点限制在矩形区域的右上边界。</p>
+<ul><li>参数 <code>a</code>：第一个向量。</li><li>参数 <code>b</code>：第二个向量。</li><li>返回：各分量均为两者对应分量较大者的向量。</li></ul>
+<h4 id="vector2abs方法"><code>Vector2::Abs</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector2 Abs(const Vector2&amp; value) noexcept</code></pre>
+<p>对向量各分量取绝对值，常用于求包围盒尺寸或忽略符号的差异度量。</p>
+<ul><li>参数 <code>value</code>：输入向量，分量可为负。</li><li>返回：各分量均非负的向量。</li></ul>
+<h4 id="vector2transform方法"><code>Vector2::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector2 Transform(const Vector2&amp; position, const Matrix3x2&amp; matrix) noexcept</code></pre>
+<p>用 3×2 仿射矩阵变换二维点（行向量约定 v' = v·M，含平移）。矩阵第三行的 M31/M32 为平移量；注意与 TransformNormal 的区别在于本函数包含平移。</p>
+<ul><li>参数 <code>position</code>：待变换的点坐标。</li><li>参数 <code>matrix</code>：2D 仿射变换矩阵，按行向量约定解释。</li><li>返回：变换后的点坐标；若矩阵为单位矩阵则结果不变。</li></ul>
+<h4 id="vector2operator方法"><code>Vector2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector2 operator+(const Vector2&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector2operator方法"><code>Vector2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector2 operator-(const Vector2&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector2operator方法"><code>Vector2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector2 operator*(float scalar) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector2operator方法"><code>Vector2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector2 operator/(float scalar) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector2operator方法"><code>Vector2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector2 operator-() const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="vector2operator方法"><code>Vector2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const Vector2&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector2operator方法"><code>Vector2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const Vector2&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector2tostring方法"><code>Vector2::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>把向量格式化为 "&lt;X, Y&gt;" 的可读字符串，分量以双精度输出以保留精度。用于调试与日志，非本地化。</p>
+<ul><li>返回：形如 "&lt;1, 2&gt;" 的字符串。</li></ul>
+<h4 id="vector3类型"><code>Vector3</code>（类型）</h4>
+<pre><code class="language-cpp">struct Vector3 {</code></pre>
+<p>类型 <code>Vector3</code>：职责与用法见下列公开成员。</p>
+<h4 id="vector3x字段"><code>Vector3::X</code>（字段）</h4>
+<pre><code class="language-cpp">float X</code></pre>
+<p>向量的 X 分量，对应默认右手系中的水平轴，单精度浮点。</p>
+<h4 id="vector3y字段"><code>Vector3::Y</code>（字段）</h4>
+<pre><code class="language-cpp">float Y</code></pre>
+<p>向量的 Y 分量，对应默认右手系中的垂直轴，单精度浮点。</p>
+<h4 id="vector3z字段"><code>Vector3::Z</code>（字段）</h4>
+<pre><code class="language-cpp">float Z</code></pre>
+<p>向量的 Z 分量，对应默认右手系中的深度轴；在右手系中相机默认看向 -Z。</p>
+<h4 id="vector3vector3方法"><code>Vector3::Vector3</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Vector3() noexcept : X(0.0f), Y(0.0f), Z(0.0f)</code></pre>
+<p>构造零向量 (0, 0, 0)。constexpr，可在编译期使用；常作为累加初值或退化返回值。</p>
+<h4 id="vector3vector3方法"><code>Vector3::Vector3</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Vector3(float x, float y, float z) noexcept : X(x), Y(y), Z(z)</code></pre>
+<p>用给定的 X、Y、Z 分量构造三维向量，分量即笛卡尔坐标，无单位约束（由调用方约定为位置、方向或法线等）。</p>
+<ul><li>参数 <code>x</code>：X 轴分量，可为任意浮点值。</li><li>参数 <code>y</code>：Y 轴分量，可为任意浮点值。</li><li>参数 <code>z</code>：Z 轴分量，可为任意浮点值。</li></ul>
+<h4 id="vector3zero方法"><code>Vector3::Zero</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector3 Zero() noexcept</code></pre>
+<p>返回零向量 (0, 0, 0)，各分量皆为零；常用于归一化退化情形的返回值。</p>
+<ul><li>返回：分量为 (0, 0, 0) 的常量向量。</li></ul>
+<h4 id="vector3one方法"><code>Vector3::One</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector3 One() noexcept</code></pre>
+<p>返回各分量均为 1 的向量 (1, 1, 1)，常用作按分量缩放的统一乘数。</p>
+<ul><li>返回：分量为 (1, 1, 1) 的常量向量。</li></ul>
+<h4 id="vector3unitx方法"><code>Vector3::UnitX</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector3 UnitX() noexcept</code></pre>
+<p>返回 X 轴单位向量 (1, 0, 0)，长度为 1，右手系中的水平基向量。</p>
+<ul><li>返回：分量为 (1, 0, 0) 的常量单位向量。</li></ul>
+<h4 id="vector3unity方法"><code>Vector3::UnitY</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector3 UnitY() noexcept</code></pre>
+<p>返回 Y 轴单位向量 (0, 1, 0)，长度为 1，右手系中的垂直基向量。</p>
+<ul><li>返回：分量为 (0, 1, 0) 的常量单位向量。</li></ul>
+<h4 id="vector3unitz方法"><code>Vector3::UnitZ</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector3 UnitZ() noexcept</code></pre>
+<p>返回 Z 轴单位向量 (0, 0, 1)，长度为 1，右手系中的深度基向量。</p>
+<ul><li>返回：分量为 (0, 0, 1) 的常量单位向量。</li></ul>
+<h4 id="vector3lengthsquared方法"><code>Vector3::LengthSquared</code>（方法）</h4>
+<pre><code class="language-cpp">float LengthSquared() const noexcept</code></pre>
+<p>返回向量长度的平方（X²+Y²+Z²），避免开方，用于长度比较与归一化判定。退化情形：零向量返回 0。</p>
+<ul><li>返回：非负的长度平方；零向量为 0。</li></ul>
+<h4 id="vector3length方法"><code>Vector3::Length</code>（方法）</h4>
+<pre><code class="language-cpp">float Length() const noexcept</code></pre>
+<p>返回欧几里得长度 √(X²+Y²+Z²)。退化情形：零向量长度为 0。</p>
+<ul><li>返回：非负长度；零向量返回 0。</li></ul>
+<h4 id="vector3dot方法"><code>Vector3::Dot</code>（方法）</h4>
+<pre><code class="language-cpp">static float Dot(const Vector3&amp; left, const Vector3&amp; right) noexcept</code></pre>
+<p>计算两个三维向量的点积，等于长度乘积乘夹角余弦；可用于判定垂直、同向或反向，也是平面方程与投影运算的基础。</p>
+<ul><li>参数 <code>left</code>：第一个向量。</li><li>参数 <code>right</code>：第二个向量。</li><li>返回：点积标量：大于 0 夹角小于 90°，为 0 垂直，小于 0 夹角大于 90°。</li></ul>
+<h4 id="vector3cross方法"><code>Vector3::Cross</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Cross(const Vector3&amp; left, const Vector3&amp; right) noexcept</code></pre>
+<p>计算两个向量的叉积，结果同时垂直于两者，方向遵循右手定则（右手系）。退化情形：两向量平行（含共线的零向量）时结果必为零向量，因为 sin(0)=0。</p>
+<ul><li>参数 <code>left</code>：第一个向量。</li><li>参数 <code>right</code>：第二个向量。</li><li>返回：垂直向量，其长度等于两向量长度与夹角正弦的乘积；平行或任一为零时返回零向量。</li></ul>
+<h4 id="vector3distance方法"><code>Vector3::Distance</code>（方法）</h4>
+<pre><code class="language-cpp">static float Distance(const Vector3&amp; left, const Vector3&amp; right) noexcept</code></pre>
+<p>计算三维空间中两点间的欧几里得距离，等价于 (left-right) 的长度。需要真实距离（含开方）时使用。</p>
+<ul><li>参数 <code>left</code>：第一个点的坐标。</li><li>参数 <code>right</code>：第二个点的坐标。</li><li>返回：非负距离；两点重合时为 0。仅比较远近时优先用 DistanceSquared。</li></ul>
+<h4 id="vector3distancesquared方法"><code>Vector3::DistanceSquared</code>（方法）</h4>
+<pre><code class="language-cpp">static float DistanceSquared(const Vector3&amp; left, const Vector3&amp; right) noexcept</code></pre>
+<p>返回两点间距离的平方，避免开方；适合距离排序、剔除半径比较等场景。</p>
+<ul><li>参数 <code>left</code>：第一个点的坐标。</li><li>参数 <code>right</code>：第二个点的坐标。</li><li>返回：非负的距离平方；两点重合时为 0。</li></ul>
+<h4 id="vector3normalize方法"><code>Vector3::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3 Normalize() const noexcept</code></pre>
+<p>把向量归一化为长度 1 的单位向量，保持方向。退化情形：零向量方向未定义，返回 Zero() 而非除零。</p>
+<ul><li>返回：单位向量；原向量长度为 0 时返回零向量。</li></ul>
+<h4 id="vector3normalize方法"><code>Vector3::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Normalize(const Vector3&amp; value) noexcept</code></pre>
+<p>Normalize 的静态重载，对给定向量求单位向量，语义与实例版本一致。</p>
+<ul><li>参数 <code>value</code>：待归一化的向量；零向量返回 Zero()。</li><li>返回：单位向量，或零向量（输入为零时）。</li></ul>
+<h4 id="vector3lerp方法"><code>Vector3::Lerp</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Lerp(const Vector3&amp; a, const Vector3&amp; b, float amount) noexcept</code></pre>
+<p>按分量在两向量间做线性插值（a + (b-a)*amount）。amount=0 返回 a，=1 返回 b；不夹取，超出区间可外插。</p>
+<ul><li>参数 <code>a</code>：插值起点，对应 amount=0。</li><li>参数 <code>b</code>：插值终点，对应 amount=1。</li><li>参数 <code>amount</code>：插值权重，通常位于 [0, 1]。</li><li>返回：各分量分别插值得到的向量。</li></ul>
+<h4 id="vector3min方法"><code>Vector3::Min</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Min(const Vector3&amp; a, const Vector3&amp; b) noexcept</code></pre>
+<p>对两个向量逐分量取较小值，用于构造包围盒的最小角点。</p>
+<ul><li>参数 <code>a</code>：第一个向量。</li><li>参数 <code>b</code>：第二个向量。</li><li>返回：各分量为对应分量较小者的向量。</li></ul>
+<h4 id="vector3max方法"><code>Vector3::Max</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Max(const Vector3&amp; a, const Vector3&amp; b) noexcept</code></pre>
+<p>对两个向量逐分量取较大值，用于构造包围盒的最大角点。</p>
+<ul><li>参数 <code>a</code>：第一个向量。</li><li>参数 <code>b</code>：第二个向量。</li><li>返回：各分量为对应分量较大者的向量。</li></ul>
+<h4 id="vector3abs方法"><code>Vector3::Abs</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Abs(const Vector3&amp; value) noexcept</code></pre>
+<p>对向量各分量取绝对值，常用于求包围盒尺寸或忽略符号的差异度量。</p>
+<ul><li>参数 <code>value</code>：输入向量，分量可为负。</li><li>返回：各分量均非负的向量。</li></ul>
+<h4 id="vector3clamp方法"><code>Vector3::Clamp</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Clamp(const Vector3&amp; value, const Vector3&amp; min, const Vector3&amp; max) noexcept</code></pre>
+<p>把向量逐分量限制在 [min, max] 区间内，用于约束点到轴对齐包围盒中。约定 min 的各分量不大于 max，否则结果未定义。</p>
+<ul><li>参数 <code>value</code>：待夹取的值。</li><li>参数 <code>min</code>：各轴下界。</li><li>参数 <code>max</code>：各轴上界，应逐分量不小于 min。</li><li>返回：各分量均在对应上下界内的向量。</li></ul>
+<h4 id="vector3transform方法"><code>Vector3::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Transform(const Vector3&amp; position, const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>用 4×4 矩阵变换三维点（行向量约定 v'=v·M），包含平移。实现中按 w 分量做透视除法：当 w 非 0 且非 1 时把结果除以 w。</p>
+<ul><li>参数 <code>position</code>：待变换的点坐标（w 隐含为 1）。</li><li>参数 <code>matrix</code>：变换矩阵，其 M41/M42/M43 为平移项。</li><li>返回：变换后的点；w=1 时即为仿射变换结果。</li></ul>
+<h4 id="vector3transformnormal方法"><code>Vector3::TransformNormal</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 TransformNormal(const Vector3&amp; normal, const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>用矩阵的左上 3×3 部分变换法线，忽略平移项（法线是方向而非位置）。注意非等比缩放下直接用此函数会产生偏差，严格做法应使用逆转置矩阵。</p>
+<ul><li>参数 <code>normal</code>：待变换的法线方向，无需为单位向量。</li><li>参数 <code>matrix</code>：变换矩阵，仅其旋转/缩放部分参与。</li><li>返回：变换后的法线方向，通常需再归一化。</li></ul>
+<h4 id="vector3transform方法"><code>Vector3::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector3 Transform(const Vector3&amp; position, const Quaternion&amp; rotation) noexcept</code></pre>
+<p>用四元数表示的旋转变换点，等价于先把四元数转成旋转矩阵再做点变换，无平移。</p>
+<ul><li>参数 <code>position</code>：待旋转的点坐标。</li><li>参数 <code>rotation</code>：表示旋转的四元数，理想情况为单位四元数；非单位时结果包含缩放。</li><li>返回：绕原点旋转后的点坐标。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3 operator+(const Vector3&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3 operator-(const Vector3&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3 operator*(float scalar) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3 operator/(float scalar) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3 operator-() const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3&amp; operator+=(const Vector3&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3&amp; operator-=(const Vector3&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector3&amp; operator*=(float scalar) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const Vector3&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3operator方法"><code>Vector3::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const Vector3&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector3tostring方法"><code>Vector3::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>把向量格式化为 "&lt;X, Y, Z&gt;" 的可读字符串，分量以双精度输出。用于调试与日志。</p>
+<ul><li>返回：形如 "&lt;1, 2, 3&gt;" 的字符串。</li></ul>
+<h4 id="vector4类型"><code>Vector4</code>（类型）</h4>
+<pre><code class="language-cpp">struct Vector4 {</code></pre>
+<p>类型 <code>Vector4</code>：职责与用法见下列公开成员。</p>
+<h4 id="vector4x字段"><code>Vector4::X</code>（字段）</h4>
+<pre><code class="language-cpp">float X</code></pre>
+<p>向量的 X 分量；作为齐次坐标时对应 x/w，作为颜色时对应红通道。</p>
+<h4 id="vector4y字段"><code>Vector4::Y</code>（字段）</h4>
+<pre><code class="language-cpp">float Y</code></pre>
+<p>向量的 Y 分量；作为齐次坐标时对应 y/w，作为颜色时对应绿通道。</p>
+<h4 id="vector4z字段"><code>Vector4::Z</code>（字段）</h4>
+<pre><code class="language-cpp">float Z</code></pre>
+<p>向量的 Z 分量；作为齐次坐标时对应 z/w，作为颜色时对应蓝通道。</p>
+<h4 id="vector4w字段"><code>Vector4::W</code>（字段）</h4>
+<pre><code class="language-cpp">float W</code></pre>
+<p>向量的 W 分量；语义取决于用途：齐次坐标为缩放因子（点通常取 1、方向取 0），颜色为 alpha，也可作通用第四分量。</p>
+<h4 id="vector4vector4方法"><code>Vector4::Vector4</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Vector4() noexcept : X(0.0f), Y(0.0f), Z(0.0f), W(0.0f)</code></pre>
+<p>构造四分量全为 0 的向量 (0, 0, 0, 0)。constexpr，可作为累加初值。</p>
+<h4 id="vector4vector4方法"><code>Vector4::Vector4</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Vector4(float x, float y, float z, float w) noexcept : X(x), Y(y), Z(z), W(w)</code></pre>
+<p>用四个分量直接构造四维向量，各分量含义由调用方约定（位置/方向齐次坐标或 RGBA）。</p>
+<ul><li>参数 <code>x</code>：X 分量。</li><li>参数 <code>y</code>：Y 分量。</li><li>参数 <code>z</code>：Z 分量。</li><li>参数 <code>w</code>：W 分量，齐次坐标中 1 表示点、0 表示方向。</li></ul>
+<h4 id="vector4vector4方法"><code>Vector4::Vector4</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Vector4(const Vector3&amp; value, float w) noexcept : X(value.X), Y(value.Y), Z(value.Z), W(w)</code></pre>
+<p>用三维向量加一个 W 分量构造四维向量，常用于把三维位置 (x,y,z,1) 或方向 (x,y,z,0) 提升为齐次坐标。</p>
+<ul><li>参数 <code>value</code>：提供 X/Y/Z 的三维向量。</li><li>参数 <code>w</code>：W 分量，1 表示点、0 表示方向。</li></ul>
+<h4 id="vector4zero方法"><code>Vector4::Zero</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector4 Zero() noexcept</code></pre>
+<p>返回零向量 (0, 0, 0, 0)，各分量皆为零。</p>
+<ul><li>返回：分量为 (0, 0, 0, 0) 的常量向量。</li></ul>
+<h4 id="vector4one方法"><code>Vector4::One</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector4 One() noexcept</code></pre>
+<p>返回各分量均为 1 的向量 (1, 1, 1, 1)。</p>
+<ul><li>返回：分量为 (1, 1, 1, 1) 的常量向量。</li></ul>
+<h4 id="vector4unitx方法"><code>Vector4::UnitX</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector4 UnitX() noexcept</code></pre>
+<p>返回 X 轴单位向量 (1, 0, 0, 0)。</p>
+<ul><li>返回：分量为 (1, 0, 0, 0) 的常量单位向量。</li></ul>
+<h4 id="vector4unity方法"><code>Vector4::UnitY</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector4 UnitY() noexcept</code></pre>
+<p>返回 Y 轴单位向量 (0, 1, 0, 0)。</p>
+<ul><li>返回：分量为 (0, 1, 0, 0) 的常量单位向量。</li></ul>
+<h4 id="vector4unitz方法"><code>Vector4::UnitZ</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector4 UnitZ() noexcept</code></pre>
+<p>返回 Z 轴单位向量 (0, 0, 1, 0)。</p>
+<ul><li>返回：分量为 (0, 0, 1, 0) 的常量单位向量。</li></ul>
+<h4 id="vector4unitw方法"><code>Vector4::UnitW</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Vector4 UnitW() noexcept</code></pre>
+<p>返回 W 轴单位向量 (0, 0, 0, 1)，齐次坐标中表示缩放因子为 1。</p>
+<ul><li>返回：分量为 (0, 0, 0, 1) 的常量单位向量。</li></ul>
+<h4 id="vector4lengthsquared方法"><code>Vector4::LengthSquared</code>（方法）</h4>
+<pre><code class="language-cpp">float LengthSquared() const noexcept</code></pre>
+<p>返回四分量长度的平方（X²+Y²+Z²+W²），避免开方。退化情形：零向量为 0。</p>
+<ul><li>返回：非负的长度平方。</li></ul>
+<h4 id="vector4length方法"><code>Vector4::Length</code>（方法）</h4>
+<pre><code class="language-cpp">float Length() const noexcept</code></pre>
+<p>返回四分量的欧几里得长度 √(X²+Y²+Z²+W²)。退化情形：零向量长度为 0。</p>
+<ul><li>返回：非负长度；零向量返回 0。</li></ul>
+<h4 id="vector4dot方法"><code>Vector4::Dot</code>（方法）</h4>
+<pre><code class="language-cpp">static float Dot(const Vector4&amp; left, const Vector4&amp; right) noexcept</code></pre>
+<p>计算两个四维向量的点积，含 W 分量；几何上可判定四维夹角，图形中常用于齐次坐标的点积运算。</p>
+<ul><li>参数 <code>left</code>：第一个向量。</li><li>参数 <code>right</code>：第二个向量。</li><li>返回：点积标量：为 0 表示四维正交。</li></ul>
+<h4 id="vector4normalize方法"><code>Vector4::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">Vector4 Normalize() const noexcept</code></pre>
+<p>把四分向量归一化为长度 1，保持方向。退化情形：零向量返回 Zero() 而非除零。</p>
+<ul><li>返回：单位向量；原向量长度为 0 时返回零向量。</li></ul>
+<h4 id="vector4lerp方法"><code>Vector4::Lerp</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector4 Lerp(const Vector4&amp; a, const Vector4&amp; b, float amount) noexcept</code></pre>
+<p>按分量在两向量间做线性插值（a + (b-a)*amount），含 W 分量。amount=0 返回 a，=1 返回 b；不夹取。</p>
+<ul><li>参数 <code>a</code>：插值起点，对应 amount=0。</li><li>参数 <code>b</code>：插值终点，对应 amount=1。</li><li>参数 <code>amount</code>：插值权重，通常位于 [0, 1]。</li><li>返回：四个分量分别插值得到的向量。</li></ul>
+<h4 id="vector4transform方法"><code>Vector4::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">static Vector4 Transform(const Vector4&amp; vector, const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>用 4×4 矩阵变换四维向量（行向量约定 v'=v·M），四个分量都参与运算，不做透视除法（与 Vector3::Transform 不同）。适合齐次坐标与法线的完整变换。</p>
+<ul><li>参数 <code>vector</code>：待变换的四维向量，各分量含义由调用方约定。</li><li>参数 <code>matrix</code>：4×4 变换矩阵。</li><li>返回：变换后的四维向量。</li></ul>
+<h4 id="vector4operator方法"><code>Vector4::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector4 operator+(const Vector4&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector4operator方法"><code>Vector4::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector4 operator-(const Vector4&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector4operator方法"><code>Vector4::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector4 operator*(float scalar) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector4operator方法"><code>Vector4::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Vector4 operator/(float scalar) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector4operator方法"><code>Vector4::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const Vector4&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="vector4operator方法"><code>Vector4::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const Vector4&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="quaternion类型"><code>Quaternion</code>（类型）</h4>
+<pre><code class="language-cpp">struct Quaternion {</code></pre>
+<p>类型 <code>Quaternion</code>：职责与用法见下列公开成员。</p>
+<h4 id="quaternionx字段"><code>Quaternion::X</code>（字段）</h4>
+<pre><code class="language-cpp">float X</code></pre>
+<p>四元数的虚部 X 分量，与 Y/Z 一起编码旋转轴方向（轴乘以半角正弦）。</p>
+<h4 id="quaterniony字段"><code>Quaternion::Y</code>（字段）</h4>
+<pre><code class="language-cpp">float Y</code></pre>
+<p>四元数的虚部 Y 分量。</p>
+<h4 id="quaternionz字段"><code>Quaternion::Z</code>（字段）</h4>
+<pre><code class="language-cpp">float Z</code></pre>
+<p>四元数的虚部 Z 分量。</p>
+<h4 id="quaternionw字段"><code>Quaternion::W</code>（字段）</h4>
+<pre><code class="language-cpp">float W</code></pre>
+<p>四元数的实部 W 分量，等于旋转半角的余弦；单位四元数要求 X²+Y²+Z²+W²=1。</p>
+<h4 id="quaternionquaternion方法"><code>Quaternion::Quaternion</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Quaternion() noexcept : X(0.0f), Y(0.0f), Z(0.0f), W(0.0f)</code></pre>
+<p>构造 (0, 0, 0, 0) 四元数。注意这既不是单位四元数也不代表任何旋转，常作为待赋值的占位；需要单位旋转请用 Identity()。</p>
+<h4 id="quaternionquaternion方法"><code>Quaternion::Quaternion</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Quaternion(float x, float y, float z, float w) noexcept : X(x), Y(y), Z(z), W(w)</code></pre>
+<p>用四个分量直接构造四元数。调用方应保证表示旋转时满足单位长度约束，否则先调用 Normalize()。</p>
+<ul><li>参数 <code>x</code>：虚部 X 分量。</li><li>参数 <code>y</code>：虚部 Y 分量。</li><li>参数 <code>z</code>：虚部 Z 分量。</li><li>参数 <code>w</code>：实部 W 分量。</li></ul>
+<h4 id="quaternionquaternion方法"><code>Quaternion::Quaternion</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Quaternion(const Vector3&amp; vector, float w) noexcept : X(vector.X), Y(vector.Y), Z(vector.Z), W(w)</code></pre>
+<p>用三维虚部向量与实部标量构造四元数，常见于从轴角或矩阵提取的结果。</p>
+<ul><li>参数 <code>vector</code>：虚部 (X, Y, Z)，编码旋转轴与半角正弦。</li><li>参数 <code>w</code>：实部，旋转半角的余弦。</li></ul>
+<h4 id="quaternionidentity方法"><code>Quaternion::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Quaternion Identity() noexcept</code></pre>
+<p>返回单位四元数 (0, 0, 0, 1)，表示恒等旋转（无任何旋转）。可作为旋转累加的初值。</p>
+<ul><li>返回：代表恒等旋转的单位四元数。</li></ul>
+<h4 id="quaternionlengthsquared方法"><code>Quaternion::LengthSquared</code>（方法）</h4>
+<pre><code class="language-cpp">float LengthSquared() const noexcept</code></pre>
+<p>返回四个分量平方和，即四元数模长的平方。单位四元数该值为 1；用于避免开方的长度判定。</p>
+<ul><li>返回：非负的模长平方。</li></ul>
+<h4 id="quaternionlength方法"><code>Quaternion::Length</code>（方法）</h4>
+<pre><code class="language-cpp">float Length() const noexcept</code></pre>
+<p>返回四元数的模长 √(X²+Y²+Z²+W²)。表示旋转时应为 1，否则需归一化。</p>
+<ul><li>返回：非负模长；零四元数为 0。</li></ul>
+<h4 id="quaternionnormalize方法"><code>Quaternion::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">Quaternion Normalize() const noexcept</code></pre>
+<p>把四元数归一化为单位长度，保持所表示的旋转不变。退化情形：零四元数无法定义旋转，返回 Identity() 而非除零。</p>
+<ul><li>返回：单位四元数；若原模长为 0 则返回恒等四元数。</li></ul>
+<h4 id="quaternionconjugate方法"><code>Quaternion::Conjugate</code>（方法）</h4>
+<pre><code class="language-cpp">Quaternion Conjugate() const noexcept</code></pre>
+<p>返回四元数的共轭 (-X, -Y, -Z, W)，即虚部取反。对单位四元数，共轭等于逆，可表示反向旋转。</p>
+<ul><li>返回：共轭四元数；对单位四元数即为逆旋转。</li></ul>
+<h4 id="quaternioninverse方法"><code>Quaternion::Inverse</code>（方法）</h4>
+<pre><code class="language-cpp">Quaternion Inverse() const noexcept</code></pre>
+<p>返回四元数的逆（共轭除以模长平方），满足 q·q⁻¹=Identity。退化情形：零四元数无逆，返回 Identity() 而非除零。单位四元数的逆等于其共轭。</p>
+<ul><li>返回：逆四元数；零四元数返回恒等四元数。</li></ul>
+<h4 id="quaterniondot方法"><code>Quaternion::Dot</code>（方法）</h4>
+<pre><code class="language-cpp">static float Dot(const Quaternion&amp; left, const Quaternion&amp; right) noexcept</code></pre>
+<p>计算两个四元数的点积。对单位四元数，其绝对值等于两者夹角半角的余弦，常用于 Slerp 中判定是否需翻转符号以走最短路径。</p>
+<ul><li>参数 <code>left</code>：第一个四元数。</li><li>参数 <code>right</code>：第二个四元数。</li><li>返回：点积标量；单位四元数下越接近 1 表示旋转越接近。</li></ul>
+<h4 id="quaternioncreatefromaxisangle方法"><code>Quaternion::CreateFromAxisAngle</code>（方法）</h4>
+<pre><code class="language-cpp">static Quaternion CreateFromAxisAngle(const Vector3&amp; axis, float radians) noexcept</code></pre>
+<p>由旋转轴与绕轴角度（弧度）构造单位四元数。轴内部会被归一化，退化情形：零向量轴归一化后为零，所得四元数不代表有效旋转。</p>
+<ul><li>参数 <code>axis</code>：旋转轴方向，无需为单位向量，但不能为零向量。</li><li>参数 <code>radians</code>：绕轴旋转角度，单位为弧度，正值遵循右手定则。</li><li>返回：表示指定旋转的单位四元数。</li></ul>
+<h4 id="quaternioncreatefromyawpitchroll方法"><code>Quaternion::CreateFromYawPitchRoll</code>（方法）</h4>
+<pre><code class="language-cpp">static Quaternion CreateFromYawPitchRoll(float yaw, float pitch, float roll) noexcept</code></pre>
+<p>偏航（绕 Y）- 俯仰（绕 X）- 翻滚（绕 Z）组合旋转，参数顺序与 .NET 一致。应用顺序为先 roll 再 pitch 最后 yaw（内旋）。</p>
+<ul><li>参数 <code>yaw</code>：偏航角（绕 Y 轴），单位为弧度。</li><li>参数 <code>pitch</code>：俯仰角（绕 X 轴），单位为弧度。</li><li>参数 <code>roll</code>：翻滚角（绕 Z 轴），单位为弧度。</li><li>返回：表示三者组合旋转的单位四元数。</li></ul>
+<h4 id="quaternioncreatefromrotationmatrix方法"><code>Quaternion::CreateFromRotationMatrix</code>（方法）</h4>
+<pre><code class="language-cpp">static Quaternion CreateFromRotationMatrix(const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>从纯旋转矩阵提取等价四元数，内部按矩阵迹（trace）分情况选取最稳定的分支以避免开方放大误差。输入应为正交旋转矩阵；含缩放的矩阵结果不代表纯旋转。</p>
+<ul><li>参数 <code>matrix</code>：4×4 变换矩阵，其左上 3×3 应为旋转部分。</li><li>返回：表示相同旋转的单位四元数。</li></ul>
+<h4 id="quaternionmultiply方法"><code>Quaternion::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">static Quaternion Multiply(const Quaternion&amp; left, const Quaternion&amp; right) noexcept</code></pre>
+<p>四元数乘法：结果表示先施加 left 再施加 right 的复合旋转（与 .NET 的 Multiply 语义一致）。对单位四元数结果仍为单位四元数。</p>
+<ul><li>参数 <code>left</code>：先作用的旋转四元数。</li><li>参数 <code>right</code>：后作用的旋转四元数。</li><li>返回：复合旋转四元数；顺序不可交换。</li></ul>
+<h4 id="quaternionconcatenate方法"><code>Quaternion::Concatenate</code>（方法）</h4>
+<pre><code class="language-cpp">static Quaternion Concatenate(const Quaternion&amp; left, const Quaternion&amp; right) noexcept</code></pre>
+<p>连接两个旋转，使结果等价于先应用 left 旋转再应用 right 旋转；内部通过 Multiply(right, left) 实现，与矩阵乘法的连接顺序对应。</p>
+<ul><li>参数 <code>left</code>：先应用的旋转。</li><li>参数 <code>right</code>：后应用的旋转。</li><li>返回：连接后的复合旋转四元数。</li></ul>
+<h4 id="quaternionlerp方法"><code>Quaternion::Lerp</code>（方法）</h4>
+<pre><code class="language-cpp">static Quaternion Lerp(const Quaternion&amp; a, const Quaternion&amp; b, float amount) noexcept</code></pre>
+<p>对两个四元数逐分量线性插值后再归一化（nlerp）。比 Slerp 更快，但中间角度变化非匀速；适用于对精度要求不高或需要高频调用的场景。</p>
+<ul><li>参数 <code>a</code>：插值起点旋转。</li><li>参数 <code>b</code>：插值终点旋转。</li><li>参数 <code>amount</code>：插值权重，通常在 [0, 1] 内。</li><li>返回：插值并归一化后的单位四元数。</li></ul>
+<h4 id="quaternionslerp方法"><code>Quaternion::Slerp</code>（方法）</h4>
+<pre><code class="language-cpp">static Quaternion Slerp(const Quaternion&amp; a, Quaternion b, float amount) noexcept</code></pre>
+<p>球面线性插值，在四元数超球面上匀速插值，得到恒定角速度的旋转过渡，适合相机与刚体动画。内部会翻转 b 的符号以走最短弧；当两者极为接近时退化为 Lerp 以避免除以接近零的正弦。</p>
+<ul><li>参数 <code>a</code>：起点单位四元数。</li><li>参数 <code>b</code>：终点单位四元数，按值传入以便内部翻转符号。</li><li>参数 <code>amount</code>：插值参数，通常在 [0, 1] 内；0 返回 a，1 返回 b。</li><li>返回：球面插值后的单位四元数。</li></ul>
+<h4 id="quaternionoperator方法"><code>Quaternion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Quaternion operator+(const Quaternion&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="quaternionoperator方法"><code>Quaternion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Quaternion operator-(const Quaternion&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="quaternionoperator方法"><code>Quaternion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Quaternion operator*(float scalar) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>scalar</code>：输入参数 <code>scalar</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="quaternionoperator方法"><code>Quaternion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Quaternion operator*(const Quaternion&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="quaternionoperator方法"><code>Quaternion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const Quaternion&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="quaternionoperator方法"><code>Quaternion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const Quaternion&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="quaterniontostring方法"><code>Quaternion::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>把四元数格式化为 "{X:x Y:y Z:z W:w}" 的可读字符串，分量以双精度输出。用于调试与日志。</p>
+<ul><li>返回：形如 "{X:0 Y:0 Z:0 W:1}" 的字符串。</li></ul>
+<h4 id="matrix3x2类型"><code>Matrix3x2</code>（类型）</h4>
+<pre><code class="language-cpp">struct Matrix3x2 {</code></pre>
+<p>类型 <code>Matrix3x2</code>：职责与用法见下列公开成员。</p>
+<h4 id="matrix3x2m12字段"><code>Matrix3x2::M12</code>（字段）</h4>
+<pre><code class="language-cpp">float M11, M12</code></pre>
+<p>矩阵第一行元素 M11、M12：按行向量约定参与 v'=v·M 变换，分别把输入 X 贡献到结果 X、Y。</p>
+<h4 id="matrix3x2m22字段"><code>Matrix3x2::M22</code>（字段）</h4>
+<pre><code class="language-cpp">float M21, M22</code></pre>
+<p>矩阵第二行元素 M21、M22：分别把输入 Y 贡献到结果 X、Y。</p>
+<h4 id="matrix3x2m32字段"><code>Matrix3x2::M32</code>（字段）</h4>
+<pre><code class="language-cpp">float M31, M32</code></pre>
+<p>矩阵第三行元素 M31、M32：二维仿射变换的平移分量，分别加到结果 X、Y 上。</p>
+<h4 id="matrix3x2matrix3x2方法"><code>Matrix3x2::Matrix3x2</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Matrix3x2() noexcept : M11(0.0f), M12(0.0f), M21(0.0f), M22(0.0f), M31(0.0f), M32(0.0f)</code></pre>
+<p>构造全零矩阵。注意零矩阵不是单位矩阵，用作变换会塌缩所有点；需要恒等变换请用 Identity()。</p>
+<h4 id="matrix3x2matrix3x2方法"><code>Matrix3x2::Matrix3x2</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Matrix3x2(float m11, float m12, float m21, float m22, float m31, float m32) noexcept : M11(m11), M12(m12), M21(m21), M22(m22), M31(m31), M32(m32)</code></pre>
+<p>按行主序用六个分量构造 3×2 仿射矩阵，参数与字段 M11..M32 一一对应。</p>
+<ul><li>参数 <code>m11</code>：第一行第一列，输入 X 到输出 X 的系数。</li><li>参数 <code>m12</code>：第一行第二列，输入 X 到输出 Y 的系数。</li><li>参数 <code>m21</code>：第二行第一列，输入 Y 到输出 X 的系数。</li><li>参数 <code>m22</code>：第二行第二列，输入 Y 到输出 Y 的系数。</li><li>参数 <code>m31</code>：第三行第一列，X 方向平移量。</li><li>参数 <code>m32</code>：第三行第二列，Y 方向平移量。</li></ul>
+<h4 id="matrix3x2identity方法"><code>Matrix3x2::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Matrix3x2 Identity() noexcept</code></pre>
+<p>返回 3×2 单位矩阵：左上 2×2 为单位阵、平移为 0。对任何点或向量施加该变换结果不变。</p>
+<ul><li>返回：表示恒等变换的矩阵。</li></ul>
+<h4 id="matrix3x2createtranslation方法"><code>Matrix3x2::CreateTranslation</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix3x2 CreateTranslation(const Vector2&amp; position) noexcept</code></pre>
+<p>构造把点平移指定偏移的仿射矩阵，平移量写入 M31/M32。对方向向量无影响（方向不含平移）。</p>
+<ul><li>参数 <code>position</code>：平移向量，其 X/Y 分别作为 X/Y 方向平移量，单位为坐标单位。</li><li>返回：纯平移矩阵。</li></ul>
+<h4 id="matrix3x2createscale方法"><code>Matrix3x2::CreateScale</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix3x2 CreateScale(float x, float y) noexcept</code></pre>
+<p>构造按 X、Y 分别缩放的非均匀缩放矩阵，平移为 0。任一缩放为 0 会塌缩对应维度，行列式为 0（不可逆）。</p>
+<ul><li>参数 <code>x</code>：X 轴缩放因子，1 表示不变，负值会镜像。</li><li>参数 <code>y</code>：Y 轴缩放因子。</li><li>返回：缩放矩阵。</li></ul>
+<h4 id="matrix3x2createrotation方法"><code>Matrix3x2::CreateRotation</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix3x2 CreateRotation(float radians) noexcept</code></pre>
+<p>构造绕原点旋转指定角度的矩阵（二维无轴向歧义）。按行向量约定，正角度为逆时针方向。</p>
+<ul><li>参数 <code>radians</code>：旋转角度，单位为弧度。</li><li>返回：纯旋转矩阵，行列式恒为 1。</li></ul>
+<h4 id="matrix3x2determinant方法"><code>Matrix3x2::Determinant</code>（方法）</h4>
+<pre><code class="language-cpp">float Determinant() const noexcept</code></pre>
+<p>返回左上 2×2 线性部分的行列式（M11·M22 − M12·M21），反映面积缩放比例与方向。行列式为 0 表示矩阵奇异、不可逆（例如某维缩放为 0）。平移分量不影响结果。</p>
+<ul><li>返回：行列式值：正值保向、负值翻向、0 表示奇异。</li></ul>
+<h4 id="matrix3x2multiply方法"><code>Matrix3x2::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix3x2 Multiply(const Matrix3x2&amp; left, const Matrix3x2&amp; right) noexcept</code></pre>
+<p>计算两个 3×2 仿射矩阵的乘积，等价于先施加 left 再施加 right 的复合变换；平移部分按行向量约定正确累积。矩阵乘法不满足交换律。</p>
+<ul><li>参数 <code>left</code>：先施加的变换矩阵。</li><li>参数 <code>right</code>：后施加的变换矩阵。</li><li>返回：复合变换矩阵。</li></ul>
+<h4 id="matrix3x2operator方法"><code>Matrix3x2::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Matrix3x2 operator*(const Matrix3x2&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="matrix3x2invert方法"><code>Matrix3x2::Invert</code>（方法）</h4>
+<pre><code class="language-cpp">Matrix3x2 Invert() const noexcept</code></pre>
+<p>求仿射矩阵的逆变换，可抵消原矩阵的平移、旋转与缩放效果。退化情形：行列式为 0（奇异矩阵，如零缩放）时返回 Identity() 而非报错，与 .NET 的容错行为一致。</p>
+<ul><li>返回：逆矩阵；奇异时返回单位矩阵。对可逆矩阵，满足 M·M⁻¹=Identity。</li></ul>
+<h4 id="matrix4x4类型"><code>Matrix4x4</code>（类型）</h4>
+<pre><code class="language-cpp">struct Matrix4x4 {</code></pre>
+<p>类型 <code>Matrix4x4</code>：职责与用法见下列公开成员。</p>
+<h4 id="matrix4x4m14字段"><code>Matrix4x4::M14</code>（字段）</h4>
+<pre><code class="language-cpp">float M11, M12, M13, M14</code></pre>
+<p>矩阵第一行的四个元素 M11..M14：按行向量约定 v'=v·M，M14 参与透视投影的 w 分量计算。</p>
+<h4 id="matrix4x4m24字段"><code>Matrix4x4::M24</code>（字段）</h4>
+<pre><code class="language-cpp">float M21, M22, M23, M24</code></pre>
+<p>矩阵第二行的四个元素 M21..M24。</p>
+<h4 id="matrix4x4m34字段"><code>Matrix4x4::M34</code>（字段）</h4>
+<pre><code class="language-cpp">float M31, M32, M33, M34</code></pre>
+<p>矩阵第三行的四个元素 M31..M34，其中 M34 通常置 -1 用于透视除法。</p>
+<h4 id="matrix4x4m44字段"><code>Matrix4x4::M44</code>（字段）</h4>
+<pre><code class="language-cpp">float M41, M42, M43, M44</code></pre>
+<p>矩阵第四行的四个元素 M41..M44：M41/M42/M43 为平移分量（行向量约定），M44 为齐次缩放。</p>
+<h4 id="matrix4x4matrix4x4方法"><code>Matrix4x4::Matrix4x4</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Matrix4x4() noexcept : M11(0.0f), M12(0.0f), M13(0.0f), M14(0.0f) , M21(0.0f), M22(0.0f), M23(0.0f), M24(0.0f) , M31(0.0f), M32(0.0f), M33(0.0f), M34(0.0f) , M41(0.0f), M42(0.0f), M43(0.0f), M44(0.0f)</code></pre>
+<p>构造全零矩阵。零矩阵不是单位矩阵，作为变换会塌缩所有点；需要恒等变换请用 Identity()。</p>
+<h4 id="matrix4x4data方法"><code>Matrix4x4::Data</code>（方法）</h4>
+<pre><code class="language-cpp">float* Data() noexcept</code></pre>
+<p>返回指向 M11 的可写浮点指针，把矩阵视为行主序的 16 元素连续数组，便于填充 GPU 常量缓冲或调用原生 API。static_assert 保证 16 个 float 紧密排列无填充。</p>
+<ul><li>返回：指向第一个元素 M11 的可写指针，索引顺序为 row*4+column。</li></ul>
+<h4 id="matrix4x4data方法"><code>Matrix4x4::Data</code>（方法）</h4>
+<pre><code class="language-cpp">const float* Data() const noexcept</code></pre>
+<p>Data 的常量重载，返回只读的行主序 16 元素数组视图。</p>
+<ul><li>返回：指向 M11 的只读指针。</li></ul>
+<h4 id="matrix4x4at方法"><code>Matrix4x4::At</code>（方法）</h4>
+<pre><code class="language-cpp">float At(SizeType row, SizeType column) const noexcept</code></pre>
+<p>按行、列索引读取矩阵元素（0 基）。内部按 row*4+column 线性寻址，与行主序布局一致。</p>
+<ul><li>参数 <code>row</code>：行索引，有效范围 [0, 3]；越界会导致越界访问。</li><li>参数 <code>column</code>：列索引，有效范围 [0, 3]；越界会导致越界访问。</li><li>返回：位于指定行列的浮点元素。</li></ul>
+<h4 id="matrix4x4setat方法"><code>Matrix4x4::SetAt</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAt(SizeType row, SizeType column, float value) noexcept</code></pre>
+<p>按行、列索引写入矩阵元素（0 基）。</p>
+<ul><li>参数 <code>row</code>：行索引，有效范围 [0, 3]。</li><li>参数 <code>column</code>：列索引，有效范围 [0, 3]。</li><li>参数 <code>value</code>：要写入的浮点值。</li></ul>
+<h4 id="matrix4x4identity方法"><code>Matrix4x4::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 Identity() noexcept</code></pre>
+<p>返回 4×4 单位矩阵：对角线为 1、其余为 0。对点、向量或矩阵施加该变换结果不变，是所有工厂方法的累积起点。</p>
+<ul><li>返回：表示恒等变换的矩阵。</li></ul>
+<h4 id="matrix4x4createtranslation方法"><code>Matrix4x4::CreateTranslation</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateTranslation(const Vector3&amp; position) noexcept</code></pre>
+<p>构造三维平移矩阵，把平移量写入 M41/M42/M43（行向量约定的第四行）。对方向向量无影响。</p>
+<ul><li>参数 <code>position</code>：平移向量，各分量为对应轴的平移距离，单位为坐标单位。</li><li>返回：纯平移矩阵。</li></ul>
+<h4 id="matrix4x4createscale方法"><code>Matrix4x4::CreateScale</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateScale(float scale) noexcept</code></pre>
+<p>构造三轴等比缩放矩阵（M11/M22/M33 均为 scale）。scale 为 0 时矩阵奇异、不可逆。</p>
+<ul><li>参数 <code>scale</code>：统一的缩放因子；1 表示不变，负值会翻转所有轴。</li><li>返回：等比缩放矩阵。</li></ul>
+<h4 id="matrix4x4createscale方法"><code>Matrix4x4::CreateScale</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateScale(const Vector3&amp; scale) noexcept</code></pre>
+<p>构造三轴非等比缩放矩阵，各分量分别作为 X/Y/Z 的缩放因子。</p>
+<ul><li>参数 <code>scale</code>：分别对应 X、Y、Z 轴缩放因子的向量；任一为 0 会使矩阵奇异。</li><li>返回：非等比缩放矩阵。</li></ul>
+<h4 id="matrix4x4createrotationx方法"><code>Matrix4x4::CreateRotationX</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateRotationX(float radians) noexcept</code></pre>
+<p>构造绕 X 轴旋转的矩阵，仅影响 Y/Z 平面内的坐标，X 分量保持不变。正角度方向遵循右手定则。</p>
+<ul><li>参数 <code>radians</code>：绕 X 轴的旋转角度，单位为弧度。</li><li>返回：绕 X 轴的纯旋转矩阵。</li></ul>
+<h4 id="matrix4x4createrotationy方法"><code>Matrix4x4::CreateRotationY</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateRotationY(float radians) noexcept</code></pre>
+<p>构造绕 Y 轴旋转的矩阵，仅影响 X/Z 平面内的坐标，Y 分量保持不变。正角度方向遵循右手定则。</p>
+<ul><li>参数 <code>radians</code>：绕 Y 轴的旋转角度，单位为弧度。</li><li>返回：绕 Y 轴的纯旋转矩阵。</li></ul>
+<h4 id="matrix4x4createrotationz方法"><code>Matrix4x4::CreateRotationZ</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateRotationZ(float radians) noexcept</code></pre>
+<p>构造绕 Z 轴旋转的矩阵，仅影响 X/Y 平面内的坐标，Z 分量保持不变。正角度方向遵循右手定则。</p>
+<ul><li>参数 <code>radians</code>：绕 Z 轴的旋转角度，单位为弧度。</li><li>返回：绕 Z 轴的纯旋转矩阵。</li></ul>
+<h4 id="matrix4x4createfromaxisangle方法"><code>Matrix4x4::CreateFromAxisAngle</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateFromAxisAngle(const Vector3&amp; axis, float radians) noexcept</code></pre>
+<p>构造绕任意轴旋转的矩阵（罗德里格斯公式）。轴会被归一化；退化情形：零向量轴归一化后为零，所得矩阵不代表有效旋转。</p>
+<ul><li>参数 <code>axis</code>：旋转轴方向，无需单位长度，但不能为零向量。</li><li>参数 <code>radians</code>：绕轴旋转角度，单位为弧度，正方向遵循右手定则。</li><li>返回：绕指定轴的旋转矩阵。</li></ul>
+<h4 id="matrix4x4createfromquaternion方法"><code>Matrix4x4::CreateFromQuaternion</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateFromQuaternion(const Quaternion&amp; rotation) noexcept</code></pre>
+<p>把表示旋转的四元数转换为等价的 4×4 旋转矩阵。要求输入为单位四元数；若非单位长度，所得矩阵的旋转部分会被额外缩放。</p>
+<ul><li>参数 <code>rotation</code>：单位旋转四元数。</li><li>返回：对应的纯旋转矩阵。</li></ul>
+<h4 id="matrix4x4createlookat方法"><code>Matrix4x4::CreateLookAt</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateLookAt(const Vector3&amp; cameraPosition, const Vector3&amp; cameraTarget, const Vector3&amp; cameraUpVector) noexcept</code></pre>
+<p>右手系视图矩阵（相机看向 -Z）</p>
+<h4 id="matrix4x4createperspectivefieldofview方法"><code>Matrix4x4::CreatePerspectiveFieldOfView</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreatePerspectiveFieldOfView(float fieldOfView, float aspectRatio, float nearPlaneDistance, float farPlaneDistance) noexcept</code></pre>
+<p>函数 <code>CreatePerspectiveFieldOfView</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>fieldOfView</code>：输入参数 <code>fieldOfView</code>。</li><li>参数 <code>aspectRatio</code>：输入参数 <code>aspectRatio</code>。</li><li>参数 <code>nearPlaneDistance</code>：输入参数 <code>nearPlaneDistance</code>。</li><li>参数 <code>farPlaneDistance</code>：输入参数 <code>farPlaneDistance</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="matrix4x4createorthographic方法"><code>Matrix4x4::CreateOrthographic</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateOrthographic(float width, float height, float nearPlaneDistance, float farPlaneDistance) noexcept</code></pre>
+<p>函数 <code>CreateOrthographic</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>width</code>：输入参数 <code>width</code>。</li><li>参数 <code>height</code>：输入参数 <code>height</code>。</li><li>参数 <code>nearPlaneDistance</code>：输入参数 <code>nearPlaneDistance</code>。</li><li>参数 <code>farPlaneDistance</code>：输入参数 <code>farPlaneDistance</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="matrix4x4createbillboard方法"><code>Matrix4x4::CreateBillboard</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateBillboard(const Vector3&amp; objectPosition, const Vector3&amp; cameraPosition, const Vector3&amp; cameraUpVector, const Vector3&amp; cameraForwardVector) noexcept</code></pre>
+<p>公告板：让物体始终正对相机（.NET 的右手系版本）</p>
+<h4 id="matrix4x4createbillboardlefthanded方法"><code>Matrix4x4::CreateBillboardLeftHanded</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateBillboardLeftHanded(const Vector3&amp; objectPosition, const Vector3&amp; cameraPosition, const Vector3&amp; cameraUpVector, const Vector3&amp; cameraForwardVector) noexcept</code></pre>
+<p>公告板（左手系）：.NET 10 新增的对应版本</p>
+<h4 id="matrix4x4createconstrainedbillboard方法"><code>Matrix4x4::CreateConstrainedBillboard</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateConstrainedBillboard(const Vector3&amp; objectPosition, const Vector3&amp; cameraPosition, const Vector3&amp; rotateAxis, const Vector3&amp; cameraForwardVector, const Vector3&amp; objectForwardVector) noexcept</code></pre>
+<p>受约束公告板：只绕上方向轴旋转</p>
+<h4 id="matrix4x4createconstrainedbillboardlefthanded方法"><code>Matrix4x4::CreateConstrainedBillboardLeftHanded</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 CreateConstrainedBillboardLeftHanded(const Vector3&amp; objectPosition, const Vector3&amp; cameraPosition, const Vector3&amp; rotateAxis, const Vector3&amp; cameraForwardVector, const Vector3&amp; objectForwardVector) noexcept</code></pre>
+<p>受约束公告板（左手系）</p>
+<h4 id="matrix4x4multiply方法"><code>Matrix4x4::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">static Matrix4x4 Multiply(const Matrix4x4&amp; left, const Matrix4x4&amp; right) noexcept</code></pre>
+<p>计算两个 4×4 矩阵的乘积，等价于先施加 left 再施加 right 的复合变换（行向量约定 v' = v·left·right）。采用三重循环的点积实现；矩阵乘法不满足交换律。</p>
+<ul><li>参数 <code>left</code>：先施加的变换矩阵。</li><li>参数 <code>right</code>：后施加的变换矩阵。</li><li>返回：复合变换矩阵，元素 r[i][j] = Σk left[i][k]·right[k][j]。</li></ul>
+<h4 id="matrix4x4operator方法"><code>Matrix4x4::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Matrix4x4 operator*(const Matrix4x4&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="matrix4x4transpose方法"><code>Matrix4x4::Transpose</code>（方法）</h4>
+<pre><code class="language-cpp">Matrix4x4 Transpose() const noexcept</code></pre>
+<p>返回矩阵的转置，交换行与列（结果[j][i] = 原[i][j]）。对旋转矩阵，转置等于逆；也用于把行主序布局转换为其他 API 期望的列主序。</p>
+<ul><li>返回：转置矩阵。</li></ul>
+<h4 id="matrix4x4determinant方法"><code>Matrix4x4::Determinant</code>（方法）</h4>
+<pre><code class="language-cpp">float Determinant() const noexcept</code></pre>
+<p>行列式：带部分主元的高斯消元（O(n³)，n = 4 时开销可忽略）。结果反映体积缩放比例与是否翻向。</p>
+<ul><li>返回：行列式值；绝对值接近 0 表示矩阵接近奇异（不可逆），负值表示变换翻转手性。</li></ul>
+<h4 id="matrix4x4invert方法"><code>Matrix4x4::Invert</code>（方法）</h4>
+<pre><code class="language-cpp">Matrix4x4 Invert() const noexcept</code></pre>
+<p>求逆：高斯-约当消元；奇异矩阵返回单位矩阵（与 .NET 的容错行为一致），不抛异常。对可逆矩阵满足 M·M⁻¹=Identity。</p>
+<ul><li>返回：逆矩阵；当主元绝对值小于 1e-15（视为奇异）时返回 Identity()。</li></ul>
+<h4 id="plane类型"><code>Plane</code>（类型）</h4>
+<pre><code class="language-cpp">struct Plane {</code></pre>
+<p>类型 <code>Plane</code>：职责与用法见下列公开成员。</p>
+<h4 id="planenormal字段"><code>Plane::Normal</code>（字段）</h4>
+<pre><code class="language-cpp">Vector3 Normal</code></pre>
+<p>平面的法向量，决定平面朝向；与 D 共同定义方程 Dot(Normal, point) + D = 0。调用方应保证其为单位向量以便距离计算有意义。</p>
+<h4 id="planedot方法"><code>Plane::Dot</code>（方法）</h4>
+<pre><code class="language-cpp">float D; ///&lt; 平面方程：Dot(Normal, point) + D</code></pre>
+<p>函数 <code>Dot</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>Normal</code>：输入参数 <code>Normal</code>。</li><li>参数 <code>point</code>：输入参数 <code>point</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="planeplane方法"><code>Plane::Plane</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Plane() noexcept : Normal(Vector3::UnitY()), D(0.0f)</code></pre>
+<p>构造默认平面：法线为 Y 轴单位向量、D=0，即 y=0 的水平面。</p>
+<h4 id="planeplane方法"><code>Plane::Plane</code>（方法）</h4>
+<pre><code class="language-cpp">Plane(const Vector3&amp; normal, float d) noexcept : Normal(normal), D(d)</code></pre>
+<p>用给定的法向量与常数 D 构造平面，满足 Dot(normal, point) + d = 0 的点在平面上。约定 normal 为单位向量，否则距离计算需先归一化。</p>
+<ul><li>参数 <code>normal</code>：平面法向量，理想为单位向量；零向量定义无效平面。</li><li>参数 <code>d</code>：平面方程常数项，等于法线方向上原点到平面的有符号距离的负值。</li></ul>
+<h4 id="planecreatefromvertices方法"><code>Plane::CreateFromVertices</code>（方法）</h4>
+<pre><code class="language-cpp">static Plane CreateFromVertices(const Vector3&amp; point1, const Vector3&amp; point2, const Vector3&amp; point3) noexcept</code></pre>
+<p>由三点构造平面（逆时针顺序决定法线方向）。退化情形：三点共线时叉积为零，归一化得到零法线，平面无效。</p>
+<h4 id="planenormalize方法"><code>Plane::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">static Plane Normalize(const Plane&amp; plane) noexcept</code></pre>
+<p>把平面的法向量归一化为单位长度，并按相同比例缩放 D，使平面方程不变但距离计算直接有效。退化情形：法线为零时原样返回，避免除零。</p>
+<ul><li>参数 <code>plane</code>：待归一化的平面，其法线可为任意非零长度。</li><li>返回：法线为单位长度的等价平面；原法线为零时返回原平面。</li></ul>
+<h4 id="planenormalize方法"><code>Plane::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">Plane Normalize() const noexcept</code></pre>
+<p>Normalize 的实例重载，返回法线已归一化的等价平面。</p>
+<ul><li>返回：法线为单位长度的平面；原法线为零时返回自身。</li></ul>
+<h4 id="planedotcoordinate方法"><code>Plane::DotCoordinate</code>（方法）</h4>
+<pre><code class="language-cpp">float DotCoordinate(const Vector3&amp; point) const noexcept</code></pre>
+<p>点到平面的有符号距离：Dot(Normal, point) + D。法线为单位向量时结果即真实距离，符号表示点位于法线正向还是负向一侧。</p>
+<ul><li>参数 <code>point</code>：待求距离的点坐标。</li><li>返回：有符号距离；0 表示点恰在平面上，正值在法线正向一侧，负值在另一侧。</li></ul>
+<h4 id="planedotnormal方法"><code>Plane::DotNormal</code>（方法）</h4>
+<pre><code class="language-cpp">float DotNormal(const Vector3&amp; normal) const noexcept</code></pre>
+<p>计算平面法向量与给定向量的点积，用于判断某方向与平面法线的夹角关系（平行、垂直或同向）。</p>
+<ul><li>参数 <code>normal</code>：参与点积的方向向量，无需为单位向量。</li><li>返回：点积标量：为 0 表示该方向平行于平面。</li></ul>
+<h4 id="transform方法"><code>Transform</code>（方法）</h4>
+<pre><code class="language-cpp">inline Vector2 Vector2::Transform(const Vector2&amp; position, const Matrix3x2&amp; matrix) noexcept</code></pre>
+<p>函数 <code>Transform</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>position</code>：输入参数 <code>position</code>。</li><li>参数 <code>matrix</code>：输入参数 <code>matrix</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="transform方法"><code>Transform</code>（方法）</h4>
+<pre><code class="language-cpp">inline Vector3 Vector3::Transform(const Vector3&amp; position, const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>函数 <code>Transform</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>position</code>：输入参数 <code>position</code>。</li><li>参数 <code>matrix</code>：输入参数 <code>matrix</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="transformnormal方法"><code>TransformNormal</code>（方法）</h4>
+<pre><code class="language-cpp">inline Vector3 Vector3::TransformNormal(const Vector3&amp; normal, const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>函数 <code>TransformNormal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>normal</code>：输入参数 <code>normal</code>。</li><li>参数 <code>matrix</code>：输入参数 <code>matrix</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="transform方法"><code>Transform</code>（方法）</h4>
+<pre><code class="language-cpp">inline Vector3 Vector3::Transform(const Vector3&amp; position, const Quaternion&amp; rotation) noexcept</code></pre>
+<p>函数 <code>Transform</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>position</code>：输入参数 <code>position</code>。</li><li>参数 <code>rotation</code>：输入参数 <code>rotation</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="transform方法"><code>Transform</code>（方法）</h4>
+<pre><code class="language-cpp">inline Vector4 Vector4::Transform(const Vector4&amp; vector, const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>函数 <code>Transform</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>vector</code>：输入参数 <code>vector</code>。</li><li>参数 <code>matrix</code>：输入参数 <code>matrix</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="createfromrotationmatrix方法"><code>CreateFromRotationMatrix</code>（方法）</h4>
+<pre><code class="language-cpp">inline Quaternion Quaternion::CreateFromRotationMatrix(const Matrix4x4&amp; matrix) noexcept</code></pre>
+<p>函数 <code>CreateFromRotationMatrix</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>matrix</code>：输入参数 <code>matrix</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-numerics-imagekernelsh">ASL/Numerics/ImageKernels.h</h2>
+<h4 id="cannykernels类型"><code>CannyKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class CannyKernels final {</code></pre>
+<p>Canny 边缘收尾内核。</p>
+<h4 id="cannykernelsstrong字段"><code>CannyKernels::Strong</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt8 Strong = 2</code></pre>
+<p>强边标记。</p>
+<h4 id="cannykernelsweak字段"><code>CannyKernels::Weak</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt8 Weak = 1</code></pre>
+<p>弱边标记。</p>
+<h4 id="cannykernelsbackground字段"><code>CannyKernels::Background</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt8 Background</code></pre>
+<p>背景标记。</p>
+<h4 id="cannykernelscannykernels方法"><code>CannyKernels::CannyKernels</code>（方法）</h4>
+<pre><code class="language-cpp">CannyKernels()</code></pre>
+<p>构造 <code>CannyKernels</code>：按参数初始化实例。</p>
+<h4 id="cannykernelsdoublethreshold方法"><code>CannyKernels::DoubleThreshold</code>（方法）</h4>
+<pre><code class="language-cpp">static void DoubleThreshold(const Float32* thinned, SizeType width, SizeType height, Float32 low, Float32 high, UInt8* states) noexcept</code></pre>
+<p>双阈值分类（0/1/2 三态）。</p>
+<h4 id="cannykernelshysteresis方法"><code>CannyKernels::Hysteresis</code>（方法）</h4>
+<pre><code class="language-cpp">static void Hysteresis(UInt8* states, SizeType width, SizeType height) noexcept</code></pre>
+<p>滞后连接：弱边与强边 8 邻域连通则升级。</p>
+<h4 id="cannykernelstobinary方法"><code>CannyKernels::ToBinary</code>（方法）</h4>
+<pre><code class="language-cpp">static void ToBinary(const UInt8* states, SizeType width, SizeType height, UInt8* output) noexcept</code></pre>
+<p>从三态生成最终二值边缘图。</p>
+<h4 id="edgekernels类型"><code>EdgeKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class EdgeKernels final {</code></pre>
+<p>边缘检测内核。</p>
+<h4 id="edgekernelsedgekernels方法"><code>EdgeKernels::EdgeKernels</code>（方法）</h4>
+<pre><code class="language-cpp">EdgeKernels()</code></pre>
+<p>构造 <code>EdgeKernels</code>：按参数初始化实例。</p>
+<h4 id="edgekernelssobel方法"><code>EdgeKernels::Sobel</code>（方法）</h4>
+<pre><code class="language-cpp">static void Sobel(const Float32* gray, SizeType width, SizeType height, Float32* gx, Float32* gy, Float32* magnitude) noexcept</code></pre>
+<p>Sobel 梯度与幅值。</p>
+<h4 id="edgekernelsnonmaxsuppression方法"><code>EdgeKernels::NonMaxSuppression</code>（方法）</h4>
+<pre><code class="language-cpp">static void NonMaxSuppression(const Float32* gx, const Float32* gy, const Float32* magnitude, SizeType width, SizeType height, Float32* thinned) noexcept</code></pre>
+<p>非极大值抑制（4 方向量化）。</p>
+<h4 id="morphologykernels类型"><code>MorphologyKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class MorphologyKernels final {</code></pre>
+<p>灰度形态学内核。</p>
+<h4 id="morphologykernelsmorphologykernels方法"><code>MorphologyKernels::MorphologyKernels</code>（方法）</h4>
+<pre><code class="language-cpp">MorphologyKernels()</code></pre>
+<p>构造 <code>MorphologyKernels</code>：按参数初始化实例。</p>
+<h4 id="morphologykernelserode方法"><code>MorphologyKernels::Erode</code>（方法）</h4>
+<pre><code class="language-cpp">static void Erode(const Float32* source, SizeType width, SizeType height, SizeType radius, Float32* destination, Float32* scratch) noexcept</code></pre>
+<p>腐蚀（邻域最小值）。</p>
+<h4 id="morphologykernelsdilate方法"><code>MorphologyKernels::Dilate</code>（方法）</h4>
+<pre><code class="language-cpp">static void Dilate(const Float32* source, SizeType width, SizeType height, SizeType radius, Float32* destination, Float32* scratch) noexcept</code></pre>
+<p>膨胀（邻域最大值）。</p>
+<h4 id="morphologykernelsopen方法"><code>MorphologyKernels::Open</code>（方法）</h4>
+<pre><code class="language-cpp">static void Open(const Float32* source, SizeType width, SizeType height, SizeType radius, Float32* destination, Float32* scratch) noexcept</code></pre>
+<p>开运算（先腐蚀后膨胀）。</p>
+<h4 id="morphologykernelsclose方法"><code>MorphologyKernels::Close</code>（方法）</h4>
+<pre><code class="language-cpp">static void Close(const Float32* source, SizeType width, SizeType height, SizeType radius, Float32* destination, Float32* scratch) noexcept</code></pre>
+<p>闭运算（先膨胀后腐蚀）。</p>
+<h4 id="morphologykernelsrequiredscratch方法"><code>MorphologyKernels::RequiredScratch</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType RequiredScratch(SizeType width, SizeType height) noexcept</code></pre>
+<p>开/闭运算所需的 scratch 元素数。</p>
+<ul><li>说明：布局：[中间结果 width<em>height][单趟工作区 width</em>height]， 开/闭需要中间结果，单趟滤波需要工作区，所以按两倍留。</li></ul>
+<h4 id="histogramkernels类型"><code>HistogramKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class HistogramKernels final {</code></pre>
+<p>直方图内核。</p>
+<h4 id="histogramkernelshistogramkernels方法"><code>HistogramKernels::HistogramKernels</code>（方法）</h4>
+<pre><code class="language-cpp">HistogramKernels()</code></pre>
+<p>构造 <code>HistogramKernels</code>：按参数初始化实例。</p>
+<h4 id="histogramkernelsbuildhistogram方法"><code>HistogramKernels::BuildHistogram</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 BuildHistogram(const Float32* values, SizeType count, Float32 low, Float32 high, UInt32* bins, SizeType binCount) noexcept</code></pre>
+<p>等宽分桶计数；返回写入总计数。</p>
+<h4 id="histogramkernelspercentilebin方法"><code>HistogramKernels::PercentileBin</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType PercentileBin(const UInt32* bins, SizeType binCount, Float32 percent) noexcept</code></pre>
+<p>百分位所在的桶下标（累计计数首次达到 p%）。</p>
+<h4 id="histogramkernelsbincenter方法"><code>HistogramKernels::BinCenter</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 BinCenter(Float32 low, Float32 high, SizeType binCount, SizeType index) noexcept</code></pre>
+<p>桶中心值。</p>
+<h4 id="histogramkernelsequalizemap方法"><code>HistogramKernels::EqualizeMap</code>（方法）</h4>
+<pre><code class="language-cpp">static void EqualizeMap(const UInt32* bins, SizeType binCount, UInt32* mapping) noexcept</code></pre>
+<p>均衡映射：输入桶 → 输出桶。</p>
+<h4 id="noisekernels类型"><code>NoiseKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class NoiseKernels final {</code></pre>
+<p>噪声内核。</p>
+<h4 id="noisekernelsnoisekernels方法"><code>NoiseKernels::NoiseKernels</code>（方法）</h4>
+<pre><code class="language-cpp">NoiseKernels()</code></pre>
+<p>构造 <code>NoiseKernels</code>：按参数初始化实例。</p>
+<h4 id="noisekernelsnext方法"><code>NoiseKernels::Next</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Next(UInt32 state) noexcept</code></pre>
+<p>推进一次 xorshift32 状态。</p>
+<h4 id="noisekernelsuniform方法"><code>NoiseKernels::Uniform</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Uniform(UInt32 state) noexcept</code></pre>
+<p>[0,1) 均匀分布。</p>
+<h4 id="noisekernelswhite方法"><code>NoiseKernels::White</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 White(UInt32 state, Float32* output, SizeType count, Float32 amplitude) noexcept</code></pre>
+<p>白噪声写入输出，返回最终状态。</p>
+<h4 id="noisekernelspink方法"><code>NoiseKernels::Pink</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Pink(UInt32 state, Float32* output, SizeType count, Float32 amplitude) noexcept</code></pre>
+<p>粉噪声（三个一阶低通叠加），返回最终状态。</p>
+<h4 id="noisekernelsrmsnormalize方法"><code>NoiseKernels::RmsNormalize</code>（方法）</h4>
+<pre><code class="language-cpp">static void RmsNormalize(Float32* data, SizeType count, Float32 targetRms) noexcept</code></pre>
+<p>按目标 RMS 归一化（全零输入不改）。</p>
+<h4 id="normalizationkernels类型"><code>NormalizationKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class NormalizationKernels final {</code></pre>
+<p>归一化内核。</p>
+<h4 id="normalizationkernelsnormalizationkernels方法"><code>NormalizationKernels::NormalizationKernels</code>（方法）</h4>
+<pre><code class="language-cpp">NormalizationKernels()</code></pre>
+<p>构造 <code>NormalizationKernels</code>：按参数初始化实例。</p>
+<h4 id="normalizationkernelshassse2方法"><code>NormalizationKernels::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2 累加。</p>
+<h4 id="normalizationkernelsmaxof方法"><code>NormalizationKernels::MaxOf</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 MaxOf(const Float32* values, SizeType dims) noexcept</code></pre>
+<p>最大值。</p>
+<h4 id="normalizationkernelsmean方法"><code>NormalizationKernels::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Mean(const Float32* values, SizeType dims) noexcept</code></pre>
+<p>均值。</p>
+<h4 id="normalizationkernelsvariance方法"><code>NormalizationKernels::Variance</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Variance(const Float32* values, SizeType dims, Float32 mean) noexcept</code></pre>
+<p>总体方差（除以 dims）。</p>
+<h4 id="normalizationkernelssoftmax方法"><code>NormalizationKernels::Softmax</code>（方法）</h4>
+<pre><code class="language-cpp">static void Softmax(const Float32* values, Float32* output, SizeType dims) noexcept</code></pre>
+<p>数值稳定 softmax（先减最大值）。</p>
+<h4 id="normalizationkernelslayernorm方法"><code>NormalizationKernels::LayerNorm</code>（方法）</h4>
+<pre><code class="language-cpp">static void LayerNorm(const Float32* values, Float32* output, SizeType dims, Float32 epsilon, const Float32* gamma, const Float32* beta) noexcept</code></pre>
+<p>LayerNorm：gamma/beta 为空时按 1 / 0。</p>
+<h2 id="asl-numerics-imageprocessingfilterh">ASL/Numerics/ImageProcessingFilter.h</h2>
+<h4 id="integralimage类型"><code>IntegralImage</code>（类型）</h4>
+<pre><code class="language-cpp">class IntegralImage final {</code></pre>
+<p>积分图内核。</p>
+<h4 id="integralimageintegralimage方法"><code>IntegralImage::IntegralImage</code>（方法）</h4>
+<pre><code class="language-cpp">IntegralImage()</code></pre>
+<p>构造 <code>IntegralImage</code>：按参数初始化实例。</p>
+<h4 id="integralimagetablesize方法"><code>IntegralImage::TableSize</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType TableSize(SizeType width, SizeType height) noexcept</code></pre>
+<p>表所需的 Float64 个数。</p>
+<h4 id="integralimagebuild方法"><code>IntegralImage::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static void Build(const Float32* image, SizeType width, SizeType height, Float64* table) noexcept</code></pre>
+<p>构建和表（table 需 (w+1)*(h+1) 个元素）。</p>
+<h4 id="integralimagebuildsquared方法"><code>IntegralImage::BuildSquared</code>（方法）</h4>
+<pre><code class="language-cpp">static void BuildSquared(const Float32* image, SizeType width, SizeType height, Float64* table) noexcept</code></pre>
+<p>构建平方和表。</p>
+<h4 id="integralimageboxsum方法"><code>IntegralImage::BoxSum</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 BoxSum(const Float64* table, SizeType width, SizeType height, SizeType x0, SizeType y0, SizeType x1, SizeType y1) noexcept</code></pre>
+<p>半开矩形 [x0,x1) × [y0,y1) 的和。</p>
+<h4 id="integralimageboxmean方法"><code>IntegralImage::BoxMean</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 BoxMean(const Float64* table, SizeType width, SizeType height, SizeType x0, SizeType y0, SizeType x1, SizeType y1) noexcept</code></pre>
+<p>矩形均值。</p>
+<h4 id="integralimageboxvariance方法"><code>IntegralImage::BoxVariance</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 BoxVariance(const Float64* sumTable, const Float64* squaredTable, SizeType width, SizeType height, SizeType x0, SizeType y0, SizeType x1, SizeType y1) noexcept</code></pre>
+<p>矩形方差（E[x²] − E[x]²）。</p>
+<h4 id="adaptivethreshold类型"><code>AdaptiveThreshold</code>（类型）</h4>
+<pre><code class="language-cpp">class AdaptiveThreshold final {</code></pre>
+<p>自适应阈值内核。</p>
+<h4 id="adaptivethresholdadaptivethreshold方法"><code>AdaptiveThreshold::AdaptiveThreshold</code>（方法）</h4>
+<pre><code class="language-cpp">AdaptiveThreshold()</code></pre>
+<p>构造 <code>AdaptiveThreshold</code>：按参数初始化实例。</p>
+<h4 id="adaptivethresholdotsu方法"><code>AdaptiveThreshold::Otsu</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Otsu(const UInt8* pixels, SizeType count) noexcept</code></pre>
+<p>Otsu 全局阈值（UInt8 灰度直方图）。</p>
+<h4 id="adaptivethresholdlocalmean方法"><code>AdaptiveThreshold::LocalMean</code>（方法）</h4>
+<pre><code class="language-cpp">static bool LocalMean(const Float32* image, SizeType width, SizeType height, SizeType window, Float32 offset, UInt8* binary, Float64* table, SizeType tableFloats) noexcept</code></pre>
+<p>局部均值阈值（积分图加速，表由调用方提供）。</p>
+<ul><li>返回：参数非法或表容量不足时返回 false。</li></ul>
+<h4 id="blockconvolution类型"><code>BlockConvolution</code>（类型）</h4>
+<pre><code class="language-cpp">class BlockConvolution final {</code></pre>
+<p>重叠保留卷积。</p>
+<h4 id="blockconvolutionblockconvolution方法"><code>BlockConvolution::BlockConvolution</code>（方法）</h4>
+<pre><code class="language-cpp">BlockConvolution()</code></pre>
+<p>构造 <code>BlockConvolution</code>：按参数初始化实例。</p>
+<h4 id="blockconvolutionoutputlength方法"><code>BlockConvolution::OutputLength</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType OutputLength(SizeType signalLength, SizeType kernelLength) noexcept</code></pre>
+<p>输出长度。</p>
+<h4 id="blockconvolutionrequiredscratch方法"><code>BlockConvolution::RequiredScratch</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType RequiredScratch(SizeType blockSize) noexcept</code></pre>
+<p>所需 scratch 的 float 数（4 个 FFT 长度）。</p>
+<h4 id="blockconvolutionconvolve方法"><code>BlockConvolution::Convolve</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Convolve(const Float32* signal, SizeType signalLength, const Float32* kernel, SizeType kernelLength, SizeType blockSize, Float32* output, SizeType outputCapacity, Float32* scratch, SizeType scratchFloats) noexcept</code></pre>
+<p>分块卷积。</p>
+<h4 id="imagefilters类型"><code>ImageFilters</code>（类型）</h4>
+<pre><code class="language-cpp">class ImageFilters final {</code></pre>
+<p>图像滤波内核。</p>
+<h4 id="imagefiltersimagefilters方法"><code>ImageFilters::ImageFilters</code>（方法）</h4>
+<pre><code class="language-cpp">ImageFilters()</code></pre>
+<p>构造 <code>ImageFilters</code>：按参数初始化实例。</p>
+<h4 id="imagefiltershassse2方法"><code>ImageFilters::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2 卷积。</p>
+<h4 id="imagefiltersblurseparable方法"><code>ImageFilters::BlurSeparable</code>（方法）</h4>
+<pre><code class="language-cpp">static void BlurSeparable(const Float32* src, Float32* dst, SizeType width, SizeType height, SizeType radius, Float32* scratch) noexcept</code></pre>
+<p>可分离盒式模糊：水平滑动窗口 + 垂直滑动窗口。</p>
+<h4 id="imagefiltersconvolve3x3方法"><code>ImageFilters::Convolve3x3</code>（方法）</h4>
+<pre><code class="language-cpp">static void Convolve3x3(const Float32* src, Float32* dst, SizeType width, SizeType height, const Float32* kernel) noexcept</code></pre>
+<p>标量 3x3 卷积（边界 clamp）。</p>
+<h4 id="imagefiltersconvolve3x3simd方法"><code>ImageFilters::Convolve3x3Simd</code>（方法）</h4>
+<pre><code class="language-cpp">static void Convolve3x3Simd(const Float32* src, Float32* dst, SizeType width, SizeType height, const Float32* kernel) noexcept</code></pre>
+<p>SSE2 3x3 卷积：4 个相邻像素一组，余下走标量。</p>
+<h4 id="stencil类型"><code>Stencil</code>（类型）</h4>
+<pre><code class="language-cpp">class Stencil final {</code></pre>
+<p>三维 7 点模板内核。</p>
+<h4 id="stencilstencil方法"><code>Stencil::Stencil</code>（方法）</h4>
+<pre><code class="language-cpp">Stencil()</code></pre>
+<p>构造 <code>Stencil</code>：按参数初始化实例。</p>
+<h4 id="stencilsimdavailable方法"><code>Stencil::SimdAvailable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SimdAvailable() noexcept</code></pre>
+<p>SSE2 是否可用。</p>
+<h4 id="stencilstencil7方法"><code>Stencil::Stencil7</code>（方法）</h4>
+<pre><code class="language-cpp">static void Stencil7(const Float32* input, SizeType width, SizeType height, SizeType depth, Float32 center, Float32 neighbor, Float32* output) noexcept</code></pre>
+<p>朴素实现（全量边界判断）。</p>
+<h4 id="stencilstencil7simd方法"><code>Stencil::Stencil7Simd</code>（方法）</h4>
+<pre><code class="language-cpp">static void Stencil7Simd(const Float32* input, SizeType width, SizeType height, SizeType depth, Float32 center, Float32 neighbor, Float32* output) noexcept</code></pre>
+<p>SSE2 实现（边界行回退标量）。</p>
+<h4 id="stencilstencil7tiled方法"><code>Stencil::Stencil7Tiled</code>（方法）</h4>
+<pre><code class="language-cpp">static void Stencil7Tiled(const Float32* input, SizeType width, SizeType height, SizeType depth, Float32 center, Float32 neighbor, Float32* output, SizeType tileZ = DefaultTile, SizeType tileY = DefaultTile) noexcept</code></pre>
+<p>缓存分块标量实现。</p>
+<h4 id="stencilstencil7tiledsimd方法"><code>Stencil::Stencil7TiledSimd</code>（方法）</h4>
+<pre><code class="language-cpp">static void Stencil7TiledSimd(const Float32* input, SizeType width, SizeType height, SizeType depth, Float32 center, Float32 neighbor, Float32* output, SizeType tileZ = DefaultTile, SizeType tileY = DefaultTile) noexcept</code></pre>
+<p>缓存分块 + SSE2 实现。</p>
+<h4 id="componentstats类型"><code>ComponentStats</code>（类型）</h4>
+<pre><code class="language-cpp">struct ComponentStats final {</code></pre>
+<p>连通域统计。</p>
+<h4 id="componentstatsarea字段"><code>ComponentStats::Area</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Area</code></pre>
+<p>像素数。</p>
+<h4 id="componentstatsminx字段"><code>ComponentStats::MinX</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MinX</code></pre>
+<p>最小 X。</p>
+<h4 id="componentstatsminy字段"><code>ComponentStats::MinY</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MinY</code></pre>
+<p>最小 Y。</p>
+<h4 id="componentstatsmaxx字段"><code>ComponentStats::MaxX</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxX</code></pre>
+<p>最大 X。</p>
+<h4 id="componentstatsmaxy字段"><code>ComponentStats::MaxY</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxY</code></pre>
+<p>最大 Y。</p>
+<h4 id="connectedcomponents类型"><code>ConnectedComponents</code>（类型）</h4>
+<pre><code class="language-cpp">class ConnectedComponents final {</code></pre>
+<p>连通域标记内核。</p>
+<h4 id="connectedcomponentsmaximumpixels字段"><code>ConnectedComponents::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumPixels = 4096</code></pre>
+<p>支持的像素数上限。</p>
+<h4 id="connectedcomponentsconnectedcomponents方法"><code>ConnectedComponents::ConnectedComponents</code>（方法）</h4>
+<pre><code class="language-cpp">ConnectedComponents()</code></pre>
+<p>构造 <code>ConnectedComponents</code>：按参数初始化实例。</p>
+<h4 id="connectedcomponentslabel方法"><code>ConnectedComponents::Label</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Label(const UInt8* mask, SizeType width, SizeType height, UInt32* labels, bool eightConnected) noexcept</code></pre>
+<p>标记连通域，返回分量数（标签从 1 开始）。</p>
+<h4 id="connectedcomponentscollect方法"><code>ConnectedComponents::Collect</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Collect(const UInt32* labels, SizeType width, SizeType height, ComponentStats* stats, SizeType capacity) noexcept</code></pre>
+<p>收集每个分量的面积与包围盒。</p>
+<h2 id="asl-numerics-intervalenclosureh">ASL/Numerics/IntervalEnclosure.h</h2>
+<h4 id="enclosure类型"><code>Enclosure</code>（类型）</h4>
+<pre><code class="language-cpp">class Enclosure final {</code></pre>
+<p>一个闭区间 [Lower, Upper]，保证包含对应的精确实数结果。</p>
+<ul><li>类型参数 <code>T</code>：底层浮点类型。</li><li>说明：空区间用 Lower &gt; Upper 表示（例如除以含零区间时产生），此时 IsEmpty() 为真， 任何参与空区间的运算结果也是空。这条约定让「无定义」沿表达式传播， 而不是退化成某个看起来合法的数。</li></ul>
+<h4 id="enclosurevaluetype别名"><code>Enclosure::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>底层标量类型。</p>
+<h4 id="enclosuretranscendentalulps字段"><code>Enclosure::TranscendentalUlps</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Int32 TranscendentalUlps = 2</code></pre>
+<p>超越函数外扩的 ulp 数。这是本模块唯一的外来假设： C 标准库不保证 exp/log/sin/cos 正确舍入，这里按「相对误差 ≤ 该值」处理。 默认 2；目标平台 libm 更差时调大。</p>
+<h4 id="enclosureenclosure方法"><code>Enclosure::Enclosure</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure()</code></pre>
+<p>构造退化为单点的区间 [0, 0]。</p>
+<h4 id="enclosureenclosure方法"><code>Enclosure::Enclosure</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Enclosure(T value) : Lower(value) , Upper(value)</code></pre>
+<p>构造单点区间 [value, value]。</p>
+<ul><li>参数 <code>value</code>：取值；NaN 会产生空区间。</li></ul>
+<h4 id="enclosureenclosure方法"><code>Enclosure::Enclosure</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure(T lower, T upper) : Lower(lower) , Upper(upper)</code></pre>
+<p>构造区间 [lower, upper]。</p>
+<ul><li>参数 <code>lower</code>：下界。</li><li>参数 <code>upper</code>：上界；小于下界时得到空区间。</li></ul>
+<h4 id="enclosureentire方法"><code>Enclosure::Entire</code>（方法）</h4>
+<pre><code class="language-cpp">static Enclosure Entire()</code></pre>
+<p>全实数轴 (-∞, +∞)。</p>
+<ul><li>返回：无界区间。</li></ul>
+<h4 id="enclosureempty方法"><code>Enclosure::Empty</code>（方法）</h4>
+<pre><code class="language-cpp">static Enclosure Empty()</code></pre>
+<p>空区间（Lower &gt; Upper）。</p>
+<ul><li>返回：空区间。</li></ul>
+<h4 id="enclosureisempty方法"><code>Enclosure::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否为空区间。</p>
+<ul><li>返回：Lower 大于 Upper（含 NaN 情形）时返回 true。</li></ul>
+<h4 id="enclosureispoint方法"><code>Enclosure::IsPoint</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsPoint() const noexcept</code></pre>
+<p>是否为单点区间。</p>
+<ul><li>返回：上下界相等时返回 true。</li></ul>
+<h4 id="enclosureisunbounded方法"><code>Enclosure::IsUnbounded</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUnbounded() const noexcept</code></pre>
+<p>是否为无界区间。</p>
+<ul><li>返回：区间真实且任一端为无穷时返回 true；空区间返回 false。</li><li>说明：空区间用 Lower=+∞、Upper=−∞ 编码，两端都是无穷，但它表达的是「无定义」而不是 「覆盖整个实轴」。若这里返回 true，调用方把 Infinite/Entire 与 Empty 混为一谈， 就会把「除零导致无解」当成「结果很大」继续算下去。因此必须先排除空区间。</li></ul>
+<h4 id="enclosurewidth方法"><code>Enclosure::Width</code>（方法）</h4>
+<pre><code class="language-cpp">T Width() const noexcept</code></pre>
+<p>区间宽度（上界 − 下界）。</p>
+<ul><li>返回：宽度；空区间返回 0，无界返回 +∞。</li></ul>
+<h4 id="enclosuremidpoint方法"><code>Enclosure::Midpoint</code>（方法）</h4>
+<pre><code class="language-cpp">T Midpoint() const noexcept</code></pre>
+<p>区间中点。</p>
+<ul><li>返回：中点；非有限区间返回 0。</li><li>说明：用 Lower + (Upper − Lower)/2 而不是 (Lower+Upper)/2：后者在两端同号且 接近极值时会溢出成 ±∞。</li></ul>
+<h4 id="enclosurerelativewidth方法"><code>Enclosure::RelativeWidth</code>（方法）</h4>
+<pre><code class="language-cpp">T RelativeWidth() const noexcept</code></pre>
+<p>区间的相对宽度（宽度 / 量级）。</p>
+<ul><li>返回：相对宽度；区间含 0 或无界时返回 +∞。</li></ul>
+<h4 id="enclosurecontains方法"><code>Enclosure::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(T value) const noexcept</code></pre>
+<p>是否包含某个值。</p>
+<ul><li>参数 <code>value</code>：待检查的值。</li><li>返回：Lower ≤ value ≤ Upper 时返回 true；空区间恒为 false。</li></ul>
+<h4 id="enclosurecontains方法"><code>Enclosure::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const Enclosure&amp; other) const noexcept</code></pre>
+<p>是否包含另一个区间。</p>
+<ul><li>参数 <code>other</code>：待检查的区间。</li><li>返回：other 完全落在本区间内时返回 true。</li></ul>
+<h4 id="enclosureintersects方法"><code>Enclosure::Intersects</code>（方法）</h4>
+<pre><code class="language-cpp">bool Intersects(const Enclosure&amp; other) const noexcept</code></pre>
+<p>两个区间是否有交。</p>
+<ul><li>参数 <code>other</code>：另一个区间。</li><li>返回：存在公共点时返回 true。</li></ul>
+<h4 id="enclosureintersection方法"><code>Enclosure::Intersection</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Intersection(const Enclosure&amp; other) const noexcept</code></pre>
+<p>交集。</p>
+<ul><li>参数 <code>other</code>：另一个区间。</li><li>返回：交集；无交时为空区间。</li></ul>
+<h4 id="enclosurehull方法"><code>Enclosure::Hull</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Hull(const Enclosure&amp; other) const noexcept</code></pre>
+<p>并的凸包（最小包含区间）。</p>
+<ul><li>参数 <code>other</code>：另一个区间。</li><li>返回：同时包含两者的最小区间；任一为空时返回另一个。</li></ul>
+<h4 id="enclosurewiden方法"><code>Enclosure::Widen</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Widen(Int32 ulps) const noexcept</code></pre>
+<p>把区间两侧各外扩若干 ulp。</p>
+<ul><li>参数 <code>ulps</code>：外扩的 ulp 数；0 表示不扩。</li><li>返回：外扩后的区间。</li></ul>
+<h4 id="enclosureoperator方法"><code>Enclosure::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure operator+(const Enclosure&amp; other) const noexcept</code></pre>
+<p>加法。</p>
+<ul><li>参数 <code>other</code>：另一个区间。</li><li>返回：包含所有 a+b 的区间。</li><li>说明：四个端点加法各用一次 TwoSum：舍入误差 e 是<strong>精确</strong>算出来的， 只按 e 扩界，因此精确结果（如 2+3）仍是点区间。</li></ul>
+<h4 id="enclosureoperator方法"><code>Enclosure::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure operator-(const Enclosure&amp; other) const noexcept</code></pre>
+<p>减法。</p>
+<ul><li>参数 <code>other</code>：另一个区间。</li><li>返回：包含所有 a−b 的区间。</li></ul>
+<h4 id="enclosureoperator方法"><code>Enclosure::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure operator*(const Enclosure&amp; other) const noexcept</code></pre>
+<p>乘法。</p>
+<ul><li>参数 <code>other</code>：另一个区间。</li><li>返回：包含所有 a·b 的区间。</li><li>说明：取四个端点积的最小/最大值（对实数域是精确外包络）， 每个积用 fma 残差修正。0·∞ 产生 NaN 时退回全轴。</li></ul>
+<h4 id="enclosureoperator方法"><code>Enclosure::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure operator/(const Enclosure&amp; other) const noexcept</code></pre>
+<p>除法。</p>
+<ul><li>参数 <code>other</code>：除数区间。</li><li>返回：包含所有 a/b 的区间；除数含 0 时返回空区间。</li><li>说明：除法没有误差无损变换。这里对每个端点商取残差 r = fma(-s, b, a)： 真值 = s + r/b。r ≠ 0 时把该端外扩 1 ulp；r = 0 时商是精确的，不扩。</li></ul>
+<h4 id="enclosureoperator方法"><code>Enclosure::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure operator-() const noexcept</code></pre>
+<p>取负（精确，不需扩界）。</p>
+<ul><li>返回：[−Upper, −Lower]。</li></ul>
+<h4 id="enclosuresqrt方法"><code>Enclosure::Sqrt</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Sqrt() const noexcept</code></pre>
+<p>平方根。</p>
+<ul><li>返回：包含所有 √x 的区间；区间含负数时把定义域截到 0。</li><li>说明：sqrt 在 IEEE-754 下正确舍入（误差 &lt; 0.5 ulp）。这里只在结果不是精确平方数时 扩 1 ulp，因此 sqrt([4,4]) 仍是点区间 [2,2]。</li></ul>
+<h4 id="enclosureexp方法"><code>Enclosure::Exp</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Exp() const noexcept</code></pre>
+<p>指数函数。</p>
+<ul><li>返回：包含所有 e^x 的区间。</li></ul>
+<h4 id="enclosurelog方法"><code>Enclosure::Log</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Log() const noexcept</code></pre>
+<p>自然对数。</p>
+<ul><li>返回：包含所有 ln x 的区间；区间含非正数时按最小正数截断。</li></ul>
+<h4 id="enclosuresin方法"><code>Enclosure::Sin</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Sin() const noexcept</code></pre>
+<p>正弦。</p>
+<ul><li>返回：包含所有 sin x 的区间。</li><li>说明：宽度 ≥ 2π 直接返回 [−1,1]；否则取端点值并检查区间内是否含 (2k+1)π/2 型极值点，含则把对应一侧扩到 ±1。极值点检测用一次 floor， 不会漏掉跨周期的情况（宽度已先被 2π 上界拦住）。</li></ul>
+<h4 id="enclosurecos方法"><code>Enclosure::Cos</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Cos() const noexcept</code></pre>
+<p>余弦。</p>
+<ul><li>返回：包含所有 cos x 的区间。</li><li>说明：极值点在 kπ；其余逻辑与 Sin 相同，包括「绝不用浮点做循环变量」这条。</li></ul>
+<h4 id="enclosureabs方法"><code>Enclosure::Abs</code>（方法）</h4>
+<pre><code class="language-cpp">Enclosure Abs() const noexcept</code></pre>
+<p>绝对值的区间（精确，不需扩界）。</p>
+<ul><li>返回：包含所有 |x| 的区间。</li></ul>
+<h2 id="asl-numerics-linearalgebrakernelsh">ASL/Numerics/LinearAlgebraKernels.h</h2>
+<h4 id="matrixkernels类型"><code>MatrixKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class MatrixKernels final {</code></pre>
+<p>稠密矩阵乘法内核。</p>
+<h4 id="matrixkernelsmatrixkernels方法"><code>MatrixKernels::MatrixKernels</code>（方法）</h4>
+<pre><code class="language-cpp">MatrixKernels()</code></pre>
+<p>构造 <code>MatrixKernels</code>：按参数初始化实例。</p>
+<h4 id="matrixkernelshassse2方法"><code>MatrixKernels::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2 内核。</p>
+<h4 id="matrixkernelsnaivemultiply方法"><code>MatrixKernels::NaiveMultiply</code>（方法）</h4>
+<pre><code class="language-cpp">static void NaiveMultiply(const Float32* a, const Float32* b, Float32* output, SizeType m, SizeType n, SizeType k) noexcept</code></pre>
+<p>朴素 i-k-j 矩阵乘法。</p>
+<h4 id="matrixkernelsblockedmultiply方法"><code>MatrixKernels::BlockedMultiply</code>（方法）</h4>
+<pre><code class="language-cpp">static void BlockedMultiply(const Float32* a, const Float32* b, Float32* output, SizeType m, SizeType n, SizeType k) noexcept</code></pre>
+<p>缓存分块矩阵乘法（32×32×128 块）。</p>
+<h4 id="matrixkernelssimdmultiply方法"><code>MatrixKernels::SimdMultiply</code>（方法）</h4>
+<pre><code class="language-cpp">static void SimdMultiply(const Float32* a, const Float32* b, Float32* output, SizeType m, SizeType n, SizeType k) noexcept</code></pre>
+<p>AVX2/SSE2 外积矩阵乘法（F32）。</p>
+<h4 id="matrixkernelssimdmultiplyf64方法"><code>MatrixKernels::SimdMultiplyF64</code>（方法）</h4>
+<pre><code class="language-cpp">static void SimdMultiplyF64(const Float64* a, const Float64* b, Float64* output, SizeType m, SizeType n, SizeType k) noexcept</code></pre>
+<p>AVX2/SSE2 外积矩阵乘法（F64）。</p>
+<h4 id="matrixkernelstranspose方法"><code>MatrixKernels::Transpose</code>（方法）</h4>
+<pre><code class="language-cpp">static void Transpose(const Float32* input, SizeType rows, SizeType cols, Float32* output) noexcept</code></pre>
+<p>矩阵转置。</p>
+<h4 id="matrixmultiplykernels类型"><code>MatrixMultiplyKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class MatrixMultiplyKernels final {</code></pre>
+<p>稠密矩阵乘内核。</p>
+<h4 id="matrixmultiplykernelsmatrixmultiplykernels方法"><code>MatrixMultiplyKernels::MatrixMultiplyKernels</code>（方法）</h4>
+<pre><code class="language-cpp">MatrixMultiplyKernels()</code></pre>
+<p>构造 <code>MatrixMultiplyKernels</code>：按参数初始化实例。</p>
+<h4 id="matrixmultiplykernelshassse2方法"><code>MatrixMultiplyKernels::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2 axpy。</p>
+<h4 id="matrixmultiplykernelsmultiplynaive方法"><code>MatrixMultiplyKernels::MultiplyNaive</code>（方法）</h4>
+<pre><code class="language-cpp">static void MultiplyNaive(const Float32* a, const Float32* b, Float32* c, SizeType m, SizeType k, SizeType n) noexcept</code></pre>
+<p>朴素三循环。</p>
+<h4 id="matrixmultiplykernelsmultiplyaxpy方法"><code>MatrixMultiplyKernels::MultiplyAxpy</code>（方法）</h4>
+<pre><code class="language-cpp">static void MultiplyAxpy(const Float32* a, const Float32* b, Float32* c, SizeType m, SizeType k, SizeType n) noexcept</code></pre>
+<p>AVX2/SSE2 axpy 形式：一行 C += 标量 × 一行 B。</p>
+<h4 id="matrixmultiplykernelsmultiplytiled方法"><code>MatrixMultiplyKernels::MultiplyTiled</code>（方法）</h4>
+<pre><code class="language-cpp">static void MultiplyTiled(const Float32* a, const Float32* b, Float32* c, SizeType m, SizeType k, SizeType n, SizeType tile = 32) noexcept</code></pre>
+<p>分块形式：按 tile 划分 i/j，提高 B 行复用。</p>
+<h4 id="transposekernels类型"><code>TransposeKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class TransposeKernels final {</code></pre>
+<p>矩阵转置内核。</p>
+<h4 id="transposekernelstransposekernels方法"><code>TransposeKernels::TransposeKernels</code>（方法）</h4>
+<pre><code class="language-cpp">TransposeKernels()</code></pre>
+<p>构造 <code>TransposeKernels</code>：按参数初始化实例。</p>
+<h4 id="transposekernelssimdavailable方法"><code>TransposeKernels::SimdAvailable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SimdAvailable() noexcept</code></pre>
+<p>SSE2 是否可用。</p>
+<h4 id="transposekernelsscalar方法"><code>TransposeKernels::Scalar</code>（方法）</h4>
+<pre><code class="language-cpp">static void Scalar(const Float32* input, SizeType rows, SizeType cols, Float32* output) noexcept</code></pre>
+<p>朴素转置。</p>
+<h4 id="transposekernelsblocked方法"><code>TransposeKernels::Blocked</code>（方法）</h4>
+<pre><code class="language-cpp">static void Blocked(const Float32* input, SizeType rows, SizeType cols, Float32* output, SizeType block = 32) noexcept</code></pre>
+<p>缓存分块转置。</p>
+<h4 id="transposekernelssimd方法"><code>TransposeKernels::Simd</code>（方法）</h4>
+<pre><code class="language-cpp">static void Simd(const Float32* input, SizeType rows, SizeType cols, Float32* output) noexcept</code></pre>
+<p>SSE2 4×4 转置（边缘标量）。</p>
+<h4 id="transposekernelsblockedsimd方法"><code>TransposeKernels::BlockedSimd</code>（方法）</h4>
+<pre><code class="language-cpp">static void BlockedSimd(const Float32* input, SizeType rows, SizeType cols, Float32* output, SizeType block = 32) noexcept</code></pre>
+<p>分块 + SSE2 转置。</p>
+<h4 id="vectordistancekernels类型"><code>VectorDistanceKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class VectorDistanceKernels final {</code></pre>
+<p>向量距离内核。</p>
+<h4 id="vectordistancekernelsvectordistancekernels方法"><code>VectorDistanceKernels::VectorDistanceKernels</code>（方法）</h4>
+<pre><code class="language-cpp">VectorDistanceKernels()</code></pre>
+<p>构造 <code>VectorDistanceKernels</code>：按参数初始化实例。</p>
+<h4 id="vectordistancekernelshassse2方法"><code>VectorDistanceKernels::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2。</p>
+<h4 id="vectordistancekernelsdot方法"><code>VectorDistanceKernels::Dot</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Dot(const Float32* a, const Float32* b, SizeType dims) noexcept</code></pre>
+<p>点积。</p>
+<h4 id="vectordistancekernelssquaredl2方法"><code>VectorDistanceKernels::SquaredL2</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 SquaredL2(const Float32* a, const Float32* b, SizeType dims) noexcept</code></pre>
+<p>平方欧氏距离。</p>
+<h4 id="vectordistancekernelsl1方法"><code>VectorDistanceKernels::L1</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 L1(const Float32* a, const Float32* b, SizeType dims) noexcept</code></pre>
+<p>曼哈顿距离。</p>
+<h4 id="vectordistancekernelscosinesimilarity方法"><code>VectorDistanceKernels::CosineSimilarity</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 CosineSimilarity(const Float32* a, const Float32* b, SizeType dims) noexcept</code></pre>
+<p>余弦相似度（任一向量范数为 0 时返回 0）。</p>
+<h4 id="vectordistancekernelsnearestneighbor方法"><code>VectorDistanceKernels::NearestNeighbor</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType NearestNeighbor(const Float32* query, const Float32* dataset, SizeType rows, SizeType dims) noexcept</code></pre>
+<p>在 rows×dims 数据集中找平方 L2 最小的行（并列取靠前）。</p>
+<h4 id="sparsekernels类型"><code>SparseKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class SparseKernels final {</code></pre>
+<p>CSR 稀疏矩阵内核。</p>
+<h4 id="sparsekernelssparsekernels方法"><code>SparseKernels::SparseKernels</code>（方法）</h4>
+<pre><code class="language-cpp">SparseKernels()</code></pre>
+<p>构造 <code>SparseKernels</code>：按参数初始化实例。</p>
+<h4 id="sparsekernelstransposecsr方法"><code>SparseKernels::TransposeCsr</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TransposeCsr(const Float64* values, const UInt32* colIndices, const UInt64* rowPtr, SizeType rows, SizeType cols, std::vector&lt;Float64&gt;&amp; transposedValues, std::vector&lt;UInt32&gt;&amp; transposedColumns, std::vector&lt;UInt64&gt;&amp; transposedRowPtr)</code></pre>
+<p>构造 A^T 的 CSR（值、列号、行偏移）。</p>
+<ul><li>参数 <code>values</code>：A 的非零元。</li><li>参数 <code>colIndices</code>：A 的列号。</li><li>参数 <code>rowPtr</code>：A 的行偏移（rows + 1 项）。</li><li>参数 <code>rows</code>：A 的行数。</li><li>参数 <code>cols</code>：A 的列数（转置后的行数）。</li><li>参数 <code>transposedValues</code>：输出 A^T 的值。</li><li>参数 <code>transposedColumns</code>：输出 A^T 的列号。</li><li>参数 <code>transposedRowPtr</code>：输出 A^T 的行偏移（cols + 1 项）。</li><li>返回：结构合法返回 true；失败时输出被清空。</li><li>说明：计数排序实现：O(rows + cols + nnz)，同一列内按原行号升序，结果确定。</li></ul>
+<h4 id="sparsekernelsnonzeros方法"><code>SparseKernels::NonZeros</code>（方法）</h4>
+<pre><code class="language-cpp">static bool NonZeros(const UInt64* rowPtr, SizeType rows, UInt64&amp; nnz) noexcept</code></pre>
+<p>非零元个数（rowPtr[rows]）。</p>
+<h4 id="sparsekernelsspmv方法"><code>SparseKernels::SpMV</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SpMV(const Float64* values, const UInt32* colIndices, const UInt64* rowPtr, SizeType rows, SizeType cols, const Float64* x, Float64* y) noexcept</code></pre>
+<p>y = A x。</p>
+<ul><li>参数 <code>values</code>：非零元值。</li><li>参数 <code>colIndices</code>：列号。</li><li>参数 <code>rowPtr</code>：行偏移（rows + 1 项）。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>x</code>：输入向量（cols 项）。</li><li>参数 <code>y</code>：输出向量（rows 项）。</li><li>返回：成功返回 true；结构非法返回 false。</li></ul>
+<h4 id="sparsekernelsspmvtranspose方法"><code>SparseKernels::SpMVTranspose</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SpMVTranspose(const Float64* values, const UInt32* colIndices, const UInt64* rowPtr, SizeType rows, SizeType cols, const Float64* x, Float64* y) noexcept</code></pre>
+<p>y = A^T x。</p>
+<ul><li>参数 <code>values</code>：非零元值。</li><li>参数 <code>colIndices</code>：列号。</li><li>参数 <code>rowPtr</code>：行偏移（rows + 1 项）。</li><li>参数 <code>rows</code>：A 的行数。</li><li>参数 <code>cols</code>：A 的列数（输出长度）。</li><li>参数 <code>x</code>：输入向量（rows 项）。</li><li>参数 <code>y</code>：输出向量（cols 项）。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="sparsekernelsspmm方法"><code>SparseKernels::SpMM</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SpMM(const Float64* values, const UInt32* colIndices, const UInt64* rowPtr, SizeType rows, SizeType cols, const Float64* dense, SizeType denseColumns, Float64* output) noexcept</code></pre>
+<p>C = A × B（B 稠密、行优先）。</p>
+<ul><li>参数 <code>values</code>：A 的非零元值。</li><li>参数 <code>colIndices</code>：A 的列号。</li><li>参数 <code>rowPtr</code>：A 的行偏移。</li><li>参数 <code>rows</code>：A 的行数。</li><li>参数 <code>cols</code>：A 的列数（等于 B 的行数）。</li><li>参数 <code>dense</code>：B，行优先，cols × denseColumns。</li><li>参数 <code>denseColumns</code>：B 的列数。</li><li>参数 <code>output</code>：C，行优先，rows × denseColumns。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="bitpackkernels类型"><code>BitPackKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class BitPackKernels final {</code></pre>
+<p>位压缩内核。</p>
+<h4 id="bitpackkernelsbitpackkernels方法"><code>BitPackKernels::BitPackKernels</code>（方法）</h4>
+<pre><code class="language-cpp">BitPackKernels()</code></pre>
+<p>构造 <code>BitPackKernels</code>：按参数初始化实例。</p>
+<h4 id="bitpackkernelspackedbytes方法"><code>BitPackKernels::PackedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType PackedBytes(SizeType count, UInt32 bits) noexcept</code></pre>
+<p>定宽打包所需字节数。</p>
+<h4 id="bitpackkernelspack方法"><code>BitPackKernels::Pack</code>（方法）</h4>
+<pre><code class="language-cpp">static void Pack(const UInt32* values, SizeType count, UInt32 bits, unsigned char* output) noexcept</code></pre>
+<p>打包：先清零输出区，再写入 LSB-first 位流。</p>
+<h4 id="bitpackkernelsunpack方法"><code>BitPackKernels::Unpack</code>（方法）</h4>
+<pre><code class="language-cpp">static void Unpack(const unsigned char* data, SizeType count, UInt32 bits, UInt32* output) noexcept</code></pre>
+<p>解包：按 LSB-first 还原 count 项。</p>
+<h4 id="bitpackkernelspopcount方法"><code>BitPackKernels::PopCount</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 PopCount(const unsigned char* data, SizeType bytes) noexcept</code></pre>
+<p>统计整个缓冲里 1 的个数。</p>
+<h4 id="bitpackkernelsrank方法"><code>BitPackKernels::Rank</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Rank(const unsigned char* data, SizeType bytes, SizeType bitIndex) noexcept</code></pre>
+<p>前 bitIndex 位里 1 的个数。</p>
+<h4 id="quantizekernels类型"><code>QuantizeKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class QuantizeKernels final {</code></pre>
+<p>量化内核。</p>
+<h4 id="quantizekernelsquantizekernels方法"><code>QuantizeKernels::QuantizeKernels</code>（方法）</h4>
+<pre><code class="language-cpp">QuantizeKernels()</code></pre>
+<p>构造 <code>QuantizeKernels</code>：按参数初始化实例。</p>
+<h4 id="quantizekernelshassse2方法"><code>QuantizeKernels::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2 批量转换。</p>
+<h4 id="quantizekernelscomputescale方法"><code>QuantizeKernels::ComputeScale</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 ComputeScale(Float32 minimum, Float32 maximum) noexcept</code></pre>
+<p>由范围计算 int8 量化步长。</p>
+<h4 id="quantizekernelsquantize方法"><code>QuantizeKernels::Quantize</code>（方法）</h4>
+<pre><code class="language-cpp">static Int8 Quantize(Float32 value, Float32 scale) noexcept</code></pre>
+<p>标量量化（round + clamp）。</p>
+<h4 id="quantizekernelsdequantize方法"><code>QuantizeKernels::Dequantize</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Dequantize(Int8 value, Float32 scale) noexcept</code></pre>
+<p>反量化。</p>
+<h4 id="quantizekernelsquantizebatch方法"><code>QuantizeKernels::QuantizeBatch</code>（方法）</h4>
+<pre><code class="language-cpp">static void QuantizeBatch(const Float32* src, Int8* dst, SizeType count, Float32 scale) noexcept</code></pre>
+<p>批量量化（SSE2 16 个一组）。</p>
+<h4 id="quantizekernelsdequantizebatch方法"><code>QuantizeKernels::DequantizeBatch</code>（方法）</h4>
+<pre><code class="language-cpp">static void DequantizeBatch(const Int8* src, Float32* dst, SizeType count, Float32 scale) noexcept</code></pre>
+<p>批量反量化（SSE2 4 个一组）。</p>
+<h4 id="interpolationkernels类型"><code>InterpolationKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class InterpolationKernels final {</code></pre>
+<p>插值内核。</p>
+<h4 id="interpolationkernelsinterpolationkernels方法"><code>InterpolationKernels::InterpolationKernels</code>（方法）</h4>
+<pre><code class="language-cpp">InterpolationKernels()</code></pre>
+<p>构造 <code>InterpolationKernels</code>：按参数初始化实例。</p>
+<h4 id="interpolationkernelshassse2方法"><code>InterpolationKernels::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2。</p>
+<h4 id="interpolationkernelslerp方法"><code>InterpolationKernels::Lerp</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr Float32 Lerp(Float32 a, Float32 b, Float32 t) noexcept</code></pre>
+<p>线性插值（允许外插）。</p>
+<h4 id="interpolationkernelslerparray方法"><code>InterpolationKernels::LerpArray</code>（方法）</h4>
+<pre><code class="language-cpp">static void LerpArray(const Float32* a, const Float32* b, Float32 t, Float32* output, SizeType count) noexcept</code></pre>
+<p>数组线性插值。</p>
+<h4 id="interpolationkernelssmoothstep方法"><code>InterpolationKernels::Smoothstep</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Smoothstep(Float32 edge0, Float32 edge1, Float32 x) noexcept</code></pre>
+<p>smoothstep：edge0 == edge1 时退化为阶跃。</p>
+<h4 id="interpolationkernelsbilinear方法"><code>InterpolationKernels::Bilinear</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Bilinear(const Float32* image, SizeType width, SizeType height, Float32 x, Float32 y) noexcept</code></pre>
+<p>双线性采样（坐标夹到图像内，边缘 clamp）。</p>
+<h4 id="interpolationkernelscatmullrom方法"><code>InterpolationKernels::CatmullRom</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 CatmullRom(Float32 p0, Float32 p1, Float32 p2, Float32 p3, Float32 t) noexcept</code></pre>
+<p>Catmull-Rom 样条（标准系数形式）。</p>
+<h2 id="asl-numerics-numericalmethodsh">ASL/Numerics/NumericalMethods.h</h2>
+<h4 id="polynomial类型"><code>Polynomial</code>（类型）</h4>
+<pre><code class="language-cpp">class Polynomial final {</code></pre>
+<p>多项式内核。</p>
+<h4 id="polynomialpolynomial方法"><code>Polynomial::Polynomial</code>（方法）</h4>
+<pre><code class="language-cpp">Polynomial()</code></pre>
+<p>构造 <code>Polynomial</code>：按参数初始化实例。</p>
+<h4 id="polynomialevaluatehorner方法"><code>Polynomial::EvaluateHorner</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 EvaluateHorner(const Float64* coefficients, SizeType count, Float64 x) noexcept</code></pre>
+<p>Horner 求值（低次到高次系数）。</p>
+<h4 id="polynomialevaluateestrin方法"><code>Polynomial::EvaluateEstrin</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 EvaluateEstrin(const Float64* coefficients, SizeType count, Float64 x) noexcept</code></pre>
+<p>Estrin 求值（两两合并，缩短依赖链）。</p>
+<h4 id="polynomialevaluate4simd方法"><code>Polynomial::Evaluate4Simd</code>（方法）</h4>
+<pre><code class="language-cpp">static void Evaluate4Simd(const Float64* coefficients, SizeType count, const Float64 x[4], Float64 output[4]) noexcept</code></pre>
+<p>一次对 4 个点求值（SSE2，两对双精度并行）。</p>
+<h4 id="polynomialsimdavailable方法"><code>Polynomial::SimdAvailable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SimdAvailable() noexcept</code></pre>
+<p>是否启用 SSE2 四点求值。</p>
+<h4 id="polynomialderivative方法"><code>Polynomial::Derivative</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Derivative(const Float64* coefficients, SizeType count, Float64* output) noexcept</code></pre>
+<p>导数（低次到高次），返回输出项数。</p>
+<h4 id="polynomialintegral方法"><code>Polynomial::Integral</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Integral(const Float64* coefficients, SizeType count, Float64* output) noexcept</code></pre>
+<p>不定积分（常数项为 0），返回输出项数。</p>
+<h4 id="polynomialevaluatechebyshev方法"><code>Polynomial::EvaluateChebyshev</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 EvaluateChebyshev(const Float64* coefficients, SizeType count, Float64 x) noexcept</code></pre>
+<p>Chebyshev 级数求值（Clenshaw）。</p>
+<h4 id="rootmethod类型"><code>RootMethod</code>（类型）</h4>
+<pre><code class="language-cpp">enum class RootMethod : UInt8 {</code></pre>
+<p>求根方法。</p>
+<h4 id="bisection枚举值"><code>Bisection</code>（枚举值）</h4>
+<pre><code class="language-cpp">Bisection = 0</code></pre>
+<p>二分法。</p>
+<h4 id="secant枚举值"><code>Secant</code>（枚举值）</h4>
+<pre><code class="language-cpp">Secant = 1</code></pre>
+<p>割线法。</p>
+<h4 id="newton枚举值"><code>Newton</code>（枚举值）</h4>
+<pre><code class="language-cpp">Newton = 2</code></pre>
+<p>牛顿法。</p>
+<h4 id="rootresult类型"><code>RootResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct RootResult final {</code></pre>
+<p>求根结果。</p>
+<h4 id="rootresultvalue字段"><code>RootResult::Value</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Value = 0.0</code></pre>
+<p>根的近似值。</p>
+<h4 id="rootresultiterations字段"><code>RootResult::Iterations</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Iterations</code></pre>
+<p>实际迭代次数。</p>
+<h4 id="rootfinding类型"><code>RootFinding</code>（类型）</h4>
+<pre><code class="language-cpp">class RootFinding final {</code></pre>
+<p>求根内核。</p>
+<h4 id="rootfindingrootfinding方法"><code>RootFinding::RootFinding</code>（方法）</h4>
+<pre><code class="language-cpp">RootFinding()</code></pre>
+<p>构造 <code>RootFinding</code>：按参数初始化实例。</p>
+<h4 id="rootfindingbisection方法"><code>RootFinding::Bisection</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Bisection(Function&amp;&amp; function, Float64 low, Float64 high, Float64 tolerance, SizeType maximumIterations, RootResult&amp; result) noexcept</code></pre>
+<p>二分法。</p>
+<h4 id="rootfindingsecant方法"><code>RootFinding::Secant</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Secant(Function&amp;&amp; function, Float64 first, Float64 second, Float64 tolerance, SizeType maximumIterations, RootResult&amp; result) noexcept</code></pre>
+<p>割线法。</p>
+<h4 id="rootfindingnewton方法"><code>RootFinding::Newton</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Newton(Function&amp;&amp; function, Derivative&amp;&amp; derivative, Float64 initial, Float64 tolerance, SizeType maximumIterations, RootResult&amp; result) noexcept</code></pre>
+<p>牛顿法。</p>
+<h4 id="scalingmode类型"><code>ScalingMode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ScalingMode : UInt8 {</code></pre>
+<p>缩放方式。</p>
+<h4 id="standard枚举值"><code>Standard</code>（枚举值）</h4>
+<pre><code class="language-cpp">Standard = 0</code></pre>
+<p>z-score 标准化。</p>
+<h4 id="minmax枚举值"><code>MinMax</code>（枚举值）</h4>
+<pre><code class="language-cpp">MinMax = 1</code></pre>
+<p>最小-最大归一化。</p>
+<h4 id="featurescaler类型"><code>FeatureScaler</code>（类型）</h4>
+<pre><code class="language-cpp">class FeatureScaler final {</code></pre>
+<p>特征缩放器（按维统计）。</p>
+<h4 id="featurescalermaximumdims字段"><code>FeatureScaler::MaximumDims</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumDims = 16</code></pre>
+<p>最多维度。</p>
+<h4 id="featurescalerfeaturescaler方法"><code>FeatureScaler::FeatureScaler</code>（方法）</h4>
+<pre><code class="language-cpp">FeatureScaler()</code></pre>
+<p>构造 <code>FeatureScaler</code>：按参数初始化实例。</p>
+<h4 id="featurescalerfit方法"><code>FeatureScaler::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">bool Fit(ScalingMode mode, const Float32* data, SizeType rows, SizeType dims) noexcept</code></pre>
+<p>在数据上拟合统计量。</p>
+<h4 id="featurescalertransform方法"><code>FeatureScaler::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">void Transform(const Float32* input, SizeType rows, Float32* output) const noexcept</code></pre>
+<p>变换（行主序）。</p>
+<h4 id="featurescalerinversetransform方法"><code>FeatureScaler::InverseTransform</code>（方法）</h4>
+<pre><code class="language-cpp">void InverseTransform(const Float32* input, SizeType rows, Float32* output) const noexcept</code></pre>
+<p>逆变换。</p>
+<h4 id="featurescalerdims方法"><code>FeatureScaler::Dims</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Dims() const noexcept</code></pre>
+<p>维度数。</p>
+<h4 id="featurescalermode方法"><code>FeatureScaler::Mode</code>（方法）</h4>
+<pre><code class="language-cpp">ScalingMode Mode() const noexcept</code></pre>
+<p>缩放方式。</p>
+<h4 id="featurescalercenter方法"><code>FeatureScaler::Center</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Center(SizeType index) const noexcept</code></pre>
+<p>第 index 维中心。</p>
+<h4 id="featurescalerscale方法"><code>FeatureScaler::Scale</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Scale(SizeType index) const noexcept</code></pre>
+<p>第 index 维尺度。</p>
+<h2 id="asl-numerics-prefixscanh">ASL/Numerics/PrefixScan.h</h2>
+<h4 id="prefixscan类型"><code>PrefixScan</code>（类型）</h4>
+<pre><code class="language-cpp">class PrefixScan final {</code></pre>
+<p>前缀和内核。</p>
+<h4 id="prefixscanprefixscan方法"><code>PrefixScan::PrefixScan</code>（方法）</h4>
+<pre><code class="language-cpp">PrefixScan()</code></pre>
+<p>构造 <code>PrefixScan</code>：按参数初始化实例。</p>
+<h4 id="prefixscansimdavailable方法"><code>PrefixScan::SimdAvailable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SimdAvailable() noexcept</code></pre>
+<p>SSE2 扫描是否可用。</p>
+<h4 id="prefixscaninclusivescan方法"><code>PrefixScan::InclusiveScan</code>（方法）</h4>
+<pre><code class="language-cpp">static void InclusiveScan(const Float32* input, SizeType count, Float32* output) noexcept</code></pre>
+<p>inclusive 前缀和（标量）。</p>
+<h4 id="prefixscaninclusivescansimd方法"><code>PrefixScan::InclusiveScanSimd</code>（方法）</h4>
+<pre><code class="language-cpp">static void InclusiveScanSimd(const Float32* input, SizeType count, Float32* output) noexcept</code></pre>
+<p>inclusive 前缀和（SSE2，尾部回退标量）。</p>
+<h4 id="prefixscanexclusivescan方法"><code>PrefixScan::ExclusiveScan</code>（方法）</h4>
+<pre><code class="language-cpp">static void ExclusiveScan(const Float32* input, SizeType count, Float32* output) noexcept</code></pre>
+<p>exclusive 前缀和（标量）。</p>
+<h4 id="prefixscanexclusivescansimd方法"><code>PrefixScan::ExclusiveScanSimd</code>（方法）</h4>
+<pre><code class="language-cpp">static void ExclusiveScanSimd(const Float32* input, SizeType count, Float32* output) noexcept</code></pre>
+<p>exclusive 前缀和（SSE2，尾部回退标量）。</p>
+<h4 id="prefixscansummedareatable方法"><code>PrefixScan::SummedAreaTable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SummedAreaTable(const Float32* input, SizeType width, SizeType height, Float64* output) noexcept</code></pre>
+<p>二维积分图（Float64，首行/首列为 0）。</p>
+<ul><li>返回：参数非法返回 false。</li></ul>
+<h4 id="prefixscanwindowsum方法"><code>PrefixScan::WindowSum</code>（方法）</h4>
+<pre><code class="language-cpp">static bool WindowSum(const Float64* table, SizeType width, SizeType height, SizeType left, SizeType top, SizeType right, SizeType bottom, Float64&amp; sum) noexcept</code></pre>
+<p>积分图窗口求和（参数为左闭右闭像素坐标）。</p>
+<h2 id="asl-numerics-reverseautodiffh">ASL/Numerics/ReverseAutodiff.h</h2>
+<h4 id="reverseautodiff类型"><code>ReverseAutodiff</code>（类型）</h4>
+<pre><code class="language-cpp">class ReverseAutodiff final {</code></pre>
+<p>反向自动微分磁带。</p>
+<h4 id="reverseautodiffmaximumnodes字段"><code>ReverseAutodiff::MaximumNodes</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumNodes = 256</code></pre>
+<p>最大节点数。</p>
+<h4 id="reverseautodiffreverseautodiff方法"><code>ReverseAutodiff::ReverseAutodiff</code>（方法）</h4>
+<pre><code class="language-cpp">ReverseAutodiff()</code></pre>
+<p>构造 <code>ReverseAutodiff</code>：按参数初始化实例。</p>
+<h4 id="reverseautodiffcreatevariable方法"><code>ReverseAutodiff::CreateVariable</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CreateVariable(Float64 value) noexcept</code></pre>
+<p>创建输入变量。</p>
+<h4 id="reverseautodiffadd方法"><code>ReverseAutodiff::Add</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Add(SizeType left, SizeType right) noexcept</code></pre>
+<p>相加。</p>
+<h4 id="reverseautodiffsubtract方法"><code>ReverseAutodiff::Subtract</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Subtract(SizeType left, SizeType right) noexcept</code></pre>
+<p>相减。</p>
+<h4 id="reverseautodiffmultiply方法"><code>ReverseAutodiff::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Multiply(SizeType left, SizeType right) noexcept</code></pre>
+<p>相乘。</p>
+<h4 id="reverseautodiffdivide方法"><code>ReverseAutodiff::Divide</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Divide(SizeType left, SizeType right) noexcept</code></pre>
+<p>相除。</p>
+<h4 id="reverseautodiffexponential方法"><code>ReverseAutodiff::Exponential</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Exponential(SizeType input) noexcept</code></pre>
+<p>指数。</p>
+<h4 id="reverseautodifflogarithm方法"><code>ReverseAutodiff::Logarithm</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Logarithm(SizeType input) noexcept</code></pre>
+<p>自然对数。</p>
+<h4 id="reverseautodiffsine方法"><code>ReverseAutodiff::Sine</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Sine(SizeType input) noexcept</code></pre>
+<p>正弦。</p>
+<h4 id="reverseautodiffcosine方法"><code>ReverseAutodiff::Cosine</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Cosine(SizeType input) noexcept</code></pre>
+<p>余弦。</p>
+<h4 id="reverseautodiffbackward方法"><code>ReverseAutodiff::Backward</code>（方法）</h4>
+<pre><code class="language-cpp">bool Backward(SizeType output) noexcept</code></pre>
+<p>从 output 反向传播。</p>
+<h4 id="reverseautodiffvalue方法"><code>ReverseAutodiff::Value</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Value(SizeType index) const noexcept</code></pre>
+<p>节点前向值。</p>
+<h4 id="reverseautodiffadjoint方法"><code>ReverseAutodiff::Adjoint</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Adjoint(SizeType index) const noexcept</code></pre>
+<p>节点伴随值。</p>
+<h4 id="reverseautodiffvalidnode方法"><code>ReverseAutodiff::ValidNode</code>（方法）</h4>
+<pre><code class="language-cpp">bool ValidNode(SizeType index) const noexcept</code></pre>
+<p>是否有效下标。</p>
+<h4 id="reverseautodiffclear方法"><code>ReverseAutodiff::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空磁带。</p>
+<h4 id="reverseautodiffcount方法"><code>ReverseAutodiff::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>节点数。</p>
+<h2 id="asl-numerics-signalkernelsh">ASL/Numerics/SignalKernels.h</h2>
+<h4 id="dctkernels类型"><code>DctKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class DctKernels final {</code></pre>
+<p>DCT 内核。</p>
+<h4 id="dctkernelsmaximumlength字段"><code>DctKernels::MaximumLength</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumLength = 512</code></pre>
+<p>支持的最大长度。</p>
+<h4 id="dctkernelsdctkernels方法"><code>DctKernels::DctKernels</code>（方法）</h4>
+<pre><code class="language-cpp">DctKernels()</code></pre>
+<p>构造 <code>DctKernels</code>：按参数初始化实例。</p>
+<h4 id="dctkernelsforward方法"><code>DctKernels::Forward</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Forward(const Float32* input, SizeType count, Float32* output) noexcept</code></pre>
+<p>DCT-II（正交归一化）。</p>
+<h4 id="dctkernelsinverse方法"><code>DctKernels::Inverse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Inverse(const Float32* input, SizeType count, Float32* output) noexcept</code></pre>
+<p>DCT-III（Forward 的逆）。</p>
+<h4 id="fftkernels类型"><code>FftKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class FftKernels final {</code></pre>
+<p>FFT 内核（radix-2，原地）。</p>
+<h4 id="fftkernelsfftkernels方法"><code>FftKernels::FftKernels</code>（方法）</h4>
+<pre><code class="language-cpp">FftKernels()</code></pre>
+<p>构造 <code>FftKernels</code>：按参数初始化实例。</p>
+<h4 id="fftkernelsispoweroftwo方法"><code>FftKernels::IsPowerOfTwo</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool IsPowerOfTwo(SizeType value) noexcept</code></pre>
+<p>是否 2 的幂（0 视为否）。</p>
+<h4 id="fftkernelsnextpoweroftwo方法"><code>FftKernels::NextPowerOfTwo</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType NextPowerOfTwo(SizeType value) noexcept</code></pre>
+<p>向上取到 2 的幂（已满足则原值返回）。</p>
+<h4 id="fftkernelsforward方法"><code>FftKernels::Forward</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Forward(Float32* real, Float32* imag, SizeType count) noexcept</code></pre>
+<p>正变换（原地）。</p>
+<h4 id="fftkernelsinverse方法"><code>FftKernels::Inverse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Inverse(Float32* real, Float32* imag, SizeType count) noexcept</code></pre>
+<p>逆变换（原地，含 1/N 归一化）。</p>
+<h4 id="fftkernelsmagnitude方法"><code>FftKernels::Magnitude</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Magnitude(const Float32* real, const Float32* imag, Float32* output, SizeType count) noexcept</code></pre>
+<p>幅度谱。</p>
+<h4 id="spectrumkernels类型"><code>SpectrumKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class SpectrumKernels final {</code></pre>
+<p>频谱统计内核。</p>
+<h4 id="spectrumkernelsspectrumkernels方法"><code>SpectrumKernels::SpectrumKernels</code>（方法）</h4>
+<pre><code class="language-cpp">SpectrumKernels()</code></pre>
+<p>构造 <code>SpectrumKernels</code>：按参数初始化实例。</p>
+<h4 id="spectrumkernelspowerspectrum方法"><code>SpectrumKernels::PowerSpectrum</code>（方法）</h4>
+<pre><code class="language-cpp">static void PowerSpectrum(const Float32* real, const Float32* imag, Float32* power, SizeType bins) noexcept</code></pre>
+<p>功率谱。</p>
+<h4 id="spectrumkernelsdominantbin方法"><code>SpectrumKernels::DominantBin</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType DominantBin(const Float32* power, SizeType bins) noexcept</code></pre>
+<p>主峰 bin（第一个最大值；全零返回 0）。</p>
+<h4 id="spectrumkernelsbandenergy方法"><code>SpectrumKernels::BandEnergy</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 BandEnergy(const Float32* power, SizeType bins, SizeType low, SizeType high) noexcept</code></pre>
+<p>[low, high) 频带能量（自动夹取）。</p>
+<h4 id="spectrumkernelsspectralcentroid方法"><code>SpectrumKernels::SpectralCentroid</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 SpectralCentroid(const Float32* power, SizeType bins) noexcept</code></pre>
+<p>谱质心（总功率为 0 时返回 0）。</p>
+<h4 id="spectrumkernelsrolloffbin方法"><code>SpectrumKernels::RolloffBin</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RolloffBin(const Float32* power, SizeType bins, Float32 fraction) noexcept</code></pre>
+<p>滚降 bin：累计功率首次达到 fraction×总功率。</p>
+<h4 id="windowkind类型"><code>WindowKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class WindowKind : UInt8 {</code></pre>
+<p>窗类型。</p>
+<h4 id="rectangular枚举值"><code>Rectangular</code>（枚举值）</h4>
+<pre><code class="language-cpp">Rectangular = 0</code></pre>
+<p>矩形窗（不加窗）。</p>
+<h4 id="hann枚举值"><code>Hann</code>（枚举值）</h4>
+<pre><code class="language-cpp">Hann = 1</code></pre>
+<p>Hann 窗。</p>
+<h4 id="hamming枚举值"><code>Hamming</code>（枚举值）</h4>
+<pre><code class="language-cpp">Hamming = 2</code></pre>
+<p>Hamming 窗。</p>
+<h4 id="blackman枚举值"><code>Blackman</code>（枚举值）</h4>
+<pre><code class="language-cpp">Blackman = 3</code></pre>
+<p>Blackman 窗。</p>
+<h4 id="blackmanharris枚举值"><code>BlackmanHarris</code>（枚举值）</h4>
+<pre><code class="language-cpp">BlackmanHarris = 4</code></pre>
+<p>Blackman-Harris 窗。</p>
+<h4 id="windowkernels类型"><code>WindowKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class WindowKernels final {</code></pre>
+<p>窗函数内核。</p>
+<h4 id="windowkernelswindowkernels方法"><code>WindowKernels::WindowKernels</code>（方法）</h4>
+<pre><code class="language-cpp">WindowKernels()</code></pre>
+<p>构造 <code>WindowKernels</code>：按参数初始化实例。</p>
+<h4 id="windowkernelscoefficient方法"><code>WindowKernels::Coefficient</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Coefficient(WindowKind kind, SizeType index, SizeType count) noexcept</code></pre>
+<p>第 index 个窗系数（对称窗，分母 count-1）。</p>
+<h4 id="windowkernelsfactorat方法"><code>WindowKernels::FactorAt</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 FactorAt(WindowKind kind, Float32 cosine) noexcept</code></pre>
+<p>由 cos(θ·i) 求窗系数（Blackman 系另需 cos2/cos3，内部推）。</p>
+<h4 id="windowkernelsbuildtable方法"><code>WindowKernels::BuildTable</code>（方法）</h4>
+<pre><code class="language-cpp">static void BuildTable(WindowKind kind, SizeType count, Float32* output) noexcept</code></pre>
+<p>生成窗系数表（供多帧复用）。</p>
+<ul><li>说明：流式处理里窗形状与帧长固定，每帧重算递推是重复劳动。先用本函数 生成一次表，之后每帧调 <code>ApplyTable</code> 只剩 N 次乘法。 实测 512 点 × 1 万帧（Blackman-Harris）：每帧递推 18.64 ms，表复用 0.45 ms（41.2×）——递推对 Blackman-Harris 每点要额外算 cos2/cos3。 取舍：调用方要持有 count 个 Float32 的表；库本身不缓存，保持无状态。</li></ul>
+<h4 id="windowkernelsapplytable方法"><code>WindowKernels::ApplyTable</code>（方法）</h4>
+<pre><code class="language-cpp">static void ApplyTable(const Float32* table, Float32* data, SizeType count) noexcept</code></pre>
+<p>用预生成的窗表原地加窗（每点一次乘法）。</p>
+<h4 id="windowkernelsapply方法"><code>WindowKernels::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static void Apply(WindowKind kind, Float32* data, SizeType count) noexcept</code></pre>
+<p>原地加窗（角度递推，每行只算一次三角函数）。</p>
+<ul><li>说明：逐点调用 Coefficient 要做 1~3 次 cos，1M 样本实测 17 ms。这里用 角度加法公式递推 cos(kθ)/sin(kθ)：每行只算一次 cosθ/sinθ， 之后全是乘加；Blackman-Harris 需要的 cos2x/cos3x 由 c 直接推。</li></ul>
+<h4 id="windowkernelsapplyrows方法"><code>WindowKernels::ApplyRows</code>（方法）</h4>
+<pre><code class="language-cpp">static void ApplyRows(WindowKind kind, Float32* data, SizeType count, SizeType rows) noexcept</code></pre>
+<p>对 rows 行、每行 count 个样本分别加同一个窗。</p>
+<h4 id="windowkernelscoherentgain方法"><code>WindowKernels::CoherentGain</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 CoherentGain(WindowKind kind, SizeType count) noexcept</code></pre>
+<p>相干增益（窗系数均值）。</p>
+<h4 id="resamplekernels类型"><code>ResampleKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class ResampleKernels final {</code></pre>
+<p>重采样内核。</p>
+<h4 id="resamplekernelsresamplekernels方法"><code>ResampleKernels::ResampleKernels</code>（方法）</h4>
+<pre><code class="language-cpp">ResampleKernels()</code></pre>
+<p>构造 <code>ResampleKernels</code>：按参数初始化实例。</p>
+<h4 id="resamplekernelslinear方法"><code>ResampleKernels::Linear</code>（方法）</h4>
+<pre><code class="language-cpp">static void Linear(const Float32* input, SizeType inCount, Float32* output, SizeType outCount) noexcept</code></pre>
+<p>线性插值重采样。</p>
+<h4 id="resamplekernelswindowedsinc方法"><code>ResampleKernels::WindowedSinc</code>（方法）</h4>
+<pre><code class="language-cpp">static void WindowedSinc(const Float32* input, SizeType inCount, Float32* output, SizeType outCount, UInt32 taps) noexcept</code></pre>
+<p>加窗 sinc 重采样（Hann 窗）。</p>
+<h4 id="pitchkernels类型"><code>PitchKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class PitchKernels final {</code></pre>
+<p>音高检测内核。</p>
+<h4 id="pitchkernelspitchkernels方法"><code>PitchKernels::PitchKernels</code>（方法）</h4>
+<pre><code class="language-cpp">PitchKernels()</code></pre>
+<p>构造 <code>PitchKernels</code>：按参数初始化实例。</p>
+<h4 id="pitchkernelsautocorrelationpitch方法"><code>PitchKernels::AutocorrelationPitch</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 AutocorrelationPitch(const Float32* samples, SizeType count, Float32 sampleRate, Float32 minFrequency, Float32 maxFrequency) noexcept</code></pre>
+<p>归一化自相关音高（Hz）。</p>
+<h4 id="pitchkernelszerocrossingrate方法"><code>PitchKernels::ZeroCrossingRate</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 ZeroCrossingRate(const Float32* samples, SizeType count, Float32 sampleRate) noexcept</code></pre>
+<p>过零率（每秒过零次数）。</p>
+<h4 id="signalstatskernels类型"><code>SignalStatsKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class SignalStatsKernels final {</code></pre>
+<p>信号统计内核。</p>
+<h4 id="signalstatskernelssignalstatskernels方法"><code>SignalStatsKernels::SignalStatsKernels</code>（方法）</h4>
+<pre><code class="language-cpp">SignalStatsKernels()</code></pre>
+<p>构造 <code>SignalStatsKernels</code>：按参数初始化实例。</p>
+<h4 id="signalstatskernelsrms方法"><code>SignalStatsKernels::Rms</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Rms(const Float32* samples, SizeType count) noexcept</code></pre>
+<p>均方根。</p>
+<h4 id="signalstatskernelspeak方法"><code>SignalStatsKernels::Peak</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Peak(const Float32* samples, SizeType count) noexcept</code></pre>
+<p>峰值（绝对值最大）。</p>
+<h4 id="signalstatskernelspeaktopeak方法"><code>SignalStatsKernels::PeakToPeak</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 PeakToPeak(const Float32* samples, SizeType count) noexcept</code></pre>
+<p>峰峰值。</p>
+<h4 id="signalstatskernelszerocrossingrate方法"><code>SignalStatsKernels::ZeroCrossingRate</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 ZeroCrossingRate(const Float32* samples, SizeType count) noexcept</code></pre>
+<p>过零率（每样本）。</p>
+<h4 id="signalstatskernelsdbfs方法"><code>SignalStatsKernels::Dbfs</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 Dbfs(Float32 peak) noexcept</code></pre>
+<p>dBFS（峰值 0 时返回 -120）。</p>
+<h4 id="signalstatskernelsenvelope方法"><code>SignalStatsKernels::Envelope</code>（方法）</h4>
+<pre><code class="language-cpp">static void Envelope(const Float32* samples, SizeType count, Float32* output, SizeType window) noexcept</code></pre>
+<p>滑动最大绝对值包络。</p>
+<h2 id="asl-numerics-signaltransformsh">ASL/Numerics/SignalTransforms.h</h2>
+<h4 id="fftconvolution类型"><code>FftConvolution</code>（类型）</h4>
+<pre><code class="language-cpp">class FftConvolution final {</code></pre>
+<p>FFT 卷积（重叠相加）。</p>
+<h4 id="fftconvolutionfftconvolution方法"><code>FftConvolution::FftConvolution</code>（方法）</h4>
+<pre><code class="language-cpp">FftConvolution()</code></pre>
+<p>构造 <code>FftConvolution</code>：按参数初始化实例。</p>
+<h4 id="fftconvolutionoutputlength方法"><code>FftConvolution::OutputLength</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType OutputLength(SizeType signalLength, SizeType kernelLength) noexcept</code></pre>
+<p>线性卷积输出长度。</p>
+<h4 id="fftconvolutiontransformlength方法"><code>FftConvolution::TransformLength</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType TransformLength(SizeType kernelLength) noexcept</code></pre>
+<p>FFT 长度（&gt;= 2 * kernelLength 的 2 的幂）。</p>
+<h4 id="fftconvolutionrequiredscratch方法"><code>FftConvolution::RequiredScratch</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType RequiredScratch(SizeType kernelLength) noexcept</code></pre>
+<p>所需 scratch 的 float 数。</p>
+<h4 id="fftconvolutionconvolve方法"><code>FftConvolution::Convolve</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Convolve(const Float32* signal, SizeType signalLength, const Float32* kernel, SizeType kernelLength, Float32* output, SizeType outputCapacity, Float32* scratch, SizeType scratchFloats) noexcept</code></pre>
+<p>重叠相加卷积；scratch 由调用方提供。</p>
+<h4 id="realfft类型"><code>RealFft</code>（类型）</h4>
+<pre><code class="language-cpp">class RealFft final {</code></pre>
+<p>实数 FFT 内核。</p>
+<h4 id="realfftrealfft方法"><code>RealFft::RealFft</code>（方法）</h4>
+<pre><code class="language-cpp">RealFft()</code></pre>
+<p>构造 <code>RealFft</code>：按参数初始化实例。</p>
+<h4 id="realfftbincount方法"><code>RealFft::BinCount</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType BinCount(SizeType count) noexcept</code></pre>
+<p>频点数（N/2 + 1）。</p>
+<h4 id="realfftmaximumlength字段"><code>RealFft::MaximumLength</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumLength = 1024</code></pre>
+<p>支持的最大长度。</p>
+<h4 id="realfftforward方法"><code>RealFft::Forward</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Forward(const Float32* input, SizeType count, Float32* outReal, Float32* outImag) noexcept</code></pre>
+<p>正变换：N 点实信号 → N/2+1 频点。</p>
+<h4 id="realfftinverse方法"><code>RealFft::Inverse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Inverse(const Float32* inReal, const Float32* inImag, SizeType bins, Float32* output, SizeType count) noexcept</code></pre>
+<p>逆变换：N/2+1 频点 → N 点实信号（需 bins = N/2+1）。</p>
+<h4 id="melfilterbank类型"><code>MelFilterBank</code>（类型）</h4>
+<pre><code class="language-cpp">class MelFilterBank final {</code></pre>
+<p>梅尔滤波器组。</p>
+<h4 id="melfilterbankmaximumfilters字段"><code>MelFilterBank::MaximumFilters</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumFilters = 64</code></pre>
+<p>最多滤波器数。</p>
+<h4 id="melfilterbankmaximumbins字段"><code>MelFilterBank::MaximumBins</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumBins = 512</code></pre>
+<p>最多频点数。</p>
+<h4 id="melfilterbankmelfilterbank方法"><code>MelFilterBank::MelFilterBank</code>（方法）</h4>
+<pre><code class="language-cpp">MelFilterBank()</code></pre>
+<p>构造 <code>MelFilterBank</code>：按参数初始化实例。</p>
+<h4 id="melfilterbankhztomel方法"><code>MelFilterBank::HzToMel</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 HzToMel(Float32 hertz) noexcept</code></pre>
+<p>赫兹 → 梅尔。</p>
+<h4 id="melfilterbankmeltohz方法"><code>MelFilterBank::MelToHz</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 MelToHz(Float32 mel) noexcept</code></pre>
+<p>梅尔 → 赫兹。</p>
+<h4 id="melfilterbankbuild方法"><code>MelFilterBank::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Build(Float32 sampleRate, SizeType bins, SizeType filterCount, Float32 lowHz, Float32 highHz, Float32* weights) noexcept</code></pre>
+<p>构建三角滤波器组权重（行主序 filterCount × bins）。</p>
+<h4 id="melfilterbankapply方法"><code>MelFilterBank::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static void Apply(const Float32* weights, SizeType filterCount, SizeType bins, const Float32* power, Float32* energies) noexcept</code></pre>
+<p>把功率谱投影成各带能量。</p>
+<h4 id="mfccconfig类型"><code>MfccConfig</code>（类型）</h4>
+<pre><code class="language-cpp">struct MfccConfig final {</code></pre>
+<p>MFCC 配置。</p>
+<h4 id="mfccconfigsamplerate字段"><code>MfccConfig::SampleRate</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 SampleRate = 16000.0f</code></pre>
+<p>采样率。</p>
+<h4 id="mfccconfigframelength字段"><code>MfccConfig::FrameLength</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType FrameLength = 512</code></pre>
+<p>帧长（2 的幂，最大 1024）。</p>
+<h4 id="mfccconfighoplength字段"><code>MfccConfig::HopLength</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType HopLength = 160</code></pre>
+<p>帧移。</p>
+<h4 id="mfccconfigfiltercount字段"><code>MfccConfig::FilterCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType FilterCount = 26</code></pre>
+<p>梅尔滤波器数。</p>
+<h4 id="mfccconfigcepstralcount字段"><code>MfccConfig::CepstralCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType CepstralCount = 13</code></pre>
+<p>倒谱系数个数。</p>
+<h4 id="mfccconfiglowhz字段"><code>MfccConfig::LowHz</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 LowHz = 0.0f</code></pre>
+<p>最低频率。</p>
+<h4 id="mfccconfighighhz字段"><code>MfccConfig::HighHz</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 HighHz = 8000.0f</code></pre>
+<p>最高频率。</p>
+<h4 id="mfcckernels类型"><code>MfccKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class MfccKernels final {</code></pre>
+<p>MFCC 内核。</p>
+<h4 id="mfcckernelsmfcckernels方法"><code>MfccKernels::MfccKernels</code>（方法）</h4>
+<pre><code class="language-cpp">MfccKernels()</code></pre>
+<p>构造 <code>MfccKernels</code>：按参数初始化实例。</p>
+<h4 id="mfcckernelsframecount方法"><code>MfccKernels::FrameCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FrameCount(SizeType count, const MfccConfig&amp; config) noexcept</code></pre>
+<p>可产生的帧数。</p>
+<h4 id="mfcckernelsrequiredscratch方法"><code>MfccKernels::RequiredScratch</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RequiredScratch(const MfccConfig&amp; config) noexcept</code></pre>
+<p>所需 scratch 的 float 数。</p>
+<h4 id="mfcckernelscompute方法"><code>MfccKernels::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compute(const Float32* samples, SizeType count, const MfccConfig&amp; config, Float32* features, Float32* scratch, SizeType scratchFloats) noexcept</code></pre>
+<p>计算 MFCC（frames × cepstra，行主序）。</p>
+<h4 id="mfcckernelsdeltas方法"><code>MfccKernels::Deltas</code>（方法）</h4>
+<pre><code class="language-cpp">static void Deltas(const Float32* features, SizeType frames, SizeType dims, UInt32 width, Float32* output) noexcept</code></pre>
+<p>一阶差分（回归公式），输出与输入同形。</p>
+<h4 id="soatransforms类型"><code>SoaTransforms</code>（类型）</h4>
+<pre><code class="language-cpp">class SoaTransforms final {</code></pre>
+<p>布局变换内核。</p>
+<h4 id="soatransformssoatransforms方法"><code>SoaTransforms::SoaTransforms</code>（方法）</h4>
+<pre><code class="language-cpp">SoaTransforms()</code></pre>
+<p>构造 <code>SoaTransforms</code>：按参数初始化实例。</p>
+<h4 id="soatransformshassse2方法"><code>SoaTransforms::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2 转置。</p>
+<h4 id="soatransformsaostosoa3方法"><code>SoaTransforms::AosToSoa3</code>（方法）</h4>
+<pre><code class="language-cpp">static void AosToSoa3(const Float32* aos, Float32* soa, SizeType count) noexcept</code></pre>
+<p>AoS(xyz) → SoA(xxx... yyy... zzz...)。</p>
+<h4 id="soatransformssoatoaos3方法"><code>SoaTransforms::SoaToAos3</code>（方法）</h4>
+<pre><code class="language-cpp">static void SoaToAos3(const Float32* soa, Float32* aos, SizeType count) noexcept</code></pre>
+<p>SoA(xyz) → AoS。</p>
+<h4 id="soatransformsaostosoa4方法"><code>SoaTransforms::AosToSoa4</code>（方法）</h4>
+<pre><code class="language-cpp">static void AosToSoa4(const Float32* aos, Float32* soa, SizeType count) noexcept</code></pre>
+<p>AoS(xyzw) → SoA(xxxx yyyy zzzz wwww)。</p>
+<h4 id="soatransformssoatoaos4方法"><code>SoaTransforms::SoaToAos4</code>（方法）</h4>
+<pre><code class="language-cpp">static void SoaToAos4(const Float32* soa, Float32* aos, SizeType count) noexcept</code></pre>
+<p>SoA(xyzw) → AoS。</p>
+<h4 id="soatransformstranspose4x4方法"><code>SoaTransforms::Transpose4x4</code>（方法）</h4>
+<pre><code class="language-cpp">static void Transpose4x4(const Float32* src, Float32* dst) noexcept</code></pre>
+<p>4x4 行主序矩阵转置（SSE2 可用时用 _MM_TRANSPOSE4_PS）。</p>
+<h2 id="asl-numerics-simdliteh">ASL/Numerics/SimdLite.h</h2>
+<h4 id="simdkernels类型"><code>SimdKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class SimdKernels final {</code></pre>
+<p>轻量 SIMD 内核（SSE2 + 标量回退）。</p>
+<h4 id="simdkernelssimdkernels方法"><code>SimdKernels::SimdKernels</code>（方法）</h4>
+<pre><code class="language-cpp">SimdKernels()</code></pre>
+<p>构造 <code>SimdKernels</code>：按参数初始化实例。</p>
+<h4 id="simdkernelshassse2方法"><code>SimdKernels::HasSse2</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool HasSse2() noexcept</code></pre>
+<p>当前编译单元是否启用 SSE2 内核。</p>
+<h4 id="simdkernelsaddf32方法"><code>SimdKernels::AddF32</code>（方法）</h4>
+<pre><code class="language-cpp">static void AddF32(const Float32* a, const Float32* b, Float32* output, SizeType count) noexcept</code></pre>
+<p>逐元素加法：output = a + b。</p>
+<h4 id="simdkernelsmulf32方法"><code>SimdKernels::MulF32</code>（方法）</h4>
+<pre><code class="language-cpp">static void MulF32(const Float32* a, const Float32* b, Float32* output, SizeType count) noexcept</code></pre>
+<p>逐元素乘法：output = a * b。</p>
+<h4 id="simdkernelsscalef32方法"><code>SimdKernels::ScaleF32</code>（方法）</h4>
+<pre><code class="language-cpp">static void ScaleF32(const Float32* input, Float32 factor, Float32* output, SizeType count) noexcept</code></pre>
+<p>逐元素缩放：output = input * factor。</p>
+<h4 id="simdkernelsaxpyf32方法"><code>SimdKernels::AxpyF32</code>（方法）</h4>
+<pre><code class="language-cpp">static void AxpyF32(const Float32* x, Float32 alpha, Float32* y, SizeType count) noexcept</code></pre>
+<p>AXPY：y = y + alpha * x。</p>
+<h4 id="simdkernelsdotf32方法"><code>SimdKernels::DotF32</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 DotF32(const Float32* a, const Float32* b, SizeType count) noexcept</code></pre>
+<p>float32 点积。</p>
+<h4 id="simdkernelssumf32方法"><code>SimdKernels::SumF32</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 SumF32(const Float32* values, SizeType count) noexcept</code></pre>
+<p>float32 求和。</p>
+<h4 id="simdkernelsminf32方法"><code>SimdKernels::MinF32</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 MinF32(const Float32* values, SizeType count, Float32 fallback) noexcept</code></pre>
+<p>float32 最小值；空输入返回 fallback。</p>
+<h4 id="simdkernelsmaxf32方法"><code>SimdKernels::MaxF32</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 MaxF32(const Float32* values, SizeType count, Float32 fallback) noexcept</code></pre>
+<p>float32 最大值；空输入返回 fallback。</p>
+<h4 id="simdkernelssqrtf32方法"><code>SimdKernels::SqrtF32</code>（方法）</h4>
+<pre><code class="language-cpp">static void SqrtF32(const Float32* input, Float32* output, SizeType count) noexcept</code></pre>
+<p>float32 逐元素开方：output = sqrt(input)。</p>
+<h4 id="simdkernelsaddf64方法"><code>SimdKernels::AddF64</code>（方法）</h4>
+<pre><code class="language-cpp">static void AddF64(const Float64* a, const Float64* b, Float64* output, SizeType count) noexcept</code></pre>
+<p>逐元素加法：output = a + b（float64）。</p>
+<h4 id="simdkernelsdotf64方法"><code>SimdKernels::DotF64</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 DotF64(const Float64* a, const Float64* b, SizeType count) noexcept</code></pre>
+<p>float64 点积。</p>
+<h2 id="asl-numerics-statisticsh">ASL/Numerics/Statistics.h</h2>
+<h4 id="appendnumber方法"><code>AppendNumber</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendNumber(String&amp; text, double value)</code></pre>
+<p>把 double 按最短往返形式追加到文本（不依赖 locale）。</p>
+<ul><li>参数 <code>text</code>：目标文本。</li><li>参数 <code>value</code>：待追加的数值。</li></ul>
+<h4 id="ascendingless方法"><code>AscendingLess</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool AscendingLess(double left, double right) noexcept</code></pre>
+<p>升序比较器：NaN 视为最大，保证严格弱序。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：left 应排在 right 之前时为 true。</li></ul>
+<h4 id="sortedcopy方法"><code>SortedCopy</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;double&gt; SortedCopy(const double* values, SizeType count)</code></pre>
+<p>返回升序排序后的副本，不修改入参。</p>
+<ul><li>参数 <code>values</code>：输入序列。</li><li>返回：长度相同的已排序新列表。</li></ul>
+<h4 id="sortedcopy方法"><code>SortedCopy</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;double&gt; SortedCopy(const Collections::List&lt;double&gt;&amp; values)</code></pre>
+<p>返回升序排序后的副本（List 重载）。</p>
+<ul><li>参数 <code>values</code>：输入序列。</li><li>返回：长度相同的已排序新列表。</li></ul>
+<h4 id="clampprobability方法"><code>ClampProbability</code>（方法）</h4>
+<pre><code class="language-cpp">inline double ClampProbability(double p) noexcept</code></pre>
+<p>把 p 钳制到 [0, 1]；NaN 视为 0。</p>
+<ul><li>参数 <code>p</code>：原始分位点。</li><li>返回：落在闭区间 [0, 1] 内的分位点。</li></ul>
+<h4 id="descriptivestatistics类型"><code>DescriptiveStatistics</code>（类型）</h4>
+<pre><code class="language-cpp">struct DescriptiveStatistics {</code></pre>
+<p>一组样本的描述统计量（样本方差口径，空输入全部记 0）。</p>
+<ul><li>说明：适合一次性汇总；需要在线累加或分块合并时请用 <code>ASL::Mathematics::Statistics::RunningStatistics</code>。</li></ul>
+<h4 id="descriptivestatisticscount字段"><code>DescriptiveStatistics::Count</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Count</code></pre>
+<p>样本个数。</p>
+<h4 id="descriptivestatisticsmean字段"><code>DescriptiveStatistics::Mean</code>（字段）</h4>
+<pre><code class="language-cpp">double Mean = 0.0</code></pre>
+<p>算术平均值；Count 为 0 时记 0。</p>
+<h4 id="descriptivestatisticsvariance字段"><code>DescriptiveStatistics::Variance</code>（字段）</h4>
+<pre><code class="language-cpp">double Variance = 0.0</code></pre>
+<p>样本方差（除以 n−1）；Count 小于 2 时记 0。</p>
+<h4 id="descriptivestatisticsstandarddeviation字段"><code>DescriptiveStatistics::StandardDeviation</code>（字段）</h4>
+<pre><code class="language-cpp">double StandardDeviation = 0.0</code></pre>
+<p>样本标准差（Variance 的平方根）。</p>
+<h4 id="descriptivestatisticsminimum字段"><code>DescriptiveStatistics::Minimum</code>（字段）</h4>
+<pre><code class="language-cpp">double Minimum = 0.0</code></pre>
+<p>最小值；空输入记 0。</p>
+<h4 id="descriptivestatisticsmaximum字段"><code>DescriptiveStatistics::Maximum</code>（字段）</h4>
+<pre><code class="language-cpp">double Maximum = 0.0</code></pre>
+<p>最大值；空输入记 0。</p>
+<h4 id="descriptivestatisticsmedian字段"><code>DescriptiveStatistics::Median</code>（字段）</h4>
+<pre><code class="language-cpp">double Median = 0.0</code></pre>
+<p>中位数；偶数个样本取中间两个的平均值。</p>
+<h4 id="descriptivestatisticsskewness字段"><code>DescriptiveStatistics::Skewness</code>（字段）</h4>
+<pre><code class="language-cpp">double Skewness = 0.0</code></pre>
+<p>总体三阶矩偏度 g1 = m3 / m2^(3/2)；m2 为 0 时记 0。</p>
+<h4 id="descriptivestatisticskurtosis字段"><code>DescriptiveStatistics::Kurtosis</code>（字段）</h4>
+<pre><code class="language-cpp">double Kurtosis = 0.0</code></pre>
+<p>超额峰度 g2 = m4 / m2² − 3（正态分布为 0）；m2 为 0 时记 0。</p>
+<h4 id="descriptivestatisticscompute方法"><code>DescriptiveStatistics::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static DescriptiveStatistics Compute(const double* values, SizeType count)</code></pre>
+<p>从裸数组计算全部统计量。</p>
+<ul><li>参数 <code>values</code>：样本数组；允许为 nullptr（此时按空输入处理）。</li><li>参数 <code>count</code>：样本个数。</li><li>返回：填充好的统计量；空输入各字段均为 0。</li><li>说明：两遍法：先求均值，再累加二阶至四阶中心矩。复杂度 O(n)，排序求中位数 另需 O(n log n) 时间与 O(n) 临时空间。</li></ul>
+<h4 id="descriptivestatisticscompute方法"><code>DescriptiveStatistics::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static DescriptiveStatistics Compute(const Collections::List&lt;double&gt;&amp; values)</code></pre>
+<p>从 List 计算全部统计量。</p>
+<ul><li>参数 <code>values</code>：样本列表。</li><li>返回：填充好的统计量；空列表各字段均为 0。</li></ul>
+<h4 id="descriptivestatisticstotext方法"><code>DescriptiveStatistics::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>输出单行可读文本，便于日志与调试。</p>
+<ul><li>返回：形如 <code>Count=5 Mean=3 Variance=2.5 StandardDeviation=1.58114 ...</code> 的单行文本；浮点用最短往返表示，不依赖 locale。</li></ul>
+<h4 id="quantiles类型"><code>Quantiles</code>（类型）</h4>
+<pre><code class="language-cpp">class Quantiles final {</code></pre>
+<p>分位数工具（线性插值，R type 7 / numpy 默认口径）。</p>
+<h4 id="quantilesfivenumber类型"><code>Quantiles::FiveNumber</code>（类型）</h4>
+<pre><code class="language-cpp">struct FiveNumber {</code></pre>
+<p>五数概括：最小值、下四分位、中位数、上四分位、最大值。</p>
+<h4 id="quantilesfivenumberminimum字段"><code>Quantiles::FiveNumber::Minimum</code>（字段）</h4>
+<pre><code class="language-cpp">double Minimum = 0.0</code></pre>
+<p>最小值。</p>
+<h4 id="quantilesfivenumberq1字段"><code>Quantiles::FiveNumber::Q1</code>（字段）</h4>
+<pre><code class="language-cpp">double Q1 = 0.0</code></pre>
+<p>下四分位（p = 0.25）。</p>
+<h4 id="quantilesfivenumbermedian字段"><code>Quantiles::FiveNumber::Median</code>（字段）</h4>
+<pre><code class="language-cpp">double Median = 0.0</code></pre>
+<p>中位数（p = 0.50）。</p>
+<h4 id="quantilesfivenumberq3字段"><code>Quantiles::FiveNumber::Q3</code>（字段）</h4>
+<pre><code class="language-cpp">double Q3 = 0.0</code></pre>
+<p>上四分位（p = 0.75）。</p>
+<h4 id="quantilesfivenumbermaximum字段"><code>Quantiles::FiveNumber::Maximum</code>（字段）</h4>
+<pre><code class="language-cpp">double Maximum = 0.0</code></pre>
+<p>最大值。</p>
+<h4 id="quantilesvalue方法"><code>Quantiles::Value</code>（方法）</h4>
+<pre><code class="language-cpp">static double Value(const double* sortedValues, SizeType count, double p)</code></pre>
+<p>从已升序排序的数组计算单个分位数。</p>
+<ul><li>参数 <code>sortedValues</code>：升序数组；调用者保证有序。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>p</code>：分位点，先钳制到 [0, 1]；NaN 视为 0。</li><li>返回：插值结果；空输入或 nullptr 返回 0。</li><li>说明：位置 h = (n−1)·p，取相邻两个次序统计量线性插值。n = 1 时恒返回 唯一元素；p = 0 返回最小值，p = 1 返回最大值。</li></ul>
+<h4 id="quantilesvalues方法"><code>Quantiles::Values</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;double&gt; Values(const Collections::List&lt;double&gt;&amp; values, const Collections::List&lt;double&gt;&amp; ps)</code></pre>
+<p>对一组数据计算多个分位数。</p>
+<ul><li>参数 <code>values</code>：原始数据（无需排序）。</li><li>参数 <code>ps</code>：分位点列表；不要求有序，逐项独立计算。</li><li>返回：与 ps 等长的分位数值列表；values 为空时返回全 0。</li><li>说明：内部只排序一次（O(n log n)），随后每个分位点为 O(1)。</li></ul>
+<h4 id="quantilessummary方法"><code>Quantiles::Summary</code>（方法）</h4>
+<pre><code class="language-cpp">static FiveNumber Summary(const Collections::List&lt;double&gt;&amp; values)</code></pre>
+<p>计算五数概括。</p>
+<ul><li>参数 <code>values</code>：原始数据（无需排序）。</li><li>返回：最小值、Q1、中位数、Q3、最大值；空输入各字段为 0。</li><li>说明：四分位与中位数统一走 <code>Value</code> 的线性插值定义，因此偶数 样本不会出现两种不同的"中位数"口径。IQR 可直接用 Q3 − Q1 得到。</li></ul>
+<h4 id="histogram类型"><code>Histogram</code>（类型）</h4>
+<pre><code class="language-cpp">class Histogram final {</code></pre>
+<p>等宽直方图（左闭右开，最后一个箱子的右端闭合）。</p>
+<ul><li>说明：典型用法：<code>const Histogram histogram = Histogram::Build(data, n, 20);</code>。 构建后对象不可变，只提供只读查询与 ASCII 渲染。</li></ul>
+<h4 id="histogramhistogram方法"><code>Histogram::Histogram</code>（方法）</h4>
+<pre><code class="language-cpp">Histogram()</code></pre>
+<p>构造空直方图（0 个箱，渲染时只有表头）。</p>
+<h4 id="histogrambuild方法"><code>Histogram::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static Histogram Build(const double* values, SizeType count, SizeType bins)</code></pre>
+<p>按等宽分箱统计频数。</p>
+<ul><li>参数 <code>values</code>：样本数组；nullptr 按空输入处理。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>bins</code>：箱数；小于 1 时按 1 处理。</li><li>返回：构建好的直方图。</li><li>说明：箱宽 = (最大值 − 最小值) / bins；最大值归入最后一箱，避免浮点除法 恰好得到 bins 时越界。所有值相同时箱宽记 0，全部计数并入首箱。 空输入的箱宽与下界均为 0。</li></ul>
+<h4 id="histogrambincount方法"><code>Histogram::BinCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BinCount() const noexcept</code></pre>
+<p>箱数。</p>
+<ul><li>返回：构建时指定的箱数（至少 1）；默认构造的空直方图为 0。</li></ul>
+<h4 id="histogrambinwidth方法"><code>Histogram::BinWidth</code>（方法）</h4>
+<pre><code class="language-cpp">double BinWidth() const noexcept</code></pre>
+<p>箱宽。</p>
+<ul><li>返回：等宽分箱的宽度；空输入或全部值相同时为 0。</li></ul>
+<h4 id="histogramlowerbound方法"><code>Histogram::LowerBound</code>（方法）</h4>
+<pre><code class="language-cpp">double LowerBound() const noexcept</code></pre>
+<p>第一箱的下界。</p>
+<ul><li>返回：样本最小值；空直方图为 0。</li></ul>
+<h4 id="histogramcounts方法"><code>Histogram::Counts</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;UInt64&gt;&amp; Counts() const noexcept</code></pre>
+<p>各箱频数。</p>
+<ul><li>返回：长度为 BinCount() 的只读计数列表。</li></ul>
+<h4 id="histogrammodebin方法"><code>Histogram::ModeBin</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ModeBin() const noexcept</code></pre>
+<p>众数箱下标。</p>
+<ul><li>返回：频数最大的箱下标；并列时取最小下标，空直方图为 0。</li></ul>
+<h4 id="histogramtoascii方法"><code>Histogram::ToAscii</code>（方法）</h4>
+<pre><code class="language-cpp">String ToAscii(SizeType maxWidth = 40) const</code></pre>
+<p>渲染为 ASCII 条形图。</p>
+<ul><li>参数 <code>maxWidth</code>：最长条形的字符数；0 表示只显示数字。</li><li>返回：首行为 <code>Histogram bins=... width=... lower=...</code>，其后每箱一行， 形如 <code>[0, 2) ###### 6</code>。非空箱至少画一个 <code>#</code>，因此小频数 也可见；空箱不画条形。</li></ul>
+<h4 id="correlation类型"><code>Correlation</code>（类型）</h4>
+<pre><code class="language-cpp">class Correlation final {</code></pre>
+<p>相关与协方差工具（样本口径，长度不足或方差为 0 时返回 0）。</p>
+<h4 id="correlationcovariance方法"><code>Correlation::Covariance</code>（方法）</h4>
+<pre><code class="language-cpp">static double Covariance(const double* x, const double* y, SizeType count)</code></pre>
+<p>样本协方差（除以 n−1）。</p>
+<ul><li>参数 <code>x</code>：第一组观测。</li><li>参数 <code>y</code>：第二组观测。</li><li>参数 <code>count</code>：两组共同的观测个数。</li><li>返回：协方差；count 小于 2 或指针为空时返回 0。</li><li>说明：两遍法：先求各自均值，再累加偏差乘积，避免大均值相消。</li></ul>
+<h4 id="correlationpearson方法"><code>Correlation::Pearson</code>（方法）</h4>
+<pre><code class="language-cpp">static double Pearson(const double* x, const double* y, SizeType count)</code></pre>
+<p>皮尔逊相关系数。</p>
+<ul><li>参数 <code>x</code>：第一组观测。</li><li>参数 <code>y</code>：第二组观测。</li><li>参数 <code>count</code>：两组共同的观测个数。</li><li>返回：相关系数，落在 [−1, 1]；count 小于 2、指针为空、任一组方差为 0 或结果为 NaN 时返回 0。</li><li>说明：用协方差与两轴标准差的乘积计算，最后钳制到 [−1, 1] 以抵消舍入。 两组序列的长度由 count 统一指定，调用者须保证两个指针都至少有 count 个可读元素（本接口无法单独检测长度不等）。</li></ul>
+<h4 id="correlationspearman方法"><code>Correlation::Spearman</code>（方法）</h4>
+<pre><code class="language-cpp">static double Spearman(const double* x, const double* y, SizeType count)</code></pre>
+<p>斯皮尔曼秩相关系数（并列取平均秩）。</p>
+<ul><li>参数 <code>x</code>：第一组观测。</li><li>参数 <code>y</code>：第二组观测。</li><li>参数 <code>count</code>：两组共同的观测个数。</li><li>返回：秩相关系数，落在 [−1, 1]；count 小于 2、指针为空、含非有限值 或秩方差为 0 时返回 0。</li><li>说明：先分别把 x、y 转成 1 基的平均秩（并列样本共享同一秩），再对秩求 皮尔逊相关。复杂度 O(n log n)，需要 O(n) 临时空间；不修改入参。</li></ul>
+<h4 id="linearmodel类型"><code>LinearModel</code>（类型）</h4>
+<pre><code class="language-cpp">struct LinearModel {</code></pre>
+<p>一元线性回归结果 y = Slope·x + Intercept。</p>
+<h4 id="linearmodelslope字段"><code>LinearModel::Slope</code>（字段）</h4>
+<pre><code class="language-cpp">double Slope = 0.0</code></pre>
+<p>斜率。</p>
+<h4 id="linearmodelintercept字段"><code>LinearModel::Intercept</code>（字段）</h4>
+<pre><code class="language-cpp">double Intercept = 0.0</code></pre>
+<p>截距。</p>
+<h4 id="linearmodelrsquared字段"><code>LinearModel::RSquared</code>（字段）</h4>
+<pre><code class="language-cpp">double RSquared = 0.0</code></pre>
+<p>决定系数 R²，越接近 1 拟合越好。</p>
+<h4 id="linearmodelpredict方法"><code>LinearModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">double Predict(double x) const noexcept</code></pre>
+<p>在给定 x 处求预测值。</p>
+<ul><li>参数 <code>x</code>：自变量。</li><li>返回：Slope·x + Intercept。</li></ul>
+<h4 id="linearregression类型"><code>LinearRegression</code>（类型）</h4>
+<pre><code class="language-cpp">class LinearRegression final {</code></pre>
+<p>最小二乘线性回归（一元与多元，正规方程求解）。</p>
+<h4 id="linearregressionmultimodel类型"><code>LinearRegression::MultiModel</code>（类型）</h4>
+<pre><code class="language-cpp">struct MultiModel {</code></pre>
+<p>多元回归结果：系数按 [b0, b1, ..., bk] 排列，b0 为截距。</p>
+<h4 id="linearregressionmultimodelcoefficients字段"><code>LinearRegression::MultiModel::Coefficients</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;double&gt; Coefficients</code></pre>
+<p>回归系数；下标 0 为截距，其后依次对应各特征。</p>
+<h4 id="linearregressionmultimodelrsquared字段"><code>LinearRegression::MultiModel::RSquared</code>（字段）</h4>
+<pre><code class="language-cpp">double RSquared = 0.0</code></pre>
+<p>决定系数 R²。</p>
+<h4 id="linearregressionfit方法"><code>LinearRegression::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">static LinearModel Fit(const double* x, const double* y, SizeType count)</code></pre>
+<p>拟合一元线性回归 y = Slope·x + Intercept。</p>
+<ul><li>参数 <code>x</code>：自变量数组。</li><li>参数 <code>y</code>：因变量数组。</li><li>参数 <code>count</code>：观测个数。</li><li>返回：拟合结果；count 小于 2、指针为空或 x 的方差为 0 时返回全 0 模型。</li><li>说明：斜率 = Σ(dx·dy) / Σdx²，截距 = ȳ − slope·x̄；R² 用 1 − SSres/SStot 计算（比 cov²/(varX·varY) 更稳）。SStot 为 0 （y 为常量）时按完全拟合记 R² = 1。</li></ul>
+<h4 id="linearregressionfitmultiple方法"><code>LinearRegression::FitMultiple</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FitMultiple(const Collections::List&lt;Collections::List&lt;double&gt;&gt;&amp; features, const Collections::List&lt;double&gt;&amp; targets, MultiModel&amp; out)</code></pre>
+<p>拟合多元线性回归 y = b0 + b1·x1 + ... + bk·xk。</p>
+<ul><li>参数 <code>features</code>：特征矩阵，按行排列：每行一条观测，列数相同。</li><li>参数 <code>targets</code>：目标值，元素个数须等于 features 的行数。</li><li>参数 <code>out</code>：成功时写入结果；失败时保持原值不变。</li><li>返回：矩阵非奇异且参数合法时为 true，否则为 false。</li><li>说明：内部自动在特征矩阵左侧补一列 1（对应截距），用正规方程 AᵀA·β = Aᵀy 加部分主元高斯消元求解。判定奇异的阈值为主元绝对值 不超过矩阵最大元素的 1e-12 倍。以下情况直接返回 false：行数为 0、 行数与 targets 不等、某行特征数不一致、特征数为 0、观测数少于 参数个数（n 小于 k+1）。复杂度 O(n·k² + k³)。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

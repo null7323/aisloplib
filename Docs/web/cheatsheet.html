@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常用 API 速查 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html" class="active">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="常用-api-速查">常用 API 速查</h1>
+<h2 id="core---collections">Core / Collections</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Collections/Collections.h&quot;
+
+ASL::Collections::List&lt;ASL::Int32&gt; list{3, 1, 2};
+list.Sort();
+list.PushBack(4);
+const ASL::Int32 first = list[0];
+
+ASL::Collections::Dictionary&lt;ASL::String, ASL::Int32&gt; map;
+map.InsertOrAssign(ASL::String(&quot;a&quot;), 1);   // Insert 不覆盖，覆盖请用 InsertOrAssign</code></pre>
+<h2 id="string---text">String / Text</h2>
+<pre><code class="language-cpp">ASL::String text = ASL::String(&quot;ASL&quot;);
+text += ASL::String(&quot; docs&quot;);
+const bool has = text.Contains(ASL::StringView(&quot;docs&quot;));
+const ASL::String upper = text.ToUpper();</code></pre>
+<h2 id="io">IO</h2>
+<pre><code class="language-cpp">#include &quot;ASL/IO/IO.h&quot;
+
+ASL::String content;
+if (ASL::IO::File::ReadAllText(ASL::String(&quot;in.txt&quot;), content))
+{
+    (void)ASL::IO::File::WriteAllText(ASL::String(&quot;out.txt&quot;), content);
+}</code></pre>
+<h2 id="threading">Threading</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Threading/Threading.h&quot;
+
+ASL::Threading::ThreadPool pool(4);
+auto task = pool.Submit([] { return 42; });
+task.Wait();
+const int value = task.Result();</code></pre>
+<h2 id="time">Time</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Time/Time.h&quot;
+
+const auto now = ASL::Time::DateTime::Now();
+const auto later = now.AddHours(2);</code></pre>
+<h2 id="json">JSON</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Serialization/Json.h&quot;
+
+ASL::Serialization::JsonValue root;
+ASL::String error;
+if (ASL::Serialization::JsonValue::TryParse(ASL::String(&quot;{\&quot;a\&quot;:1}&quot;), root, &amp;error))
+{
+    const ASL::Serialization::JsonValue* a = root.Find(&quot;a&quot;);
+}</code></pre>
+<h2 id="gui">GUI</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Gui/GuiXaml.h&quot;
+
+ASL::Gui::UiSurface surface(640, 480);
+ASL::Gui::XamlContext context;
+ASL::Gui::XamlLoader::Apply(ASL::String(
+    &quot;&lt;StackPanel Spacing=\&quot;8\&quot;&gt;&quot;
+    &quot;  &lt;TextBlock Text=\&quot;Hi\&quot;/&gt;&quot;
+    &quot;  &lt;Button Text=\&quot;OK\&quot;/&gt;&quot;
+    &quot;&lt;/StackPanel&gt;&quot;), surface, context);
+surface.Render();</code></pre>
+<h2 id="gui-绑定">GUI 绑定</h2>
+<pre><code class="language-cpp">ASL::Gui::ObservableValue&lt;ASL::String&gt; name(ASL::String(&quot;ASL&quot;));
+ASL::Gui::TextBlock label;
+ASL::Gui::BindingGroup group;
+group.BindText(name, label);
+
+ASL::Gui::RelayCommand cmd([]{ /* ... */ });
+ASL::Gui::Button button;
+group.BindCommand(button, cmd);</code></pre>
+<h2 id="winui-补充控件">WinUI 补充控件</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Gui/GuiXaml.h&quot;
+
+ASL::Gui::PipsPager pager;
+pager.NumberOfPages = 4;
+pager.SelectedPageIndex = 1;
+
+ASL::Gui::TwoPaneView twoPane;
+twoPane.Pane1Length = 240;
+twoPane.SetPane1(new ASL::Gui::Border());
+twoPane.SetPane2(new ASL::Gui::Border());
+
+ASL::Gui::ItemsRepeater list;
+list.ItemCount = 1000;          // 只渲染可视行
+list.ItemHeight = 24;
+list.ItemTemplate = [](ASL::Gui::RenderContext&amp; context,
+                       ASL::Int32 index, const ASL::Gui::UiRect&amp; row)
+{
+    (void)index;
+    context.FillRectangle(row, ASL::Drawing::Color::FromArgb(0xFF252526u));
+};
+list.ScrollToItem(500);</code></pre>
+<pre><code class="language-xml">&lt;PipsPager NumberOfPages=&quot;3&quot; SelectedPageIndex=&quot;1&quot;/&gt;
+&lt;DropDownButton Text=&quot;菜单&quot; IsOpen=&quot;True&quot;/&gt;
+&lt;ItemsRepeater ItemCount=&quot;40&quot;/&gt;
+&lt;TeachingTip Title=&quot;标题&quot; Subtitle=&quot;正文&quot; IsOpen=&quot;True&quot;/&gt;</code></pre>
+<h2 id="模态对话框">模态对话框</h2>
+<pre><code class="language-cpp">ASL::Gui::ContentDialog dialog;
+dialog.Title = ASL::String(&quot;确认删除&quot;);
+dialog.SetContent(new ASL::Gui::TextBlock());
+dialog.Show();
+if (dialog.Result == ASL::Gui::ContentDialog::DialogResult::Primary)
+{
+    // 用户点了主按钮
+}</code></pre>
+<h2 id="模态对话框">模态对话框</h2>
+<pre><code class="language-cpp">ASL::Gui::ContentDialog dialog;
+dialog.Title = ASL::String(&quot;确认删除&quot;);
+dialog.SetContent(new ASL::Gui::TextBlock());
+dialog.Show();
+if (dialog.Result == ASL::Gui::ContentDialog::DialogResult::Primary)
+{
+    // 用户点了主按钮
+}</code></pre>
+<h2 id="停靠布局">停靠布局</h2>
+<pre><code class="language-cpp">ASL::Gui::DockingManager manager;
+auto* left = new ASL::Gui::DockPane();
+left-&gt;Title = ASL::String(&quot;资源管理器&quot;);
+left-&gt;SetContent(new ASL::Gui::Border());
+manager.SetPane(ASL::Gui::DockingManager::Edge::Left, left);
+manager.SetEdgeSize(ASL::Gui::DockingManager::Edge::Left, 200);
+(void)left-&gt;Closing.Add([](ASL::Gui::DockPane&amp;) { /* 保存状态 */ });</code></pre>
+<h2 id="停靠布局">停靠布局</h2>
+<pre><code class="language-cpp">ASL::Gui::DockingManager manager;
+auto* left = new ASL::Gui::DockPane();
+left-&gt;Title = ASL::String(&quot;资源管理器&quot;);
+left-&gt;SetContent(new ASL::Gui::Border());
+manager.SetPane(ASL::Gui::DockingManager::Edge::Left, left);
+manager.SetEdgeSize(ASL::Gui::DockingManager::Edge::Left, 200);
+(void)left-&gt;Closing.Add([](ASL::Gui::DockPane&amp;) { /* 保存状态 */ });</code></pre>
+<h2 id="oslibrary键鼠输入">OSLibrary：键鼠输入</h2>
+<pre><code class="language-cpp">#include &quot;ASL/OSLibrary/Windows/InputDevices.h&quot;
+
+namespace OS = ASL::OSLibrary::Windows;
+
+OS::KeyStateTracker keys;
+keys.Update();
+if (keys.WasPressed(OS::VirtualKey::Space)) { /* 空格刚按下 */ }
+
+(void)OS::Keyboard::Chord(OS::VirtualKey::Control, OS::VirtualKey::KeyA);
+(void)OS::Keyboard::TypeText(ASL::String(&quot;Hello&quot;));
+
+const OS::ScreenPoint before = OS::Mouse::Position();
+(void)OS::Mouse::Drag(OS::ScreenPoint(100, 100), OS::ScreenPoint(300, 200));
+(void)OS::Mouse::SetPosition(before);   // 复位</code></pre>
+<blockquote>输入注入作用于当前桌面会话，测试时避免向不可预期的窗口发送按键。</blockquote>
+<h2 id="oslibrary键鼠输入">OSLibrary：键鼠输入</h2>
+<pre><code class="language-cpp">#include &quot;ASL/OSLibrary/Windows/InputDevices.h&quot;
+
+namespace OS = ASL::OSLibrary::Windows;
+
+OS::KeyStateTracker keys;
+keys.Update();
+if (keys.WasPressed(OS::VirtualKey::Space)) { /* 空格刚按下 */ }
+
+(void)OS::Keyboard::Chord(OS::VirtualKey::Control, OS::VirtualKey::KeyA);
+(void)OS::Keyboard::TypeText(ASL::String(&quot;Hello&quot;));
+
+const OS::ScreenPoint before = OS::Mouse::Position();
+(void)OS::Mouse::Drag(OS::ScreenPoint(100, 100), OS::ScreenPoint(300, 200));
+(void)OS::Mouse::SetPosition(before);   // 复位</code></pre>
+<blockquote>输入注入作用于当前桌面会话，测试时避免向不可预期的窗口发送按键。</blockquote>
+<h2 id="scripting">Scripting</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Scripting/ScriptEngine.h&quot;
+
+ASL::Scripting::ScriptEngine engine;
+engine.SetGlobal(ASL::StringView(&quot;n&quot;), ASL::Scripting::ScriptValue::Number(3));
+
+ASL::Scripting::ScriptResult result;
+engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
+           ASL::StringView(&quot;n * 2&quot;), result);
+const double value = result.Value.AsNumber();</code></pre>
+<h2 id="机器学习">机器学习</h2>
+<pre><code class="language-cpp">#include &quot;ASL/MachineLearning/NeuralNetwork.h&quot;
+
+ASL::MachineLearning::NeuralNetworkOptions options;
+options.HiddenLayers.Add(16);
+options.Epochs = 200;
+
+ASL::MachineLearning::NeuralNetworkModel model;
+model.Fit(trainData, ASL::MachineLearning::MlDataView(), options);
+const std::vector&lt;ASL::Byte&gt; bytes = model.Serialize();   // 魔数 ASLMLP01</code></pre>
+<h2 id="密码学">密码学</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Cryptography/Cryptography.h&quot;
+
+const auto digest = ASL::Cryptography::Sha256::Compute(
+    reinterpret_cast&lt;const ASL::Byte*&gt;(data), length);</code></pre></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

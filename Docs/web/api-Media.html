@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Media · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html" class="active">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--media">ASL API 参考 · Media</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>4</td></tr>
+<tr><td>类型 / 别名</td><td>17</td></tr>
+<tr><td>方法 / 函数</td><td>76</td></tr>
+<tr><td>字段</td><td>19</td></tr>
+<tr><td>枚举值</td><td>8</td></tr>
+<tr><td>符号总数</td><td>120</td></tr>
+<tr><td>已文档化</td><td>120</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Media/AudioCapture.h</code></li><li><code>ASL/Media/Media.h</code></li><li><code>ASL/Media/WaveResampler.h</code></li><li><code>ASL/Media/WaveWriter.h</code></li></ul>
+<h2 id="asl-media-audiocaptureh">ASL/Media/AudioCapture.h</h2>
+<h4 id="widetoutf8方法"><code>WideToUtf8</code>（方法）</h4>
+<pre><code class="language-cpp">inline String WideToUtf8(const wchar_t* text)</code></pre>
+<p>把 UTF-16（Windows 的 wchar_t）转成库内统一使用的 UTF-8 <code>String</code>。</p>
+<ul><li>参数 <code>text</code>：以 NUL 结尾的 UTF-16 文本；为 nullptr 时返回空串。</li><li>返回：UTF-8 文本；转换失败或输入为空时返回空串。</li><li>说明：仅使用 <code>WideCharToMultiByte(CP_UTF8)</code>，不依赖当前 ANSI 代码页， 所以设备名里的中文/日文不会因为系统区域设置而变成问号。</li></ul>
+<h4 id="waveinerrortext方法"><code>WaveInErrorText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String WaveInErrorText(MMRESULT result)</code></pre>
+<p>把 winmm 的 <code>MMRESULT</code> 转成可读错误文本。</p>
+<ul><li>参数 <code>result</code>：waveIn* 系列返回的错误码。</li><li>返回：优先返回 <code>waveInGetErrorTextW</code> 的系统描述；失败时退回错误码数字。</li><li>说明：不抛异常。系统描述长度上限按 256 个 UTF-16 码元处理，足够覆盖 winmm 的短消息。</li></ul>
+<h4 id="audiocapturedevice类型"><code>AudioCaptureDevice</code>（类型）</h4>
+<pre><code class="language-cpp">struct AudioCaptureDevice {</code></pre>
+<p>一个录音输入设备的只读描述，字段直接对应 <code>WAVEINCAPSW</code>。</p>
+<ul><li>说明：<code>SampleRate</code> 与 <code>BitsPerSample</code> 恒为 0：Win32 的设备能力结构 只报告声道数与受支持格式的位掩码，不报告具体采样率/位深。某组采样参数 是否真的可用，只能由 <code>waveInOpen</code> 判定（见 <code>AudioCapture::Open</code>）。 <code>Index</code> 只在同一次系统设备列表内稳定；热插拔后应重新枚举。</li></ul>
+<h4 id="audiocapturedeviceindex字段"><code>AudioCaptureDevice::Index</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Index</code></pre>
+<p>传给 <code>waveInOpen</code> 的设备序号；0 表示系统默认录音设备。</p>
+<h4 id="audiocapturedevicename字段"><code>AudioCaptureDevice::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>设备显示名（UTF-8，来自 <code>WAVEINCAPSW::szPname</code>）。</p>
+<h4 id="audiocapturedevicechannels字段"><code>AudioCaptureDevice::Channels</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Channels</code></pre>
+<p>设备报告的声道数；0 表示驱动没有给出有效值。</p>
+<h4 id="audiocapturedevicesamplerate字段"><code>AudioCaptureDevice::SampleRate</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 SampleRate</code></pre>
+<p>采样率（Hz）。winmm 不提供该字段，恒为 0，需用 waveInOpen 探测。</p>
+<h4 id="audiocapturedevicebitspersample字段"><code>AudioCaptureDevice::BitsPerSample</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 BitsPerSample</code></pre>
+<p>位深（bit）。winmm 不提供该字段，恒为 0，需用 waveInOpen 探测。</p>
+<h4 id="audiocapturedevices类型"><code>AudioCaptureDevices</code>（类型）</h4>
+<pre><code class="language-cpp">class AudioCaptureDevices final {</code></pre>
+<p>录音输入设备的枚举入口，对应 <code>waveInGetNumDevs</code> + <code>waveInGetDevCapsW</code>。</p>
+<ul><li>说明：枚举是同步的、无状态的：每次调用都会重新查询 winmm。没有麦克风、驱动拒绝 查询或系统没有 winmm 时返回空列表而不是错误码，调用方用 <code>IsEmpty()</code> 判断即可。枚举不会打开设备，也不会触发权限提示。</li></ul>
+<h4 id="audiocapturedevicesenumerate方法"><code>AudioCaptureDevices::Enumerate</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;AudioCaptureDevice&gt; Enumerate()</code></pre>
+<p>枚举当前所有可查询的录音输入设备。</p>
+<ul><li>返回：设备列表，顺序与 winmm 的设备序号一致；单个设备的能力查询失败会被跳过。 系统无录音设备或枚举不可用时返回空列表。</li><li>说明：不抛异常。列表里的 <code>Index</code> 就是后续 <code>AudioCapture::Open</code> 的 <code>deviceIndex</code>。若设备在枚举与打开之间被拔掉，Open 会返回失败。</li></ul>
+<h4 id="audiocapturedevicescount方法"><code>AudioCaptureDevices::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Count()</code></pre>
+<p>返回系统报告的录音设备数量（不逐个查询设备能力）。</p>
+<ul><li>返回：设备数量；没有录音设备或 winmm 不可用时为 0。</li><li>说明：该值与 <code>Enumerate().Count()</code> 可能不同：后者会剔除能力查询失败的设备。</li></ul>
+<h4 id="audiolevel类型"><code>AudioLevel</code>（类型）</h4>
+<pre><code class="language-cpp">struct AudioLevel {</code></pre>
+<p>一段交错 16 位 PCM 的电平统计结果。</p>
+<ul><li>说明：<code>Peak</code> 与 <code>Rms</code> 都归一化到满量程 32767，取值范围 0..1（负满幅 -32768 会被钳到 1）。<code>Dbfs</code> 由峰值换算：<code>20*log10(Peak)</code>；静音时钳到 -96， 因此该字段永远落在 [-96, 0]。</li></ul>
+<h4 id="audiolevelpeak字段"><code>AudioLevel::Peak</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 Peak = 0.0f</code></pre>
+<p>绝对峰值，0 = 静音，1 = 满量程。</p>
+<h4 id="audiolevelrms字段"><code>AudioLevel::Rms</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 Rms = 0.0f</code></pre>
+<p>均方根电平，0 = 静音，1 = 满量程。</p>
+<h4 id="audioleveldbfs字段"><code>AudioLevel::Dbfs</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 Dbfs = -96.0f</code></pre>
+<p>峰值对应的 dBFS；<code>Peak &lt;= 0</code> 时为 -96。</p>
+<h4 id="audiolevelmeter类型"><code>AudioLevelMeter</code>（类型）</h4>
+<pre><code class="language-cpp">class AudioLevelMeter final {</code></pre>
+<p>把交错 16 位 PCM 折算成 <code>AudioLevel</code>，并提供可选的指数平滑。</p>
+<ul><li>说明：分析函数本身无状态、不分配内存（<code>AnalyzePerChannel</code> 的返回列表除外）， 可以在音频线程或界面线程调用。平滑状态是对象的成员，因此一个实例只应被 一个线程驱动；<code>Analyze</code> / <code>AnalyzePerChannel</code> 不受平滑影响。</li></ul>
+<h4 id="audiolevelmeteranalyze方法"><code>AudioLevelMeter::Analyze</code>（方法）</h4>
+<pre><code class="language-cpp">AudioLevel Analyze(const Int16* samples, SizeType frameCount, UInt32 channels) const</code></pre>
+<p>分析交错 16 位 PCM：所有声道合并成一路峰值/RMS。</p>
+<ul><li>参数 <code>samples</code>：交错样本首地址；为 nullptr 时返回静音。</li><li>参数 <code>frameCount</code>：帧数（每帧包含 个样本）。</li><li>参数 <code>channels</code>：声道数；为 0 时返回静音。</li><li>返回：合并后的电平；无有效样本时 Peak=0、Rms=0、Dbfs=-96。</li><li>说明：输入不做对齐假设，按 <code>Int16</code> 逐样本读取。调用方需保证 <code>frameCount * channels</code> 个样本确实可读；本函数不做越界检查。</li></ul>
+<h4 id="audiolevelmeteranalyzeperchannel方法"><code>AudioLevelMeter::AnalyzePerChannel</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;AudioLevel&gt; AnalyzePerChannel(const Int16* samples, SizeType frameCount, UInt32 channels) const</code></pre>
+<p>分析交错 16 位 PCM：每个声道独立计算峰值/RMS。</p>
+<ul><li>参数 <code>samples</code>：交错样本首地址；为 nullptr 时返回全静音列表。</li><li>参数 <code>frameCount</code>：帧数（每帧包含 个样本）。</li><li>参数 <code>channels</code>：声道数；为 0 时返回空列表。</li><li>返回：长度恰为 的列表，第 i 项对应第 i 个声道； 没有样本时每一项都是 Peak=0、Rms=0、Dbfs=-96。</li><li>说明：返回列表按声道数分配一次，不在逐帧循环里扩容。调用方需保证 <code>frameCount * channels</code> 个样本确实可读。</li></ul>
+<h4 id="audiolevelmetersetsmoothing方法"><code>AudioLevelMeter::SetSmoothing</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSmoothing(Float32 alpha)</code></pre>
+<p>设置指数平滑系数。</p>
+<ul><li>参数 <code>alpha</code>：新值权重，合法区间 (0,1]；越大越跟随当前值。</li><li>说明：超出区间的值会被钳住：<code>alpha &lt;= 0</code> 或 NaN 视为 1（等同不平滑）， <code>alpha &gt; 1</code> 视为 1。默认值为 0.5。该设置只影响 <code>Smoothed</code>，不会改变 <code>Analyze</code> 的即时结果。</li></ul>
+<h4 id="audiolevelmetersmoothed方法"><code>AudioLevelMeter::Smoothed</code>（方法）</h4>
+<pre><code class="language-cpp">AudioLevel Smoothed(const AudioLevel&amp; current)</code></pre>
+<p>对当前电平做一次指数平滑，并保存结果供下一次调用使用。</p>
+<ul><li>参数 <code>current</code>：本次测量的即时电平（通常来自 Analyze）。</li><li>返回：平滑后的电平：<code>old<em>(1-alpha) + current</em>alpha</code>。</li><li>说明：首次调用以「全零」为旧值，因此结果等于 <code>current*alpha</code>。 <code>Dbfs</code> 不参与插值，而是由平滑后的 <code>Peak</code> 重新换算， 保证三个字段始终自洽。函数会改写内部状态，不能声明为 const， 也不要让多个线程同时调用同一个实例。</li></ul>
+<h4 id="audiocapturestats类型"><code>AudioCaptureStats</code>（类型）</h4>
+<pre><code class="language-cpp">struct AudioCaptureStats {</code></pre>
+<p>一个采集会话的累计统计快照。</p>
+<ul><li>说明：<code>Peak</code> 是整个会话出现过的最大峰值，<code>Rms</code> 是全部已采集样本的总体 均方根（不是各段 RMS 的平均）。两者都按满量程 32767 归一化。</li></ul>
+<h4 id="audiocapturestatsframes字段"><code>AudioCaptureStats::Frames</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Frames</code></pre>
+<p>已交付给调用方的总帧数（每帧含全部声道）。</p>
+<h4 id="audiocapturestatsbuffers字段"><code>AudioCaptureStats::Buffers</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Buffers</code></pre>
+<p>已交付的非空缓冲数量。</p>
+<h4 id="audiocapturestatsoverruns字段"><code>AudioCaptureStats::Overruns</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Overruns</code></pre>
+<p>溢出次数：零字节完成、重新入队失败或队列被填满的累计。</p>
+<h4 id="audiocapturestatspeak字段"><code>AudioCaptureStats::Peak</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 Peak = 0.0f</code></pre>
+<p>会话内最大峰值，0..1。</p>
+<h4 id="audiocapturestatsrms字段"><code>AudioCaptureStats::Rms</code>（字段）</h4>
+<pre><code class="language-cpp">Float32 Rms = 0.0f</code></pre>
+<p>会话总体 RMS，0..1。</p>
+<h4 id="audiocapturestatstotext方法"><code>AudioCaptureStats::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>生成便于日志输出的单行文本。</p>
+<ul><li>返回：形如 <code>Frames=48000 Buffers=12 Overruns=0 Peak=0.8123 Rms=0.2045</code> 的字符串；格式化失败时返回空串。</li><li>说明：峰值与 RMS 固定保留 4 位小数；整数使用十进制无符号表示，不依赖区域设置。</li></ul>
+<h4 id="audiocapture类型"><code>AudioCapture</code>（类型）</h4>
+<pre><code class="language-cpp">class AudioCapture final {</code></pre>
+<p>基于 <code>waveIn*</code> 的 16 位交错 PCM 录音器。</p>
+<ul><li>说明：生命周期分三段：<code>Open</code> 分配并提交固定数量的缓冲， <code>Start</code> 让驱动开始录音，<code>Read</code> 取走已完成的数据并 重新入队。对象持有 Win32 句柄，因此禁止拷贝；析构会自动 Stop、Reset、 UnprepareHeader 并 Close。 线程约束：<code>Open</code>/<code>Start</code>/<code>Stop</code>/<code>Read</code> 必须由同一个控制线程 串行调用；驱动回调线程只执行 <code>SetEvent</code>，不会分配内存或加锁。</li></ul>
+<h4 id="audiocaptureaudiocapture方法"><code>AudioCapture::AudioCapture</code>（方法）</h4>
+<pre><code class="language-cpp">AudioCapture() noexcept</code></pre>
+<p>构造一个未打开、未运行的采集器。</p>
+<h4 id="audiocaptureaudiocapture方法"><code>AudioCapture::AudioCapture</code>（方法）</h4>
+<pre><code class="language-cpp">AudioCapture(const AudioCapture&amp;)</code></pre>
+<p>构造 <code>AudioCapture</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const AudioCapture&amp;</code>。</li></ul>
+<h4 id="audiocaptureoperator方法"><code>AudioCapture::operator</code>（方法）</h4>
+<pre><code class="language-cpp">AudioCapture&amp; operator=(const AudioCapture&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const AudioCapture&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="audiocaptureaudiocapture方法"><code>AudioCapture::~AudioCapture</code>（方法）</h4>
+<pre><code class="language-cpp">~AudioCapture() noexcept</code></pre>
+<p>停止并关闭采集器；未打开时为空操作。</p>
+<ul><li>说明：会先 waveInStop/Reset，再对每个已准备缓冲 UnprepareHeader，最后 waveInClose 并关闭事件句柄。不抛异常，所有错误码都被忽略。</li></ul>
+<h4 id="audiocaptureopen方法"><code>AudioCapture::Open</code>（方法）</h4>
+<pre><code class="language-cpp">bool Open(UInt32 deviceIndex, UInt32 sampleRate, UInt32 channels, UInt32 bufferMs, String&amp; error)</code></pre>
+<p>打开指定录音设备并准备好固定数量的采集缓冲。</p>
+<ul><li>参数 <code>deviceIndex</code>：来自 <code>AudioCaptureDevices::Enumerate</code> 的 <code>Index</code>； <code>WAVE_MAPPER</code>（0xFFFFFFFF）表示让系统选择默认设备。</li><li>参数 <code>sampleRate</code>：期望采样率（Hz），必须大于 0。</li><li>参数 <code>channels</code>：期望声道数，必须大于 0 且能让 blockAlign 放进 UInt16。</li><li>参数 <code>bufferMs</code>：单块缓冲的时长（毫秒）；0 表示使用 100ms，超过 10000ms 会被钳到 10000ms。</li><li>参数 <code>error</code>：失败时写入原因（含 winmm 错误码文本）；成功时清空。</li><li>返回：设备接受该格式且缓冲全部准备成功时返回 true，否则返回 false。</li><li>说明：设备是否真正支持 / 完全由 <code>waveInOpen</code> 判定，本函数不做能力猜测。若对象已打开，会先按 析构流程关闭旧会话再重开。成功打开后累计统计（Frames/Buffers/Overruns/ Peak/Rms）归零。会同步创建 4 个缓冲并全部 AddBuffer，但不开始录音。</li></ul>
+<h4 id="audiocapturestart方法"><code>AudioCapture::Start</code>（方法）</h4>
+<pre><code class="language-cpp">bool Start(String&amp; error)</code></pre>
+<p>让驱动开始（或在 Stop 之后恢复）录音。</p>
+<ul><li>参数 <code>error</code>：失败时写入原因；成功时清空。</li><li>返回：已打开且 waveInStart 成功时返回 true；重复 Start 返回 false。</li><li>说明：Start 会先把 Stop/Reset 归还的缓冲重新入队，然后再调用 <code>waveInStart</code>。 重复调用不会隐式成功，便于调用方发现状态机错误。该函数不阻塞。</li></ul>
+<h4 id="audiocaptureread方法"><code>AudioCapture::Read</code>（方法）</h4>
+<pre><code class="language-cpp">bool Read(Collections::List&lt;Int16&gt;&amp; out, Int32 timeoutMs, String&amp; error)</code></pre>
+<p>等待并取走已完成缓冲中的 PCM，追加到 末尾。</p>
+<ul><li>参数 <code>out</code>：输出列表；数据以交错 16 位小端样本追加，不清空原有内容。</li><li>参数 <code>timeoutMs</code>：最长等待毫秒数；负数表示无限等待。0 表示只检查当前已完成的缓冲。</li><li>参数 <code>error</code>：失败时写入原因；成功时清空。</li><li>返回：至少取到一段非空数据时返回 true；超时或未运行时返回 false。</li><li>说明：一次调用会排空所有已完成的缓冲，并把它们重新 AddBuffer。返回 true 时 至少增长了 1 个样本。超时会返回 false 且 非空（区别于「设备正常但没有声音」）。 Read 是唯一消费者：同一实例的 Read 不可并发，也不能与 Stop/析构并发。 队列被填满（4 个缓冲同时完成）说明消费过慢，计一次 Overruns。</li></ul>
+<h4 id="audiocapturestop方法"><code>AudioCapture::Stop</code>（方法）</h4>
+<pre><code class="language-cpp">void Stop() noexcept</code></pre>
+<p>停止录音并让驱动归还仍在队列中的缓冲。</p>
+<ul><li>说明：依次调用 <code>waveInStop</code> 与 <code>waveInReset</code>，把 <code>running</code> 置为 false；不关闭设备、不释放缓冲。再次 <code>Start</code> 会自动重新入队。 可重复调用；未打开或未运行时为空操作。不抛异常。</li></ul>
+<h4 id="audiocapturestats方法"><code>AudioCapture::Stats</code>（方法）</h4>
+<pre><code class="language-cpp">AudioCaptureStats Stats() const</code></pre>
+<p>返回当前会话的累计统计快照。</p>
+<ul><li>返回：Frames/Buffers/Overruns 为原子计数的即时值；Peak 为会话内全局峰值， Rms 为全部已分析样本的总体均方根。未采集到数据时 Peak=Rms=0。</li><li>说明：计数器使用原子变量，Peak/Rms 由短临界区保护，因此可以从监控线程调用； 但两者不是同一个原子快照，极端并发下 Frames 与 Peak 可能相差一两个缓冲。 统计在每次成功 Open 时归零。</li></ul>
+<h4 id="audiocapturecapturedframes方法"><code>AudioCapture::CapturedFrames</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 CapturedFrames() const noexcept</code></pre>
+<p>已累计交付给调用方的帧数（全部声道合计为 frameCount × channels）。</p>
+<ul><li>返回：自本次 Open 成功以来的总帧数。</li></ul>
+<h4 id="audiocapturedroppedbuffers方法"><code>AudioCapture::DroppedBuffers</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 DroppedBuffers() const noexcept</code></pre>
+<p>已累计丢弃的缓冲数量。</p>
+<ul><li>返回：零字节完成、重新入队失败与队列填满三类事件的总和。</li></ul>
+<h4 id="audiocaptureisopen方法"><code>AudioCapture::IsOpen</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsOpen() const noexcept</code></pre>
+<p>设备是否已经成功打开。</p>
+<ul><li>返回：Open 成功且尚未析构时返回 true。</li></ul>
+<h4 id="audiocaptureisrunning方法"><code>AudioCapture::IsRunning</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsRunning() const noexcept</code></pre>
+<p>采集是否正在运行。</p>
+<ul><li>返回：Start 成功且尚未 Stop 时返回 true。</li></ul>
+<h2 id="asl-media-mediah">ASL/Media/Media.h</h2>
+<h4 id="waveformat类型"><code>WaveFormat</code>（类型）</h4>
+<pre><code class="language-cpp">struct WaveFormat {</code></pre>
+<p>类型 <code>WaveFormat</code>：职责与用法见下列公开成员。</p>
+<h4 id="waveformatformattag字段"><code>WaveFormat::FormatTag</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 FormatTag</code></pre>
+<p>1 = PCM，3 = IEEE float，0xFFFE = EXTENSIBLE</p>
+<h4 id="waveformatchannels字段"><code>WaveFormat::Channels</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Channels</code></pre>
+<p>保存 <code>Channels</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="waveformatsamplerate字段"><code>WaveFormat::SampleRate</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 SampleRate</code></pre>
+<p>保存 <code>SampleRate</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="waveformatbyterate字段"><code>WaveFormat::ByteRate</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ByteRate</code></pre>
+<p>保存 <code>ByteRate</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="waveformatblockalign字段"><code>WaveFormat::BlockAlign</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 BlockAlign</code></pre>
+<p>保存 <code>BlockAlign</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="waveformatbitspersample字段"><code>WaveFormat::BitsPerSample</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 BitsPerSample</code></pre>
+<p>保存 <code>BitsPerSample</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="waveformatispcm方法"><code>WaveFormat::IsPcm</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsPcm() const noexcept</code></pre>
+<p>判断 <code>IsPcm</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="waveformatisfloat方法"><code>WaveFormat::IsFloat</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFloat() const noexcept</code></pre>
+<p>判断 <code>IsFloat</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="waveformatisvalid方法"><code>WaveFormat::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断 <code>IsValid</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="wavefile类型"><code>WaveFile</code>（类型）</h4>
+<pre><code class="language-cpp">class WaveFile {</code></pre>
+<p>类型 <code>WaveFile</code>：职责与用法见下列公开成员。</p>
+<h4 id="wavefilewavefile方法"><code>WaveFile::WaveFile</code>（方法）</h4>
+<pre><code class="language-cpp">WaveFile() noexcept : decoded(false)</code></pre>
+<p>提供 <code>WaveFile</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="wavefileload方法"><code>WaveFile::Load</code>（方法）</h4>
+<pre><code class="language-cpp">bool Load(const Byte* data, ASL::SizeType length)</code></pre>
+<p>由 RIFF/WAVE 字节流解析</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="wavefileload方法"><code>WaveFile::Load</code>（方法）</h4>
+<pre><code class="language-cpp">bool Load(const String&amp; path)</code></pre>
+<p>执行 <code>Load</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="wavefileformat方法"><code>WaveFile::Format</code>（方法）</h4>
+<pre><code class="language-cpp">const WaveFormat&amp; Format() const noexcept</code></pre>
+<p>提供 <code>Format</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="wavefileduration方法"><code>WaveFile::Duration</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Duration() const noexcept</code></pre>
+<p>时长（秒）</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="wavefileframecount方法"><code>WaveFile::FrameCount</code>（方法）</h4>
+<pre><code class="language-cpp">ASL::SizeType FrameCount() const noexcept</code></pre>
+<p>帧数（每帧含全部声道）</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="wavefilerawdata方法"><code>WaveFile::RawData</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Byte&gt;&amp; RawData() const noexcept</code></pre>
+<p>提供 <code>RawData</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="wavefilesamples方法"><code>WaveFile::Samples</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Int16&gt;&amp; Samples() const</code></pre>
+<p>解码成 16 位交错 PCM（8 位无符号 → 有符号、24/32 位取高 16 位、float 截断）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemsoundtype类型"><code>SystemSoundType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class SystemSoundType : UInt8 {</code></pre>
+<p>类型 <code>SystemSoundType</code>：职责与用法见下列公开成员。</p>
+<h4 id="beep枚举值"><code>Beep</code>（枚举值）</h4>
+<pre><code class="language-cpp">Beep = 0</code></pre>
+<p>枚举值 <code>Beep</code>。</p>
+<h4 id="asterisk枚举值"><code>Asterisk</code>（枚举值）</h4>
+<pre><code class="language-cpp">Asterisk = 1</code></pre>
+<p>枚举值 <code>Asterisk</code>。</p>
+<h4 id="exclamation枚举值"><code>Exclamation</code>（枚举值）</h4>
+<pre><code class="language-cpp">Exclamation = 2</code></pre>
+<p>枚举值 <code>Exclamation</code>。</p>
+<h4 id="hand枚举值"><code>Hand</code>（枚举值）</h4>
+<pre><code class="language-cpp">Hand = 3</code></pre>
+<p>枚举值 <code>Hand</code>。</p>
+<h4 id="question枚举值"><code>Question</code>（枚举值）</h4>
+<pre><code class="language-cpp">Question = 4</code></pre>
+<p>枚举值 <code>Question</code>。</p>
+<h4 id="systemsounds类型"><code>SystemSounds</code>（类型）</h4>
+<pre><code class="language-cpp">class SystemSounds {</code></pre>
+<p>类型 <code>SystemSounds</code>：职责与用法见下列公开成员。</p>
+<h4 id="systemsoundsbeep方法"><code>SystemSounds::Beep</code>（方法）</h4>
+<pre><code class="language-cpp">static void Beep() noexcept</code></pre>
+<p>提供 <code>Beep</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemsoundsasterisk方法"><code>SystemSounds::Asterisk</code>（方法）</h4>
+<pre><code class="language-cpp">static void Asterisk() noexcept</code></pre>
+<p>提供 <code>Asterisk</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemsoundsexclamation方法"><code>SystemSounds::Exclamation</code>（方法）</h4>
+<pre><code class="language-cpp">static void Exclamation() noexcept</code></pre>
+<p>提供 <code>Exclamation</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemsoundshand方法"><code>SystemSounds::Hand</code>（方法）</h4>
+<pre><code class="language-cpp">static void Hand() noexcept</code></pre>
+<p>提供 <code>Hand</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemsoundsquestion方法"><code>SystemSounds::Question</code>（方法）</h4>
+<pre><code class="language-cpp">static void Question() noexcept</code></pre>
+<p>提供 <code>Question</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemsoundsplay方法"><code>SystemSounds::Play</code>（方法）</h4>
+<pre><code class="language-cpp">static void Play(SystemSoundType type) noexcept</code></pre>
+<p>提供 <code>Play</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>type</code>：类型标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayer类型"><code>SoundPlayer</code>（类型）</h4>
+<pre><code class="language-cpp">class SoundPlayer {</code></pre>
+<p>类型 <code>SoundPlayer</code>：职责与用法见下列公开成员。</p>
+<h4 id="soundplayersoundplayer方法"><code>SoundPlayer::SoundPlayer</code>（方法）</h4>
+<pre><code class="language-cpp">SoundPlayer() noexcept : loadCompleted(false) , loadedOk(false)</code></pre>
+<p>提供 <code>SoundPlayer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayersoundplayer方法"><code>SoundPlayer::SoundPlayer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SoundPlayer(const String&amp; path) : soundLocation(path) , loadCompleted(false) , loadedOk(false)</code></pre>
+<p>提供 <code>SoundPlayer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayersoundplayer方法"><code>SoundPlayer::SoundPlayer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SoundPlayer(const Collections::List&lt;Byte&gt;&amp; wavBytes) : memoryWav(wavBytes) , loadCompleted(false) , loadedOk(false)</code></pre>
+<p>由内存里的 WAV 字节构造（对应 SoundPlayer(Stream)）</p>
+<ul><li>参数 <code>wavBytes</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayersoundlocation方法"><code>SoundPlayer::SoundLocation</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; SoundLocation() const noexcept</code></pre>
+<p>提供 <code>SoundLocation</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayersetsoundlocation方法"><code>SoundPlayer::SetSoundLocation</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSoundLocation(const String&amp; path)</code></pre>
+<p>设置 <code>SetSoundLocation</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayersetstream方法"><code>SoundPlayer::SetStream</code>（方法）</h4>
+<pre><code class="language-cpp">void SetStream(const Collections::List&lt;Byte&gt;&amp; wavBytes)</code></pre>
+<p>对应 SoundPlayer.Stream</p>
+<ul><li>参数 <code>wavBytes</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayerhasstream方法"><code>SoundPlayer::HasStream</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasStream() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasStream</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="soundplayerload方法"><code>SoundPlayer::Load</code>（方法）</h4>
+<pre><code class="language-cpp">void Load()</code></pre>
+<p>对应 SoundPlayer.Load：真正解析 WAV，失败时 IsLoadCompleted 为 false</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="soundplayerloadasync方法"><code>SoundPlayer::LoadAsync</code>（方法）</h4>
+<pre><code class="language-cpp">void LoadAsync()</code></pre>
+<p>执行 <code>LoadAsync</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayerisloadcompleted方法"><code>SoundPlayer::IsLoadCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsLoadCompleted() const noexcept</code></pre>
+<p>判断 <code>IsLoadCompleted</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="soundplayerisvalid方法"><code>SoundPlayer::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>解析是否成功（.NET 里 Load 失败会抛异常，这里用返回值 + 该属性）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="soundplayerformat方法"><code>SoundPlayer::Format</code>（方法）</h4>
+<pre><code class="language-cpp">const WaveFormat&amp; Format() const noexcept</code></pre>
+<p>提供 <code>Format</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="soundplayerwave方法"><code>SoundPlayer::Wave</code>（方法）</h4>
+<pre><code class="language-cpp">const WaveFile&amp; Wave() const noexcept</code></pre>
+<p>提供 <code>Wave</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayerplay方法"><code>SoundPlayer::Play</code>（方法）</h4>
+<pre><code class="language-cpp">bool Play() const</code></pre>
+<p>提供 <code>Play</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayerplaysync方法"><code>SoundPlayer::PlaySync</code>（方法）</h4>
+<pre><code class="language-cpp">bool PlaySync() const</code></pre>
+<p>提供 <code>PlaySync</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="soundplayerstop方法"><code>SoundPlayer::Stop</code>（方法）</h4>
+<pre><code class="language-cpp">static void Stop() noexcept</code></pre>
+<p>提供 <code>Stop</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-media-waveresamplerh">ASL/Media/WaveResampler.h</h2>
+<h4 id="resamplequality类型"><code>ResampleQuality</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ResampleQuality : UInt8 {</code></pre>
+<p>重采样插值质量。<code>Nearest</code> 最快但混叠最重；<code>Linear</code> 为默认折中； <code>Cubic</code> 用 Catmull-Rom 四点核，通带更平但会在阶跃处过冲（可能超过 ±1）。</p>
+<h4 id="nearest枚举值"><code>Nearest</code>（枚举值）</h4>
+<pre><code class="language-cpp">Nearest = 0</code></pre>
+<p>最近邻：取距离源坐标最近的整点样本，无插值、无滤波。</p>
+<h4 id="linear枚举值"><code>Linear</code>（枚举值）</h4>
+<pre><code class="language-cpp">Linear = 1</code></pre>
+<p>线性插值：两点加权，单调不外扩，但高频衰减明显。</p>
+<h4 id="cubic枚举值"><code>Cubic</code>（枚举值）</h4>
+<pre><code class="language-cpp">Cubic = 2</code></pre>
+<p>Catmull-Rom 三次插值：四点核，可能过冲（输出可超出 [-1,1]）。</p>
+<h4 id="waveresampler类型"><code>WaveResampler</code>（类型）</h4>
+<pre><code class="language-cpp">class WaveResampler final {</code></pre>
+<p>单声道 Float32 重采样。ratio = 目标采样率 / 源采样率： ratio 小于 1 为降采样，大于 1 为升采样，等于 1 为原样复制。 输出长度恒为 <code>floor(inputCount * ratio)</code>，与 ratio 是否为整数无关。</p>
+<ul><li>说明：降采样（ratio 小于 1）时 <code>Linear</code> / <code>Cubic</code> 会先对源做一次盒式低通， 窗口长度为 <code>ceil(1/ratio)</code>，用于压掉超出目标奈奎斯特频率的分量；这是 一阶矩形窗近似，旁瓣大、阻带衰减差，只保证"不出现严重的整体混叠"， 不保证专业指标。<code>Nearest</code> 故意不做滤波（保持它"最便宜"的语义）。 升采样时三种质量都不滤波（不会有混叠，只有镜像，而镜像由插值核自身抑制）。</li></ul>
+<h4 id="waveresamplerresample方法"><code>WaveResampler::Resample</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Float32&gt; Resample(const Float32* input, SizeType inputCount, double ratio, ResampleQuality quality)</code></pre>
+<p>单声道 Float32 重采样；输出长度 = <code>floor(inputCount * ratio)</code>。</p>
+<ul><li>参数 <code>input</code>：源样本首地址；为 nullptr 或 inputCount 为 0 时返回空列表。</li><li>参数 <code>inputCount</code>：源样本个数（单声道，即帧数）。</li><li>参数 <code>ratio</code>：目标采样率 / 源采样率，必须大于 0；非正或 NaN 时返回空列表。</li><li>参数 <code>quality</code>：插值核；降采样时 Linear/Cubic 会先做盒式低通。</li><li>返回：长度为 <code>floor(inputCount * ratio)</code> 的新列表；该值小于 1 时返回空列表。</li><li>说明：第 i 个输出样本对应源坐标 <code>i / ratio</code>，首样本对齐源首样本，尾样本可能不覆盖 最后一个源样本（这是"先定长度再取点"的必然结果，不额外补齐）。 三次插值可能过冲，输出不做 [-1,1] 夹取，交由后续 PcmConverter 负责饱和。</li></ul>
+<h4 id="waveresamplersamplelinear方法"><code>WaveResampler::SampleLinear</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 SampleLinear(const Float32* input, SizeType inputCount, double position) noexcept</code></pre>
+<p>线性插值取单点：position 为源样本坐标（可为小数），越界按端点钳制。</p>
+<ul><li>参数 <code>input</code>：源样本首地址；nullptr 或 inputCount 为 0 时返回 0。</li><li>参数 <code>inputCount</code>：源样本个数。</li><li>参数 <code>position</code>：源坐标；小于 0 钳到 0，大于 inputCount-1 钳到末尾。</li><li>返回：插值结果；单样本输入时恒返回该样本。</li><li>说明：position 为 NaN 时按 0 处理（不返回 NaN）。插值结果不会超出两端样本的范围。</li></ul>
+<h4 id="waveresamplersamplecubic方法"><code>WaveResampler::SampleCubic</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 SampleCubic(const Float32* input, SizeType inputCount, double position) noexcept</code></pre>
+<p>Catmull-Rom 四次点插值（p[-1], p[0], p[1], p[2]），越界下标按端点复制。</p>
+<ul><li>参数 <code>input</code>：源样本首地址；nullptr 或 inputCount 为 0 时返回 0。</li><li>参数 <code>inputCount</code>：源样本个数；少于 3 个时退化为线性插值。</li><li>参数 <code>position</code>：源坐标；越界钳到 [0, inputCount-1]。</li><li>返回：插值结果。可能超出相邻样本的范围（阶跃处过冲），不在此处夹取。</li><li>说明：核函数为 (1/2)(2p1 + (-p0+p2)t + (2p0-5p1+4p2-p3)t^2 + (-p0+3p1-3p2+p3)t^3)， 一阶连续、二阶不连续，故极值附近会有约 6% 的过冲；用于音频可接受， 但若下游假定 |x| 小于等于 1，必须先饱和。</li></ul>
+<h4 id="channelconverter类型"><code>ChannelConverter</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelConverter final {</code></pre>
+<p>交错 Float32 PCM 的声道数转换。只做"按位置搬运 / 等权相加"，不做 任何声道语义解释（不区分左右、不做 Dolby 矩阵、不含 HRTF）。</p>
+<ul><li>说明：规则表（source 为源声道数，target 为目标声道数）： source == target：原样复制； target == 1：取前两个声道的平均值（source 为 1 时直接复制）； target == 2：source 为 1 时两声道都复制该样本，否则取前两个声道； target 大于 2：source 为 1 时该样本填满所有声道（同 UpmixFromMono）， 否则只有前两个声道有值，第 3 声道起置 0（不臆造环绕声内容）。 源声道数大于 2 时只读取前两个声道，其余声道被丢弃 —— 这是刻意的简化， 避免把中置/环绕无条件混进左右声道。需要"全声道等权混音"请用 DownmixToMono。</li></ul>
+<h4 id="channelconverterconvert方法"><code>ChannelConverter::Convert</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Float32&gt; Convert(const Float32* interleaved, SizeType frameCount, UInt32 sourceChannels, UInt32 targetChannels)</code></pre>
+<p>交错 PCM 声道数转换；输出帧数等于输入帧数。</p>
+<ul><li>参数 <code>interleaved</code>：交错样本首地址；nullptr 或 frameCount 为 0 时返回空列表。</li><li>参数 <code>frameCount</code>：帧数（每帧含 sourceChannels 个样本）。</li><li>参数 <code>sourceChannels</code>：源声道数，必须大于 0。</li><li>参数 <code>targetChannels</code>：目标声道数，必须大于 0。</li><li>返回：长度为 <code>frameCount * targetChannels</code> 的新列表；任一参数非法时为空。</li><li>说明：不做归一化：mono→stereo 复制后总功率上升 3 dB，stereo→mono 平均后下降 3 dB。</li></ul>
+<h4 id="channelconverterdownmixtomono方法"><code>ChannelConverter::DownmixToMono</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Float32&gt; DownmixToMono(const Float32* interleaved, SizeType frameCount, UInt32 channels)</code></pre>
+<p>交错 Float32 混音成单声道：对每帧的全部声道等权平均。</p>
+<ul><li>参数 <code>interleaved</code>：交错样本首地址；nullptr 或 frameCount 为 0 时返回空列表。</li><li>参数 <code>frameCount</code>：帧数。</li><li>参数 <code>channels</code>：声道数，必须大于 0；为 1 时等价于复制。</li><li>返回：长度为 <code>frameCount</code> 的新列表。</li><li>说明：与 Convert(target=1) 的差别：这里对全部声道等权平均（含 LFE、含环绕）， Convert 只取前两个声道。全幅多声道叠加可能超过 ±1，此处不做夹取。</li></ul>
+<h4 id="channelconverterupmixfrommono方法"><code>ChannelConverter::UpmixFromMono</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Float32&gt; UpmixFromMono(const Float32* mono, SizeType frameCount, UInt32 targetChannels)</code></pre>
+<p>单声道扩展成 targetChannels 路交错：同一帧的所有声道取相同样本。</p>
+<ul><li>参数 <code>mono</code>：单声道样本首地址；nullptr 或 frameCount 为 0 时返回空列表。</li><li>参数 <code>frameCount</code>：帧数。</li><li>参数 <code>targetChannels</code>：目标声道数，必须大于 0。</li><li>返回：长度为 <code>frameCount * targetChannels</code> 的新列表。</li><li>说明：纯复制，不做衰减：把单声道铺到 N 路后总能量是 N 倍，播放端需自己降增益。</li></ul>
+<h4 id="pcmconverter类型"><code>PcmConverter</code>（类型）</h4>
+<pre><code class="language-cpp">class PcmConverter final {</code></pre>
+<p>定点 PCM 与 Float32 [-1,1] 之间的逐样本互转。全部为小端字节序， 手工拼字节而不依赖宿主字节序，因此在大小端平台上行为一致。</p>
+<ul><li>说明：满幅口径：16 位除以 32768（不是 32767），24 位除以 8388608。好处是负满幅 -32768 / -8388608 精确等于 -1.0，且 16 位往返严格无损；代价是 +1.0 不可达， 正向最大值为 32767/32768 = 0.99997（24 位为 0.99999988）。 反向转换统一"四舍五入 + 饱和"：超出 [-1,1] 的输入先夹取，因此上位机 传来的 Float32 即使越界也不会回绕成反相噪声。</li></ul>
+<h4 id="pcmconverterfromint16方法"><code>PcmConverter::FromInt16</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Float32&gt; FromInt16(const Int16* samples, SizeType count)</code></pre>
+<p>16 位小端交错样本转 Float32 [-1,1]，除以 32768。</p>
+<ul><li>参数 <code>samples</code>：16 位样本首地址；nullptr 或 count 为 0 时返回空列表。</li><li>参数 <code>count</code>：样本个数（含全部声道，即 frameCount * channels）。</li><li>返回：长度等于 count 的新列表；-32768 映射为 -1.0，32767 映射为 0.99997。</li><li>说明：转换是精确的（除以 2 的幂只是改指数），不引入舍入误差。</li></ul>
+<h4 id="pcmconvertertoint16方法"><code>PcmConverter::ToInt16</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Int16&gt; ToInt16(const Float32* samples, SizeType count)</code></pre>
+<p>Float32 转 16 位小端，四舍五入并夹到 [-32768, 32767]。</p>
+<ul><li>参数 <code>samples</code>：Float32 样本首地址；nullptr 或 count 为 0 时返回空列表。</li><li>参数 <code>count</code>：样本个数。</li><li>返回：长度等于 count 的新列表；NaN 输出 0，越界输入饱和而非回绕。</li><li>说明：与 FromInt16 互逆：16 位整数往返后逐样本完全相等。</li></ul>
+<h4 id="pcmconverterfromint24方法"><code>PcmConverter::FromInt24</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Float32&gt; FromInt24(const UInt8* bytes, SizeType byteCount)</code></pre>
+<p>24 位小端字节流转 Float32，按 2^23 归一化。</p>
+<ul><li>参数 <code>bytes</code>：字节流首地址；nullptr 或 byteCount 小于 3 时返回空列表。</li><li>参数 <code>byteCount</code>：字节数；不是 3 的倍数时末尾不足一个样本的字节被忽略。</li><li>返回：样本个数为 <code>byteCount / 3</code> 的新列表。</li><li>说明：符号扩展后除以 8388608：0x800000 → -1.0，0x7FFFFF → 0.99999988。</li></ul>
+<h4 id="pcmconvertertoint24方法"><code>PcmConverter::ToInt24</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;UInt8&gt; ToInt24(const Float32* samples, SizeType count)</code></pre>
+<p>Float32 转 24 位小端，四舍五入并夹到 [-8388608, 8388607]。</p>
+<ul><li>参数 <code>samples</code>：Float32 样本首地址；nullptr 或 count 为 0 时返回空列表。</li><li>参数 <code>count</code>：样本个数。</li><li>返回：长度为 <code>count * 3</code> 的字节流。</li><li>说明：输入 +1.0 无法用 24 位有符号数表示（最大 0.99999988），会被饱和到 0x7FFFFF， 因此往返误差在正满幅处为 1 LSB（约 1.19e-7）；其余样本往返误差不超过半个 LSB。</li></ul>
+<h4 id="waveformatconverter类型"><code>WaveFormatConverter</code>（类型）</h4>
+<pre><code class="language-cpp">class WaveFormatConverter final {</code></pre>
+<p>以 16 位交错 PCM 为公共交换格式的整体格式转换（采样率 + 声道数一次完成）。 内部流水线：Int16 → Float32 → 声道转换 → 逐声道重采样 → 重新交错 → Int16。</p>
+<ul><li>说明：顺序固定为"先声道后采样率"，理由与后果： 先降混/扩声可以只对目标声道数做重采样，计算量从 <code>frameCount <em> sourceChannels </em> 核长度</code> 降到 <code>frameCount <em> targetChannels </em> 核长度</code>，多声道源收益明显； 降混与线性插值都是线性算子，理论上可交换，所以两条路径的数值结果相同； 只有中间结果被 Int16 夹取时才会出现差异 —— 本流水线全程用 Float32 中间量， 只在最后夹一次，因此差别可忽略； 反过来先重采样再降混会先产生更多中间样本（升采样时尤其浪费），故不采用。 其余近似性（盒式低通、线性/三次插值、+1.0 饱和）与 WaveResampler / PcmConverter 完全一致，见各自的类注释。</li></ul>
+<h4 id="waveformatconverterconvert方法"><code>WaveFormatConverter::Convert</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Int16&gt; Convert(const Int16* interleaved, SizeType frameCount, const WaveFormat&amp; source, const WaveFormat&amp; target, ResampleQuality quality = ResampleQuality::Linear)</code></pre>
+<p>一次完成采样率与声道数转换，输入输出均为 16 位交错 PCM。</p>
+<ul><li>参数 <code>interleaved</code>：源交错样本首地址；nullptr 或 frameCount 为 0 时返回空列表。</li><li>参数 <code>frameCount</code>：源帧数（每帧含 source.Channels 个样本）。</li><li>参数 <code>source</code>：源格式，只用 Channels 与 SampleRate（用 IsValid 校验）；</li><li>参数 <code>target</code>：目标格式，只用 Channels 与 SampleRate；</li><li>参数 <code>quality</code>：重采样质量，默认线性插值。</li><li>返回：目标格式的交错 Int16 样本，帧数为 <code>floor(frameCount * target.SampleRate / source.SampleRate)</code>； 采样率相同时帧数不变。任一格式非法时返回空列表。</li><li>说明：位深不在本函数职责内（输入输出都是 16 位）；若 target.BitsPerSample 不是 16， 该字段被忽略 —— 需要 24/32 位请配合 PcmConverter 使用。 输出帧数由整数运算与 floor 决定，不与输入帧数做任何取整补偿，因此 分多段连续转换时每段会各丢不足 1 帧（总长可能比整段转换少几帧）。</li></ul>
+<h4 id="waveformatconverterconvertsamplerate方法"><code>WaveFormatConverter::ConvertSampleRate</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Int16&gt; ConvertSampleRate(const Int16* interleaved, SizeType frameCount, UInt32 channels, UInt32 sourceRate, UInt32 targetRate, ResampleQuality quality = ResampleQuality::Linear)</code></pre>
+<p>只改采样率，保持交错布局与声道数不变。</p>
+<ul><li>参数 <code>interleaved</code>：源交错样本首地址；nullptr 或 frameCount 为 0 时返回空列表。</li><li>参数 <code>frameCount</code>：源帧数。</li><li>参数 <code>channels</code>：声道数，必须大于 0。</li><li>参数 <code>sourceRate</code>：源采样率（Hz），必须大于 0。</li><li>参数 <code>targetRate</code>：目标采样率（Hz），必须大于 0。</li><li>参数 <code>quality</code>：重采样质量，默认线性插值。</li><li>返回：帧数为 <code>floor(frameCount * targetRate / sourceRate)</code> 的交错 Int16 样本。</li><li>说明：内部用一个只填 Channels / SampleRate / BitsPerSample 的最小 WaveFormat （FormatTag 置 1 表示 PCM，ByteRate / BlockAlign 留 0）转调 Convert。 逐声道独立重采样，声道间相位一致（同一 position 序列），不会破坏立体声成像。</li></ul>
+<h2 id="asl-media-wavewriterh">ASL/Media/WaveWriter.h</h2>
+<h4 id="wavewriter类型"><code>WaveWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class WaveWriter final {</code></pre>
+<p>把 16 位交错样本写成 RIFF/WAVE 字节流。</p>
+<ul><li>说明：输入统一用 Int16（与 <code>WaveFile::Samples()</code> 的输出一致），写出时按目标 格式量化。内部保留原始字节直到 <code>ToBytes</code>/<code>Save</code>，因此可以多次 追加、一次成文，避免"先写头再回填"在网络流上无法 seek 的问题。</li></ul>
+<h4 id="wavewriterwavewriter方法"><code>WaveWriter::WaveWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit WaveWriter(UInt16 channelCount = 1, UInt32 rate = 44100, UInt16 bits = 16, bool isFloat = false) noexcept : channels_(channelCount) , sampleRate_(rate) , bitsPerSample_(bits) , floating_(isFloat) , sampleCount_(0)</code></pre>
+<p>构造 WAV 写入器。</p>
+<ul><li>参数 <code>channelCount</code>：声道数，1~65535。</li><li>参数 <code>rate</code>：采样率，必须大于 0。</li><li>参数 <code>bits</code>：每样本位数；PCM 支持 8/16/24/32，float 支持 32/64。</li><li>参数 <code>isFloat</code>：是否写 IEEE float 格式。</li></ul>
+<h4 id="wavewriterisvalid方法"><code>WaveWriter::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断当前格式是否可用。</p>
+<ul><li>返回：声道数、采样率与位深均合法时返回 true。</li></ul>
+<h4 id="wavewriterwrite方法"><code>WaveWriter::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(const Int16* samples, SizeType count, String&amp; error)</code></pre>
+<p>追加一段交错样本。</p>
+<ul><li>参数 <code>samples</code>：样本数组，按帧交错（L R L R ...）。</li><li>参数 <code>count</code>：样本值个数，必须是声道数的整数倍。</li><li>参数 <code>error</code>：失败原因；成功时清空。</li><li>返回：成功返回 true。</li><li>说明：拒绝非整帧输入：WAV 的 data 块以帧为单位，半帧数据既无法计算时长， 也会让下游解码器把下一帧的两个声道错位。</li></ul>
+<h4 id="wavewritersamplecount方法"><code>WaveWriter::SampleCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SampleCount() const noexcept</code></pre>
+<p>已写入的样本值个数。</p>
+<ul><li>返回：交错样本数，等于帧数乘声道数。</li></ul>
+<h4 id="wavewriterframecount方法"><code>WaveWriter::FrameCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FrameCount() const noexcept</code></pre>
+<p>已写入的帧数。</p>
+<ul><li>返回：完整帧数。</li></ul>
+<h4 id="wavewriterdatabytes方法"><code>WaveWriter::DataBytes</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 DataBytes() const noexcept</code></pre>
+<p>当前 data 块的字节数。</p>
+<ul><li>返回：未计填充字节的原始数据长度。</li></ul>
+<h4 id="wavewritertobytes方法"><code>WaveWriter::ToBytes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; ToBytes() const</code></pre>
+<p>生成完整的 WAVE 字节流。</p>
+<ul><li>返回：包含 RIFF 头、fmt 块、data 块与必要填充的字节序列。</li><li>说明：RIFF 长度包含末尾的 1 字节填充（若有），因为填充是 RIFF 块的一部分； 但 data 块的 LENGTH 不包含填充，这是 WAV 规范最容易写反的一处。</li></ul>
+<h4 id="wavewritersave方法"><code>WaveWriter::Save</code>（方法）</h4>
+<pre><code class="language-cpp">bool Save(const String&amp; path, String&amp; error) const</code></pre>
+<p>把完整 WAVE 流写到文件。</p>
+<ul><li>参数 <code>path</code>：目标路径。</li><li>参数 <code>error</code>：失败原因；成功时清空。</li><li>返回：成功返回 true。</li><li>说明：写失败时不留下半截文件：内容先在内存完整生成，再一次性落盘。</li></ul>
+<h4 id="wavewriterclear方法"><code>WaveWriter::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空已写入的样本，保留格式。</p></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

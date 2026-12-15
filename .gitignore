@@ -1,0 +1,77 @@
+# ============================================================================
+# ASL 构建产物与本地工具文件
+# 库本体是 header-only，仓库里只需要源码、工程文件、测试与脚本。
+# ============================================================================
+
+# CMake / 构建目录
+build/
+build-*/
+cmake-build-*/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.cmake.user
+
+# Visual Studio
+.vs/
+ipch/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.pdb
+*.idb
+*.ilk
+*.exp
+*.obj
+*.tlog/
+*.lastbuildstate
+*.log
+
+# 编译输出
+*.exe
+*.dll
+*.lib
+*.a
+*.o
+*.pch
+*.gch
+
+# 顶层遗留的临时产物
+/a.exe
+/vc140.pdb
+
+# 编译器/工具临时文件
+*.tmp
+*.bak
+*.swp
+*~
+probe_*/
+__pycache__/
+*.pyc
+
+# MSBuild 的按平台输出目录（注意不要用裸 Win32/，会误伤 Microsoft/Win32 源码目录）
+x64/Debug/
+x64/Release/
+Win32/Debug/
+Win32/Release/
+*.obj.dt.d.json
+*.obj.dt.module.json
+*.obj.dt.module.json.command
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地进度日志：精简后只留在本地，不推送远程
+PROGRESS.md
+
+# Windows 保留名误建文件（重定向到 nul 时产生）
+nul

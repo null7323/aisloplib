@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Transactions · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html" class="active">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--transactions">ASL API 参考 · Transactions</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>4</td></tr>
+<tr><td>类型 / 别名</td><td>37</td></tr>
+<tr><td>方法 / 函数</td><td>155</td></tr>
+<tr><td>字段</td><td>16</td></tr>
+<tr><td>枚举值</td><td>44</td></tr>
+<tr><td>符号总数</td><td>252</td></tr>
+<tr><td>已文档化</td><td>252</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Transactions/Replication.h</code></li><li><code>ASL/Transactions/Saga.h</code></li><li><code>ASL/Transactions/TransactionProtocols.h</code></li><li><code>ASL/Transactions/Transactions.h</code></li></ul>
+<h2 id="asl-transactions-replicationh">ASL/Transactions/Replication.h</h2>
+<h4 id="tohex16方法"><code>ToHex16</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToHex16(UInt64 value)</code></pre>
+<p>把无符号整数写成 16 位小写十六进制。</p>
+<ul><li>参数 <code>value</code>：待写出的值。</li><li>返回：恰好 16 个字符的十六进制串。</li></ul>
+<h4 id="tryparsehex16方法"><code>TryParseHex16</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TryParseHex16(const String&amp; text, SizeType offset, UInt64&amp; value)</code></pre>
+<p>解析 16 位十六进制串。</p>
+<ul><li>参数 <code>text</code>：UTF-8 文本。</li><li>参数 <code>offset</code>：起始下标。</li><li>参数 <code>value</code>：输出值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="lamportclock类型"><code>LamportClock</code>（类型）</h4>
+<pre><code class="language-cpp">struct LamportClock final {</code></pre>
+<p>Lamport 逻辑时钟：只保证「因果在后则计数更大」，不区分并发。</p>
+<ul><li>说明：单计数器无法给出全序：两个节点可能产生相同的计数，而它们之间并无因果关系。 因此凡是用它做「最后写入者」裁决的地方，都必须再绑定一个节点 id 作为平局 依据——本文件的 <code>LwwRegister</code> 就是这么做的，单独比较计数是不安全的。</li></ul>
+<h4 id="lamportclockcounter字段"><code>LamportClock::Counter</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Counter</code></pre>
+<p>当前计数。</p>
+<h4 id="lamportclocknode字段"><code>LamportClock::Node</code>（字段）</h4>
+<pre><code class="language-cpp">String Node</code></pre>
+<p>拥有该时钟的节点标识（用于全序平局裁决）。</p>
+<h4 id="lamportclocktick方法"><code>LamportClock::Tick</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Tick() noexcept</code></pre>
+<p>本地事件：计数自增。</p>
+<ul><li>返回：自增后的计数。</li></ul>
+<h4 id="lamportclockmerge方法"><code>LamportClock::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Merge(UInt64 remoteCounter) noexcept</code></pre>
+<p>收到远程事件后推进本地时钟（Lamport 1987 的合并规则）。</p>
+<ul><li>参数 <code>remoteCounter</code>：远程计数。</li><li>返回：合并后的计数（恒大于两边的输入）。</li></ul>
+<h4 id="lamportclockobserve方法"><code>LamportClock::Observe</code>（方法）</h4>
+<pre><code class="language-cpp">void Observe(UInt64 remoteCounter) noexcept</code></pre>
+<p>只观察远程计数而不产生本地事件（用于批量接收后统一推进）。</p>
+<ul><li>参数 <code>remoteCounter</code>：远程计数。</li></ul>
+<h4 id="timestamporder类型"><code>TimestampOrder</code>（类型）</h4>
+<pre><code class="language-cpp">enum class TimestampOrder : UInt8 {</code></pre>
+<p>Lamport 时间戳的全序比较结果。</p>
+<h4 id="equal枚举值"><code>Equal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Equal = 0</code></pre>
+<p>两个时间戳完全相等（计数与节点都相同）。</p>
+<h4 id="less枚举值"><code>Less</code>（枚举值）</h4>
+<pre><code class="language-cpp">Less = 1</code></pre>
+<p>左侧在前。</p>
+<h4 id="greater枚举值"><code>Greater</code>（枚举值）</h4>
+<pre><code class="language-cpp">Greater = 2</code></pre>
+<p>左侧在后。</p>
+<h4 id="comparetimestamps方法"><code>CompareTimestamps</code>（方法）</h4>
+<pre><code class="language-cpp">inline TimestampOrder CompareTimestamps(UInt64 leftCounter, const String&amp; leftNode, UInt64 rightCounter, const String&amp; rightNode)</code></pre>
+<p>把 (计数, 节点) 当作全序键来比较。</p>
+<ul><li>参数 <code>leftCounter</code>：左侧计数。</li><li>参数 <code>leftNode</code>：左侧节点标识。</li><li>参数 <code>rightCounter</code>：右侧计数。</li><li>参数 <code>rightNode</code>：右侧节点标识。</li><li>返回：比较结果。</li><li>说明：先比计数；计数相等时按节点 id 的字节序比较。这个平局规则必须是全序且 与节点无关（所有副本看到同一对时间戳都得到同一结论），否则「最后写入者胜」 会在不同副本上选出不同的赢家。</li></ul>
+<h4 id="clockrelation类型"><code>ClockRelation</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ClockRelation : UInt8 {</code></pre>
+<p>两个向量的因果序关系。</p>
+<h4 id="equal枚举值"><code>Equal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Equal = 0</code></pre>
+<p>两边每个分量都相等。</p>
+<h4 id="before枚举值"><code>Before</code>（枚举值）</h4>
+<pre><code class="language-cpp">Before = 1</code></pre>
+<p>左侧每个分量 ≤ 右侧且至少一个严格小于。</p>
+<h4 id="after枚举值"><code>After</code>（枚举值）</h4>
+<pre><code class="language-cpp">After = 2</code></pre>
+<p>右侧每个分量 ≤ 左侧且至少一个严格小于。</p>
+<h4 id="concurrent枚举值"><code>Concurrent</code>（枚举值）</h4>
+<pre><code class="language-cpp">Concurrent = 3</code></pre>
+<p>存在互不包含的分量：两边并发，无法定序。</p>
+<h4 id="vectorclock类型"><code>VectorClock</code>（类型）</h4>
+<pre><code class="language-cpp">class VectorClock final {</code></pre>
+<p>按节点计数的向量时钟。</p>
+<ul><li>说明：只有它能回答「这两次写入是否并发」。LamportClock 会把并发也排成先后， 从而在不该覆盖的时候覆盖数据；向量时钟则明确返回 Concurrent，让调用方 走 CRDT 合并而不是覆盖。</li></ul>
+<h4 id="vectorclocktick方法"><code>VectorClock::Tick</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Tick(const String&amp; node)</code></pre>
+<p>本节点计数自增。</p>
+<ul><li>参数 <code>node</code>：节点标识，空串视为非法并被忽略。</li><li>返回：自增后的该节点计数；节点为空时返回 0。</li></ul>
+<h4 id="vectorclockset方法"><code>VectorClock::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; node, UInt64 value)</code></pre>
+<p>设置某节点的计数（不递增，用于反序列化或强制对齐）。</p>
+<ul><li>参数 <code>node</code>：节点标识。</li><li>参数 <code>value</code>：目标计数。</li></ul>
+<h4 id="vectorclockcount方法"><code>VectorClock::Count</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Count(const String&amp; node) const</code></pre>
+<p>读取某节点的计数。</p>
+<ul><li>参数 <code>node</code>：节点标识。</li><li>返回：计数；未出现的节点为 0。</li></ul>
+<h4 id="vectorclockmerge方法"><code>VectorClock::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">void Merge(const VectorClock&amp; other)</code></pre>
+<p>合并另一个向量时钟（逐节点取最大值）。</p>
+<ul><li>参数 <code>other</code>：另一个时钟。</li></ul>
+<h4 id="vectorclockrelation方法"><code>VectorClock::Relation</code>（方法）</h4>
+<pre><code class="language-cpp">ClockRelation Relation(const VectorClock&amp; other) const</code></pre>
+<p>判断与另一个时钟的因果关系。</p>
+<ul><li>参数 <code>other</code>：另一个时钟。</li><li>返回：四态关系之一。</li></ul>
+<h4 id="vectorclockcomponentcount方法"><code>VectorClock::ComponentCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ComponentCount() const noexcept</code></pre>
+<p>节点数。</p>
+<ul><li>返回：已记录的非零分量个数。</li></ul>
+<h4 id="vectorclocktomap方法"><code>VectorClock::ToMap</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Dictionary&lt;String, UInt64&gt; ToMap() const</code></pre>
+<p>导出为「节点 → 计数」的副本（便于传输与调试输出）。</p>
+<ul><li>返回：有序的键值列表。</li></ul>
+<h4 id="vectorclockfrommap方法"><code>VectorClock::FromMap</code>（方法）</h4>
+<pre><code class="language-cpp">void FromMap(const Collections::Dictionary&lt;String, UInt64&gt;&amp; map)</code></pre>
+<p>从「节点 → 计数」导入，已存在分量取较大值。</p>
+<ul><li>参数 <code>map</code>：待导入的映射。</li></ul>
+<h4 id="vectorclockclear方法"><code>VectorClock::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部分量。</p>
+<h4 id="vectorclocktostring方法"><code>VectorClock::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>确定性文本表示：按节点排序后的 <code>node=hex</code> 列表。</p>
+<ul><li>返回：形如 <code>a=0000000000000001,b=0000000000000002</code> 的串。</li><li>说明：排序是必要的：两个副本合并后若只是插入顺序不同，逐字节比较会误判不等。 这里自己排一遍，保证「状态相同 ⇒ 串相同」。</li></ul>
+<h4 id="vectorclocktryparse方法"><code>VectorClock::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryParse(const String&amp; text)</code></pre>
+<p>从 ToString 的格式恢复。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>返回：解析成功返回 true；格式不符时保持原状。</li></ul>
+<h4 id="vectorclockequals方法"><code>VectorClock::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const VectorClock&amp; other) const</code></pre>
+<p>逐分量的结构相等（与 ToString 等价，但避免临时串）。</p>
+<ul><li>参数 <code>other</code>：另一个时钟。</li><li>返回：所有分量相等时返回 true。</li></ul>
+<h4 id="lwwregister类型"><code>LwwRegister</code>（类型）</h4>
+<pre><code class="language-cpp">class LwwRegister final {</code></pre>
+<p>最后写入者胜寄存器：并发写由 (时间戳, 节点) 全序决定赢家。</p>
+<ul><li>类型参数 <code>T</code>：值类型，需要可拷贝与可比较。</li></ul>
+<h4 id="lwwregisterlwwregister方法"><code>LwwRegister::LwwRegister</code>（方法）</h4>
+<pre><code class="language-cpp">LwwRegister()</code></pre>
+<p>默认构造：无值，时间戳为 0。</p>
+<h4 id="lwwregisterlwwregister方法"><code>LwwRegister::LwwRegister</code>（方法）</h4>
+<pre><code class="language-cpp">LwwRegister(const T&amp; value, UInt64 counter, const String&amp; node) : value_(value) , counter_(counter) , node_(node) , present_(true)</code></pre>
+<p>用初值与初值时间戳构造。</p>
+<ul><li>参数 <code>value</code>：初值。</li><li>参数 <code>counter</code>：初值时间戳。</li><li>参数 <code>node</code>：写入者节点。</li></ul>
+<h4 id="lwwregisterassign方法"><code>LwwRegister::Assign</code>（方法）</h4>
+<pre><code class="language-cpp">void Assign(const T&amp; value, LamportClock&amp; clock)</code></pre>
+<p>写入新值，时间戳自增（本地事件）。</p>
+<ul><li>参数 <code>value</code>：新值。</li><li>参数 <code>clock</code>：本地时钟，会被 Tick 一次。</li></ul>
+<h4 id="lwwregistermerge方法"><code>LwwRegister::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">bool Merge(const LwwRegister&amp; other)</code></pre>
+<p>合并另一个寄存器，按 (时间戳, 节点) 全序取胜者。</p>
+<ul><li>参数 <code>other</code>：另一个寄存器。</li><li>返回：本对象是否发生了变化。</li><li>说明：平局时不会「都保留」——寄存器只能有一个值。选择「时间戳大者胜， 相等则节点 id 大者胜」，两边副本执行同一规则因此结论一致。</li></ul>
+<h4 id="lwwregistervalue方法"><code>LwwRegister::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const T&amp; Value() const noexcept</code></pre>
+<p>当前值（未写入过时返回默认构造值）。</p>
+<ul><li>返回：值。</li></ul>
+<h4 id="lwwregisterhasvalue方法"><code>LwwRegister::HasValue</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasValue() const noexcept</code></pre>
+<p>是否已经写入过。</p>
+<ul><li>返回：写入过返回 true。</li></ul>
+<h4 id="lwwregistercounter方法"><code>LwwRegister::Counter</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Counter() const noexcept</code></pre>
+<p>赢家时间戳计数。</p>
+<ul><li>返回：计数。</li></ul>
+<h4 id="lwwregisternode方法"><code>LwwRegister::Node</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Node() const noexcept</code></pre>
+<p>赢家节点。</p>
+<ul><li>返回：节点标识。</li></ul>
+<h4 id="gcounter类型"><code>GCounter</code>（类型）</h4>
+<pre><code class="language-cpp">class GCounter final {</code></pre>
+<p>只增计数器（每个节点只能增加自己的分量）。</p>
+<h4 id="gcounterincrement方法"><code>GCounter::Increment</code>（方法）</h4>
+<pre><code class="language-cpp">void Increment(const String&amp; node, UInt64 amount = 1)</code></pre>
+<p>本节点分量自增。</p>
+<ul><li>参数 <code>node</code>：节点标识，空串被忽略。</li><li>参数 <code>amount</code>：增量。</li></ul>
+<h4 id="gcountermerge方法"><code>GCounter::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">bool Merge(const GCounter&amp; other)</code></pre>
+<p>合并（逐节点取 max）。</p>
+<ul><li>参数 <code>other</code>：另一个计数器。</li><li>返回：本对象是否发生变化。</li></ul>
+<h4 id="gcountervalue方法"><code>GCounter::Value</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Value() const</code></pre>
+<p>总值（所有节点分量之和）。</p>
+<ul><li>返回：合计。</li></ul>
+<h4 id="gcountercount方法"><code>GCounter::Count</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Count(const String&amp; node) const</code></pre>
+<p>某节点的分量。</p>
+<ul><li>参数 <code>node</code>：节点标识。</li><li>返回：该节点分量。</li></ul>
+<h4 id="gcountertostring方法"><code>GCounter::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>确定性文本（排序后的 node=hex 列表）。</p>
+<ul><li>返回：文本表示。</li></ul>
+<h4 id="gcounterequals方法"><code>GCounter::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const GCounter&amp; other) const</code></pre>
+<p>结构相等。</p>
+<ul><li>参数 <code>other</code>：另一个计数器。</li><li>返回：全部分量相同时返回 true。</li></ul>
+<h4 id="pncounter类型"><code>PNCounter</code>（类型）</h4>
+<pre><code class="language-cpp">class PNCounter final {</code></pre>
+<p>正负计数器：一对只增计数器，合并后可能为负。</p>
+<h4 id="pncounterincrement方法"><code>PNCounter::Increment</code>（方法）</h4>
+<pre><code class="language-cpp">void Increment(const String&amp; node, UInt64 amount = 1)</code></pre>
+<p>增量（对正分量操作）。</p>
+<ul><li>参数 <code>node</code>：节点标识。</li><li>参数 <code>amount</code>：增量。</li></ul>
+<h4 id="pncounterdecrement方法"><code>PNCounter::Decrement</code>（方法）</h4>
+<pre><code class="language-cpp">void Decrement(const String&amp; node, UInt64 amount = 1)</code></pre>
+<p>减量（对负分量操作）。</p>
+<ul><li>参数 <code>node</code>：节点标识。</li><li>参数 <code>amount</code>：减量。</li></ul>
+<h4 id="pncountermerge方法"><code>PNCounter::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">bool Merge(const PNCounter&amp; other)</code></pre>
+<p>合并两个计数器。</p>
+<ul><li>参数 <code>other</code>：另一个计数器。</li><li>返回：本对象是否发生变化。</li></ul>
+<h4 id="pncountervalue方法"><code>PNCounter::Value</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 Value() const</code></pre>
+<p>当前值（可为负）。</p>
+<ul><li>返回：有符号合计。</li></ul>
+<h4 id="pncountertostring方法"><code>PNCounter::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>确定性文本（正负两段）。</p>
+<ul><li>返回：形如 <code>p:a=1|n:a=2</code> 的串。</li></ul>
+<h4 id="pncounterequals方法"><code>PNCounter::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const PNCounter&amp; other) const</code></pre>
+<p>结构相等。</p>
+<ul><li>参数 <code>other</code>：另一个计数器。</li><li>返回：两段都相等时返回 true。</li></ul>
+<h4 id="orset类型"><code>OrSet</code>（类型）</h4>
+<pre><code class="language-cpp">class OrSet final {</code></pre>
+<p>观察移除集合（add-wins）：Add 生成唯一标签，Remove 只删已观察到的标签。</p>
+<ul><li>类型参数 <code>T</code>：元素类型，需要可比较且可哈希（本实现用线性查找比较）。</li><li>说明：关键语义：删除不是「把元素抹掉」，而是「删掉我这一侧确实见过的那些标签」。 于是 A 的 Add（标签 A1）与 B 的 Remove（B 只见过 A0 或什么都没见过）合并后， 元素仍然存在——这正是分布式「加 vs 删」并发时应当保留数据的选择。 初版常见错误是把 Remove 写成「整个元素移除」，那样会丢掉别人刚加进去的副本。</li></ul>
+<h4 id="orsetadd方法"><code>OrSet::Add</code>（方法）</h4>
+<pre><code class="language-cpp">String Add(const T&amp; value, const String&amp; node, UInt64 sequence)</code></pre>
+<p>添加元素，并在本节点生成一个唯一标签。</p>
+<ul><li>参数 <code>value</code>：元素。</li><li>参数 <code>node</code>：节点标识（与序号共同构成标签）。</li><li>参数 <code>sequence</code>：该节点内的单调序号（调用方保证唯一）。</li><li>返回：生成的标签文本。</li></ul>
+<h4 id="orsetremove方法"><code>OrSet::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Remove(const T&amp; value)</code></pre>
+<p>移除本副本观察到的该元素的全部标签。</p>
+<ul><li>参数 <code>value</code>：元素。</li><li>返回：被移除的标签数；0 表示本副本没见过它（因此不产生任何效果）。</li></ul>
+<h4 id="orsetmerge方法"><code>OrSet::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">bool Merge(const OrSet&amp; other)</code></pre>
+<p>合并另一个副本（按标签取并集）。</p>
+<ul><li>参数 <code>other</code>：另一个副本。</li><li>返回：本对象是否发生变化。</li></ul>
+<h4 id="orsetcontains方法"><code>OrSet::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const T&amp; value) const</code></pre>
+<p>是否包含元素。</p>
+<ul><li>参数 <code>value</code>：元素。</li><li>返回：含至少一个标签时返回 true。</li></ul>
+<h4 id="orsetelements方法"><code>OrSet::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;T&gt; Elements() const</code></pre>
+<p>去重后的元素列表（按首次出现顺序）。</p>
+<ul><li>返回：元素列表。</li></ul>
+<h4 id="orsettagcount方法"><code>OrSet::TagCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TagCount() const noexcept</code></pre>
+<p>标签总数（并非元素个数：同一元素可有多个标签）。</p>
+<ul><li>返回：标签数。</li></ul>
+<h4 id="orsettostring方法"><code>OrSet::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>确定性文本：按标签排序后的 <code>tag</code> 列表。</p>
+<ul><li>返回：文本表示。</li></ul>
+<h4 id="orsetequals方法"><code>OrSet::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const OrSet&amp; other) const</code></pre>
+<p>结构相等（标签集合相同即相等）。</p>
+<ul><li>参数 <code>other</code>：另一个副本。</li><li>返回：标签集合相同时返回 true。</li></ul>
+<h4 id="lwwsetbias类型"><code>LwwSetBias</code>（类型）</h4>
+<pre><code class="language-cpp">enum class LwwSetBias : UInt8 {</code></pre>
+<p>LWW 集合的平局策略。</p>
+<h4 id="addwins枚举值"><code>AddWins</code>（枚举值）</h4>
+<pre><code class="language-cpp">AddWins = 0</code></pre>
+<p>时间戳相等时保留元素（add-wins）。</p>
+<h4 id="removewins枚举值"><code>RemoveWins</code>（枚举值）</h4>
+<pre><code class="language-cpp">RemoveWins = 1</code></pre>
+<p>时间戳相等时移除元素（remove-wins）。</p>
+<h4 id="lwwelementset类型"><code>LwwElementSet</code>（类型）</h4>
+<pre><code class="language-cpp">class LwwElementSet final {</code></pre>
+<p>元素级 LWW 集合：增删各带时间戳，合并取较大者。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li><li>说明：与 OrSet 的区别：OrSet 只增标签，语义上是 add-wins 且不会「真正删除」； LWW 集合为每个元素保存一个时间戳，删除也是带时间戳的事件，因此<strong>能够真正 让删除生效</strong>，代价是依赖时钟（并发时按全序裁决，可能丢掉一侧的写）。 需要「删除必须最终生效」时选它，需要「绝不丢新增」时选 OrSet。</li></ul>
+<h4 id="lwwelementsetlwwelementset方法"><code>LwwElementSet::LwwElementSet</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LwwElementSet(LwwSetBias bias = LwwSetBias::AddWins) noexcept : bias_(bias)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>bias</code>：平局策略，默认 add-wins。</li></ul>
+<h4 id="lwwelementsetadd方法"><code>LwwElementSet::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const T&amp; value, UInt64 counter, const String&amp; node)</code></pre>
+<p>带时间戳地加入元素。</p>
+<ul><li>参数 <code>value</code>：元素。</li><li>参数 <code>counter</code>：时间戳计数。</li><li>参数 <code>node</code>：写入节点。</li></ul>
+<h4 id="lwwelementsetremove方法"><code>LwwElementSet::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">void Remove(const T&amp; value, UInt64 counter, const String&amp; node)</code></pre>
+<p>带时间戳地移除元素。</p>
+<ul><li>参数 <code>value</code>：元素。</li><li>参数 <code>counter</code>：时间戳计数。</li><li>参数 <code>node</code>：写入节点。</li></ul>
+<h4 id="lwwelementsetmerge方法"><code>LwwElementSet::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">bool Merge(const LwwElementSet&amp; other)</code></pre>
+<p>合并另一个集合。</p>
+<ul><li>参数 <code>other</code>：另一个集合。</li><li>返回：本对象是否发生变化。</li></ul>
+<h4 id="lwwelementsetcontains方法"><code>LwwElementSet::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const T&amp; value) const</code></pre>
+<p>是否包含元素（存在且时间戳为「加入」）。</p>
+<ul><li>参数 <code>value</code>：元素。</li><li>返回：包含返回 true。</li></ul>
+<h4 id="lwwelementsetelements方法"><code>LwwElementSet::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;T&gt; Elements() const</code></pre>
+<p>当前存活的元素列表（按首次出现顺序）。</p>
+<ul><li>返回：元素列表。</li></ul>
+<h4 id="lwwelementsetentrycount方法"><code>LwwElementSet::EntryCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EntryCount() const noexcept</code></pre>
+<p>条目总数（含已移除的墓碑）。</p>
+<ul><li>返回：条目数。</li></ul>
+<h4 id="lwwelementsettostring方法"><code>LwwElementSet::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>确定性文本：按元素首次出现顺序输出 <code>present:counter:node</code>。</p>
+<ul><li>返回：文本表示。</li></ul>
+<h4 id="lwwelementsetequals方法"><code>LwwElementSet::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const LwwElementSet&amp; other) const</code></pre>
+<p>结构相等。</p>
+<ul><li>参数 <code>other</code>：另一个集合。</li><li>返回：条目顺序与时间戳都相同时返回 true。</li></ul>
+<h2 id="asl-transactions-sagah">ASL/Transactions/Saga.h</h2>
+<h4 id="saga类型"><code>Saga</code>（类型）</h4>
+<pre><code class="language-cpp">class Saga final {</code></pre>
+<p>补偿事务：正向执行 + 失败时逆序补偿。</p>
+<h4 id="sagaaction别名"><code>Saga::Action</code>（别名）</h4>
+<pre><code class="language-cpp">using Action = Delegate&lt;void()&gt;</code></pre>
+<p>正向动作。</p>
+<h4 id="sagacompensation别名"><code>Saga::Compensation</code>（别名）</h4>
+<pre><code class="language-cpp">using Compensation = Delegate&lt;void()&gt;</code></pre>
+<p>补偿动作。</p>
+<h4 id="sagacompensationfailurehandler别名"><code>Saga::CompensationFailureHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using CompensationFailureHandler = Delegate&lt;void(SizeType, const Runtime::Exception&amp;)&gt;</code></pre>
+<p>补偿失败回调：参数为步骤下标与异常。</p>
+<h4 id="sagastate类型"><code>Saga::State</code>（类型）</h4>
+<pre><code class="language-cpp">enum class State : UInt8 {</code></pre>
+<p>Saga 的生命周期状态。</p>
+<h4 id="saganotstarted枚举值"><code>Saga::NotStarted</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotStarted = 0</code></pre>
+<p>尚未执行。</p>
+<h4 id="sagarunning枚举值"><code>Saga::Running</code>（枚举值）</h4>
+<pre><code class="language-cpp">Running</code></pre>
+<p>正在执行。</p>
+<h4 id="sagacompleted枚举值"><code>Saga::Completed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Completed</code></pre>
+<p>所有步骤成功。</p>
+<h4 id="sagacompensated枚举值"><code>Saga::Compensated</code>（枚举值）</h4>
+<pre><code class="language-cpp">Compensated</code></pre>
+<p>失败且已完成补偿。</p>
+<h4 id="sagafailed枚举值"><code>Saga::Failed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Failed</code></pre>
+<p>失败但补偿尚未发生（理论上不会停留在此状态）。</p>
+<h4 id="sagasaga方法"><code>Saga::Saga</code>（方法）</h4>
+<pre><code class="language-cpp">Saga()</code></pre>
+<p>构造空 Saga。</p>
+<h4 id="sagasaga方法"><code>Saga::Saga</code>（方法）</h4>
+<pre><code class="language-cpp">Saga(const Saga&amp;)</code></pre>
+<p>构造 <code>Saga</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Saga&amp;</code>。</li></ul>
+<h4 id="sagaoperator方法"><code>Saga::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Saga&amp; operator=(const Saga&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="sagasaga方法"><code>Saga::Saga</code>（方法）</h4>
+<pre><code class="language-cpp">Saga(Saga&amp;&amp;) noexcept</code></pre>
+<p>允许移动（步骤表与状态整体转移）。</p>
+<h4 id="sagaoperator方法"><code>Saga::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Saga&amp; operator=(Saga&amp;&amp;) noexcept</code></pre>
+<p>允许移动赋值。</p>
+<h4 id="sagasaga方法"><code>Saga::~Saga</code>（方法）</h4>
+<pre><code class="language-cpp">~Saga()</code></pre>
+<p>析构。</p>
+<h4 id="sagaaddstep方法"><code>Saga::AddStep</code>（方法）</h4>
+<pre><code class="language-cpp">void AddStep(const String&amp; name, Action forward, Compensation backward)</code></pre>
+<p>追加一个步骤。</p>
+<ul><li>参数 <code>name</code>：步骤名，用于诊断。</li><li>参数 <code>forward</code>：正向动作，可为空表示"无事可做"。</li><li>参数 <code>backward</code>：补偿动作，可为空表示"无需补偿"。</li></ul>
+<h4 id="sagaexecute方法"><code>Saga::Execute</code>（方法）</h4>
+<pre><code class="language-cpp">bool Execute(bool compensateFailedStep = true)</code></pre>
+<p>顺序执行所有步骤；失败时自动补偿。</p>
+<ul><li>参数 <code>compensateFailedStep</code>：失败步骤本身是否也参与补偿，默认 true。</li><li>返回：全部成功时 true。</li></ul>
+<h4 id="sagacompensate方法"><code>Saga::Compensate</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Compensate()</code></pre>
+<p>手动补偿已经成功的步骤（用于超时、外部取消等场景）。</p>
+<ul><li>返回：本次实际执行的补偿步骤数。</li></ul>
+<h4 id="sagastepcount方法"><code>Saga::StepCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType StepCount() const noexcept</code></pre>
+<p>步骤总数。</p>
+<ul><li>返回：步骤数。</li></ul>
+<h4 id="sagaexecutedcount方法"><code>Saga::ExecutedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ExecutedCount() const noexcept</code></pre>
+<p>已成功执行的步骤数。</p>
+<ul><li>返回：步骤数。</li></ul>
+<h4 id="sagafailedstepindex方法"><code>Saga::FailedStepIndex</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 FailedStepIndex() const noexcept</code></pre>
+<p>失败步骤下标，-1 表示没有失败。</p>
+<ul><li>返回：下标或 -1。</li></ul>
+<h4 id="sagafailedstepname方法"><code>Saga::FailedStepName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; FailedStepName() const noexcept</code></pre>
+<p>失败步骤名，没有失败时为空串。</p>
+<ul><li>返回：名字。</li></ul>
+<h4 id="sagagetstate方法"><code>Saga::GetState</code>（方法）</h4>
+<pre><code class="language-cpp">State GetState() const noexcept</code></pre>
+<p>当前状态。</p>
+<ul><li>返回：状态。</li></ul>
+<h4 id="sagacompensationfailurecount方法"><code>Saga::CompensationFailureCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CompensationFailureCount() const noexcept</code></pre>
+<p>补偿失败的次数（补偿动作本身抛异常的次数）。</p>
+<ul><li>返回：次数。</li></ul>
+<h4 id="sagasetcompensationfailurehandler方法"><code>Saga::SetCompensationFailureHandler</code>（方法）</h4>
+<pre><code class="language-cpp">void SetCompensationFailureHandler(CompensationFailureHandler handler)</code></pre>
+<p>设置补偿失败回调。</p>
+<ul><li>参数 <code>handler</code>：回调，参数为步骤下标与异常。</li></ul>
+<h2 id="asl-transactions-transactionprotocolsh">ASL/Transactions/TransactionProtocols.h</h2>
+<h4 id="number方法"><code>Number</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Number(Int64 value)</code></pre>
+<p>把整数转成 <code>String</code>，仅用于拼接诊断日志。</p>
+<ul><li>参数 <code>value</code>：要格式化的整数，含负数。</li><li>返回：十进制文本，不带前导零与正号。</li></ul>
+<h4 id="label方法"><code>Label</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Label(const String&amp; name)</code></pre>
+<p>参与者名字的可读形式：空名字替换成占位符，避免日志出现空字段。</p>
+<ul><li>参数 <code>name</code>：调用方登记的参与者名字，允许为空。</li><li>返回：非空文本：原名字，或 <code>&lt;unnamed&gt;</code>。</li></ul>
+<h4 id="compensationstack类型"><code>CompensationStack</code>（类型）</h4>
+<pre><code class="language-cpp">class CompensationStack final {</code></pre>
+<p>类型 <code>CompensationStack</code>：职责与用法见下列公开成员。</p>
+<h4 id="compensationstackpush方法"><code>CompensationStack::Push</code>（方法）</h4>
+<pre><code class="language-cpp">void Push(const String&amp; description, Delegate&lt;bool()&gt; compensate)</code></pre>
+<p>压入一个补偿动作，它将在栈顶等待执行。</p>
+<ul><li>参数 <code>description</code>：步骤描述，只用于日志与人工排障，允许为空。</li><li>参数 <code>compensate</code>：撤销动作；返回 true 表示撤销成功，允许为空（表示无需撤销）。</li><li>说明：压栈顺序即正向执行顺序，补偿时的执行顺序与之相反。</li></ul>
+<h4 id="compensationstackcompensateall方法"><code>CompensationStack::CompensateAll</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CompensateAll()</code></pre>
+<p>从栈顶向下依次执行全部补偿动作，直到栈被清空。</p>
+<ul><li>返回：撤销成功的项数；失败的项只计入 FailedCount，不计入返回值。</li><li>说明：某一项失败后仍继续补偿其余项，这是本类的核心约定：正向副作用已经落下， 停下来只会扩大不一致的范围。调用方应结合 FailedCount 判断是否需要人工介入。</li></ul>
+<h4 id="compensationstackcompensateto方法"><code>CompensationStack::CompensateTo</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CompensateTo(SizeType depth)</code></pre>
+<p>只补偿栈中较新的部分，保留栈底 项不撤销。</p>
+<ul><li>参数 <code>depth</code>：保留的深度：下标小于它的项留在栈里，深度大于等于当前深度时不做任何事。</li><li>返回：撤销成功的项数。</li><li>说明：用于"部分回退"（例如只撤销本次请求新增的步骤，而保留事务开始前就存在的 步骤），失败处理与 CompensateAll 完全一致：继续、计数、不中断。</li></ul>
+<h4 id="compensationstackdepth方法"><code>CompensationStack::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Depth() const noexcept</code></pre>
+<p>当前栈深度，即尚未补偿的项数。</p>
+<ul><li>返回：区间 [0, 已压入项数] 内的计数。</li></ul>
+<h4 id="compensationstackfailedcount方法"><code>CompensationStack::FailedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FailedCount() const noexcept</code></pre>
+<p>累计补偿失败次数，跨多次补偿调用累加。</p>
+<ul><li>返回：返回 false 或抛异常的补偿动作总数；只由 Clear 归零。</li></ul>
+<h4 id="compensationstackdescriptions方法"><code>CompensationStack::Descriptions</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Descriptions() const</code></pre>
+<p>按压栈顺序（从底到顶）导出描述文本，供日志或断言使用。</p>
+<ul><li>返回：与当前栈深度等长的新列表；没有描述时对应位置是空串。</li></ul>
+<h4 id="compensationstackclear方法"><code>CompensationStack::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>丢弃全部补偿项并把失败计数归零，回到刚构造的状态。</p>
+<ul><li>说明：不执行任何补偿动作；已登记的撤销机会就此放弃，请确认确实不再需要。</li></ul>
+<h4 id="participantvote类型"><code>ParticipantVote</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ParticipantVote : UInt8 {</code></pre>
+<p>类型 <code>ParticipantVote</code>：职责与用法见下列公开成员。</p>
+<h4 id="commit枚举值"><code>Commit</code>（枚举值）</h4>
+<pre><code class="language-cpp">Commit = 0</code></pre>
+<p>参与者确认已把修改写入持久化日志，随时可以提交。</p>
+<h4 id="abort枚举值"><code>Abort</code>（枚举值）</h4>
+<pre><code class="language-cpp">Abort = 1</code></pre>
+<p>参与者无法提交（约束冲突、资源不足等），协调者必须整体回滚。</p>
+<h4 id="readonly枚举值"><code>ReadOnly</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadOnly = 2</code></pre>
+<p>参与者确认自己没有产生任何需要提交的修改，可跳过第二阶段。</p>
+<h4 id="coordinatorstate类型"><code>CoordinatorState</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CoordinatorState : UInt8 {</code></pre>
+<p>类型 <code>CoordinatorState</code>：职责与用法见下列公开成员。</p>
+<h4 id="init枚举值"><code>Init</code>（枚举值）</h4>
+<pre><code class="language-cpp">Init = 0</code></pre>
+<p>尚未开始，或已被 Reset 恢复到可执行状态。</p>
+<h4 id="preparing枚举值"><code>Preparing</code>（枚举值）</h4>
+<pre><code class="language-cpp">Preparing = 1</code></pre>
+<p>第一阶段进行中：正在收集投票，尚未做出任何决策。</p>
+<h4 id="prepared枚举值"><code>Prepared</code>（枚举值）</h4>
+<pre><code class="language-cpp">Prepared = 2</code></pre>
+<p>投票已收齐且方向为提交，即将下发 Commit 指令。</p>
+<h4 id="committing枚举值"><code>Committing</code>（枚举值）</h4>
+<pre><code class="language-cpp">Committing = 3</code></pre>
+<p>第二阶段进行中：正在向各参与者下发 Commit。</p>
+<h4 id="committed枚举值"><code>Committed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Committed = 4</code></pre>
+<p>所有需要提交的参与者都确认成功，事务原子生效。</p>
+<h4 id="aborting枚举值"><code>Aborting</code>（枚举值）</h4>
+<pre><code class="language-cpp">Aborting = 5</code></pre>
+<p>第二阶段进行中：正在向各参与者下发 Rollback。</p>
+<h4 id="aborted枚举值"><code>Aborted</code>（枚举值）</h4>
+<pre><code class="language-cpp">Aborted = 6</code></pre>
+<p>回滚指令已下发完毕，事务未生效。</p>
+<h4 id="indoubt枚举值"><code>InDoubt</code>（枚举值）</h4>
+<pre><code class="language-cpp">InDoubt = 7</code></pre>
+<p>提交阶段出现失败：部分参与者已提交、部分没有，结果未知且不可回滚。</p>
+<h4 id="participant类型"><code>Participant</code>（类型）</h4>
+<pre><code class="language-cpp">struct Participant final {</code></pre>
+<p>一个 2PC 参与者：三个回调分别对应两个阶段的三条指令。</p>
+<h4 id="participantname字段"><code>Participant::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>参与者名字，用于日志、决策表与错误信息；允许为空（日志显示为占位符）。</p>
+<h4 id="participantparticipantvote方法"><code>Participant::ParticipantVote</code>（方法）</h4>
+<pre><code class="language-cpp">Delegate&lt;ParticipantVote()&gt; Prepare</code></pre>
+<p>第一阶段回调：返回本参与者的投票，不允许有副作用地提前提交。</p>
+<h4 id="participantbool方法"><code>Participant::bool</code>（方法）</h4>
+<pre><code class="language-cpp">Delegate&lt;bool()&gt; Commit</code></pre>
+<p>第二阶段提交回调：返回 true 表示修改已生效；仅在投票为 Commit 时被调用。</p>
+<h4 id="participantbool方法"><code>Participant::bool</code>（方法）</h4>
+<pre><code class="language-cpp">Delegate&lt;bool()&gt; Rollback</code></pre>
+<p>第二阶段回滚回调：返回 true 表示撤销干净；投票为 Abort 时对全体调用。</p>
+<h4 id="twophasecommitcoordinator类型"><code>TwoPhaseCommitCoordinator</code>（类型）</h4>
+<pre><code class="language-cpp">class TwoPhaseCommitCoordinator final {</code></pre>
+<p>协调多个参与者完成两阶段提交，并如实记录每一步决策。</p>
+<h4 id="twophasecommitcoordinatoraddparticipant方法"><code>TwoPhaseCommitCoordinator::AddParticipant</code>（方法）</h4>
+<pre><code class="language-cpp">void AddParticipant(const Participant&amp; participant)</code></pre>
+<p>登记一个参与者，登记顺序决定投票与下发的顺序。</p>
+<ul><li>参数 <code>participant</code>：参与者定义（三个回调按值拷贝进来）。</li><li>说明：重复登记同名参与者不会被去重：名字只用于诊断，不承担唯一标识的职责。</li></ul>
+<h4 id="twophasecommitcoordinatorexecute方法"><code>TwoPhaseCommitCoordinator::Execute</code>（方法）</h4>
+<pre><code class="language-cpp">bool Execute(Collections::List&lt;String&gt;&amp; log, String&amp; error)</code></pre>
+<p>执行完整的两阶段提交，并把过程逐条写入日志。</p>
+<ul><li>参数 <code>log</code>：调用方提供的日志容器，本方法只在尾部追加，不清空已有内容。</li><li>参数 <code>error</code>：失败原因；成功时被清空。提交阶段失败时其中包含失败的参与者名字。</li><li>返回：事务整体提交成功时为 true；任何回滚或结果未知的情况都返回 false。</li><li>说明：状态迁移：Init → Preparing → Prepared → Committing → Committed， 或 Init → Preparing → Aborting → Aborted， 或 Init → Preparing → Prepared → Committing → InDoubt。 已执行过的协调者再次调用会直接失败，必须先 Reset 才能复用。 没有任何参与者时视作空事务直接提交成功，日志会记一条说明。</li></ul>
+<h4 id="twophasecommitcoordinatorstate方法"><code>TwoPhaseCommitCoordinator::State</code>（方法）</h4>
+<pre><code class="language-cpp">CoordinatorState State() const noexcept</code></pre>
+<p>当前所处的协议阶段。</p>
+<ul><li>返回：提交成功后为 Committed；回滚后为 Aborted；提交阶段失败后为 InDoubt。</li></ul>
+<h4 id="twophasecommitcoordinatordecisions方法"><code>TwoPhaseCommitCoordinator::Decisions</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Decisions() const</code></pre>
+<p>导出本次执行中各参与者的投票，形如 <code>name=Commit</code>。</p>
+<ul><li>返回：与参与者登记顺序一致的字符串列表；未执行过时为空。</li><li>说明：记录的是第一阶段收到的票，也就是这次事务的"决策依据"，不会因为第二阶段 的执行结果而改写；第二阶段是否成功要看 State 与日志。</li></ul>
+<h4 id="twophasecommitcoordinatorparticipantcount方法"><code>TwoPhaseCommitCoordinator::ParticipantCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ParticipantCount() const noexcept</code></pre>
+<p>已登记的参与者数量。</p>
+<ul><li>返回：参与者列表的长度。</li></ul>
+<h4 id="twophasecommitcoordinatorreset方法"><code>TwoPhaseCommitCoordinator::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>把协调者恢复到可以再次执行的 Init 状态。</p>
+<ul><li>说明：只清空状态与决策记录，<strong>保留参与者登记</strong>，便于对同一组参与者重跑； 若确实想换人，请另建一个协调者对象。日志是调用方持有的，不在此清空。</li></ul>
+<h4 id="idempotencyrecord类型"><code>IdempotencyRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct IdempotencyRecord {</code></pre>
+<p>一条幂等记录：键、首次结果与有效期。</p>
+<h4 id="idempotencyrecordkey字段"><code>IdempotencyRecord::Key</code>（字段）</h4>
+<pre><code class="language-cpp">String Key</code></pre>
+<p>幂等键，由调用方保证业务上唯一（如订单号 + 操作名）。</p>
+<h4 id="idempotencyrecordresult字段"><code>IdempotencyRecord::Result</code>（字段）</h4>
+<pre><code class="language-cpp">String Result</code></pre>
+<p>首次执行成功时序列化下来的结果，重放时原样返回。</p>
+<h4 id="idempotencyrecordcreatedatms字段"><code>IdempotencyRecord::CreatedAtMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 CreatedAtMs</code></pre>
+<p>写入该记录的时刻（毫秒时间戳），由调用方传入。</p>
+<h4 id="idempotencyrecordexpiresatms字段"><code>IdempotencyRecord::ExpiresAtMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 ExpiresAtMs</code></pre>
+<p>失效时刻（毫秒时间戳）；0 表示永不过期。</p>
+<h4 id="idempotencystore类型"><code>IdempotencyStore</code>（类型）</h4>
+<pre><code class="language-cpp">class IdempotencyStore final {</code></pre>
+<p>带 TTL 的幂等键表，支持"执行一次"语义。</p>
+<h4 id="idempotencystoreremember方法"><code>IdempotencyStore::Remember</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remember(const String&amp; key, const String&amp; result, Int64 nowMs, Int64 ttlMs = 0)</code></pre>
+<p>写入或覆盖一条幂等记录。</p>
+<ul><li>参数 <code>key</code>：幂等键；为空时拒绝写入。</li><li>参数 <code>result</code>：首次执行成功的结果，重放时原样返回。</li><li>参数 <code>nowMs</code>：当前时刻的毫秒时间戳，作为记录的生效时刻。</li><li>参数 <code>ttlMs</code>：生存期（毫秒）；0 或不大于 0 表示永不过期。</li><li>返回：写入成功返回 true；键为空返回 false 且不做任何修改。</li><li>说明：键已存在时按"后写覆盖"处理：结果与有效期都更新，生效时刻取本次 nowMs。 覆盖不会让旧记录先过期，因此可以用于主动刷新缓存结果。</li></ul>
+<h4 id="idempotencystoretryget方法"><code>IdempotencyStore::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, Int64 nowMs, String&amp; result)</code></pre>
+<p>查询幂等键对应的历史结果。</p>
+<ul><li>参数 <code>key</code>：幂等键；为空时直接判定未命中。</li><li>参数 <code>nowMs</code>：当前时刻的毫秒时间戳，用于判定是否过期。</li><li>参数 <code>result</code>：命中时写入历史结果；未命中时保持不变。</li><li>返回：命中且未过期返回 true；未命中或已过期返回 false。</li><li>说明：过期项在本次查询中就地删除，这样表不会随着时间推移无限增长；删除之后 该键再次出现时会被当作首次执行。</li></ul>
+<h4 id="idempotencystoreexecuteonce方法"><code>IdempotencyStore::ExecuteOnce</code>（方法）</h4>
+<pre><code class="language-cpp">bool ExecuteOnce(const String&amp; key, Int64 nowMs, Int64 ttlMs, Delegate&lt;bool(String&amp;)&gt; execute, String&amp; result, bool&amp; wasCached)</code></pre>
+<p>执行一次：命中缓存直接回放结果，未命中才调用业务动作并记住结果。</p>
+<ul><li>参数 <code>key</code>：幂等键；为空时直接失败，不调用业务动作。</li><li>参数 <code>nowMs</code>：当前时刻的毫秒时间戳。</li><li>参数 <code>ttlMs</code>：写入记录的生存期；0 表示永不过期。</li><li>参数 <code>execute</code>：业务动作，返回 true 表示执行成功并把结果写进参数。</li><li>参数 <code>result</code>：输出：缓存回放的结果，或本次执行产生的结果。</li><li>参数 <code>wasCached</code>：输出：本次是否走了缓存回放（true 表示业务动作未被调用）。</li><li>返回：最终拿到可用结果时为 true；业务动作失败或键无效时为 false。</li><li>说明：业务动作返回 false 或抛异常时<strong>不写记录</strong>，因此同样的键可以立即重试， 不会把一次临时故障变成永久结论。此时 result 保持调用前的内容不变。</li></ul>
+<h4 id="idempotencystoreremove方法"><code>IdempotencyStore::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const String&amp; key)</code></pre>
+<p>删除一个幂等键，让它下次被当作首次执行。</p>
+<ul><li>参数 <code>key</code>：要删除的键。</li><li>返回：确实删除了一条记录时为 true；键为空或不存在时为 false。</li></ul>
+<h4 id="idempotencystorecount方法"><code>IdempotencyStore::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>当前保存的记录条数，含尚未被清理的过期项。</p>
+<ul><li>返回：记录数量。</li></ul>
+<h4 id="idempotencystorehitcount方法"><code>IdempotencyStore::HitCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 HitCount() const noexcept</code></pre>
+<p>累计命中次数，用于观察重复请求的比例。</p>
+<ul><li>返回：命中总次数；只由 Clear 归零。</li></ul>
+<h4 id="idempotencystorepurgeexpired方法"><code>IdempotencyStore::PurgeExpired</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PurgeExpired(Int64 nowMs)</code></pre>
+<p>批量清除已过期的记录。</p>
+<ul><li>参数 <code>nowMs</code>：当前时刻的毫秒时间戳。</li><li>返回：本次删除的记录条数。</li><li>说明：命中计数不受影响；永不过期的记录永远不会被这里删除。</li></ul>
+<h4 id="idempotencystoreclear方法"><code>IdempotencyStore::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部记录并把命中计数归零。</p>
+<ul><li>说明：清空后所有键都会被当作首次执行，请确认确实不再需要幂等保护。</li></ul>
+<h4 id="outboxstatus类型"><code>OutboxStatus</code>（类型）</h4>
+<pre><code class="language-cpp">enum class OutboxStatus : UInt8 {</code></pre>
+<p>类型 <code>OutboxStatus</code>：职责与用法见下列公开成员。</p>
+<h4 id="pending枚举值"><code>Pending</code>（枚举值）</h4>
+<pre><code class="language-cpp">Pending = 0</code></pre>
+<p>已入队、等待投递；DispatchPending 只会处理这一状态。</p>
+<h4 id="dispatched枚举值"><code>Dispatched</code>（枚举值）</h4>
+<pre><code class="language-cpp">Dispatched = 1</code></pre>
+<p>投递方确认下游已接收；终态，不会被重试。</p>
+<h4 id="failed枚举值"><code>Failed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Failed = 2</code></pre>
+<p>投递失败；保留错误与尝试次数，等待 Retry 重新排队或人工处理。</p>
+<h4 id="outboxmessage类型"><code>OutboxMessage</code>（类型）</h4>
+<pre><code class="language-cpp">struct OutboxMessage {</code></pre>
+<p>一条待投递消息，同时承担"投递状态"的持久化形态。</p>
+<h4 id="outboxmessageid字段"><code>OutboxMessage::Id</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Id</code></pre>
+<p>出站编号，由 Enqueue 单调递增分配，从 1 开始；0 表示未分配。</p>
+<h4 id="outboxmessagetopic字段"><code>OutboxMessage::Topic</code>（字段）</h4>
+<pre><code class="language-cpp">String Topic</code></pre>
+<p>消息主题（下游路由键），允许为空但通常应当有意义。</p>
+<h4 id="outboxmessagepayload字段"><code>OutboxMessage::Payload</code>（字段）</h4>
+<pre><code class="language-cpp">String Payload</code></pre>
+<p>消息体，序列化后的文本；本层不解释其内容。</p>
+<h4 id="outboxmessagestatus字段"><code>OutboxMessage::Status</code>（字段）</h4>
+<pre><code class="language-cpp">OutboxStatus Status = OutboxStatus::Pending</code></pre>
+<p>当前投递状态。</p>
+<h4 id="outboxmessagecreatedatms字段"><code>OutboxMessage::CreatedAtMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 CreatedAtMs</code></pre>
+<p>入队时刻的毫秒时间戳，供超时判定与排查乱序。</p>
+<h4 id="outboxmessageattempts字段"><code>OutboxMessage::Attempts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Attempts</code></pre>
+<p>已经失败的投递尝试次数；成功投递不会清零，便于观察重试过程。</p>
+<h4 id="outboxmessagelasterror字段"><code>OutboxMessage::LastError</code>（字段）</h4>
+<pre><code class="language-cpp">String LastError</code></pre>
+<p>最后一次失败的原因文本，成功投递后清空。</p>
+<h4 id="outbox类型"><code>Outbox</code>（类型）</h4>
+<pre><code class="language-cpp">class Outbox final {</code></pre>
+<p>事务性发件箱：入队零 IO，投递与重试分离。</p>
+<h4 id="outboxenqueue方法"><code>Outbox::Enqueue</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Enqueue(const String&amp; topic, const String&amp; payload, Int64 nowMs)</code></pre>
+<p>把一条消息追加到发件箱。</p>
+<ul><li>参数 <code>topic</code>：消息主题，供下游路由；为空时拒绝入队。</li><li>参数 <code>payload</code>：消息体，按值拷贝保存。</li><li>参数 <code>nowMs</code>：入队时刻的毫秒时间戳，写入 CreatedAtMs。</li><li>返回：新消息的出站编号（从 1 开始递增）；主题为空时返回 0 且不入队。</li><li>说明：本方法不做任何 IO，也不检查下游是否可达，因此可以安全地放在业务事务 提交的同一临界区里：只要业务提交了，消息就必然已在箱中。</li></ul>
+<h4 id="outboxdispatchpending方法"><code>Outbox::DispatchPending</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType DispatchPending(Delegate&lt;bool(const OutboxMessage&amp;, String&amp;)&gt; dispatch, SizeType maxMessages, String&amp; error)</code></pre>
+<p>把处于 Pending 的消息依次交给投递回调。</p>
+<ul><li>参数 <code>dispatch</code>：投递回调；第一个参数是消息只读副本，第二个参数用于写回失败原因。</li><li>参数 <code>maxMessages</code>：本次最多尝试的消息条数；0 表示不限制（处理全部 Pending）。</li><li>参数 <code>error</code>：回调抛异常时写入的说明；业务性失败走消息自身的 LastError。</li><li>返回：本次投递成功的条数；失败条数等于尝试数减去返回值。</li><li>说明：回调返回 true 记为 Dispatched 并清空 LastError；返回 false 记为 Failed、 Attempts 加一并保存原因，交由 Retry 重新排队。投递回调<strong>不应</strong>调用 Enqueue：本方法按快照遍历，新增消息不会进入本轮。</li></ul>
+<h4 id="outboxretry方法"><code>Outbox::Retry</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Retry(SizeType maxMessages, UInt32 maxAttempts)</code></pre>
+<p>把还可以重试的失败消息重新排回 Pending。</p>
+<ul><li>参数 <code>maxMessages</code>：本次最多重置的条数；0 表示不限制。</li><li>参数 <code>maxAttempts</code>：允许的总尝试次数上界：Attempts 已经达到它的消息不再重置。</li><li>返回：实际被重置回 Pending 的条数。</li><li>说明：保留 LastError 作为上次失败的诊断线索，下一次投递失败会覆盖它； 达到 maxAttempts 的消息停在 Failed，需要人工或死信流程处理。</li></ul>
+<h4 id="outboxmessages方法"><code>Outbox::Messages</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;OutboxMessage&gt; Messages(OutboxStatus status) const</code></pre>
+<p>按状态导出消息副本，供监控或重放使用。</p>
+<ul><li>参数 <code>status</code>：要筛选的状态。</li><li>返回：保持入队顺序的消息副本；没有匹配项时返回空列表。</li></ul>
+<h4 id="outboxcount方法"><code>Outbox::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count(OutboxStatus status) const</code></pre>
+<p>统计某个状态下的消息条数。</p>
+<ul><li>参数 <code>status</code>：要统计的状态。</li><li>返回：匹配的消息数量。</li></ul>
+<h4 id="outboxclear方法"><code>Outbox::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>丢弃全部消息并把出站编号归零。</p>
+<ul><li>说明：这是内存实现的"清空表"，只应在测试或明确放弃这些消息时调用；编号重新 从 1 开始，外部若已按编号做过记录，需要自行处理编号复用。</li></ul>
+<h4 id="transactionlog类型"><code>TransactionLog</code>（类型）</h4>
+<pre><code class="language-cpp">class TransactionLog final {</code></pre>
+<p>按追加顺序保存协议日志行，供回放与断言。</p>
+<h4 id="transactionlogappend方法"><code>TransactionLog::Append</code>（方法）</h4>
+<pre><code class="language-cpp">void Append(const String&amp; entry)</code></pre>
+<p>追加一行日志，不做去重也不做换行处理。</p>
+<ul><li>参数 <code>entry</code>：日志内容；允许为空行，允许自带换行。</li></ul>
+<h4 id="transactionlogentries方法"><code>TransactionLog::Entries</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;String&gt;&amp; Entries() const noexcept</code></pre>
+<p>只读访问全部日志行，索引顺序即写入顺序。</p>
+<ul><li>返回：内部容器的常量引用，生命周期与本对象相同；后续 Append 可能使其失效。</li></ul>
+<h4 id="transactionlogcount方法"><code>TransactionLog::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>日志行数。</p>
+<ul><li>返回：已经追加的行数。</li></ul>
+<h4 id="transactionlogjoin方法"><code>TransactionLog::Join</code>（方法）</h4>
+<pre><code class="language-cpp">String Join(const String&amp; separator = String(&quot;\n&quot;)) const</code></pre>
+<p>把全部日志行用分隔符连接成一段文本。</p>
+<ul><li>参数 <code>separator</code>：行间分隔符，默认换行；允许为空串。</li><li>返回：连接后的新字符串；没有日志时返回空串。</li></ul>
+<h4 id="transactionlogclear方法"><code>TransactionLog::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空日志，回到零行状态。</p>
+<h2 id="asl-transactions-transactionsh">ASL/Transactions/Transactions.h</h2>
+<h4 id="isolationlevel类型"><code>IsolationLevel</code>（类型）</h4>
+<pre><code class="language-cpp">enum class IsolationLevel : UInt8 {</code></pre>
+<p>类型 <code>IsolationLevel</code>：职责与用法见下列公开成员。</p>
+<h4 id="readuncommitted枚举值"><code>ReadUncommitted</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadUncommitted = 0</code></pre>
+<p>枚举值 <code>ReadUncommitted</code>。</p>
+<h4 id="readcommitted枚举值"><code>ReadCommitted</code>（枚举值）</h4>
+<pre><code class="language-cpp">ReadCommitted = 1</code></pre>
+<p>枚举值 <code>ReadCommitted</code>。</p>
+<h4 id="repeatableread枚举值"><code>RepeatableRead</code>（枚举值）</h4>
+<pre><code class="language-cpp">RepeatableRead = 2</code></pre>
+<p>枚举值 <code>RepeatableRead</code>。</p>
+<h4 id="serializable枚举值"><code>Serializable</code>（枚举值）</h4>
+<pre><code class="language-cpp">Serializable = 3</code></pre>
+<p>枚举值 <code>Serializable</code>。</p>
+<h4 id="snapshot枚举值"><code>Snapshot</code>（枚举值）</h4>
+<pre><code class="language-cpp">Snapshot = 4</code></pre>
+<p>枚举值 <code>Snapshot</code>。</p>
+<h4 id="chaos枚举值"><code>Chaos</code>（枚举值）</h4>
+<pre><code class="language-cpp">Chaos = 5</code></pre>
+<p>枚举值 <code>Chaos</code>。</p>
+<h4 id="transactionstatus类型"><code>TransactionStatus</code>（类型）</h4>
+<pre><code class="language-cpp">enum class TransactionStatus : UInt8 {</code></pre>
+<p>类型 <code>TransactionStatus</code>：职责与用法见下列公开成员。</p>
+<h4 id="active枚举值"><code>Active</code>（枚举值）</h4>
+<pre><code class="language-cpp">Active = 0</code></pre>
+<p>枚举值 <code>Active</code>。</p>
+<h4 id="committed枚举值"><code>Committed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Committed = 1</code></pre>
+<p>枚举值 <code>Committed</code>。</p>
+<h4 id="rolledback枚举值"><code>RolledBack</code>（枚举值）</h4>
+<pre><code class="language-cpp">RolledBack = 2</code></pre>
+<p>枚举值 <code>RolledBack</code>。</p>
+<h4 id="aborted枚举值"><code>Aborted</code>（枚举值）</h4>
+<pre><code class="language-cpp">Aborted = 3</code></pre>
+<p>枚举值 <code>Aborted</code>。</p>
+<h4 id="indoubt枚举值"><code>InDoubt</code>（枚举值）</h4>
+<pre><code class="language-cpp">InDoubt = 4</code></pre>
+<p>枚举值 <code>InDoubt</code>。</p>
+<h4 id="transactionscopeoption类型"><code>TransactionScopeOption</code>（类型）</h4>
+<pre><code class="language-cpp">enum class TransactionScopeOption : UInt8 {</code></pre>
+<p>类型 <code>TransactionScopeOption</code>：职责与用法见下列公开成员。</p>
+<h4 id="required枚举值"><code>Required</code>（枚举值）</h4>
+<pre><code class="language-cpp">Required = 0</code></pre>
+<p>枚举值 <code>Required</code>。</p>
+<h4 id="requiresnew枚举值"><code>RequiresNew</code>（枚举值）</h4>
+<pre><code class="language-cpp">RequiresNew = 1</code></pre>
+<p>枚举值 <code>RequiresNew</code>。</p>
+<h4 id="suppress枚举值"><code>Suppress</code>（枚举值）</h4>
+<pre><code class="language-cpp">Suppress = 2</code></pre>
+<p>枚举值 <code>Suppress</code>。</p>
+<h4 id="enlistmentoptions类型"><code>EnlistmentOptions</code>（类型）</h4>
+<pre><code class="language-cpp">enum class EnlistmentOptions : UInt8 {</code></pre>
+<p>类型 <code>EnlistmentOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="enlistduringpreparerequired枚举值"><code>EnlistDuringPrepareRequired</code>（枚举值）</h4>
+<pre><code class="language-cpp">EnlistDuringPrepareRequired = 1</code></pre>
+<p>枚举值 <code>EnlistDuringPrepareRequired</code>。</p>
+<h4 id="transactionexception类型"><code>TransactionException</code>（类型）</h4>
+<pre><code class="language-cpp">class TransactionException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>TransactionException</code>：职责与用法见下列公开成员。</p>
+<h4 id="transactionexceptiontransactionexception方法"><code>TransactionException::TransactionException</code>（方法）</h4>
+<pre><code class="language-cpp">TransactionException() noexcept : Runtime::SystemException(String(&quot;Transaction error&quot;))</code></pre>
+<p>提供 <code>TransactionException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionexceptiontransactionexception方法"><code>TransactionException::TransactionException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TransactionException(String text) noexcept : Runtime::SystemException(std::move(text))</code></pre>
+<p>提供 <code>TransactionException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionabortedexception类型"><code>TransactionAbortedException</code>（类型）</h4>
+<pre><code class="language-cpp">class TransactionAbortedException : public TransactionException {</code></pre>
+<p>类型 <code>TransactionAbortedException</code>：职责与用法见下列公开成员。</p>
+<h4 id="transactionabortedexceptiontransactionabortedexception方法"><code>TransactionAbortedException::TransactionAbortedException</code>（方法）</h4>
+<pre><code class="language-cpp">TransactionAbortedException() noexcept : TransactionException(String(&quot;The transaction has aborted&quot;))</code></pre>
+<p>提供 <code>TransactionAbortedException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionabortedexceptiontransactionabortedexception方法"><code>TransactionAbortedException::TransactionAbortedException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TransactionAbortedException(String text) noexcept : TransactionException(std::move(text))</code></pre>
+<p>提供 <code>TransactionAbortedException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionindoubtexception类型"><code>TransactionInDoubtException</code>（类型）</h4>
+<pre><code class="language-cpp">class TransactionInDoubtException : public TransactionException {</code></pre>
+<p>类型 <code>TransactionInDoubtException</code>：职责与用法见下列公开成员。</p>
+<h4 id="transactionindoubtexceptiontransactionindoubtexception方法"><code>TransactionInDoubtException::TransactionInDoubtException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TransactionInDoubtException(String text) noexcept : TransactionException(std::move(text))</code></pre>
+<p>提供 <code>TransactionInDoubtException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ienlistmentnotification方法"><code>~IEnlistmentNotification</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IEnlistmentNotification()</code></pre>
+<p>提供 <code>~IEnlistmentNotification</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="prepare方法"><code>Prepare</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Prepare(PreparingEnlistment&amp; preparingEnlistment)</code></pre>
+<p>提供 <code>Prepare</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>preparingEnlistment</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="commit方法"><code>Commit</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Commit()</code></pre>
+<p>提供 <code>Commit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="rollback方法"><code>Rollback</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Rollback()</code></pre>
+<p>提供 <code>Rollback</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="indoubt方法"><code>InDoubt</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void InDoubt()</code></pre>
+<p>提供 <code>InDoubt</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="preparingenlistment类型"><code>PreparingEnlistment</code>（类型）</h4>
+<pre><code class="language-cpp">class PreparingEnlistment {</code></pre>
+<p>类型 <code>PreparingEnlistment</code>：职责与用法见下列公开成员。</p>
+<h4 id="preparingenlistmentpreparingenlistment方法"><code>PreparingEnlistment::PreparingEnlistment</code>（方法）</h4>
+<pre><code class="language-cpp">PreparingEnlistment(bool&amp; prepared) noexcept : preparedFlag(prepared)</code></pre>
+<p>提供 <code>PreparingEnlistment</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>prepared</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="preparingenlistmentprepared方法"><code>PreparingEnlistment::Prepared</code>（方法）</h4>
+<pre><code class="language-cpp">void Prepared() noexcept</code></pre>
+<p>表示本登记项已准备好；不调用则视为失败</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="preparingenlistmentforcerollback方法"><code>PreparingEnlistment::ForceRollback</code>（方法）</h4>
+<pre><code class="language-cpp">void ForceRollback() noexcept</code></pre>
+<p>主动要求回滚</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transaction类型"><code>Transaction</code>（类型）</h4>
+<pre><code class="language-cpp">class Transaction {</code></pre>
+<p>类型 <code>Transaction</code>：职责与用法见下列公开成员。</p>
+<h4 id="transactiontransaction方法"><code>Transaction::Transaction</code>（方法）</h4>
+<pre><code class="language-cpp">Transaction()</code></pre>
+<p>提供 <code>Transaction</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactiontransaction方法"><code>Transaction::Transaction</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Transaction(IsolationLevel level) noexcept : isolation(level)</code></pre>
+<p>提供 <code>Transaction</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>level</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactiontransaction方法"><code>Transaction::~Transaction</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~Transaction()</code></pre>
+<p>提供 <code>~Transaction</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactiontransaction方法"><code>Transaction::Transaction</code>（方法）</h4>
+<pre><code class="language-cpp">Transaction(const Transaction&amp;)</code></pre>
+<p>构造 <code>Transaction</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Transaction&amp;</code>。</li></ul>
+<h4 id="transactionoperator方法"><code>Transaction::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Transaction&amp; operator=(const Transaction&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="transactioncurrent方法"><code>Transaction::Current</code>（方法）</h4>
+<pre><code class="language-cpp">static Transaction* Current() noexcept</code></pre>
+<p>提供 <code>Current</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionstatus方法"><code>Transaction::Status</code>（方法）</h4>
+<pre><code class="language-cpp">TransactionStatus Status() const noexcept</code></pre>
+<p>提供 <code>Status</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionlevel方法"><code>Transaction::Level</code>（方法）</h4>
+<pre><code class="language-cpp">IsolationLevel Level() const noexcept</code></pre>
+<p>提供 <code>Level</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactioniscompleted方法"><code>Transaction::IsCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsCompleted() const noexcept</code></pre>
+<p>判断 <code>IsCompleted</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="transactionname方法"><code>Transaction::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionsetname方法"><code>Transaction::SetName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetName(const String&amp; value)</code></pre>
+<p>设置 <code>SetName</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactioncreationtime方法"><code>Transaction::CreationTime</code>（方法）</h4>
+<pre><code class="language-cpp">DateTime CreationTime() const noexcept</code></pre>
+<p>提供 <code>CreationTime</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionenlistvolatile方法"><code>Transaction::EnlistVolatile</code>（方法）</h4>
+<pre><code class="language-cpp">void EnlistVolatile(IEnlistmentNotification* notification, EnlistmentOptions options = EnlistmentOptions::None)</code></pre>
+<p>函数 <code>EnlistVolatile</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>notification</code>：输入参数 <code>notification</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="transactionvoid方法"><code>Transaction::void</code>（方法）</h4>
+<pre><code class="language-cpp">DelegateList&lt;void()&gt;::Token EnlistRollback(Delegate&lt;void()&gt; action)</code></pre>
+<p>轻量回滚钩子：提交时不调用，回滚时按登记的<strong>逆序</strong>调用</p>
+<h4 id="transactioncancelrollback方法"><code>Transaction::CancelRollback</code>（方法）</h4>
+<pre><code class="language-cpp">bool CancelRollback(DelegateList&lt;void()&gt;::Token token)</code></pre>
+<p>取消一个尚未结算的回滚钩子。</p>
+<h4 id="transactionrollback方法"><code>Transaction::Rollback</code>（方法）</h4>
+<pre><code class="language-cpp">void Rollback()</code></pre>
+<p>主动回滚（任何一方都可以发起）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionenlistmentcount方法"><code>Transaction::EnlistmentCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EnlistmentCount() const noexcept</code></pre>
+<p>提供 <code>EnlistmentCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ambient字段"><code>ambient</code>（字段）</h4>
+<pre><code class="language-cpp">inline thread_local Transaction* Transaction::ambient = nullptr</code></pre>
+<p>字段 <code>ambient</code>：保存所属类型的状态。</p>
+<h4 id="ambientdepth字段"><code>ambientDepth</code>（字段）</h4>
+<pre><code class="language-cpp">inline thread_local SizeType Transaction::ambientDepth</code></pre>
+<p>字段 <code>ambientDepth</code>：保存所属类型的状态。</p>
+<h4 id="committabletransaction类型"><code>CommittableTransaction</code>（类型）</h4>
+<pre><code class="language-cpp">class CommittableTransaction final : public Transaction {</code></pre>
+<p>类型 <code>CommittableTransaction</code>：职责与用法见下列公开成员。</p>
+<h4 id="committabletransactioncommittabletransaction方法"><code>CommittableTransaction::CommittableTransaction</code>（方法）</h4>
+<pre><code class="language-cpp">CommittableTransaction()</code></pre>
+<p>提供 <code>CommittableTransaction</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="committabletransactioncommittabletransaction方法"><code>CommittableTransaction::CommittableTransaction</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CommittableTransaction(IsolationLevel level) : Transaction(level)</code></pre>
+<p>提供 <code>CommittableTransaction</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>level</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="committabletransactioncommit方法"><code>CommittableTransaction::Commit</code>（方法）</h4>
+<pre><code class="language-cpp">void Commit()</code></pre>
+<p>显式提交（Scope 之外使用）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="committabletransactionrollbacktransaction方法"><code>CommittableTransaction::RollbackTransaction</code>（方法）</h4>
+<pre><code class="language-cpp">void RollbackTransaction()</code></pre>
+<p>提供 <code>RollbackTransaction</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscope类型"><code>TransactionScope</code>（类型）</h4>
+<pre><code class="language-cpp">class TransactionScope {</code></pre>
+<p>类型 <code>TransactionScope</code>：职责与用法见下列公开成员。</p>
+<h4 id="transactionscopetransactionscope方法"><code>TransactionScope::TransactionScope</code>（方法）</h4>
+<pre><code class="language-cpp">TransactionScope() : TransactionScope(TransactionScopeOption::Required)</code></pre>
+<p>提供 <code>TransactionScope</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopetransactionscope方法"><code>TransactionScope::TransactionScope</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TransactionScope(TransactionScopeOption option) : previous(Transaction::ambient) , previousDepth(Transaction::ambientDepth)</code></pre>
+<p>提供 <code>TransactionScope</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>option</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopetransactionscope方法"><code>TransactionScope::TransactionScope</code>（方法）</h4>
+<pre><code class="language-cpp">TransactionScope(TransactionScopeOption option, IsolationLevel level) : previous(Transaction::ambient) , previousDepth(Transaction::ambientDepth)</code></pre>
+<p>提供 <code>TransactionScope</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>option</code>：其类型与用途由方法签名决定。</li><li>参数 <code>level</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopetransactionscope方法"><code>TransactionScope::TransactionScope</code>（方法）</h4>
+<pre><code class="language-cpp">TransactionScope(const TransactionScope&amp;)</code></pre>
+<p>构造 <code>TransactionScope</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const TransactionScope&amp;</code>。</li></ul>
+<h4 id="transactionscopeoperator方法"><code>TransactionScope::operator</code>（方法）</h4>
+<pre><code class="language-cpp">TransactionScope&amp; operator=(const TransactionScope&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="transactionscopetransactionscope方法"><code>TransactionScope::~TransactionScope</code>（方法）</h4>
+<pre><code class="language-cpp">~TransactionScope()</code></pre>
+<p>提供 <code>~TransactionScope</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopecomplete方法"><code>TransactionScope::Complete</code>（方法）</h4>
+<pre><code class="language-cpp">void Complete()</code></pre>
+<p>标记本层成功；最外层析构时才真正提交</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopecurrent方法"><code>TransactionScope::Current</code>（方法）</h4>
+<pre><code class="language-cpp">Transaction* Current() const noexcept</code></pre>
+<p>当前作用域里的事务（可能是加入的父事务）。 注意：不能直接读 Transaction::ambient —— 内层 RequiresNew 会把它换掉， 那样外层 scope 读到的就是别人的事务了。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopeiscomplete方法"><code>TransactionScope::IsComplete</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsComplete() const noexcept</code></pre>
+<p>判断 <code>IsComplete</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="transactionscopedispose方法"><code>TransactionScope::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose()</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopehastimedout方法"><code>TransactionScope::HasTimedOut</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasTimedOut() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasTimedOut</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="transactionscopesettimeoutseconds方法"><code>TransactionScope::SetTimeoutSeconds</code>（方法）</h4>
+<pre><code class="language-cpp">void SetTimeoutSeconds(Int32 seconds) noexcept</code></pre>
+<p>设置 <code>SetTimeoutSeconds</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>seconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transactionscopetimeoutseconds方法"><code>TransactionScope::TimeoutSeconds</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 TimeoutSeconds() const noexcept</code></pre>
+<p>提供 <code>TimeoutSeconds</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

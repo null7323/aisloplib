@@ -1,0 +1,13038 @@
+# ASL API 参考 · Formats
+
+> 本页由 `tools/ApiDocGen.py` 从源码 XML 注释自动生成，请勿手工编辑。
+
+| 指标 | 数量 |
+|---|---:|
+| 头文件 | 53 |
+| 类型 / 别名 | 177 |
+| 方法 / 函数 | 701 |
+| 字段 | 395 |
+| 枚举值 | 179 |
+| 符号总数 | 1452 |
+| 已文档化 | 1452 |
+
+## 头文件
+
+- `ASL/Formats/ApeTag.h`
+- `ASL/Formats/AsciiTable.h`
+- `ASL/Formats/Asn1.h`
+- `ASL/Formats/AvroBinary.h`
+- `ASL/Formats/Barcode.h`
+- `ASL/Formats/Bencode.h`
+- `ASL/Formats/Bson.h`
+- `ASL/Formats/Cbor.h`
+- `ASL/Formats/Csv.h`
+- `ASL/Formats/Dds.h`
+- `ASL/Formats/Ebml.h`
+- `ASL/Formats/ElfFile.h`
+- `ASL/Formats/EnvFile.h`
+- `ASL/Formats/FlacMetadata.h`
+- `ASL/Formats/Formats.h`
+- `ASL/Formats/GlbFile.h`
+- `ASL/Formats/ICalendar.h`
+- `ASL/Formats/IccProfile.h`
+- `ASL/Formats/Ini.h`
+- `ASL/Formats/M3u.h`
+- `ASL/Formats/Markdown.h`
+- `ASL/Formats/MatroskaInfo.h`
+- `ASL/Formats/MessagePack.h`
+- `ASL/Formats/MidiFile.h`
+- `ASL/Formats/MimeMultipart.h`
+- `ASL/Formats/Nrbf.h`
+- `ASL/Formats/ObjModel.h`
+- `ASL/Formats/OggPage.h`
+- `ASL/Formats/Pcap.h`
+- `ASL/Formats/PdfWriter.h`
+- `ASL/Formats/PropertyList.h`
+- `ASL/Formats/ProtobufWire.h`
+- `ASL/Formats/QrCode.h`
+- `ASL/Formats/Sdp.h`
+- `ASL/Formats/Semver.h`
+- `ASL/Formats/StlMesh.h`
+- `ASL/Formats/SubRip.h`
+- `ASL/Formats/SubStationAlpha.h`
+- `ASL/Formats/Tar.h`
+- `ASL/Formats/ThriftBinary.h`
+- `ASL/Formats/Toml.h`
+- `ASL/Formats/TorrentFile.h`
+- `ASL/Formats/VCard.h`
+- `ASL/Formats/WebVtt.h`
+- `ASL/Formats/Yaml.h`
+- `Extension/Formats/Csv.h`
+- `Extension/Formats/Gorilla.h`
+- `Extension/Formats/Ini.h`
+- `Extension/Formats/JsonDiff.h`
+- `Extension/Formats/JsonLines.h`
+- `Extension/Formats/JsonMergePatch.h`
+- `Extension/Formats/JsonPath.h`
+- `Extension/Formats/JsonPointer.h`
+
+## ASL/Formats/ApeTag.h
+
+#### `ApeItem`（类型）
+
+```cpp
+struct ApeItem final {
+```
+
+一个 APEv2 项。
+
+#### `ApeItem::Key`（字段）
+
+```cpp
+std::string Key
+```
+
+键（ASCII）。
+
+#### `ApeItem::Value`（字段）
+
+```cpp
+std::vector<UInt8> Value
+```
+
+值。
+
+#### `ApeItem::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+项标志。
+
+#### `ApeTag`（类型）
+
+```cpp
+struct ApeTag final {
+```
+
+解析后的 APEv2 标签。
+
+#### `ApeTag::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+版本（1000 或 2000）。
+
+#### `ApeTag::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+页脚标志。
+
+#### `ApeTag::Items`（字段）
+
+```cpp
+std::vector<ApeItem> Items
+```
+
+项。
+
+#### `ApeCodec`（类型）
+
+```cpp
+class ApeCodec final {
+```
+
+APEv2 标签解析。
+
+#### `ApeCodec::FooterSize`（字段）
+
+```cpp
+static constexpr SizeType FooterSize = 32
+```
+
+页脚长度。
+
+#### `ApeCodec::MaximumItems`（字段）
+
+```cpp
+static constexpr SizeType MaximumItems = 100000
+```
+
+项数上限。
+
+#### `ApeCodec::ApeCodec`（方法）
+
+```cpp
+ApeCodec()
+```
+
+构造 `ApeCodec`：按参数初始化实例。
+
+#### `ApeCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, ApeTag& tag)
+```
+
+解析文件末尾的 APEv2 标签。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `tag`：输出；失败时保持原值。
+- 返回：页脚、项边界与键都合法时返回 true。
+## ASL/Formats/AsciiTable.h
+
+#### `TableAlignment`（类型）
+
+```cpp
+enum class TableAlignment : UInt8 {
+```
+
+单元格的水平对齐方式。
+
+#### `Left`（枚举值）
+
+```cpp
+Left = 0
+```
+
+左对齐：内容靠左，右侧补空格。
+
+#### `Right`（枚举值）
+
+```cpp
+Right = 1
+```
+
+右对齐：内容靠右，左侧补空格（适合数字列）。
+
+#### `Center`（枚举值）
+
+```cpp
+Center = 2
+```
+
+居中：两侧均分空格，剩余的那一列补在左侧。
+
+#### `TableColumn`（类型）
+
+```cpp
+struct TableColumn final {
+```
+
+列定义：表头文本、对齐方式与宽度约束。
+
+#### `TableColumn::Header`（字段）
+
+```cpp
+String Header
+```
+
+表头文本（可为空串）。
+
+#### `TableColumn::Alignment`（字段）
+
+```cpp
+TableAlignment Alignment = TableAlignment::Left
+```
+
+该列所有单元格（含表头）的水平对齐方式。
+
+#### `TableColumn::MinWidth`（字段）
+
+```cpp
+SizeType MinWidth
+```
+
+最小列宽（显示列数）；0 表示列宽完全由内容决定。
+
+#### `TableColumn::MaxWidth`（字段）
+
+```cpp
+SizeType MaxWidth
+```
+
+最大列宽（显示列数）；0 表示不限制。超出时按显示宽度截断并追加 "..."， 保证截断结果不超过本值。
+
+#### `TableStyle`（类型）
+
+```cpp
+struct TableStyle final {
+```
+
+制表字符与外框开关。
+
+#### `TableStyle::Horizontal`（字段）
+
+```cpp
+char Horizontal = '-'
+```
+
+水平线字符（分隔线用）。
+
+#### `TableStyle::Vertical`（字段）
+
+```cpp
+char Vertical = '|'
+```
+
+竖线字符（列分隔用）。
+
+#### `TableStyle::Cross`（字段）
+
+```cpp
+char Cross = '+'
+```
+
+交叉字符（分隔线的拐角与列间交点）。
+
+#### `TableStyle::HeaderSeparator`（字段）
+
+```cpp
+bool HeaderSeparator = true
+```
+
+是否在表头与数据之间画分隔线；false 时两者直接相邻。
+
+#### `TableStyle::OuterBorder`（字段）
+
+```cpp
+bool OuterBorder = true
+```
+
+是否在内容行首尾输出竖线；false 为窄边框（见文件头说明）。
+
+#### `TableStyle::WrapWidth`（字段）
+
+```cpp
+SizeType WrapWidth
+```
+
+单元格折行宽度（显示列数）；0 表示关闭折行，保持原渲染格式。
+
+#### `AsciiTable`（类型）
+
+```cpp
+class AsciiTable final {
+```
+
+等宽 ASCII 表格：登记列与行，然后一次性渲染成字符串。
+
+#### `AsciiTable::AddColumn`（方法）
+
+```cpp
+void AddColumn(const TableColumn& column)
+```
+
+登记一列；列顺序即输出顺序，可在添加行之后继续追加。
+
+- 参数 `column`：列定义。
+#### `AsciiTable::AddRow`（方法）
+
+```cpp
+void AddRow(const Collections::List<String>& cells)
+```
+
+追加一行数据；多于列数的单元格忽略，少于列数的右侧补空。
+
+- 参数 `cells`：该行的单元格文本。
+- 说明：单元格里的 C0 控制字符与 DEL 会被替换为空格。原因是 `DisplayWidth` 把它们记为 0 列，而原样输出会让终端换行或 按制表位跳列，使"算出的列宽"与"实际显示宽度"不一致、表格错位。
+#### `AsciiTable::Render`（方法）
+
+```cpp
+String Render(const TableStyle& style = {}) const
+```
+
+渲染整张表。
+
+- 参数 `style`：制表样式；默认外框 + 表头分隔线。
+- 返回：渲染结果；列数为零时返回空串。
+#### `AsciiTable::ColumnCount`（方法）
+
+```cpp
+SizeType ColumnCount() const noexcept
+```
+
+列数。
+
+- 返回：已登记的列个数。
+#### `AsciiTable::RowCount`（方法）
+
+```cpp
+SizeType RowCount() const noexcept
+```
+
+行数。
+
+- 返回：已追加的数据行个数（不含表头）。
+#### `AsciiTable::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空全部列与行，实例可继续复用。
+
+## ASL/Formats/Asn1.h
+
+#### `ASL::Cryptography::Asn1::Asn1Exception`（别名）
+
+```cpp
+using ASL::Cryptography::Asn1::Asn1Exception
+```
+
+别名 `ASL::Cryptography::Asn1::Asn1Exception`：等价于声明中的目标类型。
+
+#### `ASL::Cryptography::Asn1::DerReader`（别名）
+
+```cpp
+using ASL::Cryptography::Asn1::DerReader
+```
+
+别名 `ASL::Cryptography::Asn1::DerReader`：等价于声明中的目标类型。
+
+#### `ASL::Cryptography::Asn1::DerWriter`（别名）
+
+```cpp
+using ASL::Cryptography::Asn1::DerWriter
+```
+
+别名 `ASL::Cryptography::Asn1::DerWriter`：等价于声明中的目标类型。
+
+#### `ASL::Cryptography::Asn1::TagClass`（别名）
+
+```cpp
+using ASL::Cryptography::Asn1::TagClass
+```
+
+别名 `ASL::Cryptography::Asn1::TagClass`：等价于声明中的目标类型。
+
+#### `ASL::Cryptography::Asn1::UniversalTag`（别名）
+
+```cpp
+using ASL::Cryptography::Asn1::UniversalTag
+```
+
+别名 `ASL::Cryptography::Asn1::UniversalTag`：等价于声明中的目标类型。
+
+## ASL/Formats/AvroBinary.h
+
+#### `AvroBinary`（类型）
+
+```cpp
+class AvroBinary final {
+```
+
+Avro 二进制编码原语。
+
+#### `AvroBinary::AvroBinary`（方法）
+
+```cpp
+AvroBinary()
+```
+
+构造 `AvroBinary`：按参数初始化实例。
+
+#### `AvroBinary::ZigZagEncode`（方法）
+
+```cpp
+static UInt64 ZigZagEncode(Int64 value) noexcept
+```
+
+zigzag 编码。
+
+#### `AvroBinary::ZigZagDecode`（方法）
+
+```cpp
+static Int64 ZigZagDecode(UInt64 value) noexcept
+```
+
+zigzag 解码。
+
+#### `AvroBinary::WriteLong`（方法）
+
+```cpp
+static void WriteLong(Int64 value, std::vector<UInt8>& output)
+```
+
+写 long（zigzag + varint）。
+
+#### `AvroBinary::WriteInt`（方法）
+
+```cpp
+static void WriteInt(Int32 value, std::vector<UInt8>& output)
+```
+
+写 int（与 long 相同，按 32 位语义由调用方保证）。
+
+#### `AvroBinary::ReadLong`（方法）
+
+```cpp
+static bool ReadLong(const UInt8* data, SizeType size, Int64& value, SizeType& consumed) noexcept
+```
+
+读 long。
+
+#### `AvroBinary::ReadInt`（方法）
+
+```cpp
+static bool ReadInt(const UInt8* data, SizeType size, Int32& value, SizeType& consumed) noexcept
+```
+
+读 int。
+
+#### `AvroBinary::WriteBoolean`（方法）
+
+```cpp
+static void WriteBoolean(bool value, std::vector<UInt8>& output)
+```
+
+写布尔。
+
+#### `AvroBinary::ReadBoolean`（方法）
+
+```cpp
+static bool ReadBoolean(const UInt8* data, SizeType size, bool& value, SizeType& consumed) noexcept
+```
+
+读布尔（只接受 0/1）。
+
+#### `AvroBinary::WriteFloat`（方法）
+
+```cpp
+static void WriteFloat(Float32 value, std::vector<UInt8>& output)
+```
+
+写 float（IEEE 754 小端）。
+
+#### `AvroBinary::ReadFloat`（方法）
+
+```cpp
+static bool ReadFloat(const UInt8* data, SizeType size, Float32& value, SizeType& consumed) noexcept
+```
+
+读 float。
+
+#### `AvroBinary::WriteDouble`（方法）
+
+```cpp
+static void WriteDouble(Float64 value, std::vector<UInt8>& output)
+```
+
+写 double（IEEE 754 小端）。
+
+#### `AvroBinary::ReadDouble`（方法）
+
+```cpp
+static bool ReadDouble(const UInt8* data, SizeType size, Float64& value, SizeType& consumed) noexcept
+```
+
+读 double。
+
+#### `AvroBinary::WriteBytes`（方法）
+
+```cpp
+static void WriteBytes(const UInt8* data, SizeType size, std::vector<UInt8>& output)
+```
+
+写 bytes（长度 + 原始字节）。
+
+#### `AvroBinary::WriteBytes`（方法）
+
+```cpp
+static void WriteBytes(const std::vector<UInt8>& value, std::vector<UInt8>& output)
+```
+
+写 bytes（vector）。
+
+#### `AvroBinary::ReadBytes`（方法）
+
+```cpp
+static bool ReadBytes(const UInt8* data, SizeType size, std::vector<UInt8>& value, SizeType& consumed) noexcept
+```
+
+读 bytes；负长度或越界失败。
+
+#### `AvroBinary::WriteString`（方法）
+
+```cpp
+static void WriteString(const std::string& value, std::vector<UInt8>& output)
+```
+
+写 string（UTF-8 字节序列）。
+
+#### `AvroBinary::ReadString`（方法）
+
+```cpp
+static bool ReadString(const UInt8* data, SizeType size, std::string& value, SizeType& consumed) noexcept
+```
+
+读 string。
+
+#### `AvroBinary::ReadBlockHeader`（方法）
+
+```cpp
+static bool ReadBlockHeader(const UInt8* data, SizeType size, Int64& count, Int64& blockSize, SizeType& consumed) noexcept
+```
+
+读数组/映射块头：count=0 表示结束；count<0 时 blockSize 为块字节数。
+
+#### `AvroBinary::WriteArrayStart`（方法）
+
+```cpp
+static void WriteArrayStart(SizeType count, std::vector<UInt8>& output)
+```
+
+写数组开头（空数组直接写结束符）。
+
+#### `AvroBinary::WriteArrayEnd`（方法）
+
+```cpp
+static void WriteArrayEnd(std::vector<UInt8>& output)
+```
+
+写数组结束符。
+
+#### `AvroBinary::WriteLongArray`（方法）
+
+```cpp
+static void WriteLongArray(const std::vector<Int64>& values, std::vector<UInt8>& output)
+```
+
+写 long 数组（单块）。
+
+#### `AvroBinary::ReadLongArray`（方法）
+
+```cpp
+static bool ReadLongArray(const UInt8* data, SizeType size, std::vector<Int64>& values, SizeType& consumed)
+```
+
+读 long 数组。
+
+#### `AvroBinary::WriteStringArray`（方法）
+
+```cpp
+static void WriteStringArray(const std::vector<std::string>& values, std::vector<UInt8>& output)
+```
+
+写 string 数组（单块）。
+
+#### `AvroBinary::ReadStringArray`（方法）
+
+```cpp
+static bool ReadStringArray(const UInt8* data, SizeType size, std::vector<std::string>& values, SizeType& consumed)
+```
+
+读 string 数组。
+
+#### `AvroBinary::WriteStringLongMap`（方法）
+
+```cpp
+static void WriteStringLongMap( const std::vector<std::pair<std::string, Int64>>& entries, std::vector<UInt8>& output)
+```
+
+写 string→long 映射（单块）。
+
+#### `AvroBinary::ReadStringLongMap`（方法）
+
+```cpp
+static bool ReadStringLongMap( const UInt8* data, SizeType size, std::vector<std::pair<std::string, Int64>>& entries, SizeType& consumed)
+```
+
+读 string→long 映射。
+
+## ASL/Formats/Barcode.h
+
+#### `BarcodeSymbology`（类型）
+
+```cpp
+enum class BarcodeSymbology {
+```
+
+支持的条码制式。
+
+#### `Ean13`（枚举值）
+
+```cpp
+Ean13
+```
+
+EAN-13：13 位数字（含校验位），95 模块。
+
+#### `Ean8`（枚举值）
+
+```cpp
+Ean8
+```
+
+EAN-8：8 位数字（含校验位），67 模块。
+
+#### `UpcA`（枚举值）
+
+```cpp
+UpcA
+```
+
+UPC-A：12 位数字（含校验位），95 模块（等价 EAN-13 首位 0）。
+
+#### `Code128`（枚举值）
+
+```cpp
+Code128
+```
+
+Code 128 B 子集：可打印 ASCII 32..126。
+
+#### `BarcodeSymbol`（类型）
+
+```cpp
+struct BarcodeSymbol {
+```
+
+一次编码的结果：制式、规范化文本与模块串。
+
+#### `BarcodeSymbol::Symbology`（字段）
+
+```cpp
+BarcodeSymbology Symbology = BarcodeSymbology::Ean13
+```
+
+制式。
+
+#### `BarcodeSymbol::Text`（字段）
+
+```cpp
+String Text
+```
+
+规范化文本（数字制式含补全后的校验位）。
+
+#### `BarcodeSymbol::Modules`（字段）
+
+```cpp
+String Modules
+```
+
+模块串：'1' 深色条、'0' 空白。
+
+#### `BarcodeSymbol::Width`（方法）
+
+```cpp
+Int32 Width() const noexcept
+```
+
+模块总数（= 条码宽度）。
+
+- 返回：模块数。
+#### `BarcodeSymbol::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空（编码失败或未编码）。
+
+- 返回：无模块时 true。
+#### `Barcode`（类型）
+
+```cpp
+class Barcode {
+```
+
+条码编码器（纯函数，无状态）。
+
+#### `Barcode::IsDigits`（方法）
+
+```cpp
+static bool IsDigits(StringView text) noexcept
+```
+
+判断文本是否全为 ASCII 数字且非空。
+
+- 参数 `text`：输入文本。
+- 返回：全为数字返回 true。
+#### `Barcode::EanCheckDigit`（方法）
+
+```cpp
+static Int32 EanCheckDigit(StringView digits) noexcept
+```
+
+计算 EAN/UPC 校验位（对不含校验位的前缀，自右向左 3/1 加权）。
+
+- 参数 `digits`：不含校验位的数字串。
+- 返回：校验位 0..9；含非数字返回 -1。
+#### `Barcode::ExpandRuns`（方法）
+
+```cpp
+static String ExpandRuns(const char* runs)
+```
+
+把游程串（如 "212222"）展开为模块串（从深色条开始交替）。
+
+- 参数 `runs`：游程串，每个字符为 1..9 的条/空宽度。
+- 返回：模块串。
+#### `Barcode::Compact`（方法）
+
+```cpp
+static String Compact(const String& modules)
+```
+
+把模块串压缩为游程串（每段宽度写成一个数字字符）。
+
+- 参数 `modules`：模块串。
+- 返回：游程串；单段超过 9 时按 9 截断。
+#### `Barcode::Code128Pattern`（方法）
+
+```cpp
+static const char* Code128Pattern(Int32 value) noexcept
+```
+
+取 Code 128 的游程图案（0..106；106 为终止符）。
+
+- 参数 `value`：码值 0..106。
+- 返回：游程串；越界返回 nullptr。
+#### `Barcode::EncodeEan13`（方法）
+
+```cpp
+static bool EncodeEan13(StringView digits, BarcodeSymbol& out)
+```
+
+编码 EAN-13（12 位自动补校验位，13 位校验后编码）。
+
+- 参数 `digits`：12 或 13 位数字串。
+- 参数 `out`：输出符号。
+- 返回：成功返回 true。
+#### `Barcode::EncodeEan8`（方法）
+
+```cpp
+static bool EncodeEan8(StringView digits, BarcodeSymbol& out)
+```
+
+编码 EAN-8（7 位自动补校验位，8 位校验后编码）。
+
+- 参数 `digits`：7 或 8 位数字串。
+- 参数 `out`：输出符号。
+- 返回：成功返回 true。
+#### `Barcode::EncodeUpcA`（方法）
+
+```cpp
+static bool EncodeUpcA(StringView digits, BarcodeSymbol& out)
+```
+
+编码 UPC-A（11 位自动补校验位，12 位校验后按 EAN-13 首位 0 编码）。
+
+- 参数 `digits`：11 或 12 位数字串。
+- 参数 `out`：输出符号。
+- 返回：成功返回 true。
+#### `Barcode::EncodeCode128`（方法）
+
+```cpp
+static bool EncodeCode128(StringView text, BarcodeSymbol& out)
+```
+
+编码 Code 128（仅 B 子集：可打印 ASCII 32..126）。
+
+- 参数 `text`：待编码文本（非空）。
+- 参数 `out`：输出符号。
+- 返回：成功返回 true。
+#### `Barcode::Encode`（方法）
+
+```cpp
+static bool Encode(BarcodeSymbology symbology, StringView text, BarcodeSymbol& out)
+```
+
+按制式分派编码。
+
+- 参数 `symbology`：制式。
+- 参数 `text`：输入文本。
+- 参数 `out`：输出符号。
+- 返回：成功返回 true。
+## ASL/Formats/Bencode.h
+
+#### `BencodeValue`（类型）
+
+```cpp
+struct BencodeValue final {
+```
+
+Bencode 值。
+
+#### `BencodeValue::Kind`（类型）
+
+```cpp
+enum class Kind : UInt8 {
+```
+
+值种类。
+
+#### `BencodeValue::Integer`（枚举值）
+
+```cpp
+Integer = 0
+```
+
+整数。
+
+#### `BencodeValue::String`（枚举值）
+
+```cpp
+String = 1
+```
+
+字节串。
+
+#### `BencodeValue::List`（枚举值）
+
+```cpp
+List = 2
+```
+
+列表。
+
+#### `BencodeValue::Dictionary`（枚举值）
+
+```cpp
+Dictionary = 3
+```
+
+字典。
+
+#### `BencodeValue::Type`（字段）
+
+```cpp
+Kind Type = Kind::Integer
+```
+
+种类。
+
+#### `BencodeValue::IntegerValue`（字段）
+
+```cpp
+Int64 IntegerValue
+```
+
+整数值。
+
+#### `BencodeValue::Text`（字段）
+
+```cpp
+String Text
+```
+
+字节串值。
+
+#### `BencodeValue::Items`（字段）
+
+```cpp
+std::vector<BencodeValue> Items
+```
+
+列表元素。
+
+#### `BencodeValue::Entries`（字段）
+
+```cpp
+std::vector<std::pair<String, BencodeValue>> Entries
+```
+
+字典键值对。
+
+#### `BencodeValue::FromInteger`（方法）
+
+```cpp
+static BencodeValue FromInteger(Int64 value)
+```
+
+构造整数。
+
+#### `BencodeValue::FromString`（方法）
+
+```cpp
+static BencodeValue FromString(StringView text)
+```
+
+构造字节串。
+
+#### `BencodeValue::MakeList`（方法）
+
+```cpp
+static BencodeValue MakeList()
+```
+
+构造空列表。
+
+#### `BencodeValue::MakeDictionary`（方法）
+
+```cpp
+static BencodeValue MakeDictionary()
+```
+
+构造空字典。
+
+#### `BencodeValue::AddItem`（方法）
+
+```cpp
+void AddItem(BencodeValue value)
+```
+
+追加列表元素。
+
+#### `BencodeValue::Set`（方法）
+
+```cpp
+void Set(StringView key, BencodeValue value)
+```
+
+设置字典键（存在则覆盖）。
+
+#### `BencodeValue::Find`（方法）
+
+```cpp
+const BencodeValue* Find(StringView key) const
+```
+
+查找字典键。
+
+- 参数 `key`：键。
+- 返回：值指针；不存在返回 nullptr。
+#### `Bencode`（类型）
+
+```cpp
+class Bencode final {
+```
+
+Bencode 编解码器。
+
+#### `Bencode::Bencode`（方法）
+
+```cpp
+Bencode()
+```
+
+构造 `Bencode`：按参数初始化实例。
+
+#### `Bencode::Encode`（方法）
+
+```cpp
+static String Encode(const BencodeValue& value)
+```
+
+编码。
+
+- 参数 `value`：值树。
+- 返回：Bencode 文本。
+#### `Bencode::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, BencodeValue& value)
+```
+
+解码。
+
+- 参数 `text`：Bencode 文本。
+- 参数 `value`：输出值树。
+- 返回：成功返回 true。
+## ASL/Formats/Bson.h
+
+#### `BsonObjectId`（类型）
+
+```cpp
+struct BsonObjectId {
+```
+
+类型 `BsonObjectId`：职责与用法见下列公开成员。
+
+#### `BsonObjectId::Bytes`（字段）
+
+```cpp
+Byte Bytes[12]
+```
+
+字段 `Bytes`（4 字节秒 + 5 字节随机 + 3 字节计数）。
+
+#### `BsonObjectId::BsonObjectId`（方法）
+
+```cpp
+BsonObjectId()
+```
+
+成员 `BsonObjectId`（全零）。
+
+#### `BsonObjectId::NewOne`（方法）
+
+```cpp
+static BsonObjectId NewOne()
+```
+
+生成新 ObjectId。
+
+- 返回：新的 12 字节标识。
+#### `BsonObjectId::TryParse`（方法）
+
+```cpp
+static bool TryParse(const StringView& hex, BsonObjectId& output)
+```
+
+从 24 位十六进制文本解析。
+
+- 参数 `hex`：24 个十六进制字符（大小写均可）。
+- 参数 `output`：输出结果。
+- 返回：格式非法时 false。
+#### `BsonObjectId::ToHex`（方法）
+
+```cpp
+String ToHex() const
+```
+
+导出为 24 位十六进制文本（小写）。
+
+- 返回：十六进制文本。
+#### `BsonDocument`（类型）
+
+```cpp
+class BsonDocument final {
+```
+
+类型 `BsonDocument`：职责与用法见下列公开成员。
+
+#### `BsonDocument::MaxDepth`（字段）
+
+```cpp
+static constexpr SizeType MaxDepth = 100
+```
+
+最大嵌套深度。
+
+#### `BsonDocument::BsonDocument`（方法）
+
+```cpp
+BsonDocument()
+```
+
+构造 `BsonDocument`：按参数初始化实例。
+
+#### `BsonDocument::TryEncode`（方法）
+
+```cpp
+static bool TryEncode(const Serialization::JsonValue& value, Collections::List<Byte>& output)
+```
+
+把 JsonValue 编码为 BSON 字节流。
+
+- 参数 `value`：JSON 值（根节点建议为 object；array 会编成 BSON 数组文档）。
+- 参数 `output`：输出字节；失败时不修改。
+- 返回：不支持的结构时 false。
+#### `BsonDocument::TryEncode`（方法）
+
+```cpp
+static bool TryEncode(const Serialization::JsonNode& node, Collections::List<Byte>& output)
+```
+
+JsonNode 便捷编码（根节点建议为 object）。
+
+- 参数 `node`：JSON 节点。
+- 参数 `output`：输出字节。
+- 返回：是否成功。
+#### `BsonDocument::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(const Byte* data, SizeType length, Serialization::JsonValue& output)
+```
+
+从 BSON 字节流解码为 JsonValue（扩展类型转 $ 前缀对象）。
+
+- 参数 `data`：数据起点。
+- 参数 `length`：数据字节数。
+- 参数 `output`：输出 JSON 值；失败时不修改。
+- 返回：格式非法时 false。
+#### `BsonDocument::DecodeToNode`（方法）
+
+```cpp
+static Serialization::JsonNodePtr DecodeToNode(const Byte* data, SizeType length)
+```
+
+从 BSON 字节流解码为 JsonNode。
+
+- 参数 `data`：数据起点。
+- 参数 `length`：数据字节数。
+- 返回：节点；失败返回空句柄。
+#### `BsonDocument::NewObjectIdValue`（方法）
+
+```cpp
+static Serialization::JsonValue NewObjectIdValue()
+```
+
+生成 {"$oid": ...} 形式的 JsonValue。
+
+- 返回：ObjectId 的 JSON 表示。
+## ASL/Formats/Cbor.h
+
+#### `CborMajorType`（类型）
+
+```cpp
+enum class CborMajorType : UInt8 {
+```
+
+类型 `CborMajorType`：职责与用法见下列公开成员。
+
+#### `UnsignedInteger`（枚举值）
+
+```cpp
+UnsignedInteger = 0
+```
+
+枚举值 `UnsignedInteger`。
+
+#### `NegativeInteger`（枚举值）
+
+```cpp
+NegativeInteger = 1
+```
+
+枚举值 `NegativeInteger`。
+
+#### `ByteString`（枚举值）
+
+```cpp
+ByteString = 2
+```
+
+枚举值 `ByteString`。
+
+#### `TextString`（枚举值）
+
+```cpp
+TextString = 3
+```
+
+枚举值 `TextString`。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 4
+```
+
+枚举值 `Array`。
+
+#### `Map`（枚举值）
+
+```cpp
+Map = 5
+```
+
+枚举值 `Map`。
+
+#### `Tag`（枚举值）
+
+```cpp
+Tag = 6
+```
+
+枚举值 `Tag`。
+
+#### `Simple`（枚举值）
+
+```cpp
+Simple = 7
+```
+
+枚举值 `Simple`。
+
+#### `CborReaderState`（类型）
+
+```cpp
+enum class CborReaderState : UInt8 {
+```
+
+类型 `CborReaderState`：职责与用法见下列公开成员。
+
+#### `None`（枚举值）
+
+```cpp
+None = 0
+```
+
+枚举值 `None`。
+
+#### `UnsignedInteger`（枚举值）
+
+```cpp
+UnsignedInteger
+```
+
+枚举值 `UnsignedInteger`。
+
+#### `NegativeInteger`（枚举值）
+
+```cpp
+NegativeInteger
+```
+
+枚举值 `NegativeInteger`。
+
+#### `ByteString`（枚举值）
+
+```cpp
+ByteString
+```
+
+枚举值 `ByteString`。
+
+#### `TextString`（枚举值）
+
+```cpp
+TextString
+```
+
+枚举值 `TextString`。
+
+#### `StartArray`（枚举值）
+
+```cpp
+StartArray
+```
+
+枚举值 `StartArray`。
+
+#### `EndArray`（枚举值）
+
+```cpp
+EndArray
+```
+
+枚举值 `EndArray`。
+
+#### `StartMap`（枚举值）
+
+```cpp
+StartMap
+```
+
+枚举值 `StartMap`。
+
+#### `EndMap`（枚举值）
+
+```cpp
+EndMap
+```
+
+枚举值 `EndMap`。
+
+#### `Tag`（枚举值）
+
+```cpp
+Tag
+```
+
+枚举值 `Tag`。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean
+```
+
+枚举值 `Boolean`。
+
+#### `Null`（枚举值）
+
+```cpp
+Null
+```
+
+枚举值 `Null`。
+
+#### `Undefined`（枚举值）
+
+```cpp
+Undefined
+```
+
+枚举值 `Undefined`。
+
+#### `HalfPrecisionFloat`（枚举值）
+
+```cpp
+HalfPrecisionFloat
+```
+
+枚举值 `HalfPrecisionFloat`。
+
+#### `SinglePrecisionFloat`（枚举值）
+
+```cpp
+SinglePrecisionFloat
+```
+
+枚举值 `SinglePrecisionFloat`。
+
+#### `DoublePrecisionFloat`（枚举值）
+
+```cpp
+DoublePrecisionFloat
+```
+
+枚举值 `DoublePrecisionFloat`。
+
+#### `SimpleValue`（枚举值）
+
+```cpp
+SimpleValue
+```
+
+枚举值 `SimpleValue`。
+
+#### `Finished`（枚举值）
+
+```cpp
+Finished
+```
+
+枚举值 `Finished`。
+
+#### `StartIndefiniteLengthArray`（枚举值）
+
+```cpp
+StartIndefiniteLengthArray
+```
+
+枚举值 `StartIndefiniteLengthArray`。
+
+#### `StartIndefiniteLengthMap`（枚举值）
+
+```cpp
+StartIndefiniteLengthMap
+```
+
+枚举值 `StartIndefiniteLengthMap`。
+
+#### `EndIndefiniteLengthArray`（枚举值）
+
+```cpp
+EndIndefiniteLengthArray
+```
+
+枚举值 `EndIndefiniteLengthArray`。
+
+#### `EndIndefiniteLengthMap`（枚举值）
+
+```cpp
+EndIndefiniteLengthMap
+```
+
+枚举值 `EndIndefiniteLengthMap`。
+
+#### `CborConformanceMode`（类型）
+
+```cpp
+enum class CborConformanceMode : UInt8 {
+```
+
+一致性模式（对应 CborConformanceMode）
+
+#### `Lax`（枚举值）
+
+```cpp
+Lax = 0,        // 接受 BER 风格的宽松编码
+```
+
+枚举值 `Lax`。
+
+#### `Canonical`（枚举值）
+
+```cpp
+Canonical = 1,  // 定长、最短形式、键有序（写入端强制）
+```
+
+枚举值 `Canonical`。
+
+#### `Strict`（枚举值）
+
+```cpp
+Strict = 2,     // 比 Canonical 更严格：禁止不确定长度与重复键
+```
+
+枚举值 `Strict`。
+
+#### `Ctap2`（枚举值）
+
+```cpp
+Ctap2 = 3       // FIDO CTAP2 的规范化规则
+```
+
+枚举值 `Ctap2`。
+
+#### `CborContentException`（类型）
+
+```cpp
+class CborContentException : public Runtime::FormatException {
+```
+
+类型 `CborContentException`：职责与用法见下列公开成员。
+
+#### `CborContentException::CborContentException`（方法）
+
+```cpp
+CborContentException() noexcept : Runtime::FormatException(String("Invalid CBOR data"))
+```
+
+提供 `CborContentException` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborContentException::CborContentException`（方法）
+
+```cpp
+explicit CborContentException(String text) noexcept : Runtime::FormatException(std::move(text))
+```
+
+提供 `CborContentException` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ThrowContent`（方法）
+
+```cpp
+inline void ThrowContent(const char* message)
+```
+
+函数 `ThrowContent`：按参数完成对应操作。
+
+- 参数 `message`：输入参数 `message`。
+- 返回：操作结果。
+#### `HalfToDouble`（方法）
+
+```cpp
+inline double HalfToDouble(UInt16 bits) noexcept
+```
+
+半精度（binary16）转 double
+
+- 参数 `bits`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `DoubleToHalf`（方法）
+
+```cpp
+inline UInt16 DoubleToHalf(double value) noexcept
+```
+
+执行 `DoubleToHalf` 定义的操作；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter`（类型）
+
+```cpp
+class CborWriter {
+```
+
+类型 `CborWriter`：职责与用法见下列公开成员。
+
+#### `CborWriter::CborWriter`（方法）
+
+```cpp
+explicit CborWriter(CborConformanceMode mode = CborConformanceMode::Lax, bool convertIndefiniteLengthEncodings = false, bool allowMultipleRootLevelValues = false) : conformance(mode) , convertIndefinite(convertIndefiniteLengthEncodings) , allowMultipleRoots(allowMultipleRootLevelValues)
+```
+
+构造 `CborWriter`：按参数初始化实例。
+
+- 参数 `mode`：输入参数 `mode`。
+- 参数 `convertIndefiniteLengthEncodings`：输入参数 `convertIndefiniteLengthEncodings`。
+- 参数 `allowMultipleRootLevelValues`：输入参数 `allowMultipleRootLevelValues`。
+#### `CborWriter::ConformanceMode`（方法）
+
+```cpp
+CborConformanceMode ConformanceMode() const noexcept
+```
+
+提供 `ConformanceMode` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteUInt64`（方法）
+
+```cpp
+void WriteUInt64(UInt64 value)
+```
+
+执行 `WriteUInt64` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteUInt32`（方法）
+
+```cpp
+void WriteUInt32(UInt32 value)
+```
+
+执行 `WriteUInt32` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteInt64`（方法）
+
+```cpp
+void WriteInt64(Int64 value)
+```
+
+执行 `WriteInt64` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteInt32`（方法）
+
+```cpp
+void WriteInt32(Int32 value)
+```
+
+执行 `WriteInt32` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteByteString`（方法）
+
+```cpp
+void WriteByteString(const Byte* data, SizeType length)
+```
+
+执行 `WriteByteString` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `data`：其类型与用途由方法签名决定。
+- 参数 `length`：长度（元素个数或字节数）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteByteString`（方法）
+
+```cpp
+void WriteByteString(const Collections::List<Byte>& data)
+```
+
+执行 `WriteByteString` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `data`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteTextString`（方法）
+
+```cpp
+void WriteTextString(const String& text)
+```
+
+执行 `WriteTextString` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteBoolean`（方法）
+
+```cpp
+void WriteBoolean(bool value)
+```
+
+执行 `WriteBoolean` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteNull`（方法）
+
+```cpp
+void WriteNull()
+```
+
+执行 `WriteNull` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteUndefined`（方法）
+
+```cpp
+void WriteUndefined()
+```
+
+执行 `WriteUndefined` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteSimpleValue`（方法）
+
+```cpp
+void WriteSimpleValue(Byte value)
+```
+
+执行 `WriteSimpleValue` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteSingle`（方法）
+
+```cpp
+void WriteSingle(float value)
+```
+
+执行 `WriteSingle` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteDouble`（方法）
+
+```cpp
+void WriteDouble(double value)
+```
+
+执行 `WriteDouble` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteBigInteger`（方法）
+
+```cpp
+void WriteBigInteger(const Mathematics::BigInt& value)
+```
+
+任意精度整数：超出 64 位时用 tag 2 / 3 的 bignum 表示（RFC 8949 §3.4.3）
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteTag`（方法）
+
+```cpp
+void WriteTag(UInt64 tag)
+```
+
+执行 `WriteTag` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `tag`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteStartArray`（方法）
+
+```cpp
+void WriteStartArray(SizeType length)
+```
+
+执行 `WriteStartArray` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `length`：长度（元素个数或字节数）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteStartArray`（方法）
+
+```cpp
+void WriteStartArray()
+```
+
+不定长数组：0x9F ... 0xFF
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteEndArray`（方法）
+
+```cpp
+void WriteEndArray()
+```
+
+执行 `WriteEndArray` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteStartMap`（方法）
+
+```cpp
+void WriteStartMap(SizeType length)
+```
+
+执行 `WriteStartMap` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `length`：长度（元素个数或字节数）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteStartMap`（方法）
+
+```cpp
+void WriteStartMap()
+```
+
+执行 `WriteStartMap` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteEndMap`（方法）
+
+```cpp
+void WriteEndMap()
+```
+
+执行 `WriteEndMap` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::WriteEncodedValue`（方法）
+
+```cpp
+void WriteEncodedValue(const Byte* data, SizeType length)
+```
+
+直接写入一段已经编码好的 CBOR
+
+- 参数 `data`：其类型与用途由方法签名决定。
+- 参数 `length`：长度（元素个数或字节数）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::Bytes`（方法）
+
+```cpp
+const Collections::List<Byte>& Bytes() const noexcept
+```
+
+提供 `Bytes` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::Length`（方法）
+
+```cpp
+SizeType Length() const noexcept
+```
+
+已写入的字节数（成员名不能用 SizeType，否则会遮蔽 ASL::SizeType 类型）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborWriter::Encode`（方法）
+
+```cpp
+Collections::List<Byte> Encode()
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader`（类型）
+
+```cpp
+class CborReader {
+```
+
+类型 `CborReader`：职责与用法见下列公开成员。
+
+#### `CborReader::CborReader`（方法）
+
+```cpp
+CborReader(const Byte* data, SizeType length, CborConformanceMode mode = CborConformanceMode::Lax) : buffer(data) , size(length) , conformance(mode)
+```
+
+构造 `CborReader`：按参数初始化实例。
+
+- 参数 `data`：输入参数 `data`。
+- 参数 `length`：输入参数 `length`。
+- 参数 `mode`：输入参数 `mode`。
+#### `CborReader::CborReader`（方法）
+
+```cpp
+explicit CborReader(const Collections::List<Byte>& data, CborConformanceMode mode = CborConformanceMode::Lax) : buffer(data.Data()) , size(data.Count()) , conformance(mode)
+```
+
+构造 `CborReader`：按参数初始化实例。
+
+- 参数 `data`：输入参数 `data`。
+- 参数 `mode`：输入参数 `mode`。
+#### `CborReader::ConformanceMode`（方法）
+
+```cpp
+CborConformanceMode ConformanceMode() const noexcept
+```
+
+提供 `ConformanceMode` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::BytesRemaining`（方法）
+
+```cpp
+SizeType BytesRemaining() const noexcept
+```
+
+提供 `BytesRemaining` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::IsFinished`（方法）
+
+```cpp
+bool IsFinished() const noexcept
+```
+
+判断 `IsFinished` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `CborReader::BytesRead`（方法）
+
+```cpp
+SizeType BytesRead() const noexcept
+```
+
+提供 `BytesRead` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::PeekState`（方法）
+
+```cpp
+CborReaderState PeekState() const
+```
+
+提供 `PeekState` 相关的功能；具体语义见实现。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `CborReader::ReadUInt64`（方法）
+
+```cpp
+UInt64 ReadUInt64()
+```
+
+执行 `ReadUInt64` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadUInt32`（方法）
+
+```cpp
+UInt32 ReadUInt32()
+```
+
+执行 `ReadUInt32` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadInt64`（方法）
+
+```cpp
+Int64 ReadInt64()
+```
+
+执行 `ReadInt64` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadInt32`（方法）
+
+```cpp
+Int32 ReadInt32()
+```
+
+执行 `ReadInt32` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadByteString`（方法）
+
+```cpp
+Collections::List<Byte> ReadByteString()
+```
+
+执行 `ReadByteString` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadTextString`（方法）
+
+```cpp
+String ReadTextString()
+```
+
+执行 `ReadTextString` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadBoolean`（方法）
+
+```cpp
+bool ReadBoolean()
+```
+
+执行 `ReadBoolean` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadNull`（方法）
+
+```cpp
+void ReadNull()
+```
+
+执行 `ReadNull` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadDouble`（方法）
+
+```cpp
+double ReadDouble()
+```
+
+执行 `ReadDouble` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadTag`（方法）
+
+```cpp
+UInt64 ReadTag()
+```
+
+执行 `ReadTag` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadStartArray`（方法）
+
+```cpp
+SizeType ReadStartArray()
+```
+
+返回元素个数；不定长返回 InvalidIndex
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadEndArray`（方法）
+
+```cpp
+void ReadEndArray()
+```
+
+结束数组：定长数组是**空操作**（没有 break 字节），不定长才消费 0xFF
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::IsInsideContainer`（方法）
+
+```cpp
+bool IsInsideContainer() const noexcept
+```
+
+当前是否位于容器内部（用于判断 0xFF 的含义）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadStartMap`（方法）
+
+```cpp
+SizeType ReadStartMap()
+```
+
+返回键值对个数；不定长返回 InvalidIndex
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadEndMap`（方法）
+
+```cpp
+void ReadEndMap()
+```
+
+结束映射：定长映射是空操作，不定长才消费 0xFF
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadBigInteger`（方法）
+
+```cpp
+Mathematics::BigInt ReadBigInteger()
+```
+
+任意精度整数：普通整数或 tag 2/3 的 bignum
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::ReadEncodedValue`（方法）
+
+```cpp
+Collections::List<Byte> ReadEncodedValue()
+```
+
+当前值的完整编码字节（含头部），并前进到下一个值
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CborReader::SkipValue`（方法）
+
+```cpp
+void SkipValue()
+```
+
+跳过当前值（递归处理容器）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/Csv.h
+
+#### `CsvOptions`（类型）
+
+```cpp
+struct CsvOptions final {
+```
+
+CSV 方言与解析策略。
+
+#### `CsvOptions::Delimiter`（字段）
+
+```cpp
+char Delimiter = ','
+```
+
+字段分隔符。
+
+#### `CsvOptions::Quote`（字段）
+
+```cpp
+char Quote = '"'
+```
+
+引号字符。
+
+#### `CsvOptions::Escape`（字段）
+
+```cpp
+char Escape = '"'
+```
+
+引号内的转义字符；默认与 Quote 相同（RFC 4180 的成对引号）。
+
+#### `CsvOptions::HasHeader`（字段）
+
+```cpp
+bool HasHeader = false
+```
+
+首行是否是表头。
+
+#### `CsvOptions::SkipEmptyLines`（字段）
+
+```cpp
+bool SkipEmptyLines = true
+```
+
+是否跳过空行（只有空白字符也算空行）。
+
+#### `CsvOptions::TrimFields`（字段）
+
+```cpp
+bool TrimFields = false
+```
+
+是否裁剪未引号字段两端的空格与制表符。
+
+#### `CsvOptions::AllowComments`（字段）
+
+```cpp
+bool AllowComments = false
+```
+
+是否允许以 `Comment` 开头的注释行。
+
+#### `CsvOptions::Comment`（字段）
+
+```cpp
+char Comment = '#'
+```
+
+注释行起始字符，仅 `AllowComments` 为真时有效。
+
+#### `CsvOptions::EnforceSameWidth`（字段）
+
+```cpp
+bool EnforceSameWidth = false
+```
+
+是否要求所有行的字段数与第一行一致。
+
+#### `CsvOptions::String`（方法）
+
+```cpp
+String LineEnding = String("\r\n")
+```
+
+写出时使用的行尾；默认 CRLF（RFC 4180）。
+
+#### `CsvOptions::Tsv`（方法）
+
+```cpp
+static CsvOptions Tsv() noexcept
+```
+
+构造 TSV 方言（制表符分隔）。
+
+- 返回：分隔符为 '\t' 的选项。
+#### `CsvReader`（类型）
+
+```cpp
+class CsvReader final {
+```
+
+CSV 文本读取器，可逐行推进也可一次读完。
+
+- 说明：对象内部只保存输入引用、读游标与行号；逐行读取时不会一次分配整张表。 一次 `ReadRow` 返回的 `List<String>` 归调用方所有，下一行会重新填充 传入的容器。
+#### `CsvReader::CsvReader`（方法）
+
+```cpp
+explicit CsvReader(const String& text, CsvOptions options = CsvOptions()) : text_(text) // 拥有副本：调用方常传临时串，存引用会悬垂 , options_(options) , position_(0) , logicalLine_(1) , finished_(false)
+```
+
+绑定输入文本。
+
+- 参数 `text`：完整 CSV 内容（UTF-8 字节）。
+- 参数 `options`：方言与策略。
+#### `CsvReader::ReadRow`（方法）
+
+```cpp
+bool ReadRow(Collections::List<String>& row, String& error)
+```
+
+读取下一行。
+
+- 参数 `row`：输出字段；调用前会被清空。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：读到一行返回 true；输入结束返回 false 且 `IsFinished` 为真。
+- 说明：注释行与空行在内部跳过，不会作为行返回。引号未闭合、引号后跟非法字符 （既不是分隔符也不是行尾）都算格式错误——后一种情况虽然有些解析器会 宽容跳过，但通常意味着上游数据被截断，静默接受只会让错位延续。
+#### `CsvReader::ReadAll`（方法）
+
+```cpp
+bool ReadAll(Collections::List<Collections::List<String>>& rows, String& error)
+```
+
+一次读完所有行。
+
+- 参数 `rows`：输出表格；失败或被清空。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：全部行解析成功时返回 true。
+#### `CsvReader::IsFinished`（方法）
+
+```cpp
+bool IsFinished() const noexcept
+```
+
+是否读到末尾。
+
+- 返回：最后一次 `ReadRow` 返回 false 后为 true。
+#### `CsvReader::LineNumber`（方法）
+
+```cpp
+SizeType LineNumber() const noexcept
+```
+
+当前逻辑行号（从 1 开始）。
+
+- 返回：用于错误信息定位。
+#### `CsvReader::Header`（方法）
+
+```cpp
+const Collections::List<String>& Header() const noexcept
+```
+
+表头字段名（只有读到首行后才有内容）。
+
+- 返回：首行的副本；未设置 HasHeader 时也可用于取列名。
+#### `CsvWriter`（类型）
+
+```cpp
+class CsvWriter final {
+```
+
+CSV 文本写出器。
+
+- 说明：只做转义，不做任何数值格式化：字段的字符串形态由调用方决定，这样同一套规则 既能写数据库导出的原始文本，也能写已经本地化过的显示值。
+#### `CsvWriter::CsvWriter`（方法）
+
+```cpp
+explicit CsvWriter(CsvOptions options = CsvOptions()) noexcept : options_(options)
+```
+
+构造写出器。
+
+- 参数 `options`：方言选项；只使用 Delimiter/Quote/Escape/LineEnding。
+#### `CsvWriter::EscapeField`（方法）
+
+```cpp
+String EscapeField(const String& field) const
+```
+
+把一个字段转义成 CSV 单元格。
+
+- 参数 `field`：原始字段。
+- 返回：需要引号时返回带引号且已双写引号的形式，否则原样返回。
+#### `CsvWriter::WriteRow`（方法）
+
+```cpp
+void WriteRow(const Collections::List<String>& row, String& out) const
+```
+
+把一行追加到输出文本。
+
+- 参数 `row`：字段序列。
+- 参数 `out`：输出文本，内容被追加。
+#### `CsvWriter::WriteAll`（方法）
+
+```cpp
+String WriteAll(const Collections::List<Collections::List<String>>& rows) const
+```
+
+把整张表写入新文本。
+
+- 参数 `rows`：行序列。
+- 返回：生成的 CSV 文本。
+## ASL/Formats/Dds.h
+
+#### `DdsImage`（类型）
+
+```cpp
+struct DdsImage final {
+```
+
+解码后的 DDS 图像。
+
+#### `DdsImage::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+宽度。
+
+#### `DdsImage::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+高度。
+
+#### `DdsImage::Rgba`（字段）
+
+```cpp
+std::vector<UInt8> Rgba
+```
+
+RGBA8 像素，长度恰为 宽*高*4。
+
+#### `DdsCodec`（类型）
+
+```cpp
+class DdsCodec final {
+```
+
+DDS 编解码。
+
+#### `DdsCodec::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 128
+```
+
+头部长度。
+
+#### `DdsCodec::MaximumPixels`（字段）
+
+```cpp
+static constexpr SizeType MaximumPixels = 1u << 24
+```
+
+像素数上限。
+
+#### `DdsCodec::FlagAlphaPixels`（字段）
+
+```cpp
+static constexpr UInt32 FlagAlphaPixels = 0x1u
+```
+
+DDPF_ALPHAPIXELS。
+
+#### `DdsCodec::FlagFourCc`（字段）
+
+```cpp
+static constexpr UInt32 FlagFourCc = 0x4u
+```
+
+DDPF_FOURCC。
+
+#### `DdsCodec::FlagRgb`（字段）
+
+```cpp
+static constexpr UInt32 FlagRgb = 0x40u
+```
+
+DDPF_RGB。
+
+#### `DdsCodec::DdsCodec`（方法）
+
+```cpp
+DdsCodec()
+```
+
+构造 `DdsCodec`：按参数初始化实例。
+
+#### `DdsCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const UInt8* data, SizeType size, DdsImage& image)
+```
+
+解码一个 DDS 文件的首层表面。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `image`：输出；失败时保持原值。
+- 返回：头、像素格式与数据长度都合法时返回 true。
+#### `DdsCodec::Encode`（方法）
+
+```cpp
+static bool Encode(const DdsImage& image, std::vector<UInt8>& output)
+```
+
+编码一个 32 位 BGRA DDS 文件。
+
+- 参数 `image`：RGBA 图像。
+- 参数 `output`：输出字节（覆盖旧内容）。
+- 返回：尺寸与像素数组长度合法时返回 true。
+## ASL/Formats/Ebml.h
+
+#### `EbmlElement`（类型）
+
+```cpp
+struct EbmlElement final {
+```
+
+一个 EBML 元素。
+
+#### `EbmlElement::Id`（字段）
+
+```cpp
+UInt32 Id
+```
+
+元素 ID（含标记位）。
+
+#### `EbmlElement::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+声明的长度；未知长度时为解析出的数据长度。
+
+#### `EbmlElement::UnknownSize`（字段）
+
+```cpp
+bool UnknownSize = false
+```
+
+是否为未知长度元素。
+
+#### `EbmlElement::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+数据区在文件中的绝对偏移。
+
+#### `EbmlElement::DataSize`（字段）
+
+```cpp
+SizeType DataSize
+```
+
+数据区长度。
+
+#### `EbmlElement::Children`（字段）
+
+```cpp
+std::vector<EbmlElement> Children
+```
+
+子元素（仅主元素）。
+
+#### `EbmlCodec`（类型）
+
+```cpp
+class EbmlCodec final {
+```
+
+EBML 读取与建树。
+
+#### `EbmlCodec::MaximumDepth`（字段）
+
+```cpp
+static constexpr SizeType MaximumDepth = 32
+```
+
+嵌套深度上限。
+
+#### `EbmlCodec::MaximumElements`（字段）
+
+```cpp
+static constexpr SizeType MaximumElements = 100000
+```
+
+元素总数上限。
+
+#### `EbmlCodec::EbmlCodec`（方法）
+
+```cpp
+EbmlCodec()
+```
+
+构造 `EbmlCodec`：按参数初始化实例。
+
+#### `EbmlCodec::ReadId`（方法）
+
+```cpp
+static bool ReadId(const UInt8* data, SizeType size, SizeType& position, UInt32& id)
+```
+
+读取一个元素 ID。
+
+- 参数 `data`：缓冲区起始地址。
+- 参数 `size`：可读字节数。
+- 参数 `position`：输入为起始偏移，成功时前进。
+- 参数 `id`：输出 ID（含标记位）。
+- 返回：ID 长度 1..4 且不越界时返回 true。
+#### `EbmlCodec::ReadSize`（方法）
+
+```cpp
+static bool ReadSize(const UInt8* data, SizeType size, SizeType& position, UInt64& length, bool& unknown)
+```
+
+读取一个元素长度。
+
+- 参数 `data`：缓冲区起始地址。
+- 参数 `size`：可读字节数。
+- 参数 `position`：输入为起始偏移，成功时前进。
+- 参数 `length`：输出长度。
+- 参数 `unknown`：输出是否为未知长度。
+- 返回：长度字段合法且不越界时返回 true。
+#### `EbmlCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, const std::vector<UInt32>& masterIds, std::vector<EbmlElement>& elements)
+```
+
+解析一段 EBML 数据为元素树。
+
+- 参数 `data`：数据起始地址。
+- 参数 `size`：字节数。
+- 参数 `masterIds`：需要递归展开的主元素 ID 列表。
+- 参数 `elements`：输出顶层元素；失败时保持原值。
+- 返回：所有元素边界与深度都合法时返回 true。
+## ASL/Formats/ElfFile.h
+
+#### `ElfSection`（类型）
+
+```cpp
+struct ElfSection final {
+```
+
+一个 ELF 节。
+
+#### `ElfSection::Name`（字段）
+
+```cpp
+std::string Name
+```
+
+节名。
+
+#### `ElfSection::Type`（字段）
+
+```cpp
+UInt32 Type
+```
+
+节类型。
+
+#### `ElfSection::Flags`（字段）
+
+```cpp
+UInt64 Flags
+```
+
+标志。
+
+#### `ElfSection::Address`（字段）
+
+```cpp
+UInt64 Address
+```
+
+虚拟地址。
+
+#### `ElfSection::Offset`（字段）
+
+```cpp
+UInt64 Offset
+```
+
+文件偏移。
+
+#### `ElfSection::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+大小。
+
+#### `ElfSection::Link`（字段）
+
+```cpp
+UInt32 Link
+```
+
+链接节下标。
+
+#### `ElfSection::Info`（字段）
+
+```cpp
+UInt32 Info
+```
+
+附加信息。
+
+#### `ElfSection::Alignment`（字段）
+
+```cpp
+UInt64 Alignment
+```
+
+对齐。
+
+#### `ElfSection::EntrySize`（字段）
+
+```cpp
+UInt64 EntrySize
+```
+
+项大小。
+
+#### `ElfSymbol`（类型）
+
+```cpp
+struct ElfSymbol final {
+```
+
+一个符号。
+
+#### `ElfSymbol::Name`（字段）
+
+```cpp
+std::string Name
+```
+
+名称。
+
+#### `ElfSymbol::Value`（字段）
+
+```cpp
+UInt64 Value
+```
+
+值/地址。
+
+#### `ElfSymbol::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+大小。
+
+#### `ElfSymbol::Info`（字段）
+
+```cpp
+UInt8 Info
+```
+
+绑定与类型。
+
+#### `ElfSymbol::Other`（字段）
+
+```cpp
+UInt8 Other
+```
+
+可见性。
+
+#### `ElfSymbol::SectionIndex`（字段）
+
+```cpp
+UInt16 SectionIndex
+```
+
+所属节下标。
+
+#### `ElfFile`（类型）
+
+```cpp
+struct ElfFile final {
+```
+
+解析后的 ELF 文件。
+
+#### `ElfFile::Is64`（字段）
+
+```cpp
+bool Is64 = false
+```
+
+是否 64 位。
+
+#### `ElfFile::BigEndian`（字段）
+
+```cpp
+bool BigEndian = false
+```
+
+是否大端。
+
+#### `ElfFile::Type`（字段）
+
+```cpp
+UInt16 Type
+```
+
+文件类型。
+
+#### `ElfFile::Machine`（字段）
+
+```cpp
+UInt16 Machine
+```
+
+目标机器。
+
+#### `ElfFile::Entry`（字段）
+
+```cpp
+UInt64 Entry
+```
+
+入口地址。
+
+#### `ElfFile::Sections`（字段）
+
+```cpp
+std::vector<ElfSection> Sections
+```
+
+节表。
+
+#### `ElfFile::Symbols`（字段）
+
+```cpp
+std::vector<ElfSymbol> Symbols
+```
+
+符号表（SYMTAB 与 DYNSYM 合并）。
+
+#### `ElfCodec`（类型）
+
+```cpp
+class ElfCodec final {
+```
+
+ELF 解析。
+
+#### `ElfCodec::MaximumSections`（字段）
+
+```cpp
+static constexpr SizeType MaximumSections = 10000
+```
+
+节数量上限。
+
+#### `ElfCodec::MaximumSymbols`（字段）
+
+```cpp
+static constexpr SizeType MaximumSymbols = 1000000
+```
+
+符号数量上限。
+
+#### `ElfCodec::ElfCodec`（方法）
+
+```cpp
+ElfCodec()
+```
+
+构造 `ElfCodec`：按参数初始化实例。
+
+#### `ElfCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, ElfFile& file)
+```
+
+解析 ELF 文件。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `file`：输出；失败时保持原值。
+- 返回：头部、节表与符号表都合法时返回 true。
+## ASL/Formats/EnvFile.h
+
+#### `EnvFileOptions`（类型）
+
+```cpp
+struct EnvFileOptions final {
+```
+
+dotenv 解析与写出的策略。
+
+#### `EnvFileOptions::AllowExportPrefix`（字段）
+
+```cpp
+bool AllowExportPrefix = true
+```
+
+是否接受行首的 "export " 前缀。
+
+#### `EnvFileOptions::AllowComments`（字段）
+
+```cpp
+bool AllowComments = true
+```
+
+是否跳过以 '#' 开头的整行注释。
+
+#### `EnvFileOptions::AllowInlineComments`（字段）
+
+```cpp
+bool AllowInlineComments = true
+```
+
+是否解析未引号值中的行尾注释（要求 '#' 前有空白）。
+
+#### `EnvFileOptions::ExpandVariables`（字段）
+
+```cpp
+bool ExpandVariables = true
+```
+
+是否展开双引号值中的 $VAR 与 ${VAR}。
+
+#### `EnvFileOptions::KeepUndefinedVariables`（字段）
+
+```cpp
+bool KeepUndefinedVariables = false
+```
+
+变量未定义时是否保留原始文本；为 false 时替换为空串。
+
+#### `EnvFileOptions::AllowDuplicateKeys`（字段）
+
+```cpp
+bool AllowDuplicateKeys = true
+```
+
+遇到重复键时是否允许后者覆盖前者。
+
+#### `EnvFileOptions::String`（方法）
+
+```cpp
+String LineEnding = String("\n")
+```
+
+写出时使用的行尾。
+
+#### `EnvDocument`（类型）
+
+```cpp
+class EnvDocument final {
+```
+
+一份 dotenv 文档：按键保存最终值，可解析、修改、重新序列化。
+
+- 说明：变量展开按出现顺序进行，因此后定义的变量不会影响前面的值；这样同一份文件 无论从第一行读到最后一行，还是逐条写入，结果都一致。
+#### `EnvDocument::EnvDocument`（方法）
+
+```cpp
+explicit EnvDocument(EnvFileOptions options = EnvFileOptions()) : options_(options)
+```
+
+构造空文档。
+
+- 参数 `options`：解析与写出策略。
+#### `EnvDocument::Parse`（方法）
+
+```cpp
+bool Parse(const String& text, String& error)
+```
+
+解析 .env 文本。
+
+- 参数 `text`：完整文件内容。
+- 参数 `error`：失败原因；成功时清空。
+- 返回：成功返回 true；失败时文档清空。
+- 说明：键名只允许字母、数字与下划线；这不是苛求——shell 的环境变量本来就不能 包含空格或等号，接受它们只会生成无法被任何进程使用的键。
+#### `EnvDocument::Serialize`（方法）
+
+```cpp
+String Serialize() const
+```
+
+序列化为 .env 文本。
+
+- 返回：按键首次出现顺序写出的内容。
+#### `EnvDocument::Contains`（方法）
+
+```cpp
+bool Contains(const String& key) const noexcept
+```
+
+判断键是否存在。
+
+- 参数 `key`：键名。
+- 返回：存在返回 true。
+#### `EnvDocument::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+取得键数量。
+
+- 返回：文档中的键个数。
+#### `EnvDocument::Get`（方法）
+
+```cpp
+String Get(const String& key, const String& defaultValue = String()) const noexcept
+```
+
+按键名读取值。
+
+- 参数 `key`：键名。
+- 参数 `defaultValue`：缺失时返回的值。
+- 返回：找到返回值，否则返回默认值。
+#### `EnvDocument::KeyAt`（方法）
+
+```cpp
+String KeyAt(SizeType index) const noexcept
+```
+
+取得第 index 个键名。
+
+- 参数 `index`：键序号。
+- 返回：键名；越界返回空串。
+#### `EnvDocument::Set`（方法）
+
+```cpp
+bool Set(const String& key, const String& value)
+```
+
+设置键值；键不存在时追加。
+
+- 参数 `key`：键名，不能为空且只能含字母、数字与下划线。
+- 参数 `value`：值。
+- 返回：成功返回 true；键名非法返回 false。
+#### `EnvDocument::Remove`（方法）
+
+```cpp
+bool Remove(const String& key)
+```
+
+删除一个键。
+
+- 参数 `key`：键名。
+- 返回：删除成功返回 true；不存在返回 false。
+#### `EnvDocument::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空文档。
+
+## ASL/Formats/FlacMetadata.h
+
+#### `FlacStreamInfo`（类型）
+
+```cpp
+struct FlacStreamInfo final {
+```
+
+STREAMINFO 内容。
+
+#### `FlacStreamInfo::MinBlockSize`（字段）
+
+```cpp
+UInt32 MinBlockSize
+```
+
+最小编码块样本数。
+
+#### `FlacStreamInfo::MaxBlockSize`（字段）
+
+```cpp
+UInt32 MaxBlockSize
+```
+
+最大编码块样本数。
+
+#### `FlacStreamInfo::MinFrameSize`（字段）
+
+```cpp
+UInt32 MinFrameSize
+```
+
+最小帧字节数（0 表示未知）。
+
+#### `FlacStreamInfo::MaxFrameSize`（字段）
+
+```cpp
+UInt32 MaxFrameSize
+```
+
+最大帧字节数（0 表示未知）。
+
+#### `FlacStreamInfo::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率。
+
+#### `FlacStreamInfo::Channels`（字段）
+
+```cpp
+UInt8 Channels
+```
+
+通道数（1..8）。
+
+#### `FlacStreamInfo::BitsPerSample`（字段）
+
+```cpp
+UInt8 BitsPerSample
+```
+
+位深（4..32）。
+
+#### `FlacStreamInfo::TotalSamples`（字段）
+
+```cpp
+UInt64 TotalSamples
+```
+
+总样本数（0 表示未知）。
+
+#### `FlacStreamInfo::Md5`（字段）
+
+```cpp
+UInt8 Md5[16] = {}
+```
+
+未编码音频的 MD5。
+
+#### `FlacComment`（类型）
+
+```cpp
+struct FlacComment final {
+```
+
+Vorbis 注释块。
+
+#### `FlacComment::Vendor`（字段）
+
+```cpp
+std::string Vendor
+```
+
+厂商字符串。
+
+#### `FlacComment::Entries`（字段）
+
+```cpp
+std::vector<std::string> Entries
+```
+
+条目（形如 KEY=value，原样保存）。
+
+#### `FlacPicture`（类型）
+
+```cpp
+struct FlacPicture final {
+```
+
+PICTURE 块。
+
+#### `FlacPicture::Type`（字段）
+
+```cpp
+UInt32 Type
+```
+
+图片类型。
+
+#### `FlacPicture::MimeType`（字段）
+
+```cpp
+std::string MimeType
+```
+
+MIME 类型。
+
+#### `FlacPicture::Description`（字段）
+
+```cpp
+std::string Description
+```
+
+描述。
+
+#### `FlacPicture::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+宽。
+
+#### `FlacPicture::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+高。
+
+#### `FlacPicture::Depth`（字段）
+
+```cpp
+UInt32 Depth
+```
+
+颜色深度。
+
+#### `FlacPicture::Colors`（字段）
+
+```cpp
+UInt32 Colors
+```
+
+调色板颜色数。
+
+#### `FlacPicture::Data`（字段）
+
+```cpp
+std::vector<UInt8> Data
+```
+
+图片二进制数据。
+
+#### `FlacMetadata`（类型）
+
+```cpp
+struct FlacMetadata final {
+```
+
+解析后的 FLAC 元数据。
+
+#### `FlacMetadata::HasStreamInfo`（字段）
+
+```cpp
+bool HasStreamInfo = false
+```
+
+是否已解析 STREAMINFO。
+
+#### `FlacMetadata::StreamInfo`（字段）
+
+```cpp
+FlacStreamInfo StreamInfo
+```
+
+STREAMINFO。
+
+#### `FlacMetadata::Comments`（字段）
+
+```cpp
+std::vector<FlacComment> Comments
+```
+
+注释块。
+
+#### `FlacMetadata::Pictures`（字段）
+
+```cpp
+std::vector<FlacPicture> Pictures
+```
+
+图片块。
+
+#### `FlacMetadata::AudioOffset`（字段）
+
+```cpp
+SizeType AudioOffset
+```
+
+第一帧音频的偏移。
+
+#### `FlacCodec`（类型）
+
+```cpp
+class FlacCodec final {
+```
+
+FLAC 元数据解析。
+
+#### `FlacCodec::MaximumBlocks`（字段）
+
+```cpp
+static constexpr SizeType MaximumBlocks = 128
+```
+
+元数据块数量上限。
+
+#### `FlacCodec::MaximumComments`（字段）
+
+```cpp
+static constexpr SizeType MaximumComments = 100000
+```
+
+单个注释块的条目上限。
+
+#### `FlacCodec::MaximumPictures`（字段）
+
+```cpp
+static constexpr SizeType MaximumPictures = 256
+```
+
+图片块数量上限。
+
+#### `FlacCodec::FlacCodec`（方法）
+
+```cpp
+FlacCodec()
+```
+
+构造 `FlacCodec`：按参数初始化实例。
+
+#### `FlacCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, FlacMetadata& metadata)
+```
+
+解析一个 FLAC 文件的元数据。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `metadata`：输出；失败时保持原值。
+- 返回：魔数、块链与各块内容都合法时返回 true。
+## ASL/Formats/GlbFile.h
+
+#### `GlbFile`（类型）
+
+```cpp
+struct GlbFile final {
+```
+
+一个 GLB 容器。
+
+#### `GlbFile::Json`（字段）
+
+```cpp
+std::string Json
+```
+
+JSON 文本（已去掉尾部填充）。
+
+#### `GlbFile::Binary`（字段）
+
+```cpp
+std::vector<UInt8> Binary
+```
+
+BIN 数据（含块内补齐的零字节；无 BIN 块时为空）。
+
+#### `GlbFile::HasBinary`（字段）
+
+```cpp
+bool HasBinary = false
+```
+
+是否存在 BIN 块。
+
+#### `GlbCodec`（类型）
+
+```cpp
+class GlbCodec final {
+```
+
+GLB 解析与写出。
+
+#### `GlbCodec::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 12
+```
+
+头部长度。
+
+#### `GlbCodec::ChunkHeaderSize`（字段）
+
+```cpp
+static constexpr SizeType ChunkHeaderSize = 8
+```
+
+块头长度。
+
+#### `GlbCodec::Magic`（字段）
+
+```cpp
+static constexpr UInt32 Magic = 0x46546C67u
+```
+
+魔数（小端）。
+
+#### `GlbCodec::JsonType`（字段）
+
+```cpp
+static constexpr UInt32 JsonType = 0x4E4F534Au
+```
+
+JSON 块类型（小端）。
+
+#### `GlbCodec::BinType`（字段）
+
+```cpp
+static constexpr UInt32 BinType = 0x004E4942u
+```
+
+BIN 块类型（小端）。
+
+#### `GlbCodec::GlbCodec`（方法）
+
+```cpp
+GlbCodec()
+```
+
+构造 `GlbCodec`：按参数初始化实例。
+
+#### `GlbCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, GlbFile& file)
+```
+
+解析一个 GLB 文件。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `file`：输出；失败时保持原值。
+- 返回：头、块顺序与边界都合法时返回 true。
+#### `GlbCodec::Write`（方法）
+
+```cpp
+static bool Write(const GlbFile& file, std::vector<UInt8>& output)
+```
+
+写出一个 GLB 文件。
+
+- 参数 `file`：容器内容。
+- 参数 `output`：输出字节（覆盖旧内容）。
+- 返回：JSON 与长度都合法时返回 true。
+## ASL/Formats/ICalendar.h
+
+#### `RecurrenceFrequency`（类型）
+
+```cpp
+enum class RecurrenceFrequency : UInt8 {
+```
+
+RRULE 的 FREQ（RFC 5545 §3.3.10）；枚举顺序即"周期从细到粗"。
+
+#### `Secondly`（枚举值）
+
+```cpp
+Secondly = 0
+```
+
+每秒一次。
+
+#### `Minutely`（枚举值）
+
+```cpp
+Minutely = 1
+```
+
+每分钟一次。
+
+#### `Hourly`（枚举值）
+
+```cpp
+Hourly = 2
+```
+
+每小时一次。
+
+#### `Daily`（枚举值）
+
+```cpp
+Daily = 3
+```
+
+每天一次。
+
+#### `Weekly`（枚举值）
+
+```cpp
+Weekly = 4
+```
+
+每周一次（以 WKST 为周起点）。
+
+#### `Monthly`（枚举值）
+
+```cpp
+Monthly = 5
+```
+
+每月一次。
+
+#### `Yearly`（枚举值）
+
+```cpp
+Yearly = 6
+```
+
+每年一次。
+
+#### `IcalToUpper`（方法）
+
+```cpp
+inline char IcalToUpper(char value) noexcept
+```
+
+ASCII 转大写（只处理 a-z，其余原样返回）。
+
+- 参数 `value`：输入字符。
+- 返回：大写字符。
+#### `IcalFloorDiv`（方法）
+
+```cpp
+inline Int64 IcalFloorDiv(Int64 value, Int64 divisor) noexcept
+```
+
+向下取整的整数除法（负数区间同样正确）。
+
+- 参数 `value`：被除数。
+- 参数 `divisor`：除数，调用方保证非零。
+- 返回：向下取整的商。
+#### `IcalFloorMod`（方法）
+
+```cpp
+inline Int64 IcalFloorMod(Int64 value, Int64 divisor) noexcept
+```
+
+向下取整的整数取模（结果符号与除数一致）。
+
+- 参数 `value`：被除数。
+- 参数 `divisor`：除数，调用方保证非零。
+- 返回：落在 [0, divisor) 的余数。
+#### `IcalEqualsIgnoreCase`（方法）
+
+```cpp
+inline bool IcalEqualsIgnoreCase(StringView left, StringView right) noexcept
+```
+
+两个字符视图是否忽略 ASCII 大小写相等。
+
+- 参数 `left`：左操作数。
+- 参数 `right`：右操作数。
+- 返回：相等时为 true。
+#### `IcalStartsWithIgnoreCase`（方法）
+
+```cpp
+inline bool IcalStartsWithIgnoreCase(StringView text, const char* prefix) noexcept
+```
+
+字符视图是否以给定的大写字面量为前缀（忽略大小写）。
+
+- 参数 `text`：输入文本。
+- 参数 `prefix`：C 字符串前缀，必须全大写。
+- 返回：是前缀时为 true。
+#### `IcalConcat`（方法）
+
+```cpp
+inline String IcalConcat(StringView left, StringView right)
+```
+
+把两个视图拼成一个新字符串（String 之间没有便捷的 + 重载可用时使用）。
+
+- 参数 `left`：前缀。
+- 参数 `right`：后缀。
+- 返回：拼接结果。
+#### `IcalConcat`（方法）
+
+```cpp
+inline String IcalConcat(StringView first, StringView second, StringView third)
+```
+
+把三个视图依次拼成一个新字符串。
+
+- 参数 `first`：第一段。
+- 参数 `second`：第二段。
+- 参数 `third`：第三段。
+- 返回：拼接结果。
+#### `IcalParseInteger`（方法）
+
+```cpp
+inline bool IcalParseInteger(StringView text, Int32 minimum, Int32 maximum, Int32& value) noexcept
+```
+
+解析带可选符号的十进制整数并做区间校验。非数字与越界合并为同一种失败， 由调用方在 error 里补上允许范围，避免为错误分类引入枚举。
+
+- 参数 `text`：待解析文本（不允许首尾空白，调用方先 Trim）。
+- 参数 `minimum`：允许的最小值。
+- 参数 `maximum`：允许的最大值。
+- 参数 `value`：输出数值，仅成功时写入。
+- 返回：成功时为 true。
+#### `IcalParseWeekdayName`（方法）
+
+```cpp
+inline bool IcalParseWeekdayName(StringView text, Time::DayOfWeek& day) noexcept
+```
+
+两字母星期名（SU/MO/TU/WE/TH/FR/SA）转 DayOfWeek，忽略大小写。
+
+- 参数 `text`：长度必须恰好为 2 的视图。
+- 参数 `day`：输出的星期。
+- 返回：识别成功时为 true。
+#### `IcalWeekdayName`（方法）
+
+```cpp
+inline const char* IcalWeekdayName(Time::DayOfWeek day) noexcept
+```
+
+把 DayOfWeek 写成两字母大写名。
+
+- 参数 `day`：星期。
+- 返回：静态存储的两字符名称（越界时回退为 MO）。
+#### `IcalWeekdayIndex`（方法）
+
+```cpp
+inline Int32 IcalWeekdayIndex(Int64 dayNumber) noexcept
+```
+
+日号（自 1970-01-01 起的天数）转星期索引（星期日 = 0）。
+
+- 参数 `dayNumber`：日号。
+- 返回：0..6，星期日为 0。
+#### `IcalYearLength`（方法）
+
+```cpp
+inline Int64 IcalYearLength(Int64 year) noexcept
+```
+
+某公历年有多少天（365 或 366）。
+
+- 参数 `year`：公历年。
+- 返回：365 或 366。
+#### `IcalFirstWeekStart`（方法）
+
+```cpp
+inline Int64 IcalFirstWeekStart(Int64 year, Int32 weekStart) noexcept
+```
+
+某年按 计的"第 1 周"起始日号：第 1 周是包含至少 4 天本年日期的那个周（ISO 8601 规则的 WKST 通用化）。
+
+- 参数 `year`：公历年。
+- 参数 `weekStart`：周首日索引（星期日 = 0）。
+- 返回：第 1 周首日的日号，可能落在上一年。
+#### `IcalWeeksInYear`（方法）
+
+```cpp
+inline Int32 IcalWeeksInYear(Int64 year, Int32 weekStart) noexcept
+```
+
+某年按给定周首日计的总周数（52 或 53）。
+
+- 参数 `year`：公历年。
+- 参数 `weekStart`：周首日索引（星期日 = 0）。
+- 返回：该年的周总数。
+#### `IcalWeekInfo`（方法）
+
+```cpp
+inline void IcalWeekInfo(Int64 dayNumber, Int32 weekStart, Int64& weekYear, Int32& weekNumber) noexcept
+```
+
+求日号所属的"周编号年 + 周序号"。跨年周按归属规则折算：1 月初可能属于上一年 的最后一周，12 月末可能属于下一年的第 1 周。
+
+- 参数 `dayNumber`：日号。
+- 参数 `weekStart`：周首日索引（星期日 = 0）。
+- 参数 `weekYear`：输出周编号所属年份。
+- 参数 `weekNumber`：输出周序号（1 起）。
+#### `IcalContainsValue`（方法）
+
+```cpp
+inline bool IcalContainsValue(const Collections::List<Int32>& values, Int32 target) noexcept
+```
+
+整数列表是否包含某个值（列表规模只有个位到几十个元素，线性扫描最快）。
+
+- 参数 `values`：待搜索列表。
+- 参数 `target`：目标值。
+- 返回：包含时为 true。
+#### `IcalNormalizeValues`（方法）
+
+```cpp
+inline void IcalNormalizeValues(Collections::List<Int32>& values)
+```
+
+升序排序并去重（RFC 的 BY* 列表是集合，顺序与重复都不承载语义）。
+
+- 参数 `values`：原地修改的列表。
+#### `IcalAppendPadded2`（方法）
+
+```cpp
+inline void IcalAppendPadded2(StringBuilder& builder, Int64 value)
+```
+
+向构建器追加两位零填充的十进制数（0..99，越界时钳位）。
+
+- 参数 `builder`：目标构建器。
+- 参数 `value`：数值。
+#### `IcalParseDateTimeValue`（方法）
+
+```cpp
+inline bool IcalParseDateTimeValue(StringView text, Time::DateTime& value, bool& dateOnly) noexcept
+```
+
+解析 RFC 5545 的 DATE / DATE-TIME 字面量：`yyyymmdd`、 `yyyymmddThhmmss`、`yyyymmddThhmmssZ`。不接受小数秒与 ±hhmm 偏移 （本模块不做时区换算）。
+
+- 参数 `text`：待解析文本（已裁剪空白）。
+- 参数 `value`：输出时间点；带 Z 时 Kind 置为 Utc，否则 Unspecified。
+- 参数 `dateOnly`：输出：原文是否只有日期部分。
+- 返回：成功时为 true。
+#### `IcalFormatDateTimeValue`（方法）
+
+```cpp
+inline String IcalFormatDateTimeValue(const Time::DateTime& value, bool dateOnly, bool utc)
+```
+
+把时间点写成 RFC 5545 的 DATE / DATE-TIME 字面量。
+
+- 参数 `value`：时间点。
+- 参数 `dateOnly`：只写日期部分。
+- 参数 `utc`：追加 Z 后缀（仅 DATE-TIME 有意义）。
+- 返回：8 或 15/16 个字符的文本。
+#### `IcalParseDurationValue`（方法）
+
+```cpp
+inline bool IcalParseDurationValue(StringView text, Time::TimeSpan& value) noexcept
+```
+
+解析 RFC 5545 的 dur-value（DURATION 的属性值）：`P[n]W`、 `P[n]D[T[n]H[n]M[n]S]`、`PT[n]H[n]M[n]S`，允许前导 + / -。 不接受小数秒（dur-value 没有小数），也不接受字段乱序或重复。
+
+- 参数 `text`：待解析文本（已裁剪空白）。
+- 参数 `value`：输出时长（负号体现在 tick 符号上）。
+- 返回：成功时为 true。
+#### `IcalFormatDurationValue`（方法）
+
+```cpp
+inline String IcalFormatDurationValue(Time::TimeSpan value)
+```
+
+把时长写成 RFC 5545 的 dur-value（秒以下 tick 被丢弃，格式不含小数秒）。
+
+- 参数 `value`：时长。
+- 返回：形如 `P1DT2H30M` 的文本；零时长为 `PT0S`。
+#### `IcalUnescapeText`（方法）
+
+```cpp
+inline String IcalUnescapeText(StringView text)
+```
+
+反解 RFC 5545 TEXT 值的转义：`\n` `\N` `\,` `\;` `\\`。 未识别的转义序列按原文保留（对损坏输入保持宽容，不丢字节）。
+
+- 参数 `text`：原样文本。
+- 返回：反转义后的文本。
+#### `IcalEscapeText`（方法）
+
+```cpp
+inline String IcalEscapeText(StringView text)
+```
+
+把文本按 RFC 5545 TEXT 规则转义。
+
+- 参数 `text`：原始文本。
+- 返回：转义后的文本（CR 被丢弃，换行写成 `\n`）。
+#### `IcalLogicalLine`（类型）
+
+```cpp
+struct IcalLogicalLine final {
+```
+
+一条展开后的逻辑行（折行已拼接）及其在原文里的起始行号。
+
+#### `IcalLogicalLine::Text`（字段）
+
+```cpp
+String Text
+```
+
+拼接后的整行内容（不含行尾）。
+
+#### `IcalLogicalLine::LineNumber`（字段）
+
+```cpp
+Int32 LineNumber = 1
+```
+
+该逻辑行首个物理行的行号（1 起），用于报错定位。
+
+#### `IcalUnfoldLines`（方法）
+
+```cpp
+inline void IcalUnfoldLines(const String& text, Collections::List<IcalLogicalLine>& lines)
+```
+
+把 .ics 文本切成逻辑行：识别并拼接 RFC 5545 折行（以空格或 TAB 开头的物理行 续到上一行），跳过空物理行，容忍 UTF-8 BOM 与只有 LF 的行尾。行号按物理行计。
+
+- 参数 `text`：完整文件内容。
+- 参数 `lines`：输出逻辑行列表；进入时先被清空。
+#### `IcalUtf8Length`（方法）
+
+```cpp
+inline SizeType IcalUtf8Length(UInt8 lead) noexcept
+```
+
+UTF-8 首字节对应的码点字节数（1..4）；非法首字节按 1 处理。
+
+- 参数 `lead`：首字节。
+- 返回：1..4。
+#### `IcalAppendFoldedLine`（方法）
+
+```cpp
+inline void IcalAppendFoldedLine(StringBuilder& builder, StringView line)
+```
+
+追加一行并做 RFC 5545 折行：物理行不超过 75 个八位组（不含 CRLF），续行以单个 空格开头，绝不在多字节 UTF-8 序列中间断开。
+
+- 参数 `builder`：目标构建器。
+- 参数 `line`：逻辑行内容（不含行尾）。
+#### `IcalSplitProperty`（方法）
+
+```cpp
+inline bool IcalSplitProperty(StringView line, StringView& name, StringView& parameters, StringView& value) noexcept
+```
+
+把一行拆成"属性名 / 参数串 / 属性值"。分隔冒号取第一个不在双引号内的冒号； 参数串是属性名之后、冒号之前的那一段（可能为空）。
+
+- 参数 `line`：逻辑行。
+- 参数 `name`：输出属性名视图。
+- 参数 `parameters`：输出参数串视图（不含分号）。
+- 参数 `value`：输出属性值视图。
+- 返回：存在未加引号的冒号且属性名非空时为 true。
+#### `IcalFindParameter`（方法）
+
+```cpp
+inline bool IcalFindParameter(StringView parameters, const char* name, StringView& value) noexcept
+```
+
+在参数串里按名字查找参数值（忽略大小写、跳过引号内的分隔符），多值参数取第一项。
+
+- 参数 `parameters`：参数串（形如 `A=1;B=2`）。
+- 参数 `name`：要查找的参数名（大写）。
+- 参数 `value`：输出参数值视图。
+- 返回：找到时为 true。
+#### `IcalLineError`（方法）
+
+```cpp
+inline String IcalLineError(Int32 lineNumber, StringView message)
+```
+
+构造"第 N 行：原因"格式的错误文本。
+
+- 参数 `lineNumber`：行号（1 起）。
+- 参数 `message`：错误描述。
+- 返回：拼好的错误文本。
+#### `IcalFrequencyName`（方法）
+
+```cpp
+inline const char* IcalFrequencyName(RecurrenceFrequency frequency) noexcept
+```
+
+频率名（大写，用于序列化与错误信息）。
+
+- 参数 `frequency`：频率。
+- 返回：静态存储的名称；越界值回退为 DAILY。
+#### `RecurrenceWeekday`（类型）
+
+```cpp
+struct RecurrenceWeekday final {
+```
+
+BYDAY 的一项：星期几，外加可选的第 n 个（`-1FR` = 当月最后一个星期五）。
+
+#### `RecurrenceWeekday::Ordinal`（字段）
+
+```cpp
+Int32 Ordinal
+```
+
+序号：0 表示无前缀，正数表示第 n 个，负数表示倒数第 n 个。
+
+#### `RecurrenceWeekday::Day`（字段）
+
+```cpp
+Time::DayOfWeek Day = Time::DayOfWeek::Monday
+```
+
+星期几。
+
+#### `RecurrenceOptions`（类型）
+
+```cpp
+struct RecurrenceOptions final {
+```
+
+RRULE 解析与展开的行为选项。默认值与 RFC 的推荐值一致，只在需要收紧/放宽迭代预算 时才需要改。
+
+#### `RecurrenceOptions::DefaultWeekStart`（字段）
+
+```cpp
+Time::DayOfWeek DefaultWeekStart = Time::DayOfWeek::Monday
+```
+
+未给出 WKST 时使用的周首日；RFC 5545 的推荐值是 MO。
+
+#### `RecurrenceOptions::MaxDayVisits`（字段）
+
+```cpp
+Int32 MaxDayVisits = 200000
+```
+
+日期级枚举允许访问的最大天数，超过即判定"规则无解或过于稀疏"。
+
+#### `RecurrenceOptions::MaxInstantSteps`（字段）
+
+```cpp
+Int32 MaxInstantSteps = 500000
+```
+
+HOURLY/MINUTELY/SECONDLY 允许的最大步进次数，超过即判定"规则无解"。
+
+#### `RecurrenceOptions::MaxPeriods`（字段）
+
+```cpp
+Int32 MaxPeriods = 4000000
+```
+
+允许推进的最大期间数（日/周/月/年），兜住"整段早于窗口"的空转。
+
+#### `RRule`（类型）
+
+```cpp
+struct RRule final {
+```
+
+一条 RRULE 属性值的解析结果（纯数据）。解析入口是 `RRule::TryParse`， 展开引擎是 `RecurrenceRule`。
+
+#### `RRule::Frequency`（字段）
+
+```cpp
+RecurrenceFrequency Frequency = RecurrenceFrequency::Daily
+```
+
+FREQ；`HasFrequency` 为假时该值没有意义。
+
+#### `RRule::HasFrequency`（字段）
+
+```cpp
+bool HasFrequency = false
+```
+
+是否给出了 FREQ（RFC 要求必须有；缺 FREQ 的文本不可能解析成功）。
+
+#### `RRule::Interval`（字段）
+
+```cpp
+Int32 Interval = 1
+```
+
+INTERVAL，默认 1（每个周期都命中）。
+
+#### `RRule::Count`（字段）
+
+```cpp
+Int32 Count
+```
+
+COUNT（实例总数，从 DTSTART 起算且含 DTSTART）；0 表示未给出。
+
+#### `RRule::HasUntil`（字段）
+
+```cpp
+bool HasUntil = false
+```
+
+是否给出了 UNTIL。
+
+#### `RRule::UntilIsDateOnly`（字段）
+
+```cpp
+bool UntilIsDateOnly = false
+```
+
+UNTIL 是否为纯日期形式（影响回写，不影响比较：边界始终闭区间）。
+
+#### `RRule::WeekStart`（字段）
+
+```cpp
+Time::DayOfWeek WeekStart = Time::DayOfWeek::Monday
+```
+
+WKST 的取值；`HasWeekStart` 为假时用 RecurrenceOptions 的默认值。
+
+#### `RRule::HasWeekStart`（字段）
+
+```cpp
+bool HasWeekStart = false
+```
+
+是否显式给出了 WKST（影响 ToString 的回写）。
+
+#### `RRule::ByMonth`（字段）
+
+```cpp
+Collections::List<Int32> ByMonth
+```
+
+BYMONTH：1..12 的升序去重列表。
+
+#### `RRule::ByWeekNo`（字段）
+
+```cpp
+Collections::List<Int32> ByWeekNo
+```
+
+BYWEEKNO：±1..53 的升序去重列表（负数自年末倒数）。
+
+#### `RRule::ByYearDay`（字段）
+
+```cpp
+Collections::List<Int32> ByYearDay
+```
+
+BYYEARDAY：±1..366 的升序去重列表（负数自年末倒数）。
+
+#### `RRule::ByMonthDay`（字段）
+
+```cpp
+Collections::List<Int32> ByMonthDay
+```
+
+BYMONTHDAY：±1..31 的升序去重列表（负数自月末倒数）。
+
+#### `RRule::ByDay`（字段）
+
+```cpp
+Collections::List<RecurrenceWeekday> ByDay
+```
+
+BYDAY：保序去重的星期列表，可带 ±n 序号。
+
+#### `RRule::ByHour`（字段）
+
+```cpp
+Collections::List<Int32> ByHour
+```
+
+BYHOUR：0..23 的升序去重列表。
+
+#### `RRule::ByMinute`（字段）
+
+```cpp
+Collections::List<Int32> ByMinute
+```
+
+BYMINUTE：0..59 的升序去重列表。
+
+#### `RRule::BySecond`（字段）
+
+```cpp
+Collections::List<Int32> BySecond
+```
+
+BYSECOND：0..59 的升序去重列表（闰秒 60 被拒绝）。
+
+#### `RRule::BySetPos`（字段）
+
+```cpp
+Collections::List<Int32> BySetPos
+```
+
+BYSETPOS：±1..366 的升序去重列表。
+
+#### `RRule::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, RRule& out, String& error)
+```
+
+用默认选项解析 RRULE 属性值。
+
+- 参数 `text`：属性值，允许带 `RRULE:` 前缀与首尾空白。
+- 参数 `out`：解析结果；失败时保持原值。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：成功时为 true。
+#### `RRule::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, const RecurrenceOptions& options, RRule& out, String& error)
+```
+
+按 RFC 5545 §3.3.10 解析 RRULE 属性值。部件名与取值都忽略大小写；未知部件、 与 FREQ 冲突的组合、越界取值、范围写法一律报错而不忽略。
+
+- 参数 `text`：属性值，允许带 `RRULE:` 前缀与首尾空白。
+- 参数 `options`：行为选项（此处只用默认周首日）。
+- 参数 `out`：解析结果；失败时保持原值。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：成功时为 true。
+#### `RRule::HasOrdinalByDay`（方法）
+
+```cpp
+bool HasOrdinalByDay() const noexcept
+```
+
+列表里是否存在带序号的 BYDAY 项（`2TU`、`-1FR` 之类）。
+
+- 返回：存在时为 true。
+#### `RRule::HasPlainByDay`（方法）
+
+```cpp
+bool HasPlainByDay() const noexcept
+```
+
+列表里是否存在不带序号的 BYDAY 项（`MO`、`FR` 之类）。
+
+- 返回：存在时为 true。
+#### `RRule::HasByPart`（方法）
+
+```cpp
+bool HasByPart() const noexcept
+```
+
+是否给出了任何一个 BY* 部件（BYSETPOS 除外）。
+
+- 返回：至少存在一个过滤/展开部件时为 true。
+#### `RRule::ToString`（方法）
+
+```cpp
+String ToString() const
+```
+
+把解析结果按 RFC 5545 的规范顺序重写成 RRULE 属性值。
+
+- 返回：形如 `FREQ=MONTHLY;INTERVAL=2;BYDAY=-1FR` 的文本。
+#### `RecurrenceRule`（类型）
+
+```cpp
+class RecurrenceRule final {
+```
+
+展开引擎：DTSTART + RRULE → 一串时间点。值语义，构造后只读。
+
+- 说明：展开永远从 DTSTART 起算（COUNT 也从 DTSTART 起算并含 DTSTART 本身）。未给出 COUNT 时整段早于窗口的期间被直接跳过，因此"窗口在很久以后"不会变慢；给出 COUNT 时不能 跳（被跳过的实例同样占用 COUNT 配额），此时按步枚举。
+#### `RecurrenceRule::RecurrenceRule`（方法）
+
+```cpp
+RecurrenceRule() noexcept
+```
+
+构造空规则（未成功调用 TryParse 前展开会失败）。
+
+#### `RecurrenceRule::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView rrule, const Time::DateTime& dtStart, RecurrenceRule& out, String& error)
+```
+
+用默认选项解析 `RRULE` 属性值并绑定 DTSTART。DTSTART 的亚秒部分被丢弃 （RRULE 的精度到秒）。失败时不修改 。
+
+- 参数 `rrule`：RRULE 属性值，允许带 `RRULE:` 前缀与首尾空白。
+- 参数 `dtStart`：DTSTART，作为 COUNT 起点与产出下界。
+- 参数 `out`：输出规则。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：成功时为 true。
+#### `RecurrenceRule::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView rrule, const Time::DateTime& dtStart, const RecurrenceOptions& options, RecurrenceRule& out, String& error)
+```
+
+按给定选项解析 `RRULE` 属性值并绑定 DTSTART。
+
+- 参数 `rrule`：RRULE 属性值。
+- 参数 `dtStart`：DTSTART。
+- 参数 `options`：解析与迭代预算选项。
+- 参数 `out`：输出规则；失败时保持原值。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：成功时为 true。
+#### `RecurrenceRule::Rule`（方法）
+
+```cpp
+const RRule& Rule() const noexcept
+```
+
+解析得到的 RRULE（未解析时是全零值）。
+
+- 返回：规则常量引用。
+#### `RecurrenceRule::Start`（方法）
+
+```cpp
+const Time::DateTime& Start() const noexcept
+```
+
+绑定的 DTSTART（已截断到秒）。
+
+- 返回：时间点常量引用。
+#### `RecurrenceRule::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+是否已成功解析（未解析的规则不能展开）。
+
+- 返回：可展开时为 true。
+#### `RecurrenceRule::Expand`（方法）
+
+```cpp
+Collections::List<Time::DateTime> Expand(const Time::DateTime& windowStart, const Time::DateTime& windowEnd, SizeType maxCount) const
+```
+
+取出窗口 .. （两端皆含） 内的全部实例，最多 条。
+
+- 参数 `windowStart`：窗口下界（含）。
+- 参数 `windowEnd`：窗口上界（含）。
+- 参数 `maxCount`：最多返回条数；0 表示返回空列表。
+- 返回：升序实例列表。预算耗尽或窗口非法时返回空列表——要区分"没有实例"与 "迭代超限"请改用 TryExpand。
+#### `RecurrenceRule::TryExpand`（方法）
+
+```cpp
+bool TryExpand(const Time::DateTime& windowStart, const Time::DateTime& windowEnd, SizeType maxCount, Collections::List<Time::DateTime>& out, String& error) const
+```
+
+带错误信息的 `Expand`。
+
+- 参数 `windowStart`：窗口下界（含）。
+- 参数 `windowEnd`：窗口上界（含）。
+- 参数 `maxCount`：最多返回条数；0 表示返回空列表。
+- 参数 `out`：输出列表；失败时被清空。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：成功时为 true。
+#### `RecurrenceRule::TryNext`（方法）
+
+```cpp
+bool TryNext(const Time::DateTime& after, Time::DateTime& next, String& error) const
+```
+
+严格晚于 的下一个实例。
+
+- 参数 `after`：起点（不含）。
+- 参数 `next`：输出实例；失败时保持原值。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：存在下一个实例时为 true；已过 UNTIL/COUNT 或超出迭代上限时为 false。
+#### `CalendarDateTime`（类型）
+
+```cpp
+struct CalendarDateTime final {
+```
+
+事件里的一个时间值：时间点 + 原文的写法标签（DATE / 浮动 / UTC）。保留标签是为了让 "解析 → 写出 → 再解析"完全等价。
+
+#### `CalendarDateTime::IsDateOnly`（字段）
+
+```cpp
+bool IsDateOnly = false
+```
+
+原文是纯日期（`DTSTART;VALUE=DATE:20260101` 或 `DTSTART:20260101`）。
+
+#### `CalendarDateTime::IsUtc`（字段）
+
+```cpp
+bool IsUtc = false
+```
+
+原文带 Z 后缀（UTC）。
+
+#### `CalendarDateTime::Equals`（方法）
+
+```cpp
+bool Equals(const CalendarDateTime& other) const noexcept
+```
+
+两个时间值是否等价（比较 tick 与两个写法标签）。
+
+- 参数 `other`：右操作数。
+- 返回：等价时为 true。
+#### `CalendarEvent`（类型）
+
+```cpp
+struct CalendarEvent final {
+```
+
+一个 VEVENT。只建模最常用的属性；其余属性（ATTENDEE/ORGANIZER/STATUS/EXDATE/…）在 解析时被忽略且不保留。
+
+#### `CalendarEvent::UID`（字段）
+
+```cpp
+String UID
+```
+
+UID 属性（TEXT，已反转义）；缺失时为空串。
+
+#### `CalendarEvent::HasStart`（字段）
+
+```cpp
+bool HasStart = false
+```
+
+是否给出了 DTSTART。
+
+#### `CalendarEvent::HasEnd`（字段）
+
+```cpp
+bool HasEnd = false
+```
+
+是否给出了 DTEND。
+
+#### `CalendarEvent::HasDuration`（字段）
+
+```cpp
+bool HasDuration = false
+```
+
+是否给出了 DURATION。
+
+#### `CalendarEvent::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+SUMMARY（TEXT，已反转义）。
+
+#### `CalendarEvent::Description`（字段）
+
+```cpp
+String Description
+```
+
+DESCRIPTION（TEXT，已反转义）。
+
+#### `CalendarEvent::Location`（字段）
+
+```cpp
+String Location
+```
+
+LOCATION（TEXT，已反转义）。
+
+#### `CalendarEvent::RRule`（字段）
+
+```cpp
+String RRule
+```
+
+第一条 RRULE 的属性值原文；没有时为空串。
+
+#### `CalendarEvent::RRules`（字段）
+
+```cpp
+Collections::List<String> RRules
+```
+
+全部 RRULE 的属性值原文，按出现顺序；`RRule` 是其中第一项。
+
+#### `CalendarEvent::HasRecurrence`（方法）
+
+```cpp
+bool HasRecurrence() const noexcept
+```
+
+是否存在任何递归规则。
+
+- 返回：`RRule` 非空时为 true。
+#### `CalendarEvent::Equals`（方法）
+
+```cpp
+bool Equals(const CalendarEvent& other) const noexcept
+```
+
+两个事件是否承载同样的信息。时间点只比较 tick（Kind 只是标签，本模块不做时区 换算），写法标签（DATE / UTC）与各文本字段逐项比较。
+
+- 参数 `other`：右操作数。
+- 返回：逐字段相等时为 true。
+#### `CalendarDocument`（类型）
+
+```cpp
+class CalendarDocument final {
+```
+
+一个 VCALENDAR 文档：版本、PRODID、CALSCALE 与事件列表。
+
+- 说明：解析对折行、LF 行尾、属性名大小写、未知属性都宽容；但对"需要时区信息才能正确表达" 的输入（TZID 参数）直接报错，对结构错误（BEGIN/END 不配对、END 与 BEGIN 名称不符、 VERSION 不是 2.0、DTEND 与 DURATION 同时出现、DTEND 早于 DTSTART）也报错。
+#### `CalendarDocument::CalendarDocument`（方法）
+
+```cpp
+CalendarDocument()
+```
+
+构造空文档（VERSION 预置为 2.0）。
+
+#### `CalendarDocument::Parse`（方法）
+
+```cpp
+bool Parse(const String& text, String& error)
+```
+
+解析 .ics 文本。成功时整体替换文档内容；失败时除 外不 修改任何已有状态（内部先解析到临时对象）。
+
+- 参数 `text`：完整文件内容（UTF-8 字节，允许 BOM 与只有 LF 的行尾）。
+- 参数 `error`：失败原因（带行号）；成功时被清空。
+- 返回：成功时为 true。
+#### `CalendarDocument::Serialize`（方法）
+
+```cpp
+String Serialize() const
+```
+
+序列化为 .ics 文本：CRLF 行尾、按 75 个八位组折行、TEXT 值转义、DATE 值补 `VALUE=DATE` 参数。
+
+- 返回：完整文件内容（以 CRLF 结尾）。
+#### `CalendarDocument::Events`（方法）
+
+```cpp
+Collections::List<CalendarEvent>& Events() noexcept
+```
+
+事件列表（可写，用于程序化构造文档）。
+
+- 返回：事件列表引用。
+#### `CalendarDocument::Events`（方法）
+
+```cpp
+const Collections::List<CalendarEvent>& Events() const noexcept
+```
+
+事件列表（只读）。
+
+- 返回：事件列表常量引用。
+#### `CalendarDocument::Version`（方法）
+
+```cpp
+const String& Version() const noexcept
+```
+
+VERSION 属性值（默认 2.0）。
+
+- 返回：版本文本。
+#### `CalendarDocument::ProductId`（方法）
+
+```cpp
+const String& ProductId() const noexcept
+```
+
+PRODID 属性值；为空时序列化会写入默认值。
+
+- 返回：PRODID 文本。
+#### `CalendarDocument::SetProductId`（方法）
+
+```cpp
+void SetProductId(StringView value)
+```
+
+设置 PRODID（序列化时写 `PRODID:` 行）。
+
+- 参数 `value`：新的 PRODID。
+#### `CalendarDocument::CalendarScale`（方法）
+
+```cpp
+const String& CalendarScale() const noexcept
+```
+
+CALSCALE 属性值（空串表示未给出，序列化时不写该行）。
+
+- 返回：CALSCALE 文本。
+#### `CalendarDocument::SetCalendarScale`（方法）
+
+```cpp
+void SetCalendarScale(StringView value)
+```
+
+设置 CALSCALE（例如 `GREGORIAN`）。
+
+- 参数 `value`：新的 CALSCALE。
+#### `CalendarDocument::HasTimeZoneDefinitions`（方法）
+
+```cpp
+bool HasTimeZoneDefinitions() const noexcept
+```
+
+文件里是否出现过 VTIMEZONE 组件（出现过也仍按浮动/UTC 处理）。
+
+- 返回：出现过时为 true。
+#### `CalendarDocument::Warnings`（方法）
+
+```cpp
+const Collections::List<String>& Warnings() const noexcept
+```
+
+上次 Parse 产生的非致命提示（忽略的组件、缺少 UID 等）。
+
+- 返回：提示列表。
+#### `CalendarDocument::ExpandEvent`（方法）
+
+```cpp
+static bool ExpandEvent(const CalendarEvent& event, const Time::DateTime& windowStart, const Time::DateTime& windowEnd, SizeType maxCount, Collections::List<Time::DateTime>& out, String& error)
+```
+
+展开一个事件的递归规则（要求 `event.HasStart`）。事件没有 RRULE 时返回 DTSTART 本身（若落在窗口内）。多条 RRULE 的并集会被合并、排序、去重。
+
+- 参数 `event`：事件。
+- 参数 `windowStart`：窗口下界（含）。
+- 参数 `windowEnd`：窗口上界（含）。
+- 参数 `maxCount`：最多返回条数。
+- 参数 `out`：输出列表；失败时被清空。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：成功时为 true（"窗口内没有实例"也返回 true）。
+## ASL/Formats/IccProfile.h
+
+#### `IccTag`（类型）
+
+```cpp
+struct IccTag final {
+```
+
+一个 ICC 标签索引项。
+
+#### `IccTag::Signature`（字段）
+
+```cpp
+std::string Signature
+```
+
+四字符签名。
+
+#### `IccTag::Offset`（字段）
+
+```cpp
+UInt32 Offset
+```
+
+数据偏移。
+
+#### `IccTag::Size`（字段）
+
+```cpp
+UInt32 Size
+```
+
+数据大小。
+
+#### `IccProfile`（类型）
+
+```cpp
+struct IccProfile final {
+```
+
+解析后的 ICC 配置文件。
+
+#### `IccProfile::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+版本原始值。
+
+#### `IccProfile::DeviceClass`（字段）
+
+```cpp
+std::string DeviceClass
+```
+
+设备类别（如 mntr）。
+
+#### `IccProfile::ColorSpace`（字段）
+
+```cpp
+std::string ColorSpace
+```
+
+数据色彩空间（如 RGB ）。
+
+#### `IccProfile::Pcs`（字段）
+
+```cpp
+std::string Pcs
+```
+
+PCS（如 XYZ ）。
+
+#### `IccProfile::RenderingIntent`（字段）
+
+```cpp
+UInt32 RenderingIntent
+```
+
+渲染意图原始值。
+
+#### `IccProfile::Illuminant`（字段）
+
+```cpp
+float Illuminant[3] = {0.0f, 0.0f, 0.0f}
+```
+
+D50 光源 XYZ。
+
+#### `IccProfile::Tags`（字段）
+
+```cpp
+std::vector<IccTag> Tags
+```
+
+标签索引。
+
+#### `IccCodec`（类型）
+
+```cpp
+class IccCodec final {
+```
+
+ICC 头与标签表解析。
+
+#### `IccCodec::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 128
+```
+
+头长度。
+
+#### `IccCodec::MaximumTags`（字段）
+
+```cpp
+static constexpr SizeType MaximumTags = 256
+```
+
+标签数量上限。
+
+#### `IccCodec::IccCodec`（方法）
+
+```cpp
+IccCodec()
+```
+
+构造 `IccCodec`：按参数初始化实例。
+
+#### `IccCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, IccProfile& profile)
+```
+
+解析 ICC 配置文件。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `profile`：输出；失败时保持原值。
+- 返回：头、签名与标签表都合法时返回 true。
+## ASL/Formats/Ini.h
+
+#### `IniOptions`（类型）
+
+```cpp
+struct IniOptions final {
+```
+
+INI 解析与写出的策略。
+
+#### `IniOptions::CaseInsensitiveSections`（字段）
+
+```cpp
+bool CaseInsensitiveSections = true
+```
+
+节名是否忽略 ASCII 大小写。
+
+#### `IniOptions::CaseInsensitiveKeys`（字段）
+
+```cpp
+bool CaseInsensitiveKeys = true
+```
+
+键名是否忽略 ASCII 大小写。
+
+#### `IniOptions::AllowComments`（字段）
+
+```cpp
+bool AllowComments = true
+```
+
+是否跳过以 ';' 或 '#' 开头的整行注释。
+
+#### `IniOptions::TrimWhitespace`（字段）
+
+```cpp
+bool TrimWhitespace = true
+```
+
+是否裁剪节名、键名与未引号值两端的空白。
+
+#### `IniOptions::AllowDuplicateKeys`（字段）
+
+```cpp
+bool AllowDuplicateKeys = false
+```
+
+遇到重复键时是否允许后者覆盖前者；为 false 时报格式错误。
+
+#### `IniOptions::String`（方法）
+
+```cpp
+String LineEnding = String("\r\n")
+```
+
+写出时使用的行尾。
+
+#### `IniDocument`（类型）
+
+```cpp
+class IniDocument final {
+```
+
+一份 INI 文档：按节保存键值对，可解析文本、修改后重新序列化。
+
+- 说明：解析后的节顺序与键顺序都保留，因此 Serialize 的输出是可预期的。节的显示名 取首次出现时的写法；查找时按 `IniOptions` 的大小写策略规范化。
+#### `IniDocument::IniDocument`（方法）
+
+```cpp
+explicit IniDocument(IniOptions options = IniOptions()) : options_(options)
+```
+
+构造空文档。
+
+- 参数 `options`：解析与写出策略。
+#### `IniDocument::Parse`（方法）
+
+```cpp
+bool Parse(const String& text, String& error)
+```
+
+解析 INI 文本。
+
+- 参数 `text`：完整 INI 内容（UTF-8 字节）。
+- 参数 `error`：失败原因；成功时被清空。
+- 返回：解析成功返回 true；失败时文档被清空。
+- 说明：节外的键会被忽略（INI 的键总要属于某个节）。节名写成 '[' 后缺少 ']'、 键缺少 '='、键名为空、引号未闭合、重复键，都会返回明确的行号错误而 不是"尽量猜一个值"——这类输入通常意味着文件被手工改坏。
+#### `IniDocument::Serialize`（方法）
+
+```cpp
+String Serialize() const
+```
+
+序列化为 INI 文本。
+
+- 返回：按解析顺序写出的完整文档。
+- 说明：值若含行尾、引号或首尾空白，会被自动加上双引号并转义；读回时 `Parse` 会还原原始字节。空文档返回空串。
+#### `IniDocument::HasSection`（方法）
+
+```cpp
+bool HasSection(const String& section) const noexcept
+```
+
+查询节是否存在。
+
+- 参数 `section`：节名。
+- 返回：存在返回 true。
+#### `IniDocument::SectionCount`（方法）
+
+```cpp
+SizeType SectionCount() const noexcept
+```
+
+取得节数量。
+
+- 返回：文档中的节个数。
+#### `IniDocument::SectionName`（方法）
+
+```cpp
+String SectionName(SizeType index) const noexcept
+```
+
+取得第 index 个节的显示名。
+
+- 参数 `index`：节序号，必须小于 `SectionCount()`。
+- 返回：节名；越界时返回空串。
+#### `IniDocument::ContainsKey`（方法）
+
+```cpp
+bool ContainsKey(const String& section, const String& key) const noexcept
+```
+
+查询某个节内的键是否存在。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 返回：键存在返回 true；节不存在也返回 false。
+#### `IniDocument::GetString`（方法）
+
+```cpp
+String GetString(const String& section, const String& key, const String& defaultValue = String()) const noexcept
+```
+
+读取字符串值。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 参数 `defaultValue`：缺失时返回的值。
+- 返回：找到返回值，否则返回 。
+#### `IniDocument::GetBool`（方法）
+
+```cpp
+bool GetBool(const String& section, const String& key, bool defaultValue = false) const noexcept
+```
+
+读取布尔值，接受 true/false、yes/no、on/off 与 1/0。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 参数 `defaultValue`：缺失或无法解析时返回的值。
+- 返回：解析出的布尔值。
+#### `IniDocument::GetInt32`（方法）
+
+```cpp
+Int32 GetInt32(const String& section, const String& key, Int32 defaultValue = 0) const noexcept
+```
+
+读取 32 位整数，无法解析时返回默认值。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 参数 `defaultValue`：缺失或无效时返回的值。
+- 返回：解析出的整数。
+#### `IniDocument::GetDouble`（方法）
+
+```cpp
+Float64 GetDouble(const String& section, const String& key, Float64 defaultValue = 0.0) const noexcept
+```
+
+读取双精度浮点数，无法解析时返回默认值。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 参数 `defaultValue`：缺失或无效时返回的值。
+- 返回：解析出的浮点数。
+#### `IniDocument::SetValue`（方法）
+
+```cpp
+bool SetValue(const String& section, const String& key, const String& value)
+```
+
+设置或覆盖一个键值；节不存在时自动创建。
+
+- 参数 `section`：节名，不能为空。
+- 参数 `key`：键名，不能为空。
+- 参数 `value`：值。
+- 返回：成功返回 true；节名或键名为空返回 false。
+#### `IniDocument::RemoveKey`（方法）
+
+```cpp
+bool RemoveKey(const String& section, const String& key)
+```
+
+删除一个键。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 返回：删除成功返回 true；节或键不存在返回 false。
+#### `IniDocument::RemoveSection`（方法）
+
+```cpp
+bool RemoveSection(const String& section)
+```
+
+删除一个节及其所有键。
+
+- 参数 `section`：节名。
+- 返回：删除成功返回 true。
+- 说明：删除后剩余节的序号会变化；已交给调用方的序号不应再使用。
+#### `IniDocument::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空所有节与键。
+
+## ASL/Formats/M3u.h
+
+#### `M3uEntry`（类型）
+
+```cpp
+struct M3uEntry final {
+```
+
+一个播放列表条目。
+
+#### `M3uEntry::Uri`（字段）
+
+```cpp
+std::string Uri
+```
+
+媒体地址。
+
+#### `M3uEntry::HasDuration`（字段）
+
+```cpp
+bool HasDuration = false
+```
+
+是否带 EXTINF。
+
+#### `M3uEntry::Duration`（字段）
+
+```cpp
+double Duration = 0.0
+```
+
+时长（秒）。
+
+#### `M3uEntry::Title`（字段）
+
+```cpp
+std::string Title
+```
+
+标题。
+
+#### `M3uEntry::Tags`（字段）
+
+```cpp
+std::vector<std::string> Tags
+```
+
+紧跟 EXTINF 的标签（不含 `#`）。
+
+#### `M3uPlaylist`（类型）
+
+```cpp
+struct M3uPlaylist final {
+```
+
+一份播放列表。
+
+#### `M3uPlaylist::Extended`（字段）
+
+```cpp
+bool Extended = false
+```
+
+是否出现 #EXTM3U。
+
+#### `M3uPlaylist::Headers`（字段）
+
+```cpp
+std::vector<std::string> Headers
+```
+
+全局标签（不含 `#`）。
+
+#### `M3uPlaylist::Entries`（字段）
+
+```cpp
+std::vector<M3uEntry> Entries
+```
+
+条目列表。
+
+#### `M3uCodec`（类型）
+
+```cpp
+class M3uCodec final {
+```
+
+M3U 解析与格式化。
+
+#### `M3uCodec::MaximumSize`（字段）
+
+```cpp
+static constexpr SizeType MaximumSize = 1u << 20
+```
+
+输入最大字节数。
+
+#### `M3uCodec::M3uCodec`（方法）
+
+```cpp
+M3uCodec()
+```
+
+构造 `M3uCodec`：按参数初始化实例。
+
+#### `M3uCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const std::string& text, M3uPlaylist& playlist)
+```
+
+解析播放列表。
+
+- 参数 `text`：完整文本。
+- 参数 `playlist`：输出；失败时保持原值。
+- 返回：EXTINF 与 URI 配对合法时返回 true。
+#### `M3uCodec::Format`（方法）
+
+```cpp
+static bool Format(const M3uPlaylist& playlist, std::string& output)
+```
+
+格式化为 CRLF 文本。
+
+- 参数 `playlist`：播放列表。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：字段合法时返回 true。
+## ASL/Formats/Markdown.h
+
+#### `MarkdownOptions`（类型）
+
+```cpp
+struct MarkdownOptions {
+```
+
+Markdown 输出选项。
+
+#### `MarkdownOptions::XhtmlSelfClosing`（字段）
+
+```cpp
+bool XhtmlSelfClosing = false
+```
+
+空元素使用 XHTML 自闭合写法（<hr/> 而非 <hr>）。
+
+#### `Markdown`（类型）
+
+```cpp
+class Markdown {
+```
+
+Markdown 子集解析器（纯函数）。
+
+#### `Markdown::EscapeHtml`（方法）
+
+```cpp
+static String EscapeHtml(StringView text)
+```
+
+转义 HTML 特殊字符（& < > " '）。
+
+- 参数 `text`：原始文本。
+- 返回：转义后的文本。
+#### `Markdown::InlineToHtml`（方法）
+
+```cpp
+static String InlineToHtml(StringView text, const MarkdownOptions& options = {})
+```
+
+把行内 Markdown 转为 HTML（粗体/斜体/代码/链接）。
+
+- 参数 `text`：单行文本。
+- 参数 `options`：输出选项。
+- 返回：HTML 片段。
+#### `Markdown::ToHtml`（方法）
+
+```cpp
+static String ToHtml(StringView text, const MarkdownOptions& options = {})
+```
+
+把 Markdown 文本转为 HTML。
+
+- 参数 `text`：完整文档文本（支持 \n 与 \r\n）。
+- 参数 `options`：输出选项。
+- 返回：HTML 文本。
+#### `Markdown::ToPlainText`（方法）
+
+```cpp
+static String ToPlainText(StringView text)
+```
+
+把 Markdown 文本转为纯文本（去掉全部标记）。
+
+- 参数 `text`：完整文档文本。
+- 返回：纯文本，空行折叠为单个换行。
+## ASL/Formats/MatroskaInfo.h
+
+#### `MatroskaTrack`（类型）
+
+```cpp
+struct MatroskaTrack final {
+```
+
+一条 Matroska 轨道。
+
+#### `MatroskaTrack::Number`（字段）
+
+```cpp
+UInt64 Number
+```
+
+轨道号。
+
+#### `MatroskaTrack::Uid`（字段）
+
+```cpp
+UInt64 Uid
+```
+
+轨道 UID。
+
+#### `MatroskaTrack::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+轨道类型（1 视频 / 2 音频 / 其他 3..8）。
+
+#### `MatroskaTrack::CodecId`（字段）
+
+```cpp
+std::string CodecId
+```
+
+编解码器 ID。
+
+#### `MatroskaTrack::Name`（字段）
+
+```cpp
+std::string Name
+```
+
+轨道名称。
+
+#### `MatroskaTrack::PixelWidth`（字段）
+
+```cpp
+UInt32 PixelWidth
+```
+
+视频像素宽。
+
+#### `MatroskaTrack::PixelHeight`（字段）
+
+```cpp
+UInt32 PixelHeight
+```
+
+视频像素高。
+
+#### `MatroskaTrack::SamplingFrequency`（字段）
+
+```cpp
+double SamplingFrequency = 0.0
+```
+
+音频采样率。
+
+#### `MatroskaTrack::Channels`（字段）
+
+```cpp
+UInt8 Channels
+```
+
+音频声道数。
+
+#### `MatroskaInfo`（类型）
+
+```cpp
+struct MatroskaInfo final {
+```
+
+Matroska 元数据。
+
+#### `MatroskaInfo::TimecodeScale`（字段）
+
+```cpp
+double TimecodeScale = 1000000.0
+```
+
+时间戳刻度（纳秒）。
+
+#### `MatroskaInfo::Duration`（字段）
+
+```cpp
+double Duration = 0.0
+```
+
+时长（时间戳单位）。
+
+#### `MatroskaInfo::MuxingApp`（字段）
+
+```cpp
+std::string MuxingApp
+```
+
+封装应用。
+
+#### `MatroskaInfo::WritingApp`（字段）
+
+```cpp
+std::string WritingApp
+```
+
+写入应用。
+
+#### `MatroskaInfo::Tracks`（字段）
+
+```cpp
+std::vector<MatroskaTrack> Tracks
+```
+
+轨道。
+
+#### `MatroskaCodec`（类型）
+
+```cpp
+class MatroskaCodec final {
+```
+
+Matroska 元数据解析。
+
+#### `MatroskaCodec::MatroskaCodec`（方法）
+
+```cpp
+MatroskaCodec()
+```
+
+构造 `MatroskaCodec`：按参数初始化实例。
+
+#### `MatroskaCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, MatroskaInfo& info)
+```
+
+解析 Matroska 元数据。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `info`：输出；失败时保持原值。
+- 返回：Segment、Info 与轨道字段都合法时返回 true。
+## ASL/Formats/MessagePack.h
+
+#### `MessagePackType`（类型）
+
+```cpp
+enum class MessagePackType : UInt8 {
+```
+
+读取端窥视到的 MessagePack 类型。
+
+#### `Nil`（枚举值）
+
+```cpp
+Nil = 0
+```
+
+0xc0 nil。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean
+```
+
+布尔值。
+
+#### `UnsignedInteger`（枚举值）
+
+```cpp
+UnsignedInteger
+```
+
+正整数（fixint / uint8..64）。
+
+#### `SignedInteger`（枚举值）
+
+```cpp
+SignedInteger
+```
+
+负整数（negative fixint / int8..64）。
+
+#### `Single`（枚举值）
+
+```cpp
+Single
+```
+
+32 位浮点。
+
+#### `Double`（枚举值）
+
+```cpp
+Double
+```
+
+64 位浮点。
+
+#### `String`（枚举值）
+
+```cpp
+String
+```
+
+UTF-8 字符串。
+
+#### `Binary`（枚举值）
+
+```cpp
+Binary
+```
+
+二进制块。
+
+#### `Array`（枚举值）
+
+```cpp
+Array
+```
+
+数组。
+
+#### `Map`（枚举值）
+
+```cpp
+Map
+```
+
+映射。
+
+#### `Extension`（枚举值）
+
+```cpp
+Extension
+```
+
+扩展类型（带类型号）。
+
+#### `MessagePackException`（类型）
+
+```cpp
+class MessagePackException : public Runtime::FormatException {
+```
+
+MessagePack 格式错误。
+
+#### `MessagePackException::MessagePackException`（方法）
+
+```cpp
+MessagePackException() noexcept : Runtime::FormatException(String("Invalid MessagePack data"))
+```
+
+构造默认错误。
+
+#### `MessagePackException::MessagePackException`（方法）
+
+```cpp
+explicit MessagePackException(String text) noexcept : Runtime::FormatException(std::move(text))
+```
+
+构造带消息的错误。
+
+- 参数 `text`：错误描述。
+#### `TimeStampExtensionType`（字段）
+
+```cpp
+inline constexpr Int8 TimeStampExtensionType = -1
+```
+
+TimeStamp 扩展的类型号。
+
+#### `WriteBigEndian`（方法）
+
+```cpp
+inline void WriteBigEndian(Byte* destination, UInt64 value, SizeType bytes) noexcept
+```
+
+把 64 位值按大端写入 个字节。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `value`：写入值。
+- 参数 `bytes`：字节数（1 到 8）。
+#### `SingleToBits`（方法）
+
+```cpp
+inline UInt32 SingleToBits(float value) noexcept
+```
+
+半精度以外的浮点位模式转换（保持位模式，不做数值换算）。
+
+- 参数 `value`：浮点值。
+- 返回：对应的位模式。
+#### `BitsToSingle`（方法）
+
+```cpp
+inline float BitsToSingle(UInt32 bits) noexcept
+```
+
+位模式转单精度浮点。
+
+- 参数 `bits`：位模式。
+- 返回：浮点值。
+#### `DoubleToBits`（方法）
+
+```cpp
+inline UInt64 DoubleToBits(double value) noexcept
+```
+
+双精度浮点转位模式。
+
+- 参数 `value`：浮点值。
+- 返回：对应的位模式。
+#### `BitsToDouble`（方法）
+
+```cpp
+inline double BitsToDouble(UInt64 bits) noexcept
+```
+
+位模式转双精度浮点。
+
+- 参数 `bits`：位模式。
+- 返回：浮点值。
+#### `MessagePackWriter`（类型）
+
+```cpp
+class MessagePackWriter final {
+```
+
+把值编码为 MessagePack 字节序列。
+
+#### `MessagePackWriter::MessagePackWriter`（方法）
+
+```cpp
+MessagePackWriter() noexcept : destination(nullptr)
+```
+
+构造使用内部缓冲的写入器。
+
+#### `MessagePackWriter::MessagePackWriter`（方法）
+
+```cpp
+explicit MessagePackWriter(Collections::List<Byte>& target) noexcept : destination(&target)
+```
+
+构造追加写入外部列表的写入器。
+
+- 参数 `target`：目标列表，必须比写入器存活更久。
+#### `MessagePackWriter::MessagePackWriter`（方法）
+
+```cpp
+MessagePackWriter(const MessagePackWriter&)
+```
+
+构造 `MessagePackWriter`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const MessagePackWriter&`。
+#### `MessagePackWriter::operator`（方法）
+
+```cpp
+MessagePackWriter& operator=(const MessagePackWriter&)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `const MessagePackWriter&`。
+- 返回：操作结果。
+#### `MessagePackWriter::MessagePackWriter`（方法）
+
+```cpp
+MessagePackWriter(MessagePackWriter&&) noexcept
+```
+
+构造 `MessagePackWriter`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `MessagePackWriter&&`。
+#### `MessagePackWriter::operator`（方法）
+
+```cpp
+MessagePackWriter& operator=(MessagePackWriter&&) noexcept
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `arg1`：输入参数 `MessagePackWriter&&`。
+- 返回：操作结果。
+#### `MessagePackWriter::~MessagePackWriter`（方法）
+
+```cpp
+~MessagePackWriter()
+```
+
+函数 `~MessagePackWriter`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `MessagePackWriter::WriteNil`（方法）
+
+```cpp
+void WriteNil()
+```
+
+写入 nil。
+
+#### `MessagePackWriter::WriteBoolean`（方法）
+
+```cpp
+void WriteBoolean(bool value)
+```
+
+写入布尔值（true 编码为 0xc3，false 为 0xc2）。
+
+- 参数 `value`：布尔值。
+#### `MessagePackWriter::WriteUInt64`（方法）
+
+```cpp
+void WriteUInt64(UInt64 value)
+```
+
+写入无符号整数，自动选择最短形式。
+
+- 参数 `value`：待写入值。
+#### `MessagePackWriter::WriteInt64`（方法）
+
+```cpp
+void WriteInt64(Int64 value)
+```
+
+写入有符号整数，负数优先使用 negative fixint 与最短 int 形式。
+
+- 参数 `value`：待写入值。
+#### `MessagePackWriter::WriteDouble`（方法）
+
+```cpp
+void WriteDouble(double value)
+```
+
+写入 64 位浮点（0xcb）。
+
+- 参数 `value`：浮点值。
+#### `MessagePackWriter::WriteSingle`（方法）
+
+```cpp
+void WriteSingle(float value)
+```
+
+写入 32 位浮点（0xca）。
+
+- 参数 `value`：浮点值。
+#### `MessagePackWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const String& value)
+```
+
+写入 UTF-8 字符串（fixstr / str8 / str16 / str32）。
+
+- 参数 `value`：字符串。
+#### `MessagePackWriter::WriteBinary`（方法）
+
+```cpp
+void WriteBinary(const void* data, SizeType length)
+```
+
+写入原始二进制块（bin8 / bin16 / bin32）。
+
+- 参数 `data`：数据起点。
+- 参数 `length`：字节数。
+#### `MessagePackWriter::WriteArrayHeader`（方法）
+
+```cpp
+void WriteArrayHeader(SizeType count)
+```
+
+写入数组头（元素数 <= 15 用 fixarray）。
+
+- 参数 `count`：元素个数。
+#### `MessagePackWriter::WriteMapHeader`（方法）
+
+```cpp
+void WriteMapHeader(SizeType count)
+```
+
+写入映射头（条目数 <= 15 用 fixmap）。
+
+- 参数 `count`：键值对个数。
+#### `MessagePackWriter::WriteExtension`（方法）
+
+```cpp
+void WriteExtension(Int8 type, const void* data, SizeType length)
+```
+
+写入扩展类型；长度为 1/2/4/8/16 时用 fixext，其余按 len 分派。
+
+- 参数 `type`：扩展类型号。
+- 参数 `data`：负载起点。
+- 参数 `length`：负载字节数，最大 2^32-1。
+#### `MessagePackWriter::WriteTimeStamp`（方法）
+
+```cpp
+void WriteTimeStamp(Int64 seconds, UInt32 nanoseconds = 0)
+```
+
+写入 TimeStamp 扩展（类型号 -1），自动选择 32 / 64 / 96 位形式。
+
+- 参数 `seconds`：自 Unix 纪元起的秒数。
+- 参数 `nanoseconds`：纳秒部分，取值 0 到 999999999。
+#### `MessagePackWriter::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+已写入的字节数。
+
+- 返回：字节数。
+#### `MessagePackWriter::Encode`（方法）
+
+```cpp
+Collections::List<Byte> Encode()
+```
+
+取出内部缓冲（仅适用于自有缓冲的写入器）。
+
+- 返回：编码结果。
+#### `MessagePackReader`（类型）
+
+```cpp
+class MessagePackReader final {
+```
+
+从字节序列读取 MessagePack 值，所有失败都返回 false。
+
+#### `MessagePackReader::MessagePackReader`（方法）
+
+```cpp
+MessagePackReader(const void* data, SizeType length) noexcept : source(static_cast<const Byte*>(data)) , size(data == nullptr ? 0 : length) , position(0)
+```
+
+构造读取器。
+
+- 参数 `data`：数据起点，可为空。
+- 参数 `length`：字节数。
+#### `MessagePackReader::Position`（方法）
+
+```cpp
+SizeType Position() const noexcept
+```
+
+当前读位置。
+
+- 返回：字节偏移。
+#### `MessagePackReader::IsAtEnd`（方法）
+
+```cpp
+bool IsAtEnd() const noexcept
+```
+
+是否已读完。
+
+- 返回：无剩余字节时 true。
+#### `MessagePackReader::TryPeekType`（方法）
+
+```cpp
+bool TryPeekType(MessagePackType& type) const noexcept
+```
+
+窥视下一个值的类型；数据为空或前缀未知时返回 false。
+
+- 参数 `type`：输出类型。
+- 返回：可识别时 true。
+#### `MessagePackReader::TryReadNil`（方法）
+
+```cpp
+bool TryReadNil() noexcept
+```
+
+读取 nil（必须是 0xc0）。
+
+- 返回：成功时 true。
+#### `MessagePackReader::TryReadBoolean`（方法）
+
+```cpp
+bool TryReadBoolean(bool& value) noexcept
+```
+
+读取布尔值。
+
+- 参数 `value`：输出值。
+- 返回：不是布尔或字节不足时 false。
+#### `MessagePackReader::TryReadUInt64`（方法）
+
+```cpp
+bool TryReadUInt64(UInt64& value) noexcept
+```
+
+读取无符号整数；值为负时失败。
+
+- 参数 `value`：输出值。
+- 返回：成功时 true。
+#### `MessagePackReader::TryReadInt64`（方法）
+
+```cpp
+bool TryReadInt64(Int64& value) noexcept
+```
+
+读取有符号整数，覆盖全部整数编码形式。
+
+- 参数 `value`：输出值。
+- 返回：不是整数、uint64 超出 Int64 范围或字节不足时 false。
+#### `MessagePackReader::TryReadDouble`（方法）
+
+```cpp
+bool TryReadDouble(double& value) noexcept
+```
+
+读取 64 位浮点或 32 位浮点（统一提升为 double）。
+
+- 参数 `value`：输出值。
+- 返回：不是浮点或字节不足时 false。
+#### `MessagePackReader::TryReadString`（方法）
+
+```cpp
+bool TryReadString(String& value) noexcept
+```
+
+读取 UTF-8 字符串。
+
+- 参数 `value`：输出字符串。
+- 返回：不是字符串或字节不足时 false。
+#### `MessagePackReader::TryReadBinary`（方法）
+
+```cpp
+bool TryReadBinary(Collections::List<Byte>& value) noexcept
+```
+
+读取二进制块。
+
+- 参数 `value`：输出字节列表。
+- 返回：不是二进制或字节不足时 false。
+#### `MessagePackReader::TryReadArrayHeader`（方法）
+
+```cpp
+bool TryReadArrayHeader(SizeType& count) noexcept
+```
+
+读取数组头。
+
+- 参数 `count`：输出元素个数。
+- 返回：不是数组或字节不足时 false。
+#### `MessagePackReader::TryReadMapHeader`（方法）
+
+```cpp
+bool TryReadMapHeader(SizeType& count) noexcept
+```
+
+读取映射头。
+
+- 参数 `count`：输出键值对个数。
+- 返回：不是映射或字节不足时 false。
+#### `MessagePackReader::TryReadExtension`（方法）
+
+```cpp
+bool TryReadExtension(Int8& type, Collections::List<Byte>& payload) noexcept
+```
+
+读取扩展类型。
+
+- 参数 `type`：输出类型号。
+- 参数 `payload`：输出负载字节。
+- 返回：不是扩展或字节不足时 false。
+#### `MessagePackReader::TryReadTimeStamp`（方法）
+
+```cpp
+bool TryReadTimeStamp(Int64& seconds, UInt32& nanoseconds) noexcept
+```
+
+读取 TimeStamp 扩展（类型号必须是 -1）。
+
+- 参数 `seconds`：输出秒数。
+- 参数 `nanoseconds`：输出纳秒。
+- 返回：不是合法 TimeStamp 时 false。
+#### `MessagePackReader::SkipValue`（方法）
+
+```cpp
+bool SkipValue() noexcept
+```
+
+跳过一个完整值（含整个子树），用计数迭代而不是递归。
+
+- 返回：格式不完整时 false，此时位置回到调用前。
+## ASL/Formats/MidiFile.h
+
+#### `MidiEvent`（类型）
+
+```cpp
+struct MidiEvent final {
+```
+
+一个 MIDI 事件。
+
+#### `MidiEvent::Delta`（字段）
+
+```cpp
+UInt32 Delta
+```
+
+相对上一个事件的 tick 数（不超过 0x0FFFFFFF）。
+
+#### `MidiEvent::Status`（字段）
+
+```cpp
+UInt8 Status
+```
+
+状态字节；0xFF 为元事件，F0/F7 为系统专用。
+
+#### `MidiEvent::MetaType`（字段）
+
+```cpp
+UInt8 MetaType
+```
+
+元事件类型（仅 Status=0xFF）。
+
+#### `MidiEvent::Data`（字段）
+
+```cpp
+std::vector<UInt8> Data
+```
+
+通道消息的数据字节，或元/系统专用事件的负载。
+
+#### `MidiTrack`（类型）
+
+```cpp
+struct MidiTrack final {
+```
+
+一条轨道。
+
+#### `MidiTrack::Events`（字段）
+
+```cpp
+std::vector<MidiEvent> Events
+```
+
+事件。
+
+#### `MidiFile`（类型）
+
+```cpp
+struct MidiFile final {
+```
+
+一个 MIDI 文件。
+
+#### `MidiFile::Format`（字段）
+
+```cpp
+UInt16 Format = 1
+```
+
+格式 0/1/2。
+
+#### `MidiFile::Division`（字段）
+
+```cpp
+UInt16 Division = 480
+```
+
+division 原始值（SMPTE 时最高位为 1）。
+
+#### `MidiFile::Tracks`（字段）
+
+```cpp
+std::vector<MidiTrack> Tracks
+```
+
+轨道。
+
+#### `MidiCodec`（类型）
+
+```cpp
+class MidiCodec final {
+```
+
+SMF 解析与写出。
+
+#### `MidiCodec::MaximumTracks`（字段）
+
+```cpp
+static constexpr SizeType MaximumTracks = 1024
+```
+
+轨道数上限。
+
+#### `MidiCodec::MaximumEvents`（字段）
+
+```cpp
+static constexpr SizeType MaximumEvents = 1000000
+```
+
+单轨事件上限。
+
+#### `MidiCodec::MaximumTrackBytes`（字段）
+
+```cpp
+static constexpr SizeType MaximumTrackBytes = 16u << 20
+```
+
+单轨字节上限。
+
+#### `MidiCodec::MaximumDelta`（字段）
+
+```cpp
+static constexpr UInt32 MaximumDelta = 0x0FFFFFFFu
+```
+
+delta 上限。
+
+#### `MidiCodec::MidiCodec`（方法）
+
+```cpp
+MidiCodec()
+```
+
+构造 `MidiCodec`：按参数初始化实例。
+
+#### `MidiCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, MidiFile& file)
+```
+
+解析一个 SMF 文件。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `file`：输出；失败时保持原值。
+- 返回：头部、轨道与事件都合法时返回 true。
+#### `MidiCodec::Write`（方法）
+
+```cpp
+static bool Write(const MidiFile& file, std::vector<UInt8>& output)
+```
+
+写出一份 SMF 文件。
+
+- 参数 `file`：文件内容。
+- 参数 `output`：输出字节（覆盖旧内容）。
+- 返回：格式、轨道与事件都合法时返回 true。
+## ASL/Formats/MimeMultipart.h
+
+#### `MimePart`（类型）
+
+```cpp
+struct MimePart {
+```
+
+MIME 多段中的一段。
+
+#### `MimePart::Headers`（字段）
+
+```cpp
+Collections::List<std::pair<String, String>> Headers
+```
+
+头部（原始名 + 值，按出现顺序）。
+
+#### `MimePart::Body`（字段）
+
+```cpp
+String Body
+```
+
+正文。
+
+#### `MimePart::FindHeader`（方法）
+
+```cpp
+const String* FindHeader(StringView name) const
+```
+
+按名称查找头部（大小写不敏感）。
+
+- 参数 `name`：头部名。
+- 返回：值指针；不存在返回 nullptr。
+#### `MimePart::HeaderValue`（方法）
+
+```cpp
+String HeaderValue(StringView name) const
+```
+
+取头部值（不存在返回空串）。
+
+- 参数 `name`：头部名。
+- 返回：头部值。
+#### `MimePart::SetHeader`（方法）
+
+```cpp
+void SetHeader(StringView name, StringView value)
+```
+
+设置头部（存在则覆盖，否则追加）。
+
+- 参数 `name`：头部名。
+- 参数 `value`：值。
+#### `MimePart::EqualsIgnoreCase`（方法）
+
+```cpp
+static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
+```
+
+ASCII 大小写不敏感比较。
+
+- 参数 `left`：左文本。
+- 参数 `right`：右文本。
+- 返回：相等返回 true。
+#### `MimeMultipart`（类型）
+
+```cpp
+class MimeMultipart {
+```
+
+多段 MIME 文档。
+
+#### `MimeMultipart::Boundary`（字段）
+
+```cpp
+String Boundary
+```
+
+分段边界字符串（不含前导 "--"）。
+
+#### `MimeMultipart::Preamble`（字段）
+
+```cpp
+String Preamble
+```
+
+第一个边界之前的前言。
+
+#### `MimeMultipart::Epilogue`（字段）
+
+```cpp
+String Epilogue
+```
+
+结束边界之后的结尾。
+
+#### `MimeMultipart::Parts`（字段）
+
+```cpp
+Collections::List<MimePart> Parts
+```
+
+各段。
+
+#### `MimeMultipart::ExtractBoundary`（方法）
+
+```cpp
+static String ExtractBoundary(StringView contentType)
+```
+
+从 Content-Type 提取 boundary 参数。
+
+- 参数 `contentType`：Content-Type 头值。
+- 返回：边界；未找到返回空串。
+#### `MimeMultipart::Parse`（方法）
+
+```cpp
+static bool Parse(StringView content, StringView contentType, MimeMultipart& out)
+```
+
+按 Content-Type 解析多段文本。
+
+- 参数 `content`：完整正文。
+- 参数 `contentType`：Content-Type 头值（需含 boundary）。
+- 参数 `out`：解析结果；失败时保持不变。
+- 返回：成功返回 true。
+#### `MimeMultipart::ParseWithBoundary`（方法）
+
+```cpp
+static bool ParseWithBoundary(StringView content, StringView boundary, MimeMultipart& out)
+```
+
+按给定 boundary 解析多段文本。
+
+- 参数 `content`：完整正文。
+- 参数 `boundary`：边界字符串。
+- 参数 `out`：解析结果；失败时保持不变。
+- 返回：成功返回 true。
+#### `MimeMultipart::ContentType`（方法）
+
+```cpp
+String ContentType() const
+```
+
+生成 Content-Type 头值（带 boundary）。
+
+- 返回：Content-Type 文本。
+#### `MimeMultipart::Build`（方法）
+
+```cpp
+String Build() const
+```
+
+生成多段文本（CRLF 分隔）。
+
+- 返回：完整正文。
+## ASL/Formats/Nrbf.h
+
+#### `RecordType`（类型）
+
+```cpp
+enum class RecordType : UInt8 {
+```
+
+类型 `RecordType`：职责与用法见下列公开成员。
+
+#### `SerializedStreamHeader`（枚举值）
+
+```cpp
+SerializedStreamHeader = 0
+```
+
+枚举值 `SerializedStreamHeader`。
+
+#### `ClassWithId`（枚举值）
+
+```cpp
+ClassWithId = 1
+```
+
+枚举值 `ClassWithId`。
+
+#### `SystemClassWithMembers`（枚举值）
+
+```cpp
+SystemClassWithMembers = 2
+```
+
+枚举值 `SystemClassWithMembers`。
+
+#### `ClassWithMembers`（枚举值）
+
+```cpp
+ClassWithMembers = 3
+```
+
+枚举值 `ClassWithMembers`。
+
+#### `SystemClassWithMembersAndTypes`（枚举值）
+
+```cpp
+SystemClassWithMembersAndTypes = 4
+```
+
+枚举值 `SystemClassWithMembersAndTypes`。
+
+#### `ClassWithMembersAndTypes`（枚举值）
+
+```cpp
+ClassWithMembersAndTypes = 5
+```
+
+枚举值 `ClassWithMembersAndTypes`。
+
+#### `BinaryObjectString`（枚举值）
+
+```cpp
+BinaryObjectString = 6
+```
+
+枚举值 `BinaryObjectString`。
+
+#### `BinaryArray`（枚举值）
+
+```cpp
+BinaryArray = 7
+```
+
+枚举值 `BinaryArray`。
+
+#### `MemberPrimitiveTyped`（枚举值）
+
+```cpp
+MemberPrimitiveTyped = 8
+```
+
+枚举值 `MemberPrimitiveTyped`。
+
+#### `MemberReference`（枚举值）
+
+```cpp
+MemberReference = 9
+```
+
+枚举值 `MemberReference`。
+
+#### `ObjectNull`（枚举值）
+
+```cpp
+ObjectNull = 10
+```
+
+枚举值 `ObjectNull`。
+
+#### `MessageEnd`（枚举值）
+
+```cpp
+MessageEnd = 11
+```
+
+枚举值 `MessageEnd`。
+
+#### `BinaryLibrary`（枚举值）
+
+```cpp
+BinaryLibrary = 12
+```
+
+枚举值 `BinaryLibrary`。
+
+#### `ObjectNullMultiple256`（枚举值）
+
+```cpp
+ObjectNullMultiple256 = 13
+```
+
+枚举值 `ObjectNullMultiple256`。
+
+#### `ObjectNullMultiple`（枚举值）
+
+```cpp
+ObjectNullMultiple = 14
+```
+
+枚举值 `ObjectNullMultiple`。
+
+#### `ArraySinglePrimitive`（枚举值）
+
+```cpp
+ArraySinglePrimitive = 15
+```
+
+枚举值 `ArraySinglePrimitive`。
+
+#### `ArraySingleObject`（枚举值）
+
+```cpp
+ArraySingleObject = 16
+```
+
+枚举值 `ArraySingleObject`。
+
+#### `ArraySingleString`（枚举值）
+
+```cpp
+ArraySingleString = 17
+```
+
+枚举值 `ArraySingleString`。
+
+#### `MethodCall`（枚举值）
+
+```cpp
+MethodCall = 21
+```
+
+枚举值 `MethodCall`。
+
+#### `MethodReturn`（枚举值）
+
+```cpp
+MethodReturn = 22
+```
+
+枚举值 `MethodReturn`。
+
+#### `BinaryType`（类型）
+
+```cpp
+enum class BinaryType : UInt8 {
+```
+
+类型 `BinaryType`：职责与用法见下列公开成员。
+
+#### `Primitive`（枚举值）
+
+```cpp
+Primitive = 0
+```
+
+枚举值 `Primitive`。
+
+#### `String`（枚举值）
+
+```cpp
+String = 1
+```
+
+枚举值 `String`。
+
+#### `Object`（枚举值）
+
+```cpp
+Object = 2
+```
+
+枚举值 `Object`。
+
+#### `SystemClass`（枚举值）
+
+```cpp
+SystemClass = 3
+```
+
+枚举值 `SystemClass`。
+
+#### `Class`（枚举值）
+
+```cpp
+Class = 4
+```
+
+枚举值 `Class`。
+
+#### `ObjectArray`（枚举值）
+
+```cpp
+ObjectArray = 5
+```
+
+枚举值 `ObjectArray`。
+
+#### `StringArray`（枚举值）
+
+```cpp
+StringArray = 6
+```
+
+枚举值 `StringArray`。
+
+#### `PrimitiveArray`（枚举值）
+
+```cpp
+PrimitiveArray = 7
+```
+
+枚举值 `PrimitiveArray`。
+
+#### `PrimitiveType`（类型）
+
+```cpp
+enum class PrimitiveType : UInt8 {
+```
+
+类型 `PrimitiveType`：职责与用法见下列公开成员。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 1
+```
+
+枚举值 `Boolean`。
+
+#### `Byte`（枚举值）
+
+```cpp
+Byte = 2
+```
+
+枚举值 `Byte`。
+
+#### `Char`（枚举值）
+
+```cpp
+Char = 3
+```
+
+枚举值 `Char`。
+
+#### `Decimal`（枚举值）
+
+```cpp
+Decimal = 5
+```
+
+枚举值 `Decimal`。
+
+#### `Double`（枚举值）
+
+```cpp
+Double = 6
+```
+
+枚举值 `Double`。
+
+#### `Int16`（枚举值）
+
+```cpp
+Int16 = 7
+```
+
+枚举值 `Int16`。
+
+#### `Int32`（枚举值）
+
+```cpp
+Int32 = 8
+```
+
+枚举值 `Int32`。
+
+#### `Int64`（枚举值）
+
+```cpp
+Int64 = 9
+```
+
+枚举值 `Int64`。
+
+#### `SByte`（枚举值）
+
+```cpp
+SByte = 10
+```
+
+枚举值 `SByte`。
+
+#### `Single`（枚举值）
+
+```cpp
+Single = 11
+```
+
+枚举值 `Single`。
+
+#### `TimeSpan`（枚举值）
+
+```cpp
+TimeSpan = 12
+```
+
+枚举值 `TimeSpan`。
+
+#### `DateTime`（枚举值）
+
+```cpp
+DateTime = 13
+```
+
+枚举值 `DateTime`。
+
+#### `UInt16`（枚举值）
+
+```cpp
+UInt16 = 14
+```
+
+枚举值 `UInt16`。
+
+#### `UInt32`（枚举值）
+
+```cpp
+UInt32 = 15
+```
+
+枚举值 `UInt32`。
+
+#### `UInt64`（枚举值）
+
+```cpp
+UInt64 = 16
+```
+
+枚举值 `UInt64`。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 17
+```
+
+枚举值 `Null`。
+
+#### `String`（枚举值）
+
+```cpp
+String = 18
+```
+
+枚举值 `String`。
+
+#### `NrbfValueKind`（类型）
+
+```cpp
+enum class NrbfValueKind : UInt8 {
+```
+
+类型 `NrbfValueKind`：职责与用法见下列公开成员。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 0
+```
+
+枚举值 `Null`。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 1
+```
+
+枚举值 `Boolean`。
+
+#### `Integer`（枚举值）
+
+```cpp
+Integer = 2
+```
+
+枚举值 `Integer`。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 3
+```
+
+枚举值 `Number`。
+
+#### `String`（枚举值）
+
+```cpp
+String = 4
+```
+
+枚举值 `String`。
+
+#### `DateTime`（枚举值）
+
+```cpp
+DateTime = 5
+```
+
+枚举值 `DateTime`。
+
+#### `TimeSpan`（枚举值）
+
+```cpp
+TimeSpan = 6
+```
+
+枚举值 `TimeSpan`。
+
+#### `Object`（枚举值）
+
+```cpp
+Object = 7
+```
+
+枚举值 `Object`。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 8
+```
+
+枚举值 `Array`。
+
+#### `NrbfValue`（类型）
+
+```cpp
+class NrbfValue {
+```
+
+类型 `NrbfValue`：职责与用法见下列公开成员。
+
+#### `NrbfValue::NrbfValue`（方法）
+
+```cpp
+NrbfValue()
+```
+
+构造一个"空值"节点：`Kind()` 为 `NrbfValueKind::Null`， 其余字段取默认值。解码器只在确定取到 ObjectNull 记录时才留下这种节点。
+
+#### `NrbfValue::Kind`（方法）
+
+```cpp
+NrbfValueKind Kind() const noexcept
+```
+
+取节点当前承载的值的种类，调用方据此决定该调用哪个 `As*` 访问器。 同一次解码得到的节点，种类由记录类型（二进制基元、字符串、类、数组）唯一决定。
+
+- 返回：节点种类标签；新建节点的默认值为 `NrbfValueKind::Null`。
+- 说明：种类在节点生命周期内只由 `Set*` / `Mutable*` 改写，解码结束即为终态。
+#### `NrbfValue::IsNull`（方法）
+
+```cpp
+bool IsNull() const noexcept
+```
+
+判断节点是否为 NRBF 的空引用（ObjectNull / ObjectNullMultiple 系列记录）。 用于在遍历对象图时跳过未赋值的成员，避免对空节点取基元值。
+
+- 返回：种类为 `NrbfValueKind::Null` 时返回 true；其余一律 false。
+#### `NrbfValue::AsBoolean`（方法）
+
+```cpp
+bool AsBoolean() const noexcept
+```
+
+按 Boolean 读取节点值，对应 .NET 的 `System.Boolean` 成员。
+
+- 返回：解码时写入的布尔值；节点不是 Boolean 种类时返回默认值 false。
+- 说明：不做种类检查、不抛异常：先调用 `Kind()` 确认语义即可安全取值。
+#### `NrbfValue::AsInteger`（方法）
+
+```cpp
+Int64 AsInteger() const noexcept
+```
+
+按有符号整数读取节点值，覆盖 Byte / SByte / Int16 / UInt16 / Int32 / UInt32 / Int64 / UInt64 / Char / TimeSpan（ticks）等所有整数形态。
+
+- 返回：解码时写入的 64 位整数；节点不是 Integer / TimeSpan 种类时返回 0。
+- 说明：无符号 64 位值（UInt64）按位重解释为 Int64，可能呈现为负数； 需要无符号语义时请自行转换。
+#### `NrbfValue::AsNumber`（方法）
+
+```cpp
+double AsNumber() const noexcept
+```
+
+按双精度浮点读取节点值，覆盖 Single / Double，以及 Decimal 的低 96 位近似值。
+
+- 返回：解码时写入的浮点值；节点不是 Number 种类时返回 0.0。
+- 说明：Decimal 只取其中的低 64 位整数部分转成 double，符号位与小数位都被丢弃。
+#### `NrbfValue::AsString`（方法）
+
+```cpp
+const String& AsString() const noexcept
+```
+
+读取节点携带的文本，对应 BinaryObjectString 记录或 `System.String` 成员。
+
+- 返回：节点内部文本的常量引用；节点不是 String 种类时为空字符串。
+- 说明：返回引用指向节点自身，节点被赋值或销毁后立即失效。
+#### `NrbfValue::AsDateTime`（方法）
+
+```cpp
+const DateTime& AsDateTime() const noexcept
+```
+
+读取节点携带的时间点，对应 .NET 的 `System.DateTime` 成员。
+
+- 返回：解码时写入的日期时间常量引用；节点不是 DateTime 种类时返回默认构造的 DateTime。
+- 说明：.NET 二进制里的 DateTime 只保留 ticks 与 Kind 标志位，本库解码时丢弃 Kind， 因此还原结果一律按 ticks 解释，与原值的 `DateTimeKind` 无关。
+#### `NrbfValue::ClassName`（方法）
+
+```cpp
+const String& ClassName() const noexcept
+```
+
+类记录（ClassWithMembers* / SystemClassWithMembers*）里登记的完整类型名， 形如 `Namespace.TypeName`；对数组与基元节点为空。
+
+- 返回：类型名的常量引用；非对象种类时为空字符串。
+- 说明：名称来自 .NET 端的 Type.FullName 字段，本库不做程序集解析，也不加载类型。
+#### `NrbfValue::Members`（方法）
+
+```cpp
+const Collections::List<Pair<String, NrbfValue>>& Members() const noexcept
+```
+
+按记录中的声明顺序返回对象的全部成员（成员名 → 成员值）， 用于在不知道目标类型时逐项遍历反序列化结果。
+
+- 返回：成员键值对列表的常量引用；非对象种类或零成员时为空列表。
+- 说明：顺序与 .NET 端的字段声明顺序一致；按名查找请用 `FindMember`。
+#### `NrbfValue::FindMember`（方法）
+
+```cpp
+const NrbfValue* FindMember(const String& name) const
+```
+
+按成员名查找成员值，适用于已知 .NET 类型布局、想直接取某个字段的场景。
+
+- 参数 `name`：成员名，需与记录中登记的名字逐字符相同（区分大小写）；传空字符串会正常参与比较、通常查不到。
+- 返回：命中时返回成员值的指针，该指针在下一次改动节点前有效；未命中或非对象种类返回 nullptr。
+- 说明：线性扫描，复杂度 O(成员数)；成员通常只有几个到几十个，无需额外建索引。
+#### `NrbfValue::Items`（方法）
+
+```cpp
+const Collections::List<NrbfValue>& Items() const noexcept
+```
+
+数组元素序列，多维数组按行优先（第一维变化最慢）展平成一维。
+
+- 返回：元素列表的常量引用；非数组种类时为空列表。
+- 说明：元素个数等于各维长度之积；超过 1000000 的声明长度会被截断为 0 个元素以防内存放大。
+#### `NrbfValue::ArrayRank`（方法）
+
+```cpp
+SizeType ArrayRank() const noexcept
+```
+
+数组的维数（ArraySingle* 记录恒为 1，BinaryArray 记录为 1~32）。
+
+- 返回：维数；非数组种类的节点返回 0。
+#### `NrbfValue::Lengths`（方法）
+
+```cpp
+const Collections::List<Int32>& Lengths() const noexcept
+```
+
+每一维的长度，按维度顺序排列，长度等于 `ArrayRank()`。
+
+- 返回：各维长度的常量引用；非数组种类时为空列表。
+- 说明：用于把展平后的 `Items()` 还原成多维下标，或在校验时判断声明长度是否可信。
+#### `NrbfValue::SetNull`（方法）
+
+```cpp
+void SetNull() noexcept
+```
+
+把节点重置为空引用（种类置为 Null，其余字段保持原样但不再有意义）。
+
+#### `NrbfValue::SetBoolean`（方法）
+
+```cpp
+void SetBoolean(bool value) noexcept
+```
+
+把节点改写为 Boolean 值，供解码器写入 MemberPrimitiveTyped 结果。
+
+- 参数 `value`：布尔值。
+#### `NrbfValue::SetInteger`（方法）
+
+```cpp
+void SetInteger(Int64 value) noexcept
+```
+
+把节点改写为 64 位整数值，供解码器写入整数类基元结果。
+
+- 参数 `value`：整数值，调用方负责按目标基元宽度截断。
+#### `NrbfValue::SetNumber`（方法）
+
+```cpp
+void SetNumber(double value) noexcept
+```
+
+把节点改写为浮点值，供解码器写入 Single / Double 结果。
+
+- 参数 `value`：浮点值；Single 会被提升为 double 保存。
+#### `NrbfValue::SetString`（方法）
+
+```cpp
+void SetString(const String& value)
+```
+
+把节点改写为文本值，供解码器写入字符串记录结果。
+
+- 参数 `value`：文本内容，按值拷贝进节点。
+#### `NrbfValue::SetDateTime`（方法）
+
+```cpp
+void SetDateTime(const DateTime& value) noexcept
+```
+
+把节点改写为时间点，供解码器写入 DateTime 基元结果。
+
+- 参数 `value`：已按 ticks 还原的日期时间。
+#### `NrbfValue::SetTimeSpan`（方法）
+
+```cpp
+void SetTimeSpan(Int64 ticks) noexcept
+```
+
+把节点改写为时间段，时长以 ticks 存入整数字段。
+
+- 参数 `ticks`：时长（100 纳秒为单位），可为负值表示负时长。
+- 说明：读取侧仍通过 `AsInteger()` 取 ticks，没有单独的 TimeSpan 访问器。
+#### `NrbfValue::SetObject`（方法）
+
+```cpp
+void SetObject(const String& name)
+```
+
+把节点改写为类对象，只登记类型名，成员随后由解码器逐个追加。
+
+- 参数 `name`：.NET 类型全名；元数据缺失时解码器传入 `<unknown>`。
+#### `NrbfValue::SetArray`（方法）
+
+```cpp
+void SetArray(SizeType arrayRank)
+```
+
+把节点改写为数组，只登记维数，长度与元素随后由解码器逐个追加。
+
+- 参数 `arrayRank`：维数，BinaryArray 记录为 1~32，ArraySingle* 记录为 1。
+#### `NrbfValue::MutableMembers`（方法）
+
+```cpp
+Collections::List<Pair<String, NrbfValue>>& MutableMembers() noexcept
+```
+
+取得可写成员列表，解码器用它按字节流顺序追加成员，不经临时容器中转。
+
+- 返回：内部成员列表的可写引用。
+- 说明：仅供解码器内部构建节点；外部追加成员会破坏"成员顺序 = 记录顺序"的约定， 且不会更新任何派生状态。
+#### `NrbfValue::MutableItems`（方法）
+
+```cpp
+Collections::List<NrbfValue>& MutableItems() noexcept
+```
+
+取得可写元素列表，用于解码期逐个追加数组元素。
+
+- 返回：内部元素列表的可写引用。
+- 说明：绕过 `Lengths()` 直接增删元素会让长度与维数不一致。
+#### `NrbfValue::MutableLengths`（方法）
+
+```cpp
+Collections::List<Int32>& MutableLengths() noexcept
+```
+
+取得可写维度长度列表，用于解码期登记 BinaryArray 各维长度。
+
+- 返回：内部长度列表的可写引用。
+#### `NrbfValue::MutableClassName`（方法）
+
+```cpp
+void MutableClassName(const String& name)
+```
+
+单独改写类型名而保留当前种类与成员，用于修补 `<unknown>` 占位类名。
+
+- 参数 `name`：新的 .NET 类型全名。
+- 说明：与 `SetObject` 的区别：后者会同时把种类强制改成 Object。
+#### `NrbfDecoder`（类型）
+
+```cpp
+class NrbfDecoder {
+```
+
+类型 `NrbfDecoder`：职责与用法见下列公开成员。
+
+#### `NrbfDecoder::Decode`（方法）
+
+```cpp
+static bool Decode(const Byte* data, SizeType length, NrbfValue& root)
+```
+
+解码一段完整的 NRBF 字节流（BinaryFormatter 的线上格式），产出以根对象 为起点的对象图。典型用途：读取 .resources 中的序列化对象、旧版 ViewState、 以及任何由 BinaryFormatter 写出的缓存文件。
+
+- 参数 `data`：字节流起始地址；不可为 nullptr，长度不足 17 字节时直接失败（序列化头固定 17 字节）。
+- 参数 `length`：可读字节数；可以大于实际记录流长度，多出的尾部字节会在 MessageEnd 处停止解析。
+- 参数 `root`：输出的根对象；仅在返回 true 时被写入，失败时保持调用前的值不变。
+- 返回：成功解析出至少一个对象时返回 true； 为空、字节数不足 17、 或整条流中没有任何可用对象时返回 false。
+- 说明：1. 不抛异常：畸形数据（未知记录、越界长度、Metadata 缺失）按"尽量还原"处理， 能解出根对象就返回 true，剩余记录被忽略； 2. 不做安全检查：输入视为不可信数据时，仍需自行限制总字节数； 3. 无共享状态，多个线程用各自的 buffer 与 root 并发调用是安全的。
+#### `NrbfDecoder::Decode`（方法）
+
+```cpp
+static bool Decode(const Collections::List<Byte>& data, NrbfValue& root)
+```
+
+解码 `List<Byte>` 形式的 NRBF 字节流，语义与指针重载完全相同， 便于直接把文件内容或网络缓冲交给解码器。
+
+- 参数 `data`：字节容器；内部按 `Data()` / `Count()` 取视图，空容器等同长度 0。
+- 参数 `root`：输出的根对象；仅在返回 true 时被写入。
+- 返回：成功解析出对象时返回 true；容器为空或数据不足 17 字节时返回 false。
+- 说明：容器在调用期间必须保持有效且不被其他线程改写，解码过程不持有其引用。
+#### `NrbfDecoder::ToJson`（方法）
+
+```cpp
+static String ToJson(const NrbfValue& value, bool indented = true)
+```
+
+把对象图转成可读的 JSON（便于排查 .resources / ViewState 的内容）
+
+- 参数 `value`：要输出的对象图节点，通常是 `Decode` 得到的根对象。
+- 参数 `indented`：true 时按每层 2 空格换行缩进；false 时输出单行紧凑文本。
+- 返回：JSON 文本；遇到未知种类时该节点输出字面量 null。
+- 说明：输出是"便于阅读"的近似 JSON，不保证严格合规：TimeSpan 写成 `"N ticks"` 字符串， 控制字符（制表、回车等）不转义，对象成员名重复时不会去重。 因此不要把它当作可被标准解析器消费的数据交换格式。
+## ASL/Formats/ObjModel.h
+
+#### `ObjVertex`（类型）
+
+```cpp
+struct ObjVertex final {
+```
+
+顶点。
+
+#### `ObjVertex::X`（字段）
+
+```cpp
+float X = 0.0f
+```
+
+X。
+
+#### `ObjVertex::Y`（字段）
+
+```cpp
+float Y = 0.0f
+```
+
+Y。
+
+#### `ObjVertex::Z`（字段）
+
+```cpp
+float Z = 0.0f
+```
+
+Z。
+
+#### `ObjTexCoord`（类型）
+
+```cpp
+struct ObjTexCoord final {
+```
+
+纹理坐标。
+
+#### `ObjTexCoord::U`（字段）
+
+```cpp
+float U = 0.0f
+```
+
+U。
+
+#### `ObjTexCoord::V`（字段）
+
+```cpp
+float V = 0.0f
+```
+
+V。
+
+#### `ObjNormal`（类型）
+
+```cpp
+struct ObjNormal final {
+```
+
+法线。
+
+#### `ObjNormal::X`（字段）
+
+```cpp
+float X = 0.0f
+```
+
+X。
+
+#### `ObjNormal::Y`（字段）
+
+```cpp
+float Y = 0.0f
+```
+
+Y。
+
+#### `ObjNormal::Z`（字段）
+
+```cpp
+float Z = 0.0f
+```
+
+Z。
+
+#### `ObjCorner`（类型）
+
+```cpp
+struct ObjCorner final {
+```
+
+面的一个角点（0 基，-1 表示缺省）。
+
+#### `ObjCorner::Vertex`（字段）
+
+```cpp
+Int32 Vertex
+```
+
+顶点下标。
+
+#### `ObjCorner::TexCoord`（字段）
+
+```cpp
+Int32 TexCoord = -1
+```
+
+纹理坐标下标。
+
+#### `ObjCorner::Normal`（字段）
+
+```cpp
+Int32 Normal = -1
+```
+
+法线下标。
+
+#### `ObjFace`（类型）
+
+```cpp
+struct ObjFace final {
+```
+
+一个面。
+
+#### `ObjFace::Corners`（字段）
+
+```cpp
+std::vector<ObjCorner> Corners
+```
+
+角点（至少 3 个）。
+
+#### `ObjGroup`（类型）
+
+```cpp
+struct ObjGroup final {
+```
+
+一个分组。
+
+#### `ObjGroup::Name`（字段）
+
+```cpp
+std::string Name
+```
+
+名称（可为空）。
+
+#### `ObjGroup::Faces`（字段）
+
+```cpp
+std::vector<ObjFace> Faces
+```
+
+面。
+
+#### `ObjModel`（类型）
+
+```cpp
+struct ObjModel final {
+```
+
+OBJ 模型。
+
+#### `ObjModel::Vertices`（字段）
+
+```cpp
+std::vector<ObjVertex> Vertices
+```
+
+顶点。
+
+#### `ObjModel::TexCoords`（字段）
+
+```cpp
+std::vector<ObjTexCoord> TexCoords
+```
+
+纹理坐标。
+
+#### `ObjModel::Normals`（字段）
+
+```cpp
+std::vector<ObjNormal> Normals
+```
+
+法线。
+
+#### `ObjModel::Groups`（字段）
+
+```cpp
+std::vector<ObjGroup> Groups
+```
+
+分组（无 g 指令时可能只有一个空名分组）。
+
+#### `ObjCodec`（类型）
+
+```cpp
+class ObjCodec final {
+```
+
+OBJ 解析与格式化。
+
+#### `ObjCodec::MaximumElements`（字段）
+
+```cpp
+static constexpr SizeType MaximumElements = 1000000
+```
+
+数组数量上限。
+
+#### `ObjCodec::MaximumGroups`（字段）
+
+```cpp
+static constexpr SizeType MaximumGroups = 10000
+```
+
+分组数量上限。
+
+#### `ObjCodec::MaximumCorners`（字段）
+
+```cpp
+static constexpr SizeType MaximumCorners = 1024
+```
+
+单个面的角点上限。
+
+#### `ObjCodec::ObjCodec`（方法）
+
+```cpp
+ObjCodec()
+```
+
+构造 `ObjCodec`：按参数初始化实例。
+
+#### `ObjCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const std::string& text, ObjModel& model)
+```
+
+解析 OBJ 文本。
+
+- 参数 `text`：文本内容。
+- 参数 `model`：输出；失败时保持原值。
+- 返回：语法、索引与浮点都合法时返回 true。
+#### `ObjCodec::Format`（方法）
+
+```cpp
+static bool Format(const ObjModel& model, std::string& output)
+```
+
+格式化 OBJ 文本。
+
+- 参数 `model`：模型。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：索引、浮点与分组名都合法时返回 true。
+## ASL/Formats/OggPage.h
+
+#### `OggPage`（类型）
+
+```cpp
+struct OggPage final {
+```
+
+一个 Ogg 页。
+
+#### `OggPage::HeaderType`（字段）
+
+```cpp
+UInt8 HeaderType
+```
+
+头类型（0x01 续页 / 0x02 起始 / 0x04 结束）。
+
+#### `OggPage::GranulePosition`（字段）
+
+```cpp
+UInt64 GranulePosition
+```
+
+granule position。
+
+#### `OggPage::Serial`（字段）
+
+```cpp
+UInt32 Serial
+```
+
+流序列号。
+
+#### `OggPage::Sequence`（字段）
+
+```cpp
+UInt32 Sequence
+```
+
+页序号。
+
+#### `OggPage::Lacing`（字段）
+
+```cpp
+std::vector<UInt8> Lacing
+```
+
+段表。
+
+#### `OggPage::Payload`（字段）
+
+```cpp
+std::vector<UInt8> Payload
+```
+
+负载。
+
+#### `OggCodec`（类型）
+
+```cpp
+class OggCodec final {
+```
+
+Ogg 页编解码。
+
+#### `OggCodec::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 27
+```
+
+固定头长度。
+
+#### `OggCodec::MaximumPageSize`（字段）
+
+```cpp
+static constexpr SizeType MaximumPageSize = 65307
+```
+
+单页最大字节数。
+
+#### `OggCodec::FlagContinued`（字段）
+
+```cpp
+static constexpr UInt8 FlagContinued = 0x01
+```
+
+续页标志。
+
+#### `OggCodec::FlagBeginOfStream`（字段）
+
+```cpp
+static constexpr UInt8 FlagBeginOfStream = 0x02
+```
+
+起始页标志。
+
+#### `OggCodec::FlagEndOfStream`（字段）
+
+```cpp
+static constexpr UInt8 FlagEndOfStream = 0x04
+```
+
+结束页标志。
+
+#### `OggCodec::OggCodec`（方法）
+
+```cpp
+OggCodec()
+```
+
+构造 `OggCodec`：按参数初始化实例。
+
+#### `OggCodec::Crc32`（方法）
+
+```cpp
+static UInt32 Crc32(const UInt8* data, SizeType size) noexcept
+```
+
+Ogg CRC-32（多项式 0x04C11DB7，初值 0）。
+
+- 参数 `data`：数据起始地址。
+- 参数 `size`：字节数。
+- 返回：CRC 值。
+#### `OggCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, SizeType& position, OggPage& page)
+```
+
+解析一个 Ogg 页。
+
+- 参数 `data`：数据起始地址。
+- 参数 `size`：可读字节数。
+- 参数 `position`：输入为页起始偏移，成功时前进到下一页。
+- 参数 `page`：输出；失败时保持原值。
+- 返回：页结构与校验和都合法时返回 true。
+#### `OggCodec::ParseAll`（方法）
+
+```cpp
+static bool ParseAll(const UInt8* data, SizeType size, std::vector<OggPage>& pages)
+```
+
+解析文件中的所有页。
+
+- 参数 `data`：数据起始地址。
+- 参数 `size`：字节数。
+- 参数 `pages`：输出；失败时保持原值。
+- 返回：所有字节恰好由完整页组成时返回 true。
+#### `OggCodec::Write`（方法）
+
+```cpp
+static bool Write(const OggPage& page, std::vector<UInt8>& output)
+```
+
+编码一个 Ogg 页。
+
+- 参数 `page`：页内容。
+- 参数 `output`：输出字节（覆盖旧内容）。
+- 返回：段表与负载一致且结构合法时返回 true。
+## ASL/Formats/Pcap.h
+
+#### `PcapRecord`（类型）
+
+```cpp
+struct PcapRecord final {
+```
+
+一条 pcap 记录。
+
+#### `PcapRecord::TimestampSeconds`（字段）
+
+```cpp
+UInt32 TimestampSeconds
+```
+
+时间戳秒。
+
+#### `PcapRecord::TimestampFraction`（字段）
+
+```cpp
+UInt32 TimestampFraction
+```
+
+时间戳小数部分（微秒或纳秒，取决于文件）。
+
+#### `PcapRecord::OriginalLength`（字段）
+
+```cpp
+UInt32 OriginalLength
+```
+
+线上原始长度。
+
+#### `PcapRecord::Data`（字段）
+
+```cpp
+std::vector<UInt8> Data
+```
+
+实际捕获的数据。
+
+#### `PcapFile`（类型）
+
+```cpp
+struct PcapFile final {
+```
+
+一个 pcap 文件。
+
+#### `PcapFile::Nanosecond`（字段）
+
+```cpp
+bool Nanosecond = false
+```
+
+是否纳秒时间戳。
+
+#### `PcapFile::SnapLength`（字段）
+
+```cpp
+UInt32 SnapLength
+```
+
+快照长度。
+
+#### `PcapFile::LinkType`（字段）
+
+```cpp
+UInt32 LinkType
+```
+
+链路类型（如 1 = Ethernet）。
+
+#### `PcapFile::Records`（字段）
+
+```cpp
+std::vector<PcapRecord> Records
+```
+
+记录。
+
+#### `PcapCodec`（类型）
+
+```cpp
+class PcapCodec final {
+```
+
+pcap 解析与写出。
+
+#### `PcapCodec::GlobalHeaderSize`（字段）
+
+```cpp
+static constexpr SizeType GlobalHeaderSize = 24
+```
+
+全局头长度。
+
+#### `PcapCodec::RecordHeaderSize`（字段）
+
+```cpp
+static constexpr SizeType RecordHeaderSize = 16
+```
+
+记录头长度。
+
+#### `PcapCodec::MaximumRecordSize`（字段）
+
+```cpp
+static constexpr SizeType MaximumRecordSize = 16u << 20
+```
+
+单条记录捕获长度上限。
+
+#### `PcapCodec::MaximumRecords`（字段）
+
+```cpp
+static constexpr SizeType MaximumRecords = 1u << 20
+```
+
+记录数上限。
+
+#### `PcapCodec::PcapCodec`（方法）
+
+```cpp
+PcapCodec()
+```
+
+构造 `PcapCodec`：按参数初始化实例。
+
+#### `PcapCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, PcapFile& file)
+```
+
+解析一个 pcap 文件。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `file`：输出；失败时保持原值。
+- 返回：头、记录与时间戳都合法时返回 true。
+#### `PcapCodec::Write`（方法）
+
+```cpp
+static bool Write(const PcapFile& file, std::vector<UInt8>& output)
+```
+
+写出一份 pcap 文件（小端微秒格式）。
+
+- 参数 `file`：文件内容。
+- 参数 `output`：输出字节（覆盖旧内容）。
+- 返回：快照长度、记录长度与时间戳都合法时返回 true。
+#### `PcapCodec::Timestamp`（方法）
+
+```cpp
+static double Timestamp(const PcapRecord& record, bool nanosecond) noexcept
+```
+
+把记录时间戳换算为秒（浮点）。
+
+- 参数 `record`：记录。
+- 参数 `nanosecond`：文件是否为纳秒精度。
+- 返回：秒数。
+## ASL/Formats/PdfWriter.h
+
+#### `PdfTextOptions`（类型）
+
+```cpp
+struct PdfTextOptions {
+```
+
+文本绘制选项（PDF 坐标：原点在左下角，单位点）。
+
+#### `PdfTextOptions::FontSize`（字段）
+
+```cpp
+Float64 FontSize = 12.0
+```
+
+字体大小（点）。
+
+#### `PdfTextOptions::X`（字段）
+
+```cpp
+Float64 X = 50.0
+```
+
+首行基线 X 坐标。
+
+#### `PdfTextOptions::Y`（字段）
+
+```cpp
+Float64 Y = 780.0
+```
+
+首行基线 Y 坐标。
+
+#### `PdfTextOptions::LineSpacing`（字段）
+
+```cpp
+Float64 LineSpacing = 1.4
+```
+
+行距（字号的倍数）。
+
+#### `PdfWriter`（类型）
+
+```cpp
+class PdfWriter {
+```
+
+PDF 文档构建器（内存中生成，Build 返回完整文件文本）。
+
+#### `PdfWriter::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空全部页面。
+
+#### `PdfWriter::AddPage`（方法）
+
+```cpp
+void AddPage(Float64 width = 595.0, Float64 height = 842.0)
+```
+
+新增一页。
+
+- 参数 `width`：页宽（点）。
+- 参数 `height`：页高（点）。
+#### `PdfWriter::PageCount`（方法）
+
+```cpp
+Int32 PageCount() const noexcept
+```
+
+页面数量。
+
+- 返回：页数。
+#### `PdfWriter::AddText`（方法）
+
+```cpp
+bool AddText(StringView text, const PdfTextOptions& options = {})
+```
+
+向最后一页追加文本（按 '\n' 分行）。
+
+- 参数 `text`：文本（ASCII；非可打印字符替换为 '?'）。
+- 参数 `options`：位置与字号。
+- 返回：成功（存在页面）返回 true。
+#### `PdfWriter::AddLine`（方法）
+
+```cpp
+bool AddLine(Float64 x1, Float64 y1, Float64 x2, Float64 y2, Float64 lineWidth = 1.0)
+```
+
+向最后一页追加直线。
+
+- 参数 `x1`：起点 X。
+- 参数 `y1`：起点 Y。
+- 参数 `x2`：终点 X。
+- 参数 `y2`：终点 Y。
+- 参数 `lineWidth`：线宽（点）。
+- 返回：成功（存在页面）返回 true。
+#### `PdfWriter::AddRectangle`（方法）
+
+```cpp
+bool AddRectangle(Float64 x, Float64 y, Float64 width, Float64 height, bool fill = false)
+```
+
+向最后一页追加矩形。
+
+- 参数 `x`：左下角 X。
+- 参数 `y`：左下角 Y。
+- 参数 `width`：宽。
+- 参数 `height`：高。
+- 参数 `fill`：true = 填充，false = 描边。
+- 返回：成功（存在页面）返回 true。
+#### `PdfWriter::Build`（方法）
+
+```cpp
+String Build() const
+```
+
+生成 PDF 文件内容。
+
+- 返回：完整 PDF 文本（含 xref/trailer/EOF）。
+#### `PdfWriter::EscapeText`（方法）
+
+```cpp
+static String EscapeText(StringView text)
+```
+
+转义 PDF 字面量字符串（\\ ( ) 与不可打印字符）。
+
+- 参数 `text`：原始文本。
+- 返回：可直接放进 (...) 的字符串。
+## ASL/Formats/PropertyList.h
+
+#### `PlistType`（类型）
+
+```cpp
+enum class PlistType : UInt8 {
+```
+
+plist 值的类型标签。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 0
+```
+
+布尔。
+
+#### `Integer`（枚举值）
+
+```cpp
+Integer = 1
+```
+
+整数（有符号 64 位）。
+
+#### `Real`（枚举值）
+
+```cpp
+Real = 2
+```
+
+实数（IEEE 双精度）。
+
+#### `String`（枚举值）
+
+```cpp
+String = 3
+```
+
+字符串（UTF-8）。
+
+#### `Data`（枚举值）
+
+```cpp
+Data = 4
+```
+
+原始字节。
+
+#### `Date`（枚举值）
+
+```cpp
+Date = 5
+```
+
+时刻（Unix 秒，Float64）。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 6
+```
+
+数组。
+
+#### `Dictionary`（枚举值）
+
+```cpp
+Dictionary = 7
+```
+
+字典（键为字符串）。
+
+#### `PlistValue`（类型）
+
+```cpp
+class PlistValue final {
+```
+
+plist 值：类型显式，容器按需分配（与 JsonValue 同一套策略）。
+
+#### `PlistValue::Member`（别名）
+
+```cpp
+using Member = Pair<String, PlistValue>
+```
+
+字典成员类型（键 + 值）。
+
+#### `PlistValue::ArrayStorage`（别名）
+
+```cpp
+using ArrayStorage = Collections::List<PlistValue>
+```
+
+数组存储类型。
+
+#### `PlistValue::ObjectStorage`（别名）
+
+```cpp
+using ObjectStorage = Collections::List<Member>
+```
+
+字典存储类型。
+
+#### `PlistValue::PlistValue`（方法）
+
+```cpp
+PlistValue() noexcept : type(PlistType::Boolean) , booleanValue(false) , integerValue(0) , realValue(0.0) , dataStorage(nullptr) , arrayStorage(nullptr) , objectStorage(nullptr)
+```
+
+构造空值（类型为 Boolean=false）。
+
+#### `PlistValue::PlistValue`（方法）
+
+```cpp
+PlistValue(const PlistValue& other) : dataStorage(nullptr) , arrayStorage(nullptr) , objectStorage(nullptr)
+```
+
+拷贝构造（深拷贝容器）。
+
+- 参数 `other`：来源值。
+#### `PlistValue::PlistValue`（方法）
+
+```cpp
+PlistValue(PlistValue&& other) noexcept : type(other.type) , booleanValue(other.booleanValue) , integerValue(other.integerValue) , realValue(other.realValue) , stringValue(std::move(other.stringValue)) , dataStorage(other.dataStorage) , arrayStorage(other.arrayStorage) , objectStorage(other.objec...
+```
+
+移动构造。
+
+- 参数 `other`：来源值。
+#### `PlistValue::operator`（方法）
+
+```cpp
+PlistValue& operator=(const PlistValue& other)
+```
+
+拷贝赋值。
+
+- 参数 `other`：来源值。
+- 返回：自身引用。
+#### `PlistValue::operator`（方法）
+
+```cpp
+PlistValue& operator=(PlistValue&& other) noexcept
+```
+
+移动赋值。
+
+- 参数 `other`：来源值。
+- 返回：自身引用。
+#### `PlistValue::~PlistValue`（方法）
+
+```cpp
+~PlistValue()
+```
+
+析构。
+
+#### `PlistValue::MakeBoolean`（方法）
+
+```cpp
+static PlistValue MakeBoolean(bool value)
+```
+
+构造布尔值。
+
+- 参数 `value`：布尔值。
+- 返回：新的 plist 值。
+#### `PlistValue::MakeInteger`（方法）
+
+```cpp
+static PlistValue MakeInteger(Int64 value)
+```
+
+构造整数。
+
+- 参数 `value`：整数值。
+- 返回：新的 plist 值。
+#### `PlistValue::MakeReal`（方法）
+
+```cpp
+static PlistValue MakeReal(Float64 value)
+```
+
+构造实数。
+
+- 参数 `value`：实数值。
+- 返回：新的 plist 值。
+#### `PlistValue::MakeString`（方法）
+
+```cpp
+static PlistValue MakeString(const String& value)
+```
+
+构造字符串。
+
+- 参数 `value`：UTF-8 文本。
+- 返回：新的 plist 值。
+#### `PlistValue::MakeData`（方法）
+
+```cpp
+static PlistValue MakeData(const Collections::List<Byte>& value)
+```
+
+构造字节串。
+
+- 参数 `value`：字节序列。
+- 返回：新的 plist 值。
+#### `PlistValue::MakeDate`（方法）
+
+```cpp
+static PlistValue MakeDate(Float64 unixSeconds)
+```
+
+构造日期。
+
+- 参数 `unixSeconds`：Unix 秒（1970 起）。
+- 返回：新的 plist 值。
+#### `PlistValue::MakeArray`（方法）
+
+```cpp
+static PlistValue MakeArray()
+```
+
+构造空数组。
+
+- 返回：新的 plist 值。
+#### `PlistValue::MakeDictionary`（方法）
+
+```cpp
+static PlistValue MakeDictionary()
+```
+
+构造空字典。
+
+- 返回：新的 plist 值。
+#### `PlistValue::Type`（方法）
+
+```cpp
+PlistType Type() const noexcept
+```
+
+当前类型。
+
+- 返回：类型标签。
+#### `PlistValue::AsBoolean`（方法）
+
+```cpp
+bool AsBoolean() const noexcept
+```
+
+布尔取值。
+
+- 返回：布尔值；非布尔类型返回 false。
+#### `PlistValue::AsInteger`（方法）
+
+```cpp
+Int64 AsInteger() const noexcept
+```
+
+整数取值（实数会向零截断）。
+
+- 返回：整数值；不可转换时为 0。
+#### `PlistValue::AsReal`（方法）
+
+```cpp
+Float64 AsReal() const noexcept
+```
+
+实数取值（整数会提升）。
+
+- 返回：实数值；不可转换时为 0。
+#### `PlistValue::AsDate`（方法）
+
+```cpp
+Float64 AsDate() const noexcept
+```
+
+Unix 秒形式的日期。
+
+- 返回：Unix 秒；非日期类型时为 0。
+#### `PlistValue::AsString`（方法）
+
+```cpp
+const String& AsString() const noexcept
+```
+
+字符串取值。
+
+- 返回：字符串引用；非字符串类型时为空串。
+#### `PlistValue::AsData`（方法）
+
+```cpp
+const Collections::List<Byte>& AsData() const noexcept
+```
+
+字节取值。
+
+- 返回：字节列表引用；非 Data 类型时为空列表。
+#### `PlistValue::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+元素或成员个数（标量返回 0）。
+
+- 返回：个数。
+#### `PlistValue::Add`（方法）
+
+```cpp
+void Add(const PlistValue& value)
+```
+
+数组追加元素（类型不是数组时会先转成数组）。
+
+- 参数 `value`：元素。
+#### `PlistValue::operator`（方法）
+
+```cpp
+const PlistValue& operator[](SizeType index) const
+```
+
+数组按下标访问。
+
+- 参数 `index`：下标。
+- 返回：元素引用；越界返回静态空值。
+#### `PlistValue::Set`（方法）
+
+```cpp
+void Set(const String& key, const PlistValue& value)
+```
+
+字典写入（同键覆盖，保持原位置）。
+
+- 参数 `key`：键。
+- 参数 `value`：值。
+#### `PlistValue::Find`（方法）
+
+```cpp
+const PlistValue* Find(const String& key) const
+```
+
+字典查找。
+
+- 参数 `key`：键。
+- 返回：值的指针；不存在返回 nullptr。
+#### `PlistValue::KeyAt`（方法）
+
+```cpp
+const String& KeyAt(SizeType index) const
+```
+
+字典第 index 个键。
+
+- 参数 `index`：下标。
+- 返回：键引用；越界返回空串。
+#### `PlistValue::ValueAt`（方法）
+
+```cpp
+const PlistValue& ValueAt(SizeType index) const
+```
+
+字典第 index 个值。
+
+- 参数 `index`：下标。
+- 返回：值引用；越界返回静态空值。
+#### `AppleEpochOffset`（字段）
+
+```cpp
+static constexpr Int64 AppleEpochOffset = 978307200
+```
+
+1970-01-01 与 2001-01-01 之间的秒数差。
+
+#### `MaxDepth`（字段）
+
+```cpp
+static constexpr SizeType MaxDepth = 64
+```
+
+递归解析的最大深度。
+
+#### `DaysFromCivil`（方法）
+
+```cpp
+inline Int64 DaysFromCivil(Int64 year, UInt32 month, UInt32 day) noexcept
+```
+
+公历日期 → 1970 起的天数（Howard Hinnant 算法）。
+
+- 参数 `year`：年。
+- 参数 `month`：月（1..12）。
+- 参数 `day`：日（1..31）。
+- 返回：天数。
+#### `CivilFromDays`（方法）
+
+```cpp
+inline void CivilFromDays(Int64 days, Int64& year, UInt32& month, UInt32& day) noexcept
+```
+
+1970 起的天数 → 公历日期。
+
+- 参数 `days`：天数。
+- 参数 `year`：输出年。
+- 参数 `month`：输出月。
+- 参数 `day`：输出日。
+#### `ToIso8601`（方法）
+
+```cpp
+inline String ToIso8601(Float64 unixSeconds)
+```
+
+Unix 秒 → ISO8601 文本（UTC，秒精度）。
+
+- 参数 `unixSeconds`：Unix 秒。
+- 返回：形如 `2026-11-12T04:39:35Z` 的文本。
+#### `ParseDigits`（方法）
+
+```cpp
+inline bool ParseDigits(const String& text, SizeType offset, SizeType count, Int64& value) noexcept
+```
+
+解析固定宽度的十进制数字。
+
+- 参数 `text`：源文本。
+- 参数 `offset`：起始下标。
+- 参数 `count`：位数。
+- 参数 `value`：输出值。
+- 返回：全为数字时 true。
+#### `TryParseIso8601`（方法）
+
+```cpp
+inline bool TryParseIso8601(const String& text, Float64& unixSeconds) noexcept
+```
+
+解析 ISO8601 文本（UTC，秒精度，允许小数秒）。
+
+- 参数 `text`：形如 `2026-11-12T04:39:35Z` 的文本。
+- 参数 `unixSeconds`：输出 Unix 秒。
+- 返回：格式不符时 false。
+#### `Utf8ToUtf16Be`（方法）
+
+```cpp
+inline void Utf8ToUtf16Be(const String& text, Collections::List<Byte>& output)
+```
+
+UTF-8 → UTF-16BE 字节序列。
+
+- 参数 `text`：UTF-8 文本。
+- 参数 `output`：输出字节列表（会被清空）。
+#### `Utf16BeToUtf8`（方法）
+
+```cpp
+inline String Utf16BeToUtf8(const Byte* data, SizeType byteCount)
+```
+
+UTF-16BE 字节序列 → UTF-8 文本。
+
+- 参数 `data`：字节起点。
+- 参数 `byteCount`：字节数（必须是偶数）。
+- 返回：UTF-8 文本。
+#### `AppendBigEndian`（方法）
+
+```cpp
+inline void AppendBigEndian(Collections::List<Byte>& output, UInt64 value, SizeType byteCount)
+```
+
+按大端追加若干字节。
+
+- 参数 `output`：输出列表。
+- 参数 `value`：数值。
+- 参数 `byteCount`：字节数（1..8）。
+#### `ReadBigEndian`（方法）
+
+```cpp
+inline UInt64 ReadBigEndian(const Byte* data, SizeType byteCount) noexcept
+```
+
+按大端读取若干字节。
+
+- 参数 `data`：字节起点。
+- 参数 `byteCount`：字节数（1..8）。
+- 返回：读到的值。
+#### `AppendXmlEscaped`（方法）
+
+```cpp
+inline void AppendXmlEscaped(String& output, const String& text)
+```
+
+追加 XML 转义后的文本。
+
+- 参数 `output`：输出字符串。
+- 参数 `text`：原始文本。
+#### `XmlUnescape`（方法）
+
+```cpp
+inline String XmlUnescape(const String& text)
+```
+
+反转义 XML 实体。
+
+- 参数 `text`：源文本。
+- 返回：反转义结果。
+#### `PropertyList`（类型）
+
+```cpp
+class PropertyList final {
+```
+
+plist 编解码入口（全部静态函数）。
+
+#### `PropertyList::PropertyList`（方法）
+
+```cpp
+PropertyList()
+```
+
+禁用实例化，编解码都是静态函数。
+
+#### `PropertyList::TryParseXml`（方法）
+
+```cpp
+static bool TryParseXml(const StringView& text, PlistValue& output, String* errorMessage = nullptr)
+```
+
+解析 XML plist。
+
+- 参数 `text`：文本。
+- 参数 `output`：输出值；失败时不修改。
+- 参数 `errorMessage`：可选错误信息。
+- 返回：成功时 true。
+#### `PropertyList::WriteXml`（方法）
+
+```cpp
+static String WriteXml(const PlistValue& value)
+```
+
+序列化为 XML plist。
+
+- 参数 `value`：根值。
+- 返回：完整 XML 文本。
+#### `PropertyList::TryParseBinary`（方法）
+
+```cpp
+static bool TryParseBinary(const void* data, SizeType length, PlistValue& output, String* errorMessage = nullptr)
+```
+
+解析二进制 plist（bplist00）。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 参数 `output`：输出值；失败时不修改。
+- 参数 `errorMessage`：可选错误信息。
+- 返回：成功时 true。
+#### `PropertyList::WriteBinary`（方法）
+
+```cpp
+static Collections::List<Byte> WriteBinary(const PlistValue& value)
+```
+
+序列化为二进制 plist。
+
+- 参数 `value`：根值。
+- 返回：字节序列（以 bplist00 开头）。
+## ASL/Formats/ProtobufWire.h
+
+#### `ProtobufWireType`（类型）
+
+```cpp
+enum class ProtobufWireType : UInt8 {
+```
+
+Protobuf wire type。
+
+#### `Varint`（枚举值）
+
+```cpp
+Varint = 0
+```
+
+varint。
+
+#### `Fixed64`（枚举值）
+
+```cpp
+Fixed64 = 1
+```
+
+固定 64 位。
+
+#### `LengthDelimited`（枚举值）
+
+```cpp
+LengthDelimited = 2
+```
+
+长度前缀。
+
+#### `StartGroup`（枚举值）
+
+```cpp
+StartGroup = 3
+```
+
+组开始（不支持）。
+
+#### `EndGroup`（枚举值）
+
+```cpp
+EndGroup = 4
+```
+
+组结束（不支持）。
+
+#### `Fixed32`（枚举值）
+
+```cpp
+Fixed32 = 5
+```
+
+固定 32 位。
+
+#### `ProtobufWriter`（类型）
+
+```cpp
+class ProtobufWriter final {
+```
+
+Protobuf 编码器。
+
+#### `ProtobufWriter::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空缓冲。
+
+#### `ProtobufWriter::WriteTag`（方法）
+
+```cpp
+void WriteTag(UInt32 field, ProtobufWireType type)
+```
+
+写字段 tag。
+
+- 参数 `field`：字段号（≥1）。
+- 参数 `type`：wire type。
+#### `ProtobufWriter::WriteUInt64Field`（方法）
+
+```cpp
+void WriteUInt64Field(UInt32 field, UInt64 value)
+```
+
+写无符号 varint 字段。
+
+- 参数 `field`：字段号。
+- 参数 `value`：值。
+#### `ProtobufWriter::WriteInt64Field`（方法）
+
+```cpp
+void WriteInt64Field(UInt32 field, Int64 value)
+```
+
+写有符号 zigzag 字段。
+
+- 参数 `field`：字段号。
+- 参数 `value`：值。
+#### `ProtobufWriter::WriteInt32Field`（方法）
+
+```cpp
+void WriteInt32Field(UInt32 field, Int32 value)
+```
+
+写有符号 32 位 zigzag 字段。
+
+- 参数 `field`：字段号。
+- 参数 `value`：值。
+#### `ProtobufWriter::WriteBoolField`（方法）
+
+```cpp
+void WriteBoolField(UInt32 field, bool value)
+```
+
+写 bool 字段。
+
+- 参数 `field`：字段号。
+- 参数 `value`：值。
+#### `ProtobufWriter::WriteFixed32Field`（方法）
+
+```cpp
+void WriteFixed32Field(UInt32 field, UInt32 value)
+```
+
+写 fixed32 字段。
+
+- 参数 `field`：字段号。
+- 参数 `value`：值。
+#### `ProtobufWriter::WriteFixed64Field`（方法）
+
+```cpp
+void WriteFixed64Field(UInt32 field, UInt64 value)
+```
+
+写 fixed64 字段。
+
+- 参数 `field`：字段号。
+- 参数 `value`：值。
+#### `ProtobufWriter::WriteFloatField`（方法）
+
+```cpp
+void WriteFloatField(UInt32 field, Float32 value)
+```
+
+写 float 字段。
+
+- 参数 `field`：字段号。
+- 参数 `value`：值。
+#### `ProtobufWriter::WriteBytesField`（方法）
+
+```cpp
+void WriteBytesField(UInt32 field, const void* data, SizeType size)
+```
+
+写 bytes/string 字段。
+
+- 参数 `field`：字段号。
+- 参数 `data`：字节起始。
+- 参数 `size`：字节数。
+#### `ProtobufWriter::WriteStringField`（方法）
+
+```cpp
+void WriteStringField(UInt32 field, StringView text)
+```
+
+写字符串字段。
+
+- 参数 `field`：字段号。
+- 参数 `text`：文本。
+#### `ProtobufWriter::Data`（方法）
+
+```cpp
+const std::vector<UInt8>& Data() const noexcept
+```
+
+编码结果。
+
+- 返回：字节缓冲。
+#### `ProtobufWriter::TakeData`（方法）
+
+```cpp
+std::vector<UInt8> TakeData()
+```
+
+编码结果（移动）。
+
+- 返回：字节缓冲。
+#### `ProtobufReader`（类型）
+
+```cpp
+class ProtobufReader final {
+```
+
+Protobuf 解码器。
+
+#### `ProtobufReader::ProtobufReader`（方法）
+
+```cpp
+ProtobufReader(const UInt8* data, SizeType size) noexcept : data_(data), size_(size)
+```
+
+绑定输入。
+
+- 参数 `data`：字节起始。
+- 参数 `size`：字节数。
+#### `ProtobufReader::AtEnd`（方法）
+
+```cpp
+bool AtEnd() const noexcept
+```
+
+是否到末尾。
+
+#### `ProtobufReader::Position`（方法）
+
+```cpp
+SizeType Position() const noexcept
+```
+
+当前位置。
+
+#### `ProtobufReader::ReadTag`（方法）
+
+```cpp
+bool ReadTag(UInt32& field, ProtobufWireType& type)
+```
+
+读 tag。
+
+- 参数 `field`：输出字段号。
+- 参数 `type`：输出 wire type。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadVarint`（方法）
+
+```cpp
+bool ReadVarint(UInt64& value)
+```
+
+读无符号 varint。
+
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadSInt64`（方法）
+
+```cpp
+bool ReadSInt64(Int64& value)
+```
+
+读 zigzag 有符号整数。
+
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadInt32`（方法）
+
+```cpp
+bool ReadInt32(Int32& value)
+```
+
+读 int32（按 int64 zigzag 截断）。
+
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadBool`（方法）
+
+```cpp
+bool ReadBool(bool& value)
+```
+
+读 bool。
+
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadFixed32`（方法）
+
+```cpp
+bool ReadFixed32(UInt32& value)
+```
+
+读固定 32 位。
+
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadFixed64`（方法）
+
+```cpp
+bool ReadFixed64(UInt64& value)
+```
+
+读固定 64 位。
+
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadFloat`（方法）
+
+```cpp
+bool ReadFloat(Float32& value)
+```
+
+读 float。
+
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `ProtobufReader::ReadLengthDelimited`（方法）
+
+```cpp
+bool ReadLengthDelimited(const UInt8*& slice, SizeType& length)
+```
+
+读 length-delimited 子区间。
+
+- 参数 `slice`：输出指针。
+- 参数 `length`：输出长度。
+- 返回：成功返回 true。
+#### `ProtobufReader::SkipField`（方法）
+
+```cpp
+bool SkipField(ProtobufWireType type)
+```
+
+跳过当前字段。
+
+- 参数 `type`：wire type。
+- 返回：成功返回 true（group 返回 false）。
+## ASL/Formats/QrCode.h
+
+#### `QrEccLevel`（类型）
+
+```cpp
+enum class QrEccLevel {
+```
+
+QR 纠错等级（对应标准 L/M/Q/H，纠错能力递增）。
+
+#### `L`（枚举值）
+
+```cpp
+L = 0
+```
+
+L：约 7% 纠错。
+
+#### `M`（枚举值）
+
+```cpp
+M = 1
+```
+
+M：约 15% 纠错。
+
+#### `Q`（枚举值）
+
+```cpp
+Q = 2
+```
+
+Q：约 25% 纠错。
+
+#### `H`（枚举值）
+
+```cpp
+H = 3
+```
+
+H：约 30% 纠错。
+
+#### `QrCode`（类型）
+
+```cpp
+struct QrCode {
+```
+
+编码结果：模块位图与元信息。
+
+#### `QrCode::Version`（字段）
+
+```cpp
+Int32 Version
+```
+
+版本号（1–4）。
+
+#### `QrCode::Size`（字段）
+
+```cpp
+Int32 Size
+```
+
+边长（模块数，= 21 + 4×(版本-1)）。
+
+#### `QrCode::Ecc`（字段）
+
+```cpp
+QrEccLevel Ecc = QrEccLevel::L
+```
+
+纠错等级。
+
+#### `QrCode::Mask`（字段）
+
+```cpp
+Int32 Mask
+```
+
+选中的掩码（0–7）。
+
+#### `QrCode::Modules`（字段）
+
+```cpp
+std::vector<char> Modules
+```
+
+模块位图（行优先，1 = 深色）。
+
+#### `QrCode::At`（方法）
+
+```cpp
+bool At(Int32 x, Int32 y) const noexcept
+```
+
+查询模块颜色。
+
+- 参数 `x`：列。
+- 参数 `y`：行。
+- 返回：深色返回 true；越界返回 false。
+#### `QrCode::CountDark`（方法）
+
+```cpp
+Int32 CountDark() const noexcept
+```
+
+统计深色模块数量。
+
+- 返回：深色模块数。
+#### `QrCode::ToAsciiArt`（方法）
+
+```cpp
+String ToAsciiArt() const
+```
+
+导出 ASCII 图（每个模块两个字符宽，深色用 "##"）。
+
+- 返回：多行文本。
+#### `QrEncoder`（类型）
+
+```cpp
+class QrEncoder {
+```
+
+QR 编码器（纯函数，无状态）。
+
+#### `QrEncoder::MatrixSize`（方法）
+
+```cpp
+static Int32 MatrixSize(Int32 version) noexcept
+```
+
+版本对应的矩阵边长。
+
+- 参数 `version`：版本（1–4）。
+- 返回：边长；越界返回 0。
+#### `QrEncoder::CapacityBytes`（方法）
+
+```cpp
+static Int32 CapacityBytes(Int32 version, QrEccLevel ecc) noexcept
+```
+
+指定版本/纠错等级下字节模式可容纳的最大字节数。
+
+- 参数 `version`：版本（1–4）。
+- 参数 `ecc`：纠错等级。
+- 返回：字节容量；版本越界返回 0。
+#### `QrEncoder::MinVersion`（方法）
+
+```cpp
+static Int32 MinVersion(SizeType byteLength, QrEccLevel ecc) noexcept
+```
+
+在指定纠错等级下容纳 byteLength 字节所需的最小版本。
+
+- 参数 `byteLength`：字节数。
+- 参数 `ecc`：纠错等级。
+- 返回：版本 1–4；放不下返回 0。
+#### `QrEncoder::FormatBits`（方法）
+
+```cpp
+static Int32 FormatBits(QrEccLevel ecc, Int32 mask) noexcept
+```
+
+格式信息的 15 位 BCH 编码（含 0x5412 掩码）。
+
+- 参数 `ecc`：纠错等级。
+- 参数 `mask`：掩码 0–7。
+- 返回：15 位格式值。
+#### `QrEncoder::Encode`（方法）
+
+```cpp
+static bool Encode(StringView text, QrEccLevel ecc, QrCode& out)
+```
+
+编码文本（UTF-8 字节，字节模式）。
+
+- 参数 `text`：文本（字节数受版本 1–4 容量限制）。
+- 参数 `ecc`：纠错等级。
+- 参数 `out`：输出结果。
+- 返回：成功返回 true（超长或空文本返回 false）。
+## ASL/Formats/Sdp.h
+
+#### `SdpMedia`（类型）
+
+```cpp
+struct SdpMedia final {
+```
+
+一个媒体段。
+
+#### `SdpMedia::Type`（字段）
+
+```cpp
+std::string Type
+```
+
+媒体类型（audio/video/...）。
+
+#### `SdpMedia::Port`（字段）
+
+```cpp
+UInt16 Port
+```
+
+端口（0 表示禁用）。
+
+#### `SdpMedia::PortCount`（字段）
+
+```cpp
+UInt16 PortCount = 1
+```
+
+端口数量（默认 1）。
+
+#### `SdpMedia::Protocol`（字段）
+
+```cpp
+std::string Protocol
+```
+
+传输协议（如 RTP/AVP）。
+
+#### `SdpMedia::Formats`（字段）
+
+```cpp
+std::vector<std::string> Formats
+```
+
+负载格式列表。
+
+#### `SdpMedia::Lines`（字段）
+
+```cpp
+std::vector<std::pair<char, std::string>> Lines
+```
+
+该媒体段随后出现的行（类型字符 + 值）。
+
+#### `SdpDocument`（类型）
+
+```cpp
+struct SdpDocument final {
+```
+
+一份 SDP 文档。
+
+#### `SdpDocument::SessionLines`（字段）
+
+```cpp
+std::vector<std::pair<char, std::string>> SessionLines
+```
+
+会话级行（不含 v= 与 m=）。
+
+#### `SdpDocument::Media`（字段）
+
+```cpp
+std::vector<SdpMedia> Media
+```
+
+媒体段列表。
+
+#### `SdpCodec`（类型）
+
+```cpp
+class SdpCodec final {
+```
+
+SDP 解析与格式化。
+
+#### `SdpCodec::MaximumSize`（字段）
+
+```cpp
+static constexpr SizeType MaximumSize = 1u << 20
+```
+
+输入最大字节数。
+
+#### `SdpCodec::SdpCodec`（方法）
+
+```cpp
+SdpCodec()
+```
+
+构造 `SdpCodec`：按参数初始化实例。
+
+#### `SdpCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const std::string& text, SdpDocument& document)
+```
+
+解析 SDP 文本。
+
+- 参数 `text`：完整文本。
+- 参数 `document`：输出；失败时保持原值。
+- 返回：首行、行类型与媒体行均合法时返回 true。
+#### `SdpCodec::Format`（方法）
+
+```cpp
+static bool Format(const SdpDocument& document, std::string& output)
+```
+
+格式化为 CRLF 文本。
+
+- 参数 `document`：文档内容。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：行与媒体字段合法时返回 true。
+## ASL/Formats/Semver.h
+
+#### `SemanticVersion`（类型）
+
+```cpp
+class SemanticVersion {
+```
+
+语义化版本（SemVer 2.0）。
+
+#### `SemanticVersion::Major`（字段）
+
+```cpp
+Int32 Major
+```
+
+主版本号。
+
+#### `SemanticVersion::Minor`（字段）
+
+```cpp
+Int32 Minor
+```
+
+次版本号。
+
+#### `SemanticVersion::Patch`（字段）
+
+```cpp
+Int32 Patch
+```
+
+修订号。
+
+#### `SemanticVersion::Prerelease`（字段）
+
+```cpp
+String Prerelease
+```
+
+预发布标识（不含前导 '-'；空 = 正式版）。
+
+#### `SemanticVersion::BuildMetadata`（字段）
+
+```cpp
+String BuildMetadata
+```
+
+构建元数据（不含前导 '+'；不参与比较）。
+
+#### `SemanticVersion::SemanticVersion`（方法）
+
+```cpp
+SemanticVersion()
+```
+
+构造 0.0.0。
+
+#### `SemanticVersion::SemanticVersion`（方法）
+
+```cpp
+SemanticVersion(Int32 major, Int32 minor, Int32 patch) : Major(major), Minor(minor), Patch(patch)
+```
+
+构造指定版本的正式版。
+
+- 参数 `major`：主版本号。
+- 参数 `minor`：次版本号。
+- 参数 `patch`：修订号。
+#### `SemanticVersion::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, SemanticVersion& out)
+```
+
+解析 SemVer 文本（允许可选的前导 'v'）。
+
+- 参数 `text`：输入文本。
+- 参数 `out`：解析结果；失败时保持不变。
+- 返回：合法返回 true。
+#### `SemanticVersion::IsPrerelease`（方法）
+
+```cpp
+bool IsPrerelease() const noexcept
+```
+
+是否为预发布版本。
+
+- 返回：有预发布标识返回 true。
+#### `SemanticVersion::ToString`（方法）
+
+```cpp
+String ToString() const
+```
+
+输出 "MAJOR.MINOR.PATCH[-pre][+build]"。
+
+- 返回：版本文本。
+#### `SemanticVersion::ComparePrecedence`（方法）
+
+```cpp
+Int32 ComparePrecedence(const SemanticVersion& other) const
+```
+
+按 SemVer 优先级比较（忽略构建元数据）。
+
+- 参数 `other`：另一版本。
+- 返回：小于返回 -1，相等 0，大于 1。
+#### `SemanticVersion::operator`（方法）
+
+```cpp
+bool operator==(const SemanticVersion& other) const
+```
+
+相等（优先级相等，构建元数据不参与）。
+
+- 参数 `other`：另一版本。
+- 返回：相等返回 true。
+#### `SemanticVersion::operator`（方法）
+
+```cpp
+bool operator!=(const SemanticVersion& other) const
+```
+
+不等。
+
+- 参数 `other`：另一版本。
+- 返回：不等返回 true。
+#### `SemanticVersion::operator`（方法）
+
+```cpp
+bool operator<(const SemanticVersion& other) const
+```
+
+优先级小于。
+
+- 参数 `other`：另一版本。
+- 返回：小于返回 true。
+#### `SemanticVersion::operator`（方法）
+
+```cpp
+bool operator<=(const SemanticVersion& other) const
+```
+
+优先级小于等于。
+
+- 参数 `other`：另一版本。
+- 返回：小于等于返回 true。
+#### `SemanticVersion::operator`（方法）
+
+```cpp
+bool operator>(const SemanticVersion& other) const
+```
+
+优先级大于。
+
+- 参数 `other`：另一版本。
+- 返回：大于返回 true。
+#### `SemanticVersion::operator`（方法）
+
+```cpp
+bool operator>=(const SemanticVersion& other) const
+```
+
+优先级大于等于。
+
+- 参数 `other`：另一版本。
+- 返回：大于等于返回 true。
+#### `SemanticVersion::NextMajor`（方法）
+
+```cpp
+SemanticVersion NextMajor() const
+```
+
+下一个主版本（清空预发布与构建元数据）。
+
+- 返回：新版本。
+#### `SemanticVersion::NextMinor`（方法）
+
+```cpp
+SemanticVersion NextMinor() const
+```
+
+下一个次版本（清空预发布与构建元数据）。
+
+- 返回：新版本。
+#### `SemanticVersion::NextPatch`（方法）
+
+```cpp
+SemanticVersion NextPatch() const
+```
+
+下一个修订版本（清空预发布与构建元数据）。
+
+- 返回：新版本。
+#### `SemanticVersion::Satisfies`（方法）
+
+```cpp
+bool Satisfies(StringView range) const
+```
+
+判断当前版本是否满足范围表达式。
+
+- 参数 `range`：范围；空串表示任意版本。
+- 返回：满足返回 true。
+- 说明：多个范围用 `||` 分隔；同一范围内用空格或逗号分隔多个条件。
+## ASL/Formats/StlMesh.h
+
+#### `StlTriangle`（类型）
+
+```cpp
+struct StlTriangle final {
+```
+
+一个 STL 三角形。
+
+#### `StlTriangle::Normal`（字段）
+
+```cpp
+float Normal[3] = {0.0f, 0.0f, 0.0f}
+```
+
+法线。
+
+#### `StlTriangle::Attribute`（字段）
+
+```cpp
+UInt16 Attribute
+```
+
+属性字节（仅二进制）。
+
+#### `StlMesh`（类型）
+
+```cpp
+struct StlMesh final {
+```
+
+一个 STL 网格。
+
+#### `StlMesh::Name`（字段）
+
+```cpp
+std::string Name
+```
+
+头部/实体名称。
+
+#### `StlMesh::Triangles`（字段）
+
+```cpp
+std::vector<StlTriangle> Triangles
+```
+
+三角形。
+
+#### `StlCodec`（类型）
+
+```cpp
+class StlCodec final {
+```
+
+STL 解析与写出。
+
+#### `StlCodec::BinaryHeaderSize`（字段）
+
+```cpp
+static constexpr SizeType BinaryHeaderSize = 80
+```
+
+二进制头长度。
+
+#### `StlCodec::TriangleSize`（字段）
+
+```cpp
+static constexpr SizeType TriangleSize = 50
+```
+
+单个三角形字节数。
+
+#### `StlCodec::MaximumTriangles`（字段）
+
+```cpp
+static constexpr SizeType MaximumTriangles = 1000000
+```
+
+三角形数量上限。
+
+#### `StlCodec::StlCodec`（方法）
+
+```cpp
+StlCodec()
+```
+
+构造 `StlCodec`：按参数初始化实例。
+
+#### `StlCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType size, StlMesh& mesh)
+```
+
+自动识别并解析 STL。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `mesh`：输出；失败时保持原值。
+- 返回：结构、数量与浮点都合法时返回 true。
+#### `StlCodec::ParseAscii`（方法）
+
+```cpp
+static bool ParseAscii(const std::string& text, StlMesh& mesh)
+```
+
+解析 ASCII STL 文本。
+
+- 参数 `text`：文本内容。
+- 参数 `mesh`：输出；失败时保持原值。
+- 返回：语法与浮点都合法时返回 true。
+#### `StlCodec::ParseBinary`（方法）
+
+```cpp
+static bool ParseBinary(const UInt8* data, SizeType size, StlMesh& mesh)
+```
+
+解析二进制 STL。
+
+- 参数 `data`：文件起始地址。
+- 参数 `size`：字节数。
+- 参数 `mesh`：输出；失败时保持原值。
+- 返回：数量、长度与浮点都合法时返回 true。
+#### `StlCodec::WriteBinary`（方法）
+
+```cpp
+static bool WriteBinary(const StlMesh& mesh, std::vector<UInt8>& output)
+```
+
+写出二进制 STL。
+
+- 参数 `mesh`：网格；名称最长 80 字节。
+- 参数 `output`：输出字节（覆盖旧内容）。
+- 返回：数量、浮点与名称都合法时返回 true。
+#### `StlCodec::WriteAscii`（方法）
+
+```cpp
+static bool WriteAscii(const StlMesh& mesh, std::string& output)
+```
+
+写出 ASCII STL。
+
+- 参数 `mesh`：网格。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：名称与浮点都合法时返回 true。
+## ASL/Formats/SubRip.h
+
+#### `SubRipCue`（类型）
+
+```cpp
+struct SubRipCue final {
+```
+
+一条字幕。
+
+#### `SubRipCue::Index`（字段）
+
+```cpp
+UInt32 Index
+```
+
+序号（非零）。
+
+#### `SubRipCue::StartMilliseconds`（字段）
+
+```cpp
+UInt64 StartMilliseconds
+```
+
+起始时间（毫秒）。
+
+#### `SubRipCue::EndMilliseconds`（字段）
+
+```cpp
+UInt64 EndMilliseconds
+```
+
+结束时间（毫秒）。
+
+#### `SubRipCue::Text`（字段）
+
+```cpp
+std::string Text
+```
+
+文本，多行以 `\n` 分隔。
+
+#### `SubRipCodec`（类型）
+
+```cpp
+class SubRipCodec final {
+```
+
+SubRip 解析与格式化。
+
+#### `SubRipCodec::MaximumSize`（字段）
+
+```cpp
+static constexpr SizeType MaximumSize = 16u << 20
+```
+
+输入最大字节数。
+
+#### `SubRipCodec::SubRipCodec`（方法）
+
+```cpp
+SubRipCodec()
+```
+
+构造 `SubRipCodec`：按参数初始化实例。
+
+#### `SubRipCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const std::string& text, std::vector<SubRipCue>& cues)
+```
+
+解析字幕文本。
+
+- 参数 `text`：完整文件内容。
+- 参数 `cues`：输出字幕列表（覆盖旧内容）。
+- 返回：全部块合法时返回 true。
+#### `SubRipCodec::Format`（方法）
+
+```cpp
+static bool Format(const std::vector<SubRipCue>& cues, std::string& output)
+```
+
+格式化为 .srt 文本（CRLF）。
+
+- 参数 `cues`：字幕列表。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：序号与时间合法时返回 true。
+#### `SubRipCodec::FormatTime`（方法）
+
+```cpp
+static std::string FormatTime(UInt64 milliseconds)
+```
+
+把毫秒格式化为 HH:MM:SS,mmm。
+
+- 参数 `milliseconds`：毫秒数。
+- 返回：时间文本。
+## ASL/Formats/SubStationAlpha.h
+
+#### `AssDocument`（类型）
+
+```cpp
+struct AssDocument final {
+```
+
+一份 ASS/SSA 文档的结构化内容。
+
+#### `AssDocument::ScriptInfo`（字段）
+
+```cpp
+std::vector<std::pair<std::string, std::string>> ScriptInfo
+```
+
+Script Info 键值对（保持顺序）。
+
+#### `AssDocument::StyleFormat`（字段）
+
+```cpp
+std::vector<std::string> StyleFormat
+```
+
+样式字段名。
+
+#### `AssDocument::Styles`（字段）
+
+```cpp
+std::vector<std::vector<std::string>> Styles
+```
+
+样式行（字段数等于 StyleFormat）。
+
+#### `AssDocument::EventFormat`（字段）
+
+```cpp
+std::vector<std::string> EventFormat
+```
+
+事件字段名。
+
+#### `AssDocument::Events`（字段）
+
+```cpp
+std::vector<std::vector<std::string>> Events
+```
+
+事件行（字段数等于 EventFormat）。
+
+#### `AssCodec`（类型）
+
+```cpp
+class AssCodec final {
+```
+
+ASS/SSA 解析与格式化。
+
+#### `AssCodec::AssCodec`（方法）
+
+```cpp
+AssCodec()
+```
+
+构造 `AssCodec`：按参数初始化实例。
+
+#### `AssCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const std::string& text, AssDocument& document)
+```
+
+解析 ASS/SSA 文本。
+
+- 参数 `text`：完整文件内容。
+- 参数 `document`：输出；失败时保持原值。
+- 返回：节结构与字段数合法时返回 true。
+#### `AssCodec::Format`（方法）
+
+```cpp
+static bool Format(const AssDocument& document, std::string& output)
+```
+
+格式化为 CRLF 文本。
+
+- 参数 `document`：文档内容。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：字段合法时返回 true。
+#### `AssCodec::FindField`（方法）
+
+```cpp
+static bool FindField(const std::vector<std::string>& format, const std::string& name, SizeType& index)
+```
+
+查找字段下标。
+
+- 参数 `format`：字段名列表。
+- 参数 `name`：字段名（大小写不敏感）。
+- 参数 `index`：输出下标。
+- 返回：找到时返回 true。
+#### `AssCodec::Field`（方法）
+
+```cpp
+static bool Field(const std::vector<std::string>& format, const std::vector<std::string>& fields, const std::string& name, std::string& value)
+```
+
+读取字段值。
+
+- 参数 `format`：字段名列表。
+- 参数 `fields`：字段值列表。
+- 参数 `name`：字段名（大小写不敏感）。
+- 参数 `value`：输出值。
+- 返回：字段存在且下标有效时返回 true。
+## ASL/Formats/Tar.h
+
+#### `TarEntryType`（类型）
+
+```cpp
+enum class TarEntryType : UInt8 {
+```
+
+类型 `TarEntryType`：职责与用法见下列公开成员。
+
+#### `RegularFile`（枚举值）
+
+```cpp
+RegularFile = 0,        ///< '0' 或 '\0'
+```
+
+枚举值 `RegularFile`。
+
+#### `HardLink`（枚举值）
+
+```cpp
+HardLink = 1,           ///< '1'
+```
+
+枚举值 `HardLink`。
+
+#### `SymbolicLink`（枚举值）
+
+```cpp
+SymbolicLink = 2,       ///< '2'
+```
+
+枚举值 `SymbolicLink`。
+
+#### `CharacterDevice`（枚举值）
+
+```cpp
+CharacterDevice = 3,    ///< '3'
+```
+
+枚举值 `CharacterDevice`。
+
+#### `BlockDevice`（枚举值）
+
+```cpp
+BlockDevice = 4,        ///< '4'
+```
+
+枚举值 `BlockDevice`。
+
+#### `Directory`（枚举值）
+
+```cpp
+Directory = 5,          ///< '5'
+```
+
+枚举值 `Directory`。
+
+#### `Fifo`（枚举值）
+
+```cpp
+Fifo = 6,               ///< '6'
+```
+
+枚举值 `Fifo`。
+
+#### `GlobalExtendedAttributes`（枚举值）
+
+```cpp
+GlobalExtendedAttributes = 7,   ///< 'g'
+```
+
+枚举值 `GlobalExtendedAttributes`。
+
+#### `ExtendedAttributes`（枚举值）
+
+```cpp
+ExtendedAttributes = 8          ///< 'x'
+```
+
+枚举值 `ExtendedAttributes`。
+
+#### `TarEntryFormat`（类型）
+
+```cpp
+enum class TarEntryFormat : UInt8 {
+```
+
+类型 `TarEntryFormat`：职责与用法见下列公开成员。
+
+#### `V7`（枚举值）
+
+```cpp
+V7 = 0
+```
+
+枚举值 `V7`。
+
+#### `Ustar`（枚举值）
+
+```cpp
+Ustar = 1
+```
+
+枚举值 `Ustar`。
+
+#### `Pax`（枚举值）
+
+```cpp
+Pax = 2
+```
+
+枚举值 `Pax`。
+
+#### `Gnu`（枚举值）
+
+```cpp
+Gnu = 3
+```
+
+枚举值 `Gnu`。
+
+#### `TarEntryTypeExtensions`（类型）
+
+```cpp
+class TarEntryTypeExtensions {
+```
+
+类型 `TarEntryTypeExtensions`：职责与用法见下列公开成员。
+
+#### `TarEntryTypeExtensions::ToFlag`（方法）
+
+```cpp
+static inline char ToFlag(TarEntryType type) noexcept
+```
+
+提供 `ToFlag` 相关的功能；具体语义见实现。
+
+- 参数 `type`：类型标识。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `TarEntryTypeExtensions::FromFlag`（方法）
+
+```cpp
+static inline TarEntryType FromFlag(char flag) noexcept
+```
+
+从输入构造或解析出 `FromFlag` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `flag`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarEntry`（类型）
+
+```cpp
+class TarEntry {
+```
+
+类型 `TarEntry`：职责与用法见下列公开成员。
+
+#### `TarEntry::Name`（字段）
+
+```cpp
+String Name
+```
+
+保存 `Name` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::EntryType`（字段）
+
+```cpp
+TarEntryType EntryType
+```
+
+保存 `EntryType` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::Format`（字段）
+
+```cpp
+TarEntryFormat Format
+```
+
+保存 `Format` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::Mode`（字段）
+
+```cpp
+Int32 Mode
+```
+
+保存 `Mode` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::Uid`（字段）
+
+```cpp
+Int64 Uid
+```
+
+保存 `Uid` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::Gid`（字段）
+
+```cpp
+Int64 Gid
+```
+
+保存 `Gid` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::UserName`（字段）
+
+```cpp
+String UserName
+```
+
+保存 `UserName` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::GroupName`（字段）
+
+```cpp
+String GroupName
+```
+
+保存 `GroupName` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::LinkName`（字段）
+
+```cpp
+String LinkName
+```
+
+保存 `LinkName` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::ModifiedTime`（字段）
+
+```cpp
+Time::DateTime ModifiedTime
+```
+
+保存 `ModifiedTime` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+保存 `Data` 的状态；类型与取值范围见声明。
+
+#### `TarEntry::TarEntry`（方法）
+
+```cpp
+TarEntry() : EntryType(TarEntryType::RegularFile) , Format(TarEntryFormat::Ustar) , Mode(0644) , Uid(0) , Gid(0) , ModifiedTime(Time::DateTime::FromComponents(2026, 1, 1, 0, 0, 0, 0))
+```
+
+提供 `TarEntry` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarEntry::TarEntry`（方法）
+
+```cpp
+explicit TarEntry(const String& name) : TarEntry()
+```
+
+提供 `TarEntry` 相关的功能；具体语义见实现。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarEntry::TarEntry`（方法）
+
+```cpp
+TarEntry(const String& name, TarEntryType type) : TarEntry()
+```
+
+提供 `TarEntry` 相关的功能；具体语义见实现。
+
+- 参数 `name`：名称标识。
+- 参数 `type`：类型标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarEntry::IsDirectory`（方法）
+
+```cpp
+bool IsDirectory() const noexcept
+```
+
+判断 `IsDirectory` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `TarEntry::Size`（方法）
+
+```cpp
+UInt64 Size() const noexcept
+```
+
+返回 `Size` 表示的计数或容量；空对象返回 0。
+
+- 返回：返回计数、长度或容量；空对象返回 0。
+#### `BlockSize`（字段）
+
+```cpp
+inline constexpr SizeType BlockSize = 512
+```
+
+保存 `BlockSize` 的状态；类型与取值范围见声明。
+
+#### `NameFieldSize`（字段）
+
+```cpp
+inline constexpr SizeType NameFieldSize = 100
+```
+
+保存 `NameFieldSize` 的状态；类型与取值范围见声明。
+
+#### `PrefixFieldSize`（字段）
+
+```cpp
+inline constexpr SizeType PrefixFieldSize = 155
+```
+
+保存 `PrefixFieldSize` 的状态；类型与取值范围见声明。
+
+#### `WriteOctal`（方法）
+
+```cpp
+inline void WriteOctal(char* field, SizeType width, UInt64 value) noexcept
+```
+
+八进制字段写入（width 包含结尾的 NUL）
+
+- 参数 `field`：其类型与用途由方法签名决定。
+- 参数 `width`：宽度（元素或像素列数）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ReadOctal`（方法）
+
+```cpp
+inline UInt64 ReadOctal(const char* field, SizeType width) noexcept
+```
+
+读取八进制字段；允许前导空格、结尾 NUL/空格
+
+- 参数 `field`：其类型与用途由方法签名决定。
+- 参数 `width`：宽度（元素或像素列数）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `WriteString`（方法）
+
+```cpp
+inline void WriteString(char* field, SizeType width, const String& value) noexcept
+```
+
+定长字段写入（不足补 0；超长由调用方先转成 PAX）
+
+- 参数 `field`：其类型与用途由方法签名决定。
+- 参数 `width`：宽度（元素或像素列数）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ReadString`（方法）
+
+```cpp
+inline String ReadString(const char* field, SizeType width)
+```
+
+定长字段读取
+
+- 参数 `field`：其类型与用途由方法签名决定。
+- 参数 `width`：宽度（元素或像素列数）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ComputeChecksum`（方法）
+
+```cpp
+inline UInt32 ComputeChecksum(const char block[BlockSize]) noexcept
+```
+
+计算校验和：chksum 字段按 8 个空格参与求和
+
+#### `IsZeroBlock`（方法）
+
+```cpp
+inline bool IsZeroBlock(const char block[BlockSize]) noexcept
+```
+
+函数 `IsZeroBlock`：按参数完成对应操作。
+
+- 参数 `block`：输入参数 `block`。
+- 返回：操作结果。
+#### `SplitName`（方法）
+
+```cpp
+inline bool SplitName(const String& name, String& prefix, String& leaf) noexcept
+```
+
+把名字拆成 name + prefix（USTAR 允许 prefix 155 字节）
+
+- 参数 `name`：名称标识。
+- 参数 `prefix`：其类型与用途由方法签名决定。
+- 参数 `leaf`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `AppendPaxRecord`（方法）
+
+```cpp
+inline void AppendPaxRecord(StringBuilder& builder, const char* key, const String& value)
+```
+
+写一个 PAX 记录："<len> key=value\n"，len 含自身长度
+
+- 参数 `builder`：其类型与用途由方法签名决定。
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarWriter`（类型）
+
+```cpp
+class TarWriter {
+```
+
+类型 `TarWriter`：职责与用法见下列公开成员。
+
+#### `TarWriter::TarWriter`（方法）
+
+```cpp
+explicit TarWriter(IO::Stream& output) : stream(&output) , finished(false)
+```
+
+提供 `TarWriter` 相关的功能；具体语义见实现。
+
+- 参数 `output`：输出缓冲；成功时被写入结果。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarWriter::TarWriter`（方法）
+
+```cpp
+TarWriter(const TarWriter&)
+```
+
+构造 `TarWriter`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const TarWriter&`。
+#### `TarWriter::operator`（方法）
+
+```cpp
+TarWriter& operator=(const TarWriter&)
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `TarWriter::WriteEntry`（方法）
+
+```cpp
+void WriteEntry(const TarEntry& entry)
+```
+
+执行 `WriteEntry` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `entry`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarWriter::WriteEntry`（方法）
+
+```cpp
+void WriteEntry(const String& name, Collections::Span<const Byte> content, Int32 mode = 0644)
+```
+
+函数 `WriteEntry`：按参数完成对应操作。
+
+- 参数 `name`：输入参数 `name`。
+- 参数 `content`：输入参数 `content`。
+- 参数 `mode`：输入参数 `mode`。
+- 返回：操作结果。
+#### `TarWriter::WriteEntry`（方法）
+
+```cpp
+void WriteEntry(const String& name, const String& text)
+```
+
+执行 `WriteEntry` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `name`：名称标识。
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarWriter::WriteDirectory`（方法）
+
+```cpp
+void WriteDirectory(const String& name, Int32 mode = 0755)
+```
+
+执行 `WriteDirectory` 描述的读写或生命周期操作；失败条件见返回值说明。
+
+- 参数 `name`：名称标识。
+- 参数 `mode`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarWriter::WriteEntryFromFile`（方法）
+
+```cpp
+bool WriteEntryFromFile(const String& filePath, const String& entryName)
+```
+
+从磁盘文件写入（读取其内容，保留修改时间与权限位）
+
+- 参数 `filePath`：其类型与用途由方法签名决定。
+- 参数 `entryName`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarWriter::Finish`（方法）
+
+```cpp
+void Finish()
+```
+
+写归档结尾（两个全零块）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarReader`（类型）
+
+```cpp
+class TarReader {
+```
+
+类型 `TarReader`：职责与用法见下列公开成员。
+
+#### `TarReader::TarReader`（方法）
+
+```cpp
+explicit TarReader(IO::Stream& input) : stream(&input) , reachedEnd(false)
+```
+
+提供 `TarReader` 相关的功能；具体语义见实现。
+
+- 参数 `input`：输入数据。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarReader::TarReader`（方法）
+
+```cpp
+TarReader(const TarReader&)
+```
+
+构造 `TarReader`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const TarReader&`。
+#### `TarReader::operator`（方法）
+
+```cpp
+TarReader& operator=(const TarReader&)
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `TarReader::CurrentEntry`（方法）
+
+```cpp
+const TarEntry& CurrentEntry() const noexcept
+```
+
+提供 `CurrentEntry` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarReader::ReadNextEntry`（方法）
+
+```cpp
+bool ReadNextEntry()
+```
+
+前进到下一条目；返回 false 表示归档结束
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TarReader::ExtractToDirectory`（方法）
+
+```cpp
+bool ExtractToDirectory(const String& destination)
+```
+
+把归档里的普通文件与目录解到目标目录
+
+- 参数 `destination`：目标对象或目标缓冲区。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/ThriftBinary.h
+
+#### `ThriftType`（类型）
+
+```cpp
+enum class ThriftType : UInt8 {
+```
+
+Thrift 字段类型。
+
+#### `Stop`（枚举值）
+
+```cpp
+Stop = 0
+```
+
+停止字段。
+
+#### `Void`（枚举值）
+
+```cpp
+Void = 1
+```
+
+void（仅用于方法返回）。
+
+#### `Bool`（枚举值）
+
+```cpp
+Bool = 2
+```
+
+bool。
+
+#### `Byte`（枚举值）
+
+```cpp
+Byte = 3
+```
+
+byte。
+
+#### `Double`（枚举值）
+
+```cpp
+Double = 4
+```
+
+double。
+
+#### `I16`（枚举值）
+
+```cpp
+I16 = 6
+```
+
+int16。
+
+#### `I32`（枚举值）
+
+```cpp
+I32 = 8
+```
+
+int32。
+
+#### `I64`（枚举值）
+
+```cpp
+I64 = 10
+```
+
+int64。
+
+#### `String`（枚举值）
+
+```cpp
+String = 11
+```
+
+字符串/二进制。
+
+#### `Struct`（枚举值）
+
+```cpp
+Struct = 12
+```
+
+结构体。
+
+#### `Map`（枚举值）
+
+```cpp
+Map = 13
+```
+
+映射。
+
+#### `Set`（枚举值）
+
+```cpp
+Set = 14
+```
+
+集合。
+
+#### `List`（枚举值）
+
+```cpp
+List = 15
+```
+
+列表。
+
+#### `ThriftWriter`（类型）
+
+```cpp
+class ThriftWriter final {
+```
+
+Thrift 二进制写入器。
+
+#### `ThriftWriter::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空缓冲。
+
+#### `ThriftWriter::WriteByte`（方法）
+
+```cpp
+void WriteByte(UInt8 value)
+```
+
+写 byte。
+
+#### `ThriftWriter::WriteBool`（方法）
+
+```cpp
+void WriteBool(bool value)
+```
+
+写 bool（0/1）。
+
+#### `ThriftWriter::WriteI16`（方法）
+
+```cpp
+void WriteI16(Int16 value)
+```
+
+写 i16。
+
+#### `ThriftWriter::WriteI32`（方法）
+
+```cpp
+void WriteI32(Int32 value)
+```
+
+写 i32。
+
+#### `ThriftWriter::WriteI64`（方法）
+
+```cpp
+void WriteI64(Int64 value)
+```
+
+写 i64。
+
+#### `ThriftWriter::WriteDouble`（方法）
+
+```cpp
+void WriteDouble(Float64 value)
+```
+
+写 double。
+
+#### `ThriftWriter::WriteString`（方法）
+
+```cpp
+void WriteString(StringView text)
+```
+
+写字符串（i32 长度 + 字节）。
+
+- 参数 `text`：文本。
+#### `ThriftWriter::WriteFieldBegin`（方法）
+
+```cpp
+void WriteFieldBegin(ThriftType type, Int16 id)
+```
+
+写字段头。
+
+- 参数 `type`：字段类型。
+- 参数 `id`：字段号。
+#### `ThriftWriter::WriteFieldStop`（方法）
+
+```cpp
+void WriteFieldStop()
+```
+
+写 STOP 字段。
+
+#### `ThriftWriter::WriteListBegin`（方法）
+
+```cpp
+void WriteListBegin(ThriftType element, Int32 count)
+```
+
+写列表/集合头。
+
+- 参数 `element`：元素类型。
+- 参数 `count`：元素数。
+#### `ThriftWriter::WriteMapBegin`（方法）
+
+```cpp
+void WriteMapBegin(ThriftType key, ThriftType value, Int32 count)
+```
+
+写映射头。
+
+- 参数 `key`：键类型。
+- 参数 `value`：值类型。
+- 参数 `count`：条目数。
+#### `ThriftWriter::Data`（方法）
+
+```cpp
+const std::vector<UInt8>& Data() const noexcept
+```
+
+编码结果。
+
+#### `ThriftWriter::TakeData`（方法）
+
+```cpp
+std::vector<UInt8> TakeData()
+```
+
+移出编码结果。
+
+#### `ThriftReader`（类型）
+
+```cpp
+class ThriftReader final {
+```
+
+Thrift 二进制读取器。
+
+#### `ThriftReader::ThriftReader`（方法）
+
+```cpp
+ThriftReader(const UInt8* data, SizeType size) noexcept : data_(data), size_(size)
+```
+
+绑定输入。
+
+#### `ThriftReader::AtEnd`（方法）
+
+```cpp
+bool AtEnd() const noexcept
+```
+
+是否到末尾。
+
+#### `ThriftReader::Position`（方法）
+
+```cpp
+SizeType Position() const noexcept
+```
+
+当前位置。
+
+#### `ThriftReader::ReadByte`（方法）
+
+```cpp
+bool ReadByte(UInt8& value)
+```
+
+读 byte。
+
+#### `ThriftReader::ReadBool`（方法）
+
+```cpp
+bool ReadBool(bool& value)
+```
+
+读 bool。
+
+#### `ThriftReader::ReadI16`（方法）
+
+```cpp
+bool ReadI16(Int16& value)
+```
+
+读 i16。
+
+#### `ThriftReader::ReadI32`（方法）
+
+```cpp
+bool ReadI32(Int32& value)
+```
+
+读 i32。
+
+#### `ThriftReader::ReadI64`（方法）
+
+```cpp
+bool ReadI64(Int64& value)
+```
+
+读 i64。
+
+#### `ThriftReader::ReadDouble`（方法）
+
+```cpp
+bool ReadDouble(Float64& value)
+```
+
+读 double。
+
+#### `ThriftReader::ReadString`（方法）
+
+```cpp
+bool ReadString(String& value)
+```
+
+读字符串。
+
+#### `ThriftReader::ReadFieldBegin`（方法）
+
+```cpp
+bool ReadFieldBegin(ThriftType& type, Int16& id)
+```
+
+读字段头。
+
+- 参数 `type`：输出类型。
+- 参数 `id`：输出字段号。
+- 返回：成功返回 true（STOP 也返回 true，由调用方判断）。
+#### `ThriftReader::ReadListBegin`（方法）
+
+```cpp
+bool ReadListBegin(ThriftType& element, Int32& count)
+```
+
+读列表/集合头。
+
+#### `ThriftReader::ReadMapBegin`（方法）
+
+```cpp
+bool ReadMapBegin(ThriftType& key, ThriftType& value, Int32& count)
+```
+
+读映射头。
+
+#### `ThriftReader::Skip`（方法）
+
+```cpp
+bool Skip(ThriftType type)
+```
+
+按类型跳过当前值。
+
+- 参数 `type`：值类型。
+- 返回：成功返回 true。
+## ASL/Formats/Toml.h
+
+#### `Type`（类型）
+
+```cpp
+enum class Type : UInt8 {
+```
+
+TOML 值类型。
+
+#### `Table`（枚举值）
+
+```cpp
+Table = 0
+```
+
+表（含根表、内联表、表数组的元素）。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 1
+```
+
+数组。
+
+#### `String`（枚举值）
+
+```cpp
+String = 2
+```
+
+字符串。
+
+#### `Integer`（枚举值）
+
+```cpp
+Integer = 3
+```
+
+64 位有符号整数。
+
+#### `Float`（枚举值）
+
+```cpp
+Float = 4
+```
+
+双精度浮点。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 5
+```
+
+布尔。
+
+#### `DateTime`（枚举值）
+
+```cpp
+DateTime = 6
+```
+
+日期/时间。
+
+#### `DateTimeKind`（类型）
+
+```cpp
+enum class DateTimeKind : UInt8 {
+```
+
+日期时间的四种形态。
+
+#### `OffsetDateTime`（枚举值）
+
+```cpp
+OffsetDateTime = 0
+```
+
+1979-05-27T07:32:00Z（带偏移）。
+
+#### `LocalDateTime`（枚举值）
+
+```cpp
+LocalDateTime = 1
+```
+
+1979-05-27T07:32:00（无偏移）。
+
+#### `LocalDate`（枚举值）
+
+```cpp
+LocalDate = 2
+```
+
+1979-05-27。
+
+#### `LocalTime`（枚举值）
+
+```cpp
+LocalTime = 3
+```
+
+07:32:00。
+
+#### `DateTime`（类型）
+
+```cpp
+struct DateTime {
+```
+
+解析后的日期时间（字段已校验，`Text` 保留原始写法）。
+
+#### `DateTime::Kind`（字段）
+
+```cpp
+DateTimeKind Kind = DateTimeKind::LocalDateTime
+```
+
+形态。
+
+#### `DateTime::Year`（字段）
+
+```cpp
+Int32 Year
+```
+
+年（本地时间形态为 0）。
+
+#### `DateTime::Month`（字段）
+
+```cpp
+Int32 Month
+```
+
+月 1..12（本地时间形态为 0）。
+
+#### `DateTime::Day`（字段）
+
+```cpp
+Int32 Day
+```
+
+日 1..31（本地时间形态为 0）。
+
+#### `DateTime::Hour`（字段）
+
+```cpp
+Int32 Hour
+```
+
+时 0..23。
+
+#### `DateTime::Minute`（字段）
+
+```cpp
+Int32 Minute
+```
+
+分 0..59。
+
+#### `DateTime::Second`（字段）
+
+```cpp
+Int32 Second
+```
+
+秒 0..60（允许闰秒）。
+
+#### `DateTime::Nanosecond`（字段）
+
+```cpp
+UInt32 Nanosecond
+```
+
+纳秒 0..999999999。
+
+#### `DateTime::OffsetMinutes`（字段）
+
+```cpp
+Int32 OffsetMinutes
+```
+
+与 UTC 的偏移分钟数（仅 OffsetDateTime）。
+
+#### `DateTime::Text`（字段）
+
+```cpp
+String Text
+```
+
+原始文本。
+
+#### `Value`（类型）
+
+```cpp
+class Value {
+```
+
+TOML 值（只读树节点；表/数组通过 shared_ptr 共享）。
+
+#### `Value::Value`（方法）
+
+```cpp
+Value() : type(Type::Table) , data(std::in_place_type<std::shared_ptr<Table>>, std::make_shared<Table>())
+```
+
+构造一个空表值（默认构造仅用于容器占位）。
+
+#### `Value::Value`（方法）
+
+```cpp
+explicit Value(bool value) : type(Type::Boolean), data(value)
+```
+
+构造布尔值。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::Value`（方法）
+
+```cpp
+explicit Value(Int64 value) : type(Type::Integer), data(value)
+```
+
+构造整数值。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::Value`（方法）
+
+```cpp
+explicit Value(double value) : type(Type::Float), data(value)
+```
+
+构造浮点值。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::Value`（方法）
+
+```cpp
+explicit Value(String value) : type(Type::String), data(std::move(value))
+```
+
+构造字符串值。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::Value`（方法）
+
+```cpp
+explicit Value(const char* value) : type(Type::String), data(String(value))
+```
+
+构造字符串值（C 字符串）。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::Value`（方法）
+
+```cpp
+explicit Value(DateTime value) : type(Type::DateTime), data(std::move(value))
+```
+
+构造日期时间值。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::FromTable`（方法）
+
+```cpp
+static Value FromTable(std::shared_ptr<Table> value)
+```
+
+由表指针构造表值。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::FromArray`（方法）
+
+```cpp
+static Value FromArray(std::shared_ptr<Array> value)
+```
+
+由数组指针构造数组值。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::Kind`（方法）
+
+```cpp
+Type Kind() const noexcept
+```
+
+当前类型。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::IsTable`（方法）
+
+```cpp
+bool IsTable() const noexcept
+```
+
+是否为表。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::IsArray`（方法）
+
+```cpp
+bool IsArray() const noexcept
+```
+
+是否为数组。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::IsString`（方法）
+
+```cpp
+bool IsString() const noexcept
+```
+
+是否为字符串。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::IsInteger`（方法）
+
+```cpp
+bool IsInteger() const noexcept
+```
+
+是否为整数。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::IsFloat`（方法）
+
+```cpp
+bool IsFloat() const noexcept
+```
+
+是否为浮点。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::IsBoolean`（方法）
+
+```cpp
+bool IsBoolean() const noexcept
+```
+
+是否为布尔。
+
+#### `Value::IsDateTime`（方法）
+
+```cpp
+bool IsDateTime() const noexcept
+```
+
+是否为日期时间。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::AsString`（方法）
+
+```cpp
+const String& AsString() const
+```
+
+取字符串（类型不符抛 InvalidOperationException）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::AsInteger`（方法）
+
+```cpp
+Int64 AsInteger() const
+```
+
+取整数（类型不符抛异常）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::AsFloat`（方法）
+
+```cpp
+double AsFloat() const
+```
+
+取浮点（整数也可读出，整数按值转换）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::AsBoolean`（方法）
+
+```cpp
+bool AsBoolean() const
+```
+
+取布尔（类型不符抛异常）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::AsDateTime`（方法）
+
+```cpp
+const DateTime& AsDateTime() const
+```
+
+取日期时间（类型不符抛异常）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::AsTable`（方法）
+
+```cpp
+const Table& AsTable() const
+```
+
+取表（类型不符抛异常）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::AsArray`（方法）
+
+```cpp
+const Array& AsArray() const
+```
+
+取数组（类型不符抛异常）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::TryString`（方法）
+
+```cpp
+const String* TryString() const noexcept
+```
+
+尝试取字符串（类型不符返回 nullptr）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::TryInteger`（方法）
+
+```cpp
+const Int64* TryInteger() const noexcept
+```
+
+尝试取整数（类型不符返回 nullptr）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::TryFloat`（方法）
+
+```cpp
+const double* TryFloat() const noexcept
+```
+
+尝试取浮点（类型不符返回 nullptr）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::TryBoolean`（方法）
+
+```cpp
+const bool* TryBoolean() const noexcept
+```
+
+尝试取布尔（类型不符返回 nullptr）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::TryDateTime`（方法）
+
+```cpp
+const DateTime* TryDateTime() const noexcept
+```
+
+尝试取日期时间（类型不符返回 nullptr）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::TryTable`（方法）
+
+```cpp
+const Table* TryTable() const noexcept
+```
+
+尝试取表（类型不符返回 nullptr）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Value::TryArray`（方法）
+
+```cpp
+const Array* TryArray() const noexcept
+```
+
+尝试取数组（类型不符返回 nullptr）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Array`（类型）
+
+```cpp
+class Array {
+```
+
+TOML 数组（有序，元素可为任意类型）。
+
+#### `Array::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+元素个数。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Array::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Array::operator`（方法）
+
+```cpp
+const Value& operator[](SizeType index) const
+```
+
+按下标取元素（越界抛异常）。
+
+- 参数 `index`：下标。
+- 返回：元素引用。
+#### `Array::Items`（方法）
+
+```cpp
+const Collections::List<Value>& Items() const noexcept
+```
+
+底层只读列表（便于范围 for）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Table`（类型）
+
+```cpp
+class Table {
+```
+
+TOML 表（保持键的插入顺序）。
+
+#### `Table::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+键值对个数。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Table::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空表。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Table::KeyAt`（方法）
+
+```cpp
+const String& KeyAt(SizeType index) const
+```
+
+按顺序取第 index 个键。
+
+- 参数 `index`：下标。
+- 返回：键引用。
+#### `Table::ValueAt`（方法）
+
+```cpp
+const Value& ValueAt(SizeType index) const
+```
+
+按顺序取第 index 个值。
+
+- 参数 `index`：下标。
+- 返回：值引用。
+#### `Table::TryGet`（方法）
+
+```cpp
+const Value* TryGet(StringView key) const noexcept
+```
+
+按键查找值。
+
+- 参数 `key`：键。
+- 返回：未找到返回 nullptr。
+#### `Table::Contains`（方法）
+
+```cpp
+bool Contains(StringView key) const noexcept
+```
+
+是否包含某个键。
+
+- 参数 `key`：键。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Table::TryGetPath`（方法）
+
+```cpp
+const Value* TryGetPath(StringView dottedPath) const noexcept
+```
+
+按点分路径查找（`a.b.c`；无法表达含点的引号键）。
+
+- 参数 `dottedPath`：点分路径。
+- 返回：未找到返回 nullptr。
+#### `Table::TryGetTable`（方法）
+
+```cpp
+const Table* TryGetTable(StringView key) const noexcept
+```
+
+按键取子表。
+
+- 参数 `key`：键。
+- 返回：未找到或类型不符返回 nullptr。
+#### `Table::TryGetArray`（方法）
+
+```cpp
+const Array* TryGetArray(StringView key) const noexcept
+```
+
+按键取数组。
+
+- 参数 `key`：键。
+- 返回：未找到或类型不符返回 nullptr。
+#### `Table::TryGetString`（方法）
+
+```cpp
+bool TryGetString(StringView key, String& result) const
+```
+
+按键取字符串。
+
+- 参数 `key`：键。
+- 参数 `result`：输出。
+- 返回：是否成功。
+#### `Table::TryGetInteger`（方法）
+
+```cpp
+bool TryGetInteger(StringView key, Int64& result) const
+```
+
+按键取整数。
+
+- 参数 `key`：键。
+- 参数 `result`：输出。
+- 返回：是否成功。
+#### `Table::TryGetFloat`（方法）
+
+```cpp
+bool TryGetFloat(StringView key, double& result) const
+```
+
+按键取浮点（整数也能读出）。
+
+- 参数 `key`：键。
+- 参数 `result`：输出。
+- 返回：是否成功。
+#### `Table::TryGetBoolean`（方法）
+
+```cpp
+bool TryGetBoolean(StringView key, bool& result) const
+```
+
+按键取布尔。
+
+- 参数 `key`：键。
+- 参数 `result`：输出。
+- 返回：是否成功。
+#### `ParseError`（类型）
+
+```cpp
+struct ParseError {
+```
+
+解析错误（位置按 1 起始的行/列）。
+
+#### `ParseError::Line`（字段）
+
+```cpp
+SizeType Line
+```
+
+行号（从 1 开始）。
+
+#### `ParseError::Column`（字段）
+
+```cpp
+SizeType Column
+```
+
+列号（UTF-8 字节，从 1 开始）。
+
+#### `ParseError::Message`（字段）
+
+```cpp
+String Message
+```
+
+错误描述。
+
+#### `Document`（类型）
+
+```cpp
+struct Document {
+```
+
+解析结果：一份文档就是根表。
+
+#### `Document::Root`（字段）
+
+```cpp
+Table Root
+```
+
+根表。
+
+#### `AsTable`（方法）
+
+```cpp
+inline const Table& Value::AsTable() const
+```
+
+函数 `AsTable`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `AsArray`（方法）
+
+```cpp
+inline const Array& Value::AsArray() const
+```
+
+函数 `AsArray`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `ParseFailure`（类型）
+
+```cpp
+struct ParseFailure {
+```
+
+内部解析失败信号（只在 Parse 内部传播）。
+
+#### `ParseFailure::Line`（字段）
+
+```cpp
+SizeType Line
+```
+
+行号。
+
+#### `ParseFailure::Column`（字段）
+
+```cpp
+SizeType Column
+```
+
+列号。
+
+#### `ParseFailure::Message`（字段）
+
+```cpp
+String Message
+```
+
+描述。
+
+#### `Parser`（类型）
+
+```cpp
+struct Parser {
+```
+
+递归下降解析器。
+
+#### `Parser::text`（字段）
+
+```cpp
+const char* text = nullptr
+```
+
+源文本。
+
+#### `Parser::length`（字段）
+
+```cpp
+SizeType length
+```
+
+源长度。
+
+#### `Parser::index`（字段）
+
+```cpp
+SizeType index
+```
+
+当前字节位置。
+
+#### `Parser::line`（字段）
+
+```cpp
+SizeType line = 1
+```
+
+当前行号（从 1 开始）。
+
+#### `Parser::column`（字段）
+
+```cpp
+SizeType column = 1
+```
+
+当前列号（从 1 开始）。
+
+#### `Parser::Parser`（方法）
+
+```cpp
+Parser(const char* data, SizeType size) noexcept : text(data), length(size)
+```
+
+构造。
+
+- 参数 `data`：源文本。
+- 参数 `size`：长度。
+#### `Parser::AtEnd`（方法）
+
+```cpp
+bool AtEnd() const noexcept
+```
+
+是否已到结尾。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::Peek`（方法）
+
+```cpp
+char Peek(SizeType offset = 0) const noexcept
+```
+
+向前看第 offset 个字节（越界返回 '\0'）。
+
+- 参数 `offset`：偏移。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::Advance`（方法）
+
+```cpp
+char Advance() noexcept
+```
+
+前进一个字节并维护行列号。
+
+- 返回：被消费的字符。
+#### `Parser::Advance`（方法）
+
+```cpp
+void Advance(SizeType count) noexcept
+```
+
+前进 count 个字节。
+
+- 参数 `count`：字节数。
+#### `Parser::Fail`（方法）
+
+```cpp
+void Fail(const char* message) const
+```
+
+抛出解析失败。
+
+- 参数 `message`：描述。
+#### `Parser::IsDigit`（方法）
+
+```cpp
+static bool IsDigit(char value) noexcept
+```
+
+是否为十进制数字。
+
+- 参数 `value`：字符。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::SkipSpaces`（方法）
+
+```cpp
+void SkipSpaces() noexcept
+```
+
+跳过空格与制表符。
+
+#### `Parser::SkipComment`（方法）
+
+```cpp
+void SkipComment() noexcept
+```
+
+跳过注释（调用时 Peek() 必须是 '#'）。
+
+#### `Parser::SkipTrivia`（方法）
+
+```cpp
+void SkipTrivia() noexcept
+```
+
+跳过空白、换行与注释。
+
+#### `Parser::ExpectLineEnd`（方法）
+
+```cpp
+void ExpectLineEnd()
+```
+
+要求行尾（允许行尾注释），并消费换行。
+
+#### `Parser::Expect`（方法）
+
+```cpp
+void Expect(char expected)
+```
+
+要求指定字符。
+
+- 参数 `expected`：字符。
+#### `Parser::ParseFixedInt`（方法）
+
+```cpp
+Int32 ParseFixedInt(SizeType digits)
+```
+
+读取固定位数的十进制数（日期时间用）。
+
+- 参数 `digits`：位数。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::IsLeapYear`（方法）
+
+```cpp
+static bool IsLeapYear(Int32 year) noexcept
+```
+
+是否为闰年。
+
+- 参数 `year`：年份。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::DaysInMonth`（方法）
+
+```cpp
+static Int32 DaysInMonth(Int32 year, Int32 month) noexcept
+```
+
+某年某月的天数。
+
+- 参数 `year`：年。
+- 参数 `month`：月。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::AppendCodePoint`（方法）
+
+```cpp
+static void AppendCodePoint(String& target, UInt32 codePoint)
+```
+
+追加一个码点的 UTF-8 编码。
+
+- 参数 `target`：目标字符串。
+- 参数 `codePoint`：码点。
+#### `Parser::ParseHexEscape`（方法）
+
+```cpp
+UInt32 ParseHexEscape(SizeType digits)
+```
+
+解析 4 位或 8 位十六进制转义。
+
+- 参数 `digits`：位数。
+- 返回：码点。
+#### `Parser::AppendEscape`（方法）
+
+```cpp
+void AppendEscape(String& target)
+```
+
+处理转义序列（调用时已消费反斜杠）。
+
+- 参数 `target`：目标字符串。
+#### `Parser::IsForbiddenControl`（方法）
+
+```cpp
+static bool IsForbiddenControl(char value) noexcept
+```
+
+是否为字符串中禁止直接出现的控制字符。
+
+- 参数 `value`：字符。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseBasicString`（方法）
+
+```cpp
+String ParseBasicString()
+```
+
+解析单行基本字符串。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseLiteralString`（方法）
+
+```cpp
+String ParseLiteralString()
+```
+
+解析单行字面量字符串。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseMultilineBasicString`（方法）
+
+```cpp
+String ParseMultilineBasicString()
+```
+
+解析多行基本字符串。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseMultilineLiteralString`（方法）
+
+```cpp
+String ParseMultilineLiteralString()
+```
+
+解析多行字面量字符串。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseKey`（方法）
+
+```cpp
+String ParseKey()
+```
+
+解析一个键（裸键或引号键）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseDottedKey`（方法）
+
+```cpp
+void ParseDottedKey(Collections::List<String>& path)
+```
+
+解析点分键。
+
+- 参数 `path`：输出路径。
+#### `Parser::ParseBoolean`（方法）
+
+```cpp
+Value ParseBoolean()
+```
+
+解析布尔。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ReadNumericToken`（方法）
+
+```cpp
+String ReadNumericToken(bool& isFloat)
+```
+
+扫描数字主体（去掉下划线），同时判定是否为浮点。
+
+- 参数 `isFloat`：输出：是否为浮点。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseNumber`（方法）
+
+```cpp
+Value ParseNumber()
+```
+
+解析数值（整数 / 浮点 / inf / nan）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseTimePart`（方法）
+
+```cpp
+void ParseTimePart(DateTime& value)
+```
+
+解析时间部分（HH:MM:SS[.frac]）。
+
+- 参数 `value`：输出。
+#### `Parser::ParseDateTime`（方法）
+
+```cpp
+DateTime ParseDateTime()
+```
+
+解析日期时间（四种形态）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseArray`（方法）
+
+```cpp
+std::shared_ptr<Array> ParseArray()
+```
+
+解析数组。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseInlineTable`（方法）
+
+```cpp
+std::shared_ptr<Table> ParseInlineTable()
+```
+
+解析内联表。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseValue`（方法）
+
+```cpp
+Value ParseValue()
+```
+
+解析任意值。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::InsertValue`（方法）
+
+```cpp
+void InsertValue(Table& table, const Collections::List<String>& path, Value value)
+```
+
+在一个表内插入键值（path 为点分键）。
+
+- 参数 `table`：目标表。
+- 参数 `path`：键路径。
+- 参数 `value`：值。
+#### `Parser::EnsureTable`（方法）
+
+```cpp
+Table* EnsureTable(Table& parent, const String& key, bool viaDottedKey)
+```
+
+确保子表存在（不存在则按需创建）。
+
+- 参数 `parent`：父表。
+- 参数 `key`：键。
+- 参数 `viaDottedKey`：是否由点分键创建。
+- 返回：子表指针。
+#### `Parser::CreateTable`（方法）
+
+```cpp
+Table* CreateTable(Table& root, const Collections::List<String>& path)
+```
+
+处理 [a.b] 表头。
+
+- 参数 `root`：根表。
+- 参数 `path`：表路径。
+- 返回：该表的指针（后续键值写入这里）。
+#### `Parser::EnsureTableOrArrayTail`（方法）
+
+```cpp
+Table* EnsureTableOrArrayTail(Table& parent, const String& key)
+```
+
+确保路径中间段是表或"表数组的最后一个元素"。
+
+- 参数 `parent`：父表。
+- 参数 `key`：键。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::CreateArrayOfTables`（方法）
+
+```cpp
+Table* CreateArrayOfTables(Table& root, const Collections::List<String>& path)
+```
+
+处理 [[a.b]] 表头。
+
+- 参数 `root`：根表。
+- 参数 `path`：路径。
+- 返回：新建元素表的指针。
+#### `Parser::ParseHeader`（方法）
+
+```cpp
+Table* ParseHeader(Table& root)
+```
+
+解析表头并返回后续键值使用的表。
+
+- 参数 `root`：根表。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parser::ParseDocument`（方法）
+
+```cpp
+Document ParseDocument()
+```
+
+解析整个文档。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Parse`（方法）
+
+```cpp
+inline Expected<Document, ParseError> Parse(StringView text)
+```
+
+解析 TOML 文本。
+
+- 参数 `text`：UTF-8 源文本。
+- 返回：成功时为文档，失败时为带行列号的 ParseError。
+## ASL/Formats/TorrentFile.h
+
+#### `TorrentFileEntry`（类型）
+
+```cpp
+struct TorrentFileEntry {
+```
+
+多文件种子中的一个文件条目。
+
+#### `TorrentFileEntry::Path`（字段）
+
+```cpp
+Collections::List<String> Path
+```
+
+路径分量（不含根目录）。
+
+#### `TorrentFileEntry::Length`（字段）
+
+```cpp
+Int64 Length
+```
+
+文件长度（字节）。
+
+#### `TorrentFileEntry::JoinedPath`（方法）
+
+```cpp
+String JoinedPath(char separator = '/') const
+```
+
+把路径分量用分隔符连接。
+
+- 参数 `separator`：分隔符。
+- 返回：连接后的路径。
+#### `TorrentInfo`（类型）
+
+```cpp
+struct TorrentInfo {
+```
+
+info 字典对应的种子内容描述。
+
+#### `TorrentInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+种子名称（单文件时通常等于文件名）。
+
+#### `TorrentInfo::PieceLength`（字段）
+
+```cpp
+Int64 PieceLength
+```
+
+分块长度（字节，2 的幂且通常 ≥ 16 KiB）。
+
+#### `TorrentInfo::Pieces`（字段）
+
+```cpp
+String Pieces
+```
+
+各分块 SHA-1 连接（每 20 字节一个）。
+
+#### `TorrentInfo::SingleFileLength`（字段）
+
+```cpp
+Int64 SingleFileLength
+```
+
+单文件长度（多文件为 0）。
+
+#### `TorrentInfo::IsMultiFile`（字段）
+
+```cpp
+bool IsMultiFile = false
+```
+
+是否多文件种子。
+
+#### `TorrentInfo::Files`（字段）
+
+```cpp
+Collections::List<TorrentFileEntry> Files
+```
+
+多文件列表。
+
+#### `TorrentInfo::IsPrivate`（字段）
+
+```cpp
+bool IsPrivate = false
+```
+
+是否私有（private = 1）。
+
+#### `TorrentInfo::PieceCount`（方法）
+
+```cpp
+Int32 PieceCount() const noexcept
+```
+
+分块数量。
+
+- 返回：pieces 字节数 / 20。
+#### `TorrentInfo::PieceHash`（方法）
+
+```cpp
+String PieceHash(Int32 index) const
+```
+
+取指定分块的 SHA-1（20 字节原始串）。
+
+- 参数 `index`：分块下标。
+- 返回：20 字节串；越界返回空串。
+#### `TorrentInfo::TotalLength`（方法）
+
+```cpp
+Int64 TotalLength() const noexcept
+```
+
+全部文件总长度（单文件或各文件求和）。
+
+- 返回：总字节数。
+#### `TorrentFile`（类型）
+
+```cpp
+class TorrentFile {
+```
+
+.torrent 元信息文档。
+
+#### `TorrentFile::Announce`（字段）
+
+```cpp
+String Announce
+```
+
+主 tracker 地址。
+
+#### `TorrentFile::AnnounceList`（字段）
+
+```cpp
+Collections::List<Collections::List<String>> AnnounceList
+```
+
+多 tracker 分层列表（每个子列表为一层）。
+
+#### `TorrentFile::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+备注。
+
+#### `TorrentFile::CreatedBy`（字段）
+
+```cpp
+String CreatedBy
+```
+
+创建者。
+
+#### `TorrentFile::Encoding`（字段）
+
+```cpp
+String Encoding
+```
+
+编码说明（通常为 UTF-8）。
+
+#### `TorrentFile::CreationDate`（字段）
+
+```cpp
+Int64 CreationDate
+```
+
+创建时间（Unix 时间戳，0 = 未给出）。
+
+#### `TorrentFile::Info`（字段）
+
+```cpp
+TorrentInfo Info
+```
+
+种子内容描述。
+
+#### `TorrentFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView data, TorrentFile& out)
+```
+
+解析 bencode 字节串。
+
+- 参数 `data`：.torrent 文件内容。
+- 参数 `out`：解析结果；失败时保持不变。
+- 返回：合法返回 true。
+#### `TorrentFile::Encode`（方法）
+
+```cpp
+String Encode() const
+```
+
+生成 .torrent 文件内容（bencode）。
+
+- 返回：bencode 文本；字段缺失时仍会生成最小可用文档。
+#### `TorrentFile::InfoDictionary`（方法）
+
+```cpp
+String InfoDictionary() const
+```
+
+info 字典的 bencode（用于计算 infohash 的 SHA-1 输入）。
+
+- 返回：bencode 文本。
+## ASL/Formats/VCard.h
+
+#### `VCardParameter`（类型）
+
+```cpp
+struct VCardParameter final {
+```
+
+vCard 参数（如 TYPE=work,voice）。
+
+#### `VCardParameter::Name`（字段）
+
+```cpp
+std::string Name
+```
+
+参数名（大写）。
+
+#### `VCardParameter::Value`（字段）
+
+```cpp
+std::string Value
+```
+
+参数值（保留逗号原样）。
+
+#### `VCardProperty`（类型）
+
+```cpp
+struct VCardProperty final {
+```
+
+vCard 属性。
+
+#### `VCardProperty::Group`（字段）
+
+```cpp
+std::string Group
+```
+
+组名（可为空）。
+
+#### `VCardProperty::Name`（字段）
+
+```cpp
+std::string Name
+```
+
+属性名（大写）。
+
+#### `VCardProperty::Parameters`（字段）
+
+```cpp
+std::vector<VCardParameter> Parameters
+```
+
+参数列表。
+
+#### `VCardProperty::Value`（字段）
+
+```cpp
+std::string Value
+```
+
+已反转义的内容。
+
+#### `VCardDocument`（类型）
+
+```cpp
+struct VCardDocument final {
+```
+
+一张 vCard。
+
+#### `VCardDocument::Version`（字段）
+
+```cpp
+std::string Version = "4.0"
+```
+
+版本（"3.0" 或 "4.0"）。
+
+#### `VCardDocument::Properties`（字段）
+
+```cpp
+std::vector<VCardProperty> Properties
+```
+
+除 BEGIN/END/VERSION 外的属性。
+
+#### `VCardCodec`（类型）
+
+```cpp
+class VCardCodec final {
+```
+
+vCard 解析与格式化。
+
+#### `VCardCodec::MaximumSize`（字段）
+
+```cpp
+static constexpr SizeType MaximumSize = 1u << 20
+```
+
+单卡片最大字节数。
+
+#### `VCardCodec::VCardCodec`（方法）
+
+```cpp
+VCardCodec()
+```
+
+构造 `VCardCodec`：按参数初始化实例。
+
+#### `VCardCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const char* data, SizeType size, VCardDocument& document)
+```
+
+解析一张 vCard。
+
+- 参数 `data`：文本起始地址。
+- 参数 `size`：字节数。
+- 参数 `document`：输出；失败时保持原值。
+- 返回：结构完整且版本受支持时返回 true。
+#### `VCardCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const std::string& text, VCardDocument& document)
+```
+
+解析字符串形式的 vCard。
+
+- 参数 `text`：文本。
+- 参数 `document`：输出。
+- 返回：结构完整且版本受支持时返回 true。
+#### `VCardCodec::Format`（方法）
+
+```cpp
+static bool Format(const VCardDocument& document, std::string& output)
+```
+
+格式化为 CRLF 文本。
+
+- 参数 `document`：卡片内容。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：字段合法时返回 true。
+## ASL/Formats/WebVtt.h
+
+#### `WebVttCue`（类型）
+
+```cpp
+struct WebVttCue final {
+```
+
+一条 WebVTT cue。
+
+#### `WebVttCue::Id`（字段）
+
+```cpp
+std::string Id
+```
+
+可选标识。
+
+#### `WebVttCue::StartMilliseconds`（字段）
+
+```cpp
+UInt64 StartMilliseconds
+```
+
+起始时间（毫秒）。
+
+#### `WebVttCue::EndMilliseconds`（字段）
+
+```cpp
+UInt64 EndMilliseconds
+```
+
+结束时间（毫秒）。
+
+#### `WebVttCue::Settings`（字段）
+
+```cpp
+std::string Settings
+```
+
+时间行后的设置文本。
+
+#### `WebVttCue::Text`（字段）
+
+```cpp
+std::string Text
+```
+
+文本，多行以 `\n` 分隔。
+
+#### `WebVttDocument`（类型）
+
+```cpp
+struct WebVttDocument final {
+```
+
+一份 WebVTT 文档。
+
+#### `WebVttDocument::Header`（字段）
+
+```cpp
+std::string Header
+```
+
+WEBVTT 行之后的描述文本。
+
+#### `WebVttDocument::Cues`（字段）
+
+```cpp
+std::vector<WebVttCue> Cues
+```
+
+cue 列表。
+
+#### `WebVttDocument::Notes`（字段）
+
+```cpp
+std::vector<std::string> Notes
+```
+
+NOTE 块文本（不含 NOTE 前缀）。
+
+#### `WebVttCodec`（类型）
+
+```cpp
+class WebVttCodec final {
+```
+
+WebVTT 解析与格式化。
+
+#### `WebVttCodec::MaximumSize`（字段）
+
+```cpp
+static constexpr SizeType MaximumSize = 16u << 20
+```
+
+输入最大字节数。
+
+#### `WebVttCodec::WebVttCodec`（方法）
+
+```cpp
+WebVttCodec()
+```
+
+构造 `WebVttCodec`：按参数初始化实例。
+
+#### `WebVttCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const std::string& text, WebVttDocument& document)
+```
+
+解析 WebVTT 文档。
+
+- 参数 `text`：完整文件内容。
+- 参数 `document`：输出；失败时保持原值。
+- 返回：头部与全部块合法时返回 true。
+#### `WebVttCodec::Format`（方法）
+
+```cpp
+static bool Format(const WebVttDocument& document, std::string& output)
+```
+
+格式化为 CRLF WebVTT 文本。
+
+- 参数 `document`：文档内容。
+- 参数 `output`：输出文本（覆盖旧内容）。
+- 返回：字段合法时返回 true。
+#### `WebVttCodec::FormatTime`（方法）
+
+```cpp
+static std::string FormatTime(UInt64 milliseconds)
+```
+
+把毫秒格式化为 HH:MM:SS.mmm。
+
+- 参数 `milliseconds`：毫秒数。
+- 返回：时间文本。
+## ASL/Formats/Yaml.h
+
+#### `YamlDocument`（类型）
+
+```cpp
+class YamlDocument final {
+```
+
+YAML → JsonValue 解析器。
+
+#### `YamlDocument::MaxDepth`（字段）
+
+```cpp
+static constexpr SizeType MaxDepth = 100
+```
+
+最大嵌套深度（防构造流撑爆栈）。
+
+#### `YamlDocument::YamlDocument`（方法）
+
+```cpp
+YamlDocument()
+```
+
+禁用实例化，解析入口是静态函数。
+
+#### `YamlDocument::TryParse`（方法）
+
+```cpp
+static bool TryParse(const StringView& text, Serialization::JsonValue& output, String* errorMessage = nullptr)
+```
+
+解析第一个 YAML 文档。
+
+- 参数 `text`：YAML 文本。
+- 参数 `output`：输出 JSON 值；失败时不修改。
+- 参数 `errorMessage`：可选错误信息输出。
+- 返回：是否成功。
+#### `YamlDocument::Parse`（方法）
+
+```cpp
+static Serialization::JsonValue Parse(const StringView& text)
+```
+
+解析第一个 YAML 文档；失败返回 null 值。
+
+- 参数 `text`：YAML 文本。
+- 返回：JSON 值（失败为 null）。
+## Extension/Formats/Csv.h
+
+#### `CsvOptions`（类型）
+
+```cpp
+struct CsvOptions {
+```
+
+CSV 读写的可配置项。
+
+#### `CsvOptions::Delimiter`（字段）
+
+```cpp
+char Delimiter = ','
+```
+
+字段分隔符；默认逗号。
+
+#### `CsvOptions::Quote`（字段）
+
+```cpp
+char Quote = '"'
+```
+
+引用字符；默认双引号。
+
+#### `CsvOptions::UseCrLf`（字段）
+
+```cpp
+bool UseCrLf = true
+```
+
+写入时是否用 CRLF 换行；false 则只用 LF。
+
+#### `CsvReader`（类型）
+
+```cpp
+class CsvReader final {
+```
+
+流式 CSV 读取器；按行推进，不一次性构造二维表。
+
+#### `CsvReader::CsvReader`（方法）
+
+```cpp
+explicit CsvReader(String source, CsvOptions options = CsvOptions()) : source_(std::move(source)) , options_(options)
+```
+
+用 CSV 文本构造读取器。
+
+- 参数 `source`：CSV 文本。
+- 参数 `options`：分隔符与引号配置。
+#### `CsvReader::ReadRow`（方法）
+
+```cpp
+bool ReadRow(Collections::List<String>& row)
+```
+
+读取下一行；到达文件末尾或解析失败时返回 false。
+
+- 参数 `row`：输出参数，调用前会被清空。
+- 返回：成功读到一行时返回 true。
+#### `CsvReader::ReadAll`（方法）
+
+```cpp
+Collections::List<Collections::List<String>> ReadAll()
+```
+
+一次性读完剩余所有行。
+
+- 返回：行列表；解析失败时在出错行之前停止。
+#### `CsvReader::Error`（方法）
+
+```cpp
+const String& Error() const noexcept
+```
+
+最近一次失败的原因；成功时为空串。
+
+- 返回：错误文本常量引用。
+#### `CsvReader::Position`（方法）
+
+```cpp
+SizeType Position() const noexcept
+```
+
+当前读取位置（按字节计）。
+
+- 返回：已消费的字节数。
+#### `CsvWriter`（类型）
+
+```cpp
+class CsvWriter final {
+```
+
+CSV 写入器；逐行追加，必要时自动加引号。
+
+#### `CsvWriter::CsvWriter`（方法）
+
+```cpp
+explicit CsvWriter(CsvOptions options = CsvOptions()) : options_(options)
+```
+
+构造写入器。
+
+- 参数 `options`：分隔符、引号与换行配置。
+#### `CsvWriter::WriteRow`（方法）
+
+```cpp
+void WriteRow(const Collections::List<String>& row)
+```
+
+追加一行。
+
+- 参数 `row`：该行的各字段。
+#### `CsvWriter::ToString`（方法）
+
+```cpp
+const String& ToString() const noexcept
+```
+
+读取已写出的 CSV 文本。
+
+- 返回：缓冲区常量引用。
+#### `CsvWriter::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空缓冲区，重新从第一行开始。
+
+## Extension/Formats/Gorilla.h
+
+#### `GorillaPoint`（类型）
+
+```cpp
+struct GorillaPoint final {
+```
+
+一个时间序列采样点。
+
+#### `GorillaPoint::Timestamp`（字段）
+
+```cpp
+UInt64 Timestamp
+```
+
+时间戳（由调用方决定单位，通常为毫秒）。
+
+#### `GorillaPoint::Value`（字段）
+
+```cpp
+Float64 Value = 0.0
+```
+
+采样值。
+
+#### `GorillaCodec`（类型）
+
+```cpp
+class GorillaCodec final {
+```
+
+Gorilla 时间序列编解码。
+
+#### `GorillaCodec::GorillaCodec`（方法）
+
+```cpp
+GorillaCodec()
+```
+
+构造编码器：初始化输出缓冲。
+
+#### `GorillaCodec::Compress`（方法）
+
+```cpp
+static bool Compress(const GorillaPoint* points, SizeType count, Collections::List<UInt8>& output, String& error)
+```
+
+编码。
+
+- 参数 `points`：采样点数组。
+- 参数 `count`：点数。
+- 参数 `output`：输出字节流（清空后写入）。
+- 参数 `error`：失败原因。
+- 返回：成功时 true。
+#### `GorillaCodec::Decompress`（方法）
+
+```cpp
+static bool Decompress(const UInt8* data, SizeType size, Collections::List<GorillaPoint>& points, String& error)
+```
+
+解码。
+
+- 参数 `data`：字节流。
+- 参数 `size`：字节数。
+- 参数 `points`：输出采样点（清空后写入）。
+- 参数 `error`：失败原因。
+- 返回：成功时 true。
+## Extension/Formats/Ini.h
+
+#### `IniEntry`（类型）
+
+```cpp
+struct IniEntry {
+```
+
+INI 键值项。
+
+#### `IniEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键。
+
+#### `IniEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+值。
+
+#### `IniSection`（类型）
+
+```cpp
+struct IniSection {
+```
+
+INI 节。
+
+#### `IniSection::Name`（字段）
+
+```cpp
+String Name
+```
+
+节名；默认节为空串。
+
+#### `IniSection::Entries`（字段）
+
+```cpp
+Collections::List<IniEntry> Entries
+```
+
+该节下的所有键值项。
+
+#### `IsSpace`（方法）
+
+```cpp
+inline bool IsSpace(char value) noexcept
+```
+
+判断是否为 ASCII 空白。
+
+- 参数 `value`：输入字符。
+- 返回：是空白时返回 true。
+#### `Trim`（方法）
+
+```cpp
+inline String Trim(const String& text)
+```
+
+去掉字符串首尾空白。
+
+- 参数 `text`：输入文本。
+- 返回：裁剪后的文本。
+#### `NeedsQuote`（方法）
+
+```cpp
+inline bool NeedsQuote(char value) noexcept
+```
+
+判断字符是否需要在写入时加引号。
+
+- 参数 `value`：输入字符。
+- 返回：需要加引号时返回 true。
+#### `AppendValue`（方法）
+
+```cpp
+inline void AppendValue(String& target, const String& value)
+```
+
+按 INI 规则写出一个值（必要时加引号并转义内部引号）。
+
+- 参数 `target`：输出缓冲。
+- 参数 `value`：待写出的值。
+#### `IniDocument`（类型）
+
+```cpp
+class IniDocument final {
+```
+
+可读写、可序列化的 INI 文档。
+
+#### `IniDocument::IniDocument`（方法）
+
+```cpp
+IniDocument()
+```
+
+构造空文档。
+
+#### `IniDocument::Parse`（方法）
+
+```cpp
+static IniDocument Parse(const String& text)
+```
+
+从 INI 文本解析文档；坏行直接跳过。
+
+- 参数 `text`：INI 文本。
+- 返回：解析后的文档。
+#### `IniDocument::TryGet`（方法）
+
+```cpp
+bool TryGet(const String& section, const String& key, String& value) const
+```
+
+查询键值。
+
+- 参数 `section`：节名；空串表示默认节。
+- 参数 `key`：键名。
+- 参数 `value`：输出参数。
+- 返回：存在时返回 true。
+#### `IniDocument::Get`（方法）
+
+```cpp
+String Get(const String& section, const String& key, const String& defaultValue = String()) const
+```
+
+查询键值，不存在时返回默认值。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 参数 `defaultValue`：兜底值。
+- 返回：键值或默认值。
+#### `IniDocument::Set`（方法）
+
+```cpp
+void Set(const String& section, const String& key, const String& value)
+```
+
+写入或覆盖一个键值。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 参数 `value`：值。
+#### `IniDocument::Remove`（方法）
+
+```cpp
+bool Remove(const String& section, const String& key)
+```
+
+删除一个键。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 返回：确实删除了键时返回 true。
+#### `IniDocument::SectionNames`（方法）
+
+```cpp
+Collections::List<String> SectionNames() const
+```
+
+列出所有节名（按插入顺序）。
+
+- 返回：节名列表。
+#### `IniDocument::Keys`（方法）
+
+```cpp
+Collections::List<String> Keys(const String& section) const
+```
+
+列出某节下的所有键（按插入顺序）。
+
+- 参数 `section`：节名。
+- 返回：键名列表；节不存在时为空。
+#### `IniDocument::ToString`（方法）
+
+```cpp
+String ToString() const
+```
+
+序列化为 INI 文本。
+
+- 返回：可再次被 Parse 读回的文本。
+#### `IniDocument::SectionCount`（方法）
+
+```cpp
+SizeType SectionCount() const noexcept
+```
+
+节的数量。
+
+- 返回：节数（含默认节）。
+#### `IniDocument::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空文档。
+
+## Extension/Formats/JsonDiff.h
+
+#### `JsonChangeKind`（类型）
+
+```cpp
+enum class JsonChangeKind : UInt8 {
+```
+
+一处 JSON 变化。
+
+#### `Added`（枚举值）
+
+```cpp
+Added
+```
+
+右侧新增。
+
+#### `Removed`（枚举值）
+
+```cpp
+Removed
+```
+
+右侧删除。
+
+#### `Replaced`（枚举值）
+
+```cpp
+Replaced
+```
+
+值被替换（含类型变化）。
+
+#### `JsonChange`（类型）
+
+```cpp
+struct JsonChange {
+```
+
+一条 JSON 差异。
+
+#### `JsonChange::Path`（字段）
+
+```cpp
+String Path
+```
+
+RFC 6901 指针（根为空串）。
+
+#### `JsonChange::Kind`（字段）
+
+```cpp
+JsonChangeKind Kind = JsonChangeKind::Replaced
+```
+
+变化类型。
+
+#### `JsonChange::OldJson`（字段）
+
+```cpp
+String OldJson
+```
+
+左侧原文（Added 时为空）。
+
+#### `JsonChange::NewJson`（字段）
+
+```cpp
+String NewJson
+```
+
+右侧原文（Removed 时为空）。
+
+#### `JsonDiff`（类型）
+
+```cpp
+class JsonDiff final {
+```
+
+JSON 结构差异。
+
+#### `JsonDiff::TryCompare`（方法）
+
+```cpp
+static bool TryCompare(const String& leftJson, const String& rightJson, Collections::List<JsonChange>& changes, String* error = nullptr)
+```
+
+比较两份 JSON（带错误输出）。
+
+- 参数 `leftJson`：左侧 JSON 文本。
+- 参数 `rightJson`：右侧 JSON 文本。
+- 参数 `changes`：成功时写入差异。
+- 参数 `error`：失败时写入原因。
+- 返回：两侧都能解析时 true。
+#### `JsonDiff::Compare`（方法）
+
+```cpp
+static Collections::List<JsonChange> Compare( const String& leftJson, const String& rightJson)
+```
+
+比较两份 JSON；任一侧解析失败返回空列表。
+
+- 参数 `leftJson`：左侧 JSON 文本。
+- 参数 `rightJson`：右侧 JSON 文本。
+- 返回：差异列表。
+#### `JsonDiff::ToJsonPatch`（方法）
+
+```cpp
+static String ToJsonPatch(const String& leftJson, const String& rightJson)
+```
+
+生成 RFC 6902 Patch 数组。
+
+- 参数 `leftJson`：左侧 JSON 文本。
+- 参数 `rightJson`：右侧 JSON 文本。
+- 返回：Patch JSON；解析失败时返回空串。
+## Extension/Formats/JsonLines.h
+
+#### `JsonLinesError`（类型）
+
+```cpp
+struct JsonLinesError {
+```
+
+NDJSON 解析错误描述。
+
+#### `JsonLinesError::LineNumber`（字段）
+
+```cpp
+SizeType LineNumber
+```
+
+出错的行号（1 基）；0 表示无错误。
+
+#### `JsonLinesError::Message`（字段）
+
+```cpp
+String Message
+```
+
+错误描述。
+
+#### `JsonLinesError::HasError`（方法）
+
+```cpp
+bool HasError() const noexcept
+```
+
+是否记录了错误。
+
+- 返回：有错误时 true。
+#### `JsonLinesError::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空错误。
+
+#### `JsonLines`（类型）
+
+```cpp
+class JsonLines final {
+```
+
+NDJSON 校验与规范化门面。
+
+#### `JsonLines::CountLines`（方法）
+
+```cpp
+static SizeType CountLines(StringView text)
+```
+
+统计物理行数（包含空行；末尾无换行也算一行）。
+
+- 参数 `text`：输入文本。
+- 返回：行数；空文本返回 0。
+#### `JsonLines::IsValidLine`（方法）
+
+```cpp
+static bool IsValidLine(StringView line, String& error)
+```
+
+校验单行是否是合法 JSON。
+
+- 参数 `line`：行文本。
+- 参数 `error`：解析错误描述输出。
+- 返回：合法时 true。
+#### `JsonLines::TryValidate`（方法）
+
+```cpp
+static bool TryValidate(StringView text, JsonLinesError& error, SizeType* validLineCount = nullptr)
+```
+
+校验整个 NDJSON 文本；遇到第一个非法行即返回。
+
+- 参数 `text`：输入文本。
+- 参数 `error`：错误描述（含行号）。
+- 参数 `validLineCount`：成功校验的非空行数输出，可为 nullptr。
+- 返回：全部合法时 true。
+#### `JsonLines::TryNormalize`（方法）
+
+```cpp
+static bool TryNormalize(StringView text, Collections::List<String>& lines, JsonLinesError& error)
+```
+
+校验并把每个非空行规范化（去掉首尾空白、去掉 CR）后收集。
+
+- 参数 `text`：输入文本。
+- 参数 `lines`：输出行列表（追加）。
+- 参数 `error`：错误描述（含行号）。
+- 返回：全部合法时 true；失败时 lines 可能已包含前面的合法行。
+#### `JsonLinesWriter`（类型）
+
+```cpp
+class JsonLinesWriter final {
+```
+
+NDJSON 写入器：逐行累积，输出时统一加 LF 换行。
+
+#### `JsonLinesWriter::JsonLinesWriter`（方法）
+
+```cpp
+explicit JsonLinesWriter(bool validate = true) : buffer_() , lineCount_(0) , error_() , validate_(validate)
+```
+
+构造写入器。
+
+- 参数 `validate`：为 true 时 AppendLine 会校验每行 JSON。
+#### `JsonLinesWriter::AppendLine`（方法）
+
+```cpp
+bool AppendLine(StringView jsonLine)
+```
+
+追加一行（可校验）。
+
+- 参数 `jsonLine`：一行 JSON 文本。
+- 返回：追加成功时 true。
+#### `JsonLinesWriter::AppendRaw`（方法）
+
+```cpp
+void AppendRaw(StringView jsonLine)
+```
+
+追加一行而不做校验（调用方自行保证合法性）。
+
+- 参数 `jsonLine`：一行 JSON 文本。
+#### `JsonLinesWriter::ToString`（方法）
+
+```cpp
+String ToString() const
+```
+
+生成 NDJSON 文本（每行以 LF 结尾）。
+
+- 返回：累积文本。
+#### `JsonLinesWriter::LineCount`（方法）
+
+```cpp
+SizeType LineCount() const noexcept
+```
+
+已写入的行数。
+
+- 返回：行数。
+#### `JsonLinesWriter::Error`（方法）
+
+```cpp
+const JsonLinesError& Error() const noexcept
+```
+
+最近一次错误。
+
+- 返回：错误描述（无错误时 HasError() 为 false）。
+#### `JsonLinesWriter::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空全部内容与错误。
+
+## Extension/Formats/JsonMergePatch.h
+
+#### `JsonMergePatch`（类型）
+
+```cpp
+class JsonMergePatch final {
+```
+
+RFC 7386 JSON Merge Patch。
+
+#### `JsonMergePatch::Value`（别名）
+
+```cpp
+using Value = JsonValue
+```
+
+JSON 值的别名。
+
+#### `JsonMergePatch::Members`（别名）
+
+```cpp
+using Members = JsonValue::ObjectStorage
+```
+
+对象成员存储的别名。
+
+#### `JsonMergePatch::Apply`（方法）
+
+```cpp
+static Value Apply(const Value& target, const Value& patch)
+```
+
+把补丁应用到目标文档，返回新文档（不修改入参）。
+
+- 参数 `target`：目标文档。
+- 参数 `patch`：补丁文档。
+- 返回：合并结果。
+#### `JsonMergePatch::CreatePatch`（方法）
+
+```cpp
+static Value CreatePatch(const Value& original, const Value& revised)
+```
+
+从两份文档生成 Merge Patch（删除的键写成 null）。
+
+- 参数 `original`：原文档。
+- 参数 `revised`：目标文档。
+- 返回：可传给 Apply 的补丁；任一文档不是对象时返回整个 revised。
+#### `JsonMergePatch::AreEqual`（方法）
+
+```cpp
+static bool AreEqual(const Value& left, const Value& right)
+```
+
+两份 JSON 是否语义相等（对象键顺序无关）。
+
+#### `JsonMergePatch::TryApply`（方法）
+
+```cpp
+static bool TryApply(StringView targetText, StringView patchText, String& output, String& error)
+```
+
+文本层应用：解析两份 JSON 并输出紧凑结果文本。
+
+- 参数 `targetText`：目标文档文本。
+- 参数 `patchText`：补丁文档文本。
+- 参数 `output`：结果文本（失败时清空）。
+- 参数 `error`：解析失败原因。
+- 返回：成功时 true。
+## Extension/Formats/JsonPath.h
+
+#### `JsonPathStepKind`（类型）
+
+```cpp
+enum class JsonPathStepKind : UInt8 {
+```
+
+JSONPath 单步的种类。
+
+#### `Property`（枚举值）
+
+```cpp
+Property = 0
+```
+
+按属性名选取子节点。
+
+#### `ArrayIndex`（枚举值）
+
+```cpp
+ArrayIndex
+```
+
+按数组下标选取元素。
+
+#### `ObjectWildcard`（枚举值）
+
+```cpp
+ObjectWildcard
+```
+
+选取对象的全部成员。
+
+#### `ArrayWildcard`（枚举值）
+
+```cpp
+ArrayWildcard
+```
+
+选取数组的全部元素。
+
+#### `JsonPathStep`（类型）
+
+```cpp
+struct JsonPathStep final {
+```
+
+JSONPath 的一个步骤（属性、下标或通配符）。
+
+#### `JsonPathStep::Kind`（字段）
+
+```cpp
+JsonPathStepKind Kind = JsonPathStepKind::Property
+```
+
+步骤种类。
+
+#### `JsonPathStep::Property`（字段）
+
+```cpp
+String Property
+```
+
+属性名（Kind 为 Property 时有效）。
+
+#### `JsonPathStep::Index`（字段）
+
+```cpp
+SizeType Index
+```
+
+数组下标（Kind 为 ArrayIndex 时有效）。
+
+#### `JsonPathMatch`（类型）
+
+```cpp
+struct JsonPathMatch final {
+```
+
+JSONPath 的一次匹配结果。
+
+#### `JsonPathMatch::Pointer`（字段）
+
+```cpp
+String Pointer
+```
+
+匹配节点的 JSON Pointer。
+
+#### `JsonPathMatch::Value`（字段）
+
+```cpp
+JsonElement Value
+```
+
+匹配到的 JSON 元素。
+
+#### `JsonPath`（类型）
+
+```cpp
+class JsonPath final {
+```
+
+JSONPath 表达式：解析、选择与指针输出。
+
+#### `JsonPath::JsonPath`（方法）
+
+```cpp
+JsonPath()
+```
+
+构造空路径（不匹配任何节点）。
+
+#### `JsonPath::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, JsonPath& result, String* error = nullptr)
+```
+
+解析 JSONPath 表达式；失败返回 false 并写回错误。
+
+#### `JsonPath::TryParse`（方法）
+
+```cpp
+static bool TryParse(const String& text, JsonPath& result, String* error = nullptr)
+```
+
+解析 JSONPath 表达式（String 重载）。
+
+#### `JsonPath::Expression`（方法）
+
+```cpp
+const String& Expression() const noexcept
+```
+
+原始表达式文本。
+
+#### `JsonPath::StepCount`（方法）
+
+```cpp
+SizeType StepCount() const noexcept
+```
+
+解析得到的步骤数量。
+
+#### `JsonPath::Select`（方法）
+
+```cpp
+Collections::List<JsonPathMatch> Select(const JsonElement& root) const
+```
+
+返回全部匹配节点及其 Pointer。
+
+#### `JsonPath::SelectPointers`（方法）
+
+```cpp
+Collections::List<String> SelectPointers(const JsonElement& root) const
+```
+
+返回全部匹配节点的 JSON Pointer 文本。
+
+## Extension/Formats/JsonPointer.h
+
+#### `JsonPatchResult`（类型）
+
+```cpp
+struct JsonPatchResult {
+```
+
+JSON Patch 应用结果。
+
+#### `JsonPatchResult::Document`（字段）
+
+```cpp
+JsonNodePtr Document
+```
+
+成功时为新文档，失败时为原文档。
+
+#### `JsonPatchResult::Success`（字段）
+
+```cpp
+bool Success = false
+```
+
+是否全部操作成功。
+
+#### `JsonPatchResult::Error`（字段）
+
+```cpp
+String Error
+```
+
+失败原因（成功时为空）。
+
+#### `ToXclString`（方法）
+
+```cpp
+inline String ToXclString(const std::string& text)
+```
+
+std::string 转 ASL::String。
+
+- 参数 `text`：输入。
+- 返回：String。
+#### `Tokenize`（方法）
+
+```cpp
+inline bool Tokenize(const String& pointer, std::vector<std::string>& tokens)
+```
+
+指针分词并做 ~0/~1 反转义。
+
+- 参数 `pointer`：指针文本。
+- 参数 `tokens`：分词输出。
+- 返回：格式合法时 true。
+#### `ParseIndex`（方法）
+
+```cpp
+inline bool ParseIndex(const std::string& token, SizeType& index)
+```
+
+数组下标解析（禁止前导零）。
+
+- 参数 `token`：段文本。
+- 参数 `index`：下标输出。
+- 返回：合法时 true。
+#### `Resolve`（方法）
+
+```cpp
+inline bool Resolve(const JsonNode& root, const std::vector<std::string>& tokens, const JsonNode*& node)
+```
+
+解析到某个节点。
+
+- 参数 `root`：根节点。
+- 参数 `tokens`：分词。
+- 参数 `node`：结果输出。
+- 返回：路径存在时 true。
+#### `ResolveParent`（方法）
+
+```cpp
+inline bool ResolveParent(JsonNode& root, const std::vector<std::string>& tokens, JsonNode*& parent)
+```
+
+解析父节点（最后一段之外全部解析）。
+
+- 参数 `root`：根节点。
+- 参数 `tokens`：分词。
+- 参数 `parent`：父节点输出。
+- 返回：父路径存在时 true。
+#### `DeepEqual`（方法）
+
+```cpp
+inline bool DeepEqual(const JsonNode& left, const JsonNode& right)
+```
+
+语义深比较。
+
+- 参数 `left`：节点 A。
+- 参数 `right`：节点 B。
+- 返回：相等时 true。
+#### `JsonPointer`（类型）
+
+```cpp
+class JsonPointer final {
+```
+
+RFC 6901 JSON Pointer。
+
+#### `JsonPointer::Escape`（方法）
+
+```cpp
+static String Escape(const String& token)
+```
+
+把一段文本转义为指针段（~ → ~0，/ → ~1）。
+
+- 参数 `token`：原始段。
+- 返回：转义结果。
+#### `JsonPointer::Build`（方法）
+
+```cpp
+static String Build(const Collections::List<String>& tokens)
+```
+
+由段序列构造指针。
+
+- 参数 `tokens`：段序列。
+- 返回：指针文本。
+#### `JsonPointer::TryResolve`（方法）
+
+```cpp
+static bool TryResolve(const JsonNode& root, const String& pointer, const JsonNode*& node)
+```
+
+解析指针并返回节点。
+
+- 参数 `root`：根节点。
+- 参数 `pointer`：指针文本。
+- 参数 `node`：结果输出。
+- 返回：路径存在时 true。
+#### `JsonPointer::TryResolve`（方法）
+
+```cpp
+static bool TryResolve(JsonNode& root, const String& pointer, JsonNode*& node)
+```
+
+解析指针并返回可修改节点。
+
+- 参数 `root`：根节点。
+- 参数 `pointer`：指针文本。
+- 参数 `node`：结果输出。
+- 返回：路径存在时 true。
+#### `JsonPatch`（类型）
+
+```cpp
+class JsonPatch final {
+```
+
+RFC 6902 JSON Patch。
+
+#### `JsonPatch::Apply`（方法）
+
+```cpp
+static JsonPatchResult Apply(JsonNodePtr document, const JsonNode& patch)
+```
+
+把 JSON Patch 应用到文档（原子操作）。
+
+- 参数 `document`：原文档（移入）；失败时原样返回。
+- 参数 `patch`：Patch 文档（必须是数组）。
+- 返回：应用结果。

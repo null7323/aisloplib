@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Imaging · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html" class="active">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--imaging">ASL API 参考 · Imaging</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>25</td></tr>
+<tr><td>类型 / 别名</td><td>69</td></tr>
+<tr><td>方法 / 函数</td><td>292</td></tr>
+<tr><td>字段</td><td>189</td></tr>
+<tr><td>枚举值</td><td>48</td></tr>
+<tr><td>符号总数</td><td>598</td></tr>
+<tr><td>已文档化</td><td>598</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Imaging/Analysis.h</code></li><li><code>ASL/Imaging/Descriptors.h</code></li><li><code>ASL/Imaging/Exif.h</code></li><li><code>ASL/Imaging/Farbfeld.h</code></li><li><code>ASL/Imaging/Features.h</code></li><li><code>ASL/Imaging/Geometry.h</code></li><li><code>ASL/Imaging/Hdr.h</code></li><li><code>ASL/Imaging/Ico.h</code></li><li><code>ASL/Imaging/Iff.h</code></li><li><code>ASL/Imaging/ImageBuffer.h</code></li><li><code>ASL/Imaging/Imaging.h</code></li><li><code>ASL/Imaging/IsoSurface.h</code></li><li><code>ASL/Imaging/Morphology.h</code></li><li><code>ASL/Imaging/Netpbm.h</code></li><li><code>ASL/Imaging/Pam.h</code></li><li><code>ASL/Imaging/Pcx.h</code></li><li><code>ASL/Imaging/Pfm.h</code></li><li><code>ASL/Imaging/PngCodec.h</code></li><li><code>ASL/Imaging/Processing.h</code></li><li><code>ASL/Imaging/Qoi.h</code></li><li><code>ASL/Imaging/Segmentation.h</code></li><li><code>ASL/Imaging/Sgi.h</code></li><li><code>ASL/Imaging/Watershed.h</code></li><li><code>ASL/Imaging/Xmp.h</code></li><li><code>ASL/Imaging/Xwd.h</code></li></ul>
+<h2 id="asl-imaging-analysish">ASL/Imaging/Analysis.h</h2>
+<h4 id="componentstats类型"><code>ComponentStats</code>（类型）</h4>
+<pre><code class="language-cpp">struct ComponentStats final {</code></pre>
+<p>单个连通区域的统计信息。</p>
+<h4 id="componentstatslabel字段"><code>ComponentStats::Label</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Label</code></pre>
+<p>标签（1 起，与 <code>Labels</code> 中的值一致）。</p>
+<h4 id="componentstatsarea字段"><code>ComponentStats::Area</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Area</code></pre>
+<p>像素个数。</p>
+<h4 id="componentstatsleft字段"><code>ComponentStats::Left</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Left</code></pre>
+<p>包围盒左边界（含）。</p>
+<h4 id="componentstatstop字段"><code>ComponentStats::Top</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Top</code></pre>
+<p>包围盒上边界（含）。</p>
+<h4 id="componentstatsright字段"><code>ComponentStats::Right</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Right</code></pre>
+<p>包围盒右边界（含）。</p>
+<h4 id="componentstatsbottom字段"><code>ComponentStats::Bottom</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Bottom</code></pre>
+<p>包围盒下边界（含）。</p>
+<h4 id="componentstatscentroidx字段"><code>ComponentStats::CentroidX</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 CentroidX = 0.0</code></pre>
+<p>质心横坐标（像素中心为整数坐标）。</p>
+<h4 id="componentstatscentroidy字段"><code>ComponentStats::CentroidY</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 CentroidY = 0.0</code></pre>
+<p>质心纵坐标。</p>
+<h4 id="componentstatswidth方法"><code>ComponentStats::Width</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Width() const noexcept</code></pre>
+<p>包围盒宽（像素个数）。</p>
+<ul><li>返回：Right - Left + 1。</li></ul>
+<h4 id="componentstatsheight方法"><code>ComponentStats::Height</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Height() const noexcept</code></pre>
+<p>包围盒高（像素个数）。</p>
+<ul><li>返回：Bottom - Top + 1。</li></ul>
+<h4 id="componentresult类型"><code>ComponentResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct ComponentResult final {</code></pre>
+<p>连通域标记结果。</p>
+<h4 id="componentresultlabels字段"><code>ComponentResult::Labels</code>（字段）</h4>
+<pre><code class="language-cpp">Image&lt;UInt32&gt; Labels</code></pre>
+<p>标签图：0 为背景，1..N 对应 <code>Components[N-1]</code>。</p>
+<h4 id="componentresultcomponents字段"><code>ComponentResult::Components</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ComponentStats&gt; Components</code></pre>
+<p>按扫描顺序排列的组件统计。</p>
+<h4 id="componentresultcount方法"><code>ComponentResult::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>组件个数。</p>
+<ul><li>返回：Components 的长度。</li></ul>
+<h4 id="connectedcomponents方法"><code>ConnectedComponents</code>（方法）</h4>
+<pre><code class="language-cpp">inline ComponentResult ConnectedComponents(const GrayImage&amp; binary, bool eightConnectivity = true)</code></pre>
+<p>连通域标记（输入按「非零即前景」处理）。</p>
+<ul><li>参数 <code>binary</code>：二值图（任意非零值都算前景）。</li><li>参数 <code>eightConnectivity</code>：true 用 8 邻接，false 用 4 邻接。</li><li>返回：标签图与组件统计；空输入返回空结果。</li></ul>
+<h4 id="boundingbox类型"><code>BoundingBox</code>（类型）</h4>
+<pre><code class="language-cpp">struct BoundingBox final {</code></pre>
+<p>包围盒（右/下边界为闭区间）。</p>
+<h4 id="boundingboxleft字段"><code>BoundingBox::Left</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Left</code></pre>
+<p>左边界（含）。</p>
+<h4 id="boundingboxtop字段"><code>BoundingBox::Top</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Top</code></pre>
+<p>上边界（含）。</p>
+<h4 id="boundingboxright字段"><code>BoundingBox::Right</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Right</code></pre>
+<p>右边界（含）。</p>
+<h4 id="boundingboxbottom字段"><code>BoundingBox::Bottom</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Bottom</code></pre>
+<p>下边界（含）。</p>
+<h4 id="boundingboxvalid字段"><code>BoundingBox::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否存在非零像素。</p>
+<h4 id="nonzerobounds方法"><code>NonZeroBounds</code>（方法）</h4>
+<pre><code class="language-cpp">inline BoundingBox NonZeroBounds(const GrayImage&amp; source)</code></pre>
+<p>求所有非零像素的包围盒。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：包围盒；没有非零像素时 <code>Valid</code> 为 false。</li></ul>
+<h4 id="countnonzero方法"><code>CountNonZero</code>（方法）</h4>
+<pre><code class="language-cpp">inline SizeType CountNonZero(const GrayImage&amp; source)</code></pre>
+<p>非零像素个数。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：非零像素数。</li></ul>
+<h4 id="moments类型"><code>Moments</code>（类型）</h4>
+<pre><code class="language-cpp">struct Moments final {</code></pre>
+<p>图像矩（空间矩 + 中心矩）。</p>
+<h4 id="momentsm00字段"><code>Moments::M00</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M00 = 0.0</code></pre>
+<p>零阶矩（权重和）。</p>
+<h4 id="momentsm10字段"><code>Moments::M10</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M10 = 0.0</code></pre>
+<p>一阶矩 x。</p>
+<h4 id="momentsm01字段"><code>Moments::M01</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M01 = 0.0</code></pre>
+<p>一阶矩 y。</p>
+<h4 id="momentsmu20字段"><code>Moments::Mu20</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Mu20 = 0.0</code></pre>
+<p>二阶中心矩 xx。</p>
+<h4 id="momentsmu02字段"><code>Moments::Mu02</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Mu02 = 0.0</code></pre>
+<p>二阶中心矩 yy。</p>
+<h4 id="momentsmu11字段"><code>Moments::Mu11</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Mu11 = 0.0</code></pre>
+<p>二阶中心矩 xy。</p>
+<h4 id="momentscentroidx字段"><code>Moments::CentroidX</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 CentroidX = 0.0</code></pre>
+<p>质心 x。</p>
+<h4 id="momentscentroidy字段"><code>Moments::CentroidY</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 CentroidY = 0.0</code></pre>
+<p>质心 y。</p>
+<h4 id="computemoments方法"><code>ComputeMoments</code>（方法）</h4>
+<pre><code class="language-cpp">inline Moments ComputeMoments(const GrayImage&amp; source, bool binary = true)</code></pre>
+<p>计算图像矩。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>binary</code>：true 时每个非零像素权重为 1，false 时用 v/255 加权。</li><li>返回：矩；空图或权重和为 0 时各字段为 0。</li></ul>
+<h4 id="humoments方法"><code>HuMoments</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;Float64&gt; HuMoments(const GrayImage&amp; source)</code></pre>
+<p>Hu 的 7 个不变矩（对平移、旋转、缩放不敏感）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：长度 7 的列表；空图或零阶矩为 0 时返回全 0。</li></ul>
+<h4 id="meanstddev方法"><code>MeanStdDev</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool MeanStdDev(const GrayImage&amp; source, Float64&amp; mean, Float64&amp; standardDeviation)</code></pre>
+<p>均值与标准差（总体标准差，除以 N）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>mean</code>：均值输出。</li><li>参数 <code>standardDeviation</code>：标准差输出。</li><li>返回：源图非空时 true。</li></ul>
+<h4 id="templatematch方法"><code>TemplateMatch</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TemplateMatch(const GrayImage&amp; image, const GrayImage&amp; pattern, SizeType&amp; bestX, SizeType&amp; bestY, Float64&amp; bestScore)</code></pre>
+<p>归一化互相关（NCC）模板匹配。</p>
+<ul><li>参数 <code>image</code>：被搜索的图像。</li><li>参数 <code>pattern</code>：模板，尺寸不得大于图像。</li><li>参数 <code>bestX</code>：最佳位置左上角横坐标。</li><li>参数 <code>bestY</code>：最佳位置左上角纵坐标。</li><li>参数 <code>bestScore</code>：最佳得分（-1..1，1 表示完全一致）。</li><li>返回：找到可用位置时 true；尺寸非法或模板方差为 0 时 false。</li></ul>
+<h2 id="asl-imaging-descriptorsh">ASL/Imaging/Descriptors.h</h2>
+<h4 id="briefdescriptor类型"><code>BriefDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">struct BriefDescriptor final {</code></pre>
+<p>256 位二进制描述子。</p>
+<h4 id="briefdescriptorbitcount字段"><code>BriefDescriptor::BitCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType BitCount = 256</code></pre>
+<p>描述子位数。</p>
+<h4 id="briefdescriptorwordcount字段"><code>BriefDescriptor::WordCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType WordCount = 4</code></pre>
+<p>64 位字个数。</p>
+<h4 id="briefdescriptorwords字段"><code>BriefDescriptor::Words</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Words[WordCount] = { 0u, 0u, 0u, 0u }</code></pre>
+<p>位数据（低位在前）。</p>
+<h4 id="briefdescriptorgetbit方法"><code>BriefDescriptor::GetBit</code>（方法）</h4>
+<pre><code class="language-cpp">bool GetBit(SizeType index) const noexcept</code></pre>
+<p>读取一位。</p>
+<ul><li>参数 <code>index</code>：位下标，取值 0..255。</li><li>返回：该位的值。</li></ul>
+<h4 id="briefdescriptorsetbit方法"><code>BriefDescriptor::SetBit</code>（方法）</h4>
+<pre><code class="language-cpp">void SetBit(SizeType index, bool value) noexcept</code></pre>
+<p>设置一位。</p>
+<ul><li>参数 <code>index</code>：位下标，取值 0..255。</li><li>参数 <code>value</code>：位值。</li></ul>
+<h4 id="briefdescriptorhammingdistance方法"><code>BriefDescriptor::HammingDistance</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 HammingDistance(const BriefDescriptor&amp; other) const noexcept</code></pre>
+<p>汉明距离。</p>
+<ul><li>参数 <code>other</code>：另一个描述子。</li><li>返回：不同位的个数。</li></ul>
+<h4 id="descriptormatch类型"><code>DescriptorMatch</code>（类型）</h4>
+<pre><code class="language-cpp">struct DescriptorMatch final {</code></pre>
+<p>一条描述子匹配。</p>
+<h4 id="descriptormatchqueryindex字段"><code>DescriptorMatch::QueryIndex</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType QueryIndex</code></pre>
+<p>查询集合中的下标。</p>
+<h4 id="descriptormatchtrainindex字段"><code>DescriptorMatch::TrainIndex</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType TrainIndex</code></pre>
+<p>训练集合中的下标。</p>
+<h4 id="descriptormatchdistance字段"><code>DescriptorMatch::Distance</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Distance</code></pre>
+<p>汉明距离。</p>
+<h4 id="descriptormatchratio字段"><code>DescriptorMatch::Ratio</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Ratio = 1.0</code></pre>
+<p>最近 / 次近距离之比。</p>
+<h4 id="descriptors类型"><code>Descriptors</code>（类型）</h4>
+<pre><code class="language-cpp">class Descriptors final {</code></pre>
+<p>ORB / BRIEF 描述子与匹配。</p>
+<h4 id="descriptorsdescriptors方法"><code>Descriptors::Descriptors</code>（方法）</h4>
+<pre><code class="language-cpp">Descriptors()</code></pre>
+<p>禁用实例化，全部是静态函数。</p>
+<h4 id="descriptorscomputeangle方法"><code>Descriptors::ComputeAngle</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 ComputeAngle(const GrayImage&amp; source, SizeType x, SizeType y, SizeType radius = 15)</code></pre>
+<p>灰度质心法计算关键点主方向。</p>
+<ul><li>参数 <code>source</code>：灰度图。</li><li>参数 <code>x</code>：关键点列下标。</li><li>参数 <code>y</code>：关键点行下标。</li><li>参数 <code>radius</code>：矩窗口半径。</li><li>返回：弧度方向；图像为空或全黑窗口返回 0。</li></ul>
+<h4 id="descriptorscomputebrief方法"><code>Descriptors::ComputeBrief</code>（方法）</h4>
+<pre><code class="language-cpp">static BriefDescriptor ComputeBrief(const GrayImage&amp; source, SizeType x, SizeType y, Float64 angle = 0.0)</code></pre>
+<p>在指定角度下计算 256 位 BRIEF 描述子。</p>
+<ul><li>参数 <code>source</code>：灰度图。</li><li>参数 <code>x</code>：关键点列下标。</li><li>参数 <code>y</code>：关键点行下标。</li><li>参数 <code>angle</code>：主方向（弧度）。</li><li>返回：描述子；图像为空时全零。</li></ul>
+<h4 id="descriptorscomputeorb方法"><code>Descriptors::ComputeOrb</code>（方法）</h4>
+<pre><code class="language-cpp">static BriefDescriptor ComputeOrb(const GrayImage&amp; source, SizeType x, SizeType y)</code></pre>
+<p>旋转不变 ORB 描述子（自动求主方向）。</p>
+<ul><li>参数 <code>source</code>：灰度图。</li><li>参数 <code>x</code>：关键点列下标。</li><li>参数 <code>y</code>：关键点行下标。</li><li>返回：描述子。</li></ul>
+<h4 id="descriptorsdescribeorb方法"><code>Descriptors::DescribeOrb</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;BriefDescriptor&gt; DescribeOrb( const GrayImage&amp; source, const Collections::List&lt;Corner&gt;&amp; corners, bool rotationInvariant = true)</code></pre>
+<p>为角点列表批量生成 ORB 描述子。</p>
+<ul><li>参数 <code>source</code>：灰度图。</li><li>参数 <code>corners</code>：角点列表。</li><li>参数 <code>rotationInvariant</code>：false 时使用固定 0 角度（纯 BRIEF）。</li><li>返回：与角点等长的描述子列表。</li></ul>
+<h4 id="descriptorsmatch方法"><code>Descriptors::Match</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;DescriptorMatch&gt; Match( const Collections::List&lt;BriefDescriptor&gt;&amp; query, const Collections::List&lt;BriefDescriptor&gt;&amp; train, Float64 ratioThreshold = 0.75, UInt32 maxDistance = 256)</code></pre>
+<p>暴力汉明匹配 + Lowe 比值检验。</p>
+<ul><li>参数 <code>query</code>：查询描述子集合。</li><li>参数 <code>train</code>：训练描述子集合。</li><li>参数 <code>ratioThreshold</code>：最近/次近距离的接受阈值，0 表示不做比值检验。</li><li>参数 <code>maxDistance</code>：允许的最大汉明距离。</li><li>返回：按查询下标升序的匹配列表。</li></ul>
+<h2 id="asl-imaging-exifh">ASL/Imaging/Exif.h</h2>
+<h4 id="exifmaxifddepth字段"><code>ExifMaxIfdDepth</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType ExifMaxIfdDepth = 4</code></pre>
+<p>IFD 递归深度上限：Exif 实际层级为 IFD0 → Exif IFD → (Interop IFD) 共 3 层，留一层余量即可，同时阻断环状引用。</p>
+<h4 id="exifheaderlength字段"><code>ExifHeaderLength</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType ExifHeaderLength = 6</code></pre>
+<p>APP1 负载前缀 "Exif\0\0" 的长度；TIFF 头紧随其后。</p>
+<h4 id="exifentrylength字段"><code>ExifEntryLength</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType ExifEntryLength = 12</code></pre>
+<p>IFD 单个条目的固定长度（TIFF 6.0 §2）。</p>
+<h4 id="exifinlinecapacity字段"><code>ExifInlineCapacity</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType ExifInlineCapacity = 4</code></pre>
+<p>值字段本身的长度；值不超过它时内联存放。</p>
+<h4 id="exifentry类型"><code>ExifEntry</code>（类型）</h4>
+<pre><code class="language-cpp">struct ExifEntry {</code></pre>
+<p>单个解析条目：tag + TIFF 类型 + 元素个数 + 值的原始字节。</p>
+<h4 id="exifentrytagvalue字段"><code>ExifEntry::tagValue</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 tagValue</code></pre>
+<p>条目标签号（TIFF / Exif 定义的 16 位标识）。</p>
+<h4 id="exifentrytypevalue字段"><code>ExifEntry::typeValue</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 typeValue</code></pre>
+<p>TIFF 字段类型：1=BYTE 2=ASCII 3=SHORT 4=LONG 5=RATIONAL 7=UNDEFINED 9=SLONG 10=SRATIONAL。</p>
+<h4 id="exifentryelementcount字段"><code>ExifEntry::elementCount</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 elementCount</code></pre>
+<p>元素个数（不是字节数）。</p>
+<h4 id="exifentrybytes字段"><code>ExifEntry::bytes</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; bytes</code></pre>
+<p>值的原始字节，长度恰为 elementCount * 类型长度。</p>
+<h4 id="exifparsestate类型"><code>ExifParseState</code>（类型）</h4>
+<pre><code class="language-cpp">struct ExifParseState {</code></pre>
+<p>一次 TIFF 解析的上下文：输入视图、已确认的字节序、累积的条目表。</p>
+<h4 id="exifparsestatedata字段"><code>ExifParseState::data</code>（字段）</h4>
+<pre><code class="language-cpp">const Byte* data = nullptr</code></pre>
+<p>TIFF 头起始地址，不是 JPEG 文件起始地址。</p>
+<h4 id="exifparsestatelength字段"><code>ExifParseState::length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType length</code></pre>
+<p>从 TIFF 头起的可用字节数。</p>
+<h4 id="exifparsestateorder字段"><code>ExifParseState::order</code>（字段）</h4>
+<pre><code class="language-cpp">Endian order = Endian::Little</code></pre>
+<p>TIFF 头声明的字节序，目录内的所有整数都按它解释。</p>
+<h4 id="exifparsestateentries字段"><code>ExifParseState::entries</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ExifEntry&gt; entries</code></pre>
+<p>已解析条目，按出现顺序追加。</p>
+<h4 id="israngeinside方法"><code>IsRangeInside</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsRangeInside(SizeType offset, SizeType size, SizeType total) noexcept</code></pre>
+<p>判断 [offset, offset + size) 是否完整落在 [0, total) 内，且不会因加法溢出而失效。</p>
+<ul><li>参数 <code>offset</code>：起始偏移。</li><li>参数 <code>size</code>：需要的字节数。</li><li>参数 <code>total</code>：缓冲区总长度。</li><li>返回：完全落界返回 true。</li></ul>
+<h4 id="readuint16at方法"><code>ReadUInt16At</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt16 ReadUInt16At(const Byte* buffer, SizeType offset, Endian order) noexcept</code></pre>
+<p>按 TIFF 字节序读取 16 位无符号整数；调用方必须已用 IsRangeInside 校验过 [offset, offset+2)。</p>
+<ul><li>参数 <code>buffer</code>：缓冲区起始地址。</li><li>参数 <code>offset</code>：相对缓冲区起始的偏移。</li><li>参数 <code>order</code>：文件字节序。</li><li>返回：主机序的 16 位值。</li></ul>
+<h4 id="readuint32at方法"><code>ReadUInt32At</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 ReadUInt32At(const Byte* buffer, SizeType offset, Endian order) noexcept</code></pre>
+<p>按 TIFF 字节序读取 32 位无符号整数；调用方必须已校验过 [offset, offset+4)。</p>
+<ul><li>参数 <code>buffer</code>：缓冲区起始地址。</li><li>参数 <code>offset</code>：相对缓冲区起始的偏移。</li><li>参数 <code>order</code>：文件字节序。</li><li>返回：主机序的 32 位值。</li></ul>
+<h4 id="readint32at方法"><code>ReadInt32At</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 ReadInt32At(const Byte* buffer, SizeType offset, Endian order) noexcept</code></pre>
+<p>按 TIFF 字节序读取 32 位有符号整数。</p>
+<ul><li>参数 <code>buffer</code>：缓冲区起始地址。</li><li>参数 <code>offset</code>：相对缓冲区起始的偏移。</li><li>参数 <code>order</code>：文件字节序。</li><li>返回：主机序的 32 位有符号值。</li></ul>
+<h4 id="trygettypesize方法"><code>TryGetTypeSize</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TryGetTypeSize(UInt16 typeValue, SizeType&amp; typeSize) noexcept</code></pre>
+<p>查询 TIFF 字段类型的单元素字节数；未定义类型返回 false（该条目整体跳过）。</p>
+<ul><li>参数 <code>typeValue</code>：TIFF type 字段。</li><li>参数 <code>typeSize</code>：输出：单元素字节数。</li><li>返回：类型受支持返回 true。</li></ul>
+<h4 id="containstagvalue方法"><code>ContainsTagValue</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ContainsTagValue(const Collections::List&lt;ExifEntry&gt;&amp; entries, UInt16 tagValue)</code></pre>
+<p>目录里是否已经收录过同一 tag：子 IFD 与 IFD0 理论上不冲突，真冲突时保留先出现的那个，避免 Contains 语义摇摆。</p>
+<ul><li>参数 <code>entries</code>：已解析条目表。</li><li>参数 <code>tagValue</code>：待检查的 tag 号。</li><li>返回：已存在返回 true。</li></ul>
+<h4 id="appendunsigneddecimal方法"><code>AppendUnsignedDecimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendUnsignedDecimal(String&amp; text, UInt64 value)</code></pre>
+<p>把无符号整数以十进制追加到字符串末尾（不依赖 &lt;cstdio&gt;，保持头文件轻量）。</p>
+<ul><li>参数 <code>text</code>：目标字符串。</li><li>参数 <code>value</code>：待格式化的值。</li></ul>
+<h4 id="appendtenths方法"><code>AppendTenths</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendTenths(String&amp; text, Float64 value)</code></pre>
+<p>保留一位小数并把整数尾零去掉（2.8 → "2.8"，2.0 → "2"）。 只用于 f 值 / 秒数这类展示文本，因此不做往返可逆性保证。</p>
+<ul><li>参数 <code>text</code>：目标字符串。</li><li>参数 <code>value</code>：待格式化的非负值。</li></ul>
+<h4 id="readdirectory方法"><code>ReadDirectory</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ReadDirectory(ExifParseState&amp; state, SizeType ifdOffset, SizeType depth)</code></pre>
+<p>读取单个 IFD 表并把条目合并进 state；子 IFD 指针在表扫完之后递归展开。</p>
+<ul><li>参数 <code>state</code>：解析上下文。</li><li>参数 <code>ifdOffset</code>：该 IFD 相对 TIFF 头的偏移。</li><li>参数 <code>depth</code>：当前递归深度，IFD0 为 0。</li><li>返回：目录结构完整（条目表与 next-IFD 偏移都在界内）返回 true。</li></ul>
+<h4 id="parsetiff方法"><code>ParseTiff</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ParseTiff(const Byte* tiff, SizeType length, ExifParseState&amp; state)</code></pre>
+<p>解析从 TIFF 头开始的字节块（已跳过 JPEG 的 "Exif\0\0"）。</p>
+<ul><li>参数 <code>tiff</code>：TIFF 头地址。</li><li>参数 <code>length</code>：可用字节数。</li><li>参数 <code>state</code>：输出上下文。</li><li>返回：TIFF 头合法且 IFD0 完整返回 true。</li></ul>
+<h4 id="findexifsegment方法"><code>FindExifSegment</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool FindExifSegment(const Byte* jpeg, SizeType length, SizeType&amp; tiffOffset, SizeType&amp; tiffLength)</code></pre>
+<p>在整段 JPEG 里定位 APP1(Exif) 段，输出其内部 TIFF 块的位置。</p>
+<ul><li>参数 <code>jpeg</code>：JPEG 文件起始地址。</li><li>参数 <code>length</code>：文件字节数。</li><li>参数 <code>tiffOffset</code>：输出：TIFF 头相对 jpeg 的偏移。</li><li>参数 <code>tiffLength</code>：输出：TIFF 块可用字节数。</li><li>返回：找到 Exif APP1 返回 true。</li></ul>
+<h4 id="exif类型"><code>Exif</code>（类型）</h4>
+<pre><code class="language-cpp">class Exif final {</code></pre>
+<p>只读的 Exif 元数据表：一次解析，多次按 tag 取值。</p>
+<ul><li>说明：解析成功后不再持有输入缓冲，条目值已拷贝到内部；因此可以安全地把 <code>Exif</code> 跨线程传递（只读），也可以立刻释放 JPEG 字节。</li></ul>
+<h4 id="exiftag类型"><code>Exif::Tag</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Tag : UInt16 {</code></pre>
+<p>本项目需要识别的 TIFF / Exif 标签子集（数值来自 Exif 2.32 标签表）。</p>
+<h4 id="exifimagewidth枚举值"><code>Exif::ImageWidth</code>（枚举值）</h4>
+<pre><code class="language-cpp">ImageWidth = 0x0100</code></pre>
+<p>枚举值 <code>ImageWidth</code>。</p>
+<h4 id="exifimagelength枚举值"><code>Exif::ImageLength</code>（枚举值）</h4>
+<pre><code class="language-cpp">ImageLength = 0x0101</code></pre>
+<p>枚举值 <code>ImageLength</code>。</p>
+<h4 id="exifbitspersample枚举值"><code>Exif::BitsPerSample</code>（枚举值）</h4>
+<pre><code class="language-cpp">BitsPerSample = 0x0102</code></pre>
+<p>枚举值 <code>BitsPerSample</code>。</p>
+<h4 id="exifcompression枚举值"><code>Exif::Compression</code>（枚举值）</h4>
+<pre><code class="language-cpp">Compression = 0x0103</code></pre>
+<p>枚举值 <code>Compression</code>。</p>
+<h4 id="exifmake枚举值"><code>Exif::Make</code>（枚举值）</h4>
+<pre><code class="language-cpp">Make = 0x010F</code></pre>
+<p>枚举值 <code>Make</code>。</p>
+<h4 id="exifmodel枚举值"><code>Exif::Model</code>（枚举值）</h4>
+<pre><code class="language-cpp">Model = 0x0110</code></pre>
+<p>枚举值 <code>Model</code>。</p>
+<h4 id="exiforientation枚举值"><code>Exif::Orientation</code>（枚举值）</h4>
+<pre><code class="language-cpp">Orientation = 0x0112</code></pre>
+<p>枚举值 <code>Orientation</code>。</p>
+<h4 id="exifxresolution枚举值"><code>Exif::XResolution</code>（枚举值）</h4>
+<pre><code class="language-cpp">XResolution = 0x011A</code></pre>
+<p>枚举值 <code>XResolution</code>。</p>
+<h4 id="exifyresolution枚举值"><code>Exif::YResolution</code>（枚举值）</h4>
+<pre><code class="language-cpp">YResolution = 0x011B</code></pre>
+<p>枚举值 <code>YResolution</code>。</p>
+<h4 id="exifresolutionunit枚举值"><code>Exif::ResolutionUnit</code>（枚举值）</h4>
+<pre><code class="language-cpp">ResolutionUnit = 0x0128</code></pre>
+<p>枚举值 <code>ResolutionUnit</code>。</p>
+<h4 id="exifsoftware枚举值"><code>Exif::Software</code>（枚举值）</h4>
+<pre><code class="language-cpp">Software = 0x0131</code></pre>
+<p>枚举值 <code>Software</code>。</p>
+<h4 id="exifdatetime枚举值"><code>Exif::DateTime</code>（枚举值）</h4>
+<pre><code class="language-cpp">DateTime = 0x0132</code></pre>
+<p>枚举值 <code>DateTime</code>。</p>
+<h4 id="exifexififdpointer枚举值"><code>Exif::ExifIfdPointer</code>（枚举值）</h4>
+<pre><code class="language-cpp">ExifIfdPointer = 0x8769</code></pre>
+<p>Exif 子 IFD 的指针；解析时被展开，不进入条目表。</p>
+<h4 id="exifgpsifdpointer枚举值"><code>Exif::GpsIfdPointer</code>（枚举值）</h4>
+<pre><code class="language-cpp">GpsIfdPointer = 0x8825</code></pre>
+<p>GPS 子 IFD 的指针；解析时被展开，不进入条目表。</p>
+<h4 id="exifexposuretime枚举值"><code>Exif::ExposureTime</code>（枚举值）</h4>
+<pre><code class="language-cpp">ExposureTime = 0x829A</code></pre>
+<p>枚举值 <code>ExposureTime</code>。</p>
+<h4 id="exiffnumber枚举值"><code>Exif::FNumber</code>（枚举值）</h4>
+<pre><code class="language-cpp">FNumber = 0x829D</code></pre>
+<p>枚举值 <code>FNumber</code>。</p>
+<h4 id="exifisospeedratings枚举值"><code>Exif::IsoSpeedRatings</code>（枚举值）</h4>
+<pre><code class="language-cpp">IsoSpeedRatings = 0x8827</code></pre>
+<p>枚举值 <code>IsoSpeedRatings</code>。</p>
+<h4 id="exifdatetimeoriginal枚举值"><code>Exif::DateTimeOriginal</code>（枚举值）</h4>
+<pre><code class="language-cpp">DateTimeOriginal = 0x9003</code></pre>
+<p>枚举值 <code>DateTimeOriginal</code>。</p>
+<h4 id="exifdatetimedigitized枚举值"><code>Exif::DateTimeDigitized</code>（枚举值）</h4>
+<pre><code class="language-cpp">DateTimeDigitized = 0x9004</code></pre>
+<p>枚举值 <code>DateTimeDigitized</code>。</p>
+<h4 id="exifshutterspeedvalue枚举值"><code>Exif::ShutterSpeedValue</code>（枚举值）</h4>
+<pre><code class="language-cpp">ShutterSpeedValue = 0x9201</code></pre>
+<p>枚举值 <code>ShutterSpeedValue</code>。</p>
+<h4 id="exifaperturevalue枚举值"><code>Exif::ApertureValue</code>（枚举值）</h4>
+<pre><code class="language-cpp">ApertureValue = 0x9202</code></pre>
+<p>枚举值 <code>ApertureValue</code>。</p>
+<h4 id="exiffocallength枚举值"><code>Exif::FocalLength</code>（枚举值）</h4>
+<pre><code class="language-cpp">FocalLength = 0x920A</code></pre>
+<p>枚举值 <code>FocalLength</code>。</p>
+<h4 id="exifcolorspace枚举值"><code>Exif::ColorSpace</code>（枚举值）</h4>
+<pre><code class="language-cpp">ColorSpace = 0xA001</code></pre>
+<p>枚举值 <code>ColorSpace</code>。</p>
+<h4 id="exifpixelxdimension枚举值"><code>Exif::PixelXDimension</code>（枚举值）</h4>
+<pre><code class="language-cpp">PixelXDimension = 0xA002</code></pre>
+<p>枚举值 <code>PixelXDimension</code>。</p>
+<h4 id="exifpixelydimension枚举值"><code>Exif::PixelYDimension</code>（枚举值）</h4>
+<pre><code class="language-cpp">PixelYDimension = 0xA003</code></pre>
+<p>枚举值 <code>PixelYDimension</code>。</p>
+<h4 id="exifexif方法"><code>Exif::Exif</code>（方法）</h4>
+<pre><code class="language-cpp">Exif()</code></pre>
+<p>构造空表（0 个条目）。</p>
+<h4 id="exiftryparsejpeg方法"><code>Exif::TryParseJpeg</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseJpeg(const Byte* jpeg, SizeType length, Exif&amp; result)</code></pre>
+<p>从整段 JPEG 字节里找 APP1(Exif) 段并解析。</p>
+<ul><li>参数 <code>jpeg</code>：JPEG 文件起始地址（必须以 FF D8 开头）。</li><li>参数 <code>length</code>：文件字节数。</li><li>参数 <code>result</code>：输出：解析成功时被整体替换；失败时保持原样。</li><li>返回：找到并成功解析 Exif 返回 true。</li></ul>
+<h4 id="exiftryparsetiff方法"><code>Exif::TryParseTiff</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseTiff(const Byte* tiff, SizeType length, Exif&amp; result)</code></pre>
+<p>直接从 "Exif\0\0" 之后的 TIFF 头开始解析（跳过了 JPEG 段扫描）。</p>
+<ul><li>参数 <code>tiff</code>：TIFF 头地址（"II"/"MM" 起始）。</li><li>参数 <code>length</code>：从 TIFF 头起的可用字节数。</li><li>参数 <code>result</code>：输出：解析成功时被整体替换；失败时保持原样。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="exiftrygetstring方法"><code>Exif::TryGetString</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetString(Tag tag, String&amp; value) const</code></pre>
+<p>读取 ASCII 类型标签（Make / Model / DateTime / Software 等）。</p>
+<ul><li>参数 <code>tag</code>：目标标签。</li><li>参数 <code>value</code>：输出：按首个 '\0' 截断的文本。</li><li>返回：条目存在且为文本类型返回 true。</li></ul>
+<h4 id="exiftrygetuint32方法"><code>Exif::TryGetUInt32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetUInt32(Tag tag, UInt32&amp; value) const</code></pre>
+<p>读取单值无符号整数标签（Orientation / Compression / PixelXDimension 等）。</p>
+<ul><li>参数 <code>tag</code>：目标标签。</li><li>参数 <code>value</code>：输出：第一个元素的值；SHORT/LONG/BYTE/SLONG 均可。</li><li>返回：条目存在且类型可解释为整数返回 true。</li></ul>
+<h4 id="exiftrygetrational方法"><code>Exif::TryGetRational</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetRational(Tag tag, Float64&amp; value) const</code></pre>
+<p>读取单值有理数标签（XResolution / ExposureTime / FNumber / FocalLength 等）。</p>
+<ul><li>参数 <code>tag</code>：目标标签。</li><li>参数 <code>value</code>：输出：分子 / 分母的浮点商；整数类型标签直接取整数值。</li><li>返回：条目存在、类型可解释且分母非零返回 true。</li></ul>
+<h4 id="exiftrygetint32array方法"><code>Exif::TryGetInt32Array</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetInt32Array(Tag tag, Collections::List&lt;Int32&gt;&amp; values) const</code></pre>
+<p>读取整数数组标签（BitsPerSample / IsoSpeedRatings / 各维度数组）。</p>
+<ul><li>参数 <code>tag</code>：目标标签。</li><li>参数 <code>values</code>：输出：按文件顺序展开的整数列表；失败时被清空。</li><li>返回：条目存在且为整数类型返回 true。</li></ul>
+<h4 id="exifcontains方法"><code>Exif::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(Tag tag) const</code></pre>
+<p>判断某个标签是否被解析到。</p>
+<ul><li>参数 <code>tag</code>：目标标签。</li><li>返回：存在返回 true。</li></ul>
+<h4 id="exifentrycount方法"><code>Exif::EntryCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EntryCount() const noexcept</code></pre>
+<p>已解析条目总数（含 Exif / GPS 子目录合并进来的条目）。</p>
+<ul><li>返回：条目个数。</li></ul>
+<h4 id="exiftags方法"><code>Exif::Tags</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Tag&gt; Tags() const</code></pre>
+<p>便于诊断：按解析顺序返回所有已解析条目的 tag 列表。</p>
+<ul><li>返回：tag 列表。</li></ul>
+<h4 id="exifgetexposuretimetext方法"><code>Exif::GetExposureTimeText</code>（方法）</h4>
+<pre><code class="language-cpp">String GetExposureTimeText() const</code></pre>
+<p>曝光时间格式化为 "1/250 s" / "2.5 s" 这类展示文本。</p>
+<ul><li>返回：文本；无 ExposureTime 时返回空串。</li></ul>
+<h4 id="exifgetaperturetext方法"><code>Exif::GetApertureText</code>（方法）</h4>
+<pre><code class="language-cpp">String GetApertureText() const</code></pre>
+<p>光圈格式化为 "f/2.8"（来自 FNumber，不带 APEX 换算）。</p>
+<ul><li>返回：文本；无 FNumber 时返回空串。</li></ul>
+<h4 id="tryparsejpeg方法"><code>TryParseJpeg</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Exif::TryParseJpeg(const Byte* jpeg, SizeType length, Exif&amp; result)</code></pre>
+<p>函数 <code>TryParseJpeg</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>jpeg</code>：输入参数 <code>jpeg</code>。</li><li>参数 <code>length</code>：输入参数 <code>length</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tryparsetiff方法"><code>TryParseTiff</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Exif::TryParseTiff(const Byte* tiff, SizeType length, Exif&amp; result)</code></pre>
+<p>函数 <code>TryParseTiff</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>tiff</code>：输入参数 <code>tiff</code>。</li><li>参数 <code>length</code>：输入参数 <code>length</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="trygetstring方法"><code>TryGetString</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Exif::TryGetString(Tag tag, String&amp; value) const</code></pre>
+<p>函数 <code>TryGetString</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>tag</code>：输入参数 <code>tag</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="trygetuint32方法"><code>TryGetUInt32</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Exif::TryGetUInt32(Tag tag, UInt32&amp; value) const</code></pre>
+<p>函数 <code>TryGetUInt32</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>tag</code>：输入参数 <code>tag</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="trygetrational方法"><code>TryGetRational</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Exif::TryGetRational(Tag tag, Float64&amp; value) const</code></pre>
+<p>函数 <code>TryGetRational</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>tag</code>：输入参数 <code>tag</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="trygetint32array方法"><code>TryGetInt32Array</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Exif::TryGetInt32Array(Tag tag, Collections::List&lt;Int32&gt;&amp; values) const</code></pre>
+<p>函数 <code>TryGetInt32Array</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>tag</code>：输入参数 <code>tag</code>。</li><li>参数 <code>values</code>：输入参数 <code>values</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="contains方法"><code>Contains</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Exif::Contains(Tag tag) const</code></pre>
+<p>函数 <code>Contains</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>tag</code>：输入参数 <code>tag</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tags方法"><code>Tags</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;Exif::Tag&gt; Exif::Tags() const</code></pre>
+<p>函数 <code>Tags</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="getexposuretimetext方法"><code>GetExposureTimeText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Exif::GetExposureTimeText() const</code></pre>
+<p>函数 <code>GetExposureTimeText</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="getaperturetext方法"><code>GetApertureText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Exif::GetApertureText() const</code></pre>
+<p>函数 <code>GetApertureText</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h2 id="asl-imaging-farbfeldh">ASL/Imaging/Farbfeld.h</h2>
+<h4 id="farbfeldimage类型"><code>FarbfeldImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct FarbfeldImage final {</code></pre>
+<p>Farbfeld 图像（16 位 RGBA）。</p>
+<h4 id="farbfeldimagewidth字段"><code>FarbfeldImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度。</p>
+<h4 id="farbfeldimageheight字段"><code>FarbfeldImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度。</p>
+<h4 id="farbfeldimagepixels字段"><code>FarbfeldImage::Pixels</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt16&gt; Pixels</code></pre>
+<p>RGBA 交错像素（宽×高×4）。</p>
+<h4 id="farbfeldcodec类型"><code>FarbfeldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class FarbfeldCodec final {</code></pre>
+<p>Farbfeld 编解码器。</p>
+<h4 id="farbfeldcodecheadersize字段"><code>FarbfeldCodec::HeaderSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType HeaderSize = 16</code></pre>
+<p>文件头长度。</p>
+<h4 id="farbfeldcodecmaximumpixels字段"><code>FarbfeldCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 MaximumPixels = 1u &lt;&lt; 28</code></pre>
+<p>最大像素数。</p>
+<h4 id="farbfeldcodecfarbfeldcodec方法"><code>FarbfeldCodec::FarbfeldCodec</code>（方法）</h4>
+<pre><code class="language-cpp">FarbfeldCodec()</code></pre>
+<p>构造 <code>FarbfeldCodec</code>：按参数初始化实例。</p>
+<h4 id="farbfeldcodecdecode方法"><code>FarbfeldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, FarbfeldImage&amp; image)</code></pre>
+<p>解码 Farbfeld 数据。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：魔数、尺寸与长度均合法时返回 true。</li></ul>
+<h4 id="farbfeldcodecencode方法"><code>FarbfeldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const FarbfeldImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码 Farbfeld 数据。</p>
+<ul><li>参数 <code>image</code>：图像。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸与像素数组长度一致时返回 true。</li></ul>
+<h2 id="asl-imaging-featuresh">ASL/Imaging/Features.h</h2>
+<h4 id="corner类型"><code>Corner</code>（类型）</h4>
+<pre><code class="language-cpp">struct Corner final {</code></pre>
+<p>角点（整数坐标 + 响应强度）。</p>
+<h4 id="cornerx字段"><code>Corner::X</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType X</code></pre>
+<p>列下标。</p>
+<h4 id="cornery字段"><code>Corner::Y</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Y</code></pre>
+<p>行下标。</p>
+<h4 id="cornerresponse字段"><code>Corner::Response</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Response = 0.0</code></pre>
+<p>响应强度（Harris 的 R 或 FAST 的弧上梯度绝对值之和）。</p>
+<h4 id="rectsum方法"><code>RectSum</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 RectSum(const std::vector&lt;Float64&gt;&amp; prefix, SizeType width, SizeType left, SizeType top, SizeType right, SizeType bottom)</code></pre>
+<p>从积分图取矩形和（左闭右开）。</p>
+<ul><li>参数 <code>prefix</code>：(w+1)×(h+1) 的前缀和。</li><li>参数 <code>width</code>：图像宽。</li><li>参数 <code>left</code>：左边界。</li><li>参数 <code>top</code>：上边界。</li><li>参数 <code>right</code>：右边界（不含）。</li><li>参数 <code>bottom</code>：下边界（不含）。</li><li>返回：矩形内的和。</li></ul>
+<h4 id="buildproductsums方法"><code>BuildProductSums</code>（方法）</h4>
+<pre><code class="language-cpp">inline void BuildProductSums(const FloatImage&amp; gradientX, const FloatImage&amp; gradientY, std::vector&lt;Float64&gt;&amp; xx, std::vector&lt;Float64&gt;&amp; yy, std::vector&lt;Float64&gt;&amp; xy)</code></pre>
+<p>构造乘积的前缀和（用于块窗口求和）。</p>
+<ul><li>参数 <code>gradientX</code>：水平梯度。</li><li>参数 <code>gradientY</code>：垂直梯度。</li><li>参数 <code>xx</code>：输出 xx 前缀和。</li><li>参数 <code>yy</code>：输出 yy 前缀和。</li><li>参数 <code>xy</code>：输出 xy 前缀和。</li></ul>
+<h4 id="expandaxis方法"><code>ExpandAxis</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ExpandAxis(const Float64* source, SizeType count, Float64* output)</code></pre>
+<p>沿一个方向做 2 倍扩张（偶数点 1-6-1，奇数点相邻均值）。</p>
+<ul><li>参数 <code>source</code>：源数据。</li><li>参数 <code>count</code>：源长度。</li><li>参数 <code>output</code>：输出，长度为 2*count。</li></ul>
+<h4 id="harrisresponse方法"><code>HarrisResponse</code>（方法）</h4>
+<pre><code class="language-cpp">inline FloatImage HarrisResponse(const GrayImage&amp; source, SizeType blockSize = 3, Float64 k = 0.04, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>Harris 角点响应图：<code>R = det(M) - k·trace(M)²</code>。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>blockSize</code>：窗口边长（奇数化向上取整），常用 3 或 5。</li><li>参数 <code>k</code>：经验系数，常用 0.04~0.06。</li><li>参数 <code>mode</code>：Sobel 的边界策略。</li><li>返回：响应图（可能为负）；空图返回空。</li></ul>
+<h4 id="shitomasiresponse方法"><code>ShiTomasiResponse</code>（方法）</h4>
+<pre><code class="language-cpp">inline FloatImage ShiTomasiResponse(const GrayImage&amp; source, SizeType blockSize = 3, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>Shi-Tomasi 响应图：<code>R = min(λ1, λ2)</code>。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>blockSize</code>：窗口边长。</li><li>参数 <code>mode</code>：Sobel 的边界策略。</li><li>返回：响应图（非负）；空图返回空。</li></ul>
+<h4 id="extractcorners方法"><code>ExtractCorners</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;Corner&gt; ExtractCorners(const FloatImage&amp; response, SizeType radius, Float64 threshold, SizeType maxCorners = 0)</code></pre>
+<p>从响应图提取角点（非极大抑制 + 阈值 + 按强度截断）。</p>
+<ul><li>参数 <code>response</code>：响应图。</li><li>参数 <code>radius</code>：抑制半径：窗口边长为 2*radius+1。</li><li>参数 <code>threshold</code>：阈值（严格大于才算候选）。</li><li>参数 <code>maxCorners</code>：最多返回多少个，0 表示不限制。</li><li>返回：按响应强度降序排列的角点。</li></ul>
+<h4 id="harriscorners方法"><code>HarrisCorners</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;Corner&gt; HarrisCorners(const GrayImage&amp; source, SizeType blockSize = 3, Float64 k = 0.04, SizeType radius = 2, Float64 threshold = 1e-4, SizeType maxCorners = 0)</code></pre>
+<p>Harris 角点（响应 + 提取一步到位）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>blockSize</code>：窗口边长。</li><li>参数 <code>k</code>：Harris 经验系数。</li><li>参数 <code>radius</code>：非极大抑制半径。</li><li>参数 <code>threshold</code>：响应阈值。</li><li>参数 <code>maxCorners</code>：最多返回多少个，0 表示不限制。</li><li>返回：角点列表（按强度降序）。</li></ul>
+<h4 id="fastcorners方法"><code>FastCorners</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;Corner&gt; FastCorners(const GrayImage&amp; source, UInt8 threshold = 20, bool nonMaxSuppression = true)</code></pre>
+<p>FAST-9 角点检测。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>threshold</code>：与中心像素的灰度差阈值（建议 10~30）。</li><li>参数 <code>nonMaxSuppression</code>：是否做 3×3 非极大抑制。</li><li>返回：角点列表（按强度降序）。</li></ul>
+<h4 id="pyrdown方法"><code>PyrDown</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage PyrDown(const GrayImage&amp; source)</code></pre>
+<p>高斯金字塔下降（先 5 抽头平滑，再隔行隔列取样）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：尺寸为 <code>((w+1)/2, (h+1)/2)</code> 的缩小图。</li></ul>
+<h4 id="pyrup方法"><code>PyrUp</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage PyrUp(const GrayImage&amp; source)</code></pre>
+<p>高斯金字塔上升（每个方向放大 2 倍）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：尺寸为 <code>(2w, 2h)</code> 的放大图。</li></ul>
+<h2 id="asl-imaging-geometryh">ASL/Imaging/Geometry.h</h2>
+<h4 id="affinematrix类型"><code>AffineMatrix</code>（类型）</h4>
+<pre><code class="language-cpp">struct AffineMatrix final {</code></pre>
+<p>2×3 仿射变换矩阵。</p>
+<ul><li>说明：按行存两个方程： <code>x' = M00<em>x + M01</em>y + M02</code>、<code>y' = M10<em>x + M11</em>y + M12</code>。</li></ul>
+<h4 id="affinematrixm00字段"><code>AffineMatrix::M00</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M00 = 1.0</code></pre>
+<p>第 1 行第 1 列。</p>
+<h4 id="affinematrixm01字段"><code>AffineMatrix::M01</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M01 = 0.0</code></pre>
+<p>第 1 行第 2 列。</p>
+<h4 id="affinematrixm02字段"><code>AffineMatrix::M02</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M02 = 0.0</code></pre>
+<p>第 1 行第 3 列（平移 x）。</p>
+<h4 id="affinematrixm10字段"><code>AffineMatrix::M10</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M10 = 0.0</code></pre>
+<p>第 2 行第 1 列。</p>
+<h4 id="affinematrixm11字段"><code>AffineMatrix::M11</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M11 = 1.0</code></pre>
+<p>第 2 行第 2 列。</p>
+<h4 id="affinematrixm12字段"><code>AffineMatrix::M12</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M12 = 0.0</code></pre>
+<p>第 2 行第 3 列（平移 y）。</p>
+<h4 id="affinematrixidentity方法"><code>AffineMatrix::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">static AffineMatrix Identity() noexcept</code></pre>
+<p>单位矩阵。</p>
+<ul><li>返回：不做任何变换的矩阵。</li></ul>
+<h4 id="affinematrixtranslation方法"><code>AffineMatrix::Translation</code>（方法）</h4>
+<pre><code class="language-cpp">static AffineMatrix Translation(Float64 dx, Float64 dy) noexcept</code></pre>
+<p>平移矩阵。</p>
+<ul><li>参数 <code>dx</code>：x 方向位移。</li><li>参数 <code>dy</code>：y 方向位移。</li><li>返回：平移矩阵。</li></ul>
+<h4 id="affinematrixscaling方法"><code>AffineMatrix::Scaling</code>（方法）</h4>
+<pre><code class="language-cpp">static AffineMatrix Scaling(Float64 scaleX, Float64 scaleY) noexcept</code></pre>
+<p>缩放矩阵（以原点为中心）。</p>
+<ul><li>参数 <code>scaleX</code>：x 方向缩放。</li><li>参数 <code>scaleY</code>：y 方向缩放。</li><li>返回：缩放矩阵。</li></ul>
+<h4 id="affinematrixrotation方法"><code>AffineMatrix::Rotation</code>（方法）</h4>
+<pre><code class="language-cpp">static AffineMatrix Rotation(Float64 degrees) noexcept</code></pre>
+<p>旋转矩阵（以原点为中心，y 向下时正角度为顺时针）。</p>
+<ul><li>参数 <code>degrees</code>：角度（度）。</li><li>返回：旋转矩阵。</li></ul>
+<h4 id="affinematrixrotation方法"><code>AffineMatrix::Rotation</code>（方法）</h4>
+<pre><code class="language-cpp">static AffineMatrix Rotation(Float64 degrees, Float64 centerX, Float64 centerY) noexcept</code></pre>
+<p>绕指定点旋转。</p>
+<ul><li>参数 <code>degrees</code>：角度（度）。</li><li>参数 <code>centerX</code>：旋转中心 x。</li><li>参数 <code>centerY</code>：旋转中心 y。</li><li>返回：旋转矩阵。</li></ul>
+<h4 id="affinematrixmultiply方法"><code>AffineMatrix::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">AffineMatrix Multiply(const AffineMatrix&amp; other) const noexcept</code></pre>
+<p>矩阵乘法：先应用 ，再应用本单位矩阵。</p>
+<ul><li>参数 <code>other</code>：先应用的矩阵。</li><li>返回：复合矩阵。</li></ul>
+<h4 id="affinematrixdeterminant方法"><code>AffineMatrix::Determinant</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Determinant() const noexcept</code></pre>
+<p>行列式（用于判断是否可逆）。</p>
+<ul><li>返回：2×2 部分的行列式。</li></ul>
+<h4 id="affinematrixtryinvert方法"><code>AffineMatrix::TryInvert</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryInvert(AffineMatrix&amp; result) const noexcept</code></pre>
+<p>求逆矩阵。</p>
+<ul><li>参数 <code>result</code>：输出。</li><li>返回：行列式绝对值大于 1e-12 时 true。</li></ul>
+<h4 id="affinematrixapply方法"><code>AffineMatrix::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">void Apply(Float64 x, Float64 y, Float64&amp; outX, Float64&amp; outY) const noexcept</code></pre>
+<p>把一个点变换到目标坐标。</p>
+<ul><li>参数 <code>x</code>：源 x。</li><li>参数 <code>y</code>：源 y。</li><li>参数 <code>outX</code>：目标 x 输出。</li><li>参数 <code>outY</code>：目标 y 输出。</li></ul>
+<h4 id="sampleat方法"><code>SampleAt</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 SampleAt(const GrayImage&amp; source, Float64 x, Float64 y, InterpolationMode mode, BorderMode border, UInt8 fillValue)</code></pre>
+<p>双线性（或最近邻）采样一个浮点坐标。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>x</code>：源坐标 x（像素中心为整数）。</li><li>参数 <code>y</code>：源坐标 y。</li><li>参数 <code>mode</code>：插值方式。</li><li>参数 <code>border</code>：越界策略。</li><li>参数 <code>fillValue</code>：越界填充值（仅 Zero 策略生效）。</li><li>返回：采样结果。</li></ul>
+<h4 id="remap方法"><code>Remap</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Remap(const GrayImage&amp; source, const FloatImage&amp; mapX, const FloatImage&amp; mapY, InterpolationMode mode = InterpolationMode::Bilinear, BorderMode border = BorderMode::Replicate, UInt8 fillValue = 0)</code></pre>
+<p>通用重映射：按坐标表逐像素采样。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>mapX</code>：目标每个像素对应的源 x 坐标，尺寸与输出一致。</li><li>参数 <code>mapY</code>：目标每个像素对应的源 y 坐标。</li><li>参数 <code>mode</code>：插值方式。</li><li>参数 <code>border</code>：越界策略。</li><li>参数 <code>fillValue</code>：越界填充值。</li><li>返回：重映射结果；坐标表尺寸不一致时返回空图。</li></ul>
+<h4 id="warpaffine方法"><code>WarpAffine</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage WarpAffine(const GrayImage&amp; source, const AffineMatrix&amp; matrix, SizeType outputWidth, SizeType outputHeight, InterpolationMode mode = InterpolationMode::Bilinear, BorderMode border = BorderMode::Replicate, UInt8 fillValue = 0)</code></pre>
+<p>仿射变换（逆向映射）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>matrix</code>：源坐标 → 目标坐标的仿射矩阵。</li><li>参数 <code>outputWidth</code>：输出宽。</li><li>参数 <code>outputHeight</code>：输出高。</li><li>参数 <code>mode</code>：插值方式。</li><li>参数 <code>border</code>：越界策略。</li><li>参数 <code>fillValue</code>：越界填充值。</li><li>返回：变换结果；矩阵不可逆或参数非法时返回空图。</li></ul>
+<h4 id="rotate方法"><code>Rotate</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Rotate(const GrayImage&amp; source, Float64 degrees, bool expand = true, InterpolationMode mode = InterpolationMode::Bilinear, UInt8 fillValue = 0)</code></pre>
+<p>绕图像中心旋转任意角度。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>degrees</code>：角度（度），正值为顺时针（y 轴向下）。</li><li>参数 <code>expand</code>：是否放大画布以容纳旋转后的整幅图。</li><li>参数 <code>mode</code>：插值方式。</li><li>参数 <code>fillValue</code>：画布扩展处的填充值。</li><li>返回：旋转结果；角度为 0 且不扩展时返回原图。</li></ul>
+<h4 id="homographymatrix类型"><code>HomographyMatrix</code>（类型）</h4>
+<pre><code class="language-cpp">struct HomographyMatrix final {</code></pre>
+<p>3×3 透视（单应）矩阵，<code>M22</code> 归一化为 1。</p>
+<h4 id="homographymatrixm字段"><code>HomographyMatrix::M</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 M[9] = {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0}</code></pre>
+<p>按行优先排列的 9 个系数。</p>
+<h4 id="homographymatrixidentity方法"><code>HomographyMatrix::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">static HomographyMatrix Identity() noexcept</code></pre>
+<p>单位矩阵。</p>
+<ul><li>返回：不做任何变换的矩阵。</li></ul>
+<h4 id="homographymatrixapply方法"><code>HomographyMatrix::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">bool Apply(Float64 x, Float64 y, Float64&amp; outX, Float64&amp; outY) const noexcept</code></pre>
+<p>把一个点映射到目标坐标（含齐次除法）。</p>
+<ul><li>参数 <code>x</code>：源 x。</li><li>参数 <code>y</code>：源 y。</li><li>参数 <code>outX</code>：目标 x 输出。</li><li>参数 <code>outY</code>：目标 y 输出。</li><li>返回：齐次分量接近 0（映射到无穷远）时 false。</li></ul>
+<h4 id="homographymatrixtryinvert方法"><code>HomographyMatrix::TryInvert</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryInvert(HomographyMatrix&amp; result) const noexcept</code></pre>
+<p>求逆矩阵。</p>
+<ul><li>参数 <code>result</code>：输出。</li><li>返回：行列式绝对值大于 1e-12 时 true。</li></ul>
+<h4 id="trycomputehomography方法"><code>TryComputeHomography</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TryComputeHomography(const Float64 sourceX[4], const Float64 sourceY[4], const Float64 targetX[4], const Float64 targetY[4], HomographyMatrix&amp; result)</code></pre>
+<p>由 4 组对应点求透视变换矩阵。</p>
+<ul><li>参数 <code>sourceX</code>：源点 x，长度 4。</li><li>参数 <code>sourceY</code>：源点 y，长度 4。</li><li>参数 <code>targetX</code>：目标点 x，长度 4。</li><li>参数 <code>targetY</code>：目标点 y，长度 4。</li><li>参数 <code>result</code>：输出矩阵（<code>M22</code> 固定为 1）。</li><li>返回：方程组不退化时 true。</li></ul>
+<h4 id="warpperspective方法"><code>WarpPerspective</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage WarpPerspective(const GrayImage&amp; source, const HomographyMatrix&amp; matrix, SizeType outputWidth, SizeType outputHeight, InterpolationMode mode = InterpolationMode::Bilinear, BorderMode border = BorderMode::Replicate, UInt8 fillValue = 0)</code></pre>
+<p>透视变换（逆向映射）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>matrix</code>：源坐标 → 目标坐标的单应矩阵。</li><li>参数 <code>outputWidth</code>：输出宽。</li><li>参数 <code>outputHeight</code>：输出高。</li><li>参数 <code>mode</code>：插值方式。</li><li>参数 <code>border</code>：越界策略。</li><li>参数 <code>fillValue</code>：越界填充值。</li><li>返回：变换结果；矩阵不可逆或参数非法时返回空图。</li></ul>
+<h2 id="asl-imaging-hdrh">ASL/Imaging/Hdr.h</h2>
+<h4 id="hdrimage类型"><code>HdrImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct HdrImage final {</code></pre>
+<p>解码后的 HDR 图像。</p>
+<h4 id="hdrimagewidth字段"><code>HdrImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度。</p>
+<h4 id="hdrimageheight字段"><code>HdrImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度。</p>
+<h4 id="hdrimagergb字段"><code>HdrImage::Rgb</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;float&gt; Rgb</code></pre>
+<p>浮点 RGB，长度恰为 宽<em>高</em>3。</p>
+<h4 id="hdrcodec类型"><code>HdrCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class HdrCodec final {</code></pre>
+<p>Radiance HDR 编解码。</p>
+<h4 id="hdrcodecmaximumpixels字段"><code>HdrCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumPixels = 1u &lt;&lt; 24</code></pre>
+<p>像素数上限。</p>
+<h4 id="hdrcodecmaximumwidth字段"><code>HdrCodec::MaximumWidth</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumWidth = 32767</code></pre>
+<p>最大宽度。</p>
+<h4 id="hdrcodechdrcodec方法"><code>HdrCodec::HdrCodec</code>（方法）</h4>
+<pre><code class="language-cpp">HdrCodec()</code></pre>
+<p>构造 <code>HdrCodec</code>：按参数初始化实例。</p>
+<h4 id="hdrcodecdecode方法"><code>HdrCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, HdrImage&amp; image)</code></pre>
+<p>解码一个 Radiance HDR 文件。</p>
+<ul><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：头、分辨率与像素数据都合法时返回 true。</li></ul>
+<h4 id="hdrcodecencode方法"><code>HdrCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const HdrImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码一个 HDR 图像。</p>
+<ul><li>参数 <code>image</code>：浮点 RGB 图像。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸、浮点与像素数组长度合法时返回 true。</li></ul>
+<h2 id="asl-imaging-icoh">ASL/Imaging/Ico.h</h2>
+<h4 id="icoentry类型"><code>IcoEntry</code>（类型）</h4>
+<pre><code class="language-cpp">struct IcoEntry final {</code></pre>
+<p>一个 ICO/CUR 目录项。</p>
+<h4 id="icoentrywidth字段"><code>IcoEntry::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>实际宽度（1..256）。</p>
+<h4 id="icoentryheight字段"><code>IcoEntry::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>实际高度（1..256）。</p>
+<h4 id="icoentryplanes字段"><code>IcoEntry::Planes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Planes</code></pre>
+<p>图标为颜色平面数，光标为热点 X。</p>
+<h4 id="icoentrybitcount字段"><code>IcoEntry::BitCount</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 BitCount</code></pre>
+<p>图标为位深，光标为热点 Y。</p>
+<h4 id="icoentrybytesinres字段"><code>IcoEntry::BytesInRes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 BytesInRes</code></pre>
+<p>图像数据字节数。</p>
+<h4 id="icoentryoffset字段"><code>IcoEntry::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Offset</code></pre>
+<p>图像数据偏移。</p>
+<h4 id="icoentryispng字段"><code>IcoEntry::IsPng</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsPng = false</code></pre>
+<p>数据是否为 PNG。</p>
+<h4 id="icofile类型"><code>IcoFile</code>（类型）</h4>
+<pre><code class="language-cpp">struct IcoFile final {</code></pre>
+<p>ICO/CUR 目录。</p>
+<h4 id="icofiletype字段"><code>IcoFile::Type</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Type = 1</code></pre>
+<p>1 为图标，2 为光标。</p>
+<h4 id="icofileentries字段"><code>IcoFile::Entries</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;IcoEntry&gt; Entries</code></pre>
+<p>目录项。</p>
+<h4 id="icoimage类型"><code>IcoImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct IcoImage final {</code></pre>
+<p>解码后的图标图像。</p>
+<h4 id="icoimagewidth字段"><code>IcoImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度（1..256）。</p>
+<h4 id="icoimageheight字段"><code>IcoImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度（1..256）。</p>
+<h4 id="icoimagergba字段"><code>IcoImage::Rgba</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt8&gt; Rgba</code></pre>
+<p>RGBA8 像素，长度恰为 宽<em>高</em>4。</p>
+<h4 id="icocodec类型"><code>IcoCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class IcoCodec final {</code></pre>
+<p>ICO/CUR 编解码。</p>
+<h4 id="icocodecmaximumentries字段"><code>IcoCodec::MaximumEntries</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumEntries = 64</code></pre>
+<p>目录项数量上限。</p>
+<h4 id="icocodecdirectorysize字段"><code>IcoCodec::DirectorySize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DirectorySize = 6</code></pre>
+<p>目录头长度。</p>
+<h4 id="icocodecentrysize字段"><code>IcoCodec::EntrySize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType EntrySize = 16</code></pre>
+<p>单个目录项长度。</p>
+<h4 id="icocodecicocodec方法"><code>IcoCodec::IcoCodec</code>（方法）</h4>
+<pre><code class="language-cpp">IcoCodec()</code></pre>
+<p>构造 <code>IcoCodec</code>：按参数初始化实例。</p>
+<h4 id="icocodecparse方法"><code>IcoCodec::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(const UInt8* data, SizeType size, IcoFile&amp; file)</code></pre>
+<p>解析 ICO/CUR 目录。</p>
+<ul><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>file</code>：输出；失败时保持原值。</li><li>返回：目录与每项的偏移/长度都合法时返回 true。</li></ul>
+<h4 id="icocodecextract方法"><code>IcoCodec::Extract</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Extract(const IcoFile&amp; file, const UInt8* data, SizeType size, SizeType index, std::vector&lt;UInt8&gt;&amp; payload)</code></pre>
+<p>取出指定项的原始图像数据（PNG 或 DIB）。</p>
+<ul><li>参数 <code>file</code>：已解析的目录。</li><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>index</code>：目录项下标。</li><li>参数 <code>payload</code>：输出字节（覆盖旧内容）。</li><li>返回：下标与范围合法时返回 true。</li></ul>
+<h4 id="icocodecdecode方法"><code>IcoCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, SizeType index, IcoImage&amp; image)</code></pre>
+<p>解码指定项的 DIB 图像。</p>
+<ul><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>index</code>：目录项下标。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：该文件可解析且该项为合法 DIB 时返回 true。</li></ul>
+<h4 id="icocodecencode方法"><code>IcoCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const IcoImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码一个 32 位 BGRA 图标。</p>
+<ul><li>参数 <code>image</code>：RGBA 图像，宽高 1..256。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸与像素数组长度合法时返回 true。</li></ul>
+<h2 id="asl-imaging-iffh">ASL/Imaging/Iff.h</h2>
+<h4 id="iffcolor类型"><code>IffColor</code>（类型）</h4>
+<pre><code class="language-cpp">struct IffColor final {</code></pre>
+<p>IFF 调色板颜色。</p>
+<h4 id="iffcolorred字段"><code>IffColor::Red</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Red</code></pre>
+<p>红。</p>
+<h4 id="iffcolorgreen字段"><code>IffColor::Green</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Green</code></pre>
+<p>绿。</p>
+<h4 id="iffcolorblue字段"><code>IffColor::Blue</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Blue</code></pre>
+<p>蓝。</p>
+<h4 id="iffimage类型"><code>IffImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct IffImage final {</code></pre>
+<p>解码后的 ILBM 图像。</p>
+<h4 id="iffimagewidth字段"><code>IffImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Width</code></pre>
+<p>宽度。</p>
+<h4 id="iffimageheight字段"><code>IffImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Height</code></pre>
+<p>高度。</p>
+<h4 id="iffimageplanes字段"><code>IffImage::Planes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Planes</code></pre>
+<p>位平面数（1..8）。</p>
+<h4 id="iffimageham字段"><code>IffImage::Ham</code>（字段）</h4>
+<pre><code class="language-cpp">bool Ham = false</code></pre>
+<p>是否为 HAM6/HAM8。</p>
+<h4 id="iffimageextrahalfbrite字段"><code>IffImage::ExtraHalfBrite</code>（字段）</h4>
+<pre><code class="language-cpp">bool ExtraHalfBrite = false</code></pre>
+<p>是否为 EHB 半亮模式。</p>
+<h4 id="iffimagetransparentcolor字段"><code>IffImage::TransparentColor</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 TransparentColor</code></pre>
+<p>BMHD 中的透明色索引。</p>
+<h4 id="iffimagemasking字段"><code>IffImage::Masking</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Masking</code></pre>
+<p>BMHD 中的掩码方式（0..3）。</p>
+<h4 id="iffimagepalette字段"><code>IffImage::Palette</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;IffColor&gt; Palette</code></pre>
+<p>调色板（EHB 时已扩展到 64 色）。</p>
+<h4 id="iffimagergba字段"><code>IffImage::Rgba</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt8&gt; Rgba</code></pre>
+<p>RGBA8 像素，长度恰为 宽<em>高</em>4。</p>
+<h4 id="iffcodec类型"><code>IffCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class IffCodec final {</code></pre>
+<p>IFF ILBM 编解码。</p>
+<h4 id="iffcodecmaximumpixels字段"><code>IffCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumPixels = 1u &lt;&lt; 22</code></pre>
+<p>像素数上限。</p>
+<h4 id="iffcodecmaximumbodybytes字段"><code>IffCodec::MaximumBodyBytes</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumBodyBytes = 32u &lt;&lt; 20</code></pre>
+<p>BODY 解码后字节数上限。</p>
+<h4 id="iffcodecmaximumchunks字段"><code>IffCodec::MaximumChunks</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumChunks = 64</code></pre>
+<p>块数量上限。</p>
+<h4 id="iffcodeciffcodec方法"><code>IffCodec::IffCodec</code>（方法）</h4>
+<pre><code class="language-cpp">IffCodec()</code></pre>
+<p>构造 <code>IffCodec</code>：按参数初始化实例。</p>
+<h4 id="iffcodecdecode方法"><code>IffCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, IffImage&amp; image)</code></pre>
+<p>解码一个 IFF ILBM 文件。</p>
+<ul><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：容器、块与像素数据都合法时返回 true。</li></ul>
+<h4 id="iffcodecencodeindexed方法"><code>IffCodec::EncodeIndexed</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EncodeIndexed( UInt16 width, UInt16 height, UInt8 planes, const std::vector&lt;IffColor&gt;&amp; palette, const std::vector&lt;UInt8&gt;&amp; indices, bool compress, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码一个索引色 ILBM 文件。</p>
+<ul><li>参数 <code>width</code>：宽度（1..65535）。</li><li>参数 <code>height</code>：高度（1..65535）。</li><li>参数 <code>planes</code>：位平面数（1..8）。</li><li>参数 <code>palette</code>：调色板（1..256 色，不得超过 2^planes）。</li><li>参数 <code>indices</code>：每个像素的调色板索引，长度恰为 宽*高。</li><li>参数 <code>compress</code>：是否使用 ByteRun1。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸、索引与调色板都合法时返回 true。</li></ul>
+<h2 id="asl-imaging-imagebufferh">ASL/Imaging/ImageBuffer.h</h2>
+<h4 id="image类型"><code>Image</code>（类型）</h4>
+<pre><code class="language-cpp">class Image final {</code></pre>
+<p>像素类型为 T 的二维图像，行优先连续存储。</p>
+<ul><li>类型参数 <code>T</code>：像素类型，常见为 <code>UInt8</code> 或 <code>Float32</code>。</li></ul>
+<h4 id="imageimage方法"><code>Image::Image</code>（方法）</h4>
+<pre><code class="language-cpp">Image()</code></pre>
+<p>构造空图像（0×0）。</p>
+<h4 id="imageimage方法"><code>Image::Image</code>（方法）</h4>
+<pre><code class="language-cpp">Image(SizeType imageWidth, SizeType imageHeight)</code></pre>
+<p>构造指定尺寸并清零的图像。</p>
+<ul><li>参数 <code>imageWidth</code>：宽。</li><li>参数 <code>imageHeight</code>：高。</li></ul>
+<h4 id="imageimage方法"><code>Image::Image</code>（方法）</h4>
+<pre><code class="language-cpp">Image(SizeType imageWidth, SizeType imageHeight, const T&amp; fill)</code></pre>
+<p>构造指定尺寸并填充的图像。</p>
+<ul><li>参数 <code>imageWidth</code>：宽。</li><li>参数 <code>imageHeight</code>：高。</li><li>参数 <code>fill</code>：填充值。</li></ul>
+<h4 id="imagecreate方法"><code>Image::Create</code>（方法）</h4>
+<pre><code class="language-cpp">void Create(SizeType imageWidth, SizeType imageHeight)</code></pre>
+<p>重新分配为指定尺寸并清零；原有内容丢弃。</p>
+<ul><li>参数 <code>imageWidth</code>：宽。</li><li>参数 <code>imageHeight</code>：高。</li></ul>
+<h4 id="imagecreate方法"><code>Image::Create</code>（方法）</h4>
+<pre><code class="language-cpp">void Create(SizeType imageWidth, SizeType imageHeight, const T&amp; fill)</code></pre>
+<p>重新分配为指定尺寸并填充；原有内容丢弃。</p>
+<ul><li>参数 <code>imageWidth</code>：宽。</li><li>参数 <code>imageHeight</code>：高。</li><li>参数 <code>fill</code>：填充值。</li></ul>
+<h4 id="imageclear方法"><code>Image::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空为 0×0 并释放像素内存。</p>
+<h4 id="imagefill方法"><code>Image::Fill</code>（方法）</h4>
+<pre><code class="language-cpp">void Fill(const T&amp; fill)</code></pre>
+<p>把全部像素设为同一个值（尺寸不变）。</p>
+<ul><li>参数 <code>fill</code>：填充值。</li></ul>
+<h4 id="imagewidth方法"><code>Image::Width</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Width() const noexcept</code></pre>
+<p>宽（列数）。</p>
+<ul><li>返回：列数。</li></ul>
+<h4 id="imageheight方法"><code>Image::Height</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Height() const noexcept</code></pre>
+<p>高（行数）。</p>
+<ul><li>返回：行数。</li></ul>
+<h4 id="imagecount方法"><code>Image::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>像素总数（等于 <code>Width() * Height()</code>）。</p>
+<ul><li>返回：像素个数。</li></ul>
+<h4 id="imageisempty方法"><code>Image::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否没有像素。</p>
+<ul><li>返回：宽或高为 0 时 true。</li></ul>
+<h4 id="imagesamesize方法"><code>Image::SameSize</code>（方法）</h4>
+<pre><code class="language-cpp">bool SameSize(const Image&amp; other) const noexcept</code></pre>
+<p>两幅图尺寸是否一致。</p>
+<ul><li>参数 <code>other</code>：另一幅图。</li><li>返回：宽高都相同时 true。</li></ul>
+<h4 id="imagedata方法"><code>Image::Data</code>（方法）</h4>
+<pre><code class="language-cpp">T* Data() noexcept</code></pre>
+<p>像素数据起始地址（可写）。</p>
+<ul><li>返回：连续缓冲首地址；空图返回 nullptr。</li></ul>
+<h4 id="imagedata方法"><code>Image::Data</code>（方法）</h4>
+<pre><code class="language-cpp">const T* Data() const noexcept</code></pre>
+<p>像素数据起始地址（只读）。</p>
+<ul><li>返回：连续缓冲首地址；空图返回 nullptr。</li></ul>
+<h4 id="imageat方法"><code>Image::At</code>（方法）</h4>
+<pre><code class="language-cpp">T&amp; At(SizeType x, SizeType y) noexcept</code></pre>
+<p>按 (x, y) 访问像素；不做边界检查。</p>
+<ul><li>参数 <code>x</code>：列下标。</li><li>参数 <code>y</code>：行下标。</li><li>返回：像素引用。</li></ul>
+<h4 id="imageat方法"><code>Image::At</code>（方法）</h4>
+<pre><code class="language-cpp">const T&amp; At(SizeType x, SizeType y) const noexcept</code></pre>
+<p>按 (x, y) 访问像素（只读）；不做边界检查。</p>
+<ul><li>参数 <code>x</code>：列下标。</li><li>参数 <code>y</code>：行下标。</li><li>返回：像素常量引用。</li></ul>
+<h4 id="imagerow方法"><code>Image::Row</code>（方法）</h4>
+<pre><code class="language-cpp">T* Row(SizeType y) noexcept</code></pre>
+<p>取某一行首地址（可写）；不做边界检查。</p>
+<ul><li>参数 <code>y</code>：行下标。</li><li>返回：该行首地址。</li></ul>
+<h4 id="imagerow方法"><code>Image::Row</code>（方法）</h4>
+<pre><code class="language-cpp">const T* Row(SizeType y) const noexcept</code></pre>
+<p>取某一行首地址（只读）；不做边界检查。</p>
+<ul><li>参数 <code>y</code>：行下标。</li><li>返回：该行首地址。</li></ul>
+<h4 id="grayimage别名"><code>GrayImage</code>（别名）</h4>
+<pre><code class="language-cpp">using GrayImage = Image&lt;UInt8&gt;</code></pre>
+<p>8 位灰度图（最常用的图像处理输入）。</p>
+<h4 id="floatimage别名"><code>FloatImage</code>（别名）</h4>
+<pre><code class="language-cpp">using FloatImage = Image&lt;Float32&gt;</code></pre>
+<p>32 位浮点图（梯度、卷积等中间结果）。</p>
+<h4 id="togray方法"><code>ToGray</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage ToGray(const UInt32* argb, SizeType width, SizeType height)</code></pre>
+<p>ARGB 像素数组转灰度图（BT.601 亮度，整数权重）。</p>
+<ul><li>参数 <code>argb</code>：0xAARRGGBB 像素，按行优先排列。</li><li>参数 <code>width</code>：宽。</li><li>参数 <code>height</code>：高。</li><li>返回：灰度图；参数非法时返回空图。</li></ul>
+<h4 id="toargb方法"><code>ToArgb</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ToArgb(const GrayImage&amp; gray, UInt32* argb)</code></pre>
+<p>灰度图转 ARGB 数组（alpha 固定 255）。</p>
+<ul><li>参数 <code>gray</code>：灰度图。</li><li>参数 <code>argb</code>：输出数组，容量至少为 <code>gray.Count()</code>。</li></ul>
+<h4 id="toargblist方法"><code>ToArgbList</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;UInt32&gt; ToArgbList(const GrayImage&amp; gray)</code></pre>
+<p>灰度图转 ARGB 列表（便于直接喂给 Bitmap）。</p>
+<ul><li>参数 <code>gray</code>：灰度图。</li><li>返回：0xFFRRGGBB 列表。</li></ul>
+<h4 id="extractchannel方法"><code>ExtractChannel</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage ExtractChannel(const UInt32* argb, SizeType width, SizeType height, UInt32 shift)</code></pre>
+<p>拆出 ARGB 的某一通道为灰度图。</p>
+<ul><li>参数 <code>argb</code>：0xAARRGGBB 像素。</li><li>参数 <code>width</code>：宽。</li><li>参数 <code>height</code>：高。</li><li>参数 <code>shift</code>：通道右移位数：24=alpha、16=红、8=绿、0=蓝。</li><li>返回：该通道的灰度图。</li></ul>
+<h4 id="split方法"><code>Split</code>（方法）</h4>
+<pre><code class="language-cpp">inline void Split(const GrayImage&amp; gray, GrayImage&amp; red, GrayImage&amp; green, GrayImage&amp; blue)</code></pre>
+<p>把灰度图合成到 RGB 三通道（三通道同值），用于彩色输出。</p>
+<ul><li>参数 <code>gray</code>：灰度图。</li><li>参数 <code>red</code>：红通道输出。</li><li>参数 <code>green</code>：绿通道输出。</li><li>参数 <code>blue</code>：蓝通道输出。</li></ul>
+<h2 id="asl-imaging-isosurfaceh">ASL/Imaging/IsoSurface.h</h2>
+<h4 id="edgetable字段"><code>EdgeTable</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt16 EdgeTable[256] = { 0x000, 0x109, 0x203, 0x30A, 0x406, 0x50F, 0x605, 0x70C, 0x80C, 0x905, 0xA0F, 0xB06, 0xC0A, 0xD03, 0xE09, 0xF00, 0x190, 0x099, 0x393, 0x29A, 0x596, 0x49F, 0x795, 0x69C, 0x99C, 0x895, 0xB9F, 0xA96, 0xD9A, 0xC93, 0xF99, 0xE90, 0x230, 0x339, 0x033, 0x13A, 0x...</code></pre>
+<p>12 位棱掩码表：<code>EdgeTable[case]</code> 的第 e 位为 1 表示棱 e 被等值面穿过。</p>
+<ul><li>说明：与 <code>TriangleTable</code> 同源（同一个生成脚本），只用于快速跳过空单元与自检； 真正的拓扑由 <code>TriangleTable</code> 决定。</li></ul>
+<h4 id="corneroffsetx字段"><code>CornerOffsetX</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr Int32 CornerOffsetX[8] = { 0, 1, 1, 0, 0, 1, 1, 0 }</code></pre>
+<p>顶点 i 相对单元基准点的整数偏移 (dx, dy, dz)。</p>
+<h4 id="corneroffsety字段"><code>CornerOffsetY</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr Int32 CornerOffsetY[8] = { 0, 0, 1, 1, 0, 0, 1, 1 }</code></pre>
+<p>顶点 i 相对单元基准点的整数偏移（y 分量）。</p>
+<h4 id="corneroffsetz字段"><code>CornerOffsetZ</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr Int32 CornerOffsetZ[8] = { 0, 0, 0, 0, 1, 1, 1, 1 }</code></pre>
+<p>顶点 i 相对单元基准点的整数偏移（z 分量）。</p>
+<h4 id="edgecornera字段"><code>EdgeCornerA</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr Int32 EdgeCornerA[12] = { 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3 }</code></pre>
+<p>棱 e 的第一个端点顶点号（即 <code>t = 0</code> 一端，用于插值参数的分母）。</p>
+<h4 id="edgecornerb字段"><code>EdgeCornerB</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr Int32 EdgeCornerB[12] = { 1, 2, 3, 0, 5, 6, 7, 4, 4, 5, 6, 7 }</code></pre>
+<p>棱 e 的第二个端点顶点号（即 <code>t = 1</code> 一端）。注意 2/3/6/7 四条棱的 <code>A</code> 端在 <strong>大</strong> 坐标一侧，因此不能用它作为体素无关的唯一标识。</p>
+<h4 id="edgelowcorner字段"><code>EdgeLowCorner</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr Int32 EdgeLowCorner[12] = { 0, 1, 3, 0, 4, 5, 7, 4, 0, 1, 2, 3 }</code></pre>
+<p>棱 e 的<strong>低坐标端点</strong>顶点号：该端点在三个坐标上都取单元的 0/1 下界， 因此「单元基准体素 + 该偏移」在相邻单元间是同一个物理采样点， 可以直接用于顶点复用键（全局水密性依赖这一点）。</p>
+<h4 id="edgeaxis字段"><code>EdgeAxis</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr Int32 EdgeAxis[12] = { 0, 1, 0, 1, 0, 1, 0, 1, 2, 2, 2, 2 }</code></pre>
+<p>棱 e 的轴向：0 = 沿 x，1 = 沿 y，2 = 沿 z（用于顶点复用键的打包）。</p>
+<h4 id="keytable类型"><code>KeyTable</code>（类型）</h4>
+<pre><code class="language-cpp">class KeyTable final {</code></pre>
+<p>开放寻址哈希表：把 <code>Int64</code> 键映射到 <code>Int32</code> 值。</p>
+<ul><li>说明：热路径上不允许抛异常，也不用 std::unordered_map（它会为每个节点单独分配， 且 rehash 时抛 bad_alloc）。这里用 2 的幂容量 + 线性探测 + 0 表示空槽 （键统一以 <code>key + 1</code> 存储），负载因子超过 0.5 就翻倍。 只用于顶点去重与水密性统计，规模与网格顶点数同阶。</li></ul>
+<h4 id="keytablekeytable方法"><code>KeyTable::KeyTable</code>（方法）</h4>
+<pre><code class="language-cpp">KeyTable()</code></pre>
+<p>构造容量为 1024 个槽位的空表。</p>
+<h4 id="keytablefind方法"><code>KeyTable::Find</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Find(Int64 key) const noexcept</code></pre>
+<p>按键查找值。</p>
+<ul><li>参数 <code>key</code>：要查找的键。</li><li>返回：已存储的值；键不存在时返回 -1。</li></ul>
+<h4 id="keytableinsert方法"><code>KeyTable::Insert</code>（方法）</h4>
+<pre><code class="language-cpp">void Insert(Int64 key, Int32 value)</code></pre>
+<p>插入键值对；键已存在时不覆盖，由调用方先用 Find 判重。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：值（非负）。</li></ul>
+<h4 id="linearindex方法"><code>LinearIndex</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int64 LinearIndex(Int32 x, Int32 y, Int32 z, Int32 width, Int64 planeSize) noexcept</code></pre>
+<p>把三个下标压成单个体素线性下标（不检查越界）。</p>
+<ul><li>参数 <code>x</code>：列下标。</li><li>参数 <code>y</code>：行下标。</li><li>参数 <code>z</code>：层下标。</li><li>参数 <code>width</code>：宽。</li><li>参数 <code>planeSize</code>：宽 × 高。</li><li>返回：线性下标。</li></ul>
+<h4 id="normalizeorfallback方法"><code>NormalizeOrFallback</code>（方法）</h4>
+<pre><code class="language-cpp">inline void NormalizeOrFallback(Float64&amp; gx, Float64&amp; gy, Float64&amp; gz) noexcept</code></pre>
+<p>把梯度向量归一化；长度近似为 0 时退化为给定的兜底方向。</p>
+<ul><li>参数 <code>gx</code>：梯度 x 分量（就地归一化）。</li><li>参数 <code>gy</code>：梯度 y 分量（就地归一化）。</li><li>参数 <code>gz</code>：梯度 z 分量（就地归一化）。</li></ul>
+<h4 id="volume类型"><code>Volume</code>（类型）</h4>
+<pre><code class="language-cpp">class Volume final {</code></pre>
+<p>稠密三维标量场（体数据）：行优先连续存储的 Float64 立方网格。</p>
+<ul><li>说明：存储约定 <code>index = x + width <em> (y + height </em> z)</code>：x 变化最快、z 最慢。 一个单元（cell）由 8 个相邻采样点构成，可提取等值面的单元数恒为 <code>(Width()-1) <em> (Height()-1) </em> (Depth()-1)</code>。</li></ul>
+<h4 id="volumevolume方法"><code>Volume::Volume</code>（方法）</h4>
+<pre><code class="language-cpp">Volume()</code></pre>
+<p>构造空体数据（0×0×0）。</p>
+<h4 id="volumevolume方法"><code>Volume::Volume</code>（方法）</h4>
+<pre><code class="language-cpp">Volume(Int32 volumeWidth, Int32 volumeHeight, Int32 volumeDepth, Float64 fill = 0.0)</code></pre>
+<p>构造指定尺寸并填充的体数据。</p>
+<ul><li>参数 <code>volumeWidth</code>：宽（x 方向采样点数），负数按 0 处理。</li><li>参数 <code>volumeHeight</code>：高（y 方向采样点数），负数按 0 处理。</li><li>参数 <code>volumeDepth</code>：深（z 方向采样点数），负数按 0 处理。</li><li>参数 <code>fill</code>：所有采样点的初值。</li></ul>
+<h4 id="volumewidth方法"><code>Volume::Width</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Width() const noexcept</code></pre>
+<p>宽（x 方向采样点个数）。</p>
+<ul><li>返回：非负的采样点个数。</li></ul>
+<h4 id="volumeheight方法"><code>Volume::Height</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Height() const noexcept</code></pre>
+<p>高（y 方向采样点个数）。</p>
+<ul><li>返回：非负的采样点个数。</li></ul>
+<h4 id="volumedepth方法"><code>Volume::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Depth() const noexcept</code></pre>
+<p>深（z 方向采样点个数）。</p>
+<ul><li>返回：非负的采样点个数。</li></ul>
+<h4 id="volumecount方法"><code>Volume::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>采样点总数。</p>
+<ul><li>返回：宽 × 高 × 深。</li></ul>
+<h4 id="volumeisvalid方法"><code>Volume::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>三个维度的尺寸是否都为正、且缓冲区长度自洽。</p>
+<ul><li>返回：可以参与任何三维运算时返回 true。</li></ul>
+<h4 id="volumeat方法"><code>Volume::At</code>（方法）</h4>
+<pre><code class="language-cpp">Float64&amp; At(Int32 x, Int32 y, Int32 z) noexcept</code></pre>
+<p>按 (x, y, z) 访问采样点；<strong>不做边界检查</strong>（越界为未定义行为， 与 <code>Image&lt;T&gt;::At</code> 一致）。调试构建下由 <code>assert</code> 拦住越界，Release 构建（NDEBUG）下没有任何检查。需要夹取语义时 改用 <code>AtClamped</code> 或 <code>SampleTrilinear</code>。</p>
+<ul><li>参数 <code>x</code>：列下标，取值 0..Width()-1。</li><li>参数 <code>y</code>：行下标，取值 0..Height()-1。</li><li>参数 <code>z</code>：层下标，取值 0..Depth()-1。</li><li>返回：采样点引用（可写）。</li></ul>
+<h4 id="volumeat方法"><code>Volume::At</code>（方法）</h4>
+<pre><code class="language-cpp">const Float64&amp; At(Int32 x, Int32 y, Int32 z) const noexcept</code></pre>
+<p>按 (x, y, z) 访问采样点（只读）；不做边界检查。</p>
+<ul><li>参数 <code>x</code>：列下标，取值 0..Width()-1。</li><li>参数 <code>y</code>：行下标，取值 0..Height()-1。</li><li>参数 <code>z</code>：层下标，取值 0..Depth()-1。</li><li>返回：采样点常量引用。</li></ul>
+<h4 id="volumeatclamped方法"><code>Volume::AtClamped</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 AtClamped(Int32 x, Int32 y, Int32 z) const noexcept</code></pre>
+<p>按 (x, y, z) 访问采样点，越界下标<strong>夹取到边界</strong>（clamp-to-edge）。</p>
+<ul><li>参数 <code>x</code>：列下标，越界时夹到 0 或 Width()-1。</li><li>参数 <code>y</code>：行下标，越界时夹到 0 或 Height()-1。</li><li>参数 <code>z</code>：层下标，越界时夹到 0 或 Depth()-1。</li><li>返回：夹取后的采样点值；空体数据返回 0。</li></ul>
+<h4 id="volumesampletrilinear方法"><code>Volume::SampleTrilinear</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 SampleTrilinear(Float64 x, Float64 y, Float64 z) const noexcept</code></pre>
+<p>三线性插值采样，坐标先夹取到 <code>[0, W-1] × [0, H-1] × [0, D-1]</code>。</p>
+<ul><li>参数 <code>x</code>：连续的 x 坐标（体素下标为单位）。</li><li>参数 <code>y</code>：连续的 y 坐标。</li><li>参数 <code>z</code>：连续的 z 坐标。</li><li>返回：插值结果；空体数据返回 0；坐标为 NaN 时按 0 处理。</li></ul>
+<h4 id="volumeminimum方法"><code>Volume::Minimum</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Minimum() const noexcept</code></pre>
+<p>全部采样点中的最小值。</p>
+<ul><li>返回：最小值；空体数据返回 0。</li></ul>
+<h4 id="volumemaximum方法"><code>Volume::Maximum</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Maximum() const noexcept</code></pre>
+<p>全部采样点中的最大值。</p>
+<ul><li>返回：最大值；空体数据返回 0。</li></ul>
+<h4 id="volumemean方法"><code>Volume::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Mean() const noexcept</code></pre>
+<p>全部采样点的算术平均值。</p>
+<ul><li>返回：平均值；空体数据返回 0。</li></ul>
+<h4 id="volumefill方法"><code>Volume::Fill</code>（方法）</h4>
+<pre><code class="language-cpp">void Fill(Float64 value)</code></pre>
+<p>把所有采样点设为同一个值（尺寸不变）。</p>
+<ul><li>参数 <code>value</code>：填充值。</li></ul>
+<h4 id="volumedata方法"><code>Volume::Data</code>（方法）</h4>
+<pre><code class="language-cpp">Float64* Data() noexcept</code></pre>
+<p>连续缓冲起始地址（可写，行优先）。</p>
+<ul><li>返回：首地址；空体数据返回 nullptr。</li></ul>
+<h4 id="volumedata方法"><code>Volume::Data</code>（方法）</h4>
+<pre><code class="language-cpp">const Float64* Data() const noexcept</code></pre>
+<p>连续缓冲起始地址（只读，行优先）。</p>
+<ul><li>返回：首地址；空体数据返回 nullptr。</li></ul>
+<h4 id="meshvertex类型"><code>MeshVertex</code>（类型）</h4>
+<pre><code class="language-cpp">struct MeshVertex final {</code></pre>
+<p>网格顶点：位置 + 单位法线，共 6 个 Float64。</p>
+<h4 id="meshvertexx字段"><code>MeshVertex::X</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 X = 0.0</code></pre>
+<p>位置 x。</p>
+<h4 id="meshvertexy字段"><code>MeshVertex::Y</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Y = 0.0</code></pre>
+<p>位置 y。</p>
+<h4 id="meshvertexz字段"><code>MeshVertex::Z</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Z = 0.0</code></pre>
+<p>位置 z。</p>
+<h4 id="meshvertexnormalx字段"><code>MeshVertex::NormalX</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 NormalX = 0.0</code></pre>
+<p>单位法线 x 分量（指向场值增大的一侧）。</p>
+<h4 id="meshvertexnormaly字段"><code>MeshVertex::NormalY</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 NormalY = 0.0</code></pre>
+<p>单位法线 y 分量。</p>
+<h4 id="meshvertexnormalz字段"><code>MeshVertex::NormalZ</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 NormalZ = 0.0</code></pre>
+<p>单位法线 z 分量。</p>
+<h4 id="mesh类型"><code>Mesh</code>（类型）</h4>
+<pre><code class="language-cpp">struct Mesh final {</code></pre>
+<p>三角网格：顶点数组 + 三角形索引列表。</p>
+<ul><li>说明：<code>Indices</code> 是三角形列表，长度恒为 <code>3 * TriangleCount()</code>，每个 三角形按右手定则逆时针存储（法线朝外）。</li></ul>
+<h4 id="meshvertices字段"><code>Mesh::Vertices</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MeshVertex&gt; Vertices</code></pre>
+<p>顶点数组（位置 + 法线）。</p>
+<h4 id="meshindices字段"><code>Mesh::Indices</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Int32&gt; Indices</code></pre>
+<p>三角形索引（每 3 个一组，指向 Vertices）。</p>
+<h4 id="meshtrianglecount方法"><code>Mesh::TriangleCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TriangleCount() const noexcept</code></pre>
+<p>三角形个数。</p>
+<ul><li>返回：索引个数除以 3（向下取整）。</li></ul>
+<h4 id="meshisempty方法"><code>Mesh::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>网格是否为空。</p>
+<ul><li>返回：没有顶点或没有三角形时返回 true。</li></ul>
+<h4 id="marchingcubes类型"><code>MarchingCubes</code>（类型）</h4>
+<pre><code class="language-cpp">class MarchingCubes final {</code></pre>
+<p>等值面提取（Lorensen-Cline marching cubes），纯静态工具类。</p>
+<ul><li>说明：输出的顶点坐标位于<strong>体素下标空间</strong>：<code>x ∈ [0, Width()-1]</code>，其余同理。 需要物理坐标时由调用方按体素间距缩放即可（本文件不做 anisotropy）。</li></ul>
+<h4 id="marchingcubesextract方法"><code>MarchingCubes::Extract</code>（方法）</h4>
+<pre><code class="language-cpp">static Mesh Extract(const Volume&amp; volume, Float64 isoValue)</code></pre>
+<p>提取等值面。</p>
+<ul><li>参数 <code>volume</code>：源体数据。</li><li>参数 <code>isoValue</code>：等值面的场值。</li><li>返回：三角网格；源体数据非法或没有完整单元时返回空网格。</li></ul>
+<h4 id="marchingcubesextractwithstats方法"><code>MarchingCubes::ExtractWithStats</code>（方法）</h4>
+<pre><code class="language-cpp">static Mesh ExtractWithStats(const Volume&amp; volume, Float64 isoValue, Int64&amp; cellsVisited, Int64&amp; cellsEmitted)</code></pre>
+<p>提取等值面，同时报告扫描过的单元数与产出三角形的单元数。</p>
+<ul><li>参数 <code>volume</code>：源体数据。</li><li>参数 <code>isoValue</code>：等值面的场值。</li><li>参数 <code>cellsVisited</code>：输出：实际扫描的单元数，恒等于 <code>(W-1)<em>(H-1)</em>(D-1)</code>（无完整单元时为 0）。</li><li>参数 <code>cellsEmitted</code>：输出：至少产出一个三角形的单元数。</li><li>返回：三角网格；源体数据非法时返回空网格且两个计数器都置 0。</li></ul>
+<h4 id="isosurfaceanalysis类型"><code>IsoSurfaceAnalysis</code>（类型）</h4>
+<pre><code class="language-cpp">class IsoSurfaceAnalysis final {</code></pre>
+<p>面片几何量与后处理：面积、闭合体积、水密性、包围盒、拉普拉斯平滑。</p>
+<ul><li>说明：所有函数对空网格安全：面积 / 体积返回 0，水密性返回 false， 包围盒返回「空盒」记号（Min 全为 +∞、Max 全为 -∞）。</li></ul>
+<h4 id="isosurfaceanalysisboundingbox3类型"><code>IsoSurfaceAnalysis::BoundingBox3</code>（类型）</h4>
+<pre><code class="language-cpp">struct BoundingBox3 final {</code></pre>
+<p>轴对齐包围盒（右/上/后边界为闭区间）。</p>
+<h4 id="isosurfaceanalysisboundingbox3minx字段"><code>IsoSurfaceAnalysis::BoundingBox3::MinX</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MinX = 0.0</code></pre>
+<p>最小 x。</p>
+<h4 id="isosurfaceanalysisboundingbox3miny字段"><code>IsoSurfaceAnalysis::BoundingBox3::MinY</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MinY = 0.0</code></pre>
+<p>最小 y。</p>
+<h4 id="isosurfaceanalysisboundingbox3minz字段"><code>IsoSurfaceAnalysis::BoundingBox3::MinZ</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MinZ = 0.0</code></pre>
+<p>最小 z。</p>
+<h4 id="isosurfaceanalysisboundingbox3maxx字段"><code>IsoSurfaceAnalysis::BoundingBox3::MaxX</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MaxX = 0.0</code></pre>
+<p>最大 x。</p>
+<h4 id="isosurfaceanalysisboundingbox3maxy字段"><code>IsoSurfaceAnalysis::BoundingBox3::MaxY</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MaxY = 0.0</code></pre>
+<p>最大 y。</p>
+<h4 id="isosurfaceanalysisboundingbox3maxz字段"><code>IsoSurfaceAnalysis::BoundingBox3::MaxZ</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MaxZ = 0.0</code></pre>
+<p>最大 z。</p>
+<h4 id="isosurfaceanalysissurfacearea方法"><code>IsoSurfaceAnalysis::SurfaceArea</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 SurfaceArea(const Mesh&amp; mesh)</code></pre>
+<p>网格总表面积（三角形面积之和）。</p>
+<ul><li>参数 <code>mesh</code>：三角网格。</li><li>返回：面积；空网格或索引越界时只累计合法三角形（空网格得到 0）。</li></ul>
+<h4 id="isosurfaceanalysisvolumeenclosed方法"><code>IsoSurfaceAnalysis::VolumeEnclosed</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 VolumeEnclosed(const Mesh&amp; mesh)</code></pre>
+<p>闭合网格围出的体积（散度定理，对每个三角形累加 <code>(v0 · (v1 × v2)) / 6</code>）。</p>
+<ul><li>参数 <code>mesh</code>：三角网格。</li><li>返回：有向体积；法线朝外（本文件的 marching cubes 表即如此）时为正。 曲面不闭合时该值是「以原点为顶点的锥体代数和」，没有几何意义。</li></ul>
+<h4 id="isosurfaceanalysisiswatertight方法"><code>IsoSurfaceAnalysis::IsWatertight</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsWatertight(const Mesh&amp; mesh)</code></pre>
+<p>判断网格是否水密：每条有向边 <code>(a,b)</code> 恰好被一条 <code>(b,a)</code> 抵消。</p>
+<ul><li>参数 <code>mesh</code>：三角网格。</li><li>返回：严格闭合且定向一致时返回 true；空网格返回 false（没有面就谈不上闭合）。</li><li>说明：这是检验查表正确性的硬指标：三角表里任何一处方向错或漏三角形， 都会留下只出现一次（或同向出现两次）的边。</li></ul>
+<h4 id="isosurfaceanalysisbounds方法"><code>IsoSurfaceAnalysis::Bounds</code>（方法）</h4>
+<pre><code class="language-cpp">static BoundingBox3 Bounds(const Mesh&amp; mesh)</code></pre>
+<p>网格的轴对齐包围盒。</p>
+<ul><li>参数 <code>mesh</code>：三角网格。</li><li>返回：包围盒；空网格返回 Min 为 +∞、Max 为 -∞ 的空盒记号。</li></ul>
+<h4 id="isosurfaceanalysissmooth方法"><code>IsoSurfaceAnalysis::Smooth</code>（方法）</h4>
+<pre><code class="language-cpp">static Mesh Smooth(const Mesh&amp; mesh, Int32 iterations, Float64 factor)</code></pre>
+<p>拉普拉斯平滑：把每个顶点向其一环邻域的质心移动 <code>factor</code> 比例，迭代 <code>iterations</code> 次。</p>
+<ul><li>参数 <code>mesh</code>：源网格。</li><li>参数 <code>iterations</code>：迭代次数；≤ 0 时原样返回。</li><li>参数 <code>factor</code>：每次迭代的移动比例，取值 (0, 1]；≤ 0 或 NaN 时原样返回，&gt; 1 时按 1 处理。</li><li>返回：平滑后的网格：顶点数与索引不变，位置改变，法线由相邻三角形法线重新平均 得到（平滑后的面片已不是某个标量场的等值面，梯度法线不再有意义）。</li></ul>
+<h4 id="volumefilters类型"><code>VolumeFilters</code>（类型）</h4>
+<pre><code class="language-cpp">class VolumeFilters final {</code></pre>
+<p>三维体滤波：可分离高斯模糊、二值阈值、梯度幅值。</p>
+<ul><li>说明：全部算子都是「输入不变、返回新 Volume」，边界一律 clamp-to-edge， 与 <code>Volume::AtClamped</code> 的语义一致。输入非法时返回空 Volume。</li></ul>
+<h4 id="volumefiltersgaussianblur方法"><code>VolumeFilters::GaussianBlur</code>（方法）</h4>
+<pre><code class="language-cpp">static Volume GaussianBlur(const Volume&amp; volume, Float64 sigma)</code></pre>
+<p>可分离三维高斯模糊（三次一维卷积，边界 clamp-to-edge）。</p>
+<ul><li>参数 <code>volume</code>：源体数据。</li><li>参数 <code>sigma</code>：高斯标准差（以体素为单位）；≤ 0 或 NaN 时返回原样副本。</li><li>返回：模糊后的体数据；源非法时返回空 Volume。</li></ul>
+<h4 id="volumefiltersthreshold方法"><code>VolumeFilters::Threshold</code>（方法）</h4>
+<pre><code class="language-cpp">static Volume Threshold(const Volume&amp; volume, Float64 low, Float64 high)</code></pre>
+<p>二值阈值：落在闭区间 <code>[low, high]</code> 内的采样点输出 1，其余输出 0。</p>
+<ul><li>参数 <code>volume</code>：源体数据。</li><li>参数 <code>low</code>：下界（含）。</li><li>参数 <code>high</code>：上界（含）；小于 low 时全部输出 0。</li><li>返回：0/1 体数据；源非法时返回空 Volume。</li></ul>
+<h4 id="volumefiltersgradientmagnitude方法"><code>VolumeFilters::GradientMagnitude</code>（方法）</h4>
+<pre><code class="language-cpp">static Volume GradientMagnitude(const Volume&amp; volume)</code></pre>
+<p>梯度幅值：中心差分（边界 clamp-to-edge），输出 <code>sqrt(gx² + gy² + gz²)</code>。</p>
+<ul><li>参数 <code>volume</code>：源体数据。</li><li>返回：梯度幅值体数据（各维只有 1 个体素时该方向导数为 0）。</li></ul>
+<h2 id="asl-imaging-morphologyh">ASL/Imaging/Morphology.h</h2>
+<h4 id="morphologyshape类型"><code>MorphologyShape</code>（类型）</h4>
+<pre><code class="language-cpp">enum class MorphologyShape : UInt8 {</code></pre>
+<p>结构元形状。</p>
+<h4 id="rectangle枚举值"><code>Rectangle</code>（枚举值）</h4>
+<pre><code class="language-cpp">Rectangle = 0</code></pre>
+<p>全矩形（所有元素都为 1）。</p>
+<h4 id="cross枚举值"><code>Cross</code>（枚举值）</h4>
+<pre><code class="language-cpp">Cross</code></pre>
+<p>十字（只保留中心行与中心列）。</p>
+<h4 id="ellipse枚举值"><code>Ellipse</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ellipse</code></pre>
+<p>内接椭圆。</p>
+<h4 id="makestructuringelement方法"><code>MakeStructuringElement</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage MakeStructuringElement(MorphologyShape shape, SizeType width, SizeType height)</code></pre>
+<p>构造结构元（非零即属于邻域）。</p>
+<ul><li>参数 <code>shape</code>：形状。</li><li>参数 <code>width</code>：宽，偶数会向上取奇。</li><li>参数 <code>height</code>：高，偶数会向上取奇。</li><li>返回：结构元；参数为 0 时返回空图。</li></ul>
+<h4 id="subtract方法"><code>Subtract</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Subtract(const GrayImage&amp; a, const GrayImage&amp; b)</code></pre>
+<p>逐像素做 <code>a - b</code>，负值夹到 0。</p>
+<ul><li>参数 <code>a</code>：被减图。</li><li>参数 <code>b</code>：减数图。</li><li>返回：差值图；尺寸不一致时返回空图。</li></ul>
+<h4 id="invert方法"><code>Invert</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Invert(const GrayImage&amp; source)</code></pre>
+<p>按位取反（<code>255 - v</code>），把背景变成前景。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：取反结果。</li></ul>
+<h4 id="intersect方法"><code>Intersect</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Intersect(const GrayImage&amp; a, const GrayImage&amp; b)</code></pre>
+<p>逐像素求交（都非零才为 255）。</p>
+<ul><li>参数 <code>a</code>：图 a。</li><li>参数 <code>b</code>：图 b。</li><li>返回：交集图；尺寸不一致时返回空图。</li></ul>
+<h4 id="morphologygradient方法"><code>MorphologyGradient</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage MorphologyGradient(const GrayImage&amp; source, SizeType radius = 1)</code></pre>
+<p>形态学梯度：膨胀减腐蚀。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：结构元半径。</li><li>返回：梯度图。</li></ul>
+<h4 id="tophat方法"><code>TopHat</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage TopHat(const GrayImage&amp; source, SizeType radius = 1)</code></pre>
+<p>顶帽变换：原图减去开运算结果，突出比周围亮的细节。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：结构元半径，应大于待提取细节的尺度。</li><li>返回：顶帽结果。</li></ul>
+<h4 id="blackhat方法"><code>BlackHat</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage BlackHat(const GrayImage&amp; source, SizeType radius = 1)</code></pre>
+<p>黑帽变换：闭运算结果减去原图，突出比周围暗的细节。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：结构元半径。</li><li>返回：黑帽结果。</li></ul>
+<h4 id="hitormiss方法"><code>HitOrMiss</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage HitOrMiss(const GrayImage&amp; source, const GrayImage&amp; foregroundKernel, const GrayImage&amp; backgroundKernel)</code></pre>
+<p>击中击不中变换（形状检测）。</p>
+<ul><li>参数 <code>source</code>：二值源图。</li><li>参数 <code>foregroundKernel</code>：前景核：非零处要求源图为前景。</li><li>参数 <code>backgroundKernel</code>：背景核：非零处要求源图为背景。</li><li>返回：命中位置为 255 的二值图；核为空时返回原图。</li><li>说明：两个核尺寸应相同；前景核与背景核在同一位置同时非零是矛盾的， 该位置永远不会命中（结果自然为 0，不需要特殊处理）。</li></ul>
+<h4 id="skeleton方法"><code>Skeleton</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Skeleton(const GrayImage&amp; source, SizeType maxIterations = 0)</code></pre>
+<p>Zhang-Suen 细化（骨架提取）。</p>
+<ul><li>参数 <code>source</code>：二值图（非零即前景）。</li><li>参数 <code>maxIterations</code>：最大迭代轮数，0 表示直到收敛（内部上限 1000）。</li><li>返回：骨架图（0/255）；空图返回空。</li><li>说明：每轮分两个子步：子步 1 删除东南向边界点，子步 2 删除西北向边界点。 两个子步的条件互补，因此不会把一条直线整条吃掉——这是 Zhang-Suen 相对朴素细化的关键，也是实现里最容易写反的地方。</li></ul>
+<h4 id="distancetransform方法"><code>DistanceTransform</code>（方法）</h4>
+<pre><code class="language-cpp">inline FloatImage DistanceTransform(const GrayImage&amp; binary)</code></pre>
+<p>精确欧氏距离变换（前景到最近背景的平方距离开方）。</p>
+<ul><li>参数 <code>binary</code>：二值图，非零为前景。</li><li>返回：距离图；背景像素距离为 0，空图返回空。</li></ul>
+<h2 id="asl-imaging-netpbmh">ASL/Imaging/Netpbm.h</h2>
+<h4 id="pnmformat类型"><code>PnmFormat</code>（类型）</h4>
+<pre><code class="language-cpp">enum class PnmFormat : UInt8 {</code></pre>
+<p>Netpbm 格式。</p>
+<h4 id="pbmascii枚举值"><code>PbmAscii</code>（枚举值）</h4>
+<pre><code class="language-cpp">PbmAscii = 1</code></pre>
+<p>枚举值 <code>PbmAscii</code>。</p>
+<h4 id="pgmascii枚举值"><code>PgmAscii</code>（枚举值）</h4>
+<pre><code class="language-cpp">PgmAscii = 2</code></pre>
+<p>枚举值 <code>PgmAscii</code>。</p>
+<h4 id="ppmascii枚举值"><code>PpmAscii</code>（枚举值）</h4>
+<pre><code class="language-cpp">PpmAscii = 3</code></pre>
+<p>枚举值 <code>PpmAscii</code>。</p>
+<h4 id="pbmbinary枚举值"><code>PbmBinary</code>（枚举值）</h4>
+<pre><code class="language-cpp">PbmBinary = 4</code></pre>
+<p>枚举值 <code>PbmBinary</code>。</p>
+<h4 id="pgmbinary枚举值"><code>PgmBinary</code>（枚举值）</h4>
+<pre><code class="language-cpp">PgmBinary = 5</code></pre>
+<p>枚举值 <code>PgmBinary</code>。</p>
+<h4 id="ppmbinary枚举值"><code>PpmBinary</code>（枚举值）</h4>
+<pre><code class="language-cpp">PpmBinary = 6</code></pre>
+<p>枚举值 <code>PpmBinary</code>。</p>
+<h4 id="pnmimage类型"><code>PnmImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct PnmImage final {</code></pre>
+<p>Netpbm 图像。</p>
+<h4 id="pnmimageformat字段"><code>PnmImage::Format</code>（字段）</h4>
+<pre><code class="language-cpp">PnmFormat Format = PnmFormat::PpmBinary</code></pre>
+<p>格式。</p>
+<h4 id="pnmimagewidth字段"><code>PnmImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽。</p>
+<h4 id="pnmimageheight字段"><code>PnmImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高。</p>
+<h4 id="pnmimagemaxvalue字段"><code>PnmImage::MaxValue</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxValue = 255</code></pre>
+<p>最大样本值（1..255）。</p>
+<h4 id="pnmimagepixels字段"><code>PnmImage::Pixels</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt8&gt; Pixels</code></pre>
+<p>像素（PBM 每像素 1 字节 0/1；PGM 1 通道；PPM RGB）。</p>
+<h4 id="netpbm类型"><code>Netpbm</code>（类型）</h4>
+<pre><code class="language-cpp">class Netpbm final {</code></pre>
+<p>Netpbm 编解码。</p>
+<h4 id="netpbmnetpbm方法"><code>Netpbm::Netpbm</code>（方法）</h4>
+<pre><code class="language-cpp">Netpbm()</code></pre>
+<p>构造 <code>Netpbm</code>：按参数初始化实例。</p>
+<h4 id="netpbmparse方法"><code>Netpbm::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(const UInt8* data, SizeType size, PnmImage&amp; image, SizeType&amp; consumed)</code></pre>
+<p>解析一张图像。</p>
+<h4 id="netpbmwrite方法"><code>Netpbm::Write</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Write(const PnmImage&amp; image)</code></pre>
+<p>写出二进制 Netpbm。</p>
+<h4 id="netpbmparse方法"><code>Netpbm::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(const std::vector&lt;UInt8&gt;&amp; bytes, PnmImage&amp; image, SizeType&amp; consumed)</code></pre>
+<p>vector 版本。</p>
+<h2 id="asl-imaging-pamh">ASL/Imaging/Pam.h</h2>
+<h4 id="pamimage类型"><code>PamImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct PamImage final {</code></pre>
+<p>PAM 图像。</p>
+<h4 id="pamimagewidth字段"><code>PamImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度。</p>
+<h4 id="pamimageheight字段"><code>PamImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度。</p>
+<h4 id="pamimagedepth字段"><code>PamImage::Depth</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Depth</code></pre>
+<p>每像素通道数。</p>
+<h4 id="pamimagemaxval字段"><code>PamImage::MaxVal</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 MaxVal = 255</code></pre>
+<p>最大样本值（1..255）。</p>
+<h4 id="pamimagetupletype字段"><code>PamImage::TupleType</code>（字段）</h4>
+<pre><code class="language-cpp">std::string TupleType</code></pre>
+<p>元组类型（可为空）。</p>
+<h4 id="pamimagedata字段"><code>PamImage::Data</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt8&gt; Data</code></pre>
+<p>交错样本数据。</p>
+<h4 id="pamcodec类型"><code>PamCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class PamCodec final {</code></pre>
+<p>PAM 编解码器。</p>
+<h4 id="pamcodecmaximumpixels字段"><code>PamCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 MaximumPixels = 1u &lt;&lt; 28</code></pre>
+<p>最大像素数。</p>
+<h4 id="pamcodecpamcodec方法"><code>PamCodec::PamCodec</code>（方法）</h4>
+<pre><code class="language-cpp">PamCodec()</code></pre>
+<p>构造 <code>PamCodec</code>：按参数初始化实例。</p>
+<h4 id="pamcodecdecode方法"><code>PamCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, PamImage&amp; image)</code></pre>
+<p>解码 PAM 数据。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：头部与数据长度均合法时返回 true。</li></ul>
+<h4 id="pamcodecencode方法"><code>PamCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const PamImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码 PAM 数据。</p>
+<ul><li>参数 <code>image</code>：图像。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：字段与数据长度合法时返回 true。</li></ul>
+<h2 id="asl-imaging-pcxh">ASL/Imaging/Pcx.h</h2>
+<h4 id="pcximage类型"><code>PcxImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct PcxImage final {</code></pre>
+<p>PCX 图像（RGB 8 位）。</p>
+<h4 id="pcximagewidth字段"><code>PcxImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Width</code></pre>
+<p>宽度。</p>
+<h4 id="pcximageheight字段"><code>PcxImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Height</code></pre>
+<p>高度。</p>
+<h4 id="pcximagepixels字段"><code>PcxImage::Pixels</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt8&gt; Pixels</code></pre>
+<p>RGB 像素（宽×高×3）。</p>
+<h4 id="pcxcodec类型"><code>PcxCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class PcxCodec final {</code></pre>
+<p>PCX 编解码器。</p>
+<h4 id="pcxcodecheadersize字段"><code>PcxCodec::HeaderSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType HeaderSize = 128</code></pre>
+<p>文件头长度。</p>
+<h4 id="pcxcodecpalettesize字段"><code>PcxCodec::PaletteSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType PaletteSize = 768</code></pre>
+<p>VGA 调色板长度。</p>
+<h4 id="pcxcodecmaximumpixels字段"><code>PcxCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 MaximumPixels = 1u &lt;&lt; 28</code></pre>
+<p>最大像素数。</p>
+<h4 id="pcxcodecpcxcodec方法"><code>PcxCodec::PcxCodec</code>（方法）</h4>
+<pre><code class="language-cpp">PcxCodec()</code></pre>
+<p>构造 <code>PcxCodec</code>：按参数初始化实例。</p>
+<h4 id="pcxcodecdecode方法"><code>PcxCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, PcxImage&amp; image)</code></pre>
+<p>解码 PCX 数据。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：头部、RLE 与调色板均合法时返回 true。</li></ul>
+<h4 id="pcxcodecencode方法"><code>PcxCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const PcxImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码为三平面 PCX。</p>
+<ul><li>参数 <code>image</code>：RGB 图像。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸与像素数组一致时返回 true。</li></ul>
+<h2 id="asl-imaging-pfmh">ASL/Imaging/Pfm.h</h2>
+<h4 id="pfmimage类型"><code>PfmImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct PfmImage final {</code></pre>
+<p>解码后的 PFM 图像。</p>
+<h4 id="pfmimagewidth字段"><code>PfmImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度。</p>
+<h4 id="pfmimageheight字段"><code>PfmImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度。</p>
+<h4 id="pfmimagecolor字段"><code>PfmImage::Color</code>（字段）</h4>
+<pre><code class="language-cpp">bool Color = true</code></pre>
+<p>是否彩色（PF）。</p>
+<h4 id="pfmimagescale字段"><code>PfmImage::Scale</code>（字段）</h4>
+<pre><code class="language-cpp">float Scale = 1.0f</code></pre>
+<p>scale 绝对值。</p>
+<h4 id="pfmimagergb字段"><code>PfmImage::Rgb</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;float&gt; Rgb</code></pre>
+<p>浮点 RGB，长度恰为 宽<em>高</em>3。</p>
+<h4 id="pfmcodec类型"><code>PfmCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class PfmCodec final {</code></pre>
+<p>PFM 编解码。</p>
+<h4 id="pfmcodecmaximumpixels字段"><code>PfmCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumPixels = 1u &lt;&lt; 24</code></pre>
+<p>像素数上限。</p>
+<h4 id="pfmcodecmaximumdimension字段"><code>PfmCodec::MaximumDimension</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumDimension = 1000000</code></pre>
+<p>单边长度上限。</p>
+<h4 id="pfmcodecpfmcodec方法"><code>PfmCodec::PfmCodec</code>（方法）</h4>
+<pre><code class="language-cpp">PfmCodec()</code></pre>
+<p>构造 <code>PfmCodec</code>：按参数初始化实例。</p>
+<h4 id="pfmcodecdecode方法"><code>PfmCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, PfmImage&amp; image)</code></pre>
+<p>解码一个 PFM 文件。</p>
+<ul><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：头、尺寸与样本都合法时返回 true。</li></ul>
+<h4 id="pfmcodecencode方法"><code>PfmCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const PfmImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码一个 PFM 文件（小端）。</p>
+<ul><li>参数 <code>image</code>：浮点 RGB 图像；Color=false 时只写红通道。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸、样本与数组长度合法时返回 true。</li></ul>
+<h2 id="asl-imaging-pngcodech">ASL/Imaging/PngCodec.h</h2>
+<h4 id="pngcolortype类型"><code>PngColorType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class PngColorType : UInt8 {</code></pre>
+<p>PNG 的 IHDR 颜色类型字段（规范第 11.2.2 节，取值 0/2/3/4/6）。</p>
+<ul><li>说明：数值与文件里的字节完全一致，可以安全地 static_cast 到 UInt8 用于写 IHDR； 反方向必须先校验取值，1 与 5 在规范里是保留值，直接强转会把非法文件 当成合法颜色类型继续解。</li></ul>
+<h4 id="grayscale枚举值"><code>Grayscale</code>（枚举值）</h4>
+<pre><code class="language-cpp">Grayscale = 0</code></pre>
+<p>单通道灰度，允许位深 1/2/4/8/16。</p>
+<h4 id="rgb枚举值"><code>Rgb</code>（枚举值）</h4>
+<pre><code class="language-cpp">Rgb = 2</code></pre>
+<p>红绿蓝三通道，允许位深 8/16。</p>
+<h4 id="palette枚举值"><code>Palette</code>（枚举值）</h4>
+<pre><code class="language-cpp">Palette = 3</code></pre>
+<p>调色板索引，每像素一个索引样本，允许位深 1/2/4/8，必须有 PLTE。</p>
+<h4 id="grayscalealpha枚举值"><code>GrayscaleAlpha</code>（枚举值）</h4>
+<pre><code class="language-cpp">GrayscaleAlpha = 4</code></pre>
+<p>灰度 + 独立 alpha，允许位深 8/16，不允许 tRNS。</p>
+<h4 id="rgba枚举值"><code>Rgba</code>（枚举值）</h4>
+<pre><code class="language-cpp">Rgba = 6</code></pre>
+<p>红绿蓝 + 独立 alpha，允许位深 8/16，不允许 tRNS，编码端固定用这一种。</p>
+<h4 id="signature字段"><code>Signature</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt8 Signature[8] = {0x89u, 0x50u, 0x4Eu, 0x47u, 0x0Du, 0x0Au, 0x1Au, 0x0Au}</code></pre>
+<p>8 字节文件签名：0x89 后接 "PNG" 与 CRLF、SUB、LF。</p>
+<ul><li>说明：0x89 的最高位为 1，用来让 7 位传输通道（当年的邮件网关）能识别出 "这不是文本"；后面 0x0D 0x0A 被换成 0x0A 时签名必定不匹配， 因此这段同时兼任换行转换检测器。</li></ul>
+<h4 id="signaturesize字段"><code>SignatureSize</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType SignatureSize = 8</code></pre>
+<p>签名长度，解析 chunk 的起始偏移。</p>
+<h4 id="chunkoverhead字段"><code>ChunkOverhead</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType ChunkOverhead = 12</code></pre>
+<p>单个 chunk 的最小开销：Length + Type + Crc。</p>
+<h4 id="ihdrlength字段"><code>IhdrLength</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType IhdrLength = 13</code></pre>
+<p>IHDR 的固定数据长度，规范规定必须是 13。</p>
+<h4 id="maxdimension字段"><code>MaxDimension</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MaxDimension = 0x7FFFFFFFu</code></pre>
+<p>IHDR 里宽高的规范上限（2^31 - 1），超过即视为伪造。</p>
+<h4 id="maxrawbytes字段"><code>MaxRawBytes</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt64 MaxRawBytes = 1ull &lt;&lt; 30</code></pre>
+<p>解码时允许的最大解压缓冲（1 GiB）。超出直接拒绝而不是尝试分配： 一个 200 字节的 IDAT 可以合法地声明 6 万 x 6 万像素，先分配再失败 等于把拒绝服务的机会交给输入。</p>
+<h4 id="appendunsigned方法"><code>AppendUnsigned</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendUnsigned(String&amp; target, UInt64 value)</code></pre>
+<p>把无符号整数按十进制追加到 String（错误信息里要带数值）。</p>
+<ul><li>参数 <code>target</code>：目标字符串，内容被保留。</li><li>参数 <code>value</code>：待追加的非负整数。</li><li>说明：不用 String::Format 是为了让本头文件不依赖 Text/StringFormat.h —— 那个 文件为了抛 FormatException 引入了异常头，而本模块明确不抛异常。</li></ul>
+<h4 id="readu32be方法"><code>ReadU32Be</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 ReadU32Be(const UInt8* data) noexcept</code></pre>
+<p>读大端 32 位；调用方必须保证 后可读 4 字节。</p>
+<ul><li>参数 <code>data</code>：指向 4 字节区间的首字节，按最高有效字节在前的顺序排列。</li><li>返回：按大端拼出的值。</li></ul>
+<h4 id="readu16be方法"><code>ReadU16Be</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt16 ReadU16Be(const UInt8* data) noexcept</code></pre>
+<p>读大端 16 位；用于 tRNS 里的样本值与 16 位像素通道。</p>
+<ul><li>参数 <code>data</code>：指向 2 字节区间的首字节，高字节在前。</li><li>返回：按大端拼出的值。</li></ul>
+<h4 id="typeequals方法"><code>TypeEquals</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TypeEquals(const UInt8* type, const char* name) noexcept</code></pre>
+<p>比较 chunk 类型名与 4 字母字面量。</p>
+<ul><li>参数 <code>type</code>：文件里的 4 字节类型，不要求以 0 结尾。</li><li>参数 <code>name</code>：以 0 结尾的 4 字母名字（如 "IDAT"）。</li><li>返回：四个字节全部相同时返回 true。</li></ul>
+<h4 id="hassignature方法"><code>HasSignature</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool HasSignature(const UInt8* data, SizeType size) noexcept</code></pre>
+<p>判断 8 字节签名是否匹配。</p>
+<ul><li>参数 <code>data</code>：指向 PNG 文件首字节，也就是 8 字节签名的起点。</li><li>参数 <code>size</code>：可读字节数；不足 8 时直接返回 false。</li><li>返回：逐字节相等时返回 true。</li></ul>
+<h4 id="isancillary方法"><code>IsAncillary</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsAncillary(const UInt8* type) noexcept</code></pre>
+<p>chunk 类型名是否为首字母小写（辅助块）。</p>
+<ul><li>参数 <code>type</code>：4 字节类型名。</li><li>返回：首字节的第 5 位为 1 时返回 true（即 a-z）。</li><li>说明：规范用"首字母大小写"区分关键/辅助：关键块的语义必须被实现理解， 辅助块可以安全跳过。这里不检查其余三个字母，因为对"能否跳过"而言 只有首字母有意义。</li></ul>
+<h4 id="isvalidchunktype方法"><code>IsValidChunkType</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsValidChunkType(const UInt8* type) noexcept</code></pre>
+<p>判断 4 字节类型名是否全部为 ASCII 字母。</p>
+<ul><li>参数 <code>type</code>：4 字节类型名。</li><li>返回：四字节都落在 A-Z 或 a-z 时返回 true。</li><li>说明：规范要求类型名只能由字母组成。校验它能顺带把"文件长度字段错位导致 把图像数据当 chunk 头解析"这种情形拦下来，否则后面会读到一个荒唐的 Length 再触发一次误报。</li></ul>
+<h4 id="chunkview类型"><code>ChunkView</code>（类型）</h4>
+<pre><code class="language-cpp">struct ChunkView final {</code></pre>
+<p>一个 chunk 的只读视图，Data 指向文件内部而非副本。</p>
+<ul><li>说明：不拷贝数据是刻意的：IDAT 可能有几十 MB，逐块拷贝等于把峰值内存翻倍。 视图只在 <code>NextChunk</code> 返回后到下一个 chunk 被解析前有效， 底层文件缓冲必须在此期间保持存活。</li></ul>
+<h4 id="chunkviewtype字段"><code>ChunkView::Type</code>（字段）</h4>
+<pre><code class="language-cpp">const UInt8* Type = nullptr</code></pre>
+<p>指向 4 字节类型名的起点。</p>
+<h4 id="chunkviewdata字段"><code>ChunkView::Data</code>（字段）</h4>
+<pre><code class="language-cpp">const UInt8* Data = nullptr</code></pre>
+<p>指向数据区起点；Length 为 0 时仍然指向合法位置。</p>
+<h4 id="chunkviewlength字段"><code>ChunkView::Length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Length</code></pre>
+<p>数据区字节数（大端 Length 字段的值，已校验不越界）。</p>
+<h4 id="nextchunk方法"><code>NextChunk</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool NextChunk(const UInt8* fileData, SizeType fileSize, SizeType offset, ChunkView&amp; chunk, SizeType&amp; nextOffset, String&amp; error)</code></pre>
+<p>从 处解析下一个 chunk 并校验其 CRC。</p>
+<ul><li>参数 <code>fileData</code>：整个文件缓冲起点。</li><li>参数 <code>fileSize</code>：文件缓冲的总字节数，所有"剩余空间"校验都以它为界。</li><li>参数 <code>offset</code>：当前 chunk 起点，必须已按 12 + 上一块 Length 推进。</li><li>参数 <code>chunk</code>：成功时填入该 chunk 的视图。</li><li>参数 <code>nextOffset</code>：成功时填入下一个 chunk 的起点。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：长度字段、类型名与 CRC 全部合法时返回 true。</li><li>说明：这是整个解码器唯一的越界入口，因此校验顺序是刻意安排的： 1) 先确认"还够不够 12 字节"（Length + Type + Crc 的固定开销）； 2) 再把 Length 与"扣掉固定开销后的剩余字节"比较，先减后比， 不会出现 <code>offset + 12 + length</code> 溢出回绕； 3) Length 上限 2^31-1，超了按伪造处理（规范规定）； 4) 类型名必须是 4 个字母； 5) 最后才算 CRC —— 前面任何一步失败都不该去摸数据区。 CRC 复用了文件里的连续性：Type 与 Data 在文件中相邻，所以一次 <code>Crc32(fileData + offset + 4, 4 + Length)</code> 就覆盖了 Type + Data。</li></ul>
+<h4 id="paethpredictor方法"><code>PaethPredictor</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 PaethPredictor(UInt32 left, UInt32 above, UInt32 upperLeft) noexcept</code></pre>
+<p>Paeth 预测器（规范第 9.4 节），返回三个邻居中最接近 p 的那个。</p>
+<ul><li>参数 <code>left</code>：a，左侧已还原字节。</li><li>参数 <code>above</code>：b，上一行同位置字节。</li><li>参数 <code>upperLeft</code>：c，左上角字节。</li><li>返回：a / b / c 之一。</li><li>说明：用有符号 Int32 算 p 与三个距离：a+b-c 的取值范围是 -255..510， 用 UInt32 会让负数回绕，比较结果完全错乱（这是 Paeth 最常见的写错点）。 平局规则：pa 与 pb/pc 相等时优先 a，pb 与 pc 相等时优先 b。</li></ul>
+<h4 id="channelcount方法"><code>ChannelCount</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 ChannelCount(PngColorType type) noexcept</code></pre>
+<p>颜色类型对应的通道数（调色板按 1 个索引样本计）。</p>
+<ul><li>参数 <code>type</code>：待求通道数的颜色类型，取值已由 IHDR 校验过。</li><li>返回：灰度 1、RGB 3、调色板 1、灰度+alpha 2、RGBA 4；未知值返回 0。</li></ul>
+<h4 id="colortypename方法"><code>ColorTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">inline const char* ColorTypeName(PngColorType type) noexcept</code></pre>
+<p>颜色类型名，用于 ToText 与错误信息。</p>
+<ul><li>参数 <code>type</code>：待取名字的颜色类型，未知取值会落到 "Unknown"。</li><li>返回：可读名字；未知取值返回 "Unknown"。</li></ul>
+<h4 id="scaletobyte方法"><code>ScaleToByte</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 ScaleToByte(UInt32 sample, UInt8 bitDepth) noexcept</code></pre>
+<p>把某一位深的样本值线性映射到 8 位。</p>
+<ul><li>参数 <code>sample</code>：原始样本值，范围 0..(2^bitDepth - 1)。</li><li>参数 <code>bitDepth</code>：位深 1/2/4/8/16。</li><li>返回：8 位值。16 位取高字节（截断），低位直接丢弃。</li><li>说明：低位深用 <code>sample * 255 / max</code> 而不是左移补零：2 位深的最大值 3 左移 6 位只能到 192，全白会变成浅灰；线性映射才能让 3 映射到 255。 16 位取高字节是规范允许的近似（相当于除以 257 再截断），不做舍入 会让 0xFFFF 与 0xFF00 都落到 255，这在"够用就好"的 8 位目标下可接受。</li></ul>
+<h4 id="sampleat方法"><code>SampleAt</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 SampleAt(const UInt8* row, SizeType index, UInt8 bitDepth) noexcept</code></pre>
+<p>从一行已还原的扫描线里取第 index 个样本（按位深解包）。</p>
+<ul><li>参数 <code>row</code>：该行像素起点（不含过滤器字节）。</li><li>参数 <code>index</code>：样本序号，0 起，按通道顺序排列。</li><li>参数 <code>bitDepth</code>：位深 1/2/4/8/16。</li><li>返回：原始样本值：8 位返回 0..255，16 位返回 0..65535，低位深返回未缩放的原始值。</li><li>说明：低位深按"高位在前"打包：第 0 个样本占首字节的最高 bitDepth 位。 16 位按大端存放（PNG 所有多字节整数都是网络序），这一点和第 6 个字节 之后的数据混在一起时极易写反，写反的表现是整张图偏色但不崩。</li></ul>
+<h4 id="isbitdepthvalid方法"><code>IsBitDepthValid</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsBitDepthValid(PngColorType type, UInt8 bitDepth) noexcept</code></pre>
+<p>IHDR 声明的位深是否与颜色类型匹配（规范第 11.2.2 节的组合表）。</p>
+<ul><li>参数 <code>type</code>：IHDR 里声明的颜色类型。</li><li>参数 <code>bitDepth</code>：IHDR 里声明的位深，取值只能是 1/2/4/8/16。</li><li>返回：组合合法时返回 true。</li><li>说明：合法组合只有：灰度 1/2/4/8/16、RGB 8/16、调色板 1/2/4/8、GA 8/16、RGBA 8/16。 校验它的意义在于：行字节数完全由 (宽 × 通道 × 位深) 推出，一个非法位深 会让后续所有偏移都错位，最终表现是"解出来了但图像斜着花"，比直接报错 难排查得多。</li></ul>
+<h4 id="levelfromint方法"><code>LevelFromInt</code>（方法）</h4>
+<pre><code class="language-cpp">inline Compression::DeflateLevel LevelFromInt(Int32 level) noexcept</code></pre>
+<p>把 0..9 的压缩等级映射到本库 DEFLATE 的枚举档位。</p>
+<ul><li>参数 <code>level</code>：压缩等级，超出 0..9 时按端点夹取。</li><li>返回：对应的 DeflateLevel。</li><li>说明：0 走 Store（不压缩，只加块头），1..3 走 Fast，4..7 走 Default，8..9 走 Best。 夹取而不是报错：等级只是性能提示，调用方传了 12 也应该是"尽力压缩" 而不是让整张图存不下来。</li></ul>
+<h4 id="pnginfo类型"><code>PngInfo</code>（类型）</h4>
+<pre><code class="language-cpp">struct PngInfo final {</code></pre>
+<p>IHDR 的解析结果：尺寸、位深、颜色类型、是否隔行。</p>
+<ul><li>说明：只描述文件头声明的内容，不保证后续数据真的能解出来；要确认可解码请用 <code>PngDecoder::Decode</code>。默认值（0x0、8 位、RGBA、非隔行）对应本库 编码器的输出，也是"空信息"最不意外的形态。</li></ul>
+<h4 id="pnginfowidth字段"><code>PngInfo::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽（像素），规范要求 1..2^31-1。</p>
+<h4 id="pnginfoheight字段"><code>PngInfo::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高（像素），规范要求 1..2^31-1。</p>
+<h4 id="pnginfobitdepth字段"><code>PngInfo::BitDepth</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 BitDepth = 8</code></pre>
+<p>每通道位深：1/2/4/8/16，与颜色类型的合法组合见 IsBitDepthValid。</p>
+<h4 id="pnginfocolortype字段"><code>PngInfo::ColorType</code>（字段）</h4>
+<pre><code class="language-cpp">PngColorType ColorType = PngColorType::Rgba</code></pre>
+<p>颜色类型，决定通道数与 PLTE/tRNS 是否允许出现。</p>
+<h4 id="pnginfointerlaced字段"><code>PngInfo::Interlaced</code>（字段）</h4>
+<pre><code class="language-cpp">bool Interlaced = false</code></pre>
+<p>true 表示文件采用 Adam7 七遍扫描线存储。</p>
+<h4 id="pnginfochannelcount方法"><code>PngInfo::ChannelCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ChannelCount() const noexcept</code></pre>
+<p>每个像素的通道数（调色板按 1 个索引样本计）。</p>
+<ul><li>返回：灰度 1、RGB 3、调色板 1、灰度+alpha 2、RGBA 4；未知类型返回 0。</li></ul>
+<h4 id="pnginfototext方法"><code>PngInfo::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>生成便于日志输出的单行描述，字段依次为宽、高、位深、颜色类型、隔行状态。</p>
+<ul><li>返回：形如 <code>1920x1080, 8-bit, RGBA, non-interlaced</code> 的字符串。</li></ul>
+<h4 id="pngdecodeoptions类型"><code>PngDecodeOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct PngDecodeOptions final {</code></pre>
+<p>PNG 解码的可选色彩处理策略；默认保持文件样本字节原样。</p>
+<ul><li>说明：gAMA 校正只在请求时执行，并把 PNG 声明的图像 gamma 映射到标准输出 gamma 0.45455；alpha 通道不作 gamma 变换。sRGB/iCCP 色彩管理不在本选项范围内，且优先级高于 gAMA。</li></ul>
+<h4 id="pngdecodeoptionsapplygammacorrection字段"><code>PngDecodeOptions::ApplyGammaCorrection</code>（字段）</h4>
+<pre><code class="language-cpp">bool ApplyGammaCorrection = false</code></pre>
+<p>是否应用 gAMA 校正；false 时行为与原解码器完全一致。</p>
+<h4 id="rgbaimage类型"><code>RgbaImage</code>（类型）</h4>
+<pre><code class="language-cpp">class RgbaImage final {</code></pre>
+<p>行主序的 8 位 RGBA 图像：宽、高、以及长度为 width<em>height</em>4 的连续缓冲。</p>
+<ul><li>说明：之所以不复用 <code>Image&lt;UInt32&gt;</code> 之类的既有类型： 1. ImageBuffer.h 整体被 ASL_ENABLE_DRAWING 包住，默认关闭时该类型不存在， PNG 编解码不该跟着 Drawing 门类的开关一起消失； 2. Image&lt;T&gt; 是每像素一个 T 的单通道容器，装 RGBA 要么用 UInt32 打包 （与 PNG 的字节序约定纠缠，容易在 alpha 位置写反），要么扩成多通道模板 （改动的是另一个文件的公共 API，本次不允许）； 3. 解码器直接产出字节流，与 PNG 的"每像素 4 字节、R/G/B/A 顺序"一一对应， 零转换、零假设，对接任何外部图形 API 时只需一次内存拷贝。 需要落到 Drawing 的容器时，用 MapToArgb / MapToGray 显式搬运。</li></ul>
+<h4 id="rgbaimagewidth字段"><code>RgbaImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽（像素数）；与 Height 一起决定 Pixels 的字节数。</p>
+<h4 id="rgbaimageheight字段"><code>RgbaImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高（像素数）；与 Width 一起决定 Pixels 的字节数。</p>
+<h4 id="rgbaimagepixels字段"><code>RgbaImage::Pixels</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;UInt8&gt; Pixels</code></pre>
+<p>像素字节，长度恒为 Width<em>Height</em>4，顺序为 R,G,B,A。</p>
+<h4 id="rgbaimagecreate方法"><code>RgbaImage::Create</code>（方法）</h4>
+<pre><code class="language-cpp">bool Create(UInt32 imageWidth, UInt32 imageHeight)</code></pre>
+<p>重新分配为指定尺寸并把所有字节清零（等价于全透明黑）。</p>
+<ul><li>参数 <code>imageWidth</code>：宽，0 表示空图。</li><li>参数 <code>imageHeight</code>：高，0 表示空图。</li><li>返回：尺寸非零且分配成功时返回 true；宽或高为 0 时清空并返回 false。</li></ul>
+<h4 id="rgbaimageisempty方法"><code>RgbaImage::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否没有像素（宽或高为 0，或缓冲长度与尺寸不符）。</p>
+<ul><li>返回：不能安全按 (x, y) 寻址时返回 true。</li></ul>
+<h4 id="rgbaimagerow方法"><code>RgbaImage::Row</code>（方法）</h4>
+<pre><code class="language-cpp">UInt8* Row(UInt32 y) noexcept</code></pre>
+<p>取第 y 行的首地址（可写）。</p>
+<ul><li>参数 <code>y</code>：行下标，调用方保证小于 Height。</li><li>返回：该行第一个像素的 R 通道地址；空图返回 nullptr。</li></ul>
+<h4 id="rgbaimagerow方法"><code>RgbaImage::Row</code>（方法）</h4>
+<pre><code class="language-cpp">const UInt8* Row(UInt32 y) const noexcept</code></pre>
+<p>取第 y 行的首地址（只读）。</p>
+<ul><li>参数 <code>y</code>：行下标，调用方保证小于 Height。</li><li>返回：该行第一个像素的 R 通道地址；空图返回 nullptr。</li></ul>
+<h4 id="pngdecoder类型"><code>PngDecoder</code>（类型）</h4>
+<pre><code class="language-cpp">class PngDecoder final {</code></pre>
+<p>PNG 解码器：把文件字节还原成行主序 RGBA8，不做任何隐式色彩变换。</p>
+<ul><li>说明：所有函数都是静态的、无状态、线程安全（只在栈和输出容器上工作）。 输入按"不可信字节流"对待：每个长度字段先与剩余字节数比较再使用， 解压时给 zlib 一个等于"按 IHDR 算出的应有长度"的上限，从而同时挡住 越界读与解压炸弹。</li></ul>
+<h4 id="pngdecoderpngdecoder方法"><code>PngDecoder::PngDecoder</code>（方法）</h4>
+<pre><code class="language-cpp">PngDecoder()</code></pre>
+<p>禁用实例化：解码过程不持有跨调用的状态。</p>
+<h4 id="pngdecoderreadinfo方法"><code>PngDecoder::ReadInfo</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadInfo(const UInt8* data, SizeType size, PngInfo&amp; out, String&amp; error)</code></pre>
+<p>只解析 IHDR 与必要的前置校验，不解压 IDAT（用于快速探测尺寸）。</p>
+<ul><li>参数 <code>data</code>：指向完整文件缓冲的首字节，签名必须位于该位置。</li><li>参数 <code>size</code>：文件缓冲的字节数，chunk 读取一律以此为界。</li><li>参数 <code>out</code>：成功时填入 IHDR 内容；失败时恢复为默认值。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：签名正确、首个 chunk 是合法 IHDR 且其 CRC 通过时返回 true。</li><li>说明：只走一遍 chunk 头链，遇到 IDAT 立刻停：探测尺寸不需要解压，也就不该 为一张 100 MB 的图付出解压代价。但"能读出信息"不等于"能解码"—— 后面的 PLTE 缺失、IDAT 截断、过滤器非法都还要靠 Decode 才能发现。</li></ul>
+<h4 id="pngdecoderdecode方法"><code>PngDecoder::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, PngInfo&amp; info, Collections::List&lt;UInt8&gt;&amp; rgba, String&amp; error, const PngDecodeOptions&amp; options = PngDecodeOptions{})</code></pre>
+<p>解码为 8 位 RGBA：行主序，每像素 4 字节，顺序 R,G,B,A。</p>
+<ul><li>参数 <code>data</code>：指向完整文件缓冲的首字节，必须先匹配 8 字节签名。</li><li>参数 <code>size</code>：文件缓冲字节数，越界读取一律按"被截断"拒绝。</li><li>参数 <code>info</code>：成功时填入 IHDR 内容；失败时恢复为默认值。</li><li>参数 <code>rgba</code>：输出缓冲，成功时长度恰为 width<em>height</em>4；失败时被清空。</li><li>参数 <code>error</code>：失败原因（含具体 chunk 名或坐标）；成功时被清空。</li><li>参数 <code>options</code>：可选 gAMA 校正；默认选项保持既有像素字节值。</li><li>返回：整条流水线（签名、chunk 链、PLTE/tRNS、zlib、过滤器、展开）全部通过时返回 true。</li><li>说明：处理顺序与失败点： 1. 签名与 chunk 链（含每块 CRC）； 2. IHDR：尺寸上限、位深与颜色类型组合、压缩/过滤/隔行字段； 3. PLTE / tRNS 的存在性与长度（调色板图缺 PLTE 直接拒绝）； 4. 拼接全部 IDAT 作为一条 zlib 流解压 —— zlib 的 Adler-32 会覆盖 全部解压结果，因此 IDAT 里任何一个字节被改写都会在这里失败； 5. 解压长度必须<strong>恰好</strong>等于非交错行或七个 Adam7 pass 的扫描线总长； 6. 每个 pass 独立去过滤（pass 边界重置上行历史），再按网格散布到 RGBA8； 7. 展开颜色样本（16 位取高字节、低位深线性映射、调色板查表），可选 gAMA。 调色板索引越界按错误处理而不是夹取到黑色：索引越界说明 PLTE 与 IDAT 不匹配，静默产出"少数像素变黑"的图比失败更难发现。</li></ul>
+<h4 id="pngencoder类型"><code>PngEncoder</code>（类型）</h4>
+<pre><code class="language-cpp">class PngEncoder final {</code></pre>
+<p>PNG 编码器：从行主序 RGBA8 生成合法的 PNG 字节流。</p>
+<ul><li>说明：输出固定为 8 位 RGBA（颜色类型 6、非隔行），因此解码端只需要一条路径。 全部 chunk 都带正确的 CRC32；IDAT 超过 1 MiB 时按 1 MiB 拆块，小于等于 1 MiB 时只有一个 IDAT。</li></ul>
+<h4 id="pngencoderfilterstrategy类型"><code>PngEncoder::FilterStrategy</code>（类型）</h4>
+<pre><code class="language-cpp">enum class FilterStrategy : UInt8 {</code></pre>
+<p>逐行过滤器策略。</p>
+<h4 id="pngencodernone枚举值"><code>PngEncoder::None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>每行都用 None（过滤器 0）：输出体积最大，但压缩前不做任何计算，最快。</p>
+<h4 id="pngencoderpaeth枚举值"><code>PngEncoder::Paeth</code>（枚举值）</h4>
+<pre><code class="language-cpp">Paeth = 1</code></pre>
+<p>每行都用 Paeth（过滤器 4）：对照片与渐变通常最省字节，固定开销也固定。</p>
+<h4 id="pngencoderadaptive枚举值"><code>PngEncoder::Adaptive</code>（枚举值）</h4>
+<pre><code class="language-cpp">Adaptive = 2</code></pre>
+<p>逐行在五种过滤器里选"绝对值和最小"的那个：压缩率最好，代价是每行多算四遍。</p>
+<h4 id="pngencoderpngencoder方法"><code>PngEncoder::PngEncoder</code>（方法）</h4>
+<pre><code class="language-cpp">PngEncoder()</code></pre>
+<p>禁用实例化：编码过程不持有跨调用的状态。</p>
+<h4 id="pngencoderencodergba8方法"><code>PngEncoder::EncodeRgba8</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EncodeRgba8(const UInt8* rgba, UInt32 width, UInt32 height, Collections::List&lt;UInt8&gt;&amp; out, Int32 compressionLevel, String&amp; error)</code></pre>
+<p>用自适应过滤策略编码 RGBA8。</p>
+<ul><li>参数 <code>rgba</code>：输入像素，长度必须为 width<em>height</em>4，顺序 R,G,B,A。</li><li>参数 <code>width</code>：宽，1..2^31-1。</li><li>参数 <code>height</code>：高，1..2^31-1。</li><li>参数 <code>out</code>：输出容器；成功时被覆写为完整 PNG 文件字节。</li><li>参数 <code>compressionLevel</code>：zlib 压缩等级 0..9，超出按端点夹取；默认 6。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：参数合法且 zlib 压缩成功时返回 true。</li></ul>
+<h4 id="pngencoderencodergba8方法"><code>PngEncoder::EncodeRgba8</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EncodeRgba8(const UInt8* rgba, UInt32 width, UInt32 height, Collections::List&lt;UInt8&gt;&amp; out, FilterStrategy strategy, Int32 compressionLevel, String&amp; error)</code></pre>
+<p>用指定过滤策略编码 RGBA8。</p>
+<ul><li>参数 <code>rgba</code>：输入像素，长度必须为 width<em>height</em>4，顺序 R,G,B,A。</li><li>参数 <code>width</code>：宽，1..2^31-1。</li><li>参数 <code>height</code>：高，1..2^31-1。</li><li>参数 <code>out</code>：输出容器；成功时被覆写为完整 PNG 文件字节。</li><li>参数 <code>strategy</code>：逐行过滤器策略。</li><li>参数 <code>compressionLevel</code>：zlib 压缩等级 0..9，超出按端点夹取。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：参数合法且 zlib 压缩成功时返回 true。</li><li>说明：过滤只影响压缩率，不影响可解性：任何标准解码器都会按行首的过滤器 编号还原，所以三种策略产生的文件在语义上完全等价。</li></ul>
+<h4 id="pngfile类型"><code>PngFile</code>（类型）</h4>
+<pre><code class="language-cpp">class PngFile final {</code></pre>
+<p>把 PNG 编解码接到整文件读写上（内部走 <code>IO::File</code>）。</p>
+<ul><li>说明：刻意不在这里做流式或 mmap：PNG 的 IDAT 需要先拼齐全量再解压，逐块读文件 并不能省下内存，反而多一层状态机。真要处理超大图，应该走"分块解码 + 增量输出"的专用接口，而不是在这个便捷层里塞半成品。</li></ul>
+<h4 id="pngfilepngfile方法"><code>PngFile::PngFile</code>（方法）</h4>
+<pre><code class="language-cpp">PngFile()</code></pre>
+<p>禁用实例化：只有两个静态函数。</p>
+<h4 id="pngfileload方法"><code>PngFile::Load</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Load(const String&amp; path, PngInfo&amp; info, Collections::List&lt;UInt8&gt;&amp; rgba, String&amp; error)</code></pre>
+<p>读取并解码一个 PNG 文件。</p>
+<ul><li>参数 <code>path</code>：文件路径（UTF-8）。</li><li>参数 <code>info</code>：成功时填入 IHDR 内容；失败时恢复为默认值。</li><li>参数 <code>rgba</code>：成功时为 width<em>height</em>4 字节的 RGBA8；失败时被清空。</li><li>参数 <code>error</code>：失败原因，包含路径或 chunk 级细节；成功时被清空。</li><li>返回：文件可读且内容可解码时返回 true。</li><li>说明：文件读失败与解码失败被区分开（错误信息前缀不同），因为两者的处理方式 完全不同：前者是路径/权限问题，后者要么换实现要么放弃这张图。</li></ul>
+<h4 id="pngfilesave方法"><code>PngFile::Save</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Save(const String&amp; path, const UInt8* rgba, UInt32 width, UInt32 height, Int32 compressionLevel, String&amp; error)</code></pre>
+<p>把 RGBA8 编码并写入文件（覆盖已存在的内容）。</p>
+<ul><li>参数 <code>path</code>：目标路径（UTF-8），目录必须已存在。</li><li>参数 <code>rgba</code>：输入像素，长度必须为 width<em>height</em>4。</li><li>参数 <code>width</code>：宽（像素数），为 0 时编码阶段直接失败。</li><li>参数 <code>height</code>：高（像素数），为 0 时编码阶段直接失败。</li><li>参数 <code>compressionLevel</code>：zlib 压缩等级 0..9，超出按端点夹取。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：编码成功且全部字节落盘时返回 true。</li><li>说明：先完整编码到内存再写文件：这样写失败时不会留下半截 PNG（那比完全不写 更糟，因为下游会把它当成"文件损坏"）。需要原子写请叠加 IO::AtomicFile。</li></ul>
+<h2 id="asl-imaging-processingh">ASL/Imaging/Processing.h</h2>
+<h4 id="bordermode类型"><code>BorderMode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class BorderMode : UInt8 {</code></pre>
+<p>边界外像素的取值策略。</p>
+<h4 id="zero枚举值"><code>Zero</code>（枚举值）</h4>
+<pre><code class="language-cpp">Zero = 0</code></pre>
+<p>越界按 0 处理（图像外是黑色）。</p>
+<h4 id="replicate枚举值"><code>Replicate</code>（枚举值）</h4>
+<pre><code class="language-cpp">Replicate</code></pre>
+<p>越界复制最近的边缘像素（OpenCV 的 BORDER_REPLICATE）。</p>
+<h4 id="reflect枚举值"><code>Reflect</code>（枚举值）</h4>
+<pre><code class="language-cpp">Reflect</code></pre>
+<p>越界按边缘镜像（OpenCV 的 BORDER_REFLECT）。</p>
+<h4 id="interpolationmode类型"><code>InterpolationMode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class InterpolationMode : UInt8 {</code></pre>
+<p>缩放插值方式。</p>
+<h4 id="nearest枚举值"><code>Nearest</code>（枚举值）</h4>
+<pre><code class="language-cpp">Nearest = 0</code></pre>
+<p>最近邻，最快，放大有锯齿。</p>
+<h4 id="bilinear枚举值"><code>Bilinear</code>（枚举值）</h4>
+<pre><code class="language-cpp">Bilinear</code></pre>
+<p>双线性，平滑但会轻微模糊。</p>
+<h4 id="area枚举值"><code>Area</code>（枚举值）</h4>
+<pre><code class="language-cpp">Area</code></pre>
+<p>面积平均，缩小时抗混叠效果最好。</p>
+<h4 id="borderindex方法"><code>BorderIndex</code>（方法）</h4>
+<pre><code class="language-cpp">inline SizeType BorderIndex(Int64 index, SizeType length, BorderMode mode)</code></pre>
+<p>把可能越界的下标按策略映射到 [0, length)。</p>
+<ul><li>参数 <code>index</code>：原始下标，可为负。</li><li>参数 <code>length</code>：该维长度，必须大于 0。</li><li>参数 <code>mode</code>：边界策略。</li><li>返回：合法下标。</li></ul>
+<h4 id="sample方法"><code>Sample</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 Sample(const GrayImage&amp; image, Int64 x, Int64 y, BorderMode mode)</code></pre>
+<p>取像素，越界按策略处理。</p>
+<ul><li>参数 <code>image</code>：源图。</li><li>参数 <code>x</code>：列下标，可为越界值。</li><li>参数 <code>y</code>：行下标，可为越界值。</li><li>参数 <code>mode</code>：边界策略。</li><li>返回：像素值；Zero 策略下越界返回 0。</li></ul>
+<h4 id="saturate方法"><code>Saturate</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 Saturate(Float64 value)</code></pre>
+<p>把浮点结果四舍五入并夹到 [0, 255]。</p>
+<ul><li>参数 <code>value</code>：浮点值。</li><li>返回：8 位像素。</li></ul>
+<h4 id="resize方法"><code>Resize</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Resize(const GrayImage&amp; source, SizeType newWidth, SizeType newHeight, InterpolationMode mode)</code></pre>
+<p>缩放图像。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>newWidth</code>：目标宽，必须大于 0。</li><li>参数 <code>newHeight</code>：目标高，必须大于 0。</li><li>参数 <code>mode</code>：插值方式。</li><li>返回：缩放结果；参数非法时返回空图。</li></ul>
+<h4 id="convolve方法"><code>Convolve</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Convolve(const GrayImage&amp; source, const Float64* kernel, SizeType size, BorderMode mode, bool normalize = false)</code></pre>
+<p>通用二维卷积。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>kernel</code>：行优先的 size×size 卷积核。</li><li>参数 <code>size</code>：核边长，必须是大于 0 的奇数。</li><li>参数 <code>mode</code>：边界策略。</li><li>参数 <code>normalize</code>：是否按核元素和归一化（边缘检测核必须传 false）。</li><li>返回：卷积结果；参数非法时返回空图。</li></ul>
+<h4 id="convolveseparable方法"><code>ConvolveSeparable</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage ConvolveSeparable(const GrayImage&amp; source, const Float64* kernel, SizeType size, BorderMode mode, bool normalize = true)</code></pre>
+<p>可分离卷积：先横向再用同一长度的纵向核卷积。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>kernel</code>：长度为 size 的一维核（横纵共用）。</li><li>参数 <code>size</code>：核长度，必须是大于 0 的奇数。</li><li>参数 <code>mode</code>：边界策略。</li><li>参数 <code>normalize</code>：是否按核元素和归一化。</li><li>返回：卷积结果；参数非法时返回空图。</li></ul>
+<h4 id="boxblur方法"><code>BoxBlur</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage BoxBlur(const GrayImage&amp; source, SizeType radius, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>盒式模糊（均值滤波）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径，窗口边长为 2*radius+1；0 表示原图。</li><li>参数 <code>mode</code>：边界策略。</li><li>返回：模糊结果。</li></ul>
+<h4 id="gaussiankernel方法"><code>GaussianKernel</code>（方法）</h4>
+<pre><code class="language-cpp">inline std::vector&lt;Float64&gt; GaussianKernel(Float64 sigma, Int32 radius = 0)</code></pre>
+<p>生成归一化的高斯一维核。</p>
+<ul><li>参数 <code>sigma</code>：标准差，必须大于 0。</li><li>参数 <code>radius</code>：输出半径（核长度为 2*radius+1）；小于 1 时按 3σ 自动取值。</li><li>返回：核系数，和为 1；sigma 非法时返回空。</li></ul>
+<h4 id="gaussianblur方法"><code>GaussianBlur</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage GaussianBlur(const GrayImage&amp; source, Float64 sigma, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>高斯模糊（可分离实现）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>sigma</code>：标准差，必须大于 0。</li><li>参数 <code>mode</code>：边界策略。</li><li>返回：模糊结果；sigma 非法时返回原图。</li></ul>
+<h4 id="medianblur方法"><code>MedianBlur</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage MedianBlur(const GrayImage&amp; source, SizeType radius, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>中值滤波（对椒盐噪声最有效）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径，窗口边长为 2*radius+1；0 表示原图。</li><li>参数 <code>mode</code>：边界策略。</li><li>返回：滤波结果。</li></ul>
+<h4 id="sobel方法"><code>Sobel</code>（方法）</h4>
+<pre><code class="language-cpp">inline void Sobel(const GrayImage&amp; source, FloatImage&amp; gradientX, FloatImage&amp; gradientY, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>Sobel 梯度（3×3，未归一化，结果可为负）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>gradientX</code>：水平梯度输出。</li><li>参数 <code>gradientY</code>：垂直梯度输出。</li><li>参数 <code>mode</code>：边界策略。</li></ul>
+<h4 id="scharr方法"><code>Scharr</code>（方法）</h4>
+<pre><code class="language-cpp">inline void Scharr(const GrayImage&amp; source, FloatImage&amp; gradientX, FloatImage&amp; gradientY, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>Scharr 梯度（3×3，比 Sobel 更精确的旋转对称近似）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>gradientX</code>：水平梯度输出。</li><li>参数 <code>gradientY</code>：垂直梯度输出。</li><li>参数 <code>mode</code>：边界策略。</li></ul>
+<h4 id="gradientmagnitude方法"><code>GradientMagnitude</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage GradientMagnitude(const FloatImage&amp; gradientX, const FloatImage&amp; gradientY)</code></pre>
+<p>梯度幅值图（<code>sqrt(gx² + gy²)</code>，夹到 0..255）。</p>
+<ul><li>参数 <code>gradientX</code>：水平梯度。</li><li>参数 <code>gradientY</code>：垂直梯度。</li><li>返回：幅值图；尺寸不一致时返回空图。</li></ul>
+<h4 id="sobelmagnitude方法"><code>SobelMagnitude</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage SobelMagnitude(const GrayImage&amp; source, BorderMode mode = BorderMode::Replicate)</code></pre>
+<p>Sobel 梯度幅值（一步得到结果）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>mode</code>：边界策略。</li><li>返回：幅值图。</li></ul>
+<h4 id="threshold方法"><code>Threshold</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Threshold(const GrayImage&amp; source, UInt8 threshold, bool invert = false)</code></pre>
+<p>全局二值化（严格大于阈值判为前景，与 OpenCV 的 THRESH_BINARY 一致）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>threshold</code>：阈值：大于该值的像素置 255，其余置 0。</li><li>参数 <code>invert</code>：是否反转（不大于阈值置 255）。</li><li>返回：二值图。</li></ul>
+<h4 id="otsuthreshold方法"><code>OtsuThreshold</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 OtsuThreshold(const GrayImage&amp; source)</code></pre>
+<p>Otsu 自动阈值（最大化类间方差）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：阈值（0..255）；空图返回 0。</li></ul>
+<h4 id="thresholdotsu方法"><code>ThresholdOtsu</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage ThresholdOtsu(const GrayImage&amp; source, bool invert = false)</code></pre>
+<p>用 Otsu 阈值做二值化。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>invert</code>：是否反转。</li><li>返回：二值图。</li></ul>
+<h4 id="integral方法"><code>Integral</code>（方法）</h4>
+<pre><code class="language-cpp">inline Image&lt;UInt64&gt; Integral(const GrayImage&amp; source)</code></pre>
+<p>积分图（求和面积表），尺寸为 (width+1)×(height+1)，首行首列为 0。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：积分图；空图返回空。</li></ul>
+<h4 id="integralsum方法"><code>IntegralSum</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt64 IntegralSum(const Image&lt;UInt64&gt;&amp; integral, SizeType left, SizeType top, SizeType right, SizeType bottom)</code></pre>
+<p>用积分图求任意矩形内的像素和（矩形按左闭右开）。</p>
+<ul><li>参数 <code>integral</code>：<code>Integral</code> 的结果。</li><li>参数 <code>left</code>：左边界（含）。</li><li>参数 <code>top</code>：上边界（含）。</li><li>参数 <code>right</code>：右边界（不含）。</li><li>参数 <code>bottom</code>：下边界（不含）。</li><li>返回：矩形内像素和；参数越界时按积分图边界裁剪。</li></ul>
+<h4 id="adaptivethresholdmean方法"><code>AdaptiveThresholdMean</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage AdaptiveThresholdMean(const GrayImage&amp; source, SizeType blockSize, Int32 constant, bool invert = false)</code></pre>
+<p>自适应均值阈值：像素低于「邻域均值 - 常数」时判为前景。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>blockSize</code>：邻域边长，必须为正奇数（偶数会向下取奇）。</li><li>参数 <code>constant</code>：常数偏移，越大越少像素被判为前景。</li><li>参数 <code>invert</code>：是否反转输出。</li><li>返回：二值图；参数非法时返回空图。</li></ul>
+<h4 id="histogram方法"><code>Histogram</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;SizeType&gt; Histogram(const GrayImage&amp; source)</code></pre>
+<p>直方图（256 bin）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：每个灰度级的像素数；空图返回全 0。</li></ul>
+<h4 id="equalizehist方法"><code>EqualizeHist</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage EqualizeHist(const GrayImage&amp; source)</code></pre>
+<p>直方图均衡化（提升低对比度图像的可用动态范围）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：均衡化结果；空图返回空。</li></ul>
+<h4 id="normalize方法"><code>Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Normalize(const GrayImage&amp; source, UInt8 low = 0, UInt8 high = 255)</code></pre>
+<p>线性拉伸到指定区间（按当前最小/最大值映射）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>low</code>：目标下界。</li><li>参数 <code>high</code>：目标上界。</li><li>返回：拉伸结果；图像完全平坦时返回原图。</li></ul>
+<h4 id="minfilter方法"><code>MinFilter</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage MinFilter(const GrayImage&amp; source, SizeType radius)</code></pre>
+<p>方形结构元的极小值滤波，等价于腐蚀。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径；0 表示原图。</li><li>返回：滤波结果。</li></ul>
+<h4 id="maxfilter方法"><code>MaxFilter</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage MaxFilter(const GrayImage&amp; source, SizeType radius)</code></pre>
+<p>方形结构元的极大值滤波，等价于膨胀。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径；0 表示原图。</li><li>返回：滤波结果。</li></ul>
+<h4 id="erode方法"><code>Erode</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Erode(const GrayImage&amp; source, SizeType radius = 1)</code></pre>
+<p>腐蚀（默认 3×3 方形结构元）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径；0 表示原图。</li><li>返回：腐蚀结果。</li></ul>
+<h4 id="dilate方法"><code>Dilate</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Dilate(const GrayImage&amp; source, SizeType radius = 1)</code></pre>
+<p>膨胀（默认 3×3 方形结构元）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径；0 表示原图。</li><li>返回：膨胀结果。</li></ul>
+<h4 id="erode方法"><code>Erode</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Erode(const GrayImage&amp; source, const GrayImage&amp; kernel)</code></pre>
+<p>用任意结构元腐蚀（核非零处视为邻域）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>kernel</code>：结构元，非零元素参与取极小。</li><li>返回：腐蚀结果；结构元为空时返回原图。</li></ul>
+<h4 id="dilate方法"><code>Dilate</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Dilate(const GrayImage&amp; source, const GrayImage&amp; kernel)</code></pre>
+<p>用任意结构元膨胀（核非零处视为邻域）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>kernel</code>：结构元，非零元素参与取极大。</li><li>返回：膨胀结果；结构元为空时返回原图。</li></ul>
+<h4 id="open方法"><code>Open</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Open(const GrayImage&amp; source, SizeType radius = 1)</code></pre>
+<p>开运算（先腐蚀后膨胀），去掉小亮点。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径。</li><li>返回：开运算结果。</li></ul>
+<h4 id="close方法"><code>Close</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Close(const GrayImage&amp; source, SizeType radius = 1)</code></pre>
+<p>闭运算（先膨胀后腐蚀），填掉小孔洞。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>radius</code>：半径。</li><li>返回：闭运算结果。</li></ul>
+<h4 id="canny方法"><code>Canny</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Canny(const GrayImage&amp; source, Float64 lowThreshold, Float64 highThreshold, Float64 sigma = 1.4)</code></pre>
+<p>Canny 边缘检测（高斯平滑 + Sobel + 非极大抑制 + 双阈值滞后）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>lowThreshold</code>：弱边缘阈值（作用于梯度幅值）。</li><li>参数 <code>highThreshold</code>：强边缘阈值。</li><li>参数 <code>sigma</code>：平滑用的高斯标准差。</li><li>返回：边缘图（0 或 255）；阈值倒置时自动交换。</li></ul>
+<h4 id="fliphorizontal方法"><code>FlipHorizontal</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage FlipHorizontal(const GrayImage&amp; source)</code></pre>
+<p>水平翻转（左右镜像）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：翻转结果。</li></ul>
+<h4 id="flipvertical方法"><code>FlipVertical</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage FlipVertical(const GrayImage&amp; source)</code></pre>
+<p>垂直翻转（上下镜像）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：翻转结果。</li></ul>
+<h4 id="transpose方法"><code>Transpose</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Transpose(const GrayImage&amp; source)</code></pre>
+<p>转置（宽高互换）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：转置结果。</li></ul>
+<h4 id="rotate90方法"><code>Rotate90</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Rotate90(const GrayImage&amp; source, Int32 times)</code></pre>
+<p>顺时针旋转 90° 的整数倍。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>times</code>：旋转次数，按 90° 为单位取模 4。</li><li>返回：旋转结果。</li></ul>
+<h4 id="crop方法"><code>Crop</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Crop(const GrayImage&amp; source, SizeType left, SizeType top, SizeType width, SizeType height)</code></pre>
+<p>裁剪矩形区域（右/下边界以图像边界为限）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>left</code>：左边界（含）。</li><li>参数 <code>top</code>：上边界（含）。</li><li>参数 <code>width</code>：宽。</li><li>参数 <code>height</code>：高。</li><li>返回：裁剪结果；区域为空时返回空图。</li></ul>
+<h4 id="minmax方法"><code>MinMax</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool MinMax(const GrayImage&amp; source, UInt8&amp; minimum, UInt8&amp; maximum)</code></pre>
+<p>同时求最小与最大像素值。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>minimum</code>：最小值的输出。</li><li>参数 <code>maximum</code>：最大值的输出。</li><li>返回：源图非空时 true；空图时不修改输出并返回 false。</li></ul>
+<h4 id="mean方法"><code>Mean</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 Mean(const GrayImage&amp; source)</code></pre>
+<p>像素均值。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>返回：算术平均；空图返回 0。</li></ul>
+<h2 id="asl-imaging-qoih">ASL/Imaging/Qoi.h</h2>
+<h4 id="qoiimage类型"><code>QoiImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct QoiImage final {</code></pre>
+<p>QOI 图像（RGBA 8 位）。</p>
+<h4 id="qoiimagewidth字段"><code>QoiImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度。</p>
+<h4 id="qoiimageheight字段"><code>QoiImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度。</p>
+<h4 id="qoiimagechannels字段"><code>QoiImage::Channels</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Channels = 4</code></pre>
+<p>原始通道数（3 或 4）。</p>
+<h4 id="qoiimagecolorspace字段"><code>QoiImage::ColorSpace</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 ColorSpace</code></pre>
+<p>色彩空间（0 sRGB，1 linear）。</p>
+<h4 id="qoiimagepixels字段"><code>QoiImage::Pixels</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt8&gt; Pixels</code></pre>
+<p>RGBA 像素（宽×高×4）。</p>
+<h4 id="qoicodec类型"><code>QoiCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class QoiCodec final {</code></pre>
+<p>QOI 编解码器。</p>
+<h4 id="qoicodecmaximumpixels字段"><code>QoiCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 MaximumPixels = 1u &lt;&lt; 28</code></pre>
+<p>最大像素数。</p>
+<h4 id="qoicodecqoicodec方法"><code>QoiCodec::QoiCodec</code>（方法）</h4>
+<pre><code class="language-cpp">QoiCodec()</code></pre>
+<p>构造 <code>QoiCodec</code>：按参数初始化实例。</p>
+<h4 id="qoicodecencode方法"><code>QoiCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const QoiImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码为 QOI 字节流。</p>
+<h4 id="qoicodecdecode方法"><code>QoiCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, QoiImage&amp; image)</code></pre>
+<p>解码 QOI 字节流。</p>
+<h4 id="qoicodecdecode方法"><code>QoiCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const std::vector&lt;UInt8&gt;&amp; bytes, QoiImage&amp; image)</code></pre>
+<p>vector 版本。</p>
+<h2 id="asl-imaging-segmentationh">ASL/Imaging/Segmentation.h</h2>
+<h4 id="otsumultithreshold方法"><code>OtsuMultiThreshold</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;UInt8&gt; OtsuMultiThreshold(const GrayImage&amp; source, SizeType classes)</code></pre>
+<p>多阈值 Otsu：把灰度分成 段。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>classes</code>：段数，至少为 2。</li><li>返回：classes-1 个阈值（升序）；无法分段时返回空列表。</li></ul>
+<h4 id="thresholdmultiotsu方法"><code>ThresholdMultiOtsu</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage ThresholdMultiOtsu(const GrayImage&amp; source, const Collections::List&lt;UInt8&gt;&amp; thresholds)</code></pre>
+<p>按多阈值给像素打上分段标签。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>thresholds</code>：升序阈值表（<code>OtsuMultiThreshold</code> 的输出）。</li><li>返回：标签图（0 表示最暗一段，依次递增）；阈值为空时返回空图。</li></ul>
+<h4 id="backproject方法"><code>BackProject</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage BackProject(const GrayImage&amp; source, const Collections::List&lt;SizeType&gt;&amp; histogram, bool normalize = true)</code></pre>
+<p>直方图反向投影：用目标直方图给每个像素打分。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>histogram</code>：256 bin 的直方图（通常来自目标区域）。</li><li>参数 <code>normalize</code>：是否按直方图峰值归一化到 255。</li><li>返回：概率图；直方图长度不为 256 时返回空图。</li></ul>
+<h4 id="adaptivethresholdgaussian方法"><code>AdaptiveThresholdGaussian</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage AdaptiveThresholdGaussian(const GrayImage&amp; source, SizeType blockSize, Int32 constant, bool invert = false)</code></pre>
+<p>高斯加权的自适应阈值（局部均值由高斯核给出）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>blockSize</code>：邻域边长，偶数会向下取奇。</li><li>参数 <code>constant</code>：常数偏移，越大前景越少。</li><li>参数 <code>invert</code>：是否反转输出。</li><li>返回：二值图；参数非法时返回空图。</li></ul>
+<h4 id="clahe方法"><code>Clahe</code>（方法）</h4>
+<pre><code class="language-cpp">inline GrayImage Clahe(const GrayImage&amp; source, Float64 clipLimit = 2.0, SizeType tilesX = 8, SizeType tilesY = 8)</code></pre>
+<p>限制对比度的自适应直方图均衡（CLAHE）。</p>
+<ul><li>参数 <code>source</code>：源图。</li><li>参数 <code>clipLimit</code>：对比度限制倍数，常用 2.0~4.0；越大越接近普通均衡。</li><li>参数 <code>tilesX</code>：水平分块数，至少为 1。</li><li>参数 <code>tilesY</code>：垂直分块数，至少为 1。</li><li>返回：增强结果；参数非法时返回空图。</li></ul>
+<h2 id="asl-imaging-sgih">ASL/Imaging/Sgi.h</h2>
+<h4 id="sgiimage类型"><code>SgiImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct SgiImage final {</code></pre>
+<p>解码后的 SGI 图像。</p>
+<h4 id="sgiimagewidth字段"><code>SgiImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度（1..65535）。</p>
+<h4 id="sgiimageheight字段"><code>SgiImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度（1..65535）。</p>
+<h4 id="sgiimagechannels字段"><code>SgiImage::Channels</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Channels</code></pre>
+<p>通道数（1..4）。</p>
+<h4 id="sgiimagebytesperchannel字段"><code>SgiImage::BytesPerChannel</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 BytesPerChannel = 1</code></pre>
+<p>每个样本的字节数（1 或 2）。</p>
+<h4 id="sgiimageminvalue字段"><code>SgiImage::MinValue</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 MinValue</code></pre>
+<p>文件中的最小像素值。</p>
+<h4 id="sgiimagemaxvalue字段"><code>SgiImage::MaxValue</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 MaxValue</code></pre>
+<p>文件中的最大像素值。</p>
+<h4 id="sgiimagename字段"><code>SgiImage::Name</code>（字段）</h4>
+<pre><code class="language-cpp">std::string Name</code></pre>
+<p>头部名称（最多 79 字节）。</p>
+<h4 id="sgiimagepixels字段"><code>SgiImage::Pixels</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt16&gt; Pixels</code></pre>
+<p>交错样本，长度恰为 宽<em>高</em>通道数。</p>
+<h4 id="sgicodec类型"><code>SgiCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class SgiCodec final {</code></pre>
+<p>SGI 编解码。</p>
+<h4 id="sgicodecheadersize字段"><code>SgiCodec::HeaderSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType HeaderSize = 512</code></pre>
+<p>头部长度。</p>
+<h4 id="sgicodecmagic字段"><code>SgiCodec::Magic</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt16 Magic = 0x01DA</code></pre>
+<p>魔数。</p>
+<h4 id="sgicodecmaximumsamples字段"><code>SgiCodec::MaximumSamples</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumSamples = 1u &lt;&lt; 26</code></pre>
+<p>样本总数上限。</p>
+<h4 id="sgicodecsgicodec方法"><code>SgiCodec::SgiCodec</code>（方法）</h4>
+<pre><code class="language-cpp">SgiCodec()</code></pre>
+<p>构造 <code>SgiCodec</code>：按参数初始化实例。</p>
+<h4 id="sgicodecdecode方法"><code>SgiCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, SgiImage&amp; image)</code></pre>
+<p>解码一个 SGI 文件。</p>
+<ul><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：头部、尺寸与像素数据都合法时返回 true。</li></ul>
+<h4 id="sgicodecencode方法"><code>SgiCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const SgiImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码一个 SGI 文件（原样存储）。</p>
+<ul><li>参数 <code>image</code>：图像内容；Pixels 必须与尺寸一致。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸、样本范围与名称长度都合法时返回 true。</li></ul>
+<h2 id="asl-imaging-watershedh">ASL/Imaging/Watershed.h</h2>
+<h4 id="makemarkers方法"><code>MakeMarkers</code>（方法）</h4>
+<pre><code class="language-cpp">inline Image&lt;Int32&gt; MakeMarkers( SizeType width, SizeType height, const Collections::List&lt;Corner&gt;&amp; seeds)</code></pre>
+<p>由种子点构造标记图。</p>
+<ul><li>参数 <code>width</code>：图像宽。</li><li>参数 <code>height</code>：图像高。</li><li>参数 <code>seeds</code>：种子点列表，第 i 个点的标签为 i+1。</li><li>返回：标记图；越界种子被忽略。</li></ul>
+<h4 id="watershed方法"><code>Watershed</code>（方法）</h4>
+<pre><code class="language-cpp">inline Image&lt;Int32&gt; Watershed(const GrayImage&amp; heights, const Image&lt;Int32&gt;&amp; markers)</code></pre>
+<p>分水岭分割。</p>
+<ul><li>参数 <code>heights</code>：高度图（通常为梯度幅值）。</li><li>参数 <code>markers</code>：初始标记图，正数标签为种子，0 为未标记。</li><li>返回：标签图；分水岭线为 -1，尺寸不符或空图返回空图像。</li></ul>
+<h2 id="asl-imaging-xmph">ASL/Imaging/Xmp.h</h2>
+<h4 id="xmpsignaturelength字段"><code>XmpSignatureLength</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType XmpSignatureLength = 29</code></pre>
+<p>XMP APP1 负载标识长度：28 字节 URI + 1 字节 NUL（ISO 16684-1 JPEG 映射）。</p>
+<h4 id="xmpmaxdepth字段"><code>XmpMaxDepth</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType XmpMaxDepth = 32</code></pre>
+<p>递归深度上限，仅用于阻断畸形/恶意嵌套导致的栈溢出；正常 XMP 远小于此值。</p>
+<h4 id="xmpspan类型"><code>XmpSpan</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmpSpan final {</code></pre>
+<p>输入缓冲中的一段字节区间；解析期不拷贝，输出时才物化成 String。</p>
+<h4 id="xmpspanstart字段"><code>XmpSpan::start</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType start</code></pre>
+<p>字段 <code>start</code>：保存所属类型的状态。</p>
+<h4 id="xmpspanlength字段"><code>XmpSpan::length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType length</code></pre>
+<p>字段 <code>length</code>：保存所属类型的状态。</p>
+<h4 id="xmpattribute类型"><code>XmpAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmpAttribute final {</code></pre>
+<p>开始标签里的一个属性：名字区间与（已去掉引号的）值区间。</p>
+<h4 id="xmpattributename字段"><code>XmpAttribute::name</code>（字段）</h4>
+<pre><code class="language-cpp">XmpSpan name</code></pre>
+<p>字段 <code>name</code>：保存所属类型的状态。</p>
+<h4 id="xmpattributevalue字段"><code>XmpAttribute::value</code>（字段）</h4>
+<pre><code class="language-cpp">XmpSpan value</code></pre>
+<p>字段 <code>value</code>：保存所属类型的状态。</p>
+<h4 id="xmppropertyrecord类型"><code>XmpPropertyRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmpPropertyRecord final {</code></pre>
+<p>解析中间产物；XmpMetadata::Property 是它的对外等价表示。</p>
+<h4 id="xmppropertyrecordqualifiedname字段"><code>XmpPropertyRecord::QualifiedName</code>（字段）</h4>
+<pre><code class="language-cpp">String QualifiedName</code></pre>
+<p>字段 <code>QualifiedName</code>：保存所属类型的状态。</p>
+<h4 id="xmppropertyrecordvalue字段"><code>XmpPropertyRecord::Value</code>（字段）</h4>
+<pre><code class="language-cpp">String Value</code></pre>
+<p>字段 <code>Value</code>：保存所属类型的状态。</p>
+<h4 id="isxmprangeinside方法"><code>IsXmpRangeInside</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsXmpRangeInside(SizeType offset, SizeType size, SizeType total) noexcept</code></pre>
+<p>[offset, offset+size) 是否完整落在 [0, total) 内，且不会因加法溢出而失效。</p>
+<h4 id="bytesequal方法"><code>BytesEqual</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool BytesEqual(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
+<p>逐字节比较，避免为一次签名判断引入 &lt;cstring&gt;。</p>
+<h4 id="isxmlspace方法"><code>IsXmlSpace</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsXmlSpace(int character) noexcept</code></pre>
+<p>XML 空白（XML 1.0 §2.3：空格 / 制表 / 回车 / 换行）。</p>
+<h4 id="isnamestart方法"><code>IsNameStart</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsNameStart(int character) noexcept</code></pre>
+<p>限定名首字符：字母 / '_' / ':' 或非 ASCII 字节。</p>
+<h4 id="isnamechar方法"><code>IsNameChar</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsNameChar(int character) noexcept</code></pre>
+<p>限定名后续字符：首字符集合加数字 / '-' / '.'。</p>
+<h4 id="localnameof方法"><code>LocalNameOf</code>（方法）</h4>
+<pre><code class="language-cpp">inline XmpSpan LocalNameOf(const char* text, XmpSpan name) noexcept</code></pre>
+<p>取限定名的 local part（最后一个 ':' 之后），用于容忍非 rdf 前缀写法。</p>
+<h4 id="spanequals方法"><code>SpanEquals</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool SpanEquals(const char* text, XmpSpan span, const char* literal, SizeType literalLength) noexcept</code></pre>
+<p>区间文本是否与裸字面量相等（字面量不含 NUL）。</p>
+<h4 id="spanstartswith方法"><code>SpanStartsWith</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool SpanStartsWith(const char* text, XmpSpan span, const char* prefix, SizeType prefixLength) noexcept</code></pre>
+<p>区间文本是否以某前缀开头。</p>
+<h4 id="isstructuralattribute方法"><code>IsStructuralAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsStructuralAttribute(const char* text, XmpSpan name) noexcept</code></pre>
+<p>rdf:Description 上的属性哪些是 RDF/XML 结构性语法、而非 XMP 属性。 xmlns / xmlns:<em> 是命名空间声明；rdf:</em> 是 about / ID / parseType / resource 等 语法属性；xml:lang / xml:space 是限定词而不是属性本身。</p>
+<h4 id="appendcodepoint方法"><code>AppendCodePoint</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendCodePoint(String&amp; output, UInt32 codePoint)</code></pre>
+<p>把 Unicode 码点编码成 UTF-8；非法码点（代理项 / 超范围 / NUL）用 '?' 兜底，保证不崩溃。</p>
+<h4 id="decodeentities方法"><code>DecodeEntities</code>（方法）</h4>
+<pre><code class="language-cpp">inline void DecodeEntities(const char* text, XmpSpan span, String&amp; output)</code></pre>
+<p>容错实体解码：已知 5 个命名实体与 &amp;#NN; / &amp;#xHH; 字符引用都展开； 未知实体、缺 ';'、非法数字一律保留原文（多余的 '&amp;' 原样留下）， 因为 XMP 只要求"必要解码"，不值得为单个坏实体否决整个属性。</p>
+<h4 id="trimxmlwhitespace方法"><code>TrimXmlWhitespace</code>（方法）</h4>
+<pre><code class="language-cpp">inline void TrimXmlWhitespace(String&amp; value)</code></pre>
+<p>去掉元素文本首尾的 XML 空白，避免排版缩进混进属性值。</p>
+<h4 id="xmpscanner类型"><code>XmpScanner</code>（类型）</h4>
+<pre><code class="language-cpp">class XmpScanner final {</code></pre>
+<p>XMP 包的容错扫描器。foundDescription 决定整包是否算解析成功； malformed 记录明确的截断/结构错误，用于让畸形输入返回 false。</p>
+<h4 id="xmpscannerxmpscanner方法"><code>XmpScanner::XmpScanner</code>（方法）</h4>
+<pre><code class="language-cpp">XmpScanner(const char* source, SizeType sourceLength, Collections::List&lt;XmpPropertyRecord&gt;&amp; result) : text(source) , length(sourceLength) , output(result)</code></pre>
+<p>扫描器绑定一段 XMP 文本与输出表。</p>
+<h4 id="xmpscannerparsetoplevel方法"><code>XmpScanner::ParseTopLevel</code>（方法）</h4>
+<pre><code class="language-cpp">void ParseTopLevel()</code></pre>
+<p>扫描整个包； 处理指令与文本节点都被跳过。</p>
+<h4 id="xmpscannersucceeded方法"><code>XmpScanner::Succeeded</code>（方法）</h4>
+<pre><code class="language-cpp">bool Succeeded() const noexcept</code></pre>
+<p>解析成功条件：至少出现一个 rdf:Description，且没有明确的结构性截断。</p>
+<h4 id="parsepackettext方法"><code>ParsePacketText</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ParsePacketText(const char* text, SizeType length, Collections::List&lt;XmpPropertyRecord&gt;&amp; output)</code></pre>
+<p>解析一段 XMP 文本（允许 UTF-8 BOM 与前导空白）；输出失败时保持原样。</p>
+<h4 id="findxmpsegment方法"><code>FindXmpSegment</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool FindXmpSegment(const Byte* jpeg, SizeType length, SizeType&amp; packetOffset, SizeType&amp; packetLength)</code></pre>
+<p>在整段 JPEG 中定位 XMP APP1 段，输出 NUL 之后的包字节区间。</p>
+<h4 id="xmpmetadata类型"><code>XmpMetadata</code>（类型）</h4>
+<pre><code class="language-cpp">class XmpMetadata final {</code></pre>
+<p>只读的 XMP 属性表：一次解析，多次按限定名取值。</p>
+<ul><li>说明：仅做属性提取，不验证 RDF 图语义（不解析命名空间 URI、不检查 rdf:about、 不展开 rdf:resource、不校验类型限定词）。解析成功后不再持有输入缓冲， 可安全跨线程只读共享，也可立即释放 JPEG 字节。</li></ul>
+<h4 id="xmpmetadataproperty类型"><code>XmpMetadata::Property</code>（类型）</h4>
+<pre><code class="language-cpp">struct Property final {</code></pre>
+<p>一个 XMP 属性：限定名保留原始前缀，值是解码后的文本。</p>
+<h4 id="xmpmetadatapropertyqualifiedname字段"><code>XmpMetadata::Property::QualifiedName</code>（字段）</h4>
+<pre><code class="language-cpp">String QualifiedName</code></pre>
+<p>限定名，如 "dc:title" / "xmp:CreatorTool" / "photoshop:DateCreated"。</p>
+<h4 id="xmpmetadatapropertyvalue字段"><code>XmpMetadata::Property::Value</code>（字段）</h4>
+<pre><code class="language-cpp">String Value</code></pre>
+<p>属性值；rdf:Bag / rdf:Seq 的成员以 "; " 连接。</p>
+<h4 id="xmpmetadataxmpmetadata方法"><code>XmpMetadata::XmpMetadata</code>（方法）</h4>
+<pre><code class="language-cpp">XmpMetadata()</code></pre>
+<p>构造空表（0 个属性）。</p>
+<h4 id="xmpmetadatatryparsejpeg方法"><code>XmpMetadata::TryParseJpeg</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseJpeg(const Byte* jpeg, SizeType length, XmpMetadata&amp; result)</code></pre>
+<p>从整段 JPEG 字节里找 APP1 XMP 段并解析；失败时 result 保持原样。</p>
+<ul><li>参数 <code>jpeg</code>：JPEG 文件起始地址（必须以 FF D8 开头）。</li><li>参数 <code>length</code>：文件字节数。</li><li>参数 <code>result</code>：输出：解析成功时被整体替换。</li><li>返回：找到并成功解析 XMP 返回 true。</li></ul>
+<h4 id="xmpmetadatatryparsepacket方法"><code>XmpMetadata::TryParsePacket</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParsePacket(const Byte* data, SizeType length, XmpMetadata&amp; result)</code></pre>
+<p>直接从 XMP 包字节解析（可带 UTF-8 BOM / 前导空白）；失败时 result 保持原样。</p>
+<ul><li>参数 <code>data</code>：XMP 包字节起始地址。</li><li>参数 <code>length</code>：可用字节数。</li><li>参数 <code>result</code>：输出：解析成功时被整体替换。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="xmpmetadatatryparsetext方法"><code>XmpMetadata::TryParseText</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseText(StringView xml, XmpMetadata&amp; result)</code></pre>
+<p>从 UTF-8 文本解析；失败时 result 保持原样。</p>
+<ul><li>参数 <code>xml</code>：XMP 包文本。</li><li>参数 <code>result</code>：输出：解析成功时被整体替换。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="xmpmetadatatryget方法"><code>XmpMetadata::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const StringView&amp; qualifiedName, String&amp; value) const</code></pre>
+<p>按限定名读取属性值；未找到时不写 value。</p>
+<ul><li>参数 <code>qualifiedName</code>：限定名，如 "dc:title"。</li><li>参数 <code>value</code>：输出：属性值。</li><li>返回：属性存在返回 true。</li></ul>
+<h4 id="xmpmetadatacontains方法"><code>XmpMetadata::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const StringView&amp; qualifiedName) const</code></pre>
+<p>判断某个限定名是否被解析到。</p>
+<ul><li>参数 <code>qualifiedName</code>：限定名。</li><li>返回：存在返回 true。</li></ul>
+<h4 id="xmpmetadatapropertycount方法"><code>XmpMetadata::PropertyCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PropertyCount() const noexcept</code></pre>
+<p>已解析属性总数。</p>
+<h4 id="xmpmetadataproperties方法"><code>XmpMetadata::Properties</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Property&gt;&amp; Properties() const noexcept</code></pre>
+<p>按解析顺序返回全部属性。</p>
+<h4 id="xmpmetadatatostring方法"><code>XmpMetadata::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>诊断用展示文本："key=value; key2=value2"。</p>
+<h4 id="tryparsetext方法"><code>TryParseText</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmpMetadata::TryParseText(StringView xml, XmpMetadata&amp; result)</code></pre>
+<p>函数 <code>TryParseText</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>xml</code>：输入参数 <code>xml</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tryparsepacket方法"><code>TryParsePacket</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmpMetadata::TryParsePacket(const Byte* data, SizeType length, XmpMetadata&amp; result)</code></pre>
+<p>函数 <code>TryParsePacket</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>data</code>：输入参数 <code>data</code>。</li><li>参数 <code>length</code>：输入参数 <code>length</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tryparsejpeg方法"><code>TryParseJpeg</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmpMetadata::TryParseJpeg(const Byte* jpeg, SizeType length, XmpMetadata&amp; result)</code></pre>
+<p>函数 <code>TryParseJpeg</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>jpeg</code>：输入参数 <code>jpeg</code>。</li><li>参数 <code>length</code>：输入参数 <code>length</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tryget方法"><code>TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmpMetadata::TryGet(const StringView&amp; qualifiedName, String&amp; value) const</code></pre>
+<p>函数 <code>TryGet</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>qualifiedName</code>：输入参数 <code>qualifiedName</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="contains方法"><code>Contains</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmpMetadata::Contains(const StringView&amp; qualifiedName) const</code></pre>
+<p>函数 <code>Contains</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>qualifiedName</code>：输入参数 <code>qualifiedName</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tostring方法"><code>ToString</code>（方法）</h4>
+<pre><code class="language-cpp">inline String XmpMetadata::ToString() const</code></pre>
+<p>函数 <code>ToString</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h2 id="asl-imaging-xwdh">ASL/Imaging/Xwd.h</h2>
+<h4 id="xwdimage类型"><code>XwdImage</code>（类型）</h4>
+<pre><code class="language-cpp">struct XwdImage final {</code></pre>
+<p>解码后的 XWD 图像。</p>
+<h4 id="xwdimagewidth字段"><code>XwdImage::Width</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Width</code></pre>
+<p>宽度。</p>
+<h4 id="xwdimageheight字段"><code>XwdImage::Height</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Height</code></pre>
+<p>高度。</p>
+<h4 id="xwdimagergba字段"><code>XwdImage::Rgba</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt8&gt; Rgba</code></pre>
+<p>RGBA8 像素，长度恰为 宽<em>高</em>4。</p>
+<h4 id="xwdcodec类型"><code>XwdCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class XwdCodec final {</code></pre>
+<p>XWD 编解码。</p>
+<h4 id="xwdcodecheadersize字段"><code>XwdCodec::HeaderSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType HeaderSize = 100</code></pre>
+<p>标准头长度。</p>
+<h4 id="xwdcodecmaximumpixels字段"><code>XwdCodec::MaximumPixels</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumPixels = 1u &lt;&lt; 22</code></pre>
+<p>像素数上限。</p>
+<h4 id="xwdcodecxwdcodec方法"><code>XwdCodec::XwdCodec</code>（方法）</h4>
+<pre><code class="language-cpp">XwdCodec()</code></pre>
+<p>构造 <code>XwdCodec</code>：按参数初始化实例。</p>
+<h4 id="xwdcodecdecode方法"><code>XwdCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, XwdImage&amp; image)</code></pre>
+<p>解码一个 XWD 文件。</p>
+<ul><li>参数 <code>data</code>：文件起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>image</code>：输出；失败时保持原值。</li><li>返回：头、调色板与像素数据都合法时返回 true。</li></ul>
+<h4 id="xwdcodecencode方法"><code>XwdCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const XwdImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码一个 32 位 MSBFirst 真彩 XWD。</p>
+<ul><li>参数 <code>image</code>：RGBA 图像。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸与像素数组长度合法时返回 true。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

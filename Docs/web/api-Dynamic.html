@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Dynamic · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html" class="active">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--dynamic">ASL API 参考 · Dynamic</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>3</td></tr>
+<tr><td>类型 / 别名</td><td>11</td></tr>
+<tr><td>方法 / 函数</td><td>76</td></tr>
+<tr><td>字段</td><td>1</td></tr>
+<tr><td>枚举值</td><td>7</td></tr>
+<tr><td>符号总数</td><td>95</td></tr>
+<tr><td>已文档化</td><td>95</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Dynamic/DynamicDispatch.h</code></li><li><code>ASL/Dynamic/ExpandoObject.h</code></li><li><code>ASL/Dynamic/Variant.h</code></li></ul>
+<h2 id="asl-dynamic-dynamicdispatchh">ASL/Dynamic/DynamicDispatch.h</h2>
+<h4 id="dynamicvalueops类型"><code>DynamicValueOps</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicValueOps final {</code></pre>
+<p>对 <code>DynamicValue</code> 做类型探测、转换、克隆与判等的纯静态工具；不引入新的值类型。</p>
+<h4 id="dynamicvalueopsisnull方法"><code>DynamicValueOps::IsNull</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsNull(const DynamicValue&amp; value) noexcept</code></pre>
+<p>判断值是否为 JSON null。</p>
+<ul><li>参数 <code>value</code>：待检查的值。</li><li>返回：类型为 Null 时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="dynamicvalueopstrygetint64方法"><code>DynamicValueOps::TryGetInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetInt64(const DynamicValue&amp; value, Int64&amp; out) noexcept</code></pre>
+<p>把 JSON number 读为 64 位有符号整数。</p>
+<ul><li>参数 <code>value</code>：来源值；仅 Number 类型可转换。</li><li>参数 <code>out</code>：输出：成功时写入整数位模式，或由浮点向零截断的结果。</li><li>返回：类型为 Number 时返回 <code>true</code>；否则返回 <code>false</code> 且不修改 <code>out</code>。</li></ul>
+<h4 id="dynamicvalueopstrygetdouble方法"><code>DynamicValueOps::TryGetDouble</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetDouble(const DynamicValue&amp; value, double&amp; out) noexcept</code></pre>
+<p>把 JSON number 读为双精度浮点。</p>
+<ul><li>参数 <code>value</code>：来源值；仅 Number 类型可转换。</li><li>参数 <code>out</code>：输出：成功时写入数值的浮点视图。</li><li>返回：类型为 Number 时返回 <code>true</code>；否则返回 <code>false</code> 且不修改 <code>out</code>。</li></ul>
+<h4 id="dynamicvalueopstrygetstring方法"><code>DynamicValueOps::TryGetString</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetString(const DynamicValue&amp; value, String&amp; out)</code></pre>
+<p>把 JSON string 读为 <code>String</code>。</p>
+<ul><li>参数 <code>value</code>：来源值；仅 String 类型可转换，不做数字到文本的隐式转换。</li><li>参数 <code>out</code>：输出：成功时写入字符串内容。</li><li>返回：类型为 String 时返回 <code>true</code>；否则返回 <code>false</code> 且不修改 <code>out</code>。</li></ul>
+<h4 id="dynamicvalueopstrygetbool方法"><code>DynamicValueOps::TryGetBool</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetBool(const DynamicValue&amp; value, bool&amp; out) noexcept</code></pre>
+<p>把 JSON boolean 读为 <code>bool</code>。</p>
+<ul><li>参数 <code>value</code>：来源值；仅 Boolean 类型可转换，不使用 <code>AsBool</code> 的真值规则。</li><li>参数 <code>out</code>：输出：成功时写入布尔值。</li><li>返回：类型为 Boolean 时返回 <code>true</code>；否则返回 <code>false</code> 且不修改 <code>out</code>。</li></ul>
+<h4 id="dynamicvalueopsasbool方法"><code>DynamicValueOps::AsBool</code>（方法）</h4>
+<pre><code class="language-cpp">static bool AsBool(const DynamicValue&amp; value) noexcept</code></pre>
+<p>按脚本语言的真值规则求布尔：null、false、数值 0、空串为假，其余（含数组/对象）为真。</p>
+<ul><li>参数 <code>value</code>：待求值的值。</li><li>返回：假值集合之外返回 <code>true</code>。</li></ul>
+<h4 id="dynamicvalueopsclone方法"><code>DynamicValueOps::Clone</code>（方法）</h4>
+<pre><code class="language-cpp">static DynamicValue Clone(const DynamicValue&amp; value)</code></pre>
+<p>深拷贝一个值：数组/对象容器及其所有后代都不与原值共享。</p>
+<ul><li>参数 <code>value</code>：源值。</li><li>返回：与 <code>value</code> 等价但容器完全独立的新值。</li><li>说明：JsonValue 的拷贝构造调用 CopyFrom，对每个非空容器执行 <code>new ArrayStorage(<em>other)</code> 或 <code>new ObjectStorage(</em>other)</code>；List 的元素拷贝又走 JsonValue 拷贝构造， 于是递归完成整棵树的复制。因此 JsonValue 的值语义本身就是深拷贝， <code>return value;</code> 触发的正是这条路径，无需再手工递归克隆。</li></ul>
+<h4 id="dynamicvalueopstodisplaystring方法"><code>DynamicValueOps::ToDisplayString</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToDisplayString(const DynamicValue&amp; value)</code></pre>
+<p>生成适合日志与 UI 展示的文本。</p>
+<ul><li>参数 <code>value</code>：待展示的值。</li><li>返回：String 类型直接返回其内容（不带引号）；其余类型返回紧凑 JSON 文本。</li></ul>
+<h4 id="dynamicvalueopsequals方法"><code>DynamicValueOps::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Equals(const DynamicValue&amp; left, const DynamicValue&amp; right)</code></pre>
+<p>按 JSON 值语义递归判等：类型须一致，对象按键集合与对应值比较（与成员顺序无关）。</p>
+<ul><li>参数 <code>left</code>：左侧值。</li><li>参数 <code>right</code>：右侧值。</li><li>返回：两值结构及内容相同时返回 <code>true</code>。</li><li>说明：数字比较：两者均为整数时按位模式及有无符号标记比较，否则按浮点视图比较，故 <code>2</code> 与 <code>2.0</code> 相等。</li></ul>
+<h4 id="dynamicinvoker类型"><code>DynamicInvoker</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicInvoker final {</code></pre>
+<p>名称到处理器的注册表；只负责分发，不校验参数的个数与类型（由处理器自行校验）。</p>
+<h4 id="dynamicinvokerhandler别名"><code>DynamicInvoker::Handler</code>（别名）</h4>
+<pre><code class="language-cpp">using Handler = Delegate&lt;DynamicValue(const Collections::List&lt;DynamicValue&gt;&amp;)&gt;</code></pre>
+<p>处理器签名：接收参数列表，返回 <code>DynamicValue</code>。</p>
+<h4 id="dynamicinvokerregister方法"><code>DynamicInvoker::Register</code>（方法）</h4>
+<pre><code class="language-cpp">void Register(const String&amp; name, Handler handler)</code></pre>
+<p>注册处理器；同名重复注册直接覆盖旧处理器，不报错也不保留旧值。</p>
+<ul><li>参数 <code>name</code>：处理器名称，区分大小写。</li><li>参数 <code>handler</code>：要登记的处理器，可为空；空处理器注册后视为不可调用。</li></ul>
+<h4 id="dynamicinvokertryinvoke方法"><code>DynamicInvoker::TryInvoke</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryInvoke(const String&amp; name, const Collections::List&lt;DynamicValue&gt;&amp; args, DynamicValue&amp; result) const</code></pre>
+<p>按名称调用处理器；未注册、已注销、处理器为空或处理器抛异常时返回 <code>false</code>。</p>
+<ul><li>参数 <code>name</code>：要调用的名称。</li><li>参数 <code>args</code>：原样转发给处理器的参数列表。</li><li>参数 <code>result</code>：输出：仅处理器成功返回时写入，其余情况保持不变。</li><li>返回：成功分发并拿到返回值时为 <code>true</code>。</li><li>说明：异常在此转为 <code>false</code>，保证本方法不向外抛异常；参数校验完全交给处理器。</li></ul>
+<h4 id="dynamicinvokercontains方法"><code>DynamicInvoker::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; name) const noexcept</code></pre>
+<p>判断名称是否已注册（含注册了空处理器的情况）。</p>
+<ul><li>参数 <code>name</code>：要查询的名称。</li><li>返回：名称存在返回 <code>true</code>。</li></ul>
+<h4 id="dynamicinvokernames方法"><code>DynamicInvoker::Names</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Names() const</code></pre>
+<p>返回当前已注册的名称快照，顺序由内部哈希表决定。</p>
+<ul><li>返回：名称列表；无注册项时为空列表。</li></ul>
+<h4 id="dynamicinvokerunregister方法"><code>DynamicInvoker::Unregister</code>（方法）</h4>
+<pre><code class="language-cpp">void Unregister(const String&amp; name)</code></pre>
+<p>注销名称；名称不存在时静默返回，不改变注册表。</p>
+<ul><li>参数 <code>name</code>：要注销的名称。</li></ul>
+<h4 id="dynamicpropertybag类型"><code>DynamicPropertyBag</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicPropertyBag final {</code></pre>
+<p>以 JSON object 为存储的键值包，支持 <code>"a.b.c"</code> 形式的分层点路径。</p>
+<h4 id="dynamicpropertybagdynamicpropertybag方法"><code>DynamicPropertyBag::DynamicPropertyBag</code>（方法）</h4>
+<pre><code class="language-cpp">DynamicPropertyBag() : root(Serialization::JsonValue::MakeObject())</code></pre>
+<p>构造一个根节点为空对象、且未绑定任何 <code>DynamicInvoker</code> 的属性包。</p>
+<h4 id="dynamicpropertybagset方法"><code>DynamicPropertyBag::Set</code>（方法）</h4>
+<pre><code class="language-cpp">bool Set(const String&amp; path, const DynamicValue&amp; value)</code></pre>
+<p>按点路径写入值；缺失的中间层自动创建为空对象，已存在的对象层直接复用。</p>
+<ul><li>参数 <code>path</code>：点分隔路径，如 <code>"a.b.c"</code>；每段须非空且不含空段。</li><li>参数 <code>value</code>：要写入叶子位置的值，按深拷贝保存。</li><li>返回：路径合法且可写入时返回 <code>true</code>。</li><li>说明：写入前先在根节点的克隆上完整走通整条路径，全部成功才提交回根节点。 因此空段（<code>"a..b"</code>、首尾的点）、非对象中间层、空路径等任何失败 都不会留下部分写入，原状态保持不变。</li></ul>
+<h4 id="dynamicpropertybagtryget方法"><code>DynamicPropertyBag::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; path, DynamicValue&amp; out) const</code></pre>
+<p>读取点路径对应的值。</p>
+<ul><li>参数 <code>path</code>：点分隔路径。</li><li>参数 <code>out</code>：输出：仅路径完整存在时写入，否则保持不变。</li><li>返回：所有段都存在且中间层均为对象时返回 <code>true</code>。</li></ul>
+<h4 id="dynamicpropertybagcontains方法"><code>DynamicPropertyBag::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; path) const</code></pre>
+<p>判断点路径是否存在（叶子的值即使是 JSON null 也算存在）。</p>
+<ul><li>参数 <code>path</code>：点分隔路径。</li><li>返回：路径可完整解析时返回 <code>true</code>。</li></ul>
+<h4 id="dynamicpropertybagremove方法"><code>DynamicPropertyBag::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const String&amp; path)</code></pre>
+<p>删除点路径对应的叶子成员；中间层对象保留，不做空对象清理。</p>
+<ul><li>参数 <code>path</code>：点分隔路径。</li><li>返回：路径合法且叶子确实被删除时返回 <code>true</code>；失败时不修改任何状态。</li></ul>
+<h4 id="dynamicpropertybagsetinvoker方法"><code>DynamicPropertyBag::SetInvoker</code>（方法）</h4>
+<pre><code class="language-cpp">void SetInvoker(const DynamicInvoker* invoker) noexcept</code></pre>
+<p>绑定一个可选的调用器；本类只保存裸指针，不拥有其生命周期。</p>
+<ul><li>参数 <code>invoker</code>：调用器指针，<code>nullptr</code> 表示解除绑定。</li><li>说明：调用方必须保证指针在本对象使用期间有效；由 <code>FromJson</code> 重载数据时绑定保持不变。</li></ul>
+<h4 id="dynamicpropertybagtrycall方法"><code>DynamicPropertyBag::TryCall</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryCall(const String&amp; name, const Collections::List&lt;DynamicValue&gt;&amp; args, DynamicValue&amp; out) const</code></pre>
+<p>把调用请求转发给已绑定的 <code>DynamicInvoker</code>。</p>
+<ul><li>参数 <code>name</code>：处理器名称。</li><li>参数 <code>args</code>：转发给处理器的参数列表。</li><li>参数 <code>out</code>：输出：仅成功时写入。</li><li>返回：未绑定调用器或调用器未成功处理时返回 <code>false</code>。</li></ul>
+<h4 id="dynamicpropertybagtojson方法"><code>DynamicPropertyBag::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">String ToJson() const</code></pre>
+<p>把整棵属性树序列化为紧凑 JSON 文本。</p>
+<ul><li>返回：根节点对象对应的 JSON 文本。</li></ul>
+<h4 id="dynamicpropertybagfromjson方法"><code>DynamicPropertyBag::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const String&amp; json, DynamicPropertyBag&amp; out, String&amp; error)</code></pre>
+<p>从 JSON 文本整体替换属性树；根节点必须是 object。</p>
+<ul><li>参数 <code>json</code>：待解析的 JSON 文本。</li><li>参数 <code>out</code>：输出：成功时写入新的属性包；失败时保持不变。</li><li>参数 <code>error</code>：输出：失败原因；成功时为空串。</li><li>返回：解析成功且根节点为对象时返回 <code>true</code>。</li><li>说明：JsonValue 的解析失败本身不抛异常；这里仍捕获所有异常以满足本头"不向外抛异常"的约束。</li></ul>
+<h4 id="dynamicbinder类型"><code>DynamicBinder</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicBinder final {</code></pre>
+<p>把属性包的字段绑定到强类型委托；通过 Delegate 与编译期类型分派实现，不使用 RTTI。</p>
+<h4 id="dynamicbinderdynamicbinder方法"><code>DynamicBinder::DynamicBinder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit DynamicBinder(DynamicPropertyBag&amp; bag) noexcept : bag(&amp;bag)</code></pre>
+<p>绑定到指定属性包；本类只保存引用，调用方需保证属性包活过本对象。</p>
+<ul><li>参数 <code>bag</code>：被读写的属性包。</li></ul>
+<h4 id="dynamicbinderbind方法"><code>DynamicBinder::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">void Bind(const String&amp; path, Delegate&lt;T()&gt; getter, Delegate&lt;void(T)&gt; setter)</code></pre>
+<p>注册或替换一个路径的 getter/setter；同一路径重复绑定覆盖旧条目。</p>
+<ul><li>参数 <code>path</code>：属性包中的点路径。</li><li>参数 <code>getter</code>：读取强类型值的委托。</li><li>参数 <code>setter</code>：写入强类型值的委托。</li><li>类型参数 <code>T</code>：支持 <code>String</code>、<code>bool</code>、整型与浮点型； 转换分别走 DynamicValueOps 的 TryGetString / TryGetBool / TryGetInt64 / TryGetDouble。</li><li>说明：Pull 从属性包读出并调用 setter；Push 调用 getter 并写回属性包。</li></ul>
+<h4 id="dynamicbinderpull方法"><code>DynamicBinder::Pull</code>（方法）</h4>
+<pre><code class="language-cpp">bool Pull(const String&amp; path)</code></pre>
+<p>从属性包读取字段、转换类型并调用 setter。</p>
+<ul><li>参数 <code>path</code>：已绑定的点路径。</li><li>返回：字段存在、类型转换成功且 setter 正常返回时为 <code>true</code>；否则为 <code>false</code> 且属性包不变。</li><li>说明：未绑定、路径不存在、类型不符或委托抛异常均返回 <code>false</code>；异常被吞掉以满足不抛异常约束。</li></ul>
+<h4 id="dynamicbinderpush方法"><code>DynamicBinder::Push</code>（方法）</h4>
+<pre><code class="language-cpp">bool Push(const String&amp; path)</code></pre>
+<p>调用 getter、把强类型值转换为 DynamicValue 并写回属性包。</p>
+<ul><li>参数 <code>path</code>：已绑定的点路径。</li><li>返回：getter 正常返回且点路径可写入时为 <code>true</code>；否则为 <code>false</code>。</li><li>说明：getter 抛异常或路径非法时返回 <code>false</code>，不向外抛异常。</li></ul>
+<h4 id="dynamicbinderboundcount方法"><code>DynamicBinder::BoundCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BoundCount() const noexcept</code></pre>
+<p>返回当前已注册的绑定数量。</p>
+<ul><li>返回：绑定条目数；无绑定时返回 0。</li></ul>
+<h2 id="asl-dynamic-expandoobjecth">ASL/Dynamic/ExpandoObject.h</h2>
+<h4 id="dynamicvalue别名"><code>DynamicValue</code>（别名）</h4>
+<pre><code class="language-cpp">using DynamicValue = Serialization::JsonValue</code></pre>
+<p>成员值统一用 JsonValue 承载（字符串 / 数字 / 布尔 / 嵌套对象都能放）</p>
+<h4 id="dynamicobject类型"><code>DynamicObject</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicObject {</code></pre>
+<p>类型 <code>DynamicObject</code>：职责与用法见下列公开成员。</p>
+<h4 id="dynamicobjectdynamicobject方法"><code>DynamicObject::~DynamicObject</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~DynamicObject()</code></pre>
+<p>提供 <code>~DynamicObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dynamicobjecttrygetmember方法"><code>DynamicObject::TryGetMember</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool TryGetMember(const String&amp; name, DynamicValue&amp; result) const</code></pre>
+<p>对应 DynamicObject.TryGetMember</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dynamicobjecttrysetmember方法"><code>DynamicObject::TrySetMember</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool TrySetMember(const String&amp; name, const DynamicValue&amp; value)</code></pre>
+<p>对应 DynamicObject.TrySetMember</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dynamicobjecttryinvokemember方法"><code>DynamicObject::TryInvokeMember</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool TryInvokeMember(const String&amp; name, DynamicValue&amp; result)</code></pre>
+<p>对应 DynamicObject.TryInvokeMember（无参版本）</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dynamicobjectgetdynamicmembernames方法"><code>DynamicObject::GetDynamicMemberNames</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Collections::List&lt;String&gt; GetDynamicMemberNames() const</code></pre>
+<p>对应 DynamicObject.GetDynamicMemberNames</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expandoobject类型"><code>ExpandoObject</code>（类型）</h4>
+<pre><code class="language-cpp">class ExpandoObject : public DynamicObject {</code></pre>
+<p>类型 <code>ExpandoObject</code>：职责与用法见下列公开成员。</p>
+<h4 id="expandoobjectexpandoobject方法"><code>ExpandoObject::ExpandoObject</code>（方法）</h4>
+<pre><code class="language-cpp">ExpandoObject()</code></pre>
+<p>提供 <code>ExpandoObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expandoobjectoperator方法"><code>ExpandoObject::operator</code>（方法）</h4>
+<pre><code class="language-cpp">DynamicValue&amp; operator[](const String&amp; name)</code></pre>
+<p>对应 ExpandoObject 的索引器（成员不存在时抛 KeyNotFoundException）</p>
+<h4 id="expandoobjectoperator方法"><code>ExpandoObject::operator</code>（方法）</h4>
+<pre><code class="language-cpp">const DynamicValue&amp; operator[](const String&amp; name) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="expandoobjectadd方法"><code>ExpandoObject::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const String&amp; name, const DynamicValue&amp; value)</code></pre>
+<p>对应 IDictionary&lt;string, object&gt;.Add</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expandoobjectadd方法"><code>ExpandoObject::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const String&amp; name, DynamicValue&amp;&amp; value)</code></pre>
+<p>对应 IDictionary&lt;string, object&gt;.TryAdd / TryGetValue 右值重载：值被移动进成员表</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expandoobjecttryadd方法"><code>ExpandoObject::TryAdd</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryAdd(const String&amp; name, const DynamicValue&amp; value)</code></pre>
+<p>尝试完成 <code>TryAdd</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="expandoobjecttryadd方法"><code>ExpandoObject::TryAdd</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryAdd(const String&amp; name, DynamicValue&amp;&amp; value)</code></pre>
+<p>尝试完成 <code>TryAdd</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="expandoobjecttrygetmember方法"><code>ExpandoObject::TryGetMember</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetMember(const String&amp; name, DynamicValue&amp; result) const override</code></pre>
+<p>尝试完成 <code>TryGetMember</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="expandoobjecttrysetmember方法"><code>ExpandoObject::TrySetMember</code>（方法）</h4>
+<pre><code class="language-cpp">bool TrySetMember(const String&amp; name, const DynamicValue&amp; value) override</code></pre>
+<p>尝试完成 <code>TrySetMember</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="expandoobjecttrysetmember方法"><code>ExpandoObject::TrySetMember</code>（方法）</h4>
+<pre><code class="language-cpp">bool TrySetMember(const String&amp; name, DynamicValue&amp;&amp; value)</code></pre>
+<p>尝试完成 <code>TrySetMember</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="expandoobjectcontainskey方法"><code>ExpandoObject::ContainsKey</code>（方法）</h4>
+<pre><code class="language-cpp">bool ContainsKey(const String&amp; name) const</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="expandoobjectremove方法"><code>ExpandoObject::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const String&amp; name)</code></pre>
+<p>移除 <code>Remove</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expandoobjectclear方法"><code>ExpandoObject::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expandoobjectcount方法"><code>ExpandoObject::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="expandoobjectgetdynamicmembernames方法"><code>ExpandoObject::GetDynamicMemberNames</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; GetDynamicMemberNames() const override</code></pre>
+<p>获取 <code>GetDynamicMemberNames</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="dynamicobjectextensions类型"><code>DynamicObjectExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicObjectExtensions {</code></pre>
+<p>类型 <code>DynamicObjectExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="dynamicobjectextensionsgetmember方法"><code>DynamicObjectExtensions::GetMember</code>（方法）</h4>
+<pre><code class="language-cpp">static DynamicValue GetMember(const DynamicObject&amp; target, const String&amp; name)</code></pre>
+<p>等价于在 C# 里写 <code>dynamic d = ...; var v = d.Name;</code></p>
+<ul><li>参数 <code>target</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="dynamicobjectextensionssetmember方法"><code>DynamicObjectExtensions::SetMember</code>（方法）</h4>
+<pre><code class="language-cpp">static void SetMember(DynamicObject&amp; target, const String&amp; name, const DynamicValue&amp; value)</code></pre>
+<p>等价于 <code>d.Name = value;</code></p>
+<ul><li>参数 <code>target</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="dynamicobjectextensionsismemberdefined方法"><code>DynamicObjectExtensions::IsMemberDefined</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsMemberDefined(const DynamicObject&amp; target, const String&amp; name)</code></pre>
+<p>判断 <code>IsMemberDefined</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>target</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h2 id="asl-dynamic-varianth">ASL/Dynamic/Variant.h</h2>
+<h4 id="variantkind类型"><code>VariantKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class VariantKind : UInt8 {</code></pre>
+<p>Variant 承载的类型。</p>
+<h4 id="empty枚举值"><code>Empty</code>（枚举值）</h4>
+<pre><code class="language-cpp">Empty = 0</code></pre>
+<p>空。</p>
+<h4 id="integer枚举值"><code>Integer</code>（枚举值）</h4>
+<pre><code class="language-cpp">Integer = 1</code></pre>
+<p>Int64。</p>
+<h4 id="real枚举值"><code>Real</code>（枚举值）</h4>
+<pre><code class="language-cpp">Real = 2</code></pre>
+<p>Float64。</p>
+<h4 id="boolean枚举值"><code>Boolean</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boolean = 3</code></pre>
+<p>布尔。</p>
+<h4 id="pointer枚举值"><code>Pointer</code>（枚举值）</h4>
+<pre><code class="language-cpp">Pointer = 4</code></pre>
+<p>裸指针。</p>
+<h4 id="text枚举值"><code>Text</code>（枚举值）</h4>
+<pre><code class="language-cpp">Text = 5</code></pre>
+<p>文本（拥有）。</p>
+<h4 id="view枚举值"><code>View</code>（枚举值）</h4>
+<pre><code class="language-cpp">View = 6</code></pre>
+<p>文本视图（不拥有）。</p>
+<h4 id="variant类型"><code>Variant</code>（类型）</h4>
+<pre><code class="language-cpp">class Variant final {</code></pre>
+<p>小型动态值（无 RTTI、无引用计数）。</p>
+<h4 id="variantinlinetextcapacity字段"><code>Variant::InlineTextCapacity</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType InlineTextCapacity = 15</code></pre>
+<p>短文本内联容量（另留 1 字节存长度）。</p>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant() noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(Int32 value) noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(Int64 value) noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(UInt64 value) noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(Float64 value) noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(bool value) noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(void* value) noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(const char* text)</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(StringView text)</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(const String&amp; text)</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::~Variant</code>（方法）</h4>
+<pre><code class="language-cpp">~Variant()</code></pre>
+<p>函数 <code>~Variant</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(const Variant&amp; other)</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li></ul>
+<h4 id="variantvariant方法"><code>Variant::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">Variant(Variant&amp;&amp; other) noexcept</code></pre>
+<p>构造 <code>Variant</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li></ul>
+<h4 id="variantoperator方法"><code>Variant::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Variant&amp; operator=(const Variant&amp; other)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="variantoperator方法"><code>Variant::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Variant&amp; operator=(Variant&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="variantswap方法"><code>Variant::Swap</code>（方法）</h4>
+<pre><code class="language-cpp">void Swap(Variant&amp; other) noexcept</code></pre>
+<p>交换两个值。</p>
+<h4 id="variantkind方法"><code>Variant::Kind</code>（方法）</h4>
+<pre><code class="language-cpp">VariantKind Kind() const noexcept</code></pre>
+<p>当前类型。</p>
+<h4 id="variantisempty方法"><code>Variant::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否为空。</p>
+<h4 id="variantistextinline方法"><code>Variant::IsTextInline</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsTextInline() const noexcept</code></pre>
+<p>文本是否内联存储（无堆分配）。</p>
+<h4 id="variantasint64方法"><code>Variant::AsInt64</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 AsInt64(Int64 fallback = 0) const noexcept</code></pre>
+<p>读取整数；类型不符返回默认值。</p>
+<h4 id="variantasdouble方法"><code>Variant::AsDouble</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 AsDouble(Float64 fallback = 0) const noexcept</code></pre>
+<p>读取实数；类型不符返回默认值。</p>
+<h4 id="variantasbool方法"><code>Variant::AsBool</code>（方法）</h4>
+<pre><code class="language-cpp">bool AsBool(bool fallback = false) const noexcept</code></pre>
+<p>读取布尔（非 0 为真）。</p>
+<h4 id="variantaspointer方法"><code>Variant::AsPointer</code>（方法）</h4>
+<pre><code class="language-cpp">void* AsPointer() const noexcept</code></pre>
+<p>读取指针；类型不符返回 nullptr。</p>
+<h4 id="variantasview方法"><code>Variant::AsView</code>（方法）</h4>
+<pre><code class="language-cpp">StringView AsView() const noexcept</code></pre>
+<p>读取文本视图（不复制）。</p>
+<h4 id="variantequals方法"><code>Variant::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const Variant&amp; other) const noexcept</code></pre>
+<p>值相等（文本按内容比较，不区分内联/堆存储）。</p></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Serialization · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html" class="active">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--serialization">ASL API 参考 · Serialization</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>13</td></tr>
+<tr><td>类型 / 别名</td><td>53</td></tr>
+<tr><td>方法 / 函数</td><td>408</td></tr>
+<tr><td>字段</td><td>56</td></tr>
+<tr><td>枚举值</td><td>32</td></tr>
+<tr><td>符号总数</td><td>549</td></tr>
+<tr><td>已文档化</td><td>549</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Serialization/Json.h</code></li><li><code>ASL/Serialization/JsonConverter.h</code></li><li><code>ASL/Serialization/JsonDocument.h</code></li><li><code>ASL/Serialization/JsonPatch.h</code></li><li><code>ASL/Serialization/JsonPathLite.h</code></li><li><code>ASL/Serialization/JsonSchema.h</code></li><li><code>ASL/Serialization/JsonSerializer.h</code></li><li><code>ASL/Serialization/Protobuf.h</code></li><li><code>ASL/Serialization/Serialization.h</code></li><li><code>ASL/Serialization/Utf8JsonReader.h</code></li><li><code>ASL/Serialization/Utf8JsonWriter.h</code></li><li><code>ASL/Serialization/Json/JsonCanonical.h</code></li><li><code>ASL/Serialization/Json/JsonNode.h</code></li></ul>
+<h2 id="asl-serialization-jsonh">ASL/Serialization/Json.h</h2>
+<h4 id="jsontype类型"><code>JsonType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class JsonType : UInt8 {</code></pre>
+<p>类型 <code>JsonType</code>：职责与用法见下列公开成员。</p>
+<h4 id="null枚举值"><code>Null</code>（枚举值）</h4>
+<pre><code class="language-cpp">Null = 0</code></pre>
+<p>枚举值 <code>Null</code>。</p>
+<h4 id="boolean枚举值"><code>Boolean</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boolean = 1</code></pre>
+<p>枚举值 <code>Boolean</code>。</p>
+<h4 id="number枚举值"><code>Number</code>（枚举值）</h4>
+<pre><code class="language-cpp">Number = 2</code></pre>
+<p>枚举值 <code>Number</code>。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String = 3</code></pre>
+<p>枚举值 <code>String</code>。</p>
+<h4 id="array枚举值"><code>Array</code>（枚举值）</h4>
+<pre><code class="language-cpp">Array = 4</code></pre>
+<p>枚举值 <code>Array</code>。</p>
+<h4 id="object枚举值"><code>Object</code>（枚举值）</h4>
+<pre><code class="language-cpp">Object = 5</code></pre>
+<p>枚举值 <code>Object</code>。</p>
+<h4 id="jsonvalue类型"><code>JsonValue</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonValue final {</code></pre>
+<p>类型 <code>JsonValue</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonvaluemember别名"><code>JsonValue::Member</code>（别名）</h4>
+<pre><code class="language-cpp">using Member = Pair&lt;String, JsonValue&gt;</code></pre>
+<p>别名 <code>Member</code>：等价于声明中的目标类型。</p>
+<h4 id="jsonvaluearraystorage别名"><code>JsonValue::ArrayStorage</code>（别名）</h4>
+<pre><code class="language-cpp">using ArrayStorage = Collections::List&lt;JsonValue&gt;</code></pre>
+<p>别名 <code>ArrayStorage</code>：等价于声明中的目标类型。</p>
+<h4 id="jsonvalueobjectstorage别名"><code>JsonValue::ObjectStorage</code>（别名）</h4>
+<pre><code class="language-cpp">using ObjectStorage = Collections::List&lt;Member&gt;</code></pre>
+<p>别名 <code>ObjectStorage</code>：等价于声明中的目标类型。</p>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue() noexcept : type(JsonType::Null) , booleanValue(false) , isIntegerValue(false) , isUnsignedValue(false) , integerBits(0) , numberValue(0.0) , arrayStorage(nullptr) , objectStorage(nullptr)</code></pre>
+<p>默认构造为 JSON null，所有容器指针为空。</p>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(std::nullptr_t) noexcept : JsonValue()</code></pre>
+<p>由 <code>nullptr</code> 构造 JSON null，语义同默认构造。</p>
+<ul><li>参数 <code>nullptr_t</code>：仅用于选择此重载的标签参数，无实际取值。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(bool value) noexcept : JsonValue()</code></pre>
+<p>由布尔值构造 JSON boolean。</p>
+<ul><li>参数 <code>value</code>：写入的布尔值，对应文本 <code>true</code> / <code>false</code>。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(Int64 value) noexcept : JsonValue()</code></pre>
+<p>由 64 位有符号整数构造 JSON number，按整数位模式保存以避免 double 精度损失。</p>
+<ul><li>参数 <code>value</code>：任意 <code>Int64</code>；同时填充浮点视图供 <code>AsNumber</code> 使用。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(Int32 value) noexcept : JsonValue(static_cast&lt;Int64&gt;(value))</code></pre>
+<p>由 32 位有符号整数构造，委托给 <code>Int64</code> 重载。</p>
+<ul><li>参数 <code>value</code>：任意 <code>Int32</code>，按整数形式保存。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(UInt32 value) noexcept : JsonValue(static_cast&lt;Int64&gt;(value))</code></pre>
+<p>由 32 位无符号整数构造，委托给 <code>Int64</code> 重载（值恒非负，安全）。</p>
+<ul><li>参数 <code>value</code>：任意 <code>UInt32</code>，按有符号整数形式保存。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(UInt64 value) noexcept : JsonValue()</code></pre>
+<p>由 64 位无符号整数构造，保留完整 64 位精度，输出时不经过 double。</p>
+<ul><li>参数 <code>value</code>：任意 <code>UInt64</code>；超过 <code>2^63-1</code> 时按无符号形式输出。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(double value) noexcept : JsonValue()</code></pre>
+<p>由双精度浮点构造 JSON number，以浮点视图保存。</p>
+<ul><li>参数 <code>value</code>：任意 <code>double</code>；NaN 与无穷在写出时转为 <code>null</code>。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(float value) noexcept : JsonValue(static_cast&lt;double&gt;(value))</code></pre>
+<p>由单精度浮点构造，提升为 <code>double</code> 后委托给对应重载。</p>
+<ul><li>参数 <code>value</code>：任意 <code>float</code>。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(const char* value) : JsonValue()</code></pre>
+<p>由 C 字符串构造 JSON string。</p>
+<ul><li>参数 <code>value</code>：以 NUL 结尾的文本，不可为 null；按内容复制。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(const String&amp; value) : JsonValue()</code></pre>
+<p>由 <code>String</code> 构造 JSON string。</p>
+<ul><li>参数 <code>value</code>：任意字符串，按值复制。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(String&amp;&amp; value) : JsonValue()</code></pre>
+<p>由 <code>String</code> 右值构造 JSON string（窃取缓冲区）。</p>
+<ul><li>参数 <code>value</code>：右值字符串；构造后其内容被移走。</li><li>说明：解析器每读到一个字符串都会就地构造 JsonValue，走 const&amp; 版本会为每个 键和每个字符串值多付一次分配 + 拷贝。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(const JsonValue&amp; other) : JsonValue()</code></pre>
+<p>深拷贝构造，数组与对象容器逐份复制而不共享。</p>
+<ul><li>参数 <code>other</code>：被拷贝的源值。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue(JsonValue&amp;&amp; other) noexcept : type(other.type) , booleanValue(other.booleanValue) , isIntegerValue(other.isIntegerValue) , isUnsignedValue(other.isUnsignedValue) , integerBits(other.integerBits) , numberValue(other.numberValue) , stringValue(std::move(other.stringValue)) , arrayStorage(...</code></pre>
+<p>移动构造，窃取源值的容器并将源值置为 null。</p>
+<ul><li>参数 <code>other</code>：源值；构造后其类型为 Null、容器指针为空。</li></ul>
+<h4 id="jsonvalueoperator方法"><code>JsonValue::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue&amp; operator=(const JsonValue&amp; other)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonvalueoperator方法"><code>JsonValue::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue&amp; operator=(JsonValue&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonvaluejsonvalue方法"><code>JsonValue::~JsonValue</code>（方法）</h4>
+<pre><code class="language-cpp">~JsonValue()</code></pre>
+<p>析构时释放持有的数组与对象容器。</p>
+<h4 id="jsonvaluemakearray方法"><code>JsonValue::MakeArray</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue MakeArray()</code></pre>
+<p>创建空的 JSON 数组。</p>
+<ul><li>返回：类型为 Array、元素列表为空的新值。</li></ul>
+<h4 id="jsonvaluemakeobject方法"><code>JsonValue::MakeObject</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue MakeObject()</code></pre>
+<p>创建空的 JSON 对象。</p>
+<ul><li>返回：类型为 Object、成员列表为空的新值。</li></ul>
+<h4 id="jsonvaluetype方法"><code>JsonValue::Type</code>（方法）</h4>
+<pre><code class="language-cpp">JsonType Type() const noexcept</code></pre>
+<p>返回当前值的 JSON 类型标签。</p>
+<ul><li>返回：对应的 <code>JsonType</code> 枚举值。</li></ul>
+<h4 id="jsonvaluetypename方法"><code>JsonValue::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept</code></pre>
+<p>返回类型的英文名称，便于日志与诊断。</p>
+<ul><li>返回：静态字符串 null/boolean/number/string/array/object；未知类型返回 unknown。</li></ul>
+<h4 id="jsonvalueisnull方法"><code>JsonValue::IsNull</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNull() const noexcept</code></pre>
+<p>判断当前值是否为 JSON null。</p>
+<ul><li>返回：类型为 Null 时 true。</li></ul>
+<h4 id="jsonvalueisboolean方法"><code>JsonValue::IsBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsBoolean() const noexcept</code></pre>
+<p>判断当前值是否为 JSON boolean。</p>
+<ul><li>返回：类型为 Boolean 时 true。</li></ul>
+<h4 id="jsonvalueisnumber方法"><code>JsonValue::IsNumber</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNumber() const noexcept</code></pre>
+<p>判断当前值是否为 JSON number（整数或浮点）。</p>
+<ul><li>返回：类型为 Number 时 true。</li></ul>
+<h4 id="jsonvalueisstring方法"><code>JsonValue::IsString</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsString() const noexcept</code></pre>
+<p>判断当前值是否为 JSON string。</p>
+<ul><li>返回：类型为 String 时 true。</li></ul>
+<h4 id="jsonvalueisarray方法"><code>JsonValue::IsArray</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsArray() const noexcept</code></pre>
+<p>判断当前值是否为 JSON array。</p>
+<ul><li>返回：类型为 Array 时 true。</li></ul>
+<h4 id="jsonvalueisobject方法"><code>JsonValue::IsObject</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsObject() const noexcept</code></pre>
+<p>判断当前值是否为 JSON object。</p>
+<ul><li>返回：类型为 Object 时 true。</li></ul>
+<h4 id="jsonvalueisintegervalue方法"><code>JsonValue::IsIntegerValue</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsIntegerValue() const noexcept</code></pre>
+<p>数值是否以整数位型保存（JSON 解析时区分 int / double）</p>
+<ul><li>返回：整数形式为 true；浮点形式（含小数或指数）为 false。</li></ul>
+<h4 id="jsonvalueisunsignedvalue方法"><code>JsonValue::IsUnsignedValue</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUnsignedValue() const noexcept</code></pre>
+<p>整数是否以无符号形式保存（UInt64 全精度路径）</p>
+<ul><li>返回：无符号整数为 true，此时输出与取值都按 UInt64 口径。</li></ul>
+<h4 id="jsonvalueasboolean方法"><code>JsonValue::AsBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">bool AsBoolean(bool fallback = false) const noexcept</code></pre>
+<p>取布尔值，类型不符时返回调用方给定的默认值。</p>
+<ul><li>参数 <code>fallback</code>：类型不是 Boolean 时的返回值，默认 false。</li><li>返回：Boolean 类型的实际值，否则为 <code>fallback</code>。</li></ul>
+<h4 id="jsonvalueasinteger方法"><code>JsonValue::AsInteger</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 AsInteger(Int64 fallback = 0) const noexcept</code></pre>
+<p>取 64 位有符号整数，类型不符时返回默认值。</p>
+<ul><li>参数 <code>fallback</code>：类型不是 Number 时的返回值，默认 0。</li><li>返回：整数形式按位模式转 <code>Int64</code>，浮点形式向零截断；非 Number 返回 <code>fallback</code>。</li></ul>
+<h4 id="jsonvalueasunsignedinteger方法"><code>JsonValue::AsUnsignedInteger</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 AsUnsignedInteger(UInt64 fallback = 0) const noexcept</code></pre>
+<p>取 64 位无符号整数，保留完整的 UInt64 精度路径。</p>
+<ul><li>参数 <code>fallback</code>：类型不是 Number 时的返回值，默认 0。</li><li>返回：整数形式返回原始位模式，浮点形式转 <code>UInt64</code>；非 Number 返回 <code>fallback</code>。</li></ul>
+<h4 id="jsonvalueasnumber方法"><code>JsonValue::AsNumber</code>（方法）</h4>
+<pre><code class="language-cpp">double AsNumber(double fallback = 0.0) const noexcept</code></pre>
+<p>取双精度浮点视图，便于无差别地读取数值。</p>
+<ul><li>参数 <code>fallback</code>：类型不是 Number 时的返回值，默认 0.0。</li><li>返回：按 <code>isUnsignedValue</code> 分别走 UInt64 / Int64 路径；两种路径都只可能在超过 double 尾数精度（2 53 ）时失真，不会翻符号。</li></ul>
+<h4 id="jsonvalueasstring方法"><code>JsonValue::AsString</code>（方法）</h4>
+<pre><code class="language-cpp">String AsString(const String&amp; fallback = String()) const</code></pre>
+<p>取字符串值，类型不符时返回默认值。</p>
+<ul><li>参数 <code>fallback</code>：类型不是 String 时的返回值，默认为空串。</li><li>返回：String 类型的文本内容，否则为 <code>fallback</code>。</li></ul>
+<h4 id="jsonvaluestringvalue方法"><code>JsonValue::StringValue</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; StringValue() const noexcept</code></pre>
+<p>直接返回内部字符串的引用，不做类型检查。</p>
+<ul><li>返回：内部 <code>String</code> 的常量引用；非 String 类型时为空串。</li></ul>
+<h4 id="jsonvaluecount方法"><code>JsonValue::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回数组元素数或对象成员数。</p>
+<ul><li>返回：Array/Object 的条目数；其他类型或空容器返回 0。</li></ul>
+<h4 id="jsonvalueadd方法"><code>JsonValue::Add</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue&amp; Add(const JsonValue&amp; value)</code></pre>
+<p>向数组末尾追加元素；当前非数组时先清空并转为数组。</p>
+<ul><li>参数 <code>value</code>：待追加的值，按拷贝写入。</li><li>返回：新追加元素的引用，可继续就地修改。</li></ul>
+<h4 id="jsonvalueadd方法"><code>JsonValue::Add</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue&amp; Add(JsonValue&amp;&amp; value)</code></pre>
+<p>向数组末尾追加元素（移动版）：窃取整棵子树，不深拷贝。</p>
+<ul><li>参数 <code>value</code>：右值；移动后变为 null。</li><li>返回：新追加元素的引用，可继续就地修改。</li><li>说明：解析器的写法是「在局部 JsonValue 里构造好再塞进容器」，走 const&amp; 版本 会把已经构造完成的值整棵复制一遍（字符串重新分配、子数组逐元素复制， 嵌套时是平方级开销）。</li></ul>
+<h4 id="jsonvalueoperator方法"><code>JsonValue::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue&amp; operator[](SizeType index)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonvalueoperator方法"><code>JsonValue::operator</code>（方法）</h4>
+<pre><code class="language-cpp">const JsonValue&amp; operator[](SizeType index) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonvalueitems方法"><code>JsonValue::Items</code>（方法）</h4>
+<pre><code class="language-cpp">const ArrayStorage&amp; Items() const</code></pre>
+<p>返回数组元素的只读视图。</p>
+<ul><li>返回：Array 的元素列表常量引用；非数组或空容器时返回静态空列表。</li></ul>
+<h4 id="jsonvaluefind方法"><code>JsonValue::Find</code>（方法）</h4>
+<pre><code class="language-cpp">const JsonValue* Find(const char* key) const</code></pre>
+<p>按键线性查找对象成员。</p>
+<ul><li>参数 <code>key</code>：以 NUL 结尾的键名，可为 null（返回 nullptr）。</li><li>返回：命中时返回值的指针，否则返回 nullptr；非 Object 类型同样返回 nullptr。</li><li>说明：对象以有序数组存储，查找复杂度 O(成员数)，换来键的原始插入顺序。</li></ul>
+<h4 id="jsonvaluecontains方法"><code>JsonValue::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const char* key) const</code></pre>
+<p>判断对象是否含有指定键。</p>
+<ul><li>参数 <code>key</code>：以 NUL 结尾的键名，可为 null。</li><li>返回：找到该键时为 true；非 Object、null 键或键不存在时为 false。</li></ul>
+<h4 id="jsonvaluecontains方法"><code>JsonValue::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key) const</code></pre>
+<p>判断对象是否含有指定键（<code>String</code> 版，零拷贝）。</p>
+<ul><li>参数 <code>key</code>：键名，按内容比较。</li><li>返回：找到该键时为 true；非 Object 或键不存在时为 false。</li></ul>
+<h4 id="jsonvalueget方法"><code>JsonValue::Get</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue Get(const char* key) const</code></pre>
+<p>取成员；不存在时返回 null 值</p>
+<ul><li>参数 <code>key</code>：以 NUL 结尾的键名，可为 null。</li><li>返回：命中时返回值的拷贝，未找到或非 Object 时返回 JSON null。</li></ul>
+<h4 id="jsonvalueset方法"><code>JsonValue::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, const JsonValue&amp; value)</code></pre>
+<p>设置成员（已存在则覆盖，保持原有顺序）</p>
+<ul><li>参数 <code>key</code>：成员名；当前非 Object 时会先清空并转为对象。</li><li>参数 <code>value</code>：写入的值，按拷贝保存。</li></ul>
+<h4 id="jsonvalueset方法"><code>JsonValue::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, JsonValue&amp;&amp; value)</code></pre>
+<p>设置成员（移动版）：已存在则覆盖，保持原有顺序。</p>
+<ul><li>参数 <code>key</code>：成员名。</li><li>参数 <code>value</code>：右值；移动后变为 null。</li></ul>
+<h4 id="jsonvalueset方法"><code>JsonValue::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const char* key, JsonValue&amp;&amp; value)</code></pre>
+<p>设置成员（C 字符串键 + 右值），语义同 <code>Set(const String&amp;, JsonValue&amp;&amp;)</code>。</p>
+<ul><li>参数 <code>key</code>：以 NUL 结尾的键名，不可为 null。</li><li>参数 <code>value</code>：右值；移动后变为 null。</li><li>说明：必须单独给出：否则 <code>obj.Set("k", JsonValue(...))</code> 在 <code>Set(const char*, const JsonValue&amp;)</code> 与 <code>Set(const String&amp;, JsonValue&amp;&amp;)</code> 之间二义（字面量转 String 与 右值绑定各占一项，代价相同）。</li></ul>
+<h4 id="jsonvalueset方法"><code>JsonValue::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const char* key, const JsonValue&amp; value)</code></pre>
+<p>以 C 字符串为键设置成员，语义同 <code>Set(const String&amp;, ...)</code>。</p>
+<ul><li>参数 <code>key</code>：以 NUL 结尾的键名，不可为 null。</li><li>参数 <code>value</code>：写入的值，按拷贝保存。</li></ul>
+<h4 id="jsonvalueremove方法"><code>JsonValue::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const char* key)</code></pre>
+<p>按键删除对象成员。</p>
+<ul><li>参数 <code>key</code>：以 NUL 结尾的待删键名，可为 null。</li><li>返回：删除成功为 true；非 Object、null 键或键不存在时为 false。</li></ul>
+<h4 id="jsonvaluemembers方法"><code>JsonValue::Members</code>（方法）</h4>
+<pre><code class="language-cpp">const ObjectStorage&amp; Members() const</code></pre>
+<p>对象的成员列表（键按插入顺序）</p>
+<ul><li>返回：Object 的成员常量引用；非 Object 或空容器时返回静态空列表。</li></ul>
+<h4 id="jsonvaluetotext方法"><code>JsonValue::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText(bool pretty = false, int indentWidth = 2) const</code></pre>
+<p>把当前值序列化为 JSON 文本。</p>
+<ul><li>参数 <code>pretty</code>：为 true 时按缩进美化输出，false 为紧凑形式。</li><li>参数 <code>indentWidth</code>：每级缩进的空格数，仅 <code>pretty</code> 为 true 时生效，默认 2。</li><li>返回：JSON 文本；NaN/Infinity 写为 null，浮点用 %.17g 保证可无损往返。</li></ul>
+<h4 id="jsonvaluetryparse方法"><code>JsonValue::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const char* text, JsonValue&amp; output, String* errorMessage = nullptr, bool allowDuplicateProperties = true)</code></pre>
+<p>按 JSON 语法解析文本，失败不抛异常。</p>
+<ul><li>参数 <code>text</code>：以 NUL 结尾的 JSON 文本，可为 null（解析失败）。</li><li>参数 <code>output</code>：输出：成功时写入解析结果，失败时保持不变。</li><li>参数 <code>errorMessage</code>：可选：失败时写入含字符偏移量的错误描述。</li><li>参数 <code>allowDuplicateProperties</code>：为 true 允许重复键（后者覆盖前者），为 false 时重复键导致解析失败。</li><li>返回：解析成功为 true；语法错误、嵌套过深或严格模式下的重复键为 false。</li><li>说明：手写递归下降，深度上限 256 防止栈溢出；不读系统时区与区域设置。</li></ul>
+<h4 id="jsonvaluetryparse方法"><code>JsonValue::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, JsonValue&amp; output, String* errorMessage = nullptr, bool allowDuplicateProperties = true)</code></pre>
+<p>按 JSON 语法解析 <code>String</code>，语义同 C 字符串重载。</p>
+<ul><li>参数 <code>text</code>：待解析文本；不要求 NUL 结尾，内部先拷入连续缓冲。</li><li>参数 <code>output</code>：输出：成功时写入解析结果，失败时保持不变。</li><li>参数 <code>errorMessage</code>：可选：失败时写入含偏移量的错误描述。</li><li>参数 <code>allowDuplicateProperties</code>：为 true 允许重复键，为 false 时重复键视为错误。</li><li>返回：解析成功为 true，否则为 false。</li></ul>
+<h4 id="jsonparser类型"><code>JsonParser</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonParser {</code></pre>
+<p>类型 <code>JsonParser</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonparserjsonparser方法"><code>JsonParser::JsonParser</code>（方法）</h4>
+<pre><code class="language-cpp">explicit JsonParser(const char* text, bool allowDuplicates = true) noexcept : cursor(text) , begin(text) , depth(0) , allowDuplicateProperties(allowDuplicates)</code></pre>
+<p>用待解析文本构造解析器。</p>
+<ul><li>参数 <code>text</code>：以 NUL 结尾的 JSON 文本，可为 null（<code>Run</code> 时失败）。</li><li>参数 <code>allowDuplicates</code>：为 false 时对象中的重复键报错；默认 true 允许后者覆盖前者。</li></ul>
+<h4 id="jsonparserrun方法"><code>JsonParser::Run</code>（方法）</h4>
+<pre><code class="language-cpp">bool Run(JsonValue&amp; output)</code></pre>
+<p>执行解析，要求整个文本恰为一个 JSON 值且不含尾随字符。</p>
+<ul><li>参数 <code>output</code>：输出：成功时写入解析结果，失败时不变。</li><li>返回：解析成功为 true；null 输入、语法错误或尾随字符为 false。</li></ul>
+<h4 id="jsonparsererror方法"><code>JsonParser::Error</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Error() const noexcept</code></pre>
+<p>返回首个错误的描述（含字符偏移量）。</p>
+<ul><li>返回：错误描述的常量引用；无错误时为空串。</li></ul>
+<h4 id="tryparse方法"><code>TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool JsonValue::TryParse(const char* text, JsonValue&amp; output, String* errorMessage, bool allowDuplicateProperties)</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>output</code>：输入参数 <code>output</code>。</li><li>参数 <code>errorMessage</code>：输入参数 <code>errorMessage</code>。</li><li>参数 <code>allowDuplicateProperties</code>：输入参数 <code>allowDuplicateProperties</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tryparse方法"><code>TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool JsonValue::TryParse(const String&amp; text, JsonValue&amp; output, String* errorMessage, bool allowDuplicateProperties)</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>output</code>：输入参数 <code>output</code>。</li><li>参数 <code>errorMessage</code>：输入参数 <code>errorMessage</code>。</li><li>参数 <code>allowDuplicateProperties</code>：输入参数 <code>allowDuplicateProperties</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-serialization-jsonconverterh">ASL/Serialization/JsonConverter.h</h2>
+<h4 id="tojson方法"><code>ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue ToJson(const T&amp; object)</code></pre>
+<p>执行 <code>ToJson</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="fromjson方法"><code>FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">bool FromJson(const JsonValue&amp; json, T&amp; object)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter {</code></pre>
+<p>类型 <code>JsonConverter</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = false</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;JsonValue&gt; {</code></pre>
+<p>JsonValue 自身：直接透传</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const JsonValue&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, JsonValue&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;Time::DateTime&gt; {</code></pre>
+<p>日期时间：ISO 8601 文本</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const Time::DateTime&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, Time::DateTime&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;Time::TimeSpan&gt; {</code></pre>
+<p>时间间隔：".NET 风格" 文本（[-][d.]hh:mm:ss[.fffffff]）</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const Time::TimeSpan&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, Time::TimeSpan&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;Runtime::Guid&gt; {</code></pre>
+<p>GUID：标准 "D" 格式文本</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const Runtime::Guid&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, Runtime::Guid&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;Collections::List&lt;T&gt;&gt; {</code></pre>
+<p>顺序容器：JSON 数组</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const Collections::List&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, Collections::List&lt;T&gt;&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;Collections::LinkedList&lt;T&gt;&gt; {</code></pre>
+<p>类型 <code>JsonConverter</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const Collections::LinkedList&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, Collections::LinkedList&lt;T&gt;&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;Collections::Dictionary&lt;String, T&gt;&gt; {</code></pre>
+<p>字符串键字典：JSON 对象</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const Collections::Dictionary&lt;String, T&gt;&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, Collections::Dictionary&lt;String, T&gt;&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonconverter类型"><code>JsonConverter</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonConverter&lt;Optional&lt;T&gt;&gt; {</code></pre>
+<p>可空值：Null 或实际值</p>
+<h4 id="jsonconverterisdefined字段"><code>JsonConverter::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonconvertertojson方法"><code>JsonConverter::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToJson(const Optional&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>ToJson</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonconverterfromjson方法"><code>JsonConverter::FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromJson(const JsonValue&amp; json, Optional&lt;T&gt;&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromJson</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tryparsetimespan方法"><code>TryParseTimeSpan</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TryParseTimeSpan(const String&amp; text, Time::TimeSpan&amp; value)</code></pre>
+<p>解析 TimeSpan 文本：[-][d.]hh:mm:ss[.fffffff]</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fromjson方法"><code>FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool JsonConverter&lt;Time::TimeSpan&gt;::FromJson(const JsonValue&amp; json, Time::TimeSpan&amp; value)</code></pre>
+<p>函数 <code>FromJson</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>json</code>：输入参数 <code>json</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec&lt;Time::DateTime&gt; {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = false</code></pre>
+<p>保存 <code>IsJson</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecencode方法"><code>FieldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Time::DateTime&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodecdecode方法"><code>FieldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Time::DateTime&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec&lt;Time::TimeSpan&gt; {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = false</code></pre>
+<p>保存 <code>IsJson</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecencode方法"><code>FieldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Time::TimeSpan&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodecdecode方法"><code>FieldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Time::TimeSpan&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec&lt;Runtime::Guid&gt; {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = false</code></pre>
+<p>保存 <code>IsJson</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecencode方法"><code>FieldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Runtime::Guid&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodecdecode方法"><code>FieldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Runtime::Guid&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec&lt;Collections::List&lt;T&gt;&gt; {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = true</code></pre>
+<p>保存 <code>IsJson</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecencode方法"><code>FieldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Collections::List&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodecdecode方法"><code>FieldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Collections::List&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec&lt;Collections::LinkedList&lt;T&gt;&gt; {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = true</code></pre>
+<p>保存 <code>IsJson</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecencode方法"><code>FieldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Collections::LinkedList&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodecdecode方法"><code>FieldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Collections::LinkedList&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec&lt;Collections::Dictionary&lt;String, T&gt;&gt; {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = true</code></pre>
+<p>保存 <code>IsJson</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecencode方法"><code>FieldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Collections::Dictionary&lt;String, T&gt;&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodecdecode方法"><code>FieldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Collections::Dictionary&lt;String, T&gt;&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec&lt;Optional&lt;T&gt;&gt; {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = true</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = true</code></pre>
+<p>保存 <code>IsJson</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecencode方法"><code>FieldCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Optional&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldcodecdecode方法"><code>FieldCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, Optional&lt;T&gt;&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-serialization-jsondocumenth">ASL/Serialization/JsonDocument.h</h2>
+<h4 id="jsonvaluekind类型"><code>JsonValueKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class JsonValueKind : UInt8 {</code></pre>
+<p>类型 <code>JsonValueKind</code>：职责与用法见下列公开成员。</p>
+<h4 id="undefined枚举值"><code>Undefined</code>（枚举值）</h4>
+<pre><code class="language-cpp">Undefined = 0</code></pre>
+<p>枚举值 <code>Undefined</code>。</p>
+<h4 id="object枚举值"><code>Object</code>（枚举值）</h4>
+<pre><code class="language-cpp">Object = 1</code></pre>
+<p>枚举值 <code>Object</code>。</p>
+<h4 id="array枚举值"><code>Array</code>（枚举值）</h4>
+<pre><code class="language-cpp">Array = 2</code></pre>
+<p>枚举值 <code>Array</code>。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String = 3</code></pre>
+<p>枚举值 <code>String</code>。</p>
+<h4 id="number枚举值"><code>Number</code>（枚举值）</h4>
+<pre><code class="language-cpp">Number = 4</code></pre>
+<p>枚举值 <code>Number</code>。</p>
+<h4 id="true枚举值"><code>True</code>（枚举值）</h4>
+<pre><code class="language-cpp">True = 5</code></pre>
+<p>枚举值 <code>True</code>。</p>
+<h4 id="false枚举值"><code>False</code>（枚举值）</h4>
+<pre><code class="language-cpp">False = 6</code></pre>
+<p>枚举值 <code>False</code>。</p>
+<h4 id="null枚举值"><code>Null</code>（枚举值）</h4>
+<pre><code class="language-cpp">Null = 7</code></pre>
+<p>枚举值 <code>Null</code>。</p>
+<h4 id="jsoncommenthandling类型"><code>JsonCommentHandling</code>（类型）</h4>
+<pre><code class="language-cpp">enum class JsonCommentHandling : UInt8 {</code></pre>
+<p>类型 <code>JsonCommentHandling</code>：职责与用法见下列公开成员。</p>
+<h4 id="disallow枚举值"><code>Disallow</code>（枚举值）</h4>
+<pre><code class="language-cpp">Disallow = 0</code></pre>
+<p>枚举值 <code>Disallow</code>。</p>
+<h4 id="skip枚举值"><code>Skip</code>（枚举值）</h4>
+<pre><code class="language-cpp">Skip = 1</code></pre>
+<p>枚举值 <code>Skip</code>。</p>
+<h4 id="allow枚举值"><code>Allow</code>（枚举值）</h4>
+<pre><code class="language-cpp">Allow = 2</code></pre>
+<p>枚举值 <code>Allow</code>。</p>
+<h4 id="jsondocumentoptions类型"><code>JsonDocumentOptions</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonDocumentOptions {</code></pre>
+<p>类型 <code>JsonDocumentOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsondocumentoptionsallowtrailingcommas字段"><code>JsonDocumentOptions::AllowTrailingCommas</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowTrailingCommas</code></pre>
+<p>保存 <code>AllowTrailingCommas</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsondocumentoptionsallowduplicateproperties字段"><code>JsonDocumentOptions::AllowDuplicateProperties</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowDuplicateProperties</code></pre>
+<p>.NET 10：false 时重复属性直接抛错</p>
+<h4 id="jsondocumentoptionscommenthandling字段"><code>JsonDocumentOptions::CommentHandling</code>（字段）</h4>
+<pre><code class="language-cpp">JsonCommentHandling CommentHandling</code></pre>
+<p>保存 <code>CommentHandling</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsondocumentoptionsmaxdepth字段"><code>JsonDocumentOptions::MaxDepth</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 MaxDepth</code></pre>
+<p>保存 <code>MaxDepth</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsondocumentoptionsjsondocumentoptions方法"><code>JsonDocumentOptions::JsonDocumentOptions</code>（方法）</h4>
+<pre><code class="language-cpp">JsonDocumentOptions() noexcept : AllowTrailingCommas(false) , AllowDuplicateProperties(true) , CommentHandling(JsonCommentHandling::Disallow) , MaxDepth(64)</code></pre>
+<p>提供 <code>JsonDocumentOptions</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="value字段"><code>value</code>（字段）</h4>
+<pre><code class="language-cpp">const JsonValue* value</code></pre>
+<p>保存 <code>value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsondocument字段"><code>JsonDocument</code>（字段）</h4>
+<pre><code class="language-cpp">friend class JsonDocument</code></pre>
+<p>字段 <code>JsonDocument</code>：保存所属类型的状态。</p>
+<h4 id="jsonelement方法"><code>JsonElement</code>（方法）</h4>
+<pre><code class="language-cpp">explicit JsonElement(const JsonValue* source) noexcept : value(source)</code></pre>
+<p>提供 <code>JsonElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonelement方法"><code>JsonElement</code>（方法）</h4>
+<pre><code class="language-cpp">JsonElement() noexcept : value(nullptr)</code></pre>
+<p>提供 <code>JsonElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isvalid方法"><code>IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断 <code>IsValid</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="valuekind方法"><code>ValueKind</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValueKind ValueKind() const noexcept</code></pre>
+<p>提供 <code>ValueKind</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isnull方法"><code>IsNull</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNull() const noexcept</code></pre>
+<p>判断 <code>IsNull</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="isstring方法"><code>IsString</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsString() const noexcept</code></pre>
+<p>判断 <code>IsString</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="isnumber方法"><code>IsNumber</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNumber() const noexcept</code></pre>
+<p>判断 <code>IsNumber</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="isobject方法"><code>IsObject</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsObject() const noexcept</code></pre>
+<p>判断 <code>IsObject</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="isarray方法"><code>IsArray</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsArray() const noexcept</code></pre>
+<p>判断 <code>IsArray</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="getboolean方法"><code>GetBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">bool GetBoolean() const noexcept</code></pre>
+<p>获取 <code>GetBoolean</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="getstring方法"><code>GetString</code>（方法）</h4>
+<pre><code class="language-cpp">String GetString() const</code></pre>
+<p>获取 <code>GetString</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="getint64方法"><code>GetInt64</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 GetInt64() const noexcept</code></pre>
+<p>获取 <code>GetInt64</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="getint32方法"><code>GetInt32</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 GetInt32() const noexcept</code></pre>
+<p>获取 <code>GetInt32</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="getuint64方法"><code>GetUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 GetUInt64() const noexcept</code></pre>
+<p>获取 <code>GetUInt64</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="getdouble方法"><code>GetDouble</code>（方法）</h4>
+<pre><code class="language-cpp">double GetDouble() const noexcept</code></pre>
+<p>获取 <code>GetDouble</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="getarraylength方法"><code>GetArrayLength</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetArrayLength() const noexcept</code></pre>
+<p>获取 <code>GetArrayLength</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonElement operator[](SizeType index) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="enumeratearray方法"><code>EnumerateArray</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;JsonElement&gt; EnumerateArray() const</code></pre>
+<p>提供 <code>EnumerateArray</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="trygetproperty方法"><code>TryGetProperty</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetProperty(const String&amp; name, JsonElement&amp; result) const</code></pre>
+<p>尝试完成 <code>TryGetProperty</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonElement operator[](const String&amp; name) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="trygetproperty方法"><code>TryGetProperty</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetProperty(const char* name, JsonElement&amp; result) const</code></pre>
+<p>尝试完成 <code>TryGetProperty</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="enumerateobject方法"><code>EnumerateObject</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;JsonProperty&gt; EnumerateObject() const</code></pre>
+<p>提供 <code>EnumerateObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="getrawtext方法"><code>GetRawText</code>（方法）</h4>
+<pre><code class="language-cpp">String GetRawText() const</code></pre>
+<p>原始 JSON 文本（紧凑输出）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tovalue方法"><code>ToValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue ToValue() const</code></pre>
+<p>拷贝成独立的 JsonValue（脱离文档生命周期）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="raw方法"><code>Raw</code>（方法）</h4>
+<pre><code class="language-cpp">const JsonValue* Raw() const noexcept</code></pre>
+<p>提供 <code>Raw</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonproperty类型"><code>JsonProperty</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonProperty {</code></pre>
+<p>对象的成员：名称 + 值视图</p>
+<h4 id="jsonpropertyname字段"><code>JsonProperty::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>保存 <code>Name</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonpropertyvalue字段"><code>JsonProperty::Value</code>（字段）</h4>
+<pre><code class="language-cpp">JsonElement Value</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="enumerateobject方法"><code>EnumerateObject</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;JsonProperty&gt; JsonElement::EnumerateObject() const</code></pre>
+<p>函数 <code>EnumerateObject</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="jsondocument类型"><code>JsonDocument</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonDocument final {</code></pre>
+<p>类型 <code>JsonDocument</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsondocumentjsondocument方法"><code>JsonDocument::JsonDocument</code>（方法）</h4>
+<pre><code class="language-cpp">JsonDocument() noexcept</code></pre>
+<p>提供 <code>JsonDocument</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsondocumentjsondocument方法"><code>JsonDocument::JsonDocument</code>（方法）</h4>
+<pre><code class="language-cpp">JsonDocument(const JsonDocument&amp;)</code></pre>
+<p>构造 <code>JsonDocument</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const JsonDocument&amp;</code>。</li></ul>
+<h4 id="jsondocumentoperator方法"><code>JsonDocument::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonDocument&amp; operator=(const JsonDocument&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsondocumentjsondocument方法"><code>JsonDocument::JsonDocument</code>（方法）</h4>
+<pre><code class="language-cpp">JsonDocument(JsonDocument&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>JsonDocument</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>JsonDocument&amp;&amp;</code>。</li></ul>
+<h4 id="jsondocumentoperator方法"><code>JsonDocument::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonDocument&amp; operator=(JsonDocument&amp;&amp;) noexcept</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsondocumentparse方法"><code>JsonDocument::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonDocument Parse(const String&amp; text, const JsonDocumentOptions&amp; options = JsonDocumentOptions())</code></pre>
+<p>解析失败时抛出 JsonException（FormatException 的派生类）</p>
+<h4 id="jsondocumenttryparse方法"><code>JsonDocument::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, JsonDocument&amp; output, const JsonDocumentOptions&amp; options = JsonDocumentOptions(), String* errorMessage = nullptr)</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>output</code>：输入参数 <code>output</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>参数 <code>errorMessage</code>：输入参数 <code>errorMessage</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsondocumentisvalid方法"><code>JsonDocument::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断 <code>IsValid</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsondocumentrootelement方法"><code>JsonDocument::RootElement</code>（方法）</h4>
+<pre><code class="language-cpp">JsonElement RootElement() const</code></pre>
+<p>提供 <code>RootElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsondocumentdispose方法"><code>JsonDocument::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose() noexcept</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnamingpolicy类型"><code>JsonNamingPolicy</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonNamingPolicy {</code></pre>
+<p>类型 <code>JsonNamingPolicy</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonnamingpolicyjsonnamingpolicy方法"><code>JsonNamingPolicy::~JsonNamingPolicy</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~JsonNamingPolicy()</code></pre>
+<p>提供 <code>~JsonNamingPolicy</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnamingpolicyconvertname方法"><code>JsonNamingPolicy::ConvertName</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String ConvertName(const String&amp; name) const</code></pre>
+<p>提供 <code>ConvertName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnamingpolicycamelcase方法"><code>JsonNamingPolicy::CamelCase</code>（方法）</h4>
+<pre><code class="language-cpp">static const JsonNamingPolicy&amp; CamelCase()</code></pre>
+<p>提供 <code>CamelCase</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnamingpolicysnakecaselower方法"><code>JsonNamingPolicy::SnakeCaseLower</code>（方法）</h4>
+<pre><code class="language-cpp">static const JsonNamingPolicy&amp; SnakeCaseLower()</code></pre>
+<p>提供 <code>SnakeCaseLower</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnamingpolicysnakecaseupper方法"><code>JsonNamingPolicy::SnakeCaseUpper</code>（方法）</h4>
+<pre><code class="language-cpp">static const JsonNamingPolicy&amp; SnakeCaseUpper()</code></pre>
+<p>提供 <code>SnakeCaseUpper</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnamingpolicykebabcaselower方法"><code>JsonNamingPolicy::KebabCaseLower</code>（方法）</h4>
+<pre><code class="language-cpp">static const JsonNamingPolicy&amp; KebabCaseLower()</code></pre>
+<p>提供 <code>KebabCaseLower</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnamingpolicykebabcaseupper方法"><code>JsonNamingPolicy::KebabCaseUpper</code>（方法）</h4>
+<pre><code class="language-cpp">static const JsonNamingPolicy&amp; KebabCaseUpper()</code></pre>
+<p>提供 <code>KebabCaseUpper</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="convertcase方法"><code>ConvertCase</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ConvertCase(const String&amp; name, char separator, bool upper)</code></pre>
+<p>把 PascalCase / camelCase 拆成词；分隔符由参数决定</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>separator</code>：分隔符。</li><li>参数 <code>upper</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="camelcase方法"><code>CamelCase</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonNamingPolicy&amp; JsonNamingPolicy::CamelCase()</code></pre>
+<p>函数 <code>CamelCase</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="snakecaselower方法"><code>SnakeCaseLower</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonNamingPolicy&amp; JsonNamingPolicy::SnakeCaseLower()</code></pre>
+<p>函数 <code>SnakeCaseLower</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="snakecaseupper方法"><code>SnakeCaseUpper</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonNamingPolicy&amp; JsonNamingPolicy::SnakeCaseUpper()</code></pre>
+<p>函数 <code>SnakeCaseUpper</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="kebabcaselower方法"><code>KebabCaseLower</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonNamingPolicy&amp; JsonNamingPolicy::KebabCaseLower()</code></pre>
+<p>函数 <code>KebabCaseLower</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="kebabcaseupper方法"><code>KebabCaseUpper</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonNamingPolicy&amp; JsonNamingPolicy::KebabCaseUpper()</code></pre>
+<p>函数 <code>KebabCaseUpper</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="jsonserializeroptions类型"><code>JsonSerializerOptions</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonSerializerOptions {</code></pre>
+<p>类型 <code>JsonSerializerOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonserializeroptionspropertynamingpolicy字段"><code>JsonSerializerOptions::PropertyNamingPolicy</code>（字段）</h4>
+<pre><code class="language-cpp">const JsonNamingPolicy* PropertyNamingPolicy</code></pre>
+<p>保存 <code>PropertyNamingPolicy</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonserializeroptionswriteindented字段"><code>JsonSerializerOptions::WriteIndented</code>（字段）</h4>
+<pre><code class="language-cpp">bool WriteIndented</code></pre>
+<p>保存 <code>WriteIndented</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonserializeroptionsallowduplicateproperties字段"><code>JsonSerializerOptions::AllowDuplicateProperties</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowDuplicateProperties</code></pre>
+<p>保存 <code>AllowDuplicateProperties</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonserializeroptionsjsonserializeroptions方法"><code>JsonSerializerOptions::JsonSerializerOptions</code>（方法）</h4>
+<pre><code class="language-cpp">JsonSerializerOptions() noexcept : PropertyNamingPolicy(nullptr) , WriteIndented(false) , AllowDuplicateProperties(true)</code></pre>
+<p>提供 <code>JsonSerializerOptions</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonserializeroptionsstrict方法"><code>JsonSerializerOptions::Strict</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonSerializerOptions Strict() noexcept</code></pre>
+<p>.NET 10 的 Strict 预设：重复属性视为错误</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonserializer类型"><code>JsonSerializer</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonSerializer final {</code></pre>
+<p>类型 <code>JsonSerializer</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonserializerserialize方法"><code>JsonSerializer::Serialize</code>（方法）</h4>
+<pre><code class="language-cpp">static String Serialize(const T&amp; value, const JsonSerializerOptions&amp; options = JsonSerializerOptions())</code></pre>
+<p>函数 <code>Serialize</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonserializertrydeserialize方法"><code>JsonSerializer::TryDeserialize</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDeserialize(const String&amp; text, T&amp; value, const JsonSerializerOptions&amp; options = JsonSerializerOptions(), String* errorMessage = nullptr)</code></pre>
+<p>函数 <code>TryDeserialize</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>参数 <code>errorMessage</code>：输入参数 <code>errorMessage</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonserializerdeserialize方法"><code>JsonSerializer::Deserialize</code>（方法）</h4>
+<pre><code class="language-cpp">static T Deserialize(const String&amp; text, const JsonSerializerOptions&amp; options = JsonSerializerOptions())</code></pre>
+<p>便捷版本：失败返回默认构造的 T</p>
+<h2 id="asl-serialization-jsonpatchh">ASL/Serialization/JsonPatch.h</h2>
+<h4 id="jsonpatchoperation类型"><code>JsonPatchOperation</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonPatchOperation final {</code></pre>
+<p>一条 JSON Patch 操作（RFC 6902 的 operation object）。</p>
+<h4 id="jsonpatchoperationop字段"><code>JsonPatchOperation::Op</code>（字段）</h4>
+<pre><code class="language-cpp">String Op</code></pre>
+<p>操作名：add / remove / replace / move / copy / test。</p>
+<h4 id="jsonpatchoperationpath字段"><code>JsonPatchOperation::Path</code>（字段）</h4>
+<pre><code class="language-cpp">String Path</code></pre>
+<p>目标位置（JSON Pointer），如 "/a/0/b"；空串表示整个文档。</p>
+<h4 id="jsonpatchoperationfrom字段"><code>JsonPatchOperation::From</code>（字段）</h4>
+<pre><code class="language-cpp">String From</code></pre>
+<p>来源位置，仅 move / copy 使用（空串表示整个文档）。</p>
+<h4 id="jsonpatchoperationvalue字段"><code>JsonPatchOperation::Value</code>（字段）</h4>
+<pre><code class="language-cpp">JsonValue Value</code></pre>
+<p>操作值，add / replace / test 使用；JSON null 也是合法值。</p>
+<h4 id="pointertokens别名"><code>PointerTokens</code>（别名）</h4>
+<pre><code class="language-cpp">using PointerTokens = Collections::List&lt;String&gt;</code></pre>
+<p>指针分词结果，每段已做 ~0 / ~1 反转义。</p>
+<h4 id="maxsignedvalue字段"><code>MaxSignedValue</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt64 MaxSignedValue = 0x7FFFFFFFFFFFFFFFULL</code></pre>
+<p>64 位有符号整数上限，用于无符号 / 有符号混比。</p>
+<h4 id="tokenize方法"><code>Tokenize</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Tokenize(const String&amp; pointer, PointerTokens&amp; tokens, String&amp; error)</code></pre>
+<p>把 RFC 6901 指针切分成已反转义的段。</p>
+<ul><li>参数 <code>pointer</code>：指针文本（"" 表示根）。</li><li>参数 <code>tokens</code>：分词输出，函数开头清空。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：格式合法时 true。</li></ul>
+<h4 id="parseindex方法"><code>ParseIndex</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ParseIndex(const String&amp; token, SizeType&amp; index) noexcept</code></pre>
+<p>解析数组下标段（RFC 6901：禁止前导零，且不允许溢出）。</p>
+<ul><li>参数 <code>token</code>：段文本。</li><li>参数 <code>index</code>：下标输出。</li><li>返回：是合法下标时 true。</li></ul>
+<h4 id="resolve方法"><code>Resolve</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonValue* Resolve(const JsonValue&amp; root, const PointerTokens&amp; tokens)</code></pre>
+<p>按指针定位到子值。</p>
+<ul><li>参数 <code>root</code>：根值。</li><li>参数 <code>tokens</code>：指针分词。</li><li>返回：命中时返回指向文档内部的值，否则 nullptr。</li><li>说明：返回的指针在文档被修改后可能失效，调用方需自行控制生命周期。</li></ul>
+<h4 id="integersequal方法"><code>IntegersEqual</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IntegersEqual(const JsonValue&amp; left, const JsonValue&amp; right) noexcept</code></pre>
+<p>两个整数是否数值相等（区分有符号 / 无符号，避免位模式误判）。</p>
+<ul><li>参数 <code>left</code>：值 A。</li><li>参数 <code>right</code>：值 B。</li><li>返回：相等时 true。</li></ul>
+<h4 id="integerequalsdouble方法"><code>IntegerEqualsDouble</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IntegerEqualsDouble(const JsonValue&amp; integerValue, double other) noexcept</code></pre>
+<p>整数与浮点数是否数值相等（按数值而非按 double 近似）。</p>
+<ul><li>参数 <code>integerValue</code>：整数一侧。</li><li>参数 <code>other</code>：浮点一侧。</li><li>返回：相等时 true。</li></ul>
+<h4 id="numbersequal方法"><code>NumbersEqual</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool NumbersEqual(const JsonValue&amp; left, const JsonValue&amp; right) noexcept</code></pre>
+<p>两个数字是否数值相等。</p>
+<ul><li>参数 <code>left</code>：值 A。</li><li>参数 <code>right</code>：值 B。</li><li>返回：相等时 true。</li></ul>
+<h4 id="deepequal方法"><code>DeepEqual</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool DeepEqual(const JsonValue&amp; left, const JsonValue&amp; right)</code></pre>
+<p>语义深比较：对象键序无关、数组有序、数字按数值比较。</p>
+<ul><li>参数 <code>left</code>：值 A。</li><li>参数 <code>right</code>：值 B。</li><li>返回：深度相等时 true。</li></ul>
+<h4 id="insertarrayelement方法"><code>InsertArrayElement</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool InsertArrayElement(JsonValue&amp; array, SizeType index, const JsonValue&amp; value, String&amp; error)</code></pre>
+<p>在数组指定位置插入元素（重建数组：JsonValue 未暴露原位插入）。</p>
+<ul><li>参数 <code>array</code>：目标数组。</li><li>参数 <code>index</code>：插入位置，允许等于长度（追加）。</li><li>参数 <code>value</code>：待插入值。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="removearrayelement方法"><code>RemoveArrayElement</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool RemoveArrayElement(JsonValue&amp; array, SizeType index, String&amp; error)</code></pre>
+<p>删除数组指定下标（重建数组）。</p>
+<ul><li>参数 <code>array</code>：目标数组。</li><li>参数 <code>index</code>：待删除下标（调用方保证合法）。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="addmember方法"><code>AddMember</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool AddMember(JsonValue&amp; parent, const String&amp; token, const JsonValue&amp; value, String&amp; error)</code></pre>
+<p>在父节点的最后一段上执行 add。</p>
+<ul><li>参数 <code>parent</code>：父值（对象或数组）。</li><li>参数 <code>token</code>：最后一段。</li><li>参数 <code>value</code>：待插入值。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="removemember方法"><code>RemoveMember</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool RemoveMember(JsonValue&amp; parent, const String&amp; token, String&amp; error)</code></pre>
+<p>在父节点的最后一段上执行 remove。</p>
+<ul><li>参数 <code>parent</code>：父值（对象或数组）。</li><li>参数 <code>token</code>：最后一段。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="replacemember方法"><code>ReplaceMember</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ReplaceMember(JsonValue&amp; parent, const String&amp; token, const JsonValue&amp; value, String&amp; error)</code></pre>
+<p>在父节点的最后一段上执行 replace（目标必须存在）。</p>
+<ul><li>参数 <code>parent</code>：父值（对象或数组）。</li><li>参数 <code>token</code>：最后一段。</li><li>参数 <code>value</code>：新值。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="descendtoparent方法"><code>DescendToParent</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool DescendToParent(JsonValue&amp; node, const PointerTokens&amp; tokens, SizeType depth, SizeType stopDepth, LeafOperation&amp; leaf, String&amp; error)</code></pre>
+<p>下钻到目标位置的<strong>父节点</strong>，再交给 leaf 处理最后一段。</p>
+<ul><li>参数 <code>node</code>：当前节点。</li><li>参数 <code>tokens</code>：指针分词。</li><li>参数 <code>depth</code>：当前已消费的段数。</li><li>参数 <code>stopDepth</code>：父节点所在的深度（tokens.Count() - 1）。</li><li>参数 <code>leaf</code>：最后一段的处理动作。</li><li>参数 <code>error</code>：失败原因输出。</li><li>类型参数 <code>LeafOperation</code>：形如 bool(JsonValue&amp;) 的可调用对象。</li><li>返回：成功时 true。</li><li>说明：JsonValue 只暴露了 const 的对象成员视图，没有可写的成员引用； 这里用"拷贝子值 → 递归 → 成功后写回"的方式下钻，代价是每层一次 深拷贝（路径长度通常很小），换来的是完全不依赖 const_cast。 失败时上层不会写回，因此半成品只留在临时副本里。</li></ul>
+<h4 id="addat方法"><code>AddAt</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool AddAt(JsonValue&amp; document, const PointerTokens&amp; tokens, const JsonValue&amp; value, String&amp; error)</code></pre>
+<p>在文档的指定位置执行 add。</p>
+<ul><li>参数 <code>document</code>：文档（就地修改）。</li><li>参数 <code>tokens</code>：目标指针分词。</li><li>参数 <code>value</code>：待插入值。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="removeat方法"><code>RemoveAt</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool RemoveAt(JsonValue&amp; document, const PointerTokens&amp; tokens, String&amp; error)</code></pre>
+<p>在文档的指定位置执行 remove。</p>
+<ul><li>参数 <code>document</code>：文档（就地修改）。</li><li>参数 <code>tokens</code>：目标指针分词。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="replaceat方法"><code>ReplaceAt</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ReplaceAt(JsonValue&amp; document, const PointerTokens&amp; tokens, const JsonValue&amp; value, String&amp; error)</code></pre>
+<p>在文档的指定位置执行 replace。</p>
+<ul><li>参数 <code>document</code>：文档（就地修改）。</li><li>参数 <code>tokens</code>：目标指针分词。</li><li>参数 <code>value</code>：新值。</li><li>参数 <code>error</code>：失败原因输出。</li><li>返回：成功时 true。</li></ul>
+<h4 id="tokensequal方法"><code>TokensEqual</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TokensEqual(const PointerTokens&amp; left, const PointerTokens&amp; right)</code></pre>
+<p>两个分词序列是否完全相同。</p>
+<ul><li>参数 <code>left</code>：序列 A。</li><li>参数 <code>right</code>：序列 B。</li><li>返回：相同（含都为空）时 true。</li></ul>
+<h4 id="isproperprefix方法"><code>IsProperPrefix</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsProperPrefix(const PointerTokens&amp; prefix, const PointerTokens&amp; path)</code></pre>
+<p>prefix 是否为 path 的真前缀（按段比较，不受转义写法影响）。</p>
+<ul><li>参数 <code>prefix</code>：候选前缀。</li><li>参数 <code>path</code>：完整路径。</li><li>返回：是严格前缀时 true。</li></ul>
+<h4 id="jsonpatchapplier类型"><code>JsonPatchApplier</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonPatchApplier final {</code></pre>
+<p>RFC 6902 JSON Patch：解析与原子应用。</p>
+<h4 id="jsonpatchappliertryparse方法"><code>JsonPatchApplier::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const JsonValue&amp; patchArray, Collections::List&lt;JsonPatchOperation&gt;&amp; operations, String&amp; error)</code></pre>
+<p>解析 patch 数组（必须是 JSON 数组），逐条校验并填充 operations。</p>
+<ul><li>参数 <code>patchArray</code>：已解析的 patch 文档。</li><li>参数 <code>operations</code>：操作输出；失败时清空。</li><li>参数 <code>error</code>：失败原因输出（成功时为空）。</li><li>返回：全部合法时 true。</li></ul>
+<h4 id="jsonpatchapplierapply方法"><code>JsonPatchApplier::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Apply(JsonValue&amp; document, const Collections::List&lt;JsonPatchOperation&gt;&amp; operations, String&amp; error)</code></pre>
+<p>应用补丁；任一操作失败时 document 保持调用前状态（全部或全不）。</p>
+<ul><li>参数 <code>document</code>：目标文档（就地修改）。</li><li>参数 <code>operations</code>：已解析的操作序列。</li><li>参数 <code>error</code>：失败原因输出（含失败下标，成功时为空）。</li><li>返回：全部成功时 true。</li><li>说明：实现上先把整篇文档深拷贝到 working，在 working 上逐条执行，全部 成功后才 document = working。代价是一次 O(document) 的深拷贝； 换来的好处是失败路径无需回滚逻辑，也不会留下半改状态。</li></ul>
+<h4 id="jsonpatchapplierapply方法"><code>JsonPatchApplier::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Apply(const JsonValue&amp; document, const JsonValue&amp; patchArray, JsonValue&amp; result, String&amp; error)</code></pre>
+<p>便捷入口：解析 patch 数组并应用到 document，结果写入 result。</p>
+<ul><li>参数 <code>document</code>：原始文档（不修改）。</li><li>参数 <code>patchArray</code>：已解析的 patch 文档。</li><li>参数 <code>result</code>：结果输出；失败时与 document 相同。</li><li>参数 <code>error</code>：失败原因输出（成功时为空）。</li><li>返回：成功时 true。</li></ul>
+<h2 id="asl-serialization-jsonpathliteh">ASL/Serialization/JsonPathLite.h</h2>
+<h4 id="jsonpathlite类型"><code>JsonPathLite</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonPathLite final {</code></pre>
+<p>JSONPath 子集求值器。</p>
+<h4 id="jsonpathlitejsonpathlite方法"><code>JsonPathLite::JsonPathLite</code>（方法）</h4>
+<pre><code class="language-cpp">JsonPathLite()</code></pre>
+<p>构造 <code>JsonPathLite</code>：按参数初始化实例。</p>
+<h4 id="jsonpathlitetrygetinteger方法"><code>JsonPathLite::TryGetInteger</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetInteger(StringView document, StringView path, Int64&amp; output)</code></pre>
+<p>按路径取整数。</p>
+<ul><li>参数 <code>document</code>：JSON 文本。</li><li>参数 <code>path</code>：路径（如 $.a.b[0]）。</li><li>参数 <code>output</code>：输出整数。</li><li>返回：路径存在且为整数返回 true。</li></ul>
+<h2 id="asl-serialization-jsonschemah">ASL/Serialization/JsonSchema.h</h2>
+<h4 id="schemaerror类型"><code>SchemaError</code>（类型）</h4>
+<pre><code class="language-cpp">struct SchemaError final {</code></pre>
+<p>一条校验错误。</p>
+<h4 id="schemaerrorinstancepath字段"><code>SchemaError::InstancePath</code>（字段）</h4>
+<pre><code class="language-cpp">String InstancePath</code></pre>
+<p>实例中的位置（JSON Pointer，如 <code>/items/0/name</code>）。</p>
+<h4 id="schemaerrorkeyword字段"><code>SchemaError::Keyword</code>（字段）</h4>
+<pre><code class="language-cpp">String Keyword</code></pre>
+<p>触发错误的关键字（如 <code>type</code>、<code>required</code>）。</p>
+<h4 id="schemaerrormessage字段"><code>SchemaError::Message</code>（字段）</h4>
+<pre><code class="language-cpp">String Message</code></pre>
+<p>人类可读的说明。</p>
+<h4 id="schemavalidationresult类型"><code>SchemaValidationResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct SchemaValidationResult final {</code></pre>
+<p>校验结果。</p>
+<h4 id="schemavalidationresulterrors字段"><code>SchemaValidationResult::Errors</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;SchemaError&gt; Errors</code></pre>
+<p>错误列表；为空表示校验通过。</p>
+<h4 id="schemavalidationresultisvalid方法"><code>SchemaValidationResult::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>是否通过。</p>
+<ul><li>返回：没有错误时 true。</li></ul>
+<h4 id="schemavalidationresultcount方法"><code>SchemaValidationResult::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>错误条数。</p>
+<ul><li>返回：Errors 的长度。</li></ul>
+<h4 id="jsonschema类型"><code>JsonSchema</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonSchema final {</code></pre>
+<p>JSON Schema 校验器。</p>
+<h4 id="jsonschemamaxerrors字段"><code>JsonSchema::MaxErrors</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaxErrors = 64</code></pre>
+<p>校验时的错误上限，超过后不再继续收集。</p>
+<h4 id="jsonschemamaxrefdepth字段"><code>JsonSchema::MaxRefDepth</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Int32 MaxRefDepth = 64</code></pre>
+<p>$ref 嵌套深度上限（防御自引用死循环）。</p>
+<h4 id="jsonschemajsonschema方法"><code>JsonSchema::JsonSchema</code>（方法）</h4>
+<pre><code class="language-cpp">JsonSchema() noexcept</code></pre>
+<p>构造空校验器（尚未编译）。</p>
+<h4 id="jsonschematrycompile方法"><code>JsonSchema::TryCompile</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryCompile(const String&amp; schemaText, JsonSchema&amp; schema, String* errorMessage = nullptr)</code></pre>
+<p>解析 schema 文本。</p>
+<ul><li>参数 <code>schemaText</code>：schema 的 JSON 文本。</li><li>参数 <code>schema</code>：输出。</li><li>参数 <code>errorMessage</code>：可选输出：解析失败的原因。</li><li>返回：成功时 true。</li></ul>
+<h4 id="jsonschemaisready方法"><code>JsonSchema::IsReady</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsReady() const noexcept</code></pre>
+<p>是否已成功编译。</p>
+<ul><li>返回：编译过时 true。</li></ul>
+<h4 id="jsonschemavalidate方法"><code>JsonSchema::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">SchemaValidationResult Validate(const String&amp; instanceText) const</code></pre>
+<p>校验一个 JSON 文本。</p>
+<ul><li>参数 <code>instanceText</code>：待校验的 JSON 文本。</li><li>返回：校验结果；实例本身不是合法 JSON 时返回一条 json 错误。</li></ul>
+<h4 id="jsonschemavalidateelement方法"><code>JsonSchema::ValidateElement</code>（方法）</h4>
+<pre><code class="language-cpp">SchemaValidationResult ValidateElement(const JsonElement&amp; instance) const</code></pre>
+<p>校验一个已解析的 JSON 元素。</p>
+<ul><li>参数 <code>instance</code>：实例值。</li><li>返回：校验结果。</li></ul>
+<h4 id="validatenode方法"><code>ValidateNode</code>（方法）</h4>
+<pre><code class="language-cpp">inline void JsonSchema::ValidateNode(const JsonElement&amp; instance, const JsonElement&amp; schema, const String&amp; path, Int32 depth, SchemaValidationResult&amp; result) const</code></pre>
+<p>函数 <code>ValidateNode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>instance</code>：输入参数 <code>instance</code>。</li><li>参数 <code>schema</code>：输入参数 <code>schema</code>。</li><li>参数 <code>path</code>：输入参数 <code>path</code>。</li><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>参数 <code>result</code>：输入参数 <code>result</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-serialization-jsonserializerh">ASL/Serialization/JsonSerializer.h</h2>
+<h4 id="packfield方法"><code>PackField</code>（方法）</h4>
+<pre><code class="language-cpp">inline JsonValue PackField(const Reflection::FieldInfo&amp; field, const void* pointer)</code></pre>
+<p>把一个字段的值装箱成 JsonValue</p>
+<ul><li>参数 <code>field</code>：其类型与用途由方法签名决定。</li><li>参数 <code>pointer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="unpackfield方法"><code>UnpackField</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool UnpackField(const Reflection::FieldInfo&amp; field, void* pointer, const JsonValue&amp; value)</code></pre>
+<p>把 JsonValue 写回字段；类型不匹配时保持原值并返回 false</p>
+<ul><li>参数 <code>field</code>：其类型与用途由方法签名决定。</li><li>参数 <code>pointer</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="packobject方法"><code>PackObject</code>（方法）</h4>
+<pre><code class="language-cpp">inline JsonValue PackObject(const void* instance, const Reflection::TypeInfo&amp; info)</code></pre>
+<p>结构体 -&gt; JSON 对象（递归）</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>参数 <code>info</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="unpackobject方法"><code>UnpackObject</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool UnpackObject(const JsonValue&amp; json, void* instance, const Reflection::TypeInfo&amp; info)</code></pre>
+<p>JSON 对象 -&gt; 结构体（递归），按字段名匹配</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>参数 <code>info</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tojson方法"><code>ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">inline JsonValue ToJson(const T&amp; object)</code></pre>
+<p>任意类型 -&gt; JsonValue <em> 标量与 String 直接装箱 </em> 已登记的结构体按字段递归 * 其它类型（未登记）返回 null</p>
+<ul><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fromjson方法"><code>FromJson</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool FromJson(const JsonValue&amp; json, T&amp; object)</code></pre>
+<p>JsonValue -&gt; 任意类型；失败返回 false（对象保持原值）</p>
+<ul><li>参数 <code>json</code>：其类型与用途由方法签名决定。</li><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tojsontext方法"><code>ToJsonText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToJsonText(const T&amp; object, bool pretty = false)</code></pre>
+<p>结构体 -&gt; JSON 文本</p>
+<ul><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>参数 <code>pretty</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-serialization-protobufh">ASL/Serialization/Protobuf.h</h2>
+<h4 id="wiretype类型"><code>WireType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class WireType : UInt8 {</code></pre>
+<p>线上类型（wire type）。</p>
+<h4 id="varint枚举值"><code>Varint</code>（枚举值）</h4>
+<pre><code class="language-cpp">Varint = 0</code></pre>
+<p>Varint（int32/int64/uint32/uint64/sint/bool/enum）。</p>
+<h4 id="fixed64枚举值"><code>Fixed64</code>（枚举值）</h4>
+<pre><code class="language-cpp">Fixed64 = 1</code></pre>
+<p>64 位定长（fixed64/sfixed64/double）。</p>
+<h4 id="lengthdelimited枚举值"><code>LengthDelimited</code>（枚举值）</h4>
+<pre><code class="language-cpp">LengthDelimited = 2</code></pre>
+<p>长度界定（string/bytes/嵌套消息/packed repeated）。</p>
+<h4 id="fixed32枚举值"><code>Fixed32</code>（枚举值）</h4>
+<pre><code class="language-cpp">Fixed32 = 5</code></pre>
+<p>32 位定长（fixed32/sfixed32/float）。</p>
+<h4 id="protowriter类型"><code>ProtoWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class ProtoWriter final {</code></pre>
+<p>类型 <code>ProtoWriter</code>：职责与用法见下列公开成员。</p>
+<h4 id="protowriterprotowriter方法"><code>ProtoWriter::ProtoWriter</code>（方法）</h4>
+<pre><code class="language-cpp">ProtoWriter()</code></pre>
+<p>构造 <code>ProtoWriter</code>：按参数初始化实例。</p>
+<h4 id="protowriterwritevarint方法"><code>ProtoWriter::WriteVarint</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteVarint(Collections::List&lt;Byte&gt;&amp; output, UInt64 value)</code></pre>
+<p>写 base-128 varint（LEB128）。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>value</code>：待写值。</li></ul>
+<h4 id="protowriterwritetag方法"><code>ProtoWriter::WriteTag</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteTag(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, WireType wireType)</code></pre>
+<p>写字段 tag（<code>field number &lt;&lt; 3 | wire type</code>）。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号（1 .. 2^29-1）。</li><li>参数 <code>wireType</code>：线上类型。</li></ul>
+<h4 id="protowriterzigzag32方法"><code>ProtoWriter::ZigZag32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ZigZag32(Int32 value) noexcept</code></pre>
+<p>zigzag32 编码（sint32）。</p>
+<ul><li>参数 <code>value</code>：有符号值。</li><li>返回：无符号 zigzag 值。</li></ul>
+<h4 id="protowriterzigzag64方法"><code>ProtoWriter::ZigZag64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ZigZag64(Int64 value) noexcept</code></pre>
+<p>zigzag64 编码（sint64）。</p>
+<ul><li>参数 <code>value</code>：有符号值。</li><li>返回：无符号 zigzag 值。</li></ul>
+<h4 id="protowriterwriteint64field方法"><code>ProtoWriter::WriteInt64Field</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt64Field(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, Int64 value)</code></pre>
+<p>写 varint 字段（int32 按规范符号扩展到 64 位）。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：int64 值（int32 传入时调用方自行扩展）。</li></ul>
+<h4 id="protowriterwritevarintfield方法"><code>ProtoWriter::WriteVarintField</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteVarintField(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, UInt64 value)</code></pre>
+<p>写 uint64 varint 字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：无符号值。</li></ul>
+<h4 id="protowriterwritesint32field方法"><code>ProtoWriter::WriteSInt32Field</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteSInt32Field(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, Int32 value)</code></pre>
+<p>写 sint32（zigzag）字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：有符号值。</li></ul>
+<h4 id="protowriterwritesint64field方法"><code>ProtoWriter::WriteSInt64Field</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteSInt64Field(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, Int64 value)</code></pre>
+<p>写 sint64（zigzag）字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：有符号值。</li></ul>
+<h4 id="protowriterwriteboolfield方法"><code>ProtoWriter::WriteBoolField</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteBoolField(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, bool value)</code></pre>
+<p>写 bool 字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：布尔值。</li></ul>
+<h4 id="protowriterwritefixed32field方法"><code>ProtoWriter::WriteFixed32Field</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteFixed32Field(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, UInt32 value)</code></pre>
+<p>写 fixed32 字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：原始位型（float 可先 memcpy 进来）。</li></ul>
+<h4 id="protowriterwritefixed64field方法"><code>ProtoWriter::WriteFixed64Field</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteFixed64Field(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, UInt64 value)</code></pre>
+<p>写 fixed64 字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：原始位型（double 可先 memcpy 进来）。</li></ul>
+<h4 id="protowriterwritefloatfield方法"><code>ProtoWriter::WriteFloatField</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteFloatField(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, float value)</code></pre>
+<p>写 float 字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：浮点值。</li></ul>
+<h4 id="protowriterwritedoublefield方法"><code>ProtoWriter::WriteDoubleField</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteDoubleField(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, double value)</code></pre>
+<p>写 double 字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：浮点值。</li></ul>
+<h4 id="protowriterwritelengthdelimitedheader方法"><code>ProtoWriter::WriteLengthDelimitedHeader</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteLengthDelimitedHeader(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, SizeType payloadLength)</code></pre>
+<p>写长度界定字段头（tag + 长度 varint），载荷由调用方追加。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>payloadLength</code>：载荷字节数。</li></ul>
+<h4 id="protowriterwritebytesfield方法"><code>ProtoWriter::WriteBytesField</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteBytesField(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, const Byte* data, SizeType length)</code></pre>
+<p>写 bytes 字段。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>data</code>：载荷起点。</li><li>参数 <code>length</code>：载荷字节数。</li></ul>
+<h4 id="protowriterwritestringfield方法"><code>ProtoWriter::WriteStringField</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteStringField(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, const StringView&amp; text)</code></pre>
+<p>写 string 字段（UTF-8）。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>text</code>：字符串。</li></ul>
+<h4 id="protowriterwritepackedvarintfield方法"><code>ProtoWriter::WritePackedVarintField</code>（方法）</h4>
+<pre><code class="language-cpp">static void WritePackedVarintField(Collections::List&lt;Byte&gt;&amp; output, UInt32 fieldNumber, const Collections::List&lt;UInt64&gt;&amp; values)</code></pre>
+<p>写 packed repeated varint 字段（proto3 标量默认）。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>values</code>：标量序列。</li></ul>
+<h4 id="protoreader类型"><code>ProtoReader</code>（类型）</h4>
+<pre><code class="language-cpp">class ProtoReader final {</code></pre>
+<p>类型 <code>ProtoReader</code>：职责与用法见下列公开成员。</p>
+<h4 id="protoreaderprotoreader方法"><code>ProtoReader::ProtoReader</code>（方法）</h4>
+<pre><code class="language-cpp">ProtoReader(const Byte* data, SizeType length) noexcept : data(data) , length(length) , position(0)</code></pre>
+<p>构造读取器（不拷贝数据）。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>length</code>：数据字节数。</li></ul>
+<h4 id="protoreaderiseof方法"><code>ProtoReader::IsEof</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEof() const noexcept</code></pre>
+<p>是否已读完。</p>
+<ul><li>返回：剩余字节数为 0 时 true。</li></ul>
+<h4 id="protoreadergetposition方法"><code>ProtoReader::GetPosition</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetPosition() const noexcept</code></pre>
+<p>当前读取位置。</p>
+<ul><li>返回：字节偏移。</li></ul>
+<h4 id="protoreadertryreadtag方法"><code>ProtoReader::TryReadTag</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadTag(UInt32&amp; fieldNumber, WireType&amp; wireType)</code></pre>
+<p>读一个 tag（字段号 + 线上类型）。</p>
+<ul><li>参数 <code>fieldNumber</code>：输出字段号。</li><li>参数 <code>wireType</code>：输出线上类型。</li><li>返回：是否成功（越界或字段号越界都算失败）。</li></ul>
+<h4 id="protoreadertryreadvarint方法"><code>ProtoReader::TryReadVarint</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadVarint(UInt64&amp; value)</code></pre>
+<p>读 varint。</p>
+<ul><li>参数 <code>value</code>：输出值。</li><li>返回：是否成功。</li></ul>
+<h4 id="protoreadertryreadfixed32方法"><code>ProtoReader::TryReadFixed32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadFixed32(UInt32&amp; value)</code></pre>
+<p>读 4 字节小端。</p>
+<ul><li>参数 <code>value</code>：输出值。</li><li>返回：是否成功。</li></ul>
+<h4 id="protoreadertryreadfixed64方法"><code>ProtoReader::TryReadFixed64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadFixed64(UInt64&amp; value)</code></pre>
+<p>读 8 字节小端。</p>
+<ul><li>参数 <code>value</code>：输出值。</li><li>返回：是否成功。</li></ul>
+<h4 id="protoreadertryreadbytes方法"><code>ProtoReader::TryReadBytes</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBytes(const Byte*&amp; payload, SizeType&amp; payloadLength)</code></pre>
+<p>读长度界定载荷（返回视图，零拷贝）。</p>
+<ul><li>参数 <code>payload</code>：输出载荷视图。</li><li>返回：是否成功。</li></ul>
+<h4 id="protoreaderskipfield方法"><code>ProtoReader::SkipField</code>（方法）</h4>
+<pre><code class="language-cpp">bool SkipField(WireType wireType)</code></pre>
+<p>按线上类型跳过一个字段（解析未知字段用）。</p>
+<ul><li>参数 <code>wireType</code>：线上类型。</li><li>返回：是否成功。</li></ul>
+<h4 id="protoreaderunzigzag32方法"><code>ProtoReader::UnzigZag32</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 UnzigZag32(UInt32 value) noexcept</code></pre>
+<p>zigzag32 解码。</p>
+<ul><li>参数 <code>value</code>：无符号 zigzag 值。</li><li>返回：有符号值。</li></ul>
+<h4 id="protoreaderunzigzag64方法"><code>ProtoReader::UnzigZag64</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 UnzigZag64(UInt64 value) noexcept</code></pre>
+<p>zigzag64 解码。</p>
+<ul><li>参数 <code>value</code>：无符号 zigzag 值。</li><li>返回：有符号值。</li></ul>
+<h4 id="protovalue类型"><code>ProtoValue</code>（类型）</h4>
+<pre><code class="language-cpp">struct ProtoValue {</code></pre>
+<p>字段值的通用变体。</p>
+<h4 id="protovaluetype字段"><code>ProtoValue::Type</code>（字段）</h4>
+<pre><code class="language-cpp">WireType Type = WireType::Varint</code></pre>
+<p>线上类型。</p>
+<h4 id="protovalueinteger字段"><code>ProtoValue::Integer</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Integer</code></pre>
+<p>varint 值（Fixed32/64 存原始位型）。</p>
+<h4 id="protovaluebytes字段"><code>ProtoValue::Bytes</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; Bytes</code></pre>
+<p>长度界定载荷（string / bytes / packed）。</p>
+<h4 id="protovaluemessage字段"><code>ProtoValue::Message</code>（字段）</h4>
+<pre><code class="language-cpp">ProtoMessagePtr Message</code></pre>
+<p>嵌套消息（Type 为 LengthDelimited 且非空时有效）。</p>
+<h4 id="protovalueprotovalue方法"><code>ProtoValue::ProtoValue</code>（方法）</h4>
+<pre><code class="language-cpp">ProtoValue()</code></pre>
+<p>提供 <code>ProtoValue</code> 相关的功能；具体语义见实现。</p>
+<h4 id="protofield类型"><code>ProtoField</code>（类型）</h4>
+<pre><code class="language-cpp">struct ProtoField {</code></pre>
+<p>单个字段的全部出现（proto2 允许 repeated / 非连续出现）。</p>
+<h4 id="protofieldfieldnumber字段"><code>ProtoField::FieldNumber</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FieldNumber</code></pre>
+<p>字段号。</p>
+<h4 id="protofieldvalues字段"><code>ProtoField::Values</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ProtoValue&gt; Values</code></pre>
+<p>按出现顺序排列的值。</p>
+<h4 id="protomessage类型"><code>ProtoMessage</code>（类型）</h4>
+<pre><code class="language-cpp">class ProtoMessage final {</code></pre>
+<p>类型 <code>ProtoMessage</code>：职责与用法见下列公开成员。</p>
+<h4 id="protomessagemaxdepth字段"><code>ProtoMessage::MaxDepth</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaxDepth = 64</code></pre>
+<p>最大嵌套深度（防构造流撑爆栈）。</p>
+<h4 id="protomessagemaxvaluesperfield字段"><code>ProtoMessage::MaxValuesPerField</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaxValuesPerField = 1000000</code></pre>
+<p>单字段重复出现的上限。</p>
+<h4 id="protomessageprotomessage方法"><code>ProtoMessage::ProtoMessage</code>（方法）</h4>
+<pre><code class="language-cpp">ProtoMessage()</code></pre>
+<p>提供 <code>ProtoMessage</code> 相关的功能；具体语义见实现。</p>
+<h4 id="protomessagefindoraddfield方法"><code>ProtoMessage::FindOrAddField</code>（方法）</h4>
+<pre><code class="language-cpp">ProtoField* FindOrAddField(UInt32 fieldNumber)</code></pre>
+<p>按字段号找字段（不存在则追加）。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>返回：字段条目指针。</li></ul>
+<h4 id="protomessagefindfield方法"><code>ProtoMessage::FindField</code>（方法）</h4>
+<pre><code class="language-cpp">const ProtoField* FindField(UInt32 fieldNumber) const noexcept</code></pre>
+<p>按字段号找字段。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>返回：字段条目指针；不存在返回 nullptr。</li></ul>
+<h4 id="protomessageaddvarint方法"><code>ProtoMessage::AddVarint</code>（方法）</h4>
+<pre><code class="language-cpp">void AddVarint(UInt32 fieldNumber, UInt64 value)</code></pre>
+<p>追加 varint 值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：值。</li></ul>
+<h4 id="protomessageaddfixed32方法"><code>ProtoMessage::AddFixed32</code>（方法）</h4>
+<pre><code class="language-cpp">void AddFixed32(UInt32 fieldNumber, UInt32 bits)</code></pre>
+<p>追加 32 位定长值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>bits</code>：原始位型。</li></ul>
+<h4 id="protomessageaddfixed64方法"><code>ProtoMessage::AddFixed64</code>（方法）</h4>
+<pre><code class="language-cpp">void AddFixed64(UInt32 fieldNumber, UInt64 bits)</code></pre>
+<p>追加 64 位定长值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>bits</code>：原始位型。</li></ul>
+<h4 id="protomessageaddbytes方法"><code>ProtoMessage::AddBytes</code>（方法）</h4>
+<pre><code class="language-cpp">void AddBytes(UInt32 fieldNumber, const Byte* data, SizeType length)</code></pre>
+<p>追加 bytes 值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>data</code>：载荷起点。</li><li>参数 <code>length</code>：载荷字节数。</li></ul>
+<h4 id="protomessageaddstring方法"><code>ProtoMessage::AddString</code>（方法）</h4>
+<pre><code class="language-cpp">void AddString(UInt32 fieldNumber, const StringView&amp; text)</code></pre>
+<p>追加 string 值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>text</code>：UTF-8 文本。</li></ul>
+<h4 id="protomessageaddfloat方法"><code>ProtoMessage::AddFloat</code>（方法）</h4>
+<pre><code class="language-cpp">void AddFloat(UInt32 fieldNumber, float value)</code></pre>
+<p>追加 float 值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：浮点值。</li></ul>
+<h4 id="protomessageadddouble方法"><code>ProtoMessage::AddDouble</code>（方法）</h4>
+<pre><code class="language-cpp">void AddDouble(UInt32 fieldNumber, double value)</code></pre>
+<p>追加 double 值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：浮点值。</li></ul>
+<h4 id="protomessageaddsint32方法"><code>ProtoMessage::AddSInt32</code>（方法）</h4>
+<pre><code class="language-cpp">void AddSInt32(UInt32 fieldNumber, Int32 value)</code></pre>
+<p>追加 sint32（zigzag）值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：有符号值。</li></ul>
+<h4 id="protomessageaddsint64方法"><code>ProtoMessage::AddSInt64</code>（方法）</h4>
+<pre><code class="language-cpp">void AddSInt64(UInt32 fieldNumber, Int64 value)</code></pre>
+<p>追加 sint64（zigzag）值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：有符号值。</li></ul>
+<h4 id="protomessageaddmessage方法"><code>ProtoMessage::AddMessage</code>（方法）</h4>
+<pre><code class="language-cpp">void AddMessage(UInt32 fieldNumber, ProtoMessagePtr&amp;&amp; message)</code></pre>
+<p>追加嵌套消息（接管所有权）。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>message</code>：嵌套消息句柄。</li></ul>
+<h4 id="protomessagefieldcount方法"><code>ProtoMessage::FieldCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FieldCount() const noexcept</code></pre>
+<p>字段条目数量。</p>
+<ul><li>返回：不同字段号的个数。</li></ul>
+<h4 id="protomessagegetfieldat方法"><code>ProtoMessage::GetFieldAt</code>（方法）</h4>
+<pre><code class="language-cpp">const ProtoField* GetFieldAt(SizeType index) const noexcept</code></pre>
+<p>按下标取字段（保持首次出现顺序）。</p>
+<ul><li>参数 <code>index</code>：下标。</li><li>返回：字段条目指针。</li></ul>
+<h4 id="protomessagevaluecount方法"><code>ProtoMessage::ValueCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ValueCount(UInt32 fieldNumber) const noexcept</code></pre>
+<p>某字段的出现次数。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>返回：值个数。</li></ul>
+<h4 id="protomessagetrygetvarint方法"><code>ProtoMessage::TryGetVarint</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetVarint(UInt32 fieldNumber, UInt64&amp; value, SizeType occurrence = 0) const noexcept</code></pre>
+<p>取 varint 值的第 occurrence 次出现。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>value</code>：输出值。</li><li>参数 <code>occurrence</code>：出现序号（默认 0）。</li><li>返回：类型匹配且存在时 true。</li></ul>
+<h4 id="protomessagetrygetbytes方法"><code>ProtoMessage::TryGetBytes</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetBytes(UInt32 fieldNumber, Collections::List&lt;Byte&gt;&amp; output, SizeType occurrence = 0) const</code></pre>
+<p>取 bytes 值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>output</code>：输出字节。</li><li>参数 <code>occurrence</code>：出现序号。</li><li>返回：是否成功。</li></ul>
+<h4 id="protomessagetrygetstring方法"><code>ProtoMessage::TryGetString</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetString(UInt32 fieldNumber, String&amp; output, SizeType occurrence = 0) const</code></pre>
+<p>取 string 值。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>output</code>：输出文本。</li><li>参数 <code>occurrence</code>：出现序号。</li><li>返回：是否成功。</li></ul>
+<h4 id="protomessagetrygetmessage方法"><code>ProtoMessage::TryGetMessage</code>（方法）</h4>
+<pre><code class="language-cpp">const ProtoMessage* TryGetMessage(UInt32 fieldNumber, SizeType occurrence = 0) const noexcept</code></pre>
+<p>取嵌套消息。</p>
+<ul><li>参数 <code>fieldNumber</code>：字段号。</li><li>参数 <code>occurrence</code>：出现序号。</li><li>返回：消息指针；类型不符或不存在返回 nullptr。</li></ul>
+<h4 id="protomessageencode方法"><code>ProtoMessage::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; Encode() const</code></pre>
+<p>编码为线上格式字节。</p>
+<ul><li>返回：编码结果。</li></ul>
+<h4 id="protomessageencodeto方法"><code>ProtoMessage::EncodeTo</code>（方法）</h4>
+<pre><code class="language-cpp">void EncodeTo(Collections::List&lt;Byte&gt;&amp; output) const</code></pre>
+<p>编码到指定缓冲（嵌套消息复用同一缓冲，减少拷贝）。</p>
+<ul><li>参数 <code>output</code>：输出缓冲。</li></ul>
+<h4 id="protomessagetrydecode方法"><code>ProtoMessage::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const Byte* data, SizeType length, ProtoMessage&amp; output)</code></pre>
+<p>从线上格式解码。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>length</code>：数据字节数。</li><li>参数 <code>output</code>：输出消息；失败时不修改。</li><li>返回：格式非法 / 超深度时 false。</li></ul>
+<h4 id="protomessagetrydecode方法"><code>ProtoMessage::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const Byte* data, SizeType length, ProtoMessagePtr&amp; restored)</code></pre>
+<p>从线上格式解码到新消息。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>length</code>：数据字节数。</li><li>参数 <code>restored</code>：输出消息句柄；失败时不修改。</li><li>返回：是否成功。</li></ul>
+<h4 id="protopacked类型"><code>ProtoPacked</code>（类型）</h4>
+<pre><code class="language-cpp">class ProtoPacked final {</code></pre>
+<p>类型 <code>ProtoPacked</code>：职责与用法见下列公开成员。</p>
+<h4 id="protopackedprotopacked方法"><code>ProtoPacked::ProtoPacked</code>（方法）</h4>
+<pre><code class="language-cpp">ProtoPacked()</code></pre>
+<p>构造 <code>ProtoPacked</code>：按参数初始化实例。</p>
+<h4 id="protopackedtryreadvarints方法"><code>ProtoPacked::TryReadVarints</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadVarints(const Byte* payload, SizeType length, Collections::List&lt;UInt64&gt;&amp; values)</code></pre>
+<p>把 packed varint 载荷拆成标量序列。</p>
+<ul><li>参数 <code>payload</code>：载荷起点。</li><li>参数 <code>length</code>：载荷字节数。</li><li>参数 <code>values</code>：输出标量序列。</li><li>返回：是否成功。</li></ul>
+<h4 id="protopackedtryreadfixed32s方法"><code>ProtoPacked::TryReadFixed32s</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadFixed32s(const Byte* payload, SizeType length, Collections::List&lt;UInt32&gt;&amp; values)</code></pre>
+<p>把 packed fixed32 载荷拆成标量序列。</p>
+<ul><li>参数 <code>payload</code>：载荷起点。</li><li>参数 <code>length</code>：载荷字节数。</li><li>参数 <code>values</code>：输出标量序列。</li><li>返回：长度为 4 的倍数时 true。</li></ul>
+<h4 id="protopackedtryreadfixed64s方法"><code>ProtoPacked::TryReadFixed64s</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadFixed64s(const Byte* payload, SizeType length, Collections::List&lt;UInt64&gt;&amp; values)</code></pre>
+<p>把 packed fixed64 载荷拆成标量序列。</p>
+<ul><li>参数 <code>payload</code>：载荷起点。</li><li>参数 <code>length</code>：载荷字节数。</li><li>参数 <code>values</code>：输出标量序列。</li><li>返回：长度为 8 的倍数时 true。</li></ul>
+<h2 id="asl-serialization-utf8jsonreaderh">ASL/Serialization/Utf8JsonReader.h</h2>
+<h4 id="jsontokentype类型"><code>JsonTokenType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class JsonTokenType : UInt8 {</code></pre>
+<p>token 类型（与 .NET 的 JsonTokenType 对齐）</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="startobject枚举值"><code>StartObject</code>（枚举值）</h4>
+<pre><code class="language-cpp">StartObject = 1</code></pre>
+<p>枚举值 <code>StartObject</code>。</p>
+<h4 id="endobject枚举值"><code>EndObject</code>（枚举值）</h4>
+<pre><code class="language-cpp">EndObject = 2</code></pre>
+<p>枚举值 <code>EndObject</code>。</p>
+<h4 id="startarray枚举值"><code>StartArray</code>（枚举值）</h4>
+<pre><code class="language-cpp">StartArray = 3</code></pre>
+<p>枚举值 <code>StartArray</code>。</p>
+<h4 id="endarray枚举值"><code>EndArray</code>（枚举值）</h4>
+<pre><code class="language-cpp">EndArray = 4</code></pre>
+<p>枚举值 <code>EndArray</code>。</p>
+<h4 id="propertyname枚举值"><code>PropertyName</code>（枚举值）</h4>
+<pre><code class="language-cpp">PropertyName = 5</code></pre>
+<p>枚举值 <code>PropertyName</code>。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String = 6</code></pre>
+<p>枚举值 <code>String</code>。</p>
+<h4 id="number枚举值"><code>Number</code>（枚举值）</h4>
+<pre><code class="language-cpp">Number = 7</code></pre>
+<p>枚举值 <code>Number</code>。</p>
+<h4 id="true枚举值"><code>True</code>（枚举值）</h4>
+<pre><code class="language-cpp">True = 8</code></pre>
+<p>枚举值 <code>True</code>。</p>
+<h4 id="false枚举值"><code>False</code>（枚举值）</h4>
+<pre><code class="language-cpp">False = 9</code></pre>
+<p>枚举值 <code>False</code>。</p>
+<h4 id="null枚举值"><code>Null</code>（枚举值）</h4>
+<pre><code class="language-cpp">Null = 10</code></pre>
+<p>枚举值 <code>Null</code>。</p>
+<h4 id="jsonreaderoptions类型"><code>JsonReaderOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct JsonReaderOptions {</code></pre>
+<p>类型 <code>JsonReaderOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonreaderoptionscommenthandling字段"><code>JsonReaderOptions::CommentHandling</code>（字段）</h4>
+<pre><code class="language-cpp">JsonCommentHandling CommentHandling = JsonCommentHandling::Disallow</code></pre>
+<p>保存 <code>CommentHandling</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonreaderoptionsallowtrailingcommas字段"><code>JsonReaderOptions::AllowTrailingCommas</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowTrailingCommas = false</code></pre>
+<p>保存 <code>AllowTrailingCommas</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonreaderoptionsmaxdepth字段"><code>JsonReaderOptions::MaxDepth</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxDepth = 64</code></pre>
+<p>嵌套深度上限：防止恶意的 "[[[[..." 把栈撑爆（.NET 默认 64）</p>
+<h4 id="utf8jsonreader类型"><code>Utf8JsonReader</code>（类型）</h4>
+<pre><code class="language-cpp">class Utf8JsonReader {</code></pre>
+<p>类型 <code>Utf8JsonReader</code>：职责与用法见下列公开成员。</p>
+<h4 id="utf8jsonreaderutf8jsonreader方法"><code>Utf8JsonReader::Utf8JsonReader</code>（方法）</h4>
+<pre><code class="language-cpp">Utf8JsonReader(const Byte* data, SizeType length, JsonReaderOptions options = JsonReaderOptions()) : data(data) , length(length) , options(options)</code></pre>
+<p>构造 <code>Utf8JsonReader</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>data</code>：输入参数 <code>data</code>。</li><li>参数 <code>length</code>：输入参数 <code>length</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li></ul>
+<h4 id="utf8jsonreaderutf8jsonreader方法"><code>Utf8JsonReader::Utf8JsonReader</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Utf8JsonReader(const String&amp; text, JsonReaderOptions options = JsonReaderOptions()) : ownedText(text) , data(reinterpret_cast&lt;const Byte*&gt;(ownedText.Data())) , length(ownedText.Length()) , options(options)</code></pre>
+<p>从 UTF-8 字符串构造（String / U8String 就是 UTF-8 字节串） 这里刻意<strong>持有一份 String</strong>，而不是只记 text.Data() 裸指针： 调用方很自然地会写 <code>Utf8JsonReader reader(writer.ToText())</code> 或 <code>Utf8JsonReader reader(String("..."))</code>，源是临时量，分号之后缓冲 就失效了，后面每次 Read 都是 use-after-free（而且低优化级别下 常常"看起来正常"，极难查）。String 是引用计数缓冲，拷贝一次只是 一次原子增引用，不复制字符。 已有稳定缓冲、想完全零拷贝时用上面的 (Byte*, SizeType) 构造。</p>
+<h4 id="utf8jsonreaderreset方法"><code>Utf8JsonReader::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(const Byte* newData, SizeType newLength) noexcept</code></pre>
+<p>复用同一个读取器解析下一份文档</p>
+<ul><li>参数 <code>newData</code>：其类型与用途由方法签名决定。</li><li>参数 <code>newLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreaderreset方法"><code>Utf8JsonReader::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(const String&amp; text) noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreaderread方法"><code>Utf8JsonReader::Read</code>（方法）</h4>
+<pre><code class="language-cpp">bool Read()</code></pre>
+<p>前进一个 token。返回 false 表示已到末尾<strong>或</strong>出错（用 HasError 区分）。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreaderskip方法"><code>Utf8JsonReader::Skip</code>（方法）</h4>
+<pre><code class="language-cpp">bool Skip()</code></pre>
+<p>跳过当前值（含它的整个子树）。当前 token 不是容器时什么都不做。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreadertokentype方法"><code>Utf8JsonReader::TokenType</code>（方法）</h4>
+<pre><code class="language-cpp">JsonTokenType TokenType() const noexcept</code></pre>
+<p>函数 <code>TokenType</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreadertokenstartindex方法"><code>Utf8JsonReader::TokenStartIndex</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TokenStartIndex() const noexcept</code></pre>
+<p>token 在输入里的起始字节偏移（字符串/属性名从引号算起）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreaderbytesconsumed方法"><code>Utf8JsonReader::BytesConsumed</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BytesConsumed() const noexcept</code></pre>
+<p>已经消费的字节数（token 之后的空白不算）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreadercurrentdepth方法"><code>Utf8JsonReader::CurrentDepth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CurrentDepth() const noexcept</code></pre>
+<p>当前 token 所在深度（StartObject 之后为 1；EndObject 仍是该容器深度）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreaderhasvalue方法"><code>Utf8JsonReader::HasValue</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasValue() const noexcept</code></pre>
+<p>token 是否带可读值（PropertyName / String / Number / True / False / Null）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreadervaluespan方法"><code>Utf8JsonReader::ValueSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const Byte&gt; ValueSpan() const noexcept</code></pre>
+<p>原始字节区间：字符串包含引号与转义序列，数字/字面量是原文。 与 .NET 一样是"输入里的原文"，不做反转义。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreadergetstring方法"><code>Utf8JsonReader::GetString</code>（方法）</h4>
+<pre><code class="language-cpp">String GetString() const</code></pre>
+<p>解转义后的字符串（UTF-8）。 对 PropertyName / String / Number 有效；其它 token 返回空串。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreadertrygetint32方法"><code>Utf8JsonReader::TryGetInt32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetInt32(Int32&amp; value) const noexcept</code></pre>
+<p>函数 <code>TryGetInt32</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreadertrygetint64方法"><code>Utf8JsonReader::TryGetInt64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetInt64(Int64&amp; value) const noexcept</code></pre>
+<p>函数 <code>TryGetInt64</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreadertrygetuint64方法"><code>Utf8JsonReader::TryGetUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetUInt64(UInt64&amp; value) const noexcept</code></pre>
+<p>函数 <code>TryGetUInt64</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreadertrygetdouble方法"><code>Utf8JsonReader::TryGetDouble</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetDouble(double&amp; value) const noexcept</code></pre>
+<p>函数 <code>TryGetDouble</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreadergetboolean方法"><code>Utf8JsonReader::GetBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">bool GetBoolean() const noexcept</code></pre>
+<p>函数 <code>GetBoolean</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreaderisnull方法"><code>Utf8JsonReader::IsNull</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNull() const noexcept</code></pre>
+<p>当前 token 是不是 null（比 GetString().IsEmpty() 可靠： 空字符串 "" 与 null 是两回事）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="utf8jsonreaderhaserror方法"><code>Utf8JsonReader::HasError</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasError() const noexcept</code></pre>
+<p>函数 <code>HasError</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreadererrormessage方法"><code>Utf8JsonReader::ErrorMessage</code>（方法）</h4>
+<pre><code class="language-cpp">String ErrorMessage() const</code></pre>
+<p>函数 <code>ErrorMessage</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonreadererroroffset方法"><code>Utf8JsonReader::ErrorOffset</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ErrorOffset() const noexcept</code></pre>
+<p>函数 <code>ErrorOffset</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h2 id="asl-serialization-utf8jsonwriterh">ASL/Serialization/Utf8JsonWriter.h</h2>
+<h4 id="utf8jsonwriter类型"><code>Utf8JsonWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class Utf8JsonWriter {</code></pre>
+<p>类型 <code>Utf8JsonWriter</code>：职责与用法见下列公开成员。</p>
+<h4 id="utf8jsonwriterutf8jsonwriter方法"><code>Utf8JsonWriter::Utf8JsonWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Utf8JsonWriter(bool indented = false) : destination(nullptr) , writeIndented(indented)</code></pre>
+<p>纯内存模式：结果用 ToText() / WrittenBytes() 取</p>
+<ul><li>参数 <code>indented</code>：是否美化输出；<code>true</code> 时每个值前插入换行与 2×depth 个空格，默认 <code>false</code> 输出紧凑形式。</li><li>说明：写入过程始终校验状态机（属性名须在对象内、每个名后须跟值、闭合符须匹配），违例抛 <code>InvalidOperationException</code>。与 .NET 的 <code>JsonWriterOptions.SkipValidation</code> 不同，这里没有关闭校验的开关：跳过校验虽能减少分支、略微提升吞吐，代价是可能静默产出非法 JSON 且错误延后到消费端才暴露。</li></ul>
+<h4 id="utf8jsonwriterutf8jsonwriter方法"><code>Utf8JsonWriter::Utf8JsonWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Utf8JsonWriter(IO::Stream&amp; output, bool indented = false) : destination(&amp;output) , writeIndented(indented)</code></pre>
+<p>流模式：Flush() 把缓冲写进流</p>
+<ul><li>参数 <code>output</code>：目标流，以引用保存，须在写出器使用期间保持有效；<code>Flush</code> 成功后缓冲被清空。</li><li>参数 <code>indented</code>：是否美化输出；仅影响换行与缩进字节，不改变 JSON 语义。</li><li>说明：与纯内存模式共用同一状态机和校验规则；未调用 <code>Flush</code> 前数据仅在内存缓冲中。</li></ul>
+<h4 id="utf8jsonwriterwritestartobject方法"><code>Utf8JsonWriter::WriteStartObject</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartObject()</code></pre>
+<p>开始对象作用域：先处理值前分隔再写 <code>{</code> 并入栈，随后用 <code>WritePropertyName</code> 写字段。</p>
+<ul><li>说明：对象内不允许直接写值，否则 <code>BeforeValue</code> 抛异常；必须用 <code>WriteEndObject</code> 闭合。</li></ul>
+<h4 id="utf8jsonwriterwriteendobject方法"><code>Utf8JsonWriter::WriteEndObject</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteEndObject()</code></pre>
+<p>函数 <code>WriteEndObject</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="utf8jsonwriterwritestartarray方法"><code>Utf8JsonWriter::WriteStartArray</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartArray()</code></pre>
+<p>开始数组作用域：先处理值前分隔再写 <code>[</code> 并入栈，数组内可直接连续写值。</p>
+<ul><li>说明：数组元素由逗号分隔，逗号由 <code>BeforeValue</code> 依据 <code>itemCount</code> 自动插入；须用 <code>WriteEndArray</code> 闭合。</li></ul>
+<h4 id="utf8jsonwriterwriteendarray方法"><code>Utf8JsonWriter::WriteEndArray</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteEndArray()</code></pre>
+<p>闭合当前数组作用域：校验栈顶确为数组且无挂起属性名，按需缩进后写 <code>]</code> 出栈。</p>
+<ul><li>说明：作用域类型不匹配或存在未写值的属性名时抛 <code>InvalidOperationException</code>。</li></ul>
+<h4 id="utf8jsonwriterwritestartobject方法"><code>Utf8JsonWriter::WriteStartObject</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartObject(const String&amp; name)</code></pre>
+<p>先写属性名再开始对象，等价于依次调用 <code>WritePropertyName(name)</code> 与 <code>WriteStartObject()</code>。</p>
+<ul><li>参数 <code>name</code>：属性名，仅可在对象作用域内写；按 JSON 规则转义，重复名不去重。</li></ul>
+<h4 id="utf8jsonwriterwritestartarray方法"><code>Utf8JsonWriter::WriteStartArray</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartArray(const String&amp; name)</code></pre>
+<p>先写属性名再开始数组，等价于依次调用 <code>WritePropertyName(name)</code> 与 <code>WriteStartArray()</code>。</p>
+<ul><li>参数 <code>name</code>：属性名，仅可在对象作用域内写；按 JSON 规则转义。</li></ul>
+<h4 id="utf8jsonwriterwritepropertyname方法"><code>Utf8JsonWriter::WritePropertyName</code>（方法）</h4>
+<pre><code class="language-cpp">void WritePropertyName(const char* name)</code></pre>
+<p>写属性名；下一个值会直接跟在这个冒号后面（不加逗号）。 有 const char* 重载是刻意的：<code>WritePropertyName("id")</code> 不该为了一个 字面量去构造 String（一次分配 + 一次拷贝）。写 6 万条记录时， 光这一项就占了端到端耗时的大头。</p>
+<ul><li>参数 <code>name</code>：以空字符结尾的属性名；传 <code>nullptr</code> 按空串处理，内容只在本次调用内被读取。</li><li>说明：写完后 <code>pendingName</code> 置位，下一个值不加逗号直接跟在冒号后；连续写名或就此闭合容器会抛异常。</li></ul>
+<h4 id="utf8jsonwriterwritepropertyname方法"><code>Utf8JsonWriter::WritePropertyName</code>（方法）</h4>
+<pre><code class="language-cpp">void WritePropertyName(const String&amp; name)</code></pre>
+<p>以 <code>String</code> 形式写属性名，语义与 <code>const char*</code> 重载一致。</p>
+<ul><li>参数 <code>name</code>：属性名，按内容长度写出并转义；允许空串。</li><li>说明：与 const char* 重载共用底层状态处理，仅省去调用方自行构造字符串的步骤。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const char* name, const String&amp; value)</code></pre>
+<p>写一个字符串属性：先写属性名，再写字符串值，整体等价于两次独立调用。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效；传 <code>nullptr</code> 按空串处理。</li><li>参数 <code>value</code>：字符串值，按 JSON 规则转义；非 ASCII 字节原样输出为 UTF-8。</li><li>说明：属性名与值各触发一次状态机，值写入时消费 <code>pendingName</code>。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const char* name, const char* value)</code></pre>
+<p>写字符串属性，值与名都用 C 字符串，避免为字面量构造 <code>String</code>。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效；传 <code>nullptr</code> 按空串处理。</li><li>参数 <code>value</code>：以空字符结尾的字符串值；<code>nullptr</code> 按空串写入。</li><li>说明：值必须经 <code>WriteString</code> 写出以消费 <code>pendingName</code>，否则下一个属性名会因"已有名未写值"而抛异常。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const char* name, Int32 value)</code></pre>
+<p>写一个 32 位整数属性。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li><li>参数 <code>value</code>：整数值，按十进制写入，可为负数。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const char* name, Int64 value)</code></pre>
+<p>写一个 64 位整数属性，覆盖 <code>Int64</code> 全范围。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li><li>参数 <code>value</code>：整数值，按十进制写出，可为负数。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const char* name, UInt64 value)</code></pre>
+<p>写一个无符号 64 位整数属性，用于超过 <code>Int64</code> 上限的计数或位模式。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li><li>参数 <code>value</code>：无符号整数值，按十进制写出。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const char* name, double value)</code></pre>
+<p>写一个双精度浮点属性，NaN 与无穷大写成 <code>null</code>，其余按无损往返格式输出。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li><li>参数 <code>value</code>：浮点值；整数值写成整数形式，其余用 <code>%.17g</code> 保证往返精度。</li></ul>
+<h4 id="utf8jsonwriterwriteboolean方法"><code>Utf8JsonWriter::WriteBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBoolean(const char* name, bool value)</code></pre>
+<p>写一个布尔属性，输出 JSON 字面量 <code>true</code> 或 <code>false</code>。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li><li>参数 <code>value</code>：布尔值，决定写出的字面量。</li></ul>
+<h4 id="utf8jsonwriterwritenull方法"><code>Utf8JsonWriter::WriteNull</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNull(const char* name)</code></pre>
+<p>写一个值为 <code>null</code> 的属性。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li></ul>
+<h4 id="utf8jsonwriterwritestartobject方法"><code>Utf8JsonWriter::WriteStartObject</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartObject(const char* name)</code></pre>
+<p>写属性名并开始对象值，C 字符串版本省去构造 <code>String</code>。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效；<code>nullptr</code> 按空串处理。</li><li>说明：等价于先 <code>WritePropertyName</code> 再 <code>WriteStartObject</code>，须以 <code>WriteEndObject</code> 闭合。</li></ul>
+<h4 id="utf8jsonwriterwritestartarray方法"><code>Utf8JsonWriter::WriteStartArray</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartArray(const char* name)</code></pre>
+<p>写属性名并开始数组值，C 字符串版本省去构造 <code>String</code>。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效；<code>nullptr</code> 按空串处理。</li><li>说明：等价于先 <code>WritePropertyName</code> 再 <code>WriteStartArray</code>，须以 <code>WriteEndArray</code> 闭合。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const String&amp; name, const String&amp; value)</code></pre>
+<p>用 <code>String</code> 形式的名和值写一个字符串属性。</p>
+<ul><li>参数 <code>name</code>：属性名，按内容长度写出并转义；仅在对象作用域内有效。</li><li>参数 <code>value</code>：字符串值，非 ASCII 字节原样输出为 UTF-8，不转成 <code>\uXXXX</code>。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const String&amp; name, Int32 value)</code></pre>
+<p>用 <code>String</code> 属性名写 32 位整数值。</p>
+<ul><li>参数 <code>name</code>：属性名，按内容长度转义后写出；仅在对象作用域内有效。</li><li>参数 <code>value</code>：整数值，按十进制写出，可为负数。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const String&amp; name, UInt64 value)</code></pre>
+<p>用 <code>String</code> 属性名写无符号 64 位整数值。</p>
+<ul><li>参数 <code>name</code>：属性名，按内容长度转义后写出；仅在对象作用域内有效。</li><li>参数 <code>value</code>：无符号整数值，按十进制写出。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const String&amp; name, Int64 value)</code></pre>
+<p>用 <code>String</code> 属性名写 64 位整数值。</p>
+<ul><li>参数 <code>name</code>：属性名，按内容长度转义后写出；仅在对象作用域内有效。</li><li>参数 <code>value</code>：整数值，覆盖 <code>Int64</code> 全范围。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const String&amp; name, double value)</code></pre>
+<p>用 <code>String</code> 属性名写双精度浮点值，NaN 与无穷大写成 <code>null</code>。</p>
+<ul><li>参数 <code>name</code>：属性名，按内容长度转义后写出；仅在对象作用域内有效。</li><li>参数 <code>value</code>：浮点值；整数值写成整数形式，其余用 <code>%.17g</code> 保证无损往返。</li></ul>
+<h4 id="utf8jsonwriterwriteboolean方法"><code>Utf8JsonWriter::WriteBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBoolean(const String&amp; name, bool value)</code></pre>
+<p>用 <code>String</code> 属性名写布尔值。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li><li>参数 <code>value</code>：布尔值，写出 <code>true</code> 或 <code>false</code> 字面量。</li></ul>
+<h4 id="utf8jsonwriterwritenull方法"><code>Utf8JsonWriter::WriteNull</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNull(const String&amp; name)</code></pre>
+<p>用 <code>String</code> 属性名写值为 <code>null</code> 的属性。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const String&amp; value)</code></pre>
+<p>写字符串值：先经 <code>BeforeValue</code> 处理分隔，再追加转义后的内容。</p>
+<ul><li>参数 <code>value</code>：字符串值；仅转义引号、反斜杠及 <code>0x20</code> 以下控制字符，非 ASCII 字节原样输出为 UTF-8。</li><li>说明：按连续无需转义的区间批量追加，普通文本一次 <code>memcpy</code> 完成，不逐字节写入。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const char* value)</code></pre>
+<p>用 C 字符串写字符串值，字面量无需先构造 <code>String</code>。</p>
+<ul><li>参数 <code>value</code>：以空字符结尾的字符串；传 <code>nullptr</code> 按空串写入。</li><li>说明：仍经 <code>BeforeValue</code> 消费 <code>pendingName</code>，转义规则与 <code>String</code> 版本一致。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(Int32 value)</code></pre>
+<p>写 32 位整数值，作为数组元素或对象中属性名后的值。</p>
+<ul><li>参数 <code>value</code>：整数值，按 <code>%d</code> 十进制写出，可为负数。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(Int64 value)</code></pre>
+<p>写 64 位整数值，按 <code>%lld</code> 格式化以支持完整范围。</p>
+<ul><li>参数 <code>value</code>：整数值，覆盖 <code>Int64</code> 全范围。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(UInt64 value)</code></pre>
+<p>写无符号 64 位整数值，按 <code>%llu</code> 格式化。</p>
+<ul><li>参数 <code>value</code>：无符号整数值，不会输出负号。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(double value)</code></pre>
+<p>写双精度浮点值：NaN 与无穷大写成 <code>null</code>，其余走最短往返格式。</p>
+<ul><li>参数 <code>value</code>：浮点值；值为整数且在安全范围内时写成整数形式，避免 <code>1.0000000000000001</code> 这类冗余。</li><li>说明：非整数用 <code>%.17g</code> 保证二进制往返无损；NaN/Infinity 写 <code>null</code> 因为 JSON 无对应字面量。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(float value)</code></pre>
+<p>写单精度浮点值，先提升为 <code>double</code> 再复用双精度格式化路径。</p>
+<ul><li>参数 <code>value</code>：单精度浮点值；提升到双精度不改变其数值，故输出与直接写该 double 一致。</li></ul>
+<h4 id="utf8jsonwriterwriteboolean方法"><code>Utf8JsonWriter::WriteBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBoolean(bool value)</code></pre>
+<p>写布尔值，输出 JSON 字面量 <code>true</code> 或 <code>false</code>。</p>
+<ul><li>参数 <code>value</code>：布尔值，决定写出的字面量。</li></ul>
+<h4 id="utf8jsonwriterwritenull方法"><code>Utf8JsonWriter::WriteNull</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNull()</code></pre>
+<p>写 JSON 字面量 <code>null</code>，表示空值。</p>
+<ul><li>说明：与布尔、数值一样先经 <code>BeforeValue</code>，保证数组中元素间自动补逗号。</li></ul>
+<h4 id="utf8jsonwriterwritebase64string方法"><code>Utf8JsonWriter::WriteBase64String</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBase64String(const Byte* data, SizeType count)</code></pre>
+<p>写成 Base64 字符串（对应 JsonSerializer 的 byte[] 约定）</p>
+<ul><li>参数 <code>data</code>：待编码字节缓冲；可与 <code>count</code> 同为 0 或空指针表示空数组。</li><li>参数 <code>count</code>：缓冲中的字节数；<code>data</code> 为空指针时须为 0。</li><li>说明：先按编码上限预留空间再按实际长度收窄；若编码未完成则回滚，只保留空引号对。</li></ul>
+<h4 id="utf8jsonwriterwritebase64string方法"><code>Utf8JsonWriter::WriteBase64String</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBase64String(const String&amp; name, const Byte* data, SizeType count)</code></pre>
+<p>用属性名写 Base64 字符串值，等价于先写名再写字节数组。</p>
+<ul><li>参数 <code>name</code>：属性名，仅在对象作用域内有效。</li><li>参数 <code>data</code>：待编码字节缓冲，允许为空指针（需 <code>count</code> 为 0）。</li><li>参数 <code>count</code>：字节数，决定编码后的字符串长度。</li></ul>
+<h4 id="utf8jsonwriterwritepropertyname方法"><code>Utf8JsonWriter::WritePropertyName</code>（方法）</h4>
+<pre><code class="language-cpp">void WritePropertyName(const CharT* name)</code></pre>
+<p>写任意宽度的 C 字符串属性名，先转码为 UTF-8 再交给同一套属性名逻辑。</p>
+<ul><li>参数 <code>name</code>：宽字符 C 字符串，传 <code>nullptr</code> 按空串处理。</li><li>说明：<code>CharT</code> 为 <code>char</code> 时本模板被排除，落回不转码的非模板快路径。</li></ul>
+<h4 id="utf8jsonwriterwritepropertyname方法"><code>Utf8JsonWriter::WritePropertyName</code>（方法）</h4>
+<pre><code class="language-cpp">void WritePropertyName(const BasicString&lt;CharT&gt;&amp; name)</code></pre>
+<p>写 <code>BasicString</code> 形式的宽字符属性名，按内容长度转码为 UTF-8。</p>
+<ul><li>参数 <code>name</code>：任意字符宽度的字符串，允许为空串。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const CharT* value)</code></pre>
+<p>写任意宽度的 C 字符串值，先转码为 UTF-8 再走相同的转义路径。</p>
+<ul><li>参数 <code>value</code>：宽字符 C 字符串，传 <code>nullptr</code> 按空串处理。</li><li>说明：输出永远是 UTF-8；<code>char</code> 输入落回非模板快路径，不产生转码开销。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const BasicString&lt;CharT&gt;&amp; value)</code></pre>
+<p>写 <code>BasicString</code> 形式的宽字符值，按内容长度转码为 UTF-8。</p>
+<ul><li>参数 <code>value</code>：任意字符宽度的字符串，允许为空串。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const NameChar* name, const BasicString&lt;ValueChar&gt;&amp; value)</code></pre>
+<p>属性名任意字符宽度，值可以是任意字符宽度的 BasicString （覆盖 <code>WriteString(L"名", String("值"))</code> 这类组合； (char, char) 被 enable_if 排除，落回上面的非模板快路径）</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，先转码为 UTF-8 再写出。</li><li>参数 <code>value</code>：任意字符宽度的值字符串，按 <code>ValueChar</code> 转码后写出。</li></ul>
+<h4 id="utf8jsonwriterwritestring方法"><code>Utf8JsonWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const NameChar* name, const ValueChar* value)</code></pre>
+<p>属性名与值都可以是任意字符宽度（可以不同：L"名" 配 "值" 也行）</p>
+<ul><li>参数 <code>name</code>：宽字符属性名 C 字符串，先转码为 UTF-8。</li><li>参数 <code>value</code>：宽字符值 C 字符串，可与名的字符宽度不同，按 <code>ValueChar</code> 转码。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const CharT* name, Int32 value)</code></pre>
+<p>用宽字符属性名写 32 位整数值，名先转码为 UTF-8。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>参数 <code>value</code>：整数值，按十进制写出。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const CharT* name, Int64 value)</code></pre>
+<p>用宽字符属性名写 64 位整数值，覆盖 <code>Int64</code> 全范围。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>参数 <code>value</code>：整数值，按十进制写出。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const CharT* name, UInt64 value)</code></pre>
+<p>用宽字符属性名写无符号 64 位整数值。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>参数 <code>value</code>：无符号整数值，按十进制写出。</li></ul>
+<h4 id="utf8jsonwriterwritenumber方法"><code>Utf8JsonWriter::WriteNumber</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNumber(const CharT* name, double value)</code></pre>
+<p>用宽字符属性名写双精度浮点值，NaN 与无穷大写成 <code>null</code>。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>参数 <code>value</code>：浮点值，按整数或 <code>%.17g</code> 形式写出。</li></ul>
+<h4 id="utf8jsonwriterwriteboolean方法"><code>Utf8JsonWriter::WriteBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBoolean(const CharT* name, bool value)</code></pre>
+<p>用宽字符属性名写布尔值。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>参数 <code>value</code>：布尔值，写出 <code>true</code> 或 <code>false</code>。</li></ul>
+<h4 id="utf8jsonwriterwritenull方法"><code>Utf8JsonWriter::WriteNull</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteNull(const CharT* name)</code></pre>
+<p>用宽字符属性名写值为 <code>null</code> 的属性。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li></ul>
+<h4 id="utf8jsonwriterwritestartobject方法"><code>Utf8JsonWriter::WriteStartObject</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartObject(const CharT* name)</code></pre>
+<p>用宽字符属性名写名并开始对象值，名先转码为 UTF-8。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>说明：须以 <code>WriteEndObject</code> 闭合。</li></ul>
+<h4 id="utf8jsonwriterwritestartarray方法"><code>Utf8JsonWriter::WriteStartArray</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartArray(const CharT* name)</code></pre>
+<p>用宽字符属性名写名并开始数组值，名先转码为 UTF-8。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>说明：须以 <code>WriteEndArray</code> 闭合。</li></ul>
+<h4 id="utf8jsonwriterwritebase64string方法"><code>Utf8JsonWriter::WriteBase64String</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBase64String(const CharT* name, const Byte* data, SizeType count)</code></pre>
+<p>用宽字符属性名写 Base64 字符串值，名先转码为 UTF-8。</p>
+<ul><li>参数 <code>name</code>：宽字符属性名，转码后按 JSON 规则转义。</li><li>参数 <code>data</code>：待编码字节缓冲，允许为空指针（需 <code>count</code> 为 0）。</li><li>参数 <code>count</code>：字节数，决定编码后的字符串长度。</li></ul>
+<h4 id="utf8jsonwriterflush方法"><code>Utf8JsonWriter::Flush</code>（方法）</h4>
+<pre><code class="language-cpp">bool Flush()</code></pre>
+<p>把缓冲写进底层流（纯内存模式下什么都不做）</p>
+<ul><li>返回：成功时返回 <code>true</code>，包括流为空或纯内存模式的短路情况；底层写入返回负值时返回 <code>false</code> 且保留缓冲。</li><li>说明：成功后只清空字节缓冲，不重置作用域栈与 <code>pendingName</code>；要完全复用请调用 <code>Reset</code>。</li></ul>
+<h4 id="utf8jsonwriterreset方法"><code>Utf8JsonWriter::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空所有状态，可复用同一个写出器写下一个文档</p>
+<ul><li>说明：同时清空缓冲、作用域栈并复位 <code>pendingName</code>；不解除与底层流的绑定关系。</li></ul>
+<h4 id="utf8jsonwriterdepth方法"><code>Utf8JsonWriter::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Depth() const noexcept</code></pre>
+<p>还没闭合的对象 / 数组层数（写完一个完整文档后应为 0）</p>
+<ul><li>返回：返回当前作用域栈深度；顶层单值文档为 0，每打开一个容器加一。</li></ul>
+<h4 id="utf8jsonwriterwrittenbytes方法"><code>Utf8JsonWriter::WrittenBytes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Byte&gt;&amp; WrittenBytes() const noexcept</code></pre>
+<p>读取当前累积的 UTF-8 字节缓冲，供直接写出或调试检查。</p>
+<ul><li>返回：返回内部字节列表的常量引用，包含尚未 <code>Flush</code> 的内容；流模式下 <code>Flush</code> 后会清空。</li></ul>
+<h4 id="utf8jsonwritertotext方法"><code>Utf8JsonWriter::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>取全部输出（纯内存模式）。空文档返回<strong>空字符串</strong>而不是默认构造的 String—— 后者 CStr() 是 nullptr，调用方 <code>std::string(writer.ToText().CStr())</code> 会崩。</p>
+<ul><li>返回：返回由缓冲字节直接构造的 <code>String</code>（按 UTF-8 解释）；空缓冲返回空串而非空指针。</li></ul>
+<h2 id="asl-serialization-json-jsoncanonicalh">ASL/Serialization/Json/JsonCanonical.h</h2>
+<h4 id="appendquoted方法"><code>AppendQuoted</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendQuoted(StringBuilder&amp; output, const String&amp; text)</code></pre>
+<p>函数 <code>AppendQuoted</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>output</code>：输入参数 <code>output</code>。</li><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="write方法"><code>Write</code>（方法）</h4>
+<pre><code class="language-cpp">inline void Write(StringBuilder&amp; output, const JsonValue&amp; value)</code></pre>
+<p>函数 <code>Write</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>output</code>：输入参数 <code>output</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tocanonicaljson方法"><code>ToCanonicalJson</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToCanonicalJson(const JsonValue&amp; value)</code></pre>
+<p>函数 <code>ToCanonicalJson</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tocanonicaljson方法"><code>ToCanonicalJson</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToCanonicalJson(const JsonNode&amp; node)</code></pre>
+<p>函数 <code>ToCanonicalJson</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>node</code>：输入参数 <code>node</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsoncanonicalhash方法"><code>JsonCanonicalHash</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt64 JsonCanonicalHash(const JsonValue&amp; value)</code></pre>
+<p>函数 <code>JsonCanonicalHash</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsoncanonicalhash方法"><code>JsonCanonicalHash</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt64 JsonCanonicalHash(const JsonNode&amp; node)</code></pre>
+<p>函数 <code>JsonCanonicalHash</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>node</code>：输入参数 <code>node</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-serialization-json-jsonnodeh">ASL/Serialization/Json/JsonNode.h</h2>
+<h4 id="jsonnodeptr别名"><code>JsonNodePtr</code>（别名）</h4>
+<pre><code class="language-cpp">using JsonNodePtr = Memory::UniquePointer&lt;JsonNode&gt;</code></pre>
+<p>树节点的独占句柄</p>
+<h4 id="jsonnode类型"><code>JsonNode</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonNode {</code></pre>
+<p>类型 <code>JsonNode</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonnodejsonnode方法"><code>JsonNode::~JsonNode</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~JsonNode()</code></pre>
+<p>提供 <code>~JsonNode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnodejsonnode方法"><code>JsonNode::JsonNode</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNode(const JsonNode&amp;)</code></pre>
+<p>构造 <code>JsonNode</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const JsonNode&amp;</code>。</li></ul>
+<h4 id="jsonnodeoperator方法"><code>JsonNode::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNode&amp; operator=(const JsonNode&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonnodejsonnode方法"><code>JsonNode::JsonNode</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNode(JsonNode&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>JsonNode</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>JsonNode&amp;&amp;</code>。</li></ul>
+<h4 id="jsonnodeoperator方法"><code>JsonNode::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNode&amp; operator=(JsonNode&amp;&amp;) noexcept</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonnodetype方法"><code>JsonNode::Type</code>（方法）</h4>
+<pre><code class="language-cpp">virtual JsonType Type() const noexcept</code></pre>
+<p>提供 <code>Type</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnodetypename方法"><code>JsonNode::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept</code></pre>
+<p>提供 <code>TypeName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnodeisnull方法"><code>JsonNode::IsNull</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNull() const noexcept</code></pre>
+<p>判断 <code>IsNull</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodeisboolean方法"><code>JsonNode::IsBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsBoolean() const noexcept</code></pre>
+<p>判断 <code>IsBoolean</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodeisnumber方法"><code>JsonNode::IsNumber</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNumber() const noexcept</code></pre>
+<p>判断 <code>IsNumber</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodeisstring方法"><code>JsonNode::IsString</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsString() const noexcept</code></pre>
+<p>判断 <code>IsString</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodeisarray方法"><code>JsonNode::IsArray</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsArray() const noexcept</code></pre>
+<p>判断 <code>IsArray</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodeisobject方法"><code>JsonNode::IsObject</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsObject() const noexcept</code></pre>
+<p>判断 <code>IsObject</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodedeepclone方法"><code>JsonNode::DeepClone</code>（方法）</h4>
+<pre><code class="language-cpp">virtual JsonNodePtr DeepClone() const</code></pre>
+<p>深拷贝：返回一棵独立的新树</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodetovalue方法"><code>JsonNode::ToValue</code>（方法）</h4>
+<pre><code class="language-cpp">virtual JsonValue ToValue() const</code></pre>
+<p>转回不可变的 JsonValue（可与 JsonDocument / JsonSerializer 互通）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonnodetojsonstring方法"><code>JsonNode::ToJsonString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToJsonString(bool pretty = false, int indentWidth = 2) const</code></pre>
+<p>提供 <code>ToJsonString</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>pretty</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indentWidth</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonnodeasobject方法"><code>JsonNode::AsObject</code>（方法）</h4>
+<pre><code class="language-cpp">JsonObject&amp; AsObject()</code></pre>
+<p>提供 <code>AsObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnodeasobject方法"><code>JsonNode::AsObject</code>（方法）</h4>
+<pre><code class="language-cpp">const JsonObject&amp; AsObject() const</code></pre>
+<p>提供 <code>AsObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnodeasarray方法"><code>JsonNode::AsArray</code>（方法）</h4>
+<pre><code class="language-cpp">JsonArray&amp; AsArray()</code></pre>
+<p>提供 <code>AsArray</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnodeasarray方法"><code>JsonNode::AsArray</code>（方法）</h4>
+<pre><code class="language-cpp">const JsonArray&amp; AsArray() const</code></pre>
+<p>提供 <code>AsArray</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonnodeparse方法"><code>JsonNode::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr Parse( const String&amp; text, const JsonDocumentOptions&amp; options = JsonDocumentOptions())</code></pre>
+<p>解析失败抛 FormatException</p>
+<h4 id="jsonnodefromvalue方法"><code>JsonNode::FromValue</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr FromValue(const JsonValue&amp; value)</code></pre>
+<p>从输入构造或解析出 <code>FromValue</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitive类型"><code>JsonPrimitive</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonPrimitive final : public JsonNode {</code></pre>
+<p>类型 <code>JsonPrimitive</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonprimitivejsonprimitive方法"><code>JsonPrimitive::JsonPrimitive</code>（方法）</h4>
+<pre><code class="language-cpp">explicit JsonPrimitive(JsonValue primitive) noexcept : value(std::move(primitive))</code></pre>
+<p>提供 <code>JsonPrimitive</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>primitive</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivecreatenull方法"><code>JsonPrimitive::CreateNull</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr CreateNull()</code></pre>
+<p>构造并返回 <code>CreateNull</code> 描述的新实例或结果。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivecreate方法"><code>JsonPrimitive::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr Create(bool boolean)</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>boolean</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivecreate方法"><code>JsonPrimitive::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr Create(double number)</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>number</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivecreate方法"><code>JsonPrimitive::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr Create(Int32 number)</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>number</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivecreate方法"><code>JsonPrimitive::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr Create(Int64 number)</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>number</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivecreate方法"><code>JsonPrimitive::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr Create(const String&amp; text)</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivecreate方法"><code>JsonPrimitive::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonNodePtr Create(const char* text)</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivetype方法"><code>JsonPrimitive::Type</code>（方法）</h4>
+<pre><code class="language-cpp">JsonType Type() const noexcept override</code></pre>
+<p>提供 <code>Type</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivevalue方法"><code>JsonPrimitive::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const JsonValue&amp; Value() const noexcept</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitiveasboolean方法"><code>JsonPrimitive::AsBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">bool AsBoolean(bool fallback = false) const noexcept</code></pre>
+<p>提供 <code>AsBoolean</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>fallback</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitiveasnumber方法"><code>JsonPrimitive::AsNumber</code>（方法）</h4>
+<pre><code class="language-cpp">double AsNumber(double fallback = 0.0) const noexcept</code></pre>
+<p>提供 <code>AsNumber</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>fallback</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitiveasinteger方法"><code>JsonPrimitive::AsInteger</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 AsInteger(Int64 fallback = 0) const noexcept</code></pre>
+<p>提供 <code>AsInteger</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>fallback</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitiveasstring方法"><code>JsonPrimitive::AsString</code>（方法）</h4>
+<pre><code class="language-cpp">String AsString(const String&amp; fallback = String()) const</code></pre>
+<p>提供 <code>AsString</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>fallback</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivedeepclone方法"><code>JsonPrimitive::DeepClone</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNodePtr DeepClone() const override</code></pre>
+<p>提供 <code>DeepClone</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonprimitivetovalue方法"><code>JsonPrimitive::ToValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue ToValue() const override</code></pre>
+<p>提供 <code>ToValue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonarray类型"><code>JsonArray</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonArray final : public JsonNode {</code></pre>
+<p>类型 <code>JsonArray</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonarrayjsonarray方法"><code>JsonArray::JsonArray</code>（方法）</h4>
+<pre><code class="language-cpp">JsonArray()</code></pre>
+<p>提供 <code>JsonArray</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarrayjsonarray方法"><code>JsonArray::JsonArray</code>（方法）</h4>
+<pre><code class="language-cpp">JsonArray(JsonArray&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>JsonArray</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>JsonArray&amp;&amp;</code>。</li></ul>
+<h4 id="jsonarrayoperator方法"><code>JsonArray::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonArray&amp; operator=(JsonArray&amp;&amp;) noexcept</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonarraytype方法"><code>JsonArray::Type</code>（方法）</h4>
+<pre><code class="language-cpp">JsonType Type() const noexcept override</code></pre>
+<p>提供 <code>Type</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarraycount方法"><code>JsonArray::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="jsonarrayisempty方法"><code>JsonArray::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonarrayoperator方法"><code>JsonArray::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNode&amp; operator[](SizeType index)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonarrayoperator方法"><code>JsonArray::operator</code>（方法）</h4>
+<pre><code class="language-cpp">const JsonNode&amp; operator[](SizeType index) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="jsonarrayadd方法"><code>JsonArray::Add</code>（方法）</h4>
+<pre><code class="language-cpp">JsonArray&amp; Add(JsonNodePtr item)</code></pre>
+<p>追加一个节点（接管所有权）</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonarrayadd方法"><code>JsonArray::Add</code>（方法）</h4>
+<pre><code class="language-cpp">JsonArray&amp; Add(const JsonValue&amp; value)</code></pre>
+<p>追加一个标量（便捷重载）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonarrayinsert方法"><code>JsonArray::Insert</code>（方法）</h4>
+<pre><code class="language-cpp">JsonArray&amp; Insert(SizeType index, JsonNodePtr item)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>参数 <code>item</code>：单个元素。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarrayremoveat方法"><code>JsonArray::RemoveAt</code>（方法）</h4>
+<pre><code class="language-cpp">bool RemoveAt(SizeType index)</code></pre>
+<p>移除 <code>RemoveAt</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarrayclear方法"><code>JsonArray::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarraytakeat方法"><code>JsonArray::TakeAt</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNodePtr TakeAt(SizeType index)</code></pre>
+<p>移出某个位置的节点（所有权交给调用方）</p>
+<ul><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarrayitems方法"><code>JsonArray::Items</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;JsonNodePtr&gt;&amp; Items() const noexcept</code></pre>
+<p>提供 <code>Items</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarraydeepclone方法"><code>JsonArray::DeepClone</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNodePtr DeepClone() const override</code></pre>
+<p>提供 <code>DeepClone</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonarraytovalue方法"><code>JsonArray::ToValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue ToValue() const override</code></pre>
+<p>提供 <code>ToValue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="jsonobject类型"><code>JsonObject</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonObject final : public JsonNode {</code></pre>
+<p>类型 <code>JsonObject</code>：职责与用法见下列公开成员。</p>
+<h4 id="jsonobjectjsonobject方法"><code>JsonObject::JsonObject</code>（方法）</h4>
+<pre><code class="language-cpp">JsonObject()</code></pre>
+<p>提供 <code>JsonObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonobjectjsonobject方法"><code>JsonObject::JsonObject</code>（方法）</h4>
+<pre><code class="language-cpp">JsonObject(JsonObject&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>JsonObject</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>JsonObject&amp;&amp;</code>。</li></ul>
+<h4 id="jsonobjectoperator方法"><code>JsonObject::operator</code>（方法）</h4>
+<pre><code class="language-cpp">JsonObject&amp; operator=(JsonObject&amp;&amp;) noexcept</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="jsonobjecttype方法"><code>JsonObject::Type</code>（方法）</h4>
+<pre><code class="language-cpp">JsonType Type() const noexcept override</code></pre>
+<p>提供 <code>Type</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonobjectcount方法"><code>JsonObject::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="jsonobjectisempty方法"><code>JsonObject::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonobjectcontainskey方法"><code>JsonObject::ContainsKey</code>（方法）</h4>
+<pre><code class="language-cpp">bool ContainsKey(const String&amp; key) const</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonobjecttrygetproperty方法"><code>JsonObject::TryGetProperty</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNode* TryGetProperty(const String&amp; key) const</code></pre>
+<p>查找成员；不存在返回 nullptr</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonobjectgetproperty方法"><code>JsonObject::GetProperty</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNode&amp; GetProperty(const String&amp; key) const</code></pre>
+<p>取成员，不存在时抛 KeyNotFoundException</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonobjectadd方法"><code>JsonObject::Add</code>（方法）</h4>
+<pre><code class="language-cpp">JsonObject&amp; Add(const String&amp; key, JsonNodePtr value)</code></pre>
+<p>添加成员；键已存在抛 InvalidOperationException（与 .NET 的 Add 一致）</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonobjectset方法"><code>JsonObject::Set</code>（方法）</h4>
+<pre><code class="language-cpp">JsonObject&amp; Set(const String&amp; key, JsonNodePtr value)</code></pre>
+<p>设置成员（存在则替换，保持原有顺序）</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonobjectset方法"><code>JsonObject::Set</code>（方法）</h4>
+<pre><code class="language-cpp">JsonObject&amp; Set(const String&amp; key, const JsonValue&amp; value)</code></pre>
+<p>便捷重载：直接放标量</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="jsonobjectremove方法"><code>JsonObject::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const String&amp; key)</code></pre>
+<p>移除 <code>Remove</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonobjectclear方法"><code>JsonObject::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonobjectmembers方法"><code>JsonObject::Members</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Pair&lt;String, JsonNodePtr&gt;&gt;&amp; Members() const noexcept</code></pre>
+<p>提供 <code>Members</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonobjectdeepclone方法"><code>JsonObject::DeepClone</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNodePtr DeepClone() const override</code></pre>
+<p>提供 <code>DeepClone</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="jsonobjecttovalue方法"><code>JsonObject::ToValue</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValue ToValue() const override</code></pre>
+<p>提供 <code>ToValue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="asobject方法"><code>AsObject</code>（方法）</h4>
+<pre><code class="language-cpp">inline JsonObject&amp; JsonNode::AsObject()</code></pre>
+<p>函数 <code>AsObject</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="asobject方法"><code>AsObject</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonObject&amp; JsonNode::AsObject() const</code></pre>
+<p>函数 <code>AsObject</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="asarray方法"><code>AsArray</code>（方法）</h4>
+<pre><code class="language-cpp">inline JsonArray&amp; JsonNode::AsArray()</code></pre>
+<p>函数 <code>AsArray</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="asarray方法"><code>AsArray</code>（方法）</h4>
+<pre><code class="language-cpp">inline const JsonArray&amp; JsonNode::AsArray() const</code></pre>
+<p>函数 <code>AsArray</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="fromvalue方法"><code>FromValue</code>（方法）</h4>
+<pre><code class="language-cpp">inline JsonNodePtr JsonNode::FromValue(const JsonValue&amp; value)</code></pre>
+<p>函数 <code>FromValue</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parse方法"><code>Parse</code>（方法）</h4>
+<pre><code class="language-cpp">inline JsonNodePtr JsonNode::Parse(const String&amp; text, const JsonDocumentOptions&amp; options)</code></pre>
+<p>函数 <code>Parse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>options</code>：输入参数 <code>options</code>。</li><li>返回：操作结果。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

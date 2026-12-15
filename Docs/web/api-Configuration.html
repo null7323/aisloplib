@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Configuration · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html" class="active">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--configuration">ASL API 参考 · Configuration</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>7</td></tr>
+<tr><td>类型 / 别名</td><td>30</td></tr>
+<tr><td>方法 / 函数</td><td>171</td></tr>
+<tr><td>字段</td><td>24</td></tr>
+<tr><td>枚举值</td><td>20</td></tr>
+<tr><td>符号总数</td><td>245</td></tr>
+<tr><td>已文档化</td><td>245</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Configuration/ConfigurationBuilder.h</code></li><li><code>ASL/Configuration/ConfigurationManager.h</code></li><li><code>ASL/Configuration/FeatureToggle.h</code></li><li><code>ASL/Configuration/PolicyEvaluator.h</code></li><li><code>Extension/Configuration/ConfigProfile.h</code></li><li><code>Extension/Configuration/EnvFile.h</code></li><li><code>Extension/Configuration/FeatureFlags.h</code></li></ul>
+<h2 id="asl-configuration-configurationbuilderh">ASL/Configuration/ConfigurationBuilder.h</h2>
+<h4 id="normalizekey方法"><code>NormalizeKey</code>（方法）</h4>
+<pre><code class="language-cpp">inline String NormalizeKey(const String&amp; key)</code></pre>
+<p>把配置键规范化为内部保存形式：去掉首尾空白并转为小写。</p>
+<ul><li>参数 <code>key</code>：调用方给出的键，允许混合大小写。</li><li>返回：可用于字典查找的小写键；输入为空时返回空串。</li></ul>
+<h4 id="indextext方法"><code>IndexText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String IndexText(SizeType index)</code></pre>
+<p>把无符号序号转成十进制文本，供数组下标扁平化使用。</p>
+<ul><li>参数 <code>index</code>：数组元素的零基下标。</li><li>返回：十进制数字串。</li></ul>
+<h4 id="scalartext方法"><code>ScalarText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ScalarText(const Serialization::JsonValue&amp; value)</code></pre>
+<p>把 JSON 叶子值转成配置文本。</p>
+<ul><li>参数 <code>value</code>：已解析的 JSON 值，调用方保证它不是对象或数组。</li><li>返回：字符串原样返回，布尔为 true/false，数字用最短往返表示，null 为空串。</li></ul>
+<h4 id="joinkey方法"><code>JoinKey</code>（方法）</h4>
+<pre><code class="language-cpp">inline String JoinKey(const String&amp; prefix, const String&amp; segment)</code></pre>
+<p>把两段路径拼成层级键。</p>
+<ul><li>参数 <code>prefix</code>：已有的父路径，可为空。</li><li>参数 <code>segment</code>：追加的子路径，可为空。</li><li>返回：prefix 非空时为 "prefix:segment"，否则为 segment。</li></ul>
+<h4 id="iconfigurationprovider类型"><code>IConfigurationProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class IConfigurationProvider {</code></pre>
+<p>只读取值的配置源；键比较大小写不敏感，层级用冒号分隔。</p>
+<h4 id="iconfigurationprovidericonfigurationprovider方法"><code>IConfigurationProvider::~IConfigurationProvider</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IConfigurationProvider()</code></pre>
+<p>虚析构保证经基类指针删除具体 provider 时资源被正确释放。</p>
+<h4 id="iconfigurationprovidertryget方法"><code>IConfigurationProvider::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool TryGet(const String&amp; key, String&amp; out) const</code></pre>
+<p>按大小写不敏感的键查找值。</p>
+<ul><li>参数 <code>key</code>：完整层级键，如 "Logging:Level"。</li><li>参数 <code>out</code>：命中时写入对应值的输出参数。</li><li>返回：找到键返回 true，否则返回 false 且不修改 out。</li></ul>
+<h4 id="iconfigurationproviderkeys方法"><code>IConfigurationProvider::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Collections::List&lt;String&gt; Keys() const</code></pre>
+<p>列出本 provider 当前持有的全部键。</p>
+<ul><li>返回：键列表；顺序由具体 provider 决定，不保证已排序。</li></ul>
+<h4 id="irefreshableconfigurationprovider类型"><code>IRefreshableConfigurationProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class IRefreshableConfigurationProvider {</code></pre>
+<p>可选接口：实现者能被 ConfigurationRoot::Reload 触发重新读取。</p>
+<ul><li>说明：没有重新读取概念的 provider（如内存源）不应实现本接口。</li></ul>
+<h4 id="irefreshableconfigurationproviderirefreshableconfigurationprovider方法"><code>IRefreshableConfigurationProvider::~IRefreshableConfigurationProvider</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IRefreshableConfigurationProvider()</code></pre>
+<p>虚析构保证经本接口指针删除对象时行为正确。</p>
+<h4 id="irefreshableconfigurationproviderrefresh方法"><code>IRefreshableConfigurationProvider::Refresh</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Refresh()</code></pre>
+<p>用构造或上次加载时保存的输入重新填充数据。</p>
+<ul><li>说明：重新读取失败时保留原有数据，避免配置瞬间清空。</li></ul>
+<h4 id="inmemoryconfigurationprovider类型"><code>InMemoryConfigurationProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class InMemoryConfigurationProvider final : public IConfigurationProvider {</code></pre>
+<p>用字典保存配置的内存源，键在写入时统一转小写。</p>
+<h4 id="inmemoryconfigurationproviderinmemoryconfigurationprovider方法"><code>InMemoryConfigurationProvider::InMemoryConfigurationProvider</code>（方法）</h4>
+<pre><code class="language-cpp">InMemoryConfigurationProvider()</code></pre>
+<p>构造空的内存源。</p>
+<h4 id="inmemoryconfigurationproviderinmemoryconfigurationprovider方法"><code>InMemoryConfigurationProvider::InMemoryConfigurationProvider</code>（方法）</h4>
+<pre><code class="language-cpp">explicit InMemoryConfigurationProvider( const Collections::Dictionary&lt;String, String&gt;&amp; initial)</code></pre>
+<p>用已有键值字典初始化内存源。</p>
+<ul><li>参数 <code>initial</code>：初始条目；若多个键仅大小写不同，后遍历到的覆盖先前的。</li></ul>
+<h4 id="inmemoryconfigurationproviderset方法"><code>InMemoryConfigurationProvider::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, const String&amp; value)</code></pre>
+<p>写入或覆盖一个键值对。</p>
+<ul><li>参数 <code>key</code>：完整层级键；空白键被忽略。</li><li>参数 <code>value</code>：要保存的值，按原样保留。</li></ul>
+<h4 id="inmemoryconfigurationprovidertryget方法"><code>InMemoryConfigurationProvider::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, String&amp; out) const override</code></pre>
+<p>按大小写不敏感的键查找值。</p>
+<ul><li>参数 <code>key</code>：完整层级键。</li><li>参数 <code>out</code>：命中时写入对应值。</li><li>返回：找到返回 true，否则返回 false。</li></ul>
+<h4 id="inmemoryconfigurationproviderkeys方法"><code>InMemoryConfigurationProvider::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const override</code></pre>
+<p>列出当前持有的全部小写键。</p>
+<ul><li>返回：键列表，顺序取决于内部字典。</li></ul>
+<h4 id="inmemoryconfigurationproviderremove方法"><code>InMemoryConfigurationProvider::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">void Remove(const String&amp; key)</code></pre>
+<p>删除一个键；键不存在时不产生任何效果。</p>
+<ul><li>参数 <code>key</code>：待删除的完整层级键，大小写不敏感。</li></ul>
+<h4 id="environmentvariablesprovider类型"><code>EnvironmentVariablesProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class EnvironmentVariablesProvider final : public IConfigurationProvider, public IRefreshableConfigurationProvider {</code></pre>
+<p>读取进程环境变量的源；双下划线映射为层级冒号。</p>
+<h4 id="environmentvariablesproviderrefresh方法"><code>EnvironmentVariablesProvider::Refresh</code>（方法）</h4>
+<pre><code class="language-cpp">void Refresh() override</code></pre>
+<p>重新从进程环境读取；使用上一次 Load 的前缀。</p>
+<ul><li>说明：未成功加载过时保持现有数据不变。</li></ul>
+<h4 id="environmentvariablesproviderload方法"><code>EnvironmentVariablesProvider::Load</code>（方法）</h4>
+<pre><code class="language-cpp">bool Load(const String&amp; prefix = String())</code></pre>
+<p>枚举环境变量并映射到配置键；每次调用会清空旧数据。</p>
+<ul><li>参数 <code>prefix</code>：只接收以该前缀加双下划线开头的变量，如 "ASL" 匹配 "ASL__A__B"； 前缀末尾的下划线会被忽略。传空串时读入全部环境变量。</li><li>返回：成功枚举到环境块返回 true；平台 API 失败返回 false。</li></ul>
+<h4 id="environmentvariablesprovidertryget方法"><code>EnvironmentVariablesProvider::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, String&amp; out) const override</code></pre>
+<p>按大小写不敏感的键查找值。</p>
+<ul><li>参数 <code>key</code>：完整层级键。</li><li>参数 <code>out</code>：命中时写入对应值。</li><li>返回：找到返回 true，否则返回 false。</li></ul>
+<h4 id="environmentvariablesproviderkeys方法"><code>EnvironmentVariablesProvider::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const override</code></pre>
+<p>列出当前持有的全部配置键。</p>
+<ul><li>返回：键列表，顺序取决于枚举顺序。</li></ul>
+<h4 id="commandlineconfigurationprovider类型"><code>CommandLineConfigurationProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class CommandLineConfigurationProvider final : public IConfigurationProvider, public IRefreshableConfigurationProvider {</code></pre>
+<p>解析命令行选项的源，支持多种前缀写法。</p>
+<ul><li>说明：支持 --key=value、--key value、/key:value 与单独的 --key（值为 true）。 --key 后的下一个参数仅在它不以 -- 或 / 开头时才被当作值； 重复键由最后出现的选项覆盖。其他参数一律忽略。</li></ul>
+<h4 id="commandlineconfigurationproviderparse方法"><code>CommandLineConfigurationProvider::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">bool Parse(const Collections::List&lt;String&gt;&amp; args)</code></pre>
+<p>解析一组命令行参数并替换现有数据。</p>
+<ul><li>参数 <code>args</code>：参数列表，可包含程序名等非选项参数。</li><li>返回：解析入口总是返回 true；没有可识别选项时得到空配置。</li></ul>
+<h4 id="commandlineconfigurationproviderrefresh方法"><code>CommandLineConfigurationProvider::Refresh</code>（方法）</h4>
+<pre><code class="language-cpp">void Refresh() override</code></pre>
+<p>用上一次 Parse 的参数重新解析。</p>
+<h4 id="commandlineconfigurationprovidertryget方法"><code>CommandLineConfigurationProvider::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, String&amp; out) const override</code></pre>
+<p>按大小写不敏感的键查找值。</p>
+<ul><li>参数 <code>key</code>：完整层级键。</li><li>参数 <code>out</code>：命中时写入对应值。</li><li>返回：找到返回 true，否则返回 false。</li></ul>
+<h4 id="commandlineconfigurationproviderkeys方法"><code>CommandLineConfigurationProvider::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const override</code></pre>
+<p>列出当前持有的全部配置键。</p>
+<ul><li>返回：键列表，顺序与命令行出现顺序一致。</li></ul>
+<h4 id="jsonconfigurationprovider类型"><code>JsonConfigurationProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonConfigurationProvider final : public IConfigurationProvider, public IRefreshableConfigurationProvider {</code></pre>
+<p>把嵌套 JSON 展开成层级配置键的源。</p>
+<h4 id="jsonconfigurationproviderload方法"><code>JsonConfigurationProvider::Load</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Load(const String&amp; jsonText, JsonConfigurationProvider&amp; out, String&amp; error)</code></pre>
+<p>解析 JSON 文本并把对象与数组递归展开为扁平键。</p>
+<ul><li>参数 <code>jsonText</code>：待解析的 JSON 文本，根节点须为对象。</li><li>参数 <code>out</code>：成功时写入展开结果，失败时保持原样。</li><li>参数 <code>error</code>：成功时写为空串，失败时写入含偏移量的错误描述。</li><li>返回：解析并展开成功返回 true；语法错误或根节点不是对象返回 false。</li></ul>
+<h4 id="jsonconfigurationproviderrefresh方法"><code>JsonConfigurationProvider::Refresh</code>（方法）</h4>
+<pre><code class="language-cpp">void Refresh() override</code></pre>
+<p>用上一次成功加载的 JSON 文本重新展开。</p>
+<ul><li>说明：未成功加载过时保持现有数据不变。</li></ul>
+<h4 id="jsonconfigurationprovidertryget方法"><code>JsonConfigurationProvider::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, String&amp; out) const override</code></pre>
+<p>按大小写不敏感的键查找值。</p>
+<ul><li>参数 <code>key</code>：完整层级键。</li><li>参数 <code>out</code>：命中时写入对应值。</li><li>返回：找到返回 true，否则返回 false。</li></ul>
+<h4 id="jsonconfigurationproviderkeys方法"><code>JsonConfigurationProvider::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const override</code></pre>
+<p>列出当前持有的全部配置键。</p>
+<ul><li>返回：键列表，顺序取决于 JSON 成员顺序。</li></ul>
+<h4 id="getstring方法"><code>GetString</code>（方法）</h4>
+<pre><code class="language-cpp">String GetString(const String&amp; relativeKey, const String&amp; fallback = String()) const</code></pre>
+<p>用相对键在所属节内查找值，找不到时返回给定默认值。</p>
+<ul><li>参数 <code>relativeKey</code>：相对于本节前缀的键，不带节前缀。</li><li>参数 <code>fallback</code>：键不存在时返回的默认值。</li><li>返回：命中的配置值或 fallback。</li></ul>
+<h4 id="keys方法"><code>Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const</code></pre>
+<p>列出本节下所有键，已剥离节前缀并保持排序去重。</p>
+<ul><li>返回：相对键列表；本节没有键时返回空列表。</li></ul>
+<h4 id="configurationroot字段"><code>ConfigurationRoot</code>（字段）</h4>
+<pre><code class="language-cpp">friend class ConfigurationRoot</code></pre>
+<p>字段 <code>ConfigurationRoot</code>：保存所属类型的状态。</p>
+<h4 id="configurationview方法"><code>ConfigurationView</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationView(const ConfigurationRoot* owner, String sectionPrefix) : root(owner) , prefix(std::move(sectionPrefix))</code></pre>
+<p>用所属 root 与已规范化的节前缀构造视图。</p>
+<ul><li>参数 <code>owner</code>：提供数据的 root，不得为空。</li><li>参数 <code>sectionPrefix</code>：已转小写的节前缀。</li></ul>
+<h4 id="root字段"><code>root</code>（字段）</h4>
+<pre><code class="language-cpp">const ConfigurationRoot* root</code></pre>
+<p>提供数据的配置根节点，仅作观察。</p>
+<h4 id="prefix字段"><code>prefix</code>（字段）</h4>
+<pre><code class="language-cpp">String prefix</code></pre>
+<p>本节对应的小写前缀。</p>
+<h4 id="configurationroot类型"><code>ConfigurationRoot</code>（类型）</h4>
+<pre><code class="language-cpp">class ConfigurationRoot final {</code></pre>
+<p>按加入顺序叠加多个配置源的只读视图。</p>
+<ul><li>说明：后加入的 provider 优先级更高；默认不接管外部 provider 的所有权， 调用方必须保证外部 provider 的生命周期长于本对象。 析构时只释放通过 owns 参数移交或由 builder 转移而来的 provider。</li></ul>
+<h4 id="configurationrootconfigurationroot方法"><code>ConfigurationRoot::ConfigurationRoot</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationRoot()</code></pre>
+<p>构造不含任何配置源的空 root。</p>
+<h4 id="configurationrootconfigurationroot方法"><code>ConfigurationRoot::~ConfigurationRoot</code>（方法）</h4>
+<pre><code class="language-cpp">~ConfigurationRoot()</code></pre>
+<p>析构时释放被本对象拥有的配置源。</p>
+<h4 id="configurationrootconfigurationroot方法"><code>ConfigurationRoot::ConfigurationRoot</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationRoot(const ConfigurationRoot&amp;)</code></pre>
+<p>构造 <code>ConfigurationRoot</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ConfigurationRoot&amp;</code>。</li></ul>
+<h4 id="configurationrootoperator方法"><code>ConfigurationRoot::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationRoot&amp; operator=(const ConfigurationRoot&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ConfigurationRoot&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="configurationrootconfigurationroot方法"><code>ConfigurationRoot::ConfigurationRoot</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationRoot(ConfigurationRoot&amp;&amp; other) noexcept</code></pre>
+<p>移动构造，把配置源所有权转移到新对象。</p>
+<ul><li>参数 <code>other</code>：源对象，移动后不再持有配置源。</li></ul>
+<h4 id="configurationrootoperator方法"><code>ConfigurationRoot::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationRoot&amp; operator=(ConfigurationRoot&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值，先释放本对象已有的配置源再接管源对象的内容。</p>
+<ul><li>参数 <code>other</code>：源对象，移动后不再持有配置源。</li><li>返回：本对象的引用。</li></ul>
+<h4 id="configurationrootaddprovider方法"><code>ConfigurationRoot::AddProvider</code>（方法）</h4>
+<pre><code class="language-cpp">void AddProvider(IConfigurationProvider* provider, bool owns = false)</code></pre>
+<p>追加一个配置源；后加入者在查询时优先。</p>
+<ul><li>参数 <code>provider</code>：配置源指针，不可为空。</li><li>参数 <code>owns</code>：为 true 时本对象负责在析构时释放该 provider； 默认 false，适用于栈上或由其他对象持有的外部 provider。</li></ul>
+<h4 id="configurationroottryget方法"><code>ConfigurationRoot::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, String&amp; out) const</code></pre>
+<p>按从高到低的优先级查找键。</p>
+<ul><li>参数 <code>key</code>：完整层级键，大小写不敏感。</li><li>参数 <code>out</code>：命中时写入值。</li><li>返回：任一 provider 命中即返回 true；全部未命中返回 false。</li></ul>
+<h4 id="configurationrootgetstring方法"><code>ConfigurationRoot::GetString</code>（方法）</h4>
+<pre><code class="language-cpp">String GetString(const String&amp; key, const String&amp; fallback = String()) const</code></pre>
+<p>读取字符串值。</p>
+<ul><li>参数 <code>key</code>：完整层级键，大小写不敏感。</li><li>参数 <code>fallback</code>：键不存在时返回的默认值。</li><li>返回：命中的配置值或 fallback。</li></ul>
+<h4 id="configurationrootgetbool方法"><code>ConfigurationRoot::GetBool</code>（方法）</h4>
+<pre><code class="language-cpp">bool GetBool(const String&amp; key, bool fallback = false) const</code></pre>
+<p>读取布尔值，识别 1/0 与 true/false（大小写不敏感）。</p>
+<ul><li>参数 <code>key</code>：完整层级键。</li><li>参数 <code>fallback</code>：键缺失或文本无法解析时返回的默认值。</li><li>返回：解析得到的布尔值或 fallback。</li></ul>
+<h4 id="configurationrootgetint64方法"><code>ConfigurationRoot::GetInt64</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 GetInt64(const String&amp; key, Int64 fallback = 0) const</code></pre>
+<p>读取 64 位整数，仅接受十进制整串。</p>
+<ul><li>参数 <code>key</code>：完整层级键。</li><li>参数 <code>fallback</code>：键缺失、溢出或文本无法解析时返回的默认值。</li><li>返回：解析得到的整数或 fallback。</li></ul>
+<h4 id="configurationrootgetdouble方法"><code>ConfigurationRoot::GetDouble</code>（方法）</h4>
+<pre><code class="language-cpp">double GetDouble(const String&amp; key, double fallback = 0.0) const</code></pre>
+<p>读取双精度浮点数，小数点按不变文化的点号解释。</p>
+<ul><li>参数 <code>key</code>：完整层级键。</li><li>参数 <code>fallback</code>：键缺失或文本无法解析时返回的默认值。</li><li>返回：解析得到的浮点数或 fallback。</li></ul>
+<h4 id="configurationrootkeys方法"><code>ConfigurationRoot::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const</code></pre>
+<p>汇总所有 provider 的键，去重并按字典序升序排列。</p>
+<ul><li>返回：去重排序后的键列表。</li></ul>
+<h4 id="configurationrootgetsection方法"><code>ConfigurationRoot::GetSection</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationView GetSection(const String&amp; prefix) const</code></pre>
+<p>取得某个层级前缀的只读视图。</p>
+<ul><li>参数 <code>prefix</code>：节前缀，大小写不敏感；空串表示整棵配置树。</li><li>返回：绑定到本 root 的视图；调用方须保证视图不比本 root 活得更久。</li></ul>
+<h4 id="configurationrootreload方法"><code>ConfigurationRoot::Reload</code>（方法）</h4>
+<pre><code class="language-cpp">void Reload()</code></pre>
+<p>通知所有支持刷新的 provider 重新读取其原始输入。</p>
+<ul><li>说明：未实现 IRefreshableConfigurationProvider 的源保持不变；刷新失败保留旧值。</li></ul>
+<h4 id="getstring方法"><code>GetString</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ConfigurationView::GetString(const String&amp; relativeKey, const String&amp; fallback) const</code></pre>
+<p>函数 <code>GetString</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>relativeKey</code>：输入参数 <code>relativeKey</code>。</li><li>参数 <code>fallback</code>：输入参数 <code>fallback</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="keys方法"><code>Keys</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;String&gt; ConfigurationView::Keys() const</code></pre>
+<p>函数 <code>Keys</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="getsection方法"><code>GetSection</code>（方法）</h4>
+<pre><code class="language-cpp">inline ConfigurationView ConfigurationRoot::GetSection(const String&amp; prefix) const</code></pre>
+<p>函数 <code>GetSection</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>prefix</code>：输入参数 <code>prefix</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="configurationbuilder类型"><code>ConfigurationBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class ConfigurationBuilder final {</code></pre>
+<p>按顺序组装配置源，并把所有权一次性移交给 Build 返回的 root。</p>
+<h4 id="configurationbuilderconfigurationbuilder方法"><code>ConfigurationBuilder::ConfigurationBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder()</code></pre>
+<p>构造不含配置源的 builder。</p>
+<h4 id="configurationbuilderconfigurationbuilder方法"><code>ConfigurationBuilder::ConfigurationBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder(const ConfigurationBuilder&amp;)</code></pre>
+<p>构造 <code>ConfigurationBuilder</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ConfigurationBuilder&amp;</code>。</li></ul>
+<h4 id="configurationbuilderoperator方法"><code>ConfigurationBuilder::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder&amp; operator=(const ConfigurationBuilder&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ConfigurationBuilder&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="configurationbuilderconfigurationbuilder方法"><code>ConfigurationBuilder::ConfigurationBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder(ConfigurationBuilder&amp;&amp; other) noexcept</code></pre>
+<p>移动构造，把尚未移交的配置源转移到新 builder。</p>
+<ul><li>参数 <code>other</code>：源 builder，移动后不再持有配置源。</li></ul>
+<h4 id="configurationbuilderoperator方法"><code>ConfigurationBuilder::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder&amp; operator=(ConfigurationBuilder&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值，接管源 builder 尚未移交的配置源。</p>
+<ul><li>参数 <code>other</code>：源 builder，移动后不再持有配置源。</li><li>返回：本对象的引用。</li></ul>
+<h4 id="configurationbuilderaddinmemory方法"><code>ConfigurationBuilder::AddInMemory</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder&amp; AddInMemory()</code></pre>
+<p>加入一个空的内存源，可用返回前的引用继续写入——如需写入请改用 provider 指针。</p>
+<ul><li>返回：本 builder 的引用，支持链式调用。</li></ul>
+<h4 id="configurationbuilderaddenvironmentvariables方法"><code>ConfigurationBuilder::AddEnvironmentVariables</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder&amp; AddEnvironmentVariables(const String&amp; prefix = String())</code></pre>
+<p>加入环境变量源并立即加载。</p>
+<ul><li>参数 <code>prefix</code>：要剥离的环境变量前缀，如 "ASL"；空串读入全部变量。</li><li>返回：本 builder 的引用；加载失败时该源为空。</li></ul>
+<h4 id="configurationbuilderaddcommandline方法"><code>ConfigurationBuilder::AddCommandLine</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder&amp; AddCommandLine(const Collections::List&lt;String&gt;&amp; args)</code></pre>
+<p>加入命令行源并立即解析参数。</p>
+<ul><li>参数 <code>args</code>：命令行参数列表。</li><li>返回：本 builder 的引用，支持链式调用。</li></ul>
+<h4 id="configurationbuilderaddjson方法"><code>ConfigurationBuilder::AddJson</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationBuilder&amp; AddJson(const String&amp; jsonText, String&amp; error)</code></pre>
+<p>加入 JSON 源并立即展开；解析失败时不加入任何源。</p>
+<ul><li>参数 <code>jsonText</code>：待解析的 JSON 文本。</li><li>参数 <code>error</code>：成功时写为空串，失败时写入错误描述。</li><li>返回：本 builder 的引用；调用方可检查 error 判断是否加入成功。</li></ul>
+<h4 id="configurationbuilderbuild方法"><code>ConfigurationBuilder::Build</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationRoot Build()</code></pre>
+<p>交出全部配置源的所有权并构造 root；builder 随后变为空。</p>
+<ul><li>返回：拥有全部已加入配置源的 root；重复调用只会得到空 root。</li></ul>
+<h4 id="configurationbuilderprovidercount方法"><code>ConfigurationBuilder::ProviderCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ProviderCount() const noexcept</code></pre>
+<p>返回尚未移交的配置源数量。</p>
+<ul><li>返回：已加入但尚未被 Build 取走的配置源个数。</li></ul>
+<h4 id="configurationchangetoken类型"><code>ConfigurationChangeToken</code>（类型）</h4>
+<pre><code class="language-cpp">class ConfigurationChangeToken final {</code></pre>
+<p>一次性变更通知令牌：首次触发后回调只执行一次，之后不再触发。</p>
+<ul><li>说明：回调按注册顺序调用；RaiseChanged 之前注册的回调在首次触发时执行， 之后的回调不再执行（可在注册前先检查 HasChanged）。回调抛出的异常不会传播。</li></ul>
+<h4 id="configurationchangetokenraisechanged方法"><code>ConfigurationChangeToken::RaiseChanged</code>（方法）</h4>
+<pre><code class="language-cpp">void RaiseChanged()</code></pre>
+<p>首次触发所有已注册回调并把状态置为已变更；重复调用无效。</p>
+<h4 id="configurationchangetokenhaschanged方法"><code>ConfigurationChangeToken::HasChanged</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasChanged() const noexcept</code></pre>
+<p>判断令牌是否已经触发过。</p>
+<ul><li>返回：触发过返回 true，否则返回 false。</li></ul>
+<h4 id="configurationchangetokenaddcallback方法"><code>ConfigurationChangeToken::AddCallback</code>（方法）</h4>
+<pre><code class="language-cpp">void AddCallback(Delegate&lt;void()&gt; callback)</code></pre>
+<p>注册一个无参回调。</p>
+<ul><li>参数 <code>callback</code>：要注册的委托，可为空委托（触发时跳过）。</li><li>说明：令牌已触发后注册不会被调用。</li></ul>
+<h2 id="asl-configuration-configurationmanagerh">ASL/Configuration/ConfigurationManager.h</h2>
+<h4 id="configurationerrorsexception类型"><code>ConfigurationErrorsException</code>（类型）</h4>
+<pre><code class="language-cpp">class ConfigurationErrorsException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>ConfigurationErrorsException</code>：职责与用法见下列公开成员。</p>
+<h4 id="configurationerrorsexceptionconfigurationerrorsexception方法"><code>ConfigurationErrorsException::ConfigurationErrorsException</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationErrorsException() noexcept : Runtime::SystemException(String(&quot;Configuration error&quot;))</code></pre>
+<p>提供 <code>ConfigurationErrorsException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationerrorsexceptionconfigurationerrorsexception方法"><code>ConfigurationErrorsException::ConfigurationErrorsException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ConfigurationErrorsException(String text) noexcept : Runtime::SystemException(std::move(text))</code></pre>
+<p>提供 <code>ConfigurationErrorsException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="appsettingssection类型"><code>AppSettingsSection</code>（类型）</h4>
+<pre><code class="language-cpp">class AppSettingsSection {</code></pre>
+<p>类型 <code>AppSettingsSection</code>：职责与用法见下列公开成员。</p>
+<h4 id="appsettingssectioncount方法"><code>AppSettingsSection::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="appsettingssectionget方法"><code>AppSettingsSection::Get</code>（方法）</h4>
+<pre><code class="language-cpp">String Get(const String&amp; key) const</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="appsettingssectionoperator方法"><code>AppSettingsSection::operator</code>（方法）</h4>
+<pre><code class="language-cpp">String operator[](const String&amp; key) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>key</code>：输入参数 <code>key</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="appsettingssectionset方法"><code>AppSettingsSection::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, const String&amp; value)</code></pre>
+<p>设置 <code>Set</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="appsettingssectioncontains方法"><code>AppSettingsSection::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key) const</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="appsettingssectionkeys方法"><code>AppSettingsSection::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const</code></pre>
+<p>提供 <code>Keys</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="appsettingssectionremove方法"><code>AppSettingsSection::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">void Remove(const String&amp; key)</code></pre>
+<p>移除 <code>Remove</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="appsettingssectionclear方法"><code>AppSettingsSection::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettings类型"><code>ConnectionStringSettings</code>（类型）</h4>
+<pre><code class="language-cpp">class ConnectionStringSettings {</code></pre>
+<p>类型 <code>ConnectionStringSettings</code>：职责与用法见下列公开成员。</p>
+<h4 id="connectionstringsettingsconnectionstringsettings方法"><code>ConnectionStringSettings::ConnectionStringSettings</code>（方法）</h4>
+<pre><code class="language-cpp">ConnectionStringSettings()</code></pre>
+<p>提供 <code>ConnectionStringSettings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingsconnectionstringsettings方法"><code>ConnectionStringSettings::ConnectionStringSettings</code>（方法）</h4>
+<pre><code class="language-cpp">ConnectionStringSettings(String settingsName, String settingsConnectionString, String settingsProviderName = String()) : name(std::move(settingsName)) , connectionString(std::move(settingsConnectionString)) , providerName(std::move(settingsProviderName))</code></pre>
+<p>构造 <code>ConnectionStringSettings</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>settingsName</code>：输入参数 <code>settingsName</code>。</li><li>参数 <code>settingsConnectionString</code>：输入参数 <code>settingsConnectionString</code>。</li><li>参数 <code>settingsProviderName</code>：输入参数 <code>settingsProviderName</code>。</li></ul>
+<h4 id="connectionstringsettingsname方法"><code>ConnectionStringSettings::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingsconnectionstring方法"><code>ConnectionStringSettings::ConnectionString</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ConnectionString() const noexcept</code></pre>
+<p>提供 <code>ConnectionString</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingsprovidername方法"><code>ConnectionStringSettings::ProviderName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ProviderName() const noexcept</code></pre>
+<p>提供 <code>ProviderName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingssetconnectionstring方法"><code>ConnectionStringSettings::SetConnectionString</code>（方法）</h4>
+<pre><code class="language-cpp">void SetConnectionString(const String&amp; value)</code></pre>
+<p>设置 <code>SetConnectionString</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingssetprovidername方法"><code>ConnectionStringSettings::SetProviderName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetProviderName(const String&amp; value)</code></pre>
+<p>设置 <code>SetProviderName</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingscollection类型"><code>ConnectionStringSettingsCollection</code>（类型）</h4>
+<pre><code class="language-cpp">class ConnectionStringSettingsCollection {</code></pre>
+<p>类型 <code>ConnectionStringSettingsCollection</code>：职责与用法见下列公开成员。</p>
+<h4 id="connectionstringsettingscollectioncount方法"><code>ConnectionStringSettingsCollection::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="connectionstringsettingscollectionisempty方法"><code>ConnectionStringSettingsCollection::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="connectionstringsettingscollectionadd方法"><code>ConnectionStringSettingsCollection::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const ConnectionStringSettings&amp; settings)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>settings</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingscollectionoperator方法"><code>ConnectionStringSettingsCollection::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ConnectionStringSettings operator[](SizeType index) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="connectionstringsettingscollectionoperator方法"><code>ConnectionStringSettingsCollection::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ConnectionStringSettings operator[](const String&amp; name) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="connectionstringsettingscollectioncontains方法"><code>ConnectionStringSettingsCollection::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; name) const</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="connectionstringsettingscollectionclear方法"><code>ConnectionStringSettingsCollection::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="connectionstringsettingscollectionitems方法"><code>ConnectionStringSettingsCollection::Items</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;ConnectionStringSettings&gt;&amp; Items() const noexcept</code></pre>
+<p>提供 <code>Items</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationsection类型"><code>ConfigurationSection</code>（类型）</h4>
+<pre><code class="language-cpp">class ConfigurationSection {</code></pre>
+<p>类型 <code>ConfigurationSection</code>：职责与用法见下列公开成员。</p>
+<h4 id="configurationsectionconfigurationsection方法"><code>ConfigurationSection::ConfigurationSection</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationSection()</code></pre>
+<p>提供 <code>ConfigurationSection</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationsectionconfigurationsection方法"><code>ConfigurationSection::ConfigurationSection</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ConfigurationSection(String sectionName) : name(std::move(sectionName))</code></pre>
+<p>提供 <code>ConfigurationSection</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>sectionName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationsectionname方法"><code>ConfigurationSection::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationsectionget方法"><code>ConfigurationSection::Get</code>（方法）</h4>
+<pre><code class="language-cpp">String Get(const String&amp; key) const</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="configurationsectionset方法"><code>ConfigurationSection::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, const String&amp; value)</code></pre>
+<p>设置 <code>Set</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationsectioncontains方法"><code>ConfigurationSection::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key) const</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="configurationsectioncount方法"><code>ConfigurationSection::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="configurationsectionkeys方法"><code>ConfigurationSection::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const</code></pre>
+<p>提供 <code>Keys</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configuration类型"><code>Configuration</code>（类型）</h4>
+<pre><code class="language-cpp">class Configuration {</code></pre>
+<p>类型 <code>Configuration</code>：职责与用法见下列公开成员。</p>
+<h4 id="configurationconfiguration方法"><code>Configuration::Configuration</code>（方法）</h4>
+<pre><code class="language-cpp">Configuration()</code></pre>
+<p>提供 <code>Configuration</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationappsettings方法"><code>Configuration::AppSettings</code>（方法）</h4>
+<pre><code class="language-cpp">AppSettingsSection&amp; AppSettings() noexcept</code></pre>
+<p>提供 <code>AppSettings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationappsettings方法"><code>Configuration::AppSettings</code>（方法）</h4>
+<pre><code class="language-cpp">const AppSettingsSection&amp; AppSettings() const noexcept</code></pre>
+<p>提供 <code>AppSettings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationconnectionstrings方法"><code>Configuration::ConnectionStrings</code>（方法）</h4>
+<pre><code class="language-cpp">ConnectionStringSettingsCollection&amp; ConnectionStrings() noexcept</code></pre>
+<p>提供 <code>ConnectionStrings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationconnectionstrings方法"><code>Configuration::ConnectionStrings</code>（方法）</h4>
+<pre><code class="language-cpp">const ConnectionStringSettingsCollection&amp; ConnectionStrings() const noexcept</code></pre>
+<p>提供 <code>ConnectionStrings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationsections方法"><code>Configuration::Sections</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationSection&amp; Sections(const String&amp; name)</code></pre>
+<p>取（必要时创建）自定义节</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationgetsection方法"><code>Configuration::GetSection</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigurationSection* GetSection(const String&amp; name)</code></pre>
+<p>获取 <code>GetSection</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="configurationgetsection方法"><code>Configuration::GetSection</code>（方法）</h4>
+<pre><code class="language-cpp">const ConfigurationSection* GetSection(const String&amp; name) const</code></pre>
+<p>获取 <code>GetSection</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="configurationfilepath方法"><code>Configuration::FilePath</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; FilePath() const noexcept</code></pre>
+<p>提供 <code>FilePath</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationloadfromfile方法"><code>Configuration::LoadFromFile</code>（方法）</h4>
+<pre><code class="language-cpp">static Configuration LoadFromFile(const String&amp; path)</code></pre>
+<p>执行 <code>LoadFromFile</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationloadfromxml方法"><code>Configuration::LoadFromXml</code>（方法）</h4>
+<pre><code class="language-cpp">static Configuration LoadFromXml(const String&amp; xml)</code></pre>
+<p>执行 <code>LoadFromXml</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>xml</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationsave方法"><code>Configuration::Save</code>（方法）</h4>
+<pre><code class="language-cpp">bool Save(const String&amp; path) const</code></pre>
+<p>执行 <code>Save</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationtoxml方法"><code>Configuration::ToXml</code>（方法）</h4>
+<pre><code class="language-cpp">String ToXml() const</code></pre>
+<p>提供 <code>ToXml</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="configurationmanager类型"><code>ConfigurationManager</code>（类型）</h4>
+<pre><code class="language-cpp">class ConfigurationManager {</code></pre>
+<p>类型 <code>ConfigurationManager</code>：职责与用法见下列公开成员。</p>
+<h4 id="configurationmanagersetconfigurationfile方法"><code>ConfigurationManager::SetConfigurationFile</code>（方法）</h4>
+<pre><code class="language-cpp">static void SetConfigurationFile(const String&amp; path)</code></pre>
+<p>设置 <code>SetConfigurationFile</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationmanagerconfigurationfile方法"><code>ConfigurationManager::ConfigurationFile</code>（方法）</h4>
+<pre><code class="language-cpp">static const String&amp; ConfigurationFile()</code></pre>
+<p>提供 <code>ConfigurationFile</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationmanageropenexeconfiguration方法"><code>ConfigurationManager::OpenExeConfiguration</code>（方法）</h4>
+<pre><code class="language-cpp">static Configuration&amp; OpenExeConfiguration()</code></pre>
+<p>执行 <code>OpenExeConfiguration</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationmanagerappsettings方法"><code>ConfigurationManager::AppSettings</code>（方法）</h4>
+<pre><code class="language-cpp">static AppSettingsSection AppSettings()</code></pre>
+<p>提供 <code>AppSettings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationmanagerconnectionstrings方法"><code>ConfigurationManager::ConnectionStrings</code>（方法）</h4>
+<pre><code class="language-cpp">static ConnectionStringSettingsCollection ConnectionStrings()</code></pre>
+<p>提供 <code>ConnectionStrings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="configurationmanagergetsection方法"><code>ConfigurationManager::GetSection</code>（方法）</h4>
+<pre><code class="language-cpp">static ConfigurationSection* GetSection(const String&amp; name)</code></pre>
+<p>获取 <code>GetSection</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="configurationmanagerrefresh方法"><code>ConfigurationManager::Refresh</code>（方法）</h4>
+<pre><code class="language-cpp">static void Refresh()</code></pre>
+<p>重新从磁盘读取（修改配置文件后调用）</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h2 id="asl-configuration-featuretoggleh">ASL/Configuration/FeatureToggle.h</h2>
+<h4 id="featuretoggle类型"><code>FeatureToggle</code>（类型）</h4>
+<pre><code class="language-cpp">struct FeatureToggle final {</code></pre>
+<p>一条功能开关的定义。</p>
+<h4 id="featuretogglekey字段"><code>FeatureToggle::Key</code>（字段）</h4>
+<pre><code class="language-cpp">String Key</code></pre>
+<p>开关的唯一键；注册与查询都以它为准。</p>
+<h4 id="featuretoggleenabled字段"><code>FeatureToggle::Enabled</code>（字段）</h4>
+<pre><code class="language-cpp">bool Enabled = false</code></pre>
+<p>总开关；为 false 时该开关对所有 subject 关闭。</p>
+<h4 id="featuretogglerolloutpercentage字段"><code>FeatureToggle::RolloutPercentage</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 RolloutPercentage</code></pre>
+<p>放量百分比，取值 0..100；100 表示全量，0 表示不放量。</p>
+<h4 id="featuretoggleseed字段"><code>FeatureToggle::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Seed</code></pre>
+<p>灰度哈希种子，参与确定性分桶。</p>
+<h4 id="featuretoggleallowedsubjects字段"><code>FeatureToggle::AllowedSubjects</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; AllowedSubjects</code></pre>
+<p>subject 白名单；为空表示不限制。</p>
+<h4 id="featuretoggleevaluator类型"><code>FeatureToggleEvaluator</code>（类型）</h4>
+<pre><code class="language-cpp">class FeatureToggleEvaluator final {</code></pre>
+<p>功能开关求值器：维护注册表并提供确定性灰度判定。</p>
+<h4 id="featuretoggleevaluatorregister方法"><code>FeatureToggleEvaluator::Register</code>（方法）</h4>
+<pre><code class="language-cpp">void Register(const FeatureToggle&amp; toggle)</code></pre>
+<p>注册一条开关；同 Key 重复注册覆盖已有条目。</p>
+<ul><li>参数 <code>toggle</code>：待注册的开关，按其 <code>Key</code> 建立索引。</li></ul>
+<h4 id="featuretoggleevaluatorisenabled方法"><code>FeatureToggleEvaluator::IsEnabled</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEnabled(StringView key, StringView subject = StringView()) const</code></pre>
+<p>判断某个 key 对给定 subject 是否启用。</p>
+<ul><li>参数 <code>key</code>：开关键；未注册返回 false。</li><li>参数 <code>subject</code>：主体标识；白名单与百分比分桶都使用它。</li><li>返回：启用返回 true，否则返回 false。</li></ul>
+<h4 id="featuretoggleevaluatorcontains方法"><code>FeatureToggleEvaluator::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(StringView key) const noexcept</code></pre>
+<p>查询某个 key 是否已注册。</p>
+<ul><li>参数 <code>key</code>：开关键。</li><li>返回：已注册返回 true，否则返回 false。</li></ul>
+<h4 id="featuretoggleevaluatorclear方法"><code>FeatureToggleEvaluator::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空所有已注册开关。</p>
+<h2 id="asl-configuration-policyevaluatorh">ASL/Configuration/PolicyEvaluator.h</h2>
+<h4 id="policyeffect类型"><code>PolicyEffect</code>（类型）</h4>
+<pre><code class="language-cpp">enum class PolicyEffect {</code></pre>
+<p>策略判定结果。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None</code></pre>
+<p>无匹配规则（不表态）。</p>
+<h4 id="allow枚举值"><code>Allow</code>（枚举值）</h4>
+<pre><code class="language-cpp">Allow</code></pre>
+<p>允许。</p>
+<h4 id="deny枚举值"><code>Deny</code>（枚举值）</h4>
+<pre><code class="language-cpp">Deny</code></pre>
+<p>拒绝。</p>
+<h4 id="policyrule类型"><code>PolicyRule</code>（类型）</h4>
+<pre><code class="language-cpp">struct PolicyRule final {</code></pre>
+<p>一条策略规则。</p>
+<h4 id="policyruleaction字段"><code>PolicyRule::Action</code>（字段）</h4>
+<pre><code class="language-cpp">String Action</code></pre>
+<p>动作字段模式；空串在加入求值器时按 "*" 处理。</p>
+<h4 id="policyruleresource字段"><code>PolicyRule::Resource</code>（字段）</h4>
+<pre><code class="language-cpp">String Resource</code></pre>
+<p>资源字段模式；"*" 匹配任意资源。</p>
+<h4 id="policyrulesubject字段"><code>PolicyRule::Subject</code>（字段）</h4>
+<pre><code class="language-cpp">String Subject</code></pre>
+<p>主体字段模式；"*" 匹配任意主体。</p>
+<h4 id="policyruleeffect字段"><code>PolicyRule::Effect</code>（字段）</h4>
+<pre><code class="language-cpp">PolicyEffect Effect = PolicyEffect::Allow</code></pre>
+<p>规则的判定效果，默认为 Allow。</p>
+<h4 id="policyrulepriority字段"><code>PolicyRule::Priority</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Priority</code></pre>
+<p>优先级，数值大者优先，默认为 0。</p>
+<h4 id="policyevaluator类型"><code>PolicyEvaluator</code>（类型）</h4>
+<pre><code class="language-cpp">class PolicyEvaluator final {</code></pre>
+<p>策略求值器：维护一组规则，并对给定的 (action, resource, subject) 三元组 按「优先级高者胜、同级 Deny 胜」的规则给出判定。</p>
+<h4 id="policyevaluatoraddrule方法"><code>PolicyEvaluator::AddRule</code>（方法）</h4>
+<pre><code class="language-cpp">void AddRule(const PolicyRule&amp; rule)</code></pre>
+<p>增加一条规则。若 rule.Action 为空串，则按 "*" 存储（匹配任意动作）。</p>
+<ul><li>参数 <code>rule</code>：待加入的规则（按值拷贝）。</li></ul>
+<h4 id="policyevaluatorevaluate方法"><code>PolicyEvaluator::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">PolicyEffect Evaluate(StringView action, StringView resource, StringView subject) const</code></pre>
+<p>对三元组求值：返回所有命中规则中优先级最高者的效果； 优先级相同则 Deny 胜出；无命中规则返回 PolicyEffect::None。 比较大小写敏感。</p>
+<ul><li>参数 <code>action</code>：待判定的动作。</li><li>参数 <code>resource</code>：待判定的资源。</li><li>参数 <code>subject</code>：待判定的主体。</li><li>返回：判定结果。</li></ul>
+<h4 id="policyevaluatorrulecount方法"><code>PolicyEvaluator::RuleCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RuleCount() const noexcept</code></pre>
+<p>返回当前规则数量。</p>
+<ul><li>返回：规则条数。</li></ul>
+<h4 id="policyevaluatorclear方法"><code>PolicyEvaluator::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部规则。</p>
+<h2 id="extension-configuration-configprofileh">Extension/Configuration/ConfigProfile.h</h2>
+<h4 id="configlayer类型"><code>ConfigLayer</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ConfigLayer : UInt8 {</code></pre>
+<p>配置来源层，数值越大优先级越高。</p>
+<h4 id="defaults枚举值"><code>Defaults</code>（枚举值）</h4>
+<pre><code class="language-cpp">Defaults = 0</code></pre>
+<p>代码内置默认值。</p>
+<h4 id="file枚举值"><code>File</code>（枚举值）</h4>
+<pre><code class="language-cpp">File = 1</code></pre>
+<p>配置文件。</p>
+<h4 id="environment枚举值"><code>Environment</code>（枚举值）</h4>
+<pre><code class="language-cpp">Environment = 2</code></pre>
+<p>环境变量。</p>
+<h4 id="overrides枚举值"><code>Overrides</code>（枚举值）</h4>
+<pre><code class="language-cpp">Overrides = 3</code></pre>
+<p>命令行 / 运行时显式覆盖。</p>
+<h4 id="configchangekind类型"><code>ConfigChangeKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ConfigChangeKind : UInt8 {</code></pre>
+<p>配置差异类型。</p>
+<h4 id="added枚举值"><code>Added</code>（枚举值）</h4>
+<pre><code class="language-cpp">Added</code></pre>
+<p>目标新增了键。</p>
+<h4 id="removed枚举值"><code>Removed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Removed</code></pre>
+<p>目标移除了键。</p>
+<h4 id="modified枚举值"><code>Modified</code>（枚举值）</h4>
+<pre><code class="language-cpp">Modified</code></pre>
+<p>有效值发生变化。</p>
+<h4 id="configchange类型"><code>ConfigChange</code>（类型）</h4>
+<pre><code class="language-cpp">struct ConfigChange {</code></pre>
+<p>一条配置差异。</p>
+<h4 id="configchangekey字段"><code>ConfigChange::Key</code>（字段）</h4>
+<pre><code class="language-cpp">String Key</code></pre>
+<p>键（已小写规范化）。</p>
+<h4 id="configchangeoldvalue字段"><code>ConfigChange::OldValue</code>（字段）</h4>
+<pre><code class="language-cpp">String OldValue</code></pre>
+<p>当前有效值；Added 时为空。</p>
+<h4 id="configchangenewvalue字段"><code>ConfigChange::NewValue</code>（字段）</h4>
+<pre><code class="language-cpp">String NewValue</code></pre>
+<p>目标有效值；Removed 时为空。</p>
+<h4 id="configchangekind字段"><code>ConfigChange::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">ConfigChangeKind Kind = ConfigChangeKind::Modified</code></pre>
+<p>差异类型。</p>
+<h4 id="configprofile类型"><code>ConfigProfile</code>（类型）</h4>
+<pre><code class="language-cpp">class ConfigProfile final {</code></pre>
+<p>分层配置表。</p>
+<h4 id="configprofileconfigprofile方法"><code>ConfigProfile::ConfigProfile</code>（方法）</h4>
+<pre><code class="language-cpp">ConfigProfile()</code></pre>
+<p>构造空配置表。</p>
+<h4 id="configprofileset方法"><code>ConfigProfile::Set</code>（方法）</h4>
+<pre><code class="language-cpp">bool Set(ConfigLayer layer, const String&amp; key, const String&amp; value)</code></pre>
+<p>写入一条配置（同层同名键覆盖）。</p>
+<ul><li>参数 <code>layer</code>：来源层。</li><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：原始值，可含 ${Key} 占位符。</li><li>返回：键合法时 true。</li></ul>
+<h4 id="configprofileremove方法"><code>ConfigProfile::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(ConfigLayer layer, const String&amp; key)</code></pre>
+<p>删除某层的一条配置。</p>
+<ul><li>参数 <code>layer</code>：来源层。</li><li>参数 <code>key</code>：键。</li><li>返回：原本存在时 true。</li></ul>
+<h4 id="configprofiletryget方法"><code>ConfigProfile::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, String&amp; value) const</code></pre>
+<p>读取插值后的有效值。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：找到时写入有效值。</li><li>返回：键存在时 true。</li></ul>
+<h4 id="configprofileget方法"><code>ConfigProfile::Get</code>（方法）</h4>
+<pre><code class="language-cpp">String Get(const String&amp; key, const String&amp; fallback) const</code></pre>
+<p>读取有效值，不存在时返回默认值。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>fallback</code>：默认值。</li><li>返回：有效值或默认值。</li></ul>
+<h4 id="configprofiletrygetlayer方法"><code>ConfigProfile::TryGetLayer</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetLayer(const String&amp; key, ConfigLayer&amp; layer) const</code></pre>
+<p>查询某个键的生效来源层。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>layer</code>：生效层。</li><li>返回：键存在时 true。</li></ul>
+<h4 id="configprofilecontains方法"><code>ConfigProfile::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key) const</code></pre>
+<p>是否包含键。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>返回：存在时 true。</li></ul>
+<h4 id="configprofilekeys方法"><code>ConfigProfile::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const</code></pre>
+<p>全部键（已小写规范化并按字典序排列）。</p>
+<ul><li>返回：键列表。</li></ul>
+<h4 id="configprofilesnapshot方法"><code>ConfigProfile::Snapshot</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Dictionary&lt;String, String&gt; Snapshot() const</code></pre>
+<p>插值后的全量快照。</p>
+<ul><li>返回：键到有效值的字典。</li></ul>
+<h4 id="configprofilecount方法"><code>ConfigProfile::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const</code></pre>
+<p>合并后键的数量。</p>
+<ul><li>返回：去重后的键数量。</li></ul>
+<h4 id="configprofileclear方法"><code>ConfigProfile::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部条目（保留插值开关）。</p>
+<h4 id="configprofilesetinterpolationenabled方法"><code>ConfigProfile::SetInterpolationEnabled</code>（方法）</h4>
+<pre><code class="language-cpp">void SetInterpolationEnabled(bool enabled) noexcept</code></pre>
+<p>开关占位符插值。</p>
+<ul><li>参数 <code>enabled</code>：是否启用。</li></ul>
+<h4 id="configprofileisinterpolationenabled方法"><code>ConfigProfile::IsInterpolationEnabled</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInterpolationEnabled() const noexcept</code></pre>
+<p>插值是否启用。</p>
+<ul><li>返回：启用时 true。</li></ul>
+<h4 id="configprofilehasunresolvedplaceholders方法"><code>ConfigProfile::HasUnresolvedPlaceholders</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasUnresolvedPlaceholders() const</code></pre>
+<p>是否存在未解析的占位符（未知键、循环引用或深度超限）。</p>
+<ul><li>返回：存在时 true。</li></ul>
+<h4 id="configprofiletrygetint32方法"><code>ConfigProfile::TryGetInt32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetInt32(const String&amp; key, Int32&amp; value) const</code></pre>
+<p>整串读取 Int32。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：解析结果。</li><li>返回：存在且整串可解析时 true。</li></ul>
+<h4 id="configprofiletrygetfloat64方法"><code>ConfigProfile::TryGetFloat64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetFloat64(const String&amp; key, Float64&amp; value) const</code></pre>
+<p>整串读取 Float64。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：解析结果。</li><li>返回：存在且整串可解析时 true。</li></ul>
+<h4 id="configprofiletrygetbool方法"><code>ConfigProfile::TryGetBool</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetBool(const String&amp; key, bool&amp; value) const</code></pre>
+<p>读取布尔值。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：解析结果。</li><li>返回：存在且是受支持的布尔字面量时 true。</li></ul>
+<h4 id="configprofilediff方法"><code>ConfigProfile::Diff</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ConfigChange&gt; Diff( const ConfigProfile&amp; other) const</code></pre>
+<p>与另一份配置比较有效值差异。</p>
+<ul><li>参数 <code>other</code>：目标配置。</li><li>返回：按键排序的差异列表。</li></ul>
+<h4 id="configprofilelayername方法"><code>ConfigProfile::LayerName</code>（方法）</h4>
+<pre><code class="language-cpp">static String LayerName(ConfigLayer layer)</code></pre>
+<p>配置层的可读名称。</p>
+<ul><li>参数 <code>layer</code>：层。</li><li>返回：名称。</li></ul>
+<h2 id="extension-configuration-envfileh">Extension/Configuration/EnvFile.h</h2>
+<h4 id="environmentfile类型"><code>EnvironmentFile</code>（类型）</h4>
+<pre><code class="language-cpp">class EnvironmentFile final {</code></pre>
+<p>.env 文件解析结果（内存键值表）。</p>
+<h4 id="environmentfileenvironmentfile方法"><code>EnvironmentFile::EnvironmentFile</code>（方法）</h4>
+<pre><code class="language-cpp">EnvironmentFile()</code></pre>
+<p>构造空配置表。</p>
+<h4 id="environmentfileparse方法"><code>EnvironmentFile::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">void Parse(const String&amp; text)</code></pre>
+<p>解析整段 .env 文本（可重复调用，后解析的键覆盖同名前值）。</p>
+<ul><li>参数 <code>text</code>：文件内容。</li></ul>
+<h4 id="environmentfiletryget方法"><code>EnvironmentFile::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, String&amp; value) const</code></pre>
+<p>按键读取，找不到时返回 false。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：值输出。</li><li>返回：找到时 true。</li></ul>
+<h4 id="environmentfileget方法"><code>EnvironmentFile::Get</code>（方法）</h4>
+<pre><code class="language-cpp">String Get(const String&amp; key, const String&amp; fallback) const</code></pre>
+<p>按键读取，找不到时返回给定默认值。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>fallback</code>：默认值。</li><li>返回：值。</li></ul>
+<h4 id="environmentfilecontains方法"><code>EnvironmentFile::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key) const</code></pre>
+<p>是否包含某键。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>返回：存在时 true。</li></ul>
+<h4 id="environmentfilecount方法"><code>EnvironmentFile::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>键值数量。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="environmentfilekeys方法"><code>EnvironmentFile::Keys</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Keys() const</code></pre>
+<p>全部键（按首次出现顺序）。</p>
+<ul><li>返回：键列表。</li></ul>
+<h4 id="environmentfileset方法"><code>EnvironmentFile::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, const String&amp; value)</code></pre>
+<p>直接设置一个键值（同名覆盖）。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：值。</li></ul>
+<h4 id="environmentfileclear方法"><code>EnvironmentFile::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空配置表。</p>
+<h2 id="extension-configuration-featureflagsh">Extension/Configuration/FeatureFlags.h</h2>
+<h4 id="featureflagreason类型"><code>FeatureFlagReason</code>（类型）</h4>
+<pre><code class="language-cpp">enum class FeatureFlagReason : UInt8 {</code></pre>
+<p>开关命中 / 未命中的原因（便于审计与日志）。</p>
+<h4 id="notfound枚举值"><code>NotFound</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotFound</code></pre>
+<p>开关未注册。</p>
+<h4 id="explicitoff枚举值"><code>ExplicitOff</code>（枚举值）</h4>
+<pre><code class="language-cpp">ExplicitOff</code></pre>
+<p>显式关闭。</p>
+<h4 id="dependencydisabled枚举值"><code>DependencyDisabled</code>（枚举值）</h4>
+<pre><code class="language-cpp">DependencyDisabled</code></pre>
+<p>依赖开关未启用。</p>
+<h4 id="dependencycycle枚举值"><code>DependencyCycle</code>（枚举值）</h4>
+<pre><code class="language-cpp">DependencyCycle</code></pre>
+<p>依赖链成环。</p>
+<h4 id="expliciton枚举值"><code>ExplicitOn</code>（枚举值）</h4>
+<pre><code class="language-cpp">ExplicitOn</code></pre>
+<p>显式开启。</p>
+<h4 id="allowlist枚举值"><code>AllowList</code>（枚举值）</h4>
+<pre><code class="language-cpp">AllowList</code></pre>
+<p>命中白名单。</p>
+<h4 id="percentagerollout枚举值"><code>PercentageRollout</code>（枚举值）</h4>
+<pre><code class="language-cpp">PercentageRollout</code></pre>
+<p>由百分比放量决定。</p>
+<h4 id="defaulton枚举值"><code>DefaultOn</code>（枚举值）</h4>
+<pre><code class="language-cpp">DefaultOn</code></pre>
+<p>默认开启。</p>
+<h4 id="defaultoff枚举值"><code>DefaultOff</code>（枚举值）</h4>
+<pre><code class="language-cpp">DefaultOff</code></pre>
+<p>默认关闭。</p>
+<h4 id="missingbucketkey枚举值"><code>MissingBucketKey</code>（枚举值）</h4>
+<pre><code class="language-cpp">MissingBucketKey</code></pre>
+<p>缺少分桶键，回落默认值。</p>
+<h4 id="featureflagcontext类型"><code>FeatureFlagContext</code>（类型）</h4>
+<pre><code class="language-cpp">struct FeatureFlagContext {</code></pre>
+<p>一次开关求值的上下文。</p>
+<h4 id="featureflagcontextuserid字段"><code>FeatureFlagContext::UserId</code>（字段）</h4>
+<pre><code class="language-cpp">String UserId</code></pre>
+<p>用户标识。</p>
+<h4 id="featureflagcontexttenantid字段"><code>FeatureFlagContext::TenantId</code>（字段）</h4>
+<pre><code class="language-cpp">String TenantId</code></pre>
+<p>租户标识。</p>
+<h4 id="featureflagcontextbucketkey字段"><code>FeatureFlagContext::BucketKey</code>（字段）</h4>
+<pre><code class="language-cpp">String BucketKey</code></pre>
+<p>分桶键；为空时回退 UserId。</p>
+<h4 id="featureflagresult类型"><code>FeatureFlagResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct FeatureFlagResult {</code></pre>
+<p>开关求值结果。</p>
+<h4 id="featureflagresultenabled字段"><code>FeatureFlagResult::Enabled</code>（字段）</h4>
+<pre><code class="language-cpp">bool Enabled = false</code></pre>
+<p>是否启用。</p>
+<h4 id="featureflagresultreason字段"><code>FeatureFlagResult::Reason</code>（字段）</h4>
+<pre><code class="language-cpp">FeatureFlagReason Reason = FeatureFlagReason::NotFound</code></pre>
+<p>决策原因。</p>
+<h4 id="featureflagresultbucket字段"><code>FeatureFlagResult::Bucket</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Bucket</code></pre>
+<p>计算得到的桶号（0..99）。</p>
+<h4 id="featureflagresultpercentage字段"><code>FeatureFlagResult::Percentage</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Percentage</code></pre>
+<p>生效的放量百分比。</p>
+<h4 id="featureflags类型"><code>FeatureFlags</code>（类型）</h4>
+<pre><code class="language-cpp">class FeatureFlags final {</code></pre>
+<p>特性开关注册表与求值器。</p>
+<h4 id="featureflagsfeatureflags方法"><code>FeatureFlags::FeatureFlags</code>（方法）</h4>
+<pre><code class="language-cpp">FeatureFlags()</code></pre>
+<p>构造空注册表。</p>
+<h4 id="featureflagsbucketof方法"><code>FeatureFlags::BucketOf</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 BucketOf(const String&amp; flagKey, const String&amp; bucketKey, const String&amp; salt = String())</code></pre>
+<p>稳定分桶：FNV-1a 64 对输入取模 100。</p>
+<ul><li>参数 <code>flagKey</code>：开关名。</li><li>参数 <code>bucketKey</code>：分桶键。</li><li>参数 <code>salt</code>：盐值，可为空。</li><li>返回：0..99 的桶号。</li></ul>
+<h4 id="featureflagsregister方法"><code>FeatureFlags::Register</code>（方法）</h4>
+<pre><code class="language-cpp">bool Register(const String&amp; key, bool defaultEnabled = false)</code></pre>
+<p>注册一个开关（重名返回 false，不覆盖已有规则）。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>参数 <code>defaultEnabled</code>：默认值。</li><li>返回：注册成功时 true。</li></ul>
+<h4 id="featureflagsremove方法"><code>FeatureFlags::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const String&amp; key)</code></pre>
+<p>删除一个开关。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>返回：原本存在时 true。</li></ul>
+<h4 id="featureflagscontains方法"><code>FeatureFlags::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key) const</code></pre>
+<p>是否注册了某开关。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>返回：存在时 true。</li></ul>
+<h4 id="featureflagscount方法"><code>FeatureFlags::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>开关数量。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="featureflagsclear方法"><code>FeatureFlags::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部开关（保留盐值）。</p>
+<h4 id="featureflagssetsalt方法"><code>FeatureFlags::SetSalt</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSalt(const String&amp; salt)</code></pre>
+<p>设置分桶盐值。</p>
+<ul><li>参数 <code>salt</code>：盐值。</li></ul>
+<h4 id="featureflagssalt方法"><code>FeatureFlags::Salt</code>（方法）</h4>
+<pre><code class="language-cpp">String Salt() const</code></pre>
+<p>读取分桶盐值。</p>
+<ul><li>返回：盐值。</li></ul>
+<h4 id="featureflagssetexplicit方法"><code>FeatureFlags::SetExplicit</code>（方法）</h4>
+<pre><code class="language-cpp">bool SetExplicit(const String&amp; key, bool enabled)</code></pre>
+<p>设置显式覆盖（最高优先级的开或关）。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>参数 <code>enabled</code>：开启或关闭。</li><li>返回：开关存在时 true。</li></ul>
+<h4 id="featureflagsclearexplicit方法"><code>FeatureFlags::ClearExplicit</code>（方法）</h4>
+<pre><code class="language-cpp">bool ClearExplicit(const String&amp; key)</code></pre>
+<p>清除显式覆盖。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>返回：开关存在时 true。</li></ul>
+<h4 id="featureflagssetrollout方法"><code>FeatureFlags::SetRollout</code>（方法）</h4>
+<pre><code class="language-cpp">bool SetRollout(const String&amp; key, UInt32 percentage)</code></pre>
+<p>设置百分比放量（0..100）。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>参数 <code>percentage</code>：百分比，超出范围时拒绝且不改动规则。</li><li>返回：配置成功时 true。</li></ul>
+<h4 id="featureflagsclearrollout方法"><code>FeatureFlags::ClearRollout</code>（方法）</h4>
+<pre><code class="language-cpp">bool ClearRollout(const String&amp; key)</code></pre>
+<p>清除百分比放量。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>返回：开关存在时 true。</li></ul>
+<h4 id="featureflagsaddallowlistentry方法"><code>FeatureFlags::AddAllowListEntry</code>（方法）</h4>
+<pre><code class="language-cpp">bool AddAllowListEntry(const String&amp; key, const String&amp; identity)</code></pre>
+<p>追加白名单条目（自动去重）。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>参数 <code>identity</code>：用户 / 租户 / 分桶键原文。</li><li>返回：配置成功时 true。</li></ul>
+<h4 id="featureflagsclearallowlist方法"><code>FeatureFlags::ClearAllowList</code>（方法）</h4>
+<pre><code class="language-cpp">bool ClearAllowList(const String&amp; key)</code></pre>
+<p>清空白名单。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>返回：开关存在时 true。</li></ul>
+<h4 id="featureflagsallowlistcount方法"><code>FeatureFlags::AllowListCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AllowListCount(const String&amp; key) const</code></pre>
+<p>白名单条目数量。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>返回：数量；不存在时返回 0。</li></ul>
+<h4 id="featureflagssetdependency方法"><code>FeatureFlags::SetDependency</code>（方法）</h4>
+<pre><code class="language-cpp">bool SetDependency(const String&amp; key, const String&amp; requiresKey)</code></pre>
+<p>设置依赖开关；空串表示清除依赖。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>参数 <code>requiresKey</code>：依赖的开关名，允许尚未注册。</li><li>返回：开关存在时 true。</li></ul>
+<h4 id="featureflagshasdependencycycle方法"><code>FeatureFlags::HasDependencyCycle</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasDependencyCycle(const String&amp; key) const</code></pre>
+<p>检测依赖链是否成环（含自依赖）。</p>
+<ul><li>参数 <code>key</code>：起始开关名。</li><li>返回：成环时 true。</li></ul>
+<h4 id="featureflagsevaluate方法"><code>FeatureFlags::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">FeatureFlagResult Evaluate(const String&amp; key, const FeatureFlagContext&amp; context) const</code></pre>
+<p>求值一个开关。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>参数 <code>context</code>：上下文。</li><li>返回：是否启用、原因与桶号。</li></ul>
+<h4 id="featureflagsisenabled方法"><code>FeatureFlags::IsEnabled</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEnabled(const String&amp; key, const FeatureFlagContext&amp; context) const</code></pre>
+<p>求值一个开关的布尔结果。</p>
+<ul><li>参数 <code>key</code>：开关名。</li><li>参数 <code>context</code>：上下文。</li><li>返回：启用时 true。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

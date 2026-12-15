@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>构建与测试 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html" class="active">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="构建与测试">构建与测试</h1>
+<h2 id="1-工具链">1. 工具链</h2>
+<ul><li>任意 C++20 编译器即可使用本库（header-only）。</li><li>仓库脚本默认使用 <strong>Visual Studio 自带 clang</strong>（clang.exe + MSVC 头文件 + lld-link），</li></ul>
+<p>不依赖 CMake；正式工程可用 <code>CMakeLists.txt</code>。</p>
+<h2 id="2-buildsh-模式">2. build.sh 模式</h2>
+<pre><code class="language-bash">./build.sh              # 编译并运行测试（Release，-O2）
+./build.sh debug        # -O0 -g
+./build.sh release      # 显式 Release
+./build.sh only         # 只编译测试，不运行
+./build.sh check        # 只做语法检查（最快反馈）
+./build.sh pch          # 生成预编译头后编译测试（多 TU 工程适用）
+./build.sh bench        # 性能冒烟
+./build.sh hotbench     # 高频路径扫描（带 std 基线）
+./build.sh scriptbench  # 脚本 VM 场景基准
+./build.sh stringbench  # String/SSO/Builder 基准
+./build.sh listbench    # List 前向区间构造
+./build.sh emitbench    # ILGenerator 去重基准
+./build.sh rgbench      # RenderGraphCompiler 冷暖编译
+./build.sh matrixautobench
+./build.sh sortbench
+./build.sh latest       # 用 clang -std=c++2c 编译并运行</code></pre>
+<h2 id="3-环境变量">3. 环境变量</h2>
+<div class="table-wrap"><table><thead><tr><th>变量</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>ASL_TEST_ONLY=245,246</code></td><td>只跑名字含 245 或 246 的用例（子串匹配、逗号分隔）</td></tr>
+<tr><td><code>ASL_TEST_SKIP=Net</code></td><td>跳过名字含 Net 的用例</td></tr>
+<tr><td><code>ASL_TEST_TIMING=1</code></td><td>打印最慢的 12 个小节</td></tr>
+<tr><td><code>ASL_SIMD=avx2</code> / <code>native</code></td><td>加 <code>-mavx2</code> / <code>-march=native</code>（产物可移植性自负）</td></tr>
+<tr><td><code>ASL_ENABLE_PLATFORM_BINDINGS=0</code></td><td>关闭全部平台绑定模块</td></tr>
+<tr><td><code>ASL_ENABLE_DRAWING=0</code> / <code>ASL_ENABLE_MEDIA=0</code></td><td>单独关闭绘图/媒体</td></tr>
+</tbody></table></div>
+<blockquote>注意：历史变量前缀 <code>XCL_<em></code> 已随全库更名改为 <code>ASL_</em></code>；旧脚本请同步修改。</blockquote>
+<h2 id="4-测试组织">4. 测试组织</h2>
+<ul><li><code>tests/ASL_Tests.cpp</code>：测试主体 + 公共 CHECK 宏 + 环境变量解析。</li><li><code>tests/Round*.inl</code>：按批次拆分的用例，函数名 <code>TestRoundNNN</code>。</li><li><code>CHECK_SECTION("...")</code> / <code>CHECK(expr)</code> / <code>CHECK_STRING</code> / <code>CHECK_BYTES</code>。</li><li>按批次编写的好处：review 时能直接对应到 <code>PROGRESS.md</code> 的一条记录。</li></ul>
+<h2 id="5-提交前验证基线">5. 提交前验证基线</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>期望</th></tr></thead><tbody>
+<tr><td><code>./build.sh check</code></td><td>638 个模块头自包含通过；XML 块数约 4.4 万，<code>invalid=0</code></td></tr>
+<tr><td><code>./build.sh release</code></td><td>约 55.2 万检查、12 项既有 IO 临时目录失败、零警告</td></tr>
+<tr><td><code>./build.sh debug</code></td><td>同上</td></tr>
+</tbody></table></div>
+<p>12 项 IO 失败来自测试环境对临时目录/隔离存储的删除限制，<strong>非回归</strong>； 判断回归时只看非 IO 失败是否增加。</p>
+<h2 id="6-新增用例的最小步骤">6. 新增用例的最小步骤</h2>
+<ol><li>在 <code>tests/</code> 新建 <code>RoundNNN.inl</code>，写 <code>static void TestRoundNNN()</code>。</li><li>在 <code>tests/ASL_Tests.cpp</code> 中 <code>#include "RoundNNN.inl"</code> 并 <code>RunTest("TestRoundNNN", ...)</code>。</li><li>本地用 <code>ASL_TEST_ONLY=RoundNNN ./build.sh debug</code> 快速迭代。</li><li>全量运行 release/debug，确认非 IO 失败仍为 0。</li></ol>
+<h2 id="7-头文件卫生">7. 头文件卫生</h2>
+<ul><li>每个模块头必须能独立编译（<code>check</code> 会验证 638 个）。</li><li>引入 <code>&lt;windows.h&gt;</code> 的头必须在末尾清理污染宏，否则 hygiene 检查失败。</li><li>新增模块要同时接入 <code>ASL/ASL.h</code> 与 <code>build.sh</code> 的 <code>MODULE_HEADERS</code> 清单。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI 子系统 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html" class="active">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="gui-子系统">GUI 子系统</h1>
+<p><code>ASL/Gui</code> 约 50 个头文件、116 个控件类，是库内最大的子系统。设计目标是： <strong>XAML 可声明、C++ 可组合、像素级可控、无外部依赖</strong>。</p>
+<h2 id="1-入口与最小程序">1. 入口与最小程序</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Gui/GuiXaml.h&quot;
+
+using namespace ASL;
+using namespace ASL::Gui;
+
+int main()
+{
+    UiSurface surface(640, 400);
+    XamlContext context;
+    if (!XamlLoader::Apply(String(
+            &quot;&lt;StackPanel Spacing=\&quot;8\&quot; Padding=\&quot;12\&quot;&gt;&quot;
+            &quot;  &lt;TextBlock Text=\&quot;Hello ASL\&quot; FontSize=\&quot;20\&quot;/&gt;&quot;
+            &quot;  &lt;Button Text=\&quot;确定\&quot;/&gt;&quot;
+            &quot;&lt;/StackPanel&gt;&quot;), surface, context))
+    {
+        return 1;
+    }
+    surface.Render();          // 软件光栅化到帧缓冲
+}</code></pre>
+<ul><li><code>UiSurface</code>：根元素 + 帧缓冲 + 布局驱动 + 输入路由。</li><li><code>XamlContext</code>：名字、事件、资源、数据上下文、布局提示、绑定表。</li><li><code>surface.SetRoot(element)</code>：C++ 直接建树；<code>XamlLoader::Apply</code> 也可直接装载。</li></ul>
+<h2 id="2-布局">2. 布局</h2>
+<div class="table-wrap"><table><thead><tr><th>面板</th><th>行为</th></tr></thead><tbody>
+<tr><td><code>StackPanel</code></td><td>纵向/横向堆叠，<code>Spacing</code></td></tr>
+<tr><td><code>Grid</code></td><td>像素/星号/自动行列，<code>RowSpacing</code> / <code>ColumnSpacing</code>，<code>SharedSizeGroup</code> 跨网格共享列宽/行高</td></tr>
+<tr><td><code>DockPanel</code></td><td>按顺序停靠，<code>LastChildFill</code></td></tr>
+<tr><td><code>Canvas</code></td><td>绝对坐标</td></tr>
+<tr><td><code>WrapPanel</code></td><td>折行，<code>ItemWidth</code> / <code>ItemHeight</code> 固定格</td></tr>
+<tr><td><code>UniformGrid</code></td><td>等分网格，<code>Rows</code> / <code>Columns</code></td></tr>
+<tr><td><code>RelativePanel</code></td><td>面板四边对齐 + 兄弟相对定位/边对齐/中心对齐</td></tr>
+<tr><td><code>SplitView</code></td><td>侧边 + 内容，Inline/Overlay/Compact 四种模式</td></tr>
+<tr><td><code>NavigationView</code></td><td>侧栏条目 + 当前页，分组标题、页脚、折叠</td></tr>
+<tr><td><code>TwoPaneView</code></td><td>双窗格自适应：宽屏并排 / 高屏上下 / 窄屏单窗格</td></tr>
+<tr><td><code>AspectRatioPanel</code></td><td>固定宽高比</td></tr>
+<tr><td><code>OverlayPanel</code> / <code>PercentPanel</code></td><td>叠层、百分比布局</td></tr>
+</tbody></table></div>
+<p>共享尺寸组：</p>
+<pre><code class="language-xml">&lt;Grid&gt;
+  &lt;Grid.ColumnDefinitions&gt;
+    &lt;ColumnDefinition Width=&quot;Auto&quot; SharedSizeGroup=&quot;labels&quot;/&gt;
+    &lt;ColumnDefinition Width=&quot;*&quot;/&gt;
+  &lt;/Grid.ColumnDefinitions&gt;
+  &lt;TextBlock Text=&quot;用户名&quot; Grid.Column=&quot;0&quot;/&gt;
+&lt;/Grid&gt;</code></pre>
+<p><code>UiSurface::Render</code> 在布局前扫描全部 Grid，按组取最大列宽/行高再参与分配。 探测尺寸可用 <code>Grid::SharedSizeProbeWidth/Height</code> 调整。</p>
+<h2 id="3-控件分类节选">3. 控件分类（节选）</h2>
+<ul><li><strong>文本</strong>：<code>TextBlock</code>、<code>WrappedText</code>、<code>EllipsisText</code>、<code>RichTextBlock</code>、<code>Label</code>、<code>MarqueeText</code></li><li><strong>按钮</strong>：<code>Button</code>、<code>RepeatButton</code>、<code>ToggleButton</code>、<code>IconButton</code>、<code>Hyperlink</code></li><li><strong>输入</strong>：<code>TextBox</code>、<code>PasswordBox</code>、<code>NumericUpDown</code>、<code>ComboBox</code>、<code>AutoCompleteTextBox</code>、<code>DatePicker</code>、<code>TimePicker</code>、<code>Slider</code>、<code>Switch</code>、<code>CheckBox</code>、<code>RadioButton</code>、<code>RatingControl</code></li><li><strong>选择</strong>：<code>ListBox</code>、<code>ListView</code>、<code>TreeView</code>、<code>DataGrid</code>、<code>TabControl</code>、<code>SegmentedControl</code>、<code>Calendar</code></li><li><strong>容器</strong>：<code>Border</code>、<code>Expander</code>、<code>GroupBox</code>、<code>ScrollViewer</code>、<code>Viewbox</code>、<code>Frame</code>、<code>PopupMenu</code>、<code>ContextMenu</code>、<code>ToolBar</code>、<code>MenuBar</code>、<code>StatusBar</code></li><li><strong>信息</strong>：<code>ProgressBar</code>、<code>ProgressRing</code>、<code>Badge</code>、<code>InfoBar</code>、<code>Toast</code>、<code>ToolTip</code>、<code>Skeleton</code>、<code>StepIndicator</code>、<code>BreadcrumbBar</code>、<code>PropertyGrid</code></li><li><strong>WinUI 补充</strong>：<code>PipsPager</code>、<code>DropDownButton</code>、<code>ItemsRepeater</code>（虚拟化）、<code>TeachingTip</code>、<code>TwoPaneView</code>、<code>InfoBadge</code>、<code>NumberBox</code>、<code>TabView</code>、<code>CommandBar</code>、<code>SelectorBar</code>、<code>RadioButtons</code>、<code>AnnotatedScrollBar</code>、<code>FlipView</code>、<code>ViewSwitcher</code>、<code>ColorSpectrum</code>、<code>MasonryPanel</code>、<code>VirtualizingStackPanel</code>、<code>ItemsView</code>、<code>SwipeControl</code>、<code>ToggleSplitButton</code>、<code>ParallaxView</code>、<code>RefreshContainer</code>、<code>Pivot</code>、<code>Carousel</code>、<code>Accordion</code>、<code>DockingManager</code>、<code>SelectableTextBlock</code>、<code>ContentDialog</code>、<code>ContentDialog</code></li><li><strong>图表</strong>：<code>LineChart</code>、<code>BarChart</code>、<code>StackedBarChart</code>、<code>Pie</code> 系（<code>DonutChart</code>）、<code>ScatterPlot</code>、<code>Heatmap</code>、<code>Treemap</code>、<code>GanttChart</code>、<code>GaugeChart</code>、<code>Sparkline</code> 等</li></ul>
+<h2 id="4-xaml">4. XAML</h2>
+<ul><li>属性：<code>Text="..."</code>、<code>Width="120"</code>、<code>Background="#FF202020"</code>、枚举名直接写。</li><li>附加属性：<code>Grid.Row/Column/RowSpan/ColumnSpan</code>、<code>DockPanel.Dock</code>、<code>Canvas.Left/Top</code>、</li></ul>
+<p><code>RelativePanel.*</code>、<code>SplitView.DisplayMode</code>。</p>
+<ul><li>属性元素：<code>&lt;Grid.ColumnDefinitions&gt;</code>、<code>&lt;SplitView.DisplayMode&gt;</code>、<code>&lt;Styles&gt;</code>。</li><li>事件：<code>Click="HandlerName"</code>，由 <code>XamlContext.EventHandlers</code> 或代码注册解析。</li><li>资源与主题：<code>&lt;Styles Theme="Dark"&gt;</code>、<code>ResourceDictionary</code>、<code>StyleSheet</code>。</li><li>数据绑定：<code>Text="{Binding Name, Mode=TwoWay}"</code>；<code>IsPaneOpen</code> 等布尔属性同样支持双向。</li></ul>
+<h2 id="5-绑定与命令">5. 绑定与命令</h2>
+<pre><code class="language-cpp">ObservableValue&lt;String&gt; name(String(&quot;ASL&quot;));
+TextBlock label;
+BindingGroup group;
+group.BindText(name, label);          // 单向
+group.BindText(name, textBox, BindingMode::TwoWay);
+
+RelayCommand save([]{ /* ... */ }, []{ return true; });
+Button button;
+group.BindCommand(button, save);</code></pre>
+<ul><li><code>Binding&lt;T&gt;</code>：<code>ObservableValue</code> ↔ <code>ObservableValue</code>。</li><li><code>ControlBinding&lt;T&gt;</code>：<code>ObservableValue</code> ↔ 控件属性，支持校验（<code>BindTextWithValidation</code>）。</li><li><code>CommandBinding</code>：按钮点击 → 命令，命令 <code>CanExecuteChanged</code> → 按钮 <code>IsEnabled</code>。</li><li>所有绑定都跟踪源/目标存活状态，任一方先销毁都不会悬垂回调。</li></ul>
+<h2 id="6-主题与样式">6. 主题与样式</h2>
+<ul><li><code>GuiTheme::FluentDark()</code> / <code>FluentLight()</code>：调色板 + 控件默认样式。</li><li><code>StyleSheet</code>：按类型/StyleKey/Name 匹配，specificity 依次为 Key 4 / Name 2 / Type 1。</li><li>触发器：<code>TriggeredElement</code>、样式属性注册表 <code>GuiStylePropertyRegistry</code>。</li><li>自定义属性：<code>GuiStylePropertyRegistry::Register("MyProp", setter)</code>，同名注册会覆盖。</li></ul>
+<h2 id="7-输入焦点与键盘">7. 输入、焦点与键盘</h2>
+<ul><li>鼠标/键盘/滚轮事件从 <code>UiSurface</code> 路由到命中元素并冒泡。</li><li>Tab 焦点遍历由 <code>UiSurface::MoveFocus</code> 处理；<code>IsTabStop</code> 控制是否参与。</li><li><code>IsKeyboardFocused</code> + <code>ShowFocusVisual</code> 时绘制焦点轮廓；覆写 <code>RenderSelfAndChildren</code></li></ul>
+<p>的容器要自行补画。</p>
+<ul><li><code>TabControl</code>：Left/Right/Home/End/Ctrl+Tab，跳过折叠与<strong>禁用</strong>标签。</li><li><code>NavigationView</code>：Up/Down/Home/End 切页并跳过分组标题，Escape 折叠、Right 展开。</li><li><code>SplitView</code>：Escape 折叠、Enter 展开。</li></ul>
+<h2 id="8-渲染与后端">8. 渲染与后端</h2>
+<ul><li>默认软件光栅化：<code>RenderContext</code> 提供矩形、圆角、渐变、文本、裁剪、透明度。</li><li>局部重绘：脏矩形合并，只重画变化区域。</li><li>GPU 后端：D3D11 / D3D12 / OpenGL / Vulkan，通过 <code>IGuiRenderBackend</code> 接入。</li><li>文本度量由 <code>GuiFontMetrics</code> 统一，布局与绘制必须使用同一套度量。</li></ul>
+<h2 id="9-c-组合器">9. C++ 组合器</h2>
+<pre><code class="language-cpp">auto* panel = Ui::Stack({
+    Ui::Text(&quot;标题&quot;),
+    Ui::Action(&quot;确定&quot;, [](Button&amp;) { /* ... */ }),
+    Ui::Table(2, {Ui::Text(&quot;A&quot;), Ui::Text(&quot;B&quot;)}, 8, 4)
+}, 6);</code></pre>
+<ul><li><code>Ui::Make&lt;T&gt;</code>、<code>Text</code>、<code>Action</code>、<code>Stack</code>、<code>Box</code>、<code>Table</code>、<code>Scroll</code>、<code>Split</code>、<code>Navigation</code>。</li><li>传入的子元素所有权转移给容器，调用方不要再释放。</li></ul>
+<h2 id="10-winui-补充控件">10. WinUI 补充控件</h2>
+<div class="table-wrap"><table><thead><tr><th>控件</th><th>关键属性</th><th>行为</th></tr></thead><tbody>
+<tr><td><code>PipsPager</code></td><td><code>NumberOfPages</code>、<code>SelectedPageIndex</code>、<code>Orientation</code>、<code>WrapAround</code></td><td>圆点点击/方向键/Home/End 切页，越界环绕</td></tr>
+<tr><td><code>TwoPaneView</code></td><td><code>Pane1Length</code>、<code>MinWideModeWidth</code>、<code>MinTallModeHeight</code>、<code>Priority</code></td><td>按可用尺寸自动进入 Wide/Tall/Narrow；窄屏只显示优先窗格</td></tr>
+<tr><td><code>DropDownButton</code></td><td><code>Items</code>、<code>IsOpen</code>、<code>SelectedIndex</code>、<code>MenuMinWidth</code></td><td>点击展开菜单，选中项回填 <code>Text</code>；Up/Down/Enter/Escape 键盘操作</td></tr>
+<tr><td><code>ItemsRepeater</code></td><td><code>ItemCount</code>、<code>ItemHeight</code>、<code>ScrollOffset</code>、<code>ItemTemplate</code></td><td>只渲染可视行；滚轮/上下键/PageUp/PageDown/Home/End；自动滚动到选中项</td></tr>
+<tr><td><code>TeachingTip</code></td><td><code>Title</code>、<code>Subtitle</code>、<code>Target</code>、<code>Placement</code>、<code>IsOpen</code></td><td>相对目标四向定位；关闭按钮与 Escape 关闭</td></tr>
+<tr><td><code>DockingManager</code> / <code>DockPane</code></td><td><code>Edge</code>、<code>EdgeSize</code>、<code>SplitterThickness</code>、<code>ActivePane</code></td><td>四边停靠 + 中央区；拖动分隔条改尺寸，点击窗格激活，关闭按钮发 <code>Closing</code></td></tr>
+<tr><td><code>SelectableTextBlock</code></td><td><code>Text</code>、<code>SelectionStart</code>、<code>SelectionLength</code>、<code>CopyRequested</code></td><td>只读文本拖选高亮，Ctrl+C 发复制通知，Escape 清空，XAML 可绑定 Text</td></tr>
+<tr><td><code>ContentDialog</code></td><td><code>Title</code>、<code>IsOpen</code>、<code>PrimaryButtonText</code>、<code>DialogResult</code></td><td>模态遮罩 + 标题/内容/三按钮，Show/Hide 返回结果，Enter/Escape 快捷操作</td></tr>
+<tr><td><code>ContentDialog</code></td><td><code>Title</code>、<code>IsOpen</code>、<code>PrimaryButtonText</code>、<code>DialogResult</code></td><td>模态遮罩 + 标题/内容/三按钮，Show/Hide 返回结果，Enter/Escape 快捷操作</td></tr>
+<tr><td><code>SelectableTextBlock</code></td><td><code>Text</code>、<code>SelectionStart</code>、<code>SelectionLength</code>、<code>CopyRequested</code></td><td>只读文本拖选高亮，Ctrl+C 发复制通知，Escape 清空，XAML 可绑定 Text</td></tr>
+<tr><td><code>DockingManager</code> / <code>DockPane</code></td><td><code>Edge</code>、<code>EdgeSize</code>、<code>SplitterThickness</code>、<code>ActivePane</code></td><td>四边停靠 + 中央区；拖动分隔条改尺寸，点击窗格激活，关闭按钮发 <code>Closing</code></td></tr>
+<tr><td><code>InfoBadge</code></td><td><code>Value</code>、<code>BadgeColor</code>、<code>TextColor</code>、<code>DotSize</code>、<code>MaxDisplayValue</code></td><td>负值显示圆点，超过上限显示 <code>99+</code>；圆角底色 + 居中数字</td></tr>
+<tr><td><code>NumberBox</code></td><td><code>Value</code>、<code>Minimum</code>、<code>Maximum</code>、<code>Step</code>、<code>DecimalPlaces</code>、<code>Suffix</code>、<code>IsWrap</code></td><td>值钳制/步进/环绕；上下按钮、方向键、PageUp/PageDown、Home/End 与滚轮</td></tr>
+<tr><td><code>TabView</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>IsClosable</code>、<code>IsAddable</code></td><td>可关闭标签条 + 加号；左右/Home/End 切换、Delete 关闭；点击关闭按钮与空白区分发</td></tr>
+<tr><td><code>CommandBar</code></td><td><code>PrimaryItems</code>、<code>SecondaryItems</code>、<code>IsOverflowOpen</code></td><td>主要命令 + 溢出菜单；鼠标/左右键/Enter/Esc；禁用项不触发回调</td></tr>
+<tr><td><code>SelectorBar</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>MinItemWidth</code>、<code>IndicatorColor</code></td><td>等宽分段选择；点击/左右键/Home/End；选中块与底部指示条</td></tr>
+<tr><td><code>RadioButtons</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>IndicatorSize</code>、<code>Spacing</code></td><td>单选组；点击/上下键/Home/End/Space；圆环 + 选中圆点</td></tr>
+<tr><td><code>AnnotatedScrollBar</code></td><td><code>Minimum</code>、<code>Maximum</code>、<code>Value</code>、<code>Annotations</code></td><td>垂直滚动条 + 注释刻度；点击轨道/滚轮/方向键/Page/Home/End</td></tr>
+<tr><td><code>FlipView</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>IsLooping</code>、<code>ShowNavigation</code></td><td>轮播视图；左右按钮/圆点/方向键/Home/End/滚轮，循环或钳制</td></tr>
+<tr><td><code>ViewSwitcher</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>IsBackButtonVisible</code>、<code>IsBackButtonEnabled</code></td><td>返回按钮 + 等宽视图项；左右键/Home/End、Backspace 触发返回</td></tr>
+<tr><td><code>ColorSpectrum</code></td><td><code>Hue</code>、<code>Saturation</code>、<code>Value</code>、<code>HueBarWidth</code>、<code>BlockSize</code></td><td>饱和度/明度色板 + 色相条；鼠标取色、方向键调色，提供 HSV/ARGB 互转</td></tr>
+<tr><td><code>MasonryPanel</code></td><td><code>Columns</code>、<code>MinColumnWidth</code>、<code>ColumnSpacing</code>、<code>RowSpacing</code></td><td>瀑布流：按最短列放置子元素，列数固定或按最小列宽自动计算</td></tr>
+<tr><td><code>VirtualizingStackPanel</code></td><td><code>ItemHeight</code>、<code>ScrollOffset</code>、<code>WheelStep</code></td><td>固定行高虚拟化：只排列视口内子元素，滚轮/方向键/Page/Home/End 滚动</td></tr>
+<tr><td><code>ItemsView</code></td><td><code>ItemCount</code>、<code>ItemWidth</code>、<code>ItemHeight</code>、<code>ColumnSpacing</code>、<code>RowSpacing</code></td><td>虚拟化 2D 网格；只绘制可视行，选中/点击/方向键/Page/Home/End/滚轮</td></tr>
+<tr><td><code>SwipeControl</code></td><td><code>StartActions</code>、<code>EndActions</code>、<code>SwipeThreshold</code>、<code>IsOpen</code></td><td>左右滑动露出操作按钮；拖动/左右键/Escape/Enter，点击操作后自动收起</td></tr>
+<tr><td><code>ToggleSplitButton</code></td><td><code>Text</code>、<code>IsChecked</code>、<code>IsOpen</code>、<code>Items</code>、<code>SelectedIndex</code>、<code>SplitWidth</code></td><td>左侧切换按下状态、右侧展开命令菜单；点击/空格/回车/Down/Up/Escape</td></tr>
+<tr><td><code>ParallaxView</code></td><td><code>ScrollOffset</code>、<code>ParallaxFactor</code>、<code>MaxOffset</code>、<code>IsHorizontal</code>、<code>WheelStep</code></td><td>按滚动偏移比例平移内容形成视差；滚轮/方向键/Page/Home/End</td></tr>
+<tr><td><code>RefreshContainer</code></td><td><code>PullThreshold</code>、<code>IndicatorHeight</code>、<code>MaxPullDistance</code>、<code>IsRefreshing</code></td><td>下拉刷新：拖动超过阈值触发、刷新中内容下移、Ctrl+R 发起</td></tr>
+<tr><td><code>Pivot</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>HeaderHeight</code>、<code>ItemMinWidth</code>、<code>IsLooping</code></td><td>顶部页签导航 + 内容区回调；点击/左右键/Home/End/Page/滚轮</td></tr>
+<tr><td><code>Carousel</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>ItemWidth</code>、<code>ItemHeight</code>、<code>SideScalePercent</code>、<code>Spacing</code>、<code>IsLooping</code></td><td>封面流轮播：居中项 + 两侧缩小变暗项；箭头/侧项/滚轮/方向键切换</td></tr>
+<tr><td><code>Accordion</code></td><td><code>Items</code>、<code>ExpandedIndex</code>、<code>HeaderHeight</code>、<code>IsSingleExpand</code>、<code>Spacing</code></td><td>多段折叠面板：点击/上下键/空格切换，单展开或同时展开多段</td></tr>
+</tbody></table></div>
+<pre><code class="language-xml">&lt;TwoPaneView Pane1Length=&quot;120&quot; MinWideModeWidth=&quot;400&quot;&gt;
+  &lt;Border/&gt;
+  &lt;Border/&gt;
+&lt;/TwoPaneView&gt;
+
+&lt;PipsPager NumberOfPages=&quot;3&quot; SelectedPageIndex=&quot;1&quot;/&gt;
+
+&lt;ItemsRepeater ItemCount=&quot;40&quot;/&gt;
+
+&lt;NumberBox Value=&quot;5&quot; Minimum=&quot;0&quot; Maximum=&quot;10&quot; Step=&quot;2&quot; DecimalPlaces=&quot;1&quot; Suffix=&quot;%&quot;/&gt;
+&lt;InfoBadge Value=&quot;12&quot; MaxDisplayValue=&quot;9&quot; DotSize=&quot;10&quot;/&gt;
+
+&lt;SelectorBar Items=&quot;日,周,月&quot; SelectedIndex=&quot;1&quot;/&gt;
+&lt;RadioButtons Items=&quot;低,中,高&quot; SelectedIndex=&quot;1&quot;/&gt;
+&lt;AnnotatedScrollBar Minimum=&quot;0&quot; Maximum=&quot;100&quot; Value=&quot;40&quot;/&gt;
+&lt;FlipView Items=&quot;第一页,第二页,第三页&quot; SelectedIndex=&quot;0&quot;/&gt;
+&lt;ViewSwitcher Items=&quot;主页,文件,设置&quot; SelectedIndex=&quot;0&quot;/&gt;
+&lt;ColorSpectrum Hue=&quot;200&quot; Saturation=&quot;0.6&quot; Value=&quot;0.9&quot;/&gt;
+
+&lt;MasonryPanel Columns=&quot;2&quot; RowSpacing=&quot;6&quot;&gt;
+  &lt;Border Height=&quot;40&quot;/&gt;&lt;Border Height=&quot;60&quot;/&gt;
+&lt;/MasonryPanel&gt;
+&lt;VirtualizingStackPanel ItemHeight=&quot;20&quot; ScrollOffset=&quot;40&quot;&gt;
+  &lt;Border Height=&quot;20&quot;/&gt;&lt;Border Height=&quot;20&quot;/&gt;
+&lt;/VirtualizingStackPanel&gt;
+&lt;ItemsView ItemCount=&quot;12&quot; ItemWidth=&quot;100&quot; ItemHeight=&quot;80&quot;
+           ColumnSpacing=&quot;10&quot; RowSpacing=&quot;10&quot; SelectedIndex=&quot;0&quot;/&gt;
+&lt;SwipeControl StartActions=&quot;Pin,Mute&quot; EndActions=&quot;Delete&quot;/&gt;
+&lt;ToggleSplitButton Text=&quot;Bold&quot; IsChecked=&quot;True&quot; Items=&quot;Normal,Italic&quot; IsOpen=&quot;True&quot;/&gt;
+&lt;ParallaxView ScrollOffset=&quot;80&quot; ParallaxFactor=&quot;0.4&quot;&gt;
+  &lt;Border Height=&quot;320&quot;/&gt;
+&lt;/ParallaxView&gt;
+&lt;RefreshContainer PullThreshold=&quot;64&quot; IndicatorHeight=&quot;40&quot;&gt;
+  &lt;Border Height=&quot;200&quot;/&gt;
+&lt;/RefreshContainer&gt;
+&lt;Pivot Items=&quot;首页,文件,设置&quot; SelectedIndex=&quot;1&quot; IsLooping=&quot;True&quot;/&gt;
+&lt;Carousel Items=&quot;封面一,封面二,封面三&quot; SelectedIndex=&quot;0&quot; SideScalePercent=&quot;70&quot;/&gt;
+&lt;Accordion Items=&quot;常规,高级&quot; ExpandedIndex=&quot;0&quot;&gt;
+  &lt;Border Height=&quot;60&quot;/&gt;&lt;Border Height=&quot;80&quot;/&gt;
+&lt;/Accordion&gt;</code></pre>
+<p>C++ 侧 <code>ItemsRepeater</code> 用回调绘制行：</p>
+<pre><code class="language-cpp">list.ItemTemplate = [](RenderContext&amp; context, Int32 index, const UiRect&amp; row)
+{
+    context.DrawText(StringView(ASL::String(&quot;行 &quot;) + ASL::String(
+        std::to_string(index).c_str())).View(), row.X + 8, row.Y + 4,
+        Drawing::Color::White);
+};</code></pre>
+<h3 id="模态对话框示例">模态对话框示例</h3>
+<pre><code class="language-xml">&lt;ContentDialog Title=&quot;删除确认&quot; IsOpen=&quot;True&quot;
+               PrimaryButtonText=&quot;删除&quot; SecondaryButtonText=&quot;取消&quot;&gt;
+  &lt;TextBlock Text=&quot;此操作不可撤销&quot;/&gt;
+&lt;/ContentDialog&gt;</code></pre>
+<h3 id="模态对话框示例">模态对话框示例</h3>
+<pre><code class="language-xml">&lt;ContentDialog Title=&quot;删除确认&quot; IsOpen=&quot;True&quot;
+               PrimaryButtonText=&quot;删除&quot; SecondaryButtonText=&quot;取消&quot;&gt;
+  &lt;TextBlock Text=&quot;此操作不可撤销&quot;/&gt;
+&lt;/ContentDialog&gt;</code></pre>
+<h3 id="停靠布局示例">停靠布局示例</h3>
+<pre><code class="language-xml">&lt;DockingManager&gt;
+  &lt;DockPane Title=&quot;左&quot; DockPanel.Dock=&quot;Left&quot;&gt;&lt;Border/&gt;&lt;/DockPane&gt;
+  &lt;DockPane Title=&quot;中&quot;&gt;&lt;Border/&gt;&lt;/DockPane&gt;
+&lt;/DockingManager&gt;</code></pre>
+<h3 id="停靠布局示例">停靠布局示例</h3>
+<pre><code class="language-xml">&lt;DockingManager&gt;
+  &lt;DockPane Title=&quot;左&quot; DockPanel.Dock=&quot;Left&quot;&gt;&lt;Border/&gt;&lt;/DockPane&gt;
+  &lt;DockPane Title=&quot;中&quot;&gt;&lt;Border/&gt;&lt;/DockPane&gt;
+&lt;/DockingManager&gt;</code></pre>
+<h2 id="11-测试-gui-的常用手段">11. 测试 GUI 的常用手段</h2>
+<ul><li>直接调用 <code>Measure</code> + <code>Arrange</code> 断言 <code>GetFinalRect()</code>。</li><li><code>UiSurface::Render</code> 后读 <code>surface.Frame()</code> 像素做视觉断言。</li><li>构造 <code>MouseButtonEventArgs</code> / <code>KeyEventArgs</code> 直接调用控件的 <code>OnMousePressed</code> / <code>OnKeyPressed</code>。</li><li>注意：<code>UiSurface</code> 接管的控件不能再 <code>AddChild</code> 到另一个 root，否则双重释放。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

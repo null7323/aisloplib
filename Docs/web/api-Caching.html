@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Caching · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html" class="active">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--caching">ASL API 参考 · Caching</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>6</td></tr>
+<tr><td>类型 / 别名</td><td>30</td></tr>
+<tr><td>方法 / 函数</td><td>146</td></tr>
+<tr><td>字段</td><td>17</td></tr>
+<tr><td>枚举值</td><td>8</td></tr>
+<tr><td>符号总数</td><td>201</td></tr>
+<tr><td>已文档化</td><td>201</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Caching/CacheStrategies.h</code></li><li><code>ASL/Caching/Caching.h</code></li><li><code>ASL/Caching/LruTtlCache.h</code></li><li><code>ASL/Caching/MemoryCache.h</code></li><li><code>ASL/Caching/ObjectPool.h</code></li><li><code>ASL/Caching/TieredCache.h</code></li></ul>
+<h2 id="asl-caching-cachestrategiesh">ASL/Caching/CacheStrategies.h</h2>
+<h4 id="cachestatistics类型"><code>CacheStatistics</code>（类型）</h4>
+<pre><code class="language-cpp">struct CacheStatistics {</code></pre>
+<p>缓存命中 / 未命中 / 淘汰 / 过期 / 失效的累计计数，以及由此算出的命中率。 各缓存的 Stats() 返回该结构的快照。</p>
+<h4 id="cachestatisticshits字段"><code>CacheStatistics::Hits</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Hits</code></pre>
+<p>TryGet 命中有效条目的次数。</p>
+<h4 id="cachestatisticsmisses字段"><code>CacheStatistics::Misses</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Misses</code></pre>
+<p>TryGet 时键不存在的次数（过期不计入此项）。</p>
+<h4 id="cachestatisticsevictions字段"><code>CacheStatistics::Evictions</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Evictions</code></pre>
+<p>因超出容量而被淘汰的条目数。</p>
+<h4 id="cachestatisticsexpirations字段"><code>CacheStatistics::Expirations</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Expirations</code></pre>
+<p>因 TTL 到期而被删除的条目数。</p>
+<h4 id="cachestatisticsinvalidations字段"><code>CacheStatistics::Invalidations</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Invalidations</code></pre>
+<p>Remove 成功删除的条目数。</p>
+<h4 id="cachestatisticshitrate方法"><code>CacheStatistics::HitRate</code>（方法）</h4>
+<pre><code class="language-cpp">double HitRate() const noexcept</code></pre>
+<p>命中率 = Hits / (Hits + Misses)；两次读取都为 0 时返回 0.0。 过期与主动失效不进入分母，以免让"键不存在"的含义变得模糊。</p>
+<ul><li>返回：0.0 到 1.0 之间的命中率。</li></ul>
+<h4 id="cachestatisticstotext方法"><code>CacheStatistics::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>把全部计数与命中率拼成可读文本，便于日志与测试断言。</p>
+<ul><li>返回：形如 "CacheStatistics{Hits=.. Misses=.. Evictions=.. Expirations=.. Invalidations=.. HitRate=..}" 的文本。</li></ul>
+<h4 id="lrucache类型"><code>LruCache</code>（类型）</h4>
+<pre><code class="language-cpp">class LruCache final {</code></pre>
+<p>定容量的最近最少使用缓存。命中把条目搬到 MRU 端，超容量时淘汰 LRU 端。 内部用 Dictionary 定位、List 记录顺序，容量上限构造后不再改变。</p>
+<ul><li>类型参数 <code>TKey</code>：键类型，需可拷贝且支持 operator== 与 ASL::Hash。</li><li>类型参数 <code>TValue</code>：值类型，需可拷贝。</li></ul>
+<h4 id="lrucachelrucache方法"><code>LruCache::LruCache</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LruCache(SizeType capacity) : capacity(capacity)</code></pre>
+<p>构造 LRU 缓存。</p>
+<ul><li>参数 <code>capacity</code>：最大条目数；传 0 时 Put 全部丢弃，读永远未命中。</li></ul>
+<h4 id="lrucachetryget方法"><code>LruCache::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const TKey&amp; key, TValue&amp; out)</code></pre>
+<p>尝试读取并把命中项移到 MRU 端。</p>
+<ul><li>参数 <code>key</code>：要查找的键。</li><li>参数 <code>out</code>：命中时写入值的引用；未命中时保持原样。</li><li>返回：键存在返回 true 并计一次 Hits；否则返回 false 并计一次 Misses。</li></ul>
+<h4 id="lrucacheput方法"><code>LruCache::Put</code>（方法）</h4>
+<pre><code class="language-cpp">void Put(const TKey&amp; key, const TValue&amp; value)</code></pre>
+<p>写入或更新条目；已存在时只改值并刷新 MRU 位置，频率语义不涉及本类。</p>
+<ul><li>参数 <code>key</code>：要写入的键。</li><li>参数 <code>value</code>：要写入的值（拷贝）。</li><li>说明：超容量时淘汰 order 末端的键并计一次 Evictions；capacity 为 0 时直接返回。</li></ul>
+<h4 id="lrucacheremove方法"><code>LruCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const TKey&amp; key)</code></pre>
+<p>删除指定键。</p>
+<ul><li>参数 <code>key</code>：要删除的键。</li><li>返回：确实删除了一条返回 true 并计一次 Invalidations；否则返回 false。</li></ul>
+<h4 id="lrucacheclear方法"><code>LruCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空全部条目；容量与累计统计保持不变。</p>
+<h4 id="lrucachecount方法"><code>LruCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回当前条目数。</p>
+<ul><li>返回：缓存中的键数量。</li></ul>
+<h4 id="lrucachecontains方法"><code>LruCache::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const TKey&amp; key) const</code></pre>
+<p>判断键是否存在；不刷新 MRU 位置，也不影响统计。</p>
+<ul><li>参数 <code>key</code>：要查询的键。</li><li>返回：存在返回 true，否则返回 false。</li></ul>
+<h4 id="lrucachestats方法"><code>LruCache::Stats</code>（方法）</h4>
+<pre><code class="language-cpp">CacheStatistics Stats() const noexcept</code></pre>
+<p>取累计统计的快照。</p>
+<ul><li>返回：统计结构的副本。</li></ul>
+<h4 id="lfucache类型"><code>LfuCache</code>（类型）</h4>
+<pre><code class="language-cpp">class LfuCache final {</code></pre>
+<p>定容量的最不经常使用缓存。每次命中把频率加一；淘汰时选频率最低者， 频率相同选最早插入者。内部用 Dictionary 存元数据、自增序号记录插入先后。</p>
+<ul><li>类型参数 <code>TKey</code>：键类型，需可拷贝且支持 operator== 与 ASL::Hash。</li><li>类型参数 <code>TValue</code>：值类型，需可拷贝。</li></ul>
+<h4 id="lfucachelfucache方法"><code>LfuCache::LfuCache</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LfuCache(SizeType capacity) : capacity(capacity) , nextSequence(0)</code></pre>
+<p>构造 LFU 缓存。</p>
+<ul><li>参数 <code>capacity</code>：最大条目数；传 0 时 Put 全部丢弃，读永远未命中。</li></ul>
+<h4 id="lfucachetryget方法"><code>LfuCache::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const TKey&amp; key, TValue&amp; out)</code></pre>
+<p>读取值并使该条目的访问频率加一。</p>
+<ul><li>参数 <code>key</code>：要查找的键。</li><li>参数 <code>out</code>：命中时写入值的引用；未命中时保持原样。</li><li>返回：键存在返回 true 并计一次 Hits；否则返回 false 并计一次 Misses。</li></ul>
+<h4 id="lfucacheput方法"><code>LfuCache::Put</code>（方法）</h4>
+<pre><code class="language-cpp">void Put(const TKey&amp; key, const TValue&amp; value)</code></pre>
+<p>写入或更新条目；更新已有键时保留其频率与插入序号。</p>
+<ul><li>参数 <code>key</code>：要写入的键。</li><li>参数 <code>value</code>：要写入的值（拷贝）。</li><li>说明：超容量时调用 SelectVictim 淘汰并计一次 Evictions；capacity 为 0 时直接返回。</li></ul>
+<h4 id="lfucacheremove方法"><code>LfuCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const TKey&amp; key)</code></pre>
+<p>删除指定键。</p>
+<ul><li>参数 <code>key</code>：要删除的键。</li><li>返回：确实删除了一条返回 true 并计一次 Invalidations；否则返回 false。</li></ul>
+<h4 id="lfucacheclear方法"><code>LfuCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空全部条目；容量、序号与累计统计保持不变。</p>
+<h4 id="lfucachecount方法"><code>LfuCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回当前条目数。</p>
+<ul><li>返回：缓存中的键数量。</li></ul>
+<h4 id="lfucachecontains方法"><code>LfuCache::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const TKey&amp; key) const</code></pre>
+<p>判断键是否存在；不增加频率，也不影响统计。</p>
+<ul><li>参数 <code>key</code>：要查询的键。</li><li>返回：存在返回 true，否则返回 false。</li></ul>
+<h4 id="lfucachestats方法"><code>LfuCache::Stats</code>（方法）</h4>
+<pre><code class="language-cpp">CacheStatistics Stats() const noexcept</code></pre>
+<p>取累计统计的快照。</p>
+<ul><li>返回：统计结构的副本。</li></ul>
+<h4 id="ttlcache类型"><code>TtlCache</code>（类型）</h4>
+<pre><code class="language-cpp">class TtlCache final {</code></pre>
+<p>不设容量上限、按调用方注入的时刻判定过期的缓存。支持固定过期与滑动过期， 过期条目在读取路径上立即删除并计入 Expirations；也可显式批量 PurgeExpired。</p>
+<ul><li>类型参数 <code>TKey</code>：键类型，需可拷贝且支持 operator== 与 ASL::Hash。</li><li>类型参数 <code>TValue</code>：值类型，需可拷贝。</li></ul>
+<h4 id="ttlcacheset方法"><code>TtlCache::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const TKey&amp; key, const TValue&amp; value, Int64 ttlMs, bool sliding = false)</code></pre>
+<p>写入或覆盖一条带 TTL 的记录；同名键覆盖时不重置其它键的状态。</p>
+<ul><li>参数 <code>key</code>：要写入的键。</li><li>参数 <code>value</code>：要写入的值（拷贝）。</li><li>参数 <code>ttlMs</code>：存活期（毫秒）；&lt;= 0 表示永不过期。</li><li>参数 <code>sliding</code>：为 true 时每次命中把到期时刻推迟到 nowMs + ttlMs。</li><li>说明：本方法不接收 nowMs：首次 TryGet 或 PurgeExpired 的 nowMs 会被当作起点， 按 ttlMs 锚定绝对到期时刻；ttlMs &lt;= 0 时条目永不过期。</li></ul>
+<h4 id="ttlcachetryget方法"><code>TtlCache::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const TKey&amp; key, TValue&amp; out, Int64 nowMs)</code></pre>
+<p>读取值；若记录已到期则立即删除并计一次 Expirations。</p>
+<ul><li>参数 <code>key</code>：要查找的键。</li><li>参数 <code>out</code>：命中时写入值的引用；未命中或过期时保持原样。</li><li>参数 <code>nowMs</code>：由调用方注入的当前时刻（毫秒）。</li><li>返回：命中且未过期返回 true 并计一次 Hits；键不存在计 Misses，过期只计 Expirations，两者都返回 false。</li></ul>
+<h4 id="ttlcachepurgeexpired方法"><code>TtlCache::PurgeExpired</code>（方法）</h4>
+<pre><code class="language-cpp">void PurgeExpired(Int64 nowMs)</code></pre>
+<p>扫描全表删除所有到期记录，每条各计一次 Expirations。</p>
+<ul><li>参数 <code>nowMs</code>：由调用方注入的当前时刻（毫秒）。</li><li>说明：先收集键再删除，避免遍历中修改字典导致迭代器失效；全表扫描为 O(n)。</li></ul>
+<h4 id="ttlcacheremove方法"><code>TtlCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const TKey&amp; key)</code></pre>
+<p>删除指定键，无论其是否到期。</p>
+<ul><li>参数 <code>key</code>：要删除的键。</li><li>返回：确实删除了一条返回 true 并计一次 Invalidations；否则返回 false。</li></ul>
+<h4 id="ttlcacheclear方法"><code>TtlCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空全部记录；累计统计保持不变。</p>
+<h4 id="ttlcachecount方法"><code>TtlCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回当前记录数（含尚未清理的到期记录）。</p>
+<ul><li>返回：缓存中的键数量。</li></ul>
+<h4 id="ttlcachestats方法"><code>TtlCache::Stats</code>（方法）</h4>
+<pre><code class="language-cpp">CacheStatistics Stats() const noexcept</code></pre>
+<p>取累计统计的快照。</p>
+<ul><li>返回：统计结构的副本。</li></ul>
+<h4 id="memoizer类型"><code>Memoizer</code>（类型）</h4>
+<pre><code class="language-cpp">class Memoizer final {</code></pre>
+<p>记忆化包装器：命中直接返回缓存值，未命中调用注入的计算委托并把结果写入内部 LRU。 计算函数只由调用方提供，本类不负责其失败语义；空委托时返回 TValue 默认值。</p>
+<ul><li>类型参数 <code>TKey</code>：键类型，需可拷贝且支持 operator== 与 ASL::Hash。</li><li>类型参数 <code>TValue</code>：值类型，需可拷贝且可默认构造。</li></ul>
+<h4 id="memoizermemoizer方法"><code>Memoizer::Memoizer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Memoizer(Delegate&lt;TValue(const TKey&amp;)&gt; compute, SizeType capacity = 128) : compute(std::move(compute)) , cache(capacity)</code></pre>
+<p>构造记忆化包装器。</p>
+<ul><li>参数 <code>compute</code>：未命中时调用的计算委托。</li><li>参数 <code>capacity</code>：内部 LRU 的容量；0 表示每次都重新计算。</li></ul>
+<h4 id="memoizerget方法"><code>Memoizer::Get</code>（方法）</h4>
+<pre><code class="language-cpp">TValue Get(const TKey&amp; key)</code></pre>
+<p>取值：命中返回缓存副本，未命中调用计算函数并写入缓存。</p>
+<ul><li>参数 <code>key</code>：要取值的键。</li><li>返回：对应的值；计算委托为空时返回 TValue 默认值。</li></ul>
+<h4 id="memoizercachedcount方法"><code>Memoizer::CachedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CachedCount() const noexcept</code></pre>
+<p>返回当前缓存条目数。</p>
+<ul><li>返回：已记住的键数量。</li></ul>
+<h4 id="memoizerstats方法"><code>Memoizer::Stats</code>（方法）</h4>
+<pre><code class="language-cpp">CacheStatistics Stats() const</code></pre>
+<p>取内部 LRU 的累计统计快照。</p>
+<ul><li>返回：统计结构的副本。</li></ul>
+<h4 id="memoizerclear方法"><code>Memoizer::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空已记住的全部结果，不影响计算委托与统计。</p>
+<h4 id="cachepolicy类型"><code>CachePolicy</code>（类型）</h4>
+<pre><code class="language-cpp">class CachePolicy final {</code></pre>
+<p>纯配置描述对象：以链式调用收集容量、TTL、滑动过期与最大权重， 只提供只读访问器，由调用方自行把字段套用到具体缓存，不参与缓存构造。</p>
+<h4 id="cachepolicywithcapacity方法"><code>CachePolicy::WithCapacity</code>（方法）</h4>
+<pre><code class="language-cpp">CachePolicy&amp; WithCapacity(SizeType value) noexcept</code></pre>
+<p>设置期望容量。</p>
+<ul><li>参数 <code>value</code>：最大条目数；0 表示未设置。</li><li>返回：自身引用，便于链式调用。</li></ul>
+<h4 id="cachepolicywithttl方法"><code>CachePolicy::WithTtl</code>（方法）</h4>
+<pre><code class="language-cpp">CachePolicy&amp; WithTtl(Int64 ms) noexcept</code></pre>
+<p>设置存活期。</p>
+<ul><li>参数 <code>ms</code>：TTL 毫秒数；&lt;= 0 表示不过期。</li><li>返回：自身引用，便于链式调用。</li></ul>
+<h4 id="cachepolicywithslidingexpiration方法"><code>CachePolicy::WithSlidingExpiration</code>（方法）</h4>
+<pre><code class="language-cpp">CachePolicy&amp; WithSlidingExpiration(bool value) noexcept</code></pre>
+<p>设置是否启用滑动过期。</p>
+<ul><li>参数 <code>value</code>：true 表示每次命中刷新到期时刻。</li><li>返回：自身引用，便于链式调用。</li></ul>
+<h4 id="cachepolicywithmaxweight方法"><code>CachePolicy::WithMaxWeight</code>（方法）</h4>
+<pre><code class="language-cpp">CachePolicy&amp; WithMaxWeight(UInt64 value) noexcept</code></pre>
+<p>设置最大权重。</p>
+<ul><li>参数 <code>value</code>：权重上限；0 表示未设置。</li><li>返回：自身引用，便于链式调用。</li></ul>
+<h4 id="cachepolicycapacity方法"><code>CachePolicy::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>读取期望容量。</p>
+<ul><li>返回：条目数上限；未设置为 0。</li></ul>
+<h4 id="cachepolicyttlms方法"><code>CachePolicy::TtlMs</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 TtlMs() const noexcept</code></pre>
+<p>读取存活期。</p>
+<ul><li>返回：TTL 毫秒数；&lt;= 0 表示不过期。</li></ul>
+<h4 id="cachepolicysliding方法"><code>CachePolicy::Sliding</code>（方法）</h4>
+<pre><code class="language-cpp">bool Sliding() const noexcept</code></pre>
+<p>读取滑动过期开关。</p>
+<ul><li>返回：启用返回 true，否则返回 false。</li></ul>
+<h4 id="cachepolicymaxweight方法"><code>CachePolicy::MaxWeight</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 MaxWeight() const noexcept</code></pre>
+<p>读取最大权重。</p>
+<ul><li>返回：权重上限；未设置为 0。</li></ul>
+<h4 id="cachepolicytotext方法"><code>CachePolicy::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>把全部配置字段拼成可读文本。</p>
+<ul><li>返回：形如 "CachePolicy{Capacity=.. TtlMs=.. Sliding=.. MaxWeight=..}" 的文本。</li></ul>
+<h2 id="asl-caching-lruttlcacheh">ASL/Caching/LruTtlCache.h</h2>
+<h4 id="lruttlcache类型"><code>LruTtlCache</code>（类型）</h4>
+<pre><code class="language-cpp">class LruTtlCache final {</code></pre>
+<p>定容量的 LRU + TTL 缓存。所有时间参数都是毫秒为单位的绝对时刻 （通常取自 steady_clock），由调用方统一提供。</p>
+<ul><li>类型参数 <code>TValue</code>：值类型，需可拷贝。</li></ul>
+<h4 id="lruttlcachevaluetype别名"><code>LruTtlCache::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = TValue</code></pre>
+<p>值类型别名。</p>
+<h4 id="lruttlcachelruttlcache方法"><code>LruTtlCache::LruTtlCache</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LruTtlCache(SizeType capacity, Int64 defaultTtlMs = 0) : capacity(capacity) , defaultTtlMs(defaultTtlMs)</code></pre>
+<p>构造缓存。</p>
+<ul><li>参数 <code>capacity</code>：最大条目数；0 表示不缓存（Put 全部丢弃、读永远未命中）。</li><li>参数 <code>defaultTtlMs</code>：默认存活期（毫秒）；&lt;= 0 表示不过期。</li></ul>
+<h4 id="lruttlcachelruttlcache方法"><code>LruTtlCache::LruTtlCache</code>（方法）</h4>
+<pre><code class="language-cpp">LruTtlCache(const LruTtlCache&amp;)</code></pre>
+<p>拷贝构造（禁止）：索引视图指向链表节点，拷贝会产生悬垂视图。</p>
+<h4 id="lruttlcacheoperator方法"><code>LruTtlCache::operator</code>（方法）</h4>
+<pre><code class="language-cpp">LruTtlCache&amp; operator=(const LruTtlCache&amp;)</code></pre>
+<p>拷贝赋值（禁止）。</p>
+<h4 id="lruttlcachelruttlcache方法"><code>LruTtlCache::LruTtlCache</code>（方法）</h4>
+<pre><code class="language-cpp">LruTtlCache(LruTtlCache&amp;&amp;) noexcept</code></pre>
+<p>移动构造（节点地址不变，索引视图仍然有效）。</p>
+<h4 id="lruttlcacheoperator方法"><code>LruTtlCache::operator</code>（方法）</h4>
+<pre><code class="language-cpp">LruTtlCache&amp; operator=(LruTtlCache&amp;&amp;) noexcept</code></pre>
+<p>移动赋值（节点地址不变，索引视图仍然有效）。</p>
+<h4 id="lruttlcacheput方法"><code>LruTtlCache::Put</code>（方法）</h4>
+<pre><code class="language-cpp">void Put(StringView key, const TValue&amp; value, Int64 nowMs, Int64 expiresAtMs = 0)</code></pre>
+<p>写入或更新条目。已存在则更新值与过期时刻并移到 LRU 头部； 否则插入到头部，超出容量时淘汰尾部（淘汰是静默的）。</p>
+<ul><li>参数 <code>key</code>：键（内部会复制一份持有）。</li><li>参数 <code>value</code>：值（拷贝）。</li><li>参数 <code>nowMs</code>：当前时刻（毫秒），用于按默认 TTL 折算过期时刻。</li><li>参数 <code>expiresAtMs</code>：绝对过期时刻（毫秒）；0 表示用默认 TTL。</li></ul>
+<h4 id="lruttlcachetryget方法"><code>LruTtlCache::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(StringView key, TValue&amp; out, Int64 nowMs)</code></pre>
+<p>读取命中值，并把该条目移到 LRU 头部。 过期条目按未命中处理，但<strong>不会</strong>被删除（Count 不变）。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>out</code>：命中时写入值的引用；未命中时保持原样。</li><li>参数 <code>nowMs</code>：当前时刻（毫秒）。</li><li>返回：命中且未过期返回 true。</li></ul>
+<h4 id="lruttlcachecontains方法"><code>LruTtlCache::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(StringView key, Int64 nowMs) const</code></pre>
+<p>判断键是否存在且未过期。 与 TryGet 的区别：<strong>不刷新</strong> LRU 位置（只问在不在，不算使用）， 因此可以被 const 对象调用，也不会把冷条目"保活"。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>nowMs</code>：当前时刻（毫秒）。</li><li>返回：存在且未过期返回 true。</li></ul>
+<h4 id="lruttlcacheremove方法"><code>LruTtlCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(StringView key, Int64 nowMs)</code></pre>
+<p>删除条目。已过期的条目按"不存在"处理：返回 false 且不删除 （与 TryGet 的过期语义保持一致，回收交给 PurgeExpired）。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>nowMs</code>：当前时刻（毫秒）。</li><li>返回：确实删除了一条未过期条目返回 true。</li></ul>
+<h4 id="lruttlcachepurgeexpired方法"><code>LruTtlCache::PurgeExpired</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PurgeExpired(Int64 nowMs)</code></pre>
+<p>遍历全部条目，删除已过期的，返回删除数量。</p>
+<ul><li>参数 <code>nowMs</code>：当前时刻（毫秒）。</li><li>返回：被清除的条目数。</li></ul>
+<h4 id="lruttlcachecount方法"><code>LruTtlCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>当前条目数（包含尚未清理的过期条目）。</p>
+<ul><li>返回：条目数。</li></ul>
+<h4 id="lruttlcachecapacity方法"><code>LruTtlCache::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>容量上限。</p>
+<ul><li>返回：最大条目数。</li></ul>
+<h4 id="lruttlcacheclear方法"><code>LruTtlCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部条目（不改变容量与默认 TTL）。</p>
+<h2 id="asl-caching-memorycacheh">ASL/Caching/MemoryCache.h</h2>
+<h4 id="evictionreason类型"><code>EvictionReason</code>（类型）</h4>
+<pre><code class="language-cpp">enum class EvictionReason : UInt8 {</code></pre>
+<p>类型 <code>EvictionReason</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="removed枚举值"><code>Removed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Removed = 1,      ///&lt; 显式 Remove</code></pre>
+<p>枚举值 <code>Removed</code>。</p>
+<h4 id="replaced枚举值"><code>Replaced</code>（枚举值）</h4>
+<pre><code class="language-cpp">Replaced = 2,     ///&lt; 同名 Set 覆盖</code></pre>
+<p>枚举值 <code>Replaced</code>。</p>
+<h4 id="expired枚举值"><code>Expired</code>（枚举值）</h4>
+<pre><code class="language-cpp">Expired = 3,      ///&lt; 绝对过期</code></pre>
+<p>枚举值 <code>Expired</code>。</p>
+<h4 id="tokenexpired枚举值"><code>TokenExpired</code>（枚举值）</h4>
+<pre><code class="language-cpp">TokenExpired = 4, ///&lt; 变更令牌触发</code></pre>
+<p>枚举值 <code>TokenExpired</code>。</p>
+<h4 id="capacity枚举值"><code>Capacity</code>（枚举值）</h4>
+<pre><code class="language-cpp">Capacity = 5      ///&lt; 容量淘汰</code></pre>
+<p>枚举值 <code>Capacity</code>。</p>
+<h4 id="evictionreasonextensions类型"><code>EvictionReasonExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">class EvictionReasonExtensions {</code></pre>
+<p>类型 <code>EvictionReasonExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="evictionreasonextensionsname方法"><code>EvictionReasonExtensions::Name</code>（方法）</h4>
+<pre><code class="language-cpp">static inline const char* Name(EvictionReason reason) noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>reason</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="changetoken类型"><code>ChangeToken</code>（类型）</h4>
+<pre><code class="language-cpp">class ChangeToken {</code></pre>
+<p>类型 <code>ChangeToken</code>：职责与用法见下列公开成员。</p>
+<h4 id="changetokenchangetoken方法"><code>ChangeToken::~ChangeToken</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~ChangeToken()</code></pre>
+<p>提供 <code>~ChangeToken</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="changetokenhaschanged方法"><code>ChangeToken::HasChanged</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool HasChanged() const</code></pre>
+<p>判断当前对象是否具有 <code>HasChanged</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="changetokenregisterchangecallback方法"><code>ChangeToken::RegisterChangeCallback</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void RegisterChangeCallback(Delegate&lt;void()&gt; callback)</code></pre>
+<p>函数 <code>RegisterChangeCallback</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>callback</code>：输入参数 <code>callback</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="changetokennever方法"><code>ChangeToken::Never</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;ChangeToken&gt; Never()</code></pre>
+<p>永不变化的令牌（用于"只按时间过期"的条目）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="neverchangetoken类型"><code>NeverChangeToken</code>（类型）</h4>
+<pre><code class="language-cpp">class NeverChangeToken final : public ChangeToken {</code></pre>
+<p>类型 <code>NeverChangeToken</code>：职责与用法见下列公开成员。</p>
+<h4 id="neverchangetokenhaschanged方法"><code>NeverChangeToken::HasChanged</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasChanged() const override</code></pre>
+<p>判断当前对象是否具有 <code>HasChanged</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="neverchangetokenregisterchangecallback方法"><code>NeverChangeToken::RegisterChangeCallback</code>（方法）</h4>
+<pre><code class="language-cpp">void RegisterChangeCallback(Delegate&lt;void()&gt; /*callback*/) override</code></pre>
+<p>函数 <code>RegisterChangeCallback</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>Delegate&lt;void()&gt; callback</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="cancellationchangetoken类型"><code>CancellationChangeToken</code>（类型）</h4>
+<pre><code class="language-cpp">class CancellationChangeToken final : public ChangeToken {</code></pre>
+<p>类型 <code>CancellationChangeToken</code>：职责与用法见下列公开成员。</p>
+<h4 id="cancellationchangetokencancellationchangetoken方法"><code>CancellationChangeToken::CancellationChangeToken</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CancellationChangeToken(Memory::SharedPointer&lt;std::atomic&lt;bool&gt;&gt; sharedFlag) : flag(std::move(sharedFlag))</code></pre>
+<p>提供 <code>CancellationChangeToken</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>sharedFlag</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="cancellationchangetokenhaschanged方法"><code>CancellationChangeToken::HasChanged</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasChanged() const override</code></pre>
+<p>判断当前对象是否具有 <code>HasChanged</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="cancellationchangetokenregisterchangecallback方法"><code>CancellationChangeToken::RegisterChangeCallback</code>（方法）</h4>
+<pre><code class="language-cpp">void RegisterChangeCallback(Delegate&lt;void()&gt; callback) override</code></pre>
+<p>函数 <code>RegisterChangeCallback</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>callback</code>：输入参数 <code>callback</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="never方法"><code>Never</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;ChangeToken&gt; ChangeToken::Never()</code></pre>
+<p>函数 <code>Never</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="cancellationchangetokensource类型"><code>CancellationChangeTokenSource</code>（类型）</h4>
+<pre><code class="language-cpp">class CancellationChangeTokenSource {</code></pre>
+<p>由外部代码触发的取消令牌：调用 Cancel() 后所有挂载它的缓存项失效</p>
+<h4 id="cancellationchangetokensourcecancellationchangetokensource方法"><code>CancellationChangeTokenSource::CancellationChangeTokenSource</code>（方法）</h4>
+<pre><code class="language-cpp">CancellationChangeTokenSource() : flag(Memory::MakeShared&lt;std::atomic&lt;bool&gt;&gt;(false))</code></pre>
+<p>提供 <code>CancellationChangeTokenSource</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="cancellationchangetokensourcecancel方法"><code>CancellationChangeTokenSource::Cancel</code>（方法）</h4>
+<pre><code class="language-cpp">void Cancel() noexcept</code></pre>
+<p>提供 <code>Cancel</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="cancellationchangetokensourceiscancellationrequested方法"><code>CancellationChangeTokenSource::IsCancellationRequested</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsCancellationRequested() const noexcept</code></pre>
+<p>判断 <code>IsCancellationRequested</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="cancellationchangetokensourcetoken方法"><code>CancellationChangeTokenSource::Token</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::SharedPointer&lt;ChangeToken&gt; Token() const</code></pre>
+<p>提供 <code>Token</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="cacheentryremovedarguments类型"><code>CacheEntryRemovedArguments</code>（类型）</h4>
+<pre><code class="language-cpp">struct CacheEntryRemovedArguments {</code></pre>
+<p>类型 <code>CacheEntryRemovedArguments</code>：职责与用法见下列公开成员。</p>
+<h4 id="cacheentryremovedargumentskey字段"><code>CacheEntryRemovedArguments::Key</code>（字段）</h4>
+<pre><code class="language-cpp">String Key</code></pre>
+<p>保存 <code>Key</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="cacheentryremovedargumentsvalue字段"><code>CacheEntryRemovedArguments::Value</code>（字段）</h4>
+<pre><code class="language-cpp">std::any Value</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="cacheentryremovedargumentsreason字段"><code>CacheEntryRemovedArguments::Reason</code>（字段）</h4>
+<pre><code class="language-cpp">EvictionReason Reason</code></pre>
+<p>保存 <code>Reason</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="cacheentryremovedargumentscacheentryremovedarguments方法"><code>CacheEntryRemovedArguments::CacheEntryRemovedArguments</code>（方法）</h4>
+<pre><code class="language-cpp">CacheEntryRemovedArguments() : Reason(EvictionReason::None)</code></pre>
+<p>提供 <code>CacheEntryRemovedArguments</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheentryremovedargumentscacheentryremovedarguments方法"><code>CacheEntryRemovedArguments::CacheEntryRemovedArguments</code>（方法）</h4>
+<pre><code class="language-cpp">CacheEntryRemovedArguments(const String&amp; key, std::any value, EvictionReason reason) : Key(key) , Value(std::move(value)) , Reason(reason)</code></pre>
+<p>提供 <code>CacheEntryRemovedArguments</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>reason</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitempolicy类型"><code>CacheItemPolicy</code>（类型）</h4>
+<pre><code class="language-cpp">class CacheItemPolicy {</code></pre>
+<p>类型 <code>CacheItemPolicy</code>：职责与用法见下列公开成员。</p>
+<h4 id="cacheitempolicyhasabsoluteexpiration字段"><code>CacheItemPolicy::HasAbsoluteExpiration</code>（字段）</h4>
+<pre><code class="language-cpp">bool HasAbsoluteExpiration</code></pre>
+<p>保存 <code>HasAbsoluteExpiration</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="cacheitempolicyabsoluteexpiration字段"><code>CacheItemPolicy::AbsoluteExpiration</code>（字段）</h4>
+<pre><code class="language-cpp">Time::DateTime AbsoluteExpiration</code></pre>
+<p>保存 <code>AbsoluteExpiration</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="cacheitempolicychangemonitors字段"><code>CacheItemPolicy::ChangeMonitors</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Memory::SharedPointer&lt;ChangeToken&gt;&gt; ChangeMonitors</code></pre>
+<p>保存 <code>ChangeMonitors</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="cacheitempolicyvoid方法"><code>CacheItemPolicy::void</code>（方法）</h4>
+<pre><code class="language-cpp">Delegate&lt;void(const CacheEntryRemovedArguments&amp;)&gt; RemovedCallback</code></pre>
+<p>函数 <code>void</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const CacheEntryRemovedArguments&amp;</code>。</li></ul>
+<h4 id="cacheitempolicycacheitempolicy方法"><code>CacheItemPolicy::CacheItemPolicy</code>（方法）</h4>
+<pre><code class="language-cpp">CacheItemPolicy() : HasAbsoluteExpiration(false) , SlidingExpiration(Time::TimeSpan::Zero())</code></pre>
+<p>提供 <code>CacheItemPolicy</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitempolicysetabsoluteexpiration方法"><code>CacheItemPolicy::SetAbsoluteExpiration</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAbsoluteExpiration(const Time::DateTime&amp; moment)</code></pre>
+<p>到某个绝对时间点失效</p>
+<ul><li>参数 <code>moment</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitempolicysetslidingexpiration方法"><code>CacheItemPolicy::SetSlidingExpiration</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSlidingExpiration(Time::TimeSpan span)</code></pre>
+<p>一段时间不访问就失效</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitempolicyaddchangemonitor方法"><code>CacheItemPolicy::AddChangeMonitor</code>（方法）</h4>
+<pre><code class="language-cpp">void AddChangeMonitor(Memory::SharedPointer&lt;ChangeToken&gt; token)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>token</code>：取消令牌；触发后操作应尽快结束。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitem类型"><code>CacheItem</code>（类型）</h4>
+<pre><code class="language-cpp">class CacheItem {</code></pre>
+<p>类型 <code>CacheItem</code>：职责与用法见下列公开成员。</p>
+<h4 id="cacheitemcacheitem方法"><code>CacheItem::CacheItem</code>（方法）</h4>
+<pre><code class="language-cpp">CacheItem()</code></pre>
+<p>提供 <code>CacheItem</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitemcacheitem方法"><code>CacheItem::CacheItem</code>（方法）</h4>
+<pre><code class="language-cpp">CacheItem(const String&amp; key, std::any value) : itemKey(key) , itemValue(std::move(value))</code></pre>
+<p>提供 <code>CacheItem</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitemkey方法"><code>CacheItem::Key</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Key() const noexcept</code></pre>
+<p>提供 <code>Key</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitemsetkey方法"><code>CacheItem::SetKey</code>（方法）</h4>
+<pre><code class="language-cpp">void SetKey(const String&amp; key)</code></pre>
+<p>设置 <code>SetKey</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitemvalue方法"><code>CacheItem::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const std::any&amp; Value() const noexcept</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="cacheitemsetvalue方法"><code>CacheItem::SetValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetValue(std::any value)</code></pre>
+<p>设置 <code>SetValue</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycache类型"><code>MemoryCache</code>（类型）</h4>
+<pre><code class="language-cpp">class MemoryCache {</code></pre>
+<p>类型 <code>MemoryCache</code>：职责与用法见下列公开成员。</p>
+<h4 id="memorycachememorycache方法"><code>MemoryCache::MemoryCache</code>（方法）</h4>
+<pre><code class="language-cpp">explicit MemoryCache(const String&amp; name = String(&quot;Default&quot;), SizeType capacityLimit = 1024) : cacheName(name) , capacity(capacityLimit) , sequenceCounter(0) , disposed(false) , stopSweeper(false)</code></pre>
+<p>提供 <code>MemoryCache</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>capacityLimit</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachememorycache方法"><code>MemoryCache::~MemoryCache</code>（方法）</h4>
+<pre><code class="language-cpp">~MemoryCache()</code></pre>
+<p>提供 <code>~MemoryCache</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachememorycache方法"><code>MemoryCache::MemoryCache</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryCache(const MemoryCache&amp;)</code></pre>
+<p>构造 <code>MemoryCache</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const MemoryCache&amp;</code>。</li></ul>
+<h4 id="memorycacheoperator方法"><code>MemoryCache::operator</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryCache&amp; operator=(const MemoryCache&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="memorycachedefault方法"><code>MemoryCache::Default</code>（方法）</h4>
+<pre><code class="language-cpp">static MemoryCache&amp; Default()</code></pre>
+<p>进程级共享实例（对应 MemoryCache.Default）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachename方法"><code>MemoryCache::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachecount方法"><code>MemoryCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const</code></pre>
+<p>当前条目数（含尚未被后台线程清理的过期项；需要用"干净"的计数 时先调用 TrimExpired 的效果由后台扫描保证）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachecapacity方法"><code>MemoryCache::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>返回 <code>Capacity</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="memorycachesetcapacity方法"><code>MemoryCache::SetCapacity</code>（方法）</h4>
+<pre><code class="language-cpp">void SetCapacity(SizeType value)</code></pre>
+<p>设置 <code>SetCapacity</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycacheset方法"><code>MemoryCache::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, std::any value, const CacheItemPolicy&amp; policy = CacheItemPolicy())</code></pre>
+<p>设置 <code>Set</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>policy</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycacheset方法"><code>MemoryCache::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, const T&amp; value, const CacheItemPolicy&amp; policy = CacheItemPolicy())</code></pre>
+<p>设置 <code>Set</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>policy</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycacheadd方法"><code>MemoryCache::Add</code>（方法）</h4>
+<pre><code class="language-cpp">bool Add(const String&amp; key, std::any value, const CacheItemPolicy&amp; policy = CacheItemPolicy())</code></pre>
+<p>仅当 key 不存在时写入；返回是否写入</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>policy</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycacheadd方法"><code>MemoryCache::Add</code>（方法）</h4>
+<pre><code class="language-cpp">bool Add(const String&amp; key, const T&amp; value, const CacheItemPolicy&amp; policy = CacheItemPolicy())</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>policy</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycacheget方法"><code>MemoryCache::Get</code>（方法）</h4>
+<pre><code class="language-cpp">std::any Get(const String&amp; key)</code></pre>
+<p>取出值副本；key 不存在或已过期返回空 any</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachetrygetvalue方法"><code>MemoryCache::TryGetValue</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetValue(const String&amp; key, T&amp; value)</code></pre>
+<p>尝试完成 <code>TryGetValue</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="memorycacheget方法"><code>MemoryCache::Get</code>（方法）</h4>
+<pre><code class="language-cpp">T Get(const String&amp; key, const T&amp; defaultValue)</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>参数 <code>defaultValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="memorycachegetorcreate方法"><code>MemoryCache::GetOrCreate</code>（方法）</h4>
+<pre><code class="language-cpp">auto GetOrCreate(const String&amp; key, TFactory factory, const CacheItemPolicy&amp; policy = CacheItemPolicy()) -&gt; decltype(factory())</code></pre>
+<p>存在就取，不存在就用工厂创建一个（工厂只在需要时执行一次）</p>
+<h4 id="memorycachecontains方法"><code>MemoryCache::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key)</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="memorycacheremove方法"><code>MemoryCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const String&amp; key)</code></pre>
+<p>移除 <code>Remove</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>key</code>：用于定位条目的键；比较规则由容器实现决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycacheclear方法"><code>MemoryCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachetrim方法"><code>MemoryCache::Trim</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 Trim(Int32 percent)</code></pre>
+<p>按百分比裁剪（对应 .NET 的 Trim）</p>
+<ul><li>参数 <code>percent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorycachedispose方法"><code>MemoryCache::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose()</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-caching-objectpoolh">ASL/Caching/ObjectPool.h</h2>
+<h4 id="ipooledobjectpolicy类型"><code>IPooledObjectPolicy</code>（类型）</h4>
+<pre><code class="language-cpp">class IPooledObjectPolicy {</code></pre>
+<p>类型 <code>IPooledObjectPolicy</code>：职责与用法见下列公开成员。</p>
+<h4 id="ipooledobjectpolicyipooledobjectpolicy方法"><code>IPooledObjectPolicy::~IPooledObjectPolicy</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IPooledObjectPolicy()</code></pre>
+<p>提供 <code>~IPooledObjectPolicy</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipooledobjectpolicycreate方法"><code>IPooledObjectPolicy::Create</code>（方法）</h4>
+<pre><code class="language-cpp">virtual T Create()</code></pre>
+<p>池里没有可用对象时怎么造一个</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipooledobjectpolicyreturn方法"><code>IPooledObjectPolicy::Return</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool Return(T&amp; item)</code></pre>
+<p>归还前的检查：返回 false 表示这个对象糟蹋了，不再回收</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmember类型"><code>HasClearMember</code>（类型）</h4>
+<pre><code class="language-cpp">struct HasClearMember : std::false_type {}</code></pre>
+<p>类型 <code>HasClearMember</code>：职责与用法见下列公开成员。</p>
+<h4 id="hasclearmemberhasclearmember类型"><code>HasClearMember::HasClearMember</code>（类型）</h4>
+<pre><code class="language-cpp">struct HasClearMember&lt;T, std::void_t&lt;decltype(std::declval&lt;T&amp;&gt;().Clear())&gt;&gt; : std::true_type</code></pre>
+<p>类型 <code>HasClearMember</code>：职责与用法见下列公开成员。</p>
+<h4 id="hasclearmemberdefaultpooledobjectpolicy类型"><code>HasClearMember::DefaultPooledObjectPolicy</code>（类型）</h4>
+<pre><code class="language-cpp">class DefaultPooledObjectPolicy final : public IPooledObjectPolicy&lt;T&gt; {</code></pre>
+<p>默认策略：默认构造；归还时若该类型有 <code>Clear()</code> 就顺手清一下。 这一条很重要：池子取出来的对象<strong>带着上一次的内容</strong>（Get 只是把值搬出来）。 StringBuilder / 缓冲这类类型不清空就会把上一次的数据喂给下一次使用， .NET 里这件事由用户自己写的 policy 负责，这里对有 Clear() 的类型自动做掉。</p>
+<h4 id="hasclearmemberdefaultpooledobjectpolicycreate方法"><code>HasClearMember::DefaultPooledObjectPolicy::Create</code>（方法）</h4>
+<pre><code class="language-cpp">T Create() override</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberdefaultpooledobjectpolicyreturn方法"><code>HasClearMember::DefaultPooledObjectPolicy::Return</code>（方法）</h4>
+<pre><code class="language-cpp">bool Return(T&amp; item) override</code></pre>
+<p>提供 <code>Return</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberobjectpool类型"><code>HasClearMember::ObjectPool</code>（类型）</h4>
+<pre><code class="language-cpp">class ObjectPool {</code></pre>
+<p>类型 <code>ObjectPool</code>：职责与用法见下列公开成员。</p>
+<h4 id="hasclearmemberobjectpoolobjectpool方法"><code>HasClearMember::ObjectPool::~ObjectPool</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~ObjectPool()</code></pre>
+<p>提供 <code>~ObjectPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberobjectpoolget方法"><code>HasClearMember::ObjectPool::Get</code>（方法）</h4>
+<pre><code class="language-cpp">virtual T Get()</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="hasclearmemberobjectpoolreturn方法"><code>HasClearMember::ObjectPool::Return</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Return(T item)</code></pre>
+<p>提供 <code>Return</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpool类型"><code>HasClearMember::DefaultObjectPool</code>（类型）</h4>
+<pre><code class="language-cpp">class DefaultObjectPool final : public ObjectPool&lt;T&gt; {</code></pre>
+<p>类型 <code>DefaultObjectPool</code>：职责与用法见下列公开成员。</p>
+<h4 id="hasclearmemberdefaultobjectpoolvaluetype别名"><code>HasClearMember::DefaultObjectPool::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="hasclearmemberdefaultobjectpooldefaultmaximumcapacity方法"><code>HasClearMember::DefaultObjectPool::DefaultMaximumCapacity</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType DefaultMaximumCapacity() noexcept</code></pre>
+<p>与 .NET 一致的默认容量</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpooldefaultobjectpool方法"><code>HasClearMember::DefaultObjectPool::DefaultObjectPool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit DefaultObjectPool(Memory::UniquePointer&lt;IPooledObjectPolicy&lt;T&gt;&gt; objectPolicy) : DefaultObjectPool(std::move(objectPolicy), DefaultMaximumCapacity())</code></pre>
+<p>提供 <code>DefaultObjectPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>objectPolicy</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpooldefaultobjectpool方法"><code>HasClearMember::DefaultObjectPool::DefaultObjectPool</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultObjectPool(Memory::UniquePointer&lt;IPooledObjectPolicy&lt;T&gt;&gt; objectPolicy, SizeType maximumCapacity) : policy(std::move(objectPolicy)) , storage(maximumCapacity == 0 ? 1 : maximumCapacity) , capacity(maximumCapacity == 0 ? 1 : maximumCapacity)</code></pre>
+<p>提供 <code>DefaultObjectPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>objectPolicy</code>：其类型与用途由方法签名决定。</li><li>参数 <code>maximumCapacity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpooldefaultobjectpool方法"><code>HasClearMember::DefaultObjectPool::DefaultObjectPool</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultObjectPool() : DefaultObjectPool(Memory::MakeUnique&lt;DefaultPooledObjectPolicy&lt;T&gt;&gt;())</code></pre>
+<p>提供 <code>DefaultObjectPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpooldefaultobjectpool方法"><code>HasClearMember::DefaultObjectPool::~DefaultObjectPool</code>（方法）</h4>
+<pre><code class="language-cpp">~DefaultObjectPool() override</code></pre>
+<p>提供 <code>~DefaultObjectPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpooldefaultobjectpool方法"><code>HasClearMember::DefaultObjectPool::DefaultObjectPool</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultObjectPool(const DefaultObjectPool&amp;)</code></pre>
+<p>函数 <code>DefaultObjectPool</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const DefaultObjectPool&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpooloperator方法"><code>HasClearMember::DefaultObjectPool::operator</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultObjectPool&amp; operator=(const DefaultObjectPool&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="hasclearmemberdefaultobjectpoolcapacity方法"><code>HasClearMember::DefaultObjectPool::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>返回 <code>Capacity</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpoolavailablecount方法"><code>HasClearMember::DefaultObjectPool::AvailableCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AvailableCount() const noexcept</code></pre>
+<p>池里当前闲置的对象数（采样值，并发下只用于观测）</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpoolget方法"><code>HasClearMember::DefaultObjectPool::Get</code>（方法）</h4>
+<pre><code class="language-cpp">T Get() override</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="hasclearmemberdefaultobjectpoolreturn方法"><code>HasClearMember::DefaultObjectPool::Return</code>（方法）</h4>
+<pre><code class="language-cpp">void Return(T item) override</code></pre>
+<p>提供 <code>Return</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberobjectpoolprovider类型"><code>HasClearMember::ObjectPoolProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class ObjectPoolProvider {</code></pre>
+<p>类型 <code>ObjectPoolProvider</code>：职责与用法见下列公开成员。</p>
+<h4 id="hasclearmemberobjectpoolproviderobjectpoolprovider方法"><code>HasClearMember::ObjectPoolProvider::ObjectPoolProvider</code>（方法）</h4>
+<pre><code class="language-cpp">ObjectPoolProvider() noexcept : maximumCapacity(0)</code></pre>
+<p>提供 <code>ObjectPoolProvider</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberobjectpoolproviderobjectpoolprovider方法"><code>HasClearMember::ObjectPoolProvider::ObjectPoolProvider</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ObjectPoolProvider(SizeType capacity) noexcept : maximumCapacity(capacity)</code></pre>
+<p>提供 <code>ObjectPoolProvider</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>capacity</code>：容量上限。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberobjectpoolprovidermaximumcapacity方法"><code>HasClearMember::ObjectPoolProvider::MaximumCapacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaximumCapacity() const noexcept</code></pre>
+<p>提供 <code>MaximumCapacity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="hasclearmemberobjectpoolprovidercreate方法"><code>HasClearMember::ObjectPoolProvider::Create</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::UniquePointer&lt;ObjectPool&lt;T&gt;&gt; Create( Memory::UniquePointer&lt;IPooledObjectPolicy&lt;T&gt;&gt; policy) const</code></pre>
+<p>函数 <code>Create</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>policy</code>：输入参数 <code>policy</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="hasclearmemberobjectpoolprovidercreate方法"><code>HasClearMember::ObjectPoolProvider::Create</code>（方法）</h4>
+<pre><code class="language-cpp">Memory::UniquePointer&lt;ObjectPool&lt;T&gt;&gt; Create() const</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-caching-tieredcacheh">ASL/Caching/TieredCache.h</h2>
+<h4 id="tieredcache类型"><code>TieredCache</code>（类型）</h4>
+<pre><code class="language-cpp">class TieredCache final {</code></pre>
+<p>两级缓存：L1 进程内 LRU + 可选 L2 外部后端。</p>
+<ul><li>类型参数 <code>TValue</code>：缓存值类型，需要可拷贝。</li></ul>
+<h4 id="tieredcachebackend类型"><code>TieredCache::Backend</code>（类型）</h4>
+<pre><code class="language-cpp">class Backend {</code></pre>
+<p>L2 后端的抽象接口，由调用方实现。</p>
+<h4 id="tieredcachebackendbackend方法"><code>TieredCache::Backend::~Backend</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~Backend()</code></pre>
+<p>析构。</p>
+<h4 id="tieredcachebackendtryget方法"><code>TieredCache::Backend::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool TryGet(const String&amp; key, TValue&amp; value)</code></pre>
+<p>从后端取值。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：输出值。</li><li>返回：命中时 true。</li></ul>
+<h4 id="tieredcachebackendset方法"><code>TieredCache::Backend::Set</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Set(const String&amp; key, const TValue&amp; value)</code></pre>
+<p>写入后端。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：值。</li></ul>
+<h4 id="tieredcachebackendremove方法"><code>TieredCache::Backend::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Remove(const String&amp; key)</code></pre>
+<p>从后端删除。</p>
+<ul><li>参数 <code>key</code>：键。</li></ul>
+<h4 id="tieredcachestatistics类型"><code>TieredCache::Statistics</code>（类型）</h4>
+<pre><code class="language-cpp">struct Statistics final {</code></pre>
+<p>命中统计。</p>
+<h4 id="tieredcachestatisticsl1hits字段"><code>TieredCache::Statistics::L1Hits</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 L1Hits</code></pre>
+<p>L1 命中次数。</p>
+<h4 id="tieredcachestatisticsl2hits字段"><code>TieredCache::Statistics::L2Hits</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 L2Hits</code></pre>
+<p>L1 未命中但 L2 命中次数。</p>
+<h4 id="tieredcachestatisticsmisses字段"><code>TieredCache::Statistics::Misses</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Misses</code></pre>
+<p>两级都未命中次数。</p>
+<h4 id="tieredcachestatisticsevictions字段"><code>TieredCache::Statistics::Evictions</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Evictions</code></pre>
+<p>L1 因容量淘汰的次数。</p>
+<h4 id="tieredcachestatisticswrites字段"><code>TieredCache::Statistics::Writes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Writes</code></pre>
+<p>写入次数（含 L1 与 L2）。</p>
+<h4 id="tieredcachestatisticscount字段"><code>TieredCache::Statistics::Count</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Count</code></pre>
+<p>当前 L1 条目数。</p>
+<h4 id="tieredcachewritemode类型"><code>TieredCache::WriteMode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class WriteMode : UInt8 {</code></pre>
+<p>写模式。</p>
+<h4 id="tieredcachewritethrough枚举值"><code>TieredCache::WriteThrough</code>（枚举值）</h4>
+<pre><code class="language-cpp">WriteThrough = 0</code></pre>
+<p>同时写 L1 与 L2（默认，语义最直接）。</p>
+<h4 id="tieredcachewriteback枚举值"><code>TieredCache::WriteBack</code>（枚举值）</h4>
+<pre><code class="language-cpp">WriteBack = 1</code></pre>
+<p>只写 L1，由调用方自己决定何时刷到 L2。</p>
+<h4 id="tieredcachetieredcache方法"><code>TieredCache::TieredCache</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TieredCache(SizeType l1Capacity = 256) : capacity(l1Capacity == 0 ? 1 : l1Capacity) , backend(nullptr) , mode(WriteMode::WriteThrough)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>l1Capacity</code>：L1 容量，0 会被提升为 1。</li></ul>
+<h4 id="tieredcachetieredcache方法"><code>TieredCache::TieredCache</code>（方法）</h4>
+<pre><code class="language-cpp">TieredCache(const TieredCache&amp;)</code></pre>
+<p>构造 <code>TieredCache</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const TieredCache&amp;</code>。</li></ul>
+<h4 id="tieredcacheoperator方法"><code>TieredCache::operator</code>（方法）</h4>
+<pre><code class="language-cpp">TieredCache&amp; operator=(const TieredCache&amp;)</code></pre>
+<p>禁止拷贝赋值（后端指针与统计都不应被复制）。</p>
+<h4 id="tieredcachetieredcache方法"><code>TieredCache::~TieredCache</code>（方法）</h4>
+<pre><code class="language-cpp">~TieredCache()</code></pre>
+<p>析构（不拥有 L2 后端）。</p>
+<h4 id="tieredcachesetbackend方法"><code>TieredCache::SetBackend</code>（方法）</h4>
+<pre><code class="language-cpp">void SetBackend(Backend* value) noexcept</code></pre>
+<p>设置 L2 后端（传 nullptr 表示只用 L1）。</p>
+<ul><li>参数 <code>value</code>：后端指针，生命周期由调用方保证。</li></ul>
+<h4 id="tieredcachesetwritemode方法"><code>TieredCache::SetWriteMode</code>（方法）</h4>
+<pre><code class="language-cpp">void SetWriteMode(WriteMode value) noexcept</code></pre>
+<p>设置写模式。</p>
+<ul><li>参数 <code>value</code>：写模式。</li></ul>
+<h4 id="tieredcachetryget方法"><code>TieredCache::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const String&amp; key, TValue&amp; value)</code></pre>
+<p>取缓存值：L1 → L2（命中即回填）→ 未命中。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：输出值。</li><li>返回：任一命中时 true。</li></ul>
+<h4 id="tieredcacheset方法"><code>TieredCache::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; key, const TValue&amp; value, const Collections::List&lt;String&gt;&amp; tags = Collections::List&lt;String&gt;())</code></pre>
+<p>写入缓存。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：值。</li><li>参数 <code>tags</code>：标签（L1 失效用）。</li></ul>
+<h4 id="tieredcacheremove方法"><code>TieredCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const String&amp; key)</code></pre>
+<p>删除一个键（L1 与 L2 都删）。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>返回：L1 中原来存在时 true。</li></ul>
+<h4 id="tieredcacheclearl1方法"><code>TieredCache::ClearL1</code>（方法）</h4>
+<pre><code class="language-cpp">void ClearL1() noexcept</code></pre>
+<p>清空 L1（不触碰 L2）。</p>
+<h4 id="tieredcacheinvalidatetag方法"><code>TieredCache::InvalidateTag</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType InvalidateTag(const String&amp; tag)</code></pre>
+<p>按标签失效 L1 中所有带该标签的条目。</p>
+<ul><li>参数 <code>tag</code>：标签。</li><li>返回：被移除的条目数。</li></ul>
+<h4 id="tieredcachecount方法"><code>TieredCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>L1 当前条目数。</p>
+<ul><li>返回：条目数。</li></ul>
+<h4 id="tieredcachecapacity方法"><code>TieredCache::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>L1 容量。</p>
+<ul><li>返回：容量。</li></ul>
+<h4 id="tieredcachecontains方法"><code>TieredCache::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; key) const</code></pre>
+<p>是否含指定键（只查 L1，不触发 L2）。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>返回：L1 中存在时 true。</li></ul>
+<h4 id="tieredcachegetstatistics方法"><code>TieredCache::GetStatistics</code>（方法）</h4>
+<pre><code class="language-cpp">Statistics GetStatistics() const</code></pre>
+<p>命中统计快照。</p>
+<ul><li>返回：统计副本（Count 字段为当前 L1 条目数）。</li></ul>
+<h4 id="tieredcacheresetstatistics方法"><code>TieredCache::ResetStatistics</code>（方法）</h4>
+<pre><code class="language-cpp">void ResetStatistics() noexcept</code></pre>
+<p>清零统计（保留内容）。</p></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

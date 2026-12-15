@@ -1,0 +1,14 @@
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\bin\Debug\net10.0\StringOracle.exe
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\bin\Debug\net10.0\StringOracle.deps.json
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\bin\Debug\net10.0\StringOracle.runtimeconfig.json
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\bin\Debug\net10.0\StringOracle.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\bin\Debug\net10.0\StringOracle.pdb
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\StringOracle.GeneratedMSBuildEditorConfig.editorconfig
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\StringOracle.AssemblyInfoInputs.cache
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\StringOracle.AssemblyInfo.cs
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\StringOracle.csproj.CoreCompileInputs.cache
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\StringOracle.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\refint\StringOracle.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\StringOracle.pdb
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\StringOracle.genruntimeconfig.cache
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\StringOracle\obj\Debug\net10.0\ref\StringOracle.dll

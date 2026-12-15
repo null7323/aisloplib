@@ -1,0 +1,595 @@
+{
+  "headers": 1445,
+  "modules": [
+    {
+      "module": "ASL.h",
+      "headers": 1,
+      "types": 0,
+      "methods": 0,
+      "fields": 0,
+      "symbols": 0,
+      "documented": 0,
+      "undocumented": 0
+    },
+    {
+      "module": "Agent",
+      "headers": 20,
+      "types": 40,
+      "methods": 162,
+      "fields": 79,
+      "symbols": 287,
+      "documented": 287,
+      "undocumented": 0
+    },
+    {
+      "module": "Algorithms",
+      "headers": 170,
+      "types": 240,
+      "methods": 1024,
+      "fields": 202,
+      "symbols": 1485,
+      "documented": 1485,
+      "undocumented": 0
+    },
+    {
+      "module": "Bioinformatics",
+      "headers": 6,
+      "types": 17,
+      "methods": 57,
+      "fields": 30,
+      "symbols": 126,
+      "documented": 126,
+      "undocumented": 0
+    },
+    {
+      "module": "Buffers",
+      "headers": 26,
+      "types": 51,
+      "methods": 455,
+      "fields": 15,
+      "symbols": 527,
+      "documented": 527,
+      "undocumented": 0
+    },
+    {
+      "module": "Caching",
+      "headers": 6,
+      "types": 30,
+      "methods": 146,
+      "fields": 17,
+      "symbols": 201,
+      "documented": 201,
+      "undocumented": 0
+    },
+    {
+      "module": "Channels",
+      "headers": 3,
+      "types": 14,
+      "methods": 59,
+      "fields": 18,
+      "symbols": 95,
+      "documented": 95,
+      "undocumented": 0
+    },
+    {
+      "module": "Cli",
+      "headers": 1,
+      "types": 1,
+      "methods": 15,
+      "fields": 0,
+      "symbols": 16,
+      "documented": 16,
+      "undocumented": 0
+    },
+    {
+      "module": "CodeDom",
+      "headers": 18,
+      "types": 83,
+      "methods": 300,
+      "fields": 71,
+      "symbols": 502,
+      "documented": 502,
+      "undocumented": 0
+    },
+    {
+      "module": "Collections",
+      "headers": 109,
+      "types": 333,
+      "methods": 2202,
+      "fields": 67,
+      "symbols": 2607,
+      "documented": 2607,
+      "undocumented": 0
+    },
+    {
+      "module": "ComponentModel",
+      "headers": 6,
+      "types": 40,
+      "methods": 178,
+      "fields": 16,
+      "symbols": 234,
+      "documented": 234,
+      "undocumented": 0
+    },
+    {
+      "module": "Compression",
+      "headers": 24,
+      "types": 50,
+      "methods": 241,
+      "fields": 49,
+      "symbols": 347,
+      "documented": 347,
+      "undocumented": 0
+    },
+    {
+      "module": "Configuration",
+      "headers": 7,
+      "types": 30,
+      "methods": 171,
+      "fields": 24,
+      "symbols": 245,
+      "documented": 245,
+      "undocumented": 0
+    },
+    {
+      "module": "Core",
+      "headers": 28,
+      "types": 166,
+      "methods": 752,
+      "fields": 54,
+      "symbols": 1171,
+      "documented": 1171,
+      "undocumented": 0
+    },
+    {
+      "module": "Cryptography",
+      "headers": 38,
+      "types": 140,
+      "methods": 555,
+      "fields": 136,
+      "symbols": 883,
+      "documented": 883,
+      "undocumented": 0
+    },
+    {
+      "module": "Data",
+      "headers": 9,
+      "types": 76,
+      "methods": 597,
+      "fields": 51,
+      "symbols": 802,
+      "documented": 802,
+      "undocumented": 0
+    },
+    {
+      "module": "Decimal.h",
+      "headers": 1,
+      "types": 21,
+      "methods": 231,
+      "fields": 55,
+      "symbols": 311,
+      "documented": 311,
+      "undocumented": 0
+    },
+    {
+      "module": "Diagnostics",
+      "headers": 20,
+      "types": 108,
+      "methods": 511,
+      "fields": 134,
+      "symbols": 816,
+      "documented": 816,
+      "undocumented": 0
+    },
+    {
+      "module": "Drawing",
+      "headers": 26,
+      "types": 64,
+      "methods": 494,
+      "fields": 100,
+      "symbols": 727,
+      "documented": 727,
+      "undocumented": 0
+    },
+    {
+      "module": "Dynamic",
+      "headers": 3,
+      "types": 11,
+      "methods": 76,
+      "fields": 1,
+      "symbols": 95,
+      "documented": 95,
+      "undocumented": 0
+    },
+    {
+      "module": "Emulation",
+      "headers": 32,
+      "types": 96,
+      "methods": 435,
+      "fields": 277,
+      "symbols": 1037,
+      "documented": 1037,
+      "undocumented": 0
+    },
+    {
+      "module": "Extension.h",
+      "headers": 1,
+      "types": 0,
+      "methods": 0,
+      "fields": 0,
+      "symbols": 0,
+      "documented": 0,
+      "undocumented": 0
+    },
+    {
+      "module": "Formats",
+      "headers": 53,
+      "types": 177,
+      "methods": 701,
+      "fields": 395,
+      "symbols": 1452,
+      "documented": 1452,
+      "undocumented": 0
+    },
+    {
+      "module": "Geometry",
+      "headers": 6,
+      "types": 14,
+      "methods": 37,
+      "fields": 23,
+      "symbols": 74,
+      "documented": 74,
+      "undocumented": 0
+    },
+    {
+      "module": "Globalization",
+      "headers": 17,
+      "types": 42,
+      "methods": 196,
+      "fields": 105,
+      "symbols": 375,
+      "documented": 375,
+      "undocumented": 0
+    },
+    {
+      "module": "Graphics",
+      "headers": 64,
+      "types": 543,
+      "methods": 1757,
+      "fields": 1080,
+      "symbols": 3568,
+      "documented": 3568,
+      "undocumented": 0
+    },
+    {
+      "module": "Gui",
+      "headers": 62,
+      "types": 366,
+      "methods": 2952,
+      "fields": 1212,
+      "symbols": 4684,
+      "documented": 4684,
+      "undocumented": 0
+    },
+    {
+      "module": "Hardware",
+      "headers": 20,
+      "types": 30,
+      "methods": 111,
+      "fields": 31,
+      "symbols": 193,
+      "documented": 193,
+      "undocumented": 0
+    },
+    {
+      "module": "IO",
+      "headers": 47,
+      "types": 202,
+      "methods": 1045,
+      "fields": 139,
+      "symbols": 1499,
+      "documented": 1499,
+      "undocumented": 0
+    },
+    {
+      "module": "Imaging",
+      "headers": 25,
+      "types": 69,
+      "methods": 292,
+      "fields": 189,
+      "symbols": 598,
+      "documented": 598,
+      "undocumented": 0
+    },
+    {
+      "module": "Internal",
+      "headers": 1,
+      "types": 0,
+      "methods": 0,
+      "fields": 0,
+      "symbols": 0,
+      "documented": 0,
+      "undocumented": 0
+    },
+    {
+      "module": "Linq",
+      "headers": 4,
+      "types": 21,
+      "methods": 182,
+      "fields": 11,
+      "symbols": 239,
+      "documented": 239,
+      "undocumented": 0
+    },
+    {
+      "module": "MachineLearning",
+      "headers": 29,
+      "types": 82,
+      "methods": 287,
+      "fields": 106,
+      "symbols": 506,
+      "documented": 506,
+      "undocumented": 0
+    },
+    {
+      "module": "Mathematics",
+      "headers": 100,
+      "types": 366,
+      "methods": 2031,
+      "fields": 652,
+      "symbols": 3103,
+      "documented": 3103,
+      "undocumented": 0
+    },
+    {
+      "module": "Media",
+      "headers": 4,
+      "types": 17,
+      "methods": 76,
+      "fields": 19,
+      "symbols": 120,
+      "documented": 120,
+      "undocumented": 0
+    },
+    {
+      "module": "Memory",
+      "headers": 13,
+      "types": 89,
+      "methods": 395,
+      "fields": 106,
+      "symbols": 590,
+      "documented": 590,
+      "undocumented": 0
+    },
+    {
+      "module": "Microsoft",
+      "headers": 1,
+      "types": 3,
+      "methods": 35,
+      "fields": 0,
+      "symbols": 45,
+      "documented": 45,
+      "undocumented": 0
+    },
+    {
+      "module": "Net",
+      "headers": 81,
+      "types": 299,
+      "methods": 1184,
+      "fields": 553,
+      "symbols": 2472,
+      "documented": 2472,
+      "undocumented": 0
+    },
+    {
+      "module": "Network",
+      "headers": 10,
+      "types": 29,
+      "methods": 190,
+      "fields": 46,
+      "symbols": 308,
+      "documented": 308,
+      "undocumented": 0
+    },
+    {
+      "module": "Numerics",
+      "headers": 52,
+      "types": 69,
+      "methods": 548,
+      "fields": 69,
+      "symbols": 696,
+      "documented": 696,
+      "undocumented": 0
+    },
+    {
+      "module": "OSLibrary",
+      "headers": 28,
+      "types": 96,
+      "methods": 431,
+      "fields": 208,
+      "symbols": 971,
+      "documented": 971,
+      "undocumented": 0
+    },
+    {
+      "module": "Reactive",
+      "headers": 4,
+      "types": 48,
+      "methods": 174,
+      "fields": 20,
+      "symbols": 242,
+      "documented": 242,
+      "undocumented": 0
+    },
+    {
+      "module": "Reflection",
+      "headers": 10,
+      "types": 35,
+      "methods": 333,
+      "fields": 47,
+      "symbols": 503,
+      "documented": 503,
+      "undocumented": 0
+    },
+    {
+      "module": "Resources",
+      "headers": 2,
+      "types": 6,
+      "methods": 46,
+      "fields": 1,
+      "symbols": 53,
+      "documented": 53,
+      "undocumented": 0
+    },
+    {
+      "module": "ReverseEngineering",
+      "headers": 7,
+      "types": 35,
+      "methods": 60,
+      "fields": 118,
+      "symbols": 339,
+      "documented": 339,
+      "undocumented": 0
+    },
+    {
+      "module": "Runtime",
+      "headers": 24,
+      "types": 91,
+      "methods": 634,
+      "fields": 16,
+      "symbols": 793,
+      "documented": 793,
+      "undocumented": 0
+    },
+    {
+      "module": "Scripting",
+      "headers": 24,
+      "types": 82,
+      "methods": 446,
+      "fields": 106,
+      "symbols": 754,
+      "documented": 754,
+      "undocumented": 0
+    },
+    {
+      "module": "Security",
+      "headers": 10,
+      "types": 41,
+      "methods": 280,
+      "fields": 17,
+      "symbols": 396,
+      "documented": 396,
+      "undocumented": 0
+    },
+    {
+      "module": "Serialization",
+      "headers": 13,
+      "types": 53,
+      "methods": 408,
+      "fields": 56,
+      "symbols": 549,
+      "documented": 549,
+      "undocumented": 0
+    },
+    {
+      "module": "ServiceProcess",
+      "headers": 2,
+      "types": 11,
+      "methods": 35,
+      "fields": 12,
+      "symbols": 81,
+      "documented": 81,
+      "undocumented": 0
+    },
+    {
+      "module": "SignalProcessing",
+      "headers": 15,
+      "types": 54,
+      "methods": 163,
+      "fields": 192,
+      "symbols": 444,
+      "documented": 444,
+      "undocumented": 0
+    },
+    {
+      "module": "String.h",
+      "headers": 1,
+      "types": 50,
+      "methods": 327,
+      "fields": 2,
+      "symbols": 379,
+      "documented": 379,
+      "undocumented": 0
+    },
+    {
+      "module": "Text",
+      "headers": 69,
+      "types": 159,
+      "methods": 685,
+      "fields": 176,
+      "symbols": 1122,
+      "documented": 1122,
+      "undocumented": 0
+    },
+    {
+      "module": "Threading",
+      "headers": 32,
+      "types": 121,
+      "methods": 717,
+      "fields": 68,
+      "symbols": 911,
+      "documented": 911,
+      "undocumented": 0
+    },
+    {
+      "module": "Time",
+      "headers": 20,
+      "types": 51,
+      "methods": 508,
+      "fields": 88,
+      "symbols": 665,
+      "documented": 665,
+      "undocumented": 0
+    },
+    {
+      "module": "Timers",
+      "headers": 5,
+      "types": 18,
+      "methods": 69,
+      "fields": 16,
+      "symbols": 109,
+      "documented": 109,
+      "undocumented": 0
+    },
+    {
+      "module": "Transactions",
+      "headers": 4,
+      "types": 37,
+      "methods": 155,
+      "fields": 16,
+      "symbols": 252,
+      "documented": 252,
+      "undocumented": 0
+    },
+    {
+      "module": "Utility",
+      "headers": 21,
+      "types": 41,
+      "methods": 243,
+      "fields": 36,
+      "symbols": 344,
+      "documented": 344,
+      "undocumented": 0
+    },
+    {
+      "module": "Xml",
+      "headers": 10,
+      "types": 74,
+      "methods": 437,
+      "fields": 50,
+      "symbols": 683,
+      "documented": 683,
+      "undocumented": 0
+    }
+  ]
+}

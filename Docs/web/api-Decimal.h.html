@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Decimal.h · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html" class="active">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--decimalh">ASL API 参考 · Decimal.h</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>1</td></tr>
+<tr><td>类型 / 别名</td><td>21</td></tr>
+<tr><td>方法 / 函数</td><td>231</td></tr>
+<tr><td>字段</td><td>55</td></tr>
+<tr><td>枚举值</td><td>4</td></tr>
+<tr><td>符号总数</td><td>311</td></tr>
+<tr><td>已文档化</td><td>311</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Decimal.h</code></li></ul>
+<h2 id="asl-decimalh">ASL/Decimal.h</h2>
+<h4 id="biguint类型"><code>BigUInt</code>（类型）</h4>
+<pre><code class="language-cpp">struct BigUInt {</code></pre>
+<p>类型 <code>BigUInt</code>：职责与用法见下列公开成员。</p>
+<h4 id="biguintlimbcount字段"><code>BigUInt::LimbCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int LimbCount = 32; // 1024 bit</code></pre>
+<p>字段 <code>LimbCount</code>：保存所属类型的状态。</p>
+<h4 id="biguintbitcount字段"><code>BigUInt::BitCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int BitCount = LimbCount * 32</code></pre>
+<p>总位宽，固定为 1024。</p>
+<h4 id="biguintdigitcapacity字段"><code>BigUInt::DigitCapacity</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int DigitCapacity = 320; // 10^308 &lt; 2^1024</code></pre>
+<p>字段 <code>DigitCapacity</code>：保存所属类型的状态。</p>
+<h4 id="biguintlimbs字段"><code>BigUInt::limbs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 limbs[LimbCount]</code></pre>
+<p>字段 <code>limbs</code>：保存所属类型的状态。</p>
+<h4 id="biguintbiguint方法"><code>BigUInt::BigUInt</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr BigUInt() noexcept : limbs</code></pre>
+<p>零初始化构造，所有 limb 置 0。</p>
+<h4 id="biguintfromuint64方法"><code>BigUInt::FromUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static inline BigUInt FromUInt64(UInt64 value) noexcept</code></pre>
+<p>由一个 64 位整数构造大整数。</p>
+<ul><li>参数 <code>value</code>：要转换的非负整数，分别填入低两个 limb。</li><li>返回：对应的 <code>BigUInt</code>。</li></ul>
+<h4 id="biguintiszero方法"><code>BigUInt::IsZero</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsZero() const noexcept</code></pre>
+<p>判断所有 limb 是否都为 0。</p>
+<ul><li>返回：数值为零返回 true。</li></ul>
+<h4 id="biguintisodd方法"><code>BigUInt::IsOdd</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsOdd() const noexcept</code></pre>
+<p>判断最低位是否为 1，供银行家舍入判断奇偶。</p>
+<ul><li>返回：奇数返回 true。</li></ul>
+<h4 id="biguintlowuint64方法"><code>BigUInt::LowUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 LowUInt64() const noexcept</code></pre>
+<p>取低 64 位。</p>
+<ul><li>返回：由低两个 limb 拼成的 64 位值。</li></ul>
+<h4 id="biguintcompare方法"><code>BigUInt::Compare</code>（方法）</h4>
+<pre><code class="language-cpp">static int Compare(const BigUInt&amp; left, const BigUInt&amp; right) noexcept</code></pre>
+<p>从最高 limb 向低位逐位比较两个大整数。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：left 较小返回 -1，相等返回 0，较大返回 1。</li></ul>
+<h4 id="biguintadd方法"><code>BigUInt::Add</code>（方法）</h4>
+<pre><code class="language-cpp">static inline BigUInt Add(const BigUInt&amp; left, const BigUInt&amp; right) noexcept</code></pre>
+<p>逐 limb 带进位相加。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：两数之和；超出 1024 位的高位进位被丢弃。</li></ul>
+<h4 id="biguintsubtract方法"><code>BigUInt::Subtract</code>（方法）</h4>
+<pre><code class="language-cpp">static inline BigUInt Subtract(const BigUInt&amp; left, const BigUInt&amp; right) noexcept</code></pre>
+<p>要求 left &gt;= right</p>
+<ul><li>参数 <code>left</code>：被减数，须不小于 right。</li><li>参数 <code>right</code>：减数。</li><li>返回：差值 left - right；调用方须保证结果为非负。</li></ul>
+<h4 id="biguintmultiplysmall方法"><code>BigUInt::MultiplySmall</code>（方法）</h4>
+<pre><code class="language-cpp">void MultiplySmall(UInt32 factor) noexcept</code></pre>
+<p>原地乘以一个 32 位因子。</p>
+<ul><li>参数 <code>factor</code>：乘数。</li><li>说明：结果原地写回；超出 1024 位的进位被丢弃。</li></ul>
+<h4 id="biguintaddsmall方法"><code>BigUInt::AddSmall</code>（方法）</h4>
+<pre><code class="language-cpp">void AddSmall(UInt32 value) noexcept</code></pre>
+<p>原地加上一个小整数，遇进位继续向高位传播。</p>
+<ul><li>参数 <code>value</code>：加数。</li></ul>
+<h4 id="biguintdividesmall方法"><code>BigUInt::DivideSmall</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 DivideSmall(UInt32 divisor) noexcept</code></pre>
+<p>原地除以小整数，返回余数</p>
+<ul><li>参数 <code>divisor</code>：除数，必须非零。</li><li>返回：除法余数，范围 [0, divisor)。</li></ul>
+<h4 id="biguintmultiplypow10方法"><code>BigUInt::MultiplyPow10</code>（方法）</h4>
+<pre><code class="language-cpp">void MultiplyPow10(int count) noexcept</code></pre>
+<p>原地乘以 10 的 count 次方，逐次调用 <code>MultiplySmall(10)</code>。</p>
+<ul><li>参数 <code>count</code>：10 的指数，须非负；为 0 时不改变数值。</li></ul>
+<h4 id="biguinttrymultiplypow10方法"><code>BigUInt::TryMultiplyPow10</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryMultiplyPow10(int count) noexcept</code></pre>
+<p>乘 10^count，一旦超出 384 位就返回 false</p>
+<ul><li>参数 <code>count</code>：10 的指数，须非负。</li><li>返回：乘法成功返回 true；中途位宽接近上限则放弃并返回 false。</li></ul>
+<h4 id="biguintbitlength方法"><code>BigUInt::BitLength</code>（方法）</h4>
+<pre><code class="language-cpp">int BitLength() const noexcept</code></pre>
+<p>计算数值的二进制有效位长度。</p>
+<ul><li>返回：最高置位的下标加 1；零返回 0。</li></ul>
+<h4 id="biguinttestbit方法"><code>BigUInt::TestBit</code>（方法）</h4>
+<pre><code class="language-cpp">bool TestBit(int index) const noexcept</code></pre>
+<p>读取指定下标处的一位。</p>
+<ul><li>参数 <code>index</code>：位下标，从 0 起；越界返回 false。</li><li>返回：该位为 1 返回 true。</li></ul>
+<h4 id="biguintsetbit方法"><code>BigUInt::SetBit</code>（方法）</h4>
+<pre><code class="language-cpp">void SetBit(int index) noexcept</code></pre>
+<p>把指定位置为 1。</p>
+<ul><li>参数 <code>index</code>：位下标，从 0 起；越界时忽略。</li></ul>
+<h4 id="biguintclearbit方法"><code>BigUInt::ClearBit</code>（方法）</h4>
+<pre><code class="language-cpp">void ClearBit(int index) noexcept</code></pre>
+<p>把指定位置为 0。</p>
+<ul><li>参数 <code>index</code>：位下标，从 0 起；越界时忽略。</li></ul>
+<h4 id="biguintshiftleft方法"><code>BigUInt::ShiftLeft</code>（方法）</h4>
+<pre><code class="language-cpp">BigUInt ShiftLeft(int bits) const noexcept</code></pre>
+<p>逻辑左移，跨 limb 搬运位。</p>
+<ul><li>参数 <code>bits</code>：移动位数；非正返回原值，不小于位宽返回零。</li><li>返回：左移后的新数值。</li></ul>
+<h4 id="biguintshiftright方法"><code>BigUInt::ShiftRight</code>（方法）</h4>
+<pre><code class="language-cpp">BigUInt ShiftRight(int bits) const noexcept</code></pre>
+<p>逻辑右移，跨 limb 搬运位。</p>
+<ul><li>参数 <code>bits</code>：移动位数；非正返回原值，不小于位宽返回零。</li><li>返回：右移后的新数值。</li></ul>
+<h4 id="biguintextract方法"><code>BigUInt::Extract</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Extract(int position, int count) const noexcept</code></pre>
+<p>读取 [position, position + count) 共 count 位；count 必须 &lt;= 64</p>
+<ul><li>参数 <code>position</code>：起始位下标。</li><li>参数 <code>count</code>：读取位数，超过 64 时按 64 处理。</li><li>返回：提取出的位，低位对齐到返回值的第 0 位。</li></ul>
+<h4 id="biguintextractfield方法"><code>BigUInt::ExtractField</code>（方法）</h4>
+<pre><code class="language-cpp">BigUInt ExtractField(int position, int count) const noexcept</code></pre>
+<p>读取任意宽度的位域（返回低位对齐的大整数）</p>
+<ul><li>参数 <code>position</code>：起始位下标。</li><li>参数 <code>count</code>：位域宽度。</li><li>返回：由这 count 位构成的大整数，低位对齐。</li></ul>
+<h4 id="biguintor方法"><code>BigUInt::Or</code>（方法）</h4>
+<pre><code class="language-cpp">static BigUInt Or(const BigUInt&amp; left, const BigUInt&amp; right) noexcept</code></pre>
+<p>逐 limb 按位或，用于 BID 编码拼接字段。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：按位或的结果。</li></ul>
+<h4 id="biguintmultiply方法"><code>BigUInt::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">static BigUInt Multiply(const BigUInt&amp; left, const BigUInt&amp; right) noexcept</code></pre>
+<p>384 位截断乘法：调用方保证乘积放得下</p>
+<ul><li>参数 <code>left</code>：左乘数。</li><li>参数 <code>right</code>：右乘数。</li><li>返回：乘积；超出 1024 位的高位被截断。</li></ul>
+<h4 id="biguintdivmod方法"><code>BigUInt::DivMod</code>（方法）</h4>
+<pre><code class="language-cpp">static void DivMod(const BigUInt&amp; numerator, const BigUInt&amp; denominator, BigUInt&amp; quotient, BigUInt&amp; remainder)</code></pre>
+<p>逐位长除法，同时得到商与余数</p>
+<h4 id="biguinttodigits方法"><code>BigUInt::ToDigits</code>（方法）</h4>
+<pre><code class="language-cpp">int ToDigits(char* output, int capacity) const noexcept</code></pre>
+<p>转成十进制数字串（高位在前）；零返回单个 '0'</p>
+<ul><li>参数 <code>output</code>：接收数字的目标缓冲，不写入结尾的 null。</li><li>参数 <code>capacity</code>：缓冲容量，写入位数不超过该值。</li><li>返回：实际写出的数字个数，范围 [1, capacity]。</li></ul>
+<h4 id="biguintfromdigits方法"><code>BigUInt::FromDigits</code>（方法）</h4>
+<pre><code class="language-cpp">static BigUInt FromDigits(const char* digits, int count) noexcept</code></pre>
+<p>由十进制数字串构造大整数。</p>
+<ul><li>参数 <code>digits</code>：数字字符数组，每元素应在 '0'..'9'。</li><li>参数 <code>count</code>：要读取的字符数。</li><li>返回：对应数值；出错行为由调用方保证输入合法。</li></ul>
+<h4 id="digitcount方法"><code>DigitCount</code>（方法）</h4>
+<pre><code class="language-cpp">inline int DigitCount(const BigUInt&amp; value) noexcept</code></pre>
+<p>计算大整数的十进制位数。</p>
+<ul><li>参数 <code>value</code>：待测量的大整数。</li><li>返回：十进制数字个数；零为 1。</li></ul>
+<h4 id="pow10方法"><code>Pow10</code>（方法）</h4>
+<pre><code class="language-cpp">inline BigUInt Pow10(int exponent) noexcept</code></pre>
+<p>计算 10 的 exponent 次方。</p>
+<ul><li>参数 <code>exponent</code>：非负指数。</li><li>返回：值为 10^exponent 的大整数。</li></ul>
+<h4 id="droprightdigits方法"><code>DropRightDigits</code>（方法）</h4>
+<pre><code class="language-cpp">inline void DropRightDigits(char* digits, int&amp; count, int&amp; exponent, int drop, bool&amp; tail, bool negative, MidpointRounding mode) noexcept</code></pre>
+<p>从右端丢弃 drop 位十进制数字（等价于除以 10^drop 后舍入到整数）， 就地更新 digits / count / exponent。tail 表示数字串之后还有非零尾数。</p>
+<h4 id="roundednumber类型"><code>RoundedNumber</code>（类型）</h4>
+<pre><code class="language-cpp">struct RoundedNumber {</code></pre>
+<p>类型 <code>RoundedNumber</code>：职责与用法见下列公开成员。</p>
+<h4 id="roundednumbernegative字段"><code>RoundedNumber::negative</code>（字段）</h4>
+<pre><code class="language-cpp">bool negative = false</code></pre>
+<p>结果是否为负。</p>
+<h4 id="roundednumberoverflow字段"><code>RoundedNumber::overflow</code>（字段）</h4>
+<pre><code class="language-cpp">bool overflow = false</code></pre>
+<p>是否因超出可表示范围而上溢。</p>
+<h4 id="roundednumbercoefficient字段"><code>RoundedNumber::coefficient</code>（字段）</h4>
+<pre><code class="language-cpp">BigUInt coefficient</code></pre>
+<p>舍入后的尾数。</p>
+<h4 id="roundednumberexponent字段"><code>RoundedNumber::exponent</code>（字段）</h4>
+<pre><code class="language-cpp">int exponent</code></pre>
+<p>舍入后的十进制指数。</p>
+<h4 id="roundexact方法"><code>RoundExact</code>（方法）</h4>
+<pre><code class="language-cpp">inline RoundedNumber RoundExact( bool negative, BigUInt coefficient, int exponent, bool tail, int preferredExponent, int precision, int etiny, int maxQuantum, MidpointRounding mode = MidpointRounding::ToEven) noexcept</code></pre>
+<p>把精确值 (-1)^negative <em> coefficient </em> 10^exponent 舍入成 P 位有效数字、量子指数落在 [etiny, maxQuantum] 的规范形式。</p>
+<h4 id="numberkind类型"><code>NumberKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class NumberKind : UInt8 {</code></pre>
+<p>类型 <code>NumberKind</code>：职责与用法见下列公开成员。</p>
+<h4 id="invalid枚举值"><code>Invalid</code>（枚举值）</h4>
+<pre><code class="language-cpp">Invalid</code></pre>
+<p>枚举值 <code>Invalid</code>。</p>
+<h4 id="finite枚举值"><code>Finite</code>（枚举值）</h4>
+<pre><code class="language-cpp">Finite</code></pre>
+<p>枚举值 <code>Finite</code>。</p>
+<h4 id="nan枚举值"><code>NaN</code>（枚举值）</h4>
+<pre><code class="language-cpp">NaN</code></pre>
+<p>枚举值 <code>NaN</code>。</p>
+<h4 id="infinity枚举值"><code>Infinity</code>（枚举值）</h4>
+<pre><code class="language-cpp">Infinity</code></pre>
+<p>枚举值 <code>Infinity</code>。</p>
+<h4 id="parsednumber类型"><code>ParsedNumber</code>（类型）</h4>
+<pre><code class="language-cpp">struct ParsedNumber {</code></pre>
+<p>类型 <code>ParsedNumber</code>：职责与用法见下列公开成员。</p>
+<h4 id="parsednumberkind字段"><code>ParsedNumber::kind</code>（字段）</h4>
+<pre><code class="language-cpp">NumberKind kind = NumberKind::Invalid</code></pre>
+<p>解析结果的类别（非法/有限/NaN/无穷）。</p>
+<h4 id="parsednumbernegative字段"><code>ParsedNumber::negative</code>（字段）</h4>
+<pre><code class="language-cpp">bool negative = false</code></pre>
+<p>符号是否为负。</p>
+<h4 id="parsednumbercoefficient字段"><code>ParsedNumber::coefficient</code>（字段）</h4>
+<pre><code class="language-cpp">BigUInt coefficient</code></pre>
+<p>解析出的尾数（不含符号与指数）。</p>
+<h4 id="parsednumberexponent字段"><code>ParsedNumber::exponent</code>（字段）</h4>
+<pre><code class="language-cpp">int exponent</code></pre>
+<p>十进制指数。</p>
+<h4 id="parsednumbertail字段"><code>ParsedNumber::tail</code>（字段）</h4>
+<pre><code class="language-cpp">bool tail = false; // 超长有效数字被截断，且被截掉的部分非零</code></pre>
+<p>字段 <code>tail</code>：保存所属类型的状态。</p>
+<h4 id="isasciidigit方法"><code>IsAsciiDigit</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsAsciiDigit(char value) noexcept</code></pre>
+<p>判断字符是否为 ASCII 数字。</p>
+<ul><li>参数 <code>value</code>：待判断字符。</li><li>返回：在 '0'..'9' 返回 true。</li></ul>
+<h4 id="isasciispace方法"><code>IsAsciiSpace</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsAsciiSpace(char value) noexcept</code></pre>
+<p>判断是否为 ASCII 空白（空格、制表、换行、回车）。</p>
+<ul><li>参数 <code>value</code>：待判断字符。</li><li>返回：是空白返回 true。</li></ul>
+<h4 id="toupperascii方法"><code>ToUpperAscii</code>（方法）</h4>
+<pre><code class="language-cpp">inline char ToUpperAscii(char value) noexcept</code></pre>
+<p>把 ASCII 小写字母转成大写，其余字符不变。</p>
+<ul><li>参数 <code>value</code>：待转换字符。</li><li>返回：大写形式或非字母原值。</li></ul>
+<h4 id="skipspaces方法"><code>SkipSpaces</code>（方法）</h4>
+<pre><code class="language-cpp">inline const char* SkipSpaces(const char* text) noexcept</code></pre>
+<p>跳过字符串开头的空白。</p>
+<ul><li>参数 <code>text</code>：以 null 结尾的字符串，可为 null。</li><li>返回：指向第一个非空白字符的指针；输入为 null 时返回 null。</li></ul>
+<h4 id="matchword方法"><code>MatchWord</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool MatchWord(const char*&amp; text, const char* word) noexcept</code></pre>
+<p>忽略大小写匹配一个单词，成功时前移 text 指针。</p>
+<ul><li>参数 <code>text</code>：当前扫描位置，匹配成功后被推进到单词之后。</li><li>参数 <code>word</code>：要匹配的 ASCII 单词（大写）。</li><li>返回：匹配成功返回 true。</li></ul>
+<h4 id="parsenumber方法"><code>ParseNumber</code>（方法）</h4>
+<pre><code class="language-cpp">inline ParsedNumber ParseNumber(const char* text) noexcept</code></pre>
+<p>把十进制字符串解析为尾数与指数，支持符号、小数、指数及 NaN/Infinity。</p>
+<ul><li>参数 <code>text</code>：以 null 结尾的输入，可为 null。</li><li>返回：解析结果；格式非法时 <code>kind</code> 为 <code>Invalid</code>。</li></ul>
+<h4 id="decimalmaxmagnitude方法"><code>DecimalMaxMagnitude</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BigUInt&amp; DecimalMaxMagnitude() noexcept</code></pre>
+<p>返回 96 位无符号尾数的最大值 2^96 - 1。</p>
+<ul><li>返回：全 3 个 limb 均为 0xFFFFFFFF 的大整数常量引用。</li></ul>
+<h4 id="decimalreduce方法"><code>DecimalReduce</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool DecimalReduce(BigUInt&amp; magnitude, int&amp; scale, bool&amp; tail) noexcept</code></pre>
+<p>把任意精度的尾数按银行家舍入压回 96 位、scale 不超过 28 的规范形式。</p>
+<ul><li>参数 <code>magnitude</code>：输入为精确尾数，输出为规整后的 96 位尾数。</li><li>参数 <code>scale</code>：输入为 10 的负指数，输出为规整后 0..28 的 scale。</li><li>参数 <code>tail</code>：输入表示数字串之后还有非零尾数，输出被清零。</li><li>返回：能表示则返回 true；数值过大或过小无法容纳返回 false。</li></ul>
+<h4 id="formatshortest方法"><code>FormatShortest</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FormatShortest(Float64 value, char* buffer, SizeType capacity) noexcept</code></pre>
+<p>最短往返十进制字面量：0.1 -&gt; "0.1"，而不是 "0.10000000000000001"。 与 .NET 的 double -&gt; decimal 转换语义一致（先取能往返的最短表示）。</p>
+<ul><li>参数 <code>value</code>：要格式化的双精度值。</li><li>参数 <code>buffer</code>：接收结果字符串的目标缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li></ul>
+<h4 id="formatshortest方法"><code>FormatShortest</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FormatShortest(Float32 value, char* buffer, SizeType capacity) noexcept</code></pre>
+<p>单精度版最短往返格式化，最多尝试 9 位有效数字。</p>
+<ul><li>参数 <code>value</code>：要格式化的单精度值。</li><li>参数 <code>buffer</code>：接收结果字符串的目标缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li></ul>
+<h4 id="decimaldividepow10方法"><code>DecimalDividePow10</code>（方法）</h4>
+<pre><code class="language-cpp">inline void DecimalDividePow10(BigUInt&amp; magnitude, int count, bool negative, MidpointRounding mode, bool&amp; tail) noexcept</code></pre>
+<p>除以 10^count 并按 mode 舍入（用于 Decimal::Round / Floor / Ceiling）</p>
+<h4 id="decimal类型"><code>Decimal</code>（类型）</h4>
+<pre><code class="language-cpp">class Decimal final {</code></pre>
+<p>类型 <code>Decimal</code>：职责与用法见下列公开成员。</p>
+<h4 id="decimaldecimal方法"><code>Decimal::Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Decimal() noexcept</code></pre>
+<p>构造值为 0、scale 为 0 的 Decimal。</p>
+<h4 id="decimaldecimal方法"><code>Decimal::Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">Decimal(T value) noexcept</code></pre>
+<p>由任意整型构造 Decimal，scale 为 0。</p>
+<ul><li>参数 <code>value</code>：整型值，符号被保留；超出 96 位的高位被截断。</li></ul>
+<h4 id="decimaldecimal方法"><code>Decimal::Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Decimal(Float64 value)</code></pre>
+<p>由双精度构造，取能往返的最短十进制表示。</p>
+<ul><li>参数 <code>value</code>：有限浮点数；NaN 或无穷抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimaldecimal方法"><code>Decimal::Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Decimal(Float32 value)</code></pre>
+<p>由单精度构造，语义同双精度重载。</p>
+<ul><li>参数 <code>value</code>：有限浮点数；NaN 或无穷抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimalfromparts方法"><code>Decimal::FromParts</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal FromParts(Int32 low, Int32 middle, Int32 high, bool isNegative, Byte scale)</code></pre>
+<p>与 .NET 的 new decimal(int lo, int mid, int hi, bool isNegative, byte scale) 对齐</p>
+<h4 id="decimalfrombits方法"><code>Decimal::FromBits</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal FromBits(const Int32* bits)</code></pre>
+<p>由 .NET 兼容的四段 32 位位串还原 Decimal。</p>
+<ul><li>参数 <code>bits</code>：指向 4 个 Int32 的数组：三段尾数加标志字（高 16 位 scale，最高位符号）。</li><li>返回：还原的 Decimal；bits 为 null 抛异常。</li></ul>
+<h4 id="decimalgetbits方法"><code>Decimal::GetBits</code>（方法）</h4>
+<pre><code class="language-cpp">void GetBits(Int32* destination) const noexcept</code></pre>
+<p>把 Decimal 拆成 .NET 兼容的四段 32 位位串。</p>
+<ul><li>参数 <code>destination</code>：接收 4 个 Int32 的数组；为 null 时静默返回。</li></ul>
+<h4 id="decimalscale方法"><code>Decimal::Scale</code>（方法）</h4>
+<pre><code class="language-cpp">Byte Scale() const noexcept</code></pre>
+<p>获取小数位数（缩放因子）。</p>
+<ul><li>返回：0..28 的 scale。</li></ul>
+<h4 id="decimalisnegative方法"><code>Decimal::IsNegative</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNegative() const noexcept</code></pre>
+<p>判断符号是否为负；零永远返回 false。</p>
+<ul><li>返回：负数为 true。</li></ul>
+<h4 id="decimaliszero方法"><code>Decimal::IsZero</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsZero() const noexcept</code></pre>
+<p>判断三段尾数是否全为零。</p>
+<ul><li>返回：值为零返回 true。</li></ul>
+<h4 id="decimalsign方法"><code>Decimal::Sign</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Sign() const noexcept</code></pre>
+<p>获取数值符号。</p>
+<ul><li>返回：零返回 0，负数 -1，正数 1。</li></ul>
+<h4 id="decimalisinteger方法"><code>Decimal::IsInteger</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInteger() const noexcept</code></pre>
+<p>判断数值是否为整数（小数部分全为零）。</p>
+<ul><li>返回：截断后与原值相等返回 true。</li></ul>
+<h4 id="decimalzero字段"><code>Decimal::Zero</code>（字段）</h4>
+<pre><code class="language-cpp">static const Decimal Zero</code></pre>
+<p>零值。</p>
+<h4 id="decimalone字段"><code>Decimal::One</code>（字段）</h4>
+<pre><code class="language-cpp">static const Decimal One</code></pre>
+<p>值 1。</p>
+<h4 id="decimalminusone字段"><code>Decimal::MinusOne</code>（字段）</h4>
+<pre><code class="language-cpp">static const Decimal MinusOne</code></pre>
+<p>值 -1。</p>
+<h4 id="decimalmaxvalue字段"><code>Decimal::MaxValue</code>（字段）</h4>
+<pre><code class="language-cpp">static const Decimal MaxValue</code></pre>
+<p>可表示的最大正值。</p>
+<h4 id="decimalminvalue字段"><code>Decimal::MinValue</code>（字段）</h4>
+<pre><code class="language-cpp">static const Decimal MinValue</code></pre>
+<p>可表示的最小负值。</p>
+<h4 id="decimalparse方法"><code>Decimal::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Parse(const char* text)</code></pre>
+<p>解析十进制字符串；失败抛 <code>FormatException</code>。</p>
+<ul><li>参数 <code>text</code>：以 null 结尾的字符串，支持符号、小数与指数。</li><li>返回：解析出的 Decimal。</li></ul>
+<h4 id="decimalparse方法"><code>Decimal::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Parse(const String&amp; text)</code></pre>
+<p><code>Parse(const char*)</code> 的 String 重载。</p>
+<ul><li>参数 <code>text</code>：要解析的字符串。</li><li>返回：解析出的 Decimal。</li></ul>
+<h4 id="decimaltryparse方法"><code>Decimal::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const char* text, Decimal&amp; result) noexcept</code></pre>
+<p>尝试解析字符串，失败不抛异常。</p>
+<ul><li>参数 <code>text</code>：以 null 结尾的输入，可为 null。</li><li>参数 <code>result</code>：成功时写入解析结果，失败时被置为零。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="decimaltryparse方法"><code>Decimal::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, Decimal&amp; result) noexcept</code></pre>
+<p><code>TryParse(const char*, Decimal&amp;)</code> 的 String 重载。</p>
+<ul><li>参数 <code>text</code>：要解析的字符串。</li><li>参数 <code>result</code>：成功时写入结果。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="decimaltryparse方法"><code>Decimal::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(StringView text, Decimal&amp; result) noexcept</code></pre>
+<p>解析十进制文本（视图版，零拷贝）。</p>
+<ul><li>参数 <code>text</code>：数值视图。</li><li>参数 <code>result</code>：解析结果。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="decimaltryparse方法"><code>Decimal::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const char* data, SizeType length, Decimal&amp; result) noexcept</code></pre>
+<p>解析十进制文本（指针 + 长度核心）。</p>
+<ul><li>参数 <code>data</code>：文本起始位置。</li><li>参数 <code>length</code>：字符数。</li><li>参数 <code>result</code>：解析结果。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="decimalparse方法"><code>Decimal::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Parse(StringView text)</code></pre>
+<p>解析十进制文本（视图版，失败抛 FormatException）。</p>
+<ul><li>参数 <code>text</code>：数值视图。</li><li>返回：解析结果。</li></ul>
+<h4 id="decimaltostring方法"><code>Decimal::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>按当前 scale 生成普通十进制字符串，不使用科学计数法。</p>
+<ul><li>返回：形如 "-12.34" 的字符串；零为 "0"。</li></ul>
+<h4 id="decimaltodouble方法"><code>Decimal::ToDouble</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 ToDouble() const</code></pre>
+<p>转换为双精度，可能损失精度。</p>
+<ul><li>返回：最接近的 Float64 值。</li></ul>
+<h4 id="decimaltosingle方法"><code>Decimal::ToSingle</code>（方法）</h4>
+<pre><code class="language-cpp">Float32 ToSingle() const</code></pre>
+<p>转换为单精度，可能损失精度。</p>
+<ul><li>返回：最接近的 Float32 值。</li></ul>
+<h4 id="decimaltoint64方法"><code>Decimal::ToInt64</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 ToInt64() const</code></pre>
+<p>截断小数部分后转换为 64 位整数。</p>
+<ul><li>返回：整数值；超出 Int64 范围抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimaltoint32方法"><code>Decimal::ToInt32</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 ToInt32() const</code></pre>
+<p>截断小数部分后转换为 32 位整数。</p>
+<ul><li>返回：整数值；超出 Int32 范围抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimaltouint64方法"><code>Decimal::ToUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 ToUInt64() const</code></pre>
+<p>截断小数部分后转换为无符号 64 位整数。</p>
+<ul><li>返回：整数值；负值或溢出抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimaltouint32方法"><code>Decimal::ToUInt32</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ToUInt32() const</code></pre>
+<p>截断小数部分后转换为无符号 32 位整数。</p>
+<ul><li>返回：整数值；超出 UInt32 范围抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimaladd方法"><code>Decimal::Add</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Add(Decimal left, Decimal right)</code></pre>
+<p>按较大 scale 对齐后精确相加，结果必要时按银行家舍入规整。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：和；溢出抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimalsubtract方法"><code>Decimal::Subtract</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Subtract(Decimal left, Decimal right)</code></pre>
+<p>精确相减，等价于加上 right 的相反数。</p>
+<ul><li>参数 <code>left</code>：被减数。</li><li>参数 <code>right</code>：减数。</li><li>返回：差值；溢出抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimalmultiply方法"><code>Decimal::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Multiply(Decimal left, Decimal right)</code></pre>
+<p>精确相乘，scale 为两操作数 scale 之和，最后舍入一次。</p>
+<ul><li>参数 <code>left</code>：左乘数。</li><li>参数 <code>right</code>：右乘数。</li><li>返回：乘积；溢出抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimalnormalize方法"><code>Decimal::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Normalize(Decimal value) noexcept</code></pre>
+<p>与 .NET 的除法一致：结果去掉尾数末尾无意义的零并同步降低 scale</p>
+<ul><li>参数 <code>value</code>：要规整的值。</li><li>返回：数值不变、尾数无尾随零的等价 Decimal。</li></ul>
+<h4 id="decimaldivide方法"><code>Decimal::Divide</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Divide(Decimal dividend, Decimal divisor)</code></pre>
+<p>长除法求商并按银行家舍入，结果去掉尾随零。</p>
+<ul><li>参数 <code>dividend</code>：被除数。</li><li>参数 <code>divisor</code>：除数，为零抛 <code>DivideByZeroException</code>。</li><li>返回：商；溢出抛 <code>OverflowException</code>。</li></ul>
+<h4 id="decimalremainder方法"><code>Decimal::Remainder</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Remainder(Decimal dividend, Decimal divisor)</code></pre>
+<p>取余：被除数减去除数乘以截断后的商。</p>
+<ul><li>参数 <code>dividend</code>：被除数。</li><li>参数 <code>divisor</code>：除数，为零抛 <code>DivideByZeroException</code>。</li><li>返回：余数，符号与被除数一致。</li></ul>
+<h4 id="decimalnegate方法"><code>Decimal::Negate</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Negate(Decimal value) noexcept</code></pre>
+<p>返回符号取反的副本，零的相反数仍为零。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：相反数。</li></ul>
+<h4 id="decimalabs方法"><code>Decimal::Abs</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Abs(Decimal value) noexcept</code></pre>
+<p>返回绝对值，清除符号位。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：非负的绝对值。</li></ul>
+<h4 id="decimalfloor方法"><code>Decimal::Floor</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Floor(Decimal value)</code></pre>
+<p>向下取整：返回不大于该值的最大整数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：scale 为 0 的整数值。</li></ul>
+<h4 id="decimalceiling方法"><code>Decimal::Ceiling</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Ceiling(Decimal value)</code></pre>
+<p>向上取整：返回不小于该值的最小整数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：scale 为 0 的整数值。</li></ul>
+<h4 id="decimaltruncate方法"><code>Decimal::Truncate</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Truncate(Decimal value) noexcept</code></pre>
+<p>向零取整：直接丢弃小数部分，不做舍入。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：scale 为 0 的整数值。</li></ul>
+<h4 id="decimalround方法"><code>Decimal::Round</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Round(Decimal value, int decimals, MidpointRounding mode = MidpointRounding::ToEven)</code></pre>
+<p>函数 <code>Round</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>decimals</code>：输入参数 <code>decimals</code>。</li><li>参数 <code>mode</code>：输入参数 <code>mode</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="decimalround方法"><code>Decimal::Round</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Round(Decimal value)</code></pre>
+<p>按银行家舍入取整到最近的整数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：舍入后的整数。</li></ul>
+<h4 id="decimalcompare方法"><code>Decimal::Compare</code>（方法）</h4>
+<pre><code class="language-cpp">static int Compare(Decimal left, Decimal right) noexcept</code></pre>
+<p>数值比较，对齐 scale 后比较尾数，与 scale 差异无关。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：left 较小返回 -1，相等 0，较大 1。</li></ul>
+<h4 id="decimalequals方法"><code>Decimal::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(Decimal other) const noexcept</code></pre>
+<p>按数值判断相等，忽略 scale 差异（1.0 等于 1.00）。</p>
+<ul><li>参数 <code>other</code>：要比较的 Decimal。</li><li>返回：数值相等返回 true。</li></ul>
+<h4 id="decimalgethashcode方法"><code>Decimal::GetHashCode</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetHashCode() const noexcept</code></pre>
+<p>计算与数值相等的哈希，规范掉尾随零使同值同哈希。</p>
+<ul><li>返回：与 <code>Equals</code> 一致的哈希值；零为 0。</li></ul>
+<h4 id="decimalmax方法"><code>Decimal::Max</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Max(Decimal left, Decimal right) noexcept</code></pre>
+<p>返回两者中的较大值。</p>
+<ul><li>参数 <code>left</code>：候选值之一。</li><li>参数 <code>right</code>：候选值之二。</li><li>返回：数值较大的操作数；相等返回 left。</li></ul>
+<h4 id="decimalmin方法"><code>Decimal::Min</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Min(Decimal left, Decimal right) noexcept</code></pre>
+<p>返回两者中的较小值。</p>
+<ul><li>参数 <code>left</code>：候选值之一。</li><li>参数 <code>right</code>：候选值之二。</li><li>返回：数值较小的操作数；相等返回 left。</li></ul>
+<h4 id="decimalclamp方法"><code>Decimal::Clamp</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal Clamp(Decimal value, Decimal minimum, Decimal maximum)</code></pre>
+<p>把值限制在闭区间 [minimum, maximum] 内。</p>
+<ul><li>参数 <code>value</code>：待限制的值。</li><li>参数 <code>minimum</code>：下界。</li><li>参数 <code>maximum</code>：上界，小于下界时抛 <code>ArgumentException</code>。</li><li>返回：区间内的值。</li></ul>
+<h4 id="decimalcopysign方法"><code>Decimal::CopySign</code>（方法）</h4>
+<pre><code class="language-cpp">static Decimal CopySign(Decimal value, Decimal sign) noexcept</code></pre>
+<p>取 value 的绝对值并赋予 sign 的符号。</p>
+<ul><li>参数 <code>value</code>：提供大小的值。</li><li>参数 <code>sign</code>：提供符号的值；零被视为正号。</li><li>返回：带目标符号的数值。</li></ul>
+<h4 id="decimalfloat64方法"><code>Decimal::Float64</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Float64() const</code></pre>
+<p>显式转换为双精度，可能损失精度。</p>
+<ul><li>返回：最接近的 Float64 值。</li></ul>
+<h4 id="decimalfloat32方法"><code>Decimal::Float32</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Float32() const</code></pre>
+<p>显式转换为单精度，可能损失精度。</p>
+<ul><li>返回：最接近的 Float32 值。</li></ul>
+<h4 id="decimalint32方法"><code>Decimal::Int32</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Int32() const</code></pre>
+<p>显式转换为 32 位整数，截断小数并可能溢出。</p>
+<ul><li>返回：Int32 值。</li></ul>
+<h4 id="decimalint64方法"><code>Decimal::Int64</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Int64() const</code></pre>
+<p>显式转换为 64 位整数，截断小数并可能溢出。</p>
+<ul><li>返回：Int64 值。</li></ul>
+<h4 id="decimal方法"><code>Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline const Decimal Decimal::Zero = Decimal(0, 0, 0, 0, false)</code></pre>
+<p>函数 <code>Decimal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>0</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>0</code>。</li><li>参数 <code>arg3</code>：输入参数 <code>0</code>。</li><li>参数 <code>arg4</code>：输入参数 <code>0</code>。</li><li>参数 <code>false</code>：输入参数 <code>false</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="decimal方法"><code>Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline const Decimal Decimal::One = Decimal(1, 0, 0, 0, false)</code></pre>
+<p>函数 <code>Decimal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>1</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>0</code>。</li><li>参数 <code>arg3</code>：输入参数 <code>0</code>。</li><li>参数 <code>arg4</code>：输入参数 <code>0</code>。</li><li>参数 <code>false</code>：输入参数 <code>false</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="decimal方法"><code>Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline const Decimal Decimal::MinusOne = Decimal(1, 0, 0, 0, true)</code></pre>
+<p>函数 <code>Decimal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>1</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>0</code>。</li><li>参数 <code>arg3</code>：输入参数 <code>0</code>。</li><li>参数 <code>arg4</code>：输入参数 <code>0</code>。</li><li>参数 <code>true</code>：输入参数 <code>true</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="decimal方法"><code>Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline const Decimal Decimal::MaxValue = Decimal(0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0, false)</code></pre>
+<p>函数 <code>Decimal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>xFFFFFFFFu</code>：输入参数 <code>xFFFFFFFFu</code>。</li><li>参数 <code>arg4</code>：输入参数 <code>0</code>。</li><li>参数 <code>false</code>：输入参数 <code>false</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="decimal方法"><code>Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">inline const Decimal Decimal::MinValue = Decimal(0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0, true)</code></pre>
+<p>函数 <code>Decimal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>xFFFFFFFFu</code>：输入参数 <code>xFFFFFFFFu</code>。</li><li>参数 <code>arg4</code>：输入参数 <code>0</code>。</li><li>参数 <code>true</code>：输入参数 <code>true</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator+(Decimal left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator-(Decimal left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator*(Decimal left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator/(Decimal left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator%(Decimal left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator-(Decimal value) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator+(Decimal value) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal&amp; operator+=(Decimal&amp; left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal&amp; operator-=(Decimal&amp; left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal&amp; operator*=(Decimal&amp; left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal&amp; operator/=(Decimal&amp; left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal&amp; operator%=(Decimal&amp; left, Decimal right)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal&amp; operator++(Decimal&amp; value)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal&amp; operator--(Decimal&amp; value)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator++(Decimal&amp; value, int)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>int</code>：输入参数 <code>int</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal operator--(Decimal&amp; value, int)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>int</code>：输入参数 <code>int</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool operator==(Decimal left, Decimal right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool operator!=(Decimal left, Decimal right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool operator&lt;(Decimal left, Decimal right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool operator&gt;(Decimal left, Decimal right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool operator&lt;=(Decimal left, Decimal right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool operator&gt;=(Decimal left, Decimal right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="abs方法"><code>Abs</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal Abs(Decimal value) noexcept</code></pre>
+<p>返回绝对值，等价于 <code>Decimal::Abs</code>。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：非负的绝对值。</li></ul>
+<h4 id="negate方法"><code>Negate</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal Negate(Decimal value) noexcept</code></pre>
+<p>返回相反数，等价于 <code>Decimal::Negate</code>。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：符号取反后的值。</li></ul>
+<h4 id="sign方法"><code>Sign</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 Sign(Decimal value) noexcept</code></pre>
+<p>返回数值符号。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：负 -1、零 0、正 1。</li></ul>
+<h4 id="tostring方法"><code>ToString</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToString(Decimal value)</code></pre>
+<p>把 Decimal 格式化为十进制字符串。</p>
+<ul><li>参数 <code>value</code>：要格式化的值。</li><li>返回：普通十进制表示。</li></ul>
+<h4 id="tointegermagnitude方法"><code>ToIntegerMagnitude</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ToIntegerMagnitude(int exponent, BigUInt&amp; magnitude) noexcept</code></pre>
+<p>把 <code>(尾数, 十进制指数)</code> 截断成整数部分（向零取整）。</p>
+<ul><li>参数 <code>exponent</code>：十进制指数（正数放大、负数缩小）。</li><li>参数 <code>magnitude</code>：输入为尾数，输出为整数部分的绝对值。</li><li>返回：放大过程超出内部位宽时返回 false。</li><li>说明：供 <code>Decimal32/64/128</code> 的 <code>ToInt64</code> / <code>ToUInt64</code> 共用， 取代「先 ToString 再 strtoll」那条要分配整串的路径。</li></ul>
+<h4 id="bits128类型"><code>Bits128</code>（类型）</h4>
+<pre><code class="language-cpp">struct Bits128 {</code></pre>
+<p>类型 <code>Bits128</code>：职责与用法见下列公开成员。</p>
+<h4 id="bits128low字段"><code>Bits128::Low</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Low</code></pre>
+<p>128 位值的低 64 位。</p>
+<h4 id="bits128high字段"><code>Bits128::High</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 High</code></pre>
+<p>128 位值的高 64 位。</p>
+<h4 id="bits128bits128方法"><code>Bits128::Bits128</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Bits128() noexcept</code></pre>
+<p>构造全零的 128 位值。</p>
+<h4 id="bits128bits128方法"><code>Bits128::Bits128</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Bits128(UInt64 low, UInt64 high) noexcept : Low(low), High(high)</code></pre>
+<p>由高低两半构造 128 位值。</p>
+<ul><li>参数 <code>low</code>：低 64 位。</li><li>参数 <code>high</code>：高 64 位。</li></ul>
+<h4 id="bits128operator方法"><code>Bits128::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend constexpr bool operator==(Bits128 left, Bits128 right) noexcept</code></pre>
+<p>比较两个 128 位值是否完全相等（低/高 64 位均相同）。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：相等返回 true。</li></ul>
+<h4 id="bits128operator方法"><code>Bits128::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend constexpr bool operator!=(Bits128 left, Bits128 right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="ieeetraits类型"><code>IeeeTraits</code>（类型）</h4>
+<pre><code class="language-cpp">struct IeeeTraits {</code></pre>
+<p>Width / Precision / Bias / 指数延续位 W / 尾数延续位 T</p>
+<h4 id="ieeetraitsstorage别名"><code>IeeeTraits::Storage</code>（别名）</h4>
+<pre><code class="language-cpp">using Storage = typename IeeeStorage&lt;Width&gt;::Type</code></pre>
+<p>别名 <code>Storage</code>：等价于声明中的目标类型。</p>
+<h4 id="ieeetraitstotalbits字段"><code>IeeeTraits::TotalBits</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int TotalBits = Width</code></pre>
+<p>存储总位宽（32/64/128）。</p>
+<h4 id="ieeetraitsdigits字段"><code>IeeeTraits::Digits</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int Digits = Precision</code></pre>
+<p>十进制有效位数 P。</p>
+<h4 id="ieeetraitsbiasvalue字段"><code>IeeeTraits::BiasValue</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int BiasValue = Bias</code></pre>
+<p>指数偏置。</p>
+<h4 id="ieeetraitsexpcontinuation字段"><code>IeeeTraits::ExpContinuation</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int ExpContinuation = W</code></pre>
+<p>指数字段的延续位数 W。</p>
+<h4 id="ieeetraitstrail字段"><code>IeeeTraits::Trail</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int Trail = T</code></pre>
+<p>尾数域的延续位数 T。</p>
+<h4 id="ieeetraitsexponentbits字段"><code>IeeeTraits::ExponentBits</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int ExponentBits = W + 2</code></pre>
+<p>指数总位数（W + 2）。</p>
+<h4 id="ieeetraitssmallcoefficientbits字段"><code>IeeeTraits::SmallCoefficientBits</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int SmallCoefficientBits = T + 3</code></pre>
+<p>小尾数形式的尾数位数（T + 3）。</p>
+<h4 id="ieeetraitslargecoefficientbits字段"><code>IeeeTraits::LargeCoefficientBits</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int LargeCoefficientBits = T + 1</code></pre>
+<p>大尾数形式的尾数位数（T + 1）。</p>
+<h4 id="ieeetraitsetiny字段"><code>IeeeTraits::Etiny</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int Etiny = -Bias</code></pre>
+<p>最小量子指数，等于 -Bias。</p>
+<h4 id="ieeetraitsmaxquantum字段"><code>IeeeTraits::MaxQuantum</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int MaxQuantum = MaxBiasedExponent - Bias</code></pre>
+<p>最大量子指数。</p>
+<h4 id="ieeetraitsemax字段"><code>IeeeTraits::Emax</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int Emax = MaxQuantum + Digits - 1</code></pre>
+<p>最大指数。</p>
+<h4 id="ieeetraitsaligncap字段"><code>IeeeTraits::AlignCap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr int AlignCap = 150</code></pre>
+<p>加减对齐时允许的最大指数差，超出用粘性位封顶。</p>
+<h4 id="ieeecodec类型"><code>IeeeCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct IeeeCodec {</code></pre>
+<p>类型 <code>IeeeCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="ieeecodecstorage别名"><code>IeeeCodec::Storage</code>（别名）</h4>
+<pre><code class="language-cpp">using Storage = typename Traits::Storage</code></pre>
+<p>别名 <code>Storage</code>：等价于声明中的目标类型。</p>
+<h4 id="ieeecodecunpack方法"><code>IeeeCodec::Unpack</code>（方法）</h4>
+<pre><code class="language-cpp">static BigUInt Unpack(Storage value) noexcept</code></pre>
+<p>把平台存储类型展开成内部大整数位模式。</p>
+<ul><li>参数 <code>value</code>：存储值（UInt32/UInt64/Bits128）。</li><li>返回：低位对齐的位模式。</li></ul>
+<h4 id="ieeecodecpack方法"><code>IeeeCodec::Pack</code>（方法）</h4>
+<pre><code class="language-cpp">static Storage Pack(const BigUInt&amp; value) noexcept</code></pre>
+<p>把内部大整数位模式压缩成平台存储类型。</p>
+<ul><li>参数 <code>value</code>：低位对齐的位模式，只取低 Width 位。</li><li>返回：对应的存储值。</li></ul>
+<h4 id="maxcoefficientfor方法"><code>MaxCoefficientFor</code>（方法）</h4>
+<pre><code class="language-cpp">inline BigUInt MaxCoefficientFor(int precision) noexcept</code></pre>
+<p>计算指定精度下最大合法尾数，即 10^precision - 1。</p>
+<ul><li>参数 <code>precision</code>：十进制有效位数。</li><li>返回：允许的最大尾数。</li></ul>
+<h4 id="unpacked类型"><code>Unpacked</code>（类型）</h4>
+<pre><code class="language-cpp">struct Unpacked {</code></pre>
+<p>类型 <code>Unpacked</code>：职责与用法见下列公开成员。</p>
+<h4 id="unpackednegative字段"><code>Unpacked::negative</code>（字段）</h4>
+<pre><code class="language-cpp">bool negative = false</code></pre>
+<p>符号是否为负。</p>
+<h4 id="unpackednan字段"><code>Unpacked::nan</code>（字段）</h4>
+<pre><code class="language-cpp">bool nan = false</code></pre>
+<p>是否为 NaN。</p>
+<h4 id="unpackedinfinity字段"><code>Unpacked::infinity</code>（字段）</h4>
+<pre><code class="language-cpp">bool infinity = false</code></pre>
+<p>是否为无穷。</p>
+<h4 id="unpackedsignaling字段"><code>Unpacked::signaling</code>（字段）</h4>
+<pre><code class="language-cpp">bool signaling = false</code></pre>
+<p>是否为 signaling NaN。</p>
+<h4 id="unpackedcoefficient字段"><code>Unpacked::coefficient</code>（字段）</h4>
+<pre><code class="language-cpp">BigUInt coefficient</code></pre>
+<p>尾数（非规范值被当作 0）。</p>
+<h4 id="unpackedexponent字段"><code>Unpacked::exponent</code>（字段）</h4>
+<pre><code class="language-cpp">int exponent</code></pre>
+<p>十进制指数。</p>
+<h4 id="bidcodec类型"><code>BidCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct BidCodec {</code></pre>
+<p>BID 组合域： G0G1 != 11 → 指数高 2 位在组合域，尾数用 T+3 位（含隐含 0） G0G1 == 11 且非 1111x → 大尾数形式，指数高 2 位右移 2 位，隐含前缀 "100" 11110 / 11111 → Infinity / NaN</p>
+<h4 id="bidcodecdecode方法"><code>BidCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static Unpacked Decode(const BigUInt&amp; bits) noexcept</code></pre>
+<p>按 BID 编码规则解码位模式为符号、类别、尾数与指数。</p>
+<ul><li>参数 <code>bits</code>：待解码的位模式。</li><li>返回：解出的字段；非规范尾数被当作 0。</li></ul>
+<h4 id="bidcodecencodefinite方法"><code>BidCodec::EncodeFinite</code>（方法）</h4>
+<pre><code class="language-cpp">static BigUInt EncodeFinite(bool negative, const BigUInt&amp; coefficient, int exponent) noexcept</code></pre>
+<p>函数 <code>EncodeFinite</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>negative</code>：输入参数 <code>negative</code>。</li><li>参数 <code>coefficient</code>：输入参数 <code>coefficient</code>。</li><li>参数 <code>exponent</code>：输入参数 <code>exponent</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="bidcodecencodespecial方法"><code>BidCodec::EncodeSpecial</code>（方法）</h4>
+<pre><code class="language-cpp">static BigUInt EncodeSpecial(UInt64 combination, bool negative, bool signaling) noexcept</code></pre>
+<p>函数 <code>EncodeSpecial</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>combination</code>：输入参数 <code>combination</code>。</li><li>参数 <code>negative</code>：输入参数 <code>negative</code>。</li><li>参数 <code>signaling</code>：输入参数 <code>signaling</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="signedbig类型"><code>SignedBig</code>（类型）</h4>
+<pre><code class="language-cpp">struct SignedBig {</code></pre>
+<p>类型 <code>SignedBig</code>：职责与用法见下列公开成员。</p>
+<h4 id="signedbignegative字段"><code>SignedBig::negative</code>（字段）</h4>
+<pre><code class="language-cpp">bool negative = false</code></pre>
+<p>符号是否为负。</p>
+<h4 id="signedbigmagnitude字段"><code>SignedBig::magnitude</code>（字段）</h4>
+<pre><code class="language-cpp">BigUInt magnitude</code></pre>
+<p>尾数绝对值。</p>
+<h4 id="signedbigexponent字段"><code>SignedBig::exponent</code>（字段）</h4>
+<pre><code class="language-cpp">int exponent</code></pre>
+<p>十进制指数。</p>
+<h4 id="signedbigtail字段"><code>SignedBig::tail</code>（字段）</h4>
+<pre><code class="language-cpp">bool tail = false</code></pre>
+<p>表示更低位还有非零数字的粘滞标志。</p>
+<h4 id="exactsum方法"><code>ExactSum</code>（方法）</h4>
+<pre><code class="language-cpp">inline SignedBig ExactSum(const SignedBig&amp; left, const SignedBig&amp; right, int cap) noexcept</code></pre>
+<p>精确求和（不进行舍入）。指数差超过 cap 时把较小量压成最低位的粘性 1， 既避免了上万位的中间整数，又能正确复现「极小量不足以改变舍入」。</p>
+<h4 id="basicdecimalieee类型"><code>BasicDecimalIeee</code>（类型）</h4>
+<pre><code class="language-cpp">class BasicDecimalIeee {</code></pre>
+<p>类型 <code>BasicDecimalIeee</code>：职责与用法见下列公开成员。</p>
+<h4 id="basicdecimalieeestorage别名"><code>BasicDecimalIeee::Storage</code>（别名）</h4>
+<pre><code class="language-cpp">using Storage = typename Traits::Storage</code></pre>
+<p>别名 <code>Storage</code>：等价于声明中的目标类型。</p>
+<h4 id="basicdecimalieeebasicdecimalieee方法"><code>BasicDecimalIeee::BasicDecimalIeee</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr BasicDecimalIeee() noexcept</code></pre>
+<p>构造值为 +0 的数值。</p>
+<h4 id="basicdecimalieeebasicdecimalieee方法"><code>BasicDecimalIeee::BasicDecimalIeee</code>（方法）</h4>
+<pre><code class="language-cpp">BasicDecimalIeee(T value) noexcept</code></pre>
+<p>由任意整型构造，按精度规整为有限值。</p>
+<ul><li>参数 <code>value</code>：整型值，符号被保留。</li></ul>
+<h4 id="basicdecimalieeebasicdecimalieee方法"><code>BasicDecimalIeee::BasicDecimalIeee</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BasicDecimalIeee(Float64 value) noexcept</code></pre>
+<p>由双精度构造，NaN/无穷被保留为对应特殊值。</p>
+<ul><li>参数 <code>value</code>：有限或特殊的双精度值。</li></ul>
+<h4 id="basicdecimalieeebasicdecimalieee方法"><code>BasicDecimalIeee::BasicDecimalIeee</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BasicDecimalIeee(Float32 value) noexcept</code></pre>
+<p>由单精度构造，语义同双精度重载。</p>
+<ul><li>参数 <code>value</code>：有限或特殊的单精度值。</li></ul>
+<h4 id="basicdecimalieeebasicdecimalieee方法"><code>BasicDecimalIeee::BasicDecimalIeee</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BasicDecimalIeee(const Decimal&amp; value) noexcept</code></pre>
+<p>由 96 位 Decimal 转换，经字符串往返做精度规整。</p>
+<ul><li>参数 <code>value</code>：源 Decimal 值。</li></ul>
+<h4 id="basicdecimalieeefrombits方法"><code>BasicDecimalIeee::FromBits</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr BasicDecimalIeee FromBits(Storage bits) noexcept</code></pre>
+<p>由原始位模式构造，不做校验。</p>
+<ul><li>参数 <code>bits</code>：某种宽度（32/64/128）的 IEEE 位模式。</li><li>返回：按该位模式解释的数值。</li></ul>
+<h4 id="basicdecimalieeegetbits方法"><code>BasicDecimalIeee::GetBits</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr Storage GetBits() const noexcept</code></pre>
+<p>取底层原始位模式。</p>
+<ul><li>返回：与 <code>FromBits</code> 互逆的存储值。</li></ul>
+<h4 id="basicdecimalieeezero字段"><code>BasicDecimalIeee::Zero</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee Zero</code></pre>
+<p>正零。</p>
+<h4 id="basicdecimalieeenegativezero字段"><code>BasicDecimalIeee::NegativeZero</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee NegativeZero</code></pre>
+<p>负零（符号位为 1 的零）。</p>
+<h4 id="basicdecimalieeeone字段"><code>BasicDecimalIeee::One</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee One</code></pre>
+<p>值 1。</p>
+<h4 id="basicdecimalieeenegativeone字段"><code>BasicDecimalIeee::NegativeOne</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee NegativeOne</code></pre>
+<p>值 -1。</p>
+<h4 id="basicdecimalieeenan字段"><code>BasicDecimalIeee::NaN</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee NaN</code></pre>
+<p>安静 NaN。</p>
+<h4 id="basicdecimalieeepositiveinfinity字段"><code>BasicDecimalIeee::PositiveInfinity</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee PositiveInfinity</code></pre>
+<p>正无穷。</p>
+<h4 id="basicdecimalieeenegativeinfinity字段"><code>BasicDecimalIeee::NegativeInfinity</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee NegativeInfinity</code></pre>
+<p>负无穷。</p>
+<h4 id="basicdecimalieeemaxvalue字段"><code>BasicDecimalIeee::MaxValue</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee MaxValue</code></pre>
+<p>可表示的最大有限值。</p>
+<h4 id="basicdecimalieeeminvalue字段"><code>BasicDecimalIeee::MinValue</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee MinValue</code></pre>
+<p>可表示的最小有限值（最负）。</p>
+<h4 id="basicdecimalieeeepsilon字段"><code>BasicDecimalIeee::Epsilon</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee Epsilon</code></pre>
+<p>最小正次正规数，即 10^Etiny。</p>
+<h4 id="basicdecimalieeepi字段"><code>BasicDecimalIeee::Pi</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee Pi</code></pre>
+<p>圆周率 π，按本类型精度截断。</p>
+<h4 id="basicdecimalieeee字段"><code>BasicDecimalIeee::E</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee E</code></pre>
+<p>自然常数 e，按本类型精度截断。</p>
+<h4 id="basicdecimalieeetau字段"><code>BasicDecimalIeee::Tau</code>（字段）</h4>
+<pre><code class="language-cpp">static const BasicDecimalIeee Tau</code></pre>
+<p>圆周率的两倍 τ，按本类型精度截断。</p>
+<h4 id="basicdecimalieeeisnan方法"><code>BasicDecimalIeee::IsNaN</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsNaN(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为 NaN（含 signaling）。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：是 NaN 返回 true。</li></ul>
+<h4 id="basicdecimalieeeisinfinity方法"><code>BasicDecimalIeee::IsInfinity</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsInfinity(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为无穷（正或负）。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：是无穷返回 true。</li></ul>
+<h4 id="basicdecimalieeeisfinite方法"><code>BasicDecimalIeee::IsFinite</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsFinite(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为有限数（非 NaN 非无穷）。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：有限数返回 true。</li></ul>
+<h4 id="basicdecimalieeeisnegative方法"><code>BasicDecimalIeee::IsNegative</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsNegative(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断符号位是否为负，对零或 NaN 也看符号位。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：符号位为 1 返回 true。</li></ul>
+<h4 id="basicdecimalieeeispositiveinfinity方法"><code>BasicDecimalIeee::IsPositiveInfinity</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsPositiveInfinity(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为正无穷。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：正无穷返回 true。</li></ul>
+<h4 id="basicdecimalieeeisnegativeinfinity方法"><code>BasicDecimalIeee::IsNegativeInfinity</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsNegativeInfinity(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为负无穷。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：负无穷返回 true。</li></ul>
+<h4 id="basicdecimalieeeiszero方法"><code>BasicDecimalIeee::IsZero</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsZero(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为零（含负零），NaN 与无穷不算。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：尾数为零的有限值返回 true。</li></ul>
+<h4 id="basicdecimalieeeissignaling方法"><code>BasicDecimalIeee::IsSignaling</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsSignaling(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为 signaling NaN。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：是 signaling NaN 返回 true。</li></ul>
+<h4 id="basicdecimalieeeissubnormal方法"><code>BasicDecimalIeee::IsSubnormal</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsSubnormal(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为次正规数：使用最小量子指数且最高有效位不足。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：次正规返回 true；零、NaN、无穷均返回 false。</li></ul>
+<h4 id="basicdecimalieeeisnormal方法"><code>BasicDecimalIeee::IsNormal</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsNormal(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断是否为正规有限数（非零、非次正规）。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：正规数返回 true。</li></ul>
+<h4 id="basicdecimalieeeisinteger方法"><code>BasicDecimalIeee::IsInteger</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsInteger(BasicDecimalIeee value) noexcept</code></pre>
+<p>判断数值是否为整数（尾数可被 10^-exponent 整除）。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：小数部分为零返回 true；NaN/无穷返回 false。</li></ul>
+<h4 id="basicdecimalieeesign方法"><code>BasicDecimalIeee::Sign</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Sign(BasicDecimalIeee value) noexcept</code></pre>
+<p>返回数值符号。</p>
+<ul><li>参数 <code>value</code>：待判断的值。</li><li>返回：负 -1，零或 NaN 为 0，正 1；无穷按其符号。</li></ul>
+<h4 id="basicdecimalieeeilogb方法"><code>BasicDecimalIeee::ILogB</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 ILogB(BasicDecimalIeee value) noexcept</code></pre>
+<p>返回以 10 为底的无偏指数（数值最高位对应的 10 的幂）。</p>
+<ul><li>参数 <code>value</code>：待查询的值。</li><li>返回：指数；零或 NaN 返回 Int32 最小值，无穷返回最大值。</li></ul>
+<h4 id="basicdecimalieeegetexponent方法"><code>BasicDecimalIeee::GetExponent</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 GetExponent(BasicDecimalIeee value) noexcept</code></pre>
+<p>取十进制量子指数（未偏置）。</p>
+<ul><li>参数 <code>value</code>：待查询的值。</li><li>返回：指数；特殊值按其位模式解释。</li></ul>
+<h4 id="basicdecimalieeegetcoefficient方法"><code>BasicDecimalIeee::GetCoefficient</code>（方法）</h4>
+<pre><code class="language-cpp">static BigUInt GetCoefficient(const BasicDecimalIeee&amp; value) noexcept</code></pre>
+<p>取尾数（不含符号与指数）。</p>
+<ul><li>参数 <code>value</code>：待查询的值。</li><li>返回：尾数大整数。</li></ul>
+<h4 id="basicdecimalieeeabs方法"><code>BasicDecimalIeee::Abs</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Abs(BasicDecimalIeee value) noexcept</code></pre>
+<p>清除符号位返回绝对值，对 NaN 同样清符号。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：非负的数值。</li></ul>
+<h4 id="basicdecimalieeenegate方法"><code>BasicDecimalIeee::Negate</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Negate(BasicDecimalIeee value) noexcept</code></pre>
+<p>翻转符号位返回相反数，对零产生负零。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：符号取反的数值。</li></ul>
+<h4 id="basicdecimalieeecopysign方法"><code>BasicDecimalIeee::CopySign</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee CopySign(BasicDecimalIeee value, BasicDecimalIeee sign) noexcept</code></pre>
+<p>函数 <code>CopySign</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>sign</code>：输入参数 <code>sign</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeecompare方法"><code>BasicDecimalIeee::Compare</code>（方法）</h4>
+<pre><code class="language-cpp">static int Compare(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>按 IEEE 规则比较两值，先按量级再按对齐后的尾数。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：小 -1、相等 0、大 1；任一为 NaN 返回 -2 表示无序。</li></ul>
+<h4 id="basicdecimalieeeequals方法"><code>BasicDecimalIeee::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(BasicDecimalIeee other) const noexcept</code></pre>
+<p>按数值判断相等，忽略同值 cohort（尾随零）差异。</p>
+<ul><li>参数 <code>other</code>：要比较的值。</li><li>返回：数值相等返回 true；NaN 永不相等。</li></ul>
+<h4 id="basicdecimalieeegethashcode方法"><code>BasicDecimalIeee::GetHashCode</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetHashCode() const noexcept</code></pre>
+<p>计算数值哈希，同值 cohort 得到相同哈希。</p>
+<ul><li>返回：哈希值；NaN、无穷、零各有固定处理。</li></ul>
+<h4 id="basicdecimalieeetryparse方法"><code>BasicDecimalIeee::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const char* text, BasicDecimalIeee&amp; result) noexcept</code></pre>
+<p>解析十进制文本，支持 NaN/Infinity，按精度规整且不抛异常。</p>
+<ul><li>参数 <code>text</code>：以 null 结尾的输入，可为 null。</li><li>参数 <code>result</code>：成功时写入结果，失败时置为零。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="basicdecimalieeetryparse方法"><code>BasicDecimalIeee::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, BasicDecimalIeee&amp; result) noexcept</code></pre>
+<p><code>TryParse(const char*, ...)</code> 的 String 重载。</p>
+<ul><li>参数 <code>text</code>：要解析的字符串。</li><li>参数 <code>result</code>：成功时写入结果。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="basicdecimalieeeparse方法"><code>BasicDecimalIeee::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Parse(const char* text)</code></pre>
+<p>解析文本，失败抛 <code>FormatException</code>。</p>
+<ul><li>参数 <code>text</code>：以 null 结尾的输入。</li><li>返回：解析出的数值。</li></ul>
+<h4 id="basicdecimalieeeparse方法"><code>BasicDecimalIeee::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Parse(const String&amp; text)</code></pre>
+<p><code>Parse(const char*)</code> 的 String 重载。</p>
+<ul><li>参数 <code>text</code>：要解析的字符串。</li><li>返回：解析出的数值。</li></ul>
+<h4 id="basicdecimalieeetostring方法"><code>BasicDecimalIeee::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>生成十进制字符串，极端量级用科学计数法。</p>
+<ul><li>返回：如 "NaN"、"Infinity"、"1.23E+30" 或普通小数。</li></ul>
+<h4 id="basicdecimalieeetodouble方法"><code>BasicDecimalIeee::ToDouble</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 ToDouble() const</code></pre>
+<p>转换为双精度，保留 NaN/无穷语义。</p>
+<ul><li>返回：最接近的 Float64 值。</li></ul>
+<h4 id="basicdecimalieeetosingle方法"><code>BasicDecimalIeee::ToSingle</code>（方法）</h4>
+<pre><code class="language-cpp">Float32 ToSingle() const</code></pre>
+<p>转换为单精度，可能损失精度。</p>
+<ul><li>返回：最接近的 Float32 值。</li></ul>
+<h4 id="basicdecimalieeetodecimal方法"><code>BasicDecimalIeee::ToDecimal</code>（方法）</h4>
+<pre><code class="language-cpp">Decimal ToDecimal() const</code></pre>
+<p>转换为 96 位 Decimal，经字符串往返。</p>
+<ul><li>返回：对应的 Decimal；超出范围时抛 <code>FormatException</code>。</li></ul>
+<h4 id="basicdecimalieeetoint64方法"><code>BasicDecimalIeee::ToInt64</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 ToInt64() const</code></pre>
+<p>向零截断转换为 64 位整数，溢出按饱和处理。</p>
+<ul><li>返回：整数值；NaN/无穷/零返回 0。</li></ul>
+<h4 id="basicdecimalieeetoint32方法"><code>BasicDecimalIeee::ToInt32</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 ToInt32() const</code></pre>
+<p>向零截断转换为 32 位整数。</p>
+<ul><li>返回：Int32 值，由 <code>ToInt64</code> 截断而来。</li></ul>
+<h4 id="basicdecimalieeetouint64方法"><code>BasicDecimalIeee::ToUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 ToUInt64() const</code></pre>
+<p>向零截断转换为无符号 64 位整数，溢出按饱和处理。</p>
+<ul><li>返回：整数值；负数、NaN、无穷、零返回 0。</li></ul>
+<h4 id="basicdecimalieeefloat64方法"><code>BasicDecimalIeee::Float64</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Float64() const</code></pre>
+<p>显式转换为双精度。</p>
+<ul><li>返回：最接近的 Float64 值。</li></ul>
+<h4 id="basicdecimalieeefloat32方法"><code>BasicDecimalIeee::Float32</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Float32() const</code></pre>
+<p>显式转换为单精度。</p>
+<ul><li>返回：最接近的 Float32 值。</li></ul>
+<h4 id="basicdecimalieeedecimal方法"><code>BasicDecimalIeee::Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Decimal() const</code></pre>
+<p>显式转换为 96 位 Decimal。</p>
+<ul><li>返回：对应的 Decimal。</li></ul>
+<h4 id="basicdecimalieeeint64方法"><code>BasicDecimalIeee::Int64</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator Int64() const</code></pre>
+<p>显式转换为 64 位整数。</p>
+<ul><li>返回：ToInt64 的结果。</li></ul>
+<h4 id="basicdecimalieeeadd方法"><code>BasicDecimalIeee::Add</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Add(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>Add</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeesubtract方法"><code>BasicDecimalIeee::Subtract</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Subtract(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>Subtract</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeemultiply方法"><code>BasicDecimalIeee::Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Multiply(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>Multiply</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeedivide方法"><code>BasicDecimalIeee::Divide</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Divide(BasicDecimalIeee dividend, BasicDecimalIeee divisor) noexcept</code></pre>
+<p>函数 <code>Divide</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>dividend</code>：输入参数 <code>dividend</code>。</li><li>参数 <code>divisor</code>：输入参数 <code>divisor</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeremainder方法"><code>BasicDecimalIeee::Remainder</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Remainder(BasicDecimalIeee dividend, BasicDecimalIeee divisor) noexcept</code></pre>
+<p>函数 <code>Remainder</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>dividend</code>：输入参数 <code>dividend</code>。</li><li>参数 <code>divisor</code>：输入参数 <code>divisor</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeefusedmultiplyadd方法"><code>BasicDecimalIeee::FusedMultiplyAdd</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee FusedMultiplyAdd(BasicDecimalIeee left, BasicDecimalIeee right, BasicDecimalIeee addend) noexcept</code></pre>
+<p>融合乘加：乘积不先舍入，与加数精确求和后只舍入一次</p>
+<h4 id="basicdecimalieeeround方法"><code>BasicDecimalIeee::Round</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Round(BasicDecimalIeee value, int digits, MidpointRounding mode) noexcept</code></pre>
+<p>函数 <code>Round</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>digits</code>：输入参数 <code>digits</code>。</li><li>参数 <code>mode</code>：输入参数 <code>mode</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeround方法"><code>BasicDecimalIeee::Round</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Round(BasicDecimalIeee value, int digits) noexcept</code></pre>
+<p>按银行家舍入保留指定的小数位数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>参数 <code>digits</code>：保留的小数位数，可为负表示对整数位舍入。</li><li>返回：舍入后的值；NaN/无穷/零原样返回。</li></ul>
+<h4 id="basicdecimalieeeround方法"><code>BasicDecimalIeee::Round</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Round(BasicDecimalIeee value) noexcept</code></pre>
+<p>按银行家舍入取整到最近的整数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：整数值。</li></ul>
+<h4 id="basicdecimalieeeround方法"><code>BasicDecimalIeee::Round</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Round(BasicDecimalIeee value, MidpointRounding mode) noexcept</code></pre>
+<p>函数 <code>Round</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>mode</code>：输入参数 <code>mode</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeefloor方法"><code>BasicDecimalIeee::Floor</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Floor(BasicDecimalIeee value) noexcept</code></pre>
+<p>向下取整到不大于该值的整数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：整数值。</li></ul>
+<h4 id="basicdecimalieeeceiling方法"><code>BasicDecimalIeee::Ceiling</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Ceiling(BasicDecimalIeee value) noexcept</code></pre>
+<p>向上取整到不小于该值的整数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：整数值。</li></ul>
+<h4 id="basicdecimalieeetruncate方法"><code>BasicDecimalIeee::Truncate</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Truncate(BasicDecimalIeee value) noexcept</code></pre>
+<p>向零截断丢弃小数部分。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>返回：整数值。</li></ul>
+<h4 id="basicdecimalieeescaleb方法"><code>BasicDecimalIeee::ScaleB</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee ScaleB(BasicDecimalIeee value, int exponent) noexcept</code></pre>
+<p>计算 value 乘以 10^exponent，即平移量子指数。</p>
+<ul><li>参数 <code>value</code>：原始值。</li><li>参数 <code>exponent</code>：要加的指数，被夹到 [-20000, 20000]。</li><li>返回：缩放后的值；NaN/无穷/零原样返回。</li></ul>
+<h4 id="basicdecimalieeemax方法"><code>BasicDecimalIeee::Max</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Max(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>Max</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeemin方法"><code>BasicDecimalIeee::Min</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Min(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>Min</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeclamp方法"><code>BasicDecimalIeee::Clamp</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee Clamp(BasicDecimalIeee value, BasicDecimalIeee minimum, BasicDecimalIeee maximum) noexcept</code></pre>
+<p>函数 <code>Clamp</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>minimum</code>：输入参数 <code>minimum</code>。</li><li>参数 <code>maximum</code>：输入参数 <code>maximum</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeemaxmagnitude方法"><code>BasicDecimalIeee::MaxMagnitude</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee MaxMagnitude(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>MaxMagnitude</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeminmagnitude方法"><code>BasicDecimalIeee::MinMagnitude</code>（方法）</h4>
+<pre><code class="language-cpp">static BasicDecimalIeee MinMagnitude(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>MinMagnitude</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee operator+(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee operator-(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee operator*(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee operator/(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee operator%(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee operator-(BasicDecimalIeee value) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee operator+(BasicDecimalIeee value) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee&amp; operator+=(BasicDecimalIeee&amp; left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee&amp; operator-=(BasicDecimalIeee&amp; left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee&amp; operator*=(BasicDecimalIeee&amp; left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend BasicDecimalIeee&amp; operator/=(BasicDecimalIeee&amp; left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend bool operator==(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend bool operator!=(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend bool operator&lt;(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend bool operator&gt;(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend bool operator&lt;=(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="basicdecimalieeeoperator方法"><code>BasicDecimalIeee::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend bool operator&gt;=(BasicDecimalIeee left, BasicDecimalIeee right) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makezero方法"><code>MakeZero</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::NegativeZero = BasicDecimalIeee&lt;Traits&gt;::MakeZero(true, 0)</code></pre>
+<p>函数 <code>MakeZero</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>true</code>：输入参数 <code>true</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>0</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makefinite方法"><code>MakeFinite</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::One = BasicDecimalIeee&lt;Traits&gt;::MakeFinite(false, BigUInt::FromUInt64(1), 0)</code></pre>
+<p>函数 <code>MakeFinite</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>false</code>：输入参数 <code>false</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>BigUInt::FromUInt64(1)</code>。</li><li>参数 <code>arg3</code>：输入参数 <code>0</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makefinite方法"><code>MakeFinite</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::NegativeOne = BasicDecimalIeee&lt;Traits&gt;::MakeFinite(true, BigUInt::FromUInt64(1), 0)</code></pre>
+<p>函数 <code>MakeFinite</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>true</code>：输入参数 <code>true</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>BigUInt::FromUInt64(1)</code>。</li><li>参数 <code>arg3</code>：输入参数 <code>0</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makenan方法"><code>MakeNaN</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::NaN = BasicDecimalIeee&lt;Traits&gt;::MakeNaN()</code></pre>
+<p>函数 <code>MakeNaN</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="makeinfinity方法"><code>MakeInfinity</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::PositiveInfinity = BasicDecimalIeee&lt;Traits&gt;::MakeInfinity(false)</code></pre>
+<p>函数 <code>MakeInfinity</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>false</code>：输入参数 <code>false</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makeinfinity方法"><code>MakeInfinity</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::NegativeInfinity = BasicDecimalIeee&lt;Traits&gt;::MakeInfinity(true)</code></pre>
+<p>函数 <code>MakeInfinity</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>true</code>：输入参数 <code>true</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makefinite方法"><code>MakeFinite</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::MaxValue = BasicDecimalIeee&lt;Traits&gt;::MakeFinite(false, MaxCoefficientFor(Traits::Digits), Traits::MaxQuantum)</code></pre>
+<p>函数 <code>MakeFinite</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>false</code>：输入参数 <code>false</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>MaxCoefficientFor(Traits::Digits)</code>。</li><li>参数 <code>MaxQuantum</code>：输入参数 <code>MaxQuantum</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makefinite方法"><code>MakeFinite</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::MinValue = BasicDecimalIeee&lt;Traits&gt;::MakeFinite(true, MaxCoefficientFor(Traits::Digits), Traits::MaxQuantum)</code></pre>
+<p>函数 <code>MakeFinite</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>true</code>：输入参数 <code>true</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>MaxCoefficientFor(Traits::Digits)</code>。</li><li>参数 <code>MaxQuantum</code>：输入参数 <code>MaxQuantum</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makefinite方法"><code>MakeFinite</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::Epsilon = BasicDecimalIeee&lt;Traits&gt;::MakeFinite(false, BigUInt::FromUInt64(1), Traits::Etiny)</code></pre>
+<p>函数 <code>MakeFinite</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>false</code>：输入参数 <code>false</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>BigUInt::FromUInt64(1)</code>。</li><li>参数 <code>Etiny</code>：输入参数 <code>Etiny</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parse方法"><code>Parse</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::Pi = BasicDecimalIeee&lt;Traits&gt;::Parse(&quot;3.141592653589793238462643383279503&quot;)</code></pre>
+<p>函数 <code>Parse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>"3.141592653589793238462643383279503"</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parse方法"><code>Parse</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::E = BasicDecimalIeee&lt;Traits&gt;::Parse(&quot;2.718281828459045235360287471352662&quot;)</code></pre>
+<p>函数 <code>Parse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>"2.718281828459045235360287471352662"</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parse方法"><code>Parse</code>（方法）</h4>
+<pre><code class="language-cpp">inline const BasicDecimalIeee&lt;Traits&gt; BasicDecimalIeee&lt;Traits&gt;::Tau = BasicDecimalIeee&lt;Traits&gt;::Parse(&quot;6.283185307179586476925286766559006&quot;)</code></pre>
+<p>函数 <code>Parse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>"6.283185307179586476925286766559006"</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="decimal32traits别名"><code>Decimal32Traits</code>（别名）</h4>
+<pre><code class="language-cpp">using Decimal32Traits = IeeeTraits&lt;32, 7, 101, 6, 20&gt;</code></pre>
+<p>别名 <code>Decimal32Traits</code>：等价于声明中的目标类型。</p>
+<h4 id="decimal64traits别名"><code>Decimal64Traits</code>（别名）</h4>
+<pre><code class="language-cpp">using Decimal64Traits = IeeeTraits&lt;64, 16, 398, 8, 50&gt;</code></pre>
+<p>别名 <code>Decimal64Traits</code>：等价于声明中的目标类型。</p>
+<h4 id="decimal128traits别名"><code>Decimal128Traits</code>（别名）</h4>
+<pre><code class="language-cpp">using Decimal128Traits = IeeeTraits&lt;128, 34, 6176, 12, 110&gt;</code></pre>
+<p>别名 <code>Decimal128Traits</code>：等价于声明中的目标类型。</p>
+<h4 id="decimal32别名"><code>Decimal32</code>（别名）</h4>
+<pre><code class="language-cpp">using Decimal32 = DecimalDetail::BasicDecimalIeee&lt;DecimalDetail::Decimal32Traits&gt;</code></pre>
+<p>别名 <code>Decimal32</code>：等价于声明中的目标类型。</p>
+<h4 id="decimal64别名"><code>Decimal64</code>（别名）</h4>
+<pre><code class="language-cpp">using Decimal64 = DecimalDetail::BasicDecimalIeee&lt;DecimalDetail::Decimal64Traits&gt;</code></pre>
+<p>别名 <code>Decimal64</code>：等价于声明中的目标类型。</p>
+<h4 id="decimal128别名"><code>Decimal128</code>（别名）</h4>
+<pre><code class="language-cpp">using Decimal128 = DecimalDetail::BasicDecimalIeee&lt;DecimalDetail::Decimal128Traits&gt;</code></pre>
+<p>别名 <code>Decimal128</code>：等价于声明中的目标类型。</p>
+<h4 id="todecimal32方法"><code>ToDecimal32</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal32 ToDecimal32(const Decimal&amp; value) noexcept</code></pre>
+<p>把 96 位 Decimal 转换为 decimal32（IEEE 754，7 位有效数字）。</p>
+<ul><li>参数 <code>value</code>：源 Decimal 值。</li><li>返回：按 decimal32 精度规整后的值。</li></ul>
+<h4 id="todecimal64方法"><code>ToDecimal64</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal64 ToDecimal64(const Decimal&amp; value) noexcept</code></pre>
+<p>把 96 位 Decimal 转换为 decimal64（16 位有效数字）。</p>
+<ul><li>参数 <code>value</code>：源 Decimal 值。</li><li>返回：按 decimal64 精度规整后的值。</li></ul>
+<h4 id="todecimal128方法"><code>ToDecimal128</code>（方法）</h4>
+<pre><code class="language-cpp">inline Decimal128 ToDecimal128(const Decimal&amp; value) noexcept</code></pre>
+<p>把 96 位 Decimal 转换为 decimal128（34 位有效数字）。</p>
+<ul><li>参数 <code>value</code>：源 Decimal 值。</li><li>返回：按 decimal128 精度规整后的值。</li></ul>
+<h4 id="tostring方法"><code>ToString</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToString(const DecimalDetail::BasicDecimalIeee&lt;Traits&gt;&amp; value)</code></pre>
+<p>把 IEEE 十进制值格式化为字符串。</p>
+<ul><li>参数 <code>value</code>：要格式化的值。</li><li>返回：十进制或科学计数法表示。</li></ul>
+<h4 id="hashof方法"><code>HashOf</code>（方法）</h4>
+<pre><code class="language-cpp">inline SizeType HashOf(const DecimalDetail::BasicDecimalIeee&lt;Traits&gt;&amp; value) noexcept</code></pre>
+<p>计算 IEEE 十进制值的数值哈希。</p>
+<ul><li>参数 <code>value</code>：待哈希的值。</li><li>返回：与相等语义一致的哈希值。</li></ul>
+<h4 id="hashof方法"><code>HashOf</code>（方法）</h4>
+<pre><code class="language-cpp">inline SizeType HashOf(Decimal value) noexcept</code></pre>
+<p>计算 Decimal 的数值哈希。</p>
+<ul><li>参数 <code>value</code>：待哈希的值。</li><li>返回：与相等语义一致的哈希值。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

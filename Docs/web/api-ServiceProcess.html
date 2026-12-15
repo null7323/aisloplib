@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · ServiceProcess · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html" class="active">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--serviceprocess">ASL API 参考 · ServiceProcess</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>2</td></tr>
+<tr><td>类型 / 别名</td><td>11</td></tr>
+<tr><td>方法 / 函数</td><td>35</td></tr>
+<tr><td>字段</td><td>12</td></tr>
+<tr><td>枚举值</td><td>23</td></tr>
+<tr><td>符号总数</td><td>81</td></tr>
+<tr><td>已文档化</td><td>81</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/ServiceProcess/ServiceController.h</code></li><li><code>ASL/ServiceProcess/ServiceMonitor.h</code></li></ul>
+<h2 id="asl-serviceprocess-servicecontrollerh">ASL/ServiceProcess/ServiceController.h</h2>
+<h4 id="servicecontrollerstatus类型"><code>ServiceControllerStatus</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ServiceControllerStatus : Int32 {</code></pre>
+<p>服务状态（取值与 SERVICE_STATUS.dwCurrentState 一致）</p>
+<h4 id="stopped枚举值"><code>Stopped</code>（枚举值）</h4>
+<pre><code class="language-cpp">Stopped = 1</code></pre>
+<p>枚举值 <code>Stopped</code>。</p>
+<h4 id="startpending枚举值"><code>StartPending</code>（枚举值）</h4>
+<pre><code class="language-cpp">StartPending = 2</code></pre>
+<p>枚举值 <code>StartPending</code>。</p>
+<h4 id="stoppending枚举值"><code>StopPending</code>（枚举值）</h4>
+<pre><code class="language-cpp">StopPending = 3</code></pre>
+<p>枚举值 <code>StopPending</code>。</p>
+<h4 id="running枚举值"><code>Running</code>（枚举值）</h4>
+<pre><code class="language-cpp">Running = 4</code></pre>
+<p>枚举值 <code>Running</code>。</p>
+<h4 id="continuepending枚举值"><code>ContinuePending</code>（枚举值）</h4>
+<pre><code class="language-cpp">ContinuePending = 5</code></pre>
+<p>枚举值 <code>ContinuePending</code>。</p>
+<h4 id="pausepending枚举值"><code>PausePending</code>（枚举值）</h4>
+<pre><code class="language-cpp">PausePending = 6</code></pre>
+<p>枚举值 <code>PausePending</code>。</p>
+<h4 id="paused枚举值"><code>Paused</code>（枚举值）</h4>
+<pre><code class="language-cpp">Paused = 7</code></pre>
+<p>枚举值 <code>Paused</code>。</p>
+<h4 id="servicetype类型"><code>ServiceType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ServiceType : Int32 {</code></pre>
+<p>服务类型（位标志，与 SERVICE_TYPE 一致）</p>
+<h4 id="kerneldriver枚举值"><code>KernelDriver</code>（枚举值）</h4>
+<pre><code class="language-cpp">KernelDriver = 0x00000001</code></pre>
+<p>枚举值 <code>KernelDriver</code>。</p>
+<h4 id="filesystemdriver枚举值"><code>FileSystemDriver</code>（枚举值）</h4>
+<pre><code class="language-cpp">FileSystemDriver = 0x00000002</code></pre>
+<p>枚举值 <code>FileSystemDriver</code>。</p>
+<h4 id="adapter枚举值"><code>Adapter</code>（枚举值）</h4>
+<pre><code class="language-cpp">Adapter = 0x00000004</code></pre>
+<p>枚举值 <code>Adapter</code>。</p>
+<h4 id="recognizerdriver枚举值"><code>RecognizerDriver</code>（枚举值）</h4>
+<pre><code class="language-cpp">RecognizerDriver = 0x00000008</code></pre>
+<p>枚举值 <code>RecognizerDriver</code>。</p>
+<h4 id="win32ownprocess枚举值"><code>Win32OwnProcess</code>（枚举值）</h4>
+<pre><code class="language-cpp">Win32OwnProcess = 0x00000010</code></pre>
+<p>枚举值 <code>Win32OwnProcess</code>。</p>
+<h4 id="win32shareprocess枚举值"><code>Win32ShareProcess</code>（枚举值）</h4>
+<pre><code class="language-cpp">Win32ShareProcess = 0x00000020</code></pre>
+<p>枚举值 <code>Win32ShareProcess</code>。</p>
+<h4 id="interactiveprocess枚举值"><code>InteractiveProcess</code>（枚举值）</h4>
+<pre><code class="language-cpp">InteractiveProcess = 0x00000100</code></pre>
+<p>枚举值 <code>InteractiveProcess</code>。</p>
+<h4 id="servicestartmode类型"><code>ServiceStartMode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ServiceStartMode : Int32 {</code></pre>
+<p>启动类型</p>
+<h4 id="boot枚举值"><code>Boot</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boot = 0</code></pre>
+<p>枚举值 <code>Boot</code>。</p>
+<h4 id="system枚举值"><code>System</code>（枚举值）</h4>
+<pre><code class="language-cpp">System = 1</code></pre>
+<p>枚举值 <code>System</code>。</p>
+<h4 id="automatic枚举值"><code>Automatic</code>（枚举值）</h4>
+<pre><code class="language-cpp">Automatic = 2</code></pre>
+<p>枚举值 <code>Automatic</code>。</p>
+<h4 id="manual枚举值"><code>Manual</code>（枚举值）</h4>
+<pre><code class="language-cpp">Manual = 3</code></pre>
+<p>枚举值 <code>Manual</code>。</p>
+<h4 id="disabled枚举值"><code>Disabled</code>（枚举值）</h4>
+<pre><code class="language-cpp">Disabled = 4</code></pre>
+<p>枚举值 <code>Disabled</code>。</p>
+<h4 id="servicecontroller类型"><code>ServiceController</code>（类型）</h4>
+<pre><code class="language-cpp">class ServiceController {</code></pre>
+<p>类型 <code>ServiceController</code>：职责与用法见下列公开成员。</p>
+<h4 id="servicecontrollerservicecontroller方法"><code>ServiceController::ServiceController</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceController(const String&amp; name, const String&amp; machine = String()) : serviceName(name) , machineName(machine)</code></pre>
+<p>提供 <code>ServiceController</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>machine</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollerservicename方法"><code>ServiceController::ServiceName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ServiceName() const noexcept</code></pre>
+<p>提供 <code>ServiceName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollermachinename方法"><code>ServiceController::MachineName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; MachineName() const noexcept</code></pre>
+<p>提供 <code>MachineName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollerdisplayname方法"><code>ServiceController::DisplayName</code>（方法）</h4>
+<pre><code class="language-cpp">String DisplayName()</code></pre>
+<p>提供 <code>DisplayName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollerstatus方法"><code>ServiceController::Status</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceControllerStatus Status()</code></pre>
+<p>提供 <code>Status</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollertype方法"><code>ServiceController::Type</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceType Type()</code></pre>
+<p>提供 <code>Type</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollerstarttype方法"><code>ServiceController::StartType</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceStartMode StartType()</code></pre>
+<p>提供 <code>StartType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollercanstop方法"><code>ServiceController::CanStop</code>（方法）</h4>
+<pre><code class="language-cpp">bool CanStop()</code></pre>
+<p>该服务是否接受 Stop（对应 CanStop）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollercanpauseandcontinue方法"><code>ServiceController::CanPauseAndContinue</code>（方法）</h4>
+<pre><code class="language-cpp">bool CanPauseAndContinue()</code></pre>
+<p>判断当前对象能否执行 <code>CanPauseAndContinue</code> 描述的操作。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="servicecontrollerrefresh方法"><code>ServiceController::Refresh</code>（方法）</h4>
+<pre><code class="language-cpp">void Refresh() noexcept</code></pre>
+<p>丢弃缓存的状态，下次访问重新查询</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="servicecontrollerstart方法"><code>ServiceController::Start</code>（方法）</h4>
+<pre><code class="language-cpp">void Start()</code></pre>
+<p>提供 <code>Start</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollerstop方法"><code>ServiceController::Stop</code>（方法）</h4>
+<pre><code class="language-cpp">void Stop()</code></pre>
+<p>提供 <code>Stop</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollerpause方法"><code>ServiceController::Pause</code>（方法）</h4>
+<pre><code class="language-cpp">void Pause()</code></pre>
+<p>提供 <code>Pause</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollercontinue方法"><code>ServiceController::Continue</code>（方法）</h4>
+<pre><code class="language-cpp">void Continue()</code></pre>
+<p>提供 <code>Continue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontrollergetservices方法"><code>ServiceController::GetServices</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ServiceController&gt; GetServices()</code></pre>
+<p>枚举本机所有 Win32 服务（不含驱动）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="servicecontroller类型"><code>ServiceController</code>（类型）</h4>
+<pre><code class="language-cpp">class ServiceController {</code></pre>
+<p>类型 <code>ServiceController</code>：职责与用法见下列公开成员。</p>
+<h4 id="servicecontrollerservicecontroller方法"><code>ServiceController::ServiceController</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceController(const String&amp; name, const String&amp; machine = String())</code></pre>
+<p>提供 <code>ServiceController</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>machine</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-serviceprocess-servicemonitorh">ASL/ServiceProcess/ServiceMonitor.h</h2>
+<h4 id="towide方法"><code>ToWide</code>（方法）</h4>
+<pre><code class="language-cpp">inline std::wstring ToWide(const String&amp; text)</code></pre>
+<p>把 UTF-8 文本转换成宽字符串，供所有带 W 后缀的系统 API 使用。</p>
+<ul><li>参数 <code>text</code>：UTF-8 编码的输入文本。</li><li>返回：宽字符串；输入为空或转换失败时返回空串。</li></ul>
+<h4 id="fromwide方法"><code>FromWide</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FromWide(const wchar_t* text, int charCount)</code></pre>
+<p>把指定长度的宽字符串转换成 UTF-8 文本。</p>
+<ul><li>参数 <code>text</code>：宽字符缓冲区。</li><li>参数 <code>charCount</code>：需要转换的字符数，不含结尾零。</li><li>返回：UTF-8 文本；指针为空或长度非正时返回空串。</li></ul>
+<h4 id="fromwide方法"><code>FromWide</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FromWide(const wchar_t* text)</code></pre>
+<p>把零结尾的宽字符串转换成 UTF-8 文本。</p>
+<ul><li>参数 <code>text</code>：零结尾的宽字符缓冲区。</li><li>返回：UTF-8 文本；指针为空或空串时返回空串。</li></ul>
+<h4 id="formatwin32error方法"><code>FormatWin32Error</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FormatWin32Error(const char* operation, DWORD code)</code></pre>
+<p>把 Win32 错误码连同操作名格式化成人类可读文本。</p>
+<ul><li>参数 <code>operation</code>：失败操作的名称，例如 OpenService。</li><li>参数 <code>code</code>：GetLastError 取得的错误码。</li><li>返回：形如 OpenService: Access is denied (Win32 error 5) 的文本。</li><li>说明：消息正文来自 FormatMessageW，按系统习惯去掉尾部空白与句号；系统没有对应 描述时退回固定短语，并始终附上十进制错误码便于定位。与 ASL::OSLibrary::Windows::Describe 的口径一致，但不引入该模块的重量级头。</li></ul>
+<h4 id="servicesnapshot类型"><code>ServiceSnapshot</code>（类型）</h4>
+<pre><code class="language-cpp">struct ServiceSnapshot {</code></pre>
+<p>某一时刻服务状态的只读快照，字段直接映射 Win32 的 SERVICE_* 原始值。</p>
+<h4 id="servicesnapshotname字段"><code>ServiceSnapshot::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>服务内部名称，枚举与按名查询都会填充。</p>
+<h4 id="servicesnapshotdisplayname字段"><code>ServiceSnapshot::DisplayName</code>（字段）</h4>
+<pre><code class="language-cpp">String DisplayName</code></pre>
+<p>显示名称；枚举来自 ENUM_SERVICE_STATUS_PROCESS，按名查询来自服务配置。</p>
+<h4 id="servicesnapshotstatus字段"><code>ServiceSnapshot::Status</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Status</code></pre>
+<p>SERVICE_STATUS.dwCurrentState 原值，1 到 7 对应 Stopped 到 Paused。</p>
+<h4 id="servicesnapshotprocessid字段"><code>ServiceSnapshot::ProcessId</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ProcessId</code></pre>
+<p>服务进程标识，来自 SERVICE_STATUS_PROCESS.dwProcessId。</p>
+<h4 id="servicesnapshotservicetype字段"><code>ServiceSnapshot::ServiceType</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ServiceType</code></pre>
+<p>服务类型位标志，例如 Win32OwnProcess 为 0x10。</p>
+<h4 id="servicesnapshotstartmode字段"><code>ServiceSnapshot::StartMode</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 StartMode</code></pre>
+<p>启动类型原值，来自 QueryServiceConfig 的 dwStartType；枚举接口不填充，保持 0。</p>
+<h4 id="servicesnapshotcanstop字段"><code>ServiceSnapshot::CanStop</code>（字段）</h4>
+<pre><code class="language-cpp">bool CanStop = false</code></pre>
+<p>是否接受 SERVICE_CONTROL_STOP，来自 dwControlsAccepted。</p>
+<h4 id="servicesnapshotcanpauseandcontinue字段"><code>ServiceSnapshot::CanPauseAndContinue</code>（字段）</h4>
+<pre><code class="language-cpp">bool CanPauseAndContinue = false</code></pre>
+<p>是否接受 SERVICE_CONTROL_PAUSE 与 SERVICE_CONTROL_CONTINUE。</p>
+<h4 id="servicesnapshotcheckpoint字段"><code>ServiceSnapshot::CheckPoint</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 CheckPoint</code></pre>
+<p>SERVICE_STATUS.dwCheckPoint，挂起状态下表示已完成的启动步骤。</p>
+<h4 id="servicesnapshotwaithintms字段"><code>ServiceSnapshot::WaitHintMs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 WaitHintMs</code></pre>
+<p>SERVICE_STATUS.dwWaitHint，服务期望的下一步等待毫秒数。</p>
+<h4 id="servicesnapshottotext方法"><code>ServiceSnapshot::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>把快照格式化成单行可读文本，供日志与断言输出。</p>
+<ul><li>返回：包含全部字段且保证非空的文本。</li></ul>
+<h4 id="serviceenumerator类型"><code>ServiceEnumerator</code>（类型）</h4>
+<pre><code class="language-cpp">class ServiceEnumerator final {</code></pre>
+<p>服务枚举与查询器。持有 SCM 句柄，所有操作均为只读。</p>
+<h4 id="serviceenumeratorserviceenumerator方法"><code>ServiceEnumerator::ServiceEnumerator</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceEnumerator() noexcept</code></pre>
+<p>构造一个尚未连接 SCM 的枚举器。</p>
+<h4 id="serviceenumeratorserviceenumerator方法"><code>ServiceEnumerator::~ServiceEnumerator</code>（方法）</h4>
+<pre><code class="language-cpp">~ServiceEnumerator()</code></pre>
+<p>析构时释放 SCM 句柄；重复 Close 是安全的空操作。</p>
+<h4 id="serviceenumeratoropen方法"><code>ServiceEnumerator::Open</code>（方法）</h4>
+<pre><code class="language-cpp">bool Open(String&amp; error)</code></pre>
+<p>连接本机 SCM，只申请查询所需的最小权限。</p>
+<ul><li>参数 <code>error</code>：失败时写入 FormatMessageW 生成的文本，成功时清空。</li><li>返回：连接成功返回 true；失败返回 false 且 error 非空。</li><li>说明：若当前已连接，先释放旧句柄再重开。access 为 SC_MANAGER_CONNECT 与 SC_MANAGER_ENUMERATE_SERVICE，不含 SC_MANAGER_CREATE_SERVICE，调用方无需管理员权限。</li></ul>
+<h4 id="serviceenumeratorisopen方法"><code>ServiceEnumerator::IsOpen</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsOpen() const noexcept</code></pre>
+<p>判断是否已经成功连接 SCM。</p>
+<ul><li>返回：句柄有效返回 true，否则返回 false。</li></ul>
+<h4 id="serviceenumeratorlistall方法"><code>ServiceEnumerator::ListAll</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ServiceSnapshot&gt; ListAll(String&amp; error) const</code></pre>
+<p>枚举本机所有 Win32 服务，返回当前状态的只读快照。</p>
+<ul><li>参数 <code>error</code>：失败时写入可读错误文本，成功时清空。</li><li>返回：快照列表；未连接或枚举失败时返回空列表并使 error 非空。</li><li>说明：先以空缓冲区探测所需大小，再分配并调用 EnumServicesStatusEx；若服务列表在两次 调用之间增长导致 ERROR_MORE_DATA，会按返回的字节数扩容并从头重试。启动类型不在 枚举结果中，因此快照的 StartMode 保持 0，需要时请用 Query 单独查询。</li></ul>
+<h4 id="serviceenumeratorquery方法"><code>ServiceEnumerator::Query</code>（方法）</h4>
+<pre><code class="language-cpp">bool Query(const String&amp; name, ServiceSnapshot&amp; out, String&amp; error) const</code></pre>
+<p>按内部名称精确查询一个服务的只读状态与配置。</p>
+<ul><li>参数 <code>name</code>：服务内部名称，大小写按 Win32 惯例处理。</li><li>参数 <code>out</code>：成功时写入完整快照，失败时写为空快照。</li><li>参数 <code>error</code>：失败时写入可读错误文本，成功时清空。</li><li>返回：服务存在且状态查询成功返回 true，否则返回 false。</li><li>说明：OpenService 只请求 SERVICE_QUERY_STATUS 与 SERVICE_QUERY_CONFIG；状态来自 QueryServiceStatusEx，启动类型与显示名来自 QueryServiceConfig。配置查询是可选的， 失败时保留 Status 等状态字段并令 StartMode 为 0，不把整个查询判为失败。</li></ul>
+<h4 id="serviceenumeratordependents方法"><code>ServiceEnumerator::Dependents</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ServiceSnapshot&gt; Dependents( const String&amp; name, String&amp; error) const</code></pre>
+<p>列出直接依赖指定服务的所有服务（EnumDependentServices）。</p>
+<ul><li>参数 <code>name</code>：被依赖服务的内部名称。</li><li>参数 <code>error</code>：失败时写入可读错误文本，成功时清空。</li><li>返回：依赖服务快照列表；无依赖时返回空列表且 error 为空。</li><li>说明：只请求 SERVICE_ENUMERATE_DEPENDENTS 与 SERVICE_QUERY_STATUS，并同时枚举活动与 非活动依赖。缓冲处理与 ListAll 一致：空缓冲探测、按 ERROR_MORE_DATA 扩容重试。 依赖项的 PROCESS_INFO 不可用，因此 ProcessId 与 StartMode 保持 0。</li></ul>
+<h4 id="serviceenumeratorclose方法"><code>ServiceEnumerator::Close</code>（方法）</h4>
+<pre><code class="language-cpp">void Close() noexcept</code></pre>
+<p>释放 SCM 句柄；重复调用或尚未打开时均为空操作。</p>
+<h4 id="servicestatuswatcher类型"><code>ServiceStatusWatcher</code>（类型）</h4>
+<pre><code class="language-cpp">class ServiceStatusWatcher final {</code></pre>
+<p>服务状态轮询器。只读，不会向服务发送任何控制命令。</p>
+<h4 id="servicestatuswatcherservicestatuswatcher方法"><code>ServiceStatusWatcher::ServiceStatusWatcher</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ServiceStatusWatcher(const String&amp; serviceName) : serviceName(serviceName)</code></pre>
+<p>用服务内部名称构造轮询器，此时尚未访问 SCM。</p>
+<ul><li>参数 <code>serviceName</code>：服务内部名称，例如 Dnscache。</li></ul>
+<h4 id="servicestatuswatcherwaitforstatus方法"><code>ServiceStatusWatcher::WaitForStatus</code>（方法）</h4>
+<pre><code class="language-cpp">bool WaitForStatus(Int32 targetStatus, Int32 timeoutMs, String&amp; error)</code></pre>
+<p>轮询直到服务进入目标状态或到达超时时间。</p>
+<ul><li>参数 <code>targetStatus</code>：目标 SERVICE_STATUS.dwCurrentState 原值。</li><li>参数 <code>timeoutMs</code>：最长等待毫秒数，非正值表示只查询一次。</li><li>参数 <code>error</code>：查询失败或超时时写入原因，成功时清空。</li><li>返回：进入目标状态返回 true；超时或查询失败返回 false 且 error 非空。</li><li>说明：每轮通过 ServiceEnumerator::Query 只读查询一次，状态匹配即刻返回；未匹配时用 Threading::Thread::SleepMilliseconds 等待最多 50 毫秒再查下一轮。超时时间按 GetTickCount64 计算，不受系统时钟调整影响。进入 WaitForStatus 时计数清零。</li></ul>
+<h4 id="servicestatuswatchersample方法"><code>ServiceStatusWatcher::Sample</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ServiceSnapshot&gt; Sample( Int32 count, Int32 intervalMs, String&amp; error) const</code></pre>
+<p>按固定间隔采样服务状态，每次查询的结果追加到返回列表。</p>
+<ul><li>参数 <code>count</code>：采样次数，非正值表示不采样。</li><li>参数 <code>intervalMs</code>：相邻两次采样的间隔毫秒数，非正值表示不等待。</li><li>参数 <code>error</code>：任一轮失败时写入原因，成功时清空。</li><li>返回：按时间顺序排列的只读快照列表。</li><li>说明：第一次立即采样，之后每轮开始前等待 intervalMs 毫秒；count 非正时返回空列表。 任一轮查询失败即停止并保留已经采集到的样本，便于调用方分析部分结果。</li></ul>
+<h4 id="servicestatuswatcherpollcount方法"><code>ServiceStatusWatcher::PollCount</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 PollCount() const noexcept</code></pre>
+<p>取得最近一次 WaitForStatus 的查询次数。</p>
+<ul><li>返回：大于或等于 0 的次数；尚未调用 WaitForStatus 时为 0。</li></ul>
+<h4 id="servicefailureaction类型"><code>ServiceFailureAction</code>（类型）</h4>
+<pre><code class="language-cpp">struct ServiceFailureAction {</code></pre>
+<p>一次服务失败动作，映射 Win32 的 SC_ACTION。</p>
+<h4 id="servicefailureactionkind类型"><code>ServiceFailureAction::Kind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Kind : UInt8 {</code></pre>
+<p>动作类型，与 SC_ACTION_TYPE 的取值一一对应。</p>
+<h4 id="servicefailureactionnone枚举值"><code>ServiceFailureAction::None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None</code></pre>
+<p>不执行动作。</p>
+<h4 id="servicefailureactionrestart枚举值"><code>ServiceFailureAction::Restart</code>（枚举值）</h4>
+<pre><code class="language-cpp">Restart</code></pre>
+<p>重启服务。</p>
+<h4 id="servicefailureactionreboot枚举值"><code>ServiceFailureAction::Reboot</code>（枚举值）</h4>
+<pre><code class="language-cpp">Reboot</code></pre>
+<p>重启计算机。</p>
+<h4 id="servicefailureactioncommand枚举值"><code>ServiceFailureAction::Command</code>（枚举值）</h4>
+<pre><code class="language-cpp">Command</code></pre>
+<p>运行配置中指定的命令。</p>
+<h4 id="servicefailureactionaction字段"><code>ServiceFailureAction::Action</code>（字段）</h4>
+<pre><code class="language-cpp">Kind Action = Kind::None</code></pre>
+<p>失败后执行的动作。</p>
+<h4 id="servicefailureactiondelayms字段"><code>ServiceFailureAction::DelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 DelayMs</code></pre>
+<p>执行该动作前的延迟毫秒数，来自 SC_ACTION.Delay。</p>
+<h4 id="servicefailureactions类型"><code>ServiceFailureActions</code>（类型）</h4>
+<pre><code class="language-cpp">class ServiceFailureActions final {</code></pre>
+<p>服务失败动作的只读查询与描述。</p>
+<h4 id="servicefailureactionsquery方法"><code>ServiceFailureActions::Query</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Query(const String&amp; serviceName, Collections::List&lt;ServiceFailureAction&gt;&amp; out, String&amp; error)</code></pre>
+<p>查询 SERVICE_CONFIG_FAILURE_ACTIONS 配置，返回其中登记的动作序列。</p>
+<ul><li>参数 <code>serviceName</code>：服务内部名称。</li><li>参数 <code>out</code>：成功时写入动作列表，失败时清空。</li><li>参数 <code>error</code>：失败时写入可读错误文本，成功时清空。</li><li>返回：查询成功返回 true，否则返回 false 且 error 非空。</li><li>说明：OpenService 只请求 SERVICE_QUERY_CONFIG。先以空缓冲探测大小，再按 ERROR_INSUFFICIENT_BUFFER 扩容重试。未配置失败动作时返回空列表且仍视为成功。 服务控制管理器返回的顺序即列表顺序。</li></ul>
+<h4 id="servicefailureactionsdescribe方法"><code>ServiceFailureActions::Describe</code>（方法）</h4>
+<pre><code class="language-cpp">static String Describe(SERVICE_FAILURE_ACTIONS* actions)</code></pre>
+<p>把 QueryServiceConfig2 返回的失败动作结构描述成单行文本。</p>
+<ul><li>参数 <code>actions</code>：已填充的失败动作结构，可以为空指针。</li><li>返回：包含复位周期与各动作的文本；输入为空时返回空串。</li><li>说明：只读取传入结构，不访问 SCM、不修改内容。若字段在旧 SDK 中不存在， 对应片段会被跳过并在注释处说明，函数仍返回其余可用信息。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

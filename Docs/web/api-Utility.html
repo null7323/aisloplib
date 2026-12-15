@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Utility · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html" class="active">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--utility">ASL API 参考 · Utility</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>21</td></tr>
+<tr><td>类型 / 别名</td><td>41</td></tr>
+<tr><td>方法 / 函数</td><td>243</td></tr>
+<tr><td>字段</td><td>36</td></tr>
+<tr><td>枚举值</td><td>24</td></tr>
+<tr><td>符号总数</td><td>344</td></tr>
+<tr><td>已文档化</td><td>344</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>Extension/Utility/CircuitBreaker.h</code></li><li><code>Extension/Utility/ExpressionEvaluator.h</code></li><li><code>Extension/Utility/Humanize.h</code></li><li><code>Extension/Utility/LfuCache.h</code></li><li><code>Extension/Utility/LruCache.h</code></li><li><code>Extension/Utility/Money.h</code></li><li><code>Extension/Utility/NumberWords.h</code></li><li><code>Extension/Utility/Pagination.h</code></li><li><code>Extension/Utility/RetryPolicy.h</code></li><li><code>Extension/Utility/ScopeGuard.h</code></li><li><code>Extension/Utility/SemanticVersion.h</code></li><li><code>Extension/Utility/Signal.h</code></li><li><code>Extension/Utility/StateMachine.h</code></li><li><code>Extension/Utility/TextTable.h</code></li><li><code>Extension/Utility/TokenBucket.h</code></li><li><code>Extension/Utility/Ulid.h</code></li><li><code>Extension/Utility/UnitConverter.h</code></li><li><code>Extension/Utility/Utility.h</code></li><li><code>Extension/Utility/UuidV7.h</code></li><li><code>Extension/Utility/Validation.h</code></li><li><code>Extension/Utility/VersionRange.h</code></li></ul>
+<h2 id="extension-utility-circuitbreakerh">Extension/Utility/CircuitBreaker.h</h2>
+<h4 id="circuitstate类型"><code>CircuitState</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CircuitState : UInt8 {</code></pre>
+<p>熔断器状态。</p>
+<h4 id="closed枚举值"><code>Closed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Closed = 0</code></pre>
+<p>正常放行。</p>
+<h4 id="open枚举值"><code>Open</code>（枚举值）</h4>
+<pre><code class="language-cpp">Open = 1</code></pre>
+<p>熔断打开，拒绝请求。</p>
+<h4 id="halfopen枚举值"><code>HalfOpen</code>（枚举值）</h4>
+<pre><code class="language-cpp">HalfOpen = 2</code></pre>
+<p>半开，放行探测请求。</p>
+<h4 id="tostring方法"><code>ToString</code>（方法）</h4>
+<pre><code class="language-cpp">inline const char* ToString(CircuitState state) noexcept</code></pre>
+<p>把状态转成可读文本。</p>
+<ul><li>参数 <code>state</code>：状态。</li><li>返回：状态名。</li></ul>
+<h4 id="circuitbreakeroptions类型"><code>CircuitBreakerOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct CircuitBreakerOptions {</code></pre>
+<p>熔断器参数。</p>
+<h4 id="circuitbreakeroptionsfailurethreshold字段"><code>CircuitBreakerOptions::FailureThreshold</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FailureThreshold = 5</code></pre>
+<p>Closed 状态下连续失败多少次后打开熔断。</p>
+<h4 id="circuitbreakeroptionssuccessthreshold字段"><code>CircuitBreakerOptions::SuccessThreshold</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 SuccessThreshold = 2</code></pre>
+<p>HalfOpen 状态下连续成功多少次后恢复 Closed。</p>
+<h4 id="circuitbreakeroptionsopendurationms字段"><code>CircuitBreakerOptions::OpenDurationMs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 OpenDurationMs = 30000</code></pre>
+<p>Open 状态持续多少毫秒后转 HalfOpen。</p>
+<h4 id="circuitresult类型"><code>CircuitResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct CircuitResult {</code></pre>
+<p>一次 Execute 的结果。</p>
+<h4 id="circuitresultexecuted字段"><code>CircuitResult::Executed</code>（字段）</h4>
+<pre><code class="language-cpp">bool Executed = false</code></pre>
+<p>请求是否被放行（Open 时为 false，操作根本没执行）。</p>
+<h4 id="circuitresultsucceeded字段"><code>CircuitResult::Succeeded</code>（字段）</h4>
+<pre><code class="language-cpp">bool Succeeded = false</code></pre>
+<p>操作是否成功。</p>
+<h4 id="circuitresultstate字段"><code>CircuitResult::State</code>（字段）</h4>
+<pre><code class="language-cpp">CircuitState State = CircuitState::Closed</code></pre>
+<p>本次结束后的熔断器状态。</p>
+<h4 id="circuitresulterror字段"><code>CircuitResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>失败描述（被拒绝时是 "circuit is open"）。</p>
+<h4 id="circuitbreaker类型"><code>CircuitBreaker</code>（类型）</h4>
+<pre><code class="language-cpp">class CircuitBreaker final {</code></pre>
+<p>三态熔断器。</p>
+<h4 id="circuitbreakercircuitbreaker方法"><code>CircuitBreaker::CircuitBreaker</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CircuitBreaker(CircuitBreakerOptions options = CircuitBreakerOptions()) : options_(options)</code></pre>
+<p>构造熔断器；非法阈值会被夹到至少 1。</p>
+<ul><li>参数 <code>options</code>：参数。</li></ul>
+<h4 id="circuitbreakersetclock方法"><code>CircuitBreaker::SetClock</code>（方法）</h4>
+<pre><code class="language-cpp">void SetClock(Delegate&lt;UInt64()&gt; clock)</code></pre>
+<p>注入逻辑时钟（返回毫秒）。</p>
+<ul><li>参数 <code>clock</code>：时钟回调；传空恢复默认。</li></ul>
+<h4 id="circuitbreakerstate方法"><code>CircuitBreaker::State</code>（方法）</h4>
+<pre><code class="language-cpp">CircuitState State()</code></pre>
+<p>查询当前状态（会顺带处理 Open → HalfOpen 的超时转换）。</p>
+<ul><li>返回：状态。</li></ul>
+<h4 id="circuitbreakerallowrequest方法"><code>CircuitBreaker::AllowRequest</code>（方法）</h4>
+<pre><code class="language-cpp">bool AllowRequest()</code></pre>
+<p>判断是否放行一次请求。</p>
+<ul><li>返回：允许执行时 true。</li></ul>
+<h4 id="circuitbreakerrecordsuccess方法"><code>CircuitBreaker::RecordSuccess</code>（方法）</h4>
+<pre><code class="language-cpp">void RecordSuccess()</code></pre>
+<p>记录一次成功。</p>
+<h4 id="circuitbreakerrecordfailure方法"><code>CircuitBreaker::RecordFailure</code>（方法）</h4>
+<pre><code class="language-cpp">void RecordFailure()</code></pre>
+<p>记录一次失败。</p>
+<h4 id="circuitbreakerexecute方法"><code>CircuitBreaker::Execute</code>（方法）</h4>
+<pre><code class="language-cpp">CircuitResult Execute(Operation&amp;&amp; operation)</code></pre>
+<p>执行操作：先判断是否放行，再按结果更新状态。</p>
+<ul><li>参数 <code>operation</code>：返回 bool 或 void 的可调用对象。</li><li>返回：执行结果。</li></ul>
+<h4 id="circuitbreakerreset方法"><code>CircuitBreaker::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset()</code></pre>
+<p>强制回到 Closed 并清零计数。</p>
+<h4 id="circuitbreakeroptions方法"><code>CircuitBreaker::Options</code>（方法）</h4>
+<pre><code class="language-cpp">CircuitBreakerOptions Options() const noexcept</code></pre>
+<p>查询参数。</p>
+<ul><li>返回：参数副本。</li></ul>
+<h2 id="extension-utility-expressionevaluatorh">Extension/Utility/ExpressionEvaluator.h</h2>
+<h4 id="expressionerror类型"><code>ExpressionError</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ExpressionError : UInt8 {</code></pre>
+<p>表达式求值错误类别。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None</code></pre>
+<p>成功。</p>
+<h4 id="syntax枚举值"><code>Syntax</code>（枚举值）</h4>
+<pre><code class="language-cpp">Syntax</code></pre>
+<p>语法错误（非法字符、括号不匹配、缺少操作数）。</p>
+<h4 id="unknownidentifier枚举值"><code>UnknownIdentifier</code>（枚举值）</h4>
+<pre><code class="language-cpp">UnknownIdentifier</code></pre>
+<p>引用了未定义的变量。</p>
+<h4 id="unknownfunction枚举值"><code>UnknownFunction</code>（枚举值）</h4>
+<pre><code class="language-cpp">UnknownFunction</code></pre>
+<p>调用了未知函数。</p>
+<h4 id="argumentcount枚举值"><code>ArgumentCount</code>（枚举值）</h4>
+<pre><code class="language-cpp">ArgumentCount</code></pre>
+<p>函数参数个数不符。</p>
+<h4 id="divisionbyzero枚举值"><code>DivisionByZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">DivisionByZero</code></pre>
+<p>除零或取模零。</p>
+<h4 id="domainerror枚举值"><code>DomainError</code>（枚举值）</h4>
+<pre><code class="language-cpp">DomainError</code></pre>
+<p>函数定义域错误。</p>
+<h4 id="nonfinite枚举值"><code>NonFinite</code>（枚举值）</h4>
+<pre><code class="language-cpp">NonFinite</code></pre>
+<p>产生了非有限值（溢出等）。</p>
+<h4 id="toodeep枚举值"><code>TooDeep</code>（枚举值）</h4>
+<pre><code class="language-cpp">TooDeep</code></pre>
+<p>嵌套层级过深。</p>
+<h4 id="expressionresult类型"><code>ExpressionResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct ExpressionResult {</code></pre>
+<p>一次求值的结果。</p>
+<h4 id="expressionresultsuccess字段"><code>ExpressionResult::Success</code>（字段）</h4>
+<pre><code class="language-cpp">bool Success = false</code></pre>
+<p>是否成功。</p>
+<h4 id="expressionresultvalue字段"><code>ExpressionResult::Value</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Value = 0.0</code></pre>
+<p>成功时的数值。</p>
+<h4 id="expressionresulterror字段"><code>ExpressionResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">ExpressionError Error = ExpressionError::Syntax</code></pre>
+<p>错误类别；成功时为 None。</p>
+<h4 id="expressionresultmessage字段"><code>ExpressionResult::Message</code>（字段）</h4>
+<pre><code class="language-cpp">String Message</code></pre>
+<p>可读的错误说明；成功时为空。</p>
+<h4 id="expressionevaluator类型"><code>ExpressionEvaluator</code>（类型）</h4>
+<pre><code class="language-cpp">class ExpressionEvaluator final {</code></pre>
+<p>表达式求值器（持有变量表，可重复求值）。</p>
+<h4 id="expressionevaluatorexpressionevaluator方法"><code>ExpressionEvaluator::ExpressionEvaluator</code>（方法）</h4>
+<pre><code class="language-cpp">ExpressionEvaluator()</code></pre>
+<p>构造无变量的求值器。</p>
+<h4 id="expressionevaluatorsetvariable方法"><code>ExpressionEvaluator::SetVariable</code>（方法）</h4>
+<pre><code class="language-cpp">bool SetVariable(const String&amp; name, Float64 value)</code></pre>
+<p>设置（或覆盖）变量。</p>
+<ul><li>参数 <code>name</code>：变量名，区分大小写。</li><li>参数 <code>value</code>：数值。</li><li>返回：名称合法且为有限值时 true。</li></ul>
+<h4 id="expressionevaluatorremovevariable方法"><code>ExpressionEvaluator::RemoveVariable</code>（方法）</h4>
+<pre><code class="language-cpp">bool RemoveVariable(const String&amp; name)</code></pre>
+<p>删除变量。</p>
+<ul><li>参数 <code>name</code>：变量名。</li><li>返回：原本存在时 true。</li></ul>
+<h4 id="expressionevaluatorclearvariables方法"><code>ExpressionEvaluator::ClearVariables</code>（方法）</h4>
+<pre><code class="language-cpp">void ClearVariables() noexcept</code></pre>
+<p>清空变量表。</p>
+<h4 id="expressionevaluatorvariablecount方法"><code>ExpressionEvaluator::VariableCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType VariableCount() const noexcept</code></pre>
+<p>变量数量。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="expressionevaluatortrygetvariable方法"><code>ExpressionEvaluator::TryGetVariable</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetVariable(const String&amp; name, Float64&amp; value) const</code></pre>
+<p>读取变量值。</p>
+<ul><li>参数 <code>name</code>：变量名。</li><li>参数 <code>value</code>：找到时写入数值。</li><li>返回：存在时 true。</li></ul>
+<h4 id="expressionevaluatorevaluate方法"><code>ExpressionEvaluator::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">ExpressionResult Evaluate(const String&amp; expression) const</code></pre>
+<p>求值表达式。</p>
+<ul><li>参数 <code>expression</code>：表达式原文。</li><li>返回：结果或明确的错误类别。</li></ul>
+<h4 id="expressionevaluatortryevaluate方法"><code>ExpressionEvaluator::TryEvaluate</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryEvaluate(const String&amp; expression, Float64&amp; value) const</code></pre>
+<p>求值表达式的便捷形式。</p>
+<ul><li>参数 <code>expression</code>：表达式原文。</li><li>参数 <code>value</code>：成功时写入数值。</li><li>返回：成功时 true。</li></ul>
+<h4 id="expressionevaluatorfunctionnames方法"><code>ExpressionEvaluator::FunctionNames</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;String&gt; FunctionNames()</code></pre>
+<p>支持的内置函数名列表。</p>
+<ul><li>返回：按字典序排列的函数名。</li></ul>
+<h2 id="extension-utility-humanizeh">Extension/Utility/Humanize.h</h2>
+<h4 id="humanize类型"><code>Humanize</code>（类型）</h4>
+<pre><code class="language-cpp">class Humanize final {</code></pre>
+<p>人类可读格式化静态门面。</p>
+<h4 id="humanizebytes方法"><code>Humanize::Bytes</code>（方法）</h4>
+<pre><code class="language-cpp">static String Bytes(UInt64 bytes, Int32 decimals = 1)</code></pre>
+<p>二进制字节数（1024 进制）。</p>
+<ul><li>参数 <code>bytes</code>：字节数。</li><li>参数 <code>decimals</code>：小数位。</li><li>返回：如 "1.5 KiB"。</li></ul>
+<h4 id="humanizedecimalbytes方法"><code>Humanize::DecimalBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static String DecimalBytes(UInt64 bytes, Int32 decimals = 1)</code></pre>
+<p>十进制字节数（1000 进制）。</p>
+<ul><li>参数 <code>bytes</code>：字节数。</li><li>参数 <code>decimals</code>：小数位。</li><li>返回：如 "1.5 MB"。</li></ul>
+<h4 id="humanizeduration方法"><code>Humanize::Duration</code>（方法）</h4>
+<pre><code class="language-cpp">static String Duration(Float64 seconds)</code></pre>
+<p>时长。</p>
+<ul><li>参数 <code>seconds</code>：秒数，可为负。</li><li>返回：如 "1.25 s"、"2m 3s"、"1h 20m"、"3d 4h"。</li></ul>
+<h4 id="humanizenumber方法"><code>Humanize::Number</code>（方法）</h4>
+<pre><code class="language-cpp">static String Number(Float64 value, Int32 decimals = 1)</code></pre>
+<p>数量级（K/M/B/T）。</p>
+<ul><li>参数 <code>value</code>：数值。</li><li>参数 <code>decimals</code>：小数位。</li><li>返回：如 "1.2K"、"3.4M"。</li></ul>
+<h4 id="humanizepercent方法"><code>Humanize::Percent</code>（方法）</h4>
+<pre><code class="language-cpp">static String Percent(Float64 ratio, Int32 decimals = 1)</code></pre>
+<p>百分比。</p>
+<ul><li>参数 <code>ratio</code>：比例（1.0 表示 100%）。</li><li>参数 <code>decimals</code>：小数位。</li><li>返回：如 "12.5%"。</li></ul>
+<h4 id="humanizerelative方法"><code>Humanize::Relative</code>（方法）</h4>
+<pre><code class="language-cpp">static String Relative(Float64 deltaSeconds)</code></pre>
+<p>相对时间描述。</p>
+<ul><li>参数 <code>deltaSeconds</code>：与当前时刻的差（正数表示未来）。</li><li>返回：如 "3 minutes ago"、"in 2 hours"、"just now"。</li></ul>
+<h4 id="humanizeordinal方法"><code>Humanize::Ordinal</code>（方法）</h4>
+<pre><code class="language-cpp">static String Ordinal(Int64 value)</code></pre>
+<p>英文序数。</p>
+<ul><li>参数 <code>value</code>：整数。</li><li>返回：如 "1st"、"2nd"、"11th"。</li></ul>
+<h4 id="humanizepluralize方法"><code>Humanize::Pluralize</code>（方法）</h4>
+<pre><code class="language-cpp">static String Pluralize(SizeType count, const String&amp; singular, const String&amp; plural = String())</code></pre>
+<p>按数量选择单复数。</p>
+<ul><li>参数 <code>count</code>：数量。</li><li>参数 <code>singular</code>：单数形式。</li><li>参数 <code>plural</code>：复数形式；为空时自动加 s。</li><li>返回：合适的形式。</li></ul>
+<h2 id="extension-utility-lfucacheh">Extension/Utility/LfuCache.h</h2>
+<h4 id="lfucache类型"><code>LfuCache</code>（类型）</h4>
+<pre><code class="language-cpp">class LfuCache final {</code></pre>
+<p>最不经常使用缓存（同频次内 LRU）。</p>
+<h4 id="lfucacheevictionhandler别名"><code>LfuCache::EvictionHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using EvictionHandler = void (*)(const TKey&amp;, const TValue&amp;)</code></pre>
+<p>淘汰回调：键值被移出缓存时调用。</p>
+<h4 id="lfucachelfucache方法"><code>LfuCache::LfuCache</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LfuCache(SizeType maxEntries = 0) : capacity(maxEntries)</code></pre>
+<p>构造 LFU 缓存；maxEntries 为 0 表示不限制容量。</p>
+<h4 id="lfucachelfucache方法"><code>LfuCache::LfuCache</code>（方法）</h4>
+<pre><code class="language-cpp">LfuCache(const LfuCache&amp;)</code></pre>
+<p>拷贝构造（禁止）。</p>
+<h4 id="lfucacheoperator方法"><code>LfuCache::operator</code>（方法）</h4>
+<pre><code class="language-cpp">LfuCache&amp; operator=(const LfuCache&amp;)</code></pre>
+<p>拷贝赋值（禁止）。</p>
+<h4 id="lfucachelfucache方法"><code>LfuCache::~LfuCache</code>（方法）</h4>
+<pre><code class="language-cpp">~LfuCache()</code></pre>
+<p>析构：释放全部节点。</p>
+<h4 id="lfucachecount方法"><code>LfuCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>当前条目数。</p>
+<h4 id="lfucacheisempty方法"><code>LfuCache::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否为空。</p>
+<h4 id="lfucachecapacity方法"><code>LfuCache::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>容量上限。</p>
+<h4 id="lfucachehitcount方法"><code>LfuCache::HitCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 HitCount() const noexcept</code></pre>
+<p>命中次数。</p>
+<h4 id="lfucachemisscount方法"><code>LfuCache::MissCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 MissCount() const noexcept</code></pre>
+<p>未命中次数。</p>
+<h4 id="lfucacheevictioncount方法"><code>LfuCache::EvictionCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 EvictionCount() const noexcept</code></pre>
+<p>淘汰次数。</p>
+<h4 id="lfucachesetevictionhandler方法"><code>LfuCache::SetEvictionHandler</code>（方法）</h4>
+<pre><code class="language-cpp">void SetEvictionHandler(EvictionHandler handler) noexcept</code></pre>
+<p>设置淘汰回调。</p>
+<h4 id="lfucachesetcapacity方法"><code>LfuCache::SetCapacity</code>（方法）</h4>
+<pre><code class="language-cpp">void SetCapacity(SizeType maxEntries)</code></pre>
+<p>调整容量；缩小时立即淘汰多余条目。</p>
+<h4 id="lfucachetryget方法"><code>LfuCache::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const TKey&amp; key, TValue&amp; out)</code></pre>
+<p>命中则写回并提频。</p>
+<h4 id="lfucachepeek方法"><code>LfuCache::Peek</code>（方法）</h4>
+<pre><code class="language-cpp">const TValue* Peek(const TKey&amp; key) const</code></pre>
+<p>只读访问，不影响频次与计数。</p>
+<h4 id="lfucachefrequency方法"><code>LfuCache::Frequency</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Frequency(const TKey&amp; key) const noexcept</code></pre>
+<p>键的当前访问频次；不存在返回 0。</p>
+<h4 id="lfucacheput方法"><code>LfuCache::Put</code>（方法）</h4>
+<pre><code class="language-cpp">void Put(const TKey&amp; key, const TValue&amp; value)</code></pre>
+<p>插入或更新键值（拷贝版本）。</p>
+<h4 id="lfucacheput方法"><code>LfuCache::Put</code>（方法）</h4>
+<pre><code class="language-cpp">void Put(TKey&amp;&amp; key, TValue&amp;&amp; value)</code></pre>
+<p>插入或更新键值（移动版本）。</p>
+<h4 id="lfucacheremove方法"><code>LfuCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const TKey&amp; key)</code></pre>
+<p>删除键并返回是否存在。</p>
+<h4 id="lfucacheclear方法"><code>LfuCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部条目并重置统计。</p>
+<h2 id="extension-utility-lrucacheh">Extension/Utility/LruCache.h</h2>
+<h4 id="lrucache类型"><code>LruCache</code>（类型）</h4>
+<pre><code class="language-cpp">class LruCache final {</code></pre>
+<p>线程不安全的 LRU 缓存：容量满时淘汰最久未使用项。</p>
+<h4 id="lrucachelrucache方法"><code>LruCache::LruCache</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LruCache(SizeType maxEntries) : capacity(maxEntries &lt; 1 ? 1u : maxEntries) , entryCount(0) , headNode(nullptr) , tailNode(nullptr) , index() , hitCount(0) , missCount(0) , onEvict(nullptr)</code></pre>
+<p>构造指定容量的缓存。</p>
+<ul><li>参数 <code>maxEntries</code>：容量上限；0 会被收成 1（容量 0 的缓存没有意义）。</li></ul>
+<h4 id="lrucachelrucache方法"><code>LruCache::~LruCache</code>（方法）</h4>
+<pre><code class="language-cpp">~LruCache() noexcept</code></pre>
+<p>析构并释放所有条目。</p>
+<h4 id="lrucachelrucache方法"><code>LruCache::LruCache</code>（方法）</h4>
+<pre><code class="language-cpp">LruCache(const LruCache&amp;)</code></pre>
+<p>不可拷贝（节点与索引的强所有权）。</p>
+<h4 id="lrucacheoperator方法"><code>LruCache::operator</code>（方法）</h4>
+<pre><code class="language-cpp">LruCache&amp; operator=(const LruCache&amp;)</code></pre>
+<p>不可拷贝赋值。</p>
+<h4 id="lrucachecount方法"><code>LruCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>查询当前条目数。</p>
+<ul><li>返回：条目数。</li></ul>
+<h4 id="lrucacheisempty方法"><code>LruCache::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>查询是否为空。</p>
+<ul><li>返回：为空时 true。</li></ul>
+<h4 id="lrucachecapacity方法"><code>LruCache::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>查询容量上限。</p>
+<ul><li>返回：容量上限。</li></ul>
+<h4 id="lrucachesetcapacity方法"><code>LruCache::SetCapacity</code>（方法）</h4>
+<pre><code class="language-cpp">void SetCapacity(SizeType maxEntries)</code></pre>
+<p>调整容量上限；缩小时立刻淘汰最旧条目。</p>
+<ul><li>参数 <code>maxEntries</code>：新容量；0 会被收成 1。</li></ul>
+<h4 id="lrucachesetevictionhandler方法"><code>LruCache::SetEvictionHandler</code>（方法）</h4>
+<pre><code class="language-cpp">void SetEvictionHandler(void (*handler)(const TKey&amp;, const TValue&amp;)) noexcept</code></pre>
+<p>设置淘汰回调；淘汰（含 Clear 与析构之外的缩容路径）时触发。</p>
+<ul><li>参数 <code>handler</code>：回调函数指针；传 nullptr 表示取消。</li></ul>
+<h4 id="lrucachetryget方法"><code>LruCache::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(const TKey&amp; key, TValue&amp; out)</code></pre>
+<p>读取并提序（命中 = 最新）。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>out</code>：输出值（拷贝）。</li><li>返回：命中时 true。</li></ul>
+<h4 id="lrucachepeek方法"><code>LruCache::Peek</code>（方法）</h4>
+<pre><code class="language-cpp">const TValue* Peek(const TKey&amp; key) const</code></pre>
+<p>只读查看，不影响顺序，也不计入命中 / 未命中。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>返回：指向值的指针；未命中返回 nullptr。</li></ul>
+<h4 id="lrucacheput方法"><code>LruCache::Put</code>（方法）</h4>
+<pre><code class="language-cpp">void Put(const TKey&amp; key, const TValue&amp; value)</code></pre>
+<p>插入或更新；新键且已满时先淘汰最旧条目。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：值。</li></ul>
+<h4 id="lrucacheput方法"><code>LruCache::Put</code>（方法）</h4>
+<pre><code class="language-cpp">void Put(TKey&amp;&amp; key, TValue&amp;&amp; value)</code></pre>
+<p>插入或更新（键与值都移动版）。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>参数 <code>value</code>：值。</li></ul>
+<h4 id="lrucacheremove方法"><code>LruCache::Remove</code>（方法）</h4>
+<pre><code class="language-cpp">bool Remove(const TKey&amp; key)</code></pre>
+<p>移除指定键。</p>
+<ul><li>参数 <code>key</code>：键。</li><li>返回：键存在时 true。</li></ul>
+<h4 id="lrucacheclear方法"><code>LruCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空全部条目（逐个走淘汰回调）。</p>
+<h4 id="lrucachehitcount方法"><code>LruCache::HitCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 HitCount() const noexcept</code></pre>
+<p>命中次数（自构造起累计）。</p>
+<ul><li>返回：命中次数。</li></ul>
+<h4 id="lrucachemisscount方法"><code>LruCache::MissCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 MissCount() const noexcept</code></pre>
+<p>未命中次数（自构造起累计）。</p>
+<ul><li>返回：未命中次数。</li></ul>
+<h2 id="extension-utility-moneyh">Extension/Utility/Money.h</h2>
+<h4 id="money类型"><code>Money</code>（类型）</h4>
+<pre><code class="language-cpp">class Money final {</code></pre>
+<p>带币种的货币金额。</p>
+<h4 id="moneymoney方法"><code>Money::Money</code>（方法）</h4>
+<pre><code class="language-cpp">Money()</code></pre>
+<p>构造零金额（空币种，不能参与运算）。</p>
+<h4 id="moneymoney方法"><code>Money::Money</code>（方法）</h4>
+<pre><code class="language-cpp">Money(Decimal amount, const String&amp; currency) : amount_(amount) , currency_(NormalizeCurrency(currency))</code></pre>
+<p>由金额与币种构造。</p>
+<ul><li>参数 <code>amount</code>：金额。</li><li>参数 <code>currency</code>：3 字母币种码。</li></ul>
+<h4 id="moneyminorunitdigits方法"><code>Money::MinorUnitDigits</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 MinorUnitDigits(const String&amp; code) noexcept</code></pre>
+<p>币种最小单位位数：JPY/KRW 等为 0，KWD/BHD 等为 3，其余为 2。</p>
+<ul><li>参数 <code>code</code>：币种码（大小写不敏感）。</li><li>返回：小数位数。</li></ul>
+<h4 id="moneynormalizecurrencyquiet方法"><code>Money::NormalizeCurrencyQuiet</code>（方法）</h4>
+<pre><code class="language-cpp">static String NormalizeCurrencyQuiet(const String&amp; code) noexcept</code></pre>
+<p>安静版币种规整（非法输入原样返回，供查询用）。</p>
+<ul><li>参数 <code>code</code>：原始币种码。</li><li>返回：大写币种码或原串。</li></ul>
+<h4 id="moneyfromminorunits方法"><code>Money::FromMinorUnits</code>（方法）</h4>
+<pre><code class="language-cpp">static Money FromMinorUnits(Int64 units, const String&amp; currency)</code></pre>
+<p>由最小单位（分/日元/第纳尔）构造金额。</p>
+<ul><li>参数 <code>units</code>：最小单位数量。</li><li>参数 <code>currency</code>：币种码。</li><li>返回：金额。</li></ul>
+<h4 id="moneyisvalidcurrency方法"><code>Money::IsValidCurrency</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidCurrency(const String&amp; code) noexcept</code></pre>
+<p>是否为有效币种码（3 个字母）。</p>
+<ul><li>参数 <code>code</code>：币种码。</li><li>返回：合法时 true。</li></ul>
+<h4 id="moneytryparse方法"><code>Money::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, Money&amp; result)</code></pre>
+<p>解析 "12.34 USD" / "USD 12.34" / "12.34USD" / "-5 EUR"。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>result</code>：输出金额。</li><li>返回：解析成功时 true。</li></ul>
+<h4 id="moneyamount方法"><code>Money::Amount</code>（方法）</h4>
+<pre><code class="language-cpp">const Decimal&amp; Amount() const noexcept</code></pre>
+<p>金额。</p>
+<ul><li>返回：Decimal 金额。</li></ul>
+<h4 id="moneycurrency方法"><code>Money::Currency</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Currency() const noexcept</code></pre>
+<p>币种码。</p>
+<ul><li>返回：3 字母币种。</li></ul>
+<h4 id="moneyiszero方法"><code>Money::IsZero</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsZero() const noexcept</code></pre>
+<p>金额是否为零。</p>
+<ul><li>返回：为零时 true。</li></ul>
+<h4 id="moneyroundtominorunits方法"><code>Money::RoundToMinorUnits</code>（方法）</h4>
+<pre><code class="language-cpp">Money RoundToMinorUnits( MidpointRounding mode = MidpointRounding::AwayFromZero) const</code></pre>
+<p>按币种最小单位四舍五入。</p>
+<ul><li>参数 <code>mode</code>：中点舍入方式，默认远离零。</li><li>返回：规整后的金额。</li></ul>
+<h4 id="moneytominorunits方法"><code>Money::ToMinorUnits</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 ToMinorUnits() const</code></pre>
+<p>转成最小单位的整数（不足一个单位的部分先四舍五入）。</p>
+<ul><li>返回：最小单位数量。</li></ul>
+<h4 id="moneytostring方法"><code>Money::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>"12.34 USD" 形式；固定到最小单位位数。</p>
+<ul><li>返回：文本表示。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Money operator+(const Money&amp; other) const</code></pre>
+<p>加法（币种必须一致）。</p>
+<ul><li>参数 <code>other</code>：另一个金额。</li><li>返回：和。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Money operator-(const Money&amp; other) const</code></pre>
+<p>减法（币种必须一致）。</p>
+<ul><li>参数 <code>other</code>：另一个金额。</li><li>返回：差。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Money operator-() const</code></pre>
+<p>取负。</p>
+<ul><li>返回：相反数。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Money operator*(const Decimal&amp; factor) const</code></pre>
+<p>乘系数。</p>
+<ul><li>参数 <code>factor</code>：系数。</li><li>返回：积。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Money operator/(const Decimal&amp; divisor) const</code></pre>
+<p>除系数；除数为零抛异常。</p>
+<ul><li>参数 <code>divisor</code>：除数。</li><li>返回：商。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const Money&amp; other) const noexcept</code></pre>
+<p>相等比较（币种一致且金额相等）。</p>
+<ul><li>参数 <code>other</code>：另一个金额。</li><li>返回：相等时 true。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const Money&amp; other) const noexcept</code></pre>
+<p>不等比较。</p>
+<ul><li>参数 <code>other</code>：另一个金额。</li><li>返回：不等时 true。</li></ul>
+<h4 id="moneyoperator方法"><code>Money::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator&lt;(const Money&amp; other) const</code></pre>
+<p>小于比较（币种必须一致）。</p>
+<ul><li>参数 <code>other</code>：另一个金额。</li><li>返回：更小时 true。</li></ul>
+<h4 id="moneyallocate方法"><code>Money::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Money&gt; Allocate( const Money&amp; total, const Collections::List&lt;Int32&gt;&amp; ratios)</code></pre>
+<p>按比例分摊金额：结果各项之和恒等于原金额（最小单位级守恒）， 余数按最大余数法分给前几份。</p>
+<ul><li>参数 <code>total</code>：待分摊金额。</li><li>参数 <code>ratios</code>：比例（正整数，长度 ≥ 1）。</li><li>返回：与 ratios 等长的分摊结果。</li></ul>
+<h4 id="moneyisalphacharacter方法"><code>Money::IsAlphaCharacter</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsAlphaCharacter(char character) noexcept</code></pre>
+<p>是否为 ASCII 字母。</p>
+<ul><li>参数 <code>character</code>：字符。</li><li>返回：是字母时 true。</li></ul>
+<h2 id="extension-utility-numberwordsh">Extension/Utility/NumberWords.h</h2>
+<h4 id="numberwords类型"><code>NumberWords</code>（类型）</h4>
+<pre><code class="language-cpp">class NumberWords final {</code></pre>
+<p>整数转文字。</p>
+<h4 id="numberwordstochinese方法"><code>NumberWords::ToChinese</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToChinese(Int64 value)</code></pre>
+<p>整数转中文小写。</p>
+<ul><li>参数 <code>value</code>：整数。</li><li>返回：中文数字。</li></ul>
+<h4 id="numberwordstochineseuppercents方法"><code>NumberWords::ToChineseUpperCents</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToChineseUpperCents(Int64 cents)</code></pre>
+<p>以分为单位的人民币大写金额。</p>
+<ul><li>参数 <code>cents</code>：金额（分），可为负。</li><li>返回：形如 壹佰贰拾叁元肆角伍分 的文本。</li></ul>
+<h4 id="numberwordstoenglish方法"><code>NumberWords::ToEnglish</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToEnglish(Int64 value)</code></pre>
+<p>整数转英文。</p>
+<ul><li>参数 <code>value</code>：整数。</li><li>返回：英文数字。</li></ul>
+<h2 id="extension-utility-paginationh">Extension/Utility/Pagination.h</h2>
+<h4 id="pagerequest类型"><code>PageRequest</code>（类型）</h4>
+<pre><code class="language-cpp">struct PageRequest {</code></pre>
+<p>分页请求（偏移 + 上限）。</p>
+<h4 id="pagerequestoffset字段"><code>PageRequest::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Offset</code></pre>
+<p>起始偏移（0 起）。</p>
+<h4 id="pagerequestlimit字段"><code>PageRequest::Limit</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Limit = 20</code></pre>
+<p>本页上限。</p>
+<h4 id="pagerequestpagerequest方法"><code>PageRequest::PageRequest</code>（方法）</h4>
+<pre><code class="language-cpp">PageRequest()</code></pre>
+<p>默认构造：第 1 页、每页 20 条。</p>
+<h4 id="pagerequestpagerequest方法"><code>PageRequest::PageRequest</code>（方法）</h4>
+<pre><code class="language-cpp">PageRequest(SizeType offset, SizeType limit) : Offset(offset) , Limit(limit)</code></pre>
+<p>直接指定偏移与上限。</p>
+<ul><li>参数 <code>offset</code>：起始偏移。</li><li>参数 <code>limit</code>：本页上限。</li></ul>
+<h4 id="pagerequestfrompage方法"><code>PageRequest::FromPage</code>（方法）</h4>
+<pre><code class="language-cpp">static PageRequest FromPage(SizeType page, SizeType pageSize, SizeType maxPageSize = 500)</code></pre>
+<p>由 1 起算的页码构造。</p>
+<ul><li>参数 <code>page</code>：页码，从 1 开始。</li><li>参数 <code>pageSize</code>：每页条数。</li><li>参数 <code>maxPageSize</code>：每页上限保护值。</li><li>返回：分页请求。</li></ul>
+<h4 id="pagerequestcreate方法"><code>PageRequest::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static PageRequest Create(SizeType offset, SizeType limit)</code></pre>
+<p>由偏移与上限构造（同构造函数，便于链式书写）。</p>
+<ul><li>参数 <code>offset</code>：起始偏移。</li><li>参数 <code>limit</code>：本页上限。</li><li>返回：分页请求。</li></ul>
+<h4 id="pagerequestpagenumber方法"><code>PageRequest::PageNumber</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PageNumber() const noexcept</code></pre>
+<p>当前页码（1 起；Limit 为 0 时按 1 处理）。</p>
+<ul><li>返回：页码。</li></ul>
+<h4 id="pagerequestend方法"><code>PageRequest::End</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType End() const noexcept</code></pre>
+<p>本页结束位置（不含）。</p>
+<ul><li>返回：Offset + Limit。</li></ul>
+<h4 id="pagerequestclamp方法"><code>PageRequest::Clamp</code>（方法）</h4>
+<pre><code class="language-cpp">PageRequest Clamp(SizeType total, SizeType maxLimit = 500) const noexcept</code></pre>
+<p>把不可信入参收进合法区间：Limit ∈ [1, maxLimit]，Offset 不超过 total。</p>
+<ul><li>参数 <code>total</code>：数据总数。</li><li>参数 <code>maxLimit</code>：每页上限保护值。</li><li>返回：规整后的请求。</li></ul>
+<h4 id="pageresult类型"><code>PageResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct PageResult {</code></pre>
+<p>一页数据及其元信息。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="pageresultitems字段"><code>PageResult::Items</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;T&gt; Items</code></pre>
+<p>本页元素。</p>
+<h4 id="pageresulttotal字段"><code>PageResult::Total</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Total</code></pre>
+<p>总条数。</p>
+<h4 id="pageresultoffset字段"><code>PageResult::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Offset</code></pre>
+<p>本页起始偏移。</p>
+<h4 id="pageresultlimit字段"><code>PageResult::Limit</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Limit</code></pre>
+<p>本页上限。</p>
+<h4 id="pageresultpagecount方法"><code>PageResult::PageCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PageCount() const noexcept</code></pre>
+<p>总页数（Limit 为 0 时返回 0）。</p>
+<ul><li>返回：页数。</li></ul>
+<h4 id="pageresulthasnext方法"><code>PageResult::HasNext</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasNext() const noexcept</code></pre>
+<p>是否还有下一页。</p>
+<ul><li>返回：存在下一页时 true。</li></ul>
+<h4 id="pageresulthasprevious方法"><code>PageResult::HasPrevious</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasPrevious() const noexcept</code></pre>
+<p>是否有上一页。</p>
+<ul><li>返回：Offset 大于 0 时 true。</li></ul>
+<h4 id="pageresultpagenumber方法"><code>PageResult::PageNumber</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PageNumber() const noexcept</code></pre>
+<p>当前页码（1 起）。</p>
+<ul><li>返回：页码。</li></ul>
+<h4 id="page方法"><code>Page</code>（方法）</h4>
+<pre><code class="language-cpp">PageResult&lt;T&gt; Page(const Collections::List&lt;T&gt;&amp; source, const PageRequest&amp; request)</code></pre>
+<p>把整表按请求切页。</p>
+<ul><li>参数 <code>source</code>：全量数据。</li><li>参数 <code>request</code>：分页请求（内部会 Clamp）。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：本页结果。</li></ul>
+<h4 id="cursorcodec类型"><code>CursorCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class CursorCodec final {</code></pre>
+<p>不透明游标编解码（"v1.&lt;offset hex&gt;.&lt;checksum&gt;"）。</p>
+<h4 id="cursorcodecencode方法"><code>CursorCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(SizeType offset)</code></pre>
+<p>把偏移编码成游标。</p>
+<ul><li>参数 <code>offset</code>：起始偏移。</li><li>返回：游标串。</li></ul>
+<h4 id="cursorcodectrydecode方法"><code>CursorCodec::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const String&amp; cursor, SizeType&amp; offset)</code></pre>
+<p>解析游标；校验和不匹配或格式非法时返回 false。</p>
+<ul><li>参数 <code>cursor</code>：游标串。</li><li>参数 <code>offset</code>：输出：起始偏移。</li><li>返回：解析成功时 true。</li></ul>
+<h2 id="extension-utility-retrypolicyh">Extension/Utility/RetryPolicy.h</h2>
+<h4 id="retryoptions类型"><code>RetryOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct RetryOptions {</code></pre>
+<p>重试策略参数。</p>
+<h4 id="retryoptionsmaxattempts字段"><code>RetryOptions::MaxAttempts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxAttempts = 3</code></pre>
+<p>最大尝试次数（含第一次），至少 1。</p>
+<h4 id="retryoptionsinitialdelayms字段"><code>RetryOptions::InitialDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 InitialDelayMs = 100</code></pre>
+<p>第一次失败后的等待毫秒数。</p>
+<h4 id="retryoptionsbackofffactor字段"><code>RetryOptions::BackoffFactor</code>（字段）</h4>
+<pre><code class="language-cpp">double BackoffFactor = 2.0</code></pre>
+<p>每次退避的倍率，必须 &gt;= 1。</p>
+<h4 id="retryoptionsmaxdelayms字段"><code>RetryOptions::MaxDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 MaxDelayMs = 30000</code></pre>
+<p>单次等待上限（毫秒）。</p>
+<h4 id="retryoptionsjitterratio字段"><code>RetryOptions::JitterRatio</code>（字段）</h4>
+<pre><code class="language-cpp">double JitterRatio = 0.0</code></pre>
+<p>抖动比例，范围 [0,1]；0 表示不抖动。</p>
+<h4 id="retryoutcome类型"><code>RetryOutcome</code>（类型）</h4>
+<pre><code class="language-cpp">struct RetryOutcome {</code></pre>
+<p>一次 Execute 的结果。</p>
+<h4 id="retryoutcomesucceeded字段"><code>RetryOutcome::Succeeded</code>（字段）</h4>
+<pre><code class="language-cpp">bool Succeeded = false</code></pre>
+<p>最终是否成功。</p>
+<h4 id="retryoutcomeattempts字段"><code>RetryOutcome::Attempts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Attempts</code></pre>
+<p>实际尝试次数。</p>
+<h4 id="retryoutcometotaldelayms字段"><code>RetryOutcome::TotalDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 TotalDelayMs</code></pre>
+<p>累计等待毫秒数（注入假时钟时是逻辑值）。</p>
+<h4 id="retryoutcomelasterror字段"><code>RetryOutcome::LastError</code>（字段）</h4>
+<pre><code class="language-cpp">String LastError</code></pre>
+<p>最后一次失败的描述（无异常时为空）。</p>
+<h4 id="retrypolicy类型"><code>RetryPolicy</code>（类型）</h4>
+<pre><code class="language-cpp">class RetryPolicy final {</code></pre>
+<p>指数退避重试策略。</p>
+<h4 id="retrypolicyretrypolicy方法"><code>RetryPolicy::RetryPolicy</code>（方法）</h4>
+<pre><code class="language-cpp">explicit RetryPolicy(RetryOptions options = RetryOptions()) : options_(options)</code></pre>
+<p>用给定参数构造策略；非法参数会被夹到合法范围。</p>
+<ul><li>参数 <code>options</code>：策略参数。</li></ul>
+<h4 id="retrypolicysetsleeper方法"><code>RetryPolicy::SetSleeper</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSleeper(Delegate&lt;void(UInt64)&gt; sleeper)</code></pre>
+<p>注入睡眠实现（测试里传一个只累加计数的 lambda）。</p>
+<ul><li>参数 <code>sleeper</code>：接收毫秒数的回调；传空则恢复默认睡眠。</li></ul>
+<h4 id="retrypolicysetrandomsource方法"><code>RetryPolicy::SetRandomSource</code>（方法）</h4>
+<pre><code class="language-cpp">void SetRandomSource(Delegate&lt;double()&gt; random)</code></pre>
+<p>注入随机源（测试里传固定值可去掉抖动影响）。</p>
+<ul><li>参数 <code>random</code>：返回 [0,1) 的回调；传空则恢复默认。</li></ul>
+<h4 id="retrypolicyoptions方法"><code>RetryPolicy::Options</code>（方法）</h4>
+<pre><code class="language-cpp">RetryOptions Options() const noexcept</code></pre>
+<p>查询当前参数。</p>
+<ul><li>返回：参数副本。</li></ul>
+<h4 id="retrypolicydelayfor方法"><code>RetryPolicy::DelayFor</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 DelayFor(UInt32 attempt) const</code></pre>
+<p>计算第 attempt 次失败之后的等待毫秒数（attempt 从 1 开始）。</p>
+<ul><li>参数 <code>attempt</code>：失败序号。</li><li>返回：等待毫秒数。</li></ul>
+<h4 id="retrypolicyexecute方法"><code>RetryPolicy::Execute</code>（方法）</h4>
+<pre><code class="language-cpp">RetryOutcome Execute(Operation&amp;&amp; operation) const</code></pre>
+<p>执行操作，失败时按策略重试。</p>
+<ul><li>参数 <code>operation</code>：返回 bool 或 void 的可调用对象。</li><li>返回：执行结果（含尝试次数与累计等待）。</li></ul>
+<h2 id="extension-utility-scopeguardh">Extension/Utility/ScopeGuard.h</h2>
+<h4 id="scopeguard类型"><code>ScopeGuard</code>（类型）</h4>
+<pre><code class="language-cpp">class ScopeGuard final {</code></pre>
+<p>作用域退出守卫；析构时执行且仅执行一次回调。</p>
+<ul><li>类型参数 <code>TAction</code>：无参可调用对象类型。</li></ul>
+<h4 id="scopeguardscopeguard方法"><code>ScopeGuard::ScopeGuard</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ScopeGuard(TAction action) : action_(std::move(action)) , active_(true)</code></pre>
+<p>用回调构造守卫。</p>
+<ul><li>参数 <code>action</code>：退出作用域时要执行的动作。</li></ul>
+<h4 id="scopeguardscopeguard方法"><code>ScopeGuard::~ScopeGuard</code>（方法）</h4>
+<pre><code class="language-cpp">~ScopeGuard()</code></pre>
+<p>析构时执行回调（若未被撤销）。</p>
+<h4 id="scopeguardscopeguard方法"><code>ScopeGuard::ScopeGuard</code>（方法）</h4>
+<pre><code class="language-cpp">ScopeGuard(const ScopeGuard&amp;)</code></pre>
+<p>禁止拷贝构造：回调的所有权不可复制。</p>
+<h4 id="scopeguardoperator方法"><code>ScopeGuard::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ScopeGuard&amp; operator=(const ScopeGuard&amp;)</code></pre>
+<p>禁止拷贝赋值：回调的所有权不可复制。</p>
+<h4 id="scopeguardscopeguard方法"><code>ScopeGuard::ScopeGuard</code>（方法）</h4>
+<pre><code class="language-cpp">ScopeGuard(ScopeGuard&amp;&amp; other) noexcept(std::is_nothrow_move_constructible_v&lt;TAction&gt;) : action_(std::move(other.action_)) , active_(other.active_)</code></pre>
+<p>移动构造；源对象被撤销，回调的所有权转移给新对象。</p>
+<ul><li>参数 <code>other</code>：被移动的守卫。</li></ul>
+<h4 id="scopeguarddismiss方法"><code>ScopeGuard::Dismiss</code>（方法）</h4>
+<pre><code class="language-cpp">void Dismiss() noexcept</code></pre>
+<p>撤销回调；之后析构不再执行任何动作。</p>
+<h4 id="scopeguardisactive方法"><code>ScopeGuard::IsActive</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsActive() const noexcept</code></pre>
+<p>查询守卫是否仍会在析构时执行。</p>
+<ul><li>返回：仍激活时返回 true。</li></ul>
+<h4 id="makescopeguard方法"><code>MakeScopeGuard</code>（方法）</h4>
+<pre><code class="language-cpp">ScopeGuard&lt;std::decay_t&lt;TAction&gt;&gt; MakeScopeGuard(TAction&amp;&amp; action)</code></pre>
+<p>创建作用域退出守卫。</p>
+<ul><li>参数 <code>action</code>：退出作用域时要执行的动作。</li><li>返回：作用域守卫；必须用变量接住，否则回调会在语句结束时立刻执行。</li></ul>
+<h2 id="extension-utility-semanticversionh">Extension/Utility/SemanticVersion.h</h2>
+<h4 id="semanticversion类型"><code>SemanticVersion</code>（类型）</h4>
+<pre><code class="language-cpp">struct SemanticVersion final {</code></pre>
+<p>语义化版本号（major.minor.patch[-prerelease][+build]）。</p>
+<h4 id="semanticversionmajor字段"><code>SemanticVersion::Major</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Major</code></pre>
+<p>主版本号。</p>
+<h4 id="semanticversionminor字段"><code>SemanticVersion::Minor</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Minor</code></pre>
+<p>次版本号。</p>
+<h4 id="semanticversionpatch字段"><code>SemanticVersion::Patch</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Patch</code></pre>
+<p>修订号。</p>
+<h4 id="semanticversionprerelease字段"><code>SemanticVersion::Prerelease</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Prerelease</code></pre>
+<p>预发布标识（"-" 之后、"+" 之前，按 "." 分隔）。</p>
+<h4 id="semanticversionbuild字段"><code>SemanticVersion::Build</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Build</code></pre>
+<p>构建元数据（"+" 之后，按 "." 分隔；不参与比较）。</p>
+<h4 id="semanticversionsemanticversion方法"><code>SemanticVersion::SemanticVersion</code>（方法）</h4>
+<pre><code class="language-cpp">SemanticVersion()</code></pre>
+<p>构造 0.0.0 版本。</p>
+<h4 id="semanticversionsemanticversion方法"><code>SemanticVersion::SemanticVersion</code>（方法）</h4>
+<pre><code class="language-cpp">SemanticVersion(UInt32 major, UInt32 minor, UInt32 patch) : Major(major) , Minor(minor) , Patch(patch)</code></pre>
+<p>按主 / 次 / 修订号构造。</p>
+<ul><li>参数 <code>major</code>：主版本号。</li><li>参数 <code>minor</code>：次版本号。</li><li>参数 <code>patch</code>：修订号。</li></ul>
+<h4 id="semanticversionisprerelease方法"><code>SemanticVersion::IsPrerelease</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsPrerelease() const noexcept</code></pre>
+<p>判断是否为预发布版本。</p>
+<ul><li>返回：带预发布标识时 true。</li></ul>
+<h4 id="semanticversiontryparse方法"><code>SemanticVersion::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(StringView text, SemanticVersion&amp; result)</code></pre>
+<p>解析 semver 2.0.0 文本。</p>
+<ul><li>参数 <code>text</code>：版本文本；两端可以有空白。</li><li>参数 <code>result</code>：解析结果（成功时覆写）。</li><li>返回：解析成功时 true；失败时 result 保持不变。</li></ul>
+<h4 id="semanticversiontostring方法"><code>SemanticVersion::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>格式化为 "major.minor.patch[-pre][+build]"。</p>
+<ul><li>返回：规范文本。</li></ul>
+<h4 id="semanticversioncompare方法"><code>SemanticVersion::Compare</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Compare(const SemanticVersion&amp; left, const SemanticVersion&amp; right)</code></pre>
+<p>按 semver 优先级比较（构建元数据不参与）。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：小于 0 / 等于 0 / 大于 0。</li></ul>
+<h4 id="semanticversionoperator方法"><code>SemanticVersion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator&lt;(const SemanticVersion&amp; other) const</code></pre>
+<p>优先级小于比较。</p>
+<ul><li>参数 <code>other</code>：右操作数。</li><li>返回：自身优先级更低时 true。</li></ul>
+<h4 id="semanticversionoperator方法"><code>SemanticVersion::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const SemanticVersion&amp; other) const</code></pre>
+<p>优先级相等比较（忽略构建元数据）。</p>
+<ul><li>参数 <code>other</code>：右操作数。</li><li>返回：优先级相同时 true。</li></ul>
+<h2 id="extension-utility-signalh">Extension/Utility/Signal.h</h2>
+<h4 id="subscription类型"><code>Subscription</code>（类型）</h4>
+<pre><code class="language-cpp">class Subscription final {</code></pre>
+<p>RAII 订阅令牌。</p>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription()</code></pre>
+<p>构造空令牌。</p>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Subscription(Delegate&lt;void()&gt; action) : disconnect_(std::move(action))</code></pre>
+<p>由断连动作构造令牌。</p>
+<ul><li>参数 <code>action</code>：断连动作。</li></ul>
+<h4 id="subscriptionsubscription方法"><code>Subscription::~Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">~Subscription()</code></pre>
+<p>析构时自动断连。</p>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription(Subscription&amp;&amp; other) noexcept</code></pre>
+<p>移动构造。</p>
+<ul><li>参数 <code>other</code>：源令牌。</li></ul>
+<h4 id="subscriptionoperator方法"><code>Subscription::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription&amp; operator=(Subscription&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值（先断开当前连接）。</p>
+<ul><li>参数 <code>other</code>：源令牌。</li><li>返回：自身引用。</li></ul>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription(const Subscription&amp;)</code></pre>
+<p>禁止拷贝。</p>
+<h4 id="subscriptionoperator方法"><code>Subscription::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription&amp; operator=(const Subscription&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="subscriptionisconnected方法"><code>Subscription::IsConnected</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsConnected() const noexcept</code></pre>
+<p>是否仍保持连接。</p>
+<ul><li>返回：已连接时 true。</li></ul>
+<h4 id="subscriptiondisconnect方法"><code>Subscription::Disconnect</code>（方法）</h4>
+<pre><code class="language-cpp">void Disconnect() noexcept</code></pre>
+<p>主动断连（幂等）。</p>
+<h4 id="signal类型"><code>Signal</code>（类型）</h4>
+<pre><code class="language-cpp">class Signal final {</code></pre>
+<p>类型化信号。</p>
+<ul><li>类型参数 <code>Args</code>：回调参数类型。</li></ul>
+<h4 id="signalhandler别名"><code>Signal::Handler</code>（别名）</h4>
+<pre><code class="language-cpp">using Handler = Delegate&lt;void(Args...)&gt;</code></pre>
+<p>回调函数类型。</p>
+<h4 id="signalsignal方法"><code>Signal::Signal</code>（方法）</h4>
+<pre><code class="language-cpp">Signal()</code></pre>
+<p>构造空信号。</p>
+<h4 id="signalsignal方法"><code>Signal::Signal</code>（方法）</h4>
+<pre><code class="language-cpp">Signal(const Signal&amp;)</code></pre>
+<p>禁止拷贝（回调按对象身份注册）。</p>
+<h4 id="signaloperator方法"><code>Signal::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Signal&amp; operator=(const Signal&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="signalsubscribe方法"><code>Signal::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Subscribe(Handler handler)</code></pre>
+<p>订阅并返回编号。</p>
+<ul><li>参数 <code>handler</code>：回调函数。</li><li>返回：订阅编号。</li></ul>
+<h4 id="signalconnect方法"><code>Signal::Connect</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Connect(Handler handler)</code></pre>
+<p>订阅并返回 RAII 令牌。</p>
+<ul><li>参数 <code>handler</code>：回调函数。</li><li>返回：订阅令牌。</li></ul>
+<h4 id="signalunsubscribe方法"><code>Signal::Unsubscribe</code>（方法）</h4>
+<pre><code class="language-cpp">bool Unsubscribe(UInt64 id) noexcept</code></pre>
+<p>按编号退订。</p>
+<ul><li>参数 <code>id</code>：订阅编号。</li><li>返回：找到并退订时 true。</li></ul>
+<h4 id="signalsubscribercount方法"><code>Signal::SubscriberCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SubscriberCount() const noexcept</code></pre>
+<p>活跃订阅数。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="signalemit方法"><code>Signal::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(Args... args) const</code></pre>
+<p>同步触发所有活跃回调（使用快照）。</p>
+<ul><li>参数 <code>args</code>：回调参数。</li></ul>
+<h4 id="signalclear方法"><code>Signal::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空所有订阅。</p>
+<h4 id="eventbus类型"><code>EventBus</code>（类型）</h4>
+<pre><code class="language-cpp">class EventBus final {</code></pre>
+<p>按主题与负载类型分发的事件总线。</p>
+<h4 id="eventbuseventbus方法"><code>EventBus::EventBus</code>（方法）</h4>
+<pre><code class="language-cpp">EventBus()</code></pre>
+<p>构造空总线。</p>
+<h4 id="eventbuseventbus方法"><code>EventBus::EventBus</code>（方法）</h4>
+<pre><code class="language-cpp">EventBus(const EventBus&amp;)</code></pre>
+<p>禁止拷贝。</p>
+<h4 id="eventbusoperator方法"><code>EventBus::operator</code>（方法）</h4>
+<pre><code class="language-cpp">EventBus&amp; operator=(const EventBus&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="eventbussubscribe方法"><code>EventBus::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(const String&amp; topic, Delegate&lt;void(const T&amp;)&gt; handler)</code></pre>
+<p>订阅某主题上类型为 T 的事件。</p>
+<ul><li>参数 <code>topic</code>：主题。</li><li>参数 <code>handler</code>：回调。</li><li>类型参数 <code>T</code>：负载类型。</li><li>返回：RAII 订阅令牌；回调为空时返回空令牌。</li></ul>
+<h4 id="eventbusunsubscribe方法"><code>EventBus::Unsubscribe</code>（方法）</h4>
+<pre><code class="language-cpp">bool Unsubscribe(UInt64 id) noexcept</code></pre>
+<p>按编号退订。</p>
+<ul><li>参数 <code>id</code>：订阅编号。</li><li>返回：找到并退订时 true。</li></ul>
+<h4 id="eventbuspublish方法"><code>EventBus::Publish</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Publish(const String&amp; topic, const T&amp; payload) const</code></pre>
+<p>向某主题发布类型为 T 的事件。</p>
+<ul><li>参数 <code>topic</code>：主题。</li><li>参数 <code>payload</code>：负载。</li><li>类型参数 <code>T</code>：负载类型。</li><li>返回：被调用的订阅者数量。</li></ul>
+<h4 id="eventbussubscribercount方法"><code>EventBus::SubscriberCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SubscriberCount() const noexcept</code></pre>
+<p>活跃订阅数。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="eventbusclear方法"><code>EventBus::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空所有订阅。</p>
+<h2 id="extension-utility-statemachineh">Extension/Utility/StateMachine.h</h2>
+<h4 id="statemachine类型"><code>StateMachine</code>（类型）</h4>
+<pre><code class="language-cpp">class StateMachine final {</code></pre>
+<p>有限状态机。</p>
+<ul><li>类型参数 <code>TState</code>：状态类型。</li><li>类型参数 <code>TEvent</code>：事件类型。</li></ul>
+<h4 id="statemachineguard别名"><code>StateMachine::Guard</code>（别名）</h4>
+<pre><code class="language-cpp">using Guard = Delegate&lt;bool()&gt;</code></pre>
+<p>守卫：返回 true 才允许转移。</p>
+<h4 id="statemachineaction别名"><code>StateMachine::Action</code>（别名）</h4>
+<pre><code class="language-cpp">using Action = Delegate&lt;void()&gt;</code></pre>
+<p>转移动作。</p>
+<h4 id="statemachinestatemachine方法"><code>StateMachine::StateMachine</code>（方法）</h4>
+<pre><code class="language-cpp">explicit StateMachine(const TState&amp; initial) : state_(initial)</code></pre>
+<p>以初始状态构造。</p>
+<ul><li>参数 <code>initial</code>：初始状态。</li></ul>
+<h4 id="statemachineaddtransition方法"><code>StateMachine::AddTransition</code>（方法）</h4>
+<pre><code class="language-cpp">void AddTransition(const TState&amp; from, const TEvent&amp; event, const TState&amp; to, Guard guard = Guard(), Action action = Action())</code></pre>
+<p>添加转移。</p>
+<ul><li>参数 <code>from</code>：起始状态。</li><li>参数 <code>event</code>：触发事件。</li><li>参数 <code>to</code>：目标状态。</li><li>参数 <code>guard</code>：守卫（可空）。</li><li>参数 <code>action</code>：动作（可空）。</li></ul>
+<h4 id="statemachinestate方法"><code>StateMachine::State</code>（方法）</h4>
+<pre><code class="language-cpp">const TState&amp; State() const noexcept</code></pre>
+<p>当前状态。</p>
+<ul><li>返回：状态引用。</li></ul>
+<h4 id="statemachinetransitioncount方法"><code>StateMachine::TransitionCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TransitionCount() const noexcept</code></pre>
+<p>转移表大小。</p>
+<ul><li>返回：转移数。</li></ul>
+<h4 id="statemachinecanfire方法"><code>StateMachine::CanFire</code>（方法）</h4>
+<pre><code class="language-cpp">bool CanFire(const TEvent&amp; event) const</code></pre>
+<p>当前事件是否会引发转移（不执行动作）。</p>
+<ul><li>参数 <code>event</code>：事件。</li><li>返回：可转移时 true。</li></ul>
+<h4 id="statemachinefire方法"><code>StateMachine::Fire</code>（方法）</h4>
+<pre><code class="language-cpp">bool Fire(const TEvent&amp; event)</code></pre>
+<p>触发事件。</p>
+<ul><li>参数 <code>event</code>：事件。</li><li>返回：发生转移时 true。</li></ul>
+<h4 id="statemachinereset方法"><code>StateMachine::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(const TState&amp; state)</code></pre>
+<p>强制重置状态（不执行动作）。</p>
+<ul><li>参数 <code>state</code>：新状态。</li></ul>
+<h4 id="statemachinecleartransitions方法"><code>StateMachine::ClearTransitions</code>（方法）</h4>
+<pre><code class="language-cpp">void ClearTransitions() noexcept</code></pre>
+<p>清空转移表（保留当前状态）。</p>
+<h2 id="extension-utility-texttableh">Extension/Utility/TextTable.h</h2>
+<h4 id="textalign类型"><code>TextAlign</code>（类型）</h4>
+<pre><code class="language-cpp">enum class TextAlign : UInt8 {</code></pre>
+<p>单元格对齐方式。</p>
+<h4 id="left枚举值"><code>Left</code>（枚举值）</h4>
+<pre><code class="language-cpp">Left = 0</code></pre>
+<p>左对齐。</p>
+<h4 id="right枚举值"><code>Right</code>（枚举值）</h4>
+<pre><code class="language-cpp">Right = 1</code></pre>
+<p>右对齐。</p>
+<h4 id="center枚举值"><code>Center</code>（枚举值）</h4>
+<pre><code class="language-cpp">Center = 2</code></pre>
+<p>居中对齐。</p>
+<h4 id="texttablecolumn类型"><code>TextTableColumn</code>（类型）</h4>
+<pre><code class="language-cpp">struct TextTableColumn {</code></pre>
+<p>表格列定义。</p>
+<h4 id="texttablecolumnheader字段"><code>TextTableColumn::Header</code>（字段）</h4>
+<pre><code class="language-cpp">String Header</code></pre>
+<p>表头文字。</p>
+<h4 id="texttablecolumnalignment字段"><code>TextTableColumn::Alignment</code>（字段）</h4>
+<pre><code class="language-cpp">TextAlign Alignment = TextAlign::Left</code></pre>
+<p>对齐方式。</p>
+<h4 id="iscontinuation方法"><code>IsContinuation</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsContinuation(char value) noexcept</code></pre>
+<p>判断 UTF-8 续字节。</p>
+<ul><li>参数 <code>value</code>：输入字节。</li><li>返回：是续字节时返回 true。</li></ul>
+<h4 id="displaywidth方法"><code>DisplayWidth</code>（方法）</h4>
+<pre><code class="language-cpp">inline SizeType DisplayWidth(const String&amp; text) noexcept</code></pre>
+<p>估算 UTF-8 文本的显示宽度（非 ASCII 码点按 2 列）。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：显示宽度。</li></ul>
+<h4 id="appendpadded方法"><code>AppendPadded</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendPadded(String&amp; target, const String&amp; text, SizeType width, TextAlign alignment)</code></pre>
+<p>按对齐方式把文本填充到指定显示宽度。</p>
+<ul><li>参数 <code>target</code>：输出缓冲。</li><li>参数 <code>text</code>：单元格文本。</li><li>参数 <code>width</code>：目标显示宽度。</li><li>参数 <code>alignment</code>：对齐方式。</li></ul>
+<h4 id="texttable类型"><code>TextTable</code>（类型）</h4>
+<pre><code class="language-cpp">class TextTable final {</code></pre>
+<p>文本表格构建器。</p>
+<h4 id="texttabletexttable方法"><code>TextTable::TextTable</code>（方法）</h4>
+<pre><code class="language-cpp">TextTable()</code></pre>
+<p>构造空表格。</p>
+<h4 id="texttableaddcolumn方法"><code>TextTable::AddColumn</code>（方法）</h4>
+<pre><code class="language-cpp">TextTable&amp; AddColumn(const String&amp; header, TextAlign alignment = TextAlign::Left)</code></pre>
+<p>追加一列。</p>
+<ul><li>参数 <code>header</code>：表头文字。</li><li>参数 <code>alignment</code>：列对齐方式。</li><li>返回：自身引用，便于链式调用。</li></ul>
+<h4 id="texttableaddrow方法"><code>TextTable::AddRow</code>（方法）</h4>
+<pre><code class="language-cpp">void AddRow(const Collections::List&lt;String&gt;&amp; cells)</code></pre>
+<p>追加一行；单元格不足时补空，多余时忽略。</p>
+<ul><li>参数 <code>cells</code>：单元格列表。</li></ul>
+<h4 id="texttablerender方法"><code>TextTable::Render</code>（方法）</h4>
+<pre><code class="language-cpp">String Render() const</code></pre>
+<p>渲染整个表格（含表头与分隔线）。</p>
+<ul><li>返回：多行文本。</li></ul>
+<h4 id="texttablecolumncount方法"><code>TextTable::ColumnCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ColumnCount() const noexcept</code></pre>
+<p>列数。</p>
+<ul><li>返回：列数。</li></ul>
+<h4 id="texttablerowcount方法"><code>TextTable::RowCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RowCount() const noexcept</code></pre>
+<p>数据行数（不含表头）。</p>
+<ul><li>返回：行数。</li></ul>
+<h4 id="texttableclear方法"><code>TextTable::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空所有行与列。</p>
+<h2 id="extension-utility-tokenbucketh">Extension/Utility/TokenBucket.h</h2>
+<h4 id="tokenbucket类型"><code>TokenBucket</code>（类型）</h4>
+<pre><code class="language-cpp">class TokenBucket final {</code></pre>
+<p>令牌桶限流器。</p>
+<h4 id="tokenbuckettokenbucket方法"><code>TokenBucket::TokenBucket</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TokenBucket(double capacity, double refillPerSecond) : capacity_(capacity &gt; 0.0 ? capacity : 1.0) , refillPerSecond_(refillPerSecond &gt; 0.0 ? refillPerSecond : 0.0) , tokens_(capacity &gt; 0.0 ? capacity : 1.0) , lastMilliseconds_(NowMilliseconds())</code></pre>
+<p>构造一个装满令牌的桶。</p>
+<ul><li>参数 <code>capacity</code>：桶容量（必须为正）。</li><li>参数 <code>refillPerSecond</code>：每秒补充的令牌数（非负）。</li></ul>
+<h4 id="tokenbucketnowmilliseconds方法"><code>TokenBucket::NowMilliseconds</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 NowMilliseconds() noexcept</code></pre>
+<p>取当前稳态时钟的毫秒值。</p>
+<ul><li>返回：毫秒数。</li></ul>
+<h4 id="tokenbucketrefill方法"><code>TokenBucket::Refill</code>（方法）</h4>
+<pre><code class="language-cpp">void Refill(UInt64 nowMs)</code></pre>
+<p>按给定时间补充令牌。</p>
+<ul><li>参数 <code>nowMs</code>：当前毫秒数（单调不减）。</li></ul>
+<h4 id="tokenbuckettryconsume方法"><code>TokenBucket::TryConsume</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryConsume(double amount, UInt64 nowMs)</code></pre>
+<p>尝试消费指定数量的令牌。</p>
+<ul><li>参数 <code>amount</code>：令牌数量。</li><li>参数 <code>nowMs</code>：当前毫秒数。</li><li>返回：令牌足够并已扣减时返回 true。</li></ul>
+<h4 id="tokenbuckettryconsume方法"><code>TokenBucket::TryConsume</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryConsume(double amount = 1.0)</code></pre>
+<p>用当前稳态时钟尝试消费令牌。</p>
+<ul><li>参数 <code>amount</code>：令牌数量。</li><li>返回：令牌足够并已扣减时返回 true。</li></ul>
+<h4 id="tokenbucketavailable方法"><code>TokenBucket::Available</code>（方法）</h4>
+<pre><code class="language-cpp">double Available(UInt64 nowMs)</code></pre>
+<p>查询当前可用令牌数（会先按时间补充）。</p>
+<ul><li>参数 <code>nowMs</code>：当前毫秒数。</li><li>返回：可用令牌数。</li></ul>
+<h4 id="tokenbucketcapacity方法"><code>TokenBucket::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">double Capacity() const noexcept</code></pre>
+<p>桶容量。</p>
+<ul><li>返回：容量。</li></ul>
+<h4 id="tokenbucketrefillrate方法"><code>TokenBucket::RefillRate</code>（方法）</h4>
+<pre><code class="language-cpp">double RefillRate() const noexcept</code></pre>
+<p>每秒补充速率。</p>
+<ul><li>返回：令牌/秒。</li></ul>
+<h4 id="tokenbucketreset方法"><code>TokenBucket::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(UInt64 nowMs)</code></pre>
+<p>把桶重新装满并重置时间基准。</p>
+<ul><li>参数 <code>nowMs</code>：新的时间基准。</li></ul>
+<h2 id="extension-utility-ulidh">Extension/Utility/Ulid.h</h2>
+<h4 id="alphabet方法"><code>Alphabet</code>（方法）</h4>
+<pre><code class="language-cpp">inline const char* Alphabet() noexcept</code></pre>
+<p>Crockford Base32 字母表。</p>
+<ul><li>返回：字母表常量指针。</li></ul>
+<h4 id="decodecharacter方法"><code>DecodeCharacter</code>（方法）</h4>
+<pre><code class="language-cpp">inline int DecodeCharacter(char value) noexcept</code></pre>
+<p>把一个 ULID 字符解码成 5 位值；非法字符返回 -1。</p>
+<ul><li>参数 <code>value</code>：输入字符。</li><li>返回：0..31 的值，或 -1。</li></ul>
+<h4 id="encode方法"><code>Encode</code>（方法）</h4>
+<pre><code class="language-cpp">inline void Encode(UInt64 timestampMs, const UInt8* randomness, char* output) noexcept</code></pre>
+<p>把 48 位时间戳与 80 位随机段编码成 26 个字符。</p>
+<ul><li>参数 <code>timestampMs</code>：Unix 毫秒时间戳（只用低 48 位）。</li><li>参数 <code>randomness</code>：10 字节随机段。</li><li>参数 <code>output</code>：至少 26 字节的输出缓冲。</li></ul>
+<h4 id="decode方法"><code>Decode</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Decode(const char* input, SizeType length, UInt8* bytes) noexcept</code></pre>
+<p>把 26 个 ULID 字符解码回 16 字节；同时校验高 2 位为 0。</p>
+<ul><li>参数 <code>input</code>：ULID 文本。</li><li>参数 <code>length</code>：文本长度。</li><li>参数 <code>bytes</code>：16 字节输出缓冲。</li><li>返回：合法时返回 true。</li></ul>
+<h4 id="timestamp方法"><code>Timestamp</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt64 Timestamp(const UInt8* bytes) noexcept</code></pre>
+<p>从解码后的 16 字节里取出 48 位时间戳。</p>
+<ul><li>参数 <code>bytes</code>：16 字节缓冲。</li><li>返回：Unix 毫秒时间戳。</li></ul>
+<h4 id="nowmilliseconds方法"><code>NowMilliseconds</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt64 NowMilliseconds() noexcept</code></pre>
+<p>取当前 Unix 毫秒时间戳。</p>
+<ul><li>返回：自 1970-01-01 起的毫秒数。</li></ul>
+<h4 id="ulid类型"><code>Ulid</code>（类型）</h4>
+<pre><code class="language-cpp">class Ulid final {</code></pre>
+<p>ULID 的编解码与生成。</p>
+<h4 id="ulidgenerate方法"><code>Ulid::Generate</code>（方法）</h4>
+<pre><code class="language-cpp">static String Generate()</code></pre>
+<p>生成一个新的 ULID（同毫秒内不保证有序）。</p>
+<ul><li>返回：26 字符 ULID。</li></ul>
+<h4 id="ulidfromparts方法"><code>Ulid::FromParts</code>（方法）</h4>
+<pre><code class="language-cpp">static String FromParts(UInt64 timestampMs, const UInt8* randomness)</code></pre>
+<p>用给定的时间戳与随机段编码（便于构造确定性测试向量）。</p>
+<ul><li>参数 <code>timestampMs</code>：Unix 毫秒时间戳。</li><li>参数 <code>randomness</code>：10 字节随机段。</li><li>返回：26 字符 ULID。</li></ul>
+<h4 id="ulidisvalid方法"><code>Ulid::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(const String&amp; text)</code></pre>
+<p>校验 ULID 文本是否合法（长度、字符集、高 2 位）。</p>
+<ul><li>参数 <code>text</code>：待校验文本。</li><li>返回：合法时返回 true。</li></ul>
+<h4 id="ulidtimestampmilliseconds方法"><code>Ulid::TimestampMilliseconds</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 TimestampMilliseconds(const String&amp; text)</code></pre>
+<p>从 ULID 中取出时间戳。</p>
+<ul><li>参数 <code>text</code>：ULID 文本。</li><li>返回：Unix 毫秒时间戳；非法文本返回 0。</li></ul>
+<h4 id="ulidtryparse方法"><code>Ulid::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, UInt64&amp; timestampMs, UInt8* rawBytes)</code></pre>
+<p>解析 ULID，同时取出时间戳与 16 字节原始位。</p>
+<ul><li>参数 <code>text</code>：ULID 文本。</li><li>参数 <code>timestampMs</code>：输出时间戳。</li><li>参数 <code>rawBytes</code>：输出 16 字节原始位。</li><li>返回：合法时返回 true。</li></ul>
+<h4 id="monotoniculidgenerator类型"><code>MonotonicUlidGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class MonotonicUlidGenerator final {</code></pre>
+<p>单调 ULID 生成器：同一毫秒内字典序严格递增。</p>
+<h4 id="monotoniculidgeneratornext方法"><code>MonotonicUlidGenerator::Next</code>（方法）</h4>
+<pre><code class="language-cpp">String Next()</code></pre>
+<p>生成下一个 ULID。</p>
+<ul><li>返回：26 字符 ULID，字典序不小于上一次结果。</li></ul>
+<h2 id="extension-utility-unitconverterh">Extension/Utility/UnitConverter.h</h2>
+<h4 id="unitdimension类型"><code>UnitDimension</code>（类型）</h4>
+<pre><code class="language-cpp">enum class UnitDimension : UInt8 {</code></pre>
+<p>量纲（同量纲之间才允许换算）。</p>
+<h4 id="unknown枚举值"><code>Unknown</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unknown</code></pre>
+<p>未知 / 单位不存在。</p>
+<h4 id="length枚举值"><code>Length</code>（枚举值）</h4>
+<pre><code class="language-cpp">Length</code></pre>
+<p>长度，基准 m。</p>
+<h4 id="mass枚举值"><code>Mass</code>（枚举值）</h4>
+<pre><code class="language-cpp">Mass</code></pre>
+<p>质量，基准 kg。</p>
+<h4 id="time枚举值"><code>Time</code>（枚举值）</h4>
+<pre><code class="language-cpp">Time</code></pre>
+<p>时间，基准 s。</p>
+<h4 id="temperature枚举值"><code>Temperature</code>（枚举值）</h4>
+<pre><code class="language-cpp">Temperature</code></pre>
+<p>温度，基准 K。</p>
+<h4 id="datasize枚举值"><code>DataSize</code>（枚举值）</h4>
+<pre><code class="language-cpp">DataSize</code></pre>
+<p>数据量，基准 B。</p>
+<h4 id="speed枚举值"><code>Speed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Speed</code></pre>
+<p>速度，基准 m/s。</p>
+<h4 id="angle枚举值"><code>Angle</code>（枚举值）</h4>
+<pre><code class="language-cpp">Angle</code></pre>
+<p>角度，基准 rad。</p>
+<h4 id="frequency枚举值"><code>Frequency</code>（枚举值）</h4>
+<pre><code class="language-cpp">Frequency</code></pre>
+<p>频率，基准 Hz。</p>
+<h4 id="unitconverter类型"><code>UnitConverter</code>（类型）</h4>
+<pre><code class="language-cpp">class UnitConverter final {</code></pre>
+<p>单位换算与量纲查询。</p>
+<h4 id="unitconverterunitconverter方法"><code>UnitConverter::UnitConverter</code>（方法）</h4>
+<pre><code class="language-cpp">UnitConverter()</code></pre>
+<p>构造（无状态，保留默认构造以统一风格）。</p>
+<h4 id="unitconvertertryconvert方法"><code>UnitConverter::TryConvert</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryConvert(Float64 value, const String&amp; from, const String&amp; to, Float64&amp; result)</code></pre>
+<p>换算带单位的数值。</p>
+<ul><li>参数 <code>value</code>：源数值。</li><li>参数 <code>from</code>：源单位名。</li><li>参数 <code>to</code>：目标单位名。</li><li>参数 <code>result</code>：成功时写入结果。</li><li>返回：单位已知、量纲相同且结果有限时 true。</li></ul>
+<h4 id="unitconverterarecompatible方法"><code>UnitConverter::AreCompatible</code>（方法）</h4>
+<pre><code class="language-cpp">static bool AreCompatible(const String&amp; left, const String&amp; right)</code></pre>
+<p>两个单位是否同量纲且都已知。</p>
+<ul><li>参数 <code>left</code>：单位名。</li><li>参数 <code>right</code>：单位名。</li><li>返回：可互换算时 true。</li></ul>
+<h4 id="unitconverterdimensionof方法"><code>UnitConverter::DimensionOf</code>（方法）</h4>
+<pre><code class="language-cpp">static UnitDimension DimensionOf(const String&amp; unit)</code></pre>
+<p>查询单位所属量纲。</p>
+<ul><li>参数 <code>unit</code>：单位名。</li><li>返回：量纲；未知单位返回 Unknown。</li></ul>
+<h4 id="unitconverterisknownunit方法"><code>UnitConverter::IsKnownUnit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsKnownUnit(const String&amp; unit)</code></pre>
+<p>单位是否可识别（含前缀组合）。</p>
+<ul><li>参数 <code>unit</code>：单位名。</li><li>返回：可识别时 true。</li></ul>
+<h4 id="unitconvertertrynormalize方法"><code>UnitConverter::TryNormalize</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryNormalize(const String&amp; unit, String&amp; canonical)</code></pre>
+<p>取单位的规范名（前缀组合会重建为前缀 + 基准规范名）。</p>
+<ul><li>参数 <code>unit</code>：单位名。</li><li>参数 <code>canonical</code>：成功时写入规范名。</li><li>返回：可识别时 true。</li></ul>
+<h4 id="unitconvertertryparsequantity方法"><code>UnitConverter::TryParseQuantity</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseQuantity(const String&amp; text, Float64&amp; value, String&amp; unit)</code></pre>
+<p>解析「数值 + 单位」文本，如 "12.5 km"。</p>
+<ul><li>参数 <code>text</code>：数量文本。</li><li>参数 <code>value</code>：成功时写入数值。</li><li>参数 <code>unit</code>：成功时写入单位名原文（已去首尾空白）。</li><li>返回：数值有限、单位可识别时 true。</li></ul>
+<h4 id="unitconverterunitsof方法"><code>UnitConverter::UnitsOf</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;String&gt; UnitsOf(UnitDimension dimension)</code></pre>
+<p>列出某量纲下显式定义的单位规范名（按字典序）。</p>
+<ul><li>参数 <code>dimension</code>：量纲。</li><li>返回：规范名列表。</li></ul>
+<h4 id="unitconverterbaseunit方法"><code>UnitConverter::BaseUnit</code>（方法）</h4>
+<pre><code class="language-cpp">static String BaseUnit(UnitDimension dimension)</code></pre>
+<p>量纲的基准单位规范名。</p>
+<ul><li>参数 <code>dimension</code>：量纲。</li><li>返回：基准单位名；Unknown 返回空串。</li></ul>
+<h4 id="unitconverterdimensionname方法"><code>UnitConverter::DimensionName</code>（方法）</h4>
+<pre><code class="language-cpp">static String DimensionName(UnitDimension dimension)</code></pre>
+<p>量纲的可读名称。</p>
+<ul><li>参数 <code>dimension</code>：量纲。</li><li>返回：名称。</li></ul>
+<h4 id="unitconverterunitcount方法"><code>UnitConverter::UnitCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType UnitCount()</code></pre>
+<p>显式定义的单位数量（不含前缀组合）。</p>
+<ul><li>返回：数量。</li></ul>
+<h2 id="extension-utility-uuidv7h">Extension/Utility/UuidV7.h</h2>
+<h4 id="uuidv7类型"><code>UuidV7</code>（类型）</h4>
+<pre><code class="language-cpp">class UuidV7 final {</code></pre>
+<p>UUIDv7 构造、解析与时间戳提取。</p>
+<h4 id="uuidv7uuidv7方法"><code>UuidV7::UuidV7</code>（方法）</h4>
+<pre><code class="language-cpp">UuidV7()</code></pre>
+<p>生成一个新的 UUIDv7。</p>
+<h4 id="uuidv7randamask字段"><code>UuidV7::RandAMask</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt16 RandAMask = 0x0FFFu</code></pre>
+<p>rand_a 有效位掩码（12 位）。</p>
+<h4 id="uuidv7currenttimestampmilliseconds方法"><code>UuidV7::CurrentTimestampMilliseconds</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 CurrentTimestampMilliseconds() noexcept</code></pre>
+<p>当前 Unix 毫秒时间戳。</p>
+<h4 id="uuidv7fromfields方法"><code>UuidV7::FromFields</code>（方法）</h4>
+<pre><code class="language-cpp">static Runtime::Guid FromFields(UInt64 unixTsMs, UInt16 randA, UInt64 randB) noexcept</code></pre>
+<p>由显式字段构造（用于测试向量与确定性重放）。</p>
+<ul><li>参数 <code>unixTsMs</code>：48 位 Unix 毫秒时间戳，超出部分被截断。</li><li>参数 <code>randA</code>：12 位 rand_a。</li><li>参数 <code>randB</code>：62 位 rand_b，超出部分被截断。</li></ul>
+<h4 id="uuidv7randoma方法"><code>UuidV7::RandomA</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 RandomA() noexcept</code></pre>
+<p>用系统 CSPRNG 生成随机段。</p>
+<h4 id="uuidv7randomb方法"><code>UuidV7::RandomB</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 RandomB() noexcept</code></pre>
+<p>用系统 CSPRNG 生成 62 位 rand_b。</p>
+<h4 id="uuidv7generate方法"><code>UuidV7::Generate</code>（方法）</h4>
+<pre><code class="language-cpp">static Runtime::Guid Generate()</code></pre>
+<p>以当前时间生成一个 UUIDv7。</p>
+<h4 id="uuidv7generateat方法"><code>UuidV7::GenerateAt</code>（方法）</h4>
+<pre><code class="language-cpp">static Runtime::Guid GenerateAt(UInt64 unixTsMs)</code></pre>
+<p>以指定时间戳生成一个 UUIDv7（随机段不保证同毫秒有序）。</p>
+<h4 id="uuidv7version方法"><code>UuidV7::Version</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Version(const Runtime::Guid&amp; id) noexcept</code></pre>
+<p>版本号（合法 UUIDv7 恒为 7）。</p>
+<h4 id="uuidv7variant方法"><code>UuidV7::Variant</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Variant(const Runtime::Guid&amp; id) noexcept</code></pre>
+<p>变体字段（合法 UUID 恒为 2，即 0b10）。</p>
+<h4 id="uuidv7isvalid方法"><code>UuidV7::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(const Runtime::Guid&amp; id) noexcept</code></pre>
+<p>是否为合法 UUIDv7（版本 7 + RFC 4122 变体）。</p>
+<h4 id="uuidv7timestampmilliseconds方法"><code>UuidV7::TimestampMilliseconds</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 TimestampMilliseconds(const Runtime::Guid&amp; id) noexcept</code></pre>
+<p>提取 48 位 Unix 毫秒时间戳（不校验版本）。</p>
+<h4 id="uuidv7tryparse方法"><code>UuidV7::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(StringView text, Runtime::Guid&amp; result, UInt64&amp; timestampMs)</code></pre>
+<p>解析文本，校验版本/变体，成功后输出 Guid 与时间戳。</p>
+<ul><li>参数 <code>text</code>：任意 Guid 支持的格式（D/N/B/P/X + 首尾空白）。</li><li>参数 <code>result</code>：解析结果。</li><li>参数 <code>timestampMs</code>：时间戳输出。</li><li>返回：格式合法且确为 UUIDv7 时 true；失败不修改 result。</li></ul>
+<h4 id="monotonicuuidv7generator类型"><code>MonotonicUuidV7Generator</code>（类型）</h4>
+<pre><code class="language-cpp">class MonotonicUuidV7Generator final {</code></pre>
+<p>同毫秒内严格单调的 UUIDv7 生成器。</p>
+<h4 id="monotonicuuidv7generatormonotonicuuidv7generator方法"><code>MonotonicUuidV7Generator::MonotonicUuidV7Generator</code>（方法）</h4>
+<pre><code class="language-cpp">MonotonicUuidV7Generator()</code></pre>
+<p>构造单调 UUIDv7 生成器。</p>
+<h4 id="monotonicuuidv7generatornext方法"><code>MonotonicUuidV7Generator::Next</code>（方法）</h4>
+<pre><code class="language-cpp">Runtime::Guid Next()</code></pre>
+<p>以当前时间生成下一个 UUIDv7。</p>
+<h4 id="monotonicuuidv7generatornextat方法"><code>MonotonicUuidV7Generator::NextAt</code>（方法）</h4>
+<pre><code class="language-cpp">Runtime::Guid NextAt(UInt64 unixTsMs)</code></pre>
+<p>以指定时间戳生成下一个 UUIDv7（便于测试与确定性重放）。</p>
+<h4 id="monotonicuuidv7generatorlasttimestamp方法"><code>MonotonicUuidV7Generator::LastTimestamp</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 LastTimestamp() const noexcept</code></pre>
+<p>当前生成器使用的时间戳（回拨时为借用的未来毫秒）。</p>
+<h4 id="monotonicuuidv7generatorreset方法"><code>MonotonicUuidV7Generator::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>重置内部时钟与序列状态，使后续生成重新基于当前时间。</p>
+<h2 id="extension-utility-validationh">Extension/Utility/Validation.h</h2>
+<h4 id="validationerror类型"><code>ValidationError</code>（类型）</h4>
+<pre><code class="language-cpp">struct ValidationError {</code></pre>
+<p>单条校验错误。</p>
+<h4 id="validationerrorfield字段"><code>ValidationError::Field</code>（字段）</h4>
+<pre><code class="language-cpp">String Field</code></pre>
+<p>字段名。</p>
+<h4 id="validationerrormessage字段"><code>ValidationError::Message</code>（字段）</h4>
+<pre><code class="language-cpp">String Message</code></pre>
+<p>错误描述。</p>
+<h4 id="validator类型"><code>Validator</code>（类型）</h4>
+<pre><code class="language-cpp">class Validator final {</code></pre>
+<p>字符串字段校验器。</p>
+<h4 id="validatorvalidator方法"><code>Validator::Validator</code>（方法）</h4>
+<pre><code class="language-cpp">Validator(const String&amp; field, const String&amp; value) : field_(field), value_(value)</code></pre>
+<p>由字段名与值构造。</p>
+<ul><li>参数 <code>field</code>：字段名。</li><li>参数 <code>value</code>：被校验值。</li></ul>
+<h4 id="validatorfield方法"><code>Validator::Field</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Field() const noexcept</code></pre>
+<p>字段名。</p>
+<ul><li>返回：字段名。</li></ul>
+<h4 id="validatorvalue方法"><code>Validator::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const noexcept</code></pre>
+<p>被校验值。</p>
+<ul><li>返回：值。</li></ul>
+<h4 id="validatorrequired方法"><code>Validator::Required</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; Required(const String&amp; message = String(&quot;is required&quot;))</code></pre>
+<p>值必须非空。</p>
+<ul><li>参数 <code>message</code>：自定义错误消息。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatorminlength方法"><code>Validator::MinLength</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; MinLength(SizeType length)</code></pre>
+<p>最小长度。</p>
+<ul><li>参数 <code>length</code>：最小长度。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatormaxlength方法"><code>Validator::MaxLength</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; MaxLength(SizeType length)</code></pre>
+<p>最大长度。</p>
+<ul><li>参数 <code>length</code>：最大长度。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatorlengthbetween方法"><code>Validator::LengthBetween</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; LengthBetween(SizeType minimum, SizeType maximum)</code></pre>
+<p>长度区间（含端点）。</p>
+<ul><li>参数 <code>minimum</code>：最小长度。</li><li>参数 <code>maximum</code>：最大长度。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatornumeric方法"><code>Validator::Numeric</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; Numeric()</code></pre>
+<p>必须全为数字。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="validatoralphanumeric方法"><code>Validator::Alphanumeric</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; Alphanumeric()</code></pre>
+<p>必须全为字母或数字。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="validatoremaillike方法"><code>Validator::EmailLike</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; EmailLike()</code></pre>
+<p>宽松的邮件格式。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="validatorstartswith方法"><code>Validator::StartsWith</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; StartsWith(const String&amp; prefix)</code></pre>
+<p>必须以指定前缀开头。</p>
+<ul><li>参数 <code>prefix</code>：前缀。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatorendswith方法"><code>Validator::EndsWith</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; EndsWith(const String&amp; suffix)</code></pre>
+<p>必须以指定后缀结尾。</p>
+<ul><li>参数 <code>suffix</code>：后缀。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatoroneof方法"><code>Validator::OneOf</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; OneOf(const Collections::List&lt;String&gt;&amp; allowed)</code></pre>
+<p>值必须在候选集合中。</p>
+<ul><li>参数 <code>allowed</code>：候选集合。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatormust方法"><code>Validator::Must</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; Must(const Delegate&lt;bool(const String&amp;)&gt;&amp; predicate, const String&amp; message)</code></pre>
+<p>自定义谓词规则。</p>
+<ul><li>参数 <code>predicate</code>：通过时返回 true 的谓词。</li><li>参数 <code>message</code>：错误描述。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatorinclude方法"><code>Validator::Include</code>（方法）</h4>
+<pre><code class="language-cpp">Validator&amp; Include(const Validator&amp; other)</code></pre>
+<p>合并另一个校验器的错误（跨字段汇总）。</p>
+<ul><li>参数 <code>other</code>：另一个校验器。</li><li>返回：自身引用。</li></ul>
+<h4 id="validatorisvalid方法"><code>Validator::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>是否全部规则通过。</p>
+<ul><li>返回：无错误时 true。</li></ul>
+<h4 id="validatorerrorcount方法"><code>Validator::ErrorCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ErrorCount() const noexcept</code></pre>
+<p>错误条数。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="validatorerrors方法"><code>Validator::Errors</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;ValidationError&gt;&amp; Errors() const noexcept</code></pre>
+<p>全部错误。</p>
+<ul><li>返回：错误列表。</li></ul>
+<h4 id="validatorfirsterror方法"><code>Validator::FirstError</code>（方法）</h4>
+<pre><code class="language-cpp">String FirstError() const</code></pre>
+<p>第一条错误消息；无错误时返回空串。</p>
+<ul><li>返回：错误消息。</li></ul>
+<h4 id="validatorthrowifinvalid方法"><code>Validator::ThrowIfInvalid</code>（方法）</h4>
+<pre><code class="language-cpp">void ThrowIfInvalid() const</code></pre>
+<p>存在错误时抛 ArgumentException。</p>
+<h2 id="extension-utility-versionrangeh">Extension/Utility/VersionRange.h</h2>
+<h4 id="versionrange类型"><code>VersionRange</code>（类型）</h4>
+<pre><code class="language-cpp">class VersionRange final {</code></pre>
+<p>semver 版本范围。</p>
+<h4 id="versionrangeversionrange方法"><code>VersionRange::VersionRange</code>（方法）</h4>
+<pre><code class="language-cpp">VersionRange()</code></pre>
+<p>构造一个匹配所有版本的区间。</p>
+<h4 id="versionrangetryparse方法"><code>VersionRange::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; text, VersionRange&amp; result)</code></pre>
+<p>解析版本范围。</p>
+<ul><li>参数 <code>text</code>：范围文本。</li><li>参数 <code>result</code>：结果输出（失败时不修改）。</li><li>返回：合法时 true。</li></ul>
+<h4 id="versionrangeparse方法"><code>VersionRange::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static VersionRange Parse(const String&amp; text)</code></pre>
+<p>解析版本范围；失败抛 FormatException。</p>
+<ul><li>参数 <code>text</code>：范围文本。</li><li>返回：范围。</li></ul>
+<h4 id="versionrangecontains方法"><code>VersionRange::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const SemanticVersion&amp; version) const noexcept</code></pre>
+<p>版本是否落在范围内。</p>
+<ul><li>参数 <code>version</code>：待检查版本。</li><li>返回：满足时 true。</li></ul>
+<h4 id="versionrangealternativecount方法"><code>VersionRange::AlternativeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AlternativeCount() const noexcept</code></pre>
+<p>OR 分支数。</p>
+<ul><li>返回：分支数。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

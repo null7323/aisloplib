@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架构与设计 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html" class="active">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="架构与设计">架构与设计</h1>
+<h2 id="1-分层">1. 分层</h2>
+<pre><code>Core / Memory / Collections / Text        基础设施
+        ↓
+IO / Net / Threading / Time / Serialization
+        ↓
+Drawing / Imaging / Graphics
+        ↓
+Gui                                       控件、布局、XAML、主题
+        ↓
+Scripting                                 VM、语言前端、宿主绑定</code></pre>
+<ul><li>上层可以依赖下层；反向依赖通过接口或回调解耦。</li><li>例如 GUI 只依赖 <code>IGuiRenderBackend</code>，D3D11/D3D12/OpenGL/Vulkan/软件后端都可替换。</li><li><code>ASL/ASL.h</code> 聚合全部模块，适合示例；库代码应包含分域汇总头（如 <code>ASL/Core/Core.h</code>），</li></ul>
+<p>可把前端时间从约 12 秒降到 2 秒量级。</p>
+<h2 id="2-所有权与生命周期">2. 所有权与生命周期</h2>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>约定</th></tr></thead><tbody>
+<tr><td>容器元素</td><td>值语义，<code>List&lt;T&gt;</code> 拥有元素</td></tr>
+<tr><td>多态对象</td><td><code>Memory::UniquePointer&lt;T&gt;</code> 独占；<code>SharedPointer&lt;T&gt;</code> 仅在共享所有权确有需要时使用</td></tr>
+<tr><td>GUI 子元素</td><td>父容器通过 <code>AddChild</code> 接管所有权；<code>RemoveChildAt</code> 交还裸指针</td></tr>
+<tr><td>事件订阅</td><td><code>DelegateList</code> 返回 <code>Token</code>；订阅方负责退订</td></tr>
+<tr><td>跨对象回调</td><td>被订阅对象析构时触发 <code>Destroying</code>，订阅方据此避免悬垂回调</td></tr>
+</tbody></table></div>
+<p>GUI 的绑定类（<code>Binding</code>、<code>ControlBinding</code>、<code>CommandBinding</code>、<code>XamlBinding</code>）都已接入 <code>Destroying</code> 机制：源/目标先销毁时只做安全退订，不会 UAF。</p>
+<h2 id="3-错误处理">3. 错误处理</h2>
+<ul><li>可恢复错误：返回 <code>bool</code> + 输出参数，或返回 <code>Result&lt;T&gt;</code>（按模块）。</li><li>编程错误：<code>ASL_THROW</code> / 断言（<code>Debug::Assert</code>），可通过宏关闭异常。</li><li>IO/网络错误保留系统错误码，<code>ErrorCode</code> 可转文本。</li><li>脚本执行错误通过 <code>ScriptResult::Error</code> 返回，不抛异常。</li></ul>
+<h2 id="4-平台抽象">4. 平台抽象</h2>
+<ul><li><code>ASL/OSLibrary/Windows</code>：注册表、服务、进程、证书、版本信息。</li><li><code>ASL/Graphics</code>：D3D11/12、OpenGL、Vulkan、Metal 后端。</li><li>平台绑定可整体关闭：<code>-DASL_ENABLE_PLATFORM_BINDINGS=0</code>；</li></ul>
+<p>也可单独关闭 <code>ASL_ENABLE_DRAWING=0</code>、<code>ASL_ENABLE_MEDIA=0</code>。</p>
+<ul><li>引入 <code>&lt;windows.h&gt;</code> 的头必须在末尾 <code>#undef</code> 污染宏，<code>tools/CheckWindowsHeaders.py</code></li></ul>
+<p>会在 <code>build.sh check</code> 中强制校验。</p>
+<h2 id="5-并发模型">5. 并发模型</h2>
+<ul><li><code>Threading</code> 提供线程池、任务、锁、原子与并发容器。</li><li>定时与调度在 <code>Timers</code>，时区/日历在 <code>Time</code>。</li><li>GUI 不是线程安全的：所有控件操作都应在 UI 线程；后台结果通过事件队列回投。</li></ul>
+<h2 id="6-序列化与兼容">6. 序列化与兼容</h2>
+<ul><li><code>Serialization</code> 提供二进制/文本框架；<code>Formats</code> 负责 JSON/XML/CSV/归档。</li><li>二进制格式带魔数与版本号；升级时保留旧读取路径。</li><li>机器学习模型序列化使用 <code>ASLMLP01</code> 魔数，读写两侧同步升级。</li></ul>
+<h2 id="7-测试与验证">7. 测试与验证</h2>
+<ul><li>每个批次对应 <code>tests/RoundNNN.inl</code>，用 <code>CHECK_SECTION</code> / <code>CHECK</code> 组织。</li><li>提交前至少跑：<code>./build.sh check</code>、<code>release</code>、<code>debug</code>。</li><li>全量基线：约 55 万项检查；12 项既有 IO 临时目录失败是环境相关，非回归。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

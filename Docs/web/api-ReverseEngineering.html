@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · ReverseEngineering · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html" class="active">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--reverseengineering">ASL API 参考 · ReverseEngineering</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>7</td></tr>
+<tr><td>类型 / 别名</td><td>35</td></tr>
+<tr><td>方法 / 函数</td><td>60</td></tr>
+<tr><td>字段</td><td>118</td></tr>
+<tr><td>枚举值</td><td>126</td></tr>
+<tr><td>符号总数</td><td>339</td></tr>
+<tr><td>已文档化</td><td>339</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/ReverseEngineering/Arm32Decoder.h</code></li><li><code>ASL/ReverseEngineering/Arm64Decoder.h</code></li><li><code>ASL/ReverseEngineering/BytePattern.h</code></li><li><code>ASL/ReverseEngineering/ElfSections.h</code></li><li><code>ASL/ReverseEngineering/MachOSections.h</code></li><li><code>ASL/ReverseEngineering/PeSections.h</code></li><li><code>ASL/ReverseEngineering/ReverseEngineering.h</code></li></ul>
+<h2 id="asl-reverseengineering-arm32decoderh">ASL/ReverseEngineering/Arm32Decoder.h</h2>
+<h4 id="armstate类型"><code>ArmState</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ArmState : UInt8 {</code></pre>
+<p>ARM 指令集状态。</p>
+<h4 id="arm枚举值"><code>Arm</code>（枚举值）</h4>
+<pre><code class="language-cpp">Arm = 0,   ///&lt; A32（4 字节对齐）</code></pre>
+<p>枚举值 <code>Arm</code>。</p>
+<h4 id="thumb枚举值"><code>Thumb</code>（枚举值）</h4>
+<pre><code class="language-cpp">Thumb = 1, ///&lt; T32（2 字节对齐，可变长）</code></pre>
+<p>枚举值 <code>Thumb</code>。</p>
+<h4 id="arm32opcode类型"><code>Arm32Opcode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Arm32Opcode : UInt8 {</code></pre>
+<p>ARM32 / Thumb 指令类别。</p>
+<h4 id="unknown枚举值"><code>Unknown</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unknown = 0</code></pre>
+<p>枚举值 <code>Unknown</code>。</p>
+<h4 id="add枚举值"><code>Add</code>（枚举值）</h4>
+<pre><code class="language-cpp">Add</code></pre>
+<p>枚举值 <code>Add</code>。</p>
+<h4 id="sub枚举值"><code>Sub</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sub</code></pre>
+<p>枚举值 <code>Sub</code>。</p>
+<h4 id="move枚举值"><code>Move</code>（枚举值）</h4>
+<pre><code class="language-cpp">Move</code></pre>
+<p>枚举值 <code>Move</code>。</p>
+<h4 id="movenot枚举值"><code>MoveNot</code>（枚举值）</h4>
+<pre><code class="language-cpp">MoveNot</code></pre>
+<p>枚举值 <code>MoveNot</code>。</p>
+<h4 id="compare枚举值"><code>Compare</code>（枚举值）</h4>
+<pre><code class="language-cpp">Compare</code></pre>
+<p>枚举值 <code>Compare</code>。</p>
+<h4 id="test枚举值"><code>Test</code>（枚举值）</h4>
+<pre><code class="language-cpp">Test</code></pre>
+<p>枚举值 <code>Test</code>。</p>
+<h4 id="load枚举值"><code>Load</code>（枚举值）</h4>
+<pre><code class="language-cpp">Load</code></pre>
+<p>枚举值 <code>Load</code>。</p>
+<h4 id="store枚举值"><code>Store</code>（枚举值）</h4>
+<pre><code class="language-cpp">Store</code></pre>
+<p>枚举值 <code>Store</code>。</p>
+<h4 id="loadbyte枚举值"><code>LoadByte</code>（枚举值）</h4>
+<pre><code class="language-cpp">LoadByte</code></pre>
+<p>枚举值 <code>LoadByte</code>。</p>
+<h4 id="storebyte枚举值"><code>StoreByte</code>（枚举值）</h4>
+<pre><code class="language-cpp">StoreByte</code></pre>
+<p>枚举值 <code>StoreByte</code>。</p>
+<h4 id="branch枚举值"><code>Branch</code>（枚举值）</h4>
+<pre><code class="language-cpp">Branch</code></pre>
+<p>枚举值 <code>Branch</code>。</p>
+<h4 id="branchlink枚举值"><code>BranchLink</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchLink</code></pre>
+<p>枚举值 <code>BranchLink</code>。</p>
+<h4 id="branchexchange枚举值"><code>BranchExchange</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchExchange</code></pre>
+<p>枚举值 <code>BranchExchange</code>。</p>
+<h4 id="branchlinkexchange枚举值"><code>BranchLinkExchange</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchLinkExchange</code></pre>
+<p>枚举值 <code>BranchLinkExchange</code>。</p>
+<h4 id="push枚举值"><code>Push</code>（枚举值）</h4>
+<pre><code class="language-cpp">Push</code></pre>
+<p>枚举值 <code>Push</code>。</p>
+<h4 id="pop枚举值"><code>Pop</code>（枚举值）</h4>
+<pre><code class="language-cpp">Pop</code></pre>
+<p>枚举值 <code>Pop</code>。</p>
+<h4 id="movewide枚举值"><code>MoveWide</code>（枚举值）</h4>
+<pre><code class="language-cpp">MoveWide</code></pre>
+<p>枚举值 <code>MoveWide</code>。</p>
+<h4 id="movetop枚举值"><code>MoveTop</code>（枚举值）</h4>
+<pre><code class="language-cpp">MoveTop</code></pre>
+<p>枚举值 <code>MoveTop</code>。</p>
+<h4 id="nooperation枚举值"><code>NoOperation</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoOperation</code></pre>
+<p>枚举值 <code>NoOperation</code>。</p>
+<h4 id="arm32condition类型"><code>Arm32Condition</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Arm32Condition : UInt8 {</code></pre>
+<p>ARM32 / Thumb 条件码（高 4 位，与 A32 一致）。</p>
+<h4 id="equal枚举值"><code>Equal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Equal = 0,           ///&lt; EQ</code></pre>
+<p>枚举值 <code>Equal</code>。</p>
+<h4 id="notequal枚举值"><code>NotEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotEqual = 1,        ///&lt; NE</code></pre>
+<p>枚举值 <code>NotEqual</code>。</p>
+<h4 id="carryset枚举值"><code>CarrySet</code>（枚举值）</h4>
+<pre><code class="language-cpp">CarrySet = 2,        ///&lt; CS / HS</code></pre>
+<p>枚举值 <code>CarrySet</code>。</p>
+<h4 id="carryclear枚举值"><code>CarryClear</code>（枚举值）</h4>
+<pre><code class="language-cpp">CarryClear = 3,      ///&lt; CC / LO</code></pre>
+<p>枚举值 <code>CarryClear</code>。</p>
+<h4 id="minus枚举值"><code>Minus</code>（枚举值）</h4>
+<pre><code class="language-cpp">Minus = 4,           ///&lt; MI</code></pre>
+<p>枚举值 <code>Minus</code>。</p>
+<h4 id="plus枚举值"><code>Plus</code>（枚举值）</h4>
+<pre><code class="language-cpp">Plus = 5,            ///&lt; PL</code></pre>
+<p>枚举值 <code>Plus</code>。</p>
+<h4 id="overflow枚举值"><code>Overflow</code>（枚举值）</h4>
+<pre><code class="language-cpp">Overflow = 6,        ///&lt; VS</code></pre>
+<p>枚举值 <code>Overflow</code>。</p>
+<h4 id="nooverflow枚举值"><code>NoOverflow</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoOverflow = 7,      ///&lt; VC</code></pre>
+<p>枚举值 <code>NoOverflow</code>。</p>
+<h4 id="higher枚举值"><code>Higher</code>（枚举值）</h4>
+<pre><code class="language-cpp">Higher = 8,          ///&lt; HI</code></pre>
+<p>枚举值 <code>Higher</code>。</p>
+<h4 id="lowerorsame枚举值"><code>LowerOrSame</code>（枚举值）</h4>
+<pre><code class="language-cpp">LowerOrSame = 9,     ///&lt; LS</code></pre>
+<p>枚举值 <code>LowerOrSame</code>。</p>
+<h4 id="greaterorequal枚举值"><code>GreaterOrEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">GreaterOrEqual = 10, ///&lt; GE</code></pre>
+<p>枚举值 <code>GreaterOrEqual</code>。</p>
+<h4 id="lessthan枚举值"><code>LessThan</code>（枚举值）</h4>
+<pre><code class="language-cpp">LessThan = 11,       ///&lt; LT</code></pre>
+<p>枚举值 <code>LessThan</code>。</p>
+<h4 id="greaterthan枚举值"><code>GreaterThan</code>（枚举值）</h4>
+<pre><code class="language-cpp">GreaterThan = 12,    ///&lt; GT</code></pre>
+<p>枚举值 <code>GreaterThan</code>。</p>
+<h4 id="lessorequal枚举值"><code>LessOrEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">LessOrEqual = 13,    ///&lt; LE</code></pre>
+<p>枚举值 <code>LessOrEqual</code>。</p>
+<h4 id="always枚举值"><code>Always</code>（枚举值）</h4>
+<pre><code class="language-cpp">Always = 14,         ///&lt; AL</code></pre>
+<p>枚举值 <code>Always</code>。</p>
+<h4 id="never枚举值"><code>Never</code>（枚举值）</h4>
+<pre><code class="language-cpp">Never = 15,          ///&lt; NV（A32 里也用作 BLX 的条件域编码）</code></pre>
+<p>枚举值 <code>Never</code>。</p>
+<h4 id="arm32instruction类型"><code>Arm32Instruction</code>（类型）</h4>
+<pre><code class="language-cpp">struct Arm32Instruction final {</code></pre>
+<p>一条解码后的 ARM32 / Thumb 指令。</p>
+<h4 id="arm32instructionencoding字段"><code>Arm32Instruction::Encoding</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Encoding</code></pre>
+<p>原始编码（Thumb 16 位时只用低 16 位）。</p>
+<h4 id="arm32instructionopcode字段"><code>Arm32Instruction::Opcode</code>（字段）</h4>
+<pre><code class="language-cpp">Arm32Opcode Opcode = Arm32Opcode::Unknown</code></pre>
+<p>指令类别。</p>
+<h4 id="arm32instructionsize字段"><code>Arm32Instruction::Size</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Size = 4</code></pre>
+<p>本条指令占用的字节数（2 或 4）。</p>
+<ul><li>说明：<strong>必须用它来前进</strong>。见文件头关于「按 4 字节前进会切碎 Thumb」的说明。</li></ul>
+<h4 id="arm32instructiondestination字段"><code>Arm32Instruction::Destination</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Destination</code></pre>
+<p>目标寄存器（R0..R15）。</p>
+<h4 id="arm32instructionsource字段"><code>Arm32Instruction::Source</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Source</code></pre>
+<p>第一个源寄存器。</p>
+<h4 id="arm32instructionsource2字段"><code>Arm32Instruction::Source2</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Source2</code></pre>
+<p>第二个源寄存器。</p>
+<h4 id="arm32instructionimmediate字段"><code>Arm32Instruction::Immediate</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Immediate</code></pre>
+<p>立即数。</p>
+<h4 id="arm32instructionoffset字段"><code>Arm32Instruction::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Offset</code></pre>
+<p>内存访问位移。</p>
+<h4 id="arm32instructiontarget字段"><code>Arm32Instruction::Target</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Target</code></pre>
+<p>分支目标（绝对地址，已按状态修正 bit0）。</p>
+<h4 id="arm32instructioncondition字段"><code>Arm32Instruction::Condition</code>（字段）</h4>
+<pre><code class="language-cpp">Arm32Condition Condition = Arm32Condition::Always</code></pre>
+<p>条件码。</p>
+<h4 id="arm32instructionregisterlist字段"><code>Arm32Instruction::RegisterList</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 RegisterList</code></pre>
+<p>寄存器列表掩码（仅 PUSH / POP / LDM / STM 族有效）。</p>
+<h4 id="arm32instructionstate字段"><code>Arm32Instruction::State</code>（字段）</h4>
+<pre><code class="language-cpp">ArmState State = ArmState::Arm</code></pre>
+<p>本条指令执行时的指令集状态。</p>
+<h4 id="arm32instructiontargetisthumb字段"><code>Arm32Instruction::TargetIsThumb</code>（字段）</h4>
+<pre><code class="language-cpp">bool TargetIsThumb = false</code></pre>
+<p>是否在目标地址上切换到 Thumb（BX / BLX 的 bit0 判定结果）。</p>
+<h4 id="arm32decoder类型"><code>Arm32Decoder</code>（类型）</h4>
+<pre><code class="language-cpp">class Arm32Decoder final {</code></pre>
+<p>ARM32 / Thumb 指令解码器。</p>
+<ul><li>说明：全部函数静态、无状态。只处理小端字节序。 返回 <code>false</code> 表示编码不在覆盖范围内，调用方应据 <code>Size</code> 前进 并记作「未知」。</li></ul>
+<h4 id="arm32decoderkthumbsize字段"><code>Arm32Decoder::kThumbSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType kThumbSize = 2</code></pre>
+<p>Thumb 指令的最小长度。</p>
+<h4 id="arm32decoderkarmsize字段"><code>Arm32Decoder::kArmSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType kArmSize = 4</code></pre>
+<p>ARM 指令长度。</p>
+<h4 id="arm32decoderarm32decoder方法"><code>Arm32Decoder::Arm32Decoder</code>（方法）</h4>
+<pre><code class="language-cpp">Arm32Decoder()</code></pre>
+<p>禁止实例化。</p>
+<h4 id="arm32decoderdecode方法"><code>Arm32Decoder::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(Collections::Span&lt;const Byte&gt; data, SizeType available, UInt64 address, ArmState state, Arm32Instruction&amp; instruction)</code></pre>
+<p>从字节流读一条指令并解码。</p>
+<ul><li>参数 <code>data</code>：字节流起始。</li><li>参数 <code>available</code>：可读字节数。</li><li>参数 <code>address</code>：该处地址（用于分支目标计算）。</li><li>参数 <code>state</code>：当前指令集状态。</li><li>参数 <code>instruction</code>：输出：解码结果。</li><li>返回：至少读到一个完整的指令单元并识别成功时返回 true。</li><li>说明：即使返回 <code>false</code>，<code>instruction.Size</code> 也会被填成 「这一单元有多长」，以便调用方继续扫描 —— 否则遇到一条未知编码 就只能停下整段分析。这是与 AArch64 定长解码器最大的接口差别。</li></ul>
+<h4 id="arm32decoderconditionname方法"><code>Arm32Decoder::ConditionName</code>（方法）</h4>
+<pre><code class="language-cpp">static String ConditionName(Arm32Condition condition)</code></pre>
+<p>把条件码转成两位助记符。</p>
+<ul><li>参数 <code>condition</code>：条件码。</li><li>返回：形如 <code>"eq"</code> 的文本。</li></ul>
+<h2 id="asl-reverseengineering-arm64decoderh">ASL/ReverseEngineering/Arm64Decoder.h</h2>
+<h4 id="arm64opcode类型"><code>Arm64Opcode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Arm64Opcode : UInt8 {</code></pre>
+<p>ARM64 指令类别。</p>
+<h4 id="unknown枚举值"><code>Unknown</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unknown = 0</code></pre>
+<p>枚举值 <code>Unknown</code>。</p>
+<h4 id="add枚举值"><code>Add</code>（枚举值）</h4>
+<pre><code class="language-cpp">Add</code></pre>
+<p>枚举值 <code>Add</code>。</p>
+<h4 id="sub枚举值"><code>Sub</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sub</code></pre>
+<p>枚举值 <code>Sub</code>。</p>
+<h4 id="movz枚举值"><code>Movz</code>（枚举值）</h4>
+<pre><code class="language-cpp">Movz</code></pre>
+<p>枚举值 <code>Movz</code>。</p>
+<h4 id="movn枚举值"><code>Movn</code>（枚举值）</h4>
+<pre><code class="language-cpp">Movn</code></pre>
+<p>枚举值 <code>Movn</code>。</p>
+<h4 id="movk枚举值"><code>Movk</code>（枚举值）</h4>
+<pre><code class="language-cpp">Movk</code></pre>
+<p>枚举值 <code>Movk</code>。</p>
+<h4 id="movregister枚举值"><code>MovRegister</code>（枚举值）</h4>
+<pre><code class="language-cpp">MovRegister</code></pre>
+<p>枚举值 <code>MovRegister</code>。</p>
+<h4 id="load枚举值"><code>Load</code>（枚举值）</h4>
+<pre><code class="language-cpp">Load</code></pre>
+<p>枚举值 <code>Load</code>。</p>
+<h4 id="store枚举值"><code>Store</code>（枚举值）</h4>
+<pre><code class="language-cpp">Store</code></pre>
+<p>枚举值 <code>Store</code>。</p>
+<h4 id="loadbyte枚举值"><code>LoadByte</code>（枚举值）</h4>
+<pre><code class="language-cpp">LoadByte</code></pre>
+<p>枚举值 <code>LoadByte</code>。</p>
+<h4 id="storebyte枚举值"><code>StoreByte</code>（枚举值）</h4>
+<pre><code class="language-cpp">StoreByte</code></pre>
+<p>枚举值 <code>StoreByte</code>。</p>
+<h4 id="branch枚举值"><code>Branch</code>（枚举值）</h4>
+<pre><code class="language-cpp">Branch</code></pre>
+<p>枚举值 <code>Branch</code>。</p>
+<h4 id="branchlink枚举值"><code>BranchLink</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchLink</code></pre>
+<p>枚举值 <code>BranchLink</code>。</p>
+<h4 id="branchconditional枚举值"><code>BranchConditional</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchConditional</code></pre>
+<p>枚举值 <code>BranchConditional</code>。</p>
+<h4 id="comparebranchzero枚举值"><code>CompareBranchZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">CompareBranchZero</code></pre>
+<p>枚举值 <code>CompareBranchZero</code>。</p>
+<h4 id="comparebranchnonzero枚举值"><code>CompareBranchNonZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">CompareBranchNonZero</code></pre>
+<p>枚举值 <code>CompareBranchNonZero</code>。</p>
+<h4 id="testbitzero枚举值"><code>TestBitZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">TestBitZero</code></pre>
+<p>枚举值 <code>TestBitZero</code>。</p>
+<h4 id="testbitnonzero枚举值"><code>TestBitNonZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">TestBitNonZero</code></pre>
+<p>枚举值 <code>TestBitNonZero</code>。</p>
+<h4 id="return枚举值"><code>Return</code>（枚举值）</h4>
+<pre><code class="language-cpp">Return</code></pre>
+<p>枚举值 <code>Return</code>。</p>
+<h4 id="branchregister枚举值"><code>BranchRegister</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchRegister</code></pre>
+<p>枚举值 <code>BranchRegister</code>。</p>
+<h4 id="branchlinkregister枚举值"><code>BranchLinkRegister</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchLinkRegister</code></pre>
+<p>枚举值 <code>BranchLinkRegister</code>。</p>
+<h4 id="nooperation枚举值"><code>NoOperation</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoOperation</code></pre>
+<p>枚举值 <code>NoOperation</code>。</p>
+<h4 id="addressof枚举值"><code>AddressOf</code>（枚举值）</h4>
+<pre><code class="language-cpp">AddressOf</code></pre>
+<p>枚举值 <code>AddressOf</code>。</p>
+<h4 id="addressofpage枚举值"><code>AddressOfPage</code>（枚举值）</h4>
+<pre><code class="language-cpp">AddressOfPage</code></pre>
+<p>枚举值 <code>AddressOfPage</code>。</p>
+<h4 id="arm64condition类型"><code>Arm64Condition</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Arm64Condition : UInt8 {</code></pre>
+<p>ARM64 条件码（与编码里的 4 位一致）。</p>
+<h4 id="equal枚举值"><code>Equal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Equal = 0,           ///&lt; EQ</code></pre>
+<p>枚举值 <code>Equal</code>。</p>
+<h4 id="notequal枚举值"><code>NotEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotEqual = 1,        ///&lt; NE</code></pre>
+<p>枚举值 <code>NotEqual</code>。</p>
+<h4 id="carryset枚举值"><code>CarrySet</code>（枚举值）</h4>
+<pre><code class="language-cpp">CarrySet = 2,        ///&lt; CS / HS</code></pre>
+<p>枚举值 <code>CarrySet</code>。</p>
+<h4 id="carryclear枚举值"><code>CarryClear</code>（枚举值）</h4>
+<pre><code class="language-cpp">CarryClear = 3,      ///&lt; CC / LO</code></pre>
+<p>枚举值 <code>CarryClear</code>。</p>
+<h4 id="minus枚举值"><code>Minus</code>（枚举值）</h4>
+<pre><code class="language-cpp">Minus = 4,           ///&lt; MI</code></pre>
+<p>枚举值 <code>Minus</code>。</p>
+<h4 id="plus枚举值"><code>Plus</code>（枚举值）</h4>
+<pre><code class="language-cpp">Plus = 5,            ///&lt; PL</code></pre>
+<p>枚举值 <code>Plus</code>。</p>
+<h4 id="overflow枚举值"><code>Overflow</code>（枚举值）</h4>
+<pre><code class="language-cpp">Overflow = 6,        ///&lt; VS</code></pre>
+<p>枚举值 <code>Overflow</code>。</p>
+<h4 id="nooverflow枚举值"><code>NoOverflow</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoOverflow = 7,      ///&lt; VC</code></pre>
+<p>枚举值 <code>NoOverflow</code>。</p>
+<h4 id="higher枚举值"><code>Higher</code>（枚举值）</h4>
+<pre><code class="language-cpp">Higher = 8,          ///&lt; HI</code></pre>
+<p>枚举值 <code>Higher</code>。</p>
+<h4 id="lowerorsame枚举值"><code>LowerOrSame</code>（枚举值）</h4>
+<pre><code class="language-cpp">LowerOrSame = 9,     ///&lt; LS</code></pre>
+<p>枚举值 <code>LowerOrSame</code>。</p>
+<h4 id="greaterorequal枚举值"><code>GreaterOrEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">GreaterOrEqual = 10, ///&lt; GE</code></pre>
+<p>枚举值 <code>GreaterOrEqual</code>。</p>
+<h4 id="lessthan枚举值"><code>LessThan</code>（枚举值）</h4>
+<pre><code class="language-cpp">LessThan = 11,       ///&lt; LT</code></pre>
+<p>枚举值 <code>LessThan</code>。</p>
+<h4 id="greaterthan枚举值"><code>GreaterThan</code>（枚举值）</h4>
+<pre><code class="language-cpp">GreaterThan = 12,    ///&lt; GT</code></pre>
+<p>枚举值 <code>GreaterThan</code>。</p>
+<h4 id="lessorequal枚举值"><code>LessOrEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">LessOrEqual = 13,    ///&lt; LE</code></pre>
+<p>枚举值 <code>LessOrEqual</code>。</p>
+<h4 id="always枚举值"><code>Always</code>（枚举值）</h4>
+<pre><code class="language-cpp">Always = 14,         ///&lt; AL（同时用作 B 的无条件编码）</code></pre>
+<p>枚举值 <code>Always</code>。</p>
+<h4 id="never枚举值"><code>Never</code>（枚举值）</h4>
+<pre><code class="language-cpp">Never = 15,          ///&lt; NV</code></pre>
+<p>枚举值 <code>Never</code>。</p>
+<h4 id="arm64instruction类型"><code>Arm64Instruction</code>（类型）</h4>
+<pre><code class="language-cpp">struct Arm64Instruction final {</code></pre>
+<p>一条解码后的 ARM64 指令。</p>
+<h4 id="arm64instructionencoding字段"><code>Arm64Instruction::Encoding</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Encoding</code></pre>
+<p>原始 4 字节编码（按小端读出的整数）。</p>
+<h4 id="arm64instructionopcode字段"><code>Arm64Instruction::Opcode</code>（字段）</h4>
+<pre><code class="language-cpp">Arm64Opcode Opcode = Arm64Opcode::Unknown</code></pre>
+<p>指令类别。</p>
+<h4 id="arm64instructiondestination字段"><code>Arm64Instruction::Destination</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Destination</code></pre>
+<p>目标寄存器编号（0..31；31 的语义随指令变化）。</p>
+<h4 id="arm64instructionsource字段"><code>Arm64Instruction::Source</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Source</code></pre>
+<p>第一个源寄存器。</p>
+<h4 id="arm64instructionsource2字段"><code>Arm64Instruction::Source2</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Source2</code></pre>
+<p>第二个源寄存器（仅寄存器形式有效）。</p>
+<h4 id="arm64instructionis64bit字段"><code>Arm64Instruction::Is64Bit</code>（字段）</h4>
+<pre><code class="language-cpp">bool Is64Bit = false</code></pre>
+<p>是否使用 64 位宽度（<code>true</code> = X 寄存器，<code>false</code> = W）。</p>
+<h4 id="arm64instructionimmediate字段"><code>Arm64Instruction::Immediate</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Immediate</code></pre>
+<p>立即数（已按指令语义算好，例如 ADD 的移位后值）。</p>
+<h4 id="arm64instructionoffset字段"><code>Arm64Instruction::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Offset</code></pre>
+<p>内存访问的位移或偏移量。</p>
+<h4 id="arm64instructiontarget字段"><code>Arm64Instruction::Target</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Target</code></pre>
+<p>分支 / 跳转目标（绝对地址，以 <code>Address</code> 为基准算好）。</p>
+<h4 id="arm64instructioncondition字段"><code>Arm64Instruction::Condition</code>（字段）</h4>
+<pre><code class="language-cpp">Arm64Condition Condition = Arm64Condition::Always</code></pre>
+<p>条件码（仅条件分支与 CSEL 类有效）。</p>
+<h4 id="arm64instructionwriteback字段"><code>Arm64Instruction::WriteBack</code>（字段）</h4>
+<pre><code class="language-cpp">bool WriteBack = false</code></pre>
+<p>是否写回基址（前后变址寻址）。</p>
+<h4 id="arm64instructionpreindex字段"><code>Arm64Instruction::PreIndex</code>（字段）</h4>
+<pre><code class="language-cpp">bool PreIndex = false</code></pre>
+<p>是否在访问前/后应用偏移（前后变址）。</p>
+<h4 id="arm64decoder类型"><code>Arm64Decoder</code>（类型）</h4>
+<pre><code class="language-cpp">class Arm64Decoder final {</code></pre>
+<p>ARM64 指令解码器。</p>
+<ul><li>说明：全部函数静态、无状态。不读全局，不依赖指令顺序，因此可以随意跳读。 返回 <code>false</code> 表示该 32 位编码不在本模块覆盖范围内 —— 这是<strong>正常结果</strong>，不是错误。调用方应当据此把该处标为「未知」并 前进 4 字节，而不是试图解释它。</li></ul>
+<h4 id="arm64decoderkinstructionsize字段"><code>Arm64Decoder::kInstructionSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType kInstructionSize = 4</code></pre>
+<p>ARM64 指令固定长度。</p>
+<h4 id="arm64decoderarm64decoder方法"><code>Arm64Decoder::Arm64Decoder</code>（方法）</h4>
+<pre><code class="language-cpp">Arm64Decoder()</code></pre>
+<p>禁止实例化。</p>
+<h4 id="arm64decoderdecode方法"><code>Arm64Decoder::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(UInt32 encoding, UInt64 address, Arm64Instruction&amp; instruction)</code></pre>
+<p>解码一条指令。</p>
+<ul><li>参数 <code>encoding</code>：4 字节编码（小端读出的 32 位整数）。</li><li>参数 <code>address</code>：该指令的运行时地址，用于计算分支目标。</li><li>参数 <code>instruction</code>：输出：解码结果。</li><li>返回：识别成功返回 true。</li><li>说明：是<strong>当前指令</strong>的地址。分支偏移按 「当前地址 + 立即数 × 4」计算；写成「下一条 + ...」会让所有目标 统一偏 4 字节，而这个偏差在本函数内看不出来。</li></ul>
+<h4 id="arm64decoderformat方法"><code>Arm64Decoder::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(const Arm64Instruction&amp; instruction)</code></pre>
+<p>把指令格式化成可读文本（用于调试与测试对齐）。</p>
+<ul><li>参数 <code>instruction</code>：已解码的指令。</li><li>返回：形如 <code>"add x0, x1, #4"</code> 的文本。</li><li>说明：只用于人工核对与测试输出，<strong>不追求与任何汇编器逐字一致</strong>。 特别是位移量一律按十进制打印（除 ADRP 用十六进制页偏移）， 因为这里的目标是「人能读懂」，而不是「能再汇编回去」。</li></ul>
+<h4 id="arm64decoderconditionname方法"><code>Arm64Decoder::ConditionName</code>（方法）</h4>
+<pre><code class="language-cpp">static String ConditionName(Arm64Condition condition)</code></pre>
+<p>把条件码转成两位助记符。</p>
+<ul><li>参数 <code>condition</code>：条件码。</li><li>返回：形如 <code>"eq"</code> 的文本。</li></ul>
+<h4 id="arm64decoderisblockterminator方法"><code>Arm64Decoder::IsBlockTerminator</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsBlockTerminator(const Arm64Instruction&amp; instruction, UInt64 address)</code></pre>
+<p>判断一条指令是否是「控制流结束」（可用于基本块切分）。</p>
+<ul><li>参数 <code>instruction</code>：已解码的指令。</li><li>返回：是终结指令返回 true。</li><li>说明：这里的判据只包含<strong>无条件</strong>的终结：<code>ret</code>、<code>br</code>、以及指向非下一条的 无条件 <code>b</code>。条件分支、<code>bl</code>/<code>blr</code> 是<strong>不</strong>终结基本块的 —— 它们都还有一条「不跳」的后继。把条件分支当终结会让基本块切分 凭空少一半后继，后续的数据流分析随之全错。</li></ul>
+<h2 id="asl-reverseengineering-bytepatternh">ASL/ReverseEngineering/BytePattern.h</h2>
+<h4 id="compiledpattern类型"><code>CompiledPattern</code>（类型）</h4>
+<pre><code class="language-cpp">struct CompiledPattern final {</code></pre>
+<p>编译后的字节模式：用于快速重复扫描。</p>
+<ul><li>说明：编译后把「固定字节」与「掩码」拆成两张等长数组， 匹配时只比较 mask 非 0 的位置。这样连「哪几位要比较」的分支 都被提到循环外，扫描内层只有一个比较。</li></ul>
+<h4 id="compiledpatternlength字段"><code>CompiledPattern::Length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Length</code></pre>
+<p>模式长度（字节）。</p>
+<h4 id="compiledpatternvalues字段"><code>CompiledPattern::Values</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; Values</code></pre>
+<p>期望字节值；与 <code>Mask</code> 逐位相与后比较。</p>
+<h4 id="compiledpatternmask字段"><code>CompiledPattern::Mask</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; Mask</code></pre>
+<p>掩码；0 表示该字节任意，0xFF 表示必须精确相等。</p>
+<h4 id="compiledpatternanchorindex字段"><code>CompiledPattern::AnchorIndex</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType AnchorIndex</code></pre>
+<p>第一个固定字节的位置；没有固定字节时等于 <code>Length</code>。</p>
+<h4 id="compiledpatternanchorvalue字段"><code>CompiledPattern::AnchorValue</code>（字段）</h4>
+<pre><code class="language-cpp">Byte AnchorValue</code></pre>
+<p>第一个固定字节的期望值。</p>
+<h4 id="compiledpatternhasanchor方法"><code>CompiledPattern::HasAnchor</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasAnchor() const noexcept</code></pre>
+<p>全部字节都可任意时仍要求长度匹配。</p>
+<h4 id="patternmatch类型"><code>PatternMatch</code>（类型）</h4>
+<pre><code class="language-cpp">struct PatternMatch final {</code></pre>
+<p>一次匹配命中。</p>
+<h4 id="patternmatchoffset字段"><code>PatternMatch::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Offset</code></pre>
+<p>命中位置（相对于被扫描缓冲区的起始）。</p>
+<h4 id="patternmatchpatternindex字段"><code>PatternMatch::PatternIndex</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType PatternIndex</code></pre>
+<p>命中的模式下标（多模式扫描时用于区分）。</p>
+<h4 id="patternparseresult类型"><code>PatternParseResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct PatternParseResult final {</code></pre>
+<p>签名解析结果。</p>
+<h4 id="patternparseresultvalid字段"><code>PatternParseResult::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否解析成功。</p>
+<h4 id="patternparseresultpattern字段"><code>PatternParseResult::Pattern</code>（字段）</h4>
+<pre><code class="language-cpp">CompiledPattern Pattern</code></pre>
+<p>解析出的编译模式。</p>
+<h4 id="patternparseresulterroroffset字段"><code>PatternParseResult::ErrorOffset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType ErrorOffset = PatternNPos</code></pre>
+<p>出错时的字符位置（从 0 开始）；成功时为 <code>NPos</code>。</p>
+<h4 id="patternparseresulterror字段"><code>PatternParseResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>出错说明。</p>
+<h4 id="bytepatternscanner类型"><code>BytePatternScanner</code>（类型）</h4>
+<pre><code class="language-cpp">class BytePatternScanner final {</code></pre>
+<p>二进制字节签名扫描器。</p>
+<ul><li>说明：全部函数静态、无状态、可并发调用。不读文件、不抛异常。 支持三种签名写法，都表示同一个意思（0x48 0x8B 然后两个任意字节）： "48 8B ?? ??" 双问号（IDA / x64dbg 常用） "48 8B ? ?" 单问号 "488B????" 无分隔符的紧凑写法 十六进制大小写不限。</li></ul>
+<h4 id="bytepatternscannernpos字段"><code>BytePatternScanner::NPos</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType NPos = PatternNPos</code></pre>
+<p>无效下标。</p>
+<h4 id="bytepatternscannerbytepatternscanner方法"><code>BytePatternScanner::BytePatternScanner</code>（方法）</h4>
+<pre><code class="language-cpp">BytePatternScanner()</code></pre>
+<p>禁止实例化。</p>
+<h4 id="bytepatternscannertryparse方法"><code>BytePatternScanner::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(StringView signature, PatternParseResult&amp; result)</code></pre>
+<p>把一个签名文本解析成可复用的编译模式。</p>
+<ul><li>参数 <code>signature</code>：签名文本，例如 <code>"48 8B 05 ?? ?? ?? ??"</code>。</li><li>参数 <code>result</code>：输出：解析结果与错误位置。</li><li>返回：解析成功返回 true。</li><li>说明：接受的字符集合只有：十六进制数字、空白、<code>?</code>、<code>*</code>。 其它字符会让解析在该处失败并报出偏移，而不是被静默跳过 —— 静默跳过会把 <code>"48 8B 0x05"</code>（把 <code>0x</code> 当成十六进制） 解析成一个<strong>看起来正常</strong>的模式，然后永远扫不到东西。 空签名被拒绝：长度为 0 的模式会在任意位置「匹配成功」， 让调用方拿到一片虚假的命中。</li></ul>
+<h4 id="bytepatternscannertrycompilemasked方法"><code>BytePatternScanner::TryCompileMasked</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryCompileMasked(const Collections::List&lt;Byte&gt;&amp; values, const Collections::List&lt;Byte&gt;&amp; mask, CompiledPattern&amp; pattern)</code></pre>
+<p>直接用「值数组 + 掩码数组」构造编译模式。</p>
+<ul><li>参数 <code>values</code>：期望字节值。</li><li>参数 <code>mask</code>：等长掩码；<code>0xFF</code> 精确比较、<code>0x00</code> 任意。 中间值表示按位比较（例如 <code>0xF0</code> 只比较高 4 位）。</li><li>参数 <code>pattern</code>：输出：编译模式。</li><li>返回：长度一致且非空返回 true。</li><li>说明：这是给「半字节有效」这类精细模糊度留的入口。 掩码中间值必须被真正支持：把它当成布尔（非 0 即要求相等）会让 <code>0xF0</code> 掩码退化成 <code>0xFF</code>，从而漏掉所有低半字节不同的匹配。</li></ul>
+<h4 id="bytepatternscannerfindfirst方法"><code>BytePatternScanner::FindFirst</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindFirst(Collections::Span&lt;const Byte&gt; data, const CompiledPattern&amp; pattern)</code></pre>
+<p>找到第一个与模式匹配的位置。</p>
+<ul><li>参数 <code>data</code>：被扫描的字节。</li><li>参数 <code>pattern</code>：已编译的模式。</li><li>返回：命中的偏移；未找到返回 <code>NPos</code>。</li><li>说明：按偏移升序返回第一个，等价于 <code>ScanAll(...)[0]</code>。</li></ul>
+<h4 id="bytepatternscannerscanall方法"><code>BytePatternScanner::ScanAll</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ScanAll(Collections::Span&lt;const Byte&gt; data, const CompiledPattern&amp; pattern, Collections::List&lt;SizeType&gt;&amp; matches)</code></pre>
+<p>找到全部匹配位置（升序、允许重叠）。</p>
+<ul><li>参数 <code>data</code>：被扫描的字节。</li><li>参数 <code>pattern</code>：已编译的模式。</li><li>参数 <code>matches</code>：输出：全部命中偏移，升序。</li><li>返回：至少命中一次返回 true。</li><li>说明：<strong>允许重叠</strong>：模式 <code>"AA AA"</code> 在 <code>"AA AA AA"</code> 上返回 {0, 1} 而不是 {0}。重叠命中在逆向里常常是需要的 （例如找重复的指令前缀），因此不做去重；若调用方只想要互不重叠的 结果，自己在拿到列表后过滤即可。</li></ul>
+<h4 id="bytepatternscannerscanmultiple方法"><code>BytePatternScanner::ScanMultiple</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ScanMultiple(Collections::Span&lt;const Byte&gt; data, const Collections::List&lt;CompiledPattern&gt;&amp; patterns, Collections::List&lt;PatternMatch&gt;&amp; matches)</code></pre>
+<p>一次遍历同时匹配多个模式，结果按偏移升序。</p>
+<ul><li>参数 <code>data</code>：被扫描的字节。</li><li>参数 <code>patterns</code>：已编译的模式集合。</li><li>参数 <code>matches</code>：输出：命中列表，先按偏移升序、再按模式下标升序。</li><li>返回：至少命中一次返回 true。</li><li>说明：用「首固定字节」建 256 个桶。扫描到位置 <code>p</code> 时， 只看 <code>data[p]</code> 对应的桶 —— 桶里是「锚点恰好等于该字节」的模式。 没有固定字节的模式（全通配）单独放在一组，每个位置都要试。 这个索引只有在<strong>有锚点</strong>的模式上才有意义。若把所有模式都塞进 「每个位置都试」的慢路径，功能上没错，但多模式扫描就退化成 「每个位置 × 每个模式」，与逐个 <code>ScanAll</code> 没有区别 —— 那这个 API 就失去了存在理由。</li></ul>
+<h4 id="bytepatternscannermatchesat方法"><code>BytePatternScanner::MatchesAt</code>（方法）</h4>
+<pre><code class="language-cpp">static bool MatchesAt(Collections::Span&lt;const Byte&gt; data, SizeType start, const CompiledPattern&amp; pattern)</code></pre>
+<p>判定模式是否在指定位置匹配。</p>
+<ul><li>参数 <code>data</code>：被扫描的字节。</li><li>参数 <code>start</code>：候选起点（调用方保证 <code>start + Length</code> 不越界）。</li><li>参数 <code>pattern</code>：已编译的模式。</li><li>返回：匹配返回 true。</li><li>说明：逐字节按掩码比较：<code>(data &amp; mask) == (value &amp; mask)</code>。 注意右边也要与 mask 相与 —— 只对左边相与会让未定义位参与比较， 从而把「掩码允许差异」的字节判成不匹配。</li></ul>
+<h2 id="asl-reverseengineering-elfsectionsh">ASL/ReverseEngineering/ElfSections.h</h2>
+<h4 id="elfsectiontype类型"><code>ElfSectionType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ElfSectionType : UInt32 {</code></pre>
+<p>ELF 节类型（常用子集）。</p>
+<h4 id="null枚举值"><code>Null</code>（枚举值）</h4>
+<pre><code class="language-cpp">Null = 0,        ///&lt; SHT_NULL</code></pre>
+<p>枚举值 <code>Null</code>。</p>
+<h4 id="progbits枚举值"><code>ProgBits</code>（枚举值）</h4>
+<pre><code class="language-cpp">ProgBits = 1,    ///&lt; SHT_PROGBITS（代码/数据）</code></pre>
+<p>枚举值 <code>ProgBits</code>。</p>
+<h4 id="symboltable枚举值"><code>SymbolTable</code>（枚举值）</h4>
+<pre><code class="language-cpp">SymbolTable = 2, ///&lt; SHT_SYMTAB</code></pre>
+<p>枚举值 <code>SymbolTable</code>。</p>
+<h4 id="stringtable枚举值"><code>StringTable</code>（枚举值）</h4>
+<pre><code class="language-cpp">StringTable = 3, ///&lt; SHT_STRTAB</code></pre>
+<p>枚举值 <code>StringTable</code>。</p>
+<h4 id="rela枚举值"><code>Rela</code>（枚举值）</h4>
+<pre><code class="language-cpp">Rela = 4,        ///&lt; SHT_RELA（带显式加数）</code></pre>
+<p>枚举值 <code>Rela</code>。</p>
+<h4 id="hash枚举值"><code>Hash</code>（枚举值）</h4>
+<pre><code class="language-cpp">Hash = 5,        ///&lt; SHT_HASH</code></pre>
+<p>枚举值 <code>Hash</code>。</p>
+<h4 id="dynamic枚举值"><code>Dynamic</code>（枚举值）</h4>
+<pre><code class="language-cpp">Dynamic = 6,     ///&lt; SHT_DYNAMIC</code></pre>
+<p>枚举值 <code>Dynamic</code>。</p>
+<h4 id="note枚举值"><code>Note</code>（枚举值）</h4>
+<pre><code class="language-cpp">Note = 7,        ///&lt; SHT_NOTE</code></pre>
+<p>枚举值 <code>Note</code>。</p>
+<h4 id="nobits枚举值"><code>NoBits</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoBits = 8,      ///&lt; SHT_NOBITS（.bss：文件里不占字节）</code></pre>
+<p>枚举值 <code>NoBits</code>。</p>
+<h4 id="rel枚举值"><code>Rel</code>（枚举值）</h4>
+<pre><code class="language-cpp">Rel = 9,         ///&lt; SHT_REL（加数在目标处）</code></pre>
+<p>枚举值 <code>Rel</code>。</p>
+<h4 id="dynamicsymboltable枚举值"><code>DynamicSymbolTable</code>（枚举值）</h4>
+<pre><code class="language-cpp">DynamicSymbolTable = 11, ///&lt; SHT_DYNSYM</code></pre>
+<p>枚举值 <code>DynamicSymbolTable</code>。</p>
+<h4 id="initarray枚举值"><code>InitArray</code>（枚举值）</h4>
+<pre><code class="language-cpp">InitArray = 14,  ///&lt; SHT_INIT_ARRAY</code></pre>
+<p>枚举值 <code>InitArray</code>。</p>
+<h4 id="finiarray枚举值"><code>FiniArray</code>（枚举值）</h4>
+<pre><code class="language-cpp">FiniArray = 15,  ///&lt; SHT_FINI_ARRAY</code></pre>
+<p>枚举值 <code>FiniArray</code>。</p>
+<h4 id="other枚举值"><code>Other</code>（枚举值）</h4>
+<pre><code class="language-cpp">Other = 0xFFFFFFFFu, ///&lt; 其它（未解码）</code></pre>
+<p>枚举值 <code>Other</code>。</p>
+<h4 id="elfsectionflags类型"><code>ElfSectionFlags</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ElfSectionFlags : UInt64 {</code></pre>
+<p>ELF 节标志位（<code>sh_flags</code>）。</p>
+<h4 id="write枚举值"><code>Write</code>（枚举值）</h4>
+<pre><code class="language-cpp">Write = 0x1,      ///&lt; SHF_WRITE</code></pre>
+<p>枚举值 <code>Write</code>。</p>
+<h4 id="alloc枚举值"><code>Alloc</code>（枚举值）</h4>
+<pre><code class="language-cpp">Alloc = 0x2,      ///&lt; SHF_ALLOC（占用内存映像）</code></pre>
+<p>枚举值 <code>Alloc</code>。</p>
+<h4 id="executable枚举值"><code>Executable</code>（枚举值）</h4>
+<pre><code class="language-cpp">Executable = 0x4, ///&lt; SHF_EXECINSTR（可执行）</code></pre>
+<p>枚举值 <code>Executable</code>。</p>
+<h4 id="merge枚举值"><code>Merge</code>（枚举值）</h4>
+<pre><code class="language-cpp">Merge = 0x10,     ///&lt; SHF_MERGE</code></pre>
+<p>枚举值 <code>Merge</code>。</p>
+<h4 id="strings枚举值"><code>Strings</code>（枚举值）</h4>
+<pre><code class="language-cpp">Strings = 0x20,   ///&lt; SHF_STRINGS</code></pre>
+<p>枚举值 <code>Strings</code>。</p>
+<h4 id="tls枚举值"><code>Tls</code>（枚举值）</h4>
+<pre><code class="language-cpp">Tls = 0x400,      ///&lt; SHF_TLS</code></pre>
+<p>枚举值 <code>Tls</code>。</p>
+<h4 id="elfsymbolbinding类型"><code>ElfSymbolBinding</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ElfSymbolBinding : UInt8 {</code></pre>
+<p>ELF 符号绑定类型。</p>
+<h4 id="local枚举值"><code>Local</code>（枚举值）</h4>
+<pre><code class="language-cpp">Local = 0,  ///&lt; STB_LOCAL</code></pre>
+<p>枚举值 <code>Local</code>。</p>
+<h4 id="global枚举值"><code>Global</code>（枚举值）</h4>
+<pre><code class="language-cpp">Global = 1, ///&lt; STB_GLOBAL</code></pre>
+<p>枚举值 <code>Global</code>。</p>
+<h4 id="weak枚举值"><code>Weak</code>（枚举值）</h4>
+<pre><code class="language-cpp">Weak = 2,   ///&lt; STB_WEAK</code></pre>
+<p>枚举值 <code>Weak</code>。</p>
+<h4 id="other枚举值"><code>Other</code>（枚举值）</h4>
+<pre><code class="language-cpp">Other = 0xFF</code></pre>
+<p>枚举值 <code>Other</code>。</p>
+<h4 id="elfsymboltype类型"><code>ElfSymbolType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ElfSymbolType : UInt8 {</code></pre>
+<p>ELF 符号类型。</p>
+<h4 id="notype枚举值"><code>NoType</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoType = 0,  ///&lt; STT_NOTYPE</code></pre>
+<p>枚举值 <code>NoType</code>。</p>
+<h4 id="object枚举值"><code>Object</code>（枚举值）</h4>
+<pre><code class="language-cpp">Object = 1,  ///&lt; STT_OBJECT（数据）</code></pre>
+<p>枚举值 <code>Object</code>。</p>
+<h4 id="function枚举值"><code>Function</code>（枚举值）</h4>
+<pre><code class="language-cpp">Function = 2,///&lt; STT_FUNC（代码）</code></pre>
+<p>枚举值 <code>Function</code>。</p>
+<h4 id="section枚举值"><code>Section</code>（枚举值）</h4>
+<pre><code class="language-cpp">Section = 3, ///&lt; STT_SECTION</code></pre>
+<p>枚举值 <code>Section</code>。</p>
+<h4 id="file枚举值"><code>File</code>（枚举值）</h4>
+<pre><code class="language-cpp">File = 4,    ///&lt; STT_FILE</code></pre>
+<p>枚举值 <code>File</code>。</p>
+<h4 id="common枚举值"><code>Common</code>（枚举值）</h4>
+<pre><code class="language-cpp">Common = 5,  ///&lt; STT_COMMON</code></pre>
+<p>枚举值 <code>Common</code>。</p>
+<h4 id="tls枚举值"><code>Tls</code>（枚举值）</h4>
+<pre><code class="language-cpp">Tls = 6,     ///&lt; STT_TLS</code></pre>
+<p>枚举值 <code>Tls</code>。</p>
+<h4 id="other枚举值"><code>Other</code>（枚举值）</h4>
+<pre><code class="language-cpp">Other = 0xFF</code></pre>
+<p>枚举值 <code>Other</code>。</p>
+<h4 id="elfsection类型"><code>ElfSection</code>（类型）</h4>
+<pre><code class="language-cpp">struct ElfSection final {</code></pre>
+<p>一个 ELF 节。</p>
+<h4 id="elfsectionname字段"><code>ElfSection::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>节名（已从字符串表解出）。</p>
+<h4 id="elfsectiontype字段"><code>ElfSection::Type</code>（字段）</h4>
+<pre><code class="language-cpp">ElfSectionType Type = ElfSectionType::Null</code></pre>
+<p>节类型（未识别的归入 <code>Other</code>）。</p>
+<h4 id="elfsectionrawtype字段"><code>ElfSection::RawType</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 RawType</code></pre>
+<p>原始类型字段（保留给 <code>Other</code> 的情形）。</p>
+<h4 id="elfsectionflags字段"><code>ElfSection::Flags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Flags</code></pre>
+<p>原始标志位。</p>
+<h4 id="elfsectionaddress字段"><code>ElfSection::Address</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Address</code></pre>
+<p>加载后的虚拟地址。</p>
+<h4 id="elfsectionoffset字段"><code>ElfSection::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Offset</code></pre>
+<p>文件内偏移（<code>SHT_NOBITS</code> 时无意义）。</p>
+<h4 id="elfsectionsize字段"><code>ElfSection::Size</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Size</code></pre>
+<p>大小（字节）。</p>
+<h4 id="elfsectionlink字段"><code>ElfSection::Link</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Link</code></pre>
+<p>链接目标（例如符号表指向其字符串表的节下标）。</p>
+<h4 id="elfsectionentrysize字段"><code>ElfSection::EntrySize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 EntrySize</code></pre>
+<p>实体项大小。</p>
+<h4 id="elfsectionhasfiledata方法"><code>ElfSection::HasFileData</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasFileData() const noexcept</code></pre>
+<p>该节在文件里是否真的有字节（<code>NOBITS</code> 为 false）。</p>
+<h4 id="elfsectionisexecutable方法"><code>ElfSection::IsExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExecutable() const noexcept</code></pre>
+<p>该节是否可执行。</p>
+<h4 id="elfsectionisallocated方法"><code>ElfSection::IsAllocated</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAllocated() const noexcept</code></pre>
+<p>该节是否占用内存映像。</p>
+<h4 id="elfsectioniswritable方法"><code>ElfSection::IsWritable</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsWritable() const noexcept</code></pre>
+<p>该节是否可写。</p>
+<h4 id="elfsymbol类型"><code>ElfSymbol</code>（类型）</h4>
+<pre><code class="language-cpp">struct ElfSymbol final {</code></pre>
+<p>一个 ELF 符号。</p>
+<h4 id="elfsymbolname字段"><code>ElfSymbol::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>符号名（已从字符串表解出）。</p>
+<h4 id="elfsymbolvalue字段"><code>ElfSymbol::Value</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Value</code></pre>
+<p>值（函数/对象的虚拟地址，或常量）。</p>
+<h4 id="elfsymbolsize字段"><code>ElfSymbol::Size</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Size</code></pre>
+<p>大小。</p>
+<h4 id="elfsymbolsectionindex字段"><code>ElfSymbol::SectionIndex</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 SectionIndex</code></pre>
+<p>所在节下标（<code>SHN_UNDEF</code> = 0 表示未定义）。</p>
+<h4 id="elfsymbolbinding字段"><code>ElfSymbol::Binding</code>（字段）</h4>
+<pre><code class="language-cpp">ElfSymbolBinding Binding = ElfSymbolBinding::Local</code></pre>
+<p>绑定类型。</p>
+<h4 id="elfsymboltype字段"><code>ElfSymbol::Type</code>（字段）</h4>
+<pre><code class="language-cpp">ElfSymbolType Type = ElfSymbolType::NoType</code></pre>
+<p>符号类型。</p>
+<h4 id="elfsymbolvisibility字段"><code>ElfSymbol::Visibility</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Visibility</code></pre>
+<p>可见性（低 2 位）。</p>
+<h4 id="elfsymbolisundefined方法"><code>ElfSymbol::IsUndefined</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUndefined() const noexcept</code></pre>
+<p>是否为未定义符号（需要外部提供）。</p>
+<h4 id="elfsymbolisfunction方法"><code>ElfSymbol::IsFunction</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFunction() const noexcept</code></pre>
+<p>是否为函数。</p>
+<h4 id="elfsymbolisexported方法"><code>ElfSymbol::IsExported</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExported() const noexcept</code></pre>
+<p>是否对外可见（全局或弱绑定）。</p>
+<h4 id="elfrelocation类型"><code>ElfRelocation</code>（类型）</h4>
+<pre><code class="language-cpp">struct ElfRelocation final {</code></pre>
+<p>一条 ELF 重定位。</p>
+<h4 id="elfrelocationoffset字段"><code>ElfRelocation::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Offset</code></pre>
+<p>重定位所在节的虚拟地址（<code>r_offset</code>）。</p>
+<h4 id="elfrelocationsymbolindex字段"><code>ElfRelocation::SymbolIndex</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 SymbolIndex</code></pre>
+<p>符号表下标（0 表示无符号）。</p>
+<h4 id="elfrelocationtype字段"><code>ElfRelocation::Type</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Type</code></pre>
+<p>重定位类型（<code>r_type</code>，已从 info 里拆出）。</p>
+<h4 id="elfrelocationaddend字段"><code>ElfRelocation::Addend</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Addend</code></pre>
+<p>加数（<code>RELA</code> 显式给出；<code>REL</code> 时为 0）。</p>
+<h4 id="elfrelocationhasexplicitaddend字段"><code>ElfRelocation::HasExplicitAddend</code>（字段）</h4>
+<pre><code class="language-cpp">bool HasExplicitAddend = false</code></pre>
+<p>是否来自带显式加数的 <code>SHT_RELA</code>。</p>
+<h4 id="elflayoutresult类型"><code>ElfLayoutResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct ElfLayoutResult final {</code></pre>
+<p>ELF 布局解析结果。</p>
+<h4 id="elflayoutresultvalid字段"><code>ElfLayoutResult::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否为合法的 ELF（小端、ELF32 或 ELF64）。</p>
+<h4 id="elflayoutresultis64bit字段"><code>ElfLayoutResult::Is64Bit</code>（字段）</h4>
+<pre><code class="language-cpp">bool Is64Bit = false</code></pre>
+<p>是否 64 位（<code>ELFCLASS64</code>）。</p>
+<h4 id="elflayoutresultmachine字段"><code>ElfLayoutResult::Machine</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Machine</code></pre>
+<p>目标机器码（<code>e_machine</code>，未解码的原始值）。</p>
+<h4 id="elflayoutresultfiletype字段"><code>ElfLayoutResult::FileType</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 FileType</code></pre>
+<p>文件类型（<code>e_type</code>：1 = 可重定位, 2 = 可执行, 3 = 共享）。</p>
+<h4 id="elflayoutresultentry字段"><code>ElfLayoutResult::Entry</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Entry</code></pre>
+<p>入口点虚拟地址。</p>
+<h4 id="elflayoutresultsections字段"><code>ElfLayoutResult::Sections</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ElfSection&gt; Sections</code></pre>
+<p>节区列表（按节头表顺序，含下标 0 的空节）。</p>
+<h4 id="elflayoutresulterror字段"><code>ElfLayoutResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>错误说明。</p>
+<h4 id="elflayout类型"><code>ElfLayout</code>（类型）</h4>
+<pre><code class="language-cpp">class ElfLayout final {</code></pre>
+<p>以只读视图方式解析 ELF 文件结构。</p>
+<ul><li>说明：只支持<strong>小端</strong> ELF32 / ELF64。大端文件在 <code>Parse</code> 阶段即被拒绝。 不分配整个文件的副本，全部数据来自调用方提供的 <code>Span</code>。</li></ul>
+<h4 id="elflayoutelflayout方法"><code>ElfLayout::ElfLayout</code>（方法）</h4>
+<pre><code class="language-cpp">ElfLayout()</code></pre>
+<p>禁止实例化。</p>
+<h4 id="elflayoutread16方法"><code>ElfLayout::Read16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Read16(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 16 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：完整文件映像。</li><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值，或 0。</li></ul>
+<h4 id="elflayoutread32方法"><code>ElfLayout::Read32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Read32(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 32 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：完整文件映像。</li><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值，或 0。</li></ul>
+<h4 id="elflayoutread64方法"><code>ElfLayout::Read64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Read64(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 64 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：完整文件映像。</li><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值，或 0。</li></ul>
+<h4 id="elflayoutparse方法"><code>ElfLayout::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(Collections::Span&lt;const Byte&gt; image, ElfLayoutResult&amp; result)</code></pre>
+<p>解析 ELF 头与节头表。</p>
+<ul><li>参数 <code>image</code>：完整文件映像。</li><li>参数 <code>result</code>：输出：布局信息。</li><li>返回：合法 ELF 返回 true。</li><li>说明：校验链：魔数 <code>0x7F 'E' 'L' 'F'</code> → <code>EI_CLASS</code> 是 1 或 2 → <code>EI_DATA</code> 是 1（小端）→ <code>e_shoff</code> 非 0 → 节头表落在文件内 → 节名字符串表可用。 支持 ELF 扩展编号：<code>e_shnum == 0</code> 时真实节数取自 <code>section[0].sh_size</code>，<code>e_shstrndx == SHN_XINDEX</code>（0xFFFF）时 真实节名表下标取自 <code>section[0].sh_link</code>。 节头表步长取自 <code>e_shentsize</code>（大于自然大小时按它走）。 <strong>不做</strong>的校验：<code>e_version</code>、<code>e_flags</code>、节头 <code>sh_addralign</code>。 这些字段在真实样本里常年不规范（尤其固件与手写链接脚本产物）， 用它们做门禁会把正常文件判死，而它们对「读节区」毫无影响。</li></ul>
+<h4 id="elflayoutreadsymbols方法"><code>ElfLayout::ReadSymbols</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadSymbols(Collections::Span&lt;const Byte&gt; image, const ElfLayoutResult&amp; layout, Collections::List&lt;ElfSymbol&gt;&amp; symbols)</code></pre>
+<p>解析符号表（优先 <code>SHT_SYMTAB</code>，退回 <code>SHT_DYNSYM</code>）。</p>
+<ul><li>参数 <code>image</code>：完整文件映像。</li><li>参数 <code>layout</code>：已解析的布局。</li><li>参数 <code>symbols</code>：输出：符号列表（含索引 0 的空符号）。</li><li>返回：找到符号表且解析成功返回 true。</li><li>说明：字段布局随 32/64 位变化，<strong>且顺序不同</strong>： Elf64_Sym：name(4) info(1) other(1) shndx(2) value(8) size(8)，共 24 字节 Elf32_Sym：name(4) value(4) size(4) info(1) other(1) shndx(2)，共 16 字节 用同一个结构体读两种文件会把 <code>size</code> 与 <code>info</code> 对调， 于是「局部函数」被读成「全局对象」。这里按类分支，各自算偏移。</li></ul>
+<h4 id="elflayoutreadrelocations方法"><code>ElfLayout::ReadRelocations</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadRelocations(Collections::Span&lt;const Byte&gt; image, const ElfLayoutResult&amp; layout, Collections::List&lt;ElfRelocation&gt;&amp; relocations)</code></pre>
+<p>解析全部重定位节（<code>SHT_RELA</code> 与 <code>SHT_REL</code>）。</p>
+<ul><li>参数 <code>image</code>：完整文件映像。</li><li>参数 <code>layout</code>：已解析的布局。</li><li>参数 <code>relocations</code>：输出：重定位列表（按节顺序、节内升序）。</li><li>返回：至少解析出一个重定位节返回 true。</li><li>说明：64 位与 32 位的 <code>r_info</code> <strong>打包方式不同</strong>： Elf64_Rela：offset(8) info(8) addend(8)；符号下标 = info &gt;&gt; 32，类型 = info &amp; 0xFFFFFFFF Elf32_Rel：offset(4) info(4)；符号下标 = info &gt;&gt; 8，类型 = info &amp; 0xFF 把 32 位的拆法用到 64 位上会让符号下标变成 0，于是每条重定位 都「指向第一个符号」，看起来像解析成功。</li></ul>
+<h4 id="elflayoutfindsection方法"><code>ElfLayout::FindSection</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindSection(const ElfLayoutResult&amp; layout, const String&amp; name)</code></pre>
+<p>按名字查节下标。</p>
+<ul><li>参数 <code>layout</code>：已解析的布局。</li><li>参数 <code>name</code>：节名。</li><li>返回：节下标，或 <code>NPos</code>。</li></ul>
+<h4 id="elflayoutfirstexecutablesection方法"><code>ElfLayout::FirstExecutableSection</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FirstExecutableSection(const ElfLayoutResult&amp; layout)</code></pre>
+<p>找第一个可执行的已分配节（代码节）。</p>
+<ul><li>参数 <code>layout</code>：已解析的布局。</li><li>返回：节下标，或 <code>NPos</code>。</li><li>说明：判据是「SHF_EXECINSTR 且 SHF_ALLOC」。只看 EXECINSTR 会命中 某些链接脚本里的元数据节；只看 ALLOC 会命中 .data。</li></ul>
+<h4 id="elflayoutcollectexports方法"><code>ElfLayout::CollectExports</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CollectExports(const Collections::List&lt;ElfSymbol&gt;&amp; symbols, Collections::List&lt;ElfSymbol&gt;&amp; exports)</code></pre>
+<p>列出全部导出（全局或弱绑定、已定义、非文件符号）。</p>
+<ul><li>参数 <code>symbols</code>：已解析的符号表。</li><li>参数 <code>exports</code>：输出：导出符号。</li><li>返回：有导出返回 true。</li><li>说明：排除条件必须写全： <code>IsUndefined()</code>（<code>shndx == 0</code>）表示需要外部提供，不是导出； <code>STT_FILE</code> 只是源文件名，不是代码或数据； <code>STT_SECTION</code> 是节占位符，通常没有名字。 漏掉任何一条都会让导出列表里混进「未定义的 printf」这类项。</li></ul>
+<h2 id="asl-reverseengineering-machosectionsh">ASL/ReverseEngineering/MachOSections.h</h2>
+<h4 id="machofiletype类型"><code>MachOFileType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class MachOFileType : UInt32 {</code></pre>
+<p>Mach-O 文件类型（filetype 字段的常见值）。</p>
+<h4 id="object枚举值"><code>Object</code>（枚举值）</h4>
+<pre><code class="language-cpp">Object = 1</code></pre>
+<p>可重定位目标文件（.o）。</p>
+<h4 id="executable枚举值"><code>Executable</code>（枚举值）</h4>
+<pre><code class="language-cpp">Executable = 2</code></pre>
+<p>可执行文件。</p>
+<h4 id="fixedvm枚举值"><code>FixedVm</code>（枚举值）</h4>
+<pre><code class="language-cpp">FixedVm = 3</code></pre>
+<p>固定 VM 共享库（旧式）。</p>
+<h4 id="core枚举值"><code>Core</code>（枚举值）</h4>
+<pre><code class="language-cpp">Core = 4</code></pre>
+<p>核心转储。</p>
+<h4 id="dylib枚举值"><code>Dylib</code>（枚举值）</h4>
+<pre><code class="language-cpp">Dylib = 6</code></pre>
+<p>动态库（.dylib）。</p>
+<h4 id="dylinker枚举值"><code>Dylinker</code>（枚举值）</h4>
+<pre><code class="language-cpp">Dylinker = 7</code></pre>
+<p>动态链接器。</p>
+<h4 id="bundle枚举值"><code>Bundle</code>（枚举值）</h4>
+<pre><code class="language-cpp">Bundle = 8</code></pre>
+<p>Bundle（插件）。</p>
+<h4 id="machocputype类型"><code>MachOCpuType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class MachOCpuType : UInt32 {</code></pre>
+<p>Mach-O CPU 类型（cputype 字段；64 位变体带 0x01000000 位）。</p>
+<h4 id="x86枚举值"><code>X86</code>（枚举值）</h4>
+<pre><code class="language-cpp">X86 = 7</code></pre>
+<p>i386。</p>
+<h4 id="x86_64枚举值"><code>X86_64</code>（枚举值）</h4>
+<pre><code class="language-cpp">X86_64 = 7u | 0x01000000u</code></pre>
+<p>x86_64。</p>
+<h4 id="arm枚举值"><code>Arm</code>（枚举值）</h4>
+<pre><code class="language-cpp">Arm = 12</code></pre>
+<p>ARM。</p>
+<h4 id="arm64枚举值"><code>Arm64</code>（枚举值）</h4>
+<pre><code class="language-cpp">Arm64 = 12u | 0x01000000u</code></pre>
+<p>ARM64。</p>
+<h4 id="powerpc枚举值"><code>PowerPc</code>（枚举值）</h4>
+<pre><code class="language-cpp">PowerPc = 18</code></pre>
+<p>PowerPC（历史）。</p>
+<h4 id="macholoadcommand类型"><code>MachOLoadCommand</code>（类型）</h4>
+<pre><code class="language-cpp">enum class MachOLoadCommand : UInt32 {</code></pre>
+<p>本类识别并展开的加载命令（其余按 cmdsize 跳过）。</p>
+<h4 id="segment枚举值"><code>Segment</code>（枚举值）</h4>
+<pre><code class="language-cpp">Segment = 0x1</code></pre>
+<p>LC_SEGMENT（32 位段）。</p>
+<h4 id="symtab枚举值"><code>Symtab</code>（枚举值）</h4>
+<pre><code class="language-cpp">Symtab = 0x2</code></pre>
+<p>LC_SYMTAB（符号表）。</p>
+<h4 id="segment64枚举值"><code>Segment64</code>（枚举值）</h4>
+<pre><code class="language-cpp">Segment64 = 0x19</code></pre>
+<p>LC_SEGMENT_64（64 位段）。</p>
+<h4 id="uuid枚举值"><code>Uuid</code>（枚举值）</h4>
+<pre><code class="language-cpp">Uuid = 0x1B</code></pre>
+<p>LC_UUID（构建 UUID，仅计数跳过）。</p>
+<h4 id="machosection类型"><code>MachOSection</code>（类型）</h4>
+<pre><code class="language-cpp">struct MachOSection final {</code></pre>
+<p>一条 Mach-O 节（LC_SEGMENT(_64) 的子结构）。</p>
+<h4 id="machosectionname字段"><code>MachOSection::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>节名（sectname，最多 16 字节，已去尾部 NUL）。</p>
+<h4 id="machosectionsegmentname字段"><code>MachOSection::SegmentName</code>（字段）</h4>
+<pre><code class="language-cpp">String SegmentName</code></pre>
+<p>所属段名（segname，最多 16 字节）。</p>
+<h4 id="machosectionaddress字段"><code>MachOSection::Address</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Address</code></pre>
+<p>加载后的虚拟地址。</p>
+<h4 id="machosectionsize字段"><code>MachOSection::Size</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Size</code></pre>
+<p>大小（字节）。</p>
+<h4 id="machosectionoffset字段"><code>MachOSection::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Offset</code></pre>
+<p>文件内偏移。</p>
+<h4 id="machosectionflags字段"><code>MachOSection::Flags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Flags</code></pre>
+<p>节 flags（S_ATTR_* 原样保留）。</p>
+<h4 id="machosectionalignment字段"><code>MachOSection::Alignment</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Alignment</code></pre>
+<p>对齐（2 的幂）。</p>
+<h4 id="machosectionhasfiledata方法"><code>MachOSection::HasFileData</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasFileData() const noexcept</code></pre>
+<p>该节是否占用文件字节（offset+size 有意义）。</p>
+<h4 id="machosectionisexecutable方法"><code>MachOSection::IsExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExecutable() const noexcept</code></pre>
+<p>是否可执行节（S_ATTR_PURE_INSTRUCTIONS / SOME_INSTRUCTIONS）。</p>
+<h4 id="machosegment类型"><code>MachOSegment</code>（类型）</h4>
+<pre><code class="language-cpp">struct MachOSegment final {</code></pre>
+<p>一个 Mach-O 段（LC_SEGMENT / LC_SEGMENT_64）。</p>
+<h4 id="machosegmentname字段"><code>MachOSegment::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>段名（segname，最多 16 字节，已去尾部 NUL）。</p>
+<h4 id="machosegmentvmaddress字段"><code>MachOSegment::VmAddress</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 VmAddress</code></pre>
+<p>加载后的虚拟地址。</p>
+<h4 id="machosegmentvmsize字段"><code>MachOSegment::VmSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 VmSize</code></pre>
+<p>虚拟大小。</p>
+<h4 id="machosegmentfileoffset字段"><code>MachOSegment::FileOffset</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 FileOffset</code></pre>
+<p>文件内偏移。</p>
+<h4 id="machosegmentfilesize字段"><code>MachOSegment::FileSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 FileSize</code></pre>
+<p>文件内大小。</p>
+<h4 id="machosegmentsectioncount字段"><code>MachOSegment::SectionCount</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 SectionCount</code></pre>
+<p>段内节数。</p>
+<h4 id="machosegmentflags字段"><code>MachOSegment::Flags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Flags</code></pre>
+<p>段 flags。</p>
+<h4 id="machosymbol类型"><code>MachOSymbol</code>（类型）</h4>
+<pre><code class="language-cpp">struct MachOSymbol final {</code></pre>
+<p>一个 Mach-O 符号（LC_SYMTAB 的 nlist 条目）。</p>
+<h4 id="machosymbolname字段"><code>MachOSymbol::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>符号名（已从字符串表解出）。</p>
+<h4 id="machosymbolvalue字段"><code>MachOSymbol::Value</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Value</code></pre>
+<p>值（函数/对象的虚拟地址）。</p>
+<h4 id="machosymbolrawtype字段"><code>MachOSymbol::RawType</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 RawType</code></pre>
+<p>n_type 原始字节（N_EXT=0x01 / N_TYPE=0x0E，N_SECT=0x0E）。</p>
+<h4 id="machosymbolsectionindex字段"><code>MachOSymbol::SectionIndex</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 SectionIndex</code></pre>
+<p>所在节下标（1 起；0 = 无节，如未定义符号）。</p>
+<h4 id="machosymbolrawdesc字段"><code>MachOSymbol::RawDesc</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 RawDesc</code></pre>
+<p>n_desc 原始 16 位。</p>
+<h4 id="machosymbolisexternal方法"><code>MachOSymbol::IsExternal</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExternal() const noexcept</code></pre>
+<p>是否外部符号（N_EXT = 0x01 置位）。</p>
+<h4 id="machosymbolisdefined方法"><code>MachOSymbol::IsDefined</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsDefined() const noexcept</code></pre>
+<p>是否有定义（N_TYPE == N_SECT 且节下标非 0）。</p>
+<h4 id="machosymbolisundefined方法"><code>MachOSymbol::IsUndefined</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUndefined() const noexcept</code></pre>
+<p>是否未定义（需要外部提供；N_TYPE == N_UNDF）。</p>
+<h4 id="macholayoutresult类型"><code>MachOLayoutResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct MachOLayoutResult final {</code></pre>
+<p>Mach-O 布局解析结果。</p>
+<h4 id="macholayoutresultvalid字段"><code>MachOLayoutResult::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否为合法的小端 Mach-O32 / Mach-O64。</p>
+<h4 id="macholayoutresultis64bit字段"><code>MachOLayoutResult::Is64Bit</code>（字段）</h4>
+<pre><code class="language-cpp">bool Is64Bit = false</code></pre>
+<p>是否 64 位（魔数 0xFEEDFACF）。</p>
+<h4 id="macholayoutresultcputype字段"><code>MachOLayoutResult::CpuType</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 CpuType</code></pre>
+<p>CPU 类型（cputype 原始值）。</p>
+<h4 id="macholayoutresultfiletype字段"><code>MachOLayoutResult::FileType</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FileType</code></pre>
+<p>文件类型（filetype 原始值）。</p>
+<h4 id="macholayoutresultflags字段"><code>MachOLayoutResult::Flags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Flags</code></pre>
+<p>头 flags（MH_ 位组合原样保留）。</p>
+<h4 id="macholayoutresultloadcommandcount字段"><code>MachOLayoutResult::LoadCommandCount</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 LoadCommandCount</code></pre>
+<p>实际遍历到的加载命令条数（含被跳过的未知命令）。</p>
+<h4 id="macholayoutresultsegments字段"><code>MachOLayoutResult::Segments</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MachOSegment&gt; Segments</code></pre>
+<p>段列表（按加载命令顺序）。</p>
+<h4 id="macholayoutresultsections字段"><code>MachOLayoutResult::Sections</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MachOSection&gt; Sections</code></pre>
+<p>节列表（按加载命令顺序，跨段展平）。</p>
+<h4 id="macholayoutresultsymbols字段"><code>MachOLayoutResult::Symbols</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MachOSymbol&gt; Symbols</code></pre>
+<p>符号列表（存在 LC_SYMTAB 时按符号表顺序）。</p>
+<h4 id="macholayoutresulterror字段"><code>MachOLayoutResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>错误说明（Valid=false 时非空）。</p>
+<h4 id="macholayout类型"><code>MachOLayout</code>（类型）</h4>
+<pre><code class="language-cpp">class MachOLayout final {</code></pre>
+<p>以只读视图方式解析 Mach-O 文件结构。</p>
+<ul><li>说明：只支持<strong>小端</strong> Mach-O32 / Mach-O64（魔数 0xFEEDFACE / 0xFEEDFACF， 即常见 macOS 产物的前四字节 CE FA ED FE / CF FA ED FE）。 不分配整个文件的副本，全部数据来自调用方提供的 <code>Span</code>。</li></ul>
+<h4 id="macholayoutmacholayout方法"><code>MachOLayout::MachOLayout</code>（方法）</h4>
+<pre><code class="language-cpp">MachOLayout()</code></pre>
+<p>禁止实例化。</p>
+<h4 id="macholayoutread16方法"><code>MachOLayout::Read16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Read16(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 16 位小端；越界返回 0。</p>
+<h4 id="macholayoutread32方法"><code>MachOLayout::Read32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Read32(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 32 位小端；越界返回 0。</p>
+<h4 id="macholayoutread64方法"><code>MachOLayout::Read64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Read64(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 64 位小端；越界返回 0。</p>
+<h4 id="macholayoutparse方法"><code>MachOLayout::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(Collections::Span&lt;const Byte&gt; image, MachOLayoutResult&amp; result)</code></pre>
+<p>解析 Mach-O 头、加载命令、段/节与符号表。</p>
+<ul><li>参数 <code>image</code>：完整文件映像。</li><li>参数 <code>result</code>：解析结果；失败时 Valid=false 且 Error 说明原因。</li><li>返回：解析成功返回 true（与 result.Valid 一致）。</li><li>说明：任何结构性异常（魔数不对、cmdsize 过小、命令区越界、符号/字符串 表越界）都以 false + Error 结束，绝不越界读、绝不把部分结果交给 调用方。未知加载命令按 cmdsize 跳过并计入 LoadCommandCount。</li></ul>
+<h4 id="macholayoutfindsection方法"><code>MachOLayout::FindSection</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindSection(const MachOLayoutResult&amp; result, const StringView&amp; name)</code></pre>
+<p>按名字查节（大小写敏感，Mach-O 节名本就区分）。</p>
+<ul><li>参数 <code>result</code>：已解析的结果。</li><li>参数 <code>name</code>：节名（如 "__text"）。</li><li>返回：下标或 NPos。</li></ul>
+<h4 id="macholayoutfindsegment方法"><code>MachOLayout::FindSegment</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindSegment(const MachOLayoutResult&amp; result, const StringView&amp; name)</code></pre>
+<p>按名字查段。</p>
+<ul><li>参数 <code>result</code>：已解析的结果。</li><li>参数 <code>name</code>：段名（如 "__TEXT"）。</li><li>返回：下标或 NPos。</li></ul>
+<h4 id="macholayoutfirstexecutablesection方法"><code>MachOLayout::FirstExecutableSection</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FirstExecutableSection(const MachOLayoutResult&amp; result)</code></pre>
+<p>取第一个可执行节的下标；没有返回 NPos。</p>
+<ul><li>参数 <code>result</code>：已解析的结果。</li><li>返回：下标或 NPos。</li></ul>
+<h2 id="asl-reverseengineering-pesectionsh">ASL/ReverseEngineering/PeSections.h</h2>
+<h4 id="pesection类型"><code>PeSection</code>（类型）</h4>
+<pre><code class="language-cpp">struct PeSection final {</code></pre>
+<p>PE 节的布局信息（文件视角 + 内存视角）。</p>
+<h4 id="pesectionname字段"><code>PeSection::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>节名（最多 8 字节，已补 0）。</p>
+<h4 id="pesectionvirtualaddress字段"><code>PeSection::VirtualAddress</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 VirtualAddress</code></pre>
+<p>加载后的虚拟地址（RVA）。</p>
+<h4 id="pesectionvirtualsize字段"><code>PeSection::VirtualSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 VirtualSize</code></pre>
+<p>加载后的大小；可能大于 <code>RawSize</code>。</p>
+<h4 id="pesectionrawsize字段"><code>PeSection::RawSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 RawSize</code></pre>
+<p>文件中实际存在的字节数。</p>
+<h4 id="pesectionrawoffset字段"><code>PeSection::RawOffset</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 RawOffset</code></pre>
+<p>文件内的起始偏移。</p>
+<h4 id="pesectioncharacteristics字段"><code>PeSection::Characteristics</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Characteristics</code></pre>
+<p>节属性标志（未解码，原样保留）。</p>
+<h4 id="pesectioneffectivesize方法"><code>PeSection::EffectiveSize</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 EffectiveSize() const noexcept</code></pre>
+<p>该节在文件中可安全读取的字节数。</p>
+<ul><li>说明：取 <code>min(RawSize, VirtualSize)</code> 之外还要与文件长度取小 —— 但文件长度检查在 <code>PeLayout</code> 的读取函数里统一做， 这里只表达「节声称有多少字节」。 注意必须取两者较小者：<code>RawSize</code> 是按 <code>FileAlignment</code> 对齐过的， 常常大于真实内容；而 <code>VirtualSize</code> 是我们真正关心的有效长度。</li></ul>
+<h4 id="pesectioncontainsrva方法"><code>PeSection::ContainsRva</code>（方法）</h4>
+<pre><code class="language-cpp">bool ContainsRva(UInt32 rva) const noexcept</code></pre>
+<p>RVA 是否落在该节（按虚拟地址与虚拟大小判断）。</p>
+<ul><li>参数 <code>rva</code>：待判断的相对虚拟地址。</li><li>返回：落在范围内返回 true。</li></ul>
+<h4 id="pesectionisexecutable方法"><code>PeSection::IsExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExecutable() const noexcept</code></pre>
+<p>该节是否可执行（<code>IMAGE_SCN_MEM_EXECUTE</code>）。</p>
+<ul><li>返回：可执行返回 true。</li><li>说明：用于定位代码节，是后续反汇编的入口筛选条件。</li></ul>
+<h4 id="pesectioniswritable方法"><code>PeSection::IsWritable</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsWritable() const noexcept</code></pre>
+<p>该节是否可写（<code>IMAGE_SCN_MEM_WRITE</code>）。</p>
+<ul><li>返回：可写返回 true。</li></ul>
+<h4 id="peimport类型"><code>PeImport</code>（类型）</h4>
+<pre><code class="language-cpp">struct PeImport final {</code></pre>
+<p>一个导入符号（按名称或按序号）。</p>
+<h4 id="peimportmodule字段"><code>PeImport::Module</code>（字段）</h4>
+<pre><code class="language-cpp">String Module</code></pre>
+<p>所属 DLL 名。</p>
+<h4 id="peimportname字段"><code>PeImport::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>函数名；按序号导入时为空。</p>
+<h4 id="peimportordinal字段"><code>PeImport::Ordinal</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Ordinal</code></pre>
+<p>序号；按名称导入时为 0 且 <code>ByName</code> 为 true。</p>
+<h4 id="peimportbyname字段"><code>PeImport::ByName</code>（字段）</h4>
+<pre><code class="language-cpp">bool ByName = false</code></pre>
+<p>是否按名称导入。</p>
+<h4 id="peimportiatrva字段"><code>PeImport::IatRva</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 IatRva</code></pre>
+<p>该导入项的 IAT 槽位 RVA（可用于定位调用点）。</p>
+<h4 id="peexport类型"><code>PeExport</code>（类型）</h4>
+<pre><code class="language-cpp">struct PeExport final {</code></pre>
+<p>一个导出符号。</p>
+<h4 id="peexportname字段"><code>PeExport::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>导出名；无名导出为空。</p>
+<h4 id="peexportordinal字段"><code>PeExport::Ordinal</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Ordinal</code></pre>
+<p>序号。</p>
+<h4 id="peexportrva字段"><code>PeExport::Rva</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Rva</code></pre>
+<p>符号 RVA。</p>
+<h4 id="peexportforwarded字段"><code>PeExport::Forwarded</code>（字段）</h4>
+<pre><code class="language-cpp">bool Forwarded = false</code></pre>
+<p>是否转发到别的 DLL（转发时 <code>Forwarder</code> 非空）。</p>
+<h4 id="peexportforwarder字段"><code>PeExport::Forwarder</code>（字段）</h4>
+<pre><code class="language-cpp">String Forwarder</code></pre>
+<p>转发目标（形如 <code>"KERNEL32.Sleep"</code>）。</p>
+<h4 id="pelayoutresult类型"><code>PeLayoutResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct PeLayoutResult final {</code></pre>
+<p>PE 布局解析结果。</p>
+<h4 id="pelayoutresultvalid字段"><code>PeLayoutResult::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否为合法的 PE32 / PE32+ 映像。</p>
+<h4 id="pelayoutresultis64bit字段"><code>PeLayoutResult::Is64Bit</code>（字段）</h4>
+<pre><code class="language-cpp">bool Is64Bit = false</code></pre>
+<p>是否 PE32+（64 位）。</p>
+<h4 id="pelayoutresultimagebase字段"><code>PeLayoutResult::ImageBase</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 ImageBase</code></pre>
+<p>首选加载基址。</p>
+<h4 id="pelayoutresultsections字段"><code>PeLayoutResult::Sections</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;PeSection&gt; Sections</code></pre>
+<p>节区列表（按节表顺序）。</p>
+<h4 id="pelayoutresulterror字段"><code>PeLayoutResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>错误说明（<code>Valid</code> 为 false 时有效）。</p>
+<h4 id="pelayout类型"><code>PeLayout</code>（类型）</h4>
+<pre><code class="language-cpp">class PeLayout final {</code></pre>
+<p>以「只读视图」方式解析 PE 文件的结构。</p>
+<ul><li>说明：不分配额外缓冲区、不修改输入、不抛异常。全部数据来自调用方 提供的 <code>Span</code>，因此生命周期由调用方保证。 只支持 <strong>PE32 / PE32+</strong>（Windows 可执行与 DLL）。ELF / Mach-O 不在本模块范围内 —— 若要支持，应当新增独立的布局类型， 而不是在这个类里加分支：两种格式的节语义相差太大， 合并后每个函数都要先判断格式，反而更容易出错。</li></ul>
+<h4 id="pelayoutpelayout方法"><code>PeLayout::PeLayout</code>（方法）</h4>
+<pre><code class="language-cpp">PeLayout()</code></pre>
+<p>禁止实例化。</p>
+<h4 id="pelayoutread16方法"><code>PeLayout::Read16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Read16(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 16 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：完整的文件映像。</li><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值，或 0。</li></ul>
+<h4 id="pelayoutread32方法"><code>PeLayout::Read32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Read32(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 32 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：完整的文件映像。</li><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值，或 0。</li></ul>
+<h4 id="pelayoutread64方法"><code>PeLayout::Read64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Read64(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 64 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：完整的文件映像。</li><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值，或 0。</li></ul>
+<h4 id="pelayoutparse方法"><code>PeLayout::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(Collections::Span&lt;const Byte&gt; image, PeLayoutResult&amp; result)</code></pre>
+<p>解析 DOS 头 / NT 头 / 节表。</p>
+<ul><li>参数 <code>image</code>：完整的文件映像。</li><li>参数 <code>result</code>：输出：布局信息。</li><li>返回：是合法 PE 返回 true。</li><li>说明：校验链条（任一步失败即返回 false 并写 <code>Error</code>）： DOS 头 <code>"MZ"</code>，且 <code>e_lfanew</code> 指向合法范围； NT 签名 <code>"PE\0\0"</code>； 可选头魔数必须是 <code>0x10B</code>（PE32）或 <code>0x20B</code>（PE32+）； 节表本身必须完整落在映像内。 <strong>不校验</strong> <code>SizeOfImage</code>、<code>CheckSum</code> 之类装饰性字段： 加壳/重构样本里这些常年是错的，用它们做门禁会把正常样本判死。</li></ul>
+<h4 id="pelayoutrvatooffset方法"><code>PeLayout::RvaToOffset</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RvaToOffset(Collections::Span&lt;const Byte&gt; image, const PeLayoutResult&amp; layout, UInt32 rva, UInt32&amp; offset, UInt32&amp; available)</code></pre>
+<p>把 RVA 转成文件偏移，同时给出该处可读的字节数。</p>
+<ul><li>参数 <code>image</code>：完整的文件映像。</li><li>参数 <code>layout</code>：已解析的布局。</li><li>参数 <code>rva</code>：相对虚拟地址。</li><li>参数 <code>offset</code>：输出：文件偏移。</li><li>参数 <code>available</code>：输出：从该偏移起在文件内实际可读的字节数。</li><li>返回：转换成功返回 true。</li><li>说明：<strong>必须同时返回可用长度</strong>。只返回偏移的话，调用方会按 <code>VirtualSize</code> 去读，而文件里可能只有 <code>RawSize</code> 字节 —— 这就是 <code>.bss</code> 段越界读的来源。 头部的 RVA（小于第一个节的 <code>VirtualAddress</code>）按「文件偏移 = RVA」 处理：这是 PE 的约定，头部不参与对齐。</li></ul>
+<h4 id="pelayoutreadimports方法"><code>PeLayout::ReadImports</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadImports(Collections::Span&lt;const Byte&gt; image, const PeLayoutResult&amp; layout, Collections::List&lt;PeImport&gt;&amp; imports)</code></pre>
+<p>解析导入表。</p>
+<ul><li>参数 <code>image</code>：完整的文件映像。</li><li>参数 <code>layout</code>：已解析的布局。</li><li>参数 <code>imports</code>：输出：导入符号列表（按 DLL、按 thunk 顺序）。</li><li>返回：导出表存在且解析成功返回 true。</li><li>说明：遍历顺序：导入描述符数组（以 20 个 0 字节结束）→ 每个 DLL 的 <code>OriginalFirstThunk</code>（名称表）/ <code>FirstThunk</code>（IAT 表）→ 每个 thunk。 三个细节必须处理对： 优先用 <code>OriginalFirstThunk</code>（名称表）；它为 0 时退回 <code>FirstThunk</code>。绑定过的样本里两者不同，用错会读到改写过 的地址而不是名称 RVA。 thunk 最高位为 1 → 按序号导入；否则低 31 位是 <code>IMAGE_IMPORT_BY_NAME</code> 的 RVA，前两字节是 Hint， 名字从第 3 字节开始。 IAT 槽位的 RVA 要用描述符里的 <code>FirstThunk</code> 加下标算， 不能用名称表地址 —— 两者在同一 DLL 里常常相差很远。</li></ul>
+<h4 id="pelayoutreadexports方法"><code>PeLayout::ReadExports</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadExports(Collections::Span&lt;const Byte&gt; image, const PeLayoutResult&amp; layout, Collections::List&lt;PeExport&gt;&amp; exports)</code></pre>
+<p>解析导出表（仅按名称导出的一览）。</p>
+<ul><li>参数 <code>image</code>：完整的文件映像。</li><li>参数 <code>layout</code>：已解析的布局。</li><li>参数 <code>exports</code>：输出：导出符号列表（按名称表顺序）。</li><li>返回：导出表存在且解析成功返回 true。</li><li>说明：只用 <strong>名称表</strong>（<code>AddressOfNames</code> + <code>AddressOfNameOrdinals</code>）。 序号导出的符号（有 RVA 但没有名字）不在结果里 —— 这是有意的： 反向工程里按序号引用的情况极少，而把它们混进 name→rva 映射 会让「按名字找函数」的调用方拿到空名字项。 若确实需要完整导出表，应当另加一个只返回 RVA 的入口。 「转发」判定：<code>SymbolRva</code> 落在导出目录自身范围内时， 它其实是一个指向 <code>"DLL.Func"</code> 字符串的 RVA，而不是代码地址。 漏掉这一步会把转发字符串当代码去反汇编。</li></ul>
+<h4 id="pelayouttryfindexport方法"><code>PeLayout::TryFindExport</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFindExport(const Collections::List&lt;PeExport&gt;&amp; exports, const String&amp; name, UInt32&amp; rva)</code></pre>
+<p>按名称查找导出符号的 RVA。</p>
+<ul><li>参数 <code>exports</code>：已解析的导出列表。</li><li>参数 <code>name</code>：符号名（区分大小写，与 PE 导出表一致）。</li><li>参数 <code>rva</code>：输出：符号 RVA。</li><li>返回：找到返回 true。</li><li>说明：只在已解析的列表里查，不重新解析映像。</li></ul>
+<h4 id="pelayoutfirstexecutablesection方法"><code>PeLayout::FirstExecutableSection</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FirstExecutableSection(const PeLayoutResult&amp; layout)</code></pre>
+<p>找到第一个可执行节。</p>
+<ul><li>参数 <code>layout</code>：已解析的布局。</li><li>返回：节下标；没有可执行节返回 <code>NPos</code>。</li><li>说明：反汇编的入口筛选：只扫代码节，避免把数据当指令。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

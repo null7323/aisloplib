@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Linq · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html" class="active">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--linq">ASL API 参考 · Linq</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>4</td></tr>
+<tr><td>类型 / 别名</td><td>21</td></tr>
+<tr><td>方法 / 函数</td><td>182</td></tr>
+<tr><td>字段</td><td>11</td></tr>
+<tr><td>枚举值</td><td>25</td></tr>
+<tr><td>符号总数</td><td>239</td></tr>
+<tr><td>已文档化</td><td>239</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Linq/Enumerable.h</code></li><li><code>ASL/Linq/EnumerableExtensions.h</code></li><li><code>ASL/Linq/EnumerableMore.h</code></li><li><code>ASL/Linq/Expressions/Expression.h</code></li></ul>
+<h2 id="asl-linq-enumerableh">ASL/Linq/Enumerable.h</h2>
+<h4 id="elementof别名"><code>ElementOf</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementOf = std::decay_t&lt;decltype(*std::declval&lt;const TContainer&amp;&gt;().Begin())&gt;</code></pre>
+<p>容器元素类型（去掉引用与 cv）</p>
+<h4 id="enumerable类型"><code>Enumerable</code>（类型）</h4>
+<pre><code class="language-cpp">class Enumerable {</code></pre>
+<p>类型 <code>Enumerable</code>：职责与用法见下列公开成员。</p>
+<h4 id="enumerablewhere方法"><code>Enumerable::Where</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; Where(const TContainer&amp; source, Predicate predicate)</code></pre>
+<p>过滤</p>
+<h4 id="enumerableselect方法"><code>Enumerable::Select</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Select(const TContainer&amp; source, Selector selector)</code></pre>
+<p>映射</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>selector</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableany方法"><code>Enumerable::Any</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Any(const TContainer&amp; source, Predicate predicate)</code></pre>
+<p>任意一个满足</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>predicate</code>：判定条件；返回 true 的元素被选中。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableany方法"><code>Enumerable::Any</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Any(const TContainer&amp; source)</code></pre>
+<p>非空</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableall方法"><code>Enumerable::All</code>（方法）</h4>
+<pre><code class="language-cpp">static bool All(const TContainer&amp; source, Predicate predicate)</code></pre>
+<p>全部满足（空序列返回 true，与 .NET 一致）</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>predicate</code>：判定条件；返回 true 的元素被选中。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerablecount方法"><code>Enumerable::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Count(const TContainer&amp; source)</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="enumerablecount方法"><code>Enumerable::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Count(const TContainer&amp; source, Predicate predicate)</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>predicate</code>：判定条件；返回 true 的元素被选中。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="enumerablesum方法"><code>Enumerable::Sum</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Sum(const TContainer&amp; source)</code></pre>
+<p>求和（TResult 默认取元素类型）</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="enumerablesum方法"><code>Enumerable::Sum</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Sum(const TContainer&amp; source, Selector selector)</code></pre>
+<p>对每个元素取"键"再求和</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>selector</code>：其类型与用途由方法签名决定。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="enumerablemin方法"><code>Enumerable::Min</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Min(const TContainer&amp; source)</code></pre>
+<p>提供 <code>Min</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerablemax方法"><code>Enumerable::Max</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Max(const TContainer&amp; source)</code></pre>
+<p>提供 <code>Max</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableaverage方法"><code>Enumerable::Average</code>（方法）</h4>
+<pre><code class="language-cpp">static double Average(const TContainer&amp; source)</code></pre>
+<p>提供 <code>Average</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerablefirst方法"><code>Enumerable::First</code>（方法）</h4>
+<pre><code class="language-cpp">static auto First(const TContainer&amp; source, Predicate predicate)</code></pre>
+<p>提供 <code>First</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>predicate</code>：判定条件；返回 true 的元素被选中。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerablefirst方法"><code>Enumerable::First</code>（方法）</h4>
+<pre><code class="language-cpp">static auto First(const TContainer&amp; source)</code></pre>
+<p>提供 <code>First</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerablefirstordefault方法"><code>Enumerable::FirstOrDefault</code>（方法）</h4>
+<pre><code class="language-cpp">static auto FirstOrDefault(const TContainer&amp; source, Predicate predicate, Implementation::ElementOf&lt;TContainer&gt; fallback = {})</code></pre>
+<p>找不到时返回 fallback，而不是抛异常</p>
+<h4 id="enumerablelast方法"><code>Enumerable::Last</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Last(const TContainer&amp; source)</code></pre>
+<p>提供 <code>Last</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerablecontains方法"><code>Enumerable::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Contains(const TContainer&amp; source, const TValue&amp; value)</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="enumerabledistinct方法"><code>Enumerable::Distinct</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; Distinct(const TContainer&amp; source)</code></pre>
+<p>去重（保持首次出现的顺序，需要元素可比较）</p>
+<h4 id="enumerableorderby方法"><code>Enumerable::OrderBy</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; OrderBy(const TContainer&amp; source, KeySelector keySelector)</code></pre>
+<p>排序（稳定插入排序的物化版本，小序列足够，大序列请直接用 Algorithms::Sort）</p>
+<h4 id="enumerableorderbydescending方法"><code>Enumerable::OrderByDescending</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; OrderByDescending(const TContainer&amp; source, KeySelector keySelector)</code></pre>
+<p>提供 <code>OrderByDescending</code> 相关的功能；具体语义见实现。</p>
+<h4 id="enumerabletake方法"><code>Enumerable::Take</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; Take(const TContainer&amp; source, SizeType count)</code></pre>
+<p>前 count 个</p>
+<h4 id="enumerableskip方法"><code>Enumerable::Skip</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; Skip(const TContainer&amp; source, SizeType count)</code></pre>
+<p>跳过前 count 个</p>
+<h4 id="enumerableconcat方法"><code>Enumerable::Concat</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; Concat(const TContainer&amp; first, const TOther&amp; second)</code></pre>
+<p>拼接</p>
+<h4 id="enumerablereverse方法"><code>Enumerable::Reverse</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementOf&lt;TContainer&gt;&gt; Reverse(const TContainer&amp; source)</code></pre>
+<p>反转</p>
+<h4 id="enumerableaggregate方法"><code>Enumerable::Aggregate</code>（方法）</h4>
+<pre><code class="language-cpp">static TAccumulator Aggregate(const TContainer&amp; source, TAccumulator seed, Function function)</code></pre>
+<p>聚合：seed 作为初值，逐元素累积</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>seed</code>：随机种子；相同种子产生可复现的序列。</li><li>参数 <code>function</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableremoveall方法"><code>Enumerable::RemoveAll</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RemoveAll(TContainer&amp; source, Predicate predicate)</code></pre>
+<p>只保留满足条件的元素（原地过滤），返回被删除的个数</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>predicate</code>：判定条件；返回 true 的元素被选中。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-linq-enumerableextensionsh">ASL/Linq/EnumerableExtensions.h</h2>
+<h4 id="grouping类型"><code>Grouping</code>（类型）</h4>
+<pre><code class="language-cpp">struct Grouping {</code></pre>
+<p>类型 <code>Grouping</code>：职责与用法见下列公开成员。</p>
+<h4 id="groupingkey字段"><code>Grouping::Key</code>（字段）</h4>
+<pre><code class="language-cpp">TKey Key</code></pre>
+<p>保存 <code>Key</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="groupingelements字段"><code>Grouping::Elements</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;TElement&gt; Elements</code></pre>
+<p>保存 <code>Elements</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="groupingcount方法"><code>Grouping::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="indexed类型"><code>Indexed</code>（类型）</h4>
+<pre><code class="language-cpp">struct Indexed {</code></pre>
+<p>类型 <code>Indexed</code>：职责与用法见下列公开成员。</p>
+<h4 id="indexedindex字段"><code>Indexed::Index</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Index</code></pre>
+<p>保存 <code>Index</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="indexeditem字段"><code>Indexed::Item</code>（字段）</h4>
+<pre><code class="language-cpp">TElement Item</code></pre>
+<p>保存 <code>Item</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="keycount类型"><code>KeyCount</code>（类型）</h4>
+<pre><code class="language-cpp">struct KeyCount {</code></pre>
+<p>类型 <code>KeyCount</code>：职责与用法见下列公开成员。</p>
+<h4 id="keycountkey字段"><code>KeyCount::Key</code>（字段）</h4>
+<pre><code class="language-cpp">TKey Key</code></pre>
+<p>保存 <code>Key</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="keycountcount字段"><code>KeyCount::Count</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Count</code></pre>
+<p>保存 <code>Count</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="elementtype别名"><code>ElementType</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementType = std::decay_t&lt;decltype(*std::declval&lt;const TContainer&amp;&gt;().Begin())&gt;</code></pre>
+<p>别名 <code>ElementType</code>：等价于声明中的目标类型。</p>
+<h4 id="enumerableextensions类型"><code>EnumerableExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">class EnumerableExtensions {</code></pre>
+<p>类型 <code>EnumerableExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="enumerableextensionsgroupby方法"><code>EnumerableExtensions::GroupBy</code>（方法）</h4>
+<pre><code class="language-cpp">static auto GroupBy(const TContainer&amp; source, TKeySelector keySelector)</code></pre>
+<p>提供 <code>GroupBy</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>keySelector</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionsgroupby方法"><code>EnumerableExtensions::GroupBy</code>（方法）</h4>
+<pre><code class="language-cpp">static auto GroupBy(const TContainer&amp; source, TKeySelector keySelector, TElementSelector elementSelector)</code></pre>
+<p>函数 <code>GroupBy</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>keySelector</code>：输入参数 <code>keySelector</code>。</li><li>参数 <code>elementSelector</code>：输入参数 <code>elementSelector</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="enumerableextensionstodictionary方法"><code>EnumerableExtensions::ToDictionary</code>（方法）</h4>
+<pre><code class="language-cpp">static auto ToDictionary(const TContainer&amp; source, TKeySelector keySelector)</code></pre>
+<p>提供 <code>ToDictionary</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>keySelector</code>：其类型与用途由方法签名决定。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="enumerableextensionstodictionary方法"><code>EnumerableExtensions::ToDictionary</code>（方法）</h4>
+<pre><code class="language-cpp">static auto ToDictionary(const TContainer&amp; source, TKeySelector keySelector, TValueSelector valueSelector)</code></pre>
+<p>函数 <code>ToDictionary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>keySelector</code>：输入参数 <code>keySelector</code>。</li><li>参数 <code>valueSelector</code>：输入参数 <code>valueSelector</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="enumerableextensionsselectmany方法"><code>EnumerableExtensions::SelectMany</code>（方法）</h4>
+<pre><code class="language-cpp">static auto SelectMany(const TContainer&amp; source, Selector selector)</code></pre>
+<p>提供 <code>SelectMany</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>selector</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionsjoin方法"><code>EnumerableExtensions::Join</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Join(const TOuter&amp; outer, const TInner&amp; inner, TOuterKey outerKey, TInnerKey innerKey, TResultSelector resultSelector)</code></pre>
+<p>内连接：键相等的组合按外层顺序输出</p>
+<h4 id="enumerableextensionszip方法"><code>EnumerableExtensions::Zip</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Zip(const TFirst&amp; first, const TSecond&amp; second, TResultSelector selector)</code></pre>
+<p>Zip：按最短序列截断，逐对产出</p>
+<ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>second</code>：其类型与用途由方法签名决定。</li><li>参数 <code>selector</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionschunk方法"><code>EnumerableExtensions::Chunk</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt;&gt; Chunk(const TContainer&amp; source, SizeType size)</code></pre>
+<p>提供 <code>Chunk</code> 相关的功能；具体语义见实现。</p>
+<h4 id="enumerableextensionstakelast方法"><code>EnumerableExtensions::TakeLast</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; TakeLast(const TContainer&amp; source, SizeType count)</code></pre>
+<p>提供 <code>TakeLast</code> 相关的功能；具体语义见实现。</p>
+<h4 id="enumerableextensionsskiplast方法"><code>EnumerableExtensions::SkipLast</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; SkipLast(const TContainer&amp; source, SizeType count)</code></pre>
+<p>提供 <code>SkipLast</code> 相关的功能；具体语义见实现。</p>
+<h4 id="enumerableextensionsdefaultifempty方法"><code>EnumerableExtensions::DefaultIfEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; DefaultIfEmpty(const TContainer&amp; source)</code></pre>
+<p>提供 <code>DefaultIfEmpty</code> 相关的功能；具体语义见实现。</p>
+<h4 id="enumerableextensionssingle方法"><code>EnumerableExtensions::Single</code>（方法）</h4>
+<pre><code class="language-cpp">static Implementation::ElementType&lt;TContainer&gt; Single(const TContainer&amp; source)</code></pre>
+<p>提供 <code>Single</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionssingleordefault方法"><code>EnumerableExtensions::SingleOrDefault</code>（方法）</h4>
+<pre><code class="language-cpp">static Implementation::ElementType&lt;TContainer&gt; SingleOrDefault(const TContainer&amp; source)</code></pre>
+<p>提供 <code>SingleOrDefault</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionselementat方法"><code>EnumerableExtensions::ElementAt</code>（方法）</h4>
+<pre><code class="language-cpp">static Implementation::ElementType&lt;TContainer&gt; ElementAt(const TContainer&amp; source, SizeType index)</code></pre>
+<p>提供 <code>ElementAt</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionselementatordefault方法"><code>EnumerableExtensions::ElementAtOrDefault</code>（方法）</h4>
+<pre><code class="language-cpp">static Implementation::ElementType&lt;TContainer&gt; ElementAtOrDefault(const TContainer&amp; source, SizeType index)</code></pre>
+<p>函数 <code>ElementAtOrDefault</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="enumerableextensionsindex方法"><code>EnumerableExtensions::Index</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Indexed&lt;Implementation::ElementType&lt;TContainer&gt;&gt;&gt; Index(const TContainer&amp; source)</code></pre>
+<p>.NET 9 的 Index()：把元素和它的下标配对</p>
+<h4 id="enumerableextensionssequenceequal方法"><code>EnumerableExtensions::SequenceEqual</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SequenceEqual(const TFirst&amp; first, const TSecond&amp; second)</code></pre>
+<p>提供 <code>SequenceEqual</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>second</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionsdistinctby方法"><code>EnumerableExtensions::DistinctBy</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; DistinctBy(const TContainer&amp; source, TKeySelector keySelector)</code></pre>
+<p>提供 <code>DistinctBy</code> 相关的功能；具体语义见实现。</p>
+<h4 id="enumerableextensionscountby方法"><code>EnumerableExtensions::CountBy</code>（方法）</h4>
+<pre><code class="language-cpp">static auto CountBy(const TContainer&amp; source, TKeySelector keySelector)</code></pre>
+<p>返回 <code>CountBy</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>keySelector</code>：其类型与用途由方法签名决定。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="enumerableextensionsaggregateby方法"><code>EnumerableExtensions::AggregateBy</code>（方法）</h4>
+<pre><code class="language-cpp">static auto AggregateBy(const TContainer&amp; source, TKeySelector keySelector, TAccumulate seed, TAccumulator accumulator)</code></pre>
+<p>函数 <code>AggregateBy</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>keySelector</code>：输入参数 <code>keySelector</code>。</li><li>参数 <code>seed</code>：输入参数 <code>seed</code>。</li><li>参数 <code>accumulator</code>：输入参数 <code>accumulator</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="enumerableextensionsrange方法"><code>EnumerableExtensions::Range</code>（方法）</h4>
+<pre><code class="language-cpp">static inline Collections::List&lt;Int32&gt; Range(Int32 start, Int32 count)</code></pre>
+<p>提供 <code>Range</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>start</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="enumerableextensionsrepeat方法"><code>EnumerableExtensions::Repeat</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;T&gt; Repeat(const T&amp; value, SizeType count)</code></pre>
+<p>提供 <code>Repeat</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-linq-enumerablemoreh">ASL/Linq/EnumerableMore.h</h2>
+<h4 id="islist类型"><code>IsList</code>（类型）</h4>
+<pre><code class="language-cpp">struct IsList : std::false_type {}</code></pre>
+<p>判断类型是否为 Collections::List；用于 FlattenDeep 的递归展开分支选择。</p>
+<h4 id="islistislist类型"><code>IsList::IsList</code>（类型）</h4>
+<pre><code class="language-cpp">struct IsList&lt;Collections::List&lt;T&gt;&gt; : std::true_type {}</code></pre>
+<p>类型 <code>IsList</code>：职责与用法见下列公开成员。</p>
+<h4 id="islistislistflattenleaf类型"><code>IsList::IsList::FlattenLeaf</code>（类型）</h4>
+<pre><code class="language-cpp">struct FlattenLeaf {</code></pre>
+<p>递归求嵌套列表的最内层叶子类型；非列表类型原样返回。</p>
+<h4 id="islistislistflattenleaftype别名"><code>IsList::IsList::FlattenLeaf::Type</code>（别名）</h4>
+<pre><code class="language-cpp">using Type = T</code></pre>
+<p>别名 <code>Type</code>：等价于声明中的目标类型。</p>
+<h4 id="islistislistflattenleaf类型"><code>IsList::IsList::FlattenLeaf</code>（类型）</h4>
+<pre><code class="language-cpp">struct FlattenLeaf&lt;Collections::List&lt;T&gt;&gt; {</code></pre>
+<p>类型 <code>FlattenLeaf</code>：职责与用法见下列公开成员。</p>
+<h4 id="islistislistflattenleaftype别名"><code>IsList::IsList::FlattenLeaf::Type</code>（别名）</h4>
+<pre><code class="language-cpp">using Type = typename FlattenLeaf&lt;T&gt;::Type</code></pre>
+<p>别名 <code>Type</code>：等价于声明中的目标类型。</p>
+<h4 id="islistenumerablemore类型"><code>IsList::EnumerableMore</code>（类型）</h4>
+<pre><code class="language-cpp">class EnumerableMore {</code></pre>
+<p>类型 <code>EnumerableMore</code>：职责与用法见下列公开成员。</p>
+<h4 id="islistenumerablemorechunk方法"><code>IsList::EnumerableMore::Chunk</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt;&gt; Chunk(const TContainer&amp; source, SizeType size)</code></pre>
+<p>按源顺序把元素切成连续的定长块，最后一块允许不足 size。 空输入返回空列表；size 为 0 时返回空列表（不同于 EnumerableExtensions::Chunk 的抛异常策略）。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>size</code>：每块元素数；为 0 时结果为空。</li><li>返回：块的有序列表；size 非 0 时块中元素总数等于源元素数。</li></ul>
+<h4 id="islistenumerablemoredistinctby方法"><code>IsList::EnumerableMore::DistinctBy</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; DistinctBy(const TContainer&amp; source, TKeySelector keySelector)</code></pre>
+<p>按 keySelector 得到的键去重，同一键只保留首次出现的元素，输出保持源顺序。 空输入返回空列表；键类型须能作为 Dictionary 的键（可哈希且支持 ==）。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>keySelector</code>：对每个元素计算键的可调用对象。</li><li>返回：去重后的元素列表，顺序与首次出现顺序一致。</li></ul>
+<h4 id="islistenumerablemoredecltype方法"><code>IsList::EnumerableMore::decltype</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Grouping&lt; std::decay_t&lt;decltype(std::declval&lt;TKeySelector&amp;&gt;()(*std::declval&lt;const TContainer&amp;&gt;().Begin()))&gt;, Implementation::ElementType&lt;TContainer&gt;&gt;&gt; GroupAdjacent(const TContainer&amp; source, TKeySelector keySelector)</code></pre>
+<p>仅把相邻且键相等的元素合并为一组：组按首次出现顺序输出，组内元素保持源顺序。 相同键若不相邻会产生多个组（与 GroupBy 不同）；空输入返回空列表；键类型须支持 ==。 结果组的类型复用 EnumerableExtensions.h 中的 Grouping。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>keySelector</code>：对每个元素计算键的可调用对象。</li><li>返回：相邻分组的有序列表。</li></ul>
+<h4 id="islistenumerablemorescan方法"><code>IsList::EnumerableMore::Scan</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;TAccumulate&gt; Scan(const TContainer&amp; source, TAccumulate seed, TAccumulator accumulator)</code></pre>
+<p>前缀折叠（scan）：第 i 项结果等于 accumulator(前一项结果, 第 i 个元素)。 输出 n 项，包含第一步的结果但不包含 seed；空输入返回空列表。 结合顺序固定为自左向右的源顺序，故 accumulator 即便可交换也按此顺序求值； 当 accumulator 不满足交换律时，结果由源顺序决定，调用者需自行保证其结合语义。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>seed</code>：累加器初值，仅参与第一步计算，不作为输出项。</li><li>参数 <code>accumulator</code>：接收当前累加值与元素并返回新累加值的可调用对象。</li><li>返回：每一步中间结果构成的有序列表。</li></ul>
+<h4 id="islistenumerablemoretakewhile方法"><code>IsList::EnumerableMore::TakeWhile</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; TakeWhile(const TContainer&amp; source, TPredicate predicate)</code></pre>
+<p>从开头连续取满足 predicate 的元素，遇到第一个不满足的元素即停止，该元素及其后继均不输出。 空输入返回空列表且不调用 predicate；全部满足时返回全部元素。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>predicate</code>：接收元素并返回布尔值的可调用对象。</li><li>返回：起始连续满足条件的元素列表。</li></ul>
+<h4 id="islistenumerablemoreskipwhile方法"><code>IsList::EnumerableMore::SkipWhile</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; SkipWhile(const TContainer&amp; source, TPredicate predicate)</code></pre>
+<p>跳过开头连续满足 predicate 的元素，从第一个不满足的元素起输出其后的全部元素，此后不再调用 predicate。 空输入或全部元素均满足时返回空列表。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>predicate</code>：接收元素并返回布尔值的可调用对象。</li><li>返回：跳过起始连续满足条件后的剩余元素列表。</li></ul>
+<h4 id="islistenumerablemoretakeuntil方法"><code>IsList::EnumerableMore::TakeUntil</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; TakeUntil(const TContainer&amp; source, TPredicate predicate)</code></pre>
+<p>取第一个满足 predicate 的元素之前的所有元素：触发元素本身不包含在结果中，遇到后立即停止。 没有元素满足条件时输出全部元素；空输入返回空列表且不调用 predicate。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>predicate</code>：接收元素并返回布尔值的可调用对象；用于判定触发元素。</li><li>返回：触发元素之前的元素列表。</li></ul>
+<h4 id="islistenumerablemoreskipuntil方法"><code>IsList::EnumerableMore::SkipUntil</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt; SkipUntil(const TContainer&amp; source, TPredicate predicate)</code></pre>
+<p>跳过开头元素直至并包含第一个满足 predicate 的触发元素，只输出触发元素之后的元素。 没有元素满足条件时返回空列表；空输入返回空列表且不调用 predicate。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>predicate</code>：接收元素并返回布尔值的可调用对象；用于判定触发元素。</li><li>返回：触发元素之后的元素列表。</li></ul>
+<h4 id="islistenumerablemorezipshortest方法"><code>IsList::EnumerableMore::ZipShortest</code>（方法）</h4>
+<pre><code class="language-cpp">static auto ZipShortest(const TFirst&amp; first, const TSecond&amp; second, TResultSelector selector)</code></pre>
+<p>逐对取 first 与 second 的元素调用 selector，任一方耗尽即停止，结果按源顺序排列。 任一输入为空返回空列表；结果项数等于两输入长度的较小值。</p>
+<ul><li>参数 <code>first</code>：提供左侧元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>second</code>：提供右侧元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>selector</code>：接收左侧元素与右侧元素并返回结果的可调用对象。</li><li>返回：逐对计算出的结果列表。</li></ul>
+<h4 id="islistenumerablemoreziplongest方法"><code>IsList::EnumerableMore::ZipLongest</code>（方法）</h4>
+<pre><code class="language-cpp">static auto ZipLongest(const TFirst&amp; first, const TSecond&amp; second, TResultSelector selector, TDefaultA defaultA, TDefaultB defaultB)</code></pre>
+<p>逐对取 first 与 second 的元素调用 selector，直到两方都耗尽；较短一方用默认值补位。 两输入均为空时返回空列表；结果项数等于两输入长度的较大值，补位项与真实项按源顺序交替排列。 defaultA / defaultB 须可隐式转换为 selector 对应的形参类型（通常与元素类型相同）。</p>
+<ul><li>参数 <code>first</code>：提供左侧元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>second</code>：提供右侧元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>selector</code>：接收左侧值与右侧值并返回结果的可调用对象。</li><li>参数 <code>defaultA</code>：左侧耗尽时使用的补位值。</li><li>参数 <code>defaultB</code>：右侧耗尽时使用的补位值。</li><li>返回：逐对计算出的结果列表，包含补位项。</li></ul>
+<h4 id="islistenumerablemoreflatten方法"><code>IsList::EnumerableMore::Flatten</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Flatten(const TContainer&amp; nested)</code></pre>
+<p>展开一层：外层容器的每个元素都必须是 Collections::List，按外层顺序、内层顺序依次输出其元素。 外层为空或所有内层列表均为空时返回空列表；空的内层列表不产生任何输出项。</p>
+<ul><li>参数 <code>nested</code>：元素类型为 Collections::List 的外层容器，须支持 Begin() 与 End()。</li><li>返回：内层元素按顺序拼接而成的列表。</li></ul>
+<h4 id="islistenumerablemoreflattendeep方法"><code>IsList::EnumerableMore::FlattenDeep</code>（方法）</h4>
+<pre><code class="language-cpp">static auto FlattenDeep(const TContainer&amp; nested)</code></pre>
+<p>递归展开任意层嵌套的 Collections::List，按深度优先的源顺序输出叶子元素。 空容器或内层列表全为空时返回空列表；叶子类型由模板递归推导， 例如 List&lt;List&lt;List&lt;Int32&gt;&gt;&gt; 展开为 List&lt;Int32&gt;。 展开深度由 IsList 特化与 if constexpr 在编译期判定，重载用于区分叶子与列表分支。</p>
+<ul><li>参数 <code>nested</code>：可能多层嵌套的容器，须支持 Begin() 与 End()。</li><li>返回：全部叶子元素按源顺序排列的列表。</li></ul>
+<h4 id="islistenumerablemorewindow方法"><code>IsList::EnumerableMore::Window</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt;&gt; Window(const TContainer&amp; source, SizeType width, SizeType step)</code></pre>
+<p>以 width 为窗口宽度、step 为起点步长，按起点升序输出所有完整窗口。 尾部不足 width 的窗口被丢弃；空输入或 width 大于元素数时返回空列表； width 为 0 时返回空列表，step 为 0 时按 width 处理（窗口互不重叠）。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>width</code>：每个窗口的元素数；为 0 时返回空列表。</li><li>参数 <code>step</code>：相邻窗口起点的间隔；为 0 时等价于 width。</li><li>返回：完整窗口的有序列表。</li></ul>
+<h4 id="islistenumerablemorepairwise方法"><code>IsList::EnumerableMore::Pairwise</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ASL::Pair&lt; Implementation::ElementType&lt;TContainer&gt;, Implementation::ElementType&lt;TContainer&gt;&gt;&gt; Pairwise(const TContainer&amp; source)</code></pre>
+<p>输出相邻元素构成的对：(e0,e1)、(e1,e2) ……，共 n-1 对，顺序与源一致。 元素对复用 ASL::Pair 的 First / Second；空输入或仅一个元素时返回空列表。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>返回：相邻元素对的有序列表。</li></ul>
+<h4 id="islistenumerablemoredecltype方法"><code>IsList::EnumerableMore::decltype</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Dictionary&lt; std::decay_t&lt;decltype(std::declval&lt;TKeySelector&amp;&gt;()(*std::declval&lt;const TContainer&amp;&gt;().Begin()))&gt;, SizeType&gt; IndexBy(const TContainer&amp; source, TKeySelector keySelector)</code></pre>
+<p>建立键到元素下标的 Dictionary，下标从 0 开始计数；同一键重复出现时覆盖为最后一次出现的下标。 空输入返回空字典；键类型须能作为 Dictionary 的键（可哈希且支持 ==）。</p>
+<ul><li>参数 <code>source</code>：提供元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>keySelector</code>：对每个元素计算键的可调用对象。</li><li>返回：键到最后出现下标的映射。</li></ul>
+<h4 id="islistenumerablemoreinterleave方法"><code>IsList::EnumerableMore::Interleave</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TFirst&gt;&gt; Interleave(const TFirst&amp; first, const TSecond&amp; second)</code></pre>
+<p>交替取 first 与 second 的元素：f0、s0、f1、s1 ……，直到两方都耗尽。 一方提前耗尽时只继续输出另一方剩余元素；两输入均为空返回空列表。 两容器元素类型须一致，由编译期 static_assert 检查。</p>
+<ul><li>参数 <code>first</code>：提供左侧元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>second</code>：提供右侧元素的容器，须支持 Begin() 与 End()。</li><li>返回：交替排列后的元素列表。</li></ul>
+<h2 id="asl-linq-expressions-expressionh">ASL/Linq/Expressions/Expression.h</h2>
+<h4 id="expressiontype类型"><code>ExpressionType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ExpressionType : UInt8 {</code></pre>
+<p>类型 <code>ExpressionType</code>：职责与用法见下列公开成员。</p>
+<h4 id="constant枚举值"><code>Constant</code>（枚举值）</h4>
+<pre><code class="language-cpp">Constant = 0</code></pre>
+<p>枚举值 <code>Constant</code>。</p>
+<h4 id="parameter枚举值"><code>Parameter</code>（枚举值）</h4>
+<pre><code class="language-cpp">Parameter</code></pre>
+<p>枚举值 <code>Parameter</code>。</p>
+<h4 id="add枚举值"><code>Add</code>（枚举值）</h4>
+<pre><code class="language-cpp">Add</code></pre>
+<p>枚举值 <code>Add</code>。</p>
+<h4 id="subtract枚举值"><code>Subtract</code>（枚举值）</h4>
+<pre><code class="language-cpp">Subtract</code></pre>
+<p>枚举值 <code>Subtract</code>。</p>
+<h4 id="multiply枚举值"><code>Multiply</code>（枚举值）</h4>
+<pre><code class="language-cpp">Multiply</code></pre>
+<p>枚举值 <code>Multiply</code>。</p>
+<h4 id="divide枚举值"><code>Divide</code>（枚举值）</h4>
+<pre><code class="language-cpp">Divide</code></pre>
+<p>枚举值 <code>Divide</code>。</p>
+<h4 id="modulo枚举值"><code>Modulo</code>（枚举值）</h4>
+<pre><code class="language-cpp">Modulo</code></pre>
+<p>枚举值 <code>Modulo</code>。</p>
+<h4 id="negate枚举值"><code>Negate</code>（枚举值）</h4>
+<pre><code class="language-cpp">Negate</code></pre>
+<p>枚举值 <code>Negate</code>。</p>
+<h4 id="equal枚举值"><code>Equal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Equal</code></pre>
+<p>枚举值 <code>Equal</code>。</p>
+<h4 id="notequal枚举值"><code>NotEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotEqual</code></pre>
+<p>枚举值 <code>NotEqual</code>。</p>
+<h4 id="lessthan枚举值"><code>LessThan</code>（枚举值）</h4>
+<pre><code class="language-cpp">LessThan</code></pre>
+<p>枚举值 <code>LessThan</code>。</p>
+<h4 id="lessthanorequal枚举值"><code>LessThanOrEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">LessThanOrEqual</code></pre>
+<p>枚举值 <code>LessThanOrEqual</code>。</p>
+<h4 id="greaterthan枚举值"><code>GreaterThan</code>（枚举值）</h4>
+<pre><code class="language-cpp">GreaterThan</code></pre>
+<p>枚举值 <code>GreaterThan</code>。</p>
+<h4 id="greaterthanorequal枚举值"><code>GreaterThanOrEqual</code>（枚举值）</h4>
+<pre><code class="language-cpp">GreaterThanOrEqual</code></pre>
+<p>枚举值 <code>GreaterThanOrEqual</code>。</p>
+<h4 id="andalso枚举值"><code>AndAlso</code>（枚举值）</h4>
+<pre><code class="language-cpp">AndAlso</code></pre>
+<p>枚举值 <code>AndAlso</code>。</p>
+<h4 id="orelse枚举值"><code>OrElse</code>（枚举值）</h4>
+<pre><code class="language-cpp">OrElse</code></pre>
+<p>枚举值 <code>OrElse</code>。</p>
+<h4 id="not枚举值"><code>Not</code>（枚举值）</h4>
+<pre><code class="language-cpp">Not</code></pre>
+<p>枚举值 <code>Not</code>。</p>
+<h4 id="exclusiveor枚举值"><code>ExclusiveOr</code>（枚举值）</h4>
+<pre><code class="language-cpp">ExclusiveOr</code></pre>
+<p>枚举值 <code>ExclusiveOr</code>。</p>
+<h4 id="conditional枚举值"><code>Conditional</code>（枚举值）</h4>
+<pre><code class="language-cpp">Conditional</code></pre>
+<p>枚举值 <code>Conditional</code>。</p>
+<h4 id="convert枚举值"><code>Convert</code>（枚举值）</h4>
+<pre><code class="language-cpp">Convert</code></pre>
+<p>枚举值 <code>Convert</code>。</p>
+<h4 id="expressiontypename方法"><code>ExpressionTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">inline const char* ExpressionTypeName(ExpressionType type) noexcept</code></pre>
+<p>把节点类型枚举映射为稳定英文名称，供调试输出与表达式文本化使用。</p>
+<ul><li>参数 <code>type</code>：待转换的节点类型；传入未列出的枚举值时走兜底分支。</li><li>返回：返回静态字符串指针，如 <code>Add</code>、<code>Conditional</code>；未识别的枚举值返回 <code>Unknown</code>。</li></ul>
+<h4 id="evalvalue类型"><code>EvalValue</code>（类型）</h4>
+<pre><code class="language-cpp">class EvalValue {</code></pre>
+<p>类型 <code>EvalValue</code>：职责与用法见下列公开成员。</p>
+<h4 id="evalvaluekind类型"><code>EvalValue::Kind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Kind : UInt8 {</code></pre>
+<p>类型 <code>Kind</code>：职责与用法见下列公开成员。</p>
+<h4 id="evalvaluenull枚举值"><code>EvalValue::Null</code>（枚举值）</h4>
+<pre><code class="language-cpp">Null = 0</code></pre>
+<p>枚举值 <code>Null</code>。</p>
+<h4 id="evalvalueboolean枚举值"><code>EvalValue::Boolean</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boolean</code></pre>
+<p>枚举值 <code>Boolean</code>。</p>
+<h4 id="evalvalueinteger枚举值"><code>EvalValue::Integer</code>（枚举值）</h4>
+<pre><code class="language-cpp">Integer</code></pre>
+<p>枚举值 <code>Integer</code>。</p>
+<h4 id="evalvaluenumber枚举值"><code>EvalValue::Number</code>（枚举值）</h4>
+<pre><code class="language-cpp">Number</code></pre>
+<p>枚举值 <code>Number</code>。</p>
+<h4 id="evalvaluetext枚举值"><code>EvalValue::Text</code>（枚举值）</h4>
+<pre><code class="language-cpp">Text</code></pre>
+<p>枚举值 <code>Text</code>。</p>
+<h4 id="evalvalueevalvalue方法"><code>EvalValue::EvalValue</code>（方法）</h4>
+<pre><code class="language-cpp">EvalValue()</code></pre>
+<p>构造 Null 类型的默认值：数值域均为零、文本为空串，用作未绑定参数的求值结果。</p>
+<h4 id="evalvaluefromboolean方法"><code>EvalValue::FromBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">static EvalValue FromBoolean(bool value)</code></pre>
+<p>构造布尔型求值值，把布尔标志封装为动态值。</p>
+<ul><li>参数 <code>value</code>：要封装的布尔值，<code>true</code> 或 <code>false</code>。</li><li>返回：返回 <code>Kind</code> 为 <code>Boolean</code> 的 <code>EvalValue</code>。</li></ul>
+<h4 id="evalvaluefrominteger方法"><code>EvalValue::FromInteger</code>（方法）</h4>
+<pre><code class="language-cpp">static EvalValue FromInteger(Int64 value)</code></pre>
+<p>构造整数型求值值，以 64 位补码保存，避免表达式求值时溢出到浮点路径。</p>
+<ul><li>参数 <code>value</code>：要封装的整数，可覆盖 <code>Int64</code> 全范围。</li><li>返回：返回 <code>Kind</code> 为 <code>Integer</code> 的 <code>EvalValue</code>。</li></ul>
+<h4 id="evalvaluefromnumber方法"><code>EvalValue::FromNumber</code>（方法）</h4>
+<pre><code class="language-cpp">static EvalValue FromNumber(double value)</code></pre>
+<p>构造浮点型求值值，按双精度原样保存，供混合算术和文本转换使用。</p>
+<ul><li>参数 <code>value</code>：要封装的浮点值；<code>NaN</code> 与无穷大不做过滤，与数值写出逻辑不同。</li><li>返回：返回 <code>Kind</code> 为 <code>Number</code> 的 <code>EvalValue</code>。</li></ul>
+<h4 id="evalvaluefromtext方法"><code>EvalValue::FromText</code>（方法）</h4>
+<pre><code class="language-cpp">static EvalValue FromText(String value)</code></pre>
+<p>构造文本型求值值，按值接管字符串缓冲，供比较和字符串化使用。</p>
+<ul><li>参数 <code>value</code>：要封装的文本，按值传入后移动保存；允许为空串。</li><li>返回：返回 <code>Kind</code> 为 <code>Text</code> 的 <code>EvalValue</code>。</li></ul>
+<h4 id="evalvaluetype方法"><code>EvalValue::Type</code>（方法）</h4>
+<pre><code class="language-cpp">Kind Type() const noexcept</code></pre>
+<p>读取当前动态类型标签，决定后续该调用哪个 <code>AsXxx</code> 转换函数。</p>
+<ul><li>返回：返回 <code>Null</code>、<code>Boolean</code>、<code>Integer</code>、<code>Number</code> 或 <code>Text</code> 之一。</li></ul>
+<h4 id="evalvalueisnull方法"><code>EvalValue::IsNull</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNull() const noexcept</code></pre>
+<p>判断是否为默认空值，用于区分未绑定参数与显式写入的零值。</p>
+<ul><li>返回：<code>Kind</code> 为 <code>Null</code> 时返回 <code>true</code>。</li></ul>
+<h4 id="evalvalueisinteger方法"><code>EvalValue::IsInteger</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInteger() const noexcept</code></pre>
+<p>判断是否为整数型，决定算术是否走整数路径以避免精度损失。</p>
+<ul><li>返回：<code>Kind</code> 为 <code>Integer</code> 时返回 <code>true</code>。</li></ul>
+<h4 id="evalvalueisnumber方法"><code>EvalValue::IsNumber</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNumber() const noexcept</code></pre>
+<p>判断是否为浮点型，与 <code>IsInteger</code> 一起用于选择算术分支。</p>
+<ul><li>返回：<code>Kind</code> 为 <code>Number</code> 时返回 <code>true</code>。</li></ul>
+<h4 id="evalvalueasboolean方法"><code>EvalValue::AsBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">bool AsBoolean() const</code></pre>
+<p>按统一规则把任意动态类型解释为布尔：数值看是否为零，文本看是否为空。</p>
+<ul><li>返回：返回转换后的布尔值；<code>Null</code>、零值与空串为 <code>false</code>，其余为 <code>true</code>。</li></ul>
+<h4 id="evalvalueasint64方法"><code>EvalValue::AsInt64</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 AsInt64() const</code></pre>
+<p>把当前值转为 64 位整数：布尔 true 记 1，浮点向零截断，文本走解析转换。</p>
+<ul><li>返回：返回转换结果；<code>Null</code> 或不可解析的文本返回 0。</li></ul>
+<h4 id="evalvalueasdouble方法"><code>EvalValue::AsDouble</code>（方法）</h4>
+<pre><code class="language-cpp">double AsDouble() const</code></pre>
+<p>把当前值转为双精度：布尔 true 记 1.0，整数转换可能丢失低位精度，文本走解析转换。</p>
+<ul><li>返回：返回转换结果；<code>Null</code> 或解析失败返回 0.0。</li></ul>
+<h4 id="evalvalueasstring方法"><code>EvalValue::AsString</code>（方法）</h4>
+<pre><code class="language-cpp">String AsString() const</code></pre>
+<p>把当前值格式化为文本，供表达式的 <code>ToString</code> 与诊断输出使用。</p>
+<ul><li>返回：返回转换结果：布尔为 <code>True</code>/<code>False</code>，数值用运行时转换，<code>Null</code> 返回空串。</li></ul>
+<h4 id="evalvaluecompareto方法"><code>EvalValue::CompareTo</code>（方法）</h4>
+<pre><code class="language-cpp">int CompareTo(const EvalValue&amp; other) const</code></pre>
+<p>数值 &gt; 布尔 &gt; 文本 的一致比较</p>
+<ul><li>参数 <code>other</code>：参与比较的另一个求值值，可为任意 <code>Kind</code>。</li><li>返回：返回 -1、0、1 分别表示小于、相等、大于：数值与布尔统一按数值比较，文本按字典序，其余按 <code>Kind</code> 枚举顺序。</li><li>说明：跨类别时按 <code>Kind</code> 排序而非先做类型转换，避免整数 1 与文本 "1" 被判为相等。</li></ul>
+<h4 id="evalvalueoperator方法"><code>EvalValue::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const EvalValue&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="evalvalueoperator方法"><code>EvalValue::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const EvalValue&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="evaluationcontext类型"><code>EvaluationContext</code>（类型）</h4>
+<pre><code class="language-cpp">class EvaluationContext {</code></pre>
+<p>参数绑定表</p>
+<h4 id="evaluationcontextbind方法"><code>EvaluationContext::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">void Bind(const String&amp; name, const EvalValue&amp; value)</code></pre>
+<p>追加一条参数绑定；允许同名重复绑定，查找时最先加入的项优先。</p>
+<ul><li>参数 <code>name</code>：参数名，区分大小写，须与 <code>Parameter</code> 节点的 <code>Name</code> 一致。</li><li>参数 <code>value</code>：要绑定到该名称的值，可传 <code>Null</code> 型值表示未赋值。</li></ul>
+<h4 id="evaluationcontextlookup方法"><code>EvaluationContext::Lookup</code>（方法）</h4>
+<pre><code class="language-cpp">EvalValue Lookup(const String&amp; name) const</code></pre>
+<p>按名称在绑定表中线性查找，供 <code>Parameter</code> 节点求值时取值。</p>
+<ul><li>参数 <code>name</code>：待查找的参数名，区分大小写。</li><li>返回：命中时返回首个同名绑定的值；未找到返回 <code>Null</code> 型 <code>EvalValue</code>。</li></ul>
+<h4 id="evaluationcontextclear方法"><code>EvaluationContext::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>移除全部参数绑定，使同一个上下文可重复用于多次求值。</p>
+<h4 id="toevalvalue方法"><code>ToEvalValue</code>（方法）</h4>
+<pre><code class="language-cpp">EvalValue ToEvalValue(const T&amp; value)</code></pre>
+<p>C++ 值 -&gt; EvalValue</p>
+<ul><li>参数 <code>value</code>：待封装的 C++ 实参，支持布尔、整型、浮点、<code>String</code> 与 C 字符串。</li><li>返回：返回对应 <code>Kind</code> 的求值值；其余类型在编译期触发 <code>static_assert</code>。</li><li>说明：用 <code>if constexpr</code> 按 T 在编译期分派，无运行时开销；整型提升到 <code>Int64</code>，浮点提升到 <code>double</code>。</li></ul>
+<h4 id="fromevalvalue方法"><code>FromEvalValue</code>（方法）</h4>
+<pre><code class="language-cpp">T FromEvalValue(const EvalValue&amp; value)</code></pre>
+<p>EvalValue -&gt; C++ 值</p>
+<ul><li>参数 <code>value</code>：求值结果；其 <code>Kind</code> 与 T 不匹配时按 <code>EvalValue</code> 的转换规则取值。</li><li>返回：返回 T 类型的值；不支持的 T 在编译期触发 <code>static_assert</code>。</li><li>说明：与 <code>ToEvalValue</code> 成对使用，分别承担实参绑定和返回值转换。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr()</code></pre>
+<p>构造不持有任何节点的空句柄；<code>IsValid</code> 返回 false，节点属性访问走安全默认值。</p>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Expr(Memory::SharedPointer&lt;ExpressionNode&gt; node) : nodePointer(std::move(node))</code></pre>
+<p>用已有节点指针构造句柄，内部共享而非拷贝节点；节点一经构造不再被改写。</p>
+<ul><li>参数 <code>node</code>：指向 <code>ExpressionNode</code> 的共享指针，传空指针可构造空句柄。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr(Int32 value) : Expr(MakeConstant(EvalValue::FromInteger(value)))</code></pre>
+<p>把 32 位整数包装成 <code>Constant</code> 节点，使 <code>x + 1</code> 一类表达式可直接书写。</p>
+<ul><li>参数 <code>value</code>：整数常量，按 <code>Integer</code> 型保存。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr(Int64 value) : Expr(MakeConstant(EvalValue::FromInteger(value)))</code></pre>
+<p>把 64 位整数包装成常量节点，避免大整数被先截断为 32 位。</p>
+<ul><li>参数 <code>value</code>：64 位整数常量，覆盖 <code>Int64</code> 全范围。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr(double value) : Expr(MakeConstant(EvalValue::FromNumber(value)))</code></pre>
+<p>把双精度浮点包装成常量节点，按 <code>Number</code> 型保存。</p>
+<ul><li>参数 <code>value</code>：浮点常量，<code>NaN</code> 与无穷大原样保留。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr(float value) : Expr(MakeConstant(EvalValue::FromNumber(static_cast&lt;double&gt;(value))))</code></pre>
+<p>把单精度浮点提升为双精度后包装成常量节点。</p>
+<ul><li>参数 <code>value</code>：单精度浮点常量，提升到 <code>double</code> 不改变数值。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr(bool value) : Expr(MakeConstant(EvalValue::FromBoolean(value)))</code></pre>
+<p>把布尔值包装成常量节点，按 <code>Boolean</code> 型保存，供逻辑运算使用。</p>
+<ul><li>参数 <code>value</code>：布尔常量。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr(const String&amp; value) : Expr(MakeConstant(EvalValue::FromText(value)))</code></pre>
+<p>把文本包装成常量节点，字符串内容按值拷贝进节点。</p>
+<ul><li>参数 <code>value</code>：文本常量，允许空串。</li></ul>
+<h4 id="expr方法"><code>Expr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr(const char* value) : Expr(MakeConstant(EvalValue::FromText(String(value))))</code></pre>
+<p>把 C 字符串包装成常量节点，先构造 <code>String</code> 再交给文本常量路径。</p>
+<ul><li>参数 <code>value</code>：以空字符结尾的 C 字符串，须为非 <code>nullptr</code>。</li></ul>
+<h4 id="isvalid方法"><code>IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断句柄是否持有节点；空句柄的求值与文本化有安全默认行为，但不可构造复合表达式。</p>
+<ul><li>返回：内部共享指针非空时返回 <code>true</code>。</li></ul>
+<h4 id="nodetype方法"><code>NodeType</code>（方法）</h4>
+<pre><code class="language-cpp">ExpressionType NodeType() const</code></pre>
+<p>读取节点的 <code>ExpressionType</code> 标签，用于识别常量、参数、二元运算等节点种类。</p>
+<ul><li>返回：有效时返回实际节点类型；空句柄返回 <code>Constant</code> 作为默认值。</li></ul>
+<h4 id="parametername方法"><code>ParameterName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ParameterName() const</code></pre>
+<p>读取 <code>Parameter</code> 节点的参数名，供绑定表按名取值。</p>
+<ul><li>返回：返回参数名的常量引用；非参数节点或空句柄返回空串的静态引用。</li></ul>
+<h4 id="constantvalue方法"><code>ConstantValue</code>（方法）</h4>
+<pre><code class="language-cpp">EvalValue ConstantValue() const</code></pre>
+<p>读取 <code>Constant</code> 节点保存的求值值。</p>
+<ul><li>返回：返回常量值的副本；非常量节点或空句柄返回 <code>Null</code> 型 <code>EvalValue</code>。</li></ul>
+<h4 id="tostring方法"><code>ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>把表达式渲染为可读文本，供调试与诊断输出。</p>
+<ul><li>返回：返回节点描述，如 <code>(x + 1)</code>；空句柄返回 <code>null</code>。</li></ul>
+<h4 id="evaluate方法"><code>Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">EvalValue Evaluate(const EvaluationContext&amp; context) const</code></pre>
+<p>在给定绑定表下递归解释执行表达式，是 <code>Compile</code> 生成委托的核心步骤。</p>
+<ul><li>参数 <code>context</code>：为 <code>Parameter</code> 节点提供取值的绑定表；缺少绑定时该参数求值为 <code>Null</code>。</li><li>返回：返回求值结果；空句柄直接返回 <code>Null</code> 型 <code>EvalValue</code>。</li><li>说明：按节点类型递归下降；短路运算只求值被选中的分支，除零等错误由运行时异常抛出。</li></ul>
+<h4 id="node方法"><code>Node</code>（方法）</h4>
+<pre><code class="language-cpp">const Memory::SharedPointer&lt;ExpressionNode&gt;&amp; Node() const noexcept</code></pre>
+<p>读取内部共享节点指针，供工厂函数拼装复合表达式时复用同一节点。</p>
+<ul><li>返回：返回共享指针的常量引用；空句柄时该指针为空，调用方需先检查 <code>IsValid</code>。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator+(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator-(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator*(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator/(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator%(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator-() const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator==(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator!=(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator&lt;(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator&lt;=(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator&gt;(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator&gt;=(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator&amp;&amp;(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator||(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">Expr operator!() const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="makeconstant方法"><code>MakeConstant</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;ExpressionNode&gt; MakeConstant(EvalValue value)</code></pre>
+<p>创建 <code>Constant</code> 节点并按值保存常量，供各常量构造函数复用。</p>
+<ul><li>参数 <code>value</code>：要保存的求值值，按值移动进节点，不与调用方共享缓冲。</li><li>返回：返回新节点的共享指针。</li></ul>
+<h4 id="evaluatenode方法"><code>EvaluateNode</code>（方法）</h4>
+<pre><code class="language-cpp">EvalValue EvaluateNode(const EvaluationContext&amp; context) const</code></pre>
+<p>把求值转交给实际节点的 <code>Evaluate</code>，由节点自身按类型分派。</p>
+<ul><li>参数 <code>context</code>：向下传递的参数绑定表。</li><li>返回：返回该节点的求值结果；调用前应确保句柄有效。</li></ul>
+<h4 id="nodepointer字段"><code>nodePointer</code>（字段）</h4>
+<pre><code class="language-cpp">Memory::SharedPointer&lt;ExpressionNode&gt; nodePointer</code></pre>
+<p>指向实际节点的共享指针；多个 <code>Expr</code> 可共享同一节点，节点构造后不再修改。</p>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Constant(Int32 value)</code></pre>
+<p>创建保存 32 位整数常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：整数常量，按 <code>Integer</code> 型保存。</li><li>返回：返回引用该常量节点的 <code>Expr</code>，可作为子表达式参与组合。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Constant(Int64 value)</code></pre>
+<p>创建保存 64 位整数常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：64 位整数常量，覆盖 <code>Int64</code> 全范围。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Constant(double value)</code></pre>
+<p>创建保存双精度浮点常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：浮点常量，<code>NaN</code> 与无穷大原样保留。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Constant(bool value)</code></pre>
+<p>创建保存布尔常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：布尔常量，用于逻辑运算与条件测试。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Constant(const String&amp; value)</code></pre>
+<p>创建保存文本常量的 <code>Constant</code> 节点，按值拷贝内容。</p>
+<ul><li>参数 <code>value</code>：文本常量，允许空串。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Constant(const char* value)</code></pre>
+<p>从 C 字符串创建文本常量节点。</p>
+<ul><li>参数 <code>value</code>：以空字符结尾的 C 字符串，须为非 <code>nullptr</code>。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="parameter方法"><code>Parameter</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Parameter(const String&amp; name)</code></pre>
+<p>创建 <code>Parameter</code> 节点，求值时按名称从绑定表取值。</p>
+<ul><li>参数 <code>name</code>：参数名，区分大小写，须与 <code>EvaluationContext.Bind</code> 使用的名称一致。</li><li>返回：返回引用该参数节点的 <code>Expr</code>，供组合复合表达式。</li></ul>
+<h4 id="conditional方法"><code>Conditional</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Conditional(const Expr&amp; test, const Expr&amp; ifTrue, const Expr&amp; ifFalse)</code></pre>
+<p>创建三目条件节点：test 求值为真时取 ifTrue，否则取 ifFalse。</p>
+<ul><li>参数 <code>test</code>：条件表达式，求值时按 <code>AsBoolean</code> 解释。</li><li>参数 <code>ifTrue</code>：条件为真时求值并返回的子表达式。</li><li>参数 <code>ifFalse</code>：条件为假时求值并返回的子表达式。</li><li>返回：返回 <code>Conditional</code> 节点句柄；只有被选中的分支参与求值。</li></ul>
+<h4 id="andalso方法"><code>AndAlso</code>（方法）</h4>
+<pre><code class="language-cpp">Expr AndAlso(const Expr&amp; left, const Expr&amp; right)</code></pre>
+<p>创建短路逻辑与节点，等价于 <code>operator&amp;&amp;</code> 的显式形式。</p>
+<ul><li>参数 <code>left</code>：左侧操作数，按 <code>AsBoolean</code> 解释。</li><li>参数 <code>right</code>：右侧操作数；left 为假时不参与求值。</li><li>返回：返回 <code>AndAlso</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="orelse方法"><code>OrElse</code>（方法）</h4>
+<pre><code class="language-cpp">Expr OrElse(const Expr&amp; left, const Expr&amp; right)</code></pre>
+<p>创建短路逻辑或节点，等价于 <code>operator||</code> 的显式形式。</p>
+<ul><li>参数 <code>left</code>：左侧操作数，按 <code>AsBoolean</code> 解释。</li><li>参数 <code>right</code>：右侧操作数；left 为真时不参与求值。</li><li>返回：返回 <code>OrElse</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="exclusiveor方法"><code>ExclusiveOr</code>（方法）</h4>
+<pre><code class="language-cpp">Expr ExclusiveOr(const Expr&amp; left, const Expr&amp; right)</code></pre>
+<p>创建逻辑异或节点，两侧都会求值，结果为两者布尔值不等。</p>
+<ul><li>参数 <code>left</code>：左侧操作数，按 <code>AsBoolean</code> 解释。</li><li>参数 <code>right</code>：右侧操作数，按 <code>AsBoolean</code> 解释。</li><li>返回：返回 <code>ExclusiveOr</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="not方法"><code>Not</code>（方法）</h4>
+<pre><code class="language-cpp">Expr Not(const Expr&amp; operand)</code></pre>
+<p>创建一元逻辑取反节点。</p>
+<ul><li>参数 <code>operand</code>：被取反的表达式，求值时按 <code>AsBoolean</code> 解释。</li><li>返回：返回 <code>Not</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="expressionnode类型"><code>ExpressionNode</code>（类型）</h4>
+<pre><code class="language-cpp">class ExpressionNode {</code></pre>
+<p>类型 <code>ExpressionNode</code>：职责与用法见下列公开成员。</p>
+<h4 id="expressionnodetype字段"><code>ExpressionNode::Type</code>（字段）</h4>
+<pre><code class="language-cpp">ExpressionType Type = ExpressionType::Constant</code></pre>
+<p>节点类型标签，决定求值与文本化走哪个分支，也决定下面哪个域保存有效数据。</p>
+<h4 id="expressionnodechildren字段"><code>ExpressionNode::Children</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Memory::SharedPointer&lt;ExpressionNode&gt;&gt; Children</code></pre>
+<p>子节点列表：二元节点两个、一元节点一个、条件节点三个，叶子节点为空。</p>
+<h4 id="expressionnodeconstantvalue字段"><code>ExpressionNode::ConstantValue</code>（字段）</h4>
+<pre><code class="language-cpp">EvalValue ConstantValue</code></pre>
+<p>仅 <code>Constant</code> 节点使用的常量值，其余节点忽略该域。</p>
+<h4 id="expressionnodename字段"><code>ExpressionNode::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>仅 <code>Parameter</code> 节点使用的参数名，其余节点忽略该域。</p>
+<h4 id="expressionnodeevaluate方法"><code>ExpressionNode::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">EvalValue Evaluate(const EvaluationContext&amp; context) const</code></pre>
+<p>按 <code>Type</code> 分派求值，效果等同于访问者模式对各类节点执行的 Visit。</p>
+<ul><li>参数 <code>context</code>：参数绑定表，供 <code>Parameter</code> 节点按名取值。</li><li>返回：返回本节点的求值结果；未识别的类型返回 <code>Null</code> 型值。</li><li>说明：用 switch 内联分派而非虚调用；新增节点类型时须同步扩展此处和 <code>Describe</code>。</li></ul>
+<h4 id="expressionnodedescribe方法"><code>ExpressionNode::Describe</code>（方法）</h4>
+<pre><code class="language-cpp">String Describe() const</code></pre>
+<p>按 <code>Type</code> 生成可读文本，供表达式调试输出。</p>
+<ul><li>返回：返回节点描述，如 <code>(x + 1)</code>；常量返回其值、参数返回其名。</li><li>说明：与 <code>Evaluate</code> 构成一对按类型分派的访问入口，不改写节点状态。</li></ul>
+<h4 id="makebinary方法"><code>MakeBinary</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;ExpressionNode&gt; MakeBinary( ExpressionType type, const Memory::SharedPointer&lt;ExpressionNode&gt;&amp; left, const Memory::SharedPointer&lt;ExpressionNode&gt;&amp; right)</code></pre>
+<p>函数 <code>MakeBinary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>type</code>：输入参数 <code>type</code>。</li><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makeunary方法"><code>MakeUnary</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;ExpressionNode&gt; MakeUnary( ExpressionType type, const Memory::SharedPointer&lt;ExpressionNode&gt;&amp; operand)</code></pre>
+<p>函数 <code>MakeUnary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>type</code>：输入参数 <code>type</code>。</li><li>参数 <code>operand</code>：输入参数 <code>operand</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="makeconstant方法"><code>MakeConstant</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;ExpressionNode&gt; Expr::MakeConstant(EvalValue value)</code></pre>
+<p>函数 <code>MakeConstant</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="nodetype方法"><code>NodeType</code>（方法）</h4>
+<pre><code class="language-cpp">inline ExpressionType Expr::NodeType() const</code></pre>
+<p>函数 <code>NodeType</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="parametername方法"><code>ParameterName</code>（方法）</h4>
+<pre><code class="language-cpp">inline const String&amp; Expr::ParameterName() const</code></pre>
+<p>函数 <code>ParameterName</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="constantvalue方法"><code>ConstantValue</code>（方法）</h4>
+<pre><code class="language-cpp">inline EvalValue Expr::ConstantValue() const</code></pre>
+<p>函数 <code>ConstantValue</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="tostring方法"><code>ToString</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Expr::ToString() const</code></pre>
+<p>函数 <code>ToString</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="evaluatenode方法"><code>EvaluateNode</code>（方法）</h4>
+<pre><code class="language-cpp">inline EvalValue Expr::EvaluateNode(const EvaluationContext&amp; context) const</code></pre>
+<p>函数 <code>EvaluateNode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>context</code>：输入参数 <code>context</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator+(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator-(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator*(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator/(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator%(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator-() const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator==(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator!=(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator&lt;(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator&lt;=(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator&gt;(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator&gt;=(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator&amp;&amp;(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator||(const Expr&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Expr::operator!() const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Constant(Int32 value)</code></pre>
+<p>创建保存 32 位整数常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：整数常量，按 <code>Integer</code> 型保存。</li><li>返回：返回引用该常量节点的 <code>Expr</code>，可作为子表达式参与组合。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Constant(Int64 value)</code></pre>
+<p>创建保存 64 位整数常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：64 位整数常量，覆盖 <code>Int64</code> 全范围。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Constant(double value)</code></pre>
+<p>创建保存双精度浮点常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：浮点常量，<code>NaN</code> 与无穷大原样保留。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Constant(bool value)</code></pre>
+<p>创建保存布尔常量的 <code>Constant</code> 节点。</p>
+<ul><li>参数 <code>value</code>：布尔常量，用于逻辑运算与条件测试。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Constant(const String&amp; value)</code></pre>
+<p>创建保存文本常量的 <code>Constant</code> 节点，按值拷贝内容。</p>
+<ul><li>参数 <code>value</code>：文本常量，允许空串。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="constant方法"><code>Constant</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Constant(const char* value)</code></pre>
+<p>从 C 字符串创建文本常量节点。</p>
+<ul><li>参数 <code>value</code>：以空字符结尾的 C 字符串，须为非 <code>nullptr</code>。</li><li>返回：返回引用该常量节点的 <code>Expr</code>。</li></ul>
+<h4 id="parameter方法"><code>Parameter</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Parameter(const String&amp; name)</code></pre>
+<p>创建 <code>Parameter</code> 节点，求值时按名称从绑定表取值。</p>
+<ul><li>参数 <code>name</code>：参数名，区分大小写，须与 <code>EvaluationContext.Bind</code> 使用的名称一致。</li><li>返回：返回引用该参数节点的 <code>Expr</code>，供组合复合表达式。</li></ul>
+<h4 id="conditional方法"><code>Conditional</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Conditional(const Expr&amp; test, const Expr&amp; ifTrue, const Expr&amp; ifFalse)</code></pre>
+<p>创建三目条件节点：test 求值为真时取 ifTrue，否则取 ifFalse。</p>
+<ul><li>参数 <code>test</code>：条件表达式，求值时按 <code>AsBoolean</code> 解释。</li><li>参数 <code>ifTrue</code>：条件为真时求值并返回的子表达式。</li><li>参数 <code>ifFalse</code>：条件为假时求值并返回的子表达式。</li><li>返回：返回 <code>Conditional</code> 节点句柄；只有被选中的分支参与求值。</li></ul>
+<h4 id="andalso方法"><code>AndAlso</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr AndAlso(const Expr&amp; left, const Expr&amp; right)</code></pre>
+<p>创建短路逻辑与节点，等价于 <code>operator&amp;&amp;</code> 的显式形式。</p>
+<ul><li>参数 <code>left</code>：左侧操作数，按 <code>AsBoolean</code> 解释。</li><li>参数 <code>right</code>：右侧操作数；left 为假时不参与求值。</li><li>返回：返回 <code>AndAlso</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="orelse方法"><code>OrElse</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr OrElse(const Expr&amp; left, const Expr&amp; right)</code></pre>
+<p>创建短路逻辑或节点，等价于 <code>operator||</code> 的显式形式。</p>
+<ul><li>参数 <code>left</code>：左侧操作数，按 <code>AsBoolean</code> 解释。</li><li>参数 <code>right</code>：右侧操作数；left 为真时不参与求值。</li><li>返回：返回 <code>OrElse</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="exclusiveor方法"><code>ExclusiveOr</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr ExclusiveOr(const Expr&amp; left, const Expr&amp; right)</code></pre>
+<p>创建逻辑异或节点，两侧都会求值，结果为两者布尔值不等。</p>
+<ul><li>参数 <code>left</code>：左侧操作数，按 <code>AsBoolean</code> 解释。</li><li>参数 <code>right</code>：右侧操作数，按 <code>AsBoolean</code> 解释。</li><li>返回：返回 <code>ExclusiveOr</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="not方法"><code>Not</code>（方法）</h4>
+<pre><code class="language-cpp">inline Expr Not(const Expr&amp; operand)</code></pre>
+<p>创建一元逻辑取反节点。</p>
+<ul><li>参数 <code>operand</code>：被取反的表达式，求值时按 <code>AsBoolean</code> 解释。</li><li>返回：返回 <code>Not</code> 节点句柄，求值结果为布尔型。</li></ul>
+<h4 id="evaluatebinary方法"><code>EvaluateBinary</code>（方法）</h4>
+<pre><code class="language-cpp">inline EvalValue ExpressionNode::EvaluateBinary(const EvaluationContext&amp; context) const</code></pre>
+<p>函数 <code>EvaluateBinary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>context</code>：输入参数 <code>context</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="evaluatecomparison方法"><code>EvaluateComparison</code>（方法）</h4>
+<pre><code class="language-cpp">inline EvalValue ExpressionNode::EvaluateComparison(const EvaluationContext&amp; context) const</code></pre>
+<p>函数 <code>EvaluateComparison</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>context</code>：输入参数 <code>context</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="evaluate方法"><code>Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">inline EvalValue ExpressionNode::Evaluate(const EvaluationContext&amp; context) const</code></pre>
+<p>函数 <code>Evaluate</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>context</code>：输入参数 <code>context</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="describe方法"><code>Describe</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ExpressionNode::Describe() const</code></pre>
+<p>函数 <code>Describe</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="lambdaexpression类型"><code>LambdaExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class LambdaExpression {</code></pre>
+<p>类型 <code>LambdaExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="lambdaexpressionfunction别名"><code>LambdaExpression::Function</code>（别名）</h4>
+<pre><code class="language-cpp">using Function = Delegate&lt;TReturn(TArguments...)&gt;</code></pre>
+<p>别名 <code>Function</code>：等价于声明中的目标类型。</p>
+<h4 id="lambdaexpressionlambdaexpression方法"><code>LambdaExpression::LambdaExpression</code>（方法）</h4>
+<pre><code class="language-cpp">LambdaExpression()</code></pre>
+<p>构造无函数体、无形参的空 lambda；调用 <code>Compile</code> 前应先提供两者。</p>
+<h4 id="lambdaexpressionlambdaexpression方法"><code>LambdaExpression::LambdaExpression</code>（方法）</h4>
+<pre><code class="language-cpp">LambdaExpression(Expr lambdaBody, Collections::List&lt;Expr&gt; lambdaParameters) : body(std::move(lambdaBody)) , parameters(std::move(lambdaParameters))</code></pre>
+<p>用表达式体和形参列表构造 lambda。</p>
+<ul><li>参数 <code>lambdaBody</code>：函数体表达式，通常是包含 <code>Parameter</code> 节点的复合表达式。</li><li>参数 <code>lambdaParameters</code>：形参表达式列表，按值接管；元素应为 <code>Parameter</code> 节点。</li></ul>
+<h4 id="lambdaexpressionlambdaexpression方法"><code>LambdaExpression::LambdaExpression</code>（方法）</h4>
+<pre><code class="language-cpp">LambdaExpression(Expr lambdaBody, std::initializer_list&lt;Expr&gt; lambdaParameters) : body(std::move(lambdaBody)) , parameters(lambdaParameters.begin(), lambdaParameters.begin() + lambdaParameters.size())</code></pre>
+<p>从初始化列表构造形参的重载，便于使用 <code>{ x, y }</code> 这样的写法。</p>
+<ul><li>参数 <code>lambdaBody</code>：函数体表达式，通常引用下面列出的形参节点。</li><li>参数 <code>lambdaParameters</code>：形参表达式初始化列表，元素应为 <code>Parameter</code> 节点。</li></ul>
+<h4 id="lambdaexpressionbody方法"><code>LambdaExpression::Body</code>（方法）</h4>
+<pre><code class="language-cpp">const Expr&amp; Body() const noexcept</code></pre>
+<p>读取函数体表达式句柄。</p>
+<ul><li>返回：返回内部 <code>Expr</code> 的常量引用，生命周期与 lambda 相同。</li></ul>
+<h4 id="lambdaexpressionparameters方法"><code>LambdaExpression::Parameters</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Expr&gt;&amp; Parameters() const noexcept</code></pre>
+<p>读取形参表达式列表。</p>
+<ul><li>返回：返回参数列表的常量引用，元素顺序与委托签名中的参数顺序一致。</li></ul>
+<h4 id="lambdaexpressionparametercount方法"><code>LambdaExpression::ParameterCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ParameterCount() const noexcept</code></pre>
+<p>返回形参数量，供调用方核对实参数目。</p>
+<ul><li>返回：返回 <code>parameters</code> 中的元素个数；空 lambda 返回 0。</li></ul>
+<h4 id="lambdaexpressiontostring方法"><code>LambdaExpression::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>生成 <code>(p1, p2) =&gt; body</code> 形式的可读文本。</p>
+<ul><li>返回：返回 lambda 的表达式文本；形参名取自各 <code>Parameter</code> 节点。</li></ul>
+<h4 id="lambdaexpressioncompile方法"><code>LambdaExpression::Compile</code>（方法）</h4>
+<pre><code class="language-cpp">Function Compile() const</code></pre>
+<p>解释执行版 Compile()（对应 Expression&lt;TDelegate&gt;.Compile）</p>
+<ul><li>返回：返回可调用委托：每次调用新建求值上下文，按位置绑定实参后解释执行函数体。</li><li>说明：捕获函数体与形参的副本；与 .NET 编译成 IL 不同，这里返回解释执行闭包，无 JIT 但调用开销更高。</li></ul>
+<h4 id="lambdaexpressioninvoke方法"><code>LambdaExpression::Invoke</code>（方法）</h4>
+<pre><code class="language-cpp">TReturn Invoke(TArguments... arguments) const</code></pre>
+<p>一次性编译并调用 lambda，省去调用方手动保存委托。</p>
+<ul><li>参数 <code>arguments</code>：与 <code>TArguments</code> 一一对应的实参，按值转发给生成的委托。</li><li>返回：返回解释执行结果，已由 <code>FromEvalValue</code> 转换为 <code>TReturn</code>。</li><li>说明：每次调用都重新构造委托；重复调用同一 lambda 时应缓存 <code>Compile</code> 的结果。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

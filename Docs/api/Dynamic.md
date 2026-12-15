@@ -1,0 +1,925 @@
+# ASL API 参考 · Dynamic
+
+> 本页由 `tools/ApiDocGen.py` 从源码 XML 注释自动生成，请勿手工编辑。
+
+| 指标 | 数量 |
+|---|---:|
+| 头文件 | 3 |
+| 类型 / 别名 | 11 |
+| 方法 / 函数 | 76 |
+| 字段 | 1 |
+| 枚举值 | 7 |
+| 符号总数 | 95 |
+| 已文档化 | 95 |
+
+## 头文件
+
+- `ASL/Dynamic/DynamicDispatch.h`
+- `ASL/Dynamic/ExpandoObject.h`
+- `ASL/Dynamic/Variant.h`
+
+## ASL/Dynamic/DynamicDispatch.h
+
+#### `DynamicValueOps`（类型）
+
+```cpp
+class DynamicValueOps final {
+```
+
+对 `DynamicValue` 做类型探测、转换、克隆与判等的纯静态工具；不引入新的值类型。
+
+#### `DynamicValueOps::IsNull`（方法）
+
+```cpp
+static bool IsNull(const DynamicValue& value) noexcept
+```
+
+判断值是否为 JSON null。
+
+- 参数 `value`：待检查的值。
+- 返回：类型为 Null 时返回 `true`，否则返回 `false`。
+#### `DynamicValueOps::TryGetInt64`（方法）
+
+```cpp
+static bool TryGetInt64(const DynamicValue& value, Int64& out) noexcept
+```
+
+把 JSON number 读为 64 位有符号整数。
+
+- 参数 `value`：来源值；仅 Number 类型可转换。
+- 参数 `out`：输出：成功时写入整数位模式，或由浮点向零截断的结果。
+- 返回：类型为 Number 时返回 `true`；否则返回 `false` 且不修改 `out`。
+#### `DynamicValueOps::TryGetDouble`（方法）
+
+```cpp
+static bool TryGetDouble(const DynamicValue& value, double& out) noexcept
+```
+
+把 JSON number 读为双精度浮点。
+
+- 参数 `value`：来源值；仅 Number 类型可转换。
+- 参数 `out`：输出：成功时写入数值的浮点视图。
+- 返回：类型为 Number 时返回 `true`；否则返回 `false` 且不修改 `out`。
+#### `DynamicValueOps::TryGetString`（方法）
+
+```cpp
+static bool TryGetString(const DynamicValue& value, String& out)
+```
+
+把 JSON string 读为 `String`。
+
+- 参数 `value`：来源值；仅 String 类型可转换，不做数字到文本的隐式转换。
+- 参数 `out`：输出：成功时写入字符串内容。
+- 返回：类型为 String 时返回 `true`；否则返回 `false` 且不修改 `out`。
+#### `DynamicValueOps::TryGetBool`（方法）
+
+```cpp
+static bool TryGetBool(const DynamicValue& value, bool& out) noexcept
+```
+
+把 JSON boolean 读为 `bool`。
+
+- 参数 `value`：来源值；仅 Boolean 类型可转换，不使用 `AsBool` 的真值规则。
+- 参数 `out`：输出：成功时写入布尔值。
+- 返回：类型为 Boolean 时返回 `true`；否则返回 `false` 且不修改 `out`。
+#### `DynamicValueOps::AsBool`（方法）
+
+```cpp
+static bool AsBool(const DynamicValue& value) noexcept
+```
+
+按脚本语言的真值规则求布尔：null、false、数值 0、空串为假，其余（含数组/对象）为真。
+
+- 参数 `value`：待求值的值。
+- 返回：假值集合之外返回 `true`。
+#### `DynamicValueOps::Clone`（方法）
+
+```cpp
+static DynamicValue Clone(const DynamicValue& value)
+```
+
+深拷贝一个值：数组/对象容器及其所有后代都不与原值共享。
+
+- 参数 `value`：源值。
+- 返回：与 `value` 等价但容器完全独立的新值。
+- 说明：JsonValue 的拷贝构造调用 CopyFrom，对每个非空容器执行 `new ArrayStorage(*other)` 或 `new ObjectStorage(*other)`；List 的元素拷贝又走 JsonValue 拷贝构造， 于是递归完成整棵树的复制。因此 JsonValue 的值语义本身就是深拷贝， `return value;` 触发的正是这条路径，无需再手工递归克隆。
+#### `DynamicValueOps::ToDisplayString`（方法）
+
+```cpp
+static String ToDisplayString(const DynamicValue& value)
+```
+
+生成适合日志与 UI 展示的文本。
+
+- 参数 `value`：待展示的值。
+- 返回：String 类型直接返回其内容（不带引号）；其余类型返回紧凑 JSON 文本。
+#### `DynamicValueOps::Equals`（方法）
+
+```cpp
+static bool Equals(const DynamicValue& left, const DynamicValue& right)
+```
+
+按 JSON 值语义递归判等：类型须一致，对象按键集合与对应值比较（与成员顺序无关）。
+
+- 参数 `left`：左侧值。
+- 参数 `right`：右侧值。
+- 返回：两值结构及内容相同时返回 `true`。
+- 说明：数字比较：两者均为整数时按位模式及有无符号标记比较，否则按浮点视图比较，故 `2` 与 `2.0` 相等。
+#### `DynamicInvoker`（类型）
+
+```cpp
+class DynamicInvoker final {
+```
+
+名称到处理器的注册表；只负责分发，不校验参数的个数与类型（由处理器自行校验）。
+
+#### `DynamicInvoker::Handler`（别名）
+
+```cpp
+using Handler = Delegate<DynamicValue(const Collections::List<DynamicValue>&)>
+```
+
+处理器签名：接收参数列表，返回 `DynamicValue`。
+
+#### `DynamicInvoker::Register`（方法）
+
+```cpp
+void Register(const String& name, Handler handler)
+```
+
+注册处理器；同名重复注册直接覆盖旧处理器，不报错也不保留旧值。
+
+- 参数 `name`：处理器名称，区分大小写。
+- 参数 `handler`：要登记的处理器，可为空；空处理器注册后视为不可调用。
+#### `DynamicInvoker::TryInvoke`（方法）
+
+```cpp
+bool TryInvoke(const String& name, const Collections::List<DynamicValue>& args, DynamicValue& result) const
+```
+
+按名称调用处理器；未注册、已注销、处理器为空或处理器抛异常时返回 `false`。
+
+- 参数 `name`：要调用的名称。
+- 参数 `args`：原样转发给处理器的参数列表。
+- 参数 `result`：输出：仅处理器成功返回时写入，其余情况保持不变。
+- 返回：成功分发并拿到返回值时为 `true`。
+- 说明：异常在此转为 `false`，保证本方法不向外抛异常；参数校验完全交给处理器。
+#### `DynamicInvoker::Contains`（方法）
+
+```cpp
+bool Contains(const String& name) const noexcept
+```
+
+判断名称是否已注册（含注册了空处理器的情况）。
+
+- 参数 `name`：要查询的名称。
+- 返回：名称存在返回 `true`。
+#### `DynamicInvoker::Names`（方法）
+
+```cpp
+Collections::List<String> Names() const
+```
+
+返回当前已注册的名称快照，顺序由内部哈希表决定。
+
+- 返回：名称列表；无注册项时为空列表。
+#### `DynamicInvoker::Unregister`（方法）
+
+```cpp
+void Unregister(const String& name)
+```
+
+注销名称；名称不存在时静默返回，不改变注册表。
+
+- 参数 `name`：要注销的名称。
+#### `DynamicPropertyBag`（类型）
+
+```cpp
+class DynamicPropertyBag final {
+```
+
+以 JSON object 为存储的键值包，支持 `"a.b.c"` 形式的分层点路径。
+
+#### `DynamicPropertyBag::DynamicPropertyBag`（方法）
+
+```cpp
+DynamicPropertyBag() : root(Serialization::JsonValue::MakeObject())
+```
+
+构造一个根节点为空对象、且未绑定任何 `DynamicInvoker` 的属性包。
+
+#### `DynamicPropertyBag::Set`（方法）
+
+```cpp
+bool Set(const String& path, const DynamicValue& value)
+```
+
+按点路径写入值；缺失的中间层自动创建为空对象，已存在的对象层直接复用。
+
+- 参数 `path`：点分隔路径，如 `"a.b.c"`；每段须非空且不含空段。
+- 参数 `value`：要写入叶子位置的值，按深拷贝保存。
+- 返回：路径合法且可写入时返回 `true`。
+- 说明：写入前先在根节点的克隆上完整走通整条路径，全部成功才提交回根节点。 因此空段（`"a..b"`、首尾的点）、非对象中间层、空路径等任何失败 都不会留下部分写入，原状态保持不变。
+#### `DynamicPropertyBag::TryGet`（方法）
+
+```cpp
+bool TryGet(const String& path, DynamicValue& out) const
+```
+
+读取点路径对应的值。
+
+- 参数 `path`：点分隔路径。
+- 参数 `out`：输出：仅路径完整存在时写入，否则保持不变。
+- 返回：所有段都存在且中间层均为对象时返回 `true`。
+#### `DynamicPropertyBag::Contains`（方法）
+
+```cpp
+bool Contains(const String& path) const
+```
+
+判断点路径是否存在（叶子的值即使是 JSON null 也算存在）。
+
+- 参数 `path`：点分隔路径。
+- 返回：路径可完整解析时返回 `true`。
+#### `DynamicPropertyBag::Remove`（方法）
+
+```cpp
+bool Remove(const String& path)
+```
+
+删除点路径对应的叶子成员；中间层对象保留，不做空对象清理。
+
+- 参数 `path`：点分隔路径。
+- 返回：路径合法且叶子确实被删除时返回 `true`；失败时不修改任何状态。
+#### `DynamicPropertyBag::SetInvoker`（方法）
+
+```cpp
+void SetInvoker(const DynamicInvoker* invoker) noexcept
+```
+
+绑定一个可选的调用器；本类只保存裸指针，不拥有其生命周期。
+
+- 参数 `invoker`：调用器指针，`nullptr` 表示解除绑定。
+- 说明：调用方必须保证指针在本对象使用期间有效；由 `FromJson` 重载数据时绑定保持不变。
+#### `DynamicPropertyBag::TryCall`（方法）
+
+```cpp
+bool TryCall(const String& name, const Collections::List<DynamicValue>& args, DynamicValue& out) const
+```
+
+把调用请求转发给已绑定的 `DynamicInvoker`。
+
+- 参数 `name`：处理器名称。
+- 参数 `args`：转发给处理器的参数列表。
+- 参数 `out`：输出：仅成功时写入。
+- 返回：未绑定调用器或调用器未成功处理时返回 `false`。
+#### `DynamicPropertyBag::ToJson`（方法）
+
+```cpp
+String ToJson() const
+```
+
+把整棵属性树序列化为紧凑 JSON 文本。
+
+- 返回：根节点对象对应的 JSON 文本。
+#### `DynamicPropertyBag::FromJson`（方法）
+
+```cpp
+static bool FromJson(const String& json, DynamicPropertyBag& out, String& error)
+```
+
+从 JSON 文本整体替换属性树；根节点必须是 object。
+
+- 参数 `json`：待解析的 JSON 文本。
+- 参数 `out`：输出：成功时写入新的属性包；失败时保持不变。
+- 参数 `error`：输出：失败原因；成功时为空串。
+- 返回：解析成功且根节点为对象时返回 `true`。
+- 说明：JsonValue 的解析失败本身不抛异常；这里仍捕获所有异常以满足本头"不向外抛异常"的约束。
+#### `DynamicBinder`（类型）
+
+```cpp
+class DynamicBinder final {
+```
+
+把属性包的字段绑定到强类型委托；通过 Delegate 与编译期类型分派实现，不使用 RTTI。
+
+#### `DynamicBinder::DynamicBinder`（方法）
+
+```cpp
+explicit DynamicBinder(DynamicPropertyBag& bag) noexcept : bag(&bag)
+```
+
+绑定到指定属性包；本类只保存引用，调用方需保证属性包活过本对象。
+
+- 参数 `bag`：被读写的属性包。
+#### `DynamicBinder::Bind`（方法）
+
+```cpp
+void Bind(const String& path, Delegate<T()> getter, Delegate<void(T)> setter)
+```
+
+注册或替换一个路径的 getter/setter；同一路径重复绑定覆盖旧条目。
+
+- 参数 `path`：属性包中的点路径。
+- 参数 `getter`：读取强类型值的委托。
+- 参数 `setter`：写入强类型值的委托。
+- 类型参数 `T`：支持 `String`、`bool`、整型与浮点型； 转换分别走 DynamicValueOps 的 TryGetString / TryGetBool / TryGetInt64 / TryGetDouble。
+- 说明：Pull 从属性包读出并调用 setter；Push 调用 getter 并写回属性包。
+#### `DynamicBinder::Pull`（方法）
+
+```cpp
+bool Pull(const String& path)
+```
+
+从属性包读取字段、转换类型并调用 setter。
+
+- 参数 `path`：已绑定的点路径。
+- 返回：字段存在、类型转换成功且 setter 正常返回时为 `true`；否则为 `false` 且属性包不变。
+- 说明：未绑定、路径不存在、类型不符或委托抛异常均返回 `false`；异常被吞掉以满足不抛异常约束。
+#### `DynamicBinder::Push`（方法）
+
+```cpp
+bool Push(const String& path)
+```
+
+调用 getter、把强类型值转换为 DynamicValue 并写回属性包。
+
+- 参数 `path`：已绑定的点路径。
+- 返回：getter 正常返回且点路径可写入时为 `true`；否则为 `false`。
+- 说明：getter 抛异常或路径非法时返回 `false`，不向外抛异常。
+#### `DynamicBinder::BoundCount`（方法）
+
+```cpp
+SizeType BoundCount() const noexcept
+```
+
+返回当前已注册的绑定数量。
+
+- 返回：绑定条目数；无绑定时返回 0。
+## ASL/Dynamic/ExpandoObject.h
+
+#### `DynamicValue`（别名）
+
+```cpp
+using DynamicValue = Serialization::JsonValue
+```
+
+成员值统一用 JsonValue 承载（字符串 / 数字 / 布尔 / 嵌套对象都能放）
+
+#### `DynamicObject`（类型）
+
+```cpp
+class DynamicObject {
+```
+
+类型 `DynamicObject`：职责与用法见下列公开成员。
+
+#### `DynamicObject::~DynamicObject`（方法）
+
+```cpp
+virtual ~DynamicObject()
+```
+
+提供 `~DynamicObject` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `DynamicObject::TryGetMember`（方法）
+
+```cpp
+virtual bool TryGetMember(const String& name, DynamicValue& result) const
+```
+
+对应 DynamicObject.TryGetMember
+
+- 参数 `name`：名称标识。
+- 参数 `result`：接收结果的输出参数；失败时通常保持不变。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `DynamicObject::TrySetMember`（方法）
+
+```cpp
+virtual bool TrySetMember(const String& name, const DynamicValue& value)
+```
+
+对应 DynamicObject.TrySetMember
+
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `DynamicObject::TryInvokeMember`（方法）
+
+```cpp
+virtual bool TryInvokeMember(const String& name, DynamicValue& result)
+```
+
+对应 DynamicObject.TryInvokeMember（无参版本）
+
+- 参数 `name`：名称标识。
+- 参数 `result`：接收结果的输出参数；失败时通常保持不变。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `DynamicObject::GetDynamicMemberNames`（方法）
+
+```cpp
+virtual Collections::List<String> GetDynamicMemberNames() const
+```
+
+对应 DynamicObject.GetDynamicMemberNames
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ExpandoObject`（类型）
+
+```cpp
+class ExpandoObject : public DynamicObject {
+```
+
+类型 `ExpandoObject`：职责与用法见下列公开成员。
+
+#### `ExpandoObject::ExpandoObject`（方法）
+
+```cpp
+ExpandoObject()
+```
+
+提供 `ExpandoObject` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ExpandoObject::operator`（方法）
+
+```cpp
+DynamicValue& operator[](const String& name)
+```
+
+对应 ExpandoObject 的索引器（成员不存在时抛 KeyNotFoundException）
+
+#### `ExpandoObject::operator`（方法）
+
+```cpp
+const DynamicValue& operator[](const String& name) const
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `name`：输入参数 `name`。
+- 返回：操作结果。
+#### `ExpandoObject::Add`（方法）
+
+```cpp
+void Add(const String& name, const DynamicValue& value)
+```
+
+对应 IDictionary<string, object>.Add
+
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ExpandoObject::Add`（方法）
+
+```cpp
+void Add(const String& name, DynamicValue&& value)
+```
+
+对应 IDictionary<string, object>.TryAdd / TryGetValue 右值重载：值被移动进成员表
+
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ExpandoObject::TryAdd`（方法）
+
+```cpp
+bool TryAdd(const String& name, const DynamicValue& value)
+```
+
+尝试完成 `TryAdd` 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。
+
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：成功时返回 `true` 并写入输出参数；失败返回 `false`，不抛异常。
+#### `ExpandoObject::TryAdd`（方法）
+
+```cpp
+bool TryAdd(const String& name, DynamicValue&& value)
+```
+
+尝试完成 `TryAdd` 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。
+
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：成功时返回 `true` 并写入输出参数；失败返回 `false`，不抛异常。
+#### `ExpandoObject::TryGetMember`（方法）
+
+```cpp
+bool TryGetMember(const String& name, DynamicValue& result) const override
+```
+
+尝试完成 `TryGetMember` 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。
+
+- 参数 `name`：名称标识。
+- 参数 `result`：接收结果的输出参数；失败时通常保持不变。
+- 返回：成功时返回 `true` 并写入输出参数；失败返回 `false`，不抛异常。
+#### `ExpandoObject::TrySetMember`（方法）
+
+```cpp
+bool TrySetMember(const String& name, const DynamicValue& value) override
+```
+
+尝试完成 `TrySetMember` 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。
+
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：成功时返回 `true` 并写入输出参数；失败返回 `false`，不抛异常。
+#### `ExpandoObject::TrySetMember`（方法）
+
+```cpp
+bool TrySetMember(const String& name, DynamicValue&& value)
+```
+
+尝试完成 `TrySetMember` 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。
+
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：成功时返回 `true` 并写入输出参数；失败返回 `false`，不抛异常。
+#### `ExpandoObject::ContainsKey`（方法）
+
+```cpp
+bool ContainsKey(const String& name) const
+```
+
+判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。
+
+- 参数 `name`：名称标识。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `ExpandoObject::Remove`（方法）
+
+```cpp
+bool Remove(const String& name)
+```
+
+移除 `Remove` 对应的元素；元素不存在时的行为见实现说明。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ExpandoObject::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ExpandoObject::Count`（方法）
+
+```cpp
+SizeType Count() const
+```
+
+返回 `Count` 表示的计数或容量；空对象返回 0。
+
+- 返回：返回计数、长度或容量；空对象返回 0。
+#### `ExpandoObject::GetDynamicMemberNames`（方法）
+
+```cpp
+Collections::List<String> GetDynamicMemberNames() const override
+```
+
+获取 `GetDynamicMemberNames` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `DynamicObjectExtensions`（类型）
+
+```cpp
+class DynamicObjectExtensions {
+```
+
+类型 `DynamicObjectExtensions`：职责与用法见下列公开成员。
+
+#### `DynamicObjectExtensions::GetMember`（方法）
+
+```cpp
+static DynamicValue GetMember(const DynamicObject& target, const String& name)
+```
+
+等价于在 C# 里写 `dynamic d = ...; var v = d.Name;`
+
+- 参数 `target`：其类型与用途由方法签名决定。
+- 参数 `name`：名称标识。
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `DynamicObjectExtensions::SetMember`（方法）
+
+```cpp
+static void SetMember(DynamicObject& target, const String& name, const DynamicValue& value)
+```
+
+等价于 `d.Name = value;`
+
+- 参数 `target`：其类型与用途由方法签名决定。
+- 参数 `name`：名称标识。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `DynamicObjectExtensions::IsMemberDefined`（方法）
+
+```cpp
+static bool IsMemberDefined(const DynamicObject& target, const String& name)
+```
+
+判断 `IsMemberDefined` 描述的条件是否成立。
+
+- 参数 `target`：其类型与用途由方法签名决定。
+- 参数 `name`：名称标识。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+## ASL/Dynamic/Variant.h
+
+#### `VariantKind`（类型）
+
+```cpp
+enum class VariantKind : UInt8 {
+```
+
+Variant 承载的类型。
+
+#### `Empty`（枚举值）
+
+```cpp
+Empty = 0
+```
+
+空。
+
+#### `Integer`（枚举值）
+
+```cpp
+Integer = 1
+```
+
+Int64。
+
+#### `Real`（枚举值）
+
+```cpp
+Real = 2
+```
+
+Float64。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 3
+```
+
+布尔。
+
+#### `Pointer`（枚举值）
+
+```cpp
+Pointer = 4
+```
+
+裸指针。
+
+#### `Text`（枚举值）
+
+```cpp
+Text = 5
+```
+
+文本（拥有）。
+
+#### `View`（枚举值）
+
+```cpp
+View = 6
+```
+
+文本视图（不拥有）。
+
+#### `Variant`（类型）
+
+```cpp
+class Variant final {
+```
+
+小型动态值（无 RTTI、无引用计数）。
+
+#### `Variant::InlineTextCapacity`（字段）
+
+```cpp
+static constexpr SizeType InlineTextCapacity = 15
+```
+
+短文本内联容量（另留 1 字节存长度）。
+
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant() noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(Int32 value) noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `value`：输入参数 `value`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(Int64 value) noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `value`：输入参数 `value`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(UInt64 value) noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `value`：输入参数 `value`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(Float64 value) noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `value`：输入参数 `value`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(bool value) noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `value`：输入参数 `value`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(void* value) noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `value`：输入参数 `value`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(const char* text)
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `text`：输入参数 `text`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(StringView text)
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `text`：输入参数 `text`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(const String& text)
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `text`：输入参数 `text`。
+#### `Variant::~Variant`（方法）
+
+```cpp
+~Variant()
+```
+
+函数 `~Variant`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(const Variant& other)
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `other`：输入参数 `other`。
+#### `Variant::Variant`（方法）
+
+```cpp
+Variant(Variant&& other) noexcept
+```
+
+构造 `Variant`：按参数初始化实例。
+
+- 参数 `other`：输入参数 `other`。
+#### `Variant::operator`（方法）
+
+```cpp
+Variant& operator=(const Variant& other)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `other`：输入参数 `other`。
+- 返回：操作结果。
+#### `Variant::operator`（方法）
+
+```cpp
+Variant& operator=(Variant&& other) noexcept
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `other`：输入参数 `other`。
+- 返回：操作结果。
+#### `Variant::Swap`（方法）
+
+```cpp
+void Swap(Variant& other) noexcept
+```
+
+交换两个值。
+
+#### `Variant::Kind`（方法）
+
+```cpp
+VariantKind Kind() const noexcept
+```
+
+当前类型。
+
+#### `Variant::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空。
+
+#### `Variant::IsTextInline`（方法）
+
+```cpp
+bool IsTextInline() const noexcept
+```
+
+文本是否内联存储（无堆分配）。
+
+#### `Variant::AsInt64`（方法）
+
+```cpp
+Int64 AsInt64(Int64 fallback = 0) const noexcept
+```
+
+读取整数；类型不符返回默认值。
+
+#### `Variant::AsDouble`（方法）
+
+```cpp
+Float64 AsDouble(Float64 fallback = 0) const noexcept
+```
+
+读取实数；类型不符返回默认值。
+
+#### `Variant::AsBool`（方法）
+
+```cpp
+bool AsBool(bool fallback = false) const noexcept
+```
+
+读取布尔（非 0 为真）。
+
+#### `Variant::AsPointer`（方法）
+
+```cpp
+void* AsPointer() const noexcept
+```
+
+读取指针；类型不符返回 nullptr。
+
+#### `Variant::AsView`（方法）
+
+```cpp
+StringView AsView() const noexcept
+```
+
+读取文本视图（不复制）。
+
+#### `Variant::Equals`（方法）
+
+```cpp
+bool Equals(const Variant& other) const noexcept
+```
+
+值相等（文本按内容比较，不区分内联/堆存储）。

@@ -1,0 +1,1204 @@
+#!/usr/bin/env bash
+# ============================================================================
+#  AISlopLibrary (ASL) 构建脚本
+#
+#  使用 Visual Studio 自带的 clang 工具集（clang.exe + MSVC 头文件），
+#  不依赖 CMake。若需要正式构建，请优先使用 CMakeLists.txt。
+#
+#  用法：
+#      ./build.sh              # 编译并运行测试（Release）
+#      ./build.sh debug        # 编译并运行测试（-O0 -g）
+#      ./build.sh only         # 只编译测试，不运行
+#      ./build.sh release      # 同默认（-O2），显式别名
+#      ./build.sh check        # 只做语法检查（-fsyntax-only，约 27s，最快反馈）
+#      ./build.sh pch          # 生成预编译头并用它编译测试（多 TU 工程适用）
+#      ./build.sh bench        # 编译并运行性能冒烟测试
+#      ./build.sh hotbench     # 高频路径扫描（自带 std 基线，找热点用）
+#      ./build.sh scriptbench    # 脚本 VM 多场景基准
+#      ./build.sh stringbench   # String/SSO/Builder 基准
+#      ./build.sh listbench     # List 前向区间构造基准
+#      ./build.sh emitbench     # ILGenerator 字符串/成员去重基准
+#      ./build.sh rgbench       # RenderGraphCompiler 冷暖编译基准
+#      ./build.sh matrixautobench # 矩阵多尺寸基准（保留自动向量化）
+#      ./build.sh sortbench    # 编译并运行排序全场景对比（Rust 形式 vs 原实现 vs std）
+#      ./build.sh latest       # 用最新语言标准（clang -std=c++2c）编译并运行测试
+#
+#  测试筛选（改一处模块时不必等全量）：
+#      ASL_TEST_ONLY=245,246 ./build.sh debug    # 只跑名字含 245 或 246 的用例
+#      ASL_TEST_SKIP=Net     ./build.sh release  # 跳过名字含 Net 的用例
+#      ASL_TEST_TIMING=1     ./build.sh debug    # 结束时列出最慢的 12 个小节
+#  用例名就是函数名（如 TestRound245），子串匹配、逗号分隔。
+#
+#  SIMD 级别（默认不加 -m 开关，SSE2 基线，产物可移植）：
+#      ASL_SIMD=avx2 ./build.sh release          # 加 -mavx2，激活 32 字节内核
+#      ASL_SIMD=native ./build.sh release        # 按本机 CPU 最优，产物不可移植
+#
+#  可选模块（默认开启，用 -D 关闭）：
+#      ASL_ENABLE_PLATFORM_BINDINGS=0   一次性关掉所有平台绑定模块
+#      ASL_ENABLE_DRAWING=0             只关 Drawing（软件光栅化 + PNG）
+#      ASL_ENABLE_MEDIA=0               只关 Media（系统提示音 / WAV 播放）
+#
+#  编译效率（clang 22 / MSVC STL 实测，见各分域汇总头注释）
+#  --------------------------------------------------------------------------
+#  瓶颈不在头文件解析：两个全量汇总头预处理 556078 行、前端约 6.9~12.3 秒，
+#  而单个 37921 行测试 TU 的完整 -O2 编译约 156.7 秒，其中指令选择占绝大部分。
+#  因此按收益排序：
+#    1) 按需包含：只包含需要的分域头（ASL/Core/Core.h 等），前端 12.3s → 2.3s；
+#    2) 拆分大型 TU 并并行编译：8 个 TU 串行 145.7s → 并行 23.3s（6.3x）；
+#    3) 多 TU 工程用 PCH：并行 23.3s → 6.4s（再 3.6x，合计 22.6x）；
+#    4) 日常改动用 `check`（约 27s）或 `debug`（-O0，约 25s）代替 -O2 全量。
+#  注意：PCH 对**单个巨型 TU 是负收益**（本仓库测试 TU 实测 338s > 156s），
+#  因为省下的前端时间抵不过 PCH 反序列化开销；PCH 只对多个中小型 TU 有效。
+#  同理，C++20 Modules 在本库收益上限仅约 4.4%（它加速的正是头文件解析），
+#  且宏无法导出、平台宏卫生依赖 include 顺序，故不引入（详见工作日志）。
+# ============================================================================
+set -euo pipefail
+
+MODE="${1:-run}"
+
+# ---- 定位工具链 ------------------------------------------------------------
+find_clang()
+{
+    for root in "/c/Program Files/Microsoft Visual Studio/18" \
+                "/c/Program Files/Microsoft Visual Studio/2022" \
+                "/c/Program Files (x86)/Microsoft Visual Studio/2019"; do
+        local candidate
+        candidate="$(ls -d "$root"/*/VC/Tools/Llvm/x64/bin/clang.exe 2>/dev/null | head -n 1)"
+        if [ -n "${candidate}" ]; then
+            echo "${candidate}"
+            return 0
+        fi
+    done
+    command -v clang 2>/dev/null || true
+}
+
+CLANG="$(find_clang)"
+if [ -z "${CLANG}" ]; then
+    echo "[build] 未找到 clang，请安装 Visual Studio 的 C++ Clang 工具集" >&2
+    exit 1
+fi
+
+# ---- 定位 MSVC 标准库头文件 ------------------------------------------------
+find_msvc_include()
+{
+    for root in "/c/Program Files/Microsoft Visual Studio/18" \
+                "/c/Program Files/Microsoft Visual Studio/2022" \
+                "/c/Program Files (x86)/Microsoft Visual Studio/2019"; do
+        local candidate
+        candidate="$(ls -d "$root"/*/VC/Tools/MSVC/*/include 2>/dev/null | sort -r | head -n 1)"
+        if [ -n "${candidate}" ]; then
+            echo "${candidate}"
+            return 0
+        fi
+    done
+    echo ""
+}
+
+MSVC_INCLUDE="$(find_msvc_include)"
+WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OUTPUT="${WORKDIR}/build/ASL_Tests.exe"
+
+mkdir -p "${WORKDIR}/build"
+
+# ---- Windows 宏卫生静态守卫 -------------------------------------------------
+# 纯文本检查，不依赖编译器。任何新增的 <windows.h> 引入点若忘了紧跟
+# WindowsAnsiMapping.h，都会在这里直接失败，而不是等到跨 TU 链接时
+# 才以 ODR 违规的形式暴露。
+if command -v python >/dev/null 2>&1; then
+    python "${WORKDIR}/tools/CheckWindowsHeaders.py" || exit 1
+fi
+
+# 语言标准：默认 C++20；latest 模式用 clang 当前支持的最新草案（c++2c = C++26）
+STD_FLAG="-std=c++20"
+if [ "${MODE}" = "latest" ]; then
+    STD_FLAG="-std=c++2c"
+fi
+
+FLAGS=(${STD_FLAG} -Wno-character-conversion -I"${WORKDIR}")
+if [ -n "${MSVC_INCLUDE}" ]; then
+    FLAGS+=(-I"${MSVC_INCLUDE}")
+fi
+
+if [ "${MODE}" = "debug" ]; then
+    FLAGS+=(-O0 -g)
+    echo "[build] 模式：debug"
+elif [ "${MODE}" = "latest" ]; then
+    FLAGS+=(-O2 -DNDEBUG)
+    echo "[build] 模式：latest(${STD_FLAG} -O2)"
+else
+    # 默认 release；release 只是显式别名（与 only/run/bench 一致走 -O2）
+    FLAGS+=(-O2 -DNDEBUG)
+    echo "[build] 模式：release(-O2)"
+fi
+
+# ---- SIMD 级别 -------------------------------------------------------------
+# 默认**不加**任何 -m 开关：ASL_HAS_AVX2 == 0，产物跑在任何 x86-64 上（SSE2 基线，
+# 该基线本身已经是向量化的，见 String.h / Encoding.h 里的 16 字节内核）。
+#   ASL_SIMD=avx2    → -mavx2，编译期 __AVX2__ 成立，激活头文件里全部 32 字节内核；
+#                      产物要求 CPU 支持 AVX2（Haswell 2013 起），不可在更老的机器上跑。
+#   ASL_SIMD=native  → -march=native，按本机 CPU 取最优（可能含 AVX-512），不可移植。
+# 之所以不做「运行时自动分派」：本库是 header-only，分派需要在每个热点函数里
+# 生成两份 target 变体并加一次间接调用，短串路径（IndexOf 之类 ~1 ns）会被这次
+# 调用直接吃掉收益；大缓冲区路径已经用 memchr 的运行时 SIMD 分派兜底。
+case "${ASL_SIMD:-}" in
+    ""|none)
+        ;;
+    avx2)
+        FLAGS+=(-mavx2)
+        echo "[build] SIMD：AVX2（产物需 AVX2 CPU）"
+        ;;
+    native)
+        FLAGS+=(-march=native)
+        echo "[build] SIMD：-march=native（产物不可移植）"
+        ;;
+    *)
+        echo "[build] 未知 ASL_SIMD=${ASL_SIMD}（可选 avx2 / native）" >&2
+        exit 1
+        ;;
+esac
+
+SOURCE="${WORKDIR}/tests/ASL_Tests.cpp"
+if [ "${MODE}" = "bench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_Benchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_Benchmark.exe"
+elif [ "${MODE}" = "hotbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_HotSweepBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_HotSweepBenchmark.exe"
+elif [ "${MODE}" = "sortbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_SortBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_SortBenchmark.exe"
+elif [ "${MODE}" = "simdbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_SimdBenchmark.cpp"
+elif [ "${MODE}" = "stringbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_StringBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_StringBenchmark.exe"
+elif [ "${MODE}" = "listbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_ListBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_ListBenchmark.exe"
+elif [ "${MODE}" = "emitbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_EmitBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_EmitBenchmark.exe"
+elif [ "${MODE}" = "rgbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_RenderGraphBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_RenderGraphBenchmark.exe"
+elif [ "${MODE}" = "scriptbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_ScriptBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_ScriptBenchmark.exe"
+elif [ "${MODE}" = "bvhbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_BvhBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_BvhBenchmark.exe"
+elif [ "${MODE}" = "matrixbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_MatrixBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_MatrixBenchmark.exe"
+elif [ "${MODE}" = "matrixautobench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_MatrixBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_MatrixBenchmark_auto.exe"
+elif [ "${MODE}" = "convbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_ConvolutionBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_ConvolutionBenchmark.exe"
+elif [ "${MODE}" = "bvhpacketbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_BvhPacketBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_BvhPacketBenchmark.exe"
+elif [ "${MODE}" = "sparsebench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_SparseBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_SparseBenchmark.exe"
+elif [ "${MODE}" = "raybench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_RayBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_RayBenchmark.exe"
+elif [ "${MODE}" = "scanbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_ScanBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_ScanBenchmark.exe"
+elif [ "${MODE}" = "polybench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_PolyBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_PolyBenchmark.exe"
+elif [ "${MODE}" = "cullbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_CullBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_CullBenchmark.exe"
+elif [ "${MODE}" = "stencilbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_StencilBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_StencilBenchmark.exe"
+elif [ "${MODE}" = "meshbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_MeshBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_MeshBenchmark.exe"
+elif [ "${MODE}" = "transposebench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_TransposeBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_TransposeBenchmark.exe"
+elif [ "${MODE}" = "meshbvhbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_MeshRayBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_MeshRayBenchmark.exe"
+elif [ "${MODE}" = "sparsetransposebench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_SparseTransposeBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_SparseTransposeBenchmark.exe"
+elif [ "${MODE}" = "topologybench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_TopologyBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_TopologyBenchmark.exe"
+elif [ "${MODE}" = "infrabench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_InfraBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_InfraBenchmark.exe"
+elif [ "${MODE}" = "heavybench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_HeavyBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_HeavyBenchmark.exe"
+elif [ "${MODE}" = "jsonbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_JsonBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_JsonBenchmark.exe"
+elif [ "${MODE}" = "facilitybench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_Round317Benchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_Round317Benchmark.exe"
+elif [ "${MODE}" = "optbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_OptimizationBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_OptimizationBenchmark.exe"
+elif [ "${MODE}" = "compressbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_CompressionBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_CompressionBenchmark.exe"
+fi
+
+# SIMD/矩阵/卷积对比基准必须关掉编译器的自动向量化，否则标量基线会被优化成 SIMD，
+# 测不出显式内核的收益。
+if [ "${MODE}" = "simdbench" ] || [ "${MODE}" = "matrixbench" ] \
+    || [ "${MODE}" = "convbench" ] || [ "${MODE}" = "scanbench" ] \
+    || [ "${MODE}" = "polybench" ] || [ "${MODE}" = "stencilbench" ] \
+    || [ "${MODE}" = "transposebench" ]; then
+    FLAGS+=(-fno-vectorize -fno-slp-vectorize)
+fi
+
+echo "[build] clang : ${CLANG}"
+echo "[build] msvc  : ${MSVC_INCLUDE:-<使用默认>}"
+
+# `check`：只跑前端，跳过优化与代码生成，是改动后最快的正确性反馈。
+# 实测 37921 行测试 TU：完整 -O2 156.7s → -fsyntax-only 27.0s（约 5.8x）。
+if [ "${MODE}" = "check" ]; then
+    echo "[build] 模式：check（-fsyntax-only，不产出可执行文件）"
+    "${CLANG}" "${FLAGS[@]}" -fsyntax-only "${SOURCE}"
+    echo "[build] 语法检查通过"
+
+    # GPU 进阶头默认不被测试 TU 编译（OpenGL 需要 ASL_ENABLE_OPENGL=1）。
+    # 这里逐个做 -fsyntax-only，保证它们不会"写完就没人编译过"；
+    # 链接验证由 tools/ 下的探针与 vcxproj/build.sh 中的 opengl32.lib 承担。
+    GPU_HEADERS=(
+        "ASL/Graphics/OpenGL/Gl46.h"
+        "ASL/Graphics/Direct3D11/D3D11Compute.h"
+        "ASL/Graphics/Direct3D11/D3D11Advanced.h"
+        "ASL/Graphics/Direct3D11/D3D11Tessellation.h"
+        "ASL/Graphics/Direct3D12/D3D12Advanced.h"
+        "ASL/Graphics/Direct3D12/D3D12Workloads.h"
+        "ASL/Graphics/Direct3D9/D3D9Advanced.h"
+        "ASL/Graphics/GraphicsAdvanced.h"
+    )
+    for header in "${GPU_HEADERS[@]}"; do
+        "${CLANG}" "${FLAGS[@]}" -DASL_ENABLE_OPENGL=1 -fsyntax-only \
+            "-x" "c++" "${WORKDIR}/${header}" > /dev/null 2>&1 || {
+            echo "[build] GPU 头编译失败：${header}"
+            exit 1
+        }
+    done
+    echo "[build] GPU 进阶头语法检查通过（OpenGL 4.6 已启用）"
+
+    # 新增的独立模块头：它们都已被 ASL.h 带入测试 TU，但"能被 ASL.h 带上"不等于
+    # "能被用户单独包含"。这里逐个当头文件独立编译，防止出现依赖前序 include 的隐式耦合。
+    MODULE_HEADERS=(
+        "ASL/Compression/Bwt.h"
+        "ASL/Compression/Compression.h"
+        "ASL/Compression/Deflate.h"
+        "ASL/Compression/DeflateStream.h"
+        "ASL/Compression/GZip.h"
+        "ASL/Compression/HuffmanCoding.h"
+        "ASL/Compression/SimpleCodecs.h"
+        "ASL/Compression/Simple8b.h"
+        "ASL/Compression/VarintG8iu.h"
+        "ASL/Algorithms/GraphAlgorithms.h"
+        "ASL/Algorithms/SequenceAlgorithms.h"
+        "ASL/Text/TextLayout.h"
+        "ASL/Reactive/TimeOperators.h"
+        "ASL/Transactions/TransactionProtocols.h"
+        "ASL/Imaging/PngCodec.h"
+        "ASL/Imaging/Qoi.h"
+        "ASL/Imaging/Netpbm.h"
+        "ASL/Imaging/Farbfeld.h"
+        "ASL/Imaging/Pcx.h"
+        "ASL/Imaging/Pam.h"
+        "ASL/Imaging/Sgi.h"
+        "ASL/Imaging/Iff.h"
+        "ASL/Imaging/Ico.h"
+        "ASL/Imaging/Xwd.h"
+        "ASL/Imaging/Hdr.h"
+        "ASL/Imaging/Pfm.h"
+        "ASL/Gui/GuiBinding.h"
+        "ASL/Gui/GuiWidgets.h"
+        "ASL/Gui/GuiCharts.h"
+        "ASL/Gui/GuiAnimation.h"
+        "ASL/Gui/GuiLayoutMore.h"
+        "ASL/Gui/GuiChartsMore.h"
+        "ASL/Gui/GuiChartsAdvanced.h"
+        "ASL/Gui/GuiChartsExtra.h"
+        "ASL/Gui/GuiTransitions.h"
+        "ASL/Gui/GuiDataDisplay.h"
+        "ASL/Gui/GuiTextMore.h"
+        "ASL/Gui/GuiInteractiveMore.h"
+        "ASL/Gui/GuiProgressMore.h"
+        "ASL/Gui/GuiTables.h"
+        "ASL/Gui/GuiShell.h"
+        "ASL/Gui/GuiOverlays.h"
+        "ASL/Gui/GuiMenusMore.h"
+        "ASL/Gui/GuiSystemFont.h"
+        "ASL/Gui/GuiFontFamily.h"
+        "ASL/Gui/GuiDamageRegion.h"
+        "ASL/Gui/GuiGeometry.h"
+        "ASL/Gui/GuiShapes.h"
+        "ASL/Gui/GuiItemsControl.h"
+        "ASL/Gui/GuiTemplates.h"
+        "ASL/Gui/GuiTriggersMore.h"
+        "ASL/Gui/GuiXaml.h"
+        "ASL/Gui/GuiTextEditor.h"
+        "ASL/Gui/GuiDragDrop.h"
+        "ASL/Gui/GuiWindowFrame.h"
+        "ASL/Gui/GuiFileDialog.h"
+        "ASL/Gui/GuiDatePicker.h"
+        "ASL/Gui/GuiTextLayout.h"
+        "ASL/Gui/GuiFontService.h"
+        "ASL/Gui/GuiHardwareWindow.h"
+        "ASL/Gui/GuiHardware.h"
+        "ASL/Gui/GuiThemes.h"
+        "ASL/Gui/GuiWinUIExtra.h"
+        "ASL/Gui/GuiDocking.h"
+        "ASL/OSLibrary/Windows/InputDevices.h"
+        "ASL/Gui/GuiWinUIFlip.h"
+        "ASL/Gui/GuiWinUIColor.h"
+        "ASL/Gui/GuiWinUILayout.h"
+        "ASL/Gui/GuiWinUISwipe.h"
+        "ASL/Gui/GuiWinUIToggleSplit.h"
+        "ASL/Gui/GuiWinUIParallax.h"
+        "ASL/Gui/GuiWinUIRefresh.h"
+        "ASL/Gui/GuiWinUIPivot.h"
+        "ASL/Gui/GuiWinUICarousel.h"
+        "ASL/Gui/GuiWinUIAccordion.h"
+        "ASL/Gui/GuiThemingMore.h"
+        "ASL/Caching/CacheStrategies.h"
+        "ASL/Linq/EnumerableMore.h"
+        "ASL/Resources/ResourceBundle.h"
+        "ASL/Configuration/ConfigurationBuilder.h"
+        "ASL/Dynamic/DynamicDispatch.h"
+        "ASL/Numerics/Statistics.h"
+        "ASL/Memory/SlabPool.h"
+        "ASL/Memory/BuddyAllocator.h"
+        "ASL/Security/SecretSharing.h"
+        "ASL/Data/QueryBuilder.h"
+        "ASL/Timers/RetryPolicy.h"
+        "ASL/CodeDom/CodeBuilder.h"
+        "ASL/Bioinformatics/SequenceAlgorithms.h"
+        "ASL/Bioinformatics/Phylogenetics.h"
+        "ASL/Channels/ChannelPipeline.h"
+        "ASL/IO/Compression/ZipStream.h"
+        "ASL/IO/Compression/ZipStreamReader.h"
+        "ASL/Compression/BwtStream.h"
+        "ASL/Text/GlobMatcher.h"
+        "ASL/Formats/Csv.h"
+        "ASL/Formats/Ini.h"
+        "ASL/Formats/EnvFile.h"
+        "ASL/Text/HtmlEntities.h"
+        "ASL/Media/WaveWriter.h"
+        "ASL/Algorithms/ApproximateSearch.h"
+        "ASL/Algorithms/ZAlgorithm.h"
+        "ASL/Algorithms/Manacher.h"
+        "ASL/Algorithms/Octree.h"
+        "ASL/Collections/BPlusTree.h"
+        "ASL/Mathematics/LagrangeInterpolation.h"
+        "ASL/Memory/IntrusivePtr.h"
+        "ASL/Data/SqlParser.h"
+        "ASL/Data/ContentDefinedChunking.h"
+        "ASL/Text/PhoneticCodes.h"
+        "ASL/Mathematics/MatrixFunctions.h"
+        "ASL/Mathematics/KalmanFilter.h"
+        "ASL/Algorithms/AssignmentProblem.h"
+        "ASL/Algorithms/SuffixAutomaton.h"
+        "ASL/Algorithms/SuffixTree.h"
+        "ASL/Algorithms/LevenshteinAutomaton.h"
+        "ASL/SignalProcessing/SpectralAnalysis.h"
+        "ASL/SignalProcessing/DigitalFilters.h"
+        "ASL/Text/Normalization.h"
+        "ASL/Text/PorterStemmer.h"
+        "ASL/Text/Base91.h"
+        "ASL/Formats/ICalendar.h"
+        "ASL/Transactions/Replication.h"
+        "ASL/Mathematics/Quadrature.h"
+        "ASL/Algorithms/ExactCover.h"
+        "ASL/Text/AhoCorasick.h"
+        "ASL/Mathematics/NonlinearLeastSquares.h"
+        "ASL/SignalProcessing/WaveletTransform.h"
+        "ASL/Mathematics/Kriging.h"
+        "ASL/Mathematics/SparseEigen.h"
+        "ASL/Collections/Succinct.h"
+        "ASL/SignalProcessing/PeakAnalysis.h"
+        "ASL/Algorithms/SpatialIndex.h"
+        "ASL/Mathematics/Triangulation.h"
+        "ASL/Imaging/IsoSurface.h"
+        "ASL/SignalProcessing/AdaptiveAnalysis.h"
+        "ASL/Mathematics/RobustStatistics.h"
+        "ASL/Mathematics/SatSolving.h"
+        "ASL/Mathematics/NetworkFlow.h"
+        "ASL/Mathematics/OdeSolver.h"
+        "ASL/Collections/PersistentSegmentTree.h"
+        "ASL/Collections/SqrtDecomposition.h"
+        "ASL/Collections/LinkedHashMap.h"
+        "ASL/Algorithms/CartesianTree.h"
+        "ASL/Mathematics/BerlekampMassey.h"
+        "ASL/Collections/PersistentUnionFind.h"
+        "ASL/Collections/WaveletMatrix.h"
+        "ASL/Collections/SparseTable2D.h"
+        "ASL/Collections/Fenwick2D.h"
+        "ASL/Text/Eertree.h"
+        "ASL/Algorithms/LiChaoTree.h"
+        "ASL/Algorithms/MoAlgorithm.h"
+        "ASL/Algorithms/BinaryTrie.h"
+        "ASL/Text/RollingHash.h"
+        "ASL/Algorithms/MetricIndex.h"
+        "ASL/Collections/MinMaxStack.h"
+        "ASL/Collections/MinMaxQueue.h"
+        "ASL/Collections/LeftistHeap.h"
+        "ASL/Algorithms/ZOrderMorton.h"
+        "ASL/Algorithms/HilbertCurve.h"
+        "ASL/Collections/RobinHoodHash.h"
+        "ASL/Algorithms/IntervalUnion.h"
+        "ASL/Algorithms/DisjointSparseTable.h"
+        # 第 117~128 轮补齐（此前漏出自包含检查）
+        "ASL/Algorithms/FmIndex.h"
+        "ASL/SignalProcessing/WaveletPacket.h"
+        "ASL/Mathematics/IntegerExpansion.h"
+        "ASL/Algorithms/LocalitySensitive.h"
+        "ASL/Mathematics/MinHash.h"
+        "ASL/Mathematics/IntegerLattice.h"
+        "ASL/Algorithms/DominatorTree.h"
+        "ASL/Algorithms/SubsetTransform.h"
+        "ASL/Algorithms/StableMatching.h"
+        "ASL/Mathematics/ModularArithmetic.h"
+        "ASL/Algorithms/CombinatorialOptimization.h"
+        "ASL/ReverseEngineering/BytePattern.h"
+        "ASL/ReverseEngineering/PeSections.h"
+        "ASL/ReverseEngineering/Arm32Decoder.h"
+        "ASL/ReverseEngineering/Arm64Decoder.h"
+        "ASL/ReverseEngineering/ElfSections.h"
+        "ASL/ReverseEngineering/MachOSections.h"
+        # 第 129 轮
+        "ASL/Collections/RadixHeap.h"
+        "ASL/Collections/PairingHeap.h"
+        "ASL/Mathematics/CountSketch.h"
+        "ASL/Mathematics/ImpartialGames.h"
+        "ASL/Mathematics/MatrixProfile.h"
+        "ASL/Text/Sparkline.h"
+        # 第 130 轮
+        "ASL/Collections/DaryHeap.h"
+        "ASL/Collections/EwahBitmap.h"
+        "ASL/Collections/SkewHeap.h"
+        "ASL/Collections/BucketQueue.h"
+        # 第 131 轮：硬件建模
+        "ASL/Hardware/CacheSimulator.h"
+        "ASL/Hardware/BranchPredictor.h"
+        "ASL/Hardware/PageTableWalker.h"
+        "ASL/Hardware/RegisterFieldCodec.h"
+        "ASL/Hardware/HardwareInfo.h"
+        "ASL/Hardware/DramSimulator.h"
+        "ASL/Hardware/SmbiosParser.h"
+        "ASL/Hardware/Hardware.h"
+        # 第 136 轮
+        "ASL/Hardware/MesiCoherence.h"
+        # 第 139 轮
+        "ASL/Collections/Concurrent/SpscRingBuffer.h"
+        "ASL/Collections/Concurrent/Concurrent.h"
+        # 第 142 轮
+        "ASL/Globalization/Tzif.h"
+        "ASL/Globalization/PosixTz.h"
+        "ASL/Globalization/Bcp47.h"
+        "ASL/Globalization/Globalization.h"
+        # 第 132 轮附加
+        "ASL/Algorithms/GrayCode.h"
+        "ASL/Algorithms/ConvexHullTrick.h"
+        "ASL/Collections/PersistentStack.h"
+        # 第 145 轮
+        "ASL/Hardware/PipelineSimulator.h"
+        "ASL/Hardware/EccSimulator.h"
+        "ASL/Hardware/MemoryInterleave.h"
+        "ASL/Algorithms/LyndonFactorization.h"
+        "ASL/Algorithms/ContinuedFraction.h"
+        "ASL/Collections/BitSet2D.h"
+        # 第 259-264 轮（视图/子资源/间接命令/合并模型/诊断/调度）
+        "ASL/Graphics/Compute/BufferView.h"
+        "ASL/Graphics/Compute/SubresourceRange.h"
+        "ASL/Graphics/Compute/IndirectCommandLayout.h"
+        "ASL/Graphics/Compute/MemoryCoalescingModel.h"
+        "ASL/CodeDom/ShaderDiagnostic.h"
+        "ASL/Graphics/Compute/QueueScheduler.h"
+        # 第 253-258 轮（描述符/上传/栅栏/时间戳/结构生成/内核目录）
+        "ASL/Graphics/Compute/DescriptorPool.h"
+        "ASL/Graphics/Compute/UploadRing.h"
+        "ASL/Graphics/Compute/FenceTracker.h"
+        "ASL/Graphics/Compute/TimestampProfiler.h"
+        "ASL/CodeDom/StructuredBufferGenerator.h"
+        "ASL/Graphics/Compute/ComputeKernelCatalog.h"
+        # 第 250-252 轮（纹理布局 / 变体表 / 屏障规划）
+        "ASL/Graphics/Compute/TextureLayout.h"
+        "ASL/Graphics/Compute/ShaderPermutation.h"
+        "ASL/Graphics/Compute/BarrierPlanner.h"
+        # 第 245-249 轮（GPU 管线与性能建模）
+        "ASL/Graphics/Compute/PipelineState.h"
+        "ASL/Graphics/Compute/BindGroupLayout.h"
+        "ASL/Graphics/Compute/HeapSuballocator.h"
+        "ASL/Graphics/Compute/FrameGraph.h"
+        "ASL/Graphics/Compute/RooflineModel.h"
+        # 第 241-244 轮（GPU 执行规划）
+        "ASL/Graphics/Compute/ReductionPlan.h"
+        "ASL/CodeDom/ParameterStructGenerator.h"
+        "ASL/Graphics/Compute/KernelGraph.h"
+        "ASL/Graphics/Compute/ResourceAliasing.h"
+        # 第 238-240 轮（GPU 参数链路）
+        "ASL/Graphics/Compute/ParameterLayout.h"
+        "ASL/Graphics/Compute/ArgumentBuffer.h"
+        "ASL/Graphics/Compute/DispatchPolicy.h"
+        # 第 230-232 轮（GPU 计算底座）
+        "ASL/Graphics/Compute/ComputeAbstractions.h"
+        "ASL/Graphics/Compute/WorkloadPlanner.h"
+        "ASL/CodeDom/ComputeShaderGenerator.h"
+        # 第 227-229 轮（动态性/脚本/增量生成）
+        "ASL/Dynamic/Variant.h"
+        "ASL/Scripting/HostBindings.h"
+        "ASL/CodeDom/IncrementalGenerator.h"
+        # 第 224-226 轮（代码生成底座）
+        "ASL/CodeDom/Lexer.h"
+        "ASL/CodeDom/SourceGenerator.h"
+        "ASL/CodeDom/IncludeAnalyzer.h"
+        # 第 218-223 轮（通用底座）
+        "ASL/Algorithms/SegmentTree.h"
+        "ASL/Algorithms/SegmentTreeBeats.h"
+        "Extension/Algorithms/MonotonicWindowClassics.h"
+        "Extension/Algorithms/StringParseClassics.h"
+        "ASL/ComponentModel/ServiceProvider.h"
+        "ASL/ComponentModel/CommandStack.h"
+        "ASL/Runtime/ModuleHost.h"
+        # 第 213-217 轮
+        "ASL/Collections/FenwickTree.h"
+        "ASL/Algorithms/LinearSorts.h"
+        "ASL/Collections/PriorityQueue.h"
+        "Extension/Algorithms/HeapProblemClassics.h"
+        "Extension/Algorithms/BacktrackingClassics.h"
+        "Extension/Algorithms/UnionFindClassics.h"
+        # 第 236 轮
+        "ASL/Algorithms/ZobristHash.h"
+        "ASL/Algorithms/BinaryLifting.h"
+        "Extension/Algorithms/MatrixAndIntervalClassics.h"
+        "Extension/Algorithms/StackGreedyClassics.h"
+        # 第 237 轮
+        "ASL/Algorithms/HeavyLightDecomposition.h"
+        "Extension/Algorithms/SlidingWindowClassicsII.h"
+        "Extension/Algorithms/GameTheoryClassics.h"
+        # 第 265 轮
+        "ASL/CodeDom/Preprocessor.h"
+        # 第 266 轮
+        "ASL/Numerics/SimdLite.h"
+        # 第 267 轮
+        "ASL/Graphics/Bvh.h"
+        # 第 268 轮
+        "ASL/Numerics/MatrixKernels.h"
+        # 第 270 轮
+        "Extension/Algorithms/GridComponentClassics.h"
+        # 第 271 轮
+        "ASL/CodeDom/CodeFormatter.h"
+        "ASL/Numerics/Convolution.h"
+        "Extension/Algorithms/IntervalSweepClassics.h"
+        # 第 272 轮
+        "ASL/CodeDom/ExpressionCompiler.h"
+        "ASL/Numerics/SparseKernels.h"
+        "ASL/Graphics/Frustum.h"
+        "Extension/Algorithms/ArraySweepClassics.h"
+        # 第 273 轮
+        "ASL/Graphics/RayIntersection.h"
+        "ASL/Numerics/PrefixScan.h"
+        "ASL/Scripting/BytecodeMetrics.h"
+        "Extension/Algorithms/StringGreedyClassics.h"
+        # 第 274 轮
+        "ASL/Numerics/Polynomial.h"
+        "Extension/Algorithms/MatrixSearchClassics.h"
+        # 第 208-212 轮（Extension 具体问题求解）
+        "ASL/Algorithms/TrieAndKeyValue.h"
+        "ASL/Algorithms/StringMatching.h"
+        "Extension/Algorithms/SlidingWindowClassics.h"
+        "Extension/Algorithms/GridPathClassics.h"
+        "Extension/Algorithms/DynamicProgrammingClassics.h"
+        # 第 203-207 轮
+        "Extension/Algorithms/ArrayTwoPointer.h"
+        "Extension/Algorithms/MonotonicStackClassics.h"
+        "Extension/Algorithms/HashPrefixClassics.h"
+        "Extension/Algorithms/BinarySearchClassics.h"
+        "Extension/Algorithms/MathClassics.h"
+        # 第 200-202 批
+        "Extension/Algorithms/BinaryTreeClassics.h"
+        "Extension/Algorithms/MatrixDpClassics.h"
+        "Extension/Algorithms/StringDpClassics.h"
+        # 第 195-199 轮
+        "Extension/Algorithms/TopologicalSortClassics.h"
+        "Extension/Algorithms/GridSearchClassics.h"
+        "Extension/Algorithms/DpClassicsII.h"
+        "Extension/Algorithms/GreedyIntervalClassics.h"
+        "Extension/Algorithms/StackListClassics.h"
+        "Extension/Algorithms/BitClassics.h"
+        # 第 194 批
+        "Extension/Algorithms/StringClassics.h"
+        "Extension/Algorithms/RectangleClassics.h"
+        "Extension/Algorithms/ConsecutiveSequence.h"
+        # 第 183-185 批
+        "ASL/Threading/WorkStealingPool.h"
+        "ASL/Threading/FuturePromiseLite.h"
+        "ASL/Threading/ChannelMpmc.h"
+        "ASL/Net/RateLimiting.h"
+        "ASL/Threading/ResiliencePatterns.h"
+        "ASL/Threading/SequenceLock.h"
+        "ASL/Security/ChecksumAlgorithms.h"
+        "ASL/Graphics/ColorScience.h"
+        "ASL/Graphics/Rasterization.h"
+        # 第 186 批
+        "Extension/Algorithms/IntervalScheduling.h"
+        "Extension/Algorithms/BitonicSort.h"
+        "Extension/Algorithms/MazeGenerator.h"
+        "ASL/Mathematics/PartitionNumbers.h"
+        # 第 187 批
+        "Extension/Algorithms/KnightTour.h"
+        "Extension/Algorithms/GameOfLife.h"
+        "Extension/Algorithms/TicTacToeSolver.h"
+        # 第 188 批
+        "Extension/Algorithms/SlidingPuzzle.h"
+        "Extension/Algorithms/BinPacking.h"
+        "ASL/Mathematics/PermutationRank.h"
+        # 第 189 批
+        "ASL/Mathematics/CoinProblem.h"
+        "Extension/Algorithms/ImpartialGames.h"
+        "Extension/Algorithms/PolylineSimplification.h"
+        # 第 190 批
+        "Extension/Algorithms/WaterJug.h"
+        "ASL/Mathematics/Josephus.h"
+        "Extension/Algorithms/EggDropping.h"
+        "Extension/Algorithms/MatrixChain.h"
+        # 第 191 批
+        "Extension/Algorithms/MaxSubarray.h"
+        "Extension/Algorithms/JobSequencing.h"
+        "Extension/Algorithms/FlowShopScheduling.h"
+        "Extension/Algorithms/SubarrayClassics.h"
+        "Extension/Algorithms/JumpGame.h"
+        # 第 192 批
+        "Extension/Algorithms/StockTrading.h"
+        "Extension/Algorithms/MajorityElement.h"
+        "Extension/Algorithms/GasStation.h"
+        # 第 193 批
+        "Extension/Algorithms/RainWater.h"
+        "Extension/Algorithms/CandyDistribution.h"
+        "Extension/Algorithms/TaskScheduling.h"
+        # 第 178-182 批
+        "ASL/Algorithms/AvlTreeOrderedSet.h"
+        "ASL/Algorithms/BTreeMap.h"
+        "ASL/Text/RopeText.h"
+        "ASL/Text/PieceTable.h"
+        "ASL/Collections/LsmMemTable.h"
+        "ASL/Algorithms/FractalTreeIndex.h"
+        "ASL/Text/TextProcessing.h"
+        "ASL/Time/CalendarArithmetic.h"
+        "ASL/Mathematics/LinearAlgebraLite.h"
+        "ASL/Text/StructuredFormats.h"
+        # 第 175-177 批
+        "ASL/Collections/BinomialHeap.h"
+        "ASL/Algorithms/RadixSortLsd.h"
+        "ASL/Algorithms/TimSortLite.h"
+        "ASL/Algorithms/IntroSortLite.h"
+        "ASL/Algorithms/AdaptiveHeapSort.h"
+        "ASL/Algorithms/TreapMap.h"
+        "ASL/Text/Base32Encoding.h"
+        "ASL/Text/BaseEncoding.h"
+        "ASL/Text/Base85Encoding.h"
+        "ASL/Text/MorseCode.h"
+        "ASL/Text/BraillePattern.h"
+        "ASL/Text/CaesarCipher.h"
+        "ASL/Collections/CuckooFilterLite.h"
+        "ASL/Algorithms/ReservoirSampling.h"
+        "ASL/Algorithms/ConsistentHashing.h"
+        "ASL/Algorithms/RendezvousHashing.h"
+        "ASL/Collections/LruCacheTtl.h"
+        "ASL/Algorithms/MinHash.h"
+        "ASL/Algorithms/HyperLogLogLite.h"
+        # 第 173-174 批
+        "ASL/Algorithms/TernarySearchTree.h"
+        "ASL/Algorithms/DoubleArrayTrie.h"
+        "ASL/Algorithms/LinearBasis.h"
+        "ASL/Algorithms/TreeIsomorphism.h"
+        "ASL/Algorithms/FastWalshHadamard.h"
+        "ASL/Algorithms/MedianStream.h"
+        "ASL/Algorithms/MinimumArborescence.h"
+        "ASL/Algorithms/MaximumIndependentSet.h"
+        "ASL/Algorithms/EulerianPath.h"
+        "ASL/Algorithms/TravelingSalesman.h"
+        "ASL/Algorithms/MinimumMeanCycle.h"
+        "ASL/Algorithms/DifferenceConstraints.h"
+        "ASL/Algorithms/SimplexNoise.h"
+        "ASL/Algorithms/RadixTree.h"
+        "ASL/Algorithms/StronglyConnectedComponents.h"
+        "ASL/Algorithms/MaximalClique.h"
+        "ASL/Algorithms/BipartiteMatching.h"
+        "ASL/Algorithms/GlobalMinCut.h"
+        "ASL/Algorithms/GomoryHuTree.h"
+        "ASL/Mathematics/GoldenSectionSearch.h"
+        "ASL/Mathematics/BrentMinimizer.h"
+        "ASL/Mathematics/SecantMethod.h"
+        "ASL/Mathematics/MullerMethod.h"
+        "ASL/Mathematics/NelderMead.h"
+        "ASL/Mathematics/ConjugateGradient.h"
+        "ASL/Mathematics/SimplexLinearProgram.h"
+        "ASL/Mathematics/GaussNewtonFit.h"
+        # 第 168-172 批
+        "ASL/Threading/CountDownLatch.h"
+        "ASL/Threading/CyclicBarrier.h"
+        "ASL/Collections/BoundedQueue.h"
+        "ASL/Threading/HazardPointer.h"
+        "ASL/Compression/RleEncoding.h"
+        "ASL/Compression/LzwCompression.h"
+        "ASL/Text/Base58.h"
+        "ASL/Text/Utf16Codec.h"
+        "ASL/Geometry/PolygonClipping.h"
+        "ASL/Geometry/SatCollision.h"
+        "ASL/Geometry/BezierCurve.h"
+        "ASL/Geometry/ConvexPointContainment.h"
+        "ASL/Geometry/HexGrid.h"
+        "ASL/Geometry/MinimumEnclosingBall.h"
+        "ASL/Text/SprintfFormat.h"
+        "ASL/Time/DurationFormat.h"
+        "ASL/Text/PluralRules.h"
+        "ASL/Text/MustacheTemplate.h"
+        "ASL/Net/CidrBlock.h"
+        "ASL/Net/MacAddress.h"
+        "ASL/Net/MacAddressBits.h"
+        "ASL/Net/RttEstimator.h"
+        "ASL/Net/CongestionControlAimd.h"
+        # 第 166-167 批
+        "ASL/Text/TomlLite.h"
+        "ASL/Serialization/JsonPathLite.h"
+        "ASL/Scripting/BrainfuckInterpreter.h"
+        "ASL/Text/PrattParser.h"
+        "ASL/Emulation/Wasm/Leb128.h"
+        "ASL/Emulation/ProcessScheduler.h"
+        "ASL/Emulation/Chip8.h"
+        "ASL/Emulation/Wasm/WasmModule.h"
+        "ASL/Emulation/Wasm/WasmValidator.h"
+        "ASL/Emulation/Wasm/WasmInterpreter.h"
+        # 第 163-165 轮
+        "ASL/Emulation/Cisc/X86Decoder.h"
+        "ASL/Emulation/Cisc/MicrocodeRom.h"
+        "ASL/Emulation/Cisc/Eflags.h"
+        "ASL/Emulation/Cisc/Scoreboard.h"
+        "ASL/Emulation/Risc/MipsDecoder.h"
+        "ASL/Emulation/Risc/ThumbDecoder.h"
+        "ASL/Emulation/Risc/RvcDecoder.h"
+        "ASL/Emulation/Risc/DependencyScheduler.h"
+        "ASL/Collections/FibonacciHeap.h"
+        "ASL/Collections/MinMaxHeap.h"
+        "ASL/Collections/IntervalMap.h"
+        "ASL/Mathematics/FixedPointDecimal.h"
+        # 第 162 轮
+        "ASL/Algorithms/BurrowsWheeler.h"
+        "ASL/Algorithms/MoveToFront.h"
+        "ASL/Compression/DeltaEncoding.h"
+        "ASL/Collections/RandomAccessList.h"
+        # 第 161 轮
+        "ASL/Collections/RankSelectBitvector.h"
+        "ASL/Compression/EliasFano.h"
+        "ASL/Compression/IntegerCodecs.h"
+        "ASL/Compression/GammaCoding.h"
+        "ASL/Compression/Lzss.h"
+        # 第 160 轮
+        "ASL/Algorithms/MortonCode.h"
+        "ASL/Algorithms/BallTree.h"
+        "ASL/Algorithms/DinicMaxFlow.h"
+        "ASL/Collections/RollbackUnionFind.h"
+        # 第 159 轮
+        "ASL/Algorithms/PolynomialInterpolation.h"
+        "ASL/Algorithms/ChebyshevPolynomial.h"
+        "ASL/Text/UriParser.h"
+        "ASL/Net/WebSocketFrame.h"
+        "ASL/Net/Socks5.h"
+        "ASL/Net/Stun.h"
+        "ASL/Net/QuicPacket.h"
+        "ASL/Net/Http3Frame.h"
+        "ASL/Net/QpackStatic.h"
+        "ASL/Net/TurnMessage.h"
+        "ASL/Net/ProxyProtocol.h"
+        "ASL/Net/RedisResp.h"
+        "ASL/Net/DigestAuth.h"
+        "ASL/Net/ImapParser.h"
+        "ASL/Net/Pop3Parser.h"
+        "ASL/Net/NtpPacket.h"
+        "ASL/Net/Syslog.h"
+        "ASL/Net/MemcachedText.h"
+        "ASL/Net/RadiusPacket.h"
+        "ASL/Net/DhcpPacket.h"
+        "ASL/Net/IcmpPacket.h"
+        "ASL/Net/TftpPacket.h"
+        "ASL/Net/SnmpMessage.h"
+        "ASL/Net/RtpPacket.h"
+        "ASL/Net/RtcpPacket.h"
+        "ASL/Net/CoapMessage.h"
+        "ASL/Net/IrcMessage.h"
+        "ASL/Net/SipMessage.h"
+        "ASL/Net/ModbusFrame.h"
+        "ASL/Net/Icmpv6Packet.h"
+        # 第 158 轮
+        "ASL/Algorithms/MergeSortTree.h"
+        "ASL/Algorithms/OrderStatisticTree.h"
+        "ASL/Algorithms/SegmentTree2D.h"
+        "ASL/Collections/PersistentTrie.h"
+        "ASL/Collections/PersistentVector.h"
+        # 第 146 轮
+        "ASL/Hardware/TscClock.h"
+        "ASL/Hardware/CpuTopology.h"
+        "ASL/Hardware/VirtualI2c.h"
+        "ASL/Hardware/VirtualUart.h"
+        "ASL/Hardware/VirtualTimer.h"
+        "ASL/Hardware/VirtualGpio.h"
+        # 第 147 轮
+        "ASL/Emulation/Emulation.h"
+        "ASL/Emulation/RiscV/Rv32Memory.h"
+        "ASL/Emulation/RiscV/Rv32Encoder.h"
+        "ASL/Emulation/RiscV/Rv32Cpu.h"
+        # 第 148 轮
+        "ASL/Emulation/RiscV/Rv32Disassembler.h"
+        "ASL/Emulation/RiscV/Rv32ElfLoader.h"
+        # 第 149 轮
+        "ASL/Emulation/RiscV/Rv32Assembler.h"
+        "ASL/Emulation/RiscV/Rv32ElfWriter.h"
+        # 第 150 轮
+        "ASL/Emulation/RiscV/Rv32Host.h"
+        "ASL/Emulation/RiscV/Rv32Debugger.h"
+        # 第 151 轮
+        "ASL/Emulation/RiscV/Rv32ExprCompiler.h"
+        # 第 152 轮
+        "ASL/Emulation/RiscV/Rv32MiniCompiler.h"
+        # 第 153 轮
+        "ASL/Emulation/RiscV/Rv32PeepholeOptimizer.h"
+        # 第 154 轮
+        "ASL/Emulation/RiscV/Rv32CodeBuilder.h"
+        # 第 155 轮
+        "ASL/Emulation/RiscV/Rv32Linker.h"
+        # 第 156 轮
+        "ASL/Emulation/RiscV/Rv32ControlFlow.h"
+        # 第 275-278 轮（滤波/量化/SoA/批量剔除）
+        "ASL/Numerics/ImageFilters.h"
+        "ASL/Numerics/QuantizeKernels.h"
+        "ASL/Numerics/SoaTransforms.h"
+        "ASL/Graphics/FrustumBatch.h"
+        # 第 279-282 轮（矩阵乘/向量距离/位压缩/归一化）
+        "ASL/Numerics/MatrixMultiplyKernels.h"
+        "ASL/Numerics/VectorDistanceKernels.h"
+        "ASL/Numerics/BitPackKernels.h"
+        "ASL/Numerics/NormalizationKernels.h"
+        # 第 283-286 轮（FFT/顶点变换/插值/碰撞）
+        "ASL/Numerics/FftKernels.h"
+        "ASL/Graphics/VertexTransformKernels.h"
+        "ASL/Numerics/InterpolationKernels.h"
+        "ASL/Graphics/CollisionKernels.h"
+        # 第 287-289 轮（FFT 卷积/窗函数/频谱）
+        "ASL/Numerics/FftConvolution.h"
+        "ASL/Numerics/WindowKernels.h"
+        "ASL/Numerics/SpectrumKernels.h"
+        # 第 290-295 轮（实数 FFT/音高/重采样/信号统计/DCT/直方图）
+        "ASL/Numerics/RealFft.h"
+        "ASL/Numerics/PitchKernels.h"
+        "ASL/Numerics/ResampleKernels.h"
+        "ASL/Numerics/SignalStatsKernels.h"
+        "ASL/Numerics/DctKernels.h"
+        "ASL/Numerics/HistogramKernels.h"
+        # 第 296-300 轮（梅尔/MFCC/重叠保留/噪声/特征缩放）
+        "ASL/Numerics/MelFilterBank.h"
+        "ASL/Numerics/MfccKernels.h"
+        "ASL/Numerics/BlockConvolution.h"
+        "ASL/Numerics/NoiseKernels.h"
+        "ASL/Numerics/FeatureScaler.h"
+        # 第 301-305 轮（积分图/阈值/连通域/边缘/形态学）
+        "ASL/Numerics/IntegralImage.h"
+        "ASL/Numerics/AdaptiveThreshold.h"
+        "ASL/Numerics/ConnectedComponents.h"
+        "ASL/Numerics/EdgeKernels.h"
+        "ASL/Numerics/MorphologyKernels.h"
+        # 第 308 轮（Canny 双阈值/滞后连接）
+        "ASL/Numerics/CannyKernels.h"
+        # 第 311 轮（字节码压缩/三地址 IR/三维模板/三角网格）
+        "ASL/Scripting/ChunkCompactor.h"
+        "ASL/CodeDom/IrBuilder.h"
+        "ASL/Numerics/Stencil.h"
+        "ASL/Graphics/TriangleMesh.h"
+        # 第 312 轮（矩阵转置/IR 校验）
+        "ASL/Numerics/TransposeKernels.h"
+        "ASL/CodeDom/IrVerifier.h"
+        # 第 313 轮（网格拓扑）
+        "ASL/Graphics/MeshTopology.h"
+        # 第 315 轮（类型语言/GUI 标记/UI 运行时）
+        "ASL/Scripting/TypedScript.h"
+        "ASL/CodeDom/UiMarkup.h"
+        "ASL/Gui/UiRuntime.h"
+        # 第 317 轮（Wasm MVP/渲染图编译/符号计算）
+        "ASL/Emulation/Wasm/WasmMvpInterpreter.h"
+        "ASL/Graphics/Compute/RenderGraphCompiler.h"
+        "ASL/Mathematics/Symbolic.h"
+        # 第 319 批（rANS/LZ4 块/自适应算术编码）
+        "ASL/Compression/RansCoder.h"
+        "ASL/Compression/Lz4Block.h"
+        "ASL/Compression/RangeCoder.h"
+        "ASL/Compression/ReedSolomon.h"
+        "ASL/Compression/StreamVByte.h"
+        "ASL/Compression/GolombRice.h"
+        # 第 320 批（动态森林/离线动态连通性/图着色）
+        "ASL/Algorithms/LinkCutTree.h"
+        "ASL/Algorithms/DynamicConnectivity.h"
+        "ASL/Algorithms/GraphColoring.h"
+        # 第 321 批（Protobuf 线格式/Bencode/Thrift 二进制协议）
+        "ASL/Formats/ProtobufWire.h"
+        "ASL/Formats/Bencode.h"
+        "ASL/Formats/Barcode.h"
+        "ASL/Formats/Markdown.h"
+        "ASL/Formats/PdfWriter.h"
+        "ASL/Formats/Semver.h"
+        "ASL/Formats/QrCode.h"
+        "ASL/Formats/TorrentFile.h"
+        "ASL/Formats/MimeMultipart.h"
+        "ASL/Formats/AvroBinary.h"
+        "ASL/Formats/VCard.h"
+        "ASL/Formats/SubRip.h"
+        "ASL/Formats/WebVtt.h"
+        "ASL/Formats/SubStationAlpha.h"
+        "ASL/Formats/Sdp.h"
+        "ASL/Formats/M3u.h"
+        "ASL/Formats/Pcap.h"
+        "ASL/Formats/StlMesh.h"
+        "ASL/Formats/ObjModel.h"
+        "ASL/Formats/ElfFile.h"
+        "ASL/Formats/MidiFile.h"
+        "ASL/Formats/GlbFile.h"
+        "ASL/Formats/Dds.h"
+        "ASL/Formats/Ebml.h"
+        "ASL/Formats/OggPage.h"
+        "ASL/Formats/FlacMetadata.h"
+        "ASL/Formats/IccProfile.h"
+        "ASL/Formats/ApeTag.h"
+        "ASL/Formats/MatroskaInfo.h"
+        "ASL/Formats/ThriftBinary.h"
+        # 第 322 批（梯度优化器/字节 BPE/token 采样）
+        "ASL/MachineLearning/GradientOptimizers.h"
+        "ASL/MachineLearning/BytePairEncoder.h"
+        "ASL/MachineLearning/TokenSampler.h"
+        # 第 323 批（NTT 多项式/K 短路/最大团）
+        "ASL/Mathematics/ModularPolynomial.h"
+        "ASL/Algorithms/KShortestPaths.h"
+        "ASL/Algorithms/MaximumClique.h"
+        # 第 324-325 批（损失函数/分词/调度 + 割点桥/费用流/重心分解）
+        "ASL/MachineLearning/LossFunctions.h"
+        "ASL/MachineLearning/WordPieceTokenizer.h"
+        "ASL/MachineLearning/LearningRateSchedulers.h"
+        "ASL/MachineLearning/Bandits.h"
+        "ASL/MachineLearning/HnswIndex.h"
+        "ASL/MachineLearning/GaussianMixture.h"
+        "ASL/Algorithms/SearchTrees.h"
+        "ASL/Algorithms/RangeStructures.h"
+        "ASL/Algorithms/GraphTheory.h"
+        "ASL/Algorithms/PolynomialAlgorithms.h"
+        "ASL/Algorithms/AdvancedStringAlgorithms.h"
+        "ASL/Algorithms/MiscAlgorithms.h"
+        "ASL/Algorithms/SpaceFilling.h"
+        "ASL/Algorithms/Sorting.h"
+        "ASL/Algorithms/Hashing.h"
+        "ASL/Algorithms/StreamingSketches.h"
+        "ASL/Text/Transliteration.h"
+        "ASL/Algorithms/ArticulationAndBridges.h"
+        "ASL/Algorithms/MinCostMaxFlow.h"
+        "ASL/Algorithms/CentroidDecomposition.h"
+        # 第 326 批（求根/数论函数/反向自动微分）
+        "ASL/Mathematics/NumericTypes.h"
+        "ASL/Mathematics/SamplingAndSketches.h"
+        "ASL/Text/TextFormatting.h"
+        "ASL/Text/TextStructures.h"
+        "ASL/Net/NetworkProtocols.h"
+        "ASL/Net/NetworkAddressing.h"
+        "ASL/Collections/AdvancedMaps.h"
+        "ASL/Collections/RangeQueries.h"
+        "ASL/Collections/SpecializedContainers.h"
+        "ASL/Core/CoreTraits.h"
+        "ASL/Numerics/ImageProcessingFilter.h"
+        "ASL/Numerics/SignalTransforms.h"
+        "ASL/Numerics/NumericalMethods.h"
+        "ASL/Hardware/VirtualDevices.h"
+        "ASL/Hardware/HardwareSimulators.h"
+        "ASL/Graphics/Compute/ComputeDispatchPlans.h"
+        "ASL/Graphics/Compute/ShaderResources.h"
+        "ASL/Graphics/Compute/ComputeProfiling.h"
+        "ASL/Collections/PersistentStructures.h"
+        "ASL/Collections/HeapsAndQueues.h"
+        "ASL/Collections/CompactBitStructures.h"
+        "ASL/Threading/ThreadPrimitives.h"
+        "ASL/Mathematics/OptimizationMethods.h"
+        "ASL/Numerics/ImageKernels.h"
+        "ASL/Numerics/SignalKernels.h"
+        "ASL/Numerics/LinearAlgebraKernels.h"
+        "ASL/Numerics/RootFinding.h"
+        "ASL/Mathematics/NumberTheoryFunctions.h"
+        "ASL/Numerics/ReverseAutodiff.h"
+        # 第 329 批（GUI HTML 代码生成 / 脚本驱动 UI）
+        "ASL/Gui/UiHtmlGenerator.h"
+        "ASL/Gui/UiScriptBinding.h"
+        # 第 330 批（类 Electron 应用宿主）
+        "ASL/Gui/WebAppHost.h"
+        # 第 331 批（VM 改造 / 本机互操作）
+        "ASL/Scripting/NativeInterop.h"
+        "ASL/Scripting/RegisterAllocator.h"
+        # 第 157 轮
+        "ASL/Emulation/RiscV/Rv32Dominance.h"
+    )
+    for header in "${MODULE_HEADERS[@]}"; do
+        "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
+            "-x" "c++" "${WORKDIR}/${header}" > /dev/null 2>&1 || {
+            echo "[build] 模块头无法单独编译：${header}"
+            exit 1
+        }
+    done
+    echo "[build] 新增模块头自包含检查通过（${#MODULE_HEADERS[@]} 个）"
+
+    # XML 文档闸口：良构性 + 不允许回退到 XmlDoc.py 生成的模板注释。
+    # python 不可用时跳过（不影响 C++ 编译验证这一主职责）。
+    if command -v python >/dev/null 2>&1; then
+        python "${WORKDIR}/tools/XmlDoc.py" check
+        python "${WORKDIR}/tools/XmlDocQuality.py" check --max 0
+        # API 文档覆盖率闸口：公共符号必须全部带 XML 注释（当前 100%）。
+        python "${WORKDIR}/tools/ApiDocGen.py" --check --max-undocumented=0
+    else
+        echo "[build] 未找到 python，跳过 XML 文档检查"
+    fi
+    exit 0
+fi
+
+# `pch`：生成预编译头并用它编译，用于验证 PCH 链路与多 TU 工程的用法。
+# 注意 PCH 只对多个中小型 TU 有效；对单个巨型 TU 是负收益（见文件头注释）。
+if [ "${MODE}" = "pch" ]; then
+    PCH_HEADER="${WORKDIR}/build/ASL_Pch.h"
+    PCH_FILE="${WORKDIR}/build/ASL_Pch.pch"
+    cat > "${PCH_HEADER}" <<'PCH'
+#pragma once
+#include "ASL/ASL.h"
+#include "Extension/Extension.h"
+PCH
+    echo "[build] 生成预编译头 ..."
+    "${CLANG}" "${FLAGS[@]}" -x c++-header "${PCH_HEADER}" -o "${PCH_FILE}"
+    echo "[build] 用 PCH 编译 ..."
+    "${CLANG}" "${FLAGS[@]}" -include-pch "${PCH_FILE}" --rtlib=compiler-rt \
+        -o "${OUTPUT}" "${SOURCE}" -Wl,/STACK:16777216 \
+        -lws2_32 -lpsapi -liphlpapi -lwinmm -ladvapi32 -luser32 -lshell32 -lole32 -luuid -luserenv -lversion -lcrypt32 \
+        -ld3d11 -ld3d12 -ld3d9 -ldxgi -ld3dcompiler -lgdi32 -lopengl32
+    echo "[build] 编译完成：${OUTPUT}"
+    echo "[build] 运行 ..."
+    (cd "${WORKDIR}" && "${OUTPUT}")
+    exit 0
+fi
+
+# --rtlib=compiler-rt：原生后端下 `__int128` 的 / 和 % 会被编译成对 __udivti3 的
+# 调用（x86-64 没有 128 位除法指令）。Windows 上 clang 默认不自动链 builtins，
+# 少了这个参数就是 "undefined symbol: __udivti3"。
+# 增量：源码与依赖头都没变、且编译参数一致时跳过编译直接运行。
+# 把 clang -MMD 依赖文件解析成路径列表：反斜杠转义空格/反斜杠，行尾反斜杠是续行。
+deps_of()
+{
+    local file="$1"
+    command -v cygpath >/dev/null 2>&1 && file="$(cygpath -w "${file}")"
+    python - "${file}" <<'PY'
+import re, sys, pathlib
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+text = text.replace("\\\r\n", " ").replace("\\\n", " ")
+out = []
+for token in re.split(r"(?<!\\)\s+", text):
+    path = token.replace("\\ ", " ").replace("\\\\", "\\").rstrip("\r\n \t")
+    if not path or path.endswith(":"):
+        continue
+    # 统一转成 Git Bash 形式：D:\a\b -> /d/a/b，便于 shell 做存在性与时间比较。
+    match = re.match(r"^([A-Za-z]):[\\/](.*)$", path)
+    if match:
+        path = "/" + match.group(1).lower() + "/" + match.group(2).replace("\\", "/")
+    out.append(path)
+# 一次性写出：Windows 文本模式会把 \n 变成 \r\n，行尾 CR 会让 [ -f ] 全部失败。
+sys.stdout.buffer.write(b"\n".join(p.encode("utf-8") for p in out) + b"\n")
+PY
+}
+
+# 依据 clang -MMD 生成的依赖文件，避免手写头文件清单造成漏判。
+# 依赖时间比较：clang 在 PCH 模式下可能只写裸文件名，逐目录尝试。
+dep_newer()
+{
+    local dep="$1" target="$2" candidate
+    for candidate in "$dep" "${WORKDIR}/$dep" "${WORKDIR}/tests/$dep" \
+                     "${WORKDIR}/ASL/$dep" "${WORKDIR}/ASL/Gui/$dep"; do
+        if [ -f "$candidate" ] && [ "$candidate" -nt "$target" ]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+DEP="${OUTPUT}.d"
+STAMP="${OUTPUT}.stamp"
+FLAGS_TEXT="${MODE}|${FLAGS[*]}"
+needs_rebuild=1
+if [ -f "${OUTPUT}" ] && [ -f "${DEP}" ] && [ -f "${STAMP}" ] &&
+   [ "$(cat "${STAMP}")" = "${FLAGS_TEXT}" ] && [ "${ASL_FORCE_BUILD:-0}" != "1" ]; then
+    needs_rebuild=0
+    while IFS= read -r dep; do
+        if [ -z "${dep}" ]; then continue; fi
+        case "${dep}" in *:) continue ;; esac
+        if [ ! -f "${dep}" ]; then continue; fi
+        if dep_newer "${dep}" "${OUTPUT}"; then needs_rebuild=1; break; fi
+    done < <(deps_of "${DEP}")
+fi
+
+# 测试 TU 的预编译头：600+ 头文件只解析一次，改测试正文时从分钟级降到几十秒。
+PCH_NAME="ASL_Tests.pch"
+[ "${MODE}" = "debug" ] && PCH_NAME="ASL_Tests.debug.pch"
+PCH="${WORKDIR}/build/${PCH_NAME}"
+PCH_HEADER="${WORKDIR}/tests/ASL_TestsPch.h"
+PCH_DEP="${PCH}.d"
+PCH_STAMP="${PCH}.stamp"
+USE_PCH=0
+if [ "${SOURCE}" = "${WORKDIR}/tests/ASL_Tests.cpp" ] && [ -f "${PCH_HEADER}" ]; then
+    pch_fresh=1
+    if [ ! -f "${PCH}" ] || [ ! -f "${PCH_DEP}" ] || [ ! -f "${PCH_STAMP}" ] ||
+       [ "$(cat "${PCH_STAMP}")" != "${FLAGS_TEXT}" ]; then
+        pch_fresh=0
+    else
+        while IFS= read -r dep; do
+            if [ -z "${dep}" ]; then continue; fi
+            case "${dep}" in *:) continue ;; esac
+            if [ ! -f "${dep}" ]; then continue; fi
+            if dep_newer "${dep}" "${PCH}"; then pch_fresh=0; break; fi
+        done < <(deps_of "${PCH_DEP}")
+    fi
+    if [ "${pch_fresh}" = "0" ]; then
+        echo "[build] 构建预编译头（${MODE}）"
+        "${CLANG}" "${FLAGS[@]}" -x c++-header -MMD -MF "${PCH_DEP}" "${PCH_HEADER}" -o "${PCH}"
+        printf '%s' "${FLAGS_TEXT}" > "${PCH_STAMP}"
+    fi
+    USE_PCH=1
+    if [ "${pch_fresh}" = "0" ]; then needs_rebuild=1; fi
+fi
+
+if [ "${needs_rebuild}" = "1" ]; then
+    PCH_FLAGS=()
+    [ "${USE_PCH}" = "1" ] && PCH_FLAGS+=(-include-pch "${PCH}")
+    "${CLANG}" "${FLAGS[@]}" "${PCH_FLAGS[@]}" --rtlib=compiler-rt -MMD -MF "${DEP}" -o "${OUTPUT}" "${SOURCE}" \
+        -Wl,/STACK:16777216 \
+        -lws2_32 -lpsapi -liphlpapi -lwinmm -ladvapi32 -luser32 -lshell32 -lole32 -luuid -luserenv -lversion -lcrypt32 \
+        -ld3d11 -ld3d12 -ld3d9 -ldxgi -ld3dcompiler -lgdi32 -lopengl32
+    printf '%s' "${FLAGS_TEXT}" > "${STAMP}"
+    echo "[build] 编译完成：${OUTPUT}"
+else
+    echo "[build] 未改动，跳过编译：${OUTPUT}"
+fi
+
+if [ "${MODE}" != "only" ]; then
+    echo "[build] 运行 ..."
+    # 测试资源使用 tests/assets/... 相对路径；无论脚本从哪里启动，
+    # 都固定在项目根目录运行，避免 Reflection/PE 等资源测试误报失败。
+    (cd "${WORKDIR}" && "${OUTPUT}")
+fi

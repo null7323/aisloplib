@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Xml · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html" class="active">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--xml">ASL API 参考 · Xml</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>10</td></tr>
+<tr><td>类型 / 别名</td><td>74</td></tr>
+<tr><td>方法 / 函数</td><td>437</td></tr>
+<tr><td>字段</td><td>50</td></tr>
+<tr><td>枚举值</td><td>122</td></tr>
+<tr><td>符号总数</td><td>683</td></tr>
+<tr><td>已文档化</td><td>683</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Xml/XPath.h</code></li><li><code>ASL/Xml/Xml.h</code></li><li><code>ASL/Xml/XmlNode.h</code></li><li><code>ASL/Xml/XmlReader.h</code></li><li><code>ASL/Xml/XmlWriter.h</code></li><li><code>ASL/Xml/Linq/XDocument.h</code></li><li><code>ASL/Xml/Resolvers/XmlResolver.h</code></li><li><code>ASL/Xml/Schema/XmlSchema.h</code></li><li><code>ASL/Xml/Serialization/XmlSerializer.h</code></li><li><code>ASL/Xml/Xsl/XslCompiledTransform.h</code></li></ul>
+<h2 id="asl-xml-xpathh">ASL/Xml/XPath.h</h2>
+<h4 id="xpathnodeiterator类型"><code>XPathNodeIterator</code>（类型）</h4>
+<pre><code class="language-cpp">class XPathNodeIterator {</code></pre>
+<p>类型 <code>XPathNodeIterator</code>：职责与用法见下列公开成员。</p>
+<h4 id="xpathnodeiteratorxpathnodeiterator方法"><code>XPathNodeIterator::XPathNodeIterator</code>（方法）</h4>
+<pre><code class="language-cpp">XPathNodeIterator() noexcept : cursor(InvalidIndex)</code></pre>
+<p>提供 <code>XPathNodeIterator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathnodeiteratorxpathnodeiterator方法"><code>XPathNodeIterator::XPathNodeIterator</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XPathNodeIterator(Collections::List&lt;XmlNode*&gt; results) : nodes(std::move(results)) , cursor(InvalidIndex)</code></pre>
+<p>提供 <code>XPathNodeIterator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>results</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathnodeiteratormovenext方法"><code>XPathNodeIterator::MoveNext</code>（方法）</h4>
+<pre><code class="language-cpp">bool MoveNext() noexcept</code></pre>
+<p>提供 <code>MoveNext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathnodeiteratorcurrent方法"><code>XPathNodeIterator::Current</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* Current() const noexcept</code></pre>
+<p>提供 <code>Current</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathnodeiteratorcount方法"><code>XPathNodeIterator::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="xpathnodeiteratornodes方法"><code>XPathNodeIterator::Nodes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlNode*&gt;&amp; Nodes() const noexcept</code></pre>
+<p>提供 <code>Nodes</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathnodeiteratorclone方法"><code>XPathNodeIterator::Clone</code>（方法）</h4>
+<pre><code class="language-cpp">XPathNodeIterator Clone() const</code></pre>
+<p>提供 <code>Clone</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathnodeiteratorreset方法"><code>XPathNodeIterator::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathnodeiteratorfirst方法"><code>XPathNodeIterator::First</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* First() const noexcept</code></pre>
+<p>取第一个结果（没有则 nullptr）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathexpression类型"><code>XPathExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class XPathExpression {</code></pre>
+<p>类型 <code>XPathExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="xpathexpressionxpathexpression方法"><code>XPathExpression::XPathExpression</code>（方法）</h4>
+<pre><code class="language-cpp">XPathExpression()</code></pre>
+<p>提供 <code>XPathExpression</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathexpressioncompile方法"><code>XPathExpression::Compile</code>（方法）</h4>
+<pre><code class="language-cpp">static XPathExpression Compile(const String&amp; expression)</code></pre>
+<p>提供 <code>Compile</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>expression</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathexpressionexpression方法"><code>XPathExpression::Expression</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Expression() const noexcept</code></pre>
+<p>提供 <code>Expression</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathaxis类型"><code>XPathAxis</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XPathAxis : UInt8 {</code></pre>
+<p>类型 <code>XPathAxis</code>：职责与用法见下列公开成员。</p>
+<h4 id="child枚举值"><code>Child</code>（枚举值）</h4>
+<pre><code class="language-cpp">Child</code></pre>
+<p>枚举值 <code>Child</code>。</p>
+<h4 id="attribute枚举值"><code>Attribute</code>（枚举值）</h4>
+<pre><code class="language-cpp">Attribute</code></pre>
+<p>枚举值 <code>Attribute</code>。</p>
+<h4 id="self枚举值"><code>Self</code>（枚举值）</h4>
+<pre><code class="language-cpp">Self</code></pre>
+<p>枚举值 <code>Self</code>。</p>
+<h4 id="parent枚举值"><code>Parent</code>（枚举值）</h4>
+<pre><code class="language-cpp">Parent</code></pre>
+<p>枚举值 <code>Parent</code>。</p>
+<h4 id="text枚举值"><code>Text</code>（枚举值）</h4>
+<pre><code class="language-cpp">Text</code></pre>
+<p>枚举值 <code>Text</code>。</p>
+<h4 id="node枚举值"><code>Node</code>（枚举值）</h4>
+<pre><code class="language-cpp">Node</code></pre>
+<p>枚举值 <code>Node</code>。</p>
+<h4 id="xpathstep类型"><code>XPathStep</code>（类型）</h4>
+<pre><code class="language-cpp">struct XPathStep {</code></pre>
+<p>类型 <code>XPathStep</code>：职责与用法见下列公开成员。</p>
+<h4 id="xpathstepaxis字段"><code>XPathStep::Axis</code>（字段）</h4>
+<pre><code class="language-cpp">XPathAxis Axis</code></pre>
+<p>保存 <code>Axis</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xpathsteppredicates字段"><code>XPathStep::Predicates</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Predicates</code></pre>
+<p>保存 <code>Predicates</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xpathstepxpathstep方法"><code>XPathStep::XPathStep</code>（方法）</h4>
+<pre><code class="language-cpp">XPathStep() noexcept : Descendant(false) , Axis(XPathAxis::Child)</code></pre>
+<p>提供 <code>XPathStep</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="trimcopy方法"><code>TrimCopy</code>（方法）</h4>
+<pre><code class="language-cpp">inline String TrimCopy(const String&amp; text)</code></pre>
+<p>执行 <code>TrimCopy</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isalldigits方法"><code>IsAllDigits</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsAllDigits(const String&amp; text)</code></pre>
+<p>判断 <code>IsAllDigits</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="parseint64方法"><code>ParseInt64</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int64 ParseInt64(const String&amp; text)</code></pre>
+<p>从输入构造或解析出 <code>ParseInt64</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="unquote方法"><code>Unquote</code>（方法）</h4>
+<pre><code class="language-cpp">inline String Unquote(const String&amp; text)</code></pre>
+<p>去掉谓词里的引号："'v'" → "v"</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="parsexpath方法"><code>ParseXPath</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ParseXPath(const String&amp; expression, Collections::List&lt;XPathStep&gt;&amp; steps, bool&amp; absolute)</code></pre>
+<p>拆分路径为若干步；返回 false 表示语法非法</p>
+<h4 id="namematches方法"><code>NameMatches</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool NameMatches(const XmlNode* node, const String&amp; test)</code></pre>
+<p>执行 <code>NameMatches</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>node</code>：其类型与用途由方法签名决定。</li><li>参数 <code>test</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="collectsubtree方法"><code>CollectSubtree</code>（方法）</h4>
+<pre><code class="language-cpp">inline void CollectSubtree(XmlNode* node, Collections::List&lt;XmlNode*&gt;&amp; output)</code></pre>
+<p>执行 <code>CollectSubtree</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>node</code>：其类型与用途由方法签名决定。</li><li>参数 <code>output</code>：输出缓冲；成功时被写入结果。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="evaluatepredicate方法"><code>EvaluatePredicate</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool EvaluatePredicate(const XmlNode* node, const String&amp; predicate, SizeType position, SizeType size)</code></pre>
+<p>求值一个谓词：position / size 为该步在当前上下文节点下的序号与总数</p>
+<h4 id="xpath类型"><code>XPath</code>（类型）</h4>
+<pre><code class="language-cpp">class XPath {</code></pre>
+<p>类型 <code>XPath</code>：职责与用法见下列公开成员。</p>
+<h4 id="xpathselect方法"><code>XPath::Select</code>（方法）</h4>
+<pre><code class="language-cpp">static XPathNodeIterator Select(XmlNode* context, const String&amp; expression)</code></pre>
+<p>在 context 节点上求值，返回节点集合</p>
+<ul><li>参数 <code>context</code>：其类型与用途由方法签名决定。</li><li>参数 <code>expression</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathselectsinglenode方法"><code>XPath::SelectSingleNode</code>（方法）</h4>
+<pre><code class="language-cpp">static XmlNode* SelectSingleNode(XmlNode* context, const String&amp; expression)</code></pre>
+<p>提供 <code>SelectSingleNode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>context</code>：其类型与用途由方法签名决定。</li><li>参数 <code>expression</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathselectvalue方法"><code>XPath::SelectValue</code>（方法）</h4>
+<pre><code class="language-cpp">static String SelectValue(XmlNode* context, const String&amp; expression)</code></pre>
+<p>第一个结果的文本值</p>
+<ul><li>参数 <code>context</code>：其类型与用途由方法签名决定。</li><li>参数 <code>expression</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathselectlist方法"><code>XPath::SelectList</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;XmlNode*&gt; SelectList(XmlNode* context, const String&amp; expression)</code></pre>
+<p>函数 <code>SelectList</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>context</code>：输入参数 <code>context</code>。</li><li>参数 <code>expression</code>：输入参数 <code>expression</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="selectnodes方法"><code>SelectNodes</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;XmlNode*&gt; XmlElement::SelectNodes(const String&amp; xpath) const</code></pre>
+<p>函数 <code>SelectNodes</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>xpath</code>：输入参数 <code>xpath</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="selectsinglenode方法"><code>SelectSingleNode</code>（方法）</h4>
+<pre><code class="language-cpp">inline XmlNode* XmlElement::SelectSingleNode(const String&amp; xpath) const</code></pre>
+<p>函数 <code>SelectSingleNode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>xpath</code>：输入参数 <code>xpath</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-xml-xmlnodeh">ASL/Xml/XmlNode.h</h2>
+<h4 id="nodetype字段"><code>nodeType</code>（字段）</h4>
+<pre><code class="language-cpp">XmlNodeType nodeType</code></pre>
+<p>保存 <code>nodeType</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="name字段"><code>name</code>（字段）</h4>
+<pre><code class="language-cpp">String name</code></pre>
+<p>保存 <code>name</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="prefix字段"><code>prefix</code>（字段）</h4>
+<pre><code class="language-cpp">String prefix</code></pre>
+<p>保存 <code>prefix</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="localname字段"><code>localName</code>（字段）</h4>
+<pre><code class="language-cpp">String localName</code></pre>
+<p>保存 <code>localName</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="value字段"><code>value</code>（字段）</h4>
+<pre><code class="language-cpp">String value</code></pre>
+<p>保存 <code>value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="parent字段"><code>parent</code>（字段）</h4>
+<pre><code class="language-cpp">XmlNode* parent</code></pre>
+<p>保存 <code>parent</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="ownerdocument字段"><code>ownerDocument</code>（字段）</h4>
+<pre><code class="language-cpp">XmlDocument* ownerDocument</code></pre>
+<p>保存 <code>ownerDocument</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="children字段"><code>children</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlNode*&gt; children</code></pre>
+<p>保存 <code>children</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlnode方法"><code>XmlNode</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode(XmlNodeType type, XmlDocument* owner, String nodeName) noexcept : nodeType(type) , name(std::move(nodeName)) , parent(nullptr) , ownerDocument(owner)</code></pre>
+<p>提供 <code>XmlNode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>type</code>：类型标识。</li><li>参数 <code>owner</code>：其类型与用途由方法签名决定。</li><li>参数 <code>nodeName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlnode方法"><code>~XmlNode</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~XmlNode()</code></pre>
+<p>提供 <code>~XmlNode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlnode方法"><code>XmlNode</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode(const XmlNode&amp;)</code></pre>
+<p>函数 <code>XmlNode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const XmlNode&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode&amp; operator=(const XmlNode&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="nodetype方法"><code>NodeType</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNodeType NodeType() const noexcept</code></pre>
+<p>提供 <code>NodeType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="name方法"><code>Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="localname方法"><code>LocalName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; LocalName() const noexcept</code></pre>
+<p>提供 <code>LocalName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="prefix方法"><code>Prefix</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Prefix() const noexcept</code></pre>
+<p>提供 <code>Prefix</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="value方法"><code>Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const noexcept</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="setvalue方法"><code>SetValue</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void SetValue(const String&amp; newValue)</code></pre>
+<p>设置 <code>SetValue</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>newValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="parentnode方法"><code>ParentNode</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* ParentNode() const noexcept</code></pre>
+<p>提供 <code>ParentNode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ownerdocument方法"><code>OwnerDocument</code>（方法）</h4>
+<pre><code class="language-cpp">XmlDocument* OwnerDocument() const noexcept</code></pre>
+<p>提供 <code>OwnerDocument</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="haschildnodes方法"><code>HasChildNodes</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasChildNodes() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasChildNodes</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="childnodes方法"><code>ChildNodes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlNode*&gt;&amp; ChildNodes() const noexcept</code></pre>
+<p>提供 <code>ChildNodes</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="firstchild方法"><code>FirstChild</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* FirstChild() const noexcept</code></pre>
+<p>提供 <code>FirstChild</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="lastchild方法"><code>LastChild</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* LastChild() const noexcept</code></pre>
+<p>提供 <code>LastChild</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="nextsibling方法"><code>NextSibling</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* NextSibling() const noexcept</code></pre>
+<p>提供 <code>NextSibling</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="appendchild方法"><code>AppendChild</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* AppendChild(XmlNode* child)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>child</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="prependchild方法"><code>PrependChild</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* PrependChild(XmlNode* child)</code></pre>
+<p>提供 <code>PrependChild</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>child</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="removechild方法"><code>RemoveChild</code>（方法）</h4>
+<pre><code class="language-cpp">bool RemoveChild(XmlNode* child)</code></pre>
+<p>移除 <code>RemoveChild</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>child</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="removeall方法"><code>RemoveAll</code>（方法）</h4>
+<pre><code class="language-cpp">void RemoveAll()</code></pre>
+<p>移除 <code>RemoveAll</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="innertext方法"><code>InnerText</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String InnerText() const</code></pre>
+<p>所有后代文本拼接（Element / Document 覆写行为更精确）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="innerxml方法"><code>InnerXml</code>（方法）</h4>
+<pre><code class="language-cpp">String InnerXml() const</code></pre>
+<p>提供 <code>InnerXml</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="outerxml方法"><code>OuterXml</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String OuterXml() const</code></pre>
+<p>提供 <code>OuterXml</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="childoftype方法"><code>ChildOfType</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* ChildOfType(XmlNodeType type) const</code></pre>
+<p>找第一个指定类型的子节点</p>
+<ul><li>参数 <code>type</code>：类型标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="splitname方法"><code>SplitName</code>（方法）</h4>
+<pre><code class="language-cpp">void SplitName()</code></pre>
+<p>提供 <code>SplitName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlattribute类型"><code>XmlAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlAttribute : public XmlNode {</code></pre>
+<p>类型 <code>XmlAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlattributexmlattribute方法"><code>XmlAttribute::XmlAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">XmlAttribute(XmlDocument* owner, String attributeName, String attributeValue) : XmlNode(XmlNodeType::Attribute, owner, std::move(attributeName)) , ownerElement(nullptr)</code></pre>
+<p>提供 <code>XmlAttribute</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>owner</code>：其类型与用途由方法签名决定。</li><li>参数 <code>attributeName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>attributeValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlattributeownerelement方法"><code>XmlAttribute::OwnerElement</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* OwnerElement() const noexcept</code></pre>
+<p>提供 <code>OwnerElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlattributesetownerelement方法"><code>XmlAttribute::SetOwnerElement</code>（方法）</h4>
+<pre><code class="language-cpp">void SetOwnerElement(XmlNode* element) noexcept</code></pre>
+<p>设置 <code>SetOwnerElement</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>element</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlattributeouterxml方法"><code>XmlAttribute::OuterXml</code>（方法）</h4>
+<pre><code class="language-cpp">String OuterXml() const override</code></pre>
+<p>提供 <code>OuterXml</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlattributeinnertext方法"><code>XmlAttribute::InnerText</code>（方法）</h4>
+<pre><code class="language-cpp">String InnerText() const override</code></pre>
+<p>提供 <code>InnerText</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelement类型"><code>XmlElement</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlElement : public XmlNode {</code></pre>
+<p>类型 <code>XmlElement</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlelementxmlelement方法"><code>XmlElement::XmlElement</code>（方法）</h4>
+<pre><code class="language-cpp">XmlElement(XmlDocument* owner, String elementName) : XmlNode(XmlNodeType::Element, owner, std::move(elementName))</code></pre>
+<p>提供 <code>XmlElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>owner</code>：其类型与用途由方法签名决定。</li><li>参数 <code>elementName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementattributes方法"><code>XmlElement::Attributes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlAttribute*&gt;&amp; Attributes() const noexcept</code></pre>
+<p>提供 <code>Attributes</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementgetattributenode方法"><code>XmlElement::GetAttributeNode</code>（方法）</h4>
+<pre><code class="language-cpp">XmlAttribute* GetAttributeNode(const String&amp; attributeName) const</code></pre>
+<p>获取 <code>GetAttributeNode</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>attributeName</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmlelementhasattribute方法"><code>XmlElement::HasAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasAttribute(const String&amp; attributeName) const</code></pre>
+<p>判断当前对象是否具有 <code>HasAttribute</code> 描述的特征或成员。</p>
+<ul><li>参数 <code>attributeName</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xmlelementgetattribute方法"><code>XmlElement::GetAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">String GetAttribute(const String&amp; attributeName) const</code></pre>
+<p>属性值；不存在时返回空串</p>
+<ul><li>参数 <code>attributeName</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xmlelementsetattribute方法"><code>XmlElement::SetAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAttribute(const String&amp; attributeName, const String&amp; attributeValue)</code></pre>
+<p>设置 <code>SetAttribute</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>attributeName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>attributeValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementremoveattribute方法"><code>XmlElement::RemoveAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">bool RemoveAttribute(const String&amp; attributeName)</code></pre>
+<p>移除 <code>RemoveAttribute</code> 对应的元素；元素不存在时的行为见实现说明。</p>
+<ul><li>参数 <code>attributeName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementcollectelements方法"><code>XmlElement::CollectElements</code>（方法）</h4>
+<pre><code class="language-cpp">void CollectElements(const String&amp; tagName, Collections::List&lt;XmlElement*&gt;&amp; output) const</code></pre>
+<p>按标签名查找后代元素；name 为 "*" 时匹配全部</p>
+<ul><li>参数 <code>tagName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>output</code>：输出缓冲；成功时被写入结果。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementgetelementsbytagname方法"><code>XmlElement::GetElementsByTagName</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlElement*&gt; GetElementsByTagName(const String&amp; tagName) const</code></pre>
+<p>获取 <code>GetElementsByTagName</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>tagName</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmlelementselectsinglenode方法"><code>XmlElement::SelectSingleNode</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* SelectSingleNode(const String&amp; xpath) const</code></pre>
+<p>提供 <code>SelectSingleNode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>xpath</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementselectnodes方法"><code>XmlElement::SelectNodes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlNode*&gt; SelectNodes(const String&amp; xpath) const</code></pre>
+<p>提供 <code>SelectNodes</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>xpath</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementinnertext方法"><code>XmlElement::InnerText</code>（方法）</h4>
+<pre><code class="language-cpp">String InnerText() const override</code></pre>
+<p>元素的文本内容：所有后代 Text / CDATA 的拼接</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlelementouterxml方法"><code>XmlElement::OuterXml</code>（方法）</h4>
+<pre><code class="language-cpp">String OuterXml() const override</code></pre>
+<p>提供 <code>OuterXml</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocument类型"><code>XmlDocument</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlDocument : public XmlNode {</code></pre>
+<p>类型 <code>XmlDocument</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmldocumentxmldocument方法"><code>XmlDocument::XmlDocument</code>（方法）</h4>
+<pre><code class="language-cpp">XmlDocument() noexcept : XmlNode(XmlNodeType::Document, nullptr, String(&quot;#document&quot;)) , root(nullptr)</code></pre>
+<p>提供 <code>XmlDocument</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentxmldocument方法"><code>XmlDocument::XmlDocument</code>（方法）</h4>
+<pre><code class="language-cpp">XmlDocument(const XmlDocument&amp;)</code></pre>
+<p>构造 <code>XmlDocument</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const XmlDocument&amp;</code>。</li></ul>
+<h4 id="xmldocumentoperator方法"><code>XmlDocument::operator</code>（方法）</h4>
+<pre><code class="language-cpp">XmlDocument&amp; operator=(const XmlDocument&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmldocumentcreateelement方法"><code>XmlDocument::CreateElement</code>（方法）</h4>
+<pre><code class="language-cpp">XmlElement* CreateElement(const String&amp; elementName)</code></pre>
+<p>构造并返回 <code>CreateElement</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>elementName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentcreatetextnode方法"><code>XmlDocument::CreateTextNode</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* CreateTextNode(const String&amp; text)</code></pre>
+<p>构造并返回 <code>CreateTextNode</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentcreatecdatasection方法"><code>XmlDocument::CreateCDataSection</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* CreateCDataSection(const String&amp; text)</code></pre>
+<p>构造并返回 <code>CreateCDataSection</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentcreatecomment方法"><code>XmlDocument::CreateComment</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* CreateComment(const String&amp; text)</code></pre>
+<p>构造并返回 <code>CreateComment</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentcreateprocessinginstruction方法"><code>XmlDocument::CreateProcessingInstruction</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* CreateProcessingInstruction(const String&amp; target, const String&amp; data)</code></pre>
+<p>构造并返回 <code>CreateProcessingInstruction</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>target</code>：其类型与用途由方法签名决定。</li><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentcreatexmldeclaration方法"><code>XmlDocument::CreateXmlDeclaration</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* CreateXmlDeclaration(const String&amp; version = String(&quot;1.0&quot;), const String&amp; encoding = String(&quot;utf-8&quot;))</code></pre>
+<p>函数 <code>CreateXmlDeclaration</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>version</code>：输入参数 <code>version</code>。</li><li>参数 <code>encoding</code>：输入参数 <code>encoding</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xmldocumentdocumentelement方法"><code>XmlDocument::DocumentElement</code>（方法）</h4>
+<pre><code class="language-cpp">XmlElement* DocumentElement() const noexcept</code></pre>
+<p>提供 <code>DocumentElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentappendchild方法"><code>XmlDocument::AppendChild</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNode* AppendChild(XmlNode* child)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>child</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentloadxml方法"><code>XmlDocument::LoadXml</code>（方法）</h4>
+<pre><code class="language-cpp">void LoadXml(const String&amp; xml, XmlReaderSettings settings = XmlReaderSettings())</code></pre>
+<p>执行 <code>LoadXml</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>xml</code>：其类型与用途由方法签名决定。</li><li>参数 <code>settings</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentload方法"><code>XmlDocument::Load</code>（方法）</h4>
+<pre><code class="language-cpp">bool Load(const String&amp; path, XmlReaderSettings settings = XmlReaderSettings())</code></pre>
+<p>执行 <code>Load</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>参数 <code>settings</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentsave方法"><code>XmlDocument::Save</code>（方法）</h4>
+<pre><code class="language-cpp">bool Save(const String&amp; path) const</code></pre>
+<p>执行 <code>Save</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentouterxml方法"><code>XmlDocument::OuterXml</code>（方法）</h4>
+<pre><code class="language-cpp">String OuterXml() const override</code></pre>
+<p>提供 <code>OuterXml</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumentinnertext方法"><code>XmlDocument::InnerText</code>（方法）</h4>
+<pre><code class="language-cpp">String InnerText() const override</code></pre>
+<p>提供 <code>InnerText</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmldocumenttoindentedstring方法"><code>XmlDocument::ToIndentedString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToIndentedString() const</code></pre>
+<p>带缩进的可读形式</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="setattribute方法"><code>SetAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">inline void XmlElement::SetAttribute(const String&amp; attributeName, const String&amp; attributeValue)</code></pre>
+<p>函数 <code>SetAttribute</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>attributeName</code>：输入参数 <code>attributeName</code>。</li><li>参数 <code>attributeValue</code>：输入参数 <code>attributeValue</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-xml-xmlreaderh">ASL/Xml/XmlReader.h</h2>
+<h4 id="xmlnodetype类型"><code>XmlNodeType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XmlNodeType : UInt8 {</code></pre>
+<p>类型 <code>XmlNodeType</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="element枚举值"><code>Element</code>（枚举值）</h4>
+<pre><code class="language-cpp">Element = 1</code></pre>
+<p>枚举值 <code>Element</code>。</p>
+<h4 id="attribute枚举值"><code>Attribute</code>（枚举值）</h4>
+<pre><code class="language-cpp">Attribute = 2</code></pre>
+<p>枚举值 <code>Attribute</code>。</p>
+<h4 id="text枚举值"><code>Text</code>（枚举值）</h4>
+<pre><code class="language-cpp">Text = 3</code></pre>
+<p>枚举值 <code>Text</code>。</p>
+<h4 id="cdata枚举值"><code>CDATA</code>（枚举值）</h4>
+<pre><code class="language-cpp">CDATA = 4</code></pre>
+<p>枚举值 <code>CDATA</code>。</p>
+<h4 id="entityreference枚举值"><code>EntityReference</code>（枚举值）</h4>
+<pre><code class="language-cpp">EntityReference = 5</code></pre>
+<p>枚举值 <code>EntityReference</code>。</p>
+<h4 id="processinginstruction枚举值"><code>ProcessingInstruction</code>（枚举值）</h4>
+<pre><code class="language-cpp">ProcessingInstruction = 7</code></pre>
+<p>枚举值 <code>ProcessingInstruction</code>。</p>
+<h4 id="comment枚举值"><code>Comment</code>（枚举值）</h4>
+<pre><code class="language-cpp">Comment = 8</code></pre>
+<p>枚举值 <code>Comment</code>。</p>
+<h4 id="document枚举值"><code>Document</code>（枚举值）</h4>
+<pre><code class="language-cpp">Document = 9</code></pre>
+<p>枚举值 <code>Document</code>。</p>
+<h4 id="documenttype枚举值"><code>DocumentType</code>（枚举值）</h4>
+<pre><code class="language-cpp">DocumentType = 10</code></pre>
+<p>枚举值 <code>DocumentType</code>。</p>
+<h4 id="documentfragment枚举值"><code>DocumentFragment</code>（枚举值）</h4>
+<pre><code class="language-cpp">DocumentFragment = 11</code></pre>
+<p>枚举值 <code>DocumentFragment</code>。</p>
+<h4 id="whitespace枚举值"><code>Whitespace</code>（枚举值）</h4>
+<pre><code class="language-cpp">Whitespace = 13</code></pre>
+<p>枚举值 <code>Whitespace</code>。</p>
+<h4 id="endelement枚举值"><code>EndElement</code>（枚举值）</h4>
+<pre><code class="language-cpp">EndElement = 15</code></pre>
+<p>枚举值 <code>EndElement</code>。</p>
+<h4 id="xmldeclaration枚举值"><code>XmlDeclaration</code>（枚举值）</h4>
+<pre><code class="language-cpp">XmlDeclaration = 17</code></pre>
+<p>枚举值 <code>XmlDeclaration</code>。</p>
+<h4 id="xmlnodetypeextensions类型"><code>XmlNodeTypeExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlNodeTypeExtensions {</code></pre>
+<p>类型 <code>XmlNodeTypeExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlnodetypeextensionsname方法"><code>XmlNodeTypeExtensions::Name</code>（方法）</h4>
+<pre><code class="language-cpp">static inline const char* Name(XmlNodeType type) noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>type</code>：类型标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlexception类型"><code>XmlException</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>XmlException</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlexceptionxmlexception方法"><code>XmlException::XmlException</code>（方法）</h4>
+<pre><code class="language-cpp">XmlException(String text, Int64 lineNumber = 0, Int64 columnNumber = 0) : Runtime::SystemException(BuildMessage(text, lineNumber, columnNumber)) , line(lineNumber) , column(columnNumber)</code></pre>
+<p>提供 <code>XmlException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>lineNumber</code>：其类型与用途由方法签名决定。</li><li>参数 <code>columnNumber</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlexceptionlinenumber方法"><code>XmlException::LineNumber</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 LineNumber() const noexcept</code></pre>
+<p>提供 <code>LineNumber</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlexceptionlineposition方法"><code>XmlException::LinePosition</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 LinePosition() const noexcept</code></pre>
+<p>提供 <code>LinePosition</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dtdprocessing类型"><code>DtdProcessing</code>（类型）</h4>
+<pre><code class="language-cpp">enum class DtdProcessing : UInt8 {</code></pre>
+<p>类型 <code>DtdProcessing</code>：职责与用法见下列公开成员。</p>
+<h4 id="prohibit枚举值"><code>Prohibit</code>（枚举值）</h4>
+<pre><code class="language-cpp">Prohibit = 0</code></pre>
+<p>枚举值 <code>Prohibit</code>。</p>
+<h4 id="ignore枚举值"><code>Ignore</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ignore = 1</code></pre>
+<p>枚举值 <code>Ignore</code>。</p>
+<h4 id="parse枚举值"><code>Parse</code>（枚举值）</h4>
+<pre><code class="language-cpp">Parse = 2</code></pre>
+<p>枚举值 <code>Parse</code>。</p>
+<h4 id="xmlreadersettings类型"><code>XmlReaderSettings</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlReaderSettings {</code></pre>
+<p>类型 <code>XmlReaderSettings</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlreadersettingsignorewhitespace字段"><code>XmlReaderSettings::IgnoreWhitespace</code>（字段）</h4>
+<pre><code class="language-cpp">bool IgnoreWhitespace</code></pre>
+<p>保存 <code>IgnoreWhitespace</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlreadersettingsignorecomments字段"><code>XmlReaderSettings::IgnoreComments</code>（字段）</h4>
+<pre><code class="language-cpp">bool IgnoreComments</code></pre>
+<p>保存 <code>IgnoreComments</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlreadersettingsignoreprocessinginstructions字段"><code>XmlReaderSettings::IgnoreProcessingInstructions</code>（字段）</h4>
+<pre><code class="language-cpp">bool IgnoreProcessingInstructions</code></pre>
+<p>保存 <code>IgnoreProcessingInstructions</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlreadersettingsdtdprocessing字段"><code>XmlReaderSettings::DtdProcessing</code>（字段）</h4>
+<pre><code class="language-cpp">DtdProcessing DtdProcessing</code></pre>
+<p>保存 <code>DtdProcessing</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlreadersettingscheckcharacters字段"><code>XmlReaderSettings::CheckCharacters</code>（字段）</h4>
+<pre><code class="language-cpp">bool CheckCharacters</code></pre>
+<p>保存 <code>CheckCharacters</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlreadersettingsxmlreadersettings方法"><code>XmlReaderSettings::XmlReaderSettings</code>（方法）</h4>
+<pre><code class="language-cpp">XmlReaderSettings() noexcept : IgnoreWhitespace(true) , IgnoreComments(false) , IgnoreProcessingInstructions(false) , DtdProcessing(DtdProcessing::Prohibit) , CheckCharacters(true)</code></pre>
+<p>提供 <code>XmlReaderSettings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmltoken类型"><code>XmlToken</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlToken {</code></pre>
+<p>XML 词法记号</p>
+<h4 id="xmltokentype字段"><code>XmlToken::Type</code>（字段）</h4>
+<pre><code class="language-cpp">XmlNodeType Type</code></pre>
+<p>保存 <code>Type</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenname字段"><code>XmlToken::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>保存 <code>Name</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenlocalname字段"><code>XmlToken::LocalName</code>（字段）</h4>
+<pre><code class="language-cpp">String LocalName</code></pre>
+<p>保存 <code>LocalName</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenprefix字段"><code>XmlToken::Prefix</code>（字段）</h4>
+<pre><code class="language-cpp">String Prefix</code></pre>
+<p>保存 <code>Prefix</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenvalue字段"><code>XmlToken::Value</code>（字段）</h4>
+<pre><code class="language-cpp">String Value</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenisemptyelement字段"><code>XmlToken::IsEmptyElement</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsEmptyElement</code></pre>
+<p>保存 <code>IsEmptyElement</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokendepth字段"><code>XmlToken::Depth</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Depth</code></pre>
+<p>保存 <code>Depth</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenattributenames字段"><code>XmlToken::AttributeNames</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; AttributeNames</code></pre>
+<p>保存 <code>AttributeNames</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenattributevalues字段"><code>XmlToken::AttributeValues</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; AttributeValues</code></pre>
+<p>保存 <code>AttributeValues</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltokenxmltoken方法"><code>XmlToken::XmlToken</code>（方法）</h4>
+<pre><code class="language-cpp">XmlToken() noexcept : Type(XmlNodeType::None) , IsEmptyElement(false) , Depth(0)</code></pre>
+<p>提供 <code>XmlToken</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmltokengetattribute方法"><code>XmlToken::GetAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">String GetAttribute(const String&amp; name) const</code></pre>
+<p>获取 <code>GetAttribute</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmltokenhasattribute方法"><code>XmlToken::HasAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasAttribute(const String&amp; name) const</code></pre>
+<p>判断当前对象是否具有 <code>HasAttribute</code> 描述的特征或成员。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="appendcodepoint方法"><code>AppendCodePoint</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendCodePoint(StringBuilder&amp; builder, UInt32 codePoint)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>codePoint</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="decodeentities方法"><code>DecodeEntities</code>（方法）</h4>
+<pre><code class="language-cpp">inline String DecodeEntities(const char* text, SizeType length, bool&amp; ok)</code></pre>
+<p>执行 <code>DecodeEntities</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>参数 <code>ok</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isxmlwhitespace方法"><code>IsXmlWhitespace</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsXmlWhitespace(char character) noexcept</code></pre>
+<p>判断 <code>IsXmlWhitespace</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>character</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="isnamestartchar方法"><code>IsNameStartChar</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsNameStartChar(char character) noexcept</code></pre>
+<p>判断 <code>IsNameStartChar</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>character</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="isnamechar方法"><code>IsNameChar</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsNameChar(char character) noexcept</code></pre>
+<p>判断 <code>IsNameChar</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>character</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="appendescapedtext方法"><code>AppendEscapedText</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendEscapedText(StringBuilder&amp; builder, const String&amp; text)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="appendescapedattribute方法"><code>AppendEscapedAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendEscapedAttribute(StringBuilder&amp; builder, const String&amp; text)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="appendindent方法"><code>AppendIndent</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendIndent(StringBuilder&amp; builder, SizeType depth)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>depth</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="locateposition方法"><code>LocatePosition</code>（方法）</h4>
+<pre><code class="language-cpp">inline void LocatePosition(const char* text, SizeType offset, Int64&amp; line, Int64&amp; column)</code></pre>
+<p>文本 → 行列号（错误报告用）</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>参数 <code>line</code>：其类型与用途由方法签名决定。</li><li>参数 <code>column</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreader类型"><code>XmlReader</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlReader {</code></pre>
+<p>类型 <code>XmlReader</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlreaderxmlreader方法"><code>XmlReader::XmlReader</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XmlReader(const String&amp; xml, XmlReaderSettings readerSettings = XmlReaderSettings()) : cursor(InvalidIndex) , settings(readerSettings) , documentText(xml)</code></pre>
+<p>提供 <code>XmlReader</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>xml</code>：其类型与用途由方法签名决定。</li><li>参数 <code>readerSettings</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreaderread方法"><code>XmlReader::Read</code>（方法）</h4>
+<pre><code class="language-cpp">bool Read()</code></pre>
+<p>前进到下一个记号；第一次调用停在第一个记号上（与 .NET 一致）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreadernodetype方法"><code>XmlReader::NodeType</code>（方法）</h4>
+<pre><code class="language-cpp">XmlNodeType NodeType() const</code></pre>
+<p>提供 <code>NodeType</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreadername方法"><code>XmlReader::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreaderlocalname方法"><code>XmlReader::LocalName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; LocalName() const</code></pre>
+<p>提供 <code>LocalName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreaderprefix方法"><code>XmlReader::Prefix</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Prefix() const</code></pre>
+<p>提供 <code>Prefix</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreadervalue方法"><code>XmlReader::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreaderisemptyelement方法"><code>XmlReader::IsEmptyElement</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmptyElement() const</code></pre>
+<p>判断 <code>IsEmptyElement</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xmlreaderdepth方法"><code>XmlReader::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Depth() const</code></pre>
+<p>提供 <code>Depth</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreaderattributecount方法"><code>XmlReader::AttributeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AttributeCount() const</code></pre>
+<p>提供 <code>AttributeCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlreadergetattribute方法"><code>XmlReader::GetAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">String GetAttribute(const String&amp; name) const</code></pre>
+<p>获取 <code>GetAttribute</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmlreadergetattribute方法"><code>XmlReader::GetAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">String GetAttribute(SizeType index) const</code></pre>
+<p>获取 <code>GetAttribute</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmlreadergetattributename方法"><code>XmlReader::GetAttributeName</code>（方法）</h4>
+<pre><code class="language-cpp">String GetAttributeName(SizeType index) const</code></pre>
+<p>获取 <code>GetAttributeName</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmlreaderhasattribute方法"><code>XmlReader::HasAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasAttribute(const String&amp; name) const</code></pre>
+<p>判断当前对象是否具有 <code>HasAttribute</code> 描述的特征或成员。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xmlreaderreadelementcontentasstring方法"><code>XmlReader::ReadElementContentAsString</code>（方法）</h4>
+<pre><code class="language-cpp">String ReadElementContentAsString()</code></pre>
+<p>读取当前元素的文本内容（连续 Text/CDATA 拼接）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xmlreadertokencount方法"><code>XmlReader::TokenCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TokenCount() const noexcept</code></pre>
+<p>提供 <code>TokenCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h2 id="asl-xml-xmlwriterh">ASL/Xml/XmlWriter.h</h2>
+<h4 id="xmlwritersettings类型"><code>XmlWriterSettings</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlWriterSettings {</code></pre>
+<p>类型 <code>XmlWriterSettings</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlwritersettingsindent字段"><code>XmlWriterSettings::Indent</code>（字段）</h4>
+<pre><code class="language-cpp">bool Indent</code></pre>
+<p>保存 <code>Indent</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlwritersettingsindentchars字段"><code>XmlWriterSettings::IndentChars</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType IndentChars</code></pre>
+<p>保存 <code>IndentChars</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlwritersettingsomitxmldeclaration字段"><code>XmlWriterSettings::OmitXmlDeclaration</code>（字段）</h4>
+<pre><code class="language-cpp">bool OmitXmlDeclaration</code></pre>
+<p>保存 <code>OmitXmlDeclaration</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlwritersettingsencoding字段"><code>XmlWriterSettings::Encoding</code>（字段）</h4>
+<pre><code class="language-cpp">String Encoding</code></pre>
+<p>保存 <code>Encoding</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlwritersettingsxmlwritersettings方法"><code>XmlWriterSettings::XmlWriterSettings</code>（方法）</h4>
+<pre><code class="language-cpp">XmlWriterSettings() noexcept : Indent(true) , IndentChars(2) , OmitXmlDeclaration(false) , Encoding(&quot;utf-8&quot;)</code></pre>
+<p>提供 <code>XmlWriterSettings</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriter类型"><code>XmlWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlWriter {</code></pre>
+<p>类型 <code>XmlWriter</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlwriterxmlwriter方法"><code>XmlWriter::XmlWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XmlWriter(XmlWriterSettings writerSettings = XmlWriterSettings()) : settings(std::move(writerSettings)) , startTagOpen(false) , hasContent(false) , documentStarted(false)</code></pre>
+<p>提供 <code>XmlWriter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>writerSettings</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwritestartdocument方法"><code>XmlWriter::WriteStartDocument</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartDocument()</code></pre>
+<p>执行 <code>WriteStartDocument</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwriteenddocument方法"><code>XmlWriter::WriteEndDocument</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteEndDocument()</code></pre>
+<p>执行 <code>WriteEndDocument</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwritestartelement方法"><code>XmlWriter::WriteStartElement</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteStartElement(const String&amp; name)</code></pre>
+<p>执行 <code>WriteStartElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwriteendelement方法"><code>XmlWriter::WriteEndElement</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteEndElement()</code></pre>
+<p>执行 <code>WriteEndElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwriteelementstring方法"><code>XmlWriter::WriteElementString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteElementString(const String&amp; name, const String&amp; value)</code></pre>
+<p>执行 <code>WriteElementString</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwriteattributestring方法"><code>XmlWriter::WriteAttributeString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteAttributeString(const String&amp; name, const String&amp; value)</code></pre>
+<p>执行 <code>WriteAttributeString</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwritestring方法"><code>XmlWriter::WriteString</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteString(const String&amp; text)</code></pre>
+<p>执行 <code>WriteString</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwriteraw方法"><code>XmlWriter::WriteRaw</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteRaw(const String&amp; text)</code></pre>
+<p>执行 <code>WriteRaw</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwritecdata方法"><code>XmlWriter::WriteCData</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteCData(const String&amp; text)</code></pre>
+<p>执行 <code>WriteCData</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwritecomment方法"><code>XmlWriter::WriteComment</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteComment(const String&amp; text)</code></pre>
+<p>执行 <code>WriteComment</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterwriteprocessinginstruction方法"><code>XmlWriter::WriteProcessingInstruction</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteProcessingInstruction(const String&amp; target, const String&amp; data)</code></pre>
+<p>执行 <code>WriteProcessingInstruction</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>target</code>：其类型与用途由方法签名决定。</li><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwriterflush方法"><code>XmlWriter::Flush</code>（方法）</h4>
+<pre><code class="language-cpp">void Flush()</code></pre>
+<p>提供 <code>Flush</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwritertostring方法"><code>XmlWriter::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="xmlwriterlength方法"><code>XmlWriter::Length</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
+<p>返回 <code>Length</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="xmlwriterreset方法"><code>XmlWriter::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlwritersavetofile方法"><code>XmlWriter::SaveToFile</code>（方法）</h4>
+<pre><code class="language-cpp">bool SaveToFile(const String&amp; path) const</code></pre>
+<p>执行 <code>SaveToFile</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-xml-linq-xdocumenth">ASL/Xml/Linq/XDocument.h</h2>
+<h4 id="xname类型"><code>XName</code>（类型）</h4>
+<pre><code class="language-cpp">class XName {</code></pre>
+<p>类型 <code>XName</code>：职责与用法见下列公开成员。</p>
+<h4 id="xnamexname方法"><code>XName::XName</code>（方法）</h4>
+<pre><code class="language-cpp">XName()</code></pre>
+<p>提供 <code>XName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xnamexname方法"><code>XName::XName</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XName(String local, String nameSpace = String()) : localName(std::move(local)) , namespaceName(std::move(nameSpace))</code></pre>
+<p>提供 <code>XName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>local</code>：其类型与用途由方法签名决定。</li><li>参数 <code>nameSpace</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xnameget方法"><code>XName::Get</code>（方法）</h4>
+<pre><code class="language-cpp">static XName Get(const String&amp; expandedName)</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>expandedName</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xnameget方法"><code>XName::Get</code>（方法）</h4>
+<pre><code class="language-cpp">static XName Get(const String&amp; local, const String&amp; nameSpace)</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>local</code>：其类型与用途由方法签名决定。</li><li>参数 <code>nameSpace</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xnamelocalname方法"><code>XName::LocalName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; LocalName() const noexcept</code></pre>
+<p>提供 <code>LocalName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xnamenamespacename方法"><code>XName::NamespaceName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; NamespaceName() const noexcept</code></pre>
+<p>提供 <code>NamespaceName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xnametostring方法"><code>XName::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="xnameoperator方法"><code>XName::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const XName&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xnameoperator方法"><code>XName::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const XName&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xattribute类型"><code>XAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class XAttribute {</code></pre>
+<p>类型 <code>XAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="xattributexattribute方法"><code>XAttribute::XAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">XAttribute()</code></pre>
+<p>提供 <code>XAttribute</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xattributexattribute方法"><code>XAttribute::XAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">XAttribute(XName attributeName, String attributeValue) : name(std::move(attributeName)) , value(std::move(attributeValue))</code></pre>
+<p>提供 <code>XAttribute</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>attributeName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>attributeValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xattributename方法"><code>XAttribute::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const XName&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xattributevalue方法"><code>XAttribute::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const noexcept</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xattributesetvalue方法"><code>XAttribute::SetValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetValue(const String&amp; newValue)</code></pre>
+<p>设置 <code>SetValue</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>newValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xattributetostring方法"><code>XAttribute::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="xelement类型"><code>XElement</code>（类型）</h4>
+<pre><code class="language-cpp">class XElement {</code></pre>
+<p>类型 <code>XElement</code>：职责与用法见下列公开成员。</p>
+<h4 id="xelementxelement方法"><code>XElement::XElement</code>（方法）</h4>
+<pre><code class="language-cpp">XElement()</code></pre>
+<p>提供 <code>XElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementxelement方法"><code>XElement::XElement</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XElement(XName name, String value = String()) : elementName(std::move(name)) , text(std::move(value))</code></pre>
+<p>提供 <code>XElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementxelement方法"><code>XElement::XElement</code>（方法）</h4>
+<pre><code class="language-cpp">XElement(const String&amp; name, const String&amp; value = String()) : elementName(XName::Get(name)) , text(value)</code></pre>
+<p>提供 <code>XElement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementname方法"><code>XElement::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const XName&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementsetname方法"><code>XElement::SetName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetName(const XName&amp; name)</code></pre>
+<p>设置 <code>SetName</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementvalue方法"><code>XElement::Value</code>（方法）</h4>
+<pre><code class="language-cpp">String Value() const</code></pre>
+<p>所有后代文本（含子元素文本）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementsetvalue方法"><code>XElement::SetValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetValue(const String&amp; value)</code></pre>
+<p>设置 <code>SetValue</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementattributes方法"><code>XElement::Attributes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XAttribute&gt;&amp; Attributes() const noexcept</code></pre>
+<p>提供 <code>Attributes</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementattribute方法"><code>XElement::Attribute</code>（方法）</h4>
+<pre><code class="language-cpp">XAttribute* Attribute(const XName&amp; name)</code></pre>
+<p>提供 <code>Attribute</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementattributevalue方法"><code>XElement::AttributeValue</code>（方法）</h4>
+<pre><code class="language-cpp">String AttributeValue(const String&amp; name) const</code></pre>
+<p>提供 <code>AttributeValue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementsetattributevalue方法"><code>XElement::SetAttributeValue</code>（方法）</h4>
+<pre><code class="language-cpp">XElement&amp; SetAttributeValue(const String&amp; name, const String&amp; value)</code></pre>
+<p>设置 <code>SetAttributeValue</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementadd方法"><code>XElement::Add</code>（方法）</h4>
+<pre><code class="language-cpp">XElement&amp; Add(const XAttribute&amp; attribute)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>attribute</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementadd方法"><code>XElement::Add</code>（方法）</h4>
+<pre><code class="language-cpp">XElement&amp; Add(const XElement&amp; child)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>child</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementadd方法"><code>XElement::Add</code>（方法）</h4>
+<pre><code class="language-cpp">XElement&amp; Add(const String&amp; value)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementhaselements方法"><code>XElement::HasElements</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasElements() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasElements</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xelementelementcount方法"><code>XElement::ElementCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ElementCount() const noexcept</code></pre>
+<p>提供 <code>ElementCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementelements方法"><code>XElement::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XElement&gt;&amp; Elements() noexcept</code></pre>
+<p>提供 <code>Elements</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementelements方法"><code>XElement::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XElement&gt;&amp; Elements() const noexcept</code></pre>
+<p>提供 <code>Elements</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementelements方法"><code>XElement::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XElement&gt; Elements(const String&amp; name) const</code></pre>
+<p>提供 <code>Elements</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementelement方法"><code>XElement::Element</code>（方法）</h4>
+<pre><code class="language-cpp">XElement* Element(const String&amp; name)</code></pre>
+<p>提供 <code>Element</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementdescendants方法"><code>XElement::Descendants</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XElement*&gt; Descendants()</code></pre>
+<p>所有后代元素（深度优先，不含自身）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementdescendants方法"><code>XElement::Descendants</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XElement*&gt; Descendants(const String&amp; name)</code></pre>
+<p>提供 <code>Descendants</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementtostring方法"><code>XElement::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="xelementtoindentedstring方法"><code>XElement::ToIndentedString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToIndentedString() const</code></pre>
+<p>提供 <code>ToIndentedString</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="xelementtocompactstring方法"><code>XElement::ToCompactString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToCompactString() const</code></pre>
+<p>紧凑输出（无换行缩进）</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="xelementparse方法"><code>XElement::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static XElement Parse(const String&amp; xml)</code></pre>
+<p>从输入构造或解析出 <code>Parse</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>xml</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementfromdom方法"><code>XElement::FromDom</code>（方法）</h4>
+<pre><code class="language-cpp">static XElement FromDom(const XmlElement&amp; element)</code></pre>
+<p>从 DOM 元素转换</p>
+<ul><li>参数 <code>element</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xelementsave方法"><code>XElement::Save</code>（方法）</h4>
+<pre><code class="language-cpp">bool Save(const String&amp; path) const</code></pre>
+<p>执行 <code>Save</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocument类型"><code>XDocument</code>（类型）</h4>
+<pre><code class="language-cpp">class XDocument {</code></pre>
+<p>类型 <code>XDocument</code>：职责与用法见下列公开成员。</p>
+<h4 id="xdocumentxdocument方法"><code>XDocument::XDocument</code>（方法）</h4>
+<pre><code class="language-cpp">XDocument()</code></pre>
+<p>提供 <code>XDocument</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocumentxdocument方法"><code>XDocument::XDocument</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XDocument(const XElement&amp; root)</code></pre>
+<p>提供 <code>XDocument</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>root</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocumentroot方法"><code>XDocument::Root</code>（方法）</h4>
+<pre><code class="language-cpp">XElement* Root()</code></pre>
+<p>提供 <code>Root</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocumentroot方法"><code>XDocument::Root</code>（方法）</h4>
+<pre><code class="language-cpp">const XElement* Root() const</code></pre>
+<p>提供 <code>Root</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocumentadd方法"><code>XDocument::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const XElement&amp; element)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>element</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocumenttostring方法"><code>XDocument::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="xdocumentsave方法"><code>XDocument::Save</code>（方法）</h4>
+<pre><code class="language-cpp">bool Save(const String&amp; path) const</code></pre>
+<p>执行 <code>Save</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocumentparse方法"><code>XDocument::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static XDocument Parse(const String&amp; xml)</code></pre>
+<p>从输入构造或解析出 <code>Parse</code> 对应的值；非法输入的处理方式见返回值说明。</p>
+<ul><li>参数 <code>xml</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xdocumentload方法"><code>XDocument::Load</code>（方法）</h4>
+<pre><code class="language-cpp">static XDocument Load(const String&amp; path)</code></pre>
+<p>执行 <code>Load</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-xml-resolvers-xmlresolverh">ASL/Xml/Resolvers/XmlResolver.h</h2>
+<h4 id="xmlresolver类型"><code>XmlResolver</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlResolver {</code></pre>
+<p>类型 <code>XmlResolver</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlresolverxmlresolver方法"><code>XmlResolver::~XmlResolver</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~XmlResolver()</code></pre>
+<p>提供 <code>~XmlResolver</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlresolverresolveuri方法"><code>XmlResolver::ResolveUri</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool ResolveUri(const String&amp; baseUri, const String&amp; relativeUri, String&amp; absoluteUri)</code></pre>
+<p>把相对 URI 解析成绝对 URI；失败返回 false</p>
+<h4 id="xmlresolvergetentity方法"><code>XmlResolver::GetEntity</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool GetEntity(const String&amp; /*absoluteUri*/, Collections::List&lt;Byte&gt;&amp; /*data*/)</code></pre>
+<p>读取 URI 指向的内容；失败返回 false</p>
+<h4 id="xmlresolvergetstring方法"><code>XmlResolver::GetString</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool GetString(const String&amp; absoluteUri, String&amp; text)</code></pre>
+<p>读取为文本（UTF-8）</p>
+<ul><li>参数 <code>absoluteUri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlresolverloaddocument方法"><code>XmlResolver::LoadDocument</code>（方法）</h4>
+<pre><code class="language-cpp">bool LoadDocument(XmlDocument&amp; document, const String&amp; baseUri, const String&amp; relativeUri)</code></pre>
+<p>直接解析成 DOM 文档</p>
+<ul><li>参数 <code>document</code>：其类型与用途由方法签名决定。</li><li>参数 <code>baseUri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>relativeUri</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlurlresolver类型"><code>XmlUrlResolver</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlUrlResolver : public XmlResolver {</code></pre>
+<p>类型 <code>XmlUrlResolver</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlurlresolverbasedirectory字段"><code>XmlUrlResolver::BaseDirectory</code>（字段）</h4>
+<pre><code class="language-cpp">String BaseDirectory</code></pre>
+<p>可选的基准目录：相对路径按它解析</p>
+<h4 id="xmlurlresolverxmlurlresolver方法"><code>XmlUrlResolver::XmlUrlResolver</code>（方法）</h4>
+<pre><code class="language-cpp">XmlUrlResolver()</code></pre>
+<p>提供 <code>XmlUrlResolver</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlurlresolverxmlurlresolver方法"><code>XmlUrlResolver::XmlUrlResolver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XmlUrlResolver(String baseDirectory) : BaseDirectory(std::move(baseDirectory))</code></pre>
+<p>提供 <code>XmlUrlResolver</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>baseDirectory</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlurlresolverresolveuri方法"><code>XmlUrlResolver::ResolveUri</code>（方法）</h4>
+<pre><code class="language-cpp">bool ResolveUri(const String&amp; baseUri, const String&amp; relativeUri, String&amp; absoluteUri) override</code></pre>
+<p>提供 <code>ResolveUri</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>baseUri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>relativeUri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>absoluteUri</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlurlresolvergetentity方法"><code>XmlUrlResolver::GetEntity</code>（方法）</h4>
+<pre><code class="language-cpp">bool GetEntity(const String&amp; absoluteUri, Collections::List&lt;Byte&gt;&amp; data) override</code></pre>
+<p>获取 <code>GetEntity</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>absoluteUri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmlpreloadedresolver类型"><code>XmlPreloadedResolver</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlPreloadedResolver : public XmlResolver {</code></pre>
+<p>类型 <code>XmlPreloadedResolver</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlpreloadedresolverxmlpreloadedresolver方法"><code>XmlPreloadedResolver::XmlPreloadedResolver</code>（方法）</h4>
+<pre><code class="language-cpp">XmlPreloadedResolver()</code></pre>
+<p>提供 <code>XmlPreloadedResolver</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlpreloadedresolveradd方法"><code>XmlPreloadedResolver::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const String&amp; uri, const Byte* data, SizeType length)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>uri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlpreloadedresolveradd方法"><code>XmlPreloadedResolver::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const String&amp; uri, const String&amp; text)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>uri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlpreloadedresolvercontains方法"><code>XmlPreloadedResolver::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const String&amp; uri) const</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>uri</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xmlpreloadedresolvergetentity方法"><code>XmlPreloadedResolver::GetEntity</code>（方法）</h4>
+<pre><code class="language-cpp">bool GetEntity(const String&amp; absoluteUri, Collections::List&lt;Byte&gt;&amp; data) override</code></pre>
+<p>获取 <code>GetEntity</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>absoluteUri</code>：其类型与用途由方法签名决定。</li><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xmlpreloadedresolvercount方法"><code>XmlPreloadedResolver::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h2 id="asl-xml-schema-xmlschemah">ASL/Xml/Schema/XmlSchema.h</h2>
+<h4 id="xmlschemaexception类型"><code>XmlSchemaException</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>XmlSchemaException</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemaexceptionxmlschemaexception方法"><code>XmlSchemaException::XmlSchemaException</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaException() noexcept : Runtime::SystemException(String(&quot;XML schema error&quot;))</code></pre>
+<p>构造默认 schema 异常，消息为 "XML schema error"、行列号为 0。用于 schema 解析或编译失败但无具体位置信息的场合。</p>
+<h4 id="xmlschemaexceptionxmlschemaexception方法"><code>XmlSchemaException::XmlSchemaException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XmlSchemaException(String text, Int64 line = 0, Int64 position = 0) noexcept : Runtime::SystemException(std::move(text)) , lineNumber(line) , linePosition(position)</code></pre>
+<p>构造带诊断消息与出错位置的 schema 异常。位置信息在源文档不记录行号时可为 0；校验回调抛出的异常通常通过事件而非 throw 上报。</p>
+<ul><li>参数 <code>text</code>：人类可读的错误描述；按值传入并移入基类。</li><li>参数 <code>line</code>：出错行号，1 基；未知时传 0。</li><li>参数 <code>position</code>：出错列号，1 基；未知时传 0。</li></ul>
+<h4 id="xmlschemaexceptionlinenumber方法"><code>XmlSchemaException::LineNumber</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 LineNumber() const noexcept</code></pre>
+<p>返回异常关联的行号，对应 XSD 源文档或待校验 XML 中出错的位置。</p>
+<ul><li>返回：1 基行号；位置未知时为 0。</li></ul>
+<h4 id="xmlschemaexceptionlineposition方法"><code>XmlSchemaException::LinePosition</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 LinePosition() const noexcept</code></pre>
+<p>返回异常关联的列号（行内位置）。</p>
+<ul><li>返回：1 基列号；位置未知时为 0。</li></ul>
+<h4 id="xmlschemavalidationexception类型"><code>XmlSchemaValidationException</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaValidationException : public XmlSchemaException {</code></pre>
+<p>类型 <code>XmlSchemaValidationException</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemavalidationexceptionxmlschemaexceptionxmlschemaexception别名"><code>XmlSchemaValidationException::XmlSchemaException::XmlSchemaException</code>（别名）</h4>
+<pre><code class="language-cpp">using XmlSchemaException::XmlSchemaException</code></pre>
+<p>别名 <code>XmlSchemaException::XmlSchemaException</code>：等价于声明中的目标类型。</p>
+<h4 id="xmlschemavalidationeventhandler别名"><code>XmlSchemaValidationEventHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using XmlSchemaValidationEventHandler = Delegate&lt;void(const XmlSchemaValidationException&amp;)&gt;</code></pre>
+<p>别名 <code>XmlSchemaValidationEventHandler</code>：等价于声明中的目标类型。</p>
+<h4 id="xmltypecode类型"><code>XmlTypeCode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XmlTypeCode : Int32 {</code></pre>
+<p>类型 <code>XmlTypeCode</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="item枚举值"><code>Item</code>（枚举值）</h4>
+<pre><code class="language-cpp">Item</code></pre>
+<p>枚举值 <code>Item</code>。</p>
+<h4 id="node枚举值"><code>Node</code>（枚举值）</h4>
+<pre><code class="language-cpp">Node</code></pre>
+<p>枚举值 <code>Node</code>。</p>
+<h4 id="document枚举值"><code>Document</code>（枚举值）</h4>
+<pre><code class="language-cpp">Document</code></pre>
+<p>枚举值 <code>Document</code>。</p>
+<h4 id="element枚举值"><code>Element</code>（枚举值）</h4>
+<pre><code class="language-cpp">Element</code></pre>
+<p>枚举值 <code>Element</code>。</p>
+<h4 id="attribute枚举值"><code>Attribute</code>（枚举值）</h4>
+<pre><code class="language-cpp">Attribute</code></pre>
+<p>枚举值 <code>Attribute</code>。</p>
+<h4 id="namespace枚举值"><code>Namespace</code>（枚举值）</h4>
+<pre><code class="language-cpp">Namespace</code></pre>
+<p>枚举值 <code>Namespace</code>。</p>
+<h4 id="processinginstruction枚举值"><code>ProcessingInstruction</code>（枚举值）</h4>
+<pre><code class="language-cpp">ProcessingInstruction</code></pre>
+<p>枚举值 <code>ProcessingInstruction</code>。</p>
+<h4 id="comment枚举值"><code>Comment</code>（枚举值）</h4>
+<pre><code class="language-cpp">Comment</code></pre>
+<p>枚举值 <code>Comment</code>。</p>
+<h4 id="text枚举值"><code>Text</code>（枚举值）</h4>
+<pre><code class="language-cpp">Text</code></pre>
+<p>枚举值 <code>Text</code>。</p>
+<h4 id="anyatomictype枚举值"><code>AnyAtomicType</code>（枚举值）</h4>
+<pre><code class="language-cpp">AnyAtomicType</code></pre>
+<p>枚举值 <code>AnyAtomicType</code>。</p>
+<h4 id="untypedatomic枚举值"><code>UntypedAtomic</code>（枚举值）</h4>
+<pre><code class="language-cpp">UntypedAtomic</code></pre>
+<p>枚举值 <code>UntypedAtomic</code>。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String</code></pre>
+<p>枚举值 <code>String</code>。</p>
+<h4 id="boolean枚举值"><code>Boolean</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boolean</code></pre>
+<p>枚举值 <code>Boolean</code>。</p>
+<h4 id="decimal枚举值"><code>Decimal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Decimal</code></pre>
+<p>枚举值 <code>Decimal</code>。</p>
+<h4 id="float枚举值"><code>Float</code>（枚举值）</h4>
+<pre><code class="language-cpp">Float</code></pre>
+<p>枚举值 <code>Float</code>。</p>
+<h4 id="double枚举值"><code>Double</code>（枚举值）</h4>
+<pre><code class="language-cpp">Double</code></pre>
+<p>枚举值 <code>Double</code>。</p>
+<h4 id="duration枚举值"><code>Duration</code>（枚举值）</h4>
+<pre><code class="language-cpp">Duration</code></pre>
+<p>枚举值 <code>Duration</code>。</p>
+<h4 id="datetime枚举值"><code>DateTime</code>（枚举值）</h4>
+<pre><code class="language-cpp">DateTime</code></pre>
+<p>枚举值 <code>DateTime</code>。</p>
+<h4 id="time枚举值"><code>Time</code>（枚举值）</h4>
+<pre><code class="language-cpp">Time</code></pre>
+<p>枚举值 <code>Time</code>。</p>
+<h4 id="date枚举值"><code>Date</code>（枚举值）</h4>
+<pre><code class="language-cpp">Date</code></pre>
+<p>枚举值 <code>Date</code>。</p>
+<h4 id="gyearmonth枚举值"><code>GYearMonth</code>（枚举值）</h4>
+<pre><code class="language-cpp">GYearMonth</code></pre>
+<p>枚举值 <code>GYearMonth</code>。</p>
+<h4 id="gyear枚举值"><code>GYear</code>（枚举值）</h4>
+<pre><code class="language-cpp">GYear</code></pre>
+<p>枚举值 <code>GYear</code>。</p>
+<h4 id="gmonthday枚举值"><code>GMonthDay</code>（枚举值）</h4>
+<pre><code class="language-cpp">GMonthDay</code></pre>
+<p>枚举值 <code>GMonthDay</code>。</p>
+<h4 id="gday枚举值"><code>GDay</code>（枚举值）</h4>
+<pre><code class="language-cpp">GDay</code></pre>
+<p>枚举值 <code>GDay</code>。</p>
+<h4 id="gmonth枚举值"><code>GMonth</code>（枚举值）</h4>
+<pre><code class="language-cpp">GMonth</code></pre>
+<p>枚举值 <code>GMonth</code>。</p>
+<h4 id="hexbinary枚举值"><code>HexBinary</code>（枚举值）</h4>
+<pre><code class="language-cpp">HexBinary</code></pre>
+<p>枚举值 <code>HexBinary</code>。</p>
+<h4 id="base64binary枚举值"><code>Base64Binary</code>（枚举值）</h4>
+<pre><code class="language-cpp">Base64Binary</code></pre>
+<p>枚举值 <code>Base64Binary</code>。</p>
+<h4 id="anyuri枚举值"><code>AnyUri</code>（枚举值）</h4>
+<pre><code class="language-cpp">AnyUri</code></pre>
+<p>枚举值 <code>AnyUri</code>。</p>
+<h4 id="qname枚举值"><code>QName</code>（枚举值）</h4>
+<pre><code class="language-cpp">QName</code></pre>
+<p>枚举值 <code>QName</code>。</p>
+<h4 id="notation枚举值"><code>Notation</code>（枚举值）</h4>
+<pre><code class="language-cpp">Notation</code></pre>
+<p>枚举值 <code>Notation</code>。</p>
+<h4 id="normalizedstring枚举值"><code>NormalizedString</code>（枚举值）</h4>
+<pre><code class="language-cpp">NormalizedString</code></pre>
+<p>枚举值 <code>NormalizedString</code>。</p>
+<h4 id="token枚举值"><code>Token</code>（枚举值）</h4>
+<pre><code class="language-cpp">Token</code></pre>
+<p>枚举值 <code>Token</code>。</p>
+<h4 id="language枚举值"><code>Language</code>（枚举值）</h4>
+<pre><code class="language-cpp">Language</code></pre>
+<p>枚举值 <code>Language</code>。</p>
+<h4 id="name枚举值"><code>Name</code>（枚举值）</h4>
+<pre><code class="language-cpp">Name</code></pre>
+<p>枚举值 <code>Name</code>。</p>
+<h4 id="ncname枚举值"><code>NCName</code>（枚举值）</h4>
+<pre><code class="language-cpp">NCName</code></pre>
+<p>枚举值 <code>NCName</code>。</p>
+<h4 id="id枚举值"><code>Id</code>（枚举值）</h4>
+<pre><code class="language-cpp">Id</code></pre>
+<p>枚举值 <code>Id</code>。</p>
+<h4 id="idref枚举值"><code>Idref</code>（枚举值）</h4>
+<pre><code class="language-cpp">Idref</code></pre>
+<p>枚举值 <code>Idref</code>。</p>
+<h4 id="entity枚举值"><code>Entity</code>（枚举值）</h4>
+<pre><code class="language-cpp">Entity</code></pre>
+<p>枚举值 <code>Entity</code>。</p>
+<h4 id="integer枚举值"><code>Integer</code>（枚举值）</h4>
+<pre><code class="language-cpp">Integer</code></pre>
+<p>枚举值 <code>Integer</code>。</p>
+<h4 id="nonpositiveinteger枚举值"><code>NonPositiveInteger</code>（枚举值）</h4>
+<pre><code class="language-cpp">NonPositiveInteger</code></pre>
+<p>枚举值 <code>NonPositiveInteger</code>。</p>
+<h4 id="negativeinteger枚举值"><code>NegativeInteger</code>（枚举值）</h4>
+<pre><code class="language-cpp">NegativeInteger</code></pre>
+<p>枚举值 <code>NegativeInteger</code>。</p>
+<h4 id="long枚举值"><code>Long</code>（枚举值）</h4>
+<pre><code class="language-cpp">Long</code></pre>
+<p>枚举值 <code>Long</code>。</p>
+<h4 id="int枚举值"><code>Int</code>（枚举值）</h4>
+<pre><code class="language-cpp">Int</code></pre>
+<p>枚举值 <code>Int</code>。</p>
+<h4 id="short枚举值"><code>Short</code>（枚举值）</h4>
+<pre><code class="language-cpp">Short</code></pre>
+<p>枚举值 <code>Short</code>。</p>
+<h4 id="byte枚举值"><code>Byte</code>（枚举值）</h4>
+<pre><code class="language-cpp">Byte</code></pre>
+<p>枚举值 <code>Byte</code>。</p>
+<h4 id="nonnegativeinteger枚举值"><code>NonNegativeInteger</code>（枚举值）</h4>
+<pre><code class="language-cpp">NonNegativeInteger</code></pre>
+<p>枚举值 <code>NonNegativeInteger</code>。</p>
+<h4 id="unsignedlong枚举值"><code>UnsignedLong</code>（枚举值）</h4>
+<pre><code class="language-cpp">UnsignedLong</code></pre>
+<p>枚举值 <code>UnsignedLong</code>。</p>
+<h4 id="unsignedint枚举值"><code>UnsignedInt</code>（枚举值）</h4>
+<pre><code class="language-cpp">UnsignedInt</code></pre>
+<p>枚举值 <code>UnsignedInt</code>。</p>
+<h4 id="unsignedshort枚举值"><code>UnsignedShort</code>（枚举值）</h4>
+<pre><code class="language-cpp">UnsignedShort</code></pre>
+<p>枚举值 <code>UnsignedShort</code>。</p>
+<h4 id="unsignedbyte枚举值"><code>UnsignedByte</code>（枚举值）</h4>
+<pre><code class="language-cpp">UnsignedByte</code></pre>
+<p>枚举值 <code>UnsignedByte</code>。</p>
+<h4 id="positiveinteger枚举值"><code>PositiveInteger</code>（枚举值）</h4>
+<pre><code class="language-cpp">PositiveInteger</code></pre>
+<p>枚举值 <code>PositiveInteger</code>。</p>
+<h4 id="xmltypecodename方法"><code>XmlTypeCodeName</code>（方法）</h4>
+<pre><code class="language-cpp">inline const char* XmlTypeCodeName(XmlTypeCode code) noexcept</code></pre>
+<p>把内建类型编号映射回其规范名称字符串（如 XmlTypeCode::Int → "Int"），与 System.Xml.Schema.XmlTypeCode 的枚举名一致。用于错误消息与诊断输出。</p>
+<ul><li>参数 <code>code</code>：要转换的类型编号。</li><li>返回：类型名的静态 C 字符串；未知或 None 时返回 "None"。返回指针指向静态存储，无需释放。</li></ul>
+<h4 id="typecodefromname方法"><code>TypeCodeFromName</code>（方法）</h4>
+<pre><code class="language-cpp">inline XmlTypeCode TypeCodeFromName(const String&amp; name) noexcept</code></pre>
+<p>把 XSD 类型名解析为内建类型编号，支持带命名空间前缀（xs:/xsd: 等）与不带前缀两种写法，按最后一个冒号后的本地名匹配。"anyType"/"anySimpleType" 归一为 Item/AnyAtomicType。</p>
+<ul><li>参数 <code>name</code>：类型名字符串，可含命名空间前缀；为空或不认识时返回 None。</li><li>返回：匹配的内建 XmlTypeCode；未识别的名称返回 XmlTypeCode::None。</li></ul>
+<h4 id="xmlschemaobject类型"><code>XmlSchemaObject</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaObject {</code></pre>
+<p>类型 <code>XmlSchemaObject</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemaobjectxmlschemaobject方法"><code>XmlSchemaObject::XmlSchemaObject</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaObject()</code></pre>
+<p>构造 schema 对象，Id 为空串、位置为 0。所有 XSD 组件（element、type、facet 等）的公共基类。</p>
+<h4 id="xmlschemaobjectxmlschemaobject方法"><code>XmlSchemaObject::~XmlSchemaObject</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~XmlSchemaObject()</code></pre>
+<p>虚析构，保证通过基类指针删除派生 schema 组件时行为正确。</p>
+<h4 id="xmlschemaobjectid方法"><code>XmlSchemaObject::Id</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Id() const noexcept</code></pre>
+<p>返回组件的 xs:ID 属性值，用于在 schema 内唯一标识该组件；未设置时为空串。</p>
+<ul><li>返回：Id 字符串的常量引用。</li></ul>
+<h4 id="xmlschemaobjectsetid方法"><code>XmlSchemaObject::SetId</code>（方法）</h4>
+<pre><code class="language-cpp">void SetId(const String&amp; value)</code></pre>
+<p>设置组件的 xs:ID 标识，schema 对象中应全局唯一。</p>
+<ul><li>参数 <code>value</code>：要设置的 ID 字符串；空串表示无 ID。</li></ul>
+<h4 id="xmlschemaobjectlinenumber方法"><code>XmlSchemaObject::LineNumber</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 LineNumber() const noexcept</code></pre>
+<p>返回该组件在 XSD 源文档中的行号，用于定位校验或解析错误。</p>
+<ul><li>返回：1 基行号；未记录时为 0。</li></ul>
+<h4 id="xmlschemaobjectlineposition方法"><code>XmlSchemaObject::LinePosition</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 LinePosition() const noexcept</code></pre>
+<p>返回该组件在 XSD 源文档中的列号。</p>
+<ul><li>返回：1 基列号；未记录时为 0。</li></ul>
+<h4 id="xmlschemaannotated类型"><code>XmlSchemaAnnotated</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaAnnotated : public XmlSchemaObject {</code></pre>
+<p>类型 <code>XmlSchemaAnnotated</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemaannotatedannotation方法"><code>XmlSchemaAnnotated::Annotation</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Annotation() const noexcept</code></pre>
+<p>返回组件的 xs:annotation 文档文本，供工具生成文档用，不参与校验语义。</p>
+<ul><li>返回：注解字符串的常量引用；未设置时为空串。</li></ul>
+<h4 id="xmlschemaannotatedsetannotation方法"><code>XmlSchemaAnnotated::SetAnnotation</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAnnotation(const String&amp; value)</code></pre>
+<p>设置组件的 xs:annotation 文档文本。</p>
+<ul><li>参数 <code>value</code>：注解文本；空串表示无注解。</li></ul>
+<h4 id="xmlschemafacettype类型"><code>XmlSchemaFacetType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XmlSchemaFacetType : UInt8 {</code></pre>
+<p>类型 <code>XmlSchemaFacetType</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="enumeration枚举值"><code>Enumeration</code>（枚举值）</h4>
+<pre><code class="language-cpp">Enumeration</code></pre>
+<p>枚举值 <code>Enumeration</code>。</p>
+<h4 id="pattern枚举值"><code>Pattern</code>（枚举值）</h4>
+<pre><code class="language-cpp">Pattern</code></pre>
+<p>枚举值 <code>Pattern</code>。</p>
+<h4 id="length枚举值"><code>Length</code>（枚举值）</h4>
+<pre><code class="language-cpp">Length</code></pre>
+<p>枚举值 <code>Length</code>。</p>
+<h4 id="minlength枚举值"><code>MinLength</code>（枚举值）</h4>
+<pre><code class="language-cpp">MinLength</code></pre>
+<p>枚举值 <code>MinLength</code>。</p>
+<h4 id="maxlength枚举值"><code>MaxLength</code>（枚举值）</h4>
+<pre><code class="language-cpp">MaxLength</code></pre>
+<p>枚举值 <code>MaxLength</code>。</p>
+<h4 id="mininclusive枚举值"><code>MinInclusive</code>（枚举值）</h4>
+<pre><code class="language-cpp">MinInclusive</code></pre>
+<p>枚举值 <code>MinInclusive</code>。</p>
+<h4 id="maxinclusive枚举值"><code>MaxInclusive</code>（枚举值）</h4>
+<pre><code class="language-cpp">MaxInclusive</code></pre>
+<p>枚举值 <code>MaxInclusive</code>。</p>
+<h4 id="minexclusive枚举值"><code>MinExclusive</code>（枚举值）</h4>
+<pre><code class="language-cpp">MinExclusive</code></pre>
+<p>枚举值 <code>MinExclusive</code>。</p>
+<h4 id="maxexclusive枚举值"><code>MaxExclusive</code>（枚举值）</h4>
+<pre><code class="language-cpp">MaxExclusive</code></pre>
+<p>枚举值 <code>MaxExclusive</code>。</p>
+<h4 id="totaldigits枚举值"><code>TotalDigits</code>（枚举值）</h4>
+<pre><code class="language-cpp">TotalDigits</code></pre>
+<p>枚举值 <code>TotalDigits</code>。</p>
+<h4 id="fractiondigits枚举值"><code>FractionDigits</code>（枚举值）</h4>
+<pre><code class="language-cpp">FractionDigits</code></pre>
+<p>枚举值 <code>FractionDigits</code>。</p>
+<h4 id="whitespace枚举值"><code>WhiteSpace</code>（枚举值）</h4>
+<pre><code class="language-cpp">WhiteSpace</code></pre>
+<p>枚举值 <code>WhiteSpace</code>。</p>
+<h4 id="xmlschemafacet类型"><code>XmlSchemaFacet</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaFacet : public XmlSchemaAnnotated {</code></pre>
+<p>类型 <code>XmlSchemaFacet</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemafacetxmlschemafacet方法"><code>XmlSchemaFacet::XmlSchemaFacet</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaFacet()</code></pre>
+<p>构造一个未指定类型的空面元（facet），类型默认为 None。校验时应避免将此类面元加入简单类型。</p>
+<h4 id="xmlschemafacetxmlschemafacet方法"><code>XmlSchemaFacet::XmlSchemaFacet</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaFacet(XmlSchemaFacetType type, String value) : facetType(type) , facetValue(std::move(value))</code></pre>
+<p>构造指定类型与取值的面元，对应 XSD 中 restriction 下的一个约束子节点（如 enumeration value="..."）。</p>
+<ul><li>参数 <code>type</code>：面元种类（枚举、模式、长度、边界等）。</li><li>参数 <code>value</code>：面元的 value 属性文本，按值传入并移入存储。</li></ul>
+<h4 id="xmlschemafacetfacettype方法"><code>XmlSchemaFacet::FacetType</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaFacetType FacetType() const noexcept</code></pre>
+<p>返回面元种类，决定校验时按枚举、正则、长度还是数值边界解释 Value。</p>
+<ul><li>返回：面元类型枚举；默认构造的对象为 None。</li></ul>
+<h4 id="xmlschemafacetvalue方法"><code>XmlSchemaFacet::Value</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Value() const noexcept</code></pre>
+<p>返回面元的 value 属性文本，其语义随 FacetType 变化（模式串、边界数、枚举值等）。</p>
+<ul><li>返回：面元取值字符串的常量引用。</li></ul>
+<h4 id="xmlschemafacetisfixed方法"><code>XmlSchemaFacet::IsFixed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFixed() const noexcept</code></pre>
+<p>返回该面元是否被标记为 fixed（xs:fixed），即派生类型不可覆盖它。</p>
+<ul><li>返回：为 true 表示该约束固定不可重写；当前校验器不强制此约束。</li></ul>
+<h4 id="xmlschemafacetsetfixed方法"><code>XmlSchemaFacet::SetFixed</code>（方法）</h4>
+<pre><code class="language-cpp">void SetFixed(bool value) noexcept</code></pre>
+<p>设置面元的 fixed 标记，对应 XSD 的 fixed 属性。</p>
+<ul><li>参数 <code>value</code>：true 表示该面元不可被派生类型覆盖。</li></ul>
+<h4 id="xmlschemasimpletype类型"><code>XmlSchemaSimpleType</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaSimpleType : public XmlSchemaAnnotated {</code></pre>
+<p>类型 <code>XmlSchemaSimpleType</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemasimpletypexmlschemasimpletype方法"><code>XmlSchemaSimpleType::XmlSchemaSimpleType</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaSimpleType()</code></pre>
+<p>构造一个简单类型定义（xs:simpleType），其类型名为空表示匿名类型，需由调用方设置基类型与面元。</p>
+<h4 id="xmlschemasimpletypetypename方法"><code>XmlSchemaSimpleType::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; TypeName() const noexcept</code></pre>
+<p>返回简单类型的名称（xs:simpleType 的 name 属性）；匿名类型返回空串。</p>
+<ul><li>返回：类型名字符串的常量引用。</li></ul>
+<h4 id="xmlschemasimpletypesettypename方法"><code>XmlSchemaSimpleType::SetTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetTypeName(const String&amp; value)</code></pre>
+<p>设置简单类型名，对应 xs:simpleType 的 name 属性。</p>
+<ul><li>参数 <code>value</code>：类型名；空串表示匿名。</li></ul>
+<h4 id="xmlschemasimpletypebasetypename方法"><code>XmlSchemaSimpleType::BaseTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; BaseTypeName() const noexcept</code></pre>
+<p>返回该类型 restriction 的基类型名，可能是内建类型（如 xs:string），也可能是 schema 中的另一个命名简单类型。空串表示回退到 xs:string。</p>
+<ul><li>返回：基类型名字符串；未设置时为空。</li></ul>
+<h4 id="xmlschemasimpletypesetbasetypename方法"><code>XmlSchemaSimpleType::SetBaseTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetBaseTypeName(const String&amp; value)</code></pre>
+<p>设置 restriction 的基类型名。</p>
+<ul><li>参数 <code>value</code>：基类型名，可带前缀（如 xs:int）或为另一命名简单类型。</li></ul>
+<h4 id="xmlschemasimpletypefacets方法"><code>XmlSchemaSimpleType::Facets</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchemaFacet&gt;&amp; Facets() const noexcept</code></pre>
+<p>返回该简单类型上所有约束面元（enumeration、pattern、length、边界等），供校验器逐条应用。</p>
+<ul><li>返回：面元列表的常量引用。</li></ul>
+<h4 id="xmlschemasimpletypeaddfacet方法"><code>XmlSchemaSimpleType::AddFacet</code>（方法）</h4>
+<pre><code class="language-cpp">void AddFacet(const XmlSchemaFacet&amp; facet)</code></pre>
+<p>追加一个约束面元到该简单类型，对应 restriction 中的一个约束子节点。面元按加入顺序应用。</p>
+<ul><li>参数 <code>facet</code>：要加入的面元，按值复制。</li></ul>
+<h4 id="xmlschemasimpletypeisanonymous方法"><code>XmlSchemaSimpleType::IsAnonymous</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAnonymous() const noexcept</code></pre>
+<p>判断该简单类型是否匿名（未设置名称），匿名类型通常内嵌在元素或属性声明中，不能通过名字被引用。</p>
+<ul><li>返回：类型名为空时返回 true。</li></ul>
+<h4 id="xmlschemause类型"><code>XmlSchemaUse</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XmlSchemaUse : UInt8 {</code></pre>
+<p>类型 <code>XmlSchemaUse</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="optional枚举值"><code>Optional</code>（枚举值）</h4>
+<pre><code class="language-cpp">Optional</code></pre>
+<p>枚举值 <code>Optional</code>。</p>
+<h4 id="required枚举值"><code>Required</code>（枚举值）</h4>
+<pre><code class="language-cpp">Required</code></pre>
+<p>枚举值 <code>Required</code>。</p>
+<h4 id="prohibited枚举值"><code>Prohibited</code>（枚举值）</h4>
+<pre><code class="language-cpp">Prohibited</code></pre>
+<p>枚举值 <code>Prohibited</code>。</p>
+<h4 id="xmlschemaattribute类型"><code>XmlSchemaAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaAttribute : public XmlSchemaAnnotated {</code></pre>
+<p>类型 <code>XmlSchemaAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemaattributexmlschemaattribute方法"><code>XmlSchemaAttribute::XmlSchemaAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaAttribute()</code></pre>
+<p>构造属性声明（xs:attribute），默认类型为 xs:string、use 为 None、非全局。</p>
+<h4 id="xmlschemaattributeattributename方法"><code>XmlSchemaAttribute::AttributeName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; AttributeName() const noexcept</code></pre>
+<p>返回属性名（xs:attribute 的 name 属性），校验时按本地名匹配 XML 属性。</p>
+<ul><li>返回：属性名字符串；使用 ref 时由解析器从引用中提取。</li></ul>
+<h4 id="xmlschemaattributesetattributename方法"><code>XmlSchemaAttribute::SetAttributeName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAttributeName(const String&amp; value)</code></pre>
+<p>设置属性名。</p>
+<ul><li>参数 <code>value</code>：属性名，应与 XML 中的属性本地名一致。</li></ul>
+<h4 id="xmlschemaattributeattributetypename方法"><code>XmlSchemaAttribute::AttributeTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; AttributeTypeName() const noexcept</code></pre>
+<p>返回属性的类型名，可为内建类型或命名简单类型；默认为 xs:string。</p>
+<ul><li>返回：类型名字符串；默认值为 "xs:string"。</li></ul>
+<h4 id="xmlschemaattributesetattributetypename方法"><code>XmlSchemaAttribute::SetAttributeTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAttributeTypeName(const String&amp; value)</code></pre>
+<p>设置属性类型名。</p>
+<ul><li>参数 <code>value</code>：类型名，可带 xs: 前缀；空串可能导致校验时报未知类型。</li></ul>
+<h4 id="xmlschemaattributeuse方法"><code>XmlSchemaAttribute::Use</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaUse Use() const noexcept</code></pre>
+<p>返回属性的使用约束（可选/必需/禁止），对应 xs:attribute 的 use 属性。</p>
+<ul><li>返回：XmlSchemaUse 枚举值；默认 None。</li></ul>
+<h4 id="xmlschemaattributesetuse方法"><code>XmlSchemaAttribute::SetUse</code>（方法）</h4>
+<pre><code class="language-cpp">void SetUse(XmlSchemaUse value) noexcept</code></pre>
+<p>设置属性是否必需、可选或禁止。</p>
+<ul><li>参数 <code>value</code>：Optional 表示可缺省，Required 表示必须出现，Prohibited 表示禁止出现。</li></ul>
+<h4 id="xmlschemaattributedefaultvalue方法"><code>XmlSchemaAttribute::DefaultValue</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; DefaultValue() const noexcept</code></pre>
+<p>返回属性的默认值（xs:attribute 的 default 属性），当 XML 中未出现该属性时采用，不能与 fixed 同时有效。</p>
+<ul><li>返回：默认值字符串；未设置时为空串。</li></ul>
+<h4 id="xmlschemaattributesetdefaultvalue方法"><code>XmlSchemaAttribute::SetDefaultValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetDefaultValue(const String&amp; value)</code></pre>
+<p>设置属性默认值。</p>
+<ul><li>参数 <code>value</code>：默认词法值；空串表示无默认值。</li></ul>
+<h4 id="xmlschemaattributefixedvalue方法"><code>XmlSchemaAttribute::FixedValue</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; FixedValue() const noexcept</code></pre>
+<p>返回属性的固定值（fixed 属性）：若属性出现，其值必须严格等于此字符串，否则上报校验错误。</p>
+<ul><li>返回：固定值字符串；未设置时为空串。</li></ul>
+<h4 id="xmlschemaattributesetfixedvalue方法"><code>XmlSchemaAttribute::SetFixedValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetFixedValue(const String&amp; value)</code></pre>
+<p>设置属性固定值。</p>
+<ul><li>参数 <code>value</code>：必须匹配的词法值；空串表示无约束。</li></ul>
+<h4 id="xmlschemaattributeisglobal方法"><code>XmlSchemaAttribute::IsGlobal</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsGlobal() const noexcept</code></pre>
+<p>判断该属性是否为全局声明（schema 根下的 attribute），全局属性可被其他声明通过 ref 引用。</p>
+<ul><li>返回：为 true 表示全局属性。</li></ul>
+<h4 id="xmlschemaattributesetglobal方法"><code>XmlSchemaAttribute::SetGlobal</code>（方法）</h4>
+<pre><code class="language-cpp">void SetGlobal(bool value) noexcept</code></pre>
+<p>设置属性的全局/局部标记。</p>
+<ul><li>参数 <code>value</code>：true 表示全局声明。</li></ul>
+<h4 id="xmlschemaattributerefname方法"><code>XmlSchemaAttribute::RefName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; RefName() const noexcept</code></pre>
+<p>返回属性引用的名称（ref 属性），解析器按本地名解析到全局属性声明。</p>
+<ul><li>返回：被引用属性名；未使用 ref 时为空串。</li></ul>
+<h4 id="xmlschemaattributesetrefname方法"><code>XmlSchemaAttribute::SetRefName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetRefName(const String&amp; value)</code></pre>
+<p>设置属性 ref 引用名。</p>
+<ul><li>参数 <code>value</code>：被引用全局属性的名称，可带前缀；空串表示不使用 ref。</li></ul>
+<h4 id="xmlschemaparticlekind类型"><code>XmlSchemaParticleKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XmlSchemaParticleKind : UInt8 {</code></pre>
+<p>类型 <code>XmlSchemaParticleKind</code>：职责与用法见下列公开成员。</p>
+<h4 id="element枚举值"><code>Element</code>（枚举值）</h4>
+<pre><code class="language-cpp">Element = 0</code></pre>
+<p>枚举值 <code>Element</code>。</p>
+<h4 id="sequence枚举值"><code>Sequence</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sequence</code></pre>
+<p>枚举值 <code>Sequence</code>。</p>
+<h4 id="choice枚举值"><code>Choice</code>（枚举值）</h4>
+<pre><code class="language-cpp">Choice</code></pre>
+<p>枚举值 <code>Choice</code>。</p>
+<h4 id="all枚举值"><code>All</code>（枚举值）</h4>
+<pre><code class="language-cpp">All</code></pre>
+<p>枚举值 <code>All</code>。</p>
+<h4 id="xmlschemaparticle类型"><code>XmlSchemaParticle</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaParticle : public XmlSchemaAnnotated {</code></pre>
+<p>类型 <code>XmlSchemaParticle</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemaparticleminoccurs方法"><code>XmlSchemaParticle::MinOccurs</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MinOccurs() const noexcept</code></pre>
+<p>返回粒子的最小出现次数（minOccurs），对应 XSD 中该元素或分组在内容模型中必须出现的次数。默认为 1。</p>
+<ul><li>返回：最小出现次数；0 表示该粒子可选。</li></ul>
+<h4 id="xmlschemaparticlesetminoccurs方法"><code>XmlSchemaParticle::SetMinOccurs</code>（方法）</h4>
+<pre><code class="language-cpp">void SetMinOccurs(SizeType value) noexcept</code></pre>
+<p>设置粒子的最小出现次数。</p>
+<ul><li>参数 <code>value</code>：最小次数；0 表示可缺省。应不大于 MaxOccurs。</li></ul>
+<h4 id="xmlschemaparticlemaxoccurs方法"><code>XmlSchemaParticle::MaxOccurs</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxOccurs() const noexcept</code></pre>
+<p>返回粒子的最大出现次数（maxOccurs），等于 Unbounded 常量时表示无上限。默认为 1。</p>
+<ul><li>返回：最大出现次数，或 Unbounded 哨兵值。</li></ul>
+<h4 id="xmlschemaparticlesetmaxoccurs方法"><code>XmlSchemaParticle::SetMaxOccurs</code>（方法）</h4>
+<pre><code class="language-cpp">void SetMaxOccurs(SizeType value) noexcept</code></pre>
+<p>设置粒子的最大出现次数。</p>
+<ul><li>参数 <code>value</code>：最大次数；用 Unbounded 表示 xs:unbounded（不限次数）。</li></ul>
+<h4 id="xmlschemaparticleisunbounded方法"><code>XmlSchemaParticle::IsUnbounded</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUnbounded() const noexcept</code></pre>
+<p>判断最大出现次数是否为无界（xs:maxOccurs="unbounded"）。</p>
+<ul><li>返回：maxOccurs 等于 Unbounded 时返回 true。</li></ul>
+<h4 id="xmlschemaelement类型"><code>XmlSchemaElement</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaElement : public XmlSchemaParticle {</code></pre>
+<p>类型 <code>XmlSchemaElement</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemaelementxmlschemaelement方法"><code>XmlSchemaElement::XmlSchemaElement</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaElement()</code></pre>
+<p>构造元素声明（xs:element），继承粒子的出现次数约束，默认非 nillable、非全局、类型未指定。</p>
+<h4 id="xmlschemaelementelementname方法"><code>XmlSchemaElement::ElementName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ElementName() const noexcept</code></pre>
+<p>返回元素名（xs:element 的 name 属性），校验时按本地名与 XML 元素匹配。使用 ref 时解析器会从引用中提取名称。</p>
+<ul><li>返回：元素名字符串；未设置时为空。</li></ul>
+<h4 id="xmlschemaelementsetelementname方法"><code>XmlSchemaElement::SetElementName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetElementName(const String&amp; value)</code></pre>
+<p>设置元素名。</p>
+<ul><li>参数 <code>value</code>：元素本地名。</li></ul>
+<h4 id="xmlschemaelementelementtypename方法"><code>XmlSchemaElement::ElementTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ElementTypeName() const noexcept</code></pre>
+<p>返回元素声明的类型名，可指向内建类型或 schema 中的命名简单/复杂类型。空串表示 anyType：只校验子结构而不校验文本内容。</p>
+<ul><li>返回：类型名字符串；空串表示 anyType。</li></ul>
+<h4 id="xmlschemaelementsetelementtypename方法"><code>XmlSchemaElement::SetElementTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetElementTypeName(const String&amp; value)</code></pre>
+<p>设置元素类型名。</p>
+<ul><li>参数 <code>value</code>：类型名，可带 xs: 前缀或指向命名类型；空串表示 anyType。</li></ul>
+<h4 id="xmlschemaelementisnillable方法"><code>XmlSchemaElement::IsNillable</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNillable() const noexcept</code></pre>
+<p>返回元素是否可被声明为 xsi:nil="true"（nillable 属性）。非 nillable 元素出现 xsi:nil 时上报校验错误。</p>
+<ul><li>返回：为 true 表示允许 nil；默认 false。</li></ul>
+<h4 id="xmlschemaelementsetnillable方法"><code>XmlSchemaElement::SetNillable</code>（方法）</h4>
+<pre><code class="language-cpp">void SetNillable(bool value) noexcept</code></pre>
+<p>设置元素的 nillable 标记。</p>
+<ul><li>参数 <code>value</code>：true 表示允许 xsi:nil="true"。</li></ul>
+<h4 id="xmlschemaelementdefaultvalue方法"><code>XmlSchemaElement::DefaultValue</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; DefaultValue() const noexcept</code></pre>
+<p>返回元素的默认值（default 属性），当元素为空时按此值参与校验；未设置时为空串。</p>
+<ul><li>返回：默认值字符串。</li></ul>
+<h4 id="xmlschemaelementsetdefaultvalue方法"><code>XmlSchemaElement::SetDefaultValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetDefaultValue(const String&amp; value)</code></pre>
+<p>设置元素默认值。</p>
+<ul><li>参数 <code>value</code>：默认词法值；空串表示无默认值。</li></ul>
+<h4 id="xmlschemaelementfixedvalue方法"><code>XmlSchemaElement::FixedValue</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; FixedValue() const noexcept</code></pre>
+<p>返回元素的固定值（fixed 属性）：元素文本内容必须严格等于此值，否则上报校验错误。</p>
+<ul><li>返回：固定值字符串；未设置时为空串。</li></ul>
+<h4 id="xmlschemaelementsetfixedvalue方法"><code>XmlSchemaElement::SetFixedValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetFixedValue(const String&amp; value)</code></pre>
+<p>设置元素固定值。</p>
+<ul><li>参数 <code>value</code>：必须匹配的文本值；空串表示无约束。</li></ul>
+<h4 id="xmlschemaelementisglobal方法"><code>XmlSchemaElement::IsGlobal</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsGlobal() const noexcept</code></pre>
+<p>判断元素是否为全局声明（schema 根下的 element），全局元素构成文档根元素的合法入口。</p>
+<ul><li>返回：为 true 表示全局元素。</li></ul>
+<h4 id="xmlschemaelementsetglobal方法"><code>XmlSchemaElement::SetGlobal</code>（方法）</h4>
+<pre><code class="language-cpp">void SetGlobal(bool value) noexcept</code></pre>
+<p>设置元素的全局/局部标记。</p>
+<ul><li>参数 <code>value</code>：true 表示全局声明。</li></ul>
+<h4 id="xmlschemaelementrefname方法"><code>XmlSchemaElement::RefName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; RefName() const noexcept</code></pre>
+<p>返回 ref 引用中元素的本地名（去掉前缀后），用于解析到全局元素声明。</p>
+<ul><li>返回：被引用元素名；未使用 ref 时为空串。</li></ul>
+<h4 id="xmlschemaelementsetrefname方法"><code>XmlSchemaElement::SetRefName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetRefName(const String&amp; value)</code></pre>
+<p>设置元素 ref 引用名。</p>
+<ul><li>参数 <code>value</code>：被引用全局元素名，可带前缀；空串表示不使用 ref。</li></ul>
+<h4 id="xmlschemacontenttype类型"><code>XmlSchemaContentType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XmlSchemaContentType : UInt8 {</code></pre>
+<p>类型 <code>XmlSchemaContentType</code>：职责与用法见下列公开成员。</p>
+<h4 id="empty枚举值"><code>Empty</code>（枚举值）</h4>
+<pre><code class="language-cpp">Empty = 0</code></pre>
+<p>枚举值 <code>Empty</code>。</p>
+<h4 id="textonly枚举值"><code>TextOnly</code>（枚举值）</h4>
+<pre><code class="language-cpp">TextOnly</code></pre>
+<p>枚举值 <code>TextOnly</code>。</p>
+<h4 id="elementonly枚举值"><code>ElementOnly</code>（枚举值）</h4>
+<pre><code class="language-cpp">ElementOnly</code></pre>
+<p>枚举值 <code>ElementOnly</code>。</p>
+<h4 id="mixed枚举值"><code>Mixed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Mixed</code></pre>
+<p>枚举值 <code>Mixed</code>。</p>
+<h4 id="xmlschemacomplextype类型"><code>XmlSchemaComplexType</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaComplexType : public XmlSchemaAnnotated {</code></pre>
+<p>类型 <code>XmlSchemaComplexType</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemacomplextypexmlschemacomplextype方法"><code>XmlSchemaComplexType::XmlSchemaComplexType</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaComplexType()</code></pre>
+<p>构造复杂类型定义（xs:complexType），默认内容模型为 sequence、无属性、非混合。</p>
+<h4 id="xmlschemacomplextypetypename方法"><code>XmlSchemaComplexType::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; TypeName() const noexcept</code></pre>
+<p>返回复杂类型名；匿名类型（内嵌在元素声明中）返回空串。</p>
+<ul><li>返回：类型名字符串。</li></ul>
+<h4 id="xmlschemacomplextypesettypename方法"><code>XmlSchemaComplexType::SetTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetTypeName(const String&amp; value)</code></pre>
+<p>设置复杂类型名。</p>
+<ul><li>参数 <code>value</code>：类型名；空串表示匿名。</li></ul>
+<h4 id="xmlschemacomplextypeparticlekind方法"><code>XmlSchemaComplexType::ParticleKind</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaParticleKind ParticleKind() const noexcept</code></pre>
+<p>返回内容模型中分组的种类（sequence/choice/all），决定子元素如何匹配：顺序、择一或任意顺序各一次。</p>
+<ul><li>返回：粒子种类枚举，默认 Sequence。</li></ul>
+<h4 id="xmlschemacomplextypesetparticlekind方法"><code>XmlSchemaComplexType::SetParticleKind</code>（方法）</h4>
+<pre><code class="language-cpp">void SetParticleKind(XmlSchemaParticleKind value) noexcept</code></pre>
+<p>设置内容模型的分组种类。</p>
+<ul><li>参数 <code>value</code>：Sequence 顺序匹配、Choice 择一、All 任意顺序各一次。</li></ul>
+<h4 id="xmlschemacomplextypeelements方法"><code>XmlSchemaComplexType::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchemaElement&gt;&amp; Elements() const noexcept</code></pre>
+<p>返回该复杂类型的子元素声明列表（只读视图），对应内容模型中的 xs:element。</p>
+<ul><li>返回：元素声明列表的常量引用。</li></ul>
+<h4 id="xmlschemacomplextypeelements方法"><code>XmlSchemaComplexType::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlSchemaElement&gt;&amp; Elements() noexcept</code></pre>
+<p>返回可修改的子元素声明列表，供 schema 解析器构建内容模型。</p>
+<ul><li>返回：元素声明列表的可写引用。</li></ul>
+<h4 id="xmlschemacomplextypeattributes方法"><code>XmlSchemaComplexType::Attributes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchemaAttribute&gt;&amp; Attributes() const noexcept</code></pre>
+<p>返回该复杂类型的属性声明列表（只读视图）。</p>
+<ul><li>返回：属性声明列表的常量引用。</li></ul>
+<h4 id="xmlschemacomplextypeattributes方法"><code>XmlSchemaComplexType::Attributes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlSchemaAttribute&gt;&amp; Attributes() noexcept</code></pre>
+<p>返回可修改的属性声明列表，供解析器添加属性。</p>
+<ul><li>返回：属性声明列表的可写引用。</li></ul>
+<h4 id="xmlschemacomplextypeismixed方法"><code>XmlSchemaComplexType::IsMixed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsMixed() const noexcept</code></pre>
+<p>返回该复杂类型是否允许混合内容（mixed="true"），即子元素之间可夹带文本；不允许时非空白文本会触发校验错误。</p>
+<ul><li>返回：为 true 表示允许混合内容。</li></ul>
+<h4 id="xmlschemacomplextypesetmixed方法"><code>XmlSchemaComplexType::SetMixed</code>（方法）</h4>
+<pre><code class="language-cpp">void SetMixed(bool value) noexcept</code></pre>
+<p>设置是否允许混合内容。</p>
+<ul><li>参数 <code>value</code>：true 表示元素间允许文本内容。</li></ul>
+<h4 id="xmlschemacomplextypeanyattributeallowed方法"><code>XmlSchemaComplexType::AnyAttributeAllowed</code>（方法）</h4>
+<pre><code class="language-cpp">bool AnyAttributeAllowed() const noexcept</code></pre>
+<p>返回是否存在 xs:anyAttribute 声明，为 true 时未声明的属性不会因"不允许"而上报错。</p>
+<ul><li>返回：为 true 表示接受任意属性。</li></ul>
+<h4 id="xmlschemacomplextypesetanyattributeallowed方法"><code>XmlSchemaComplexType::SetAnyAttributeAllowed</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAnyAttributeAllowed(bool value) noexcept</code></pre>
+<p>设置是否允许任意属性。</p>
+<ul><li>参数 <code>value</code>：true 表示接受未声明的属性。</li></ul>
+<h4 id="xmlschemacomplextypeisanonymous方法"><code>XmlSchemaComplexType::IsAnonymous</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAnonymous() const noexcept</code></pre>
+<p>判断复杂类型是否匿名（未设置名称），匿名类型仅在其声明的元素处生效。</p>
+<ul><li>返回：类型名为空时返回 true。</li></ul>
+<h4 id="xmlschemacomplextypecontenttype方法"><code>XmlSchemaComplexType::ContentType</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaContentType ContentType() const noexcept</code></pre>
+<p>根据子元素列表与 mixed 标记推导内容类型：无子元素为 Empty，否则 Mixed 或 ElementOnly。注意本实现不支持纯文本（TextOnly）。</p>
+<ul><li>返回：推导出的 XmlSchemaContentType。</li></ul>
+<h4 id="xmlschema类型"><code>XmlSchema</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchema : public XmlSchemaAnnotated {</code></pre>
+<p>类型 <code>XmlSchema</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemaxmlschema方法"><code>XmlSchema::XmlSchema</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchema()</code></pre>
+<p>构造一份空的 XSD schema 文档对象，默认 schema 命名空间为 W3C XMLSchema 命名空间；调用后可填充全局声明。</p>
+<h4 id="xmlschematargetnamespace方法"><code>XmlSchema::TargetNamespace</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; TargetNamespace() const noexcept</code></pre>
+<p>返回该 schema 的 targetNamespace（xs:schema 的 targetNamespace 属性），声明的全局组件属于此命名空间。空串表示无目标命名空间。</p>
+<ul><li>返回：目标命名空间 URI 字符串。</li></ul>
+<h4 id="xmlschemasettargetnamespace方法"><code>XmlSchema::SetTargetNamespace</code>（方法）</h4>
+<pre><code class="language-cpp">void SetTargetNamespace(const String&amp; value)</code></pre>
+<p>设置目标命名空间。</p>
+<ul><li>参数 <code>value</code>：命名空间 URI；空串表示无命名空间。当前实现不做命名空间感知校验，仅按本地名匹配。</li></ul>
+<h4 id="xmlschemaschemanamespace方法"><code>XmlSchema::SchemaNamespace</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; SchemaNamespace() const noexcept</code></pre>
+<p>返回该文档使用的 schema 命名空间前缀所绑定的 URI（如 http://www.w3.org/2001/XMLSchema），默认即 W3C XSD 2001 命名空间。</p>
+<ul><li>返回：schema 命名空间 URI 字符串。</li></ul>
+<h4 id="xmlschemasetschemanamespace方法"><code>XmlSchema::SetSchemaNamespace</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSchemaNamespace(const String&amp; value)</code></pre>
+<p>设置 schema 命名空间 URI。</p>
+<ul><li>参数 <code>value</code>：XSD 命名空间 URI；解析器从 xmlns:xs 读取并覆盖默认值。</li></ul>
+<h4 id="xmlschemasourceuri方法"><code>XmlSchema::SourceUri</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; SourceUri() const noexcept</code></pre>
+<p>返回该 schema 的来源 URI 或文件路径，用于诊断信息中标识来源；不参与校验语义。</p>
+<ul><li>返回：来源标识字符串；未设置时为空。</li></ul>
+<h4 id="xmlschemasetsourceuri方法"><code>XmlSchema::SetSourceUri</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSourceUri(const String&amp; value)</code></pre>
+<p>设置 schema 来源标识。</p>
+<ul><li>参数 <code>value</code>：来源 URI 或文件路径；空串表示未知。</li></ul>
+<h4 id="xmlschemaelements方法"><code>XmlSchema::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchemaElement&gt;&amp; Elements() const noexcept</code></pre>
+<p>返回全局元素声明列表（只读），它们构成 XML 文档根元素的合法入口。</p>
+<ul><li>返回：全局元素列表的常量引用。</li></ul>
+<h4 id="xmlschemaelements方法"><code>XmlSchema::Elements</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlSchemaElement&gt;&amp; Elements() noexcept</code></pre>
+<p>返回可修改的全局元素声明列表，供解析器或调用方添加声明。</p>
+<ul><li>返回：全局元素列表的可写引用。</li></ul>
+<h4 id="xmlschemaattributes方法"><code>XmlSchema::Attributes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchemaAttribute&gt;&amp; Attributes() const noexcept</code></pre>
+<p>返回全局属性声明列表（只读），可被局部属性通过 ref 引用。</p>
+<ul><li>返回：全局属性列表的常量引用。</li></ul>
+<h4 id="xmlschemaattributes方法"><code>XmlSchema::Attributes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlSchemaAttribute&gt;&amp; Attributes() noexcept</code></pre>
+<p>返回可修改的全局属性声明列表。</p>
+<ul><li>返回：全局属性列表的可写引用。</li></ul>
+<h4 id="xmlschemacomplextypes方法"><code>XmlSchema::ComplexTypes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchemaComplexType&gt;&amp; ComplexTypes() const noexcept</code></pre>
+<p>返回全局复杂类型定义列表（只读）。</p>
+<ul><li>返回：复杂类型列表的常量引用。</li></ul>
+<h4 id="xmlschemacomplextypes方法"><code>XmlSchema::ComplexTypes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlSchemaComplexType&gt;&amp; ComplexTypes() noexcept</code></pre>
+<p>返回可修改的全局复杂类型定义列表。</p>
+<ul><li>返回：复杂类型列表的可写引用。</li></ul>
+<h4 id="xmlschemasimpletypes方法"><code>XmlSchema::SimpleTypes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchemaSimpleType&gt;&amp; SimpleTypes() const noexcept</code></pre>
+<p>返回全局简单类型定义列表（只读）。</p>
+<ul><li>返回：简单类型列表的常量引用。</li></ul>
+<h4 id="xmlschemasimpletypes方法"><code>XmlSchema::SimpleTypes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlSchemaSimpleType&gt;&amp; SimpleTypes() noexcept</code></pre>
+<p>返回可修改的全局简单类型定义列表。</p>
+<ul><li>返回：简单类型列表的可写引用。</li></ul>
+<h4 id="xmlschemafindelement方法"><code>XmlSchema::FindElement</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaElement* FindElement(const String&amp; elementName) const</code></pre>
+<p>按名称在本 schema 的全局元素中线性查找声明，供根元素校验与 ref 解析使用。</p>
+<ul><li>参数 <code>elementName</code>：要查找的元素本地名；应已去除命名空间前缀。</li><li>返回：匹配的全局元素指针；未找到时返回 nullptr，指针指向列表内部元素，列表修改后失效。</li></ul>
+<h4 id="xmlschemafindattribute方法"><code>XmlSchema::FindAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaAttribute* FindAttribute(const String&amp; attributeName) const</code></pre>
+<p>按名称在本 schema 的全局属性中线性查找声明，供属性 ref 解析使用。</p>
+<ul><li>参数 <code>attributeName</code>：要查找的属性本地名。</li><li>返回：匹配的全局属性指针；未找到时返回 nullptr。</li></ul>
+<h4 id="xmlschemafindcomplextype方法"><code>XmlSchema::FindComplexType</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaComplexType* FindComplexType(const String&amp; typeName) const</code></pre>
+<p>按名称在本 schema 的全局复杂类型中线性查找定义，供元素类型解析使用。</p>
+<ul><li>参数 <code>typeName</code>：要查找的类型名。</li><li>返回：匹配的复杂类型指针；未找到时返回 nullptr。</li></ul>
+<h4 id="xmlschemafindsimpletype方法"><code>XmlSchema::FindSimpleType</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaSimpleType* FindSimpleType(const String&amp; typeName) const</code></pre>
+<p>按名称在本 schema 的全局简单类型中线性查找定义，供元素与属性类型解析使用。</p>
+<ul><li>参数 <code>typeName</code>：要查找的类型名。</li><li>返回：匹配的简单类型指针；未找到时返回 nullptr。</li></ul>
+<h4 id="isasciidigit方法"><code>IsAsciiDigit</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsAsciiDigit(char value) noexcept</code></pre>
+<p>判断一个字节字符是否为 ASCII 数字 '0'..'9'，用于内建类型的词法扫描，避免依赖可能受区域设置影响的 std::isdigit。</p>
+<ul><li>参数 <code>value</code>：待判定的字符字节。</li><li>返回：位于 '0' 到 '9' 之间时返回 true，否则 false。</li></ul>
+<h4 id="trimschematext方法"><code>TrimSchemaText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String TrimSchemaText(const String&amp; text)</code></pre>
+<p>去除 XSD 文本值两端的空白，作为词法校验前的规范化步骤（对应多数内建类型的 whiteSpace=collapse 处理的第一阶段）。</p>
+<ul><li>参数 <code>text</code>：原始文本词法值。</li><li>返回：去掉首尾空白后的新字符串；无空白时返回等价副本。</li></ul>
+<h4 id="validateintegerlexical方法"><code>ValidateIntegerLexical</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateIntegerLexical(const String&amp; text, Int64 low, Int64 high, const char* typeName, String&amp; error)</code></pre>
+<p>函数 <code>ValidateIntegerLexical</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>low</code>：输入参数 <code>low</code>。</li><li>参数 <code>high</code>：输入参数 <code>high</code>。</li><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>参数 <code>error</code>：输入参数 <code>error</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="validatedecimallexical方法"><code>ValidateDecimalLexical</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateDecimalLexical(const String&amp; text, String&amp; error)</code></pre>
+<p>校验字符串是否符合 xs:decimal 的词法形式：可选正负号，整数与小数部分至少有一位数字，允许以小数点开头或结尾（如 ".5"、"5."），不允许指数记法。先做 TrimSchemaText 规范化。</p>
+<ul><li>参数 <code>text</code>：待校验的 decimal 文本。</li><li>参数 <code>error</code>：输出参数：失败时写入描述性错误消息，成功时不修改。</li><li>返回：词法合法返回 true；空串、无数字或含非法字符时返回 false 并填充 error。</li></ul>
+<h4 id="validatedoublelexical方法"><code>ValidateDoubleLexical</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateDoubleLexical(const String&amp; text, String&amp; error)</code></pre>
+<p>校验 xs:double/float 的词法形式：接受 strtod 可解析的浮点字面量，以及 XSD 专用的 "INF"、"-INF"、"NaN"。先做 TrimSchemaText 规范化。</p>
+<ul><li>参数 <code>text</code>：待校验的浮点文本。</li><li>参数 <code>error</code>：输出参数：失败时写入错误消息，成功时不修改。</li><li>返回：词法合法返回 true；空串或含无法解析内容时返回 false 并填充 error。</li></ul>
+<h4 id="validatedatelexical方法"><code>ValidateDateLexical</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateDateLexical(const String&amp; text, String&amp; error)</code></pre>
+<p>校验 xs:date 的词法形式 YYYY-MM-DD，允许末尾 Z 或 ±hh:mm 时区；检查月 1..12、日 1..该月天数（闰年按 2 月 29 天宽松处理），年份非负。先做 TrimSchemaText 规范化。</p>
+<ul><li>参数 <code>text</code>：待校验的日期文本。</li><li>参数 <code>error</code>：输出参数：失败时写入错误消息，成功时不修改。</li><li>返回：格式与范围均合法返回 true；否则返回 false 并填充 error。</li></ul>
+<h4 id="validatetimelexical方法"><code>ValidateTimeLexical</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateTimeLexical(const String&amp; text, String&amp; error)</code></pre>
+<p>校验 xs:time 的词法形式 hh:mm:ss，允许末尾 Z 或 ±hh:mm 时区；检查时 0..23、分 0..59、秒 0..60（容纳闰秒）。先做 TrimSchemaText 规范化。</p>
+<ul><li>参数 <code>text</code>：待校验的时间文本。</li><li>参数 <code>error</code>：输出参数：失败时写入错误消息，成功时不修改。</li><li>返回：格式与范围均合法返回 true；否则返回 false 并填充 error。</li></ul>
+<h4 id="validatedatetimelexical方法"><code>ValidateDateTimeLexical</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateDateTimeLexical(const String&amp; text, String&amp; error)</code></pre>
+<p>校验 xs:dateTime：必须以 'T' 分隔日期与时间两部分，再分别交给 ValidateDateLexical 与 ValidateTimeLexical（时区约定由两部分各自处理）。先做 TrimSchemaText 规范化。</p>
+<ul><li>参数 <code>text</code>：待校验的日期时间文本，如 2024-01-01T10:00:00Z。</li><li>参数 <code>error</code>：输出参数：失败时写入错误消息，成功时不修改。</li><li>返回：两部分均合法返回 true；缺少 'T' 或任一成分非法时返回 false。</li></ul>
+<h4 id="validatedurationlexical方法"><code>ValidateDurationLexical</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateDurationLexical(const String&amp; text, String&amp; error)</code></pre>
+<p>校验 xs:duration 的 ISO 8601 词法形式：可选前导负号，以 'P' 开头，日期部分用 Y/M/D、时间部分（'T' 后）用 H/M/S，各成分需跟在数字后且至少一个成分。先做 TrimSchemaText 规范化。</p>
+<ul><li>参数 <code>text</code>：待校验的持续时间文本，如 P1Y2M3DT4H5M6S。</li><li>参数 <code>error</code>：输出参数：失败时写入错误消息，成功时不修改。</li><li>返回：词法合法返回 true；缺少 P、单位非法或无成分时返回 false。</li></ul>
+<h4 id="validatebuiltinvalue方法"><code>ValidateBuiltinValue</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ValidateBuiltinValue(XmlTypeCode code, const String&amp; text, String&amp; error)</code></pre>
+<p>内建类型的词法 + 取值域校验</p>
+<h4 id="isnumerictypecode方法"><code>IsNumericTypeCode</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsNumericTypeCode(XmlTypeCode code) noexcept</code></pre>
+<p>判断内建类型编号是否属于数值类型（decimal/float/double 及整数家族）。校验器据此决定面元比较是按数值大小还是按字符串词法进行。</p>
+<ul><li>参数 <code>code</code>：要判定的内建类型编号。</li><li>返回：数值类型返回 true，其余（字符串、日期、布尔等）返回 false。</li></ul>
+<h4 id="xmlschemaset类型"><code>XmlSchemaSet</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSchemaSet {</code></pre>
+<p>类型 <code>XmlSchemaSet</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlschemasetxmlschemaset方法"><code>XmlSchemaSet::XmlSchemaSet</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaSet()</code></pre>
+<p>构造空的 schema 集合，尚未编译。典型流程：Add 一份或多份 schema 后调用 Compile，再用 Validate 校验文档。</p>
+<h4 id="xmlschemasetxmlschemaset方法"><code>XmlSchemaSet::XmlSchemaSet</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaSet(const XmlSchemaSet&amp;)</code></pre>
+<p>构造 <code>XmlSchemaSet</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const XmlSchemaSet&amp;</code>。</li></ul>
+<h4 id="xmlschemasetoperator方法"><code>XmlSchemaSet::operator</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchemaSet&amp; operator=(const XmlSchemaSet&amp;)</code></pre>
+<p>禁止拷贝赋值：集合内 schema 组件的指针在拷贝后会失效，故改为显式删除。</p>
+<h4 id="xmlschemasetadd方法"><code>XmlSchemaSet::Add</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchema* Add(const String&amp; targetNamespace, const String&amp; xsdText)</code></pre>
+<p>解析一份 XSD 文本并加入集合（返回新加入的 schema）。加入后应调用 Compile 以检查类型引用；解析失败且无根元素时抛 XmlSchemaException。</p>
+<ul><li>参数 <code>targetNamespace</code>：目标命名空间，非空时覆盖 XSD 中的 targetNamespace 属性；空串则从 XSD 读取。</li><li>参数 <code>xsdText</code>：XSD 文档文本，须有根元素；解析器仅支持 XSD 1.0 子集。</li><li>返回：指向新加入 schema 的指针；集合后续扩容可能使其失效。</li></ul>
+<h4 id="xmlschemasetadd方法"><code>XmlSchemaSet::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(XmlSchema schema)</code></pre>
+<p>直接加入一个已构造好的 schema 对象（按值复制），并把集合标记为未编译，需重新 Compile。</p>
+<ul><li>参数 <code>schema</code>：要加入的 schema，按值传入并复制进列表。</li></ul>
+<h4 id="xmlschemasetcompile方法"><code>XmlSchemaSet::Compile</code>（方法）</h4>
+<pre><code class="language-cpp">void Compile()</code></pre>
+<p>建立跨 schema 的引用索引并检查类型名是否存在，结果写入 CompileErrors。任何新增 schema 后都应重新调用；未编译直接校验可能导致未知类型误报。</p>
+<h4 id="xmlschemasetiscompiled方法"><code>XmlSchemaSet::IsCompiled</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsCompiled() const noexcept</code></pre>
+<p>返回集合是否已成功编译（Compile 无错误）。新增 schema 后会重置为 false。</p>
+<ul><li>返回：编译通过返回 true；未编译或存在 CompileErrors 时返回 false。</li></ul>
+<h4 id="xmlschemasetcount方法"><code>XmlSchemaSet::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回集合中 schema 文档的数量。</p>
+<ul><li>返回：schema 个数。</li></ul>
+<h4 id="xmlschemasetschemas方法"><code>XmlSchemaSet::Schemas</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XmlSchema&gt;&amp; Schemas() noexcept</code></pre>
+<p>返回可修改的 schema 列表，供直接操作底层声明。</p>
+<ul><li>返回：schema 列表的可写引用；修改后需重新 Compile。</li></ul>
+<h4 id="xmlschemasetschemas方法"><code>XmlSchemaSet::Schemas</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;XmlSchema&gt;&amp; Schemas() const noexcept</code></pre>
+<p>返回 schema 列表的只读视图。</p>
+<ul><li>返回：schema 列表的常量引用。</li></ul>
+<h4 id="xmlschemasetfind方法"><code>XmlSchemaSet::Find</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSchema* Find(const String&amp; targetNamespace)</code></pre>
+<p>按目标命名空间URI在整个集合中查找 schema 文档，用于 Add 时检测重复命名空间。</p>
+<ul><li>参数 <code>targetNamespace</code>：要查找的目标命名空间 URI。</li><li>返回：匹配的 schema 可写指针；未找到时返回 nullptr。</li></ul>
+<h4 id="xmlschemasetfindelement方法"><code>XmlSchemaSet::FindElement</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaElement* FindElement(const String&amp; elementName) const</code></pre>
+<p>在所有 schema 中按本地名查找全局元素声明，供根元素校验与 ref 解析使用。</p>
+<ul><li>参数 <code>elementName</code>：元素本地名，应已去除命名空间前缀。</li><li>返回：匹配的元素指针；任何 schema 中都未找到时返回 nullptr。</li></ul>
+<h4 id="xmlschemasetfindattribute方法"><code>XmlSchemaSet::FindAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaAttribute* FindAttribute(const String&amp; attributeName) const</code></pre>
+<p>在所有 schema 中按本地名查找全局属性声明。</p>
+<ul><li>参数 <code>attributeName</code>：属性本地名。</li><li>返回：匹配的属性指针；未找到时返回 nullptr。</li></ul>
+<h4 id="xmlschemasetfindcomplextype方法"><code>XmlSchemaSet::FindComplexType</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaComplexType* FindComplexType(const String&amp; typeName) const</code></pre>
+<p>在所有 schema 中按名称查找全局复杂类型定义。</p>
+<ul><li>参数 <code>typeName</code>：类型名。</li><li>返回：匹配的复杂类型指针；未找到时返回 nullptr。</li></ul>
+<h4 id="xmlschemasetfindsimpletype方法"><code>XmlSchemaSet::FindSimpleType</code>（方法）</h4>
+<pre><code class="language-cpp">const XmlSchemaSimpleType* FindSimpleType(const String&amp; typeName) const</code></pre>
+<p>在所有 schema 中按名称查找全局简单类型定义。</p>
+<ul><li>参数 <code>typeName</code>：类型名。</li><li>返回：匹配的简单类型指针；未找到时返回 nullptr。</li></ul>
+<h4 id="xmlschemasetvalidate方法"><code>XmlSchemaSet::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Validate(const XmlDocument&amp; document, XmlSchemaValidationEventHandler handler = nullptr) const</code></pre>
+<p>按集合中的 schema 校验整份 XML 文档：逐条把结构与取值错误通过 handler 回调上报。handler 为空时仅返回是否存在错误，不收集详情。</p>
+<ul><li>参数 <code>document</code>：待校验的 XML 文档，须有根元素。</li><li>参数 <code>handler</code>：校验事件回调，每个错误调用一次；默认 nullptr 表示忽略错误详情。</li><li>返回：全部校验通过返回 true；只要出现任一错误即返回 false，错误会持续上报而非首错即停。</li></ul>
+<h4 id="xmlschemasettryvalidate方法"><code>XmlSchemaSet::TryValidate</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryValidate(const XmlDocument&amp; document, Collections::List&lt;String&gt;&amp; errors) const</code></pre>
+<p>校验文档并把全部错误消息文本收集到 errors，无需事件回调的便捷重载。</p>
+<ul><li>参数 <code>document</code>：待校验的 XML 文档。</li><li>参数 <code>errors</code>：输出列表：调用前会被追加全部错误文本；建议传入空列表。</li><li>返回：无错误返回 true；有错误时返回 false 且 errors 包含对应消息。</li></ul>
+<h4 id="xmlschemasetvalidateelement方法"><code>XmlSchemaSet::ValidateElement</code>（方法）</h4>
+<pre><code class="language-cpp">bool ValidateElement(const XmlElement&amp; element, XmlSchemaValidationEventHandler handler = nullptr) const</code></pre>
+<p>校验单个元素节点（按其本地名匹配全局元素声明），适合对子树做局部校验。</p>
+<ul><li>参数 <code>element</code>：待校验的元素节点。</li><li>参数 <code>handler</code>：校验事件回调；默认 nullptr 表示忽略错误详情。</li><li>返回：该元素及其子树全部通过返回 true；否则返回 false。无匹配全局声明时上报错误并返回 false。</li></ul>
+<h4 id="xmlschemasetcompileerrors方法"><code>XmlSchemaSet::CompileErrors</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; CompileErrors() const</code></pre>
+<p>返回最近一次 Compile 收集的错误消息列表（未知类型引用等），供诊断 schema 定义问题。</p>
+<ul><li>返回：编译错误文本列表；编译成功时为空。</li></ul>
+<h4 id="schemaparser类型"><code>SchemaParser</code>（类型）</h4>
+<pre><code class="language-cpp">class SchemaParser {</code></pre>
+<p>类型 <code>SchemaParser</code>：职责与用法见下列公开成员。</p>
+<h4 id="schemaparserschemaparser方法"><code>SchemaParser::SchemaParser</code>（方法）</h4>
+<pre><code class="language-cpp">SchemaParser(XmlSchema&amp; schema) : target(schema)</code></pre>
+<p>构造解析器，指向要填充的目标 schema 对象。解析器不持有所有权，目标须在解析期间保持有效。</p>
+<ul><li>参数 <code>schema</code>：要写入解析结果的目标 schema，原地修改。</li></ul>
+<h4 id="schemaparserparse方法"><code>SchemaParser::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">void Parse(const XmlElement&amp; root)</code></pre>
+<p>从 xs:schema 根元素开始解析：读取 targetNamespace 与 xmlns:xs 绑定，然后遍历子节点构建全局声明。未识别的节点（如 annotation/import/include）被忽略。</p>
+<ul><li>参数 <code>root</code>：XSD 文档的根元素，通常名为 schema。</li></ul>
+<h4 id="schemavalidator类型"><code>SchemaValidator</code>（类型）</h4>
+<pre><code class="language-cpp">class SchemaValidator {</code></pre>
+<p>类型 <code>SchemaValidator</code>：职责与用法见下列公开成员。</p>
+<h4 id="schemavalidatorschemavalidator方法"><code>SchemaValidator::SchemaValidator</code>（方法）</h4>
+<pre><code class="language-cpp">SchemaValidator(const XmlSchemaSet&amp; schemaSet, XmlSchemaValidationEventHandler eventHandler) : set(schemaSet) , handler(std::move(eventHandler))</code></pre>
+<p>构造校验器，持有 schema 集合的引用与错误回调。集合须在校验期间保持有效；回调可为空表示只关心通过与否。</p>
+<ul><li>参数 <code>schemaSet</code>：提供全局声明的 schema 集合，按引用持有。</li><li>参数 <code>eventHandler</code>：校验事件回调，按值移入；为空时不收集错误详情。</li></ul>
+<h4 id="schemavalidatorvalidatedocument方法"><code>SchemaValidator::ValidateDocument</code>（方法）</h4>
+<pre><code class="language-cpp">bool ValidateDocument(const XmlDocument&amp; document)</code></pre>
+<p>校验整份 XML 文档：取根元素并匹配全局元素声明后递归校验其子树。无根元素时上报错误并返回失败。</p>
+<ul><li>参数 <code>document</code>：待校验的 XML 文档。</li><li>返回：无错误返回 true；出现任一错误返回 false（错误经回调上报）。</li></ul>
+<h4 id="schemavalidatorvalidaterootelement方法"><code>SchemaValidator::ValidateRootElement</code>（方法）</h4>
+<pre><code class="language-cpp">bool ValidateRootElement(const XmlElement&amp; element)</code></pre>
+<p>校验单个元素作为文档根：按本地名查找全局元素声明，无声明时上报 "No global element declaration" 错误，否则递归校验该元素及其子树。</p>
+<ul><li>参数 <code>element</code>：作为根的元素节点。</li><li>返回：通过返回 true；无匹配声明或子树有错返回 false。</li></ul>
+<h4 id="schemavalidatoraccess类型"><code>SchemaValidatorAccess</code>（类型）</h4>
+<pre><code class="language-cpp">class SchemaValidatorAccess {</code></pre>
+<p>让 XmlSchemaSet::Validate 能访问上面的校验器（无需公开细节）</p>
+<h4 id="schemavalidatoraccessrun方法"><code>SchemaValidatorAccess::Run</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Run(const XmlSchemaSet&amp; set, const XmlDocument&amp; document, XmlSchemaValidationEventHandler handler)</code></pre>
+<p>函数 <code>Run</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>set</code>：输入参数 <code>set</code>。</li><li>参数 <code>document</code>：输入参数 <code>document</code>。</li><li>参数 <code>handler</code>：输入参数 <code>handler</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="schemavalidatoraccessrunelement方法"><code>SchemaValidatorAccess::RunElement</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RunElement(const XmlSchemaSet&amp; set, const XmlElement&amp; element, XmlSchemaValidationEventHandler handler)</code></pre>
+<p>函数 <code>RunElement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>set</code>：输入参数 <code>set</code>。</li><li>参数 <code>element</code>：输入参数 <code>element</code>。</li><li>参数 <code>handler</code>：输入参数 <code>handler</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="add方法"><code>Add</code>（方法）</h4>
+<pre><code class="language-cpp">inline XmlSchema* XmlSchemaSet::Add(const String&amp; targetNamespace, const String&amp; xsdText)</code></pre>
+<p>函数 <code>Add</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>targetNamespace</code>：输入参数 <code>targetNamespace</code>。</li><li>参数 <code>xsdText</code>：输入参数 <code>xsdText</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="compile方法"><code>Compile</code>（方法）</h4>
+<pre><code class="language-cpp">inline void XmlSchemaSet::Compile()</code></pre>
+<p>函数 <code>Compile</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="findelement方法"><code>FindElement</code>（方法）</h4>
+<pre><code class="language-cpp">inline const XmlSchemaElement* XmlSchemaSet::FindElement(const String&amp; elementName) const</code></pre>
+<p>函数 <code>FindElement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>elementName</code>：输入参数 <code>elementName</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="findattribute方法"><code>FindAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">inline const XmlSchemaAttribute* XmlSchemaSet::FindAttribute(const String&amp; attributeName) const</code></pre>
+<p>函数 <code>FindAttribute</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>attributeName</code>：输入参数 <code>attributeName</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="findcomplextype方法"><code>FindComplexType</code>（方法）</h4>
+<pre><code class="language-cpp">inline const XmlSchemaComplexType* XmlSchemaSet::FindComplexType(const String&amp; typeName) const</code></pre>
+<p>函数 <code>FindComplexType</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="findsimpletype方法"><code>FindSimpleType</code>（方法）</h4>
+<pre><code class="language-cpp">inline const XmlSchemaSimpleType* XmlSchemaSet::FindSimpleType(const String&amp; typeName) const</code></pre>
+<p>函数 <code>FindSimpleType</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="validate方法"><code>Validate</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmlSchemaSet::Validate(const XmlDocument&amp; document, XmlSchemaValidationEventHandler handler) const</code></pre>
+<p>函数 <code>Validate</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>document</code>：输入参数 <code>document</code>。</li><li>参数 <code>handler</code>：输入参数 <code>handler</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="tryvalidate方法"><code>TryValidate</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmlSchemaSet::TryValidate(const XmlDocument&amp; document, Collections::List&lt;String&gt;&amp; errors) const</code></pre>
+<p>函数 <code>TryValidate</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>document</code>：输入参数 <code>document</code>。</li><li>参数 <code>errors</code>：输入参数 <code>errors</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="validateelement方法"><code>ValidateElement</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XmlSchemaSet::ValidateElement(const XmlElement&amp; element, XmlSchemaValidationEventHandler handler) const</code></pre>
+<p>函数 <code>ValidateElement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>element</code>：输入参数 <code>element</code>。</li><li>参数 <code>handler</code>：输入参数 <code>handler</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-xml-serialization-xmlserializerh">ASL/Xml/Serialization/XmlSerializer.h</h2>
+<h4 id="xmlmappingkind类型"><code>XmlMappingKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class XmlMappingKind : UInt8 {</code></pre>
+<p>类型 <code>XmlMappingKind</code>：职责与用法见下列公开成员。</p>
+<h4 id="element枚举值"><code>Element</code>（枚举值）</h4>
+<pre><code class="language-cpp">Element = 0</code></pre>
+<p>枚举值 <code>Element</code>。</p>
+<h4 id="attribute枚举值"><code>Attribute</code>（枚举值）</h4>
+<pre><code class="language-cpp">Attribute</code></pre>
+<p>枚举值 <code>Attribute</code>。</p>
+<h4 id="text枚举值"><code>Text</code>（枚举值）</h4>
+<pre><code class="language-cpp">Text</code></pre>
+<p>对应 [XmlText]：直接写进父元素的文本节点。</p>
+<h4 id="array枚举值"><code>Array</code>（枚举值）</h4>
+<pre><code class="language-cpp">Array</code></pre>
+<p>对应 [XmlArray] / [XmlArrayItem]：容器元素 + 项元素各自取名。</p>
+<h4 id="ignore枚举值"><code>Ignore</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ignore</code></pre>
+<p>对应 [XmlIgnore]：完全不参与序列化。</p>
+<h4 id="xmlmember类型"><code>XmlMember</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlMember {</code></pre>
+<p>类型 <code>XmlMember</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlmembername字段"><code>XmlMember::Name</code>（字段）</h4>
+<pre><code class="language-cpp">const char* Name</code></pre>
+<p>保存 <code>Name</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlmemberpointer字段"><code>XmlMember::Pointer</code>（字段）</h4>
+<pre><code class="language-cpp">TMember TOwner::* Pointer</code></pre>
+<p>保存 <code>Pointer</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlmemberkind字段"><code>XmlMember::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">XmlMappingKind Kind</code></pre>
+<p>保存 <code>Kind</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmlmemberitemname字段"><code>XmlMember::ItemName</code>（字段）</h4>
+<pre><code class="language-cpp">const char* ItemName = nullptr</code></pre>
+<p>集合项的元素名（仅 <code>Array</code> 用；其余可留空）。</p>
+<h4 id="xmlmemberdefault字段"><code>XmlMember::Default</code>（字段）</h4>
+<pre><code class="language-cpp">const char* Default = nullptr</code></pre>
+<p>对应 [DefaultValue]：序列化时若值等于它（按文本比较）就整个省略。 仅对标量成员生效，集合与嵌套契约类型忽略此字段。</p>
+<h4 id="xmlenumentry类型"><code>XmlEnumEntry</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlEnumEntry {</code></pre>
+<p>枚举项：值 ↔ 文本名。</p>
+<h4 id="xmlenumtraits类型"><code>XmlEnumTraits</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlEnumTraits {</code></pre>
+<p>枚举的序列化契约。默认为"未定义"——C++ 无法在编译期枚举一个枚举的取值， 所以要序列化某个枚举，必须为它特化本模板并提供 <code>Entries()</code>。</p>
+<ul><li>说明：用法： template &lt;&gt; struct ASL::Xml::Serialization::XmlEnumTraits&lt;Color&gt; { static constexpr bool IsDefined = true; static constexpr auto Entries() { return std::array{ XmlEnumEntry&lt;Color&gt;{ Color::Red, "Red" }, XmlEnumEntry&lt;Color&gt;{ Color::Green, "Green" } }; } };</li></ul>
+<h4 id="xmlenumtraitsisdefined字段"><code>XmlEnumTraits::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = false</code></pre>
+<p>是否已为该枚举提供映射。</p>
+<h4 id="element方法"><code>Element</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr XmlMember&lt;TOwner, TMember&gt; Element(const char* name, TMember TOwner::* pointer)</code></pre>
+<p>函数 <code>Element</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>参数 <code>pointer</code>：输入参数 <code>pointer</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="element方法"><code>Element</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr XmlMember&lt;TOwner, TMember&gt; Element(const char* name, TMember TOwner::* pointer, const char* defaultValue)</code></pre>
+<p>对应 [XmlElement] + [DefaultValue]：值等于 （按序列化后的文本比较）时整个元素省略。</p>
+<ul><li>参数 <code>name</code>：元素名。</li><li>参数 <code>pointer</code>：成员指针。</li><li>参数 <code>defaultValue</code>：默认值的文本形式。</li><li>返回：映射描述。</li></ul>
+<h4 id="attribute方法"><code>Attribute</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr XmlMember&lt;TOwner, TMember&gt; Attribute(const char* name, TMember TOwner::* pointer)</code></pre>
+<p>函数 <code>Attribute</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>参数 <code>pointer</code>：输入参数 <code>pointer</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="text方法"><code>Text</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr XmlMember&lt;TOwner, TMember&gt; Text(TMember TOwner::* pointer)</code></pre>
+<p>对应 [XmlText]：成员值直接成为父元素的文本，不再包一层子元素。</p>
+<ul><li>参数 <code>pointer</code>：成员指针。</li><li>返回：映射描述。</li><li>说明：一个元素最多只能有一个 Text 成员；与其它 Element 成员共存时， 读取走的 <code>InnerText()</code> 会把子元素的文本一并拼进来——.NET 的 <code>XmlSerializer</code> 同样只允许"文本 + 属性"这种组合，这里保持一致。</li></ul>
+<h4 id="array方法"><code>Array</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr XmlMember&lt;TOwner, TMember&gt; Array(const char* name, const char* itemName, TMember TOwner::* pointer)</code></pre>
+<p>对应 [XmlArray] + [XmlArrayItem]：外层容器元素叫 ， 每个元素再包一层 。</p>
+<ul><li>参数 <code>name</code>：容器元素名。</li><li>参数 <code>itemName</code>：项元素名。</li><li>参数 <code>pointer</code>：成员指针（必须是 List&lt;T&gt;）。</li><li>返回：映射描述。</li></ul>
+<h4 id="ignore方法"><code>Ignore</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr XmlMember&lt;TOwner, TMember&gt; Ignore()</code></pre>
+<p>对应 [XmlIgnore]：该成员既不写也不读。</p>
+<ul><li>返回：映射描述。</li></ul>
+<h4 id="xmltypecontract类型"><code>XmlTypeContract</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlTypeContract {</code></pre>
+<p>契约主模板：未特化表示"该类型不能直接序列化"</p>
+<h4 id="xmltypecontractisdefined字段"><code>XmlTypeContract::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = false</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xmltypecontractrootname字段"><code>XmlTypeContract::RootName</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr const char* RootName = &quot;&quot;</code></pre>
+<p>保存 <code>RootName</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="islisttype类型"><code>IsListType</code>（类型）</h4>
+<pre><code class="language-cpp">struct IsListType : std::false_type {</code></pre>
+<p>判定是否为 ASL 的 List&lt;T&gt;</p>
+<h4 id="islisttype类型"><code>IsListType</code>（类型）</h4>
+<pre><code class="language-cpp">struct IsListType&lt;Collections::List&lt;TElement&gt;&gt; : std::true_type {</code></pre>
+<p>类型 <code>IsListType</code>：职责与用法见下列公开成员。</p>
+<h4 id="writeobjectmembers方法"><code>WriteObjectMembers</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteObjectMembers(XmlElement&amp; element, const T&amp; value)</code></pre>
+<p>执行 <code>WriteObjectMembers</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>element</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="readobjectmembers方法"><code>ReadObjectMembers</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadObjectMembers(const XmlElement&amp; element, T&amp; value)</code></pre>
+<p>执行 <code>ReadObjectMembers</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>element</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tryparseint64text方法"><code>TryParseInt64Text</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TryParseInt64Text(const String&amp; text, Int64&amp; result) noexcept</code></pre>
+<p>尝试完成 <code>TryParseInt64Text</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="tryparsedoubletext方法"><code>TryParseDoubleText</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool TryParseDoubleText(const String&amp; text, double&amp; result) noexcept</code></pre>
+<p>尝试完成 <code>TryParseDoubleText</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="encodeboolean方法"><code>EncodeBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">inline String EncodeBoolean(bool value)</code></pre>
+<p>执行 <code>EncodeBoolean</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="decodeboolean方法"><code>DecodeBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool DecodeBoolean(const String&amp; text, bool&amp; value) noexcept</code></pre>
+<p>执行 <code>DecodeBoolean</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="findchildelement方法"><code>FindChildElement</code>（方法）</h4>
+<pre><code class="language-cpp">inline const XmlElement* FindChildElement(const XmlElement&amp; parent, const String&amp; name)</code></pre>
+<p>函数 <code>FindChildElement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>parent</code>：输入参数 <code>parent</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="collectchildelements方法"><code>CollectChildElements</code>（方法）</h4>
+<pre><code class="language-cpp">inline void CollectChildElements(const XmlElement&amp; parent, const String&amp; name, Collections::List&lt;const XmlElement*&gt;&amp; output)</code></pre>
+<p>函数 <code>CollectChildElements</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>parent</code>：输入参数 <code>parent</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>参数 <code>output</code>：输入参数 <code>output</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="createchild方法"><code>CreateChild</code>（方法）</h4>
+<pre><code class="language-cpp">inline XmlElement* CreateChild(XmlElement&amp; parent, const String&amp; name)</code></pre>
+<p>构造并返回 <code>CreateChild</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>parent</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="writetextelement方法"><code>WriteTextElement</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteTextElement(XmlElement&amp; parent, const String&amp; name, const T&amp; value)</code></pre>
+<p>执行 <code>WriteTextElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>parent</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="readtextelement方法"><code>ReadTextElement</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadTextElement(const XmlElement&amp; parent, const String&amp; name, T&amp; value)</code></pre>
+<p>执行 <code>ReadTextElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>parent</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmltextcodec类型"><code>XmlTextCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlTextCodec {</code></pre>
+<p>标量编解码器的公共基类：把 Encode / Decode 包装成元素读写</p>
+<h4 id="xmltextcodecwriteelement方法"><code>XmlTextCodec::WriteElement</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteElement(XmlElement&amp; parent, const String&amp; name, const T&amp; value)</code></pre>
+<p>执行 <code>WriteElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>parent</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmltextcodecreadelement方法"><code>XmlTextCodec::ReadElement</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadElement(const XmlElement&amp; parent, const String&amp; name, T&amp; value)</code></pre>
+<p>执行 <code>ReadElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>parent</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec {</code></pre>
+<p>基础编解码器：算术 / bool / String</p>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec&lt;T, EnableIf&lt;std::is_integral_v&lt;T&gt; &amp;&amp; !std::is_same_v&lt;T, bool&gt;&gt;&gt; : XmlTextCodec&lt;T&gt; {</code></pre>
+<p>类型 <code>XmlValueCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlvaluecodecencode方法"><code>XmlValueCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const T&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodecdecode方法"><code>XmlValueCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, T&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec&lt;T, EnableIf&lt;std::is_floating_point_v&lt;T&gt;&gt;&gt; : XmlTextCodec&lt;T&gt; {</code></pre>
+<p>类型 <code>XmlValueCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlvaluecodecencode方法"><code>XmlValueCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const T&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodecdecode方法"><code>XmlValueCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, T&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec&lt;T, EnableIf&lt;std::is_enum_v&lt;T&gt; &amp;&amp; XmlEnumTraits&lt;T&gt;::IsDefined&gt;&gt; : XmlTextCodec&lt;T&gt; {</code></pre>
+<p>枚举编解码器（需要 XmlEnumTraits&lt;T&gt; 特化）</p>
+<h4 id="xmlvaluecodecencode方法"><code>XmlValueCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const T&amp; value)</code></pre>
+<p>把枚举值写成它的映射名。</p>
+<ul><li>参数 <code>value</code>：枚举值。</li><li>返回：名字。</li></ul>
+<h4 id="xmlvaluecodecdecode方法"><code>XmlValueCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, T&amp; value)</code></pre>
+<p>按映射名解析枚举值。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>参数 <code>value</code>：输出：枚举值（失败时不修改）。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec&lt;bool, void&gt; : XmlTextCodec&lt;bool&gt; {</code></pre>
+<p>类型 <code>XmlValueCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlvaluecodecencode方法"><code>XmlValueCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const bool&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodecdecode方法"><code>XmlValueCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, bool&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec&lt;String, void&gt; : XmlTextCodec&lt;String&gt; {</code></pre>
+<p>类型 <code>XmlValueCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlvaluecodecencode方法"><code>XmlValueCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const String&amp; value)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodecdecode方法"><code>XmlValueCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp; text, String&amp; value)</code></pre>
+<p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec&lt;T, EnableIf&lt;XmlTypeContract&lt;T&gt;::IsDefined&gt;&gt; {</code></pre>
+<p>契约类型：嵌套对象</p>
+<h4 id="xmlvaluecodecencode方法"><code>XmlValueCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const T&amp;)</code></pre>
+<p>函数 <code>Encode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const T&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xmlvaluecodecdecode方法"><code>XmlValueCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp;, T&amp;)</code></pre>
+<p>函数 <code>Decode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const String&amp;</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>T&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xmlvaluecodecwriteelement方法"><code>XmlValueCodec::WriteElement</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteElement(XmlElement&amp; parent, const String&amp; name, const T&amp; value)</code></pre>
+<p>执行 <code>WriteElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>parent</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodecreadelement方法"><code>XmlValueCodec::ReadElement</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadElement(const XmlElement&amp; parent, const String&amp; name, T&amp; value)</code></pre>
+<p>执行 <code>ReadElement</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>parent</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlvaluecodec类型"><code>XmlValueCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct XmlValueCodec&lt;Collections::List&lt;TElement&gt;, void&gt; {</code></pre>
+<p>列表：平铺为同名重复元素</p>
+<h4 id="xmlvaluecodecencode方法"><code>XmlValueCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Collections::List&lt;TElement&gt;&amp;)</code></pre>
+<p>函数 <code>Encode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Collections::List&lt;TElement&gt;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xmlvaluecodecdecode方法"><code>XmlValueCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const String&amp;, Collections::List&lt;TElement&gt;&amp;)</code></pre>
+<p>函数 <code>Decode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const String&amp;</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>Collections::List&lt;TElement&gt;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xmlvaluecodecwriteelement方法"><code>XmlValueCodec::WriteElement</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteElement(XmlElement&amp; parent, const String&amp; name, const Collections::List&lt;TElement&gt;&amp; value)</code></pre>
+<p>函数 <code>WriteElement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>parent</code>：输入参数 <code>parent</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xmlvaluecodecreadelement方法"><code>XmlValueCodec::ReadElement</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadElement(const XmlElement&amp; parent, const String&amp; name, Collections::List&lt;TElement&gt;&amp; value)</code></pre>
+<p>函数 <code>ReadElement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>parent</code>：输入参数 <code>parent</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="writemember方法"><code>WriteMember</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteMember(XmlElement&amp; element, const XmlMember&lt;TOwner, TMember&gt;&amp; member, const TObject&amp; object)</code></pre>
+<p>函数 <code>WriteMember</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>element</code>：输入参数 <code>element</code>。</li><li>参数 <code>member</code>：输入参数 <code>member</code>。</li><li>参数 <code>object</code>：输入参数 <code>object</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="readmember方法"><code>ReadMember</code>（方法）</h4>
+<pre><code class="language-cpp">void ReadMember(const XmlElement&amp; element, const XmlMember&lt;TOwner, TMember&gt;&amp; member, TObject&amp; object)</code></pre>
+<p>函数 <code>ReadMember</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>element</code>：输入参数 <code>element</code>。</li><li>参数 <code>member</code>：输入参数 <code>member</code>。</li><li>参数 <code>object</code>：输入参数 <code>object</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="writemembersimpl方法"><code>WriteMembersImpl</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteMembersImpl(XmlElement&amp; element, const T&amp; value, const TTuple&amp; members, std::index_sequence&lt;Indices...&gt;)</code></pre>
+<p>函数 <code>WriteMembersImpl</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>element</code>：输入参数 <code>element</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>members</code>：输入参数 <code>members</code>。</li><li>参数 <code>arg4</code>：输入参数 <code>std::index_sequence&lt;Indices...&gt;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="readmembersimpl方法"><code>ReadMembersImpl</code>（方法）</h4>
+<pre><code class="language-cpp">void ReadMembersImpl(const XmlElement&amp; element, T&amp; value, const TTuple&amp; members, std::index_sequence&lt;Indices...&gt;)</code></pre>
+<p>函数 <code>ReadMembersImpl</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>element</code>：输入参数 <code>element</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>members</code>：输入参数 <code>members</code>。</li><li>参数 <code>arg4</code>：输入参数 <code>std::index_sequence&lt;Indices...&gt;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="writeobjectmembers方法"><code>WriteObjectMembers</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteObjectMembers(XmlElement&amp; element, const T&amp; value)</code></pre>
+<p>执行 <code>WriteObjectMembers</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>element</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="readobjectmembers方法"><code>ReadObjectMembers</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadObjectMembers(const XmlElement&amp; element, T&amp; value)</code></pre>
+<p>执行 <code>ReadObjectMembers</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>element</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializer类型"><code>XmlSerializer</code>（类型）</h4>
+<pre><code class="language-cpp">class XmlSerializer {</code></pre>
+<p>类型 <code>XmlSerializer</code>：职责与用法见下列公开成员。</p>
+<h4 id="xmlserializerxmlserializer方法"><code>XmlSerializer::XmlSerializer</code>（方法）</h4>
+<pre><code class="language-cpp">XmlSerializer()</code></pre>
+<p>提供 <code>XmlSerializer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializerxmlserializer方法"><code>XmlSerializer::XmlSerializer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XmlSerializer(String rootName) : rootName(std::move(rootName))</code></pre>
+<p>提供 <code>XmlSerializer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>rootName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializerrootname方法"><code>XmlSerializer::RootName</code>（方法）</h4>
+<pre><code class="language-cpp">String RootName() const</code></pre>
+<p>提供 <code>RootName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializersetrootname方法"><code>XmlSerializer::SetRootName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetRootName(const String&amp; value)</code></pre>
+<p>设置 <code>SetRootName</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializerserialize方法"><code>XmlSerializer::Serialize</code>（方法）</h4>
+<pre><code class="language-cpp">String Serialize(const T&amp; value) const</code></pre>
+<p>序列化为 XML 文本（含 XML 声明）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializerserializetofile方法"><code>XmlSerializer::SerializeToFile</code>（方法）</h4>
+<pre><code class="language-cpp">bool SerializeToFile(const String&amp; path, const T&amp; value) const</code></pre>
+<p>序列化到文件（失败返回 false）</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializerdeserialize方法"><code>XmlSerializer::Deserialize</code>（方法）</h4>
+<pre><code class="language-cpp">bool Deserialize(const String&amp; xml, T&amp; value) const</code></pre>
+<p>从 XML 文本反序列化</p>
+<ul><li>参数 <code>xml</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializerdeserialize方法"><code>XmlSerializer::Deserialize</code>（方法）</h4>
+<pre><code class="language-cpp">T Deserialize(const String&amp; xml) const</code></pre>
+<p>反序列化并返回新对象（失败抛 XmlException）</p>
+<ul><li>参数 <code>xml</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xmlserializerdeserializefromfile方法"><code>XmlSerializer::DeserializeFromFile</code>（方法）</h4>
+<pre><code class="language-cpp">bool DeserializeFromFile(const String&amp; path, T&amp; value) const</code></pre>
+<p>提供 <code>DeserializeFromFile</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>path</code>：文件或路径字符串。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-xml-xsl-xslcompiledtransformh">ASL/Xml/Xsl/XslCompiledTransform.h</h2>
+<h4 id="xsltransformexception类型"><code>XslTransformException</code>（类型）</h4>
+<pre><code class="language-cpp">class XslTransformException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>XslTransformException</code>：职责与用法见下列公开成员。</p>
+<h4 id="xsltransformexceptionxsltransformexception方法"><code>XslTransformException::XslTransformException</code>（方法）</h4>
+<pre><code class="language-cpp">XslTransformException() noexcept : Runtime::SystemException(String(&quot;XSLT transform error&quot;))</code></pre>
+<p>提供 <code>XslTransformException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xsltransformexceptionxsltransformexception方法"><code>XslTransformException::XslTransformException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit XslTransformException(String text) noexcept : Runtime::SystemException(std::move(text))</code></pre>
+<p>提供 <code>XslTransformException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="trimcopy方法"><code>TrimCopy</code>（方法）</h4>
+<pre><code class="language-cpp">inline String TrimCopy(const String&amp; text)</code></pre>
+<p>执行 <code>TrimCopy</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iswhitespaceonly方法"><code>IsWhitespaceOnly</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsWhitespaceOnly(const String&amp; text)</code></pre>
+<p>判断 <code>IsWhitespaceOnly</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="escapetext方法"><code>EscapeText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String EscapeText(const String&amp; text)</code></pre>
+<p>执行 <code>EscapeText</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="escapeattribute方法"><code>EscapeAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">inline String EscapeAttribute(const String&amp; text)</code></pre>
+<p>执行 <code>EscapeAttribute</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isidentifiertext方法"><code>IsIdentifierText</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsIdentifierText(const String&amp; text)</code></pre>
+<p>判断 <code>IsIdentifierText</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="keydefinition类型"><code>KeyDefinition</code>（类型）</h4>
+<pre><code class="language-cpp">struct KeyDefinition {</code></pre>
+<p>xsl:key 的定义（match 用模板匹配的同一套规则）</p>
+<h4 id="keydefinitionname字段"><code>KeyDefinition::name</code>（字段）</h4>
+<pre><code class="language-cpp">String name</code></pre>
+<p>保存 <code>name</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="keydefinitionmatch字段"><code>KeyDefinition::match</code>（字段）</h4>
+<pre><code class="language-cpp">String match</code></pre>
+<p>保存 <code>match</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="keydefinitionuse字段"><code>KeyDefinition::use</code>（字段）</h4>
+<pre><code class="language-cpp">String use</code></pre>
+<p>保存 <code>use</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xpathlite类型"><code>XPathLite</code>（类型）</h4>
+<pre><code class="language-cpp">class XPathLite {</code></pre>
+<p>类型 <code>XPathLite</code>：职责与用法见下列公开成员。</p>
+<h4 id="xpathlitenodeset别名"><code>XPathLite::NodeSet</code>（别名）</h4>
+<pre><code class="language-cpp">using NodeSet = Collections::List&lt;const XmlNode*&gt;</code></pre>
+<p>别名 <code>NodeSet</code>：等价于声明中的目标类型。</p>
+<h4 id="xpathlitekeydefinitions字段"><code>XPathLite::keyDefinitions</code>（字段）</h4>
+<pre><code class="language-cpp">static inline thread_local const Collections::List&lt;KeyDefinition&gt;* keyDefinitions = nullptr</code></pre>
+<p>当前转换的 xsl:key 定义与文档根（Transform 期间设置）</p>
+<h4 id="xpathlitekeydocumentroot字段"><code>XPathLite::keyDocumentRoot</code>（字段）</h4>
+<pre><code class="language-cpp">static inline thread_local const XmlNode* keyDocumentRoot = nullptr</code></pre>
+<p>保存 <code>keyDocumentRoot</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xpathlitesetkeys方法"><code>XPathLite::SetKeys</code>（方法）</h4>
+<pre><code class="language-cpp">static void SetKeys(const Collections::List&lt;KeyDefinition&gt;* definitions, const XmlNode* documentRoot) noexcept</code></pre>
+<p>函数 <code>SetKeys</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>definitions</code>：输入参数 <code>definitions</code>。</li><li>参数 <code>documentRoot</code>：输入参数 <code>documentRoot</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xpathliteclearkeys方法"><code>XPathLite::ClearKeys</code>（方法）</h4>
+<pre><code class="language-cpp">static void ClearKeys() noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathlitebindings类型"><code>XPathLite::Bindings</code>（类型）</h4>
+<pre><code class="language-cpp">class Bindings {</code></pre>
+<p>变量绑定（后进先出；快照回滚用于作用域）</p>
+<h4 id="xpathlitebindingsset方法"><code>XPathLite::Bindings::Set</code>（方法）</h4>
+<pre><code class="language-cpp">void Set(const String&amp; name, const String&amp; value)</code></pre>
+<p>设置 <code>Set</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathlitebindingssnapshot方法"><code>XPathLite::Bindings::Snapshot</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Snapshot() const noexcept</code></pre>
+<p>提供 <code>Snapshot</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathlitebindingsrestore方法"><code>XPathLite::Bindings::Restore</code>（方法）</h4>
+<pre><code class="language-cpp">void Restore(SizeType snapshot)</code></pre>
+<p>提供 <code>Restore</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>snapshot</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathlitebindingsfind方法"><code>XPathLite::Bindings::Find</code>（方法）</h4>
+<pre><code class="language-cpp">const String* Find(const String&amp; name) const</code></pre>
+<p>提供 <code>Find</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="xpathliteselect方法"><code>XPathLite::Select</code>（方法）</h4>
+<pre><code class="language-cpp">static NodeSet Select(const XmlNode* context, const String&amp; expression, const Bindings* bindings = nullptr)</code></pre>
+<p>函数 <code>Select</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>context</code>：输入参数 <code>context</code>。</li><li>参数 <code>expression</code>：输入参数 <code>expression</code>。</li><li>参数 <code>bindings</code>：输入参数 <code>bindings</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xpathlitestringvalue方法"><code>XPathLite::StringValue</code>（方法）</h4>
+<pre><code class="language-cpp">static String StringValue(const NodeSet&amp; nodes)</code></pre>
+<p>节点集的字符串值（拼接各节点文本）</p>
+<ul><li>参数 <code>nodes</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xpathliteevaluate方法"><code>XPathLite::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">static String Evaluate(const XmlNode* context, const String&amp; expression, const Bindings* bindings = nullptr)</code></pre>
+<p>函数 <code>Evaluate</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>context</code>：输入参数 <code>context</code>。</li><li>参数 <code>expression</code>：输入参数 <code>expression</code>。</li><li>参数 <code>bindings</code>：输入参数 <code>bindings</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xpathlitetest方法"><code>XPathLite::Test</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Test(const XmlNode* context, const String&amp; expression, const Bindings* bindings = nullptr)</code></pre>
+<p>test 属性求值</p>
+<h4 id="xpathlitenodetext方法"><code>XPathLite::NodeText</code>（方法）</h4>
+<pre><code class="language-cpp">static String NodeText(const XmlNode* node)</code></pre>
+<p>节点文本：元素/文档取 InnerText，属性取 Value</p>
+<ul><li>参数 <code>node</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslinstruction类型"><code>XslInstruction</code>（类型）</h4>
+<pre><code class="language-cpp">struct XslInstruction {</code></pre>
+<p>类型 <code>XslInstruction</code>：职责与用法见下列公开成员。</p>
+<h4 id="xslinstructionkind类型"><code>XslInstruction::Kind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class Kind : UInt8 {</code></pre>
+<p>类型 <code>Kind</code>：职责与用法见下列公开成员。</p>
+<h4 id="xslinstructionliteralelement枚举值"><code>XslInstruction::LiteralElement</code>（枚举值）</h4>
+<pre><code class="language-cpp">LiteralElement = 0</code></pre>
+<p>枚举值 <code>LiteralElement</code>。</p>
+<h4 id="xslinstructionliteraltext枚举值"><code>XslInstruction::LiteralText</code>（枚举值）</h4>
+<pre><code class="language-cpp">LiteralText</code></pre>
+<p>枚举值 <code>LiteralText</code>。</p>
+<h4 id="xslinstructionvalueof枚举值"><code>XslInstruction::ValueOf</code>（枚举值）</h4>
+<pre><code class="language-cpp">ValueOf</code></pre>
+<p>枚举值 <code>ValueOf</code>。</p>
+<h4 id="xslinstructionapplytemplates枚举值"><code>XslInstruction::ApplyTemplates</code>（枚举值）</h4>
+<pre><code class="language-cpp">ApplyTemplates</code></pre>
+<p>枚举值 <code>ApplyTemplates</code>。</p>
+<h4 id="xslinstructionforeach枚举值"><code>XslInstruction::ForEach</code>（枚举值）</h4>
+<pre><code class="language-cpp">ForEach</code></pre>
+<p>枚举值 <code>ForEach</code>。</p>
+<h4 id="xslinstructionif枚举值"><code>XslInstruction::If</code>（枚举值）</h4>
+<pre><code class="language-cpp">If</code></pre>
+<p>枚举值 <code>If</code>。</p>
+<h4 id="xslinstructionchoose枚举值"><code>XslInstruction::Choose</code>（枚举值）</h4>
+<pre><code class="language-cpp">Choose</code></pre>
+<p>枚举值 <code>Choose</code>。</p>
+<h4 id="xslinstructionwhen枚举值"><code>XslInstruction::When</code>（枚举值）</h4>
+<pre><code class="language-cpp">When</code></pre>
+<p>枚举值 <code>When</code>。</p>
+<h4 id="xslinstructionotherwise枚举值"><code>XslInstruction::Otherwise</code>（枚举值）</h4>
+<pre><code class="language-cpp">Otherwise</code></pre>
+<p>枚举值 <code>Otherwise</code>。</p>
+<h4 id="xslinstructioncopyof枚举值"><code>XslInstruction::CopyOf</code>（枚举值）</h4>
+<pre><code class="language-cpp">CopyOf</code></pre>
+<p>枚举值 <code>CopyOf</code>。</p>
+<h4 id="xslinstructioncomment枚举值"><code>XslInstruction::Comment</code>（枚举值）</h4>
+<pre><code class="language-cpp">Comment</code></pre>
+<p>枚举值 <code>Comment</code>。</p>
+<h4 id="xslinstructionattribute枚举值"><code>XslInstruction::Attribute</code>（枚举值）</h4>
+<pre><code class="language-cpp">Attribute</code></pre>
+<p>枚举值 <code>Attribute</code>。</p>
+<h4 id="xslinstructionvariable枚举值"><code>XslInstruction::Variable</code>（枚举值）</h4>
+<pre><code class="language-cpp">Variable</code></pre>
+<p>枚举值 <code>Variable</code>。</p>
+<h4 id="xslinstructionparam枚举值"><code>XslInstruction::Param</code>（枚举值）</h4>
+<pre><code class="language-cpp">Param</code></pre>
+<p>枚举值 <code>Param</code>。</p>
+<h4 id="xslinstructionsort枚举值"><code>XslInstruction::Sort</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sort</code></pre>
+<p>枚举值 <code>Sort</code>。</p>
+<h4 id="xslinstructioncalltemplate枚举值"><code>XslInstruction::CallTemplate</code>（枚举值）</h4>
+<pre><code class="language-cpp">CallTemplate</code></pre>
+<p>枚举值 <code>CallTemplate</code>。</p>
+<h4 id="xslinstructionapplyimports枚举值"><code>XslInstruction::ApplyImports</code>（枚举值）</h4>
+<pre><code class="language-cpp">ApplyImports</code></pre>
+<p>枚举值 <code>ApplyImports</code>。</p>
+<h4 id="xslinstructionkind字段"><code>XslInstruction::kind</code>（字段）</h4>
+<pre><code class="language-cpp">Kind kind = Kind::LiteralText</code></pre>
+<p>保存 <code>kind</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xslinstructiontest字段"><code>XslInstruction::test</code>（字段）</h4>
+<pre><code class="language-cpp">String select; // select / test</code></pre>
+<p>字段 <code>test</code>：保存所属类型的状态。</p>
+<h4 id="xslinstructionstring方法"><code>XslInstruction::String</code>（方法）</h4>
+<pre><code class="language-cpp">String order = String(&quot;ascending&quot;)</code></pre>
+<p>保存 <code>order</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xslinstructionstring方法"><code>XslInstruction::String</code>（方法）</h4>
+<pre><code class="language-cpp">String dataType = String(&quot;text&quot;)</code></pre>
+<p>保存 <code>dataType</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xslinstructionattributes字段"><code>XslInstruction::attributes</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Pair&lt;String, String&gt;&gt; attributes</code></pre>
+<p>保存 <code>attributes</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xslinstructionchildren字段"><code>XslInstruction::children</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XslInstruction&gt; children</code></pre>
+<p>保存 <code>children</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xslinstructionsorts字段"><code>XslInstruction::sorts</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XslInstruction&gt; sorts</code></pre>
+<p>保存 <code>sorts</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xsltemplate类型"><code>XslTemplate</code>（类型）</h4>
+<pre><code class="language-cpp">struct XslTemplate {</code></pre>
+<p>类型 <code>XslTemplate</code>：职责与用法见下列公开成员。</p>
+<h4 id="xsltemplatematch字段"><code>XslTemplate::match</code>（字段）</h4>
+<pre><code class="language-cpp">String match</code></pre>
+<p>保存 <code>match</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xsltemplatename字段"><code>XslTemplate::name</code>（字段）</h4>
+<pre><code class="language-cpp">String name</code></pre>
+<p>保存 <code>name</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="xsltemplatebody字段"><code>XslTemplate::body</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;XslInstruction&gt; body</code></pre>
+<p>保存 <code>body</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="stylesheetparser类型"><code>StylesheetParser</code>（类型）</h4>
+<pre><code class="language-cpp">class StylesheetParser {</code></pre>
+<p>把样式表 DOM 解析成指令树</p>
+<h4 id="stylesheetparserparse方法"><code>StylesheetParser::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">void Parse(const XmlElement&amp; root, String&amp; outputMethod, Collections::List&lt;XslTemplate&gt;&amp; templates, Collections::List&lt;XslInstruction&gt;&amp; parameters)</code></pre>
+<p>函数 <code>Parse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>root</code>：输入参数 <code>root</code>。</li><li>参数 <code>outputMethod</code>：输入参数 <code>outputMethod</code>。</li><li>参数 <code>templates</code>：输入参数 <code>templates</code>。</li><li>参数 <code>parameters</code>：输入参数 <code>parameters</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="xslcompiledtransform类型"><code>XslCompiledTransform</code>（类型）</h4>
+<pre><code class="language-cpp">class XslCompiledTransform {</code></pre>
+<p>类型 <code>XslCompiledTransform</code>：职责与用法见下列公开成员。</p>
+<h4 id="xslcompiledtransformxslcompiledtransform方法"><code>XslCompiledTransform::XslCompiledTransform</code>（方法）</h4>
+<pre><code class="language-cpp">XslCompiledTransform()</code></pre>
+<p>提供 <code>XslCompiledTransform</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformload方法"><code>XslCompiledTransform::Load</code>（方法）</h4>
+<pre><code class="language-cpp">void Load(const String&amp; stylesheetXml)</code></pre>
+<p>解析样式表；失败抛 XslTransformException</p>
+<ul><li>参数 <code>stylesheetXml</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformsetbasedirectory方法"><code>XslCompiledTransform::SetBaseDirectory</code>（方法）</h4>
+<pre><code class="language-cpp">void SetBaseDirectory(const String&amp; directory)</code></pre>
+<p>指定 include / import 的相对路径基准目录（默认当前目录）</p>
+<ul><li>参数 <code>directory</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformkeycount方法"><code>XslCompiledTransform::KeyCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType KeyCount() const noexcept</code></pre>
+<p>提供 <code>KeyCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformisloaded方法"><code>XslCompiledTransform::IsLoaded</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsLoaded() const noexcept</code></pre>
+<p>判断 <code>IsLoaded</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="xslcompiledtransformoutputmethod方法"><code>XslCompiledTransform::OutputMethod</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; OutputMethod() const noexcept</code></pre>
+<p>提供 <code>OutputMethod</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformtemplatecount方法"><code>XslCompiledTransform::TemplateCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TemplateCount() const noexcept</code></pre>
+<p>提供 <code>TemplateCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformparamcount方法"><code>XslCompiledTransform::ParamCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ParamCount() const noexcept</code></pre>
+<p>提供 <code>ParamCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformtransform方法"><code>XslCompiledTransform::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">String Transform(const XmlDocument&amp; input) const</code></pre>
+<p>执行转换，返回序列化后的结果</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="xslcompiledtransformtransformtofile方法"><code>XslCompiledTransform::TransformToFile</code>（方法）</h4>
+<pre><code class="language-cpp">bool TransformToFile(const XmlDocument&amp; input, const String&amp; path) const</code></pre>
+<p>提供 <code>TransformToFile</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>path</code>：文件或路径字符串。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transformer类型"><code>Transformer</code>（类型）</h4>
+<pre><code class="language-cpp">class Transformer {</code></pre>
+<p>类型 <code>Transformer</code>：职责与用法见下列公开成员。</p>
+<h4 id="transformertransformer方法"><code>Transformer::Transformer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Transformer(const XslCompiledTransform&amp; compiled) : transform(compiled)</code></pre>
+<p>提供 <code>Transformer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>compiled</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transformerrun方法"><code>Transformer::Run</code>（方法）</h4>
+<pre><code class="language-cpp">String Run(const XmlDocument&amp; input)</code></pre>
+<p>提供 <code>Run</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="transform方法"><code>Transform</code>（方法）</h4>
+<pre><code class="language-cpp">inline String XslCompiledTransform::Transform(const XmlDocument&amp; input) const</code></pre>
+<p>函数 <code>Transform</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>input</code>：输入参数 <code>input</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="transformtofile方法"><code>TransformToFile</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool XslCompiledTransform::TransformToFile(const XmlDocument&amp; input, const String&amp; path) const</code></pre>
+<p>函数 <code>TransformToFile</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>input</code>：输入参数 <code>input</code>。</li><li>参数 <code>path</code>：输入参数 <code>path</code>。</li><li>返回：操作结果。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

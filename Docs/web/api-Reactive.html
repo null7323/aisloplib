@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Reactive · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html" class="active">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--reactive">ASL API 参考 · Reactive</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>4</td></tr>
+<tr><td>类型 / 别名</td><td>48</td></tr>
+<tr><td>方法 / 函数</td><td>174</td></tr>
+<tr><td>字段</td><td>20</td></tr>
+<tr><td>枚举值</td><td>0</td></tr>
+<tr><td>符号总数</td><td>242</td></tr>
+<tr><td>已文档化</td><td>242</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Reactive/Observable.h</code></li><li><code>ASL/Reactive/Operators.h</code></li><li><code>ASL/Reactive/Reactive.h</code></li><li><code>ASL/Reactive/TimeOperators.h</code></li></ul>
+<h2 id="asl-reactive-observableh">ASL/Reactive/Observable.h</h2>
+<h4 id="subscription类型"><code>Subscription</code>（类型）</h4>
+<pre><code class="language-cpp">class Subscription {</code></pre>
+<p>类型 <code>Subscription</code>：职责与用法见下列公开成员。</p>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription() noexcept</code></pre>
+<p>提供 <code>Subscription</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Subscription(Delegate&lt;void()&gt; action) : cancel(Memory::MakeShared&lt;Delegate&lt;void()&gt;&gt;(std::move(action)))</code></pre>
+<p>构造 <code>Subscription</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>action</code>：输入参数 <code>action</code>。</li></ul>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription(Subscription&amp;&amp; other) noexcept : cancel(std::move(other.cancel))</code></pre>
+<p>提供 <code>Subscription</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subscriptionoperator方法"><code>Subscription::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription&amp; operator=(Subscription&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="subscriptionsubscription方法"><code>Subscription::Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription(const Subscription&amp;)</code></pre>
+<p>构造 <code>Subscription</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Subscription&amp;</code>。</li></ul>
+<h4 id="subscriptionoperator方法"><code>Subscription::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription&amp; operator=(const Subscription&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="subscriptionsubscription方法"><code>Subscription::~Subscription</code>（方法）</h4>
+<pre><code class="language-cpp">~Subscription()</code></pre>
+<p>提供 <code>~Subscription</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subscriptionunsubscribe方法"><code>Subscription::Unsubscribe</code>（方法）</h4>
+<pre><code class="language-cpp">void Unsubscribe()</code></pre>
+<p>提供 <code>Unsubscribe</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subscriptionissubscribed方法"><code>Subscription::IsSubscribed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSubscribed() const noexcept</code></pre>
+<p>判断 <code>IsSubscribed</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="iobserver类型"><code>IObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class IObserver {</code></pre>
+<p>类型 <code>IObserver</code>：职责与用法见下列公开成员。</p>
+<h4 id="iobserveriobserver方法"><code>IObserver::~IObserver</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IObserver()</code></pre>
+<p>提供 <code>~IObserver</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iobserveronnext方法"><code>IObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void OnNext(const T&amp; value)</code></pre>
+<p>提供 <code>OnNext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iobserveronerror方法"><code>IObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void OnError(const Runtime::Exception&amp; error)</code></pre>
+<p>提供 <code>OnError</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>error</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iobserveroncompleted方法"><code>IObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void OnCompleted()</code></pre>
+<p>提供 <code>OnCompleted</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iobservable类型"><code>IObservable</code>（类型）</h4>
+<pre><code class="language-cpp">class IObservable {</code></pre>
+<p>类型 <code>IObservable</code>：职责与用法见下列公开成员。</p>
+<h4 id="iobservableiobservable方法"><code>IObservable::~IObservable</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IObservable()</code></pre>
+<p>提供 <code>~IObservable</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iobservablesubscribe方法"><code>IObservable::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Subscription Subscribe(IObserver&lt;T&gt;&amp; observer)</code></pre>
+<p>提供 <code>Subscribe</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>observer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="anonymousobserver类型"><code>AnonymousObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class AnonymousObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>类型 <code>AnonymousObserver</code>：职责与用法见下列公开成员。</p>
+<h4 id="anonymousobservernexthandler别名"><code>AnonymousObserver::NextHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using NextHandler = Delegate&lt;void(const T&amp;)&gt;</code></pre>
+<p>别名 <code>NextHandler</code>：等价于声明中的目标类型。</p>
+<h4 id="anonymousobservererrorhandler别名"><code>AnonymousObserver::ErrorHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using ErrorHandler = Delegate&lt;void(const Runtime::Exception&amp;)&gt;</code></pre>
+<p>别名 <code>ErrorHandler</code>：等价于声明中的目标类型。</p>
+<h4 id="anonymousobservercompletedhandler别名"><code>AnonymousObserver::CompletedHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using CompletedHandler = Delegate&lt;void()&gt;</code></pre>
+<p>别名 <code>CompletedHandler</code>：等价于声明中的目标类型。</p>
+<h4 id="anonymousobserveranonymousobserver方法"><code>AnonymousObserver::AnonymousObserver</code>（方法）</h4>
+<pre><code class="language-cpp">AnonymousObserver(NextHandler next, ErrorHandler error, CompletedHandler completed) : onNext(std::move(next)) , onError(std::move(error)) , onCompleted(std::move(completed))</code></pre>
+<p>提供 <code>AnonymousObserver</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>next</code>：其类型与用途由方法签名决定。</li><li>参数 <code>error</code>：其类型与用途由方法签名决定。</li><li>参数 <code>completed</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="anonymousobserveronnext方法"><code>AnonymousObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>提供 <code>OnNext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="anonymousobserveronerror方法"><code>AnonymousObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>提供 <code>OnError</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>error</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="anonymousobserveroncompleted方法"><code>AnonymousObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>提供 <code>OnCompleted</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subject类型"><code>Subject</code>（类型）</h4>
+<pre><code class="language-cpp">class Subject : public IObservable&lt;T&gt;, public IObserver&lt;T&gt; {</code></pre>
+<p>类型 <code>Subject</code>：职责与用法见下列公开成员。</p>
+<h4 id="subjectvaluetype别名"><code>Subject::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="subjectsubject方法"><code>Subject::Subject</code>（方法）</h4>
+<pre><code class="language-cpp">Subject()</code></pre>
+<p>提供 <code>Subject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subjectsubject方法"><code>Subject::~Subject</code>（方法）</h4>
+<pre><code class="language-cpp">~Subject() override</code></pre>
+<p>提供 <code>~Subject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subjectsubject方法"><code>Subject::Subject</code>（方法）</h4>
+<pre><code class="language-cpp">Subject(const Subject&amp;)</code></pre>
+<p>构造 <code>Subject</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Subject&amp;</code>。</li></ul>
+<h4 id="subjectoperator方法"><code>Subject::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Subject&amp; operator=(const Subject&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="subjectobservercount方法"><code>Subject::ObserverCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ObserverCount() const</code></pre>
+<p>提供 <code>ObserverCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subjectisstopped方法"><code>Subject::IsStopped</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsStopped() const</code></pre>
+<p>已经终止（完成或出错）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subjectsubscribe方法"><code>Subject::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>提供 <code>Subscribe</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>observer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subjectonnext方法"><code>Subject::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>提供 <code>OnNext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subjectonerror方法"><code>Subject::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>提供 <code>OnError</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>error</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="subjectoncompleted方法"><code>Subject::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>提供 <code>OnCompleted</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="behaviorsubject类型"><code>BehaviorSubject</code>（类型）</h4>
+<pre><code class="language-cpp">class BehaviorSubject final : public IObservable&lt;T&gt;, public IObserver&lt;T&gt; {</code></pre>
+<p>类型 <code>BehaviorSubject</code>：职责与用法见下列公开成员。</p>
+<h4 id="behaviorsubjectvaluetype别名"><code>BehaviorSubject::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="behaviorsubjectbehaviorsubject方法"><code>BehaviorSubject::BehaviorSubject</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BehaviorSubject(T initialValue) : latest(std::move(initialValue))</code></pre>
+<p>提供 <code>BehaviorSubject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>initialValue</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="behaviorsubjectvalue方法"><code>BehaviorSubject::Value</code>（方法）</h4>
+<pre><code class="language-cpp">T Value() const</code></pre>
+<p>提供 <code>Value</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="behaviorsubjectobservercount方法"><code>BehaviorSubject::ObserverCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ObserverCount() const</code></pre>
+<p>提供 <code>ObserverCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="behaviorsubjectsubscribe方法"><code>BehaviorSubject::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>提供 <code>Subscribe</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>observer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="behaviorsubjectonnext方法"><code>BehaviorSubject::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>提供 <code>OnNext</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="behaviorsubjectonerror方法"><code>BehaviorSubject::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>提供 <code>OnError</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>error</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="behaviorsubjectoncompleted方法"><code>BehaviorSubject::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>提供 <code>OnCompleted</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="anonymousobservable类型"><code>AnonymousObservable</code>（类型）</h4>
+<pre><code class="language-cpp">class AnonymousObservable final : public IObservable&lt;T&gt; {</code></pre>
+<p>类型 <code>AnonymousObservable</code>：职责与用法见下列公开成员。</p>
+<h4 id="anonymousobservablesubscribefunction别名"><code>AnonymousObservable::SubscribeFunction</code>（别名）</h4>
+<pre><code class="language-cpp">using SubscribeFunction = Delegate&lt;Subscription(IObserver&lt;T&gt;&amp;)&gt;</code></pre>
+<p>别名 <code>SubscribeFunction</code>：等价于声明中的目标类型。</p>
+<h4 id="anonymousobservableanonymousobservable方法"><code>AnonymousObservable::AnonymousObservable</code>（方法）</h4>
+<pre><code class="language-cpp">explicit AnonymousObservable(SubscribeFunction function) : subscribeFunction(std::move(function))</code></pre>
+<p>提供 <code>AnonymousObservable</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>function</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="anonymousobservablesubscribe方法"><code>AnonymousObservable::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>提供 <code>Subscribe</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>observer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observable类型"><code>Observable</code>（类型）</h4>
+<pre><code class="language-cpp">struct Observable {</code></pre>
+<p>类型 <code>Observable</code>：职责与用法见下列公开成员。</p>
+<h4 id="observablecreate方法"><code>Observable::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Create(SubscribeFunction function)</code></pre>
+<p>用"订阅时做什么"定义一个流</p>
+<ul><li>参数 <code>function</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observablesubscribe方法"><code>Observable::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">static Subscription Subscribe(IObservable&lt;T&gt;&amp; source, OnNext onNext)</code></pre>
+<p>用 lambda 订阅（onNext 必填，onError / onCompleted 可省）</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>onNext</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observablesubscribe方法"><code>Observable::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">static Subscription Subscribe(IObservable&lt;T&gt;&amp; source, OnNext onNext, OnError onError)</code></pre>
+<p>提供 <code>Subscribe</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>onNext</code>：其类型与用途由方法签名决定。</li><li>参数 <code>onError</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observablesubscribe方法"><code>Observable::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">static Subscription Subscribe(IObservable&lt;T&gt;&amp; source, OnNext onNext, OnError onError, OnCompleted onCompleted)</code></pre>
+<p>函数 <code>Subscribe</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>onNext</code>：输入参数 <code>onNext</code>。</li><li>参数 <code>onError</code>：输入参数 <code>onError</code>。</li><li>参数 <code>onCompleted</code>：输入参数 <code>onCompleted</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="observableselect方法"><code>Observable::Select</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Select(IObservable&lt;T&gt;&amp; source, Selector selector) -&gt; Memory::UniquePointer&lt;IObservable&lt;std::invoke_result_t&lt;Selector, const T&amp;&gt;&gt;&gt;</code></pre>
+<p>映射</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>selector</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observablewhere方法"><code>Observable::Where</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Where(IObservable&lt;T&gt;&amp; source, Predicate predicate)</code></pre>
+<p>过滤</p>
+<h4 id="observabletake方法"><code>Observable::Take</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Take(IObservable&lt;T&gt;&amp; source, SizeType count)</code></pre>
+<p>只取前 count 个，取满后自动 OnCompleted</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observablefromlist方法"><code>Observable::FromList</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; FromList(Container values)</code></pre>
+<p>依次发出容器里的元素，然后 OnCompleted</p>
+<ul><li>参数 <code>values</code>：一组待处理的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observableempty方法"><code>Observable::Empty</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Empty()</code></pre>
+<p>空流：立刻 OnCompleted</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-reactive-operatorsh">ASL/Reactive/Operators.h</h2>
+<h4 id="skipobserver类型"><code>SkipObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class SkipObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>跳过前若干个值的观察者。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="skipobserverskipobserver方法"><code>SkipObserver::SkipObserver</code>（方法）</h4>
+<pre><code class="language-cpp">SkipObserver(IObserver&lt;T&gt;&amp; target, SizeType count) : downstream(target) , remaining(count)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li><li>参数 <code>count</code>：跳过的个数。</li></ul>
+<h4 id="skipobserveronnext方法"><code>SkipObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>转发（跳过期内的值丢弃）。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="skipobserveronerror方法"><code>SkipObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="skipobserveroncompleted方法"><code>SkipObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>转发完成。</p>
+<h4 id="distinctobserver类型"><code>DistinctObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class DistinctObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>去重观察者（线性表保存已见值）。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="distinctobserverdistinctobserver方法"><code>DistinctObserver::DistinctObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit DistinctObserver(IObserver&lt;T&gt;&amp; target) : downstream(target)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li></ul>
+<h4 id="distinctobserveronnext方法"><code>DistinctObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>只转发第一次出现的值。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="distinctobserveronerror方法"><code>DistinctObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="distinctobserveroncompleted方法"><code>DistinctObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>转发完成。</p>
+<h4 id="scanobserver类型"><code>ScanObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class ScanObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>累积观察者。</p>
+<ul><li>类型参数 <code>T</code>：输入元素类型。</li><li>类型参数 <code>TResult</code>：累积值类型。</li></ul>
+<h4 id="scanobserveraccumulator别名"><code>ScanObserver::Accumulator</code>（别名）</h4>
+<pre><code class="language-cpp">using Accumulator = Delegate&lt;TResult(TResult, const T&amp;)&gt;</code></pre>
+<p>累积函数类型。</p>
+<h4 id="scanobserverscanobserver方法"><code>ScanObserver::ScanObserver</code>（方法）</h4>
+<pre><code class="language-cpp">ScanObserver(IObserver&lt;TResult&gt;&amp; target, TResult seed, Accumulator function) : downstream(target) , accumulated(std::move(seed)) , accumulator(std::move(function))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li><li>参数 <code>seed</code>：初始值。</li><li>参数 <code>function</code>：累积函数。</li></ul>
+<h4 id="scanobserveronnext方法"><code>ScanObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>累积并转发。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="scanobserveronerror方法"><code>ScanObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="scanobserveroncompleted方法"><code>ScanObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>转发完成。</p>
+<h4 id="countobserver类型"><code>CountObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class CountObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>计数观察者。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="countobservercountobserver方法"><code>CountObserver::CountObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CountObserver(IObserver&lt;SizeType&gt;&amp; target) : downstream(target)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li></ul>
+<h4 id="countobserveronnext方法"><code>CountObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>只计数。</p>
+<ul><li>参数 <code>value</code>：元素（未使用）。</li></ul>
+<h4 id="countobserveronerror方法"><code>CountObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="countobserveroncompleted方法"><code>CountObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>发出总数并完成。</p>
+<h4 id="firstobserver类型"><code>FirstObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class FirstObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>取第一个值后忽略其余。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="firstobserverfirstobserver方法"><code>FirstObserver::FirstObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit FirstObserver(IObserver&lt;T&gt;&amp; target) : downstream(target)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li></ul>
+<h4 id="firstobserveronnext方法"><code>FirstObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>取第一个值并立刻完成。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="firstobserveronerror方法"><code>FirstObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="firstobserveroncompleted方法"><code>FirstObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>没有元素就完成时不发值。</p>
+<h4 id="lastobserver类型"><code>LastObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class LastObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>取最后一个值，完成时发出。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="lastobserverlastobserver方法"><code>LastObserver::LastObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LastObserver(IObserver&lt;T&gt;&amp; target) : downstream(target)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li></ul>
+<h4 id="lastobserveronnext方法"><code>LastObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>记录最新值。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="lastobserveronerror方法"><code>LastObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="lastobserveroncompleted方法"><code>LastObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>发出最后一个值并完成。</p>
+<h4 id="bufferobserver类型"><code>BufferObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class BufferObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>把元素按个数打包成列表。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="bufferobserverbufferobserver方法"><code>BufferObserver::BufferObserver</code>（方法）</h4>
+<pre><code class="language-cpp">BufferObserver(IObserver&lt;Collections::List&lt;T&gt;&gt;&amp; target, SizeType count) : downstream(target) , size(count == 0 ? 1 : count)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li><li>参数 <code>count</code>：每包元素个数，0 按 1 处理。</li></ul>
+<h4 id="bufferobserveronnext方法"><code>BufferObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>攒够一包就发出。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="bufferobserveronerror方法"><code>BufferObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="bufferobserveroncompleted方法"><code>BufferObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>把不满一包的部分发出，然后完成。</p>
+<h4 id="mergestate类型"><code>MergeState</code>（类型）</h4>
+<pre><code class="language-cpp">struct MergeState {</code></pre>
+<p>多个流共用的合并状态。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="mergestatedownstream字段"><code>MergeState::downstream</code>（字段）</h4>
+<pre><code class="language-cpp">IObserver&lt;T&gt;&amp; downstream</code></pre>
+<p>下游观察者。</p>
+<h4 id="mergestatecompleted字段"><code>MergeState::completed</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType completed</code></pre>
+<p>已完成的源个数。</p>
+<h4 id="mergestatetotal字段"><code>MergeState::total</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType total</code></pre>
+<p>源总数。</p>
+<h4 id="mergestateterminated字段"><code>MergeState::terminated</code>（字段）</h4>
+<pre><code class="language-cpp">bool terminated = false</code></pre>
+<p>是否已经终止。</p>
+<h4 id="mergestatemergestate方法"><code>MergeState::MergeState</code>（方法）</h4>
+<pre><code class="language-cpp">MergeState(IObserver&lt;T&gt;&amp; target, SizeType count) : downstream(target) , total(count)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li><li>参数 <code>count</code>：源总数。</li></ul>
+<h4 id="mergeobserver类型"><code>MergeObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class MergeObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>合并观察者（多个实例共享同一状态）。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="mergeobservermergeobserver方法"><code>MergeObserver::MergeObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit MergeObserver(Memory::SharedPointer&lt;MergeState&lt;T&gt;&gt; shared) : state(std::move(shared))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>shared</code>：共享状态。</li></ul>
+<h4 id="mergeobserveronnext方法"><code>MergeObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>转发值。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="mergeobserveronerror方法"><code>MergeObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>任意源出错都立即终止。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="mergeobserveroncompleted方法"><code>MergeObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>全部源完成后才完成。</p>
+<h4 id="zipstate类型"><code>ZipState</code>（类型）</h4>
+<pre><code class="language-cpp">struct ZipState {</code></pre>
+<p>Zip 的共享状态：两边的待配对队列。</p>
+<ul><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>TResult</code>：结果类型。</li></ul>
+<h4 id="zipstatedownstream字段"><code>ZipState::downstream</code>（字段）</h4>
+<pre><code class="language-cpp">IObserver&lt;TResult&gt;&amp; downstream</code></pre>
+<p>下游观察者。</p>
+<h4 id="zipstateleft字段"><code>ZipState::left</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;T1&gt; left</code></pre>
+<p>左侧待配对值。</p>
+<h4 id="zipstateright字段"><code>ZipState::right</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;T2&gt; right</code></pre>
+<p>右侧待配对值。</p>
+<h4 id="zipstateleftdone字段"><code>ZipState::leftDone</code>（字段）</h4>
+<pre><code class="language-cpp">bool leftDone = false</code></pre>
+<p>左侧是否完成。</p>
+<h4 id="zipstaterightdone字段"><code>ZipState::rightDone</code>（字段）</h4>
+<pre><code class="language-cpp">bool rightDone = false</code></pre>
+<p>右侧是否完成。</p>
+<h4 id="zipstateterminated字段"><code>ZipState::terminated</code>（字段）</h4>
+<pre><code class="language-cpp">bool terminated = false</code></pre>
+<p>是否已终止。</p>
+<h4 id="zipstatetresult方法"><code>ZipState::TResult</code>（方法）</h4>
+<pre><code class="language-cpp">Delegate&lt;TResult(const T1&amp;, const T2&amp;)&gt; selector</code></pre>
+<p>配对函数。</p>
+<h4 id="zipstatezipstate方法"><code>ZipState::ZipState</code>（方法）</h4>
+<pre><code class="language-cpp">ZipState(IObserver&lt;TResult&gt;&amp; target, Delegate&lt;TResult(const T1&amp;, const T2&amp;)&gt; function) : downstream(target) , selector(std::move(function))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li><li>参数 <code>function</code>：配对函数。</li></ul>
+<h4 id="zipleftobserver类型"><code>ZipLeftObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class ZipLeftObserver final : public IObserver&lt;T1&gt; {</code></pre>
+<p>Zip 左侧观察者。</p>
+<ul><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>TResult</code>：结果类型。</li></ul>
+<h4 id="zipleftobserverzipleftobserver方法"><code>ZipLeftObserver::ZipLeftObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ZipLeftObserver(Memory::SharedPointer&lt;ZipState&lt;T1, T2, TResult&gt;&gt; shared) : state(std::move(shared))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>shared</code>：共享状态。</li></ul>
+<h4 id="zipleftobserveronnext方法"><code>ZipLeftObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T1&amp; value) override</code></pre>
+<p>入队并尝试配对。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="zipleftobserveronerror方法"><code>ZipLeftObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>出错即终止。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="zipleftobserveroncompleted方法"><code>ZipLeftObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>左侧完成后，若无待配对值就结束。</p>
+<h4 id="ziprightobserver类型"><code>ZipRightObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class ZipRightObserver final : public IObserver&lt;T2&gt; {</code></pre>
+<p>Zip 右侧观察者。</p>
+<ul><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>TResult</code>：结果类型。</li></ul>
+<h4 id="ziprightobserverziprightobserver方法"><code>ZipRightObserver::ZipRightObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ZipRightObserver(Memory::SharedPointer&lt;ZipState&lt;T1, T2, TResult&gt;&gt; shared) : state(std::move(shared))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>shared</code>：共享状态。</li></ul>
+<h4 id="ziprightobserveronnext方法"><code>ZipRightObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T2&amp; value) override</code></pre>
+<p>入队并尝试配对。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="ziprightobserveronerror方法"><code>ZipRightObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>出错即终止。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="ziprightobserveroncompleted方法"><code>ZipRightObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>右侧完成后，若无待配对值就结束。</p>
+<h4 id="combinestate类型"><code>CombineState</code>（类型）</h4>
+<pre><code class="language-cpp">struct CombineState {</code></pre>
+<p>CombineLatest 的共享状态。</p>
+<ul><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>TResult</code>：结果类型。</li></ul>
+<h4 id="combinestatedownstream字段"><code>CombineState::downstream</code>（字段）</h4>
+<pre><code class="language-cpp">IObserver&lt;TResult&gt;&amp; downstream</code></pre>
+<p>下游观察者。</p>
+<h4 id="combinestatehasleft字段"><code>CombineState::hasLeft</code>（字段）</h4>
+<pre><code class="language-cpp">bool hasLeft = false</code></pre>
+<p>左侧是否已有值。</p>
+<h4 id="combinestatehasright字段"><code>CombineState::hasRight</code>（字段）</h4>
+<pre><code class="language-cpp">bool hasRight = false</code></pre>
+<p>右侧是否已有值。</p>
+<h4 id="combinestateleftdone字段"><code>CombineState::leftDone</code>（字段）</h4>
+<pre><code class="language-cpp">bool leftDone = false</code></pre>
+<p>左侧是否完成。</p>
+<h4 id="combinestaterightdone字段"><code>CombineState::rightDone</code>（字段）</h4>
+<pre><code class="language-cpp">bool rightDone = false</code></pre>
+<p>右侧是否完成。</p>
+<h4 id="combinestateterminated字段"><code>CombineState::terminated</code>（字段）</h4>
+<pre><code class="language-cpp">bool terminated = false</code></pre>
+<p>是否已终止。</p>
+<h4 id="combinestatetresult方法"><code>CombineState::TResult</code>（方法）</h4>
+<pre><code class="language-cpp">Delegate&lt;TResult(const T1&amp;, const T2&amp;)&gt; selector</code></pre>
+<p>组合函数。</p>
+<h4 id="combinestatecombinestate方法"><code>CombineState::CombineState</code>（方法）</h4>
+<pre><code class="language-cpp">CombineState(IObserver&lt;TResult&gt;&amp; target, Delegate&lt;TResult(const T1&amp;, const T2&amp;)&gt; function) : downstream(target) , selector(std::move(function))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li><li>参数 <code>function</code>：组合函数。</li></ul>
+<h4 id="combineleftobserver类型"><code>CombineLeftObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class CombineLeftObserver final : public IObserver&lt;T1&gt; {</code></pre>
+<p>CombineLatest 左侧观察者。</p>
+<ul><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>TResult</code>：结果类型。</li></ul>
+<h4 id="combineleftobservercombineleftobserver方法"><code>CombineLeftObserver::CombineLeftObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CombineLeftObserver(Memory::SharedPointer&lt;CombineState&lt;T1, T2, TResult&gt;&gt; shared) : state(std::move(shared))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>shared</code>：共享状态。</li></ul>
+<h4 id="combineleftobserveronnext方法"><code>CombineLeftObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T1&amp; value) override</code></pre>
+<p>更新左侧最新值，两侧都有值时发出组合结果。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="combineleftobserveronerror方法"><code>CombineLeftObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>出错即终止。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="combineleftobserveroncompleted方法"><code>CombineLeftObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>两侧都完成后结束。</p>
+<h4 id="combinerightobserver类型"><code>CombineRightObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class CombineRightObserver final : public IObserver&lt;T2&gt; {</code></pre>
+<p>CombineLatest 右侧观察者。</p>
+<ul><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>TResult</code>：结果类型。</li></ul>
+<h4 id="combinerightobservercombinerightobserver方法"><code>CombineRightObserver::CombineRightObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CombineRightObserver(Memory::SharedPointer&lt;CombineState&lt;T1, T2, TResult&gt;&gt; shared) : state(std::move(shared))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>shared</code>：共享状态。</li></ul>
+<h4 id="combinerightobserveronnext方法"><code>CombineRightObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T2&amp; value) override</code></pre>
+<p>更新右侧最新值，两侧都有值时发出组合结果。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="combinerightobserveronerror方法"><code>CombineRightObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>出错即终止。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="combinerightobserveroncompleted方法"><code>CombineRightObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>两侧都完成后结束。</p>
+<h4 id="catchobserver类型"><code>CatchObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class CatchObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>Catch 观察者：出错时切换到备用流。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="catchobserverfallbackfactory别名"><code>CatchObserver::FallbackFactory</code>（别名）</h4>
+<pre><code class="language-cpp">using FallbackFactory = Delegate&lt;Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt;(const Runtime::Exception&amp;)&gt;</code></pre>
+<p>备用流工厂。</p>
+<h4 id="catchobserveronnext方法"><code>CatchObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>转发值。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="catchobserveronerror方法"><code>CatchObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>出错时订阅备用流，把错误吞掉。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="catchobserveroncompleted方法"><code>CatchObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>转发完成。</p>
+<h4 id="finallyobserver类型"><code>FinallyObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class FinallyObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>Finally 观察者：终态时执行一次动作。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="finallyobserverfinallyobserver方法"><code>FinallyObserver::FinallyObserver</code>（方法）</h4>
+<pre><code class="language-cpp">FinallyObserver(IObserver&lt;T&gt;&amp; target, Delegate&lt;void()&gt; hook) : downstream(target) , action(std::move(hook))</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li><li>参数 <code>hook</code>：终态动作。</li></ul>
+<h4 id="finallyobserveronnext方法"><code>FinallyObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>转发值。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="finallyobserveronerror方法"><code>FinallyObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>先执行动作再转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="finallyobserveroncompleted方法"><code>FinallyObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>先执行动作再转发完成。</p>
+<h4 id="tovectorobserver类型"><code>ToVectorObserver</code>（类型）</h4>
+<pre><code class="language-cpp">class ToVectorObserver final : public IObserver&lt;T&gt; {</code></pre>
+<p>收集所有元素，完成时发出一个列表。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<h4 id="tovectorobservertovectorobserver方法"><code>ToVectorObserver::ToVectorObserver</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ToVectorObserver(IObserver&lt;Collections::List&lt;T&gt;&gt;&amp; target) : downstream(target)</code></pre>
+<p>构造。</p>
+<ul><li>参数 <code>target</code>：下游。</li></ul>
+<h4 id="tovectorobserveronnext方法"><code>ToVectorObserver::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>收集。</p>
+<ul><li>参数 <code>value</code>：元素。</li></ul>
+<h4 id="tovectorobserveronerror方法"><code>ToVectorObserver::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>转发错误。</p>
+<ul><li>参数 <code>error</code>：异常。</li></ul>
+<h4 id="tovectorobserveroncompleted方法"><code>ToVectorObserver::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>发出收集结果并完成。</p>
+<h4 id="operators类型"><code>Operators</code>（类型）</h4>
+<pre><code class="language-cpp">struct Operators {</code></pre>
+<p>响应式操作符集合（全部同步执行）。</p>
+<h4 id="operatorsmake方法"><code>Operators::Make</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Make( Delegate&lt;Subscription(IObserver&lt;T&gt;&amp;)&gt; function)</code></pre>
+<p>用一个订阅函数包装成可观察对象。</p>
+<ul><li>参数 <code>function</code>：订阅函数。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="operatorsskip方法"><code>Operators::Skip</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Skip(IObservable&lt;T&gt;&amp; source, SizeType count)</code></pre>
+<p>跳过前 个元素。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>参数 <code>count</code>：跳过的个数。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="operatorsdistinct方法"><code>Operators::Distinct</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Distinct(IObservable&lt;T&gt;&amp; source)</code></pre>
+<p>按相等去重（保留首次出现的顺序）。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="operatorsscan方法"><code>Operators::Scan</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;TResult&gt;&gt; Scan( IObservable&lt;T&gt;&amp; source, TResult seed, Accumulator accumulator)</code></pre>
+<p>累积（每次累积都发一个值）。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>参数 <code>seed</code>：初始值。</li><li>参数 <code>accumulator</code>：累积函数。</li><li>类型参数 <code>T</code>：输入元素类型。</li><li>类型参数 <code>TResult</code>：累积值类型。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="operatorscount方法"><code>Operators::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;SizeType&gt;&gt; Count(IObservable&lt;T&gt;&amp; source)</code></pre>
+<p>统计元素个数，完成时发出总数。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：只含一个 SizeType 的流。</li></ul>
+<h4 id="operatorsfirst方法"><code>Operators::First</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; First(IObservable&lt;T&gt;&amp; source)</code></pre>
+<p>只取第一个元素。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：最多一个元素的流。</li></ul>
+<h4 id="operatorslast方法"><code>Operators::Last</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Last(IObservable&lt;T&gt;&amp; source)</code></pre>
+<p>只取最后一个元素。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：最多一个元素的流。</li></ul>
+<h4 id="operatorsbuffer方法"><code>Operators::Buffer</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;Collections::List&lt;T&gt;&gt;&gt; Buffer( IObservable&lt;T&gt;&amp; source, SizeType size)</code></pre>
+<p>每 个元素打成一包。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>参数 <code>size</code>：每包元素个数。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：元素为列表的流。</li></ul>
+<h4 id="operatorsmerge方法"><code>Operators::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Merge(IObservable&lt;T&gt;&amp; left, IObservable&lt;T&gt;&amp; right)</code></pre>
+<p>并行合并两个同类型流，全部完成后才完成。</p>
+<ul><li>参数 <code>left</code>：第一个源。</li><li>参数 <code>right</code>：第二个源。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：合并后的流。</li></ul>
+<h4 id="operatorszip方法"><code>Operators::Zip</code>（方法）</h4>
+<pre><code class="language-cpp">static auto Zip(IObservable&lt;T1&gt;&amp; left, IObservable&lt;T2&gt;&amp; right, Selector selector) -&gt; Memory::UniquePointer&lt;IObservable&lt;std::invoke_result_t&lt;Selector, const T1&amp;, const T2&amp;&gt;&gt;&gt;</code></pre>
+<p>按下标配对两个流，任一侧不足时结束。</p>
+<ul><li>参数 <code>left</code>：第一个源。</li><li>参数 <code>right</code>：第二个源。</li><li>参数 <code>selector</code>：配对函数。</li><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>Selector</code>：配对函数类型。</li><li>返回：配对结果的流。</li></ul>
+<h4 id="operatorscombinelatest方法"><code>Operators::CombineLatest</code>（方法）</h4>
+<pre><code class="language-cpp">static auto CombineLatest(IObservable&lt;T1&gt;&amp; left, IObservable&lt;T2&gt;&amp; right, Selector selector) -&gt; Memory::UniquePointer&lt;IObservable&lt;std::invoke_result_t&lt;Selector, const T1&amp;, const T2&amp;&gt;&gt;&gt;</code></pre>
+<p>两侧都有值之后，每次任一变化都发出组合结果。</p>
+<ul><li>参数 <code>left</code>：第一个源。</li><li>参数 <code>right</code>：第二个源。</li><li>参数 <code>selector</code>：组合函数。</li><li>类型参数 <code>T1</code>：左侧元素类型。</li><li>类型参数 <code>T2</code>：右侧元素类型。</li><li>类型参数 <code>Selector</code>：组合函数类型。</li><li>返回：组合结果的流。</li></ul>
+<h4 id="operatorsconcat方法"><code>Operators::Concat</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Concat(IObservable&lt;T&gt;&amp; left, IObservable&lt;T&gt;&amp; right)</code></pre>
+<p>先跑完第一个流，再订阅第二个流。</p>
+<ul><li>参数 <code>left</code>：第一个源。</li><li>参数 <code>right</code>：第二个源。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：串行拼接的流。</li></ul>
+<h4 id="operatorscatch方法"><code>Operators::Catch</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Catch( IObservable&lt;T&gt;&amp; source, Delegate&lt;Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt;(const Runtime::Exception&amp;)&gt; handler)</code></pre>
+<p>出错时切换到备用流。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>参数 <code>handler</code>：由异常生成备用流的函数。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：容错后的流。</li></ul>
+<h4 id="operatorsfinally方法"><code>Operators::Finally</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Finally(IObservable&lt;T&gt;&amp; source, Delegate&lt;void()&gt; action)</code></pre>
+<p>在完成或出错时执行一次动作。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>参数 <code>action</code>：终态动作。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：带终态钩子的流。</li></ul>
+<h4 id="operatorstovector方法"><code>Operators::ToVector</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;Collections::List&lt;T&gt;&gt;&gt; ToVector( IObservable&lt;T&gt;&amp; source)</code></pre>
+<p>收集所有元素，完成时发出一个列表。</p>
+<ul><li>参数 <code>source</code>：源流。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：只含一个列表的流。</li></ul>
+<h2 id="asl-reactive-timeoperatorsh">ASL/Reactive/TimeOperators.h</h2>
+<h4 id="timestamped类型"><code>Timestamped</code>（类型）</h4>
+<pre><code class="language-cpp">struct Timestamped {</code></pre>
+<p>把元素值与其"被观察到时的虚拟时刻"打包成一个可拷贝的小结构。</p>
+<ul><li>类型参数 <code>T</code>：被包装的元素类型，必须可默认构造且可拷贝。</li><li>说明：时刻单位是毫秒，取值来自注入的 <code>VirtualTimeScheduler::NowMs()</code>， 而不是系统时钟；因此同一段用例重复执行会得到完全相同的时间戳。 没有调度器就没有可比较的时间轴，所以 <code>TimeOperators::Timestamp</code> 要求调用方显式传入调度器，不提供"用系统时钟兜底"的重载。</li></ul>
+<h4 id="timestampedtimestampms字段"><code>Timestamped::TimestampMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 TimestampMs</code></pre>
+<p>该值到达时间戳操作符时调度器的读数，单位毫秒。</p>
+<h4 id="virtualtimescheduler类型"><code>VirtualTimeScheduler</code>（类型）</h4>
+<pre><code class="language-cpp">class VirtualTimeScheduler final {</code></pre>
+<p>可手动推进的虚拟时钟：登记到期回调，由调用方决定时间何时前进。</p>
+<ul><li>说明：时间语义：时钟是单个 <code>Int64</code> 毫秒计数，只有 <code>AdvanceBy</code> 与 <code>RunUntilIdle</code> 会修改它；<code>Schedule(delay, action)</code> 的到期时间是 <code>NowMs() + delay</code>，<code>delay</code> 为负时按 0 处理（即"当前这一轮"）。 确定性顺序：所有待办项按 (到期时间, 登记序号) 升序执行，登记序号单调 递增，因此同一时刻登记的多个项严格按登记顺序（FIFO）执行，不依赖容器 布局或堆实现。 重入语义：回调执行期间可以继续 <code>Schedule</code> / <code>Cancel</code>。若新登记 项的到期时间不晚于"本轮推进的目标时刻"，它会在本次 <code>AdvanceBy</code> / <code>RunUntilIdle</code> 内继续被取出执行；这既是定时器 自我续期的实现方式（采样、周期重试），也意味着回调里 <code>Schedule(0, …)</code> 会立即在同一轮内递归执行——需要"下一轮"语义时请给正的延迟。 句柄契约：<code>Schedule</code> 返回的句柄在 <code>Clear</code> 之后不会被复用 （编号继续单调递增），因此陈旧的句柄不会误取消新任务； <code>Cancel</code> 对不存在或已执行的句柄返回 false。</li></ul>
+<h4 id="virtualtimeschedulervirtualtimescheduler方法"><code>VirtualTimeScheduler::VirtualTimeScheduler</code>（方法）</h4>
+<pre><code class="language-cpp">VirtualTimeScheduler()</code></pre>
+<p>构造一个停在 t=0、队列为空的调度器。</p>
+<h4 id="virtualtimeschedulervirtualtimescheduler方法"><code>VirtualTimeScheduler::VirtualTimeScheduler</code>（方法）</h4>
+<pre><code class="language-cpp">VirtualTimeScheduler(const VirtualTimeScheduler&amp;)</code></pre>
+<p>构造 <code>VirtualTimeScheduler</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const VirtualTimeScheduler&amp;</code>。</li></ul>
+<h4 id="virtualtimescheduleroperator方法"><code>VirtualTimeScheduler::operator</code>（方法）</h4>
+<pre><code class="language-cpp">VirtualTimeScheduler&amp; operator=(const VirtualTimeScheduler&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const VirtualTimeScheduler&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="virtualtimeschedulernowms方法"><code>VirtualTimeScheduler::NowMs</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 NowMs() const noexcept</code></pre>
+<p>当前虚拟时刻，单位毫秒；初始为 0，只会因推进而增大。</p>
+<ul><li>返回：单调不减的毫秒计数。</li></ul>
+<h4 id="virtualtimeschedulerschedule方法"><code>VirtualTimeScheduler::Schedule</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Schedule(Int64 delayMs, Delegate&lt;void()&gt; action)</code></pre>
+<p>登记一个在 之后执行的回调。</p>
+<ul><li>参数 <code>delayMs</code>：相对当前时刻的延迟，单位毫秒；负值按 0 处理。</li><li>参数 <code>action</code>：到期时执行的闭包；空闭包也会占位并计入执行数。</li><li>返回：取消句柄，可交给 <code>Cancel</code>；句柄不会重复。</li><li>说明：只登记不执行：时间不会自己前进，必须由调用方推进。到期时刻相同 的项按登记顺序执行，因此"同一毫秒内的多步操作"完全可预测。</li></ul>
+<h4 id="virtualtimeschedulercancel方法"><code>VirtualTimeScheduler::Cancel</code>（方法）</h4>
+<pre><code class="language-cpp">bool Cancel(UInt64 handle)</code></pre>
+<p>撤销一个尚未执行的登记项。</p>
+<ul><li>参数 <code>handle</code>：<code>Schedule</code> 返回的句柄。</li><li>返回：撤销成功返回 true；句柄不存在或已执行返回 false。</li><li>说明：可以安全地在任何回调里调用；撤销会立刻释放闭包捕获的资源。</li></ul>
+<h4 id="virtualtimescheduleradvanceby方法"><code>VirtualTimeScheduler::AdvanceBy</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AdvanceBy(Int64 deltaMs)</code></pre>
+<p>把时钟向前推进，并按到期顺序执行期间到期的全部项。</p>
+<ul><li>参数 <code>deltaMs</code>：推进的毫秒数；负值按 0 处理（等价于只执行当前到期项）。</li><li>返回：本轮实际执行的回调个数（含回调里新登记且已到期的项）。</li><li>说明：目标的到期时间严格大于 <code>now + deltaMs</code> 的项会被留下；本轮结束时 时钟一定停在 <code>now + deltaMs</code>，即使中途没有执行任何项。 执行回调期间时钟停在该项的到期时刻，因此回调里 <code>NowMs()</code> 读到的是 "这一段被推进到的时间"，而不是推进结束时间——时间戳、采样都能据此对齐。</li></ul>
+<h4 id="virtualtimeschedulerrununtilidle方法"><code>VirtualTimeScheduler::RunUntilIdle</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RunUntilIdle(SizeType maxSteps = 100000)</code></pre>
+<p>连续推进直到队列为空，用于"把定时行为一次性跑完"的测试。</p>
+<ul><li>参数 <code>maxSteps</code>：最多执行的回调个数，防止自我续期的定时器造成死循环。</li><li>返回：实际执行的回调个数；达到 时提前返回。</li><li>说明：每次执行后都检查步数上限，因此上限是"执行次数"而不是"时间跨度"。 返回时队列可能仍有剩余项（被上限截断），可以用 <code>PendingCount</code> 判断。</li></ul>
+<h4 id="virtualtimeschedulerpendingcount方法"><code>VirtualTimeScheduler::PendingCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PendingCount() const noexcept</code></pre>
+<p>尚未执行的登记项数量。</p>
+<ul><li>返回：队列长度；已取消或已执行的项不计入。</li></ul>
+<h4 id="virtualtimeschedulerclear方法"><code>VirtualTimeScheduler::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>丢弃全部待办项并把时钟归零，用于复用同一个调度器跑下一段用例。</p>
+<ul><li>说明：被丢弃的闭包在调用内析构，它们捕获的订阅状态随之释放；已经发出的句柄 全部失效。句柄与序号计数<strong>不</strong>归零，避免旧句柄误伤新登记项。</li></ul>
+<h4 id="ticket类型"><code>Ticket</code>（类型）</h4>
+<pre><code class="language-cpp">struct Ticket {</code></pre>
+<p>定时回调与订阅状态之间的"存活票据"。</p>
+<ul><li>说明：调度器里的闭包只捕获票据与一个裸指针，不持有观察者状态的强引用， 因此不会出现"状态持有自己的 shared_ptr"这种自引用环。退订时 <code>Expire</code> 把票据置为失效并撤销尚未执行的定时项；万一某个定时项 仍被执行（例如已经在执行中），闭包看到失效票据就直接返回， 不会触碰已析构的状态对象。</li></ul>
+<h4 id="ticketalive字段"><code>Ticket::alive</code>（字段）</h4>
+<pre><code class="language-cpp">bool alive = true</code></pre>
+<p>状态对象是否还活着；失效后定时闭包一律变成空操作。</p>
+<h4 id="tickettimer字段"><code>Ticket::timer</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 timer</code></pre>
+<p>当前挂着的单次定时项句柄，0 表示没有。</p>
+<h4 id="ticketscheduler字段"><code>Ticket::scheduler</code>（字段）</h4>
+<pre><code class="language-cpp">VirtualTimeScheduler* scheduler = nullptr</code></pre>
+<p>票据所属的调度器；为 nullptr 时不会尝试撤销定时项。</p>
+<h4 id="ticketcanceltimer方法"><code>Ticket::CancelTimer</code>（方法）</h4>
+<pre><code class="language-cpp">void CancelTimer()</code></pre>
+<p>撤销尚未执行的定时项，但保持票据有效。</p>
+<h4 id="ticketexpire方法"><code>Ticket::Expire</code>（方法）</h4>
+<pre><code class="language-cpp">void Expire()</code></pre>
+<p>标记状态对象已失效，并撤销它的定时项。</p>
+<h4 id="maketicket方法"><code>MakeTicket</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;Ticket&gt; MakeTicket(VirtualTimeScheduler&amp; scheduler)</code></pre>
+<p>为某个调度器创建一张有效票据。</p>
+<ul><li>参数 <code>scheduler</code>：票据绑定的虚拟时钟。</li><li>返回：持有该调度器指针的新票据。</li></ul>
+<h4 id="throttlesource类型"><code>ThrottleSource</code>（类型）</h4>
+<pre><code class="language-cpp">class ThrottleSource final : public IObservable&lt;T&gt; {</code></pre>
+<p>节流操作符：放行一个元素后开一个 <code>windowMs</code> 宽的窗口，窗口内的元素全部丢弃。</p>
+<ul><li>类型参数 <code>T</code>：元素类型，必须可拷贝。</li><li>说明：时间语义：第一个元素到达时<strong>立即</strong>向下游转发（不等待、不缓冲），随后向 调度器登记 <code>windowMs</code> 的到期项；该项到期后窗口关闭，下一个元素才能 通过。因此 t=0/50/120/130 推 1/2/3/4（窗口 100）时，1 通过并开窗 [0,100)，2 落在窗口内被丢弃，3 在窗口关闭后通过并开窗 [120,220)， 4 再次被丢弃 —— 下游收到 1、3。 订阅时机：每次 <code>Subscribe</code> 都创建独立的窗口状态，因此同一个 <code>ThrottleSource</code> 可以同时被多个观察者订阅且互不干扰。 退订时机：退订时窗口状态被标记失效并撤销未到期的定时项；此后上游再推值 也不会回调下游。若下游在 <code>OnNext</code> 里退订，本次回调之后不会再开窗。 失败语义：错误与完成都立即透传并关闭窗口；完成后不再接受元素。 <code>windowMs</code> 为负时按 0 处理（窗口立即关闭，退化为直通）。</li></ul>
+<h4 id="throttlesourcethrottlesource方法"><code>ThrottleSource::ThrottleSource</code>（方法）</h4>
+<pre><code class="language-cpp">ThrottleSource(IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 window) : source(sourceStream) , scheduler(timeScheduler) , windowMs(window &lt; 0 ? 0 : window)</code></pre>
+<p>构造节流操作符。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流，按引用持有，不参与生命周期管理。</li><li>参数 <code>timeScheduler</code>：虚拟时钟，窗口到期由它推进。</li><li>参数 <code>window</code>：窗口宽度，单位毫秒；负值按 0 处理。</li></ul>
+<h4 id="throttlesourcecreate方法"><code>ThrottleSource::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Create( IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 window)</code></pre>
+<p>创建节流操作符的工厂，返回类型与 <code>Operators</code> 的其它组合子一致。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟。</li><li>参数 <code>window</code>：窗口宽度，单位毫秒。</li><li>返回：新的可观察对象，由调用方持有。</li></ul>
+<h4 id="throttlesourcesubscribe方法"><code>ThrottleSource::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>订阅上游并安装节流窗口。</p>
+<ul><li>参数 <code>observer</code>：下游观察者；由调用方保证其寿命覆盖订阅期。</li><li>返回：订阅句柄，析构即退订并撤销待到期窗口。</li></ul>
+<h4 id="debouncesource类型"><code>DebounceSource</code>（类型）</h4>
+<pre><code class="language-cpp">class DebounceSource final : public IObservable&lt;T&gt; {</code></pre>
+<p>防抖操作符：每次新元素都重置计时器，静默满 <code>periodMs</code> 才转发最新值。</p>
+<ul><li>类型参数 <code>T</code>：元素类型，必须可默认构造且可拷贝。</li><li>说明：时间语义：元素到达时只记录下来（不转发）并向调度器登记 <code>periodMs</code> 的到期项；期间若来了新元素，旧到期项被撤销、重新计时。 到期项真正执行时才把"最新的那一个"转发出去，因此快速连续的值只留最后一个。 例如 t=0/50/120 推 1/2/3（周期 100）时，计时器依次被重置到 100/150/220， 只有 t=220 的那次到期生效，下游收到 3。 终止语义：源 <code>OnCompleted</code> 时若有未决值，<strong>立即</strong>转发该值再转发完成， 不等待剩余静默期（与 .NET 的 Throttle/Debounce 一致），随后撤销定时项； 源 <code>OnError</code> 则丢弃未决值直接透传错误。 退订时机：退订会撤销未到期的定时项并让状态失效，未决值随之丢弃。 <code>periodMs</code> 为负时按 0 处理（等价于直通，但通过定时项执行， 仍需要一次时间推进才会发出）。</li></ul>
+<h4 id="debouncesourcedebouncesource方法"><code>DebounceSource::DebounceSource</code>（方法）</h4>
+<pre><code class="language-cpp">DebounceSource(IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 period) : source(sourceStream) , scheduler(timeScheduler) , periodMs(period &lt; 0 ? 0 : period)</code></pre>
+<p>构造防抖操作符。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟，决定静默期何时结束。</li><li>参数 <code>period</code>：静默期长度，单位毫秒；负值按 0 处理。</li></ul>
+<h4 id="debouncesourcecreate方法"><code>DebounceSource::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Create( IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 period)</code></pre>
+<p>创建防抖操作符的工厂。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟。</li><li>参数 <code>period</code>：静默期长度，单位毫秒。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="debouncesourcesubscribe方法"><code>DebounceSource::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>订阅上游并安装防抖计时器。</p>
+<ul><li>参数 <code>observer</code>：下游观察者。</li><li>返回：订阅句柄，析构即撤销未到期的定时项。</li></ul>
+<h4 id="delaysource类型"><code>DelaySource</code>（类型）</h4>
+<pre><code class="language-cpp">class DelaySource final : public IObservable&lt;T&gt; {</code></pre>
+<p>延迟操作符：把每个元素与完成信号都后移 <code>delayMs</code> 再转发。</p>
+<ul><li>类型参数 <code>T</code>：元素类型，必须可拷贝（延迟期间要保存一份副本）。</li><li>说明：时间语义：收到元素时立刻向调度器登记 <code>delayMs</code> 的到期项并把值拷贝进去； 下游只在到期项执行时看到它。由于调度器按 (到期时间, 登记序号) 排序， 同一时刻到期的多个延迟值严格保持上游的先后顺序，不会重排。 因此 t=0 连续推 1/2/3 后，下游在 t&lt;100 时一个值都收不到； <code>AdvanceBy(100)</code> 一次性执行三个到期项，下游按 1、2、3 顺序收到。 终止语义：完成信号同样延迟 <code>delayMs</code>，且它的登记序号晚于所有已登记的 值，所以"值先到、完成后到"的顺序天然保持。错误信号<strong>不</strong>延迟，立即透传 （与 Rx.NET 的 Delay 一致），此时尚未到期的值被丢弃。 退订时机：退订让票据失效并撤销最后一次登记的定时项；残留的到期项在被 调度到时会看到失效票据而直接返回，不会回调已销毁的状态。</li></ul>
+<h4 id="delaysourcedelaysource方法"><code>DelaySource::DelaySource</code>（方法）</h4>
+<pre><code class="language-cpp">DelaySource(IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 delay) : source(sourceStream) , scheduler(timeScheduler) , delayMs(delay &lt; 0 ? 0 : delay)</code></pre>
+<p>构造延迟操作符。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟，负责把到期项放到未来执行。</li><li>参数 <code>delay</code>：延迟时长，单位毫秒；负值按 0 处理（仍需一次推进才转发）。</li></ul>
+<h4 id="delaysourcecreate方法"><code>DelaySource::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Create( IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 delay)</code></pre>
+<p>创建延迟操作符的工厂。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟。</li><li>参数 <code>delay</code>：延迟时长，单位毫秒。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="delaysourcesubscribe方法"><code>DelaySource::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>订阅上游，把所有信号登记到延迟队列。</p>
+<ul><li>参数 <code>observer</code>：下游观察者。</li><li>返回：订阅句柄，析构即让残留的延迟项变成空操作。</li></ul>
+<h4 id="samplesource类型"><code>SampleSource</code>（类型）</h4>
+<pre><code class="language-cpp">class SampleSource final : public IObservable&lt;T&gt; {</code></pre>
+<p>采样操作符：每隔 <code>intervalMs</code> 取"自上次采样以来最新的值"，无新值则不发。</p>
+<ul><li>类型参数 <code>T</code>：元素类型，必须可默认构造且可拷贝。</li><li>说明：时间语义：订阅时即登记第一个采样点 <code>now + intervalMs</code>，以后每个采样点 结束后再登记下一个（自我续期的周期定时器）。采样点若发现"距上次采样后 没有新元素"，就一个值都不发；有则只发最新的那一个，中间值被丢弃。 因此区间 0..300 毫秒、间隔 100 时恰好有 100/200/300 三个采样点；若每个 采样点之前都推过值，下游就收到 3 个值，<code>Emitted()</code> 返回 3。 计数语义：<code>Emitted()</code> 统计本对象累计发出的采样值个数，每次 <code>Subscribe</code> 开始时清零；多个订阅共享同一个计数器，便于测试断言。 终止语义：源完成时如果有未采样的新值，先把它发出再完成（否则最后一个值 会永久丢失）；源出错则直接透传错误并撤销周期定时器。 <code>intervalMs</code> 小于等于 0 时按 1 毫秒处理，避免自我续期变成同一时刻的死循环。</li></ul>
+<h4 id="samplesourcesamplesource方法"><code>SampleSource::SampleSource</code>（方法）</h4>
+<pre><code class="language-cpp">SampleSource(IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 interval) : source(sourceStream) , scheduler(timeScheduler) , intervalMs(interval &lt;= 0 ? 1 : interval) , emitted(Memory::MakeShared&lt;UInt64&gt;(0))</code></pre>
+<p>构造采样操作符。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟，决定采样点。</li><li>参数 <code>interval</code>：采样间隔，单位毫秒；小于等于 0 时按 1 处理。</li></ul>
+<h4 id="samplesourcecreate方法"><code>SampleSource::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Create( IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 interval)</code></pre>
+<p>创建采样操作符的工厂。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟。</li><li>参数 <code>interval</code>：采样间隔，单位毫秒。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="samplesourceemitted方法"><code>SampleSource::Emitted</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Emitted() const noexcept</code></pre>
+<p>已经发出的采样值个数，供测试做精确断言。</p>
+<ul><li>返回：自最近一次 <code>Subscribe</code> 以来的累计值。</li></ul>
+<h4 id="samplesourcesubscribe方法"><code>SampleSource::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>订阅上游并启动周期采样。</p>
+<ul><li>参数 <code>observer</code>：下游观察者。</li><li>返回：订阅句柄，析构即撤销下一次采样点。</li></ul>
+<h4 id="timeoutsource类型"><code>TimeoutSource</code>（类型）</h4>
+<pre><code class="language-cpp">class TimeoutSource final : public IObservable&lt;T&gt; {</code></pre>
+<p>超时操作符：连续 <code>timeoutMs</code> 毫秒没有新元素就以错误终止整条流。</p>
+<ul><li>类型参数 <code>T</code>：元素类型，必须可拷贝（转发时按引用传，无需额外约束）。</li><li>说明：时间语义：订阅时立即登记 <code>now + timeoutMs</code> 的到期项；每收到一个元素就 撤销旧项并重新登记，因此它度量的是"相邻两次元素的间隔"而不是整条流的时长。 到期项执行时说明这段时间内没有元素，于是向下游发 <code>Runtime::TimeoutException</code> 并<strong>主动退订上游</strong>，之后不再有任何信号。 失败语义：超时是终态，只能出现一次；上游自己的错误优先（若错误先到， 定时项被撤销，不会再补一个超时错误）。完整消息里带上超时毫秒数，便于定位。 退订时机：下游退订时撤销定时项并退订上游；超时触发时同样先退订上游 再回调下游，保证下游的 <code>OnError</code> 里不会再收到值。 <code>timeoutMs</code> 为负时按 0 处理（下一次推进时间即超时）。</li></ul>
+<h4 id="timeoutsourcetimeoutsource方法"><code>TimeoutSource::TimeoutSource</code>（方法）</h4>
+<pre><code class="language-cpp">TimeoutSource(IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 timeout) : source(sourceStream) , scheduler(timeScheduler) , timeoutMs(timeout &lt; 0 ? 0 : timeout)</code></pre>
+<p>构造超时操作符。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟，决定何时判定超时。</li><li>参数 <code>timeout</code>：允许的最大静默间隔，单位毫秒；负值按 0 处理。</li></ul>
+<h4 id="timeoutsourcecreate方法"><code>TimeoutSource::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Create( IObservable&lt;T&gt;&amp; sourceStream, VirtualTimeScheduler&amp; timeScheduler, Int64 timeout)</code></pre>
+<p>创建超时操作符的工厂。</p>
+<ul><li>参数 <code>sourceStream</code>：上游流。</li><li>参数 <code>timeScheduler</code>：虚拟时钟。</li><li>参数 <code>timeout</code>：允许的最大静默间隔，单位毫秒。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="timeoutsourcesubscribe方法"><code>TimeoutSource::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>订阅上游并启动静默计时。</p>
+<ul><li>参数 <code>observer</code>：下游观察者。</li><li>返回：订阅句柄，析构即撤销计时并退订上游。</li></ul>
+<h4 id="retrysource类型"><code>RetrySource</code>（类型）</h4>
+<pre><code class="language-cpp">class RetrySource final : public IObservable&lt;T&gt; {</code></pre>
+<p>重试操作符：源出错时丢弃错误，延迟 <code>retryDelayMs</code> 后用一个全新的源重订阅。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li><li>说明：计数语义：<code>Attempts()</code> 是"当前订阅已发起的订阅次数"，首次订阅即 1。 <code>maxRetries</code> 是允许的<strong>额外</strong>次数，因此 <code>maxRetries = 2</code> 时最多 订阅 3 次（首次 + 2 次重试）；第 3 次仍失败就把该错误透传给下游。 时间语义：每次重试都通过调度器登记 <code>retryDelayMs</code> 的到期项， <strong>即使延迟为 0 也不会同步递归重订阅</strong>——重试发生在下一次时间推进时。 这样既避免"源在订阅里同步失败"导致的无限递归，也让重试时刻完全可断言。 源的生命周期：每次重试都由工厂创建新的可观察对象，旧的先退订再销毁， 因此每个源实例只被使用一次；工厂返回空指针时视为配置错误，立即以 <code>Runtime::InvalidOperationException</code> 终止。 退订时机：下游退订会撤销待执行的重试定时项并退订当前源；此后工厂不会再 被调用，<code>Attempts()</code> 保持退订时的读数。中途成功完成或最终透传错误 也会撤销定时项，不会出现"完成后又重订阅"。</li></ul>
+<h4 id="retrysourcesourcefactory别名"><code>RetrySource::SourceFactory</code>（别名）</h4>
+<pre><code class="language-cpp">using SourceFactory = Delegate&lt;Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt;()&gt;</code></pre>
+<p>源工厂：每次调用都要返回一个尚未被订阅的全新流。</p>
+<h4 id="retrysourceretrysource方法"><code>RetrySource::RetrySource</code>（方法）</h4>
+<pre><code class="language-cpp">RetrySource(SourceFactory sourceFactory, VirtualTimeScheduler&amp; timeScheduler, UInt32 maxRetries, Int64 retryDelayMs) : core(Memory::MakeShared&lt;Core&gt;(std::move(sourceFactory), timeScheduler, maxRetries, retryDelayMs))</code></pre>
+<p>构造重试操作符。</p>
+<ul><li>参数 <code>sourceFactory</code>：生成新源的工厂，必须能重复调用。</li><li>参数 <code>timeScheduler</code>：虚拟时钟，决定重试时刻。</li><li>参数 <code>maxRetries</code>：允许的额外订阅次数；0 表示出错即终止。</li><li>参数 <code>retryDelayMs</code>：两次订阅之间的退避时长，单位毫秒。</li></ul>
+<h4 id="retrysourcecreate方法"><code>RetrySource::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Create( SourceFactory sourceFactory, VirtualTimeScheduler&amp; timeScheduler, UInt32 maxRetries, Int64 retryDelayMs)</code></pre>
+<p>创建重试操作符的工厂。</p>
+<ul><li>参数 <code>sourceFactory</code>：生成新源的工厂。</li><li>参数 <code>timeScheduler</code>：虚拟时钟。</li><li>参数 <code>maxRetries</code>：允许的额外订阅次数。</li><li>参数 <code>retryDelayMs</code>：退避时长，单位毫秒。</li><li>返回：新的可观察对象。</li></ul>
+<h4 id="retrysourceattempts方法"><code>RetrySource::Attempts</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Attempts() const noexcept</code></pre>
+<p>当前订阅已经发起的订阅次数（首次订阅即为 1），供测试断言。</p>
+<ul><li>返回：已发起的订阅次数；退订后保持最后读数。</li></ul>
+<h4 id="retrysourcesubscribe方法"><code>RetrySource::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>订阅第一个源，并接管后续的重试流程。</p>
+<ul><li>参数 <code>observer</code>：下游观察者。</li><li>返回：订阅句柄，析构即撤销待执行的重试并退订当前源。</li><li>说明：本对象同一时刻只服务一个订阅：第二次 <code>Subscribe</code> 会重置计数并覆盖 第一个订阅的下游。需要多路并行时请为每路各自创建一个 <code>RetrySource</code>。</li></ul>
+<h4 id="replaysubject类型"><code>ReplaySubject</code>（类型）</h4>
+<pre><code class="language-cpp">class ReplaySubject final : public IObservable&lt;T&gt;, public IObserver&lt;T&gt; {</code></pre>
+<p>记住最近若干个元素的主题：新订阅者先按序收到缓冲区内容，再收到后续的实时值。</p>
+<ul><li>类型参数 <code>T</code>：元素类型，必须可默认构造且可拷贝。</li><li>说明：缓冲语义：容量为 <code>bufferSize</code>，满了淘汰最旧的一个；容量为 0 时按 1 处理（至少保留最新值），因此"完全不留历史"请用普通 <code>Subject</code>。 时间窗口：<code>scheduler</code> 非空且 <code>windowMs &gt; 0</code> 时，一条记录在 缓冲区里待满 <code>windowMs</code> 毫秒即视为过期。淘汰是<strong>惰性</strong>的——只在 <code>OnNext</code>、<code>Subscribe</code> 与 <code>BufferedCount</code> 被调用时清理， 因为本模块没有后台线程，也没有内部定时器；时间只由调度器推进。 回放时机：<code>Subscribe</code> 先把观察者登记进订阅表，再把缓冲区快照逐条 回放，因此在回放期间上游若继续推值，新值排在这批快照之后到达，不会丢失 （下游可能看到"实时值紧接在快照之后"，但不会漏值）。 终止语义：主题完成/出错后，新订阅者先收完缓冲区快照，再立即收到同样的 终止信号；之后的 <code>OnNext</code> 一律忽略。错误在订阅时会以 <code>Runtime::InvalidOperationException</code> 复现消息（与 <code>Subject</code> 一致）， 因为 <code>Exception</code> 持有消息字符串，可以跨订阅重建。 线程模型：与整个时间模块一致，非线程安全；订阅表不设互斥量，要求所有 调用来自同一线程。</li></ul>
+<h4 id="replaysubjectvaluetype别名"><code>ReplaySubject::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>元素类型，便于下游泛型代码取用。</p>
+<h4 id="replaysubjectreplaysubject方法"><code>ReplaySubject::ReplaySubject</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ReplaySubject(SizeType bufferSize, VirtualTimeScheduler* timeScheduler = nullptr, Int64 window = 0) : capacity(bufferSize == 0 ? 1 : bufferSize) , scheduler(timeScheduler) , windowMs(window)</code></pre>
+<p>构造回放主题。</p>
+<ul><li>参数 <code>bufferSize</code>：最多保留的元素个数；0 按 1 处理。</li><li>参数 <code>timeScheduler</code>：可选的虚拟时钟；只有同时给出正的 <code>windowMs</code> 才会按时间淘汰。</li><li>参数 <code>window</code>：记录有效期，单位毫秒；小于等于 0 表示只按条数淘汰。</li></ul>
+<h4 id="replaysubjectbufferedcount方法"><code>ReplaySubject::BufferedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BufferedCount() const noexcept</code></pre>
+<p>缓冲区里当前有效的记录条数（会先清理过期项）。</p>
+<ul><li>返回：不超过 <code>bufferSize</code> 的记录数。</li></ul>
+<h4 id="replaysubjectobservercount方法"><code>ReplaySubject::ObserverCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ObserverCount() const noexcept</code></pre>
+<p>当前订阅者数量，不含已经终止的情况。</p>
+<ul><li>返回：订阅表长度。</li></ul>
+<h4 id="replaysubjectisstopped方法"><code>ReplaySubject::IsStopped</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsStopped() const noexcept</code></pre>
+<p>主题是否已经终止（完成或出错）。</p>
+<ul><li>返回：已终止返回 true。</li></ul>
+<h4 id="replaysubjectonnext方法"><code>ReplaySubject::OnNext</code>（方法）</h4>
+<pre><code class="language-cpp">void OnNext(const T&amp; value) override</code></pre>
+<p>把值写入缓冲并转发给所有当前订阅者。</p>
+<ul><li>参数 <code>value</code>：上游元素，会先拷贝进缓冲区。</li></ul>
+<h4 id="replaysubjectonerror方法"><code>ReplaySubject::OnError</code>（方法）</h4>
+<pre><code class="language-cpp">void OnError(const Runtime::Exception&amp; error) override</code></pre>
+<p>以错误终止主题，并把错误转发给当前订阅者。</p>
+<ul><li>参数 <code>error</code>：错误原因，其消息会被保存以便复现给迟到的订阅者。</li></ul>
+<h4 id="replaysubjectoncompleted方法"><code>ReplaySubject::OnCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void OnCompleted() override</code></pre>
+<p>正常完成主题，并把完成信号转发给当前订阅者。</p>
+<h4 id="replaysubjectsubscribe方法"><code>ReplaySubject::Subscribe</code>（方法）</h4>
+<pre><code class="language-cpp">Subscription Subscribe(IObserver&lt;T&gt;&amp; observer) override</code></pre>
+<p>订阅：先回放缓冲区快照，再接收后续实时值。</p>
+<ul><li>参数 <code>observer</code>：下游观察者，必须比返回的订阅句柄活得久。</li><li>返回：订阅句柄；若主题已终止，返回空句柄（终止信号已同步发出）。</li></ul>
+<h4 id="timeoperators类型"><code>TimeOperators</code>（类型）</h4>
+<pre><code class="language-cpp">struct TimeOperators {</code></pre>
+<p>时间相关操作符的静态工厂，返回风格与 <code>Operators</code> 一致。</p>
+<ul><li>说明：全部工厂都要求调用方显式给出 <code>VirtualTimeScheduler</code>：本模块不读系统时钟， 时间只在调用方推进调度器时前进。返回的可观察对象持有上游与调度器的引用， 三者寿命需满足"调度器不短于订阅、订阅不短于下游观察者"。</li></ul>
+<h4 id="timeoperatorsthrottle方法"><code>TimeOperators::Throttle</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Throttle( IObservable&lt;T&gt;&amp; source, VirtualTimeScheduler&amp; scheduler, Int64 windowMs)</code></pre>
+<p>节流：窗口内只放行第一个元素，其余丢弃。</p>
+<ul><li>参数 <code>source</code>：上游流。</li><li>参数 <code>scheduler</code>：虚拟时钟。</li><li>参数 <code>windowMs</code>：窗口宽度，单位毫秒；负值按 0 处理。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：节流后的流。</li></ul>
+<h4 id="timeoperatorsdebounce方法"><code>TimeOperators::Debounce</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Debounce( IObservable&lt;T&gt;&amp; source, VirtualTimeScheduler&amp; scheduler, Int64 periodMs)</code></pre>
+<p>防抖：静默满 后只发出最新的那个元素。</p>
+<ul><li>参数 <code>source</code>：上游流。</li><li>参数 <code>scheduler</code>：虚拟时钟。</li><li>参数 <code>periodMs</code>：静默期长度，单位毫秒；负值按 0 处理。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：防抖后的流。</li></ul>
+<h4 id="timeoperatorsdelay方法"><code>TimeOperators::Delay</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Delay( IObservable&lt;T&gt;&amp; source, VirtualTimeScheduler&amp; scheduler, Int64 delayMs)</code></pre>
+<p>延迟：所有元素与完成信号后移 ，顺序不变。</p>
+<ul><li>参数 <code>source</code>：上游流。</li><li>参数 <code>scheduler</code>：虚拟时钟。</li><li>参数 <code>delayMs</code>：延迟时长，单位毫秒；负值按 0 处理。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：延迟后的流。</li></ul>
+<h4 id="timeoperatorssample方法"><code>TimeOperators::Sample</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Sample( IObservable&lt;T&gt;&amp; source, VirtualTimeScheduler&amp; scheduler, Int64 intervalMs)</code></pre>
+<p>采样：每隔 发出期间最新的值，无新值则不发出。</p>
+<ul><li>参数 <code>source</code>：上游流。</li><li>参数 <code>scheduler</code>：虚拟时钟。</li><li>参数 <code>intervalMs</code>：采样间隔，单位毫秒；小于等于 0 时按 1 处理。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：采样后的流；需要计数时直接用 <code>SampleSource</code> 的 <code>Emitted()</code>。</li></ul>
+<h4 id="timeoperatorstimeout方法"><code>TimeOperators::Timeout</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Timeout( IObservable&lt;T&gt;&amp; source, VirtualTimeScheduler&amp; scheduler, Int64 timeoutMs)</code></pre>
+<p>超时：静默超过 就以 <code>TimeoutException</code> 终止。</p>
+<ul><li>参数 <code>source</code>：上游流。</li><li>参数 <code>scheduler</code>：虚拟时钟。</li><li>参数 <code>timeoutMs</code>：允许的最大静默间隔，单位毫秒；负值按 0 处理。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：带超时保护的流。</li></ul>
+<h4 id="timeoperatorsretry方法"><code>TimeOperators::Retry</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;T&gt;&gt; Retry( typename RetrySource&lt;T&gt;::SourceFactory sourceFactory, VirtualTimeScheduler&amp; scheduler, UInt32 maxRetries, Int64 retryDelayMs)</code></pre>
+<p>重试：出错后延迟重订阅新源，最多 次。</p>
+<ul><li>参数 <code>sourceFactory</code>：返回全新源的工厂，会被重复调用。</li><li>参数 <code>scheduler</code>：虚拟时钟，决定重试时刻。</li><li>参数 <code>maxRetries</code>：允许的额外订阅次数。</li><li>参数 <code>retryDelayMs</code>：退避时长，单位毫秒。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：带回退重试的流；需要计数时直接用 <code>RetrySource</code> 的 <code>Attempts()</code>。</li></ul>
+<h4 id="timeoperatorstimestamp方法"><code>TimeOperators::Timestamp</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::UniquePointer&lt;IObservable&lt;Timestamped&lt;T&gt;&gt;&gt; Timestamp( IObservable&lt;T&gt;&amp; source, VirtualTimeScheduler&amp; scheduler)</code></pre>
+<p>时间戳：把每个元素包装成"值 + 到达时的虚拟毫秒数"。</p>
+<ul><li>参数 <code>source</code>：上游流。</li><li>参数 <code>scheduler</code>：虚拟时钟，时间戳直接取它的 <code>NowMs()</code>。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：元素为 <code>Timestamped&lt;T&gt;</code> 的流。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

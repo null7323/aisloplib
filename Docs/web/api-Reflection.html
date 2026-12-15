@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Reflection · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html" class="active">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--reflection">ASL API 参考 · Reflection</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>10</td></tr>
+<tr><td>类型 / 别名</td><td>35</td></tr>
+<tr><td>方法 / 函数</td><td>333</td></tr>
+<tr><td>字段</td><td>47</td></tr>
+<tr><td>枚举值</td><td>88</td></tr>
+<tr><td>符号总数</td><td>503</td></tr>
+<tr><td>已文档化</td><td>503</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Reflection/Activator.h</code></li><li><code>ASL/Reflection/Reflection.h</code></li><li><code>ASL/Reflection/TypeInfo.h</code></li><li><code>ASL/Reflection/TypeRegistry.h</code></li><li><code>ASL/Reflection/Emit/AssemblyBuilder.h</code></li><li><code>ASL/Reflection/Emit/ILGenerator.h</code></li><li><code>ASL/Reflection/Metadata/Metadata.h</code></li><li><code>ASL/Reflection/Metadata/MetadataAssembly.h</code></li><li><code>ASL/Reflection/Metadata/MetadataReader.h</code></li><li><code>ASL/Reflection/Metadata/PeImage.h</code></li></ul>
+<h2 id="asl-reflection-activatorh">ASL/Reflection/Activator.h</h2>
+<h4 id="activator类型"><code>Activator</code>（类型）</h4>
+<pre><code class="language-cpp">class Activator {</code></pre>
+<p>类型 <code>Activator</code>：职责与用法见下列公开成员。</p>
+<h4 id="activatorfactory别名"><code>Activator::Factory</code>（别名）</h4>
+<pre><code class="language-cpp">using Factory = Delegate&lt;void*()&gt;</code></pre>
+<p>别名 <code>Factory</code>：等价于声明中的目标类型。</p>
+<h4 id="activatoractivator方法"><code>Activator::Activator</code>（方法）</h4>
+<pre><code class="language-cpp">Activator()</code></pre>
+<p>提供 <code>Activator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="activatorregistertype方法"><code>Activator::RegisterType</code>（方法）</h4>
+<pre><code class="language-cpp">static void RegisterType(const String&amp; typeName, Factory factory)</code></pre>
+<p>登记一个“无参构造”的类型；同名重复登记会覆盖（便于测试与热替换）</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>factory</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="activatorregister方法"><code>Activator::Register</code>（方法）</h4>
+<pre><code class="language-cpp">static void Register(const String&amp; typeName)</code></pre>
+<p>便捷重载：Register&lt;Person&gt;("Person")</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="activatorregister方法"><code>Activator::Register</code>（方法）</h4>
+<pre><code class="language-cpp">static void Register(const String&amp; typeName, TArgs&amp;&amp;... args)</code></pre>
+<p>带构造参数的登记：Register&lt;Person&gt;("Person", 42, String("x"))</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="activatorcreateinstance方法"><code>Activator::CreateInstance</code>（方法）</h4>
+<pre><code class="language-cpp">static void* CreateInstance(const String&amp; typeName)</code></pre>
+<p>按名字创建；未登记返回 nullptr（与 .NET 抛异常不同，这里给调用方选择权）</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="activatorcreateinstance方法"><code>Activator::CreateInstance</code>（方法）</h4>
+<pre><code class="language-cpp">static T* CreateInstance(const String&amp; typeName)</code></pre>
+<p>按名字创建并转成具体类型；未登记返回 nullptr</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="activatorcreateinstanceorthrow方法"><code>Activator::CreateInstanceOrThrow</code>（方法）</h4>
+<pre><code class="language-cpp">static void* CreateInstanceOrThrow(const String&amp; typeName)</code></pre>
+<p>严格版：未登记时抛 InvalidOperationException（贴近 .NET 的行为）</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="activatorisregistered方法"><code>Activator::IsRegistered</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsRegistered(const String&amp; typeName)</code></pre>
+<p>判断 <code>IsRegistered</code> 描述的条件是否成立。</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="activatorregisteredtypenames方法"><code>Activator::RegisteredTypeNames</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;String&gt; RegisteredTypeNames()</code></pre>
+<p>已登记的类型名（诊断用；顺序不保证）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="activatorclear方法"><code>Activator::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">static void Clear()</code></pre>
+<p>清空注册表（测试用）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h2 id="asl-reflection-typeinfoh">ASL/Reflection/TypeInfo.h</h2>
+<h4 id="fieldcodec类型"><code>FieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldCodec {</code></pre>
+<p>类型 <code>FieldCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldcodecisdefined字段"><code>FieldCodec::IsDefined</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsDefined = false</code></pre>
+<p>保存 <code>IsDefined</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="fieldcodecisjson字段"><code>FieldCodec::IsJson</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsJson = false</code></pre>
+<p>编码结果是 JSON 片段（数组 / 对象），而不是普通字符串。 容器类型的编解码器把这个标记置为 true，序列化层据此决定 是"包成 JSON 字符串"还是"直接解析成结构"。</p>
+<h4 id="fieldkind类型"><code>FieldKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class FieldKind : UInt8 {</code></pre>
+<p>类型 <code>FieldKind</code>：职责与用法见下列公开成员。</p>
+<h4 id="opaque枚举值"><code>Opaque</code>（枚举值）</h4>
+<pre><code class="language-cpp">Opaque = 0,        // 未识别类型：只显示类型名</code></pre>
+<p>枚举值 <code>Opaque</code>。</p>
+<h4 id="boolean枚举值"><code>Boolean</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boolean = 1</code></pre>
+<p>枚举值 <code>Boolean</code>。</p>
+<h4 id="signedinteger枚举值"><code>SignedInteger</code>（枚举值）</h4>
+<pre><code class="language-cpp">SignedInteger = 2</code></pre>
+<p>枚举值 <code>SignedInteger</code>。</p>
+<h4 id="unsignedinteger枚举值"><code>UnsignedInteger</code>（枚举值）</h4>
+<pre><code class="language-cpp">UnsignedInteger = 3</code></pre>
+<p>枚举值 <code>UnsignedInteger</code>。</p>
+<h4 id="singleprecision枚举值"><code>SinglePrecision</code>（枚举值）</h4>
+<pre><code class="language-cpp">SinglePrecision = 4</code></pre>
+<p>枚举值 <code>SinglePrecision</code>。</p>
+<h4 id="doubleprecision枚举值"><code>DoublePrecision</code>（枚举值）</h4>
+<pre><code class="language-cpp">DoublePrecision = 5</code></pre>
+<p>枚举值 <code>DoublePrecision</code>。</p>
+<h4 id="text枚举值"><code>Text</code>（枚举值）</h4>
+<pre><code class="language-cpp">Text = 6           // ASL::String / std::string</code></pre>
+<p>枚举值 <code>Text</code>。</p>
+<h4 id="rawsignature方法"><code>RawSignature</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr std::string_view RawSignature() noexcept</code></pre>
+<p>执行 <code>RawSignature</code> 定义的操作；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="rawsignature方法"><code>RawSignature</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr std::string_view RawSignature() noexcept</code></pre>
+<p>执行 <code>RawSignature</code> 定义的操作；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="extracttypename方法"><code>ExtractTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr std::string_view ExtractTypeName(std::string_view signature) noexcept</code></pre>
+<p>执行 <code>ExtractTypeName</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>signature</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typenameview方法"><code>TypeNameView</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr std::string_view TypeNameView() noexcept</code></pre>
+<p>执行 <code>TypeNameView</code> 定义的操作；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="totextvalue方法"><code>ToTextValue</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ToTextValue(const T&amp; value)</code></pre>
+<p>把任意值转成可读文本（反射字段 / 方法返回值共用）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="classifyfield方法"><code>ClassifyField</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr FieldKind ClassifyField() noexcept</code></pre>
+<p>由类型推导字段类别</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfo类型"><code>FieldInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class FieldInfo {</code></pre>
+<p>类型 <code>FieldInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldinfofieldinfo方法"><code>FieldInfo::FieldInfo</code>（方法）</h4>
+<pre><code class="language-cpp">FieldInfo() noexcept : name(&quot;&quot;) , typeName() , size(0) , kind(FieldKind::Opaque) , accessor(nullptr) , constAccessor(nullptr) , textProvider(nullptr) , nestedTypeProvider(nullptr) , textEncoder(nullptr) , textDecoder(nullptr) , encodesJsonText(false)</code></pre>
+<p>提供 <code>FieldInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfofieldinfo方法"><code>FieldInfo::FieldInfo</code>（方法）</h4>
+<pre><code class="language-cpp">FieldInfo(const char* fieldName, std::string_view fieldTypeName, SizeType fieldSize, FieldKind fieldKind, void* (*fieldAccessor)(void*), const void* (*fieldConstAccessor)(const void*), String (*fieldTextProvider)(const void*) = nullptr, const TypeInfo* (*fieldNestedTypeProvider)() = nullptr, Stri...</code></pre>
+<p>构造 <code>FieldInfo</code>：按参数初始化实例。</p>
+<h4 id="fieldinfoname方法"><code>FieldInfo::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const char* Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfotypename方法"><code>FieldInfo::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">std::string_view TypeName() const noexcept</code></pre>
+<p>提供 <code>TypeName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfosizeinbytes方法"><code>FieldInfo::SizeInBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SizeInBytes() const noexcept</code></pre>
+<p>返回 <code>SizeInBytes</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="fieldinfokind方法"><code>FieldInfo::Kind</code>（方法）</h4>
+<pre><code class="language-cpp">FieldKind Kind() const noexcept</code></pre>
+<p>提供 <code>Kind</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfonestedtype方法"><code>FieldInfo::NestedType</code>（方法）</h4>
+<pre><code class="language-cpp">const TypeInfo* NestedType() const noexcept</code></pre>
+<p>成员类型本身是否已登记；是则返回它的 TypeInfo，否则返回 nullptr</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfohastextcodec方法"><code>FieldInfo::HasTextCodec</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasTextCodec() const noexcept</code></pre>
+<p>该字段是否注册了自定义文本编解码器</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfoencodetext方法"><code>FieldInfo::EncodeText</code>（方法）</h4>
+<pre><code class="language-cpp">String EncodeText(const void* fieldPointer) const</code></pre>
+<p>用自定义编解码器把字段编码成文本。 参数是<strong>字段地址</strong>（调用方通常已通过 Pointer(instance) 取得）， 不要传整个结构体——这里不再做成员偏移解析。</p>
+<ul><li>参数 <code>fieldPointer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfodecodetext方法"><code>FieldInfo::DecodeText</code>（方法）</h4>
+<pre><code class="language-cpp">bool DecodeText(const char* text, SizeType length, void* fieldPointer) const</code></pre>
+<p>用自定义编解码器从文本还原字段；无编解码器或格式不符返回 false</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>参数 <code>fieldPointer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfoencodesjsontext方法"><code>FieldInfo::EncodesJsonText</code>（方法）</h4>
+<pre><code class="language-cpp">bool EncodesJsonText() const noexcept</code></pre>
+<p>该字段的文本编解码器输出的是"JSON 片段"而不是普通字符串</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfopointer方法"><code>FieldInfo::Pointer</code>（方法）</h4>
+<pre><code class="language-cpp">void* Pointer(void* instance) const noexcept</code></pre>
+<p>取得字段地址（实例可为 const，这里用 const 重载保证安全）</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfopointer方法"><code>FieldInfo::Pointer</code>（方法）</h4>
+<pre><code class="language-cpp">const void* Pointer(const void* instance) const noexcept</code></pre>
+<p>提供 <code>Pointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="fieldinfogettext方法"><code>FieldInfo::GetText</code>（方法）</h4>
+<pre><code class="language-cpp">String GetText(const void* instance) const</code></pre>
+<p>读取字段值并格式化为文本</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="methodinfo类型"><code>MethodInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class MethodInfo {</code></pre>
+<p>类型 <code>MethodInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="methodinfomethodinfo方法"><code>MethodInfo::MethodInfo</code>（方法）</h4>
+<pre><code class="language-cpp">MethodInfo() noexcept : name(&quot;&quot;) , returnTypeName() , invoker(nullptr)</code></pre>
+<p>提供 <code>MethodInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="methodinfomethodinfo方法"><code>MethodInfo::MethodInfo</code>（方法）</h4>
+<pre><code class="language-cpp">MethodInfo(const char* methodName, std::string_view methodReturnType, String (*methodInvoker)(void*)) noexcept : name(methodName) , returnTypeName(methodReturnType) , invoker(methodInvoker)</code></pre>
+<p>构造 <code>MethodInfo</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>methodName</code>：输入参数 <code>methodName</code>。</li><li>参数 <code>methodReturnType</code>：输入参数 <code>methodReturnType</code>。</li><li>参数 <code>arg3</code>：输入参数 <code>String (<em>methodInvoker)(void</em>)</code>。</li></ul>
+<h4 id="methodinfoname方法"><code>MethodInfo::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const char* Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="methodinforeturntypename方法"><code>MethodInfo::ReturnTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">std::string_view ReturnTypeName() const noexcept</code></pre>
+<p>提供 <code>ReturnTypeName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="methodinfoinvoke方法"><code>MethodInfo::Invoke</code>（方法）</h4>
+<pre><code class="language-cpp">String Invoke(void* instance) const</code></pre>
+<p>调用并返回文本结果（无返回值时为空串）</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfo类型"><code>TypeInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeInfo {</code></pre>
+<p>类型 <code>TypeInfo</code>：职责与用法见下列公开成员。</p>
+<h4 id="typeinfotypeinfo方法"><code>TypeInfo::TypeInfo</code>（方法）</h4>
+<pre><code class="language-cpp">TypeInfo(const char* typeName = &quot;&quot;, SizeType typeSize = 0, SizeType typeAlignment = 0) : name(typeName) , size(typeSize) , alignment(typeAlignment)</code></pre>
+<p>提供 <code>TypeInfo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>typeSize</code>：其类型与用途由方法签名决定。</li><li>参数 <code>typeAlignment</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfoname方法"><code>TypeInfo::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const char* Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfosizeinbytes方法"><code>TypeInfo::SizeInBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SizeInBytes() const noexcept</code></pre>
+<p>返回 <code>SizeInBytes</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="typeinfoalignment方法"><code>TypeInfo::Alignment</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Alignment() const noexcept</code></pre>
+<p>提供 <code>Alignment</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfofields方法"><code>TypeInfo::Fields</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;FieldInfo&gt;&amp; Fields() const noexcept</code></pre>
+<p>提供 <code>Fields</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfomethods方法"><code>TypeInfo::Methods</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;MethodInfo&gt;&amp; Methods() const noexcept</code></pre>
+<p>提供 <code>Methods</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfofindfield方法"><code>TypeInfo::FindField</code>（方法）</h4>
+<pre><code class="language-cpp">const FieldInfo* FindField(const char* fieldName) const noexcept</code></pre>
+<p>提供 <code>FindField</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>fieldName</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="typeinfofindmethod方法"><code>TypeInfo::FindMethod</code>（方法）</h4>
+<pre><code class="language-cpp">const MethodInfo* FindMethod(const char* methodName) const noexcept</code></pre>
+<p>提供 <code>FindMethod</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>methodName</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="typeinfoaddfield方法"><code>TypeInfo::AddField</code>（方法）</h4>
+<pre><code class="language-cpp">void AddField(const FieldInfo&amp; field)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>field</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfoaddmethod方法"><code>TypeInfo::AddMethod</code>（方法）</h4>
+<pre><code class="language-cpp">void AddMethod(const MethodInfo&amp; method)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>method</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfodescribe方法"><code>TypeInfo::Describe</code>（方法）</h4>
+<pre><code class="language-cpp">String Describe(const void* instance) const</code></pre>
+<p>把实例的全部字段拼成 "Type { Field=Value, ... }"</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-reflection-typeregistryh">ASL/Reflection/TypeRegistry.h</h2>
+<h4 id="reflector类型"><code>Reflector</code>（类型）</h4>
+<pre><code class="language-cpp">struct Reflector {</code></pre>
+<p>类型 <code>Reflector</code>：职责与用法见下列公开成员。</p>
+<h4 id="reflectorisreflected字段"><code>Reflector::IsReflected</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsReflected = false</code></pre>
+<p>标记该类型是否已登记（供 IsReflectedV 与 Field 的嵌套描述使用）</p>
+<h4 id="reflectorstaticname字段"><code>Reflector::StaticName</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr const char* StaticName = &quot;&quot;</code></pre>
+<p>保存 <code>StaticName</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="reflectordescribe方法"><code>Reflector::Describe</code>（方法）</h4>
+<pre><code class="language-cpp">static void Describe(TypeInfoBuilder&lt;T&gt;&amp; builder)</code></pre>
+<p>提供 <code>Describe</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="isreflectedv字段"><code>IsReflectedV</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr bool IsReflectedV = Reflector&lt;RemoveCvRef&lt;T&gt;&gt;::IsReflected</code></pre>
+<p>保存 <code>IsReflectedV</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="typeregistry类型"><code>TypeRegistry</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeRegistry {</code></pre>
+<p>类型 <code>TypeRegistry</code>：职责与用法见下列公开成员。</p>
+<h4 id="typeregistrytypeof方法"><code>TypeRegistry::TypeOf</code>（方法）</h4>
+<pre><code class="language-cpp">static const TypeInfo&amp; TypeOf()</code></pre>
+<p>取得（必要时构建）类型描述</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeregistryregister方法"><code>TypeRegistry::Register</code>（方法）</h4>
+<pre><code class="language-cpp">static void Register(const char* name)</code></pre>
+<p>按名字登记类型（幂等：重复登记同名类型只保留第一份）</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeregistryfind方法"><code>TypeRegistry::Find</code>（方法）</h4>
+<pre><code class="language-cpp">static const TypeInfo* Find(const char* name) noexcept</code></pre>
+<p>按名字查找</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeregistryfind方法"><code>TypeRegistry::Find</code>（方法）</h4>
+<pre><code class="language-cpp">static const TypeInfo* Find(std::string_view name) noexcept</code></pre>
+<p>提供 <code>Find</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="typeregistrycount方法"><code>TypeRegistry::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Count() noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="typeregistryat方法"><code>TypeRegistry::At</code>（方法）</h4>
+<pre><code class="language-cpp">static const TypeInfo&amp; At(SizeType index) noexcept</code></pre>
+<p>提供 <code>At</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeregistrynameat方法"><code>TypeRegistry::NameAt</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* NameAt(SizeType index) noexcept</code></pre>
+<p>提供 <code>NameAt</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>index</code>：从 0 开始的位置索引；越界行为见实现。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfobuilder类型"><code>TypeInfoBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeInfoBuilder {</code></pre>
+<p>类型 <code>TypeInfoBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="typeinfobuildertypeinfobuilder方法"><code>TypeInfoBuilder::TypeInfoBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TypeInfoBuilder(TypeInfo&amp; typeInfo) noexcept : target(typeInfo)</code></pre>
+<p>提供 <code>TypeInfoBuilder</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>typeInfo</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfobuilderfield方法"><code>TypeInfoBuilder::Field</code>（方法）</h4>
+<pre><code class="language-cpp">void Field(const char* name)</code></pre>
+<p>登记数据成员：builder.Field&lt;&amp;Person::Age&gt;("Age") 成员指针必须作为模板参数传入：字段访问器是"无捕获 lambda"， 只有编译期常量才能转换成普通函数指针（这样也不需要 offsetof 式的未定义行为）。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeinfobuildermethod方法"><code>TypeInfoBuilder::Method</code>（方法）</h4>
+<pre><code class="language-cpp">void Method(const char* name)</code></pre>
+<p>登记无参成员函数：builder.Method&lt;&amp;Person::Greet&gt;("Greet")</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="registrar类型"><code>Registrar</code>（类型）</h4>
+<pre><code class="language-cpp">struct Registrar {</code></pre>
+<p>静态注册哨兵：把"登记"这一步放到静态初始化阶段</p>
+<h4 id="registrarregistrar方法"><code>Registrar::Registrar</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Registrar(const char* name)</code></pre>
+<p>提供 <code>Registrar</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="objectinspector类型"><code>ObjectInspector</code>（类型）</h4>
+<pre><code class="language-cpp">class ObjectInspector {</code></pre>
+<p>类型 <code>ObjectInspector</code>：职责与用法见下列公开成员。</p>
+<h4 id="objectinspectordescribe方法"><code>ObjectInspector::Describe</code>（方法）</h4>
+<pre><code class="language-cpp">static String Describe(const T&amp; instance)</code></pre>
+<p>把对象按字段文本化，例如：Person { Name=Tom, Age=20 }</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="objectinspectortrygetfieldtext方法"><code>ObjectInspector::TryGetFieldText</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetFieldText(const T&amp; instance, const char* fieldName, String&amp; text)</code></pre>
+<p>按名字取字段并写入文本；字段不存在返回 false</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>参数 <code>fieldName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="objectinspectortryinvoke方法"><code>ObjectInspector::TryInvoke</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryInvoke(T&amp; instance, const char* methodName, String&amp; result)</code></pre>
+<p>按名字调用无参成员函数</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>参数 <code>methodName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-reflection-emit-assemblybuilderh">ASL/Reflection/Emit/AssemblyBuilder.h</h2>
+<h4 id="fieldbuilder类型"><code>FieldBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class FieldBuilder {</code></pre>
+<p>类型 <code>FieldBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="fieldbuilderfieldbuilder方法"><code>FieldBuilder::FieldBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">FieldBuilder(String name, String typeName, bool isStatic, bool isInitOnly) : fieldName(std::move(name)) , fieldType(std::move(typeName)) , staticField(isStatic) , initOnly(isInitOnly)</code></pre>
+<p>描述一个待生成的字段：字段名、字段类型的 ILAsm 文本、static / initonly 修饰。 只保存描述，不接触任何 IL 字节；真正输出发生在 <code>AssemblyBuilder::ToIlAsm</code> 遍历类型成员时。</p>
+<ul><li>参数 <code>name</code>：字段名，原样写入 <code>.field &lt;类型&gt; &lt;名字&gt;</code>，本类不校验其合法性。</li><li>参数 <code>typeName</code>：字段类型的 ILAsm 文本，如 <code>int32</code>、<code>string</code>、<code>class Demo.Person</code>；不做类型解析或补全。</li><li>参数 <code>isStatic</code>：true 生成静态字段（<code>static</code>），false 生成实例字段。</li><li>参数 <code>isInitOnly</code>：true 追加 <code>initonly</code> 修饰，语义近似 C# 的 readonly 字段。</li></ul>
+<h4 id="fieldbuildername方法"><code>FieldBuilder::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>字段名。</p>
+<ul><li>返回：构造时传入名字的常量引用，不复制、不做规范化。</li></ul>
+<h4 id="fieldbuilderfieldtype方法"><code>FieldBuilder::FieldType</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; FieldType() const noexcept</code></pre>
+<p>字段类型的 ILAsm 文本。</p>
+<ul><li>返回：与构造参数 <code>typeName</code> 完全一致的字符串引用，可能是空串（本类不校验）。</li></ul>
+<h4 id="fieldbuilderisstatic方法"><code>FieldBuilder::IsStatic</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsStatic() const noexcept</code></pre>
+<p>是否为静态字段。</p>
+<ul><li>返回：构造时 <code>isStatic</code> 的原值；未指定时为 false（实例字段）。</li></ul>
+<h4 id="fieldbuilderisinitonly方法"><code>FieldBuilder::IsInitOnly</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInitOnly() const noexcept</code></pre>
+<p>是否为只读字段。</p>
+<ul><li>返回：构造时 <code>isInitOnly</code> 的原值；未指定时为 false（可写）。</li></ul>
+<h4 id="fieldbuilderispublic方法"><code>FieldBuilder::IsPublic</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsPublic() const noexcept</code></pre>
+<p>字段可见性。</p>
+<ul><li>返回：true 输出 <code>public</code>，false 输出 <code>private</code>；默认 true。</li></ul>
+<h4 id="fieldbuildersetpublic方法"><code>FieldBuilder::SetPublic</code>（方法）</h4>
+<pre><code class="language-cpp">void SetPublic(bool value) noexcept</code></pre>
+<p>设置字段可见性；只影响之后调用 <code>ToIlAsm()</code> 的结果，已生成的文本不会回改。</p>
+<ul><li>参数 <code>value</code>：true 为 public，false 为 private（IL 只有这两种字段可见性）。</li></ul>
+<h4 id="parameterbuilder类型"><code>ParameterBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class ParameterBuilder {</code></pre>
+<p>类型 <code>ParameterBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="parameterbuilderparameterbuilder方法"><code>ParameterBuilder::ParameterBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">ParameterBuilder(String name, String typeName) : parameterName(std::move(name)) , parameterType(std::move(typeName))</code></pre>
+<p>登记方法的一个参数：参数名与参数类型的 ILAsm 文本。 类型只用于拼方法签名，参数名只用于 <code>.param</code> 声明；两者都不做语义校验。</p>
+<ul><li>参数 <code>name</code>：参数名，写入方法签名对应的 <code>.param</code> 声明；空串表示匿名参数。</li><li>参数 <code>typeName</code>：参数类型的 ILAsm 文本（如 <code>int32</code>、<code>string[]</code>），原样拼进签名。</li></ul>
+<h4 id="parameterbuildername方法"><code>ParameterBuilder::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>参数名。</p>
+<ul><li>返回：构造时传入名字的常量引用，可能为空串。</li></ul>
+<h4 id="parameterbuilderparametertype方法"><code>ParameterBuilder::ParameterType</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ParameterType() const noexcept</code></pre>
+<p>参数类型的 ILAsm 文本。</p>
+<ul><li>返回：构造时传入类型文本的常量引用，未做规范化。</li></ul>
+<h4 id="methodbuilder类型"><code>MethodBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class MethodBuilder {</code></pre>
+<p>类型 <code>MethodBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="methodbuildermethodbuilder方法"><code>MethodBuilder::MethodBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">MethodBuilder(String name, String returnType, bool isStatic) : methodName(std::move(name)) , returnTypeName(std::move(returnType)) , staticMethod(isStatic)</code></pre>
+<p>创建一个方法描述：方法名、返回类型的 ILAsm 文本、是否 static。 构造时立即按默认策略生成修饰符串（public + hidebysig + instance/static）， 之后每次 SetXxx 都会整体重建该串，顺序由 RebuildAttributes 固定，调用方无需关心。</p>
+<ul><li>参数 <code>name</code>：方法名，作为 <code>.method</code> 后的标识符输出；构造器也通过此参数传 <code>.ctor</code> / <code>.cctor</code>。</li><li>参数 <code>returnType</code>：返回类型的 ILAsm 文本，无返回值写 <code>void</code>；不做类型校验。</li><li>参数 <code>isStatic</code>：true 生成 <code>static</code> 方法，false 生成 <code>instance</code> 方法。</li></ul>
+<h4 id="methodbuildername方法"><code>MethodBuilder::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>方法名。</p>
+<ul><li>返回：构造时传入名字的常量引用，构造器名为 <code>.ctor</code> / <code>.cctor</code>。</li></ul>
+<h4 id="methodbuilderreturntype方法"><code>MethodBuilder::ReturnType</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ReturnType() const noexcept</code></pre>
+<p>返回类型的 ILAsm 文本。</p>
+<ul><li>返回：构造时传入的返回类型文本；无返回值时为 <code>void</code>。</li></ul>
+<h4 id="methodbuilderisstatic方法"><code>MethodBuilder::IsStatic</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsStatic() const noexcept</code></pre>
+<p>是否为静态方法。</p>
+<ul><li>返回：构造时 <code>isStatic</code> 的原值；false 表示实例方法（输出 <code>instance</code>）。</li></ul>
+<h4 id="methodbuildersetpublic方法"><code>MethodBuilder::SetPublic</code>（方法）</h4>
+<pre><code class="language-cpp">void SetPublic(bool value) noexcept</code></pre>
+<p>设置可见性（public / private）并立即重建修饰符串。</p>
+<ul><li>参数 <code>value</code>：true 输出 <code>public</code>，false 输出 <code>private</code>；默认 true。</li></ul>
+<h4 id="methodbuildersetvirtual方法"><code>MethodBuilder::SetVirtual</code>（方法）</h4>
+<pre><code class="language-cpp">void SetVirtual(bool value) noexcept</code></pre>
+<p>设置 virtual 修饰，用于可被子类重写的方法。</p>
+<ul><li>参数 <code>value</code>：true 追加 <code>virtual</code>；false 时实例方法回到 <code>instance</code>。对静态方法无效——静态方法恒输出 <code>static</code>。</li></ul>
+<h4 id="methodbuildersethidebysig方法"><code>MethodBuilder::SetHideBySig</code>（方法）</h4>
+<pre><code class="language-cpp">void SetHideBySig(bool value) noexcept</code></pre>
+<p>设置 hidebysig：按签名（而非仅按名字）隐藏基类同名方法，C# 编译器默认开启。</p>
+<ul><li>参数 <code>value</code>：true（默认）输出 <code>hidebysig</code>；false 表示按名字隐藏，仅用于兼容旧编译器产物。</li></ul>
+<h4 id="methodbuildersetspecialname方法"><code>MethodBuilder::SetSpecialName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSpecialName(bool value) noexcept</code></pre>
+<p>设置 specialname：标记编译器生成、源码里不可直接书写的成员（构造器、属性访问器、运算符重载）。</p>
+<ul><li>参数 <code>value</code>：true 追加 <code>specialname</code>；默认 false。DefineConstructor 会自动置 true。</li></ul>
+<h4 id="methodbuilderattributes方法"><code>MethodBuilder::Attributes</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Attributes() const noexcept</code></pre>
+<p>当前修饰符串，形如 <code>public hidebysig instance</code>（注意末尾保留一个空格）。</p>
+<ul><li>返回：内部缓存字符串的常量引用；每次 SetXxx 都会重写内容，引用本身仍有效。</li><li>说明：写出端会先裁掉尾部空格再拼 <code>.method</code> 与签名，因此这里不需要为格式额外处理。</li></ul>
+<h4 id="methodbuilderdefineparameter方法"><code>MethodBuilder::DefineParameter</code>（方法）</h4>
+<pre><code class="language-cpp">ParameterBuilder&amp; DefineParameter(const String&amp; name, const String&amp; typeName)</code></pre>
+<p>追加一个参数并返回其引用；调用顺序即 IL 的参数槽位顺序（0 号是实例方法的 this）。</p>
+<ul><li>参数 <code>name</code>：参数名，写入 <code>.param</code> 声明；可为空串表示匿名参数。</li><li>参数 <code>typeName</code>：参数类型的 ILAsm 文本，拼进方法签名；不做校验。</li><li>返回：容器内新元素的引用。容器扩容会重新分配，因此只能即取即用，不要长期保存。</li><li>说明：均摊 O(1)；不做重名检查，同名参数会被原样输出，交给 ilasm 报错。</li></ul>
+<h4 id="methodbuilderparameters方法"><code>MethodBuilder::Parameters</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;ParameterBuilder&gt;&amp; Parameters() const noexcept</code></pre>
+<p>已登记的参数列表（按声明顺序）。</p>
+<ul><li>返回：内部列表的常量引用；长度等于签名中的参数个数，空方法返回空列表。</li></ul>
+<h4 id="methodbuildergetilgenerator方法"><code>MethodBuilder::GetILGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">ILGenerator&amp; GetILGenerator() noexcept</code></pre>
+<p>取本方法的 IL 生成器，用于继续 Emit 指令、声明局部变量。</p>
+<ul><li>返回：内部 ILGenerator 的可变引用，生命周期与 MethodBuilder 相同。</li><li>说明：每个方法各有一个独立生成器；重复调用返回同一个对象，不会重置已发出的指令。</li></ul>
+<h4 id="methodbuildergetilgenerator方法"><code>MethodBuilder::GetILGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">const ILGenerator&amp; GetILGenerator() const noexcept</code></pre>
+<p>只读访问本方法的 IL 生成器，供反汇编与 <code>.maxstack</code> 估算使用。</p>
+<ul><li>返回：内部 ILGenerator 的常量引用。</li></ul>
+<h4 id="methodbuildersignature方法"><code>MethodBuilder::Signature</code>（方法）</h4>
+<pre><code class="language-cpp">String Signature() const</code></pre>
+<p>方法签名文本：int32 Add(int32 a, int32 b)</p>
+<ul><li>返回：形如 <code>返回类型 方法名(参数类型, ...)</code> 的 ILAsm 签名；参数只写类型，不写参数名。</li><li>说明：每次调用都重新拼接字符串，复杂度 O(参数个数)。参数名通过 <code>.param</code> 单独声明，不体现在此处。</li></ul>
+<h4 id="typebuilder类型"><code>TypeBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeBuilder {</code></pre>
+<p>类型 <code>TypeBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="typebuildertypebuilder方法"><code>TypeBuilder::TypeBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">TypeBuilder(String name, String baseType, bool isPublic) : typeName(std::move(name)) , baseTypeName(std::move(baseType)) , publicType(isPublic)</code></pre>
+<p>描述一个待生成的类型：全名、基类、可见性。字段与方法通过 DefineField / DefineMethod 追加。 只登记不分配元数据，类型真正成文在 <code>AssemblyBuilder::ToIlAsm</code> 阶段。</p>
+<ul><li>参数 <code>name</code>：类型全名，含命名空间（如 <code>Demo.Person</code>）；原样写入 <code>.class</code>，本类不拆分命名空间。</li><li>参数 <code>baseType</code>：基类的 ILAsm 文本；接口或无需基类时可传空串，输出端会省略 <code>extends</code>。</li><li>参数 <code>isPublic</code>：true 生成 <code>public</code> 类型，false 生成 <code>private</code>（仅模块内可见）。</li></ul>
+<h4 id="typebuildername方法"><code>TypeBuilder::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>类型全名（已含命名空间）。</p>
+<ul><li>返回：构造时传入名字的常量引用。</li></ul>
+<h4 id="typebuilderbasetype方法"><code>TypeBuilder::BaseType</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; BaseType() const noexcept</code></pre>
+<p>基类的 ILAsm 文本。</p>
+<ul><li>返回：构造时传入的基类文本；可能为空串（接口或显式声明无基类）。</li></ul>
+<h4 id="typebuilderispublic方法"><code>TypeBuilder::IsPublic</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsPublic() const noexcept</code></pre>
+<p>类型可见性。</p>
+<ul><li>返回：true 为 public，false 为 private；默认 true。</li></ul>
+<h4 id="typebuilderisinterface方法"><code>TypeBuilder::IsInterface</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInterface() const noexcept</code></pre>
+<p>是否为接口。</p>
+<ul><li>返回：true 时输出 <code>interface</code>，并省略 <code>extends</code> 与 <code>beforefieldinit</code>；默认 false。</li></ul>
+<h4 id="typebuilderisabstract方法"><code>TypeBuilder::IsAbstract</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAbstract() const noexcept</code></pre>
+<p>是否为抽象类型。</p>
+<ul><li>返回：true 时在类型头输出 <code>abstract</code>；默认 false。</li></ul>
+<h4 id="typebuilderissealed方法"><code>TypeBuilder::IsSealed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSealed() const noexcept</code></pre>
+<p>是否为密封类型。</p>
+<ul><li>返回：true 时在类型头输出 <code>sealed</code>；默认 false。</li></ul>
+<h4 id="typebuildersetinterface方法"><code>TypeBuilder::SetInterface</code>（方法）</h4>
+<pre><code class="language-cpp">void SetInterface(bool value) noexcept</code></pre>
+<p>标记为接口类型；影响 <code>.class</code> 头修饰符（输出 interface）以及是否输出基类。</p>
+<ul><li>参数 <code>value</code>：true 表示接口；默认 false。与 SetAbstract 无关，接口的 abstract 需另行设置。</li></ul>
+<h4 id="typebuildersetsealed方法"><code>TypeBuilder::SetSealed</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSealed(bool value) noexcept</code></pre>
+<p>标记为密封类型（不可被继承）。</p>
+<ul><li>参数 <code>value</code>：true 追加 <code>sealed</code>；默认 false。</li></ul>
+<h4 id="typebuildersetabstract方法"><code>TypeBuilder::SetAbstract</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAbstract(bool value) noexcept</code></pre>
+<p>标记为抽象类型（不可实例化）。</p>
+<ul><li>参数 <code>value</code>：true 追加 <code>abstract</code>；默认 false。</li></ul>
+<h4 id="typebuilderdefinefield方法"><code>TypeBuilder::DefineField</code>（方法）</h4>
+<pre><code class="language-cpp">FieldBuilder&amp; DefineField(const String&amp; name, const String&amp; fieldTypeName, bool isStatic = false, bool isInitOnly = false)</code></pre>
+<p>追加一个字段并返回其引用；字段顺序即 <code>.class</code> 块中的输出顺序。</p>
+<ul><li>参数 <code>name</code>：字段名，原样输出，不校验合法性。</li><li>参数 <code>fieldTypeName</code>：字段类型的 ILAsm 文本，如 <code>int32</code>；不做解析。</li><li>参数 <code>isStatic</code>：true 生成静态字段；默认 false。</li><li>参数 <code>isInitOnly</code>：true 追加 <code>initonly</code>；默认 false。</li><li>返回：容器内新字段的引用；容器扩容会使它失效，应即取即用。</li></ul>
+<h4 id="typebuilderdefinemethod方法"><code>TypeBuilder::DefineMethod</code>（方法）</h4>
+<pre><code class="language-cpp">MethodBuilder&amp; DefineMethod(const String&amp; name, const String&amp; returnType, bool isStatic = false)</code></pre>
+<p>追加一个方法并返回其引用，随后可链式设置修饰符、参数并写入 IL。</p>
+<ul><li>参数 <code>name</code>：方法名，原样写入 <code>.method</code> 行；不检查同类中是否重名。</li><li>参数 <code>returnType</code>：返回类型的 ILAsm 文本，无返回值写 <code>void</code>。</li><li>参数 <code>isStatic</code>：true 生成静态方法；默认 false（实例方法）。</li><li>返回：容器内新方法的引用；容器扩容后失效，应即取即用。</li></ul>
+<h4 id="typebuilderdefineconstructor方法"><code>TypeBuilder::DefineConstructor</code>（方法）</h4>
+<pre><code class="language-cpp">MethodBuilder&amp; DefineConstructor(const String&amp; declaringTypeName, bool isStatic = false)</code></pre>
+<p>追加一个构造器并返回其引用：isStatic 为 true 生成类型初始化器 <code>.cctor</code>， 否则生成实例构造器 <code>.ctor</code>；两者都自动置 <code>specialname</code>，返回类型固定 <code>void</code>。</p>
+<ul><li>参数 <code>declaringTypeName</code>：声明类型名。当前实现只做保留（不写入输出），为贴近 .NET 的 DefineConstructor 形状。</li><li>参数 <code>isStatic</code>：true 生成静态构造器（<code>.cctor</code>）；false 生成实例构造器（<code>.ctor</code>）。</li><li>返回：容器内新构造器的引用；容器扩容后失效，应即取即用。</li><li>说明：不检查是否重复定义构造器；参数需自行 DefineParameter 追加（this 不计入参数表）。</li></ul>
+<h4 id="typebuilderfields方法"><code>TypeBuilder::Fields</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;FieldBuilder&gt;&amp; Fields() noexcept</code></pre>
+<p>字段表（声明顺序）。</p>
+<ul><li>返回：内部列表的可变引用；可直接增删（例如清空后重新定义字段）。</li></ul>
+<h4 id="typebuildermethods方法"><code>TypeBuilder::Methods</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MethodBuilder&gt;&amp; Methods() noexcept</code></pre>
+<p>方法表（声明顺序，构造器与类型初始化器也在其中）。</p>
+<ul><li>返回：内部列表的可变引用。</li></ul>
+<h4 id="typebuilderfields方法"><code>TypeBuilder::Fields</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;FieldBuilder&gt;&amp; Fields() const noexcept</code></pre>
+<p>字段表的只读视图，供 <code>ToIlAsm()</code> 等 const 路径遍历。</p>
+<ul><li>返回：内部列表的常量引用。</li></ul>
+<h4 id="typebuildermethods方法"><code>TypeBuilder::Methods</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;MethodBuilder&gt;&amp; Methods() const noexcept</code></pre>
+<p>方法表的只读视图。</p>
+<ul><li>返回：内部列表的常量引用。</li></ul>
+<h4 id="typebuilderfullname方法"><code>TypeBuilder::FullName</code>（方法）</h4>
+<pre><code class="language-cpp">String FullName() const</code></pre>
+<p>类型全名：命名空间已包含在 typeName 里（如 "Demo.Person"）</p>
+<ul><li>返回：与 <code>Name()</code> 内容相同的字符串，但按值返回（每次调用都会复制一份）。</li></ul>
+<h4 id="modulebuilder类型"><code>ModuleBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class ModuleBuilder {</code></pre>
+<p>类型 <code>ModuleBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="modulebuildermodulebuilder方法"><code>ModuleBuilder::ModuleBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ModuleBuilder(String name) : moduleName(std::move(name))</code></pre>
+<p>创建模块描述；模块名通常带扩展名（如 <code>Demo.dll</code>），会原样写入 <code>.module</code> 行。</p>
+<ul><li>参数 <code>name</code>：模块名；不做路径、扩展名或合法性校验。</li></ul>
+<h4 id="modulebuildername方法"><code>ModuleBuilder::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>模块名。</p>
+<ul><li>返回：构造时传入名字的常量引用。</li></ul>
+<h4 id="modulebuilderdefinetype方法"><code>ModuleBuilder::DefineType</code>（方法）</h4>
+<pre><code class="language-cpp">TypeBuilder&amp; DefineType(const String&amp; fullName, const String&amp; baseType = String(&quot;System.Object&quot;), bool isPublic = true)</code></pre>
+<p>在模块内追加一个类型并返回其引用；不做同名去重，重复定义会输出两个 <code>.class</code>。</p>
+<ul><li>参数 <code>fullName</code>：类型全名，含命名空间（如 <code>Demo.Person</code>），原样输出。</li><li>参数 <code>baseType</code>：基类的 ILAsm 文本；默认 <code>System.Object</code>，接口可传空串。</li><li>参数 <code>isPublic</code>：true 生成 public 类型；默认 true。</li><li>返回：容器内新类型的引用；容器扩容后失效，应即取即用。</li></ul>
+<h4 id="modulebuildertypes方法"><code>ModuleBuilder::Types</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;TypeBuilder&gt;&amp; Types() noexcept</code></pre>
+<p>类型表（定义顺序）。</p>
+<ul><li>返回：内部列表的可变引用。</li></ul>
+<h4 id="modulebuildertypes方法"><code>ModuleBuilder::Types</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;TypeBuilder&gt;&amp; Types() const noexcept</code></pre>
+<p>类型表的只读视图。</p>
+<ul><li>返回：内部列表的常量引用。</li></ul>
+<h4 id="modulebuilderfindtype方法"><code>ModuleBuilder::FindType</code>（方法）</h4>
+<pre><code class="language-cpp">TypeBuilder* FindType(const String&amp; fullName)</code></pre>
+<p>按全名线性查找已定义的类型。</p>
+<ul><li>参数 <code>fullName</code>：要查找的类型全名，需与 DefineType 传入的字符串逐字符一致（区分大小写）。</li><li>返回：找到时返回指向内部元素的指针（容器扩容后失效）；未找到返回 nullptr。</li><li>说明：复杂度 O(n)，且只做精确匹配——不支持命名空间缩写、别名或忽略大小写。</li></ul>
+<h4 id="assemblybuilder类型"><code>AssemblyBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class AssemblyBuilder {</code></pre>
+<p>类型 <code>AssemblyBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="assemblybuilderassemblybuilder方法"><code>AssemblyBuilder::AssemblyBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">AssemblyBuilder(String name, Int32 major = 1, Int32 minor = 0, Int32 build = 0, Int32 revision = 0) : assemblyName(std::move(name)) , versionMajor(major) , versionMinor(minor) , versionBuild(build) , versionRevision(revision)</code></pre>
+<p>创建程序集描述，并立即把版本号格式化为 <code>主:次:构建:修订</code> 文本（供 <code>.ver</code> 指令使用）。 只登记名称与版本；模块通过 DefineDynamicModule 追加，类型与方法在模块/类型上继续定义。</p>
+<ul><li>参数 <code>name</code>：程序集名，原样写入 <code>.assembly</code> 行；不校验标识符合法性。</li><li>参数 <code>major</code>：主版本号，默认 1；负数会原样输出（ilasm 会拒绝）。</li><li>参数 <code>minor</code>：次版本号，默认 0。</li><li>参数 <code>build</code>：内部版本号，默认 0。</li><li>参数 <code>revision</code>：修订号，默认 0。</li><li>说明：与 .NET 不同，这里没有强名称、公钥令牌、Culture 信息，因此输出的是最简 <code>.assembly</code> 头。</li></ul>
+<h4 id="assemblybuildername方法"><code>AssemblyBuilder::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>程序集名。</p>
+<ul><li>返回：构造时传入名字的常量引用。</li></ul>
+<h4 id="assemblybuilderversion方法"><code>AssemblyBuilder::Version</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Version() const noexcept</code></pre>
+<p>版本号文本。</p>
+<ul><li>返回：形如 <code>1:0:0:0</code> 的字符串引用；构造时生成一次，之后不再变化。</li></ul>
+<h4 id="assemblybuilderdefinedynamicmodule方法"><code>AssemblyBuilder::DefineDynamicModule</code>（方法）</h4>
+<pre><code class="language-cpp">ModuleBuilder&amp; DefineDynamicModule(const String&amp; moduleName)</code></pre>
+<p>追加一个动态模块并返回其引用；一个程序集可含多个模块，输出时按追加顺序排列。</p>
+<ul><li>参数 <code>moduleName</code>：模块名，原样写入 <code>.module</code> 行，通常为文件名（如 <code>Demo.dll</code>）。</li><li>返回：容器内新模块的引用；容器扩容后失效，应即取即用。</li></ul>
+<h4 id="assemblybuildermodules方法"><code>AssemblyBuilder::Modules</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ModuleBuilder&gt;&amp; Modules() noexcept</code></pre>
+<p>模块表（追加顺序）。</p>
+<ul><li>返回：内部列表的可变引用。</li></ul>
+<h4 id="assemblybuildermodules方法"><code>AssemblyBuilder::Modules</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;ModuleBuilder&gt;&amp; Modules() const noexcept</code></pre>
+<p>模块表的只读视图。</p>
+<ul><li>返回：内部列表的常量引用。</li></ul>
+<h4 id="assemblybuildertoilasm方法"><code>AssemblyBuilder::ToIlAsm</code>（方法）</h4>
+<pre><code class="language-cpp">String ToIlAsm() const</code></pre>
+<p>把整个对象模型序列化成 ILAsm 源文本：先输出 <code>.assembly</code> 与 <code>.ver</code>， 再逐模块输出 <code>.module</code>，逐类型输出 <code>.class</code> 块（字段、方法、<code>.locals init</code>、<code>.maxstack</code>、指令体）。</p>
+<ul><li>返回：完整的 ILAsm 文本，行尾用 <code>\n</code>，可直接保存为 .il 交给 ilasm 汇编成 PE。</li><li>说明：纯字符串拼接：不加锁、不抛异常，也不校验模型自洽性（重复类型名、悬空的成员引用都会原样输出，由 ilasm 报错）。 复杂度与"类型数 × 成员数 + 指令字节数"成正比；每次调用都重新生成全文。</li></ul>
+<h4 id="assemblybuildersaveilasm方法"><code>AssemblyBuilder::SaveIlAsm</code>（方法）</h4>
+<pre><code class="language-cpp">bool SaveIlAsm(const String&amp; path) const</code></pre>
+<p>把 ToIlAsm() 的结果写入文本文件（覆盖写，不追加）。</p>
+<ul><li>参数 <code>path</code>：目标文件路径；父目录必须已存在，本函数不会创建目录。</li><li>返回：true 表示写入成功；目录缺失、无权限或磁盘错误时返回 false（不抛异常）。</li><li>说明：等价于 <code>IO::File::WriteAllText(path, ToIlAsm())</code>，因此每次调用都会重新生成全文。</li></ul>
+<h2 id="asl-reflection-emit-ilgeneratorh">ASL/Reflection/Emit/ILGenerator.h</h2>
+<h4 id="operandtype类型"><code>OperandType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class OperandType : UInt8 {</code></pre>
+<p>类型 <code>OperandType</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="int8枚举值"><code>Int8</code>（枚举值）</h4>
+<pre><code class="language-cpp">Int8</code></pre>
+<p>枚举值 <code>Int8</code>。</p>
+<h4 id="int16枚举值"><code>Int16</code>（枚举值）</h4>
+<pre><code class="language-cpp">Int16</code></pre>
+<p>枚举值 <code>Int16</code>。</p>
+<h4 id="int32枚举值"><code>Int32</code>（枚举值）</h4>
+<pre><code class="language-cpp">Int32</code></pre>
+<p>枚举值 <code>Int32</code>。</p>
+<h4 id="int64枚举值"><code>Int64</code>（枚举值）</h4>
+<pre><code class="language-cpp">Int64</code></pre>
+<p>枚举值 <code>Int64</code>。</p>
+<h4 id="float32枚举值"><code>Float32</code>（枚举值）</h4>
+<pre><code class="language-cpp">Float32</code></pre>
+<p>枚举值 <code>Float32</code>。</p>
+<h4 id="float64枚举值"><code>Float64</code>（枚举值）</h4>
+<pre><code class="language-cpp">Float64</code></pre>
+<p>枚举值 <code>Float64</code>。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String</code></pre>
+<p>枚举值 <code>String</code>。</p>
+<h4 id="type枚举值"><code>Type</code>（枚举值）</h4>
+<pre><code class="language-cpp">Type</code></pre>
+<p>枚举值 <code>Type</code>。</p>
+<h4 id="field枚举值"><code>Field</code>（枚举值）</h4>
+<pre><code class="language-cpp">Field</code></pre>
+<p>枚举值 <code>Field</code>。</p>
+<h4 id="method枚举值"><code>Method</code>（枚举值）</h4>
+<pre><code class="language-cpp">Method</code></pre>
+<p>枚举值 <code>Method</code>。</p>
+<h4 id="signature枚举值"><code>Signature</code>（枚举值）</h4>
+<pre><code class="language-cpp">Signature</code></pre>
+<p>枚举值 <code>Signature</code>。</p>
+<h4 id="label枚举值"><code>Label</code>（枚举值）</h4>
+<pre><code class="language-cpp">Label</code></pre>
+<p>枚举值 <code>Label</code>。</p>
+<h4 id="switch枚举值"><code>Switch</code>（枚举值）</h4>
+<pre><code class="language-cpp">Switch</code></pre>
+<p>枚举值 <code>Switch</code>。</p>
+<h4 id="opcode类型"><code>OpCode</code>（类型）</h4>
+<pre><code class="language-cpp">struct OpCode {</code></pre>
+<p>类型 <code>OpCode</code>：职责与用法见下列公开成员。</p>
+<h4 id="opcodename字段"><code>OpCode::name</code>（字段）</h4>
+<pre><code class="language-cpp">const char* name = &quot;&quot;</code></pre>
+<p>指令助记符，如 <code>ldarg.0</code>、<code>callvirt</code>；用于反汇编和诊断，本身不参与字节编码。</p>
+<h4 id="opcodevalue字段"><code>OpCode::value</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 value = 0; // 单字节时高字节为 0；0xFE 前缀时高字节为 0xFE</code></pre>
+<p>字段 <code>value</code>：保存所属类型的状态。</p>
+<h4 id="opcodeoperand字段"><code>OpCode::operand</code>（字段）</h4>
+<pre><code class="language-cpp">OperandType operand = OperandType::None</code></pre>
+<p>操作数种类，决定发射时必须选用哪个 <code>Emit</code> 重载；<code>None</code> 表示指令码后不跟任何字节。</p>
+<h4 id="opcodestackbehaviourpop字段"><code>OpCode::stackBehaviourPop</code>（字段）</h4>
+<pre><code class="language-cpp">Int8 stackBehaviourPop = 0; // 负数表示可变（-1 不精确统计）</code></pre>
+<p>字段 <code>stackBehaviourPop</code>：保存所属类型的状态。</p>
+<h4 id="opcodestackbehaviourpush字段"><code>OpCode::stackBehaviourPush</code>（字段）</h4>
+<pre><code class="language-cpp">Int8 stackBehaviourPush</code></pre>
+<p>该指令向求值栈压入的槽数；负数表示随方法签名而变，栈深统计时不精确处理。</p>
+<h4 id="opcodeistwobyte方法"><code>OpCode::IsTwoByte</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsTwoByte() const noexcept</code></pre>
+<p>判断是否为 0xFE 前缀的双字节指令，决定编码时是否先写一个前缀字节。</p>
+<ul><li>返回：高 8 位等于 0xFE 时返回 <code>true</code>；单字节指令返回 <code>false</code>。</li></ul>
+<h4 id="opcoderaw方法"><code>OpCode::Raw</code>（方法）</h4>
+<pre><code class="language-cpp">UInt16 Raw() const noexcept</code></pre>
+<p>取未经拆分的原始指令码，用于直接编码和查表比较。</p>
+<ul><li>返回：返回 16 位原值：单字节指令仅低 8 位有效，双字节指令形如 <code>0xFE00 | opcode</code>。</li></ul>
+<h4 id="makeopcode方法"><code>MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr OpCode MakeOpCode(const char* name, UInt16 value, OperandType operand, Int8 pop = 0, Int8 push = 0) noexcept</code></pre>
+<p>命名空间级的构造辅助（类内静态成员初始化时不能用同类成员函数的默认参数）</p>
+<h4 id="opcodes类型"><code>OpCodes</code>（类型）</h4>
+<pre><code class="language-cpp">class OpCodes {</code></pre>
+<p>类型 <code>OpCodes</code>：职责与用法见下列公开成员。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Nop = MakeOpCode(&quot;nop&quot;, 0x00, OperandType::None)</code></pre>
+<p>空操作：不改变求值栈、无操作数；常用作分支目标占位或调试锚点。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Break = MakeOpCode(&quot;break&quot;, 0x01, OperandType::None)</code></pre>
+<p>断点指令：提示调试器在此中断，无操作数且对栈无影响；正常执行时等同空操作。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ret = MakeOpCode(&quot;ret&quot;, 0x2A, OperandType::None, -1, 0)</code></pre>
+<p>从当前方法返回：弹出数量由返回类型决定的返回值（void 时为零），方法体末尾应发射它。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Throw = MakeOpCode(&quot;throw&quot;, 0x7A, OperandType::None, 1, 0)</code></pre>
+<p>弹出栈顶异常对象并抛出；只负责发射指令，异常表需由写出端另行构建。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Rethrow = MakeOpCode(&quot;rethrow&quot;, 0xFE1A, OperandType::None)</code></pre>
+<p>重新抛出当前正在处理的异常：双字节指令，语义上要求处于 catch 块内，本库不建模异常块结构。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarg_0 = MakeOpCode(&quot;ldarg.0&quot;, 0x02, OperandType::None, 0, 1)</code></pre>
+<p>把第 0 个参数压入求值栈的紧凑形式，索引编码在指令码里，无后续操作数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarg_1 = MakeOpCode(&quot;ldarg.1&quot;, 0x03, OperandType::None, 0, 1)</code></pre>
+<p>把第 1 个参数压入求值栈的紧凑形式，适用于实例方法时对应第一个显式形参。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarg_2 = MakeOpCode(&quot;ldarg.2&quot;, 0x04, OperandType::None, 0, 1)</code></pre>
+<p>把第 2 个参数压入求值栈的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarg_3 = MakeOpCode(&quot;ldarg.3&quot;, 0x05, OperandType::None, 0, 1)</code></pre>
+<p>把第 3 个参数压入求值栈的紧凑形式；索引更大的参数需改用 <code>Ldarg_S</code> 或 <code>Ldarg</code>。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarg_S = MakeOpCode(&quot;ldarg.s&quot;, 0x0E, OperandType::Int8, 0, 1)</code></pre>
+<p>以 1 字节无符号索引加载参数，索引作为 Int32 操作数传给 <code>Emit</code>，可寻址 0 至 255。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarg = MakeOpCode(&quot;ldarg&quot;, 0xFE09, OperandType::Int16, 0, 1)</code></pre>
+<p>以 2 字节无符号索引加载参数的双字节指令，用于参数序号超过短形式范围的情形。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarga_S = MakeOpCode(&quot;ldarga.s&quot;, 0x0F, OperandType::Int8, 0, 1)</code></pre>
+<p>取参数的地址并压栈（1 字节索引），供按引用传递或改写参数使用。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldarga = MakeOpCode(&quot;ldarga&quot;, 0xFE0A, OperandType::Int16, 0, 1)</code></pre>
+<p>取参数的地址并压栈（2 字节索引），双字节指令版本。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Starg_S = MakeOpCode(&quot;starg.s&quot;, 0x10, OperandType::Int8, 1, 0)</code></pre>
+<p>弹出栈顶值写入 1 字节索引指定的参数；索引超出 0 至 255 时应换用 <code>Starg</code>。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Starg = MakeOpCode(&quot;starg&quot;, 0xFE0B, OperandType::Int16, 1, 0)</code></pre>
+<p>弹出栈顶值写入 2 字节索引指定的参数，双字节指令版本。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloc_0 = MakeOpCode(&quot;ldloc.0&quot;, 0x06, OperandType::None, 0, 1)</code></pre>
+<p>加载第 0 个局部变量的紧凑形式；槽位由 <code>DeclareLocal</code> 返回的 index 指定，无操作数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloc_1 = MakeOpCode(&quot;ldloc.1&quot;, 0x07, OperandType::None, 0, 1)</code></pre>
+<p>加载第 1 个局部变量的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloc_2 = MakeOpCode(&quot;ldloc.2&quot;, 0x08, OperandType::None, 0, 1)</code></pre>
+<p>加载第 2 个局部变量的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloc_3 = MakeOpCode(&quot;ldloc.3&quot;, 0x09, OperandType::None, 0, 1)</code></pre>
+<p>加载第 3 个局部变量的紧凑形式；更大的槽位需用带索引的操作数版本。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloc_S = MakeOpCode(&quot;ldloc.s&quot;, 0x11, OperandType::Int8, 0, 1)</code></pre>
+<p>以 1 字节索引加载局部变量，索引由 Int32 操作数传入，范围是 0 至 255。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloc = MakeOpCode(&quot;ldloc&quot;, 0xFE0C, OperandType::Int16, 0, 1)</code></pre>
+<p>以 2 字节索引加载局部变量的双字节指令，配合槽位大于 255 的局部变量。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloca_S = MakeOpCode(&quot;ldloca.s&quot;, 0x12, OperandType::Int8, 0, 1)</code></pre>
+<p>取局部变量的地址（1 字节索引）并压栈，常用于 <code>Initobj</code> 或按引用调用。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldloca = MakeOpCode(&quot;ldloca&quot;, 0xFE0D, OperandType::Int16, 0, 1)</code></pre>
+<p>取局部变量的地址（2 字节索引）并压栈，双字节指令版本。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stloc_0 = MakeOpCode(&quot;stloc.0&quot;, 0x0A, OperandType::None, 1, 0)</code></pre>
+<p>弹出栈顶值存入第 0 个局部变量的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stloc_1 = MakeOpCode(&quot;stloc.1&quot;, 0x0B, OperandType::None, 1, 0)</code></pre>
+<p>弹出栈顶值存入第 1 个局部变量的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stloc_2 = MakeOpCode(&quot;stloc.2&quot;, 0x0C, OperandType::None, 1, 0)</code></pre>
+<p>弹出栈顶值存入第 2 个局部变量的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stloc_3 = MakeOpCode(&quot;stloc.3&quot;, 0x0D, OperandType::None, 1, 0)</code></pre>
+<p>弹出栈顶值存入第 3 个局部变量的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stloc_S = MakeOpCode(&quot;stloc.s&quot;, 0x13, OperandType::Int8, 1, 0)</code></pre>
+<p>弹出栈顶值存入 1 字节索引指定的局部变量；索引应落在 0 至 255。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stloc = MakeOpCode(&quot;stloc&quot;, 0xFE0E, OperandType::Int16, 1, 0)</code></pre>
+<p>弹出栈顶值存入 2 字节索引指定的局部变量，双字节指令版本。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldnull = MakeOpCode(&quot;ldnull&quot;, 0x14, OperandType::None, 0, 1)</code></pre>
+<p>把空对象引用压入求值栈，无操作数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_M1 = MakeOpCode(&quot;ldc.i4.m1&quot;, 0x15, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 -1 压栈的紧凑形式，值直接编码在指令码中。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_0 = MakeOpCode(&quot;ldc.i4.0&quot;, 0x16, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 0 压栈的紧凑形式；常用作布尔 false 或默认整数值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_1 = MakeOpCode(&quot;ldc.i4.1&quot;, 0x17, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 1 压栈的紧凑形式；常用作布尔 true 或自增步长。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_2 = MakeOpCode(&quot;ldc.i4.2&quot;, 0x18, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 2 压栈的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_3 = MakeOpCode(&quot;ldc.i4.3&quot;, 0x19, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 3 压栈的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_4 = MakeOpCode(&quot;ldc.i4.4&quot;, 0x1A, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 4 压栈的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_5 = MakeOpCode(&quot;ldc.i4.5&quot;, 0x1B, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 5 压栈的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_6 = MakeOpCode(&quot;ldc.i4.6&quot;, 0x1C, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 6 压栈的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_7 = MakeOpCode(&quot;ldc.i4.7&quot;, 0x1D, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 7 压栈的紧凑形式。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_8 = MakeOpCode(&quot;ldc.i4.8&quot;, 0x1E, OperandType::None, 0, 1)</code></pre>
+<p>把 int32 常量 8 压栈的紧凑形式；超出 0 至 8 的值应改用短形式或完整立即数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4_S = MakeOpCode(&quot;ldc.i4.s&quot;, 0x1F, OperandType::Int8, 0, 1)</code></pre>
+<p>以 1 字节有符号立即数把 int32 压栈，运算前符号扩展到 32 位，取值范围 -128 至 127。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I4 = MakeOpCode(&quot;ldc.i4&quot;, 0x20, OperandType::Int32, 0, 1)</code></pre>
+<p>以 4 字节立即数把 int32 压栈，通过 <code>Emit</code> 的 Int32 重载传入。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_I8 = MakeOpCode(&quot;ldc.i8&quot;, 0x21, OperandType::Int64, 0, 1)</code></pre>
+<p>以 8 字节立即数把 int64 压栈，必须选用 <code>Emit</code> 的 Int64 重载以避免截断。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_R4 = MakeOpCode(&quot;ldc.r4&quot;, 0x22, OperandType::Float32, 0, 1)</code></pre>
+<p>把 IEEE 754 单精度常量压栈，双精度实参按位截断为 4 字节后写出。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldc_R8 = MakeOpCode(&quot;ldc.r8&quot;, 0x23, OperandType::Float64, 0, 1)</code></pre>
+<p>把 IEEE 754 双精度常量压栈，按 8 字节小端原样写出。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldstr = MakeOpCode(&quot;ldstr&quot;, 0x72, OperandType::String, 0, 1)</code></pre>
+<p>把字符串常量压栈；4 字节操作数是 #US 堆 token 的占位值，由程序集写出端回填。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Dup = MakeOpCode(&quot;dup&quot;, 0x25, OperandType::None, 1, 2)</code></pre>
+<p>复制栈顶元素并再次压栈，栈深净增 1；无操作数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Pop = MakeOpCode(&quot;pop&quot;, 0x26, OperandType::None, 1, 0)</code></pre>
+<p>丢弃栈顶元素，栈深净减 1；用于清理不再需要的中间值或返回值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Add = MakeOpCode(&quot;add&quot;, 0x58, OperandType::None, 2, 1)</code></pre>
+<p>弹出两个操作数求和并压回结果，栈顶先弹出者为右操作数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Sub = MakeOpCode(&quot;sub&quot;, 0x59, OperandType::None, 2, 1)</code></pre>
+<p>弹出两个操作数求差并压回结果，栈顶为右操作数（被减数在后）。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Mul = MakeOpCode(&quot;mul&quot;, 0x5A, OperandType::None, 2, 1)</code></pre>
+<p>弹出两个操作数求积并压回结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Div = MakeOpCode(&quot;div&quot;, 0x5B, OperandType::None, 2, 1)</code></pre>
+<p>有符号除法，栈顶为除数；除数为零时由运行时抛出异常。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Div_Un = MakeOpCode(&quot;div.un&quot;, 0x5C, OperandType::None, 2, 1)</code></pre>
+<p>无符号除法，两个操作数按无符号整数解释，栈顶为除数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Rem = MakeOpCode(&quot;rem&quot;, 0x5D, OperandType::None, 2, 1)</code></pre>
+<p>有符号取余，栈顶为除数；结果的符号跟随被除数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Rem_Un = MakeOpCode(&quot;rem.un&quot;, 0x5E, OperandType::None, 2, 1)</code></pre>
+<p>无符号取余，操作数按无符号整数解释。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode And = MakeOpCode(&quot;and&quot;, 0x5F, OperandType::None, 2, 1)</code></pre>
+<p>按位与：弹出两个整数，压回逐位相与的结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Or = MakeOpCode(&quot;or&quot;, 0x60, OperandType::None, 2, 1)</code></pre>
+<p>按位或：弹出两个整数，压回逐位相或的结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Xor = MakeOpCode(&quot;xor&quot;, 0x61, OperandType::None, 2, 1)</code></pre>
+<p>按位异或：弹出两个整数，压回逐位异或的结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Shl = MakeOpCode(&quot;shl&quot;, 0x62, OperandType::None, 2, 1)</code></pre>
+<p>左移：弹出被移位数与移位位数（栈顶），按无符号语义补零。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Shr = MakeOpCode(&quot;shr&quot;, 0x63, OperandType::None, 2, 1)</code></pre>
+<p>算术右移：弹出被移位数与位数（栈顶），高位复制符号位。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Shr_Un = MakeOpCode(&quot;shr.un&quot;, 0x64, OperandType::None, 2, 1)</code></pre>
+<p>逻辑右移：高位补零，适用于把有符号值当作无符号位模式处理。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Neg = MakeOpCode(&quot;neg&quot;, 0x65, OperandType::None, 1, 1)</code></pre>
+<p>一元取负：弹出一个数值，压回其相反数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Not = MakeOpCode(&quot;not&quot;, 0x66, OperandType::None, 1, 1)</code></pre>
+<p>一元按位取反：弹出一个整数，压回逐位翻转后的值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_I1 = MakeOpCode(&quot;conv.i1&quot;, 0x67, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值截断为 1 字节有符号整数，再符号扩展为 int32 压栈。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_I2 = MakeOpCode(&quot;conv.i2&quot;, 0x68, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值截断为 2 字节有符号整数，再符号扩展为 int32 压栈。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_I4 = MakeOpCode(&quot;conv.i4&quot;, 0x69, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值转换为 4 字节 int32。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_I8 = MakeOpCode(&quot;conv.i8&quot;, 0x6A, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值转换为 8 字节 int64。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_R4 = MakeOpCode(&quot;conv.r4&quot;, 0x6B, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值转换为 4 字节 IEEE 单精度浮点数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_R8 = MakeOpCode(&quot;conv.r8&quot;, 0x6C, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值转换为 8 字节 IEEE 双精度浮点数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_U4 = MakeOpCode(&quot;conv.u4&quot;, 0x6D, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值转换为 4 字节无符号整数，结果仍按 int32 形式压栈。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_U8 = MakeOpCode(&quot;conv.u8&quot;, 0x6E, OperandType::None, 1, 1)</code></pre>
+<p>把栈顶数值转换为 8 字节无符号整数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Conv_R_Un = MakeOpCode(&quot;conv.r.un&quot;, 0x76, OperandType::None, 1, 1)</code></pre>
+<p>先把栈顶整数按无符号解释，再转换为浮点数。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ceq = MakeOpCode(&quot;ceq&quot;, 0xFE01, OperandType::None, 2, 1)</code></pre>
+<p>弹出两个值比较是否相等，压入 1 或 0；常紧接分支指令使用。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Cgt = MakeOpCode(&quot;cgt&quot;, 0xFE02, OperandType::None, 2, 1)</code></pre>
+<p>有符号大于比较，栈顶为右操作数，压入布尔结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Cgt_Un = MakeOpCode(&quot;cgt.un&quot;, 0xFE03, OperandType::None, 2, 1)</code></pre>
+<p>无符号或浮点无序情形下的大于比较，压入布尔结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Clt = MakeOpCode(&quot;clt&quot;, 0xFE04, OperandType::None, 2, 1)</code></pre>
+<p>有符号小于比较，栈顶为右操作数，压入布尔结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Clt_Un = MakeOpCode(&quot;clt.un&quot;, 0xFE05, OperandType::None, 2, 1)</code></pre>
+<p>无符号或浮点无序情形下的小于比较，压入布尔结果。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Br_S = MakeOpCode(&quot;br.s&quot;, 0x2B, OperandType::Label)</code></pre>
+<p>无条件短跳转；标签操作数先写占位位移，<code>ToBytes</code> 时按 <code>MarkLabel</code> 的位置回填。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Brfalse_S = MakeOpCode(&quot;brfalse.s&quot;, 0x2C, OperandType::Label, 1, 0)</code></pre>
+<p>弹出栈顶值，为 false、空引用或零时短跳转到标签；常用于条件取反的分支。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Brtrue_S = MakeOpCode(&quot;brtrue.s&quot;, 0x2D, OperandType::Label, 1, 0)</code></pre>
+<p>弹出栈顶值，为 true、非空或非零时短跳转到标签。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Beq_S = MakeOpCode(&quot;beq.s&quot;, 0x2E, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，相等时短跳转到标签。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bge_S = MakeOpCode(&quot;bge.s&quot;, 0x2F, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号比较为左数大于等于右数时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bgt_S = MakeOpCode(&quot;bgt.s&quot;, 0x30, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号大于时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ble_S = MakeOpCode(&quot;ble.s&quot;, 0x31, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号小于等于时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Blt_S = MakeOpCode(&quot;blt.s&quot;, 0x32, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号小于时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bne_Un_S = MakeOpCode(&quot;bne.un.s&quot;, 0x33, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号或浮点无序比较为不等时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bge_Un_S = MakeOpCode(&quot;bge.un.s&quot;, 0x34, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号大于等于时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bgt_Un_S = MakeOpCode(&quot;bgt.un.s&quot;, 0x35, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号大于时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ble_Un_S = MakeOpCode(&quot;ble.un.s&quot;, 0x36, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号小于等于时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Blt_Un_S = MakeOpCode(&quot;blt.un.s&quot;, 0x37, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号小于时短跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Br = MakeOpCode(&quot;br&quot;, 0x38, OperandType::Label)</code></pre>
+<p>无条件长跳转，目标位移占 4 字节，适合跨越较大代码距离。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Brfalse = MakeOpCode(&quot;brfalse&quot;, 0x39, OperandType::Label, 1, 0)</code></pre>
+<p>弹出栈顶值，为 false、空引用或零时长跳转到标签。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Brtrue = MakeOpCode(&quot;brtrue&quot;, 0x3A, OperandType::Label, 1, 0)</code></pre>
+<p>弹出栈顶值，为 true、非空或非零时长跳转到标签。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Beq = MakeOpCode(&quot;beq&quot;, 0x3B, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，相等时长跳转到标签。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bge = MakeOpCode(&quot;bge&quot;, 0x3C, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号大于等于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bgt = MakeOpCode(&quot;bgt&quot;, 0x3D, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号大于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ble = MakeOpCode(&quot;ble&quot;, 0x3E, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号小于等于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Blt = MakeOpCode(&quot;blt&quot;, 0x3F, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，有符号小于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bne_Un = MakeOpCode(&quot;bne.un&quot;, 0x40, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号或浮点无序比较为不等时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bge_Un = MakeOpCode(&quot;bge.un&quot;, 0x41, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号大于等于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Bgt_Un = MakeOpCode(&quot;bgt.un&quot;, 0x42, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号大于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ble_Un = MakeOpCode(&quot;ble.un&quot;, 0x43, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号小于等于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Blt_Un = MakeOpCode(&quot;blt.un&quot;, 0x44, OperandType::Label, 2, 0)</code></pre>
+<p>弹出两个值，无符号小于时长跳转。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Switch = MakeOpCode(&quot;switch&quot;, 0x45, OperandType::Switch, 1, 0)</code></pre>
+<p>从栈顶取出无符号索引，按跳转表选择目标标签；目标列表由 <code>EmitSwitch</code> 提供并逐个回填。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Call = MakeOpCode(&quot;call&quot;, 0x28, OperandType::Method, -1, -1)</code></pre>
+<p>调用 token 指定的方法：可调用静态或实例方法，不对接收者做空检查；成员 token 用 <code>EmitToken</code> 写入。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Callvirt = MakeOpCode(&quot;callvirt&quot;, 0x6F, OperandType::Method, -1, -1)</code></pre>
+<p>按对象实际类型分派虚方法调用，会先检查接收者是否为 null；参数和返回值个数由签名决定。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Calli = MakeOpCode(&quot;calli&quot;, 0x29, OperandType::Signature, -1, -1)</code></pre>
+<p>通过栈顶函数指针间接调用，签名 token 作为操作数，参数与返回个数依签名而变。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Newobj = MakeOpCode(&quot;newobj&quot;, 0x73, OperandType::Method, -1, 1)</code></pre>
+<p>调用构造函数分配并初始化对象，压入新对象引用；消耗的参数数量随构造函数签名变化。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldftn = MakeOpCode(&quot;ldftn&quot;, 0xFE06, OperandType::Method, 0, 1)</code></pre>
+<p>把方法的入口地址作为函数指针压栈，供 <code>Calli</code> 或委托构造使用。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldvirtftn = MakeOpCode(&quot;ldvirtftn&quot;, 0xFE07, OperandType::Method, 1, 1)</code></pre>
+<p>按栈顶对象的实际类型取出虚方法入口地址，弹出对象、压入函数指针。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldfld = MakeOpCode(&quot;ldfld&quot;, 0x7B, OperandType::Field, 1, 1)</code></pre>
+<p>弹出对象引用，压入 token 指定实例字段的值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldflda = MakeOpCode(&quot;ldflda&quot;, 0x7C, OperandType::Field, 1, 1)</code></pre>
+<p>弹出对象引用，压入实例字段的地址而非值，便于原地改写。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stfld = MakeOpCode(&quot;stfld&quot;, 0x7D, OperandType::Field, 2, 0)</code></pre>
+<p>依次弹出待写入的值和对象引用，把值存入 token 指定的实例字段。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldsfld = MakeOpCode(&quot;ldsfld&quot;, 0x7E, OperandType::Field, 0, 1)</code></pre>
+<p>压入 token 指定静态字段的值，不需要对象实例。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldsflda = MakeOpCode(&quot;ldsflda&quot;, 0x7F, OperandType::Field, 0, 1)</code></pre>
+<p>压入静态字段的地址，供按引用传递或直接改写。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stsfld = MakeOpCode(&quot;stsfld&quot;, 0x80, OperandType::Field, 1, 0)</code></pre>
+<p>弹出栈顶值写入 token 指定的静态字段。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Castclass = MakeOpCode(&quot;castclass&quot;, 0x74, OperandType::Type, 1, 1)</code></pre>
+<p>把栈顶对象引用强制转换为类型 token 指定的类型，失败抛异常，成功则压回引用。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Isinst = MakeOpCode(&quot;isinst&quot;, 0x75, OperandType::Type, 1, 1)</code></pre>
+<p>测试栈顶对象能否转换为指定类型：成功压回引用，失败压入空引用，不抛异常。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Box = MakeOpCode(&quot;box&quot;, 0x8C, OperandType::Type, 1, 1)</code></pre>
+<p>把 token 指定类型的值类型装箱为对象引用，压栈结果可供引用类型指令使用。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Unbox = MakeOpCode(&quot;unbox&quot;, 0x79, OperandType::Type, 1, 1)</code></pre>
+<p>把装箱对象拆箱为指向内部值的托管指针，不拷贝；常与 <code>Ldobj</code> 类指令配合。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Unbox_Any = MakeOpCode(&quot;unbox.any&quot;, 0xA5, OperandType::Type, 1, 1)</code></pre>
+<p>拆箱并把实际值拷贝到栈上，结果直接是目标类型的值而非地址。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Initobj = MakeOpCode(&quot;initobj&quot;, 0xFE15, OperandType::Type, 1, 0)</code></pre>
+<p>弹出栈顶地址，把该地址处的内存初始化为 token 指定类型的默认值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Newarr = MakeOpCode(&quot;newarr&quot;, 0x8D, OperandType::Type, 1, 1)</code></pre>
+<p>弹出元素个数，分配 token 指定元素类型的新数组并把数组引用压栈。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldlen = MakeOpCode(&quot;ldlen&quot;, 0x8E, OperandType::None, 1, 1)</code></pre>
+<p>弹出数组引用，压入元素个数（原生无符号整数），可配合 <code>Conv_I4</code> 使用。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldelema = MakeOpCode(&quot;ldelema&quot;, 0x8F, OperandType::Type, 2, 1)</code></pre>
+<p>依次弹出索引与数组引用，压入指定类型元素的地址，用于原地修改元素。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldelem_I4 = MakeOpCode(&quot;ldelem.i4&quot;, 0x94, OperandType::None, 2, 1)</code></pre>
+<p>依次弹出索引与数组引用，压入对应的 int32 元素值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldelem_I8 = MakeOpCode(&quot;ldelem.i8&quot;, 0x95, OperandType::None, 2, 1)</code></pre>
+<p>依次弹出索引与数组引用，压入对应的 int64 元素值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldelem_R8 = MakeOpCode(&quot;ldelem.r8&quot;, 0x99, OperandType::None, 2, 1)</code></pre>
+<p>依次弹出索引与数组引用，压入对应的双精度浮点元素值。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Ldelem_Ref = MakeOpCode(&quot;ldelem.ref&quot;, 0x9A, OperandType::None, 2, 1)</code></pre>
+<p>依次弹出索引与数组引用，压入对应的对象引用元素。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stelem_I4 = MakeOpCode(&quot;stelem.i4&quot;, 0x9E, OperandType::None, 3, 0)</code></pre>
+<p>依次弹出 int32 值、索引和数组引用，把值写入对应元素。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stelem_I8 = MakeOpCode(&quot;stelem.i8&quot;, 0x9F, OperandType::None, 3, 0)</code></pre>
+<p>依次弹出 int64 值、索引和数组引用，把值写入对应元素。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stelem_R8 = MakeOpCode(&quot;stelem.r8&quot;, 0xA1, OperandType::None, 3, 0)</code></pre>
+<p>依次弹出双精度浮点值、索引和数组引用，把值写入对应元素。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Stelem_Ref = MakeOpCode(&quot;stelem.ref&quot;, 0xA2, OperandType::None, 3, 0)</code></pre>
+<p>依次弹出对象引用、索引和数组引用，把引用写入对应元素。</p>
+<h4 id="opcodesmakeopcode方法"><code>OpCodes::MakeOpCode</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr OpCode Sizeof = MakeOpCode(&quot;sizeof&quot;, 0xFE1C, OperandType::Type, 0, 1)</code></pre>
+<p>压入 token 指定类型所占的字节数，结果按原生整数压栈。</p>
+<h4 id="opcodesfind方法"><code>OpCodes::Find</code>（方法）</h4>
+<pre><code class="language-cpp">static const OpCode* Find(const String&amp; name)</code></pre>
+<p>按名字查表（供反汇编与测试使用）</p>
+<ul><li>参数 <code>name</code>：助记符字符串，如 <code>ldarg.0</code>；区分大小写且须与表中的写法完全一致。</li><li>返回：命中时返回表内静态条目的指针，其生命周期与程序相同；未找到返回 <code>nullptr</code>。</li><li>说明：对 <code>All()</code> 做线性扫描，时间复杂度 O(n)；仅用于反汇编和测试，不在发射热路径上。</li></ul>
+<h4 id="opcodesfindbyvalue方法"><code>OpCodes::FindByValue</code>（方法）</h4>
+<pre><code class="language-cpp">static const OpCode* FindByValue(UInt16 value)</code></pre>
+<p>按原始值查表</p>
+<ul><li>参数 <code>value</code>：原始 16 位指令码；双字节指令的高 8 位为 0xFE，例如 <code>0xFE1A</code>。</li><li>返回：命中时返回表中条目的指针，未找到返回 <code>nullptr</code>。</li><li>说明：同样为 O(n) 线性查找，适合校验解码结果而非逐字节解析。</li></ul>
+<h4 id="opcodesall方法"><code>OpCodes::All</code>（方法）</h4>
+<pre><code class="language-cpp">static const Collections::List&lt;OpCode&gt;&amp; All()</code></pre>
+<p>全部指令（用于遍历）</p>
+<ul><li>返回：返回函数内静态指令表的常量引用，包含所有常用操作码且顺序与定义一致；调用方不得修改。</li><li>说明：静态局部只初始化一次，首次调用的线程安全由 C++ 静态局部变量规则保证。</li></ul>
+<h4 id="label类型"><code>Label</code>（类型）</h4>
+<pre><code class="language-cpp">struct Label {</code></pre>
+<p>类型 <code>Label</code>：职责与用法见下列公开成员。</p>
+<h4 id="labelid字段"><code>Label::id</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType id = InvalidIndex</code></pre>
+<p>标签编号，由 <code>DefineLabel</code> 分配；既是 <code>labelPositions</code> 的下标，也是分支补丁引用的键，<code>InvalidIndex</code> 表示未定义。</p>
+<h4 id="labelisvalid方法"><code>Label::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断标签是否由 <code>DefineLabel</code> 分配过；默认构造的标签不可直接交给 <code>MarkLabel</code>。</p>
+<ul><li>返回：<code>id</code> 不等于 <code>InvalidIndex</code> 时返回 <code>true</code>。</li></ul>
+<h4 id="labeloperator方法"><code>Label::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const Label&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="localvariable类型"><code>LocalVariable</code>（类型）</h4>
+<pre><code class="language-cpp">struct LocalVariable {</code></pre>
+<p>类型 <code>LocalVariable</code>：职责与用法见下列公开成员。</p>
+<h4 id="localvariablename字段"><code>LocalVariable::name</code>（字段）</h4>
+<pre><code class="language-cpp">String name</code></pre>
+<p>可选的局部变量名，供调试与反汇编显示；允许为空串，不参与字节编码。</p>
+<h4 id="localvariabletypename字段"><code>LocalVariable::typeName</code>（字段）</h4>
+<pre><code class="language-cpp">String typeName</code></pre>
+<p>局部变量的类型名，写出端据此生成局部变量签名；当前实现只记录、不校验。</p>
+<h4 id="localvariableindex字段"><code>LocalVariable::index</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 index</code></pre>
+<p>局部变量槽位索引，从 0 开始分配，作为 <code>ldloc</code>/<code>stloc</code> 系列指令的操作数。</p>
+<h4 id="ilgenerator类型"><code>ILGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class ILGenerator {</code></pre>
+<p>类型 <code>ILGenerator</code>：职责与用法见下列公开成员。</p>
+<h4 id="ilgeneratorilgenerator方法"><code>ILGenerator::ILGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">ILGenerator()</code></pre>
+<p>构造一个空的方法体生成器：指令缓冲、局部变量表和标签表均为空。</p>
+<ul><li>说明：分支与标签采用两阶段流程：发射时留占位，<code>ToBytes</code> 时统一回填；本类不构建 ECMA-335 异常表。</li></ul>
+<h4 id="ilgeneratordeclarelocal方法"><code>ILGenerator::DeclareLocal</code>（方法）</h4>
+<pre><code class="language-cpp">LocalVariable DeclareLocal(const String&amp; typeName, const String&amp; name = String())</code></pre>
+<p>在局部变量签名中追加一个槽位；槽位索引按调用顺序从 0 递增，且不与参数槽位混淆。</p>
+<ul><li>参数 <code>typeName</code>：局部变量的类型名，供写出端生成签名；本实现只记录、不校验合法性。</li><li>参数 <code>name</code>：可选的调试用变量名，可为空串；不参与字节编码。</li><li>返回：返回新分配的 <code>LocalVariable</code>，其 <code>index</code> 可直接作为 <code>ldloc</code>/<code>stloc</code> 的操作数。</li></ul>
+<h4 id="ilgeneratorlocals方法"><code>ILGenerator::Locals</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;LocalVariable&gt;&amp; Locals() const noexcept</code></pre>
+<p>读取当前已声明的局部变量，列表顺序与槽位索引一致。</p>
+<ul><li>返回：返回内部列表的常量引用，生命周期与生成器相同；调用方不得修改。</li></ul>
+<h4 id="ilgeneratordefinelabel方法"><code>ILGenerator::DefineLabel</code>（方法）</h4>
+<pre><code class="language-cpp">Label DefineLabel()</code></pre>
+<p>分配一个尚未标记位置的标签，同时登记占位偏移与未引用标志，供 <code>MarkLabel</code> 定位。</p>
+<ul><li>返回：返回有效的 <code>Label</code>；使用前须调用 <code>MarkLabel</code>，否则 <code>ToBytes</code> 会抛异常。</li></ul>
+<h4 id="ilgeneratormarklabel方法"><code>ILGenerator::MarkLabel</code>（方法）</h4>
+<pre><code class="language-cpp">void MarkLabel(Label label)</code></pre>
+<p>把标签绑定到当前字节偏移，即下一条将发射指令的起点；重复标记以最后一次为准。</p>
+<ul><li>参数 <code>label</code>：由 <code>DefineLabel</code> 返回的有效标签；无效或越界时抛 <code>ArgumentException</code>。</li><li>说明：只记录位置，不修改已发射的分支位移；回填统一延迟到 <code>ToBytes</code>。</li></ul>
+<h4 id="ilgeneratoremit方法"><code>ILGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(const OpCode&amp; opcode)</code></pre>
+<p>发射无显式操作数的指令：标签操作数会自动分配占位标签，switch 则写入空跳转表。</p>
+<ul><li>参数 <code>opcode</code>：要发射的操作码；仅 <code>None</code>、<code>Label</code>、<code>Switch</code> 三类可用本重载。</li><li>说明：需整数、浮点、字符串或成员 token 时必须改用带参重载，否则抛 <code>ArgumentException</code>。</li></ul>
+<h4 id="ilgeneratoremit方法"><code>ILGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(const OpCode&amp; opcode, Int32 operand)</code></pre>
+<p>发射操作码后紧跟整数操作数，按操作码宽度截断为 1、2 或 4 字节小端序。</p>
+<ul><li>参数 <code>opcode</code>：操作码，其 <code>operand</code> 应为 <code>Int8</code>、<code>Int16</code> 或 <code>Int32</code>。</li><li>参数 <code>operand</code>：整数值；超出目标宽度时高位被静默截断，调用方需自行保证范围。</li><li>说明：例如 <code>Ldc_I4_S</code> 只写低 8 位，<code>Ldc_I4</code> 写满 4 字节。</li></ul>
+<h4 id="ilgeneratoremit方法"><code>ILGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(const OpCode&amp; opcode, Int64 operand)</code></pre>
+<p>发射操作码后紧跟 8 字节小端整数，用于 <code>Ldc_I8</code> 等 64 位立即数指令。</p>
+<ul><li>参数 <code>opcode</code>：期望 <code>Int64</code> 操作数的操作码。</li><li>参数 <code>operand</code>：按位写入的 64 位值，负数以补码形式编码。</li></ul>
+<h4 id="ilgeneratoremit方法"><code>ILGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(const OpCode&amp; opcode, double operand)</code></pre>
+<p>发射浮点立即数：<code>Float32</code> 写 4 字节单精度，其余按 8 字节双精度小端位模式写出。</p>
+<ul><li>参数 <code>opcode</code>：操作码，决定立即数宽度；非 <code>Float32</code> 一律按双精度处理。</li><li>参数 <code>operand</code>：浮点值；单精度路径会先转换为 float，可能损失精度。</li></ul>
+<h4 id="ilgeneratoremit方法"><code>ILGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(const OpCode&amp; opcode, const String&amp; operand)</code></pre>
+<p>字符串操作数：#US 堆的偏移（这里先记占位值，由程序集写出端回填）</p>
+<ul><li>参数 <code>opcode</code>：字符串操作码，通常为 <code>Ldstr</code>。</li><li>参数 <code>operand</code>：字符串内容；相同内容复用同一堆索引，允许空串。</li><li>说明：写入的 token 为 <code>0x70000000</code> 与索引加一的按位或，写出端再替换为真实堆偏移。</li></ul>
+<h4 id="ilgeneratoremittoken方法"><code>ILGenerator::EmitToken</code>（方法）</h4>
+<pre><code class="language-cpp">void EmitToken(const OpCode&amp; opcode, const String&amp; memberReference)</code></pre>
+<p>成员引用（方法/字段/类型）：写入 4 字节 token，并记录引用</p>
+<ul><li>参数 <code>opcode</code>：成员引用类操作码，如 <code>Call</code>、<code>Ldfld</code>。</li><li>参数 <code>memberReference</code>：成员的文本标识；重复引用复用同一索引，不应为空。</li><li>说明：token 形如 <code>0x0A000000</code> 与索引加一的按位或，实际 MemberRef 行号由写出端回填。</li></ul>
+<h4 id="ilgeneratoremit方法"><code>ILGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(const OpCode&amp; opcode, Label label)</code></pre>
+<p>发射带标签操作数的分支指令：写操作码后紧跟 4 字节占位位移，供 <code>ToBytes</code> 回填。</p>
+<ul><li>参数 <code>opcode</code>：分支类操作码，其 <code>operand</code> 应为 <code>Label</code>。</li><li>参数 <code>label</code>：目标标签；若无效，内部会分配一个占位标签供后续标记。</li></ul>
+<h4 id="ilgeneratoremitswitch方法"><code>ILGenerator::EmitSwitch</code>（方法）</h4>
+<pre><code class="language-cpp">void EmitSwitch(const Collections::List&lt;Label&gt;&amp; targets)</code></pre>
+<p>switch：分支数与目标标签</p>
+<ul><li>参数 <code>targets</code>：按 case 索引排列的目标标签列表；可为空（等价空 switch），每个标签都须在 <code>ToBytes</code> 前被标记。</li><li>说明：先写目标个数，再为每个目标登记补丁并写 4 字节占位，回填规则与普通分支一致。</li></ul>
+<h4 id="ilgeneratortobytes方法"><code>ILGenerator::ToBytes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; ToBytes() const</code></pre>
+<p>编码成 IL 字节流；分支位移在这里回填</p>
+<ul><li>返回：返回回填后的字节列表副本，修改它不会改变生成器内部状态。</li><li>说明：位移按目标偏移减去补丁末尾计算，为相对值；标签已引用却从未标记时抛 <code>InvalidOperationException</code>。</li></ul>
+<h4 id="ilgeneratorlength方法"><code>ILGenerator::Length</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
+<p>已发射指令流的字节数，包含占位但尚未回填的分支位移。</p>
+<ul><li>返回：返回内部缓冲的长度；多次调用 <code>ToBytes</code> 不会改变该值。</li></ul>
+<h4 id="ilgeneratorcode方法"><code>ILGenerator::Code</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Byte&gt;&amp; Code() const noexcept</code></pre>
+<p>读取尚未回填的指令缓冲，主要供调试和反汇编使用。</p>
+<ul><li>返回：返回内部字节列表的常量引用；需要可执行的最终字节流应调用 <code>ToBytes</code>。</li></ul>
+<h4 id="ilgeneratorstrings方法"><code>ILGenerator::Strings</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;String&gt;&amp; Strings() const noexcept</code></pre>
+<p>读取已去重的字符串常量表，表中的位置减一即 token 中的索引。</p>
+<ul><li>返回：返回内部列表的常量引用，生命周期与生成器一致；调用方不得修改。</li></ul>
+<h4 id="ilgeneratormemberreferences方法"><code>ILGenerator::MemberReferences</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;String&gt;&amp; MemberReferences() const noexcept</code></pre>
+<p>读取已去重的成员引用表，表中的位置减一即 token 中的索引。</p>
+<ul><li>返回：返回内部列表的常量引用，生命周期与生成器一致；调用方不得修改。</li></ul>
+<h4 id="ilgeneratorestimatemaxstack方法"><code>ILGenerator::EstimateMaxStack</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 EstimateMaxStack() const noexcept</code></pre>
+<p>粗略的栈深度变化（用于自检：负值代表消耗）</p>
+<ul><li>返回：返回估算的峰值栈深，保底为 8；仅用于自检，不可替代方法头中的 maxstack 字段。</li><li>说明：逐指令按 pop/push 计数，可变操作数记为 0，故分支汇合处会低估；耗尽后从 0 重新累计。</li></ul>
+<h4 id="all方法"><code>All</code>（方法）</h4>
+<pre><code class="language-cpp">inline const Collections::List&lt;OpCode&gt;&amp; OpCodes::All()</code></pre>
+<p>函数 <code>All</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="find方法"><code>Find</code>（方法）</h4>
+<pre><code class="language-cpp">inline const OpCode* OpCodes::Find(const String&amp; name)</code></pre>
+<p>函数 <code>Find</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="findbyvalue方法"><code>FindByValue</code>（方法）</h4>
+<pre><code class="language-cpp">inline const OpCode* OpCodes::FindByValue(UInt16 value)</code></pre>
+<p>函数 <code>FindByValue</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-reflection-metadata-metadataassemblyh">ASL/Reflection/Metadata/MetadataAssembly.h</h2>
+<h4 id="maxtypecount字段"><code>MaxTypeCount</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MaxTypeCount = 65535</code></pre>
+<p>接受的 TypeDef 行数上限。真实程序集远小于此（CoreLib 约 3000 个类型）， 设上限是为了让畸形元数据在被展开成 TypeLayout 之前就被挡下。</p>
+<h4 id="maxnestingdepth字段"><code>MaxNestingDepth</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr SizeType MaxNestingDepth = 32</code></pre>
+<p>嵌套/TypeRef 引用的最大回溯深度（防止畸形数据里的循环引用）。</p>
+<h4 id="typelayout类型"><code>TypeLayout</code>（类型）</h4>
+<pre><code class="language-cpp">struct TypeLayout {</code></pre>
+<p>一个类型定义（TypeDef 行）的解析结果。</p>
+<h4 id="typelayoutrow字段"><code>TypeLayout::Row</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Row = 0; ///&lt; TypeDef 行号（1 基）</code></pre>
+<p>字段 <code>Row</code>：保存所属类型的状态。</p>
+<h4 id="typelayoutflags字段"><code>TypeLayout::Flags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Flags = 0; ///&lt; TypeAttributes 原始值</code></pre>
+<p>字段 <code>Flags</code>：保存所属类型的状态。</p>
+<h4 id="typelayoutfirstmethod字段"><code>TypeLayout::FirstMethod</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FirstMethod = 0; ///&lt; 本类型第一个方法 RID</code></pre>
+<p>字段 <code>FirstMethod</code>：保存所属类型的状态。</p>
+<h4 id="typelayoutlastmethod字段"><code>TypeLayout::LastMethod</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 LastMethod = 0; ///&lt; 本类型最后一个方法 RID（含）</code></pre>
+<p>字段 <code>LastMethod</code>：保存所属类型的状态。</p>
+<h4 id="typelayoutfirstfield字段"><code>TypeLayout::FirstField</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FirstField = 0; ///&lt; 本类型第一个字段 RID</code></pre>
+<p>字段 <code>FirstField</code>：保存所属类型的状态。</p>
+<h4 id="typelayoutlastfield字段"><code>TypeLayout::LastField</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 LastField = 0; ///&lt; 本类型最后一个字段 RID（含）</code></pre>
+<p>字段 <code>LastField</code>：保存所属类型的状态。</p>
+<h4 id="typelayoutisnested字段"><code>TypeLayout::IsNested</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsNested = false; ///&lt; 是否为嵌套类型</code></pre>
+<p>字段 <code>IsNested</code>：保存所属类型的状态。</p>
+<h4 id="typelayoutenclosingrow字段"><code>TypeLayout::EnclosingRow</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 EnclosingRow = 0; ///&lt; 外层类型行号（非嵌套为 0）</code></pre>
+<p>字段 <code>EnclosingRow</code>：保存所属类型的状态。</p>
+<h4 id="metadataassembly类型"><code>MetadataAssembly</code>（类型）</h4>
+<pre><code class="language-cpp">class MetadataAssembly {</code></pre>
+<p>程序集视图：把元数据表之间的关系展开成"类型 → 成员"。</p>
+<ul><li>说明：不拥有字节缓冲，寿命受传入的 <code>PeImage</code> 约束。</li></ul>
+<h4 id="metadataassemblymetadataassembly方法"><code>MetadataAssembly::MetadataAssembly</code>（方法）</h4>
+<pre><code class="language-cpp">MetadataAssembly()</code></pre>
+<p>提供 <code>MetadataAssembly</code> 相关的功能；具体语义见实现。</p>
+<h4 id="metadataassemblytryopen方法"><code>MetadataAssembly::TryOpen</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryOpen(const PeImage&amp; pe, MetadataAssembly&amp; out, String&amp; error) noexcept</code></pre>
+<p>打开程序集。</p>
+<ul><li>参数 <code>pe</code>：已解析的 PE 映像。</li><li>参数 <code>out</code>：输出：程序集视图（失败时不修改）。</li><li>参数 <code>error</code>：输出：失败原因。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="metadataassemblyreader方法"><code>MetadataAssembly::Reader</code>（方法）</h4>
+<pre><code class="language-cpp">const MetadataReader&amp; Reader() const noexcept</code></pre>
+<p>底层读取器（需要签名 blob 等原始数据时用）。</p>
+<ul><li>返回：元数据读取器。</li></ul>
+<h4 id="metadataassemblyname方法"><code>MetadataAssembly::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>程序集名（无 Assembly 表时为空）。</p>
+<ul><li>返回：名字。</li></ul>
+<h4 id="metadataassemblyversion方法"><code>MetadataAssembly::Version</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Version() const noexcept</code></pre>
+<p>程序集版本（形如 "1.0.0.0"）。</p>
+<ul><li>返回：版本串。</li></ul>
+<h4 id="metadataassemblytypecount方法"><code>MetadataAssembly::TypeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TypeCount() const noexcept</code></pre>
+<p>类型个数。</p>
+<ul><li>返回：不含 &lt;Module&gt; 的类型数。</li></ul>
+<h4 id="metadataassemblytypeat方法"><code>MetadataAssembly::TypeAt</code>（方法）</h4>
+<pre><code class="language-cpp">const TypeLayout&amp; TypeAt(SizeType index) const noexcept</code></pre>
+<p>按下标取类型。</p>
+<ul><li>参数 <code>index</code>：下标。</li><li>返回：类型布局。</li></ul>
+<h4 id="metadataassemblytryfindtype方法"><code>MetadataAssembly::TryFindType</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryFindType(StringView fullName, SizeType&amp; index) const</code></pre>
+<p>按全名查找类型。</p>
+<ul><li>参数 <code>fullName</code>："命名空间.类型" 或 "外层+内层"。</li><li>参数 <code>index</code>：输出：类型下标。</li><li>返回：找到时为 true。</li><li>说明：也接受只给简单名（例如 <code>"Circle"</code>）：此时返回第一个匹配的类型， 仅在确定没有重名时使用。</li></ul>
+<h4 id="metadataassemblymethodnames方法"><code>MetadataAssembly::MethodNames</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; MethodNames(SizeType typeIndex) const</code></pre>
+<p>类型的方法名（含 .ctor / .cctor）。</p>
+<ul><li>参数 <code>typeIndex</code>：类型下标。</li><li>返回：方法名列表（按元数据顺序）。</li></ul>
+<h4 id="metadataassemblyfieldnames方法"><code>MetadataAssembly::FieldNames</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; FieldNames(SizeType typeIndex) const</code></pre>
+<p>类型的字段名。</p>
+<ul><li>参数 <code>typeIndex</code>：类型下标。</li><li>返回：字段名列表。</li></ul>
+<h4 id="metadataassemblypropertynames方法"><code>MetadataAssembly::PropertyNames</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; PropertyNames(SizeType typeIndex) const</code></pre>
+<p>类型的属性名。</p>
+<ul><li>参数 <code>typeIndex</code>：类型下标。</li><li>返回：属性名列表。</li></ul>
+<h4 id="metadataassemblyeventnames方法"><code>MetadataAssembly::EventNames</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; EventNames(SizeType typeIndex) const</code></pre>
+<p>类型的事件名。</p>
+<ul><li>参数 <code>typeIndex</code>：类型下标。</li><li>返回：事件名列表。</li></ul>
+<h4 id="metadataassemblyinterfacenames方法"><code>MetadataAssembly::InterfaceNames</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; InterfaceNames(SizeType typeIndex) const</code></pre>
+<p>类型<strong>直接声明</strong>的接口全名。</p>
+<ul><li>参数 <code>typeIndex</code>：类型下标。</li><li>返回：接口全名列表。</li><li>说明：只取 InterfaceImpl 里 Class 指向本类型的行——不含基类已实现的接口， 与 <code>Type.GetInterfaces()</code> 的"含继承"语义不同（那边要做差集）。</li></ul>
+<h4 id="metadataassemblynestedtypenames方法"><code>MetadataAssembly::NestedTypeNames</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; NestedTypeNames(SizeType typeIndex) const</code></pre>
+<p>嵌套类型名（简单名，不含外层）。</p>
+<ul><li>参数 <code>typeIndex</code>：类型下标。</li><li>返回：嵌套类型名列表。</li></ul>
+<h4 id="metadataassemblytrygetpinvoke方法"><code>MetadataAssembly::TryGetPInvoke</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetPInvoke(UInt32 methodRow, String&amp; target) const</code></pre>
+<p>方法是否为 P/Invoke，并给出 "dll!entry" 形式的目标。</p>
+<ul><li>参数 <code>methodRow</code>：MethodDef 行号。</li><li>参数 <code>target</code>：输出：目标串。</li><li>返回：是 P/Invoke 时为 true。</li></ul>
+<h4 id="metadataassemblybuildtypename方法"><code>MetadataAssembly::BuildTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">String BuildTypeName(TableKind kind, UInt32 row) const</code></pre>
+<p>把 TypeDefOrRef 编码索引指向的类型渲染成全名。</p>
+<ul><li>参数 <code>kind</code>：解码得到的表。</li><li>参数 <code>row</code>：行号。</li><li>返回：全名；TypeSpec 或无效引用返回空串。</li></ul>
+<h2 id="asl-reflection-metadata-metadatareaderh">ASL/Reflection/Metadata/MetadataReader.h</h2>
+<h4 id="tablekind类型"><code>TableKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class TableKind : UInt8 {</code></pre>
+<p>ECMA-335 II.22 定义的元数据表（编号即表索引）。</p>
+<h4 id="module枚举值"><code>Module</code>（枚举值）</h4>
+<pre><code class="language-cpp">Module = 0,                 ///&lt; 0x00 模块信息</code></pre>
+<p>枚举值 <code>Module</code>。</p>
+<h4 id="typeref枚举值"><code>TypeRef</code>（枚举值）</h4>
+<pre><code class="language-cpp">TypeRef = 1,                ///&lt; 0x01 外部类型引用</code></pre>
+<p>枚举值 <code>TypeRef</code>。</p>
+<h4 id="typedef枚举值"><code>TypeDef</code>（枚举值）</h4>
+<pre><code class="language-cpp">TypeDef = 2,                ///&lt; 0x02 类型定义</code></pre>
+<p>枚举值 <code>TypeDef</code>。</p>
+<h4 id="fieldptr枚举值"><code>FieldPtr</code>（枚举值）</h4>
+<pre><code class="language-cpp">FieldPtr = 3,               ///&lt; 0x03 字段指针（仅编辑时流）</code></pre>
+<p>枚举值 <code>FieldPtr</code>。</p>
+<h4 id="field枚举值"><code>Field</code>（枚举值）</h4>
+<pre><code class="language-cpp">Field = 4,                  ///&lt; 0x04 字段定义</code></pre>
+<p>枚举值 <code>Field</code>。</p>
+<h4 id="methodptr枚举值"><code>MethodPtr</code>（枚举值）</h4>
+<pre><code class="language-cpp">MethodPtr = 5,              ///&lt; 0x05 方法指针（仅编辑时流）</code></pre>
+<p>枚举值 <code>MethodPtr</code>。</p>
+<h4 id="methoddef枚举值"><code>MethodDef</code>（枚举值）</h4>
+<pre><code class="language-cpp">MethodDef = 6,              ///&lt; 0x06 方法定义</code></pre>
+<p>枚举值 <code>MethodDef</code>。</p>
+<h4 id="paramptr枚举值"><code>ParamPtr</code>（枚举值）</h4>
+<pre><code class="language-cpp">ParamPtr = 7,               ///&lt; 0x07 参数指针（仅编辑时流）</code></pre>
+<p>枚举值 <code>ParamPtr</code>。</p>
+<h4 id="param枚举值"><code>Param</code>（枚举值）</h4>
+<pre><code class="language-cpp">Param = 8,                  ///&lt; 0x08 参数</code></pre>
+<p>枚举值 <code>Param</code>。</p>
+<h4 id="interfaceimpl枚举值"><code>InterfaceImpl</code>（枚举值）</h4>
+<pre><code class="language-cpp">InterfaceImpl = 9,          ///&lt; 0x09 接口实现</code></pre>
+<p>枚举值 <code>InterfaceImpl</code>。</p>
+<h4 id="memberref枚举值"><code>MemberRef</code>（枚举值）</h4>
+<pre><code class="language-cpp">MemberRef = 10,             ///&lt; 0x0A 成员引用</code></pre>
+<p>枚举值 <code>MemberRef</code>。</p>
+<h4 id="constant枚举值"><code>Constant</code>（枚举值）</h4>
+<pre><code class="language-cpp">Constant = 11,              ///&lt; 0x0B 常量</code></pre>
+<p>枚举值 <code>Constant</code>。</p>
+<h4 id="customattribute枚举值"><code>CustomAttribute</code>（枚举值）</h4>
+<pre><code class="language-cpp">CustomAttribute = 12,       ///&lt; 0x0C 自定义特性</code></pre>
+<p>枚举值 <code>CustomAttribute</code>。</p>
+<h4 id="fieldmarshal枚举值"><code>FieldMarshal</code>（枚举值）</h4>
+<pre><code class="language-cpp">FieldMarshal = 13,          ///&lt; 0x0D 字段封送</code></pre>
+<p>枚举值 <code>FieldMarshal</code>。</p>
+<h4 id="declsecurity枚举值"><code>DeclSecurity</code>（枚举值）</h4>
+<pre><code class="language-cpp">DeclSecurity = 14,          ///&lt; 0x0E 声明式安全</code></pre>
+<p>枚举值 <code>DeclSecurity</code>。</p>
+<h4 id="classlayout枚举值"><code>ClassLayout</code>（枚举值）</h4>
+<pre><code class="language-cpp">ClassLayout = 15,           ///&lt; 0x0F 类型布局</code></pre>
+<p>枚举值 <code>ClassLayout</code>。</p>
+<h4 id="fieldlayout枚举值"><code>FieldLayout</code>（枚举值）</h4>
+<pre><code class="language-cpp">FieldLayout = 16,           ///&lt; 0x10 字段布局</code></pre>
+<p>枚举值 <code>FieldLayout</code>。</p>
+<h4 id="standalonesig枚举值"><code>StandAloneSig</code>（枚举值）</h4>
+<pre><code class="language-cpp">StandAloneSig = 17,         ///&lt; 0x11 独立签名</code></pre>
+<p>枚举值 <code>StandAloneSig</code>。</p>
+<h4 id="eventmap枚举值"><code>EventMap</code>（枚举值）</h4>
+<pre><code class="language-cpp">EventMap = 18,              ///&lt; 0x12 事件映射</code></pre>
+<p>枚举值 <code>EventMap</code>。</p>
+<h4 id="eventptr枚举值"><code>EventPtr</code>（枚举值）</h4>
+<pre><code class="language-cpp">EventPtr = 19,              ///&lt; 0x13 事件指针</code></pre>
+<p>枚举值 <code>EventPtr</code>。</p>
+<h4 id="event枚举值"><code>Event</code>（枚举值）</h4>
+<pre><code class="language-cpp">Event = 20,                 ///&lt; 0x14 事件定义</code></pre>
+<p>枚举值 <code>Event</code>。</p>
+<h4 id="propertymap枚举值"><code>PropertyMap</code>（枚举值）</h4>
+<pre><code class="language-cpp">PropertyMap = 21,           ///&lt; 0x15 属性映射</code></pre>
+<p>枚举值 <code>PropertyMap</code>。</p>
+<h4 id="propertyptr枚举值"><code>PropertyPtr</code>（枚举值）</h4>
+<pre><code class="language-cpp">PropertyPtr = 22,           ///&lt; 0x16 属性指针</code></pre>
+<p>枚举值 <code>PropertyPtr</code>。</p>
+<h4 id="property枚举值"><code>Property</code>（枚举值）</h4>
+<pre><code class="language-cpp">Property = 23,              ///&lt; 0x17 属性定义</code></pre>
+<p>枚举值 <code>Property</code>。</p>
+<h4 id="methodsemantics枚举值"><code>MethodSemantics</code>（枚举值）</h4>
+<pre><code class="language-cpp">MethodSemantics = 24,       ///&lt; 0x18 方法语义</code></pre>
+<p>枚举值 <code>MethodSemantics</code>。</p>
+<h4 id="methodimpl枚举值"><code>MethodImpl</code>（枚举值）</h4>
+<pre><code class="language-cpp">MethodImpl = 25,            ///&lt; 0x19 方法实现</code></pre>
+<p>枚举值 <code>MethodImpl</code>。</p>
+<h4 id="moduleref枚举值"><code>ModuleRef</code>（枚举值）</h4>
+<pre><code class="language-cpp">ModuleRef = 26,             ///&lt; 0x1A 模块引用</code></pre>
+<p>枚举值 <code>ModuleRef</code>。</p>
+<h4 id="typespec枚举值"><code>TypeSpec</code>（枚举值）</h4>
+<pre><code class="language-cpp">TypeSpec = 27,              ///&lt; 0x1B 类型规格</code></pre>
+<p>枚举值 <code>TypeSpec</code>。</p>
+<h4 id="implmap枚举值"><code>ImplMap</code>（枚举值）</h4>
+<pre><code class="language-cpp">ImplMap = 28,               ///&lt; 0x1C P/Invoke 映射</code></pre>
+<p>枚举值 <code>ImplMap</code>。</p>
+<h4 id="fieldrva枚举值"><code>FieldRVA</code>（枚举值）</h4>
+<pre><code class="language-cpp">FieldRVA = 29,              ///&lt; 0x1D 字段 RVA</code></pre>
+<p>枚举值 <code>FieldRVA</code>。</p>
+<h4 id="enclog枚举值"><code>EncLog</code>（枚举值）</h4>
+<pre><code class="language-cpp">EncLog = 30,                ///&lt; 0x1E 编辑并继续日志</code></pre>
+<p>枚举值 <code>EncLog</code>。</p>
+<h4 id="encmap枚举值"><code>EncMap</code>（枚举值）</h4>
+<pre><code class="language-cpp">EncMap = 31,                ///&lt; 0x1F 编辑并继续映射</code></pre>
+<p>枚举值 <code>EncMap</code>。</p>
+<h4 id="assembly枚举值"><code>Assembly</code>（枚举值）</h4>
+<pre><code class="language-cpp">Assembly = 32,              ///&lt; 0x20 程序集</code></pre>
+<p>枚举值 <code>Assembly</code>。</p>
+<h4 id="assemblyprocessor枚举值"><code>AssemblyProcessor</code>（枚举值）</h4>
+<pre><code class="language-cpp">AssemblyProcessor = 33,     ///&lt; 0x21 程序集处理器</code></pre>
+<p>枚举值 <code>AssemblyProcessor</code>。</p>
+<h4 id="assemblyos枚举值"><code>AssemblyOS</code>（枚举值）</h4>
+<pre><code class="language-cpp">AssemblyOS = 34,            ///&lt; 0x22 程序集 OS</code></pre>
+<p>枚举值 <code>AssemblyOS</code>。</p>
+<h4 id="assemblyref枚举值"><code>AssemblyRef</code>（枚举值）</h4>
+<pre><code class="language-cpp">AssemblyRef = 35,           ///&lt; 0x23 程序集引用</code></pre>
+<p>枚举值 <code>AssemblyRef</code>。</p>
+<h4 id="assemblyrefprocessor枚举值"><code>AssemblyRefProcessor</code>（枚举值）</h4>
+<pre><code class="language-cpp">AssemblyRefProcessor = 36,  ///&lt; 0x24 程序集引用处理器</code></pre>
+<p>枚举值 <code>AssemblyRefProcessor</code>。</p>
+<h4 id="assemblyrefos枚举值"><code>AssemblyRefOS</code>（枚举值）</h4>
+<pre><code class="language-cpp">AssemblyRefOS = 37,         ///&lt; 0x25 程序集引用 OS</code></pre>
+<p>枚举值 <code>AssemblyRefOS</code>。</p>
+<h4 id="file枚举值"><code>File</code>（枚举值）</h4>
+<pre><code class="language-cpp">File = 38,                  ///&lt; 0x26 文件</code></pre>
+<p>枚举值 <code>File</code>。</p>
+<h4 id="exportedtype枚举值"><code>ExportedType</code>（枚举值）</h4>
+<pre><code class="language-cpp">ExportedType = 39,          ///&lt; 0x27 导出类型</code></pre>
+<p>枚举值 <code>ExportedType</code>。</p>
+<h4 id="manifestresource枚举值"><code>ManifestResource</code>（枚举值）</h4>
+<pre><code class="language-cpp">ManifestResource = 40,      ///&lt; 0x28 清单资源</code></pre>
+<p>枚举值 <code>ManifestResource</code>。</p>
+<h4 id="nestedclass枚举值"><code>NestedClass</code>（枚举值）</h4>
+<pre><code class="language-cpp">NestedClass = 41,           ///&lt; 0x29 嵌套类</code></pre>
+<p>枚举值 <code>NestedClass</code>。</p>
+<h4 id="genericparam枚举值"><code>GenericParam</code>（枚举值）</h4>
+<pre><code class="language-cpp">GenericParam = 42,          ///&lt; 0x2A 泛型参数</code></pre>
+<p>枚举值 <code>GenericParam</code>。</p>
+<h4 id="methodspec枚举值"><code>MethodSpec</code>（枚举值）</h4>
+<pre><code class="language-cpp">MethodSpec = 43,            ///&lt; 0x2B 方法实例化</code></pre>
+<p>枚举值 <code>MethodSpec</code>。</p>
+<h4 id="genericparamconstraint枚举值"><code>GenericParamConstraint</code>（枚举值）</h4>
+<pre><code class="language-cpp">GenericParamConstraint = 44,///&lt; 0x2C 泛型参数约束</code></pre>
+<p>枚举值 <code>GenericParamConstraint</code>。</p>
+<h4 id="count枚举值"><code>Count</code>（枚举值）</h4>
+<pre><code class="language-cpp">Count = 45                  ///&lt; 表的种数</code></pre>
+<p>枚举值 <code>Count</code>。</p>
+<h4 id="columnkind类型"><code>ColumnKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ColumnKind : UInt8 {</code></pre>
+<p>列的类型（决定该列在行内占几个字节）。</p>
+<h4 id="uint16枚举值"><code>UInt16</code>（枚举值）</h4>
+<pre><code class="language-cpp">UInt16 = 0,  ///&lt; 固定 2 字节</code></pre>
+<p>枚举值 <code>UInt16</code>。</p>
+<h4 id="uint32枚举值"><code>UInt32</code>（枚举值）</h4>
+<pre><code class="language-cpp">UInt32 = 1,  ///&lt; 固定 4 字节</code></pre>
+<p>枚举值 <code>UInt32</code>。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String = 2,  ///&lt; #Strings 索引</code></pre>
+<p>枚举值 <code>String</code>。</p>
+<h4 id="guid枚举值"><code>Guid</code>（枚举值）</h4>
+<pre><code class="language-cpp">Guid = 3,    ///&lt; #GUID 索引</code></pre>
+<p>枚举值 <code>Guid</code>。</p>
+<h4 id="blob枚举值"><code>Blob</code>（枚举值）</h4>
+<pre><code class="language-cpp">Blob = 4,    ///&lt; #Blob 索引</code></pre>
+<p>枚举值 <code>Blob</code>。</p>
+<h4 id="table枚举值"><code>Table</code>（枚举值）</h4>
+<pre><code class="language-cpp">Table = 5,   ///&lt; 简单表索引</code></pre>
+<p>枚举值 <code>Table</code>。</p>
+<h4 id="coded枚举值"><code>Coded</code>（枚举值）</h4>
+<pre><code class="language-cpp">Coded = 6    ///&lt; 编码索引（带 tag 位）</code></pre>
+<p>枚举值 <code>Coded</code>。</p>
+<h4 id="columndef类型"><code>ColumnDef</code>（类型）</h4>
+<pre><code class="language-cpp">struct ColumnDef {</code></pre>
+<p>列定义。<code>Index</code> 在 <code>Table</code> / <code>Coded</code> 时才有效。</p>
+<h4 id="tabledef类型"><code>TableDef</code>（类型）</h4>
+<pre><code class="language-cpp">struct TableDef {</code></pre>
+<p>表定义（列数组 + 列数）。</p>
+<h4 id="codedindexdef类型"><code>CodedIndexDef</code>（类型）</h4>
+<pre><code class="language-cpp">struct CodedIndexDef {</code></pre>
+<p>编码索引定义（tag 位宽 + 候选表）。</p>
+<h4 id="codedindexdeftables字段"><code>CodedIndexDef::Tables</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Tables[22]</code></pre>
+<p>每个 tag 对应的表索引。长度按候选最多的编码索引 （HasCustomAttribute，22 张表）取值，其余用 0xFF 填满。</p>
+<h4 id="codedindex类型"><code>CodedIndex</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CodedIndex : UInt8 {</code></pre>
+<p>编码索引的种类（ECMA-335 II.24.2.6）。</p>
+<h4 id="typedeforref枚举值"><code>TypeDefOrRef</code>（枚举值）</h4>
+<pre><code class="language-cpp">TypeDefOrRef = 0,           ///&lt; TypeDef / TypeRef / TypeSpec</code></pre>
+<p>枚举值 <code>TypeDefOrRef</code>。</p>
+<h4 id="hasconstant枚举值"><code>HasConstant</code>（枚举值）</h4>
+<pre><code class="language-cpp">HasConstant = 1,            ///&lt; Field / Param / Property</code></pre>
+<p>枚举值 <code>HasConstant</code>。</p>
+<h4 id="hascustomattribute枚举值"><code>HasCustomAttribute</code>（枚举值）</h4>
+<pre><code class="language-cpp">HasCustomAttribute = 2,     ///&lt; 22 张表</code></pre>
+<p>枚举值 <code>HasCustomAttribute</code>。</p>
+<h4 id="hasfieldmarshal枚举值"><code>HasFieldMarshal</code>（枚举值）</h4>
+<pre><code class="language-cpp">HasFieldMarshal = 3,        ///&lt; Field / Param</code></pre>
+<p>枚举值 <code>HasFieldMarshal</code>。</p>
+<h4 id="hasdeclsecurity枚举值"><code>HasDeclSecurity</code>（枚举值）</h4>
+<pre><code class="language-cpp">HasDeclSecurity = 4,        ///&lt; TypeDef / MethodDef / Assembly</code></pre>
+<p>枚举值 <code>HasDeclSecurity</code>。</p>
+<h4 id="memberrefparent枚举值"><code>MemberRefParent</code>（枚举值）</h4>
+<pre><code class="language-cpp">MemberRefParent = 5,        ///&lt; TypeDef / TypeRef / ModuleRef / MethodDef / TypeSpec</code></pre>
+<p>枚举值 <code>MemberRefParent</code>。</p>
+<h4 id="hassemantics枚举值"><code>HasSemantics</code>（枚举值）</h4>
+<pre><code class="language-cpp">HasSemantics = 6,           ///&lt; Event / Property</code></pre>
+<p>枚举值 <code>HasSemantics</code>。</p>
+<h4 id="methoddeforref枚举值"><code>MethodDefOrRef</code>（枚举值）</h4>
+<pre><code class="language-cpp">MethodDefOrRef = 7,         ///&lt; MethodDef / MemberRef</code></pre>
+<p>枚举值 <code>MethodDefOrRef</code>。</p>
+<h4 id="memberforwarded枚举值"><code>MemberForwarded</code>（枚举值）</h4>
+<pre><code class="language-cpp">MemberForwarded = 8,        ///&lt; Field / MethodDef</code></pre>
+<p>枚举值 <code>MemberForwarded</code>。</p>
+<h4 id="implementation枚举值"><code>Implementation</code>（枚举值）</h4>
+<pre><code class="language-cpp">Implementation = 9,         ///&lt; File / AssemblyRef / ExportedType</code></pre>
+<p>枚举值 <code>Implementation</code>。</p>
+<h4 id="customattributetype枚举值"><code>CustomAttributeType</code>（枚举值）</h4>
+<pre><code class="language-cpp">CustomAttributeType = 10,   ///&lt; 未用 / 未用 / MethodDef / MemberRef / 未用</code></pre>
+<p>枚举值 <code>CustomAttributeType</code>。</p>
+<h4 id="resolutionscope枚举值"><code>ResolutionScope</code>（枚举值）</h4>
+<pre><code class="language-cpp">ResolutionScope = 11,       ///&lt; Module / ModuleRef / AssemblyRef / TypeRef</code></pre>
+<p>枚举值 <code>ResolutionScope</code>。</p>
+<h4 id="typeormethoddef枚举值"><code>TypeOrMethodDef</code>（枚举值）</h4>
+<pre><code class="language-cpp">TypeOrMethodDef = 12,       ///&lt; TypeDef / MethodDef</code></pre>
+<p>枚举值 <code>TypeOrMethodDef</code>。</p>
+<h4 id="count枚举值"><code>Count</code>（枚举值）</h4>
+<pre><code class="language-cpp">Count = 13                  ///&lt; 编码索引的种数</code></pre>
+<p>枚举值 <code>Count</code>。</p>
+<h4 id="modulecolumns字段"><code>ModuleColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef ModuleColumns[] = { { ColumnKind::UInt16, 0 }, { ColumnKind::String, 0 }, { ColumnKind::Guid, 0 }, { ColumnKind::Guid, 0 }, { ColumnKind::Guid, 0 } }</code></pre>
+<p>Module 表列定义。</p>
+<h4 id="fieldcolumns字段"><code>FieldColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef FieldColumns[] = { { ColumnKind::UInt16, 0 }, { ColumnKind::String, 0 }, { ColumnKind::Blob, 0 } }</code></pre>
+<p>Field 表列定义。</p>
+<h4 id="paramcolumns字段"><code>ParamColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef ParamColumns[] = { { ColumnKind::UInt16, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::String, 0 } }</code></pre>
+<p>Param 表列定义。</p>
+<h4 id="standalonesigcolumns字段"><code>StandAloneSigColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef StandAloneSigColumns[] = { { ColumnKind::Blob, 0 } }</code></pre>
+<p>StandAloneSig 表列定义。</p>
+<h4 id="propertycolumns字段"><code>PropertyColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef PropertyColumns[] = { { ColumnKind::UInt16, 0 }, { ColumnKind::String, 0 }, { ColumnKind::Blob, 0 } }</code></pre>
+<p>Property 表列定义。</p>
+<h4 id="modulerefcolumns字段"><code>ModuleRefColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef ModuleRefColumns[] = { { ColumnKind::String, 0 } }</code></pre>
+<p>ModuleRef 表列定义。</p>
+<h4 id="typespeccolumns字段"><code>TypeSpecColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef TypeSpecColumns[] = { { ColumnKind::Blob, 0 } }</code></pre>
+<p>TypeSpec 表列定义。</p>
+<h4 id="enclogcolumns字段"><code>EncLogColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef EncLogColumns[] = { { ColumnKind::UInt32, 0 }, { ColumnKind::UInt32, 0 } }</code></pre>
+<p>EncLog 表列定义。</p>
+<h4 id="encmapcolumns字段"><code>EncMapColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef EncMapColumns[] = { { ColumnKind::UInt32, 0 } }</code></pre>
+<p>EncMap 表列定义。</p>
+<h4 id="assemblycolumns字段"><code>AssemblyColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef AssemblyColumns[] = { { ColumnKind::UInt32, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::UInt32, 0 }, { ColumnKind::Blob, 0 }, { ColumnKind::String, 0 }, { ColumnKind::String, 0 } }</code></pre>
+<p>Assembly 表列定义。</p>
+<h4 id="assemblyprocessorcolumns字段"><code>AssemblyProcessorColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef AssemblyProcessorColumns[] = { { ColumnKind::UInt32, 0 } }</code></pre>
+<p>AssemblyProcessor 表列定义。</p>
+<h4 id="assemblyoscolumns字段"><code>AssemblyOSColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef AssemblyOSColumns[] = { { ColumnKind::UInt32, 0 }, { ColumnKind::UInt32, 0 }, { ColumnKind::UInt32, 0 } }</code></pre>
+<p>AssemblyOS 表列定义。</p>
+<h4 id="assemblyrefcolumns字段"><code>AssemblyRefColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef AssemblyRefColumns[] = { { ColumnKind::UInt16, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::UInt16, 0 }, { ColumnKind::UInt32, 0 }, { ColumnKind::Blob, 0 }, { ColumnKind::String, 0 }, { ColumnKind::String, 0 }, { ColumnKind::Blob, 0 } }</code></pre>
+<p>AssemblyRef 表列定义。</p>
+<h4 id="filecolumns字段"><code>FileColumns</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr ColumnDef FileColumns[] = { { ColumnKind::UInt32, 0 }, { ColumnKind::String, 0 }, { ColumnKind::Blob, 0 } }</code></pre>
+<p>File 表列定义。</p>
+<h4 id="metadatasignature字段"><code>MetadataSignature</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MetadataSignature = 0x424A5342</code></pre>
+<p>元数据根的签名 "BSJB"。</p>
+<h4 id="metadatareader类型"><code>MetadataReader</code>（类型）</h4>
+<pre><code class="language-cpp">class MetadataReader {</code></pre>
+<p>ECMA-335 元数据的只读视图。</p>
+<ul><li>说明：不拥有字节缓冲——<code>PeImage</code> 或调用方传入的元数据块必须在存活期内有效。</li></ul>
+<h4 id="metadatareadermetadatareader方法"><code>MetadataReader::MetadataReader</code>（方法）</h4>
+<pre><code class="language-cpp">MetadataReader()</code></pre>
+<p>提供 <code>MetadataReader</code> 相关的功能；具体语义见实现。</p>
+<h4 id="metadatareadertrycreate方法"><code>MetadataReader::TryCreate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryCreate(const PeImage&amp; pe, MetadataReader&amp; out, String&amp; error) noexcept</code></pre>
+<p>从 PE 映像打开元数据（CLI 头 → 元数据根）。</p>
+<ul><li>参数 <code>pe</code>：已解析的 PE 映像。</li><li>参数 <code>out</code>：输出：读取器（失败时不修改）。</li><li>参数 <code>error</code>：输出：失败原因。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="metadatareadertrycreate方法"><code>MetadataReader::TryCreate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryCreate(Collections::Span&lt;const Byte&gt; root, MetadataReader&amp; out, String&amp; error) noexcept</code></pre>
+<p>从元数据根（从 BSJB 签名开始）打开。</p>
+<ul><li>参数 <code>root</code>：元数据块。</li><li>参数 <code>out</code>：输出：读取器（失败时不修改）。</li><li>参数 <code>error</code>：输出：失败原因。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="metadatareaderisvalid方法"><code>MetadataReader::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>解析是否成功。</p>
+<ul><li>返回：有效时为 true。</li></ul>
+<h4 id="metadatareaderversion方法"><code>MetadataReader::Version</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Version() const noexcept</code></pre>
+<p>元数据版本串（例如 "v4.0.30319"）。</p>
+<ul><li>返回：版本串。</li></ul>
+<h4 id="metadatareaderstreamcount方法"><code>MetadataReader::StreamCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType StreamCount() const noexcept</code></pre>
+<p>流（堆）的个数。</p>
+<ul><li>返回：流的数量。</li></ul>
+<h4 id="metadatareaderstreamname方法"><code>MetadataReader::StreamName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; StreamName(SizeType index) const noexcept</code></pre>
+<p>流名。</p>
+<ul><li>参数 <code>index</code>：下标。</li><li>返回：流的名字。</li></ul>
+<h4 id="metadatareaderstreamsize方法"><code>MetadataReader::StreamSize</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 StreamSize(SizeType index) const noexcept</code></pre>
+<p>流大小。</p>
+<ul><li>参数 <code>index</code>：下标。</li><li>返回：字节数。</li></ul>
+<h4 id="metadatareaderrowcount方法"><code>MetadataReader::RowCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 RowCount(TableKind kind) const noexcept</code></pre>
+<p>表流行数。</p>
+<ul><li>参数 <code>kind</code>：表。</li><li>返回：行数（无效表为 0）。</li></ul>
+<h4 id="metadatareadertotalrowcount方法"><code>MetadataReader::TotalRowCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TotalRowCount() const noexcept</code></pre>
+<p>表的总行数（全部表求和）。</p>
+<ul><li>返回：行数合计。</li></ul>
+<h4 id="metadatareadercell方法"><code>MetadataReader::Cell</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Cell(TableKind kind, UInt32 row, UInt8 column) const noexcept</code></pre>
+<p>读一行的某一列（原始整数）。</p>
+<ul><li>参数 <code>kind</code>：表。</li><li>参数 <code>row</code>：行号，从 1 开始。</li><li>参数 <code>column</code>：列号，从 0 开始。</li><li>返回：列值；越界时返回 0。</li></ul>
+<h4 id="metadatareadergetstring方法"><code>MetadataReader::GetString</code>（方法）</h4>
+<pre><code class="language-cpp">String GetString(UInt32 index) const</code></pre>
+<p>#Strings 堆里的字符串。</p>
+<ul><li>参数 <code>index</code>：索引（0 表示空串）。</li><li>返回：字符串；越界时返回空串。</li></ul>
+<h4 id="metadatareadergetblob方法"><code>MetadataReader::GetBlob</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const Byte&gt; GetBlob(UInt32 index) const noexcept</code></pre>
+<p>#Blob 堆里的一段字节（已跳过压缩长度前缀）。</p>
+<ul><li>参数 <code>index</code>：索引（0 表示空 blob）。</li><li>返回：只读字节视图；越界时为空。</li></ul>
+<h4 id="metadatareadertrygetguid方法"><code>MetadataReader::TryGetGuid</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetGuid(UInt32 index, Byte out[16]) const noexcept</code></pre>
+<p>#GUID 堆里的一项（16 字节）。</p>
+<ul><li>参数 <code>index</code>：索引（从 1 开始，0 表示全零）。</li><li>参数 <code>out</code>：输出：16 字节。</li><li>返回：读取成功时为 true。</li></ul>
+<h4 id="metadatareaderdecodecodedindex方法"><code>MetadataReader::DecodeCodedIndex</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 DecodeCodedIndex(CodedIndex kind, UInt32 raw, TableKind&amp; table) const noexcept</code></pre>
+<p>拆开编码索引：低位是 tag，其余是行号。</p>
+<ul><li>参数 <code>kind</code>：编码索引种类。</li><li>参数 <code>raw</code>：原始值。</li><li>参数 <code>table</code>：输出：目标表；非法 tag 时为 <code>TableKind::Count</code>。</li><li>返回：行号（从 1 开始；0 表示空引用）。</li></ul>
+<h4 id="metadatareadercolumnwidth方法"><code>MetadataReader::ColumnWidth</code>（方法）</h4>
+<pre><code class="language-cpp">bool ColumnWidth(const ColumnDef&amp; column, UInt32&amp; width) const noexcept</code></pre>
+<p>列在行内的字节宽度。</p>
+<ul><li>参数 <code>column</code>：列定义。</li><li>参数 <code>width</code>：输出：2 或 4。</li><li>返回：列类型合法时为 true。</li></ul>
+<h4 id="metadatareadertableindexsize方法"><code>MetadataReader::TableIndexSize</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 TableIndexSize(TableKind kind) const noexcept</code></pre>
+<p>简单表索引的宽度。</p>
+<ul><li>参数 <code>kind</code>：目标表。</li><li>返回：2 或 4。</li></ul>
+<h4 id="metadatareadercodedindexsize方法"><code>MetadataReader::CodedIndexSize</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 CodedIndexSize(CodedIndex kind) const noexcept</code></pre>
+<p>编码索引的宽度（按候选表的最大行数决定）。</p>
+<ul><li>参数 <code>kind</code>：编码索引种类。</li><li>返回：2 或 4。</li></ul>
+<h4 id="metadatareaderrowsize方法"><code>MetadataReader::RowSize</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 RowSize(TableKind kind) const noexcept</code></pre>
+<p>一行占多少字节。</p>
+<ul><li>参数 <code>kind</code>：表。</li><li>返回：行宽。</li></ul>
+<h4 id="metadatareadertableoffset方法"><code>MetadataReader::TableOffset</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 TableOffset(TableKind kind) const noexcept</code></pre>
+<p>某表第一行的字节偏移（相对元数据根）。</p>
+<ul><li>参数 <code>kind</code>：表。</li><li>返回：偏移；该表没有行时为 0。</li></ul>
+<h2 id="asl-reflection-metadata-peimageh">ASL/Reflection/Metadata/PeImage.h</h2>
+<h4 id="sectionheader类型"><code>SectionHeader</code>（类型）</h4>
+<pre><code class="language-cpp">struct SectionHeader {</code></pre>
+<p>PE 节表项（对应 IMAGE_SECTION_HEADER）。</p>
+<h4 id="sectionheadername字段"><code>SectionHeader::Name</code>（字段）</h4>
+<pre><code class="language-cpp">char Name[9] = {}; ///&lt; 8 字节名 + 结尾 0（不保证可打印）</code></pre>
+<p>字段 <code>Name</code>：保存所属类型的状态。</p>
+<h4 id="sectionheadervirtualsize字段"><code>SectionHeader::VirtualSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 VirtualSize = 0; ///&lt; 加载后的实际大小</code></pre>
+<p>字段 <code>VirtualSize</code>：保存所属类型的状态。</p>
+<h4 id="sectionheadervirtualaddress字段"><code>SectionHeader::VirtualAddress</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 VirtualAddress = 0; ///&lt; 加载后的 RVA</code></pre>
+<p>字段 <code>VirtualAddress</code>：保存所属类型的状态。</p>
+<h4 id="sectionheadersizeofrawdata字段"><code>SectionHeader::SizeOfRawData</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 SizeOfRawData = 0; ///&lt; 文件中的原始大小（按 FileAlignment 对齐）</code></pre>
+<p>字段 <code>SizeOfRawData</code>：保存所属类型的状态。</p>
+<h4 id="sectionheaderpointertorawdata字段"><code>SectionHeader::PointerToRawData</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 PointerToRawData = 0; ///&lt; 文件偏移</code></pre>
+<p>字段 <code>PointerToRawData</code>：保存所属类型的状态。</p>
+<h4 id="sectionheadercharacteristics字段"><code>SectionHeader::Characteristics</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Characteristics = 0; ///&lt; 节属性</code></pre>
+<p>字段 <code>Characteristics</code>：保存所属类型的状态。</p>
+<h4 id="peimage类型"><code>PeImage</code>（类型）</h4>
+<pre><code class="language-cpp">class PeImage {</code></pre>
+<p>PE 映像的只读视图。</p>
+<ul><li>说明：不拥有字节缓冲：<code>image</code> 必须在 <code>PeImage</code> 存活期间保持有效。 这与 .NET 的 <code>PEReader</code> 一致（它同样只是包装一个 <code>Stream</code> 或数组）。</li></ul>
+<h4 id="peimagecliheaderdirectoryindex字段"><code>PeImage::CliHeaderDirectoryIndex</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 CliHeaderDirectoryIndex = 14</code></pre>
+<p>PE 数据目录里 CLI 头的索引。</p>
+<h4 id="peimagepeimage方法"><code>PeImage::PeImage</code>（方法）</h4>
+<pre><code class="language-cpp">PeImage()</code></pre>
+<p>提供 <code>PeImage</code> 相关的功能；具体语义见实现。</p>
+<h4 id="peimagetryopen方法"><code>PeImage::TryOpen</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryOpen(Collections::Span&lt;const Byte&gt; image, PeImage&amp; out, String&amp; error) noexcept</code></pre>
+<p>校验并解析 PE 映像。</p>
+<ul><li>参数 <code>image</code>：完整的文件字节。</li><li>参数 <code>out</code>：输出：解析结果（失败时不修改）。</li><li>参数 <code>error</code>：输出：失败原因。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="peimageisvalid方法"><code>PeImage::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>解析是否成功。</p>
+<ul><li>返回：有效时为 true。</li></ul>
+<h4 id="peimagemachine方法"><code>PeImage::Machine</code>（方法）</h4>
+<pre><code class="language-cpp">UInt16 Machine() const noexcept</code></pre>
+<p>COFF Machine 字段（0x8664 = x64，0x14C = x86，0xAA64 = ARM64）。</p>
+<ul><li>返回：机器类型。</li></ul>
+<h4 id="peimagesectioncount方法"><code>PeImage::SectionCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt16 SectionCount() const noexcept</code></pre>
+<p>节数量。</p>
+<ul><li>返回：节的个数。</li></ul>
+<h4 id="peimageispe32plus方法"><code>PeImage::IsPe32Plus</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsPe32Plus() const noexcept</code></pre>
+<p>是否为 PE32+（64 位可选头）。</p>
+<ul><li>返回：PE32+ 时为 true。</li></ul>
+<h4 id="peimagecharacteristics方法"><code>PeImage::Characteristics</code>（方法）</h4>
+<pre><code class="language-cpp">UInt16 Characteristics() const noexcept</code></pre>
+<p>COFF Characteristics 标志（0x0002 = 可执行，0x2000 = DLL）。</p>
+<ul><li>返回：标志位。</li></ul>
+<h4 id="peimagesection方法"><code>PeImage::Section</code>（方法）</h4>
+<pre><code class="language-cpp">const SectionHeader&amp; Section(SizeType index) const noexcept</code></pre>
+<p>节表项。</p>
+<ul><li>参数 <code>index</code>：下标，必须小于 <code>SectionCount()</code>。</li><li>返回：节头。</li></ul>
+<h4 id="peimagehascliheader方法"><code>PeImage::HasCliHeader</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasCliHeader() const noexcept</code></pre>
+<p>是否带 CLI 头（即是否托管程序集）。</p>
+<ul><li>返回：有 CLI 头时为 true。</li></ul>
+<h4 id="peimagecliheaderoffset方法"><code>PeImage::CliHeaderOffset</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 CliHeaderOffset() const noexcept</code></pre>
+<p>CLI 头在文件中的偏移；没有时为 -1。</p>
+<ul><li>返回：文件偏移。</li></ul>
+<h4 id="peimageimage方法"><code>PeImage::Image</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const Byte&gt; Image() const noexcept</code></pre>
+<p>原始映像。</p>
+<ul><li>返回：只读字节视图。</li></ul>
+<h4 id="peimagetryrvatooffset方法"><code>PeImage::TryRvaToOffset</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryRvaToOffset(UInt32 rva, UInt32&amp; offset) const noexcept</code></pre>
+<p>RVA → 文件偏移。</p>
+<ul><li>参数 <code>rva</code>：相对虚拟地址。</li><li>参数 <code>offset</code>：输出：文件偏移。</li><li>返回：映射成功时为 true。</li><li>说明：只按 <code>SizeOfRawData</code> 判定，且要求 RVA 落在节的原始数据范围内—— 未初始化数据的尾部（<code>VirtualSize &gt; SizeOfRawData</code> 的部分）在文件里 没有对应字节，会返回 false 而不是给出一个看似合理的偏移。</li></ul>
+<h4 id="peimagereaduint16at方法"><code>PeImage::ReadUInt16At</code>（方法）</h4>
+<pre><code class="language-cpp">UInt16 ReadUInt16At(UInt32 offset) const noexcept</code></pre>
+<p>读 UInt16（小端）。</p>
+<ul><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值；越界时返回 0。</li></ul>
+<h4 id="peimagereaduint32at方法"><code>PeImage::ReadUInt32At</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ReadUInt32At(UInt32 offset) const noexcept</code></pre>
+<p>读 UInt32（小端）。</p>
+<ul><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值；越界时返回 0。</li></ul>
+<h4 id="peimagereaduint64at方法"><code>PeImage::ReadUInt64At</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 ReadUInt64At(UInt32 offset) const noexcept</code></pre>
+<p>读 UInt64（小端）。</p>
+<ul><li>参数 <code>offset</code>：文件偏移。</li><li>返回：读到的值；越界时返回 0。</li></ul>
+<h4 id="peimagecheckrange方法"><code>PeImage::CheckRange</code>（方法）</h4>
+<pre><code class="language-cpp">bool CheckRange(UInt32 offset, UInt32 length) const noexcept</code></pre>
+<p>检查 [offset, offset+length) 是否落在映像内。</p>
+<ul><li>参数 <code>offset</code>：偏移。</li><li>参数 <code>length</code>：长度。</li><li>返回：完全落在映像内时为 true。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

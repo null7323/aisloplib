@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · CodeDom · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html" class="active">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--codedom">ASL API 参考 · CodeDom</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>18</td></tr>
+<tr><td>类型 / 别名</td><td>83</td></tr>
+<tr><td>方法 / 函数</td><td>300</td></tr>
+<tr><td>字段</td><td>71</td></tr>
+<tr><td>枚举值</td><td>48</td></tr>
+<tr><td>符号总数</td><td>502</td></tr>
+<tr><td>已文档化</td><td>502</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
+<h2 id="asl-codedom-codebuilderh">ASL/CodeDom/CodeBuilder.h</h2>
+<h4 id="codelanguage类型"><code>CodeLanguage</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CodeLanguage : UInt8 {</code></pre>
+<p>目标语言；只影响关键字拼写与访问修饰符的写法，不影响缩进。</p>
+<h4 id="csharp枚举值"><code>CSharp</code>（枚举值）</h4>
+<pre><code class="language-cpp">CSharp = 0</code></pre>
+<p>C#：<code>using N;</code>、<code>public class C : B</code>、<code>public T P { get; set; }</code>。</p>
+<h4 id="cpp枚举值"><code>Cpp</code>（枚举值）</h4>
+<pre><code class="language-cpp">Cpp</code></pre>
+<p>C++：<code>using namespace N;</code>、<code>class C : public B</code>、<code>public:</code> 标签。</p>
+<h4 id="codewriter类型"><code>CodeWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeWriter final {</code></pre>
+<p>带缩进状态的逐行文本写入器。</p>
+<ul><li>说明：只负责"缩进 + 一行文本 + 换行"这一件事，不认识任何语言语法； 需要语法感知时用 <code>CodeBuilder</code>。 缩进层级从 0 起，<code>Unindent</code> 在 0 处保持不变， 因此多减几次不会出现负缩进，也不会写出负数量的空格。</li></ul>
+<h4 id="codewritercodewriter方法"><code>CodeWriter::CodeWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CodeWriter(String newLine = String(&quot;\n&quot;), Int32 indentWidth = 4) : lineEnding(std::move(newLine)) , level(0) , width(indentWidth &gt; 0 ? indentWidth : 0) , lineCount(0)</code></pre>
+<p>构造写入器。</p>
+<ul><li>参数 <code>newLine</code>：行尾序列，默认 <code>"\n"</code>；Windows 目标可传 <code>"\r\n"</code>。</li><li>参数 <code>indentWidth</code>：每一级缩进的空格数，默认 4；小于 0 时按 0 处理。</li></ul>
+<h4 id="codewriterline方法"><code>CodeWriter::Line</code>（方法）</h4>
+<pre><code class="language-cpp">CodeWriter&amp; Line(const String&amp; text = String())</code></pre>
+<p>写入一行（按当前层级缩进）。</p>
+<ul><li>参数 <code>text</code>：行内容；为空时写出一个完全空白的行（不写缩进空格）。</li><li>返回：自身引用，便于链式调用。</li><li>说明：文本内部的换行符不会被改写，<code>LineCount</code> 会把它们一并计数； 需要严格一行一条时请自行拆分文本。</li></ul>
+<h4 id="codewriterindent方法"><code>CodeWriter::Indent</code>（方法）</h4>
+<pre><code class="language-cpp">CodeWriter&amp; Indent()</code></pre>
+<p>缩进层级加一。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="codewriterunindent方法"><code>CodeWriter::Unindent</code>（方法）</h4>
+<pre><code class="language-cpp">CodeWriter&amp; Unindent()</code></pre>
+<p>缩进层级减一；已经是 0 时保持不变。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="codewriteropenblock方法"><code>CodeWriter::OpenBlock</code>（方法）</h4>
+<pre><code class="language-cpp">CodeWriter&amp; OpenBlock(const String&amp; header)</code></pre>
+<p>写 <code>header + " {"</code>（K&amp;R 风格）并缩进一层。</p>
+<ul><li>参数 <code>header</code>：块头，例如 <code>if (ready)</code>；为空时只写 <code>{</code>。</li><li>返回：自身引用。</li></ul>
+<h4 id="codewritercloseblock方法"><code>CodeWriter::CloseBlock</code>（方法）</h4>
+<pre><code class="language-cpp">CodeWriter&amp; CloseBlock(const String&amp; suffix = String(&quot;}&quot;))</code></pre>
+<p>先减一层缩进，再写出收尾行。</p>
+<ul><li>参数 <code>suffix</code>：收尾文本，默认 <code>}</code>；传空串则写一个空行。</li><li>返回：自身引用。</li><li>说明：缩进已在 0 时不会减到负数，只会在第 0 层写出收尾行。</li></ul>
+<h4 id="codewriterblankline方法"><code>CodeWriter::BlankLine</code>（方法）</h4>
+<pre><code class="language-cpp">CodeWriter&amp; BlankLine()</code></pre>
+<p>写出一个空行（不写缩进空格）。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="codewritertext方法"><code>CodeWriter::Text</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Text() const noexcept</code></pre>
+<p>已累积的全文。</p>
+<ul><li>返回：常量引用；写入器销毁前一直有效。</li></ul>
+<h4 id="codewriterindentlevel方法"><code>CodeWriter::IndentLevel</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 IndentLevel() const noexcept</code></pre>
+<p>当前缩进层级（0 表示顶格）。</p>
+<ul><li>返回：层级数。</li></ul>
+<h4 id="codewriterlinecount方法"><code>CodeWriter::LineCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType LineCount() const noexcept</code></pre>
+<p>已写出的逻辑行数，含空行与文本内部的换行。</p>
+<ul><li>返回：行数。</li></ul>
+<h4 id="codewriterclear方法"><code>CodeWriter::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空文本与缩进状态，保留行尾序列与缩进宽度。</p>
+<h4 id="codebuilder类型"><code>CodeBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeBuilder final {</code></pre>
+<p>C# / C++ 双风格的类骨架构建器：按调用顺序把 using、命名空间、类、 字段、属性、方法、构造函数写成文本。</p>
+<ul><li>说明：状态是"当前文本 + 缩进 + 已打开的块层数"。打开命名空间后没有对应的 关闭接口，<code>Build</code> 会在副本上补齐仍处于打开状态的 <code>class</code> / <code>namespace</code> 的右花括号，因此产出的文本总是配平的； 副本操作保证 <code>Build</code> 可重复调用且不改变写入器状态。 语言差异：C# 用 <code>using N;</code> 与 <code>public class</code>，成员自带 访问修饰符；C++ 用 <code>using namespace N;</code> 与 <code>class C : public B</code>， 类体第一行自动写 <code>public:</code>，成员不再重复访问修饰符。</li></ul>
+<h4 id="codebuildercodebuilder方法"><code>CodeBuilder::CodeBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CodeBuilder(CodeLanguage language = CodeLanguage::CSharp) : languageValue(language) , namespaceDepth(0) , classDepth(0) , hasHeaderLines(false)</code></pre>
+<p>构造构建器。</p>
+<ul><li>参数 <code>language</code>：目标语言，默认 C#。</li></ul>
+<h4 id="codebuilderusing方法"><code>CodeBuilder::Using</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Using(const String&amp; ns)</code></pre>
+<p>写一条 using 指令。</p>
+<ul><li>参数 <code>ns</code>：命名空间名；为空时忽略本次调用。</li><li>返回：自身引用。</li><li>说明：C# 写 <code>using N;</code>，C++ 写 <code>using namespace N;</code>。</li></ul>
+<h4 id="codebuildernamespace方法"><code>CodeBuilder::Namespace</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Namespace(const String&amp; name)</code></pre>
+<p>打开一个命名空间块并缩进。</p>
+<ul><li>参数 <code>name</code>：命名空间名；为空时忽略本次调用。</li><li>返回：自身引用。</li><li>说明：若之前写过 using，会在命名空间前补一个空行（只补一次）。 命名空间块由 <code>Build</code> 补齐右花括号。</li></ul>
+<h4 id="codebuilderbeginclass方法"><code>CodeBuilder::BeginClass</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; BeginClass(const String&amp; name, const String&amp; base = String())</code></pre>
+<p>打开一个类声明块并缩进。</p>
+<ul><li>参数 <code>name</code>：类名；为空时按 <code>Unnamed</code> 写出。</li><li>参数 <code>base</code>：基类名；为空表示无基类。多个基类请改用 <code>Raw</code>。</li><li>返回：自身引用。</li><li>说明：输出形如 <code>public class Person : Entity</code>（C#）或 <code>class Person : public Entity</code>（C++）；C++ 还会在类体首行写出 <code>public:</code>。若此前没有打开命名空间，类直接写在顶层，不做补全。 允许嵌套类：每层各占一个缩进层级，各自拥有独立的成员排版状态。</li></ul>
+<h4 id="codebuilderendclass方法"><code>CodeBuilder::EndClass</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; EndClass()</code></pre>
+<p>关闭最近一次打开的类块。</p>
+<ul><li>返回：自身引用。</li><li>说明：没有已打开的类时什么也不做（不抛异常），便于在分支里成对书写。</li></ul>
+<h4 id="codebuilderfield方法"><code>CodeBuilder::Field</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Field(const String&amp; type, const String&amp; name, const String&amp; modifiers = String(&quot;private&quot;))</code></pre>
+<p>写一个字段。</p>
+<ul><li>参数 <code>type</code>：字段类型，如 <code>string</code>。</li><li>参数 <code>name</code>：字段名。</li><li>参数 <code>modifiers</code>：访问修饰符，默认 <code>private</code>；C# 下原样前置，C++ 下忽略。</li><li>返回：自身引用。</li><li>说明：C++ 的访问级别由类体的 <code>public:</code> 标签统一控制，C++ 没有 行内 <code>private T x;</code> 语法，因此这里忽略 ； 需要切换访问级别时用 <code>Raw</code> 写访问标签。</li></ul>
+<h4 id="codebuilderproperty方法"><code>CodeBuilder::Property</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Property(const String&amp; type, const String&amp; name)</code></pre>
+<p>写一个属性及其 get/set 访问器。</p>
+<ul><li>参数 <code>type</code>：属性类型。</li><li>参数 <code>name</code>：属性名。</li><li>返回：自身引用。</li><li>说明：C# 生成自动属性单行：<code>public T Name { get; set; }</code>。 C++ 没有属性语法，改为生成一对内联访问器：<code>T GetName() const</code> 与 <code>void SetName(const T&amp; value)</code>，两者读写同名的成员 <code>name</code>； 该成员需由调用方另行用 <code>Field</code> 声明（或本来就在类里）。 访问器名由属性名首字母大写得到。</li></ul>
+<h4 id="codebuildermethod方法"><code>CodeBuilder::Method</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Method(const String&amp; returnType, const String&amp; name, const Collections::List&lt;String&gt;&amp; parameters, const Collections::List&lt;String&gt;&amp; bodyLines)</code></pre>
+<p>写一个方法定义。</p>
+<ul><li>参数 <code>returnType</code>：返回类型。</li><li>参数 <code>name</code>：方法名。</li><li>参数 <code>parameters</code>：参数列表，每项写成 <code>类型 名字</code>（C++ 的默认值、引用符由调用方写进字符串）。</li><li>参数 <code>bodyLines</code>：方法体，每项一行，按方法体缩进写出；为空则生成空方法体。</li><li>返回：自身引用。</li><li>说明：C# 前置 <code>public</code>；C++ 依赖类体的 <code>public:</code>，不再重复。</li></ul>
+<h4 id="codebuilderconstructor方法"><code>CodeBuilder::Constructor</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Constructor(const String&amp; className, const Collections::List&lt;String&gt;&amp; parameters, const Collections::List&lt;String&gt;&amp; bodyLines)</code></pre>
+<p>写一个构造函数。</p>
+<ul><li>参数 <code>className</code>：类名，同时作为构造函数名。</li><li>参数 <code>parameters</code>：参数列表，写法同 <code>Method</code>。</li><li>参数 <code>bodyLines</code>：构造函数体，每项一行。</li><li>返回：自身引用。</li><li>说明：C# 写 <code>public Name(...)</code>；C++ 写 <code>Name(...)</code>。 不支持 C++ 的成员初始化列表，需要时把 <code>: a(1)</code> 拼进 的第一行之前，或用 <code>Raw</code> 手写整个构造函数。</li></ul>
+<h4 id="codebuildercomment方法"><code>CodeBuilder::Comment</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Comment(const String&amp; text)</code></pre>
+<p>写单行注释。</p>
+<ul><li>参数 <code>text</code>：注释正文；含换行时逐行加前缀，为空时写一个 <code>//</code>。</li><li>返回：自身引用。</li><li>说明：C# 与 C++ 的行注释都是 <code>//</code>，因此两种语言下输出一致。 类内调用时：若上方已有成员，会先补一个空行把注释与上一成员隔开； 连续多次调用不会在注释之间插空行，紧跟其后的成员也不再补空行， 从而让注释紧贴它所描述的成员。</li></ul>
+<h4 id="codebuilderraw方法"><code>CodeBuilder::Raw</code>（方法）</h4>
+<pre><code class="language-cpp">CodeBuilder&amp; Raw(const String&amp; text)</code></pre>
+<p>原样追加一行文本（仅套用当前缩进）。</p>
+<ul><li>参数 <code>text</code>：行内容，不做任何改写。</li><li>返回：自身引用。</li><li>说明：不参与成员空行管理，适合写特性、访问标签、预处理指令等。</li></ul>
+<h4 id="codebuilderbuild方法"><code>CodeBuilder::Build</code>（方法）</h4>
+<pre><code class="language-cpp">String Build()</code></pre>
+<p>取当前文本。</p>
+<ul><li>返回：完整源码；仍处于打开状态的类与命名空间会在副本上补齐右花括号， 因此结果始终是配平的。不重置状态，可重复调用且结果相同。</li></ul>
+<h4 id="codebuilderlanguage方法"><code>CodeBuilder::Language</code>（方法）</h4>
+<pre><code class="language-cpp">CodeLanguage Language() const noexcept</code></pre>
+<p>目标语言。</p>
+<ul><li>返回：构造时传入的语言。</li></ul>
+<h4 id="identifiersanitizer类型"><code>IdentifierSanitizer</code>（类型）</h4>
+<pre><code class="language-cpp">class IdentifierSanitizer final {</code></pre>
+<p>标识符处理：把任意文本清洗成合法标识符、判断关键字、生成不冲突的名字。</p>
+<ul><li>说明：只按 ASCII 判定：UTF-8 多字节序列的每个字节都会变成下划线并被折叠， 所以中文标识符最终会退化成一个 <code>_</code>。这是有意的取舍—— 生成的代码要能同时在 C# 与 MSVC/clang 的 C++ 下解析。</li></ul>
+<h4 id="identifiersanitizersanitize方法"><code>IdentifierSanitizer::Sanitize</code>（方法）</h4>
+<pre><code class="language-cpp">static String Sanitize(const String&amp; text)</code></pre>
+<p>把任意文本转成合法标识符。</p>
+<ul><li>参数 <code>text</code>：源文本。</li><li>返回：非空标识符。</li><li>说明：规则： ASCII 字母、数字、下划线保留，其余字节一律替换为 <code>_</code>； 连续的 <code>_</code> 折叠成一个； 结果以数字开头时在前面补 <code>_</code>； 结果为空时返回 <code>_</code>。 例：<code>"9lives!"</code> → <code>"_9lives_"</code>，<code>"a b"</code> → <code>"a_b"</code>， <code>"名前"</code> → <code>"_"</code>。</li></ul>
+<h4 id="identifiersanitizeriskeyword方法"><code>IdentifierSanitizer::IsKeyword</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsKeyword(const String&amp; text)</code></pre>
+<p>判断是否为 C# 或 C++ 关键字。</p>
+<ul><li>参数 <code>text</code>：待检查的文本，区分大小写。</li><li>返回：命中内置关键字表时 true。</li><li>说明：表里合并了两种语言的关键字（含 C++20 的 <code>concept</code>/<code>requires</code>/<code>co_await</code>、 C# 的 <code>string</code>/<code>var</code> 等）；对目标语言多余的项只会让清洗更保守， 不影响正确性。上下文关键字（如 C# 的 <code>async</code>）不在表内。</li></ul>
+<h4 id="identifiersanitizerunique方法"><code>IdentifierSanitizer::Unique</code>（方法）</h4>
+<pre><code class="language-cpp">static String Unique(const String&amp; base, const Collections::List&lt;String&gt;&amp; existing)</code></pre>
+<p>在已有名字集合中生成不冲突的名字。</p>
+<ul><li>参数 <code>base</code>：基础名；为空时按 <code>_</code> 处理。</li><li>参数 <code>existing</code>：已占用的名字集合。</li><li>返回：未被占用时原样返回，否则依次尝试 <code>base_2</code>、<code>base_3</code>……直到不冲突；极端情况下（候选耗尽）返回基础名。</li><li>说明：例：<code>Unique("a", { "a", "a_2" })</code> 得到 <code>"a_3"</code>。 只做字面比较，不区分大小写、不做清洗，需要时先调用 <code>Sanitize</code>。</li></ul>
+<h4 id="codesnippet类型"><code>CodeSnippet</code>（类型）</h4>
+<pre><code class="language-cpp">struct CodeSnippet {</code></pre>
+<p>一段带语言标签的源码文本，可直接转成 Markdown 围栏代码块。</p>
+<h4 id="codesnippetlanguage字段"><code>CodeSnippet::Language</code>（字段）</h4>
+<pre><code class="language-cpp">String Language</code></pre>
+<p>语言标签，如 <code>csharp</code>、<code>cpp</code>、<code>json</code>；可为空。</p>
+<h4 id="codesnippettext字段"><code>CodeSnippet::Text</code>（字段）</h4>
+<pre><code class="language-cpp">String Text</code></pre>
+<p>片段正文，按原样保留（含缩进与换行）。</p>
+<h4 id="codesnippettomarkdown方法"><code>CodeSnippet::ToMarkdown</code>（方法）</h4>
+<pre><code class="language-cpp">String ToMarkdown() const</code></pre>
+<p>转成 Markdown 围栏代码块。</p>
+<ul><li>返回：```<code>Language</code>、正文、````<code> 三段；正文末尾没有换行时补一个， 正文为空时得到 </code>``<code>Language</code> 与紧接的 ````` 两行。</li><li>说明：不校验语言标签是否合法，也不转义正文中的反引号。</li></ul>
+<h2 id="asl-codedom-codeformatterh">ASL/CodeDom/CodeFormatter.h</h2>
+<h4 id="codebracestyle类型"><code>CodeBraceStyle</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CodeBraceStyle : UInt8 {</code></pre>
+<p>大括号风格。</p>
+<h4 id="allman枚举值"><code>Allman</code>（枚举值）</h4>
+<pre><code class="language-cpp">Allman = 0</code></pre>
+<p>左大括号另起一行。</p>
+<h4 id="knr枚举值"><code>Knr</code>（枚举值）</h4>
+<pre><code class="language-cpp">Knr = 1</code></pre>
+<p>左大括号跟在语句末尾。</p>
+<h4 id="codeformatteroptions类型"><code>CodeFormatterOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct CodeFormatterOptions final {</code></pre>
+<p>格式化选项。</p>
+<h4 id="codeformatteroptionsindentwidth字段"><code>CodeFormatterOptions::IndentWidth</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 IndentWidth = 4</code></pre>
+<p>每级缩进空格数。</p>
+<h4 id="codeformatteroptionsbracestyle字段"><code>CodeFormatterOptions::BraceStyle</code>（字段）</h4>
+<pre><code class="language-cpp">CodeBraceStyle BraceStyle = CodeBraceStyle::Allman</code></pre>
+<p>大括号风格。</p>
+<h4 id="codeformatteroptionsmaxblanklines字段"><code>CodeFormatterOptions::MaxBlankLines</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxBlankLines = 1</code></pre>
+<p>连续空行最多保留几行（0 表示删除所有空行）。</p>
+<h4 id="codeformatteroptionsspaceaftercomma字段"><code>CodeFormatterOptions::SpaceAfterComma</code>（字段）</h4>
+<pre><code class="language-cpp">bool SpaceAfterComma = true</code></pre>
+<p>逗号后是否补一个空格。</p>
+<h4 id="codeformatter类型"><code>CodeFormatter</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeFormatter final {</code></pre>
+<p>确定性代码格式化器。</p>
+<h4 id="codeformatterformat方法"><code>CodeFormatter::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(StringView source, const CodeFormatterOptions&amp; options = CodeFormatterOptions{})</code></pre>
+<p>格式化一段 C 风格源码。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>options</code>：格式选项。</li><li>返回：格式化后的文本；空输入返回空串。</li></ul>
+<h2 id="asl-codedom-compilerh">ASL/CodeDom/Compiler.h</h2>
+<h4 id="codedomexception类型"><code>CodeDomException</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeDomException : public Runtime::SystemException {</code></pre>
+<p>类型 <code>CodeDomException</code>：职责与用法见下列公开成员。</p>
+<h4 id="codedomexceptioncodedomexception方法"><code>CodeDomException::CodeDomException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CodeDomException(String text) noexcept : Runtime::SystemException(std::move(text))</code></pre>
+<p>提供 <code>CodeDomException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpression类型"><code>CodeExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeExpression {</code></pre>
+<p>类型 <code>CodeExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="codeexpressioncodeexpression方法"><code>CodeExpression::~CodeExpression</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~CodeExpression()</code></pre>
+<p>提供 <code>~CodeExpression</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionemit方法"><code>CodeExpression::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String Emit() const</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionsnippet方法"><code>CodeExpression::Snippet</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Snippet(const String&amp; text)</code></pre>
+<p>提供 <code>Snippet</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionliteral方法"><code>CodeExpression::Literal</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Literal(Int64 value)</code></pre>
+<p>提供 <code>Literal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionliteral方法"><code>CodeExpression::Literal</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Literal(double value)</code></pre>
+<p>提供 <code>Literal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionliteral方法"><code>CodeExpression::Literal</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Literal(bool value)</code></pre>
+<p>提供 <code>Literal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionliteral方法"><code>CodeExpression::Literal</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Literal(const String&amp; value)</code></pre>
+<p>提供 <code>Literal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionliteral方法"><code>CodeExpression::Literal</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Literal(const char* value)</code></pre>
+<p>提供 <code>Literal</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionnull方法"><code>CodeExpression::Null</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Null()</code></pre>
+<p>提供 <code>Null</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codeexpressionfield方法"><code>CodeExpression::Field</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Field(const String&amp; target, const String&amp; fieldName)</code></pre>
+<p>函数 <code>Field</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>target</code>：输入参数 <code>target</code>。</li><li>参数 <code>fieldName</code>：输入参数 <code>fieldName</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codeexpressionproperty方法"><code>CodeExpression::Property</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Property(const String&amp; target, const String&amp; name)</code></pre>
+<p>函数 <code>Property</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>target</code>：输入参数 <code>target</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codeexpressioninvoke方法"><code>CodeExpression::Invoke</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Invoke( const String&amp; target, const String&amp; methodName, const Collections::List&lt;Memory::SharedPointer&lt;CodeExpression&gt;&gt;&amp; arguments)</code></pre>
+<p>函数 <code>Invoke</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>target</code>：输入参数 <code>target</code>。</li><li>参数 <code>methodName</code>：输入参数 <code>methodName</code>。</li><li>参数 <code>arguments</code>：输入参数 <code>arguments</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codeexpressionbinary方法"><code>CodeExpression::Binary</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; Binary( const String&amp; operation, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; left, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; right)</code></pre>
+<p>函数 <code>Binary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>operation</code>：输入参数 <code>operation</code>。</li><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codeexpressionnew方法"><code>CodeExpression::New</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeExpression&gt; New( const String&amp; typeName, const Collections::List&lt;Memory::SharedPointer&lt;CodeExpression&gt;&gt;&amp; arguments)</code></pre>
+<p>函数 <code>New</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>参数 <code>arguments</code>：输入参数 <code>arguments</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="snippetexpression类型"><code>SnippetExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class SnippetExpression : public CodeExpression {</code></pre>
+<p>类型 <code>SnippetExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="snippetexpressionsnippetexpression方法"><code>SnippetExpression::SnippetExpression</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SnippetExpression(String text) : value(std::move(text))</code></pre>
+<p>提供 <code>SnippetExpression</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="snippetexpressionemit方法"><code>SnippetExpression::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">String Emit() const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="literalexpression类型"><code>LiteralExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class LiteralExpression : public CodeExpression {</code></pre>
+<p>类型 <code>LiteralExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="literalexpressionliteralexpression方法"><code>LiteralExpression::LiteralExpression</code>（方法）</h4>
+<pre><code class="language-cpp">explicit LiteralExpression(String text) : value(std::move(text))</code></pre>
+<p>提供 <code>LiteralExpression</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="literalexpressionemit方法"><code>LiteralExpression::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">String Emit() const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="referenceexpression类型"><code>ReferenceExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class ReferenceExpression : public CodeExpression {</code></pre>
+<p>类型 <code>ReferenceExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="referenceexpressionreferenceexpression方法"><code>ReferenceExpression::ReferenceExpression</code>（方法）</h4>
+<pre><code class="language-cpp">ReferenceExpression(String targetValue, String memberValue, const char* separator) : target(std::move(targetValue)) , member(std::move(memberValue)) , join(separator)</code></pre>
+<p>提供 <code>ReferenceExpression</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>targetValue</code>：其类型与用途由方法签名决定。</li><li>参数 <code>memberValue</code>：其类型与用途由方法签名决定。</li><li>参数 <code>separator</code>：分隔符。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="referenceexpressionemit方法"><code>ReferenceExpression::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">String Emit() const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="invokeexpression类型"><code>InvokeExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class InvokeExpression : public CodeExpression {</code></pre>
+<p>类型 <code>InvokeExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="invokeexpressioninvokeexpression方法"><code>InvokeExpression::InvokeExpression</code>（方法）</h4>
+<pre><code class="language-cpp">InvokeExpression(String targetValue, String methodValue, const Collections::List&lt;Memory::SharedPointer&lt;CodeExpression&gt;&gt;&amp; args) : target(std::move(targetValue)) , method(std::move(methodValue)) , arguments(args)</code></pre>
+<p>函数 <code>InvokeExpression</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>targetValue</code>：输入参数 <code>targetValue</code>。</li><li>参数 <code>methodValue</code>：输入参数 <code>methodValue</code>。</li><li>参数 <code>args</code>：输入参数 <code>args</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="invokeexpressionemit方法"><code>InvokeExpression::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">String Emit() const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryexpression类型"><code>BinaryExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class BinaryExpression : public CodeExpression {</code></pre>
+<p>类型 <code>BinaryExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="binaryexpressionbinaryexpression方法"><code>BinaryExpression::BinaryExpression</code>（方法）</h4>
+<pre><code class="language-cpp">BinaryExpression(String operationValue, Memory::SharedPointer&lt;CodeExpression&gt; leftValue, Memory::SharedPointer&lt;CodeExpression&gt; rightValue) : operation(std::move(operationValue)) , left(std::move(leftValue)) , right(std::move(rightValue))</code></pre>
+<p>函数 <code>BinaryExpression</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>operationValue</code>：输入参数 <code>operationValue</code>。</li><li>参数 <code>leftValue</code>：输入参数 <code>leftValue</code>。</li><li>参数 <code>rightValue</code>：输入参数 <code>rightValue</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryexpressionemit方法"><code>BinaryExpression::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">String Emit() const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="objectcreationexpression类型"><code>ObjectCreationExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class ObjectCreationExpression : public CodeExpression {</code></pre>
+<p>类型 <code>ObjectCreationExpression</code>：职责与用法见下列公开成员。</p>
+<h4 id="objectcreationexpressionobjectcreationexpression方法"><code>ObjectCreationExpression::ObjectCreationExpression</code>（方法）</h4>
+<pre><code class="language-cpp">ObjectCreationExpression(String typeValue, const Collections::List&lt;Memory::SharedPointer&lt;CodeExpression&gt;&gt;&amp; args) : typeName(std::move(typeValue)) , arguments(args)</code></pre>
+<p>函数 <code>ObjectCreationExpression</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeValue</code>：输入参数 <code>typeValue</code>。</li><li>参数 <code>args</code>：输入参数 <code>args</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="objectcreationexpressionemit方法"><code>ObjectCreationExpression::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">String Emit() const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="snippet方法"><code>Snippet</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Snippet(const String&amp; text)</code></pre>
+<p>函数 <code>Snippet</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="literal方法"><code>Literal</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Literal(Int64 value)</code></pre>
+<p>函数 <code>Literal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="literal方法"><code>Literal</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Literal(double value)</code></pre>
+<p>函数 <code>Literal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="literal方法"><code>Literal</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Literal(bool value)</code></pre>
+<p>函数 <code>Literal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="literal方法"><code>Literal</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Literal(const String&amp; value)</code></pre>
+<p>函数 <code>Literal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="literal方法"><code>Literal</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Literal(const char* value)</code></pre>
+<p>函数 <code>Literal</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="null方法"><code>Null</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Null()</code></pre>
+<p>函数 <code>Null</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="field方法"><code>Field</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Field(const String&amp; target, const String&amp; fieldName)</code></pre>
+<p>函数 <code>Field</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>target</code>：输入参数 <code>target</code>。</li><li>参数 <code>fieldName</code>：输入参数 <code>fieldName</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="property方法"><code>Property</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Property(const String&amp; target, const String&amp; name)</code></pre>
+<p>函数 <code>Property</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>target</code>：输入参数 <code>target</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="invoke方法"><code>Invoke</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Invoke( const String&amp; target, const String&amp; methodName, const Collections::List&lt;Memory::SharedPointer&lt;CodeExpression&gt;&gt;&amp; arguments)</code></pre>
+<p>函数 <code>Invoke</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>target</code>：输入参数 <code>target</code>。</li><li>参数 <code>methodName</code>：输入参数 <code>methodName</code>。</li><li>参数 <code>arguments</code>：输入参数 <code>arguments</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binary方法"><code>Binary</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::Binary( const String&amp; operation, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; left, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; right)</code></pre>
+<p>函数 <code>Binary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>operation</code>：输入参数 <code>operation</code>。</li><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="new方法"><code>New</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeExpression&gt; CodeExpression::New( const String&amp; typeName, const Collections::List&lt;Memory::SharedPointer&lt;CodeExpression&gt;&gt;&amp; arguments)</code></pre>
+<p>函数 <code>New</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>参数 <code>arguments</code>：输入参数 <code>arguments</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatement类型"><code>CodeStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeStatement {</code></pre>
+<p>类型 <code>CodeStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="codestatementcodestatement方法"><code>CodeStatement::~CodeStatement</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~CodeStatement()</code></pre>
+<p>提供 <code>~CodeStatement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codestatementemit方法"><code>CodeStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Emit(StringBuilder&amp; builder, Int32 indent) const</code></pre>
+<p>生成一行或多行语句；indent 是当前缩进层级</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codestatementexpression方法"><code>CodeStatement::Expression</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; Expression( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; expression)</code></pre>
+<p>函数 <code>Expression</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>expression</code>：输入参数 <code>expression</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatementassign方法"><code>CodeStatement::Assign</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; Assign( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; left, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; right)</code></pre>
+<p>函数 <code>Assign</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatementreturn方法"><code>CodeStatement::Return</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; Return( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; expression)</code></pre>
+<p>函数 <code>Return</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>expression</code>：输入参数 <code>expression</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatementdeclare方法"><code>CodeStatement::Declare</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; Declare( const String&amp; typeName, const String&amp; variableName, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; initializer = Memory::SharedPointer&lt;CodeExpression&gt;())</code></pre>
+<p>函数 <code>Declare</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>参数 <code>variableName</code>：输入参数 <code>variableName</code>。</li><li>参数 <code>initializer</code>：输入参数 <code>initializer</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatementif方法"><code>CodeStatement::If</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; If( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; condition, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; trueStatements, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; falseStatements = Collections::List&lt;Memory::SharedP...</code></pre>
+<p>函数 <code>If</code>：按参数完成对应操作。</p>
+<h4 id="codestatementfor方法"><code>CodeStatement::For</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; For( const String&amp; initializer, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; condition, const String&amp; increment, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; statements)</code></pre>
+<p>函数 <code>For</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>initializer</code>：输入参数 <code>initializer</code>。</li><li>参数 <code>condition</code>：输入参数 <code>condition</code>。</li><li>参数 <code>increment</code>：输入参数 <code>increment</code>。</li><li>参数 <code>statements</code>：输入参数 <code>statements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatementforeach方法"><code>CodeStatement::ForEach</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; ForEach( const String&amp; typeName, const String&amp; variableName, const String&amp; collection, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; statements)</code></pre>
+<p>函数 <code>ForEach</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>参数 <code>variableName</code>：输入参数 <code>variableName</code>。</li><li>参数 <code>collection</code>：输入参数 <code>collection</code>。</li><li>参数 <code>statements</code>：输入参数 <code>statements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatementwhile方法"><code>CodeStatement::While</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; While( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; condition, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; statements)</code></pre>
+<p>函数 <code>While</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>condition</code>：输入参数 <code>condition</code>。</li><li>参数 <code>statements</code>：输入参数 <code>statements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codestatementsnippet方法"><code>CodeStatement::Snippet</code>（方法）</h4>
+<pre><code class="language-cpp">static Memory::SharedPointer&lt;CodeStatement&gt; Snippet(const String&amp; text)</code></pre>
+<p>提供 <code>Snippet</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="indent方法"><code>Indent</code>（方法）</h4>
+<pre><code class="language-cpp">inline void Indent(StringBuilder&amp; builder, Int32 level)</code></pre>
+<p>执行 <code>Indent</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>level</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="emitblock方法"><code>EmitBlock</code>（方法）</h4>
+<pre><code class="language-cpp">inline void EmitBlock(StringBuilder&amp; builder, Int32 indent, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; statements)</code></pre>
+<p>函数 <code>EmitBlock</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>builder</code>：输入参数 <code>builder</code>。</li><li>参数 <code>indent</code>：输入参数 <code>indent</code>。</li><li>参数 <code>statements</code>：输入参数 <code>statements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="expressionstatement类型"><code>ExpressionStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class ExpressionStatement : public CodeStatement {</code></pre>
+<p>类型 <code>ExpressionStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="expressionstatementexpressionstatement方法"><code>ExpressionStatement::ExpressionStatement</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ExpressionStatement(Memory::SharedPointer&lt;CodeExpression&gt; value) : expression(std::move(value))</code></pre>
+<p>提供 <code>ExpressionStatement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expressionstatementemit方法"><code>ExpressionStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="assignstatement类型"><code>AssignStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class AssignStatement : public CodeStatement {</code></pre>
+<p>类型 <code>AssignStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="assignstatementassignstatement方法"><code>AssignStatement::AssignStatement</code>（方法）</h4>
+<pre><code class="language-cpp">AssignStatement(Memory::SharedPointer&lt;CodeExpression&gt; leftValue, Memory::SharedPointer&lt;CodeExpression&gt; rightValue) : left(std::move(leftValue)) , right(std::move(rightValue))</code></pre>
+<p>函数 <code>AssignStatement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>leftValue</code>：输入参数 <code>leftValue</code>。</li><li>参数 <code>rightValue</code>：输入参数 <code>rightValue</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="assignstatementemit方法"><code>AssignStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="returnstatement类型"><code>ReturnStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class ReturnStatement : public CodeStatement {</code></pre>
+<p>类型 <code>ReturnStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="returnstatementreturnstatement方法"><code>ReturnStatement::ReturnStatement</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ReturnStatement(Memory::SharedPointer&lt;CodeExpression&gt; value) : expression(std::move(value))</code></pre>
+<p>提供 <code>ReturnStatement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="returnstatementemit方法"><code>ReturnStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="declarationstatement类型"><code>DeclarationStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class DeclarationStatement : public CodeStatement {</code></pre>
+<p>类型 <code>DeclarationStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="declarationstatementdeclarationstatement方法"><code>DeclarationStatement::DeclarationStatement</code>（方法）</h4>
+<pre><code class="language-cpp">DeclarationStatement(String typeValue, String nameValue, Memory::SharedPointer&lt;CodeExpression&gt; initializerValue) : typeName(std::move(typeValue)) , variableName(std::move(nameValue)) , initializer(std::move(initializerValue))</code></pre>
+<p>函数 <code>DeclarationStatement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeValue</code>：输入参数 <code>typeValue</code>。</li><li>参数 <code>nameValue</code>：输入参数 <code>nameValue</code>。</li><li>参数 <code>initializerValue</code>：输入参数 <code>initializerValue</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="declarationstatementemit方法"><code>DeclarationStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ifstatement类型"><code>IfStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class IfStatement : public CodeStatement {</code></pre>
+<p>类型 <code>IfStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="ifstatementifstatement方法"><code>IfStatement::IfStatement</code>（方法）</h4>
+<pre><code class="language-cpp">IfStatement(Memory::SharedPointer&lt;CodeExpression&gt; conditionValue, Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt; trueValue, Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt; falseValue) : condition(std::move(conditionValue)) , trueStatements(std::move(trueValue)) , falseStatements(...</code></pre>
+<p>函数 <code>IfStatement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>conditionValue</code>：输入参数 <code>conditionValue</code>。</li><li>参数 <code>trueValue</code>：输入参数 <code>trueValue</code>。</li><li>参数 <code>falseValue</code>：输入参数 <code>falseValue</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="ifstatementemit方法"><code>IfStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="forstatement类型"><code>ForStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class ForStatement : public CodeStatement {</code></pre>
+<p>类型 <code>ForStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="forstatementforstatement方法"><code>ForStatement::ForStatement</code>（方法）</h4>
+<pre><code class="language-cpp">ForStatement(String initializerValue, Memory::SharedPointer&lt;CodeExpression&gt; conditionValue, String incrementValue, Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt; body) : initializer(std::move(initializerValue)) , condition(std::move(conditionValue)) , increment(std::move(incrementValue))...</code></pre>
+<p>函数 <code>ForStatement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>initializerValue</code>：输入参数 <code>initializerValue</code>。</li><li>参数 <code>conditionValue</code>：输入参数 <code>conditionValue</code>。</li><li>参数 <code>incrementValue</code>：输入参数 <code>incrementValue</code>。</li><li>参数 <code>body</code>：输入参数 <code>body</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="forstatementemit方法"><code>ForStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="foreachstatement类型"><code>ForEachStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class ForEachStatement : public CodeStatement {</code></pre>
+<p>类型 <code>ForEachStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="foreachstatementforeachstatement方法"><code>ForEachStatement::ForEachStatement</code>（方法）</h4>
+<pre><code class="language-cpp">ForEachStatement(String typeValue, String nameValue, String collectionValue, Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt; body) : typeName(std::move(typeValue)) , variableName(std::move(nameValue)) , collection(std::move(collectionValue)) , statements(std::move(body))</code></pre>
+<p>函数 <code>ForEachStatement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeValue</code>：输入参数 <code>typeValue</code>。</li><li>参数 <code>nameValue</code>：输入参数 <code>nameValue</code>。</li><li>参数 <code>collectionValue</code>：输入参数 <code>collectionValue</code>。</li><li>参数 <code>body</code>：输入参数 <code>body</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="foreachstatementemit方法"><code>ForEachStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="whilestatement类型"><code>WhileStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class WhileStatement : public CodeStatement {</code></pre>
+<p>类型 <code>WhileStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="whilestatementwhilestatement方法"><code>WhileStatement::WhileStatement</code>（方法）</h4>
+<pre><code class="language-cpp">WhileStatement(Memory::SharedPointer&lt;CodeExpression&gt; conditionValue, Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt; body) : condition(std::move(conditionValue)) , statements(std::move(body))</code></pre>
+<p>函数 <code>WhileStatement</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>conditionValue</code>：输入参数 <code>conditionValue</code>。</li><li>参数 <code>body</code>：输入参数 <code>body</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="whilestatementemit方法"><code>WhileStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="snippetstatement类型"><code>SnippetStatement</code>（类型）</h4>
+<pre><code class="language-cpp">class SnippetStatement : public CodeStatement {</code></pre>
+<p>类型 <code>SnippetStatement</code>：职责与用法见下列公开成员。</p>
+<h4 id="snippetstatementsnippetstatement方法"><code>SnippetStatement::SnippetStatement</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SnippetStatement(String text) : value(std::move(text))</code></pre>
+<p>提供 <code>SnippetStatement</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="snippetstatementemit方法"><code>SnippetStatement::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="expression方法"><code>Expression</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::Expression( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; expression)</code></pre>
+<p>函数 <code>Expression</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>expression</code>：输入参数 <code>expression</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="assign方法"><code>Assign</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::Assign( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; left, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; right)</code></pre>
+<p>函数 <code>Assign</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="return方法"><code>Return</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::Return( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; expression)</code></pre>
+<p>函数 <code>Return</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>expression</code>：输入参数 <code>expression</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="declare方法"><code>Declare</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::Declare( const String&amp; typeName, const String&amp; variableName, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; initializer)</code></pre>
+<p>函数 <code>Declare</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>参数 <code>variableName</code>：输入参数 <code>variableName</code>。</li><li>参数 <code>initializer</code>：输入参数 <code>initializer</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="if方法"><code>If</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::If( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; condition, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; trueStatements, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; falseStatements)</code></pre>
+<p>函数 <code>If</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>condition</code>：输入参数 <code>condition</code>。</li><li>参数 <code>trueStatements</code>：输入参数 <code>trueStatements</code>。</li><li>参数 <code>falseStatements</code>：输入参数 <code>falseStatements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="for方法"><code>For</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::For( const String&amp; initializer, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; condition, const String&amp; increment, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; statements)</code></pre>
+<p>函数 <code>For</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>initializer</code>：输入参数 <code>initializer</code>。</li><li>参数 <code>condition</code>：输入参数 <code>condition</code>。</li><li>参数 <code>increment</code>：输入参数 <code>increment</code>。</li><li>参数 <code>statements</code>：输入参数 <code>statements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="foreach方法"><code>ForEach</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::ForEach( const String&amp; typeName, const String&amp; variableName, const String&amp; collection, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; statements)</code></pre>
+<p>函数 <code>ForEach</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeName</code>：输入参数 <code>typeName</code>。</li><li>参数 <code>variableName</code>：输入参数 <code>variableName</code>。</li><li>参数 <code>collection</code>：输入参数 <code>collection</code>。</li><li>参数 <code>statements</code>：输入参数 <code>statements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="while方法"><code>While</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::While( const Memory::SharedPointer&lt;CodeExpression&gt;&amp; condition, const Collections::List&lt;Memory::SharedPointer&lt;CodeStatement&gt;&gt;&amp; statements)</code></pre>
+<p>函数 <code>While</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>condition</code>：输入参数 <code>condition</code>。</li><li>参数 <code>statements</code>：输入参数 <code>statements</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="snippet方法"><code>Snippet</code>（方法）</h4>
+<pre><code class="language-cpp">inline Memory::SharedPointer&lt;CodeStatement&gt; CodeStatement::Snippet(const String&amp; text)</code></pre>
+<p>函数 <code>Snippet</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codetypemember类型"><code>CodeTypeMember</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeTypeMember {</code></pre>
+<p>类型 <code>CodeTypeMember</code>：职责与用法见下列公开成员。</p>
+<h4 id="codetypemembercodetypemember方法"><code>CodeTypeMember::~CodeTypeMember</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~CodeTypeMember()</code></pre>
+<p>提供 <code>~CodeTypeMember</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypemembername方法"><code>CodeTypeMember::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypememberemit方法"><code>CodeTypeMember::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Emit(StringBuilder&amp; builder, Int32 indent) const</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codememberfield类型"><code>CodeMemberField</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeMemberField : public CodeTypeMember {</code></pre>
+<p>类型 <code>CodeMemberField</code>：职责与用法见下列公开成员。</p>
+<h4 id="codememberfieldcodememberfield方法"><code>CodeMemberField::CodeMemberField</code>（方法）</h4>
+<pre><code class="language-cpp">CodeMemberField(String typeValue, String name, Memory::SharedPointer&lt;CodeExpression&gt; initializerValue = Memory::SharedPointer&lt;CodeExpression&gt;()) : CodeTypeMember(std::move(name)) , typeName(std::move(typeValue)) , initializer(std::move(initializerValue))</code></pre>
+<p>函数 <code>CodeMemberField</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeValue</code>：输入参数 <code>typeValue</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>参数 <code>initializerValue</code>：输入参数 <code>initializerValue</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codememberfieldemit方法"><code>CodeMemberField::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codememberproperty类型"><code>CodeMemberProperty</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeMemberProperty : public CodeTypeMember {</code></pre>
+<p>类型 <code>CodeMemberProperty</code>：职责与用法见下列公开成员。</p>
+<h4 id="codememberpropertycodememberproperty方法"><code>CodeMemberProperty::CodeMemberProperty</code>（方法）</h4>
+<pre><code class="language-cpp">CodeMemberProperty(String typeValue, String name) : CodeTypeMember(std::move(name)) , typeName(std::move(typeValue))</code></pre>
+<p>提供 <code>CodeMemberProperty</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>typeValue</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codememberpropertyhasgetter方法"><code>CodeMemberProperty::HasGetter</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasGetter() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasGetter</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="codememberpropertyhassetter方法"><code>CodeMemberProperty::HasSetter</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasSetter() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasSetter</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="codememberpropertysetautoproperty方法"><code>CodeMemberProperty::SetAutoProperty</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAutoProperty(bool value) noexcept</code></pre>
+<p>设置 <code>SetAutoProperty</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codememberpropertyaddgetstatement方法"><code>CodeMemberProperty::AddGetStatement</code>（方法）</h4>
+<pre><code class="language-cpp">void AddGetStatement(const Memory::SharedPointer&lt;CodeStatement&gt;&amp; statement)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>statement</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codememberpropertyaddsetstatement方法"><code>CodeMemberProperty::AddSetStatement</code>（方法）</h4>
+<pre><code class="language-cpp">void AddSetStatement(const Memory::SharedPointer&lt;CodeStatement&gt;&amp; statement)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>statement</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codememberpropertyemit方法"><code>CodeMemberProperty::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codemembermethod类型"><code>CodeMemberMethod</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeMemberMethod : public CodeTypeMember {</code></pre>
+<p>类型 <code>CodeMemberMethod</code>：职责与用法见下列公开成员。</p>
+<h4 id="codemembermethodparameter类型"><code>CodeMemberMethod::Parameter</code>（类型）</h4>
+<pre><code class="language-cpp">struct Parameter {</code></pre>
+<p>类型 <code>Parameter</code>：职责与用法见下列公开成员。</p>
+<h4 id="codemembermethodparametertypename字段"><code>CodeMemberMethod::Parameter::TypeName</code>（字段）</h4>
+<pre><code class="language-cpp">String TypeName</code></pre>
+<p>保存 <code>TypeName</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="codemembermethodparametername字段"><code>CodeMemberMethod::Parameter::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>保存 <code>Name</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="codemembermethodparameterisout字段"><code>CodeMemberMethod::Parameter::IsOut</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsOut = false</code></pre>
+<p>保存 <code>IsOut</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="codemembermethodcodemembermethod方法"><code>CodeMemberMethod::CodeMemberMethod</code>（方法）</h4>
+<pre><code class="language-cpp">CodeMemberMethod(String returnTypeValue, String name) : CodeTypeMember(std::move(name)) , returnType(std::move(returnTypeValue))</code></pre>
+<p>提供 <code>CodeMemberMethod</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>returnTypeValue</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codemembermethodaddparameter方法"><code>CodeMemberMethod::AddParameter</code>（方法）</h4>
+<pre><code class="language-cpp">void AddParameter(const String&amp; typeName, const String&amp; name, bool isOut = false)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>typeName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>参数 <code>isOut</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codemembermethodaddstatement方法"><code>CodeMemberMethod::AddStatement</code>（方法）</h4>
+<pre><code class="language-cpp">void AddStatement(const Memory::SharedPointer&lt;CodeStatement&gt;&amp; statement)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>statement</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codemembermethodsetcomment方法"><code>CodeMemberMethod::SetComment</code>（方法）</h4>
+<pre><code class="language-cpp">void SetComment(const String&amp; value)</code></pre>
+<p>设置 <code>SetComment</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codemembermethodsetisstatic方法"><code>CodeMemberMethod::SetIsStatic</code>（方法）</h4>
+<pre><code class="language-cpp">void SetIsStatic(bool value) noexcept</code></pre>
+<p>设置 <code>SetIsStatic</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codemembermethodemit方法"><code>CodeMemberMethod::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const override</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypekind类型"><code>CodeTypeKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CodeTypeKind : UInt8 {</code></pre>
+<p>类型 <code>CodeTypeKind</code>：职责与用法见下列公开成员。</p>
+<h4 id="class枚举值"><code>Class</code>（枚举值）</h4>
+<pre><code class="language-cpp">Class = 0</code></pre>
+<p>枚举值 <code>Class</code>。</p>
+<h4 id="struct枚举值"><code>Struct</code>（枚举值）</h4>
+<pre><code class="language-cpp">Struct</code></pre>
+<p>枚举值 <code>Struct</code>。</p>
+<h4 id="interface枚举值"><code>Interface</code>（枚举值）</h4>
+<pre><code class="language-cpp">Interface</code></pre>
+<p>枚举值 <code>Interface</code>。</p>
+<h4 id="codetypedeclaration类型"><code>CodeTypeDeclaration</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeTypeDeclaration {</code></pre>
+<p>类型 <code>CodeTypeDeclaration</code>：职责与用法见下列公开成员。</p>
+<h4 id="codetypedeclarationcodetypedeclaration方法"><code>CodeTypeDeclaration::CodeTypeDeclaration</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CodeTypeDeclaration(String name) : typeName(std::move(name))</code></pre>
+<p>提供 <code>CodeTypeDeclaration</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationname方法"><code>CodeTypeDeclaration::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationsetname方法"><code>CodeTypeDeclaration::SetName</code>（方法）</h4>
+<pre><code class="language-cpp">void SetName(const String&amp; value)</code></pre>
+<p>设置 <code>SetName</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationkind方法"><code>CodeTypeDeclaration::Kind</code>（方法）</h4>
+<pre><code class="language-cpp">CodeTypeKind Kind() const noexcept</code></pre>
+<p>提供 <code>Kind</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationsetkind方法"><code>CodeTypeDeclaration::SetKind</code>（方法）</h4>
+<pre><code class="language-cpp">void SetKind(CodeTypeKind value) noexcept</code></pre>
+<p>设置 <code>SetKind</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationaddbasetype方法"><code>CodeTypeDeclaration::AddBaseType</code>（方法）</h4>
+<pre><code class="language-cpp">void AddBaseType(const String&amp; baseType)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>baseType</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationsetcomment方法"><code>CodeTypeDeclaration::SetComment</code>（方法）</h4>
+<pre><code class="language-cpp">void SetComment(const String&amp; value)</code></pre>
+<p>设置 <code>SetComment</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationaddfield方法"><code>CodeTypeDeclaration::AddField</code>（方法）</h4>
+<pre><code class="language-cpp">CodeMemberField&amp; AddField( const String&amp; type, const String&amp; name, const Memory::SharedPointer&lt;CodeExpression&gt;&amp; initializer = Memory::SharedPointer&lt;CodeExpression&gt;())</code></pre>
+<p>函数 <code>AddField</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>type</code>：输入参数 <code>type</code>。</li><li>参数 <code>name</code>：输入参数 <code>name</code>。</li><li>参数 <code>initializer</code>：输入参数 <code>initializer</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="codetypedeclarationaddmethod方法"><code>CodeTypeDeclaration::AddMethod</code>（方法）</h4>
+<pre><code class="language-cpp">CodeMemberMethod&amp; AddMethod(const String&amp; returnType, const String&amp; name)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>returnType</code>：其类型与用途由方法签名决定。</li><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationaddproperty方法"><code>CodeTypeDeclaration::AddProperty</code>（方法）</h4>
+<pre><code class="language-cpp">CodeMemberProperty&amp; AddProperty(const String&amp; type, const String&amp; name)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>type</code>：类型标识。</li><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codetypedeclarationemit方法"><code>CodeTypeDeclaration::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder, Int32 indent) const</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>参数 <code>indent</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codenamespace类型"><code>CodeNamespace</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeNamespace {</code></pre>
+<p>类型 <code>CodeNamespace</code>：职责与用法见下列公开成员。</p>
+<h4 id="codenamespacecodenamespace方法"><code>CodeNamespace::CodeNamespace</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CodeNamespace(String name) : namespaceName(std::move(name))</code></pre>
+<p>提供 <code>CodeNamespace</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codenamespacename方法"><code>CodeNamespace::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codenamespaceaddtype方法"><code>CodeNamespace::AddType</code>（方法）</h4>
+<pre><code class="language-cpp">CodeTypeDeclaration&amp; AddType(const String&amp; name)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codenamespaceemit方法"><code>CodeNamespace::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder) const</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codecompileunit类型"><code>CodeCompileUnit</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeCompileUnit {</code></pre>
+<p>类型 <code>CodeCompileUnit</code>：职责与用法见下列公开成员。</p>
+<h4 id="codecompileunitaddnamespace方法"><code>CodeCompileUnit::AddNamespace</code>（方法）</h4>
+<pre><code class="language-cpp">CodeNamespace&amp; AddNamespace(const String&amp; name)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codecompileunitaddusing方法"><code>CodeCompileUnit::AddUsing</code>（方法）</h4>
+<pre><code class="language-cpp">void AddUsing(const String&amp; name)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codecompileunitsetcomment方法"><code>CodeCompileUnit::SetComment</code>（方法）</h4>
+<pre><code class="language-cpp">void SetComment(const String&amp; value)</code></pre>
+<p>设置 <code>SetComment</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codecompileunitnamespaces方法"><code>CodeCompileUnit::Namespaces</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;CodeNamespace&gt;&amp; Namespaces() const noexcept</code></pre>
+<p>提供 <code>Namespaces</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codecompileunitemit方法"><code>CodeCompileUnit::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">void Emit(StringBuilder&amp; builder) const</code></pre>
+<p>提供 <code>Emit</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>builder</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codedomprovider类型"><code>CodeDomProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeDomProvider {</code></pre>
+<p>类型 <code>CodeDomProvider</code>：职责与用法见下列公开成员。</p>
+<h4 id="codedomprovidercodedomprovider方法"><code>CodeDomProvider::~CodeDomProvider</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~CodeDomProvider()</code></pre>
+<p>提供 <code>~CodeDomProvider</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codedomproviderfileextension方法"><code>CodeDomProvider::FileExtension</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String FileExtension() const</code></pre>
+<p>提供 <code>FileExtension</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codedomproviderlanguagename方法"><code>CodeDomProvider::LanguageName</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String LanguageName() const</code></pre>
+<p>提供 <code>LanguageName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="codedomprovidergeneratecodefromcompileunit方法"><code>CodeDomProvider::GenerateCodeFromCompileUnit</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String GenerateCodeFromCompileUnit(const CodeCompileUnit&amp; unit) const</code></pre>
+<p>构造并返回 <code>GenerateCodeFromCompileUnit</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>unit</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="csharpcodeprovider类型"><code>CSharpCodeProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class CSharpCodeProvider : public CodeDomProvider {</code></pre>
+<p>类型 <code>CSharpCodeProvider</code>：职责与用法见下列公开成员。</p>
+<h4 id="csharpcodeproviderfileextension方法"><code>CSharpCodeProvider::FileExtension</code>（方法）</h4>
+<pre><code class="language-cpp">String FileExtension() const override</code></pre>
+<p>提供 <code>FileExtension</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="csharpcodeproviderlanguagename方法"><code>CSharpCodeProvider::LanguageName</code>（方法）</h4>
+<pre><code class="language-cpp">String LanguageName() const override</code></pre>
+<p>提供 <code>LanguageName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="csharpcodeprovidergeneratecodefromcompileunit方法"><code>CSharpCodeProvider::GenerateCodeFromCompileUnit</code>（方法）</h4>
+<pre><code class="language-cpp">String GenerateCodeFromCompileUnit(const CodeCompileUnit&amp; unit) const override</code></pre>
+<p>构造并返回 <code>GenerateCodeFromCompileUnit</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>unit</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-codedom-compilerparametersh">ASL/CodeDom/CompilerParameters.h</h2>
+<h4 id="compilererror类型"><code>CompilerError</code>（类型）</h4>
+<pre><code class="language-cpp">class CompilerError {</code></pre>
+<p>类型 <code>CompilerError</code>：职责与用法见下列公开成员。</p>
+<h4 id="compilererrorcompilererror方法"><code>CompilerError::CompilerError</code>（方法）</h4>
+<pre><code class="language-cpp">CompilerError()</code></pre>
+<p>提供 <code>CompilerError</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilererrorcompilererror方法"><code>CompilerError::CompilerError</code>（方法）</h4>
+<pre><code class="language-cpp">CompilerError(String file, Int32 line, Int32 column, String number, String text, bool warning = false) : fileName(std::move(file)) , lineNumber(line) , columnNumber(column) , errorNumber(std::move(number)) , errorText(std::move(text)) , isWarning(warning)</code></pre>
+<p>构造 <code>CompilerError</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>file</code>：输入参数 <code>file</code>。</li><li>参数 <code>line</code>：输入参数 <code>line</code>。</li><li>参数 <code>column</code>：输入参数 <code>column</code>。</li><li>参数 <code>number</code>：输入参数 <code>number</code>。</li><li>参数 <code>text</code>：输入参数 <code>text</code>。</li><li>参数 <code>warning</code>：输入参数 <code>warning</code>。</li></ul>
+<h4 id="compilererrorfilename方法"><code>CompilerError::FileName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; FileName() const noexcept</code></pre>
+<p>提供 <code>FileName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilererrorline方法"><code>CompilerError::Line</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Line() const noexcept</code></pre>
+<p>提供 <code>Line</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilererrorcolumn方法"><code>CompilerError::Column</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Column() const noexcept</code></pre>
+<p>提供 <code>Column</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilererrorerrornumber方法"><code>CompilerError::ErrorNumber</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ErrorNumber() const noexcept</code></pre>
+<p>输出 <code>ErrorNumber</code> 对应的日志级别消息。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilererrorerrortext方法"><code>CompilerError::ErrorText</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; ErrorText() const noexcept</code></pre>
+<p>输出 <code>ErrorText</code> 对应的日志级别消息。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilererroriswarning方法"><code>CompilerError::IsWarning</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsWarning() const noexcept</code></pre>
+<p>判断 <code>IsWarning</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="compilererrortostring方法"><code>CompilerError::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="compilerparameters类型"><code>CompilerParameters</code>（类型）</h4>
+<pre><code class="language-cpp">class CompilerParameters {</code></pre>
+<p>类型 <code>CompilerParameters</code>：职责与用法见下列公开成员。</p>
+<h4 id="compilerparameterscompilerparameters方法"><code>CompilerParameters::CompilerParameters</code>（方法）</h4>
+<pre><code class="language-cpp">CompilerParameters()</code></pre>
+<p>提供 <code>CompilerParameters</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterscompilerparameters方法"><code>CompilerParameters::CompilerParameters</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CompilerParameters(Collections::List&lt;String&gt; assemblies) : referencedAssemblies(std::move(assemblies))</code></pre>
+<p>提供 <code>CompilerParameters</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>assemblies</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparametersoutputassembly方法"><code>CompilerParameters::OutputAssembly</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; OutputAssembly() const noexcept</code></pre>
+<p>提供 <code>OutputAssembly</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssetoutputassembly方法"><code>CompilerParameters::SetOutputAssembly</code>（方法）</h4>
+<pre><code class="language-cpp">void SetOutputAssembly(const String&amp; value)</code></pre>
+<p>设置 <code>SetOutputAssembly</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparametersgenerateexecutable方法"><code>CompilerParameters::GenerateExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">bool GenerateExecutable() const noexcept</code></pre>
+<p>构造并返回 <code>GenerateExecutable</code> 描述的新实例或结果。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssetgenerateexecutable方法"><code>CompilerParameters::SetGenerateExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">void SetGenerateExecutable(bool value) noexcept</code></pre>
+<p>设置 <code>SetGenerateExecutable</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparametersgenerateinmemory方法"><code>CompilerParameters::GenerateInMemory</code>（方法）</h4>
+<pre><code class="language-cpp">bool GenerateInMemory() const noexcept</code></pre>
+<p>构造并返回 <code>GenerateInMemory</code> 描述的新实例或结果。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssetgenerateinmemory方法"><code>CompilerParameters::SetGenerateInMemory</code>（方法）</h4>
+<pre><code class="language-cpp">void SetGenerateInMemory(bool value) noexcept</code></pre>
+<p>设置 <code>SetGenerateInMemory</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparametersincludedebuginformation方法"><code>CompilerParameters::IncludeDebugInformation</code>（方法）</h4>
+<pre><code class="language-cpp">bool IncludeDebugInformation() const noexcept</code></pre>
+<p>提供 <code>IncludeDebugInformation</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssetincludedebuginformation方法"><code>CompilerParameters::SetIncludeDebugInformation</code>（方法）</h4>
+<pre><code class="language-cpp">void SetIncludeDebugInformation(bool value) noexcept</code></pre>
+<p>设置 <code>SetIncludeDebugInformation</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterstreatwarningsaserrors方法"><code>CompilerParameters::TreatWarningsAsErrors</code>（方法）</h4>
+<pre><code class="language-cpp">bool TreatWarningsAsErrors() const noexcept</code></pre>
+<p>提供 <code>TreatWarningsAsErrors</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssettreatwarningsaserrors方法"><code>CompilerParameters::SetTreatWarningsAsErrors</code>（方法）</h4>
+<pre><code class="language-cpp">void SetTreatWarningsAsErrors(bool value) noexcept</code></pre>
+<p>设置 <code>SetTreatWarningsAsErrors</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterswarninglevel方法"><code>CompilerParameters::WarningLevel</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 WarningLevel() const noexcept</code></pre>
+<p>提供 <code>WarningLevel</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssetwarninglevel方法"><code>CompilerParameters::SetWarningLevel</code>（方法）</h4>
+<pre><code class="language-cpp">void SetWarningLevel(Int32 value) noexcept</code></pre>
+<p>设置 <code>SetWarningLevel</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterscompileroptions方法"><code>CompilerParameters::CompilerOptions</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; CompilerOptions() const noexcept</code></pre>
+<p>提供 <code>CompilerOptions</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssetcompileroptions方法"><code>CompilerParameters::SetCompilerOptions</code>（方法）</h4>
+<pre><code class="language-cpp">void SetCompilerOptions(const String&amp; value)</code></pre>
+<p>设置 <code>SetCompilerOptions</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparametersmainclass方法"><code>CompilerParameters::MainClass</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; MainClass() const noexcept</code></pre>
+<p>提供 <code>MainClass</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparameterssetmainclass方法"><code>CompilerParameters::SetMainClass</code>（方法）</h4>
+<pre><code class="language-cpp">void SetMainClass(const String&amp; value)</code></pre>
+<p>设置 <code>SetMainClass</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparametersreferencedassemblies方法"><code>CompilerParameters::ReferencedAssemblies</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;String&gt;&amp; ReferencedAssemblies() const noexcept</code></pre>
+<p>提供 <code>ReferencedAssemblies</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerparametersaddreferencedassembly方法"><code>CompilerParameters::AddReferencedAssembly</code>（方法）</h4>
+<pre><code class="language-cpp">void AddReferencedAssembly(const String&amp; assembly)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>assembly</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresults类型"><code>CompilerResults</code>（类型）</h4>
+<pre><code class="language-cpp">class CompilerResults {</code></pre>
+<p>类型 <code>CompilerResults</code>：职责与用法见下列公开成员。</p>
+<h4 id="compilerresultscompilerresults方法"><code>CompilerResults::CompilerResults</code>（方法）</h4>
+<pre><code class="language-cpp">CompilerResults()</code></pre>
+<p>提供 <code>CompilerResults</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultspathtoassembly方法"><code>CompilerResults::PathToAssembly</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; PathToAssembly() const noexcept</code></pre>
+<p>提供 <code>PathToAssembly</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultssetpathtoassembly方法"><code>CompilerResults::SetPathToAssembly</code>（方法）</h4>
+<pre><code class="language-cpp">void SetPathToAssembly(const String&amp; value)</code></pre>
+<p>设置 <code>SetPathToAssembly</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultsnativecompilerreturnvalue方法"><code>CompilerResults::NativeCompilerReturnValue</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 NativeCompilerReturnValue() const noexcept</code></pre>
+<p>提供 <code>NativeCompilerReturnValue</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultssetnativecompilerreturnvalue方法"><code>CompilerResults::SetNativeCompilerReturnValue</code>（方法）</h4>
+<pre><code class="language-cpp">void SetNativeCompilerReturnValue(Int32 value) noexcept</code></pre>
+<p>设置 <code>SetNativeCompilerReturnValue</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultserrors方法"><code>CompilerResults::Errors</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;CompilerError&gt;&amp; Errors() const noexcept</code></pre>
+<p>提供 <code>Errors</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultsadderror方法"><code>CompilerResults::AddError</code>（方法）</h4>
+<pre><code class="language-cpp">void AddError(const CompilerError&amp; error)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>error</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultsoutput方法"><code>CompilerResults::Output</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Output() const noexcept</code></pre>
+<p>提供 <code>Output</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultssetoutput方法"><code>CompilerResults::SetOutput</code>（方法）</h4>
+<pre><code class="language-cpp">void SetOutput(const String&amp; value)</code></pre>
+<p>设置 <code>SetOutput</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="compilerresultshaserrors方法"><code>CompilerResults::HasErrors</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasErrors() const</code></pre>
+<p>判断当前对象是否具有 <code>HasErrors</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="icodecompiler类型"><code>ICodeCompiler</code>（类型）</h4>
+<pre><code class="language-cpp">class ICodeCompiler {</code></pre>
+<p>编译契约：本库没有内置实现（见文件头说明）</p>
+<h4 id="icodecompilericodecompiler方法"><code>ICodeCompiler::~ICodeCompiler</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~ICodeCompiler()</code></pre>
+<p>提供 <code>~ICodeCompiler</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="icodecompilercompileassemblyfromsource方法"><code>ICodeCompiler::CompileAssemblyFromSource</code>（方法）</h4>
+<pre><code class="language-cpp">virtual CompilerResults CompileAssemblyFromSource( const CompilerParameters&amp; parameters, const Collections::List&lt;String&gt;&amp; sources)</code></pre>
+<p>函数 <code>CompileAssemblyFromSource</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>parameters</code>：输入参数 <code>parameters</code>。</li><li>参数 <code>sources</code>：输入参数 <code>sources</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-codedom-computeshadergeneratorh">ASL/CodeDom/ComputeShaderGenerator.h</h2>
+<h4 id="computeshaderlanguage类型"><code>ComputeShaderLanguage</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ComputeShaderLanguage : UInt8 {</code></pre>
+<p>目标着色器语言。</p>
+<h4 id="hlsl枚举值"><code>Hlsl</code>（枚举值）</h4>
+<pre><code class="language-cpp">Hlsl = 0</code></pre>
+<p>HLSL（D3D11/12）。</p>
+<h4 id="glsl枚举值"><code>Glsl</code>（枚举值）</h4>
+<pre><code class="language-cpp">Glsl = 1</code></pre>
+<p>GLSL（Vulkan/OpenGL）。</p>
+<h4 id="wgsl枚举值"><code>Wgsl</code>（枚举值）</h4>
+<pre><code class="language-cpp">Wgsl = 2</code></pre>
+<p>WGSL（WebGPU）。</p>
+<h4 id="computeshaderdescriptor类型"><code>ComputeShaderDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">struct ComputeShaderDescriptor final {</code></pre>
+<p>计算着色器生成描述。</p>
+<h4 id="computeshaderdescriptorlanguage字段"><code>ComputeShaderDescriptor::Language</code>（字段）</h4>
+<pre><code class="language-cpp">ComputeShaderLanguage Language = ComputeShaderLanguage::Hlsl</code></pre>
+<p>目标语言。</p>
+<h4 id="computeshaderdescriptorkernelname字段"><code>ComputeShaderDescriptor::KernelName</code>（字段）</h4>
+<pre><code class="language-cpp">String KernelName</code></pre>
+<p>内核函数名（HLSL/WGSL 使用）。</p>
+<h4 id="computeshaderdescriptorglobalx字段"><code>ComputeShaderDescriptor::GlobalX</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 GlobalX = 1</code></pre>
+<p>全局线程数 X/Y/Z。</p>
+<h4 id="computeshaderdescriptorglobaly字段"><code>ComputeShaderDescriptor::GlobalY</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 GlobalY = 1</code></pre>
+<p>字段 <code>GlobalY</code>：保存所属类型的状态。</p>
+<h4 id="computeshaderdescriptorglobalz字段"><code>ComputeShaderDescriptor::GlobalZ</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 GlobalZ = 1</code></pre>
+<p>字段 <code>GlobalZ</code>：保存所属类型的状态。</p>
+<h4 id="computeshaderdescriptorlocalx字段"><code>ComputeShaderDescriptor::LocalX</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 LocalX = 1</code></pre>
+<p>每组线程数 X/Y/Z。</p>
+<h4 id="computeshaderdescriptorlocaly字段"><code>ComputeShaderDescriptor::LocalY</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 LocalY = 1</code></pre>
+<p>字段 <code>LocalY</code>：保存所属类型的状态。</p>
+<h4 id="computeshaderdescriptorlocalz字段"><code>ComputeShaderDescriptor::LocalZ</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 LocalZ = 1</code></pre>
+<p>字段 <code>LocalZ</code>：保存所属类型的状态。</p>
+<h4 id="computeshaderdescriptorbindingcount字段"><code>ComputeShaderDescriptor::BindingCount</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 BindingCount</code></pre>
+<p>绑定槽数量。</p>
+<h4 id="computeshaderdescriptoremitboundscheck字段"><code>ComputeShaderDescriptor::EmitBoundsCheck</code>（字段）</h4>
+<pre><code class="language-cpp">bool EmitBoundsCheck = true</code></pre>
+<p>是否发出边界保护。</p>
+<h4 id="computeshadergenerator类型"><code>ComputeShaderGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class ComputeShaderGenerator final {</code></pre>
+<p>确定性计算着色器生成器。</p>
+<h4 id="computeshadergeneratorcomputeshadergenerator方法"><code>ComputeShaderGenerator::ComputeShaderGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">ComputeShaderGenerator()</code></pre>
+<p>构造 <code>ComputeShaderGenerator</code>：按参数初始化实例。</p>
+<h4 id="computeshadergeneratorgenerateworkgroupdeclaration方法"><code>ComputeShaderGenerator::GenerateWorkgroupDeclaration</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateWorkgroupDeclaration(ComputeShaderLanguage language, UInt32 localX, UInt32 localY, UInt32 localZ)</code></pre>
+<p>生成线程组声明（HLSL 的 numthreads / GLSL 的 layout / WGSL 的注解）。</p>
+<h4 id="computeshadergeneratorgenerateboundsguard方法"><code>ComputeShaderGenerator::GenerateBoundsGuard</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateBoundsGuard(ComputeShaderLanguage language, UInt32 globalX, UInt32 globalY, UInt32 globalZ)</code></pre>
+<p>生成边界保护语句（不含前导缩进）。</p>
+<h4 id="computeshadergeneratorgenerate方法"><code>ComputeShaderGenerator::Generate</code>（方法）</h4>
+<pre><code class="language-cpp">static String Generate(const ComputeShaderDescriptor&amp; descriptor)</code></pre>
+<p>生成完整计算着色器源码。</p>
+<h2 id="asl-codedom-diagnosticparserh">ASL/CodeDom/DiagnosticParser.h</h2>
+<h4 id="diagnosticseverity类型"><code>DiagnosticSeverity</code>（类型）</h4>
+<pre><code class="language-cpp">enum class DiagnosticSeverity : UInt8 {</code></pre>
+<p>诊断严重级。</p>
+<h4 id="note枚举值"><code>Note</code>（枚举值）</h4>
+<pre><code class="language-cpp">Note = 0</code></pre>
+<p>提示（note / remark）。</p>
+<h4 id="warning枚举值"><code>Warning</code>（枚举值）</h4>
+<pre><code class="language-cpp">Warning</code></pre>
+<p>警告。</p>
+<h4 id="error枚举值"><code>Error</code>（枚举值）</h4>
+<pre><code class="language-cpp">Error</code></pre>
+<p>错误。</p>
+<h4 id="fatal枚举值"><code>Fatal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Fatal</code></pre>
+<p>致命错误（编译立即中止）。</p>
+<h4 id="compilerdiagnostic类型"><code>CompilerDiagnostic</code>（类型）</h4>
+<pre><code class="language-cpp">struct CompilerDiagnostic final {</code></pre>
+<p>一条结构化诊断。</p>
+<h4 id="compilerdiagnosticfile字段"><code>CompilerDiagnostic::File</code>（字段）</h4>
+<pre><code class="language-cpp">String File</code></pre>
+<p>文件路径（可能为空，表示与具体位置无关）。</p>
+<h4 id="compilerdiagnosticline字段"><code>CompilerDiagnostic::Line</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Line</code></pre>
+<p>行号，1 起；未知为 0。</p>
+<h4 id="compilerdiagnosticcolumn字段"><code>CompilerDiagnostic::Column</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Column</code></pre>
+<p>列号，1 起；未知为 0。</p>
+<h4 id="compilerdiagnosticseverity字段"><code>CompilerDiagnostic::Severity</code>（字段）</h4>
+<pre><code class="language-cpp">DiagnosticSeverity Severity = DiagnosticSeverity::Error</code></pre>
+<p>严重级。</p>
+<h4 id="compilerdiagnosticcode字段"><code>CompilerDiagnostic::Code</code>（字段）</h4>
+<pre><code class="language-cpp">String Code</code></pre>
+<p>错误码（MSVC 的 <code>C2065</code>、GCC 的 <code>-Wunused</code>），可能为空。</p>
+<h4 id="compilerdiagnosticmessage字段"><code>CompilerDiagnostic::Message</code>（字段）</h4>
+<pre><code class="language-cpp">String Message</code></pre>
+<p>消息正文（已去掉位置前缀与严重级）。</p>
+<h4 id="compilerdiagnosticraw字段"><code>CompilerDiagnostic::Raw</code>（字段）</h4>
+<pre><code class="language-cpp">String Raw</code></pre>
+<p>原始行，便于原样展示。</p>
+<h4 id="compilerdiagnosticiserror方法"><code>CompilerDiagnostic::IsError</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsError() const noexcept</code></pre>
+<p>是否属于"必须让构建失败"的级别。</p>
+<ul><li>返回：Error 或 Fatal 时 true。</li></ul>
+<h4 id="compilerdiagnosticlocation方法"><code>CompilerDiagnostic::Location</code>（方法）</h4>
+<pre><code class="language-cpp">String Location() const</code></pre>
+<p>形如 <code>file:line:col</code> 的位置描述。</p>
+<ul><li>返回：位置字符串；无文件时返回空串。</li></ul>
+<h4 id="diagnosticparser类型"><code>DiagnosticParser</code>（类型）</h4>
+<pre><code class="language-cpp">class DiagnosticParser final {</code></pre>
+<p>编译器输出解析器。</p>
+<h4 id="diagnosticparsername方法"><code>DiagnosticParser::Name</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Name(DiagnosticSeverity severity) noexcept</code></pre>
+<p>严重级的名字（小写，与编译器输出一致）。</p>
+<ul><li>参数 <code>severity</code>：严重级。</li><li>返回：字符串。</li></ul>
+<h4 id="diagnosticparsertryparse方法"><code>DiagnosticParser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; line, CompilerDiagnostic&amp; diagnostic)</code></pre>
+<p>解析一行编译器输出。</p>
+<ul><li>参数 <code>line</code>：单行文本（不含换行符）。</li><li>参数 <code>diagnostic</code>：输出。</li><li>返回：是诊断行时 true。</li></ul>
+<h4 id="diagnosticparserparseall方法"><code>DiagnosticParser::ParseAll</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ParseAll(const String&amp; text, Collections::List&lt;CompilerDiagnostic&gt;&amp; diagnostics)</code></pre>
+<p>解析多行输出，把能识别的行追加到列表。</p>
+<ul><li>参数 <code>text</code>：完整输出。</li><li>参数 <code>diagnostics</code>：输出列表。</li><li>返回：识别出的诊断条数。</li></ul>
+<h4 id="diagnosticparserhaserrors方法"><code>DiagnosticParser::HasErrors</code>（方法）</h4>
+<pre><code class="language-cpp">static bool HasErrors(const Collections::List&lt;CompilerDiagnostic&gt;&amp; diagnostics)</code></pre>
+<p>诊断列表里是否含错误。</p>
+<ul><li>参数 <code>diagnostics</code>：诊断列表。</li><li>返回：存在 Error/Fatal 时 true。</li></ul>
+<h4 id="diagnosticparserseverityfromkind方法"><code>DiagnosticParser::SeverityFromKind</code>（方法）</h4>
+<pre><code class="language-cpp">static DiagnosticSeverity SeverityFromKind(const String&amp; kind)</code></pre>
+<p>把 <code>kind</code> 字段映射为严重级。</p>
+<ul><li>参数 <code>kind</code>：JSON 中的 kind 值，如 <code>error</code>。</li><li>返回：对应严重级；无法识别时按 Error 处理。</li></ul>
+<h4 id="diagnosticparserfindobjectend方法"><code>DiagnosticParser::FindObjectEnd</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindObjectEnd(const String&amp; text, SizeType start)</code></pre>
+<p>找出一段文本里从 处开始的 JSON 对象的结束位置。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>参数 <code>start</code>：<code>{</code> 所在下标。</li><li>返回：匹配的 <code>}</code> 下标；不平衡时返回 <code>text.Length()</code>。</li></ul>
+<h4 id="diagnosticparsertryparsejsonobject方法"><code>DiagnosticParser::TryParseJsonObject</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseJsonObject(const String&amp; slice, CompilerDiagnostic&amp; diagnostic)</code></pre>
+<p>解析单个 JSON 诊断对象（GCC / Clang 的 <code>-fdiagnostics-format=json</code>）。</p>
+<ul><li>参数 <code>slice</code>：完整的单个 JSON 对象文本。</li><li>参数 <code>diagnostic</code>：输出。</li><li>返回：结构可识别时 true。</li></ul>
+<h4 id="diagnosticparserparsealljson方法"><code>DiagnosticParser::ParseAllJson</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ParseAllJson(const String&amp; text, Collections::List&lt;CompilerDiagnostic&gt;&amp; diagnostics)</code></pre>
+<p>解析 JSON 格式的诊断流（多个对象可直接拼接，无需分隔符）。</p>
+<ul><li>参数 <code>text</code>：编译器输出。</li><li>参数 <code>diagnostics</code>：输出列表。</li><li>返回：成功解析的诊断条数；非 JSON 内容会被跳过。</li></ul>
+<h2 id="asl-codedom-expressioncompilerh">ASL/CodeDom/ExpressionCompiler.h</h2>
+<h4 id="expressionopcode类型"><code>ExpressionOpCode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ExpressionOpCode : UInt8 {</code></pre>
+<p>表达式指令操作码。</p>
+<h4 id="pushconstant枚举值"><code>PushConstant</code>（枚举值）</h4>
+<pre><code class="language-cpp">PushConstant = 0</code></pre>
+<p>压入常量池第 Operand 项。</p>
+<h4 id="loadvariable枚举值"><code>LoadVariable</code>（枚举值）</h4>
+<pre><code class="language-cpp">LoadVariable = 1</code></pre>
+<p>压入第 Operand 个变量的值。</p>
+<h4 id="negate枚举值"><code>Negate</code>（枚举值）</h4>
+<pre><code class="language-cpp">Negate = 2</code></pre>
+<p>一元取负。</p>
+<h4 id="add枚举值"><code>Add</code>（枚举值）</h4>
+<pre><code class="language-cpp">Add = 3</code></pre>
+<p>二元加。</p>
+<h4 id="subtract枚举值"><code>Subtract</code>（枚举值）</h4>
+<pre><code class="language-cpp">Subtract = 4</code></pre>
+<p>二元减。</p>
+<h4 id="multiply枚举值"><code>Multiply</code>（枚举值）</h4>
+<pre><code class="language-cpp">Multiply = 5</code></pre>
+<p>二元乘。</p>
+<h4 id="divide枚举值"><code>Divide</code>（枚举值）</h4>
+<pre><code class="language-cpp">Divide = 6</code></pre>
+<p>二元除。</p>
+<h4 id="modulo枚举值"><code>Modulo</code>（枚举值）</h4>
+<pre><code class="language-cpp">Modulo = 7</code></pre>
+<p>二元取模（fmod）。</p>
+<h4 id="power枚举值"><code>Power</code>（枚举值）</h4>
+<pre><code class="language-cpp">Power = 8</code></pre>
+<p>二元幂（pow）。</p>
+<h4 id="expressioninstruction类型"><code>ExpressionInstruction</code>（类型）</h4>
+<pre><code class="language-cpp">struct ExpressionInstruction final {</code></pre>
+<p>一条表达式指令。</p>
+<h4 id="expressioninstructionop字段"><code>ExpressionInstruction::Op</code>（字段）</h4>
+<pre><code class="language-cpp">ExpressionOpCode Op = ExpressionOpCode::PushConstant</code></pre>
+<p>操作码。</p>
+<h4 id="expressioninstructionoperand字段"><code>ExpressionInstruction::Operand</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Operand</code></pre>
+<p>常量池下标或变量下标。</p>
+<h4 id="expressioninstructionline字段"><code>ExpressionInstruction::Line</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Line = 1</code></pre>
+<p>源码行（诊断用）。</p>
+<h4 id="expressioninstructioncolumn字段"><code>ExpressionInstruction::Column</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Column = 1</code></pre>
+<p>源码列（诊断用）。</p>
+<h4 id="expressiondiagnostic类型"><code>ExpressionDiagnostic</code>（类型）</h4>
+<pre><code class="language-cpp">struct ExpressionDiagnostic final {</code></pre>
+<p>表达式编译 / 求值诊断。</p>
+<h4 id="expressiondiagnosticmessage字段"><code>ExpressionDiagnostic::Message</code>（字段）</h4>
+<pre><code class="language-cpp">String Message</code></pre>
+<p>错误消息；空表示成功。</p>
+<h4 id="expressiondiagnosticline字段"><code>ExpressionDiagnostic::Line</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Line = 1</code></pre>
+<p>源码行（1 起）。</p>
+<h4 id="expressiondiagnosticcolumn字段"><code>ExpressionDiagnostic::Column</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Column = 1</code></pre>
+<p>源码列（1 起）。</p>
+<h4 id="compiledexpression类型"><code>CompiledExpression</code>（类型）</h4>
+<pre><code class="language-cpp">class CompiledExpression final {</code></pre>
+<p>编译后的表达式（栈式指令 + 常量池）。</p>
+<h4 id="compiledexpressioncompile方法"><code>CompiledExpression::Compile</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compile(StringView source, const StringView* variableNames, SizeType variableCount, CompiledExpression&amp; compiled, ExpressionDiagnostic&amp; diagnostic)</code></pre>
+<p>编译表达式。</p>
+<ul><li>参数 <code>source</code>：表达式文本。</li><li>参数 <code>variableNames</code>：变量名表（可为空）。</li><li>参数 <code>variableCount</code>：变量个数。</li><li>参数 <code>compiled</code>：输出编译结果。</li><li>参数 <code>diagnostic</code>：输出诊断。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="compiledexpressionevaluate方法"><code>CompiledExpression::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Evaluate(const Float64* variableValues, SizeType valueCount, Float64&amp; result, ExpressionDiagnostic&amp; diagnostic) const</code></pre>
+<p>求值。</p>
+<ul><li>参数 <code>variableValues</code>：变量值数组，长度不小于编译时的变量数。</li><li>参数 <code>valueCount</code>：提供的变量值个数。</li><li>参数 <code>result</code>：输出结果。</li><li>参数 <code>diagnostic</code>：输出诊断。</li><li>返回：成功返回 true；变量不足或运行时除零返回 false。</li></ul>
+<h4 id="compiledexpressioninstructions方法"><code>CompiledExpression::Instructions</code>（方法）</h4>
+<pre><code class="language-cpp">const std::vector&lt;ExpressionInstruction&gt;&amp; Instructions() const noexcept</code></pre>
+<p>指令序列。</p>
+<h4 id="compiledexpressionconstants方法"><code>CompiledExpression::Constants</code>（方法）</h4>
+<pre><code class="language-cpp">const std::vector&lt;Float64&gt;&amp; Constants() const noexcept</code></pre>
+<p>常量池。</p>
+<h4 id="compiledexpressionmaxstackdepth方法"><code>CompiledExpression::MaxStackDepth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxStackDepth() const noexcept</code></pre>
+<p>求值所需最大栈深度。</p>
+<h4 id="compiledexpressionvariablecount方法"><code>CompiledExpression::VariableCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType VariableCount() const noexcept</code></pre>
+<p>变量个数。</p>
+<h4 id="parseprimary方法"><code>ParsePrimary</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 CompiledExpression::Parser::ParsePrimary(Int32 depth)</code></pre>
+<p>函数 <code>ParsePrimary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parsepower方法"><code>ParsePower</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 CompiledExpression::Parser::ParsePower(Int32 depth)</code></pre>
+<p>函数 <code>ParsePower</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parseunary方法"><code>ParseUnary</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 CompiledExpression::Parser::ParseUnary(Int32 depth)</code></pre>
+<p>函数 <code>ParseUnary</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parsemultiplicative方法"><code>ParseMultiplicative</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 CompiledExpression::Parser::ParseMultiplicative(Int32 depth)</code></pre>
+<p>函数 <code>ParseMultiplicative</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="parseadditive方法"><code>ParseAdditive</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 CompiledExpression::Parser::ParseAdditive(Int32 depth)</code></pre>
+<p>函数 <code>ParseAdditive</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-codedom-includeanalyzerh">ASL/CodeDom/IncludeAnalyzer.h</h2>
+<h4 id="includerecord类型"><code>IncludeRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct IncludeRecord final {</code></pre>
+<p>一条 include 记录。</p>
+<h4 id="includerecordsource字段"><code>IncludeRecord::Source</code>（字段）</h4>
+<pre><code class="language-cpp">String Source</code></pre>
+<p>包含方路径。</p>
+<h4 id="includerecordtarget字段"><code>IncludeRecord::Target</code>（字段）</h4>
+<pre><code class="language-cpp">String Target</code></pre>
+<p>被包含路径（原文）。</p>
+<h4 id="includerecordquoted字段"><code>IncludeRecord::Quoted</code>（字段）</h4>
+<pre><code class="language-cpp">bool Quoted = false</code></pre>
+<p>true 表示引号形式（本地依赖）。</p>
+<h4 id="includeanalyzer类型"><code>IncludeAnalyzer</code>（类型）</h4>
+<pre><code class="language-cpp">class IncludeAnalyzer final {</code></pre>
+<p>头文件包含依赖图。</p>
+<h4 id="includeanalyzerincludeanalyzer方法"><code>IncludeAnalyzer::IncludeAnalyzer</code>（方法）</h4>
+<pre><code class="language-cpp">IncludeAnalyzer()</code></pre>
+<p>构造 <code>IncludeAnalyzer</code>：按参数初始化实例。</p>
+<h4 id="includeanalyzeraddsource方法"><code>IncludeAnalyzer::AddSource</code>（方法）</h4>
+<pre><code class="language-cpp">bool AddSource(StringView path, StringView content)</code></pre>
+<p>登记一个源文件并解析其 include。</p>
+<ul><li>参数 <code>path</code>：源文件路径。</li><li>参数 <code>content</code>：源码文本。</li><li>返回：路径未登记过时返回 true。</li></ul>
+<h4 id="includeanalyzersourcecount方法"><code>IncludeAnalyzer::SourceCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SourceCount() const noexcept</code></pre>
+<p>源文件数。</p>
+<h4 id="includeanalyzerincludecount方法"><code>IncludeAnalyzer::IncludeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType IncludeCount() const noexcept</code></pre>
+<p>解析到的 include 总数（含外部）。</p>
+<h4 id="includeanalyzerhasinclude方法"><code>IncludeAnalyzer::HasInclude</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasInclude(StringView source, StringView target) const noexcept</code></pre>
+<p>source 是否直接包含 target（原文匹配）。</p>
+<h4 id="includeanalyzerhascycle方法"><code>IncludeAnalyzer::HasCycle</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasCycle() const</code></pre>
+<p>依赖图中是否存在环。</p>
+<h4 id="includeanalyzerbuildtopologicalorder方法"><code>IncludeAnalyzer::BuildTopologicalOrder</code>（方法）</h4>
+<pre><code class="language-cpp">bool BuildTopologicalOrder(std::vector&lt;String&gt;&amp; output) const</code></pre>
+<p>依赖优先的拓扑序；有环返回 false。</p>
+<h4 id="includeanalyzertransitiveclosurecount方法"><code>IncludeAnalyzer::TransitiveClosureCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TransitiveClosureCount(StringView source) const</code></pre>
+<p>从 source 出发可达的本地依赖数（不含自身）。</p>
+<h2 id="asl-codedom-incrementalgeneratorh">ASL/CodeDom/IncrementalGenerator.h</h2>
+<h4 id="generationcache类型"><code>GenerationCache</code>（类型）</h4>
+<pre><code class="language-cpp">class GenerationCache final {</code></pre>
+<p>代码生成结果缓存。</p>
+<h4 id="generationcachefingerprint别名"><code>GenerationCache::Fingerprint</code>（别名）</h4>
+<pre><code class="language-cpp">using Fingerprint = UInt64</code></pre>
+<p>输入指纹（FNV-1a 64）。</p>
+<h4 id="generationcachegenerationcache方法"><code>GenerationCache::GenerationCache</code>（方法）</h4>
+<pre><code class="language-cpp">GenerationCache()</code></pre>
+<p>构造 <code>GenerationCache</code>：按参数初始化实例。</p>
+<h4 id="generationcachefingerprintof方法"><code>GenerationCache::FingerprintOf</code>（方法）</h4>
+<pre><code class="language-cpp">static Fingerprint FingerprintOf(StringView text) noexcept</code></pre>
+<p>计算文本指纹（FNV-1a 64，offset basis 与质数固定）。</p>
+<h4 id="generationcacheshouldgenerate方法"><code>GenerationCache::ShouldGenerate</code>（方法）</h4>
+<pre><code class="language-cpp">bool ShouldGenerate(StringView path, Fingerprint input) noexcept</code></pre>
+<p>是否需要生成；同时累计命中/未命中统计。</p>
+<h4 id="generationcacherecord方法"><code>GenerationCache::Record</code>（方法）</h4>
+<pre><code class="language-cpp">void Record(StringView path, Fingerprint input, StringView output)</code></pre>
+<p>记录一次生成结果。</p>
+<h4 id="generationcacheget方法"><code>GenerationCache::Get</code>（方法）</h4>
+<pre><code class="language-cpp">StringView Get(StringView path) const noexcept</code></pre>
+<p>读取上次生成结果；未缓存返回空视图。</p>
+<h4 id="generationcacheinvalidate方法"><code>GenerationCache::Invalidate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Invalidate(StringView path)</code></pre>
+<p>使某个路径失效。</p>
+<h4 id="generationcachecount方法"><code>GenerationCache::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>缓存条目数。</p>
+<h4 id="generationcachehits方法"><code>GenerationCache::Hits</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Hits() const noexcept</code></pre>
+<p>ShouldGenerate 命中次数。</p>
+<h4 id="generationcachemisses方法"><code>GenerationCache::Misses</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Misses() const noexcept</code></pre>
+<p>ShouldGenerate 未命中次数。</p>
+<h4 id="generationcacheclear方法"><code>GenerationCache::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空缓存、任务统计（任务列表由流水线管理）。</p>
+<h4 id="generationtask类型"><code>GenerationTask</code>（类型）</h4>
+<pre><code class="language-cpp">struct GenerationTask final {</code></pre>
+<p>一个待生成任务。</p>
+<h4 id="generationtaskpath字段"><code>GenerationTask::Path</code>（字段）</h4>
+<pre><code class="language-cpp">String Path</code></pre>
+<p>输出路径（缓存键）。</p>
+<h4 id="generationtaskinput字段"><code>GenerationTask::Input</code>（字段）</h4>
+<pre><code class="language-cpp">GenerationCache::Fingerprint Input</code></pre>
+<p>输入指纹。</p>
+<h4 id="generationpipeline类型"><code>GenerationPipeline</code>（类型）</h4>
+<pre><code class="language-cpp">class GenerationPipeline final {</code></pre>
+<p>增量生成流水线。</p>
+<h4 id="generationpipelinegenerator别名"><code>GenerationPipeline::Generator</code>（别名）</h4>
+<pre><code class="language-cpp">using Generator = Delegate&lt;String(GenerationCache::Fingerprint)&gt;</code></pre>
+<p>生成器：输入指纹，返回输出文本。</p>
+<h4 id="generationpipelinegenerationpipeline方法"><code>GenerationPipeline::GenerationPipeline</code>（方法）</h4>
+<pre><code class="language-cpp">GenerationPipeline()</code></pre>
+<p>构造 <code>GenerationPipeline</code>：按参数初始化实例。</p>
+<h4 id="generationpipelineaddtask方法"><code>GenerationPipeline::AddTask</code>（方法）</h4>
+<pre><code class="language-cpp">void AddTask(StringView path, GenerationCache::Fingerprint input)</code></pre>
+<p>添加任务。</p>
+<h4 id="generationpipelinetaskcount方法"><code>GenerationPipeline::TaskCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TaskCount() const noexcept</code></pre>
+<p>任务数。</p>
+<h4 id="generationpipelinecleartasks方法"><code>GenerationPipeline::ClearTasks</code>（方法）</h4>
+<pre><code class="language-cpp">void ClearTasks() noexcept</code></pre>
+<p>清空任务。</p>
+<h4 id="generationpipelinerun方法"><code>GenerationPipeline::Run</code>（方法）</h4>
+<pre><code class="language-cpp">bool Run(GenerationCache&amp; cache, const Generator&amp; generator, SizeType&amp; generated, SizeType&amp; skipped)</code></pre>
+<p>执行：仅生成输入变化的任务。</p>
+<ul><li>参数 <code>cache</code>：结果缓存。</li><li>参数 <code>generator</code>：生成器（小闭包内联存储）。</li><li>参数 <code>generated</code>：实际生成数（输出）</li><li>参数 <code>skipped</code>：跳过数（输出）</li><li>返回：没有生成器返回空串时返回 true。</li></ul>
+<h2 id="asl-codedom-irbuilderh">ASL/CodeDom/IrBuilder.h</h2>
+<h4 id="iropcode类型"><code>IrOpCode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class IrOpCode : UInt8 {</code></pre>
+<p>IR 操作码。</p>
+<h4 id="nop枚举值"><code>Nop</code>（枚举值）</h4>
+<pre><code class="language-cpp">Nop = 0</code></pre>
+<p>占位，不执行。</p>
+<h4 id="constant枚举值"><code>Constant</code>（枚举值）</h4>
+<pre><code class="language-cpp">Constant = 1</code></pre>
+<p>vDst = 立即数。</p>
+<h4 id="add枚举值"><code>Add</code>（枚举值）</h4>
+<pre><code class="language-cpp">Add = 2</code></pre>
+<p>vDst = vLeft + vRight。</p>
+<h4 id="subtract枚举值"><code>Subtract</code>（枚举值）</h4>
+<pre><code class="language-cpp">Subtract = 3</code></pre>
+<p>vDst = vLeft - vRight。</p>
+<h4 id="multiply枚举值"><code>Multiply</code>（枚举值）</h4>
+<pre><code class="language-cpp">Multiply = 4</code></pre>
+<p>vDst = vLeft × vRight。</p>
+<h4 id="divide枚举值"><code>Divide</code>（枚举值）</h4>
+<pre><code class="language-cpp">Divide = 5</code></pre>
+<p>vDst = vLeft ÷ vRight。</p>
+<h4 id="negate枚举值"><code>Negate</code>（枚举值）</h4>
+<pre><code class="language-cpp">Negate = 6</code></pre>
+<p>vDst = -vLeft。</p>
+<h4 id="return枚举值"><code>Return</code>（枚举值）</h4>
+<pre><code class="language-cpp">Return = 7</code></pre>
+<p>返回 vLeft。</p>
+<h4 id="jump枚举值"><code>Jump</code>（枚举值）</h4>
+<pre><code class="language-cpp">Jump = 8</code></pre>
+<p>无条件跳转到 Target。</p>
+<h4 id="branchiftrue枚举值"><code>BranchIfTrue</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchIfTrue = 9</code></pre>
+<p>vLeft 为真时跳转，否则顺序执行。</p>
+<h4 id="branchiffalse枚举值"><code>BranchIfFalse</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchIfFalse = 10</code></pre>
+<p>vLeft 为假时跳转，否则顺序执行。</p>
+<h4 id="halt枚举值"><code>Halt</code>（枚举值）</h4>
+<pre><code class="language-cpp">Halt = 11</code></pre>
+<p>停机。</p>
+<h4 id="irinstruction类型"><code>IrInstruction</code>（类型）</h4>
+<pre><code class="language-cpp">struct IrInstruction final {</code></pre>
+<p>一条三地址指令。</p>
+<h4 id="irinstructionop字段"><code>IrInstruction::Op</code>（字段）</h4>
+<pre><code class="language-cpp">IrOpCode Op = IrOpCode::Nop</code></pre>
+<p>操作码。</p>
+<h4 id="irinstructiondestination字段"><code>IrInstruction::Destination</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Destination</code></pre>
+<p>目标虚拟寄存器。</p>
+<h4 id="irinstructionleft字段"><code>IrInstruction::Left</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Left</code></pre>
+<p>左操作数。</p>
+<h4 id="irinstructionright字段"><code>IrInstruction::Right</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Right</code></pre>
+<p>右操作数。</p>
+<h4 id="irinstructionimmediate字段"><code>IrInstruction::Immediate</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Immediate = 0.0</code></pre>
+<p>立即数（Constant 使用）。</p>
+<h4 id="irinstructiontarget字段"><code>IrInstruction::Target</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Target = -1</code></pre>
+<p>跳转目标（-1 表示未回填）。</p>
+<h4 id="irbuilder类型"><code>IrBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class IrBuilder final {</code></pre>
+<p>三地址 IR 构建器。</p>
+<h4 id="irbuilderinvalidvalue字段"><code>IrBuilder::InvalidValue</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 InvalidValue = 0xFFFFFFFFu</code></pre>
+<p>无效虚拟寄存器。</p>
+<h4 id="irbuilderemitconstant方法"><code>IrBuilder::EmitConstant</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 EmitConstant(Float64 value)</code></pre>
+<p>发射常量定义。</p>
+<h4 id="irbuilderemitbinary方法"><code>IrBuilder::EmitBinary</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 EmitBinary(IrOpCode op, UInt32 left, UInt32 right)</code></pre>
+<p>发射二元运算（常量操作数在构建期折叠）。</p>
+<h4 id="irbuilderemitnegate方法"><code>IrBuilder::EmitNegate</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 EmitNegate(UInt32 value)</code></pre>
+<p>发射取负（常量折叠）。</p>
+<h4 id="irbuilderemitcopy方法"><code>IrBuilder::EmitCopy</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 EmitCopy(UInt32 value) noexcept</code></pre>
+<p>复制一个值（IR 中直接复用源寄存器）。</p>
+<h4 id="irbuilderemitreturn方法"><code>IrBuilder::EmitReturn</code>（方法）</h4>
+<pre><code class="language-cpp">void EmitReturn(UInt32 value)</code></pre>
+<p>发射返回。</p>
+<h4 id="irbuilderemithalt方法"><code>IrBuilder::EmitHalt</code>（方法）</h4>
+<pre><code class="language-cpp">void EmitHalt()</code></pre>
+<p>发射停机。</p>
+<h4 id="irbuilderemitjump方法"><code>IrBuilder::EmitJump</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EmitJump()</code></pre>
+<p>发射无条件跳转（目标待回填）。</p>
+<h4 id="irbuilderemitbranchiftrue方法"><code>IrBuilder::EmitBranchIfTrue</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EmitBranchIfTrue(UInt32 condition)</code></pre>
+<p>发射“为真跳转”（目标待回填）。</p>
+<h4 id="irbuilderemitbranchiffalse方法"><code>IrBuilder::EmitBranchIfFalse</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EmitBranchIfFalse(UInt32 condition)</code></pre>
+<p>发射“为假跳转”（目标待回填）。</p>
+<h4 id="irbuilderpatchjump方法"><code>IrBuilder::PatchJump</code>（方法）</h4>
+<pre><code class="language-cpp">bool PatchJump(SizeType index, SizeType target) noexcept</code></pre>
+<p>回填跳转目标。</p>
+<ul><li>返回：下标或目标非法返回 false。</li></ul>
+<h4 id="irbuilderemitcount方法"><code>IrBuilder::EmitCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EmitCount() const noexcept</code></pre>
+<p>指令数。</p>
+<h4 id="irbuildervaluecount方法"><code>IrBuilder::ValueCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ValueCount() const noexcept</code></pre>
+<p>虚拟寄存器总数。</p>
+<h4 id="irbuildertrygetconstant方法"><code>IrBuilder::TryGetConstant</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetConstant(UInt32 value, Float64&amp; result) const noexcept</code></pre>
+<p>查询某个虚拟寄存器是否为编译期常量。</p>
+<h4 id="irbuilderinstructions方法"><code>IrBuilder::Instructions</code>（方法）</h4>
+<pre><code class="language-cpp">const std::vector&lt;IrInstruction&gt;&amp; Instructions() const noexcept</code></pre>
+<p>只读指令序列。</p>
+<h4 id="irbuildereliminatedeadcode方法"><code>IrBuilder::EliminateDeadCode</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EliminateDeadCode()</code></pre>
+<p>删除无人使用且无副作用的定义（改为 Nop）。</p>
+<ul><li>返回：删除的指令数。</li></ul>
+<h4 id="irbuilderdump方法"><code>IrBuilder::Dump</code>（方法）</h4>
+<pre><code class="language-cpp">String Dump() const</code></pre>
+<p>文本化 IR（每条指令一行）。</p>
+<h2 id="asl-codedom-irverifierh">ASL/CodeDom/IrVerifier.h</h2>
+<h4 id="irverificationreport类型"><code>IrVerificationReport</code>（类型）</h4>
+<pre><code class="language-cpp">struct IrVerificationReport final {</code></pre>
+<p>IR 校验结果。</p>
+<h4 id="irverificationreportok字段"><code>IrVerificationReport::Ok</code>（字段）</h4>
+<pre><code class="language-cpp">bool Ok = true</code></pre>
+<p>是否通过。</p>
+<h4 id="irverificationreportinvalidindex字段"><code>IrVerificationReport::InvalidIndex</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType InvalidIndex</code></pre>
+<p>第一个非法指令下标（通过时为 0）。</p>
+<h4 id="irverificationreportmessage字段"><code>IrVerificationReport::Message</code>（字段）</h4>
+<pre><code class="language-cpp">String Message</code></pre>
+<p>错误消息（通过时为空）。</p>
+<h4 id="irverifier类型"><code>IrVerifier</code>（类型）</h4>
+<pre><code class="language-cpp">class IrVerifier final {</code></pre>
+<p>IR 校验器与基本块统计。</p>
+<h4 id="irverifierirverifier方法"><code>IrVerifier::IrVerifier</code>（方法）</h4>
+<pre><code class="language-cpp">IrVerifier()</code></pre>
+<p>构造 <code>IrVerifier</code>：按参数初始化实例。</p>
+<h4 id="irverifierverify方法"><code>IrVerifier::Verify</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Verify(const std::vector&lt;IrInstruction&gt;&amp; instructions, SizeType valueCount, IrVerificationReport&amp; report)</code></pre>
+<p>校验指令序列。</p>
+<ul><li>参数 <code>instructions</code>：指令序列。</li><li>参数 <code>valueCount</code>：虚拟寄存器总数。</li><li>参数 <code>report</code>：输出报告。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="irverifiercountbasicblocks方法"><code>IrVerifier::CountBasicBlocks</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountBasicBlocks( const std::vector&lt;IrInstruction&gt;&amp; instructions) noexcept</code></pre>
+<p>基本块数（入口：0、跳转目标、终止指令的下一条）。</p>
+<h2 id="asl-codedom-lexerh">ASL/CodeDom/Lexer.h</h2>
+<h4 id="tokenkind类型"><code>TokenKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class TokenKind : UInt8 {</code></pre>
+<p>词法单元种类。</p>
+<h4 id="identifier枚举值"><code>Identifier</code>（枚举值）</h4>
+<pre><code class="language-cpp">Identifier = 1</code></pre>
+<p>标识符。</p>
+<h4 id="number枚举值"><code>Number</code>（枚举值）</h4>
+<pre><code class="language-cpp">Number = 2</code></pre>
+<p>数字字面量。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String = 3</code></pre>
+<p>字符串字面量（含引号）。</p>
+<h4 id="punctuator枚举值"><code>Punctuator</code>（枚举值）</h4>
+<pre><code class="language-cpp">Punctuator = 4</code></pre>
+<p>单字符标点。</p>
+<h4 id="comment枚举值"><code>Comment</code>（枚举值）</h4>
+<pre><code class="language-cpp">Comment = 5</code></pre>
+<p>注释原文。</p>
+<h4 id="invalid枚举值"><code>Invalid</code>（枚举值）</h4>
+<pre><code class="language-cpp">Invalid = 6</code></pre>
+<p>无法归类的字符或未闭合字符串。</p>
+<h4 id="end枚举值"><code>End</code>（枚举值）</h4>
+<pre><code class="language-cpp">End = 7</code></pre>
+<p>输入结束。</p>
+<h4 id="token类型"><code>Token</code>（类型）</h4>
+<pre><code class="language-cpp">struct Token {</code></pre>
+<p>带源码位置的词法单元。</p>
+<h4 id="tokenkind字段"><code>Token::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">TokenKind Kind = TokenKind::End</code></pre>
+<p>种类。</p>
+<h4 id="tokentext字段"><code>Token::Text</code>（字段）</h4>
+<pre><code class="language-cpp">String Text</code></pre>
+<p>原文。</p>
+<h4 id="tokenline字段"><code>Token::Line</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Line = 1</code></pre>
+<p>起始行（从 1 起）。</p>
+<h4 id="tokencolumn字段"><code>Token::Column</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Column = 1</code></pre>
+<p>起始列（从 1 起）。</p>
+<h4 id="lexer类型"><code>Lexer</code>（类型）</h4>
+<pre><code class="language-cpp">class Lexer final {</code></pre>
+<p>增量词法分析器。</p>
+<h4 id="lexerlexer方法"><code>Lexer::Lexer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Lexer(StringView source) noexcept : source_(source)</code></pre>
+<p>构造。</p>
+<h4 id="lexernext方法"><code>Lexer::Next</code>（方法）</h4>
+<pre><code class="language-cpp">Token Next() noexcept</code></pre>
+<p>下一个 token（不含换行空白）。</p>
+<h4 id="lexerposition方法"><code>Lexer::Position</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Position() const noexcept</code></pre>
+<p>当前字符下标。</p>
+<h4 id="tokenstream类型"><code>TokenStream</code>（类型）</h4>
+<pre><code class="language-cpp">class TokenStream final {</code></pre>
+<p>一次性 token 序列，提供前瞻与期望匹配。</p>
+<h4 id="tokenstreamtokenstream方法"><code>TokenStream::TokenStream</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TokenStream(StringView source)</code></pre>
+<p>构造时完成整段词法分析。</p>
+<h4 id="tokenstreampeek方法"><code>TokenStream::Peek</code>（方法）</h4>
+<pre><code class="language-cpp">const Token&amp; Peek(SizeType offset = 0) const noexcept</code></pre>
+<p>前瞻第 offset 个 token；越界返回 End。</p>
+<h4 id="tokenstreamconsume方法"><code>TokenStream::Consume</code>（方法）</h4>
+<pre><code class="language-cpp">Token Consume() noexcept</code></pre>
+<p>消费一个 token；越过 End 后重复返回 End。</p>
+<h4 id="tokenstreamis方法"><code>TokenStream::Is</code>（方法）</h4>
+<pre><code class="language-cpp">bool Is(TokenKind kind) const noexcept</code></pre>
+<p>当前 token 是否为指定种类。</p>
+<h4 id="tokenstreamistext方法"><code>TokenStream::IsText</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsText(StringView text) const noexcept</code></pre>
+<p>当前 token 文本是否等于 text。</p>
+<h4 id="tokenstreamexpect方法"><code>TokenStream::Expect</code>（方法）</h4>
+<pre><code class="language-cpp">bool Expect(TokenKind kind, Token&amp; out) noexcept</code></pre>
+<p>匹配种类；成功则消费并写入 out。</p>
+<h4 id="tokenstreamposition方法"><code>TokenStream::Position</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Position() const noexcept</code></pre>
+<p>已消费的 token 数。</p>
+<h2 id="asl-codedom-parameterstructgeneratorh">ASL/CodeDom/ParameterStructGenerator.h</h2>
+<h4 id="structmember类型"><code>StructMember</code>（类型）</h4>
+<pre><code class="language-cpp">struct StructMember final {</code></pre>
+<p>结构体成员描述。</p>
+<h4 id="structmembertype字段"><code>StructMember::Type</code>（字段）</h4>
+<pre><code class="language-cpp">Graphics::Compute::ParameterType Type = Graphics::Compute::ParameterType::Float</code></pre>
+<p>参数类型。</p>
+<h4 id="structmembername字段"><code>StructMember::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>成员名。</p>
+<h4 id="parameterstructgenerator类型"><code>ParameterStructGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class ParameterStructGenerator final {</code></pre>
+<p>参数结构体镜像生成器。</p>
+<h4 id="parameterstructgeneratorparameterstructgenerator方法"><code>ParameterStructGenerator::ParameterStructGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">ParameterStructGenerator()</code></pre>
+<p>构造 <code>ParameterStructGenerator</code>：按参数初始化实例。</p>
+<h4 id="parameterstructgeneratorgeneratecppmirror方法"><code>ParameterStructGenerator::GenerateCppMirror</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateCppMirror( Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)</code></pre>
+<p>生成 C++ 镜像结构体与偏移断言。</p>
+<h4 id="parameterstructgeneratorgenerateoffsetreport方法"><code>ParameterStructGenerator::GenerateOffsetReport</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateOffsetReport( Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)</code></pre>
+<p>生成偏移报告（诊断用）。</p>
+<h2 id="asl-codedom-preprocessorh">ASL/CodeDom/Preprocessor.h</h2>
+<h4 id="preprocessor类型"><code>Preprocessor</code>（类型）</h4>
+<pre><code class="language-cpp">class Preprocessor final {</code></pre>
+<p>C 风格行式预处理器。</p>
+<h4 id="preprocessorincludehandler别名"><code>Preprocessor::IncludeHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using IncludeHandler = bool (*)(StringView name, void* context, String&amp; content)</code></pre>
+<p>#include 回调：返回 false 表示读取失败。</p>
+<h4 id="preprocessorsetincludehandler方法"><code>Preprocessor::SetIncludeHandler</code>（方法）</h4>
+<pre><code class="language-cpp">void SetIncludeHandler(IncludeHandler handler, void* context) noexcept</code></pre>
+<p>设置 #include 回调。</p>
+<h4 id="preprocessordefineobject方法"><code>Preprocessor::DefineObject</code>（方法）</h4>
+<pre><code class="language-cpp">bool DefineObject(StringView name, StringView body)</code></pre>
+<p>定义对象宏。</p>
+<ul><li>参数 <code>name</code>：宏名。</li><li>参数 <code>body</code>：替换体。</li><li>返回：名字合法返回 true。</li></ul>
+<h4 id="preprocessordefinefunction方法"><code>Preprocessor::DefineFunction</code>（方法）</h4>
+<pre><code class="language-cpp">bool DefineFunction(StringView name, StringView parameters, StringView body)</code></pre>
+<p>定义函数宏。</p>
+<ul><li>参数 <code>name</code>：宏名。</li><li>参数 <code>parameters</code>：逗号分隔的参数名。</li><li>参数 <code>body</code>：替换体。</li><li>返回：名字与参数合法返回 true。</li></ul>
+<h4 id="preprocessorundefine方法"><code>Preprocessor::Undefine</code>（方法）</h4>
+<pre><code class="language-cpp">bool Undefine(StringView name)</code></pre>
+<p>删除宏定义。</p>
+<h4 id="preprocessorisdefined方法"><code>Preprocessor::IsDefined</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsDefined(StringView name) const noexcept</code></pre>
+<p>宏是否已定义。</p>
+<h4 id="preprocessormacrocount方法"><code>Preprocessor::MacroCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MacroCount() const noexcept</code></pre>
+<p>宏数量。</p>
+<h4 id="preprocessorprocess方法"><code>Preprocessor::Process</code>（方法）</h4>
+<pre><code class="language-cpp">bool Process(StringView source, String&amp; output, String&amp; error)</code></pre>
+<p>处理一段源码。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>output</code>：输出文本。</li><li>参数 <code>error</code>：失败原因。</li><li>返回：成功返回 true。</li></ul>
+<h2 id="asl-codedom-shaderdiagnostich">ASL/CodeDom/ShaderDiagnostic.h</h2>
+<h4 id="shaderdiagnosticseverity类型"><code>ShaderDiagnosticSeverity</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ShaderDiagnosticSeverity : UInt8 {</code></pre>
+<p>诊断级别。</p>
+<h4 id="information枚举值"><code>Information</code>（枚举值）</h4>
+<pre><code class="language-cpp">Information = 0</code></pre>
+<p>提示。</p>
+<h4 id="warning枚举值"><code>Warning</code>（枚举值）</h4>
+<pre><code class="language-cpp">Warning = 1</code></pre>
+<p>警告。</p>
+<h4 id="error枚举值"><code>Error</code>（枚举值）</h4>
+<pre><code class="language-cpp">Error = 2</code></pre>
+<p>错误。</p>
+<h4 id="shaderdiagnosticentry类型"><code>ShaderDiagnosticEntry</code>（类型）</h4>
+<pre><code class="language-cpp">struct ShaderDiagnosticEntry final {</code></pre>
+<p>一条着色器诊断。</p>
+<h4 id="shaderdiagnosticentryseverity字段"><code>ShaderDiagnosticEntry::Severity</code>（字段）</h4>
+<pre><code class="language-cpp">ShaderDiagnosticSeverity Severity = ShaderDiagnosticSeverity::Information</code></pre>
+<p>级别。</p>
+<h4 id="shaderdiagnosticentrycode字段"><code>ShaderDiagnosticEntry::Code</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Code</code></pre>
+<p>诊断码。</p>
+<h4 id="shaderdiagnosticentryfile字段"><code>ShaderDiagnosticEntry::File</code>（字段）</h4>
+<pre><code class="language-cpp">String File</code></pre>
+<p>来源文件。</p>
+<h4 id="shaderdiagnosticentryline字段"><code>ShaderDiagnosticEntry::Line</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Line</code></pre>
+<p>行号。</p>
+<h4 id="shaderdiagnosticentrycolumn字段"><code>ShaderDiagnosticEntry::Column</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Column</code></pre>
+<p>列号。</p>
+<h4 id="shaderdiagnosticsink类型"><code>ShaderDiagnosticSink</code>（类型）</h4>
+<pre><code class="language-cpp">class ShaderDiagnosticSink final {</code></pre>
+<p>诊断收集器。</p>
+<h4 id="shaderdiagnosticsinkmaximumdiagnostics字段"><code>ShaderDiagnosticSink::MaximumDiagnostics</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumDiagnostics = 32</code></pre>
+<p>最大诊断条数。</p>
+<h4 id="shaderdiagnosticsinkshaderdiagnosticsink方法"><code>ShaderDiagnosticSink::ShaderDiagnosticSink</code>（方法）</h4>
+<pre><code class="language-cpp">ShaderDiagnosticSink()</code></pre>
+<p>构造 <code>ShaderDiagnosticSink</code>：按参数初始化实例。</p>
+<h4 id="shaderdiagnosticsinkadd方法"><code>ShaderDiagnosticSink::Add</code>（方法）</h4>
+<pre><code class="language-cpp">bool Add(ShaderDiagnosticSeverity severity, UInt32 code, StringView file, UInt32 line, UInt32 column) noexcept</code></pre>
+<p>添加一条诊断；重复或满表时返回 false。</p>
+<h4 id="shaderdiagnosticsinkcount方法"><code>ShaderDiagnosticSink::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>诊断条数。</p>
+<h4 id="shaderdiagnosticsinkcountof方法"><code>ShaderDiagnosticSink::CountOf</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CountOf(ShaderDiagnosticSeverity severity) const noexcept</code></pre>
+<p>指定级别的条数。</p>
+<h4 id="shaderdiagnosticsinkhaserrors方法"><code>ShaderDiagnosticSink::HasErrors</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasErrors() const noexcept</code></pre>
+<p>是否有错误。</p>
+<h4 id="shaderdiagnosticsinkat方法"><code>ShaderDiagnosticSink::At</code>（方法）</h4>
+<pre><code class="language-cpp">const ShaderDiagnosticEntry* At(SizeType index) const noexcept</code></pre>
+<p>第 index 条（越界返回 nullptr）。</p>
+<h4 id="shaderdiagnosticsinkuniquecount方法"><code>ShaderDiagnosticSink::UniqueCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType UniqueCount() const noexcept</code></pre>
+<p>去重后的条数（Add 已去重，此函数用于诊断状态确认）。</p>
+<h4 id="shaderdiagnosticsinkformat方法"><code>ShaderDiagnosticSink::Format</code>（方法）</h4>
+<pre><code class="language-cpp">String Format(SizeType index) const</code></pre>
+<p>格式化为 <code>file:line:col: severity E####: message ####</code>。</p>
+<h4 id="shaderdiagnosticsinkclear方法"><code>ShaderDiagnosticSink::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空。</p>
+<h2 id="asl-codedom-sourcegeneratorh">ASL/CodeDom/SourceGenerator.h</h2>
+<h4 id="fielddescriptor类型"><code>FieldDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">struct FieldDescriptor final {</code></pre>
+<p>字段描述：类型与名字。</p>
+<h4 id="fielddescriptortype字段"><code>FieldDescriptor::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>字段类型。</p>
+<h4 id="fielddescriptorname字段"><code>FieldDescriptor::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>字段名。</p>
+<h4 id="structdescriptor类型"><code>StructDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">struct StructDescriptor final {</code></pre>
+<p>结构体描述。</p>
+<h4 id="structdescriptorname字段"><code>StructDescriptor::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>结构体名。</p>
+<h4 id="structdescriptorfields字段"><code>StructDescriptor::Fields</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;FieldDescriptor&gt; Fields</code></pre>
+<p>字段列表。</p>
+<h4 id="enumdescriptor类型"><code>EnumDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">struct EnumDescriptor final {</code></pre>
+<p>枚举描述。</p>
+<h4 id="enumdescriptorname字段"><code>EnumDescriptor::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>枚举名。</p>
+<h4 id="enumdescriptorvalues字段"><code>EnumDescriptor::Values</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;String&gt; Values</code></pre>
+<p>枚举值名列表。</p>
+<h4 id="sourcegenerator类型"><code>SourceGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class SourceGenerator final {</code></pre>
+<p>确定性 C++ 源码片段生成器。</p>
+<h4 id="sourcegeneratorsourcegenerator方法"><code>SourceGenerator::SourceGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">SourceGenerator()</code></pre>
+<p>构造 <code>SourceGenerator</code>：按参数初始化实例。</p>
+<h4 id="sourcegeneratorgeneratestruct方法"><code>SourceGenerator::GenerateStruct</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateStruct(const StructDescriptor&amp; descriptor)</code></pre>
+<p>生成 struct 声明（字段默认初始化为空）。</p>
+<h4 id="sourcegeneratorgenerateenummapping方法"><code>SourceGenerator::GenerateEnumMapping</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateEnumMapping(const EnumDescriptor&amp; descriptor)</code></pre>
+<p>生成枚举值到 const char* 的映射函数。</p>
+<h4 id="sourcegeneratorgenerateequality方法"><code>SourceGenerator::GenerateEquality</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateEquality(const StructDescriptor&amp; descriptor)</code></pre>
+<p>生成逐字段相等的 operator==。</p>
+<h4 id="sourcegeneratorgenerateforwarddeclarations方法"><code>SourceGenerator::GenerateForwardDeclarations</code>（方法）</h4>
+<pre><code class="language-cpp">static String GenerateForwardDeclarations(const std::vector&lt;String&gt;&amp; names)</code></pre>
+<p>生成一组 struct 前向声明。</p>
+<ul><li>参数 <code>names</code>：类型名列表；空名跳过。</li></ul>
+<h2 id="asl-codedom-structuredbuffergeneratorh">ASL/CodeDom/StructuredBufferGenerator.h</h2>
+<h4 id="structuredbufferlanguage类型"><code>StructuredBufferLanguage</code>（类型）</h4>
+<pre><code class="language-cpp">enum class StructuredBufferLanguage : UInt8 {</code></pre>
+<p>目标着色器语言（与 ComputeShaderLanguage 的取值一致）。</p>
+<h4 id="hlsl枚举值"><code>Hlsl</code>（枚举值）</h4>
+<pre><code class="language-cpp">Hlsl = 0</code></pre>
+<p>HLSL cbuffer。</p>
+<h4 id="glsl枚举值"><code>Glsl</code>（枚举值）</h4>
+<pre><code class="language-cpp">Glsl = 1</code></pre>
+<p>GLSL uniform block。</p>
+<h4 id="wgsl枚举值"><code>Wgsl</code>（枚举值）</h4>
+<pre><code class="language-cpp">Wgsl = 2</code></pre>
+<p>WGSL struct。</p>
+<h4 id="structuredbuffergenerator类型"><code>StructuredBufferGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class StructuredBufferGenerator final {</code></pre>
+<p>着色器端结构体生成器。</p>
+<h4 id="structuredbuffergeneratorstructuredbuffergenerator方法"><code>StructuredBufferGenerator::StructuredBufferGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">StructuredBufferGenerator()</code></pre>
+<p>构造 <code>StructuredBufferGenerator</code>：按参数初始化实例。</p>
+<h4 id="structuredbuffergeneratorgenerate方法"><code>StructuredBufferGenerator::Generate</code>（方法）</h4>
+<pre><code class="language-cpp">static String Generate(StructuredBufferLanguage language, Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)</code></pre>
+<p>生成结构体声明。</p>
+<h2 id="asl-codedom-uimarkuph">ASL/CodeDom/UiMarkup.h</h2>
+<h4 id="uimarkupdiagnostic类型"><code>UiMarkupDiagnostic</code>（类型）</h4>
+<pre><code class="language-cpp">struct UiMarkupDiagnostic final {</code></pre>
+<p>标记解析 / 生成诊断。</p>
+<h4 id="uimarkupdiagnosticmessage字段"><code>UiMarkupDiagnostic::Message</code>（字段）</h4>
+<pre><code class="language-cpp">String Message</code></pre>
+<p>错误消息。</p>
+<h4 id="uimarkupdiagnosticline字段"><code>UiMarkupDiagnostic::Line</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Line = 1</code></pre>
+<p>源码行（1 起）。</p>
+<h4 id="uimarkupdiagnosticcolumn字段"><code>UiMarkupDiagnostic::Column</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Column = 1</code></pre>
+<p>源码列（1 起）。</p>
+<h4 id="uimarkupdocument类型"><code>UiMarkupDocument</code>（类型）</h4>
+<pre><code class="language-cpp">struct UiMarkupDocument final {</code></pre>
+<p>构建结果：控件树 + 名字索引。</p>
+<h4 id="uimarkupdocumentroot字段"><code>UiMarkupDocument::Root</code>（字段）</h4>
+<pre><code class="language-cpp">std::unique_ptr&lt;Graphics::Ui::UiElement&gt; Root</code></pre>
+<p>根控件。</p>
+<h4 id="uimarkupdocumentnames字段"><code>UiMarkupDocument::Names</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;std::pair&lt;String, Graphics::Ui::UiElement*&gt;&gt; Names</code></pre>
+<p>name 属性到控件的索引。</p>
+<h4 id="uimarkupdocumentfind方法"><code>UiMarkupDocument::Find</code>（方法）</h4>
+<pre><code class="language-cpp">Graphics::Ui::UiElement* Find(StringView name) const noexcept</code></pre>
+<p>按名字查找控件。</p>
+<h4 id="uimarkup类型"><code>UiMarkup</code>（类型）</h4>
+<pre><code class="language-cpp">class UiMarkup final {</code></pre>
+<p>标记语言解析与代码生成。</p>
+<h4 id="uimarkupbuild方法"><code>UiMarkup::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Build(StringView source, UiMarkupDocument&amp; document, UiMarkupDiagnostic&amp; diagnostic)</code></pre>
+<p>解析并构建实时控件树。</p>
+<h4 id="uimarkupgeneratecpp方法"><code>UiMarkup::GenerateCpp</code>（方法）</h4>
+<pre><code class="language-cpp">static bool GenerateCpp(StringView source, String&amp; code, UiMarkupDiagnostic&amp; diagnostic)</code></pre>
+<p>解析并生成等价 C++ 初始化代码。</p></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

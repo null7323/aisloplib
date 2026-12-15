@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · MachineLearning · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html" class="active">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--machinelearning">ASL API 参考 · MachineLearning</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>29</td></tr>
+<tr><td>类型 / 别名</td><td>82</td></tr>
+<tr><td>方法 / 函数</td><td>287</td></tr>
+<tr><td>字段</td><td>106</td></tr>
+<tr><td>枚举值</td><td>31</td></tr>
+<tr><td>符号总数</td><td>506</td></tr>
+<tr><td>已文档化</td><td>506</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/MachineLearning/AnomalyDetection.h</code></li><li><code>ASL/MachineLearning/Attention.h</code></li><li><code>ASL/MachineLearning/Bandits.h</code></li><li><code>ASL/MachineLearning/BytePairEncoder.h</code></li><li><code>ASL/MachineLearning/Classification.h</code></li><li><code>ASL/MachineLearning/Clustering.h</code></li><li><code>ASL/MachineLearning/DbScan.h</code></li><li><code>ASL/MachineLearning/Decomposition.h</code></li><li><code>ASL/MachineLearning/Ensembles.h</code></li><li><code>ASL/MachineLearning/FeatureSelection.h</code></li><li><code>ASL/MachineLearning/GaussianMixture.h</code></li><li><code>ASL/MachineLearning/GradientOptimizers.h</code></li><li><code>ASL/MachineLearning/HnswIndex.h</code></li><li><code>ASL/MachineLearning/LearningRateSchedulers.h</code></li><li><code>ASL/MachineLearning/LinearDiscriminantAnalysis.h</code></li><li><code>ASL/MachineLearning/LinearModels.h</code></li><li><code>ASL/MachineLearning/LossFunctions.h</code></li><li><code>ASL/MachineLearning/MachineLearning.h</code></li><li><code>ASL/MachineLearning/Metrics.h</code></li><li><code>ASL/MachineLearning/MlDataView.h</code></li><li><code>ASL/MachineLearning/NeuralNetwork.h</code></li><li><code>ASL/MachineLearning/Pipeline.h</code></li><li><code>ASL/MachineLearning/SpectralClustering.h</code></li><li><code>ASL/MachineLearning/SupportVectorMachines.h</code></li><li><code>ASL/MachineLearning/TokenSampler.h</code></li><li><code>ASL/MachineLearning/TransformerBlock.h</code></li><li><code>ASL/MachineLearning/TransformerDecoder.h</code></li><li><code>ASL/MachineLearning/Transforms.h</code></li><li><code>ASL/MachineLearning/WordPieceTokenizer.h</code></li></ul>
+<h2 id="asl-machinelearning-anomalydetectionh">ASL/MachineLearning/AnomalyDetection.h</h2>
+<h4 id="squareddistance方法"><code>SquaredDistance</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 SquaredDistance(const MlDataView::Row&amp; first, const MlDataView::Row&amp; second) noexcept</code></pre>
+<p>平方欧氏距离。</p>
+<ul><li>参数 <code>first</code>：向量 A。</li><li>参数 <code>second</code>：向量 B。</li><li>返回：距离平方。</li></ul>
+<h4 id="requirerow方法"><code>RequireRow</code>（方法）</h4>
+<pre><code class="language-cpp">inline void RequireRow(const MlDataView::Row&amp; row, SizeType dimension, bool fitted, const char* typeName)</code></pre>
+<p>校验维度一致性。</p>
+<ul><li>参数 <code>row</code>：待检查行。</li><li>参数 <code>dimension</code>：期望维度。</li><li>参数 <code>fitted</code>：是否已训练。</li><li>参数 <code>typeName</code>：类型名。</li></ul>
+<h4 id="zscoreoptions类型"><code>ZScoreOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct ZScoreOptions {</code></pre>
+<p>z-score 检测器参数。</p>
+<h4 id="zscoreoptionsthreshold字段"><code>ZScoreOptions::Threshold</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Threshold = 3.0</code></pre>
+<p>判定异常的绝对 z 值阈值。</p>
+<h4 id="zscoreanomalydetector类型"><code>ZScoreAnomalyDetector</code>（类型）</h4>
+<pre><code class="language-cpp">class ZScoreAnomalyDetector final {</code></pre>
+<p>逐特征 z-score 异常检测器。</p>
+<h4 id="zscoreanomalydetectorfit方法"><code>ZScoreAnomalyDetector::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const ZScoreOptions&amp; options = ZScoreOptions())</code></pre>
+<p>拟合各特征的均值与总体标准差。</p>
+<ul><li>参数 <code>data</code>：训练数据（标签被忽略）。</li><li>参数 <code>options</code>：参数。</li></ul>
+<h4 id="zscoreanomalydetectorisfitted方法"><code>ZScoreAnomalyDetector::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="zscoreanomalydetectormean方法"><code>ZScoreAnomalyDetector::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Mean() const noexcept</code></pre>
+<p>各特征均值。</p>
+<ul><li>返回：均值向量。</li></ul>
+<h4 id="zscoreanomalydetectorstandarddeviation方法"><code>ZScoreAnomalyDetector::StandardDeviation</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; StandardDeviation() const noexcept</code></pre>
+<p>各特征标准差。</p>
+<ul><li>返回：标准差向量。</li></ul>
+<h4 id="zscoreanomalydetectorthreshold方法"><code>ZScoreAnomalyDetector::Threshold</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Threshold() const noexcept</code></pre>
+<p>当前异常阈值。</p>
+<ul><li>返回：阈值。</li></ul>
+<h4 id="zscoreanomalydetectorscore方法"><code>ZScoreAnomalyDetector::Score</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Score(const MlDataView::Row&amp; row) const</code></pre>
+<p>异常分数：各特征绝对 z 值的最大值。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：越大越异常。</li></ul>
+<h4 id="zscoreanomalydetectorpredict方法"><code>ZScoreAnomalyDetector::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>按当前阈值判定 1=异常 / 0=正常。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：1 或 0。</li></ul>
+<h4 id="lofoptions类型"><code>LofOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct LofOptions {</code></pre>
+<p>LOF 参数。</p>
+<h4 id="lofoptionsneighbors字段"><code>LofOptions::Neighbors</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Neighbors = 5</code></pre>
+<p>近邻数 k，自动夹到 [1, n-1]。</p>
+<h4 id="localoutlierfactor类型"><code>LocalOutlierFactor</code>（类型）</h4>
+<pre><code class="language-cpp">class LocalOutlierFactor final {</code></pre>
+<p>局部离群因子（Local Outlier Factor）检测器。</p>
+<h4 id="localoutlierfactorfit方法"><code>LocalOutlierFactor::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const LofOptions&amp; options = LofOptions())</code></pre>
+<p>拟合训练集的距离、密度与 LOF。</p>
+<ul><li>参数 <code>data</code>：训练数据（标签被忽略）。</li><li>参数 <code>options</code>：参数。</li></ul>
+<h4 id="localoutlierfactorisfitted方法"><code>LocalOutlierFactor::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="localoutlierfactorneighborcount方法"><code>LocalOutlierFactor::NeighborCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType NeighborCount() const noexcept</code></pre>
+<p>实际近邻数。</p>
+<ul><li>返回：k。</li></ul>
+<h4 id="localoutlierfactorcount方法"><code>LocalOutlierFactor::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>训练样本数。</p>
+<ul><li>返回：样本数。</li></ul>
+<h4 id="localoutlierfactortrainingscore方法"><code>LocalOutlierFactor::TrainingScore</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TrainingScore(SizeType index) const</code></pre>
+<p>训练集中某点的 LOF。</p>
+<ul><li>参数 <code>index</code>：样本下标。</li><li>返回：LOF 分数。</li></ul>
+<h4 id="localoutlierfactortrainingscores方法"><code>LocalOutlierFactor::TrainingScores</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row TrainingScores() const</code></pre>
+<p>训练集 LOF 分数向量。</p>
+<ul><li>返回：分数向量。</li></ul>
+<h4 id="localoutlierfactorscore方法"><code>LocalOutlierFactor::Score</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Score(const MlDataView::Row&amp; row) const</code></pre>
+<p>新样本相对训练集的 LOF 分数。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：越大越异常。</li></ul>
+<h4 id="localoutlierfactorpredict方法"><code>LocalOutlierFactor::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row, Float64 threshold = 1.5) const</code></pre>
+<p>按阈值判定 1=异常 / 0=正常。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>参数 <code>threshold</code>：LOF 阈值。</li><li>返回：1 或 0。</li></ul>
+<h4 id="isolationforestoptions类型"><code>IsolationForestOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct IsolationForestOptions {</code></pre>
+<p>孤立森林参数。</p>
+<h4 id="isolationforestoptionstreecount字段"><code>IsolationForestOptions::TreeCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType TreeCount = 32</code></pre>
+<p>树的数量。</p>
+<h4 id="isolationforestoptionssamplesize字段"><code>IsolationForestOptions::SampleSize</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType SampleSize</code></pre>
+<p>每棵树的子采样大小，0 表示全量。</p>
+<h4 id="isolationforestoptionsmaxdepth字段"><code>IsolationForestOptions::MaxDepth</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxDepth</code></pre>
+<p>最大树深，0 表示 ceil(log2(SampleSize))。</p>
+<h4 id="isolationforestoptionsseed字段"><code>IsolationForestOptions::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Seed = 42</code></pre>
+<p>随机种子。</p>
+<h4 id="isolationforest类型"><code>IsolationForest</code>（类型）</h4>
+<pre><code class="language-cpp">class IsolationForest final {</code></pre>
+<p>孤立森林异常检测器。</p>
+<h4 id="isolationforestfit方法"><code>IsolationForest::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const IsolationForestOptions&amp; options = IsolationForestOptions())</code></pre>
+<p>训练孤立森林。</p>
+<ul><li>参数 <code>data</code>：训练数据（标签被忽略）。</li><li>参数 <code>options</code>：参数。</li></ul>
+<h4 id="isolationforestisfitted方法"><code>IsolationForest::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="isolationforesttreecount方法"><code>IsolationForest::TreeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TreeCount() const noexcept</code></pre>
+<p>树的数量。</p>
+<ul><li>返回：树数。</li></ul>
+<h4 id="isolationforestsamplesize方法"><code>IsolationForest::SampleSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SampleSize() const noexcept</code></pre>
+<p>子采样大小。</p>
+<ul><li>返回：每棵树的样本数。</li></ul>
+<h4 id="isolationforestaveragepathlength方法"><code>IsolationForest::AveragePathLength</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 AveragePathLength(const MlDataView::Row&amp; row) const</code></pre>
+<p>森林平均路径长度。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：平均路径长度。</li></ul>
+<h4 id="isolationforestscore方法"><code>IsolationForest::Score</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Score(const MlDataView::Row&amp; row) const</code></pre>
+<p>异常分数 2^(-E[h] / c(psi))，越接近 1 越异常。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：(0,1) 分数。</li></ul>
+<h4 id="isolationforestpredict方法"><code>IsolationForest::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row, Float64 threshold = 0.6) const</code></pre>
+<p>按阈值判定 1=异常 / 0=正常。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>参数 <code>threshold</code>：异常分数阈值。</li><li>返回：1 或 0。</li></ul>
+<h2 id="asl-machinelearning-attentionh">ASL/MachineLearning/Attention.h</h2>
+<h4 id="attention类型"><code>Attention</code>（类型）</h4>
+<pre><code class="language-cpp">class Attention final {</code></pre>
+<p>Transformer 注意力机制：缩放点积注意力、因果（掩码）版本与多头注意力。 所有方法均为无状态静态方法，输出形状与元素值完全由输入决定。</p>
+<h4 id="attentionscaleddotproduct方法"><code>Attention::ScaledDotProduct</code>（方法）</h4>
+<pre><code class="language-cpp">static Mathematics::Matrix&lt;Float64&gt; ScaledDotProduct( const Mathematics::Matrix&lt;Float64&gt;&amp; Q, const Mathematics::Matrix&lt;Float64&gt;&amp; K, const Mathematics::Matrix&lt;Float64&gt;&amp; V)</code></pre>
+<p>缩放点积注意力：Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V。</p>
+<ul><li>参数 <code>Q</code>：查询矩阵 [n,dK]。</li><li>参数 <code>K</code>：键矩阵 [m,dK]。</li><li>参数 <code>V</code>：值矩阵 [m,dV]。</li><li>返回：注意力输出 [n,dV]；输入非法时为空矩阵。</li><li>说明：Q: [n,dK]，K: [m,dK]，V: [m,dV]，输出 [n,dV]。 缩放因子 sqrt(d_k) 依据 Vaswani 2017 §3.2；softmax 按行做且先减行最大值。 维度不匹配时返回空矩阵。</li></ul>
+<h4 id="attentioncausalscaleddotproduct方法"><code>Attention::CausalScaledDotProduct</code>（方法）</h4>
+<pre><code class="language-cpp">static Mathematics::Matrix&lt;Float64&gt; CausalScaledDotProduct( const Mathematics::Matrix&lt;Float64&gt;&amp; Q, const Mathematics::Matrix&lt;Float64&gt;&amp; K, const Mathematics::Matrix&lt;Float64&gt;&amp; V)</code></pre>
+<p>带因果掩码的缩放点积注意力（自回归）：位置 i 只能看 &lt;= i 的位置。</p>
+<ul><li>参数 <code>Q</code>：查询矩阵 [n,dK]。</li><li>参数 <code>K</code>：键矩阵 [m,dK]。</li><li>参数 <code>V</code>：值矩阵 [m,dV]。</li><li>返回：因果注意力输出 [n,dV]；输入非法时为空矩阵。</li><li>说明：掩码通过把 j &gt; i 的分数置为 -1e30 实现（见类级注释第 3 条）。 该定义直接按"列下标 &gt; 行下标"施加，对 n == m 的自注意力即为标准因果掩码； 当 n != m 时仍按同一规则屏蔽，便于调用方自行对齐。 维度不匹配时返回空矩阵。</li></ul>
+<h4 id="attentionscaleddotproductinto方法"><code>Attention::ScaledDotProductInto</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ScaledDotProductInto( const Mathematics::Matrix&lt;Float64&gt;&amp; Q, const Mathematics::Matrix&lt;Float64&gt;&amp; K, const Mathematics::Matrix&lt;Float64&gt;&amp; V, Float64* output, Float64* scores, SizeType scoreFloats)</code></pre>
+<p>零分配缩放点积注意力：输出与分数缓冲由调用方提供。</p>
+<ul><li>返回：维度合法且缓冲足够时返回 true，否则 false 且不写输出。</li><li>说明：ScaledDotProduct 每次调用分配 n×m 的 scores 与 n×dV 的输出；批量推理 时这两次分配会占相当比例。本重载把两者都交给调用方，内部只做计算。 分数缓冲需 n×m 个 Float64（用 RequiredScoreScratch 查询）。 点积用 4 路部分和累加，打破单累加器的依赖链。</li></ul>
+<h4 id="attentionrequiredscorescratch方法"><code>Attention::RequiredScoreScratch</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType RequiredScoreScratch(SizeType queries, SizeType keys) noexcept</code></pre>
+<p>ScaledDotProductInto 所需的分数缓冲元素数（n×m）。</p>
+<h4 id="attentionmultihead类型"><code>Attention::MultiHead</code>（类型）</h4>
+<pre><code class="language-cpp">struct MultiHead final {</code></pre>
+<p>多头注意力的配置（Vaswani 2017 §3.2.2）。</p>
+<h4 id="attentionmultiheadheads字段"><code>Attention::MultiHead::Heads</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Heads = 8</code></pre>
+<p>头数 h，默认 8（原文 base 模型取值）。</p>
+<h4 id="attentionmultiheadmodeldim字段"><code>Attention::MultiHead::ModelDim</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ModelDim = 64</code></pre>
+<p>模型维度 d_model，默认 64；必须能被 Heads 整除。</p>
+<h4 id="attentionmultiheadheaddim方法"><code>Attention::MultiHead::HeadDim</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr UInt32 HeadDim() const noexcept</code></pre>
+<p>每头维度 d_k = d_v = d_model / h。</p>
+<ul><li>返回：每头维度；调用方应先保证 Heads != 0。</li></ul>
+<h4 id="attentionmultiheadattention方法"><code>Attention::MultiHeadAttention</code>（方法）</h4>
+<pre><code class="language-cpp">static Mathematics::Matrix&lt;Float64&gt; MultiHeadAttention( const Mathematics::Matrix&lt;Float64&gt;&amp; X, const MultiHead&amp; config, UInt32 seed = 42)</code></pre>
+<p>多头注意力：X[n,d_model] 经 W^Q/W^K/W^V 投影，按头切开分别做注意力， 拼接后经 W^O 投影，返回 [n,ModelDim]。</p>
+<ul><li>参数 <code>X</code>：输入序列 [n,ModelDim]。</li><li>参数 <code>config</code>：多头配置。</li><li>参数 <code>seed</code>：确定性 PRNG 种子。</li><li>返回：多头注意力输出 [n,ModelDim]；配置非法时为空矩阵。</li><li>说明：权重均为 [ModelDim,ModelDim]，由 std::mt19937_64(seed) 与 std::normal_distribution(0, 0.02) 按 W^Q、W^K、W^V、W^O 顺序确定性生成， 因此相同 seed 逐元素一致。小标准差符合常见 Transformer 初始化实践， 避免初始点积过大把 softmax 推入饱和区。 非法配置（Heads == 0、ModelDim % Heads != 0、HeadDim == 0、 X 列数 != ModelDim、空矩阵）返回空矩阵。</li></ul>
+<h2 id="asl-machinelearning-banditsh">ASL/MachineLearning/Bandits.h</h2>
+<h4 id="banditpolicy类型"><code>BanditPolicy</code>（类型）</h4>
+<pre><code class="language-cpp">enum class BanditPolicy : UInt8 {</code></pre>
+<p>老虎机策略。</p>
+<h4 id="epsilongreedy枚举值"><code>EpsilonGreedy</code>（枚举值）</h4>
+<pre><code class="language-cpp">EpsilonGreedy = 0</code></pre>
+<p>枚举值 <code>EpsilonGreedy</code>。</p>
+<h4 id="ucb1枚举值"><code>Ucb1</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ucb1 = 1</code></pre>
+<p>枚举值 <code>Ucb1</code>。</p>
+<h4 id="thompsonsampling枚举值"><code>ThompsonSampling</code>（枚举值）</h4>
+<pre><code class="language-cpp">ThompsonSampling = 2</code></pre>
+<p>枚举值 <code>ThompsonSampling</code>。</p>
+<h4 id="banditoptions类型"><code>BanditOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct BanditOptions final {</code></pre>
+<p>策略参数。</p>
+<h4 id="banditoptionsepsilon字段"><code>BanditOptions::Epsilon</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Epsilon = 0.1</code></pre>
+<p>ε-greedy 的探索概率（0..1）。</p>
+<h4 id="banditoptionsexplorationconstant字段"><code>BanditOptions::ExplorationConstant</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 ExplorationConstant = 1.4142135623730951</code></pre>
+<p>UCB1 的探索系数。</p>
+<h4 id="banditarmstatistics类型"><code>BanditArmStatistics</code>（类型）</h4>
+<pre><code class="language-cpp">struct BanditArmStatistics final {</code></pre>
+<p>单臂统计。</p>
+<h4 id="banditarmstatisticspulls字段"><code>BanditArmStatistics::Pulls</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Pulls</code></pre>
+<p>被选择的次数。</p>
+<h4 id="banditarmstatisticstotalreward字段"><code>BanditArmStatistics::TotalReward</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 TotalReward = 0.0</code></pre>
+<p>累计奖励。</p>
+<h4 id="banditarmstatisticsmean方法"><code>BanditArmStatistics::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Mean() const noexcept</code></pre>
+<p>经验均值（未拉过为 0）。</p>
+<h4 id="multiarmedbandit类型"><code>MultiArmedBandit</code>（类型）</h4>
+<pre><code class="language-cpp">class MultiArmedBandit final {</code></pre>
+<p>多臂老虎机智能体。</p>
+<h4 id="multiarmedbanditmultiarmedbandit方法"><code>MultiArmedBandit::MultiArmedBandit</code>（方法）</h4>
+<pre><code class="language-cpp">MultiArmedBandit(SizeType armCount, BanditPolicy policy, BanditOptions options = BanditOptions{}, UInt64 seed = 0x9E3779B97F4A7C15ull) : policy_(policy), options_(options), random_(seed)</code></pre>
+<p>构造；armCount 为 0 时对象仍可安全调用。</p>
+<h4 id="multiarmedbanditarmcount方法"><code>MultiArmedBandit::ArmCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ArmCount() const noexcept</code></pre>
+<p>臂数。</p>
+<h4 id="multiarmedbandittotalpulls方法"><code>MultiArmedBandit::TotalPulls</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TotalPulls() const noexcept</code></pre>
+<p>总拉杆数。</p>
+<h4 id="multiarmedbanditpolicy方法"><code>MultiArmedBandit::Policy</code>（方法）</h4>
+<pre><code class="language-cpp">BanditPolicy Policy() const noexcept</code></pre>
+<p>策略。</p>
+<h4 id="multiarmedbanditstatistics方法"><code>MultiArmedBandit::Statistics</code>（方法）</h4>
+<pre><code class="language-cpp">BanditArmStatistics Statistics(SizeType arm) const</code></pre>
+<p>单臂统计；越界返回空统计的引用安全副本。</p>
+<h4 id="multiarmedbanditselectarm方法"><code>MultiArmedBandit::SelectArm</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SelectArm()</code></pre>
+<p>选择下一个臂。</p>
+<h4 id="multiarmedbanditupdate方法"><code>MultiArmedBandit::Update</code>（方法）</h4>
+<pre><code class="language-cpp">void Update(SizeType arm, Float64 reward) noexcept</code></pre>
+<p>更新被选臂的统计；非法奖励被忽略。</p>
+<h4 id="multiarmedbanditstatistics方法"><code>MultiArmedBandit::Statistics</code>（方法）</h4>
+<pre><code class="language-cpp">const std::vector&lt;BanditArmStatistics&gt;&amp; Statistics() const noexcept</code></pre>
+<p>全部单臂统计。</p>
+<h2 id="asl-machinelearning-bytepairencoderh">ASL/MachineLearning/BytePairEncoder.h</h2>
+<h4 id="bytepairencoder类型"><code>BytePairEncoder</code>（类型）</h4>
+<pre><code class="language-cpp">class BytePairEncoder final {</code></pre>
+<p>字节级 BPE 编解码器。</p>
+<h4 id="bytepairencoderbytepairencoder方法"><code>BytePairEncoder::BytePairEncoder</code>（方法）</h4>
+<pre><code class="language-cpp">BytePairEncoder()</code></pre>
+<p>构造 <code>BytePairEncoder</code>：按参数初始化实例。</p>
+<h4 id="bytepairencodertrain方法"><code>BytePairEncoder::Train</code>（方法）</h4>
+<pre><code class="language-cpp">static BytePairEncoder Train( const std::vector&lt;std::vector&lt;UInt32&gt;&gt;&amp; corpus, UInt32 mergeCount)</code></pre>
+<p>从语料学习合并规则。</p>
+<ul><li>参数 <code>corpus</code>：语料（每项是一串字节/已有 token）。</li><li>参数 <code>mergeCount</code>：目标合并数。</li><li>返回：训练好的编码器。</li></ul>
+<h4 id="bytepairencodermergecount方法"><code>BytePairEncoder::MergeCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 MergeCount() const noexcept</code></pre>
+<p>合并规则数。</p>
+<h4 id="bytepairencodervocabularysize方法"><code>BytePairEncoder::VocabularySize</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 VocabularySize() const noexcept</code></pre>
+<p>词表大小（256 + 合并数）。</p>
+<h4 id="bytepairencoderencode方法"><code>BytePairEncoder::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt32&gt; Encode( const std::vector&lt;UInt32&gt;&amp; symbols) const</code></pre>
+<p>编码一串 token。</p>
+<ul><li>参数 <code>symbols</code>：输入 token。</li><li>返回：合并后的 token。</li></ul>
+<h4 id="bytepairencoderencode方法"><code>BytePairEncoder::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt32&gt; Encode(StringView text) const</code></pre>
+<p>编码一段文本（按字节）。</p>
+<h4 id="bytepairencoderdecodetosymbols方法"><code>BytePairEncoder::DecodeToSymbols</code>（方法）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt32&gt; DecodeToSymbols( const std::vector&lt;UInt32&gt;&amp; ids) const</code></pre>
+<p>把 token 展开成字节。</p>
+<ul><li>参数 <code>ids</code>：token。</li><li>返回：字节序列；未知 ID 被跳过。</li></ul>
+<h4 id="bytepairencoderdecode方法"><code>BytePairEncoder::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">String Decode(const std::vector&lt;UInt32&gt;&amp; ids) const</code></pre>
+<p>解码为字节串。</p>
+<ul><li>参数 <code>ids</code>：token。</li><li>返回：原始字节（可含 NUL）。</li></ul>
+<h2 id="asl-machinelearning-classificationh">ASL/MachineLearning/Classification.h</h2>
+<h4 id="knearestneighborsmodel类型"><code>KNearestNeighborsModel</code>（类型）</h4>
+<pre><code class="language-cpp">class KNearestNeighborsModel final {</code></pre>
+<p>K 近邻分类器。</p>
+<h4 id="knearestneighborsmodelfit方法"><code>KNearestNeighborsModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>保存训练样本。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li></ul>
+<h4 id="knearestneighborsmodelpredict方法"><code>KNearestNeighborsModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row, SizeType neighbors = 3) const</code></pre>
+<p>多数投票预测标签。</p>
+<ul><li>参数 <code>row</code>：待预测样本。</li><li>参数 <code>neighbors</code>：近邻数，夹到 [1, 训练样本数]。</li><li>返回：预测标签。</li></ul>
+<h4 id="gaussiannaivebayesmodel类型"><code>GaussianNaiveBayesModel</code>（类型）</h4>
+<pre><code class="language-cpp">class GaussianNaiveBayesModel final {</code></pre>
+<p>高斯朴素贝叶斯分类器。</p>
+<h4 id="gaussiannaivebayesmodelfit方法"><code>GaussianNaiveBayesModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>拟合每类的高斯参数与先验。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li></ul>
+<h4 id="gaussiannaivebayesmodelclasscount方法"><code>GaussianNaiveBayesModel::ClassCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ClassCount() const noexcept</code></pre>
+<p>类别数量。</p>
+<ul><li>返回：类数。</li></ul>
+<h4 id="gaussiannaivebayesmodelpredict方法"><code>GaussianNaiveBayesModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测类别。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：类别标签。</li></ul>
+<h4 id="decisiontreeoptions类型"><code>DecisionTreeOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct DecisionTreeOptions {</code></pre>
+<p>决策树参数。</p>
+<h4 id="decisiontreeoptionsmaxdepth字段"><code>DecisionTreeOptions::MaxDepth</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxDepth = 4</code></pre>
+<p>最大深度（根节点为 0）。</p>
+<h4 id="decisiontreeoptionsminsamplessplit字段"><code>DecisionTreeOptions::MinSamplesSplit</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MinSamplesSplit = 2</code></pre>
+<p>节点至少多少样本才继续分裂。</p>
+<h4 id="decisiontreeclassifier类型"><code>DecisionTreeClassifier</code>（类型）</h4>
+<pre><code class="language-cpp">class DecisionTreeClassifier final {</code></pre>
+<p>CART 分类树（Gini 不纯度）。</p>
+<h4 id="decisiontreeclassifierfit方法"><code>DecisionTreeClassifier::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const DecisionTreeOptions&amp; options = DecisionTreeOptions())</code></pre>
+<p>训练 CART 分类树。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li><li>参数 <code>options</code>：参数。</li></ul>
+<h4 id="decisiontreeclassifierpredict方法"><code>DecisionTreeClassifier::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测类别。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：类别标签。</li></ul>
+<h4 id="decisiontreeclassifiernodecount方法"><code>DecisionTreeClassifier::NodeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType NodeCount() const noexcept</code></pre>
+<p>节点总数。</p>
+<ul><li>返回：节点数。</li></ul>
+<h4 id="decisiontreeclassifierdepth方法"><code>DecisionTreeClassifier::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Depth() const noexcept</code></pre>
+<p>树的最大深度。</p>
+<ul><li>返回：深度。</li></ul>
+<h2 id="asl-machinelearning-clusteringh">ASL/MachineLearning/Clustering.h</h2>
+<h4 id="kmeansoptions类型"><code>KMeansOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct KMeansOptions {</code></pre>
+<p>KMeans 训练参数。</p>
+<h4 id="kmeansoptionsclustercount字段"><code>KMeansOptions::ClusterCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType ClusterCount = 3</code></pre>
+<p>簇数（会被夹到 [1, 样本数]）。</p>
+<h4 id="kmeansoptionsmaxiterations字段"><code>KMeansOptions::MaxIterations</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxIterations = 100</code></pre>
+<p>最大迭代轮数。</p>
+<h4 id="kmeansoptionsseed字段"><code>KMeansOptions::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Seed = 42</code></pre>
+<p>随机种子。</p>
+<h4 id="kmeansoptionsusekmeansplusplus字段"><code>KMeansOptions::UseKMeansPlusPlus</code>（字段）</h4>
+<pre><code class="language-cpp">bool UseKMeansPlusPlus = true</code></pre>
+<p>为 true 用 KMeans++ 初始化，否则均匀随机挑样本。</p>
+<h4 id="kmeansmodel类型"><code>KMeansModel</code>（类型）</h4>
+<pre><code class="language-cpp">class KMeansModel final {</code></pre>
+<p>K 均值聚类模型。</p>
+<h4 id="kmeansmodelfit方法"><code>KMeansModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const KMeansOptions&amp; options = KMeansOptions())</code></pre>
+<p>训练 KMeans。</p>
+<ul><li>参数 <code>data</code>：数据表（标签被忽略）。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="kmeansmodelclustercount方法"><code>KMeansModel::ClusterCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ClusterCount() const noexcept</code></pre>
+<p>簇数。</p>
+<ul><li>返回：簇数。</li></ul>
+<h4 id="kmeansmodelcentroids方法"><code>KMeansModel::Centroids</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;MlDataView::Row&gt;&amp; Centroids() const noexcept</code></pre>
+<p>簇中心。</p>
+<ul><li>返回：中心列表。</li></ul>
+<h4 id="kmeansmodellabels方法"><code>KMeansModel::Labels</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; Labels() const noexcept</code></pre>
+<p>训练样本的簇编号。</p>
+<ul><li>返回：编号列表。</li></ul>
+<h4 id="kmeansmodelinertia方法"><code>KMeansModel::Inertia</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Inertia() const noexcept</code></pre>
+<p>簇内平方和。</p>
+<ul><li>返回：inertia。</li></ul>
+<h4 id="kmeansmodeliterations方法"><code>KMeansModel::Iterations</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Iterations() const noexcept</code></pre>
+<p>实际迭代轮数。</p>
+<ul><li>返回：轮数。</li></ul>
+<h4 id="kmeansmodelpredict方法"><code>KMeansModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>为新样本分配最近簇。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：簇编号。</li></ul>
+<h2 id="asl-machinelearning-dbscanh">ASL/MachineLearning/DbScan.h</h2>
+<h4 id="dbscanoptions类型"><code>DbScanOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct DbScanOptions {</code></pre>
+<p>DBSCAN 参数。</p>
+<h4 id="dbscanoptionsepsilon字段"><code>DbScanOptions::Epsilon</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Epsilon = 1.0</code></pre>
+<p>邻域半径（欧氏距离）。</p>
+<h4 id="dbscanoptionsminpoints字段"><code>DbScanOptions::MinPoints</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MinPoints = 5</code></pre>
+<p>核心点阈值（邻域内样本数下限，<strong>含自身</strong>）。</p>
+<h4 id="dbscanmodel类型"><code>DbScanModel</code>（类型）</h4>
+<pre><code class="language-cpp">class DbScanModel final {</code></pre>
+<p>DBSCAN 聚类模型。</p>
+<h4 id="dbscanmodeldbscanmodel方法"><code>DbScanModel::DbScanModel</code>（方法）</h4>
+<pre><code class="language-cpp">DbScanModel()</code></pre>
+<p>构造空模型（Fit 后可用）。</p>
+<h4 id="dbscanmodelfit方法"><code>DbScanModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const DbScanOptions&amp; options = DbScanOptions())</code></pre>
+<p>执行 DBSCAN 聚类。</p>
+<ul><li>参数 <code>data</code>：样本表。</li><li>参数 <code>options</code>：参数（Epsilon / MinPoints）。</li></ul>
+<h4 id="dbscanmodellabels方法"><code>DbScanModel::Labels</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; Labels() const noexcept</code></pre>
+<p>每个样本的簇编号（噪声 = NoiseLabel）。</p>
+<ul><li>返回：标签列表。</li></ul>
+<h4 id="dbscanmodelclustercount方法"><code>DbScanModel::ClusterCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ClusterCount() const noexcept</code></pre>
+<p>发现的簇数。</p>
+<ul><li>返回：簇数。</li></ul>
+<h4 id="dbscanmodelcorecount方法"><code>DbScanModel::CoreCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CoreCount() const noexcept</code></pre>
+<p>核心点数量。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="dbscanmodelisnoise方法"><code>DbScanModel::IsNoise</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsNoise(SizeType row) const</code></pre>
+<p>样本是否为噪声（不属于任何簇）。</p>
+<ul><li>参数 <code>row</code>：样本行号。</li><li>返回：是噪声返回 true。</li></ul>
+<h2 id="asl-machinelearning-decompositionh">ASL/MachineLearning/Decomposition.h</h2>
+<h4 id="pcamodel类型"><code>PcaModel</code>（类型）</h4>
+<pre><code class="language-cpp">class PcaModel final {</code></pre>
+<p>主成分分析模型。</p>
+<h4 id="pcamodelfit方法"><code>PcaModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, SizeType componentCount = 2, SizeType iterations = 200)</code></pre>
+<p>拟合 PCA。</p>
+<ul><li>参数 <code>data</code>：数据表（标签忽略）。</li><li>参数 <code>componentCount</code>：主成分数，夹到 [1, 特征数]。</li><li>参数 <code>iterations</code>：每个成分的幂迭代次数。</li></ul>
+<h4 id="pcamodelisfitted方法"><code>PcaModel::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已拟合时 true。</li></ul>
+<h4 id="pcamodelcomponents方法"><code>PcaModel::Components</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;MlDataView::Row&gt;&amp; Components() const noexcept</code></pre>
+<p>主成分方向。</p>
+<ul><li>返回：方向列表。</li></ul>
+<h4 id="pcamodelexplainedvariance方法"><code>PcaModel::ExplainedVariance</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; ExplainedVariance() const noexcept</code></pre>
+<p>各主成分解释的方差。</p>
+<ul><li>返回：特征值向量。</li></ul>
+<h4 id="pcamodelmean方法"><code>PcaModel::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Mean() const noexcept</code></pre>
+<p>训练集均值。</p>
+<ul><li>返回：均值向量。</li></ul>
+<h4 id="pcamodeltransform方法"><code>PcaModel::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>投影到主成分空间。</p>
+<ul><li>参数 <code>row</code>：原始特征。</li><li>返回：主成分得分。</li></ul>
+<h4 id="pcamodelinversetransform方法"><code>PcaModel::InverseTransform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row InverseTransform(const MlDataView::Row&amp; scores) const</code></pre>
+<p>用前 k 个主成分重建原特征。</p>
+<ul><li>参数 <code>scores</code>：主成分得分。</li><li>返回：重建的（中心化前的）特征。</li></ul>
+<h2 id="asl-machinelearning-ensemblesh">ASL/MachineLearning/Ensembles.h</h2>
+<h4 id="uniquesorted方法"><code>UniqueSorted</code>（方法）</h4>
+<pre><code class="language-cpp">inline std::vector&lt;Float64&gt; UniqueSorted(const MlDataView&amp; data, SizeType feature)</code></pre>
+<p>取出某特征列排序去重后的值。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>参数 <code>feature</code>：列下标。</li><li>返回：升序唯一值。</li></ul>
+<h4 id="project方法"><code>Project</code>（方法）</h4>
+<pre><code class="language-cpp">inline MlDataView::Row Project(const MlDataView::Row&amp; row, const std::vector&lt;SizeType&gt;&amp; columns)</code></pre>
+<p>把一行按给定列下标投影。</p>
+<ul><li>参数 <code>row</code>：原始行。</li><li>参数 <code>columns</code>：列下标。</li><li>返回：投影后的行。</li></ul>
+<h4 id="makebag方法"><code>MakeBag</code>（方法）</h4>
+<pre><code class="language-cpp">inline MlDataView MakeBag(const MlDataView&amp; data, const std::vector&lt;SizeType&gt;&amp; indices, const std::vector&lt;SizeType&gt;&amp; columns)</code></pre>
+<p>由投影列构造子表（可重复采样）。</p>
+<ul><li>参数 <code>data</code>：原始表。</li><li>参数 <code>indices</code>：行下标（可重复）。</li><li>参数 <code>columns</code>：投影列下标。</li><li>返回：子表。</li></ul>
+<h4 id="majorityvote方法"><code>MajorityVote</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 MajorityVote(const Collections::List&lt;Float64&gt;&amp; votes)</code></pre>
+<p>多数投票；票数相同时取数值更小的标签。</p>
+<ul><li>参数 <code>votes</code>：标签序列。</li><li>返回：多数标签。</li></ul>
+<h4 id="randomforestoptions类型"><code>RandomForestOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct RandomForestOptions {</code></pre>
+<p>随机森林训练参数。</p>
+<h4 id="randomforestoptionstreecount字段"><code>RandomForestOptions::TreeCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType TreeCount = 12</code></pre>
+<p>树的数量。</p>
+<h4 id="randomforestoptionsmaxfeatures字段"><code>RandomForestOptions::MaxFeatures</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxFeatures</code></pre>
+<p>每棵树考虑的特征数；0 表示 floor(sqrt(d))。</p>
+<h4 id="randomforestoptionsbootstrapcount字段"><code>RandomForestOptions::BootstrapCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType BootstrapCount</code></pre>
+<p>自助采样行数；0 表示与训练集行数相同。</p>
+<h4 id="randomforestoptionsdecisiontreeoptions方法"><code>RandomForestOptions::DecisionTreeOptions</code>（方法）</h4>
+<pre><code class="language-cpp">DecisionTreeOptions Tree = DecisionTreeOptions()</code></pre>
+<p>单棵 CART 树的参数。</p>
+<h4 id="randomforestoptionsseed字段"><code>RandomForestOptions::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Seed = 42</code></pre>
+<p>随机种子。</p>
+<h4 id="randomforestclassifier类型"><code>RandomForestClassifier</code>（类型）</h4>
+<pre><code class="language-cpp">class RandomForestClassifier final {</code></pre>
+<p>随机森林分类器（Bagging + 随机特征子空间）。</p>
+<h4 id="randomforestclassifierfit方法"><code>RandomForestClassifier::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const RandomForestOptions&amp; options = RandomForestOptions())</code></pre>
+<p>训练随机森林。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="randomforestclassifierisfitted方法"><code>RandomForestClassifier::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="randomforestclassifiertreecount方法"><code>RandomForestClassifier::TreeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TreeCount() const noexcept</code></pre>
+<p>树的数量。</p>
+<ul><li>返回：树数。</li></ul>
+<h4 id="randomforestclassifieroutofbagaccuracy方法"><code>RandomForestClassifier::OutOfBagAccuracy</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 OutOfBagAccuracy() const noexcept</code></pre>
+<p>out-of-bag 准确率；无可用样本时为 0。</p>
+<ul><li>返回：[0,1] 准确率。</li></ul>
+<h4 id="randomforestclassifierpredict方法"><code>RandomForestClassifier::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>多数投票预测类别。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：类别标签。</li></ul>
+<h4 id="randomforestclassifierpredict方法"><code>RandomForestClassifier::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Predict(const MlDataView&amp; data) const</code></pre>
+<p>预测整表。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：标签向量。</li></ul>
+<h4 id="randomforestclassifierpredictconfidence方法"><code>RandomForestClassifier::PredictConfidence</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PredictConfidence(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测类别所获票数占比，可作为置信度参考。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：[0,1] 占比。</li></ul>
+<h4 id="adaboostoptions类型"><code>AdaBoostOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct AdaBoostOptions {</code></pre>
+<p>AdaBoost 训练参数。</p>
+<h4 id="adaboostoptionsiterations字段"><code>AdaBoostOptions::Iterations</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Iterations = 50</code></pre>
+<p>最大弱学习器数量。</p>
+<h4 id="adaboostclassifier类型"><code>AdaBoostClassifier</code>（类型）</h4>
+<pre><code class="language-cpp">class AdaBoostClassifier final {</code></pre>
+<p>离散 AdaBoost.M1 二分类器（决策树桩弱学习器）。</p>
+<h4 id="adaboostclassifierfit方法"><code>AdaBoostClassifier::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const AdaBoostOptions&amp; options = AdaBoostOptions())</code></pre>
+<p>训练 AdaBoost 二分类器。</p>
+<ul><li>参数 <code>data</code>：训练数据；标签必须恰好两类。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="adaboostclassifierisfitted方法"><code>AdaBoostClassifier::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="adaboostclassifierestimatorcount方法"><code>AdaBoostClassifier::EstimatorCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EstimatorCount() const noexcept</code></pre>
+<p>实际训练的弱学习器数量。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="adaboostclassifieralphas方法"><code>AdaBoostClassifier::Alphas</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Alphas() const noexcept</code></pre>
+<p>弱学习器权重 alpha。</p>
+<ul><li>返回：权重列表。</li></ul>
+<h4 id="adaboostclassifiertrainingaccuracy方法"><code>AdaBoostClassifier::TrainingAccuracy</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TrainingAccuracy() const noexcept</code></pre>
+<p>训练集准确率。</p>
+<ul><li>返回：[0,1] 准确率。</li></ul>
+<h4 id="adaboostclassifierpredictscore方法"><code>AdaBoostClassifier::PredictScore</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PredictScore(const MlDataView::Row&amp; row) const</code></pre>
+<p>加权投票得分（&gt;=0 判为正类）。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：决策值。</li></ul>
+<h4 id="adaboostclassifierpredict方法"><code>AdaBoostClassifier::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测类别（返回训练时的原始标签）。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：类别标签。</li></ul>
+<h4 id="adaboostclassifierpredict方法"><code>AdaBoostClassifier::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Predict(const MlDataView&amp; data) const</code></pre>
+<p>预测整表。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：标签向量。</li></ul>
+<h4 id="gradientboostingoptions类型"><code>GradientBoostingOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct GradientBoostingOptions {</code></pre>
+<p>梯度提升回归参数。</p>
+<h4 id="gradientboostingoptionsestimators字段"><code>GradientBoostingOptions::Estimators</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Estimators = 50</code></pre>
+<p>加法阶段数。</p>
+<h4 id="gradientboostingoptionslearningrate字段"><code>GradientBoostingOptions::LearningRate</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 LearningRate = 0.1</code></pre>
+<p>收缩率（学习率）。</p>
+<h4 id="gradientboostingoptionsminsamplesleaf字段"><code>GradientBoostingOptions::MinSamplesLeaf</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MinSamplesLeaf = 1</code></pre>
+<p>叶子最少样本数。</p>
+<h4 id="gradientboostingregressor类型"><code>GradientBoostingRegressor</code>（类型）</h4>
+<pre><code class="language-cpp">class GradientBoostingRegressor final {</code></pre>
+<p>平方损失梯度提升回归器（弱学习器为回归树桩）。</p>
+<h4 id="gradientboostingregressorfit方法"><code>GradientBoostingRegressor::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const GradientBoostingOptions&amp; options = GradientBoostingOptions())</code></pre>
+<p>训练梯度提升回归器。</p>
+<ul><li>参数 <code>data</code>：训练数据，标签为实数。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="gradientboostingregressorisfitted方法"><code>GradientBoostingRegressor::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="gradientboostingregressorestimatorcount方法"><code>GradientBoostingRegressor::EstimatorCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType EstimatorCount() const noexcept</code></pre>
+<p>实际训练的加法阶段数。</p>
+<ul><li>返回：数量。</li></ul>
+<h4 id="gradientboostingregressorbasevalue方法"><code>GradientBoostingRegressor::BaseValue</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 BaseValue() const noexcept</code></pre>
+<p>初始常数（标签均值）。</p>
+<ul><li>返回：基线值。</li></ul>
+<h4 id="gradientboostingregressortrainingloss方法"><code>GradientBoostingRegressor::TrainingLoss</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TrainingLoss() const noexcept</code></pre>
+<p>训练集均方误差。</p>
+<ul><li>返回：MSE。</li></ul>
+<h4 id="gradientboostingregressorpredict方法"><code>GradientBoostingRegressor::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测单个样本。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：预测值。</li></ul>
+<h4 id="gradientboostingregressorpredict方法"><code>GradientBoostingRegressor::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Predict(const MlDataView&amp; data) const</code></pre>
+<p>预测整表。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：预测值向量。</li></ul>
+<h2 id="asl-machinelearning-featureselectionh">ASL/MachineLearning/FeatureSelection.h</h2>
+<h4 id="project方法"><code>Project</code>（方法）</h4>
+<pre><code class="language-cpp">inline MlDataView::Row Project( const MlDataView::Row&amp; row, const Collections::List&lt;SizeType&gt;&amp; selected)</code></pre>
+<p>把一行按选中的列投影。</p>
+<ul><li>参数 <code>row</code>：原始行。</li><li>参数 <code>selected</code>：列下标。</li><li>返回：投影行。</li></ul>
+<h4 id="projectdata方法"><code>ProjectData</code>（方法）</h4>
+<pre><code class="language-cpp">inline MlDataView ProjectData( const MlDataView&amp; data, const Collections::List&lt;SizeType&gt;&amp; selected)</code></pre>
+<p>把整表按选中的列投影（保留标签）。</p>
+<ul><li>参数 <code>data</code>：原始表。</li><li>参数 <code>selected</code>：列下标。</li><li>返回：投影表。</li></ul>
+<h4 id="topk方法"><code>TopK</code>（方法）</h4>
+<pre><code class="language-cpp">inline Collections::List&lt;SizeType&gt; TopK( const MlDataView::Row&amp; scores, SizeType k)</code></pre>
+<p>按 |score| 降序取前 k 个列下标，平票按列号升序。</p>
+<ul><li>参数 <code>scores</code>：每列分数。</li><li>参数 <code>k</code>：选取数量。</li><li>返回：列下标列表（按下标升序排列，便于顺序稳定）。</li></ul>
+<h4 id="requirerow方法"><code>RequireRow</code>（方法）</h4>
+<pre><code class="language-cpp">inline void RequireRow(bool fitted, const MlDataView::Row&amp; row, SizeType dimension, const char* typeName)</code></pre>
+<p>检查 Transform 前是否已 Fit。</p>
+<ul><li>参数 <code>fitted</code>：是否已训练。</li><li>参数 <code>row</code>：待投影行。</li><li>参数 <code>dimension</code>：期望维度。</li><li>参数 <code>typeName</code>：类型名。</li></ul>
+<h4 id="requiredata方法"><code>RequireData</code>（方法）</h4>
+<pre><code class="language-cpp">inline void RequireData(bool fitted, const MlDataView&amp; data, SizeType dimension, const char* typeName)</code></pre>
+<p>检查整表 Transform 前是否已 Fit（允许空表）。</p>
+<ul><li>参数 <code>fitted</code>：是否已训练。</li><li>参数 <code>data</code>：待投影表。</li><li>参数 <code>dimension</code>：期望维度。</li><li>参数 <code>typeName</code>：类型名。</li></ul>
+<h4 id="variancethresholdselector类型"><code>VarianceThresholdSelector</code>（类型）</h4>
+<pre><code class="language-cpp">class VarianceThresholdSelector final {</code></pre>
+<p>方差阈值特征选择器。</p>
+<h4 id="variancethresholdselectorfit方法"><code>VarianceThresholdSelector::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, Float64 threshold = 0.0)</code></pre>
+<p>拟合各列方差并筛掉不高于阈值的列。</p>
+<ul><li>参数 <code>data</code>：训练数据（标签被忽略）。</li><li>参数 <code>threshold</code>：方差阈值，严格大于该值才保留。</li></ul>
+<h4 id="variancethresholdselectorisfitted方法"><code>VarianceThresholdSelector::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="variancethresholdselectorvariances方法"><code>VarianceThresholdSelector::Variances</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Variances() const noexcept</code></pre>
+<p>每列的总体方差。</p>
+<ul><li>返回：方差向量。</li></ul>
+<h4 id="variancethresholdselectorselectedfeatures方法"><code>VarianceThresholdSelector::SelectedFeatures</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; SelectedFeatures() const noexcept</code></pre>
+<p>被保留的列下标。</p>
+<ul><li>返回：列下标列表。</li></ul>
+<h4 id="variancethresholdselectorselectedcount方法"><code>VarianceThresholdSelector::SelectedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SelectedCount() const noexcept</code></pre>
+<p>被保留的列数。</p>
+<ul><li>返回：列数。</li></ul>
+<h4 id="variancethresholdselectortransform方法"><code>VarianceThresholdSelector::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>投影单行。</p>
+<ul><li>参数 <code>row</code>：原始行。</li><li>返回：投影行。</li></ul>
+<h4 id="variancethresholdselectortransform方法"><code>VarianceThresholdSelector::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView Transform(const MlDataView&amp; data) const</code></pre>
+<p>投影整表（保留标签）。</p>
+<ul><li>参数 <code>data</code>：原始表。</li><li>返回：投影表。</li></ul>
+<h4 id="anovafselector类型"><code>AnovaFSelector</code>（类型）</h4>
+<pre><code class="language-cpp">class AnovaFSelector final {</code></pre>
+<p>ANOVA F 值特征选择器（分类任务）。</p>
+<h4 id="anovafselectorfit方法"><code>AnovaFSelector::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>按标签分组，计算每列的单因素方差分析 F 值。</p>
+<ul><li>参数 <code>data</code>：训练数据，标签为类别编号。</li></ul>
+<h4 id="anovafselectorisfitted方法"><code>AnovaFSelector::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="anovafselectorscores方法"><code>AnovaFSelector::Scores</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Scores() const noexcept</code></pre>
+<p>每列的 F 统计量。</p>
+<ul><li>返回：分数向量。</li></ul>
+<h4 id="anovafselectorselectedfeatures方法"><code>AnovaFSelector::SelectedFeatures</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; SelectedFeatures() const noexcept</code></pre>
+<p>当前选中的列下标。</p>
+<ul><li>返回：列下标列表。</li></ul>
+<h4 id="anovafselectorselectk方法"><code>AnovaFSelector::SelectK</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; SelectK(SizeType k)</code></pre>
+<p>按 F 值选取前 k 列。</p>
+<ul><li>参数 <code>k</code>：列数，自动夹到 [0, 原始维度]。</li><li>返回：选中的列下标。</li></ul>
+<h4 id="anovafselectortransform方法"><code>AnovaFSelector::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>按当前选择投影单行。</p>
+<ul><li>参数 <code>row</code>：原始行。</li><li>返回：投影行。</li></ul>
+<h4 id="anovafselectortransform方法"><code>AnovaFSelector::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView Transform(const MlDataView&amp; data) const</code></pre>
+<p>按当前选择投影整表（保留标签）。</p>
+<ul><li>参数 <code>data</code>：原始表。</li><li>返回：投影表。</li></ul>
+<h4 id="correlationfeatureselector类型"><code>CorrelationFeatureSelector</code>（类型）</h4>
+<pre><code class="language-cpp">class CorrelationFeatureSelector final {</code></pre>
+<p>Pearson 相关系数特征选择器（回归任务）。</p>
+<h4 id="correlationfeatureselectorfit方法"><code>CorrelationFeatureSelector::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>计算每列与标签的 Pearson 相关系数。</p>
+<ul><li>参数 <code>data</code>：训练数据，标签为实数。</li></ul>
+<h4 id="correlationfeatureselectorisfitted方法"><code>CorrelationFeatureSelector::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="correlationfeatureselectorscores方法"><code>CorrelationFeatureSelector::Scores</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Scores() const noexcept</code></pre>
+<p>每列与标签的相关系数。</p>
+<ul><li>返回：相关系数向量。</li></ul>
+<h4 id="correlationfeatureselectorselectedfeatures方法"><code>CorrelationFeatureSelector::SelectedFeatures</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; SelectedFeatures() const noexcept</code></pre>
+<p>当前选中的列下标。</p>
+<ul><li>返回：列下标列表。</li></ul>
+<h4 id="correlationfeatureselectorselectk方法"><code>CorrelationFeatureSelector::SelectK</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; SelectK(SizeType k)</code></pre>
+<p>按 |相关系数| 选取前 k 列。</p>
+<ul><li>参数 <code>k</code>：列数，自动夹到 [0, 原始维度]。</li><li>返回：选中的列下标。</li></ul>
+<h4 id="correlationfeatureselectortransform方法"><code>CorrelationFeatureSelector::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>按当前选择投影单行。</p>
+<ul><li>参数 <code>row</code>：原始行。</li><li>返回：投影行。</li></ul>
+<h4 id="correlationfeatureselectortransform方法"><code>CorrelationFeatureSelector::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView Transform(const MlDataView&amp; data) const</code></pre>
+<p>按当前选择投影整表（保留标签）。</p>
+<ul><li>参数 <code>data</code>：原始表。</li><li>返回：投影表。</li></ul>
+<h2 id="asl-machinelearning-gaussianmixtureh">ASL/MachineLearning/GaussianMixture.h</h2>
+<h4 id="gaussiancomponent类型"><code>GaussianComponent</code>（类型）</h4>
+<pre><code class="language-cpp">struct GaussianComponent final {</code></pre>
+<p>一维高斯组件。</p>
+<h4 id="gaussiancomponentweight字段"><code>GaussianComponent::Weight</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Weight = 0.0</code></pre>
+<p>混合权重。</p>
+<h4 id="gaussiancomponentmean字段"><code>GaussianComponent::Mean</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Mean = 0.0</code></pre>
+<p>均值。</p>
+<h4 id="gaussiancomponentvariance字段"><code>GaussianComponent::Variance</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Variance = 0.0</code></pre>
+<p>方差。</p>
+<h4 id="gaussianmixture类型"><code>GaussianMixture</code>（类型）</h4>
+<pre><code class="language-cpp">class GaussianMixture final {</code></pre>
+<p>一维高斯混合模型。</p>
+<h4 id="gaussianmixturegaussianmixture方法"><code>GaussianMixture::GaussianMixture</code>（方法）</h4>
+<pre><code class="language-cpp">GaussianMixture(SizeType componentCount, SizeType maximumIterations = 200, Float64 tolerance = 1e-7) : componentCount_(componentCount), maximumIterations_(maximumIterations), tolerance_((tolerance &gt; 0.0) ? tolerance : 1e-7)</code></pre>
+<p>构造；k 非法时 Fit 会失败。</p>
+<h4 id="gaussianmixturefit方法"><code>GaussianMixture::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">bool Fit(const std::vector&lt;Float64&gt;&amp; data)</code></pre>
+<p>拟合数据。</p>
+<h4 id="gaussianmixturefitted方法"><code>GaussianMixture::Fitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool Fitted() const noexcept</code></pre>
+<p>是否已拟合。</p>
+<h4 id="gaussianmixturecomponents方法"><code>GaussianMixture::Components</code>（方法）</h4>
+<pre><code class="language-cpp">const std::vector&lt;GaussianComponent&gt;&amp; Components() const noexcept</code></pre>
+<p>组件参数。</p>
+<h4 id="gaussianmixtureloglikelihood方法"><code>GaussianMixture::LogLikelihood</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 LogLikelihood( const std::vector&lt;Float64&gt;&amp; data) const</code></pre>
+<p>数据对数似然。</p>
+<h4 id="gaussianmixturepredict方法"><code>GaussianMixture::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Predict(Float64 value) const noexcept</code></pre>
+<p>硬分类：返回后验最大的组件。</p>
+<h2 id="asl-machinelearning-gradientoptimizersh">ASL/MachineLearning/GradientOptimizers.h</h2>
+<h4 id="gradientoptimizerkind类型"><code>GradientOptimizerKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class GradientOptimizerKind : UInt8 {</code></pre>
+<p>优化器种类。</p>
+<h4 id="sgd枚举值"><code>Sgd</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sgd = 0</code></pre>
+<p>随机梯度下降。</p>
+<h4 id="momentum枚举值"><code>Momentum</code>（枚举值）</h4>
+<pre><code class="language-cpp">Momentum = 1</code></pre>
+<p>动量 SGD。</p>
+<h4 id="rmsprop枚举值"><code>RmsProp</code>（枚举值）</h4>
+<pre><code class="language-cpp">RmsProp = 2</code></pre>
+<p>RMSProp。</p>
+<h4 id="adam枚举值"><code>Adam</code>（枚举值）</h4>
+<pre><code class="language-cpp">Adam = 3</code></pre>
+<p>Adam。</p>
+<h4 id="adamw枚举值"><code>AdamW</code>（枚举值）</h4>
+<pre><code class="language-cpp">AdamW = 4</code></pre>
+<p>AdamW（解耦权重衰减）。</p>
+<h4 id="gradientoptimizeroptions类型"><code>GradientOptimizerOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct GradientOptimizerOptions final {</code></pre>
+<p>优化器超参数。</p>
+<h4 id="gradientoptimizeroptionslearningrate字段"><code>GradientOptimizerOptions::LearningRate</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 LearningRate = 0.001</code></pre>
+<p>学习率。</p>
+<h4 id="gradientoptimizeroptionsbeta1字段"><code>GradientOptimizerOptions::Beta1</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Beta1 = 0.9</code></pre>
+<p>一阶矩/动量系数。</p>
+<h4 id="gradientoptimizeroptionsbeta2字段"><code>GradientOptimizerOptions::Beta2</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Beta2 = 0.999</code></pre>
+<p>二阶矩系数。</p>
+<h4 id="gradientoptimizeroptionsepsilon字段"><code>GradientOptimizerOptions::Epsilon</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Epsilon = 1.0e-8</code></pre>
+<p>数值稳定项。</p>
+<h4 id="gradientoptimizeroptionsweightdecay字段"><code>GradientOptimizerOptions::WeightDecay</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 WeightDecay = 0.0</code></pre>
+<p>权重衰减（AdamW 解耦）。</p>
+<h4 id="gradientoptimizeroptionsmomentum字段"><code>GradientOptimizerOptions::Momentum</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Momentum = 0.9</code></pre>
+<p>动量系数（Momentum SGD）。</p>
+<h4 id="gradientoptimizeroptionsclipnorm字段"><code>GradientOptimizerOptions::ClipNorm</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 ClipNorm = 0.0</code></pre>
+<p>全局梯度范数上限；0 表示不裁剪。</p>
+<h4 id="gradientoptimizer类型"><code>GradientOptimizer</code>（类型）</h4>
+<pre><code class="language-cpp">class GradientOptimizer final {</code></pre>
+<p>连续参数数组的一阶优化器。</p>
+<h4 id="gradientoptimizergradientoptimizer方法"><code>GradientOptimizer::GradientOptimizer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit GradientOptimizer(SizeType parameterCount, GradientOptimizerKind kind = GradientOptimizerKind::Adam, const GradientOptimizerOptions&amp; options = {}) : kind_(kind), options_(options), parameterCount_(parameterCount)</code></pre>
+<p>构造优化器。</p>
+<ul><li>参数 <code>parameterCount</code>：参数个数。</li><li>参数 <code>kind</code>：优化器种类。</li><li>参数 <code>options</code>：超参数。</li></ul>
+<h4 id="gradientoptimizerparametercount方法"><code>GradientOptimizer::ParameterCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ParameterCount() const noexcept</code></pre>
+<p>参数个数。</p>
+<h4 id="gradientoptimizerstepcount方法"><code>GradientOptimizer::StepCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 StepCount() const noexcept</code></pre>
+<p>已执行步数。</p>
+<h4 id="gradientoptimizerstep方法"><code>GradientOptimizer::Step</code>（方法）</h4>
+<pre><code class="language-cpp">void Step(Float64* parameters, const Float64* gradients)</code></pre>
+<p>执行一次更新（原地修改参数）。</p>
+<ul><li>参数 <code>parameters</code>：参数数组。</li><li>参数 <code>gradients</code>：梯度数组。</li></ul>
+<h2 id="asl-machinelearning-hnswindexh">ASL/MachineLearning/HnswIndex.h</h2>
+<h4 id="hnswindex类型"><code>HnswIndex</code>（类型）</h4>
+<pre><code class="language-cpp">class HnswIndex final {</code></pre>
+<p>HNSW 索引。</p>
+<h4 id="hnswindexhnswindex方法"><code>HnswIndex::HnswIndex</code>（方法）</h4>
+<pre><code class="language-cpp">HnswIndex(SizeType dimensions, SizeType maxConnections = 16, SizeType efConstruction = 200, UInt64 seed = 0x484E5357ull) : dimensions_(dimensions), maxConnections_(std::max&lt;SizeType&gt;(maxConnections, 2)), maxConnections0_(std::max&lt;SizeType&gt;(maxConnections, 2) * 2), efConstruction_(std::max&lt;SizeTyp...</code></pre>
+<p>构造；maxConnections 建议 8..32。</p>
+<h4 id="hnswindexsetefsearch方法"><code>HnswIndex::SetEfSearch</code>（方法）</h4>
+<pre><code class="language-cpp">void SetEfSearch(SizeType efSearch) noexcept</code></pre>
+<p>设置查询束宽（越大越准、越慢）。</p>
+<h4 id="hnswindexsize方法"><code>HnswIndex::Size</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Size() const noexcept</code></pre>
+<p>元素数。</p>
+<h4 id="hnswindexdimensions方法"><code>HnswIndex::Dimensions</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Dimensions() const noexcept</code></pre>
+<p>维度。</p>
+<h4 id="hnswindexadd方法"><code>HnswIndex::Add</code>（方法）</h4>
+<pre><code class="language-cpp">bool Add(const std::vector&lt;Float64&gt;&amp; values)</code></pre>
+<p>加入一个向量。</p>
+<h4 id="hnswindexsearch方法"><code>HnswIndex::Search</code>（方法）</h4>
+<pre><code class="language-cpp">std::vector&lt;SizeType&gt; Search( const std::vector&lt;Float64&gt;&amp; query, SizeType k) const</code></pre>
+<p>查询最近的 k 个 ID（按距离升序）。</p>
+<h2 id="asl-machinelearning-learningrateschedulersh">ASL/MachineLearning/LearningRateSchedulers.h</h2>
+<h4 id="schedulekind类型"><code>ScheduleKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ScheduleKind : UInt8 {</code></pre>
+<p>调度类型。</p>
+<h4 id="constant枚举值"><code>Constant</code>（枚举值）</h4>
+<pre><code class="language-cpp">Constant = 0</code></pre>
+<p>常量。</p>
+<h4 id="step枚举值"><code>Step</code>（枚举值）</h4>
+<pre><code class="language-cpp">Step = 1</code></pre>
+<p>阶梯衰减。</p>
+<h4 id="exponential枚举值"><code>Exponential</code>（枚举值）</h4>
+<pre><code class="language-cpp">Exponential = 2</code></pre>
+<p>指数衰减。</p>
+<h4 id="cosine枚举值"><code>Cosine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Cosine = 3</code></pre>
+<p>余弦衰减。</p>
+<h4 id="linearwarmup枚举值"><code>LinearWarmup</code>（枚举值）</h4>
+<pre><code class="language-cpp">LinearWarmup = 4</code></pre>
+<p>线性预热。</p>
+<h4 id="cosinewithwarmup枚举值"><code>CosineWithWarmup</code>（枚举值）</h4>
+<pre><code class="language-cpp">CosineWithWarmup = 5</code></pre>
+<p>预热 + 余弦。</p>
+<h4 id="learningrateschedulers类型"><code>LearningRateSchedulers</code>（类型）</h4>
+<pre><code class="language-cpp">class LearningRateSchedulers final {</code></pre>
+<p>学习率调度器。</p>
+<h4 id="learningrateschedulerstotalsteps字段"><code>LearningRateSchedulers::TotalSteps</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt64 TotalSteps = 1000</code></pre>
+<p>余弦总步数。</p>
+<h4 id="learningrateschedulerslearningrateschedulers方法"><code>LearningRateSchedulers::LearningRateSchedulers</code>（方法）</h4>
+<pre><code class="language-cpp">LearningRateSchedulers()</code></pre>
+<p>构造 <code>LearningRateSchedulers</code>：按参数初始化实例。</p>
+<h4 id="learningrateschedulersget方法"><code>LearningRateSchedulers::Get</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Get(ScheduleKind kind, UInt64 step, Float64 base, Float64 minimum, UInt32 stepSize, Float64 gamma, UInt64 warmup) noexcept</code></pre>
+<p>返回第 step 步的学习率。</p>
+<h2 id="asl-machinelearning-lineardiscriminantanalysish">ASL/MachineLearning/LinearDiscriminantAnalysis.h</h2>
+<h4 id="lineardiscriminantanalysismodel类型"><code>LinearDiscriminantAnalysisModel</code>（类型）</h4>
+<pre><code class="language-cpp">class LinearDiscriminantAnalysisModel final {</code></pre>
+<p>Fisher 线性判别分析模型。Fit 学习判别子空间，Transform 投影， Predict 在投影空间内做最近质心分类。</p>
+<h4 id="lineardiscriminantanalysismodelfit方法"><code>LinearDiscriminantAnalysisModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, UInt32 components)</code></pre>
+<p>拟合 Fisher LDA。label 为类别编号（0,1,2,… 的 Float64）， components 必须满足 1 ≤ components &lt; 类别数 且 ≤ 特征维数。</p>
+<ul><li>参数 <code>data</code>：带标签的训练表。</li><li>参数 <code>components</code>：保留的判别维数。</li></ul>
+<h4 id="lineardiscriminantanalysismodeltransform方法"><code>LinearDiscriminantAnalysisModel::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Float64&gt; Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>把样本投影到前 ComponentCount() 个判别向量，返回投影坐标。</p>
+<ul><li>参数 <code>row</code>：待投影样本（维度须与训练数据一致）。</li><li>返回：长度为 ComponentCount() 的坐标。</li></ul>
+<h4 id="lineardiscriminantanalysismodelpredict方法"><code>LinearDiscriminantAnalysisModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>最近质心分类：投影后取距离最近的类别质心，返回其标签值。</p>
+<ul><li>参数 <code>row</code>：待分类样本。</li><li>返回：预测类别编号（Float64）。</li></ul>
+<h4 id="lineardiscriminantanalysismodelcomponentcount方法"><code>LinearDiscriminantAnalysisModel::ComponentCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ComponentCount() const noexcept</code></pre>
+<p>已学习的判别维数。</p>
+<ul><li>返回：components。</li></ul>
+<h4 id="lineardiscriminantanalysismodelisfitted方法"><code>LinearDiscriminantAnalysisModel::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已成功 Fit。</p>
+<ul><li>返回：已拟合时 true。</li></ul>
+<h2 id="asl-machinelearning-linearmodelsh">ASL/MachineLearning/LinearModels.h</h2>
+<h4 id="tovector方法"><code>ToVector</code>（方法）</h4>
+<pre><code class="language-cpp">inline std::vector&lt;Float64&gt; ToVector(const MlDataView::Row&amp; row)</code></pre>
+<p>把 ASL 行拷成 std::vector（数值内循环用）。</p>
+<ul><li>参数 <code>row</code>：行。</li><li>返回：向量。</li></ul>
+<h4 id="solve方法"><code>Solve</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool Solve(std::vector&lt;std::vector&lt;Float64&gt;&gt;&amp; matrix, std::vector&lt;Float64&gt;&amp; right)</code></pre>
+<p>部分主元高斯消元；奇异矩阵返回 false。</p>
+<ul><li>参数 <code>matrix</code>：系数矩阵（会被修改）。</li><li>参数 <code>right</code>：右端向量（会被修改成解）。</li><li>返回：求解成功时 true。</li></ul>
+<h4 id="sigmoid方法"><code>Sigmoid</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 Sigmoid(Float64 value) noexcept</code></pre>
+<p>数值稳定的 sigmoid。</p>
+<ul><li>参数 <code>value</code>：线性得分。</li><li>返回：(0,1) 区间概率。</li></ul>
+<h4 id="linearmodeloptions类型"><code>LinearModelOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct LinearModelOptions {</code></pre>
+<p>线性回归训练参数。</p>
+<h4 id="linearmodeloptionslearningrate字段"><code>LinearModelOptions::LearningRate</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 LearningRate = 0.01</code></pre>
+<p>批量梯度下降的学习率。</p>
+<h4 id="linearmodeloptionsepochs字段"><code>LinearModelOptions::Epochs</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Epochs = 1000</code></pre>
+<p>梯度下降轮数。</p>
+<h4 id="linearmodeloptionsl2字段"><code>LinearModelOptions::L2</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 L2 = 0.0</code></pre>
+<p>L2 正则强度（岭回归；不惩罚截距）。</p>
+<h4 id="linearmodeloptionsusegradientdescent字段"><code>LinearModelOptions::UseGradientDescent</code>（字段）</h4>
+<pre><code class="language-cpp">bool UseGradientDescent = false</code></pre>
+<p>为 false 时用正规方程求精确解，为 true 时用梯度下降。</p>
+<h4 id="linearmodeloptionsfitintercept字段"><code>LinearModelOptions::FitIntercept</code>（字段）</h4>
+<pre><code class="language-cpp">bool FitIntercept = true</code></pre>
+<p>是否拟合截距项。</p>
+<h4 id="linearregressionmodel类型"><code>LinearRegressionModel</code>（类型）</h4>
+<pre><code class="language-cpp">class LinearRegressionModel final {</code></pre>
+<p>线性回归 / 岭回归模型。</p>
+<h4 id="linearregressionmodelfit方法"><code>LinearRegressionModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const LinearModelOptions&amp; options = LinearModelOptions())</code></pre>
+<p>用正规方程或批量梯度下降训练。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="linearregressionmodelisfitted方法"><code>LinearRegressionModel::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="linearregressionmodelweights方法"><code>LinearRegressionModel::Weights</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Weights() const noexcept</code></pre>
+<p>权重向量。</p>
+<ul><li>返回：权重。</li></ul>
+<h4 id="linearregressionmodelbias方法"><code>LinearRegressionModel::Bias</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Bias() const noexcept</code></pre>
+<p>截距。</p>
+<ul><li>返回：截距。</li></ul>
+<h4 id="linearregressionmodeltrainingloss方法"><code>LinearRegressionModel::TrainingLoss</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TrainingLoss() const noexcept</code></pre>
+<p>训练集均方误差。</p>
+<ul><li>返回：MSE。</li></ul>
+<h4 id="linearregressionmodelpredict方法"><code>LinearRegressionModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测单个样本。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：预测值。</li></ul>
+<h4 id="linearregressionmodelpredict方法"><code>LinearRegressionModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Predict(const MlDataView&amp; data) const</code></pre>
+<p>预测整表。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：预测值向量。</li></ul>
+<h4 id="logisticmodeloptions类型"><code>LogisticModelOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct LogisticModelOptions {</code></pre>
+<p>逻辑回归训练参数。</p>
+<h4 id="logisticmodeloptionslearningrate字段"><code>LogisticModelOptions::LearningRate</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 LearningRate = 0.1</code></pre>
+<p>学习率。</p>
+<h4 id="logisticmodeloptionsepochs字段"><code>LogisticModelOptions::Epochs</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Epochs = 2000</code></pre>
+<p>迭代轮数。</p>
+<h4 id="logisticmodeloptionsl2字段"><code>LogisticModelOptions::L2</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 L2 = 0.0001</code></pre>
+<p>L2 正则强度。</p>
+<h4 id="logisticregressionmodel类型"><code>LogisticRegressionModel</code>（类型）</h4>
+<pre><code class="language-cpp">class LogisticRegressionModel final {</code></pre>
+<p>二元逻辑回归分类器（标签 0 / 1）。</p>
+<h4 id="logisticregressionmodelfit方法"><code>LogisticRegressionModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const LogisticModelOptions&amp; options = LogisticModelOptions())</code></pre>
+<p>批量梯度下降训练。</p>
+<ul><li>参数 <code>data</code>：训练数据；标签必须是 0 或 1。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="logisticregressionmodelisfitted方法"><code>LogisticRegressionModel::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="logisticregressionmodelweights方法"><code>LogisticRegressionModel::Weights</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Weights() const noexcept</code></pre>
+<p>权重向量。</p>
+<ul><li>返回：权重。</li></ul>
+<h4 id="logisticregressionmodelbias方法"><code>LogisticRegressionModel::Bias</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Bias() const noexcept</code></pre>
+<p>截距。</p>
+<ul><li>返回：截距。</li></ul>
+<h4 id="logisticregressionmodeltrainingloss方法"><code>LogisticRegressionModel::TrainingLoss</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TrainingLoss() const noexcept</code></pre>
+<p>训练损失。</p>
+<ul><li>返回：平均交叉熵 + L2 惩罚。</li></ul>
+<h4 id="logisticregressionmodelpredictprobability方法"><code>LogisticRegressionModel::PredictProbability</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PredictProbability(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测正类概率。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：(0,1) 概率。</li></ul>
+<h4 id="logisticregressionmodelpredictlabel方法"><code>LogisticRegressionModel::PredictLabel</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PredictLabel(const MlDataView::Row&amp; row, Float64 threshold = 0.5) const</code></pre>
+<p>按阈值输出 0 / 1 标签。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>参数 <code>threshold</code>：判定阈值。</li><li>返回：0 或 1。</li></ul>
+<h2 id="asl-machinelearning-lossfunctionsh">ASL/MachineLearning/LossFunctions.h</h2>
+<h4 id="losskind类型"><code>LossKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class LossKind : UInt8 {</code></pre>
+<p>损失类型。</p>
+<h4 id="meansquarederror枚举值"><code>MeanSquaredError</code>（枚举值）</h4>
+<pre><code class="language-cpp">MeanSquaredError = 0</code></pre>
+<p>均方误差。</p>
+<h4 id="meanabsoluteerror枚举值"><code>MeanAbsoluteError</code>（枚举值）</h4>
+<pre><code class="language-cpp">MeanAbsoluteError = 1</code></pre>
+<p>平均绝对误差。</p>
+<h4 id="huber枚举值"><code>Huber</code>（枚举值）</h4>
+<pre><code class="language-cpp">Huber = 2</code></pre>
+<p>Huber 损失。</p>
+<h4 id="binarycrossentropy枚举值"><code>BinaryCrossEntropy</code>（枚举值）</h4>
+<pre><code class="language-cpp">BinaryCrossEntropy = 3</code></pre>
+<p>二元交叉熵。</p>
+<h4 id="lossfunctions类型"><code>LossFunctions</code>（类型）</h4>
+<pre><code class="language-cpp">class LossFunctions final {</code></pre>
+<p>损失函数内核。</p>
+<h4 id="lossfunctionslossfunctions方法"><code>LossFunctions::LossFunctions</code>（方法）</h4>
+<pre><code class="language-cpp">LossFunctions()</code></pre>
+<p>构造 <code>LossFunctions</code>：按参数初始化实例。</p>
+<h4 id="lossfunctionsevaluate方法"><code>LossFunctions::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Evaluate(LossKind kind, const Float64* prediction, const Float64* target, SizeType count, Float64 delta = 1.0, Float64 epsilon = 1e-7) noexcept</code></pre>
+<p>损失值。</p>
+<h4 id="lossfunctionsgradient方法"><code>LossFunctions::Gradient</code>（方法）</h4>
+<pre><code class="language-cpp">static void Gradient(LossKind kind, const Float64* prediction, const Float64* target, Float64* output, SizeType count, Float64 delta = 1.0, Float64 epsilon = 1e-7) noexcept</code></pre>
+<p>逐元素解析梯度（已除以样本数）。</p>
+<h4 id="lossfunctionscrossentropyfromlogits方法"><code>LossFunctions::CrossEntropyFromLogits</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 CrossEntropyFromLogits(const Float64* logits, const SizeType* labels, Float64* gradient, SizeType samples, SizeType classes) noexcept</code></pre>
+<p>多分类交叉熵（logits + 类别下标），返回损失并写入梯度。</p>
+<h2 id="asl-machinelearning-metricsh">ASL/MachineLearning/Metrics.h</h2>
+<h4 id="confusionmatrix类型"><code>ConfusionMatrix</code>（类型）</h4>
+<pre><code class="language-cpp">struct ConfusionMatrix {</code></pre>
+<p>二分类混淆矩阵。</p>
+<h4 id="confusionmatrixtruepositive字段"><code>ConfusionMatrix::TruePositive</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 TruePositive</code></pre>
+<p>真正例。</p>
+<h4 id="confusionmatrixfalsepositive字段"><code>ConfusionMatrix::FalsePositive</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 FalsePositive</code></pre>
+<p>假正例。</p>
+<h4 id="confusionmatrixtruenegative字段"><code>ConfusionMatrix::TrueNegative</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 TrueNegative</code></pre>
+<p>真负例。</p>
+<h4 id="confusionmatrixfalsenegative字段"><code>ConfusionMatrix::FalseNegative</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 FalseNegative</code></pre>
+<p>假负例。</p>
+<h4 id="regressionmetrics类型"><code>RegressionMetrics</code>（类型）</h4>
+<pre><code class="language-cpp">struct RegressionMetrics {</code></pre>
+<p>回归评估指标。</p>
+<h4 id="regressionmetricsmeansquarederror字段"><code>RegressionMetrics::MeanSquaredError</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MeanSquaredError = 0.0</code></pre>
+<p>均方误差。</p>
+<h4 id="regressionmetricsrootmeansquarederror字段"><code>RegressionMetrics::RootMeanSquaredError</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 RootMeanSquaredError = 0.0</code></pre>
+<p>均方根误差。</p>
+<h4 id="regressionmetricsmeanabsoluteerror字段"><code>RegressionMetrics::MeanAbsoluteError</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MeanAbsoluteError = 0.0</code></pre>
+<p>平均绝对误差。</p>
+<h4 id="regressionmetricsrsquared字段"><code>RegressionMetrics::RSquared</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 RSquared = 0.0</code></pre>
+<p>决定系数 R²。</p>
+<h4 id="binaryclassificationmetrics类型"><code>BinaryClassificationMetrics</code>（类型）</h4>
+<pre><code class="language-cpp">struct BinaryClassificationMetrics {</code></pre>
+<p>二分类评估指标。</p>
+<h4 id="binaryclassificationmetricsaccuracy字段"><code>BinaryClassificationMetrics::Accuracy</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Accuracy = 0.0</code></pre>
+<p>准确率。</p>
+<h4 id="binaryclassificationmetricsprecision字段"><code>BinaryClassificationMetrics::Precision</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Precision = 0.0</code></pre>
+<p>精确率。</p>
+<h4 id="binaryclassificationmetricsrecall字段"><code>BinaryClassificationMetrics::Recall</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Recall = 0.0</code></pre>
+<p>召回率。</p>
+<h4 id="binaryclassificationmetricsf1score字段"><code>BinaryClassificationMetrics::F1Score</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 F1Score = 0.0</code></pre>
+<p>F1 分数。</p>
+<h4 id="binaryclassificationmetricsareaunderroccurve字段"><code>BinaryClassificationMetrics::AreaUnderRocCurve</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 AreaUnderRocCurve = 0.0</code></pre>
+<p>ROC 曲线下面积。</p>
+<h4 id="binaryclassificationmetricsconfusion字段"><code>BinaryClassificationMetrics::Confusion</code>（字段）</h4>
+<pre><code class="language-cpp">ConfusionMatrix Confusion</code></pre>
+<p>阈值下的混淆矩阵。</p>
+<h4 id="clusteringmetrics类型"><code>ClusteringMetrics</code>（类型）</h4>
+<pre><code class="language-cpp">struct ClusteringMetrics {</code></pre>
+<p>聚类评估指标。</p>
+<h4 id="clusteringmetricsinertia字段"><code>ClusteringMetrics::Inertia</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Inertia = 0.0</code></pre>
+<p>簇内平方和。</p>
+<h4 id="clusteringmetricssilhouette字段"><code>ClusteringMetrics::Silhouette</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Silhouette = 0.0</code></pre>
+<p>平均轮廓系数，范围约 [-1,1]。</p>
+<h4 id="modelmetrics类型"><code>ModelMetrics</code>（类型）</h4>
+<pre><code class="language-cpp">class ModelMetrics final {</code></pre>
+<p>评估指标门面。</p>
+<h4 id="modelmetricsregression方法"><code>ModelMetrics::Regression</code>（方法）</h4>
+<pre><code class="language-cpp">static RegressionMetrics Regression(const MlDataView::Row&amp; actual, const MlDataView::Row&amp; predicted)</code></pre>
+<p>计算回归指标。</p>
+<ul><li>参数 <code>actual</code>：真实值。</li><li>参数 <code>predicted</code>：预测值。</li><li>返回：指标。</li></ul>
+<h4 id="modelmetricsbinaryclassification方法"><code>ModelMetrics::BinaryClassification</code>（方法）</h4>
+<pre><code class="language-cpp">static BinaryClassificationMetrics BinaryClassification( const MlDataView::Row&amp; actualLabels, const MlDataView::Row&amp; scores, Float64 threshold = 0.5)</code></pre>
+<p>计算二分类指标（score 为正类概率 / 决策分数）。</p>
+<ul><li>参数 <code>actualLabels</code>：真实标签（正数视为正类）。</li><li>参数 <code>scores</code>：模型分数。</li><li>参数 <code>threshold</code>：判定阈值。</li><li>返回：指标。</li></ul>
+<h4 id="modelmetricsclustering方法"><code>ModelMetrics::Clustering</code>（方法）</h4>
+<pre><code class="language-cpp">static ClusteringMetrics Clustering( const MlDataView&amp; data, const Collections::List&lt;SizeType&gt;&amp; labels, const Collections::List&lt;MlDataView::Row&gt;&amp; centroids)</code></pre>
+<p>计算聚类指标。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>参数 <code>labels</code>：每个样本的簇编号。</li><li>参数 <code>centroids</code>：簇中心。</li><li>返回：指标。</li></ul>
+<h4 id="modelmetricsaccuracy方法"><code>ModelMetrics::Accuracy</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Accuracy(const MlDataView::Row&amp; actual, const MlDataView::Row&amp; predicted)</code></pre>
+<p>分类准确率（标签完全相等的比例）。</p>
+<ul><li>参数 <code>actual</code>：真实标签。</li><li>参数 <code>predicted</code>：预测标签。</li><li>返回：[0,1] 准确率。</li></ul>
+<h4 id="crossvalidation类型"><code>CrossValidation</code>（类型）</h4>
+<pre><code class="language-cpp">class CrossValidation final {</code></pre>
+<p>k 折交叉验证辅助。</p>
+<h4 id="crossvalidationmeanscore方法"><code>CrossValidation::MeanScore</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 MeanScore(const MlDataView&amp; data, SizeType folds, UInt32 seed, Trainer&amp;&amp; trainer, Scorer&amp;&amp; scorer)</code></pre>
+<p>返回 k 折评分的平均值。</p>
+<ul><li>参数 <code>data</code>：完整数据。</li><li>参数 <code>folds</code>：折数，至少 2。</li><li>参数 <code>seed</code>：随机种子。</li><li>参数 <code>trainer</code>：接收训练表、返回模型的回调。</li><li>参数 <code>scorer</code>：接收模型与验证表、返回分数的回调。</li><li>返回：平均分。</li></ul>
+<h2 id="asl-machinelearning-mldataviewh">ASL/MachineLearning/MlDataView.h</h2>
+<h4 id="mldataview类型"><code>MlDataView</code>（类型）</h4>
+<pre><code class="language-cpp">class MlDataView final {</code></pre>
+<p>监督学习数据表：特征矩阵 + 标签列。</p>
+<h4 id="mldataviewrow别名"><code>MlDataView::Row</code>（别名）</h4>
+<pre><code class="language-cpp">using Row = Collections::List&lt;Float64&gt;</code></pre>
+<p>一行特征。</p>
+<h4 id="mldataviewmldataview方法"><code>MlDataView::MlDataView</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView()</code></pre>
+<p>构造空表。</p>
+<h4 id="mldataviewadd方法"><code>MlDataView::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const Row&amp; features, Float64 label)</code></pre>
+<p>追加一行（List 版本）。</p>
+<ul><li>参数 <code>features</code>：特征向量。</li><li>参数 <code>label</code>：标签。</li></ul>
+<h4 id="mldataviewadd方法"><code>MlDataView::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(std::initializer_list&lt;Float64&gt; features, Float64 label)</code></pre>
+<p>追加一行（初始化列表版本）。</p>
+<ul><li>参数 <code>features</code>：特征向量。</li><li>参数 <code>label</code>：标签。</li></ul>
+<h4 id="mldataviewcount方法"><code>MlDataView::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>行数。</p>
+<ul><li>返回：行数。</li></ul>
+<h4 id="mldataviewisempty方法"><code>MlDataView::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否为空表。</p>
+<ul><li>返回：为空时 true。</li></ul>
+<h4 id="mldataviewfeaturecount方法"><code>MlDataView::FeatureCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FeatureCount() const noexcept</code></pre>
+<p>特征维度。</p>
+<ul><li>返回：列数。</li></ul>
+<h4 id="mldataviewfeatures方法"><code>MlDataView::Features</code>（方法）</h4>
+<pre><code class="language-cpp">const Row&amp; Features(SizeType row) const</code></pre>
+<p>读取某行特征。</p>
+<ul><li>参数 <code>row</code>：行下标。</li><li>返回：特征向量。</li></ul>
+<h4 id="mldataviewat方法"><code>MlDataView::At</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 At(SizeType row, SizeType column) const</code></pre>
+<p>读取某个特征值。</p>
+<ul><li>参数 <code>row</code>：行下标。</li><li>参数 <code>column</code>：列下标。</li><li>返回：特征值。</li></ul>
+<h4 id="mldataviewlabel方法"><code>MlDataView::Label</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Label(SizeType row) const</code></pre>
+<p>读取某行标签。</p>
+<ul><li>参数 <code>row</code>：行下标。</li><li>返回：标签。</li></ul>
+<h4 id="mldataviewlabels方法"><code>MlDataView::Labels</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Float64&gt;&amp; Labels() const noexcept</code></pre>
+<p>全部标签（只读）。</p>
+<ul><li>返回：标签列。</li></ul>
+<h4 id="mldataviewgetcolumn方法"><code>MlDataView::GetColumn</code>（方法）</h4>
+<pre><code class="language-cpp">Row GetColumn(SizeType column) const</code></pre>
+<p>取出某一列的全部值。</p>
+<ul><li>参数 <code>column</code>：列下标。</li><li>返回：列向量。</li></ul>
+<h4 id="mldataviewsetfeaturenames方法"><code>MlDataView::SetFeatureNames</code>（方法）</h4>
+<pre><code class="language-cpp">void SetFeatureNames(const Collections::List&lt;String&gt;&amp; names)</code></pre>
+<p>设置特征名（数量应等于 FeatureCount()）。</p>
+<ul><li>参数 <code>names</code>：列名。</li></ul>
+<h4 id="mldataviewfeaturenames方法"><code>MlDataView::FeatureNames</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;String&gt;&amp; FeatureNames() const noexcept</code></pre>
+<p>读取特征名。</p>
+<ul><li>返回：列名列表。</li></ul>
+<h4 id="mldataviewshuffled方法"><code>MlDataView::Shuffled</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView Shuffled(UInt32 seed) const</code></pre>
+<p>Fisher-Yates 洗牌（确定性，同 seed 同结果）。</p>
+<ul><li>参数 <code>seed</code>：随机种子。</li><li>返回：洗牌后的新表。</li></ul>
+<h4 id="mldataviewsplit方法"><code>MlDataView::Split</code>（方法）</h4>
+<pre><code class="language-cpp">void Split(Float64 testFraction, MlDataView&amp; training, MlDataView&amp; testing, UInt32 seed = 42) const</code></pre>
+<p>按比例划分训练集 / 测试集（先洗牌）。</p>
+<ul><li>参数 <code>testFraction</code>：测试集比例，自动夹到 [0,1]。</li><li>参数 <code>training</code>：训练集输出。</li><li>参数 <code>testing</code>：测试集输出。</li><li>参数 <code>seed</code>：随机种子。</li></ul>
+<h4 id="mldataviewcrossvalidationfold方法"><code>MlDataView::CrossValidationFold</code>（方法）</h4>
+<pre><code class="language-cpp">void CrossValidationFold(SizeType folds, SizeType foldIndex, MlDataView&amp; training, MlDataView&amp; testing, UInt32 seed = 42) const</code></pre>
+<p>取 k 折交叉验证中的第 foldIndex 折（fold 为测试集）。</p>
+<ul><li>参数 <code>folds</code>：折数，至少 2。</li><li>参数 <code>foldIndex</code>：折下标 [0, folds)。</li><li>参数 <code>training</code>：训练集输出。</li><li>参数 <code>testing</code>：验证集输出。</li><li>参数 <code>seed</code>：随机种子。</li></ul>
+<h4 id="mldataviewfilter方法"><code>MlDataView::Filter</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView Filter(Predicate predicate) const</code></pre>
+<p>按标签谓词筛选行。</p>
+<ul><li>参数 <code>predicate</code>：接收 (features, label) 的谓词。</li><li>返回：新表。</li></ul>
+<h4 id="mldataviewdescribe方法"><code>MlDataView::Describe</code>（方法）</h4>
+<pre><code class="language-cpp">String Describe() const</code></pre>
+<p>简短的 schema 描述。</p>
+<ul><li>返回："rows x features (labeled)" 形式文本。</li></ul>
+<h2 id="asl-machinelearning-neuralnetworkh">ASL/MachineLearning/NeuralNetwork.h</h2>
+<h4 id="activationkind类型"><code>ActivationKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ActivationKind : UInt8 {</code></pre>
+<p>激活函数种类。</p>
+<h4 id="relu枚举值"><code>Relu</code>（枚举值）</h4>
+<pre><code class="language-cpp">Relu = 0</code></pre>
+<p>ReLU（隐藏层默认）。</p>
+<h4 id="leakyrelu枚举值"><code>LeakyRelu</code>（枚举值）</h4>
+<pre><code class="language-cpp">LeakyRelu = 1</code></pre>
+<p>LeakyReLU（负斜率 0.01）。</p>
+<h4 id="tanh枚举值"><code>Tanh</code>（枚举值）</h4>
+<pre><code class="language-cpp">Tanh = 2</code></pre>
+<p>Tanh。</p>
+<h4 id="sigmoid枚举值"><code>Sigmoid</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sigmoid = 3</code></pre>
+<p>Sigmoid。</p>
+<h4 id="optimizerkind类型"><code>OptimizerKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class OptimizerKind : UInt8 {</code></pre>
+<p>优化器种类。</p>
+<h4 id="sgd枚举值"><code>Sgd</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sgd = 0</code></pre>
+<p>朴素 SGD。</p>
+<h4 id="momentum枚举值"><code>Momentum</code>（枚举值）</h4>
+<pre><code class="language-cpp">Momentum = 1</code></pre>
+<p>带动量的 SGD。</p>
+<h4 id="adam枚举值"><code>Adam</code>（枚举值）</h4>
+<pre><code class="language-cpp">Adam = 2</code></pre>
+<p>Adam（β₁=0.9，β₂=0.999）。</p>
+<h4 id="neuraltaskkind类型"><code>NeuralTaskKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class NeuralTaskKind : UInt8 {</code></pre>
+<p>任务种类。</p>
+<h4 id="regression枚举值"><code>Regression</code>（枚举值）</h4>
+<pre><code class="language-cpp">Regression = 0</code></pre>
+<p>回归（MSE 损失，输出 1 维线性）。</p>
+<h4 id="classification枚举值"><code>Classification</code>（枚举值）</h4>
+<pre><code class="language-cpp">Classification = 1</code></pre>
+<p>多分类（交叉熵 + softmax，输出 = 类别数）。</p>
+<h4 id="neuralnetworkoptions类型"><code>NeuralNetworkOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct NeuralNetworkOptions {</code></pre>
+<p>神经网络训练参数。</p>
+<h4 id="neuralnetworkoptionshiddenlayers字段"><code>NeuralNetworkOptions::HiddenLayers</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;SizeType&gt; HiddenLayers</code></pre>
+<p>隐藏层尺寸（每项一层；空 = 线性模型）。</p>
+<h4 id="neuralnetworkoptionsactivation字段"><code>NeuralNetworkOptions::Activation</code>（字段）</h4>
+<pre><code class="language-cpp">ActivationKind Activation = ActivationKind::Relu</code></pre>
+<p>隐藏层激活函数。</p>
+<h4 id="neuralnetworkoptionstask字段"><code>NeuralNetworkOptions::Task</code>（字段）</h4>
+<pre><code class="language-cpp">NeuralTaskKind Task = NeuralTaskKind::Regression</code></pre>
+<p>任务种类。</p>
+<h4 id="neuralnetworkoptionsclasscount字段"><code>NeuralNetworkOptions::ClassCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType ClassCount = 2</code></pre>
+<p>分类任务的类别数（Regression 时忽略）。</p>
+<h4 id="neuralnetworkoptionsepochs字段"><code>NeuralNetworkOptions::Epochs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Epochs = 200</code></pre>
+<p>训练轮数上限。</p>
+<h4 id="neuralnetworkoptionsbatchsize字段"><code>NeuralNetworkOptions::BatchSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 BatchSize = 32</code></pre>
+<p>mini-batch 大小（0 = 全批）。</p>
+<h4 id="neuralnetworkoptionsoptimizer字段"><code>NeuralNetworkOptions::Optimizer</code>（字段）</h4>
+<pre><code class="language-cpp">OptimizerKind Optimizer = OptimizerKind::Adam</code></pre>
+<p>优化器种类。</p>
+<h4 id="neuralnetworkoptionslearningrate字段"><code>NeuralNetworkOptions::LearningRate</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 LearningRate = 0.01</code></pre>
+<p>学习率。</p>
+<h4 id="neuralnetworkoptionsmomentum字段"><code>NeuralNetworkOptions::Momentum</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Momentum = 0.9</code></pre>
+<p>动量系数（Momentum 优化器）。</p>
+<h4 id="neuralnetworkoptionsl2字段"><code>NeuralNetworkOptions::L2</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 L2 = 0.0</code></pre>
+<p>L2 正则强度（每批按 (1-L2) 收缩权重）。</p>
+<h4 id="neuralnetworkoptionspatience字段"><code>NeuralNetworkOptions::Patience</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Patience = 10</code></pre>
+<p>早停耐心（监控损失连续无改善轮数；0 = 关闭）。</p>
+<h4 id="neuralnetworkoptionsseed字段"><code>NeuralNetworkOptions::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Seed = 42</code></pre>
+<p>随机种子（可复现）。</p>
+<h4 id="neuralnetworkoptionsnormalizeinputs字段"><code>NeuralNetworkOptions::NormalizeInputs</code>（字段）</h4>
+<pre><code class="language-cpp">bool NormalizeInputs = true</code></pre>
+<p>是否对输入做标准化（用训练集统计量）。</p>
+<h4 id="neuralnetworkmodel类型"><code>NeuralNetworkModel</code>（类型）</h4>
+<pre><code class="language-cpp">class NeuralNetworkModel final {</code></pre>
+<p>全连接神经网络模型。</p>
+<h4 id="neuralnetworkmodelneuralnetworkmodel方法"><code>NeuralNetworkModel::NeuralNetworkModel</code>（方法）</h4>
+<pre><code class="language-cpp">NeuralNetworkModel()</code></pre>
+<p>构造空模型（Fit 时初始化）。</p>
+<h4 id="neuralnetworkmodelfit方法"><code>NeuralNetworkModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const MlDataView&amp; validation = MlDataView(), const NeuralNetworkOptions&amp; options = NeuralNetworkOptions())</code></pre>
+<p>训练（mini-batch 反向传播 + 早停）。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li><li>参数 <code>validation</code>：可选验证集（早停依据；空 = 用训练集）。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="neuralnetworkmodelpredict方法"><code>NeuralNetworkModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Float64&gt; Predict(const MlDataView::Row&amp; features) const</code></pre>
+<p>预测（回归输出 1 维；分类输出各类概率）。</p>
+<ul><li>参数 <code>features</code>：特征向量。</li><li>返回：输出向量。</li></ul>
+<h4 id="neuralnetworkmodelpredictinto方法"><code>NeuralNetworkModel::PredictInto</code>（方法）</h4>
+<pre><code class="language-cpp">bool PredictInto(const MlDataView::Row&amp; features, Float64* output, SizeType capacity, Float64* scratch, SizeType scratchFloats) const</code></pre>
+<p>零分配推理：把输出写进调用方缓冲区。</p>
+<ul><li>返回：缓冲区足够时返回 true，否则返回 false 且不写输出。</li><li>说明：Predict 每次调用会为每层分配 pre/activated 两个 vector，再拷进 List 返回；批量推理时这些分配会占大头（实测 2 万样本约 4 倍差距）。 本重载用两块 maxWidth 宽的 scratch 交替复用，输出直接写进 output。 取舍：调用方要自己准备 scratch（2×maxWidth 个 Float64），换来 单样本推理零分配；不确定宽度时先用 RequiredScratch() 查询。</li></ul>
+<h4 id="neuralnetworkmodelrequiredscratch方法"><code>NeuralNetworkModel::RequiredScratch</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RequiredScratch() const noexcept</code></pre>
+<p>PredictInto 所需的 scratch 元素数（2×最宽层）。</p>
+<h4 id="neuralnetworkmodellayercount方法"><code>NeuralNetworkModel::LayerCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType LayerCount() const noexcept</code></pre>
+<p>层数（含输出层）。</p>
+<ul><li>返回：层数。</li></ul>
+<h4 id="neuralnetworkmodelserialize方法"><code>NeuralNetworkModel::Serialize</code>（方法）</h4>
+<pre><code class="language-cpp">std::vector&lt;Byte&gt; Serialize() const</code></pre>
+<p>序列化为字节流。只包含<strong>推理所需</strong>的状态：拓扑、权重、偏置、 输入标准化统计量、任务与激活类型。</p>
+<ul><li>返回：字节流；未训练时为空。</li><li>说明：不含优化器矩估计与损失历史：加载后可以继续推理，但要继续训练时 优化器会从零开始（这是有意的取舍——矩估计是训练瞬态，存了会 让格式随优化器实现细节变化）。 字节序固定为小端，跨平台可交换。</li></ul>
+<h4 id="neuralnetworkmodeldeserialize方法"><code>NeuralNetworkModel::Deserialize</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Deserialize(const Byte* data, SizeType length, NeuralNetworkModel&amp; model, String* error = nullptr)</code></pre>
+<p>从字节流恢复模型。</p>
+<ul><li>参数 <code>data</code>：字节流。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>model</code>：输出模型（成功时被整体替换）。</li><li>参数 <code>error</code>：失败原因。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="neuralnetworkmodelpredictlabel方法"><code>NeuralNetworkModel::PredictLabel</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PredictLabel(const MlDataView::Row&amp; features) const</code></pre>
+<p>分类预测标签（回归返回预测值）。</p>
+<ul><li>参数 <code>features</code>：特征向量。</li><li>返回：标签。</li></ul>
+<h4 id="neuralnetworkmodellosshistory方法"><code>NeuralNetworkModel::LossHistory</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Float64&gt;&amp; LossHistory() const noexcept</code></pre>
+<p>训练损失历史。</p>
+<ul><li>返回：每轮平均训练损失。</li></ul>
+<h4 id="neuralnetworkmodelepochsrun方法"><code>NeuralNetworkModel::EpochsRun</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 EpochsRun() const noexcept</code></pre>
+<p>实际训练轮数（早停后小于 Epochs）。</p>
+<ul><li>返回：轮数。</li></ul>
+<h4 id="neuralnetworkmodelisfitted方法"><code>NeuralNetworkModel::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练返回 true。</li></ul>
+<h4 id="gridsearch类型"><code>GridSearch</code>（类型）</h4>
+<pre><code class="language-cpp">class GridSearch final {</code></pre>
+<p>网格搜索：对"参数提供者"枚举组合，返回得分最高的配置。</p>
+<ul><li>类型参数 <code>TModel</code>：模型类型（须有 Fit/Predict 能力与默认构造）。</li><li>说明：由于各模型参数类型不同，GridSearch 用回调解耦：调用方提供 <code>trial(index) → 是否继续</code> 的枚举骨架与评分逻辑，本类只负责 组合枚举（笛卡尔积）与最优索引追踪。</li></ul>
+<h4 id="gridsearchgridsearch方法"><code>GridSearch::GridSearch</code>（方法）</h4>
+<pre><code class="language-cpp">GridSearch()</code></pre>
+<p>构造 <code>GridSearch</code>：按参数初始化实例。</p>
+<h4 id="gridsearchsearch方法"><code>GridSearch::Search</code>（方法）</h4>
+<pre><code class="language-cpp">static std::pair&lt;Collections::List&lt;SizeType&gt;, Float64&gt; Search( const Collections::List&lt;Collections::List&lt;T&gt;&gt;&amp; candidates, const std::function&lt;Float64(const Collections::List&lt;SizeType&gt;&amp;)&gt;&amp; score)</code></pre>
+<p>对若干候选值列表做笛卡尔积枚举，逐组合回调评分。</p>
+<ul><li>参数 <code>candidates</code>：每个超参数的候选值列表。</li><li>参数 <code>score</code>：评分回调：入参是各超参数的当前下标组合；返回分数（越大越好）。</li><li>类型参数 <code>T</code>：候选值类型。</li><li>返回：最优组合的下标（长度 = candidates.Count()）与最优分数。</li></ul>
+<h2 id="asl-machinelearning-pipelineh">ASL/MachineLearning/Pipeline.h</h2>
+<h4 id="pipeline类型"><code>Pipeline</code>（类型）</h4>
+<pre><code class="language-cpp">class Pipeline final {</code></pre>
+<p>类型安全的流水线：先用一个变换器预处理特征，再用一个估计器拟合与预测。</p>
+<ul><li>说明：为什么用类模板而不是类型擦除/虚继承：ASL 的约定是"零隐藏开销"，模板让 Transform / Predict 全部内联并可静态展开，避免虚表分派与堆分配。 为什么只接一个变换器：ASL 现有变换器统一暴露 Fit + Transform(Row)， 串联多个变换器可由调用方自行嵌套 Pipeline；此处提供最小且无歧义的骨架。</li></ul>
+<h4 id="pipelinepipeline方法"><code>Pipeline::Pipeline</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Pipeline(TTransformer transformer, TEstimator estimator) : transformer_(std::move(transformer)), estimator_(std::move(estimator))</code></pre>
+<p>用 move 保存变换器与估计器，避免对可能较重的模型做拷贝。</p>
+<ul><li>参数 <code>transformer</code>：预处理变换器。</li><li>参数 <code>estimator</code>：末端估计器。</li></ul>
+<h4 id="pipelinefit方法"><code>Pipeline::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>拟合流水线：拟合变换器 → 变换整表 → 用估计器自身的默认 options 拟合模型。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li><li>说明：为什么不提供"默认 options 对象"：现有估计器把 options 类型写在 Fit 的默认实参里 （如 LinearModelOptions），并没有 OptionsType 别名；此处直接转调 estimator_.Fit( transformed)，让估计器自己提供默认值，从而不必臆造一个不存在的类型。</li></ul>
+<h4 id="pipelinefit方法"><code>Pipeline::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const TOptions&amp; options)</code></pre>
+<p>拟合流水线，并把调用方指定的 options 原样交给估计器。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li><li>参数 <code>options</code>：传给估计器的训练参数。</li><li>类型参数 <code>TOptions</code>：估计器 Fit 接受的 options 类型（自动推导）。</li><li>说明：为什么把 options 做成函数模板参数：不同估计器的 options 类型各异 （LinearModelOptions / LogisticModelOptions …），用模板推导即可兼容全部估计器， 无需在 Pipeline 上绑定某个具体 options 类型。</li></ul>
+<h4 id="pipelinepredict方法"><code>Pipeline::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测单行：先变换特征，再交给估计器预测。</p>
+<ul><li>参数 <code>row</code>：原始特征行。</li><li>返回：预测值。</li></ul>
+<h4 id="pipelinepredict方法"><code>Pipeline::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Predict(const MlDataView&amp; data) const</code></pre>
+<p>预测整表：复用单行 Predict，保证训练与推理的变换路径完全一致。</p>
+<ul><li>参数 <code>data</code>：待预测数据表（标签被忽略）。</li><li>返回：与行数等长的预测值向量。</li></ul>
+<h4 id="pipelinetransformer方法"><code>Pipeline::Transformer</code>（方法）</h4>
+<pre><code class="language-cpp">const TTransformer&amp; Transformer() const noexcept</code></pre>
+<p>只读访问内部变换器（便于检查拟合出的统计量）。</p>
+<ul><li>返回：变换器常量引用。</li></ul>
+<h4 id="pipelineestimator方法"><code>Pipeline::Estimator</code>（方法）</h4>
+<pre><code class="language-cpp">const TEstimator&amp; Estimator() const noexcept</code></pre>
+<p>只读访问内部估计器（便于检查权重、损失等）。</p>
+<ul><li>返回：估计器常量引用。</li></ul>
+<h4 id="pipelineisfitted方法"><code>Pipeline::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>变换器与估计器是否都已成功拟合。</p>
+<ul><li>返回：已拟合时 true。</li></ul>
+<h4 id="makepipeline方法"><code>MakePipeline</code>（方法）</h4>
+<pre><code class="language-cpp">Pipeline&lt;TTransformer, TEstimator&gt; MakePipeline( TTransformer transformer, TEstimator estimator)</code></pre>
+<p>便捷工厂：从变换器与估计器构造 Pipeline，模板参数由实参自动推导。</p>
+<ul><li>参数 <code>transformer</code>：预处理变换器。</li><li>参数 <code>estimator</code>：末端估计器。</li><li>类型参数 <code>TTransformer</code>：变换器类型（推导）。</li><li>类型参数 <code>TEstimator</code>：估计器类型（推导）。</li><li>类型参数 <code>TOptions</code>：仅用于兼容显式模板实参，默认 void。</li><li>返回：构造好的 Pipeline。</li><li>说明：为什么保留第三个 TOptions 模板形参（默认 void）：满足"显式写出 options 类型"的调用点 MakePipeline&lt;T,E,O&gt;(...) 的源码兼容；由于 options 已在 Fit 处按值推导，这里无需 真正使用它，默认 void 即可。</li></ul>
+<h2 id="asl-machinelearning-spectralclusteringh">ASL/MachineLearning/SpectralClustering.h</h2>
+<h4 id="spectralclusteringoptions类型"><code>SpectralClusteringOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct SpectralClusteringOptions {</code></pre>
+<p>谱聚类训练参数。</p>
+<h4 id="spectralclusteringoptionsclustercount字段"><code>SpectralClusteringOptions::ClusterCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType ClusterCount = 2</code></pre>
+<p>簇数（会被夹到 [1, 样本数]）。</p>
+<h4 id="spectralclusteringoptionsgamma字段"><code>SpectralClusteringOptions::Gamma</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Gamma = 1.0</code></pre>
+<p>RBF 亲和的缩放系数：W_ij = exp(-gamma * ‖x_i - x_j‖²)。 gamma 越大亲和衰减越快、图越稀疏；应按数据尺度调节。</p>
+<h4 id="spectralclusteringoptionskmeansiterations字段"><code>SpectralClusteringOptions::KMeansIterations</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType KMeansIterations = 100</code></pre>
+<p>KMeans（嵌入空间）最大迭代轮数。</p>
+<h4 id="spectralclusteringoptionsseed字段"><code>SpectralClusteringOptions::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Seed = 42</code></pre>
+<p>KMeans 随机种子。</p>
+<h4 id="spectralclusteringoptionsjacobimaxsweeps字段"><code>SpectralClusteringOptions::JacobiMaxSweeps</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType JacobiMaxSweeps = 100</code></pre>
+<p>Jacobi 特征分解最大扫描次数。</p>
+<h4 id="spectralclusteringmodel类型"><code>SpectralClusteringModel</code>（类型）</h4>
+<pre><code class="language-cpp">class SpectralClusteringModel final {</code></pre>
+<p>谱聚类模型。</p>
+<h4 id="spectralclusteringmodelfit方法"><code>SpectralClusteringModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const SpectralClusteringOptions&amp; options = SpectralClusteringOptions())</code></pre>
+<p>训练谱聚类。</p>
+<ul><li>参数 <code>data</code>：数据表（标签被忽略）。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="spectralclusteringmodelclustercount方法"><code>SpectralClusteringModel::ClusterCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ClusterCount() const noexcept</code></pre>
+<p>簇数。</p>
+<h4 id="spectralclusteringmodellabels方法"><code>SpectralClusteringModel::Labels</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;SizeType&gt;&amp; Labels() const noexcept</code></pre>
+<p>训练样本的簇编号（0..k-1）。</p>
+<h4 id="spectralclusteringmodeleigenvalues方法"><code>SpectralClusteringModel::EigenValues</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Float64&gt;&amp; EigenValues() const noexcept</code></pre>
+<p>归一化拉普拉斯的特征值（升序，长度 = 样本数）。</p>
+<ul><li>说明：谱聚类质量诊断：最小的 k 个特征值应明显小于其余 （谱隙越大簇结构越清晰）；λ₁ 应接近 0（图连通时必为 0）。</li></ul>
+<h4 id="spectralclusteringmodelpredict方法"><code>SpectralClusteringModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>为新样本分配簇（样本外扩展）。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：簇编号。</li><li>说明：采用最近亲和策略：取 RBF 亲和最大的训练样本的簇编号 （亲和即 RBF 核权重，与核方法的最近邻语义一致）。远离训练分布的 样本亲和趋近 0，但最近邻的相对大小仍有意义；若需要更稳健的 样本外扩展，应把新样本并入数据后重新 Fit。</li></ul>
+<h2 id="asl-machinelearning-supportvectormachinesh">ASL/MachineLearning/SupportVectorMachines.h</h2>
+<h4 id="kernelkind类型"><code>KernelKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class KernelKind {</code></pre>
+<p>核函数种类。</p>
+<h4 id="linear枚举值"><code>Linear</code>（枚举值）</h4>
+<pre><code class="language-cpp">Linear</code></pre>
+<p>线性核 K(x,y) = x·y。</p>
+<h4 id="polynomial枚举值"><code>Polynomial</code>（枚举值）</h4>
+<pre><code class="language-cpp">Polynomial</code></pre>
+<p>多项式核 K(x,y) = (gamma·x·y + coef0)^degree。</p>
+<h4 id="rbf枚举值"><code>Rbf</code>（枚举值）</h4>
+<pre><code class="language-cpp">Rbf</code></pre>
+<p>高斯径向基核 K(x,y) = exp(-gamma·||x-y||²)。</p>
+<h4 id="sigmoid枚举值"><code>Sigmoid</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sigmoid</code></pre>
+<p>Sigmoid 核 K(x,y) = tanh(gamma·x·y + coef0)。</p>
+<h4 id="kerneloptions类型"><code>KernelOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct KernelOptions {</code></pre>
+<p>核函数超参数。</p>
+<h4 id="kerneloptionskind字段"><code>KernelOptions::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">KernelKind Kind = KernelKind::Rbf</code></pre>
+<p>核种类。</p>
+<h4 id="kerneloptionsgamma字段"><code>KernelOptions::Gamma</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Gamma = 0.5</code></pre>
+<p>gamma 系数（RBF 默认 0.5）。</p>
+<h4 id="kerneloptionscoef0字段"><code>KernelOptions::Coef0</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Coef0 = 1.0</code></pre>
+<p>常数项 coef0（多项式 / Sigmoid）。</p>
+<h4 id="kerneloptionsdegree字段"><code>KernelOptions::Degree</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Degree = 3.0</code></pre>
+<p>多项式次数。</p>
+<h4 id="dot方法"><code>Dot</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 Dot(const MlDataView::Row&amp; first, const MlDataView::Row&amp; second) noexcept</code></pre>
+<p>向量点积。</p>
+<ul><li>参数 <code>first</code>：向量 A。</li><li>参数 <code>second</code>：向量 B。</li><li>返回：点积。</li></ul>
+<h4 id="squareddistance方法"><code>SquaredDistance</code>（方法）</h4>
+<pre><code class="language-cpp">inline Float64 SquaredDistance(const MlDataView::Row&amp; first, const MlDataView::Row&amp; second) noexcept</code></pre>
+<p>平方欧氏距离。</p>
+<ul><li>参数 <code>first</code>：向量 A。</li><li>参数 <code>second</code>：向量 B。</li><li>返回：距离平方。</li></ul>
+<h4 id="resolvebinarylabels方法"><code>ResolveBinaryLabels</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ResolveBinaryLabels(const MlDataView&amp; data, Float64&amp; negative, Float64&amp; positive)</code></pre>
+<p>把训练标签校验为恰好两类，并输出原始标签值。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li><li>参数 <code>negative</code>：较小标签输出。</li><li>参数 <code>positive</code>：较大标签输出。</li></ul>
+<h4 id="kernels类型"><code>Kernels</code>（类型）</h4>
+<pre><code class="language-cpp">class Kernels final {</code></pre>
+<p>核函数静态门面。</p>
+<h4 id="kernelscompute方法"><code>Kernels::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Compute(const KernelOptions&amp; options, const MlDataView::Row&amp; first, const MlDataView::Row&amp; second)</code></pre>
+<p>计算两个特征向量的核值。</p>
+<ul><li>参数 <code>options</code>：核超参数。</li><li>参数 <code>first</code>：向量 A。</li><li>参数 <code>second</code>：向量 B。</li><li>返回：核值。</li></ul>
+<h4 id="svmoptions类型"><code>SvmOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct SvmOptions {</code></pre>
+<p>C-SVC 训练参数。</p>
+<h4 id="svmoptionsc字段"><code>SvmOptions::C</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 C = 1.0</code></pre>
+<p>软间隔惩罚系数 C，必须为正。</p>
+<h4 id="svmoptionstolerance字段"><code>SvmOptions::Tolerance</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Tolerance = 1e-3</code></pre>
+<p>KKT 违反容差。</p>
+<h4 id="svmoptionsmaxiterations字段"><code>SvmOptions::MaxIterations</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxIterations = 500</code></pre>
+<p>最大外围迭代轮数。</p>
+<h4 id="svmoptionskerneloptions方法"><code>SvmOptions::KernelOptions</code>（方法）</h4>
+<pre><code class="language-cpp">KernelOptions Kernel = KernelOptions()</code></pre>
+<p>核函数超参数。</p>
+<h4 id="svmoptionsseed字段"><code>SvmOptions::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Seed = 42</code></pre>
+<p>SMO 第二个变量的选择种子。</p>
+<h4 id="supportvectormachinemodel类型"><code>SupportVectorMachineModel</code>（类型）</h4>
+<pre><code class="language-cpp">class SupportVectorMachineModel final {</code></pre>
+<p>核支持向量机二分类器（简化 SMO）。</p>
+<h4 id="supportvectormachinemodelfit方法"><code>SupportVectorMachineModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const SvmOptions&amp; options = SvmOptions())</code></pre>
+<p>用简化 SMO 求解二分类软间隔对偶问题。</p>
+<ul><li>参数 <code>data</code>：训练数据；标签必须恰好两类。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="supportvectormachinemodelisfitted方法"><code>SupportVectorMachineModel::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="supportvectormachinemodelsupportvectorcount方法"><code>SupportVectorMachineModel::SupportVectorCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SupportVectorCount() const noexcept</code></pre>
+<p>支持向量个数。</p>
+<ul><li>返回：个数。</li></ul>
+<h4 id="supportvectormachinemodelcoefficients方法"><code>SupportVectorMachineModel::Coefficients</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Float64&gt;&amp; Coefficients() const noexcept</code></pre>
+<p>对偶系数（alpha_i * y_i）。</p>
+<ul><li>返回：系数列表。</li></ul>
+<h4 id="supportvectormachinemodelbias方法"><code>SupportVectorMachineModel::Bias</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Bias() const noexcept</code></pre>
+<p>决策函数偏置。</p>
+<ul><li>返回：偏置。</li></ul>
+<h4 id="supportvectormachinemodeliterations方法"><code>SupportVectorMachineModel::Iterations</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Iterations() const noexcept</code></pre>
+<p>SMO 实际迭代轮数。</p>
+<ul><li>返回：迭代轮数。</li></ul>
+<h4 id="supportvectormachinemodeltrainingaccuracy方法"><code>SupportVectorMachineModel::TrainingAccuracy</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TrainingAccuracy() const noexcept</code></pre>
+<p>训练集分类准确率。</p>
+<ul><li>返回：[0,1] 准确率。</li></ul>
+<h4 id="supportvectormachinemodelnegativelabel方法"><code>SupportVectorMachineModel::NegativeLabel</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 NegativeLabel() const noexcept</code></pre>
+<p>负类原始标签。</p>
+<ul><li>返回：标签值。</li></ul>
+<h4 id="supportvectormachinemodelpositivelabel方法"><code>SupportVectorMachineModel::PositiveLabel</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PositiveLabel() const noexcept</code></pre>
+<p>正类原始标签。</p>
+<ul><li>返回：标签值。</li></ul>
+<h4 id="supportvectormachinemodelpredictscore方法"><code>SupportVectorMachineModel::PredictScore</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PredictScore(const MlDataView::Row&amp; row) const</code></pre>
+<p>决策函数值（&gt;=0 判为正类）。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：决策值。</li></ul>
+<h4 id="supportvectormachinemodelpredict方法"><code>SupportVectorMachineModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测类别（返回训练时的原始标签）。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：类别标签。</li></ul>
+<h4 id="supportvectormachinemodelpredict方法"><code>SupportVectorMachineModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Predict(const MlDataView&amp; data) const</code></pre>
+<p>预测整表。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：标签向量。</li></ul>
+<h4 id="linearsvmoptions类型"><code>LinearSvmOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct LinearSvmOptions {</code></pre>
+<p>Pegasos 线性 SVM 训练参数。</p>
+<h4 id="linearsvmoptionsregularization字段"><code>LinearSvmOptions::Regularization</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Regularization = 0.01</code></pre>
+<p>L2 正则强度 lambda，必须为正。</p>
+<h4 id="linearsvmoptionsepochs字段"><code>LinearSvmOptions::Epochs</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Epochs = 200</code></pre>
+<p>迭代轮数。</p>
+<h4 id="linearsvmoptionsshuffle字段"><code>LinearSvmOptions::Shuffle</code>（字段）</h4>
+<pre><code class="language-cpp">bool Shuffle = true</code></pre>
+<p>是否每轮打乱样本顺序。</p>
+<h4 id="linearsvmoptionsseed字段"><code>LinearSvmOptions::Seed</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Seed = 42</code></pre>
+<p>随机种子。</p>
+<h4 id="linearsvmmodel类型"><code>LinearSvmModel</code>（类型）</h4>
+<pre><code class="language-cpp">class LinearSvmModel final {</code></pre>
+<p>Pegasos 原始形式线性 SVM（二分类，hinge loss + L2）。</p>
+<h4 id="linearsvmmodelfit方法"><code>LinearSvmModel::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data, const LinearSvmOptions&amp; options = LinearSvmOptions())</code></pre>
+<p>用 Pegasos 随机梯度下降训练线性 SVM。</p>
+<ul><li>参数 <code>data</code>：训练数据；标签必须恰好两类。</li><li>参数 <code>options</code>：训练参数。</li></ul>
+<h4 id="linearsvmmodelisfitted方法"><code>LinearSvmModel::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已训练时 true。</li></ul>
+<h4 id="linearsvmmodelweights方法"><code>LinearSvmModel::Weights</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Weights() const noexcept</code></pre>
+<p>权重向量。</p>
+<ul><li>返回：权重。</li></ul>
+<h4 id="linearsvmmodelbias方法"><code>LinearSvmModel::Bias</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Bias() const noexcept</code></pre>
+<p>截距。</p>
+<ul><li>返回：截距。</li></ul>
+<h4 id="linearsvmmodeltrainingaccuracy方法"><code>LinearSvmModel::TrainingAccuracy</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TrainingAccuracy() const noexcept</code></pre>
+<p>训练集分类准确率。</p>
+<ul><li>返回：[0,1] 准确率。</li></ul>
+<h4 id="linearsvmmodelpredictscore方法"><code>LinearSvmModel::PredictScore</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 PredictScore(const MlDataView::Row&amp; row) const</code></pre>
+<p>决策函数值（&gt;=0 判为正类）。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：决策值。</li></ul>
+<h4 id="linearsvmmodelpredict方法"><code>LinearSvmModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Predict(const MlDataView::Row&amp; row) const</code></pre>
+<p>预测类别（返回训练时的原始标签）。</p>
+<ul><li>参数 <code>row</code>：特征向量。</li><li>返回：类别标签。</li></ul>
+<h4 id="linearsvmmodelpredict方法"><code>LinearSvmModel::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Predict(const MlDataView&amp; data) const</code></pre>
+<p>预测整表。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：标签向量。</li></ul>
+<h2 id="asl-machinelearning-tokensamplerh">ASL/MachineLearning/TokenSampler.h</h2>
+<h4 id="tokensamplingoptions类型"><code>TokenSamplingOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct TokenSamplingOptions final {</code></pre>
+<p>采样参数。</p>
+<h4 id="tokensamplingoptionstemperature字段"><code>TokenSamplingOptions::Temperature</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Temperature = 1.0</code></pre>
+<p>温度；≤0 表示贪心。</p>
+<h4 id="tokensamplingoptionstopk字段"><code>TokenSamplingOptions::TopK</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 TopK</code></pre>
+<p>top-k；0 表示不截断。</p>
+<h4 id="tokensamplingoptionstopp字段"><code>TokenSamplingOptions::TopP</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 TopP = 1.0</code></pre>
+<p>top-p；≤0 或 ≥1 表示不截断。</p>
+<h4 id="tokensampler类型"><code>TokenSampler</code>（类型）</h4>
+<pre><code class="language-cpp">class TokenSampler final {</code></pre>
+<p>确定性 token 采样器。</p>
+<h4 id="tokensamplertokensampler方法"><code>TokenSampler::TokenSampler</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TokenSampler(UInt64 seed = 0x123456789ABCDEFull) noexcept : state_(seed)</code></pre>
+<p>构造采样器。</p>
+<ul><li>参数 <code>seed</code>：随机种子。</li></ul>
+<h4 id="tokensamplernextuniform方法"><code>TokenSampler::NextUniform</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 NextUniform() noexcept</code></pre>
+<p>下一个 [0,1) 均匀数。</p>
+<h4 id="tokensamplersample方法"><code>TokenSampler::Sample</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Sample(const Float64* logits, SizeType count, const TokenSamplingOptions&amp; options)</code></pre>
+<p>按 logits 采样一个 token。</p>
+<ul><li>参数 <code>logits</code>：logits 数组。</li><li>参数 <code>count</code>：token 数。</li><li>参数 <code>options</code>：采样参数。</li><li>返回：token 下标。</li></ul>
+<h2 id="asl-machinelearning-transformerblockh">ASL/MachineLearning/TransformerBlock.h</h2>
+<h4 id="transformerblock类型"><code>TransformerBlock</code>（类型）</h4>
+<pre><code class="language-cpp">class TransformerBlock final {</code></pre>
+<p>Transformer 编码器块：多头自注意力子层 + 位置前馈子层，各带残差与 LayerNorm。 无状态前向（权重在构造时确定），所有 Forward* 方法为 const。</p>
+<h4 id="transformerblockconfig类型"><code>TransformerBlock::Config</code>（类型）</h4>
+<pre><code class="language-cpp">struct Config final {</code></pre>
+<p>编码器块配置（Vaswani 2017 §3.1 / §3.1.3）。</p>
+<h4 id="transformerblockconfigmodeldim字段"><code>TransformerBlock::Config::ModelDim</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ModelDim = 64</code></pre>
+<p>模型维度 d_model；必须能被 Heads 整除，默认 64。</p>
+<h4 id="transformerblockconfigheads字段"><code>TransformerBlock::Config::Heads</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Heads = 8</code></pre>
+<p>注意力头数 h，默认 8（base 模型取值）。</p>
+<h4 id="transformerblockconfigffndim字段"><code>TransformerBlock::Config::FfnDim</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FfnDim = 256</code></pre>
+<p>前馈隐藏维 d_ff，默认 4*ModelDim。</p>
+<h4 id="transformerblockconfigepsilon字段"><code>TransformerBlock::Config::Epsilon</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Epsilon = 1e-5</code></pre>
+<p>LayerNorm 的防除零项，必须 &gt; 0 且有限，默认 1e-5。</p>
+<h4 id="transformerblocktransformerblock方法"><code>TransformerBlock::TransformerBlock</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TransformerBlock(const Config&amp; config, UInt32 seed = 42) : blockConfig(config) , blockSeed(seed) , valid(false)</code></pre>
+<p>构造编码器块并按固定 seed 初始化全部权重（含 FFN 的 W1/W2/b1/b2 与 LayerNorm 的 gamma/beta）。</p>
+<ul><li>参数 <code>config</code>：编码器块配置。</li><li>参数 <code>seed</code>：确定性 PRNG 种子，默认 42。</li><li>说明：为什么 gamma 初始化为 1、beta 初始化为 0：这是 LayerNorm 的恒等起点 （标准化后不引入任何缩放/平移），既符合常见实践，也让"归一化后每行 均值≈0、方差≈1"这一数学性质可直接成立、便于对拍验证。 W1 用 He 缩放 sqrt(2/d_model)（其后接 ReLU），W2 用 Xavier 缩放 sqrt(1/d_ff)，b1/b2 取 0；缩放避免初始激活爆炸。 多头注意力的 W^Q/W^K/W^V/W^O 由 Attention::MultiHeadAttention 内部 以同一 seed 生成，因此整块权重完全由 seed 决定。 Config 非法时不初始化权重，仅把 valid 置 false，所有方法随后返回空矩阵。</li></ul>
+<h4 id="transformerblocklayernorm方法"><code>TransformerBlock::LayerNorm</code>（方法）</h4>
+<pre><code class="language-cpp">Mathematics::Matrix&lt;Float64&gt; LayerNorm( const Mathematics::Matrix&lt;Float64&gt;&amp; input) const</code></pre>
+<p>按行（per-token）LayerNorm：gamma*(x-mean)/sqrt(var+eps)+beta。</p>
+<ul><li>参数 <code>input</code>：输入矩阵 [n,ModelDim]。</li><li>返回：归一化输出 [n,ModelDim]；配置非法或列数不符时为空矩阵。</li><li>说明：依据 Vaswani 2017 §3.1.2。逐行在特征维上算均值与有偏方差（除以列数， 而非列数-1）。方差用离差平方 E[(x-mean)^2] 计算，避免对大数输入发生 灾难性抵消。输入列数必须等于 ModelDim，否则返回空矩阵。 由于 gamma=1、beta=0 是恒等起点，输出行满足均值≈0、有偏方差≈1。</li></ul>
+<h4 id="transformerblockfeedforward方法"><code>TransformerBlock::FeedForward</code>（方法）</h4>
+<pre><code class="language-cpp">Mathematics::Matrix&lt;Float64&gt; FeedForward( const Mathematics::Matrix&lt;Float64&gt;&amp; input) const</code></pre>
+<p>位置前馈网络 FFN(x)=max(0,x W1+b1) W2+b2（ReLU）。</p>
+<ul><li>参数 <code>input</code>：输入矩阵 [n,ModelDim]。</li><li>返回：输出矩阵 [n,ModelDim]；配置非法或列数不符时为空矩阵。</li><li>说明：依据 Vaswani 2017 §3.1.3。W1 为 [ModelDim,FfnDim]、b1 为 [1,FfnDim]、 W2 为 [FfnDim,ModelDim]、b2 为 [1,ModelDim]。偏置按行广播（Matrix 的 operator+ 要求形状完全相同，故在 Implementation 中手动逐行相加）。 ReLU 提供非线性；无 dropout 以保证确定性。</li></ul>
+<h4 id="transformerblockforward方法"><code>TransformerBlock::Forward</code>（方法）</h4>
+<pre><code class="language-cpp">Mathematics::Matrix&lt;Float64&gt; Forward( const Mathematics::Matrix&lt;Float64&gt;&amp; input) const</code></pre>
+<p>单个编码器块前向：x = LayerNorm(x+MHA(x)); out = LayerNorm(x+FFN(x))。</p>
+<ul><li>参数 <code>input</code>：输入序列 [n,ModelDim]。</li><li>返回：编码器输出 [n,ModelDim]；任一子层失败时为空矩阵。</li><li>说明：依据 Vaswani 2017 §3.1 的"Post-LN"子层连接顺序：每个子层输出先与输入 做残差相加，再做 LayerNorm。残差用 Matrix 自带的逐元素 operator+（见 Matrix.h：operator+ 对同形状矩阵逐元素相加），无需另行实现。 多头注意力由 Attention::MultiHeadAttention 以本块的 seed 计算， 因此同 seed 下整块输出逐元素可复现。不使用 dropout。</li></ul>
+<h4 id="transformerblockforwardstacked方法"><code>TransformerBlock::ForwardStacked</code>（方法）</h4>
+<pre><code class="language-cpp">Mathematics::Matrix&lt;Float64&gt; ForwardStacked( const Mathematics::Matrix&lt;Float64&gt;&amp; input, UInt32 layers) const</code></pre>
+<p>多层堆叠：把同一个编码器块连续应用 layers 次。</p>
+<ul><li>参数 <code>input</code>：输入序列 [n,ModelDim]。</li><li>参数 <code>layers</code>：堆叠层数。</li><li>返回：堆叠输出 [n,ModelDim]；配置非法或任一层失败时为空矩阵。</li><li>说明：选择"同一套权重复用 L 次（weight tying / 参数共享）"而非每层独立权重： 本类只有一个权重集，堆叠时反复调用 Forward 即可，参数量不随层数增长， 实现简单且确定性明确。若需每层独立权重，应构造 L 个独立 TransformerBlock 并串联，这属于调用方的编排职责。 layers==0 时返回输入本身（恒等映射）。</li></ul>
+<h4 id="transformerblockparametercount方法"><code>TransformerBlock::ParameterCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ParameterCount() const noexcept</code></pre>
+<p>返回可训练参数总量；配置非法时返回 0。</p>
+<ul><li>返回：参数个数（UInt32）。</li><li>说明：计数口径：多头注意力 4<em>d_model^2（W^Q/W^K/W^V/W^O，由 Attention 内部生成） + FFN 的 d_model</em>d_ff + d_ff + d_ff*d_model + d_model + LayerNorm 的 gamma(d_model) + beta(d_model)。</li></ul>
+<h2 id="asl-machinelearning-transformerdecoderh">ASL/MachineLearning/TransformerDecoder.h</h2>
+<h4 id="transformerdecoder类型"><code>TransformerDecoder</code>（类型）</h4>
+<pre><code class="language-cpp">class TransformerDecoder final {</code></pre>
+<p>Transformer 解码器块：因果多头自注意力子层 +（可选）交叉注意力子层 + 位置前馈子层，三层均为"残差 + LayerNorm"的 Post-LN 结构（§3.1）。 权重在构造时由 seed 一次性决定，所有公开前向方法均为 const 且无状态。</p>
+<h4 id="transformerdecoderconfig类型"><code>TransformerDecoder::Config</code>（类型）</h4>
+<pre><code class="language-cpp">struct Config final {</code></pre>
+<p>解码器块配置（Vaswani 2017 §3.1 / §3.1.2 / §3.1.3）。</p>
+<h4 id="transformerdecoderconfigmodeldim字段"><code>TransformerDecoder::Config::ModelDim</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ModelDim = 64</code></pre>
+<p>模型维度 d_model；必须能被 Heads 整除，默认 64。</p>
+<h4 id="transformerdecoderconfigheads字段"><code>TransformerDecoder::Config::Heads</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Heads = 8</code></pre>
+<p>注意力头数 h，默认 8（base 模型取值）。</p>
+<h4 id="transformerdecoderconfigffndim字段"><code>TransformerDecoder::Config::FfnDim</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FfnDim = 256</code></pre>
+<p>前馈隐藏维 d_ff，默认 256（约 4*d_model）。</p>
+<h4 id="transformerdecoderconfigepsilon字段"><code>TransformerDecoder::Config::Epsilon</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Epsilon = 1e-5</code></pre>
+<p>LayerNorm 防除零项，必须 &gt; 0 且有限，默认 1e-5。</p>
+<h4 id="transformerdecoderconfigusecrossattention字段"><code>TransformerDecoder::Config::UseCrossAttention</code>（字段）</h4>
+<pre><code class="language-cpp">bool UseCrossAttention = true</code></pre>
+<p>是否启用交叉注意力子层；false 时跳过该子层，用于纯自回归语言解码。</p>
+<h4 id="transformerdecodertransformerdecoder方法"><code>TransformerDecoder::TransformerDecoder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TransformerDecoder(const Config&amp; config, UInt32 seed = 42) : decoderConfig(config) , valid(false) , block(TransformerBlock::Config{ config.ModelDim, config.Heads, config.FfnDim, config.Epsilon}, seed)</code></pre>
+<p>构造解码器块并以固定 seed 初始化全部权重（自注意力与交叉注意力各四块 [ModelDim,ModelDim] 投影矩阵；FFN 与 LayerNorm 由内部 TransformerBlock 生成）。</p>
+<ul><li>参数 <code>config</code>：解码器块配置。</li><li>参数 <code>seed</code>：确定性 PRNG 种子，默认 42。</li><li>说明：为什么八块投影矩阵用同一个 engine 依序生成：顺序固定本身即可复现性的一部分， 且保证 self 与 cross 的 W^Q/W^K/W^V/W^O 互不相等，两个子层学到不同的投影。 标准差取 0.02 与 Attention::MultiHeadAttention 一致，避免初始 softmax 饱和。 Config 非法时不初始化权重、valid 置 false，之后所有方法返回空矩阵。</li></ul>
+<h4 id="transformerdecoderforward方法"><code>TransformerDecoder::Forward</code>（方法）</h4>
+<pre><code class="language-cpp">Mathematics::Matrix&lt;Float64&gt; Forward( const Mathematics::Matrix&lt;Float64&gt;&amp; target, const Mathematics::Matrix&lt;Float64&gt;&amp; source) const</code></pre>
+<p>完整解码器块前向：因果自注意力 →（可选）交叉注意力 → FFN， 每个子层后接残差与 LayerNorm（Vaswani 2017 §3.1）。</p>
+<ul><li>参数 <code>target</code>：目标序列 [n,ModelDim]。</li><li>参数 <code>source</code>：源序列 [m,ModelDim]，交叉注意力的 K/V 来源。</li><li>返回：解码输出 [n,ModelDim]；输入非法时为空矩阵。</li><li>说明：输出 [target.RowCount, ModelDim]。source 列数必须等于 ModelDim； UseCrossAttention=false 时忽略 source。任一步维度非法返回空矩阵。</li></ul>
+<h4 id="transformerdecoderforward方法"><code>TransformerDecoder::Forward</code>（方法）</h4>
+<pre><code class="language-cpp">Mathematics::Matrix&lt;Float64&gt; Forward( const Mathematics::Matrix&lt;Float64&gt;&amp; target) const</code></pre>
+<p>无源序列的纯自回归解码：等价于以空 source 调用双参数 Forward。</p>
+<ul><li>参数 <code>target</code>：目标序列 [n,ModelDim]。</li><li>返回：解码输出 [n,ModelDim]；不适用或输入非法时为空矩阵。</li><li>说明：当 UseCrossAttention=true 时交叉注意力必须有 K/V，空 source 会导致 维度检查失败并返回空矩阵；故本重载仅在 UseCrossAttention=false 时可用 （即"UseCrossAttention 为 false 或 source 为空"的契约）。</li></ul>
+<h4 id="transformerdecoderstep方法"><code>TransformerDecoder::Step</code>（方法）</h4>
+<pre><code class="language-cpp">Mathematics::Matrix&lt;Float64&gt; Step( const Mathematics::Matrix&lt;Float64&gt;&amp; prefix, const Mathematics::Matrix&lt;Float64&gt;&amp; newToken, const Mathematics::Matrix&lt;Float64&gt;&amp; source) const</code></pre>
+<p>单步增量解码：已生成前缀 + 一个新 token（1 行），返回 1 行输出。</p>
+<ul><li>参数 <code>prefix</code>：已生成前缀 [p,ModelDim]，可为空。</li><li>参数 <code>newToken</code>：新 token [1,ModelDim]。</li><li>参数 <code>source</code>：源序列 [m,ModelDim]，UseCrossAttention=false 时忽略。</li><li>返回：单步输出 [1,ModelDim]；输入非法时为空矩阵。</li><li>说明：为什么拼接后复用整段前向而不是做 KV 缓存：因果注意力保证第 i 行只依赖 j&lt;=i 的键/值，前缀表示在追加新 token 后保持不变，因此拼接法与 Forward(prefix+newToken, source) 的最后一行逐元素严格相等；KV 缓存若与 全序列投影/归一化口径不一致则会产生偏差，这里以正确性优先，不做缓存优化。 prefix 允许为空（表示从第一个 token 开始）；newToken 必须为 1 行且列数为 ModelDim。Step 的返回形状恒为 [1,ModelDim]。</li></ul>
+<h4 id="transformerdecoderparametercount方法"><code>TransformerDecoder::ParameterCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ParameterCount() const noexcept</code></pre>
+<p>返回参与计算的可训练参数总量；配置非法时返回 0。</p>
+<ul><li>返回：参数个数（UInt32）。</li><li>说明：计数口径（依据 Vaswani 2017 §3.1 的块结构）： 自注意力 4<em>d_model^2 +（启用时）交叉注意力 4</em>d_model^2 + FFN 的 d_model<em>d_ff + d_ff + d_ff</em>d_model + d_model + LayerNorm 的 gamma(d_model) + beta(d_model)。 复用的内部 TransformerBlock 构造时会额外生成一套其自身未使用的注意力 投影权重（4*d_model^2），本解码器从不调用其 Forward，故不计入有效参数量； 三处 LayerNorm 共用 TransformerBlock 的一对恒等 gamma/beta（gamma=1,beta=0）， 故只计一对而非三对。</li></ul>
+<h4 id="transformerdecoderiscausalmaskcorrect方法"><code>TransformerDecoder::IsCausalMaskCorrect</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsCausalMaskCorrect( const Mathematics::Matrix&lt;Float64&gt;&amp; attentionWeights)</code></pre>
+<p>检查注意力权重矩阵是否为合法因果掩码：上三角（列下标 &gt; 行下标）必须全为 0。</p>
+<ul><li>参数 <code>attentionWeights</code>：注意力权重矩阵 [n,m]。</li><li>返回：上三角全为 0 时 true，否则 false。</li><li>说明：因果性要求位置 i 对 j&gt;i 的注意力权重严格为 0（Vaswani 2017 §3.1）。 掩码经稳定 softmax 后被屏蔽位置指数下溢为 0，故用容差 1e-12 判定即可； 空矩阵不含任何有效权重，返回 false。检查覆盖任意 [n,m] 形状。</li></ul>
+<h2 id="asl-machinelearning-transformsh">ASL/MachineLearning/Transforms.h</h2>
+<h4 id="minmaxnormalizer类型"><code>MinMaxNormalizer</code>（类型）</h4>
+<pre><code class="language-cpp">class MinMaxNormalizer final {</code></pre>
+<p>把每列线性缩放到 [0,1]。</p>
+<h4 id="minmaxnormalizerfit方法"><code>MinMaxNormalizer::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>从数据表统计每列的最小/最大值。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li></ul>
+<h4 id="minmaxnormalizerisfitted方法"><code>MinMaxNormalizer::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已拟合时 true。</li></ul>
+<h4 id="minmaxnormalizerminimum方法"><code>MinMaxNormalizer::Minimum</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Minimum() const noexcept</code></pre>
+<p>每列最小值。</p>
+<ul><li>返回：最小值向量。</li></ul>
+<h4 id="minmaxnormalizermaximum方法"><code>MinMaxNormalizer::Maximum</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Maximum() const noexcept</code></pre>
+<p>每列最大值。</p>
+<ul><li>返回：最大值向量。</li></ul>
+<h4 id="minmaxnormalizertransform方法"><code>MinMaxNormalizer::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>变换单行。</p>
+<ul><li>参数 <code>row</code>：原始特征。</li><li>返回：缩放后的特征。</li></ul>
+<h4 id="minmaxnormalizertransform方法"><code>MinMaxNormalizer::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView Transform(const MlDataView&amp; data) const</code></pre>
+<p>变换整表（保留标签）。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：新表。</li></ul>
+<h4 id="meanvariancenormalizer类型"><code>MeanVarianceNormalizer</code>（类型）</h4>
+<pre><code class="language-cpp">class MeanVarianceNormalizer final {</code></pre>
+<p>标准化（z-score）：每列减去均值、除以总体标准差。</p>
+<h4 id="meanvariancenormalizerfit方法"><code>MeanVarianceNormalizer::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>从数据表统计每列均值与总体标准差（忽略 NaN）。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li></ul>
+<h4 id="meanvariancenormalizerisfitted方法"><code>MeanVarianceNormalizer::IsFitted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFitted() const noexcept</code></pre>
+<p>是否已完成 Fit。</p>
+<ul><li>返回：已拟合时 true。</li></ul>
+<h4 id="meanvariancenormalizermean方法"><code>MeanVarianceNormalizer::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; Mean() const noexcept</code></pre>
+<p>每列均值。</p>
+<ul><li>返回：均值向量。</li></ul>
+<h4 id="meanvariancenormalizerstandarddeviation方法"><code>MeanVarianceNormalizer::StandardDeviation</code>（方法）</h4>
+<pre><code class="language-cpp">const MlDataView::Row&amp; StandardDeviation() const noexcept</code></pre>
+<p>每列总体标准差。</p>
+<ul><li>返回：标准差向量。</li></ul>
+<h4 id="meanvariancenormalizertransform方法"><code>MeanVarianceNormalizer::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>变换单行。</p>
+<ul><li>参数 <code>row</code>：原始特征。</li><li>返回：标准化后的特征。</li></ul>
+<h4 id="meanvariancenormalizertransform方法"><code>MeanVarianceNormalizer::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView Transform(const MlDataView&amp; data) const</code></pre>
+<p>变换整表（保留标签）。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>返回：新表。</li></ul>
+<h4 id="missingvalueimputer类型"><code>MissingValueImputer</code>（类型）</h4>
+<pre><code class="language-cpp">class MissingValueImputer final {</code></pre>
+<p>用列均值填补缺失值（NaN）。</p>
+<h4 id="missingvalueimputerfit方法"><code>MissingValueImputer::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView&amp; data)</code></pre>
+<p>统计每列均值。</p>
+<ul><li>参数 <code>data</code>：训练数据。</li></ul>
+<h4 id="missingvalueimputertransform方法"><code>MissingValueImputer::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Transform(const MlDataView::Row&amp; row) const</code></pre>
+<p>把 NaN 换成对应列的均值。</p>
+<ul><li>参数 <code>row</code>：原始特征。</li><li>返回：填补后的特征。</li></ul>
+<h4 id="onehotencoder类型"><code>OneHotEncoder</code>（类型）</h4>
+<pre><code class="language-cpp">class OneHotEncoder final {</code></pre>
+<p>离散类别 → one-hot 向量（类别按升序编号）。</p>
+<h4 id="onehotencoderfit方法"><code>OneHotEncoder::Fit</code>（方法）</h4>
+<pre><code class="language-cpp">void Fit(const MlDataView::Row&amp; column)</code></pre>
+<p>从一列数值中学习类别集合。</p>
+<ul><li>参数 <code>column</code>：类别列。</li></ul>
+<h4 id="onehotencodercategorycount方法"><code>OneHotEncoder::CategoryCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CategoryCount() const noexcept</code></pre>
+<p>类别数量。</p>
+<ul><li>返回：类别数。</li></ul>
+<h4 id="onehotencoderencode方法"><code>OneHotEncoder::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView::Row Encode(Float64 value) const</code></pre>
+<p>把一个类别值编码成 one-hot 向量；未知类别返回全 0。</p>
+<ul><li>参数 <code>value</code>：类别值。</li><li>返回：长度等于类别数的向量。</li></ul>
+<h4 id="onehotencodertransformcolumn方法"><code>OneHotEncoder::TransformColumn</code>（方法）</h4>
+<pre><code class="language-cpp">MlDataView TransformColumn(const MlDataView&amp; data, SizeType column) const</code></pre>
+<p>把表中某一列展开成若干 one-hot 列。</p>
+<ul><li>参数 <code>data</code>：数据表。</li><li>参数 <code>column</code>：要展开的列下标。</li><li>返回：新表（其它列原样保留）。</li></ul>
+<h4 id="polynomialfeatures类型"><code>PolynomialFeatures</code>（类型）</h4>
+<pre><code class="language-cpp">class PolynomialFeatures final {</code></pre>
+<p>二次多项式特征展开（含常数项、平方项、交叉项）。</p>
+<h4 id="polynomialfeaturesexpand方法"><code>PolynomialFeatures::Expand</code>（方法）</h4>
+<pre><code class="language-cpp">static MlDataView::Row Expand(const MlDataView::Row&amp; row, SizeType degree = 2)</code></pre>
+<p>展开一行特征。</p>
+<ul><li>参数 <code>row</code>：原始特征。</li><li>参数 <code>degree</code>：1 = 常数 + 线性项；2（默认）再加平方与交叉项。</li><li>返回：展开后的特征。</li></ul>
+<h2 id="asl-machinelearning-wordpiecetokenizerh">ASL/MachineLearning/WordPieceTokenizer.h</h2>
+<h4 id="wordpiecetokenizer类型"><code>WordPieceTokenizer</code>（类型）</h4>
+<pre><code class="language-cpp">class WordPieceTokenizer final {</code></pre>
+<p>WordPiece 分词器。</p>
+<h4 id="wordpiecetokenizerunknownid字段"><code>WordPieceTokenizer::UnknownId</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 UnknownId</code></pre>
+<p>[UNK] 的固定 id。</p>
+<h4 id="wordpiecetokenizerwordpiecetokenizer方法"><code>WordPieceTokenizer::WordPieceTokenizer</code>（方法）</h4>
+<pre><code class="language-cpp">WordPieceTokenizer()</code></pre>
+<p>构造 <code>WordPieceTokenizer</code>：按参数初始化实例。</p>
+<h4 id="wordpiecetokenizerbuildvocabulary方法"><code>WordPieceTokenizer::BuildVocabulary</code>（方法）</h4>
+<pre><code class="language-cpp">static bool BuildVocabulary( const Collections::List&lt;U8String&gt;&amp; pieces, Collections::Dictionary&lt;U8String, UInt32&gt;&amp; vocabulary) noexcept</code></pre>
+<p>由有序 piece 列表构建词表（下标即 id）。</p>
+<h4 id="wordpiecetokenizerencode方法"><code>WordPieceTokenizer::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(U8StringView word, const Collections::Dictionary&lt;U8String, UInt32&gt;&amp; vocabulary, Collections::List&lt;UInt32&gt;&amp; ids) noexcept</code></pre>
+<p>贪心最长匹配编码。</p>
+<h4 id="wordpiecetokenizerdecode方法"><code>WordPieceTokenizer::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const Collections::List&lt;UInt32&gt;&amp; ids, const Collections::List&lt;U8String&gt;&amp; pieces, U8String&amp; output) noexcept</code></pre>
+<p>把 id 序列解码成字符串（按 piece 拼接）。</p></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

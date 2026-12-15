@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Compression · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html" class="active">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--compression">ASL API 参考 · Compression</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>24</td></tr>
+<tr><td>类型 / 别名</td><td>50</td></tr>
+<tr><td>方法 / 函数</td><td>241</td></tr>
+<tr><td>字段</td><td>49</td></tr>
+<tr><td>枚举值</td><td>7</td></tr>
+<tr><td>符号总数</td><td>347</td></tr>
+<tr><td>已文档化</td><td>347</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Compression/Bwt.h</code></li><li><code>ASL/Compression/BwtStream.h</code></li><li><code>ASL/Compression/Compression.h</code></li><li><code>ASL/Compression/Deflate.h</code></li><li><code>ASL/Compression/DeflateStream.h</code></li><li><code>ASL/Compression/DeltaEncoding.h</code></li><li><code>ASL/Compression/EliasFano.h</code></li><li><code>ASL/Compression/GZip.h</code></li><li><code>ASL/Compression/GZipStreamDecoder.h</code></li><li><code>ASL/Compression/GammaCoding.h</code></li><li><code>ASL/Compression/GolombRice.h</code></li><li><code>ASL/Compression/HuffmanCoding.h</code></li><li><code>ASL/Compression/IntegerCodecs.h</code></li><li><code>ASL/Compression/Lz4Block.h</code></li><li><code>ASL/Compression/Lzss.h</code></li><li><code>ASL/Compression/LzwCompression.h</code></li><li><code>ASL/Compression/RangeCoder.h</code></li><li><code>ASL/Compression/RansCoder.h</code></li><li><code>ASL/Compression/ReedSolomon.h</code></li><li><code>ASL/Compression/RleEncoding.h</code></li><li><code>ASL/Compression/Simple8b.h</code></li><li><code>ASL/Compression/SimpleCodecs.h</code></li><li><code>ASL/Compression/StreamVByte.h</code></li><li><code>ASL/Compression/VarintG8iu.h</code></li></ul>
+<h2 id="asl-compression-bwth">ASL/Compression/Bwt.h</h2>
+<h4 id="bwt类型"><code>Bwt</code>（类型）</h4>
+<pre><code class="language-cpp">class Bwt final {</code></pre>
+<p>Burrows-Wheeler 变换及其逆变换。</p>
+<ul><li>说明：只用循环移位排序表与 LF 映射，不构造 n×n 的排序矩阵。所有函数对空输入与单字节 输入都有明确定义，调用方不必特判。</li></ul>
+<h4 id="bwtbwt方法"><code>Bwt::Bwt</code>（方法）</h4>
+<pre><code class="language-cpp">Bwt()</code></pre>
+<p>禁用实例化。</p>
+<h4 id="bwttransform方法"><code>Bwt::Transform</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Transform(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, UInt32&amp; primaryIndex, String&amp; error)</code></pre>
+<p>对一段字节做 BWT，输出最后一列与 primary 索引。</p>
+<ul><li>参数 <code>input</code>：输入数据； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出最后一列，长度与输入相同。</li><li>参数 <code>primaryIndex</code>：输出原串在排序矩阵中的行号，逆变换必需。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：复杂度 O(n log n)（循环移位排序的倍增 + 计数排序），额外内存约 16 字节/输入字节。 结构上不做块大小限制，但调用方应自行分块：排序缓冲与块长成正比， 一次性对几百 MB 做变换会直接把内存吃穿。</li></ul>
+<h4 id="bwtinversetransform方法"><code>Bwt::InverseTransform</code>（方法）</h4>
+<pre><code class="language-cpp">static bool InverseTransform(const UInt8* input, SizeType size, UInt32 primaryIndex, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>由最后一列与 primary 索引还原原始字节。</p>
+<ul><li>参数 <code>input</code>：BWT 输出的最后一列。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>primaryIndex</code>：变换时得到的 primary 索引。</li><li>参数 <code>out</code>：输出原始数据，长度与输入相同。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：primary 越界必须拒绝：它会被当成 LF 链的起点，越界的起点不会立刻崩溃， 而是把整条链读成另一段合法但错误的置换，最终解出"长度正确、内容全错" 的数据——这类错误比崩溃难查得多。</li></ul>
+<h4 id="bwtcodec类型"><code>BwtCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class BwtCodec final {</code></pre>
+<p>BWT + MTF + 零游程 + Huffman 的分块压缩器。</p>
+<ul><li>说明：产物是自定义容器（魔数 XBWT），不与 bzip2 兼容：bzip2 的块头用位级编码、 码长表用两段 delta 编码，复刻它既不能带来互操作收益，又会让"两套格式各自 演化"的风险翻倍。这里的容器只求自洽、可校验、易审计。</li></ul>
+<h4 id="bwtcodecdefaultblocksize字段"><code>BwtCodec::DefaultBlockSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DefaultBlockSize = 256u * 1024u</code></pre>
+<p>默认块大小（256 KiB）。</p>
+<ul><li>说明：块越大，BWT 的上下文越长、压缩率越高，但排序缓冲按 16 字节/字节线性增长： 256 KiB 块约占 4 MiB，是"明显优于 DEFLATE"与"内存可控"之间的折中。 bzip2 用 900 KiB 是为了压过 gzip；本库更在意可预测的内存占用。</li></ul>
+<h4 id="bwtcodecbwtcodec方法"><code>BwtCodec::BwtCodec</code>（方法）</h4>
+<pre><code class="language-cpp">BwtCodec()</code></pre>
+<p>禁用实例化。</p>
+<h4 id="bwtcodeccompress方法"><code>BwtCodec::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>用默认块大小压缩。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="bwtcodeccompress方法"><code>BwtCodec::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType blockSize, String&amp; error)</code></pre>
+<p>按指定块大小压缩。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>blockSize</code>：每块的原始字节数，会被夹到 [MinBlockSize, MaxBlockSize]。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：每块独立选择"原样存储"或"BWT 编码"：小块（或高熵数据）用 BWT 时， 129 字节码长表 + 8 字节头往往比省下的字节还多，此时保留原样反而更小。 这个比较用的是精确字节数，不是启发式。</li></ul>
+<h4 id="bwtcodecdecompress方法"><code>BwtCodec::Decompress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decompress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>解压本压缩器产出的数据。</p>
+<ul><li>参数 <code>input</code>：压缩数据起点。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；失败时被清空。</li><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数，0 表示不限。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：每个块头声明的长度都会先与剩余上限、剩余输入比较，再决定是否分配； 一个声明 4 GiB 而实际只有 10 字节的输入不会让进程先申请 4 GiB 内存。</li></ul>
+<h4 id="bwtcodeclookslikebwt方法"><code>BwtCodec::LooksLikeBwt</code>（方法）</h4>
+<pre><code class="language-cpp">static bool LooksLikeBwt(const UInt8* data, SizeType size) noexcept</code></pre>
+<p>判断数据是否以本格式的魔数开头。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>size</code>：字节数。</li><li>返回：至少 4 字节且前 3 字节为 XBWT 魔数时返回 true。</li></ul>
+<h2 id="asl-compression-bwtstreamh">ASL/Compression/BwtStream.h</h2>
+<h4 id="bwtstreamencoder类型"><code>BwtStreamEncoder</code>（类型）</h4>
+<pre><code class="language-cpp">class BwtStreamEncoder final {</code></pre>
+<p>流式 BWT 压缩器。</p>
+<ul><li>说明：每攒满一个块就压缩并吐出，最后一块（可能为空）由 <code>Finish</code> 写出终止帧。 块越大压缩率越好，但排序缓冲按 16 字节/输入字节增长；默认 256 KiB 与 <code>BwtCodec::DefaultBlockSize</code> 一致。</li></ul>
+<h4 id="bwtstreamencoderdefaultblocksize字段"><code>BwtStreamEncoder::DefaultBlockSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DefaultBlockSize = BwtCodec::DefaultBlockSize</code></pre>
+<p>默认块大小。</p>
+<h4 id="bwtstreamencoderminblocksize字段"><code>BwtStreamEncoder::MinBlockSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MinBlockSize = 4096u</code></pre>
+<p>最小块大小（再小码长表开销占比过高）。</p>
+<h4 id="bwtstreamencoderbwtstreamencoder方法"><code>BwtStreamEncoder::BwtStreamEncoder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BwtStreamEncoder(SizeType blockSize = DefaultBlockSize) noexcept : blockSize_(blockSize &lt; MinBlockSize ? MinBlockSize : blockSize) , totalInput_(0) , finished_(false) , headerWritten_(false)</code></pre>
+<p>构造编码器。</p>
+<ul><li>参数 <code>blockSize</code>：目标块大小，小于最小值时按最小值处理。</li></ul>
+<h4 id="bwtstreamencoderwrite方法"><code>BwtStreamEncoder::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(const UInt8* data, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>写入一段原始数据，必要时压缩并吐出整块。</p>
+<ul><li>参数 <code>data</code>：输入数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="bwtstreamencoderflush方法"><code>BwtStreamEncoder::Flush</code>（方法）</h4>
+<pre><code class="language-cpp">bool Flush(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>把当前缓冲压成一块但不终结流。</p>
+<ul><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="bwtstreamencoderfinish方法"><code>BwtStreamEncoder::Finish</code>（方法）</h4>
+<pre><code class="language-cpp">bool Finish(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>写出最后一块与终止帧。</p>
+<ul><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：幂等；即使没有写入任何数据，也会产出完整的文件头和一个终止帧， 这样的流解压出空结果而不是"格式错误"。</li></ul>
+<h4 id="bwtstreamencodertotalinput方法"><code>BwtStreamEncoder::TotalInput</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TotalInput() const noexcept</code></pre>
+<p>累计输入字节数。</p>
+<h4 id="bwtstreamencoderisfinished方法"><code>BwtStreamEncoder::IsFinished</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFinished() const noexcept</code></pre>
+<p>是否已写出终止帧。</p>
+<h4 id="bwtstreamdecoder类型"><code>BwtStreamDecoder</code>（类型）</h4>
+<pre><code class="language-cpp">class BwtStreamDecoder final {</code></pre>
+<p>流式 BWT 解压器。</p>
+<ul><li>说明：输入按任意分片喂入。解析器先收 9 字节文件头，再按帧头声明的长度收齐一帧 （这一步必须整帧缓冲：BWT 的 Huffman 符号流需要随机访问），解完立即交付并 释放该帧缓冲。峰值内存约为"一帧压缩数据 + 一帧原始输出"。</li></ul>
+<h4 id="bwtstreamdecoderbwtstreamdecoder方法"><code>BwtStreamDecoder::BwtStreamDecoder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BwtStreamDecoder(SizeType maxOutputBytes = 0) noexcept : maxOutputBytes_(maxOutputBytes) , totalOutput_(0) , state_(State::Header) , need_(HeaderBytes) , finished_(false) , failed_(false)</code></pre>
+<p>构造解码器。</p>
+<ul><li>参数 <code>maxOutputBytes</code>：累计输出上限，0 表示不限。</li></ul>
+<h4 id="bwtstreamdecoderwrite方法"><code>BwtStreamDecoder::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(const UInt8* data, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>喂入压缩数据，并交付所有已完成的帧。</p>
+<ul><li>参数 <code>data</code>：输入分片。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：没有确定错误时返回 true。</li><li>说明：与 Deflate 一样，"数据还没到齐"不视为错误；调用方必须在没有更多数据时 调用 <code>Finish</code>，由它把未完成状态升级为截断错误。</li></ul>
+<h4 id="bwtstreamdecoderfinish方法"><code>BwtStreamDecoder::Finish</code>（方法）</h4>
+<pre><code class="language-cpp">bool Finish(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>声明输入结束。</p>
+<ul><li>参数 <code>out</code>：输出容器，剩余已完整帧被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：见到终止帧时返回 true。</li></ul>
+<h4 id="bwtstreamdecoderiscomplete方法"><code>BwtStreamDecoder::IsComplete</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsComplete() const noexcept</code></pre>
+<p>是否见到终止帧。</p>
+<h4 id="bwtstreamdecodertotaloutput方法"><code>BwtStreamDecoder::TotalOutput</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TotalOutput() const noexcept</code></pre>
+<p>累计交付字节数。</p>
+<h2 id="asl-compression-deflateh">ASL/Compression/Deflate.h</h2>
+<h4 id="deflatelevel类型"><code>DeflateLevel</code>（类型）</h4>
+<pre><code class="language-cpp">enum class DeflateLevel : UInt8 {</code></pre>
+<p>DEFLATE 的压缩等级；等级只影响编码器的搜索强度与块形式，不影响可解性。</p>
+<ul><li>说明：等级同时控制两件事：LZ77 哈希链的搜索深度，以及是否值得为每块建动态码表。 Store 完全不压缩；Fast 只探 16 步且只用固定码表（省下三次建树）；Default 探 64 步并在三种块形式里择优；Best 探 256 步并启用惰性匹配（下一个位置能 吃到更长匹配时先写一个字面量）。<code>DeflateLevel</code> 与 zlib 的 <code>Z_DEFAULT_COMPRESSION</code> 等档位没有数值对应关系，只是形状相似。</li></ul>
+<h4 id="store枚举值"><code>Store</code>（枚举值）</h4>
+<pre><code class="language-cpp">Store = 0</code></pre>
+<p>不压缩：每 65535 字节一个 stored 块，输出体积约为输入 + 5 字节/块。</p>
+<h4 id="fast枚举值"><code>Fast</code>（枚举值）</h4>
+<pre><code class="language-cpp">Fast = 1</code></pre>
+<p>快速：哈希链只探 16 步，适合热路径或已压缩数据。</p>
+<h4 id="default枚举值"><code>Default</code>（枚举值）</h4>
+<pre><code class="language-cpp">Default = 2</code></pre>
+<p>默认：哈希链探 64 步，在速度与压缩率之间取平衡。</p>
+<h4 id="best枚举值"><code>Best</code>（枚举值）</h4>
+<pre><code class="language-cpp">Best = 3</code></pre>
+<p>最佳：哈希链探 256 步，尽量榨干重复模式。</p>
+<h4 id="inflatestatus类型"><code>InflateStatus</code>（类型）</h4>
+<pre><code class="language-cpp">enum class InflateStatus : UInt8 {</code></pre>
+<p>逐块解压的结果，供增量解码器判断"该等更多输入"还是"数据真的坏了"。</p>
+<ul><li>说明：截断与损坏在块内部无法区分（两者都表现为"读到一半没有字节"），因此这里把 这类失败统一报成 <code>NeedMoreInput</code>，由调用方在输入明确结束时升级为错误。 只有"输出超过上限"这种与输入长度无关的失败才直接判 <code>Failed</code>。</li></ul>
+<h4 id="blockcomplete枚举值"><code>BlockComplete</code>（枚举值）</h4>
+<pre><code class="language-cpp">BlockComplete = 0</code></pre>
+<p>正好解完一个块，位流可以继续。</p>
+<h4 id="needmoreinput枚举值"><code>NeedMoreInput</code>（枚举值）</h4>
+<pre><code class="language-cpp">NeedMoreInput = 1</code></pre>
+<p>当前缓冲不足以解完这个块，需要更多输入。</p>
+<h4 id="failed枚举值"><code>Failed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Failed = 2</code></pre>
+<p>数据确实不可解（例如保留块类型、输出超限）。</p>
+<h4 id="reversebits方法"><code>ReverseBits</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 ReverseBits(UInt32 bits, UInt32 bitCount) noexcept</code></pre>
+<p>把 的低 位按位翻转。</p>
+<ul><li>参数 <code>bits</code>：待翻转的值，只用低位部分。</li><li>参数 <code>bitCount</code>：有效位数，0~32；为 0 时返回 0。</li><li>返回：翻转后的值，位宽不变。</li><li>说明：DEFLATE 的 Huffman 码按 MSB-first 定义，而位流是 LSB-first 追加，所以 写入前必须把码字翻过来。这里逐位循环而不是 64 位掩码技巧，因为码长最多 15 位、调用频率远低于解压路径，可读性更重要。</li></ul>
+<h4 id="windowsize字段"><code>WindowSize</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 WindowSize = 32768</code></pre>
+<p>LZ77 滑动窗口大小（32 KiB），同时也是最大回溯距离。</p>
+<h4 id="minmatchlength字段"><code>MinMatchLength</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MinMatchLength = 3</code></pre>
+<p>最小匹配长度；短于 3 的匹配不划算（长度码加距离码至少要 13 位）。</p>
+<h4 id="maxmatchlength字段"><code>MaxMatchLength</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MaxMatchLength = 258</code></pre>
+<p>最大匹配长度，由长度码 285 定义。</p>
+<h4 id="maxcodelength字段"><code>MaxCodeLength</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MaxCodeLength = 15</code></pre>
+<p>DEFLATE 允许的最大 Huffman 码长。</p>
+<h4 id="literalsymbolcount字段"><code>LiteralSymbolCount</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 LiteralSymbolCount = 288</code></pre>
+<p>字面量/长度符号上限，含 286、287 两个保留值。</p>
+<h4 id="distancesymbolcount字段"><code>DistanceSymbolCount</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 DistanceSymbolCount = 32</code></pre>
+<p>距离符号上限，含 30、31 两个保留值。</p>
+<h4 id="hashbucketcount字段"><code>HashBucketCount</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 HashBucketCount = 1u &lt;&lt; 15</code></pre>
+<p>哈希桶数量：2^15 个桶配 32 KiB 窗口，平均链长约 1。</p>
+<h4 id="maxstoredblock字段"><code>MaxStoredBlock</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MaxStoredBlock = 65535</code></pre>
+<p>stored 块单块能承载的最大字节数（LEN 是 16 位字段）。</p>
+<h4 id="maxblocktokens字段"><code>MaxBlockTokens</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 MaxBlockTokens = 16384</code></pre>
+<p>一个令牌块最多容纳多少个令牌。</p>
+<ul><li>说明：16384 是"频率统计收敛"和"表头开销占比"之间的折中：块越大，Huffman 表 越贴近整体分布、表头越摊薄，但一次编码要缓存的令牌也越多；16384 个令牌 最多占 64 KiB 内存，而表头只有几十字节，占比已经低于 0.1%。</li></ul>
+<h4 id="lengthbase字段"><code>LengthBase</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt16 LengthBase[29] = { 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258 }</code></pre>
+<p>长度码 257~285 的起始长度（RFC 1951 §3.2.5）。</p>
+<h4 id="lengthextrabits字段"><code>LengthExtraBits</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt8 LengthExtraBits[29] = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0 }</code></pre>
+<p>与 <code>LengthBase</code> 一一对应的附加位数；码 285 没有附加位。</p>
+<h4 id="distancebase字段"><code>DistanceBase</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt16 DistanceBase[30] = { 1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577 }</code></pre>
+<p>距离码 0~29 的起始距离（RFC 1951 §3.2.5）。</p>
+<h4 id="distanceextrabits字段"><code>DistanceExtraBits</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt8 DistanceExtraBits[30] = { 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13 }</code></pre>
+<p>与 <code>DistanceBase</code> 一一对应的附加位数，最大 13（覆盖到 32768）。</p>
+<h4 id="codelengthorder字段"><code>CodeLengthOrder</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt8 CodeLengthOrder[19] = { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 }</code></pre>
+<p>码长码（0~18）在 dynamic 块头里的传输顺序（RFC 1951 §3.2.7）。 不是自然序；HCLEN 只给出前缀若干项，剩余项按 0 处理。</p>
+<h4 id="lengthcodeindex方法"><code>LengthCodeIndex</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 LengthCodeIndex(UInt32 length) noexcept</code></pre>
+<p>按长度查长度码下标（0 对应符号 257，28 对应 285）。</p>
+<ul><li>参数 <code>length</code>：匹配长度，约定范围 3~258。</li><li>返回：长度码下标；从大到小找第一个 <code>base &lt;= length</code> 的码， 保证 258 归到码 285 而不是码 284 的附加区间。</li></ul>
+<h4 id="distancecodeindex方法"><code>DistanceCodeIndex</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 DistanceCodeIndex(UInt32 distance) noexcept</code></pre>
+<p>按距离查距离码（0~29）。</p>
+<ul><li>参数 <code>distance</code>：回溯距离，约定范围 1~32768。</li><li>返回：覆盖该距离的距离码；同样从大到小查找，避免边界值落到低一档。</li></ul>
+<h4 id="fillfixedliterallengths方法"><code>FillFixedLiteralLengths</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FillFixedLiteralLengths(UInt8 (&amp;lengths)[LiteralSymbolCount]) noexcept</code></pre>
+<p>固定 Huffman 块的字面量/长度码长表（RFC 1951 §3.2.6）。</p>
+<ul><li>参数 <code>lengths</code>：输出数组，长度必须是 288。</li><li>说明：0~143 用 8 位、144~255 用 9 位、256~279 用 7 位、280~287 用 8 位。 这组码长满足 Kraft 等式（1/4 + 1/2 + 1/4 = 1），因此用通用规范 Huffman 构造即可得到与 RFC 完全一致的码字，不必手抄码表——手抄错一位就会得到 "看起来合理但永远对不上"的静默错误。</li></ul>
+<h4 id="hash3方法"><code>Hash3</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 Hash3(const UInt8* data) noexcept</code></pre>
+<p>三字节乘法散列，取乘积高位使 2^15 个桶近似均匀。</p>
+<ul><li>参数 <code>data</code>：指向至少 3 个可读字节的起点。</li><li>返回：0 ~ <code>HashBucketCount - 1</code> 之间的桶下标。</li><li>说明：先拼成 24 位再乘黄金比例常数：乘法把低位的规律性推到高位，取高位就能 避开"ASCII 文本低位分布极偏"的问题。这里不做滚动更新，因为一次性压缩 不需要 zlib 那种逐字节递推的省算力技巧。</li></ul>
+<h4 id="chainlimit方法"><code>ChainLimit</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt32 ChainLimit(DeflateLevel level) noexcept</code></pre>
+<p>把压缩等级映射为哈希链的最大搜索深度。</p>
+<ul><li>参数 <code>level</code>：压缩等级。</li><li>返回：每步最多比较多少个候选位置；Store 返回 0（不做匹配搜索）。</li><li>说明：等级除了决定这里的搜索深度，还决定是否启用动态码表与惰性匹配（见 <code>CompressBlocks</code>）。Best 用 256 步已覆盖绝大多数重复模式，再深 收益递减而耗时线性上升。</li></ul>
+<h4 id="bitwriter类型"><code>BitWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class BitWriter final {</code></pre>
+<p>DEFLATE 位流写入器：把位按 LSB-first 追加到 <code>Collections::List&lt;UInt8&gt;</code>。</p>
+<ul><li>说明：内部维护一个 64 位累加器与 0~7 的位计数，写满 8 位就吐一个字节。因为单次 最多写 32 位，累加器最多用到 7 + 32 = 39 位，UInt64 足够，不会溢出。 对象只持有目标容器的引用（不拥有），生命周期由调用方保证；容器扩容不影响 正确性，因为每次都通过引用重新取指针。</li></ul>
+<h4 id="bitwriterbitwriter方法"><code>BitWriter::BitWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BitWriter(Collections::List&lt;UInt8&gt;&amp; output) noexcept : target(&amp;output) , buffer(0) , bufferedBits(0)</code></pre>
+<p>绑定输出容器；已有内容会被保留，新字节追加在末尾。</p>
+<ul><li>参数 <code>output</code>：接收位流的容器，必须以引用形式活得比本对象长。</li></ul>
+<h4 id="bitwriterwritebits方法"><code>BitWriter::WriteBits</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBits(UInt32 value, UInt32 bitCount)</code></pre>
+<p>写入不超过 32 位的字段，低位先出。</p>
+<ul><li>参数 <code>value</code>：待写入的值；高于 的位被忽略。</li><li>参数 <code>bitCount</code>：要写多少位，0 表示不写；大于 32 时按 32 处理。</li><li>说明：这里刻意不检查"写的是否超出容器容量"——输出是内存容器，容量由 List 自行增长；真正的错误只可能来自分配失败，那属于 List 的异常范围。</li></ul>
+<h4 id="bitwriterwritehuffmancode方法"><code>BitWriter::WriteHuffmanCode</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteHuffmanCode(UInt32 code, UInt32 bitCount)</code></pre>
+<p>写入一个 Huffman 码：先按 MSB-first 取码，翻转后再按 LSB-first 写入。</p>
+<ul><li>参数 <code>code</code>：规范码，按 RFC 表里的 MSB-first 形式给出。</li><li>参数 <code>bitCount</code>：码长，1~15。</li><li>说明：这是全文件唯一需要"反转位序"的地方。漏掉这一步时压缩端与解压端都是 自己写的会互相抵消（自测能过），但与真实 zlib 数据一交叉就立刻失败， 所以单独抽成有名字的函数而不是让调用方自己拼。</li></ul>
+<h4 id="bitwriterwritealignedbyte方法"><code>BitWriter::WriteAlignedByte</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteAlignedByte(UInt8 value)</code></pre>
+<p>补齐到字节边界后再写一个整字节。</p>
+<ul><li>参数 <code>value</code>：要写入的字节。</li><li>说明：stored 块头之后的数据区必须是字节对齐的，这个入口把"补零 + 写字节"合成一步。</li></ul>
+<h4 id="bitwriterwritealignedbytes方法"><code>BitWriter::WriteAlignedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteAlignedBytes(const UInt8* data, SizeType size)</code></pre>
+<p>补齐到字节边界后追加一段连续字节。</p>
+<ul><li>参数 <code>data</code>：源数据； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>说明：stored 块的数据区走这里：一次 PushRange 比逐字节 PushBack 快，且 不会在补充字节与数据之间插进多余的分支。</li></ul>
+<h4 id="bitwritertakeremainder方法"><code>BitWriter::TakeRemainder</code>（方法）</h4>
+<pre><code class="language-cpp">void TakeRemainder(UInt32&amp; bits, UInt32&amp; count) const noexcept</code></pre>
+<p>取出尚未落地的缓冲位（0~7 位），用于跨调用保持位连续性。</p>
+<ul><li>参数 <code>bits</code>：输出位值，低位对齐。</li><li>参数 <code>count</code>：输出位数，0~7。</li><li>说明：DEFLATE 的块之间没有"对齐标记"，因此把流切成多段写入时，上一段末尾的 不完整字节必须由下一段接着写。丢掉这几位（或者当成填充补零）会让下一块 的块头错位，解压端读到的就是垃圾——这正是"分段压缩能在自家解压器上跑通、 交给 zlib 就报 LEN/NLEN 不匹配"的根因。</li></ul>
+<h4 id="bitwriterseedremainder方法"><code>BitWriter::SeedRemainder</code>（方法）</h4>
+<pre><code class="language-cpp">void SeedRemainder(UInt32 bits, UInt32 count) noexcept</code></pre>
+<p>用上一段遗留的缓冲位初始化写入器。</p>
+<ul><li>参数 <code>bits</code>：遗留位值。</li><li>参数 <code>count</code>：遗留位数，必须小于 8。</li></ul>
+<h4 id="bitwriteraligntobyte方法"><code>BitWriter::AlignToByte</code>（方法）</h4>
+<pre><code class="language-cpp">void AlignToByte() noexcept</code></pre>
+<p>把当前位缓冲的剩余高位补零后落成一个字节；已在边界上则什么都不做。</p>
+<ul><li>说明：补零是 RFC 1951 对 stored 块的要求（"skip any remaining bits in current partially used byte"）。丢弃未满字节里已写入的位是安全的：那里只可能是 本块最后几个字段的填充。</li></ul>
+<h4 id="bitwriterbitposition方法"><code>BitWriter::BitPosition</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 BitPosition() const noexcept</code></pre>
+<p>从流开始算起已经写出的总位数（含尚未落地的缓冲位）。</p>
+<ul><li>返回：位数，等于 <code>ByteCount() * 8 + 缓冲位数</code>。</li></ul>
+<h4 id="bitwriterbytecount方法"><code>BitWriter::ByteCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ByteCount() const noexcept</code></pre>
+<p>已经落地到容器的整字节数；用于在 stored 块里回填 LEN/NLEN。</p>
+<ul><li>返回：容器当前长度，不含尚未凑满一字节的缓冲位。</li></ul>
+<h4 id="bitreader类型"><code>BitReader</code>（类型）</h4>
+<pre><code class="language-cpp">class BitReader final {</code></pre>
+<p>DEFLATE 位流读取器：按 LSB-first 从只读缓冲取位，越界一律返回 false。</p>
+<ul><li>说明：读取失败时<strong>不推进</strong>读指针：调用方在判断失败后可以直接放弃，也可以换一种 解释重试，不会因为"读了一半"而错位。这一点对"截断输入必须干净地失败" 很关键——如果越界时推进了指针，后续错误信息就会指向错误的偏移。</li></ul>
+<h4 id="bitreaderbitreader方法"><code>BitReader::BitReader</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BitReader(const UInt8* data, SizeType size) noexcept : source(data) , byteLength(size) , bitOffset(0)</code></pre>
+<p>绑定一段只读字节。</p>
+<ul><li>参数 <code>data</code>：数据起点； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数，读取位置以位为单位从这里推导。</li></ul>
+<h4 id="bitreaderreadbits方法"><code>BitReader::ReadBits</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadBits(UInt32 bitCount, UInt32&amp; out)</code></pre>
+<p>读若干位，LSB-first 组装到 的低位。</p>
+<ul><li>参数 <code>bitCount</code>：要读的位数，1~32。</li><li>参数 <code>out</code>：输出值，高位补 0；失败时被置 0。</li><li>返回：剩余位不足或参数非法时返回 false，且读指针不动。</li><li>说明：位序不能换：DEFLATE 的字段是"最低位先出现在流里"，所以第 i 个读到的位 要放到结果的第 i 位，而不是左移累加。</li></ul>
+<h4 id="bitreaderreadalignedbyte方法"><code>BitReader::ReadAlignedByte</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadAlignedByte(UInt8&amp; out)</code></pre>
+<p>先对齐到字节边界，再读一个整字节。</p>
+<ul><li>参数 <code>out</code>：输出字节；失败时被置 0。</li><li>返回：对齐后仍有完整字节时返回 true。</li><li>说明：对齐会丢弃当前字节里剩余的填充位。RFC 1951 允许这些位是任意值，所以 "跳过"而不是"校验为零"才是正确行为。</li></ul>
+<h4 id="bitreaderreadalignedbytes方法"><code>BitReader::ReadAlignedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadAlignedBytes(UInt8* destination, SizeType byteCount)</code></pre>
+<p>先对齐到字节边界，再读一段连续字节。</p>
+<ul><li>参数 <code>destination</code>：目标缓冲，必须能容纳 字节。</li><li>参数 <code>byteCount</code>：字节数；0 时直接成功。</li><li>返回：剩余不足时返回 false，且不写目标缓冲、不推进读指针。</li><li>说明：stored 块的数据区走这条路径：一次 memcpy 比逐字节读快得多，也保证原子性。</li></ul>
+<h4 id="bitreaderaligntobyte方法"><code>BitReader::AlignToByte</code>（方法）</h4>
+<pre><code class="language-cpp">void AlignToByte() noexcept</code></pre>
+<p>把读位置推到下一个字节边界，丢弃本字节剩余的填充位。</p>
+<h4 id="bitreaderhasbits方法"><code>BitReader::HasBits</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasBits() const noexcept</code></pre>
+<p>是否还有未消费的位。</p>
+<ul><li>返回：读位置严格小于总位数时为 true。</li></ul>
+<h4 id="bitreaderbitposition方法"><code>BitReader::BitPosition</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 BitPosition() const noexcept</code></pre>
+<p>从流起点算起已消费的位数。</p>
+<ul><li>返回：位偏移；可用于错误信息里定位出错位置。</li></ul>
+<h4 id="bitreaderseekbits方法"><code>BitReader::SeekBits</code>（方法）</h4>
+<pre><code class="language-cpp">bool SeekBits(UInt64 offset) noexcept</code></pre>
+<p>把读位置直接设到指定的位偏移。</p>
+<ul><li>参数 <code>offset</code>：目标位偏移。</li><li>返回：偏移不超过总位数时返回 true 并生效；越界时返回 false 且不改动位置。</li><li>说明：给"可恢复解压"用：增量解码器在每个块结束时记下位偏移，下一批数据到达后 从该偏移继续，而不是从头重扫整个流。允许偏移停在非字节边界上——块与块 之间本来就没有对齐要求。</li></ul>
+<h4 id="checksums类型"><code>Checksums</code>（类型）</h4>
+<pre><code class="language-cpp">class Checksums final {</code></pre>
+<p>DEFLATE 相关的两种校验：Adler-32（zlib 容器）与 CRC-32（gzip 容器）。</p>
+<ul><li>说明：两者都提供 seed 形参以支持分片累计：把上一次的返回值传回去即可，等价于对 拼接后的整段数据算一次。</li></ul>
+<h4 id="checksumschecksums方法"><code>Checksums::Checksums</code>（方法）</h4>
+<pre><code class="language-cpp">Checksums()</code></pre>
+<p>禁用实例化：只有静态函数，没有状态。</p>
+<h4 id="checksumsadler32方法"><code>Checksums::Adler32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Adler32(const UInt8* data, SizeType size, UInt32 seed = 1) noexcept</code></pre>
+<p>计算 RFC 1950 定义的 Adler-32。</p>
+<ul><li>参数 <code>data</code>：数据起点； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>seed</code>：上一次的结果；首次调用传 1（这也是空数据的校验值）。</li><li>返回：32 位校验值，高 16 位是 B、低 16 位是 A。</li><li>说明：模数是 65521（小于 2^16 的最大素数）。为了不做除法，每 5552 字节才取一次 模：5552 是使 B 在累加过程中不会溢出 UInt32 的最大块长（255<em>n</em>(n+1)/2 与 65521*(n+1) 都小于 2^32-1）。超过这个块长就必须中途归约，否则会静默溢出。</li></ul>
+<h4 id="checksumscrc32方法"><code>Checksums::Crc32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32(const UInt8* data, SizeType size, UInt32 seed = 0)</code></pre>
+<p>计算 CRC-32/ISO-HDLC（即 gzip、PNG、ZIP 用的那种）。</p>
+<ul><li>参数 <code>data</code>：数据起点； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>seed</code>：上一次的结果；首次调用传 0（与 zlib 的 crc32(0, ...) 一致）。</li><li>返回：32 位校验值。</li><li>说明：直接复用 <code>Cryptography::Crc</code>：它已经按 CRC RevEng 目录实现了 CRC-32/ISO-HDLC（poly 0x04C11DB7、init/xorout 全 1、refin/refout 为真， check 值 0xCBF43926），再造一张 256 项表只会多一份手抄风险。 关键映射是 <code>init = ReverseBits32(seed) ^ 0xFFFFFFFF</code>，不是 <code>seed ^ 0xFFFFFFFF</code>：<code>Crc::Compute</code> 的引擎是 MSB-first，输出时会 做一次 <code>ReflectOut</code>（32 位全翻转）再异或；而 crc32 的 seed 语义是 "上一段已经翻转、已经异或过的最终值"。把最终值直接当寄存器初值，等于把 上一次的输出又翻转了一遍。seed=0 时两种写法恰好重合（0 翻转仍是 0， 异或全 1 后是 0xFFFFFFFF），所以单段调用永远看不出问题——分片累计 （例如流式 gzip 的 CRC）才会静默算出错误值。</li></ul>
+<h4 id="huffmancode类型"><code>HuffmanCode</code>（类型）</h4>
+<pre><code class="language-cpp">struct HuffmanCode final {</code></pre>
+<p>规范 Huffman 码表（RFC 1951 §3.2.2），用于 fixed/dynamic 两族码表。</p>
+<ul><li>说明：只保存"码长到符号"的规范排布，不展开成大查找表：DEFLATE 的码表最多 288 个 符号、码长 15，逐位解码已经足够快，而查表会把对象撑到几十 KB，放在栈上很危险。 每个对象约 1.5 KB，仍建议不要一次建太多份。</li></ul>
+<h4 id="huffmancodebuild方法"><code>HuffmanCode::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Build(const UInt8* lengths, SizeType symbolCount, HuffmanCode&amp; out, String&amp; error)</code></pre>
+<p>由码长表构造规范码表。</p>
+<ul><li>参数 <code>lengths</code>：每个符号的码长，0 表示该符号不使用。</li><li>参数 <code>symbolCount</code>：符号个数，最多 288。</li><li>参数 <code>out</code>：输出码表；失败时保持无效状态（<code>IsValid</code> 为 false）。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：码表合法时返回 true。</li><li>说明：拒绝三种非法输入，这是安全解码的前提： 1. 超额订阅（over-subscribed）：Kraft 和大于 1，即出现"两个不同符号共享 同一码字前缀"的矛盾，任何解码都会产生歧义，必须报错而不是随便挑一个； 2. 完全不完整：所有码长都为 0，没有可解码的符号； 3. 一般意义的不完整（Kraft 和小于 1）。这里唯一放行的特例是"只有一个 符号且码长为 1"——RFC 1951 §3.2.7 明确说只用一个距离码时就该这样编码， 剩下那个码字永远不出现，属于合法的 incomplete code。其它不完整码表在 zlib 里同样被拒绝，放行会让损坏数据被解成看似合理的垃圾。</li></ul>
+<h4 id="huffmancodeencode方法"><code>HuffmanCode::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">bool Encode(UInt32 symbol, UInt32&amp; bits, UInt32&amp; bitCount) const noexcept</code></pre>
+<p>把 编码为规范码。</p>
+<ul><li>参数 <code>symbol</code>：符号值，必须小于构造时的符号个数且码长非 0。</li><li>参数 <code>bits</code>：输出码字，<strong>MSB-first</strong>，调用方需先翻转再交给 BitWriter。</li><li>参数 <code>bitCount</code>：输出码长。</li><li>返回：符号可用时返回 true；未构造、越界或该符号码长为 0 时返回 false。</li><li>说明：这里坚持返回 MSB-first 的规范码而不是直接反转：解码端与编码端的对称性 更容易验证，也让"到底哪一层负责翻转"只有一个明确答案（BitWriter 的 WriteHuffmanCode）。</li></ul>
+<h4 id="huffmancodedecode方法"><code>HuffmanCode::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">bool Decode(BitReader&amp; reader, UInt32&amp; symbol) const</code></pre>
+<p>从位流解码一个符号。</p>
+<ul><li>参数 <code>reader</code>：位流读取器，读到一半失败时其位置可能已前移。</li><li>参数 <code>symbol</code>：输出符号。</li><li>返回：读到的码字属于本表时返回 true；位流耗尽或码字未定义时返回 false。</li><li>说明：采用规范解码（与 zlib 的 puff 相同）：逐位读入并左移进累积码，每加一位就 判断该长度下的码字区间 [first, first + count) 是否命中。命中时按"小于该 长度的码字数"换算符号下标。这正好抵消了编码端的位序反转：位流按发送顺序 逐位到达，累积码自然回到 MSB-first 的数值。 与查表法相比它省内存但慢一些；码长上限 15，最坏每符号 15 次一位读。</li></ul>
+<h4 id="huffmancodeisvalid方法"><code>HuffmanCode::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>码表是否可用于编解码。</p>
+<ul><li>返回：成功通过 <code>Build</code> 后为 true。</li></ul>
+<h4 id="huffmancodesymbolcount方法"><code>HuffmanCode::SymbolCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SymbolCount() const noexcept</code></pre>
+<p>实际拥有码字的符号个数（码长非 0 的数量）。</p>
+<ul><li>返回：0 ~ 288；未构造时为 0。注意它可能小于构造时传入的符号个数， 因为一列全 0 的码长表示"该符号不使用"。</li></ul>
+<h4 id="huffmancodemaxbitlength方法"><code>HuffmanCode::MaxBitLength</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 MaxBitLength() const noexcept</code></pre>
+<p>本表的最大码长。</p>
+<ul><li>返回：1 ~ 15；未构造时为 0。</li><li>说明：dynamic 块头里码长码的最大长度也必须落入 15，越界要在读之前就拒绝。</li></ul>
+<h4 id="huffmancodereversebits方法"><code>HuffmanCode::ReverseBits</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ReverseBits(UInt32 bits, UInt32 bitCount) noexcept</code></pre>
+<p>把 MSB-first 的规范码翻转为 DEFLATE 位流所需的 LSB-first 值。</p>
+<ul><li>参数 <code>bits</code>：规范码。</li><li>参数 <code>bitCount</code>：码长。</li><li>返回：可直接交给 <code>BitWriter::WriteBits</code> 的值。</li><li>说明：对外暴露是为了让调用方（含测试）能显式验证位序，而不必依赖内部细节。</li></ul>
+<h4 id="deflate类型"><code>Deflate</code>（类型）</h4>
+<pre><code class="language-cpp">class Deflate final {</code></pre>
+<p>RFC 1951 原始 DEFLATE 流的压缩与解压。</p>
+<ul><li>说明：压缩端先做 LZ77（32 KiB 窗口 + 3 字节哈希链），再把令牌按块编码成 stored / 固定 Huffman / 动态 Huffman 中位数最少的一种；解压端是完整的三种 块类型解码器。两端共享同一套长度/距离表，避免"编码用一张表、解码用另一张表" 这类只有交叉测试才能发现的错位。</li></ul>
+<h4 id="deflatecompress方法"><code>Deflate::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, DeflateLevel level, String&amp; error)</code></pre>
+<p>把一段内存压缩为原始 DEFLATE 位流（无 zlib 头、无校验尾）。</p>
+<ul><li>参数 <code>input</code>：输入数据； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>参数 <code>out</code>：输出容器；成功时被清空并填成完整位流，失败时内容未定义。</li><li>参数 <code>level</code>：压缩等级；<code>Store</code> 产出 stored 块，其余产出 fixed 块。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li><li>说明：单块输出：整个输入放在一个 BFINAL=1 的块里，不会切成多块（stored 例外， 受 16 位 LEN 限制必须每 65535 字节一块）。超过 2 GiB 的输入无法用 Int32 表示哈希链位置，自动退回 stored，保证不会因为位置回绕而产生错误匹配。</li></ul>
+<h4 id="deflatecompress方法"><code>Deflate::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>省略压缩等级的版本，等价于传 <code>DeflateLevel::Default</code>。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：输入字节数。</li><li>参数 <code>out</code>：输出容器。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li><li>说明：用重载而不是默认实参，是因为 排在 level 之后， C++ 不允许"非尾部形参带默认值"；拆成两个入口既保留了 <code>Compress(in, n, out, error)</code> 的写法，也不必给引用形参造一个哑对象。</li></ul>
+<h4 id="deflatecompresswithdictionary方法"><code>Deflate::CompressWithDictionary</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CompressWithDictionary(const UInt8* dictionary, SizeType dictionarySize, const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, DeflateLevel level, String&amp; error)</code></pre>
+<p>用预设字典压缩：解压时必须提供同一份字典。</p>
+<ul><li>参数 <code>dictionary</code>：字典字节；nullptr 表示无字典。</li><li>参数 <code>dictionarySize</code>：字典字节数，只有最后 32768 字节有效。</li><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>level</code>：压缩等级。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li><li>说明：典型用途是 HTTP 的 <code>deflate-dict</code> 与 RFC 1950 的 FDICT：双方事先约定 一段"领域字典"（例如一组常见 JSON 键名），短消息的重复内容就能直接命中 字典而不必自带。字典本身不进入压缩产物，因此字典选得越贴合数据， 收益越大；选错则连表头开销都收不回来。</li></ul>
+<h4 id="deflatedecompress方法"><code>Deflate::Decompress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decompress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>解压原始 DEFLATE 位流。</p>
+<ul><li>参数 <code>input</code>：位流起点； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：位流字节数。</li><li>参数 <code>out</code>：输出容器；成功时被清空并填成解压结果。</li><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数，0 表示不限。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：解压成功返回 true。</li><li>说明：是防解压炸弹的唯一闸门：DEFLATE 的压缩比 理论上没有上限（几百字节可膨胀成几 GB），因此在没有显式上限时本函数会 按流内容持续增长内存。处理不可信输入时务必给一个业务上合理的上界 （例如"不超过 HTTP 请求声明的长度"）。 中途失败时 被清空，避免调用方误用半截数据。</li></ul>
+<h4 id="deflatedecompresswithconsumed方法"><code>Deflate::DecompressWithConsumed</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecompressWithConsumed(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, SizeType&amp; consumed, String&amp; error)</code></pre>
+<p>解压原始 DEFLATE 位流，并报告它占用了多少字节输入。</p>
+<ul><li>参数 <code>input</code>：位流起点； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：位流字节数。</li><li>参数 <code>out</code>：输出容器；成功时被清空并填成解压结果。</li><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数，0 表示不限。</li><li>参数 <code>consumed</code>：成功时为位流占用的整字节数（末字节按向上取整）， 失败时为 0。用于在同一段输入里继续解析后续结构（gzip 的 CRC/ISIZE、 多成员拼接等）。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：解压成功返回 true。</li><li>说明：DEFLATE 流本身以位为单位结束，最后一个字节里通常还剩若干填充位。容器格式 （gzip、zlib）的尾部总在下一字节边界上，因此这里按 <code>ceil(bits/8)</code> 汇报占用长度，而不是精确的位数——调用方拿到的游标可以直接用于后续 定长字段的读取。 不检查"位流之后还有没有多余字节"：拼接多个 DEFLATE 流是合法用法， 判定尾部内容属于谁由容器层负责。</li></ul>
+<h4 id="deflatedecompresswithdictionary方法"><code>Deflate::DecompressWithDictionary</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecompressWithDictionary(const UInt8* dictionary, SizeType dictionarySize, const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>用预设字典解压原始 DEFLATE 位流。</p>
+<ul><li>参数 <code>dictionary</code>：字典字节；必须与压缩端使用的完全一致。</li><li>参数 <code>dictionarySize</code>：字典字节数，只有最后 32768 字节参与回溯。</li><li>参数 <code>input</code>：位流起点。</li><li>参数 <code>size</code>：位流字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数，0 表示不限。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：解压成功返回 true。</li><li>说明：字典被当作"流开始之前已经输出过的字节"参与回溯，但不计入输出、也不占用 ：上限针对的是真正交付给调用方的数据。 字典不匹配不会立刻暴露成"距离越界"——大多数情况下会解出一段长度正确、 内容错误的数据，因此容器层（RFC 1950 的 DICTID）才用 Adler-32 提前校验。</li></ul>
+<h4 id="deflateinflateoneblock方法"><code>Deflate::InflateOneBlock</code>（方法）</h4>
+<pre><code class="language-cpp">static InflateStatus InflateOneBlock(const UInt8* input, SizeType size, UInt64 startBit, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, const UInt8* dictionary, SizeType dictionarySize, bool&amp; finished, UInt64&amp; endBit, String&amp; error, bool enforceOutputLimit = false)</code></pre>
+<p>从指定位偏移开始，只解一个 DEFLATE 块并报告块结束位置。</p>
+<ul><li>参数 <code>input</code>：位流缓冲。</li><li>参数 <code>size</code>：缓冲字节数。</li><li>参数 <code>startBit</code>：本块起始位偏移（可以停在字节中间）。</li><li>参数 <code>out</code>：输出容器；本块解出的字节被追加。</li><li>参数 <code>maxOutputBytes</code>：本块允许写入的最大字节数，0 表示不限。</li><li>参数 <code>dictionary</code>：回溯字典，可空。</li><li>参数 <code>dictionarySize</code>：字典字节数。</li><li>参数 <code>finished</code>：输出本块是否为 BFINAL 块。</li><li>参数 <code>endBit</code>：输出本块结束后的位偏移（仅 <code>BlockComplete</code> 时有效）。</li><li>参数 <code>error</code>：失败或需要更多输入时的原因。</li><li>返回：块完成 / 需要更多输入 / 数据不可解。</li><li>说明：这是增量解压的积木：调用方持有一段缓冲与一个"块边界"位偏移，反复调用本函数 推进。返回 <code>NeedMoreInput</code> 时 里可能已有本块的 部分输出（函数无法在块中间回滚），调用方应丢弃这一段的增量、保留位偏移 不变，等新数据到了再重试同一个块。 之所以按块而不是按"每条指令"切分，是因为块内状态（Huffman 表、窗口）在 块边界上可以完整重建，不需要把解码器写成显式状态机。</li></ul>
+<h4 id="deflatedecompressto方法"><code>Deflate::DecompressTo</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecompressTo(const UInt8* input, SizeType size, UInt8* output, SizeType outputCapacity, SizeType&amp; written, String&amp; error)</code></pre>
+<p>把原始 DEFLATE 位流解压到调用方预分配的定长缓冲。</p>
+<ul><li>参数 <code>input</code>：位流起点。</li><li>参数 <code>size</code>：位流字节数。</li><li>参数 <code>output</code>：目标缓冲，容量由 给出。</li><li>参数 <code>outputCapacity</code>：目标缓冲容量；0 时只接受空结果。</li><li>参数 <code>written</code>：实际写出的字节数；失败时为 0。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：解压成功且完全装进目标缓冲时返回 true。</li><li>说明：适用于"已知原始大小"的场景（例如 zlib 头里没有长度、但协议另有声明）： 一次分配到位，避免 List 反复扩容与最后的大块拷贝。 缓冲不足时返回 false 而不是部分成功——部分结果对调用方没有意义，且会让 "写出去的长度"与"实际内容"不一致。</li></ul>
+<h4 id="zlib类型"><code>Zlib</code>（类型）</h4>
+<pre><code class="language-cpp">class Zlib final {</code></pre>
+<p>RFC 1950 zlib 容器：2 字节头 + DEFLATE 数据 + 大端 Adler-32。</p>
+<ul><li>说明：与 <code>Deflate</code> 的差别只在包装：头部携带压缩等级提示与窗口大小，尾部带 完整性校验。解压时<strong>必须</strong>校验 Adler-32，否则截断/篡改的数据会被当成成功。</li></ul>
+<h4 id="zlibcompress方法"><code>Zlib::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, DeflateLevel level, String&amp; error)</code></pre>
+<p>压缩为 zlib 流。</p>
+<ul><li>参数 <code>input</code>：输入数据； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写为完整 zlib 流。</li><li>参数 <code>level</code>：压缩等级，决定 <code>FLEVEL</code> 提示位与 DEFLATE 块类型。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li><li>说明：头部第二字节按 RFC 1950 §2.2 选择：Store/Fast 用 0x01（FLEVEL=0，最快）、 Default 用 0x9C（FLEVEL=2）、Best 用 0xDA（FLEVEL=3）。三者都满足 (0x78*256 + FLG) % 31 == 0 的 FCHECK 约定，因此任意解压器都能直接接受。 FLEVEL 只是给解压端的性能提示，不参与解码决策。</li></ul>
+<h4 id="zlibcompress方法"><code>Zlib::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>省略压缩等级的版本，等价于传 <code>DeflateLevel::Default</code>。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：输入字节数。</li><li>参数 <code>out</code>：输出容器；成功时为完整 zlib 流。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li><li>说明：同 <code>Deflate::Compress</code>：error 位于 level 之后，无法用默认实参表达， 因此提供 4 参重载。默认档位是 Default，头部相应写 0x789C。</li></ul>
+<h4 id="zlibcompresswithdictionary方法"><code>Zlib::CompressWithDictionary</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CompressWithDictionary(const UInt8* dictionary, SizeType dictionarySize, const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, DeflateLevel level, String&amp; error)</code></pre>
+<p>用预设字典压缩为带 FDICT 的 zlib 流。</p>
+<ul><li>参数 <code>dictionary</code>：字典字节；nullptr 表示无字典（退化为普通压缩）。</li><li>参数 <code>dictionarySize</code>：字典字节数，只有最后 32768 字节参与匹配。</li><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写为完整 zlib 流。</li><li>参数 <code>level</code>：压缩等级。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li><li>说明：FDICT 置位后头部多出 4 字节 DICTID（字典的 Adler-32，大端），解压端必须 提供同一份字典才能解。DICTID 的作用不是安全校验，而是把"字典选错了" 这种必然导致数据错乱的情况提前暴露成明确的错误——否则解出来的是长度 正确、内容全错的字节，排查成本极高。</li></ul>
+<h4 id="zlibdecompresswithdictionary方法"><code>Zlib::DecompressWithDictionary</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecompressWithDictionary(const UInt8* dictionary, SizeType dictionarySize, const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>用预设字典解压 zlib 流（支持 FDICT，也接受未置位 FDICT 的普通流）。</p>
+<ul><li>参数 <code>dictionary</code>：字典字节；流里声明了 FDICT 时必须提供。</li><li>参数 <code>dictionarySize</code>：字典字节数。</li><li>参数 <code>input</code>：zlib 流起点。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数，0 表示不限。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：解压并校验通过时返回 true。</li><li>说明：流未声明 FDICT 时忽略字典、等价于普通 <code>Decompress</code>：同一个服务端可能 对"短消息用字典、长消息不用"两种请求都返回 <code>Content-Encoding: deflate</code>， 客户端不该为此准备两条解压路径。 声明了 FDICT 却没有提供字典、或 DICTID 不匹配，都返回明确错误而不是尝试 硬解——后者只会产出错乱数据。</li></ul>
+<h4 id="zlibdecompress方法"><code>Zlib::Decompress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decompress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>解压 zlib 流并校验 Adler-32。</p>
+<ul><li>参数 <code>input</code>：zlib 流起点。</li><li>参数 <code>size</code>：字节数，至少 6（2 字节头 + 4 字节校验）。</li><li>参数 <code>out</code>：输出容器；成功时被覆写为解压结果。</li><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数，0 表示不限。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：头部合法、DEFLATE 数据可解且校验一致时返回 true。</li><li>说明：校验失败时 被清空：内容虽然"解出来了"，但已被证明 不可信，交付给调用方只会让问题延后到更难排查的地方。 尾部 4 字节不参与 DEFLATE 解码（BitReader 只覆盖 [2, size-4)），因此末尾 有额外附加数据时会被忽略，这与 zlib 的宽容行为一致。</li></ul>
+<h4 id="zlibvalidateheader方法"><code>Zlib::ValidateHeader</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ValidateHeader(const UInt8* data, SizeType size, String&amp; error)</code></pre>
+<p>只校验 2 字节 zlib 头，用于在完整解压前快速判别与诊断。</p>
+<ul><li>参数 <code>data</code>：流起点。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>error</code>：不合法时的具体原因；合法时被清空。</li><li>返回：头部可被本实现解压时返回 true。</li><li>说明：依次检查：CM 必须是 8（DEFLATE）、CINFO 不得大于 7（窗口不超过 32 KiB）、 (CMF*256 + FLG) 必须被 31 整除（FCHECK）、FDICT 必须为 0（本实现不支持 预置字典，若置位则数据无法在缺少字典时解出，必须明确报错而不是解出垃圾）。</li></ul>
+<h4 id="compressionutil类型"><code>CompressionUtil</code>（类型）</h4>
+<pre><code class="language-cpp">class CompressionUtil final {</code></pre>
+<p>面向字符串与体积判断的便捷包装。</p>
+<ul><li>说明：这里的字符串按字节处理，不做编码转换：<code>String</code> 内部是 char 序列， 文本压缩的语义就是"把这些字节压小"，与它是不是 UTF-8 无关。</li></ul>
+<h4 id="compressionutilcompressionutil方法"><code>CompressionUtil::CompressionUtil</code>（方法）</h4>
+<pre><code class="language-cpp">CompressionUtil()</code></pre>
+<p>禁用实例化：全部是静态函数。</p>
+<h4 id="compressionutilcompressstring方法"><code>CompressionUtil::CompressString</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CompressString(const String&amp; text, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>把字符串按字节压缩为 zlib 流。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>out</code>：输出容器；成功时为完整 zlib 流。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li></ul>
+<h4 id="compressionutildecompressstring方法"><code>CompressionUtil::DecompressString</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecompressString(const UInt8* data, SizeType size, String&amp; out, String&amp; error)</code></pre>
+<p>把 zlib 流解压回字符串。</p>
+<ul><li>参数 <code>data</code>：zlib 流起点。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出字符串；成功时被覆写。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：解压并校验通过时返回 true。</li><li>说明：不检查解压结果是否为合法 UTF-8：二进制数据也能原样还原，是否当作文本是 调用方的判断。空结果显式构造空串，避免 <code>List::Data()</code> 在空列表上 返回 nullptr 时把空指针交给 String 构造。</li></ul>
+<h4 id="compressionutilcompressionratio方法"><code>CompressionUtil::CompressionRatio</code>（方法）</h4>
+<pre><code class="language-cpp">static double CompressionRatio(SizeType originalSize, SizeType compressedSize) noexcept</code></pre>
+<p>压缩比：压缩后体积除以原始体积。</p>
+<ul><li>参数 <code>originalSize</code>：原始字节数。</li><li>参数 <code>compressedSize</code>：压缩后字节数。</li><li>返回：比值，小于 1 表示变小；原始为 0 时返回 0 以避免除零。</li><li>说明：返回值不带百分号，调用方自行格式化；原始为 0 视为"没有可比信息"，用 0 而不是 1 或无穷大，避免上层算出 NaN 后到处传播。</li></ul>
+<h4 id="compressionutillookslikezlib方法"><code>CompressionUtil::LooksLikeZlib</code>（方法）</h4>
+<pre><code class="language-cpp">static bool LooksLikeZlib(const UInt8* data, SizeType size) noexcept</code></pre>
+<p>判断一段数据是否像 zlib 流。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>size</code>：字节数。</li><li>返回：首字节为 0x78 且 (b0*256 + b1) % 31 == 0 时返回 true。</li><li>说明：这是"嗅探"而非校验：0x78 表示 CINFO=7、CM=8，FCHECK 再过滤掉 1/31 的 误判。若要确定可解，仍需调用 <code>Zlib::ValidateHeader</code> 与完整解压。 只读 2 字节，因此可以安全地在缩短的输入上调用。</li></ul>
+<h2 id="asl-compression-deflatestreamh">ASL/Compression/DeflateStream.h</h2>
+<h4 id="deflateencoder类型"><code>DeflateEncoder</code>（类型）</h4>
+<pre><code class="language-cpp">class DeflateEncoder final {</code></pre>
+<p>增量 DEFLATE 压缩器：分片输入、分块输出、内存有界。</p>
+<ul><li>说明：内部状态只有三项：未编码的输入尾巴、最近 32 KiB 已编码数据（下一块的字典）、 以及压缩等级与块大小。总内存约为"块大小 + 32 KiB + 匹配器的 160 KiB"， 与已经压过多少数据无关。 块与块之间通过窗口前缀实现跨块匹配：否则 32 KiB 窗口在每块开头都是空的， 长距离重复会全部失效，压缩率会比一次性压缩明显变差。</li></ul>
+<h4 id="deflateencoderdefaultblocksize字段"><code>DeflateEncoder::DefaultBlockSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DefaultBlockSize = 64u * 1024u</code></pre>
+<p>默认块大小：64 KiB 原始字节。</p>
+<ul><li>说明：块越大，表头越摊薄、压缩率越好，但"多久吐一次字节"的延迟越高； 64 KiB 在两者之间，且是常见网络写缓冲的整数倍。</li></ul>
+<h4 id="deflateencoderminblocksize字段"><code>DeflateEncoder::MinBlockSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MinBlockSize = 1024u</code></pre>
+<p>最小块大小：1 KiB（再小表头开销会超过收益）。</p>
+<h4 id="deflateencoderdeflateencoder方法"><code>DeflateEncoder::DeflateEncoder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit DeflateEncoder(DeflateLevel level = DeflateLevel::Default, SizeType blockSize = DefaultBlockSize) noexcept : level_(level) , blockSize_(blockSize &lt; MinBlockSize ? MinBlockSize : blockSize) , totalInput_(0) , finished_(false)</code></pre>
+<p>构造编码器。</p>
+<ul><li>参数 <code>level</code>：压缩等级。</li><li>参数 <code>blockSize</code>：块大小，小于 <code>MinBlockSize</code> 时按最小值处理。</li></ul>
+<h4 id="deflateencoderwrite方法"><code>DeflateEncoder::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(const UInt8* data, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>喂入一段输入，并把已凑满的块压缩后追加到 。</p>
+<ul><li>参数 <code>data</code>：输入数据； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：只有当缓冲达到块大小才会真正压块，因此输出可能为空——这是流式压缩的 正常行为，调用方不应据此判断"压缩没生效"。 写完最后一片后必须调用 <code>Finish</code>，否则产物缺少 BFINAL 块， 解压端会认为数据被截断。</li></ul>
+<h4 id="deflateencoderflush方法"><code>DeflateEncoder::Flush</code>（方法）</h4>
+<pre><code class="language-cpp">bool Flush(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>把当前缓冲压成一个非最终块（不结束整条流）。</p>
+<ul><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：用于"想尽快把已收数据发出去"的场景（例如长连接上的心跳刷新）。缓冲为空时 不产出任何字节：写一个空的非最终块只会浪费 5 字节，没有任何语义收益。</li></ul>
+<h4 id="deflateencoderfinish方法"><code>DeflateEncoder::Finish</code>（方法）</h4>
+<pre><code class="language-cpp">bool Finish(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>压缩剩余数据并写出最终块，结束整条流。</p>
+<ul><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：幂等：重复调用返回 true 且不再产出字节。即使从未写入任何数据，也会产出一个 只含块结束符的合法空流。</li></ul>
+<h4 id="deflateencoderpendingbytes方法"><code>DeflateEncoder::PendingBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PendingBytes() const noexcept</code></pre>
+<p>尚未编码的输入字节数。</p>
+<ul><li>返回：0 ~ 块大小-1。</li></ul>
+<h4 id="deflateencodertotalinput方法"><code>DeflateEncoder::TotalInput</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TotalInput() const noexcept</code></pre>
+<p>累计写入的输入字节数。</p>
+<ul><li>返回：已通过 <code>Write</code> 提交的总量。</li></ul>
+<h4 id="deflateencoderisfinished方法"><code>DeflateEncoder::IsFinished</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFinished() const noexcept</code></pre>
+<p>是否已经调用过 <code>Finish</code>。</p>
+<ul><li>返回：结束后返回 true。</li></ul>
+<h4 id="deflatedecoder类型"><code>DeflateDecoder</code>（类型）</h4>
+<pre><code class="language-cpp">class DeflateDecoder final {</code></pre>
+<p>增量 DEFLATE 解压器：分片输入、按块检查点、内存有界。</p>
+<ul><li>说明：内部保留"从最近一个未完成块的起点开始"的输入字节，因此输入缓冲上界是 "一个块的压缩长度 + 本次分片长度"；另外保留最近 32 KiB 已交付数据，供下一块 做跨块回溯（否则跨块匹配会被判成距离越界）。已完成的块立即交付给调用方， 不在内部累积。 只支持无字典的流；需要预设字典时用 <code>Deflate::DecompressWithDictionary</code> 一次性解压（字典场景的数据量通常很小）。</li></ul>
+<h4 id="deflatedecoderdeflatedecoder方法"><code>DeflateDecoder::DeflateDecoder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit DeflateDecoder(SizeType maxOutputBytes = 0, bool enforceOutputLimit = false) noexcept : checkpointBit_(0) , totalOutput_(0) , maxOutputBytes_(maxOutputBytes) , enforceOutputLimit_(enforceOutputLimit) , complete_(false)</code></pre>
+<p>构造解码器。</p>
+<ul><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数（累计）。</li><li>参数 <code>enforceOutputLimit</code>：true 时 0 表示严格零上限；false 时 0 表示不限。</li></ul>
+<h4 id="deflatedecoderwrite方法"><code>DeflateDecoder::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(const UInt8* data, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>喂入一段压缩数据，并尽可能多地把已完成的块解出来。</p>
+<ul><li>参数 <code>data</code>：压缩数据； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器，解出的字节被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：数据仍可能可解（含"还需要更多输入"）时返回 true。</li><li>说明：返回 true 不代表流已经结束：调用 <code>IsComplete</code> 判断。返回 false 表示 已确定不可解（保留块类型、输出超过上限、输入缓冲区异常），此时对象的 状态不再可信。 流结束后再写入的字节会被直接忽略（不缓冲、不解码）——多成员拼接与尾部 校验由容器层负责，在这里无限缓冲只会变成内存增长点。</li></ul>
+<h4 id="deflatedecoderwritestreaming方法"><code>DeflateDecoder::WriteStreaming</code>（方法）</h4>
+<pre><code class="language-cpp">bool WriteStreaming(const UInt8* data, SizeType size, const std::function&lt;bool(const UInt8*, SizeType)&gt;&amp; onBlock, String&amp; error)</code></pre>
+<p>按完成的 DEFLATE 块调用接收器，而不累计解压输出。</p>
+<ul><li>参数 <code>data</code>：压缩输入切片。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>onBlock</code>：接收非空块输出；返回 false 立即中止。</li><li>参数 <code>error</code>：失败原因。</li><li>返回：未发生解码或接收器错误时返回 true；输入可能仍需更多。</li><li>说明：回调块在 DEFLATE 校验容器尾部之前交付；gzip 容器须将其视为暂定数据。</li></ul>
+<h4 id="deflatedecoderfinish方法"><code>DeflateDecoder::Finish</code>（方法）</h4>
+<pre><code class="language-cpp">bool Finish(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>声明输入结束，并做最后一次解码尝试。</p>
+<ul><li>参数 <code>out</code>：输出容器，剩余字节被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：流完整（见到 BFINAL 块）时返回 true。</li><li>说明：这是唯一会把"数据不够"升级成错误的入口：在此之前所有"读到一半"的失败都 被当成"还没收全"。因此调用方必须在确实没有更多数据时调用它，否则会把 合法但尚未收完的流传成截断错误。</li></ul>
+<h4 id="deflatedecoderfinishstreaming方法"><code>DeflateDecoder::FinishStreaming</code>（方法）</h4>
+<pre><code class="language-cpp">bool FinishStreaming(const std::function&lt;bool(const UInt8*, SizeType)&gt;&amp; onBlock, String&amp; error)</code></pre>
+<p>声明输入结束，并以块回调方式报告最后完成的输出。</p>
+<ul><li>参数 <code>onBlock</code>：接收最后的非空 DEFLATE 块。</li><li>参数 <code>error</code>：失败原因。</li><li>返回：流完整结束时返回 true；截断或回调取消时返回 false。</li></ul>
+<h4 id="deflatedecoderiscomplete方法"><code>DeflateDecoder::IsComplete</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsComplete() const noexcept</code></pre>
+<p>是否已经解到 BFINAL 块。</p>
+<ul><li>返回：流完整结束时返回 true。</li></ul>
+<h4 id="deflatedecoderbufferedinput方法"><code>DeflateDecoder::BufferedInput</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BufferedInput() const noexcept</code></pre>
+<p>当前未消费的输入字节数。</p>
+<ul><li>返回：缓冲长度；已完成时为最终块之后的残余字节数。</li></ul>
+<h4 id="deflatedecodertakeunconsumedinput方法"><code>DeflateDecoder::TakeUnconsumedInput</code>（方法）</h4>
+<pre><code class="language-cpp">bool TakeUnconsumedInput(Collections::List&lt;UInt8&gt;&amp; out)</code></pre>
+<p>把最终 DEFLATE 块之后的未消费输入移出解码器。</p>
+<ul><li>参数 <code>out</code>：接收尾随字节；调用前内容被覆写。</li><li>返回：仅当已遇到最终块时返回 true；输出包含未消费的完整字节。</li><li>说明：位流末尾向上取整到字节边界；末字节的填充位属于 DEFLATE，不返回。</li></ul>
+<h4 id="deflatedecodertotaloutput方法"><code>DeflateDecoder::TotalOutput</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TotalOutput() const noexcept</code></pre>
+<p>累计交付给调用方的字节数。</p>
+<ul><li>返回：输出总量。</li></ul>
+<h2 id="asl-compression-gziph">ASL/Compression/GZip.h</h2>
+<h4 id="gzipheader类型"><code>GZipHeader</code>（类型）</h4>
+<pre><code class="language-cpp">struct GZipHeader final {</code></pre>
+<p>gzip 成员头部的解析结果。</p>
+<ul><li>说明：只保留对调用方有意义的字段：MTIME 按 RFC 是 Unix 时间戳（0 表示"未提供"）， XFL 是给解压器的性能提示（2 = 最大压缩、4 = 最快），OS 是生成该文件的 操作系统编号（本实现写 255 = 未知，避免伪造平台信息）。</li></ul>
+<h4 id="gzipheaderflags字段"><code>GZipHeader::Flags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Flags</code></pre>
+<p>原始 FLG 字节。</p>
+<h4 id="gzipheadermodifiedtime字段"><code>GZipHeader::ModifiedTime</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ModifiedTime</code></pre>
+<p>MTIME：Unix 时间戳，0 表示未提供。</p>
+<h4 id="gzipheaderextraflags字段"><code>GZipHeader::ExtraFlags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 ExtraFlags</code></pre>
+<p>XFL：压缩等级提示。</p>
+<h4 id="gzipheaderoperatingsystem字段"><code>GZipHeader::OperatingSystem</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 OperatingSystem = 255</code></pre>
+<p>OS：生成平台编号（0 = FAT，3 = Unix，255 = 未知）。</p>
+<h4 id="gzipheaderfilename字段"><code>GZipHeader::FileName</code>（字段）</h4>
+<pre><code class="language-cpp">String FileName</code></pre>
+<p>FNAME 字段内容（不含结尾的 0）；未提供时为空串。</p>
+<h4 id="gzipheadercomment字段"><code>GZipHeader::Comment</code>（字段）</h4>
+<pre><code class="language-cpp">String Comment</code></pre>
+<p>FCOMMENT 字段内容（不含结尾的 0）；未提供时为空串。</p>
+<h4 id="gzipheaderhasextra字段"><code>GZipHeader::HasExtra</code>（字段）</h4>
+<pre><code class="language-cpp">bool HasExtra = false</code></pre>
+<p>是否存在 FEXTRA 字段（本实现跳过其内容，只记录有无）。</p>
+<h4 id="gzipheaderhasheadercrc字段"><code>GZipHeader::HasHeaderCrc</code>（字段）</h4>
+<pre><code class="language-cpp">bool HasHeaderCrc = false</code></pre>
+<p>是否存在 FHCRC 字段。</p>
+<h4 id="gzip类型"><code>GZip</code>（类型）</h4>
+<pre><code class="language-cpp">class GZip final {</code></pre>
+<p>gzip 容器的压缩与解压。</p>
+<ul><li>说明：全部为静态函数，不持有状态。压缩产物包含 10 字节固定头（无文件名/注释时）、 DEFLATE 数据、8 字节尾部；解压端支持 FEXTRA/FNAME/FCOMMENT/FHCRC 与多成员。</li></ul>
+<h4 id="gzipgzip方法"><code>GZip::GZip</code>（方法）</h4>
+<pre><code class="language-cpp">GZip()</code></pre>
+<p>禁用实例化。</p>
+<h4 id="gzipcompress方法"><code>GZip::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, DeflateLevel level, String&amp; error)</code></pre>
+<p>压缩为单成员 gzip 流（无文件名、无注释）。</p>
+<ul><li>参数 <code>input</code>：输入数据； 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>level</code>：DEFLATE 压缩等级，同时决定 XFL 提示位。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li></ul>
+<h4 id="gzipcompress方法"><code>GZip::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>压缩为单成员 gzip 流，使用默认压缩等级。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li></ul>
+<h4 id="gzipappendmemberheader方法"><code>GZip::AppendMemberHeader</code>（方法）</h4>
+<pre><code class="language-cpp">static void AppendMemberHeader(Collections::List&lt;UInt8&gt;&amp; out, const char* fileName, const char* comment, UInt32 modifiedTime, DeflateLevel level)</code></pre>
+<p>追加一个 gzip 成员头（不含 DEFLATE 数据与尾部）。</p>
+<ul><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>fileName</code>：FNAME 内容，nullptr 或空串表示不写。</li><li>参数 <code>comment</code>：FCOMMENT 内容，nullptr 或空串表示不写。</li><li>参数 <code>modifiedTime</code>：MTIME 时间戳，0 表示未提供。</li><li>参数 <code>level</code>：压缩等级，决定 XFL 提示位。</li><li>说明：单独暴露是为了让流式编码器（<code>GZipEncoder</code>）复用同一套头部规则： 两处各写一份的话，FLG 位与 XFL 的取值迟早会分叉，产物在 gunzip 里表现 出"同一份库的两个入口不一致"的怪现象。</li></ul>
+<h4 id="gzipcompressnamed方法"><code>GZip::CompressNamed</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CompressNamed(const UInt8* input, SizeType size, const char* fileName, const char* comment, UInt32 modifiedTime, Collections::List&lt;UInt8&gt;&amp; out, DeflateLevel level, String&amp; error)</code></pre>
+<p>压缩为带文件名/注释/时间戳的 gzip 流。</p>
+<ul><li>参数 <code>input</code>：输入数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>fileName</code>：FNAME 内容，nullptr 表示不写该字段。按字节原样写入， 不做编码转换——RFC 1952 规定它是 ISO 8859-1，但实际工具普遍直接写 UTF-8。</li><li>参数 <code>comment</code>：FCOMMENT 内容，nullptr 表示不写。</li><li>参数 <code>modifiedTime</code>：MTIME 时间戳，0 表示"未提供"。</li><li>参数 <code>out</code>：输出容器；成功时被覆写。</li><li>参数 <code>level</code>：DEFLATE 压缩等级。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：压缩成功返回 true。</li><li>说明：不写 FHCRC：它只是"头部被传输损坏"的弱校验，而整段数据的 CRC32 已经 在尾部覆盖了实际内容；写上它会让绝大多数工具链的字节级产物与 zlib 不同， 降低可比性。</li></ul>
+<h4 id="gzipdecompress方法"><code>GZip::Decompress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decompress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>解压 gzip 流（支持多成员拼接）并逐成员校验 CRC32 与 ISIZE。</p>
+<ul><li>参数 <code>input</code>：gzip 流起点。</li><li>参数 <code>size</code>：字节数，至少 18（10 字节头 + 8 字节尾）。</li><li>参数 <code>out</code>：输出容器；成功时为所有成员解压结果的拼接。</li><li>参数 <code>maxOutputBytes</code>：允许的最大输出字节数（所有成员合计）， 0 表示不限。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：每个成员都通过校验时返回 true。</li><li>说明：校验失败时输出被清空：CRC 不匹配意味着数据在传输中损坏，"能解出来"并不 代表"内容可信"。 多成员之间不允许出现任何非 gzip 字节；遇到尾部垃圾会明确报错，而不是像 某些实现那样静默忽略——静默忽略会让"文件被拼接坏"表现为"数据莫名少了 一段"。</li></ul>
+<h4 id="gzipreadheader方法"><code>GZip::ReadHeader</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadHeader(const UInt8* data, SizeType size, GZipHeader&amp; header, SizeType&amp; payloadOffset, String&amp; error)</code></pre>
+<p>解析一个成员头部，并给出 DEFLATE 数据相对流起点的偏移。</p>
+<ul><li>参数 <code>data</code>：成员起点（必须以 1F 8B 开头）。</li><li>参数 <code>size</code>：可用字节数。</li><li>参数 <code>header</code>：输出头部字段。</li><li>参数 <code>payloadOffset</code>：输出 DEFLATE 数据相对 的字节偏移。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：头部完整且合法时返回 true。</li><li>说明：只有 FEXTRA/FNAME/FCOMMENT/FHCRC 四个变长字段需要跳读，其余都是定长。 所有长度都先与剩余字节数比较再使用，绝不按声明长度分配内存——一个 4 字节 的 XLEN 声明 65535 而实际只剩 3 字节的输入，必须在这里被拒绝。 存在 FHCRC 时顺手校验：规范说它是头部 CRC32 的低 16 位，算上从 1F 到 FHCRC 之前的所有字节。</li></ul>
+<h4 id="gzipheadersizebytes方法"><code>GZip::HeaderSizeBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType HeaderSizeBytes() noexcept</code></pre>
+<p>固定 gzip 头部的字节数。</p>
+<ul><li>返回：RFC 1952 固定头部长度 10。</li></ul>
+<h4 id="gziplookslikegzip方法"><code>GZip::LooksLikeGzip</code>（方法）</h4>
+<pre><code class="language-cpp">static bool LooksLikeGzip(const UInt8* data, SizeType size) noexcept</code></pre>
+<p>判断一段数据是否以 gzip 魔数开头。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>size</code>：字节数。</li><li>返回：至少 2 字节且前两字节为 1F 8B 时返回 true。</li><li>说明：只做魔数嗅探，不检查 CM 字段：调用方通常用它决定"要不要走 gzip 解压"， 更严格的判别交给 <code>ReadHeader</code>。魔数只有 2 字节，误判概率约 1/65536， 因此嗅探为真之后仍然必须能容忍 <code>ReadHeader</code> 失败。</li></ul>
+<h4 id="gzipencoder类型"><code>GZipEncoder</code>（类型）</h4>
+<pre><code class="language-cpp">class GZipEncoder final {</code></pre>
+<p>流式 gzip 压缩器：分片写入、内存有界、自动累计 CRC-32 与 ISIZE。</p>
+<ul><li>说明：内部由 <code>ASL::Compression::DeflateEncoder</code> 负责 DEFLATE 体，本类只做三件事： 首次写入时补上成员头、把每个数据分片累进 CRC-32、收尾时写出尾部两个字段。 头部在第一次 <code>Write</code>/<code>Flush</code>/<code>Finish</code> 时才写出，因此可以在 构造之后、真正开始写之前决定是否带文件名——顺序错了也不会写出半截头部。 不支持多成员拼接：一个对象对应一个成员，需要多成员就多次构造。</li></ul>
+<h4 id="gzipencodergzipencoder方法"><code>GZipEncoder::GZipEncoder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit GZipEncoder(DeflateLevel level = DeflateLevel::Default, const char* fileName = nullptr, const char* comment = nullptr, UInt32 modifiedTime = 0, SizeType blockSize = DeflateEncoder::DefaultBlockSize) : deflate_(level, blockSize) , level_(level) , crc_(0) , total_(0) , headerWritten_(false...</code></pre>
+<p>构造流式 gzip 编码器。</p>
+<ul><li>参数 <code>level</code>：DEFLATE 压缩等级。</li><li>参数 <code>fileName</code>：FNAME 内容，可为 nullptr。</li><li>参数 <code>comment</code>：FCOMMENT 内容，可为 nullptr。</li><li>参数 <code>modifiedTime</code>：MTIME 时间戳，0 表示未提供。</li><li>参数 <code>blockSize</code>：DEFLATE 块大小，默认 64 KiB。</li></ul>
+<h4 id="gzipencoderwrite方法"><code>GZipEncoder::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(const UInt8* data, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>写入一段原始数据，必要时先补上成员头。</p>
+<ul><li>参数 <code>data</code>：原始数据。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：CRC 只对<strong>被接受</strong>的字节累计：编码器要么整段接受、要么在写之前就失败， 因此不会出现"CRC 算进去了但数据没进流"的错位。</li></ul>
+<h4 id="gzipencoderflush方法"><code>GZipEncoder::Flush</code>（方法）</h4>
+<pre><code class="language-cpp">bool Flush(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>把当前缓冲压成一个非最终块并写出。</p>
+<ul><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="gzipencoderfinish方法"><code>GZipEncoder::Finish</code>（方法）</h4>
+<pre><code class="language-cpp">bool Finish(Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>结束成员：写最终块与 CRC-32/ISIZE 尾部。</p>
+<ul><li>参数 <code>out</code>：输出容器，内容被追加。</li><li>参数 <code>error</code>：失败原因；成功时被清空。</li><li>返回：成功返回 true。</li><li>说明：幂等。即使从未写入任何数据，也会产出一个完整的空成员（10 字节头 + 空块 + 8 字节尾），这样的文件在 gunzip 里是合法的空文件。</li></ul>
+<h4 id="gzipencodertotalinput方法"><code>GZipEncoder::TotalInput</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TotalInput() const noexcept</code></pre>
+<p>累计写入的原始字节数。</p>
+<ul><li>返回：已提交给编码器的总量（对 2^32 取模前的完整值）。</li></ul>
+<h4 id="gzipencoderisfinished方法"><code>GZipEncoder::IsFinished</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFinished() const noexcept</code></pre>
+<p>是否已写出尾部。</p>
+<ul><li>返回：结束之后返回 true。</li></ul>
+<h2 id="asl-compression-gzipstreamdecoderh">ASL/Compression/GZipStreamDecoder.h</h2>
+<h4 id="gzipstreamdecoder类型"><code>GZipStreamDecoder</code>（类型）</h4>
+<pre><code class="language-cpp">class GZipStreamDecoder final {</code></pre>
+<p>RFC 1952 gzip 解压器：增量接收输入并回调已解出的数据。</p>
+<ul><li>说明：当前成员头部与尚未完成的 DEFLATE 块会缓冲；块间保留 32 KiB 回溯窗口，CRC/ISIZE 以常量状态累计。已消费字节在成员进度确认后立即丢弃，因此状态内存与整个 gzip 流长度无关；压缩输入暂存上界为一个未完成 DEFLATE 块 + 最近一次输入切片。 回调在 DEFLATE 块完成时执行，早于尾部 CRC/ISIZE 验证，接收方须将数据视为暂定； 回调指针只在本次回调期间有效，需要保留数据时应自行复制。 直到 IsComplete() 返回 true。回调收到一个非空块而非输入切片；块被拆开或合并 与输入 Write 的切分方式无关。回调返回 false 会立即进入失败状态。</li></ul>
+<h4 id="gzipstreamdecodergzipstreamdecoder方法"><code>GZipStreamDecoder::GZipStreamDecoder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit GZipStreamDecoder(SizeType maxOutputBytes = 0, bool enforceOutputLimit = false) noexcept : maxOutputBytes_(maxOutputBytes) , enforceOutputLimit_(enforceOutputLimit || maxOutputBytes != 0) , totalOutput_(0) , memberOutput_(0) , memberCrc_(0) , phase_(Phase::Header) , sawMember_(false) , c...</code></pre>
+<p>构造增量 gzip 解压器。</p>
+<ul><li>参数 <code>maxOutputBytes</code>：所有成员合计的最大输出量；0 默认表示不限。</li><li>参数 <code>enforceOutputLimit</code>：true 时启用硬上限，令 0 只允许空输出。</li></ul>
+<h4 id="gzipstreamdecoderwrite方法"><code>GZipStreamDecoder::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(const UInt8* data, SizeType size, const std::function&lt;bool(const UInt8*, SizeType)&gt;&amp; onData, String&amp; error)</code></pre>
+<p>输入更多压缩字节，并在 DEFLATE 块完成时回调输出。</p>
+<ul><li>参数 <code>data</code>：输入切片；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>参数 <code>onData</code>：接收已解出的非空块；返回 false 中止并使解码器失败。</li><li>参数 <code>error</code>：失败原因；成功时清空。</li><li>返回：输入仍可能构成合法 gzip 时返回 true（包括尚需更多数据）。</li><li>说明：回调数据在成员尾部校验前发出。发生校验失败时此前回调无法撤回。</li></ul>
+<h4 id="gzipstreamdecoderfinish方法"><code>GZipStreamDecoder::Finish</code>（方法）</h4>
+<pre><code class="language-cpp">bool Finish(const std::function&lt;bool(const UInt8*, SizeType)&gt;&amp; onData, String&amp; error)</code></pre>
+<p>声明输入结束；缺失的 DEFLATE 字节、成员尾部或新成员头都会失败。</p>
+<ul><li>参数 <code>onData</code>：接收最后完成的 DEFLATE 块。</li><li>参数 <code>error</code>：失败原因。</li><li>返回：至少有一个 gzip 成员且所有成员校验通过时返回 true。</li></ul>
+<h4 id="gzipstreamdecoderiscomplete方法"><code>GZipStreamDecoder::IsComplete</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsComplete() const noexcept</code></pre>
+<p>是否已结束并校验完所有成员。</p>
+<ul><li>返回：只有调用 Finish 成功后为 true。</li></ul>
+<h4 id="gzipstreamdecodertotaloutput方法"><code>GZipStreamDecoder::TotalOutput</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TotalOutput() const noexcept</code></pre>
+<p>截至当前已回调的解压字节数。</p>
+<ul><li>返回：所有成员的输出总量。</li></ul>
+<h4 id="gzipstreamdecoderbufferedinput方法"><code>GZipStreamDecoder::BufferedInput</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BufferedInput() const noexcept</code></pre>
+<p>当前保留的未解析输入字节数。</p>
+<ul><li>返回：输入缓冲长度，不包含已经处理的成员数据。</li></ul>
+<h2 id="asl-compression-huffmancodingh">ASL/Compression/HuffmanCoding.h</h2>
+<h4 id="huffmanbuilder类型"><code>HuffmanBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class HuffmanBuilder final {</code></pre>
+<p>由符号频率构造长度受限的 Huffman 码长表，并分配规范码。</p>
+<ul><li>说明：全静态、无状态。0 频符号不参与构造（码长为 0，表示该符号不在码表中）， 这与 DEFLATE 的 "length 0 = 未使用" 约定一致。</li></ul>
+<h4 id="huffmanbuildermaxalphabet字段"><code>HuffmanBuilder::MaxAlphabet</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 MaxAlphabet = 512</code></pre>
+<p>本实现允许的最大字母表大小。</p>
+<ul><li>说明：上限存在的意义是让内部临时数组可以放在栈上而不必每次构造都申请堆内存： 288（DEFLATE 字面量表）、32（距离表）、19（码长表）、256（字节表）都在 范围内，而 512 已经覆盖到"按 16 位符号切分"的 BWT 后端用量。</li></ul>
+<h4 id="huffmanbuilderhuffmanbuilder方法"><code>HuffmanBuilder::HuffmanBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">HuffmanBuilder()</code></pre>
+<p>禁用实例化。</p>
+<h4 id="huffmanbuilderbuildlengths方法"><code>HuffmanBuilder::BuildLengths</code>（方法）</h4>
+<pre><code class="language-cpp">static bool BuildLengths(const UInt32* frequencies, UInt32 symbolCount, UInt32 maxBits, UInt8* lengths) noexcept</code></pre>
+<p>由频率表构造长度不超过 的码长表。</p>
+<ul><li>参数 <code>frequencies</code>：每个符号的出现次数；0 表示该符号不使用。</li><li>参数 <code>symbolCount</code>：符号个数，1 ~ <code>MaxAlphabet</code>。</li><li>参数 <code>maxBits</code>：允许的最大码长，通常 15（DEFLATE 主表）或 7（码长表）。</li><li>参数 <code>lengths</code>：输出码长表，长度至少 ； 不使用的位置写 0。</li><li>返回：构造成功返回 true；参数非法、没有任何非零频率、或 小于 <code>ceil(log2(符号数))</code> 时返回 false。</li><li>说明：流程分三步： 1. 用双队列法（Leaves 队列 + 内部结点队列，二者都按权重非降序）建最优树， 复杂度 O(n log n) 来自排序，合并本身是线性的； 2. 自根向下计算深度，超过 的结点钳到上限并计入 溢出数，再按 zlib 的"把一个叶子下沉、把两个溢出项提为兄弟"修正码长直方图； 3. 按频率升序把码长从长到短分配给符号（低频拿长码），最后校验 Kraft 和。 第 3 步的校验不是形式主义：历史实现里出现过"修正后总长少一个单位"的 静默损坏，产物在自家解码器上能过（因为解码器不检查完备性），交给 zlib 才报 "invalid code lengths"。校验失败时退回"频率平滑"（给所有非零频率 加同一个常数后重建），这条路必然收敛到接近均匀的树，深度不超过 <code>ceil(log2(符号数)) + 1</code>，因此不会再次超限。</li></ul>
+<h4 id="huffmanbuilderassigncanonicalcodes方法"><code>HuffmanBuilder::AssignCanonicalCodes</code>（方法）</h4>
+<pre><code class="language-cpp">static bool AssignCanonicalCodes(const UInt8* lengths, UInt32 symbolCount, UInt16* codes) noexcept</code></pre>
+<p>按码长表分配规范码（MSB-first，与 RFC 1951 §3.2.2 一致）。</p>
+<ul><li>参数 <code>lengths</code>：码长表，0 表示该符号不使用。</li><li>参数 <code>symbolCount</code>：符号个数。</li><li>参数 <code>codes</code>：输出规范码，长度至少 ； 不使用的符号写 0。</li><li>返回：码长的 Kraft 和不超过 1（即可以无歧义分配）时返回 true。</li><li>说明：分配规则是"同码长按符号序号递增、码长每加一整体左移一位"，与解码端的 规范解码完全对应。返回的码字是 MSB-first 形式，写进 LSB-first 位流之前 必须做位序翻转（Deflate 的 BitWriter::WriteHuffmanCode 负责这一步）。 这里不校验完备性：不完整的码表仍然可以分配出无歧义的码字，只是会有 一些位模式永远不出现，是否接受由调用方决定。</li></ul>
+<h4 id="huffmanbuilderiscomplete方法"><code>HuffmanBuilder::IsComplete</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsComplete(const UInt8* lengths, UInt32 symbolCount, UInt32 maxBits) noexcept</code></pre>
+<p>判断码长表是否恰好用满码空间（Kraft 和等于 1）。</p>
+<ul><li>参数 <code>lengths</code>：码长表。</li><li>参数 <code>symbolCount</code>：符号个数。</li><li>参数 <code>maxBits</code>：码长上限，用于把 Kraft 和换算成整数。</li><li>返回：完备（或"单个 1 位码"这一 DEFLATE 特例）时返回 true。</li><li>说明：用整数比较而不是浮点累加 2^-len：浮点在 15 层时仍然精确，但一旦有人把 上限改成 30 层以上就会因为舍入把"差一个单位"判成相等。这里统一左移到 位，全程整数，不会出现这种误判。</li></ul>
+<h4 id="huffmanbuilderbitcost方法"><code>HuffmanBuilder::BitCost</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 BitCost(const UInt8* lengths, const UInt32* frequencies, UInt32 symbolCount) noexcept</code></pre>
+<p>计算码长表在给定频率下的总位数（不含任何头部开销）。</p>
+<ul><li>参数 <code>lengths</code>：码长表。</li><li>参数 <code>frequencies</code>：每个符号的出现次数。</li><li>参数 <code>symbolCount</code>：符号个数。</li><li>返回：加权位数；某个非零频率的符号码长为 0 时返回 0（表示码表不匹配）。</li><li>说明：用于"动态表 vs 固定表 vs 直接存储"的代价比较。返回值是 UInt64：输入 上亿字节时加权位数会超过 2^32，用 32 位会在比较时回绕成"动态表更划算"。</li></ul>
+<h4 id="codelengthrun类型"><code>CodeLengthRun</code>（类型）</h4>
+<pre><code class="language-cpp">struct CodeLengthRun final {</code></pre>
+<p>码长游程编码的一个单元：符号 + 可选的附加位。</p>
+<ul><li>说明：与 DEFLATE §3.2.7 的三元组一一对应，但去掉了"符号"必须是 0~18 的隐含约束， 由 <code>CodeLengthCodec</code> 负责保证。字段用最窄的宽度，一个单元 4 字节， 一个 286 符号的码长表最坏情况约 286 个单元，可以放心放在栈上。</li></ul>
+<h4 id="codelengthrunsymbol字段"><code>CodeLengthRun::Symbol</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Symbol</code></pre>
+<p>码长符号：0~15 表示码长本身，16/17/18 表示游程。</p>
+<h4 id="codelengthrunextrabits字段"><code>CodeLengthRun::ExtraBits</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 ExtraBits</code></pre>
+<p>紧跟其后的附加位数（0/2/3/7）。</p>
+<h4 id="codelengthrunextravalue字段"><code>CodeLengthRun::ExtraValue</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 ExtraValue</code></pre>
+<p>附加位的值，按 LSB-first 写入位流。</p>
+<h4 id="codelengthcodec类型"><code>CodeLengthCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeLengthCodec final {</code></pre>
+<p>把码长表压成 0~18 的符号序列（含 16/17/18 三种游程）。</p>
+<ul><li>说明：只有一条规则需要小心：符号 16 表示"重复<strong>上一个</strong>码长 3~6 次"，因此它 不能作为序列的第一个符号出现。编码端遇到开头就是长串相同值时，必须先原样 写出第一个值再开游程；解码端遇到孤立的 16 必须报错而不是猜一个默认值。</li></ul>
+<h4 id="codelengthcodecsymbolcount字段"><code>CodeLengthCodec::SymbolCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 SymbolCount = 19</code></pre>
+<p>码长字母表的符号个数（0~18）。</p>
+<h4 id="codelengthcodeccodelengthcodec方法"><code>CodeLengthCodec::CodeLengthCodec</code>（方法）</h4>
+<pre><code class="language-cpp">CodeLengthCodec()</code></pre>
+<p>禁用实例化。</p>
+<h4 id="codelengthcodecencode方法"><code>CodeLengthCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static void Encode(const UInt8* lengths, UInt32 count, Collections::List&lt;CodeLengthRun&gt;&amp; out)</code></pre>
+<p>把码长表编码为游程序列。</p>
+<ul><li>参数 <code>lengths</code>：码长表；每项 0~15。</li><li>参数 <code>count</code>：码长个数，0 时输出为空。</li><li>参数 <code>out</code>：输出容器；内容被追加（不清空），便于把字面量表与距离表 拼进同一个码长流。</li><li>说明：游程阈值刻意与 RFC 对齐：零游程 3~10 用 17、11~138 用 18，非零游程 3~6 用 16。把阈值调得更激进（例如 2 也用游程）会让码长表的位数变多， 因为游程符号自身还要占 1~7 位。</li></ul>
+<h4 id="codelengthcodecdecode方法"><code>CodeLengthCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const CodeLengthRun* runs, SizeType runCount, UInt8* lengths, UInt32 count) noexcept</code></pre>
+<p>把游程序列还原成码长表（<code>Encode</code> 的逆运算）。</p>
+<ul><li>参数 <code>runs</code>：游程序列。</li><li>参数 <code>runCount</code>：单元个数。</li><li>参数 <code>lengths</code>：输出码长表，长度至少 。</li><li>参数 <code>count</code>：期望还原出的码长个数。</li><li>返回：序列自洽且恰好填满 项时返回 true。</li><li>说明：三种失败都会被拒绝：16 出现在首位、展开后超出 、 展开后不足 。全部返回 false 而不是"尽力而为"， 因为截断的码长表会让后续的规范码分配整体错位，错误会跑到很远的地方才炸。</li></ul>
+<h4 id="codelengthcodecfrequencies方法"><code>CodeLengthCodec::Frequencies</code>（方法）</h4>
+<pre><code class="language-cpp">static void Frequencies(const CodeLengthRun* runs, SizeType runCount, UInt32 (&amp;frequencies)[SymbolCount]) noexcept</code></pre>
+<p>统计游程序列里每个码长符号出现的次数（用于构造码长码表）。</p>
+<ul><li>参数 <code>runs</code>：游程序列。</li><li>参数 <code>runCount</code>：单元个数。</li><li>参数 <code>frequencies</code>：输出数组，长度必须是 <code>SymbolCount</code>； 进入前会被清零。</li><li>说明：只统计符号本身，不统计附加位：附加位是定长写入的，不参与 Huffman 编码， 它们的位数在代价模型里单独按 <code>ExtraBits</code> 累加。</li></ul>
+<h4 id="codelengthcodecextrabitcount方法"><code>CodeLengthCodec::ExtraBitCount</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ExtraBitCount(const CodeLengthRun* runs, SizeType runCount) noexcept</code></pre>
+<p>游程序列的附加位总数（这些位不经过 Huffman 编码）。</p>
+<ul><li>参数 <code>runs</code>：游程序列。</li><li>参数 <code>runCount</code>：单元个数。</li><li>返回：位数之和。</li></ul>
+<h2 id="asl-compression-integercodecsh">ASL/Compression/IntegerCodecs.h</h2>
+<h4 id="bitwriter类型"><code>BitWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class BitWriter final {</code></pre>
+<p>MSB 优先的位写入器：64 位累加缓冲，批量写位。</p>
+<ul><li>说明：原实现每写一位就做一次 <code>bitPosition % 8</code>、一次 <code>push_back</code> 边界检查、一次 <code>back()</code> 访问。编码一个 32 位整数要写几十位， 批量场景下这些常数开销会盖过编码本身。这里改为先在 64 位缓冲里 拼接，攒满 8 位才落一个字节。</li></ul>
+<h4 id="bitwriterbitwriter方法"><code>BitWriter::BitWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BitWriter(std::vector&lt;UInt8&gt;&amp; output) noexcept : output_(output)</code></pre>
+<p>绑定输出字节流。</p>
+<h4 id="bitwriterwritebits方法"><code>BitWriter::WriteBits</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBits(UInt64 value, SizeType count) noexcept</code></pre>
+<p>写 value 的低 count 位（MSB 优先）。</p>
+<ul><li>参数 <code>value</code>：值。</li><li>参数 <code>count</code>：位数，0..64。</li></ul>
+<h4 id="bitwriterwriteones方法"><code>BitWriter::WriteOnes</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteOnes(SizeType count) noexcept</code></pre>
+<p>写 count 个 1 位。</p>
+<h4 id="bitwriterflush方法"><code>BitWriter::Flush</code>（方法）</h4>
+<pre><code class="language-cpp">void Flush() noexcept</code></pre>
+<p>把不足一字节的尾部左对齐补齐。</p>
+<h4 id="bitwriterbitcount方法"><code>BitWriter::BitCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BitCount() const noexcept</code></pre>
+<p>已写位数（不含补齐）。</p>
+<h4 id="bitreader类型"><code>BitReader</code>（类型）</h4>
+<pre><code class="language-cpp">class BitReader final {</code></pre>
+<p>MSB 优先的位读取器（字节级批量取位）。</p>
+<h4 id="bitreaderbitreader方法"><code>BitReader::BitReader</code>（方法）</h4>
+<pre><code class="language-cpp">BitReader(const UInt8* data, SizeType size) noexcept : data_(data), size_(size)</code></pre>
+<p>绑定数据。</p>
+<h4 id="bitreaderreadbits方法"><code>BitReader::ReadBits</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadBits(SizeType count, UInt64&amp; value) noexcept</code></pre>
+<p>读 count 位到 value（高位在前）；越界返回 false。</p>
+<h4 id="bitreaderreadbit方法"><code>BitReader::ReadBit</code>（方法）</h4>
+<pre><code class="language-cpp">bool ReadBit(bool&amp; bit) noexcept</code></pre>
+<p>读一位；越界返回 false。</p>
+<h4 id="bitreaderposition方法"><code>BitReader::Position</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Position() const noexcept</code></pre>
+<p>当前位位置。</p>
+<h4 id="deltaencoding类型"><code>DeltaEncoding</code>（类型）</h4>
+<pre><code class="language-cpp">class DeltaEncoding final {</code></pre>
+<p>一阶差分编解码器。</p>
+<ul><li>说明：时序数据（传感器读数、时间戳、单调递增 ID）相邻值接近，差分后数值范围 大幅缩小，再交给 Gamma / Varint 编码能省很多空间。</li></ul>
+<h4 id="deltaencodingdeltaencoding方法"><code>DeltaEncoding::DeltaEncoding</code>（方法）</h4>
+<pre><code class="language-cpp">DeltaEncoding()</code></pre>
+<p>构造 <code>DeltaEncoding</code>：按参数初始化实例。</p>
+<h4 id="deltaencodingencode方法"><code>DeltaEncoding::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;Int64&gt; Encode(const std::vector&lt;Int64&gt;&amp; values)</code></pre>
+<p>差分编码（首元素原样保留）。</p>
+<h4 id="deltaencodingdecode方法"><code>DeltaEncoding::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;Int64&gt; Decode(const std::vector&lt;Int64&gt;&amp; deltas)</code></pre>
+<p>差分解码（前缀和）。</p>
+<h4 id="rleencoding类型"><code>RleEncoding</code>（类型）</h4>
+<pre><code class="language-cpp">class RleEncoding final {</code></pre>
+<p>游程编码（RLE）：(count, byte) 对表示连续重复字节。</p>
+<h4 id="rleencodingmaximumrun字段"><code>RleEncoding::MaximumRun</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumRun = 255</code></pre>
+<p>单段最大长度（count 用一个字节表示）。</p>
+<h4 id="rleencodingrleencoding方法"><code>RleEncoding::RleEncoding</code>（方法）</h4>
+<pre><code class="language-cpp">RleEncoding()</code></pre>
+<p>构造 <code>RleEncoding</code>：按参数初始化实例。</p>
+<h4 id="rleencodingencode方法"><code>RleEncoding::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Encode(const std::vector&lt;UInt8&gt;&amp; data)</code></pre>
+<p>编码。</p>
+<h4 id="rleencodingdecode方法"><code>RleEncoding::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Decode(const std::vector&lt;UInt8&gt;&amp; pairs)</code></pre>
+<p>解码。</p>
+<ul><li>说明：原实现逐字节 push_back。改为先算总长、resize 一次、每段用 memset 填充——游程本身就是同一字节的重复，memset 比循环快数倍。</li></ul>
+<h4 id="gammacoding类型"><code>GammaCoding</code>（类型）</h4>
+<pre><code class="language-cpp">class GammaCoding final {</code></pre>
+<p>Elias gamma 位流编解码器。</p>
+<ul><li>说明：v 的码长 = 2·floor(log2 v)+1，码字是 b 个 0、一个 1、再 b 位尾数。 合并后编码改成一次 <code>WriteBits(value | (1&lt;&lt;b), 2b+1)</code>： 因为 value 的最高位恒为 1，与分隔符 1 天然重合。</li></ul>
+<h4 id="gammacodinggammacoding方法"><code>GammaCoding::GammaCoding</code>（方法）</h4>
+<pre><code class="language-cpp">GammaCoding()</code></pre>
+<p>构造 <code>GammaCoding</code>：按参数初始化实例。</p>
+<h4 id="gammacodingencode方法"><code>GammaCoding::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Encode(UInt64 value)</code></pre>
+<p>编码一个正整数（0 返回空流）。</p>
+<h4 id="gammacodingbitlength方法"><code>GammaCoding::BitLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BitLength(UInt64 value) noexcept</code></pre>
+<p>编码位数（不含字节填充）。</p>
+<h4 id="gammacodingencodeall方法"><code>GammaCoding::EncodeAll</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeAll(const std::vector&lt;UInt64&gt;&amp; values, std::vector&lt;UInt8&gt;&amp; output, SizeType* bitCount = nullptr)</code></pre>
+<p>批量编码：多个正整数写进同一条位流（无逐值字节对齐）。</p>
+<ul><li>返回：写入的位数（不含末尾补齐）。</li><li>说明：单值 <code>Encode</code> 每次都会 Flush 到字节边界，批量场景下既有填充浪费， 又要为每个值构造一个 vector。本重载共享一条位流，只在末尾补齐。</li></ul>
+<h4 id="gammacodingdecodeall方法"><code>GammaCoding::DecodeAll</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecodeAll(const UInt8* data, SizeType size, SizeType count, std::vector&lt;UInt64&gt;&amp; values, SizeType* bitsConsumed = nullptr) noexcept</code></pre>
+<p>批量解码 count 个正整数。</p>
+<h4 id="gammacodingdecodeall方法"><code>GammaCoding::DecodeAll</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecodeAll(const std::vector&lt;UInt8&gt;&amp; bytes, SizeType count, std::vector&lt;UInt64&gt;&amp; values, SizeType* bitsConsumed = nullptr) noexcept</code></pre>
+<p>批量解码（vector 版本）。</p>
+<h4 id="gammacodingdecode方法"><code>GammaCoding::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const std::vector&lt;UInt8&gt;&amp; stream, SizeType&amp; position, UInt64&amp; output) noexcept</code></pre>
+<p>从位流解码（position 为位位置，跨调用保持）。</p>
+<h4 id="golombrice类型"><code>GolombRice</code>（类型）</h4>
+<pre><code class="language-cpp">class GolombRice final {</code></pre>
+<p>Golomb–Rice 编解码器（一元商 + k 位余数）。</p>
+<h4 id="golombricemaximumunary字段"><code>GolombRice::MaximumUnary</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumUnary = 1u &lt;&lt; 24</code></pre>
+<p>一元前缀允许的最大长度。</p>
+<h4 id="golombricegolombrice方法"><code>GolombRice::GolombRice</code>（方法）</h4>
+<pre><code class="language-cpp">GolombRice()</code></pre>
+<p>构造 <code>GolombRice</code>：按参数初始化实例。</p>
+<h4 id="golombricezigzagencode方法"><code>GolombRice::ZigZagEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ZigZagEncode(Int64 value) noexcept</code></pre>
+<p>有符号 zigzag 映射。</p>
+<h4 id="golombricezigzagdecode方法"><code>GolombRice::ZigZagDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 ZigZagDecode(UInt64 value) noexcept</code></pre>
+<p>zigzag 逆映射。</p>
+<h4 id="golombricebitlength方法"><code>GolombRice::BitLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BitLength(UInt64 value, UInt8 k) noexcept</code></pre>
+<p>单个值的码长。</p>
+<h4 id="golombriceencode方法"><code>GolombRice::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const std::vector&lt;UInt64&gt;&amp; values, UInt8 k, std::vector&lt;UInt8&gt;&amp; output, SizeType* bitCount = nullptr)</code></pre>
+<p>编码；k 非法或一元前缀过长返回 false。</p>
+<ul><li>说明：余数连同分隔 0 一次写入：<code>WriteBits(remainder, k+1)</code> 因为 remainder &lt; 2^k，最高位天然是 0，正好充当分隔符。</li></ul>
+<h4 id="golombricedecode方法"><code>GolombRice::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, SizeType count, UInt8 k, std::vector&lt;UInt64&gt;&amp; values, SizeType* bitsConsumed = nullptr) noexcept</code></pre>
+<p>解码 count 个值；数据不足或溢出返回 false。</p>
+<h4 id="golombricedecode方法"><code>GolombRice::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const std::vector&lt;UInt8&gt;&amp; bytes, SizeType count, UInt8 k, std::vector&lt;UInt64&gt;&amp; values, SizeType* bitsConsumed = nullptr) noexcept</code></pre>
+<p>vector 版本解码。</p>
+<h4 id="eliasfano类型"><code>EliasFano</code>（类型）</h4>
+<pre><code class="language-cpp">class EliasFano final {</code></pre>
+<p>Elias-Fano 编码的单调递增序列。</p>
+<ul><li>说明：每个数拆成高位 h_i = v_i &gt;&gt; l 与低位 v_i &amp; (2^l−1)。高位用差分 一元串（第 i 个 1 之前有 h_i 个 0），低位定长 l 位。 原实现把高位串存进 <code>vector&lt;UInt8&gt;</code>，每个字节只放 1 位—— 空间是理论值的 8 倍，解码也要逐字节遍历。这里改为真正的位压缩 （<code>vector&lt;UInt64&gt;</code>），并提供每 64 元素一个锚点，使 <code>At()</code> 从「每次全量解码」变成 O(1) 位扫描。</li></ul>
+<h4 id="eliasfanoeliasfano方法"><code>EliasFano::EliasFano</code>（方法）</h4>
+<pre><code class="language-cpp">explicit EliasFano(const UInt64* values, SizeType count)</code></pre>
+<p>从严格递增序列构造。</p>
+<h4 id="eliasfanobitlength方法"><code>EliasFano::BitLength</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 BitLength() const noexcept</code></pre>
+<p>理论编码位数。</p>
+<h4 id="eliasfanocount方法"><code>EliasFano::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>元素数。</p>
+<h4 id="eliasfanolowbits方法"><code>EliasFano::LowBits</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 LowBits() const noexcept</code></pre>
+<p>低位位数。</p>
+<h4 id="eliasfanostoragebytes方法"><code>EliasFano::StorageBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType StorageBytes() const noexcept</code></pre>
+<p>实际占用字节数（高位字 + 低位字）。</p>
+<h4 id="eliasfanodecode方法"><code>EliasFano::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">std::vector&lt;UInt64&gt; Decode() const</code></pre>
+<p>解码出完整序列。</p>
+<h4 id="eliasfanoat方法"><code>EliasFano::At</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 At(SizeType index) const noexcept</code></pre>
+<p>取第 index 个元素（锚点 + 位扫描，O(1) 摊销）。</p>
+<h4 id="simple8b类型"><code>Simple8b</code>（类型）</h4>
+<pre><code class="language-cpp">class Simple8b final {</code></pre>
+<p>Simple-8b：把 60 位以内的整数序列压进 64 位字。</p>
+<h4 id="simple8bselectorcount字段"><code>Simple8b::SelectorCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 SelectorCount = 14</code></pre>
+<p>有效 selector 数量（0..13）。</p>
+<h4 id="simple8bsimple8b方法"><code>Simple8b::Simple8b</code>（方法）</h4>
+<pre><code class="language-cpp">Simple8b()</code></pre>
+<p>构造 <code>Simple8b</code>：按参数初始化实例。</p>
+<h4 id="simple8bslotcount方法"><code>Simple8b::SlotCount</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 SlotCount(UInt32 selector) noexcept</code></pre>
+<p>selector 对应的槽位数。</p>
+<h4 id="simple8bbitwidth方法"><code>Simple8b::BitWidth</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 BitWidth(UInt32 selector) noexcept</code></pre>
+<p>selector 对应的每槽位宽。</p>
+<h4 id="simple8bencode方法"><code>Simple8b::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const std::vector&lt;UInt64&gt;&amp; values, std::vector&lt;UInt64&gt;&amp; words)</code></pre>
+<p>把一个整数序列编码为 64 位字。</p>
+<h4 id="simple8bdecode方法"><code>Simple8b::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt64* words, SizeType wordCount, SizeType valueCount, std::vector&lt;UInt64&gt;&amp; values)</code></pre>
+<p>解码指定数量的值。</p>
+<h4 id="simple8bdecode方法"><code>Simple8b::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const std::vector&lt;UInt64&gt;&amp; words, SizeType valueCount, std::vector&lt;UInt64&gt;&amp; values)</code></pre>
+<p>解码指定数量的值（vector 版本）。</p>
+<h4 id="streamvbyte类型"><code>StreamVByte</code>（类型）</h4>
+<pre><code class="language-cpp">class StreamVByte final {</code></pre>
+<p>Stream VByte：按 4 个整数一组的分组变长整数编码。</p>
+<h4 id="streamvbytestreamvbyte方法"><code>StreamVByte::StreamVByte</code>（方法）</h4>
+<pre><code class="language-cpp">StreamVByte()</code></pre>
+<p>构造 <code>StreamVByte</code>：按参数初始化实例。</p>
+<h4 id="streamvbytebytesfor方法"><code>StreamVByte::BytesFor</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BytesFor(UInt32 value) noexcept</code></pre>
+<p>单个整数占用的字节数（1..4）。</p>
+<h4 id="streamvbyteencodedsize方法"><code>StreamVByte::EncodedSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodedSize( const std::vector&lt;UInt32&gt;&amp; values) noexcept</code></pre>
+<p>编码后的总字节数。</p>
+<h4 id="streamvbyteencode方法"><code>StreamVByte::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Encode( const std::vector&lt;UInt32&gt;&amp; values)</code></pre>
+<p>编码（控制字节区 + 数据区）。</p>
+<h4 id="streamvbytedecode方法"><code>StreamVByte::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, SizeType count, std::vector&lt;UInt32&gt;&amp; values) noexcept</code></pre>
+<p>解码 count 个元素；数据不足或控制位与数据不符返回 false。</p>
+<h4 id="streamvbytedecode方法"><code>StreamVByte::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const std::vector&lt;UInt8&gt;&amp; bytes, SizeType count, std::vector&lt;UInt32&gt;&amp; values) noexcept</code></pre>
+<p>vector 版本。</p>
+<h2 id="asl-compression-lz4blockh">ASL/Compression/Lz4Block.h</h2>
+<h4 id="lz4block类型"><code>Lz4Block</code>（类型）</h4>
+<pre><code class="language-cpp">class Lz4Block final {</code></pre>
+<p>LZ4 块编解码器。</p>
+<h4 id="lz4blocklz4block方法"><code>Lz4Block::Lz4Block</code>（方法）</h4>
+<pre><code class="language-cpp">Lz4Block()</code></pre>
+<p>构造 <code>Lz4Block</code>：按参数初始化实例。</p>
+<h4 id="lz4blockcompress方法"><code>Lz4Block::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Compress(const UInt8* data, SizeType size)</code></pre>
+<p>压缩一个块。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>size</code>：字节数。</li><li>返回：LZ4 块；空输入返回空。</li></ul>
+<h4 id="lz4blockdecompress方法"><code>Lz4Block::Decompress</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decompress(const UInt8* data, SizeType size, SizeType originalSize, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>解压一个块。</p>
+<ul><li>参数 <code>data</code>：LZ4 块。</li><li>参数 <code>size</code>：块字节数。</li><li>参数 <code>originalSize</code>：原始字节数。</li><li>参数 <code>output</code>：输出（会清空并调整内容）。</li><li>返回：成功返回 true。</li></ul>
+<h2 id="asl-compression-lzssh">ASL/Compression/Lzss.h</h2>
+<h4 id="lzsstoken类型"><code>LzssToken</code>（类型）</h4>
+<pre><code class="language-cpp">struct LzssToken {</code></pre>
+<p>LZSS token。</p>
+<h4 id="lzsstokenismatch字段"><code>LzssToken::IsMatch</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsMatch = false</code></pre>
+<p>是否为匹配。</p>
+<h4 id="lzsstokenliteral字段"><code>LzssToken::Literal</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Literal</code></pre>
+<p>字面量值（IsMatch=false 时有效）。</p>
+<h4 id="lzsstokendistance字段"><code>LzssToken::Distance</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Distance</code></pre>
+<p>匹配距离（IsMatch=true 时有效）。</p>
+<h4 id="lzsstokenlength字段"><code>LzssToken::Length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Length</code></pre>
+<p>匹配长度（IsMatch=true 时有效）。</p>
+<h4 id="lzss类型"><code>Lzss</code>（类型）</h4>
+<pre><code class="language-cpp">class Lzss final {</code></pre>
+<p>LZSS 编解码器（模板化窗口与最短匹配）。</p>
+<ul><li>类型参数 <code>WindowSize</code>：滑动窗口字节数。</li><li>类型参数 <code>MinMatch</code>：触发匹配的最短长度。</li></ul>
+<h4 id="lzsslzss方法"><code>Lzss::Lzss</code>（方法）</h4>
+<pre><code class="language-cpp">Lzss()</code></pre>
+<p>构造 <code>Lzss</code>：按参数初始化实例。</p>
+<h4 id="lzsscompress方法"><code>Lzss::Compress</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;LzssToken&gt; Compress(const UInt8* data, SizeType size)</code></pre>
+<p>压缩字节序列。</p>
+<ul><li>参数 <code>data</code>：输入。</li><li>参数 <code>size</code>：字节数。</li><li>返回：token 列表。</li></ul>
+<h4 id="lzssdecompress方法"><code>Lzss::Decompress</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Decompress(const std::vector&lt;LzssToken&gt;&amp; tokens)</code></pre>
+<p>解压 token 序列。</p>
+<ul><li>参数 <code>tokens</code>：token 列表。</li><li>返回：恢复的字节序列。</li></ul>
+<h2 id="asl-compression-lzwcompressionh">ASL/Compression/LzwCompression.h</h2>
+<h4 id="lzwcompression类型"><code>LzwCompression</code>（类型）</h4>
+<pre><code class="language-cpp">class LzwCompression final {</code></pre>
+<p>LZW 编解码器。</p>
+<h4 id="lzwcompressionlzwcompression方法"><code>LzwCompression::LzwCompression</code>（方法）</h4>
+<pre><code class="language-cpp">LzwCompression()</code></pre>
+<p>构造 <code>LzwCompression</code>：按参数初始化实例。</p>
+<h4 id="lzwcompressionencode方法"><code>LzwCompression::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt32&gt; Encode(const std::vector&lt;UInt8&gt;&amp; data)</code></pre>
+<p>编码。</p>
+<ul><li>参数 <code>data</code>：字节序列。</li><li>返回：码序列。</li></ul>
+<h4 id="lzwcompressiondecode方法"><code>LzwCompression::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Decode(const std::vector&lt;UInt32&gt;&amp; codes)</code></pre>
+<p>解码。</p>
+<ul><li>参数 <code>codes</code>：码序列。</li><li>返回：原始字节序列；非法流返回空。</li></ul>
+<h2 id="asl-compression-rangecoderh">ASL/Compression/RangeCoder.h</h2>
+<h4 id="adaptivebytemodel类型"><code>AdaptiveByteModel</code>（类型）</h4>
+<pre><code class="language-cpp">class AdaptiveByteModel final {</code></pre>
+<p>自适应 order-0 频率模型。</p>
+<h4 id="adaptivebytemodeladaptivebytemodel方法"><code>AdaptiveByteModel::AdaptiveByteModel</code>（方法）</h4>
+<pre><code class="language-cpp">AdaptiveByteModel()</code></pre>
+<p>构造 <code>AdaptiveByteModel</code>：按参数初始化实例。</p>
+<h4 id="adaptivebytemodelreset方法"><code>AdaptiveByteModel::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>恢复为全部频率 1。</p>
+<h4 id="adaptivebytemodeltotal方法"><code>AdaptiveByteModel::Total</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Total() const noexcept</code></pre>
+<p>总频率。</p>
+<ul><li>返回：当前所有符号频率之和。</li></ul>
+<h4 id="adaptivebytemodelfrequency方法"><code>AdaptiveByteModel::Frequency</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Frequency(UInt32 symbol) const noexcept</code></pre>
+<p>单符号频率。</p>
+<ul><li>参数 <code>symbol</code>：符号。</li><li>返回：频率，恒 ≥1。</li></ul>
+<h4 id="adaptivebytemodelprefix方法"><code>AdaptiveByteModel::Prefix</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Prefix(UInt32 symbol) const noexcept</code></pre>
+<p>符号之前的累积频率。</p>
+<ul><li>参数 <code>symbol</code>：符号。</li><li>返回：sum(freq[0..symbol))。</li></ul>
+<h4 id="adaptivebytemodelfind方法"><code>AdaptiveByteModel::Find</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Find(UInt32 value) const noexcept</code></pre>
+<p>由累积值反查符号。</p>
+<ul><li>参数 <code>value</code>：[0, Total()) 内的值。</li><li>返回：对应的符号。</li></ul>
+<h4 id="adaptivebytemodelupdate方法"><code>AdaptiveByteModel::Update</code>（方法）</h4>
+<pre><code class="language-cpp">void Update(UInt32 symbol) noexcept</code></pre>
+<p>编码/解码一个符号后更新模型。</p>
+<ul><li>参数 <code>symbol</code>：刚处理的符号。</li></ul>
+<h4 id="rangecoder类型"><code>RangeCoder</code>（类型）</h4>
+<pre><code class="language-cpp">class RangeCoder final {</code></pre>
+<p>自适应算术编码器。</p>
+<h4 id="rangecoderrangecoder方法"><code>RangeCoder::RangeCoder</code>（方法）</h4>
+<pre><code class="language-cpp">RangeCoder()</code></pre>
+<p>构造 <code>RangeCoder</code>：按参数初始化实例。</p>
+<h4 id="rangecoderencode方法"><code>RangeCoder::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Encode(const UInt8* data, SizeType size)</code></pre>
+<p>编码一段字节。</p>
+<ul><li>参数 <code>data</code>：输入。</li><li>参数 <code>size</code>：字节数。</li><li>返回：算术编码码流；空输入返回空。</li></ul>
+<h4 id="rangecoderdecode方法"><code>RangeCoder::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, SizeType outputSize, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>解码。</p>
+<ul><li>参数 <code>data</code>：码流。</li><li>参数 <code>size</code>：码流字节数。</li><li>参数 <code>outputSize</code>：原始字节数。</li><li>参数 <code>output</code>：输出。</li><li>返回：成功返回 true（算术编码无法从码流判断截断）。</li></ul>
+<h2 id="asl-compression-ranscoderh">ASL/Compression/RansCoder.h</h2>
+<h4 id="ransmodel类型"><code>RansModel</code>（类型）</h4>
+<pre><code class="language-cpp">struct RansModel final {</code></pre>
+<p>rANS 静态模型：归一化频率、累积起点与槽位表。</p>
+<h4 id="ransmodeltotal字段"><code>RansModel::Total</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Total</code></pre>
+<p>总频率（固定 4096）。</p>
+<h4 id="ranscoder类型"><code>RansCoder</code>（类型）</h4>
+<pre><code class="language-cpp">class RansCoder final {</code></pre>
+<p>静态 rANS 编解码器。</p>
+<h4 id="ranscoderscalebits字段"><code>RansCoder::ScaleBits</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 ScaleBits = 12</code></pre>
+<p>频率精度位数。</p>
+<h4 id="ranscodertotalfrequency字段"><code>RansCoder::TotalFrequency</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 TotalFrequency = 1u &lt;&lt; ScaleBits</code></pre>
+<p>归一化总频率。</p>
+<h4 id="ranscoderstatelowerbound字段"><code>RansCoder::StateLowerBound</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 StateLowerBound = 1u &lt;&lt; 23</code></pre>
+<p>状态下界。</p>
+<h4 id="ranscoderranscoder方法"><code>RansCoder::RansCoder</code>（方法）</h4>
+<pre><code class="language-cpp">RansCoder()</code></pre>
+<p>构造 <code>RansCoder</code>：按参数初始化实例。</p>
+<h4 id="ranscoderbuildmodel方法"><code>RansCoder::BuildModel</code>（方法）</h4>
+<pre><code class="language-cpp">static bool BuildModel(const std::array&lt;UInt32, 256&gt;&amp; counts, RansModel&amp; model)</code></pre>
+<p>由符号计数构建模型。</p>
+<ul><li>参数 <code>counts</code>：256 个符号的计数。</li><li>参数 <code>model</code>：输出模型。</li><li>返回：至少一个非零计数返回 true。</li></ul>
+<h4 id="ranscoderbuildmodel方法"><code>RansCoder::BuildModel</code>（方法）</h4>
+<pre><code class="language-cpp">static bool BuildModel(const UInt8* data, SizeType size, RansModel&amp; model)</code></pre>
+<p>由一段数据统计计数并构建模型。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>model</code>：输出模型。</li><li>返回：输入非空返回 true。</li></ul>
+<h4 id="ranscoderencode方法"><code>RansCoder::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;UInt8&gt; Encode(const UInt8* data, SizeType size, const RansModel&amp; model)</code></pre>
+<p>编码一段字节。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>model</code>：已构建的模型。</li><li>返回：编码结果；输入含零频符号时为空。</li></ul>
+<h4 id="ranscoderdecode方法"><code>RansCoder::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, SizeType outputSize, const RansModel&amp; model, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>解码。</p>
+<ul><li>参数 <code>data</code>：编码字节。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>outputSize</code>：原始字节数。</li><li>参数 <code>model</code>：与编码一致的模型。</li><li>参数 <code>output</code>：输出（会调整大小）。</li><li>返回：成功返回 true。</li></ul>
+<h2 id="asl-compression-reedsolomonh">ASL/Compression/ReedSolomon.h</h2>
+<h4 id="galoistables类型"><code>GaloisTables</code>（类型）</h4>
+<pre><code class="language-cpp">struct GaloisTables final {</code></pre>
+<p>GF(256) 的指数/对数表（本原多项式 0x11D，α = 2）。</p>
+<h4 id="galoistablesgaloistables方法"><code>GaloisTables::GaloisTables</code>（方法）</h4>
+<pre><code class="language-cpp">GaloisTables() noexcept</code></pre>
+<p>构造 <code>GaloisTables</code>：按参数初始化实例。</p>
+<h4 id="tables方法"><code>Tables</code>（方法）</h4>
+<pre><code class="language-cpp">inline const GaloisTables&amp; Tables() noexcept</code></pre>
+<p>取全局 GF 表。</p>
+<h4 id="multiply方法"><code>Multiply</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 Multiply(UInt8 left, UInt8 right) noexcept</code></pre>
+<p>GF(256) 乘法。</p>
+<h4 id="inverse方法"><code>Inverse</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 Inverse(UInt8 value) noexcept</code></pre>
+<p>GF(256) 乘法逆元；0 无逆元，返回 0。</p>
+<h4 id="power方法"><code>Power</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 Power(UInt8 base, UInt64 exponent) noexcept</code></pre>
+<p>α^exponent，α = 2。</p>
+<h4 id="evaluate方法"><code>Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 Evaluate( const std::vector&lt;UInt8&gt;&amp; coefficients, UInt8 point) noexcept</code></pre>
+<p>按降幂系数求多项式在 point 处的值（Horner）。</p>
+<h4 id="evaluateascending方法"><code>EvaluateAscending</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt8 EvaluateAscending( const std::vector&lt;UInt8&gt;&amp; coefficients, UInt8 point) noexcept</code></pre>
+<p>按升幂系数求多项式在 point 处的值。</p>
+<h4 id="reedsolomonresult类型"><code>ReedSolomonResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct ReedSolomonResult final {</code></pre>
+<p>Reed–Solomon 解码结果。</p>
+<h4 id="reedsolomonresultsuccess字段"><code>ReedSolomonResult::Success</code>（字段）</h4>
+<pre><code class="language-cpp">bool Success = false</code></pre>
+<p>是否成功纠正（或本来就无错）。</p>
+<h4 id="reedsolomonresultcorrectederrors字段"><code>ReedSolomonResult::CorrectedErrors</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType CorrectedErrors</code></pre>
+<p>纠正的字节数。</p>
+<h4 id="reedsolomonresultuncorrectable字段"><code>ReedSolomonResult::Uncorrectable</code>（字段）</h4>
+<pre><code class="language-cpp">bool Uncorrectable = false</code></pre>
+<p>是否检测到不可纠正的错误。</p>
+<h4 id="reedsolomon类型"><code>ReedSolomon</code>（类型）</h4>
+<pre><code class="language-cpp">class ReedSolomon final {</code></pre>
+<p>系统化 Reed–Solomon 编解码器（GF(256)）。</p>
+<h4 id="reedsolomonreedsolomon方法"><code>ReedSolomon::ReedSolomon</code>（方法）</h4>
+<pre><code class="language-cpp">ReedSolomon()</code></pre>
+<p>构造 <code>ReedSolomon</code>：按参数初始化实例。</p>
+<h4 id="reedsolomonreedsolomon方法"><code>ReedSolomon::ReedSolomon</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ReedSolomon(SizeType parityBytes)</code></pre>
+<p>按 parity 字节数初始化；非法参数使对象无效。</p>
+<h4 id="reedsolomoninitialize方法"><code>ReedSolomon::Initialize</code>（方法）</h4>
+<pre><code class="language-cpp">bool Initialize(SizeType parityBytes)</code></pre>
+<p>初始化：parity 必须是 2..64 的偶数。生成多项式 g(x) = ∏(x + α^i), i = 0..parity-1。</p>
+<h4 id="reedsolomonisvalid方法"><code>ReedSolomon::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>对象是否可用。</p>
+<h4 id="reedsolomonparitybytes方法"><code>ReedSolomon::ParityBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ParityBytes() const noexcept</code></pre>
+<p>parity 字节数。</p>
+<h4 id="reedsolomonmaxcorrectableerrors方法"><code>ReedSolomon::MaxCorrectableErrors</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxCorrectableErrors() const noexcept</code></pre>
+<p>可纠正的字节错误上限（parity / 2）。</p>
+<h4 id="reedsolomongenerator方法"><code>ReedSolomon::Generator</code>（方法）</h4>
+<pre><code class="language-cpp">const std::vector&lt;UInt8&gt;&amp; Generator() const noexcept</code></pre>
+<p>生成多项式系数（降幂，长度 parity+1，首项为 1）。</p>
+<h4 id="reedsolomonencode方法"><code>ReedSolomon::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">bool Encode(const std::vector&lt;UInt8&gt;&amp; data, std::vector&lt;UInt8&gt;&amp; codeword) const</code></pre>
+<p>系统化编码：输出 = data 后接 parity，长度 data.size() + parity。 超长（&gt; 255）或无效对象返回 false。</p>
+<h4 id="reedsolomondecode方法"><code>ReedSolomon::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">bool Decode(const std::vector&lt;UInt8&gt;&amp; received, std::vector&lt;UInt8&gt;&amp; data, ReedSolomonResult&amp; result) const</code></pre>
+<p>解码：输入完整码字（data + parity）。返回 false 表示输入非法 （空、超长、短于 parity）；否则 result.Success 表示是否恢复成功。</p>
+<h2 id="asl-compression-simplecodecsh">ASL/Compression/SimpleCodecs.h</h2>
+<h4 id="seterror方法"><code>SetError</code>（方法）</h4>
+<pre><code class="language-cpp">inline void SetError(String&amp; error, const char* message)</code></pre>
+<p>把失败原因写入调用方提供的错误槽。</p>
+<ul><li>参数 <code>error</code>：接收人类可读原因的输出串，成功后由调用方清空。</li><li>参数 <code>message</code>：以 NUL 结尾的静态说明文本。</li><li>说明：消息文本一律来自本文件的字符串字面量，不做格式化，因此不会抛异常。</li></ul>
+<h4 id="clearerror方法"><code>ClearError</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ClearError(String&amp; error) noexcept</code></pre>
+<p>成功路径上清空错误槽，避免上一次失败的消息残留造成误判。</p>
+<ul><li>参数 <code>error</code>：待清空的错误槽。</li><li>说明：noexcept；只把长度归零，不释放缓冲区。</li></ul>
+<h4 id="exceedslimit方法"><code>ExceedsLimit</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ExceedsLimit(SizeType current, SizeType additional, SizeType limit) noexcept</code></pre>
+<p>判断"已有 current 字节再追加 additional 字节是否突破 limit"。</p>
+<ul><li>参数 <code>current</code>：已经产出的字节数或元素数。</li><li>参数 <code>additional</code>：本次准备追加的数量。</li><li>参数 <code>limit</code>：调用方给定的硬上限。</li><li>返回：会突破上限时返回 true；先比较 current 再比较差值，避免加法溢出。</li></ul>
+<h4 id="zigzagencode方法"><code>ZigZagEncode</code>（方法）</h4>
+<pre><code class="language-cpp">inline UInt64 ZigZagEncode(Int64 value) noexcept</code></pre>
+<p>ZigZag 映射：把有符号整数折成无符号，使绝对值小的负数也落在小编码上。</p>
+<ul><li>参数 <code>value</code>：待映射的有符号值。</li><li>返回：0,-1,1,-2,2 依次映射为 0,1,2,3,4。</li><li>说明：用"符号位全 1 掩码"的写法而不是 <code>value &gt;&gt; 63</code>：右移负数在 C++20 之前是实现定义行为，掩码写法在补码表示下与算术右移等价，且不依赖 编译器选项。</li></ul>
+<h4 id="zigzagdecode方法"><code>ZigZagDecode</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int64 ZigZagDecode(UInt64 encoded) noexcept</code></pre>
+<p>ZigZag 逆映射：还原 ZigZagEncode 之前的整数。</p>
+<ul><li>参数 <code>encoded</code>：ZigZag 编码后的无符号值。</li><li>返回：原始有符号整数；低位的符号标记决定高位是否取反。</li><li>说明：无符号转有符号在 C++20 起明确定义为按模 2^64 解释，因此 INT64_MIN 也能原样还原。</li></ul>
+<h4 id="varint类型"><code>VarInt</code>（类型）</h4>
+<pre><code class="language-cpp">class VarInt final {</code></pre>
+<p>类型 <code>VarInt</code>：职责与用法见下列公开成员。</p>
+<h4 id="varintwriteuint64方法"><code>VarInt::WriteUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteUInt64(Collections::List&lt;UInt8&gt;&amp; out, UInt64 value)</code></pre>
+<p>把无符号值按 LEB128 追加到字节列表尾部。</p>
+<ul><li>参数 <code>out</code>：输出列表；已有内容保留，新字节追加在末尾。</li><li>参数 <code>value</code>：待编码的 64 位无符号值。</li><li>说明：写入 1..10 字节；不检查容量上限，列表扩容失败由 List 的分配器负责。</li></ul>
+<h4 id="varintwriteuint64方法"><code>VarInt::WriteUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType WriteUInt64(UInt8* output, SizeType capacity, UInt64 value)</code></pre>
+<p>把无符号值编码到调用方的固定缓冲区。</p>
+<ul><li>参数 <code>output</code>：目标缓冲区首地址；为 nullptr 时视为容量不足。</li><li>参数 <code>capacity</code>：缓冲区可写字节数。</li><li>参数 <code>value</code>：待编码的 64 位无符号值。</li><li>返回：实际写入的字节数（1..10）；容量不足时返回 0 且一个字节都不写。</li><li>说明：先算 EncodedSize 再逐字节写，因此不会出现"写了一半才发现放不下"的 半成品缓冲。返回 0 与合法的 0 字节输出不可能混淆：LEB128 至少 1 字节。</li></ul>
+<h4 id="varintreaduint64方法"><code>VarInt::ReadUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadUInt64(const UInt8* data, SizeType size, SizeType&amp; offset, UInt64&amp; value)</code></pre>
+<p>从字节流中读取一个 LEB128 无符号整数。</p>
+<ul><li>参数 <code>data</code>：输入缓冲区首地址，可指向流的中间位置。</li><li>参数 <code>size</code>：缓冲区总字节数。</li><li>参数 <code>offset</code>：输入输出参数：进入时是起始下标，成功时推进到编码末尾。</li><li>参数 <code>value</code>：成功后写入解析出的值。</li><li>返回：成功返回 true；截断、超过 10 字节、第 10 字节高位越界或非最短编码返回 false。</li><li>说明：四类拒绝理由与判定方式： 1. 截断：还没遇到"最高位为 0"的终止字节就耗尽 size； 2. 超过 10 字节：第 10 个字节仍带续位标记，继续读会超出 UInt64 的 64 位； 3. 溢出：第 10 个字节的有效位只能是 0 或 1（它对应 bits 63）， 大于 1 就说明这个数无法用 64 位表示； 4. 非最短编码：多字节编码的最后一个字节有效位为 0，说明该值本可以用更少 字节表示。接受它会破坏"同一值只有一种编码"的前提，从而让基于字节 比较的去重 / 签名失效，因此按损坏输入处理。 失败时 offset 与 value 均保持进入时的值不变，调用方可以安全重试。</li></ul>
+<h4 id="varintwriteint64方法"><code>VarInt::WriteInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt64(Collections::List&lt;UInt8&gt;&amp; out, Int64 value)</code></pre>
+<p>把有符号值按 ZigZag + LEB128 追加到字节列表尾部。</p>
+<ul><li>参数 <code>out</code>：输出列表；新字节追加在末尾。</li><li>参数 <code>value</code>：待编码的有符号 64 位整数。</li><li>说明：先做 ZigZag 再走 UInt64 编码，使 -1 只占 1 字节、-2 也只要 1 字节。 若直接按补码写 LEB128，负数会固定占满 10 字节。</li></ul>
+<h4 id="varintreadint64方法"><code>VarInt::ReadInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadInt64(const UInt8* data, SizeType size, SizeType&amp; offset, Int64&amp; value)</code></pre>
+<p>从字节流中读取一个 ZigZag + LEB128 有符号整数。</p>
+<ul><li>参数 <code>data</code>：输入缓冲区首地址。</li><li>参数 <code>size</code>：缓冲区总字节数。</li><li>参数 <code>offset</code>：输入输出参数：成功时推进到编码末尾。</li><li>参数 <code>value</code>：成功后写入还原出的有符号值。</li><li>返回：底层 UInt64 读取失败时返回 false；此时 offset 与 value 不变。</li><li>说明：拒绝条件与 ReadUInt64 完全一致，只是多一步 ZigZag 逆映射。</li></ul>
+<h4 id="varintencodedsize方法"><code>VarInt::EncodedSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodedSize(UInt64 value) noexcept</code></pre>
+<p>计算某个值编码后的字节数，不实际写入。</p>
+<ul><li>参数 <code>value</code>：待估算的无符号值。</li><li>返回：1（值小于 128）到 10（值不小于 2^63）之间的字节数。</li><li>说明：与 WriteUInt64 共用"每次吃掉 7 位"的规则，因此返回值恒等于实际写入 字节数；调用方可以据此预分配缓冲或判断容量是否足够。</li></ul>
+<h4 id="rle类型"><code>Rle</code>（类型）</h4>
+<pre><code class="language-cpp">class Rle final {</code></pre>
+<p>类型 <code>Rle</code>：职责与用法见下列公开成员。</p>
+<h4 id="rleencode方法"><code>Rle::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>把一段字节编码成游程格式并写入 out。</p>
+<ul><li>参数 <code>input</code>：输入字节首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，成功后内容是完整编码流。</li><li>参数 <code>maxOutputBytes</code>：本次允许产出的最大字节数；0 表示不允许任何输出。</li><li>参数 <code>error</code>：失败原因的输出槽，成功时被清空。</li><li>返回：编码完成返回 true；输入为空指针、或输出会超过上限时返回 false 并清空 out。</li><li>说明：上限在写入每一段之前检查（用段所需字节数与已产出字节数比较），因此 失败时不会留下一个"看似合法但被截断"的流。</li></ul>
+<h4 id="rledecode方法"><code>Rle::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, String&amp; error)</code></pre>
+<p>把游程格式的字节流还原成原始数据。</p>
+<ul><li>参数 <code>input</code>：编码流首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：编码流字节数。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，失败时同样被清空。</li><li>参数 <code>maxOutputBytes</code>：解压结果允许的最大字节数，用于拦截解压炸弹。</li><li>参数 <code>error</code>：失败原因的输出槽，成功时被清空。</li><li>返回：成功返回 true；指针为空、段体被截断、或结果超过上限时返回 false。</li><li>说明：所有读取都先比较"剩余字节数"再访问，因此损坏的流只会得到 false， 不会读越界。重复段的长度为 1 或 2 属于合法但非最优编码，解码器照样 接受——格式校验只负责"结构完整"，不负责"重新编码能得到相同字节"。</li></ul>
+<h4 id="rleestimateencodedsize方法"><code>Rle::EstimateEncodedSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EstimateEncodedSize(const UInt8* input, SizeType size) noexcept</code></pre>
+<p>按与 Encode 相同的贪心策略估算编码后的字节数。</p>
+<ul><li>参数 <code>input</code>：输入字节首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>返回：编码器将产出的精确字节数；输入为空指针时返回 0。</li><li>说明：估算与 Encode 走同一套分段规则，因此返回值不是宽松上界而是精确值， 可以直接拿来和原始长度比较决定"是否值得压缩"。最坏情况（完全随机、 无 3 连）约为 size + size / 128 字节。</li></ul>
+<h4 id="delta类型"><code>Delta</code>（类型）</h4>
+<pre><code class="language-cpp">class Delta final {</code></pre>
+<p>类型 <code>Delta</code>：职责与用法见下列公开成员。</p>
+<h4 id="deltaencodei64方法"><code>Delta::EncodeI64</code>（方法）</h4>
+<pre><code class="language-cpp">static void EncodeI64(const Int64* input, SizeType count, Collections::List&lt;Int64&gt;&amp; out)</code></pre>
+<p>对 Int64 序列做一阶差分。</p>
+<ul><li>参数 <code>input</code>：输入序列首地址；count 为 0 时可为 nullptr。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，成功后元素个数与输入相同。</li><li>说明：减法在 UInt64 域内完成再转回 Int64，因此即使相邻两项跨满整个 64 位取值范围（例如 INT64_MAX 后面跟 INT64_MIN）也不会触发有符号 溢出这一未定义行为；结果按模 2^64 解释，DecodeI64 可以原样还原。</li></ul>
+<h4 id="deltadecodei64方法"><code>Delta::DecodeI64</code>（方法）</h4>
+<pre><code class="language-cpp">static void DecodeI64(const Int64* input, SizeType count, Collections::List&lt;Int64&gt;&amp; out)</code></pre>
+<p>把一阶差分还原成原序列。</p>
+<ul><li>参数 <code>input</code>：差分序列首地址；count 为 0 时可为 nullptr。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，成功后元素个数与输入相同。</li><li>说明：前缀和同样在 UInt64 域内累加，与 EncodeI64 的模 2^64 语义严格互逆。</li></ul>
+<h4 id="deltaencodebytes方法"><code>Delta::EncodeBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static void EncodeBytes(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out)</code></pre>
+<p>对字节流做一阶差分（模 256）。</p>
+<ul><li>参数 <code>input</code>：输入字节首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，成功后字节数不变。</li><li>说明：首字节原样输出；每个后续字节等于"当前减前一个"，按 256 取模。</li></ul>
+<h4 id="deltadecodebytes方法"><code>Delta::DecodeBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static void DecodeBytes(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out)</code></pre>
+<p>把字节差分还原成原始字节流。</p>
+<ul><li>参数 <code>input</code>：差分字节流首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，成功后字节数不变。</li><li>说明：累加在 UInt8 内完成，模 256 的回绕与 EncodeBytes 一致。</li></ul>
+<h4 id="bitpacking类型"><code>BitPacking</code>（类型）</h4>
+<pre><code class="language-cpp">class BitPacking final {</code></pre>
+<p>类型 <code>BitPacking</code>：职责与用法见下列公开成员。</p>
+<h4 id="bitpackingpack方法"><code>BitPacking::Pack</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Pack(const UInt32* values, SizeType count, UInt32 bitWidth, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>把取值范围在 [0, 2^bitWidth) 的整数序列打包成字节流。</p>
+<ul><li>参数 <code>values</code>：输入值数组；count 为 0 时可为 nullptr。</li><li>参数 <code>count</code>：值的个数。</li><li>参数 <code>bitWidth</code>：每个值的位宽，必须落在 1..32。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，成功后长度等于 PackedSize。</li><li>参数 <code>error</code>：失败原因的输出槽，成功时被清空。</li><li>返回：成功返回 true；位宽非法、指针为空、或某个值超出位宽可表示范围时返回 false。</li><li>说明：越界值不截断也不取模：静默丢高位会让解包结果与原数据不符，而且这类 错误在列式存储里往往要等到下游聚合才发现，所以按失败处理并清空 out。</li></ul>
+<h4 id="bitpackingunpack方法"><code>BitPacking::Unpack</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Unpack(const UInt8* data, SizeType size, SizeType count, UInt32 bitWidth, Collections::List&lt;UInt32&gt;&amp; out, String&amp; error)</code></pre>
+<p>把打包后的字节流还原成整数序列。</p>
+<ul><li>参数 <code>data</code>：打包流首地址；count 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：打包流可用字节数，允许大于 PackedSize（尾部多余字节被忽略）。</li><li>参数 <code>count</code>：要还原的值的个数。</li><li>参数 <code>bitWidth</code>：每个值的位宽，必须落在 1..32，且与打包时一致。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，成功后长度等于 count。</li><li>参数 <code>error</code>：失败原因的输出槽，成功时被清空。</li><li>返回：成功返回 true；位宽非法、指针为空、或 size 小于 PackedSize 时返回 false。</li><li>说明：每次取位前都保证"当前字节下标小于 size"：字节数由 PackedSize 精确算好 并与 size 比较过，因此循环内的读取不可能越界。</li></ul>
+<h4 id="bitpackingpackedsize方法"><code>BitPacking::PackedSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType PackedSize(SizeType count, UInt32 bitWidth) noexcept</code></pre>
+<p>计算打包 count 个 bitWidth 位整数所需的字节数。</p>
+<ul><li>参数 <code>count</code>：值的个数。</li><li>参数 <code>bitWidth</code>：每个值的位宽，必须落在 1..32。</li><li>返回：向上取整的字节数；位宽非法或 count*bitWidth 溢出 SizeType 时返回 0。</li><li>说明：公式为 (count * bitWidth + 7) / 8。返回值与 Pack 实际写入的字节数 严格一致：Pack 每攒满 8 位吐 1 字节，尾部不足 8 位的余数再补 1 字节， 正好是向上取整。例：count = 100、bitWidth = 5 时为 (500 + 7) / 8 = 63。</li></ul>
+<h4 id="bitpackingrequiredbitwidth方法"><code>BitPacking::RequiredBitWidth</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 RequiredBitWidth(UInt32 maxValue) noexcept</code></pre>
+<p>计算恰好装下给定最大值所需的最小位宽。</p>
+<ul><li>参数 <code>maxValue</code>：取值上界（含自身），即序列中的最大元素。</li><li>返回：1..32 之间的位宽；maxValue 为 0 时返回 1。</li><li>说明：0 也返回 1 而不是 0：位宽 0 无法表示任何值，也会让 PackedSize 变成 0，调用方拿它去调 Pack 只会得到参数错误。按 1 位处理可以让"全零列" 正常走完打包路径。</li></ul>
+<h4 id="base64urlcodec类型"><code>Base64UrlCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class Base64UrlCodec final {</code></pre>
+<p>类型 <code>Base64UrlCodec</code>：职责与用法见下列公开成员。</p>
+<h4 id="base64urlcodecencode方法"><code>Base64UrlCodec::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const UInt8* data, SizeType size, bool padding = false)</code></pre>
+<p>把字节序列编码成 URL 安全 Base64 文本。</p>
+<ul><li>参数 <code>data</code>：输入字节首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>参数 <code>padding</code>：true 时输出末尾补 '=' 到 4 的倍数；默认 false 不补。</li><li>返回：编码结果；输入长度为 0 时返回空串。</li><li>说明：输出长度 = (size / 3) * 4 + (余 1 字节 ? 2 : 余 2 字节 ? 3 : 0)， 开启填充时每个不完整组再补 1 或 2 个 '='。编码不做换行、不分块。</li></ul>
+<h4 id="base64urlcodecdecode方法"><code>Base64UrlCodec::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const StringView&amp; text, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<p>解码 URL 安全 Base64 文本。</p>
+<ul><li>参数 <code>text</code>：待解码文本，可带也可不带 '=' 填充。</li><li>参数 <code>out</code>：输出列表；进入时先被清空，失败时同样被清空。</li><li>参数 <code>error</code>：失败原因的输出槽，成功时被清空。</li><li>返回：成功返回 true；出现非法字符、长度模 4 余 1、或填充数量与长度不匹配时返回 false。</li><li>说明：校验顺序：先按字符扫描确认全部落在字母表或尾部 '=' 上，再校验长度与 填充的对应关系。长度为 1（模 4 余 1）的不完整组无法产生任何完整 字节，按损坏输入拒绝；末组多余的低位（非规范编码的残留位）被丢弃， 与主流解码器行为一致。</li></ul>
+<h4 id="bytehistogram类型"><code>ByteHistogram</code>（类型）</h4>
+<pre><code class="language-cpp">struct ByteHistogram final {</code></pre>
+<p>类型 <code>ByteHistogram</code>：职责与用法见下列公开成员。</p>
+<h4 id="bytehistogramcounts字段"><code>ByteHistogram::Counts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Counts[256] = {}</code></pre>
+<p>每个字节值（0..255）出现的次数；下标即字节值。</p>
+<h4 id="bytehistogramtotal字段"><code>ByteHistogram::Total</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Total</code></pre>
+<p>参与统计的总字节数，恒等于 Counts 各元素之和。</p>
+<h4 id="bytehistogramentropybitsperbyte方法"><code>ByteHistogram::EntropyBitsPerByte</code>（方法）</h4>
+<pre><code class="language-cpp">double EntropyBitsPerByte() const noexcept</code></pre>
+<p>按各字节出现频率计算香农熵，单位 bit/byte。</p>
+<ul><li>返回：0..8 之间的值；总字节数为 0 时返回 0，单一字节主导时也趋近 0。</li><li>说明：公式为 -Σ p·log2(p)，只对出现过的字节求和。空输入直接返回 0 而不做 除法，避免 0/0 产生 NaN；浮点误差可能让结果略微越过 8，出口处截断 到 [0, 8] 以符合"每字节最多 8 位"的物理含义。</li></ul>
+<h4 id="bytehistogrammostfrequent方法"><code>ByteHistogram::MostFrequent</code>（方法）</h4>
+<pre><code class="language-cpp">UInt8 MostFrequent() const noexcept</code></pre>
+<p>返回出现次数最多的字节值。</p>
+<ul><li>返回：0..255；总字节数为 0 时返回 0。</li><li>说明：次数相同时取下标较小者，保证同一份数据每次得到相同结果（便于测试与日志比对）。</li></ul>
+<h4 id="bytehistogrammostfrequentratio方法"><code>ByteHistogram::MostFrequentRatio</code>（方法）</h4>
+<pre><code class="language-cpp">double MostFrequentRatio() const noexcept</code></pre>
+<p>返回最高频字节所占的比例。</p>
+<ul><li>返回：0..1 之间的比值；总字节数为 0 时返回 0（不做除法）。</li><li>说明：该值接近 1 说明数据几乎由单一字节构成，是 RLE 最理想的输入。</li></ul>
+<h4 id="bytehistogramdistinctbytes方法"><code>ByteHistogram::DistinctBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType DistinctBytes() const noexcept</code></pre>
+<p>统计出现过的不同字节值个数。</p>
+<ul><li>返回：0..256；空输入返回 0。</li><li>说明：与熵配合判断数据规模：256 种字节均匀分布时该值为 256 且熵接近 8。</li></ul>
+<h4 id="bytestatistics类型"><code>ByteStatistics</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteStatistics final {</code></pre>
+<p>类型 <code>ByteStatistics</code>：职责与用法见下列公开成员。</p>
+<h4 id="bytestatisticsanalyze方法"><code>ByteStatistics::Analyze</code>（方法）</h4>
+<pre><code class="language-cpp">static ByteHistogram Analyze(const UInt8* data, SizeType size) noexcept</code></pre>
+<p>扫描一段字节，统计频次分布。</p>
+<ul><li>参数 <code>data</code>：输入字节首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>返回：填充完毕的直方图；空输入得到 Total 为 0 的全零结构。</li><li>说明：单趟扫描，O(size) 时间、常数空间；不改动输入。</li></ul>
+<h4 id="bytestatisticsaveragerunlength方法"><code>ByteStatistics::AverageRunLength</code>（方法）</h4>
+<pre><code class="language-cpp">static double AverageRunLength(const UInt8* data, SizeType size) noexcept</code></pre>
+<p>计算平均游程长度（相邻相同字节算一段）。</p>
+<ul><li>参数 <code>data</code>：输入字节首地址；size 为 0 时可为 nullptr。</li><li>参数 <code>size</code>：输入字节数。</li><li>返回：size / 游程段数；空输入返回 0。</li><li>说明：该值大于 2 通常意味着 RLE 有收益：平均每段超过 2 字节时，重复段 （2 字节开销）比字面量（n + 1 字节）更省。返回值是实数，便于观察 "接近 3 但没到"这种临界数据。</li></ul>
+<h2 id="asl-compression-varintg8iuh">ASL/Compression/VarintG8iu.h</h2>
+<h4 id="varintg8iu类型"><code>VarintG8iu</code>（类型）</h4>
+<pre><code class="language-cpp">class VarintG8iu final {</code></pre>
+<p>Varint-G8IU 编解码器。</p>
+<h4 id="varintg8iublocksize字段"><code>VarintG8iu::BlockSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 BlockSize = 8</code></pre>
+<p>块内整数数量。</p>
+<h4 id="varintg8iuvarintg8iu方法"><code>VarintG8iu::VarintG8iu</code>（方法）</h4>
+<pre><code class="language-cpp">VarintG8iu()</code></pre>
+<p>构造 <code>VarintG8iu</code>：按参数初始化实例。</p>
+<h4 id="varintg8iuencode方法"><code>VarintG8iu::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(const std::vector&lt;UInt32&gt;&amp; values, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<p>编码整数序列。</p>
+<ul><li>参数 <code>values</code>：待编码值，每个不超过 2^28-1。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：全部值可编码时返回 true。</li></ul>
+<h4 id="varintg8iudecode方法"><code>VarintG8iu::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* data, SizeType size, SizeType valueCount, std::vector&lt;UInt32&gt;&amp; values)</code></pre>
+<p>解码指定数量的整数。</p>
+<ul><li>参数 <code>data</code>：编码字节。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>valueCount</code>：期望值数量。</li><li>参数 <code>values</code>：输出（覆盖旧内容）。</li><li>返回：结构合法且恰好消耗全部输入时返回 true。</li></ul>
+<h4 id="varintg8iudecode方法"><code>VarintG8iu::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const std::vector&lt;UInt8&gt;&amp; data, SizeType valueCount, std::vector&lt;UInt32&gt;&amp; values)</code></pre>
+<p>解码指定数量的整数（vector 版本）。</p>
+<ul><li>参数 <code>data</code>：编码字节。</li><li>参数 <code>valueCount</code>：期望值数量。</li><li>参数 <code>values</code>：输出（覆盖旧内容）。</li><li>返回：结构合法且恰好消耗全部输入时返回 true。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

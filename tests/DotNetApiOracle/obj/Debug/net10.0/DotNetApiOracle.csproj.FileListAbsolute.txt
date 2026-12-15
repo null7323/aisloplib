@@ -1,0 +1,17 @@
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\bin\Debug\net10.0\DotNetApiOracle.exe
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\bin\Debug\net10.0\DotNetApiOracle.deps.json
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\bin\Debug\net10.0\DotNetApiOracle.runtimeconfig.json
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\bin\Debug\net10.0\DotNetApiOracle.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\bin\Debug\net10.0\DotNetApiOracle.pdb
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.GeneratedMSBuildEditorConfig.editorconfig
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.AssemblyInfoInputs.cache
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.AssemblyInfo.cs
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.csproj.CoreCompileInputs.cache
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\refint\DotNetApiOracle.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.pdb
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.genruntimeconfig.cache
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\ref\DotNetApiOracle.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\bin\Debug\net10.0\System.IO.Hashing.dll
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetApiOracle.csproj.AssemblyReference.cache
+D:\DeepSeek Harness Workspace\AISlopLibrary\tests\DotNetApiOracle\obj\Debug\net10.0\DotNetAp.AFABE474.Up2Date

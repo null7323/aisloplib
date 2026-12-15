@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Network · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html" class="active">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--network">ASL API 参考 · Network</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>10</td></tr>
+<tr><td>类型 / 别名</td><td>29</td></tr>
+<tr><td>方法 / 函数</td><td>190</td></tr>
+<tr><td>字段</td><td>46</td></tr>
+<tr><td>枚举值</td><td>43</td></tr>
+<tr><td>符号总数</td><td>308</td></tr>
+<tr><td>已文档化</td><td>308</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Network/AdapterInfo.h</code></li><li><code>ASL/Network/Dns.h</code></li><li><code>ASL/Network/DnsClient.h</code></li><li><code>ASL/Network/EndPoint.h</code></li><li><code>ASL/Network/IPAddress.h</code></li><li><code>ASL/Network/Network.h</code></li><li><code>ASL/Network/Socket.h</code></li><li><code>ASL/Network/SocketPlatform.h</code></li><li><code>ASL/Network/Tcp.h</code></li><li><code>ASL/Network/Udp.h</code></li></ul>
+<h2 id="asl-network-adapterinfoh">ASL/Network/AdapterInfo.h</h2>
+<h4 id="fromwide方法"><code>FromWide</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FromWide(const wchar_t* text, int length)</code></pre>
+<p>宽字符转 UTF-8。length 为字符数且不含结尾 NUL；text 为空或 length 不为正时返回空串。</p>
+<ul><li>参数 <code>text</code>：以 UTF-16 编码的源文本，可以为 nullptr。</li><li>参数 <code>length</code>：源文本的字符数（不含结尾 NUL）。</li><li>返回：UTF-8 文本；转换失败时返回空串。</li></ul>
+<h4 id="fromwide方法"><code>FromWide</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FromWide(const wchar_t* text)</code></pre>
+<p>以 NUL 结尾的宽字符串转 UTF-8；空指针或空串返回空串。</p>
+<ul><li>参数 <code>text</code>：以 NUL 结尾的 UTF-16 文本。</li><li>返回：UTF-8 文本；转换失败时返回空串。</li></ul>
+<h4 id="formatwin32error方法"><code>FormatWin32Error</code>（方法）</h4>
+<pre><code class="language-cpp">inline String FormatWin32Error(const char* operation, ULONG code)</code></pre>
+<p>Win32 / IP Helper 错误码转可读文本。</p>
+<ul><li>参数 <code>operation</code>：失败操作的名称，例如 GetAdaptersAddresses。</li><li>参数 <code>code</code>：系统返回的错误码（ULONG / DWORD 同宽）。</li><li>返回：形如 <code>GetIfEntry2: 系统找不到指定的文件。 (Win32 error 2)</code> 的文本。</li><li>说明：正文来自 FormatMessageW，去掉系统消息尾部的空白、换行与句号； 系统没有对应描述时退回固定短语，并始终附上十进制错误码，便于定位。</li></ul>
+<h4 id="addressfromsockaddr方法"><code>AddressFromSockaddr</code>（方法）</h4>
+<pre><code class="language-cpp">inline IPAddress AddressFromSockaddr(const SOCKET_ADDRESS&amp; address)</code></pre>
+<p>把 SOCKET_ADDRESS / NET_LUID 等结构里的原生地址转成 IPAddress。 只接受 AF_INET 与 AF_INET6，其余族返回 Family() == Unknown 的空对象。</p>
+<ul><li>参数 <code>address</code>：GetAdaptersAddresses 给出的地址条目。</li><li>返回：对应地址；族不受支持时返回未知族对象。</li></ul>
+<h4 id="mactext方法"><code>MacText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String MacText(const BYTE* address, ULONG length)</code></pre>
+<p>物理地址转 <code>AA-BB-CC-DD-EE-FF</code> 形式（大写十六进制、短横线分隔）。 长度大于协议规定的 8 字节时按实际长度输出；长度为 0 或指针为空 时返回空串（回环等无物理地址的接口）。</p>
+<ul><li>参数 <code>address</code>：PhysicalAddress 指向的字节数组。</li><li>参数 <code>length</code>：有效字节数，来自 PhysicalAddressLength。</li><li>返回：分隔的十六进制文本；无物理地址时为空串。</li></ul>
+<h4 id="lowerascii方法"><code>LowerAscii</code>（方法）</h4>
+<pre><code class="language-cpp">inline char LowerAscii(char value) noexcept</code></pre>
+<p>只折叠 ASCII 大写字母；非 ASCII 字节原样保留。</p>
+<ul><li>参数 <code>value</code>：待折叠的字符。</li><li>返回：小写形式（仅 ASCII 范围内生效）。</li></ul>
+<h4 id="containsignorecase方法"><code>ContainsIgnoreCase</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool ContainsIgnoreCase(const String&amp; text, const String&amp; keyword)</code></pre>
+<p>大小写不敏感的“包含”判断（ASCII 折叠），用于按名称 / 描述查找适配器。 空关键字视为匹配任意文本。</p>
+<ul><li>参数 <code>text</code>：被搜索的文本。</li><li>参数 <code>keyword</code>：要查找的关键字。</li><li>返回：keyword 为空或作为子串出现时返回 true。</li></ul>
+<h4 id="enumerateraw方法"><code>EnumerateRaw</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool EnumerateRaw(ULONG flags, Collections::List&lt;Byte&gt;&amp; storage, IP_ADAPTER_ADDRESSES*&amp; head, ULONG&amp; errorCode)</code></pre>
+<p>调用 GetAdaptersAddresses，按 ERROR_BUFFER_OVERFLOW 自动扩容重试。</p>
+<ul><li>参数 <code>flags</code>：传给 GetAdaptersAddresses 的 GAA_FLAG_* 组合。</li><li>参数 <code>storage</code>：接收原始缓冲区的字节列表。</li><li>参数 <code>head</code>：成功时指向首个 IP_ADAPTER_ADDRESSES；失败为 nullptr。</li><li>参数 <code>errorCode</code>：成功时为 ERROR_SUCCESS，失败时为系统错误码。</li><li>返回：成功返回 true；非溢出错误或重试耗尽返回 false。</li><li>说明：storage 由调用方持有，成功时其中的内存就是 head 指向的链表； 因此 storage 的生命周期必须覆盖整次遍历。最多重试 8 轮， 足以覆盖接口数量在两次调用之间持续增长的极端情况。</li></ul>
+<h4 id="adapteraddress类型"><code>AdapterAddress</code>（类型）</h4>
+<pre><code class="language-cpp">struct AdapterAddress {</code></pre>
+<p>适配器上的一个单播地址。</p>
+<h4 id="adapteraddressaddress字段"><code>AdapterAddress::Address</code>（字段）</h4>
+<pre><code class="language-cpp">String Address</code></pre>
+<p>点分 IPv4 或 RFC 5952 压缩形式的 IPv6 文本（UTF-8）。</p>
+<h4 id="adapteraddressprefixlength字段"><code>AdapterAddress::PrefixLength</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 PrefixLength</code></pre>
+<p>网络前缀长度（如 IPv4 的 24、IPv6 的 64），来自 OnLinkPrefixLength。</p>
+<h4 id="adapteraddressisipv6字段"><code>AdapterAddress::IsIpv6</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsIpv6 = false</code></pre>
+<p>地址族是否为 IPv6；false 表示 IPv4。</p>
+<h4 id="adapterinfo类型"><code>AdapterInfo</code>（类型）</h4>
+<pre><code class="language-cpp">struct AdapterInfo {</code></pre>
+<p>一块本机网卡的只读快照。</p>
+<h4 id="adapterinfoname字段"><code>AdapterInfo::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>用户可见名称，来自 FriendlyName（如“以太网”“WLAN”）。</p>
+<h4 id="adapterinfodescription字段"><code>AdapterInfo::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>驱动 / 厂商描述，来自 Description。</p>
+<h4 id="adapterinfomacaddress字段"><code>AdapterInfo::MacAddress</code>（字段）</h4>
+<pre><code class="language-cpp">String MacAddress</code></pre>
+<p>物理地址，形如 <code>AA-BB-CC-DD-EE-FF</code>；无物理地址（如回环）时为空。</p>
+<h4 id="adapterinfospeedbitspersecond字段"><code>AdapterInfo::SpeedBitsPerSecond</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 SpeedBitsPerSecond</code></pre>
+<p>发送链路速率，单位 bit/s，来自 TransmitLinkSpeed；未知时为 0。</p>
+<h4 id="adapterinfointerfaceindex字段"><code>AdapterInfo::InterfaceIndex</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 InterfaceIndex</code></pre>
+<p>接口索引，来自 IfIndex；为 0 时退回 Ipv6IfIndex， 可直接传给 GetIfEntry2 / AdapterStatsReader::Read。</p>
+<h4 id="adapterinfomtu字段"><code>AdapterInfo::Mtu</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Mtu</code></pre>
+<p>接口最大传输单元，单位字节，来自 IP_ADAPTER_ADDRESSES::Mtu。</p>
+<h4 id="adapterinfoisup字段"><code>AdapterInfo::IsUp</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsUp = false</code></pre>
+<p>OperStatus 是否为 IfOperStatusUp（链路可用，不代表已联网）。</p>
+<h4 id="adapterinfoisloopback字段"><code>AdapterInfo::IsLoopback</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsLoopback = false</code></pre>
+<p>IfType 是否为 IF_TYPE_SOFTWARE_LOOPBACK。</p>
+<h4 id="adapterinfoiswireless字段"><code>AdapterInfo::IsWireless</code>（字段）</h4>
+<pre><code class="language-cpp">bool IsWireless = false</code></pre>
+<p>IfType 是否为 IF_TYPE_IEEE80211（Wi-Fi）。</p>
+<h4 id="adapterinfounicast字段"><code>AdapterInfo::Unicast</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;AdapterAddress&gt; Unicast</code></pre>
+<p>单播地址集合（IPv4 与 IPv6 混排，顺序沿用系统返回顺序）。</p>
+<h4 id="adapterinfogateways字段"><code>AdapterInfo::Gateways</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Gateways</code></pre>
+<p>默认网关文本集合，仅枚举 GetAdaptersAddresses 报告的条目。</p>
+<h4 id="adapterinfodnsservers字段"><code>AdapterInfo::DnsServers</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; DnsServers</code></pre>
+<p>本接口配置的 DNS 服务器文本集合。</p>
+<h4 id="adapterinfototext方法"><code>AdapterInfo::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>把快照格式化成单行可读文本，供日志与断言输出。</p>
+<ul><li>返回：包含名称、描述、MAC、速率、索引、MTU、状态标志以及地址 / 网关 / DNS 列表的非空文本。适配器名与描述原样输出，不做转义。</li></ul>
+<h4 id="adapterenumerator类型"><code>AdapterEnumerator</code>（类型）</h4>
+<pre><code class="language-cpp">class AdapterEnumerator final {</code></pre>
+<p>本机适配器枚举器。所有方法都是静态的、只读且不抛异常。</p>
+<h4 id="adapterenumeratorlist方法"><code>AdapterEnumerator::List</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;AdapterInfo&gt; List(String&amp; error)</code></pre>
+<p>枚举全部适配器（IPv4 / IPv6 双栈，包含未启用与回环接口）。</p>
+<ul><li>参数 <code>error</code>：成功时清空；失败时写入 FormatMessageW 生成的文本。</li><li>返回：适配器列表；失败时为空列表，具体原因见 error。</li><li>说明：调用 GetAdaptersAddresses(AF_UNSPEC, GAA_FLAG_INCLUDE_GATEWAYS | GAA_FLAG_SKIP_ANYCAST | GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_INCLUDE_PREFIX)。 额外加上 INCLUDE_PREFIX 是为了让 OnLinkPrefixLength 有效——不加时 系统把前缀长度留作 0。缓冲区不足（ERROR_BUFFER_OVERFLOW）时按系统 回写的大小扩容重试，最多 8 轮。</li></ul>
+<h4 id="adapterenumeratorfindbyname方法"><code>AdapterEnumerator::FindByName</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FindByName(const String&amp; keyword, AdapterInfo&amp; out, String&amp; error)</code></pre>
+<p>按名称或描述的模糊匹配查找第一个适配器。</p>
+<ul><li>参数 <code>keyword</code>：名称 / 描述中的子串，例如 "loopback"。</li><li>参数 <code>out</code>：命中时写入完整快照；未命中保持不变。</li><li>参数 <code>error</code>：成功时清空；枚举失败或没有匹配时写入原因。</li><li>返回：命中返回 true；枚举失败或无匹配返回 false。</li><li>说明：匹配规则：忽略 ASCII 大小写，关键字作为子串出现即可。 先检查 Name（FriendlyName），再检查 Description；关键字为空时返回 false。</li></ul>
+<h4 id="adapterenumeratordefault方法"><code>AdapterEnumerator::Default</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Default(AdapterInfo&amp; out, String&amp; error)</code></pre>
+<p>选取默认路由出口适配器。</p>
+<ul><li>参数 <code>out</code>：命中时写入完整快照；未命中保持不变。</li><li>参数 <code>error</code>：成功时清空；枚举失败或没有候选时写入原因。</li><li>返回：命中返回 true；失败返回 false。</li><li>说明：判定顺序按枚举顺序取第一个同时满足“IsUp、非 Loopback、至少有一个网关” 的接口。这里不读取路由表，因此多默认路由的场景下结果取决于系统的 接口顺序；对常见单出口主机与系统首选路径一致。</li></ul>
+<h4 id="adapterstatistics类型"><code>AdapterStatistics</code>（类型）</h4>
+<pre><code class="language-cpp">struct AdapterStatistics {</code></pre>
+<p>单个接口的累计收发计数快照（来自 MIB_IF_ROW2）。</p>
+<h4 id="adapterstatisticsinoctets字段"><code>AdapterStatistics::InOctets</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 InOctets</code></pre>
+<p>累计接收字节数，来自 InOctets（单位字节，驱动统计，可能回绕）。</p>
+<h4 id="adapterstatisticsoutoctets字段"><code>AdapterStatistics::OutOctets</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 OutOctets</code></pre>
+<p>累计发送字节数，来自 OutOctets（单位字节）。</p>
+<h4 id="adapterstatisticsinucastpackets字段"><code>AdapterStatistics::InUcastPackets</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 InUcastPackets</code></pre>
+<p>累计接收单播包数，来自 InUcastPkts。</p>
+<h4 id="adapterstatisticsoutucastpackets字段"><code>AdapterStatistics::OutUcastPackets</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 OutUcastPackets</code></pre>
+<p>累计发送单播包数，来自 OutUcastPkts。</p>
+<h4 id="adapterstatisticsinerrors字段"><code>AdapterStatistics::InErrors</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 InErrors</code></pre>
+<p>累计接收错误数，来自 InErrors。</p>
+<h4 id="adapterstatisticsouterrors字段"><code>AdapterStatistics::OutErrors</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 OutErrors</code></pre>
+<p>累计发送错误数，来自 OutErrors。</p>
+<h4 id="adapterstatisticsindiscards字段"><code>AdapterStatistics::InDiscards</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 InDiscards</code></pre>
+<p>累计接收丢弃数，来自 InDiscards。</p>
+<h4 id="adapterstatisticsoutdiscards字段"><code>AdapterStatistics::OutDiscards</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 OutDiscards</code></pre>
+<p>累计发送丢弃数，来自 OutDiscards。</p>
+<h4 id="adapterstatisticstotext方法"><code>AdapterStatistics::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>把计数格式化成单行可读文本，供日志与断言输出。</p>
+<ul><li>返回：各字段以 <code>Name=value</code> 形式用分号分隔的非空文本。</li></ul>
+<h4 id="adapterstatsreader类型"><code>AdapterStatsReader</code>（类型）</h4>
+<pre><code class="language-cpp">class AdapterStatsReader final {</code></pre>
+<p>接口计数读取器。只调用 GetIfEntry2，不修改任何接口状态。</p>
+<h4 id="adapterstatsreaderread方法"><code>AdapterStatsReader::Read</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Read(UInt32 interfaceIndex, AdapterStatistics&amp; out, String&amp; error)</code></pre>
+<p>读取指定接口的累计计数。</p>
+<ul><li>参数 <code>interfaceIndex</code>：适配器索引，取自 AdapterInfo::InterfaceIndex。</li><li>参数 <code>out</code>：成功时写入计数快照；失败保持不变。</li><li>参数 <code>error</code>：成功时清空；失败时写入 FormatMessageW 生成的文本。</li><li>返回：接口存在且读取成功返回 true；否则 false。</li><li>说明：以 InterfaceIndex 作为键调用 GetIfEntry2；接口不存在时系统返回 ERROR_FILE_NOT_FOUND / ERROR_NOT_FOUND，本方法原样翻译到 error。 输出的计数是驱动自接口创建以来的累计值，不因本调用归零。</li></ul>
+<h4 id="adapterstatsreaderrate方法"><code>AdapterStatsReader::Rate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Rate(const AdapterStatistics&amp; before, const AdapterStatistics&amp; after, Int64 elapsedMs, double&amp; inBps, double&amp; outBps)</code></pre>
+<p>由两次采样估算平均速率。</p>
+<ul><li>参数 <code>before</code>：第一次采样。</li><li>参数 <code>after</code>：第二次采样，应晚于 before。</li><li>参数 <code>elapsedMs</code>：两次采样的间隔，单位毫秒。</li><li>参数 <code>inBps</code>：输出接收速率（bit/s）；失败时不变。</li><li>参数 <code>outBps</code>：输出发送速率（bit/s）；失败时不变。</li><li>返回：elapsedMs 大于 0 时返回 true，否则 false。</li><li>说明：速率为 <code>(after - before) * 8 / (elapsedMs / 1000)</code>，单位 bit/s。 计数器在两次采样之间回绕（after 小于 before）时该方向按 0 处理， 避免负数；elapsedMs 不为正时直接失败。</li></ul>
+<h4 id="networkenvironment类型"><code>NetworkEnvironment</code>（类型）</h4>
+<pre><code class="language-cpp">class NetworkEnvironment final {</code></pre>
+<p>主机级网络环境快照。全部方法只读、不抛异常。</p>
+<h4 id="networkenvironmentisnetworkavailable方法"><code>NetworkEnvironment::IsNetworkAvailable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsNetworkAvailable()</code></pre>
+<p>是否存在“可用”的网络连接。</p>
+<ul><li>返回：存在满足条件的接口时返回 true；枚举失败返回 false。</li><li>说明：判定标准与 AdapterEnumerator::List 的快照一致：至少有一块 OperStatus 为 Up、非环回、且带至少一个单播地址的接口。 这里特意不用 InternetGetConnectedState，以免给使用方新增 wininet.lib 的链接依赖；因此它是“链路可用”而非“能访问互联网” 的判定，nat / 强制门户等场景可能返回 true。</li></ul>
+<h4 id="networkenvironmentlocalipv4addresses方法"><code>NetworkEnvironment::LocalIpv4Addresses</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;String&gt; LocalIpv4Addresses()</code></pre>
+<p>本机全部 IPv4 单播地址（包含回环 127.0.0.1 与未启用接口上的地址）。</p>
+<ul><li>返回：点分 IPv4 文本列表；没有地址或枚举失败时为空列表。</li><li>说明：地址按适配器枚举顺序输出，重复值只保留第一次出现。 枚举失败时返回空列表——本方法没有 error 参数，需要原因时改用 AdapterEnumerator::List。</li></ul>
+<h4 id="networkenvironmentprimarydnssuffix方法"><code>NetworkEnvironment::PrimaryDnsSuffix</code>（方法）</h4>
+<pre><code class="language-cpp">static String PrimaryDnsSuffix()</code></pre>
+<p>主 DNS 后缀（例如域环境中的 corp.example.com）。</p>
+<ul><li>返回：UTF-8 后缀文本；未配置时为空串。</li><li>说明：优先取默认路由出口适配器的 DnsSuffix；该字段为空时退回 GetComputerNameExW(ComputerNameDnsDomain)。二者都没有配置时返回空串， 这在工作组机器上是正常结果，不是错误。</li></ul>
+<h4 id="totext方法"><code>ToText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String AdapterInfo::ToText() const</code></pre>
+<p>函数 <code>ToText</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="totext方法"><code>ToText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String AdapterStatistics::ToText() const</code></pre>
+<p>函数 <code>ToText</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h2 id="asl-network-dnsh">ASL/Network/Dns.h</h2>
+<h4 id="dns类型"><code>Dns</code>（类型）</h4>
+<pre><code class="language-cpp">class Dns {</code></pre>
+<p>类型 <code>Dns</code>：职责与用法见下列公开成员。</p>
+<h4 id="dnsgetendpoints方法"><code>Dns::GetEndPoints</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;IPEndPoint&gt; GetEndPoints(const char* hostName, UInt16 port)</code></pre>
+<p>解析主机名，返回所有端点（失败时返回空列表）</p>
+<ul><li>参数 <code>hostName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>port</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnstryresolve方法"><code>Dns::TryResolve</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryResolve(const char* hostName, UInt16 port, IPEndPoint&amp; endPoint)</code></pre>
+<p>解析并只取第一个端点</p>
+<ul><li>参数 <code>hostName</code>：其类型与用途由方法签名决定。</li><li>参数 <code>port</code>：其类型与用途由方法签名决定。</li><li>参数 <code>endPoint</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsgetendpoints方法"><code>Dns::GetEndPoints</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;IPEndPoint&gt; GetEndPoints(const DnsEndPoint&amp; endPoint)</code></pre>
+<p>按 DnsEndPoint 解析：地址族限定 InterNetwork / InterNetworkV6 时 只保留对应族的结果，Unspecified / Unknown 则不过滤。</p>
+<ul><li>参数 <code>endPoint</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnstryresolve方法"><code>Dns::TryResolve</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryResolve(const DnsEndPoint&amp; endPoint, IPEndPoint&amp; result)</code></pre>
+<p>尝试完成 <code>TryResolve</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>endPoint</code>：其类型与用途由方法签名决定。</li><li>参数 <code>result</code>：接收结果的输出参数；失败时通常保持不变。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="dnsgethostname方法"><code>Dns::GetHostName</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetHostName()</code></pre>
+<p>本机主机名</p>
+<ul><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h2 id="asl-network-dnsclienth">ASL/Network/DnsClient.h</h2>
+<h4 id="dnsrecordtype类型"><code>DnsRecordType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class DnsRecordType : UInt16 {</code></pre>
+<p>DNS 记录类型（常用子集）。</p>
+<h4 id="a枚举值"><code>A</code>（枚举值）</h4>
+<pre><code class="language-cpp">A = 1</code></pre>
+<p>IPv4 地址。</p>
+<h4 id="ns枚举值"><code>Ns</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ns = 2</code></pre>
+<p>权威名称服务器。</p>
+<h4 id="cname枚举值"><code>CName</code>（枚举值）</h4>
+<pre><code class="language-cpp">CName = 5</code></pre>
+<p>规范名称。</p>
+<h4 id="soa枚举值"><code>Soa</code>（枚举值）</h4>
+<pre><code class="language-cpp">Soa = 6</code></pre>
+<p>权威区起始。</p>
+<h4 id="ptr枚举值"><code>Ptr</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ptr = 12</code></pre>
+<p>反向指针。</p>
+<h4 id="mx枚举值"><code>Mx</code>（枚举值）</h4>
+<pre><code class="language-cpp">Mx = 15</code></pre>
+<p>邮件交换。</p>
+<h4 id="txt枚举值"><code>Txt</code>（枚举值）</h4>
+<pre><code class="language-cpp">Txt = 16</code></pre>
+<p>文本。</p>
+<h4 id="aaaa枚举值"><code>Aaaa</code>（枚举值）</h4>
+<pre><code class="language-cpp">Aaaa = 28</code></pre>
+<p>IPv6 地址（RFC 3596）。</p>
+<h4 id="srv枚举值"><code>Srv</code>（枚举值）</h4>
+<pre><code class="language-cpp">Srv = 33</code></pre>
+<p>服务定位（RFC 2782）。</p>
+<h4 id="caa枚举值"><code>Caa</code>（枚举值）</h4>
+<pre><code class="language-cpp">Caa = 257</code></pre>
+<p>证书颁发机构授权（RFC 8659）。</p>
+<h4 id="dnsresponsecode类型"><code>DnsResponseCode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class DnsResponseCode : UInt8 {</code></pre>
+<p>DNS 响应码（RCODE）。</p>
+<h4 id="noerror枚举值"><code>NoError</code>（枚举值）</h4>
+<pre><code class="language-cpp">NoError = 0</code></pre>
+<p>无错误。</p>
+<h4 id="formaterror枚举值"><code>FormatError</code>（枚举值）</h4>
+<pre><code class="language-cpp">FormatError = 1</code></pre>
+<p>格式错误。</p>
+<h4 id="serverfailure枚举值"><code>ServerFailure</code>（枚举值）</h4>
+<pre><code class="language-cpp">ServerFailure = 2</code></pre>
+<p>服务器失败。</p>
+<h4 id="nameerror枚举值"><code>NameError</code>（枚举值）</h4>
+<pre><code class="language-cpp">NameError = 3</code></pre>
+<p>域名不存在（NXDOMAIN）。</p>
+<h4 id="notimplemented枚举值"><code>NotImplemented</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotImplemented = 4</code></pre>
+<p>未实现。</p>
+<h4 id="refused枚举值"><code>Refused</code>（枚举值）</h4>
+<pre><code class="language-cpp">Refused = 5</code></pre>
+<p>拒绝。</p>
+<h4 id="dnsquestion类型"><code>DnsQuestion</code>（类型）</h4>
+<pre><code class="language-cpp">struct DnsQuestion {</code></pre>
+<p>问题区条目。</p>
+<h4 id="dnsquestionname字段"><code>DnsQuestion::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>查询名（已解压的点分形式）。</p>
+<h4 id="dnsquestiontype字段"><code>DnsQuestion::Type</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Type = 1</code></pre>
+<p>记录类型。</p>
+<h4 id="dnsquestionclass字段"><code>DnsQuestion::Class</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Class = 1</code></pre>
+<p>类（通常 1 = IN）。</p>
+<h4 id="dnsresourcerecord类型"><code>DnsResourceRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct DnsResourceRecord {</code></pre>
+<p>资源记录。</p>
+<h4 id="dnsresourcerecordname字段"><code>DnsResourceRecord::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>记录名（已解压）。</p>
+<h4 id="dnsresourcerecordtype字段"><code>DnsResourceRecord::Type</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Type = 1</code></pre>
+<p>记录类型。</p>
+<h4 id="dnsresourcerecordclass字段"><code>DnsResourceRecord::Class</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Class = 1</code></pre>
+<p>类。</p>
+<h4 id="dnsresourcerecordttl字段"><code>DnsResourceRecord::Ttl</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Ttl</code></pre>
+<p>生存时间（秒）。</p>
+<h4 id="dnsresourcerecordrdata字段"><code>DnsResourceRecord::Rdata</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; Rdata</code></pre>
+<p>Rdata 原始字节。</p>
+<h4 id="dnsresourcerecordrdataoffset字段"><code>DnsResourceRecord::RdataOffset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType RdataOffset</code></pre>
+<p>Rdata 在完整报文里的绝对偏移（解码时填写； 供 CNAME / MX / SRV 等解析压缩指针使用；手工构造的记录为 0）。</p>
+<h4 id="dnsresourcerecordtrygetaddress方法"><code>DnsResourceRecord::TryGetAddress</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetAddress(IPAddress&amp; address) const</code></pre>
+<p>把 Rdata 解释为 IPv4 地址（仅 A 记录）。</p>
+<ul><li>参数 <code>address</code>：输出地址。</li><li>返回：类型不符或长度不对时 false。</li></ul>
+<h4 id="dnsresourcerecordtrygetdomainname方法"><code>DnsResourceRecord::TryGetDomainName</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetDomainName(const Collections::List&lt;Byte&gt;&amp; message, String&amp; name) const</code></pre>
+<p>把 Rdata 解释为域名（CNAME / NS / PTR）。</p>
+<ul><li>参数 <code>message</code>：完整报文字节（供指针压缩解引用）。</li><li>参数 <code>name</code>：输出域名。</li><li>返回：类型不符或解压失败时 false。</li></ul>
+<h4 id="dnsresourcerecordtrygettexts方法"><code>DnsResourceRecord::TryGetTexts</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetTexts(Collections::List&lt;String&gt;&amp; texts) const</code></pre>
+<p>把 Rdata 解释为 TXT 字符串集（每段一串）。</p>
+<ul><li>参数 <code>texts</code>：输出字符串列表。</li><li>返回：类型不符或段长非法时 false。</li></ul>
+<h4 id="dnsresourcerecordtrygetmailexchange方法"><code>DnsResourceRecord::TryGetMailExchange</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetMailExchange(const Collections::List&lt;Byte&gt;&amp; message, UInt16&amp; preference, String&amp; exchange) const</code></pre>
+<p>把 Rdata 解释为 MX（优先级 + 交换主机）。</p>
+<ul><li>参数 <code>message</code>：完整报文（解压缩用）。</li><li>参数 <code>preference</code>：输出优先级。</li><li>参数 <code>exchange</code>：输出交换主机名。</li><li>返回：是否成功。</li></ul>
+<h4 id="dnsresourcerecordtrygetservice方法"><code>DnsResourceRecord::TryGetService</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetService(const Collections::List&lt;Byte&gt;&amp; message, UInt16&amp; priority, UInt16&amp; weight, UInt16&amp; port, String&amp; target) const</code></pre>
+<p>把 Rdata 解释为 SRV（优先级 权重 端口 目标）。</p>
+<ul><li>参数 <code>message</code>：完整报文（解压缩用）。</li><li>参数 <code>priority</code>：输出优先级。</li><li>参数 <code>weight</code>：输出权重。</li><li>参数 <code>port</code>：输出端口。</li><li>参数 <code>target</code>：输出目标主机。</li><li>返回：是否成功。</li></ul>
+<h4 id="dnsresourcerecorddecodename方法"><code>DnsResourceRecord::DecodeName</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecodeName(const Byte* message, SizeType messageLength, SizeType&amp; position, String&amp; output)</code></pre>
+<p>解压域名字符串（支持 RFC 1035 指针压缩；跟随深度限 32）。</p>
+<ul><li>参数 <code>message</code>：完整报文。</li><li>参数 <code>messageLength</code>：报文长度。</li><li>参数 <code>position</code>：起点偏移（成功后移动到 Rdata 内的下一个元素；指针跳转不推进）。</li><li>参数 <code>output</code>：输出点分域名。</li><li>返回：是否成功。</li></ul>
+<h4 id="dnsmessage类型"><code>DnsMessage</code>（类型）</h4>
+<pre><code class="language-cpp">class DnsMessage final {</code></pre>
+<p>类型 <code>DnsMessage</code>：职责与用法见下列公开成员。</p>
+<h4 id="dnsmessageid字段"><code>DnsMessage::Id</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Id</code></pre>
+<p>事务 ID。</p>
+<h4 id="dnsmessageflags字段"><code>DnsMessage::Flags</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Flags</code></pre>
+<p>标志位原始值（QR/Opcode/AA/TC/RD/RA/Z/RCODE）。</p>
+<h4 id="dnsmessagequestions字段"><code>DnsMessage::Questions</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;DnsQuestion&gt; Questions</code></pre>
+<p>问题区。</p>
+<h4 id="dnsmessageanswers字段"><code>DnsMessage::Answers</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;DnsResourceRecord&gt; Answers</code></pre>
+<p>回答区。</p>
+<h4 id="dnsmessageauthority字段"><code>DnsMessage::Authority</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;DnsResourceRecord&gt; Authority</code></pre>
+<p>权威区。</p>
+<h4 id="dnsmessageadditional字段"><code>DnsMessage::Additional</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;DnsResourceRecord&gt; Additional</code></pre>
+<p>附加区。</p>
+<h4 id="dnsmessageisresponse方法"><code>DnsMessage::IsResponse</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsResponse() const noexcept</code></pre>
+<p>是否为响应（QR 位）。</p>
+<ul><li>返回：QR 位值。</li></ul>
+<h4 id="dnsmessagesetresponse方法"><code>DnsMessage::SetResponse</code>（方法）</h4>
+<pre><code class="language-cpp">void SetResponse(bool isResponse) noexcept</code></pre>
+<p>设置 QR 位。</p>
+<ul><li>参数 <code>isResponse</code>：是否响应。</li></ul>
+<h4 id="dnsmessagerecursiondesired方法"><code>DnsMessage::RecursionDesired</code>（方法）</h4>
+<pre><code class="language-cpp">bool RecursionDesired() const noexcept</code></pre>
+<p>递归期望（RD 位）。</p>
+<ul><li>返回：RD 位值。</li></ul>
+<h4 id="dnsmessagesetrecursiondesired方法"><code>DnsMessage::SetRecursionDesired</code>（方法）</h4>
+<pre><code class="language-cpp">void SetRecursionDesired(bool desired) noexcept</code></pre>
+<p>设置 RD 位。</p>
+<ul><li>参数 <code>desired</code>：是否递归期望。</li></ul>
+<h4 id="dnsmessagetruncated方法"><code>DnsMessage::Truncated</code>（方法）</h4>
+<pre><code class="language-cpp">bool Truncated() const noexcept</code></pre>
+<p>报文被截断（TC 位）。</p>
+<ul><li>返回：TC 位值。</li></ul>
+<h4 id="dnsmessageresponsecode方法"><code>DnsMessage::ResponseCode</code>（方法）</h4>
+<pre><code class="language-cpp">DnsResponseCode ResponseCode() const noexcept</code></pre>
+<p>响应码（RCODE 低 4 位）。</p>
+<ul><li>返回：RCODE。</li></ul>
+<h4 id="dnsmessageencode方法"><code>DnsMessage::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; Encode() const</code></pre>
+<p>编码为线上格式字节。</p>
+<ul><li>返回：报文字节。</li></ul>
+<h4 id="dnsmessagetrydecode方法"><code>DnsMessage::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const Byte* data, SizeType length, DnsMessage&amp; output)</code></pre>
+<p>从线上格式解码（指针压缩全解）。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>length</code>：数据字节数。</li><li>参数 <code>output</code>：输出报文；失败时不修改。</li><li>返回：格式非法时 false。</li></ul>
+<h4 id="dnsclient类型"><code>DnsClient</code>（类型）</h4>
+<pre><code class="language-cpp">class DnsClient final {</code></pre>
+<p>类型 <code>DnsClient</code>：职责与用法见下列公开成员。</p>
+<h4 id="dnsclientdefaultport字段"><code>DnsClient::DefaultPort</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt16 DefaultPort = 53</code></pre>
+<p>DNS 服务端默认端口。</p>
+<h4 id="dnsclientmaxudpsize字段"><code>DnsClient::MaxUdpSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaxUdpSize = 512</code></pre>
+<p>UDP 报文建议上限（超过则必须走 TCP）。</p>
+<h4 id="dnsclientdnsclient方法"><code>DnsClient::DnsClient</code>（方法）</h4>
+<pre><code class="language-cpp">DnsClient()</code></pre>
+<p>构造 <code>DnsClient</code>：按参数初始化实例。</p>
+<h4 id="dnsclientbuildquery方法"><code>DnsClient::BuildQuery</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Byte&gt; BuildQuery(UInt16 id, const StringView&amp; name, DnsRecordType type)</code></pre>
+<p>构造标准递归查询报文。</p>
+<ul><li>参数 <code>id</code>：事务 ID（调用方随机生成）。</li><li>参数 <code>name</code>：查询名（点分形式）。</li><li>参数 <code>type</code>：记录类型。</li><li>返回：查询报文字节。</li></ul>
+<h4 id="dnsclienttryqueryudp方法"><code>DnsClient::TryQueryUdp</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryQueryUdp(const IPAddress&amp; server, const Collections::List&lt;Byte&gt;&amp; query, Collections::List&lt;Byte&gt;&amp; response, Int32 timeoutMilliseconds = 3000, UInt16 port = DefaultPort)</code></pre>
+<p>通过 UDP 向指定服务器发送查询并等待响应。</p>
+<ul><li>参数 <code>server</code>：DNS 服务器地址。</li><li>参数 <code>query</code>：查询报文。</li><li>参数 <code>response</code>：输出响应报文字节。</li><li>参数 <code>timeoutMilliseconds</code>：等待超时（毫秒）。</li><li>参数 <code>port</code>：服务器端口。</li><li>返回：收发失败 / 超时 / 响应截断时 false。</li></ul>
+<h4 id="dnsclienttryquerytcp方法"><code>DnsClient::TryQueryTcp</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryQueryTcp(const IPAddress&amp; server, const Collections::List&lt;Byte&gt;&amp; query, Collections::List&lt;Byte&gt;&amp; response, Int32 timeoutMilliseconds = 3000, UInt16 port = DefaultPort)</code></pre>
+<p>通过 TCP 向指定服务器发送查询（带 2 字节长度前缀）。</p>
+<ul><li>参数 <code>server</code>：DNS 服务器地址。</li><li>参数 <code>query</code>：查询报文。</li><li>参数 <code>response</code>：输出响应报文字节（不含长度前缀）。</li><li>参数 <code>timeoutMilliseconds</code>：等待超时（毫秒）。</li><li>参数 <code>port</code>：服务器端口。</li><li>返回：是否成功。</li></ul>
+<h4 id="dnsclienttryquery方法"><code>DnsClient::TryQuery</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryQuery(const IPAddress&amp; server, const Collections::List&lt;Byte&gt;&amp; query, DnsMessage&amp; response, Int32 timeoutMilliseconds = 3000, UInt16 port = DefaultPort)</code></pre>
+<p>完整查询：先 UDP，若响应带 TC 位再回退 TCP。</p>
+<ul><li>参数 <code>server</code>：DNS 服务器地址。</li><li>参数 <code>query</code>：查询报文。</li><li>参数 <code>response</code>：输出解析后的响应报文。</li><li>参数 <code>timeoutMilliseconds</code>：每次尝试的超时（毫秒）。</li><li>参数 <code>port</code>：服务器端口。</li><li>返回：是否成功（含 RCODE 校验由调用方决定）。</li></ul>
+<h4 id="tryquerytcp方法"><code>TryQueryTcp</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool DnsClient::TryQueryTcp(const IPAddress&amp; server, const Collections::List&lt;Byte&gt;&amp; query, Collections::List&lt;Byte&gt;&amp; response, Int32 timeoutMilliseconds, UInt16 port)</code></pre>
+<p>通过 TCP 向指定服务器发送查询（带 2 字节长度前缀）。</p>
+<h2 id="asl-network-endpointh">ASL/Network/EndPoint.h</h2>
+<h4 id="endpoint类型"><code>EndPoint</code>（类型）</h4>
+<pre><code class="language-cpp">class EndPoint {</code></pre>
+<p>类型 <code>EndPoint</code>：职责与用法见下列公开成员。</p>
+<h4 id="endpointaddressfamilyname方法"><code>EndPoint::AddressFamilyName</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* AddressFamilyName(AddressFamily family) noexcept</code></pre>
+<p>地址族名称，与 .NET 的枚举名一致（用于 DnsEndPoint::ToString）</p>
+<ul><li>参数 <code>family</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpoint类型"><code>DnsEndPoint</code>（类型）</h4>
+<pre><code class="language-cpp">class DnsEndPoint : public EndPoint {</code></pre>
+<p>类型 <code>DnsEndPoint</code>：职责与用法见下列公开成员。</p>
+<h4 id="dnsendpointdnsendpoint方法"><code>DnsEndPoint::DnsEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">DnsEndPoint()</code></pre>
+<p>默认构造得到一个空端点（仅便于放进容器）；显式构造会严格校验</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpointdnsendpoint方法"><code>DnsEndPoint::DnsEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">DnsEndPoint(const String&amp; host, int port, AddressFamily family = AddressFamily::Unspecified)</code></pre>
+<p>构造 <code>DnsEndPoint</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>host</code>：输入参数 <code>host</code>。</li><li>参数 <code>port</code>：输入参数 <code>port</code>。</li><li>参数 <code>family</code>：输入参数 <code>family</code>。</li></ul>
+<h4 id="dnsendpointdnsendpoint方法"><code>DnsEndPoint::DnsEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">DnsEndPoint(const char* host, int port, AddressFamily family = AddressFamily::Unspecified) : DnsEndPoint(String(host), port, family)</code></pre>
+<p>构造 <code>DnsEndPoint</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>host</code>：输入参数 <code>host</code>。</li><li>参数 <code>port</code>：输入参数 <code>port</code>。</li><li>参数 <code>family</code>：输入参数 <code>family</code>。</li></ul>
+<h4 id="dnsendpointhost方法"><code>DnsEndPoint::Host</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Host() const noexcept</code></pre>
+<p>提供 <code>Host</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpointsethost方法"><code>DnsEndPoint::SetHost</code>（方法）</h4>
+<pre><code class="language-cpp">void SetHost(const String&amp; host)</code></pre>
+<p>设置 <code>SetHost</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>host</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpointport方法"><code>DnsEndPoint::Port</code>（方法）</h4>
+<pre><code class="language-cpp">UInt16 Port() const noexcept</code></pre>
+<p>提供 <code>Port</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpointsetport方法"><code>DnsEndPoint::SetPort</code>（方法）</h4>
+<pre><code class="language-cpp">void SetPort(int port)</code></pre>
+<p>设置 <code>SetPort</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>port</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpointfamily方法"><code>DnsEndPoint::Family</code>（方法）</h4>
+<pre><code class="language-cpp">AddressFamily Family() const noexcept</code></pre>
+<p>C++ 里方法名不能与 AddressFamily 类型同名，因此用 Family()</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpointgetaddressfamily方法"><code>DnsEndPoint::GetAddressFamily</code>（方法）</h4>
+<pre><code class="language-cpp">AddressFamily GetAddressFamily() const noexcept</code></pre>
+<p>获取 <code>GetAddressFamily</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="dnsendpointsetaddressfamily方法"><code>DnsEndPoint::SetAddressFamily</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAddressFamily(AddressFamily family) noexcept</code></pre>
+<p>设置 <code>SetAddressFamily</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>family</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="dnsendpointtostring方法"><code>DnsEndPoint::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="dnsendpointequals方法"><code>DnsEndPoint::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">bool Equals(const DnsEndPoint&amp; other) const</code></pre>
+<p>主机名大小写不敏感（.NET 行为），端口与地址族也必须相同</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="dnsendpointoperator方法"><code>DnsEndPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const DnsEndPoint&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="dnsendpointoperator方法"><code>DnsEndPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const DnsEndPoint&amp; other) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="dnsendpointgethashcode方法"><code>DnsEndPoint::GetHashCode</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetHashCode() const noexcept</code></pre>
+<p>获取 <code>GetHashCode</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h2 id="asl-network-ipaddressh">ASL/Network/IPAddress.h</h2>
+<h4 id="ipaddress类型"><code>IPAddress</code>（类型）</h4>
+<pre><code class="language-cpp">class IPAddress {</code></pre>
+<p>类型 <code>IPAddress</code>：职责与用法见下列公开成员。</p>
+<h4 id="ipaddressmaxbytes字段"><code>IPAddress::MaxBytes</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaxBytes = 16</code></pre>
+<p>保存 <code>MaxBytes</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="ipaddressipaddress方法"><code>IPAddress::IPAddress</code>（方法）</h4>
+<pre><code class="language-cpp">IPAddress() noexcept : bytes</code></pre>
+<p>提供 <code>IPAddress</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressipaddress方法"><code>IPAddress::IPAddress</code>（方法）</h4>
+<pre><code class="language-cpp">IPAddress(AddressFamily addressFamily, const Byte* rawBytes, SizeType length, UInt32 scope = 0) noexcept : bytes</code></pre>
+<p>提供 <code>IPAddress</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>addressFamily</code>：其类型与用途由方法签名决定。</li><li>参数 <code>rawBytes</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>参数 <code>scope</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressmemcpy方法"><code>IPAddress::memcpy</code>（方法）</h4>
+<pre><code class="language-cpp">std::memcpy(static_cast&lt;void*&gt;(bytes), static_cast&lt;const void*&gt;(rawBytes), copyCount)</code></pre>
+<p>函数 <code>memcpy</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>static_cast&lt;void*&gt;(bytes)</code>。</li><li>参数 <code>arg2</code>：输入参数 <code>static_cast&lt;const void*&gt;(rawBytes)</code>。</li><li>参数 <code>copyCount</code>：输入参数 <code>copyCount</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="ipaddressfromipv4方法"><code>IPAddress::FromIPv4</code>（方法）</h4>
+<pre><code class="language-cpp">static IPAddress FromIPv4(Byte a, Byte b, Byte c, Byte d) noexcept</code></pre>
+<p>由 4 个字节构造 IPv4</p>
+<ul><li>参数 <code>a</code>：其类型与用途由方法签名决定。</li><li>参数 <code>b</code>：其类型与用途由方法签名决定。</li><li>参数 <code>c</code>：其类型与用途由方法签名决定。</li><li>参数 <code>d</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressfromipv6方法"><code>IPAddress::FromIPv6</code>（方法）</h4>
+<pre><code class="language-cpp">static IPAddress FromIPv6(const Byte raw[16], UInt32 scope = 0) noexcept</code></pre>
+<p>由 16 个字节构造 IPv6</p>
+<h4 id="ipaddressany方法"><code>IPAddress::Any</code>（方法）</h4>
+<pre><code class="language-cpp">static IPAddress Any(AddressFamily addressFamily = AddressFamily::InterNetwork) noexcept</code></pre>
+<p>提供 <code>Any</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>addressFamily</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressloopback方法"><code>IPAddress::Loopback</code>（方法）</h4>
+<pre><code class="language-cpp">static IPAddress Loopback(AddressFamily addressFamily = AddressFamily::InterNetwork) noexcept</code></pre>
+<p>提供 <code>Loopback</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>addressFamily</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressbroadcast方法"><code>IPAddress::Broadcast</code>（方法）</h4>
+<pre><code class="language-cpp">static IPAddress Broadcast() noexcept</code></pre>
+<p>提供 <code>Broadcast</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressfamily方法"><code>IPAddress::Family</code>（方法）</h4>
+<pre><code class="language-cpp">AddressFamily Family() const noexcept</code></pre>
+<p>提供 <code>Family</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressscopeid方法"><code>IPAddress::ScopeId</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ScopeId() const noexcept</code></pre>
+<p>提供 <code>ScopeId</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressisipv4方法"><code>IPAddress::IsIPv4</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsIPv4() const noexcept</code></pre>
+<p>判断 <code>IsIPv4</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="ipaddressisipv6方法"><code>IPAddress::IsIPv6</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsIPv6() const noexcept</code></pre>
+<p>判断 <code>IsIPv6</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="ipaddressisunspecified方法"><code>IPAddress::IsUnspecified</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUnspecified() const noexcept</code></pre>
+<p>判断 <code>IsUnspecified</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="ipaddressisloopback方法"><code>IPAddress::IsLoopback</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsLoopback() const noexcept</code></pre>
+<p>判断 <code>IsLoopback</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="ipaddressgetbytes方法"><code>IPAddress::GetBytes</code>（方法）</h4>
+<pre><code class="language-cpp">const Byte* GetBytes() const noexcept</code></pre>
+<p>取原始字节（IPv4 为 4 字节，IPv6 为 16 字节）</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="ipaddressbytecount方法"><code>IPAddress::ByteCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ByteCount() const noexcept</code></pre>
+<p>提供 <code>ByteCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddresstryparse方法"><code>IPAddress::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const char* text, IPAddress&amp; out) noexcept</code></pre>
+<p>解析并写入 out；失败返回 false（out 保持原值）</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>out</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddressparse方法"><code>IPAddress::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static IPAddress Parse(const char* text) noexcept</code></pre>
+<p>解析，失败返回未指定地址</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipaddresstostring方法"><code>IPAddress::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="ipaddresstostring方法"><code>IPAddress::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString(const String&amp; format) const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>参数 <code>format</code>：目标格式。</li><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="ipaddressoperator方法"><code>IPAddress::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const IPAddress&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="ipaddressoperator方法"><code>IPAddress::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const IPAddress&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="ipaddressoperator方法"><code>IPAddress::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator&lt;(const IPAddress&amp; other) const noexcept</code></pre>
+<p>字典序比较（按字节比较，便于放进有序容器）</p>
+<h4 id="ipaddressgethashcode方法"><code>IPAddress::GetHashCode</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetHashCode() const noexcept</code></pre>
+<p>获取 <code>GetHashCode</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="ipendpoint类型"><code>IPEndPoint</code>（类型）</h4>
+<pre><code class="language-cpp">class IPEndPoint : public EndPoint {</code></pre>
+<p>类型 <code>IPEndPoint</code>：职责与用法见下列公开成员。</p>
+<h4 id="ipendpointipendpoint方法"><code>IPEndPoint::IPEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint() noexcept : address() , port(0)</code></pre>
+<p>提供 <code>IPEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipendpointipendpoint方法"><code>IPEndPoint::IPEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint(const IPAddress&amp; endpointAddress, UInt16 endpointPort) noexcept : address(endpointAddress) , port(endpointPort)</code></pre>
+<p>提供 <code>IPEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>endpointAddress</code>：其类型与用途由方法签名决定。</li><li>参数 <code>endpointPort</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipendpointaddress方法"><code>IPEndPoint::Address</code>（方法）</h4>
+<pre><code class="language-cpp">const IPAddress&amp; Address() const noexcept</code></pre>
+<p>提供 <code>Address</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipendpointport方法"><code>IPEndPoint::Port</code>（方法）</h4>
+<pre><code class="language-cpp">UInt16 Port() const noexcept</code></pre>
+<p>提供 <code>Port</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipendpointfamily方法"><code>IPEndPoint::Family</code>（方法）</h4>
+<pre><code class="language-cpp">AddressFamily Family() const noexcept</code></pre>
+<p>对应 .NET EndPoint.AddressFamily（C++ 里避开与类型同名的属性）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipendpointgetaddressfamily方法"><code>IPEndPoint::GetAddressFamily</code>（方法）</h4>
+<pre><code class="language-cpp">AddressFamily GetAddressFamily() const noexcept</code></pre>
+<p>获取 <code>GetAddressFamily</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="ipendpointsetaddress方法"><code>IPEndPoint::SetAddress</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAddress(const IPAddress&amp; value) noexcept</code></pre>
+<p>设置 <code>SetAddress</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipendpointsetport方法"><code>IPEndPoint::SetPort</code>（方法）</h4>
+<pre><code class="language-cpp">void SetPort(UInt16 value) noexcept</code></pre>
+<p>设置 <code>SetPort</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="ipendpointtostring方法"><code>IPEndPoint::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
+<ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h4 id="ipendpointoperator方法"><code>IPEndPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const IPEndPoint&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="ipendpointoperator方法"><code>IPEndPoint::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const IPEndPoint&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="ipendpointgethashcode方法"><code>IPEndPoint::GetHashCode</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetHashCode() const noexcept</code></pre>
+<p>获取 <code>GetHashCode</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h2 id="asl-network-socketh">ASL/Network/Socket.h</h2>
+<h4 id="tonativeaddress方法"><code>ToNativeAddress</code>（方法）</h4>
+<pre><code class="language-cpp">inline int ToNativeAddress(const IPEndPoint&amp; endPoint, sockaddr_storage&amp; storage) noexcept</code></pre>
+<p>IPEndPoint -&gt; sockaddr_storage；返回写入的字节数（0 表示失败）</p>
+<h4 id="fromnativeaddress方法"><code>FromNativeAddress</code>（方法）</h4>
+<pre><code class="language-cpp">inline IPEndPoint FromNativeAddress(const sockaddr_storage&amp; storage) noexcept</code></pre>
+<p>sockaddr_storage -&gt; IPEndPoint</p>
+<ul><li>参数 <code>storage</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socket类型"><code>Socket</code>（类型）</h4>
+<pre><code class="language-cpp">class Socket {</code></pre>
+<p>类型 <code>Socket</code>：职责与用法见下列公开成员。</p>
+<h4 id="socketsocket方法"><code>Socket::Socket</code>（方法）</h4>
+<pre><code class="language-cpp">Socket() noexcept : handle(InvalidSocket) , family(AddressFamily::Unknown) , type(SocketType::Stream)</code></pre>
+<p>提供 <code>Socket</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsocket方法"><code>Socket::Socket</code>（方法）</h4>
+<pre><code class="language-cpp">Socket(AddressFamily addressFamily, SocketType socketType) noexcept : handle(InvalidSocket) , family(addressFamily) , type(socketType)</code></pre>
+<p>提供 <code>Socket</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>addressFamily</code>：其类型与用途由方法签名决定。</li><li>参数 <code>socketType</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsocket方法"><code>Socket::~Socket</code>（方法）</h4>
+<pre><code class="language-cpp">~Socket()</code></pre>
+<p>提供 <code>~Socket</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsocket方法"><code>Socket::Socket</code>（方法）</h4>
+<pre><code class="language-cpp">Socket(const Socket&amp;)</code></pre>
+<p>构造 <code>Socket</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Socket&amp;</code>。</li></ul>
+<h4 id="socketoperator方法"><code>Socket::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Socket&amp; operator=(const Socket&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="socketsocket方法"><code>Socket::Socket</code>（方法）</h4>
+<pre><code class="language-cpp">Socket(Socket&amp;&amp; other) noexcept : handle(other.handle) , family(other.family) , type(other.type)</code></pre>
+<p>提供 <code>Socket</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketoperator方法"><code>Socket::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Socket&amp; operator=(Socket&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="socketisvalid方法"><code>Socket::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断 <code>IsValid</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="sockethandle方法"><code>Socket::Handle</code>（方法）</h4>
+<pre><code class="language-cpp">NativeSocket Handle() const noexcept</code></pre>
+<p>提供 <code>Handle</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketfamily方法"><code>Socket::Family</code>（方法）</h4>
+<pre><code class="language-cpp">AddressFamily Family() const noexcept</code></pre>
+<p>提供 <code>Family</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sockettype方法"><code>Socket::Type</code>（方法）</h4>
+<pre><code class="language-cpp">SocketType Type() const noexcept</code></pre>
+<p>提供 <code>Type</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketopen方法"><code>Socket::Open</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Open(AddressFamily addressFamily, SocketType socketType) noexcept</code></pre>
+<p>创建底层套接字（已在构造时自动完成，重复调用会先关闭旧的）</p>
+<ul><li>参数 <code>addressFamily</code>：其类型与用途由方法签名决定。</li><li>参数 <code>socketType</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketclose方法"><code>Socket::Close</code>（方法）</h4>
+<pre><code class="language-cpp">void Close() noexcept</code></pre>
+<p>执行 <code>Close</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketrelease方法"><code>Socket::Release</code>（方法）</h4>
+<pre><code class="language-cpp">NativeSocket Release() noexcept</code></pre>
+<p>交出所有权，之后本对象不再持有套接字</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketbind方法"><code>Socket::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Bind(const IPEndPoint&amp; localEndPoint) noexcept</code></pre>
+<p>提供 <code>Bind</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>localEndPoint</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketlisten方法"><code>Socket::Listen</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Listen(int backlog = 128) noexcept</code></pre>
+<p>提供 <code>Listen</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>backlog</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketconnect方法"><code>Socket::Connect</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Connect(const IPEndPoint&amp; remoteEndPoint, Int32 timeoutMilliseconds = -1) noexcept</code></pre>
+<p>连接远端；timeoutMilliseconds &lt; 0 表示不限时</p>
+<ul><li>参数 <code>remoteEndPoint</code>：其类型与用途由方法签名决定。</li><li>参数 <code>timeoutMilliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketaccept方法"><code>Socket::Accept</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Accept(Socket&amp; accepted) const noexcept</code></pre>
+<p>接受连接（阻塞；配合 SetReceiveTimeout 可限时）</p>
+<ul><li>参数 <code>accepted</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsend方法"><code>Socket::Send</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus Send(const void* data, SizeType length) const noexcept</code></pre>
+<p>发送数据；Transferred 为本次实际发送的字节数</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketreceive方法"><code>Socket::Receive</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus Receive(void* buffer, SizeType capacity) const noexcept</code></pre>
+<p>接收数据；返回 0 字节且 Error == Closed 表示对端已关闭</p>
+<ul><li>参数 <code>buffer</code>：目标缓冲区。</li><li>参数 <code>capacity</code>：容量上限。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsendto方法"><code>Socket::SendTo</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus SendTo(const void* data, SizeType length, const IPEndPoint&amp; destination) const noexcept</code></pre>
+<p>提供 <code>SendTo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketreceivefrom方法"><code>Socket::ReceiveFrom</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus ReceiveFrom(void* buffer, SizeType capacity, IPEndPoint&amp; sender) const noexcept</code></pre>
+<p>提供 <code>ReceiveFrom</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>buffer</code>：目标缓冲区。</li><li>参数 <code>capacity</code>：容量上限。</li><li>参数 <code>sender</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketshutdown方法"><code>Socket::Shutdown</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Shutdown(SocketShutdown direction) noexcept</code></pre>
+<p>提供 <code>Shutdown</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>direction</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsetreceivetimeout方法"><code>Socket::SetReceiveTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError SetReceiveTimeout(Int32 milliseconds) noexcept</code></pre>
+<p>设置 <code>SetReceiveTimeout</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsetsendtimeout方法"><code>Socket::SetSendTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError SetSendTimeout(Int32 milliseconds) noexcept</code></pre>
+<p>设置 <code>SetSendTimeout</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsetnonblocking方法"><code>Socket::SetNonBlocking</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError SetNonBlocking(bool enabled) noexcept</code></pre>
+<p>设置 <code>SetNonBlocking</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>enabled</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsetreuseaddress方法"><code>Socket::SetReuseAddress</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError SetReuseAddress(bool enabled) noexcept</code></pre>
+<p>设置 <code>SetReuseAddress</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>enabled</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsetnodelay方法"><code>Socket::SetNoDelay</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError SetNoDelay(bool enabled) noexcept</code></pre>
+<p>关闭 Nagle 算法（低延迟场景）</p>
+<ul><li>参数 <code>enabled</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsetreceivebuffersize方法"><code>Socket::SetReceiveBufferSize</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError SetReceiveBufferSize(Int32 bytes) noexcept</code></pre>
+<p>设置 <code>SetReceiveBufferSize</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>bytes</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketsetsendbuffersize方法"><code>Socket::SetSendBufferSize</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError SetSendBufferSize(Int32 bytes) noexcept</code></pre>
+<p>设置 <code>SetSendBufferSize</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>bytes</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketwait方法"><code>Socket::Wait</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Wait(Int32 milliseconds, bool forRead = true, bool forWrite = false) const noexcept</code></pre>
+<p>等待可读 / 可写</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>参数 <code>forRead</code>：其类型与用途由方法签名决定。</li><li>参数 <code>forWrite</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketlocalendpoint方法"><code>Socket::LocalEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint LocalEndPoint() const noexcept</code></pre>
+<p>提供 <code>LocalEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketremoteendpoint方法"><code>Socket::RemoteEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint RemoteEndPoint() const noexcept</code></pre>
+<p>提供 <code>RemoteEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sendall方法"><code>SendAll</code>（方法）</h4>
+<pre><code class="language-cpp">inline IoStatus SendAll(const Socket&amp; socket, const void* data, SizeType length) noexcept</code></pre>
+<p>循环发送直到全部写完</p>
+<ul><li>参数 <code>socket</code>：其类型与用途由方法签名决定。</li><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="receiveexact方法"><code>ReceiveExact</code>（方法）</h4>
+<pre><code class="language-cpp">inline IoStatus ReceiveExact(const Socket&amp; socket, void* buffer, SizeType length) noexcept</code></pre>
+<p>读取恰好 length 字节；不足时返回已读字节数并带 Closed / 错误</p>
+<ul><li>参数 <code>socket</code>：其类型与用途由方法签名决定。</li><li>参数 <code>buffer</code>：目标缓冲区。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-network-socketplatformh">ASL/Network/SocketPlatform.h</h2>
+<h4 id="socketerror类型"><code>SocketError</code>（类型）</h4>
+<pre><code class="language-cpp">enum class SocketError : Int32 {</code></pre>
+<p>类型 <code>SocketError</code>：职责与用法见下列公开成员。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0,               // 成功</code></pre>
+<p>枚举值 <code>None</code>。</p>
+<h4 id="wouldblock枚举值"><code>WouldBlock</code>（枚举值）</h4>
+<pre><code class="language-cpp">WouldBlock = 1,         // 非阻塞模式下暂时不可读写</code></pre>
+<p>枚举值 <code>WouldBlock</code>。</p>
+<h4 id="timedout枚举值"><code>TimedOut</code>（枚举值）</h4>
+<pre><code class="language-cpp">TimedOut = 2,           // 超时</code></pre>
+<p>枚举值 <code>TimedOut</code>。</p>
+<h4 id="connectionreset枚举值"><code>ConnectionReset</code>（枚举值）</h4>
+<pre><code class="language-cpp">ConnectionReset = 3,    // 连接被对端重置</code></pre>
+<p>枚举值 <code>ConnectionReset</code>。</p>
+<h4 id="connectionaborted枚举值"><code>ConnectionAborted</code>（枚举值）</h4>
+<pre><code class="language-cpp">ConnectionAborted = 4,  // 本地中止</code></pre>
+<p>枚举值 <code>ConnectionAborted</code>。</p>
+<h4 id="connectionrefused枚举值"><code>ConnectionRefused</code>（枚举值）</h4>
+<pre><code class="language-cpp">ConnectionRefused = 5,  // 对端拒绝（端口未监听）</code></pre>
+<p>枚举值 <code>ConnectionRefused</code>。</p>
+<h4 id="notconnected枚举值"><code>NotConnected</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotConnected = 6,       // 套接字未连接</code></pre>
+<p>枚举值 <code>NotConnected</code>。</p>
+<h4 id="addressinuse枚举值"><code>AddressInUse</code>（枚举值）</h4>
+<pre><code class="language-cpp">AddressInUse = 7,       // 地址 / 端口已被占用</code></pre>
+<p>枚举值 <code>AddressInUse</code>。</p>
+<h4 id="addressnotavailable枚举值"><code>AddressNotAvailable</code>（枚举值）</h4>
+<pre><code class="language-cpp">AddressNotAvailable = 8</code></pre>
+<p>枚举值 <code>AddressNotAvailable</code>。</p>
+<h4 id="networkunreachable枚举值"><code>NetworkUnreachable</code>（枚举值）</h4>
+<pre><code class="language-cpp">NetworkUnreachable = 9</code></pre>
+<p>枚举值 <code>NetworkUnreachable</code>。</p>
+<h4 id="hostunreachable枚举值"><code>HostUnreachable</code>（枚举值）</h4>
+<pre><code class="language-cpp">HostUnreachable = 10</code></pre>
+<p>枚举值 <code>HostUnreachable</code>。</p>
+<h4 id="invalidargument枚举值"><code>InvalidArgument</code>（枚举值）</h4>
+<pre><code class="language-cpp">InvalidArgument = 11</code></pre>
+<p>枚举值 <code>InvalidArgument</code>。</p>
+<h4 id="notsupported枚举值"><code>NotSupported</code>（枚举值）</h4>
+<pre><code class="language-cpp">NotSupported = 12</code></pre>
+<p>枚举值 <code>NotSupported</code>。</p>
+<h4 id="outofmemory枚举值"><code>OutOfMemory</code>（枚举值）</h4>
+<pre><code class="language-cpp">OutOfMemory = 13</code></pre>
+<p>枚举值 <code>OutOfMemory</code>。</p>
+<h4 id="permissiondenied枚举值"><code>PermissionDenied</code>（枚举值）</h4>
+<pre><code class="language-cpp">PermissionDenied = 14</code></pre>
+<p>枚举值 <code>PermissionDenied</code>。</p>
+<h4 id="interrupted枚举值"><code>Interrupted</code>（枚举值）</h4>
+<pre><code class="language-cpp">Interrupted = 15,       // 被信号打断，可重试</code></pre>
+<p>枚举值 <code>Interrupted</code>。</p>
+<h4 id="closed枚举值"><code>Closed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Closed = 16,            // 连接正常关闭</code></pre>
+<p>枚举值 <code>Closed</code>。</p>
+<h4 id="unknown枚举值"><code>Unknown</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unknown = 99</code></pre>
+<p>枚举值 <code>Unknown</code>。</p>
+<h4 id="addressfamily类型"><code>AddressFamily</code>（类型）</h4>
+<pre><code class="language-cpp">enum class AddressFamily : Int32 {</code></pre>
+<p>地址族（数值与系统保持一致，便于直接转换）</p>
+<h4 id="unknown枚举值"><code>Unknown</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unknown = -1</code></pre>
+<p>枚举值 <code>Unknown</code>。</p>
+<h4 id="unspecified枚举值"><code>Unspecified</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unspecified = 0,       // DnsEndPoint 默认族（.NET AddressFamily.Unspecified）</code></pre>
+<p>枚举值 <code>Unspecified</code>。</p>
+<h4 id="internetwork枚举值"><code>InterNetwork</code>（枚举值）</h4>
+<pre><code class="language-cpp">InterNetwork = 2,      // IPv4</code></pre>
+<p>枚举值 <code>InterNetwork</code>。</p>
+<h4 id="internetworkv6枚举值"><code>InterNetworkV6</code>（枚举值）</h4>
+<pre><code class="language-cpp">InterNetworkV6 = 23    // IPv6</code></pre>
+<p>枚举值 <code>InterNetworkV6</code>。</p>
+<h4 id="sockettype类型"><code>SocketType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class SocketType : Int32 {</code></pre>
+<p>套接字类型</p>
+<h4 id="stream枚举值"><code>Stream</code>（枚举值）</h4>
+<pre><code class="language-cpp">Stream = 1,   // TCP</code></pre>
+<p>枚举值 <code>Stream</code>。</p>
+<h4 id="datagram枚举值"><code>Datagram</code>（枚举值）</h4>
+<pre><code class="language-cpp">Datagram = 2  // UDP</code></pre>
+<p>枚举值 <code>Datagram</code>。</p>
+<h4 id="socketshutdown类型"><code>SocketShutdown</code>（类型）</h4>
+<pre><code class="language-cpp">enum class SocketShutdown : Int32 {</code></pre>
+<p>关闭方向</p>
+<h4 id="receive枚举值"><code>Receive</code>（枚举值）</h4>
+<pre><code class="language-cpp">Receive = 0</code></pre>
+<p>枚举值 <code>Receive</code>。</p>
+<h4 id="send枚举值"><code>Send</code>（枚举值）</h4>
+<pre><code class="language-cpp">Send = 1</code></pre>
+<p>枚举值 <code>Send</code>。</p>
+<h4 id="both枚举值"><code>Both</code>（枚举值）</h4>
+<pre><code class="language-cpp">Both = 2</code></pre>
+<p>枚举值 <code>Both</code>。</p>
+<h4 id="nativesocket别名"><code>NativeSocket</code>（别名）</h4>
+<pre><code class="language-cpp">using NativeSocket = SOCKET</code></pre>
+<p>别名 <code>NativeSocket</code>：等价于声明中的目标类型。</p>
+<h4 id="invalidsocket字段"><code>InvalidSocket</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr NativeSocket InvalidSocket = INVALID_SOCKET</code></pre>
+<p>保存 <code>InvalidSocket</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="nativesocket别名"><code>NativeSocket</code>（别名）</h4>
+<pre><code class="language-cpp">using NativeSocket = int</code></pre>
+<p>别名 <code>NativeSocket</code>：等价于声明中的目标类型。</p>
+<h4 id="invalidsocket字段"><code>InvalidSocket</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr NativeSocket InvalidSocket = -1</code></pre>
+<p>保存 <code>InvalidSocket</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="iostatus类型"><code>IoStatus</code>（类型）</h4>
+<pre><code class="language-cpp">struct IoStatus {</code></pre>
+<p>一次 I/O 的结果：成功时 Error == None，Transferred 为字节数</p>
+<h4 id="iostatustransferred字段"><code>IoStatus::Transferred</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Transferred</code></pre>
+<p>保存 <code>Transferred</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="iostatuserror字段"><code>IoStatus::Error</code>（字段）</h4>
+<pre><code class="language-cpp">SocketError Error</code></pre>
+<p>保存 <code>Error</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="iostatusbool方法"><code>IoStatus::bool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator bool() const noexcept</code></pre>
+<p>提供 <code>bool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="iostatusissuccess方法"><code>IoStatus::IsSuccess</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSuccess() const noexcept</code></pre>
+<p>判断 <code>IsSuccess</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="iostatusisclosed方法"><code>IoStatus::IsClosed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsClosed() const noexcept</code></pre>
+<p>判断 <code>IsClosed</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="socketruntime类型"><code>SocketRuntime</code>（类型）</h4>
+<pre><code class="language-cpp">struct SocketRuntime {</code></pre>
+<p>Winsock 启动器：仅在 Windows 上有实际动作</p>
+<h4 id="socketruntimesocketruntime方法"><code>SocketRuntime::SocketRuntime</code>（方法）</h4>
+<pre><code class="language-cpp">SocketRuntime() noexcept</code></pre>
+<p>提供 <code>SocketRuntime</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketruntimesocketruntime方法"><code>SocketRuntime::~SocketRuntime</code>（方法）</h4>
+<pre><code class="language-cpp">~SocketRuntime()</code></pre>
+<p>提供 <code>~SocketRuntime</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="socketruntimestarted字段"><code>SocketRuntime::started</code>（字段）</h4>
+<pre><code class="language-cpp">bool started = true</code></pre>
+<p>保存 <code>started</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="ensureinitialized方法"><code>EnsureInitialized</code>（方法）</h4>
+<pre><code class="language-cpp">inline void EnsureInitialized() noexcept</code></pre>
+<p>保证网络子系统已初始化（进程内只执行一次）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="getlastsystemerror方法"><code>GetLastSystemError</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 GetLastSystemError() noexcept</code></pre>
+<p>取最近一次系统错误码</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="translateerror方法"><code>TranslateError</code>（方法）</h4>
+<pre><code class="language-cpp">inline SocketError TranslateError(Int32 code) noexcept</code></pre>
+<p>系统错误码 -&gt; SocketError</p>
+<ul><li>参数 <code>code</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="closesocket方法"><code>CloseSocket</code>（方法）</h4>
+<pre><code class="language-cpp">inline void CloseSocket(NativeSocket handle) noexcept</code></pre>
+<p>关闭套接字</p>
+<ul><li>参数 <code>handle</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="createsocket方法"><code>CreateSocket</code>（方法）</h4>
+<pre><code class="language-cpp">inline NativeSocket CreateSocket(AddressFamily family, SocketType type, Int32 protocol = 0) noexcept</code></pre>
+<p>创建套接字</p>
+<h4 id="setblocking方法"><code>SetBlocking</code>（方法）</h4>
+<pre><code class="language-cpp">inline SocketError SetBlocking(NativeSocket handle, bool blocking) noexcept</code></pre>
+<p>设置阻塞 / 非阻塞</p>
+<ul><li>参数 <code>handle</code>：其类型与用途由方法签名决定。</li><li>参数 <code>blocking</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="setsockettimeout方法"><code>SetSocketTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">inline SocketError SetSocketTimeout(NativeSocket handle, bool receive, Int32 timeoutMilliseconds) noexcept</code></pre>
+<p>设置收发超时（毫秒；负数表示无限等待）</p>
+<ul><li>参数 <code>handle</code>：其类型与用途由方法签名决定。</li><li>参数 <code>receive</code>：其类型与用途由方法签名决定。</li><li>参数 <code>timeoutMilliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="setintoption方法"><code>SetIntOption</code>（方法）</h4>
+<pre><code class="language-cpp">inline SocketError SetIntOption(NativeSocket handle, Int32 level, Int32 option, Int32 value) noexcept</code></pre>
+<p>设置整型套接字选项</p>
+<ul><li>参数 <code>handle</code>：其类型与用途由方法签名决定。</li><li>参数 <code>level</code>：其类型与用途由方法签名决定。</li><li>参数 <code>option</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="getintoption方法"><code>GetIntOption</code>（方法）</h4>
+<pre><code class="language-cpp">inline SocketError GetIntOption(NativeSocket handle, Int32 level, Int32 option, Int32&amp; value) noexcept</code></pre>
+<p>读取整型套接字选项</p>
+<h4 id="waitsocket方法"><code>WaitSocket</code>（方法）</h4>
+<pre><code class="language-cpp">inline SocketError WaitSocket(NativeSocket handle, bool forRead, bool forWrite, Int32 timeoutMilliseconds) noexcept</code></pre>
+<p>等待套接字可读 / 可写（select 封装） 返回 None 表示就绪，TimedOut 表示超时</p>
+<h2 id="asl-network-tcph">ASL/Network/Tcp.h</h2>
+<h4 id="tcplistener类型"><code>TcpListener</code>（类型）</h4>
+<pre><code class="language-cpp">class TcpListener {</code></pre>
+<p>类型 <code>TcpListener</code>：职责与用法见下列公开成员。</p>
+<h4 id="tcplistenertcplistener方法"><code>TcpListener::TcpListener</code>（方法）</h4>
+<pre><code class="language-cpp">TcpListener() noexcept</code></pre>
+<p>提供 <code>TcpListener</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcplistenertcplistener方法"><code>TcpListener::TcpListener</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TcpListener(const IPEndPoint&amp; localEndPoint, int backlog = 128)</code></pre>
+<p>提供 <code>TcpListener</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>localEndPoint</code>：其类型与用途由方法签名决定。</li><li>参数 <code>backlog</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcplistenerstart方法"><code>TcpListener::Start</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Start(const IPEndPoint&amp; localEndPoint, int backlog = 128, bool reuseAddress = true)</code></pre>
+<p>绑定并开始监听；端口为 0 时由系统分配</p>
+<ul><li>参数 <code>localEndPoint</code>：其类型与用途由方法签名决定。</li><li>参数 <code>backlog</code>：其类型与用途由方法签名决定。</li><li>参数 <code>reuseAddress</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcplisteneraccept方法"><code>TcpListener::Accept</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Accept(Socket&amp; clientSocket) const noexcept</code></pre>
+<p>接受一个连接（阻塞；可先调用 SetAcceptTimeout 限时）</p>
+<ul><li>参数 <code>clientSocket</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcplistenerstop方法"><code>TcpListener::Stop</code>（方法）</h4>
+<pre><code class="language-cpp">void Stop() noexcept</code></pre>
+<p>提供 <code>Stop</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcplistenerislistening方法"><code>TcpListener::IsListening</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsListening() const noexcept</code></pre>
+<p>判断 <code>IsListening</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="tcplistenerlocalendpoint方法"><code>TcpListener::LocalEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint LocalEndPoint() const noexcept</code></pre>
+<p>提供 <code>LocalEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcplistenergetsocket方法"><code>TcpListener::GetSocket</code>（方法）</h4>
+<pre><code class="language-cpp">Socket&amp; GetSocket() noexcept</code></pre>
+<p>监听套接字本身（用于设置 SO_RCVTIMEO 等选项）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcplistenergetsocket方法"><code>TcpListener::GetSocket</code>（方法）</h4>
+<pre><code class="language-cpp">const Socket&amp; GetSocket() const noexcept</code></pre>
+<p>获取 <code>GetSocket</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="tcpclient类型"><code>TcpClient</code>（类型）</h4>
+<pre><code class="language-cpp">class TcpClient {</code></pre>
+<p>类型 <code>TcpClient</code>：职责与用法见下列公开成员。</p>
+<h4 id="tcpclienttcpclient方法"><code>TcpClient::TcpClient</code>（方法）</h4>
+<pre><code class="language-cpp">TcpClient() noexcept : noDelay(false)</code></pre>
+<p>提供 <code>TcpClient</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclienttcpclient方法"><code>TcpClient::TcpClient</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TcpClient(AddressFamily addressFamily) noexcept : clientSocket(addressFamily, SocketType::Stream) , noDelay(false)</code></pre>
+<p>提供 <code>TcpClient</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>addressFamily</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclienttcpclient方法"><code>TcpClient::TcpClient</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TcpClient(Socket&amp;&amp; acceptedSocket) noexcept : clientSocket(std::move(acceptedSocket)) , noDelay(false)</code></pre>
+<p>接管一个已建立的连接（例如 TcpListener::Accept 的结果）</p>
+<ul><li>参数 <code>acceptedSocket</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientconnect方法"><code>TcpClient::Connect</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Connect(const IPEndPoint&amp; remoteEndPoint, Int32 timeoutMilliseconds = -1)</code></pre>
+<p>提供 <code>Connect</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>remoteEndPoint</code>：其类型与用途由方法签名决定。</li><li>参数 <code>timeoutMilliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientclose方法"><code>TcpClient::Close</code>（方法）</h4>
+<pre><code class="language-cpp">void Close() noexcept</code></pre>
+<p>执行 <code>Close</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientisconnected方法"><code>TcpClient::IsConnected</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsConnected() const noexcept</code></pre>
+<p>判断 <code>IsConnected</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="tcpclientsend方法"><code>TcpClient::Send</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus Send(const void* data, SizeType length) const noexcept</code></pre>
+<p>提供 <code>Send</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientsend方法"><code>TcpClient::Send</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus Send(const String&amp; text) const noexcept</code></pre>
+<p>提供 <code>Send</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientreceive方法"><code>TcpClient::Receive</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus Receive(void* buffer, SizeType capacity) const noexcept</code></pre>
+<p>提供 <code>Receive</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>buffer</code>：目标缓冲区。</li><li>参数 <code>capacity</code>：容量上限。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientreceiveexact方法"><code>TcpClient::ReceiveExact</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus ReceiveExact(void* buffer, SizeType length) const noexcept</code></pre>
+<p>提供 <code>ReceiveExact</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>buffer</code>：目标缓冲区。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientreceivetoend方法"><code>TcpClient::ReceiveToEnd</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError ReceiveToEnd(Collections::List&lt;Byte&gt;&amp; output, SizeType chunkSize = 4096) const</code></pre>
+<p>读取直到对端关闭或缓冲写满，结果写入 List（返回时 Count 为已读字节数）</p>
+<ul><li>参数 <code>output</code>：输出缓冲；成功时被写入结果。</li><li>参数 <code>chunkSize</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientsetreceivetimeout方法"><code>TcpClient::SetReceiveTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">void SetReceiveTimeout(Int32 milliseconds) noexcept</code></pre>
+<p>设置 <code>SetReceiveTimeout</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientsetsendtimeout方法"><code>TcpClient::SetSendTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSendTimeout(Int32 milliseconds) noexcept</code></pre>
+<p>设置 <code>SetSendTimeout</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientsetnodelay方法"><code>TcpClient::SetNoDelay</code>（方法）</h4>
+<pre><code class="language-cpp">void SetNoDelay(bool enabled) noexcept</code></pre>
+<p>设置 <code>SetNoDelay</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>enabled</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientshutdown方法"><code>TcpClient::Shutdown</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Shutdown(SocketShutdown direction) noexcept</code></pre>
+<p>提供 <code>Shutdown</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>direction</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientlocalendpoint方法"><code>TcpClient::LocalEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint LocalEndPoint() const noexcept</code></pre>
+<p>提供 <code>LocalEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientremoteendpoint方法"><code>TcpClient::RemoteEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint RemoteEndPoint() const noexcept</code></pre>
+<p>提供 <code>RemoteEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="tcpclientgetsocket方法"><code>TcpClient::GetSocket</code>（方法）</h4>
+<pre><code class="language-cpp">Socket&amp; GetSocket() noexcept</code></pre>
+<p>获取 <code>GetSocket</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="tcpclientgetsocket方法"><code>TcpClient::GetSocket</code>（方法）</h4>
+<pre><code class="language-cpp">const Socket&amp; GetSocket() const noexcept</code></pre>
+<p>获取 <code>GetSocket</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h2 id="asl-network-udph">ASL/Network/Udp.h</h2>
+<h4 id="udpsocket类型"><code>UdpSocket</code>（类型）</h4>
+<pre><code class="language-cpp">class UdpSocket {</code></pre>
+<p>类型 <code>UdpSocket</code>：职责与用法见下列公开成员。</p>
+<h4 id="udpsocketudpsocket方法"><code>UdpSocket::UdpSocket</code>（方法）</h4>
+<pre><code class="language-cpp">UdpSocket() noexcept</code></pre>
+<p>提供 <code>UdpSocket</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketbind方法"><code>UdpSocket::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">SocketError Bind(const IPEndPoint&amp; localEndPoint)</code></pre>
+<p>绑定本地端点；端口为 0 时由系统分配</p>
+<ul><li>参数 <code>localEndPoint</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketclose方法"><code>UdpSocket::Close</code>（方法）</h4>
+<pre><code class="language-cpp">void Close() noexcept</code></pre>
+<p>执行 <code>Close</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketisopen方法"><code>UdpSocket::IsOpen</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsOpen() const noexcept</code></pre>
+<p>判断 <code>IsOpen</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="udpsocketsendto方法"><code>UdpSocket::SendTo</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus SendTo(const void* data, SizeType length, const IPEndPoint&amp; destination) const noexcept</code></pre>
+<p>单次发送（数据报不可拆分）</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="udpsocketsendto方法"><code>UdpSocket::SendTo</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus SendTo(const Collections::List&lt;Byte&gt;&amp; data, const IPEndPoint&amp; destination) const noexcept</code></pre>
+<p>提供 <code>SendTo</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketreceivefrom方法"><code>UdpSocket::ReceiveFrom</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus ReceiveFrom(void* buffer, SizeType capacity, IPEndPoint&amp; sender) const noexcept</code></pre>
+<p>单次接收；sender 回填来源地址</p>
+<ul><li>参数 <code>buffer</code>：目标缓冲区。</li><li>参数 <code>capacity</code>：容量上限。</li><li>参数 <code>sender</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketreceivefrom方法"><code>UdpSocket::ReceiveFrom</code>（方法）</h4>
+<pre><code class="language-cpp">IoStatus ReceiveFrom(Collections::List&lt;Byte&gt;&amp; output, SizeType capacity, IPEndPoint&amp; sender) const</code></pre>
+<p>接收并追加到 List</p>
+<h4 id="udpsocketsetreceivetimeout方法"><code>UdpSocket::SetReceiveTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">void SetReceiveTimeout(Int32 milliseconds) noexcept</code></pre>
+<p>设置 <code>SetReceiveTimeout</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketsetsendtimeout方法"><code>UdpSocket::SetSendTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSendTimeout(Int32 milliseconds) noexcept</code></pre>
+<p>设置 <code>SetSendTimeout</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketlocalendpoint方法"><code>UdpSocket::LocalEndPoint</code>（方法）</h4>
+<pre><code class="language-cpp">IPEndPoint LocalEndPoint() const noexcept</code></pre>
+<p>提供 <code>LocalEndPoint</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="udpsocketgetsocket方法"><code>UdpSocket::GetSocket</code>（方法）</h4>
+<pre><code class="language-cpp">Socket&amp; GetSocket() noexcept</code></pre>
+<p>获取 <code>GetSocket</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="udpsocketgetsocket方法"><code>UdpSocket::GetSocket</code>（方法）</h4>
+<pre><code class="language-cpp">const Socket&amp; GetSocket() const noexcept</code></pre>
+<p>获取 <code>GetSocket</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

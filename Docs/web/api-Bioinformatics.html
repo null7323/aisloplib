@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Bioinformatics · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html" class="active">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--bioinformatics">ASL API 参考 · Bioinformatics</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>6</td></tr>
+<tr><td>类型 / 别名</td><td>17</td></tr>
+<tr><td>方法 / 函数</td><td>57</td></tr>
+<tr><td>字段</td><td>30</td></tr>
+<tr><td>枚举值</td><td>22</td></tr>
+<tr><td>符号总数</td><td>126</td></tr>
+<tr><td>已文档化</td><td>126</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Bioinformatics/Alignment.h</code></li><li><code>ASL/Bioinformatics/Bioinformatics.h</code></li><li><code>ASL/Bioinformatics/GeneticCode.h</code></li><li><code>ASL/Bioinformatics/Phylogenetics.h</code></li><li><code>ASL/Bioinformatics/Sequence.h</code></li><li><code>ASL/Bioinformatics/SequenceAlgorithms.h</code></li></ul>
+<h2 id="asl-bioinformatics-alignmenth">ASL/Bioinformatics/Alignment.h</h2>
+<h4 id="alignmentresult类型"><code>AlignmentResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct AlignmentResult final {</code></pre>
+<p>序列比对结果。</p>
+<h4 id="alignmentresultscore字段"><code>AlignmentResult::Score</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Score</code></pre>
+<p>比对得分。</p>
+<h4 id="alignmentresultaligneda字段"><code>AlignmentResult::AlignedA</code>（字段）</h4>
+<pre><code class="language-cpp">String AlignedA</code></pre>
+<p>带空位的序列 A。</p>
+<h4 id="alignmentresultalignedb字段"><code>AlignmentResult::AlignedB</code>（字段）</h4>
+<pre><code class="language-cpp">String AlignedB</code></pre>
+<p>带空位的序列 B。</p>
+<h4 id="alignmentresultstarta字段"><code>AlignmentResult::StartA</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType StartA</code></pre>
+<p>A 的比对起点（0 基）。</p>
+<h4 id="alignmentresultstartb字段"><code>AlignmentResult::StartB</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType StartB</code></pre>
+<p>B 的比对起点（0 基）。</p>
+<h4 id="alignment类型"><code>Alignment</code>（类型）</h4>
+<pre><code class="language-cpp">class Alignment final {</code></pre>
+<p>动态规划序列比对。</p>
+<h4 id="alignmentalignment方法"><code>Alignment::Alignment</code>（方法）</h4>
+<pre><code class="language-cpp">Alignment()</code></pre>
+<p>禁用实例化，全部是静态函数。</p>
+<h4 id="alignmentneedlemanwunsch方法"><code>Alignment::NeedlemanWunsch</code>（方法）</h4>
+<pre><code class="language-cpp">static AlignmentResult NeedlemanWunsch( const StringView&amp; first, const StringView&amp; second, Int32 matchScore = 2, Int32 mismatchScore = -1, Int32 gapScore = -2)</code></pre>
+<p>Needleman-Wunsch 全局比对。</p>
+<ul><li>参数 <code>first</code>：序列 A。</li><li>参数 <code>second</code>：序列 B。</li><li>参数 <code>matchScore</code>：匹配得分。</li><li>参数 <code>mismatchScore</code>：错配得分。</li><li>参数 <code>gapScore</code>：空位得分（通常为负）。</li><li>返回：全局比对结果。</li></ul>
+<h4 id="alignmentsmithwaterman方法"><code>Alignment::SmithWaterman</code>（方法）</h4>
+<pre><code class="language-cpp">static AlignmentResult SmithWaterman( const StringView&amp; first, const StringView&amp; second, Int32 matchScore = 2, Int32 mismatchScore = -1, Int32 gapScore = -2)</code></pre>
+<p>Smith-Waterman 局部比对。</p>
+<ul><li>参数 <code>first</code>：序列 A。</li><li>参数 <code>second</code>：序列 B。</li><li>参数 <code>matchScore</code>：匹配得分。</li><li>参数 <code>mismatchScore</code>：错配得分。</li><li>参数 <code>gapScore</code>：空位得分（通常为负）。</li><li>返回：得分最高的局部比对；全为负分时返回空比对。</li></ul>
+<h4 id="alignmenteditdistance方法"><code>Alignment::EditDistance</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 EditDistance(const StringView&amp; first, const StringView&amp; second)</code></pre>
+<p>Levenshtein 编辑距离（插入 / 删除 / 替换代价均为 1）。</p>
+<ul><li>参数 <code>first</code>：序列 A。</li><li>参数 <code>second</code>：序列 B。</li><li>返回：编辑距离。</li></ul>
+<h4 id="alignmentidentity方法"><code>Alignment::Identity</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Identity(const AlignmentResult&amp; result) noexcept</code></pre>
+<p>比对一致率（不含空位列）。</p>
+<ul><li>参数 <code>result</code>：比对结果。</li><li>返回：相同字符占对齐长度的比例；空比对返回 0。</li></ul>
+<h2 id="asl-bioinformatics-geneticcodeh">ASL/Bioinformatics/GeneticCode.h</h2>
+<h4 id="aminoacid类型"><code>AminoAcid</code>（类型）</h4>
+<pre><code class="language-cpp">enum class AminoAcid : UInt8 {</code></pre>
+<p>标准氨基酸及终止/未知状态。底层固定为 UInt8，便于直接当作各静态表的索引； 枚举序与残基质量表、代号表严格一一对应，新增成员必须同步三张表。</p>
+<h4 id="alanine枚举值"><code>Alanine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Alanine = 0,   ///&lt; 丙氨酸，A</code></pre>
+<p>枚举值 <code>Alanine</code>。</p>
+<h4 id="arginine枚举值"><code>Arginine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Arginine,      ///&lt; 精氨酸，R</code></pre>
+<p>枚举值 <code>Arginine</code>。</p>
+<h4 id="asparagine枚举值"><code>Asparagine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Asparagine,    ///&lt; 天冬酰胺，N</code></pre>
+<p>枚举值 <code>Asparagine</code>。</p>
+<h4 id="asparticacid枚举值"><code>AsparticAcid</code>（枚举值）</h4>
+<pre><code class="language-cpp">AsparticAcid,  ///&lt; 天冬氨酸，D</code></pre>
+<p>枚举值 <code>AsparticAcid</code>。</p>
+<h4 id="cysteine枚举值"><code>Cysteine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Cysteine,      ///&lt; 半胱氨酸，C</code></pre>
+<p>枚举值 <code>Cysteine</code>。</p>
+<h4 id="glutamicacid枚举值"><code>GlutamicAcid</code>（枚举值）</h4>
+<pre><code class="language-cpp">GlutamicAcid,  ///&lt; 谷氨酸，E</code></pre>
+<p>枚举值 <code>GlutamicAcid</code>。</p>
+<h4 id="glutamine枚举值"><code>Glutamine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Glutamine,     ///&lt; 谷氨酰胺，Q</code></pre>
+<p>枚举值 <code>Glutamine</code>。</p>
+<h4 id="glycine枚举值"><code>Glycine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Glycine,       ///&lt; 甘氨酸，G</code></pre>
+<p>枚举值 <code>Glycine</code>。</p>
+<h4 id="histidine枚举值"><code>Histidine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Histidine,     ///&lt; 组氨酸，H</code></pre>
+<p>枚举值 <code>Histidine</code>。</p>
+<h4 id="isoleucine枚举值"><code>Isoleucine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Isoleucine,    ///&lt; 异亮氨酸，I</code></pre>
+<p>枚举值 <code>Isoleucine</code>。</p>
+<h4 id="leucine枚举值"><code>Leucine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Leucine,       ///&lt; 亮氨酸，L</code></pre>
+<p>枚举值 <code>Leucine</code>。</p>
+<h4 id="lysine枚举值"><code>Lysine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Lysine,        ///&lt; 赖氨酸，K</code></pre>
+<p>枚举值 <code>Lysine</code>。</p>
+<h4 id="methionine枚举值"><code>Methionine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Methionine,    ///&lt; 甲硫氨酸，M（同时是起始密码子）</code></pre>
+<p>枚举值 <code>Methionine</code>。</p>
+<h4 id="phenylalanine枚举值"><code>Phenylalanine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Phenylalanine, ///&lt; 苯丙氨酸，F</code></pre>
+<p>枚举值 <code>Phenylalanine</code>。</p>
+<h4 id="proline枚举值"><code>Proline</code>（枚举值）</h4>
+<pre><code class="language-cpp">Proline,       ///&lt; 脯氨酸，P</code></pre>
+<p>枚举值 <code>Proline</code>。</p>
+<h4 id="serine枚举值"><code>Serine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Serine,        ///&lt; 丝氨酸，S</code></pre>
+<p>枚举值 <code>Serine</code>。</p>
+<h4 id="threonine枚举值"><code>Threonine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Threonine,     ///&lt; 苏氨酸，T</code></pre>
+<p>枚举值 <code>Threonine</code>。</p>
+<h4 id="tryptophan枚举值"><code>Tryptophan</code>（枚举值）</h4>
+<pre><code class="language-cpp">Tryptophan,    ///&lt; 色氨酸，W</code></pre>
+<p>枚举值 <code>Tryptophan</code>。</p>
+<h4 id="tyrosine枚举值"><code>Tyrosine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Tyrosine,      ///&lt; 酪氨酸，Y</code></pre>
+<p>枚举值 <code>Tyrosine</code>。</p>
+<h4 id="valine枚举值"><code>Valine</code>（枚举值）</h4>
+<pre><code class="language-cpp">Valine,        ///&lt; 缬氨酸，V</code></pre>
+<p>枚举值 <code>Valine</code>。</p>
+<h4 id="stop枚举值"><code>Stop</code>（枚举值）</h4>
+<pre><code class="language-cpp">Stop,          ///&lt; 终止密码子，无残基质量</code></pre>
+<p>枚举值 <code>Stop</code>。</p>
+<h4 id="unknown枚举值"><code>Unknown</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unknown,       ///&lt; 未知/非法输入，无残基质量</code></pre>
+<p>枚举值 <code>Unknown</code>。</p>
+<h4 id="geneticcode类型"><code>GeneticCode</code>（类型）</h4>
+<pre><code class="language-cpp">class GeneticCode final {</code></pre>
+<p>遗传密码表门面。刻意做成无状态全静态类，使 64 项表与两张质量表只有一份定义， 调用方无需自行维护索引或把表实例传来传去。</p>
+<h4 id="geneticcodegeneticcode方法"><code>GeneticCode::GeneticCode</code>（方法）</h4>
+<pre><code class="language-cpp">GeneticCode()</code></pre>
+<p>禁用实例化：本类只承载表与算法，不存在可配置的实例状态。</p>
+<h4 id="geneticcodetostring方法"><code>GeneticCode::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToString(AminoAcid amino)</code></pre>
+<p>取三字母代号用于可读输出（如 FASTA 注释）；与单字母通道分开， 是为了让"显示"和"写回序列"两种用途不会互相污染。</p>
+<ul><li>参数 <code>amino</code>：目标氨基酸。</li><li>返回：三字母代号；Stop 为 "Stop"，Unknown 为 "Xaa"。</li><li>说明：越界枚举值按 Unknown 处理，避免非法强转导致表外读取。</li></ul>
+<h4 id="geneticcodetothreeletter方法"><code>GeneticCode::ToThreeLetter</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToThreeLetter(AminoAcid amino)</code></pre>
+<p>与 ToString 等价的显式命名，供希望自解释调用点的代码使用。</p>
+<ul><li>参数 <code>amino</code>：目标氨基酸。</li><li>返回：三字母代号。</li></ul>
+<h4 id="geneticcodetooneletter方法"><code>GeneticCode::ToOneLetter</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToOneLetter(AminoAcid amino)</code></pre>
+<p>单字母代号的字符串形式，便于直接与 Translate 的结果拼接。</p>
+<ul><li>参数 <code>amino</code>：目标氨基酸。</li><li>返回：单字母代号；Stop 为 "*"，Unknown 为 "X"。</li></ul>
+<h4 id="geneticcodetochar方法"><code>GeneticCode::ToChar</code>（方法）</h4>
+<pre><code class="language-cpp">static char ToChar(AminoAcid amino) noexcept</code></pre>
+<p>单字母代号的字符形式，翻译循环用它逐个 PushBack，避免临时 String。</p>
+<ul><li>参数 <code>amino</code>：目标氨基酸。</li><li>返回：单字母字符；Stop 为 '*'，Unknown 为 'X'。</li></ul>
+<h4 id="geneticcodefromoneletter方法"><code>GeneticCode::FromOneLetter</code>（方法）</h4>
+<pre><code class="language-cpp">static AminoAcid FromOneLetter(char code) noexcept</code></pre>
+<p>把序列里的单字母残基还原成枚举；大小写不敏感便于直接吃原始输入。</p>
+<ul><li>参数 <code>code</code>：单字母代号。</li><li>返回：对应氨基酸；'*' 与 '-' 归为 Stop，其余无法识别的字符归为 Unknown。</li></ul>
+<h4 id="geneticcodefromthreeletter方法"><code>GeneticCode::FromThreeLetter</code>（方法）</h4>
+<pre><code class="language-cpp">static AminoAcid FromThreeLetter(StringView code)</code></pre>
+<p>把三字母代号还原成枚举；逐一比对表项而非手写映射，保证与 ToString 对称。</p>
+<ul><li>参数 <code>code</code>：三字母代号（大小写不敏感）。</li><li>返回：对应氨基酸；"Stop"/"Xaa"/"Unknown" 及其他未知串归为相应状态。</li></ul>
+<h4 id="geneticcodefromstring方法"><code>GeneticCode::FromString</code>（方法）</h4>
+<pre><code class="language-cpp">static AminoAcid FromString(StringView code)</code></pre>
+<p>长度自适应地分派到单字母或三字母解析，省去调用方先判断长度。</p>
+<ul><li>参数 <code>code</code>：1 或 3 字符的代号。</li><li>返回：对应氨基酸。</li></ul>
+<h4 id="geneticcodelookupcodon方法"><code>GeneticCode::LookupCodon</code>（方法）</h4>
+<pre><code class="language-cpp">static AminoAcid LookupCodon(StringView codon)</code></pre>
+<p>按 64 项标准表把三联体映射为氨基酸；入口就完成大小写与 U-&gt;T 归一， 这样后续 Translate 不必再关心输入来自 DNA 还是 RNA。</p>
+<ul><li>参数 <code>codon</code>：长度为 3 的 DNA/RNA 密码子。</li><li>返回：对应氨基酸；长度非 3 或含非法字符时为 Unknown。</li><li>说明：索引采用 A/C/G/T(U)=0/1/2/3，与 Sequence.h 的密码子字符串同构。</li></ul>
+<h4 id="geneticcodetranslate方法"><code>GeneticCode::Translate</code>（方法）</h4>
+<pre><code class="language-cpp">static String Translate(StringView rnaOrDna, bool toStop = true)</code></pre>
+<p>逐密码子翻译。toStop 控制遇终止子时截断还是显式写 '*'， 这是"取完整 ORF 肽链"与"保留终止标记"两种常见需求的直接分叉点。</p>
+<ul><li>参数 <code>rnaOrDna</code>：DNA 或 RNA 序列，大小写均可。</li><li>参数 <code>toStop</code>：true 时在首个终止密码子处截断；false 时把终止子写成 '*'。</li><li>返回：单字母肽链；非法密码子为 'X'；不足 3 的尾部被忽略。</li></ul>
+<h4 id="geneticcodetranscribednatorna方法"><code>GeneticCode::TranscribeDnaToRna</code>（方法）</h4>
+<pre><code class="language-cpp">static String TranscribeDnaToRna(StringView dna)</code></pre>
+<p>DNA -&gt; RNA 转录；把 T 换成 U，其余碱基原样大写输出。</p>
+<ul><li>参数 <code>dna</code>：DNA 序列。</li><li>返回：RNA 序列（大写）；非 ACGT 字符保持其大写形式。</li></ul>
+<h4 id="geneticcodetranscribernatodna方法"><code>GeneticCode::TranscribeRnaToDna</code>（方法）</h4>
+<pre><code class="language-cpp">static String TranscribeRnaToDna(StringView rna)</code></pre>
+<p>RNA -&gt; DNA 反转录；把 U 换回 T，保证结果可再喂给 DNA 方向的算法。</p>
+<ul><li>参数 <code>rna</code>：RNA 序列。</li><li>返回：DNA 序列（大写）。</li></ul>
+<h4 id="geneticcodegccontent方法"><code>GeneticCode::GcContent</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 GcContent(StringView sequence) noexcept</code></pre>
+<p>GC 含量。分母只数 A/C/G/T(U)，使 N 等歧义码不稀释比例。</p>
+<ul><li>参数 <code>sequence</code>：核酸序列。</li><li>返回：G+C 占有效碱基的比例，范围 [0,1]；无有效碱基时为 0。</li></ul>
+<h4 id="geneticcodereversecomplement方法"><code>GeneticCode::ReverseComplement</code>（方法）</h4>
+<pre><code class="language-cpp">static String ReverseComplement(StringView dna)</code></pre>
+<p>反向互补。作为静态成员提供，是为让只 include 本头的代码也能独立调用。</p>
+<ul><li>参数 <code>dna</code>：DNA 序列。</li><li>返回：反向互补串（大写）；无法互补的字符写为 'N'。</li></ul>
+<h4 id="geneticcodemolecularweight方法"><code>GeneticCode::MolecularWeight</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 MolecularWeight(const StringView&amp; protein, bool monoisotopic = false) noexcept</code></pre>
+<p>按残基质量求蛋白分子量。表内存放的已是脱水残基质量， 故只求和；monoisotopic 让质谱场景可切到单同位素刻度。</p>
+<ul><li>参数 <code>protein</code>：单字母蛋白序列。</li><li>参数 <code>monoisotopic</code>：true 用单同位素质量，false 用平均质量。</li><li>返回：总分子量（Da）；未知/终止字符贡献 0。</li><li>说明：质量取自 ExPASy ProtParam；允许与参考值有约 0.01 的舍入误差。</li></ul>
+<h2 id="asl-bioinformatics-phylogeneticsh">ASL/Bioinformatics/Phylogenetics.h</h2>
+<h4 id="phylonode类型"><code>PhyloNode</code>（类型）</h4>
+<pre><code class="language-cpp">struct PhyloNode final {</code></pre>
+<p>系统树节点。</p>
+<h4 id="phylonodechildren字段"><code>PhyloNode::Children</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;SizeType&gt; Children</code></pre>
+<p>子节点编号（叶节点为空）。</p>
+<h4 id="phylonodebranchlength字段"><code>PhyloNode::BranchLength</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 BranchLength = 0.0</code></pre>
+<p>到父节点的枝长（根为 0）。</p>
+<h4 id="phylonodelabel字段"><code>PhyloNode::Label</code>（字段）</h4>
+<pre><code class="language-cpp">std::string Label</code></pre>
+<p>叶节点标签（内部节点为空）。</p>
+<h4 id="phylotree类型"><code>PhyloTree</code>（类型）</h4>
+<pre><code class="language-cpp">struct PhyloTree final {</code></pre>
+<p>系统树。</p>
+<h4 id="phylotreenodes字段"><code>PhyloTree::Nodes</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;PhyloNode&gt; Nodes</code></pre>
+<p>节点表；叶节点在前。</p>
+<h4 id="phylotreeroot字段"><code>PhyloTree::Root</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Root</code></pre>
+<p>根节点编号。</p>
+<h4 id="phylotreeisempty方法"><code>PhyloTree::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否为空树。</p>
+<h4 id="phylotreeleafcount方法"><code>PhyloTree::LeafCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType LeafCount() const noexcept</code></pre>
+<p>叶节点数。</p>
+<h4 id="phylotreetotalbranchlength方法"><code>PhyloTree::TotalBranchLength</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 TotalBranchLength() const noexcept</code></pre>
+<p>全部枝长之和。</p>
+<h4 id="phylotreetonewick方法"><code>PhyloTree::ToNewick</code>（方法）</h4>
+<pre><code class="language-cpp">std::string ToNewick() const</code></pre>
+<p>导出 Newick（含末尾分号）。</p>
+<h4 id="phylotreecopheneticmatrix方法"><code>PhyloTree::CopheneticMatrix</code>（方法）</h4>
+<pre><code class="language-cpp">std::vector&lt;std::vector&lt;Float64&gt;&gt; CopheneticMatrix() const</code></pre>
+<p>叶间共表型距离矩阵（按叶编号 0..n−1 排列，行主序）。 空树返回空表。</p>
+<h4 id="phylogenetics类型"><code>Phylogenetics</code>（类型）</h4>
+<pre><code class="language-cpp">class Phylogenetics final {</code></pre>
+<p>距离矩阵建树工具。</p>
+<h4 id="phylogeneticsphylogenetics方法"><code>Phylogenetics::Phylogenetics</code>（方法）</h4>
+<pre><code class="language-cpp">Phylogenetics()</code></pre>
+<p>构造 <code>Phylogenetics</code>：按参数初始化实例。</p>
+<h4 id="phylogeneticsvalidatematrix方法"><code>Phylogenetics::ValidateMatrix</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ValidateMatrix( SizeType count, const std::vector&lt;Float64&gt;&amp; distances)</code></pre>
+<p>校验 n×n 距离矩阵。</p>
+<h4 id="phylogeneticsupgma方法"><code>Phylogenetics::UPGMA</code>（方法）</h4>
+<pre><code class="language-cpp">static PhyloTree UPGMA( const std::vector&lt;std::string&gt;&amp; labels, const std::vector&lt;Float64&gt;&amp; distances)</code></pre>
+<p>UPGMA：平均连接层次聚类。</p>
+<h4 id="phylogeneticsneighborjoining方法"><code>Phylogenetics::NeighborJoining</code>（方法）</h4>
+<pre><code class="language-cpp">static PhyloTree NeighborJoining( const std::vector&lt;std::string&gt;&amp; labels, const std::vector&lt;Float64&gt;&amp; distances)</code></pre>
+<p>Neighbor-Joining：无根加性树。</p>
+<h2 id="asl-bioinformatics-sequenceh">ASL/Bioinformatics/Sequence.h</h2>
+<h4 id="fastarecord类型"><code>FastaRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct FastaRecord final {</code></pre>
+<p>一条 FASTA 记录。</p>
+<h4 id="fastarecordname字段"><code>FastaRecord::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>标识符（'&gt;' 之后、首个空白之前的文本）。</p>
+<h4 id="fastarecorddescription字段"><code>FastaRecord::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>描述（标识符之后的剩余文本，可为空）。</p>
+<h4 id="fastarecordsequence字段"><code>FastaRecord::Sequence</code>（字段）</h4>
+<pre><code class="language-cpp">String Sequence</code></pre>
+<p>序列（大写）。</p>
+<h4 id="fastqrecord类型"><code>FastqRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct FastqRecord final {</code></pre>
+<p>一条 FASTQ 记录。</p>
+<h4 id="fastqrecordname字段"><code>FastqRecord::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>标识符（'@' 之后、首个空白之前的文本）。</p>
+<h4 id="fastqrecordsequence字段"><code>FastqRecord::Sequence</code>（字段）</h4>
+<pre><code class="language-cpp">String Sequence</code></pre>
+<p>序列（大写）。</p>
+<h4 id="fastqrecordquality字段"><code>FastqRecord::Quality</code>（字段）</h4>
+<pre><code class="language-cpp">String Quality</code></pre>
+<p>质量字符串（与序列等长）。</p>
+<h4 id="sequences类型"><code>Sequences</code>（类型）</h4>
+<pre><code class="language-cpp">class Sequences final {</code></pre>
+<p>序列解析与变换。</p>
+<h4 id="sequencessequences方法"><code>Sequences::Sequences</code>（方法）</h4>
+<pre><code class="language-cpp">Sequences()</code></pre>
+<p>禁用实例化，全部是静态函数。</p>
+<h4 id="sequencestryparsefasta方法"><code>Sequences::TryParseFasta</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseFasta(const StringView&amp; text, Collections::List&lt;FastaRecord&gt;&amp; output, String* errorMessage = nullptr)</code></pre>
+<p>解析 FASTA 文本。</p>
+<ul><li>参数 <code>text</code>：FASTA 文本。</li><li>参数 <code>output</code>：输出记录列表；失败时不修改。</li><li>参数 <code>errorMessage</code>：可选错误信息。</li><li>返回：至少含一条合法记录时 true。</li></ul>
+<h4 id="sequencestryparsefastq方法"><code>Sequences::TryParseFastq</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseFastq(const StringView&amp; text, Collections::List&lt;FastqRecord&gt;&amp; output, String* errorMessage = nullptr)</code></pre>
+<p>解析 FASTQ 文本（严格四行一组）。</p>
+<ul><li>参数 <code>text</code>：FASTQ 文本。</li><li>参数 <code>output</code>：输出记录列表；失败时不修改。</li><li>参数 <code>errorMessage</code>：可选错误信息。</li><li>返回：至少含一条合法记录时 true。</li></ul>
+<h4 id="sequencesisvaliddna方法"><code>Sequences::IsValidDna</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidDna(const StringView&amp; sequence) noexcept</code></pre>
+<p>是否为合法 DNA 串（只允许 A/C/G/T/N）。</p>
+<ul><li>参数 <code>sequence</code>：序列。</li><li>返回：合法时 true。</li></ul>
+<h4 id="sequencesreversecomplement方法"><code>Sequences::ReverseComplement</code>（方法）</h4>
+<pre><code class="language-cpp">static String ReverseComplement(const StringView&amp; sequence)</code></pre>
+<p>反向互补。</p>
+<ul><li>参数 <code>sequence</code>：输入序列。</li><li>返回：反向互补串；未知字符保持 'N'。</li></ul>
+<h4 id="sequencestranscribe方法"><code>Sequences::Transcribe</code>（方法）</h4>
+<pre><code class="language-cpp">static String Transcribe(const StringView&amp; sequence)</code></pre>
+<p>转录（DNA → RNA，T 替换为 U）。</p>
+<ul><li>参数 <code>sequence</code>：输入序列。</li><li>返回：RNA 串（大写）。</li></ul>
+<h4 id="sequencestranslate方法"><code>Sequences::Translate</code>（方法）</h4>
+<pre><code class="language-cpp">static String Translate(const StringView&amp; sequence, SizeType frame = 0)</code></pre>
+<p>按标准遗传密码表翻译。</p>
+<ul><li>参数 <code>sequence</code>：输入序列。</li><li>参数 <code>frame</code>：读码框偏移（0、1 或 2）。</li><li>返回：氨基酸单字母串；终止密码子为 '*'，含 N 的密码子为 'X'。</li></ul>
+<h4 id="sequencesgccontent方法"><code>Sequences::GcContent</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 GcContent(const StringView&amp; sequence) noexcept</code></pre>
+<p>GC 含量（0..1）。</p>
+<ul><li>参数 <code>sequence</code>：输入序列。</li><li>返回：G+C 占 A/C/G/T 的比例；无有效碱基时返回 0。</li></ul>
+<h2 id="asl-bioinformatics-sequencealgorithmsh">ASL/Bioinformatics/SequenceAlgorithms.h</h2>
+<h4 id="toupper方法"><code>ToUpper</code>（方法）</h4>
+<pre><code class="language-cpp">inline char ToUpper(char character) noexcept</code></pre>
+<p>纯 ASCII 大写化；不依赖 locale，任何字节都安全。</p>
+<ul><li>参数 <code>character</code>：输入字符。</li><li>返回：小写字母转大写，其余原样返回。</li></ul>
+<h4 id="iscanonicalbase方法"><code>IsCanonicalBase</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsCanonicalBase(char character) noexcept</code></pre>
+<p>是否为可参与 k-mer / GC 计算的规范碱基（A/C/G/T）。</p>
+<ul><li>参数 <code>character</code>：输入字符，大小写均可。</li><li>返回：A/C/G/T（含小写）返回 true。</li></ul>
+<h4 id="appendunsigned方法"><code>AppendUnsigned</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendUnsigned(String&amp; text, unsigned long long value)</code></pre>
+<p>把无符号整数追加到文本，避免引入 String::Format 的重型依赖。</p>
+<ul><li>参数 <code>text</code>：输出文本。</li><li>参数 <code>value</code>：待写入的整数。</li></ul>
+<h4 id="appendfixed方法"><code>AppendFixed</code>（方法）</h4>
+<pre><code class="language-cpp">inline void AppendFixed(String&amp; text, double value)</code></pre>
+<p>把浮点数按 4 位小数追加到文本。</p>
+<ul><li>参数 <code>text</code>：输出文本。</li><li>参数 <code>value</code>：待写入的数值。</li></ul>
+<h4 id="kmercounter类型"><code>KmerCounter</code>（类型）</h4>
+<pre><code class="language-cpp">class KmerCounter final {</code></pre>
+<p>k-mer 计数与核酸基础度量。全部静态函数，无可配置状态。</p>
+<ul><li>说明：k 上限固定为 31：k-mer 表用 String 存储，31 已足够覆盖常规种子/索引场景， 同时避免 <code>4^k</code> 级别的内存承诺；更大的 k 直接返回空表而不是截断。</li></ul>
+<h4 id="kmercountermaxkmerlength字段"><code>KmerCounter::MaxKmerLength</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr UInt32 MaxKmerLength = 31</code></pre>
+<p>允许的最大 k 值。</p>
+<h4 id="kmercounterkmercounter方法"><code>KmerCounter::KmerCounter</code>（方法）</h4>
+<pre><code class="language-cpp">KmerCounter()</code></pre>
+<p>禁用实例化：本类只承载静态函数。</p>
+<h4 id="kmercountercount方法"><code>KmerCounter::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Dictionary&lt;String, UInt32&gt; Count(const String&amp; sequence, UInt32 k)</code></pre>
+<p>统计全部 k-mer 的出现次数。</p>
+<ul><li>参数 <code>sequence</code>：核酸序列，大小写不敏感。</li><li>参数 <code>k</code>：k-mer 长度，有效范围 1..31。</li><li>返回：键为大写 k-mer、值为出现次数的字典；k 越界或序列短于 k 时返回空表。 任一碱基不是 A/C/G/T 的窗口整段跳过（该窗口不产生 k-mer）， 而不只是丢弃该字符，以免 N 两侧的碱基被错误拼成一个新 k-mer。</li></ul>
+<h4 id="kmercounterfrequent方法"><code>KmerCounter::Frequent</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Dictionary&lt;String, UInt32&gt; Frequent(const String&amp; sequence, UInt32 k, UInt32 minCount)</code></pre>
+<p>只保留出现次数达到阈值的 k-mer。</p>
+<ul><li>参数 <code>sequence</code>：核酸序列。</li><li>参数 <code>k</code>：k-mer 长度，有效范围 1..31。</li><li>参数 <code>minCount</code>：最小出现次数；传 0 等价于不筛选（全部保留）。</li><li>返回：筛选后的字典；k 越界时为空表。</li></ul>
+<h4 id="kmercounterreversecomplement方法"><code>KmerCounter::ReverseComplement</code>（方法）</h4>
+<pre><code class="language-cpp">static String ReverseComplement(const String&amp; sequence)</code></pre>
+<p>反向互补：A&lt;-&gt;T、C&lt;-&gt;G，其余字符原样保留。</p>
+<ul><li>参数 <code>sequence</code>：输入序列。</li><li>返回：反向互补串。大小写跟随输入（'a' 得 't'）；N、'-' 等非 ACGT 字符 不参与互补、按原字符原样写入，因此不会像 Sequences::ReverseComplement 那样把未知碱基改写成 'N'，便于在带 gap / 小写软屏蔽的序列上保真往返。</li></ul>
+<h4 id="kmercountergccontent方法"><code>KmerCounter::GcContent</code>（方法）</h4>
+<pre><code class="language-cpp">static double GcContent(const String&amp; sequence)</code></pre>
+<p>GC 含量。</p>
+<ul><li>参数 <code>sequence</code>：输入序列。</li><li>返回：G+C 占 A/C/G/T 总数的比例，范围 [0,1]；空序列或全为歧义字符时返回 0。</li><li>说明：分母不含 N 等歧义码，与 Sequences::GcContent 的语义一致。</li></ul>
+<h4 id="orf类型"><code>Orf</code>（类型）</h4>
+<pre><code class="language-cpp">struct Orf final {</code></pre>
+<p>一个开放阅读框（ORF）。</p>
+<ul><li>说明：坐标约定：<code>[Start, Start + Length)</code> 为 0 基半开区间，且 Length <strong>包含</strong>起始密码子 ATG 与末尾终止密码子，即 Length 必为 3 的倍数。 对反向链，Start 已从反向互补坐标映射回原序列：若反向互补链上的 ORF 起于 s、长 L、原序列长 n，则 Start = n - s - L。</li></ul>
+<h4 id="orfstart字段"><code>Orf::Start</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Start</code></pre>
+<p>在原序列上的 0 基起点（反向链已映射回原序列坐标）。</p>
+<h4 id="orflength字段"><code>Orf::Length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Length</code></pre>
+<p>核苷酸长度，含起始与终止密码子，恒为 3 的倍数。</p>
+<h4 id="orfframe字段"><code>Orf::Frame</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Frame</code></pre>
+<p>读框号。正向为 1..3，对应读框在序列上的偏移 0..2； 反向为 -1..-3，对应读框在<strong>反向互补链</strong>上的偏移 0..2 （即 -1 表示反向互补链上从 0 位开始的读框）。</p>
+<h4 id="orfreversestrand字段"><code>Orf::ReverseStrand</code>（字段）</h4>
+<pre><code class="language-cpp">bool ReverseStrand = false</code></pre>
+<p>true 表示该 ORF 位于反向互补链。</p>
+<h4 id="orfprotein字段"><code>Orf::Protein</code>（字段）</h4>
+<pre><code class="language-cpp">String Protein</code></pre>
+<p>肽链（单字母，不含末尾 '*'）。正向链直接翻译原序列片段；反向链翻译 反向互补链上的对应片段，因此它就是该 ORF 编码的蛋白序列。 含歧义碱基的密码子由 GeneticCode 翻译为 'X'。</p>
+<h4 id="orffinder类型"><code>OrfFinder</code>（类型）</h4>
+<pre><code class="language-cpp">class OrfFinder final {</code></pre>
+<p>查找 ATG..(TAA|TAG|TGA) 形式的开放阅读框。</p>
+<ul><li>说明：扫描规则（每个读框一次线性扫描）： 仅在"当前没有打开 ORF"时接受 ATG 作为起点；已打开时遇到的内部 ATG 被忽略，不做嵌套起点枚举。这样做避免了同一读框内起点组合 爆炸（长度 n 的 ATG 串会产生 O(n^2) 个 ORF）。 遇到终止密码子即收尾，并在收尾后把起点重置为空，允许下游的新 ATG 开启下一个 ORF；因此同一读框内 ORF 互不重叠。 序列末尾仍未遇到终止密码子的 5' 端 ORF（不完整 ORF）不报告， 因为其 3' 边界无法由序列自身确定。 不同读框之间、正向与反向链之间的 ORF 可以重叠。 返回顺序为：正向 frame 1、2、3，随后反向 frame -1、-2、-3； 同读框内按起点升序，<strong>不</strong>按坐标全局排序。</li></ul>
+<h4 id="orffinderorffinder方法"><code>OrfFinder::OrfFinder</code>（方法）</h4>
+<pre><code class="language-cpp">OrfFinder()</code></pre>
+<p>禁用实例化：本类只承载静态函数。</p>
+<h4 id="orffinderfind方法"><code>OrfFinder::Find</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Orf&gt; Find(const String&amp; sequence, SizeType minNucleotides = 30, bool includeReverse = false)</code></pre>
+<p>查找所有完整 ORF。</p>
+<ul><li>参数 <code>sequence</code>：核酸序列，大小写不敏感。</li><li>参数 <code>minNucleotides</code>：最小核苷酸长度（含终止密码子）；短于该值的 ORF 被丢弃。</li><li>参数 <code>includeReverse</code>：是否同时扫描反向互补链。</li><li>返回：ORF 列表；没有命中时为空。</li></ul>
+<h4 id="orffinderlongest方法"><code>OrfFinder::Longest</code>（方法）</h4>
+<pre><code class="language-cpp">static Orf Longest(const String&amp; sequence, SizeType minNucleotides = 30, bool includeReverse = false)</code></pre>
+<p>取最长的 ORF。</p>
+<ul><li>参数 <code>sequence</code>：核酸序列。</li><li>参数 <code>minNucleotides</code>：最小核苷酸长度（含终止密码子）。</li><li>参数 <code>includeReverse</code>：是否同时扫描反向互补链。</li><li>返回：长度最大的 ORF；并列时取扫描顺序中的第一个（先正向、再反向， 读框 1/2/3 优先）。没有命中时返回默认构造对象（Length == 0、Frame == 0）。</li></ul>
+<h4 id="sequencestats类型"><code>SequenceStats</code>（类型）</h4>
+<pre><code class="language-cpp">struct SequenceStats final {</code></pre>
+<p>一条序列的组成统计结果。</p>
+<h4 id="sequencestatslength字段"><code>SequenceStats::Length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Length</code></pre>
+<p>序列总字符数（含歧义字符，不做任何归一）。</p>
+<h4 id="sequencestatsacgt字段"><code>SequenceStats::ACgt</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ACgt[4] = {0, 0, 0, 0}</code></pre>
+<p>四种规范碱基的计数，下标固定为 A=0、C=1、G=2、T=3，大小写不敏感。 用 UInt32 而非 SizeType：单条序列的碱基数远达不到 2^32，可省一半内存。</p>
+<h4 id="sequencestatsambiguous字段"><code>SequenceStats::Ambiguous</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Ambiguous</code></pre>
+<p>非 A/C/G/T 的字符数（N、U、'-'、数字等一切其它字节）。</p>
+<h4 id="sequencestatsgccontent字段"><code>SequenceStats::GcContent</code>（字段）</h4>
+<pre><code class="language-cpp">double GcContent = 0.0</code></pre>
+<p>GC 含量，(C+G)/(A+C+G+T)，范围 [0,1]；无规范碱基时为 0。</p>
+<h4 id="sequencestatslongesthomopolymer字段"><code>SequenceStats::LongestHomopolymer</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType LongestHomopolymer</code></pre>
+<p>最长同碱基连续段长度，只统计 A/C/G/T 组成的段。</p>
+<h4 id="sequencestatstotext方法"><code>SequenceStats::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>单行文本摘要，便于日志/表格输出。</p>
+<ul><li>返回：形如 <code>Length=9, A=3, C=3, G=2, T=1, Ambiguous=0, GC=0.5556, LongestHomopolymer=3</code> 的文本；GC 固定 4 位小数。</li></ul>
+<h4 id="sequencestatistics类型"><code>SequenceStatistics</code>（类型）</h4>
+<pre><code class="language-cpp">class SequenceStatistics final {</code></pre>
+<p>序列组成与测序质量统计。全部静态函数。</p>
+<h4 id="sequencestatisticssequencestatistics方法"><code>SequenceStatistics::SequenceStatistics</code>（方法）</h4>
+<pre><code class="language-cpp">SequenceStatistics()</code></pre>
+<p>禁用实例化：本类只承载静态函数。</p>
+<h4 id="sequencestatisticsanalyze方法"><code>SequenceStatistics::Analyze</code>（方法）</h4>
+<pre><code class="language-cpp">static SequenceStats Analyze(const String&amp; sequence)</code></pre>
+<p>统计碱基组成、GC 含量与最长同碱基段。</p>
+<ul><li>参数 <code>sequence</code>：核酸序列，大小写不敏感。</li><li>返回：统计结果；空序列得到全零对象。</li><li>说明：同碱基段遇到非 A/C/G/T 字符即中断，因此 "AAA-N-AAA" 的最长段是 3 而不是 7； 这样歧义区不会被当成真实的多聚碱基。</li></ul>
+<h4 id="sequencestatisticsqualitysummary类型"><code>SequenceStatistics::QualitySummary</code>（类型）</h4>
+<pre><code class="language-cpp">struct QualitySummary final {</code></pre>
+<p>质量串（Phred+33，即 FASTQ 的 ASCII 质量行）的汇总指标。</p>
+<h4 id="sequencestatisticsqualitysummarymean字段"><code>SequenceStatistics::QualitySummary::Mean</code>（字段）</h4>
+<pre><code class="language-cpp">double Mean = 0.0</code></pre>
+<p>算术平均 Phred 分数。</p>
+<h4 id="sequencestatisticsqualitysummarymedian字段"><code>SequenceStatistics::QualitySummary::Median</code>（字段）</h4>
+<pre><code class="language-cpp">double Median = 0.0</code></pre>
+<p>中位数 Phred 分数；偶数个时取中间两个的平均。</p>
+<h4 id="sequencestatisticsqualitysummaryfractionbelowq20字段"><code>SequenceStatistics::QualitySummary::FractionBelowQ20</code>（字段）</h4>
+<pre><code class="language-cpp">double FractionBelowQ20 = 0.0</code></pre>
+<p>Phred 严格小于 20 的碱基占比，范围 [0,1]。</p>
+<h4 id="sequencestatisticsanalyzequality方法"><code>SequenceStatistics::AnalyzeQuality</code>（方法）</h4>
+<pre><code class="language-cpp">static QualitySummary AnalyzeQuality(const String&amp; qualityAscii)</code></pre>
+<p>分析质量串。</p>
+<ul><li>参数 <code>qualityAscii</code>：FASTQ 质量行原文（未做任何裁剪）。</li><li>返回：均值 / 中位数 / 低于 Q20 比例；空串返回全零。</li><li>说明：Phred = ASCII - 33。小于 33 的字节按 Q0 计（不产生负分数）， 大于 126 的字节按 Q93 计，二者都只影响极端异常输入，不会越界。</li></ul>
+<h4 id="fastareader类型"><code>FastaReader</code>（类型）</h4>
+<pre><code class="language-cpp">class FastaReader final {</code></pre>
+<p>FASTA 多记录读写。</p>
+<ul><li>说明：记录类型直接复用 Sequence.h 的 <code>FastaRecord</code>（字段 Name / Description / Sequence），不在此重复定义同名结构体；需求里的 "Id" 即该结构的 Name（'&gt;' 之后、首个空白之前的文本）。 解析同样委托 Sequences::TryParseFasta：忽略空行与 ';' 注释行、序列行 拼接、剔除空白与数字、序列统一大写。</li></ul>
+<h4 id="fastareaderfastareader方法"><code>FastaReader::FastaReader</code>（方法）</h4>
+<pre><code class="language-cpp">FastaReader()</code></pre>
+<p>禁用实例化：本类只承载静态函数。</p>
+<h4 id="fastareaderparse方法"><code>FastaReader::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;FastaRecord&gt; Parse(const String&amp; text)</code></pre>
+<p>解析多记录 FASTA 文本。</p>
+<ul><li>参数 <code>text</code>：FASTA 文本。</li><li>返回：记录列表；文本非法或没有任何记录时为空列表（不抛异常）。</li></ul>
+<h4 id="fastareaderloadfile方法"><code>FastaReader::LoadFile</code>（方法）</h4>
+<pre><code class="language-cpp">static bool LoadFile(const String&amp; path, Collections::List&lt;FastaRecord&gt;&amp; out, String&amp; error)</code></pre>
+<p>从文件读取并解析 FASTA。</p>
+<ul><li>参数 <code>path</code>：文件路径（UTF-8；读取时自动识别 BOM）。</li><li>参数 <code>out</code>：成功时写入解析结果；失败时不修改。</li><li>参数 <code>error</code>：失败时的错误信息（可为空字符串）。</li><li>返回：读取且至少解析出一条记录时 true。</li></ul>
+<h4 id="fastareaderwrite方法"><code>FastaReader::Write</code>（方法）</h4>
+<pre><code class="language-cpp">static String Write(const Collections::List&lt;FastaRecord&gt;&amp; records, SizeType lineWidth = 60)</code></pre>
+<p>按固定宽度折行输出 FASTA 文本。</p>
+<ul><li>参数 <code>records</code>：记录列表；空列表返回空文本。</li><li>参数 <code>lineWidth</code>：序列行宽度；传 0 表示不折行（整条序列写在一行）。</li><li>返回：以 '\n' 结尾的 FASTA 文本：每条记录先写 <code>&gt;Name[ 空格 Description]</code>， 再按 lineWidth 切分序列写行。序列中的换行不会被额外插入，也不会被清理， 因此调用方应保证 Sequence 本身不含空白（Parse/Write 往返时天然成立）。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

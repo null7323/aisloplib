@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计约定与代码规范 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html" class="active">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="设计约定与代码规范">设计约定与代码规范</h1>
+<h2 id="1-硬约束">1. 硬约束</h2>
+<ol><li><strong>不引入 GC</strong>：对象生命周期由 RAII、<code>UniquePointer</code>、容器值语义管理。</li><li><strong>不伪造接口</strong>：不为“看起来像 .NET/Boost”而添加未使用的成员；</li></ol>
+<p>兼容性 API 必须至少有一个真实调用方或测试。</p>
+<ol><li><strong>不额外增加 <code>SharedPointer</code> 开销</strong>：共享所有权只在确实需要时使用；</li></ol>
+<p>热路径优先裸引用/值语义。</p>
+<ol><li><strong>字符串统一</strong>：<code>BasicString&lt;char&gt;</code> = <code>U8String</code>；<code>String</code> 为其别名。</li></ol>
+<p>跨 API 传递用 <code>StringView</code>（只读、不拥有）。</p>
+<ol><li><strong>header-only</strong>：所有实现必须在头文件内 <code>inline</code>，不得产生多个 TU 重复定义。</li></ol>
+<h2 id="2-头文件规范">2. 头文件规范</h2>
+<ul><li>每个头可独立编译（不依赖调用方的包含顺序）。</li><li>包含卫哨：<code>ASL_&lt;MODULE&gt;_&lt;FILE&gt;_H</code>。</li><li>仅包含需要的下层头；分域汇总头（<code>ASL/Gui/Gui.h</code> 等）只给使用者用。</li><li>引入 <code>&lt;windows.h&gt;</code> 必须在末尾 <code>#undef</code> 污染宏（<code>min</code>/<code>max</code>/<code>GetMessage</code> 等）。</li><li>新增模块要同时更新：<code>ASL/ASL.h</code>、<code>build.sh</code> 的 <code>MODULE_HEADERS</code>、测试。</li></ul>
+<h2 id="3-命名">3. 命名</h2>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>风格</th><th>示例</th></tr></thead><tbody>
+<tr><td>命名空间</td><td>PascalCase</td><td><code>ASL::Gui</code></td></tr>
+<tr><td>类型 / 枚举</td><td>PascalCase</td><td><code>TabControl</code>、<code>ScriptLanguage</code></td></tr>
+<tr><td>函数 / 方法</td><td>PascalCase</td><td><code>AddChild</code>、<code>MeasureOverride</code></td></tr>
+<tr><td>成员字段</td><td>PascalCase</td><td><code>IsPaneOpen</code>、<code>PaneLength</code></td></tr>
+<tr><td>局部变量</td><td>camelCase</td><td><code>childIndex</code>、<code>paneWidth</code></td></tr>
+<tr><td>宏</td><td><code>ASL_</code> 前缀 + 大写</td><td><code>ASL_THROW</code>、<code>ASL_ENABLE_DRAWING</code></td></tr>
+<tr><td>文件名</td><td>PascalCase</td><td><code>GuiContainers.h</code>、<code>NeuralNetwork.h</code></td></tr>
+</tbody></table></div>
+<h2 id="4-注释与文档">4. 注释与文档</h2>
+<ul><li>公共 API 使用 <code>/// &lt;summary&gt;</code> + <code>&lt;param&gt;</code> / <code>&lt;returns&gt;</code>，说明<strong>行为</strong>而非复述签名。</li><li>复杂算法在文件头写明：输入约束、复杂度、失败条件。</li><li>修复缺陷时在代码旁写明<strong>根因</strong>（例如「Insert 不覆盖已有键」），避免回归。</li><li>每批变更同步到 <code>PROGRESS.md</code>，包含验证数字与新增用例数。</li></ul>
+<h2 id="5-布局与渲染">5. 布局与渲染</h2>
+<ul><li><code>Measure</code> 只计算期望尺寸，不修改子元素位置；<code>Arrange</code> 才定位。</li><li>布局与绘制使用同一套字体度量（<code>GuiFontMetrics</code>），否则光标/选区会漂移。</li><li>覆写 <code>RenderSelfAndChildren</code> 的容器必须自行处理：裁剪、可见性、焦点轮廓、透明度。</li><li>子元素所有权归父容器；<code>RemoveChildAt</code> 必须同步维护容器的索引表（如 <code>TabControl::tabs</code>）。</li></ul>
+<h2 id="6-事件与生命周期">6. 事件与生命周期</h2>
+<ul><li>订阅必须保存 <code>Token</code>，并在析构时退订。</li><li>若被订阅对象可能先于订阅者销毁，订阅者必须订阅 <code>Destroying</code> 并把存活标记置 false；</li></ul>
+<p>析构时只对仍存活的对象退订。</p>
+<ul><li>新增控件若要参与 Tab 遍历，覆写 <code>IsFocusable()</code>；键盘处理放 <code>OnKeyPressed</code>。</li></ul>
+<h2 id="7-错误与诊断">7. 错误与诊断</h2>
+<ul><li>可恢复错误返回 <code>bool</code> + 输出参数；不要用异常表达业务失败。</li><li><code>ASL_THROW</code> 仅用于违反前置条件等编程错误。</li><li>诊断文本保留上下文（文件、行号、行列、键名），不要只返回 "failed"。</li></ul>
+<h2 id="8-测试">8. 测试</h2>
+<ul><li>每个修复/特性至少一个 <code>CHECK_SECTION</code>，名字包含批次号。</li><li>断言要针对<strong>可观察行为</strong>（矩形、像素、返回值、状态变化），不要断言实现细节。</li><li>像素断言选稳定位置（边角、纯色块中心），避开字体抗锯齿边缘。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

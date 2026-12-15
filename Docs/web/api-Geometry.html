@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Geometry · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html" class="active">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--geometry">ASL API 参考 · Geometry</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>6</td></tr>
+<tr><td>类型 / 别名</td><td>14</td></tr>
+<tr><td>方法 / 函数</td><td>37</td></tr>
+<tr><td>字段</td><td>23</td></tr>
+<tr><td>枚举值</td><td>0</td></tr>
+<tr><td>符号总数</td><td>74</td></tr>
+<tr><td>已文档化</td><td>74</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Geometry/BezierCurve.h</code></li><li><code>ASL/Geometry/ConvexPointContainment.h</code></li><li><code>ASL/Geometry/HexGrid.h</code></li><li><code>ASL/Geometry/MinimumEnclosingBall.h</code></li><li><code>ASL/Geometry/PolygonClipping.h</code></li><li><code>ASL/Geometry/SatCollision.h</code></li></ul>
+<h2 id="asl-geometry-beziercurveh">ASL/Geometry/BezierCurve.h</h2>
+<h4 id="beziercurve类型"><code>BezierCurve</code>（类型）</h4>
+<pre><code class="language-cpp">class BezierCurve final {</code></pre>
+<p>Bezier 曲线工具。</p>
+<h4 id="beziercurvebeziercurve方法"><code>BezierCurve::BezierCurve</code>（方法）</h4>
+<pre><code class="language-cpp">BezierCurve()</code></pre>
+<p>构造 <code>BezierCurve</code>：按参数初始化实例。</p>
+<h4 id="beziercurveevaluatequadratic方法"><code>BezierCurve::EvaluateQuadratic</code>（方法）</h4>
+<pre><code class="language-cpp">static Point2I EvaluateQuadratic(Point2I p0, Point2I p1, Point2I p2, Int32 tNumerator, Int32 tDenominator) noexcept</code></pre>
+<p>二次 Bezier 求值。</p>
+<ul><li>参数 <code>p0</code>：起点。</li><li>参数 <code>p1</code>：控制点。</li><li>参数 <code>p2</code>：终点。</li><li>参数 <code>tNumerator</code>：t 的分子。</li><li>参数 <code>tDenominator</code>：t 的分母。</li><li>返回：曲线上的点（四舍五入）。</li></ul>
+<h4 id="beziercurveevaluatecubic方法"><code>BezierCurve::EvaluateCubic</code>（方法）</h4>
+<pre><code class="language-cpp">static Point2I EvaluateCubic(Point2I p0, Point2I p1, Point2I p2, Point2I p3, Int32 tNumerator, Int32 tDenominator) noexcept</code></pre>
+<p>三次 Bezier 求值。</p>
+<ul><li>参数 <code>p0</code>：起点。</li><li>参数 <code>p1</code>：控制点 1。</li><li>参数 <code>p2</code>：控制点 2。</li><li>参数 <code>p3</code>：终点。</li><li>参数 <code>tNumerator</code>：t 的分子。</li><li>参数 <code>tDenominator</code>：t 的分母。</li><li>返回：曲线上的点（四舍五入）。</li></ul>
+<h4 id="beziercurvetangentquadratic方法"><code>BezierCurve::TangentQuadratic</code>（方法）</h4>
+<pre><code class="language-cpp">static Point2I TangentQuadratic(Point2I p0, Point2I p1, Point2I p2, Int32 tNumerator, Int32 tDenominator) noexcept</code></pre>
+<p>二次 Bezier 的切向量（导数，未归一化）。</p>
+<ul><li>参数 <code>p0</code>：起点。</li><li>参数 <code>p1</code>：控制点。</li><li>参数 <code>p2</code>：终点。</li><li>参数 <code>tNumerator</code>：t 的分子。</li><li>参数 <code>tDenominator</code>：t 的分母。</li><li>返回：切向量（整数截断）。</li></ul>
+<h2 id="asl-geometry-convexpointcontainmenth">ASL/Geometry/ConvexPointContainment.h</h2>
+<h4 id="convexpointcontainment类型"><code>ConvexPointContainment</code>（类型）</h4>
+<pre><code class="language-cpp">class ConvexPointContainment final {</code></pre>
+<p>凸多边形点包含判定。</p>
+<h4 id="convexpointcontainmentconvexpointcontainment方法"><code>ConvexPointContainment::ConvexPointContainment</code>（方法）</h4>
+<pre><code class="language-cpp">ConvexPointContainment()</code></pre>
+<p>构造 <code>ConvexPointContainment</code>：按参数初始化实例。</p>
+<h4 id="convexpointcontainmentcontains方法"><code>ConvexPointContainment::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Contains(const Point2I* vertices, SizeType count, Point2I point) noexcept</code></pre>
+<p>判断点是否在凸多边形内（含边界）。</p>
+<ul><li>参数 <code>vertices</code>：顶点（一致方向）。</li><li>参数 <code>count</code>：顶点数。</li><li>参数 <code>point</code>：查询点。</li><li>返回：在内返回 true。</li></ul>
+<h4 id="convexpointcontainmentsignedarea2方法"><code>ConvexPointContainment::SignedArea2</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 SignedArea2(const Point2I* vertices, SizeType count) noexcept</code></pre>
+<p>多边形有向面积的两倍（正为逆时针）。</p>
+<ul><li>参数 <code>vertices</code>：顶点。</li><li>参数 <code>count</code>：顶点数。</li><li>返回：两倍有向面积。</li></ul>
+<h2 id="asl-geometry-hexgridh">ASL/Geometry/HexGrid.h</h2>
+<h4 id="hexcoord类型"><code>HexCoord</code>（类型）</h4>
+<pre><code class="language-cpp">struct HexCoord final {</code></pre>
+<p>轴向坐标（Q 指向东，R 指向东南）。</p>
+<h4 id="hexcoordq字段"><code>HexCoord::Q</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Q</code></pre>
+<p>字段 <code>Q</code>：保存所属类型的状态。</p>
+<h4 id="hexcoordr字段"><code>HexCoord::R</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 R</code></pre>
+<p>字段 <code>R</code>：保存所属类型的状态。</p>
+<h4 id="hexcoordoperator方法"><code>HexCoord::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const HexCoord&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="hexcoordoperator方法"><code>HexCoord::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const HexCoord&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="hexcube类型"><code>HexCube</code>（类型）</h4>
+<pre><code class="language-cpp">struct HexCube final {</code></pre>
+<p>立方坐标（X+Y+Z 必须为 0）。</p>
+<h4 id="hexcubex字段"><code>HexCube::X</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 X</code></pre>
+<p>字段 <code>X</code>：保存所属类型的状态。</p>
+<h4 id="hexcubey字段"><code>HexCube::Y</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Y</code></pre>
+<p>字段 <code>Y</code>：保存所属类型的状态。</p>
+<h4 id="hexcubez字段"><code>HexCube::Z</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Z</code></pre>
+<p>字段 <code>Z</code>：保存所属类型的状态。</p>
+<h4 id="hexgrid类型"><code>HexGrid</code>（类型）</h4>
+<pre><code class="language-cpp">class HexGrid final {</code></pre>
+<p>六边形网格工具集。</p>
+<h4 id="hexgriddirectioncount字段"><code>HexGrid::DirectionCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DirectionCount = 6</code></pre>
+<p>邻居方向数。</p>
+<h4 id="hexgridhexgrid方法"><code>HexGrid::HexGrid</code>（方法）</h4>
+<pre><code class="language-cpp">HexGrid()</code></pre>
+<p>构造 <code>HexGrid</code>：按参数初始化实例。</p>
+<h4 id="hexgridtocube方法"><code>HexGrid::ToCube</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCube ToCube(HexCoord coordinate) noexcept</code></pre>
+<p>轴向坐标转立方坐标。</p>
+<h4 id="hexgridfromcube方法"><code>HexGrid::FromCube</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCoord FromCube(HexCube cube) noexcept</code></pre>
+<p>立方坐标转轴向坐标（不校验 X+Y+Z）。</p>
+<h4 id="hexgridisvalid方法"><code>HexGrid::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(HexCube cube) noexcept</code></pre>
+<p>立方坐标是否满足 X+Y+Z == 0。</p>
+<h4 id="hexgriddistance方法"><code>HexGrid::Distance</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Distance(HexCoord left, HexCoord right) noexcept</code></pre>
+<p>两格之间的六边形距离（步数）。</p>
+<h4 id="hexgridneighbor方法"><code>HexGrid::Neighbor</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCoord Neighbor(HexCoord origin, SizeType direction) noexcept</code></pre>
+<p>按方向索引取邻居；索引按 6 取模。</p>
+<h4 id="hexgriddirection方法"><code>HexGrid::Direction</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCoord Direction(SizeType index) noexcept</code></pre>
+<p>按方向索引取单位步长；索引按 6 取模。</p>
+<h4 id="hexgridadd方法"><code>HexGrid::Add</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCoord Add(HexCoord left, HexCoord right) noexcept</code></pre>
+<p>坐标加法。</p>
+<h4 id="hexgridscale方法"><code>HexGrid::Scale</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCoord Scale(HexCoord coordinate, Int32 factor) noexcept</code></pre>
+<p>坐标缩放。</p>
+<h4 id="hexgridround方法"><code>HexGrid::Round</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCoord Round(Float64 q, Float64 r) noexcept</code></pre>
+<p>把连续轴向坐标取整到最近的格。</p>
+<h4 id="hexgridroundcube方法"><code>HexGrid::RoundCube</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCube RoundCube(Float64 x, Float64 y, Float64 z) noexcept</code></pre>
+<p>把连续立方坐标取整到最近的合法格。</p>
+<h4 id="hexgridtopixel方法"><code>HexGrid::ToPixel</code>（方法）</h4>
+<pre><code class="language-cpp">static void ToPixel(HexCoord coordinate, Float64 size, Float64&amp; x, Float64&amp; y) noexcept</code></pre>
+<p>格子中心 → 像素（pointy-top）。</p>
+<h4 id="hexgridfrompixel方法"><code>HexGrid::FromPixel</code>（方法）</h4>
+<pre><code class="language-cpp">static HexCoord FromPixel(Float64 x, Float64 y, Float64 size) noexcept</code></pre>
+<p>像素 → 最近的格子。size &lt;= 0 返回 {0,0}。</p>
+<h4 id="hexgridring方法"><code>HexGrid::Ring</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;HexCoord&gt; Ring(HexCoord center, Int32 radius)</code></pre>
+<p>以 center 为圆心、radius 为半径的一圈格子（按方向顺序返回）。</p>
+<h4 id="hexgridspiral方法"><code>HexGrid::Spiral</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;HexCoord&gt; Spiral(HexCoord center, Int32 radius)</code></pre>
+<p>从中心向外到 radius 的螺旋（按环、环内方向顺序）。</p>
+<h4 id="hexgridrange方法"><code>HexGrid::Range</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;HexCoord&gt; Range(HexCoord center, Int32 radius)</code></pre>
+<p>半径 radius 内的全部格子（实心六边形）。</p>
+<h4 id="hexgridline方法"><code>HexGrid::Line</code>（方法）</h4>
+<pre><code class="language-cpp">static std::vector&lt;HexCoord&gt; Line(HexCoord from, HexCoord to)</code></pre>
+<p>两格之间的直线（包含端点，长度 = 距离 + 1）。</p>
+<h4 id="hexgridarea方法"><code>HexGrid::Area</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Area(Float64 size) noexcept</code></pre>
+<p>外接圆半径为 size 的正六边形面积：3√3/2 · size²。</p>
+<h4 id="hexgridperimeter方法"><code>HexGrid::Perimeter</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Perimeter(Float64 size) noexcept</code></pre>
+<p>外接圆半径为 size 的正六边形周长：6 · size。</p>
+<h2 id="asl-geometry-minimumenclosingballh">ASL/Geometry/MinimumEnclosingBall.h</h2>
+<h4 id="enclosingpoint2类型"><code>EnclosingPoint2</code>（类型）</h4>
+<pre><code class="language-cpp">struct EnclosingPoint2 final {</code></pre>
+<p>二维点。</p>
+<h4 id="enclosingpoint2x字段"><code>EnclosingPoint2::X</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 X = 0.0</code></pre>
+<p>字段 <code>X</code>：保存所属类型的状态。</p>
+<h4 id="enclosingpoint2y字段"><code>EnclosingPoint2::Y</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Y = 0.0</code></pre>
+<p>字段 <code>Y</code>：保存所属类型的状态。</p>
+<h4 id="enclosingcircle类型"><code>EnclosingCircle</code>（类型）</h4>
+<pre><code class="language-cpp">struct EnclosingCircle final {</code></pre>
+<p>二维包围圆。</p>
+<h4 id="enclosingcirclecenter字段"><code>EnclosingCircle::Center</code>（字段）</h4>
+<pre><code class="language-cpp">EnclosingPoint2 Center</code></pre>
+<p>字段 <code>Center</code>：保存所属类型的状态。</p>
+<h4 id="enclosingcircleradius字段"><code>EnclosingCircle::Radius</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Radius = 0.0</code></pre>
+<p>字段 <code>Radius</code>：保存所属类型的状态。</p>
+<h4 id="enclosingcirclevalid字段"><code>EnclosingCircle::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>字段 <code>Valid</code>：保存所属类型的状态。</p>
+<h4 id="enclosingpoint3类型"><code>EnclosingPoint3</code>（类型）</h4>
+<pre><code class="language-cpp">struct EnclosingPoint3 final {</code></pre>
+<p>三维点。</p>
+<h4 id="enclosingpoint3x字段"><code>EnclosingPoint3::X</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 X = 0.0</code></pre>
+<p>字段 <code>X</code>：保存所属类型的状态。</p>
+<h4 id="enclosingpoint3y字段"><code>EnclosingPoint3::Y</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Y = 0.0</code></pre>
+<p>字段 <code>Y</code>：保存所属类型的状态。</p>
+<h4 id="enclosingpoint3z字段"><code>EnclosingPoint3::Z</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Z = 0.0</code></pre>
+<p>字段 <code>Z</code>：保存所属类型的状态。</p>
+<h4 id="enclosingsphere类型"><code>EnclosingSphere</code>（类型）</h4>
+<pre><code class="language-cpp">struct EnclosingSphere final {</code></pre>
+<p>三维包围球。</p>
+<h4 id="enclosingspherecenter字段"><code>EnclosingSphere::Center</code>（字段）</h4>
+<pre><code class="language-cpp">EnclosingPoint3 Center</code></pre>
+<p>字段 <code>Center</code>：保存所属类型的状态。</p>
+<h4 id="enclosingsphereradius字段"><code>EnclosingSphere::Radius</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Radius = 0.0</code></pre>
+<p>字段 <code>Radius</code>：保存所属类型的状态。</p>
+<h4 id="enclosingspherevalid字段"><code>EnclosingSphere::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>字段 <code>Valid</code>：保存所属类型的状态。</p>
+<h4 id="minimumenclosingball类型"><code>MinimumEnclosingBall</code>（类型）</h4>
+<pre><code class="language-cpp">class MinimumEnclosingBall final {</code></pre>
+<p>最小包围体。</p>
+<h4 id="minimumenclosingballminimumenclosingball方法"><code>MinimumEnclosingBall::MinimumEnclosingBall</code>（方法）</h4>
+<pre><code class="language-cpp">MinimumEnclosingBall()</code></pre>
+<p>构造 <code>MinimumEnclosingBall</code>：按参数初始化实例。</p>
+<h4 id="minimumenclosingballminimumcircle方法"><code>MinimumEnclosingBall::MinimumCircle</code>（方法）</h4>
+<pre><code class="language-cpp">static EnclosingCircle MinimumCircle( std::vector&lt;EnclosingPoint2&gt; points)</code></pre>
+<p>最小包围圆。</p>
+<h4 id="minimumenclosingballminimumsphere方法"><code>MinimumEnclosingBall::MinimumSphere</code>（方法）</h4>
+<pre><code class="language-cpp">static EnclosingSphere MinimumSphere( std::vector&lt;EnclosingPoint3&gt; points)</code></pre>
+<p>最小包围球。</p>
+<h2 id="asl-geometry-polygonclippingh">ASL/Geometry/PolygonClipping.h</h2>
+<h4 id="point2i类型"><code>Point2I</code>（类型）</h4>
+<pre><code class="language-cpp">struct Point2I {</code></pre>
+<p>整数二维点。</p>
+<h4 id="point2ix字段"><code>Point2I::X</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 X</code></pre>
+<p>x 坐标。</p>
+<h4 id="point2iy字段"><code>Point2I::Y</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Y</code></pre>
+<p>y 坐标。</p>
+<h4 id="polygonclipping类型"><code>PolygonClipping</code>（类型）</h4>
+<pre><code class="language-cpp">class PolygonClipping final {</code></pre>
+<p>Sutherland-Hodgman 裁剪器。</p>
+<h4 id="polygonclippingpolygonclipping方法"><code>PolygonClipping::PolygonClipping</code>（方法）</h4>
+<pre><code class="language-cpp">PolygonClipping()</code></pre>
+<p>构造 <code>PolygonClipping</code>：按参数初始化实例。</p>
+<h4 id="polygonclippingclip方法"><code>PolygonClipping::Clip</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Clip(const Point2I* input, SizeType count, Int32 x0, Int32 y0, Int32 x1, Int32 y1, Point2I* output) noexcept</code></pre>
+<p>把多边形裁到矩形。</p>
+<ul><li>参数 <code>input</code>：输入顶点。</li><li>参数 <code>count</code>：顶点数。</li><li>参数 <code>x0</code>：左边界。</li><li>参数 <code>y0</code>：上边界。</li><li>参数 <code>x1</code>：右边界。</li><li>参数 <code>y1</code>：下边界。</li><li>参数 <code>output</code>：输出顶点（至少 MaxPoints 容量）。</li><li>返回：裁剪后顶点数。</li></ul>
+<h2 id="asl-geometry-satcollisionh">ASL/Geometry/SatCollision.h</h2>
+<h4 id="aabb类型"><code>Aabb</code>（类型）</h4>
+<pre><code class="language-cpp">struct Aabb {</code></pre>
+<p>轴对齐包围盒。</p>
+<h4 id="aabbx字段"><code>Aabb::X</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 X</code></pre>
+<p>左下角 x。</p>
+<h4 id="aabby字段"><code>Aabb::Y</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Y</code></pre>
+<p>左下角 y。</p>
+<h4 id="aabbwidth字段"><code>Aabb::Width</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Width</code></pre>
+<p>宽。</p>
+<h4 id="aabbheight字段"><code>Aabb::Height</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Height</code></pre>
+<p>高。</p>
+<h4 id="satcollision类型"><code>SatCollision</code>（类型）</h4>
+<pre><code class="language-cpp">class SatCollision final {</code></pre>
+<p>SAT 碰撞检测器。</p>
+<h4 id="satcollisionsatcollision方法"><code>SatCollision::SatCollision</code>（方法）</h4>
+<pre><code class="language-cpp">SatCollision()</code></pre>
+<p>构造 <code>SatCollision</code>：按参数初始化实例。</p>
+<h4 id="satcollisionoverlap方法"><code>SatCollision::Overlap</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Overlap(const Aabb&amp; a, const Aabb&amp; b) noexcept</code></pre>
+<p>AABB 与 AABB 是否相交。</p>
+<ul><li>参数 <code>a</code>：盒 a。</li><li>参数 <code>b</code>：盒 b。</li><li>返回：相交返回 true。</li></ul>
+<h4 id="satcollisionoverlapcircle方法"><code>SatCollision::OverlapCircle</code>（方法）</h4>
+<pre><code class="language-cpp">static bool OverlapCircle(const Aabb&amp; box, Int32 centerX, Int32 centerY, Int32 radius) noexcept</code></pre>
+<p>AABB 与圆是否相交。</p>
+<ul><li>参数 <code>box</code>：盒。</li><li>参数 <code>centerX</code>：圆心 x。</li><li>参数 <code>centerY</code>：圆心 y。</li><li>参数 <code>radius</code>：半径。</li><li>返回：相交返回 true。</li></ul>
+<h4 id="satcollisionintersectionarea方法"><code>SatCollision::IntersectionArea</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 IntersectionArea(const Aabb&amp; a, const Aabb&amp; b) noexcept</code></pre>
+<p>两盒交集面积。</p>
+<ul><li>参数 <code>a</code>：盒 a。</li><li>参数 <code>b</code>：盒 b。</li><li>返回：交集面积；不相交返回 0。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

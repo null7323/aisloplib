@@ -1,0 +1,141 @@
+#pragma once
+
+/// <summary>
+/// ASL/Cryptography/ConstantTime.h —— 常量时间原语：防时序泄露的比较、无分支选择与异或。
+/// </summary>
+/// <remarks>
+/// 设计要点：
+/// 1. <c>Equals</c> 无论两端长度是否相同都遍历 max(len)，缺失一侧按 0 字节配对，
+///    用无符号累加 OR 汇总差异，循环结束后再统一判定长度与内容，杜绝早退。
+/// 2. <c>Select</c> / <c>SelectByte</c> 用「任意非零归一化为 1 → 全 1 掩码」的
+///    算术变换实现，不依赖条件跳转，选择结果与布尔值同源。
+/// 3. <c>Xor</c> 逐字节读出两源后再写目的，原地（目的与某一源重叠）与分离缓冲均安全。
+/// 4. 自包含：仅依赖 <c>Core/Types.h</c> 与 <c>String.h</c>，header-only，无对应 .cpp。
+/// 5. 空指针配合 count == 0 时所有循环零次迭代，不产生任何解引用。
+/// </remarks>
+
+#include "../Core/Types.h"
+#include "../String.h"
+
+namespace ASL::Cryptography
+{
+    /// <summary>常量时间原语工具类，全部为静态函数。</summary>
+    /// <remarks>不可实例化；所有函数均为 <c>noexcept</c>。</remarks>
+    class ConstantTime final
+    {
+    public:
+        /// <summary>禁用实例化，所有操作都是静态函数。</summary>
+        ConstantTime() = delete;
+
+        /// <summary>常量时间比较两个字符串视图的内容与长度。</summary>
+        /// <param name="left">左视图；允许为空视图（内部 Data() 可为 nullptr）。</param>
+        /// <param name="right">右视图；允许为空视图。</param>
+        /// <returns>仅当长度相同且逐字节内容一致时为 true。</returns>
+        /// <remarks>
+        /// 循环上界固定为 max(left.Length(), right.Length())：长度不同也照常走满整个区间，
+        /// 越界一侧读位置 0 并用掩码清成 0（即与 0 配对），不因发现差异而提前退出。
+        /// 差异用 <c>UInt32</c> 累加 OR，任一字节不同都会置位且不会被后续字节清除。
+        /// 长度是否相等只在循环之后参与一次合并判定，避免通过提前返回泄露长度信息。
+        /// </remarks>
+        [[nodiscard]] static bool Equals(StringView left, StringView right) noexcept
+        {
+            const SizeType leftLength = left.Length();
+            const SizeType rightLength = right.Length();
+            const SizeType maxLength = leftLength > rightLength ? leftLength : rightLength;
+
+            const char* leftChars = left.Data() != nullptr ? left.Data() : "";
+            const char* rightChars = right.Data() != nullptr ? right.Data() : "";
+
+            UInt32 difference = 0;
+            for (SizeType index = 0; index < maxLength; ++index)
+            {
+                const UInt32 leftPresent = Normalize(static_cast<UInt32>(index < leftLength));
+                const UInt32 rightPresent = Normalize(static_cast<UInt32>(index < rightLength));
+
+                const SizeType leftIndex = index & (static_cast<SizeType>(0) - static_cast<SizeType>(leftPresent));
+                const SizeType rightIndex = index & (static_cast<SizeType>(0) - static_cast<SizeType>(rightPresent));
+                const UInt32 leftValue = static_cast<UInt32>(static_cast<unsigned char>(leftChars[leftIndex])) & Mask(leftPresent);
+                const UInt32 rightValue = static_cast<UInt32>(static_cast<unsigned char>(rightChars[rightIndex])) & Mask(rightPresent);
+
+                difference |= leftValue ^ rightValue;
+            }
+
+            const UInt32 lengthMismatch = static_cast<UInt32>(leftLength == rightLength) ^ 1u;
+            return (difference | lengthMismatch) == 0u;
+        }
+
+        /// <summary>常量时间比较 count 个字节。</summary>
+        /// <param name="left">左缓冲；count == 0 时可为 nullptr。</param>
+        /// <param name="right">右缓冲；count == 0 时可为 nullptr。</param>
+        /// <param name="count">比较的字节数。</param>
+        /// <returns>仅当全部 count 个字节一致时为 true。</returns>
+        /// <remarks>无符号累加 OR 汇总差异，遇差异不早退；循环次数只由 count 决定。</remarks>
+        [[nodiscard]] static bool Equals(const Byte* left, const Byte* right, SizeType count) noexcept
+        {
+            UInt32 difference = 0;
+            for (SizeType index = 0; index < count; ++index)
+            {
+                difference |= static_cast<UInt32>(left[index] ^ right[index]);
+            }
+            return difference == 0u;
+        }
+
+        /// <summary>无分支选择：条件非零返回 a，条件为零返回 b。</summary>
+        /// <param name="conditionNonZero">任意 UInt32 条件值，非 0 视为真。</param>
+        /// <param name="a">条件非 0 时选中的值。</param>
+        /// <param name="b">条件为 0 时选中的值。</param>
+        /// <returns>a 或 b，取决于条件是否为 0。</returns>
+        /// <remarks>先把任意非零条件归一化为 1，再取 0u - 1 得到全 1 掩码，全程无分支。</remarks>
+        [[nodiscard]] static UInt32 Select(UInt32 conditionNonZero, UInt32 a, UInt32 b) noexcept
+        {
+            const UInt32 mask = Mask(Normalize(conditionNonZero));
+            return (a & mask) | (b & ~mask);
+        }
+
+        /// <summary>无分支选择单字节：条件非零返回 a，条件为零返回 b。</summary>
+        /// <param name="conditionNonZero">任意 UInt32 条件值，非 0 视为真。</param>
+        /// <param name="a">条件非 0 时选中的字节。</param>
+        /// <param name="b">条件为 0 时选中的字节。</param>
+        /// <returns>a 或 b，取决于条件是否为 0。</returns>
+        /// <remarks>复用 <see cref="Select"/> 的掩码逻辑，运算在 UInt32 上完成后收窄为 Byte。</remarks>
+        [[nodiscard]] static Byte SelectByte(UInt32 conditionNonZero, Byte a, Byte b) noexcept
+        {
+            return static_cast<Byte>(Select(conditionNonZero, static_cast<UInt32>(a), static_cast<UInt32>(b)));
+        }
+
+        /// <summary>逐字节异或：destination[i] = left[i] ^ right[i]。</summary>
+        /// <param name="destination">目的缓冲；可与 left 或 right 相同（原地）。</param>
+        /// <param name="left">左源缓冲。</param>
+        /// <param name="right">右源缓冲。</param>
+        /// <param name="count">异或的字节数；为 0 时三个指针均可为 nullptr。</param>
+        /// <remarks>每个字节先完整读出两个源再写目的，故原地与分离缓冲都安全；count == 0 时不解引用。</remarks>
+        static void Xor(Byte* destination, const Byte* left, const Byte* right, SizeType count) noexcept
+        {
+            for (SizeType index = 0; index < count; ++index)
+            {
+                destination[index] = static_cast<Byte>(left[index] ^ right[index]);
+            }
+        }
+
+    private:
+        /// <summary>把任意 UInt32 值归一化为 0 或 1：值为 0 得 0，非 0 得 1。</summary>
+        /// <param name="value">待归一化的值。</param>
+        /// <returns>0 或 1。</returns>
+        /// <remarks>
+        /// 对非 0 的 value，value 与 0u - value 中必有一个最高位为 1，
+        /// 故 (value | (0u - value)) &gt;&gt; 31 恰为「是否非 0」，无分支。
+        /// </remarks>
+        [[nodiscard]] static UInt32 Normalize(UInt32 value) noexcept
+        {
+            return (value | (0u - value)) >> 31;
+        }
+
+        /// <summary>由归一化后的 0/1 生成全 0 或全 1 掩码。</summary>
+        /// <param name="normalized">必须为 0 或 1。</param>
+        /// <returns>normalized 为 1 时返回 0xFFFFFFFF，为 0 时返回 0。</returns>
+        [[nodiscard]] static UInt32 Mask(UInt32 normalized) noexcept
+        {
+            return 0u - normalized;
+        }
+    };
+}

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Hardware · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html" class="active">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--hardware">ASL API 参考 · Hardware</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>20</td></tr>
+<tr><td>类型 / 别名</td><td>30</td></tr>
+<tr><td>方法 / 函数</td><td>111</td></tr>
+<tr><td>字段</td><td>31</td></tr>
+<tr><td>枚举值</td><td>21</td></tr>
+<tr><td>符号总数</td><td>193</td></tr>
+<tr><td>已文档化</td><td>193</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Hardware/BranchPredictor.h</code></li><li><code>ASL/Hardware/CacheSimulator.h</code></li><li><code>ASL/Hardware/CpuTopology.h</code></li><li><code>ASL/Hardware/DramSimulator.h</code></li><li><code>ASL/Hardware/EccSimulator.h</code></li><li><code>ASL/Hardware/Hardware.h</code></li><li><code>ASL/Hardware/HardwareInfo.h</code></li><li><code>ASL/Hardware/HardwareSimulators.h</code></li><li><code>ASL/Hardware/MemoryInterleave.h</code></li><li><code>ASL/Hardware/MesiCoherence.h</code></li><li><code>ASL/Hardware/PageTableWalker.h</code></li><li><code>ASL/Hardware/PipelineSimulator.h</code></li><li><code>ASL/Hardware/RegisterFieldCodec.h</code></li><li><code>ASL/Hardware/SmbiosParser.h</code></li><li><code>ASL/Hardware/TscClock.h</code></li><li><code>ASL/Hardware/VirtualDevices.h</code></li><li><code>ASL/Hardware/VirtualGpio.h</code></li><li><code>ASL/Hardware/VirtualI2c.h</code></li><li><code>ASL/Hardware/VirtualTimer.h</code></li><li><code>ASL/Hardware/VirtualUart.h</code></li></ul>
+<h2 id="asl-hardware-cputopologyh">ASL/Hardware/CpuTopology.h</h2>
+<h4 id="cputopology类型"><code>CpuTopology</code>（类型）</h4>
+<pre><code class="language-cpp">class CpuTopology final {</code></pre>
+<p>CPU 拓扑查询。</p>
+<h4 id="cputopologycputopology方法"><code>CpuTopology::CpuTopology</code>（方法）</h4>
+<pre><code class="language-cpp">CpuTopology()</code></pre>
+<p>构造 <code>CpuTopology</code>：按参数初始化实例。</p>
+<h4 id="cputopologythreadspercore方法"><code>CpuTopology::ThreadsPerCore</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ThreadsPerCore() noexcept</code></pre>
+<p>每个物理核心的逻辑线程数（SMT 层实例数）。</p>
+<h4 id="cputopologycoresperpackage方法"><code>CpuTopology::CoresPerPackage</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 CoresPerPackage() noexcept</code></pre>
+<p>每 package 的物理核心数（Core 层实例数）。</p>
+<h4 id="cputopologythreadssharinglastlevelcache方法"><code>CpuTopology::ThreadsSharingLastLevelCache</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ThreadsSharingLastLevelCache() noexcept</code></pre>
+<p>共享 L3 缓存的逻辑处理器数；无 L3 返回 0。</p>
+<h4 id="cputopologynumanodecount方法"><code>CpuTopology::NumaNodeCount</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 NumaNodeCount() noexcept</code></pre>
+<p>NUMA 节点数；不可用返回 1。</p>
+<h4 id="cputopologyhastopology方法"><code>CpuTopology::HasTopology</code>（方法）</h4>
+<pre><code class="language-cpp">static bool HasTopology() noexcept</code></pre>
+<p>是否能拿到拓扑信息（x86 且 leaf 0xB 可用）。</p>
+<h2 id="asl-hardware-hardwareinfoh">ASL/Hardware/HardwareInfo.h</h2>
+<h4 id="cpuarchitecture类型"><code>CpuArchitecture</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CpuArchitecture : Int32 {</code></pre>
+<p>处理器架构。</p>
+<h4 id="unknown枚举值"><code>Unknown</code>（枚举值）</h4>
+<pre><code class="language-cpp">Unknown = 0</code></pre>
+<p>未知架构。</p>
+<h4 id="x86枚举值"><code>X86</code>（枚举值）</h4>
+<pre><code class="language-cpp">X86 = 1</code></pre>
+<p>32 位 x86。</p>
+<h4 id="x64枚举值"><code>X64</code>（枚举值）</h4>
+<pre><code class="language-cpp">X64 = 2</code></pre>
+<p>64 位 x86（x86-64）。</p>
+<h4 id="arm枚举值"><code>Arm</code>（枚举值）</h4>
+<pre><code class="language-cpp">Arm = 3</code></pre>
+<p>32 位 ARM。</p>
+<h4 id="arm64枚举值"><code>Arm64</code>（枚举值）</h4>
+<pre><code class="language-cpp">Arm64 = 4</code></pre>
+<p>64 位 ARM。</p>
+<h4 id="byteorder类型"><code>ByteOrder</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ByteOrder : Int32 {</code></pre>
+<p>字节序。</p>
+<h4 id="little枚举值"><code>Little</code>（枚举值）</h4>
+<pre><code class="language-cpp">Little = 0</code></pre>
+<p>小端。</p>
+<h4 id="big枚举值"><code>Big</code>（枚举值）</h4>
+<pre><code class="language-cpp">Big = 1</code></pre>
+<p>大端。</p>
+<h4 id="cacheentry类型"><code>CacheEntry</code>（类型）</h4>
+<pre><code class="language-cpp">struct CacheEntry {</code></pre>
+<p>一级缓存条目。</p>
+<h4 id="cacheentrylevel字段"><code>CacheEntry::Level</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Level</code></pre>
+<p>缓存级别（1=L1、2=L2、3=L3）。</p>
+<h4 id="cacheentrytype字段"><code>CacheEntry::Type</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Type</code></pre>
+<p>缓存类型：1=数据、2=指令、3=统一。</p>
+<h4 id="cacheentrysize字段"><code>CacheEntry::Size</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Size</code></pre>
+<p>缓存大小（字节）。</p>
+<h4 id="cacheentrylinesize字段"><code>CacheEntry::LineSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 LineSize</code></pre>
+<p>缓存行大小（字节）。</p>
+<h4 id="cacheentryassociativity字段"><code>CacheEntry::Associativity</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Associativity</code></pre>
+<p>相联度（路数）。</p>
+<h4 id="hardwareinfo类型"><code>HardwareInfo</code>（类型）</h4>
+<pre><code class="language-cpp">class HardwareInfo final {</code></pre>
+<p>真实硬件信息查询（无状态工具类）。</p>
+<h4 id="hardwareinfohardwareinfo方法"><code>HardwareInfo::HardwareInfo</code>（方法）</h4>
+<pre><code class="language-cpp">HardwareInfo()</code></pre>
+<p>构造 <code>HardwareInfo</code>：按参数初始化实例。</p>
+<h4 id="hardwareinfoarchitecture方法"><code>HardwareInfo::Architecture</code>（方法）</h4>
+<pre><code class="language-cpp">static CpuArchitecture Architecture() noexcept</code></pre>
+<p>处理器架构。</p>
+<h4 id="hardwareinfoendianness方法"><code>HardwareInfo::Endianness</code>（方法）</h4>
+<pre><code class="language-cpp">static ByteOrder Endianness() noexcept</code></pre>
+<p>字节序（用联合体在运行期判定，不依赖编译期宏）。</p>
+<h4 id="hardwareinfophysicalcorecount方法"><code>HardwareInfo::PhysicalCoreCount</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 PhysicalCoreCount() noexcept</code></pre>
+<p>物理核心数（不含超线程）；无能力返回 0。</p>
+<h4 id="hardwareinfocaches方法"><code>HardwareInfo::Caches</code>（方法）</h4>
+<pre><code class="language-cpp">static const std::vector&lt;CacheEntry&gt;&amp; Caches() noexcept</code></pre>
+<p>缓存层次列表；无能力返回空列表。</p>
+<h4 id="hardwareinfofindcache方法"><code>HardwareInfo::FindCache</code>（方法）</h4>
+<pre><code class="language-cpp">static const CacheEntry* FindCache(UInt32 level) noexcept</code></pre>
+<p>按级别取缓存（同名级别取第一个）；不存在返回 nullptr。</p>
+<ul><li>参数 <code>level</code>：缓存级别（1=L1、2=L2、3=L3）。</li><li>返回：缓存条目指针或 nullptr。</li></ul>
+<h4 id="hardwareinfocachelinesize方法"><code>HardwareInfo::CacheLineSize</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 CacheLineSize() noexcept</code></pre>
+<p>缓存行大小（取所有缓存中最小的非零行大小）；无信息返回 0。</p>
+<h4 id="hardwareinfototalphysicalmemory方法"><code>HardwareInfo::TotalPhysicalMemory</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 TotalPhysicalMemory() noexcept</code></pre>
+<p>物理内存总量（字节）；查询失败返回 0。</p>
+<h2 id="asl-hardware-hardwaresimulatorsh">ASL/Hardware/HardwareSimulators.h</h2>
+<h4 id="cachesimulator类型"><code>CacheSimulator</code>（类型）</h4>
+<pre><code class="language-cpp">class CacheSimulator final {</code></pre>
+<p>CPU 高速缓存模拟器（组相联 + LRU）。</p>
+<h4 id="cachesimulatorcachesimulator方法"><code>CacheSimulator::CacheSimulator</code>（方法）</h4>
+<pre><code class="language-cpp">CacheSimulator(SizeType wayCount, SizeType setCount) : sets_(setCount &lt; 1 ? 1 : setCount) , wayCount_(wayCount &lt; 1 ? 1 : wayCount)</code></pre>
+<p>构造缓存。</p>
+<ul><li>参数 <code>wayCount</code>：每组路数（相联度）。</li><li>参数 <code>setCount</code>：组数。</li></ul>
+<h4 id="cachesimulatoraccess方法"><code>CacheSimulator::Access</code>（方法）</h4>
+<pre><code class="language-cpp">bool Access(UInt64 address)</code></pre>
+<p>访问一个地址（读或写，本模型不区分）。</p>
+<ul><li>参数 <code>address</code>：内存地址。</li><li>返回：命中返回 true。</li></ul>
+<h4 id="cachesimulatorpeek方法"><code>CacheSimulator::Peek</code>（方法）</h4>
+<pre><code class="language-cpp">bool Peek(UInt64 address) const</code></pre>
+<p>查询某地址当前是否缓存命中（不更新 LRU，不计数）。</p>
+<ul><li>参数 <code>address</code>：内存地址。</li><li>返回：命中返回 true。</li></ul>
+<h4 id="cachesimulatorhits方法"><code>CacheSimulator::Hits</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Hits() const noexcept</code></pre>
+<p>命中数。</p>
+<h4 id="cachesimulatormisses方法"><code>CacheSimulator::Misses</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Misses() const noexcept</code></pre>
+<p>缺失数。</p>
+<h4 id="cachesimulatorevictions方法"><code>CacheSimulator::Evictions</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Evictions() const noexcept</code></pre>
+<p>驱逐数。</p>
+<h4 id="cachesimulatoraccesses方法"><code>CacheSimulator::Accesses</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Accesses() const noexcept</code></pre>
+<p>访问总数。</p>
+<h4 id="cachesimulatorclear方法"><code>CacheSimulator::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空缓存与统计。</p>
+<h4 id="dramaccesskind类型"><code>DramAccessKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class DramAccessKind : Int32 {</code></pre>
+<p>一次 DRAM 访问的结果分类。</p>
+<h4 id="rowhit枚举值"><code>RowHit</code>（枚举值）</h4>
+<pre><code class="language-cpp">RowHit = 0</code></pre>
+<p>命中已打开行。</p>
+<h4 id="rowmiss枚举值"><code>RowMiss</code>（枚举值）</h4>
+<pre><code class="language-cpp">RowMiss = 1</code></pre>
+<p>该 bank 未打开任何行（activate）。</p>
+<h4 id="rowconflict枚举值"><code>RowConflict</code>（枚举值）</h4>
+<pre><code class="language-cpp">RowConflict = 2</code></pre>
+<p>换行（precharge + activate）。</p>
+<h4 id="dramsimulator类型"><code>DramSimulator</code>（类型）</h4>
+<pre><code class="language-cpp">class DramSimulator final {</code></pre>
+<p>DRAM 行缓冲模拟器。</p>
+<h4 id="dramsimulatordramsimulator方法"><code>DramSimulator::DramSimulator</code>（方法）</h4>
+<pre><code class="language-cpp">DramSimulator(SizeType bankCount, UInt64 rowSize) : bankCount_(bankCount &lt; 1 ? 1 : bankCount) , rowSize_(rowSize &lt; 1 ? 1 : rowSize) , openRow_(bankCount_ &lt; 1 ? 1 : bankCount_, -1)</code></pre>
+<p>构造模拟器。</p>
+<ul><li>参数 <code>bankCount</code>：bank 数量。</li><li>参数 <code>rowSize</code>：每行字节数。</li></ul>
+<h4 id="dramsimulatoraccess方法"><code>DramSimulator::Access</code>（方法）</h4>
+<pre><code class="language-cpp">DramAccessKind Access(UInt64 address)</code></pre>
+<p>访问一个地址。</p>
+<ul><li>参数 <code>address</code>：内存地址。</li><li>返回：访问分类。</li></ul>
+<h4 id="dramsimulatorrowhits方法"><code>DramSimulator::RowHits</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 RowHits() const noexcept</code></pre>
+<p>行命中次数。</p>
+<h4 id="dramsimulatorrowmisses方法"><code>DramSimulator::RowMisses</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 RowMisses() const noexcept</code></pre>
+<p>行缺失次数。</p>
+<h4 id="dramsimulatorrowconflicts方法"><code>DramSimulator::RowConflicts</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 RowConflicts() const noexcept</code></pre>
+<p>行冲突次数。</p>
+<h4 id="dramsimulatoraccesses方法"><code>DramSimulator::Accesses</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Accesses() const noexcept</code></pre>
+<p>访问总次数。</p>
+<h4 id="dramsimulatorclear方法"><code>DramSimulator::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空状态与统计。</p>
+<h4 id="pipeopcode类型"><code>PipeOpcode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class PipeOpcode : Int32 {</code></pre>
+<p>流水线指令操作类型。</p>
+<h4 id="alu枚举值"><code>Alu</code>（枚举值）</h4>
+<pre><code class="language-cpp">Alu = 0</code></pre>
+<p>算术逻辑运算，latency 2。</p>
+<h4 id="load枚举值"><code>Load</code>（枚举值）</h4>
+<pre><code class="language-cpp">Load = 1</code></pre>
+<p>加载，latency 3。</p>
+<h4 id="store枚举值"><code>Store</code>（枚举值）</h4>
+<pre><code class="language-cpp">Store = 2</code></pre>
+<p>存储，无输出。</p>
+<h4 id="branchtaken枚举值"><code>BranchTaken</code>（枚举值）</h4>
+<pre><code class="language-cpp">BranchTaken = 3</code></pre>
+<p>taken 分支，触发 2 周期冲刷。</p>
+<h4 id="pipelineinstruction类型"><code>PipelineInstruction</code>（类型）</h4>
+<pre><code class="language-cpp">struct PipelineInstruction {</code></pre>
+<p>一条流水线指令。</p>
+<h4 id="pipelineinstructionop字段"><code>PipelineInstruction::Op</code>（字段）</h4>
+<pre><code class="language-cpp">PipeOpcode Op = PipeOpcode::Alu</code></pre>
+<p>操作类型。</p>
+<h4 id="pipelineinstructiondependency字段"><code>PipelineInstruction::Dependency</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Dependency = -1</code></pre>
+<p>依赖的指令下标，-1 表示无依赖。</p>
+<h4 id="pipelineresult类型"><code>PipelineResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct PipelineResult {</code></pre>
+<p>流水线模拟结果。</p>
+<h4 id="pipelineresulttotalcycles字段"><code>PipelineResult::TotalCycles</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType TotalCycles</code></pre>
+<p>总周期数。</p>
+<h4 id="pipelineresultstallcycles字段"><code>PipelineResult::StallCycles</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType StallCycles</code></pre>
+<p>数据冒险停顿周期。</p>
+<h4 id="pipelineresultflushcycles字段"><code>PipelineResult::FlushCycles</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType FlushCycles</code></pre>
+<p>控制冒险冲刷周期。</p>
+<h4 id="pipelinesimulator类型"><code>PipelineSimulator</code>（类型）</h4>
+<pre><code class="language-cpp">class PipelineSimulator final {</code></pre>
+<p>5 级顺序流水线模拟器。</p>
+<h4 id="pipelinesimulatorpipelinesimulator方法"><code>PipelineSimulator::PipelineSimulator</code>（方法）</h4>
+<pre><code class="language-cpp">PipelineSimulator()</code></pre>
+<p>构造 <code>PipelineSimulator</code>：按参数初始化实例。</p>
+<h4 id="pipelinesimulatorsimulate方法"><code>PipelineSimulator::Simulate</code>（方法）</h4>
+<pre><code class="language-cpp">static PipelineResult Simulate(const std::vector&lt;PipelineInstruction&gt;&amp; instructions)</code></pre>
+<p>模拟一段指令序列。</p>
+<ul><li>参数 <code>instructions</code>：指令列表（顺序发射）。</li><li>返回：总周期与冒险统计。</li></ul>
+<h4 id="branchpredictor类型"><code>BranchPredictor</code>（类型）</h4>
+<pre><code class="language-cpp">class BranchPredictor final {</code></pre>
+<p>分支预测器（bimodal 或 gshare）。</p>
+<h4 id="branchpredictorbranchpredictor方法"><code>BranchPredictor::BranchPredictor</code>（方法）</h4>
+<pre><code class="language-cpp">BranchPredictor(bool gshare, SizeType tableSize, UInt32 historyBits = 4) : mode_(gshare ? Mode::Gshare : Mode::Bimodal) , historyBits_(historyBits == 0 ? 1 : (historyBits &gt; 31 ? 31 : historyBits))</code></pre>
+<p>构造预测器。</p>
+<ul><li>参数 <code>gshare</code>：true 使用 gshare，false 使用 bimodal。</li><li>参数 <code>tableSize</code>：计数器表大小；gshare 下会向上取到 2 的幂。</li><li>参数 <code>historyBits</code>：全局历史位数（默认 4）。</li></ul>
+<h4 id="branchpredictorpredict方法"><code>BranchPredictor::Predict</code>（方法）</h4>
+<pre><code class="language-cpp">bool Predict(UInt64 address) const</code></pre>
+<p>预测某地址处分支是否 taken（不改变状态）。</p>
+<ul><li>参数 <code>address</code>：分支地址。</li><li>返回：预测 taken 返回 true。</li></ul>
+<h4 id="branchpredictorupdate方法"><code>BranchPredictor::Update</code>（方法）</h4>
+<pre><code class="language-cpp">void Update(UInt64 address, bool taken)</code></pre>
+<p>用实际方向更新预测器。</p>
+<ul><li>参数 <code>address</code>：分支地址。</li><li>参数 <code>taken</code>：实际是否 taken。</li></ul>
+<h4 id="branchpredictorpredictandupdate方法"><code>BranchPredictor::PredictAndUpdate</code>（方法）</h4>
+<pre><code class="language-cpp">bool PredictAndUpdate(UInt64 address, bool taken)</code></pre>
+<p>预测并更新（一步完成，便于逐指令模拟）。</p>
+<ul><li>参数 <code>address</code>：分支地址。</li><li>参数 <code>taken</code>：实际是否 taken。</li><li>返回：预测是否 taken。</li></ul>
+<h4 id="branchpredictormispredictions方法"><code>BranchPredictor::Mispredictions</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Mispredictions() const noexcept</code></pre>
+<p>误预测次数。</p>
+<h4 id="branchpredictorreset方法"><code>BranchPredictor::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset()</code></pre>
+<p>清空表与历史（保留配置）。</p>
+<h4 id="pagetablewalker类型"><code>PageTableWalker</code>（类型）</h4>
+<pre><code class="language-cpp">class PageTableWalker final {</code></pre>
+<p>二级页表遍历器 + TLB。</p>
+<h4 id="pagetablewalkerpagetablewalker方法"><code>PageTableWalker::PageTableWalker</code>（方法）</h4>
+<pre><code class="language-cpp">PageTableWalker(SizeType l1Size = 8, SizeType l2Size = 16, SizeType tlbCapacity = 8) : l2Size_(l2Size &lt; 1 ? 1 : l2Size) , l1_(l1Size &lt; 1 ? 1 : l1Size, nullptr) , tlbCapacity_(tlbCapacity &lt; 1 ? 1 : tlbCapacity)</code></pre>
+<p>构造页表。</p>
+<ul><li>参数 <code>l1Size</code>：一级表项数。</li><li>参数 <code>l2Size</code>：每个二级表大小。</li><li>参数 <code>tlbCapacity</code>：TLB 容量。</li></ul>
+<h4 id="pagetablewalkerpagetablewalker方法"><code>PageTableWalker::~PageTableWalker</code>（方法）</h4>
+<pre><code class="language-cpp">~PageTableWalker()</code></pre>
+<p>析构：释放二级表。</p>
+<h4 id="pagetablewalkerpagetablewalker方法"><code>PageTableWalker::PageTableWalker</code>（方法）</h4>
+<pre><code class="language-cpp">PageTableWalker(const PageTableWalker&amp;)</code></pre>
+<p>禁止拷贝（持有裸指针）。</p>
+<h4 id="pagetablewalkeroperator方法"><code>PageTableWalker::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PageTableWalker&amp; operator=(const PageTableWalker&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="pagetablewalkermap方法"><code>PageTableWalker::Map</code>（方法）</h4>
+<pre><code class="language-cpp">bool Map(UInt64 vpn, UInt64 frame)</code></pre>
+<p>建立映射。</p>
+<ul><li>参数 <code>vpn</code>：虚拟页号。</li><li>参数 <code>frame</code>：物理页框号。</li><li>返回：vpn 合法返回 true。</li></ul>
+<h4 id="pagetablewalkertranslate方法"><code>PageTableWalker::Translate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Translate(UInt64 vpn, UInt64&amp; frame)</code></pre>
+<p>地址转换。</p>
+<ul><li>参数 <code>vpn</code>：虚拟页号。</li><li>参数 <code>frame</code>：输出页框号。</li><li>返回：转换成功返回 true。</li></ul>
+<h4 id="pagetablewalkerismapped方法"><code>PageTableWalker::IsMapped</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsMapped(UInt64 vpn) const</code></pre>
+<p>查询映射是否存在（不查 TLB、不计统计）。</p>
+<ul><li>参数 <code>vpn</code>：虚拟页号。</li><li>返回：存在返回 true。</li></ul>
+<h4 id="pagetablewalkertlbhits方法"><code>PageTableWalker::TlbHits</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TlbHits() const noexcept</code></pre>
+<p>TLB 命中数。</p>
+<h4 id="pagetablewalkerpagefaults方法"><code>PageTableWalker::PageFaults</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 PageFaults() const noexcept</code></pre>
+<p>缺页次数。</p>
+<h4 id="pagetablewalkertlbsize方法"><code>PageTableWalker::TlbSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TlbSize() const noexcept</code></pre>
+<p>TLB 当前条目数。</p>
+<h4 id="pagetablewalkerclear方法"><code>PageTableWalker::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空全部映射与统计。</p>
+<h4 id="eccdecoderesult类型"><code>EccDecodeResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct EccDecodeResult {</code></pre>
+<p>解码结果。</p>
+<h4 id="eccdecoderesultdata字段"><code>EccDecodeResult::Data</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Data</code></pre>
+<p>纠正后的数据（低 26 位有效）。</p>
+<h4 id="eccdecoderesultsinglebiterror字段"><code>EccDecodeResult::SingleBitError</code>（字段）</h4>
+<pre><code class="language-cpp">bool SingleBitError = false</code></pre>
+<p>是否检测到单比特错误（已被纠正）。</p>
+<h4 id="eccdecoderesultdoublebiterror字段"><code>EccDecodeResult::DoubleBitError</code>（字段）</h4>
+<pre><code class="language-cpp">bool DoubleBitError = false</code></pre>
+<p>是否检测到双比特错误（不可纠正）。</p>
+<h4 id="eccsimulator类型"><code>EccSimulator</code>（类型）</h4>
+<pre><code class="language-cpp">class EccSimulator final {</code></pre>
+<p>SECDED (32,26) 编解码器。</p>
+<h4 id="eccsimulatoreccsimulator方法"><code>EccSimulator::EccSimulator</code>（方法）</h4>
+<pre><code class="language-cpp">EccSimulator()</code></pre>
+<p>构造 <code>EccSimulator</code>：按参数初始化实例。</p>
+<h4 id="eccsimulatorencode方法"><code>EccSimulator::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Encode(UInt32 data) noexcept</code></pre>
+<p>编码 26 位数据为 32 位 SECDED 码字。</p>
+<ul><li>参数 <code>data</code>：数据（低 26 位有效）。</li><li>返回：32 位码字。</li></ul>
+<h4 id="eccsimulatordecode方法"><code>EccSimulator::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static EccDecodeResult Decode(UInt32 code) noexcept</code></pre>
+<p>解码 32 位码字。</p>
+<ul><li>参数 <code>code</code>：码字。</li><li>返回：解码结果（含错误标志）。</li></ul>
+<h2 id="asl-hardware-memoryinterleaveh">ASL/Hardware/MemoryInterleave.h</h2>
+<h4 id="interleavesplit类型"><code>InterleaveSplit</code>（类型）</h4>
+<pre><code class="language-cpp">struct InterleaveSplit {</code></pre>
+<p>地址拆分结果。</p>
+<h4 id="interleavesplitchannel字段"><code>InterleaveSplit::Channel</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Channel</code></pre>
+<p>通道号。</p>
+<h4 id="interleavesplitrank字段"><code>InterleaveSplit::Rank</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Rank</code></pre>
+<p>rank 号。</p>
+<h4 id="interleavesplitoffset字段"><code>InterleaveSplit::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Offset</code></pre>
+<p>行内偏移（字节）。</p>
+<h4 id="memoryinterleave类型"><code>MemoryInterleave</code>（类型）</h4>
+<pre><code class="language-cpp">class MemoryInterleave final {</code></pre>
+<p>可配置的地址交织拆分器。</p>
+<h4 id="memoryinterleavememoryinterleave方法"><code>MemoryInterleave::MemoryInterleave</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryInterleave(UInt32 channelBits, UInt32 rankBits, UInt32 lineOffsetBits = 8) : channelBits_(channelBits &gt; 16 ? 16 : channelBits) , rankBits_(rankBits &gt; 16 ? 16 : rankBits) , lineOffsetBits_(lineOffsetBits &gt; 32 ? 32 : lineOffsetBits)</code></pre>
+<p>构造拆分器。</p>
+<ul><li>参数 <code>channelBits</code>：通道位数，0 表示单通道。</li><li>参数 <code>rankBits</code>：rank 位数，0 表示单 rank。</li><li>参数 <code>lineOffsetBits</code>：缓存行偏移位数（默认 8）。</li></ul>
+<h4 id="memoryinterleavedecode方法"><code>MemoryInterleave::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">InterleaveSplit Decode(UInt64 address) const noexcept</code></pre>
+<p>拆分一个物理地址。</p>
+<ul><li>参数 <code>address</code>：物理地址。</li><li>返回：channel/rank/offset 三元组。</li></ul>
+<h4 id="memoryinterleavechannelcount方法"><code>MemoryInterleave::ChannelCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 ChannelCount() const noexcept</code></pre>
+<p>通道数。</p>
+<h4 id="memoryinterleaverankcount方法"><code>MemoryInterleave::RankCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 RankCount() const noexcept</code></pre>
+<p>rank 数。</p>
+<h2 id="asl-hardware-mesicoherenceh">ASL/Hardware/MesiCoherence.h</h2>
+<h4 id="mesistate类型"><code>MesiState</code>（类型）</h4>
+<pre><code class="language-cpp">enum class MesiState : UInt8 {</code></pre>
+<p>MESI 缓存行状态。</p>
+<h4 id="invalid枚举值"><code>Invalid</code>（枚举值）</h4>
+<pre><code class="language-cpp">Invalid = 0</code></pre>
+<p>无效：本核没有这行。</p>
+<h4 id="shared枚举值"><code>Shared</code>（枚举值）</h4>
+<pre><code class="language-cpp">Shared = 1</code></pre>
+<p>共享：可能与其它核共有，数据干净。</p>
+<h4 id="exclusive枚举值"><code>Exclusive</code>（枚举值）</h4>
+<pre><code class="language-cpp">Exclusive = 2</code></pre>
+<p>独占：仅本核持有且数据干净（写可直接静默升级）。</p>
+<h4 id="modified枚举值"><code>Modified</code>（枚举值）</h4>
+<pre><code class="language-cpp">Modified = 3</code></pre>
+<p>已修改：本核持有且数据脏（写回后才能被他人共享）。</p>
+<h4 id="mesistatistics类型"><code>MesiStatistics</code>（类型）</h4>
+<pre><code class="language-cpp">struct MesiStatistics final {</code></pre>
+<p>MESI 协议运行统计。</p>
+<h4 id="mesistatisticsreadhits字段"><code>MesiStatistics::ReadHits</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 ReadHits</code></pre>
+<p>读命中（S/E/M 状态下读）。</p>
+<h4 id="mesistatisticsreadmisses字段"><code>MesiStatistics::ReadMisses</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 ReadMisses</code></pre>
+<p>读缺失（触发 BusRd）。</p>
+<h4 id="mesistatisticswritehits字段"><code>MesiStatistics::WriteHits</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 WriteHits</code></pre>
+<p>写命中：M 直接写、E 静默升级、S 经 BusUpgr 升级。</p>
+<h4 id="mesistatisticswritemisses字段"><code>MesiStatistics::WriteMisses</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 WriteMisses</code></pre>
+<p>写缺失（触发 BusRdX）。</p>
+<h4 id="mesistatisticsbusreads字段"><code>MesiStatistics::BusReads</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 BusReads</code></pre>
+<p>BusRd 事务数（读缺失）。</p>
+<h4 id="mesistatisticsbusreadexclusive字段"><code>MesiStatistics::BusReadExclusive</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 BusReadExclusive</code></pre>
+<p>BusRdX 事务数（写缺失）。</p>
+<h4 id="mesistatisticsbusupgrades字段"><code>MesiStatistics::BusUpgrades</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 BusUpgrades</code></pre>
+<p>BusUpgr 事务数（S 态写命中升级）。</p>
+<h4 id="mesistatisticswritebacks字段"><code>MesiStatistics::Writebacks</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Writebacks</code></pre>
+<p>写回次数（M 行被侦听降级或被驱逐）。</p>
+<h4 id="mesistatisticsinvalidations字段"><code>MesiStatistics::Invalidations</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Invalidations</code></pre>
+<p>远端失效次数（他人写时本核 S/E/M → I）。</p>
+<h4 id="mesistatisticsevictions字段"><code>MesiStatistics::Evictions</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Evictions</code></pre>
+<p>行驱逐次数（直接映射冲突替换）。</p>
+<h4 id="mesistatisticssharedtransfers字段"><code>MesiStatistics::SharedTransfers</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 SharedTransfers</code></pre>
+<p>共享迁移次数（M/E → S，数据经总线交给请求方）。</p>
+<h4 id="mesicoherence类型"><code>MesiCoherence</code>（类型）</h4>
+<pre><code class="language-cpp">class MesiCoherence final {</code></pre>
+<p>多核 MESI 缓存一致性模拟器：N 个直接映射缓存 + 共享总线。</p>
+<ul><li>说明：纯软件模型：不访问真实硬件、无时序；全部行为可由教科书状态表独立 复算（测试即按状态表手工推演每一步的统计值）。行映射：行号 = 地址 mod 行数，tag = 地址 / 行数；每个地址即一个完整缓存行。</li></ul>
+<h4 id="mesicoherencemesicoherence方法"><code>MesiCoherence::MesiCoherence</code>（方法）</h4>
+<pre><code class="language-cpp">MesiCoherence(UInt32 coreCount, UInt32 linesPerCore = 64)</code></pre>
+<p>构造一致性域。</p>
+<ul><li>参数 <code>coreCount</code>：核数（≥1，不足按 1 处理）。</li><li>参数 <code>linesPerCore</code>：每核缓存行数（直接映射，≥1）。</li></ul>
+<h4 id="mesicoherencereset方法"><code>MesiCoherence::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(UInt32 coreCount, UInt32 linesPerCore)</code></pre>
+<p>重建一致性域（核数/行数/统计/行状态全部清零）。</p>
+<ul><li>参数 <code>coreCount</code>：核数。</li><li>参数 <code>linesPerCore</code>：每核行数。</li></ul>
+<h4 id="mesicoherenceread方法"><code>MesiCoherence::Read</code>（方法）</h4>
+<pre><code class="language-cpp">void Read(UInt32 core, UInt64 address)</code></pre>
+<p>核 读取一个地址。</p>
+<ul><li>参数 <code>core</code>：核编号（越界按模运算折回，与缓存数组的槽位处理一致）。</li><li>参数 <code>address</code>：地址（即缓存行标识）。</li></ul>
+<h4 id="mesicoherencewrite方法"><code>MesiCoherence::Write</code>（方法）</h4>
+<pre><code class="language-cpp">void Write(UInt32 core, UInt64 address)</code></pre>
+<p>核 写一个地址。</p>
+<ul><li>参数 <code>core</code>：核编号。</li><li>参数 <code>address</code>：地址。</li></ul>
+<h4 id="mesicoherencelinestate方法"><code>MesiCoherence::LineState</code>（方法）</h4>
+<pre><code class="language-cpp">MesiState LineState(UInt32 core, UInt64 address) const</code></pre>
+<p>查询某核某地址的行状态（不产生访存副作用）。</p>
+<ul><li>参数 <code>core</code>：核编号。</li><li>参数 <code>address</code>：地址。</li><li>返回：当前 MESI 状态。</li></ul>
+<h4 id="mesicoherencecorecount方法"><code>MesiCoherence::CoreCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CoreCount() const noexcept</code></pre>
+<p>核数。</p>
+<h4 id="mesicoherencelinespercore方法"><code>MesiCoherence::LinesPerCore</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType LinesPerCore() const noexcept</code></pre>
+<p>每核行数。</p>
+<h4 id="mesicoherencestatistics方法"><code>MesiCoherence::Statistics</code>（方法）</h4>
+<pre><code class="language-cpp">const MesiStatistics&amp; Statistics() const noexcept</code></pre>
+<p>统计快照。</p>
+<h2 id="asl-hardware-registerfieldcodech">ASL/Hardware/RegisterFieldCodec.h</h2>
+<h4 id="registerfieldcodec类型"><code>RegisterFieldCodec</code>（类型）</h4>
+<pre><code class="language-cpp">class RegisterFieldCodec final {</code></pre>
+<p>寄存器位域编解码器。</p>
+<h4 id="registerfieldcodecregisterfieldcodec方法"><code>RegisterFieldCodec::RegisterFieldCodec</code>（方法）</h4>
+<pre><code class="language-cpp">explicit RegisterFieldCodec(UInt32 wordBits = 32) : wordBits_(wordBits == 64 ? 64 : 32)</code></pre>
+<p>构造编解码器。</p>
+<ul><li>参数 <code>wordBits</code>：字宽，32 或 64。</li></ul>
+<h4 id="registerfieldcodecaddfield方法"><code>RegisterFieldCodec::AddField</code>（方法）</h4>
+<pre><code class="language-cpp">bool AddField(UInt32 offset, UInt32 width)</code></pre>
+<p>添加一个位域。</p>
+<ul><li>参数 <code>offset</code>：最低位下标。</li><li>参数 <code>width</code>：位宽。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="registerfieldcodecextract方法"><code>RegisterFieldCodec::Extract</code>（方法）</h4>
+<pre><code class="language-cpp">bool Extract(UInt64 word, SizeType fieldIndex, UInt64&amp; output) const</code></pre>
+<p>提取某字段。</p>
+<ul><li>参数 <code>word</code>：寄存器字。</li><li>参数 <code>fieldIndex</code>：字段下标。</li><li>参数 <code>output</code>：字段值。</li><li>返回：字段下标合法返回 true。</li></ul>
+<h4 id="registerfieldcodecpack方法"><code>RegisterFieldCodec::Pack</code>（方法）</h4>
+<pre><code class="language-cpp">bool Pack(UInt64 word, SizeType fieldIndex, UInt64 value, UInt64&amp; output) const</code></pre>
+<p>把值写入某字段（保留其他位）。</p>
+<ul><li>参数 <code>word</code>：原始字。</li><li>参数 <code>fieldIndex</code>：字段下标。</li><li>参数 <code>value</code>：字段值（超出位宽的部分被截断）。</li><li>参数 <code>output</code>：结果字。</li><li>返回：字段下标合法返回 true。</li></ul>
+<h4 id="registerfieldcodecmask方法"><code>RegisterFieldCodec::Mask</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Mask(SizeType fieldIndex) const</code></pre>
+<p>某字段的位掩码。</p>
+<ul><li>参数 <code>fieldIndex</code>：字段下标。</li><li>返回：掩码；下标非法返回 0。</li></ul>
+<h4 id="registerfieldcodecfieldcount方法"><code>RegisterFieldCodec::FieldCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FieldCount() const noexcept</code></pre>
+<p>字段数量。</p>
+<h2 id="asl-hardware-smbiosparserh">ASL/Hardware/SmbiosParser.h</h2>
+<h4 id="smbiosstructure类型"><code>SmbiosStructure</code>（类型）</h4>
+<pre><code class="language-cpp">struct SmbiosStructure {</code></pre>
+<p>一条 SMBIOS 结构。</p>
+<h4 id="smbiosstructuretype字段"><code>SmbiosStructure::Type</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Type</code></pre>
+<p>结构类型（0=BIOS、1=System、2=Baseboard、4=Processor、17=Memory Device）。</p>
+<h4 id="smbiosstructurehandle字段"><code>SmbiosStructure::Handle</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Handle</code></pre>
+<p>句柄。</p>
+<h4 id="smbiosstructureformattedlength字段"><code>SmbiosStructure::FormattedLength</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 FormattedLength</code></pre>
+<p>格式化区长度（不含 type/length/handle 自身，即 length-4）。</p>
+<h4 id="smbiosstructurestrings字段"><code>SmbiosStructure::Strings</code>（字段）</h4>
+<pre><code class="language-cpp">std::vector&lt;std::vector&lt;char&gt;&gt; Strings</code></pre>
+<p>字符串列表（按 1 起编号顺序）。</p>
+<h4 id="smbiosparser类型"><code>SmbiosParser</code>（类型）</h4>
+<pre><code class="language-cpp">class SmbiosParser final {</code></pre>
+<p>SMBIOS 结构表解析器（无状态工具类）。</p>
+<h4 id="smbiosparsersmbiosparser方法"><code>SmbiosParser::SmbiosParser</code>（方法）</h4>
+<pre><code class="language-cpp">SmbiosParser()</code></pre>
+<p>构造 <code>SmbiosParser</code>：按参数初始化实例。</p>
+<h4 id="smbiosparserparse方法"><code>SmbiosParser::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(const UInt8* data, SizeType size, std::vector&lt;SmbiosStructure&gt;&amp; output)</code></pre>
+<p>解析 structure table。</p>
+<ul><li>参数 <code>data</code>：字节起始。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>output</code>：输出结构列表。</li><li>返回：至少解析出一条结构返回 true。</li></ul>
+<h4 id="smbiosparserstringat方法"><code>SmbiosParser::StringAt</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* StringAt(const SmbiosStructure&amp; structure, SizeType index)</code></pre>
+<p>取某条第 index 个字符串（空指针安全）。</p>
+<ul><li>参数 <code>structure</code>：结构。</li><li>参数 <code>index</code>：从 0 起的下标。</li><li>返回：字符串指针，不存在返回空串。</li></ul>
+<h2 id="asl-hardware-tscclockh">ASL/Hardware/TscClock.h</h2>
+<h4 id="tscclock类型"><code>TscClock</code>（类型）</h4>
+<pre><code class="language-cpp">class TscClock final {</code></pre>
+<p>TSC 时钟工具。</p>
+<h4 id="tscclocktscclock方法"><code>TscClock::TscClock</code>（方法）</h4>
+<pre><code class="language-cpp">TscClock()</code></pre>
+<p>构造 <code>TscClock</code>：按参数初始化实例。</p>
+<h4 id="tscclockfrequency方法"><code>TscClock::Frequency</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Frequency() noexcept</code></pre>
+<p>TSC 频率（Hz）；优先标定值，其次 CPUID。</p>
+<h4 id="tscclockfrequencyfromcpuidexposed方法"><code>TscClock::FrequencyFromCpuidExposed</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 FrequencyFromCpuidExposed() noexcept</code></pre>
+<p>仅用 CPUID 0x15 推算的频率（Hz），供交叉验证。</p>
+<h4 id="tscclocknow方法"><code>TscClock::Now</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Now() noexcept</code></pre>
+<p>读当前 TSC 计数。</p>
+<ul><li>返回：TSC 计数；非 x86 返回 0。</li></ul>
+<h4 id="tscclocktickstonanoseconds方法"><code>TscClock::TicksToNanoseconds</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 TicksToNanoseconds(UInt64 ticks) noexcept</code></pre>
+<p>把周期差换算为纳秒。</p>
+<ul><li>参数 <code>ticks</code>：周期数。</li><li>返回：纳秒；频率未知返回 0。</li></ul>
+<h2 id="asl-hardware-virtualdevicesh">ASL/Hardware/VirtualDevices.h</h2>
+<h4 id="virtualuart类型"><code>VirtualUart</code>（类型）</h4>
+<pre><code class="language-cpp">class VirtualUart final {</code></pre>
+<p>虚拟 UART（FIFO 模型）。</p>
+<h4 id="virtualuartvirtualuart方法"><code>VirtualUart::VirtualUart</code>（方法）</h4>
+<pre><code class="language-cpp">explicit VirtualUart(SizeType depth = 8) : depth_(depth &lt; 1 ? 1 : depth)</code></pre>
+<p>构造 UART。</p>
+<ul><li>参数 <code>depth</code>：FIFO 深度。</li></ul>
+<h4 id="virtualuartwrite方法"><code>VirtualUart::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(UInt8 value)</code></pre>
+<p>发送一字节。</p>
+<ul><li>参数 <code>value</code>：字节。</li><li>返回：入队成功返回 true；FIFO 满返回 false。</li></ul>
+<h4 id="virtualuartread方法"><code>VirtualUart::Read</code>（方法）</h4>
+<pre><code class="language-cpp">bool Read(UInt8&amp; value)</code></pre>
+<p>接收一字节。</p>
+<ul><li>参数 <code>value</code>：输出字节。</li><li>返回：成功返回 true；RX 空返回 false。</li></ul>
+<h4 id="virtualuartinject方法"><code>VirtualUart::Inject</code>（方法）</h4>
+<pre><code class="language-cpp">bool Inject(UInt8 value)</code></pre>
+<p>外部注入一个接收字节。</p>
+<ul><li>参数 <code>value</code>：字节。</li><li>返回：入队成功返回 true；RX 满返回 false。</li></ul>
+<h4 id="virtualuarttxoverflow方法"><code>VirtualUart::TxOverflow</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TxOverflow() const noexcept</code></pre>
+<p>TX 溢出次数。</p>
+<h4 id="virtualuartrxunderflow方法"><code>VirtualUart::RxUnderflow</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 RxUnderflow() const noexcept</code></pre>
+<p>RX 下溢次数。</p>
+<h4 id="virtualuarttxcount方法"><code>VirtualUart::TxCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TxCount() const noexcept</code></pre>
+<p>成功写入 TX 的字节数。</p>
+<h4 id="virtualuarttxsize方法"><code>VirtualUart::TxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TxSize() const noexcept</code></pre>
+<p>TX 当前深度。</p>
+<h4 id="virtualuartrxsize方法"><code>VirtualUart::RxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RxSize() const noexcept</code></pre>
+<p>RX 当前深度。</p>
+<h4 id="virtuali2cbus类型"><code>VirtualI2cBus</code>（类型）</h4>
+<pre><code class="language-cpp">class VirtualI2cBus final {</code></pre>
+<p>虚拟 I2C 总线。</p>
+<h4 id="virtuali2cbusvirtuali2cbus方法"><code>VirtualI2cBus::VirtualI2cBus</code>（方法）</h4>
+<pre><code class="language-cpp">explicit VirtualI2cBus(SizeType regCount = 8) : slots_(128, nullptr) , regCount_(regCount &lt; 1 ? 1 : regCount)</code></pre>
+<p>构造总线。</p>
+<ul><li>参数 <code>regCount</code>：每个从设备的寄存器数。</li></ul>
+<h4 id="virtuali2cbusvirtuali2cbus方法"><code>VirtualI2cBus::~VirtualI2cBus</code>（方法）</h4>
+<pre><code class="language-cpp">~VirtualI2cBus()</code></pre>
+<p>析构：释放从设备。</p>
+<h4 id="virtuali2cbusvirtuali2cbus方法"><code>VirtualI2cBus::VirtualI2cBus</code>（方法）</h4>
+<pre><code class="language-cpp">VirtualI2cBus(const VirtualI2cBus&amp;)</code></pre>
+<p>禁止拷贝（持有裸指针）。</p>
+<h4 id="virtuali2cbusoperator方法"><code>VirtualI2cBus::operator</code>（方法）</h4>
+<pre><code class="language-cpp">VirtualI2cBus&amp; operator=(const VirtualI2cBus&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="virtuali2cbusattach方法"><code>VirtualI2cBus::Attach</code>（方法）</h4>
+<pre><code class="language-cpp">bool Attach(UInt32 address)</code></pre>
+<p>挂载一个从设备。</p>
+<ul><li>参数 <code>address</code>：7 位地址。</li><li>返回：地址合法且未占用返回 true。</li></ul>
+<h4 id="virtuali2cbuswrite方法"><code>VirtualI2cBus::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(UInt32 address, UInt8 value)</code></pre>
+<p>向设备写一字节。</p>
+<ul><li>参数 <code>address</code>：7 位地址。</li><li>参数 <code>value</code>：字节。</li><li>返回：成功返回 true；无设备返回 false（NAK）。</li></ul>
+<h4 id="virtuali2cbusread方法"><code>VirtualI2cBus::Read</code>（方法）</h4>
+<pre><code class="language-cpp">bool Read(UInt32 address, UInt8&amp; value)</code></pre>
+<p>从设备读一字节（当前指针处）。</p>
+<ul><li>参数 <code>address</code>：7 位地址。</li><li>参数 <code>value</code>：输出字节。</li><li>返回：成功返回 true；无设备返回 false（NAK）。</li></ul>
+<h4 id="virtuali2cbusseek方法"><code>VirtualI2cBus::Seek</code>（方法）</h4>
+<pre><code class="language-cpp">bool Seek(UInt32 address, SizeType pointer)</code></pre>
+<p>设置寄存器指针。</p>
+<ul><li>参数 <code>address</code>：7 位地址。</li><li>参数 <code>pointer</code>：寄存器下标（取模）。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="virtuali2cbuswritecount方法"><code>VirtualI2cBus::WriteCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 WriteCount() const noexcept</code></pre>
+<p>成功写入次数。</p>
+<h4 id="virtuali2cbusnakcount方法"><code>VirtualI2cBus::NakCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 NakCount() const noexcept</code></pre>
+<p>NAK 次数。</p>
+<h4 id="virtuali2cbushasdevice方法"><code>VirtualI2cBus::HasDevice</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasDevice(UInt32 address) const</code></pre>
+<p>是否挂载了某地址的设备。</p>
+<h4 id="virtualtimer类型"><code>VirtualTimer</code>（类型）</h4>
+<pre><code class="language-cpp">class VirtualTimer final {</code></pre>
+<p>虚拟可编程定时器。</p>
+<h4 id="virtualtimervirtualtimer方法"><code>VirtualTimer::VirtualTimer</code>（方法）</h4>
+<pre><code class="language-cpp">VirtualTimer(UInt32 prescaler, UInt32 reload, bool autoReload) : prescaler_(prescaler &lt; 1 ? 1 : prescaler) , reload_(reload) , autoReload_(autoReload) , counter_(reload)</code></pre>
+<p>构造定时器。</p>
+<ul><li>参数 <code>prescaler</code>：预分频系数（&gt;=1）。</li><li>参数 <code>reload</code>：重载值。</li><li>参数 <code>autoReload</code>：是否自动重载。</li></ul>
+<h4 id="virtualtimertick方法"><code>VirtualTimer::Tick</code>（方法）</h4>
+<pre><code class="language-cpp">void Tick(UInt32 cycles)</code></pre>
+<p>推进 n 个总线周期。</p>
+<ul><li>参数 <code>cycles</code>：周期数。</li></ul>
+<h4 id="virtualtimerinterrupts方法"><code>VirtualTimer::Interrupts</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Interrupts() const noexcept</code></pre>
+<p>中断次数。</p>
+<h4 id="virtualtimercounter方法"><code>VirtualTimer::Counter</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Counter() const noexcept</code></pre>
+<p>当前计数值。</p>
+<h4 id="virtualtimerstopped方法"><code>VirtualTimer::Stopped</code>（方法）</h4>
+<pre><code class="language-cpp">bool Stopped() const noexcept</code></pre>
+<p>是否已停止。</p>
+<h4 id="virtualtimerreload方法"><code>VirtualTimer::Reload</code>（方法）</h4>
+<pre><code class="language-cpp">void Reload()</code></pre>
+<p>重新装载计数值并清除停止标志。</p>
+<h4 id="gpiopull类型"><code>GpioPull</code>（类型）</h4>
+<pre><code class="language-cpp">enum class GpioPull : Int32 {</code></pre>
+<p>引脚上下拉配置。</p>
+<h4 id="none枚举值"><code>None</code>（枚举值）</h4>
+<pre><code class="language-cpp">None = 0</code></pre>
+<p>无上下拉。</p>
+<h4 id="up枚举值"><code>Up</code>（枚举值）</h4>
+<pre><code class="language-cpp">Up = 1</code></pre>
+<p>上拉（默认高）。</p>
+<h4 id="down枚举值"><code>Down</code>（枚举值）</h4>
+<pre><code class="language-cpp">Down = 2</code></pre>
+<p>下拉（默认低）。</p>
+<h4 id="virtualgpio类型"><code>VirtualGpio</code>（类型）</h4>
+<pre><code class="language-cpp">class VirtualGpio final {</code></pre>
+<p>虚拟 GPIO 控制器。</p>
+<h4 id="virtualgpiovirtualgpio方法"><code>VirtualGpio::VirtualGpio</code>（方法）</h4>
+<pre><code class="language-cpp">explicit VirtualGpio(SizeType pinCount) : pinCount_(pinCount &lt; 1 ? 1 : pinCount) , direction_(pinCount_ &lt; 1 ? 1 : pinCount_, 0) , level_(pinCount_ &lt; 1 ? 1 : pinCount_, 0) , pull_(pinCount_ &lt; 1 ? 1 : pinCount_, GpioPull::None) , risingEdges_(pinCount_ &lt; 1 ? 1 : pinCount_, 0) , fallingEdges_(pinCou...</code></pre>
+<p>构造控制器。</p>
+<ul><li>参数 <code>pinCount</code>：引脚数。</li></ul>
+<h4 id="virtualgpiosetdirection方法"><code>VirtualGpio::SetDirection</code>（方法）</h4>
+<pre><code class="language-cpp">bool SetDirection(SizeType pin, bool output)</code></pre>
+<p>设置引脚方向。</p>
+<ul><li>参数 <code>pin</code>：引脚号。</li><li>参数 <code>output</code>：true 为输出。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="virtualgpiosetpull方法"><code>VirtualGpio::SetPull</code>（方法）</h4>
+<pre><code class="language-cpp">bool SetPull(SizeType pin, GpioPull pull)</code></pre>
+<p>设置上拉/下拉。</p>
+<ul><li>参数 <code>pin</code>：引脚号。</li><li>参数 <code>pull</code>：上下拉配置。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="virtualgpiowrite方法"><code>VirtualGpio::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(SizeType pin, bool high)</code></pre>
+<p>写输出电平（仅输出引脚）。</p>
+<ul><li>参数 <code>pin</code>：引脚号。</li><li>参数 <code>high</code>：是否高电平。</li><li>返回：合法且为输出引脚返回 true。</li></ul>
+<h4 id="virtualgpioread方法"><code>VirtualGpio::Read</code>（方法）</h4>
+<pre><code class="language-cpp">bool Read(SizeType pin) const</code></pre>
+<p>读引脚电平。</p>
+<ul><li>参数 <code>pin</code>：引脚号。</li><li>返回：高电平返回 true；越界返回 false。</li></ul>
+<h4 id="virtualgpiorisingedges方法"><code>VirtualGpio::RisingEdges</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 RisingEdges(SizeType pin) const</code></pre>
+<p>上升沿计数。</p>
+<h4 id="virtualgpiofallingedges方法"><code>VirtualGpio::FallingEdges</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 FallingEdges(SizeType pin) const</code></pre>
+<p>下降沿计数。</p>
+<h4 id="virtualgpiopincount方法"><code>VirtualGpio::PinCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PinCount() const noexcept</code></pre>
+<p>引脚数。</p></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

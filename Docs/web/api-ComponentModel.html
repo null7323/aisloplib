@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · ComponentModel · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html" class="active">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--componentmodel">ASL API 参考 · ComponentModel</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>6</td></tr>
+<tr><td>类型 / 别名</td><td>40</td></tr>
+<tr><td>方法 / 函数</td><td>178</td></tr>
+<tr><td>字段</td><td>16</td></tr>
+<tr><td>枚举值</td><td>0</td></tr>
+<tr><td>符号总数</td><td>234</td></tr>
+<tr><td>已文档化</td><td>234</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/ComponentModel/ChangeTracking.h</code></li><li><code>ASL/ComponentModel/CommandStack.h</code></li><li><code>ASL/ComponentModel/ComponentModel.h</code></li><li><code>ASL/ComponentModel/DataAnnotations.h</code></li><li><code>ASL/ComponentModel/ServiceProvider.h</code></li><li><code>ASL/ComponentModel/TypeDescriptor.h</code></li></ul>
+<h2 id="asl-componentmodel-changetrackingh">ASL/ComponentModel/ChangeTracking.h</h2>
+<h4 id="propertychangerecord类型"><code>PropertyChangeRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct PropertyChangeRecord {</code></pre>
+<p>一次属性变更的文本快照，随通知传给每个订阅者。</p>
+<ul><li>说明：值一律以文本形式携带，便于日志与审计；不保存指向真实属性的指针， 因此通知对象可以在回调返回后继续保存，不会悬垂。</li></ul>
+<h4 id="propertychangerecordpropertyname字段"><code>PropertyChangeRecord::PropertyName</code>（字段）</h4>
+<pre><code class="language-cpp">String PropertyName</code></pre>
+<p>发生变化的属性名；通常是简单名字，也可以是 PropertyPath 形式。</p>
+<h4 id="propertychangerecordhadoldvalue字段"><code>PropertyChangeRecord::HadOldValue</code>（字段）</h4>
+<pre><code class="language-cpp">bool HadOldValue = false</code></pre>
+<p>调用方是否显式提供了旧值。</p>
+<ul><li>说明：RaisePropertyChanged 用"旧值参数是否为空串"判定本标志，因此无法区分 "没有旧值"与"旧值本来就是空串"——需要精确表达后者时请自行约定占位文本。</li></ul>
+<h4 id="propertychangerecordoldvalue字段"><code>PropertyChangeRecord::OldValue</code>（字段）</h4>
+<pre><code class="language-cpp">String OldValue</code></pre>
+<p>变更前的值快照；HadOldValue 为 false 时为空串。</p>
+<h4 id="propertychangerecordnewvalue字段"><code>PropertyChangeRecord::NewValue</code>（字段）</h4>
+<pre><code class="language-cpp">String NewValue</code></pre>
+<p>变更后的值快照；调用方未提供时为空串。</p>
+<h4 id="observablemodel类型"><code>ObservableModel</code>（类型）</h4>
+<pre><code class="language-cpp">class ObservableModel {</code></pre>
+<p>属性变更通知源：派生类在属性写入后调用 RaisePropertyChanged。</p>
+<ul><li>说明：订阅者按注册顺序同步接收通知，广播前对订阅表做一次快照，因此回调里 增删订阅不会影响本次广播。本类不做内部同步：跨线程共享同一个对象时， 订阅、挂起与触发都需由调用方加锁。</li></ul>
+<h4 id="observablemodelpropertychangedhandler别名"><code>ObservableModel::PropertyChangedHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using PropertyChangedHandler = Delegate&lt;void(ObservableModel&amp;, const PropertyChangeRecord&amp;)&gt;</code></pre>
+<p>属性变更处理器的签名：第一个参数是通知源，第二个参数是变更快照。</p>
+<h4 id="observablemodelobservablemodel方法"><code>ObservableModel::~ObservableModel</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~ObservableModel()</code></pre>
+<p>虚析构：允许通过基类指针销毁派生模型。</p>
+<h4 id="observablemodelraisepropertychanged方法"><code>ObservableModel::RaisePropertyChanged</code>（方法）</h4>
+<pre><code class="language-cpp">void RaisePropertyChanged(const String&amp; propertyName, const String&amp; oldValue = String(), const String&amp; newValue = String())</code></pre>
+<p>广播一次属性变更。</p>
+<ul><li>参数 <code>propertyName</code>：变化的属性名，原样放进事件参数，不做校验。</li><li>参数 <code>oldValue</code>：变更前的文本快照；留空表示"未提供旧值"，此时 HadOldValue 为 false。</li><li>参数 <code>newValue</code>：变更后的文本快照；留空表示调用方未提供。</li><li>说明：通知被挂起时本调用完全不产生副作用（不广播、不计数、不缓存）。 未挂起时先递增 ChangeCount 再广播；即使没有任何订阅者，计数也会增加， 因此 ChangeCount 表示"已接受的通知次数"，而不是"回调执行次数"。 订阅者抛出的异常被吞掉，广播继续；本方法自身不抛异常，不分配除快照外的资源。</li></ul>
+<h4 id="observablemodeladdpropertychangedhandler方法"><code>ObservableModel::AddPropertyChangedHandler</code>（方法）</h4>
+<pre><code class="language-cpp">void AddPropertyChangedHandler(const PropertyChangedHandler&amp; handler)</code></pre>
+<p>注册一个属性变更处理器。</p>
+<ul><li>参数 <code>handler</code>：要追加的处理器；空委托会被忽略，不占用订阅槽位。</li><li>说明：同一可调用体可以重复注册，每次都单独计数、单独调用；本类不提供按处理器 反注册（C++ 的 lambda 没有通用标识），需要退订请在订阅侧自行管理开关。</li></ul>
+<h4 id="observablemodelchangecount方法"><code>ObservableModel::ChangeCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 ChangeCount() const noexcept</code></pre>
+<p>已接受的通知次数（仅在未挂起时递增）。</p>
+<ul><li>返回：自构造以来成功广播的 RaisePropertyChanged 调用次数。</li></ul>
+<h4 id="observablemodelsuspendnotifications方法"><code>ObservableModel::SuspendNotifications</code>（方法）</h4>
+<pre><code class="language-cpp">void SuspendNotifications() noexcept</code></pre>
+<p>挂起通知；可嵌套调用。</p>
+<ul><li>说明：挂起期间 RaisePropertyChanged 的调用被<strong>丢弃</strong>，不会在 Resume 时补发； 这是"批量修改只关心最终状态"的取舍，需要逐条审计请改在挂起前自行收集。 每次调用都必须与一次 ResumeNotifications 配对。</li></ul>
+<h4 id="observablemodelresumenotifications方法"><code>ObservableModel::ResumeNotifications</code>（方法）</h4>
+<pre><code class="language-cpp">void ResumeNotifications() noexcept</code></pre>
+<p>恢复通知；与 SuspendNotifications 按次数配对。</p>
+<ul><li>说明：多余调用（没有对应的挂起）被忽略，不会把深度减成负数。</li></ul>
+<h4 id="observablemodelnotificationssuspended方法"><code>ObservableModel::NotificationsSuspended</code>（方法）</h4>
+<pre><code class="language-cpp">bool NotificationsSuspended() const noexcept</code></pre>
+<p>当前是否处于挂起状态。</p>
+<ul><li>返回：挂起深度大于 0 时为 true。</li></ul>
+<h4 id="changetracker类型"><code>ChangeTracker</code>（类型）</h4>
+<pre><code class="language-cpp">class ChangeTracker final {</code></pre>
+<p>脏属性跟踪器：记录属性基线，支持接受与回滚。</p>
+<ul><li>说明：典型流程：属性首次出现时 Track 记录基线；setter 写入新值后调用 MarkModified 置脏；保存成功调用 AcceptChanges 清脏；放弃修改调用 RejectChanges 取回原值写回。所有值都是文本快照，原值与当前值互不干扰。 回滚契约：RejectChanges 返回的是 Track 记录的<strong>最早原值</strong>，本类不会写回 目标对象；AcceptChanges 只清脏标记，不移动已记录的基线，因此"接受后再次 修改再回滚"仍然回到最初的基线。只有在从未 Track 过、仅 MarkModified 过的 属性上，AcceptChanges 才会把最近记录的值提升为原值（否则回滚无目标）。</li></ul>
+<h4 id="changetrackerchangetracker方法"><code>ChangeTracker::ChangeTracker</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ChangeTracker(ObservableModel* target = nullptr) : target(target)</code></pre>
+<p>构造跟踪器并关联目标对象。</p>
+<ul><li>参数 <code>target</code>：被跟踪对象，可为 nullptr；只保存弱引用，不参与生命周期管理。</li><li>说明：目标指针仅用于把跟踪器与对象关联（诊断/自查），本类的任何方法都不会 通过它读写属性，因此目标提前销毁也不会让跟踪器悬垂。</li></ul>
+<h4 id="changetrackertrack方法"><code>ChangeTracker::Track</code>（方法）</h4>
+<pre><code class="language-cpp">void Track(const String&amp; propertyName, const String&amp; value)</code></pre>
+<p>记录属性的原值基线。</p>
+<ul><li>参数 <code>propertyName</code>：属性名，原样作为键；空串也是合法键。</li><li>参数 <code>value</code>：该属性的基线值（文本快照）。</li><li>说明：同一属性重复 Track 时<strong>只保留最早的旧值</strong>：后续调用只更新"最近已知值"， 不会覆盖基线，也不会清除已置的脏标记。首次记录会把属性计为已跟踪。</li></ul>
+<h4 id="changetrackermarkmodified方法"><code>ChangeTracker::MarkModified</code>（方法）</h4>
+<pre><code class="language-cpp">void MarkModified(const String&amp; propertyName, const String&amp; newValue = String())</code></pre>
+<p>把属性标记为已修改，并记录它最近一次的值。</p>
+<ul><li>参数 <code>propertyName</code>：属性名；不存在时自动创建一条"无原值"的记录。</li><li>参数 <code>newValue</code>：修改后的文本快照；原样保存，可为空串。</li><li>说明：本调用不会创建原值基线：没有 Track 过的属性只能标记为脏，RejectChanges 时不会产生写回项（凭空写回空串会破坏真实数据）。重复调用只更新最近值。</li></ul>
+<h4 id="changetrackerismodified方法"><code>ChangeTracker::IsModified</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsModified(const String&amp; propertyName) const</code></pre>
+<p>判断单个属性是否处于已修改状态。</p>
+<ul><li>参数 <code>propertyName</code>：属性名；未跟踪的属性返回 false。</li><li>返回：该属性存在且被 MarkModified 置脏时为 true。</li></ul>
+<h4 id="changetrackerhaschanges方法"><code>ChangeTracker::HasChanges</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasChanges() const noexcept</code></pre>
+<p>判断是否存在任何未接受的修改。</p>
+<ul><li>返回：至少一个属性被置脏时为 true。</li></ul>
+<h4 id="changetrackermodifiedproperties方法"><code>ChangeTracker::ModifiedProperties</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; ModifiedProperties() const</code></pre>
+<p>列出所有已修改的属性名。</p>
+<ul><li>返回：按字典序升序排列的新列表；没有修改时为空列表。</li><li>说明：只返回属性名，不返回值；需要原值请配合 TryGetOriginal 逐个读取。</li></ul>
+<h4 id="changetrackertrygetoriginal方法"><code>ChangeTracker::TryGetOriginal</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGetOriginal(const String&amp; propertyName, String&amp; out) const</code></pre>
+<p>读取属性最早记录的原值。</p>
+<ul><li>参数 <code>propertyName</code>：属性名。</li><li>参数 <code>out</code>：输出：原值快照；成功时才写入。</li><li>返回：属性存在且有原值基线时为 true；未跟踪或只有脏标记时为 false。</li></ul>
+<h4 id="changetrackeracceptchanges方法"><code>ChangeTracker::AcceptChanges</code>（方法）</h4>
+<pre><code class="language-cpp">void AcceptChanges()</code></pre>
+<p>接受当前状态：清空全部脏标记。</p>
+<ul><li>说明：对已经有原值的属性，基线保持不变——回滚目标始终是 Track 记录的最早值， MarkModified 不移动基线。对只有脏标记、从未 Track 的属性，把它最近一次 MarkModified 的值提升为原值，使后续 RejectChanges 有明确的写回目标。 接受后 HasChanges 为 false，ModifiedProperties 为空。</li></ul>
+<h4 id="changetrackerrejectchanges方法"><code>ChangeTracker::RejectChanges</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Pair&lt;String, String&gt;&gt; RejectChanges()</code></pre>
+<p>回滚：交出需要写回的原值，并清空脏标记。</p>
+<ul><li>返回：按属性名升序排列的 (属性名, 原值) 列表；只包含既有脏标记又有原值的属性。 返回空列表表示没有可写回的项。</li><li>说明：本方法<strong>不修改目标对象</strong>，也不修改已记录的基线：调用方应遍历返回值，用 自己的属性访问器把原值写回。只有脏标记、没有原值的属性会被静默跳过 （没有可写回的目标值），但其脏标记同样被清除。</li></ul>
+<h4 id="changetrackertrackedcount方法"><code>ChangeTracker::TrackedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TrackedCount() const noexcept</code></pre>
+<p>已跟踪的属性总数（含干净属性与无原值的属性）。</p>
+<ul><li>返回：跟踪表中的记录条数。</li></ul>
+<h4 id="changesetentry类型"><code>ChangeSetEntry</code>（类型）</h4>
+<pre><code class="language-cpp">struct ChangeSetEntry {</code></pre>
+<p>一条属性变更记录：属性名与新旧值快照。</p>
+<h4 id="changesetentrypropertyname字段"><code>ChangeSetEntry::PropertyName</code>（字段）</h4>
+<pre><code class="language-cpp">String PropertyName</code></pre>
+<p>发生变化的属性名。</p>
+<h4 id="changesetentryoldvalue字段"><code>ChangeSetEntry::OldValue</code>（字段）</h4>
+<pre><code class="language-cpp">String OldValue</code></pre>
+<p>变更前的值；空串表示未提供。</p>
+<h4 id="changesetentrynewvalue字段"><code>ChangeSetEntry::NewValue</code>（字段）</h4>
+<pre><code class="language-cpp">String NewValue</code></pre>
+<p>变更后的值；空串表示未提供。</p>
+<h4 id="changeset类型"><code>ChangeSet</code>（类型）</h4>
+<pre><code class="language-cpp">class ChangeSet final {</code></pre>
+<p>有序的变更集合，可序列化为 JSON 或批量回放为通知。</p>
+<ul><li>说明：集合按属性的首次出现顺序保存条目；同一属性再次 Add 时原地覆盖新旧值， 不新增条目，也不改变它原来的位置。</li></ul>
+<h4 id="changesetadd方法"><code>ChangeSet::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const ChangeSetEntry&amp; entry)</code></pre>
+<p>加入一条变更；同一属性后者覆盖前者。</p>
+<ul><li>参数 <code>entry</code>：要记录的变更条目，按值复制。</li><li>说明：覆盖只更新 OldValue 与 NewValue，位置保持首次加入时的顺序。</li></ul>
+<h4 id="changesetcount方法"><code>ChangeSet::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>变更条目数量（按属性去重后）。</p>
+<ul><li>返回：当前集合中的条目数。</li></ul>
+<h4 id="changesetentries方法"><code>ChangeSet::Entries</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ChangeSetEntry&gt; Entries() const</code></pre>
+<p>取全部条目的副本。</p>
+<ul><li>返回：按首次加入顺序排列的新列表；修改返回值不影响集合本身。</li></ul>
+<h4 id="changesettojson方法"><code>ChangeSet::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">String ToJson() const</code></pre>
+<p>序列化为紧凑 JSON 数组。</p>
+<ul><li>返回：形如 <code>[{"property":"A","old":"1","new":"2"}]</code> 的文本；空集合为 <code>[]</code>。 字符串按 JSON 规则转义：双引号、反斜杠、制表/回车/换行等控制字符都会被替换， 其余小于 0x20 的字符写成 <code>\u00XX</code>。</li><li>说明：固定使用小写十六进制；不做换行与缩进，便于直接嵌入日志行。</li></ul>
+<h4 id="changesetapplyto方法"><code>ChangeSet::ApplyTo</code>（方法）</h4>
+<pre><code class="language-cpp">void ApplyTo(ObservableModel&amp; target) const</code></pre>
+<p>把集合中的条目依次回放为属性变更通知。</p>
+<ul><li>参数 <code>target</code>：接收通知的对象；本方法只调用 RaisePropertyChanged，不写属性。</li><li>说明：每条记录用 OldValue 与 NewValue 原样触发通知，因此目标对象上的订阅者会收到 与原始变化一致的快照；目标处于挂起状态时，这些通知同样按挂起规则被丢弃。 本方法不校验条目与目标属性是否匹配，属性名按字符串透传。</li></ul>
+<h4 id="changesetclear方法"><code>ChangeSet::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空集合，保留已分配的容量。</p>
+<h4 id="propertypath类型"><code>PropertyPath</code>（类型）</h4>
+<pre><code class="language-cpp">class PropertyPath final {</code></pre>
+<p>点分属性路径工具：解析、父路径、叶子名与祖先判定。</p>
+<ul><li>说明：路径由点分隔的段组成，例如 <code>A.B.C</code>。每段必须以 ASCII 字母或下划线 开头，后续只能是字母、数字或下划线；空串、空段、首尾点以及包含其他字符 的路径都视为非法。所有方法都是静态且不抛异常，非法输入以 false 或空串报告。</li></ul>
+<h4 id="propertypathtryparse方法"><code>PropertyPath::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(const String&amp; path, Collections::List&lt;String&gt;&amp; segments)</code></pre>
+<p>把路径拆成段。</p>
+<ul><li>参数 <code>path</code>：待解析路径，如 <code>A.B.C</code>。</li><li>参数 <code>segments</code>：输出：成功时填入各段，失败时被清空。</li><li>返回：路径非空且每段都合法时为 true。</li><li>说明：解析成功时 的内容整体替换（不追加）； 失败时它保持为空列表，调用方可以安全地复用同一个列表反复解析。</li></ul>
+<h4 id="propertypathparent方法"><code>PropertyPath::Parent</code>（方法）</h4>
+<pre><code class="language-cpp">static String Parent(const String&amp; path)</code></pre>
+<p>取父路径。</p>
+<ul><li>参数 <code>path</code>：属性路径。</li><li>返回：去掉最后一段后的路径，如 <code>A.B.C</code> 得到 <code>A.B</code>； 单段路径（没有父级）或非法路径返回空串。</li></ul>
+<h4 id="propertypathleaf方法"><code>PropertyPath::Leaf</code>（方法）</h4>
+<pre><code class="language-cpp">static String Leaf(const String&amp; path)</code></pre>
+<p>取最后一段（叶子名）。</p>
+<ul><li>参数 <code>path</code>：属性路径。</li><li>返回：最后一段，如 <code>A.B.C</code> 得到 <code>C</code>；非法路径返回空串。</li></ul>
+<h4 id="propertypathisdescendantof方法"><code>PropertyPath::IsDescendantOf</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsDescendantOf(const String&amp; path, const String&amp; ancestor)</code></pre>
+<p>判断路径是否位于另一路径之下。</p>
+<ul><li>参数 <code>path</code>：待判定的路径。</li><li>参数 <code>ancestor</code>：候选祖先路径；空串表示根，任何合法路径都是它的后代。</li><li>返回：path 合法、ancestor 为空或合法，且 path 的段数严格多于 ancestor、 前缀逐段相等时为 true；两者相同不算后代关系。</li><li>说明：按段比较而不是字符串前缀，因此 <code>A.BC</code> 不是 <code>A.B</code> 的后代。</li></ul>
+<h2 id="asl-componentmodel-commandstackh">ASL/ComponentModel/CommandStack.h</h2>
+<h4 id="commandstack类型"><code>CommandStack</code>（类型）</h4>
+<pre><code class="language-cpp">class CommandStack final {</code></pre>
+<p>状态 TState 上的撤销/重做历史。</p>
+<h4 id="commandstackcommand别名"><code>CommandStack::Command</code>（别名）</h4>
+<pre><code class="language-cpp">using Command = std::function&lt;void(TState&amp;)&gt;</code></pre>
+<p>对状态执行一次修改。</p>
+<h4 id="commandstackrecord类型"><code>CommandStack::Record</code>（类型）</h4>
+<pre><code class="language-cpp">struct Record {</code></pre>
+<p>一对正向与逆向命令。</p>
+<h4 id="commandstackrecorddo字段"><code>CommandStack::Record::Do</code>（字段）</h4>
+<pre><code class="language-cpp">Command Do</code></pre>
+<p>正向操作。</p>
+<h4 id="commandstackrecordundo字段"><code>CommandStack::Record::Undo</code>（字段）</h4>
+<pre><code class="language-cpp">Command Undo</code></pre>
+<p>逆向操作。</p>
+<h4 id="commandstackcommandstack方法"><code>CommandStack::CommandStack</code>（方法）</h4>
+<pre><code class="language-cpp">CommandStack()</code></pre>
+<p>构造 <code>CommandStack</code>：按参数初始化实例。</p>
+<h4 id="commandstackcommandstack方法"><code>CommandStack::CommandStack</code>（方法）</h4>
+<pre><code class="language-cpp">CommandStack(const CommandStack&amp;)</code></pre>
+<p>构造 <code>CommandStack</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const CommandStack&amp;</code>。</li></ul>
+<h4 id="commandstackoperator方法"><code>CommandStack::operator</code>（方法）</h4>
+<pre><code class="language-cpp">CommandStack&amp; operator=(const CommandStack&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const CommandStack&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="commandstackcommandstack方法"><code>CommandStack::CommandStack</code>（方法）</h4>
+<pre><code class="language-cpp">CommandStack(CommandStack&amp;&amp;)</code></pre>
+<p>构造 <code>CommandStack</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>CommandStack&amp;&amp;</code>。</li></ul>
+<h4 id="commandstackoperator方法"><code>CommandStack::operator</code>（方法）</h4>
+<pre><code class="language-cpp">CommandStack&amp; operator=(CommandStack&amp;&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>CommandStack&amp;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="commandstackexecute方法"><code>CommandStack::Execute</code>（方法）</h4>
+<pre><code class="language-cpp">void Execute(TState&amp; state, Command doCommand, Command undoCommand)</code></pre>
+<p>执行一条命令并记录逆操作。</p>
+<h4 id="commandstackundo方法"><code>CommandStack::Undo</code>（方法）</h4>
+<pre><code class="language-cpp">bool Undo(TState&amp; state)</code></pre>
+<p>撤销一步；无历史时返回 false。</p>
+<h4 id="commandstackredo方法"><code>CommandStack::Redo</code>（方法）</h4>
+<pre><code class="language-cpp">bool Redo(TState&amp; state)</code></pre>
+<p>重做一步；无可重做记录时返回 false。</p>
+<h4 id="commandstackbeginbatch方法"><code>CommandStack::BeginBatch</code>（方法）</h4>
+<pre><code class="language-cpp">void BeginBatch()</code></pre>
+<p>开始批量事务；其间 Execute 只进缓冲，不进历史。</p>
+<h4 id="commandstackendbatch方法"><code>CommandStack::EndBatch</code>（方法）</h4>
+<pre><code class="language-cpp">void EndBatch()</code></pre>
+<p>结束批量事务并合并为一条历史；空事务无副作用。</p>
+<h4 id="commandstacksetlimit方法"><code>CommandStack::SetLimit</code>（方法）</h4>
+<pre><code class="language-cpp">void SetLimit(SizeType limit) noexcept</code></pre>
+<p>设置撤销深度上限；立即裁掉多余的最旧记录。</p>
+<h4 id="commandstackclear方法"><code>CommandStack::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部历史与未结束的批量缓冲。</p>
+<h4 id="commandstackcanundo方法"><code>CommandStack::CanUndo</code>（方法）</h4>
+<pre><code class="language-cpp">bool CanUndo() const noexcept</code></pre>
+<p>是否可撤销。</p>
+<h4 id="commandstackcanredo方法"><code>CommandStack::CanRedo</code>（方法）</h4>
+<pre><code class="language-cpp">bool CanRedo() const noexcept</code></pre>
+<p>是否可重做。</p>
+<h4 id="commandstackundocount方法"><code>CommandStack::UndoCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType UndoCount() const noexcept</code></pre>
+<p>撤销历史长度。</p>
+<h4 id="commandstackredocount方法"><code>CommandStack::RedoCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RedoCount() const noexcept</code></pre>
+<p>重做历史长度。</p>
+<h4 id="commandstackisbatching方法"><code>CommandStack::IsBatching</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsBatching() const noexcept</code></pre>
+<p>是否处于批量事务中。</p>
+<h2 id="asl-componentmodel-componentmodelh">ASL/ComponentModel/ComponentModel.h</h2>
+<h4 id="propertychangedeventargs类型"><code>PropertyChangedEventArgs</code>（类型）</h4>
+<pre><code class="language-cpp">class PropertyChangedEventArgs {</code></pre>
+<p>类型 <code>PropertyChangedEventArgs</code>：职责与用法见下列公开成员。</p>
+<h4 id="propertychangedeventargspropertychangedeventargs方法"><code>PropertyChangedEventArgs::PropertyChangedEventArgs</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PropertyChangedEventArgs(const String&amp; name) : propertyName(name)</code></pre>
+<p>提供 <code>PropertyChangedEventArgs</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertychangedeventargspropertyname方法"><code>PropertyChangedEventArgs::PropertyName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; PropertyName() const noexcept</code></pre>
+<p>提供 <code>PropertyName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observableobject类型"><code>ObservableObject</code>（类型）</h4>
+<pre><code class="language-cpp">class ObservableObject {</code></pre>
+<p>可观察对象：派生类在属性变化后调用 RaisePropertyChanged</p>
+<h4 id="observableobjectpropertychangedhandler别名"><code>ObservableObject::PropertyChangedHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using PropertyChangedHandler = Delegate&lt;void(const PropertyChangedEventArgs&amp;)&gt;</code></pre>
+<p>别名 <code>PropertyChangedHandler</code>：等价于声明中的目标类型。</p>
+<h4 id="observableobjectobservableobject方法"><code>ObservableObject::ObservableObject</code>（方法）</h4>
+<pre><code class="language-cpp">ObservableObject()</code></pre>
+<p>提供 <code>ObservableObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observableobjectobservableobject方法"><code>ObservableObject::~ObservableObject</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~ObservableObject()</code></pre>
+<p>提供 <code>~ObservableObject</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observableobjectpropertychanged方法"><code>ObservableObject::PropertyChanged</code>（方法）</h4>
+<pre><code class="language-cpp">void PropertyChanged(PropertyChangedHandler handler)</code></pre>
+<p>提供 <code>PropertyChanged</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>handler</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observableobjectclearpropertychangedhandlers方法"><code>ObservableObject::ClearPropertyChangedHandlers</code>（方法）</h4>
+<pre><code class="language-cpp">void ClearPropertyChangedHandlers()</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="observableobjecthandlercount方法"><code>ObservableObject::HandlerCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType HandlerCount() const</code></pre>
+<p>提供 <code>HandlerCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="progress类型"><code>Progress</code>（类型）</h4>
+<pre><code class="language-cpp">class Progress {</code></pre>
+<p>类型 <code>Progress</code>：职责与用法见下列公开成员。</p>
+<h4 id="progresshandler别名"><code>Progress::Handler</code>（别名）</h4>
+<pre><code class="language-cpp">using Handler = Delegate&lt;void(const T&amp;)&gt;</code></pre>
+<p>别名 <code>Handler</code>：等价于声明中的目标类型。</p>
+<h4 id="progressdispatcher别名"><code>Progress::Dispatcher</code>（别名）</h4>
+<pre><code class="language-cpp">using Dispatcher = Delegate&lt;void(Delegate&lt;void()&gt;)&gt;</code></pre>
+<p>别名 <code>Dispatcher</code>：等价于声明中的目标类型。</p>
+<h4 id="progressprogress方法"><code>Progress::Progress</code>（方法）</h4>
+<pre><code class="language-cpp">explicit Progress(Handler reportHandler, Dispatcher dispatcherFunction = Dispatcher()) : handler(std::move(reportHandler)) , dispatcher(std::move(dispatcherFunction))</code></pre>
+<p>提供 <code>Progress</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>reportHandler</code>：其类型与用途由方法签名决定。</li><li>参数 <code>dispatcherFunction</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="progressreport方法"><code>Progress::Report</code>（方法）</h4>
+<pre><code class="language-cpp">void Report(const T&amp; value)</code></pre>
+<p>回报进度</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="asynccompletedeventargs类型"><code>AsyncCompletedEventArgs</code>（类型）</h4>
+<pre><code class="language-cpp">class AsyncCompletedEventArgs {</code></pre>
+<p>类型 <code>AsyncCompletedEventArgs</code>：职责与用法见下列公开成员。</p>
+<h4 id="asynccompletedeventargsasynccompletedeventargs方法"><code>AsyncCompletedEventArgs::AsyncCompletedEventArgs</code>（方法）</h4>
+<pre><code class="language-cpp">AsyncCompletedEventArgs() noexcept : canceled(false)</code></pre>
+<p>提供 <code>AsyncCompletedEventArgs</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="asynccompletedeventargsasynccompletedeventargs方法"><code>AsyncCompletedEventArgs::AsyncCompletedEventArgs</code>（方法）</h4>
+<pre><code class="language-cpp">AsyncCompletedEventArgs(bool wasCanceled, String errorMessage) : canceled(wasCanceled) , error(std::move(errorMessage))</code></pre>
+<p>提供 <code>AsyncCompletedEventArgs</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>wasCanceled</code>：其类型与用途由方法签名决定。</li><li>参数 <code>errorMessage</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="asynccompletedeventargscancelled方法"><code>AsyncCompletedEventArgs::Cancelled</code>（方法）</h4>
+<pre><code class="language-cpp">bool Cancelled() const noexcept</code></pre>
+<p>提供 <code>Cancelled</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="asynccompletedeventargserror方法"><code>AsyncCompletedEventArgs::Error</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Error() const noexcept</code></pre>
+<p>输出 <code>Error</code> 对应的日志级别消息。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="asynccompletedeventargshaserror方法"><code>AsyncCompletedEventArgs::HasError</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasError() const noexcept</code></pre>
+<p>判断当前对象是否具有 <code>HasError</code> 描述的特征或成员。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="backgroundworker类型"><code>BackgroundWorker</code>（类型）</h4>
+<pre><code class="language-cpp">class BackgroundWorker {</code></pre>
+<p>类型 <code>BackgroundWorker</code>：职责与用法见下列公开成员。</p>
+<h4 id="backgroundworkerworkerfunction别名"><code>BackgroundWorker::WorkerFunction</code>（别名）</h4>
+<pre><code class="language-cpp">using WorkerFunction = Delegate&lt;void(Progress&lt;Int32&gt;&amp;, const std::atomic&lt;bool&gt;&amp;)&gt;</code></pre>
+<p>后台工作体：参数是"回报进度"与"是否已请求取消"</p>
+<h4 id="backgroundworkerbackgroundworker方法"><code>BackgroundWorker::BackgroundWorker</code>（方法）</h4>
+<pre><code class="language-cpp">BackgroundWorker() : cancellationPending(false) , running(false) , reportsProgress(true)</code></pre>
+<p>提供 <code>BackgroundWorker</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="backgroundworkerbackgroundworker方法"><code>BackgroundWorker::~BackgroundWorker</code>（方法）</h4>
+<pre><code class="language-cpp">~BackgroundWorker()</code></pre>
+<p>提供 <code>~BackgroundWorker</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="backgroundworkerbackgroundworker方法"><code>BackgroundWorker::BackgroundWorker</code>（方法）</h4>
+<pre><code class="language-cpp">BackgroundWorker(const BackgroundWorker&amp;)</code></pre>
+<p>构造 <code>BackgroundWorker</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const BackgroundWorker&amp;</code>。</li></ul>
+<h4 id="backgroundworkeroperator方法"><code>BackgroundWorker::operator</code>（方法）</h4>
+<pre><code class="language-cpp">BackgroundWorker&amp; operator=(const BackgroundWorker&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="backgroundworkerworkerreportsprogress方法"><code>BackgroundWorker::WorkerReportsProgress</code>（方法）</h4>
+<pre><code class="language-cpp">bool WorkerReportsProgress() const noexcept</code></pre>
+<p>提供 <code>WorkerReportsProgress</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="backgroundworkersetworkerreportsprogress方法"><code>BackgroundWorker::SetWorkerReportsProgress</code>（方法）</h4>
+<pre><code class="language-cpp">void SetWorkerReportsProgress(bool value) noexcept</code></pre>
+<p>设置 <code>SetWorkerReportsProgress</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="backgroundworkerisbusy方法"><code>BackgroundWorker::IsBusy</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsBusy() const noexcept</code></pre>
+<p>判断 <code>IsBusy</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="backgroundworkercancellationpending方法"><code>BackgroundWorker::CancellationPending</code>（方法）</h4>
+<pre><code class="language-cpp">bool CancellationPending() const noexcept</code></pre>
+<p>提供 <code>CancellationPending</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="backgroundworkersetworker方法"><code>BackgroundWorker::SetWorker</code>（方法）</h4>
+<pre><code class="language-cpp">void SetWorker(WorkerFunction function)</code></pre>
+<p>设置 <code>SetWorker</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>function</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="backgroundworkerrunworkercompleted方法"><code>BackgroundWorker::RunWorkerCompleted</code>（方法）</h4>
+<pre><code class="language-cpp">void RunWorkerCompleted(Delegate&lt;void(const AsyncCompletedEventArgs&amp;)&gt; handler)</code></pre>
+<p>函数 <code>RunWorkerCompleted</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>handler</code>：输入参数 <code>handler</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="backgroundworkerprogresschanged方法"><code>BackgroundWorker::ProgressChanged</code>（方法）</h4>
+<pre><code class="language-cpp">void ProgressChanged(Delegate&lt;void(Int32)&gt; handler)</code></pre>
+<p>函数 <code>ProgressChanged</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>handler</code>：输入参数 <code>handler</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="backgroundworkerrunworkerasync方法"><code>BackgroundWorker::RunWorkerAsync</code>（方法）</h4>
+<pre><code class="language-cpp">void RunWorkerAsync()</code></pre>
+<p>启动；已在运行则抛 InvalidOperationException</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="backgroundworkercancelasync方法"><code>BackgroundWorker::CancelAsync</code>（方法）</h4>
+<pre><code class="language-cpp">void CancelAsync()</code></pre>
+<p>请求取消（不会强杀线程，工作体需要自己检查标志）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="backgroundworkerwaitforcompletion方法"><code>BackgroundWorker::WaitForCompletion</code>（方法）</h4>
+<pre><code class="language-cpp">void WaitForCompletion()</code></pre>
+<p>等待当前轮次结束</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-componentmodel-dataannotationsh">ASL/ComponentModel/DataAnnotations.h</h2>
+<h4 id="validationresult类型"><code>ValidationResult</code>（类型）</h4>
+<pre><code class="language-cpp">class ValidationResult {</code></pre>
+<p>类型 <code>ValidationResult</code>：职责与用法见下列公开成员。</p>
+<h4 id="validationresulterrormessage字段"><code>ValidationResult::ErrorMessage</code>（字段）</h4>
+<pre><code class="language-cpp">String ErrorMessage</code></pre>
+<p>失败原因文案；为空串表示校验通过。</p>
+<h4 id="validationresultmembernames字段"><code>ValidationResult::MemberNames</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; MemberNames</code></pre>
+<p>出错成员的路径列表（通常是属性名）；可为空，表示不区分具体成员。</p>
+<h4 id="validationresultvalidationresult方法"><code>ValidationResult::ValidationResult</code>（方法）</h4>
+<pre><code class="language-cpp">ValidationResult()</code></pre>
+<p>构造"通过"的结果（对应 .NET 的 <code>ValidationResult.Success</code>）。</p>
+<ul><li>说明：本类型用"<code>ErrorMessage</code> 为空"表示成功，因此默认构造即成功态。</li></ul>
+<h4 id="validationresultvalidationresult方法"><code>ValidationResult::ValidationResult</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ValidationResult(const String&amp; message) : ErrorMessage(message)</code></pre>
+<p>用一条错误文案构造失败结果。</p>
+<ul><li>参数 <code>message</code>：失败原因；传空串会得到一个"通过"的结果（不校验非空）。</li></ul>
+<h4 id="validationresultvalidationresult方法"><code>ValidationResult::ValidationResult</code>（方法）</h4>
+<pre><code class="language-cpp">ValidationResult(const String&amp; message, const String&amp; memberName) : ErrorMessage(message)</code></pre>
+<p>用错误文案与出错成员名构造失败结果。</p>
+<ul><li>参数 <code>message</code>：失败原因，通常来自 <code>BuildErrorMessage</code>。</li><li>参数 <code>memberName</code>：出错成员名，追加到 <code>MemberNames</code>；可为空串（仍会占用一个元素）。</li></ul>
+<h4 id="validationresultisvalid方法"><code>ValidationResult::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断结果是否为"通过"。</p>
+<ul><li>返回：<code>ErrorMessage</code> 为空时为 true。</li><li>说明：只看错误文案，不看 <code>MemberNames</code>：手工塞了成员名但文案为空的结果仍算通过。</li></ul>
+<h4 id="validationcontext类型"><code>ValidationContext</code>（类型）</h4>
+<pre><code class="language-cpp">class ValidationContext {</code></pre>
+<p>类型 <code>ValidationContext</code>：职责与用法见下列公开成员。</p>
+<h4 id="validationcontextdisplayname字段"><code>ValidationContext::DisplayName</code>（字段）</h4>
+<pre><code class="language-cpp">String DisplayName</code></pre>
+<p>被校验对象的显示名（通常是属性名或字段名）</p>
+<h4 id="validationcontextmembername字段"><code>ValidationContext::MemberName</code>（字段）</h4>
+<pre><code class="language-cpp">String MemberName</code></pre>
+<p>被校验成员的路径（可为空）</p>
+<h4 id="validationcontextobjectinstance字段"><code>ValidationContext::ObjectInstance</code>（字段）</h4>
+<pre><code class="language-cpp">const void* ObjectInstance</code></pre>
+<p>被校验对象的指针（可为空；自定义特性可用来做跨字段校验）</p>
+<h4 id="validationcontextvalidationcontext方法"><code>ValidationContext::ValidationContext</code>（方法）</h4>
+<pre><code class="language-cpp">ValidationContext() noexcept : ObjectInstance(nullptr)</code></pre>
+<p>构造不含任何信息的上下文。显示名与成员名均为空，出错文案会退回 "value"。</p>
+<h4 id="validationcontextvalidationcontext方法"><code>ValidationContext::ValidationContext</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ValidationContext(const String&amp; displayName) : DisplayName(displayName) , ObjectInstance(nullptr)</code></pre>
+<p>只指定显示名的上下文（最常见用法：校验单个字段）。</p>
+<ul><li>参数 <code>displayName</code>：用于错误文案的字段名，可为空串（此时文案使用 "value"）。</li></ul>
+<h4 id="validationcontextvalidationcontext方法"><code>ValidationContext::ValidationContext</code>（方法）</h4>
+<pre><code class="language-cpp">ValidationContext(const String&amp; displayName, const void* instance) : DisplayName(displayName) , ObjectInstance(instance)</code></pre>
+<p>同时指定显示名与所属对象，便于自定义特性做跨字段校验。</p>
+<ul><li>参数 <code>displayName</code>：用于错误文案的字段名，可为空串。</li><li>参数 <code>instance</code>：被校验对象的地址，可为 nullptr；本类只保存指针，不参与生命周期管理。</li></ul>
+<h4 id="validationexception类型"><code>ValidationException</code>（类型）</h4>
+<pre><code class="language-cpp">class ValidationException : public Runtime::Exception {</code></pre>
+<p>类型 <code>ValidationException</code>：职责与用法见下列公开成员。</p>
+<h4 id="validationexceptionvalidationexception方法"><code>ValidationException::ValidationException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ValidationException(const String&amp; message) : Runtime::Exception(message)</code></pre>
+<p>只用一条消息构造异常，不携带结构化结果。</p>
+<ul><li>参数 <code>message</code>：异常消息，通常取第一条失败文案。</li></ul>
+<h4 id="validationexceptionvalidationexception方法"><code>ValidationException::ValidationException</code>（方法）</h4>
+<pre><code class="language-cpp">ValidationException(const String&amp; message, Collections::List&lt;ValidationResult&gt; validationResults) : Runtime::Exception(message) , results(std::move(validationResults))</code></pre>
+<p>构造异常并接管全部失败结果。</p>
+<ul><li>参数 <code>message</code>：异常消息。</li><li>参数 <code>validationResults</code>：失败结果列表，被移入异常对象（调用方之后不可再用原列表内容）。</li></ul>
+<h4 id="validationexceptionresults方法"><code>ValidationException::Results</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;ValidationResult&gt;&amp; Results() const noexcept</code></pre>
+<p>取随异常携带的失败结果。</p>
+<ul><li>返回：结果列表的常量引用，生命周期与异常对象相同；<code>Results()[0]</code> 即消息来源（若存在）。</li><li>说明：返回引用而非副本，避免在异常路径上再分配；如需长期保存请自行复制。</li></ul>
+<h4 id="validationattribute类型"><code>ValidationAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class ValidationAttribute {</code></pre>
+<p>类型 <code>ValidationAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="validationattributeerrormessage字段"><code>ValidationAttribute::ErrorMessage</code>（字段）</h4>
+<pre><code class="language-cpp">String ErrorMessage</code></pre>
+<p>自定义错误消息；为空时使用特性自带的默认文案</p>
+<h4 id="validationattributevalidationattribute方法"><code>ValidationAttribute::~ValidationAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~ValidationAttribute()</code></pre>
+<p>虚析构：允许通过基类指针管理派生特性（例如放进 <code>List&lt;ValidationAttribute*&gt;</code>）。</p>
+<h4 id="validationattributeisvalid方法"><code>ValidationAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool IsValid(const String&amp; value) const</code></pre>
+<p>校验字符串值（默认放行，交给子类覆盖）</p>
+<ul><li>参数 <code>value</code>：待校验文本，通常来自配置或表单输入。</li><li>返回：基类恒为 true；子类在值不满足约束时返回 false。</li><li>说明：派生类只需覆盖与自己相关的重载，其余形态会退化为"转成文本再校验"。</li></ul>
+<h4 id="validationattributeisvalid方法"><code>ValidationAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool IsValid(Int64 value) const</code></pre>
+<p>校验 64 位整数；默认转成文本后走字符串规则</p>
+<ul><li>参数 <code>value</code>：待校验整数（如计数、ID 或 JSON 数值）。</li><li>返回：转成十进制文本后交给 <code>IsValid(const String&amp;)</code> 的结果。</li><li>说明：便于只为文本实现了一次校验的特性也能直接吃数值；对数值敏感的约束应覆盖本重载。</li></ul>
+<h4 id="validationattributeisvalid方法"><code>ValidationAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool IsValid(double value) const</code></pre>
+<p>校验浮点数；默认转成文本后走字符串规则</p>
+<ul><li>参数 <code>value</code>：待校验浮点数。</li><li>返回：转成文本后交给 <code>IsValid(const String&amp;)</code> 的结果。</li><li>说明：文本化使用 <code>StringBuilder</code> 的默认数字格式，存在精度与小数点差异；区间类校验请覆盖本重载。</li></ul>
+<h4 id="validationattributetryvalidate方法"><code>ValidationAttribute::TryValidate</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryValidate(const String&amp; value, const ValidationContext&amp; context, ValidationResult&amp; result) const</code></pre>
+<p>校验并把失败原因写入 result（成功时 result 被清空）</p>
+<ul><li>参数 <code>value</code>：待校验文本。</li><li>参数 <code>context</code>：校验上下文，失败时从中取 <code>DisplayName</code> 拼文案、<code>MemberName</code> 填成员路径。</li><li>参数 <code>result</code>：输出：成功时被重置为空结果，失败时为"文案 + 成员路径"的新结果。</li><li>返回：校验通过时为 true。</li><li>说明：无论成功失败都会覆盖 ，可复用同一个对象连续校验多个值； 不抛异常，适合批量校验场景（聚合全部失败项）。</li></ul>
+<h4 id="validationattributetryvalidate方法"><code>ValidationAttribute::TryValidate</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryValidate(Int64 value, const ValidationContext&amp; context, ValidationResult&amp; result) const</code></pre>
+<p>校验整数并写入失败原因（成功时 被清空）。</p>
+<ul><li>参数 <code>value</code>：待校验整数。</li><li>参数 <code>context</code>：校验上下文，用于生成文案与成员路径。</li><li>参数 <code>result</code>：输出：覆盖为本次的结果。</li><li>返回：校验通过时为 true。</li><li>说明：与字符串重载语义一致，只是走 <code>IsValid(Int64)</code>；避免先把整数手工转成文本。</li></ul>
+<h4 id="validationattributetryvalidate方法"><code>ValidationAttribute::TryValidate</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryValidate(double value, const ValidationContext&amp; context, ValidationResult&amp; result) const</code></pre>
+<p>校验浮点数并写入失败原因（成功时 被清空）。</p>
+<ul><li>参数 <code>value</code>：待校验浮点数。</li><li>参数 <code>context</code>：校验上下文，用于生成文案与成员路径。</li><li>参数 <code>result</code>：输出：覆盖为本次的结果。</li><li>返回：校验通过时为 true。</li></ul>
+<h4 id="validationattributevalidate方法"><code>ValidationAttribute::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">void Validate(const String&amp; value, const ValidationContext&amp; context) const</code></pre>
+<p>失败时抛 ValidationException（与 .NET 的 Validate 对应）</p>
+<ul><li>参数 <code>value</code>：待校验文本。</li><li>参数 <code>context</code>：校验上下文，用于生成异常消息中的字段名。</li><li>说明：与 .NET 的差异：异常只带消息，<code>ValidationException::Results()</code> 为空； 需要结构化结果请改用 <code>TryValidate(const String&amp;, const ValidationContext&amp;, ValidationResult&amp;)</code> 或 <code>Validator::ValidateValue</code>。</li></ul>
+<h4 id="validationattributetypename方法"><code>ValidationAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">virtual const char* TypeName() const noexcept</code></pre>
+<p>特性的类型名（诊断输出用）</p>
+<ul><li>返回：稳定的 ASCII 类型名；派生类覆盖后返回自身名称，便于日志与错误归因。</li><li>说明：不使用 RTTI，因此在无 RTTI 的构建下依然可用。</li></ul>
+<h4 id="requiredattribute类型"><code>RequiredAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class RequiredAttribute final : public ValidationAttribute {</code></pre>
+<p>类型 <code>RequiredAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="requiredattributeallowemptystrings字段"><code>RequiredAttribute::AllowEmptyStrings</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowEmptyStrings</code></pre>
+<p>为 true 时允许空字符串（但 null 仍然不允许）</p>
+<ul><li>说明：注意实现细节：空串在检查该标志<strong>之前</strong>就被判为不合格，因此它实际只放宽 "非空但全为空白"的输入；这与 .NET 中"允许空串"的语义不同。</li></ul>
+<h4 id="requiredattributerequiredattribute方法"><code>RequiredAttribute::RequiredAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">RequiredAttribute() : AllowEmptyStrings(false)</code></pre>
+<p>构造必填校验，默认不接受空串，也把全空白视为未填写。</p>
+<h4 id="requiredattributeisvalid方法"><code>RequiredAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(const String&amp; value) const override</code></pre>
+<p>校验值是否"已填写"。</p>
+<ul><li>参数 <code>value</code>：待校验文本；空串一律不合格。</li><li>返回：含至少一个非空白字符时为 true；全空白或空串为 false。</li><li>说明：空白集合固定为空格、制表符、回车、换行（不含其他 Unicode 空白）； <code>AllowEmptyStrings</code> 为 true 时只跳过"全空白"判定。</li></ul>
+<h4 id="requiredattributetypename方法"><code>RequiredAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept override</code></pre>
+<p>返回特性名 <code>"RequiredAttribute"</code>。</p>
+<ul><li>返回：固定的 ASCII 字面量，不需要释放。</li></ul>
+<h4 id="stringlengthattribute类型"><code>StringLengthAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class StringLengthAttribute final : public ValidationAttribute {</code></pre>
+<p>类型 <code>StringLengthAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="stringlengthattributestringlengthattribute方法"><code>StringLengthAttribute::StringLengthAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">explicit StringLengthAttribute(SizeType maximum) : maximumLength(maximum) , minimumLengthValue(0)</code></pre>
+<p>构造"最长不超过 N"的长度校验，下限为 0。</p>
+<ul><li>参数 <code>maximum</code>：最大长度（含）；为 0 时只接受空串。</li><li>说明：最大值不做上限检查；若 小于后续设置的最小长度，则任何值都不合格。</li></ul>
+<h4 id="stringlengthattributestringlengthattribute方法"><code>StringLengthAttribute::StringLengthAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">StringLengthAttribute(SizeType maximum, SizeType minimum) : maximumLength(maximum) , minimumLengthValue(minimum)</code></pre>
+<p>构造带上下限的长度校验（对应 .NET 的 StringLength(int, MinimumLength = ...)）。</p>
+<ul><li>参数 <code>maximum</code>：最大长度（含）。</li><li>参数 <code>minimum</code>：最小长度（含）。</li><li>说明：不校验 ≤ ，顺序颠倒时结果恒为不合格。</li></ul>
+<h4 id="stringlengthattributesetminimumlength方法"><code>StringLengthAttribute::SetMinimumLength</code>（方法）</h4>
+<pre><code class="language-cpp">void SetMinimumLength(SizeType value) noexcept</code></pre>
+<p>调整最小长度（对应 .NET 的 MinimumLength 可写属性）。</p>
+<ul><li>参数 <code>value</code>：新的最小长度（含），0 表示不设下限。</li></ul>
+<h4 id="stringlengthattributemaximumlength方法"><code>StringLengthAttribute::MaximumLength</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaximumLength() const noexcept</code></pre>
+<p>读取最大长度。</p>
+<ul><li>返回：构造时传入的上限（含）。</li></ul>
+<h4 id="stringlengthattributeminimumlength方法"><code>StringLengthAttribute::MinimumLength</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MinimumLength() const noexcept</code></pre>
+<p>读取最小长度。</p>
+<ul><li>返回：当前下限（含）；未设置过时为 0。</li></ul>
+<h4 id="stringlengthattributeisvalid方法"><code>StringLengthAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(const String&amp; value) const override</code></pre>
+<p>校验长度是否落在 [最小, 最大] 闭区间内。</p>
+<ul><li>参数 <code>value</code>：待校验文本；按字节/码元计数，非 UTF-8 语义。</li><li>返回：长度在区间内时为 true。</li><li>说明：计数口径是 <code>String::Length()</code>（字符单元），多字节字符按实际存储字节计，与"用户可见字符数"可能不同。</li></ul>
+<h4 id="stringlengthattributetypename方法"><code>StringLengthAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept override</code></pre>
+<p>返回特性名 <code>"StringLengthAttribute"</code>。</p>
+<ul><li>返回：固定的 ASCII 字面量。</li></ul>
+<h4 id="minlengthattribute类型"><code>MinLengthAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class MinLengthAttribute final : public ValidationAttribute {</code></pre>
+<p>类型 <code>MinLengthAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="minlengthattributeminlengthattribute方法"><code>MinLengthAttribute::MinLengthAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">explicit MinLengthAttribute(SizeType minimum) : minimumLength(minimum)</code></pre>
+<p>构造"至少 N 个字符"的下限校验，不设上限。</p>
+<ul><li>参数 <code>minimum</code>：最小长度（含）；为 0 时任何输入都通过。</li></ul>
+<h4 id="minlengthattributeisvalid方法"><code>MinLengthAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(const String&amp; value) const override</code></pre>
+<p>校验长度是否不小于下限。</p>
+<ul><li>参数 <code>value</code>：待校验文本；空串只在 <code>minimumLength</code> 为 0 时通过。</li><li>返回：长度 ≥ 下限时为 true。</li></ul>
+<h4 id="minlengthattributetypename方法"><code>MinLengthAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept override</code></pre>
+<p>返回特性名 <code>"MinLengthAttribute"</code>。</p>
+<ul><li>返回：固定的 ASCII 字面量。</li></ul>
+<h4 id="maxlengthattribute类型"><code>MaxLengthAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class MaxLengthAttribute final : public ValidationAttribute {</code></pre>
+<p>类型 <code>MaxLengthAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="maxlengthattributemaxlengthattribute方法"><code>MaxLengthAttribute::MaxLengthAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">explicit MaxLengthAttribute(SizeType maximum) : maximumLength(maximum)</code></pre>
+<p>构造"至多 N 个字符"的上限校验，不设下限。</p>
+<ul><li>参数 <code>maximum</code>：最大长度（含）；为 0 时只接受空串。</li></ul>
+<h4 id="maxlengthattributeisvalid方法"><code>MaxLengthAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(const String&amp; value) const override</code></pre>
+<p>校验长度是否不超过上限。</p>
+<ul><li>参数 <code>value</code>：待校验文本。</li><li>返回：长度 ≤ 上限时为 true。</li></ul>
+<h4 id="maxlengthattributetypename方法"><code>MaxLengthAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept override</code></pre>
+<p>返回特性名 <code>"MaxLengthAttribute"</code>。</p>
+<ul><li>返回：固定的 ASCII 字面量。</li></ul>
+<h4 id="rangeattribute类型"><code>RangeAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class RangeAttribute final : public ValidationAttribute {</code></pre>
+<p>类型 <code>RangeAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="rangeattributerangeattribute方法"><code>RangeAttribute::RangeAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">RangeAttribute(double minimumValue, double maximumValue) : minimum(minimumValue) , maximum(maximumValue)</code></pre>
+<p>用浮点上下界构造区间校验（对应 .NET 的 Range(double, double)）。</p>
+<ul><li>参数 <code>minimumValue</code>：下界（含）。</li><li>参数 <code>maximumValue</code>：上界（含）。</li><li>说明：不校验下界 ≤ 上界；顺序颠倒时任何值都不合格。边界比较采用双精度，过大整数会有精度损失。</li></ul>
+<h4 id="rangeattributerangeattribute方法"><code>RangeAttribute::RangeAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">RangeAttribute(Int32 minimumValue, Int32 maximumValue) : minimum(static_cast&lt;double&gt;(minimumValue)) , maximum(static_cast&lt;double&gt;(maximumValue))</code></pre>
+<p>用 32 位整数上下界构造区间校验。</p>
+<ul><li>参数 <code>minimumValue</code>：下界（含）。</li><li>参数 <code>maximumValue</code>：上界（含）。</li><li>说明：内部转为 double 保存，32 位范围内可精确表示，无精度问题。</li></ul>
+<h4 id="rangeattributerangeattribute方法"><code>RangeAttribute::RangeAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">RangeAttribute(Int64 minimumValue, Int64 maximumValue) : minimum(static_cast&lt;double&gt;(minimumValue)) , maximum(static_cast&lt;double&gt;(maximumValue))</code></pre>
+<p>用 64 位整数上下界构造区间校验。</p>
+<ul><li>参数 <code>minimumValue</code>：下界（含）。</li><li>参数 <code>maximumValue</code>：上界（含）。</li><li>说明：内部转 double 保存，超过 2^53 的整数无法精确表示，边界附近的极端值可能误判； 需要精确的 64 位区间请自行实现特性。</li></ul>
+<h4 id="rangeattributeminimum方法"><code>RangeAttribute::Minimum</code>（方法）</h4>
+<pre><code class="language-cpp">double Minimum() const noexcept</code></pre>
+<p>读取下界。</p>
+<ul><li>返回：构造时传入的下界（含），已转换为 double。</li></ul>
+<h4 id="rangeattributemaximum方法"><code>RangeAttribute::Maximum</code>（方法）</h4>
+<pre><code class="language-cpp">double Maximum() const noexcept</code></pre>
+<p>读取上界。</p>
+<h4 id="rangeattributeisvalid方法"><code>RangeAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(Int64 value) const override</code></pre>
+<p>校验整数是否在 [下界, 上界] 内。</p>
+<ul><li>参数 <code>value</code>：待校验整数，先按 double 转换再比较。</li><li>返回：在闭区间内时为 true。</li></ul>
+<h4 id="rangeattributeisvalid方法"><code>RangeAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(double value) const override</code></pre>
+<p>校验浮点数是否在 [下界, 上界] 内。</p>
+<ul><li>参数 <code>value</code>：待校验浮点数。</li><li>返回：在闭区间内时为 true。</li><li>说明：NaN 与任何边界比较均为 false，因此 NaN 会被判为不合格；±Inf 按数值大小正常比较。</li></ul>
+<h4 id="rangeattributeisvalid方法"><code>RangeAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(const String&amp; value) const override</code></pre>
+<p>文本形态：能解析成数字就按数值比较，否则判为不合法</p>
+<ul><li>参数 <code>value</code>：待校验文本，如来自配置文件或查询串。</li><li>返回：解析成功且落在闭区间内时为 true；空串或含非法字符时为 false。</li><li>说明：解析器只接受"可选正负号 + 十进制数字 + 至多一个小数点"，不支持空白、 科学计数法、千分位与十六进制；因此 <code>"1e3"</code>、<code>" 5"</code> 都会被判为不合格。</li></ul>
+<h4 id="rangeattributetypename方法"><code>RangeAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept override</code></pre>
+<p>返回特性名 <code>"RangeAttribute"</code>。</p>
+<ul><li>返回：固定的 ASCII 字面量。</li></ul>
+<h4 id="regularexpressionattribute类型"><code>RegularExpressionAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class RegularExpressionAttribute final : public ValidationAttribute {</code></pre>
+<p>类型 <code>RegularExpressionAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="regularexpressionattributeregularexpressionattribute方法"><code>RegularExpressionAttribute::RegularExpressionAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">explicit RegularExpressionAttribute(const String&amp; expression) : pattern(expression) , compiled(expression)</code></pre>
+<p>用正则模式构造校验特性（对应 .NET 的 RegularExpressionAttribute）。</p>
+<ul><li>参数 <code>expression</code>：正则模式串；在构造时一次性编译，之后不可更改。</li><li>说明：编译发生在构造期，因此把特性对象做成静态或长期复用的成员能显著省掉重复编译； 模式非法时的行为由 <code>Text::Regex</code> 构造函数决定（通常抛异常）。</li></ul>
+<h4 id="regularexpressionattributepattern方法"><code>RegularExpressionAttribute::Pattern</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Pattern() const noexcept</code></pre>
+<p>取构造时传入的原始模式串。</p>
+<ul><li>返回：模式串的常量引用，生命周期与本对象相同；便于拼装错误消息或日志。</li></ul>
+<h4 id="regularexpressionattributeisvalid方法"><code>RegularExpressionAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(const String&amp; value) const override</code></pre>
+<p>判断文本是否匹配模式。</p>
+<ul><li>参数 <code>value</code>：待校验文本。</li><li>返回：匹配时为 true；空串<strong>直接返回 true</strong>（视为"未填写"，交给必填校验处理）。</li><li>说明：语义与 .NET 一致：空值不参与格式校验，因此本特性无法表达"必须非空且匹配"， 该组合需与 <code>RequiredAttribute</code> 联合使用。 是否要求整串匹配取决于模式本身（请自行使用 ^ 与 $ 锚定）。</li></ul>
+<h4 id="regularexpressionattributetypename方法"><code>RegularExpressionAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept override</code></pre>
+<p>返回特性名 <code>"RegularExpressionAttribute"</code>。</p>
+<ul><li>返回：固定的 ASCII 字面量。</li></ul>
+<h4 id="compareattribute类型"><code>CompareAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">class CompareAttribute final : public ValidationAttribute {</code></pre>
+<p>类型 <code>CompareAttribute</code>：职责与用法见下列公开成员。</p>
+<h4 id="compareattributevalidationattributeisvalid别名"><code>CompareAttribute::ValidationAttribute::IsValid</code>（别名）</h4>
+<pre><code class="language-cpp">using ValidationAttribute::IsValid</code></pre>
+<p>别名 <code>ValidationAttribute::IsValid</code>：等价于声明中的目标类型。</p>
+<h4 id="compareattributecompareattribute方法"><code>CompareAttribute::CompareAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CompareAttribute(const String&amp; otherName) : otherDisplayName(otherName)</code></pre>
+<p>构造相等性校验，记录被比较字段的名称。</p>
+<ul><li>参数 <code>otherName</code>：另一个字段的名称，只作展示用途，不参与比较。</li></ul>
+<h4 id="compareattributeisvalid方法"><code>CompareAttribute::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid(const String&amp; value, const String&amp; other) const</code></pre>
+<p>两个值是否一致（由调用方提供另一个值）</p>
+<ul><li>参数 <code>value</code>：当前字段的值。</li><li>参数 <code>other</code>：与之比较的另一个值，需调用方自行取出后传入。</li><li>返回：两串完全相同（区分大小写、逐字节比较）时为 true。</li><li>说明：这是<strong>非虚的重载</strong>，基类的单参数 <code>IsValid</code> 仍是默认放行 true， 因此 <code>TryValidate</code> / <code>Validate</code> 对 CompareAttribute 恒成功； 必须显式调用这个双参数版本才能得到真实结果。</li></ul>
+<h4 id="compareattributeotherdisplayname方法"><code>CompareAttribute::OtherDisplayName</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; OtherDisplayName() const noexcept</code></pre>
+<p>取被比较字段的显示名。</p>
+<ul><li>返回：构造时传入的名称引用；可用于生成"两次输入不一致"的提示。</li></ul>
+<h4 id="compareattributetypename方法"><code>CompareAttribute::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* TypeName() const noexcept override</code></pre>
+<p>返回特性名 <code>"CompareAttribute"</code>。</p>
+<ul><li>返回：固定的 ASCII 字面量。</li></ul>
+<h4 id="validator类型"><code>Validator</code>（类型）</h4>
+<pre><code class="language-cpp">class Validator {</code></pre>
+<p>类型 <code>Validator</code>：职责与用法见下列公开成员。</p>
+<h4 id="validatortryvalidatevalue方法"><code>Validator::TryValidateValue</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryValidateValue( const String&amp; value, const Collections::List&lt;ValidationAttribute*&gt;&amp; attributes, const ValidationContext&amp; context, Collections::List&lt;ValidationResult&gt;&amp; results)</code></pre>
+<p>依次运行所有特性；任一失败就把结果追加到 results</p>
+<ul><li>参数 <code>value</code>：待校验文本，会被原样传给每个特性。</li><li>参数 <code>attributes</code>：特性指针列表；其中的 nullptr 元素被跳过，空列表视为全部通过。</li><li>参数 <code>context</code>：校验上下文，所有特性共用同一份显示名与成员路径。</li><li>参数 <code>results</code>：输出：追加（不覆盖）所有失败结果；调用方通常传入空列表以收集全部问题。</li><li>返回：全部特性都通过（或列表为空）时为 true；只要有一条失败即为 false。</li><li>说明：采用"跑完全部特性"的策略而非短路，便于一次给出所有错误； 复杂度为 O(特性数 × 单次校验开销)，不发生活跃的堆分配（结果除外）。 本类方法均为静态且无共享状态，天然可重入，但传入的 不可与其他线程共享。</li></ul>
+<h4 id="validatortryvalidatevalue方法"><code>Validator::TryValidateValue</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryValidateValue( Int64 value, const Collections::List&lt;ValidationAttribute*&gt;&amp; attributes, const ValidationContext&amp; context, Collections::List&lt;ValidationResult&gt;&amp; results)</code></pre>
+<p>依次用所有特性校验整数，并把失败结果追加到 results。</p>
+<ul><li>参数 <code>value</code>：待校验整数。</li><li>参数 <code>attributes</code>：特性指针列表；nullptr 元素被跳过。</li><li>参数 <code>context</code>：校验上下文。</li><li>参数 <code>results</code>：输出：追加所有失败结果，不清空原内容。</li><li>返回：全部通过时为 true。</li><li>说明：与字符串重载同策略（不短路、跳过空指针）；适合校验 ID、数量这类数值字段。</li></ul>
+<h4 id="validatorvalidatevalue方法"><code>Validator::ValidateValue</code>（方法）</h4>
+<pre><code class="language-cpp">static void ValidateValue(const String&amp; value, const Collections::List&lt;ValidationAttribute*&gt;&amp; attributes, const ValidationContext&amp; context)</code></pre>
+<p>失败时抛 ValidationException</p>
+<ul><li>参数 <code>value</code>：待校验文本。</li><li>参数 <code>attributes</code>：特性指针列表；nullptr 元素被跳过。</li><li>参数 <code>context</code>：校验上下文。</li><li>说明：异常消息取第一条失败文案，全部失败结果通过 <code>ValidationException::Results()</code> 一并带出； 若列表为空却判定失败（如特性返回 false 但未生成结果），消息退化为 "Validation failed"。 另有整数版本可按需补充；当前只提供文本入口。</li></ul>
+<h2 id="asl-componentmodel-serviceproviderh">ASL/ComponentModel/ServiceProvider.h</h2>
+<h4 id="serviceprovider类型"><code>ServiceProvider</code>（类型）</h4>
+<pre><code class="language-cpp">class ServiceProvider final {</code></pre>
+<p>轻量异构服务容器。</p>
+<h4 id="serviceprovidertypeid别名"><code>ServiceProvider::TypeId</code>（别名）</h4>
+<pre><code class="language-cpp">using TypeId = UInt64</code></pre>
+<p>服务类型标识。</p>
+<h4 id="serviceproviderfactory别名"><code>ServiceProvider::Factory</code>（别名）</h4>
+<pre><code class="language-cpp">using Factory = std::function&lt;void*(ServiceProvider&amp;)&gt;</code></pre>
+<p>工厂签名：接收当前容器以便解析依赖，返回新建对象裸指针。</p>
+<h4 id="serviceproviderdeleter别名"><code>ServiceProvider::Deleter</code>（别名）</h4>
+<pre><code class="language-cpp">using Deleter = void (*)(void*)</code></pre>
+<p>对象释放器（与具体类型配对）。</p>
+<h4 id="serviceproviderserviceprovider方法"><code>ServiceProvider::ServiceProvider</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceProvider()</code></pre>
+<p>构造 <code>ServiceProvider</code>：按参数初始化实例。</p>
+<h4 id="serviceproviderserviceprovider方法"><code>ServiceProvider::ServiceProvider</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ServiceProvider(ServiceProvider* parent) noexcept : parent_(parent)</code></pre>
+<p>构造子容器；解析失败时回落到 parent。</p>
+<h4 id="serviceproviderserviceprovider方法"><code>ServiceProvider::ServiceProvider</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceProvider(const ServiceProvider&amp;)</code></pre>
+<p>构造 <code>ServiceProvider</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ServiceProvider&amp;</code>。</li></ul>
+<h4 id="serviceprovideroperator方法"><code>ServiceProvider::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceProvider&amp; operator=(const ServiceProvider&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ServiceProvider&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="serviceproviderserviceprovider方法"><code>ServiceProvider::ServiceProvider</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceProvider(ServiceProvider&amp;&amp;)</code></pre>
+<p>构造 <code>ServiceProvider</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>ServiceProvider&amp;&amp;</code>。</li></ul>
+<h4 id="serviceprovideroperator方法"><code>ServiceProvider::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceProvider&amp; operator=(ServiceProvider&amp;&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>ServiceProvider&amp;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="serviceprovidertypeof方法"><code>ServiceProvider::TypeOf</code>（方法）</h4>
+<pre><code class="language-cpp">static TypeId TypeOf() noexcept</code></pre>
+<p>获取类型 T 的稳定标识（无 RTTI）。</p>
+<h4 id="serviceproviderserviceprovider方法"><code>ServiceProvider::~ServiceProvider</code>（方法）</h4>
+<pre><code class="language-cpp">~ServiceProvider()</code></pre>
+<p>析构时释放所有由容器分配的对象。</p>
+<h4 id="serviceproviderregistersingleton方法"><code>ServiceProvider::RegisterSingleton</code>（方法）</h4>
+<pre><code class="language-cpp">bool RegisterSingleton(StringView name, Args&amp;&amp;... args)</code></pre>
+<p>注册单例；参数在首次解析时用于构造 T。</p>
+<h4 id="serviceproviderregisterfactory方法"><code>ServiceProvider::RegisterFactory</code>（方法）</h4>
+<pre><code class="language-cpp">bool RegisterFactory(StringView name, TFactory&amp;&amp; factory, bool singleton = true)</code></pre>
+<p>注册工厂；工厂返回的对象由容器接管。</p>
+<ul><li>参数 <code>singleton</code>：true 为单例（只构造一次），false 为瞬态。</li></ul>
+<h4 id="serviceproviderregisterinstance方法"><code>ServiceProvider::RegisterInstance</code>（方法）</h4>
+<pre><code class="language-cpp">bool RegisterInstance(StringView name, T* instance)</code></pre>
+<p>注册外部实例（借用语义，容器不释放）。</p>
+<h4 id="serviceproviderresolve方法"><code>ServiceProvider::Resolve</code>（方法）</h4>
+<pre><code class="language-cpp">T* Resolve(StringView name)</code></pre>
+<p>解析服务；失败返回 nullptr（含循环依赖）。</p>
+<h4 id="serviceprovidertryresolve方法"><code>ServiceProvider::TryResolve</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryResolve(StringView name, T*&amp; out)</code></pre>
+<p>安全解析：成功写入 out 并返回 true。</p>
+<h4 id="serviceprovidercontains方法"><code>ServiceProvider::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(StringView name) const</code></pre>
+<p>是否已注册（含父容器）。</p>
+<h4 id="serviceprovidercount方法"><code>ServiceProvider::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>本容器的注册数（不含父容器）。</p>
+<h4 id="serviceproviderparent方法"><code>ServiceProvider::Parent</code>（方法）</h4>
+<pre><code class="language-cpp">ServiceProvider* Parent() const noexcept</code></pre>
+<p>父容器指针（可为空）。</p>
+<h4 id="serviceproviderclear方法"><code>ServiceProvider::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空所有注册并释放容器分配的对象。</p>
+<h2 id="asl-componentmodel-typedescriptorh">ASL/ComponentModel/TypeDescriptor.h</h2>
+<h4 id="propertydescriptor类型"><code>PropertyDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">class PropertyDescriptor {</code></pre>
+<p>类型 <code>PropertyDescriptor</code>：职责与用法见下列公开成员。</p>
+<h4 id="propertydescriptorpropertydescriptor方法"><code>PropertyDescriptor::PropertyDescriptor</code>（方法）</h4>
+<pre><code class="language-cpp">PropertyDescriptor()</code></pre>
+<p>提供 <code>PropertyDescriptor</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorpropertydescriptor方法"><code>PropertyDescriptor::PropertyDescriptor</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PropertyDescriptor(const Reflection::FieldInfo&amp; fieldInfo) noexcept : field(&amp;fieldInfo)</code></pre>
+<p>提供 <code>PropertyDescriptor</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>fieldInfo</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorisvalid方法"><code>PropertyDescriptor::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断 <code>IsValid</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="propertydescriptorname方法"><code>PropertyDescriptor::Name</code>（方法）</h4>
+<pre><code class="language-cpp">const char* Name() const noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptordisplayname方法"><code>PropertyDescriptor::DisplayName</code>（方法）</h4>
+<pre><code class="language-cpp">const char* DisplayName() const noexcept</code></pre>
+<p>对应 PropertyDescriptor.DisplayName（这里与 Name 相同）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorpropertytypename方法"><code>PropertyDescriptor::PropertyTypeName</code>（方法）</h4>
+<pre><code class="language-cpp">std::string_view PropertyTypeName() const noexcept</code></pre>
+<p>提供 <code>PropertyTypeName</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorkind方法"><code>PropertyDescriptor::Kind</code>（方法）</h4>
+<pre><code class="language-cpp">Reflection::FieldKind Kind() const noexcept</code></pre>
+<p>提供 <code>Kind</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorisreadonly方法"><code>PropertyDescriptor::IsReadOnly</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsReadOnly() const noexcept</code></pre>
+<p>判断 <code>IsReadOnly</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="propertydescriptorgetvalue方法"><code>PropertyDescriptor::GetValue</code>（方法）</h4>
+<pre><code class="language-cpp">String GetValue(const void* instance) const</code></pre>
+<p>以文本形式读取字段值</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="propertydescriptorsetvalue方法"><code>PropertyDescriptor::SetValue</code>（方法）</h4>
+<pre><code class="language-cpp">bool SetValue(void* instance, const String&amp; text) const</code></pre>
+<p>以文本形式写回字段值；失败返回 false</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="propertydescriptorsizeinbytes方法"><code>PropertyDescriptor::SizeInBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SizeInBytes() const noexcept</code></pre>
+<p>返回 <code>SizeInBytes</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="propertydescriptorcollection类型"><code>PropertyDescriptorCollection</code>（类型）</h4>
+<pre><code class="language-cpp">class PropertyDescriptorCollection {</code></pre>
+<p>类型 <code>PropertyDescriptorCollection</code>：职责与用法见下列公开成员。</p>
+<h4 id="propertydescriptorcollectionpropertydescriptorcollection方法"><code>PropertyDescriptorCollection::PropertyDescriptorCollection</code>（方法）</h4>
+<pre><code class="language-cpp">PropertyDescriptorCollection()</code></pre>
+<p>提供 <code>PropertyDescriptorCollection</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorcollectionadd方法"><code>PropertyDescriptorCollection::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const PropertyDescriptor&amp; descriptor)</code></pre>
+<p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p>
+<ul><li>参数 <code>descriptor</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorcollectioncount方法"><code>PropertyDescriptorCollection::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="propertydescriptorcollectionisempty方法"><code>PropertyDescriptorCollection::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="propertydescriptorcollectionoperator方法"><code>PropertyDescriptorCollection::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PropertyDescriptor&amp; operator[](SizeType index)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="propertydescriptorcollectionoperator方法"><code>PropertyDescriptorCollection::operator</code>（方法）</h4>
+<pre><code class="language-cpp">const PropertyDescriptor&amp; operator[](SizeType index) const</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="propertydescriptorcollectionfind方法"><code>PropertyDescriptorCollection::Find</code>（方法）</h4>
+<pre><code class="language-cpp">PropertyDescriptor* Find(const String&amp; name)</code></pre>
+<p>提供 <code>Find</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="propertydescriptorcollectionfind方法"><code>PropertyDescriptorCollection::Find</code>（方法）</h4>
+<pre><code class="language-cpp">const PropertyDescriptor* Find(const String&amp; name) const</code></pre>
+<p>提供 <code>Find</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="propertydescriptorcollectionindexof方法"><code>PropertyDescriptorCollection::IndexOf</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType IndexOf(const String&amp; name) const</code></pre>
+<p>提供 <code>IndexOf</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorcollectionbegin方法"><code>PropertyDescriptorCollection::Begin</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;PropertyDescriptor&gt;::Iterator Begin() noexcept</code></pre>
+<p>提供 <code>Begin</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="propertydescriptorcollectionend方法"><code>PropertyDescriptorCollection::End</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;PropertyDescriptor&gt;::Iterator End() noexcept</code></pre>
+<p>提供 <code>End</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeconverter类型"><code>TypeConverter</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeConverter {</code></pre>
+<p>类型 <code>TypeConverter</code>：职责与用法见下列公开成员。</p>
+<h4 id="typeconvertertypeconverter方法"><code>TypeConverter::TypeConverter</code>（方法）</h4>
+<pre><code class="language-cpp">TypeConverter()</code></pre>
+<p>提供 <code>TypeConverter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeconvertertypeconverter方法"><code>TypeConverter::~TypeConverter</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~TypeConverter()</code></pre>
+<p>提供 <code>~TypeConverter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeconvertercanconvertfromtext方法"><code>TypeConverter::CanConvertFromText</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool CanConvertFromText() const noexcept</code></pre>
+<p>判断当前对象能否执行 <code>CanConvertFromText</code> 描述的操作。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="typeconvertercanconverttotext方法"><code>TypeConverter::CanConvertToText</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool CanConvertToText() const noexcept</code></pre>
+<p>判断当前对象能否执行 <code>CanConvertToText</code> 描述的操作。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="typeconverterconverttotext方法"><code>TypeConverter::ConvertToText</code>（方法）</h4>
+<pre><code class="language-cpp">virtual String ConvertToText(const void* instance) const</code></pre>
+<p>提供 <code>ConvertToText</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typeconverterconvertfromtext方法"><code>TypeConverter::ConvertFromText</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool ConvertFromText(const String&amp; text, void* instance) const</code></pre>
+<p>提供 <code>ConvertFromText</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typedescriptor类型"><code>TypeDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeDescriptor {</code></pre>
+<p>类型 <code>TypeDescriptor</code>：职责与用法见下列公开成员。</p>
+<h4 id="typedescriptorgetproperties方法"><code>TypeDescriptor::GetProperties</code>（方法）</h4>
+<pre><code class="language-cpp">static PropertyDescriptorCollection GetProperties()</code></pre>
+<p>按类型取属性集合（依赖已登记的反射信息）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="typedescriptorgetproperties方法"><code>TypeDescriptor::GetProperties</code>（方法）</h4>
+<pre><code class="language-cpp">static PropertyDescriptorCollection GetProperties( const Reflection::TypeInfo&amp; typeInfo)</code></pre>
+<p>函数 <code>GetProperties</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>typeInfo</code>：输入参数 <code>typeInfo</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="typedescriptorgetclassname方法"><code>TypeDescriptor::GetClassName</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetClassName()</code></pre>
+<p>获取 <code>GetClassName</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="typedescriptorgetproperty方法"><code>TypeDescriptor::GetProperty</code>（方法）</h4>
+<pre><code class="language-cpp">static PropertyDescriptor GetProperty(const String&amp; name)</code></pre>
+<p>对应 TypeDescriptor.GetProperties(instance)[name]</p>
+<ul><li>参数 <code>name</code>：名称标识。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="typedescriptordescribe方法"><code>TypeDescriptor::Describe</code>（方法）</h4>
+<pre><code class="language-cpp">static String Describe(const T&amp; instance)</code></pre>
+<p>把已登记类型的实例转成 "Type { A=1, B=2 }"</p>
+<ul><li>参数 <code>instance</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="typedescriptorgetpropertynames方法"><code>TypeDescriptor::GetPropertyNames</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;String&gt; GetPropertyNames()</code></pre>
+<p>列出属性名（对应 TypeDescriptor.GetProperties 的 Keys）</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

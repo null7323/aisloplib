@@ -1,0 +1,5228 @@
+# ASL API 参考 · Serialization
+
+> 本页由 `tools/ApiDocGen.py` 从源码 XML 注释自动生成，请勿手工编辑。
+
+| 指标 | 数量 |
+|---|---:|
+| 头文件 | 13 |
+| 类型 / 别名 | 53 |
+| 方法 / 函数 | 408 |
+| 字段 | 56 |
+| 枚举值 | 32 |
+| 符号总数 | 549 |
+| 已文档化 | 549 |
+
+## 头文件
+
+- `ASL/Serialization/Json.h`
+- `ASL/Serialization/JsonConverter.h`
+- `ASL/Serialization/JsonDocument.h`
+- `ASL/Serialization/JsonPatch.h`
+- `ASL/Serialization/JsonPathLite.h`
+- `ASL/Serialization/JsonSchema.h`
+- `ASL/Serialization/JsonSerializer.h`
+- `ASL/Serialization/Protobuf.h`
+- `ASL/Serialization/Serialization.h`
+- `ASL/Serialization/Utf8JsonReader.h`
+- `ASL/Serialization/Utf8JsonWriter.h`
+- `ASL/Serialization/Json/JsonCanonical.h`
+- `ASL/Serialization/Json/JsonNode.h`
+
+## ASL/Serialization/Json.h
+
+#### `JsonType`（类型）
+
+```cpp
+enum class JsonType : UInt8 {
+```
+
+类型 `JsonType`：职责与用法见下列公开成员。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 0
+```
+
+枚举值 `Null`。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 1
+```
+
+枚举值 `Boolean`。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 2
+```
+
+枚举值 `Number`。
+
+#### `String`（枚举值）
+
+```cpp
+String = 3
+```
+
+枚举值 `String`。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 4
+```
+
+枚举值 `Array`。
+
+#### `Object`（枚举值）
+
+```cpp
+Object = 5
+```
+
+枚举值 `Object`。
+
+#### `JsonValue`（类型）
+
+```cpp
+class JsonValue final {
+```
+
+类型 `JsonValue`：职责与用法见下列公开成员。
+
+#### `JsonValue::Member`（别名）
+
+```cpp
+using Member = Pair<String, JsonValue>
+```
+
+别名 `Member`：等价于声明中的目标类型。
+
+#### `JsonValue::ArrayStorage`（别名）
+
+```cpp
+using ArrayStorage = Collections::List<JsonValue>
+```
+
+别名 `ArrayStorage`：等价于声明中的目标类型。
+
+#### `JsonValue::ObjectStorage`（别名）
+
+```cpp
+using ObjectStorage = Collections::List<Member>
+```
+
+别名 `ObjectStorage`：等价于声明中的目标类型。
+
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue() noexcept : type(JsonType::Null) , booleanValue(false) , isIntegerValue(false) , isUnsignedValue(false) , integerBits(0) , numberValue(0.0) , arrayStorage(nullptr) , objectStorage(nullptr)
+```
+
+默认构造为 JSON null，所有容器指针为空。
+
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(std::nullptr_t) noexcept : JsonValue()
+```
+
+由 `nullptr` 构造 JSON null，语义同默认构造。
+
+- 参数 `nullptr_t`：仅用于选择此重载的标签参数，无实际取值。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(bool value) noexcept : JsonValue()
+```
+
+由布尔值构造 JSON boolean。
+
+- 参数 `value`：写入的布尔值，对应文本 `true` / `false`。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(Int64 value) noexcept : JsonValue()
+```
+
+由 64 位有符号整数构造 JSON number，按整数位模式保存以避免 double 精度损失。
+
+- 参数 `value`：任意 `Int64`；同时填充浮点视图供 `AsNumber` 使用。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(Int32 value) noexcept : JsonValue(static_cast<Int64>(value))
+```
+
+由 32 位有符号整数构造，委托给 `Int64` 重载。
+
+- 参数 `value`：任意 `Int32`，按整数形式保存。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(UInt32 value) noexcept : JsonValue(static_cast<Int64>(value))
+```
+
+由 32 位无符号整数构造，委托给 `Int64` 重载（值恒非负，安全）。
+
+- 参数 `value`：任意 `UInt32`，按有符号整数形式保存。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(UInt64 value) noexcept : JsonValue()
+```
+
+由 64 位无符号整数构造，保留完整 64 位精度，输出时不经过 double。
+
+- 参数 `value`：任意 `UInt64`；超过 `2^63-1` 时按无符号形式输出。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(double value) noexcept : JsonValue()
+```
+
+由双精度浮点构造 JSON number，以浮点视图保存。
+
+- 参数 `value`：任意 `double`；NaN 与无穷在写出时转为 `null`。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(float value) noexcept : JsonValue(static_cast<double>(value))
+```
+
+由单精度浮点构造，提升为 `double` 后委托给对应重载。
+
+- 参数 `value`：任意 `float`。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(const char* value) : JsonValue()
+```
+
+由 C 字符串构造 JSON string。
+
+- 参数 `value`：以 NUL 结尾的文本，不可为 null；按内容复制。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(const String& value) : JsonValue()
+```
+
+由 `String` 构造 JSON string。
+
+- 参数 `value`：任意字符串，按值复制。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(String&& value) : JsonValue()
+```
+
+由 `String` 右值构造 JSON string（窃取缓冲区）。
+
+- 参数 `value`：右值字符串；构造后其内容被移走。
+- 说明：解析器每读到一个字符串都会就地构造 JsonValue，走 const& 版本会为每个 键和每个字符串值多付一次分配 + 拷贝。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(const JsonValue& other) : JsonValue()
+```
+
+深拷贝构造，数组与对象容器逐份复制而不共享。
+
+- 参数 `other`：被拷贝的源值。
+#### `JsonValue::JsonValue`（方法）
+
+```cpp
+JsonValue(JsonValue&& other) noexcept : type(other.type) , booleanValue(other.booleanValue) , isIntegerValue(other.isIntegerValue) , isUnsignedValue(other.isUnsignedValue) , integerBits(other.integerBits) , numberValue(other.numberValue) , stringValue(std::move(other.stringValue)) , arrayStorage(...
+```
+
+移动构造，窃取源值的容器并将源值置为 null。
+
+- 参数 `other`：源值；构造后其类型为 Null、容器指针为空。
+#### `JsonValue::operator`（方法）
+
+```cpp
+JsonValue& operator=(const JsonValue& other)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `other`：输入参数 `other`。
+- 返回：操作结果。
+#### `JsonValue::operator`（方法）
+
+```cpp
+JsonValue& operator=(JsonValue&& other) noexcept
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `other`：输入参数 `other`。
+- 返回：操作结果。
+#### `JsonValue::~JsonValue`（方法）
+
+```cpp
+~JsonValue()
+```
+
+析构时释放持有的数组与对象容器。
+
+#### `JsonValue::MakeArray`（方法）
+
+```cpp
+static JsonValue MakeArray()
+```
+
+创建空的 JSON 数组。
+
+- 返回：类型为 Array、元素列表为空的新值。
+#### `JsonValue::MakeObject`（方法）
+
+```cpp
+static JsonValue MakeObject()
+```
+
+创建空的 JSON 对象。
+
+- 返回：类型为 Object、成员列表为空的新值。
+#### `JsonValue::Type`（方法）
+
+```cpp
+JsonType Type() const noexcept
+```
+
+返回当前值的 JSON 类型标签。
+
+- 返回：对应的 `JsonType` 枚举值。
+#### `JsonValue::TypeName`（方法）
+
+```cpp
+const char* TypeName() const noexcept
+```
+
+返回类型的英文名称，便于日志与诊断。
+
+- 返回：静态字符串 null/boolean/number/string/array/object；未知类型返回 unknown。
+#### `JsonValue::IsNull`（方法）
+
+```cpp
+bool IsNull() const noexcept
+```
+
+判断当前值是否为 JSON null。
+
+- 返回：类型为 Null 时 true。
+#### `JsonValue::IsBoolean`（方法）
+
+```cpp
+bool IsBoolean() const noexcept
+```
+
+判断当前值是否为 JSON boolean。
+
+- 返回：类型为 Boolean 时 true。
+#### `JsonValue::IsNumber`（方法）
+
+```cpp
+bool IsNumber() const noexcept
+```
+
+判断当前值是否为 JSON number（整数或浮点）。
+
+- 返回：类型为 Number 时 true。
+#### `JsonValue::IsString`（方法）
+
+```cpp
+bool IsString() const noexcept
+```
+
+判断当前值是否为 JSON string。
+
+- 返回：类型为 String 时 true。
+#### `JsonValue::IsArray`（方法）
+
+```cpp
+bool IsArray() const noexcept
+```
+
+判断当前值是否为 JSON array。
+
+- 返回：类型为 Array 时 true。
+#### `JsonValue::IsObject`（方法）
+
+```cpp
+bool IsObject() const noexcept
+```
+
+判断当前值是否为 JSON object。
+
+- 返回：类型为 Object 时 true。
+#### `JsonValue::IsIntegerValue`（方法）
+
+```cpp
+bool IsIntegerValue() const noexcept
+```
+
+数值是否以整数位型保存（JSON 解析时区分 int / double）
+
+- 返回：整数形式为 true；浮点形式（含小数或指数）为 false。
+#### `JsonValue::IsUnsignedValue`（方法）
+
+```cpp
+bool IsUnsignedValue() const noexcept
+```
+
+整数是否以无符号形式保存（UInt64 全精度路径）
+
+- 返回：无符号整数为 true，此时输出与取值都按 UInt64 口径。
+#### `JsonValue::AsBoolean`（方法）
+
+```cpp
+bool AsBoolean(bool fallback = false) const noexcept
+```
+
+取布尔值，类型不符时返回调用方给定的默认值。
+
+- 参数 `fallback`：类型不是 Boolean 时的返回值，默认 false。
+- 返回：Boolean 类型的实际值，否则为 `fallback`。
+#### `JsonValue::AsInteger`（方法）
+
+```cpp
+Int64 AsInteger(Int64 fallback = 0) const noexcept
+```
+
+取 64 位有符号整数，类型不符时返回默认值。
+
+- 参数 `fallback`：类型不是 Number 时的返回值，默认 0。
+- 返回：整数形式按位模式转 `Int64`，浮点形式向零截断；非 Number 返回 `fallback`。
+#### `JsonValue::AsUnsignedInteger`（方法）
+
+```cpp
+UInt64 AsUnsignedInteger(UInt64 fallback = 0) const noexcept
+```
+
+取 64 位无符号整数，保留完整的 UInt64 精度路径。
+
+- 参数 `fallback`：类型不是 Number 时的返回值，默认 0。
+- 返回：整数形式返回原始位模式，浮点形式转 `UInt64`；非 Number 返回 `fallback`。
+#### `JsonValue::AsNumber`（方法）
+
+```cpp
+double AsNumber(double fallback = 0.0) const noexcept
+```
+
+取双精度浮点视图，便于无差别地读取数值。
+
+- 参数 `fallback`：类型不是 Number 时的返回值，默认 0.0。
+- 返回：按 `isUnsignedValue` 分别走 UInt64 / Int64 路径；两种路径都只可能在超过 double 尾数精度（2 53 ）时失真，不会翻符号。
+#### `JsonValue::AsString`（方法）
+
+```cpp
+String AsString(const String& fallback = String()) const
+```
+
+取字符串值，类型不符时返回默认值。
+
+- 参数 `fallback`：类型不是 String 时的返回值，默认为空串。
+- 返回：String 类型的文本内容，否则为 `fallback`。
+#### `JsonValue::StringValue`（方法）
+
+```cpp
+const String& StringValue() const noexcept
+```
+
+直接返回内部字符串的引用，不做类型检查。
+
+- 返回：内部 `String` 的常量引用；非 String 类型时为空串。
+#### `JsonValue::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+返回数组元素数或对象成员数。
+
+- 返回：Array/Object 的条目数；其他类型或空容器返回 0。
+#### `JsonValue::Add`（方法）
+
+```cpp
+JsonValue& Add(const JsonValue& value)
+```
+
+向数组末尾追加元素；当前非数组时先清空并转为数组。
+
+- 参数 `value`：待追加的值，按拷贝写入。
+- 返回：新追加元素的引用，可继续就地修改。
+#### `JsonValue::Add`（方法）
+
+```cpp
+JsonValue& Add(JsonValue&& value)
+```
+
+向数组末尾追加元素（移动版）：窃取整棵子树，不深拷贝。
+
+- 参数 `value`：右值；移动后变为 null。
+- 返回：新追加元素的引用，可继续就地修改。
+- 说明：解析器的写法是「在局部 JsonValue 里构造好再塞进容器」，走 const& 版本 会把已经构造完成的值整棵复制一遍（字符串重新分配、子数组逐元素复制， 嵌套时是平方级开销）。
+#### `JsonValue::operator`（方法）
+
+```cpp
+JsonValue& operator[](SizeType index)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `index`：输入参数 `index`。
+- 返回：操作结果。
+#### `JsonValue::operator`（方法）
+
+```cpp
+const JsonValue& operator[](SizeType index) const
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `index`：输入参数 `index`。
+- 返回：操作结果。
+#### `JsonValue::Items`（方法）
+
+```cpp
+const ArrayStorage& Items() const
+```
+
+返回数组元素的只读视图。
+
+- 返回：Array 的元素列表常量引用；非数组或空容器时返回静态空列表。
+#### `JsonValue::Find`（方法）
+
+```cpp
+const JsonValue* Find(const char* key) const
+```
+
+按键线性查找对象成员。
+
+- 参数 `key`：以 NUL 结尾的键名，可为 null（返回 nullptr）。
+- 返回：命中时返回值的指针，否则返回 nullptr；非 Object 类型同样返回 nullptr。
+- 说明：对象以有序数组存储，查找复杂度 O(成员数)，换来键的原始插入顺序。
+#### `JsonValue::Contains`（方法）
+
+```cpp
+bool Contains(const char* key) const
+```
+
+判断对象是否含有指定键。
+
+- 参数 `key`：以 NUL 结尾的键名，可为 null。
+- 返回：找到该键时为 true；非 Object、null 键或键不存在时为 false。
+#### `JsonValue::Contains`（方法）
+
+```cpp
+bool Contains(const String& key) const
+```
+
+判断对象是否含有指定键（`String` 版，零拷贝）。
+
+- 参数 `key`：键名，按内容比较。
+- 返回：找到该键时为 true；非 Object 或键不存在时为 false。
+#### `JsonValue::Get`（方法）
+
+```cpp
+JsonValue Get(const char* key) const
+```
+
+取成员；不存在时返回 null 值
+
+- 参数 `key`：以 NUL 结尾的键名，可为 null。
+- 返回：命中时返回值的拷贝，未找到或非 Object 时返回 JSON null。
+#### `JsonValue::Set`（方法）
+
+```cpp
+void Set(const String& key, const JsonValue& value)
+```
+
+设置成员（已存在则覆盖，保持原有顺序）
+
+- 参数 `key`：成员名；当前非 Object 时会先清空并转为对象。
+- 参数 `value`：写入的值，按拷贝保存。
+#### `JsonValue::Set`（方法）
+
+```cpp
+void Set(const String& key, JsonValue&& value)
+```
+
+设置成员（移动版）：已存在则覆盖，保持原有顺序。
+
+- 参数 `key`：成员名。
+- 参数 `value`：右值；移动后变为 null。
+#### `JsonValue::Set`（方法）
+
+```cpp
+void Set(const char* key, JsonValue&& value)
+```
+
+设置成员（C 字符串键 + 右值），语义同 `Set(const String&, JsonValue&&)`。
+
+- 参数 `key`：以 NUL 结尾的键名，不可为 null。
+- 参数 `value`：右值；移动后变为 null。
+- 说明：必须单独给出：否则 `obj.Set("k", JsonValue(...))` 在 `Set(const char*, const JsonValue&)` 与 `Set(const String&, JsonValue&&)` 之间二义（字面量转 String 与 右值绑定各占一项，代价相同）。
+#### `JsonValue::Set`（方法）
+
+```cpp
+void Set(const char* key, const JsonValue& value)
+```
+
+以 C 字符串为键设置成员，语义同 `Set(const String&, ...)`。
+
+- 参数 `key`：以 NUL 结尾的键名，不可为 null。
+- 参数 `value`：写入的值，按拷贝保存。
+#### `JsonValue::Remove`（方法）
+
+```cpp
+bool Remove(const char* key)
+```
+
+按键删除对象成员。
+
+- 参数 `key`：以 NUL 结尾的待删键名，可为 null。
+- 返回：删除成功为 true；非 Object、null 键或键不存在时为 false。
+#### `JsonValue::Members`（方法）
+
+```cpp
+const ObjectStorage& Members() const
+```
+
+对象的成员列表（键按插入顺序）
+
+- 返回：Object 的成员常量引用；非 Object 或空容器时返回静态空列表。
+#### `JsonValue::ToText`（方法）
+
+```cpp
+String ToText(bool pretty = false, int indentWidth = 2) const
+```
+
+把当前值序列化为 JSON 文本。
+
+- 参数 `pretty`：为 true 时按缩进美化输出，false 为紧凑形式。
+- 参数 `indentWidth`：每级缩进的空格数，仅 `pretty` 为 true 时生效，默认 2。
+- 返回：JSON 文本；NaN/Infinity 写为 null，浮点用 %.17g 保证可无损往返。
+#### `JsonValue::TryParse`（方法）
+
+```cpp
+static bool TryParse(const char* text, JsonValue& output, String* errorMessage = nullptr, bool allowDuplicateProperties = true)
+```
+
+按 JSON 语法解析文本，失败不抛异常。
+
+- 参数 `text`：以 NUL 结尾的 JSON 文本，可为 null（解析失败）。
+- 参数 `output`：输出：成功时写入解析结果，失败时保持不变。
+- 参数 `errorMessage`：可选：失败时写入含字符偏移量的错误描述。
+- 参数 `allowDuplicateProperties`：为 true 允许重复键（后者覆盖前者），为 false 时重复键导致解析失败。
+- 返回：解析成功为 true；语法错误、嵌套过深或严格模式下的重复键为 false。
+- 说明：手写递归下降，深度上限 256 防止栈溢出；不读系统时区与区域设置。
+#### `JsonValue::TryParse`（方法）
+
+```cpp
+static bool TryParse(const String& text, JsonValue& output, String* errorMessage = nullptr, bool allowDuplicateProperties = true)
+```
+
+按 JSON 语法解析 `String`，语义同 C 字符串重载。
+
+- 参数 `text`：待解析文本；不要求 NUL 结尾，内部先拷入连续缓冲。
+- 参数 `output`：输出：成功时写入解析结果，失败时保持不变。
+- 参数 `errorMessage`：可选：失败时写入含偏移量的错误描述。
+- 参数 `allowDuplicateProperties`：为 true 允许重复键，为 false 时重复键视为错误。
+- 返回：解析成功为 true，否则为 false。
+#### `JsonParser`（类型）
+
+```cpp
+class JsonParser {
+```
+
+类型 `JsonParser`：职责与用法见下列公开成员。
+
+#### `JsonParser::JsonParser`（方法）
+
+```cpp
+explicit JsonParser(const char* text, bool allowDuplicates = true) noexcept : cursor(text) , begin(text) , depth(0) , allowDuplicateProperties(allowDuplicates)
+```
+
+用待解析文本构造解析器。
+
+- 参数 `text`：以 NUL 结尾的 JSON 文本，可为 null（`Run` 时失败）。
+- 参数 `allowDuplicates`：为 false 时对象中的重复键报错；默认 true 允许后者覆盖前者。
+#### `JsonParser::Run`（方法）
+
+```cpp
+bool Run(JsonValue& output)
+```
+
+执行解析，要求整个文本恰为一个 JSON 值且不含尾随字符。
+
+- 参数 `output`：输出：成功时写入解析结果，失败时不变。
+- 返回：解析成功为 true；null 输入、语法错误或尾随字符为 false。
+#### `JsonParser::Error`（方法）
+
+```cpp
+const String& Error() const noexcept
+```
+
+返回首个错误的描述（含字符偏移量）。
+
+- 返回：错误描述的常量引用；无错误时为空串。
+#### `TryParse`（方法）
+
+```cpp
+inline bool JsonValue::TryParse(const char* text, JsonValue& output, String* errorMessage, bool allowDuplicateProperties)
+```
+
+函数 `TryParse`：按参数完成对应操作。
+
+- 参数 `text`：输入参数 `text`。
+- 参数 `output`：输入参数 `output`。
+- 参数 `errorMessage`：输入参数 `errorMessage`。
+- 参数 `allowDuplicateProperties`：输入参数 `allowDuplicateProperties`。
+- 返回：操作结果。
+#### `TryParse`（方法）
+
+```cpp
+inline bool JsonValue::TryParse(const String& text, JsonValue& output, String* errorMessage, bool allowDuplicateProperties)
+```
+
+函数 `TryParse`：按参数完成对应操作。
+
+- 参数 `text`：输入参数 `text`。
+- 参数 `output`：输入参数 `output`。
+- 参数 `errorMessage`：输入参数 `errorMessage`。
+- 参数 `allowDuplicateProperties`：输入参数 `allowDuplicateProperties`。
+- 返回：操作结果。
+## ASL/Serialization/JsonConverter.h
+
+#### `ToJson`（方法）
+
+```cpp
+JsonValue ToJson(const T& object)
+```
+
+执行 `ToJson` 定义的操作；具体语义见实现。
+
+- 参数 `object`：其类型与用途由方法签名决定。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `FromJson`（方法）
+
+```cpp
+bool FromJson(const JsonValue& json, T& object)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `object`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter {
+```
+
+类型 `JsonConverter`：职责与用法见下列公开成员。
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = false
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<JsonValue> {
+```
+
+JsonValue 自身：直接透传
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const JsonValue& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, JsonValue& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<Time::DateTime> {
+```
+
+日期时间：ISO 8601 文本
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const Time::DateTime& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, Time::DateTime& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<Time::TimeSpan> {
+```
+
+时间间隔：".NET 风格" 文本（[-][d.]hh:mm:ss[.fffffff]）
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const Time::TimeSpan& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, Time::TimeSpan& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<Runtime::Guid> {
+```
+
+GUID：标准 "D" 格式文本
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const Runtime::Guid& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, Runtime::Guid& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<Collections::List<T>> {
+```
+
+顺序容器：JSON 数组
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const Collections::List<T>& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, Collections::List<T>& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<Collections::LinkedList<T>> {
+```
+
+类型 `JsonConverter`：职责与用法见下列公开成员。
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const Collections::LinkedList<T>& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, Collections::LinkedList<T>& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<Collections::Dictionary<String, T>> {
+```
+
+字符串键字典：JSON 对象
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const Collections::Dictionary<String, T>& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, Collections::Dictionary<String, T>& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonConverter`（类型）
+
+```cpp
+struct JsonConverter<Optional<T>> {
+```
+
+可空值：Null 或实际值
+
+#### `JsonConverter::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `JsonConverter::ToJson`（方法）
+
+```cpp
+static JsonValue ToJson(const Optional<T>& value)
+```
+
+提供 `ToJson` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonConverter::FromJson`（方法）
+
+```cpp
+static bool FromJson(const JsonValue& json, Optional<T>& value)
+```
+
+从输入构造或解析出 `FromJson` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TryParseTimeSpan`（方法）
+
+```cpp
+inline bool TryParseTimeSpan(const String& text, Time::TimeSpan& value)
+```
+
+解析 TimeSpan 文本：[-][d.]hh:mm:ss[.fffffff]
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FromJson`（方法）
+
+```cpp
+inline bool JsonConverter<Time::TimeSpan>::FromJson(const JsonValue& json, Time::TimeSpan& value)
+```
+
+函数 `FromJson`：按参数完成对应操作。
+
+- 参数 `json`：输入参数 `json`。
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `FieldCodec`（类型）
+
+```cpp
+struct FieldCodec<Time::DateTime> {
+```
+
+类型 `FieldCodec`：职责与用法见下列公开成员。
+
+#### `FieldCodec::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::IsJson`（字段）
+
+```cpp
+static constexpr bool IsJson = false
+```
+
+保存 `IsJson` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::Encode`（方法）
+
+```cpp
+static String Encode(const Time::DateTime& value)
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const String& text, Time::DateTime& value)
+```
+
+提供 `Decode` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec`（类型）
+
+```cpp
+struct FieldCodec<Time::TimeSpan> {
+```
+
+类型 `FieldCodec`：职责与用法见下列公开成员。
+
+#### `FieldCodec::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::IsJson`（字段）
+
+```cpp
+static constexpr bool IsJson = false
+```
+
+保存 `IsJson` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::Encode`（方法）
+
+```cpp
+static String Encode(const Time::TimeSpan& value)
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const String& text, Time::TimeSpan& value)
+```
+
+提供 `Decode` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec`（类型）
+
+```cpp
+struct FieldCodec<Runtime::Guid> {
+```
+
+类型 `FieldCodec`：职责与用法见下列公开成员。
+
+#### `FieldCodec::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::IsJson`（字段）
+
+```cpp
+static constexpr bool IsJson = false
+```
+
+保存 `IsJson` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::Encode`（方法）
+
+```cpp
+static String Encode(const Runtime::Guid& value)
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const String& text, Runtime::Guid& value)
+```
+
+提供 `Decode` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec`（类型）
+
+```cpp
+struct FieldCodec<Collections::List<T>> {
+```
+
+类型 `FieldCodec`：职责与用法见下列公开成员。
+
+#### `FieldCodec::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::IsJson`（字段）
+
+```cpp
+static constexpr bool IsJson = true
+```
+
+保存 `IsJson` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::Encode`（方法）
+
+```cpp
+static String Encode(const Collections::List<T>& value)
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const String& text, Collections::List<T>& value)
+```
+
+提供 `Decode` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec`（类型）
+
+```cpp
+struct FieldCodec<Collections::LinkedList<T>> {
+```
+
+类型 `FieldCodec`：职责与用法见下列公开成员。
+
+#### `FieldCodec::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::IsJson`（字段）
+
+```cpp
+static constexpr bool IsJson = true
+```
+
+保存 `IsJson` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::Encode`（方法）
+
+```cpp
+static String Encode(const Collections::LinkedList<T>& value)
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const String& text, Collections::LinkedList<T>& value)
+```
+
+提供 `Decode` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec`（类型）
+
+```cpp
+struct FieldCodec<Collections::Dictionary<String, T>> {
+```
+
+类型 `FieldCodec`：职责与用法见下列公开成员。
+
+#### `FieldCodec::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::IsJson`（字段）
+
+```cpp
+static constexpr bool IsJson = true
+```
+
+保存 `IsJson` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::Encode`（方法）
+
+```cpp
+static String Encode(const Collections::Dictionary<String, T>& value)
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const String& text, Collections::Dictionary<String, T>& value)
+```
+
+提供 `Decode` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec`（类型）
+
+```cpp
+struct FieldCodec<Optional<T>> {
+```
+
+类型 `FieldCodec`：职责与用法见下列公开成员。
+
+#### `FieldCodec::IsDefined`（字段）
+
+```cpp
+static constexpr bool IsDefined = true
+```
+
+保存 `IsDefined` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::IsJson`（字段）
+
+```cpp
+static constexpr bool IsJson = true
+```
+
+保存 `IsJson` 的状态；类型与取值范围见声明。
+
+#### `FieldCodec::Encode`（方法）
+
+```cpp
+static String Encode(const Optional<T>& value)
+```
+
+提供 `Encode` 相关的功能；具体语义见实现。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FieldCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const String& text, Optional<T>& value)
+```
+
+提供 `Decode` 相关的功能；具体语义见实现。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Serialization/JsonDocument.h
+
+#### `JsonValueKind`（类型）
+
+```cpp
+enum class JsonValueKind : UInt8 {
+```
+
+类型 `JsonValueKind`：职责与用法见下列公开成员。
+
+#### `Undefined`（枚举值）
+
+```cpp
+Undefined = 0
+```
+
+枚举值 `Undefined`。
+
+#### `Object`（枚举值）
+
+```cpp
+Object = 1
+```
+
+枚举值 `Object`。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 2
+```
+
+枚举值 `Array`。
+
+#### `String`（枚举值）
+
+```cpp
+String = 3
+```
+
+枚举值 `String`。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 4
+```
+
+枚举值 `Number`。
+
+#### `True`（枚举值）
+
+```cpp
+True = 5
+```
+
+枚举值 `True`。
+
+#### `False`（枚举值）
+
+```cpp
+False = 6
+```
+
+枚举值 `False`。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 7
+```
+
+枚举值 `Null`。
+
+#### `JsonCommentHandling`（类型）
+
+```cpp
+enum class JsonCommentHandling : UInt8 {
+```
+
+类型 `JsonCommentHandling`：职责与用法见下列公开成员。
+
+#### `Disallow`（枚举值）
+
+```cpp
+Disallow = 0
+```
+
+枚举值 `Disallow`。
+
+#### `Skip`（枚举值）
+
+```cpp
+Skip = 1
+```
+
+枚举值 `Skip`。
+
+#### `Allow`（枚举值）
+
+```cpp
+Allow = 2
+```
+
+枚举值 `Allow`。
+
+#### `JsonDocumentOptions`（类型）
+
+```cpp
+class JsonDocumentOptions {
+```
+
+类型 `JsonDocumentOptions`：职责与用法见下列公开成员。
+
+#### `JsonDocumentOptions::AllowTrailingCommas`（字段）
+
+```cpp
+bool AllowTrailingCommas
+```
+
+保存 `AllowTrailingCommas` 的状态；类型与取值范围见声明。
+
+#### `JsonDocumentOptions::AllowDuplicateProperties`（字段）
+
+```cpp
+bool AllowDuplicateProperties
+```
+
+.NET 10：false 时重复属性直接抛错
+
+#### `JsonDocumentOptions::CommentHandling`（字段）
+
+```cpp
+JsonCommentHandling CommentHandling
+```
+
+保存 `CommentHandling` 的状态；类型与取值范围见声明。
+
+#### `JsonDocumentOptions::MaxDepth`（字段）
+
+```cpp
+Int32 MaxDepth
+```
+
+保存 `MaxDepth` 的状态；类型与取值范围见声明。
+
+#### `JsonDocumentOptions::JsonDocumentOptions`（方法）
+
+```cpp
+JsonDocumentOptions() noexcept : AllowTrailingCommas(false) , AllowDuplicateProperties(true) , CommentHandling(JsonCommentHandling::Disallow) , MaxDepth(64)
+```
+
+提供 `JsonDocumentOptions` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `value`（字段）
+
+```cpp
+const JsonValue* value
+```
+
+保存 `value` 的状态；类型与取值范围见声明。
+
+#### `JsonDocument`（字段）
+
+```cpp
+friend class JsonDocument
+```
+
+字段 `JsonDocument`：保存所属类型的状态。
+
+#### `JsonElement`（方法）
+
+```cpp
+explicit JsonElement(const JsonValue* source) noexcept : value(source)
+```
+
+提供 `JsonElement` 相关的功能；具体语义见实现。
+
+- 参数 `source`：源对象或源数据。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonElement`（方法）
+
+```cpp
+JsonElement() noexcept : value(nullptr)
+```
+
+提供 `JsonElement` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+判断 `IsValid` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `ValueKind`（方法）
+
+```cpp
+JsonValueKind ValueKind() const noexcept
+```
+
+提供 `ValueKind` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `IsNull`（方法）
+
+```cpp
+bool IsNull() const noexcept
+```
+
+判断 `IsNull` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `IsString`（方法）
+
+```cpp
+bool IsString() const noexcept
+```
+
+判断 `IsString` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `IsNumber`（方法）
+
+```cpp
+bool IsNumber() const noexcept
+```
+
+判断 `IsNumber` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `IsObject`（方法）
+
+```cpp
+bool IsObject() const noexcept
+```
+
+判断 `IsObject` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `IsArray`（方法）
+
+```cpp
+bool IsArray() const noexcept
+```
+
+判断 `IsArray` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `GetBoolean`（方法）
+
+```cpp
+bool GetBoolean() const noexcept
+```
+
+获取 `GetBoolean` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `GetString`（方法）
+
+```cpp
+String GetString() const
+```
+
+获取 `GetString` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `GetInt64`（方法）
+
+```cpp
+Int64 GetInt64() const noexcept
+```
+
+获取 `GetInt64` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `GetInt32`（方法）
+
+```cpp
+Int32 GetInt32() const noexcept
+```
+
+获取 `GetInt32` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `GetUInt64`（方法）
+
+```cpp
+UInt64 GetUInt64() const noexcept
+```
+
+获取 `GetUInt64` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `GetDouble`（方法）
+
+```cpp
+double GetDouble() const noexcept
+```
+
+获取 `GetDouble` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `GetArrayLength`（方法）
+
+```cpp
+SizeType GetArrayLength() const noexcept
+```
+
+获取 `GetArrayLength` 对应的值；只读，不改变对象状态。
+
+- 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+#### `operator`（方法）
+
+```cpp
+JsonElement operator[](SizeType index) const
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `index`：输入参数 `index`。
+- 返回：操作结果。
+#### `EnumerateArray`（方法）
+
+```cpp
+Collections::List<JsonElement> EnumerateArray() const
+```
+
+提供 `EnumerateArray` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `TryGetProperty`（方法）
+
+```cpp
+bool TryGetProperty(const String& name, JsonElement& result) const
+```
+
+尝试完成 `TryGetProperty` 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。
+
+- 参数 `name`：名称标识。
+- 参数 `result`：接收结果的输出参数；失败时通常保持不变。
+- 返回：成功时返回 `true` 并写入输出参数；失败返回 `false`，不抛异常。
+#### `operator`（方法）
+
+```cpp
+JsonElement operator[](const String& name) const
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `name`：输入参数 `name`。
+- 返回：操作结果。
+#### `TryGetProperty`（方法）
+
+```cpp
+bool TryGetProperty(const char* name, JsonElement& result) const
+```
+
+尝试完成 `TryGetProperty` 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。
+
+- 参数 `name`：名称标识。
+- 参数 `result`：接收结果的输出参数；失败时通常保持不变。
+- 返回：成功时返回 `true` 并写入输出参数；失败返回 `false`，不抛异常。
+#### `EnumerateObject`（方法）
+
+```cpp
+Collections::List<JsonProperty> EnumerateObject() const
+```
+
+提供 `EnumerateObject` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `GetRawText`（方法）
+
+```cpp
+String GetRawText() const
+```
+
+原始 JSON 文本（紧凑输出）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ToValue`（方法）
+
+```cpp
+JsonValue ToValue() const
+```
+
+拷贝成独立的 JsonValue（脱离文档生命周期）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Raw`（方法）
+
+```cpp
+const JsonValue* Raw() const noexcept
+```
+
+提供 `Raw` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonProperty`（类型）
+
+```cpp
+struct JsonProperty {
+```
+
+对象的成员：名称 + 值视图
+
+#### `JsonProperty::Name`（字段）
+
+```cpp
+String Name
+```
+
+保存 `Name` 的状态；类型与取值范围见声明。
+
+#### `JsonProperty::Value`（字段）
+
+```cpp
+JsonElement Value
+```
+
+保存 `Value` 的状态；类型与取值范围见声明。
+
+#### `EnumerateObject`（方法）
+
+```cpp
+inline Collections::List<JsonProperty> JsonElement::EnumerateObject() const
+```
+
+函数 `EnumerateObject`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `JsonDocument`（类型）
+
+```cpp
+class JsonDocument final {
+```
+
+类型 `JsonDocument`：职责与用法见下列公开成员。
+
+#### `JsonDocument::JsonDocument`（方法）
+
+```cpp
+JsonDocument() noexcept
+```
+
+提供 `JsonDocument` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonDocument::JsonDocument`（方法）
+
+```cpp
+JsonDocument(const JsonDocument&)
+```
+
+构造 `JsonDocument`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const JsonDocument&`。
+#### `JsonDocument::operator`（方法）
+
+```cpp
+JsonDocument& operator=(const JsonDocument&)
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `JsonDocument::JsonDocument`（方法）
+
+```cpp
+JsonDocument(JsonDocument&&) noexcept
+```
+
+构造 `JsonDocument`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `JsonDocument&&`。
+#### `JsonDocument::operator`（方法）
+
+```cpp
+JsonDocument& operator=(JsonDocument&&) noexcept
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `JsonDocument::Parse`（方法）
+
+```cpp
+static JsonDocument Parse(const String& text, const JsonDocumentOptions& options = JsonDocumentOptions())
+```
+
+解析失败时抛出 JsonException（FormatException 的派生类）
+
+#### `JsonDocument::TryParse`（方法）
+
+```cpp
+static bool TryParse(const String& text, JsonDocument& output, const JsonDocumentOptions& options = JsonDocumentOptions(), String* errorMessage = nullptr)
+```
+
+函数 `TryParse`：按参数完成对应操作。
+
+- 参数 `text`：输入参数 `text`。
+- 参数 `output`：输入参数 `output`。
+- 参数 `options`：输入参数 `options`。
+- 参数 `errorMessage`：输入参数 `errorMessage`。
+- 返回：操作结果。
+#### `JsonDocument::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+判断 `IsValid` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonDocument::RootElement`（方法）
+
+```cpp
+JsonElement RootElement() const
+```
+
+提供 `RootElement` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonDocument::Dispose`（方法）
+
+```cpp
+void Dispose() noexcept
+```
+
+释放当前对象持有的资源；释放后对象不应再被使用。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNamingPolicy`（类型）
+
+```cpp
+class JsonNamingPolicy {
+```
+
+类型 `JsonNamingPolicy`：职责与用法见下列公开成员。
+
+#### `JsonNamingPolicy::~JsonNamingPolicy`（方法）
+
+```cpp
+virtual ~JsonNamingPolicy()
+```
+
+提供 `~JsonNamingPolicy` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNamingPolicy::ConvertName`（方法）
+
+```cpp
+virtual String ConvertName(const String& name) const
+```
+
+提供 `ConvertName` 相关的功能；具体语义见实现。
+
+- 参数 `name`：名称标识。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNamingPolicy::CamelCase`（方法）
+
+```cpp
+static const JsonNamingPolicy& CamelCase()
+```
+
+提供 `CamelCase` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNamingPolicy::SnakeCaseLower`（方法）
+
+```cpp
+static const JsonNamingPolicy& SnakeCaseLower()
+```
+
+提供 `SnakeCaseLower` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNamingPolicy::SnakeCaseUpper`（方法）
+
+```cpp
+static const JsonNamingPolicy& SnakeCaseUpper()
+```
+
+提供 `SnakeCaseUpper` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNamingPolicy::KebabCaseLower`（方法）
+
+```cpp
+static const JsonNamingPolicy& KebabCaseLower()
+```
+
+提供 `KebabCaseLower` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNamingPolicy::KebabCaseUpper`（方法）
+
+```cpp
+static const JsonNamingPolicy& KebabCaseUpper()
+```
+
+提供 `KebabCaseUpper` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ConvertCase`（方法）
+
+```cpp
+inline String ConvertCase(const String& name, char separator, bool upper)
+```
+
+把 PascalCase / camelCase 拆成词；分隔符由参数决定
+
+- 参数 `name`：名称标识。
+- 参数 `separator`：分隔符。
+- 参数 `upper`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `CamelCase`（方法）
+
+```cpp
+inline const JsonNamingPolicy& JsonNamingPolicy::CamelCase()
+```
+
+函数 `CamelCase`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `SnakeCaseLower`（方法）
+
+```cpp
+inline const JsonNamingPolicy& JsonNamingPolicy::SnakeCaseLower()
+```
+
+函数 `SnakeCaseLower`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `SnakeCaseUpper`（方法）
+
+```cpp
+inline const JsonNamingPolicy& JsonNamingPolicy::SnakeCaseUpper()
+```
+
+函数 `SnakeCaseUpper`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `KebabCaseLower`（方法）
+
+```cpp
+inline const JsonNamingPolicy& JsonNamingPolicy::KebabCaseLower()
+```
+
+函数 `KebabCaseLower`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `KebabCaseUpper`（方法）
+
+```cpp
+inline const JsonNamingPolicy& JsonNamingPolicy::KebabCaseUpper()
+```
+
+函数 `KebabCaseUpper`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `JsonSerializerOptions`（类型）
+
+```cpp
+class JsonSerializerOptions {
+```
+
+类型 `JsonSerializerOptions`：职责与用法见下列公开成员。
+
+#### `JsonSerializerOptions::PropertyNamingPolicy`（字段）
+
+```cpp
+const JsonNamingPolicy* PropertyNamingPolicy
+```
+
+保存 `PropertyNamingPolicy` 的状态；类型与取值范围见声明。
+
+#### `JsonSerializerOptions::WriteIndented`（字段）
+
+```cpp
+bool WriteIndented
+```
+
+保存 `WriteIndented` 的状态；类型与取值范围见声明。
+
+#### `JsonSerializerOptions::AllowDuplicateProperties`（字段）
+
+```cpp
+bool AllowDuplicateProperties
+```
+
+保存 `AllowDuplicateProperties` 的状态；类型与取值范围见声明。
+
+#### `JsonSerializerOptions::JsonSerializerOptions`（方法）
+
+```cpp
+JsonSerializerOptions() noexcept : PropertyNamingPolicy(nullptr) , WriteIndented(false) , AllowDuplicateProperties(true)
+```
+
+提供 `JsonSerializerOptions` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonSerializerOptions::Strict`（方法）
+
+```cpp
+static JsonSerializerOptions Strict() noexcept
+```
+
+.NET 10 的 Strict 预设：重复属性视为错误
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonSerializer`（类型）
+
+```cpp
+class JsonSerializer final {
+```
+
+类型 `JsonSerializer`：职责与用法见下列公开成员。
+
+#### `JsonSerializer::Serialize`（方法）
+
+```cpp
+static String Serialize(const T& value, const JsonSerializerOptions& options = JsonSerializerOptions())
+```
+
+函数 `Serialize`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 参数 `options`：输入参数 `options`。
+- 返回：操作结果。
+#### `JsonSerializer::TryDeserialize`（方法）
+
+```cpp
+static bool TryDeserialize(const String& text, T& value, const JsonSerializerOptions& options = JsonSerializerOptions(), String* errorMessage = nullptr)
+```
+
+函数 `TryDeserialize`：按参数完成对应操作。
+
+- 参数 `text`：输入参数 `text`。
+- 参数 `value`：输入参数 `value`。
+- 参数 `options`：输入参数 `options`。
+- 参数 `errorMessage`：输入参数 `errorMessage`。
+- 返回：操作结果。
+#### `JsonSerializer::Deserialize`（方法）
+
+```cpp
+static T Deserialize(const String& text, const JsonSerializerOptions& options = JsonSerializerOptions())
+```
+
+便捷版本：失败返回默认构造的 T
+
+## ASL/Serialization/JsonPatch.h
+
+#### `JsonPatchOperation`（类型）
+
+```cpp
+struct JsonPatchOperation final {
+```
+
+一条 JSON Patch 操作（RFC 6902 的 operation object）。
+
+#### `JsonPatchOperation::Op`（字段）
+
+```cpp
+String Op
+```
+
+操作名：add / remove / replace / move / copy / test。
+
+#### `JsonPatchOperation::Path`（字段）
+
+```cpp
+String Path
+```
+
+目标位置（JSON Pointer），如 "/a/0/b"；空串表示整个文档。
+
+#### `JsonPatchOperation::From`（字段）
+
+```cpp
+String From
+```
+
+来源位置，仅 move / copy 使用（空串表示整个文档）。
+
+#### `JsonPatchOperation::Value`（字段）
+
+```cpp
+JsonValue Value
+```
+
+操作值，add / replace / test 使用；JSON null 也是合法值。
+
+#### `PointerTokens`（别名）
+
+```cpp
+using PointerTokens = Collections::List<String>
+```
+
+指针分词结果，每段已做 ~0 / ~1 反转义。
+
+#### `MaxSignedValue`（字段）
+
+```cpp
+inline constexpr UInt64 MaxSignedValue = 0x7FFFFFFFFFFFFFFFULL
+```
+
+64 位有符号整数上限，用于无符号 / 有符号混比。
+
+#### `Tokenize`（方法）
+
+```cpp
+inline bool Tokenize(const String& pointer, PointerTokens& tokens, String& error)
+```
+
+把 RFC 6901 指针切分成已反转义的段。
+
+- 参数 `pointer`：指针文本（"" 表示根）。
+- 参数 `tokens`：分词输出，函数开头清空。
+- 参数 `error`：失败原因输出。
+- 返回：格式合法时 true。
+#### `ParseIndex`（方法）
+
+```cpp
+inline bool ParseIndex(const String& token, SizeType& index) noexcept
+```
+
+解析数组下标段（RFC 6901：禁止前导零，且不允许溢出）。
+
+- 参数 `token`：段文本。
+- 参数 `index`：下标输出。
+- 返回：是合法下标时 true。
+#### `Resolve`（方法）
+
+```cpp
+inline const JsonValue* Resolve(const JsonValue& root, const PointerTokens& tokens)
+```
+
+按指针定位到子值。
+
+- 参数 `root`：根值。
+- 参数 `tokens`：指针分词。
+- 返回：命中时返回指向文档内部的值，否则 nullptr。
+- 说明：返回的指针在文档被修改后可能失效，调用方需自行控制生命周期。
+#### `IntegersEqual`（方法）
+
+```cpp
+inline bool IntegersEqual(const JsonValue& left, const JsonValue& right) noexcept
+```
+
+两个整数是否数值相等（区分有符号 / 无符号，避免位模式误判）。
+
+- 参数 `left`：值 A。
+- 参数 `right`：值 B。
+- 返回：相等时 true。
+#### `IntegerEqualsDouble`（方法）
+
+```cpp
+inline bool IntegerEqualsDouble(const JsonValue& integerValue, double other) noexcept
+```
+
+整数与浮点数是否数值相等（按数值而非按 double 近似）。
+
+- 参数 `integerValue`：整数一侧。
+- 参数 `other`：浮点一侧。
+- 返回：相等时 true。
+#### `NumbersEqual`（方法）
+
+```cpp
+inline bool NumbersEqual(const JsonValue& left, const JsonValue& right) noexcept
+```
+
+两个数字是否数值相等。
+
+- 参数 `left`：值 A。
+- 参数 `right`：值 B。
+- 返回：相等时 true。
+#### `DeepEqual`（方法）
+
+```cpp
+inline bool DeepEqual(const JsonValue& left, const JsonValue& right)
+```
+
+语义深比较：对象键序无关、数组有序、数字按数值比较。
+
+- 参数 `left`：值 A。
+- 参数 `right`：值 B。
+- 返回：深度相等时 true。
+#### `InsertArrayElement`（方法）
+
+```cpp
+inline bool InsertArrayElement(JsonValue& array, SizeType index, const JsonValue& value, String& error)
+```
+
+在数组指定位置插入元素（重建数组：JsonValue 未暴露原位插入）。
+
+- 参数 `array`：目标数组。
+- 参数 `index`：插入位置，允许等于长度（追加）。
+- 参数 `value`：待插入值。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `RemoveArrayElement`（方法）
+
+```cpp
+inline bool RemoveArrayElement(JsonValue& array, SizeType index, String& error)
+```
+
+删除数组指定下标（重建数组）。
+
+- 参数 `array`：目标数组。
+- 参数 `index`：待删除下标（调用方保证合法）。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `AddMember`（方法）
+
+```cpp
+inline bool AddMember(JsonValue& parent, const String& token, const JsonValue& value, String& error)
+```
+
+在父节点的最后一段上执行 add。
+
+- 参数 `parent`：父值（对象或数组）。
+- 参数 `token`：最后一段。
+- 参数 `value`：待插入值。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `RemoveMember`（方法）
+
+```cpp
+inline bool RemoveMember(JsonValue& parent, const String& token, String& error)
+```
+
+在父节点的最后一段上执行 remove。
+
+- 参数 `parent`：父值（对象或数组）。
+- 参数 `token`：最后一段。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `ReplaceMember`（方法）
+
+```cpp
+inline bool ReplaceMember(JsonValue& parent, const String& token, const JsonValue& value, String& error)
+```
+
+在父节点的最后一段上执行 replace（目标必须存在）。
+
+- 参数 `parent`：父值（对象或数组）。
+- 参数 `token`：最后一段。
+- 参数 `value`：新值。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `DescendToParent`（方法）
+
+```cpp
+inline bool DescendToParent(JsonValue& node, const PointerTokens& tokens, SizeType depth, SizeType stopDepth, LeafOperation& leaf, String& error)
+```
+
+下钻到目标位置的**父节点**，再交给 leaf 处理最后一段。
+
+- 参数 `node`：当前节点。
+- 参数 `tokens`：指针分词。
+- 参数 `depth`：当前已消费的段数。
+- 参数 `stopDepth`：父节点所在的深度（tokens.Count() - 1）。
+- 参数 `leaf`：最后一段的处理动作。
+- 参数 `error`：失败原因输出。
+- 类型参数 `LeafOperation`：形如 bool(JsonValue&) 的可调用对象。
+- 返回：成功时 true。
+- 说明：JsonValue 只暴露了 const 的对象成员视图，没有可写的成员引用； 这里用"拷贝子值 → 递归 → 成功后写回"的方式下钻，代价是每层一次 深拷贝（路径长度通常很小），换来的是完全不依赖 const_cast。 失败时上层不会写回，因此半成品只留在临时副本里。
+#### `AddAt`（方法）
+
+```cpp
+inline bool AddAt(JsonValue& document, const PointerTokens& tokens, const JsonValue& value, String& error)
+```
+
+在文档的指定位置执行 add。
+
+- 参数 `document`：文档（就地修改）。
+- 参数 `tokens`：目标指针分词。
+- 参数 `value`：待插入值。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `RemoveAt`（方法）
+
+```cpp
+inline bool RemoveAt(JsonValue& document, const PointerTokens& tokens, String& error)
+```
+
+在文档的指定位置执行 remove。
+
+- 参数 `document`：文档（就地修改）。
+- 参数 `tokens`：目标指针分词。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `ReplaceAt`（方法）
+
+```cpp
+inline bool ReplaceAt(JsonValue& document, const PointerTokens& tokens, const JsonValue& value, String& error)
+```
+
+在文档的指定位置执行 replace。
+
+- 参数 `document`：文档（就地修改）。
+- 参数 `tokens`：目标指针分词。
+- 参数 `value`：新值。
+- 参数 `error`：失败原因输出。
+- 返回：成功时 true。
+#### `TokensEqual`（方法）
+
+```cpp
+inline bool TokensEqual(const PointerTokens& left, const PointerTokens& right)
+```
+
+两个分词序列是否完全相同。
+
+- 参数 `left`：序列 A。
+- 参数 `right`：序列 B。
+- 返回：相同（含都为空）时 true。
+#### `IsProperPrefix`（方法）
+
+```cpp
+inline bool IsProperPrefix(const PointerTokens& prefix, const PointerTokens& path)
+```
+
+prefix 是否为 path 的真前缀（按段比较，不受转义写法影响）。
+
+- 参数 `prefix`：候选前缀。
+- 参数 `path`：完整路径。
+- 返回：是严格前缀时 true。
+#### `JsonPatchApplier`（类型）
+
+```cpp
+class JsonPatchApplier final {
+```
+
+RFC 6902 JSON Patch：解析与原子应用。
+
+#### `JsonPatchApplier::TryParse`（方法）
+
+```cpp
+static bool TryParse(const JsonValue& patchArray, Collections::List<JsonPatchOperation>& operations, String& error)
+```
+
+解析 patch 数组（必须是 JSON 数组），逐条校验并填充 operations。
+
+- 参数 `patchArray`：已解析的 patch 文档。
+- 参数 `operations`：操作输出；失败时清空。
+- 参数 `error`：失败原因输出（成功时为空）。
+- 返回：全部合法时 true。
+#### `JsonPatchApplier::Apply`（方法）
+
+```cpp
+static bool Apply(JsonValue& document, const Collections::List<JsonPatchOperation>& operations, String& error)
+```
+
+应用补丁；任一操作失败时 document 保持调用前状态（全部或全不）。
+
+- 参数 `document`：目标文档（就地修改）。
+- 参数 `operations`：已解析的操作序列。
+- 参数 `error`：失败原因输出（含失败下标，成功时为空）。
+- 返回：全部成功时 true。
+- 说明：实现上先把整篇文档深拷贝到 working，在 working 上逐条执行，全部 成功后才 document = working。代价是一次 O(document) 的深拷贝； 换来的好处是失败路径无需回滚逻辑，也不会留下半改状态。
+#### `JsonPatchApplier::Apply`（方法）
+
+```cpp
+static bool Apply(const JsonValue& document, const JsonValue& patchArray, JsonValue& result, String& error)
+```
+
+便捷入口：解析 patch 数组并应用到 document，结果写入 result。
+
+- 参数 `document`：原始文档（不修改）。
+- 参数 `patchArray`：已解析的 patch 文档。
+- 参数 `result`：结果输出；失败时与 document 相同。
+- 参数 `error`：失败原因输出（成功时为空）。
+- 返回：成功时 true。
+## ASL/Serialization/JsonPathLite.h
+
+#### `JsonPathLite`（类型）
+
+```cpp
+class JsonPathLite final {
+```
+
+JSONPath 子集求值器。
+
+#### `JsonPathLite::JsonPathLite`（方法）
+
+```cpp
+JsonPathLite()
+```
+
+构造 `JsonPathLite`：按参数初始化实例。
+
+#### `JsonPathLite::TryGetInteger`（方法）
+
+```cpp
+static bool TryGetInteger(StringView document, StringView path, Int64& output)
+```
+
+按路径取整数。
+
+- 参数 `document`：JSON 文本。
+- 参数 `path`：路径（如 $.a.b[0]）。
+- 参数 `output`：输出整数。
+- 返回：路径存在且为整数返回 true。
+## ASL/Serialization/JsonSchema.h
+
+#### `SchemaError`（类型）
+
+```cpp
+struct SchemaError final {
+```
+
+一条校验错误。
+
+#### `SchemaError::InstancePath`（字段）
+
+```cpp
+String InstancePath
+```
+
+实例中的位置（JSON Pointer，如 `/items/0/name`）。
+
+#### `SchemaError::Keyword`（字段）
+
+```cpp
+String Keyword
+```
+
+触发错误的关键字（如 `type`、`required`）。
+
+#### `SchemaError::Message`（字段）
+
+```cpp
+String Message
+```
+
+人类可读的说明。
+
+#### `SchemaValidationResult`（类型）
+
+```cpp
+struct SchemaValidationResult final {
+```
+
+校验结果。
+
+#### `SchemaValidationResult::Errors`（字段）
+
+```cpp
+Collections::List<SchemaError> Errors
+```
+
+错误列表；为空表示校验通过。
+
+#### `SchemaValidationResult::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+是否通过。
+
+- 返回：没有错误时 true。
+#### `SchemaValidationResult::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+错误条数。
+
+- 返回：Errors 的长度。
+#### `JsonSchema`（类型）
+
+```cpp
+class JsonSchema final {
+```
+
+JSON Schema 校验器。
+
+#### `JsonSchema::MaxErrors`（字段）
+
+```cpp
+static constexpr SizeType MaxErrors = 64
+```
+
+校验时的错误上限，超过后不再继续收集。
+
+#### `JsonSchema::MaxRefDepth`（字段）
+
+```cpp
+static constexpr Int32 MaxRefDepth = 64
+```
+
+$ref 嵌套深度上限（防御自引用死循环）。
+
+#### `JsonSchema::JsonSchema`（方法）
+
+```cpp
+JsonSchema() noexcept
+```
+
+构造空校验器（尚未编译）。
+
+#### `JsonSchema::TryCompile`（方法）
+
+```cpp
+static bool TryCompile(const String& schemaText, JsonSchema& schema, String* errorMessage = nullptr)
+```
+
+解析 schema 文本。
+
+- 参数 `schemaText`：schema 的 JSON 文本。
+- 参数 `schema`：输出。
+- 参数 `errorMessage`：可选输出：解析失败的原因。
+- 返回：成功时 true。
+#### `JsonSchema::IsReady`（方法）
+
+```cpp
+bool IsReady() const noexcept
+```
+
+是否已成功编译。
+
+- 返回：编译过时 true。
+#### `JsonSchema::Validate`（方法）
+
+```cpp
+SchemaValidationResult Validate(const String& instanceText) const
+```
+
+校验一个 JSON 文本。
+
+- 参数 `instanceText`：待校验的 JSON 文本。
+- 返回：校验结果；实例本身不是合法 JSON 时返回一条 json 错误。
+#### `JsonSchema::ValidateElement`（方法）
+
+```cpp
+SchemaValidationResult ValidateElement(const JsonElement& instance) const
+```
+
+校验一个已解析的 JSON 元素。
+
+- 参数 `instance`：实例值。
+- 返回：校验结果。
+#### `ValidateNode`（方法）
+
+```cpp
+inline void JsonSchema::ValidateNode(const JsonElement& instance, const JsonElement& schema, const String& path, Int32 depth, SchemaValidationResult& result) const
+```
+
+函数 `ValidateNode`：按参数完成对应操作。
+
+- 参数 `instance`：输入参数 `instance`。
+- 参数 `schema`：输入参数 `schema`。
+- 参数 `path`：输入参数 `path`。
+- 参数 `depth`：输入参数 `depth`。
+- 参数 `result`：输入参数 `result`。
+- 返回：操作结果。
+## ASL/Serialization/JsonSerializer.h
+
+#### `PackField`（方法）
+
+```cpp
+inline JsonValue PackField(const Reflection::FieldInfo& field, const void* pointer)
+```
+
+把一个字段的值装箱成 JsonValue
+
+- 参数 `field`：其类型与用途由方法签名决定。
+- 参数 `pointer`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `UnpackField`（方法）
+
+```cpp
+inline bool UnpackField(const Reflection::FieldInfo& field, void* pointer, const JsonValue& value)
+```
+
+把 JsonValue 写回字段；类型不匹配时保持原值并返回 false
+
+- 参数 `field`：其类型与用途由方法签名决定。
+- 参数 `pointer`：其类型与用途由方法签名决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `PackObject`（方法）
+
+```cpp
+inline JsonValue PackObject(const void* instance, const Reflection::TypeInfo& info)
+```
+
+结构体 -> JSON 对象（递归）
+
+- 参数 `instance`：其类型与用途由方法签名决定。
+- 参数 `info`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `UnpackObject`（方法）
+
+```cpp
+inline bool UnpackObject(const JsonValue& json, void* instance, const Reflection::TypeInfo& info)
+```
+
+JSON 对象 -> 结构体（递归），按字段名匹配
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `instance`：其类型与用途由方法签名决定。
+- 参数 `info`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ToJson`（方法）
+
+```cpp
+inline JsonValue ToJson(const T& object)
+```
+
+任意类型 -> JsonValue * 标量与 String 直接装箱 * 已登记的结构体按字段递归 * 其它类型（未登记）返回 null
+
+- 参数 `object`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `FromJson`（方法）
+
+```cpp
+inline bool FromJson(const JsonValue& json, T& object)
+```
+
+JsonValue -> 任意类型；失败返回 false（对象保持原值）
+
+- 参数 `json`：其类型与用途由方法签名决定。
+- 参数 `object`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `ToJsonText`（方法）
+
+```cpp
+inline String ToJsonText(const T& object, bool pretty = false)
+```
+
+结构体 -> JSON 文本
+
+- 参数 `object`：其类型与用途由方法签名决定。
+- 参数 `pretty`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Serialization/Protobuf.h
+
+#### `WireType`（类型）
+
+```cpp
+enum class WireType : UInt8 {
+```
+
+线上类型（wire type）。
+
+#### `Varint`（枚举值）
+
+```cpp
+Varint = 0
+```
+
+Varint（int32/int64/uint32/uint64/sint/bool/enum）。
+
+#### `Fixed64`（枚举值）
+
+```cpp
+Fixed64 = 1
+```
+
+64 位定长（fixed64/sfixed64/double）。
+
+#### `LengthDelimited`（枚举值）
+
+```cpp
+LengthDelimited = 2
+```
+
+长度界定（string/bytes/嵌套消息/packed repeated）。
+
+#### `Fixed32`（枚举值）
+
+```cpp
+Fixed32 = 5
+```
+
+32 位定长（fixed32/sfixed32/float）。
+
+#### `ProtoWriter`（类型）
+
+```cpp
+class ProtoWriter final {
+```
+
+类型 `ProtoWriter`：职责与用法见下列公开成员。
+
+#### `ProtoWriter::ProtoWriter`（方法）
+
+```cpp
+ProtoWriter()
+```
+
+构造 `ProtoWriter`：按参数初始化实例。
+
+#### `ProtoWriter::WriteVarint`（方法）
+
+```cpp
+static void WriteVarint(Collections::List<Byte>& output, UInt64 value)
+```
+
+写 base-128 varint（LEB128）。
+
+- 参数 `output`：输出缓冲。
+- 参数 `value`：待写值。
+#### `ProtoWriter::WriteTag`（方法）
+
+```cpp
+static void WriteTag(Collections::List<Byte>& output, UInt32 fieldNumber, WireType wireType)
+```
+
+写字段 tag（`field number << 3 | wire type`）。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号（1 .. 2^29-1）。
+- 参数 `wireType`：线上类型。
+#### `ProtoWriter::ZigZag32`（方法）
+
+```cpp
+static UInt32 ZigZag32(Int32 value) noexcept
+```
+
+zigzag32 编码（sint32）。
+
+- 参数 `value`：有符号值。
+- 返回：无符号 zigzag 值。
+#### `ProtoWriter::ZigZag64`（方法）
+
+```cpp
+static UInt64 ZigZag64(Int64 value) noexcept
+```
+
+zigzag64 编码（sint64）。
+
+- 参数 `value`：有符号值。
+- 返回：无符号 zigzag 值。
+#### `ProtoWriter::WriteInt64Field`（方法）
+
+```cpp
+static void WriteInt64Field(Collections::List<Byte>& output, UInt32 fieldNumber, Int64 value)
+```
+
+写 varint 字段（int32 按规范符号扩展到 64 位）。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：int64 值（int32 传入时调用方自行扩展）。
+#### `ProtoWriter::WriteVarintField`（方法）
+
+```cpp
+static void WriteVarintField(Collections::List<Byte>& output, UInt32 fieldNumber, UInt64 value)
+```
+
+写 uint64 varint 字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：无符号值。
+#### `ProtoWriter::WriteSInt32Field`（方法）
+
+```cpp
+static void WriteSInt32Field(Collections::List<Byte>& output, UInt32 fieldNumber, Int32 value)
+```
+
+写 sint32（zigzag）字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：有符号值。
+#### `ProtoWriter::WriteSInt64Field`（方法）
+
+```cpp
+static void WriteSInt64Field(Collections::List<Byte>& output, UInt32 fieldNumber, Int64 value)
+```
+
+写 sint64（zigzag）字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：有符号值。
+#### `ProtoWriter::WriteBoolField`（方法）
+
+```cpp
+static void WriteBoolField(Collections::List<Byte>& output, UInt32 fieldNumber, bool value)
+```
+
+写 bool 字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：布尔值。
+#### `ProtoWriter::WriteFixed32Field`（方法）
+
+```cpp
+static void WriteFixed32Field(Collections::List<Byte>& output, UInt32 fieldNumber, UInt32 value)
+```
+
+写 fixed32 字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：原始位型（float 可先 memcpy 进来）。
+#### `ProtoWriter::WriteFixed64Field`（方法）
+
+```cpp
+static void WriteFixed64Field(Collections::List<Byte>& output, UInt32 fieldNumber, UInt64 value)
+```
+
+写 fixed64 字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：原始位型（double 可先 memcpy 进来）。
+#### `ProtoWriter::WriteFloatField`（方法）
+
+```cpp
+static void WriteFloatField(Collections::List<Byte>& output, UInt32 fieldNumber, float value)
+```
+
+写 float 字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：浮点值。
+#### `ProtoWriter::WriteDoubleField`（方法）
+
+```cpp
+static void WriteDoubleField(Collections::List<Byte>& output, UInt32 fieldNumber, double value)
+```
+
+写 double 字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：浮点值。
+#### `ProtoWriter::WriteLengthDelimitedHeader`（方法）
+
+```cpp
+static void WriteLengthDelimitedHeader(Collections::List<Byte>& output, UInt32 fieldNumber, SizeType payloadLength)
+```
+
+写长度界定字段头（tag + 长度 varint），载荷由调用方追加。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `payloadLength`：载荷字节数。
+#### `ProtoWriter::WriteBytesField`（方法）
+
+```cpp
+static void WriteBytesField(Collections::List<Byte>& output, UInt32 fieldNumber, const Byte* data, SizeType length)
+```
+
+写 bytes 字段。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `data`：载荷起点。
+- 参数 `length`：载荷字节数。
+#### `ProtoWriter::WriteStringField`（方法）
+
+```cpp
+static void WriteStringField(Collections::List<Byte>& output, UInt32 fieldNumber, const StringView& text)
+```
+
+写 string 字段（UTF-8）。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `text`：字符串。
+#### `ProtoWriter::WritePackedVarintField`（方法）
+
+```cpp
+static void WritePackedVarintField(Collections::List<Byte>& output, UInt32 fieldNumber, const Collections::List<UInt64>& values)
+```
+
+写 packed repeated varint 字段（proto3 标量默认）。
+
+- 参数 `output`：输出缓冲。
+- 参数 `fieldNumber`：字段号。
+- 参数 `values`：标量序列。
+#### `ProtoReader`（类型）
+
+```cpp
+class ProtoReader final {
+```
+
+类型 `ProtoReader`：职责与用法见下列公开成员。
+
+#### `ProtoReader::ProtoReader`（方法）
+
+```cpp
+ProtoReader(const Byte* data, SizeType length) noexcept : data(data) , length(length) , position(0)
+```
+
+构造读取器（不拷贝数据）。
+
+- 参数 `data`：数据起点。
+- 参数 `length`：数据字节数。
+#### `ProtoReader::IsEof`（方法）
+
+```cpp
+bool IsEof() const noexcept
+```
+
+是否已读完。
+
+- 返回：剩余字节数为 0 时 true。
+#### `ProtoReader::GetPosition`（方法）
+
+```cpp
+SizeType GetPosition() const noexcept
+```
+
+当前读取位置。
+
+- 返回：字节偏移。
+#### `ProtoReader::TryReadTag`（方法）
+
+```cpp
+bool TryReadTag(UInt32& fieldNumber, WireType& wireType)
+```
+
+读一个 tag（字段号 + 线上类型）。
+
+- 参数 `fieldNumber`：输出字段号。
+- 参数 `wireType`：输出线上类型。
+- 返回：是否成功（越界或字段号越界都算失败）。
+#### `ProtoReader::TryReadVarint`（方法）
+
+```cpp
+bool TryReadVarint(UInt64& value)
+```
+
+读 varint。
+
+- 参数 `value`：输出值。
+- 返回：是否成功。
+#### `ProtoReader::TryReadFixed32`（方法）
+
+```cpp
+bool TryReadFixed32(UInt32& value)
+```
+
+读 4 字节小端。
+
+- 参数 `value`：输出值。
+- 返回：是否成功。
+#### `ProtoReader::TryReadFixed64`（方法）
+
+```cpp
+bool TryReadFixed64(UInt64& value)
+```
+
+读 8 字节小端。
+
+- 参数 `value`：输出值。
+- 返回：是否成功。
+#### `ProtoReader::TryReadBytes`（方法）
+
+```cpp
+bool TryReadBytes(const Byte*& payload, SizeType& payloadLength)
+```
+
+读长度界定载荷（返回视图，零拷贝）。
+
+- 参数 `payload`：输出载荷视图。
+- 返回：是否成功。
+#### `ProtoReader::SkipField`（方法）
+
+```cpp
+bool SkipField(WireType wireType)
+```
+
+按线上类型跳过一个字段（解析未知字段用）。
+
+- 参数 `wireType`：线上类型。
+- 返回：是否成功。
+#### `ProtoReader::UnzigZag32`（方法）
+
+```cpp
+static Int32 UnzigZag32(UInt32 value) noexcept
+```
+
+zigzag32 解码。
+
+- 参数 `value`：无符号 zigzag 值。
+- 返回：有符号值。
+#### `ProtoReader::UnzigZag64`（方法）
+
+```cpp
+static Int64 UnzigZag64(UInt64 value) noexcept
+```
+
+zigzag64 解码。
+
+- 参数 `value`：无符号 zigzag 值。
+- 返回：有符号值。
+#### `ProtoValue`（类型）
+
+```cpp
+struct ProtoValue {
+```
+
+字段值的通用变体。
+
+#### `ProtoValue::Type`（字段）
+
+```cpp
+WireType Type = WireType::Varint
+```
+
+线上类型。
+
+#### `ProtoValue::Integer`（字段）
+
+```cpp
+UInt64 Integer
+```
+
+varint 值（Fixed32/64 存原始位型）。
+
+#### `ProtoValue::Bytes`（字段）
+
+```cpp
+Collections::List<Byte> Bytes
+```
+
+长度界定载荷（string / bytes / packed）。
+
+#### `ProtoValue::Message`（字段）
+
+```cpp
+ProtoMessagePtr Message
+```
+
+嵌套消息（Type 为 LengthDelimited 且非空时有效）。
+
+#### `ProtoValue::ProtoValue`（方法）
+
+```cpp
+ProtoValue()
+```
+
+提供 `ProtoValue` 相关的功能；具体语义见实现。
+
+#### `ProtoField`（类型）
+
+```cpp
+struct ProtoField {
+```
+
+单个字段的全部出现（proto2 允许 repeated / 非连续出现）。
+
+#### `ProtoField::FieldNumber`（字段）
+
+```cpp
+UInt32 FieldNumber
+```
+
+字段号。
+
+#### `ProtoField::Values`（字段）
+
+```cpp
+Collections::List<ProtoValue> Values
+```
+
+按出现顺序排列的值。
+
+#### `ProtoMessage`（类型）
+
+```cpp
+class ProtoMessage final {
+```
+
+类型 `ProtoMessage`：职责与用法见下列公开成员。
+
+#### `ProtoMessage::MaxDepth`（字段）
+
+```cpp
+static constexpr SizeType MaxDepth = 64
+```
+
+最大嵌套深度（防构造流撑爆栈）。
+
+#### `ProtoMessage::MaxValuesPerField`（字段）
+
+```cpp
+static constexpr SizeType MaxValuesPerField = 1000000
+```
+
+单字段重复出现的上限。
+
+#### `ProtoMessage::ProtoMessage`（方法）
+
+```cpp
+ProtoMessage()
+```
+
+提供 `ProtoMessage` 相关的功能；具体语义见实现。
+
+#### `ProtoMessage::FindOrAddField`（方法）
+
+```cpp
+ProtoField* FindOrAddField(UInt32 fieldNumber)
+```
+
+按字段号找字段（不存在则追加）。
+
+- 参数 `fieldNumber`：字段号。
+- 返回：字段条目指针。
+#### `ProtoMessage::FindField`（方法）
+
+```cpp
+const ProtoField* FindField(UInt32 fieldNumber) const noexcept
+```
+
+按字段号找字段。
+
+- 参数 `fieldNumber`：字段号。
+- 返回：字段条目指针；不存在返回 nullptr。
+#### `ProtoMessage::AddVarint`（方法）
+
+```cpp
+void AddVarint(UInt32 fieldNumber, UInt64 value)
+```
+
+追加 varint 值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：值。
+#### `ProtoMessage::AddFixed32`（方法）
+
+```cpp
+void AddFixed32(UInt32 fieldNumber, UInt32 bits)
+```
+
+追加 32 位定长值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `bits`：原始位型。
+#### `ProtoMessage::AddFixed64`（方法）
+
+```cpp
+void AddFixed64(UInt32 fieldNumber, UInt64 bits)
+```
+
+追加 64 位定长值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `bits`：原始位型。
+#### `ProtoMessage::AddBytes`（方法）
+
+```cpp
+void AddBytes(UInt32 fieldNumber, const Byte* data, SizeType length)
+```
+
+追加 bytes 值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `data`：载荷起点。
+- 参数 `length`：载荷字节数。
+#### `ProtoMessage::AddString`（方法）
+
+```cpp
+void AddString(UInt32 fieldNumber, const StringView& text)
+```
+
+追加 string 值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `text`：UTF-8 文本。
+#### `ProtoMessage::AddFloat`（方法）
+
+```cpp
+void AddFloat(UInt32 fieldNumber, float value)
+```
+
+追加 float 值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：浮点值。
+#### `ProtoMessage::AddDouble`（方法）
+
+```cpp
+void AddDouble(UInt32 fieldNumber, double value)
+```
+
+追加 double 值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：浮点值。
+#### `ProtoMessage::AddSInt32`（方法）
+
+```cpp
+void AddSInt32(UInt32 fieldNumber, Int32 value)
+```
+
+追加 sint32（zigzag）值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：有符号值。
+#### `ProtoMessage::AddSInt64`（方法）
+
+```cpp
+void AddSInt64(UInt32 fieldNumber, Int64 value)
+```
+
+追加 sint64（zigzag）值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：有符号值。
+#### `ProtoMessage::AddMessage`（方法）
+
+```cpp
+void AddMessage(UInt32 fieldNumber, ProtoMessagePtr&& message)
+```
+
+追加嵌套消息（接管所有权）。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `message`：嵌套消息句柄。
+#### `ProtoMessage::FieldCount`（方法）
+
+```cpp
+SizeType FieldCount() const noexcept
+```
+
+字段条目数量。
+
+- 返回：不同字段号的个数。
+#### `ProtoMessage::GetFieldAt`（方法）
+
+```cpp
+const ProtoField* GetFieldAt(SizeType index) const noexcept
+```
+
+按下标取字段（保持首次出现顺序）。
+
+- 参数 `index`：下标。
+- 返回：字段条目指针。
+#### `ProtoMessage::ValueCount`（方法）
+
+```cpp
+SizeType ValueCount(UInt32 fieldNumber) const noexcept
+```
+
+某字段的出现次数。
+
+- 参数 `fieldNumber`：字段号。
+- 返回：值个数。
+#### `ProtoMessage::TryGetVarint`（方法）
+
+```cpp
+bool TryGetVarint(UInt32 fieldNumber, UInt64& value, SizeType occurrence = 0) const noexcept
+```
+
+取 varint 值的第 occurrence 次出现。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `value`：输出值。
+- 参数 `occurrence`：出现序号（默认 0）。
+- 返回：类型匹配且存在时 true。
+#### `ProtoMessage::TryGetBytes`（方法）
+
+```cpp
+bool TryGetBytes(UInt32 fieldNumber, Collections::List<Byte>& output, SizeType occurrence = 0) const
+```
+
+取 bytes 值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `output`：输出字节。
+- 参数 `occurrence`：出现序号。
+- 返回：是否成功。
+#### `ProtoMessage::TryGetString`（方法）
+
+```cpp
+bool TryGetString(UInt32 fieldNumber, String& output, SizeType occurrence = 0) const
+```
+
+取 string 值。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `output`：输出文本。
+- 参数 `occurrence`：出现序号。
+- 返回：是否成功。
+#### `ProtoMessage::TryGetMessage`（方法）
+
+```cpp
+const ProtoMessage* TryGetMessage(UInt32 fieldNumber, SizeType occurrence = 0) const noexcept
+```
+
+取嵌套消息。
+
+- 参数 `fieldNumber`：字段号。
+- 参数 `occurrence`：出现序号。
+- 返回：消息指针；类型不符或不存在返回 nullptr。
+#### `ProtoMessage::Encode`（方法）
+
+```cpp
+Collections::List<Byte> Encode() const
+```
+
+编码为线上格式字节。
+
+- 返回：编码结果。
+#### `ProtoMessage::EncodeTo`（方法）
+
+```cpp
+void EncodeTo(Collections::List<Byte>& output) const
+```
+
+编码到指定缓冲（嵌套消息复用同一缓冲，减少拷贝）。
+
+- 参数 `output`：输出缓冲。
+#### `ProtoMessage::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(const Byte* data, SizeType length, ProtoMessage& output)
+```
+
+从线上格式解码。
+
+- 参数 `data`：数据起点。
+- 参数 `length`：数据字节数。
+- 参数 `output`：输出消息；失败时不修改。
+- 返回：格式非法 / 超深度时 false。
+#### `ProtoMessage::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(const Byte* data, SizeType length, ProtoMessagePtr& restored)
+```
+
+从线上格式解码到新消息。
+
+- 参数 `data`：数据起点。
+- 参数 `length`：数据字节数。
+- 参数 `restored`：输出消息句柄；失败时不修改。
+- 返回：是否成功。
+#### `ProtoPacked`（类型）
+
+```cpp
+class ProtoPacked final {
+```
+
+类型 `ProtoPacked`：职责与用法见下列公开成员。
+
+#### `ProtoPacked::ProtoPacked`（方法）
+
+```cpp
+ProtoPacked()
+```
+
+构造 `ProtoPacked`：按参数初始化实例。
+
+#### `ProtoPacked::TryReadVarints`（方法）
+
+```cpp
+static bool TryReadVarints(const Byte* payload, SizeType length, Collections::List<UInt64>& values)
+```
+
+把 packed varint 载荷拆成标量序列。
+
+- 参数 `payload`：载荷起点。
+- 参数 `length`：载荷字节数。
+- 参数 `values`：输出标量序列。
+- 返回：是否成功。
+#### `ProtoPacked::TryReadFixed32s`（方法）
+
+```cpp
+static bool TryReadFixed32s(const Byte* payload, SizeType length, Collections::List<UInt32>& values)
+```
+
+把 packed fixed32 载荷拆成标量序列。
+
+- 参数 `payload`：载荷起点。
+- 参数 `length`：载荷字节数。
+- 参数 `values`：输出标量序列。
+- 返回：长度为 4 的倍数时 true。
+#### `ProtoPacked::TryReadFixed64s`（方法）
+
+```cpp
+static bool TryReadFixed64s(const Byte* payload, SizeType length, Collections::List<UInt64>& values)
+```
+
+把 packed fixed64 载荷拆成标量序列。
+
+- 参数 `payload`：载荷起点。
+- 参数 `length`：载荷字节数。
+- 参数 `values`：输出标量序列。
+- 返回：长度为 8 的倍数时 true。
+## ASL/Serialization/Utf8JsonReader.h
+
+#### `JsonTokenType`（类型）
+
+```cpp
+enum class JsonTokenType : UInt8 {
+```
+
+token 类型（与 .NET 的 JsonTokenType 对齐）
+
+#### `None`（枚举值）
+
+```cpp
+None = 0
+```
+
+枚举值 `None`。
+
+#### `StartObject`（枚举值）
+
+```cpp
+StartObject = 1
+```
+
+枚举值 `StartObject`。
+
+#### `EndObject`（枚举值）
+
+```cpp
+EndObject = 2
+```
+
+枚举值 `EndObject`。
+
+#### `StartArray`（枚举值）
+
+```cpp
+StartArray = 3
+```
+
+枚举值 `StartArray`。
+
+#### `EndArray`（枚举值）
+
+```cpp
+EndArray = 4
+```
+
+枚举值 `EndArray`。
+
+#### `PropertyName`（枚举值）
+
+```cpp
+PropertyName = 5
+```
+
+枚举值 `PropertyName`。
+
+#### `String`（枚举值）
+
+```cpp
+String = 6
+```
+
+枚举值 `String`。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 7
+```
+
+枚举值 `Number`。
+
+#### `True`（枚举值）
+
+```cpp
+True = 8
+```
+
+枚举值 `True`。
+
+#### `False`（枚举值）
+
+```cpp
+False = 9
+```
+
+枚举值 `False`。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 10
+```
+
+枚举值 `Null`。
+
+#### `JsonReaderOptions`（类型）
+
+```cpp
+struct JsonReaderOptions {
+```
+
+类型 `JsonReaderOptions`：职责与用法见下列公开成员。
+
+#### `JsonReaderOptions::CommentHandling`（字段）
+
+```cpp
+JsonCommentHandling CommentHandling = JsonCommentHandling::Disallow
+```
+
+保存 `CommentHandling` 的状态；类型与取值范围见声明。
+
+#### `JsonReaderOptions::AllowTrailingCommas`（字段）
+
+```cpp
+bool AllowTrailingCommas = false
+```
+
+保存 `AllowTrailingCommas` 的状态；类型与取值范围见声明。
+
+#### `JsonReaderOptions::MaxDepth`（字段）
+
+```cpp
+SizeType MaxDepth = 64
+```
+
+嵌套深度上限：防止恶意的 "[[[[..." 把栈撑爆（.NET 默认 64）
+
+#### `Utf8JsonReader`（类型）
+
+```cpp
+class Utf8JsonReader {
+```
+
+类型 `Utf8JsonReader`：职责与用法见下列公开成员。
+
+#### `Utf8JsonReader::Utf8JsonReader`（方法）
+
+```cpp
+Utf8JsonReader(const Byte* data, SizeType length, JsonReaderOptions options = JsonReaderOptions()) : data(data) , length(length) , options(options)
+```
+
+构造 `Utf8JsonReader`：按参数初始化实例。
+
+- 参数 `data`：输入参数 `data`。
+- 参数 `length`：输入参数 `length`。
+- 参数 `options`：输入参数 `options`。
+#### `Utf8JsonReader::Utf8JsonReader`（方法）
+
+```cpp
+explicit Utf8JsonReader(const String& text, JsonReaderOptions options = JsonReaderOptions()) : ownedText(text) , data(reinterpret_cast<const Byte*>(ownedText.Data())) , length(ownedText.Length()) , options(options)
+```
+
+从 UTF-8 字符串构造（String / U8String 就是 UTF-8 字节串） 这里刻意**持有一份 String**，而不是只记 text.Data() 裸指针： 调用方很自然地会写 `Utf8JsonReader reader(writer.ToText())` 或 `Utf8JsonReader reader(String("..."))`，源是临时量，分号之后缓冲 就失效了，后面每次 Read 都是 use-after-free（而且低优化级别下 常常"看起来正常"，极难查）。String 是引用计数缓冲，拷贝一次只是 一次原子增引用，不复制字符。 已有稳定缓冲、想完全零拷贝时用上面的 (Byte*, SizeType) 构造。
+
+#### `Utf8JsonReader::Reset`（方法）
+
+```cpp
+void Reset(const Byte* newData, SizeType newLength) noexcept
+```
+
+复用同一个读取器解析下一份文档
+
+- 参数 `newData`：其类型与用途由方法签名决定。
+- 参数 `newLength`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::Reset`（方法）
+
+```cpp
+void Reset(const String& text) noexcept
+```
+
+清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::Read`（方法）
+
+```cpp
+bool Read()
+```
+
+前进一个 token。返回 false 表示已到末尾**或**出错（用 HasError 区分）。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::Skip`（方法）
+
+```cpp
+bool Skip()
+```
+
+跳过当前值（含它的整个子树）。当前 token 不是容器时什么都不做。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::TokenType`（方法）
+
+```cpp
+JsonTokenType TokenType() const noexcept
+```
+
+函数 `TokenType`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `Utf8JsonReader::TokenStartIndex`（方法）
+
+```cpp
+SizeType TokenStartIndex() const noexcept
+```
+
+token 在输入里的起始字节偏移（字符串/属性名从引号算起）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::BytesConsumed`（方法）
+
+```cpp
+SizeType BytesConsumed() const noexcept
+```
+
+已经消费的字节数（token 之后的空白不算）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::CurrentDepth`（方法）
+
+```cpp
+SizeType CurrentDepth() const noexcept
+```
+
+当前 token 所在深度（StartObject 之后为 1；EndObject 仍是该容器深度）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::HasValue`（方法）
+
+```cpp
+bool HasValue() const noexcept
+```
+
+token 是否带可读值（PropertyName / String / Number / True / False / Null）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::ValueSpan`（方法）
+
+```cpp
+Collections::Span<const Byte> ValueSpan() const noexcept
+```
+
+原始字节区间：字符串包含引号与转义序列，数字/字面量是原文。 与 .NET 一样是"输入里的原文"，不做反转义。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::GetString`（方法）
+
+```cpp
+String GetString() const
+```
+
+解转义后的字符串（UTF-8）。 对 PropertyName / String / Number 有效；其它 token 返回空串。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::TryGetInt32`（方法）
+
+```cpp
+bool TryGetInt32(Int32& value) const noexcept
+```
+
+函数 `TryGetInt32`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Utf8JsonReader::TryGetInt64`（方法）
+
+```cpp
+bool TryGetInt64(Int64& value) const noexcept
+```
+
+函数 `TryGetInt64`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Utf8JsonReader::TryGetUInt64`（方法）
+
+```cpp
+bool TryGetUInt64(UInt64& value) const noexcept
+```
+
+函数 `TryGetUInt64`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Utf8JsonReader::TryGetDouble`（方法）
+
+```cpp
+bool TryGetDouble(double& value) const noexcept
+```
+
+函数 `TryGetDouble`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Utf8JsonReader::GetBoolean`（方法）
+
+```cpp
+bool GetBoolean() const noexcept
+```
+
+函数 `GetBoolean`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `Utf8JsonReader::IsNull`（方法）
+
+```cpp
+bool IsNull() const noexcept
+```
+
+当前 token 是不是 null（比 GetString().IsEmpty() 可靠： 空字符串 "" 与 null 是两回事）
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8JsonReader::HasError`（方法）
+
+```cpp
+bool HasError() const noexcept
+```
+
+函数 `HasError`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `Utf8JsonReader::ErrorMessage`（方法）
+
+```cpp
+String ErrorMessage() const
+```
+
+函数 `ErrorMessage`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `Utf8JsonReader::ErrorOffset`（方法）
+
+```cpp
+SizeType ErrorOffset() const noexcept
+```
+
+函数 `ErrorOffset`：按参数完成对应操作。
+
+- 返回：操作结果。
+## ASL/Serialization/Utf8JsonWriter.h
+
+#### `Utf8JsonWriter`（类型）
+
+```cpp
+class Utf8JsonWriter {
+```
+
+类型 `Utf8JsonWriter`：职责与用法见下列公开成员。
+
+#### `Utf8JsonWriter::Utf8JsonWriter`（方法）
+
+```cpp
+explicit Utf8JsonWriter(bool indented = false) : destination(nullptr) , writeIndented(indented)
+```
+
+纯内存模式：结果用 ToText() / WrittenBytes() 取
+
+- 参数 `indented`：是否美化输出；`true` 时每个值前插入换行与 2×depth 个空格，默认 `false` 输出紧凑形式。
+- 说明：写入过程始终校验状态机（属性名须在对象内、每个名后须跟值、闭合符须匹配），违例抛 `InvalidOperationException`。与 .NET 的 `JsonWriterOptions.SkipValidation` 不同，这里没有关闭校验的开关：跳过校验虽能减少分支、略微提升吞吐，代价是可能静默产出非法 JSON 且错误延后到消费端才暴露。
+#### `Utf8JsonWriter::Utf8JsonWriter`（方法）
+
+```cpp
+explicit Utf8JsonWriter(IO::Stream& output, bool indented = false) : destination(&output) , writeIndented(indented)
+```
+
+流模式：Flush() 把缓冲写进流
+
+- 参数 `output`：目标流，以引用保存，须在写出器使用期间保持有效；`Flush` 成功后缓冲被清空。
+- 参数 `indented`：是否美化输出；仅影响换行与缩进字节，不改变 JSON 语义。
+- 说明：与纯内存模式共用同一状态机和校验规则；未调用 `Flush` 前数据仅在内存缓冲中。
+#### `Utf8JsonWriter::WriteStartObject`（方法）
+
+```cpp
+void WriteStartObject()
+```
+
+开始对象作用域：先处理值前分隔再写 `{` 并入栈，随后用 `WritePropertyName` 写字段。
+
+- 说明：对象内不允许直接写值，否则 `BeforeValue` 抛异常；必须用 `WriteEndObject` 闭合。
+#### `Utf8JsonWriter::WriteEndObject`（方法）
+
+```cpp
+void WriteEndObject()
+```
+
+函数 `WriteEndObject`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `Utf8JsonWriter::WriteStartArray`（方法）
+
+```cpp
+void WriteStartArray()
+```
+
+开始数组作用域：先处理值前分隔再写 `[` 并入栈，数组内可直接连续写值。
+
+- 说明：数组元素由逗号分隔，逗号由 `BeforeValue` 依据 `itemCount` 自动插入；须用 `WriteEndArray` 闭合。
+#### `Utf8JsonWriter::WriteEndArray`（方法）
+
+```cpp
+void WriteEndArray()
+```
+
+闭合当前数组作用域：校验栈顶确为数组且无挂起属性名，按需缩进后写 `]` 出栈。
+
+- 说明：作用域类型不匹配或存在未写值的属性名时抛 `InvalidOperationException`。
+#### `Utf8JsonWriter::WriteStartObject`（方法）
+
+```cpp
+void WriteStartObject(const String& name)
+```
+
+先写属性名再开始对象，等价于依次调用 `WritePropertyName(name)` 与 `WriteStartObject()`。
+
+- 参数 `name`：属性名，仅可在对象作用域内写；按 JSON 规则转义，重复名不去重。
+#### `Utf8JsonWriter::WriteStartArray`（方法）
+
+```cpp
+void WriteStartArray(const String& name)
+```
+
+先写属性名再开始数组，等价于依次调用 `WritePropertyName(name)` 与 `WriteStartArray()`。
+
+- 参数 `name`：属性名，仅可在对象作用域内写；按 JSON 规则转义。
+#### `Utf8JsonWriter::WritePropertyName`（方法）
+
+```cpp
+void WritePropertyName(const char* name)
+```
+
+写属性名；下一个值会直接跟在这个冒号后面（不加逗号）。 有 const char* 重载是刻意的：`WritePropertyName("id")` 不该为了一个 字面量去构造 String（一次分配 + 一次拷贝）。写 6 万条记录时， 光这一项就占了端到端耗时的大头。
+
+- 参数 `name`：以空字符结尾的属性名；传 `nullptr` 按空串处理，内容只在本次调用内被读取。
+- 说明：写完后 `pendingName` 置位，下一个值不加逗号直接跟在冒号后；连续写名或就此闭合容器会抛异常。
+#### `Utf8JsonWriter::WritePropertyName`（方法）
+
+```cpp
+void WritePropertyName(const String& name)
+```
+
+以 `String` 形式写属性名，语义与 `const char*` 重载一致。
+
+- 参数 `name`：属性名，按内容长度写出并转义；允许空串。
+- 说明：与 const char* 重载共用底层状态处理，仅省去调用方自行构造字符串的步骤。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const char* name, const String& value)
+```
+
+写一个字符串属性：先写属性名，再写字符串值，整体等价于两次独立调用。
+
+- 参数 `name`：属性名，仅在对象作用域内有效；传 `nullptr` 按空串处理。
+- 参数 `value`：字符串值，按 JSON 规则转义；非 ASCII 字节原样输出为 UTF-8。
+- 说明：属性名与值各触发一次状态机，值写入时消费 `pendingName`。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const char* name, const char* value)
+```
+
+写字符串属性，值与名都用 C 字符串，避免为字面量构造 `String`。
+
+- 参数 `name`：属性名，仅在对象作用域内有效；传 `nullptr` 按空串处理。
+- 参数 `value`：以空字符结尾的字符串值；`nullptr` 按空串写入。
+- 说明：值必须经 `WriteString` 写出以消费 `pendingName`，否则下一个属性名会因"已有名未写值"而抛异常。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const char* name, Int32 value)
+```
+
+写一个 32 位整数属性。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+- 参数 `value`：整数值，按十进制写入，可为负数。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const char* name, Int64 value)
+```
+
+写一个 64 位整数属性，覆盖 `Int64` 全范围。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+- 参数 `value`：整数值，按十进制写出，可为负数。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const char* name, UInt64 value)
+```
+
+写一个无符号 64 位整数属性，用于超过 `Int64` 上限的计数或位模式。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+- 参数 `value`：无符号整数值，按十进制写出。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const char* name, double value)
+```
+
+写一个双精度浮点属性，NaN 与无穷大写成 `null`，其余按无损往返格式输出。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+- 参数 `value`：浮点值；整数值写成整数形式，其余用 `%.17g` 保证往返精度。
+#### `Utf8JsonWriter::WriteBoolean`（方法）
+
+```cpp
+void WriteBoolean(const char* name, bool value)
+```
+
+写一个布尔属性，输出 JSON 字面量 `true` 或 `false`。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+- 参数 `value`：布尔值，决定写出的字面量。
+#### `Utf8JsonWriter::WriteNull`（方法）
+
+```cpp
+void WriteNull(const char* name)
+```
+
+写一个值为 `null` 的属性。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+#### `Utf8JsonWriter::WriteStartObject`（方法）
+
+```cpp
+void WriteStartObject(const char* name)
+```
+
+写属性名并开始对象值，C 字符串版本省去构造 `String`。
+
+- 参数 `name`：属性名，仅在对象作用域内有效；`nullptr` 按空串处理。
+- 说明：等价于先 `WritePropertyName` 再 `WriteStartObject`，须以 `WriteEndObject` 闭合。
+#### `Utf8JsonWriter::WriteStartArray`（方法）
+
+```cpp
+void WriteStartArray(const char* name)
+```
+
+写属性名并开始数组值，C 字符串版本省去构造 `String`。
+
+- 参数 `name`：属性名，仅在对象作用域内有效；`nullptr` 按空串处理。
+- 说明：等价于先 `WritePropertyName` 再 `WriteStartArray`，须以 `WriteEndArray` 闭合。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const String& name, const String& value)
+```
+
+用 `String` 形式的名和值写一个字符串属性。
+
+- 参数 `name`：属性名，按内容长度写出并转义；仅在对象作用域内有效。
+- 参数 `value`：字符串值，非 ASCII 字节原样输出为 UTF-8，不转成 `\uXXXX`。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const String& name, Int32 value)
+```
+
+用 `String` 属性名写 32 位整数值。
+
+- 参数 `name`：属性名，按内容长度转义后写出；仅在对象作用域内有效。
+- 参数 `value`：整数值，按十进制写出，可为负数。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const String& name, UInt64 value)
+```
+
+用 `String` 属性名写无符号 64 位整数值。
+
+- 参数 `name`：属性名，按内容长度转义后写出；仅在对象作用域内有效。
+- 参数 `value`：无符号整数值，按十进制写出。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const String& name, Int64 value)
+```
+
+用 `String` 属性名写 64 位整数值。
+
+- 参数 `name`：属性名，按内容长度转义后写出；仅在对象作用域内有效。
+- 参数 `value`：整数值，覆盖 `Int64` 全范围。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const String& name, double value)
+```
+
+用 `String` 属性名写双精度浮点值，NaN 与无穷大写成 `null`。
+
+- 参数 `name`：属性名，按内容长度转义后写出；仅在对象作用域内有效。
+- 参数 `value`：浮点值；整数值写成整数形式，其余用 `%.17g` 保证无损往返。
+#### `Utf8JsonWriter::WriteBoolean`（方法）
+
+```cpp
+void WriteBoolean(const String& name, bool value)
+```
+
+用 `String` 属性名写布尔值。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+- 参数 `value`：布尔值，写出 `true` 或 `false` 字面量。
+#### `Utf8JsonWriter::WriteNull`（方法）
+
+```cpp
+void WriteNull(const String& name)
+```
+
+用 `String` 属性名写值为 `null` 的属性。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const String& value)
+```
+
+写字符串值：先经 `BeforeValue` 处理分隔，再追加转义后的内容。
+
+- 参数 `value`：字符串值；仅转义引号、反斜杠及 `0x20` 以下控制字符，非 ASCII 字节原样输出为 UTF-8。
+- 说明：按连续无需转义的区间批量追加，普通文本一次 `memcpy` 完成，不逐字节写入。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const char* value)
+```
+
+用 C 字符串写字符串值，字面量无需先构造 `String`。
+
+- 参数 `value`：以空字符结尾的字符串；传 `nullptr` 按空串写入。
+- 说明：仍经 `BeforeValue` 消费 `pendingName`，转义规则与 `String` 版本一致。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(Int32 value)
+```
+
+写 32 位整数值，作为数组元素或对象中属性名后的值。
+
+- 参数 `value`：整数值，按 `%d` 十进制写出，可为负数。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(Int64 value)
+```
+
+写 64 位整数值，按 `%lld` 格式化以支持完整范围。
+
+- 参数 `value`：整数值，覆盖 `Int64` 全范围。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(UInt64 value)
+```
+
+写无符号 64 位整数值，按 `%llu` 格式化。
+
+- 参数 `value`：无符号整数值，不会输出负号。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(double value)
+```
+
+写双精度浮点值：NaN 与无穷大写成 `null`，其余走最短往返格式。
+
+- 参数 `value`：浮点值；值为整数且在安全范围内时写成整数形式，避免 `1.0000000000000001` 这类冗余。
+- 说明：非整数用 `%.17g` 保证二进制往返无损；NaN/Infinity 写 `null` 因为 JSON 无对应字面量。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(float value)
+```
+
+写单精度浮点值，先提升为 `double` 再复用双精度格式化路径。
+
+- 参数 `value`：单精度浮点值；提升到双精度不改变其数值，故输出与直接写该 double 一致。
+#### `Utf8JsonWriter::WriteBoolean`（方法）
+
+```cpp
+void WriteBoolean(bool value)
+```
+
+写布尔值，输出 JSON 字面量 `true` 或 `false`。
+
+- 参数 `value`：布尔值，决定写出的字面量。
+#### `Utf8JsonWriter::WriteNull`（方法）
+
+```cpp
+void WriteNull()
+```
+
+写 JSON 字面量 `null`，表示空值。
+
+- 说明：与布尔、数值一样先经 `BeforeValue`，保证数组中元素间自动补逗号。
+#### `Utf8JsonWriter::WriteBase64String`（方法）
+
+```cpp
+void WriteBase64String(const Byte* data, SizeType count)
+```
+
+写成 Base64 字符串（对应 JsonSerializer 的 byte[] 约定）
+
+- 参数 `data`：待编码字节缓冲；可与 `count` 同为 0 或空指针表示空数组。
+- 参数 `count`：缓冲中的字节数；`data` 为空指针时须为 0。
+- 说明：先按编码上限预留空间再按实际长度收窄；若编码未完成则回滚，只保留空引号对。
+#### `Utf8JsonWriter::WriteBase64String`（方法）
+
+```cpp
+void WriteBase64String(const String& name, const Byte* data, SizeType count)
+```
+
+用属性名写 Base64 字符串值，等价于先写名再写字节数组。
+
+- 参数 `name`：属性名，仅在对象作用域内有效。
+- 参数 `data`：待编码字节缓冲，允许为空指针（需 `count` 为 0）。
+- 参数 `count`：字节数，决定编码后的字符串长度。
+#### `Utf8JsonWriter::WritePropertyName`（方法）
+
+```cpp
+void WritePropertyName(const CharT* name)
+```
+
+写任意宽度的 C 字符串属性名，先转码为 UTF-8 再交给同一套属性名逻辑。
+
+- 参数 `name`：宽字符 C 字符串，传 `nullptr` 按空串处理。
+- 说明：`CharT` 为 `char` 时本模板被排除，落回不转码的非模板快路径。
+#### `Utf8JsonWriter::WritePropertyName`（方法）
+
+```cpp
+void WritePropertyName(const BasicString<CharT>& name)
+```
+
+写 `BasicString` 形式的宽字符属性名，按内容长度转码为 UTF-8。
+
+- 参数 `name`：任意字符宽度的字符串，允许为空串。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const CharT* value)
+```
+
+写任意宽度的 C 字符串值，先转码为 UTF-8 再走相同的转义路径。
+
+- 参数 `value`：宽字符 C 字符串，传 `nullptr` 按空串处理。
+- 说明：输出永远是 UTF-8；`char` 输入落回非模板快路径，不产生转码开销。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const BasicString<CharT>& value)
+```
+
+写 `BasicString` 形式的宽字符值，按内容长度转码为 UTF-8。
+
+- 参数 `value`：任意字符宽度的字符串，允许为空串。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const NameChar* name, const BasicString<ValueChar>& value)
+```
+
+属性名任意字符宽度，值可以是任意字符宽度的 BasicString （覆盖 `WriteString(L"名", String("值"))` 这类组合； (char, char) 被 enable_if 排除，落回上面的非模板快路径）
+
+- 参数 `name`：宽字符属性名，先转码为 UTF-8 再写出。
+- 参数 `value`：任意字符宽度的值字符串，按 `ValueChar` 转码后写出。
+#### `Utf8JsonWriter::WriteString`（方法）
+
+```cpp
+void WriteString(const NameChar* name, const ValueChar* value)
+```
+
+属性名与值都可以是任意字符宽度（可以不同：L"名" 配 "值" 也行）
+
+- 参数 `name`：宽字符属性名 C 字符串，先转码为 UTF-8。
+- 参数 `value`：宽字符值 C 字符串，可与名的字符宽度不同，按 `ValueChar` 转码。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const CharT* name, Int32 value)
+```
+
+用宽字符属性名写 32 位整数值，名先转码为 UTF-8。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 参数 `value`：整数值，按十进制写出。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const CharT* name, Int64 value)
+```
+
+用宽字符属性名写 64 位整数值，覆盖 `Int64` 全范围。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 参数 `value`：整数值，按十进制写出。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const CharT* name, UInt64 value)
+```
+
+用宽字符属性名写无符号 64 位整数值。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 参数 `value`：无符号整数值，按十进制写出。
+#### `Utf8JsonWriter::WriteNumber`（方法）
+
+```cpp
+void WriteNumber(const CharT* name, double value)
+```
+
+用宽字符属性名写双精度浮点值，NaN 与无穷大写成 `null`。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 参数 `value`：浮点值，按整数或 `%.17g` 形式写出。
+#### `Utf8JsonWriter::WriteBoolean`（方法）
+
+```cpp
+void WriteBoolean(const CharT* name, bool value)
+```
+
+用宽字符属性名写布尔值。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 参数 `value`：布尔值，写出 `true` 或 `false`。
+#### `Utf8JsonWriter::WriteNull`（方法）
+
+```cpp
+void WriteNull(const CharT* name)
+```
+
+用宽字符属性名写值为 `null` 的属性。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+#### `Utf8JsonWriter::WriteStartObject`（方法）
+
+```cpp
+void WriteStartObject(const CharT* name)
+```
+
+用宽字符属性名写名并开始对象值，名先转码为 UTF-8。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 说明：须以 `WriteEndObject` 闭合。
+#### `Utf8JsonWriter::WriteStartArray`（方法）
+
+```cpp
+void WriteStartArray(const CharT* name)
+```
+
+用宽字符属性名写名并开始数组值，名先转码为 UTF-8。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 说明：须以 `WriteEndArray` 闭合。
+#### `Utf8JsonWriter::WriteBase64String`（方法）
+
+```cpp
+void WriteBase64String(const CharT* name, const Byte* data, SizeType count)
+```
+
+用宽字符属性名写 Base64 字符串值，名先转码为 UTF-8。
+
+- 参数 `name`：宽字符属性名，转码后按 JSON 规则转义。
+- 参数 `data`：待编码字节缓冲，允许为空指针（需 `count` 为 0）。
+- 参数 `count`：字节数，决定编码后的字符串长度。
+#### `Utf8JsonWriter::Flush`（方法）
+
+```cpp
+bool Flush()
+```
+
+把缓冲写进底层流（纯内存模式下什么都不做）
+
+- 返回：成功时返回 `true`，包括流为空或纯内存模式的短路情况；底层写入返回负值时返回 `false` 且保留缓冲。
+- 说明：成功后只清空字节缓冲，不重置作用域栈与 `pendingName`；要完全复用请调用 `Reset`。
+#### `Utf8JsonWriter::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空所有状态，可复用同一个写出器写下一个文档
+
+- 说明：同时清空缓冲、作用域栈并复位 `pendingName`；不解除与底层流的绑定关系。
+#### `Utf8JsonWriter::Depth`（方法）
+
+```cpp
+SizeType Depth() const noexcept
+```
+
+还没闭合的对象 / 数组层数（写完一个完整文档后应为 0）
+
+- 返回：返回当前作用域栈深度；顶层单值文档为 0，每打开一个容器加一。
+#### `Utf8JsonWriter::WrittenBytes`（方法）
+
+```cpp
+const Collections::List<Byte>& WrittenBytes() const noexcept
+```
+
+读取当前累积的 UTF-8 字节缓冲，供直接写出或调试检查。
+
+- 返回：返回内部字节列表的常量引用，包含尚未 `Flush` 的内容；流模式下 `Flush` 后会清空。
+#### `Utf8JsonWriter::ToText`（方法）
+
+```cpp
+String ToText() const
+```
+
+取全部输出（纯内存模式）。空文档返回**空字符串**而不是默认构造的 String—— 后者 CStr() 是 nullptr，调用方 `std::string(writer.ToText().CStr())` 会崩。
+
+- 返回：返回由缓冲字节直接构造的 `String`（按 UTF-8 解释）；空缓冲返回空串而非空指针。
+## ASL/Serialization/Json/JsonCanonical.h
+
+#### `AppendQuoted`（方法）
+
+```cpp
+inline void AppendQuoted(StringBuilder& output, const String& text)
+```
+
+函数 `AppendQuoted`：按参数完成对应操作。
+
+- 参数 `output`：输入参数 `output`。
+- 参数 `text`：输入参数 `text`。
+- 返回：操作结果。
+#### `Write`（方法）
+
+```cpp
+inline void Write(StringBuilder& output, const JsonValue& value)
+```
+
+函数 `Write`：按参数完成对应操作。
+
+- 参数 `output`：输入参数 `output`。
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `ToCanonicalJson`（方法）
+
+```cpp
+inline String ToCanonicalJson(const JsonValue& value)
+```
+
+函数 `ToCanonicalJson`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `ToCanonicalJson`（方法）
+
+```cpp
+inline String ToCanonicalJson(const JsonNode& node)
+```
+
+函数 `ToCanonicalJson`：按参数完成对应操作。
+
+- 参数 `node`：输入参数 `node`。
+- 返回：操作结果。
+#### `JsonCanonicalHash`（方法）
+
+```cpp
+inline UInt64 JsonCanonicalHash(const JsonValue& value)
+```
+
+函数 `JsonCanonicalHash`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `JsonCanonicalHash`（方法）
+
+```cpp
+inline UInt64 JsonCanonicalHash(const JsonNode& node)
+```
+
+函数 `JsonCanonicalHash`：按参数完成对应操作。
+
+- 参数 `node`：输入参数 `node`。
+- 返回：操作结果。
+## ASL/Serialization/Json/JsonNode.h
+
+#### `JsonNodePtr`（别名）
+
+```cpp
+using JsonNodePtr = Memory::UniquePointer<JsonNode>
+```
+
+树节点的独占句柄
+
+#### `JsonNode`（类型）
+
+```cpp
+class JsonNode {
+```
+
+类型 `JsonNode`：职责与用法见下列公开成员。
+
+#### `JsonNode::~JsonNode`（方法）
+
+```cpp
+virtual ~JsonNode()
+```
+
+提供 `~JsonNode` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNode::JsonNode`（方法）
+
+```cpp
+JsonNode(const JsonNode&)
+```
+
+构造 `JsonNode`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `const JsonNode&`。
+#### `JsonNode::operator`（方法）
+
+```cpp
+JsonNode& operator=(const JsonNode&)
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `JsonNode::JsonNode`（方法）
+
+```cpp
+JsonNode(JsonNode&&) noexcept
+```
+
+构造 `JsonNode`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `JsonNode&&`。
+#### `JsonNode::operator`（方法）
+
+```cpp
+JsonNode& operator=(JsonNode&&) noexcept
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `JsonNode::Type`（方法）
+
+```cpp
+virtual JsonType Type() const noexcept
+```
+
+提供 `Type` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNode::TypeName`（方法）
+
+```cpp
+const char* TypeName() const noexcept
+```
+
+提供 `TypeName` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNode::IsNull`（方法）
+
+```cpp
+bool IsNull() const noexcept
+```
+
+判断 `IsNull` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::IsBoolean`（方法）
+
+```cpp
+bool IsBoolean() const noexcept
+```
+
+判断 `IsBoolean` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::IsNumber`（方法）
+
+```cpp
+bool IsNumber() const noexcept
+```
+
+判断 `IsNumber` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::IsString`（方法）
+
+```cpp
+bool IsString() const noexcept
+```
+
+判断 `IsString` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::IsArray`（方法）
+
+```cpp
+bool IsArray() const noexcept
+```
+
+判断 `IsArray` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::IsObject`（方法）
+
+```cpp
+bool IsObject() const noexcept
+```
+
+判断 `IsObject` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::DeepClone`（方法）
+
+```cpp
+virtual JsonNodePtr DeepClone() const
+```
+
+深拷贝：返回一棵独立的新树
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::ToValue`（方法）
+
+```cpp
+virtual JsonValue ToValue() const
+```
+
+转回不可变的 JsonValue（可与 JsonDocument / JsonSerializer 互通）
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonNode::ToJsonString`（方法）
+
+```cpp
+String ToJsonString(bool pretty = false, int indentWidth = 2) const
+```
+
+提供 `ToJsonString` 相关的功能；具体语义见实现。
+
+- 参数 `pretty`：其类型与用途由方法签名决定。
+- 参数 `indentWidth`：其类型与用途由方法签名决定。
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonNode::AsObject`（方法）
+
+```cpp
+JsonObject& AsObject()
+```
+
+提供 `AsObject` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNode::AsObject`（方法）
+
+```cpp
+const JsonObject& AsObject() const
+```
+
+提供 `AsObject` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNode::AsArray`（方法）
+
+```cpp
+JsonArray& AsArray()
+```
+
+提供 `AsArray` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNode::AsArray`（方法）
+
+```cpp
+const JsonArray& AsArray() const
+```
+
+提供 `AsArray` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonNode::Parse`（方法）
+
+```cpp
+static JsonNodePtr Parse( const String& text, const JsonDocumentOptions& options = JsonDocumentOptions())
+```
+
+解析失败抛 FormatException
+
+#### `JsonNode::FromValue`（方法）
+
+```cpp
+static JsonNodePtr FromValue(const JsonValue& value)
+```
+
+从输入构造或解析出 `FromValue` 对应的值；非法输入的处理方式见返回值说明。
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive`（类型）
+
+```cpp
+class JsonPrimitive final : public JsonNode {
+```
+
+类型 `JsonPrimitive`：职责与用法见下列公开成员。
+
+#### `JsonPrimitive::JsonPrimitive`（方法）
+
+```cpp
+explicit JsonPrimitive(JsonValue primitive) noexcept : value(std::move(primitive))
+```
+
+提供 `JsonPrimitive` 相关的功能；具体语义见实现。
+
+- 参数 `primitive`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::CreateNull`（方法）
+
+```cpp
+static JsonNodePtr CreateNull()
+```
+
+构造并返回 `CreateNull` 描述的新实例或结果。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Create`（方法）
+
+```cpp
+static JsonNodePtr Create(bool boolean)
+```
+
+构造并返回 `Create` 描述的新实例或结果。
+
+- 参数 `boolean`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Create`（方法）
+
+```cpp
+static JsonNodePtr Create(double number)
+```
+
+构造并返回 `Create` 描述的新实例或结果。
+
+- 参数 `number`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Create`（方法）
+
+```cpp
+static JsonNodePtr Create(Int32 number)
+```
+
+构造并返回 `Create` 描述的新实例或结果。
+
+- 参数 `number`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Create`（方法）
+
+```cpp
+static JsonNodePtr Create(Int64 number)
+```
+
+构造并返回 `Create` 描述的新实例或结果。
+
+- 参数 `number`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Create`（方法）
+
+```cpp
+static JsonNodePtr Create(const String& text)
+```
+
+构造并返回 `Create` 描述的新实例或结果。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Create`（方法）
+
+```cpp
+static JsonNodePtr Create(const char* text)
+```
+
+构造并返回 `Create` 描述的新实例或结果。
+
+- 参数 `text`：输入文本（UTF-8 编码）。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Type`（方法）
+
+```cpp
+JsonType Type() const noexcept override
+```
+
+提供 `Type` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::Value`（方法）
+
+```cpp
+const JsonValue& Value() const noexcept
+```
+
+提供 `Value` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::AsBoolean`（方法）
+
+```cpp
+bool AsBoolean(bool fallback = false) const noexcept
+```
+
+提供 `AsBoolean` 相关的功能；具体语义见实现。
+
+- 参数 `fallback`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::AsNumber`（方法）
+
+```cpp
+double AsNumber(double fallback = 0.0) const noexcept
+```
+
+提供 `AsNumber` 相关的功能；具体语义见实现。
+
+- 参数 `fallback`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::AsInteger`（方法）
+
+```cpp
+Int64 AsInteger(Int64 fallback = 0) const noexcept
+```
+
+提供 `AsInteger` 相关的功能；具体语义见实现。
+
+- 参数 `fallback`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::AsString`（方法）
+
+```cpp
+String AsString(const String& fallback = String()) const
+```
+
+提供 `AsString` 相关的功能；具体语义见实现。
+
+- 参数 `fallback`：其类型与用途由方法签名决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::DeepClone`（方法）
+
+```cpp
+JsonNodePtr DeepClone() const override
+```
+
+提供 `DeepClone` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonPrimitive::ToValue`（方法）
+
+```cpp
+JsonValue ToValue() const override
+```
+
+提供 `ToValue` 相关的功能；具体语义见实现。
+
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonArray`（类型）
+
+```cpp
+class JsonArray final : public JsonNode {
+```
+
+类型 `JsonArray`：职责与用法见下列公开成员。
+
+#### `JsonArray::JsonArray`（方法）
+
+```cpp
+JsonArray()
+```
+
+提供 `JsonArray` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::JsonArray`（方法）
+
+```cpp
+JsonArray(JsonArray&&) noexcept
+```
+
+构造 `JsonArray`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `JsonArray&&`。
+#### `JsonArray::operator`（方法）
+
+```cpp
+JsonArray& operator=(JsonArray&&) noexcept
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `JsonArray::Type`（方法）
+
+```cpp
+JsonType Type() const noexcept override
+```
+
+提供 `Type` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+返回 `Count` 表示的计数或容量；空对象返回 0。
+
+- 返回：返回计数、长度或容量；空对象返回 0。
+#### `JsonArray::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+判断 `IsEmpty` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonArray::operator`（方法）
+
+```cpp
+JsonNode& operator[](SizeType index)
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `index`：输入参数 `index`。
+- 返回：操作结果。
+#### `JsonArray::operator`（方法）
+
+```cpp
+const JsonNode& operator[](SizeType index) const
+```
+
+函数 `operator`：按参数完成对应操作。
+
+- 参数 `index`：输入参数 `index`。
+- 返回：操作结果。
+#### `JsonArray::Add`（方法）
+
+```cpp
+JsonArray& Add(JsonNodePtr item)
+```
+
+追加一个节点（接管所有权）
+
+- 参数 `item`：单个元素。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonArray::Add`（方法）
+
+```cpp
+JsonArray& Add(const JsonValue& value)
+```
+
+追加一个标量（便捷重载）
+
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonArray::Insert`（方法）
+
+```cpp
+JsonArray& Insert(SizeType index, JsonNodePtr item)
+```
+
+向当前对象追加内容；容量不足时的扩容策略由实现决定。
+
+- 参数 `index`：从 0 开始的位置索引；越界行为见实现。
+- 参数 `item`：单个元素。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::RemoveAt`（方法）
+
+```cpp
+bool RemoveAt(SizeType index)
+```
+
+移除 `RemoveAt` 对应的元素；元素不存在时的行为见实现说明。
+
+- 参数 `index`：从 0 开始的位置索引；越界行为见实现。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::TakeAt`（方法）
+
+```cpp
+JsonNodePtr TakeAt(SizeType index)
+```
+
+移出某个位置的节点（所有权交给调用方）
+
+- 参数 `index`：从 0 开始的位置索引；越界行为见实现。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::Items`（方法）
+
+```cpp
+const Collections::List<JsonNodePtr>& Items() const noexcept
+```
+
+提供 `Items` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::DeepClone`（方法）
+
+```cpp
+JsonNodePtr DeepClone() const override
+```
+
+提供 `DeepClone` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonArray::ToValue`（方法）
+
+```cpp
+JsonValue ToValue() const override
+```
+
+提供 `ToValue` 相关的功能；具体语义见实现。
+
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `JsonObject`（类型）
+
+```cpp
+class JsonObject final : public JsonNode {
+```
+
+类型 `JsonObject`：职责与用法见下列公开成员。
+
+#### `JsonObject::JsonObject`（方法）
+
+```cpp
+JsonObject()
+```
+
+提供 `JsonObject` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonObject::JsonObject`（方法）
+
+```cpp
+JsonObject(JsonObject&&) noexcept
+```
+
+构造 `JsonObject`：按参数初始化实例。
+
+- 参数 `arg1`：输入参数 `JsonObject&&`。
+#### `JsonObject::operator`（方法）
+
+```cpp
+JsonObject& operator=(JsonObject&&) noexcept
+```
+
+保存 `operator` 的状态；类型与取值范围见声明。
+
+#### `JsonObject::Type`（方法）
+
+```cpp
+JsonType Type() const noexcept override
+```
+
+提供 `Type` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonObject::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+返回 `Count` 表示的计数或容量；空对象返回 0。
+
+- 返回：返回计数、长度或容量；空对象返回 0。
+#### `JsonObject::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+判断 `IsEmpty` 描述的条件是否成立。
+
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonObject::ContainsKey`（方法）
+
+```cpp
+bool ContainsKey(const String& key) const
+```
+
+判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。
+
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonObject::TryGetProperty`（方法）
+
+```cpp
+JsonNode* TryGetProperty(const String& key) const
+```
+
+查找成员；不存在返回 nullptr
+
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonObject::GetProperty`（方法）
+
+```cpp
+JsonNode& GetProperty(const String& key) const
+```
+
+取成员，不存在时抛 KeyNotFoundException
+
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonObject::Add`（方法）
+
+```cpp
+JsonObject& Add(const String& key, JsonNodePtr value)
+```
+
+添加成员；键已存在抛 InvalidOperationException（与 .NET 的 Add 一致）
+
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonObject::Set`（方法）
+
+```cpp
+JsonObject& Set(const String& key, JsonNodePtr value)
+```
+
+设置成员（存在则替换，保持原有顺序）
+
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonObject::Set`（方法）
+
+```cpp
+JsonObject& Set(const String& key, const JsonValue& value)
+```
+
+便捷重载：直接放标量
+
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 参数 `value`：要写入、比较或匹配的值。
+- 返回：条件成立时返回 `true`，否则返回 `false`。
+#### `JsonObject::Remove`（方法）
+
+```cpp
+bool Remove(const String& key)
+```
+
+移除 `Remove` 对应的元素；元素不存在时的行为见实现说明。
+
+- 参数 `key`：用于定位条目的键；比较规则由容器实现决定。
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonObject::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonObject::Members`（方法）
+
+```cpp
+const Collections::List<Pair<String, JsonNodePtr>>& Members() const noexcept
+```
+
+提供 `Members` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonObject::DeepClone`（方法）
+
+```cpp
+JsonNodePtr DeepClone() const override
+```
+
+提供 `DeepClone` 相关的功能；具体语义见实现。
+
+- 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `JsonObject::ToValue`（方法）
+
+```cpp
+JsonValue ToValue() const override
+```
+
+提供 `ToValue` 相关的功能；具体语义见实现。
+
+- 返回：返回格式化后的文本；失败或对象为空时返回空串。
+#### `AsObject`（方法）
+
+```cpp
+inline JsonObject& JsonNode::AsObject()
+```
+
+函数 `AsObject`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `AsObject`（方法）
+
+```cpp
+inline const JsonObject& JsonNode::AsObject() const
+```
+
+函数 `AsObject`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `AsArray`（方法）
+
+```cpp
+inline JsonArray& JsonNode::AsArray()
+```
+
+函数 `AsArray`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `AsArray`（方法）
+
+```cpp
+inline const JsonArray& JsonNode::AsArray() const
+```
+
+函数 `AsArray`：按参数完成对应操作。
+
+- 返回：操作结果。
+#### `FromValue`（方法）
+
+```cpp
+inline JsonNodePtr JsonNode::FromValue(const JsonValue& value)
+```
+
+函数 `FromValue`：按参数完成对应操作。
+
+- 参数 `value`：输入参数 `value`。
+- 返回：操作结果。
+#### `Parse`（方法）
+
+```cpp
+inline JsonNodePtr JsonNode::Parse(const String& text, const JsonDocumentOptions& options)
+```
+
+函数 `Parse`：按参数完成对应操作。
+
+- 参数 `text`：输入参数 `text`。
+- 参数 `options`：输入参数 `options`。
+- 返回：操作结果。

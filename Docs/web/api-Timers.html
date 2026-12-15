@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Timers · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html" class="active">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--timers">ASL API 参考 · Timers</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>5</td></tr>
+<tr><td>类型 / 别名</td><td>18</td></tr>
+<tr><td>方法 / 函数</td><td>69</td></tr>
+<tr><td>字段</td><td>16</td></tr>
+<tr><td>枚举值</td><td>6</td></tr>
+<tr><td>符号总数</td><td>109</td></tr>
+<tr><td>已文档化</td><td>109</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Timers/PeriodicTimer.h</code></li><li><code>ASL/Timers/RetryPolicy.h</code></li><li><code>ASL/Timers/Timer.h</code></li><li><code>ASL/Timers/TimerQueue.h</code></li><li><code>ASL/Timers/Timers.h</code></li></ul>
+<h2 id="asl-timers-periodictimerh">ASL/Timers/PeriodicTimer.h</h2>
+<h4 id="periodictimer类型"><code>PeriodicTimer</code>（类型）</h4>
+<pre><code class="language-cpp">class PeriodicTimer final {</code></pre>
+<p>类型 <code>PeriodicTimer</code>：职责与用法见下列公开成员。</p>
+<h4 id="periodictimerperiodictimer方法"><code>PeriodicTimer::PeriodicTimer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PeriodicTimer(Time::TimeSpan tickPeriod) : period(tickPeriod) , disposed(false) , stopRequested(false)</code></pre>
+<p>提供 <code>PeriodicTimer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>tickPeriod</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="periodictimerperiodictimer方法"><code>PeriodicTimer::~PeriodicTimer</code>（方法）</h4>
+<pre><code class="language-cpp">~PeriodicTimer()</code></pre>
+<p>提供 <code>~PeriodicTimer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="periodictimerperiodictimer方法"><code>PeriodicTimer::PeriodicTimer</code>（方法）</h4>
+<pre><code class="language-cpp">PeriodicTimer(const PeriodicTimer&amp;)</code></pre>
+<p>构造 <code>PeriodicTimer</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const PeriodicTimer&amp;</code>。</li></ul>
+<h4 id="periodictimeroperator方法"><code>PeriodicTimer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PeriodicTimer&amp; operator=(const PeriodicTimer&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="periodictimerperiod方法"><code>PeriodicTimer::Period</code>（方法）</h4>
+<pre><code class="language-cpp">Time::TimeSpan Period() const noexcept</code></pre>
+<p>提供 <code>Period</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="periodictimerwaitfornexttickasync方法"><code>PeriodicTimer::WaitForNextTickAsync</code>（方法）</h4>
+<pre><code class="language-cpp">Threading::Task&lt;bool&gt; WaitForNextTickAsync( Threading::CancellationToken token = Threading::CancellationToken())</code></pre>
+<p>等待下一个 tick；返回 false 表示计时器已释放</p>
+<h4 id="periodictimerdispose方法"><code>PeriodicTimer::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose()</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="periodictimerisdisposed方法"><code>PeriodicTimer::IsDisposed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsDisposed() const noexcept</code></pre>
+<p>判断 <code>IsDisposed</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h2 id="asl-timers-retrypolicyh">ASL/Timers/RetryPolicy.h</h2>
+<h4 id="backoffkind类型"><code>BackoffKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class BackoffKind : UInt8 {</code></pre>
+<p>退避曲线：第 n 次失败后的基础延迟如何随 n 增长（n 从 1 开始）。</p>
+<h4 id="fixed枚举值"><code>Fixed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Fixed = 0</code></pre>
+<p>固定：每次都是 BaseDelayMs。</p>
+<h4 id="linear枚举值"><code>Linear</code>（枚举值）</h4>
+<pre><code class="language-cpp">Linear = 1</code></pre>
+<p>线性：BaseDelayMs 乘以 n。</p>
+<h4 id="exponential枚举值"><code>Exponential</code>（枚举值）</h4>
+<pre><code class="language-cpp">Exponential = 2</code></pre>
+<p>指数：BaseDelayMs 乘以 2 的 n-1 次方。</p>
+<h4 id="retryoptions类型"><code>RetryOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct RetryOptions {</code></pre>
+<p>重试策略的配置。字段默认值即"3 次尝试、指数退避 100ms、上限 30s、不抖动"。</p>
+<h4 id="retryoptionsmaxattempts字段"><code>RetryOptions::MaxAttempts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxAttempts = 3</code></pre>
+<p>总尝试次数（含首次）；0 按 1 处理，即完全不重试。</p>
+<h4 id="retryoptionskind字段"><code>RetryOptions::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">BackoffKind Kind = BackoffKind::Exponential</code></pre>
+<p>退避曲线；决定基础延迟随失败次数如何增长。</p>
+<h4 id="retryoptionsbasedelayms字段"><code>RetryOptions::BaseDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 BaseDelayMs = 100</code></pre>
+<p>基础延迟（毫秒）；负值按 0 处理。</p>
+<h4 id="retryoptionsmaxdelayms字段"><code>RetryOptions::MaxDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 MaxDelayMs = 30000</code></pre>
+<p>延迟上限（毫秒）；负值表示不设上限，0 表示延迟恒为 0。</p>
+<h4 id="retryoptionsjitterratio字段"><code>RetryOptions::JitterRatio</code>（字段）</h4>
+<pre><code class="language-cpp">double JitterRatio = 0.0</code></pre>
+<p>抖动幅度，取值 0..1（超出范围会被夹紧）；0 表示不抖动。</p>
+<h4 id="retryoptionsusejitter字段"><code>RetryOptions::UseJitter</code>（字段）</h4>
+<pre><code class="language-cpp">bool UseJitter = false</code></pre>
+<p>是否启用抖动；为 false 时 JitterRatio 被忽略。</p>
+<h4 id="retrypolicy类型"><code>RetryPolicy</code>（类型）</h4>
+<pre><code class="language-cpp">class RetryPolicy final {</code></pre>
+<p>退避计算器：给定"已失败次数"，给出下一次尝试前的等待毫秒数。 自身不睡眠、不计数、不持有状态（随机源除外），因此可安全复用。</p>
+<h4 id="retrypolicyretrypolicy方法"><code>RetryPolicy::RetryPolicy</code>（方法）</h4>
+<pre><code class="language-cpp">explicit RetryPolicy(const RetryOptions&amp; options = RetryOptions()) : options(options) , attemptTimeoutMs(-1) , randomSource(nullptr)</code></pre>
+<p>用一份配置构造；配置按值拷贝，之后修改原对象不影响本实例。</p>
+<ul><li>参数 <code>options</code>：退避配置，默认值与 RetryOptions 的字段默认值一致。</li></ul>
+<h4 id="retrypolicydelayafterfailure方法"><code>RetryPolicy::DelayAfterFailure</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 DelayAfterFailure(UInt32 attempt)</code></pre>
+<p>第 次失败之后、下一次尝试之前的等待毫秒数。</p>
+<ul><li>参数 <code>attempt</code>：已失败的次数，从 1 开始；0 或超过尝试次数上限时返回 -1。</li><li>返回：大于等于 0 的毫秒数（可能为 0，表示立即重试）；不再有下一次尝试时返回 -1。 抖动在饱和之后施加，最终结果仍被夹在 0..MaxDelayMs 之内，不会越界。</li><li>说明：计算顺序：按 Kind 求基础延迟 → 截断到 MaxDelayMs → 乘抖动因子 → 四舍五入到毫秒 → 再次夹到 0..MaxDelayMs。两次夹紧是必要的： 抖动可能把已截断的值推高到上限之上。</li></ul>
+<h4 id="retrypolicysetattempttimeout方法"><code>RetryPolicy::SetAttemptTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAttemptTimeout(Int64 timeoutMs)</code></pre>
+<p>设置单次尝试的超时（毫秒）；非正值一律归一为 -1（无超时）。</p>
+<ul><li>参数 <code>timeoutMs</code>：超时毫秒数；0 与负数都表示不设超时。</li></ul>
+<h4 id="retrypolicyattempttimeout方法"><code>RetryPolicy::AttemptTimeout</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 AttemptTimeout() const noexcept</code></pre>
+<p>单次尝试的超时（毫秒）；-1 表示无超时。</p>
+<ul><li>返回：超时毫秒数，或 -1。</li></ul>
+<h4 id="retrypolicyshouldretry方法"><code>RetryPolicy::ShouldRetry</code>（方法）</h4>
+<pre><code class="language-cpp">bool ShouldRetry(UInt32 failedAttempts) const noexcept</code></pre>
+<p>已失败 次之后是否还值得再试。 与 DelayAfterFailure 严格一致：参数为 0 视为"尚未失败"，不做重试判断，返回 false。</p>
+<ul><li>参数 <code>failedAttempts</code>：已失败的次数。</li><li>返回：failedAttempts 在 1..MaxAttempts-1 之间时为 true。</li></ul>
+<h4 id="retrypolicysetrandomsource方法"><code>RetryPolicy::SetRandomSource</code>（方法）</h4>
+<pre><code class="language-cpp">void SetRandomSource(Delegate&lt;double()&gt; source)</code></pre>
+<p>注入抖动随机源，约定返回 0..1 的 double。传入空委托即恢复确定性的 0.5， 此时"启用抖动"不会改变延迟值。</p>
+<ul><li>参数 <code>source</code>：随机源；越界返回值会被夹紧，NaN 视为 0。</li></ul>
+<h4 id="retrypolicyoptions方法"><code>RetryPolicy::Options</code>（方法）</h4>
+<pre><code class="language-cpp">const RetryOptions&amp; Options() const noexcept</code></pre>
+<p>当前配置的只读引用。</p>
+<ul><li>返回：构造时拷贝进来的配置。</li></ul>
+<h4 id="circuitstate类型"><code>CircuitState</code>（类型）</h4>
+<pre><code class="language-cpp">enum class CircuitState : UInt8 {</code></pre>
+<p>断路器的三个状态。</p>
+<h4 id="closed枚举值"><code>Closed</code>（枚举值）</h4>
+<pre><code class="language-cpp">Closed = 0</code></pre>
+<p>闭合：正常放行请求，连续失败累加。</p>
+<h4 id="open枚举值"><code>Open</code>（枚举值）</h4>
+<pre><code class="language-cpp">Open = 1</code></pre>
+<p>断开：一律拒绝请求，直到冷却期结束。</p>
+<h4 id="halfopen枚举值"><code>HalfOpen</code>（枚举值）</h4>
+<pre><code class="language-cpp">HalfOpen = 2</code></pre>
+<p>半开：正在放行一次试探请求，等待它的结果。</p>
+<h4 id="circuitbreaker类型"><code>CircuitBreaker</code>（类型）</h4>
+<pre><code class="language-cpp">class CircuitBreaker final {</code></pre>
+<p>熔断状态机。所有时间都由调用方以毫秒时间戳传入，自身不读时钟， 因此可以在测试里把"冷却 30 秒"压缩成两次函数调用。</p>
+<ul><li>说明：状态机语义： <em> Closed：成功清零连续失败；失败累加，达到阈值即转 Open，TrippedCount 加 1； </em> Open：拒绝一切请求；成功与失败记录都被忽略（请求本不该被放行）， 冷却期结束后由 AllowRequest 放行一次并转入 HalfOpen； * HalfOpen：只放行过一次试探，等待 RecordSuccess / RecordFailure； 成功转 Closed 并清零连续失败，失败重新转 Open 并把冷却起点重置为本次时间， TrippedCount 再加 1。HalfOpen 不会自行超时退出，必须有一个结果落到这里。</li></ul>
+<h4 id="circuitbreakercircuitbreaker方法"><code>CircuitBreaker::CircuitBreaker</code>（方法）</h4>
+<pre><code class="language-cpp">explicit CircuitBreaker(UInt32 failureThreshold = 5, Int64 openDurationMs = 30000) : threshold(failureThreshold == 0 ? 1u : failureThreshold) , openDurationMs(openDurationMs &gt; 0 ? openDurationMs : 0) , state(CircuitState::Closed) , failures(0) , trips(0) , openedAtMs(0)</code></pre>
+<p>构造断路器，初始为 Closed。</p>
+<ul><li>参数 <code>failureThreshold</code>：连续失败阈值；0 按 1 处理。</li><li>参数 <code>openDurationMs</code>：冷却时长（毫秒）；非正值表示冷却立即结束。</li></ul>
+<h4 id="circuitbreakerrecordsuccess方法"><code>CircuitBreaker::RecordSuccess</code>（方法）</h4>
+<pre><code class="language-cpp">void RecordSuccess(Int64 nowMs)</code></pre>
+<p>记录一次成功。Closed 下清零连续失败；HalfOpen 下转 Closed 并清零； Open 下忽略 —— 该状态本不该有请求在跑，计数只会污染状态机。</p>
+<ul><li>参数 <code>nowMs</code>：本次成功的完成时刻（毫秒时间戳）。</li></ul>
+<h4 id="circuitbreakerrecordfailure方法"><code>CircuitBreaker::RecordFailure</code>（方法）</h4>
+<pre><code class="language-cpp">void RecordFailure(Int64 nowMs)</code></pre>
+<p>记录一次失败。Closed 下累加，达到阈值转 Open；HalfOpen 下立刻重新 Open 并把冷却起点设为 nowMs；Open 下忽略。</p>
+<ul><li>参数 <code>nowMs</code>：本次失败的完成时刻（毫秒时间戳）。</li></ul>
+<h4 id="circuitbreakerallowrequest方法"><code>CircuitBreaker::AllowRequest</code>（方法）</h4>
+<pre><code class="language-cpp">bool AllowRequest(Int64 nowMs)</code></pre>
+<p>请求放行。Closed 直接放行；Open 且已过冷却期则转入 HalfOpen 并放行一次； Open 尚在冷却期、或 HalfOpen 已放行过试探，都返回 false。</p>
+<ul><li>参数 <code>nowMs</code>：请求时刻（毫秒时间戳）。</li><li>返回：允许这一次请求返回 true，否则返回 false。</li><li>说明：HalfOpen 只放行一次：第二次调用返回 false，直到 RecordSuccess / RecordFailure 给出结果。这样在单线程模型下不会同时存在两个试探请求。</li></ul>
+<h4 id="circuitbreakerstate方法"><code>CircuitBreaker::State</code>（方法）</h4>
+<pre><code class="language-cpp">CircuitState State(Int64 nowMs) const noexcept</code></pre>
+<p>nowMs 时刻的对外状态。与 AllowRequest 一致地把"Open 且冷却已过"投影成 HalfOpen，但不修改内部状态 —— 真正的转换仍由 AllowRequest / Record* 落实。</p>
+<ul><li>参数 <code>nowMs</code>：观察时刻（毫秒时间戳）。</li><li>返回：Closed、Open 或 HalfOpen。</li></ul>
+<h4 id="circuitbreakerconsecutivefailures方法"><code>CircuitBreaker::ConsecutiveFailures</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 ConsecutiveFailures() const noexcept</code></pre>
+<p>当前连续失败次数。</p>
+<ul><li>返回：Closed 下为累计值（成功即清零），Open 下为触发时的值。</li></ul>
+<h4 id="circuitbreakertrippedcount方法"><code>CircuitBreaker::TrippedCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 TrippedCount() const noexcept</code></pre>
+<p>累计熔断次数（生命周期内，Reset 不清零）。</p>
+<ul><li>返回：每次从 Closed / HalfOpen 转入 Open 加 1。</li></ul>
+<h4 id="circuitbreakerreset方法"><code>CircuitBreaker::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset()</code></pre>
+<p>回到 Closed 并清零连续失败与冷却起点；累计熔断次数保留（它是诊断量， 需要完全清零请新建实例）。</p>
+<h4 id="retryresult类型"><code>RetryResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct RetryResult {</code></pre>
+<p>一次 RetryExecutor 运行的产出。</p>
+<h4 id="retryresultsucceeded字段"><code>RetryResult::Succeeded</code>（字段）</h4>
+<pre><code class="language-cpp">bool Succeeded = false</code></pre>
+<p>最终是否成功（至少有一次尝试返回 true）。</p>
+<h4 id="retryresultattempts字段"><code>RetryResult::Attempts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Attempts</code></pre>
+<p>实际执行的尝试次数，含首次；操作委托为空时为 0。</p>
+<h4 id="retryresulttotaldelayms字段"><code>RetryResult::TotalDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 TotalDelayMs</code></pre>
+<p>策略给出的延迟总和（毫秒）；sleep 为空时也照样累计，便于断言。</p>
+<h4 id="retryresultlasterror字段"><code>RetryResult::LastError</code>（字段）</h4>
+<pre><code class="language-cpp">String LastError</code></pre>
+<p>最后一次失败的原因；成功时为空串，即使中途失败过。</p>
+<h4 id="retryexecutor类型"><code>RetryExecutor</code>（类型）</h4>
+<pre><code class="language-cpp">class RetryExecutor final {</code></pre>
+<p>把"尝试 + 退避等待"串成循环。只依赖 RetryPolicy 与注入的 sleep， 不读时钟、不睡眠、不检查 CircuitBreaker。</p>
+<ul><li>说明：与断路器的组合方式（保持单一职责，因此不在内部自动联动）： if (breaker.AllowRequest(now)) { RetryResult result = RetryExecutor::Execute(policy, operation, sleep); if (result.Succeeded) { breaker.RecordSuccess(now); } else { breaker.RecordFailure(now); } } 即：熔断器决定"这一轮要不要跑"，执行器决定"这一轮跑几次、每次隔多久"。 每次尝试的成败由调用方（或 RetryTelemetry）自行计数。</li></ul>
+<h4 id="retryexecutorexecute方法"><code>RetryExecutor::Execute</code>（方法）</h4>
+<pre><code class="language-cpp">static RetryResult Execute(RetryPolicy&amp; policy, Delegate&lt;bool(String&amp;)&gt; operation, Delegate&lt;void(Int64)&gt; sleep = nullptr)</code></pre>
+<p>按策略执行操作。 返回 true 表示成功； 返回 false 时通过 error 带出原因。两次尝试之间调用 sleep(延迟毫秒)。</p>
+<ul><li>参数 <code>policy</code>：退避策略；只读取，不被修改。</li><li>参数 <code>operation</code>：单词尝试；返回 true 结束循环，失败时写 error。</li><li>参数 <code>sleep</code>：等待回调，可为空（空则只累计 TotalDelayMs 而不真正等待）。</li><li>返回：尝试次数、延迟总和与最终错误。</li><li>说明：尝试上限取自 policy.Options().MaxAttempts（0 按 1 处理）。延迟为 0 时仍会调用 sleep(0)，让调用方能观察到"策略决定立即重试"。operation 抛出的异常不被捕获， 会直接传播给调用方 —— 需要隔离时请在 operation 内部自行 try/catch。</li></ul>
+<h4 id="retrytelemetry类型"><code>RetryTelemetry</code>（类型）</h4>
+<pre><code class="language-cpp">struct RetryTelemetry {</code></pre>
+<p>重试相关的累计计数器。刻意做成纯数据：执行器与策略都不写它， 由调用方在每次尝试后自行累加，从而不引入任何共享状态。</p>
+<ul><li>说明：计数口径与 RetryResult 对齐：每次尝试结束各加一次 Attempts， 成功再 Successes 加 1，失败再 Failures 加 1，因此满足 Successes 加 Failures 等于 Attempts；SuccessRate 的分母就是 Attempts。 TotalDelayMs 累加策略给出的延迟（与是否真的睡眠无关），CircuitOpens 在 观察到断路器转入 Open 时加 1。</li></ul>
+<h4 id="retrytelemetryattempts字段"><code>RetryTelemetry::Attempts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Attempts</code></pre>
+<p>尝试总次数（含重试）。</p>
+<h4 id="retrytelemetrysuccesses字段"><code>RetryTelemetry::Successes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Successes</code></pre>
+<p>成功次数（每次成功尝试计 1）。</p>
+<h4 id="retrytelemetryfailures字段"><code>RetryTelemetry::Failures</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Failures</code></pre>
+<p>失败次数（每次失败尝试计 1）。</p>
+<h4 id="retrytelemetrycircuitopens字段"><code>RetryTelemetry::CircuitOpens</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 CircuitOpens</code></pre>
+<p>断路器转入 Open 的次数。</p>
+<h4 id="retrytelemetrytotaldelayms字段"><code>RetryTelemetry::TotalDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 TotalDelayMs</code></pre>
+<p>策略给出的延迟总和（毫秒）。</p>
+<h4 id="retrytelemetrysuccessrate方法"><code>RetryTelemetry::SuccessRate</code>（方法）</h4>
+<pre><code class="language-cpp">double SuccessRate() const noexcept</code></pre>
+<p>成功率 = Successes / Attempts；一次尝试都没有时为 0.0。</p>
+<ul><li>返回：0.0 到 1.0 之间的比值。</li></ul>
+<h4 id="retrytelemetrytotext方法"><code>RetryTelemetry::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>把全部计数与成功率拼成可读文本，便于日志与测试断言。</p>
+<ul><li>返回：形如 "RetryTelemetry{Attempts=.. Successes=.. Failures=.. CircuitOpens=.. TotalDelayMs=.. SuccessRate=..}" 的文本。</li></ul>
+<h2 id="asl-timers-timerh">ASL/Timers/Timer.h</h2>
+<h4 id="itimer类型"><code>ITimer</code>（类型）</h4>
+<pre><code class="language-cpp">class ITimer {</code></pre>
+<p>类型 <code>ITimer</code>：职责与用法见下列公开成员。</p>
+<h4 id="itimeritimer方法"><code>ITimer::~ITimer</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~ITimer()</code></pre>
+<p>提供 <code>~ITimer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="itimerchange方法"><code>ITimer::Change</code>（方法）</h4>
+<pre><code class="language-cpp">virtual bool Change(Time::TimeSpan dueTime, Time::TimeSpan period)</code></pre>
+<p>修改到期时间与周期；dueTime 为负表示暂停</p>
+<ul><li>参数 <code>dueTime</code>：其类型与用途由方法签名决定。</li><li>参数 <code>period</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="itimerdispose方法"><code>ITimer::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Dispose()</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="itimerid方法"><code>ITimer::Id</code>（方法）</h4>
+<pre><code class="language-cpp">virtual UInt64 Id() const noexcept</code></pre>
+<p>提供 <code>Id</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timer类型"><code>Timer</code>（类型）</h4>
+<pre><code class="language-cpp">class Timer final : public ITimer {</code></pre>
+<p>类型 <code>Timer</code>：职责与用法见下列公开成员。</p>
+<h4 id="timercallback别名"><code>Timer::Callback</code>（别名）</h4>
+<pre><code class="language-cpp">using Callback = Delegate&lt;void()&gt;</code></pre>
+<p>别名 <code>Callback</code>：等价于声明中的目标类型。</p>
+<h4 id="timerinfinitetimespan方法"><code>Timer::InfiniteTimeSpan</code>（方法）</h4>
+<pre><code class="language-cpp">static Time::TimeSpan InfiniteTimeSpan() noexcept</code></pre>
+<p>永不触发的时长（对应 Timeout.InfiniteTimeSpan）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timertimer方法"><code>Timer::Timer</code>（方法）</h4>
+<pre><code class="language-cpp">Timer() noexcept : timerId(0) , disposed(false)</code></pre>
+<p>提供 <code>Timer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timertimer方法"><code>Timer::Timer</code>（方法）</h4>
+<pre><code class="language-cpp">Timer(Callback callback, Time::TimeSpan dueTime, Time::TimeSpan period) : timerId(0) , disposed(false)</code></pre>
+<p>提供 <code>Timer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>callback</code>：回调函数。</li><li>参数 <code>dueTime</code>：其类型与用途由方法签名决定。</li><li>参数 <code>period</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timertimer方法"><code>Timer::~Timer</code>（方法）</h4>
+<pre><code class="language-cpp">~Timer() override</code></pre>
+<p>提供 <code>~Timer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timertimer方法"><code>Timer::Timer</code>（方法）</h4>
+<pre><code class="language-cpp">Timer(const Timer&amp;)</code></pre>
+<p>构造 <code>Timer</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Timer&amp;</code>。</li></ul>
+<h4 id="timeroperator方法"><code>Timer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Timer&amp; operator=(const Timer&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="timertimer方法"><code>Timer::Timer</code>（方法）</h4>
+<pre><code class="language-cpp">Timer(Timer&amp;&amp; other) noexcept : timerId(other.timerId) , disposed(other.disposed)</code></pre>
+<p>提供 <code>Timer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timeroperator方法"><code>Timer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Timer&amp; operator=(Timer&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="timerchange方法"><code>Timer::Change</code>（方法）</h4>
+<pre><code class="language-cpp">bool Change(Time::TimeSpan dueTime, Time::TimeSpan period) override</code></pre>
+<p>提供 <code>Change</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>dueTime</code>：其类型与用途由方法签名决定。</li><li>参数 <code>period</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerdispose方法"><code>Timer::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose() override</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerid方法"><code>Timer::Id</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Id() const noexcept override</code></pre>
+<p>提供 <code>Id</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerisdisposed方法"><code>Timer::IsDisposed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsDisposed() const noexcept</code></pre>
+<p>判断 <code>IsDisposed</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="elapsedeventargs类型"><code>ElapsedEventArgs</code>（类型）</h4>
+<pre><code class="language-cpp">struct ElapsedEventArgs {</code></pre>
+<p>类型 <code>ElapsedEventArgs</code>：职责与用法见下列公开成员。</p>
+<h4 id="elapsedeventargssignaltime字段"><code>ElapsedEventArgs::SignalTime</code>（字段）</h4>
+<pre><code class="language-cpp">Time::DateTime SignalTime</code></pre>
+<p>保存 <code>SignalTime</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="elapsedeventargselapsedeventargs方法"><code>ElapsedEventArgs::ElapsedEventArgs</code>（方法）</h4>
+<pre><code class="language-cpp">ElapsedEventArgs() : SignalTime(Time::DateTime::Now())</code></pre>
+<p>提供 <code>ElapsedEventArgs</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimer类型"><code>SystemTimer</code>（类型）</h4>
+<pre><code class="language-cpp">class SystemTimer final : public ITimer {</code></pre>
+<p>类型 <code>SystemTimer</code>：职责与用法见下列公开成员。</p>
+<h4 id="systemtimerelapsedhandler别名"><code>SystemTimer::ElapsedHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using ElapsedHandler = Delegate&lt;void(const ElapsedEventArgs&amp;)&gt;</code></pre>
+<p>别名 <code>ElapsedHandler</code>：等价于声明中的目标类型。</p>
+<h4 id="systemtimersystemtimer方法"><code>SystemTimer::SystemTimer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SystemTimer(double intervalMilliseconds = 100.0) : interval(intervalMilliseconds) , autoReset(true) , enabled(false)</code></pre>
+<p>提供 <code>SystemTimer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>intervalMilliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimersystemtimer方法"><code>SystemTimer::~SystemTimer</code>（方法）</h4>
+<pre><code class="language-cpp">~SystemTimer() override</code></pre>
+<p>提供 <code>~SystemTimer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimersystemtimer方法"><code>SystemTimer::SystemTimer</code>（方法）</h4>
+<pre><code class="language-cpp">SystemTimer(const SystemTimer&amp;)</code></pre>
+<p>构造 <code>SystemTimer</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const SystemTimer&amp;</code>。</li></ul>
+<h4 id="systemtimeroperator方法"><code>SystemTimer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">SystemTimer&amp; operator=(const SystemTimer&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="systemtimeraddelapsedhandler方法"><code>SystemTimer::AddElapsedHandler</code>（方法）</h4>
+<pre><code class="language-cpp">void AddElapsedHandler(ElapsedHandler value)</code></pre>
+<p>注册到期回调（对应 Elapsed 事件）</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerinterval方法"><code>SystemTimer::Interval</code>（方法）</h4>
+<pre><code class="language-cpp">double Interval() const noexcept</code></pre>
+<p>提供 <code>Interval</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimersetinterval方法"><code>SystemTimer::SetInterval</code>（方法）</h4>
+<pre><code class="language-cpp">void SetInterval(double milliseconds)</code></pre>
+<p>设置 <code>SetInterval</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>milliseconds</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerautoreset方法"><code>SystemTimer::AutoReset</code>（方法）</h4>
+<pre><code class="language-cpp">bool AutoReset() const noexcept</code></pre>
+<p>提供 <code>AutoReset</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimersetautoreset方法"><code>SystemTimer::SetAutoReset</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAutoReset(bool value)</code></pre>
+<p>设置 <code>SetAutoReset</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerenabled方法"><code>SystemTimer::Enabled</code>（方法）</h4>
+<pre><code class="language-cpp">bool Enabled() const noexcept</code></pre>
+<p>提供 <code>Enabled</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimersetenabled方法"><code>SystemTimer::SetEnabled</code>（方法）</h4>
+<pre><code class="language-cpp">void SetEnabled(bool value)</code></pre>
+<p>设置 <code>SetEnabled</code> 对应的值；校验与副作用见实现。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerstart方法"><code>SystemTimer::Start</code>（方法）</h4>
+<pre><code class="language-cpp">void Start()</code></pre>
+<p>提供 <code>Start</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerstop方法"><code>SystemTimer::Stop</code>（方法）</h4>
+<pre><code class="language-cpp">void Stop()</code></pre>
+<p>提供 <code>Stop</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerchange方法"><code>SystemTimer::Change</code>（方法）</h4>
+<pre><code class="language-cpp">bool Change(Time::TimeSpan dueTime, Time::TimeSpan period) override</code></pre>
+<p>提供 <code>Change</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>dueTime</code>：其类型与用途由方法签名决定。</li><li>参数 <code>period</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerdispose方法"><code>SystemTimer::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose() override</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="systemtimerid方法"><code>SystemTimer::Id</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Id() const noexcept override</code></pre>
+<p>提供 <code>Id</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-timers-timerqueueh">ASL/Timers/TimerQueue.h</h2>
+<h4 id="timerqueue类型"><code>TimerQueue</code>（类型）</h4>
+<pre><code class="language-cpp">class TimerQueue {</code></pre>
+<p>类型 <code>TimerQueue</code>：职责与用法见下列公开成员。</p>
+<h4 id="timerqueuecallback别名"><code>TimerQueue::Callback</code>（别名）</h4>
+<pre><code class="language-cpp">using Callback = Delegate&lt;void()&gt;</code></pre>
+<p>别名 <code>Callback</code>：等价于声明中的目标类型。</p>
+<h4 id="timerqueueclock别名"><code>TimerQueue::Clock</code>（别名）</h4>
+<pre><code class="language-cpp">using Clock = std::chrono::steady_clock</code></pre>
+<p>别名 <code>Clock</code>：等价于声明中的目标类型。</p>
+<h4 id="timerqueueinfinitetimespan方法"><code>TimerQueue::InfiniteTimeSpan</code>（方法）</h4>
+<pre><code class="language-cpp">static Time::TimeSpan InfiniteTimeSpan() noexcept</code></pre>
+<p>表示"永不触发"的时长（与 .NET Timeout.InfiniteTimeSpan 一致）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerqueuetimerqueue方法"><code>TimerQueue::TimerQueue</code>（方法）</h4>
+<pre><code class="language-cpp">TimerQueue(const TimerQueue&amp;)</code></pre>
+<p>构造 <code>TimerQueue</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const TimerQueue&amp;</code>。</li></ul>
+<h4 id="timerqueueoperator方法"><code>TimerQueue::operator</code>（方法）</h4>
+<pre><code class="language-cpp">TimerQueue&amp; operator=(const TimerQueue&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="timerqueueshared方法"><code>TimerQueue::Shared</code>（方法）</h4>
+<pre><code class="language-cpp">static TimerQueue&amp; Shared()</code></pre>
+<p>进程级单例：首次使用时创建调度线程</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerqueueschedule方法"><code>TimerQueue::Schedule</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Schedule(Time::TimeSpan dueTime, Time::TimeSpan period, Callback callback)</code></pre>
+<p>排程一个定时器；dueTime 为负表示不触发，period 为 0 表示只触发一次</p>
+<ul><li>参数 <code>dueTime</code>：其类型与用途由方法签名决定。</li><li>参数 <code>period</code>：其类型与用途由方法签名决定。</li><li>参数 <code>callback</code>：回调函数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerqueuechange方法"><code>TimerQueue::Change</code>（方法）</h4>
+<pre><code class="language-cpp">bool Change(UInt64 id, Time::TimeSpan dueTime, Time::TimeSpan period)</code></pre>
+<p>修改到期时间与周期</p>
+<ul><li>参数 <code>id</code>：外部标识符，用于在堆或表中稳定定位元素。</li><li>参数 <code>dueTime</code>：其类型与用途由方法签名决定。</li><li>参数 <code>period</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerqueuecancel方法"><code>TimerQueue::Cancel</code>（方法）</h4>
+<pre><code class="language-cpp">bool Cancel(UInt64 id)</code></pre>
+<p>提供 <code>Cancel</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>id</code>：外部标识符，用于在堆或表中稳定定位元素。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="timerqueuependingcount方法"><code>TimerQueue::PendingCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PendingCount() const</code></pre>
+<p>提供 <code>PendingCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerqueueshutdown方法"><code>TimerQueue::Shutdown</code>（方法）</h4>
+<pre><code class="language-cpp">void Shutdown()</code></pre>
+<p>提供 <code>Shutdown</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="timerqueuetoclockduration方法"><code>TimerQueue::ToClockDuration</code>（方法）</h4>
+<pre><code class="language-cpp">static Clock::duration ToClockDuration(Time::TimeSpan span) noexcept</code></pre>
+<p>TimeSpan（100ns tick）→ steady_clock 时长</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

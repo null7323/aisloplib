@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Channels · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html" class="active">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--channels">ASL API 参考 · Channels</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>3</td></tr>
+<tr><td>类型 / 别名</td><td>14</td></tr>
+<tr><td>方法 / 函数</td><td>59</td></tr>
+<tr><td>字段</td><td>18</td></tr>
+<tr><td>枚举值</td><td>4</td></tr>
+<tr><td>符号总数</td><td>95</td></tr>
+<tr><td>已文档化</td><td>95</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Channels/Channel.h</code></li><li><code>ASL/Channels/ChannelPipeline.h</code></li><li><code>ASL/Channels/Channels.h</code></li></ul>
+<h2 id="asl-channels-channelh">ASL/Channels/Channel.h</h2>
+<h4 id="boundedchannelfullmode类型"><code>BoundedChannelFullMode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class BoundedChannelFullMode : UInt8 {</code></pre>
+<p>类型 <code>BoundedChannelFullMode</code>：职责与用法见下列公开成员。</p>
+<h4 id="wait枚举值"><code>Wait</code>（枚举值）</h4>
+<pre><code class="language-cpp">Wait = 0</code></pre>
+<p>枚举值 <code>Wait</code>。</p>
+<h4 id="dropnewest枚举值"><code>DropNewest</code>（枚举值）</h4>
+<pre><code class="language-cpp">DropNewest = 1</code></pre>
+<p>枚举值 <code>DropNewest</code>。</p>
+<h4 id="dropoldest枚举值"><code>DropOldest</code>（枚举值）</h4>
+<pre><code class="language-cpp">DropOldest = 2</code></pre>
+<p>枚举值 <code>DropOldest</code>。</p>
+<h4 id="dropwrite枚举值"><code>DropWrite</code>（枚举值）</h4>
+<pre><code class="language-cpp">DropWrite = 3</code></pre>
+<p>枚举值 <code>DropWrite</code>。</p>
+<h4 id="channelclosedexception类型"><code>ChannelClosedException</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelClosedException : public Runtime::InvalidOperationException {</code></pre>
+<p>类型 <code>ChannelClosedException</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelclosedexceptionchannelclosedexception方法"><code>ChannelClosedException::ChannelClosedException</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelClosedException() : Runtime::InvalidOperationException(String(&quot;The channel has been closed&quot;))</code></pre>
+<p>提供 <code>ChannelClosedException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelclosedexceptionchannelclosedexception方法"><code>ChannelClosedException::ChannelClosedException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ChannelClosedException(String text) : Runtime::InvalidOperationException(std::move(text))</code></pre>
+<p>提供 <code>ChannelClosedException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channeloptions类型"><code>ChannelOptions</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelOptions {</code></pre>
+<p>类型 <code>ChannelOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="channeloptionssinglereader字段"><code>ChannelOptions::SingleReader</code>（字段）</h4>
+<pre><code class="language-cpp">bool SingleReader</code></pre>
+<p>保存 <code>SingleReader</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channeloptionssinglewriter字段"><code>ChannelOptions::SingleWriter</code>（字段）</h4>
+<pre><code class="language-cpp">bool SingleWriter</code></pre>
+<p>保存 <code>SingleWriter</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channeloptionsallowsynchronouscontinuations字段"><code>ChannelOptions::AllowSynchronousContinuations</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowSynchronousContinuations</code></pre>
+<p>保存 <code>AllowSynchronousContinuations</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channeloptionschanneloptions方法"><code>ChannelOptions::ChannelOptions</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelOptions() noexcept : SingleReader(false) , SingleWriter(false) , AllowSynchronousContinuations(false)</code></pre>
+<p>提供 <code>ChannelOptions</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="boundedchanneloptions类型"><code>BoundedChannelOptions</code>（类型）</h4>
+<pre><code class="language-cpp">class BoundedChannelOptions final : public ChannelOptions {</code></pre>
+<p>类型 <code>BoundedChannelOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="boundedchanneloptionscapacity字段"><code>BoundedChannelOptions::Capacity</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Capacity</code></pre>
+<p>保存 <code>Capacity</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="boundedchanneloptionsfullmode字段"><code>BoundedChannelOptions::FullMode</code>（字段）</h4>
+<pre><code class="language-cpp">BoundedChannelFullMode FullMode</code></pre>
+<p>保存 <code>FullMode</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="boundedchanneloptionsboundedchanneloptions方法"><code>BoundedChannelOptions::BoundedChannelOptions</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BoundedChannelOptions(SizeType capacity) noexcept : Capacity(capacity) , FullMode(BoundedChannelFullMode::Wait)</code></pre>
+<p>提供 <code>BoundedChannelOptions</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>capacity</code>：容量上限。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="unboundedchanneloptions类型"><code>UnboundedChannelOptions</code>（类型）</h4>
+<pre><code class="language-cpp">class UnboundedChannelOptions final : public ChannelOptions {</code></pre>
+<p>类型 <code>UnboundedChannelOptions</code>：职责与用法见下列公开成员。</p>
+<h4 id="unboundedchanneloptionsunboundedchanneloptions方法"><code>UnboundedChannelOptions::UnboundedChannelOptions</code>（方法）</h4>
+<pre><code class="language-cpp">UnboundedChannelOptions() noexcept</code></pre>
+<p>提供 <code>UnboundedChannelOptions</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelstate类型"><code>ChannelState</code>（类型）</h4>
+<pre><code class="language-cpp">struct ChannelState {</code></pre>
+<p>通道状态：由 Channel&lt;T&gt; 唯一持有；读写端只持非拥有指针</p>
+<h4 id="channelstatewaitingwriter类型"><code>ChannelState::WaitingWriter</code>（类型）</h4>
+<pre><code class="language-cpp">struct WaitingWriter {</code></pre>
+<p>类型 <code>WaitingWriter</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelstatewaitingwriteritem字段"><code>ChannelState::WaitingWriter::Item</code>（字段）</h4>
+<pre><code class="language-cpp">T Item</code></pre>
+<p>保存 <code>Item</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatewaitingwritersignal字段"><code>ChannelState::WaitingWriter::Signal</code>（字段）</h4>
+<pre><code class="language-cpp">Threading::TaskCompletionSource&lt;void&gt; Signal</code></pre>
+<p>保存 <code>Signal</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatemutex字段"><code>ChannelState::mutex</code>（字段）</h4>
+<pre><code class="language-cpp">mutable std::mutex mutex</code></pre>
+<p>保存 <code>mutex</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstateitems字段"><code>ChannelState::items</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::Deque&lt;T&gt; items</code></pre>
+<p>保存 <code>items</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatecapacity字段"><code>ChannelState::capacity</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType capacity</code></pre>
+<p>保存 <code>capacity</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatebounded字段"><code>ChannelState::bounded</code>（字段）</h4>
+<pre><code class="language-cpp">bool bounded</code></pre>
+<p>保存 <code>bounded</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatefullmode字段"><code>ChannelState::fullMode</code>（字段）</h4>
+<pre><code class="language-cpp">BoundedChannelFullMode fullMode</code></pre>
+<p>保存 <code>fullMode</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatewritercompleted字段"><code>ChannelState::writerCompleted</code>（字段）</h4>
+<pre><code class="language-cpp">bool writerCompleted</code></pre>
+<p>保存 <code>writerCompleted</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatereadercompleted字段"><code>ChannelState::readerCompleted</code>（字段）</h4>
+<pre><code class="language-cpp">bool readerCompleted</code></pre>
+<p>保存 <code>readerCompleted</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatewaitingreaders字段"><code>ChannelState::waitingReaders</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Threading::TaskCompletionSource&lt;T&gt;&gt; waitingReaders</code></pre>
+<p>保存 <code>waitingReaders</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatewaitingreadiness字段"><code>ChannelState::waitingReadiness</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Threading::TaskCompletionSource&lt;bool&gt;&gt; waitingReadiness</code></pre>
+<p>保存 <code>waitingReadiness</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatewaitingwriters字段"><code>ChannelState::waitingWriters</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;WaitingWriter&gt; waitingWriters</code></pre>
+<p>保存 <code>waitingWriters</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatecompletion字段"><code>ChannelState::completion</code>（字段）</h4>
+<pre><code class="language-cpp">Threading::TaskCompletionSource&lt;void&gt; completion</code></pre>
+<p>保存 <code>completion</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelstatechannelstate方法"><code>ChannelState::ChannelState</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelState(SizeType boundedCapacity, bool isBounded, BoundedChannelFullMode mode) : capacity(boundedCapacity) , bounded(isBounded) , fullMode(mode) , writerCompleted(false) , readerCompleted(false)</code></pre>
+<p>提供 <code>ChannelState</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>boundedCapacity</code>：其类型与用途由方法签名决定。</li><li>参数 <code>isBounded</code>：其类型与用途由方法签名决定。</li><li>参数 <code>mode</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelstateisfulllocked方法"><code>ChannelState::IsFullLocked</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFullLocked() const noexcept</code></pre>
+<p>判断 <code>IsFullLocked</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="channelstatetakefrontlocked方法"><code>ChannelState::TakeFrontLocked</code>（方法）</h4>
+<pre><code class="language-cpp">bool TakeFrontLocked(T&amp; item, Collections::List&lt;Delegate&lt;void()&gt;&gt;&amp; deferred)</code></pre>
+<p>取队首；队首被取走后，把一个挂起的写者补进队列</p>
+<h4 id="channelstatewakereaderslocked方法"><code>ChannelState::WakeReadersLocked</code>（方法）</h4>
+<pre><code class="language-cpp">void WakeReadersLocked(Collections::List&lt;Delegate&lt;void()&gt;&gt;&amp; deferred)</code></pre>
+<p>把队列里的数据交给挂起的读端（可能一次唤醒多个），跳过已取消的等待者</p>
+<h4 id="channelstatecompletelocked方法"><code>ChannelState::CompleteLocked</code>（方法）</h4>
+<pre><code class="language-cpp">void CompleteLocked(Collections::List&lt;Delegate&lt;void()&gt;&gt;&amp; deferred)</code></pre>
+<p>完成通道：唤醒所有等待者并让它们观察到 ChannelClosedException</p>
+<h4 id="rundeferred方法"><code>RunDeferred</code>（方法）</h4>
+<pre><code class="language-cpp">inline void RunDeferred(Collections::List&lt;Delegate&lt;void()&gt;&gt;&amp; deferred) noexcept</code></pre>
+<p>统一在锁外执行延迟完成的动作</p>
+<h4 id="channelreader类型"><code>ChannelReader</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelReader {</code></pre>
+<p>类型 <code>ChannelReader</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelreadercount方法"><code>ChannelReader::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="channelreadercancount方法"><code>ChannelReader::CanCount</code>（方法）</h4>
+<pre><code class="language-cpp">bool CanCount() const noexcept</code></pre>
+<p>有界通道才能 O(1) 给出剩余容量；无界通道返回 false</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="channelreadertryread方法"><code>ChannelReader::TryRead</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryRead(T&amp; item)</code></pre>
+<p>尝试完成 <code>TryRead</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="channelreadertrypeek方法"><code>ChannelReader::TryPeek</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryPeek(T&amp; item) const</code></pre>
+<p>尝试完成 <code>TryPeek</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="channelreaderreadasync方法"><code>ChannelReader::ReadAsync</code>（方法）</h4>
+<pre><code class="language-cpp">Threading::Task&lt;T&gt; ReadAsync( Threading::CancellationToken token = Threading::CancellationToken())</code></pre>
+<p>异步读取：没有数据时挂起，通道关闭时以 ChannelClosedException 结束</p>
+<h4 id="channelreaderwaittoreadasync方法"><code>ChannelReader::WaitToReadAsync</code>（方法）</h4>
+<pre><code class="language-cpp">Threading::Task&lt;bool&gt; WaitToReadAsync( Threading::CancellationToken token = Threading::CancellationToken())</code></pre>
+<p>等到"有数据可读"或"通道已关闭"；返回 true 表示可以继续 TryRead</p>
+<h4 id="channelreadercompletion方法"><code>ChannelReader::Completion</code>（方法）</h4>
+<pre><code class="language-cpp">Threading::Task&lt;void&gt; Completion() const</code></pre>
+<p>读端完成信号：通道关闭且数据取空时完成</p>
+<ul><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="channelreaderreadall方法"><code>ChannelReader::ReadAll</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;T&gt; ReadAll()</code></pre>
+<p>同步读空当前队列（阻塞式消费的收尾）</p>
+<ul><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="channelreadercomplete方法"><code>ChannelReader::Complete</code>（方法）</h4>
+<pre><code class="language-cpp">void Complete()</code></pre>
+<p>标记读端结束（写端会观察到 Completion 完成）</p>
+<ul><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="channelwriter类型"><code>ChannelWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelWriter {</code></pre>
+<p>类型 <code>ChannelWriter</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelwritertrywrite方法"><code>ChannelWriter::TryWrite</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWrite(const T&amp; item)</code></pre>
+<p>尝试完成 <code>TryWrite</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p>
+<ul><li>参数 <code>item</code>：单个元素。</li><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="channelwriterwriteasync方法"><code>ChannelWriter::WriteAsync</code>（方法）</h4>
+<pre><code class="language-cpp">Threading::Task&lt;void&gt; WriteAsync( const T&amp; item, Threading::CancellationToken token = Threading::CancellationToken())</code></pre>
+<p>异步写入：有界通道满且策略为 Wait 时挂起</p>
+<h4 id="channelwritertrycomplete方法"><code>ChannelWriter::TryComplete</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryComplete()</code></pre>
+<p>关闭写端：等待中的读端会收到 ChannelClosedException</p>
+<ul><li>返回：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li></ul>
+<h4 id="channelwritercomplete方法"><code>ChannelWriter::Complete</code>（方法）</h4>
+<pre><code class="language-cpp">void Complete()</code></pre>
+<p>提供 <code>Complete</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelwritercompletion方法"><code>ChannelWriter::Completion</code>（方法）</h4>
+<pre><code class="language-cpp">Threading::Task&lt;void&gt; Completion() const</code></pre>
+<p>提供 <code>Completion</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channel类型"><code>Channel</code>（类型）</h4>
+<pre><code class="language-cpp">class Channel {</code></pre>
+<p>类型 <code>Channel</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelchannel方法"><code>Channel::Channel</code>（方法）</h4>
+<pre><code class="language-cpp">Channel(const Channel&amp;)</code></pre>
+<p>构造 <code>Channel</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const Channel&amp;</code>。</li></ul>
+<h4 id="channeloperator方法"><code>Channel::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Channel&amp; operator=(const Channel&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelchannel方法"><code>Channel::Channel</code>（方法）</h4>
+<pre><code class="language-cpp">Channel(Channel&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>Channel</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>Channel&amp;&amp;</code>。</li></ul>
+<h4 id="channeloperator方法"><code>Channel::operator</code>（方法）</h4>
+<pre><code class="language-cpp">Channel&amp; operator=(Channel&amp;&amp;) noexcept</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="channelcreateunbounded方法"><code>Channel::CreateUnbounded</code>（方法）</h4>
+<pre><code class="language-cpp">static Channel&lt;T&gt; CreateUnbounded()</code></pre>
+<p>构造并返回 <code>CreateUnbounded</code> 描述的新实例或结果。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelcreateunbounded方法"><code>Channel::CreateUnbounded</code>（方法）</h4>
+<pre><code class="language-cpp">static Channel&lt;T&gt; CreateUnbounded( const UnboundedChannelOptions&amp; /*options*/)</code></pre>
+<p>函数 <code>CreateUnbounded</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const UnboundedChannelOptions&amp; options</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="channelcreatebounded方法"><code>Channel::CreateBounded</code>（方法）</h4>
+<pre><code class="language-cpp">static Channel&lt;T&gt; CreateBounded(SizeType capacity)</code></pre>
+<p>构造并返回 <code>CreateBounded</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>capacity</code>：容量上限。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelcreatebounded方法"><code>Channel::CreateBounded</code>（方法）</h4>
+<pre><code class="language-cpp">static Channel&lt;T&gt; CreateBounded(const BoundedChannelOptions&amp; options)</code></pre>
+<p>构造并返回 <code>CreateBounded</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>options</code>：可选项；默认值表示采用实现推荐的默认行为。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelreader方法"><code>Channel::Reader</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelReader&lt;T&gt;&amp; Reader() noexcept</code></pre>
+<p>读端（引用；Channel 必须比它活得久）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="channelwriter方法"><code>Channel::Writer</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelWriter&lt;T&gt;&amp; Writer() noexcept</code></pre>
+<p>写端（引用；Channel 必须比它活得久）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-channels-channelpipelineh">ASL/Channels/ChannelPipeline.h</h2>
+<h4 id="channelpipe类型"><code>ChannelPipe</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelPipe final {</code></pre>
+<p>类型 <code>ChannelPipe</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelpipefanout方法"><code>ChannelPipe::FanOut</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ChannelWriter&lt;T&gt;&gt; FanOut( ChannelReader&lt;T&gt;&amp; source, const Collections::List&lt;ChannelWriter&lt;T&gt;&gt;&amp; targets)</code></pre>
+<p>把源通道当前可读的元素按轮询顺序分发给 targets。</p>
+<ul><li>参数 <code>source</code>：源通道读端；本函数只消费它，不负责完成它。</li><li>参数 <code>targets</code>：目标通道写端列表，按列表顺序轮询。</li><li>返回：与 targets 内容相同的写端列表（channel 的读写端是非拥有句柄，复制即 共享同一队列），便于调用方继续持有这些目标。</li><li>说明：1. 分发是严格轮询的：第 1 个元素给 targets[0]，第 2 个给 targets[1]， 依此类推，游标在调用内保持，不会每次都从头开始； 2. 某个目标已满时跳过它去试下一个；只有当<strong>所有</strong>目标都写不进时才停止， 此时未投递的元素仍留在 source 中（背压），不会丢失； 3. 空 targets 直接返回，源通道不被消费； 4. 单线程假设：并发调用同一组 target 时，轮询顺序无法保证交替。</li></ul>
+<h4 id="channelpipefanin方法"><code>ChannelPipe::FanIn</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 FanIn(const Collections::List&lt;ChannelReader&lt;T&gt;*&gt;&amp; sources, ChannelWriter&lt;T&gt;&amp; target, SizeType maxPerRound = 16)</code></pre>
+<p>把多个源合并到一个目标：每轮对每个源最多取一个元素，按列表顺序轮询。</p>
+<ul><li>参数 <code>sources</code>：源通道读端指针列表；空指针项被跳过。</li><li>参数 <code>target</code>：唯一的目标写端。</li><li>参数 <code>maxPerRound</code>：本次调用最多转发的元素数（0 表示不做事）。</li><li>返回：实际转发的元素数。</li><li>说明：1. 「一轮」= 顺序扫过全部源、每源至多一个元素；扫完还有源可读就再来一轮。 这样慢源不会被快源长期饿死，符合轮询合并的直觉； 2. maxPerRound 是<strong>总预算</strong>而不是每源预算：达到预算立即返回，剩余元素留在 各自源中； 3. 目标满时立刻返回当前计数，不消费源（背压，零丢失）； 4. 某一轮一个元素都没拿到即视为源已抽干，提前结束，避免空转。</li></ul>
+<h4 id="channelpipepump方法"><code>ChannelPipe::Pump</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Pump(ChannelReader&lt;T&gt;&amp; source, ChannelWriter&lt;T&gt;&amp; target, SizeType maxItems)</code></pre>
+<p>把一个源直接接到一个目标（单级流水线的最简形式）。</p>
+<ul><li>参数 <code>source</code>：源通道读端。</li><li>参数 <code>target</code>：目标通道写端。</li><li>参数 <code>maxItems</code>：本次调用最多搬运的元素数。</li><li>返回：实际搬运的元素数。</li><li>说明：目标写不进就停止本轮，元素留在 source（背压）；源读空也立即返回， 因此本函数永远不会阻塞。返回值小于 maxItems 表示「已搬空或目标满」， 调用方据此决定是继续泵还是让出。</li></ul>
+<h4 id="channelbatcher类型"><code>ChannelBatcher</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelBatcher final {</code></pre>
+<p>类型 <code>ChannelBatcher</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelbatcherchannelbatcher方法"><code>ChannelBatcher::ChannelBatcher</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ChannelBatcher(SizeType batchSize, Int64 flushIntervalMs = 0) : batchLimit(batchSize == 0 ? 1 : batchSize) , flushIntervalMs(flushIntervalMs &gt; 0 ? flushIntervalMs : 0) , lastFlushMs(0) , clockStarted(false) , emittedBatches(0)</code></pre>
+<p>构造攒批器。</p>
+<ul><li>参数 <code>batchSize</code>：一批的元素个数；传 0 按 1 处理。</li><li>参数 <code>flushIntervalMs</code>：时间间隔上限（毫秒）；小于等于 0 表示只按数量攒批。计时基准是 Add 传入的 nowMs，构造时并不读时钟，因此时间轴完全由调用方掌控。</li></ul>
+<h4 id="channelbatcheradd方法"><code>ChannelBatcher::Add</code>（方法）</h4>
+<pre><code class="language-cpp">bool Add(const T&amp; item, Int64 nowMs, Collections::List&lt;T&gt;&amp; batch)</code></pre>
+<p>追加一个元素，必要时输出一批。</p>
+<ul><li>参数 <code>item</code>：要追加的元素，按拷贝保存。</li><li>参数 <code>nowMs</code>：当前时刻（毫秒，单调递增，由调用方提供）。</li><li>参数 <code>batch</code>：输出参数：本次输出时先清空再填入整批元素；不输出时保持原样不动。</li><li>返回：本次调用是否输出了元素（true 表示 batch 已被重写）。</li><li>说明：1. 攒满 batchSize 立即输出（数量优先，不看时间）； 2. 未攒满但距上次输出（或首次 Add）已超过 flushIntervalMs 时也输出， 这批可能不足 batchSize——这是「不让元素久等」的兜底； 3. 首次 Add 只负责启动计时，不会因为 nowMs 很大就立刻输出； 4. nowMs 回退（非单调）不会输出，也不会把时间轴改小。</li></ul>
+<h4 id="channelbatcherflush方法"><code>ChannelBatcher::Flush</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;T&gt; Flush()</code></pre>
+<p>强制取出全部待发元素（不足一批也输出），并清空内部缓冲。</p>
+<ul><li>返回：剩余元素组成的列表；没有剩余时返回空列表。</li><li>说明：1. 非空输出会累加 BatchCount，与 Add 的输出计数口径一致； 2. 同时重置时间轴：下一次 Add 重新开始计时，避免「刚刚 Flush 过又马上 触发一次间隔输出」； 3. 返回的列表是<strong>独立副本</strong>（内部缓冲已转移到返回值），调用方随意持有。</li></ul>
+<h4 id="channelbatcherpendingcount方法"><code>ChannelBatcher::PendingCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PendingCount() const noexcept</code></pre>
+<p>当前尚未输出的元素个数。</p>
+<ul><li>返回：pending 的长度；不触发任何输出判断。</li></ul>
+<h4 id="channelbatcherbatchcount方法"><code>ChannelBatcher::BatchCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 BatchCount() const noexcept</code></pre>
+<p>累计已输出的批次数（Add 的输出与 Flush 的非空输出都计入）。</p>
+<ul><li>返回：单调递增的批次数。</li></ul>
+<h4 id="channelmultiplexer类型"><code>ChannelMultiplexer</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelMultiplexer final {</code></pre>
+<p>类型 <code>ChannelMultiplexer</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelmultiplexeraddroute方法"><code>ChannelMultiplexer::AddRoute</code>（方法）</h4>
+<pre><code class="language-cpp">void AddRoute(const TKey&amp; key, ChannelWriter&lt;T&gt; writer)</code></pre>
+<p>注册一个 key 的目标；key 已存在时覆盖原目标。</p>
+<ul><li>参数 <code>key</code>：路由键。</li><li>参数 <code>writer</code>：该 key 对应的目标写端（按值保存，共享同一队列）。</li><li>返回：无返回值。</li><li>说明：键类型需支持 ASL::Hash 与 ASL::EqualTo 的默认实现（整数、枚举、浮点、 指针、平凡可拷贝类型、std::string 等）；自定义类型请特化 ASL::Hash。</li></ul>
+<h4 id="channelmultiplexerdispatch方法"><code>ChannelMultiplexer::Dispatch</code>（方法）</h4>
+<pre><code class="language-cpp">bool Dispatch(const T&amp; item, Delegate&lt;TKey(const T&amp;)&gt; selector)</code></pre>
+<p>用 selector 算出 key 并尝试写入对应目标。</p>
+<ul><li>参数 <code>item</code>：待分发元素。</li><li>参数 <code>selector</code>：从元素提取 key 的同步函数；为空时视为无路由。</li><li>返回：写入成功返回 true；无路由、selector 为空或目标已满返回 false。</li><li>说明：1. 只做一次 TryWrite，不重试、不轮询其它目标：分流是「定向往里塞」， 目标满就意味着这个 key 的消费端跟不上； 2. 失败一律计入 Dropped（元素被本组件丢弃），成功计入 Dispatched； 3. 调用方可以用 Dropped 的相对增长判断某个 key 是否需要加容量或加消费者。</li></ul>
+<h4 id="channelmultiplexerroutecount方法"><code>ChannelMultiplexer::RouteCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RouteCount() const noexcept</code></pre>
+<p>当前路由条目数。</p>
+<ul><li>返回：路由表大小；同一个 key 覆盖不会增加计数。</li></ul>
+<h4 id="channelmultiplexerdispatched方法"><code>ChannelMultiplexer::Dispatched</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Dispatched() const noexcept</code></pre>
+<p>累计成功分发的元素数。</p>
+<ul><li>返回：单调递增的计数。</li></ul>
+<h4 id="channelmultiplexerdropped方法"><code>ChannelMultiplexer::Dropped</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Dropped() const noexcept</code></pre>
+<p>累计被丢弃的元素数（无路由、selector 为空、目标满都计入）。</p>
+<ul><li>返回：单调递增的计数。</li></ul>
+<h4 id="channelpipelinebuilder类型"><code>ChannelPipelineBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class ChannelPipelineBuilder final {</code></pre>
+<p>类型 <code>ChannelPipelineBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="channelpipelinebuilderchannelpipelinebuilder方法"><code>ChannelPipelineBuilder::ChannelPipelineBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelPipelineBuilder()</code></pre>
+<p>构造 <code>ChannelPipelineBuilder</code>：按参数初始化实例。</p>
+<h4 id="channelpipelinebuilderchannelpipelinebuilder方法"><code>ChannelPipelineBuilder::~ChannelPipelineBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">~ChannelPipelineBuilder()</code></pre>
+<p>析构：释放本对象持有的全部通道。</p>
+<ul><li>说明：通道归 builder 所有，Build() 返回的 reader 指针指向这些通道内部的 读端对象，因此 builder 析构（或再次调用 Source 重建）后该指针失效； 需要延长生命周期时请把元素读完再销毁 builder。</li></ul>
+<h4 id="channelpipelinebuildersource方法"><code>ChannelPipelineBuilder::Source</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelPipelineBuilder&amp; Source()</code></pre>
+<p>起点：创建一个无界通道作为 source。</p>
+<ul><li>返回：自身引用，便于链式调用。</li><li>说明：重复调用会丢弃当前整条流水线（包括已追加的各级与未读元素）， 并从一条新的空 source 重新开始。</li></ul>
+<h4 id="channelpipelinebuildermap方法"><code>ChannelPipelineBuilder::Map</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelPipelineBuilder&amp; Map(Delegate&lt;T(const T&amp;)&gt; transform)</code></pre>
+<p>追加一级同步变换，输出写入一条新的中间通道。</p>
+<ul><li>参数 <code>transform</code>：元素变换函数；为空时该级原样透传（仍占一级）。</li><li>返回：自身引用，便于链式调用。</li><li>说明：尚未调用 Source 时会自动补一条 source，因此 Source 可省略。 变换在 Step 中同步执行，抛异常会穿出 Step（本类不吞异常）。</li></ul>
+<h4 id="channelpipelinebuilderwhere方法"><code>ChannelPipelineBuilder::Where</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelPipelineBuilder&amp; Where(Delegate&lt;bool(const T&amp;)&gt; predicate)</code></pre>
+<p>追加一级过滤，被过滤掉的元素只计数、不进入下游。</p>
+<ul><li>参数 <code>predicate</code>：保留谓词，返回 true 表示放行；为空时全部放行。</li><li>返回：自身引用，便于链式调用。</li><li>说明：未通过的元素在 Step 中被消费并累加到 FilteredCount，不会写入下一级。</li></ul>
+<h4 id="channelpipelinebuilderbuild方法"><code>ChannelPipelineBuilder::Build</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelReader&lt;T&gt;* Build()</code></pre>
+<p>结束构建：返回末端通道的读端指针，由调用方负责消费。</p>
+<ul><li>返回：指向末端 ChannelReader 的非拥有指针，生命周期由本 builder 保证： builder 存活期间始终有效，builder 析构或再次 Source() 后失效。 多次 Build() 返回同一指针。</li><li>说明：尚未调用 Source 时会自动创建一条只有 source 的流水线（末端即 source）。</li></ul>
+<h4 id="channelpipelinebuilderinput方法"><code>ChannelPipelineBuilder::Input</code>（方法）</h4>
+<pre><code class="language-cpp">ChannelWriter&lt;T&gt;&amp; Input()</code></pre>
+<p>源通道写端：用于向流水线投喂数据。</p>
+<ul><li>返回：source 的写端引用；builder 析构或 Source() 重建后失效。</li></ul>
+<h4 id="channelpipelinebuilderstagecount方法"><code>ChannelPipelineBuilder::StageCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType StageCount() const noexcept</code></pre>
+<p>已追加的处理级数（Map + Where 的个数，source 不计入）。</p>
+<ul><li>返回：级数。</li></ul>
+<h4 id="channelpipelinebuilderfilteredcount方法"><code>ChannelPipelineBuilder::FilteredCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 FilteredCount() const noexcept</code></pre>
+<p>累计被 Where 丢弃的元素数。</p>
+<ul><li>返回：单调递增的计数。</li></ul>
+<h4 id="channelpipelinebuilderstep方法"><code>ChannelPipelineBuilder::Step</code>（方法）</h4>
+<pre><code class="language-cpp">bool Step()</code></pre>
+<p>手动推进一级：从末级往前，每级最多搬运一个元素。</p>
+<ul><li>返回：本次调用是否有推进（至少有一个元素被处理）。</li><li>说明：1. 顺序是从下游往上游：先把末级空间的占用往下游腾，上游才可能写得进， 因此一次 Step 之后下游不会因为「刚被上游塞满」而卡住； 2. 每一级都遵守背压：下一级写不进时不消费本级输入，元素留在原处； 3. Where 拒绝的元素被消费并计数，这同样算「有推进」； 4. 返回 false 表示整条链路上没有任何元素可动（已抽干或全部卡在下游）， 调用方可以据此结束循环； 5. 单线程假设：多线程并发调用同一 builder 的 Step 会破坏级间顺序。</li></ul>
+<h4 id="channelpipelinebuildercomplete方法"><code>ChannelPipelineBuilder::Complete</code>（方法）</h4>
+<pre><code class="language-cpp">void Complete()</code></pre>
+<p>标记输入结束：完成 source 写端，并把完成状态随排空逐级向下游传播。</p>
+<ul><li>说明：1. 只完成「已经排空」的那一级：某一级还有未处理的元素时，它的下游不会 被提前完成，否则 TryWrite 会失败、尾巴数据被丢掉； 2. 返回后仍需继续 Step 把在途元素推完（或由消费线程消费）， 完全排空后末端 reader 才会观察到关闭； 3. 重复调用无副作用。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

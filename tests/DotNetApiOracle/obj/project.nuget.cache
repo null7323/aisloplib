@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "x7WE2Etg4lw=",
+  "success": true,
+  "projectFilePath": "D:\\DeepSeek Harness Workspace\\AISlopLibrary\\tests\\DotNetApiOracle\\DotNetApiOracle.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\null\\.nuget\\packages\\system.io.hashing\\10.0.0\\system.io.hashing.10.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

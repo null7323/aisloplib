@@ -1,0 +1,67 @@
+# 架构与设计
+
+## 1. 分层
+
+```
+Core / Memory / Collections / Text        基础设施
+        ↓
+IO / Net / Threading / Time / Serialization
+        ↓
+Drawing / Imaging / Graphics
+        ↓
+Gui                                       控件、布局、XAML、主题
+        ↓
+Scripting                                 VM、语言前端、宿主绑定
+```
+
+- 上层可以依赖下层；反向依赖通过接口或回调解耦。
+- 例如 GUI 只依赖 `IGuiRenderBackend`，D3D11/D3D12/OpenGL/Vulkan/软件后端都可替换。
+- `ASL/ASL.h` 聚合全部模块，适合示例；库代码应包含分域汇总头（如 `ASL/Core/Core.h`），
+  可把前端时间从约 12 秒降到 2 秒量级。
+
+## 2. 所有权与生命周期
+
+| 场景 | 约定 |
+|---|---|
+| 容器元素 | 值语义，`List<T>` 拥有元素 |
+| 多态对象 | `Memory::UniquePointer<T>` 独占；`SharedPointer<T>` 仅在共享所有权确有需要时使用 |
+| GUI 子元素 | 父容器通过 `AddChild` 接管所有权；`RemoveChildAt` 交还裸指针 |
+| 事件订阅 | `DelegateList` 返回 `Token`；订阅方负责退订 |
+| 跨对象回调 | 被订阅对象析构时触发 `Destroying`，订阅方据此避免悬垂回调 |
+
+GUI 的绑定类（`Binding`、`ControlBinding`、`CommandBinding`、`XamlBinding`）都已接入
+`Destroying` 机制：源/目标先销毁时只做安全退订，不会 UAF。
+
+## 3. 错误处理
+
+- 可恢复错误：返回 `bool` + 输出参数，或返回 `Result<T>`（按模块）。
+- 编程错误：`ASL_THROW` / 断言（`Debug::Assert`），可通过宏关闭异常。
+- IO/网络错误保留系统错误码，`ErrorCode` 可转文本。
+- 脚本执行错误通过 `ScriptResult::Error` 返回，不抛异常。
+
+## 4. 平台抽象
+
+- `ASL/OSLibrary/Windows`：注册表、服务、进程、证书、版本信息。
+- `ASL/Graphics`：D3D11/12、OpenGL、Vulkan、Metal 后端。
+- 平台绑定可整体关闭：`-DASL_ENABLE_PLATFORM_BINDINGS=0`；
+  也可单独关闭 `ASL_ENABLE_DRAWING=0`、`ASL_ENABLE_MEDIA=0`。
+- 引入 `<windows.h>` 的头必须在末尾 `#undef` 污染宏，`tools/CheckWindowsHeaders.py`
+  会在 `build.sh check` 中强制校验。
+
+## 5. 并发模型
+
+- `Threading` 提供线程池、任务、锁、原子与并发容器。
+- 定时与调度在 `Timers`，时区/日历在 `Time`。
+- GUI 不是线程安全的：所有控件操作都应在 UI 线程；后台结果通过事件队列回投。
+
+## 6. 序列化与兼容
+
+- `Serialization` 提供二进制/文本框架；`Formats` 负责 JSON/XML/CSV/归档。
+- 二进制格式带魔数与版本号；升级时保留旧读取路径。
+- 机器学习模型序列化使用 `ASLMLP01` 魔数，读写两侧同步升级。
+
+## 7. 测试与验证
+
+- 每个批次对应 `tests/RoundNNN.inl`，用 `CHECK_SECTION` / `CHECK` 组织。
+- 提交前至少跑：`./build.sh check`、`release`、`debug`。
+- 全量基线：约 55 万项检查；12 项既有 IO 临时目录失败是环境相关，非回归。

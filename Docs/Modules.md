@@ -1,0 +1,94 @@
+# ASL 模块总览
+
+ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only。下表按目录名排序，
+“头文件数”含子目录（如 `Net/Http`）。
+
+| 模块 | 头文件 | 职责 |
+|---|---:|---|
+| `ASL/Agent` | 20 | LLM 代理循环、提示词拼装、SSE 解析与工具调用协议 |
+| `ASL/Algorithms` | 111 | 图论、字符串算法、平衡树、堆、近似检索等经典算法 |
+| `ASL/Bioinformatics` | 6 | 序列比对、k-mer 与生物信息基础结构 |
+| `ASL/Buffers` | 26 | 环形缓冲、位流、内存池与零拷贝缓冲视图 |
+| `ASL/Caching` | 6 | LRU/LFU、TTL 缓存与缓存统计 |
+| `ASL/Channels` | 3 | 生产者-消费者通道与背压 |
+| `ASL/CodeDom` | 18 | 代码模型、表达式编译与 UI 标记文档 |
+| `ASL/Collections` | 109 | List/Dictionary/HashSet/Tree 等容器与视图 |
+| `ASL/ComponentModel` | 6 | 属性描述符、类型转换与组件容器 |
+| `ASL/Compression` | 24 | Deflate/LZ/Huffman/Reed-Solomon 等压缩与纠错 |
+| `ASL/Configuration` | 4 | 配置项、环境覆盖与分层读取 |
+| `ASL/Core` | 28 | 类型定义、Delegate、异常、TypeToken 等基础设施 |
+| `ASL/Cryptography` | 38 | 哈希、HMAC、对称/非对称、X.509 与 TLS 原语 |
+| `ASL/Data` | 9 | 数据集、表与轻量 ORM 结构 |
+| `ASL/Diagnostics` | 16 | 日志、断言、代码分析、性能计数器与追踪 |
+| `ASL/Drawing` | 23 | 颜色、几何、渐变、位图与字体度量 |
+| `ASL/Dynamic` | 3 | 动态调用与运行时派发 |
+| `ASL/Emulation` | 32 | x86/ARM/CHIP-8/WASM 等指令解释与反汇编 |
+| `ASL/Formats` | 45 | JSON/XML/CSV/归档/条码/Markdown/PDF/SemVer/QR/种子/MIME 等格式读写 |
+| `ASL/Geometry` | 6 | 二维/三维几何与碰撞 |
+| `ASL/Globalization` | 17 | 区域、文化、日期格式与本地化 |
+| `ASL/Graphics` | 64 | D3D11/12、OpenGL、Vulkan、Metal 后端与资源管理 |
+| `ASL/Gui` | 60 | 控件、布局、XAML、主题、绑定、输入与渲染表面 |
+| `ASL/Hardware` | 20 | CPU/GPU/设备枚举、传感器与硬件信息 |
+| `ASL/IO` | 46 | 文件、目录、流、内存映射、文件锁与隔离存储 |
+| `ASL/Imaging` | 25 | 图像编解码、滤镜、缩放与颜色空间 |
+| `ASL/Internal` | 1 | （待补充） |
+| `ASL/Linq` | 4 | 惰性序列、查询组合子 |
+| `ASL/MachineLearning` | 29 | 神经网络、聚类、回归与序列化 |
+| `ASL/Mathematics` | 100 | 线性代数、数值分析、统计、信号与优化 |
+| `ASL/Media` | 4 | 音频/视频容器与帧处理 |
+| `ASL/Memory` | 13 | 分配器、智能指针、Arena 与对象池 |
+| `ASL/Microsoft` | 1 | Win32/COM 兼容层 |
+| `ASL/Net` | 75 | HTTP/1.1、HTTP/2、WebSocket、DNS、SMTP 等协议 |
+| `ASL/Network` | 10 | 套接字、地址、接口与抓包 |
+| `ASL/Numerics` | 52 | 大整数、定点/浮点、矩阵与多项式 |
+| `ASL/OSLibrary` | 28 | Windows 系统 API 封装（注册表、服务、进程、证书、键鼠输入） |
+| `ASL/Reactive` | 4 | 可观察序列与操作符 |
+| `ASL/Reflection` | 10 | 类型信息、成员访问与序列化反射 |
+| `ASL/Resources` | 2 | 资源字典与本地化资源 |
+| `ASL/ReverseEngineering` | 7 | PE/ELF 解析、符号与反汇编辅助 |
+| `ASL/Runtime` | 24 | 运行时宿主、模块加载与调用约定 |
+| `ASL/Scripting` | 24 | JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM 与宿主互操作 |
+| `ASL/Security` | 10 | 凭据、权限、令牌与安全策略 |
+| `ASL/Serialization` | 13 | 二进制/文本序列化框架与版本兼容 |
+| `ASL/ServiceProcess` | 2 | Windows 服务与进程托管 |
+| `ASL/SignalProcessing` | 15 | FFT、滤波器、窗函数与重采样 |
+| `ASL/Text` | 54 | 字符串、编码、正则、Unicode 与格式化 |
+| `ASL/Threading` | 32 | 线程池、任务、锁、原子与并发容器 |
+| `ASL/Time` | 18 | 时间点、时长、时区、日历与 Cron |
+| `ASL/Timers` | 5 | 定时器、调度与节流 |
+| `ASL/Transactions` | 4 | 事务、补偿与作用域 |
+| `ASL/Xml` | 10 | XML 解析、XPath 与序列化 |
+
+## API 参考
+
+`tools/ApiDocGen.py` 扫描全部 1 424 个头文件（`ASL/` 与 `Extension/`）的 XML 注释，
+为每个类型、方法、自由函数、公开字段与枚举值生成条目（摘要、参数、返回值、说明），输出：
+
+- [API 参考总索引](ApiReference.md)：模块/头文件/符号数量与文档覆盖率；
+- `api/<模块>.md`：每个模块一页（上方“API 参考”分组内可直接浏览）；
+- `api/undocumented.md`：尚未补充 XML 注释的符号清单（持续收敛）。
+
+文档覆盖率目前为 **100%**（42 077 个符号全部已文档化）；`build.sh check` 以
+`--max-undocumented=0` 作为硬闸口，新增公共符号必须同时补上 XML 注释。
+
+## 常用入口
+
+- `ASL/ASL.h`：全量聚合头（编译期开销最大，适合示例/工具）。
+- `ASL/Core/Core.h`、`ASL/Mathematics/Mathematics.h` 等分域聚合头：按需包含，前端时间显著更低。
+- `ASL/Gui/GuiXaml.h`：GUI + XAML 一站式入口。
+
+## 依赖方向
+
+```
+Core / Memory / Collections / Text
+        ↓
+IO / Net / Threading / Time / Serialization
+        ↓
+Drawing / Imaging / Graphics
+        ↓
+Gui（控件、布局、XAML、主题）
+        ↓
+Scripting（VM、语言前端、宿主绑定）
+```
+
+上层可以依赖下层，反向依赖通过回调/接口（如 GUI 的 `IGuiRenderBackend`）解耦。

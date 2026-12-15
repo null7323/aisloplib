@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Agent · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html" class="active">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--agent">ASL API 参考 · Agent</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>20</td></tr>
+<tr><td>类型 / 别名</td><td>40</td></tr>
+<tr><td>方法 / 函数</td><td>162</td></tr>
+<tr><td>字段</td><td>79</td></tr>
+<tr><td>枚举值</td><td>6</td></tr>
+<tr><td>符号总数</td><td>287</td></tr>
+<tr><td>已文档化</td><td>287</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Agent/Agent.h</code></li><li><code>ASL/Agent/AgentClient.h</code></li><li><code>ASL/Agent/AgentLoop.h</code></li><li><code>ASL/Agent/AgentMetrics.h</code></li><li><code>ASL/Agent/AgentSession.h</code></li><li><code>ASL/Agent/AiClients.h</code></li><li><code>ASL/Agent/BuiltinTools.h</code></li><li><code>ASL/Agent/ClientAdapter.h</code></li><li><code>ASL/Agent/JsonSchemaValidator.h</code></li><li><code>ASL/Agent/PromptBuilder.h</code></li><li><code>ASL/Agent/RequestBuilder.h</code></li><li><code>ASL/Agent/RetryChat.h</code></li><li><code>ASL/Agent/SseParser.h</code></li><li><code>ASL/Agent/StreamingToolCalls.h</code></li><li><code>ASL/Agent/SystemTools.h</code></li><li><code>ASL/Agent/TokenBudget.h</code></li><li><code>ASL/Agent/ToolHelpers.h</code></li><li><code>ASL/Agent/ToolRegistry.h</code></li><li><code>ASL/Agent/ToolSandbox.h</code></li><li><code>ASL/Agent/ToolSchema.h</code></li></ul>
+<h2 id="asl-agent-agentclienth">ASL/Agent/AgentClient.h</h2>
+<h4 id="agentclient类型"><code>AgentClient</code>（类型）</h4>
+<pre><code class="language-cpp">class AgentClient final {</code></pre>
+<p>Agent 门面：持有工具注册表、聊天委托、循环配置、预算与会话，对外只暴露 "配置 + Run/Ask"两件事。所有底层部件都可通过引用访问器取出做精细控制， 因此门面是"便捷入口"而非"能力天花板"。</p>
+<h4 id="agentclientchatfunction别名"><code>AgentClient::ChatFunction</code>（别名）</h4>
+<pre><code class="language-cpp">using ChatFunction = AgentLoop::ChatFunction</code></pre>
+<p>聊天委托类型直接复用 AgentLoop 的定义：这样 mock lambda 与真客户端 适配出来的委托都能原样注入，门面自身不引入新的接缝。</p>
+<h4 id="agentclientagentclient方法"><code>AgentClient::AgentClient</code>（方法）</h4>
+<pre><code class="language-cpp">explicit AgentClient(ChatFunction chat) : chat_(std::move(chat))</code></pre>
+<p>以给定的聊天委托构造门面。显式构造避免把任意 Delegate 误隐式转成门面； 配置走后面的 fluent setter，保持构造参数最小。</p>
+<ul><li>参数 <code>chat</code>：聊天委托（真客户端适配体或 mock lambda）。</li></ul>
+<h4 id="agentclientagentclient方法"><code>AgentClient::AgentClient</code>（方法）</h4>
+<pre><code class="language-cpp">AgentClient(ToolRegistry&amp; registry, ChatFunction chat) : registryPtr_(&amp;registry) , chat_(std::move(chat))</code></pre>
+<p>使用外部工具注册表构造：适用于"客户端适配时就要把同一份 registry 传给 ChatWithTools"的在线闭环场景，避免门面内部 registry 与请求体 使用的 registry 不是同一个对象。</p>
+<ul><li>参数 <code>registry</code>：外部注册表；调用方负责其生命周期。</li><li>参数 <code>chat</code>：聊天委托。</li></ul>
+<h4 id="agentclientfromclient方法"><code>AgentClient::FromClient</code>（方法）</h4>
+<pre><code class="language-cpp">static AgentClient FromClient(TClient&amp; client)</code></pre>
+<p>从任意 LLM 客户端构造：只要 TClient 提供 Chat(messages) 方法即可。 适配逻辑交给 ClientAdapter::From，门面不重复绑定代码，也不要求客户端 继承某个基类（鸭子类型），因此第三方客户端无需改动就能接入。</p>
+<ul><li>参数 <code>client</code>：带 Chat(messages) 方法的客户端（须活得比门面久）。</li><li>返回：已绑定该客户端的门面。</li></ul>
+<h4 id="agentclientfromtoolclient方法"><code>AgentClient::FromToolClient</code>（方法）</h4>
+<pre><code class="language-cpp">static AgentClient FromToolClient(TClient&amp; client, ToolRegistry&amp; registry)</code></pre>
+<p>从支持 ChatWithTools 的客户端构造<strong>在线工具闭环</strong>门面：与本门面共享 同一份外部 registry，每次 chat 都会把 registry 当前 ToolsJson() 发给模型， 因此构造后继续 Register 的新工具也会立刻生效。</p>
+<ul><li>参数 <code>client</code>：带 ChatWithTools(messages, tools, model) 的客户端。</li><li>参数 <code>registry</code>：工具注册表；须活得比门面久。</li><li>返回：已绑定客户端与共享 registry 的门面。</li></ul>
+<h4 id="agentclientsystem方法"><code>AgentClient::System</code>（方法）</h4>
+<pre><code class="language-cpp">AgentClient&amp; System(StringView prompt) noexcept</code></pre>
+<p>设置系统提示词：直接写进 AgentOptions，使每次 Run 的 AgentLoop 都带上 同一条 system 消息。链式返回 *this，便于一句完成多项配置。</p>
+<ul><li>参数 <code>prompt</code>：系统提示词。</li><li>返回：*this，支持链式调用。</li></ul>
+<h4 id="agentclientmaxturns方法"><code>AgentClient::MaxTurns</code>（方法）</h4>
+<pre><code class="language-cpp">AgentClient&amp; MaxTurns(UInt32 turns) noexcept</code></pre>
+<p>设置最大对话轮数：透传给 AgentOptions，防止失控的 tool 往返。</p>
+<ul><li>参数 <code>turns</code>：轮数上限。</li><li>返回：*this，支持链式调用。</li></ul>
+<h4 id="agentclienttokenlimit方法"><code>AgentClient::TokenLimit</code>（方法）</h4>
+<pre><code class="language-cpp">AgentClient&amp; TokenLimit(Int64 maxTokens) noexcept</code></pre>
+<p>设置 token 预算上限：0（或负数）表示无限制，符合 TokenBudget 的约定； 门面默认不设限，因此不调用本方法时不会意外截断长对话。</p>
+<ul><li>参数 <code>maxTokens</code>：预算上限；非正数表示无限制。</li><li>返回：*this，支持链式调用。</li></ul>
+<h4 id="agentclientstopontoolerror方法"><code>AgentClient::StopOnToolError</code>（方法）</h4>
+<pre><code class="language-cpp">AgentClient&amp; StopOnToolError(bool value) noexcept</code></pre>
+<p>设置工具失败处置策略：透传给 AgentOptions，决定工具失败是立即终止 还是把错误文本回灌给模型自我纠正。</p>
+<ul><li>参数 <code>value</code>：true=失败即停；false=回灌错误文本继续。</li><li>返回：*this，支持链式调用。</li></ul>
+<h4 id="agentclientkeepsession方法"><code>AgentClient::KeepSession</code>（方法）</h4>
+<pre><code class="language-cpp">AgentClient&amp; KeepSession(bool value) noexcept</code></pre>
+<p>是否把每次 Run 的结果记入会话。默认 true，让多轮对话自动累积历史； 需要"一次一问、互不干扰"的场景可置 false。</p>
+<ul><li>参数 <code>value</code>：是否保留会话。</li><li>返回：*this，支持链式调用。</li></ul>
+<h4 id="agentclientusebuiltintools方法"><code>AgentClient::UseBuiltinTools</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType UseBuiltinTools()</code></pre>
+<p>注册全部内置基础工具（calculate / text_stats / json_query / current_time）。 这是"先跑起来"的最短路径：不需要自己写 schema 与 handler。</p>
+<ul><li>返回：成功注册的工具数量；重名项跳过。</li></ul>
+<h4 id="agentclienttools方法"><code>AgentClient::Tools</code>（方法）</h4>
+<pre><code class="language-cpp">ToolRegistry&amp; Tools() noexcept</code></pre>
+<p>暴露工具注册表：注册 handler 后既供 AgentLoop 执行，也用于生成 ToolsJson 交给请求体。返回引用，便于链式注册。</p>
+<ul><li>返回：内部工具注册表。</li></ul>
+<h4 id="agentclientbudget方法"><code>AgentClient::Budget</code>（方法）</h4>
+<pre><code class="language-cpp">TokenBudget&amp; Budget() noexcept</code></pre>
+<p>暴露预算：Run 之后累计用量已自动记录，这里可读回总数或再调用 Estimate/CanSpend 做精细控制。</p>
+<ul><li>返回：内部预算对象。</li></ul>
+<h4 id="agentclientsession方法"><code>AgentClient::Session</code>（方法）</h4>
+<pre><code class="language-cpp">AgentSession&amp; Session() noexcept</code></pre>
+<p>暴露会话：可读取跨轮轨迹、导出 JSON 快照或手动 Trim/SetSystemPrompt。</p>
+<ul><li>返回：内部会话对象。</li></ul>
+<h4 id="agentclientmetrics方法"><code>AgentClient::Metrics</code>（方法）</h4>
+<pre><code class="language-cpp">AgentMetrics&amp; Metrics() noexcept</code></pre>
+<p>暴露运行指标：每次 Run 的轮数/工具调用/token/耗时都会自动记入， 便于在 UI 或日志里展示"这次跑得怎么样"而不必自己计时。</p>
+<ul><li>返回：内部指标对象。</li></ul>
+<h4 id="agentclientlastresult方法"><code>AgentClient::LastResult</code>（方法）</h4>
+<pre><code class="language-cpp">const AgentResult&amp; LastResult() const noexcept</code></pre>
+<p>最近一次 Run 的完整结果（含最终答案、轮数、token 计数、标志位与消息 轨迹）。门面保留它，省得调用方自己保存 Run 的返回值。</p>
+<ul><li>返回：最近一次的 AgentResult 常量引用。</li></ul>
+<h4 id="agentclientrun方法"><code>AgentClient::Run</code>（方法）</h4>
+<pre><code class="language-cpp">AgentResult Run(StringView prompt)</code></pre>
+<p>运行一次对话。三步：① 用当前 registry_/chat_/options_ 构造 AgentLoop 并 Run；② 把结果的 token 计数记入 budget_（未知计 0）；③ keepSession_ 为真时把消息轨迹逐条 Append 到 session_。对调用方而言，"跑一次"和 "记账 + 留痕"合成一个动作，不会漏做后两步。</p>
+<ul><li>参数 <code>prompt</code>：用户输入文本。</li><li>返回：本次运行的完整 AgentResult。</li></ul>
+<h4 id="agentclientask方法"><code>AgentClient::Ask</code>（方法）</h4>
+<pre><code class="language-cpp">String Ask(StringView prompt)</code></pre>
+<p>只要最终答案文本的便捷入口：本质就是 Run(prompt).FinalAnswer。 "问一句、拿答案"这种最常见用法不必再解构 AgentResult。</p>
+<ul><li>参数 <code>prompt</code>：用户输入文本。</li><li>返回：最终答案文本。</li></ul>
+<h2 id="asl-agent-agentlooph">ASL/Agent/AgentLoop.h</h2>
+<h4 id="agentoptions类型"><code>AgentOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct AgentOptions final {</code></pre>
+<p>循环配置。之所以把轮数、系统提示、失败策略都放进一个值对象，是为了 让同一个 AgentLoop 实例在不同测试场景里只需换一份配置，而不用改代码。</p>
+<h4 id="agentoptionsmaxturns字段"><code>AgentOptions::MaxTurns</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxTurns = 8</code></pre>
+<p>最大对话轮数；到达即终止，避免失控的 tool 往返。</p>
+<h4 id="agentoptionsstring方法"><code>AgentOptions::String</code>（方法）</h4>
+<pre><code class="language-cpp">String SystemPrompt = String(&quot;You are a helpful assistant.&quot;)</code></pre>
+<p>系统提示词；为空时不追加 system 消息。</p>
+<h4 id="agentoptionsstopontoolerror字段"><code>AgentOptions::StopOnToolError</code>（字段）</h4>
+<pre><code class="language-cpp">bool StopOnToolError = false</code></pre>
+<p>true=工具失败立即终止循环；false=把错误文本当作一条 tool 消息 反馈给模型，让它有机会自我纠正（后者更适合离线多轮测试）。</p>
+<h4 id="agentoptionsparalleltoolexecution字段"><code>AgentOptions::ParallelToolExecution</code>（字段）</h4>
+<pre><code class="language-cpp">bool ParallelToolExecution = false</code></pre>
+<p>同一轮里多个 tool_calls 是否并发执行（false=按序逐个执行，默认）。 开启后每轮的每个调用各起一个线程（std::async），调用通常只有个位数， 线程开销可接受。注意两点约定： 1. 工具处理器必须线程安全——TryExecute 对注册表只读，但 handler 是用户代码，注册表保证不了它的并发安全； 2. StopOnToolError=true 时语义与串行略有差别：并行下<strong>所有</strong>调用 都会执行完毕（副作用都发生），然后按调用顺序检查结果、遇到首个 失败才终止并返回；串行下失败之后的调用根本不会启动。 无论开关与否，tool 消息都严格按调用顺序追加到轨迹——并行的完成 顺序不会打乱协议顺序。</p>
+<h4 id="agentresult类型"><code>AgentResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct AgentResult final {</code></pre>
+<p>一次运行的完整产物。Messages 保留全部轨迹不是为了业务展示，而是为了 测试能直接断言 role 序列——这是验证 tool-calling 协议顺序最省事的手段。</p>
+<h4 id="agentresultfinalanswer字段"><code>AgentResult::FinalAnswer</code>（字段）</h4>
+<pre><code class="language-cpp">String FinalAnswer</code></pre>
+<p>最终答案（成功/到达上限时取最后一轮 result.Content）。</p>
+<h4 id="agentresultturns字段"><code>AgentResult::Turns</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Turns</code></pre>
+<p>实际执行的 chat 轮数。</p>
+<h4 id="agentresulttoolcallcount字段"><code>AgentResult::ToolCallCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType ToolCallCount</code></pre>
+<p>尝试执行的工具调用次数（含失败与抛异常的调用）。</p>
+<h4 id="agentresultprompttokens字段"><code>AgentResult::PromptTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 PromptTokens</code></pre>
+<p>本轮各次 chat 返回的输入 token 累计（未知计 0）。</p>
+<h4 id="agentresultcompletiontokens字段"><code>AgentResult::CompletionTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 CompletionTokens</code></pre>
+<p>本轮各次 chat 返回的输出 token 累计（未知计 0）。</p>
+<h4 id="agentresultreachedmaxturns字段"><code>AgentResult::ReachedMaxTurns</code>（字段）</h4>
+<pre><code class="language-cpp">bool ReachedMaxTurns = false</code></pre>
+<p>是否因达到 MaxTurns 而终止。</p>
+<h4 id="agentresultfailed字段"><code>AgentResult::Failed</code>（字段）</h4>
+<pre><code class="language-cpp">bool Failed = false</code></pre>
+<p>是否异常终止（chat 抛错，或 StopOnToolError 下工具失败）。</p>
+<h4 id="agentresulterror字段"><code>AgentResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>失败原因（来自 std::exception::what() 或工具错误文本）。</p>
+<h4 id="agentresultmessages字段"><code>AgentResult::Messages</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;AiChatMessage&gt; Messages</code></pre>
+<p>完整对话轨迹（system / user / assistant / tool ...）。 保留它使离线测试能逐条核对，而不是靠 mock 的副作用间接推断。</p>
+<h4 id="agentloop类型"><code>AgentLoop</code>（类型）</h4>
+<pre><code class="language-cpp">class AgentLoop final {</code></pre>
+<p>tool-calling 循环驱动器。它是纯编排层：唯一的两个外部依赖分别是注入的 ChatFunction 与传入的 ToolRegistry，因此可以在没有任何网络与真实工具的 情况下完成全部逻辑测试。</p>
+<h4 id="agentloopchatfunction别名"><code>AgentLoop::ChatFunction</code>（别名）</h4>
+<pre><code class="language-cpp">using ChatFunction = Delegate&lt;AiChatResult(const Collections::List&lt;AiChatMessage&gt;&amp;)&gt;</code></pre>
+<p>chat 委托类型。用 Delegate 而非直接持有客户端，是为了让 mock lambda 能原样注入——这是"可离线测试"这一设计目标的核心接缝。</p>
+<h4 id="agentloopagentloop方法"><code>AgentLoop::AgentLoop</code>（方法）</h4>
+<pre><code class="language-cpp">AgentLoop(ToolRegistry&amp; registry, ChatFunction chat, AgentOptions options = {}) : registry_(registry) , chat_(std::move(chat)) , options_(std::move(options))</code></pre>
+<p>构造循环。registry 与 chat 都由调用方提供，本类不拥有、也不创建它们。</p>
+<ul><li>参数 <code>registry</code>：工具注册表（调用方负责注册 handler）。</li><li>参数 <code>chat</code>：聊天委托，可注入真客户端或 mock lambda。</li><li>参数 <code>options</code>：循环配置。</li></ul>
+<h4 id="agentlooprun方法"><code>AgentLoop::Run</code>（方法）</h4>
+<pre><code class="language-cpp">AgentResult Run(const String&amp; userPrompt)</code></pre>
+<p>执行 tool-calling 循环。算法： 1. messages = [system?, user]； 2. 每轮 chat(messages)，Turns++，先追加 assistant 消息； 3. 解析 result.Raw 的 tool_calls： - 有调用：逐个 TryExecute（ParallelToolExecution=true 且多于 一个调用时并发执行），tool 消息仍按调用顺序追加，继续下一轮； - 无调用：FinalAnswer = result.Content，成功返回； 4. Turns &gt;= MaxTurns 时置 ReachedMaxTurns 并返回最后内容； 5. chat 抛异常 → Failed=true、Error=e.what()； 6. StopOnToolError 下工具失败 → Failed=true 返回。 整个函数不发网络请求：ChatFunction 由调用方注入。</p>
+<ul><li>参数 <code>userPrompt</code>：用户输入文本。</li><li>返回：包含答案与完整轨迹的 AgentResult。</li></ul>
+<h2 id="asl-agent-agentmetricsh">ASL/Agent/AgentMetrics.h</h2>
+<h4 id="agentrunrecord类型"><code>AgentRunRecord</code>（类型）</h4>
+<pre><code class="language-cpp">struct AgentRunRecord final {</code></pre>
+<p>一次运行的精简指标记录。只保留可聚合的数值字段，不含消息轨迹与错误文本， 因此拷贝廉价，适合长期累积与只读展示。</p>
+<h4 id="agentrunrecordturns字段"><code>AgentRunRecord::Turns</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Turns</code></pre>
+<p>实际执行的 chat 轮数。</p>
+<h4 id="agentrunrecordtoolcalls字段"><code>AgentRunRecord::ToolCalls</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType ToolCalls</code></pre>
+<p>尝试执行的工具调用次数（含失败与抛异常的调用）。</p>
+<h4 id="agentrunrecordprompttokens字段"><code>AgentRunRecord::PromptTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 PromptTokens</code></pre>
+<p>输入 token 数（未知计 0）。</p>
+<h4 id="agentrunrecordcompletiontokens字段"><code>AgentRunRecord::CompletionTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 CompletionTokens</code></pre>
+<p>输出 token 数（未知计 0）。</p>
+<h4 id="agentrunrecorddurationms字段"><code>AgentRunRecord::DurationMs</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 DurationMs</code></pre>
+<p>运行时长（毫秒，由调用方传入，本模块不取时钟）。</p>
+<h4 id="agentrunrecordfailed字段"><code>AgentRunRecord::Failed</code>（字段）</h4>
+<pre><code class="language-cpp">bool Failed = false</code></pre>
+<p>是否异常终止。</p>
+<h4 id="agentrunrecordreachedmaxturns字段"><code>AgentRunRecord::ReachedMaxTurns</code>（字段）</h4>
+<pre><code class="language-cpp">bool ReachedMaxTurns = false</code></pre>
+<p>是否因达到最大轮数而终止。</p>
+<h4 id="agentrunrecordtotaltokens方法"><code>AgentRunRecord::TotalTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 TotalTokens() const noexcept</code></pre>
+<p>本次运行的总 token 数（输入 + 输出）。</p>
+<ul><li>返回：输入与输出 token 之和。</li></ul>
+<h4 id="agentmetrics类型"><code>AgentMetrics</code>（类型）</h4>
+<pre><code class="language-cpp">class AgentMetrics final {</code></pre>
+<p>跨运行的纯数据聚合器。Record 写入，各 Total / Average 读取，Runs() 暴露只读轨迹。 所有合计值在 Record 时增量维护，Reset 归零后对象可继续使用。</p>
+<h4 id="agentmetricsrecord方法"><code>AgentMetrics::Record</code>（方法）</h4>
+<pre><code class="language-cpp">void Record(const AgentResult&amp; result, Int64 durationMs)</code></pre>
+<p>从一次 AgentResult 搬运字段生成记录；负的 token 计 0，其余字段原样搬运。</p>
+<ul><li>参数 <code>result</code>：一次运行的完整结果。</li><li>参数 <code>durationMs</code>：运行时长（毫秒，由调用方传入）。</li></ul>
+<h4 id="agentmetricsrecord方法"><code>AgentMetrics::Record</code>（方法）</h4>
+<pre><code class="language-cpp">void Record(const AgentRunRecord&amp; record)</code></pre>
+<p>直接追加一条现成的运行记录，字段按原样保存并计入聚合。</p>
+<ul><li>参数 <code>record</code>：待追加的运行记录。</li></ul>
+<h4 id="agentmetricsruncount方法"><code>AgentMetrics::RunCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RunCount() const noexcept</code></pre>
+<p>已记录的运行次数。</p>
+<ul><li>返回：运行记录条数。</li></ul>
+<h4 id="agentmetricstotalprompttokens方法"><code>AgentMetrics::TotalPromptTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 TotalPromptTokens() const noexcept</code></pre>
+<p>累计输入 token 数。</p>
+<ul><li>返回：所有运行的输入 token 之和。</li></ul>
+<h4 id="agentmetricstotalcompletiontokens方法"><code>AgentMetrics::TotalCompletionTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 TotalCompletionTokens() const noexcept</code></pre>
+<p>累计输出 token 数。</p>
+<ul><li>返回：所有运行的输出 token 之和。</li></ul>
+<h4 id="agentmetricstotaltokens方法"><code>AgentMetrics::TotalTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 TotalTokens() const noexcept</code></pre>
+<p>累计总 token 数（输入 + 输出）。</p>
+<ul><li>返回：所有运行的输入与输出 token 之和。</li></ul>
+<h4 id="agentmetricstotaldurationms方法"><code>AgentMetrics::TotalDurationMs</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 TotalDurationMs() const noexcept</code></pre>
+<p>累计运行时长（毫秒）。</p>
+<ul><li>返回：所有运行的时长之和。</li></ul>
+<h4 id="agentmetricsfailedruns方法"><code>AgentMetrics::FailedRuns</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FailedRuns() const noexcept</code></pre>
+<p>失败运行次数（Failed 为 true 的记录数）。</p>
+<ul><li>返回：失败运行次数。</li></ul>
+<h4 id="agentmetricsmaxturnruns方法"><code>AgentMetrics::MaxTurnRuns</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxTurnRuns() const noexcept</code></pre>
+<p>到达最大轮数的运行次数（ReachedMaxTurns 为 true 的记录数）。</p>
+<ul><li>返回：到达最大轮数的运行次数。</li></ul>
+<h4 id="agentmetricsaverageturns方法"><code>AgentMetrics::AverageTurns</code>（方法）</h4>
+<pre><code class="language-cpp">double AverageTurns() const noexcept</code></pre>
+<p>平均轮数；无运行时返回 0。</p>
+<ul><li>返回：每次运行的平均轮数。</li></ul>
+<h4 id="agentmetricsaveragedurationms方法"><code>AgentMetrics::AverageDurationMs</code>（方法）</h4>
+<pre><code class="language-cpp">double AverageDurationMs() const noexcept</code></pre>
+<p>平均运行时长（毫秒）；无运行时返回 0。</p>
+<ul><li>返回：每次运行的平均时长。</li></ul>
+<h4 id="agentmetricsaveragetoolcalls方法"><code>AgentMetrics::AverageToolCalls</code>（方法）</h4>
+<pre><code class="language-cpp">double AverageToolCalls() const noexcept</code></pre>
+<p>平均工具调用次数；无运行时返回 0。</p>
+<ul><li>返回：每次运行的平均工具调用次数。</li></ul>
+<h4 id="agentmetricslastrun方法"><code>AgentMetrics::LastRun</code>（方法）</h4>
+<pre><code class="language-cpp">const AgentRunRecord&amp; LastRun() const noexcept</code></pre>
+<p>最后一条运行记录；无运行时返回一个全 0 的静态记录（保证引用始终有效）。</p>
+<ul><li>返回：最后一条记录的常量引用。</li></ul>
+<h4 id="agentmetricsruns方法"><code>AgentMetrics::Runs</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;AgentRunRecord&gt;&amp; Runs() const noexcept</code></pre>
+<p>全部运行记录的只读视图，不做额外拷贝。</p>
+<ul><li>返回：记录列表的常量引用。</li></ul>
+<h4 id="agentmetricsreset方法"><code>AgentMetrics::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空全部记录与合计值；对象随后可继续 Record。</p>
+<h2 id="asl-agent-agentsessionh">ASL/Agent/AgentSession.h</h2>
+<h4 id="agentsession类型"><code>AgentSession</code>（类型）</h4>
+<pre><code class="language-cpp">class AgentSession final {</code></pre>
+<p>会话状态：跨轮保留历史、按上限裁剪、JSON 快照/恢复。 不持有任何外部资源，拷贝即得到独立的会话副本。</p>
+<h4 id="agentsessionagentsession方法"><code>AgentSession::AgentSession</code>（方法）</h4>
+<pre><code class="language-cpp">AgentSession() noexcept</code></pre>
+<p>构造空会话（Messages 为空，SystemPrompt 为空）。</p>
+<h4 id="agentsessionagentsession方法"><code>AgentSession::AgentSession</code>（方法）</h4>
+<pre><code class="language-cpp">explicit AgentSession(StringView systemPrompt)</code></pre>
+<p>构造带系统提示的会话（插入一条 role=system 的消息）。</p>
+<ul><li>参数 <code>systemPrompt</code>：系统提示词。</li></ul>
+<h4 id="agentsessionsetsystemprompt方法"><code>AgentSession::SetSystemPrompt</code>（方法）</h4>
+<pre><code class="language-cpp">void SetSystemPrompt(StringView prompt)</code></pre>
+<p>设置系统提示：更新首条 system 消息的 Content；不存在则插入为第一条。 已有 system 消息时消息条数不变，也不会重复制造系统消息。</p>
+<ul><li>参数 <code>prompt</code>：新的系统提示词。</li></ul>
+<h4 id="agentsessionsystemprompt方法"><code>AgentSession::SystemPrompt</code>（方法）</h4>
+<pre><code class="language-cpp">String SystemPrompt() const noexcept</code></pre>
+<p>取系统提示（首条 system 消息的 Content）；没有则返回空串。</p>
+<ul><li>返回：系统提示词。</li></ul>
+<h4 id="agentsessionappend方法"><code>AgentSession::Append</code>（方法）</h4>
+<pre><code class="language-cpp">void Append(const AiChatMessage&amp; message)</code></pre>
+<p>追加一条完整消息（保留 ToolCallId / ToolCalls）。</p>
+<ul><li>参数 <code>message</code>：待追加的消息。</li></ul>
+<h4 id="agentsessionappend方法"><code>AgentSession::Append</code>（方法）</h4>
+<pre><code class="language-cpp">void Append(StringView role, StringView content)</code></pre>
+<p>按角色与内容追加一条消息（ToolCallId 为空）。</p>
+<ul><li>参数 <code>role</code>：角色文本。</li><li>参数 <code>content</code>：内容文本。</li></ul>
+<h4 id="agentsessionmessages方法"><code>AgentSession::Messages</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;AiChatMessage&gt;&amp; Messages() const noexcept</code></pre>
+<p>当前完整消息轨迹（含 system 消息）的只读引用。</p>
+<ul><li>返回：消息列表。</li></ul>
+<h4 id="agentsessioncount方法"><code>AgentSession::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>当前消息条数（含 system 消息）。</p>
+<ul><li>返回：条数。</li></ul>
+<h4 id="agentsessiontrim方法"><code>AgentSession::Trim</code>（方法）</h4>
+<pre><code class="language-cpp">void Trim(SizeType maxMessages)</code></pre>
+<p>裁剪历史：保留 system 消息 + 最近 maxMessages 条非 system 消息。 maxMessages=0 时只剩 system（没有 system 时则清空）。其余更早的消息 按原顺序丢弃；保留下来的消息顺序不变。额外的 system 消息（如果有） 不参与"最近 maxMessages"计数，也不被保留，确保至多一条 system。</p>
+<ul><li>参数 <code>maxMessages</code>：保留的非 system 消息上限。</li></ul>
+<h4 id="agentsessiontojson方法"><code>AgentSession::ToJson</code>（方法）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue ToJson() const</code></pre>
+<p>生成快照：{"system":"...","messages":[{"role":...,"content":..., "tool_call_id":...}]}。messages 数组是完整轨迹（含 system 消息）， system 字段是同一提示词的可读副本。ToolCalls 刻意不序列化——它属于 assistant 携带的协议旁路数据，会话快照只需可回放的文本轨迹与 tool_call_id；恢复后 ToolCalls 为空 JsonValue（null）。</p>
+<ul><li>返回：快照 JSON（对象）。</li></ul>
+<h4 id="agentsessiontryfromjson方法"><code>AgentSession::TryFromJson</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFromJson(const Serialization::JsonValue&amp; json, AgentSession&amp; result)</code></pre>
+<p>从快照恢复。严格校验：json 必须是对象，必须含 messages 数组，且每条 消息必须是含字符串 role 与字符串 content 的对象（tool_call_id 可选， 出现时须为字符串）。任何校验失败都返回 false 且不触碰 result； system 字段不单独解析，SystemPrompt() 由恢复出的 system 消息派生。</p>
+<ul><li>参数 <code>json</code>：快照 JSON。</li><li>参数 <code>result</code>：恢复目标；仅成功时被写入。</li><li>返回：成功为 true，否则为 false。</li></ul>
+<h4 id="agentsessionclear方法"><code>AgentSession::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空会话（消息数归零，SystemPrompt 随之为空）。</p>
+<h2 id="asl-agent-aiclientsh">ASL/Agent/AiClients.h</h2>
+<h4 id="aslneturi别名"><code>ASL::Net::Uri</code>（别名）</h4>
+<pre><code class="language-cpp">using ASL::Net::Uri; // 迁到 ASL::Agent 后不再自动继承 ASL::Net 的名字查找 struct AiChatMessage</code></pre>
+<p>别名 <code>ASL::Net::Uri</code>：等价于声明中的目标类型。</p>
+<h4 id="role字段"><code>Role</code>（字段）</h4>
+<pre><code class="language-cpp">String Role</code></pre>
+<p>角色（system / user / assistant）。</p>
+<h4 id="content字段"><code>Content</code>（字段）</h4>
+<pre><code class="language-cpp">String Content</code></pre>
+<p>内容文本。</p>
+<h4 id="toolcallid字段"><code>ToolCallId</code>（字段）</h4>
+<pre><code class="language-cpp">String ToolCallId</code></pre>
+<p>tool 角色消息对应的 tool_call_id（发给 OpenAI 兼容 API 时使用）。</p>
+<h4 id="toolcalls字段"><code>ToolCalls</code>（字段）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue ToolCalls</code></pre>
+<p>assistant 角色消息携带的 tool_calls 数组（可选，默认 null）。</p>
+<h4 id="aichatresult类型"><code>AiChatResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct AiChatResult {</code></pre>
+<p>统一的聊天回复。</p>
+<h4 id="aichatresultcontent字段"><code>AiChatResult::Content</code>（字段）</h4>
+<pre><code class="language-cpp">String Content</code></pre>
+<p>助手回复文本。</p>
+<h4 id="aichatresultmodel字段"><code>AiChatResult::Model</code>（字段）</h4>
+<pre><code class="language-cpp">String Model</code></pre>
+<p>模型标识（响应中的 model 字段）。</p>
+<h4 id="aichatresultfinishreason字段"><code>AiChatResult::FinishReason</code>（字段）</h4>
+<pre><code class="language-cpp">String FinishReason</code></pre>
+<p>完成原因（finish_reason / stop_reason 等；原样保留）。</p>
+<h4 id="aichatresultprompttokens字段"><code>AiChatResult::PromptTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 PromptTokens = -1</code></pre>
+<p>输入 token 计数（API 未提供时为 -1）。</p>
+<h4 id="aichatresultcompletiontokens字段"><code>AiChatResult::CompletionTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 CompletionTokens = -1</code></pre>
+<p>输出 token 计数（API 未提供时为 -1）。</p>
+<h4 id="aichatresultraw字段"><code>AiChatResult::Raw</code>（字段）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue Raw</code></pre>
+<p>原始响应 JSON（完整保留以便上层自行解析）。</p>
+<h4 id="airequestexception类型"><code>AiRequestException</code>（类型）</h4>
+<pre><code class="language-cpp">class AiRequestException final : public Runtime::Exception {</code></pre>
+<p>AI 请求异常（非 2xx 响应）。</p>
+<h4 id="airequestexceptionairequestexception方法"><code>AiRequestException::AiRequestException</code>（方法）</h4>
+<pre><code class="language-cpp">explicit AiRequestException(const String&amp; message) : Runtime::Exception(message)</code></pre>
+<p>提供 <code>AiRequestException</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>message</code>：错误描述（含状态码与响应正文）。</li></ul>
+<h4 id="responsebodytext方法"><code>ResponseBodyText</code>（方法）</h4>
+<pre><code class="language-cpp">String ResponseBodyText(const HttpResponseMessage&amp; response)</code></pre>
+<p>读响应正文为文本（前向声明）。</p>
+<ul><li>参数 <code>response</code>：HTTP 响应。</li><li>返回：正文文本。</li></ul>
+<h4 id="buildopenaibody方法"><code>BuildOpenAiBody</code>（方法）</h4>
+<pre><code class="language-cpp">inline Serialization::JsonValue BuildOpenAiBody( const Collections::List&lt;AiChatMessage&gt;&amp; messages, const String&amp; model, const Serialization::JsonValue&amp; tools, bool stream, Int32 maxTokens, double temperature)</code></pre>
+<p>构造 OpenAI 兼容 chat/completions 请求体。</p>
+<ul><li>说明：Chat 与 ChatWithTools 共用同一份消息序列化，避免两处漂移： tool 消息必须带 tool_call_id，带 tool_calls 的 assistant 消息必须原样回传， 否则真实 API 会拒绝多轮工具调用。</li></ul>
+<h4 id="parseopenaishape方法"><code>ParseOpenAiShape</code>（方法）</h4>
+<pre><code class="language-cpp">inline AiChatResult ParseOpenAiShape(const HttpResponseMessage&amp; response)</code></pre>
+<p>把 HttpResponseMessage 转成 AiChatResult，并抽取 OpenAI 兼容形状（choices[0].message.content + usage）。</p>
+<ul><li>参数 <code>response</code>：HTTP 响应。</li><li>返回：统一回复。</li></ul>
+<h4 id="responsebodytext方法"><code>ResponseBodyText</code>（方法）</h4>
+<pre><code class="language-cpp">inline String ResponseBodyText(const HttpResponseMessage&amp; response)</code></pre>
+<p>读响应正文为文本。</p>
+<ul><li>参数 <code>response</code>：HTTP 响应。</li><li>返回：正文文本。</li></ul>
+<h4 id="ensuresuccess方法"><code>EnsureSuccess</code>（方法）</h4>
+<pre><code class="language-cpp">inline void EnsureSuccess(const HttpResponseMessage&amp; response)</code></pre>
+<p>校验 2xx；非 2xx 抛 AiRequestException。</p>
+<ul><li>参数 <code>response</code>：HTTP 响应。</li></ul>
+<h4 id="openaiclient类型"><code>OpenAiClient</code>（类型）</h4>
+<pre><code class="language-cpp">class OpenAiClient final {</code></pre>
+<p>OpenAI Chat Completions 客户端。</p>
+<h4 id="openaiclientapikey字段"><code>OpenAiClient::ApiKey</code>（字段）</h4>
+<pre><code class="language-cpp">String ApiKey</code></pre>
+<p>API 密钥（Bearer 头）。</p>
+<h4 id="openaiclientstring方法"><code>OpenAiClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Model = String(&quot;gpt-4o-mini&quot;)</code></pre>
+<p>默认模型（每次调用可覆盖）。</p>
+<h4 id="openaiclientstring方法"><code>OpenAiClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String BaseUrl = String(&quot;https://api.openai.com/v1&quot;)</code></pre>
+<p>API 基址（默认官方；测试指向环回假服务器）。</p>
+<h4 id="openaiclientmaxtokens字段"><code>OpenAiClient::MaxTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 MaxTokens</code></pre>
+<p>max_tokens（0 = 不发送）。</p>
+<h4 id="openaiclientquiet_nan方法"><code>OpenAiClient::quiet_NaN</code>（方法）</h4>
+<pre><code class="language-cpp">double Temperature = std::numeric_limits&lt;double&gt;::quiet_NaN()</code></pre>
+<p>温度（NaN = 不发送）。</p>
+<h4 id="openaiclientclient字段"><code>OpenAiClient::Client</code>（字段）</h4>
+<pre><code class="language-cpp">HttpClient Client</code></pre>
+<p>底层 HTTP 客户端（可配置超时/代理）。</p>
+<h4 id="openaiclientchat方法"><code>OpenAiClient::Chat</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult Chat(const Collections::List&lt;AiChatMessage&gt;&amp; messages)</code></pre>
+<p>对话补全。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>返回：统一回复。</li></ul>
+<h4 id="openaiclientchat方法"><code>OpenAiClient::Chat</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult Chat(const Collections::List&lt;AiChatMessage&gt;&amp; messages, const String&amp; model)</code></pre>
+<p>对话补全（显式模型）。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>参数 <code>model</code>：模型标识。</li><li>返回：统一回复。</li></ul>
+<h4 id="openaiclientchatwithtools方法"><code>OpenAiClient::ChatWithTools</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult ChatWithTools(const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Serialization::JsonValue&amp; tools, const String&amp; model = String())</code></pre>
+<p>带工具定义的对话补全（OpenAI function calling）。</p>
+<ul><li>参数 <code>messages</code>：消息列表（含 assistant tool_calls / tool 结果）。</li><li>参数 <code>tools</code>：ToolRegistry::ToolsJson() 或 ToolSchema::ToolsArray 的结果。</li><li>参数 <code>model</code>：模型标识（空 = 用默认模型）。</li><li>返回：统一回复；tool_calls 保留在 Raw 中供 ToolRegistry::ParseToolCalls 解析。</li></ul>
+<h4 id="openaiclientchatstream方法"><code>OpenAiClient::ChatStream</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult ChatStream(const Collections::List&lt;AiChatMessage&gt;&amp; messages, const std::function&lt;void(const String&amp;)&gt;&amp; onDelta, const String&amp; model = String())</code></pre>
+<p>流式对话补全（SSE，stream=true）。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>参数 <code>onDelta</code>：增量回调：每解析出一个内容片段调用一次（实时送达，不等流结束）。</li><li>参数 <code>model</code>：模型标识（空 = 用默认模型）。</li><li>返回：拼接后的统一回复（Content 为全量文本；token 计数通常缺省）。</li><li>说明：协议：响应是 text/event-stream，每帧 data 为 choices[0].delta 的 JSON（见 SseParser::ParseOpenAiStreamDelta），data == "[DONE]" 结束。 传输层用 HttpClient::SendStreaming 逐段消费——回调在传输过程中 就会陆续触发。非 2xx 时错误正文（通常是 JSON）不进 SSE 解析， 直接抛 AiRequestException。原始字节在内存里保留 ≤1 MiB 用于 错误诊断与回放，超出只影响诊断不影响流式回调。</li></ul>
+<h4 id="grokclient类型"><code>GrokClient</code>（类型）</h4>
+<pre><code class="language-cpp">class GrokClient final {</code></pre>
+<p>Grok 客户端（x.ai 的 OpenAI 兼容协议）。</p>
+<h4 id="grokclientapikey字段"><code>GrokClient::ApiKey</code>（字段）</h4>
+<pre><code class="language-cpp">String ApiKey</code></pre>
+<p>API 密钥。</p>
+<h4 id="grokclientstring方法"><code>GrokClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Model = String(&quot;grok-3-mini&quot;)</code></pre>
+<p>默认模型。</p>
+<h4 id="grokclientstring方法"><code>GrokClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String BaseUrl = String(&quot;https://api.x.ai/v1&quot;)</code></pre>
+<p>API 基址。</p>
+<h4 id="grokclientmaxtokens字段"><code>GrokClient::MaxTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 MaxTokens</code></pre>
+<p>max_tokens。</p>
+<h4 id="grokclientquiet_nan方法"><code>GrokClient::quiet_NaN</code>（方法）</h4>
+<pre><code class="language-cpp">double Temperature = std::numeric_limits&lt;double&gt;::quiet_NaN()</code></pre>
+<p>温度。</p>
+<h4 id="grokclientclient字段"><code>GrokClient::Client</code>（字段）</h4>
+<pre><code class="language-cpp">HttpClient Client</code></pre>
+<p>底层 HTTP 客户端。</p>
+<h4 id="grokclientchat方法"><code>GrokClient::Chat</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult Chat(const Collections::List&lt;AiChatMessage&gt;&amp; messages)</code></pre>
+<p>对话补全。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>返回：统一回复。</li></ul>
+<h4 id="grokclientchatwithtools方法"><code>GrokClient::ChatWithTools</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult ChatWithTools(const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Serialization::JsonValue&amp; tools, const String&amp; model = String())</code></pre>
+<p>带工具定义的对话补全（x.ai 与 OpenAI 协议兼容）。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>参数 <code>tools</code>：工具定义数组。</li><li>参数 <code>model</code>：模型标识（空 = 用默认模型）。</li><li>返回：统一回复。</li></ul>
+<h4 id="anthropicclient类型"><code>AnthropicClient</code>（类型）</h4>
+<pre><code class="language-cpp">class AnthropicClient final {</code></pre>
+<p>Anthropic Messages 客户端。</p>
+<h4 id="anthropicclientapikey字段"><code>AnthropicClient::ApiKey</code>（字段）</h4>
+<pre><code class="language-cpp">String ApiKey</code></pre>
+<p>API 密钥（x-api-key 头）。</p>
+<h4 id="anthropicclientstring方法"><code>AnthropicClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Model = String(&quot;claude-sonnet-4-5&quot;)</code></pre>
+<p>默认模型。</p>
+<h4 id="anthropicclientstring方法"><code>AnthropicClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String BaseUrl = String(&quot;https://api.anthropic.com/v1&quot;)</code></pre>
+<p>API 基址。</p>
+<h4 id="anthropicclientstring方法"><code>AnthropicClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Version = String(&quot;2023-06-01&quot;)</code></pre>
+<p>协议版本头。</p>
+<h4 id="anthropicclientmaxtokens字段"><code>AnthropicClient::MaxTokens</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 MaxTokens = 1024</code></pre>
+<p>max_tokens（Anthropic 必填；默认 1024）。</p>
+<h4 id="anthropicclientquiet_nan方法"><code>AnthropicClient::quiet_NaN</code>（方法）</h4>
+<pre><code class="language-cpp">double Temperature = std::numeric_limits&lt;double&gt;::quiet_NaN()</code></pre>
+<p>温度。</p>
+<h4 id="anthropicclientsystemprompt字段"><code>AnthropicClient::SystemPrompt</code>（字段）</h4>
+<pre><code class="language-cpp">String SystemPrompt</code></pre>
+<p>system 提示（可选）。</p>
+<h4 id="anthropicclientclient字段"><code>AnthropicClient::Client</code>（字段）</h4>
+<pre><code class="language-cpp">HttpClient Client</code></pre>
+<p>底层 HTTP 客户端。</p>
+<h4 id="anthropicclientpendingtoolcalls_字段"><code>AnthropicClient::pendingToolCalls_</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ToolCall&gt; pendingToolCalls_</code></pre>
+<p>待回传的 tool_use 调用（id/name/args）：ChatWithTools 返回时填充， 序列化轨迹时按 FIFO 消费——用于把 assistant 的 tool_use 块与 tool 消息的 tool_result 块精确配对。</p>
+<h4 id="anthropicclientchat方法"><code>AnthropicClient::Chat</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult Chat(const Collections::List&lt;AiChatMessage&gt;&amp; messages)</code></pre>
+<p>对话补全（messages 只含 user/assistant；system 单独传）。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>返回：统一回复。</li></ul>
+<h4 id="anthropicclientchatwithtools方法"><code>AnthropicClient::ChatWithTools</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult ChatWithTools(const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Serialization::JsonValue&amp; tools, const String&amp; model = String())</code></pre>
+<p>工具调用对话（Anthropic Messages 协议）。tools 为 ToolRegistry::ToolsJsonAnthropic() 的结果（{"name","description", "input_schema"} 数组）。</p>
+<ul><li>参数 <code>messages</code>：消息轨迹（AgentLoop 的 user/assistant/tool 序列）。</li><li>参数 <code>tools</code>：Anthropic 形状的工具定义数组。</li><li>参数 <code>model</code>：模型标识（空 = 用默认模型）。</li><li>返回：统一回复。<strong>Raw 已归一化为 OpenAI 形状</strong>： content 里的 tool_use 块合成为 choices[0].message.tool_calls （arguments 是 JSON 文本），text 块拼成 message.content； AgentLoop::Run 因此无需任何改动即可驱动 Anthropic 工具循环。</li><li>说明：协议适配要点（第 73 轮）：Anthropic 的 tool 结果以 user 消息里 type=="tool_result" 块回传（OpenAI 是独立的 role=="tool" 消息）； AgentLoop 的轨迹只有文本内容，未保留 tool_use id，因此本轮把 tool 结果作为带前缀的纯文本 user 消息回传（"Tool &lt;name&gt; result: ..."） ——单轮工具调用可正常闭环；需要精确 tool_result 块的多轮嵌套调用 是已登记的后续工作。</li></ul>
+<h4 id="geminiclient类型"><code>GeminiClient</code>（类型）</h4>
+<pre><code class="language-cpp">class GeminiClient final {</code></pre>
+<p>Gemini 客户端（generateContent，key 查询参数鉴权）。</p>
+<h4 id="geminiclientapikey字段"><code>GeminiClient::ApiKey</code>（字段）</h4>
+<pre><code class="language-cpp">String ApiKey</code></pre>
+<p>API 密钥（key 查询参数）。</p>
+<h4 id="geminiclientstring方法"><code>GeminiClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Model = String(&quot;gemini-2.0-flash&quot;)</code></pre>
+<p>默认模型。</p>
+<h4 id="geminiclientstring方法"><code>GeminiClient::String</code>（方法）</h4>
+<pre><code class="language-cpp">String BaseUrl = String(&quot;https://generativelanguage.googleapis.com/v1beta&quot;)</code></pre>
+<p>API 基址。</p>
+<h4 id="geminiclientquiet_nan方法"><code>GeminiClient::quiet_NaN</code>（方法）</h4>
+<pre><code class="language-cpp">double Temperature = std::numeric_limits&lt;double&gt;::quiet_NaN()</code></pre>
+<p>温度。</p>
+<h4 id="geminiclientsysteminstruction字段"><code>GeminiClient::SystemInstruction</code>（字段）</h4>
+<pre><code class="language-cpp">String SystemInstruction</code></pre>
+<p>system 指令（可选）。</p>
+<h4 id="geminiclientclient字段"><code>GeminiClient::Client</code>（字段）</h4>
+<pre><code class="language-cpp">HttpClient Client</code></pre>
+<p>底层 HTTP 客户端。</p>
+<h4 id="geminiclientpendingfunctioncalls_字段"><code>GeminiClient::pendingFunctionCalls_</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ToolCall&gt; pendingFunctionCalls_</code></pre>
+<p>待回传的 functionCall 调用（name/args）：ChatWithTools 返回时填充， 序列化轨迹时按 FIFO 消费——用于把 model 消息的 functionCall 块与 tool 消息的 functionResponse 块精确配对。</p>
+<h4 id="geminiclientchat方法"><code>GeminiClient::Chat</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult Chat(const Collections::List&lt;AiChatMessage&gt;&amp; messages)</code></pre>
+<p>对话补全。</p>
+<ul><li>参数 <code>messages</code>：消息列表（role: user/model）。</li><li>返回：统一回复。</li></ul>
+<h4 id="geminiclientchatwithtools方法"><code>GeminiClient::ChatWithTools</code>（方法）</h4>
+<pre><code class="language-cpp">AiChatResult ChatWithTools(const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Serialization::JsonValue&amp; tools, const String&amp; model = String())</code></pre>
+<p>工具调用对话（Gemini generateContent 协议）。tools 为 ToolRegistry::ToolsJsonGemini() 的结果。</p>
+<ul><li>参数 <code>messages</code>：消息轨迹（AgentLoop 的 user/assistant/tool 序列）。</li><li>参数 <code>tools</code>：Gemini 形状的工具定义数组。</li><li>参数 <code>model</code>：模型标识（空 = 用默认模型）。</li><li>返回：统一回复。<strong>Raw 已归一化为 OpenAI 形状</strong>： candidates[0].content.parts 里的 functionCall 合成为 choices[0].message.tool_calls；text part 拼成 message.content； AgentLoop::Run 零改动即可驱动 Gemini 工具循环。</li><li>说明：协议适配要点（第 74 轮）：Gemini 的 tool 结果以 user 消息里 functionResponse 块回传（OpenAI 是独立的 role=="tool" 消息）； functionResponse 需要 name，但 AgentLoop 轨迹只有结果文本——本轮 把 tool 结果作为带工具名前缀的纯文本 user 消息回传（"Tool result for &lt;name&gt;: ..."），name 从轨迹里该消息之前的 assistant functionCall 中恢复。需要精确 functionResponse 块的多轮嵌套是 已登记的后续工作。</li></ul>
+<h2 id="asl-agent-builtintoolsh">ASL/Agent/BuiltinTools.h</h2>
+<h4 id="builtintools类型"><code>BuiltinTools</code>（类型）</h4>
+<pre><code class="language-cpp">class BuiltinTools final {</code></pre>
+<p>内置工具集合：只向 ToolRegistry 注册定义与处理器，自身不持有状态， 因此可以安全地被多处、多次调用（重复注册由 ToolRegistry 拒绝）。</p>
+<h4 id="builtintoolsregisterall方法"><code>BuiltinTools::RegisterAll</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RegisterAll(ToolRegistry&amp; registry)</code></pre>
+<p>注册全部 6 个纯本地工具（不含 file_read）。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：本次成功注册的数量；已存在的同名工具被跳过，不计入。</li></ul>
+<h4 id="builtintoolsregisterall方法"><code>BuiltinTools::RegisterAll</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RegisterAll(ToolRegistry&amp; registry, StringView fileRoot, SizeType maxReadBytes = 64 * 1024)</code></pre>
+<p>注册全部 7 个工具（含 file_read，需给定基准目录）。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>fileRoot</code>：file_read 的基准目录：相对路径相对它解析，且绝对路径必须落在它 之内（经 ToolSandbox::ResolvePath 边界判定）。</li><li>参数 <code>maxReadBytes</code>：file_read 单次读取的字节上限（0 = 一个字节也不读，fail-closed）。</li><li>返回：本次成功注册的数量。</li></ul>
+<h4 id="builtintoolsregistercalculator方法"><code>BuiltinTools::RegisterCalculator</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterCalculator(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "calculate"：对算术表达式求值并返回十进制结果文本。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li></ul>
+<h4 id="builtintoolsregistertextstats方法"><code>BuiltinTools::RegisterTextStats</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterTextStats(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "text_stats"：统计字符数、词数与行数。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li></ul>
+<h4 id="builtintoolsregisterjsonquery方法"><code>BuiltinTools::RegisterJsonQuery</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterJsonQuery(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "json_query"：按 RFC 6901 JSON Pointer 子集取值。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li></ul>
+<h4 id="builtintoolsregistercurrenttime方法"><code>BuiltinTools::RegisterCurrentTime</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterCurrentTime(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "current_time"：返回本地时间文本。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li></ul>
+<h4 id="builtintoolsregisterregexmatch方法"><code>BuiltinTools::RegisterRegexMatch</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterRegexMatch(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "regex_match"：在文本中查找正则表达式的全部匹配。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：返回紧凑 JSON 数组，每项 {"match":"...","index":N,"groups":["..."]}； groups 只在模式含有捕获组时输出。max_matches 钳制防灾难性回溯把 输出撑爆。pattern 非法返回 "error: invalid pattern"。</li></ul>
+<h4 id="builtintoolsregisterunitconvert方法"><code>BuiltinTools::RegisterUnitConvert</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterUnitConvert(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "unit_convert"：长度 / 质量 / 温度 / 数据量的单位换算。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：换算因子取官方定义（英寸 2.54 cm、磅 0.45359237 kg 等均为精确值）； 温度用公式换算而非乘法因子。未知单位返回 "error: unknown unit"。</li></ul>
+<h4 id="builtintoolsregisterfileread方法"><code>BuiltinTools::RegisterFileRead</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterFileRead(ToolRegistry&amp; registry, StringView fileRoot, SizeType maxReadBytes = 64 * 1024)</code></pre>
+<p>注册 "file_read"：读取基准目录内文本文件（带字节上限）。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>fileRoot</code>：基准目录：相对路径相对它解析，绝对路径必须落在它之内。</li><li>参数 <code>maxReadBytes</code>：单次读取字节上限（0 = 一个字节也不读，fail-closed）。</li><li>返回：注册成功返回 true；同名工具已存在返回 false。</li><li>说明：与 SystemTools::RegisterReadFile 同一套沙箱边界判定（ResolvePath）， 但作为内置工具按需注册——基准目录由宿主在注册时固定，运行期不可变。 超过上限在末尾追加 "\n[truncated]"；二进制读取后按文本原样返回。</li></ul>
+<h2 id="asl-agent-clientadapterh">ASL/Agent/ClientAdapter.h</h2>
+<h4 id="clientadapter类型"><code>ClientAdapter</code>（类型）</h4>
+<pre><code class="language-cpp">class ClientAdapter final {</code></pre>
+<p>把带 Chat 方法的 AI 客户端转换成 AgentLoop::ChatFunction 的无状态适配器。 所有方法都是静态的；适配器本身不持有任何客户端状态。</p>
+<h4 id="clientadapterfrom方法"><code>ClientAdapter::From</code>（方法）</h4>
+<pre><code class="language-cpp">static AgentLoop::ChatFunction From(TClient&amp; client) requires requires(TClient&amp; candidate, const Collections::List&lt;AiChatMessage&gt;&amp; messages) { { candidate.Chat(messages) } -&gt; std::convertible_to&lt;AiChatResult&gt;; }</code></pre>
+<p>从任意提供 Chat(const List&lt;AiChatMessage&gt;&amp;) 的客户端生成 ChatFunction。 返回类型必须是 AiChatResult（或可隐式转换为它），否则 requires 约束不满足， 会在编译期给出“没有匹配的 From”这一清楚错误。</p>
+<ul><li>参数 <code>client</code>：客户端实例；按引用捕获，调用方负责保持其存活，适配器不拥有客户端。</li><li>类型参数 <code>TClient</code>：客户端类型；须具有单参数 Chat 成员。</li><li>返回：调用 client.Chat(messages) 的 ChatFunction。</li></ul>
+<h4 id="clientadapterfrom方法"><code>ClientAdapter::From</code>（方法）</h4>
+<pre><code class="language-cpp">static AgentLoop::ChatFunction From(TClient&amp; client, const String&amp; model) requires requires(TClient&amp; candidate, const Collections::List&lt;AiChatMessage&gt;&amp; messages, const String&amp; candidateModel) { { candidate.Chat(messages, candidateModel) } -&gt; std::convertible_to&lt;AiChatResult&gt;; }</code></pre>
+<p>从任意提供 Chat(const List&lt;AiChatMessage&gt;&amp;, const String&amp;) 的客户端生成 ChatFunction，并在每次调用时传入显式模型标识。</p>
+<ul><li>参数 <code>client</code>：客户端实例；按引用捕获，调用方负责保持其存活，适配器不拥有客户端。</li><li>参数 <code>model</code>：模型标识；按值捕获到委托中，避免临时字符串造成悬空引用。</li><li>类型参数 <code>TClient</code>：客户端类型；须具有带模型参数的 Chat 成员。</li><li>返回：调用 client.Chat(messages, model) 的 ChatFunction。</li></ul>
+<h4 id="clientadapterfromtoolclient方法"><code>ClientAdapter::FromToolClient</code>（方法）</h4>
+<pre><code class="language-cpp">static AgentLoop::ChatFunction FromToolClient( TClient&amp; client, ToolRegistry&amp; registry, const String&amp; model = String()) requires requires(TClient&amp; candidate, const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Serialization::JsonValue&amp; tools, const String&amp; candidateModel) { { candidate.ChatWi...</code></pre>
+<p>从支持 ChatWithTools 的客户端生成 ChatFunction：每次调用时把 registry 当前的 ToolsJson() 一并发给模型，形成真正的在线工具闭环。</p>
+<ul><li>参数 <code>client</code>：客户端实例；调用方负责其生命周期。</li><li>参数 <code>registry</code>：工具注册表；调用方负责其生命周期。</li><li>参数 <code>model</code>：模型标识；空表示用客户端默认模型。</li><li>类型参数 <code>TClient</code>：须具有 ChatWithTools(messages, tools, model) 成员。</li><li>返回：调用 client.ChatWithTools(messages, registry.ToolsJson(), model) 的委托。</li><li>说明：registry 与 client 都按引用捕获：这样在 AgentClient 构造之后继续 Register 新工具，下一轮请求会立刻带上，不需要重建适配器。</li></ul>
+<h2 id="asl-agent-jsonschemavalidatorh">ASL/Agent/JsonSchemaValidator.h</h2>
+<h4 id="jsonschemavalidator类型"><code>JsonSchemaValidator</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonSchemaValidator final {</code></pre>
+<p>工具调用参数的 JSON Schema 子集校验器（纯静态、header-only）。</p>
+<ul><li>说明：宽松策略：schema.properties 未声明的额外键允许通过，不产生错误；只校验显式声明的属性、 required、enum 与 items。校验在首个错误处立即返回，Error 只保留该错误信息。</li></ul>
+<h4 id="jsonschemavalidatorvalidationresult类型"><code>JsonSchemaValidator::ValidationResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct ValidationResult final {</code></pre>
+<p>一次校验的结果。</p>
+<h4 id="jsonschemavalidatorvalidationresultvalid字段"><code>JsonSchemaValidator::ValidationResult::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否通过校验；默认失败。</p>
+<h4 id="jsonschemavalidatorvalidationresulterror字段"><code>JsonSchemaValidator::ValidationResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>首个错误信息；校验通过时为空串。</p>
+<h4 id="jsonschemavalidatorvalidate方法"><code>JsonSchemaValidator::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">static ValidationResult Validate( const Serialization::JsonValue&amp; schema, const Serialization::JsonValue&amp; value)</code></pre>
+<p>按 schema 校验 value。schema 必须是 JSON 对象且含非空字符串 type； 依次检查 type / enum / required / properties / items，递归校验子 schema。</p>
+<ul><li>参数 <code>schema</code>：ToolSchema::Object(...) 或 function.parameters 的结果。</li><li>参数 <code>value</code>：待校验的工具调用参数。</li><li>返回：校验结果；首个失败原因写入 Error，成功时 Error 为空。</li></ul>
+<h4 id="jsonschemavalidatoristype方法"><code>JsonSchemaValidator::IsType</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsType(const Serialization::JsonValue&amp; value, StringView typeName) noexcept</code></pre>
+<p>判断 value 是否匹配给定的 JSON Schema 类型名。</p>
+<ul><li>参数 <code>value</code>：待判断的 JSON 值。</li><li>参数 <code>typeName</code>：string / integer / number / boolean / array / object。</li><li>返回：匹配返回 true；未知类型名返回 false。</li><li>说明：integer 要求值为数字且以整数位型保存（拒绝浮点，例如 JsonValue(1.5)）； number 同时接受整数与浮点。</li></ul>
+<h2 id="asl-agent-promptbuilderh">ASL/Agent/PromptBuilder.h</h2>
+<h4 id="promptbuilder类型"><code>PromptBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class PromptBuilder final {</code></pre>
+<p>提示词模板与聊天消息的构造辅助（全静态、无状态）。</p>
+<h4 id="promptbuilderrender方法"><code>PromptBuilder::Render</code>（方法）</h4>
+<pre><code class="language-cpp">static String Render(StringView templateText, const Collections::List&lt;std::pair&lt;String, String&gt;&gt;&amp; variables)</code></pre>
+<p>模板变量替换：把 <code>{{name}}</code> 形态的占位符替换为同名变量的值。 支持同一变量多次出现；变量名不含 '}'；未知变量保留 <code>{{...}}</code> 原样。</p>
+<ul><li>参数 <code>templateText</code>：模板文本。</li><li>参数 <code>variables</code>：变量名到值的映射。</li><li>返回：替换后的文本。</li></ul>
+<h4 id="promptbuilderbuild方法"><code>PromptBuilder::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;AiChatMessage&gt; Build(StringView systemPrompt, StringView userPrompt)</code></pre>
+<p>构造 [system, user] 两条消息；system 为空时省略该条，仅返回 user 一条。</p>
+<ul><li>参数 <code>systemPrompt</code>：系统提示词（可为空）。</li><li>参数 <code>userPrompt</code>：用户提示词。</li><li>返回：消息列表。</li></ul>
+<h4 id="promptbuilderappend方法"><code>PromptBuilder::Append</code>（方法）</h4>
+<pre><code class="language-cpp">static void Append(Collections::List&lt;AiChatMessage&gt;&amp; messages, StringView role, StringView content)</code></pre>
+<p>在已有消息列表末尾追加一条消息（role 允许任意字符串）。</p>
+<ul><li>参数 <code>messages</code>：目标消息列表。</li><li>参数 <code>role</code>：角色（system / user / assistant / tool 等）。</li><li>参数 <code>content</code>：消息内容。</li></ul>
+<h4 id="promptbuildertotranscript方法"><code>PromptBuilder::ToTranscript</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToTranscript(const Collections::List&lt;AiChatMessage&gt;&amp; messages)</code></pre>
+<p>把对话拼成单个可读文本，每行形如 "role: content\n"。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>返回：可读文本。</li></ul>
+<h4 id="promptbuildertruncate方法"><code>PromptBuilder::Truncate</code>（方法）</h4>
+<pre><code class="language-cpp">static String Truncate(StringView text, SizeType maxChars)</code></pre>
+<p>截断过长文本（按字符数），尾部追加 "..."。maxChars 为 0 时返回空串； 文本长度不超过 maxChars 时原样返回。</p>
+<ul><li>参数 <code>text</code>：源文本。</li><li>参数 <code>maxChars</code>：保留的最大字符数。</li><li>返回：截断后的文本。</li></ul>
+<h2 id="asl-agent-requestbuilderh">ASL/Agent/RequestBuilder.h</h2>
+<h4 id="requestbuilder类型"><code>RequestBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class RequestBuilder final {</code></pre>
+<p>把消息与工具定义序列化成 OpenAI 兼容请求体的构造器（全静态、无状态）。</p>
+<h4 id="requestbuilderoptions类型"><code>RequestBuilder::Options</code>（类型）</h4>
+<pre><code class="language-cpp">struct Options final {</code></pre>
+<p>请求体可选项。</p>
+<h4 id="requestbuilderoptionsmodel字段"><code>RequestBuilder::Options::Model</code>（字段）</h4>
+<pre><code class="language-cpp">String Model</code></pre>
+<p>模型标识。</p>
+<h4 id="requestbuilderoptionstemperature字段"><code>RequestBuilder::Options::Temperature</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 Temperature</code></pre>
+<p>采样温度。</p>
+<h4 id="requestbuilderoptionsmaxtokens字段"><code>RequestBuilder::Options::MaxTokens</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxTokens</code></pre>
+<p>最大生成 token 数；0 表示不写 max_tokens。</p>
+<h4 id="requestbuilderoptionsstream字段"><code>RequestBuilder::Options::Stream</code>（字段）</h4>
+<pre><code class="language-cpp">bool Stream</code></pre>
+<p>是否流式返回；该字段恒写入请求体。</p>
+<h4 id="requestbuilderoptionstoolchoice字段"><code>RequestBuilder::Options::ToolChoice</code>（字段）</h4>
+<pre><code class="language-cpp">String ToolChoice</code></pre>
+<p>工具选择策略：auto / none / required 字符串，或形如 <code>{"type":"function","function":{...}}</code> 的 JSON 对象字符串。</p>
+<h4 id="requestbuilderoptionsoptions方法"><code>RequestBuilder::Options::Options</code>（方法）</h4>
+<pre><code class="language-cpp">Options() : Model(String(&quot;gpt-4o-mini&quot;)) , Temperature(0.7) , MaxTokens(0) , Stream(false) , ToolChoice(String(&quot;auto&quot;))</code></pre>
+<p>以默认值构造选项。</p>
+<h4 id="requestbuilderbuild方法"><code>RequestBuilder::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static Serialization::JsonValue Build( const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Serialization::JsonValue&amp; tools, const Options&amp; options = {})</code></pre>
+<p>构造带工具定义的请求体。tools 为数组且非空时才写 tools 与 tool_choice。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>参数 <code>tools</code>：工具定义数组（ToolRegistry::ToolsJson() 的结果）。</li><li>参数 <code>options</code>：请求选项。</li><li>返回：请求体 JSON 对象。</li></ul>
+<h4 id="requestbuilderbuild方法"><code>RequestBuilder::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static Serialization::JsonValue Build( const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Options&amp; options = {})</code></pre>
+<p>构造不含 tools / tool_choice 的请求体。</p>
+<ul><li>参数 <code>messages</code>：消息列表。</li><li>参数 <code>options</code>：请求选项。</li><li>返回：请求体 JSON 对象。</li></ul>
+<h2 id="asl-agent-retrychath">ASL/Agent/RetryChat.h</h2>
+<h4 id="retrychat类型"><code>RetryChat</code>（类型）</h4>
+<pre><code class="language-cpp">class RetryChat final {</code></pre>
+<p>ChatFunction 的重试装饰器。语义刻意做得很窄：只在"抛异常"时重试， 成功即返回，连续失败到上限后把最后一次的异常原样抛给调用方。</p>
+<ul><li>说明：不把"返回空 Content / 5xx 字段"也当失败，是因为 <code>AiChatResult</code> 里 没有可靠的失败标志位：错误只能由客户端以异常形式表达（ <code>AiRequestException</code> 等）。因此 <code>catch (...)</code> 覆盖的就是全部 可重试失败，而"业务上不理想的正常响应"交给上层判断。</li></ul>
+<h4 id="retrychatoptions类型"><code>RetryChat::Options</code>（类型）</h4>
+<pre><code class="language-cpp">struct Options final {</code></pre>
+<p>退避参数。全部为值语义，可安全复制进包装后的委托。</p>
+<h4 id="retrychatoptionsoptions方法"><code>RetryChat::Options::Options</code>（方法）</h4>
+<pre><code class="language-cpp">Options() noexcept : MaxAttempts(3) , BaseDelayMs(200) , MaxDelayMs(5000) , UseSleep(true)</code></pre>
+<p>显式默认构造：成员默认值不能直接用于同一类体内的默认实参 （clang 报 "default member initializer needed within definition of enclosing class"），因此用初始化列表提供等价默认值。</p>
+<h4 id="retrychatoptionsmaxattempts字段"><code>RetryChat::Options::MaxAttempts</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxAttempts = 3</code></pre>
+<p>总尝试次数（含首次）。0 与 1 都等价于"只调用一次、不重试"， 这样配置里写 0 表示"关闭重试"时不会意外地一次都不调用。</p>
+<h4 id="retrychatoptionsbasedelayms字段"><code>RetryChat::Options::BaseDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 BaseDelayMs = 200</code></pre>
+<p>退避基数：第 attempt 次失败后等待 BaseDelayMs * 2^(attempt-1)。</p>
+<h4 id="retrychatoptionsmaxdelayms字段"><code>RetryChat::Options::MaxDelayMs</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 MaxDelayMs = 5000</code></pre>
+<p>单次等待上限，防止指数增长把线程睡死。</p>
+<h4 id="retrychatoptionsusesleep字段"><code>RetryChat::Options::UseSleep</code>（字段）</h4>
+<pre><code class="language-cpp">bool UseSleep = true</code></pre>
+<p>是否真的等待。置 false 时仍按 DelayFor 计数但不 sleep， 让测试能在毫秒级跑完多次重试。</p>
+<h4 id="retrychatwrap方法"><code>RetryChat::Wrap</code>（方法）</h4>
+<pre><code class="language-cpp">static AgentLoop::ChatFunction Wrap(AgentLoop::ChatFunction chat, Options options = {})</code></pre>
+<p>包装 chat：失败（抛异常）时按指数退避重试，最后一次仍失败则原样抛出。</p>
+<ul><li>参数 <code>chat</code>：被包装的聊天委托（可为真客户端绑定或 mock lambda）。</li><li>参数 <code>options</code>：重试与退避参数，按值捕获进返回的委托。</li><li>返回：与入参同签名的新委托，可复制/移动，可直接赋给 AgentLoop::ChatFunction。</li><li>说明：返回的 lambda 按值持有 与 ， 因此原对象析构后包装仍然有效；代价是一次委托复制，相对于一次网络往返 可以忽略。</li></ul>
+<h4 id="retrychatdelayfor方法"><code>RetryChat::DelayFor</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 DelayFor(UInt32 attempt, const Options&amp; options) noexcept</code></pre>
+<p>计算第 attempt 次失败后的等待毫秒数（attempt 从 1 开始，封顶 MaxDelayMs）。</p>
+<ul><li>参数 <code>attempt</code>：失败序号，1 表示首次失败后；0 也按 1 处理。</li><li>参数 <code>options</code>：退避参数。</li><li>返回：等待毫秒数；BaseDelayMs 或 MaxDelayMs 为 0 时返回 0。</li></ul>
+<h2 id="asl-agent-sseparserh">ASL/Agent/SseParser.h</h2>
+<h4 id="sseevent类型"><code>SseEvent</code>（类型）</h4>
+<pre><code class="language-cpp">struct SseEvent final {</code></pre>
+<p>单个 SSE 事件（空行分帧后的字段集合）。</p>
+<h4 id="sseeventevent字段"><code>SseEvent::Event</code>（字段）</h4>
+<pre><code class="language-cpp">String Event</code></pre>
+<p>event 字段（缺省为 "message"；本文直接存原文，空 = 未提供）。</p>
+<h4 id="sseeventdata字段"><code>SseEvent::Data</code>（字段）</h4>
+<pre><code class="language-cpp">String Data</code></pre>
+<p>data 字段（多行按 \n 连接）。</p>
+<h4 id="sseeventid字段"><code>SseEvent::Id</code>（字段）</h4>
+<pre><code class="language-cpp">String Id</code></pre>
+<p>id 字段（缺省为空）。</p>
+<h4 id="sseeventstream类型"><code>SseEventStream</code>（类型）</h4>
+<pre><code class="language-cpp">class SseEventStream final {</code></pre>
+<p>SSE 流式解析器：字节流进，完整事件出。</p>
+<h4 id="sseeventstreamsseeventstream方法"><code>SseEventStream::SseEventStream</code>（方法）</h4>
+<pre><code class="language-cpp">SseEventStream()</code></pre>
+<p>构造空解析器。</p>
+<h4 id="sseeventstreamfeed方法"><code>SseEventStream::Feed</code>（方法）</h4>
+<pre><code class="language-cpp">void Feed(const char* data, SizeType length)</code></pre>
+<p>喂进一段流式字节（任意分片大小，含半行 / 半 CRLF）。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：字节数。</li></ul>
+<h4 id="sseeventstreamfeed方法"><code>SseEventStream::Feed</code>（方法）</h4>
+<pre><code class="language-cpp">void Feed(const Byte* data, SizeType length)</code></pre>
+<p>喂进一段流式字节（传输层回调直接给 Byte*，免去调用方转型）。</p>
+<ul><li>参数 <code>data</code>：字节。</li><li>参数 <code>length</code>：字节数。</li></ul>
+<h4 id="sseeventstreamfeed方法"><code>SseEventStream::Feed</code>（方法）</h4>
+<pre><code class="language-cpp">void Feed(const String&amp; text)</code></pre>
+<p>喂进一段文本。</p>
+<ul><li>参数 <code>text</code>：文本。</li></ul>
+<h4 id="sseeventstreamtrynext方法"><code>SseEventStream::TryNext</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryNext(SseEvent&amp; out)</code></pre>
+<p>弹出下一个完整事件。</p>
+<ul><li>参数 <code>out</code>：输出事件。</li><li>返回：有完整事件返回 true。</li></ul>
+<h4 id="sseeventstreamhasevents方法"><code>SseEventStream::HasEvents</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasEvents() const noexcept</code></pre>
+<p>是否还有未取走的完整事件。</p>
+<ul><li>返回：有返回 true。</li></ul>
+<h4 id="sseeventstreamreset方法"><code>SseEventStream::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset()</code></pre>
+<p>清空缓冲（断线重连时调用）。</p>
+<h4 id="sseeventstreamparseopenaistreamdelta方法"><code>SseEventStream::ParseOpenAiStreamDelta</code>（方法）</h4>
+<pre><code class="language-cpp">static String ParseOpenAiStreamDelta(const String&amp; dataPayload)</code></pre>
+<p>解析 OpenAI 风格 SSE data 载荷里的增量文本 （choices[0].delta.content；无则返回空串）。</p>
+<ul><li>参数 <code>dataPayload</code>：data 行的 JSON 文本。</li><li>返回：增量文本。</li></ul>
+<h2 id="asl-agent-streamingtoolcallsh">ASL/Agent/StreamingToolCalls.h</h2>
+<h4 id="streamedtoolcall类型"><code>StreamedToolCall</code>（类型）</h4>
+<pre><code class="language-cpp">struct StreamedToolCall final {</code></pre>
+<p>流式累积得到的一次工具调用（arguments 仍是未解析的完整文本）。</p>
+<h4 id="streamedtoolcallindex字段"><code>StreamedToolCall::Index</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Index</code></pre>
+<p>分片索引（tool_calls[].index），用于把同一次调用的分片归组。</p>
+<h4 id="streamedtoolcallid字段"><code>StreamedToolCall::Id</code>（字段）</h4>
+<pre><code class="language-cpp">String Id</code></pre>
+<p>调用标识（首帧 tool_call.id，后续帧可能缺省）。</p>
+<h4 id="streamedtoolcallname字段"><code>StreamedToolCall::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>工具名（首帧 function.name，后续帧可能缺省）。</p>
+<h4 id="streamedtoolcallargumentstext字段"><code>StreamedToolCall::ArgumentsText</code>（字段）</h4>
+<pre><code class="language-cpp">String ArgumentsText</code></pre>
+<p>完整拼接的 arguments 文本（未做 TryParse，交由 ParseToolCalls 处理）。</p>
+<h4 id="streamingtoolcalls类型"><code>StreamingToolCalls</code>（类型）</h4>
+<pre><code class="language-cpp">class StreamingToolCalls final {</code></pre>
+<p>流式 tool_calls 片段累积器：把 OpenAI SSE delta 里的分片按 index 聚合， 产出与非流式响应同形的 JSON。所有操作不抛异常；畸形输入安全忽略。</p>
+<ul><li>说明：类本身不做 SSE 分帧与 JSON 解析（由 SseEventStream 与 JsonValue::TryParse 负责）；Feed 接收的已经是解析好的完整 SSE data 对象。线程安全由调用方保证。</li></ul>
+<h4 id="streamingtoolcallsfeed方法"><code>StreamingToolCalls::Feed</code>（方法）</h4>
+<pre><code class="language-cpp">void Feed(const Serialization::JsonValue&amp; delta)</code></pre>
+<p>喂入一帧 delta 的 JSON（完整 SSE data 对象： {"choices":[{"delta":{"tool_calls":[...]}}]}）。无工具分片时安全忽略； 同时兼容省略 choices 包裹、直接给 {"delta":{...}} 的实现。</p>
+<ul><li>参数 <code>delta</code>：已解析的 SSE data JSON 对象。</li></ul>
+<h4 id="streamingtoolcallscalls方法"><code>StreamingToolCalls::Calls</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;StreamedToolCall&gt; Calls() const noexcept</code></pre>
+<p>已经累积的调用（按 Index 升序）。</p>
+<ul><li>返回：调用的副本，按 Index 升序排列。</li></ul>
+<h4 id="streamingtoolcallstorawresponse方法"><code>StreamingToolCalls::ToRawResponse</code>（方法）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue ToRawResponse() const</code></pre>
+<p>组装成非流式同形响应（choices[0].message.tool_calls[]），交给 ToolRegistry::ParseToolCalls。</p>
+<ul><li>返回：与 OpenAI 非流式响应同形的 JSON 对象。</li></ul>
+<h4 id="streamingtoolcallshascalls方法"><code>StreamingToolCalls::HasCalls</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasCalls() const noexcept</code></pre>
+<p>是否至少收到过一个有效的 function 工具分片。</p>
+<ul><li>返回：有返回 true。</li></ul>
+<h4 id="streamingtoolcallsreset方法"><code>StreamingToolCalls::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空累积状态，便于同一实例复用。</p>
+<h2 id="asl-agent-systemtoolsh">ASL/Agent/SystemTools.h</h2>
+<h4 id="systemtools类型"><code>SystemTools</code>（类型）</h4>
+<pre><code class="language-cpp">class SystemTools final {</code></pre>
+<p>系统工具集合：把 grep / read_file / write_file / list_dir / glob / shell 注册进 ToolRegistry。类本身不持有状态（工作目录放在函数内静态变量里）， 所有方法都是静态的。</p>
+<ul><li>说明：线程安全：SetWorkingDirectory 与读取工作目录之间没有任何同步， 建议在启动阶段设置一次、之后只读。工具处理器本身不写共享状态。</li></ul>
+<h4 id="systemtoolssetworkingdirectory方法"><code>SystemTools::SetWorkingDirectory</code>（方法）</h4>
+<pre><code class="language-cpp">static void SetWorkingDirectory(StringView directory)</code></pre>
+<p>设置相对路径的解析基准目录（交给 ToolSandbox::ResolvePath 的第二参数）。</p>
+<ul><li>参数 <code>directory</code>：基准目录；空视图表示"跟随进程当前目录"。</li><li>说明：这里只保存一份副本，不校验目录是否存在——路径合法性由 ResolvePath 在每次调用时判定。空值即"进程当前目录"，这一语义由 ToolSandbox 解释。</li></ul>
+<h4 id="systemtoolsregistergrep方法"><code>SystemTools::RegisterGrep</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterGrep(ToolRegistry&amp; registry)</code></pre>
+<p>注册 "grep"：按行做字面量子串匹配。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：纯文本处理，不读文件、不启动进程，因此不需要 ToolSandbox。 参数：pattern(string)、text(string)、ignore_case(bool，默认 false)、 max_matches(integer，默认 100，0 表示不限)。 返回 "行号:内容" 以 '\n' 连接；无匹配返回空字符串；空 pattern 返回 "error: empty pattern"。大小写折叠只覆盖 ASCII A-Z，不做 Unicode 折叠。</li></ul>
+<h4 id="systemtoolsregisterreadfile方法"><code>SystemTools::RegisterReadFile</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterReadFile(ToolRegistry&amp; registry, const ToolSandbox&amp; sandbox)</code></pre>
+<p>注册 "read_file"：读取允许根目录内的文本文件。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>sandbox</code>：安全策略；按值快照进处理器。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：参数：path(string)。先判 AllowFileRead，再 ResolvePath；任一失败返回 "error: path not allowed"。文件不存在/打不开返回 "error: cannot open"。 最多读 sandbox.MaxReadBytes 字节（0 表示一个字节也不读，按字面执行而非"不限"）， 超出时在末尾追加 "\n[truncated]"。以二进制方式读取后按文本返回，因此原样保留 \r\n。</li></ul>
+<h4 id="systemtoolsregisterwritefile方法"><code>SystemTools::RegisterWriteFile</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterWriteFile(ToolRegistry&amp; registry, const ToolSandbox&amp; sandbox)</code></pre>
+<p>注册 "write_file"：在允许根目录内写入文本文件。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>sandbox</code>：安全策略；按值快照进处理器。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：参数：path(string，必填)、content(string，必填)、append(bool，默认 false)。 先判 AllowFileWrite，再 ResolvePath；任一失败返回 "error: path not allowed"。 content 超过 sandbox.MaxReadBytes（复用读取上限作为写入上限）返回 "error: content too large"；父目录不存在返回 "error: cannot write"。 成功返回 "ok: wrote &lt;bytes&gt; bytes"，append 时为 "ok: appended &lt;bytes&gt; bytes"，打开的二进制流写失败也返回 "error: cannot write"。</li></ul>
+<h4 id="systemtoolsregisterlistdirectory方法"><code>SystemTools::RegisterListDirectory</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterListDirectory(ToolRegistry&amp; registry, const ToolSandbox&amp; sandbox)</code></pre>
+<p>注册 "list_dir"：列出一个允许目录的条目。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>sandbox</code>：安全策略；按值快照进处理器。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：参数：path(string)。先判 AllowDirectoryList，再 ResolvePath；任一失败返回 "error: path not allowed"。ResolvePath 只做路径边界判定，不再要求 AllowFileRead，因此列目录可以独立于读文件权限开启。 每行 "d &lt;name&gt;"（目录）或 "f &lt;name&gt;" （文件），按名称升序；空目录返回空串；列举失败返回 "error: cannot list"。 不递归，不跟随符号链接判断类型（类型取目录项自身）。</li></ul>
+<h4 id="systemtoolsregisterglob方法"><code>SystemTools::RegisterGlob</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterGlob(ToolRegistry&amp; registry, const ToolSandbox&amp; sandbox)</code></pre>
+<p>注册 "glob"：在沙箱根内按简化通配符查找文件。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>sandbox</code>：安全策略；按值快照进处理器。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：参数：pattern(string，必填)、max_results(integer，默认 200，0 表示不限)。 先判 AllowDirectoryList；为 false 时返回 "error: path not allowed"。 pattern 相对于 AllowedRoots 首项（为空则工作目录，再为空则进程当前目录）， 支持 '*'、'?' 与独立段 '**'，是简化实现而非完整 glob（详见 Glob/MatchSegments 注释）。只返回文件，按 '/' 分隔的相对路径升序，每行一个；无匹配返回空串。</li></ul>
+<h4 id="systemtoolsregistershell方法"><code>SystemTools::RegisterShell</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterShell(ToolRegistry&amp; registry, const ToolSandbox&amp; sandbox)</code></pre>
+<p>注册 "shell"：执行一条 shell 命令并捕获输出。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>sandbox</code>：安全策略；按值快照进处理器。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：参数：command(string)、timeout_ms(integer，默认 5000，仅为建议值)。 先判 AllowShell，再 CheckCommand；任一失败返回 "error: command not allowed"。 返回 "exit=&lt;code&gt;\n&lt;合并后的 stdout+stderr&gt;"，输出最多 sandbox.MaxReadBytes 字节（按字面执行，0 即不捕获），超出追加 "[truncated]"。 命令原样交给 shell，不做任何拼接或转义。</li></ul>
+<h4 id="systemtoolsregisterapplypatch方法"><code>SystemTools::RegisterApplyPatch</code>（方法）</h4>
+<pre><code class="language-cpp">static bool RegisterApplyPatch(ToolRegistry&amp; registry, const ToolSandbox&amp; sandbox)</code></pre>
+<p>注册 "apply_patch"：对文件做精确匹配的查找替换（文本补丁）。</p>
+<ul><li>参数 <code>registry</code>：目标注册表。</li><li>参数 <code>sandbox</code>：安全策略；按值快照进处理器。</li><li>返回：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li><li>说明：参数：path(string)、old_text(string)、new_text(string)、 replace_all(boolean，默认 false)。 先判 AllowFileWrite，再 ResolvePath；任一失败返回 "error: path not allowed"。 文件不存在返回 "error: cannot open"；文件超过 sandbox.MaxReadBytes 返回 "error: file too large"——补丁必须整文件读入后整体替换，不能像 read_file 那样截断（截断会把未读入的尾部一起丢掉），因此超限一律 fail-closed。old_text 为空串返回 "error: empty old_text"。 统计非重叠出现次数：0 次返回 "error: old_text not found"；多于 1 次 且未开 replace_all 返回 "error: ambiguous match (N occurrences)"—— 宁可拒绝也不替调用方猜要改哪一处，要求显式确认后才批量替换。 成功返回 "ok: replaced N occurrence(s)"，整体截断重写（与 write_file 相同的 ofstream 路径，不创建父目录）。</li></ul>
+<h2 id="asl-agent-tokenbudgeth">ASL/Agent/TokenBudget.h</h2>
+<h4 id="tokenbudget类型"><code>TokenBudget</code>（类型）</h4>
+<pre><code class="language-cpp">class TokenBudget final {</code></pre>
+<p>累计 Chat 的 token 用量，并在超出预算时拒绝下一步。</p>
+<ul><li>说明：上限为 0（构造/配置时把负数也归一化为 0）表示无限制：此时 <code>Remaining()</code> 恒为 -1，<code>CanSpend()</code> 对任意值返回 true。 计数只在 <code>Record()</code> 时累加；API 未提供的计数（-1）按 0 计。</li></ul>
+<h4 id="tokenbudgettokenbudget方法"><code>TokenBudget::TokenBudget</code>（方法）</h4>
+<pre><code class="language-cpp">TokenBudget() noexcept</code></pre>
+<p>默认构造：无预算上限，计数清零。</p>
+<h4 id="tokenbudgettokenbudget方法"><code>TokenBudget::TokenBudget</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TokenBudget(Int64 maxTokens) noexcept</code></pre>
+<p>以给定上限构造（0 或负数表示无限制）。</p>
+<ul><li>参数 <code>maxTokens</code>：token 预算上限；非正数归一化为无限制。</li></ul>
+<h4 id="tokenbudgetconfigure方法"><code>TokenBudget::Configure</code>（方法）</h4>
+<pre><code class="language-cpp">void Configure(Int64 maxTokens) noexcept</code></pre>
+<p>重设预算上限，不清除已累计的计数。</p>
+<ul><li>参数 <code>maxTokens</code>：token 预算上限；0 或负数表示无限制。</li></ul>
+<h4 id="tokenbudgetmaxtokens方法"><code>TokenBudget::MaxTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 MaxTokens() const noexcept</code></pre>
+<p>当前预算上限；0 表示无限制。</p>
+<ul><li>返回：预算上限。</li></ul>
+<h4 id="tokenbudgetprompttokens方法"><code>TokenBudget::PromptTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 PromptTokens() const noexcept</code></pre>
+<p>累计的输入 token 数。</p>
+<ul><li>返回：输入 token 数。</li></ul>
+<h4 id="tokenbudgetcompletiontokens方法"><code>TokenBudget::CompletionTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 CompletionTokens() const noexcept</code></pre>
+<p>累计的输出 token 数。</p>
+<ul><li>返回：输出 token 数。</li></ul>
+<h4 id="tokenbudgettotaltokens方法"><code>TokenBudget::TotalTokens</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 TotalTokens() const noexcept</code></pre>
+<p>累计总 token 数（输入 + 输出）。</p>
+<ul><li>返回：总 token 数。</li></ul>
+<h4 id="tokenbudgetremaining方法"><code>TokenBudget::Remaining</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 Remaining() const noexcept</code></pre>
+<p>剩余可用 token 数；无限制返回 -1，超限后可为负。</p>
+<ul><li>返回：剩余额度。</li></ul>
+<h4 id="tokenbudgetrecord方法"><code>TokenBudget::Record</code>（方法）</h4>
+<pre><code class="language-cpp">bool Record(const AiChatResult&amp; result)</code></pre>
+<p>记录一次 Chat 用量；未知字段（-1）按 0 计。超出预算时仍照常累加， 但返回 false，调用方可据此停止循环。</p>
+<ul><li>参数 <code>result</code>：一次 Chat 的返回结果。</li><li>返回：本次之后仍在预算内为 true；已超预算为 false。</li></ul>
+<h4 id="tokenbudgetcanspend方法"><code>TokenBudget::CanSpend</code>（方法）</h4>
+<pre><code class="language-cpp">bool CanSpend(Int64 estimate) const noexcept</code></pre>
+<p>判断给定估算量能否在剩余额度内支出。</p>
+<ul><li>参数 <code>estimate</code>：预计要消耗的 token 数。</li><li>返回：无限制，或 estimate 不超过剩余额度时为 true。</li></ul>
+<h4 id="tokenbudgetreset方法"><code>TokenBudget::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空累计计数，保留当前预算配置。</p>
+<h4 id="tokenbudgetestimate方法"><code>TokenBudget::Estimate</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 Estimate(StringView text) noexcept</code></pre>
+<p>粗略估算文本 token 数：每 4 个 ASCII 字符约 1 token； 每个非 ASCII 码点（CJK 等）按 1 token 计。</p>
+<ul><li>参数 <code>text</code>：待估算文本（UTF-8）。</li><li>返回：估算 token 数；空文本为 0。</li><li>说明：非 ASCII 码点按 UTF-8 续字节跳过，保证「你好」这类三字节汉字 每字只计 1 token，而不是按字节数计。</li></ul>
+<h2 id="asl-agent-toolhelpersh">ASL/Agent/ToolHelpers.h</h2>
+<h4 id="toolhelpers类型"><code>ToolHelpers</code>（类型）</h4>
+<pre><code class="language-cpp">class ToolHelpers final {</code></pre>
+<p>为 ToolSchema::Parameter 提供按常见 JSON Schema 形态分类的静态工厂， 让工具注册处可以用一行代码完成参数的名称、类型、描述与必填性设置。</p>
+<ul><li>说明：所有工厂均返回按值构造的 Parameter；枚举取值与数组元素 schema 由对应 工厂填充，其余字段保持 ToolSchema::Parameter 的默认值。</li></ul>
+<h4 id="toolhelperstext方法"><code>ToolHelpers::Text</code>（方法）</h4>
+<pre><code class="language-cpp">static ToolSchema::Parameter Text(const String&amp; name, const String&amp; description, bool required = true) noexcept</code></pre>
+<p>创建字符串（JSON string）参数。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>参数 <code>description</code>：参数描述。</li><li>参数 <code>required</code>：是否必填，默认必填。</li><li>返回：类型为 String 的参数声明。</li></ul>
+<h4 id="toolhelperswholenumber方法"><code>ToolHelpers::WholeNumber</code>（方法）</h4>
+<pre><code class="language-cpp">static ToolSchema::Parameter WholeNumber(const String&amp; name, const String&amp; description, bool required = true) noexcept</code></pre>
+<p>创建整数（JSON integer）参数。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>参数 <code>description</code>：参数描述。</li><li>参数 <code>required</code>：是否必填，默认必填。</li><li>返回：类型为 Integer 的参数声明。</li></ul>
+<h4 id="toolhelpersdecimal方法"><code>ToolHelpers::Decimal</code>（方法）</h4>
+<pre><code class="language-cpp">static ToolSchema::Parameter Decimal(const String&amp; name, const String&amp; description, bool required = true) noexcept</code></pre>
+<p>创建浮点数（JSON number）参数。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>参数 <code>description</code>：参数描述。</li><li>参数 <code>required</code>：是否必填，默认必填。</li><li>返回：类型为 Number 的参数声明。</li></ul>
+<h4 id="toolhelpersflag方法"><code>ToolHelpers::Flag</code>（方法）</h4>
+<pre><code class="language-cpp">static ToolSchema::Parameter Flag(const String&amp; name, const String&amp; description, bool required = true) noexcept</code></pre>
+<p>创建布尔（JSON boolean）参数。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>参数 <code>description</code>：参数描述。</li><li>参数 <code>required</code>：是否必填，默认必填。</li><li>返回：类型为 Boolean 的参数声明。</li></ul>
+<h4 id="toolhelperschoice方法"><code>ToolHelpers::Choice</code>（方法）</h4>
+<pre><code class="language-cpp">static ToolSchema::Parameter Choice(const String&amp; name, const String&amp; description, const Collections::List&lt;String&gt;&amp; choices, bool required = true)</code></pre>
+<p>创建字符串枚举参数，枚举取值按输入顺序写入 EnumValues。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>参数 <code>description</code>：参数描述。</li><li>参数 <code>choices</code>：允许的枚举取值列表。</li><li>参数 <code>required</code>：是否必填，默认必填。</li><li>返回：类型为 String 且带 EnumValues 的参数声明。</li></ul>
+<h4 id="toolhelperstextlist方法"><code>ToolHelpers::TextList</code>（方法）</h4>
+<pre><code class="language-cpp">static ToolSchema::Parameter TextList(const String&amp; name, const String&amp; description, bool required = true)</code></pre>
+<p>创建字符串数组参数，元素 schema 固定为 {"type":"string"}。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>参数 <code>description</code>：参数描述。</li><li>参数 <code>required</code>：是否必填，默认必填。</li><li>返回：类型为 Array 且 Items 为字符串元素 schema 的参数声明。</li></ul>
+<h4 id="toolhelpersparams方法"><code>ToolHelpers::Params</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ToolSchema::Parameter&gt; Params( std::initializer_list&lt;ToolSchema::Parameter&gt; values)</code></pre>
+<p>把若干参数声明打包成 List，元素顺序与输入一致。</p>
+<ul><li>参数 <code>values</code>：参数声明的初始化列表。</li><li>返回：按输入顺序排列的参数列表。</li></ul>
+<h2 id="asl-agent-toolregistryh">ASL/Agent/ToolRegistry.h</h2>
+<h4 id="toolcall类型"><code>ToolCall</code>（类型）</h4>
+<pre><code class="language-cpp">struct ToolCall final {</code></pre>
+<p>从 AI 响应里解析出的一次工具调用。</p>
+<h4 id="toolcallid字段"><code>ToolCall::Id</code>（字段）</h4>
+<pre><code class="language-cpp">String Id</code></pre>
+<p>调用标识（tool_call.id）。</p>
+<h4 id="toolcallname字段"><code>ToolCall::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>工具名（tool_call.function.name）。</p>
+<h4 id="toolcallarguments字段"><code>ToolCall::Arguments</code>（字段）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue Arguments</code></pre>
+<p>实参对象（tool_call.function.arguments 解析后的 JSON）。</p>
+<h4 id="toolregistry类型"><code>ToolRegistry</code>（类型）</h4>
+<pre><code class="language-cpp">class ToolRegistry final {</code></pre>
+<p>工具注册表：按注册顺序维护工具定义与处理器；线程安全需由调用方保证。</p>
+<h4 id="toolregistryhandler别名"><code>ToolRegistry::Handler</code>（别名）</h4>
+<pre><code class="language-cpp">using Handler = Delegate&lt;String(const Serialization::JsonValue&amp;)&gt;</code></pre>
+<p>工具处理器：接收实参对象，返回工具执行结果文本。</p>
+<h4 id="toolregistryregister方法"><code>ToolRegistry::Register</code>（方法）</h4>
+<pre><code class="language-cpp">bool Register(const String&amp; name, const String&amp; description, const Serialization::JsonValue&amp; parametersSchema, Handler handler)</code></pre>
+<p>注册工具；同名已存在时返回 false 且不覆盖既有处理器。</p>
+<ul><li>参数 <code>name</code>：工具名。</li><li>参数 <code>description</code>：工具描述。</li><li>参数 <code>parametersSchema</code>：参数的 JSON Schema（object）。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：注册成功返回 true；同名冲突返回 false。</li></ul>
+<h4 id="toolregistryregister方法"><code>ToolRegistry::Register</code>（方法）</h4>
+<pre><code class="language-cpp">bool Register(const String&amp; name, const String&amp; description, const Collections::List&lt;ToolSchema::Parameter&gt;&amp; parameters, Handler handler)</code></pre>
+<p>以参数描述列表的形式注册工具（便捷重载）。</p>
+<ul><li>参数 <code>name</code>：工具名。</li><li>参数 <code>description</code>：工具描述。</li><li>参数 <code>parameters</code>：参数描述列表；由 ToolSchema 转成参数 Schema。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：注册成功返回 true；同名冲突返回 false。</li></ul>
+<h4 id="toolregistryunregister方法"><code>ToolRegistry::Unregister</code>（方法）</h4>
+<pre><code class="language-cpp">bool Unregister(const String&amp; name) noexcept</code></pre>
+<p>注销指定工具。</p>
+<ul><li>参数 <code>name</code>：工具名。</li><li>返回：存在并移除返回 true；不存在返回 false。</li></ul>
+<h4 id="toolregistrycontains方法"><code>ToolRegistry::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const StringView&amp; name) const noexcept</code></pre>
+<p>是否包含指定工具。</p>
+<ul><li>参数 <code>name</code>：工具名视图。</li><li>返回：存在返回 true。</li></ul>
+<h4 id="toolregistrycount方法"><code>ToolRegistry::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>已注册工具数量。</p>
+<ul><li>返回：工具数。</li></ul>
+<h4 id="toolregistryclear方法"><code>ToolRegistry::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空所有已注册工具。</p>
+<h4 id="toolregistrytoolsjson方法"><code>ToolRegistry::ToolsJson</code>（方法）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue ToolsJson() const</code></pre>
+<p>生成 OpenAI chat/completions 的 tools 数组（顺序与注册顺序一致）。</p>
+<ul><li>返回：tools JSON 数组。</li></ul>
+<h4 id="toolregistrytoolsjsonanthropic方法"><code>ToolRegistry::ToolsJsonAnthropic</code>（方法）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue ToolsJsonAnthropic() const</code></pre>
+<p>生成 Anthropic Messages API 的 tools 数组：{"name","description", "input_schema"} 形状（与 OpenAI 的 {"type":"function","function":{...}} 不同）。</p>
+<ul><li>返回：Anthropic 形状的 tools JSON 数组（顺序与注册顺序一致）。</li><li>说明：第 73 轮新增，配合 AnthropicClient::ChatWithTools 使用。参数 Schema 直接取自注册时的 parametersSchema（OpenAI 与 Anthropic 的 input_schema 都是 JSON Schema object，无需转换）。</li></ul>
+<h4 id="toolregistrytoolsjsongemini方法"><code>ToolRegistry::ToolsJsonGemini</code>（方法）</h4>
+<pre><code class="language-cpp">Serialization::JsonValue ToolsJsonGemini() const</code></pre>
+<p>生成 Gemini generateContent 的 tools 数组： [{"function_declarations":[{name,description,parameters}]}] 形状。</p>
+<ul><li>返回：Gemini 形状的 tools JSON 数组。</li><li>说明：第 74 轮新增，配合 GeminiClient::ChatWithTools 使用。parameters 与 OpenAI/Anthropic 的 JSON Schema object 相同，直接取用。</li></ul>
+<h4 id="toolregistryparsefunctioncalls方法"><code>ToolRegistry::ParseFunctionCalls</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ToolCall&gt; ParseFunctionCalls( const Serialization::JsonValue&amp; rawResponse)</code></pre>
+<p>解析 Gemini 响应 candidates[0].content.parts 里的 functionCall （Gemini 工具调用协议）。</p>
+<ul><li>参数 <code>rawResponse</code>：generateContent 的完整响应 JSON。</li><li>返回：解析出的调用列表；无 functionCall 块时为空。</li><li>说明：Gemini 工具调用形状：parts[] 里 functionCall 携带 {"name","args"}—— args 是<strong>已解析的对象</strong>（同 Anthropic 的 input）。一个 part 可能同时 含 text 与 functionCall？不会：functionCall 是独立 part。</li></ul>
+<h4 id="toolregistryparsetooluseblocks方法"><code>ToolRegistry::ParseToolUseBlocks</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ToolCall&gt; ParseToolUseBlocks( const Serialization::JsonValue&amp; rawResponse)</code></pre>
+<p>解析 Anthropic 响应 content 块里的 tool_use（Anthropic 工具调用协议）。</p>
+<ul><li>参数 <code>rawResponse</code>：Anthropic /messages 的完整响应 JSON。</li><li>返回：解析出的调用列表；无 tool_use 块时为空。</li><li>说明：Anthropic 工具调用形状：content[] 里 type=="tool_use" 的块携带 {"id","name","input"}——input 是<strong>已解析的对象</strong>（不像 OpenAI 的 arguments 是字符串），因此无需二次解析。</li></ul>
+<h4 id="toolregistrytryexecute方法"><code>ToolRegistry::TryExecute</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryExecute(const StringView&amp; name, const Serialization::JsonValue&amp; arguments, String&amp; result) const</code></pre>
+<p>执行指定工具。处理器抛出的异常不做任何捕获，原样透传给调用方； 未找到工具或处理器为空时返回 false，且不修改 result。</p>
+<ul><li>参数 <code>name</code>：工具名视图。</li><li>参数 <code>arguments</code>：实参对象。</li><li>参数 <code>result</code>：结果写回位置（仅成功时写入）。</li><li>返回：成功执行返回 true；工具不存在或处理器为空返回 false。</li></ul>
+<h4 id="toolregistryparsetoolcalls方法"><code>ToolRegistry::ParseToolCalls</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ToolCall&gt; ParseToolCalls( const Serialization::JsonValue&amp; rawResponse)</code></pre>
+<p>从 AI 响应的原始 JSON 中解析 tool_calls（OpenAI 形状： choices[0].message.tool_calls[]，每项含 id、type、function{name, arguments}）。 arguments 是 JSON 字符串，逐项 TryParse；解析失败或非 function 类型的项跳过， 不影响其余项。</p>
+<ul><li>参数 <code>rawResponse</code>：AI 响应的原始 JSON。</li><li>返回：解析出的工具调用列表（按响应中出现顺序）。</li></ul>
+<h2 id="asl-agent-toolsandboxh">ASL/Agent/ToolSandbox.h</h2>
+<h4 id="toolsandbox类型"><code>ToolSandbox</code>（类型）</h4>
+<pre><code class="language-cpp">struct ToolSandbox final {</code></pre>
+<p>工具沙箱策略：路径白名单、命令黑名单与大小上限。</p>
+<ul><li>说明：路径检查的核心是「按路径组件比较前缀」，而不是按字符串比较前缀。 字符串前缀会把 <code>C:\data2</code> 判成位于 <code>C:\data</code> 之内， 也会被大小写、分隔符、<code>..</code> 等形式绕过；组件比较先把两边规范化， 再逐段比较，只有完全相同的组件序列才视为父子关系。 规范化优先使用 <code>std::filesystem::weakly_canonical</code>：对已存在的部分 解析符号链接与 <code>..</code>，对不存在的尾部只做词法归一化。因此「根内文件 是指向根外的符号链接」也会被解析到根外并被拒绝。只有在 <code>weakly_canonical</code> 报错时才退回 <code>absolute + lexically_normal</code>， 后者不触碰文件系统，仍能挡住 <code>..</code> 逃逸。 大小写处理：Windows 文件系统语义上不区分大小写，本实现把路径组件转成 UTF-8 后按 ASCII 大小写折叠比较；非 ASCII 字符按字节精确比较。取舍是 不依赖进程 locale、不做额外磁盘查询，且只会「更严格」而不会误放行； 没有使用 <code>equivalent</code>，因为它只适用于已存在的路径，而策略必须能 在目标尚不存在时给出结论。</li></ul>
+<h4 id="toolsandboxallowshell字段"><code>ToolSandbox::AllowShell</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowShell = false</code></pre>
+<p>是否允许执行 shell 命令；默认禁止。</p>
+<h4 id="toolsandboxallowfileread字段"><code>ToolSandbox::AllowFileRead</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowFileRead = false</code></pre>
+<p>是否允许读取文件；默认禁止。仅 read_file 工具检查此项。</p>
+<h4 id="toolsandboxallowfilewrite字段"><code>ToolSandbox::AllowFileWrite</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowFileWrite = false</code></pre>
+<p>是否允许写入文件；默认禁止。仅 write_file 工具检查此项。</p>
+<ul><li>说明：与 AllowFileRead 相互独立：能读不代表能写，反之亦然。写操作同样只由 ResolvePath 做路径边界判定，本开关不参与路径解析，避免两套权限逻辑耦合。</li></ul>
+<h4 id="toolsandboxallowdirectorylist字段"><code>ToolSandbox::AllowDirectoryList</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllowDirectoryList = false</code></pre>
+<p>是否允许列举目录；默认禁止。</p>
+<ul><li>说明：路径边界仍由 <code>ResolvePath</code> 统一判定；列举工具在调用它之前 必须自行确认本开关为 true，本结构体不代替工具做能力分派。</li></ul>
+<h4 id="toolsandboxallowedroots字段"><code>ToolSandbox::AllowedRoots</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; AllowedRoots</code></pre>
+<p>允许访问的根目录列表。空列表表示「不限制根」，但仍受 Allow* 开关约束。</p>
+<ul><li>说明：相对根目录与相对待检查路径一样，按 <code>currentDirectory</code> 解析。 列表非空但条目全为空串时按「没有可用根」处理，即拒绝所有路径（fail-closed）。</li></ul>
+<h4 id="toolsandboxdeniedcommands字段"><code>ToolSandbox::DeniedCommands</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; DeniedCommands</code></pre>
+<p>禁止的 shell 命令子串（大小写不敏感）。命令包含任一条目即拒绝。</p>
+<ul><li>说明：默认留空，由调用方按自身威胁模型填充；空条目会被忽略，不会变成「拒绝全部」。</li></ul>
+<h4 id="toolsandboxmaxreadbytes字段"><code>ToolSandbox::MaxReadBytes</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxReadBytes = 64 * 1024</code></pre>
+<p>单次读取允许的最大字节数，默认 64 KiB。</p>
+<h4 id="toolsandboxmaxcommandlength字段"><code>ToolSandbox::MaxCommandLength</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxCommandLength = 512</code></pre>
+<p>允许执行的最长命令长度（按字节计），默认 512。</p>
+<h4 id="toolsandboxresolvepath方法"><code>ToolSandbox::ResolvePath</code>（方法）</h4>
+<pre><code class="language-cpp">bool ResolvePath(StringView path, StringView currentDirectory, String&amp; normalizedOut) const</code></pre>
+<p>把路径规范化，并检查是否位于 <code>AllowedRoots</code> 之内。</p>
+<ul><li>参数 <code>path</code>：待检查路径，可为相对路径或绝对路径。</li><li>参数 <code>currentDirectory</code>：相对路径的基准目录；为空时使用进程当前目录。</li><li>参数 <code>normalizedOut</code>：成功时写入规范化后的绝对路径；失败时保持不变。</li><li>返回：允许访问时为 true。</li><li>说明：只做路径解析与根目录边界判定，<strong>不检查</strong> AllowFileRead/AllowFileWrite/AllowDirectoryList：权限由具体工具各自的前置 布尔门控制。早期版本把 AllowFileRead 当总开关，会导致「列目录必须同时 开读文件」的耦合，已修正。 判定顺序：拒绝空路径 → 解析为绝对路径 → 规范化（解析已存在部分的符号链接 与 <code>..</code>）→ 按组件逐段匹配根目录。根目录本身视为位于根内。 为什么必须按组件比较：<code>C:\data2</code> 以字符串 <code>C:\data</code> 为前缀， 但它是完全不同的目录；<code>C:\data\..\data2</code> 经词法归一化后同样会暴露 这种误判。组件比较要求根目录的每一段都与候选路径的对应段相等（Windows 下折叠 ASCII 大小写），从而同时挡住「兄弟目录」「<code>..</code> 逃逸」和 分隔符混用。</li></ul>
+<h4 id="toolsandboxcheckcommand方法"><code>ToolSandbox::CheckCommand</code>（方法）</h4>
+<pre><code class="language-cpp">bool CheckCommand(StringView command) const</code></pre>
+<p>判断命令是否允许执行。</p>
+<ul><li>参数 <code>command</code>：待执行的命令文本。</li><li>返回：允许执行时为 true。</li><li>说明：依次检查：<code>AllowShell</code> 已开启、命令非空、长度不超过 <code>MaxCommandLength</code>、不包含 <code>DeniedCommands</code> 中任一子串（大小写不敏感）。空命令一律拒绝，空拒绝项会被跳过。 长度按 UTF-8 字节数计算。</li></ul>
+<h4 id="toolsandboxcontainsignorecase方法"><code>ToolSandbox::ContainsIgnoreCase</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ContainsIgnoreCase(StringView text, StringView needle) noexcept</code></pre>
+<p>大小写不敏感的子串查找，供 <code>CheckCommand</code> 复用。</p>
+<ul><li>参数 <code>text</code>：被搜索的文本。</li><li>参数 <code>needle</code>：要查找的子串；为空时返回 false。</li><li>返回：找到子串时为 true。</li><li>说明：只折叠 ASCII 字母，非 ASCII 字节按原值比较；不依赖进程 locale， 避免拒绝列表的匹配结果随宿主环境变化。</li></ul>
+<h2 id="asl-agent-toolschemah">ASL/Agent/ToolSchema.h</h2>
+<h4 id="jsonvalue别名"><code>JsonValue</code>（别名）</h4>
+<pre><code class="language-cpp">using JsonValue = Serialization::JsonValue</code></pre>
+<p>JSON 值类型别名，便于工具定义 API 直接使用 JsonValue。</p>
+<h4 id="toolschema类型"><code>ToolSchema</code>（类型）</h4>
+<pre><code class="language-cpp">class ToolSchema final {</code></pre>
+<p>构造 OpenAI function-calling 工具定义的纯静态工具类。</p>
+<h4 id="toolschemavaluetype类型"><code>ToolSchema::ValueType</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ValueType : UInt8 {</code></pre>
+<p>参数在 JSON Schema 中的取值类型。</p>
+<h4 id="toolschemastring枚举值"><code>ToolSchema::String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String</code></pre>
+<p>JSON 字符串。</p>
+<h4 id="toolschemainteger枚举值"><code>ToolSchema::Integer</code>（枚举值）</h4>
+<pre><code class="language-cpp">Integer</code></pre>
+<p>JSON 整数。</p>
+<h4 id="toolschemanumber枚举值"><code>ToolSchema::Number</code>（枚举值）</h4>
+<pre><code class="language-cpp">Number</code></pre>
+<p>JSON 浮点数。</p>
+<h4 id="toolschemaboolean枚举值"><code>ToolSchema::Boolean</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boolean</code></pre>
+<p>JSON 布尔值。</p>
+<h4 id="toolschemaarray枚举值"><code>ToolSchema::Array</code>（枚举值）</h4>
+<pre><code class="language-cpp">Array</code></pre>
+<p>JSON 数组。</p>
+<h4 id="toolschemaobject枚举值"><code>ToolSchema::Object</code>（枚举值）</h4>
+<pre><code class="language-cpp">Object</code></pre>
+<p>JSON 对象。</p>
+<h4 id="toolschemaparameter类型"><code>ToolSchema::Parameter</code>（类型）</h4>
+<pre><code class="language-cpp">struct Parameter final {</code></pre>
+<p>一个工具函数的参数声明。</p>
+<h4 id="toolschemaparametername字段"><code>ToolSchema::Parameter::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>参数名；为空或与先前参数重名时该参数被跳过。</p>
+<h4 id="toolschemaparametertype字段"><code>ToolSchema::Parameter::Type</code>（字段）</h4>
+<pre><code class="language-cpp">ValueType Type = ValueType::String</code></pre>
+<p>参数的 schema 类型，默认 string。</p>
+<h4 id="toolschemaparameterdescription字段"><code>ToolSchema::Parameter::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>参数描述；允许空字符串，但仍输出 description 键。</p>
+<h4 id="toolschemaparameterenumvalues字段"><code>ToolSchema::Parameter::EnumValues</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; EnumValues</code></pre>
+<p>枚举取值；非空时生成 enum 数组。</p>
+<h4 id="toolschemaparameterrequired字段"><code>ToolSchema::Parameter::Required</code>（字段）</h4>
+<pre><code class="language-cpp">bool Required = true</code></pre>
+<p>是否必填；仅必填参数进入 required 数组。</p>
+<h4 id="toolschemaparameteritems字段"><code>ToolSchema::Parameter::Items</code>（字段）</h4>
+<pre><code class="language-cpp">JsonValue Items</code></pre>
+<p>Type==Array 时可选的元素 schema；为 null 时不输出 items。</p>
+<h4 id="toolschemaobject方法"><code>ToolSchema::Object</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue Object(const String&amp; description, const Collections::List&lt;Parameter&gt;&amp; parameters)</code></pre>
+<p>生成 JSON Schema 对象：{"type":"object","description":...,"properties":{...},"required":[...]}。 空名与重名参数被跳过；required 按参数声明顺序排列。</p>
+<ul><li>参数 <code>description</code>：schema 描述，可为空字符串。</li><li>参数 <code>parameters</code>：参数声明列表。</li><li>返回：JSON Schema 对象。</li></ul>
+<h4 id="toolschemafunction方法"><code>ToolSchema::Function</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue Function(const String&amp; name, const String&amp; description, const Collections::List&lt;Parameter&gt;&amp; parameters)</code></pre>
+<p>生成 OpenAI function tool： {"type":"function","function":{"name":...,"description":...,"parameters":{...}}}。</p>
+<ul><li>参数 <code>name</code>：函数名。</li><li>参数 <code>description</code>：函数描述，可为空字符串。</li><li>参数 <code>parameters</code>：参数声明列表。</li><li>返回：单个 function tool 对象。</li></ul>
+<h4 id="toolschematoolsarray方法"><code>ToolSchema::ToolsArray</code>（方法）</h4>
+<pre><code class="language-cpp">static JsonValue ToolsArray(const Collections::List&lt;JsonValue&gt;&amp; functions)</code></pre>
+<p>生成 tools 数组，元素顺序与输入一致。</p>
+<ul><li>参数 <code>functions</code>：function tool 对象列表。</li><li>返回：tools 数组。</li></ul>
+<h4 id="toolschematypename方法"><code>ToolSchema::TypeName</code>（方法）</h4>
+<pre><code class="language-cpp">static StringView TypeName(ValueType type) noexcept</code></pre>
+<p>返回类型名：string / integer / number / boolean / array / object。</p>
+<ul><li>参数 <code>type</code>：取值类型。</li><li>返回：对应的类型名视图。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

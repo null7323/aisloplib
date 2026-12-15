@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Memory · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html" class="active">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--memory">ASL API 参考 · Memory</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>13</td></tr>
+<tr><td>类型 / 别名</td><td>89</td></tr>
+<tr><td>方法 / 函数</td><td>395</td></tr>
+<tr><td>字段</td><td>106</td></tr>
+<tr><td>枚举值</td><td>0</td></tr>
+<tr><td>符号总数</td><td>590</td></tr>
+<tr><td>已文档化</td><td>590</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Memory/AddressRange.h</code></li><li><code>ASL/Memory/AlignedBuffer.h</code></li><li><code>ASL/Memory/AllocationDiagnostics.h</code></li><li><code>ASL/Memory/Allocator.h</code></li><li><code>ASL/Memory/BitCast.h</code></li><li><code>ASL/Memory/BuddyAllocator.h</code></li><li><code>ASL/Memory/ConcurrentAllocators.h</code></li><li><code>ASL/Memory/IntrusivePtr.h</code></li><li><code>ASL/Memory/Memory.h</code></li><li><code>ASL/Memory/MemoryView.h</code></li><li><code>ASL/Memory/Pointer.h</code></li><li><code>ASL/Memory/RawMemory.h</code></li><li><code>ASL/Memory/SlabPool.h</code></li></ul>
+<h2 id="asl-memory-addressrangeh">ASL/Memory/AddressRange.h</h2>
+<h4 id="addressrange类型"><code>AddressRange</code>（类型）</h4>
+<pre><code class="language-cpp">struct AddressRange final {</code></pre>
+<p>半开地址区间 [Start, End)：包含 Start、不包含 End。 端点用 NativeUnsignedInteger 保存，避免对 void* 做指针算术； 长度由减法得到，空区间自然表示为 Start == End。</p>
+<h4 id="addressrangestart字段"><code>AddressRange::Start</code>（字段）</h4>
+<pre><code class="language-cpp">NativeUnsignedInteger Start</code></pre>
+<p>区间首地址（含）。</p>
+<h4 id="addressrangeend字段"><code>AddressRange::End</code>（字段）</h4>
+<pre><code class="language-cpp">NativeUnsignedInteger End</code></pre>
+<p>区间末地址（不含）。可取地址空间上界，因为永不对它做加法。</p>
+<h4 id="addressrangeisempty方法"><code>AddressRange::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>Start == End 即空区间；倒置区间（Start &gt; End）非法，同样按空处理以保证 Length 不回绕。</p>
+<ul><li>返回：为 true 时不代表任何地址。</li></ul>
+<h4 id="addressrangelength方法"><code>AddressRange::Length</code>（方法）</h4>
+<pre><code class="language-cpp">NativeUnsignedInteger Length() const noexcept</code></pre>
+<p>区间长度 End - Start；半开区间无需 +1，空区间返回 0。</p>
+<ul><li>返回：字节数。</li></ul>
+<h4 id="addressrangecontains方法"><code>AddressRange::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(NativeUnsignedInteger address) const noexcept</code></pre>
+<p>单地址包含判断：Start &lt;= address &lt; End。直接比较端点，不做 Start + Length。</p>
+<ul><li>参数 <code>address</code>：其类型与用途由方法签名决定。</li><li>返回：地址是否落在本区间内。</li></ul>
+<h4 id="addressrangecontains方法"><code>AddressRange::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const AddressRange&amp; other) const noexcept</code></pre>
+<p>区间包含判断：other 非空且整体落在本区间内。空区间不代表任何地址，按约定返回 false。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：是否完全覆盖 other。</li></ul>
+<h4 id="addressrangeoverlaps方法"><code>AddressRange::Overlaps</code>（方法）</h4>
+<pre><code class="language-cpp">bool Overlaps(const AddressRange&amp; other) const noexcept</code></pre>
+<p>交集非空判断：两个非空半开区间重叠当且仅当 Start &lt; other.End 且 other.Start &lt; End；首尾相接不算重叠。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：是否有非空交集。</li></ul>
+<h4 id="addressrangeoperator方法"><code>AddressRange::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const AddressRange&amp; other) const noexcept</code></pre>
+<p>两个区间相等当且仅当两个端点都相同。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：是否相等。</li></ul>
+<h4 id="addressrangeset类型"><code>AddressRangeSet</code>（类型）</h4>
+<pre><code class="language-cpp">class AddressRangeSet final {</code></pre>
+<p>规范化地址区间集合：内部 List 恒按 Start 升序、互不重叠且不相邻、不含空区间。 所有查询用二分，所有集合运算在这条已规范化序列上做双指针扫描。</p>
+<h4 id="addressrangesetaddressrangeset方法"><code>AddressRangeSet::AddressRangeSet</code>（方法）</h4>
+<pre><code class="language-cpp">AddressRangeSet() noexcept</code></pre>
+<p>构造空集合。</p>
+<h4 id="addressrangesetaddressrangeset方法"><code>AddressRangeSet::AddressRangeSet</code>（方法）</h4>
+<pre><code class="language-cpp">explicit AddressRangeSet(std::initializer_list&lt;AddressRange&gt; ranges)</code></pre>
+<p>逐个 Add 初始化，因此无序、重叠、相邻、空区间的输入都会被规范化。</p>
+<ul><li>参数 <code>ranges</code>：其类型与用途由方法签名决定。</li></ul>
+<h4 id="addressrangesetadd方法"><code>AddressRangeSet::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(const AddressRange&amp; range)</code></pre>
+<p>加入一个区间并保持规范化。先用二分找到首个 End &gt;= range.Start 的下标 （此前区间都严格位于左侧且不相邻），再顺序吞掉所有 Start &lt;= 当前合并 End 的区间——这同时覆盖重叠与首尾相接两种情况。</p>
+<ul><li>参数 <code>range</code>：其类型与用途由方法签名决定。</li></ul>
+<h4 id="addressrangesetcontains方法"><code>AddressRangeSet::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(NativeUnsignedInteger address) const noexcept</code></pre>
+<p>单地址包含判断：二分找到首个 End &gt; address 的区间，再验证其 Start &lt;= address。</p>
+<ul><li>参数 <code>address</code>：其类型与用途由方法签名决定。</li><li>返回：该地址是否被集合覆盖。</li></ul>
+<h4 id="addressrangesetcontains方法"><code>AddressRangeSet::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const AddressRange&amp; range) const noexcept</code></pre>
+<p>区间包含判断：找到覆盖 range.Start 的那个区间即可——规范化后区间互不相邻， 一个区间不可能跨两个元素，所以只需检查它的 End &gt;= range.End。</p>
+<ul><li>参数 <code>range</code>：其类型与用途由方法签名决定。</li><li>返回：集合是否覆盖整个 range。</li></ul>
+<h4 id="addressrangesetoverlaps方法"><code>AddressRangeSet::Overlaps</code>（方法）</h4>
+<pre><code class="language-cpp">bool Overlaps(const AddressRange&amp; range) const noexcept</code></pre>
+<p>相交判断：跳过 End &lt;= range.Start 的区间，剩余首个区间只要 Start &lt; range.End 就有交集。</p>
+<ul><li>参数 <code>range</code>：其类型与用途由方法签名决定。</li><li>返回：集合是否与 range 有非空交集。</li></ul>
+<h4 id="addressrangesetintersect方法"><code>AddressRangeSet::Intersect</code>（方法）</h4>
+<pre><code class="language-cpp">AddressRangeSet Intersect(const AddressRangeSet&amp; other) const</code></pre>
+<p>交集：双指针取两表当前区间的较大 Start 与较小 End，非空则加入结果；每次推进 End 较小的一方。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：规范化后的交集集合。</li></ul>
+<h4 id="addressrangesetunion方法"><code>AddressRangeSet::Union</code>（方法）</h4>
+<pre><code class="language-cpp">AddressRangeSet Union(const AddressRangeSet&amp; other) const</code></pre>
+<p>并集：双指针按 Start 归并两表，逐个 Add；Add 会把重叠/相邻的片段合成一段。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：规范化后的并集集合。</li></ul>
+<h4 id="addressrangesetsubtract方法"><code>AddressRangeSet::Subtract</code>（方法）</h4>
+<pre><code class="language-cpp">AddressRangeSet Subtract(const AddressRangeSet&amp; other) const</code></pre>
+<p>差集：对本表每个区间，跳过 End &lt;= 当前余段 Start 的裁剪段，依次裁掉重叠 部分并把余段左端点推进到裁剪段 End；剩余片段加入结果。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：规范化后的差集集合。</li></ul>
+<h4 id="addressrangesettotallength方法"><code>AddressRangeSet::TotalLength</code>（方法）</h4>
+<pre><code class="language-cpp">NativeUnsignedInteger TotalLength() const noexcept</code></pre>
+<p>总覆盖长度：规范化后区间互不重叠，直接求和即集合并集的长度。</p>
+<ul><li>返回：所有区间长度之和。</li></ul>
+<h4 id="addressrangesetcount方法"><code>AddressRangeSet::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>规范化后的区间个数。</p>
+<ul><li>返回：元素数。</li></ul>
+<h4 id="addressrangesetranges方法"><code>AddressRangeSet::Ranges</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;AddressRange&gt;&amp; Ranges() const noexcept</code></pre>
+<p>暴露内部规范化区间表（只读），便于遍历与断言不变量。</p>
+<ul><li>返回：常量引用。</li></ul>
+<h4 id="addressrangesetclear方法"><code>AddressRangeSet::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空集合，保留 List 的缓冲区容量。</p>
+<h2 id="asl-memory-alignedbufferh">ASL/Memory/AlignedBuffer.h</h2>
+<h4 id="isvalidalignment方法"><code>IsValidAlignment</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsValidAlignment(SizeType alignment) noexcept</code></pre>
+<p>判断 alignment 是否为不小于 alignof(void<em>) 的 2 的幂；alignof(void</em>) 是 malloc 所能保证的最小自然对齐。</p>
+<h4 id="validatealignment方法"><code>ValidateAlignment</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ValidateAlignment(SizeType alignment)</code></pre>
+<p>校验 alignment，非法时抛 ArgumentOutOfRangeException（参数名 alignment），避免在热路径里内联异常构造。</p>
+<h4 id="fillbytes方法"><code>FillBytes</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FillBytes(void* destination, SizeType size, Byte fill) noexcept</code></pre>
+<p>逐字节填充；用显式循环而非 memcpy，使本 header-only 模块无需引入 &lt;cstring&gt;。</p>
+<h4 id="copybytes方法"><code>CopyBytes</code>（方法）</h4>
+<pre><code class="language-cpp">inline void CopyBytes(void* destination, const void* source, SizeType size) noexcept</code></pre>
+<p>逐字节深拷贝，使副本与原件完全独立，互不影响。</p>
+<h4 id="alignedbuffer类型"><code>AlignedBuffer</code>（类型）</h4>
+<pre><code class="language-cpp">class AlignedBuffer final {</code></pre>
+<p>一段按指定边界对齐的原始字节缓冲，独占所有权。 alignment 默认 64（一条缓存行）：既满足 AVX-512 的 64 字节访存要求， 又让热数据独占缓存行以规避伪共享；DMA 场景可显式传入 128 / 256 / 4096。 分配与释放委托给 AlignedMemory，本类只负责生命周期（RAII）与值语义。</p>
+<h4 id="alignedbufferalignedbuffer方法"><code>AlignedBuffer::AlignedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">AlignedBuffer() noexcept</code></pre>
+<p>构造统一空状态；不分配内存，是移动后/Reset() 后的标准形态。</p>
+<h4 id="alignedbufferalignedbuffer方法"><code>AlignedBuffer::AlignedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit AlignedBuffer(SizeType size, SizeType alignment = 64)</code></pre>
+<p>分配 size 字节并按 alignment 对齐。 size == 0 表示空缓冲，此时不分配；alignment 必须是 2 的幂且不小于 alignof(void*)， 否则无法满足 malloc / aligned-new 的契约，直接抛 ArgumentOutOfRangeException。</p>
+<ul><li>参数 <code>size</code>：字节数；0 表示空。</li><li>参数 <code>alignment</code>：对齐边界，默认 64（缓存行 / AVX-512 宽度）。</li></ul>
+<h4 id="alignedbufferalignedbuffer方法"><code>AlignedBuffer::AlignedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">AlignedBuffer(SizeType size, SizeType alignment, Byte fill)</code></pre>
+<p>分配并逐字节写入初值，便于把缓冲预置成 0x00 / 0xFF 等哨兵模式。</p>
+<ul><li>参数 <code>size</code>：字节数；0 表示空。</li><li>参数 <code>alignment</code>：对齐边界，约束同上。</li><li>参数 <code>fill</code>：按字节填充的值。</li></ul>
+<h4 id="alignedbufferalignedbuffer方法"><code>AlignedBuffer::~AlignedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">~AlignedBuffer()</code></pre>
+<p>析构时自动释放，这正是 RAII 的意义：异常路径也一定配对释放，不会泄漏。</p>
+<h4 id="alignedbufferalignedbuffer方法"><code>AlignedBuffer::AlignedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">AlignedBuffer(const AlignedBuffer&amp; other)</code></pre>
+<p>深拷贝：重新分配同尺寸、同对齐的缓冲并逐字节复制，保留 alignment，副本与原件地址不同。</p>
+<h4 id="alignedbufferoperator方法"><code>AlignedBuffer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">AlignedBuffer&amp; operator=(const AlignedBuffer&amp; other)</code></pre>
+<p>深拷贝赋值，自赋值时直接返回以保证安全。 先在临时内存里完成分配与复制再释放旧缓冲：若分配失败，*this 保持原样（强异常保证）。</p>
+<h4 id="alignedbufferalignedbuffer方法"><code>AlignedBuffer::AlignedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">AlignedBuffer(AlignedBuffer&amp;&amp; other) noexcept</code></pre>
+<p>移动构造：零成本窃取，源对象回到统一空状态（Data=nullptr, Size=0, Alignment=0）。</p>
+<h4 id="alignedbufferoperator方法"><code>AlignedBuffer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">AlignedBuffer&amp; operator=(AlignedBuffer&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值：先释放本对象旧缓冲（避免泄漏），再窃取源对象；自移动安全。</p>
+<h4 id="alignedbufferdata方法"><code>AlignedBuffer::Data</code>（方法）</h4>
+<pre><code class="language-cpp">void* Data() noexcept</code></pre>
+<p>返回可写首地址；空缓冲返回 nullptr。</p>
+<h4 id="alignedbufferdata方法"><code>AlignedBuffer::Data</code>（方法）</h4>
+<pre><code class="language-cpp">const void* Data() const noexcept</code></pre>
+<p>返回只读首地址；空缓冲返回 nullptr。</p>
+<h4 id="alignedbuffersize方法"><code>AlignedBuffer::Size</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Size() const noexcept</code></pre>
+<p>返回字节数。</p>
+<h4 id="alignedbufferalignment方法"><code>AlignedBuffer::Alignment</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Alignment() const noexcept</code></pre>
+<p>返回对齐边界（字节）。</p>
+<h4 id="alignedbufferisempty方法"><code>AlignedBuffer::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否为空（没有分配任何字节）。</p>
+<h4 id="alignedbufferisaligned方法"><code>AlignedBuffer::IsAligned</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAligned() const noexcept</code></pre>
+<p>首地址是否真按 Alignment() 对齐；空缓冲没有地址需要校验，约定为 true。</p>
+<h4 id="alignedbufferas方法"><code>AlignedBuffer::As</code>（方法）</h4>
+<pre><code class="language-cpp">T* As()</code></pre>
+<p>以 T 视角访问缓冲，便于把对齐内存直接当作 UInt32 / SIMD 类型数组读写。 要求 alignment_ &gt;= alignof(T) 且 size_ 是 sizeof(T) 的整数倍：前者防止未对齐访存， 后者防止尾部的残余字节被误读成完整 T。检查失败抛 ArgumentException。 注意：本函数会抛异常，因此不能声明为 noexcept（否则失败会直接 terminate）。</p>
+<h4 id="alignedbufferas方法"><code>AlignedBuffer::As</code>（方法）</h4>
+<pre><code class="language-cpp">const T* As() const</code></pre>
+<p>以 const T 视角只读访问；约束与可写版本一致。</p>
+<h4 id="alignedbufferreset方法"><code>AlignedBuffer::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>释放缓冲并回到统一空状态；之后可再次被赋值 / 交换而继续使用。</p>
+<h4 id="alignedbufferswap方法"><code>AlignedBuffer::Swap</code>（方法）</h4>
+<pre><code class="language-cpp">void Swap(AlignedBuffer&amp; other) noexcept</code></pre>
+<p>交换全部字段（含 alignment），失败不发生、因此 noexcept。</p>
+<h2 id="asl-memory-allocationdiagnosticsh">ASL/Memory/AllocationDiagnostics.h</h2>
+<h4 id="allocationcounters类型"><code>AllocationCounters</code>（类型）</h4>
+<pre><code class="language-cpp">struct AllocationCounters {</code></pre>
+<p>分配统计快照（所有字段都是无符号计数）。</p>
+<h4 id="allocationcountersallocationcalls字段"><code>AllocationCounters::AllocationCalls</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 AllocationCalls</code></pre>
+<p>成功分配次数。</p>
+<h4 id="allocationcountersdeallocationcalls字段"><code>AllocationCounters::DeallocationCalls</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 DeallocationCalls</code></pre>
+<p>释放次数。</p>
+<h4 id="allocationcountersfailedallocations字段"><code>AllocationCounters::FailedAllocations</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 FailedAllocations</code></pre>
+<p>分配失败次数（底层返回 nullptr）。</p>
+<h4 id="allocationcounterstotalallocatedbytes字段"><code>AllocationCounters::TotalAllocatedBytes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 TotalAllocatedBytes</code></pre>
+<p>累计成功分配的字节数。</p>
+<h4 id="allocationcounterscurrentbytes字段"><code>AllocationCounters::CurrentBytes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 CurrentBytes</code></pre>
+<p>当前仍在外面的字节数。</p>
+<h4 id="allocationcounterspeakbytes字段"><code>AllocationCounters::PeakBytes</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 PeakBytes</code></pre>
+<p>历史峰值字节数。</p>
+<h4 id="allocationcounterscurrentblocks字段"><code>AllocationCounters::CurrentBlocks</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 CurrentBlocks</code></pre>
+<p>当前仍在外面的分配块数。</p>
+<h4 id="allocationcounterspeakblocks字段"><code>AllocationCounters::PeakBlocks</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 PeakBlocks</code></pre>
+<p>历史峰值块数。</p>
+<h4 id="allocationcountersisbalanced方法"><code>AllocationCounters::IsBalanced</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsBalanced() const noexcept</code></pre>
+<p>当前是否刚好收支平衡（可能仍有漏释放的字节）。</p>
+<ul><li>返回：块数与字节数都为 0 时 true。</li></ul>
+<h4 id="countingallocator类型"><code>CountingAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class CountingAllocator {</code></pre>
+<p>把分配统计叠加到任意既有分配器之上。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li><li>类型参数 <code>BaseAllocator</code>：底层分配器；ValueType 必须等于 T。</li></ul>
+<h4 id="countingallocatorvaluetype别名"><code>CountingAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="countingallocatorrebind类型"><code>CountingAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>重绑定到其它元素类型（连带重绑定底层分配器）。</p>
+<h4 id="countingallocatorrebindother别名"><code>CountingAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = CountingAllocator&lt;U, RebindAllocator&lt;BaseAllocator, U&gt;&gt;</code></pre>
+<p>重绑定后的分配器类型。</p>
+<h4 id="countingallocatorpropagateoncopyassignment字段"><code>CountingAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="countingallocatorpropagateonmoveassignment字段"><code>CountingAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="countingallocatorpropagateonswap字段"><code>CountingAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="countingallocatorisalwaysequal字段"><code>CountingAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = true</code></pre>
+<p>所有实例共享同一进程级状态。</p>
+<h4 id="countingallocatorcountingallocator方法"><code>CountingAllocator::CountingAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">CountingAllocator() noexcept</code></pre>
+<p>构造包装器（无成员状态）。</p>
+<h4 id="countingallocatorallocate方法"><code>CountingAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>转发分配请求并记账。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：首元素地址；失败返回 nullptr。</li></ul>
+<h4 id="countingallocatordeallocate方法"><code>CountingAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>转发释放请求并记账。</p>
+<ul><li>参数 <code>ptr</code>：元素地址。</li><li>参数 <code>count</code>：元素个数。</li></ul>
+<h4 id="countingallocatormaxsize方法"><code>CountingAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>单次分配上限。</p>
+<ul><li>返回：元素个数上限。</li></ul>
+<h4 id="countingallocatorsnapshot方法"><code>CountingAllocator::Snapshot</code>（方法）</h4>
+<pre><code class="language-cpp">static AllocationCounters Snapshot() noexcept</code></pre>
+<p>读取当前统计快照。</p>
+<ul><li>返回：快照值。</li></ul>
+<h4 id="countingallocatorresetcounters方法"><code>CountingAllocator::ResetCounters</code>（方法）</h4>
+<pre><code class="language-cpp">static void ResetCounters() noexcept</code></pre>
+<p>把所有计数清零（不改变已分配的内存）。</p>
+<h2 id="asl-memory-allocatorh">ASL/Memory/Allocator.h</h2>
+<h4 id="alignedmemory类型"><code>AlignedMemory</code>（类型）</h4>
+<pre><code class="language-cpp">class AlignedMemory {</code></pre>
+<p>原始对齐内存工具（静态函数集合）</p>
+<h4 id="alignedmemoryallocate方法"><code>AlignedMemory::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">static void* Allocate(SizeType bytes, SizeType alignment) noexcept</code></pre>
+<p>申请 bytes 字节、按 alignment 对齐的原始内存（失败返回 nullptr）</p>
+<ul><li>参数 <code>bytes</code>：其类型与用途由方法签名决定。</li><li>参数 <code>alignment</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="alignedmemorydeallocate方法"><code>AlignedMemory::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">static void Deallocate(void* ptr, SizeType bytes, SizeType alignment) noexcept</code></pre>
+<p>释放由 AlignedMemory::Allocate 返回的内存</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>bytes</code>：其类型与用途由方法签名决定。</li><li>参数 <code>alignment</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="detectpropagatecopy类型"><code>DetectPropagateCopy</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectPropagateCopy {</code></pre>
+<p>类型 <code>DetectPropagateCopy</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectpropagatecopyvalue字段"><code>DetectPropagateCopy::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = A::PropagateOnCopyAssignment</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="detectpropagatecopy类型"><code>DetectPropagateCopy</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectPropagateCopy&lt;A, false&gt; {</code></pre>
+<p>类型 <code>DetectPropagateCopy</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectpropagatecopyvalue字段"><code>DetectPropagateCopy::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = false</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="detectpropagatemove类型"><code>DetectPropagateMove</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectPropagateMove {</code></pre>
+<p>类型 <code>DetectPropagateMove</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectpropagatemovevalue字段"><code>DetectPropagateMove::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = A::PropagateOnMoveAssignment</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="detectpropagatemove类型"><code>DetectPropagateMove</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectPropagateMove&lt;A, false&gt; {</code></pre>
+<p>类型 <code>DetectPropagateMove</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectpropagatemovevalue字段"><code>DetectPropagateMove::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = true</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="detectpropagateswap类型"><code>DetectPropagateSwap</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectPropagateSwap {</code></pre>
+<p>类型 <code>DetectPropagateSwap</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectpropagateswapvalue字段"><code>DetectPropagateSwap::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = A::PropagateOnSwap</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="detectpropagateswap类型"><code>DetectPropagateSwap</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectPropagateSwap&lt;A, false&gt; {</code></pre>
+<p>类型 <code>DetectPropagateSwap</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectpropagateswapvalue字段"><code>DetectPropagateSwap::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = true</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="detectalwaysequal类型"><code>DetectAlwaysEqual</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectAlwaysEqual {</code></pre>
+<p>类型 <code>DetectAlwaysEqual</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectalwaysequalvalue字段"><code>DetectAlwaysEqual::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = A::IsAlwaysEqual</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="detectalwaysequal类型"><code>DetectAlwaysEqual</code>（类型）</h4>
+<pre><code class="language-cpp">struct DetectAlwaysEqual&lt;A, false&gt; {</code></pre>
+<p>类型 <code>DetectAlwaysEqual</code>：职责与用法见下列公开成员。</p>
+<h4 id="detectalwaysequalvalue字段"><code>DetectAlwaysEqual::Value</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool Value = false</code></pre>
+<p>保存 <code>Value</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="allocatortraits类型"><code>AllocatorTraits</code>（类型）</h4>
+<pre><code class="language-cpp">struct AllocatorTraits {</code></pre>
+<p>类型 <code>AllocatorTraits</code>：职责与用法见下列公开成员。</p>
+<h4 id="allocatortraitsvaluetype别名"><code>AllocatorTraits::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = typename Allocator::ValueType</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="allocatortraitsinstance方法"><code>AllocatorTraits::Instance</code>（方法）</h4>
+<pre><code class="language-cpp">static Allocator&amp; Instance()</code></pre>
+<p>提供 <code>Instance</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsallocate方法"><code>AllocatorTraits::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">static ValueType* Allocate(SizeType count)</code></pre>
+<p>分配 count 个元素</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsdeallocate方法"><code>AllocatorTraits::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">static void Deallocate(ValueType* ptr, SizeType count) noexcept</code></pre>
+<p>释放 count 个元素</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsconstruct方法"><code>AllocatorTraits::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">static void Construct(ValueType* ptr, Args&amp;&amp;... args)</code></pre>
+<p>原地构造</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsdestroy方法"><code>AllocatorTraits::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">static void Destroy(ValueType* ptr) noexcept</code></pre>
+<p>原地析构</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsmaxsize方法"><code>AllocatorTraits::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType MaxSize() noexcept</code></pre>
+<p>单次可分配的最大元素数</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsallocate方法"><code>AllocatorTraits::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">static ValueType* Allocate(Allocator&amp; alloc, SizeType count)</code></pre>
+<p>单次分配 count 个元素</p>
+<ul><li>参数 <code>alloc</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsdeallocate方法"><code>AllocatorTraits::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">static void Deallocate(Allocator&amp; alloc, ValueType* ptr, SizeType count) noexcept</code></pre>
+<p>释放 count 个元素</p>
+<ul><li>参数 <code>alloc</code>：其类型与用途由方法签名决定。</li><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsconstruct方法"><code>AllocatorTraits::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">static void Construct(Allocator&amp; alloc, ValueType* ptr, Args&amp;&amp;... args)</code></pre>
+<p>原地构造；分配器未自定义时退化为 placement new</p>
+<ul><li>参数 <code>alloc</code>：其类型与用途由方法签名决定。</li><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsdestroy方法"><code>AllocatorTraits::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">static void Destroy(Allocator&amp; alloc, ValueType* ptr) noexcept</code></pre>
+<p>原地析构；分配器未自定义时退化为显式析构调用</p>
+<ul><li>参数 <code>alloc</code>：其类型与用途由方法签名决定。</li><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitsmaxsize方法"><code>AllocatorTraits::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType MaxSize(const Allocator&amp; alloc) noexcept</code></pre>
+<p>单次可分配的最大元素数</p>
+<ul><li>参数 <code>alloc</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="allocatortraitspropagateoncopyassignment字段"><code>AllocatorTraits::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = Implementation::DetectPropagateCopy&lt;Allocator&gt;::Value</code></pre>
+<p>保存 <code>PropagateOnCopyAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="allocatortraitspropagateonmoveassignment字段"><code>AllocatorTraits::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = Implementation::DetectPropagateMove&lt;Allocator&gt;::Value</code></pre>
+<p>保存 <code>PropagateOnMoveAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="allocatortraitspropagateonswap字段"><code>AllocatorTraits::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = Implementation::DetectPropagateSwap&lt;Allocator&gt;::Value</code></pre>
+<p>保存 <code>PropagateOnSwap</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="allocatortraitsisalwaysequal字段"><code>AllocatorTraits::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = Implementation::DetectAlwaysEqual&lt;Allocator&gt;::Value</code></pre>
+<p>保存 <code>IsAlwaysEqual</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="rebindallocator别名"><code>RebindAllocator</code>（别名）</h4>
+<pre><code class="language-cpp">using RebindAllocator = typename Allocator::template Rebind&lt;U&gt;::Other</code></pre>
+<p>分配器重绑定：把 Allocator&lt;T&gt; 变成 Allocator&lt;U&gt;</p>
+<h4 id="freeallocator类型"><code>FreeAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class FreeAllocator {</code></pre>
+<p>类型 <code>FreeAllocator</code>：职责与用法见下列公开成员。</p>
+<h4 id="freeallocatorvaluetype别名"><code>FreeAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="freeallocatorrebind类型"><code>FreeAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>类型 <code>Rebind</code>：职责与用法见下列公开成员。</p>
+<h4 id="freeallocatorrebindother别名"><code>FreeAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = FreeAllocator&lt;U&gt;</code></pre>
+<p>别名 <code>Other</code>：等价于声明中的目标类型。</p>
+<h4 id="freeallocatorpropagateoncopyassignment字段"><code>FreeAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>保存 <code>PropagateOnCopyAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="freeallocatorpropagateonmoveassignment字段"><code>FreeAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = true</code></pre>
+<p>保存 <code>PropagateOnMoveAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="freeallocatorpropagateonswap字段"><code>FreeAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = false</code></pre>
+<p>保存 <code>PropagateOnSwap</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="freeallocatorisalwaysequal字段"><code>FreeAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = true</code></pre>
+<p>保存 <code>IsAlwaysEqual</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="freeallocatorfreeallocator方法"><code>FreeAllocator::FreeAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">FreeAllocator() noexcept</code></pre>
+<p>提供 <code>FreeAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="freeallocatorfreeallocator方法"><code>FreeAllocator::FreeAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">FreeAllocator(const FreeAllocator&lt;U&gt;&amp;) noexcept</code></pre>
+<p>构造 <code>FreeAllocator</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const FreeAllocator&lt;U&gt;&amp;</code>。</li></ul>
+<h4 id="freeallocatorfreeallocator方法"><code>FreeAllocator::~FreeAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">~FreeAllocator() noexcept</code></pre>
+<p>提供 <code>~FreeAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="freeallocatorallocate方法"><code>FreeAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>提供 <code>Allocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="freeallocatordeallocate方法"><code>FreeAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>提供 <code>Deallocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="freeallocatorconstruct方法"><code>FreeAllocator::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">void Construct(T* ptr, Args&amp;&amp;... args)</code></pre>
+<p>提供 <code>Construct</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="freeallocatordestroy方法"><code>FreeAllocator::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">void Destroy(T* ptr) noexcept</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="freeallocatormaxsize方法"><code>FreeAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>提供 <code>MaxSize</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="freeallocatoroperator方法"><code>FreeAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const FreeAllocator&lt;U&gt;&amp;) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const FreeAllocator&lt;U&gt;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="freeallocatoroperator方法"><code>FreeAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const FreeAllocator&lt;U&gt;&amp;) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const FreeAllocator&lt;U&gt;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="poolallocator类型"><code>PoolAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class PoolAllocator {</code></pre>
+<p>类型 <code>PoolAllocator</code>：职责与用法见下列公开成员。</p>
+<h4 id="poolallocatorvaluetype别名"><code>PoolAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="poolallocatorrebind类型"><code>PoolAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>类型 <code>Rebind</code>：职责与用法见下列公开成员。</p>
+<h4 id="poolallocatorrebindother别名"><code>PoolAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = PoolAllocator&lt;U, BlockCount&gt;</code></pre>
+<p>别名 <code>Other</code>：等价于声明中的目标类型。</p>
+<h4 id="poolallocatorcapacity字段"><code>PoolAllocator::Capacity</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType Capacity = BlockCount</code></pre>
+<p>保存 <code>Capacity</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="poolallocatorpropagateoncopyassignment字段"><code>PoolAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>保存 <code>PropagateOnCopyAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="poolallocatorpropagateonmoveassignment字段"><code>PoolAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = true</code></pre>
+<p>保存 <code>PropagateOnMoveAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="poolallocatorpropagateonswap字段"><code>PoolAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = true</code></pre>
+<p>保存 <code>PropagateOnSwap</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="poolallocatorisalwaysequal字段"><code>PoolAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = false</code></pre>
+<p>保存 <code>IsAlwaysEqual</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="poolallocatorpoolallocator方法"><code>PoolAllocator::PoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">PoolAllocator() : state(CreateState())</code></pre>
+<p>提供 <code>PoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatorpoolallocator方法"><code>PoolAllocator::PoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">PoolAllocator(const PoolAllocator&amp; other) noexcept : state(other.state)</code></pre>
+<p>提供 <code>PoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatorpoolallocator方法"><code>PoolAllocator::PoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">PoolAllocator(PoolAllocator&amp;&amp; other) noexcept : state(other.state)</code></pre>
+<p>提供 <code>PoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatoroperator方法"><code>PoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PoolAllocator&amp; operator=(const PoolAllocator&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="poolallocatoroperator方法"><code>PoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PoolAllocator&amp; operator=(PoolAllocator&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="poolallocatorpoolallocator方法"><code>PoolAllocator::~PoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">~PoolAllocator() noexcept</code></pre>
+<p>提供 <code>~PoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatorallocate方法"><code>PoolAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>提供 <code>Allocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatordeallocate方法"><code>PoolAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>提供 <code>Deallocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatorconstruct方法"><code>PoolAllocator::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">void Construct(T* ptr, Args&amp;&amp;... args)</code></pre>
+<p>提供 <code>Construct</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatordestroy方法"><code>PoolAllocator::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">void Destroy(T* ptr) noexcept</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatormaxsize方法"><code>PoolAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>池只限制"单节点"的数量；连续块走系统分配，因此上限与通用分配器一致</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatorused方法"><code>PoolAllocator::Used</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Used() const noexcept</code></pre>
+<p>已使用槽位数</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatoravailable方法"><code>PoolAllocator::Available</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Available() const noexcept</code></pre>
+<p>剩余可用槽位数</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatorisfull方法"><code>PoolAllocator::IsFull</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsFull() const noexcept</code></pre>
+<p>池是否已耗尽</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="poolallocatoroperator方法"><code>PoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const PoolAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="poolallocatoroperator方法"><code>PoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const PoolAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="growingpoolallocator类型"><code>GrowingPoolAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class GrowingPoolAllocator {</code></pre>
+<p>类型 <code>GrowingPoolAllocator</code>：职责与用法见下列公开成员。</p>
+<h4 id="growingpoolallocatorvaluetype别名"><code>GrowingPoolAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="growingpoolallocatorrebind类型"><code>GrowingPoolAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>类型 <code>Rebind</code>：职责与用法见下列公开成员。</p>
+<h4 id="growingpoolallocatorrebindother别名"><code>GrowingPoolAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = GrowingPoolAllocator&lt;U, ChunkElements&gt;</code></pre>
+<p>别名 <code>Other</code>：等价于声明中的目标类型。</p>
+<h4 id="growingpoolallocatorchunkcapacity字段"><code>GrowingPoolAllocator::ChunkCapacity</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType ChunkCapacity = ChunkElements</code></pre>
+<p>保存 <code>ChunkCapacity</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="growingpoolallocatorpropagateoncopyassignment字段"><code>GrowingPoolAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>保存 <code>PropagateOnCopyAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="growingpoolallocatorpropagateonmoveassignment字段"><code>GrowingPoolAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = true</code></pre>
+<p>保存 <code>PropagateOnMoveAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="growingpoolallocatorpropagateonswap字段"><code>GrowingPoolAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = true</code></pre>
+<p>保存 <code>PropagateOnSwap</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="growingpoolallocatorisalwaysequal字段"><code>GrowingPoolAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = false</code></pre>
+<p>保存 <code>IsAlwaysEqual</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="growingpoolallocatorgrowingpoolallocator方法"><code>GrowingPoolAllocator::GrowingPoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">GrowingPoolAllocator() : state(CreateState())</code></pre>
+<p>提供 <code>GrowingPoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatorgrowingpoolallocator方法"><code>GrowingPoolAllocator::GrowingPoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">GrowingPoolAllocator(const GrowingPoolAllocator&amp; other) noexcept : state(other.state)</code></pre>
+<p>提供 <code>GrowingPoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatorgrowingpoolallocator方法"><code>GrowingPoolAllocator::GrowingPoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">GrowingPoolAllocator(GrowingPoolAllocator&amp;&amp; other) noexcept : state(other.state)</code></pre>
+<p>提供 <code>GrowingPoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatoroperator方法"><code>GrowingPoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">GrowingPoolAllocator&amp; operator=(const GrowingPoolAllocator&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="growingpoolallocatoroperator方法"><code>GrowingPoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">GrowingPoolAllocator&amp; operator=(GrowingPoolAllocator&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="growingpoolallocatorgrowingpoolallocator方法"><code>GrowingPoolAllocator::~GrowingPoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">~GrowingPoolAllocator() noexcept</code></pre>
+<p>提供 <code>~GrowingPoolAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatorallocate方法"><code>GrowingPoolAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>提供 <code>Allocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatordeallocate方法"><code>GrowingPoolAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>提供 <code>Deallocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatorconstruct方法"><code>GrowingPoolAllocator::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">void Construct(T* ptr, Args&amp;&amp;... args)</code></pre>
+<p>提供 <code>Construct</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatordestroy方法"><code>GrowingPoolAllocator::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">void Destroy(T* ptr) noexcept</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatormaxsize方法"><code>GrowingPoolAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>池只限制"单节点"的数量；连续块走系统分配，因此上限与通用分配器一致</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatorused方法"><code>GrowingPoolAllocator::Used</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Used() const noexcept</code></pre>
+<p>提供 <code>Used</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatorchunkcount方法"><code>GrowingPoolAllocator::ChunkCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ChunkCount() const noexcept</code></pre>
+<p>提供 <code>ChunkCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="growingpoolallocatoroperator方法"><code>GrowingPoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const GrowingPoolAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="growingpoolallocatoroperator方法"><code>GrowingPoolAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const GrowingPoolAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arenaallocator类型"><code>ArenaAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class ArenaAllocator {</code></pre>
+<p>类型 <code>ArenaAllocator</code>：职责与用法见下列公开成员。</p>
+<h4 id="arenaallocatorvaluetype别名"><code>ArenaAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="arenaallocatorrebind类型"><code>ArenaAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>类型 <code>Rebind</code>：职责与用法见下列公开成员。</p>
+<h4 id="arenaallocatorrebindother别名"><code>ArenaAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = ArenaAllocator&lt;U&gt;</code></pre>
+<p>别名 <code>Other</code>：等价于声明中的目标类型。</p>
+<h4 id="arenaallocatorpropagateoncopyassignment字段"><code>ArenaAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>保存 <code>PropagateOnCopyAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arenaallocatorpropagateonmoveassignment字段"><code>ArenaAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = true</code></pre>
+<p>保存 <code>PropagateOnMoveAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arenaallocatorpropagateonswap字段"><code>ArenaAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = true</code></pre>
+<p>保存 <code>PropagateOnSwap</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arenaallocatorisalwaysequal字段"><code>ArenaAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = false</code></pre>
+<p>保存 <code>IsAlwaysEqual</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arenaallocatorarenaallocator方法"><code>ArenaAllocator::ArenaAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ArenaAllocator(SizeType chunkElements = DefaultChunkElements) : state(CreateState(chunkElements)) , bumpPointer(nullptr) , bumpEnd(nullptr)</code></pre>
+<p>提供 <code>ArenaAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>chunkElements</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatorarenaallocator方法"><code>ArenaAllocator::ArenaAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">ArenaAllocator(const ArenaAllocator&amp; other) noexcept : state(other.state) , bumpPointer(other.bumpPointer) , bumpEnd(other.bumpEnd)</code></pre>
+<p>提供 <code>ArenaAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatorarenaallocator方法"><code>ArenaAllocator::ArenaAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">ArenaAllocator(ArenaAllocator&amp;&amp; other) noexcept : state(other.state) , bumpPointer(other.bumpPointer) , bumpEnd(other.bumpEnd)</code></pre>
+<p>提供 <code>ArenaAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatoroperator方法"><code>ArenaAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArenaAllocator&amp; operator=(const ArenaAllocator&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arenaallocatoroperator方法"><code>ArenaAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArenaAllocator&amp; operator=(ArenaAllocator&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arenaallocatorarenaallocator方法"><code>ArenaAllocator::~ArenaAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">~ArenaAllocator() noexcept</code></pre>
+<p>提供 <code>~ArenaAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatorallocate方法"><code>ArenaAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>提供 <code>Allocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatordeallocate方法"><code>ArenaAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T*, SizeType) noexcept</code></pre>
+<p>函数 <code>Deallocate</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>T*</code>。</li><li>参数 <code>SizeType</code>：输入参数 <code>SizeType</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arenaallocatorconstruct方法"><code>ArenaAllocator::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">void Construct(T* ptr, Args&amp;&amp;... args)</code></pre>
+<p>提供 <code>Construct</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatordestroy方法"><code>ArenaAllocator::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">void Destroy(T* ptr) noexcept</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatormaxsize方法"><code>ArenaAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>提供 <code>MaxSize</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatorclear方法"><code>ArenaAllocator::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>重置分配器：保留第一块内存，bump 指针回到起点（所有既有对象失效）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatorusedbytes方法"><code>ArenaAllocator::UsedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType UsedBytes() const noexcept</code></pre>
+<p>已分配字节数</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatorreservedbytes方法"><code>ArenaAllocator::ReservedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ReservedBytes() const noexcept</code></pre>
+<p>向系统申请的字节总数</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatorchunkcount方法"><code>ArenaAllocator::ChunkCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ChunkCount() const noexcept</code></pre>
+<p>提供 <code>ChunkCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenaallocatoroperator方法"><code>ArenaAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const ArenaAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arenaallocatoroperator方法"><code>ArenaAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const ArenaAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="stackallocator类型"><code>StackAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class StackAllocator {</code></pre>
+<p>类型 <code>StackAllocator</code>：职责与用法见下列公开成员。</p>
+<h4 id="stackallocatorsavepoint类型"><code>StackAllocator::SavePoint</code>（类型）</h4>
+<pre><code class="language-cpp">struct SavePoint {</code></pre>
+<p>分配快照：记录分配器在某一时刻的水位</p>
+<h4 id="stackallocatorvaluetype别名"><code>StackAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="stackallocatorrebind类型"><code>StackAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>类型 <code>Rebind</code>：职责与用法见下列公开成员。</p>
+<h4 id="stackallocatorrebindother别名"><code>StackAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = StackAllocator&lt;U, BufferElements&gt;</code></pre>
+<p>别名 <code>Other</code>：等价于声明中的目标类型。</p>
+<h4 id="stackallocatorcapacity字段"><code>StackAllocator::Capacity</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType Capacity = BufferElements</code></pre>
+<p>保存 <code>Capacity</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="stackallocatorpropagateoncopyassignment字段"><code>StackAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>保存 <code>PropagateOnCopyAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="stackallocatorpropagateonmoveassignment字段"><code>StackAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = true</code></pre>
+<p>保存 <code>PropagateOnMoveAssignment</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="stackallocatorpropagateonswap字段"><code>StackAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = true</code></pre>
+<p>保存 <code>PropagateOnSwap</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="stackallocatorisalwaysequal字段"><code>StackAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = false</code></pre>
+<p>保存 <code>IsAlwaysEqual</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="stackallocatorstackallocator方法"><code>StackAllocator::StackAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">StackAllocator() : state(CreateState())</code></pre>
+<p>提供 <code>StackAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorstackallocator方法"><code>StackAllocator::StackAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">StackAllocator(const StackAllocator&amp; other) noexcept : state(other.state)</code></pre>
+<p>提供 <code>StackAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorstackallocator方法"><code>StackAllocator::StackAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">StackAllocator(StackAllocator&amp;&amp; other) noexcept : state(other.state)</code></pre>
+<p>提供 <code>StackAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatoroperator方法"><code>StackAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">StackAllocator&amp; operator=(const StackAllocator&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="stackallocatoroperator方法"><code>StackAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">StackAllocator&amp; operator=(StackAllocator&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="stackallocatorstackallocator方法"><code>StackAllocator::~StackAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">~StackAllocator() noexcept</code></pre>
+<p>提供 <code>~StackAllocator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorallocate方法"><code>StackAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>提供 <code>Allocate</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatordeallocate方法"><code>StackAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T*, SizeType) noexcept</code></pre>
+<p>函数 <code>Deallocate</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>T*</code>。</li><li>参数 <code>SizeType</code>：输入参数 <code>SizeType</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="stackallocatorconstruct方法"><code>StackAllocator::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">void Construct(T* ptr, Args&amp;&amp;... args)</code></pre>
+<p>提供 <code>Construct</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatordestroy方法"><code>StackAllocator::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">void Destroy(T* ptr) noexcept</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatormaxsize方法"><code>StackAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>提供 <code>MaxSize</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorgetsavepoint方法"><code>StackAllocator::GetSavePoint</code>（方法）</h4>
+<pre><code class="language-cpp">SavePoint GetSavePoint() const noexcept</code></pre>
+<p>保存当前水位</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorrestore方法"><code>StackAllocator::Restore</code>（方法）</h4>
+<pre><code class="language-cpp">void Restore(const SavePoint&amp; point) noexcept</code></pre>
+<p>回滚到某一水位（此前分配的所有对象一并失效）</p>
+<ul><li>参数 <code>point</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorreset方法"><code>StackAllocator::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空整个栈</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorusedbytes方法"><code>StackAllocator::UsedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType UsedBytes() const noexcept</code></pre>
+<p>提供 <code>UsedBytes</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatorusedelements方法"><code>StackAllocator::UsedElements</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType UsedElements() const noexcept</code></pre>
+<p>提供 <code>UsedElements</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatoravailableelements方法"><code>StackAllocator::AvailableElements</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AvailableElements() const noexcept</code></pre>
+<p>提供 <code>AvailableElements</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="stackallocatoroperator方法"><code>StackAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const StackAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="stackallocatoroperator方法"><code>StackAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(const StackAllocator&amp; other) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="defaultallocator别名"><code>DefaultAllocator</code>（别名）</h4>
+<pre><code class="language-cpp">using DefaultAllocator = FreeAllocator&lt;T&gt;</code></pre>
+<p>容器默认使用的分配器</p>
+<h4 id="arrayowner类型"><code>ArrayOwner</code>（类型）</h4>
+<pre><code class="language-cpp">class ArrayOwner {</code></pre>
+<p>类型 <code>ArrayOwner</code>：职责与用法见下列公开成员。</p>
+<h4 id="arrayownervaluetype别名"><code>ArrayOwner::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="arrayownerallocatortype别名"><code>ArrayOwner::AllocatorType</code>（别名）</h4>
+<pre><code class="language-cpp">using AllocatorType = Allocator</code></pre>
+<p>别名 <code>AllocatorType</code>：等价于声明中的目标类型。</p>
+<h4 id="arrayownerarrayowner方法"><code>ArrayOwner::ArrayOwner</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayOwner() noexcept</code></pre>
+<p>提供 <code>ArrayOwner</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arrayownerarrayowner方法"><code>ArrayOwner::ArrayOwner</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ArrayOwner(SizeType count) : data(Traits::Allocate(count)) , length(data == nullptr ? 0 : count)</code></pre>
+<p>申请 count 个元素；失败时 Data() 为 nullptr（不抛异常）</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arrayownerarrayowner方法"><code>ArrayOwner::~ArrayOwner</code>（方法）</h4>
+<pre><code class="language-cpp">~ArrayOwner()</code></pre>
+<p>提供 <code>~ArrayOwner</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arrayownerarrayowner方法"><code>ArrayOwner::ArrayOwner</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayOwner(const ArrayOwner&amp;)</code></pre>
+<p>构造 <code>ArrayOwner</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ArrayOwner&amp;</code>。</li></ul>
+<h4 id="arrayowneroperator方法"><code>ArrayOwner::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayOwner&amp; operator=(const ArrayOwner&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arrayownerarrayowner方法"><code>ArrayOwner::ArrayOwner</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayOwner(ArrayOwner&amp;&amp; other) noexcept : data(other.data) , length(other.length)</code></pre>
+<p>提供 <code>ArrayOwner</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arrayowneroperator方法"><code>ArrayOwner::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayOwner&amp; operator=(ArrayOwner&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arrayownerdata方法"><code>ArrayOwner::Data</code>（方法）</h4>
+<pre><code class="language-cpp">T* Data() const noexcept</code></pre>
+<p>提供 <code>Data</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arrayownercount方法"><code>ArrayOwner::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="arrayownerisempty方法"><code>ArrayOwner::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="arrayownerbool方法"><code>ArrayOwner::bool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator bool() const noexcept</code></pre>
+<p>提供 <code>bool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arrayowneroperator方法"><code>ArrayOwner::operator</code>（方法）</h4>
+<pre><code class="language-cpp">T&amp; operator[](SizeType index) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arrayowneroperator方法"><code>ArrayOwner::operator</code>（方法）</h4>
+<pre><code class="language-cpp">const T&amp; operator[](SizeType index) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>index</code>：输入参数 <code>index</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="arrayownerrelease方法"><code>ArrayOwner::Release</code>（方法）</h4>
+<pre><code class="language-cpp">T* Release() noexcept</code></pre>
+<p>放弃所有权（调用方负责按同一分配器释放）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arrayownerreset方法"><code>ArrayOwner::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(SizeType count = 0)</code></pre>
+<p>释放当前内存；count &gt; 0 时同时申请一块新内存</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-memory-bitcasth">ASL/Memory/BitCast.h</h2>
+<h4 id="bitcast类型"><code>BitCast</code>（类型）</h4>
+<pre><code class="language-cpp">class BitCast final {</code></pre>
+<p>合法的对象表示重解释工具：用 std::memcpy 代替 reinterpret_cast， 规避严格别名、未对齐访问与对象表示丢失三类 UB / 陷阱。</p>
+<ul><li>说明：为什么不用 reinterpret_cast： 1. 严格别名：把 U<em> 强转为 T</em> 再解引用，是用 T 的左值访问 U 对象， 违反 [basic.lval]；优化器可据此做非法假设。memcpy 是标准允许的对象表示复制。 2. 对齐：强转后的地址可能不满足 alignof(T)，解引用在严格平台上是 UB； memcpy 按字节访问，无对齐要求。 3. 对象表示：memcpy 原样复制全部 sizeof(T) 字节，保留 NaN payload、-0.0、 padding 等位级信息；数值转换（static_cast）改变值语义，无法做位型互转。 字节序：ToBytes / TryFromBytes 产出 / 消费的是宿主字节序的原始字节， 不做字节交换；需要固定网络序时请配合 Endianness 手工转换。</li></ul>
+<h4 id="bitcastfrom方法"><code>BitCast::From</code>（方法）</h4>
+<pre><code class="language-cpp">static To From(const Source&amp; value) noexcept</code></pre>
+<p>同大小的两个类型之间重解释：按字节把 value 的对象表示复制为 To。</p>
+<ul><li>参数 <code>value</code>：源对象。</li><li>类型参数 <code>To</code>：目标类型：必须与源类型大小相同且可平凡复制。</li><li>类型参数 <code>Source</code>：源类型（由实参推导）：必须与 To 大小相同且可平凡复制。</li><li>返回：按位重解释后的 To 值；NaN payload / -0.0 等位级信息原样保留。</li><li>说明：sizeof 不等或任一类型非 trivially copyable 时，static_assert 在编译期失败。 形参名用 Source 而非 From，是为了避免与成员函数 From 同名而触发 编译器的 -Wmicrosoft-template-shadow 警告；公开 API 名仍为 From。</li></ul>
+<h4 id="bitcastsizeof方法"><code>BitCast::sizeof</code>（方法）</h4>
+<pre><code class="language-cpp">static std::array&lt;Byte, sizeof(T)&gt; ToBytes(const T&amp; value) noexcept</code></pre>
+<p>把对象的完整对象表示导出为字节数组（宿主字节序）。</p>
+<ul><li>参数 <code>value</code>：源对象。</li><li>类型参数 <code>T</code>：必须是 trivially copyable。</li><li>返回：长度恰为 sizeof(T) 的字节数组，逐字节对应 value 的对象表示。</li><li>说明：用 memcpy 而非 reinterpret_cast：虽然通过字符类型（Byte）访问对象是别名规则 允许的特例，但强转指针的对齐与对象表示边界仍需谨慎；memcpy 是标准明确安全的 复制路径，不做字节交换，也不产生未对齐访问。 字节序：导出的是宿主字节序（native endian），小端机上低位字节在前； 若要跨平台 / 网络传输，请自行使用 Endianness 做字节序转换。</li></ul>
+<h4 id="bitcasttryfrombytes方法"><code>BitCast::TryFromBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFromBytes(const Byte* bytes, SizeType length, T&amp; result) noexcept</code></pre>
+<p>从字节数组还原对象；长度不符或指针为空时返回 false，且不改写 result。</p>
+<ul><li>参数 <code>bytes</code>：宿主字节序的字节缓冲区，可为 nullptr（此时返回 false）。</li><li>参数 <code>length</code>：缓冲区字节数，必须恰为 sizeof(T)。</li><li>参数 <code>result</code>：成功时写入还原结果；失败时保持原值。</li><li>类型参数 <code>T</code>：必须是 trivially copyable。</li><li>返回：bytes 非空且 length 恰为 sizeof(T) 时返回 true，否则 false。</li><li>说明：用 memcpy 而非 reinterpret_cast：源缓冲区可能未对齐到 T， 强转后解引用会触发未对齐 UB，同时规避严格别名问题。 字节序与 ToBytes 一致：按宿主字节序解释，不做字节交换。</li></ul>
+<h4 id="bitcastfloattobits方法"><code>BitCast::FloatToBits</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 FloatToBits(Float32 value) noexcept</code></pre>
+<p>IEEE 754 位型：把 float 的对象表示原样解释为 UInt32。</p>
+<ul><li>返回：与 value 位型完全一致的 UInt32。</li><li>说明：等价于 BitCast::From&lt;UInt32&gt;(value)，保留 -0.0 / NaN payload 等全部位信息。 依赖 Float32 为 32 位 IEEE 754、UInt32 为 32 位无符号整数；现代 MSVC / Clang / GCC 目标均成立。</li></ul>
+<h4 id="bitcastbitstofloat方法"><code>BitCast::BitsToFloat</code>（方法）</h4>
+<pre><code class="language-cpp">static Float32 BitsToFloat(UInt32 bits) noexcept</code></pre>
+<p>IEEE 754 位型：把 UInt32 的对象表示原样解释为 float。</p>
+<ul><li>参数 <code>bits</code>：32 位 IEEE 754 位型（含 NaN / Inf）。</li><li>返回：按位重解释得到的 Float32。</li><li>说明：不做任何数值校验或规范化；NaN payload 与符号位原样保留。</li></ul>
+<h4 id="bitcastdoubletobits方法"><code>BitCast::DoubleToBits</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 DoubleToBits(Float64 value) noexcept</code></pre>
+<p>IEEE 754 位型：把 double 的对象表示原样解释为 UInt64。</p>
+<ul><li>返回：与 value 位型完全一致的 UInt64。</li><li>说明：等价于 BitCast::From&lt;UInt64&gt;(value)，保留 -0.0 / NaN payload 等全部位信息。 依赖 Float64 为 64 位 IEEE 754、UInt64 为 64 位无符号整数。</li></ul>
+<h4 id="bitcastbitstodouble方法"><code>BitCast::BitsToDouble</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 BitsToDouble(UInt64 bits) noexcept</code></pre>
+<p>IEEE 754 位型：把 UInt64 的对象表示原样解释为 double。</p>
+<ul><li>参数 <code>bits</code>：64 位 IEEE 754 位型（含 NaN / Inf）。</li><li>返回：按位重解释得到的 Float64。</li><li>说明：不做任何数值校验或规范化；NaN payload 与符号位原样保留。</li></ul>
+<h2 id="asl-memory-buddyallocatorh">ASL/Memory/BuddyAllocator.h</h2>
+<h4 id="blockheader类型"><code>BlockHeader</code>（类型）</h4>
+<pre><code class="language-cpp">struct BlockHeader final {</code></pre>
+<p>块头：阶数、魔数、申请字节数。</p>
+<h4 id="blockheaderorder字段"><code>BlockHeader::Order</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Order</code></pre>
+<p>字段 <code>Order</code>：保存所属类型的状态。</p>
+<h4 id="blockheadermagic字段"><code>BlockHeader::Magic</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Magic</code></pre>
+<p>字段 <code>Magic</code>：保存所属类型的状态。</p>
+<h4 id="blockheaderrequested字段"><code>BlockHeader::Requested</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Requested</code></pre>
+<p>字段 <code>Requested</code>：保存所属类型的状态。</p>
+<h4 id="blockmagic字段"><code>BlockMagic</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr UInt32 BlockMagic = 0x58434C42u</code></pre>
+<p>块头魔数（"ASLB"），用于识别外来/重复释放的指针。</p>
+<h4 id="alignas类型"><code>alignas</code>（类型）</h4>
+<pre><code class="language-cpp">struct alignas(16) StorageUnit final</code></pre>
+<p>16 字节对齐的存储单元，保证池基址满足 max_align_t。</p>
+<h4 id="alignaswords字段"><code>alignas::Words</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Words[2] = {0, 0}</code></pre>
+<p>字段 <code>Words</code>：保存所属类型的状态。</p>
+<h4 id="ispoweroftwo方法"><code>IsPowerOfTwo</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsPowerOfTwo(SizeType value) noexcept</code></pre>
+<p>判断 value 是否为 2 的幂。</p>
+<h4 id="buddyallocator类型"><code>BuddyAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class BuddyAllocator final {</code></pre>
+<p>固定容量伙伴系统分配器。</p>
+<h4 id="buddyallocatorsizeof方法"><code>BuddyAllocator::sizeof</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr SizeType HeaderSize = sizeof(BuddyDetail::BlockHeader)</code></pre>
+<p>块头大小（字节）。</p>
+<h4 id="buddyallocatorbuddyallocator方法"><code>BuddyAllocator::BuddyAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">BuddyAllocator()</code></pre>
+<p>构造 <code>BuddyAllocator</code>：按参数初始化实例。</p>
+<h4 id="buddyallocatorbuddyallocator方法"><code>BuddyAllocator::BuddyAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BuddyAllocator(SizeType capacityBytes, SizeType minimumBlockBytes = 64)</code></pre>
+<p>构造并按容量初始化；参数非法时对象进入无效状态。</p>
+<h4 id="buddyallocatorbuddyallocator方法"><code>BuddyAllocator::BuddyAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">BuddyAllocator(const BuddyAllocator&amp;)</code></pre>
+<p>构造 <code>BuddyAllocator</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const BuddyAllocator&amp;</code>。</li></ul>
+<h4 id="buddyallocatoroperator方法"><code>BuddyAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">BuddyAllocator&amp; operator=(const BuddyAllocator&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const BuddyAllocator&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="buddyallocatorbuddyallocator方法"><code>BuddyAllocator::BuddyAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">BuddyAllocator(BuddyAllocator&amp;&amp;)</code></pre>
+<p>构造 <code>BuddyAllocator</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>BuddyAllocator&amp;&amp;</code>。</li></ul>
+<h4 id="buddyallocatoroperator方法"><code>BuddyAllocator::operator</code>（方法）</h4>
+<pre><code class="language-cpp">BuddyAllocator&amp; operator=(BuddyAllocator&amp;&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>BuddyAllocator&amp;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="buddyallocatorinitialize方法"><code>BuddyAllocator::Initialize</code>（方法）</h4>
+<pre><code class="language-cpp">bool Initialize(SizeType capacityBytes, SizeType minimumBlockBytes = 64)</code></pre>
+<p>初始化池。capacityBytes 向上取整到 2 的幂个最小块； minimumBlockBytes 必须是 ≥ 32 的 2 的幂。</p>
+<ul><li>返回：成功返回 true；失败时对象保持无效。</li></ul>
+<h4 id="buddyallocatorisvalid方法"><code>BuddyAllocator::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>对象是否处于可用状态。</p>
+<h4 id="buddyallocatorcapacity方法"><code>BuddyAllocator::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>实际容量（字节），已向上取整到 2 的幂个最小块。</p>
+<h4 id="buddyallocatorminimumblock方法"><code>BuddyAllocator::MinimumBlock</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MinimumBlock() const noexcept</code></pre>
+<p>最小块大小（字节）。</p>
+<h4 id="buddyallocatormaxorder方法"><code>BuddyAllocator::MaxOrder</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxOrder() const noexcept</code></pre>
+<p>最大阶数；容量 = MinimumBlock() &lt;&lt; MaxOrder()。</p>
+<h4 id="buddyallocatorallocatedbytes方法"><code>BuddyAllocator::AllocatedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AllocatedBytes() const noexcept</code></pre>
+<p>已分配块占用的字节数（含块头与内部碎片）。</p>
+<h4 id="buddyallocatorrequestedbytes方法"><code>BuddyAllocator::RequestedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RequestedBytes() const noexcept</code></pre>
+<p>调用方申请字节数之和。</p>
+<h4 id="buddyallocatorallocationcount方法"><code>BuddyAllocator::AllocationCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType AllocationCount() const noexcept</code></pre>
+<p>当前未释放的分配次数。</p>
+<h4 id="buddyallocatorpeakallocatedbytes方法"><code>BuddyAllocator::PeakAllocatedBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType PeakAllocatedBytes() const noexcept</code></pre>
+<p>历史峰值（按块占用字节计）。</p>
+<h4 id="buddyallocatorfreebytes方法"><code>BuddyAllocator::FreeBytes</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FreeBytes() const noexcept</code></pre>
+<p>空闲字节数。</p>
+<h4 id="buddyallocatorallocate方法"><code>BuddyAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">void* Allocate(SizeType bytes) noexcept</code></pre>
+<p>分配至少 bytes 字节，返回 16 字节对齐的用户指针；失败返回 nullptr。 bytes 为 0 视为失败（与 new 的语义不同，避免返回不可释放的指针）。</p>
+<h4 id="buddyallocatordeallocate方法"><code>BuddyAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Deallocate(void* pointer) noexcept</code></pre>
+<p>归还 Allocate 返回的指针。非法指针、重复释放返回 false， 且不改变池状态。</p>
+<h4 id="buddyallocatorreset方法"><code>BuddyAllocator::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>归还全部块（不释放底层存储），统计清零。</p>
+<h4 id="buddyallocatorowns方法"><code>BuddyAllocator::Owns</code>（方法）</h4>
+<pre><code class="language-cpp">bool Owns(const void* pointer) const noexcept</code></pre>
+<p>指针是否落在本池的用户区内（不校验是否已分配）。</p>
+<h4 id="buddyallocatorlargestfreeblock方法"><code>BuddyAllocator::LargestFreeBlock</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType LargestFreeBlock() const noexcept</code></pre>
+<p>最大的空闲块字节数；池满时为 0。</p>
+<h4 id="buddyallocatorvalidate方法"><code>BuddyAllocator::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Validate() const</code></pre>
+<p>一致性检查：空闲块对齐、不越界、互不重叠，且 已用字节 + 空闲字节 == 容量。O(F log F)，F 为空闲块数。</p>
+<h2 id="asl-memory-concurrentallocatorsh">ASL/Memory/ConcurrentAllocators.h</h2>
+<h4 id="freenode类型"><code>FreeNode</code>（类型）</h4>
+<pre><code class="language-cpp">struct FreeNode {</code></pre>
+<p>空闲槽链表节点；占用槽的前 sizeof(FreeNode) 字节被复用。</p>
+<h4 id="freenodenext字段"><code>FreeNode::next</code>（字段）</h4>
+<pre><code class="language-cpp">FreeNode* next</code></pre>
+<p>下一个空闲槽。</p>
+<h4 id="blockheader类型"><code>BlockHeader</code>（类型）</h4>
+<pre><code class="language-cpp">struct BlockHeader {</code></pre>
+<p>底层大块的头（挂在全局状态上用于统一释放 / 统计）。</p>
+<h4 id="blockheadernext字段"><code>BlockHeader::next</code>（字段）</h4>
+<pre><code class="language-cpp">BlockHeader* next</code></pre>
+<p>下一个大块。</p>
+<h4 id="blockheaderbytesize字段"><code>BlockHeader::byteSize</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType byteSize</code></pre>
+<p>本块向系统申请的字节数。</p>
+<h4 id="blockheaderalignment字段"><code>BlockHeader::alignment</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType alignment</code></pre>
+<p>本块申请时使用的对齐。</p>
+<h4 id="linkslots方法"><code>LinkSlots</code>（方法）</h4>
+<pre><code class="language-cpp">inline FreeNode* LinkSlots(unsigned char* base, SizeType count, SizeType stride) noexcept</code></pre>
+<p>把若干地址串成 LIFO 空闲链表，返回链表头。</p>
+<ul><li>参数 <code>base</code>：首槽地址。</li><li>参数 <code>count</code>：槽数。</li><li>参数 <code>stride</code>：槽跨距（字节）。</li><li>返回：链表头。</li></ul>
+<h4 id="splicelist方法"><code>SpliceList</code>（方法）</h4>
+<pre><code class="language-cpp">inline void SpliceList(FreeNode*&amp; globalHead, FreeNode* localHead) noexcept</code></pre>
+<p>把一条本地链表整体挂到全局链表（避免逐节点加锁）。</p>
+<ul><li>参数 <code>globalHead</code>：全局链表头指针。</li><li>参数 <code>localHead</code>：本地链表头。</li><li>返回：本地链表的尾节点（挂接后不用再遍历）。</li></ul>
+<h4 id="threadlocalpoolallocator类型"><code>ThreadLocalPoolAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class ThreadLocalPoolAllocator {</code></pre>
+<p>线程本地缓存池：热路径零锁、零系统调用，按批补充槽位。</p>
+<ul><li>类型参数 <code>T</code>：元素类型（池按单节点优化）。</li><li>类型参数 <code>BatchSlots</code>：每次向全局/系统补充的槽数。</li></ul>
+<h4 id="threadlocalpoolallocatorvaluetype别名"><code>ThreadLocalPoolAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="threadlocalpoolallocatorrebind类型"><code>ThreadLocalPoolAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>重绑定到其它元素类型。</p>
+<h4 id="threadlocalpoolallocatorrebindother别名"><code>ThreadLocalPoolAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = ThreadLocalPoolAllocator&lt;U, BatchSlots&gt;</code></pre>
+<p>重绑定后的分配器类型。</p>
+<h4 id="threadlocalpoolallocatorbatchsize字段"><code>ThreadLocalPoolAllocator::BatchSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType BatchSize = BatchSlots</code></pre>
+<p>每批补充的槽数。</p>
+<h4 id="threadlocalpoolallocatorpropagateoncopyassignment字段"><code>ThreadLocalPoolAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>分配器传播策略：全局状态，所有实例等价。</p>
+<h4 id="threadlocalpoolallocatorpropagateonmoveassignment字段"><code>ThreadLocalPoolAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = false</code></pre>
+<p>分配器传播策略：移动赋值不传播。</p>
+<h4 id="threadlocalpoolallocatorpropagateonswap字段"><code>ThreadLocalPoolAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = false</code></pre>
+<p>分配器传播策略：交换不传播。</p>
+<h4 id="threadlocalpoolallocatorisalwaysequal字段"><code>ThreadLocalPoolAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = true</code></pre>
+<p>所有实例共享同一进程级状态。</p>
+<h4 id="threadlocalpoolallocatorthreadlocalpoolallocator方法"><code>ThreadLocalPoolAllocator::ThreadLocalPoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">ThreadLocalPoolAllocator() noexcept</code></pre>
+<p>构造分配器（无成员状态）。</p>
+<h4 id="threadlocalpoolallocatorallocate方法"><code>ThreadLocalPoolAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>申请 count 个元素；单元素走无锁 TLS 池。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：首元素地址；失败返回 nullptr。</li></ul>
+<h4 id="threadlocalpoolallocatordeallocate方法"><code>ThreadLocalPoolAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>释放 count 个元素；单元素无锁归还本线程缓存。</p>
+<ul><li>参数 <code>ptr</code>：元素地址。</li><li>参数 <code>count</code>：元素个数。</li></ul>
+<h4 id="threadlocalpoolallocatormaxsize方法"><code>ThreadLocalPoolAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>单次分配上限。</p>
+<ul><li>返回：元素个数上限。</li></ul>
+<h4 id="threadlocalpoolallocatorblockcount方法"><code>ThreadLocalPoolAllocator::BlockCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BlockCount() noexcept</code></pre>
+<p>已申请的底层块数（诊断用）。</p>
+<ul><li>返回：块数。</li></ul>
+<h4 id="threadlocalpoolallocatorreleaseall方法"><code>ThreadLocalPoolAllocator::ReleaseAll</code>（方法）</h4>
+<pre><code class="language-cpp">static void ReleaseAll() noexcept</code></pre>
+<p>清空共享链表并释放全部底层块；必须先结束所有并发访问。</p>
+<h4 id="shardedpoolallocator类型"><code>ShardedPoolAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class ShardedPoolAllocator {</code></pre>
+<p>分片锁池：每个槽头记录归属分片，任意线程都可安全释放。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li><li>类型参数 <code>ShardCount</code>：分片数（2 的幂附近即可）。</li><li>类型参数 <code>BatchSlots</code>：分片每次补充的槽数。</li></ul>
+<h4 id="shardedpoolallocatorvaluetype别名"><code>ShardedPoolAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="shardedpoolallocatorrebind类型"><code>ShardedPoolAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>重绑定到其它元素类型。</p>
+<h4 id="shardedpoolallocatorrebindother别名"><code>ShardedPoolAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = ShardedPoolAllocator&lt;U, ShardCount, BatchSlots&gt;</code></pre>
+<p>重绑定后的分配器类型。</p>
+<h4 id="shardedpoolallocatorshardtotal字段"><code>ShardedPoolAllocator::ShardTotal</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType ShardTotal = ShardCount</code></pre>
+<p>分片数。</p>
+<h4 id="shardedpoolallocatorpropagateoncopyassignment字段"><code>ShardedPoolAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="shardedpoolallocatorpropagateonmoveassignment字段"><code>ShardedPoolAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="shardedpoolallocatorpropagateonswap字段"><code>ShardedPoolAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="shardedpoolallocatorisalwaysequal字段"><code>ShardedPoolAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = true</code></pre>
+<p>所有实例共享同一进程级状态。</p>
+<h4 id="shardedpoolallocatorshardedpoolallocator方法"><code>ShardedPoolAllocator::ShardedPoolAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">ShardedPoolAllocator() noexcept</code></pre>
+<p>构造分配器（无成员状态）。</p>
+<h4 id="shardedpoolallocatorallocate方法"><code>ShardedPoolAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>申请 count 个元素；单元素走分片池。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：首元素地址；失败返回 nullptr。</li></ul>
+<h4 id="shardedpoolallocatordeallocate方法"><code>ShardedPoolAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>释放 count 个元素；按槽头反查分片，跨线程也安全。</p>
+<ul><li>参数 <code>ptr</code>：元素地址。</li><li>参数 <code>count</code>：元素个数。</li></ul>
+<h4 id="shardedpoolallocatormaxsize方法"><code>ShardedPoolAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>单次分配上限。</p>
+<ul><li>返回：元素个数上限。</li></ul>
+<h4 id="shardedpoolallocatorblockcount方法"><code>ShardedPoolAllocator::BlockCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BlockCount() noexcept</code></pre>
+<p>已申请的底层块数（诊断用）。</p>
+<ul><li>返回：块数。</li></ul>
+<h4 id="shardedpoolallocatorreleaseall方法"><code>ShardedPoolAllocator::ReleaseAll</code>（方法）</h4>
+<pre><code class="language-cpp">static void ReleaseAll() noexcept</code></pre>
+<p>释放全部底层块；必须先结束所有并发访问。</p>
+<h4 id="concurrentbumpallocator类型"><code>ConcurrentBumpAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class ConcurrentBumpAllocator {</code></pre>
+<p>并发单调分配竞技场：快路径一次原子加法，不回收单个槽。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li><li>类型参数 <code>BlockSlots</code>：每个底层块容纳的槽数。</li></ul>
+<h4 id="concurrentbumpallocatorvaluetype别名"><code>ConcurrentBumpAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="concurrentbumpallocatorrebind类型"><code>ConcurrentBumpAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>重绑定到其它元素类型。</p>
+<h4 id="concurrentbumpallocatorrebindother别名"><code>ConcurrentBumpAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = ConcurrentBumpAllocator&lt;U, BlockSlots&gt;</code></pre>
+<p>重绑定后的分配器类型。</p>
+<h4 id="concurrentbumpallocatorpropagateoncopyassignment字段"><code>ConcurrentBumpAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="concurrentbumpallocatorpropagateonmoveassignment字段"><code>ConcurrentBumpAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="concurrentbumpallocatorpropagateonswap字段"><code>ConcurrentBumpAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="concurrentbumpallocatorisalwaysequal字段"><code>ConcurrentBumpAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = true</code></pre>
+<p>所有实例共享同一进程级状态。</p>
+<h4 id="concurrentbumpallocatorconcurrentbumpallocator方法"><code>ConcurrentBumpAllocator::ConcurrentBumpAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">ConcurrentBumpAllocator() noexcept</code></pre>
+<p>构造分配器（无成员状态）。</p>
+<h4 id="concurrentbumpallocatorallocate方法"><code>ConcurrentBumpAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>申请 count 个元素；单元素走原子 bump。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：首元素地址；失败返回 nullptr。</li></ul>
+<h4 id="concurrentbumpallocatordeallocate方法"><code>ConcurrentBumpAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>单元素释放是空操作（arena 语义）；多元素走系统释放。</p>
+<ul><li>参数 <code>ptr</code>：元素地址。</li><li>参数 <code>count</code>：元素个数。</li></ul>
+<h4 id="concurrentbumpallocatormaxsize方法"><code>ConcurrentBumpAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>单次分配上限。</p>
+<ul><li>返回：元素个数上限。</li></ul>
+<h4 id="concurrentbumpallocatorallocatedslots方法"><code>ConcurrentBumpAllocator::AllocatedSlots</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AllocatedSlots() noexcept</code></pre>
+<p>已分配的槽总数（含未释放的）。</p>
+<ul><li>返回：槽数。</li></ul>
+<h4 id="concurrentbumpallocatorblockcount方法"><code>ConcurrentBumpAllocator::BlockCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BlockCount() noexcept</code></pre>
+<p>已申请的底层块数。</p>
+<ul><li>返回：块数。</li></ul>
+<h4 id="concurrentbumpallocatorreset方法"><code>ConcurrentBumpAllocator::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">static void Reset() noexcept</code></pre>
+<p>一次性归还全部块并把游标归零；必须无并发访问。</p>
+<h4 id="synchronizedallocator类型"><code>SynchronizedAllocator</code>（类型）</h4>
+<pre><code class="language-cpp">class SynchronizedAllocator {</code></pre>
+<p>线程安全包装器：把 Allocator.h 里任意单线程分配器变成可并发使用。</p>
+<ul><li>类型参数 <code>T</code>：元素类型。</li><li>类型参数 <code>BaseAllocator</code>：被包装的分配器类型，ValueType 必须等于 T。</li></ul>
+<h4 id="synchronizedallocatorvaluetype别名"><code>SynchronizedAllocator::ValueType</code>（别名）</h4>
+<pre><code class="language-cpp">using ValueType = T</code></pre>
+<p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p>
+<h4 id="synchronizedallocatorrebind类型"><code>SynchronizedAllocator::Rebind</code>（类型）</h4>
+<pre><code class="language-cpp">struct Rebind {</code></pre>
+<p>重绑定到其它元素类型（连带重绑定底层分配器）。</p>
+<h4 id="synchronizedallocatorrebindother别名"><code>SynchronizedAllocator::Rebind::Other</code>（别名）</h4>
+<pre><code class="language-cpp">using Other = SynchronizedAllocator&lt;U, RebindAllocator&lt;BaseAllocator, U&gt;&gt;</code></pre>
+<p>重绑定后的分配器类型。</p>
+<h4 id="synchronizedallocatorpropagateoncopyassignment字段"><code>SynchronizedAllocator::PropagateOnCopyAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnCopyAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="synchronizedallocatorpropagateonmoveassignment字段"><code>SynchronizedAllocator::PropagateOnMoveAssignment</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnMoveAssignment = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="synchronizedallocatorpropagateonswap字段"><code>SynchronizedAllocator::PropagateOnSwap</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool PropagateOnSwap = false</code></pre>
+<p>分配器传播策略。</p>
+<h4 id="synchronizedallocatorisalwaysequal字段"><code>SynchronizedAllocator::IsAlwaysEqual</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr bool IsAlwaysEqual = true</code></pre>
+<p>所有实例共享同一进程级状态。</p>
+<h4 id="synchronizedallocatorsynchronizedallocator方法"><code>SynchronizedAllocator::SynchronizedAllocator</code>（方法）</h4>
+<pre><code class="language-cpp">SynchronizedAllocator() noexcept</code></pre>
+<p>构造包装器（无成员状态）。</p>
+<h4 id="synchronizedallocatorallocate方法"><code>SynchronizedAllocator::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">T* Allocate(SizeType count)</code></pre>
+<p>加锁后转发分配请求。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：首元素地址。</li></ul>
+<h4 id="synchronizedallocatordeallocate方法"><code>SynchronizedAllocator::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(T* ptr, SizeType count) noexcept</code></pre>
+<p>加锁后转发释放请求。</p>
+<ul><li>参数 <code>ptr</code>：元素地址。</li><li>参数 <code>count</code>：元素个数。</li></ul>
+<h4 id="synchronizedallocatormaxsize方法"><code>SynchronizedAllocator::MaxSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
+<p>单次分配上限。</p>
+<ul><li>返回：元素个数上限。</li></ul>
+<h2 id="asl-memory-intrusiveptrh">ASL/Memory/IntrusivePtr.h</h2>
+<h4 id="intrusiverefcounted类型"><code>IntrusiveRefCounted</code>（类型）</h4>
+<pre><code class="language-cpp">class IntrusiveRefCounted {</code></pre>
+<p>侵入式引用计数基类；继承它的堆对象可由 <code>IntrusivePtr</code> 管理。</p>
+<ul><li>说明：初始计数为 1，代表构造者持有的那一份。用 <code>new T</code> 创建后立即交给 <code>IntrusivePtr&lt;T&gt;</code>（它不再重复 AddRef）；若先持有裸指针再构造 多个智能指针，每个构造都会 AddRef。</li></ul>
+<h4 id="intrusiverefcountedintrusiverefcounted方法"><code>IntrusiveRefCounted::IntrusiveRefCounted</code>（方法）</h4>
+<pre><code class="language-cpp">IntrusiveRefCounted(const IntrusiveRefCounted&amp;)</code></pre>
+<p>构造 <code>IntrusiveRefCounted</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const IntrusiveRefCounted&amp;</code>。</li></ul>
+<h4 id="intrusiverefcountedoperator方法"><code>IntrusiveRefCounted::operator</code>（方法）</h4>
+<pre><code class="language-cpp">IntrusiveRefCounted&amp; operator=(const IntrusiveRefCounted&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const IntrusiveRefCounted&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="intrusiverefcountedaddref方法"><code>IntrusiveRefCounted::AddRef</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 AddRef() noexcept</code></pre>
+<p>增加引用计数。</p>
+<ul><li>返回：增加后的计数。</li></ul>
+<h4 id="intrusiverefcountedrelease方法"><code>IntrusiveRefCounted::Release</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Release() noexcept</code></pre>
+<p>减少引用计数，归零时删除自身。</p>
+<ul><li>返回：减少后的计数。</li></ul>
+<h4 id="intrusiverefcountedusecount方法"><code>IntrusiveRefCounted::UseCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 UseCount() const noexcept</code></pre>
+<p>读取当前引用计数。</p>
+<ul><li>返回：当前计数；对象已销毁时调用是未定义行为。</li></ul>
+<h4 id="intrusiverefcountedtryaddref方法"><code>IntrusiveRefCounted::TryAddRef</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryAddRef() noexcept</code></pre>
+<p>尝试从已有引用再取一份（仅当计数非零）。</p>
+<ul><li>返回：成功返回 true 且计数加一。</li><li>说明：本类没有独立的弱引用控制块：计数非零意味着对象仍活着，此时 从裸指针提升是安全的；调用方必须保证裸指针本身不是悬垂指针。</li></ul>
+<h4 id="intrusiveptr类型"><code>IntrusivePtr</code>（类型）</h4>
+<pre><code class="language-cpp">class IntrusivePtr final {</code></pre>
+<p>持有 <code>IntrusiveRefCounted</code> 派生对象的智能指针。</p>
+<ul><li>类型参数 <code>T</code>：对象类型，必须继承自 <code>IntrusiveRefCounted</code>。</li></ul>
+<h4 id="intrusiveptrintrusiveptr方法"><code>IntrusivePtr::IntrusivePtr</code>（方法）</h4>
+<pre><code class="language-cpp">IntrusivePtr() noexcept</code></pre>
+<p>构造空指针。</p>
+<h4 id="intrusiveptrintrusiveptr方法"><code>IntrusivePtr::IntrusivePtr</code>（方法）</h4>
+<pre><code class="language-cpp">explicit IntrusivePtr(T* pointer) noexcept : pointer_(pointer)</code></pre>
+<p>从裸指针构造并增加一份引用。</p>
+<ul><li>参数 <code>pointer</code>：对象指针，可为 nullptr。</li><li>说明：这里会 AddRef：因为对象构造时已自带一份计数，裸指针通常还被调用方 持有。若要把构造者那份转移给智能指针，请用 <code>Adopt</code>。</li></ul>
+<h4 id="intrusiveptradopt方法"><code>IntrusivePtr::Adopt</code>（方法）</h4>
+<pre><code class="language-cpp">static IntrusivePtr Adopt(T* pointer) noexcept</code></pre>
+<p>接管裸指针已有的那一份引用，不增加计数。</p>
+<ul><li>参数 <code>pointer</code>：对象指针。</li><li>返回：接管后的智能指针。</li></ul>
+<h4 id="intrusiveptrintrusiveptr方法"><code>IntrusivePtr::IntrusivePtr</code>（方法）</h4>
+<pre><code class="language-cpp">IntrusivePtr(const IntrusivePtr&amp; other) noexcept : pointer_(other.pointer_)</code></pre>
+<p>拷贝构造，增加引用。</p>
+<h4 id="intrusiveptrintrusiveptr方法"><code>IntrusivePtr::IntrusivePtr</code>（方法）</h4>
+<pre><code class="language-cpp">IntrusivePtr(IntrusivePtr&amp;&amp; other) noexcept : pointer_(other.pointer_)</code></pre>
+<p>移动构造，不增加引用。</p>
+<h4 id="intrusiveptrintrusiveptr方法"><code>IntrusivePtr::~IntrusivePtr</code>（方法）</h4>
+<pre><code class="language-cpp">~IntrusivePtr()</code></pre>
+<p>析构，减少引用。</p>
+<h4 id="intrusiveptroperator方法"><code>IntrusivePtr::operator</code>（方法）</h4>
+<pre><code class="language-cpp">IntrusivePtr&amp; operator=(const IntrusivePtr&amp; other) noexcept</code></pre>
+<p>拷贝赋值。</p>
+<h4 id="intrusiveptroperator方法"><code>IntrusivePtr::operator</code>（方法）</h4>
+<pre><code class="language-cpp">IntrusivePtr&amp; operator=(IntrusivePtr&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值。</p>
+<h4 id="intrusiveptrget方法"><code>IntrusivePtr::Get</code>（方法）</h4>
+<pre><code class="language-cpp">T* Get() const noexcept</code></pre>
+<p>取得裸指针。</p>
+<h4 id="intrusiveptroperator方法"><code>IntrusivePtr::operator</code>（方法）</h4>
+<pre><code class="language-cpp">T* operator-&gt;() const noexcept</code></pre>
+<p>成员访问。</p>
+<h4 id="intrusiveptroperator方法"><code>IntrusivePtr::operator</code>（方法）</h4>
+<pre><code class="language-cpp">T&amp; operator*() const noexcept</code></pre>
+<p>解引用。</p>
+<h4 id="intrusiveptrbool方法"><code>IntrusivePtr::bool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator bool() const noexcept</code></pre>
+<p>是否非空。</p>
+<h4 id="intrusiveptrusecount方法"><code>IntrusivePtr::UseCount</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 UseCount() const noexcept</code></pre>
+<p>当前引用计数；空指针返回 0。</p>
+<h4 id="intrusiveptrreset方法"><code>IntrusivePtr::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>释放当前持有的一份引用。</p>
+<h4 id="intrusiveptroperator方法"><code>IntrusivePtr::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const IntrusivePtr&amp; other) const noexcept</code></pre>
+<p>与另一个指针是否指向同一对象。</p>
+<h2 id="asl-memory-memoryh">ASL/Memory/Memory.h</h2>
+<h4 id="memoryoperations类型"><code>MemoryOperations</code>（类型）</h4>
+<pre><code class="language-cpp">class MemoryOperations {</code></pre>
+<p>原始内存操作集合：构造 / 析构 / 区间搬移（不会自动扩容）</p>
+<h4 id="memoryoperationsconstructat方法"><code>MemoryOperations::ConstructAt</code>（方法）</h4>
+<pre><code class="language-cpp">static inline T* ConstructAt(T* ptr, Args&amp;&amp;... args)</code></pre>
+<p>在 ptr 指向的原始内存上构造 T</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsdestroyat方法"><code>MemoryOperations::DestroyAt</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void DestroyAt(T* ptr) noexcept</code></pre>
+<p>析构 ptr 指向的对象</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsdestroyrange方法"><code>MemoryOperations::DestroyRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void DestroyRange(T* first, SizeType count) noexcept</code></pre>
+<p>析构 [first, first + count) 区间内的所有对象</p>
+<ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsdestroyrange方法"><code>MemoryOperations::DestroyRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void DestroyRange(T* first, T* last) noexcept</code></pre>
+<p>析构 [first, last)</p>
+<ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>last</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsvalueinitializerange方法"><code>MemoryOperations::ValueInitializeRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void ValueInitializeRange(T* first, SizeType count)</code></pre>
+<p>值初始化 count 个 T（等价于 T()，对平凡类型走 memset 清零）</p>
+<ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsfillrange方法"><code>MemoryOperations::FillRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void FillRange(T* first, SizeType count, const T&amp; value)</code></pre>
+<p>用 value 填充 count 个对象（未初始化内存）</p>
+<ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsconstructcopyrange方法"><code>MemoryOperations::ConstructCopyRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void ConstructCopyRange(T* destination, const T* source, SizeType count)</code></pre>
+<p>拷贝构造：把 [source, source + count) 复制到未初始化内存 destination</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsconstructmoverange方法"><code>MemoryOperations::ConstructMoveRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void ConstructMoveRange(T* destination, T* source, SizeType count)</code></pre>
+<p>移动构造：把 [source, source + count) 移动到未初始化内存 destination 源对象在调用后处于“已搬迁”状态（不再被析构两次）</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationscopyassignrange方法"><code>MemoryOperations::CopyAssignRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void CopyAssignRange(T* destination, const T* source, SizeType count)</code></pre>
+<p>区间内已初始化内存的赋值拷贝（目标已构造）</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsmoveassignrange方法"><code>MemoryOperations::MoveAssignRange</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void MoveAssignRange(T* destination, T* source, SizeType count)</code></pre>
+<p>区间内已初始化内存的移动赋值</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsshiftrangeleft方法"><code>MemoryOperations::ShiftRangeLeft</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void ShiftRangeLeft(T* destination, T* source, SizeType count)</code></pre>
+<p>已初始化区间内的重叠搬迁（用于 List::Erase 的元素前移）</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsshiftrangeright方法"><code>MemoryOperations::ShiftRangeRight</code>（方法）</h4>
+<pre><code class="language-cpp">static inline void ShiftRangeRight(T* destination, T* source, SizeType count)</code></pre>
+<p>已初始化区间内向右搬迁（用于 List::Insert 的元素后移） 注意：destination 尾部可能有 count 个尚未构造的对象</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryoperationsrangelength方法"><code>MemoryOperations::RangeLength</code>（方法）</h4>
+<pre><code class="language-cpp">static inline SizeType RangeLength(Iterator first, Iterator last)</code></pre>
+<p>提供 <code>RangeLength</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>last</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-memory-memoryviewh">ASL/Memory/MemoryView.h</h2>
+<h4 id="isbounded方法"><code>IsBounded</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsBounded(SizeType offset, SizeType size, SizeType length) noexcept</code></pre>
+<p>有界区间判断：[offset, offset+size) 是否完整落在 [0, length) 内。先判 offset 再用减法，避免 offset+size 回绕后把越界区间"算成"合法。</p>
+<h4 id="ispoweroftwo方法"><code>IsPowerOfTwo</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsPowerOfTwo(SizeType alignment) noexcept</code></pre>
+<p>判断 alignment 是否为非 0 的 2 的幂；0 与非 2 幂都不是合法对齐值。</p>
+<h4 id="isaddressaligned方法"><code>IsAddressAligned</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsAddressAligned(NativeUnsignedInteger address, SizeType alignment) noexcept</code></pre>
+<p>判断整数地址是否按 2 的幂 alignment 对齐：低位掩码为 0 即对齐。</p>
+<h4 id="memoryview类型"><code>MemoryView</code>（类型）</h4>
+<pre><code class="language-cpp">class MemoryView final {</code></pre>
+<p>一段地址导向的、非拥有的字节视图：NativeUnsignedInteger 基址 + 字节长度。 可在该地址区间上做有界、类型化的读写与切片；不分配、不释放、不延长对象生存期。</p>
+<h4 id="memoryviewmemoryview方法"><code>MemoryView::MemoryView</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryView() noexcept</code></pre>
+<p>默认构造出地址 0、长度 0 的空视图。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewmemoryview方法"><code>MemoryView::MemoryView</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryView(NativeUnsignedInteger address, SizeType byteLength) noexcept : address_(address) , byteLength_(byteLength)</code></pre>
+<p>以整数地址与字节数构造视图；地址运算全程在 NativeUnsignedInteger 上进行，不做指针算术。</p>
+<ul><li>参数 <code>address</code>：其类型与用途由方法签名决定。</li><li>参数 <code>byteLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewmemoryview方法"><code>MemoryView::MemoryView</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryView(void* address, SizeType byteLength) noexcept : address_(reinterpret_cast&lt;NativeUnsignedInteger&gt;(address)) , byteLength_(byteLength)</code></pre>
+<p>以指针与字节数构造视图；指针只用于取其整数值，之后一律用 NativeUnsignedInteger 运算。</p>
+<ul><li>参数 <code>address</code>：其类型与用途由方法签名决定。</li><li>参数 <code>byteLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewfromobject方法"><code>MemoryView::FromObject</code>（方法）</h4>
+<pre><code class="language-cpp">static MemoryView FromObject(T&amp; object) noexcept</code></pre>
+<p>从对象取地址与 sizeof(T) 构造视图：对数组得到首元素地址与整个数组字节数，对单对象得到对象地址与大小。</p>
+<ul><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li><li>说明：调用方负责 object 的生命周期：本视图不延长其生存期，只在 object 存活且地址在本进程可访问期间有效。</li></ul>
+<h4 id="memoryviewaddress方法"><code>MemoryView::Address</code>（方法）</h4>
+<pre><code class="language-cpp">NativeUnsignedInteger Address() const noexcept</code></pre>
+<p>返回区间首地址（整数形式）。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewbytelength方法"><code>MemoryView::ByteLength</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ByteLength() const noexcept</code></pre>
+<p>返回区间字节数。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewisempty方法"><code>MemoryView::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>区间长度为 0 即为空；与地址是否为 0 无关，保持与 Span::IsEmpty 一致的语义。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewisvalid方法"><code>MemoryView::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>地址非 0 且长度大于 0 才算有效视图。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewcontains方法"><code>MemoryView::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(NativeUnsignedInteger address) const noexcept</code></pre>
+<p>判断单个地址是否落在本视图内：左闭右开 [Address, Address+ByteLength)。</p>
+<ul><li>参数 <code>address</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewcontainsrange方法"><code>MemoryView::ContainsRange</code>（方法）</h4>
+<pre><code class="language-cpp">bool ContainsRange(NativeUnsignedInteger address, SizeType length) const noexcept</code></pre>
+<p>判断 [address, address+length) 是否完整落在本视图内。</p>
+<ul><li>参数 <code>address</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewoverlaps方法"><code>MemoryView::Overlaps</code>（方法）</h4>
+<pre><code class="language-cpp">bool Overlaps(const MemoryView&amp; other) const noexcept</code></pre>
+<p>判断两个视图的地址区间是否有非空交集；相邻（首尾相接）不算重叠。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewsubview方法"><code>MemoryView::SubView</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryView SubView(SizeType offset, SizeType length) const noexcept</code></pre>
+<p>按字节偏移切子视图；越界返回空视图。地址用整数加法推进，不做指针算术。</p>
+<ul><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewslice方法"><code>MemoryView::Slice</code>（方法）</h4>
+<pre><code class="language-cpp">MemoryView Slice(SizeType offset) const noexcept</code></pre>
+<p>从 offset 一直切到视图末尾；offset 越界返回空视图。</p>
+<ul><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewtryread方法"><code>MemoryView::TryRead</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryRead(SizeType offset, T&amp; value) const noexcept</code></pre>
+<p>尝试读取一个平凡可复制的 T：越界时返回 false 且不改动 value；成功时用 memcpy 避免未对齐访问与严格别名问题。</p>
+<ul><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewtrywrite方法"><code>MemoryView::TryWrite</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWrite(SizeType offset, const T&amp; value) noexcept</code></pre>
+<p>尝试写入一个平凡可复制的 T：越界时返回 false 且不写入任何字节；成功时用 memcpy 避免未对齐访问与严格别名问题。</p>
+<ul><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewread方法"><code>MemoryView::Read</code>（方法）</h4>
+<pre><code class="language-cpp">T Read(SizeType offset) const</code></pre>
+<p>读取一个平凡可复制的 T；越界抛 ArgumentOutOfRangeException（参数名 offset）。先 memcpy 到局部对象再返回，规避未对齐访问。</p>
+<ul><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewwrite方法"><code>MemoryView::Write</code>（方法）</h4>
+<pre><code class="language-cpp">void Write(SizeType offset, const T&amp; value)</code></pre>
+<p>写入一个平凡可复制的 T；越界抛 ArgumentOutOfRangeException（参数名 offset）。用 memcpy 规避未对齐访问与严格别名问题。</p>
+<ul><li>参数 <code>offset</code>：相对起始位置的偏移量。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewisaligned方法"><code>MemoryView::IsAligned</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAligned(SizeType alignment) const noexcept</code></pre>
+<p>判断 view 的首地址是否按 alignment 对齐；alignment 为 0 或非 2 的幂时返回 false。</p>
+<ul><li>参数 <code>alignment</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryviewasbytes方法"><code>MemoryView::AsBytes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;Byte&gt; AsBytes() noexcept</code></pre>
+<p>转成可写字节 Span；地址非 0 且长度非 0 时构造 Span，否则返回空 Span。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li><li>说明：reinterpret_cast 回 Byte* 的前提：调用方保证该地址在本进程可访问（且与视图长度匹配）；视图本身不验证地址是否已映射。</li></ul>
+<h4 id="memoryviewasbytes方法"><code>MemoryView::AsBytes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const Byte&gt; AsBytes() const noexcept</code></pre>
+<p>转成只读字节 Span；地址非 0 且长度非 0 时构造 Span，否则返回空 Span。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li><li>说明：reinterpret_cast 回 const Byte* 的前提：调用方保证该地址在本进程可访问（且与视图长度匹配）；视图本身不验证地址是否已映射。</li></ul>
+<h4 id="memoryviewoperator方法"><code>MemoryView::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(const MemoryView&amp; other) const noexcept</code></pre>
+<p>两个视图相等当且仅当基址与字节长度都相同。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-memory-pointerh">ASL/Memory/Pointer.h</h2>
+<h4 id="defaultdeleter类型"><code>DefaultDeleter</code>（类型）</h4>
+<pre><code class="language-cpp">struct DefaultDeleter {</code></pre>
+<p>类型 <code>DefaultDeleter</code>：职责与用法见下列公开成员。</p>
+<h4 id="defaultdeleterdefaultdeleter方法"><code>DefaultDeleter::DefaultDeleter</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultDeleter() noexcept</code></pre>
+<p>提供 <code>DefaultDeleter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="defaultdeleterdefaultdeleter方法"><code>DefaultDeleter::DefaultDeleter</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultDeleter(const DefaultDeleter&lt;U&gt;&amp;) noexcept</code></pre>
+<p>允许从 DefaultDeleter&lt;U&gt; 转换（UniquePointer&lt;Derived&gt; → UniquePointer&lt;Base&gt;）</p>
+<h4 id="defaultdeleteroperator方法"><code>DefaultDeleter::operator</code>（方法）</h4>
+<pre><code class="language-cpp">void operator()(T* ptr) const noexcept</code></pre>
+<p>提供 <code>operator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="defaultdeleter类型"><code>DefaultDeleter</code>（类型）</h4>
+<pre><code class="language-cpp">struct DefaultDeleter&lt;T[]&gt; {</code></pre>
+<p>类型 <code>DefaultDeleter</code>：职责与用法见下列公开成员。</p>
+<h4 id="defaultdeleterdefaultdeleter方法"><code>DefaultDeleter::DefaultDeleter</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultDeleter() noexcept</code></pre>
+<p>提供 <code>DefaultDeleter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="defaultdeleterdefaultdeleter方法"><code>DefaultDeleter::DefaultDeleter</code>（方法）</h4>
+<pre><code class="language-cpp">DefaultDeleter(const DefaultDeleter&lt;U[]&gt;&amp;) noexcept</code></pre>
+<p>构造 <code>DefaultDeleter</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const DefaultDeleter&lt;U[]&gt;&amp;</code>。</li></ul>
+<h4 id="defaultdeleteroperator方法"><code>DefaultDeleter::operator</code>（方法）</h4>
+<pre><code class="language-cpp">void operator()(T* ptr) const noexcept</code></pre>
+<p>提供 <code>operator</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointer类型"><code>UniquePointer</code>（类型）</h4>
+<pre><code class="language-cpp">class UniquePointer {</code></pre>
+<p>类型 <code>UniquePointer</code>：职责与用法见下列公开成员。</p>
+<h4 id="uniquepointerelementtype别名"><code>UniquePointer::ElementType</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementType = T</code></pre>
+<p>别名 <code>ElementType</code>：等价于声明中的目标类型。</p>
+<h4 id="uniquepointerdeletertype别名"><code>UniquePointer::DeleterType</code>（别名）</h4>
+<pre><code class="language-cpp">using DeleterType = Deleter</code></pre>
+<p>别名 <code>DeleterType</code>：等价于声明中的目标类型。</p>
+<h4 id="uniquepointeruniquepointer方法"><code>UniquePointer::UniquePointer</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer() noexcept : deleter() , pointer(nullptr)</code></pre>
+<p>提供 <code>UniquePointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointeruniquepointer方法"><code>UniquePointer::UniquePointer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit UniquePointer(T* ptr) noexcept : deleter() , pointer(ptr)</code></pre>
+<p>提供 <code>UniquePointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointeruniquepointer方法"><code>UniquePointer::UniquePointer</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer(T* ptr, const Deleter&amp; customDeleter) noexcept : deleter(customDeleter) , pointer(ptr)</code></pre>
+<p>提供 <code>UniquePointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>参数 <code>customDeleter</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointeruniquepointer方法"><code>UniquePointer::UniquePointer</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer(UniquePointer&amp;&amp; other) noexcept : deleter(std::move(other.deleter)) , pointer(other.pointer)</code></pre>
+<p>提供 <code>UniquePointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointeruniquepointer方法"><code>UniquePointer::UniquePointer</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer(UniquePointer&lt;U, OtherDeleter&gt;&amp;&amp; other) noexcept : deleter(std::move(other.GetDeleter())) , pointer(other.Release())</code></pre>
+<p>提供 <code>UniquePointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointeroperator方法"><code>UniquePointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer&amp; operator=(UniquePointer&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="uniquepointeroperator方法"><code>UniquePointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer&amp; operator=(NullPtr) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>NullPtr</code>：输入参数 <code>NullPtr</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="uniquepointeruniquepointer方法"><code>UniquePointer::UniquePointer</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer(const UniquePointer&amp;)</code></pre>
+<p>构造 <code>UniquePointer</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const UniquePointer&amp;</code>。</li></ul>
+<h4 id="uniquepointeroperator方法"><code>UniquePointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">UniquePointer&amp; operator=(const UniquePointer&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="uniquepointeruniquepointer方法"><code>UniquePointer::~UniquePointer</code>（方法）</h4>
+<pre><code class="language-cpp">~UniquePointer() noexcept</code></pre>
+<p>提供 <code>~UniquePointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointerrelease方法"><code>UniquePointer::Release</code>（方法）</h4>
+<pre><code class="language-cpp">T* Release() noexcept</code></pre>
+<p>交出所有权（不析构）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointerreset方法"><code>UniquePointer::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(T* ptr = nullptr) noexcept</code></pre>
+<p>析构当前对象并接管 ptr</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointerswap方法"><code>UniquePointer::Swap</code>（方法）</h4>
+<pre><code class="language-cpp">void Swap(UniquePointer&amp; other) noexcept</code></pre>
+<p>提供 <code>Swap</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointerget方法"><code>UniquePointer::Get</code>（方法）</h4>
+<pre><code class="language-cpp">T* Get() const noexcept</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="uniquepointergetdeleter方法"><code>UniquePointer::GetDeleter</code>（方法）</h4>
+<pre><code class="language-cpp">Deleter&amp; GetDeleter() noexcept</code></pre>
+<p>获取 <code>GetDeleter</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="uniquepointergetdeleter方法"><code>UniquePointer::GetDeleter</code>（方法）</h4>
+<pre><code class="language-cpp">const Deleter&amp; GetDeleter() const noexcept</code></pre>
+<p>获取 <code>GetDeleter</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="uniquepointerbool方法"><code>UniquePointer::bool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator bool() const noexcept</code></pre>
+<p>提供 <code>bool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="uniquepointeroperator方法"><code>UniquePointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(NullPtr) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>NullPtr</code>：输入参数 <code>NullPtr</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="uniquepointeroperator方法"><code>UniquePointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(NullPtr) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>NullPtr</code>：输入参数 <code>NullPtr</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="uniquepointeroperator方法"><code>UniquePointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">T&amp; operator*() const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="uniquepointeroperator方法"><code>UniquePointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">T* operator-&gt;() const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="makeunique方法"><code>MakeUnique</code>（方法）</h4>
+<pre><code class="language-cpp">inline UniquePointer&lt;T&gt; MakeUnique(Args&amp;&amp;... args)</code></pre>
+<p>工厂函数：构造并接管一个对象</p>
+<ul><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedcontrolblock类型"><code>SharedControlBlock</code>（类型）</h4>
+<pre><code class="language-cpp">struct SharedControlBlock {</code></pre>
+<p>引用计数控制块基类 Dispose() 负责销毁被管理对象；虚析构保证 MakeShared 的 “控制块 + 对象” 连续布局也能被正确回收。</p>
+<h4 id="sharedcontrolblocksharedcontrolblock方法"><code>SharedControlBlock::SharedControlBlock</code>（方法）</h4>
+<pre><code class="language-cpp">SharedControlBlock() noexcept : sharedCount(1) , weakCount(1)</code></pre>
+<p>提供 <code>SharedControlBlock</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedcontrolblocksharedcontrolblock方法"><code>SharedControlBlock::~SharedControlBlock</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~SharedControlBlock()</code></pre>
+<p>提供 <code>~SharedControlBlock</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedcontrolblockdispose方法"><code>SharedControlBlock::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">virtual void Dispose() noexcept</code></pre>
+<p>强引用归零时销毁被管理对象</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="pointercontrolblock类型"><code>PointerControlBlock</code>（类型）</h4>
+<pre><code class="language-cpp">struct PointerControlBlock final : SharedControlBlock {</code></pre>
+<p>托管裸指针的控制块</p>
+<h4 id="pointercontrolblockpointer字段"><code>PointerControlBlock::pointer</code>（字段）</h4>
+<pre><code class="language-cpp">T* pointer</code></pre>
+<p>保存 <code>pointer</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="pointercontrolblockpointercontrolblock方法"><code>PointerControlBlock::PointerControlBlock</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PointerControlBlock(T* ptr) noexcept : SharedControlBlock() , pointer(ptr)</code></pre>
+<p>提供 <code>PointerControlBlock</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="pointercontrolblockdispose方法"><code>PointerControlBlock::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose() noexcept override</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraycontrolblock类型"><code>ArrayControlBlock</code>（类型）</h4>
+<pre><code class="language-cpp">struct ArrayControlBlock final : SharedControlBlock {</code></pre>
+<p>托管数组的控制块（MakeSharedArray 使用，析构用 delete[]）</p>
+<h4 id="arraycontrolblockpointer字段"><code>ArrayControlBlock::pointer</code>（字段）</h4>
+<pre><code class="language-cpp">T* pointer</code></pre>
+<p>保存 <code>pointer</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arraycontrolblockarraycontrolblock方法"><code>ArrayControlBlock::ArrayControlBlock</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ArrayControlBlock(T* ptr) noexcept : SharedControlBlock() , pointer(ptr)</code></pre>
+<p>提供 <code>ArrayControlBlock</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraycontrolblockdispose方法"><code>ArrayControlBlock::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose() noexcept override</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="inplacecontrolblock类型"><code>InPlaceControlBlock</code>（类型）</h4>
+<pre><code class="language-cpp">struct InPlaceControlBlock final : SharedControlBlock {</code></pre>
+<p>原地构造对象的控制块（MakeShared 使用，仅一次内存分配）</p>
+<h4 id="inplacecontrolblockalignas方法"><code>InPlaceControlBlock::alignas</code>（方法）</h4>
+<pre><code class="language-cpp">alignas(T) unsigned char storage[sizeof(T)]</code></pre>
+<p>提供 <code>alignas</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>T</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="inplacecontrolblockinplacecontrolblock方法"><code>InPlaceControlBlock::InPlaceControlBlock</code>（方法）</h4>
+<pre><code class="language-cpp">InPlaceControlBlock() noexcept : SharedControlBlock()</code></pre>
+<p>提供 <code>InPlaceControlBlock</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="inplacecontrolblockconstruct方法"><code>InPlaceControlBlock::Construct</code>（方法）</h4>
+<pre><code class="language-cpp">T* Construct(Args&amp;&amp;... args)</code></pre>
+<p>提供 <code>Construct</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="inplacecontrolblockdispose方法"><code>InPlaceControlBlock::Dispose</code>（方法）</h4>
+<pre><code class="language-cpp">void Dispose() noexcept override</code></pre>
+<p>释放当前对象持有的资源；释放后对象不应再被使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="makeshared方法"><code>MakeShared</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer&lt;T&gt; MakeShared(Args&amp;&amp;... args)</code></pre>
+<p>原地构造的共享指针工厂（前向声明，供 friend 使用）</p>
+<ul><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="makesharedarray方法"><code>MakeSharedArray</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer&lt;T&gt; MakeSharedArray(SizeType count)</code></pre>
+<p>数组型共享指针工厂（前向声明，供 friend 使用）</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointer类型"><code>SharedPointer</code>（类型）</h4>
+<pre><code class="language-cpp">class SharedPointer {</code></pre>
+<p>类型 <code>SharedPointer</code>：职责与用法见下列公开成员。</p>
+<h4 id="sharedpointerelementtype别名"><code>SharedPointer::ElementType</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementType = T</code></pre>
+<p>别名 <code>ElementType</code>：等价于声明中的目标类型。</p>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer() noexcept : pointer(nullptr) , control(nullptr)</code></pre>
+<p>提供 <code>SharedPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SharedPointer(T* ptr) : pointer(ptr) , control(ptr != nullptr ? static_cast&lt;SharedControlBlock*&gt;(new PointerControlBlock&lt;T&gt;(ptr)) : nullptr)</code></pre>
+<p>提供 <code>SharedPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer(const SharedPointer&amp; other, T* aliasPointer) noexcept : pointer(aliasPointer) , control(other.control)</code></pre>
+<p>别名构造：共享同一控制块，但指向被管理对象的某个子对象</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>参数 <code>aliasPointer</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer(const SharedPointer&amp; other) noexcept : pointer(other.pointer) , control(other.control)</code></pre>
+<p>提供 <code>SharedPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer(const SharedPointer&lt;U&gt;&amp; other) noexcept : pointer(other.pointer) , control(other.control)</code></pre>
+<p>提供 <code>SharedPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer(SharedPointer&amp;&amp; other) noexcept : pointer(other.pointer) , control(other.control)</code></pre>
+<p>提供 <code>SharedPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer(SharedPointer&lt;U&gt;&amp;&amp; other) noexcept : pointer(other.pointer) , control(other.control)</code></pre>
+<p>提供 <code>SharedPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointeroperator方法"><code>SharedPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer&amp; operator=(const SharedPointer&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="sharedpointeroperator方法"><code>SharedPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer&amp; operator=(SharedPointer&amp;&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="sharedpointersharedpointer方法"><code>SharedPointer::~SharedPointer</code>（方法）</h4>
+<pre><code class="language-cpp">~SharedPointer() noexcept</code></pre>
+<p>提供 <code>~SharedPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointerreset方法"><code>SharedPointer::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointerreset方法"><code>SharedPointer::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(T* ptr)</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>参数 <code>ptr</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointerswap方法"><code>SharedPointer::Swap</code>（方法）</h4>
+<pre><code class="language-cpp">void Swap(SharedPointer&amp; other) noexcept</code></pre>
+<p>提供 <code>Swap</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointerget方法"><code>SharedPointer::Get</code>（方法）</h4>
+<pre><code class="language-cpp">T* Get() const noexcept</code></pre>
+<p>获取 <code>Get</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="sharedpointeroperator方法"><code>SharedPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">T&amp; operator*() const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="sharedpointeroperator方法"><code>SharedPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">T* operator-&gt;() const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="sharedpointerbool方法"><code>SharedPointer::bool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit operator bool() const noexcept</code></pre>
+<p>提供 <code>bool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointeroperator方法"><code>SharedPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator==(NullPtr) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>NullPtr</code>：输入参数 <code>NullPtr</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="sharedpointeroperator方法"><code>SharedPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">bool operator!=(NullPtr) const noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>NullPtr</code>：输入参数 <code>NullPtr</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="sharedpointerreferencecount方法"><code>SharedPointer::ReferenceCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ReferenceCount() const noexcept</code></pre>
+<p>当前强引用计数（0 表示空）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="sharedpointerisunique方法"><code>SharedPointer::IsUnique</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUnique() const noexcept</code></pre>
+<p>是否唯一持有</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="makeshared方法"><code>MakeShared</code>（方法）</h4>
+<pre><code class="language-cpp">inline SharedPointer&lt;T&gt; MakeShared(Args&amp;&amp;... args)</code></pre>
+<p>工厂函数：单次内存分配同时容纳控制块与对象 （相比 SharedPointer(new T) 少一次堆分配，且控制块与对象相邻，cache 局部性更好）</p>
+<ul><li>参数 <code>args</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="makesharedarray方法"><code>MakeSharedArray</code>（方法）</h4>
+<pre><code class="language-cpp">inline SharedPointer&lt;T&gt; MakeSharedArray(SizeType count)</code></pre>
+<p>工厂函数：创建并托管一个数组（析构时用 delete[]）</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointer类型"><code>WeakPointer</code>（类型）</h4>
+<pre><code class="language-cpp">class WeakPointer {</code></pre>
+<p>类型 <code>WeakPointer</code>：职责与用法见下列公开成员。</p>
+<h4 id="weakpointerelementtype别名"><code>WeakPointer::ElementType</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementType = T</code></pre>
+<p>别名 <code>ElementType</code>：等价于声明中的目标类型。</p>
+<h4 id="weakpointerweakpointer方法"><code>WeakPointer::WeakPointer</code>（方法）</h4>
+<pre><code class="language-cpp">WeakPointer() noexcept : pointer(nullptr) , control(nullptr)</code></pre>
+<p>提供 <code>WeakPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerweakpointer方法"><code>WeakPointer::WeakPointer</code>（方法）</h4>
+<pre><code class="language-cpp">WeakPointer(const SharedPointer&lt;T&gt;&amp; shared) noexcept : pointer(shared.pointer) , control(shared.control)</code></pre>
+<p>提供 <code>WeakPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>shared</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerweakpointer方法"><code>WeakPointer::WeakPointer</code>（方法）</h4>
+<pre><code class="language-cpp">WeakPointer(const WeakPointer&amp; other) noexcept : pointer(other.pointer) , control(other.control)</code></pre>
+<p>提供 <code>WeakPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerweakpointer方法"><code>WeakPointer::WeakPointer</code>（方法）</h4>
+<pre><code class="language-cpp">WeakPointer(WeakPointer&amp;&amp; other) noexcept : pointer(other.pointer) , control(other.control)</code></pre>
+<p>提供 <code>WeakPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointeroperator方法"><code>WeakPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">WeakPointer&amp; operator=(const WeakPointer&amp; other) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>other</code>：输入参数 <code>other</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="weakpointeroperator方法"><code>WeakPointer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">WeakPointer&amp; operator=(const SharedPointer&lt;T&gt;&amp; shared) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>shared</code>：输入参数 <code>shared</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="weakpointerweakpointer方法"><code>WeakPointer::~WeakPointer</code>（方法）</h4>
+<pre><code class="language-cpp">~WeakPointer() noexcept</code></pre>
+<p>提供 <code>~WeakPointer</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerreset方法"><code>WeakPointer::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerswap方法"><code>WeakPointer::Swap</code>（方法）</h4>
+<pre><code class="language-cpp">void Swap(WeakPointer&amp; other) noexcept</code></pre>
+<p>提供 <code>Swap</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerlock方法"><code>WeakPointer::Lock</code>（方法）</h4>
+<pre><code class="language-cpp">SharedPointer&lt;T&gt; Lock() const noexcept</code></pre>
+<p>尝试提升为 SharedPointer；对象已销毁时返回空</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerisexpired方法"><code>WeakPointer::IsExpired</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExpired() const noexcept</code></pre>
+<p>被观察对象是否已经过期</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="weakpointerreferencecount方法"><code>WeakPointer::ReferenceCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ReferenceCount() const noexcept</code></pre>
+<p>提供 <code>ReferenceCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-memory-rawmemoryh">ASL/Memory/RawMemory.h</h2>
+<h4 id="rawmemory类型"><code>RawMemory</code>（类型）</h4>
+<pre><code class="language-cpp">class RawMemory final {</code></pre>
+<p>裸字节内存操作集合。无状态、全静态、不可实例化； 把 &lt;cstring&gt; 的 C 语义包装成带空指针校验且返回值一致的 C++ 接口。</p>
+<h4 id="rawmemorycopy方法"><code>RawMemory::Copy</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Copy(void* destination, const void* source, SizeType length) noexcept</code></pre>
+<p>非重叠拷贝（memcpy 语义）。 为什么用 memcpy：源与目标不重叠时 memcpy 无重叠检测开销，编译器可直接 向量化为 SIMD 批量传输；若区间可能重叠，调用方必须改用 Move。</p>
+<ul><li>参数 <code>destination</code>：目标首字节地址。</li><li>参数 <code>source</code>：源首字节地址。</li><li>参数 <code>length</code>：要拷贝的字节数。</li><li>返回：成功返回 true；参数非法返回 false。</li><li>说明：任一指针为空且 length &gt; 0 时返回 false 且不写一个字节； length == 0 时空指针亦属合法，直接返回 true。</li></ul>
+<h4 id="rawmemorymove方法"><code>RawMemory::Move</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Move(void* destination, const void* source, SizeType length) noexcept</code></pre>
+<p>允许重叠的搬移（memmove 语义）。 为什么方向由地址比较自动选择：当目标区间与源区间重叠时，若固定从前往后 拷贝，目标在高地址侧会先覆盖掉源中尚未读取的字节；反之从后往前又会破坏 目标在低地址侧的情形。memmove 内部先比较 source 与 destination 的地址： 目标位于源之前（低地址）时从前往后拷，目标位于源之后（高地址）时从后往前 拷，从而保证重叠区间也逐字节正确。手写这个判断极易在"部分重叠 + 相等长度" 的边界出错，因此直接委托标准库，既正确又能享受其向量化实现。</p>
+<ul><li>参数 <code>destination</code>：目标首字节地址。</li><li>参数 <code>source</code>：源首字节地址。</li><li>参数 <code>length</code>：要搬移的字节数。</li><li>返回：成功返回 true；参数非法返回 false。</li><li>说明：任一指针为空且 length &gt; 0 时返回 false 且不写一个字节； length == 0 时空指针亦属合法，直接返回 true。</li></ul>
+<h4 id="rawmemorycompare方法"><code>RawMemory::Compare</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 Compare(const void* left, const void* right, SizeType length) noexcept</code></pre>
+<p>字典序三路比较：负 / 0 / 正。 为什么必须归一化：C 标准只保证 memcmp 返回值的"符号"，并不保证其绝对值 是 1（不同 CRT / 不同优化路径可能返回 -2、0x80000000 等）。直接向外暴露 会让依赖 -1/0/1 的调用方（如三路比较器、排序回调）行为不定，因此用 (result &gt; 0) - (result &lt; 0) 折叠成严格的 -1 / 0 / 1。</p>
+<ul><li>参数 <code>left</code>：左侧字节序列首地址。</li><li>参数 <code>right</code>：右侧字节序列首地址。</li><li>参数 <code>length</code>：要比较的字节数。</li><li>返回：left &lt; right 返回 -1，相等返回 0，left &gt; right 返回 1。</li><li>说明：length == 0 时无论指针是否为空都返回 0（等价）； length &gt; 0 且任一指针为空时无标准语义，出于 no-crash 考虑返回 0。</li></ul>
+<h4 id="rawmemoryfill方法"><code>RawMemory::Fill</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Fill(void* destination, Byte value, SizeType length) noexcept</code></pre>
+<p>按字节填充（memset 语义）。 为什么用 memset：单字节重复写入是编译器高度优化的模式，会被展开为 存储指令序列 / SIMD，远快于逐字节赋值循环。value 为 Byte，转成 int 符合 memset 的形参约定。</p>
+<ul><li>参数 <code>destination</code>：目标首字节地址。</li><li>参数 <code>value</code>：要写入的字节值。</li><li>参数 <code>length</code>：要填充的字节数。</li><li>返回：成功返回 true；参数非法返回 false。</li><li>说明：任一指针为空且 length &gt; 0 时返回 false 且不写一个字节； length == 0 时空指针亦属合法，直接返回 true。</li></ul>
+<h4 id="rawmemoryswap方法"><code>RawMemory::Swap</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Swap(void* left, void* right, SizeType length) noexcept</code></pre>
+<p>等长交换两段字节序列，支持 left == right（同一块内存，视为无操作）。 为什么使用栈上间接缓冲而不是直接三异或：异或交换要求两段完全不重叠， 且对同一地址会清零；固定 4096 字节的栈缓冲分块搬运则： 1) 不堆分配、不抛异常，满足 noexcept 与 header-only； 2) 分块循环使任意长度都不随数据规模增长栈占用； 3) left == right 提前返回，天然支持"交换同一块内存"。 这里不引入 std::vector 兜底，避免任何动态分配失败路径。</p>
+<ul><li>参数 <code>left</code>：左侧字节序列首地址。</li><li>参数 <code>right</code>：右侧字节序列首地址。</li><li>参数 <code>length</code>：要交换的字节数。</li><li>返回：成功返回 true；参数非法返回 false。</li><li>说明：任一指针为空且 length &gt; 0 时返回 false 且不写一个字节； length == 0 时空指针亦属合法，直接返回 true。</li></ul>
+<h4 id="rawmemoryreverse方法"><code>RawMemory::Reverse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Reverse(void* data, SizeType length) noexcept</code></pre>
+<p>原地反转字节序列。 为什么用双指针相向交换：只需 O(1) 额外空间（一个临时字节），且循环次数为 length/2，偶数与奇数长度都正确（中间元素在奇数长度时无需移动）。</p>
+<ul><li>参数 <code>data</code>：字节序列首地址。</li><li>参数 <code>length</code>：要反转的字节数。</li><li>返回：成功返回 true；参数非法返回 false。</li><li>说明：data 为空且 length &gt; 0 时返回 false 且不写一个字节； length == 0 时空指针亦属合法，直接返回 true。</li></ul>
+<h4 id="rawmemoryfindbyte方法"><code>RawMemory::FindByte</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindByte(const void* data, SizeType length, Byte value) noexcept</code></pre>
+<p>在字节序列中查找单字节，返回首次出现的下标；未找到返回 NPos。 为什么用 memchr：它是 C 标准库针对单字节扫描优化的实现（通常向量化）， 比手写循环快；返回指针再相减得到下标，避免自己管理循环变量。</p>
+<ul><li>参数 <code>data</code>：字节序列首地址。</li><li>参数 <code>length</code>：要扫描的字节数。</li><li>参数 <code>value</code>：要查找的字节值。</li><li>返回：首次出现的下标；未找到返回 NPos。</li><li>说明：length == 0 或 data 为空时返回 NPos；找不到亦返回 NPos。</li></ul>
+<h4 id="rawmemoryfindsequence方法"><code>RawMemory::FindSequence</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindSequence(const void* data, SizeType length, const void* pattern, SizeType patternLength) noexcept</code></pre>
+<p>在字节序列中查找子序列（朴素实现），返回首次匹配起点下标；未找到返回 NPos。 为什么空 pattern 返回 0：与 std::search 的语义一致——空模式在任何序列的 起点处"匹配成功"，故返回 0（即使 data 为空或为空指针也不崩溃）。 为什么先做长度剪枝：patternLength &gt; length 时不可能匹配，直接返回 NPos， 省去整轮扫描，也避免 length - patternLength 下溢。</p>
+<ul><li>参数 <code>data</code>：被搜索的字节序列首地址。</li><li>参数 <code>length</code>：被搜索的字节数。</li><li>参数 <code>pattern</code>：要查找的子序列首地址。</li><li>参数 <code>patternLength</code>：子序列的字节数。</li><li>返回：首次匹配起点下标；未找到返回 NPos。</li><li>说明：pattern 为空且 patternLength &gt; 0 属非法，返回 NPos； data 为空且 length &gt; 0 亦返回 NPos；未找到一律返回 NPos。</li></ul>
+<h2 id="asl-memory-slabpoolh">ASL/Memory/SlabPool.h</h2>
+<h4 id="ispoweroftwo方法"><code>IsPowerOfTwo</code>（方法）</h4>
+<pre><code class="language-cpp">inline bool IsPowerOfTwo(SizeType value) noexcept</code></pre>
+<p>判断 value 是否为 2 的幂；0 不算（对齐值必须至少为 1）。</p>
+<ul><li>参数 <code>value</code>：待判断的整数。</li><li>返回：是 2 的幂时返回 true。</li></ul>
+<h4 id="allocateblock方法"><code>AllocateBlock</code>（方法）</h4>
+<pre><code class="language-cpp">inline void* AllocateBlock(SizeType bytes, SizeType alignment) noexcept</code></pre>
+<p>向系统申请 bytes 字节、按 alignment 对齐的内存。 使用 nothrow 重载：失败返回 nullptr 而不是抛 std::bad_alloc； 当 alignment 大于 alignof(std::max_align_t) 时走对齐版 new，否则走普通 new。</p>
+<ul><li>参数 <code>bytes</code>：字节数，必须大于 0。</li><li>参数 <code>alignment</code>：2 的幂，且与实际块内偏移一致。</li><li>返回：首地址；失败返回 nullptr。</li></ul>
+<h4 id="freeblock方法"><code>FreeBlock</code>（方法）</h4>
+<pre><code class="language-cpp">inline void FreeBlock(void* memory, SizeType alignment) noexcept</code></pre>
+<p>释放 AllocateBlock 申请的内存。alignment 必须与申请时完全一致， 否则对齐版与普通版 delete 不匹配属于未定义行为。</p>
+<ul><li>参数 <code>memory</code>：AllocateBlock 返回的地址；nullptr 时直接返回。</li><li>参数 <code>alignment</code>：申请时使用的对齐值。</li></ul>
+<h4 id="slabpoolstats类型"><code>SlabPoolStats</code>（类型）</h4>
+<pre><code class="language-cpp">struct SlabPoolStats {</code></pre>
+<p>SlabPool / TypedSlabPool / SizeClassPool 共用的统计快照。 除 PeakInUse 与 SlabAllocations 是累计值外，其余字段描述"当前"状态。</p>
+<h4 id="slabpoolstatsslabcount字段"><code>SlabPoolStats::SlabCount</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 SlabCount</code></pre>
+<p>当前持有的 slab 数（Reset 后归零）。</p>
+<h4 id="slabpoolstatschunksize字段"><code>SlabPoolStats::ChunkSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 ChunkSize</code></pre>
+<p>单个对象块的大小（字节，含对齐填充），等于 roundUp(objectSize, alignment)。</p>
+<h4 id="slabpoolstatschunksperslab字段"><code>SlabPoolStats::ChunksPerSlab</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 ChunksPerSlab</code></pre>
+<p>单个 slab 能容纳的对象块数。</p>
+<h4 id="slabpoolstatsinuse字段"><code>SlabPoolStats::InUse</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 InUse</code></pre>
+<p>当前已借出的对象块数。</p>
+<h4 id="slabpoolstatsfreechunks字段"><code>SlabPoolStats::FreeChunks</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 FreeChunks</code></pre>
+<p>当前空闲的对象块数（所有 slab 之和）。</p>
+<h4 id="slabpoolstatspeakinuse字段"><code>SlabPoolStats::PeakInUse</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 PeakInUse</code></pre>
+<p>历史峰值 InUse；累计值，Reset 与析构都不会把它抹掉。</p>
+<h4 id="slabpoolstatsslaballocations字段"><code>SlabPoolStats::SlabAllocations</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 SlabAllocations</code></pre>
+<p>累计向系统申请 slab 的次数；累计值，Reset 不会把它抹掉。</p>
+<h4 id="slabpoolstatsbytesreserved方法"><code>SlabPoolStats::BytesReserved</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 BytesReserved() const noexcept</code></pre>
+<p>为对象块区域预留的总字节数 = SlabCount <em> ChunkSize </em> ChunksPerSlab。 只统计块区，不含每个 slab 头部的链表指针、位图与对齐填充， 因此是"实际占用"的下界。</p>
+<ul><li>返回：字节数。</li></ul>
+<h4 id="slabpoolstatstotext方法"><code>SlabPoolStats::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText() const</code></pre>
+<p>把全部字段拼成可读文本，便于日志与探针断言。</p>
+<ul><li>返回：形如 "SlabPoolStats{SlabCount=.. ChunkSize=.. ChunksPerSlab=.. InUse=.. FreeChunks=.. PeakInUse=.. SlabAllocations=.. BytesReserved=..}" 的文本。</li></ul>
+<h4 id="typedslabpool字段"><code>TypedSlabPool</code>（字段）</h4>
+<pre><code class="language-cpp">friend class TypedSlabPool</code></pre>
+<p>字段 <code>TypedSlabPool</code>：保存所属类型的状态。</p>
+<h4 id="slabheader类型"><code>SlabHeader</code>（类型）</h4>
+<pre><code class="language-cpp">struct SlabHeader {</code></pre>
+<p>slab 头部：紧跟其后是位图，再之后（按 alignment 对齐）才是对象块区。</p>
+<h4 id="slabheadernext字段"><code>SlabHeader::next</code>（字段）</h4>
+<pre><code class="language-cpp">SlabHeader* next</code></pre>
+<p>下一个 slab；池内单向链表，最新申请的排在头部。</p>
+<h4 id="slabheaderfreecount字段"><code>SlabHeader::freeCount</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType freeCount</code></pre>
+<p>本 slab 内仍空闲的块数。</p>
+<h4 id="slabheadersearchstart字段"><code>SlabHeader::searchStart</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType searchStart</code></pre>
+<p>分配扫描起点（块下标），归还时指回被归还的块以实现优先复用。</p>
+<h4 id="objectsize_字段"><code>objectSize_</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType objectSize_</code></pre>
+<p>构造时传入的对象尺寸（未对齐的原始请求值）。</p>
+<h4 id="alignment_字段"><code>alignment_</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType alignment_</code></pre>
+<p>对象块的对齐边界。</p>
+<h4 id="chunksize_字段"><code>chunkSize_</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType chunkSize_</code></pre>
+<p>单块实际占用 = roundUp(objectSize_, alignment_)。</p>
+<h4 id="objectsperslab_字段"><code>objectsPerSlab_</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 objectsPerSlab_</code></pre>
+<p>单个 slab 的块数。</p>
+<h4 id="bitmapbytes_字段"><code>bitmapBytes_</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType bitmapBytes_</code></pre>
+<p>每个 slab 的位图字节数 = ceil(objectsPerSlab_ / 8)。</p>
+<h4 id="chunkoffset_字段"><code>chunkOffset_</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType chunkOffset_</code></pre>
+<p>块区相对 slab 首地址的偏移（已按 alignment_ 对齐）。</p>
+<h4 id="slabbytes_字段"><code>slabBytes_</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType slabBytes_</code></pre>
+<p>单个 slab 的总字节数 = chunkOffset_ + objectsPerSlab_ * chunkSize_。</p>
+<h4 id="slabs_字段"><code>slabs_</code>（字段）</h4>
+<pre><code class="language-cpp">SlabHeader* slabs_ = nullptr</code></pre>
+<p>slab 链表头。</p>
+<h4 id="active_字段"><code>active_</code>（字段）</h4>
+<pre><code class="language-cpp">SlabHeader* active_ = nullptr</code></pre>
+<p>分配提示：最近仍有空闲块的 slab；为空表示需要重新扫描。</p>
+<h4 id="slabcount_字段"><code>slabCount_</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 slabCount_</code></pre>
+<p>当前 slab 数。</p>
+<h4 id="inuse_字段"><code>inUse_</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 inUse_</code></pre>
+<p>当前已借出块数。</p>
+<h4 id="freechunks_字段"><code>freeChunks_</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 freeChunks_</code></pre>
+<p>当前空闲块数（所有 slab 的 freeCount 之和）。</p>
+<h4 id="peakinuse_字段"><code>peakInUse_</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 peakInUse_</code></pre>
+<p>历史峰值借出块数（累计值）。</p>
+<h4 id="slaballocations_字段"><code>slabAllocations_</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 slabAllocations_</code></pre>
+<p>累计向系统申请 slab 的次数（累计值）。</p>
+<h4 id="valid_字段"><code>valid_</code>（字段）</h4>
+<pre><code class="language-cpp">bool valid_ = false</code></pre>
+<p>构造参数是否合法；false 时一切分配请求直接失败。</p>
+<h4 id="bitmapof方法"><code>BitmapOf</code>（方法）</h4>
+<pre><code class="language-cpp">static unsigned char* BitmapOf(SlabHeader* slab) noexcept</code></pre>
+<p>取 slab 位图首字节（紧跟头部，无对齐要求）。</p>
+<ul><li>参数 <code>slab</code>：所属 slab。</li><li>返回：位图首字节指针。</li></ul>
+<h4 id="bitmapof方法"><code>BitmapOf</code>（方法）</h4>
+<pre><code class="language-cpp">static const unsigned char* BitmapOf(const SlabHeader* slab) noexcept</code></pre>
+<p>取只读位图首字节。</p>
+<ul><li>参数 <code>slab</code>：所属 slab。</li><li>返回：位图首字节指针。</li></ul>
+<h4 id="chunkbase方法"><code>ChunkBase</code>（方法）</h4>
+<pre><code class="language-cpp">unsigned char* ChunkBase(SlabHeader* slab) const noexcept</code></pre>
+<p>取 slab 的块区首地址。</p>
+<ul><li>参数 <code>slab</code>：所属 slab。</li><li>返回：第 0 块地址；按 alignment_ 对齐。</li></ul>
+<h4 id="chunkbase方法"><code>ChunkBase</code>（方法）</h4>
+<pre><code class="language-cpp">const unsigned char* ChunkBase(const SlabHeader* slab) const noexcept</code></pre>
+<p>取 slab 的只读块区首地址。</p>
+<ul><li>参数 <code>slab</code>：所属 slab。</li><li>返回：第 0 块地址。</li></ul>
+<h4 id="isallocated方法"><code>IsAllocated</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsAllocated(const SlabHeader* slab, SizeType index) noexcept</code></pre>
+<p>查询第 index 块是否已借出。</p>
+<ul><li>参数 <code>slab</code>：所属 slab。</li><li>参数 <code>index</code>：块下标，必须小于 objectsPerSlab_。</li><li>返回：位图为 1 时返回 true。</li></ul>
+<h4 id="setallocated方法"><code>SetAllocated</code>（方法）</h4>
+<pre><code class="language-cpp">static void SetAllocated(SlabHeader* slab, SizeType index) noexcept</code></pre>
+<p>把第 index 块标记为已借出。</p>
+<ul><li>参数 <code>slab</code>：所属 slab。</li><li>参数 <code>index</code>：块下标。</li></ul>
+<h4 id="clearallocated方法"><code>ClearAllocated</code>（方法）</h4>
+<pre><code class="language-cpp">static void ClearAllocated(SlabHeader* slab, SizeType index) noexcept</code></pre>
+<p>把第 index 块标记为空闲。</p>
+<ul><li>参数 <code>slab</code>：所属 slab。</li><li>参数 <code>index</code>：块下标。</li></ul>
+<h4 id="takefreeindex方法"><code>TakeFreeIndex</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType TakeFreeIndex(SlabHeader&amp; slab) noexcept</code></pre>
+<p>从 searchStart 起循环扫描，取出第一个空闲块并标记为已借出。</p>
+<ul><li>参数 <code>slab</code>：目标 slab，调用方保证 freeCount &gt; 0。</li><li>返回：块下标；理论上不会失败。</li></ul>
+<h4 id="findslabwithfree方法"><code>FindSlabWithFree</code>（方法）</h4>
+<pre><code class="language-cpp">SlabHeader* FindSlabWithFree() const noexcept</code></pre>
+<p>线性查找仍有空闲块的 slab（active_ 失效时使用）。</p>
+<ul><li>返回：找到的 slab；全部已满返回 nullptr。</li></ul>
+<h4 id="findslab方法"><code>FindSlab</code>（方法）</h4>
+<pre><code class="language-cpp">SlabHeader* FindSlab(void* pointer) const noexcept</code></pre>
+<p>按地址定位所属 slab。只做整数比较，不对 void* 做指针算术。 复杂度 O(slab 数)：slab 之间不连续，无法用地址算术直接定位。</p>
+<ul><li>参数 <code>pointer</code>：待定位的块地址。</li><li>返回：所属 slab；不属于本池时返回 nullptr。</li></ul>
+<h4 id="ensureslab方法"><code>EnsureSlab</code>（方法）</h4>
+<pre><code class="language-cpp">bool EnsureSlab() noexcept</code></pre>
+<p>申请一块新 slab 并清零位图；失败返回 false（不改变池状态）。</p>
+<ul><li>返回：成功时返回 true。</li></ul>
+<h4 id="visitallocatedchunks方法"><code>VisitAllocatedChunks</code>（方法）</h4>
+<pre><code class="language-cpp">void VisitAllocatedChunks(TVisitor&amp;&amp; visitor) const</code></pre>
+<p>遍历所有已借出的块并把地址交给 visitor。仅供 TypedSlabPool 在析构时 逐个调用元素析构函数使用，因此放在私有区并由 friend 授权。 回调收到的地址在回调期间保持有效；回调不得调用 Allocate / Deallocate。</p>
+<ul><li>参数 <code>visitor</code>：访问器。</li><li>类型参数 <code>TVisitor</code>：形如 void(void*) 的可调用对象。</li></ul>
+<h4 id="slabpool方法"><code>SlabPool</code>（方法）</h4>
+<pre><code class="language-cpp">SlabPool(SizeType objectSize, UInt32 objectsPerSlab = 64, SizeType alignment = alignof(std::max_align_t))</code></pre>
+<p>构造池并计算出块大小与 slab 布局；不向系统申请任何内存（首次 Allocate 或显式 Reserve 时才申请）。</p>
+<ul><li>参数 <code>objectSize</code>：单个对象的字节数，必须大于 0。实际块大小会向上对齐到 alignment。</li><li>参数 <code>objectsPerSlab</code>：每个 slab 的块数，必须大于 0，默认 64。</li><li>参数 <code>alignment</code>：块对齐边界（字节），必须是 2 的幂；默认 alignof(std::max_align_t)， 即系统 malloc 所能保证的自然对齐。</li></ul>
+<h4 id="slabpool方法"><code>SlabPool</code>（方法）</h4>
+<pre><code class="language-cpp">SlabPool(const SlabPool&amp;)</code></pre>
+<p>函数 <code>SlabPool</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const SlabPool&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="operator方法"><code>operator</code>（方法）</h4>
+<pre><code class="language-cpp">SlabPool&amp; operator=(const SlabPool&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const SlabPool&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="slabpool方法"><code>~SlabPool</code>（方法）</h4>
+<pre><code class="language-cpp">~SlabPool() noexcept</code></pre>
+<p>析构时释放全部 slab；仍有未归还的块也直接丢弃（不再调用任何元素析构）。</p>
+<h4 id="allocate方法"><code>Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">void* Allocate()</code></pre>
+<p>借出一个对象块。空闲块耗尽时自动追加一个 slab。 返回的块内容未初始化，大小至少为 objectSize，地址按 alignment 对齐。</p>
+<ul><li>返回：块地址；池无效或系统内存不足时返回 nullptr。</li></ul>
+<h4 id="deallocate方法"><code>Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(void* pointer) noexcept</code></pre>
+<p>归还一个由本池 Allocate 借出的块。块内容不析构、不清零，归还后立即可被 下一次 Allocate 复用（优先复用刚归还的块）。</p>
+<ul><li>参数 <code>pointer</code>：要归还的块地址；nullptr 时无操作。</li><li>说明：pointer 必须来自本池且尚未归还，否则是未定义行为（双重归还会破坏统计）。 实现上对"不属于本池"与"未对齐到块边界"的地址静默忽略而不是崩溃， 但这不是可依赖的契约，只是把 UB 的后果限制在统计失真。</li></ul>
+<h4 id="reserve方法"><code>Reserve</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Reserve(UInt32 slabs)</code></pre>
+<p>批量预分配 slabs 个 slab，用于把"首次分配时的系统调用"提前到初始化阶段。 逐个申请，遇到第一次失败即停止（失败后池仍可用，只是容量没达到预期）。</p>
+<ul><li>参数 <code>slabs</code>：希望追加的 slab 数；0 直接返回 0。</li><li>返回：实际成功的 slab 数；池无效或内存不足时小于 slabs。</li></ul>
+<h4 id="reset方法"><code>Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>归还所有块并释放全部 slab（等价于"清空池"）。可重复调用，对空池无操作。 SlabCount / InUse / FreeChunks 归零，PeakInUse 与 SlabAllocations 是累计值，保留不变；之后可继续 Allocate，会按需重新申请 slab。</p>
+<h4 id="stats方法"><code>Stats</code>（方法）</h4>
+<pre><code class="language-cpp">SlabPoolStats Stats() const noexcept</code></pre>
+<p>读取当前统计快照（值语义，可安全保存到日志）。</p>
+<ul><li>返回：统计快照。</li></ul>
+<h4 id="objectsize方法"><code>ObjectSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ObjectSize() const noexcept</code></pre>
+<p>构造时请求的对象字节数（未对齐的原始值）。</p>
+<ul><li>返回：objectSize；池无效时返回 0。</li></ul>
+<h4 id="alignment方法"><code>Alignment</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Alignment() const noexcept</code></pre>
+<p>块对齐边界；池无效时返回 0。</p>
+<ul><li>返回：alignment。</li></ul>
+<h4 id="typedslabpool类型"><code>TypedSlabPool</code>（类型）</h4>
+<pre><code class="language-cpp">class TypedSlabPool final {</code></pre>
+<p>把 SlabPool 包装成 T 的对象池：Create 负责 placement new，Destroy 负责 显式析构后归还块。块大小取 sizeof(T)，对齐取 alignof(T)。 单线程语义；接口本身不抛异常（构造 T 抛出的异常被吞掉并返回 nullptr）。</p>
+<ul><li>类型参数 <code>T</code>：对象类型；其析构函数不应抛出。</li></ul>
+<h4 id="typedslabpooltypedslabpool方法"><code>TypedSlabPool::TypedSlabPool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit TypedSlabPool(UInt32 objectsPerSlab = 64) : pool_(sizeof(T), objectsPerSlab, alignof(T))</code></pre>
+<p>构造池；不申请内存，首次 Create 时才追加 slab。</p>
+<ul><li>参数 <code>objectsPerSlab</code>：每个 slab 的对象数，必须大于 0，默认 64。</li></ul>
+<h4 id="typedslabpooltypedslabpool方法"><code>TypedSlabPool::TypedSlabPool</code>（方法）</h4>
+<pre><code class="language-cpp">TypedSlabPool(const TypedSlabPool&amp;)</code></pre>
+<p>构造 <code>TypedSlabPool</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const TypedSlabPool&amp;</code>。</li></ul>
+<h4 id="typedslabpooloperator方法"><code>TypedSlabPool::operator</code>（方法）</h4>
+<pre><code class="language-cpp">TypedSlabPool&amp; operator=(const TypedSlabPool&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const TypedSlabPool&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="typedslabpooltypedslabpool方法"><code>TypedSlabPool::~TypedSlabPool</code>（方法）</h4>
+<pre><code class="language-cpp">~TypedSlabPool() noexcept</code></pre>
+<p>析构时先对所有仍存活的对象调用其析构函数，再释放全部 slab。 这一行为保证"借出后忘记 Destroy"不会跳过业务析构（但请优先显式 Destroy，因为逐个析构需要遍历每个 slab 的位图）。 注意：析构顺序为 slab 链表顺序（最新 slab 在前）内的块下标升序， 不是创建顺序；若 T 的析构依赖创建顺序，请自行管理生命周期。</p>
+<h4 id="typedslabpoolcreate方法"><code>TypedSlabPool::Create</code>（方法）</h4>
+<pre><code class="language-cpp">T* Create(TArgs&amp;&amp;... args)</code></pre>
+<p>借出一个块并在其中构造 T。</p>
+<ul><li>参数 <code>args</code>：转发给 T 的构造函数。</li><li>类型参数 <code>TArgs</code>：构造参数类型。</li><li>返回：对象地址；池无效、内存不足或 T 的构造抛出异常时返回 nullptr（此时块已归还）。</li></ul>
+<h4 id="typedslabpooldestroy方法"><code>TypedSlabPool::Destroy</code>（方法）</h4>
+<pre><code class="language-cpp">void Destroy(T* object) noexcept</code></pre>
+<p>调用 object 的析构函数并归还其块。nullptr 时无操作。</p>
+<ul><li>参数 <code>object</code>：由本池 Create 返回且尚未 Destroy 的对象。</li></ul>
+<h4 id="typedslabpoolstats方法"><code>TypedSlabPool::Stats</code>（方法）</h4>
+<pre><code class="language-cpp">SlabPoolStats Stats() const noexcept</code></pre>
+<p>读取底层池的统计；InUse 即当前存活对象数。</p>
+<ul><li>返回：统计快照。</li></ul>
+<h4 id="typedslabpoollivecount方法"><code>TypedSlabPool::LiveCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType LiveCount() const noexcept</code></pre>
+<p>当前存活对象数（已 Create 且未 Destroy）。</p>
+<ul><li>返回：存活对象个数。</li></ul>
+<h4 id="sizeclasspool类型"><code>SizeClassPool</code>（类型）</h4>
+<pre><code class="language-cpp">class SizeClassPool final {</code></pre>
+<p>按 8 / 16 / 32 / 64 / 128 / 256 / 512 / 1024 字节分级的小块分配器： 请求向上归入最小的够用级别，超过 1024 字节的请求直连系统分配。 单线程语义；接口不抛异常，失败返回 nullptr。</p>
+<ul><li>说明：API 契约：Deallocate 必须传回与 Allocate <strong>完全一致</strong>的 size。 误传的后果： 1. 误传后仍落在同一级别（例如 20 与 24 都归 32 级）—— 行为正确； 2. 落到别的级别（例如 20 传成 40）—— 指针不属于该级别池， SlabPool::Deallocate 会静默忽略，块永远不回池（泄漏），但不崩溃； 3. 大块与小块的 size 互相误传（1024 与 1025）—— 一边是池内指针、 一边是系统指针，属于未定义行为，可能直接破坏堆。 因此 size 必须由调用方保存，不能"猜"。</li></ul>
+<h4 id="sizeclasspoolclasscount字段"><code>SizeClassPool::ClassCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType ClassCount = 8</code></pre>
+<p>分级数量：8 到 1024 共 8 级。</p>
+<h4 id="sizeclasspoollargestclass字段"><code>SizeClassPool::LargestClass</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType LargestClass = 1024</code></pre>
+<p>最大分级字节数；超过它的请求走直分配。</p>
+<h4 id="sizeclasspoolsizeclasspool方法"><code>SizeClassPool::SizeClassPool</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SizeClassPool(UInt32 objectsPerSlab = 64) : buckets_</code></pre>
+<p>构造 8 个分级池；不申请内存，各级在首次使用时各自追加 slab。</p>
+<ul><li>参数 <code>objectsPerSlab</code>：每级每 slab 的块数，必须大于 0，默认 64。</li></ul>
+<h4 id="sizeclasspoolsizeclasspool方法"><code>SizeClassPool::SizeClassPool</code>（方法）</h4>
+<pre><code class="language-cpp">SizeClassPool(const SizeClassPool&amp;)</code></pre>
+<p>构造 <code>SizeClassPool</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const SizeClassPool&amp;</code>。</li></ul>
+<h4 id="sizeclasspooloperator方法"><code>SizeClassPool::operator</code>（方法）</h4>
+<pre><code class="language-cpp">SizeClassPool&amp; operator=(const SizeClassPool&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const SizeClassPool&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="sizeclasspoolallocate方法"><code>SizeClassPool::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">void* Allocate(SizeType size)</code></pre>
+<p>借出至少 size 字节的块。size 归入对应级别池；超过 1024 时直接走 系统分配（对齐为 alignof(std::max_align_t)，不支持更大的对齐请求）。</p>
+<ul><li>参数 <code>size</code>：请求字节数；0 返回 nullptr。</li><li>返回：块地址；内存不足时返回 nullptr。</li></ul>
+<h4 id="sizeclasspooldeallocate方法"><code>SizeClassPool::Deallocate</code>（方法）</h4>
+<pre><code class="language-cpp">void Deallocate(void* pointer, SizeType size) noexcept</code></pre>
+<p>归还由 Allocate(size) 借出的块。size 必须与申请时完全一致， 否则见类注释中的误传后果（泄漏或未定义行为）。</p>
+<ul><li>参数 <code>pointer</code>：块地址；nullptr 时无操作。</li><li>参数 <code>size</code>：申请时的字节数，必须与 Allocate 的实参一致。</li></ul>
+<h4 id="sizeclasspoolstatsfor方法"><code>SizeClassPool::StatsFor</code>（方法）</h4>
+<pre><code class="language-cpp">SlabPoolStats StatsFor(SizeType size) const</code></pre>
+<p>读取 size 所属级别的统计。超过最大分级（或 size == 0）时没有对应级别， 返回只填了 ChunkSize（= size）的空统计；直分配次数请查 LargeAllocations()。</p>
+<ul><li>参数 <code>size</code>：请求字节数。</li><li>返回：该级别的统计快照。</li></ul>
+<h4 id="sizeclasspoolsizeclasscount方法"><code>SizeClassPool::SizeClassCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SizeClassCount() const noexcept</code></pre>
+<p>分级数量，恒为 8（8 / 16 / 32 / 64 / 128 / 256 / 512 / 1024）。</p>
+<ul><li>返回：分级数。</li></ul>
+<h4 id="sizeclasspoollargeallocations方法"><code>SizeClassPool::LargeAllocations</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 LargeAllocations() const noexcept</code></pre>
+<p>超过最大分级的直分配次数（累计值，Deallocate 不回退）。</p>
+<ul><li>返回：直分配次数。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

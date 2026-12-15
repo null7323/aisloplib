@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Buffers · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">指南</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html" class="active">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--buffers">ASL API 参考 · Buffers</h1>
+<blockquote>本页由 <code>tools/ApiDocGen.py</code> 从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>26</td></tr>
+<tr><td>类型 / 别名</td><td>51</td></tr>
+<tr><td>方法 / 函数</td><td>455</td></tr>
+<tr><td>字段</td><td>15</td></tr>
+<tr><td>枚举值</td><td>6</td></tr>
+<tr><td>符号总数</td><td>527</td></tr>
+<tr><td>已文档化</td><td>527</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/Buffers/ArrayBufferWriter.h</code></li><li><code>ASL/Buffers/ArrayPool.h</code></li><li><code>ASL/Buffers/ArrayPoolBufferWriter.h</code></li><li><code>ASL/Buffers/Buffers.h</code></li><li><code>ASL/Buffers/MemoryExtensions.h</code></li><li><code>ASL/Buffers/MemoryPool.h</code></li><li><code>ASL/Buffers/OperationStatus.h</code></li><li><code>ASL/Buffers/ScopedBuffer.h</code></li><li><code>ASL/Buffers/SearchValues.h</code></li><li><code>ASL/Buffers/Sequence.h</code></li><li><code>ASL/Buffers/VariableLength.h</code></li><li><code>ASL/Buffers/Binary/Binary.h</code></li><li><code>ASL/Buffers/Binary/BinaryPrimitives.h</code></li><li><code>ASL/Buffers/Binary/BitStream.h</code></li><li><code>ASL/Buffers/Binary/ByteStuffing.h</code></li><li><code>ASL/Buffers/Binary/Endian.h</code></li><li><code>ASL/Buffers/Binary/PrimitiveReaderWriter.h</code></li><li><code>ASL/Buffers/Text/Base16.h</code></li><li><code>ASL/Buffers/Text/Base32.h</code></li><li><code>ASL/Buffers/Text/Base58.h</code></li><li><code>ASL/Buffers/Text/Base64.h</code></li><li><code>ASL/Buffers/Text/Base64Url.h</code></li><li><code>ASL/Buffers/Text/QuotedPrintable.h</code></li><li><code>ASL/Buffers/Text/Text.h</code></li><li><code>ASL/Buffers/Text/Utf8Formatter.h</code></li><li><code>ASL/Buffers/Text/Utf8Parser.h</code></li></ul>
+<h2 id="asl-buffers-arraybufferwriterh">ASL/Buffers/ArrayBufferWriter.h</h2>
+<h4 id="arraybufferwriter类型"><code>ArrayBufferWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class ArrayBufferWriter {</code></pre>
+<p>类型 <code>ArrayBufferWriter</code>：职责与用法见下列公开成员。</p>
+<h4 id="arraybufferwriterelementtype别名"><code>ArrayBufferWriter::ElementType</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementType = T</code></pre>
+<p>别名 <code>ElementType</code>：等价于声明中的目标类型。</p>
+<h4 id="arraybufferwriterallocatortype别名"><code>ArrayBufferWriter::AllocatorType</code>（别名）</h4>
+<pre><code class="language-cpp">using AllocatorType = Allocator</code></pre>
+<p>别名 <code>AllocatorType</code>：等价于声明中的目标类型。</p>
+<h4 id="arraybufferwriterdefaultinitialcapacity字段"><code>ArrayBufferWriter::DefaultInitialCapacity</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DefaultInitialCapacity = 256</code></pre>
+<p>未指定初始容量时的默认值（与 .NET 一致）</p>
+<h4 id="arraybufferwriterarraybufferwriter方法"><code>ArrayBufferWriter::ArrayBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayBufferWriter() : storage(DefaultInitialCapacity)</code></pre>
+<p>提供 <code>ArrayBufferWriter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterarraybufferwriter方法"><code>ArrayBufferWriter::ArrayBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ArrayBufferWriter(SizeType initialCapacity) : storage(initialCapacity == 0 ? DefaultInitialCapacity : initialCapacity)</code></pre>
+<p>提供 <code>ArrayBufferWriter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>initialCapacity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterarraybufferwriter方法"><code>ArrayBufferWriter::ArrayBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayBufferWriter(const ArrayBufferWriter&amp;)</code></pre>
+<p>构造 <code>ArrayBufferWriter</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ArrayBufferWriter&amp;</code>。</li></ul>
+<h4 id="arraybufferwriteroperator方法"><code>ArrayBufferWriter::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayBufferWriter&amp; operator=(const ArrayBufferWriter&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arraybufferwriterarraybufferwriter方法"><code>ArrayBufferWriter::ArrayBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayBufferWriter(ArrayBufferWriter&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>ArrayBufferWriter</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>ArrayBufferWriter&amp;&amp;</code>。</li></ul>
+<h4 id="arraybufferwriteroperator方法"><code>ArrayBufferWriter::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayBufferWriter&amp; operator=(ArrayBufferWriter&amp;&amp;) noexcept</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arraybufferwritergetspan方法"><code>ArrayBufferWriter::GetSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;T&gt; GetSpan(SizeType sizeHint = 1)</code></pre>
+<p>拿一段至少 sizeHint 个元素的可写区域（超出末尾的部分不算已写入）</p>
+<ul><li>参数 <code>sizeHint</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriteradvance方法"><code>ArrayBufferWriter::Advance</code>（方法）</h4>
+<pre><code class="language-cpp">void Advance(SizeType count)</code></pre>
+<p>提交已写入的元素个数</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterwrite方法"><code>ArrayBufferWriter::Write</code>（方法）</h4>
+<pre><code class="language-cpp">void Write(Collections::Span&lt;const T&gt; data)</code></pre>
+<p>直接写一段（GetSpan + memcpy + Advance 的合并版）</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterwrite方法"><code>ArrayBufferWriter::Write</code>（方法）</h4>
+<pre><code class="language-cpp">void Write(T value)</code></pre>
+<p>执行 <code>Write</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterwrittencount方法"><code>ArrayBufferWriter::WrittenCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType WrittenCount() const noexcept</code></pre>
+<p>提供 <code>WrittenCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwritercapacity方法"><code>ArrayBufferWriter::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>返回 <code>Capacity</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="arraybufferwriterfreecapacity方法"><code>ArrayBufferWriter::FreeCapacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FreeCapacity() const noexcept</code></pre>
+<p>提供 <code>FreeCapacity</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterwrittenspan方法"><code>ArrayBufferWriter::WrittenSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const T&gt; WrittenSpan() const noexcept</code></pre>
+<p>已写入内容（不拷贝）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterdata方法"><code>ArrayBufferWriter::Data</code>（方法）</h4>
+<pre><code class="language-cpp">T* Data() noexcept</code></pre>
+<p>提供 <code>Data</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterdata方法"><code>ArrayBufferWriter::Data</code>（方法）</h4>
+<pre><code class="language-cpp">const T* Data() const noexcept</code></pre>
+<p>提供 <code>Data</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterclear方法"><code>ArrayBufferWriter::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>只把写入位置归零，容量保留（下一次写入不再分配）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwriterreset方法"><code>ArrayBufferWriter::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset(SizeType newCapacity = 0)</code></pre>
+<p>释放底层数组；newCapacity &gt; 0 时同时申请一块新数组</p>
+<ul><li>参数 <code>newCapacity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraybufferwritertrimexcess方法"><code>ArrayBufferWriter::TrimExcess</code>（方法）</h4>
+<pre><code class="language-cpp">void TrimExcess()</code></pre>
+<p>把容量收缩到恰好等于已写入长度（省内存；之后一次写入就可能要扩容）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-buffers-arraypoolh">ASL/Buffers/ArrayPool.h</h2>
+<h4 id="arraypool类型"><code>ArrayPool</code>（类型）</h4>
+<pre><code class="language-cpp">class ArrayPool {</code></pre>
+<p>类型 <code>ArrayPool</code>：职责与用法见下列公开成员。</p>
+<h4 id="arraypoolminbucketshift字段"><code>ArrayPool::MinBucketShift</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MinBucketShift = 4</code></pre>
+<p>最小桶：16 个元素；最大桶：16 &lt;&lt; (BucketCount-1)</p>
+<h4 id="arraypoolbucketcount字段"><code>ArrayPool::BucketCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType BucketCount = 17</code></pre>
+<p>保存 <code>BucketCount</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arraypoolshared方法"><code>ArrayPool::Shared</code>（方法）</h4>
+<pre><code class="language-cpp">static ArrayPool&amp; Shared()</code></pre>
+<p>进程级共享池（每种 &lt;T, Allocator&gt; 组合一个）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolarraypool方法"><code>ArrayPool::ArrayPool</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPool()</code></pre>
+<p>提供 <code>ArrayPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolarraypool方法"><code>ArrayPool::~ArrayPool</code>（方法）</h4>
+<pre><code class="language-cpp">~ArrayPool()</code></pre>
+<p>提供 <code>~ArrayPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolarraypool方法"><code>ArrayPool::ArrayPool</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPool(const ArrayPool&amp;)</code></pre>
+<p>构造 <code>ArrayPool</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ArrayPool&amp;</code>。</li></ul>
+<h4 id="arraypooloperator方法"><code>ArrayPool::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPool&amp; operator=(const ArrayPool&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arraypoolrent方法"><code>ArrayPool::Rent</code>（方法）</h4>
+<pre><code class="language-cpp">T* Rent(SizeType minimumLength)</code></pre>
+<p>提供 <code>Rent</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>minimumLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolrent方法"><code>ArrayPool::Rent</code>（方法）</h4>
+<pre><code class="language-cpp">T* Rent(SizeType minimumLength, SizeType&amp; actualLength)</code></pre>
+<p>提供 <code>Rent</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>minimumLength</code>：其类型与用途由方法签名决定。</li><li>参数 <code>actualLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolrentspan方法"><code>ArrayPool::RentSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;T&gt; RentSpan(SizeType minimumLength)</code></pre>
+<p>租一段并同时把长度包成 Span（避免"忘了长度"这类错误）</p>
+<ul><li>参数 <code>minimumLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolreturn方法"><code>ArrayPool::Return</code>（方法）</h4>
+<pre><code class="language-cpp">void Return(T* array, SizeType length)</code></pre>
+<p>归还；length 必须是 Rent 时得到的实际长度</p>
+<ul><li>参数 <code>array</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolreturnspan方法"><code>ArrayPool::ReturnSpan</code>（方法）</h4>
+<pre><code class="language-cpp">void ReturnSpan(Collections::Span&lt;T&gt; span)</code></pre>
+<p>提供 <code>ReturnSpan</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolcachedcount方法"><code>ArrayPool::CachedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CachedCount()</code></pre>
+<p>当前缓存的数组总数</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypooltrim方法"><code>ArrayPool::Trim</code>（方法）</h4>
+<pre><code class="language-cpp">void Trim() noexcept</code></pre>
+<p>释放所有缓存（池本身仍可用）</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolallocatortype别名"><code>ArrayPool::AllocatorType</code>（别名）</h4>
+<pre><code class="language-cpp">using AllocatorType = Allocator</code></pre>
+<p>池的分配器类型（便于调用方做 static_assert 或进一步重绑定）</p>
+<h2 id="asl-buffers-arraypoolbufferwriterh">ASL/Buffers/ArrayPoolBufferWriter.h</h2>
+<h4 id="arraypoolbufferwriter类型"><code>ArrayPoolBufferWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class ArrayPoolBufferWriter {</code></pre>
+<p>类型 <code>ArrayPoolBufferWriter</code>：职责与用法见下列公开成员。</p>
+<h4 id="arraypoolbufferwriterpooltype别名"><code>ArrayPoolBufferWriter::PoolType</code>（别名）</h4>
+<pre><code class="language-cpp">using PoolType = ArrayPool&lt;T, Allocator&gt;</code></pre>
+<p>别名 <code>PoolType</code>：等价于声明中的目标类型。</p>
+<h4 id="arraypoolbufferwriterarraypoolbufferwriter方法"><code>ArrayPoolBufferWriter::ArrayPoolBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ArrayPoolBufferWriter(SizeType initialCapacity = 256) : pool(&amp;PoolType::Shared()) , buffer(nullptr) , capacity(0) , written(0)</code></pre>
+<p>用共享池</p>
+<ul><li>参数 <code>initialCapacity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwriterarraypoolbufferwriter方法"><code>ArrayPoolBufferWriter::ArrayPoolBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPoolBufferWriter(PoolType&amp; customPool, SizeType initialCapacity = 256) : pool(&amp;customPool) , buffer(nullptr) , capacity(0) , written(0)</code></pre>
+<p>用指定的池实例（池的生命周期必须覆盖本对象）</p>
+<ul><li>参数 <code>customPool</code>：其类型与用途由方法签名决定。</li><li>参数 <code>initialCapacity</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwriterarraypoolbufferwriter方法"><code>ArrayPoolBufferWriter::~ArrayPoolBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">~ArrayPoolBufferWriter()</code></pre>
+<p>提供 <code>~ArrayPoolBufferWriter</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwriterarraypoolbufferwriter方法"><code>ArrayPoolBufferWriter::ArrayPoolBufferWriter</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPoolBufferWriter(const ArrayPoolBufferWriter&amp;)</code></pre>
+<p>构造 <code>ArrayPoolBufferWriter</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ArrayPoolBufferWriter&amp;</code>。</li></ul>
+<h4 id="arraypoolbufferwriteroperator方法"><code>ArrayPoolBufferWriter::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPoolBufferWriter&amp; operator=(const ArrayPoolBufferWriter&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arraypoolbufferwritergetspan方法"><code>ArrayPoolBufferWriter::GetSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;T&gt; GetSpan(SizeType sizeHint = 1)</code></pre>
+<p>取一段至少 sizeHint 个元素的可写区域；不足时自动扩容</p>
+<ul><li>参数 <code>sizeHint</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwriteradvance方法"><code>ArrayPoolBufferWriter::Advance</code>（方法）</h4>
+<pre><code class="language-cpp">void Advance(SizeType count)</code></pre>
+<p>提交已经写入的元素个数</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwriterwrite方法"><code>ArrayPoolBufferWriter::Write</code>（方法）</h4>
+<pre><code class="language-cpp">void Write(const T* data, SizeType count)</code></pre>
+<p>执行 <code>Write</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwriterwrittenspan方法"><code>ArrayPoolBufferWriter::WrittenSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const T&gt; WrittenSpan() const noexcept</code></pre>
+<p>提供 <code>WrittenSpan</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwriterwrittencount方法"><code>ArrayPoolBufferWriter::WrittenCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType WrittenCount() const noexcept</code></pre>
+<p>提供 <code>WrittenCount</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolbufferwritercapacity方法"><code>ArrayPoolBufferWriter::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>返回 <code>Capacity</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="arraypoolbufferwriterclear方法"><code>ArrayPoolBufferWriter::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空已写内容（保留底层缓冲，供下一轮复用）</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h2 id="asl-buffers-memoryextensionsh">ASL/Buffers/MemoryExtensions.h</h2>
+<h4 id="memoryextensions类型"><code>MemoryExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">class MemoryExtensions {</code></pre>
+<p>类型 <code>MemoryExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="memoryextensionsasspan方法"><code>MemoryExtensions::AsSpan</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Span&lt;T&gt; AsSpan(T* pointer, SizeType length) noexcept</code></pre>
+<p>提供 <code>AsSpan</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>pointer</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsasspan方法"><code>MemoryExtensions::AsSpan</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Span&lt;const char&gt; AsSpan(const String&amp; text) noexcept</code></pre>
+<p>从 String 取只读视图（字符级，不复制）</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsasspan方法"><code>MemoryExtensions::AsSpan</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Span&lt;const char&gt; AsSpan(const char* text) noexcept</code></pre>
+<p>从 C 字符串取视图</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsindexof方法"><code>MemoryExtensions::IndexOf</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOf(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; value) noexcept</code></pre>
+<p>查找单个元素 单字节类型（Byte / char）走 memchr：那是 16/32 字节并行的手写扫描， 比"逐字节比较 + 提前返回"的循环快好几倍——8 MB 缓冲、命中在末尾时 0.96 ms → 0.17 ms。编译器没法把带 break 的循环向量化成这个样子。 其它宽度（wchar_t / char32_t / 自定义类型）仍走循环。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionslastindexof方法"><code>MemoryExtensions::LastIndexOf</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType LastIndexOf(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; value) noexcept</code></pre>
+<p>提供 <code>LastIndexOf</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsindexofany方法"><code>MemoryExtensions::IndexOfAny</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOfAny(Collections::Span&lt;T&gt; span, Collections::Span&lt;T&gt; values) noexcept</code></pre>
+<p>任一匹配即可（对应 IndexOfAny） 试过两种"优化"，实测都不划算，所以这里保留最朴素的双重循环： <em> 256 字节查找表（present[s[i]]）：8 MB / 4 候选下 1.50 ms， 比双重循环的 0.87 ms 还慢一倍多——建表要写 4 个缓存行， 之后每字节一次依赖内存读取，既不能向量化也多了一次访存； </em> 候选集为 2 时手工展开成 <code>a || b</code>：与不展开持平（1.59 vs 1.58 ms）， 编译器并没有因此生成 SIMD 比较。 唯一保留的快路径是 m == 1——那时转给走 memchr 的 IndexOf， 这一条是实打实的数量级差别。</p>
+<h4 id="memoryextensionscontains方法"><code>MemoryExtensions::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Contains(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; value) noexcept</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="memoryextensionscount方法"><code>MemoryExtensions::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Count(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; value) noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="memoryextensionsindexofanyexcept方法"><code>MemoryExtensions::IndexOfAnyExcept</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOfAnyExcept(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; value) noexcept</code></pre>
+<p>首个不等于 value 的元素下标（对应 IndexOfAnyExcept）</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="memoryextensionscontainsanyexcept方法"><code>MemoryExtensions::ContainsAnyExcept</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ContainsAnyExcept(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; value) noexcept</code></pre>
+<p>是否含有不等于 value 的元素（对应 ContainsAnyExcept）</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="memoryextensionsindexofanyinrange方法"><code>MemoryExtensions::IndexOfAnyInRange</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOfAnyInRange(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; lowInclusive, RemoveCv&lt;T&gt; highInclusive) noexcept</code></pre>
+<p>.NET 8 <code>IndexOfAnyInRange</code>：首个落在闭区间 [lowInclusive, highInclusive] 内的元素下标。</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>参数 <code>lowInclusive</code>：区间下界（含）。</li><li>参数 <code>highInclusive</code>：区间上界（含）。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：首个命中下标；未命中返回 <code>InvalidIndex</code>。</li></ul>
+<h4 id="memoryextensionsindexofanyexceptinrange方法"><code>MemoryExtensions::IndexOfAnyExceptInRange</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOfAnyExceptInRange(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; lowInclusive, RemoveCv&lt;T&gt; highInclusive) noexcept</code></pre>
+<p>.NET 8 <code>IndexOfAnyExceptInRange</code>：首个落在闭区间之外的元素下标。</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>参数 <code>lowInclusive</code>：区间下界（含）。</li><li>参数 <code>highInclusive</code>：区间上界（含）。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：首个越界元素下标；全部在区间内返回 <code>InvalidIndex</code>。</li></ul>
+<h4 id="memoryextensionslastindexofanyinrange方法"><code>MemoryExtensions::LastIndexOfAnyInRange</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType LastIndexOfAnyInRange(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; lowInclusive, RemoveCv&lt;T&gt; highInclusive) noexcept</code></pre>
+<p>.NET 8 <code>LastIndexOfAnyInRange</code>：最后一个落在闭区间内的元素下标。</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>参数 <code>lowInclusive</code>：区间下界（含）。</li><li>参数 <code>highInclusive</code>：区间上界（含）。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：最后一个命中下标；未命中返回 <code>InvalidIndex</code>。</li></ul>
+<h4 id="memoryextensionscontainsanyinrange方法"><code>MemoryExtensions::ContainsAnyInRange</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ContainsAnyInRange(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; lowInclusive, RemoveCv&lt;T&gt; highInclusive) noexcept</code></pre>
+<p>.NET 8 <code>ContainsAnyInRange</code>：是否含有闭区间内的元素。</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>参数 <code>lowInclusive</code>：区间下界（含）。</li><li>参数 <code>highInclusive</code>：区间上界（含）。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：存在时为 true。</li></ul>
+<h4 id="memoryextensionscontainsanyexceptinrange方法"><code>MemoryExtensions::ContainsAnyExceptInRange</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ContainsAnyExceptInRange(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; lowInclusive, RemoveCv&lt;T&gt; highInclusive) noexcept</code></pre>
+<p>.NET 8 <code>ContainsAnyExceptInRange</code>：是否含有闭区间之外的元素。</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>参数 <code>lowInclusive</code>：区间下界（含）。</li><li>参数 <code>highInclusive</code>：区间上界（含）。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：存在时为 true。</li></ul>
+<h4 id="memoryextensionsreplace方法"><code>MemoryExtensions::Replace</code>（方法）</h4>
+<pre><code class="language-cpp">static void Replace(Collections::Span&lt;T&gt; span, RemoveCv&lt;T&gt; oldValue, RemoveCv&lt;T&gt; newValue) noexcept</code></pre>
+<p>原地替换：把所有等于 oldValue 的元素改成 newValue（对应 MemoryExtensions.Replace）。</p>
+<ul><li>参数 <code>span</code>：可写视图。</li><li>参数 <code>oldValue</code>：被替换的值。</li><li>参数 <code>newValue</code>：替换后的值。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="memoryextensionsreplace方法"><code>MemoryExtensions::Replace</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Replace(Collections::Span&lt;TSource&gt; source, Collections::Span&lt;TDestination&gt; destination, RemoveCv&lt;TSource&gt; oldValue, RemoveCv&lt;TSource&gt; newValue) noexcept</code></pre>
+<p>把 source 中的 oldValue 替换成 newValue 后写入 destination，返回实际写入元素数。</p>
+<ul><li>参数 <code>source</code>：只读源视图。</li><li>参数 <code>destination</code>：目标可写视图。</li><li>参数 <code>oldValue</code>：被替换的值。</li><li>参数 <code>newValue</code>：替换后的值。</li><li>类型参数 <code>TSource</code>：源元素类型（可带 const）。</li><li>类型参数 <code>TDestination</code>：目标元素类型。</li><li>返回：写入 destination 的元素个数。</li></ul>
+<h4 id="memoryextensionslastindexofany方法"><code>MemoryExtensions::LastIndexOfAny</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType LastIndexOfAny(Collections::Span&lt;T&gt; span, Collections::Span&lt;T&gt; values) noexcept</code></pre>
+<p>提供 <code>LastIndexOfAny</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>values</code>：一组待处理的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionscontainsany方法"><code>MemoryExtensions::ContainsAny</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ContainsAny(Collections::Span&lt;T&gt; span, Collections::Span&lt;T&gt; values) noexcept</code></pre>
+<p>是否含有 values 中任一元素（对应 ContainsAny）</p>
+<h4 id="memoryextensionssequenceequal方法"><code>MemoryExtensions::SequenceEqual</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SequenceEqual(Collections::Span&lt;T&gt; left, Collections::Span&lt;T&gt; right) noexcept</code></pre>
+<p>函数 <code>SequenceEqual</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>left</code>：输入参数 <code>left</code>。</li><li>参数 <code>right</code>：输入参数 <code>right</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="memoryextensionscommonprefixlength方法"><code>MemoryExtensions::CommonPrefixLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CommonPrefixLength(Collections::Span&lt;T&gt; left, Collections::Span&lt;T&gt; right) noexcept</code></pre>
+<p>公共前缀长度（对应 CommonPrefixLength） 1 字节类型按 16 字节（SSE2）或 8 字节（无 SSE2 时）一块比较， 差异掩码里用 ctz 定位到第一个不同字节；比逐字节比较少 15/16 的分支。 长公共前缀（配置文件、URL 路径、文件枚举排序）是这类比较最常见的形态。</p>
+<ul><li>参数 <code>left</code>：其类型与用途由方法签名决定。</li><li>参数 <code>right</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionscommonsuffixlength方法"><code>MemoryExtensions::CommonSuffixLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CommonSuffixLength(Collections::Span&lt;T&gt; left, Collections::Span&lt;T&gt; right) noexcept</code></pre>
+<p>公共后缀长度（对应 CommonSuffixLength），从尾部向前对齐比较</p>
+<h4 id="memoryextensionsoverlaps方法"><code>MemoryExtensions::Overlaps</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Overlaps(Collections::Span&lt;T&gt; left, Collections::Span&lt;T&gt; right) noexcept</code></pre>
+<p>两段内存是否重叠（对应 Span.Overlaps）</p>
+<ul><li>参数 <code>left</code>：其类型与用途由方法签名决定。</li><li>参数 <code>right</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionssequencecompareto方法"><code>MemoryExtensions::SequenceCompareTo</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 SequenceCompareTo(Collections::Span&lt;T&gt; left, Collections::Span&lt;T&gt; right) noexcept</code></pre>
+<p>负 / 零 / 正，语义同 SequenceCompareTo</p>
+<h4 id="memoryextensionsstartswith方法"><code>MemoryExtensions::StartsWith</code>（方法）</h4>
+<pre><code class="language-cpp">static bool StartsWith(Collections::Span&lt;T&gt; span, Collections::Span&lt;T&gt; prefix) noexcept</code></pre>
+<p>函数 <code>StartsWith</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>span</code>：输入参数 <code>span</code>。</li><li>参数 <code>prefix</code>：输入参数 <code>prefix</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="memoryextensionsendswith方法"><code>MemoryExtensions::EndsWith</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EndsWith(Collections::Span&lt;T&gt; span, Collections::Span&lt;T&gt; suffix) noexcept</code></pre>
+<p>函数 <code>EndsWith</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>span</code>：输入参数 <code>span</code>。</li><li>参数 <code>suffix</code>：输入参数 <code>suffix</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="memoryextensionsfill方法"><code>MemoryExtensions::Fill</code>（方法）</h4>
+<pre><code class="language-cpp">static void Fill(Collections::Span&lt;T&gt; span, const T&amp; value) noexcept</code></pre>
+<p>提供 <code>Fill</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsclear方法"><code>MemoryExtensions::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">static void Clear(Collections::Span&lt;T&gt; span) noexcept</code></pre>
+<p>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsreverse方法"><code>MemoryExtensions::Reverse</code>（方法）</h4>
+<pre><code class="language-cpp">static void Reverse(Collections::Span&lt;T&gt; span) noexcept</code></pre>
+<p>按实现定义的顺序重排当前对象的内容。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionscopyto方法"><code>MemoryExtensions::CopyTo</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CopyTo(Collections::Span&lt;T&gt; source, Collections::Span&lt;U&gt; destination) noexcept</code></pre>
+<p>拷贝到 destination（对应 Span.CopyTo） 两个模板参数分开推导，才能接受 <code>ReadOnlySpan</code> → <code>Span</code> （即 const char → char）这种最常见的调用；元素类型必须只有 cv 限定差异。 可平凡复制且无借用类型析构的元素走 memmove：既快又能正确处理重叠。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionstoupperinvariant方法"><code>MemoryExtensions::ToUpperInvariant</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ToUpperInvariant(Collections::Span&lt;const char&gt; source, Collections::Span&lt;char&gt; destination) noexcept</code></pre>
+<p>大小写折叠写入调用方给的 destination；长度不足时返回 false</p>
+<h4 id="memoryextensionstolowerinvariant方法"><code>MemoryExtensions::ToLowerInvariant</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ToLowerInvariant(Collections::Span&lt;const char&gt; source, Collections::Span&lt;char&gt; destination) noexcept</code></pre>
+<p>函数 <code>ToLowerInvariant</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="memoryextensionstrim方法"><code>MemoryExtensions::Trim</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Span&lt;const char&gt; Trim(Collections::Span&lt;const char&gt; span, char trimValue) noexcept</code></pre>
+<p>去掉首尾指定的字符（对应 MemoryExtensions.Trim(span, char)）</p>
+<h4 id="memoryextensionstrim方法"><code>MemoryExtensions::Trim</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Span&lt;const char&gt; Trim(Collections::Span&lt;const char&gt; span) noexcept</code></pre>
+<p>去掉首尾空白</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionstrimstart方法"><code>MemoryExtensions::TrimStart</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Span&lt;const char&gt; TrimStart(Collections::Span&lt;const char&gt; span) noexcept</code></pre>
+<p>提供 <code>TrimStart</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionstrimend方法"><code>MemoryExtensions::TrimEnd</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::Span&lt;const char&gt; TrimEnd(Collections::Span&lt;const char&gt; span) noexcept</code></pre>
+<p>提供 <code>TrimEnd</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>span</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionssort方法"><code>MemoryExtensions::Sort</code>（方法）</h4>
+<pre><code class="language-cpp">static void Sort(Collections::Span&lt;T&gt; span)</code></pre>
+<p>原地排序 Span（PDQsort，默认用 &lt;）</p>
+<ul><li>参数 <code>span</code>：待排序的可写视图。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionssort方法"><code>MemoryExtensions::Sort</code>（方法）</h4>
+<pre><code class="language-cpp">static void Sort(Collections::Span&lt;T&gt; span, TLess less)</code></pre>
+<p>原地排序 Span（自定义严格弱序比较器）</p>
+<ul><li>参数 <code>span</code>：待排序的可写视图。</li><li>参数 <code>less</code>：比较器（返回 a &lt; b）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsissorted方法"><code>MemoryExtensions::IsSorted</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsSorted(Collections::Span&lt;const T&gt; span, TLess less = TLess{})</code></pre>
+<p>是否已按非降序排列</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>参数 <code>less</code>：比较器（返回 a &lt; b）。</li><li>返回：有序时为 true。</li></ul>
+<h4 id="memoryextensionsbinarysearch方法"><code>MemoryExtensions::BinarySearch</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BinarySearch(Collections::Span&lt;const T&gt; span, const T&amp; value)</code></pre>
+<p>Span 上的二分查找（.NET 口径：未找到返回插入点按位取反）</p>
+<ul><li>参数 <code>span</code>：已升序排列的只读视图。</li><li>参数 <code>value</code>：待查找的值。</li><li>返回：下标或插入点取反。</li></ul>
+<h4 id="memoryextensionsbinarysearch方法"><code>MemoryExtensions::BinarySearch</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BinarySearch(Collections::Span&lt;const T&gt; span, const T&amp; value, TLess less)</code></pre>
+<p>Span 上的二分查找（自定义比较器）</p>
+<ul><li>参数 <code>span</code>：已按 less 升序排列的只读视图。</li><li>参数 <code>value</code>：待查找的值。</li><li>参数 <code>less</code>：比较器（返回 a &lt; b）。</li><li>返回：下标或插入点取反。</li></ul>
+<h4 id="memoryextensionsindexofmin方法"><code>MemoryExtensions::IndexOfMin</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOfMin(Collections::Span&lt;const T&gt; span)</code></pre>
+<p>最小元素的下标（空视图返回 SizeType(-1)）</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memoryextensionsindexofmax方法"><code>MemoryExtensions::IndexOfMax</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOfMax(Collections::Span&lt;const T&gt; span)</code></pre>
+<p>最大元素的下标（空视图返回 SizeType(-1)）</p>
+<ul><li>参数 <code>span</code>：只读视图。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-buffers-memorypoolh">ASL/Buffers/MemoryPool.h</h2>
+<h4 id="imemoryowner类型"><code>IMemoryOwner</code>（类型）</h4>
+<pre><code class="language-cpp">class IMemoryOwner {</code></pre>
+<p>拥有一段内存的对象；Memory() 给出可读写视图，析构时归还给池</p>
+<h4 id="imemoryownerimemoryowner方法"><code>IMemoryOwner::~IMemoryOwner</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~IMemoryOwner()</code></pre>
+<p>提供 <code>~IMemoryOwner</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="imemoryownermemory方法"><code>IMemoryOwner::Memory</code>（方法）</h4>
+<pre><code class="language-cpp">virtual Collections::Span&lt;T&gt; Memory()</code></pre>
+<p>提供 <code>Memory</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolmemoryowner类型"><code>ArrayPoolMemoryOwner</code>（类型）</h4>
+<pre><code class="language-cpp">class ArrayPoolMemoryOwner final : public IMemoryOwner&lt;T&gt; {</code></pre>
+<p>类型 <code>ArrayPoolMemoryOwner</code>：职责与用法见下列公开成员。</p>
+<h4 id="arraypoolmemoryownerarraypoolmemoryowner方法"><code>ArrayPoolMemoryOwner::ArrayPoolMemoryOwner</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPoolMemoryOwner(PoolType&amp; sourcePool, SizeType minimumLength) : pool(&amp;sourcePool) , buffer(nullptr) , length(0)</code></pre>
+<p>提供 <code>ArrayPoolMemoryOwner</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>sourcePool</code>：其类型与用途由方法签名决定。</li><li>参数 <code>minimumLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolmemoryownerarraypoolmemoryowner方法"><code>ArrayPoolMemoryOwner::~ArrayPoolMemoryOwner</code>（方法）</h4>
+<pre><code class="language-cpp">~ArrayPoolMemoryOwner() override</code></pre>
+<p>提供 <code>~ArrayPoolMemoryOwner</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arraypoolmemoryownerarraypoolmemoryowner方法"><code>ArrayPoolMemoryOwner::ArrayPoolMemoryOwner</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPoolMemoryOwner(const ArrayPoolMemoryOwner&amp;)</code></pre>
+<p>构造 <code>ArrayPoolMemoryOwner</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ArrayPoolMemoryOwner&amp;</code>。</li></ul>
+<h4 id="arraypoolmemoryowneroperator方法"><code>ArrayPoolMemoryOwner::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ArrayPoolMemoryOwner&amp; operator=(const ArrayPoolMemoryOwner&amp;)</code></pre>
+<p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p>
+<h4 id="arraypoolmemoryownermemory方法"><code>ArrayPoolMemoryOwner::Memory</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;T&gt; Memory() override</code></pre>
+<p>提供 <code>Memory</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorypool类型"><code>MemoryPool</code>（类型）</h4>
+<pre><code class="language-cpp">class MemoryPool {</code></pre>
+<p>类型 <code>MemoryPool</code>：职责与用法见下列公开成员。</p>
+<h4 id="memorypoolmemorypool方法"><code>MemoryPool::~MemoryPool</code>（方法）</h4>
+<pre><code class="language-cpp">virtual ~MemoryPool()</code></pre>
+<p>提供 <code>~MemoryPool</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorypoolrent方法"><code>MemoryPool::Rent</code>（方法）</h4>
+<pre><code class="language-cpp">virtual std::unique_ptr&lt;IMemoryOwner&lt;T&gt;&gt; Rent(SizeType minBufferSize)</code></pre>
+<p>提供 <code>Rent</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>minBufferSize</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorypoolmaxbuffersize方法"><code>MemoryPool::MaxBufferSize</code>（方法）</h4>
+<pre><code class="language-cpp">virtual SizeType MaxBufferSize() const noexcept</code></pre>
+<p>提供 <code>MaxBufferSize</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorypoolshared方法"><code>MemoryPool::Shared</code>（方法）</h4>
+<pre><code class="language-cpp">static MemoryPool&amp; Shared()</code></pre>
+<p>共享实例：底层是 ArrayPool&lt;T, Allocator&gt;::Shared()</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="memorypoolallocatortype别名"><code>MemoryPool::AllocatorType</code>（别名）</h4>
+<pre><code class="language-cpp">using AllocatorType = Allocator</code></pre>
+<p>池的分配器类型</p>
+<h2 id="asl-buffers-operationstatush">ASL/Buffers/OperationStatus.h</h2>
+<h4 id="operationstatus类型"><code>OperationStatus</code>（类型）</h4>
+<pre><code class="language-cpp">enum class OperationStatus : Int32 {</code></pre>
+<p>类型 <code>OperationStatus</code>：职责与用法见下列公开成员。</p>
+<h4 id="done枚举值"><code>Done</code>（枚举值）</h4>
+<pre><code class="language-cpp">Done = 0</code></pre>
+<p>成功</p>
+<h4 id="destinationtoosmall枚举值"><code>DestinationTooSmall</code>（枚举值）</h4>
+<pre><code class="language-cpp">DestinationTooSmall = 1</code></pre>
+<p>目标缓冲区太小（数据本身没问题）</p>
+<h4 id="needmoredata枚举值"><code>NeedMoreData</code>（枚举值）</h4>
+<pre><code class="language-cpp">NeedMoreData = 2</code></pre>
+<p>源数据不完整，需要更多字节</p>
+<h4 id="invaliddata枚举值"><code>InvalidData</code>（枚举值）</h4>
+<pre><code class="language-cpp">InvalidData = 3</code></pre>
+<p>源数据格式非法</p>
+<h4 id="operationstatusextensions类型"><code>OperationStatusExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">class OperationStatusExtensions {</code></pre>
+<p>类型 <code>OperationStatusExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="operationstatusextensionsname方法"><code>OperationStatusExtensions::Name</code>（方法）</h4>
+<pre><code class="language-cpp">static inline const char* Name(OperationStatus status) noexcept</code></pre>
+<p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>status</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-buffers-scopedbufferh">ASL/Buffers/ScopedBuffer.h</h2>
+<h4 id="scopedbufferemptybyte字段"><code>ScopedBufferEmptyByte</code>（字段）</h4>
+<pre><code class="language-cpp">inline Byte ScopedBufferEmptyByte</code></pre>
+<p>堆状态但尚未分配（size == 0 且 vector 为空）时 Data() 返回的地址。 必须非 null：标准库的 memcpy 即使 n == 0 也要求传入有效指针， 返回该哨兵可让"可写 0 字节"的约定在 ASan 下也不越界。</p>
+<h4 id="scopedbuffercopybytes方法"><code>ScopedBufferCopyBytes</code>（方法）</h4>
+<pre><code class="language-cpp">inline void ScopedBufferCopyBytes(Byte* destination, const Byte* source, SizeType length, bool overlapping) noexcept</code></pre>
+<p>把 length 个字节从 source 搬到 destination；源指针落在本缓冲内部时 区间可能重叠，用 memmove 而非 memcpy，避免未定义行为。</p>
+<h4 id="scopedbuffer类型"><code>ScopedBuffer</code>（类型）</h4>
+<pre><code class="language-cpp">class ScopedBuffer final {</code></pre>
+<p>带小缓冲优化的字节缓冲；InlineCapacity 为内联字节数，默认 256。</p>
+<h4 id="scopedbufferinlinesize字段"><code>ScopedBuffer::InlineSize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType InlineSize = InlineCapacity</code></pre>
+<p>内联容量（对外暴露，便于编译期判断 SBO 阈值）。</p>
+<h4 id="scopedbufferscopedbuffer方法"><code>ScopedBuffer::ScopedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">ScopedBuffer() noexcept : usingHeap_(InlineCapacity == 0)</code></pre>
+<p>构造空缓冲；InlineCapacity==0 时立刻处于堆状态。</p>
+<h4 id="scopedbufferscopedbuffer方法"><code>ScopedBuffer::ScopedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ScopedBuffer(SizeType size, Byte fill = 0) : usingHeap_(InlineCapacity == 0)</code></pre>
+<p>构造 size 个字节并用 fill 填充；size 为 0 时不分配。</p>
+<h4 id="scopedbufferscopedbuffer方法"><code>ScopedBuffer::ScopedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">ScopedBuffer(const Byte* data, SizeType length) : usingHeap_(InlineCapacity == 0)</code></pre>
+<p>从 data 拷贝 length 个字节；null 指针会被安全忽略。</p>
+<h4 id="scopedbufferscopedbuffer方法"><code>ScopedBuffer::ScopedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">ScopedBuffer(const ScopedBuffer&amp; other) : size_(other.size_) , usingHeap_(other.usingHeap_)</code></pre>
+<p>拷贝构造：小数据仍留在内联数组，大数据/已转堆的数据拷贝 vector。 保留源对象的存储状态，使 ForceHeap 后拷贝也能维持指针稳定语义。</p>
+<h4 id="scopedbufferscopedbuffer方法"><code>ScopedBuffer::ScopedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">ScopedBuffer(ScopedBuffer&amp;&amp; other) noexcept : size_(other.size_) , usingHeap_(other.usingHeap_)</code></pre>
+<p>移动构造：堆数据 O(1) 接管 vector；内联数据逐字节搬到目标的内联数组。 源对象被重置为合法空缓冲（InlineCapacity&gt;0 时退回内联，立即可继续 Append）。</p>
+<h4 id="scopedbufferoperator方法"><code>ScopedBuffer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ScopedBuffer&amp; operator=(const ScopedBuffer&amp; other)</code></pre>
+<p>拷贝赋值：先复用当前容量，不够才切堆（见 Assign）。</p>
+<h4 id="scopedbufferoperator方法"><code>ScopedBuffer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ScopedBuffer&amp; operator=(ScopedBuffer&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值：堆状态接管源 vector 并释放自身旧堆；内联状态逐字节复制。</p>
+<h4 id="scopedbufferscopedbuffer方法"><code>ScopedBuffer::~ScopedBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">~ScopedBuffer()</code></pre>
+<p>析构；vector 负责释放堆存储，内联存储随对象消失。</p>
+<h4 id="scopedbufferdata方法"><code>ScopedBuffer::Data</code>（方法）</h4>
+<pre><code class="language-cpp">Byte* Data() noexcept</code></pre>
+<p>返回可写数据指针；空缓冲保证非 null（内联数组首地址或哨兵）。</p>
+<h4 id="scopedbufferdata方法"><code>ScopedBuffer::Data</code>（方法）</h4>
+<pre><code class="language-cpp">const Byte* Data() const noexcept</code></pre>
+<p>返回只读数据指针；空缓冲保证非 null。</p>
+<h4 id="scopedbuffersize方法"><code>ScopedBuffer::Size</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Size() const noexcept</code></pre>
+<p>当前逻辑字节数。</p>
+<h4 id="scopedbuffercapacity方法"><code>ScopedBuffer::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>当前容量：内联时为 InlineCapacity，堆时为 vector::capacity()。</p>
+<h4 id="scopedbufferisempty方法"><code>ScopedBuffer::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>是否没有有效字节。</p>
+<h4 id="scopedbufferisinline方法"><code>ScopedBuffer::IsInline</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInline() const noexcept</code></pre>
+<p>是否使用内联存储：判定依据是 Data() 指针是否落在内联数组地址区间内。 InlineCapacity==0 时该区间为空，恒为 false。 地址先转 NativeUnsignedInteger 整数域再比较/相减，避免对 void* 做指针算术。</p>
+<h4 id="scopedbufferisheap方法"><code>ScopedBuffer::IsHeap</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsHeap() const noexcept</code></pre>
+<p>是否使用堆存储（IsInline 的取反）。</p>
+<h4 id="scopedbufferresize方法"><code>ScopedBuffer::Resize</code>（方法）</h4>
+<pre><code class="language-cpp">void Resize(SizeType newSize, Byte fill = 0)</code></pre>
+<p>调整为 newSize 字节。缩小时只改 size、保留容量；扩容时新增字节用 fill 填充。</p>
+<h4 id="scopedbufferreserve方法"><code>ScopedBuffer::Reserve</code>（方法）</h4>
+<pre><code class="language-cpp">void Reserve(SizeType capacity)</code></pre>
+<p>只扩不缩；不超过当前容量时不做任何动作。</p>
+<h4 id="scopedbufferclear方法"><code>ScopedBuffer::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空逻辑内容但保留容量。</p>
+<h4 id="scopedbufferappend方法"><code>ScopedBuffer::Append</code>（方法）</h4>
+<pre><code class="language-cpp">void Append(const Byte* data, SizeType length)</code></pre>
+<p>追加 length 个字节。data 为 null 但 length&gt;0 时安全忽略（不抛异常、不改变内容）； 源区间与本缓冲重叠时用 memmove，保证自追加也正确。</p>
+<h4 id="scopedbufferappendbyte方法"><code>ScopedBuffer::AppendByte</code>（方法）</h4>
+<pre><code class="language-cpp">void AppendByte(Byte value)</code></pre>
+<p>追加单个字节。</p>
+<h4 id="scopedbufferassign方法"><code>ScopedBuffer::Assign</code>（方法）</h4>
+<pre><code class="language-cpp">void Assign(const Byte* data, SizeType length)</code></pre>
+<p>用 data/length 替换内容。先复用当前容量，不够才切堆； null 指针会被安全忽略（注释同 Append）。</p>
+<h4 id="scopedbufferforceheap方法"><code>ScopedBuffer::ForceHeap</code>（方法）</h4>
+<pre><code class="language-cpp">void ForceHeap()</code></pre>
+<p>放弃内联、强制转堆，用于测试或需要指针在后续扩容中保持稳定的场景。 内容逐字节搬到 vector，转堆后 IsHeap() 必为 true（空缓冲由哨兵字节保证）。</p>
+<h2 id="asl-buffers-searchvaluesh">ASL/Buffers/SearchValues.h</h2>
+<h4 id="searchvalues类型"><code>SearchValues</code>（类型）</h4>
+<pre><code class="language-cpp">class SearchValues {</code></pre>
+<p>类型 <code>SearchValues</code>：职责与用法见下列公开成员。</p>
+<h4 id="searchvaluessearchvalues方法"><code>SearchValues::SearchValues</code>（方法）</h4>
+<pre><code class="language-cpp">SearchValues() noexcept</code></pre>
+<p>提供 <code>SearchValues</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="searchvaluessearchvalues方法"><code>SearchValues::SearchValues</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SearchValues(Collections::Span&lt;const T&gt; values) noexcept</code></pre>
+<p>提供 <code>SearchValues</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>values</code>：一组待处理的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="searchvaluescreate方法"><code>SearchValues::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static SearchValues Create(Collections::Span&lt;const T&gt; values) noexcept</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>values</code>：一组待处理的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="searchvaluescreate方法"><code>SearchValues::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static SearchValues Create(const T* values, SizeType count) noexcept</code></pre>
+<p>构造并返回 <code>Create</code> 描述的新实例或结果。</p>
+<ul><li>参数 <code>values</code>：一组待处理的值。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="searchvaluescreate方法"><code>SearchValues::Create</code>（方法）</h4>
+<pre><code class="language-cpp">static SearchValues Create(const StringType&amp; text) noexcept</code></pre>
+<p>从字符串直接建（只在 T == char 时可用）</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="searchvaluesassign方法"><code>SearchValues::Assign</code>（方法）</h4>
+<pre><code class="language-cpp">void Assign(Collections::Span&lt;const T&gt; values) noexcept</code></pre>
+<p>提供 <code>Assign</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>values</code>：一组待处理的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="searchvaluescount方法"><code>SearchValues::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>返回 <code>Count</code> 表示的计数或容量；空对象返回 0。</p>
+<ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h4 id="searchvaluesisempty方法"><code>SearchValues::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>判断 <code>IsEmpty</code> 描述的条件是否成立。</p>
+<ul><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="searchvaluescontains方法"><code>SearchValues::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(T value) const noexcept</code></pre>
+<p>单个值是否在候选集里</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="searchvaluesindexofany方法"><code>SearchValues::IndexOfAny</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType IndexOfAny(Collections::Span&lt;const T&gt; haystack) const noexcept</code></pre>
+<p>返回第一个命中元素的下标；没有命中返回 InvalidIndex</p>
+<ul><li>参数 <code>haystack</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h4 id="searchvaluescontainsany方法"><code>SearchValues::ContainsAny</code>（方法）</h4>
+<pre><code class="language-cpp">bool ContainsAny(Collections::Span&lt;const T&gt; haystack) const noexcept</code></pre>
+<p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p>
+<ul><li>参数 <code>haystack</code>：其类型与用途由方法签名决定。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h2 id="asl-buffers-sequenceh">ASL/Buffers/Sequence.h</h2>
+<h4 id="hostislittleendian方法"><code>HostIsLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr bool HostIsLittleEndian() noexcept</code></pre>
+<p>编译期判断主机是否小端，用于决定多字节整数读取时要不要翻转字节序。</p>
+<ul><li>返回：小端返回 true。GCC/Clang 上按 <code>__BYTE_ORDER__</code> 判定，其它编译器（含 MSVC）一律返回 true。</li><li>说明：<code>constexpr</code>，无运行时开销；在非小端且未定义字节序宏的平台上会给出错误结论，属已知取舍。</li></ul>
+<h4 id="sequenceposition类型"><code>SequencePosition</code>（类型）</h4>
+<pre><code class="language-cpp">class SequencePosition {</code></pre>
+<p>类型 <code>SequencePosition</code>：职责与用法见下列公开成员。</p>
+<h4 id="sequencepositionsequenceposition方法"><code>SequencePosition::SequencePosition</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr SequencePosition() noexcept</code></pre>
+<p>构造空位置：<code>object</code> 为 nullptr、偏移为 0。</p>
+<ul><li>说明：空序列的起点与终点都是这个值，因此默认构造的两个位置互相相等。</li></ul>
+<h4 id="sequencepositionsequenceposition方法"><code>SequencePosition::SequencePosition</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr SequencePosition(const void* segmentOrMemory, SizeType offset) noexcept : object(segmentOrMemory) , index(offset)</code></pre>
+<p>用“段指针 + 段内偏移”构造位置。</p>
+<ul><li>参数 <code>segmentOrMemory</code>：段对象地址（多段/段对象模式）或内存首地址（裸内存单段模式）；不参与类型检查，由使用方保证一致。</li><li>参数 <code>offset</code>：段内偏移，单位是元素个数；必须不大于该段可见长度，否则取不到有效数据。</li></ul>
+<h4 id="sequencepositiongetobject方法"><code>SequencePosition::GetObject</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr const void* GetObject() const noexcept</code></pre>
+<p>段对象（或裸内存的首地址）；空序列为 nullptr</p>
+<ul><li>返回：不透明指针，需由使用方按构造时的语义转回具体类型。</li></ul>
+<h4 id="sequencepositiongetinteger方法"><code>SequencePosition::GetInteger</code>（方法）</h4>
+<pre><code class="language-cpp">constexpr SizeType GetInteger() const noexcept</code></pre>
+<p>段内偏移（元素个数，不是字节）</p>
+<ul><li>返回：偏移值；与 <code>GetObject()</code> 一起才能唯一确定位置。</li></ul>
+<h4 id="sequencepositionoperator方法"><code>SequencePosition::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend constexpr bool operator==(const SequencePosition&amp; left, const SequencePosition&amp; right) noexcept</code></pre>
+<p>判断两个位置是否完全相同（段指针与偏移都相等）。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：两个字段同时相等时为 true；不同序列里偏移相同的两个位置并不相等。</li><li>说明：只支持相等比较，没有大小关系——与 .NET 的 <code>SequencePosition</code> 一致，不能用来排序。</li></ul>
+<h4 id="sequencepositionoperator方法"><code>SequencePosition::operator</code>（方法）</h4>
+<pre><code class="language-cpp">friend constexpr bool operator!=(const SequencePosition&amp; left, const SequencePosition&amp; right) noexcept</code></pre>
+<p>判断两个位置是否不同。</p>
+<ul><li>参数 <code>left</code>：左操作数。</li><li>参数 <code>right</code>：右操作数。</li><li>返回：任一字段不同则为 true，等价于 <code>!(left == right)</code>。</li></ul>
+<h4 id="readonlysequencesegment类型"><code>ReadOnlySequenceSegment</code>（类型）</h4>
+<pre><code class="language-cpp">class ReadOnlySequenceSegment {</code></pre>
+<p>类型 <code>ReadOnlySequenceSegment</code>：职责与用法见下列公开成员。</p>
+<h4 id="readonlysequencesegmentreadonlysequencesegment方法"><code>ReadOnlySequenceSegment::ReadOnlySequenceSegment</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequenceSegment(const ReadOnlySequenceSegment&amp;)</code></pre>
+<p>构造 <code>ReadOnlySequenceSegment</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const ReadOnlySequenceSegment&amp;</code>。</li></ul>
+<h4 id="readonlysequencesegmentoperator方法"><code>ReadOnlySequenceSegment::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequenceSegment&amp; operator=(const ReadOnlySequenceSegment&amp;)</code></pre>
+<p>禁用拷贝赋值：段是链上的节点，复制会破坏“一段一份地址”的定位假设。</p>
+<h4 id="readonlysequencesegmentmemory方法"><code>ReadOnlySequenceSegment::Memory</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const T&gt; Memory() const noexcept</code></pre>
+<p>读取本段的内存视图。</p>
+<ul><li>返回：构造时通过 <code>SetMemory</code> 设定的只读区间（<code>Span</code> 是轻量视图，不拷贝）。</li></ul>
+<h4 id="readonlysequencesegmentnext方法"><code>ReadOnlySequenceSegment::Next</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequenceSegment* Next() const noexcept</code></pre>
+<p>读取链上的下一段。</p>
+<ul><li>返回：下一段的裸指针；链尾返回 nullptr。</li></ul>
+<h4 id="readonlysequence类型"><code>ReadOnlySequence</code>（类型）</h4>
+<pre><code class="language-cpp">class ReadOnlySequence {</code></pre>
+<p>类型 <code>ReadOnlySequence</code>：职责与用法见下列公开成员。</p>
+<h4 id="readonlysequenceelementtype别名"><code>ReadOnlySequence::ElementType</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementType = T</code></pre>
+<p>别名 <code>ElementType</code>：等价于声明中的目标类型。</p>
+<h4 id="readonlysequencesegmenttype别名"><code>ReadOnlySequence::SegmentType</code>（别名）</h4>
+<pre><code class="language-cpp">using SegmentType = ReadOnlySequenceSegment&lt;T&gt;</code></pre>
+<p>别名 <code>SegmentType</code>：等价于声明中的目标类型。</p>
+<h4 id="readonlysequencereadonlysequence方法"><code>ReadOnlySequence::ReadOnlySequence</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence() noexcept</code></pre>
+<p>构造空序列（首尾位置相同，长度为 0，段对象模式）。</p>
+<ul><li>说明：对空序列调用 <code>FirstSpan</code>/<code>Length</code> 都得到空/0，不会解引用空指针。</li></ul>
+<h4 id="readonlysequencereadonlysequence方法"><code>ReadOnlySequence::ReadOnlySequence</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ReadOnlySequence(Collections::Span&lt;const T&gt; memory) noexcept : firstPosition(memory.Data(), 0) , lastPosition(memory.Data(), memory.Count()) , spanBacked(true)</code></pre>
+<p>单段构造：不造段对象，直接记一段裸内存（不拷贝、不拥有）</p>
+<ul><li>参数 <code>memory</code>：外部提供的只读视图；序列只记录其地址与长度，调用方必须保证内存在本序列使用期间有效。 允许为空视图（得到空序列）。</li><li>说明：最省一次分配的构造方式，适合“手里已经是一整块内存”的场景（如 <code>Span</code> 切片）。 注意此模式下不能调用 <code>FirstSegment</code>，遍历与拷贝会走裸内存分支。</li></ul>
+<h4 id="readonlysequencereadonlysequence方法"><code>ReadOnlySequence::ReadOnlySequence</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ReadOnlySequence(SegmentType&amp; segment) noexcept : firstPosition(&amp;segment, 0) , lastPosition(&amp;segment, segment.Memory().Count())</code></pre>
+<p>单段构造：给定一个段对象，覆盖它的全部可见区域</p>
+<ul><li>参数 <code>segment</code>：已配置好 <code>Memory</code> 的段对象；序列不持有它，必须比序列活得久。</li><li>说明：区间是 <code>[0, segment.Memory().Count())</code>；只覆盖一段，<code>Next</code> 链会被忽略。</li></ul>
+<h4 id="readonlysequencereadonlysequence方法"><code>ReadOnlySequence::ReadOnlySequence</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence(SequencePosition start, SequencePosition end) noexcept : firstPosition(start) , lastPosition(end)</code></pre>
+<p>分段构造：首位置 / 尾位置（尾位置不含）</p>
+<ul><li>参数 <code>start</code>：起点位置（含），必须是链上某段的有效偏移。</li><li>参数 <code>end</code>：终点位置（不含），必须在同一条链上且不早于起点；等于起点即空序列。</li><li>说明：构造不做任何校验：位置来自别的链、或起点在终点之后，都会得到未定义行为（长度下溢或读到越界段）。 位置通常由 <code>GetPosition</code>/<code>Start</code>/<code>End</code> 取得。</li></ul>
+<h4 id="readonlysequenceisempty方法"><code>ReadOnlySequence::IsEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
+<p>序列是否为空。</p>
+<ul><li>返回：首尾位置完全相同（含指针与偏移）时为 true。</li><li>说明：O(1)；切片得到的零长度序列也返回 true，无需先看 <code>Length</code>。</li></ul>
+<h4 id="readonlysequenceissinglesegment方法"><code>ReadOnlySequence::IsSingleSegment</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSingleSegment() const noexcept</code></pre>
+<p>是否只有一段（含"裸内存"单段）</p>
+<ul><li>返回：首尾位置指向同一个对象（同一段或同一块内存）时为 true。</li><li>说明：空序列也返回 true（两者都是 nullptr）；判断“需要跨段遍历”应结合 <code>IsEmpty</code>。</li></ul>
+<h4 id="readonlysequenceisspanbacked方法"><code>ReadOnlySequence::IsSpanBacked</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsSpanBacked() const noexcept</code></pre>
+<p>是否是"裸内存"单段（没有段对象）</p>
+<ul><li>返回：由 <code>Span</code> 直接构造时为 true；由段对象或分段构造时为 false（含空序列）。</li><li>说明：决定 <code>FirstSpan</code>/<code>TryGet</code> 走哪条分支，也决定位置里的指针含义，诊断时值得先看它。</li></ul>
+<h4 id="readonlysequencestart方法"><code>ReadOnlySequence::Start</code>（方法）</h4>
+<pre><code class="language-cpp">SequencePosition Start() const noexcept</code></pre>
+<p>读取起点位置（含）。</p>
+<ul><li>返回：位置副本，可直接传给 <code>Slice</code>/<code>GetOffset</code>/<code>TryGet</code>。</li></ul>
+<h4 id="readonlysequenceend方法"><code>ReadOnlySequence::End</code>（方法）</h4>
+<pre><code class="language-cpp">SequencePosition End() const noexcept</code></pre>
+<p>尾位置（不含），对应 .NET 的 End</p>
+<ul><li>返回：终点位置副本；它指向最后一个有效元素之后，因此不能直接用来取值。</li></ul>
+<h4 id="readonlysequencefirst方法"><code>ReadOnlySequence::First</code>（方法）</h4>
+<pre><code class="language-cpp">SequencePosition First() const noexcept</code></pre>
+<p>起点位置的别名。</p>
+<ul><li>返回：与 <code>Start()</code> 完全相同，命名对齐 .NET 的 <code>ReadOnlySequence.First</code>。</li></ul>
+<h4 id="readonlysequencelast方法"><code>ReadOnlySequence::Last</code>（方法）</h4>
+<pre><code class="language-cpp">SequencePosition Last() const noexcept</code></pre>
+<p>尾位置的别名。</p>
+<ul><li>返回：与 <code>End()</code> 完全相同，命名对齐 .NET 的 <code>ReadOnlySequence.Last</code>。</li></ul>
+<h4 id="readonlysequencelength方法"><code>ReadOnlySequence::Length</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
+<p>序列的总元素个数。</p>
+<ul><li>返回：元素总数；空序列为 0，单段为 <code>last.index - first.index</code>。</li><li>说明：与 .NET 不同：没有维护“段起始的全局偏移”，因此这里要沿链遍历求和，复杂度 O(段数) 而不是 O(1)， 结果也不缓存。循环里反复取长度时请自己保存一份。</li></ul>
+<h4 id="readonlysequencefirstspan方法"><code>ReadOnlySequence::FirstSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const T&gt; FirstSpan() const noexcept</code></pre>
+<p>第一段可见区间（不含后续段）。</p>
+<ul><li>返回：起点到首段末尾的只读视图：单段时就是整段可见区间，多段时到该段末尾为止。 空序列返回空 <code>Span</code>。</li><li>说明：常用于“先把能连续处理的部分处理掉”。裸内存模式下一次返回整条序列。 视图指向原始内存，序列失效后不可再用。</li></ul>
+<h4 id="readonlysequencelastspan方法"><code>ReadOnlySequence::LastSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const T&gt; LastSpan() const noexcept</code></pre>
+<p>最后一段可见区间。</p>
+<ul><li>返回：多段时返回末段从 0 到 <code>last.index</code> 的部分；单段时返回起点到终点的可见区间； 裸内存模式下与 <code>FirstSpan</code> 相同；空序列返回空 <code>Span</code>。</li><li>说明：适合从尾部取数据（如解析尾部魔数）；同样指向原始内存，不拷贝。</li></ul>
+<h4 id="readonlysequencegetposition方法"><code>ReadOnlySequence::GetPosition</code>（方法）</h4>
+<pre><code class="language-cpp">SequencePosition GetPosition(SizeType offset) const noexcept</code></pre>
+<p>全局偏移 → 位置；offset 超出长度时返回尾位置</p>
+<ul><li>参数 <code>offset</code>：从序列起点算起的元素偏移（不是字节）；0 表示起点，传大于等于 <code>Length()</code> 的值会被夹到末尾。</li><li>返回：对应位置。裸内存或单段时 O(1)；多段时沿链走一遍，O(段数)。</li><li>说明：不抛异常：越界只会夹到 <code>End()</code>，因此“取第 n 个元素”前要自行确认 n 小于长度。</li></ul>
+<h4 id="readonlysequencegetoffset方法"><code>ReadOnlySequence::GetOffset</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType GetOffset(SequencePosition position) const noexcept</code></pre>
+<p>位置 → 全局偏移；位置不属于本序列时返回 InvalidIndex</p>
+<ul><li>参数 <code>position</code>：要换算的位置，通常来自 <code>Start</code>/<code>End</code>/<code>GetPosition</code> 或遍历中的 <code>TryGet</code>。</li><li>返回：从起点算起的元素偏移；位置不在本序列的链上时返回 <code>InvalidIndex</code>。</li><li>说明：段对象模式下沿链累加，O(段数)；裸内存模式直接相减，<strong>不校验归属</strong>， 传入别处的位置会得到负数回绕而成的巨大值（与 .NET 抛 <code>ArgumentOutOfRangeException</code> 不同）。 偏移 0 对应的位置就是 <code>Start()</code>。</li></ul>
+<h4 id="readonlysequenceslice方法"><code>ReadOnlySequence::Slice</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence Slice(SizeType start, SizeType length) const noexcept</code></pre>
+<p>按全局偏移切出子序列。</p>
+<ul><li>参数 <code>start</code>：起始元素偏移，从 0 开始；大于总长度时返回空序列（不抛异常）。</li><li>参数 <code>length</code>：期望长度，单位元素；超过剩余长度时自动截断到末尾。</li><li>返回：新的 <code>ReadOnlySequence</code> 视图，共享原内存、不拷贝，并沿用原来的模式（裸内存/段对象）。</li><li>说明：内部两次 <code>GetPosition</code>，O(段数)；切出的视图寿命不超过原序列。</li></ul>
+<h4 id="readonlysequenceslice方法"><code>ReadOnlySequence::Slice</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence Slice(SizeType start) const noexcept</code></pre>
+<p>从指定偏移切到序列末尾。</p>
+<ul><li>参数 <code>start</code>：起始元素偏移，从 0 开始；大于等于总长度时得到空序列。</li><li>返回：等价于 <code>Slice(start, Length())</code>，共享原内存、不拷贝。</li></ul>
+<h4 id="readonlysequenceslice方法"><code>ReadOnlySequence::Slice</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence Slice(SequencePosition startPosition) const noexcept</code></pre>
+<p>从给定位置切到序列末尾。</p>
+<ul><li>参数 <code>startPosition</code>：起点位置，应来自本序列（<code>Start</code>/<code>GetPosition</code>/<code>TryGet</code> 产出）。</li><li>返回：以该位置为起点、到原尾位置结束的视图。</li><li>说明：不校验位置归属与顺序：传外部位置会得到非法视图。典型用途是“已读部分之后剩下的部分”。</li></ul>
+<h4 id="readonlysequenceslice方法"><code>ReadOnlySequence::Slice</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence Slice(SequencePosition startPosition, SizeType length) const noexcept</code></pre>
+<p>从给定位置起切出指定长度。</p>
+<ul><li>参数 <code>startPosition</code>：起点位置；不属于本序列时返回空序列（由 <code>GetOffset</code> 判定）。</li><li>参数 <code>length</code>：期望长度，单位元素；超出到末尾的部分会被截断。</li><li>返回：子序列视图，共享内存不拷贝。</li><li>说明：比偏移版本多一次归属检查，代价是额外的 O(段数) 定位。</li></ul>
+<h4 id="readonlysequenceslice方法"><code>ReadOnlySequence::Slice</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence Slice(SequencePosition startPosition, SequencePosition endPosition) const noexcept</code></pre>
+<p>按两端位置切出子区间（半开区间，尾位置不含）。</p>
+<ul><li>参数 <code>startPosition</code>：起点位置（含）。</li><li>参数 <code>endPosition</code>：终点位置（不含），必须在同一条链上且不早于起点。</li><li>返回：直接以两端位置构造的视图，不复制数据。</li><li>说明：最省的切片形式（不做任何检查、不定长）：可以一次跨多段； 位置顺序颠倒或来自别的序列时行为未定义。需要容错时用带长度的重载。</li></ul>
+<h4 id="readonlysequencetryget方法"><code>ReadOnlySequence::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(SequencePosition&amp; position, Collections::Span&lt;const T&gt;&amp; span) const noexcept</code></pre>
+<p>段走完（或位置越界）返回 false</p>
+<ul><li>参数 <code>position</code>：输入输出参数：传入当前位置，成功后推进到下一段的开头（最后一段则推进到尾位置）。 初始值应为 <code>Start()</code>；传 nullptr 位置表示已结束。</li><li>参数 <code>span</code>：输出参数：本次可取到的连续区间，即 <code>[position, 段尾)</code>；失败时不修改。</li><li>返回：还有数据可取返回 true，已到末尾（或位置越界）返回 false。</li><li>说明：这是“逐段处理”的迭代协议，配合 <code>while (seq.TryGet(pos, span))</code> 使用。 返回的 <code>Span</code> 直接指向原始内存，不能在序列失效后使用；位置必须是本序列产出的，否则行为未定义。</li></ul>
+<h4 id="readonlysequenceindexof方法"><code>ReadOnlySequence::IndexOf</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType IndexOf(T value) const noexcept</code></pre>
+<p>在整条序列里查找元素首次出现的位置。</p>
+<ul><li>参数 <code>value</code>：要查找的元素值，按 <code>operator==</code> 比较（要求 T 可比较）。</li><li>返回：首次出现的全局元素偏移；不存在时返回 <code>InvalidIndex</code>。</li><li>说明：逐段调用 <code>MemoryExtensions::IndexOf</code>，O(总长度)；跨段匹配无需拼接，但长序列上仍是线性扫描。</li></ul>
+<h4 id="readonlysequencecopyto方法"><code>ReadOnlySequence::CopyTo</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType CopyTo(Collections::Span&lt;T&gt; destination) const noexcept</code></pre>
+<p>拷到目标视图；返回实际拷贝的元素数</p>
+<ul><li>参数 <code>destination</code>：目标连续缓冲区；只写入，不读取其原有内容。</li><li>返回：实际写入的元素个数：目标装得下就返回总长度，装不下就返回目标容量（只拷前一段）。</li><li>说明：跨段自动接续，用 <code>memcpy</code> 按元素批量搬运，O(拷贝量)。 不检查 T 是否平凡可拷贝（模板未加约束），放非平凡类型属误用。</li></ul>
+<h4 id="buffersextensions类型"><code>BuffersExtensions</code>（类型）</h4>
+<pre><code class="language-cpp">struct BuffersExtensions {</code></pre>
+<p>类型 <code>BuffersExtensions</code>：职责与用法见下列公开成员。</p>
+<h4 id="buffersextensionspositionof方法"><code>BuffersExtensions::PositionOf</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType PositionOf(const ReadOnlySequence&lt;T&gt;&amp; sequence, SequencePosition position) noexcept</code></pre>
+<p>位置相对于序列起点的偏移</p>
+<ul><li>参数 <code>sequence</code>：作为参照的序列，决定偏移 0 的位置。</li><li>参数 <code>position</code>：待换算的位置，应来自同一个序列；不属于该序列时返回 <code>InvalidIndex</code>。</li><li>返回：元素偏移量，等价于 <code>sequence.GetOffset(position)</code>。</li><li>说明：对应 .NET 的 <code>BuffersExtensions.PositionOf</code>；复杂度随序列为 O(1) 或 O(段数)。</li></ul>
+<h4 id="buffersextensionstoarray方法"><code>BuffersExtensions::ToArray</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;T&gt; ToArray(const ReadOnlySequence&lt;T&gt;&amp; sequence)</code></pre>
+<p>铺平成连续数组（这里用 List，等价于 .NET 的 T[]）</p>
+<ul><li>参数 <code>sequence</code>：源序列；空序列得到空列表，不报错。</li><li>返回：含全部元素的新 <code>List</code>，按原顺序排列；一次性预留总长度，因此不会反复扩容。</li><li>说明：O(n) 拷贝，是唯一真正分配内存的入口；能就地处理时优先用 <code>TryGet</code> 避免铺平。</li></ul>
+<h4 id="buffersextensionscopyto方法"><code>BuffersExtensions::CopyTo</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CopyTo(const ReadOnlySequence&lt;T&gt;&amp; sequence, Collections::Span&lt;T&gt; destination) noexcept</code></pre>
+<p>拷到目标视图；返回实际拷贝的元素数</p>
+<ul><li>参数 <code>sequence</code>：源序列，可跨多段。</li><li>参数 <code>destination</code>：目标连续缓冲区；容量不足时只拷能放下的部分。</li><li>返回：实际写入的元素个数，语义与 <code>ReadOnlySequence::CopyTo</code> 完全一致。</li></ul>
+<h4 id="buffersextensionssequenceequal方法"><code>BuffersExtensions::SequenceEqual</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SequenceEqual(const ReadOnlySequence&lt;T&gt;&amp; sequence, Collections::Span&lt;const T&gt; other) noexcept</code></pre>
+<p>序列里的全部元素是否等于一段连续内存</p>
+<ul><li>参数 <code>sequence</code>：参与比较的序列，可跨多段。</li><li>参数 <code>other</code>：右侧的连续内存；长度不同时立即判不等，无需逐元素比较。</li><li>返回：长度相同且每个元素都相等时为 true；空序列与空 <code>Span</code> 比较也返回 true。</li><li>说明：先比较长度再逐元素 !=，O(n)；要求 T 支持 <code>operator!=</code>。不提供忽略大小写或自定义比较器。</li></ul>
+<h4 id="sequencereader类型"><code>SequenceReader</code>（类型）</h4>
+<pre><code class="language-cpp">class SequenceReader {</code></pre>
+<p>类型 <code>SequenceReader</code>：职责与用法见下列公开成员。</p>
+<h4 id="sequencereaderelementtype别名"><code>SequenceReader::ElementType</code>（别名）</h4>
+<pre><code class="language-cpp">using ElementType = T</code></pre>
+<p>别名 <code>ElementType</code>：等价于声明中的目标类型。</p>
+<h4 id="sequencereadersegmenttype别名"><code>SequenceReader::SegmentType</code>（别名）</h4>
+<pre><code class="language-cpp">using SegmentType = ReadOnlySequenceSegment&lt;T&gt;</code></pre>
+<p>别名 <code>SegmentType</code>：等价于声明中的目标类型。</p>
+<h4 id="sequencereadersequencetype别名"><code>SequenceReader::SequenceType</code>（别名）</h4>
+<pre><code class="language-cpp">using SequenceType = ReadOnlySequence&lt;T&gt;</code></pre>
+<p>别名 <code>SequenceType</code>：等价于声明中的目标类型。</p>
+<h4 id="sequencereadersequencereader方法"><code>SequenceReader::SequenceReader</code>（方法）</h4>
+<pre><code class="language-cpp">SequenceReader() noexcept</code></pre>
+<p>构造空游标：序列为空、已消费 0、剩余 0。</p>
+<ul><li>说明：之后可用拷贝赋值换成别的序列；默认状态本身没有可读数据（<code>End()</code> 为 true）。</li></ul>
+<h4 id="sequencereadersequencereader方法"><code>SequenceReader::SequenceReader</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SequenceReader(SequenceType sequence) : source(std::move(sequence))</code></pre>
+<p>在序列起点构造游标（持有序列视图的副本，不拷贝数据）。</p>
+<ul><li>参数 <code>sequence</code>：要读取的序列，按值传入后内部保存；其底层内存必须在本对象存活期间有效。</li><li>说明：构造时执行一次 <code>Seek(0)</code>，多段序列的代价是 O(段数)；之后前进是增量式的 O(1) 均摊。</li></ul>
+<h4 id="sequencereadersequence方法"><code>SequenceReader::Sequence</code>（方法）</h4>
+<pre><code class="language-cpp">const SequenceType&amp; Sequence() const noexcept</code></pre>
+<p>取内部保存的完整序列视图。</p>
+<ul><li>返回：构造时传入的序列（未消费过的原始范围）的常量引用，可用于重新切片。</li></ul>
+<h4 id="sequencereaderlength方法"><code>SequenceReader::Length</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
+<p>序列总长度（已读 + 未读）。</p>
+<ul><li>返回：<code>Consumed() + Remaining()</code>，不会因前进/回退而变化。</li></ul>
+<h4 id="sequencereaderconsumed方法"><code>SequenceReader::Consumed</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Consumed() const noexcept</code></pre>
+<p>已消费（读过）的元素个数。</p>
+<ul><li>返回：当前全局偏移，即下一个待读元素的位置；初始为 0。</li></ul>
+<h4 id="sequencereaderremaining方法"><code>SequenceReader::Remaining</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Remaining() const noexcept</code></pre>
+<p>尚未消费的元素个数。</p>
+<ul><li>返回：剩余元素数；读完后为 0。<code>Remaining() == 0</code> 与 <code>End()</code> 等价。</li></ul>
+<h4 id="sequencereaderend方法"><code>SequenceReader::End</code>（方法）</h4>
+<pre><code class="language-cpp">bool End() const noexcept</code></pre>
+<p>是否已读到末尾。</p>
+<ul><li>返回：剩余元素为 0 时 true；注意此时仍可能位于末段的零长度视图上。</li></ul>
+<h4 id="sequencereadercurrentspan方法"><code>SequenceReader::CurrentSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const T&gt; CurrentSpan() const noexcept</code></pre>
+<p>当前段里还没读的部分。</p>
+<ul><li>返回：当前段的剩余视图；读完后为空的 <code>Span</code>。正常序列在 <code>Remaining()</code> 不为 0 时不会为空。</li><li>说明：这是最热的访问路径之一，O(1)；需要跨段处理时改用 <code>TryReadTo</code> 系列，或循环取下一段。</li></ul>
+<h4 id="sequencereaderunreadspan方法"><code>SequenceReader::UnreadSpan</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::Span&lt;const T&gt; UnreadSpan() const noexcept</code></pre>
+<p>当前段里还没读的部分（同 CurrentSpan，语义化别名）</p>
+<ul><li>返回：与 <code>CurrentSpan()</code> 完全相同，命名上与 .NET 的 <code>UnreadSpan</code> 对齐。</li></ul>
+<h4 id="sequencereaderposition方法"><code>SequenceReader::Position</code>（方法）</h4>
+<pre><code class="language-cpp">SequencePosition Position() const noexcept</code></pre>
+<p>当前位置在<strong>原始序列</strong>里的坐标</p>
+<ul><li>返回：可直接喂给 <code>ReadOnlySequence::Slice</code>/<code>GetOffset</code> 的位置；已读完时等于序列终点。</li><li>说明：内部等价于 <code>source.GetPosition(consumed)</code>，多段时为 O(段数)，不要在循环里频繁取。</li></ul>
+<h4 id="sequencereaderconsumedsequence方法"><code>SequenceReader::ConsumedSequence</code>（方法）</h4>
+<pre><code class="language-cpp">SequenceType ConsumedSequence() const noexcept</code></pre>
+<p>已经读过的部分</p>
+<ul><li>返回：从序列起点到当前位置的视图，不拷贝；尚未读任何元素时为空序列。</li></ul>
+<h4 id="sequencereaderremainingsequence方法"><code>SequenceReader::RemainingSequence</code>（方法）</h4>
+<pre><code class="language-cpp">SequenceType RemainingSequence() const noexcept</code></pre>
+<p>还没读的部分</p>
+<ul><li>返回：从当前位置到序列末尾的视图，不拷贝；读完后为空序列。</li><li>说明：两者互补：<code>ConsumedSequence().Length() + RemainingSequence().Length()</code> 等于总长度。</li></ul>
+<h4 id="sequencereaderadvance方法"><code>SequenceReader::Advance</code>（方法）</h4>
+<pre><code class="language-cpp">bool Advance(SizeType count) noexcept</code></pre>
+<p>向前消费 count 个元素。</p>
+<ul><li>参数 <code>count</code>：要前进的元素个数；0 表示原地不动（返回 true）。</li><li>返回：成功返回 true； 大于剩余量时返回 false 且游标完全不变。</li><li>说明：增量前进：只沿段链走，跨段时自动切到下一段，均摊 O(段数)，不重新从头数。 吃掉最后一段后 <code>current</code> 会变成空视图，<code>End()</code> 随之为 true。</li></ul>
+<h4 id="sequencereaderadvancetoend方法"><code>SequenceReader::AdvanceToEnd</code>（方法）</h4>
+<pre><code class="language-cpp">bool AdvanceToEnd() noexcept</code></pre>
+<p>一次消费掉全部剩余数据（跳到末尾）。</p>
+<ul><li>返回：恒为 true，保持与其它 <code>Try*</code> 接口一致的调用形态。</li><li>说明：O(1)：直接把 <code>remaining</code> 加进 <code>consumed</code> 并清空当前段，不遍历段链。</li></ul>
+<h4 id="sequencereaderrewind方法"><code>SequenceReader::Rewind</code>（方法）</h4>
+<pre><code class="language-cpp">bool Rewind(SizeType count) noexcept</code></pre>
+<p>回退；只有回退到已读范围内才成功（代价 O(段数)）</p>
+<ul><li>参数 <code>count</code>：要回退的元素个数；必须不大于 <code>Consumed()</code>。</li><li>返回：回退成功返回 true；超过已读范围返回 false 且游标不动。</li><li>说明：与前进不同，回退无法沿链倒走（段是单向的），因此调用 <code>Seek</code> 从序列头部重新定位， 代价 O(段数)。需要反复前后跳的场景应自己记录位置，而不是依赖 <code>Rewind</code>。</li></ul>
+<h4 id="sequencereadertryadvanceto方法"><code>SequenceReader::TryAdvanceTo</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryAdvanceTo(T value, bool advancePastDelimiter = true) noexcept</code></pre>
+<p>一直前进到（但不越过）某个元素；找到时返回 true</p>
+<ul><li>参数 <code>value</code>：要找的目标元素值。</li><li>参数 <code>advancePastDelimiter</code>：true 表示把目标元素本身也消费掉；false 表示停在它前面。</li><li>返回：找到并完成前进返回 true；整条剩余数据里都没有该元素时返回 false 且游标不动。</li><li>说明：会跨段搜索，O(剩余长度)；典型用法是跳到下一个分隔符。 未找到时不会消费任何数据，便于上层处理“分隔符缺失”的分支。</li></ul>
+<h4 id="sequencereadertrypeek方法"><code>SequenceReader::TryPeek</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryPeek(T&amp; value) const noexcept</code></pre>
+<p>查看下一个元素但不消费。</p>
+<ul><li>参数 <code>value</code>：输出参数：读到的元素；失败时不修改。</li><li>返回：当前段里有可读元素时 true；当前段为空（包括已读完）时 false。</li><li>说明：只看当前段，不会为了取一个元素而跨段；O(1)。适合在分支里“先看一眼再决定怎么读”。</li></ul>
+<h4 id="sequencereadertryread方法"><code>SequenceReader::TryRead</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryRead(T&amp; value) noexcept</code></pre>
+<p>读取并消费下一个元素。</p>
+<ul><li>参数 <code>value</code>：输出参数：读到的元素；失败时不修改。</li><li>返回：读到并前进 1 个元素时为 true；当前段为空时 false。</li><li>说明：与 <code>TryPeek</code> 的区别是成功后游标前进；逐字节解析时最常用的入口，均摊 O(1)。</li></ul>
+<h4 id="sequencereadertryreadexact方法"><code>SequenceReader::TryReadExact</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadExact(SizeType count, SequenceType&amp; value) noexcept</code></pre>
+<p>读出 count 个元素（作为序列，不拷贝）</p>
+<ul><li>参数 <code>count</code>：要读取的元素个数；0 会得到空序列且游标不动。</li><li>参数 <code>value</code>：输出参数：该区间的只读视图，可能与原序列同段也可能跨段，不复制数据。</li><li>返回：剩余量足够时返回 true 并前进 ；不足时返回 false 且不消费。</li><li>说明：适合“先框出一个头部再慢慢解析”的协议场景；视图寿命依赖底层内存。</li></ul>
+<h4 id="sequencereadertryreadto方法"><code>SequenceReader::TryReadTo</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadTo(Collections::Span&lt;const T&gt;&amp; value, T delimiter, bool advancePastDelimiter = true) noexcept</code></pre>
+<p>读到分隔符为止（分隔符本身可选是否吃掉）；要求分隔符在当前段内</p>
+<ul><li>参数 <code>value</code>：输出参数：分隔符之前的内容，是指向当前段的视图（不拷贝，可能为空）。</li><li>参数 <code>delimiter</code>：目标分隔符，单元素。</li><li>参数 <code>advancePastDelimiter</code>：true 表示连分隔符一起消费；false 表示停在分隔符前面，下次还会读到它。</li><li>返回：当前段里找到分隔符返回 true；否则返回 false 且游标不动（即使后续段里存在也不会跨段继续找）。</li><li>说明：只搜当前段，比跨段版本便宜；适合“一行通常不会跨段”的协议解析。</li></ul>
+<h4 id="sequencereadertryreadto方法"><code>SequenceReader::TryReadTo</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadTo(SequenceType&amp; value, T delimiter, bool advancePastDelimiter = true) noexcept</code></pre>
+<p>同上，但允许跨段（结果是序列而不是 Span）</p>
+<ul><li>参数 <code>value</code>：输出参数：从当前位置到分隔符之间的序列视图，可跨多段，不拷贝。</li><li>参数 <code>delimiter</code>：目标分隔符，单元素。</li><li>参数 <code>advancePastDelimiter</code>：true 连分隔符一起消费；false 停在分隔符之前。</li><li>返回：整条剩余数据里找到分隔符返回 true；否则返回 false 且游标不动。</li><li>说明：跨段搜索，O(剩余长度)；结果类型是序列，因此需要自己遍历或铺平后才能当作连续内存用。</li></ul>
+<h4 id="sequencereadertryreadto方法"><code>SequenceReader::TryReadTo</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadTo(Collections::Span&lt;const T&gt;&amp; value, Collections::Span&lt;const T&gt; delimiter, bool advancePastDelimiter = true) noexcept</code></pre>
+<p>读到"元素串"分隔符为止（例如 "\r\n"）；要求分隔符在当前段内</p>
+<ul><li>参数 <code>value</code>：输出参数：分隔符之前的内容，指向当前段的视图（不拷贝）。</li><li>参数 <code>delimiter</code>：多元素分隔符（如回车换行两个字节）；为空时特殊处理：直接把当前段剩余部分交出并返回 true，不消费任何数据。</li><li>参数 <code>advancePastDelimiter</code>：true 连整个分隔符一起消费；false 停在分隔符起点之前。</li><li>返回：当前段内找到完整分隔符返回 true；当前段短于分隔符或未匹配返回 false，游标不动。</li><li>说明：朴素匹配，最坏 O(段长 × 分隔符长)；不跨段，分隔符被段边界切开时匹配不到。 典型用途是按 CRLF 切分文本行。</li></ul>
+<h4 id="sequencereadertryreadbigendian方法"><code>SequenceReader::TryReadBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBigEndian(Int16&amp; value) noexcept</code></pre>
+<p>按大端（网络序）读取 16 位有符号整数，成功则前进 2 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 2 字节时保持不变。</li><li>返回：成功返回 true；剩余数据不足 2 个字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadbigendian方法"><code>SequenceReader::TryReadBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBigEndian(UInt16&amp; value) noexcept</code></pre>
+<p>按大端读取 16 位无符号整数，成功则前进 2 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 2 字节时保持不变。</li><li>返回：成功返回 true；不足 2 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadbigendian方法"><code>SequenceReader::TryReadBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBigEndian(Int32&amp; value) noexcept</code></pre>
+<p>按大端读取 32 位有符号整数，成功则前进 4 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 4 字节时保持不变。</li><li>返回：成功返回 true；不足 4 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadbigendian方法"><code>SequenceReader::TryReadBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBigEndian(UInt32&amp; value) noexcept</code></pre>
+<p>按大端读取 32 位无符号整数，成功则前进 4 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 4 字节时保持不变。</li><li>返回：成功返回 true；不足 4 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadbigendian方法"><code>SequenceReader::TryReadBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBigEndian(Int64&amp; value) noexcept</code></pre>
+<p>按大端读取 64 位有符号整数，成功则前进 8 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 8 字节时保持不变。</li><li>返回：成功返回 true；不足 8 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadbigendian方法"><code>SequenceReader::TryReadBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBigEndian(UInt64&amp; value) noexcept</code></pre>
+<p>按大端读取 64 位无符号整数，成功则前进 8 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 8 字节时保持不变。</li><li>返回：成功返回 true；不足 8 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadlittleendian方法"><code>SequenceReader::TryReadLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadLittleEndian(Int16&amp; value) noexcept</code></pre>
+<p>按小端读取 16 位有符号整数，成功则前进 2 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 2 字节时保持不变。</li><li>返回：成功返回 true；不足 2 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadlittleendian方法"><code>SequenceReader::TryReadLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadLittleEndian(UInt16&amp; value) noexcept</code></pre>
+<p>按小端读取 16 位无符号整数，成功则前进 2 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 2 字节时保持不变。</li><li>返回：成功返回 true；不足 2 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadlittleendian方法"><code>SequenceReader::TryReadLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadLittleEndian(Int32&amp; value) noexcept</code></pre>
+<p>按小端读取 32 位有符号整数，成功则前进 4 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 4 字节时保持不变。</li><li>返回：成功返回 true；不足 4 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadlittleendian方法"><code>SequenceReader::TryReadLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadLittleEndian(UInt32&amp; value) noexcept</code></pre>
+<p>按小端读取 32 位无符号整数，成功则前进 4 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 4 字节时保持不变。</li><li>返回：成功返回 true；不足 4 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadlittleendian方法"><code>SequenceReader::TryReadLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadLittleEndian(Int64&amp; value) noexcept</code></pre>
+<p>按小端读取 64 位有符号整数，成功则前进 8 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 8 字节时保持不变。</li><li>返回：成功返回 true；不足 8 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencereadertryreadlittleendian方法"><code>SequenceReader::TryReadLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadLittleEndian(UInt64&amp; value) noexcept</code></pre>
+<p>按小端读取 64 位无符号整数，成功则前进 8 字节。</p>
+<ul><li>参数 <code>value</code>：输出参数：读出的值；剩余不足 8 字节时保持不变。</li><li>返回：成功返回 true；不足 8 字节返回 false 且游标不动。</li></ul>
+<h4 id="sequencesegment类型"><code>SequenceSegment</code>（类型）</h4>
+<pre><code class="language-cpp">class SequenceSegment final : public ReadOnlySequenceSegment&lt;T&gt; {</code></pre>
+<p>类型 <code>SequenceSegment</code>：职责与用法见下列公开成员。</p>
+<h4 id="sequencesegmentsequencesegment方法"><code>SequenceSegment::SequenceSegment</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SequenceSegment(SizeType capacity) : storage(capacity) , used(0)</code></pre>
+<p>分配一个可容纳 capacity 个元素的段。</p>
+<ul><li>参数 <code>capacity</code>：缓冲区容量（元素个数）；0 表示不预分配，后续 <code>Append</code> 一律失败。</li><li>说明：段一创建就占满 <code>capacity * sizeof(T)</code> 内存，即使只写了一点；分段太细会浪费、太粗会拉长单段拷贝。</li></ul>
+<h4 id="sequencesegmentcapacity方法"><code>SequenceSegment::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>缓冲区总容量（元素个数）。</p>
+<ul><li>返回：构造时给定的 capacity，不会随 <code>Append</code> 改变。</li></ul>
+<h4 id="sequencesegmentused方法"><code>SequenceSegment::Used</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Used() const noexcept</code></pre>
+<p>已写入的元素个数。</p>
+<ul><li>返回：当前有效长度；<code>Memory()</code> 也只暴露这么多元素。</li></ul>
+<h4 id="sequencesegmentappend方法"><code>SequenceSegment::Append</code>（方法）</h4>
+<pre><code class="language-cpp">bool Append(Collections::Span&lt;const T&gt; data)</code></pre>
+<p>追加一段数据；放不下返回 false</p>
+<ul><li>参数 <code>data</code>：要追加的元素，允许为空（空追加直接返回 true）。</li><li>返回：容量足够并写入成功返回 true；剩余空间不足时返回 false，且既有内容不变（不做部分写入）。</li><li>说明：只追加不覆盖，用 <code>memcpy</code> 搬 <code>data.Count()</code> 个元素；追加后同步更新 <code>Memory()</code> 视图。 需要继续追加更多数据时应换新段并用 <code>ChainTo</code> 串起来。</li></ul>
+<h4 id="sequencesegmentchainto方法"><code>SequenceSegment::ChainTo</code>（方法）</h4>
+<pre><code class="language-cpp">void ChainTo(Memory::SharedPointer&lt;SequenceSegment&gt; next)</code></pre>
+<p>把下一段接上并持有它</p>
+<ul><li>参数 <code>next</code>：下一段的共享指针；传入后所有权移交给本段，传空表示把链在此截断。</li><li>说明：用 <code>SharedPointer</code> 保持强引用，因此释放头段即可递归释放整条链，无需手工 delete。 重复调用会替换原来的下一段（原链若无他人引用则被释放）。</li></ul>
+<h4 id="sequencebuilder类型"><code>SequenceBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class SequenceBuilder {</code></pre>
+<p>类型 <code>SequenceBuilder</code>：职责与用法见下列公开成员。</p>
+<h4 id="sequencebuildersegment别名"><code>SequenceBuilder::Segment</code>（别名）</h4>
+<pre><code class="language-cpp">using Segment = SequenceSegment&lt;T, Allocator&gt;</code></pre>
+<p>别名 <code>Segment</code>：等价于声明中的目标类型。</p>
+<h4 id="sequencebuildersequencebuilder方法"><code>SequenceBuilder::SequenceBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit SequenceBuilder(SizeType capacity = 256) : segmentCapacity(capacity == 0 ? 1 : capacity)</code></pre>
+<p>构造分段的写入器。</p>
+<ul><li>参数 <code>capacity</code>：每段的元素容量，默认 256；传 0 会被提升为 1，保证每次至少能写一个元素。</li><li>说明：容量决定“段数 = 总长度 / capacity”，也就决定后续遍历的开销；默认值适合几十到几百字节的报文。 构造本身不分配内存（首段在第一次 <code>Append</code> 时才创建）。</li></ul>
+<h4 id="sequencebuilderappend方法"><code>SequenceBuilder::Append</code>（方法）</h4>
+<pre><code class="language-cpp">void Append(Collections::Span&lt;const T&gt; data)</code></pre>
+<p>追加一段数据，必要时自动开新段。</p>
+<ul><li>参数 <code>data</code>：要写入的元素，可为空（空追加不分配任何段）；不要求连续内存与已有段相邻。</li><li>说明：循环填满当前段：写满就新建一段并用 <code>ChainTo</code> 接上，再继续写剩余部分。 总代价 O(数据量 + 新建段数)，数据会被拷进段内存储（本类拥有内存）。</li></ul>
+<h4 id="sequencebuilderappend方法"><code>SequenceBuilder::Append</code>（方法）</h4>
+<pre><code class="language-cpp">void Append(T value)</code></pre>
+<p>追加单个元素。</p>
+<ul><li>参数 <code>value</code>：要写入的值，按值传入后立即拷贝进段存储。</li><li>说明：单元素便捷入口，内部包成 1 个元素的 <code>Span</code>；逐字节拼接时比批量追加多一层循环开销。</li></ul>
+<h4 id="sequencebuilderappend方法"><code>SequenceBuilder::Append</code>（方法）</h4>
+<pre><code class="language-cpp">void Append(const T* data, SizeType count)</code></pre>
+<p>追加一段裸数组。</p>
+<ul><li>参数 <code>data</code>：源数组首地址；为 nullptr 且 为 0 时是空追加。</li><li>参数 <code>count</code>：元素个数（不是字节数）。</li></ul>
+<h4 id="sequencebuilderlength方法"><code>SequenceBuilder::Length</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
+<p>已写入的元素总数。</p>
+<ul><li>返回：累计值（含所有段），O(1)；与 <code>Build().Length()</code> 一致。</li></ul>
+<h4 id="sequencebuildersegmentcount方法"><code>SequenceBuilder::SegmentCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType SegmentCount() const noexcept</code></pre>
+<p>当前段数。</p>
+<ul><li>返回：沿链遍历计数，O(段数)；空 builder 为 0。用于评估分片粒度与后续遍历成本。</li></ul>
+<h4 id="sequencebuilderbuild方法"><code>SequenceBuilder::Build</code>（方法）</h4>
+<pre><code class="language-cpp">ReadOnlySequence&lt;T&gt; Build() const noexcept</code></pre>
+<p>当前内容对应的序列视图（不拷贝）</p>
+<ul><li>返回：从首段第 0 个到末段已写末尾的只读序列；空 builder 返回空序列。</li><li>说明：视图不拥有内存：本 builder 一旦析构或被继续追加导致新开段，之前取到的视图语义就可能变化， 因此应在“写完再取”，且保证 builder 活得比视图久。</li></ul>
+<h2 id="asl-buffers-variablelengthh">ASL/Buffers/VariableLength.h</h2>
+<h4 id="variablelength类型"><code>VariableLength</code>（类型）</h4>
+<pre><code class="language-cpp">class VariableLength final {</code></pre>
+<p>变长整数与定宽整数的字节级编解码（LEB128 / protobuf varint）。</p>
+<ul><li>说明：全部为静态函数、无状态、无分配：可直接用于解析热路径与栈上小缓冲。 编码结果与 protobuf 的 varint / sint32 / sint64 逐字节兼容。</li></ul>
+<h4 id="variablelengthmaximumencodedbytes字段"><code>VariableLength::MaximumEncodedBytes</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumEncodedBytes = 10</code></pre>
+<p>UInt64 用 LEB128 编码后的最大字节数：ceil(64 / 7) = 10。</p>
+<h4 id="variablelengthminimumfixedwidth字段"><code>VariableLength::MinimumFixedWidth</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MinimumFixedWidth = 1</code></pre>
+<p>定宽编解码允许的最小宽度（字节）。</p>
+<h4 id="variablelengthmaximumfixedwidth字段"><code>VariableLength::MaximumFixedWidth</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumFixedWidth = 8</code></pre>
+<p>定宽编解码允许的最大宽度（字节），等于 UInt64 的宽度。</p>
+<h4 id="variablelengthencodeunsigned方法"><code>VariableLength::EncodeUnsigned</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeUnsigned(UInt64 value, Byte* output, SizeType capacity) noexcept</code></pre>
+<p>把无符号整数编码为 LEB128（protobuf varint）字节序列。</p>
+<ul><li>参数 <code>value</code>：待编码的值。</li><li>参数 <code>output</code>：输出缓冲起点，至少要有 字节。</li><li>参数 <code>capacity</code>：输出缓冲可写字节数。</li><li>返回：写入的字节数； 为空或容量不足时返回 0，且不写入任何字节。</li><li>说明：先算出总长度再动手写，是为了保证"要么全写、要么不写"：varint 没有 自描述长度，半截编码会被解码方当成另一条更长的值，错误会一路传播。</li></ul>
+<h4 id="variablelengthgetunsignedsize方法"><code>VariableLength::GetUnsignedSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType GetUnsignedSize(UInt64 value) noexcept</code></pre>
+<p>计算无符号整数编码后占用的字节数。</p>
+<ul><li>参数 <code>value</code>：待测量的值。</li><li>返回：字节数，范围 1..10；0 也占 1 字节（编码为 <code>00</code>）。</li></ul>
+<h4 id="variablelengthtrydecodeunsigned方法"><code>VariableLength::TryDecodeUnsigned</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeUnsigned(const Byte* data, SizeType length, UInt64&amp; value, SizeType&amp; consumed) noexcept</code></pre>
+<p>解码 LEB128（protobuf varint）字节序列。</p>
+<ul><li>参数 <code>data</code>：输入起点，可为空（仅当 为 0 时合法）。</li><li>参数 <code>length</code>：输入可用字节数。</li><li>参数 <code>value</code>：成功时写入解码结果；失败时保持原值不变。</li><li>参数 <code>consumed</code>：成功时写入消耗的字节数；失败时保持原值不变。</li><li>返回：成功返回 true；数据截断、超出 64 位范围或参数非法时返回 false。</li><li>说明：失败条件（均为 false，不做任何回写）： <em> 为空； </em> 为 0（空输入连终止字节都没有）； <em> 读完 个字节仍无终止字节 —— 数据被截断； </em> 已经读到第 10 个字节却仍未终止 —— 64 位 LEB128 不可能超过 10 字节； * 第 10 个字节的低 7 位中出现 bit1..bit6 —— 原值 &gt;= 2^64，溢出。</li></ul>
+<h4 id="variablelengthencodesigned方法"><code>VariableLength::EncodeSigned</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeSigned(Int64 value, Byte* output, SizeType capacity) noexcept</code></pre>
+<p>把有符号整数按"ZigZag 再 LEB128"编码（protobuf sint32 / sint64）。</p>
+<ul><li>参数 <code>value</code>：待编码的值。</li><li>参数 <code>output</code>：输出缓冲起点。</li><li>参数 <code>capacity</code>：输出缓冲可写字节数。</li><li>返回：写入的字节数；容量不足时返回 0，且不写入任何字节。</li></ul>
+<h4 id="variablelengthtrydecodesigned方法"><code>VariableLength::TryDecodeSigned</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeSigned(const Byte* data, SizeType length, Int64&amp; value, SizeType&amp; consumed) noexcept</code></pre>
+<p>解码"ZigZag + LEB128"序列。</p>
+<ul><li>参数 <code>data</code>：输入起点。</li><li>参数 <code>length</code>：输入可用字节数。</li><li>参数 <code>value</code>：成功时写入解码结果；失败时保持原值不变。</li><li>参数 <code>consumed</code>：成功时写入消耗的字节数；失败时保持原值不变。</li><li>返回：成功返回 true；判定条件与 <code>TryDecodeUnsigned</code> 完全一致。</li></ul>
+<h4 id="variablelengthzigzagencode方法"><code>VariableLength::ZigZagEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ZigZagEncode(Int64 value) noexcept</code></pre>
+<p>把有符号整数映射为无符号整数（ZigZag）：0→0、-1→1、1→2、-2→3。</p>
+<ul><li>参数 <code>value</code>：待映射的值。</li><li>返回：映射后的无符号值。</li><li>说明：数学定义是 <code>(n &lt;&lt; 1) ^ (n &gt;&gt; 63)</code>，其中右移为算术右移（负数得全 1）。 直接这样写有两处坑：对负的有符号数左移在 C++ 里是未定义行为；有符号 右移是实现定义行为（虽然 MSVC / GCC / Clang 都是算术右移）。因此这里 先转成 UInt64 做左移（无符号移位有明确模 2^64 语义），再用 <code>value &lt; 0</code> 生成全 1 掩码代替算术右移的结果，二者逐位等价。</li></ul>
+<h4 id="variablelengthzigzagdecode方法"><code>VariableLength::ZigZagDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 ZigZagDecode(UInt64 value) noexcept</code></pre>
+<p>ZigZag 逆映射：0→0、1→-1、2→1、3→-2。</p>
+<ul><li>参数 <code>value</code>：ZigZag 编码后的无符号值。</li><li>返回：还原出的有符号值。</li><li>说明：最低位是符号位：0 表示原值非负，1 表示原值为负。右移一位得到绝对值， 负值时再按位取反（等价于 <code>-1 - (v &gt;&gt; 1)</code>）。C++20 起无符号到 有符号的转换被定义为模 2^64 映射（P0907），所以直接 static_cast 即可， 不依赖实现。</li></ul>
+<h4 id="variablelengthencodefixedbigendian方法"><code>VariableLength::EncodeFixedBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeFixedBigEndian(UInt64 value, Byte* output, SizeType width) noexcept</code></pre>
+<p>把整数按大端（网络字节序）写入固定宽度字段。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>参数 <code>output</code>：输出缓冲起点。</li><li>参数 <code>width</code>：字段宽度，必须为 1..8。</li><li>返回：写入的字节数（等于 ）；宽度非法或指针为空时返回 0。</li><li>说明：只写低 个字节，高于该宽度的高位被静默截断—— 定宽字段的语义就是"值必须已经落在字段范围内"，由调用方负责范围检查； 这里再返回一次宽度，便于调用方推进写指针。</li></ul>
+<h4 id="variablelengthencodefixedlittleendian方法"><code>VariableLength::EncodeFixedLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeFixedLittleEndian(UInt64 value, Byte* output, SizeType width) noexcept</code></pre>
+<p>把整数按小端写入固定宽度字段（x86 / ARM 原生顺序）。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>参数 <code>output</code>：输出缓冲起点。</li><li>参数 <code>width</code>：字段宽度，必须为 1..8。</li><li>返回：写入的字节数（等于 ）；宽度非法或指针为空时返回 0。</li><li>说明：逐字节移位而非 memcpy：结果与主机字节序无关，且不需要对齐， 可直接写进任意偏移的协议缓冲。</li></ul>
+<h4 id="variablelengthtrydecodefixedbigendian方法"><code>VariableLength::TryDecodeFixedBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeFixedBigEndian(const Byte* data, SizeType length, SizeType width, UInt64&amp; value) noexcept</code></pre>
+<p>从固定宽度大端字段读取整数。</p>
+<ul><li>参数 <code>data</code>：输入起点。</li><li>参数 <code>length</code>：输入可用字节数，必须不小于 。</li><li>参数 <code>width</code>：字段宽度，必须为 1..8。</li><li>参数 <code>value</code>：成功时写入结果；失败时保持原值不变。</li><li>返回：成功返回 true；宽度非法、指针为空或数据不足时返回 false。</li><li>说明：定宽字段自带长度，不存在"截断也能解一半"的歧义：字节数不够就是 数据不完整，必须整体失败，因此不做部分填充。</li></ul>
+<h4 id="variablelengthtrydecodefixedlittleendian方法"><code>VariableLength::TryDecodeFixedLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeFixedLittleEndian(const Byte* data, SizeType length, SizeType width, UInt64&amp; value) noexcept</code></pre>
+<p>从固定宽度小端字段读取整数。</p>
+<ul><li>参数 <code>data</code>：输入起点。</li><li>参数 <code>length</code>：输入可用字节数，必须不小于 。</li><li>参数 <code>width</code>：字段宽度，必须为 1..8。</li><li>参数 <code>value</code>：成功时写入结果；失败时保持原值不变。</li><li>返回：成功返回 true；宽度非法、指针为空或数据不足时返回 false。</li></ul>
+<h2 id="asl-buffers-binary-binaryprimitivesh">ASL/Buffers/Binary/BinaryPrimitives.h</h2>
+<h4 id="reversebytes方法"><code>ReverseBytes</code>（方法）</h4>
+<pre><code class="language-cpp">inline T ReverseBytes(T value) noexcept</code></pre>
+<p>按字节反转一个平凡可拷贝的标量</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="loadlittleendian方法"><code>LoadLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">inline T LoadLittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>LoadLittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="loadbigendian方法"><code>LoadBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">inline T LoadBigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>LoadBigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="storelittleendian方法"><code>StoreLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">inline void StoreLittleEndian(Byte* destination, T value) noexcept</code></pre>
+<p>执行 <code>StoreLittleEndian</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="storebigendian方法"><code>StoreBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">inline void StoreBigEndian(Byte* destination, T value) noexcept</code></pre>
+<p>执行 <code>StoreBigEndian</code> 定义的操作；具体语义见实现。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitives类型"><code>BinaryPrimitives</code>（类型）</h4>
+<pre><code class="language-cpp">class BinaryPrimitives {</code></pre>
+<p>类型 <code>BinaryPrimitives</code>：职责与用法见下列公开成员。</p>
+<h4 id="binaryprimitivesreverseendianness方法"><code>BinaryPrimitives::ReverseEndianness</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 ReverseEndianness(UInt16 value) noexcept</code></pre>
+<p>按实现定义的顺序重排当前对象的内容。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreverseendianness方法"><code>BinaryPrimitives::ReverseEndianness</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ReverseEndianness(UInt32 value) noexcept</code></pre>
+<p>按实现定义的顺序重排当前对象的内容。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreverseendianness方法"><code>BinaryPrimitives::ReverseEndianness</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ReverseEndianness(UInt64 value) noexcept</code></pre>
+<p>按实现定义的顺序重排当前对象的内容。</p>
+<ul><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadint16littleendian方法"><code>BinaryPrimitives::ReadInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static Int16 ReadInt16LittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadInt16LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaduint16littleendian方法"><code>BinaryPrimitives::ReadUInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 ReadUInt16LittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadUInt16LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadint32littleendian方法"><code>BinaryPrimitives::ReadInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 ReadInt32LittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadInt32LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaduint32littleendian方法"><code>BinaryPrimitives::ReadUInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ReadUInt32LittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadUInt32LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadint64littleendian方法"><code>BinaryPrimitives::ReadInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 ReadInt64LittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadInt64LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaduint64littleendian方法"><code>BinaryPrimitives::ReadUInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ReadUInt64LittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadUInt64LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaddoublelittleendian方法"><code>BinaryPrimitives::ReadDoubleLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static double ReadDoubleLittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadDoubleLittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadsinglelittleendian方法"><code>BinaryPrimitives::ReadSingleLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static float ReadSingleLittleEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadSingleLittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadint16bigendian方法"><code>BinaryPrimitives::ReadInt16BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static Int16 ReadInt16BigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadInt16BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaduint16bigendian方法"><code>BinaryPrimitives::ReadUInt16BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 ReadUInt16BigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadUInt16BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadint32bigendian方法"><code>BinaryPrimitives::ReadInt32BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 ReadInt32BigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadInt32BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaduint32bigendian方法"><code>BinaryPrimitives::ReadUInt32BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ReadUInt32BigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadUInt32BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadint64bigendian方法"><code>BinaryPrimitives::ReadInt64BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 ReadInt64BigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadInt64BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaduint64bigendian方法"><code>BinaryPrimitives::ReadUInt64BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ReadUInt64BigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadUInt64BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreaddoublebigendian方法"><code>BinaryPrimitives::ReadDoubleBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static double ReadDoubleBigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadDoubleBigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivesreadsinglebigendian方法"><code>BinaryPrimitives::ReadSingleBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static float ReadSingleBigEndian(const Byte* source) noexcept</code></pre>
+<p>执行 <code>ReadSingleBigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteint16littleendian方法"><code>BinaryPrimitives::WriteInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt16LittleEndian(Byte* destination, Int16 value) noexcept</code></pre>
+<p>执行 <code>WriteInt16LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteuint16littleendian方法"><code>BinaryPrimitives::WriteUInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteUInt16LittleEndian(Byte* destination, UInt16 value) noexcept</code></pre>
+<p>执行 <code>WriteUInt16LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteint32littleendian方法"><code>BinaryPrimitives::WriteInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt32LittleEndian(Byte* destination, Int32 value) noexcept</code></pre>
+<p>执行 <code>WriteInt32LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteuint32littleendian方法"><code>BinaryPrimitives::WriteUInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteUInt32LittleEndian(Byte* destination, UInt32 value) noexcept</code></pre>
+<p>执行 <code>WriteUInt32LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteint64littleendian方法"><code>BinaryPrimitives::WriteInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt64LittleEndian(Byte* destination, Int64 value) noexcept</code></pre>
+<p>执行 <code>WriteInt64LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteuint64littleendian方法"><code>BinaryPrimitives::WriteUInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteUInt64LittleEndian(Byte* destination, UInt64 value) noexcept</code></pre>
+<p>执行 <code>WriteUInt64LittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswritedoublelittleendian方法"><code>BinaryPrimitives::WriteDoubleLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteDoubleLittleEndian(Byte* destination, double value) noexcept</code></pre>
+<p>执行 <code>WriteDoubleLittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswritesinglelittleendian方法"><code>BinaryPrimitives::WriteSingleLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteSingleLittleEndian(Byte* destination, float value) noexcept</code></pre>
+<p>执行 <code>WriteSingleLittleEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteint16bigendian方法"><code>BinaryPrimitives::WriteInt16BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt16BigEndian(Byte* destination, Int16 value) noexcept</code></pre>
+<p>执行 <code>WriteInt16BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteuint16bigendian方法"><code>BinaryPrimitives::WriteUInt16BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteUInt16BigEndian(Byte* destination, UInt16 value) noexcept</code></pre>
+<p>执行 <code>WriteUInt16BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteint32bigendian方法"><code>BinaryPrimitives::WriteInt32BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt32BigEndian(Byte* destination, Int32 value) noexcept</code></pre>
+<p>执行 <code>WriteInt32BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteuint32bigendian方法"><code>BinaryPrimitives::WriteUInt32BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteUInt32BigEndian(Byte* destination, UInt32 value) noexcept</code></pre>
+<p>执行 <code>WriteUInt32BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteint64bigendian方法"><code>BinaryPrimitives::WriteInt64BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteInt64BigEndian(Byte* destination, Int64 value) noexcept</code></pre>
+<p>执行 <code>WriteInt64BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswriteuint64bigendian方法"><code>BinaryPrimitives::WriteUInt64BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteUInt64BigEndian(Byte* destination, UInt64 value) noexcept</code></pre>
+<p>执行 <code>WriteUInt64BigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswritedoublebigendian方法"><code>BinaryPrimitives::WriteDoubleBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteDoubleBigEndian(Byte* destination, double value) noexcept</code></pre>
+<p>执行 <code>WriteDoubleBigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitiveswritesinglebigendian方法"><code>BinaryPrimitives::WriteSingleBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static void WriteSingleBigEndian(Byte* destination, float value) noexcept</code></pre>
+<p>执行 <code>WriteSingleBigEndian</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="binaryprimitivestryreadint16littleendian方法"><code>BinaryPrimitives::TryReadInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadInt16LittleEndian(Collections::Span&lt;const Byte&gt; source, Int16&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadInt16LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreaduint16littleendian方法"><code>BinaryPrimitives::TryReadUInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadUInt16LittleEndian(Collections::Span&lt;const Byte&gt; source, UInt16&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadUInt16LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreadint32littleendian方法"><code>BinaryPrimitives::TryReadInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadInt32LittleEndian(Collections::Span&lt;const Byte&gt; source, Int32&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadInt32LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreaduint32littleendian方法"><code>BinaryPrimitives::TryReadUInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadUInt32LittleEndian(Collections::Span&lt;const Byte&gt; source, UInt32&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadUInt32LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreadint64littleendian方法"><code>BinaryPrimitives::TryReadInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadInt64LittleEndian(Collections::Span&lt;const Byte&gt; source, Int64&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadInt64LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreaduint64littleendian方法"><code>BinaryPrimitives::TryReadUInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadUInt64LittleEndian(Collections::Span&lt;const Byte&gt; source, UInt64&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadUInt64LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreaddoublelittleendian方法"><code>BinaryPrimitives::TryReadDoubleLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadDoubleLittleEndian(Collections::Span&lt;const Byte&gt; source, double&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadDoubleLittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreadint32bigendian方法"><code>BinaryPrimitives::TryReadInt32BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadInt32BigEndian(Collections::Span&lt;const Byte&gt; source, Int32&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadInt32BigEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreadint64bigendian方法"><code>BinaryPrimitives::TryReadInt64BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadInt64BigEndian(Collections::Span&lt;const Byte&gt; source, Int64&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadInt64BigEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestryreaddoublebigendian方法"><code>BinaryPrimitives::TryReadDoubleBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadDoubleBigEndian(Collections::Span&lt;const Byte&gt; source, double&amp; value) noexcept</code></pre>
+<p>函数 <code>TryReadDoubleBigEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteint16littleendian方法"><code>BinaryPrimitives::TryWriteInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteInt16LittleEndian(Collections::Span&lt;Byte&gt; destination, Int16 value) noexcept</code></pre>
+<p>函数 <code>TryWriteInt16LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteuint16littleendian方法"><code>BinaryPrimitives::TryWriteUInt16LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteUInt16LittleEndian(Collections::Span&lt;Byte&gt; destination, UInt16 value) noexcept</code></pre>
+<p>函数 <code>TryWriteUInt16LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteint32littleendian方法"><code>BinaryPrimitives::TryWriteInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteInt32LittleEndian(Collections::Span&lt;Byte&gt; destination, Int32 value) noexcept</code></pre>
+<p>函数 <code>TryWriteInt32LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteuint32littleendian方法"><code>BinaryPrimitives::TryWriteUInt32LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteUInt32LittleEndian(Collections::Span&lt;Byte&gt; destination, UInt32 value) noexcept</code></pre>
+<p>函数 <code>TryWriteUInt32LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteint64littleendian方法"><code>BinaryPrimitives::TryWriteInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteInt64LittleEndian(Collections::Span&lt;Byte&gt; destination, Int64 value) noexcept</code></pre>
+<p>函数 <code>TryWriteInt64LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteuint64littleendian方法"><code>BinaryPrimitives::TryWriteUInt64LittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteUInt64LittleEndian(Collections::Span&lt;Byte&gt; destination, UInt64 value) noexcept</code></pre>
+<p>函数 <code>TryWriteUInt64LittleEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteint32bigendian方法"><code>BinaryPrimitives::TryWriteInt32BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteInt32BigEndian(Collections::Span&lt;Byte&gt; destination, Int32 value) noexcept</code></pre>
+<p>函数 <code>TryWriteInt32BigEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywriteint64bigendian方法"><code>BinaryPrimitives::TryWriteInt64BigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteInt64BigEndian(Collections::Span&lt;Byte&gt; destination, Int64 value) noexcept</code></pre>
+<p>函数 <code>TryWriteInt64BigEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="binaryprimitivestrywritedoublebigendian方法"><code>BinaryPrimitives::TryWriteDoubleBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryWriteDoubleBigEndian(Collections::Span&lt;Byte&gt; destination, double value) noexcept</code></pre>
+<p>函数 <code>TryWriteDoubleBigEndian</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-buffers-binary-bitstreamh">ASL/Buffers/Binary/BitStream.h</h2>
+<h4 id="bitorder类型"><code>BitOrder</code>（类型）</h4>
+<pre><code class="language-cpp">enum class BitOrder : UInt8 {</code></pre>
+<p>位序：决定一个字节内部各位被写入 / 读取的先后顺序。</p>
+<h4 id="mostsignificantfirst枚举值"><code>MostSignificantFirst</code>（枚举值）</h4>
+<pre><code class="language-cpp">MostSignificantFirst = 0</code></pre>
+<p>最高有效位优先（RFC 1951、GIF、DNS、多数网络协议）。</p>
+<h4 id="leastsignificantfirst枚举值"><code>LeastSignificantFirst</code>（枚举值）</h4>
+<pre><code class="language-cpp">LeastSignificantFirst = 1</code></pre>
+<p>最低有效位优先（部分图像与压缩格式的 LSB-first 变体）。</p>
+<h4 id="varint类型"><code>VarInt</code>（类型）</h4>
+<pre><code class="language-cpp">struct VarInt final {</code></pre>
+<p>LEB128 变长整数与 zigzag 映射的纯函数集合。</p>
+<h4 id="varintsizeof方法"><code>VarInt::SizeOf</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SizeOf(UInt64 value) noexcept</code></pre>
+<p>无符号变长整数占用的字节数（1 到 10）。</p>
+<ul><li>参数 <code>value</code>：待编码的值。</li><li>返回：编码后的字节数。</li></ul>
+<h4 id="varintzigzagencode方法"><code>VarInt::ZigZagEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ZigZagEncode(Int64 value) noexcept</code></pre>
+<p>把有符号整数映射为无符号整数（小数值映射到小码位）。</p>
+<ul><li>参数 <code>value</code>：有符号输入。</li><li>返回：zigzag 编码结果。</li></ul>
+<h4 id="varintzigzagdecode方法"><code>VarInt::ZigZagDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 ZigZagDecode(UInt64 value) noexcept</code></pre>
+<p>zigzag 解码，与 <code>ZigZagEncode</code> 互逆。</p>
+<ul><li>参数 <code>value</code>：zigzag 编码值。</li><li>返回：原始有符号整数。</li></ul>
+<h4 id="bitwriter类型"><code>BitWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class BitWriter final {</code></pre>
+<p>按位写入字节序列。未满一个字节的位暂存到对齐或取结果时补零。</p>
+<h4 id="bitwriterbitwriter方法"><code>BitWriter::BitWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BitWriter(BitOrder bitOrder = BitOrder::MostSignificantFirst) noexcept : destination(nullptr) , order(bitOrder) , pending(0) , pendingCount(0) , baseCount(0) , totalBits(0)</code></pre>
+<p>构造一个使用内部缓冲的写入器。</p>
+<ul><li>参数 <code>bitOrder</code>：位序，默认 MSB 优先。</li></ul>
+<h4 id="bitwriterbitwriter方法"><code>BitWriter::BitWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BitWriter(Collections::List&lt;Byte&gt;&amp; target, BitOrder bitOrder = BitOrder::MostSignificantFirst) noexcept : destination(&amp;target) , order(bitOrder) , pending(0) , pendingCount(0) , baseCount(target.Count()) , totalBits(0)</code></pre>
+<p>构造一个追加写入外部列表的写入器（列表原有内容不受影响）。</p>
+<ul><li>参数 <code>target</code>：目标字节列表，必须比写入器存活更久。</li><li>参数 <code>bitOrder</code>：位序，默认 MSB 优先。</li></ul>
+<h4 id="bitwriterbitwriter方法"><code>BitWriter::BitWriter</code>（方法）</h4>
+<pre><code class="language-cpp">BitWriter(const BitWriter&amp;)</code></pre>
+<p>构造 <code>BitWriter</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const BitWriter&amp;</code>。</li></ul>
+<h4 id="bitwriteroperator方法"><code>BitWriter::operator</code>（方法）</h4>
+<pre><code class="language-cpp">BitWriter&amp; operator=(const BitWriter&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const BitWriter&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="bitwriterbitwriter方法"><code>BitWriter::BitWriter</code>（方法）</h4>
+<pre><code class="language-cpp">BitWriter(BitWriter&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>BitWriter</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>BitWriter&amp;&amp;</code>。</li></ul>
+<h4 id="bitwriteroperator方法"><code>BitWriter::operator</code>（方法）</h4>
+<pre><code class="language-cpp">BitWriter&amp; operator=(BitWriter&amp;&amp;) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>BitWriter&amp;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="bitwriterbitwriter方法"><code>BitWriter::~BitWriter</code>（方法）</h4>
+<pre><code class="language-cpp">~BitWriter()</code></pre>
+<p>函数 <code>~BitWriter</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="bitwriterorder方法"><code>BitWriter::Order</code>（方法）</h4>
+<pre><code class="language-cpp">BitOrder Order() const noexcept</code></pre>
+<p>位序。</p>
+<ul><li>返回：构造时指定的位序。</li></ul>
+<h4 id="bitwriterbyteswritten方法"><code>BitWriter::BytesWritten</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BytesWritten() const noexcept</code></pre>
+<p>已落盘的完整字节数（不含暂存位）。</p>
+<ul><li>返回：本写入器追加的字节数。</li></ul>
+<h4 id="bitwriterbitswritten方法"><code>BitWriter::BitsWritten</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BitsWritten() const noexcept</code></pre>
+<p>累计写入的位数，包含尚未落盘的部分。</p>
+<ul><li>返回：位数。</li></ul>
+<h4 id="bitwriterisunaligned方法"><code>BitWriter::IsUnaligned</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUnaligned() const noexcept</code></pre>
+<p>当前是否不在字节边界上。</p>
+<ul><li>返回：存在暂存位时返回 true。</li></ul>
+<h4 id="bitwriterwritebits方法"><code>BitWriter::WriteBits</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBits(UInt64 value, Int32 count)</code></pre>
+<p>写入低 位。</p>
+<ul><li>参数 <code>value</code>：取值来源，只使用最低 count 位。</li><li>参数 <code>count</code>：位宽，取值 1 到 64。</li></ul>
+<h4 id="bitwriterwritebyte方法"><code>BitWriter::WriteByte</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteByte(UInt8 value)</code></pre>
+<p>写入一个字节（8 位）。</p>
+<ul><li>参数 <code>value</code>：字节值。</li></ul>
+<h4 id="bitwriterwritebytes方法"><code>BitWriter::WriteBytes</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteBytes(const void* data, SizeType length)</code></pre>
+<p>逐字节写入一段内存。</p>
+<ul><li>参数 <code>data</code>：源数据。</li><li>参数 <code>length</code>：字节数。</li></ul>
+<h4 id="bitwriterwritevaruint方法"><code>BitWriter::WriteVarUInt</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteVarUInt(UInt64 value)</code></pre>
+<p>写入 LEB128 无符号变长整数。</p>
+<ul><li>参数 <code>value</code>：待编码值。</li></ul>
+<h4 id="bitwriterwritevarint方法"><code>BitWriter::WriteVarInt</code>（方法）</h4>
+<pre><code class="language-cpp">void WriteVarInt(Int64 value)</code></pre>
+<p>写入 zigzag + LEB128 有符号变长整数。</p>
+<ul><li>参数 <code>value</code>：有符号整数。</li></ul>
+<h4 id="bitwriteralign方法"><code>BitWriter::Align</code>（方法）</h4>
+<pre><code class="language-cpp">void Align() noexcept</code></pre>
+<p>把暂存的位补零并落盘，使位置回到字节边界。</p>
+<h4 id="bitwriterreset方法"><code>BitWriter::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空缓冲并复位计数（外部目标中已追加的字节不会被移除）。</p>
+<h4 id="bitwriterbytes方法"><code>BitWriter::Bytes</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Byte&gt;&amp; Bytes() const noexcept</code></pre>
+<p>只读访问已写入的字节（含未对齐时的部分字节补零结果之前的内容）。</p>
+<ul><li>返回：字节列表引用。</li></ul>
+<h4 id="bitwritertakebytes方法"><code>BitWriter::TakeBytes</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Byte&gt; TakeBytes()</code></pre>
+<p>取出内部缓冲（仅适用于自有缓冲的写入器，会先自动对齐）。</p>
+<ul><li>返回：字节列表。</li></ul>
+<h4 id="bitreader类型"><code>BitReader</code>（类型）</h4>
+<pre><code class="language-cpp">class BitReader final {</code></pre>
+<p>按位读取字节序列，所有读取都有失败返回而不越界。</p>
+<h4 id="bitreaderbitreader方法"><code>BitReader::BitReader</code>（方法）</h4>
+<pre><code class="language-cpp">BitReader(const void* data, SizeType length, BitOrder bitOrder = BitOrder::MostSignificantFirst) noexcept : source(static_cast&lt;const Byte*&gt;(data)) , size(data == nullptr ? 0 : length) , nextByte(0) , current(0) , available(0) , order(bitOrder) , consumedBits(0)</code></pre>
+<p>用指针与长度构造读取器。</p>
+<ul><li>参数 <code>data</code>：数据起点，可为空（此时任何读取都会失败）。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>bitOrder</code>：位序，默认 MSB 优先。</li></ul>
+<h4 id="bitreaderbitreader方法"><code>BitReader::BitReader</code>（方法）</h4>
+<pre><code class="language-cpp">explicit BitReader(Collections::Span&lt;const Byte&gt; data, BitOrder bitOrder = BitOrder::MostSignificantFirst) noexcept : source(data.Data()) , size(data.Count()) , nextByte(0) , current(0) , available(0) , order(bitOrder) , consumedBits(0)</code></pre>
+<p>用 Span 构造读取器。</p>
+<ul><li>参数 <code>data</code>：数据视图。</li><li>参数 <code>bitOrder</code>：位序，默认 MSB 优先。</li></ul>
+<h4 id="bitreaderbitreader方法"><code>BitReader::BitReader</code>（方法）</h4>
+<pre><code class="language-cpp">BitReader(const BitReader&amp;)</code></pre>
+<p>构造 <code>BitReader</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const BitReader&amp;</code>。</li></ul>
+<h4 id="bitreaderoperator方法"><code>BitReader::operator</code>（方法）</h4>
+<pre><code class="language-cpp">BitReader&amp; operator=(const BitReader&amp;)</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>const BitReader&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="bitreaderbitreader方法"><code>BitReader::BitReader</code>（方法）</h4>
+<pre><code class="language-cpp">BitReader(BitReader&amp;&amp;) noexcept</code></pre>
+<p>构造 <code>BitReader</code>：按参数初始化实例。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>BitReader&amp;&amp;</code>。</li></ul>
+<h4 id="bitreaderoperator方法"><code>BitReader::operator</code>（方法）</h4>
+<pre><code class="language-cpp">BitReader&amp; operator=(BitReader&amp;&amp;) noexcept</code></pre>
+<p>函数 <code>operator</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>arg1</code>：输入参数 <code>BitReader&amp;&amp;</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="bitreaderbitreader方法"><code>BitReader::~BitReader</code>（方法）</h4>
+<pre><code class="language-cpp">~BitReader()</code></pre>
+<p>函数 <code>~BitReader</code>：按参数完成对应操作。</p>
+<ul><li>返回：操作结果。</li></ul>
+<h4 id="bitreaderorder方法"><code>BitReader::Order</code>（方法）</h4>
+<pre><code class="language-cpp">BitOrder Order() const noexcept</code></pre>
+<p>位序。</p>
+<ul><li>返回：构造时指定的位序。</li></ul>
+<h4 id="bitreaderbitsremaining方法"><code>BitReader::BitsRemaining</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BitsRemaining() const noexcept</code></pre>
+<p>剩余可读位数（含当前字节中的未消耗位）。</p>
+<ul><li>返回：位数。</li></ul>
+<h4 id="bitreaderbitposition方法"><code>BitReader::BitPosition</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BitPosition() const noexcept</code></pre>
+<p>累计已消耗的位数。</p>
+<ul><li>返回：位数。</li></ul>
+<h4 id="bitreaderisatend方法"><code>BitReader::IsAtEnd</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsAtEnd() const noexcept</code></pre>
+<p>是否已到达末尾（没有可读位）。</p>
+<ul><li>返回：无剩余位数时返回 true。</li></ul>
+<h4 id="bitreaderisunaligned方法"><code>BitReader::IsUnaligned</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsUnaligned() const noexcept</code></pre>
+<p>当前是否不在字节边界上。</p>
+<ul><li>返回：已消费位数不是 8 的倍数时返回 true。</li></ul>
+<h4 id="bitreadertryreadbits方法"><code>BitReader::TryReadBits</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBits(Int32 count, UInt64&amp; value) noexcept</code></pre>
+<p>尝试读取 位。</p>
+<ul><li>参数 <code>count</code>：位宽，取值 1 到 64。</li><li>参数 <code>value</code>：输出值，只包含读到的位。</li><li>返回：位不足或参数越界时 false，且不消耗任何数据。</li></ul>
+<h4 id="bitreaderreadbits方法"><code>BitReader::ReadBits</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 ReadBits(Int32 count)</code></pre>
+<p>读取指定位宽，位不足时抛出 FormatException。</p>
+<ul><li>参数 <code>count</code>：位宽，取值 1 到 64。</li><li>返回：读到的值。</li></ul>
+<h4 id="bitreadertryreadbyte方法"><code>BitReader::TryReadByte</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadByte(UInt8&amp; value) noexcept</code></pre>
+<p>尝试读取一个字节。</p>
+<ul><li>参数 <code>value</code>：输出字节。</li><li>返回：位不足时 false。</li></ul>
+<h4 id="bitreaderreadbyte方法"><code>BitReader::ReadByte</code>（方法）</h4>
+<pre><code class="language-cpp">UInt8 ReadByte()</code></pre>
+<p>读取一个字节，位不足时抛出 FormatException。</p>
+<ul><li>返回：字节值。</li></ul>
+<h4 id="bitreadertryreadbytes方法"><code>BitReader::TryReadBytes</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBytes(void* destination, SizeType length) noexcept</code></pre>
+<p>尝试读取一段字节到外部缓冲。</p>
+<ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>返回：位不足时 false，此时不会写入任何字节。</li></ul>
+<h4 id="bitreadertryreadvaruint方法"><code>BitReader::TryReadVarUInt</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadVarUInt(UInt64&amp; value) noexcept</code></pre>
+<p>尝试读取 LEB128 无符号变长整数。</p>
+<ul><li>参数 <code>value</code>：输出值。</li><li>返回：位不足、编码超过 10 字节或高位移出 64 位时 false。</li></ul>
+<h4 id="bitreadertryreadvarint方法"><code>BitReader::TryReadVarInt</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadVarInt(Int64&amp; value) noexcept</code></pre>
+<p>尝试读取 zigzag + LEB128 有符号变长整数。</p>
+<ul><li>参数 <code>value</code>：输出值。</li><li>返回：失败条件同 <code>TryReadVarUInt</code>。</li></ul>
+<h4 id="bitreaderalign方法"><code>BitReader::Align</code>（方法）</h4>
+<pre><code class="language-cpp">void Align() noexcept</code></pre>
+<p>丢弃当前字节中剩余的位，回到字节边界。</p>
+<h2 id="asl-buffers-binary-bytestuffingh">ASL/Buffers/Binary/ByteStuffing.h</h2>
+<h4 id="cobs类型"><code>Cobs</code>（类型）</h4>
+<pre><code class="language-cpp">class Cobs final {</code></pre>
+<p>COBS 帧编码。</p>
+<h4 id="cobsmaximumblock字段"><code>Cobs::MaximumBlock</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MaximumBlock = 254</code></pre>
+<p>单个长度前缀能表达的最大块长。</p>
+<h4 id="cobsmaxencodedlength方法"><code>Cobs::MaxEncodedLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType MaxEncodedLength(SizeType length) noexcept</code></pre>
+<p>编码后长度的上界（真实长度可能更小）。</p>
+<ul><li>参数 <code>length</code>：原始字节数。</li><li>返回：最坏情况下的编码长度。</li></ul>
+<h4 id="cobsencode方法"><code>Cobs::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Encode(const void* data, SizeType length, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>把数据编码为不含 0x00 的字节序列，追加到 。</p>
+<ul><li>参数 <code>data</code>：原始数据起点，可为空（此时按空输入处理）。</li><li>参数 <code>length</code>：原始字节数。</li><li>参数 <code>output</code>：输出列表，追加写入。</li><li>返回：本次追加的字节数。</li></ul>
+<h4 id="cobsencode方法"><code>Cobs::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Byte&gt; Encode(const void* data, SizeType length)</code></pre>
+<p>把数据编码为不含 0x00 的字节序列。</p>
+<ul><li>参数 <code>data</code>：原始数据起点。</li><li>参数 <code>length</code>：原始字节数。</li><li>返回：编码结果。</li></ul>
+<h4 id="cobsdecode方法"><code>Cobs::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const void* data, SizeType length, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>解码 COBS 数据，追加到 ；失败时不追加任何字节。</p>
+<ul><li>参数 <code>data</code>：编码数据起点。</li><li>参数 <code>length</code>：编码字节数。</li><li>参数 <code>output</code>：输出列表，成功时追加写入。</li><li>返回：格式非法时 false。</li></ul>
+<h4 id="cobstrydecode方法"><code>Cobs::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const void* data, SizeType length, Collections::List&lt;Byte&gt;&amp; decoded)</code></pre>
+<p>解码 COBS 数据到新列表。</p>
+<ul><li>参数 <code>data</code>：编码数据起点。</li><li>参数 <code>length</code>：编码字节数。</li><li>参数 <code>decoded</code>：输出列表；失败时不修改。</li><li>返回：格式非法时 false。</li></ul>
+<h2 id="asl-buffers-binary-endianh">ASL/Buffers/Binary/Endian.h</h2>
+<h4 id="endian类型"><code>Endian</code>（类型）</h4>
+<pre><code class="language-cpp">class Endian {</code></pre>
+<p>字节序读写与转换工具（Boost.Endian 风格）</p>
+<h4 id="endianendian方法"><code>Endian::Endian</code>（方法）</h4>
+<pre><code class="language-cpp">Endian()</code></pre>
+<p>提供 <code>Endian</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianislittleendian方法"><code>Endian::IsLittleEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool IsLittleEndian() noexcept</code></pre>
+<p>主机是否为小端。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianisbigendian方法"><code>Endian::IsBigEndian</code>（方法）</h4>
+<pre><code class="language-cpp">static constexpr bool IsBigEndian() noexcept</code></pre>
+<p>主机是否为大端。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianbyteswap方法"><code>Endian::ByteSwap</code>（方法）</h4>
+<pre><code class="language-cpp">static T ByteSwap(T value) noexcept</code></pre>
+<p>反转任意平凡可拷贝标量的字节序（boost::endian_reverse）。</p>
+<ul><li>参数 <code>value</code>：待反转的值。</li><li>返回：反转后的值。</li></ul>
+<h4 id="endianloadlittle方法"><code>Endian::LoadLittle</code>（方法）</h4>
+<pre><code class="language-cpp">static T LoadLittle(const Byte* source) noexcept</code></pre>
+<p>按小端读取一个标量（调用方保证至少有 sizeof(T) 字节）。</p>
+<ul><li>参数 <code>source</code>：源缓冲区。</li><li>返回：读取到的值。</li></ul>
+<h4 id="endianloadbig方法"><code>Endian::LoadBig</code>（方法）</h4>
+<pre><code class="language-cpp">static T LoadBig(const Byte* source) noexcept</code></pre>
+<p>按大端读取一个标量（调用方保证至少有 sizeof(T) 字节）。</p>
+<ul><li>参数 <code>source</code>：源缓冲区。</li><li>返回：读取到的值。</li></ul>
+<h4 id="endianstorelittle方法"><code>Endian::StoreLittle</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreLittle(Byte* destination, T value) noexcept</code></pre>
+<p>按小端写入一个标量（调用方保证至少有 sizeof(T) 字节）。</p>
+<ul><li>参数 <code>destination</code>：目标缓冲区。</li><li>参数 <code>value</code>：待写入的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianstorebig方法"><code>Endian::StoreBig</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreBig(Byte* destination, T value) noexcept</code></pre>
+<p>按大端写入一个标量（调用方保证至少有 sizeof(T) 字节）。</p>
+<ul><li>参数 <code>destination</code>：目标缓冲区。</li><li>参数 <code>value</code>：待写入的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endiantryloadlittle方法"><code>Endian::TryLoadLittle</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryLoadLittle(Collections::Span&lt;const Byte&gt; source, T&amp; value) noexcept</code></pre>
+<p>从 Span 的小端字节读取；长度不足时返回 false 且不修改 value。</p>
+<ul><li>参数 <code>source</code>：源字节视图。</li><li>参数 <code>value</code>：读取结果。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="endiantryloadbig方法"><code>Endian::TryLoadBig</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryLoadBig(Collections::Span&lt;const Byte&gt; source, T&amp; value) noexcept</code></pre>
+<p>从 Span 的大端字节读取；长度不足时返回 false 且不修改 value。</p>
+<ul><li>参数 <code>source</code>：源字节视图。</li><li>参数 <code>value</code>：读取结果。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="endiantrystorelittle方法"><code>Endian::TryStoreLittle</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryStoreLittle(Collections::Span&lt;Byte&gt; destination, T value) noexcept</code></pre>
+<p>把标量按小端写入 Span；空间不足时返回 false。</p>
+<ul><li>参数 <code>destination</code>：目标字节视图。</li><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="endiantrystorebig方法"><code>Endian::TryStoreBig</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryStoreBig(Collections::Span&lt;Byte&gt; destination, T value) noexcept</code></pre>
+<p>把标量按大端写入 Span；空间不足时返回 false。</p>
+<ul><li>参数 <code>destination</code>：目标字节视图。</li><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="endiannativetolittle方法"><code>Endian::NativeToLittle</code>（方法）</h4>
+<pre><code class="language-cpp">static T NativeToLittle(T value) noexcept</code></pre>
+<p>主机序 → 小端表示（boost::endian native_to_little）。</p>
+<ul><li>参数 <code>value</code>：主机序的值。</li><li>返回：小端表示下的位模式。</li></ul>
+<h4 id="endianlittletonative方法"><code>Endian::LittleToNative</code>（方法）</h4>
+<pre><code class="language-cpp">static T LittleToNative(T value) noexcept</code></pre>
+<p>小端表示 → 主机序。</p>
+<ul><li>参数 <code>value</code>：小端位模式。</li><li>返回：主机序的值。</li></ul>
+<h4 id="endiannativetobig方法"><code>Endian::NativeToBig</code>（方法）</h4>
+<pre><code class="language-cpp">static T NativeToBig(T value) noexcept</code></pre>
+<p>主机序 → 大端表示（boost::endian native_to_big）。</p>
+<ul><li>参数 <code>value</code>：主机序的值。</li><li>返回：大端表示下的位模式。</li></ul>
+<h4 id="endianbigtonative方法"><code>Endian::BigToNative</code>（方法）</h4>
+<pre><code class="language-cpp">static T BigToNative(T value) noexcept</code></pre>
+<p>大端表示 → 主机序。</p>
+<ul><li>参数 <code>value</code>：大端位模式。</li><li>返回：主机序的值。</li></ul>
+<h4 id="endianloadlittle16方法"><code>Endian::LoadLittle16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 LoadLittle16(const Byte* source) noexcept</code></pre>
+<p>16 位无符号小端读取。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianloadlittle32方法"><code>Endian::LoadLittle32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 LoadLittle32(const Byte* source) noexcept</code></pre>
+<p>32 位无符号小端读取。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianloadlittle64方法"><code>Endian::LoadLittle64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 LoadLittle64(const Byte* source) noexcept</code></pre>
+<p>64 位无符号小端读取。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianloadbig16方法"><code>Endian::LoadBig16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 LoadBig16(const Byte* source) noexcept</code></pre>
+<p>16 位无符号大端读取。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianloadbig32方法"><code>Endian::LoadBig32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 LoadBig32(const Byte* source) noexcept</code></pre>
+<p>32 位无符号大端读取。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianloadbig64方法"><code>Endian::LoadBig64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 LoadBig64(const Byte* source) noexcept</code></pre>
+<p>64 位无符号大端读取。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianstorelittle16方法"><code>Endian::StoreLittle16</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreLittle16(Byte* destination, UInt16 value) noexcept</code></pre>
+<p>16 位无符号小端写入。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianstorelittle32方法"><code>Endian::StoreLittle32</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreLittle32(Byte* destination, UInt32 value) noexcept</code></pre>
+<p>32 位无符号小端写入。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianstorelittle64方法"><code>Endian::StoreLittle64</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreLittle64(Byte* destination, UInt64 value) noexcept</code></pre>
+<p>64 位无符号小端写入。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianstorebig16方法"><code>Endian::StoreBig16</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreBig16(Byte* destination, UInt16 value) noexcept</code></pre>
+<p>16 位无符号大端写入。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianstorebig32方法"><code>Endian::StoreBig32</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreBig32(Byte* destination, UInt32 value) noexcept</code></pre>
+<p>32 位无符号大端写入。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="endianstorebig64方法"><code>Endian::StoreBig64</code>（方法）</h4>
+<pre><code class="language-cpp">static void StoreBig64(Byte* destination, UInt64 value) noexcept</code></pre>
+<p>64 位无符号大端写入。</p>
+<ul><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>参数 <code>value</code>：要写入、比较或匹配的值。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-buffers-binary-primitivereaderwriterh">ASL/Buffers/Binary/PrimitiveReaderWriter.h</h2>
+<h4 id="normalizeendian方法"><code>NormalizeEndian</code>（方法）</h4>
+<pre><code class="language-cpp">inline ASL::Endian NormalizeEndian(ASL::Endian endian) noexcept</code></pre>
+<p>把外部传入的字节序归一化为 Little 或 Big。</p>
+<ul><li>参数 <code>endian</code>：外部传入的字节序。</li><li>返回：归一化后的字节序。</li><li>说明：ASL::Endian 还有 Unknown 成员。Unknown 表示"尚未确定 / 跟随主机"， 而 ASL 支持的目标机原生都是小端（HostIsLittleEndian），因此把它 归一到 Little 与"跟随主机"等价；同时让热路径里只剩两种取值， Reader / Writer 用同一归一化规则必然给出同一结果。</li></ul>
+<h4 id="loadscalar方法"><code>LoadScalar</code>（方法）</h4>
+<pre><code class="language-cpp">inline T LoadScalar(const Byte* source, ASL::Endian endian) noexcept</code></pre>
+<p>按构造时固定的字节序读取一个平凡可拷贝标量。</p>
+<ul><li>参数 <code>source</code>：源字节指针，调用方保证至少有 sizeof(T) 字节。</li><li>参数 <code>endian</code>：已归一化的字节序。</li><li>返回：按字节序还原的标量。</li><li>说明：这里不查长度：调用方每个 Try* 已先检查过 Remaining()，故可安全 memcpy。 端序分支委托 Endian 门面，它复用 BinaryPrimitives 的 LoadLittleEndian / LoadBigEndian（memcpy + 编译期字节序判断，编译器折叠成 mov / bswap）， 保证本模块与库里其它二进制代码给出逐位一致的结果。</li></ul>
+<h4 id="storescalar方法"><code>StoreScalar</code>（方法）</h4>
+<pre><code class="language-cpp">inline void StoreScalar(Byte* destination, T value, ASL::Endian endian) noexcept</code></pre>
+<p>按构造时固定的字节序写入一个平凡可拷贝标量。</p>
+<ul><li>参数 <code>destination</code>：目标字节指针，调用方保证至少有 sizeof(T) 字节。</li><li>参数 <code>value</code>：待写入的标量。</li><li>参数 <code>endian</code>：已归一化的字节序。</li><li>说明：与 LoadScalar 对称，走同一套 Store* 门面；端序在构造时归一，写端与 读端共享同一判断，避免"小端写、大端读"这类不对称错误。</li></ul>
+<h4 id="primitivereader类型"><code>PrimitiveReader</code>（类型）</h4>
+<pre><code class="language-cpp">class PrimitiveReader final {</code></pre>
+<p>带游标的只读二进制反序列化器。</p>
+<ul><li>说明：把定长整数 / 浮点、varint / ZigZag、字节块与 Span 串成一条单调前进的 字节流。每条 Try* 都遵守"全有或全无"：容量不足时返回 false，既不读越界， 也不推进游标——失败对调用方零副作用。 字节序参数类型是 ASL::Endian 枚举；注意 ASL::Buffers::Binary::Endian 是 同名的 load/store 工具类，二者不可混用。</li></ul>
+<h4 id="primitivereaderprimitivereader方法"><code>PrimitiveReader::PrimitiveReader</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PrimitiveReader(Collections::Span&lt;const Byte&gt; source, ASL::Endian endian = ASL::Endian::Little) noexcept : sourceView(source) , position(0) , endianOrder(Implementation::NormalizeEndian(endian))</code></pre>
+<p>用一段只读字节视图构造读取器，游标从 0 开始。</p>
+<ul><li>参数 <code>source</code>：源字节视图，可为空 / 空指针。</li><li>参数 <code>endian</code>：定长字段的字节序，默认小端。</li></ul>
+<h4 id="primitivereaderposition方法"><code>PrimitiveReader::Position</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Position() const noexcept</code></pre>
+<p>当前游标，即已消费的字节数。</p>
+<ul><li>返回：游标位置。</li></ul>
+<h4 id="primitivereaderremaining方法"><code>PrimitiveReader::Remaining</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Remaining() const noexcept</code></pre>
+<p>剩余可读字节数。</p>
+<ul><li>返回：剩余字节数。</li></ul>
+<h4 id="primitivereaderiscomplete方法"><code>PrimitiveReader::IsComplete</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsComplete() const noexcept</code></pre>
+<p>游标是否已到达末尾（所有字节均已消费）。</p>
+<ul><li>返回：到达末尾返回 true。</li></ul>
+<h4 id="primitivereaderreset方法"><code>PrimitiveReader::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>把游标复位到 0，字节视图与字节序保持不变。</p>
+<h4 id="primitivereadertryreaduint8方法"><code>PrimitiveReader::TryReadUInt8</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadUInt8(UInt8&amp; value) noexcept</code></pre>
+<p>读取 1 字节无符号整数；单字节不受字节序影响。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreadint8方法"><code>PrimitiveReader::TryReadInt8</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadInt8(Int8&amp; value) noexcept</code></pre>
+<p>读取 1 字节有符号整数（补码按位重新解释）。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreaduint16方法"><code>PrimitiveReader::TryReadUInt16</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadUInt16(UInt16&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 16 位无符号整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreadint16方法"><code>PrimitiveReader::TryReadInt16</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadInt16(Int16&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 16 位有符号整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li><li>说明：先读回无符号位型再 static_cast：C++20 起无符号到有符号转换为模 2^N 映射，不依赖实现。</li></ul>
+<h4 id="primitivereadertryreaduint32方法"><code>PrimitiveReader::TryReadUInt32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadUInt32(UInt32&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 32 位无符号整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreadint32方法"><code>PrimitiveReader::TryReadInt32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadInt32(Int32&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 32 位有符号整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreaduint64方法"><code>PrimitiveReader::TryReadUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadUInt64(UInt64&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 64 位无符号整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreadint64方法"><code>PrimitiveReader::TryReadInt64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadInt64(Int64&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 64 位有符号整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreadfloat32方法"><code>PrimitiveReader::TryReadFloat32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadFloat32(Float32&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 32 位浮点数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li><li>说明：浮点按 IEEE-754 位型 memcpy + 字节序反转还原，不引入 BitCast 依赖。</li></ul>
+<h4 id="primitivereadertryreadfloat64方法"><code>PrimitiveReader::TryReadFloat64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadFloat64(Float64&amp; value) noexcept</code></pre>
+<p>按构造时的字节序读取 64 位浮点数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivereadertryreadvaruint方法"><code>PrimitiveReader::TryReadVarUInt</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadVarUInt(UInt64&amp; value) noexcept</code></pre>
+<p>读取 LEB128 编码的无符号变长整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true；截断、溢出或空输入返回 false。</li><li>说明：varint 按定义与字节序无关，直接委托 VariableLength。其 TryDecodeUnsigned 保证失败时不修改 value；这里额外保证失败时游标不前进，避免半截 varint 让后续字段错位。成功时用返回的 consumed 推进游标（consumed 由编解码器 精确给出，不能想当然地按 sizeof 推进）。</li></ul>
+<h4 id="primitivereadertryreadvarint方法"><code>PrimitiveReader::TryReadVarInt</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadVarInt(Int64&amp; value) noexcept</code></pre>
+<p>读取 ZigZag + LEB128 编码的有符号变长整数。</p>
+<ul><li>参数 <code>value</code>：读取结果，失败时保持不变。</li><li>返回：成功返回 true；截断、溢出或空输入返回 false。</li><li>说明：与 TryReadVarUInt 同样的"失败零副作用"约定；解码与溢出判定由 VariableLength::TryDecodeSigned 负责。</li></ul>
+<h4 id="primitivereadertryreadbytes方法"><code>PrimitiveReader::TryReadBytes</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryReadBytes(SizeType count, Collections::Span&lt;const Byte&gt;&amp; value) noexcept</code></pre>
+<p>从当前游标切出 count 字节的只读子视图。</p>
+<ul><li>参数 <code>count</code>：要切出的字节数。</li><li>参数 <code>value</code>：成功时写入子视图。</li><li>返回：成功返回 true。</li><li>说明：返回的是视图而非拷贝，零分配。count == 0 时视为成功并返回空视图， 不要求底层 Span 有有效指针；count &gt; 0 时先校验容量，失败不推进游标。</li></ul>
+<h4 id="primitivereaderskip方法"><code>PrimitiveReader::Skip</code>（方法）</h4>
+<pre><code class="language-cpp">bool Skip(SizeType count) noexcept</code></pre>
+<p>跳过 count 字节（只推进游标，不读内容）。</p>
+<ul><li>参数 <code>count</code>：要跳过的字节数。</li><li>返回：成功返回 true。</li><li>说明：同样先检查后推进：跳过越界字节会破坏流的完整性，因此失败时游标不动。</li></ul>
+<h4 id="primitivewriter类型"><code>PrimitiveWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class PrimitiveWriter final {</code></pre>
+<p>带游标的只写二进制序列化器。</p>
+<ul><li>说明：与 PrimitiveReader 对称。每条 Try* 都"先检查后写"：容量不足时一个字节 都不写、游标不动，绝不留下半截字段让后续字节流错位。字节序在构造时固定， 用与 Reader 相同的字节序即可逐字节往返。</li></ul>
+<h4 id="primitivewriterprimitivewriter方法"><code>PrimitiveWriter::PrimitiveWriter</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PrimitiveWriter(Collections::Span&lt;Byte&gt; destination, ASL::Endian endian = ASL::Endian::Little) noexcept : destinationView(destination) , position(0) , endianOrder(Implementation::NormalizeEndian(endian))</code></pre>
+<p>用一段可写字节视图构造写入器，游标从 0 开始。</p>
+<ul><li>参数 <code>destination</code>：目标字节视图，可为空 / 空指针。</li><li>参数 <code>endian</code>：定长字段的字节序，默认小端。</li></ul>
+<h4 id="primitivewriterposition方法"><code>PrimitiveWriter::Position</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Position() const noexcept</code></pre>
+<p>当前游标，即已写入的字节数。</p>
+<ul><li>返回：游标位置。</li></ul>
+<h4 id="primitivewriterremaining方法"><code>PrimitiveWriter::Remaining</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Remaining() const noexcept</code></pre>
+<p>剩余可写字节数。</p>
+<ul><li>返回：剩余字节数。</li></ul>
+<h4 id="primitivewriterreset方法"><code>PrimitiveWriter::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>把游标复位到 0，字节视图与字节序保持不变；可复用同一缓冲重新序列化。</p>
+<h4 id="primitivewritertrywriteuint8方法"><code>PrimitiveWriter::TryWriteUInt8</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteUInt8(UInt8 value) noexcept</code></pre>
+<p>写入 1 字节无符号整数；单字节不受字节序影响。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywriteint8方法"><code>PrimitiveWriter::TryWriteInt8</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteInt8(Int8 value) noexcept</code></pre>
+<p>写入 1 字节有符号整数（按补码位型）。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywriteuint16方法"><code>PrimitiveWriter::TryWriteUInt16</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteUInt16(UInt16 value) noexcept</code></pre>
+<p>按构造时的字节序写入 16 位无符号整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywriteint16方法"><code>PrimitiveWriter::TryWriteInt16</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteInt16(Int16 value) noexcept</code></pre>
+<p>按构造时的字节序写入 16 位有符号整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywriteuint32方法"><code>PrimitiveWriter::TryWriteUInt32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteUInt32(UInt32 value) noexcept</code></pre>
+<p>按构造时的字节序写入 32 位无符号整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywriteint32方法"><code>PrimitiveWriter::TryWriteInt32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteInt32(Int32 value) noexcept</code></pre>
+<p>按构造时的字节序写入 32 位有符号整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywriteuint64方法"><code>PrimitiveWriter::TryWriteUInt64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteUInt64(UInt64 value) noexcept</code></pre>
+<p>按构造时的字节序写入 64 位无符号整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywriteint64方法"><code>PrimitiveWriter::TryWriteInt64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteInt64(Int64 value) noexcept</code></pre>
+<p>按构造时的字节序写入 64 位有符号整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywritefloat32方法"><code>PrimitiveWriter::TryWriteFloat32</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteFloat32(Float32 value) noexcept</code></pre>
+<p>按构造时的字节序写入 32 位浮点数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li><li>说明：浮点按 IEEE-754 位型 memcpy + 字节序反转写出，不引入 BitCast 依赖。</li></ul>
+<h4 id="primitivewritertrywritefloat64方法"><code>PrimitiveWriter::TryWriteFloat64</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteFloat64(Float64 value) noexcept</code></pre>
+<p>按构造时的字节序写入 64 位浮点数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="primitivewritertrywritevaruint方法"><code>PrimitiveWriter::TryWriteVarUInt</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteVarUInt(UInt64 value) noexcept</code></pre>
+<p>写入 LEB128 编码的无符号变长整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li><li>说明：varint 与字节序无关，委托 VariableLength::EncodeUnsigned。它先算出 总长度再写：容量不足时返回 0 且不写任何字节，所以这里绝不会留下 半截 varint 让后续字段错位；游标只在 written &gt; 0 时按实际写入数推进。</li></ul>
+<h4 id="primitivewritertrywritevarint方法"><code>PrimitiveWriter::TryWriteVarInt</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteVarInt(Int64 value) noexcept</code></pre>
+<p>写入 ZigZag + LEB128 编码的有符号变长整数。</p>
+<ul><li>参数 <code>value</code>：待写入的值。</li><li>返回：成功返回 true。</li><li>说明：委托 VariableLength::EncodeSigned（内部先 ZigZag 再 LEB128），任一失败均不写不推进。</li></ul>
+<h4 id="primitivewritertrywritebytes方法"><code>PrimitiveWriter::TryWriteBytes</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryWriteBytes(Collections::Span&lt;const Byte&gt; value) noexcept</code></pre>
+<p>把一段字节原样写入当前游标位置。</p>
+<ul><li>参数 <code>value</code>：源字节视图，可为空。</li><li>返回：成功返回 true。</li><li>说明：使用 memcpy 而非逐字节循环，编译器可生成向量化拷贝；count == 0 时 视为成功且不推进游标；count &gt; 0 时先校验目标容量与源指针，失败零写入。</li></ul>
+<h2 id="asl-buffers-text-base16h">ASL/Buffers/Text/Base16.h</h2>
+<h4 id="base16类型"><code>Base16</code>（类型）</h4>
+<pre><code class="language-cpp">class Base16 final {</code></pre>
+<p>Base16（十六进制）编解码。</p>
+<h4 id="base16base16方法"><code>Base16::Base16</code>（方法）</h4>
+<pre><code class="language-cpp">Base16()</code></pre>
+<p>构造 <code>Base16</code>：按参数初始化实例。</p>
+<h4 id="base16encode方法"><code>Base16::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Byte* data, SizeType length, bool uppercase = true)</code></pre>
+<p>编码为十六进制文本。</p>
+<ul><li>参数 <code>data</code>：字节起点。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>uppercase</code>：是否使用大写字母。</li><li>返回：十六进制文本。</li></ul>
+<h4 id="base16trydecode方法"><code>Base16::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(StringView text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>解码十六进制文本。</p>
+<ul><li>参数 <code>text</code>：文本（大小写不敏感）。</li><li>参数 <code>output</code>：输出字节（失败时清空）。</li><li>返回：成功时 true。</li></ul>
+<h2 id="asl-buffers-text-base32h">ASL/Buffers/Text/Base32.h</h2>
+<h4 id="base32类型"><code>Base32</code>（类型）</h4>
+<pre><code class="language-cpp">class Base32 final {</code></pre>
+<p>Base32 与 Base32Hex 编解码（RFC 4648）。</p>
+<h4 id="base32base32方法"><code>Base32::Base32</code>（方法）</h4>
+<pre><code class="language-cpp">Base32()</code></pre>
+<p>构造 <code>Base32</code>：按参数初始化实例。</p>
+<h4 id="base32encode方法"><code>Base32::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Byte* data, SizeType length)</code></pre>
+<p>编码为标准 Base32（A-Z2-7）。</p>
+<ul><li>参数 <code>data</code>：字节起点。</li><li>参数 <code>length</code>：字节数。</li><li>返回：Base32 文本（含 padding）。</li></ul>
+<h4 id="base32trydecode方法"><code>Base32::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(StringView text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>解码标准 Base32。</p>
+<ul><li>参数 <code>text</code>：Base32 文本（大小写不敏感，padding 可省略）。</li><li>参数 <code>output</code>：输出字节（失败时清空）。</li><li>返回：成功时 true。</li></ul>
+<h4 id="base32encodehex方法"><code>Base32::EncodeHex</code>（方法）</h4>
+<pre><code class="language-cpp">static String EncodeHex(const Byte* data, SizeType length)</code></pre>
+<p>编码为 Base32Hex（0-9A-V）。</p>
+<ul><li>参数 <code>data</code>：字节起点。</li><li>参数 <code>length</code>：字节数。</li><li>返回：Base32Hex 文本（含 padding）。</li></ul>
+<h4 id="base32trydecodehex方法"><code>Base32::TryDecodeHex</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeHex(StringView text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>解码 Base32Hex。</p>
+<ul><li>参数 <code>text</code>：Base32Hex 文本。</li><li>参数 <code>output</code>：输出字节（失败时清空）。</li><li>返回：成功时 true。</li></ul>
+<h2 id="asl-buffers-text-base58h">ASL/Buffers/Text/Base58.h</h2>
+<h4 id="base58alphabet字段"><code>Base58Alphabet</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr char Base58Alphabet[] = &quot;123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz&quot;</code></pre>
+<p>比特币的 Base58 字母表（不含 0 O I l）。</p>
+<h4 id="base58index方法"><code>Base58Index</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 Base58Index(char value) noexcept</code></pre>
+<p>把字符映射回 Base58 下标，-1 表示非法。</p>
+<ul><li>参数 <code>value</code>：字符。</li><li>返回：下标或 -1。</li></ul>
+<h4 id="ascii85first字段"><code>Ascii85First</code>（字段）</h4>
+<pre><code class="language-cpp">inline constexpr char Ascii85First = &#x27;!&#x27;</code></pre>
+<p>Ascii85 字母表起点字符。</p>
+<h4 id="z85index方法"><code>Z85Index</code>（方法）</h4>
+<pre><code class="language-cpp">inline Int32 Z85Index(char value) noexcept</code></pre>
+<p>把字符映射回 Z85 下标，-1 表示非法。</p>
+<ul><li>参数 <code>value</code>：字符。</li><li>返回：下标或 -1。</li></ul>
+<h4 id="base58类型"><code>Base58</code>（类型）</h4>
+<pre><code class="language-cpp">class Base58 final {</code></pre>
+<p>Base58 编解码（比特币字母表）。</p>
+<h4 id="base58encode方法"><code>Base58::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const void* data, SizeType length)</code></pre>
+<p>编码为 Base58 文本。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>length</code>：字节数。</li><li>返回：编码结果；输入为空时返回空串。</li></ul>
+<h4 id="base58trydecode方法"><code>Base58::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const String&amp; text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>把 Base58 文本解码为字节。</p>
+<ul><li>参数 <code>text</code>：Base58 文本。</li><li>参数 <code>output</code>：输出列表，成功时被替换。</li><li>返回：含非法字符时 false，且不修改输出。</li></ul>
+<h4 id="base58encodecheck方法"><code>Base58::EncodeCheck</code>（方法）</h4>
+<pre><code class="language-cpp">static String EncodeCheck(const void* data, SizeType length)</code></pre>
+<p>编码为带双 SHA-256 校验的 Base58Check 文本。</p>
+<ul><li>参数 <code>data</code>：负载起点。</li><li>参数 <code>length</code>：负载字节数。</li><li>返回：Base58Check 文本。</li></ul>
+<h4 id="base58trydecodecheck方法"><code>Base58::TryDecodeCheck</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeCheck(const String&amp; text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>解码 Base58Check 文本并校验 4 字节校验和。</p>
+<ul><li>参数 <code>text</code>：Base58Check 文本。</li><li>参数 <code>output</code>：输出负载（不含校验字节）。</li><li>返回：格式非法或校验和不符时 false，且不修改输出。</li></ul>
+<h4 id="ascii85类型"><code>Ascii85</code>（类型）</h4>
+<pre><code class="language-cpp">class Ascii85 final {</code></pre>
+<p>Ascii85（Adobe）编解码。</p>
+<h4 id="ascii85encode方法"><code>Ascii85::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const void* data, SizeType length, bool useZ = true)</code></pre>
+<p>编码为 Ascii85 文本。</p>
+<ul><li>参数 <code>data</code>：数据起点。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>useZ</code>：整组全零是否缩写为单个 'z'。</li><li>返回：编码结果。</li></ul>
+<h4 id="ascii85trydecode方法"><code>Ascii85::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const String&amp; text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>把 Ascii85 文本解码为字节。</p>
+<ul><li>参数 <code>text</code>：Ascii85 文本（不含 &lt;~ ~&gt; 包装）。</li><li>参数 <code>output</code>：输出列表。</li><li>返回：含非法字符、组长度非法或数值溢出时 false，且不修改输出。</li></ul>
+<h4 id="z85类型"><code>Z85</code>（类型）</h4>
+<pre><code class="language-cpp">class Z85 final {</code></pre>
+<p>Z85（ZeroMQ）编解码，要求输入长度为 4 的倍数。</p>
+<h4 id="z85encode方法"><code>Z85::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const void* data, SizeType length)</code></pre>
+<p>编码为 Z85 文本。</p>
+<ul><li>参数 <code>data</code>：数据起点，长度必须是 4 的倍数。</li><li>参数 <code>length</code>：字节数。</li><li>返回：编码结果；长度不是 4 的倍数时返回空串。</li></ul>
+<h4 id="z85trydecode方法"><code>Z85::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const String&amp; text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>把 Z85 文本解码为字节。</p>
+<ul><li>参数 <code>text</code>：Z85 文本，长度必须是 5 的倍数。</li><li>参数 <code>output</code>：输出列表。</li><li>返回：长度非法、含非法字符或数值溢出时 false，且不修改输出。</li></ul>
+<h2 id="asl-buffers-text-base64h">ASL/Buffers/Text/Base64.h</h2>
+<h4 id="base64类型"><code>Base64</code>（类型）</h4>
+<pre><code class="language-cpp">class Base64 final {</code></pre>
+<p>类型 <code>Base64</code>：职责与用法见下列公开成员。</p>
+<h4 id="base64getmaxencodedtoutf8length方法"><code>Base64::GetMaxEncodedToUtf8Length</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 GetMaxEncodedToUtf8Length(SizeType sourceLength) noexcept</code></pre>
+<p>获取 <code>GetMaxEncodedToUtf8Length</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>sourceLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="base64getmaxdecodedfromutf8length方法"><code>Base64::GetMaxDecodedFromUtf8Length</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 GetMaxDecodedFromUtf8Length(SizeType sourceLength) noexcept</code></pre>
+<p>获取 <code>GetMaxDecodedFromUtf8Length</code> 对应的值；只读，不改变对象状态。</p>
+<ul><li>参数 <code>sourceLength</code>：其类型与用途由方法签名决定。</li><li>返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li></ul>
+<h4 id="base64encodetoutf8方法"><code>Base64::EncodeToUtf8</code>（方法）</h4>
+<pre><code class="language-cpp">static OperationStatus EncodeToUtf8(Collections::Span&lt;const Byte&gt; source, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesConsumed, SizeType&amp; bytesWritten, bool isFinalBlock = true) noexcept</code></pre>
+<p>编码；成功时 bytesConsumed == source.Count()、Done</p>
+<h4 id="base64decodefromutf8方法"><code>Base64::DecodeFromUtf8</code>（方法）</h4>
+<pre><code class="language-cpp">static OperationStatus DecodeFromUtf8(Collections::Span&lt;const Byte&gt; source, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesConsumed, SizeType&amp; bytesWritten, bool isFinalBlock = true) noexcept</code></pre>
+<p>解码；末尾不完整的量子在 isFinalBlock = false 时留给下一块</p>
+<h4 id="base64encode方法"><code>Base64::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static void Encode(Collections::Span&lt;const Byte&gt; source, Collections::List&lt;Byte&gt;&amp; destination)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>source</code>：源对象或源数据。</li><li>参数 <code>destination</code>：目标对象或目标缓冲区。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="base64trydecode方法"><code>Base64::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(Collections::Span&lt;const Byte&gt; source, Collections::List&lt;Byte&gt;&amp; destination)</code></pre>
+<p>函数 <code>TryDecode</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-buffers-text-base64urlh">ASL/Buffers/Text/Base64Url.h</h2>
+<h4 id="base64url类型"><code>Base64Url</code>（类型）</h4>
+<pre><code class="language-cpp">class Base64Url {</code></pre>
+<p>类型 <code>Base64Url</code>：职责与用法见下列公开成员。</p>
+<h4 id="base64urlbase64url方法"><code>Base64Url::Base64Url</code>（方法）</h4>
+<pre><code class="language-cpp">Base64Url()</code></pre>
+<p>提供 <code>Base64Url</code> 相关的功能；具体语义见实现。</p>
+<ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="base64urlencode方法"><code>Base64Url::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const void* data, SizeType length)</code></pre>
+<p>编码为 URL 安全字符串（无填充）</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>参数 <code>length</code>：长度（元素个数或字节数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="base64urlencode方法"><code>Base64Url::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Collections::List&lt;Byte&gt;&amp; data)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>data</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="base64urlencode方法"><code>Base64Url::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const String&amp; text)</code></pre>
+<p>提供 <code>Encode</code> 相关的功能；具体语义见实现。</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="base64urltrydecode方法"><code>Base64Url::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(const String&amp; text, Collections::List&lt;Byte&gt;&amp; output)</code></pre>
+<p>解码；遇到非法字符返回 false</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>参数 <code>output</code>：输出缓冲；成功时被写入结果。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="base64urldecode方法"><code>Base64Url::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;Byte&gt; Decode(const String&amp; text)</code></pre>
+<p>解码失败时抛 FormatException 的便捷重载</p>
+<ul><li>参数 <code>text</code>：输入文本（UTF-8 编码）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-buffers-text-quotedprintableh">ASL/Buffers/Text/QuotedPrintable.h</h2>
+<h4 id="quotedprintableoptions类型"><code>QuotedPrintableOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct QuotedPrintableOptions final {</code></pre>
+<p>Quoted-Printable 编码选项。</p>
+<h4 id="quotedprintableoptionsmaxlinelength字段"><code>QuotedPrintableOptions::MaxLineLength</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxLineLength = 76</code></pre>
+<p>最大行宽（含软换行的 '='），最小 4。</p>
+<h4 id="quotedprintableoptionsusecrlf字段"><code>QuotedPrintableOptions::UseCrLf</code>（字段）</h4>
+<pre><code class="language-cpp">bool UseCrLf = true</code></pre>
+<p>软换行用 CRLF（false 时用 LF）。</p>
+<h4 id="quotedprintableoptionsencodelineendings字段"><code>QuotedPrintableOptions::EncodeLineEndings</code>（字段）</h4>
+<pre><code class="language-cpp">bool EncodeLineEndings = false</code></pre>
+<p>把输入中的 CR/LF 也编码成 =0D/=0A。</p>
+<h4 id="quotedprintableoptionsencodewhitespace字段"><code>QuotedPrintableOptions::EncodeWhitespace</code>（字段）</h4>
+<pre><code class="language-cpp">bool EncodeWhitespace = true</code></pre>
+<p>总是把空格/制表符编码为 =20/=09。</p>
+<h4 id="quotedprintable类型"><code>QuotedPrintable</code>（类型）</h4>
+<pre><code class="language-cpp">class QuotedPrintable final {</code></pre>
+<p>Quoted-Printable 编解码。</p>
+<h4 id="quotedprintableoptions别名"><code>QuotedPrintable::Options</code>（别名）</h4>
+<pre><code class="language-cpp">using Options = QuotedPrintableOptions</code></pre>
+<p>编码选项。</p>
+<h4 id="quotedprintableencode方法"><code>QuotedPrintable::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const Byte* data, SizeType length, const Options&amp; options = Options())</code></pre>
+<p>把字节序列编码为 Quoted-Printable 文本。</p>
+<h4 id="quotedprintableencode方法"><code>QuotedPrintable::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(StringView text, const Options&amp; options = Options())</code></pre>
+<p>把字符串（按 UTF-8 字节）编码为 Quoted-Printable 文本。</p>
+<h4 id="quotedprintabletrydecode方法"><code>QuotedPrintable::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(StringView text, Collections::List&lt;Byte&gt;&amp; output, String&amp; error)</code></pre>
+<p>解码为字节序列；失败时清空 output 并写 error。</p>
+<h4 id="quotedprintabletrydecodetostring方法"><code>QuotedPrintable::TryDecodeToString</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeToString(StringView text, String&amp; output, String&amp; error)</code></pre>
+<p>解码为字符串（可含嵌入 NUL）；失败时清空 output。</p>
+<h2 id="asl-buffers-text-utf8formatterh">ASL/Buffers/Text/Utf8Formatter.h</h2>
+<h4 id="utf8formatter类型"><code>Utf8Formatter</code>（类型）</h4>
+<pre><code class="language-cpp">class Utf8Formatter {</code></pre>
+<p>类型 <code>Utf8Formatter</code>：职责与用法见下列公开成员。</p>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(Int32 value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten, char format = &#x27;D&#x27;, Int32 minimumDigits = -1) noexcept</code></pre>
+<p>函数 <code>TryFormat</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>bytesWritten</code>：输入参数 <code>bytesWritten</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>参数 <code>minimumDigits</code>：输入参数 <code>minimumDigits</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(Int64 value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten, char format = &#x27;D&#x27;, Int32 minimumDigits = -1) noexcept</code></pre>
+<p>函数 <code>TryFormat</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>bytesWritten</code>：输入参数 <code>bytesWritten</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>参数 <code>minimumDigits</code>：输入参数 <code>minimumDigits</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(UInt32 value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten, char format = &#x27;D&#x27;, Int32 minimumDigits = -1) noexcept</code></pre>
+<p>函数 <code>TryFormat</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>bytesWritten</code>：输入参数 <code>bytesWritten</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>参数 <code>minimumDigits</code>：输入参数 <code>minimumDigits</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(UInt64 value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten, char format = &#x27;D&#x27;, Int32 minimumDigits = -1) noexcept</code></pre>
+<p>函数 <code>TryFormat</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>bytesWritten</code>：输入参数 <code>bytesWritten</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>参数 <code>minimumDigits</code>：输入参数 <code>minimumDigits</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(double value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten, char format = &#x27;G&#x27;, Int32 precision = -1) noexcept</code></pre>
+<p>函数 <code>TryFormat</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>bytesWritten</code>：输入参数 <code>bytesWritten</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>参数 <code>precision</code>：输入参数 <code>precision</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(float value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten, char format = &#x27;G&#x27;, Int32 precision = -1) noexcept</code></pre>
+<p>函数 <code>TryFormat</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>bytesWritten</code>：输入参数 <code>bytesWritten</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>参数 <code>precision</code>：输入参数 <code>precision</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(bool value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten) noexcept</code></pre>
+<p>函数 <code>TryFormat</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>destination</code>：输入参数 <code>destination</code>。</li><li>参数 <code>bytesWritten</code>：输入参数 <code>bytesWritten</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8formattertryformat方法"><code>Utf8Formatter::TryFormat</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryFormat(Collections::Span&lt;const Byte&gt; value, Collections::Span&lt;Byte&gt; destination, SizeType&amp; bytesWritten) noexcept</code></pre>
+<p>任意字节串（等价于 .NET 的 TryFormat(ReadOnlySpan&lt;char&gt;) 的字节版）</p>
+<h2 id="asl-buffers-text-utf8parserh">ASL/Buffers/Text/Utf8Parser.h</h2>
+<h4 id="utf8parser类型"><code>Utf8Parser</code>（类型）</h4>
+<pre><code class="language-cpp">class Utf8Parser {</code></pre>
+<p>类型 <code>Utf8Parser</code>：职责与用法见下列公开成员。</p>
+<h4 id="utf8parsertryparse方法"><code>Utf8Parser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(Collections::Span&lt;const Byte&gt; source, Int32&amp; value, SizeType&amp; bytesConsumed, char format = &#x27;D&#x27;) noexcept</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparse方法"><code>Utf8Parser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(Collections::Span&lt;const Byte&gt; source, Int64&amp; value, SizeType&amp; bytesConsumed, char format = &#x27;D&#x27;) noexcept</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparse方法"><code>Utf8Parser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(Collections::Span&lt;const Byte&gt; source, UInt32&amp; value, SizeType&amp; bytesConsumed, char format = &#x27;D&#x27;) noexcept</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparse方法"><code>Utf8Parser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(Collections::Span&lt;const Byte&gt; source, UInt64&amp; value, SizeType&amp; bytesConsumed, char format = &#x27;D&#x27;) noexcept</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparse方法"><code>Utf8Parser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(Collections::Span&lt;const Byte&gt; source, double&amp; value, SizeType&amp; bytesConsumed) noexcept</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparse方法"><code>Utf8Parser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(Collections::Span&lt;const Byte&gt; source, float&amp; value, SizeType&amp; bytesConsumed) noexcept</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparse方法"><code>Utf8Parser::TryParse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParse(Collections::Span&lt;const Byte&gt; source, bool&amp; value, SizeType&amp; bytesConsumed) noexcept</code></pre>
+<p>函数 <code>TryParse</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparsestatus方法"><code>Utf8Parser::TryParseStatus</code>（方法）</h4>
+<pre><code class="language-cpp">static OperationStatus TryParseStatus(Collections::Span&lt;const Byte&gt; source, Int32&amp; value, SizeType&amp; bytesConsumed, char format = &#x27;D&#x27;) noexcept</code></pre>
+<p>函数 <code>TryParseStatus</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparsestatus方法"><code>Utf8Parser::TryParseStatus</code>（方法）</h4>
+<pre><code class="language-cpp">static OperationStatus TryParseStatus(Collections::Span&lt;const Byte&gt; source, Int64&amp; value, SizeType&amp; bytesConsumed, char format = &#x27;D&#x27;) noexcept</code></pre>
+<p>函数 <code>TryParseStatus</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparsestatus方法"><code>Utf8Parser::TryParseStatus</code>（方法）</h4>
+<pre><code class="language-cpp">static OperationStatus TryParseStatus(Collections::Span&lt;const Byte&gt; source, UInt64&amp; value, SizeType&amp; bytesConsumed, char format = &#x27;D&#x27;) noexcept</code></pre>
+<p>函数 <code>TryParseStatus</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>参数 <code>format</code>：输入参数 <code>format</code>。</li><li>返回：操作结果。</li></ul>
+<h4 id="utf8parsertryparsestatus方法"><code>Utf8Parser::TryParseStatus</code>（方法）</h4>
+<pre><code class="language-cpp">static OperationStatus TryParseStatus(Collections::Span&lt;const Byte&gt; source, double&amp; value, SizeType&amp; bytesConsumed) noexcept</code></pre>
+<p>函数 <code>TryParseStatus</code>：按参数完成对应操作。</p>
+<ul><li>参数 <code>source</code>：输入参数 <code>source</code>。</li><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>bytesConsumed</code>：输入参数 <code>bytesConsumed</code>。</li><li>返回：操作结果。</li></ul></article>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
