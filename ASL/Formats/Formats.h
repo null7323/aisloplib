@@ -52,6 +52,7 @@
 #include "CueSheet.h"
 #include "Mbox.h"
 #include "YEnc.h"
+#include "Uuencode.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

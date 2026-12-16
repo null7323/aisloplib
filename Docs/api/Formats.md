@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 60 |
-| 类型 / 别名 | 200 |
-| 方法 / 函数 | 731 |
-| 字段 | 494 |
+| 头文件 | 61 |
+| 类型 / 别名 | 203 |
+| 方法 / 函数 | 735 |
+| 字段 | 500 |
 | 枚举值 | 179 |
-| 符号总数 | 1604 |
-| 已文档化 | 1604 |
+| 符号总数 | 1617 |
+| 已文档化 | 1617 |
 
 ## 头文件
 
@@ -62,6 +62,7 @@
 - `ASL/Formats/ThriftBinary.h`
 - `ASL/Formats/Toml.h`
 - `ASL/Formats/TorrentFile.h`
+- `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/YEnc.h`
@@ -12639,6 +12640,124 @@ String InfoDictionary() const
 info 字典的 bencode（用于计算 infohash 的 SHA-1 输入）。
 
 - 返回：bencode 文本。
+## ASL/Formats/Uuencode.h
+
+#### `UuFileInfo`（类型）
+
+```cpp
+struct UuFileInfo {
+```
+
+解码得到的 uuencode 文件信息。
+
+#### `UuFileInfo::Mode`（字段）
+
+```cpp
+UInt32 Mode
+```
+
+八进制权限（如 0644 = 420）。
+
+#### `UuFileInfo::FileName`（字段）
+
+```cpp
+String FileName
+```
+
+文件名。
+
+#### `UuFileInfo::Base64`（字段）
+
+```cpp
+bool Base64 = false
+```
+
+是否 begin-base64 变体。
+
+#### `UuEncodeOptions`（类型）
+
+```cpp
+struct UuEncodeOptions {
+```
+
+uuencode 编码选项。
+
+#### `UuEncodeOptions::Mode`（字段）
+
+```cpp
+UInt32 Mode = 0x1A4u
+```
+
+权限位（默认 0644）。
+
+#### `UuEncodeOptions::String`（方法）
+
+```cpp
+String FileName = String("data")
+```
+
+文件名（默认 data）。
+
+#### `UuEncodeOptions::LineBytes`（字段）
+
+```cpp
+SizeType LineBytes = 45
+```
+
+经典格式每行原始字节数，钳制到 [1, 45]；0 视为 45。
+
+#### `UuEncodeOptions::UseBase64`（字段）
+
+```cpp
+bool UseBase64 = false
+```
+
+输出 begin-base64 变体。
+
+#### `Uuencode`（类型）
+
+```cpp
+class Uuencode final {
+```
+
+uuencode 编解码器。
+
+#### `Uuencode::Encode`（方法）
+
+```cpp
+static String Encode(const void* data, SizeType length, const UuEncodeOptions& options = UuEncodeOptions())
+```
+
+编码为 uuencode 文本。
+
+- 参数 `data`：数据指针，可为空（此时长度应为 0）。
+- 参数 `length`：字节数。
+- 参数 `options`：编码选项。
+- 返回：文本；参数非法时返回空串。
+#### `Uuencode::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<Byte>& output, UuFileInfo* info = nullptr, String* error = nullptr)
+```
+
+解码 uuencode 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解码结果；失败时保持不变。
+- 参数 `info`：可选输出文件信息。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Uuencode::TryParseMode`（方法）
+
+```cpp
+static bool TryParseMode(StringView text, UInt32& mode) noexcept
+```
+
+按八进制解析权限文本。
+
+- 参数 `text`：文本。
+- 参数 `mode`：输出权限。
+- 返回：合法返回 true。
 ## ASL/Formats/VCard.h
 
 #### `VCardParameter`（类型）

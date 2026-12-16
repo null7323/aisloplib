@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### uuencode / begin-base64
+- 新增 `ASL/Formats/Uuencode.h`：经典 6 位编码（行首字节数 + 32、6 位值 + 32）、
+  `begin`/`` ` ``/`end` 结构、八进制权限与含空格文件名、行宽钳制、
+  `begin-base64` 变体（60 列 Base64 + `====`）；越界字符、截断、缺 begin/`====`
+  返回 false 且不修改输出（Round619，62 checks）。
+
 ### NotificationCenter 通知中心
 - 新增 `ASL/Gui/GuiNotificationCenter.h`：按 Id 去重更新并重置计时、`Update(nowMs)`
   按毫秒过期（0 为常驻）、MaxVisible 上限制与最旧淘汰、四角堆叠布局、

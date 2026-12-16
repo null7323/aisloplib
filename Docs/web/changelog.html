@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="uuencode---begin-base64">uuencode / begin-base64</h3>
+<ul><li>新增 <code>ASL/Formats/Uuencode.h</code>：经典 6 位编码（行首字节数 + 32、6 位值 + 32）、</li></ul>
+<p><code>begin</code>/`<code> </code> `<code>/</code>end<code> 结构、八进制权限与含空格文件名、行宽钳制、 </code>begin-base64<code> 变体（60 列 Base64 + </code>====<code>）；越界字符、截断、缺 begin/</code>====` 返回 false 且不修改输出（Round619，62 checks）。</p>
 <h3 id="notificationcenter-通知中心">NotificationCenter 通知中心</h3>
 <ul><li>新增 <code>ASL/Gui/GuiNotificationCenter.h</code>：按 Id 去重更新并重置计时、<code>Update(nowMs)</code></li></ul>
 <p>按毫秒过期（0 为常驻）、MaxVisible 上限制与最旧淘汰、四角堆叠布局、 点击 "x" 关闭/点击卡片激活、方向键与 Home/End/Enter/Delete/Escape、 级别强调色；XAML 注册 <code>NotificationCenter</code> 与 <code>MaxVisible</code>/<code>ItemWidth</code>/<code>ItemHeight</code> （Round618，96 checks）。</p>
