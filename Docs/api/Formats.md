@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 66 |
-| 类型 / 别名 | 223 |
-| 方法 / 函数 | 776 |
-| 字段 | 553 |
+| 头文件 | 67 |
+| 类型 / 别名 | 226 |
+| 方法 / 函数 | 781 |
+| 字段 | 565 |
 | 枚举值 | 179 |
-| 符号总数 | 1731 |
-| 已文档化 | 1731 |
+| 符号总数 | 1751 |
+| 已文档化 | 1751 |
 
 ## 头文件
 
@@ -51,6 +51,7 @@
 - `ASL/Formats/Nrbf.h`
 - `ASL/Formats/ObjModel.h`
 - `ASL/Formats/OggPage.h`
+- `ASL/Formats/Opml.h`
 - `ASL/Formats/Pcap.h`
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/PropertyList.h`
@@ -8939,6 +8940,176 @@ static bool Write(const OggPage& page, std::vector<UInt8>& output)
 - 参数 `page`：页内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：段表与负载一致且结构合法时返回 true。
+## ASL/Formats/Opml.h
+
+#### `OpmlOutline`（类型）
+
+```cpp
+struct OpmlOutline {
+```
+
+一条 OPML 大纲条目。
+
+#### `OpmlOutline::Text`（字段）
+
+```cpp
+String Text
+```
+
+显示文本（text 属性）。
+
+#### `OpmlOutline::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（title 属性，可空）。
+
+#### `OpmlOutline::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（rss/link/include 等）。
+
+#### `OpmlOutline::XmlUrl`（字段）
+
+```cpp
+String XmlUrl
+```
+
+订阅地址（xmlUrl）。
+
+#### `OpmlOutline::HtmlUrl`（字段）
+
+```cpp
+String HtmlUrl
+```
+
+站点地址（htmlUrl）。
+
+#### `OpmlOutline::Children`（字段）
+
+```cpp
+Collections::List<OpmlOutline> Children
+```
+
+子条目。
+
+#### `OpmlOutline::Count`（方法）
+
+```cpp
+Int32 Count() const
+```
+
+递归统计条目总数（含自身）。
+
+- 返回：条目数。
+#### `OpmlDocument`（类型）
+
+```cpp
+struct OpmlDocument {
+```
+
+一份 OPML 文档。
+
+#### `OpmlDocument::String`（方法）
+
+```cpp
+String Version = String("2.0")
+```
+
+版本（默认 2.0）。
+
+#### `OpmlDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `OpmlDocument::DateCreated`（字段）
+
+```cpp
+String DateCreated
+```
+
+创建时间（原样保留）。
+
+#### `OpmlDocument::DateModified`（字段）
+
+```cpp
+String DateModified
+```
+
+修改时间（原样保留）。
+
+#### `OpmlDocument::OwnerName`（字段）
+
+```cpp
+String OwnerName
+```
+
+所有者名称。
+
+#### `OpmlDocument::OwnerEmail`（字段）
+
+```cpp
+String OwnerEmail
+```
+
+所有者邮箱。
+
+#### `OpmlDocument::Outlines`（字段）
+
+```cpp
+Collections::List<OpmlOutline> Outlines
+```
+
+顶层条目。
+
+#### `OpmlDocument::OutlineCount`（方法）
+
+```cpp
+Int32 OutlineCount() const
+```
+
+递归统计所有条目数量。
+
+- 返回：条目数。
+#### `Opml`（类型）
+
+```cpp
+class Opml final {
+```
+
+OPML 编解码器。
+
+#### `Opml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, OpmlDocument& document, String* error = nullptr)
+```
+
+解析 OPML 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Opml::Write`（方法）
+
+```cpp
+static String Write(const OpmlDocument& document)
+```
+
+生成 OPML 文本（含 XML 声明与缩进）。
+
+- 参数 `document`：文档。
+- 返回：OPML 文本。
 ## ASL/Formats/Pcap.h
 
 #### `PcapRecord`（类型）

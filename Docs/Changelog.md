@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### OPML 大纲
+- 新增 `ASL/Formats/Opml.h`：head（title/dateCreated/dateModified/ownerName/
+  ownerEmail）、outline 递归嵌套与 text/title/type/xmlUrl/htmlUrl 属性、
+  属性名大小写不敏感（xmlurl 亦可）、递归计数与缩进写出；根元素/body 缺失与
+  XML 损坏均报错且不修改输出（Round625，53 checks）。
+
 ### GPX 轨迹文件
 - 新增 `ASL/Formats/Gpx.h`：wpt/rte/trk（多 trkseg）解析、lat/lon/ele/time/name/
   cmt/desc 保真、命名空间按本地名匹配（支持 gpx: 前缀）、坐标与海拔合法性校验、
