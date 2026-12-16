@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 59 |
-| 类型 / 别名 | 196 |
-| 方法 / 函数 | 728 |
-| 字段 | 468 |
+| 头文件 | 60 |
+| 类型 / 别名 | 200 |
+| 方法 / 函数 | 731 |
+| 字段 | 494 |
 | 枚举值 | 179 |
-| 符号总数 | 1571 |
-| 已文档化 | 1571 |
+| 符号总数 | 1604 |
+| 已文档化 | 1604 |
 
 ## 头文件
 
@@ -64,6 +64,7 @@
 - `ASL/Formats/TorrentFile.h`
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/WebVtt.h`
+- `ASL/Formats/YEnc.h`
 - `ASL/Formats/Yaml.h`
 - `Extension/Formats/Csv.h`
 - `Extension/Formats/Gorilla.h`
@@ -12924,6 +12925,286 @@ static std::string FormatTime(UInt64 milliseconds)
 
 - 参数 `milliseconds`：毫秒数。
 - 返回：时间文本。
+## ASL/Formats/YEnc.h
+
+#### `YEncFileInfo`（类型）
+
+```cpp
+struct YEncFileInfo {
+```
+
+解码得到的 yEnc 头部信息。
+
+#### `YEncFileInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+文件名（可能为空）。
+
+#### `YEncFileInfo::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+=ybegin 中的 size（整份文件的字节数）。
+
+#### `YEncFileInfo::EndSize`（字段）
+
+```cpp
+UInt64 EndSize
+```
+
+=yend 中的 size（本段字节数）；`HasEndSize` 为 false 时无意义。
+
+#### `YEncFileInfo::HasEndSize`（字段）
+
+```cpp
+bool HasEndSize = false
+```
+
+是否出现 =yend 的 size 字段。
+
+#### `YEncFileInfo::LineLength`（字段）
+
+```cpp
+SizeType LineLength = 128
+```
+
+行宽（line）。
+
+#### `YEncFileInfo::Part`（字段）
+
+```cpp
+Int32 Part
+```
+
+分段号（0 表示未分段）。
+
+#### `YEncFileInfo::Total`（字段）
+
+```cpp
+Int32 Total
+```
+
+分段总数（0 表示未分段）。
+
+#### `YEncFileInfo::HasPartRange`（字段）
+
+```cpp
+bool HasPartRange = false
+```
+
+是否出现 =ypart。
+
+#### `YEncFileInfo::PartBegin`（字段）
+
+```cpp
+UInt64 PartBegin
+```
+
+本段起始偏移（0 基，含）。
+
+#### `YEncFileInfo::PartEnd`（字段）
+
+```cpp
+UInt64 PartEnd
+```
+
+本段结束偏移（0 基，不含）。
+
+#### `YEncFileInfo::HasCrc32`（字段）
+
+```cpp
+bool HasCrc32 = false
+```
+
+是否出现 crc32。
+
+#### `YEncFileInfo::Crc32`（字段）
+
+```cpp
+UInt32 Crc32
+```
+
+整份文件的 CRC-32。
+
+#### `YEncFileInfo::HasPartCrc32`（字段）
+
+```cpp
+bool HasPartCrc32 = false
+```
+
+是否出现 pcrc32。
+
+#### `YEncFileInfo::PartCrc32`（字段）
+
+```cpp
+UInt32 PartCrc32
+```
+
+本段的 CRC-32。
+
+#### `YEncDecodeOptions`（类型）
+
+```cpp
+struct YEncDecodeOptions {
+```
+
+yEnc 解码选项。
+
+#### `YEncDecodeOptions::VerifyChecksums`（字段）
+
+```cpp
+bool VerifyChecksums = true
+```
+
+校验 crc32 / pcrc32（默认开启）。
+
+#### `YEncDecodeOptions::AllowMissingEnd`（字段）
+
+```cpp
+bool AllowMissingEnd = false
+```
+
+缺少 =yend 时仍接受数据（默认关闭）。
+
+#### `YEncEncodeOptions`（类型）
+
+```cpp
+struct YEncEncodeOptions {
+```
+
+yEnc 编码选项。
+
+#### `YEncEncodeOptions::LineLength`（字段）
+
+```cpp
+SizeType LineLength = 128
+```
+
+正文列宽；非 0 时钳制到 [16, 4096]，0 表示 128。
+
+#### `YEncEncodeOptions::Name`（字段）
+
+```cpp
+String Name
+```
+
+文件名；为空时不写 name=。
+
+#### `YEncEncodeOptions::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+整份文件字节数；0 表示取本次数据的长度。
+
+#### `YEncEncodeOptions::Part`（字段）
+
+```cpp
+Int32 Part
+```
+
+分段号（0 表示不分段）。
+
+#### `YEncEncodeOptions::Total`（字段）
+
+```cpp
+Int32 Total
+```
+
+分段总数。
+
+#### `YEncEncodeOptions::WritePartRange`（字段）
+
+```cpp
+bool WritePartRange = false
+```
+
+写出 =ypart 行。
+
+#### `YEncEncodeOptions::PartBegin`（字段）
+
+```cpp
+UInt64 PartBegin
+```
+
+本段起始偏移（0 基）。
+
+#### `YEncEncodeOptions::PartEnd`（字段）
+
+```cpp
+UInt64 PartEnd
+```
+
+本段结束偏移（0 基，不含）。
+
+#### `YEncEncodeOptions::WriteCrc32`（字段）
+
+```cpp
+bool WriteCrc32 = true
+```
+
+写出整份文件的 crc32。
+
+#### `YEncEncodeOptions::WritePartCrc32`（字段）
+
+```cpp
+bool WritePartCrc32 = false
+```
+
+写出本段的 pcrc32。
+
+#### `YEnc`（类型）
+
+```cpp
+class YEnc final {
+```
+
+yEnc 编解码器。
+
+#### `YEnc::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<Byte>& output, YEncFileInfo* info = nullptr, const YEncDecodeOptions& options = YEncDecodeOptions(), String* error = nullptr)
+```
+
+解码 yEnc 文本。
+
+- 参数 `text`：输入文本（可含 =ybegin 之前的无关行）。
+- 参数 `output`：解码结果；失败时保持不变。
+- 参数 `info`：可选输出头部信息。
+- 参数 `options`：解码选项。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `YEnc::Encode`（方法）
+
+```cpp
+static bool Encode(const void* data, SizeType length, const YEncEncodeOptions& options, String& output)
+```
+
+编码为 yEnc 文本。
+
+- 参数 `data`：数据指针，可为空（此时长度应为 0）。
+- 参数 `length`：字节数。
+- 参数 `options`：编码选项。
+- 参数 `output`：输出文本。
+- 返回：编码成功返回 true。
+#### `YEnc::Crc32`（方法）
+
+```cpp
+static UInt32 Crc32(const void* data, SizeType length)
+```
+
+CRC-32/ISO-HDLC（与 yEnc 的 crc32 字段一致）。
+
+- 参数 `data`：数据指针，可为空。
+- 参数 `length`：字节数。
+- 返回：32 位校验值。
 ## ASL/Formats/Yaml.h
 
 #### `YamlDocument`（类型）

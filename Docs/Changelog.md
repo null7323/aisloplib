@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### yEnc 编解码
+- 新增 `ASL/Formats/YEnc.h`：`=ybegin`/`=ypart`/`=yend` 头尾解析、关键字符
+  （NUL/LF/CR/`=`）转义解码、列宽换行、分段 part/total 与 pcrc32/crc32 校验、
+  头部前后的无关文本容忍；校验失败或 size 不符时返回 false 且不修改输出
+  （Round617，82 checks）。
+
 ### KanbanBoard 看板
 - 新增 `ASL/Gui/GuiKanbanBoard.h`：多列卡片数据结构、按 Id 查找、选中钳制与
   方向键/Home/End/Page 导航、Enter 激活、跨列与同列移动（同列下移自动补偿）、
