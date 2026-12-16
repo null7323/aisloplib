@@ -28,6 +28,7 @@
 #include "DeltaEncoding.h"
 #include "RansCoder.h"
 #include "Lz4Block.h"
+#include "Lzf.h"
 #include "RangeCoder.h"
 #include "ReedSolomon.h"
 #include "StreamVByte.h"

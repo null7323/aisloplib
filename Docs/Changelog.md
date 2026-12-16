@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### LZF 块压缩
+- 新增 `ASL/Compression/Lzf.h`：liblzf 兼容流格式（<32 为文字段，否则为
+  长度码 + 距离的回引用）、13 位窗口与 264 字节最长匹配、16 位哈希贪心匹配、
+  解压严格校验截断/越界回引用/期望长度（Round627，43 checks）。
+
 ### XBEL 书签
 - 新增 `ASL/Formats/Xbel.h`：bookmark/folder/separator 三类节点、href/id/
   added/modified/folded 属性、title/desc 子元素、文件夹递归嵌套、未知元素忽略、

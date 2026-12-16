@@ -14,7 +14,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/CodeDom` | 18 | 代码模型、表达式编译与 UI 标记文档 |
 | `ASL/Collections` | 109 | List/Dictionary/HashSet/Tree 等容器与视图 |
 | `ASL/ComponentModel` | 6 | 属性描述符、类型转换与组件容器 |
-| `ASL/Compression` | 24 | Deflate/LZ/Huffman/Reed-Solomon 等压缩与纠错 |
+| `ASL/Compression` | 25 | Deflate/LZ/Huffman/Reed-Solomon/LZF 等压缩与纠错 |
 | `ASL/Configuration` | 4 | 配置项、环境覆盖与分层读取 |
 | `ASL/Core` | 28 | 类型定义、Delegate、异常、TypeToken 等基础设施 |
 | `ASL/Cryptography` | 39 | 哈希、HMAC、对称/非对称、X.509 与 TLS 原语 |

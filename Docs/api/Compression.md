@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 24 |
-| 类型 / 别名 | 50 |
-| 方法 / 函数 | 241 |
-| 字段 | 49 |
+| 头文件 | 25 |
+| 类型 / 别名 | 51 |
+| 方法 / 函数 | 243 |
+| 字段 | 53 |
 | 枚举值 | 7 |
-| 符号总数 | 347 |
-| 已文档化 | 347 |
+| 符号总数 | 354 |
+| 已文档化 | 354 |
 
 ## 头文件
 
@@ -28,6 +28,7 @@
 - `ASL/Compression/HuffmanCoding.h`
 - `ASL/Compression/IntegerCodecs.h`
 - `ASL/Compression/Lz4Block.h`
+- `ASL/Compression/Lzf.h`
 - `ASL/Compression/Lzss.h`
 - `ASL/Compression/LzwCompression.h`
 - `ASL/Compression/RangeCoder.h`
@@ -2489,6 +2490,73 @@ static bool Decompress(const UInt8* data, SizeType size, SizeType originalSize, 
 - 参数 `size`：块字节数。
 - 参数 `originalSize`：原始字节数。
 - 参数 `output`：输出（会清空并调整内容）。
+- 返回：成功返回 true。
+## ASL/Compression/Lzf.h
+
+#### `Lzf`（类型）
+
+```cpp
+class Lzf final {
+```
+
+LZF 块压缩器。
+
+#### `Lzf::MaxOffset`（字段）
+
+```cpp
+static constexpr SizeType MaxOffset = 8192
+```
+
+窗口大小（最大回引用距离）。
+
+#### `Lzf::MaxMatch`（字段）
+
+```cpp
+static constexpr SizeType MaxMatch = 264
+```
+
+单次匹配最大长度。
+
+#### `Lzf::MinMatch`（字段）
+
+```cpp
+static constexpr SizeType MinMatch = 3
+```
+
+最小可编码匹配长度。
+
+#### `Lzf::HashSize`（字段）
+
+```cpp
+static constexpr SizeType HashSize = 1u << 16
+```
+
+哈希表槽位数量。
+
+#### `Lzf::Compress`（方法）
+
+```cpp
+static bool Compress(const void* data, SizeType length, Collections::List<Byte>& output)
+```
+
+压缩数据。
+
+- 参数 `data`：输入指针（可为空，长度须为 0）。
+- 参数 `length`：输入字节数。
+- 参数 `output`：输出缓冲（会先清空）。
+- 返回：成功返回 true。
+#### `Lzf::Decompress`（方法）
+
+```cpp
+static bool Decompress(const void* data, SizeType length, SizeType expectedLength, Collections::List<Byte>& output)
+```
+
+解压数据。
+
+- 参数 `data`：压缩数据指针（可为空，长度须为 0）。
+- 参数 `length`：压缩数据字节数。
+- 参数 `expectedLength`：期望解压长度；0 表示不校验。
+- 参数 `output`：输出缓冲（会先清空）。
 - 返回：成功返回 true。
 ## ASL/Compression/Lzss.h
 

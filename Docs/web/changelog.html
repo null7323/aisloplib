@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="lzf-块压缩">LZF 块压缩</h3>
+<ul><li>新增 <code>ASL/Compression/Lzf.h</code>：liblzf 兼容流格式（&lt;32 为文字段，否则为</li></ul>
+<p>长度码 + 距离的回引用）、13 位窗口与 264 字节最长匹配、16 位哈希贪心匹配、 解压严格校验截断/越界回引用/期望长度（Round627，43 checks）。</p>
 <h3 id="xbel-书签">XBEL 书签</h3>
 <ul><li>新增 <code>ASL/Formats/Xbel.h</code>：bookmark/folder/separator 三类节点、href/id/</li></ul>
 <p>added/modified/folded 属性、title/desc 子元素、文件夹递归嵌套、未知元素忽略、 递归节点计数与书签计数、缩进写出；根元素不符或 XML 损坏均不修改输出 （Round626，53 checks）。</p>
