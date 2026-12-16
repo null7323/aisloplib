@@ -56,6 +56,7 @@
 #include "Qif.h"
 #include "Gedcom.h"
 #include "Edifact.h"
+#include "GeoJson.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

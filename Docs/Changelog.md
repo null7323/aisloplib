@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### GeoJSON 读写
+- 新增 `ASL/Formats/GeoJson.h`：FeatureCollection / 单个 Feature / 裸几何三种顶层、
+  7 种几何（含递归 GeometryCollection）、properties 与坐标原样保留、数字 id
+  文本化、坐标点计数、经纬度包围盒；结构错误均返回 false 且不修改输出
+  （Round623，102 checks）。
+
 ### EDIFACT 交换文件
 - 新增 `ASL/Formats/Edifact.h`：UNA 服务字符串建议（6 个服务字符）、段/元素/组件
   三级拆分、释放字符还原（`??`、`?+`、`?:`、`?'`）、空组件保留、CR/LF 忽略、

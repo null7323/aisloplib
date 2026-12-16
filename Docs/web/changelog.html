@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="geojson-读写">GeoJSON 读写</h3>
+<ul><li>新增 <code>ASL/Formats/GeoJson.h</code>：FeatureCollection / 单个 Feature / 裸几何三种顶层、</li></ul>
+<p>7 种几何（含递归 GeometryCollection）、properties 与坐标原样保留、数字 id 文本化、坐标点计数、经纬度包围盒；结构错误均返回 false 且不修改输出 （Round623，102 checks）。</p>
 <h3 id="edifact-交换文件">EDIFACT 交换文件</h3>
 <ul><li>新增 <code>ASL/Formats/Edifact.h</code>：UNA 服务字符串建议（6 个服务字符）、段/元素/组件</li></ul>
 <p>三级拆分、释放字符还原（<code>??</code>、<code>?+</code>、<code>?:</code>、<code>?'</code>）、空组件保留、CR/LF 忽略、 自定义分隔符读写；未终止段、空标签、UNA 不完整、空文档均报错且不修改输出 （Round622，86 checks）。</p>

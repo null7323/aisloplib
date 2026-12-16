@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 64 |
-| 类型 / 别名 | 213 |
-| 方法 / 函数 | 759 |
-| 字段 | 526 |
+| 头文件 | 65 |
+| 类型 / 别名 | 217 |
+| 方法 / 函数 | 769 |
+| 字段 | 535 |
 | 枚举值 | 179 |
-| 符号总数 | 1677 |
-| 已文档化 | 1677 |
+| 符号总数 | 1700 |
+| 已文档化 | 1700 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
 - `ASL/Formats/Gedcom.h`
+- `ASL/Formats/GeoJson.h`
 - `ASL/Formats/GlbFile.h`
 - `ASL/Formats/HarFile.h`
 - `ASL/Formats/ICalendar.h`
@@ -3815,6 +3816,222 @@ static String Unescape(StringView text)
 
 - 参数 `text`：转义文本。
 - 返回：原文。
+## ASL/Formats/GeoJson.h
+
+#### `GeoGeometry`（类型）
+
+```cpp
+struct GeoGeometry {
+```
+
+一个 GeoJSON 几何对象。
+
+#### `GeoGeometry::Type`（字段）
+
+```cpp
+String Type
+```
+
+几何类型（Point/LineString/…；空表示 null 几何）。
+
+#### `GeoGeometry::Coordinates`（字段）
+
+```cpp
+Serialization::JsonValue Coordinates
+```
+
+原始 coordinates（Point 起为坐标数组）。
+
+#### `GeoGeometry::Geometries`（字段）
+
+```cpp
+Collections::List<GeoGeometry> Geometries
+```
+
+GeometryCollection 的子几何。
+
+#### `GeoGeometry::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+是否非空几何。
+
+- 返回：Type 非空返回 true。
+#### `GeoFeature`（类型）
+
+```cpp
+struct GeoFeature {
+```
+
+一个 GeoJSON Feature。
+
+#### `GeoFeature::Id`（字段）
+
+```cpp
+String Id
+```
+
+可选 id（数字按十进制文本保存）。
+
+#### `GeoFeature::Properties`（字段）
+
+```cpp
+Serialization::JsonValue Properties
+```
+
+properties（原样保留；缺省为空对象）。
+
+#### `GeoFeature::Geometry`（字段）
+
+```cpp
+GeoGeometry Geometry
+```
+
+几何（Type 为空表示 null 几何）。
+
+#### `GeoDocument`（类型）
+
+```cpp
+struct GeoDocument {
+```
+
+GeoJSON 文档（含多个 Feature）。
+
+#### `GeoDocument::Features`（字段）
+
+```cpp
+Collections::List<GeoFeature> Features
+```
+
+要素列表。
+
+#### `GeoDocument::BoundingBox`（字段）
+
+```cpp
+Serialization::JsonValue BoundingBox
+```
+
+可选顶层 bbox。
+
+#### `GeoDocument::HasBoundingBox`（字段）
+
+```cpp
+bool HasBoundingBox = false
+```
+
+是否带 bbox。
+
+#### `GeoJson`（类型）
+
+```cpp
+class GeoJson final {
+```
+
+GeoJSON 编解码器。
+
+#### `GeoJson::IsSupportedType`（方法）
+
+```cpp
+static bool IsSupportedType(StringView type)
+```
+
+判断类型名是否为受支持的几何类型。
+
+- 参数 `type`：类型名。
+- 返回：受支持返回 true。
+#### `GeoJson::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GeoDocument& document, String* error = nullptr)
+```
+
+解析 GeoJSON 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `GeoJson::ParseFeature`（方法）
+
+```cpp
+static bool ParseFeature(const Serialization::JsonValue& value, GeoFeature& feature, String* error = nullptr)
+```
+
+解析一个 Feature 对象。
+
+- 参数 `value`：JSON 值。
+- 参数 `feature`：输出要素。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `GeoJson::ParseGeometry`（方法）
+
+```cpp
+static bool ParseGeometry(const Serialization::JsonValue& value, GeoGeometry& geometry, String* error = nullptr)
+```
+
+解析一个几何对象。
+
+- 参数 `value`：JSON 值。
+- 参数 `geometry`：输出几何。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `GeoJson::ToJson`（方法）
+
+```cpp
+static Serialization::JsonValue ToJson(const GeoDocument& document)
+```
+
+生成 JSON 值。
+
+- 参数 `document`：文档。
+- 返回：FeatureCollection 对象。
+#### `GeoJson::Write`（方法）
+
+```cpp
+static String Write(const GeoDocument& document, bool pretty = false)
+```
+
+生成文本。
+
+- 参数 `document`：文档。
+- 参数 `pretty`：是否缩进输出。
+- 返回：JSON 文本。
+#### `GeoJson::PointCount`（方法）
+
+```cpp
+static Int32 PointCount(const GeoGeometry& geometry)
+```
+
+统计几何中的坐标点数量。
+
+- 参数 `geometry`：几何。
+- 返回：点数（null 几何为 0）。
+#### `GeoJson::PointCount`（方法）
+
+```cpp
+static Int32 PointCount(const GeoDocument& document)
+```
+
+统计文档中所有坐标点数量。
+
+- 参数 `document`：文档。
+- 返回：点数。
+#### `GeoJson::ComputeBounds`（方法）
+
+```cpp
+static bool ComputeBounds(const GeoDocument& document, double& minLongitude, double& minLatitude, double& maxLongitude, double& maxLatitude)
+```
+
+计算经纬度包围盒。
+
+- 参数 `document`：文档。
+- 参数 `minLongitude`：输出最小经度。
+- 参数 `minLatitude`：输出最小纬度。
+- 参数 `maxLongitude`：输出最大经度。
+- 参数 `maxLatitude`：输出最大纬度。
+- 返回：至少有一个点返回 true。
 ## ASL/Formats/GlbFile.h
 
 #### `GlbFile`（类型）
