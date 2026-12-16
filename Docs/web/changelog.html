@@ -93,6 +93,10 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-15">2026-12-15</h2>
+<h3 id="工具弹性包装">工具弹性包装</h3>
+<ul><li>新增 <code>Extension/Agent/ToolResilience.h</code>：用 <code>Extension/Utility/RetryPolicy</code> 与</li></ul>
+<p><code>LruCache</code> 包装已注册工具，提供重试、成功结果缓存、统计与可读失败文本； 包装工具继承源 schema，可参与 ToolPrompt 生成。</p>
+<ul><li><code>Docs/Extensions.md</code> 补充 ToolResilience 用法与生命周期说明。</li></ul>
 <h3 id="工具提示词与错误可见性">工具提示词与错误可见性</h3>
 <ul><li>新增 <code>Extension/Agent/ToolPrompt.h</code>：从 <code>ToolRegistry</code> 的 schema 一次遍历生成</li></ul>
 <p>Markdown / 紧凑签名 / JSON / 名称列表，并提供 <code>RenderPrompt</code> 接入 <code>PromptBuilder</code> 的 <code>{{tools}}</code> 模板变量。</p>

@@ -129,6 +129,25 @@ ASL::Agent::UtilityTools::RegisterAll(registry);
 | `render_template` | `Extension/Text/StringTemplate` | `template`、`variables`（JSON 对象文本） |
 | `json_diff` | `Extension/Formats/JsonDiff` | `left`、`right`（JSON 文档） |
 
+### ToolResilience：重试与缓存包装
+
+```cpp
+ASL::Agent::ToolResilience::Options options;
+options.Retry.MaxAttempts = 3;
+options.Retry.InitialDelayMs = 0;
+options.CacheCapacity = 128;
+
+ASL::Agent::ToolResilience wrapper(options);
+wrapper.Wrap(registry, ASL::String("flaky_tool"), ASL::String("safe_tool"));
+```
+
+- 用 `Extension/Utility/RetryPolicy` 按指数退避重试瞬态失败；
+- 用 `Extension/Utility/LruCache` 缓存成功结果：相同实参 JSON 文本不再执行源工具；
+- 包装工具**继承源工具的 JSON Schema**，可直接出现在 `ToolPrompt` 生成的提示词里；
+- 最终失败返回 `tool failed after N attempts: ...` 可读文本（默认不缓存失败）；
+- 通过 `CacheHits()` / `CacheMisses()` / `LastAttempts()` / `LastError()` 观测；
+- 包装器持有状态（独占 `std::unique_ptr`），生命周期须覆盖工具注册表。
+
 ## 工具错误约定
 
 `UtilityTools` 的适配器对非法输入返回可读错误文本，而不是静默返回空串：

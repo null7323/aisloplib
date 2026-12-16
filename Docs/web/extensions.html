@@ -172,6 +172,15 @@ callTool(&quot;double&quot;, {n: 21});        // -&gt; {&quot;ok&quot;:true,&quo
 <tr><td><code>render_template</code></td><td><code>Extension/Text/StringTemplate</code></td><td><code>template</code>、<code>variables</code>（JSON 对象文本）</td></tr>
 <tr><td><code>json_diff</code></td><td><code>Extension/Formats/JsonDiff</code></td><td><code>left</code>、<code>right</code>（JSON 文档）</td></tr>
 </tbody></table></div>
+<h3 id="toolresilience重试与缓存包装">ToolResilience：重试与缓存包装</h3>
+<pre><code class="language-cpp">ASL::Agent::ToolResilience::Options options;
+options.Retry.MaxAttempts = 3;
+options.Retry.InitialDelayMs = 0;
+options.CacheCapacity = 128;
+
+ASL::Agent::ToolResilience wrapper(options);
+wrapper.Wrap(registry, ASL::String(&quot;flaky_tool&quot;), ASL::String(&quot;safe_tool&quot;));</code></pre>
+<ul><li>用 <code>Extension/Utility/RetryPolicy</code> 按指数退避重试瞬态失败；</li><li>用 <code>Extension/Utility/LruCache</code> 缓存成功结果：相同实参 JSON 文本不再执行源工具；</li><li>包装工具<strong>继承源工具的 JSON Schema</strong>，可直接出现在 <code>ToolPrompt</code> 生成的提示词里；</li><li>最终失败返回 <code>tool failed after N attempts: ...</code> 可读文本（默认不缓存失败）；</li><li>通过 <code>CacheHits()</code> / <code>CacheMisses()</code> / <code>LastAttempts()</code> / <code>LastError()</code> 观测；</li><li>包装器持有状态（独占 <code>std::unique_ptr</code>），生命周期须覆盖工具注册表。</li></ul>
 <h2 id="工具错误约定">工具错误约定</h2>
 <p><code>UtilityTools</code> 的适配器对非法输入返回可读错误文本，而不是静默返回空串：</p>
 <ul><li><code>mask_secret</code> 未知 <code>kind</code> → <code>unknown secret kind: ...</code></li><li><code>render_template</code> 非法 <code>variables</code> → <code>invalid variables JSON: ...</code> /</li></ul>

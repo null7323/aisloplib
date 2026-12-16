@@ -4,6 +4,12 @@
 
 ## 2026-12-15
 
+### 工具弹性包装
+- 新增 `Extension/Agent/ToolResilience.h`：用 `Extension/Utility/RetryPolicy` 与
+  `LruCache` 包装已注册工具，提供重试、成功结果缓存、统计与可读失败文本；
+  包装工具继承源 schema，可参与 ToolPrompt 生成。
+- `Docs/Extensions.md` 补充 ToolResilience 用法与生命周期说明。
+
 ### 工具提示词与错误可见性
 - 新增 `Extension/Agent/ToolPrompt.h`：从 `ToolRegistry` 的 schema 一次遍历生成
   Markdown / 紧凑签名 / JSON / 名称列表，并提供 `RenderPrompt` 接入 `PromptBuilder`

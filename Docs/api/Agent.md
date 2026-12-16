@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 25 |
-| 类型 / 别名 | 44 |
-| 方法 / 函数 | 185 |
-| 字段 | 79 |
+| 头文件 | 26 |
+| 类型 / 别名 | 46 |
+| 方法 / 函数 | 195 |
+| 字段 | 82 |
 | 枚举值 | 6 |
-| 符号总数 | 314 |
-| 已文档化 | 314 |
+| 符号总数 | 329 |
+| 已文档化 | 329 |
 
 ## 头文件
 
@@ -38,6 +38,7 @@
 - `Extension/Agent/ScriptBridge.h`
 - `Extension/Agent/ScriptTool.h`
 - `Extension/Agent/ToolPrompt.h`
+- `Extension/Agent/ToolResilience.h`
 - `Extension/Agent/UtilityTools.h`
 
 ## ASL/Agent/AgentClient.h
@@ -2929,6 +2930,139 @@ static String RenderPrompt(const ToolRegistry& registry, StringView templateText
 - 参数 `templateText`：包含 {{tools}} 的模板。
 - 参数 `compact`：true 用紧凑签名，false 用 Markdown 列表。
 - 返回：替换后的提示词。
+## Extension/Agent/ToolResilience.h
+
+#### `ToolResilience`（类型）
+
+```cpp
+class ToolResilience final {
+```
+
+为工具添加重试与缓存的包装器（不可拷贝）。
+
+#### `ToolResilience::Options`（类型）
+
+```cpp
+struct Options final {
+```
+
+包装选项。
+
+#### `ToolResilience::Options::Retry`（字段）
+
+```cpp
+Utility::RetryOptions Retry
+```
+
+重试策略；默认 3 次、不等待。
+
+#### `ToolResilience::Options::CacheCapacity`（字段）
+
+```cpp
+SizeType CacheCapacity
+```
+
+缓存条目上限；0 表示不缓存。
+
+#### `ToolResilience::Options::CacheFailures`（字段）
+
+```cpp
+bool CacheFailures = false
+```
+
+是否缓存最终失败结果（默认只缓存成功）。
+
+#### `ToolResilience::ToolResilience`（方法）
+
+```cpp
+ToolResilience() : ToolResilience(Options())
+```
+
+默认构造：使用默认重试与缓存选项。
+
+#### `ToolResilience::ToolResilience`（方法）
+
+```cpp
+explicit ToolResilience(Options options)
+```
+
+按给定选项构造包装器。
+
+- 参数 `options`：重试与缓存选项。
+#### `ToolResilience::ToolResilience`（方法）
+
+```cpp
+ToolResilience(const ToolResilience&)
+```
+
+不可拷贝构造。
+
+#### `ToolResilience::operator`（方法）
+
+```cpp
+ToolResilience& operator=(const ToolResilience&)
+```
+
+不可拷贝赋值。
+
+#### `ToolResilience::Wrap`（方法）
+
+```cpp
+bool Wrap(ToolRegistry& registry, const String& source, const String& alias, String* error = nullptr)
+```
+
+把一个已注册工具包装成新的别名工具。
+
+- 参数 `registry`：工具注册表。
+- 参数 `source`：源工具名。
+- 参数 `alias`：新工具名。
+- 参数 `error`：失败原因（可选）。
+- 返回：注册成功返回 true。
+#### `ToolResilience::CacheCount`（方法）
+
+```cpp
+SizeType CacheCount() const noexcept
+```
+
+缓存当前条目数。
+
+- 返回：条目数。
+#### `ToolResilience::CacheHits`（方法）
+
+```cpp
+UInt64 CacheHits() const noexcept
+```
+
+缓存命中次数。
+
+- 返回：命中次数。
+#### `ToolResilience::CacheMisses`（方法）
+
+```cpp
+UInt64 CacheMisses() const noexcept
+```
+
+缓存未命中次数。
+
+- 返回：未命中次数。
+#### `ToolResilience::LastAttempts`（方法）
+
+```cpp
+UInt32 LastAttempts() const noexcept
+```
+
+最近一次包装调用的实际尝试次数。
+
+- 返回：尝试次数。
+#### `ToolResilience::LastError`（方法）
+
+```cpp
+String LastError() const noexcept
+```
+
+最近一次包装调用的错误文本。
+
+- 返回：错误文本；成功时为空。
 ## Extension/Agent/UtilityTools.h
 
 #### `UtilityTools`（类型）
