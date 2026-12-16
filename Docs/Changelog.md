@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### PEM / ASCII armor 解析与生成
+- 新增 `ASL/Cryptography/Pem.h`：多块解析（允许 BEGIN 之前的前导文本）、RFC 1421
+  头部读写、`Proc-Type`/`DEK-Info` 加密判定、PGP `=CRC` 校验行与 CRC-24、
+  Base64 行宽/CRLF/校验行生成、标签合法性校验；失败时不修改输出（Round615，78 checks）。
+
 ### Mbox 邮件夹拆分与合并
 - 新增 `ASL/Formats/Mbox.h`：按行首 `From ` 分隔、头部折行合并、正文 `>From `
   还原一层、CRLF 归一化；`Join` 重新转义并以 CRLF 连接；解析失败不修改输出

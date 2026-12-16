@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 38 |
-| 类型 / 别名 | 140 |
-| 方法 / 函数 | 555 |
-| 字段 | 136 |
+| 头文件 | 39 |
+| 类型 / 别名 | 144 |
+| 方法 / 函数 | 568 |
+| 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 883 |
-| 已文档化 | 883 |
+| 符号总数 | 912 |
+| 已文档化 | 912 |
 
 ## 头文件
 
@@ -40,6 +40,7 @@
 - `ASL/Cryptography/OneTimePassword.h`
 - `ASL/Cryptography/Operations.h`
 - `ASL/Cryptography/Pbkdf2.h`
+- `ASL/Cryptography/Pem.h`
 - `ASL/Cryptography/Poly1305.h`
 - `ASL/Cryptography/Random.h`
 - `ASL/Cryptography/Rsa.h`
@@ -5701,6 +5702,272 @@ using Cryptography::Rfc2898DeriveBytes
 
 别名 `Cryptography::Rfc2898DeriveBytes`：等价于声明中的目标类型。
 
+## ASL/Cryptography/Pem.h
+
+#### `PemHeader`（类型）
+
+```cpp
+struct PemHeader {
+```
+
+一条 RFC 1421 头部（如 `Proc-Type: 4,ENCRYPTED`）。
+
+#### `PemHeader::Name`（字段）
+
+```cpp
+String Name
+```
+
+头部名（保留原始大小写）。
+
+#### `PemHeader::Value`（字段）
+
+```cpp
+String Value
+```
+
+头部值（已去掉首尾空白）。
+
+#### `PemBlock`（类型）
+
+```cpp
+class PemBlock final {
+```
+
+一个 PEM / ASCII armor 块。
+
+#### `PemBlock::Label`（字段）
+
+```cpp
+String Label
+```
+
+块标签，如 `CERTIFICATE`、`PGP MESSAGE`。
+
+#### `PemBlock::Headers`（字段）
+
+```cpp
+Collections::List<PemHeader> Headers
+```
+
+RFC 1421 头部；普通 PEM 通常为空。
+
+#### `PemBlock::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+Base64 解码后的正文。
+
+#### `PemBlock::HasChecksum`（字段）
+
+```cpp
+bool HasChecksum = false
+```
+
+块内是否带有 "=CRC" 校验行。
+
+#### `PemBlock::ChecksumValid`（字段）
+
+```cpp
+bool ChecksumValid = false
+```
+
+校验行是否与正文 CRC-24 一致（无校验行时恒为 false）。
+
+#### `PemBlock::FindHeader`（方法）
+
+```cpp
+const String* FindHeader(StringView name) const
+```
+
+按名称查找头部（ASCII 大小写不敏感）。
+
+- 参数 `name`：头部名。
+- 返回：值指针；不存在返回 nullptr。
+#### `PemBlock::HeaderValue`（方法）
+
+```cpp
+String HeaderValue(StringView name) const
+```
+
+取头部值（不存在返回空串）。
+
+- 参数 `name`：头部名。
+- 返回：头部值。
+#### `PemBlock::SetHeader`（方法）
+
+```cpp
+void SetHeader(StringView name, StringView value)
+```
+
+设置头部（存在则覆盖值，否则追加）。
+
+- 参数 `name`：头部名。
+- 参数 `value`：头部值。
+#### `PemBlock::RemoveHeader`（方法）
+
+```cpp
+bool RemoveHeader(StringView name)
+```
+
+删除指定头部。
+
+- 参数 `name`：头部名。
+- 返回：删除成功返回 true。
+#### `PemBlock::IsEncrypted`（方法）
+
+```cpp
+bool IsEncrypted() const
+```
+
+是否为加密块：`Proc-Type` 含 ENCRYPTED 或存在 `DEK-Info`。
+
+- 返回：加密返回 true。
+#### `PemBlock::EqualsIgnoreCase`（方法）
+
+```cpp
+static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
+```
+
+ASCII 大小写不敏感比较。
+
+- 参数 `left`：左文本。
+- 参数 `right`：右文本。
+- 返回：相等返回 true。
+#### `PemBlock::ContainsIgnoreCase`（方法）
+
+```cpp
+static bool ContainsIgnoreCase(StringView text, StringView pattern) noexcept
+```
+
+ASCII 大小写不敏感子串查找。
+
+- 参数 `text`：被查找文本。
+- 参数 `pattern`：模式（非空）。
+- 返回：包含返回 true。
+#### `PemOptions`（类型）
+
+```cpp
+struct PemOptions {
+```
+
+PEM 生成选项。
+
+#### `PemOptions::LineWidth`（字段）
+
+```cpp
+SizeType LineWidth = 64
+```
+
+Base64 每行字符数；0 表示不换行，非 0 时钳制到 [4, 76]。
+
+#### `PemOptions::UseCrlf`（字段）
+
+```cpp
+bool UseCrlf = false
+```
+
+使用 CRLF 换行（默认 LF）。
+
+#### `PemOptions::WriteHeaders`（字段）
+
+```cpp
+bool WriteHeaders = true
+```
+
+写出 RFC 1421 头部段。
+
+#### `PemOptions::IncludeChecksum`（字段）
+
+```cpp
+bool IncludeChecksum = false
+```
+
+在正文之后写出 PGP 风格 "=CRC" 校验行。
+
+#### `PemOptions::BlockSpacing`（字段）
+
+```cpp
+SizeType BlockSpacing
+```
+
+块之间插入的空行数（`EncodeAll` 使用）。
+
+#### `Pem`（类型）
+
+```cpp
+class Pem final {
+```
+
+PEM / ASCII armor 编解码器。
+
+#### `Pem::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, Collections::List<PemBlock>& blocks)
+```
+
+解析文本中的全部块。
+
+- 参数 `text`：输入文本，可含 BEGIN 之前的无关文本。
+- 参数 `blocks`：输出列表；解析失败时保持不变。
+- 返回：至少解析出一个块且所有块合法时返回 true。
+#### `Pem::TryParseFirst`（方法）
+
+```cpp
+static bool TryParseFirst(StringView text, PemBlock& block)
+```
+
+解析第一个块。
+
+- 参数 `text`：输入文本。
+- 参数 `block`：输出块；失败时保持不变。
+- 返回：成功返回 true。
+#### `Pem::IsValidLabel`（方法）
+
+```cpp
+static bool IsValidLabel(StringView label) noexcept
+```
+
+校验标签是否可写回文本：非空、可打印 ASCII、不含 '-'、首尾无空白。
+
+- 参数 `label`：标签。
+- 返回：合法返回 true。
+#### `Pem::Encode`（方法）
+
+```cpp
+static String Encode(const PemBlock& block, const PemOptions& options = PemOptions())
+```
+
+生成单个块的文本（末尾带一个换行）。
+
+- 参数 `block`：块。
+- 参数 `options`：生成选项。
+- 返回：PEM 文本；标签非法时返回空串。
+#### `Pem::EncodeAll`（方法）
+
+```cpp
+static String EncodeAll(const Collections::List<PemBlock>& blocks, const PemOptions& options = PemOptions())
+```
+
+生成多个块的文本。
+
+- 参数 `blocks`：块列表。
+- 参数 `options`：生成选项。
+- 返回：PEM 文本；任一标签非法时返回空串。
+#### `Pem::Crc24`（方法）
+
+```cpp
+static UInt32 Crc24(const void* data, SizeType length) noexcept
+```
+
+PGP / OpenSSL ASCII armor 使用的 CRC-24（初值 0xB704CE）。
+
+- 参数 `data`：数据指针，可为空（此时长度应为 0）。
+- 参数 `length`：字节数。
+- 返回：24 位校验值。
 ## ASL/Cryptography/Poly1305.h
 
 #### `PolyLoad32`（方法）

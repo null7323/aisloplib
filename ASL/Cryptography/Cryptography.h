@@ -43,6 +43,7 @@
 #include "Ed25519.h"
 #include "Encoding.h"
 #include "Encoding85.h"
+#include "Pem.h"
 #include "Hash.h"
 #include "Hkdf.h"
 #include "HmacDrbg.h"
