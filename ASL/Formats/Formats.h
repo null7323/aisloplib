@@ -57,6 +57,7 @@
 #include "Gedcom.h"
 #include "Edifact.h"
 #include "GeoJson.h"
+#include "Gpx.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

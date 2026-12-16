@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="gpx-轨迹文件">GPX 轨迹文件</h3>
+<ul><li>新增 <code>ASL/Formats/Gpx.h</code>：wpt/rte/trk（多 trkseg）解析、lat/lon/ele/time/name/</li></ul>
+<p>cmt/desc 保真、命名空间按本地名匹配（支持 gpx: 前缀）、坐标与海拔合法性校验、 metadata/name、写出固定 GPX 1.1 与 %.15g 数值；错误均不修改输出 （Round624，88 checks）。</p>
 <h3 id="geojson-读写">GeoJSON 读写</h3>
 <ul><li>新增 <code>ASL/Formats/GeoJson.h</code>：FeatureCollection / 单个 Feature / 裸几何三种顶层、</li></ul>
 <p>7 种几何（含递归 GeometryCollection）、properties 与坐标原样保留、数字 id 文本化、坐标点计数、经纬度包围盒；结构错误均返回 false 且不修改输出 （Round623，102 checks）。</p>

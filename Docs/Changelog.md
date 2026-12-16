@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### GPX 轨迹文件
+- 新增 `ASL/Formats/Gpx.h`：wpt/rte/trk（多 trkseg）解析、lat/lon/ele/time/name/
+  cmt/desc 保真、命名空间按本地名匹配（支持 gpx: 前缀）、坐标与海拔合法性校验、
+  metadata/name、写出固定 GPX 1.1 与 %.15g 数值；错误均不修改输出
+  （Round624，88 checks）。
+
 ### GeoJSON 读写
 - 新增 `ASL/Formats/GeoJson.h`：FeatureCollection / 单个 Feature / 裸几何三种顶层、
   7 种几何（含递归 GeometryCollection）、properties 与坐标原样保留、数字 id

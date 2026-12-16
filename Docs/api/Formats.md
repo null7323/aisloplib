@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 65 |
-| 类型 / 别名 | 217 |
-| 方法 / 函数 | 769 |
-| 字段 | 535 |
+| 头文件 | 66 |
+| 类型 / 别名 | 223 |
+| 方法 / 函数 | 776 |
+| 字段 | 553 |
 | 枚举值 | 179 |
-| 符号总数 | 1700 |
-| 已文档化 | 1700 |
+| 符号总数 | 1731 |
+| 已文档化 | 1731 |
 
 ## 头文件
 
@@ -34,6 +34,7 @@
 - `ASL/Formats/Gedcom.h`
 - `ASL/Formats/GeoJson.h`
 - `ASL/Formats/GlbFile.h`
+- `ASL/Formats/Gpx.h`
 - `ASL/Formats/HarFile.h`
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
@@ -4145,6 +4146,267 @@ static bool Write(const GlbFile& file, std::vector<UInt8>& output)
 - 参数 `file`：容器内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：JSON 与长度都合法时返回 true。
+## ASL/Formats/Gpx.h
+
+#### `GpxPoint`（类型）
+
+```cpp
+struct GpxPoint {
+```
+
+一个 GPX 点位（wpt/rtept/trkpt 共用）。
+
+#### `GpxPoint::Latitude`（字段）
+
+```cpp
+double Latitude = 0.0
+```
+
+纬度。
+
+#### `GpxPoint::Longitude`（字段）
+
+```cpp
+double Longitude = 0.0
+```
+
+经度。
+
+#### `GpxPoint::Elevation`（字段）
+
+```cpp
+double Elevation = 0.0
+```
+
+海拔（米）。
+
+#### `GpxPoint::HasElevation`（字段）
+
+```cpp
+bool HasElevation = false
+```
+
+是否带 ele。
+
+#### `GpxPoint::Time`（字段）
+
+```cpp
+String Time
+```
+
+时间（原样保留）。
+
+#### `GpxPoint::Name`（字段）
+
+```cpp
+String Name
+```
+
+名称。
+
+#### `GpxPoint::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+备注。
+
+#### `GpxPoint::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述。
+
+#### `GpxTrackSegment`（类型）
+
+```cpp
+struct GpxTrackSegment {
+```
+
+轨迹段。
+
+#### `GpxTrackSegment::Points`（字段）
+
+```cpp
+Collections::List<GpxPoint> Points
+```
+
+段内点位。
+
+#### `GpxTrack`（类型）
+
+```cpp
+struct GpxTrack {
+```
+
+轨迹（可含多段）。
+
+#### `GpxTrack::Name`（字段）
+
+```cpp
+String Name
+```
+
+名称。
+
+#### `GpxTrack::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（如 running/cycling）。
+
+#### `GpxTrack::Segments`（字段）
+
+```cpp
+Collections::List<GpxTrackSegment> Segments
+```
+
+轨迹段。
+
+#### `GpxTrack::PointCount`（方法）
+
+```cpp
+Int32 PointCount() const
+```
+
+点位总数。
+
+- 返回：所有段的点数之和。
+#### `GpxRoute`（类型）
+
+```cpp
+struct GpxRoute {
+```
+
+路线。
+
+#### `GpxRoute::Name`（字段）
+
+```cpp
+String Name
+```
+
+名称。
+
+#### `GpxRoute::Points`（字段）
+
+```cpp
+Collections::List<GpxPoint> Points
+```
+
+路线点位。
+
+#### `GpxDocument`（类型）
+
+```cpp
+struct GpxDocument {
+```
+
+一份 GPX 文档。
+
+#### `GpxDocument::String`（方法）
+
+```cpp
+String Version = String("1.1")
+```
+
+版本（默认 1.1）。
+
+#### `GpxDocument::String`（方法）
+
+```cpp
+String Creator = String("ASL")
+```
+
+生成器。
+
+#### `GpxDocument::Name`（字段）
+
+```cpp
+String Name
+```
+
+文档名称（metadata/name）。
+
+#### `GpxDocument::Waypoints`（字段）
+
+```cpp
+Collections::List<GpxPoint> Waypoints
+```
+
+独立航点。
+
+#### `GpxDocument::Routes`（字段）
+
+```cpp
+Collections::List<GpxRoute> Routes
+```
+
+路线。
+
+#### `GpxDocument::Tracks`（字段）
+
+```cpp
+Collections::List<GpxTrack> Tracks
+```
+
+轨迹。
+
+#### `GpxDocument::PointCount`（方法）
+
+```cpp
+Int32 PointCount() const
+```
+
+全部点位数量（航点 + 路线点 + 轨迹点）。
+
+- 返回：点数。
+#### `Gpx`（类型）
+
+```cpp
+class Gpx final {
+```
+
+GPX 编解码器。
+
+#### `Gpx::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GpxDocument& document, String* error = nullptr)
+```
+
+解析 GPX 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Gpx::Write`（方法）
+
+```cpp
+static String Write(const GpxDocument& document)
+```
+
+生成 GPX 文本（含 XML 声明与缩进）。
+
+- 参数 `document`：文档。
+- 返回：GPX 文本。
+#### `Gpx::TryParseCoordinate`（方法）
+
+```cpp
+static bool TryParseCoordinate(StringView text, double& value) noexcept
+```
+
+解析十进制坐标（要求整串都是数字且有限）。
+
+- 参数 `text`：文本。
+- 参数 `value`：输出值。
+- 返回：合法返回 true。
 ## ASL/Formats/HarFile.h
 
 #### `HarNameValue`（类型）
