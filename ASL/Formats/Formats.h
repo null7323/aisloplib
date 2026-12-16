@@ -62,6 +62,7 @@
 #include "Xbel.h"
 #include "Jsonl.h"
 #include "PcapNg.h"
+#include "Netstring.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

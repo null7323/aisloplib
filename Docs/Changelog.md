@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### netstring 编码
+- 新增 `ASL/Formats/Netstring.h`：`<长度>:<负载>,` 编解码、二进制安全、
+  前导零长度、连续解码（DecodeAll）与带偏移的单条读取；缺长度/冒号/逗号、
+  长度越界、尾部多余数据均报错且不修改输出（Round630，61 checks）。
+
 ### pcapng 抓包文件
 - 新增 `ASL/Formats/PcapNg.h`：SHB/IDB/EPB 三种块、大小端自动识别（写出固定小端）、
   接口 if_name/if_tsresol 选项、包时间戳与原始长度、未知块跳过、

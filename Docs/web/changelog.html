@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="netstring-编码">netstring 编码</h3>
+<ul><li>新增 <code>ASL/Formats/Netstring.h</code>：<code>&lt;长度&gt;:&lt;负载&gt;,</code> 编解码、二进制安全、</li></ul>
+<p>前导零长度、连续解码（DecodeAll）与带偏移的单条读取；缺长度/冒号/逗号、 长度越界、尾部多余数据均报错且不修改输出（Round630，61 checks）。</p>
 <h3 id="pcapng-抓包文件">pcapng 抓包文件</h3>
 <ul><li>新增 <code>ASL/Formats/PcapNg.h</code>：SHB/IDB/EPB 三种块、大小端自动识别（写出固定小端）、</li></ul>
 <p>接口 if_name/if_tsresol 选项、包时间戳与原始长度、未知块跳过、 <code>TimestampSeconds</code> 换算；块长度不一致、截断、魔数错误均不修改输出 （Round629，52 checks）。</p>

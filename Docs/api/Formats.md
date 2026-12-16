@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 70 |
-| 类型 / 别名 | 236 |
-| 方法 / 函数 | 792 |
+| 头文件 | 71 |
+| 类型 / 别名 | 237 |
+| 方法 / 函数 | 797 |
 | 字段 | 595 |
 | 枚举值 | 182 |
-| 符号总数 | 1805 |
-| 已文档化 | 1805 |
+| 符号总数 | 1811 |
+| 已文档化 | 1811 |
 
 ## 头文件
 
@@ -49,6 +49,7 @@
 - `ASL/Formats/MidiFile.h`
 - `ASL/Formats/MimeMultipart.h`
 - `ASL/Formats/Netrc.h`
+- `ASL/Formats/Netstring.h`
 - `ASL/Formats/Nrbf.h`
 - `ASL/Formats/ObjModel.h`
 - `ASL/Formats/OggPage.h`
@@ -7819,6 +7820,76 @@ String ToString() const
 生成 .netrc 文本。
 
 - 返回：文本。
+## ASL/Formats/Netstring.h
+
+#### `Netstring`（类型）
+
+```cpp
+class Netstring final {
+```
+
+netstring 编解码器。
+
+#### `Netstring::Encode`（方法）
+
+```cpp
+static bool Encode(const void* data, SizeType length, String& output)
+```
+
+编码字节序列。
+
+- 参数 `data`：数据指针（可为空，长度须为 0）。
+- 参数 `length`：字节数。
+- 参数 `output`：输出文本。
+- 返回：成功返回 true。
+#### `Netstring::Encode`（方法）
+
+```cpp
+static String Encode(StringView value)
+```
+
+编码字符串（按 UTF-8 字节数）。
+
+- 参数 `value`：文本。
+- 返回：netstring 文本；参数非法时返回空串。
+#### `Netstring::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+解码单个 netstring。
+
+- 参数 `text`：输入文本（必须恰好是一个 netstring）。
+- 参数 `output`：负载字节；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Netstring::DecodeAll`（方法）
+
+```cpp
+static bool DecodeAll(StringView text, Collections::List<Collections::List<Byte>>& items, String* error = nullptr)
+```
+
+连续解码多个 netstring。
+
+- 参数 `text`：输入文本。
+- 参数 `items`：输出负载列表；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Netstring::ReadOne`（方法）
+
+```cpp
+static bool ReadOne(StringView text, SizeType offset, Collections::List<Byte>& value, SizeType& next, String* error = nullptr)
+```
+
+从指定偏移读取一个 netstring。
+
+- 参数 `text`：输入文本。
+- 参数 `offset`：起始偏移。
+- 参数 `value`：输出负载。
+- 参数 `next`：输出下一个 netstring 的偏移。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
 ## ASL/Formats/Nrbf.h
 
 #### `RecordType`（类型）
