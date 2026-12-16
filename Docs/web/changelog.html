@@ -96,6 +96,12 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="rdf-n-triples">RDF N-Triples</h3>
+<ul><li>新增 <code>ASL/Formats/Ntriples.h</code>：IRI / 空白节点 / 字面量（<code>@lang</code>、<code>^^&lt;datatype&gt;</code>）、</li></ul>
+<p><code>\"</code>/<code>\\</code>/<code>\n</code>/<code>\r</code>/<code>\t</code> 与 <code>\uXXXX</code>/<code>\UXXXXXXXX</code> 转义（含码点合法性）、 注释与空行忽略、带行号的错误、规范写出；失败不修改输出（Round632，65 checks）。</p>
+<h3 id="valve-vdf---keyvalues">Valve VDF / KeyValues</h3>
+<ul><li>新增 <code>ASL/Formats/Vdf.h</code>：键值对与嵌套容器、双引号与裸 token、<code>\"</code>/<code>\\</code>/<code>\n</code>/</li></ul>
+<p><code>\t</code> 转义、<code>//</code> 与 <code>/<em> </em>/</code> 注释、<code>Find</code>/<code>GetValue</code> 便捷查找、Tab 缩进写出； 缺值、缺 <code>}</code>、多余 <code>}</code>、字符串/块注释未闭合均报错且不修改输出 （Round631，57 checks）。</p>
 <h3 id="netstring-编码">netstring 编码</h3>
 <ul><li>新增 <code>ASL/Formats/Netstring.h</code>：<code>&lt;长度&gt;:&lt;负载&gt;,</code> 编解码、二进制安全、</li></ul>
 <p>前导零长度、连续解码（DecodeAll）与带偏移的单条读取；缺长度/冒号/逗号、 长度越界、尾部多余数据均报错且不修改输出（Round630，61 checks）。</p>

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 71 |
-| 类型 / 别名 | 237 |
-| 方法 / 函数 | 797 |
-| 字段 | 595 |
-| 枚举值 | 182 |
-| 符号总数 | 1811 |
-| 已文档化 | 1811 |
+| 头文件 | 73 |
+| 类型 / 别名 | 244 |
+| 方法 / 函数 | 809 |
+| 字段 | 607 |
+| 枚举值 | 185 |
+| 符号总数 | 1845 |
+| 已文档化 | 1845 |
 
 ## 头文件
 
@@ -51,6 +51,7 @@
 - `ASL/Formats/Netrc.h`
 - `ASL/Formats/Netstring.h`
 - `ASL/Formats/Nrbf.h`
+- `ASL/Formats/Ntriples.h`
 - `ASL/Formats/ObjModel.h`
 - `ASL/Formats/OggPage.h`
 - `ASL/Formats/Opml.h`
@@ -73,6 +74,7 @@
 - `ASL/Formats/TorrentFile.h`
 - `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
+- `ASL/Formats/Vdf.h`
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/Xbel.h`
 - `ASL/Formats/YEnc.h`
@@ -8666,6 +8668,161 @@ static String ToJson(const NrbfValue& value, bool indented = true)
 - 参数 `indented`：true 时按每层 2 空格换行缩进；false 时输出单行紧凑文本。
 - 返回：JSON 文本；遇到未知种类时该节点输出字面量 null。
 - 说明：输出是"便于阅读"的近似 JSON，不保证严格合规：TimeSpan 写成 `"N ticks"` 字符串， 控制字符（制表、回车等）不转义，对象成员名重复时不会去重。 因此不要把它当作可被标准解析器消费的数据交换格式。
+## ASL/Formats/Ntriples.h
+
+#### `NTripleTerm`（类型）
+
+```cpp
+enum class NTripleTerm : UInt8 {
+```
+
+RDF 主宾语的种类。
+
+#### `Iri`（枚举值）
+
+```cpp
+Iri = 0
+```
+
+IRI（尖括号）。
+
+#### `Blank`（枚举值）
+
+```cpp
+Blank = 1
+```
+
+空白节点。
+
+#### `Literal`（枚举值）
+
+```cpp
+Literal = 2
+```
+
+字面量。
+
+#### `NTripleNode`（类型）
+
+```cpp
+struct NTripleNode {
+```
+
+一个 RDF 术语。
+
+#### `NTripleNode::Kind`（字段）
+
+```cpp
+NTripleTerm Kind = NTripleTerm::Iri
+```
+
+种类。
+
+#### `NTripleNode::Value`（字段）
+
+```cpp
+String Value
+```
+
+IRI 内容（不含尖括号）或空白节点标签。
+
+#### `NTripleNode::Language`（字段）
+
+```cpp
+String Language
+```
+
+语言标记（字面量，可空）。
+
+#### `NTripleNode::Datatype`（字段）
+
+```cpp
+String Datatype
+```
+
+数据类型 IRI（字面量，可空）。
+
+#### `NTripleNode::IsLiteral`（方法）
+
+```cpp
+bool IsLiteral() const noexcept
+```
+
+是否字面量。
+
+- 返回：字面量返回 true。
+#### `NTriple`（类型）
+
+```cpp
+struct NTriple {
+```
+
+一条三元组。
+
+#### `NTriple::Subject`（字段）
+
+```cpp
+NTripleNode Subject
+```
+
+主语（IRI 或空白节点）。
+
+#### `NTriple::Predicate`（字段）
+
+```cpp
+NTripleNode Predicate
+```
+
+谓语（IRI）。
+
+#### `NTriple::Object`（字段）
+
+```cpp
+NTripleNode Object
+```
+
+宾语（IRI/空白节点/字面量）。
+
+#### `NTriples`（类型）
+
+```cpp
+class NTriples final {
+```
+
+N-Triples 编解码器。
+
+#### `NTriples::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<NTriple>& triples, String* error = nullptr)
+```
+
+解析 N-Triples 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `triples`：输出三元组；失败时保持不变。
+- 参数 `error`：可选错误说明（含行号）。
+- 返回：成功返回 true。
+#### `NTriples::Write`（方法）
+
+```cpp
+static String Write(const Collections::List<NTriple>& triples)
+```
+
+生成 N-Triples 文本（每行一条，末尾换行）。
+
+- 参数 `triples`：三元组。
+- 返回：文本。
+#### `NTriples::Escape`（方法）
+
+```cpp
+static String Escape(StringView value)
+```
+
+转义字面量文本。
+
+- 参数 `value`：原文。
+- 返回：转义文本。
 ## ASL/Formats/ObjModel.h
 
 #### `ObjVertex`（类型）
@@ -14444,6 +14601,153 @@ static bool Format(const VCardDocument& document, std::string& output)
 - 参数 `document`：卡片内容。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：字段合法时返回 true。
+## ASL/Formats/Vdf.h
+
+#### `VdfNode`（类型）
+
+```cpp
+struct VdfNode {
+```
+
+VDF 节点（键值对或容器）。
+
+#### `VdfNode::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名。
+
+#### `VdfNode::Value`（字段）
+
+```cpp
+String Value
+```
+
+值（容器节点为空）。
+
+#### `VdfNode::IsContainer`（字段）
+
+```cpp
+bool IsContainer = false
+```
+
+是否是容器（带 `{ }`）。
+
+#### `VdfNode::Children`（字段）
+
+```cpp
+Collections::List<VdfNode> Children
+```
+
+子节点。
+
+#### `VdfNode::Find`（方法）
+
+```cpp
+const VdfNode* Find(StringView key) const
+```
+
+按键查找第一个子节点。
+
+- 参数 `key`：键名（区分大小写）。
+- 返回：子节点指针；不存在返回 nullptr。
+#### `VdfNode::GetValue`（方法）
+
+```cpp
+String GetValue(StringView key, StringView fallback = StringView()) const
+```
+
+取子节点的字符串值。
+
+- 参数 `key`：键名。
+- 参数 `fallback`：不存在时的返回值。
+- 返回：值或 fallback。
+#### `VdfNode::Count`（方法）
+
+```cpp
+Int32 Count() const
+```
+
+递归统计节点数量（含自身，不含根）。
+
+- 返回：节点数。
+#### `VdfDocument`（类型）
+
+```cpp
+struct VdfDocument {
+```
+
+一份 VDF 文档。
+
+#### `VdfDocument::Nodes`（字段）
+
+```cpp
+Collections::List<VdfNode> Nodes
+```
+
+顶层节点。
+
+#### `VdfDocument::Find`（方法）
+
+```cpp
+const VdfNode* Find(StringView key) const
+```
+
+按键查找第一个顶层节点。
+
+- 参数 `key`：键名。
+- 返回：节点指针；不存在返回 nullptr。
+#### `VdfDocument::Count`（方法）
+
+```cpp
+Int32 Count() const
+```
+
+递归统计所有节点数量。
+
+- 返回：节点数。
+#### `Vdf`（类型）
+
+```cpp
+class Vdf final {
+```
+
+VDF 编解码器。
+
+#### `Vdf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, VdfDocument& document, String* error = nullptr)
+```
+
+解析 VDF 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Vdf::Write`（方法）
+
+```cpp
+static String Write(const VdfDocument& document)
+```
+
+生成 VDF 文本（Tab 缩进，末尾带换行）。
+
+- 参数 `document`：文档。
+- 返回：VDF 文本。
+#### `Vdf::Escape`（方法）
+
+```cpp
+static String Escape(StringView value)
+```
+
+转义字符串（反斜杠、双引号与控制字符）。
+
+- 参数 `value`：原文。
+- 返回：转义文本。
 ## ASL/Formats/WebVtt.h
 
 #### `WebVttCue`（类型）

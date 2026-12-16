@@ -4,6 +4,17 @@
 
 ## 2026-12-17
 
+### RDF N-Triples
+- 新增 `ASL/Formats/Ntriples.h`：IRI / 空白节点 / 字面量（`@lang`、`^^<datatype>`）、
+  `\"`/`\\`/`\n`/`\r`/`\t` 与 `\uXXXX`/`\UXXXXXXXX` 转义（含码点合法性）、
+  注释与空行忽略、带行号的错误、规范写出；失败不修改输出（Round632，65 checks）。
+
+### Valve VDF / KeyValues
+- 新增 `ASL/Formats/Vdf.h`：键值对与嵌套容器、双引号与裸 token、`\"`/`\\`/`\n`/
+  `\t` 转义、`//` 与 `/* */` 注释、`Find`/`GetValue` 便捷查找、Tab 缩进写出；
+  缺值、缺 `}`、多余 `}`、字符串/块注释未闭合均报错且不修改输出
+  （Round631，57 checks）。
+
 ### netstring 编码
 - 新增 `ASL/Formats/Netstring.h`：`<长度>:<负载>,` 编解码、二进制安全、
   前导零长度、连续解码（DecodeAll）与带偏移的单条读取；缺长度/冒号/逗号、

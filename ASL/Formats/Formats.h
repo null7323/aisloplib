@@ -63,6 +63,8 @@
 #include "Jsonl.h"
 #include "PcapNg.h"
 #include "Netstring.h"
+#include "Vdf.h"
+#include "Ntriples.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"
