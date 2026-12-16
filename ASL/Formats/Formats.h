@@ -46,6 +46,7 @@
 #include "TorrentFile.h"
 #include "MimeMultipart.h"
 #include "Json5.h"
+#include "Netrc.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

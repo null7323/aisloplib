@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 54 |
-| 类型 / 别名 | 180 |
-| 方法 / 函数 | 703 |
-| 字段 | 405 |
+| 头文件 | 55 |
+| 类型 / 别名 | 182 |
+| 方法 / 函数 | 708 |
+| 字段 | 412 |
 | 枚举值 | 179 |
-| 符号总数 | 1467 |
-| 已文档化 | 1467 |
+| 符号总数 | 1481 |
+| 已文档化 | 1481 |
 
 ## 头文件
 
@@ -40,6 +40,7 @@
 - `ASL/Formats/MessagePack.h`
 - `ASL/Formats/MidiFile.h`
 - `ASL/Formats/MimeMultipart.h`
+- `ASL/Formats/Netrc.h`
 - `ASL/Formats/Nrbf.h`
 - `ASL/Formats/ObjModel.h`
 - `ASL/Formats/OggPage.h`
@@ -6106,6 +6107,128 @@ String Build() const
 生成多段文本（CRLF 分隔）。
 
 - 返回：完整正文。
+## ASL/Formats/Netrc.h
+
+#### `NetrcEntry`（类型）
+
+```cpp
+struct NetrcEntry {
+```
+
+一条 netrc 凭据记录。
+
+#### `NetrcEntry::Machine`（字段）
+
+```cpp
+String Machine
+```
+
+机器名；default 记录固定为 "default"。
+
+#### `NetrcEntry::Login`（字段）
+
+```cpp
+String Login
+```
+
+登录名。
+
+#### `NetrcEntry::Password`（字段）
+
+```cpp
+String Password
+```
+
+密码。
+
+#### `NetrcEntry::Account`（字段）
+
+```cpp
+String Account
+```
+
+账号（可选）。
+
+#### `NetrcEntry::MacdefName`（字段）
+
+```cpp
+String MacdefName
+```
+
+宏名称（macdef）。
+
+#### `NetrcEntry::MacdefBody`（字段）
+
+```cpp
+String MacdefBody
+```
+
+宏体（多行，原样保存，不含结尾空行）。
+
+#### `NetrcEntry::IsDefault`（方法）
+
+```cpp
+bool IsDefault() const noexcept
+```
+
+是否为 default 记录。
+
+- 返回：机器名为 default 返回 true。
+#### `Netrc`（类型）
+
+```cpp
+class Netrc {
+```
+
+.netrc 文档。
+
+#### `Netrc::Entries`（字段）
+
+```cpp
+Collections::List<NetrcEntry> Entries
+```
+
+记录列表（按出现顺序）。
+
+#### `Netrc::Add`（方法）
+
+```cpp
+void Add(NetrcEntry entry)
+```
+
+追加一条记录。
+
+- 参数 `entry`：记录。
+#### `Netrc::Find`（方法）
+
+```cpp
+const NetrcEntry* Find(StringView machine) const
+```
+
+查找指定机器的记录（先精确匹配，再回退 default）。
+
+- 参数 `machine`：机器名（主机名）。
+- 返回：记录指针；找不到返回 nullptr。
+#### `Netrc::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Netrc& out)
+```
+
+解析 .netrc 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `out`：解析结果；失败时保持不变。
+- 返回：成功返回 true。
+#### `Netrc::ToString`（方法）
+
+```cpp
+String ToString() const
+```
+
+生成 .netrc 文本。
+
+- 返回：文本。
 ## ASL/Formats/Nrbf.h
 
 #### `RecordType`（类型）

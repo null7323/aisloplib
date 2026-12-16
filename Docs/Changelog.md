@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### .netrc 解析与生成
+- 新增 `ASL/Formats/Netrc.h`：machine/default 记录、login/password/account、
+  `macdef` 多行宏、行首注释与空行、default 回退查找、`ToString` 往返。
+- Round608 共 4 小节 45 checks。
+
 ### JSON5 解析与序列化
 - 新增 `ASL/Formats/Json5.h`：注释、无引号键、单引号、尾随逗号、十六进制、
   `Infinity`/`NaN`、`\xHH`/`\uHHHH`（代理对）与续行；`Json5Options` 可收紧为

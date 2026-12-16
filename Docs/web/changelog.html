@@ -96,6 +96,10 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="netrc-解析与生成">.netrc 解析与生成</h3>
+<ul><li>新增 <code>ASL/Formats/Netrc.h</code>：machine/default 记录、login/password/account、</li></ul>
+<p><code>macdef</code> 多行宏、行首注释与空行、default 回退查找、<code>ToString</code> 往返。</p>
+<ul><li>Round608 共 4 小节 45 checks。</li></ul>
 <h3 id="json5-解析与序列化">JSON5 解析与序列化</h3>
 <ul><li>新增 <code>ASL/Formats/Json5.h</code>：注释、无引号键、单引号、尾随逗号、十六进制、</li></ul>
 <p><code>Infinity</code>/<code>NaN</code>、<code>\xHH</code>/<code>\uHHHH</code>（代理对）与续行；<code>Json5Options</code> 可收紧为 严格 JSON，错误信息带行列号；<code>Serialize</code> 支持无引号键/单引号/缩进/尾随逗号。</p>
