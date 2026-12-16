@@ -715,6 +715,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/BaseEncoding.h"
         "ASL/Text/Base85Encoding.h"
         "ASL/Text/MorseCode.h"
+        "ASL/Text/TextRank.h"
         "ASL/Text/BraillePattern.h"
         "ASL/Text/CaesarCipher.h"
         "ASL/Collections/CuckooFilterLite.h"

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 69 |
-| 类型 / 别名 | 159 |
-| 方法 / 函数 | 685 |
-| 字段 | 176 |
+| 头文件 | 70 |
+| 类型 / 别名 | 161 |
+| 方法 / 函数 | 690 |
+| 字段 | 179 |
 | 枚举值 | 102 |
-| 符号总数 | 1122 |
-| 已文档化 | 1122 |
+| 符号总数 | 1132 |
+| 已文档化 | 1132 |
 
 ## 头文件
 
@@ -59,6 +59,7 @@
 - `ASL/Text/TextFormatting.h`
 - `ASL/Text/TextLayout.h`
 - `ASL/Text/TextProcessing.h`
+- `ASL/Text/TextRank.h`
 - `ASL/Text/TextStructures.h`
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
@@ -6889,6 +6890,107 @@ static std::vector<String> WrapText(StringView text, SizeType width)
 - 参数 `text`：文本。
 - 参数 `width`：每行最大宽度。
 - 返回：行列表。
+## ASL/Text/TextRank.h
+
+#### `TextRankSentence`（类型）
+
+```cpp
+struct TextRankSentence {
+```
+
+句子排序结果。
+
+#### `TextRankSentence::Text`（字段）
+
+```cpp
+String Text
+```
+
+句子原文。
+
+#### `TextRankSentence::Score`（字段）
+
+```cpp
+Float64 Score = 0.0
+```
+
+TextRank 分数。
+
+#### `TextRankSentence::Order`（字段）
+
+```cpp
+Int32 Order
+```
+
+原文中的顺序（从 0 开始）。
+
+#### `TextRank`（类型）
+
+```cpp
+class TextRank {
+```
+
+TextRank 算法实现（纯函数）。
+
+#### `TextRank::SplitSentences`（方法）
+
+```cpp
+static Collections::List<String> SplitSentences(StringView text)
+```
+
+按标点切分句子。
+
+- 参数 `text`：输入文本。
+- 返回：句子列表（去除空白与空句）。
+#### `TextRank::Tokenize`（方法）
+
+```cpp
+static Collections::List<String> Tokenize(StringView text, bool removeStopwords = true)
+```
+
+切词（ASCII 单词转小写，CJK 按码点）。
+
+- 参数 `text`：输入文本。
+- 参数 `removeStopwords`：是否移除常见英文停用词。
+- 返回：词列表。
+#### `TextRank::Similarity`（方法）
+
+```cpp
+static Float64 Similarity(StringView left, StringView right)
+```
+
+两句相似度（共同词 / 对数长度和）。
+
+- 参数 `left`：句子 A。
+- 参数 `right`：句子 B。
+- 返回：0..1 左右的相似度。
+#### `TextRank::RankSentences`（方法）
+
+```cpp
+static Collections::List<TextRankSentence> RankSentences( StringView text, Int32 maxSentences, Float64 damping = 0.85, Int32 iterations = 30)
+```
+
+句子排序（抽取式摘要）。
+
+- 参数 `text`：输入文本。
+- 参数 `maxSentences`：最多返回的句子数（<= 0 返回空）。
+- 参数 `damping`：阻尼系数。
+- 参数 `iterations`：迭代次数。
+- 返回：按分数降序的句子。
+#### `TextRank::Keywords`（方法）
+
+```cpp
+static Collections::List<String> Keywords(StringView text, Int32 maxKeywords, Int32 window = 2, Float64 damping = 0.85, Int32 iterations = 30)
+```
+
+关键词抽取（窗口共现图上的 PageRank）。
+
+- 参数 `text`：输入文本。
+- 参数 `maxKeywords`：最多返回的关键词数（<= 0 返回空）。
+- 参数 `window`：共现窗口（词距）。
+- 参数 `damping`：阻尼系数。
+- 参数 `iterations`：迭代次数。
+- 返回：按分数降序的关键词。
 ## ASL/Text/TextStructures.h
 
 #### `RopeText`（类型）

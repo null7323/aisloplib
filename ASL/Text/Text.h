@@ -50,6 +50,7 @@
 #include "Slugify.h"
 #include "Eertree.h"
 #include "RollingHash.h"
+#include "TextRank.h"
 #include "Sparkline.h"
 #include "UriParser.h"
 #include "PorterStemmer.h"

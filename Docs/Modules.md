@@ -52,7 +52,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Serialization` | 13 | 二进制/文本序列化框架与版本兼容 |
 | `ASL/ServiceProcess` | 2 | Windows 服务与进程托管 |
 | `ASL/SignalProcessing` | 15 | FFT、滤波器、窗函数与重采样 |
-| `ASL/Text` | 54 | 字符串、编码、正则、Unicode 与格式化 |
+| `ASL/Text` | 55 | 字符串、编码、正则、Unicode、格式化与 TextRank |
 | `ASL/Threading` | 32 | 线程池、任务、锁、原子与并发容器 |
 | `ASL/Time` | 18 | 时间点、时长、时区、日历与 Cron |
 | `ASL/Timers` | 5 | 定时器、调度与节流 |

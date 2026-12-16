@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### TextRank 句子排序与关键词抽取
+- 新增 `ASL/Text/TextRank.h`：中英句子切分、ASCII/CJK 切词与英文停用词、
+  对数长度相似度、句子 PageRank 排序与窗口共现图关键词（Round611，51 checks）。
+
 ### HTTP Archive（HAR）
 - 新增 `ASL/Formats/HarFile.h`：HAR 1.2 请求/响应/头部/查询/POST/内容/分段
   时间解析与生成，基于 `JsonValue` 往返；非法结构拒绝且不修改输出（Round610，55 checks）。
