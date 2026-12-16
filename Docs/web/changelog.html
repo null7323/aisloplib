@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="mbox-邮件夹拆分与合并">Mbox 邮件夹拆分与合并</h3>
+<ul><li>新增 <code>ASL/Formats/Mbox.h</code>：按行首 <code>From </code> 分隔、头部折行合并、正文 <code>&gt;From </code></li></ul>
+<p>还原一层、CRLF 归一化；<code>Join</code> 重新转义并以 CRLF 连接；解析失败不修改输出 （Round614，43 checks）。</p>
 <h3 id="cue-表解析与生成">CUE 表解析与生成</h3>
 <ul><li>新增 <code>ASL/Formats/CueSheet.h</code>：全局/轨道字段、引号值、INDEX/PREGAP/FLAGS、</li></ul>
 <p>mm:ss:ff ↔ 帧换算、未知命令忽略与非法命令拒绝、ToString 往返（Round613，71 checks）。</p>

@@ -50,6 +50,7 @@
 #include "RobotsTxt.h"
 #include "HarFile.h"
 #include "CueSheet.h"
+#include "Mbox.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

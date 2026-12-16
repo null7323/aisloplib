@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 58 |
-| 类型 / 别名 | 194 |
-| 方法 / 函数 | 722 |
-| 字段 | 465 |
+| 头文件 | 59 |
+| 类型 / 别名 | 196 |
+| 方法 / 函数 | 728 |
+| 字段 | 468 |
 | 枚举值 | 179 |
-| 符号总数 | 1560 |
-| 已文档化 | 1560 |
+| 符号总数 | 1571 |
+| 已文档化 | 1571 |
 
 ## 头文件
 
@@ -39,6 +39,7 @@
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/Markdown.h`
 - `ASL/Formats/MatroskaInfo.h`
+- `ASL/Formats/Mbox.h`
 - `ASL/Formats/MessagePack.h`
 - `ASL/Formats/MidiFile.h`
 - `ASL/Formats/MimeMultipart.h`
@@ -5774,6 +5775,110 @@ static bool Parse(const UInt8* data, SizeType size, MatroskaInfo& info)
 - 参数 `size`：字节数。
 - 参数 `info`：输出；失败时保持原值。
 - 返回：Segment、Info 与轨道字段都合法时返回 true。
+## ASL/Formats/Mbox.h
+
+#### `MboxMessage`（类型）
+
+```cpp
+struct MboxMessage {
+```
+
+单封邮件。
+
+#### `MboxMessage::FromLine`（字段）
+
+```cpp
+String FromLine
+```
+
+From_ 行（不含换行）。
+
+#### `MboxMessage::Headers`（字段）
+
+```cpp
+Collections::List<std::pair<String, String>> Headers
+```
+
+头部（名称 + 值）。
+
+#### `MboxMessage::Body`（字段）
+
+```cpp
+String Body
+```
+
+正文（行间以 '\n' 分隔，不含结尾换行）。
+
+#### `MboxMessage::FindHeader`（方法）
+
+```cpp
+const String* FindHeader(StringView name) const
+```
+
+按名称查找头部（大小写不敏感）。
+
+- 参数 `name`：头部名。
+- 返回：值指针；不存在返回 nullptr。
+#### `MboxMessage::HeaderValue`（方法）
+
+```cpp
+String HeaderValue(StringView name) const
+```
+
+取头部值（不存在返回空串）。
+
+- 参数 `name`：头部名。
+- 返回：值。
+#### `MboxMessage::SetHeader`（方法）
+
+```cpp
+void SetHeader(StringView name, StringView value)
+```
+
+设置头部（存在则覆盖）。
+
+- 参数 `name`：头部名。
+- 参数 `value`：值。
+#### `MboxMessage::EqualsIgnoreCase`（方法）
+
+```cpp
+static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
+```
+
+ASCII 大小写不敏感比较。
+
+- 参数 `left`：左文本。
+- 参数 `right`：右文本。
+- 返回：相等返回 true。
+#### `Mbox`（类型）
+
+```cpp
+class Mbox {
+```
+
+mbox 邮件夹编解码器。
+
+#### `Mbox::Split`（方法）
+
+```cpp
+static bool Split(StringView text, Collections::List<MboxMessage>& out)
+```
+
+拆分 mbox 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `out`：输出消息列表（会先清空）。
+- 返回：格式合法返回 true；无 From_ 行返回 false。
+#### `Mbox::Join`（方法）
+
+```cpp
+static String Join(const Collections::List<MboxMessage>& messages)
+```
+
+合并邮件为 mbox 文本（CRLF 前的 LF 分隔，正文转义 From 行）。
+
+- 参数 `messages`：消息列表。
+- 返回：mbox 文本。
 ## ASL/Formats/MessagePack.h
 
 #### `MessagePackType`（类型）

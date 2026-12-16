@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### Mbox 邮件夹拆分与合并
+- 新增 `ASL/Formats/Mbox.h`：按行首 `From ` 分隔、头部折行合并、正文 `>From `
+  还原一层、CRLF 归一化；`Join` 重新转义并以 CRLF 连接；解析失败不修改输出
+  （Round614，43 checks）。
+
 ### CUE 表解析与生成
 - 新增 `ASL/Formats/CueSheet.h`：全局/轨道字段、引号值、INDEX/PREGAP/FLAGS、
   mm:ss:ff ↔ 帧换算、未知命令忽略与非法命令拒绝、ToString 往返（Round613，71 checks）。
