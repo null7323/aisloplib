@@ -3970,4 +3970,5 @@ namespace ASL::Gui
 #include "GuiWinUIAccordion.h"
 #include "GuiWinUICommandPalette.h"
 #include "GuiKanbanBoard.h"
+#include "GuiNotificationCenter.h"
 #include "GuiDocking.h"

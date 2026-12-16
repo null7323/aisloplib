@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 64 |
-| 类型 / 别名 | 371 |
-| 方法 / 函数 | 3023 |
-| 字段 | 1240 |
-| 枚举值 | 154 |
-| 符号总数 | 4788 |
-| 已文档化 | 4788 |
+| 头文件 | 65 |
+| 类型 / 别名 | 375 |
+| 方法 / 函数 | 3051 |
+| 字段 | 1255 |
+| 枚举值 | 162 |
+| 符号总数 | 4843 |
+| 已文档化 | 4843 |
 
 ## 头文件
 
@@ -43,6 +43,7 @@
 - `ASL/Gui/GuiLayoutMore.h`
 - `ASL/Gui/GuiMenusMore.h`
 - `ASL/Gui/GuiNavigation.h`
+- `ASL/Gui/GuiNotificationCenter.h`
 - `ASL/Gui/GuiOverlays.h`
 - `ASL/Gui/GuiPrimitives.h`
 - `ASL/Gui/GuiProgressMore.h`
@@ -20225,6 +20226,483 @@ bool OnMousePressed(const MouseButtonEventArgs& args) override
 
 - 参数 `args`：鼠标事件参数。
 - 返回：左键按下时返回 true。
+## ASL/Gui/GuiNotificationCenter.h
+
+#### `NotificationSeverity`（类型）
+
+```cpp
+enum class NotificationSeverity : UInt8 {
+```
+
+通知严重级别。
+
+#### `Info`（枚举值）
+
+```cpp
+Info = 0
+```
+
+普通信息。
+
+#### `Success`（枚举值）
+
+```cpp
+Success = 1
+```
+
+成功。
+
+#### `Warning`（枚举值）
+
+```cpp
+Warning = 2
+```
+
+警告。
+
+#### `Error`（枚举值）
+
+```cpp
+Error = 3
+```
+
+错误。
+
+#### `NotificationPlacement`（类型）
+
+```cpp
+enum class NotificationPlacement : UInt8 {
+```
+
+通知堆叠位置。
+
+#### `TopRight`（枚举值）
+
+```cpp
+TopRight = 0
+```
+
+右上角。
+
+#### `TopLeft`（枚举值）
+
+```cpp
+TopLeft = 1
+```
+
+左上角。
+
+#### `BottomRight`（枚举值）
+
+```cpp
+BottomRight = 2
+```
+
+右下角。
+
+#### `BottomLeft`（枚举值）
+
+```cpp
+BottomLeft = 3
+```
+
+左下角。
+
+#### `NotificationItem`（类型）
+
+```cpp
+struct NotificationItem {
+```
+
+一条通知。
+
+#### `NotificationItem::Id`（字段）
+
+```cpp
+String Id
+```
+
+标识（用于去重与关闭；可为空）。
+
+#### `NotificationItem::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `NotificationItem::Message`（字段）
+
+```cpp
+String Message
+```
+
+正文（可为空）。
+
+#### `NotificationItem::Severity`（字段）
+
+```cpp
+NotificationSeverity Severity = NotificationSeverity::Info
+```
+
+严重级别。
+
+#### `NotificationItem::DurationMs`（字段）
+
+```cpp
+Int32 DurationMs = 4000
+```
+
+存活毫秒数；0 表示常驻不自动关闭。
+
+#### `NotificationItem::CreatedMs`（字段）
+
+```cpp
+Int64 CreatedMs
+```
+
+创建时刻（毫秒，由调用方时钟提供）。
+
+#### `NotificationCenter`（类型）
+
+```cpp
+class NotificationCenter final : public UiElement {
+```
+
+通知中心控件。
+
+#### `NotificationCenter::GetTypeName`（方法）
+
+```cpp
+const char* GetTypeName() const noexcept override
+```
+
+类型名。
+
+#### `NotificationCenter::Items`（字段）
+
+```cpp
+Collections::List<NotificationItem> Items
+```
+
+全部通知（新通知在末尾）。
+
+#### `NotificationCenter::Placement`（字段）
+
+```cpp
+NotificationPlacement Placement = NotificationPlacement::TopRight
+```
+
+堆叠位置。
+
+#### `NotificationCenter::MaxVisible`（字段）
+
+```cpp
+Int32 MaxVisible = 3
+```
+
+最多同时显示/保留的条数。
+
+#### `NotificationCenter::ItemWidth`（字段）
+
+```cpp
+Int32 ItemWidth = 320
+```
+
+单条宽度。
+
+#### `NotificationCenter::ItemHeight`（字段）
+
+```cpp
+Int32 ItemHeight = 72
+```
+
+单条高度。
+
+#### `NotificationCenter::Spacing`（字段）
+
+```cpp
+Int32 Spacing = 8
+```
+
+卡片间距。
+
+#### `NotificationCenter::EdgeMargin`（字段）
+
+```cpp
+Int32 EdgeMargin = 16
+```
+
+与控件边缘的留白。
+
+#### `NotificationCenter::CloseSize`（字段）
+
+```cpp
+Int32 CloseSize = 16
+```
+
+关闭按钮边长。
+
+#### `NotificationCenter::SelectedIndex`（字段）
+
+```cpp
+Int32 SelectedIndex = -1
+```
+
+选中项（-1 = 无）。
+
+#### `NotificationCenter::FromArgb`（方法）
+
+```cpp
+Drawing::Color CardBackground = Drawing::Color::FromArgb(0xFFFFFFFFu)
+```
+
+卡片底色。
+
+#### `NotificationCenter::FromArgb`（方法）
+
+```cpp
+Drawing::Color CardBorder = Drawing::Color::FromArgb(0xFFE0E0E0u)
+```
+
+卡片边框颜色。
+
+#### `NotificationCenter::FromArgb`（方法）
+
+```cpp
+Drawing::Color TitleColor = Drawing::Color::FromArgb(0xFF202124u)
+```
+
+标题文字颜色。
+
+#### `NotificationCenter::FromArgb`（方法）
+
+```cpp
+Drawing::Color MessageColor = Drawing::Color::FromArgb(0xFF5F6368u)
+```
+
+正文文字颜色。
+
+#### `NotificationCenter::FromArgb`（方法）
+
+```cpp
+Drawing::Color CloseColor = Drawing::Color::FromArgb(0xFF808080u)
+```
+
+关闭按钮颜色。
+
+#### `NotificationCenter::FromArgb`（方法）
+
+```cpp
+Drawing::Color SelectionColor = Drawing::Color::FromArgb(0xFF1A73E8u)
+```
+
+选中/悬停时的边框颜色。
+
+#### `NotificationCenter::void`（方法）
+
+```cpp
+DelegateList<void(NotificationCenter&, Int32)> NotificationShown
+```
+
+新通知出现通知（下标）。
+
+#### `NotificationCenter::void`（方法）
+
+```cpp
+DelegateList<void(NotificationCenter&, StringView)> NotificationDismissed
+```
+
+通知关闭通知（Id 可能为空）。
+
+#### `NotificationCenter::void`（方法）
+
+```cpp
+DelegateList<void(NotificationCenter&, Int32)> Activated
+```
+
+点击卡片正文（非关闭按钮）通知。
+
+#### `NotificationCenter::AccentFor`（方法）
+
+```cpp
+static Drawing::Color AccentFor(NotificationSeverity severity) noexcept
+```
+
+按级别取强调色。
+
+- 参数 `severity`：级别。
+- 返回：颜色。
+#### `NotificationCenter::Notify`（方法）
+
+```cpp
+Int32 Notify(StringView title, StringView message, NotificationSeverity severity = NotificationSeverity::Info, Int32 durationMs = 4000, StringView id = StringView(), Int64 nowMs = 0)
+```
+
+推送一条通知；同 Id 存在时更新并重置计时。
+
+- 参数 `title`：标题。
+- 参数 `message`：正文。
+- 参数 `severity`：级别。
+- 参数 `durationMs`：存活毫秒；0 表示常驻。
+- 参数 `id`：标识，可为空。
+- 参数 `nowMs`：当前时刻（毫秒）。
+- 返回：该通知在 Items 中的下标。
+#### `NotificationCenter::IndexOfId`（方法）
+
+```cpp
+Int32 IndexOfId(StringView id) const
+```
+
+按 Id 查找下标。
+
+- 参数 `id`：标识。
+- 返回：下标；未找到返回 -1。
+#### `NotificationCenter::Dismiss`（方法）
+
+```cpp
+bool Dismiss(Int32 index)
+```
+
+关闭指定下标。
+
+- 参数 `index`：下标。
+- 返回：关闭成功返回 true。
+#### `NotificationCenter::DismissById`（方法）
+
+```cpp
+bool DismissById(StringView id)
+```
+
+按 Id 关闭。
+
+- 参数 `id`：标识。
+- 返回：关闭成功返回 true。
+#### `NotificationCenter::DismissAll`（方法）
+
+```cpp
+void DismissAll()
+```
+
+关闭全部通知。
+
+#### `NotificationCenter::Update`（方法）
+
+```cpp
+Int32 Update(Int64 nowMs)
+```
+
+按时刻清理过期通知。
+
+- 参数 `nowMs`：当前时刻（毫秒）。
+- 返回：关闭的条数。
+#### `NotificationCenter::Count`（方法）
+
+```cpp
+Int32 Count() const noexcept
+```
+
+通知总条数。
+
+- 返回：条数。
+#### `NotificationCenter::ItemAt`（方法）
+
+```cpp
+const NotificationItem* ItemAt(Int32 index) const
+```
+
+取通知。
+
+- 参数 `index`：下标。
+- 返回：指针；越界返回 nullptr。
+#### `NotificationCenter::VisibleCount`（方法）
+
+```cpp
+Int32 VisibleCount() const noexcept
+```
+
+当前可见条数（受 MaxVisible 限制）。
+
+- 返回：条数。
+#### `NotificationCenter::ItemRect`（方法）
+
+```cpp
+UiRect ItemRect(Int32 position) const noexcept
+```
+
+第 position 条（从最新开始计数）的矩形。
+
+- 参数 `position`：0 = 最新一条。
+- 返回：矩形；越界返回空矩形。
+#### `NotificationCenter::CloseRect`（方法）
+
+```cpp
+UiRect CloseRect(Int32 position) const noexcept
+```
+
+第 position 条的关闭按钮矩形。
+
+- 参数 `position`：0 = 最新一条。
+- 返回：矩形；越界返回空矩形。
+#### `NotificationCenter::MeasureOverride`（方法）
+
+```cpp
+UiSize MeasureOverride(const UiSize& available) override
+```
+
+测量：所有通知堆叠后的尺寸。
+
+- 参数 `available`：可用空间。
+- 返回：期望尺寸。
+#### `NotificationCenter::ArrangeOverride`（方法）
+
+```cpp
+void ArrangeOverride(const UiRect& rect) override
+```
+
+排列：记录矩形并钳制选中。
+
+- 参数 `rect`：最终矩形。
+#### `NotificationCenter::HitTest`（方法）
+
+```cpp
+UiElement* HitTest(const UiPoint& point) override
+```
+
+命中测试：通知区域内命中自身。
+
+- 参数 `point`：表面坐标。
+- 返回：命中时返回自身。
+#### `NotificationCenter::OnRender`（方法）
+
+```cpp
+void OnRender(RenderContext& context) override
+```
+
+渲染：堆叠卡片、级别色条、标题、正文与关闭按钮。
+
+- 参数 `context`：渲染上下文。
+#### `NotificationCenter::OnMousePressed`（方法）
+
+```cpp
+bool OnMousePressed(const MouseButtonEventArgs& args) override
+```
+
+鼠标点击：关闭按钮关闭，其余区域激活。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
+#### `NotificationCenter::OnKeyPressed`（方法）
+
+```cpp
+bool OnKeyPressed(const KeyEventArgs& args) override
+```
+
+键盘：上下/Home/End 选择，Enter 激活，Delete/Escape 关闭。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
 ## ASL/Gui/GuiOverlays.h
 
 #### `Toast`（类型）

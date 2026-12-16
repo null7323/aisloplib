@@ -177,6 +177,7 @@ auto* panel = Ui::Stack({
 | `Accordion` | `Items`、`ExpandedIndex`、`HeaderHeight`、`IsSingleExpand`、`Spacing` | 多段折叠面板：点击/上下键/空格切换，单展开或同时展开多段 |
 | `CommandPalette` | `Items`、`Query`、`IsOpen`、`MaxVisible`、`Placeholder`、`PanelWidth` | 命令面板：实时过滤、上下/Page/滚轮选择、Enter 触发、Esc 关闭、字符输入与退格 |
 | `KanbanBoard` | `ColumnWidth`、`CardHeight`、`ShowCardCount` | 看板：多列卡片、按 Id 查找、方向键选中、Enter 激活、跨列/同列移动卡片 |
+| `NotificationCenter` | `MaxVisible`、`ItemWidth`、`ItemHeight` | 通知中心：按 Id 去重、按毫秒过期、四角堆叠、点 x 关闭、方向键选中 |
 
 ```xml
 <TwoPaneView Pane1Length="120" MinWideModeWidth="400">
@@ -221,6 +222,7 @@ auto* panel = Ui::Stack({
 </Accordion>
 <CommandPalette Items="打开文件,打开文件夹,保存" IsOpen="True" Query="打开" MaxVisible="5"/>
 <KanbanBoard ColumnWidth="240" CardHeight="64" ShowCardCount="True"/>
+<NotificationCenter MaxVisible="3" ItemWidth="320" ItemHeight="72"/>
 ```
 
 C++ 侧 `ItemsRepeater` 用回调绘制行：

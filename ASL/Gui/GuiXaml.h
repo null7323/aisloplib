@@ -595,6 +595,8 @@ namespace ASL::Gui
                      [] { return static_cast<UiElement*>(new CommandPalette()); });
             Register(String("KanbanBoard"),
                      [] { return static_cast<UiElement*>(new KanbanBoard()); });
+            Register(String("NotificationCenter"),
+                     [] { return static_cast<UiElement*>(new NotificationCenter()); });
             Register(String("DockPane"),
                      [] { return static_cast<UiElement*>(new DockPane()); });
             Register(String("DockingManager"),
@@ -1120,11 +1122,19 @@ namespace ASL::Gui
             });
             Register(String("MaxVisible"), [](UiElement& e, const String& v, XamlContext&)
             {
-                auto* palette = dynamic_cast<CommandPalette*>(&e);
-                if (palette == nullptr) { return false; }
-                palette->MaxVisible = ParseInt(v);
-                palette->InvalidateMeasure();
-                return true;
+                if (auto* palette = dynamic_cast<CommandPalette*>(&e))
+                {
+                    palette->MaxVisible = ParseInt(v);
+                    palette->InvalidateMeasure();
+                    return true;
+                }
+                if (auto* center = dynamic_cast<NotificationCenter*>(&e))
+                {
+                    center->MaxVisible = ParseInt(v);
+                    center->InvalidateMeasure();
+                    return true;
+                }
+                return false;
             });
             Register(String("PanelWidth"), [](UiElement& e, const String& v, XamlContext&)
             {
@@ -1721,6 +1731,12 @@ namespace ASL::Gui
                     wrap->ItemWidth = XamlPropertyBinder::ParseInt(v);
                     return true;
                 }
+                if (auto* center = dynamic_cast<NotificationCenter*>(&e))
+                {
+                    center->ItemWidth = XamlPropertyBinder::ParseInt(v);
+                    center->InvalidateMeasure();
+                    return true;
+                }
                 auto* view = dynamic_cast<ItemsView*>(&e);
                 if (view == nullptr)
                 {
@@ -1746,6 +1762,12 @@ namespace ASL::Gui
                 {
                     panel->ItemHeight = XamlPropertyBinder::ParseInt(v);
                     panel->InvalidateMeasure();
+                    return true;
+                }
+                if (auto* center = dynamic_cast<NotificationCenter*>(&e))
+                {
+                    center->ItemHeight = XamlPropertyBinder::ParseInt(v);
+                    center->InvalidateMeasure();
                     return true;
                 }
                 auto* view = dynamic_cast<ItemsView*>(&e);

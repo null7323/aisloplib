@@ -4,6 +4,13 @@
 
 ## 2026-12-17
 
+### NotificationCenter 通知中心
+- 新增 `ASL/Gui/GuiNotificationCenter.h`：按 Id 去重更新并重置计时、`Update(nowMs)`
+  按毫秒过期（0 为常驻）、MaxVisible 上限制与最旧淘汰、四角堆叠布局、
+  点击 "x" 关闭/点击卡片激活、方向键与 Home/End/Enter/Delete/Escape、
+  级别强调色；XAML 注册 `NotificationCenter` 与 `MaxVisible`/`ItemWidth`/`ItemHeight`
+  （Round618，96 checks）。
+
 ### yEnc 编解码
 - 新增 `ASL/Formats/YEnc.h`：`=ybegin`/`=ypart`/`=yend` 头尾解析、关键字符
   （NUL/LF/CR/`=`）转义解码、列宽换行、分段 part/total 与 pcrc32/crc32 校验、
