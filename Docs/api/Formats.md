@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 63 |
-| 类型 / 别名 | 209 |
-| 方法 / 函数 | 749 |
-| 字段 | 516 |
+| 头文件 | 64 |
+| 类型 / 别名 | 213 |
+| 方法 / 函数 | 759 |
+| 字段 | 526 |
 | 枚举值 | 179 |
-| 符号总数 | 1653 |
-| 已文档化 | 1653 |
+| 符号总数 | 1677 |
+| 已文档化 | 1677 |
 
 ## 头文件
 
@@ -26,6 +26,7 @@
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/Ebml.h`
+- `ASL/Formats/Edifact.h`
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EnvFile.h`
 - `ASL/Formats/FlacMetadata.h`
@@ -2724,6 +2725,224 @@ static bool Parse(const UInt8* data, SizeType size, const std::vector<UInt32>& m
 - 参数 `masterIds`：需要递归展开的主元素 ID 列表。
 - 参数 `elements`：输出顶层元素；失败时保持原值。
 - 返回：所有元素边界与深度都合法时返回 true。
+## ASL/Formats/Edifact.h
+
+#### `EdifactSeparators`（类型）
+
+```cpp
+struct EdifactSeparators {
+```
+
+EDIFACT 服务字符（UNA 的 6 个字符）。
+
+#### `EdifactSeparators::Component`（字段）
+
+```cpp
+char Component = ':'
+```
+
+组件分隔符（默认 ':'）。
+
+#### `EdifactSeparators::Element`（字段）
+
+```cpp
+char Element = '+'
+```
+
+元素分隔符（默认 '+'）。
+
+#### `EdifactSeparators::Decimal`（字段）
+
+```cpp
+char Decimal = '.'
+```
+
+小数点记号（默认 '.'）。
+
+#### `EdifactSeparators::Release`（字段）
+
+```cpp
+char Release = '?'
+```
+
+释放字符（默认 '?'）。
+
+#### `EdifactSeparators::Repetition`（字段）
+
+```cpp
+char Repetition = '*'
+```
+
+重复分隔符（默认 '*'，仅版本 4 使用）。
+
+#### `EdifactSeparators::Terminator`（字段）
+
+```cpp
+char Terminator = '\''
+```
+
+段终止符（默认 '\''）。
+
+#### `EdifactSegment`（类型）
+
+```cpp
+struct EdifactSegment {
+```
+
+一个 EDIFACT 段。
+
+#### `EdifactSegment::Tag`（字段）
+
+```cpp
+String Tag
+```
+
+段标签（如 UNB/BGM/DTM）。
+
+#### `EdifactSegment::Elements`（字段）
+
+```cpp
+Collections::List<Collections::List<String>> Elements
+```
+
+元素列表；每个元素由若干组件组成。
+
+#### `EdifactSegment::ElementCount`（方法）
+
+```cpp
+Int32 ElementCount() const noexcept
+```
+
+元素数量。
+
+- 返回：元素数。
+#### `EdifactSegment::Element`（方法）
+
+```cpp
+const Collections::List<String>* Element(Int32 element) const
+```
+
+取第 element 个元素。
+
+- 参数 `element`：元素下标。
+- 返回：元素指针；越界返回 nullptr。
+#### `EdifactSegment::Value`（方法）
+
+```cpp
+String Value(Int32 element) const
+```
+
+取第 element 个元素的第一个组件。
+
+- 参数 `element`：元素下标。
+- 返回：组件文本；越界返回空串。
+#### `EdifactSegment::Component`（方法）
+
+```cpp
+String Component(Int32 element, Int32 component) const
+```
+
+取指定元素与组件。
+
+- 参数 `element`：元素下标。
+- 参数 `component`：组件下标。
+- 返回：组件文本；越界返回空串。
+#### `EdifactSegment::SetValue`（方法）
+
+```cpp
+void SetValue(Int32 element, StringView value)
+```
+
+设置第 element 个元素的第一个组件（必要时补空元素）。
+
+- 参数 `element`：元素下标（>= 0）。
+- 参数 `value`：组件文本。
+#### `EdifactInterchange`（类型）
+
+```cpp
+struct EdifactInterchange {
+```
+
+一份 EDIFACT 交换文件。
+
+#### `EdifactInterchange::Separators`（字段）
+
+```cpp
+EdifactSeparators Separators
+```
+
+解析/生成使用的服务字符。
+
+#### `EdifactInterchange::Segments`（字段）
+
+```cpp
+Collections::List<EdifactSegment> Segments
+```
+
+段列表（按出现顺序）。
+
+#### `EdifactInterchange::Find`（方法）
+
+```cpp
+const EdifactSegment* Find(StringView tag) const
+```
+
+按标签查找第一个段。
+
+- 参数 `tag`：段标签。
+- 返回：段指针；未找到返回 nullptr。
+#### `EdifactInterchange::CountOf`（方法）
+
+```cpp
+Int32 CountOf(StringView tag) const
+```
+
+统计指定标签的段数量。
+
+- 参数 `tag`：段标签。
+- 返回：数量。
+#### `Edifact`（类型）
+
+```cpp
+class Edifact final {
+```
+
+EDIFACT 编解码器。
+
+#### `Edifact::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, EdifactInterchange& interchange, String* error = nullptr)
+```
+
+解析 EDIFACT 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `interchange`：输出；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Edifact::Write`（方法）
+
+```cpp
+static String Write(const EdifactInterchange& interchange, bool writeUna = false)
+```
+
+生成 EDIFACT 文本。
+
+- 参数 `interchange`：交换文件。
+- 参数 `writeUna`：是否写出 UNA 服务字符串建议。
+- 返回：文本（每段以段终止符结束）。
+#### `Edifact::Escape`（方法）
+
+```cpp
+static String Escape(StringView value, const EdifactSeparators& separators)
+```
+
+按当前服务字符转义文本（释放字符加在每个分隔符之前）。
+
+- 参数 `value`：原文。
+- 参数 `separators`：服务字符。
+- 返回：转义文本。
 ## ASL/Formats/ElfFile.h
 
 #### `ElfSection`（类型）

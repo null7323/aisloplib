@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="edifact-交换文件">EDIFACT 交换文件</h3>
+<ul><li>新增 <code>ASL/Formats/Edifact.h</code>：UNA 服务字符串建议（6 个服务字符）、段/元素/组件</li></ul>
+<p>三级拆分、释放字符还原（<code>??</code>、<code>?+</code>、<code>?:</code>、<code>?'</code>）、空组件保留、CR/LF 忽略、 自定义分隔符读写；未终止段、空标签、UNA 不完整、空文档均报错且不修改输出 （Round622，86 checks）。</p>
 <h3 id="gedcom-族谱文本">GEDCOM 族谱文本</h3>
 <ul><li>新增 <code>ASL/Formats/Gedcom.h</code>：层级记录树（0 = 记录）、<code>@XREF@</code> 标识、</li></ul>
 <p>CONC/CONT 值续接、<code>@@</code> 转义往返、按 Xref/标签查找、<code>FindChild</code>/<code>ChildValue</code>/ <code>CountChildren</code>；层级跳跃、行格式、标签字符、未闭合 Xref 均报错且不修改输出 （Round621，88 checks）。</p>

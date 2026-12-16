@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### EDIFACT 交换文件
+- 新增 `ASL/Formats/Edifact.h`：UNA 服务字符串建议（6 个服务字符）、段/元素/组件
+  三级拆分、释放字符还原（`??`、`?+`、`?:`、`?'`）、空组件保留、CR/LF 忽略、
+  自定义分隔符读写；未终止段、空标签、UNA 不完整、空文档均报错且不修改输出
+  （Round622，86 checks）。
+
 ### GEDCOM 族谱文本
 - 新增 `ASL/Formats/Gedcom.h`：层级记录树（0 = 记录）、`@XREF@` 标识、
   CONC/CONT 值续接、`@@` 转义往返、按 Xref/标签查找、`FindChild`/`ChildValue`/
