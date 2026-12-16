@@ -66,6 +66,24 @@ engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
 - `RunScript(language, source, jsonOutput, error, printed?)`：宿主侧执行脚本并把
   返回值转换为 `Serialization::JsonValue`。
 
+### ToolPrompt：工具 schema → LLM 提示词
+
+```cpp
+#include "Extension/Agent/ToolPrompt.h"
+
+const ASL::String markdown = ASL::Agent::ToolPrompt::Markdown(registry);
+const ASL::String compact  = ASL::Agent::ToolPrompt::Compact(registry);
+const ASL::String section  = ASL::Agent::ToolPrompt::Section(registry);
+const ASL::String prompt   = ASL::Agent::ToolPrompt::RenderPrompt(
+    registry, ASL::StringView("工具：\n{{tools}}\n结束"), true);
+```
+
+- `Markdown()`：名称、描述、参数类型与必填标记；`Compact()`：单行签名；
+- `Section()`：带标题的 Markdown 片段，便于直接拼接系统提示；
+- `Names()` / `Json()`：注册顺序名称与原始 OpenAI function JSON；
+- `RenderPrompt()`：把上述文本写入 `PromptBuilder::Render` 的 `{{tools}}` 变量；
+- 内部一次遍历 `ToolsJson()`，不逐工具反复序列化。
+
 ### 脚本定义工具：`defineTool`
 
 脚本可以直接向同一个 `ToolRegistry` 注册新工具（C++ 侧等价调用
@@ -110,6 +128,17 @@ ASL::Agent::UtilityTools::RegisterAll(registry);
 | `mask_secret` | `Extension/Text/SecretMask` | `kind`（email/phone/token/id/bank/name）、`value` |
 | `render_template` | `Extension/Text/StringTemplate` | `template`、`variables`（JSON 对象文本） |
 | `json_diff` | `Extension/Formats/JsonDiff` | `left`、`right`（JSON 文档） |
+
+## 工具错误约定
+
+`UtilityTools` 的适配器对非法输入返回可读错误文本，而不是静默返回空串：
+
+- `mask_secret` 未知 `kind` → `unknown secret kind: ...`
+- `render_template` 非法 `variables` → `invalid variables JSON: ...` /
+  `variables must be a JSON object`
+- `json_diff` 左右文档解析失败 → `invalid left/right JSON: ...`
+
+`run_script` 与脚本定义工具统一使用 `{"ok":false,"error":"..."}` JSON。
 
 ## 生命周期与重入约定
 

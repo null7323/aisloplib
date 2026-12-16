@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 24 |
-| 类型 / 别名 | 43 |
-| 方法 / 函数 | 179 |
+| 头文件 | 25 |
+| 类型 / 别名 | 44 |
+| 方法 / 函数 | 185 |
 | 字段 | 79 |
 | 枚举值 | 6 |
-| 符号总数 | 307 |
-| 已文档化 | 307 |
+| 符号总数 | 314 |
+| 已文档化 | 314 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `Extension/Agent/Agent.h`
 - `Extension/Agent/ScriptBridge.h`
 - `Extension/Agent/ScriptTool.h`
+- `Extension/Agent/ToolPrompt.h`
 - `Extension/Agent/UtilityTools.h`
 
 ## ASL/Agent/AgentClient.h
@@ -2854,6 +2855,80 @@ static bool Register(ToolRegistry& registry, Scripting::ScriptEngine& engine, co
 - 参数 `engine`：执行脚本的引擎。
 - 参数 `name`：工具名（默认 run_script）。
 - 返回：注册成功返回 true；同名已存在返回 false。
+## Extension/Agent/ToolPrompt.h
+
+#### `ToolPrompt`（类型）
+
+```cpp
+class ToolPrompt final {
+```
+
+工具注册表到提示词文本的转换器。
+
+#### `ToolPrompt::Markdown`（方法）
+
+```cpp
+static String Markdown(const ToolRegistry& registry)
+```
+
+生成 Markdown 工具列表。
+
+- 参数 `registry`：工具注册表。
+- 返回：Markdown 文本；无工具时返回 "(no tools)"。
+#### `ToolPrompt::Compact`（方法）
+
+```cpp
+static String Compact(const ToolRegistry& registry)
+```
+
+生成紧凑的一行一个工具的签名列表。
+
+- 参数 `registry`：工具注册表。
+- 返回：每行 `name(param:type,...) - description`。
+#### `ToolPrompt::Section`（方法）
+
+```cpp
+static String Section(const ToolRegistry& registry, const String& heading = String())
+```
+
+生成带标题的 Markdown 提示词片段（可嵌入系统提示）。
+
+- 参数 `registry`：工具注册表。
+- 参数 `heading`：标题；空串时使用 "## 可用工具"。
+- 返回：标题 + 工具列表。
+#### `ToolPrompt::Names`（方法）
+
+```cpp
+static Collections::List<String> Names(const ToolRegistry& registry)
+```
+
+按注册顺序取工具名。
+
+- 参数 `registry`：工具注册表。
+- 返回：名称列表。
+#### `ToolPrompt::Json`（方法）
+
+```cpp
+static String Json(const ToolRegistry& registry, bool pretty = false)
+```
+
+取工具定义 JSON（OpenAI function 形状数组）。
+
+- 参数 `registry`：工具注册表。
+- 参数 `pretty`：是否美化输出。
+- 返回：JSON 文本。
+#### `ToolPrompt::RenderPrompt`（方法）
+
+```cpp
+static String RenderPrompt(const ToolRegistry& registry, StringView templateText, bool compact = false)
+```
+
+把工具说明渲染进 PromptBuilder 模板的 {{tools}} 变量。
+
+- 参数 `registry`：工具注册表。
+- 参数 `templateText`：包含 {{tools}} 的模板。
+- 参数 `compact`：true 用紧凑签名，false 用 Markdown 列表。
+- 返回：替换后的提示词。
 ## Extension/Agent/UtilityTools.h
 
 #### `UtilityTools`（类型）

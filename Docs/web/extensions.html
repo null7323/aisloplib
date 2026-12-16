@@ -140,6 +140,15 @@ engine.Run(ASL::Scripting::ScriptLanguage::JavaScript,
 <p>工具不存在/参数非法时写入宿主错误，脚本执行失败。</p>
 <ul><li><code>hasTool(name)</code>：布尔查询。</li><li><code>listTools()</code>：函数定义数组（<code>name</code> / <code>description</code> / <code>parameters</code>）。</li><li><code>RunScript(language, source, jsonOutput, error, printed?)</code>：宿主侧执行脚本并把</li></ul>
 <p>返回值转换为 <code>Serialization::JsonValue</code>。</p>
+<h3 id="toolprompt工具-schema--llm-提示词">ToolPrompt：工具 schema → LLM 提示词</h3>
+<pre><code class="language-cpp">#include &quot;Extension/Agent/ToolPrompt.h&quot;
+
+const ASL::String markdown = ASL::Agent::ToolPrompt::Markdown(registry);
+const ASL::String compact  = ASL::Agent::ToolPrompt::Compact(registry);
+const ASL::String section  = ASL::Agent::ToolPrompt::Section(registry);
+const ASL::String prompt   = ASL::Agent::ToolPrompt::RenderPrompt(
+    registry, ASL::StringView(&quot;工具：\n{{tools}}\n结束&quot;), true);</code></pre>
+<ul><li><code>Markdown()</code>：名称、描述、参数类型与必填标记；<code>Compact()</code>：单行签名；</li><li><code>Section()</code>：带标题的 Markdown 片段，便于直接拼接系统提示；</li><li><code>Names()</code> / <code>Json()</code>：注册顺序名称与原始 OpenAI function JSON；</li><li><code>RenderPrompt()</code>：把上述文本写入 <code>PromptBuilder::Render</code> 的 <code>{{tools}}</code> 变量；</li><li>内部一次遍历 <code>ToolsJson()</code>，不逐工具反复序列化。</li></ul>
 <h3 id="脚本定义工具definetool">脚本定义工具：<code>defineTool</code></h3>
 <p>脚本可以直接向同一个 <code>ToolRegistry</code> 注册新工具（C++ 侧等价调用 <code>bridge.DefineTool(name, description, parametersJson, source, language)</code>）：</p>
 <pre><code class="language-js">defineTool(
@@ -163,6 +172,12 @@ callTool(&quot;double&quot;, {n: 21});        // -&gt; {&quot;ok&quot;:true,&quo
 <tr><td><code>render_template</code></td><td><code>Extension/Text/StringTemplate</code></td><td><code>template</code>、<code>variables</code>（JSON 对象文本）</td></tr>
 <tr><td><code>json_diff</code></td><td><code>Extension/Formats/JsonDiff</code></td><td><code>left</code>、<code>right</code>（JSON 文档）</td></tr>
 </tbody></table></div>
+<h2 id="工具错误约定">工具错误约定</h2>
+<p><code>UtilityTools</code> 的适配器对非法输入返回可读错误文本，而不是静默返回空串：</p>
+<ul><li><code>mask_secret</code> 未知 <code>kind</code> → <code>unknown secret kind: ...</code></li><li><code>render_template</code> 非法 <code>variables</code> → <code>invalid variables JSON: ...</code> /</li></ul>
+<p><code>variables must be a JSON object</code></p>
+<ul><li><code>json_diff</code> 左右文档解析失败 → <code>invalid left/right JSON: ...</code></li></ul>
+<p><code>run_script</code> 与脚本定义工具统一使用 <code>{"ok":false,"error":"..."}</code> JSON。</p>
 <h2 id="生命周期与重入约定">生命周期与重入约定</h2>
 <ul><li><code>ScriptBridge</code> 安装的宿主函数只捕获 <code>ToolRegistry<em></code> 与 <code>ScriptEngine</em></code>，</li></ul>
 <p>桥对象可先于引擎析构；</p>

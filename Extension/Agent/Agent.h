@@ -8,8 +8,10 @@
 //    * ScriptBridge  —— 在脚本里 callTool/hasTool/listTools 调 Agent 工具
 //    * ScriptTool    —— 向 Agent 注册 run_script 工具
 //    * UtilityTools  —— slugify / mask_secret / render_template / json_diff
+//    * ToolPrompt    —— 从 schema 生成 Markdown/紧凑提示词与工具 JSON
 // ============================================================================
 
 #include "ScriptBridge.h"
 #include "ScriptTool.h"
 #include "UtilityTools.h"
+#include "ToolPrompt.h"

@@ -67,7 +67,7 @@ namespace ASL::Agent
                     if (kind == String("id")) { return Utility::SecretMask::IdCard(value); }
                     if (kind == String("bank")) { return Utility::SecretMask::BankCard(value); }
                     if (kind == String("name")) { return Utility::SecretMask::Name(value); }
-                    return String();
+                    return String("unknown secret kind: ") + kind;
                 });
         }
 
@@ -89,10 +89,13 @@ namespace ASL::Agent
                     if (!variablesText.IsEmpty())
                     {
                         String error;
-                        if (!Serialization::JsonValue::TryParse(variablesText, variables, &error) ||
-                            !variables.IsObject())
+                        if (!Serialization::JsonValue::TryParse(variablesText, variables, &error))
                         {
-                            return String();
+                            return String("invalid variables JSON: ") + error;
+                        }
+                        if (!variables.IsObject())
+                        {
+                            return String("variables must be a JSON object");
                         }
                     }
                     Text::StringTemplate renderer(arguments.Get("template").AsString());
@@ -115,15 +118,25 @@ namespace ASL::Agent
             return registry.Register(
                 String("json_diff"),
                 String("Compare two JSON documents and return an RFC 6902 JSON Patch array. "
-                       "Returns an empty string if either document is invalid JSON."),
+                       "Returns an 'invalid left/right JSON' message if parsing fails."),
                 ToolHelpers::Params({
                     ToolHelpers::Text(String("left"), String("Left JSON document.")),
                     ToolHelpers::Text(String("right"), String("Right JSON document."))}),
                 [](const Serialization::JsonValue& arguments)
                 {
-                    return Serialization::JsonDiff::ToJsonPatch(
-                        arguments.Get("left").AsString(),
-                        arguments.Get("right").AsString());
+                    const String leftText = arguments.Get("left").AsString();
+                    const String rightText = arguments.Get("right").AsString();
+                    Serialization::JsonValue parsed;
+                    String error;
+                    if (!Serialization::JsonValue::TryParse(leftText, parsed, &error))
+                    {
+                        return String("invalid left JSON: ") + error;
+                    }
+                    if (!Serialization::JsonValue::TryParse(rightText, parsed, &error))
+                    {
+                        return String("invalid right JSON: ") + error;
+                    }
+                    return Serialization::JsonDiff::ToJsonPatch(leftText, rightText);
                 });
         }
 

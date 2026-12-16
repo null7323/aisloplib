@@ -4,6 +4,14 @@
 
 ## 2026-12-15
 
+### 工具提示词与错误可见性
+- 新增 `Extension/Agent/ToolPrompt.h`：从 `ToolRegistry` 的 schema 一次遍历生成
+  Markdown / 紧凑签名 / JSON / 名称列表，并提供 `RenderPrompt` 接入 `PromptBuilder`
+  的 `{{tools}}` 模板变量。
+- 修复 `UtilityTools` 静默失败：未知脱敏类型、非法模板变量、非法 JSON 文档
+  现在返回明确的错误文本。
+- `Docs/Extensions.md` 补充 ToolPrompt 与工具错误约定。
+
 ### 脚本定义工具与执行期重入修复
 - 修复 `ToolRegistry::TryExecute` 持有处理器引用调用的问题：处理器内注册/注销工具
   会使存储重新分配，改为先复制处理器再调用。
