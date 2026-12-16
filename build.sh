@@ -981,6 +981,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/GeoJson.h"
         "ASL/Formats/Gpx.h"
         "ASL/Formats/Opml.h"
+        "ASL/Formats/Xbel.h"
         "ASL/Cryptography/Pem.h"
         "ASL/Gui/GuiKanbanBoard.h"
         "ASL/Gui/GuiNotificationCenter.h"

@@ -59,6 +59,7 @@
 #include "GeoJson.h"
 #include "Gpx.h"
 #include "Opml.h"
+#include "Xbel.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

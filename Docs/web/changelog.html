@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="xbel-书签">XBEL 书签</h3>
+<ul><li>新增 <code>ASL/Formats/Xbel.h</code>：bookmark/folder/separator 三类节点、href/id/</li></ul>
+<p>added/modified/folded 属性、title/desc 子元素、文件夹递归嵌套、未知元素忽略、 递归节点计数与书签计数、缩进写出；根元素不符或 XML 损坏均不修改输出 （Round626，53 checks）。</p>
 <h3 id="opml-大纲">OPML 大纲</h3>
 <ul><li>新增 <code>ASL/Formats/Opml.h</code>：head（title/dateCreated/dateModified/ownerName/</li></ul>
 <p>ownerEmail）、outline 递归嵌套与 text/title/type/xmlUrl/htmlUrl 属性、 属性名大小写不敏感（xmlurl 亦可）、递归计数与缩进写出；根元素/body 缺失与 XML 损坏均报错且不修改输出（Round625，53 checks）。</p>

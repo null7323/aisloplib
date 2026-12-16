@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### XBEL 书签
+- 新增 `ASL/Formats/Xbel.h`：bookmark/folder/separator 三类节点、href/id/
+  added/modified/folded 属性、title/desc 子元素、文件夹递归嵌套、未知元素忽略、
+  递归节点计数与书签计数、缩进写出；根元素不符或 XML 损坏均不修改输出
+  （Round626，53 checks）。
+
 ### OPML 大纲
 - 新增 `ASL/Formats/Opml.h`：head（title/dateCreated/dateModified/ownerName/
   ownerEmail）、outline 递归嵌套与 text/title/type/xmlUrl/htmlUrl 属性、

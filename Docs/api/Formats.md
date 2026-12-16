@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 67 |
-| 类型 / 别名 | 226 |
-| 方法 / 函数 | 781 |
-| 字段 | 565 |
-| 枚举值 | 179 |
-| 符号总数 | 1751 |
-| 已文档化 | 1751 |
+| 头文件 | 68 |
+| 类型 / 别名 | 230 |
+| 方法 / 函数 | 786 |
+| 字段 | 577 |
+| 枚举值 | 182 |
+| 符号总数 | 1775 |
+| 已文档化 | 1775 |
 
 ## 头文件
 
@@ -71,6 +71,7 @@
 - `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/WebVtt.h`
+- `ASL/Formats/Xbel.h`
 - `ASL/Formats/YEnc.h`
 - `ASL/Formats/Yaml.h`
 - `Extension/Formats/Csv.h`
@@ -14242,6 +14243,208 @@ static std::string FormatTime(UInt64 milliseconds)
 
 - 参数 `milliseconds`：毫秒数。
 - 返回：时间文本。
+## ASL/Formats/Xbel.h
+
+#### `XbelNodeKind`（类型）
+
+```cpp
+enum class XbelNodeKind : UInt8 {
+```
+
+XBEL 节点类型。
+
+#### `Bookmark`（枚举值）
+
+```cpp
+Bookmark = 0
+```
+
+书签（带 href）。
+
+#### `Folder`（枚举值）
+
+```cpp
+Folder = 1
+```
+
+文件夹（可含子节点）。
+
+#### `Separator`（枚举值）
+
+```cpp
+Separator = 2
+```
+
+分隔线。
+
+#### `XbelNode`（类型）
+
+```cpp
+struct XbelNode {
+```
+
+一个 XBEL 节点。
+
+#### `XbelNode::Kind`（字段）
+
+```cpp
+XbelNodeKind Kind = XbelNodeKind::Bookmark
+```
+
+节点类型。
+
+#### `XbelNode::Id`（字段）
+
+```cpp
+String Id
+```
+
+可选 id。
+
+#### `XbelNode::Href`（字段）
+
+```cpp
+String Href
+```
+
+书签地址。
+
+#### `XbelNode::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `XbelNode::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述。
+
+#### `XbelNode::Added`（字段）
+
+```cpp
+String Added
+```
+
+添加时间（原样保留）。
+
+#### `XbelNode::Modified`（字段）
+
+```cpp
+String Modified
+```
+
+修改时间（原样保留）。
+
+#### `XbelNode::Folded`（字段）
+
+```cpp
+bool Folded = false
+```
+
+文件夹是否折叠。
+
+#### `XbelNode::Children`（字段）
+
+```cpp
+Collections::List<XbelNode> Children
+```
+
+子节点（仅文件夹使用）。
+
+#### `XbelNode::Count`（方法）
+
+```cpp
+Int32 Count() const
+```
+
+递归统计节点数量（含自身）。
+
+- 返回：节点数。
+#### `XbelDocument`（类型）
+
+```cpp
+struct XbelDocument {
+```
+
+一份 XBEL 文档。
+
+#### `XbelDocument::String`（方法）
+
+```cpp
+String Version = String("1.0")
+```
+
+版本（默认 1.0）。
+
+#### `XbelDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+文档标题。
+
+#### `XbelDocument::Description`（字段）
+
+```cpp
+String Description
+```
+
+文档描述。
+
+#### `XbelDocument::Nodes`（字段）
+
+```cpp
+Collections::List<XbelNode> Nodes
+```
+
+顶层节点。
+
+#### `XbelDocument::BookmarkCount`（方法）
+
+```cpp
+Int32 BookmarkCount() const
+```
+
+递归统计书签数量。
+
+- 返回：书签数。
+#### `Xbel`（类型）
+
+```cpp
+class Xbel final {
+```
+
+XBEL 编解码器。
+
+#### `Xbel::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, XbelDocument& document, String* error = nullptr)
+```
+
+解析 XBEL 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Xbel::Write`（方法）
+
+```cpp
+static String Write(const XbelDocument& document)
+```
+
+生成 XBEL 文本（含 XML 声明与缩进）。
+
+- 参数 `document`：文档。
+- 返回：XBEL 文本。
 ## ASL/Formats/YEnc.h
 
 #### `YEncFileInfo`（类型）
