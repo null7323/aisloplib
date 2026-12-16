@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 61 |
-| 类型 / 别名 | 203 |
-| 方法 / 函数 | 735 |
-| 字段 | 500 |
+| 头文件 | 62 |
+| 类型 / 别名 | 206 |
+| 方法 / 函数 | 740 |
+| 字段 | 510 |
 | 枚举值 | 179 |
-| 符号总数 | 1617 |
-| 已文档化 | 1617 |
+| 符号总数 | 1635 |
+| 已文档化 | 1635 |
 
 ## 头文件
 
@@ -51,6 +51,7 @@
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/PropertyList.h`
 - `ASL/Formats/ProtobufWire.h`
+- `ASL/Formats/Qif.h`
 - `ASL/Formats/QrCode.h`
 - `ASL/Formats/RobotsTxt.h`
 - `ASL/Formats/Sdp.h`
@@ -9268,6 +9269,167 @@ bool SkipField(ProtobufWireType type)
 
 - 参数 `type`：wire type。
 - 返回：成功返回 true（group 返回 false）。
+## ASL/Formats/Qif.h
+
+#### `QifRecord`（类型）
+
+```cpp
+struct QifRecord {
+```
+
+QIF 记录（一笔交易）。
+
+#### `QifRecord::Date`（字段）
+
+```cpp
+String Date
+```
+
+日期原文（未解析）。
+
+#### `QifRecord::Amount`（字段）
+
+```cpp
+String Amount
+```
+
+金额原文（未解析）。
+
+#### `QifRecord::Payee`（字段）
+
+```cpp
+String Payee
+```
+
+收款方/交易对方。
+
+#### `QifRecord::Memo`（字段）
+
+```cpp
+String Memo
+```
+
+备注。
+
+#### `QifRecord::Category`（字段）
+
+```cpp
+String Category
+```
+
+类别（可含 "/" 拆分类别）。
+
+#### `QifRecord::Number`（字段）
+
+```cpp
+String Number
+```
+
+支票号/编号。
+
+#### `QifRecord::Cleared`（字段）
+
+```cpp
+String Cleared
+```
+
+清算状态原文（"X"、"*" 或空）。
+
+#### `QifRecord::Address`（字段）
+
+```cpp
+Collections::List<String> Address
+```
+
+地址行（按出现顺序）。
+
+#### `QifRecord::Extra`（字段）
+
+```cpp
+Collections::List<std::pair<char, String>> Extra
+```
+
+未识别的字段（字段字母 + 内容），保留以便往返。
+
+#### `QifDocument`（类型）
+
+```cpp
+struct QifDocument {
+```
+
+QIF 文档。
+
+#### `QifDocument::String`（方法）
+
+```cpp
+String TypeName = String("Bank")
+```
+
+类型行（如 "Bank"、"CCard"、"Invst"）。
+
+#### `QifDocument::Records`（字段）
+
+```cpp
+Collections::List<QifRecord> Records
+```
+
+记录列表。
+
+#### `Qif`（类型）
+
+```cpp
+class Qif final {
+```
+
+QIF 编解码器。
+
+#### `Qif::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, QifDocument& document, String* error = nullptr)
+```
+
+解析 QIF 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Qif::Write`（方法）
+
+```cpp
+static String Write(const QifDocument& document)
+```
+
+生成 QIF 文本。
+
+- 参数 `document`：文档。
+- 返回：文本。
+#### `Qif::TryParseAmount`（方法）
+
+```cpp
+static bool TryParseAmount(StringView text, Int64& value) noexcept
+```
+
+解析 QIF 金额（千位逗号、括号负数、正负号、尾随空白）。
+
+- 参数 `text`：金额文本。
+- 参数 `value`：输出以分为单位的整数。
+- 返回：合法返回 true。
+#### `Qif::TryParseDate`（方法）
+
+```cpp
+static bool TryParseDate(StringView text, Int32& year, Int32& month, Int32& day, bool dayFirst = false) noexcept
+```
+
+解析 QIF 日期为年/月/日。
+
+- 参数 `text`：日期文本。
+- 参数 `year`：输出年份（两位年份按 2000 年后的世纪补齐）。
+- 参数 `month`：输出月份。
+- 参数 `day`：输出日。
+- 参数 `dayFirst`：true 表示先行 DD/MM/YYYY 口径。
+- 返回：合法返回 true。
 ## ASL/Formats/QrCode.h
 
 #### `QrEccLevel`（类型）

@@ -4,6 +4,13 @@
 
 ## 2026-12-17
 
+### QIF 账目读写
+- 新增 `ASL/Formats/Qif.h`：`!Type:` 类型行与 `^` 结束的记录、D/T/P/M/L/N/C/A
+  字段、未知字段按原字母保留并可往返、CRLF 与末尾缺 `^` 容错；
+  `TryParseAmount`（千位逗号、括号负数、正负号、最多两位小数）与
+  `TryParseDate`（MM/DD/YYYY、M/D/YY、YYYY-MM-DD、可选 DD/MM/YYYY，含闰年校验）
+  （Round620，94 checks）。
+
 ### uuencode / begin-base64
 - 新增 `ASL/Formats/Uuencode.h`：经典 6 位编码（行首字节数 + 32、6 位值 + 32）、
   `begin`/`` ` ``/`end` 结构、八进制权限与含空格文件名、行宽钳制、
