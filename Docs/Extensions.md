@@ -129,6 +129,30 @@ ASL::Agent::UtilityTools::RegisterAll(registry);
 | `render_template` | `Extension/Text/StringTemplate` | `template`、`variables`（JSON 对象文本） |
 | `json_diff` | `Extension/Formats/JsonDiff` | `left`、`right`（JSON 文档） |
 
+### ToolChain：顺序编排多个工具
+
+```cpp
+ASL::Agent::ToolChain::Register(registry);   // 注册 run_chain 工具
+```
+
+链定义：
+
+```json
+[
+  {"tool":"slugify","arguments":{"text":"Hello World"},"as":"slug"},
+  {"tool":"render_template","arguments":{
+     "template":"ID={{name}}",
+     "variables":"{\"name\":\"{{slug}}\"}"}}
+]
+```
+
+- `arguments` 先渲染 `{{alias}}` / `{{stepN}}`（复用 `StringTemplate`），再解析回 JSON；
+- 每个结果同时写入 `alias` 与 `stepN` 变量，供后续步骤使用；
+- 成功返回 `{"ok":true,"results":[...],"outputs":{...}}`；
+- 任一步失败即停，返回 `{"ok":false,"failedStep":N,"tool":...,"error":...}`；
+- `steps` 参数可传 JSON 数组或数组文本；`maxSteps` 默认 32，防止失控链；
+  工具处理器抛出的异常会被转成失败 JSON。
+
 ### ToolResilience：重试与缓存包装
 
 ```cpp

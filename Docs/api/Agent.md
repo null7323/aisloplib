@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 26 |
-| 类型 / 别名 | 46 |
-| 方法 / 函数 | 195 |
-| 字段 | 82 |
+| 头文件 | 27 |
+| 类型 / 别名 | 47 |
+| 方法 / 函数 | 198 |
+| 字段 | 83 |
 | 枚举值 | 6 |
-| 符号总数 | 329 |
-| 已文档化 | 329 |
+| 符号总数 | 334 |
+| 已文档化 | 334 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `Extension/Agent/Agent.h`
 - `Extension/Agent/ScriptBridge.h`
 - `Extension/Agent/ScriptTool.h`
+- `Extension/Agent/ToolChain.h`
 - `Extension/Agent/ToolPrompt.h`
 - `Extension/Agent/ToolResilience.h`
 - `Extension/Agent/UtilityTools.h`
@@ -2856,6 +2857,59 @@ static bool Register(ToolRegistry& registry, Scripting::ScriptEngine& engine, co
 - 参数 `engine`：执行脚本的引擎。
 - 参数 `name`：工具名（默认 run_script）。
 - 返回：注册成功返回 true；同名已存在返回 false。
+## Extension/Agent/ToolChain.h
+
+#### `ToolChain`（类型）
+
+```cpp
+class ToolChain final {
+```
+
+顺序执行工具链并汇总结果。
+
+#### `ToolChain::DefaultMaxSteps`（字段）
+
+```cpp
+static constexpr UInt32 DefaultMaxSteps = 32
+```
+
+默认最大步数。
+
+#### `ToolChain::Run`（方法）
+
+```cpp
+static Serialization::JsonValue Run( const ToolRegistry& registry, const Serialization::JsonValue& chain, UInt32 maxSteps = 0)
+```
+
+执行工具链。
+
+- 参数 `registry`：工具注册表。
+- 参数 `chain`：步骤数组 JSON。
+- 参数 `maxSteps`：最大步数（0 时用默认值）。
+- 返回：结果 JSON：成功为 {ok,results,outputs}，失败为 {ok:false,failedStep,tool,error,results}。
+#### `ToolChain::RunText`（方法）
+
+```cpp
+static String RunText(const ToolRegistry& registry, const String& chainText, UInt32 maxSteps = 0)
+```
+
+执行 JSON 文本形式的工具链。
+
+- 参数 `registry`：工具注册表。
+- 参数 `chainText`：步骤数组 JSON 文本。
+- 参数 `maxSteps`：最大步数（0 用默认值）。
+- 返回：结果 JSON 文本。
+#### `ToolChain::Register`（方法）
+
+```cpp
+static bool Register(ToolRegistry& registry, const String& name = String("run_chain"))
+```
+
+注册 run_chain 工具。
+
+- 参数 `registry`：目标注册表。
+- 参数 `name`：工具名（默认 run_chain）。
+- 返回：注册成功返回 true。
 ## Extension/Agent/ToolPrompt.h
 
 #### `ToolPrompt`（类型）

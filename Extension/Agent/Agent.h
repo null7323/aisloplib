@@ -10,6 +10,7 @@
 //    * UtilityTools  —— slugify / mask_secret / render_template / json_diff
 //    * ToolPrompt    —— 从 schema 生成 Markdown/紧凑提示词与工具 JSON
 //    * ToolResilience—— 用 RetryPolicy + LruCache 包装工具
+//    * ToolChain    —— 顺序编排工具并用前序结果渲染后续参数
 // ============================================================================
 
 #include "ScriptBridge.h"
@@ -17,3 +18,4 @@
 #include "UtilityTools.h"
 #include "ToolPrompt.h"
 #include "ToolResilience.h"
+#include "ToolChain.h"

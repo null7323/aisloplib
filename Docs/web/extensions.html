@@ -172,6 +172,17 @@ callTool(&quot;double&quot;, {n: 21});        // -&gt; {&quot;ok&quot;:true,&quo
 <tr><td><code>render_template</code></td><td><code>Extension/Text/StringTemplate</code></td><td><code>template</code>、<code>variables</code>（JSON 对象文本）</td></tr>
 <tr><td><code>json_diff</code></td><td><code>Extension/Formats/JsonDiff</code></td><td><code>left</code>、<code>right</code>（JSON 文档）</td></tr>
 </tbody></table></div>
+<h3 id="toolchain顺序编排多个工具">ToolChain：顺序编排多个工具</h3>
+<pre><code class="language-cpp">ASL::Agent::ToolChain::Register(registry);   // 注册 run_chain 工具</code></pre>
+<p>链定义：</p>
+<pre><code class="language-json">[
+  {&quot;tool&quot;:&quot;slugify&quot;,&quot;arguments&quot;:{&quot;text&quot;:&quot;Hello World&quot;},&quot;as&quot;:&quot;slug&quot;},
+  {&quot;tool&quot;:&quot;render_template&quot;,&quot;arguments&quot;:{
+     &quot;template&quot;:&quot;ID={{name}}&quot;,
+     &quot;variables&quot;:&quot;{\&quot;name\&quot;:\&quot;{{slug}}\&quot;}&quot;}}
+]</code></pre>
+<ul><li><code>arguments</code> 先渲染 <code>{{alias}}</code> / <code>{{stepN}}</code>（复用 <code>StringTemplate</code>），再解析回 JSON；</li><li>每个结果同时写入 <code>alias</code> 与 <code>stepN</code> 变量，供后续步骤使用；</li><li>成功返回 <code>{"ok":true,"results":[...],"outputs":{...}}</code>；</li><li>任一步失败即停，返回 <code>{"ok":false,"failedStep":N,"tool":...,"error":...}</code>；</li><li><code>steps</code> 参数可传 JSON 数组或数组文本；<code>maxSteps</code> 默认 32，防止失控链；</li></ul>
+<p>工具处理器抛出的异常会被转成失败 JSON。</p>
 <h3 id="toolresilience重试与缓存包装">ToolResilience：重试与缓存包装</h3>
 <pre><code class="language-cpp">ASL::Agent::ToolResilience::Options options;
 options.Retry.MaxAttempts = 3;

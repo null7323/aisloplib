@@ -4,6 +4,12 @@
 
 ## 2026-12-15
 
+### 工具链编排
+- 新增 `Extension/Agent/ToolChain.h`：顺序执行工具链，用前序结果渲染后续参数，
+  注册 `run_chain` Agent 工具；支持 alias/stepN 变量、maxSteps 上限、
+  失败时返回 failedStep 与部分结果。
+- `Docs/Extensions.md` 补充工具链定义与结果格式。
+
 ### 工具弹性包装
 - 新增 `Extension/Agent/ToolResilience.h`：用 `Extension/Utility/RetryPolicy` 与
   `LruCache` 包装已注册工具，提供重试、成功结果缓存、统计与可读失败文本；
