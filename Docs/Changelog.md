@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### GEDCOM 族谱文本
+- 新增 `ASL/Formats/Gedcom.h`：层级记录树（0 = 记录）、`@XREF@` 标识、
+  CONC/CONT 值续接、`@@` 转义往返、按 Xref/标签查找、`FindChild`/`ChildValue`/
+  `CountChildren`；层级跳跃、行格式、标签字符、未闭合 Xref 均报错且不修改输出
+  （Round621，88 checks）。
+
 ### QIF 账目读写
 - 新增 `ASL/Formats/Qif.h`：`!Type:` 类型行与 `^` 结束的记录、D/T/P/M/L/N/C/A
   字段、未知字段按原字母保留并可往返、CRLF 与末尾缺 `^` 容错；

@@ -54,6 +54,7 @@
 #include "YEnc.h"
 #include "Uuencode.h"
 #include "Qif.h"
+#include "Gedcom.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

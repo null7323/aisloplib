@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 62 |
-| 类型 / 别名 | 206 |
-| 方法 / 函数 | 740 |
-| 字段 | 510 |
+| 头文件 | 63 |
+| 类型 / 别名 | 209 |
+| 方法 / 函数 | 749 |
+| 字段 | 516 |
 | 枚举值 | 179 |
-| 符号总数 | 1635 |
-| 已文档化 | 1635 |
+| 符号总数 | 1653 |
+| 已文档化 | 1653 |
 
 ## 头文件
 
@@ -30,6 +30,7 @@
 - `ASL/Formats/EnvFile.h`
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
+- `ASL/Formats/Gedcom.h`
 - `ASL/Formats/GlbFile.h`
 - `ASL/Formats/HarFile.h`
 - `ASL/Formats/ICalendar.h`
@@ -3429,6 +3430,172 @@ static bool Parse(const UInt8* data, SizeType size, FlacMetadata& metadata)
 - 参数 `size`：字节数。
 - 参数 `metadata`：输出；失败时保持原值。
 - 返回：魔数、块链与各块内容都合法时返回 true。
+## ASL/Formats/Gedcom.h
+
+#### `GedcomRecord`（类型）
+
+```cpp
+struct GedcomRecord {
+```
+
+GEDCOM 节点（层级 0 的节点即一条记录）。
+
+#### `GedcomRecord::Level`（字段）
+
+```cpp
+Int32 Level
+```
+
+层级（0 = 记录）。
+
+#### `GedcomRecord::Xref`（字段）
+
+```cpp
+String Xref
+```
+
+交叉引用标识（含两侧 '@'，可为空）。
+
+#### `GedcomRecord::Tag`（字段）
+
+```cpp
+String Tag
+```
+
+标签（如 HEAD/INDI/NAME/BIRT）。
+
+#### `GedcomRecord::Value`（字段）
+
+```cpp
+String Value
+```
+
+值（已还原 "@@" 转义，可能含换行）。
+
+#### `GedcomRecord::Children`（字段）
+
+```cpp
+Collections::List<GedcomRecord> Children
+```
+
+子节点。
+
+#### `GedcomRecord::FindChild`（方法）
+
+```cpp
+const GedcomRecord* FindChild(StringView tag) const
+```
+
+按标签查找第一个子节点。
+
+- 参数 `tag`：标签（大小写敏感）。
+- 返回：子节点指针；不存在返回 nullptr。
+#### `GedcomRecord::ChildValue`（方法）
+
+```cpp
+String ChildValue(StringView tag) const
+```
+
+取第一个同名子节点的值。
+
+- 参数 `tag`：标签。
+- 返回：值；不存在返回空串。
+#### `GedcomRecord::CountChildren`（方法）
+
+```cpp
+Int32 CountChildren(StringView tag) const
+```
+
+统计同名子节点数量。
+
+- 参数 `tag`：标签。
+- 返回：数量。
+#### `GedcomDocument`（类型）
+
+```cpp
+struct GedcomDocument {
+```
+
+GEDCOM 文档。
+
+#### `GedcomDocument::Records`（字段）
+
+```cpp
+Collections::List<GedcomRecord> Records
+```
+
+层级 0 的记录（通常以 HEAD 开头、TRLR 结尾）。
+
+#### `GedcomDocument::FindRecord`（方法）
+
+```cpp
+const GedcomRecord* FindRecord(StringView xref) const
+```
+
+按 Xref 查找记录（允许省略两侧 '@'）。
+
+- 参数 `xref`：标识。
+- 返回：记录指针；未找到返回 nullptr。
+#### `GedcomDocument::FindRecordByTag`（方法）
+
+```cpp
+const GedcomRecord* FindRecordByTag(StringView tag) const
+```
+
+取指定标签的第一条记录。
+
+- 参数 `tag`：标签。
+- 返回：记录指针；未找到返回 nullptr。
+#### `Gedcom`（类型）
+
+```cpp
+class Gedcom final {
+```
+
+GEDCOM 编解码器。
+
+#### `Gedcom::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GedcomDocument& document, String* error = nullptr)
+```
+
+解析 GEDCOM 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Gedcom::Write`（方法）
+
+```cpp
+static String Write(const GedcomDocument& document)
+```
+
+生成 GEDCOM 文本（LF 换行，末尾带换行）。
+
+- 参数 `document`：文档。
+- 返回：文本。
+#### `Gedcom::Escape`（方法）
+
+```cpp
+static String Escape(StringView text)
+```
+
+把值中的 '@' 转义为 '@@'。
+
+- 参数 `text`：原文。
+- 返回：转义文本。
+#### `Gedcom::Unescape`（方法）
+
+```cpp
+static String Unescape(StringView text)
+```
+
+把 "@@" 还原为 '@'。
+
+- 参数 `text`：转义文本。
+- 返回：原文。
 ## ASL/Formats/GlbFile.h
 
 #### `GlbFile`（类型）

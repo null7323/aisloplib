@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="gedcom-族谱文本">GEDCOM 族谱文本</h3>
+<ul><li>新增 <code>ASL/Formats/Gedcom.h</code>：层级记录树（0 = 记录）、<code>@XREF@</code> 标识、</li></ul>
+<p>CONC/CONT 值续接、<code>@@</code> 转义往返、按 Xref/标签查找、<code>FindChild</code>/<code>ChildValue</code>/ <code>CountChildren</code>；层级跳跃、行格式、标签字符、未闭合 Xref 均报错且不修改输出 （Round621，88 checks）。</p>
 <h3 id="qif-账目读写">QIF 账目读写</h3>
 <ul><li>新增 <code>ASL/Formats/Qif.h</code>：<code>!Type:</code> 类型行与 <code>^</code> 结束的记录、D/T/P/M/L/N/C/A</li></ul>
 <p>字段、未知字段按原字母保留并可往返、CRLF 与末尾缺 <code>^</code> 容错； <code>TryParseAmount</code>（千位逗号、括号负数、正负号、最多两位小数）与 <code>TryParseDate</code>（MM/DD/YYYY、M/D/YY、YYYY-MM-DD、可选 DD/MM/YYYY，含闰年校验） （Round620，94 checks）。</p>
