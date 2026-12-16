@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### KanbanBoard 看板
+- 新增 `ASL/Gui/GuiKanbanBoard.h`：多列卡片数据结构、按 Id 查找、选中钳制与
+  方向键/Home/End/Page 导航、Enter 激活、跨列与同列移动（同列下移自动补偿）、
+  列头计数、强调色条与选中边框绘制；XAML 注册 `KanbanBoard` 与
+  `ColumnWidth`/`CardHeight`/`ShowCardCount`（Round616，145 checks）。
+
 ### PEM / ASCII armor 解析与生成
 - 新增 `ASL/Cryptography/Pem.h`：多块解析（允许 BEGIN 之前的前导文本）、RFC 1421
   头部读写、`Proc-Type`/`DEK-Info` 加密判定、PGP `=CRC` 校验行与 CRC-24、

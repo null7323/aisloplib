@@ -974,6 +974,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/CueSheet.h"
         "ASL/Formats/Mbox.h"
         "ASL/Cryptography/Pem.h"
+        "ASL/Gui/GuiKanbanBoard.h"
         "ASL/Formats/AvroBinary.h"
         "ASL/Formats/VCard.h"
         "ASL/Formats/SubRip.h"

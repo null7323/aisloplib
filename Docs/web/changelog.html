@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="kanbanboard-看板">KanbanBoard 看板</h3>
+<ul><li>新增 <code>ASL/Gui/GuiKanbanBoard.h</code>：多列卡片数据结构、按 Id 查找、选中钳制与</li></ul>
+<p>方向键/Home/End/Page 导航、Enter 激活、跨列与同列移动（同列下移自动补偿）、 列头计数、强调色条与选中边框绘制；XAML 注册 <code>KanbanBoard</code> 与 <code>ColumnWidth</code>/<code>CardHeight</code>/<code>ShowCardCount</code>（Round616，145 checks）。</p>
 <h3 id="pem---ascii-armor-解析与生成">PEM / ASCII armor 解析与生成</h3>
 <ul><li>新增 <code>ASL/Cryptography/Pem.h</code>：多块解析（允许 BEGIN 之前的前导文本）、RFC 1421</li></ul>
 <p>头部读写、<code>Proc-Type</code>/<code>DEK-Info</code> 加密判定、PGP <code>=CRC</code> 校验行与 CRC-24、 Base64 行宽/CRLF/校验行生成、标签合法性校验；失败时不修改输出（Round615，78 checks）。</p>

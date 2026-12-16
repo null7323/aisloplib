@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 63 |
-| 类型 / 别名 | 368 |
-| 方法 / 函数 | 2985 |
-| 字段 | 1223 |
+| 头文件 | 64 |
+| 类型 / 别名 | 371 |
+| 方法 / 函数 | 3023 |
+| 字段 | 1240 |
 | 枚举值 | 154 |
-| 符号总数 | 4730 |
-| 已文档化 | 4730 |
+| 符号总数 | 4788 |
+| 已文档化 | 4788 |
 
 ## 头文件
 
@@ -39,6 +39,7 @@
 - `ASL/Gui/GuiInteraction.h`
 - `ASL/Gui/GuiInteractiveMore.h`
 - `ASL/Gui/GuiItemsControl.h`
+- `ASL/Gui/GuiKanbanBoard.h`
 - `ASL/Gui/GuiLayoutMore.h`
 - `ASL/Gui/GuiMenusMore.h`
 - `ASL/Gui/GuiNavigation.h`
@@ -17417,6 +17418,520 @@ void SetSelectedIndex(Int32 index)
 设置选中并通知。
 
 - 参数 `index`：下标；越界按 -1 处理。
+## ASL/Gui/GuiKanbanBoard.h
+
+#### `KanbanCard`（类型）
+
+```cpp
+struct KanbanCard {
+```
+
+看板上的一张卡片。
+
+#### `KanbanCard::Id`（字段）
+
+```cpp
+String Id
+```
+
+稳定标识（用于查找与跨列移动）。
+
+#### `KanbanCard::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `KanbanCard::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述（可为空）。
+
+#### `KanbanCard::Tag`（字段）
+
+```cpp
+String Tag
+```
+
+标签文本（可为空）。
+
+#### `KanbanCard::FromArgb`（方法）
+
+```cpp
+Drawing::Color Accent = Drawing::Color::FromArgb(0xFF3B82F6u)
+```
+
+左侧强调色条。
+
+#### `KanbanColumn`（类型）
+
+```cpp
+struct KanbanColumn {
+```
+
+看板中的一列。
+
+#### `KanbanColumn::Title`（字段）
+
+```cpp
+String Title
+```
+
+列标题。
+
+#### `KanbanColumn::Cards`（字段）
+
+```cpp
+Collections::List<KanbanCard> Cards
+```
+
+该列的卡片（顺序即显示顺序）。
+
+#### `KanbanColumn::FromArgb`（方法）
+
+```cpp
+Drawing::Color HeaderBackground = Drawing::Color::FromArgb(0xFFF1F3F5u)
+```
+
+列标题栏底色。
+
+#### `KanbanBoard`（类型）
+
+```cpp
+class KanbanBoard final : public UiElement {
+```
+
+看板控件。
+
+#### `KanbanBoard::GetTypeName`（方法）
+
+```cpp
+const char* GetTypeName() const noexcept override
+```
+
+类型名。
+
+#### `KanbanBoard::Columns`（字段）
+
+```cpp
+Collections::List<KanbanColumn> Columns
+```
+
+全部列。
+
+#### `KanbanBoard::SelectedColumn`（字段）
+
+```cpp
+Int32 SelectedColumn
+```
+
+选中列（-1 = 无）。
+
+#### `KanbanBoard::SelectedCard`（字段）
+
+```cpp
+Int32 SelectedCard
+```
+
+选中卡片在该列中的位置（-1 = 无）。
+
+#### `KanbanBoard::ColumnWidth`（字段）
+
+```cpp
+Int32 ColumnWidth = 240
+```
+
+列宽。
+
+#### `KanbanBoard::CardHeight`（字段）
+
+```cpp
+Int32 CardHeight = 64
+```
+
+卡片高度。
+
+#### `KanbanBoard::CardSpacing`（字段）
+
+```cpp
+Int32 CardSpacing = 8
+```
+
+卡片垂直间距。
+
+#### `KanbanBoard::ColumnSpacing`（字段）
+
+```cpp
+Int32 ColumnSpacing = 12
+```
+
+列水平间距。
+
+#### `KanbanBoard::HeaderHeight`（字段）
+
+```cpp
+Int32 HeaderHeight = 32
+```
+
+列标题栏高度。
+
+#### `KanbanBoard::Padding`（字段）
+
+```cpp
+Int32 Padding = 10
+```
+
+看板内边距。
+
+#### `KanbanBoard::CardPadding`（字段）
+
+```cpp
+Int32 CardPadding = 8
+```
+
+卡片与列边的水平内边距。
+
+#### `KanbanBoard::ShowCardCount`（字段）
+
+```cpp
+bool ShowCardCount = true
+```
+
+是否在标题栏右侧显示卡片数量。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color BoardBackground = Drawing::Color::FromArgb(0xFFFAFAFAu)
+```
+
+看板底色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color ColumnBackground = Drawing::Color::FromArgb(0xFFECEEF0u)
+```
+
+列底色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color CardBackground = Drawing::Color::FromArgb(0xFFFFFFFFu)
+```
+
+卡片底色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color CardBorder = Drawing::Color::FromArgb(0xFFD8DCE0u)
+```
+
+卡片边框颜色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color SelectionColor = Drawing::Color::FromArgb(0xFF1A73E8u)
+```
+
+选中卡片边框颜色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color TitleColor = Drawing::Color::FromArgb(0xFF202124u)
+```
+
+标题文字颜色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color DescriptionColor = Drawing::Color::FromArgb(0xFF5F6368u)
+```
+
+描述文字颜色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color TagBackground = Drawing::Color::FromArgb(0xFFE8F0FEu)
+```
+
+标签底色。
+
+#### `KanbanBoard::FromArgb`（方法）
+
+```cpp
+Drawing::Color TagForeground = Drawing::Color::FromArgb(0xFF1A73E8u)
+```
+
+标签文字颜色。
+
+#### `KanbanBoard::void`（方法）
+
+```cpp
+DelegateList<void(KanbanBoard&, Int32, Int32)> SelectionChanged
+```
+
+选中变化通知。
+
+#### `KanbanBoard::void`（方法）
+
+```cpp
+DelegateList<void(KanbanBoard&, Int32, Int32, Int32, Int32)> CardMoved
+```
+
+卡片移动通知（源列、源行、目标列、目标行）。
+
+#### `KanbanBoard::void`（方法）
+
+```cpp
+DelegateList<void(KanbanBoard&, Int32, Int32)> CardActivated
+```
+
+卡片激活通知（Enter 或重复点击）。
+
+#### `KanbanBoard::CardCount`（方法）
+
+```cpp
+Int32 CardCount() const
+```
+
+卡片总数。
+
+- 返回：所有列的卡片数之和。
+#### `KanbanBoard::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空所有列与选中状态。
+
+#### `KanbanBoard::AddColumn`（方法）
+
+```cpp
+Int32 AddColumn(StringView title)
+```
+
+追加一列。
+
+- 参数 `title`：列标题。
+- 返回：新列的下标。
+#### `KanbanBoard::AddCard`（方法）
+
+```cpp
+bool AddCard(Int32 column, const KanbanCard& card)
+```
+
+向指定列追加卡片。
+
+- 参数 `column`：列下标。
+- 参数 `card`：卡片。
+- 返回：列下标非法返回 false。
+#### `KanbanBoard::RemoveCard`（方法）
+
+```cpp
+bool RemoveCard(Int32 column, Int32 row)
+```
+
+删除指定卡片。
+
+- 参数 `column`：列下标。
+- 参数 `row`：行下标。
+- 返回：删除成功返回 true。
+#### `KanbanBoard::FindCard`（方法）
+
+```cpp
+bool FindCard(StringView id, Int32& column, Int32& row) const
+```
+
+按 Id 查找卡片。
+
+- 参数 `id`：卡片标识。
+- 参数 `column`：输出列下标。
+- 参数 `row`：输出行下标。
+- 返回：找到返回 true。
+#### `KanbanBoard::CardAt`（方法）
+
+```cpp
+const KanbanCard* CardAt(Int32 column, Int32 row) const
+```
+
+取卡片。
+
+- 参数 `column`：列下标。
+- 参数 `row`：行下标。
+- 返回：卡片指针；越界返回 nullptr。
+#### `KanbanBoard::SelectedCardPtr`（方法）
+
+```cpp
+const KanbanCard* SelectedCardPtr() const
+```
+
+当前选中的卡片。
+
+- 返回：卡片指针；未选中返回 nullptr。
+#### `KanbanBoard::Select`（方法）
+
+```cpp
+bool Select(Int32 column, Int32 card)
+```
+
+设置选中位置（自动钳制，空列选中为 -1）。
+
+- 参数 `column`：列下标。
+- 参数 `card`：行下标。
+- 返回：选中发生变化返回 true。
+#### `KanbanBoard::MoveSelection`（方法）
+
+```cpp
+bool MoveSelection(Int32 deltaColumn, Int32 deltaRow)
+```
+
+在列/行方向移动选中。
+
+- 参数 `deltaColumn`：列增量。
+- 参数 `deltaRow`：行增量。
+- 返回：选中发生变化返回 true。
+#### `KanbanBoard::MoveCard`（方法）
+
+```cpp
+bool MoveCard(Int32 fromColumn, Int32 fromRow, Int32 toColumn, Int32 toRow = -1)
+```
+
+把卡片移动到另一列（或同列另一位置）。
+
+- 参数 `fromColumn`：源列。
+- 参数 `fromRow`：源行。
+- 参数 `toColumn`：目标列。
+- 参数 `toRow`：目标位置；负数表示追加到末尾。
+- 返回：移动成功返回 true。
+#### `KanbanBoard::ActivateSelected`（方法）
+
+```cpp
+bool ActivateSelected()
+```
+
+触发当前选中卡片的激活通知。
+
+- 返回：有选中卡片并已触发返回 true。
+#### `KanbanBoard::BoardRect`（方法）
+
+```cpp
+UiRect BoardRect() const noexcept
+```
+
+看板可用区域。
+
+- 返回：矩形。
+#### `KanbanBoard::ColumnRect`（方法）
+
+```cpp
+UiRect ColumnRect(Int32 column) const noexcept
+```
+
+第 column 列的矩形。
+
+- 参数 `column`：列下标。
+- 返回：矩形；越界返回空矩形。
+#### `KanbanBoard::HeaderRect`（方法）
+
+```cpp
+UiRect HeaderRect(Int32 column) const noexcept
+```
+
+列标题栏矩形。
+
+- 参数 `column`：列下标。
+- 返回：矩形；越界返回空矩形。
+#### `KanbanBoard::CardRect`（方法）
+
+```cpp
+UiRect CardRect(Int32 column, Int32 row) const noexcept
+```
+
+卡片矩形。
+
+- 参数 `column`：列下标。
+- 参数 `row`：行下标。
+- 返回：矩形；越界返回空矩形。
+#### `KanbanBoard::VisibleCardRows`（方法）
+
+```cpp
+Int32 VisibleCardRows() const noexcept
+```
+
+当前高度下每列可完整显示的行数。
+
+- 返回：行数（至少 0）。
+#### `KanbanBoard::MeasureOverride`（方法）
+
+```cpp
+UiSize MeasureOverride(const UiSize& available) override
+```
+
+测量：按列数计算宽高。
+
+- 参数 `available`：可用空间。
+- 返回：期望尺寸。
+#### `KanbanBoard::ArrangeOverride`（方法）
+
+```cpp
+void ArrangeOverride(const UiRect& rect) override
+```
+
+排列：记录矩形并钳制选中。
+
+- 参数 `rect`：最终矩形。
+#### `KanbanBoard::HitTest`（方法）
+
+```cpp
+UiElement* HitTest(const UiPoint& point) override
+```
+
+命中测试：看板范围内命中自身。
+
+- 参数 `point`：表面坐标。
+- 返回：命中时返回自身。
+#### `KanbanBoard::OnRender`（方法）
+
+```cpp
+void OnRender(RenderContext& context) override
+```
+
+渲染：列背景、标题栏、卡片与选中框。
+
+- 参数 `context`：渲染上下文。
+#### `KanbanBoard::OnMousePressed`（方法）
+
+```cpp
+bool OnMousePressed(const MouseButtonEventArgs& args) override
+```
+
+鼠标点击：选中命中的卡片。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
+#### `KanbanBoard::OnKeyPressed`（方法）
+
+```cpp
+bool OnKeyPressed(const KeyEventArgs& args) override
+```
+
+键盘：方向键移动选中、Enter 激活、Home/End 与翻页。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
 ## ASL/Gui/GuiLayoutMore.h
 
 #### `OverlayPanel`（类型）

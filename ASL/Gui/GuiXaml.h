@@ -593,6 +593,8 @@ namespace ASL::Gui
                      [] { return static_cast<UiElement*>(new Accordion()); });
             Register(String("CommandPalette"),
                      [] { return static_cast<UiElement*>(new CommandPalette()); });
+            Register(String("KanbanBoard"),
+                     [] { return static_cast<UiElement*>(new KanbanBoard()); });
             Register(String("DockPane"),
                      [] { return static_cast<UiElement*>(new DockPane()); });
             Register(String("DockingManager"),
@@ -1130,6 +1132,30 @@ namespace ASL::Gui
                 if (palette == nullptr) { return false; }
                 palette->PanelWidth = ParseInt(v);
                 palette->InvalidateMeasure();
+                return true;
+            });
+            Register(String("ColumnWidth"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* board = dynamic_cast<KanbanBoard*>(&e);
+                if (board == nullptr) { return false; }
+                board->ColumnWidth = ParseInt(v);
+                board->InvalidateMeasure();
+                return true;
+            });
+            Register(String("CardHeight"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* board = dynamic_cast<KanbanBoard*>(&e);
+                if (board == nullptr) { return false; }
+                board->CardHeight = ParseInt(v);
+                board->InvalidateMeasure();
+                return true;
+            });
+            Register(String("ShowCardCount"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* board = dynamic_cast<KanbanBoard*>(&e);
+                if (board == nullptr) { return false; }
+                board->ShowCardCount = ParseBool(v);
+                board->InvalidateVisual();
                 return true;
             });
             Register(String("ItemPadding"), [](UiElement& e, const String& v, XamlContext&)

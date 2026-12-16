@@ -206,6 +206,7 @@ group.BindCommand(button, save);</code></pre>
 <tr><td><code>Carousel</code></td><td><code>Items</code>、<code>SelectedIndex</code>、<code>ItemWidth</code>、<code>ItemHeight</code>、<code>SideScalePercent</code>、<code>Spacing</code>、<code>IsLooping</code></td><td>封面流轮播：居中项 + 两侧缩小变暗项；箭头/侧项/滚轮/方向键切换</td></tr>
 <tr><td><code>Accordion</code></td><td><code>Items</code>、<code>ExpandedIndex</code>、<code>HeaderHeight</code>、<code>IsSingleExpand</code>、<code>Spacing</code></td><td>多段折叠面板：点击/上下键/空格切换，单展开或同时展开多段</td></tr>
 <tr><td><code>CommandPalette</code></td><td><code>Items</code>、<code>Query</code>、<code>IsOpen</code>、<code>MaxVisible</code>、<code>Placeholder</code>、<code>PanelWidth</code></td><td>命令面板：实时过滤、上下/Page/滚轮选择、Enter 触发、Esc 关闭、字符输入与退格</td></tr>
+<tr><td><code>KanbanBoard</code></td><td><code>ColumnWidth</code>、<code>CardHeight</code>、<code>ShowCardCount</code></td><td>看板：多列卡片、按 Id 查找、方向键选中、Enter 激活、跨列/同列移动卡片</td></tr>
 </tbody></table></div>
 <pre><code class="language-xml">&lt;TwoPaneView Pane1Length=&quot;120&quot; MinWideModeWidth=&quot;400&quot;&gt;
   &lt;Border/&gt;
@@ -247,7 +248,8 @@ group.BindCommand(button, save);</code></pre>
 &lt;Accordion Items=&quot;常规,高级&quot; ExpandedIndex=&quot;0&quot;&gt;
   &lt;Border Height=&quot;60&quot;/&gt;&lt;Border Height=&quot;80&quot;/&gt;
 &lt;/Accordion&gt;
-&lt;CommandPalette Items=&quot;打开文件,打开文件夹,保存&quot; IsOpen=&quot;True&quot; Query=&quot;打开&quot; MaxVisible=&quot;5&quot;/&gt;</code></pre>
+&lt;CommandPalette Items=&quot;打开文件,打开文件夹,保存&quot; IsOpen=&quot;True&quot; Query=&quot;打开&quot; MaxVisible=&quot;5&quot;/&gt;
+&lt;KanbanBoard ColumnWidth=&quot;240&quot; CardHeight=&quot;64&quot; ShowCardCount=&quot;True&quot;/&gt;</code></pre>
 <p>C++ 侧 <code>ItemsRepeater</code> 用回调绘制行：</p>
 <pre><code class="language-cpp">list.ItemTemplate = [](RenderContext&amp; context, Int32 index, const UiRect&amp; row)
 {
