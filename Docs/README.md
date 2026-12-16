@@ -1,10 +1,15 @@
 # ASL（AISlopLibrary）文档
 
-ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：53 个分域模块、
+ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：54 个分域模块、
 1 322 个头文件，
 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、数值与机器学习。
 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。
 
+
+## WebUI 演示
+
+`Docs/webui/index.html` 是零依赖单页交互界面，可浏览模块与常用 API、预览 GUI 控件行为、演练 Agent 工具链。
+它是文档演示而非 C++ 运行时；真实实现请查看 `ASL/`、`Extension/` 与 `Examples/` 源码。
 
 ## 快速开始
 
@@ -50,6 +55,7 @@ python Docs/build_site.py    # 生成 Docs/web 静态站点
 | [Modules.md](Modules.md) | 53 个模块的职责与头文件数 |
 | [Gui.md](Gui.md) | 控件、布局、XAML、主题、绑定、输入、渲染 |
 | [Scripting.md](Scripting.md) | JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM、宿主互操作 |
+| [WebUi.md](WebUi.md) | 用 ASL 编写 WebUI 程序：HTML 生成、控件、路由与 HTTP 桥接 |
 | [Extensions.md](Extensions.md) | Extension 扩展层与 Agent↔Scripting/Text/Formats 联动 |
 | [BuildAndTest.md](BuildAndTest.md) | 构建模式、测试筛选、验证基线、已知失败 |
 | [Conventions.md](Conventions.md) | 设计约定与代码规范 |

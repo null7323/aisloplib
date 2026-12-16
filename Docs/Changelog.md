@@ -4,6 +4,17 @@
 
 ## 2026-12-15
 
+### WebUi 库模块
+- 新增 `ASL/WebUi` 模块：`Html.h`（转义/元素/文档）、`Controls.h`（表单与表格控件）、
+  `WebApp.h`（路由、WebResponse、查询串解析与 HttpResponseMessage 桥接）。
+- 新增 `Docs/WebUi.md` 并接入文档站；模块数更新为 54。
+
+### 交互 WebUI 与文档导航
+- 新增 `Docs/webui/`：零依赖单页 WebUI，包含模块浏览、API 速览、GUI 控件交互示意、
+  Agent 工具选择与工具链 JSON 演练；支持深浅色与全局搜索。
+- 修复文档站侧栏“扩展”重复项；导航统一增加 WebUI 演示入口；
+  首页简介与能力卡片补充 Agent/WebUI 描述。
+
 ### 工具链编排
 - 新增 `Extension/Agent/ToolChain.h`：顺序执行工具链，用前序结果渲染后续参数，
   注册 `run_chain` Agent 工具；支持 alias/stepN 变量、maxSteps 上限、

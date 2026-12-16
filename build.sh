@@ -296,6 +296,10 @@ if [ "${MODE}" = "check" ]; then
     # 新增的独立模块头：它们都已被 ASL.h 带入测试 TU，但"能被 ASL.h 带上"不等于
     # "能被用户单独包含"。这里逐个当头文件独立编译，防止出现依赖前序 include 的隐式耦合。
     MODULE_HEADERS=(
+        "ASL/WebUi/Html.h"
+        "ASL/WebUi/Controls.h"
+        "ASL/WebUi/WebApp.h"
+        "ASL/WebUi/WebUi.h"
         "ASL/Compression/Bwt.h"
         "ASL/Compression/Compression.h"
         "ASL/Compression/Deflate.h"

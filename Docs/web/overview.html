@@ -21,7 +21,7 @@
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
 <a href="extensions.html">扩展</a>
-<a href="extensions.html">扩展</a>
+<a href="webui-lib.html">WebUI 库</a>
 <div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
@@ -87,11 +87,16 @@
 <a href="api-Timers.html">API · Timers</a>
 <a href="api-Transactions.html">API · Transactions</a>
 <a href="api-Utility.html">API · Utility</a>
+<a href="api-WebUi.html">API · WebUi</a>
 <a href="api-Xml.html">API · Xml</a>
-<a href="api-undocumented.html">待补文档</a></nav>
+<a href="api-undocumented.html">待补文档</a>
+<div class="group">交互演示</div>
+<a href="../webui/index.html">WebUI 演示</a></nav>
   <main id="content">
     <article><h1 id="aslaisloplibrary文档">ASL（AISlopLibrary）文档</h1>
-<p>ASL（AISlopLibrary）是一套 <strong>C++20 header-only</strong> 基础库：53 个分域模块、 1 322 个头文件， 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、数值与机器学习。 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。</p>
+<p>ASL（AISlopLibrary）是一套 <strong>C++20 header-only</strong> 基础库：54 个分域模块、 1 322 个头文件， 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、数值与机器学习。 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。</p>
+<h2 id="webui-演示">WebUI 演示</h2>
+<p><code>Docs/webui/index.html</code> 是零依赖单页交互界面，可浏览模块与常用 API、预览 GUI 控件行为、演练 Agent 工具链。 它是文档演示而非 C++ 运行时；真实实现请查看 <code>ASL/</code>、<code>Extension/</code> 与 <code>Examples/</code> 源码。</p>
 <h2 id="快速开始">快速开始</h2>
 <pre><code class="language-cpp">#include &quot;ASL/Core/Core.h&quot;
 #include &quot;ASL/Collections/Collections.h&quot;
@@ -118,6 +123,7 @@ int main()
 <tr><td><a href="Modules.html">Modules.md</a></td><td>53 个模块的职责与头文件数</td></tr>
 <tr><td><a href="Gui.html">Gui.md</a></td><td>控件、布局、XAML、主题、绑定、输入、渲染</td></tr>
 <tr><td><a href="Scripting.html">Scripting.md</a></td><td>JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM、宿主互操作</td></tr>
+<tr><td><a href="WebUi.html">WebUi.md</a></td><td>用 ASL 编写 WebUI 程序：HTML 生成、控件、路由与 HTTP 桥接</td></tr>
 <tr><td><a href="Extensions.html">Extensions.md</a></td><td>Extension 扩展层与 Agent↔Scripting/Text/Formats 联动</td></tr>
 <tr><td><a href="BuildAndTest.html">BuildAndTest.md</a></td><td>构建模式、测试筛选、验证基线、已知失败</td></tr>
 <tr><td><a href="Conventions.html">Conventions.md</a></td><td>设计约定与代码规范</td></tr>

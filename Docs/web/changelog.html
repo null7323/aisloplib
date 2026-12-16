@@ -21,7 +21,7 @@
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
 <a href="extensions.html">扩展</a>
-<a href="extensions.html">扩展</a>
+<a href="webui-lib.html">WebUI 库</a>
 <div class="group">参考</div>
 <a href="build.html">构建与测试</a>
 <a href="conventions.html">设计约定</a>
@@ -87,12 +87,24 @@
 <a href="api-Timers.html">API · Timers</a>
 <a href="api-Transactions.html">API · Transactions</a>
 <a href="api-Utility.html">API · Utility</a>
+<a href="api-WebUi.html">API · WebUi</a>
 <a href="api-Xml.html">API · Xml</a>
-<a href="api-undocumented.html">待补文档</a></nav>
+<a href="api-undocumented.html">待补文档</a>
+<div class="group">交互演示</div>
+<a href="../webui/index.html">WebUI 演示</a></nav>
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-15">2026-12-15</h2>
+<h3 id="webui-库模块">WebUi 库模块</h3>
+<ul><li>新增 <code>ASL/WebUi</code> 模块：<code>Html.h</code>（转义/元素/文档）、<code>Controls.h</code>（表单与表格控件）、</li></ul>
+<p><code>WebApp.h</code>（路由、WebResponse、查询串解析与 HttpResponseMessage 桥接）。</p>
+<ul><li>新增 <code>Docs/WebUi.md</code> 并接入文档站；模块数更新为 54。</li></ul>
+<h3 id="交互-webui-与文档导航">交互 WebUI 与文档导航</h3>
+<ul><li>新增 <code>Docs/webui/</code>：零依赖单页 WebUI，包含模块浏览、API 速览、GUI 控件交互示意、</li></ul>
+<p>Agent 工具选择与工具链 JSON 演练；支持深浅色与全局搜索。</p>
+<ul><li>修复文档站侧栏“扩展”重复项；导航统一增加 WebUI 演示入口；</li></ul>
+<p>首页简介与能力卡片补充 Agent/WebUI 描述。</p>
 <h3 id="工具链编排">工具链编排</h3>
 <ul><li>新增 <code>Extension/Agent/ToolChain.h</code>：顺序执行工具链，用前序结果渲染后续参数，</li></ul>
 <p>注册 <code>run_chain</code> Agent 工具；支持 alias/stepN 变量、maxSteps 上限、 失败时返回 failedStep 与部分结果。</p>

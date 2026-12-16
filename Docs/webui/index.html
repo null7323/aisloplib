@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL WebUI · 交互演示</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="目录">☰</button>
+  <strong class="brand">ASL <span>WebUI</span></strong>
+  <input id="globalSearch" type="search" placeholder="搜索模块 / API / 控件…（Ctrl+K）" autocomplete="off">
+  <a class="link-btn" href="../web/index.html">文档站</a>
+  <button class="icon-btn" id="themeBtn" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="sidebar">
+    <div class="nav-group">导览</div>
+    <button class="nav-item active" data-view="overview">总览</button>
+    <button class="nav-item" data-view="modules">模块浏览</button>
+    <button class="nav-item" data-view="api">API 速览</button>
+    <div class="nav-group">交互演示</div>
+    <button class="nav-item" data-view="gui">GUI 控件</button>
+    <button class="nav-item" data-view="agent">Agent 工具</button>
+    <button class="nav-item" data-view="chain">工具链演练</button>
+    <div class="nav-group">说明</div>
+    <p class="nav-note">浏览器内交互示意，不代表 C++ 运行时。真实行为请查阅文档与 Examples 源码。</p>
+  </nav>
+  <main id="main">
+    <section id="view-overview" class="view active">
+      <div class="hero">
+        <div class="eyebrow">C++20 · header-only · 零外部依赖</div>
+        <h1>ASL 交互 WebUI</h1>
+        <p>一个零依赖单页界面：浏览模块与常用 API，交互式预览 GUI 控件行为，并演练 Agent 工具链编排。这里展示的是文档与示意，真正的库能力来自 <code>ASL/</code> 与 <code>Extension/</code> 头文件。</p>
+        <div class="stats"><span><b>53</b> 分域模块</span><span><b>1323</b> 头文件</span><span><b>100%</b> 符号文档化</span><span><b>0</b> 外部依赖</span></div>
+        <div class="hero-actions"><button class="btn primary" data-goto="modules">浏览模块</button><button class="btn" data-goto="gui">控件演示</button><button class="btn" data-goto="chain">工具链演练</button></div>
+      </div>
+      <h2>从这里开始</h2>
+      <div class="cards">
+        <button class="card" data-goto="modules"><strong>模块浏览</strong><span>按分类检索模块，查看职责、头文件与包含方式。</span></button>
+        <button class="card" data-goto="api"><strong>API 速览</strong><span>常用类型的最小示例与签名，一键复制。</span></button>
+        <button class="card" data-goto="gui"><strong>GUI 控件</strong><span>按钮、开关、滑块、标签页、手风琴、模态框与停靠布局示意。</span></button>
+        <button class="card" data-goto="chain"><strong>工具链演练</strong><span>编辑 JSON 步骤，观察变量注入与结果汇总。</span></button>
+      </div>
+    </section>
+
+    <section id="view-modules" class="view">
+      <h1>模块浏览</h1>
+      <p class="muted">输入关键字或点选分类；卡片包含可直接复制的聚合头包含语句。</p>
+      <div class="toolbar"><input id="moduleSearch" type="search" placeholder="按名称、职责或标签过滤…"><div id="moduleFilters" class="chips"></div></div>
+      <div id="moduleGrid" class="cards"></div>
+      <div id="moduleDetail" class="detail" hidden></div>
+    </section>
+
+    <section id="view-api" class="view">
+      <h1>API 速览</h1>
+      <p class="muted">展示各模块代表性入口；完整签名请到 API 参考页。</p>
+      <div class="toolbar"><input id="apiSearch" type="search" placeholder="按模块或符号过滤…"></div>
+      <div id="apiList" class="api-list"></div>
+    </section>
+
+    <section id="view-gui" class="view">
+      <h1>GUI 控件交互示意</h1>
+      <p class="muted">以下控件用浏览器元素模拟行为，用于说明 ASL::Gui 的交互语义；真实渲染由 Gui 模块完成。</p>
+      <div class="demo-grid">
+        <div class="demo"><h3>Button / 计数</h3><button id="demoButton" class="demo-btn">点我</button><span id="demoCount" class="badge">0 次</span></div>
+        <div class="demo"><h3>ToggleSwitch</h3><button id="demoToggle" class="switch" aria-pressed="false"><span></span></button><span id="demoToggleText" class="badge">关闭</span></div>
+        <div class="demo"><h3>Slider → ProgressBar</h3><input id="demoSlider" type="range" min="0" max="100" value="35"><div class="progress"><i id="demoProgress"></i></div><span id="demoSliderText" class="badge">35%</span></div>
+        <div class="demo"><h3>TabView</h3><div class="tabs" id="demoTabs"><button class="tab active" data-tab="0">General</button><button class="tab" data-tab="1">Advanced</button></div><p id="demoTabBody" class="panel-text">General：基础设置</p></div>
+        <div class="demo"><h3>Accordion</h3><div class="accordion"><button class="acc-head">第一项 +</button><div class="acc-body">内容 A：可展开区域。</div><button class="acc-head">第二项 +</button><div class="acc-body">内容 B：互斥展开。</div></div></div>
+        <div class="demo"><h3>ContentDialog</h3><button id="openDialog" class="demo-btn">打开对话框</button><div id="dialogMask" class="dialog-mask" hidden><div class="dialog"><h4>删除确认</h4><p>此操作不可撤销。对应 <code>ContentDialog</code>。</p><div class="dialog-actions"><button id="dialogCancel">取消</button><button id="dialogConfirm" class="primary">删除</button></div></div></div><span id="dialogResult" class="badge">未操作</span></div>
+        <div class="demo wide"><h3>DockingManager 布局示意</h3><div class="dock"><aside>工具箱</aside><div class="dock-main">设计器<div class="dock-bottom">输出</div></div><aside>属性</aside></div></div>
+        <div class="demo wide"><h3>DataGrid 过滤</h3><input id="gridFilter" type="search" placeholder="过滤名称…"><table class="grid"><thead><tr><th>名称</th><th>模块</th><th>状态</th></tr></thead><tbody id="gridBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="view-agent" class="view">
+      <h1>Agent 工具注册表示意</h1>
+      <p class="muted">勾选工具后生成 <code>run_chain</code> JSON，可切到“工具链演练”执行浏览器端模拟。</p>
+      <div id="toolPicker" class="cards compact"></div>
+      <div class="result-box"><h3>生成的链定义</h3><textarea id="chainOutput" rows="9" spellcheck="false"></textarea><div class="actions"><button id="genChain" class="btn primary">生成 run_chain</button><button id="copyChain" class="btn">复制</button><button id="toChainPlayground" class="btn">去演练</button></div></div>
+    </section>
+
+    <section id="view-chain" class="view">
+      <h1>工具链演练</h1>
+      <p class="muted">浏览器端模拟 ToolChain 的变量注入与结果汇总；仅演示 JSON 形状，不执行 C++ 工具。</p>
+      <textarea id="chainInput" rows="11" spellcheck="false"></textarea>
+      <div class="actions"><button id="runChain" class="btn primary">演练</button><button id="loadExample" class="btn">载入示例</button></div>
+      <h3>模拟输出</h3><pre id="chainResult">尚未运行</pre>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

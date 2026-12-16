@@ -21,7 +21,7 @@
 <a href="gui.html">GUI</a>
 <a href="scripting.html">脚本</a>
 <a href="extensions.html">扩展</a>
-<a href="extensions.html">扩展</a>
+<a href="webui-lib.html">WebUI 库</a>
 <div class="group">参考</div>
 <a href="build.html" class="active">构建与测试</a>
 <a href="conventions.html">设计约定</a>
@@ -87,8 +87,11 @@
 <a href="api-Timers.html">API · Timers</a>
 <a href="api-Transactions.html">API · Transactions</a>
 <a href="api-Utility.html">API · Utility</a>
+<a href="api-WebUi.html">API · WebUi</a>
 <a href="api-Xml.html">API · Xml</a>
-<a href="api-undocumented.html">待补文档</a></nav>
+<a href="api-undocumented.html">待补文档</a>
+<div class="group">交互演示</div>
+<a href="../webui/index.html">WebUI 演示</a></nav>
   <main id="content">
     <article><h1 id="构建与测试">构建与测试</h1>
 <h2 id="1-工具链">1. 工具链</h2>
@@ -134,7 +137,7 @@
 <ol><li>在 <code>tests/</code> 新建 <code>RoundNNN.inl</code>，写 <code>static void TestRoundNNN()</code>。</li><li>在 <code>tests/ASL_Tests.cpp</code> 中 <code>#include "RoundNNN.inl"</code> 并 <code>RunTest("TestRoundNNN", ...)</code>。</li><li>本地用 <code>ASL_TEST_ONLY=RoundNNN ./build.sh debug</code> 快速迭代。</li><li>全量运行 release/debug，确认非 IO 失败仍为 0。</li></ol>
 <h2 id="7-头文件卫生">7. 头文件卫生</h2>
 <ul><li>每个模块头必须能独立编译（<code>check</code> 会验证 638 个）。</li><li>引入 <code>&lt;windows.h&gt;</code> 的头必须在末尾清理污染宏，否则 hygiene 检查失败。</li><li>新增模块要同时接入 <code>ASL/ASL.h</code> 与 <code>build.sh</code> 的 <code>MODULE_HEADERS</code> 清单。</li></ul></article>
-    <nav class="pager"><a class="prev" href="extensions.html"><small>上一页</small>‹ 扩展</a><a class="next" href="conventions.html"><small>下一页</small>设计约定 ›</a></nav>
+    <nav class="pager"><a class="prev" href="webui-lib.html"><small>上一页</small>‹ WebUI 库</a><a class="next" href="conventions.html"><small>下一页</small>设计约定 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
 </div>

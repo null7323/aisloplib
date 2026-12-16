@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · WebUi · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">文档</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="extensions.html">扩展</a>
+<a href="webui-lib.html">WebUI 库</a>
+<div class="group">参考</div>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-WebUi.html" class="active">API · WebUi</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a>
+<div class="group">交互演示</div>
+<a href="../webui/index.html">WebUI 演示</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--webui">ASL API 参考 · WebUi</h1>
+<blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>4</td></tr>
+<tr><td>类型 / 别名</td><td>6</td></tr>
+<tr><td>方法 / 函数</td><td>21</td></tr>
+<tr><td>字段</td><td>5</td></tr>
+<tr><td>枚举值</td><td>0</td></tr>
+<tr><td>符号总数</td><td>32</td></tr>
+<tr><td>已文档化</td><td>32</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>ASL/WebUi/Controls.h</code></li><li><code>ASL/WebUi/Html.h</code></li><li><code>ASL/WebUi/WebApp.h</code></li><li><code>ASL/WebUi/WebUi.h</code></li></ul>
+<h2 id="asl-webui-controlsh">ASL/WebUi/Controls.h</h2>
+<h4 id="controls类型"><code>Controls</code>（类型）</h4>
+<pre><code class="language-cpp">class Controls final {</code></pre>
+<p>常用表单与展示控件的 HTML 生成器。</p>
+<h4 id="controlsbutton方法"><code>Controls::Button</code>（方法）</h4>
+<pre><code class="language-cpp">static String Button(const String&amp; text, const String&amp; type = String(&quot;button&quot;))</code></pre>
+<p>按钮。</p>
+<ul><li>参数 <code>text</code>：按钮文字。</li><li>参数 <code>type</code>：type 属性（button/submit）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlstextbox方法"><code>Controls::TextBox</code>（方法）</h4>
+<pre><code class="language-cpp">static String TextBox(const String&amp; name, const String&amp; value, const String&amp; placeholder = String())</code></pre>
+<p>文本输入框。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：当前值。</li><li>参数 <code>placeholder</code>：占位文字。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlscheckbox方法"><code>Controls::CheckBox</code>（方法）</h4>
+<pre><code class="language-cpp">static String CheckBox(const String&amp; name, const String&amp; label, bool checked)</code></pre>
+<p>复选框。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>label</code>：显示文字。</li><li>参数 <code>checked</code>：是否勾选。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsselect方法"><code>Controls::Select</code>（方法）</h4>
+<pre><code class="language-cpp">static String Select( const String&amp; name, const Collections::List&lt;std::pair&lt;String, String&gt;&gt;&amp; options, const String&amp; selected = String())</code></pre>
+<p>下拉选择。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>options</code>：值/显示文字对。</li><li>参数 <code>selected</code>：当前选中值。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlstable方法"><code>Controls::Table</code>（方法）</h4>
+<pre><code class="language-cpp">static String Table( const Collections::List&lt;String&gt;&amp; headers, const Collections::List&lt;Collections::List&lt;String&gt;&gt;&amp; rows)</code></pre>
+<p>表格。</p>
+<ul><li>参数 <code>headers</code>：表头文字。</li><li>参数 <code>rows</code>：行数据；每个元素为一行的单元格文本。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsform方法"><code>Controls::Form</code>（方法）</h4>
+<pre><code class="language-cpp">static String Form(const String&amp; action, const String&amp; content, const String&amp; method = String(&quot;POST&quot;))</code></pre>
+<p>表单。</p>
+<ul><li>参数 <code>action</code>：提交路径。</li><li>参数 <code>content</code>：表单内容（已生成的控件片段）。</li><li>参数 <code>method</code>：HTTP 方法（默认 POST）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlspage方法"><code>Controls::Page</code>（方法）</h4>
+<pre><code class="language-cpp">static String Page(const String&amp; title, const String&amp; body)</code></pre>
+<p>完整页面（带最小可读样式）。</p>
+<ul><li>参数 <code>title</code>：标题。</li><li>参数 <code>body</code>：正文片段。</li><li>返回：完整 HTML 文档。</li></ul>
+<h2 id="asl-webui-htmlh">ASL/WebUi/Html.h</h2>
+<h4 id="htmlattribute类型"><code>HtmlAttribute</code>（类型）</h4>
+<pre><code class="language-cpp">struct HtmlAttribute final {</code></pre>
+<p>HTML 属性（名值对）。</p>
+<h4 id="htmlattributename字段"><code>HtmlAttribute::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>属性名。</p>
+<h4 id="htmlattributevalue字段"><code>HtmlAttribute::Value</code>（字段）</h4>
+<pre><code class="language-cpp">String Value</code></pre>
+<p>属性值。</p>
+<h4 id="html类型"><code>Html</code>（类型）</h4>
+<pre><code class="language-cpp">class Html final {</code></pre>
+<p>HTML 片段构造工具（全静态）。</p>
+<h4 id="htmlescape方法"><code>Html::Escape</code>（方法）</h4>
+<pre><code class="language-cpp">static String Escape(StringView text)</code></pre>
+<p>转义 HTML 特殊字符（&amp; &lt; &gt; &amp;quot; &amp;apos;）。</p>
+<ul><li>参数 <code>text</code>：原文。</li><li>返回：可安全放入文本节点或属性值的字符串。</li></ul>
+<h4 id="htmlattribute方法"><code>Html::Attribute</code>（方法）</h4>
+<pre><code class="language-cpp">static String Attribute(const HtmlAttribute&amp; attribute)</code></pre>
+<p>构造一个属性片段（含前导空格）。</p>
+<ul><li>参数 <code>attribute</code>：属性。</li><li>返回：<code> name="escaped-value"</code>。</li></ul>
+<h4 id="htmlelement方法"><code>Html::Element</code>（方法）</h4>
+<pre><code class="language-cpp">static String Element( StringView tag, const String&amp; content, const Collections::List&lt;HtmlAttribute&gt;&amp; attributes = {})</code></pre>
+<p>构造普通元素。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>content</code>：已生成的内容（不会再次转义）。</li><li>参数 <code>attributes</code>：属性列表。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="htmlvoidelement方法"><code>Html::VoidElement</code>（方法）</h4>
+<pre><code class="language-cpp">static String VoidElement( StringView tag, const Collections::List&lt;HtmlAttribute&gt;&amp; attributes = {})</code></pre>
+<p>构造空元素（input/br/img 等）。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>attributes</code>：属性列表。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="htmldocument方法"><code>Html::Document</code>（方法）</h4>
+<pre><code class="language-cpp">static String Document(StringView title, const String&amp; body, StringView styles = StringView())</code></pre>
+<p>生成完整 HTML 文档。</p>
+<ul><li>参数 <code>title</code>：标题（转义后写入 &lt;title&gt;）。</li><li>参数 <code>body</code>：正文片段。</li><li>参数 <code>styles</code>：可选内联 CSS（原样写入 &lt;style&gt;）。</li><li>返回：完整文档字符串。</li></ul>
+<h2 id="asl-webui-webapph">ASL/WebUi/WebApp.h</h2>
+<h4 id="webresponse类型"><code>WebResponse</code>（类型）</h4>
+<pre><code class="language-cpp">struct WebResponse final {</code></pre>
+<p>应用层 HTTP 响应（值语义）。</p>
+<h4 id="webresponsestatuscode字段"><code>WebResponse::StatusCode</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 StatusCode = 200</code></pre>
+<p>状态码。</p>
+<h4 id="webresponsestring方法"><code>WebResponse::String</code>（方法）</h4>
+<pre><code class="language-cpp">String ContentType = String(&quot;text/html; charset=utf-8&quot;)</code></pre>
+<p>Content-Type。</p>
+<h4 id="webresponsebody字段"><code>WebResponse::Body</code>（字段）</h4>
+<pre><code class="language-cpp">String Body</code></pre>
+<p>响应正文。</p>
+<h4 id="webresponselocation字段"><code>WebResponse::Location</code>（字段）</h4>
+<pre><code class="language-cpp">String Location</code></pre>
+<p>重定向目标（非空时写入 Location 头）。</p>
+<h4 id="webresponsehtml方法"><code>WebResponse::Html</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Html(const String&amp; body, Int32 status = 200)</code></pre>
+<p>构造 HTML 响应。</p>
+<ul><li>参数 <code>body</code>：HTML 片段或完整文档。</li><li>参数 <code>status</code>：状态码（默认 200）。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsejson方法"><code>WebResponse::Json</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Json(const String&amp; json, Int32 status = 200)</code></pre>
+<p>构造 JSON 响应。</p>
+<ul><li>参数 <code>json</code>：JSON 文本。</li><li>参数 <code>status</code>：状态码（默认 200）。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponseredirect方法"><code>WebResponse::Redirect</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Redirect(const String&amp; target, Int32 status = 302)</code></pre>
+<p>构造重定向响应。</p>
+<ul><li>参数 <code>target</code>：目标路径。</li><li>参数 <code>status</code>：状态码（默认 302）。</li><li>返回：响应值。</li></ul>
+<h4 id="webapp类型"><code>WebApp</code>（类型）</h4>
+<pre><code class="language-cpp">class WebApp final {</code></pre>
+<p>请求到响应的路由应用。</p>
+<h4 id="webapphandler别名"><code>WebApp::Handler</code>（别名）</h4>
+<pre><code class="language-cpp">using Handler = Delegate&lt;WebResponse(const Net::Http::HttpServerRequest&amp;)&gt;</code></pre>
+<p>请求处理器。</p>
+<h4 id="webapproute方法"><code>WebApp::Route</code>（方法）</h4>
+<pre><code class="language-cpp">bool Route(const Net::Http::HttpMethod&amp; method, const String&amp; path, Handler handler)</code></pre>
+<p>注册精确路径路由（同名同方法重复注册返回 false）。</p>
+<ul><li>参数 <code>method</code>：HTTP 方法。</li><li>参数 <code>path</code>：请求路径（不含查询串）。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：注册成功返回 true。</li></ul>
+<h4 id="webapphandle方法"><code>WebApp::Handle</code>（方法）</h4>
+<pre><code class="language-cpp">WebResponse Handle( const Net::Http::HttpServerRequest&amp; request) const</code></pre>
+<p>处理请求：优先精确匹配，路径存在但方法不符时返回 405。</p>
+<ul><li>参数 <code>request</code>：HTTP 服务端请求。</li><li>返回：应用层响应。</li></ul>
+<h4 id="webappparsequery方法"><code>WebApp::ParseQuery</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;std::pair&lt;String, String&gt;&gt; ParseQuery( StringView query)</code></pre>
+<p>解析查询串或 form-urlencoded 正文。</p>
+<ul><li>参数 <code>query</code>：不含前导 ? 的查询串。</li><li>返回：百分号解码后的键值列表。</li></ul>
+<h4 id="webapptohttpresponse方法"><code>WebApp::ToHttpResponse</code>（方法）</h4>
+<pre><code class="language-cpp">static Net::Http::HttpResponseMessage ToHttpResponse( const WebResponse&amp; response)</code></pre>
+<p>把应用层响应转换为 HTTP 响应消息。</p>
+<ul><li>参数 <code>response</code>：应用层响应。</li><li>返回：可交给 HttpResponseWriter 的消息。</li></ul>
+<h4 id="webapproutecount方法"><code>WebApp::RouteCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType RouteCount() const noexcept</code></pre>
+<p>已注册路由数。</p>
+<ul><li>返回：路由数。</li></ul></article>
+    
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

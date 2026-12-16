@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebUi：用 ASL 编写 WebUI 程序 · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">文档</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="extensions.html">扩展</a>
+<a href="webui-lib.html" class="active">WebUI 库</a>
+<div class="group">参考</div>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-WebUi.html">API · WebUi</a>
+<a href="api-Xml.html">API · Xml</a>
+<a href="api-undocumented.html">待补文档</a>
+<div class="group">交互演示</div>
+<a href="../webui/index.html">WebUI 演示</a></nav>
+  <main id="content">
+    <article><h1 id="webui用-asl-编写-webui-程序">WebUi：用 ASL 编写 WebUI 程序</h1>
+<p><code>ASL/WebUi</code> 提供<strong>编写 WebUI 程序</strong>所需的最小服务端能力：HTML/控件生成、请求路由、响应值，以及到现有 <code>Net/Http</code> 响应模型的桥接。它不自带监听循环，线程与网络 I/O 由调用方选择，便于接入已有服务或事件循环。</p>
+<h2 id="分层">分层</h2>
+<div class="table-wrap"><table><thead><tr><th>头文件</th><th>职责</th></tr></thead><tbody>
+<tr><td><code>Html.h</code></td><td><code>Escape</code> / <code>Attribute</code> / <code>Element</code> / <code>VoidElement</code> / <code>Document</code>，所有动态文本默认转义</td></tr>
+<tr><td><code>Controls.h</code></td><td><code>Button</code> / <code>TextBox</code> / <code>CheckBox</code> / <code>Select</code> / <code>Table</code> / <code>Form</code> / <code>Page</code></td></tr>
+<tr><td><code>WebApp.h</code></td><td><code>WebResponse</code>（HTML/JSON/Redirect）、精确路径路由、查询串解析、HTTP 响应桥接</td></tr>
+</tbody></table></div>
+<pre><code class="language-cpp">#include &quot;ASL/WebUi/WebUi.h&quot;</code></pre>
+<h2 id="最小示例">最小示例</h2>
+<pre><code class="language-cpp">using namespace ASL;
+using namespace ASL::WebUi;
+namespace Http = ASL::Net::Http;
+
+WebApp app;
+app.Route(Http::HttpMethod::Get(), String(&quot;/hello&quot;),
+          [](const Http::HttpServerRequest&amp;)
+          {
+              const String body =
+                  Controls::Element(StringView(&quot;h1&quot;), String(&quot;Hello ASL&quot;)) +
+                  Controls::Button(String(&quot;Submit&quot;));
+              return WebResponse::Html(Controls::Page(String(&quot;首页&quot;), body));
+          });
+
+app.Route(Http::HttpMethod::Post(), String(&quot;/submit&quot;),
+          [](const Http::HttpServerRequest&amp; request)
+          {
+              const auto values = WebApp::ParseQuery(StringView(request.BodyAsString()));
+              const String name = values.IsEmpty() ? String() : values[0].second;
+              return WebResponse::Json(String(&quot;{\&quot;name\&quot;:\&quot;&quot;) + name + String(&quot;\&quot;}&quot;));
+          });
+
+Http::HttpServerRequest request;
+request.Method = Http::HttpMethod::Get();
+request.Target = String(&quot;/hello&quot;);
+const WebResponse response = app.Handle(request);
+const Http::HttpResponseMessage message = WebApp::ToHttpResponse(response);</code></pre>
+<h2 id="安全与边界">安全与边界</h2>
+<ul><li><code>Html::Escape</code> 对 <code>&amp; &lt; &gt; " '</code> 做转义；<code>Controls</code> 中所有文本字段都经过转义，</li></ul>
+<p>但调用方自行拼接的 <code>body</code> 片段需确保已经安全；</p>
+<ul><li>路由是<strong>方法 + 精确路径</strong>，查询串不参与匹配；路径存在但方法不符返回 405；</li><li><code>WebResponse</code> 是纯值类型，没有共享所有权开销；只有 <code>ToHttpResponse()</code> 桥接层</li></ul>
+<p>才创建 <code>StringContent</code>（与 <code>Net/Http</code> 的既有模型保持一致）；</p>
+<ul><li><code>ParseQuery</code> 对键和值做百分号解码，适用于查询串与 <code>application/x-www-form-urlencoded</code> 正文；</li><li>会话、鉴权、模板引擎、静态文件服务可组合 <code>Net/Http</code>、<code>OSLibrary</code> 与 <code>Extension</code> 实现。</li></ul>
+<h2 id="与文档站-webui-演示的区别">与文档站 WebUI 演示的区别</h2>
+<p><code>Docs/webui/index.html</code> 是零依赖的浏览器端演示页，用于浏览模块、示意控件与演练工具链； <code>ASL/WebUi</code> 是<strong>库代码</strong>，用于在 C++ 程序中真正生成页面和处理请求。二者互补，互不依赖。</p></article>
+    <nav class="pager"><a class="prev" href="extensions.html"><small>上一页</small>‹ 扩展</a><a class="next" href="build.html"><small>下一页</small>构建与测试 ›</a></nav>
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

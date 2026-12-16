@@ -12,7 +12,7 @@ PAGES = [
     ('Gui.md', 'gui', 'GUI'),
     ('Scripting.md', 'scripting', '脚本'),
     ('Extensions.md', 'extensions', '扩展'),
-    ('Extensions.md', 'extensions', '扩展'),
+    ('WebUi.md', 'webui-lib', 'WebUI 库'),
     ('BuildAndTest.md', 'build', '构建与测试'),
     ('Conventions.md', 'conventions', '设计约定'),
     ('ApiCheatsheet.md', 'cheatsheet', 'API 速查'),
@@ -21,7 +21,7 @@ PAGES = [
 
 PAGE_GROUPS = {
     'overview': '文档', 'architecture': '文档', 'modules': '文档',
-    'gui': '文档', 'scripting': '文档', 'extensions': '文档',
+    'gui': '文档', 'scripting': '文档', 'extensions': '文档', 'webui-lib': '文档',
     'build': '参考', 'conventions': '参考', 'cheatsheet': '参考', 'changelog': '参考',
 }
 
@@ -31,8 +31,8 @@ PAGE_DESC = {
     'modules': '53 个分域模块的职责说明与头文件统计。',
     'gui': '控件目录、布局、XAML、绑定、主题、输入焦点与渲染后端。',
     'scripting': 'JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM 与宿主互操作。',
-    'extensions': 'Extension 扩展层：Agent 工具桥、run_script 与文本/格式工具适配器。',
-    'extensions': 'Extension 扩展层：Agent 工具桥、run_script 与文本/格式工具适配器。',
+    'extensions': 'Extension 扩展层：Agent 工具桥、脚本工具、工具链编排与弹性包装。',
+    'webui-lib': 'ASL/WebUi：HTML/控件生成、请求路由与 HTTP 响应桥接。',
     'build': 'build.sh 模式、环境变量、测试筛选与验收基线。',
     'conventions': '硬约束、命名规范、头文件卫生、事件生命周期与测试写法。',
     'cheatsheet': '常用模块的最小可用代码示例与速查片段。',
@@ -383,6 +383,8 @@ def build():
                 current = ngroup
             cls = ' class="active"' if npid == active else ''
             parts.append('<a href="%s.html"%s>%s</a>' % (npid, cls, nlabel))
+        parts.append('<div class="group">交互演示</div>')
+        parts.append('<a href="../webui/index.html">WebUI 演示</a>')
         return '\n'.join(parts)
 
     for md, pid, label in pages:
@@ -416,6 +418,7 @@ def build():
         ('系统与网络', 'Windows 平台封装（注册表/服务/进程/键鼠/窗口/显示器）、HTTP/WebSocket/DNS 与文件系统。'),
         ('格式与算法', 'JSON/XML/CSV/归档/音视频元数据、压缩、密码学、图论、矩阵与机器学习。'),
         ('工程化验证', '单命令构建/检查/基准；模块头自包含、XML 质量闸口与 API 文档 100% 覆盖。'),
+        ('交互 WebUI', '零依赖单页演示：模块与 API 检索、GUI 控件交互示意、Agent 工具链编排演练。'),
     ]
     feature_html = ''.join('<div class="feature"><strong>%s</strong><span>%s</span></div>' % (t, d)
                            for t, d in features)
@@ -436,13 +439,15 @@ def build():
         '<section class="hero">'
         '<div class="eyebrow">C++20 · header-only · 零外部依赖</div>'
         '<h1>ASL 文档</h1>'
-        '<p class="lead">AISlopLibrary（ASL）是一套面向系统编程、GUI、脚本与数据处理的基础库。'
-        '文档覆盖架构、模块、控件、脚本 VM、构建验收与完整 API 参考，支持全文搜索与深浅色阅读。</p>'
+        '<p class="lead">AISlopLibrary（ASL）是一套面向系统编程、GUI、脚本、Agent 工具联动与数据处理的 C++20 header-only 基础库。'
+        '文档覆盖架构、模块、控件、脚本 VM、构建验收与完整 API 参考；支持全文搜索、深浅色阅读，'
+        '并提供零依赖交互 WebUI 用于模块浏览、控件示意与工具链演练。</p>'
         '<div class="stats"><span><b>%d</b>分域模块</span><span><b>%d</b>头文件</span>'
         '<span><b>100%%</b>公共符号文档化</span><span><b>Ctrl+K</b>全文搜索</span></div>'
         '<div class="hero-actions"><a class="btn primary" href="overview.html">开始阅读</a>'
         '<a class="btn" href="api.html">API 参考</a>'
-        '<a class="btn" href="cheatsheet.html">API 速查</a></div>'
+        '<a class="btn" href="cheatsheet.html">API 速查</a>'
+        '<a class="btn" href="../webui/index.html">交互 WebUI</a></div>'
         '</section>'
         '<h2>核心能力</h2><div class="features">%s</div>'
         '<h2>文档导航</h2><div class="cards">%s</div>'

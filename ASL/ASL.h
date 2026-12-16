@@ -710,6 +710,9 @@
 #include "Timers/Timers.h"
 #include "Timers/RetryPolicy.h"
 
+// ---- WebUi ----
+#include "WebUi/WebUi.h"
+
 // ---- Xml ----
 #include "Xml/Xml.h"
 
