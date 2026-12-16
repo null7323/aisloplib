@@ -61,6 +61,7 @@
 #include "Opml.h"
 #include "Xbel.h"
 #include "Jsonl.h"
+#include "PcapNg.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

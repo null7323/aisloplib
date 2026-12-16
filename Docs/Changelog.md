@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### pcapng 抓包文件
+- 新增 `ASL/Formats/PcapNg.h`：SHB/IDB/EPB 三种块、大小端自动识别（写出固定小端）、
+  接口 if_name/if_tsresol 选项、包时间戳与原始长度、未知块跳过、
+  `TimestampSeconds` 换算；块长度不一致、截断、魔数错误均不修改输出
+  （Round629，52 checks）。
+
 ### JSON Lines
 - 新增 `ASL/Formats/Jsonl.h`：逐行解析任意 JSON 值、空行与 `#` 注释可配置跳过、
   单行长度上限、错误文本带 1 基行号、写出为一行一个紧凑 JSON；任一行非法时

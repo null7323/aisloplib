@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="pcapng-抓包文件">pcapng 抓包文件</h3>
+<ul><li>新增 <code>ASL/Formats/PcapNg.h</code>：SHB/IDB/EPB 三种块、大小端自动识别（写出固定小端）、</li></ul>
+<p>接口 if_name/if_tsresol 选项、包时间戳与原始长度、未知块跳过、 <code>TimestampSeconds</code> 换算；块长度不一致、截断、魔数错误均不修改输出 （Round629，52 checks）。</p>
 <h3 id="json-lines">JSON Lines</h3>
 <ul><li>新增 <code>ASL/Formats/Jsonl.h</code>：逐行解析任意 JSON 值、空行与 <code>#</code> 注释可配置跳过、</li></ul>
 <p>单行长度上限、错误文本带 1 基行号、写出为一行一个紧凑 JSON；任一行非法时 整体失败且不修改输出（Round628，52 checks）。</p>

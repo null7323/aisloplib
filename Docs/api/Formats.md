@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 69 |
-| 类型 / 别名 | 232 |
-| 方法 / 函数 | 789 |
-| 字段 | 580 |
+| 头文件 | 70 |
+| 类型 / 别名 | 236 |
+| 方法 / 函数 | 792 |
+| 字段 | 595 |
 | 枚举值 | 182 |
-| 符号总数 | 1783 |
-| 已文档化 | 1783 |
+| 符号总数 | 1805 |
+| 已文档化 | 1805 |
 
 ## 头文件
 
@@ -54,6 +54,7 @@
 - `ASL/Formats/OggPage.h`
 - `ASL/Formats/Opml.h`
 - `ASL/Formats/Pcap.h`
+- `ASL/Formats/PcapNg.h`
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/PropertyList.h`
 - `ASL/Formats/ProtobufWire.h`
@@ -9353,6 +9354,195 @@ static double Timestamp(const PcapRecord& record, bool nanosecond) noexcept
 - 参数 `record`：记录。
 - 参数 `nanosecond`：文件是否为纳秒精度。
 - 返回：秒数。
+## ASL/Formats/PcapNg.h
+
+#### `PcapNgInterface`（类型）
+
+```cpp
+struct PcapNgInterface {
+```
+
+pcapng 接口描述。
+
+#### `PcapNgInterface::LinkType`（字段）
+
+```cpp
+UInt16 LinkType = 1
+```
+
+链路类型（1 = Ethernet）。
+
+#### `PcapNgInterface::SnapLength`（字段）
+
+```cpp
+UInt32 SnapLength
+```
+
+捕获长度上限（0 = 不限）。
+
+#### `PcapNgInterface::Name`（字段）
+
+```cpp
+String Name
+```
+
+接口名称（if_name）。
+
+#### `PcapNgInterface::TimestampResolution`（字段）
+
+```cpp
+UInt8 TimestampResolution = 6
+```
+
+时间戳精度指数（if_tsresol，默认 6 = 微秒）。
+
+#### `PcapNgPacket`（类型）
+
+```cpp
+struct PcapNgPacket {
+```
+
+pcapng 数据包。
+
+#### `PcapNgPacket::InterfaceId`（字段）
+
+```cpp
+UInt32 InterfaceId
+```
+
+接口下标。
+
+#### `PcapNgPacket::Timestamp`（字段）
+
+```cpp
+UInt64 Timestamp
+```
+
+时间戳（按接口精度计数的原始值）。
+
+#### `PcapNgPacket::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+捕获到的字节。
+
+#### `PcapNgPacket::OriginalLength`（字段）
+
+```cpp
+UInt32 OriginalLength
+```
+
+原始长度（可能大于捕获长度）。
+
+#### `PcapNgDocument`（类型）
+
+```cpp
+struct PcapNgDocument {
+```
+
+一份 pcapng 文档。
+
+#### `PcapNgDocument::BigEndian`（字段）
+
+```cpp
+bool BigEndian = false
+```
+
+文件是否为大端字节序（仅解析时置位）。
+
+#### `PcapNgDocument::Interfaces`（字段）
+
+```cpp
+Collections::List<PcapNgInterface> Interfaces
+```
+
+接口列表。
+
+#### `PcapNgDocument::Packets`（字段）
+
+```cpp
+Collections::List<PcapNgPacket> Packets
+```
+
+数据包列表。
+
+#### `PcapNg`（类型）
+
+```cpp
+class PcapNg final {
+```
+
+pcapng 编解码器。
+
+#### `PcapNg::BlockSectionHeader`（字段）
+
+```cpp
+static constexpr UInt32 BlockSectionHeader = 0x0A0D0D0Au
+```
+
+段头块类型。
+
+#### `PcapNg::BlockInterfaceDescription`（字段）
+
+```cpp
+static constexpr UInt32 BlockInterfaceDescription = 0x00000001u
+```
+
+接口描述块类型。
+
+#### `PcapNg::BlockEnhancedPacket`（字段）
+
+```cpp
+static constexpr UInt32 BlockEnhancedPacket = 0x00000006u
+```
+
+增强包块类型。
+
+#### `PcapNg::ByteOrderMagic`（字段）
+
+```cpp
+static constexpr UInt32 ByteOrderMagic = 0x1A2B3C4Du
+```
+
+字节序魔数。
+
+#### `PcapNg::Parse`（方法）
+
+```cpp
+static bool Parse(const void* data, SizeType length, PcapNgDocument& document, String* error = nullptr)
+```
+
+解析 pcapng 数据。
+
+- 参数 `data`：数据指针。
+- 参数 `length`：字节数。
+- 参数 `document`：输出文档；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `PcapNg::Write`（方法）
+
+```cpp
+static bool Write(const PcapNgDocument& document, Collections::List<Byte>& output)
+```
+
+生成 pcapng 数据（小端）。
+
+- 参数 `document`：文档。
+- 参数 `output`：输出字节（会先清空）。
+- 返回：成功返回 true。
+#### `PcapNg::TimestampSeconds`（方法）
+
+```cpp
+static double TimestampSeconds(const PcapNgPacket& packet, const PcapNgInterface* interfaceInfo)
+```
+
+把包时间戳换算为秒。
+
+- 参数 `packet`：数据包。
+- 参数 `interfaceInfo`：所属接口。
+- 返回：秒数（接口缺失按微秒解释）。
 ## ASL/Formats/PdfWriter.h
 
 #### `PdfTextOptions`（类型）
