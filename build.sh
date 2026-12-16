@@ -968,6 +968,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Json5.h"
         "ASL/Formats/Netrc.h"
         "ASL/Formats/RobotsTxt.h"
+        "ASL/Formats/HarFile.h"
         "ASL/Formats/AvroBinary.h"
         "ASL/Formats/VCard.h"
         "ASL/Formats/SubRip.h"

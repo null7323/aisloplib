@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="http-archivehar">HTTP Archive（HAR）</h3>
+<ul><li>新增 <code>ASL/Formats/HarFile.h</code>：HAR 1.2 请求/响应/头部/查询/POST/内容/分段</li></ul>
+<p>时间解析与生成，基于 <code>JsonValue</code> 往返；非法结构拒绝且不修改输出（Round610，55 checks）。</p>
 <h3 id="robotstxt-解析与访问判定">robots.txt 解析与访问判定</h3>
 <ul><li>新增 <code>ASL/Formats/RobotsTxt.h</code>：分组与多代理、注释/畸形行忽略、最长匹配</li></ul>
 <p>且同长 Allow 优先、<code><em></code> 通配与 <code>$</code> 锚定、User-agent 前缀匹配与 <code></em></code> 回退、 Sitemap 与 Crawl-delay（Round609，53 checks）。</p>

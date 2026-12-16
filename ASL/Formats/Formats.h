@@ -48,6 +48,7 @@
 #include "Json5.h"
 #include "Netrc.h"
 #include "RobotsTxt.h"
+#include "HarFile.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

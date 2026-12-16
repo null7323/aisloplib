@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 56 |
-| 类型 / 别名 | 185 |
-| 方法 / 函数 | 713 |
-| 字段 | 419 |
+| 头文件 | 57 |
+| 类型 / 别名 | 191 |
+| 方法 / 函数 | 716 |
+| 字段 | 448 |
 | 枚举值 | 179 |
-| 符号总数 | 1496 |
-| 已文档化 | 1496 |
+| 符号总数 | 1534 |
+| 已文档化 | 1534 |
 
 ## 头文件
 
@@ -30,6 +30,7 @@
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
 - `ASL/Formats/GlbFile.h`
+- `ASL/Formats/HarFile.h`
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Ini.h`
@@ -3315,6 +3316,318 @@ static bool Write(const GlbFile& file, std::vector<UInt8>& output)
 - 参数 `file`：容器内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：JSON 与长度都合法时返回 true。
+## ASL/Formats/HarFile.h
+
+#### `HarNameValue`（类型）
+
+```cpp
+struct HarNameValue {
+```
+
+HAR 中的名值对（头部或查询参数）。
+
+#### `HarNameValue::Name`（字段）
+
+```cpp
+String Name
+```
+
+名称。
+
+#### `HarNameValue::Value`（字段）
+
+```cpp
+String Value
+```
+
+值。
+
+#### `HarRequest`（类型）
+
+```cpp
+struct HarRequest {
+```
+
+HAR 请求。
+
+#### `HarRequest::Method`（字段）
+
+```cpp
+String Method
+```
+
+HTTP 方法。
+
+#### `HarRequest::Url`（字段）
+
+```cpp
+String Url
+```
+
+完整 URL。
+
+#### `HarRequest::HttpVersion`（字段）
+
+```cpp
+String HttpVersion
+```
+
+HTTP 版本。
+
+#### `HarRequest::Headers`（字段）
+
+```cpp
+Collections::List<HarNameValue> Headers
+```
+
+请求头。
+
+#### `HarRequest::QueryString`（字段）
+
+```cpp
+Collections::List<HarNameValue> QueryString
+```
+
+查询参数。
+
+#### `HarRequest::PostDataMimeType`（字段）
+
+```cpp
+String PostDataMimeType
+```
+
+POST 数据 MIME 类型。
+
+#### `HarRequest::PostDataText`（字段）
+
+```cpp
+String PostDataText
+```
+
+POST 数据文本。
+
+#### `HarRequest::BodySize`（字段）
+
+```cpp
+Int64 BodySize = -1
+```
+
+请求体字节数（-1 = 未知）。
+
+#### `HarResponse`（类型）
+
+```cpp
+struct HarResponse {
+```
+
+HAR 响应。
+
+#### `HarResponse::Status`（字段）
+
+```cpp
+Int32 Status
+```
+
+状态码。
+
+#### `HarResponse::StatusText`（字段）
+
+```cpp
+String StatusText
+```
+
+状态文本。
+
+#### `HarResponse::HttpVersion`（字段）
+
+```cpp
+String HttpVersion
+```
+
+HTTP 版本。
+
+#### `HarResponse::Headers`（字段）
+
+```cpp
+Collections::List<HarNameValue> Headers
+```
+
+响应头。
+
+#### `HarResponse::ContentMimeType`（字段）
+
+```cpp
+String ContentMimeType
+```
+
+内容 MIME 类型。
+
+#### `HarResponse::ContentText`（字段）
+
+```cpp
+String ContentText
+```
+
+内容文本。
+
+#### `HarResponse::ContentSize`（字段）
+
+```cpp
+Int64 ContentSize = -1
+```
+
+内容字节数（-1 = 未知）。
+
+#### `HarResponse::RedirectUrl`（字段）
+
+```cpp
+String RedirectUrl
+```
+
+重定向目标。
+
+#### `HarEntry`（类型）
+
+```cpp
+struct HarEntry {
+```
+
+一条 HAR 记录。
+
+#### `HarEntry::StartedDateTime`（字段）
+
+```cpp
+String StartedDateTime
+```
+
+开始时间（ISO 8601 文本）。
+
+#### `HarEntry::TimeMs`（字段）
+
+```cpp
+Float64 TimeMs = 0.0
+```
+
+总耗时（毫秒）。
+
+#### `HarEntry::SendMs`（字段）
+
+```cpp
+Float64 SendMs = 0.0
+```
+
+发送耗时（毫秒）。
+
+#### `HarEntry::WaitMs`（字段）
+
+```cpp
+Float64 WaitMs = 0.0
+```
+
+等待耗时（毫秒）。
+
+#### `HarEntry::ReceiveMs`（字段）
+
+```cpp
+Float64 ReceiveMs = 0.0
+```
+
+接收耗时（毫秒）。
+
+#### `HarEntry::Request`（字段）
+
+```cpp
+HarRequest Request
+```
+
+请求。
+
+#### `HarEntry::Response`（字段）
+
+```cpp
+HarResponse Response
+```
+
+响应。
+
+#### `HarLog`（类型）
+
+```cpp
+struct HarLog {
+```
+
+HAR 日志主体。
+
+#### `HarLog::String`（方法）
+
+```cpp
+String Version = String("1.2")
+```
+
+HAR 版本（默认 "1.2"）。
+
+#### `HarLog::CreatorName`（字段）
+
+```cpp
+String CreatorName
+```
+
+创建者名称。
+
+#### `HarLog::CreatorVersion`（字段）
+
+```cpp
+String CreatorVersion
+```
+
+创建者版本。
+
+#### `HarLog::Entries`（字段）
+
+```cpp
+Collections::List<HarEntry> Entries
+```
+
+记录列表。
+
+#### `HarFile`（类型）
+
+```cpp
+class HarFile {
+```
+
+HAR 文档。
+
+#### `HarFile::Log`（字段）
+
+```cpp
+HarLog Log
+```
+
+日志主体。
+
+#### `HarFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView json, HarFile& out, String* error = nullptr)
+```
+
+解析 HAR JSON 文本。
+
+- 参数 `json`：输入 JSON。
+- 参数 `out`：解析结果；失败时保持不变。
+- 参数 `error`：可选错误信息。
+- 返回：成功返回 true。
+#### `HarFile::ToJson`（方法）
+
+```cpp
+String ToJson(bool pretty = true) const
+```
+
+生成 HAR JSON 文本。
+
+- 参数 `pretty`：是否多行缩进输出。
+- 返回：JSON 文本。
 ## ASL/Formats/ICalendar.h
 
 #### `RecurrenceFrequency`（类型）

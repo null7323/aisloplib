@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### HTTP Archive（HAR）
+- 新增 `ASL/Formats/HarFile.h`：HAR 1.2 请求/响应/头部/查询/POST/内容/分段
+  时间解析与生成，基于 `JsonValue` 往返；非法结构拒绝且不修改输出（Round610，55 checks）。
+
 ### robots.txt 解析与访问判定
 - 新增 `ASL/Formats/RobotsTxt.h`：分组与多代理、注释/畸形行忽略、最长匹配
   且同长 Allow 优先、`*` 通配与 `$` 锚定、User-agent 前缀匹配与 `*` 回退、
