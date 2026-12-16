@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 57 |
-| 类型 / 别名 | 191 |
-| 方法 / 函数 | 716 |
-| 字段 | 448 |
+| 头文件 | 58 |
+| 类型 / 别名 | 194 |
+| 方法 / 函数 | 722 |
+| 字段 | 465 |
 | 枚举值 | 179 |
-| 符号总数 | 1534 |
-| 已文档化 | 1534 |
+| 符号总数 | 1560 |
+| 已文档化 | 1560 |
 
 ## 头文件
 
@@ -23,6 +23,7 @@
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
 - `ASL/Formats/Csv.h`
+- `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/Ebml.h`
 - `ASL/Formats/ElfFile.h`
@@ -2254,6 +2255,227 @@ String WriteAll(const Collections::List<Collections::List<String>>& rows) const
 
 - 参数 `rows`：行序列。
 - 返回：生成的 CSV 文本。
+## ASL/Formats/CueSheet.h
+
+#### `CueIndex`（类型）
+
+```cpp
+struct CueIndex {
+```
+
+INDEX 条目：序号 + 起始帧。
+
+#### `CueIndex::Number`（字段）
+
+```cpp
+Int32 Number
+```
+
+索引号（通常 0 = pregap、1 = 音轨起点）。
+
+#### `CueIndex::Frames`（字段）
+
+```cpp
+Int32 Frames
+```
+
+起始位置（帧，75 帧/秒）。
+
+#### `CueTrack`（类型）
+
+```cpp
+struct CueTrack {
+```
+
+单条音轨。
+
+#### `CueTrack::Number`（字段）
+
+```cpp
+Int32 Number
+```
+
+轨道号（1 起）。
+
+#### `CueTrack::String`（方法）
+
+```cpp
+String Type = String("AUDIO")
+```
+
+轨道类型（通常为 AUDIO）。
+
+#### `CueTrack::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `CueTrack::Performer`（字段）
+
+```cpp
+String Performer
+```
+
+表演者。
+
+#### `CueTrack::Songwriter`（字段）
+
+```cpp
+String Songwriter
+```
+
+作曲/词作者。
+
+#### `CueTrack::Flags`（字段）
+
+```cpp
+String Flags
+```
+
+FLAGS（如 DCP、PRE、4CH）。
+
+#### `CueTrack::PregapFrames`（字段）
+
+```cpp
+Int32 PregapFrames
+```
+
+PREGAP 帧数（0 = 未声明）。
+
+#### `CueTrack::Indexes`（字段）
+
+```cpp
+Collections::List<CueIndex> Indexes
+```
+
+INDEX 列表。
+
+#### `CueTrack::IndexFrames`（方法）
+
+```cpp
+Int32 IndexFrames(Int32 number) const
+```
+
+取指定索引号的帧位置。
+
+- 参数 `number`：索引号。
+- 返回：帧数；未找到返回 -1。
+#### `CueSheet`（类型）
+
+```cpp
+class CueSheet {
+```
+
+CUE 文档。
+
+#### `CueSheet::Catalog`（字段）
+
+```cpp
+String Catalog
+```
+
+CATALOG（UPC/EAN）。
+
+#### `CueSheet::Title`（字段）
+
+```cpp
+String Title
+```
+
+专辑标题。
+
+#### `CueSheet::Performer`（字段）
+
+```cpp
+String Performer
+```
+
+专辑表演者。
+
+#### `CueSheet::Songwriter`（字段）
+
+```cpp
+String Songwriter
+```
+
+专辑作曲/词作者。
+
+#### `CueSheet::FileName`（字段）
+
+```cpp
+String FileName
+```
+
+文件名称。
+
+#### `CueSheet::FileType`（字段）
+
+```cpp
+String FileType
+```
+
+文件类型（如 WAVE、BINARY）。
+
+#### `CueSheet::Comments`（字段）
+
+```cpp
+Collections::List<String> Comments
+```
+
+REM 注释行。
+
+#### `CueSheet::Tracks`（字段）
+
+```cpp
+Collections::List<CueTrack> Tracks
+```
+
+音轨列表。
+
+#### `CueSheet::ParseTimeToFrames`（方法）
+
+```cpp
+static Int32 ParseTimeToFrames(StringView text, bool& ok)
+```
+
+把 mm:ss:ff 转为帧数。
+
+- 参数 `text`：时间文本。
+- 参数 `ok`：是否解析成功。
+- 返回：帧数；失败返回 0。
+#### `CueSheet::FramesToTime`（方法）
+
+```cpp
+static String FramesToTime(Int32 frames)
+```
+
+把帧数格式化为 mm:ss:ff。
+
+- 参数 `frames`：帧数。
+- 返回：时间文本。
+#### `CueSheet::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, CueSheet& out)
+```
+
+解析 CUE 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `out`：解析结果；失败时保持不变。
+- 返回：成功返回 true。
+#### `CueSheet::ToString`（方法）
+
+```cpp
+String ToString() const
+```
+
+生成 CUE 文本。
+
+- 返回：文本。
 ## ASL/Formats/Dds.h
 
 #### `DdsImage`（类型）

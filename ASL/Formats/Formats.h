@@ -49,6 +49,7 @@
 #include "Netrc.h"
 #include "RobotsTxt.h"
 #include "HarFile.h"
+#include "CueSheet.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### CUE 表解析与生成
+- 新增 `ASL/Formats/CueSheet.h`：全局/轨道字段、引号值、INDEX/PREGAP/FLAGS、
+  mm:ss:ff ↔ 帧换算、未知命令忽略与非法命令拒绝、ToString 往返（Round613，71 checks）。
+
 ### CommandPalette 命令面板
 - 新增 `ASL/Gui/GuiWinUICommandPalette.h`：实时过滤（标题/副标题、大小写不敏感）、
   选中钳制、Open/Close 回调、字符输入/退格、上下/Home/End/Page/滚轮、Enter
