@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### robots.txt 解析与访问判定
+- 新增 `ASL/Formats/RobotsTxt.h`：分组与多代理、注释/畸形行忽略、最长匹配
+  且同长 Allow 优先、`*` 通配与 `$` 锚定、User-agent 前缀匹配与 `*` 回退、
+  Sitemap 与 Crawl-delay（Round609，53 checks）。
+
 ### .netrc 解析与生成
 - 新增 `ASL/Formats/Netrc.h`：machine/default 记录、login/password/account、
   `macdef` 多行宏、行首注释与空行、default 回退查找、`ToString` 往返。

@@ -47,6 +47,7 @@
 #include "MimeMultipart.h"
 #include "Json5.h"
 #include "Netrc.h"
+#include "RobotsTxt.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

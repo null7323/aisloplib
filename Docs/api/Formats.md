@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 55 |
-| 类型 / 别名 | 182 |
-| 方法 / 函数 | 708 |
-| 字段 | 412 |
+| 头文件 | 56 |
+| 类型 / 别名 | 185 |
+| 方法 / 函数 | 713 |
+| 字段 | 419 |
 | 枚举值 | 179 |
-| 符号总数 | 1481 |
-| 已文档化 | 1481 |
+| 符号总数 | 1496 |
+| 已文档化 | 1496 |
 
 ## 头文件
 
@@ -49,6 +49,7 @@
 - `ASL/Formats/PropertyList.h`
 - `ASL/Formats/ProtobufWire.h`
 - `ASL/Formats/QrCode.h`
+- `ASL/Formats/RobotsTxt.h`
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
 - `ASL/Formats/StlMesh.h`
@@ -8807,6 +8808,141 @@ static bool Encode(StringView text, QrEccLevel ecc, QrCode& out)
 - 参数 `ecc`：纠错等级。
 - 参数 `out`：输出结果。
 - 返回：成功返回 true（超长或空文本返回 false）。
+## ASL/Formats/RobotsTxt.h
+
+#### `RobotsRule`（类型）
+
+```cpp
+struct RobotsRule {
+```
+
+单条 Allow/Disallow 规则。
+
+#### `RobotsRule::Allow`（字段）
+
+```cpp
+bool Allow = false
+```
+
+true = Allow，false = Disallow。
+
+#### `RobotsRule::Path`（字段）
+
+```cpp
+String Path
+```
+
+路径模式（可含 '*' 与结尾 '$'）。
+
+#### `RobotsGroup`（类型）
+
+```cpp
+struct RobotsGroup {
+```
+
+一组规则（共享同一批 User-agent）。
+
+#### `RobotsGroup::Agents`（字段）
+
+```cpp
+Collections::List<String> Agents
+```
+
+适用的 User-agent 列表（小写保存）。
+
+#### `RobotsGroup::Rules`（字段）
+
+```cpp
+Collections::List<RobotsRule> Rules
+```
+
+规则列表。
+
+#### `RobotsGroup::CrawlDelaySeconds`（字段）
+
+```cpp
+Float64 CrawlDelaySeconds = 0.0
+```
+
+抓取延迟（秒；0 = 未声明）。
+
+#### `RobotsTxt`（类型）
+
+```cpp
+class RobotsTxt {
+```
+
+robots.txt 文档。
+
+#### `RobotsTxt::Groups`（字段）
+
+```cpp
+Collections::List<RobotsGroup> Groups
+```
+
+全部规则组。
+
+#### `RobotsTxt::Sitemaps`（字段）
+
+```cpp
+Collections::List<String> Sitemaps
+```
+
+Sitemap 地址列表。
+
+#### `RobotsTxt::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, RobotsTxt& out)
+```
+
+解析 robots.txt 文本（畸形行忽略，不返回失败）。
+
+- 参数 `text`：输入文本。
+- 参数 `out`：解析结果（会先清空）。
+- 返回：始终返回 true（便于链式调用）。
+#### `RobotsTxt::GroupFor`（方法）
+
+```cpp
+const RobotsGroup* GroupFor(StringView userAgent) const
+```
+
+查找适用指定 User-agent 的规则组（最长的代理名前缀优先）。
+
+- 参数 `userAgent`：User-agent 字符串。
+- 返回：规则组指针；无匹配返回 nullptr。
+#### `RobotsTxt::CrawlDelaySeconds`（方法）
+
+```cpp
+Float64 CrawlDelaySeconds(StringView userAgent) const
+```
+
+读取指定 User-agent 的抓取延迟（秒）。
+
+- 参数 `userAgent`：User-agent 字符串。
+- 返回：秒数；未声明返回 0。
+#### `RobotsTxt::IsAllowed`（方法）
+
+```cpp
+bool IsAllowed(StringView userAgent, StringView path) const
+```
+
+判断指定 User-agent 是否允许访问路径。
+
+- 参数 `userAgent`：User-agent 字符串。
+- 参数 `path`：请求路径（以 '/' 开头，可含查询串）。
+- 返回：允许返回 true。
+#### `RobotsTxt::MatchPattern`（方法）
+
+```cpp
+static bool MatchPattern(StringView pattern, StringView path)
+```
+
+判断路径是否匹配规则模式（'*' 通配、结尾 '$' 锚定）。
+
+- 参数 `pattern`：规则模式。
+- 参数 `path`：请求路径。
+- 返回：匹配返回 true。
 ## ASL/Formats/Sdp.h
 
 #### `SdpMedia`（类型）
