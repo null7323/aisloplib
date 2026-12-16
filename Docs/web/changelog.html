@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="json-lines">JSON Lines</h3>
+<ul><li>新增 <code>ASL/Formats/Jsonl.h</code>：逐行解析任意 JSON 值、空行与 <code>#</code> 注释可配置跳过、</li></ul>
+<p>单行长度上限、错误文本带 1 基行号、写出为一行一个紧凑 JSON；任一行非法时 整体失败且不修改输出（Round628，52 checks）。</p>
 <h3 id="lzf-块压缩">LZF 块压缩</h3>
 <ul><li>新增 <code>ASL/Compression/Lzf.h</code>：liblzf 兼容流格式（&lt;32 为文字段，否则为</li></ul>
 <p>长度码 + 距离的回引用）、13 位窗口与 264 字节最长匹配、16 位哈希贪心匹配、 解压严格校验截断/越界回引用/期望长度（Round627，43 checks）。</p>

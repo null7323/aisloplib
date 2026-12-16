@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 68 |
-| 类型 / 别名 | 230 |
-| 方法 / 函数 | 786 |
-| 字段 | 577 |
+| 头文件 | 69 |
+| 类型 / 别名 | 232 |
+| 方法 / 函数 | 789 |
+| 字段 | 580 |
 | 枚举值 | 182 |
-| 符号总数 | 1775 |
-| 已文档化 | 1775 |
+| 符号总数 | 1783 |
+| 已文档化 | 1783 |
 
 ## 头文件
 
@@ -40,6 +40,7 @@
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Ini.h`
 - `ASL/Formats/Json5.h`
+- `ASL/Formats/Jsonl.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/Markdown.h`
 - `ASL/Formats/MatroskaInfo.h`
@@ -6291,6 +6292,83 @@ static String Serialize(const Serialization::JsonValue& value, const Json5WriteO
 - 参数 `value`：输入值。
 - 参数 `options`：输出选项。
 - 返回：JSON5 文本。
+## ASL/Formats/Jsonl.h
+
+#### `JsonlOptions`（类型）
+
+```cpp
+struct JsonlOptions {
+```
+
+JSON Lines 解析选项。
+
+#### `JsonlOptions::SkipBlankLines`（字段）
+
+```cpp
+bool SkipBlankLines = true
+```
+
+跳过空白行（默认开启）。
+
+#### `JsonlOptions::AllowComments`（字段）
+
+```cpp
+bool AllowComments = false
+```
+
+跳过以 '#' 开头的注释行。
+
+#### `JsonlOptions::MaxLineLength`（字段）
+
+```cpp
+SizeType MaxLineLength
+```
+
+单行最大字节数；0 表示不限。
+
+#### `Jsonl`（类型）
+
+```cpp
+class Jsonl final {
+```
+
+JSON Lines 编解码器。
+
+#### `Jsonl::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<Serialization::JsonValue>& values, const JsonlOptions& options = JsonlOptions(), String* error = nullptr)
+```
+
+解析多行 JSON。
+
+- 参数 `text`：输入文本。
+- 参数 `values`：输出值列表；失败时保持不变。
+- 参数 `options`：解析选项。
+- 参数 `error`：可选错误说明（含行号）。
+- 返回：成功返回 true。
+#### `Jsonl::TryParseLine`（方法）
+
+```cpp
+static bool TryParseLine(StringView line, Serialization::JsonValue& value, String* error = nullptr)
+```
+
+解析单行 JSON。
+
+- 参数 `line`：一行文本。
+- 参数 `value`：输出值。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Jsonl::Write`（方法）
+
+```cpp
+static String Write(const Collections::List<Serialization::JsonValue>& values)
+```
+
+按行写出 JSON。
+
+- 参数 `values`：值列表。
+- 返回：每行一个紧凑 JSON，末尾带换行。
 ## ASL/Formats/M3u.h
 
 #### `M3uEntry`（类型）

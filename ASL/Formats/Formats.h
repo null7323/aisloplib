@@ -60,6 +60,7 @@
 #include "Gpx.h"
 #include "Opml.h"
 #include "Xbel.h"
+#include "Jsonl.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"
