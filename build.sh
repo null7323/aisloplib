@@ -965,6 +965,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/QrCode.h"
         "ASL/Formats/TorrentFile.h"
         "ASL/Formats/MimeMultipart.h"
+        "ASL/Formats/Json5.h"
         "ASL/Formats/AvroBinary.h"
         "ASL/Formats/VCard.h"
         "ASL/Formats/SubRip.h"

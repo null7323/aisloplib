@@ -95,6 +95,13 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="json5-解析与序列化">JSON5 解析与序列化</h3>
+<ul><li>新增 <code>ASL/Formats/Json5.h</code>：注释、无引号键、单引号、尾随逗号、十六进制、</li></ul>
+<p><code>Infinity</code>/<code>NaN</code>、<code>\xHH</code>/<code>\uHHHH</code>（代理对）与续行；<code>Json5Options</code> 可收紧为 严格 JSON，错误信息带行列号；<code>Serialize</code> 支持无引号键/单引号/缩进/尾随逗号。</p>
+<ul><li>Round607 共 5 小节 72 checks。</li></ul>
+<h3 id="文档整理">文档整理</h3>
+<ul><li><code>PROGRESS.md</code> 去重并补齐第 599–606 批索引；修复 Round603 未使用返回值告警。</li></ul>
 <h2 id="2026-12-15">2026-12-15</h2>
 <h3 id="webui-库模块">WebUi 库模块</h3>
 <ul><li>新增 <code>ASL/WebUi</code> 模块：<code>Html.h</code>（转义/元素/文档）、<code>Controls.h</code>（表单与表格控件）、</li></ul>

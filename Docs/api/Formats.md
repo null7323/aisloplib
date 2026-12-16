@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 53 |
-| 类型 / 别名 | 177 |
-| 方法 / 函数 | 701 |
-| 字段 | 395 |
+| 头文件 | 54 |
+| 类型 / 别名 | 180 |
+| 方法 / 函数 | 703 |
+| 字段 | 405 |
 | 枚举值 | 179 |
-| 符号总数 | 1452 |
-| 已文档化 | 1452 |
+| 符号总数 | 1467 |
+| 已文档化 | 1467 |
 
 ## 头文件
 
@@ -33,6 +33,7 @@
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Ini.h`
+- `ASL/Formats/Json5.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/Markdown.h`
 - `ASL/Formats/MatroskaInfo.h`
@@ -4752,6 +4753,136 @@ void Clear() noexcept
 
 清空所有节与键。
 
+## ASL/Formats/Json5.h
+
+#### `Json5Options`（类型）
+
+```cpp
+struct Json5Options {
+```
+
+JSON5 解析选项（默认全部开启，设为 false 可收紧为严格 JSON）。
+
+#### `Json5Options::AllowComments`（字段）
+
+```cpp
+bool AllowComments = true
+```
+
+允许 // 与 /* */ 注释。
+
+#### `Json5Options::AllowTrailingCommas`（字段）
+
+```cpp
+bool AllowTrailingCommas = true
+```
+
+允许对象与数组的尾随逗号。
+
+#### `Json5Options::AllowUnquotedKeys`（字段）
+
+```cpp
+bool AllowUnquotedKeys = true
+```
+
+允许不带引号的对象键。
+
+#### `Json5Options::AllowSingleQuotes`（字段）
+
+```cpp
+bool AllowSingleQuotes = true
+```
+
+允许单引号字符串。
+
+#### `Json5Options::AllowSpecialNumbers`（字段）
+
+```cpp
+bool AllowSpecialNumbers = true
+```
+
+允许 Infinity / NaN。
+
+#### `Json5Options::MaxDepth`（字段）
+
+```cpp
+Int32 MaxDepth = 128
+```
+
+最大嵌套深度。
+
+#### `Json5WriteOptions`（类型）
+
+```cpp
+struct Json5WriteOptions {
+```
+
+JSON5 输出选项。
+
+#### `Json5WriteOptions::UnquotedKeys`（字段）
+
+```cpp
+bool UnquotedKeys = true
+```
+
+合法的标识符键不加引号。
+
+#### `Json5WriteOptions::SingleQuotes`（字段）
+
+```cpp
+bool SingleQuotes = false
+```
+
+字符串使用单引号（默认双引号）。
+
+#### `Json5WriteOptions::TrailingComma`（字段）
+
+```cpp
+bool TrailingComma = false
+```
+
+多行输出时最后一项也加逗号。
+
+#### `Json5WriteOptions::Indent`（字段）
+
+```cpp
+Int32 Indent = 2
+```
+
+缩进空格数；0 表示紧凑单行输出。
+
+#### `Json5`（类型）
+
+```cpp
+class Json5 {
+```
+
+JSON5 编解码器。
+
+#### `Json5::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Serialization::JsonValue& out, const Json5Options& options = {}, String* error = nullptr)
+```
+
+解析 JSON5 文本。
+
+- 参数 `text`：输入文本（UTF-8）。
+- 参数 `out`：输出值；失败时保持不变。
+- 参数 `options`：解析选项。
+- 参数 `error`：可选错误信息（含行号与列号）。
+- 返回：成功返回 true。
+#### `Json5::Serialize`（方法）
+
+```cpp
+static String Serialize(const Serialization::JsonValue& value, const Json5WriteOptions& options = {})
+```
+
+序列化为 JSON5 文本。
+
+- 参数 `value`：输入值。
+- 参数 `options`：输出选项。
+- 返回：JSON5 文本。
 ## ASL/Formats/M3u.h
 
 #### `M3uEntry`（类型）

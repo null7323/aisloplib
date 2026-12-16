@@ -45,6 +45,7 @@
 #include "QrCode.h"
 #include "TorrentFile.h"
 #include "MimeMultipart.h"
+#include "Json5.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"
