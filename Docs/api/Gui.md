@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 62 |
-| 类型 / 别名 | 366 |
-| 方法 / 函数 | 2952 |
-| 字段 | 1212 |
+| 头文件 | 63 |
+| 类型 / 别名 | 368 |
+| 方法 / 函数 | 2985 |
+| 字段 | 1223 |
 | 枚举值 | 154 |
-| 符号总数 | 4684 |
-| 已文档化 | 4684 |
+| 符号总数 | 4730 |
+| 已文档化 | 4730 |
 
 ## 头文件
 
@@ -61,6 +61,7 @@
 - `ASL/Gui/GuiWinUIAccordion.h`
 - `ASL/Gui/GuiWinUICarousel.h`
 - `ASL/Gui/GuiWinUIColor.h`
+- `ASL/Gui/GuiWinUICommandPalette.h`
 - `ASL/Gui/GuiWinUIExtra.h`
 - `ASL/Gui/GuiWinUIFlip.h`
 - `ASL/Gui/GuiWinUILayout.h`
@@ -32086,6 +32087,408 @@ void ApplyThemeSurface(const Drawing::Color& surface, const Drawing::Color& bord
 - 参数 `surface`：未使用。
 - 参数 `border`：边框颜色。
 - 参数 `hover`：未使用。
+## ASL/Gui/GuiWinUICommandPalette.h
+
+#### `CommandPaletteItem`（类型）
+
+```cpp
+struct CommandPaletteItem {
+```
+
+命令面板中的一条命令。
+
+#### `CommandPaletteItem::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（主文本）。
+
+#### `CommandPaletteItem::Subtitle`（字段）
+
+```cpp
+String Subtitle
+```
+
+副标题（可选）。
+
+#### `CommandPaletteItem::Shortcut`（字段）
+
+```cpp
+String Shortcut
+```
+
+快捷键提示（右侧）。
+
+#### `CommandPalette`（类型）
+
+```cpp
+class CommandPalette final : public UiElement {
+```
+
+命令面板控件。
+
+#### `CommandPalette::GetTypeName`（方法）
+
+```cpp
+const char* GetTypeName() const noexcept override
+```
+
+类型名。
+
+#### `CommandPalette::Items`（字段）
+
+```cpp
+Collections::List<CommandPaletteItem> Items
+```
+
+全部命令。
+
+#### `CommandPalette::Query`（字段）
+
+```cpp
+String Query
+```
+
+当前查询文本。
+
+#### `CommandPalette::String`（方法）
+
+```cpp
+String Placeholder = String("输入命令…")
+```
+
+空查询时的占位文本。
+
+#### `CommandPalette::IsOpen`（字段）
+
+```cpp
+bool IsOpen = false
+```
+
+是否展开。
+
+#### `CommandPalette::SelectedIndex`（字段）
+
+```cpp
+Int32 SelectedIndex
+```
+
+选中项（过滤后列表中的位置，-1 = 无）。
+
+#### `CommandPalette::SearchHeight`（字段）
+
+```cpp
+Int32 SearchHeight = 40
+```
+
+搜索行高度。
+
+#### `CommandPalette::ItemHeight`（字段）
+
+```cpp
+Int32 ItemHeight = 44
+```
+
+单行高度。
+
+#### `CommandPalette::MaxVisible`（字段）
+
+```cpp
+Int32 MaxVisible = 8
+```
+
+最多显示的行数。
+
+#### `CommandPalette::PanelWidth`（字段）
+
+```cpp
+Int32 PanelWidth = 420
+```
+
+面板宽度。
+
+#### `CommandPalette::FromArgb`（方法）
+
+```cpp
+Drawing::Color PanelBackground = Drawing::Color::FromArgb(0xFFFFFFFFu)
+```
+
+面板底色。
+
+#### `CommandPalette::FromArgb`（方法）
+
+```cpp
+Drawing::Color BorderColor = Drawing::Color::FromArgb(0xFFD0D0D0u)
+```
+
+边框颜色。
+
+#### `CommandPalette::FromArgb`（方法）
+
+```cpp
+Drawing::Color TitleColor = Drawing::Color::FromArgb(0xFF202020u)
+```
+
+标题颜色。
+
+#### `CommandPalette::FromArgb`（方法）
+
+```cpp
+Drawing::Color SubtitleColor = Drawing::Color::FromArgb(0xFF808080u)
+```
+
+副标题/占位文本颜色。
+
+#### `CommandPalette::FromArgb`（方法）
+
+```cpp
+Drawing::Color ShortcutColor = Drawing::Color::FromArgb(0xFF606060u)
+```
+
+快捷键颜色。
+
+#### `CommandPalette::FromArgb`（方法）
+
+```cpp
+Drawing::Color SelectedBackground = Drawing::Color::FromArgb(0xFFE5F1FBu)
+```
+
+选中行底色。
+
+#### `CommandPalette::void`（方法）
+
+```cpp
+DelegateList<void(CommandPalette&, StringView)> QueryChanged
+```
+
+查询变化通知。
+
+#### `CommandPalette::void`（方法）
+
+```cpp
+DelegateList<void(CommandPalette&, Int32)> ItemInvoked
+```
+
+命令触发通知（参数为原始 Items 下标）。
+
+#### `CommandPalette::void`（方法）
+
+```cpp
+DelegateList<void(CommandPalette&)> Closed
+```
+
+面板关闭通知。
+
+#### `CommandPalette::void`（方法）
+
+```cpp
+DelegateList<void(CommandPalette&, bool)> OpenChanged
+```
+
+展开状态变化通知。
+
+#### `CommandPalette::CommandPalette`（方法）
+
+```cpp
+CommandPalette()
+```
+
+构造：默认不裁剪，便于作为覆盖层。
+
+#### `CommandPalette::Open`（方法）
+
+```cpp
+bool Open(StringView initialQuery = StringView())
+```
+
+展开面板（可带初始查询）。
+
+- 参数 `initialQuery`：初始查询。
+- 返回：由关闭变为展开返回 true。
+#### `CommandPalette::Close`（方法）
+
+```cpp
+bool Close()
+```
+
+关闭面板并清空查询。
+
+- 返回：由展开变为关闭返回 true。
+#### `CommandPalette::SetQuery`（方法）
+
+```cpp
+bool SetQuery(StringView query)
+```
+
+设置查询文本并重新过滤。
+
+- 参数 `query`：查询。
+- 返回：文本变化返回 true。
+#### `CommandPalette::Matches`（方法）
+
+```cpp
+bool Matches(const CommandPaletteItem& item) const
+```
+
+判断命令是否匹配当前查询。
+
+- 参数 `item`：命令。
+- 返回：匹配返回 true。
+#### `CommandPalette::FilteredCount`（方法）
+
+```cpp
+Int32 FilteredCount() const
+```
+
+过滤后的命令数量。
+
+- 返回：数量。
+#### `CommandPalette::VisibleCount`（方法）
+
+```cpp
+Int32 VisibleCount() const
+```
+
+可见行数（过滤数量按 MaxVisible 钳制）。
+
+- 返回：可见行数。
+#### `CommandPalette::NormalizeSelection`（方法）
+
+```cpp
+void NormalizeSelection() noexcept
+```
+
+把选中位置钳制到有效范围。
+
+#### `CommandPalette::SetSelectedIndex`（方法）
+
+```cpp
+bool SetSelectedIndex(Int32 index)
+```
+
+设置选中位置。
+
+- 参数 `index`：过滤后列表位置。
+- 返回：发生变化返回 true。
+#### `CommandPalette::FilteredItem`（方法）
+
+```cpp
+const CommandPaletteItem* FilteredItem(Int32 position) const
+```
+
+取过滤后指定位置的命令。
+
+- 参数 `position`：过滤后位置。
+- 返回：命令指针；越界返回 nullptr。
+#### `CommandPalette::SearchRect`（方法）
+
+```cpp
+UiRect SearchRect() const noexcept
+```
+
+搜索行矩形。
+
+- 返回：矩形。
+#### `CommandPalette::ItemRect`（方法）
+
+```cpp
+UiRect ItemRect(Int32 position) const noexcept
+```
+
+过滤后第 position 行的矩形。
+
+- 参数 `position`：过滤后位置。
+- 返回：矩形；越界返回空矩形。
+#### `CommandPalette::MeasureOverride`（方法）
+
+```cpp
+UiSize MeasureOverride(const UiSize& available) override
+```
+
+测量：展开时返回面板尺寸，关闭时为 0。
+
+- 参数 `available`：可用空间。
+- 返回：期望尺寸。
+#### `CommandPalette::ArrangeOverride`（方法）
+
+```cpp
+void ArrangeOverride(const UiRect& rect) override
+```
+
+排列：记录矩形并钳制选中。
+
+- 参数 `rect`：最终矩形。
+#### `CommandPalette::OnRender`（方法）
+
+```cpp
+void OnRender(RenderContext& context) override
+```
+
+渲染：面板、搜索行与命令列表。
+
+- 参数 `context`：渲染上下文。
+#### `CommandPalette::HitTest`（方法）
+
+```cpp
+UiElement* HitTest(const UiPoint& point) override
+```
+
+命中测试：展开时覆盖面板范围。
+
+- 参数 `point`：表面坐标。
+- 返回：命中时返回自身。
+#### `CommandPalette::OnMousePressed`（方法）
+
+```cpp
+bool OnMousePressed(const MouseButtonEventArgs& args) override
+```
+
+鼠标点击：命令行触发，搜索行仅聚焦。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
+#### `CommandPalette::OnMouseWheel`（方法）
+
+```cpp
+bool OnMouseWheel(const MouseWheelEventArgs& args) override
+```
+
+滚轮：上下移动选中。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
+#### `CommandPalette::OnKeyPressed`（方法）
+
+```cpp
+bool OnKeyPressed(const KeyEventArgs& args) override
+```
+
+键盘：字符输入、Backspace、上下/Home/End、Enter、Escape。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
+#### `CommandPalette::ApplyThemeForeground`（方法）
+
+```cpp
+void ApplyThemeForeground(const Drawing::Color& color) override
+```
+
+主题前景色。
+
+- 参数 `color`：标题颜色。
+#### `CommandPalette::ApplyThemeSurface`（方法）
+
+```cpp
+void ApplyThemeSurface(const Drawing::Color& surface, const Drawing::Color& border, const Drawing::Color& hover) override
+```
+
+主题表面色。
+
+- 参数 `surface`：面板底色。
+- 参数 `border`：边框颜色。
+- 参数 `hover`：选中行底色。
 ## ASL/Gui/GuiWinUIExtra.h
 
 #### `PipsPager`（类型）

@@ -591,6 +591,8 @@ namespace ASL::Gui
                      [] { return static_cast<UiElement*>(new Carousel()); });
             Register(String("Accordion"),
                      [] { return static_cast<UiElement*>(new Accordion()); });
+            Register(String("CommandPalette"),
+                     [] { return static_cast<UiElement*>(new CommandPalette()); });
             Register(String("DockPane"),
                      [] { return static_cast<UiElement*>(new DockPane()); });
             Register(String("DockingManager"),
@@ -1107,6 +1109,29 @@ namespace ASL::Gui
                 accordion->IsSingleExpand = ParseBool(v);
                 return true;
             });
+            Register(String("Query"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* palette = dynamic_cast<CommandPalette*>(&e);
+                if (palette == nullptr) { return false; }
+                (void)palette->SetQuery(StringView(v));
+                return true;
+            });
+            Register(String("MaxVisible"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* palette = dynamic_cast<CommandPalette*>(&e);
+                if (palette == nullptr) { return false; }
+                palette->MaxVisible = ParseInt(v);
+                palette->InvalidateMeasure();
+                return true;
+            });
+            Register(String("PanelWidth"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* palette = dynamic_cast<CommandPalette*>(&e);
+                if (palette == nullptr) { return false; }
+                palette->PanelWidth = ParseInt(v);
+                palette->InvalidateMeasure();
+                return true;
+            });
             Register(String("ItemPadding"), [](UiElement& e, const String& v, XamlContext&)
             {
                 auto* pivot = dynamic_cast<Pivot*>(&e);
@@ -1404,6 +1429,19 @@ namespace ASL::Gui
                     accordion->InvalidateMeasure();
                     return true;
                 }
+                if (auto* palette = dynamic_cast<CommandPalette*>(&e))
+                {
+                    palette->Items.Clear();
+                    for (const String& part : parts)
+                    {
+                        CommandPaletteItem item;
+                        item.Title = part;
+                        palette->Items.PushBack(item);
+                    }
+                    palette->NormalizeSelection();
+                    palette->InvalidateMeasure();
+                    return true;
+                }
                 if (auto* combo = dynamic_cast<ComboBox*>(&e))
                 {
                     combo->Items.Clear();
@@ -1594,6 +1632,12 @@ namespace ASL::Gui
                 {
                     if (ParseBool(v)) { dialog->Show(); }
                     else { dialog->Hide(ContentDialog::DialogResult::Close); }
+                    return true;
+                }
+                if (auto* palette = dynamic_cast<CommandPalette*>(&e))
+                {
+                    if (ParseBool(v)) { (void)palette->Open(); }
+                    else { (void)palette->Close(); }
                     return true;
                 }
                 return false;
@@ -1889,6 +1933,12 @@ namespace ASL::Gui
                 if (auto* editor = dynamic_cast<TagEditor*>(&e))
                 {
                     editor->Placeholder = v;
+                    return true;
+                }
+                if (auto* palette = dynamic_cast<CommandPalette*>(&e))
+                {
+                    palette->Placeholder = v;
+                    palette->InvalidateVisual();
                     return true;
                 }
                 return false;

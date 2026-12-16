@@ -376,6 +376,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Gui/GuiWinUIPivot.h"
         "ASL/Gui/GuiWinUICarousel.h"
         "ASL/Gui/GuiWinUIAccordion.h"
+        "ASL/Gui/GuiWinUICommandPalette.h"
         "ASL/Gui/GuiThemingMore.h"
         "ASL/Caching/CacheStrategies.h"
         "ASL/Linq/EnumerableMore.h"

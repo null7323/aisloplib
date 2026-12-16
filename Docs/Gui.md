@@ -71,7 +71,7 @@ int main()
 - **选择**：`ListBox`、`ListView`、`TreeView`、`DataGrid`、`TabControl`、`SegmentedControl`、`Calendar`
 - **容器**：`Border`、`Expander`、`GroupBox`、`ScrollViewer`、`Viewbox`、`Frame`、`PopupMenu`、`ContextMenu`、`ToolBar`、`MenuBar`、`StatusBar`
 - **信息**：`ProgressBar`、`ProgressRing`、`Badge`、`InfoBar`、`Toast`、`ToolTip`、`Skeleton`、`StepIndicator`、`BreadcrumbBar`、`PropertyGrid`
-- **WinUI 补充**：`PipsPager`、`DropDownButton`、`ItemsRepeater`（虚拟化）、`TeachingTip`、`TwoPaneView`、`InfoBadge`、`NumberBox`、`TabView`、`CommandBar`、`SelectorBar`、`RadioButtons`、`AnnotatedScrollBar`、`FlipView`、`ViewSwitcher`、`ColorSpectrum`、`MasonryPanel`、`VirtualizingStackPanel`、`ItemsView`、`SwipeControl`、`ToggleSplitButton`、`ParallaxView`、`RefreshContainer`、`Pivot`、`Carousel`、`Accordion`、`DockingManager`、`SelectableTextBlock`、`ContentDialog`、`ContentDialog`
+- **WinUI 补充**：`PipsPager`、`DropDownButton`、`ItemsRepeater`（虚拟化）、`TeachingTip`、`TwoPaneView`、`InfoBadge`、`NumberBox`、`TabView`、`CommandBar`、`SelectorBar`、`RadioButtons`、`AnnotatedScrollBar`、`FlipView`、`ViewSwitcher`、`ColorSpectrum`、`MasonryPanel`、`VirtualizingStackPanel`、`ItemsView`、`SwipeControl`、`ToggleSplitButton`、`ParallaxView`、`RefreshContainer`、`Pivot`、`Carousel`、`Accordion`、`CommandPalette`、`DockingManager`、`SelectableTextBlock`、`ContentDialog`
 - **图表**：`LineChart`、`BarChart`、`StackedBarChart`、`Pie` 系（`DonutChart`）、`ScatterPlot`、`Heatmap`、`Treemap`、`GanttChart`、`GaugeChart`、`Sparkline` 等
 
 ## 4. XAML
@@ -175,6 +175,7 @@ auto* panel = Ui::Stack({
 | `Pivot` | `Items`、`SelectedIndex`、`HeaderHeight`、`ItemMinWidth`、`IsLooping` | 顶部页签导航 + 内容区回调；点击/左右键/Home/End/Page/滚轮 |
 | `Carousel` | `Items`、`SelectedIndex`、`ItemWidth`、`ItemHeight`、`SideScalePercent`、`Spacing`、`IsLooping` | 封面流轮播：居中项 + 两侧缩小变暗项；箭头/侧项/滚轮/方向键切换 |
 | `Accordion` | `Items`、`ExpandedIndex`、`HeaderHeight`、`IsSingleExpand`、`Spacing` | 多段折叠面板：点击/上下键/空格切换，单展开或同时展开多段 |
+| `CommandPalette` | `Items`、`Query`、`IsOpen`、`MaxVisible`、`Placeholder`、`PanelWidth` | 命令面板：实时过滤、上下/Page/滚轮选择、Enter 触发、Esc 关闭、字符输入与退格 |
 
 ```xml
 <TwoPaneView Pane1Length="120" MinWideModeWidth="400">
@@ -217,6 +218,7 @@ auto* panel = Ui::Stack({
 <Accordion Items="常规,高级" ExpandedIndex="0">
   <Border Height="60"/><Border Height="80"/>
 </Accordion>
+<CommandPalette Items="打开文件,打开文件夹,保存" IsOpen="True" Query="打开" MaxVisible="5"/>
 ```
 
 C++ 侧 `ItemsRepeater` 用回调绘制行：

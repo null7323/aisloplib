@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### CommandPalette 命令面板
+- 新增 `ASL/Gui/GuiWinUICommandPalette.h`：实时过滤（标题/副标题、大小写不敏感）、
+  选中钳制、Open/Close 回调、字符输入/退格、上下/Home/End/Page/滚轮、Enter
+  触发、点击行触发；XAML 注册 `Items`/`IsOpen`/`Placeholder`/`Query`/`MaxVisible`/
+  `PanelWidth`（Round612，87 checks）。
+
 ### TextRank 句子排序与关键词抽取
 - 新增 `ASL/Text/TextRank.h`：中英句子切分、ASCII/CJK 切词与英文停用词、
   对数长度相似度、句子 PageRank 排序与窗口共现图关键词（Round611，51 checks）。
