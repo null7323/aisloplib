@@ -1165,6 +1165,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Ldif.h"
         # 第 684 批（RDF Turtle）
         "ASL/Formats/Turtle.h"
+        # 第 685 批（Graphviz DOT 图描述）
+        "ASL/Formats/GraphvizDot.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

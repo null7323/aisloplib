@@ -136,3 +136,4 @@
 #include "Exports.h"
 #include "Ldif.h"
 #include "Turtle.h"
+#include "GraphvizDot.h"

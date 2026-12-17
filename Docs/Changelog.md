@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Graphviz DOT 图描述
+- 新增 ASL/Formats/GraphvizDot.h：有向/无向图、默认属性、边链、子图嵌套与规范缩进写出；\n  缺括号/非法箭头/缺属性报错且不修改输出（Round685，34 checks）。
+
 ### RDF Turtle
 - 新增 ASL/Formats/Turtle.h：前缀、IRI、字面量/@lang/^^type 与 ;/, 三元组缩写；\n  缺句点/前缀/宾语报错且不修改输出（Round684，28 checks）。
 

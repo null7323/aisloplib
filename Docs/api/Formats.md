@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 124 |
-| 类型 / 别名 | 398 |
-| 方法 / 函数 | 941 |
-| 字段 | 906 |
+| 头文件 | 125 |
+| 类型 / 别名 | 402 |
+| 方法 / 函数 | 943 |
+| 字段 | 918 |
 | 枚举值 | 202 |
-| 符号总数 | 2447 |
-| 已文档化 | 2447 |
+| 符号总数 | 2465 |
+| 已文档化 | 2465 |
 
 ## 头文件
 
@@ -54,6 +54,7 @@
 - `ASL/Formats/GitConfig.h`
 - `ASL/Formats/GlbFile.h`
 - `ASL/Formats/Gpx.h`
+- `ASL/Formats/GraphvizDot.h`
 - `ASL/Formats/HarFile.h`
 - `ASL/Formats/Hl7.h`
 - `ASL/Formats/HostsFile.h`
@@ -6273,6 +6274,158 @@ static bool TryParseCoordinate(StringView text, double& value) noexcept
 - 参数 `text`：文本。
 - 参数 `value`：输出值。
 - 返回：合法返回 true。
+## ASL/Formats/GraphvizDot.h
+
+#### `DotAttribute`（类型）
+
+```cpp
+struct DotAttribute final {
+```
+
+DOT 属性键值对；Value 保留引号原文。
+
+#### `DotAttribute::Name`（字段）
+
+```cpp
+String Name
+```
+
+属性名。
+
+#### `DotAttribute::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值原文（可含引号）。
+
+#### `DotStatement`（类型）
+
+```cpp
+struct DotStatement final {
+```
+
+DOT 语句或子图。
+
+#### `DotStatement::Kind`（字段）
+
+```cpp
+String Kind
+```
+
+语句类型：node、edge、graph、node_default、edge_default、graph_default、subgraph。
+
+#### `DotStatement::From`（字段）
+
+```cpp
+String From
+```
+
+节点名、边起点或子图名。
+
+#### `DotStatement::To`（字段）
+
+```cpp
+String To
+```
+
+边终点。
+
+#### `DotStatement::Arrow`（字段）
+
+```cpp
+String Arrow
+```
+
+边箭头（-> 或 --）。
+
+#### `DotStatement::Attributes`（字段）
+
+```cpp
+Collections::List<DotAttribute> Attributes
+```
+
+属性列表。
+
+#### `DotStatement::Children`（字段）
+
+```cpp
+Collections::List<DotStatement> Children
+```
+
+子图语句列表。
+
+#### `DotGraph`（类型）
+
+```cpp
+struct DotGraph final {
+```
+
+DOT 图文档。
+
+#### `DotGraph::Strict`（字段）
+
+```cpp
+bool Strict = false
+```
+
+是否 strict。
+
+#### `DotGraph::Directed`（字段）
+
+```cpp
+bool Directed = true
+```
+
+是否有向（digraph）。
+
+#### `DotGraph::Name`（字段）
+
+```cpp
+String Name
+```
+
+图名；可空。
+
+#### `DotGraph::Statements`（字段）
+
+```cpp
+Collections::List<DotStatement> Statements
+```
+
+顶层语句列表。
+
+#### `GraphvizDot`（类型）
+
+```cpp
+class GraphvizDot final {
+```
+
+Graphviz DOT 解析与写出。
+
+#### `GraphvizDot::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, DotGraph& output, String* error = nullptr)
+```
+
+解析 DOT 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `GraphvizDot::Write`（方法）
+
+```cpp
+static String Write(const DotGraph& graph)
+```
+
+写出 DOT 文本。
+
+- 参数 `graph`：图文档。
+- 返回：DOT 文本；语句非法时返回空串。
 ## ASL/Formats/HarFile.h
 
 #### `HarNameValue`（类型）
