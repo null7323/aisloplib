@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 115 |
-| 类型 / 别名 | 370 |
-| 方法 / 函数 | 923 |
-| 字段 | 850 |
+| 头文件 | 116 |
+| 类型 / 别名 | 373 |
+| 方法 / 函数 | 925 |
+| 字段 | 857 |
 | 枚举值 | 202 |
-| 符号总数 | 2345 |
-| 已文档化 | 2345 |
+| 符号总数 | 2357 |
+| 已文档化 | 2357 |
 
 ## 头文件
 
@@ -45,6 +45,7 @@
 - `ASL/Formats/Fastq.h`
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
+- `ASL/Formats/Fstab.h`
 - `ASL/Formats/Gedcom.h`
 - `ASL/Formats/GeoJson.h`
 - `ASL/Formats/GitConfig.h`
@@ -5036,6 +5037,110 @@ static bool Parse(const UInt8* data, SizeType size, FlacMetadata& metadata)
 - 参数 `size`：字节数。
 - 参数 `metadata`：输出；失败时保持原值。
 - 返回：魔数、块链与各块内容都合法时返回 true。
+## ASL/Formats/Fstab.h
+
+#### `FstabEntry`（类型）
+
+```cpp
+struct FstabEntry final {
+```
+
+fstab 挂载条目。
+
+#### `FstabEntry::Device`（字段）
+
+```cpp
+String Device
+```
+
+设备或远端资源。
+
+#### `FstabEntry::MountPoint`（字段）
+
+```cpp
+String MountPoint
+```
+
+挂载点路径。
+
+#### `FstabEntry::FileSystem`（字段）
+
+```cpp
+String FileSystem
+```
+
+文件系统类型。
+
+#### `FstabEntry::Options`（字段）
+
+```cpp
+String Options
+```
+
+逗号分隔挂载选项。
+
+#### `FstabEntry::Dump`（字段）
+
+```cpp
+Int32 Dump
+```
+
+dump 备份标志（通常 0 或 1）。
+
+#### `FstabEntry::Pass`（字段）
+
+```cpp
+Int32 Pass
+```
+
+fsck 检查顺序（通常 0/1/2）。
+
+#### `FstabDocument`（类型）
+
+```cpp
+struct FstabDocument final {
+```
+
+fstab 文档。
+
+#### `FstabDocument::Entries`（字段）
+
+```cpp
+Collections::List<FstabEntry> Entries
+```
+
+挂载条目列表。
+
+#### `Fstab`（类型）
+
+```cpp
+class Fstab final {
+```
+
+fstab 解析与写出。
+
+#### `Fstab::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, FstabDocument& output, String* error = nullptr)
+```
+
+解析 fstab 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Fstab::Write`（方法）
+
+```cpp
+static String Write(const FstabDocument& document)
+```
+
+写出 fstab 文本。
+
+- 参数 `document`：fstab 文档。
+- 返回：fstab 文本；条目非法时返回空串。
 ## ASL/Formats/Gedcom.h
 
 #### `GedcomRecord`（类型）

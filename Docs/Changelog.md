@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### fstab 挂载表
+- 新增 ASL/Formats/Fstab.h：6 列解析、注释、CRLF、默认选项写出与字段校验；\n  字段数/数值非法报错且不修改输出（Round676，28 checks）。
+
 ### hosts 主机映射
 - 新增 ASL/Formats/HostsFile.h：IP/多别名、# 注释、CRLF 与规范写出；\n  缺主机名/非法条目报错且不修改输出（Round675，20 checks）。
 

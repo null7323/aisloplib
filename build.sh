@@ -1147,6 +1147,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Vmx.h"
         # 第 675 批（hosts 主机映射）
         "ASL/Formats/HostsFile.h"
+        # 第 676 批（fstab 挂载表）
+        "ASL/Formats/Fstab.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
