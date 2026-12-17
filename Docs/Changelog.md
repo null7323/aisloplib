@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### Intel HEX 固件记录
+- 新增 `ASL/Formats/IntelHex.h`：记录解析/写出、校验和、扩展地址与 EOF 约束；
+  非法十六进制/长度/校验和/EOF 位置报错且不修改输出（Round644，34 checks）。
+
 ### Base85 编码
 - 新增 `ASL/Formats/Base85.h`：Adobe Ascii85（z 缩写、`<~ ~>`、部分末组）与 Z85
   （RFC 32 字符表、4/5 倍数长度）；非法字符/z 错位/溢出报错且不修改输出（Round643，38 checks）。

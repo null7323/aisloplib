@@ -142,7 +142,6 @@ namespace ASL::Formats
                 unsigned int sum = count;
                 for (Byte value : record.Data)
                 {
-                    out.Append(String());
                     AppendHex(out, value);
                     sum += value;
                 }

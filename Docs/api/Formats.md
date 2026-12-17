@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 85 |
-| 类型 / 别名 | 275 |
-| 方法 / 函数 | 854 |
-| 字段 | 669 |
+| 头文件 | 86 |
+| 类型 / 别名 | 278 |
+| 方法 / 函数 | 856 |
+| 字段 | 674 |
 | 枚举值 | 189 |
-| 符号总数 | 1987 |
-| 已文档化 | 1987 |
+| 符号总数 | 1997 |
+| 已文档化 | 1997 |
 
 ## 头文件
 
@@ -66,6 +66,7 @@
 - `ASL/Formats/PcapNg.h`
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/Pls.h`
+- `ASL/Formats/PlyMesh.h`
 - `ASL/Formats/PropertyList.h`
 - `ASL/Formats/ProtobufWire.h`
 - `ASL/Formats/Qif.h`
@@ -10763,6 +10764,94 @@ static String Write(const PlsPlaylist& playlist)
 
 - 参数 `playlist`：播放列表。
 - 返回：PLS 文本；下标非法时返回空串。
+## ASL/Formats/PlyMesh.h
+
+#### `PlyVertex`（类型）
+
+```cpp
+struct PlyVertex final {
+```
+
+PLY 顶点。
+
+#### `PlyVertex::X`（字段）
+
+```cpp
+double X = 0.0
+```
+
+X 坐标。
+
+#### `PlyVertex::Y`（字段）
+
+```cpp
+double Y = 0.0
+```
+
+Y 坐标。
+
+#### `PlyVertex::Z`（字段）
+
+```cpp
+double Z = 0.0
+```
+
+Z 坐标。
+
+#### `PlyMesh`（类型）
+
+```cpp
+struct PlyMesh final {
+```
+
+PLY 网格。
+
+#### `PlyMesh::Vertices`（字段）
+
+```cpp
+Collections::List<PlyVertex> Vertices
+```
+
+顶点列表。
+
+#### `PlyMesh::Faces`（字段）
+
+```cpp
+Collections::List<Collections::List<Int32>> Faces
+```
+
+面的顶点索引列表（每个面至少 3 个）。
+
+#### `Ply`（类型）
+
+```cpp
+class Ply final {
+```
+
+PLY ASCII 读写器。
+
+#### `Ply::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PlyMesh& output, String* error = nullptr)
+```
+
+解析 PLY ASCII 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Ply::Write`（方法）
+
+```cpp
+static String Write(const PlyMesh& mesh)
+```
+
+写出 PLY ASCII 文本。
+
+- 参数 `mesh`：网格。
+- 返回：PLY 文本；面索引非法时返回空串。
 ## ASL/Formats/PropertyList.h
 
 #### `PlistType`（类型）
