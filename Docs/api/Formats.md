@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 131 |
-| 类型 / 别名 | 420 |
-| 方法 / 函数 | 955 |
-| 字段 | 955 |
+| 头文件 | 132 |
+| 类型 / 别名 | 424 |
+| 方法 / 函数 | 957 |
+| 字段 | 961 |
 | 枚举值 | 202 |
-| 符号总数 | 2532 |
-| 已文档化 | 2532 |
+| 符号总数 | 2544 |
+| 已文档化 | 2544 |
 
 ## 头文件
 
@@ -71,6 +71,7 @@
 - `ASL/Formats/Jsonl.h`
 - `ASL/Formats/Kml.h`
 - `ASL/Formats/Ldif.h`
+- `ASL/Formats/LogrotateConf.h`
 - `ASL/Formats/Lrc.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/M3u8.h`
@@ -9437,6 +9438,110 @@ static String Write(const LdifDocument& document)
 
 - 参数 `document`：LDIF 文档。
 - 返回：LDIF 文本；条目非法时返回空串。
+## ASL/Formats/LogrotateConf.h
+
+#### `LogrotateDirective`（类型）
+
+```cpp
+struct LogrotateDirective final {
+```
+
+logrotate 指令。
+
+#### `LogrotateDirective::Key`（字段）
+
+```cpp
+String Key
+```
+
+指令名（如 daily、rotate）。
+
+#### `LogrotateDirective::Value`（字段）
+
+```cpp
+String Value
+```
+
+参数文本；无参数时为空。
+
+#### `LogrotateBlock`（类型）
+
+```cpp
+struct LogrotateBlock final {
+```
+
+logrotate 路径块。
+
+#### `LogrotateBlock::Path`（字段）
+
+```cpp
+String Path
+```
+
+日志路径或 glob 模式。
+
+#### `LogrotateBlock::Directives`（字段）
+
+```cpp
+Collections::List<LogrotateDirective> Directives
+```
+
+块内指令列表。
+
+#### `LogrotateDocument`（类型）
+
+```cpp
+struct LogrotateDocument final {
+```
+
+logrotate 配置文件。
+
+#### `LogrotateDocument::Global`（字段）
+
+```cpp
+Collections::List<LogrotateDirective> Global
+```
+
+全局指令列表。
+
+#### `LogrotateDocument::Blocks`（字段）
+
+```cpp
+Collections::List<LogrotateBlock> Blocks
+```
+
+日志块列表。
+
+#### `LogrotateConf`（类型）
+
+```cpp
+class LogrotateConf final {
+```
+
+logrotate 解析与写出。
+
+#### `LogrotateConf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, LogrotateDocument& output, String* error = nullptr)
+```
+
+解析 logrotate 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `LogrotateConf::Write`（方法）
+
+```cpp
+static String Write(const LogrotateDocument& document)
+```
+
+写出 logrotate 文本。
+
+- 参数 `document`：配置文档。
+- 返回：配置文本；块非法时返回空串。
 ## ASL/Formats/Lrc.h
 
 #### `LrcLine`（类型）

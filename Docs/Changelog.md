@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### logrotate 配置
+- 新增 ASL/Formats/LogrotateConf.h：全局指令、路径块、内联块、注释与缩进写出；\n  缺花括号/空路径/缺参数报错且不修改输出（Round692，22 checks）。
+
 ### sysctl.conf 配置
 - 新增 ASL/Formats/SysctlConf.h：等号/空格语法、注释、CRLF 与规范写出；\n  缺值/空键报错且不修改输出（Round691，18 checks）。
 
