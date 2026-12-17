@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### KML 地理标记
+- 新增 `ASL/Formats/Kml.h`：Document/Placemark/Point/LineString/Polygon 轻量解析与写出，
+  坐标串（经度,纬度[,海拔]）、闭合多边形与点数校验、XML 实体与命名空间前缀；
+  非法结构/坐标报错且不修改输出（Round639，39 checks）。
+
 ### XSPF 播放列表
 - 新增 `ASL/Formats/Xspf.h`：playlist/trackList/track 的 location/title/creator/duration
   解析，支持 XML 声明、注释、CDATA、命名空间前缀与实体解码；结构错误/非法时长/

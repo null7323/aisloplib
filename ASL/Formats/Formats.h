@@ -70,6 +70,7 @@
 #include "Sarif.h"
 #include "Pls.h"
 #include "Xspf.h"
+#include "Kml.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

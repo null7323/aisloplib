@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="kml-地理标记">KML 地理标记</h3>
+<ul><li>新增 <code>ASL/Formats/Kml.h</code>：Document/Placemark/Point/LineString/Polygon 轻量解析与写出，</li></ul>
+<p>坐标串（经度,纬度[,海拔]）、闭合多边形与点数校验、XML 实体与命名空间前缀； 非法结构/坐标报错且不修改输出（Round639，39 checks）。</p>
 <h3 id="xspf-播放列表">XSPF 播放列表</h3>
 <ul><li>新增 <code>ASL/Formats/Xspf.h</code>：playlist/trackList/track 的 location/title/creator/duration</li></ul>
 <p>解析，支持 XML 声明、注释、CDATA、命名空间前缀与实体解码；结构错误/非法时长/ 缺 location 报错，失败不改输出（Round638，44 checks）。</p>

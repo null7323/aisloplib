@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 78 |
-| 类型 / 别名 | 261 |
-| 方法 / 函数 | 829 |
-| 字段 | 644 |
+| 头文件 | 80 |
+| 类型 / 别名 | 268 |
+| 方法 / 函数 | 833 |
+| 字段 | 662 |
 | 枚举值 | 189 |
-| 符号总数 | 1923 |
-| 已文档化 | 1923 |
+| 符号总数 | 1952 |
+| 已文档化 | 1952 |
 
 ## 头文件
 
@@ -42,6 +42,8 @@
 - `ASL/Formats/JUnitXml.h`
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
+- `ASL/Formats/Kml.h`
+- `ASL/Formats/Lrc.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/Markdown.h`
 - `ASL/Formats/MatroskaInfo.h`
@@ -6592,6 +6594,254 @@ static String Write(const Collections::List<Serialization::JsonValue>& values)
 
 - 参数 `values`：值列表。
 - 返回：每行一个紧凑 JSON，末尾带换行。
+## ASL/Formats/Kml.h
+
+#### `KmlPoint`（类型）
+
+```cpp
+struct KmlPoint final {
+```
+
+KML 坐标点。
+
+#### `KmlPoint::Longitude`（字段）
+
+```cpp
+double Longitude = 0.0
+```
+
+经度。
+
+#### `KmlPoint::Latitude`（字段）
+
+```cpp
+double Latitude = 0.0
+```
+
+纬度。
+
+#### `KmlPoint::Altitude`（字段）
+
+```cpp
+double Altitude = 0.0
+```
+
+海拔（可选）。
+
+#### `KmlPoint::HasAltitude`（字段）
+
+```cpp
+bool HasAltitude = false
+```
+
+是否给出海拔。
+
+#### `KmlPlacemark`（类型）
+
+```cpp
+struct KmlPlacemark final {
+```
+
+KML 地标。
+
+#### `KmlPlacemark::Name`（字段）
+
+```cpp
+String Name
+```
+
+名称。
+
+#### `KmlPlacemark::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述。
+
+#### `KmlPlacemark::GeometryType`（字段）
+
+```cpp
+String GeometryType
+```
+
+几何类型：Point / LineString / Polygon。
+
+#### `KmlPlacemark::Coordinates`（字段）
+
+```cpp
+Collections::List<KmlPoint> Coordinates
+```
+
+几何坐标序列。
+
+#### `KmlDocument`（类型）
+
+```cpp
+struct KmlDocument final {
+```
+
+KML 文档。
+
+#### `KmlDocument::Name`（字段）
+
+```cpp
+String Name
+```
+
+文档名称。
+
+#### `KmlDocument::Placemarks`（字段）
+
+```cpp
+Collections::List<KmlPlacemark> Placemarks
+```
+
+地标列表。
+
+#### `Kml`（类型）
+
+```cpp
+class Kml final {
+```
+
+KML 读写器。
+
+#### `Kml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, KmlDocument& output, String* error = nullptr)
+```
+
+解析 KML 文本。
+
+- 参数 `text`：XML 文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Kml::Write`（方法）
+
+```cpp
+static String Write(const KmlDocument& document)
+```
+
+写出 KML 文本。
+
+- 参数 `document`：KML 文档。
+- 返回：KML 文本；几何非法时返回空串。
+## ASL/Formats/Lrc.h
+
+#### `LrcLine`（类型）
+
+```cpp
+struct LrcLine final {
+```
+
+一行带时间戳的歌词。
+
+#### `LrcLine::TimeMs`（字段）
+
+```cpp
+Int32 TimeMs
+```
+
+时间（毫秒，相对歌曲开头）。
+
+#### `LrcLine::Text`（字段）
+
+```cpp
+String Text
+```
+
+歌词文本。
+
+#### `LrcDocument`（类型）
+
+```cpp
+struct LrcDocument final {
+```
+
+LRC 歌词文档。
+
+#### `LrcDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题 [ti]。
+
+#### `LrcDocument::Artist`（字段）
+
+```cpp
+String Artist
+```
+
+艺术家 [ar]。
+
+#### `LrcDocument::Album`（字段）
+
+```cpp
+String Album
+```
+
+专辑 [al]。
+
+#### `LrcDocument::By`（字段）
+
+```cpp
+String By
+```
+
+制作者 [by]。
+
+#### `LrcDocument::OffsetMs`（字段）
+
+```cpp
+Int32 OffsetMs
+```
+
+偏移毫秒 [offset]。
+
+#### `LrcDocument::Lines`（字段）
+
+```cpp
+Collections::List<LrcLine> Lines
+```
+
+歌词行。
+
+#### `Lrc`（类型）
+
+```cpp
+class Lrc final {
+```
+
+LRC 读写器。
+
+#### `Lrc::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, LrcDocument& output, String* error = nullptr)
+```
+
+解析 LRC 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Lrc::Write`（方法）
+
+```cpp
+static String Write(const LrcDocument& doc)
+```
+
+写出 LRC 文本。
+
+- 参数 `doc`：歌词文档。
+- 返回：LRC 文本；时间负数时返回空串。
 ## ASL/Formats/M3u.h
 
 #### `M3uEntry`（类型）
