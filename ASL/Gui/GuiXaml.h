@@ -597,6 +597,8 @@ namespace ASL::Gui
                      [] { return static_cast<UiElement*>(new KanbanBoard()); });
             Register(String("NotificationCenter"),
                      [] { return static_cast<UiElement*>(new NotificationCenter()); });
+            Register(String("Wizard"),
+                     [] { return static_cast<UiElement*>(new Wizard()); });
             Register(String("DockPane"),
                      [] { return static_cast<UiElement*>(new DockPane()); });
             Register(String("DockingManager"),
@@ -1168,6 +1170,22 @@ namespace ASL::Gui
                 board->InvalidateVisual();
                 return true;
             });
+            Register(String("CurrentIndex"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* wizard = dynamic_cast<Wizard*>(&e);
+                if (wizard == nullptr) { return false; }
+                const Int32 index = ParseInt(v);
+                if (index >= 0) { (void)wizard->GoTo(index); }
+                return true;
+            });
+            Register(String("StepHeaderHeight"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* wizard = dynamic_cast<Wizard*>(&e);
+                if (wizard == nullptr) { return false; }
+                wizard->StepHeaderHeight = ParseInt(v);
+                wizard->InvalidateMeasure();
+                return true;
+            });
             Register(String("ItemPadding"), [](UiElement& e, const String& v, XamlContext&)
             {
                 auto* pivot = dynamic_cast<Pivot*>(&e);
@@ -1492,6 +1510,21 @@ namespace ASL::Gui
                     return true;
                 }
                 return false;
+            });
+            Register(String("Steps"), [](UiElement& e, const String& v, XamlContext&)
+            {
+                auto* wizard = dynamic_cast<Wizard*>(&e);
+                if (wizard == nullptr) { return false; }
+                wizard->Steps.Clear();
+                for (const String& part : XamlLoaderDetail::SplitComma(v))
+                {
+                    WizardStep step;
+                    step.Title = part;
+                    wizard->Steps.PushBack(step);
+                }
+                wizard->Reset();
+                wizard->InvalidateMeasure();
+                return true;
             });
             Register(String("RippleEnabled"), [](UiElement& e, const String& v, XamlContext&)
             {

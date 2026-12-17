@@ -27,7 +27,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Geometry` | 6 | 二维/三维几何与碰撞 |
 | `ASL/Globalization` | 17 | 区域、文化、日期格式与本地化 |
 | `ASL/Graphics` | 64 | D3D11/12、OpenGL、Vulkan、Metal 后端与资源管理 |
-| `ASL/Gui` | 63 | 控件、布局、XAML、主题、绑定、输入与渲染表面 |
+| `ASL/Gui` | 64 | 控件、布局、XAML、主题、绑定、输入与渲染表面 |
 | `ASL/Hardware` | 20 | CPU/GPU/设备枚举、传感器与硬件信息 |
 | `ASL/IO` | 46 | 文件、目录、流、内存映射、文件锁与隔离存储 |
 | `ASL/Imaging` | 25 | 图像编解码、滤镜、缩放与颜色空间 |

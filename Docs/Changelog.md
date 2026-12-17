@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### Wizard 步骤向导
+- 新增 `ASL/Gui/GuiWizard.h`：步骤列表（标题/描述/可前进标记）、前进后退与
+  完成/取消回调、首末步边界、键盘（Left/PageUp、Right/PageDown/Enter、Escape）、
+  底部三按钮命中、步骤圆点与内容区渲染；XAML 注册 `Wizard` 与
+  `Steps`/`CurrentIndex`/`StepHeaderHeight`（Round634，84 checks）。
+
 ### WKT 几何文本
 - 新增 `ASL/Formats/Wkt.h`：7 种几何（复用 `GeoGeometry`）、Z/M/ZM 维度标记、
   `SRID=` 前缀、`EMPTY` 空几何、MULTIPOINT 两种写法、大小写不敏感类型名、

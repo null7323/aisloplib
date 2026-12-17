@@ -178,6 +178,7 @@ auto* panel = Ui::Stack({
 | `CommandPalette` | `Items`、`Query`、`IsOpen`、`MaxVisible`、`Placeholder`、`PanelWidth` | 命令面板：实时过滤、上下/Page/滚轮选择、Enter 触发、Esc 关闭、字符输入与退格 |
 | `KanbanBoard` | `ColumnWidth`、`CardHeight`、`ShowCardCount` | 看板：多列卡片、按 Id 查找、方向键选中、Enter 激活、跨列/同列移动卡片 |
 | `NotificationCenter` | `MaxVisible`、`ItemWidth`、`ItemHeight` | 通知中心：按 Id 去重、按毫秒过期、四角堆叠、点 x 关闭、方向键选中 |
+| `Wizard` | `Steps`、`CurrentIndex`、`StepHeaderHeight` | 步骤向导：步骤圆点、校验拦截、上一步/下一步/取消、完成回调 |
 
 ```xml
 <TwoPaneView Pane1Length="120" MinWideModeWidth="400">
@@ -223,6 +224,7 @@ auto* panel = Ui::Stack({
 <CommandPalette Items="打开文件,打开文件夹,保存" IsOpen="True" Query="打开" MaxVisible="5"/>
 <KanbanBoard ColumnWidth="240" CardHeight="64" ShowCardCount="True"/>
 <NotificationCenter MaxVisible="3" ItemWidth="320" ItemHeight="72"/>
+<Wizard Steps="基本信息,校验,完成" CurrentIndex="0" StepHeaderHeight="56"/>
 ```
 
 C++ 侧 `ItemsRepeater` 用回调绘制行：

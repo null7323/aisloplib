@@ -208,6 +208,7 @@ group.BindCommand(button, save);</code></pre>
 <tr><td><code>CommandPalette</code></td><td><code>Items</code>、<code>Query</code>、<code>IsOpen</code>、<code>MaxVisible</code>、<code>Placeholder</code>、<code>PanelWidth</code></td><td>命令面板：实时过滤、上下/Page/滚轮选择、Enter 触发、Esc 关闭、字符输入与退格</td></tr>
 <tr><td><code>KanbanBoard</code></td><td><code>ColumnWidth</code>、<code>CardHeight</code>、<code>ShowCardCount</code></td><td>看板：多列卡片、按 Id 查找、方向键选中、Enter 激活、跨列/同列移动卡片</td></tr>
 <tr><td><code>NotificationCenter</code></td><td><code>MaxVisible</code>、<code>ItemWidth</code>、<code>ItemHeight</code></td><td>通知中心：按 Id 去重、按毫秒过期、四角堆叠、点 x 关闭、方向键选中</td></tr>
+<tr><td><code>Wizard</code></td><td><code>Steps</code>、<code>CurrentIndex</code>、<code>StepHeaderHeight</code></td><td>步骤向导：步骤圆点、校验拦截、上一步/下一步/取消、完成回调</td></tr>
 </tbody></table></div>
 <pre><code class="language-xml">&lt;TwoPaneView Pane1Length=&quot;120&quot; MinWideModeWidth=&quot;400&quot;&gt;
   &lt;Border/&gt;
@@ -251,7 +252,8 @@ group.BindCommand(button, save);</code></pre>
 &lt;/Accordion&gt;
 &lt;CommandPalette Items=&quot;打开文件,打开文件夹,保存&quot; IsOpen=&quot;True&quot; Query=&quot;打开&quot; MaxVisible=&quot;5&quot;/&gt;
 &lt;KanbanBoard ColumnWidth=&quot;240&quot; CardHeight=&quot;64&quot; ShowCardCount=&quot;True&quot;/&gt;
-&lt;NotificationCenter MaxVisible=&quot;3&quot; ItemWidth=&quot;320&quot; ItemHeight=&quot;72&quot;/&gt;</code></pre>
+&lt;NotificationCenter MaxVisible=&quot;3&quot; ItemWidth=&quot;320&quot; ItemHeight=&quot;72&quot;/&gt;
+&lt;Wizard Steps=&quot;基本信息,校验,完成&quot; CurrentIndex=&quot;0&quot; StepHeaderHeight=&quot;56&quot;/&gt;</code></pre>
 <p>C++ 侧 <code>ItemsRepeater</code> 用回调绘制行：</p>
 <pre><code class="language-cpp">list.ItemTemplate = [](RenderContext&amp; context, Int32 index, const UiRect&amp; row)
 {

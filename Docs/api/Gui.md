@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 65 |
-| 类型 / 别名 | 375 |
-| 方法 / 函数 | 3051 |
-| 字段 | 1255 |
+| 头文件 | 66 |
+| 类型 / 别名 | 377 |
+| 方法 / 函数 | 3087 |
+| 字段 | 1266 |
 | 枚举值 | 162 |
-| 符号总数 | 4843 |
-| 已文档化 | 4843 |
+| 符号总数 | 4892 |
+| 已文档化 | 4892 |
 
 ## 头文件
 
@@ -73,6 +73,7 @@
 - `ASL/Gui/GuiWinUISwipe.h`
 - `ASL/Gui/GuiWinUIToggleSplit.h`
 - `ASL/Gui/GuiWindowFrame.h`
+- `ASL/Gui/GuiWizard.h`
 - `ASL/Gui/GuiWpfEssentials.h`
 - `ASL/Gui/GuiXaml.h`
 - `ASL/Gui/UiHtmlGenerator.h`
@@ -39516,6 +39517,428 @@ bool OnMouseReleased(const MouseButtonEventArgs& args) override
 
 鼠标释放：触发按钮动作。
 
+## ASL/Gui/GuiWizard.h
+
+#### `WizardStep`（类型）
+
+```cpp
+struct WizardStep {
+```
+
+向导中的一个步骤。
+
+#### `WizardStep::Title`（字段）
+
+```cpp
+String Title
+```
+
+步骤标题。
+
+#### `WizardStep::Description`（字段）
+
+```cpp
+String Description
+```
+
+步骤描述。
+
+#### `WizardStep::CanAdvance`（字段）
+
+```cpp
+bool CanAdvance = true
+```
+
+是否允许点击"下一步"（可由校验逻辑更新）。
+
+#### `Wizard`（类型）
+
+```cpp
+class Wizard final : public UiElement {
+```
+
+向导控件。
+
+#### `Wizard::GetTypeName`（方法）
+
+```cpp
+const char* GetTypeName() const noexcept override
+```
+
+类型名。
+
+#### `Wizard::Steps`（字段）
+
+```cpp
+Collections::List<WizardStep> Steps
+```
+
+步骤列表。
+
+#### `Wizard::CurrentIndex`（字段）
+
+```cpp
+Int32 CurrentIndex
+```
+
+当前步骤下标。
+
+#### `Wizard::StepHeaderHeight`（字段）
+
+```cpp
+Int32 StepHeaderHeight = 56
+```
+
+顶部步骤指示器高度。
+
+#### `Wizard::FooterHeight`（字段）
+
+```cpp
+Int32 FooterHeight = 56
+```
+
+底部按钮栏高度。
+
+#### `Wizard::ButtonWidth`（字段）
+
+```cpp
+Int32 ButtonWidth = 96
+```
+
+按钮宽度。
+
+#### `Wizard::ButtonHeight`（字段）
+
+```cpp
+Int32 ButtonHeight = 36
+```
+
+按钮高度。
+
+#### `Wizard::PreferredWidth`（字段）
+
+```cpp
+Int32 PreferredWidth = 560
+```
+
+控件首选宽度。
+
+#### `Wizard::PreferredHeight`（字段）
+
+```cpp
+Int32 PreferredHeight = 360
+```
+
+控件首选高度。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color Background = Drawing::Color::FromArgb(0xFFFFFFFFu)
+```
+
+背景色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color HeaderBackground = Drawing::Color::FromArgb(0xFFF5F7FAu)
+```
+
+顶部指示器底色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color CompletedColor = Drawing::Color::FromArgb(0xFF1E8E3Eu)
+```
+
+已完成步骤圆点颜色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color CurrentColor = Drawing::Color::FromArgb(0xFF1A73E8u)
+```
+
+当前步骤圆点颜色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color PendingColor = Drawing::Color::FromArgb(0xFFD0D4D9u)
+```
+
+未到达步骤圆点颜色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color TitleColor = Drawing::Color::FromArgb(0xFF202124u)
+```
+
+标题文字颜色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color DescriptionColor = Drawing::Color::FromArgb(0xFF5F6368u)
+```
+
+描述文字颜色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color PrimaryColor = Drawing::Color::FromArgb(0xFF1A73E8u)
+```
+
+主按钮底色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color SecondaryColor = Drawing::Color::FromArgb(0xFFE8EAEDu)
+```
+
+次按钮底色。
+
+#### `Wizard::FromArgb`（方法）
+
+```cpp
+Drawing::Color DisabledColor = Drawing::Color::FromArgb(0xFFF1F3F4u)
+```
+
+禁用按钮底色。
+
+#### `Wizard::void`（方法）
+
+```cpp
+DelegateList<void(Wizard&, Int32)> StepChanged
+```
+
+步骤切换通知。
+
+#### `Wizard::void`（方法）
+
+```cpp
+DelegateList<void(Wizard&)> Finished
+```
+
+完成（末步前进）通知。
+
+#### `Wizard::void`（方法）
+
+```cpp
+DelegateList<void(Wizard&)> Cancelled
+```
+
+取消通知。
+
+#### `Wizard::Wizard`（方法）
+
+```cpp
+Wizard()
+```
+
+构造：默认裁剪内容区。
+
+#### `Wizard::StepCount`（方法）
+
+```cpp
+Int32 StepCount() const noexcept
+```
+
+步骤数量。
+
+- 返回：步骤数。
+#### `Wizard::IsLastStep`（方法）
+
+```cpp
+bool IsLastStep() const noexcept
+```
+
+是否处于最后一步。
+
+- 返回：最后一步返回 true。
+#### `Wizard::IsFirstStep`（方法）
+
+```cpp
+bool IsFirstStep() const noexcept
+```
+
+是否处于第一步。
+
+- 返回：第一步返回 true。
+#### `Wizard::CurrentStep`（方法）
+
+```cpp
+const WizardStep* CurrentStep() const
+```
+
+当前步骤。
+
+- 返回：步骤指针；无步骤返回 nullptr。
+#### `Wizard::AddStep`（方法）
+
+```cpp
+Int32 AddStep(StringView title, StringView description = StringView())
+```
+
+追加一个步骤。
+
+- 参数 `title`：标题。
+- 参数 `description`：描述。
+- 返回：新步骤下标。
+#### `Wizard::GoTo`（方法）
+
+```cpp
+bool GoTo(Int32 index)
+```
+
+跳转到指定步骤。
+
+- 参数 `index`：目标下标。
+- 返回：发生切换返回 true。
+#### `Wizard::Next`（方法）
+
+```cpp
+bool Next()
+```
+
+前进一步；末步触发 Finished。
+
+- 返回：已处理返回 true。
+#### `Wizard::Back`（方法）
+
+```cpp
+bool Back()
+```
+
+后退一步。
+
+- 返回：发生切换返回 true。
+#### `Wizard::Cancel`（方法）
+
+```cpp
+void Cancel()
+```
+
+触发取消通知。
+
+#### `Wizard::Reset`（方法）
+
+```cpp
+void Reset()
+```
+
+回到第一步。
+
+#### `Wizard::HeaderRect`（方法）
+
+```cpp
+UiRect HeaderRect() const noexcept
+```
+
+顶部指示器矩形。
+
+- 返回：矩形。
+#### `Wizard::FooterRect`（方法）
+
+```cpp
+UiRect FooterRect() const noexcept
+```
+
+底部按钮栏矩形。
+
+- 返回：矩形。
+#### `Wizard::ContentRect`（方法）
+
+```cpp
+UiRect ContentRect() const noexcept
+```
+
+内容区矩形。
+
+- 返回：矩形。
+#### `Wizard::DotRect`（方法）
+
+```cpp
+UiRect DotRect(Int32 index) const noexcept
+```
+
+步骤圆点矩形。
+
+- 参数 `index`：步骤下标。
+- 返回：矩形；越界返回空矩形。
+#### `Wizard::ButtonRect`（方法）
+
+```cpp
+UiRect ButtonRect(Int32 slot) const noexcept
+```
+
+底部按钮矩形。
+
+- 参数 `slot`：0 = 取消，1 = 上一步，2 = 下一步。
+- 返回：矩形；越界返回空矩形。
+#### `Wizard::MeasureOverride`（方法）
+
+```cpp
+UiSize MeasureOverride(const UiSize& available) override
+```
+
+测量：返回首选尺寸。
+
+- 参数 `available`：可用空间。
+- 返回：期望尺寸。
+#### `Wizard::ArrangeOverride`（方法）
+
+```cpp
+void ArrangeOverride(const UiRect& rect) override
+```
+
+排列：记录矩形并钳制当前步骤。
+
+- 参数 `rect`：最终矩形。
+#### `Wizard::HitTest`（方法）
+
+```cpp
+UiElement* HitTest(const UiPoint& point) override
+```
+
+命中测试：控件范围内命中自身。
+
+- 参数 `point`：表面坐标。
+- 返回：命中时返回自身。
+#### `Wizard::OnRender`（方法）
+
+```cpp
+void OnRender(RenderContext& context) override
+```
+
+渲染：背景、步骤指示器、内容与底部按钮。
+
+- 参数 `context`：渲染上下文。
+#### `Wizard::OnMousePressed`（方法）
+
+```cpp
+bool OnMousePressed(const MouseButtonEventArgs& args) override
+```
+
+鼠标点击：底部三个按钮。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
+#### `Wizard::OnKeyPressed`（方法）
+
+```cpp
+bool OnKeyPressed(const KeyEventArgs& args) override
+```
+
+键盘：左/PageUp 后退，右/PageDown/Enter 前进，Escape 取消。
+
+- 参数 `args`：事件参数。
+- 返回：已处理返回 true。
 ## ASL/Gui/GuiWpfEssentials.h
 
 #### `Label`（类型）
