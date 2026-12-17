@@ -105,3 +105,4 @@
 #include "ApeTag.h"
 #include "MatroskaInfo.h"
 #include "Arff.h"
+#include "Vcd.h"

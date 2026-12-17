@@ -1103,6 +1103,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Emulation/RiscV/Rv32Dominance.h"
         # 第 653 批（Weka ARFF）
         "ASL/Formats/Arff.h"
+        # 第 654 批（VCD 波形转储）
+        "ASL/Formats/Vcd.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

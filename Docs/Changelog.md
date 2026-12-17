@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### VCD 波形转储
+- 新增 `ASL/Formats/Vcd.h`：$date/$version/$timescale/$scope/$var 声明、标量与向量变化、
+  时间戳与写出往返；未终止声明/非法位宽/错误变化报错且不修改输出（Round654，57 checks）。
+
 ### Weka ARFF 数据集
 - 新增 `ASL/Formats/Arff.h`：@RELATION/@ATTRIBUTE/@DATA、名义/数值/日期/字符串属性、
   稠密与稀疏行、缺失值与 CRLF/注释；非法属性或数据报错且不修改输出（Round653，55 checks）。

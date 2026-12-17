@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 93 |
-| 类型 / 别名 | 296 |
-| 方法 / 函数 | 877 |
-| 字段 | 715 |
+| 头文件 | 94 |
+| 类型 / 别名 | 300 |
+| 方法 / 函数 | 879 |
+| 字段 | 731 |
 | 枚举值 | 192 |
-| 符号总数 | 2080 |
-| 已文档化 | 2080 |
+| 符号总数 | 2102 |
+| 已文档化 | 2102 |
 
 ## 头文件
 
@@ -92,6 +92,7 @@
 - `ASL/Formats/TorrentFile.h`
 - `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
+- `ASL/Formats/Vcd.h`
 - `ASL/Formats/Vdf.h`
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/Wkt.h`
@@ -16595,6 +16596,190 @@ static bool Format(const VCardDocument& document, std::string& output)
 - 参数 `document`：卡片内容。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：字段合法时返回 true。
+## ASL/Formats/Vcd.h
+
+#### `VcdSignal`（类型）
+
+```cpp
+struct VcdSignal final {
+```
+
+VCD 信号声明。
+
+#### `VcdSignal::Code`（字段）
+
+```cpp
+String Code
+```
+
+短标识符（$var 的第三个 token）。
+
+#### `VcdSignal::Name`（字段）
+
+```cpp
+String Name
+```
+
+信号名。
+
+#### `VcdSignal::Type`（字段）
+
+```cpp
+String Type
+```
+
+信号类型（wire/reg/integer 等）。
+
+#### `VcdSignal::Width`（字段）
+
+```cpp
+UInt32 Width = 1
+```
+
+位宽。
+
+#### `VcdSignal::Scope`（字段）
+
+```cpp
+String Scope
+```
+
+所在作用域路径，用点分隔。
+
+#### `VcdSignal::Range`（字段）
+
+```cpp
+String Range
+```
+
+可选位宽范围，如 [7:0]。
+
+#### `VcdChange`（类型）
+
+```cpp
+struct VcdChange final {
+```
+
+VCD 值变化记录。
+
+#### `VcdChange::Time`（字段）
+
+```cpp
+UInt64 Time
+```
+
+时间戳。
+
+#### `VcdChange::Code`（字段）
+
+```cpp
+String Code
+```
+
+信号短标识符。
+
+#### `VcdChange::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本；标量为一个字符，向量为二进制串。
+
+#### `VcdChange::Vector`（字段）
+
+```cpp
+bool Vector = false
+```
+
+是否为向量变化。
+
+#### `VcdDocument`（类型）
+
+```cpp
+struct VcdDocument final {
+```
+
+VCD 文档。
+
+#### `VcdDocument::Date`（字段）
+
+```cpp
+String Date
+```
+
+日期文本。
+
+#### `VcdDocument::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本文本。
+
+#### `VcdDocument::Timescale`（字段）
+
+```cpp
+String Timescale
+```
+
+时间尺度文本，如 1ns。
+
+#### `VcdDocument::TopScope`（字段）
+
+```cpp
+String TopScope
+```
+
+顶层作用域名；空表示无嵌套作用域。
+
+#### `VcdDocument::Signals`（字段）
+
+```cpp
+Collections::List<VcdSignal> Signals
+```
+
+信号声明表。
+
+#### `VcdDocument::Changes`（字段）
+
+```cpp
+Collections::List<VcdChange> Changes
+```
+
+值变化序列。
+
+#### `Vcd`（类型）
+
+```cpp
+class Vcd final {
+```
+
+VCD 解析与写出。
+
+#### `Vcd::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, VcdDocument& output, String* error = nullptr)
+```
+
+解析 VCD 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Vcd::Write`（方法）
+
+```cpp
+static String Write(const VcdDocument& document)
+```
+
+写出 VCD 文本。
+
+- 参数 `document`：VCD 文档。
+- 返回：VCD 文本；缺少信号表时返回空串。
 ## ASL/Formats/Vdf.h
 
 #### `VdfNode`（类型）
