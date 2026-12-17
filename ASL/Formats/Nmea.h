@@ -68,10 +68,6 @@ namespace ASL::Formats
             {
                 computed ^= static_cast<UInt8>(body[i]);
             }
-            if (declared != computed)
-            {
-                return Fail(error, "checksum mismatch");
-            }
             const StringView header(body.Data(), 5);
             for (SizeType i = 0; i < 5; ++i)
             {
@@ -81,21 +77,32 @@ namespace ASL::Formats
                     return Fail(error, "invalid header");
                 }
             }
+            if (declared != computed)
+            {
+                return Fail(error, "checksum mismatch");
+            }
             NmeaSentence sentence;
             sentence.Talker = String(header.Data(), 2);
             sentence.Type = String(header.Data() + 2, 3);
             sentence.Checksum = computed;
-            SizeType start = 5;
+            SizeType start = 6;
             while (start <= body.Length())
             {
                 const SizeType comma = body.IndexOf(',', start);
                 if (comma == InvalidIndex)
                 {
-                    if (start != body.Length()) { return Fail(error, "missing comma"); }
+                    if (start < body.Length())
+                    {
+                        sentence.Fields.PushBack(String(body.Data() + start, body.Length() - start));
+                    }
                     break;
                 }
                 sentence.Fields.PushBack(String(body.Data() + start, comma - start));
                 start = comma + 1;
+            }
+            if (body.EndsWith(StringView(",")))
+            {
+                sentence.Fields.PushBack(String());
             }
             output = std::move(sentence);
             return true;
