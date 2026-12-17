@@ -141,3 +141,4 @@
 #include "Pdb.h"
 #include "FixProtocol.h"
 #include "X12Edi.h"
+#include "EditorConfig.h"

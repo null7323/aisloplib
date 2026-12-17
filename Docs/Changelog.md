@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### EditorConfig
+- 新增 ASL/Formats/EditorConfig.h：root/glob 段、大小写规范化、注释与写出往返；\n  缺括号/缺等号/段外键报错且不修改输出（Round690，22 checks）。
+
 ### X12 EDI 交换文件
 - 新增 ASL/Formats/X12Edi.h：ISA/IEA 封装、段与元素解析、组件原样保留与规范写出；\n  缺封装/非法段标识报错且不修改输出（Round689，20 checks）。
 
