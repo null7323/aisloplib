@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### hosts 主机映射
+- 新增 ASL/Formats/HostsFile.h：IP/多别名、# 注释、CRLF 与规范写出；\n  缺主机名/非法条目报错且不修改输出（Round675，20 checks）。
+
 ### VMware VMX 配置
 - 新增 ASL/Formats/Vmx.h：键值、引号与转义、重复键、注释解析与规范写出；\n  缺等号/空键/未闭合引号报错且不修改输出（Round674，34 checks）。
 

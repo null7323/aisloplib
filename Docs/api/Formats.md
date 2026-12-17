@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 114 |
-| 类型 / 别名 | 367 |
-| 方法 / 函数 | 921 |
-| 字段 | 847 |
+| 头文件 | 115 |
+| 类型 / 别名 | 370 |
+| 方法 / 函数 | 923 |
+| 字段 | 850 |
 | 枚举值 | 202 |
-| 符号总数 | 2337 |
-| 已文档化 | 2337 |
+| 符号总数 | 2345 |
+| 已文档化 | 2345 |
 
 ## 头文件
 
@@ -52,6 +52,7 @@
 - `ASL/Formats/Gpx.h`
 - `ASL/Formats/HarFile.h`
 - `ASL/Formats/Hl7.h`
+- `ASL/Formats/HostsFile.h`
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Icns.h`
@@ -6283,6 +6284,78 @@ static String EscapeComponent(StringView text)
 
 - 参数 `text`：原文。
 - 返回：转义后的文本（不含 ^ 分隔符）。
+## ASL/Formats/HostsFile.h
+
+#### `HostsEntry`（类型）
+
+```cpp
+struct HostsEntry final {
+```
+
+hosts 映射条目。
+
+#### `HostsEntry::Address`（字段）
+
+```cpp
+String Address
+```
+
+IP 地址文本。
+
+#### `HostsEntry::Names`（字段）
+
+```cpp
+Collections::List<String> Names
+```
+
+规范主机名与别名列表。
+
+#### `HostsDocument`（类型）
+
+```cpp
+struct HostsDocument final {
+```
+
+hosts 文件。
+
+#### `HostsDocument::Entries`（字段）
+
+```cpp
+Collections::List<HostsEntry> Entries
+```
+
+映射条目列表。
+
+#### `HostsFile`（类型）
+
+```cpp
+class HostsFile final {
+```
+
+hosts 解析与写出。
+
+#### `HostsFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, HostsDocument& output, String* error = nullptr)
+```
+
+解析 hosts 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `HostsFile::Write`（方法）
+
+```cpp
+static String Write(const HostsDocument& document)
+```
+
+写出 hosts 文本。
+
+- 参数 `document`：hosts 文件。
+- 返回：hosts 文本；条目非法时返回空串。
 ## ASL/Formats/ICalendar.h
 
 #### `RecurrenceFrequency`（类型）

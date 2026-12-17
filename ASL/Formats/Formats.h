@@ -126,3 +126,4 @@
 #include "GitConfig.h"
 #include "Crontab.h"
 #include "Vmx.h"
+#include "HostsFile.h"

@@ -1145,6 +1145,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Crontab.h"
         # 第 674 批（VMware VMX 配置）
         "ASL/Formats/Vmx.h"
+        # 第 675 批（hosts 主机映射）
+        "ASL/Formats/HostsFile.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
