@@ -104,3 +104,4 @@
 #include "IccProfile.h"
 #include "ApeTag.h"
 #include "MatroskaInfo.h"
+#include "Arff.h"

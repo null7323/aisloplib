@@ -1101,6 +1101,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/RegisterAllocator.h"
         # 第 157 轮
         "ASL/Emulation/RiscV/Rv32Dominance.h"
+        # 第 653 批（Weka ARFF）
+        "ASL/Formats/Arff.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

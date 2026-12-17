@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### Weka ARFF 数据集
+- 新增 `ASL/Formats/Arff.h`：@RELATION/@ATTRIBUTE/@DATA、名义/数值/日期/字符串属性、
+  稠密与稀疏行、缺失值与 CRLF/注释；非法属性或数据报错且不修改输出（Round653，55 checks）。
+
 ### basE91 编码
 - 新增 `ASL/Formats/Base91.h`：标准 91 字符字母表编解码、空/单字节/全 256 字节往返、
   已知向量与非法字符报错且不修改输出（Round652，37 checks）。

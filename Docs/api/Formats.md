@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 92 |
-| 类型 / 别名 | 292 |
-| 方法 / 函数 | 875 |
-| 字段 | 707 |
+| 头文件 | 93 |
+| 类型 / 别名 | 296 |
+| 方法 / 函数 | 877 |
+| 字段 | 715 |
 | 枚举值 | 192 |
-| 符号总数 | 2066 |
-| 已文档化 | 2066 |
+| 符号总数 | 2080 |
+| 已文档化 | 2080 |
 
 ## 头文件
 
 - `ASL/Formats/ApeTag.h`
+- `ASL/Formats/Arff.h`
 - `ASL/Formats/AsciiTable.h`
 - `ASL/Formats/Asn1.h`
 - `ASL/Formats/AvroBinary.h`
@@ -217,6 +218,126 @@ static bool Parse(const UInt8* data, SizeType size, ApeTag& tag)
 - 参数 `size`：字节数。
 - 参数 `tag`：输出；失败时保持原值。
 - 返回：页脚、项边界与键都合法时返回 true。
+## ASL/Formats/Arff.h
+
+#### `ArffCell`（类型）
+
+```cpp
+struct ArffCell final {
+```
+
+ARFF 数据单元格；缺失值单独标记，不与空字符串混淆。
+
+#### `ArffCell::Missing`（字段）
+
+```cpp
+bool Missing = false
+```
+
+是否表示 ARFF 的 ? 缺失值。
+
+#### `ArffCell::Value`（字段）
+
+```cpp
+String Value
+```
+
+单元格文本；缺失时为空。
+
+#### `ArffAttribute`（类型）
+
+```cpp
+struct ArffAttribute final {
+```
+
+ARFF 属性声明。
+
+#### `ArffAttribute::Name`（字段）
+
+```cpp
+String Name
+```
+
+属性名。
+
+#### `ArffAttribute::Type`（字段）
+
+```cpp
+String Type
+```
+
+规范类型名：numeric/real/integer/string/date/nominal。
+
+#### `ArffAttribute::Categories`（字段）
+
+```cpp
+Collections::List<String> Categories
+```
+
+名义属性的合法取值；其他类型为空。
+
+#### `ArffDocument`（类型）
+
+```cpp
+struct ArffDocument final {
+```
+
+ARFF 文档。
+
+#### `ArffDocument::Relation`（字段）
+
+```cpp
+String Relation
+```
+
+关系名。
+
+#### `ArffDocument::Attributes`（字段）
+
+```cpp
+Collections::List<ArffAttribute> Attributes
+```
+
+属性声明列表。
+
+#### `ArffDocument::Rows`（字段）
+
+```cpp
+Collections::List<Collections::List<ArffCell>> Rows
+```
+
+数据行；每行单元格数与 Attributes 一致。
+
+#### `Arff`（类型）
+
+```cpp
+class Arff final {
+```
+
+ARFF 解析与写出。
+
+#### `Arff::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ArffDocument& output, String* error = nullptr)
+```
+
+解析 ARFF 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Arff::Write`（方法）
+
+```cpp
+static String Write(const ArffDocument& document)
+```
+
+写出规范 ARFF 文本（稠密数据行）。
+
+- 参数 `document`：ARFF 文档。
+- 返回：ARFF 文本；文档非法时返回空串。
 ## ASL/Formats/AsciiTable.h
 
 #### `TableAlignment`（类型）
