@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 82 |
-| 类型 / 别名 | 270 |
-| 方法 / 函数 | 842 |
+| 头文件 | 83 |
+| 类型 / 别名 | 271 |
+| 方法 / 函数 | 848 |
 | 字段 | 662 |
 | 枚举值 | 189 |
-| 符号总数 | 1963 |
-| 已文档化 | 1963 |
+| 符号总数 | 1970 |
+| 已文档化 | 1970 |
 
 ## 头文件
 
@@ -21,6 +21,7 @@
 - `ASL/Formats/Barcode.h`
 - `ASL/Formats/Base32.h`
 - `ASL/Formats/Base58.h`
+- `ASL/Formats/Base85.h`
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
@@ -997,6 +998,83 @@ static bool DecodeText(StringView text, String& output, StringView alphabet = De
 - 参数 `text`：Base58 文本。
 - 参数 `output`：输出文本。
 - 参数 `alphabet`：字母表。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+## ASL/Formats/Base85.h
+
+#### `Base85`（类型）
+
+```cpp
+class Base85 final {
+```
+
+Base85 编解码器。
+
+#### `Base85::EncodeAscii85`（方法）
+
+```cpp
+static String EncodeAscii85(const void* data, SizeType length, bool useZ = true)
+```
+
+Ascii85 编码。
+
+- 参数 `data`：字节指针。
+- 参数 `length`：字节数。
+- 参数 `useZ`：是否用 'z' 压缩全零 4 字节组。
+- 返回：Ascii85 文本。
+#### `Base85::EncodeAscii85`（方法）
+
+```cpp
+static String EncodeAscii85(StringView text, bool useZ = true)
+```
+
+Ascii85 编码文本。
+
+- 参数 `text`：输入文本。
+- 参数 `useZ`：是否使用 z 缩写。
+- 返回：Ascii85 文本。
+#### `Base85::DecodeAscii85`（方法）
+
+```cpp
+static bool DecodeAscii85(StringView text, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+Ascii85 解码。
+
+- 参数 `text`：Ascii85 文本。
+- 参数 `output`：输出字节（成功时写回）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Base85::Z85Alphabet`（方法）
+
+```cpp
+static StringView Z85Alphabet()
+```
+
+Z85 字母表。
+
+- 返回：RFC 32 字符字母表。
+#### `Base85::EncodeZ85`（方法）
+
+```cpp
+static String EncodeZ85(const void* data, SizeType length)
+```
+
+Z85 编码（输入长度必须是 4 的倍数）。
+
+- 参数 `data`：字节指针。
+- 参数 `length`：字节数。
+- 返回：Z85 文本；长度非法返回空串。
+#### `Base85::DecodeZ85`（方法）
+
+```cpp
+static bool DecodeZ85(StringView text, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+Z85 解码（文本长度必须是 5 的倍数）。
+
+- 参数 `text`：Z85 文本。
+- 参数 `output`：输出字节（成功时写回）。
 - 参数 `error`：失败原因（可选）。
 - 返回：成功返回 true。
 ## ASL/Formats/Bencode.h
