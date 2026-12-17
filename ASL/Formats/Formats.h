@@ -114,3 +114,4 @@
 #include "Fastq.h"
 #include "Fasta.h"
 #include "Bibtex.h"
+#include "Warc.h"

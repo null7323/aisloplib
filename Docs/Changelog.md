@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### WARC 网络归档
+- 新增 ASL/Formats/Warc.h：版本行、头字段、Content-Length 负载与多记录分隔；\n  长度不符/缺失字段/截断内容报错且不修改输出（Round663，38 checks）。
+
 ### BibTeX 文献库
 - 新增 ASL/Formats/Bibtex.h：条目/字段、嵌套括号、引号与数字值、@string 宏展开；\n  注释忽略与未闭合/缺失分隔符错误不改输出（Round662，40 checks）。
 

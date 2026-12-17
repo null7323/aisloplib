@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 102 |
-| 类型 / 别名 | 325 |
-| 方法 / 函数 | 897 |
-| 字段 | 780 |
+| 头文件 | 103 |
+| 类型 / 别名 | 329 |
+| 方法 / 函数 | 899 |
+| 字段 | 786 |
 | 枚举值 | 192 |
-| 符号总数 | 2194 |
-| 已文档化 | 2194 |
+| 符号总数 | 2206 |
+| 已文档化 | 2206 |
 
 ## 头文件
 
@@ -102,6 +102,7 @@
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/Vcd.h`
 - `ASL/Formats/Vdf.h`
+- `ASL/Formats/Warc.h`
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/Wkt.h`
 - `ASL/Formats/Xbel.h`
@@ -17750,6 +17751,110 @@ static String Escape(StringView value)
 
 - 参数 `value`：原文。
 - 返回：转义文本。
+## ASL/Formats/Warc.h
+
+#### `WarcHeader`（类型）
+
+```cpp
+struct WarcHeader final {
+```
+
+WARC 头字段。
+
+#### `WarcHeader::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名（原始大小写保留）。
+
+#### `WarcHeader::Value`（字段）
+
+```cpp
+String Value
+```
+
+字段值。
+
+#### `WarcRecord`（类型）
+
+```cpp
+struct WarcRecord final {
+```
+
+单条 WARC 记录。
+
+#### `WarcRecord::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本文本，如 WARC/1.0。
+
+#### `WarcRecord::Headers`（字段）
+
+```cpp
+Collections::List<WarcHeader> Headers
+```
+
+头字段列表。
+
+#### `WarcRecord::Content`（字段）
+
+```cpp
+String Content
+```
+
+负载字节（按文本保存）。
+
+#### `WarcFile`（类型）
+
+```cpp
+struct WarcFile final {
+```
+
+WARC 文件。
+
+#### `WarcFile::Records`（字段）
+
+```cpp
+Collections::List<WarcRecord> Records
+```
+
+记录列表。
+
+#### `Warc`（类型）
+
+```cpp
+class Warc final {
+```
+
+WARC 解析与写出。
+
+#### `Warc::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, WarcFile& output, String* error = nullptr)
+```
+
+解析 WARC 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Warc::Write`（方法）
+
+```cpp
+static String Write(const WarcFile& file)
+```
+
+写出 WARC 文本。
+
+- 参数 `file`：WARC 文件。
+- 返回：WARC 文本；缺失内容长度或非法字段时返回空串。
 ## ASL/Formats/WebVtt.h
 
 #### `WebVttCue`（类型）
