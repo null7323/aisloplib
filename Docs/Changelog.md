@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### PLS 播放列表
+- 新增 `ASL/Formats/Pls.h`：`[playlist]` 解析（大小写不敏感、BOM/CRLF、注释）、
+  `NumberOfEntries` 一致性校验、重复键与缺失 FileN 报错、规范写出；
+  失败不修改输出（Round637，44 checks）。
+
 ### SARIF 2.1.0 静态分析结果
 - 新增 `ASL/Formats/Sarif.h`：runs/tool.driver/results 解析、级别白名单
   （none/note/warning/error，缺省 warning）、消息必填、位置（uri/startLine/

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 76 |
-| 类型 / 别名 | 255 |
-| 方法 / 函数 | 825 |
-| 字段 | 631 |
+| 头文件 | 77 |
+| 类型 / 别名 | 258 |
+| 方法 / 函数 | 827 |
+| 字段 | 637 |
 | 枚举值 | 189 |
-| 符号总数 | 1900 |
-| 已文档化 | 1900 |
+| 符号总数 | 1911 |
+| 已文档化 | 1911 |
 
 ## 头文件
 
@@ -59,6 +59,7 @@
 - `ASL/Formats/Pcap.h`
 - `ASL/Formats/PcapNg.h`
 - `ASL/Formats/PdfWriter.h`
+- `ASL/Formats/Pls.h`
 - `ASL/Formats/PropertyList.h`
 - `ASL/Formats/ProtobufWire.h`
 - `ASL/Formats/Qif.h`
@@ -10123,6 +10124,102 @@ static String EscapeText(StringView text)
 
 - 参数 `text`：原始文本。
 - 返回：可直接放进 (...) 的字符串。
+## ASL/Formats/Pls.h
+
+#### `PlsEntry`（类型）
+
+```cpp
+struct PlsEntry final {
+```
+
+PLS 播放列表条目。
+
+#### `PlsEntry::Index`（字段）
+
+```cpp
+Int32 Index = 1
+```
+
+条目下标（从 1 开始）。
+
+#### `PlsEntry::File`（字段）
+
+```cpp
+String File
+```
+
+媒体文件路径（必填）。
+
+#### `PlsEntry::Title`（字段）
+
+```cpp
+String Title
+```
+
+显示标题（可空）。
+
+#### `PlsEntry::LengthSeconds`（字段）
+
+```cpp
+Int32 LengthSeconds = -1
+```
+
+时长秒数；-1 表示未知。
+
+#### `PlsPlaylist`（类型）
+
+```cpp
+struct PlsPlaylist final {
+```
+
+PLS 播放列表文档。
+
+#### `PlsPlaylist::Version`（字段）
+
+```cpp
+Int32 Version = 2
+```
+
+版本号（通常 2）。
+
+#### `PlsPlaylist::Entries`（字段）
+
+```cpp
+Collections::List<PlsEntry> Entries
+```
+
+条目列表。
+
+#### `Pls`（类型）
+
+```cpp
+class Pls final {
+```
+
+PLS 播放列表解析与写出。
+
+#### `Pls::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PlsPlaylist& output, String* error = nullptr)
+```
+
+解析 PLS 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Pls::Write`（方法）
+
+```cpp
+static String Write(const PlsPlaylist& playlist)
+```
+
+写出 PLS 文本。
+
+- 参数 `playlist`：播放列表。
+- 返回：PLS 文本；下标非法时返回空串。
 ## ASL/Formats/PropertyList.h
 
 #### `PlistType`（类型）

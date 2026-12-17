@@ -68,6 +68,7 @@
 #include "Wkt.h"
 #include "JUnitXml.h"
 #include "Sarif.h"
+#include "Pls.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

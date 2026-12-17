@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="pls-播放列表">PLS 播放列表</h3>
+<ul><li>新增 <code>ASL/Formats/Pls.h</code>：<code>[playlist]</code> 解析（大小写不敏感、BOM/CRLF、注释）、</li></ul>
+<p><code>NumberOfEntries</code> 一致性校验、重复键与缺失 FileN 报错、规范写出； 失败不修改输出（Round637，44 checks）。</p>
 <h3 id="sarif-210-静态分析结果">SARIF 2.1.0 静态分析结果</h3>
 <ul><li>新增 <code>ASL/Formats/Sarif.h</code>：runs/tool.driver/results 解析、级别白名单</li></ul>
 <p>（none/note/warning/error，缺省 warning）、消息必填、位置（uri/startLine/ startColumn/endLine）、计数与规范写出（$schema/version/runs）； 结构非法均报错且不修改输出（Round636，71 checks）。</p>
