@@ -146,9 +146,8 @@ namespace ASL::Formats
                     ++i;
                 }
                 if (i == numStart) { return Fail(error, "invalid branch length"); }
-                String buffer(text.Data() + numStart, i - numStart);
                 double value = 0;
-                if (std::sscanf(buffer.Data(), "%lf", &value) != 1)
+                if (!ParseDouble(StringView(text.Data() + numStart, i - numStart), value))
                 {
                     return Fail(error, "invalid branch length");
                 }
@@ -198,6 +197,61 @@ namespace ASL::Formats
                 output.PushBack(':');
                 output.Append(StringView(buffer));
             }
+            return true;
+        }
+        [[nodiscard]] static bool ParseDouble(StringView text, double& output)
+        {
+            if (text.IsEmpty()) { return false; }
+            SizeType i = 0;
+            bool negative = false;
+            if (text[i] == '-' || text[i] == '+') { negative = text[i] == '-'; ++i; }
+            double value = 0;
+            bool digits = false;
+            while (i < text.Length() && text[i] >= '0' && text[i] <= '9')
+            {
+                value = value * 10.0 + (text[i] - '0');
+                ++i;
+                digits = true;
+            }
+            if (i < text.Length() && text[i] == '.')
+            {
+                ++i;
+                double scale = 0.1;
+                while (i < text.Length() && text[i] >= '0' && text[i] <= '9')
+                {
+                    value += (text[i] - '0') * scale;
+                    scale *= 0.1;
+                    ++i;
+                    digits = true;
+                }
+            }
+            if (!digits) { return false; }
+            if (i < text.Length() && (text[i] == 'e' || text[i] == 'E'))
+            {
+                ++i;
+                bool expNegative = false;
+                if (i < text.Length() && (text[i] == '+' || text[i] == '-'))
+                {
+                    expNegative = text[i] == '-';
+                    ++i;
+                }
+                int exponent = 0;
+                bool expDigits = false;
+                while (i < text.Length() && text[i] >= '0' && text[i] <= '9')
+                {
+                    exponent = exponent * 10 + (text[i] - '0');
+                    if (exponent > 308) { return false; }
+                    ++i;
+                    expDigits = true;
+                }
+                if (!expDigits) { return false; }
+                for (int k = 0; k < exponent; ++k)
+                {
+                    value = expNegative ? value / 10.0 : value * 10.0;
+                }
+            }
+            if (i != text.Length()) { return false; }
+            output = negative ? -value : value;
             return true;
         }
     };
