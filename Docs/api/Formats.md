@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 117 |
-| 类型 / 别名 | 375 |
-| 方法 / 函数 | 927 |
-| 字段 | 861 |
+| 头文件 | 118 |
+| 类型 / 别名 | 378 |
+| 方法 / 函数 | 929 |
+| 字段 | 864 |
 | 枚举值 | 202 |
-| 符号总数 | 2365 |
-| 已文档化 | 2365 |
+| 符号总数 | 2373 |
+| 已文档化 | 2373 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/Formats/Bibtex.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
+- `ASL/Formats/Clustal.h`
 - `ASL/Formats/Cpio.h`
 - `ASL/Formats/Crontab.h`
 - `ASL/Formats/Csv.h`
@@ -2703,6 +2704,78 @@ void SkipValue()
 跳过当前值（递归处理容器）
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/Clustal.h
+
+#### `ClustalRecord`（类型）
+
+```cpp
+struct ClustalRecord final {
+```
+
+Clustal 比对序列。
+
+#### `ClustalRecord::Id`（字段）
+
+```cpp
+String Id
+```
+
+序列标识。
+
+#### `ClustalRecord::Sequence`（字段）
+
+```cpp
+String Sequence
+```
+
+拼接后的序列文本（含 - 空位）。
+
+#### `ClustalDocument`（类型）
+
+```cpp
+struct ClustalDocument final {
+```
+
+Clustal 比对文档。
+
+#### `ClustalDocument::Records`（字段）
+
+```cpp
+Collections::List<ClustalRecord> Records
+```
+
+比对序列列表。
+
+#### `Clustal`（类型）
+
+```cpp
+class Clustal final {
+```
+
+Clustal 解析与写出。
+
+#### `Clustal::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ClustalDocument& output, String* error = nullptr)
+```
+
+解析 Clustal 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Clustal::Write`（方法）
+
+```cpp
+static String Write(const ClustalDocument& document)
+```
+
+写出 Clustal 文本（每块 60 列）。
+
+- 参数 `document`：比对文档。
+- 返回：Clustal 文本；记录非法或长度不一致时返回空串。
 ## ASL/Formats/Cpio.h
 
 #### `CpioEntry`（类型）

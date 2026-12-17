@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Clustal 多序列比对
+- 新增 ASL/Formats/Clustal.h：分块比对解析、Id 顺序保持、60 列规范写出；\n  缺头/长度不一致/非法行报错且不修改输出（Round678，24 checks）。
+
 ### Newick 系统发育树
 - 新增 ASL/Formats/Newick.h：嵌套子树、枝长、单引号标签与规范写出；\n  缺分号/非法枝长/括号错误报错且不修改输出（Round677，27 checks）。
 

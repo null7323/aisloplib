@@ -129,3 +129,4 @@
 #include "HostsFile.h"
 #include "Fstab.h"
 #include "Newick.h"
+#include "Clustal.h"
