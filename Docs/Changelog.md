@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### NFS exports 导出表
+- 新增 ASL/Formats/Exports.h：导出路径、多客户端规格、括号选项校验、注释与写出往返；\n  缺客户端/非法规格报错且不修改输出（Round682，20 checks）。
+
 ### resolv.conf 读写
 - 新增 ASL/Formats/ResolvConf.h：指令参数、注释、CRLF 与规范写出；\n  缺参数/非法条目报错且不修改输出（Round681，18 checks）。
 

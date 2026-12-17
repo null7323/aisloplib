@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 121 |
-| 类型 / 别名 | 387 |
-| 方法 / 函数 | 935 |
-| 字段 | 890 |
+| 头文件 | 122 |
+| 类型 / 别名 | 390 |
+| 方法 / 函数 | 937 |
+| 字段 | 893 |
 | 枚举值 | 202 |
-| 符号总数 | 2414 |
-| 已文档化 | 2414 |
+| 符号总数 | 2422 |
+| 已文档化 | 2422 |
 
 ## 头文件
 
@@ -42,6 +42,7 @@
 - `ASL/Formats/Edn.h`
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EnvFile.h`
+- `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
 - `ASL/Formats/FlacMetadata.h`
@@ -4676,6 +4677,78 @@ void Clear() noexcept
 
 清空文档。
 
+## ASL/Formats/Exports.h
+
+#### `ExportsEntry`（类型）
+
+```cpp
+struct ExportsEntry final {
+```
+
+NFS 导出条目。
+
+#### `ExportsEntry::Path`（字段）
+
+```cpp
+String Path
+```
+
+导出路径。
+
+#### `ExportsEntry::Clients`（字段）
+
+```cpp
+Collections::List<String> Clients
+```
+
+客户端规格列表（含括号选项）。
+
+#### `ExportsDocument`（类型）
+
+```cpp
+struct ExportsDocument final {
+```
+
+exports 文件。
+
+#### `ExportsDocument::Entries`（字段）
+
+```cpp
+Collections::List<ExportsEntry> Entries
+```
+
+导出条目列表。
+
+#### `Exports`（类型）
+
+```cpp
+class Exports final {
+```
+
+exports 解析与写出。
+
+#### `Exports::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ExportsDocument& output, String* error = nullptr)
+```
+
+解析 exports 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Exports::Write`（方法）
+
+```cpp
+static String Write(const ExportsDocument& document)
+```
+
+写出 exports 文本。
+
+- 参数 `document`：exports 文件。
+- 返回：exports 文本；条目非法时返回空串。
 ## ASL/Formats/Fasta.h
 
 #### `FastaRecord`（类型）
