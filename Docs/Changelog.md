@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### XDG Desktop Entry
+- 新增 ASL/Formats/DesktopEntry.h：分组、本地化键、转义值、注释与必填键校验；\n  CRLF 与写出往返，错误不改输出（Round665，38 checks）。
+
 ### DNS zone 文件
 - 新增 ASL/Formats/DnsZone.h：/、SOA/A/AAAA/CNAME/MX/NS/TXT 记录与注释；\n  非法指令/类型/缺失值报错且不修改输出（Round664，38 checks）。
 

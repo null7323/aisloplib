@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 104 |
-| 类型 / 别名 | 332 |
-| 方法 / 函数 | 901 |
-| 字段 | 793 |
+| 头文件 | 105 |
+| 类型 / 别名 | 335 |
+| 方法 / 函数 | 903 |
+| 字段 | 798 |
 | 枚举值 | 192 |
-| 符号总数 | 2218 |
-| 已文档化 | 2218 |
+| 符号总数 | 2228 |
+| 已文档化 | 2228 |
 
 ## 头文件
 
@@ -33,6 +33,7 @@
 - `ASL/Formats/Csv.h`
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
+- `ASL/Formats/DesktopEntry.h`
 - `ASL/Formats/DnsZone.h`
 - `ASL/Formats/Ebml.h`
 - `ASL/Formats/Edifact.h`
@@ -3347,6 +3348,94 @@ static bool Encode(const DdsImage& image, std::vector<UInt8>& output)
 - 参数 `image`：RGBA 图像。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：尺寸与像素数组长度合法时返回 true。
+## ASL/Formats/DesktopEntry.h
+
+#### `DesktopEntryField`（类型）
+
+```cpp
+struct DesktopEntryField final {
+```
+
+Desktop Entry 鍵值项。
+
+#### `DesktopEntryField::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名（原始大小写）。
+
+#### `DesktopEntryField::Locale`（字段）
+
+```cpp
+String Locale
+```
+
+区域设置后缀；空表示默认。
+
+#### `DesktopEntryField::Value`（字段）
+
+```cpp
+String Value
+```
+
+未转义的值文本。
+
+#### `DesktopEntryDocument`（类型）
+
+```cpp
+struct DesktopEntryDocument final {
+```
+
+Desktop Entry 文档。
+
+#### `DesktopEntryDocument::Group`（字段）
+
+```cpp
+String Group
+```
+
+分组名，通常为 Desktop Entry。
+
+#### `DesktopEntryDocument::Fields`（字段）
+
+```cpp
+Collections::List<DesktopEntryField> Fields
+```
+
+鍵值项列表。
+
+#### `DesktopEntry`（类型）
+
+```cpp
+class DesktopEntry final {
+```
+
+Desktop Entry 解析与写出。
+
+#### `DesktopEntry::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, DesktopEntryDocument& output, String* error = nullptr)
+```
+
+解析 Desktop Entry 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `DesktopEntry::Write`（方法）
+
+```cpp
+static String Write(const DesktopEntryDocument& document)
+```
+
+写出 Desktop Entry 文本。
+
+- 参数 `document`：Desktop Entry 文档。
+- 返回：Desktop Entry 文本；缺少分组或必填键时返回空串。
 ## ASL/Formats/DnsZone.h
 
 #### `DnsRecord`（类型）

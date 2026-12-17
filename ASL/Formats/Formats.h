@@ -116,3 +116,4 @@
 #include "Bibtex.h"
 #include "Warc.h"
 #include "DnsZone.h"
+#include "DesktopEntry.h"
