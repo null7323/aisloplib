@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 95 |
-| 类型 / 别名 | 302 |
-| 方法 / 函数 | 883 |
-| 字段 | 735 |
+| 头文件 | 96 |
+| 类型 / 别名 | 305 |
+| 方法 / 函数 | 885 |
+| 字段 | 738 |
 | 枚举值 | 192 |
-| 符号总数 | 2112 |
-| 已文档化 | 2112 |
+| 符号总数 | 2120 |
+| 已文档化 | 2120 |
 
 ## 头文件
 
@@ -44,6 +44,7 @@
 - `ASL/Formats/Hl7.h`
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
+- `ASL/Formats/Icns.h`
 - `ASL/Formats/Ini.h`
 - `ASL/Formats/IntelHex.h`
 - `ASL/Formats/JUnitXml.h`
@@ -6438,6 +6439,81 @@ static bool Parse(const UInt8* data, SizeType size, IccProfile& profile)
 - 参数 `size`：字节数。
 - 参数 `profile`：输出；失败时保持原值。
 - 返回：头、签名与标签表都合法时返回 true。
+## ASL/Formats/Icns.h
+
+#### `IcnsEntry`（类型）
+
+```cpp
+struct IcnsEntry final {
+```
+
+ICNS 图标块。
+
+#### `IcnsEntry::Type`（字段）
+
+```cpp
+String Type
+```
+
+4 字符块类型（如 ic07）。
+
+#### `IcnsEntry::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+块负载字节。
+
+#### `IcnsDocument`（类型）
+
+```cpp
+struct IcnsDocument final {
+```
+
+ICNS 图标文档。
+
+#### `IcnsDocument::Entries`（字段）
+
+```cpp
+Collections::List<IcnsEntry> Entries
+```
+
+图标块列表。
+
+#### `Icns`（类型）
+
+```cpp
+class Icns final {
+```
+
+ICNS 容器解析与写出。
+
+#### `Icns::Parse`（方法）
+
+```cpp
+static bool Parse(const void* data, SizeType length, IcnsDocument& output, String* error = nullptr)
+```
+
+解析 ICNS 二进制。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：输入字节数。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Icns::Write`（方法）
+
+```cpp
+static bool Write(const IcnsDocument& document, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+写出 ICNS 二进制。
+
+- 参数 `document`：图标文档。
+- 参数 `output`：输出字节（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：写出成功返回 true。
 ## ASL/Formats/Ini.h
 
 #### `IniOptions`（类型）

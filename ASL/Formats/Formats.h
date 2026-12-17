@@ -107,3 +107,4 @@
 #include "Arff.h"
 #include "Vcd.h"
 #include "Nmea.h"
+#include "Icns.h"

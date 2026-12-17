@@ -96,6 +96,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="apple-icns-图标容器">Apple ICNS 图标容器</h3>
+<ul><li>新增 ASL/Formats/Icns.h：icns 魔数、块类型与大端长度、字节往返；\n  截断/超长/尾随数据/非法类型报错且不修改输出（Round656，36 checks）。</li></ul>
 <h3 id="nmea-0183-语句">NMEA 0183 语句</h3>
 <ul><li>新增 ASL/Formats/Nmea.h：语句头、字段拆分、XOR 校验和、CRLF 多行与写出往返；\n  前缀/校验和/头部错误不修改输出（Round655，40 checks）。</li></ul>
 <h3 id="vcd-波形转储">VCD 波形转储</h3>

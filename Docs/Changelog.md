@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Apple ICNS 图标容器
+- 新增 ASL/Formats/Icns.h：icns 魔数、块类型与大端长度、字节往返；\n  截断/超长/尾随数据/非法类型报错且不修改输出（Round656，36 checks）。
+
 ### NMEA 0183 语句
 - 新增 ASL/Formats/Nmea.h：语句头、字段拆分、XOR 校验和、CRLF 多行与写出往返；\n  前缀/校验和/头部错误不修改输出（Round655，40 checks）。
 

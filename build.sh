@@ -1107,6 +1107,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Vcd.h"
         # 第 655 批（NMEA 0183 语句）
         "ASL/Formats/Nmea.h"
+        # 第 656 批（Apple ICNS 图标容器）
+        "ASL/Formats/Icns.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
