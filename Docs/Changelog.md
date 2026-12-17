@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### systemd unit 配置
+- 新增 ASL/Formats/SystemdUnit.h：section、键值、反斜杠续行、引号与转义；\n  注释/CRLF/重复键/悬空续行校验且不修改输出（Round666，36 checks）。
+
 ### XDG Desktop Entry
 - 新增 ASL/Formats/DesktopEntry.h：分组、本地化键、转义值、注释与必填键校验；\n  CRLF 与写出往返，错误不改输出（Round665，38 checks）。
 

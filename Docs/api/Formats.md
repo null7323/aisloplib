@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 105 |
-| 类型 / 别名 | 335 |
-| 方法 / 函数 | 903 |
-| 字段 | 798 |
+| 头文件 | 106 |
+| 类型 / 别名 | 339 |
+| 方法 / 函数 | 905 |
+| 字段 | 803 |
 | 枚举值 | 192 |
-| 符号总数 | 2228 |
-| 已文档化 | 2228 |
+| 符号总数 | 2239 |
+| 已文档化 | 2239 |
 
 ## 头文件
 
@@ -96,6 +96,7 @@
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
 - `ASL/Formats/Syslog.h`
+- `ASL/Formats/SystemdUnit.h`
 - `ASL/Formats/Tar.h`
 - `ASL/Formats/ThriftBinary.h`
 - `ASL/Formats/Toml.h`
@@ -14985,6 +14986,102 @@ static String Write(const SyslogMessage& message)
 
 - 参数 `message`：消息。
 - 返回：文本；字段非法时返回空串。
+## ASL/Formats/SystemdUnit.h
+
+#### `SystemdUnitField`（类型）
+
+```cpp
+struct SystemdUnitField final {
+```
+
+systemd unit 配置项。
+
+#### `SystemdUnitField::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名。
+
+#### `SystemdUnitField::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本（已合并续行并解析转义）。
+
+#### `SystemdUnitSection`（类型）
+
+```cpp
+struct SystemdUnitSection final {
+```
+
+systemd unit 配置段。
+
+#### `SystemdUnitSection::Name`（字段）
+
+```cpp
+String Name
+```
+
+段名。
+
+#### `SystemdUnitSection::Fields`（字段）
+
+```cpp
+Collections::List<SystemdUnitField> Fields
+```
+
+配置项列表。
+
+#### `SystemdUnitDocument`（类型）
+
+```cpp
+struct SystemdUnitDocument final {
+```
+
+systemd unit 文档。
+
+#### `SystemdUnitDocument::Sections`（字段）
+
+```cpp
+Collections::List<SystemdUnitSection> Sections
+```
+
+段列表。
+
+#### `SystemdUnit`（类型）
+
+```cpp
+class SystemdUnit final {
+```
+
+systemd unit 解析与写出。
+
+#### `SystemdUnit::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SystemdUnitDocument& output, String* error = nullptr)
+```
+
+解析 unit 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `SystemdUnit::Write`（方法）
+
+```cpp
+static String Write(const SystemdUnitDocument& document)
+```
+
+写出 unit 文本。
+
+- 参数 `document`：unit 文档。
+- 返回：unit 文本；段或键非法时返回空串。
 ## ASL/Formats/Tar.h
 
 #### `TarEntryType`（类型）

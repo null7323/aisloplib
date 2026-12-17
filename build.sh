@@ -1127,6 +1127,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/DnsZone.h"
         # 第 665 批（XDG Desktop Entry）
         "ASL/Formats/DesktopEntry.h"
+        # 第 666 批（systemd unit 配置）
+        "ASL/Formats/SystemdUnit.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

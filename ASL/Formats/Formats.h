@@ -117,3 +117,4 @@
 #include "Warc.h"
 #include "DnsZone.h"
 #include "DesktopEntry.h"
+#include "SystemdUnit.h"
