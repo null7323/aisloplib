@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 112 |
-| 类型 / 别名 | 361 |
-| 方法 / 函数 | 917 |
-| 字段 | 835 |
+| 头文件 | 113 |
+| 类型 / 别名 | 364 |
+| 方法 / 函数 | 919 |
+| 字段 | 844 |
 | 枚举值 | 202 |
-| 符号总数 | 2315 |
-| 已文档化 | 2315 |
+| 符号总数 | 2329 |
+| 已文档化 | 2329 |
 
 ## 头文件
 
@@ -30,6 +30,7 @@
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
 - `ASL/Formats/Cpio.h`
+- `ASL/Formats/Crontab.h`
 - `ASL/Formats/Csv.h`
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
@@ -2805,6 +2806,126 @@ static bool Write(const CpioArchive& archive, Collections::List<Byte>& output, S
 - 参数 `output`：输出字节（成功时写入）。
 - 参数 `error`：失败原因（可选）。
 - 返回：写出成功返回 true。
+## ASL/Formats/Crontab.h
+
+#### `CrontabEntry`（类型）
+
+```cpp
+struct CrontabEntry final {
+```
+
+crontab 条目。
+
+#### `CrontabEntry::Minute`（字段）
+
+```cpp
+String Minute
+```
+
+分钟字段。
+
+#### `CrontabEntry::Hour`（字段）
+
+```cpp
+String Hour
+```
+
+小时字段。
+
+#### `CrontabEntry::DayOfMonth`（字段）
+
+```cpp
+String DayOfMonth
+```
+
+日期字段。
+
+#### `CrontabEntry::Month`（字段）
+
+```cpp
+String Month
+```
+
+月份字段。
+
+#### `CrontabEntry::DayOfWeek`（字段）
+
+```cpp
+String DayOfWeek
+```
+
+星期字段。
+
+#### `CrontabEntry::Special`（字段）
+
+```cpp
+bool Special = false
+```
+
+是否为 @ 特殊表达式。
+
+#### `CrontabEntry::SpecialName`（字段）
+
+```cpp
+String SpecialName
+```
+
+特殊表达式名（不含 @）；普通条目为空。
+
+#### `CrontabEntry::Command`（字段）
+
+```cpp
+String Command
+```
+
+待执行命令（含参数）。
+
+#### `CrontabDocument`（类型）
+
+```cpp
+struct CrontabDocument final {
+```
+
+crontab 文件。
+
+#### `CrontabDocument::Entries`（字段）
+
+```cpp
+Collections::List<CrontabEntry> Entries
+```
+
+条目列表。
+
+#### `Crontab`（类型）
+
+```cpp
+class Crontab final {
+```
+
+crontab 解析与写出。
+
+#### `Crontab::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, CrontabDocument& output, String* error = nullptr)
+```
+
+解析 crontab 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Crontab::Write`（方法）
+
+```cpp
+static String Write(const CrontabDocument& document)
+```
+
+写出 crontab 文本。
+
+- 参数 `document`：crontab 文件。
+- 返回：crontab 文本；条目非法时返回空串。
 ## ASL/Formats/Csv.h
 
 #### `CsvOptions`（类型）

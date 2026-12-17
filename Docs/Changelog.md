@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### crontab 计划任务
+- 新增 ASL/Formats/Crontab.h：5 字段/特殊 @ 条目、引号命令、注释解析与写出；\n  字段缺失/非法时间域报错且不修改输出（Round673，32 checks）。
+
 ### Git 配置
 - 新增 ASL/Formats/GitConfig.h：section/subsection、键值与引号/转义、注释；\n  缺括号/缺等号/空键/非法转义报错且不修改输出（Round672，35 checks）。
 

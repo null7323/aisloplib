@@ -1141,6 +1141,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/SshConfig.h"
         # 第 672 批（Git 配置）
         "ASL/Formats/GitConfig.h"
+        # 第 673 批（crontab 计划任务）
+        "ASL/Formats/Crontab.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
