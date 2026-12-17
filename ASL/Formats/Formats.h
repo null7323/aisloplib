@@ -83,6 +83,7 @@
 #include "Hl7.h"
 #include "Netpbm.h"
 #include "Syslog.h"
+#include "Base91.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

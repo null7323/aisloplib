@@ -130,9 +130,11 @@ namespace ASL::Formats
                 accumulator |= static_cast<unsigned int>(pending) << bitCount;
                 bitCount += 7;
             }
-            if (bitCount > 0)
+            while (bitCount > 7)
             {
                 bytes.PushBack(static_cast<Byte>(accumulator & 0xFFu));
+                accumulator >>= 8;
+                bitCount -= 8;
             }
             output = std::move(bytes);
             return true;
