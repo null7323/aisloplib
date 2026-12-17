@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### Wavefront MTL 材质库
+- 新增 `ASL/Formats/MtlMaterial.h`：newmtl 与 Ka/Kd/Ks/Ns/d/illum/贴图解析、未知指令
+  忽略、材质重名与缺失字段报错、规范写出（Round647，37 checks）。
+
 ### PLY 网格
 - 新增 `ASL/Formats/PlyMesh.h`：PLY ASCII 顶点/面解析与写出、头部元素/属性声明、
   注释忽略、索引越界与尾部多余内容校验；失败不修改输出（Round646，35 checks）。

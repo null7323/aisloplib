@@ -13,6 +13,9 @@
 #include "../Collections/List.h"
 #include "../String.h"
 
+#include <cstdio>
+#include <cstdlib>
+
 namespace ASL::Formats
 {
     /// <summary>RGB 颜色分量。</summary>
@@ -70,11 +73,10 @@ namespace ASL::Formats
             {
                 SizeType end = pos;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
-                String line;
-                for (SizeType i = pos; i < end; ++i)
-                {
-                    if (text[i] != ' ' && text[i] != '\t') { line.PushBack(text[i]); }
-                }
+                SizeType left = pos, right = end;
+                while (left < right && (text[left] == ' ' || text[left] == '\t')) { ++left; }
+                while (right > left && (text[right - 1] == ' ' || text[right - 1] == '\t')) { --right; }
+                const String line(text.Data() + left, right - left);
                 if (end < text.Length() && text[end] == '\r' && end + 1 < text.Length() &&
                     text[end + 1] == '\n') { pos = end + 2; }
                 else if (end < text.Length()) { pos = end + 1; }

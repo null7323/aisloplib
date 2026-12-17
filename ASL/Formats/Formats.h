@@ -78,6 +78,7 @@
 #include "IntelHex.h"
 #include "Srec.h"
 #include "PlyMesh.h"
+#include "MtlMaterial.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

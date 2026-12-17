@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 88 |
-| 类型 / 别名 | 284 |
-| 方法 / 函数 | 860 |
-| 字段 | 690 |
+| 头文件 | 89 |
+| 类型 / 别名 | 287 |
+| 方法 / 函数 | 864 |
+| 字段 | 693 |
 | 枚举值 | 192 |
-| 符号总数 | 2026 |
-| 已文档化 | 2026 |
+| 符号总数 | 2036 |
+| 已文档化 | 2036 |
 
 ## 头文件
 
@@ -39,6 +39,7 @@
 - `ASL/Formats/GlbFile.h`
 - `ASL/Formats/Gpx.h`
 - `ASL/Formats/HarFile.h`
+- `ASL/Formats/Hl7.h`
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Ini.h`
@@ -4943,6 +4944,98 @@ String ToJson(bool pretty = true) const
 
 - 参数 `pretty`：是否多行缩进输出。
 - 返回：JSON 文本。
+## ASL/Formats/Hl7.h
+
+#### `Hl7Segment`（类型）
+
+```cpp
+struct Hl7Segment final {
+```
+
+一条 HL7 段。
+
+#### `Hl7Segment::Name`（字段）
+
+```cpp
+String Name
+```
+
+段名（3 字符，如 MSH/PID/OBX）。
+
+#### `Hl7Segment::Fields`（字段）
+
+```cpp
+Collections::List<String> Fields
+```
+
+字段列表（不含段名；MSH 首项为编码字符）。
+
+#### `Hl7Message`（类型）
+
+```cpp
+struct Hl7Message final {
+```
+
+HL7 消息。
+
+#### `Hl7Message::Segments`（字段）
+
+```cpp
+Collections::List<Hl7Segment> Segments
+```
+
+段列表。
+
+#### `Hl7`（类型）
+
+```cpp
+class Hl7 final {
+```
+
+HL7 管道消息读写器。
+
+#### `Hl7::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Hl7Message& output, String* error = nullptr)
+```
+
+解析 HL7 管道消息。
+
+- 参数 `text`：消息文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Hl7::Write`（方法）
+
+```cpp
+static String Write(const Hl7Message& message)
+```
+
+写出 HL7 管道消息（行以 \r 分隔）。
+
+- 参数 `message`：消息。
+- 返回：文本；段名非法或没有字段时返回空串。
+#### `Hl7::SplitComponents`（方法）
+
+```cpp
+static Collections::List<String> SplitComponents(const String& field)
+```
+
+切分字段为分量并解码 HL7 转义。
+
+- 参数 `field`：原始字段文本。
+- 返回：分量列表。
+#### `Hl7::EscapeComponent`（方法）
+
+```cpp
+static String EscapeComponent(StringView text)
+```
+
+转义字段分量中的保留字符。
+
+- 参数 `text`：原文。
+- 返回：转义后的文本（不含 ^ 分隔符）。
 ## ASL/Formats/ICalendar.h
 
 #### `RecurrenceFrequency`（类型）
