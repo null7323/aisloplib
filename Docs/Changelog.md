@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### FASTA 生物序列
+- 新增 ASL/Formats/Fasta.h：多行序列拼接、注释忽略、60 列折行与写出往返；\n  无效字符/缺失头部/空记录报错且不修改输出（Round661，34 checks）。
+
 ### FASTQ 测序 reads
 - 新增 ASL/Formats/Fastq.h：四行记录、多行序列/质量拼接、CRLF 与写出往返；\n  质量长度/缺失分隔符/空记录报错且不修改输出（Round660，36 checks）。
 

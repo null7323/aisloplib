@@ -112,3 +112,4 @@
 #include "Cpio.h"
 #include "ArArchive.h"
 #include "Fastq.h"
+#include "Fasta.h"

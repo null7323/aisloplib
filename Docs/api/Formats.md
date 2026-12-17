@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 100 |
-| 类型 / 别名 | 318 |
-| 方法 / 函数 | 893 |
-| 字段 | 770 |
+| 头文件 | 101 |
+| 类型 / 别名 | 321 |
+| 方法 / 函数 | 895 |
+| 字段 | 773 |
 | 枚举值 | 192 |
-| 符号总数 | 2173 |
-| 已文档化 | 2173 |
+| 符号总数 | 2181 |
+| 已文档化 | 2181 |
 
 ## 头文件
 
@@ -36,6 +36,7 @@
 - `ASL/Formats/Edifact.h`
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EnvFile.h`
+- `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
@@ -4007,6 +4008,78 @@ void Clear() noexcept
 
 清空文档。
 
+## ASL/Formats/Fasta.h
+
+#### `FastaRecord`（类型）
+
+```cpp
+struct FastaRecord final {
+```
+
+FASTA 序列记录。
+
+#### `FastaRecord::Header`（字段）
+
+```cpp
+String Header
+```
+
+> 之后的标题文本。
+
+#### `FastaRecord::Sequence`（字段）
+
+```cpp
+String Sequence
+```
+
+序列文本。
+
+#### `FastaFile`（类型）
+
+```cpp
+struct FastaFile final {
+```
+
+FASTA 文件。
+
+#### `FastaFile::Records`（字段）
+
+```cpp
+Collections::List<FastaRecord> Records
+```
+
+序列记录列表。
+
+#### `Fasta`（类型）
+
+```cpp
+class Fasta final {
+```
+
+FASTA 解析与写出。
+
+#### `Fasta::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, FastaFile& output, String* error = nullptr)
+```
+
+解析 FASTA 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Fasta::Write`（方法）
+
+```cpp
+static String Write(const FastaFile& file)
+```
+
+写出 FASTA 文本，序列每行最多 60 字符。
+
+- 参数 `file`：FASTA 文件。
+- 返回：FASTA 文本；记录非法时返回空串。
 ## ASL/Formats/Fastq.h
 
 #### `FastqRecord`（类型）
