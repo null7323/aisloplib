@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### Netpbm P1-P6 图像
+- 新增 `ASL/Formats/Netpbm.h`：PBM/PGM/PPM 的 ASCII 与二进制解析/写出、注释与位打包、
+  像素范围与截断/尾随数据校验；失败不修改输出（Round650，42 checks）。
+
 ### HL7 v2 管道消息
 - 新增 `ASL/Formats/Hl7.h`：段/字段解析（空字段保留、MSH 编码字符特例）、CR/LF/CRLF
   行分隔、写出往返、分量切分与 \F\/\S\/\T\/\R\/\E\ 转义编解码；

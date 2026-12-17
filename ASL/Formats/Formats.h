@@ -81,6 +81,7 @@
 #include "MtlMaterial.h"
 #include "Sexpr.h"
 #include "Hl7.h"
+#include "Netpbm.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

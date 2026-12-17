@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 91 |
-| 类型 / 别名 | 291 |
-| 方法 / 函数 | 870 |
+| 头文件 | 92 |
+| 类型 / 别名 | 292 |
+| 方法 / 函数 | 875 |
 | 字段 | 707 |
 | 枚举值 | 192 |
-| 符号总数 | 2060 |
-| 已文档化 | 2060 |
+| 符号总数 | 2066 |
+| 已文档化 | 2066 |
 
 ## 头文件
 
@@ -22,6 +22,7 @@
 - `ASL/Formats/Base32.h`
 - `ASL/Formats/Base58.h`
 - `ASL/Formats/Base85.h`
+- `ASL/Formats/Base91.h`
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
@@ -1083,6 +1084,70 @@ Z85 解码（文本长度必须是 5 的倍数）。
 
 - 参数 `text`：Z85 文本。
 - 参数 `output`：输出字节（成功时写回）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+## ASL/Formats/Base91.h
+
+#### `Base91`（类型）
+
+```cpp
+class Base91 final {
+```
+
+basE91 编解码器。
+
+#### `Base91::Alphabet`（方法）
+
+```cpp
+static StringView Alphabet()
+```
+
+标准 basE91 字母表。
+
+- 返回：91 字符字母表。
+#### `Base91::Encode`（方法）
+
+```cpp
+static String Encode(const void* data, SizeType length)
+```
+
+编码字节序列。
+
+- 参数 `data`：数据指针。
+- 参数 `length`：字节数。
+- 返回：Base91 文本。
+#### `Base91::Encode`（方法）
+
+```cpp
+static String Encode(StringView text)
+```
+
+编码文本字节。
+
+- 参数 `text`：输入文本。
+- 返回：Base91 文本。
+#### `Base91::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+解码 Base91 文本。
+
+- 参数 `text`：Base91 文本。
+- 参数 `output`：输出字节（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Base91::DecodeText`（方法）
+
+```cpp
+static bool DecodeText(StringView text, String& output, String* error = nullptr)
+```
+
+解码为文本字节。
+
+- 参数 `text`：Base91 文本。
+- 参数 `output`：输出文本。
 - 参数 `error`：失败原因（可选）。
 - 返回：成功返回 true。
 ## ASL/Formats/Bencode.h
