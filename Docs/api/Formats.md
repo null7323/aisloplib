@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 75 |
-| 类型 / 别名 | 250 |
-| 方法 / 函数 | 817 |
-| 字段 | 617 |
+| 头文件 | 76 |
+| 类型 / 别名 | 255 |
+| 方法 / 函数 | 825 |
+| 字段 | 631 |
 | 枚举值 | 189 |
-| 符号总数 | 1873 |
-| 已文档化 | 1873 |
+| 符号总数 | 1900 |
+| 已文档化 | 1900 |
 
 ## 头文件
 
@@ -64,6 +64,7 @@
 - `ASL/Formats/Qif.h`
 - `ASL/Formats/QrCode.h`
 - `ASL/Formats/RobotsTxt.h`
+- `ASL/Formats/Sarif.h`
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
 - `ASL/Formats/StlMesh.h`
@@ -11496,6 +11497,238 @@ static bool MatchPattern(StringView pattern, StringView path)
 - 参数 `pattern`：规则模式。
 - 参数 `path`：请求路径。
 - 返回：匹配返回 true。
+## ASL/Formats/Sarif.h
+
+#### `SarifLocation`（类型）
+
+```cpp
+struct SarifLocation {
+```
+
+一条结果的位置。
+
+#### `SarifLocation::Uri`（字段）
+
+```cpp
+String Uri
+```
+
+文件 URI（可空）。
+
+#### `SarifLocation::StartLine`（字段）
+
+```cpp
+Int32 StartLine
+```
+
+起始行（1 基；0 表示未提供）。
+
+#### `SarifLocation::StartColumn`（字段）
+
+```cpp
+Int32 StartColumn
+```
+
+起始列（1 基；0 表示未提供）。
+
+#### `SarifLocation::EndLine`（字段）
+
+```cpp
+Int32 EndLine
+```
+
+结束行（0 表示未提供）。
+
+#### `SarifResult`（类型）
+
+```cpp
+struct SarifResult {
+```
+
+一条分析结果。
+
+#### `SarifResult::RuleId`（字段）
+
+```cpp
+String RuleId
+```
+
+规则标识（可空）。
+
+#### `SarifResult::String`（方法）
+
+```cpp
+String Level = String("warning")
+```
+
+级别：none/note/warning/error。
+
+#### `SarifResult::Message`（字段）
+
+```cpp
+String Message
+```
+
+消息正文。
+
+#### `SarifResult::Location`（字段）
+
+```cpp
+SarifLocation Location
+```
+
+位置。
+
+#### `SarifResult::HasLocation`（字段）
+
+```cpp
+bool HasLocation = false
+```
+
+是否带位置。
+
+#### `SarifRun`（类型）
+
+```cpp
+struct SarifRun {
+```
+
+一次工具运行。
+
+#### `SarifRun::ToolName`（字段）
+
+```cpp
+String ToolName
+```
+
+工具名。
+
+#### `SarifRun::ToolVersion`（字段）
+
+```cpp
+String ToolVersion
+```
+
+工具版本。
+
+#### `SarifRun::Results`（字段）
+
+```cpp
+Collections::List<SarifResult> Results
+```
+
+结果列表。
+
+#### `SarifRun::CountOf`（方法）
+
+```cpp
+Int32 CountOf(StringView level) const
+```
+
+按级别统计结果数量。
+
+- 参数 `level`：级别文本。
+- 返回：数量。
+#### `SarifLog`（类型）
+
+```cpp
+struct SarifLog {
+```
+
+一份 SARIF 日志。
+
+#### `SarifLog::String`（方法）
+
+```cpp
+String Version = String("2.1.0")
+```
+
+版本（默认 2.1.0）。
+
+#### `SarifLog::Schema`（字段）
+
+```cpp
+String Schema
+```
+
+$schema 地址（可空）。
+
+#### `SarifLog::Runs`（字段）
+
+```cpp
+Collections::List<SarifRun> Runs
+```
+
+运行列表。
+
+#### `SarifLog::ResultCount`（方法）
+
+```cpp
+Int32 ResultCount() const
+```
+
+全部结果数量。
+
+- 返回：数量。
+#### `Sarif`（类型）
+
+```cpp
+class Sarif final {
+```
+
+SARIF 编解码器。
+
+#### `Sarif::DefaultSchema`（字段）
+
+```cpp
+static constexpr const char* DefaultSchema = "https://json.schemastore.org/sarif-2.1.0.json"
+```
+
+默认的 JSON Schema 地址。
+
+#### `Sarif::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SarifLog& log, String* error = nullptr)
+```
+
+解析 SARIF 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `log`：输出日志；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Sarif::ToJson`（方法）
+
+```cpp
+static Serialization::JsonValue ToJson(const SarifLog& log)
+```
+
+生成 JSON 值。
+
+- 参数 `log`：日志。
+- 返回：SARIF 对象。
+#### `Sarif::Write`（方法）
+
+```cpp
+static String Write(const SarifLog& log, bool pretty = false)
+```
+
+生成 SARIF 文本。
+
+- 参数 `log`：日志。
+- 参数 `pretty`：是否缩进。
+- 返回：JSON 文本。
+#### `Sarif::IsValidLevel`（方法）
+
+```cpp
+static bool IsValidLevel(StringView level) noexcept
+```
+
+判断级别文本是否合法。
+
+- 参数 `level`：级别。
+- 返回：合法返回 true。
 ## ASL/Formats/Sdp.h
 
 #### `SdpMedia`（类型）

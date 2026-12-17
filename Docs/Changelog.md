@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### SARIF 2.1.0 静态分析结果
+- 新增 `ASL/Formats/Sarif.h`：runs/tool.driver/results 解析、级别白名单
+  （none/note/warning/error，缺省 warning）、消息必填、位置（uri/startLine/
+  startColumn/endLine）、计数与规范写出（$schema/version/runs）；
+  结构非法均报错且不修改输出（Round636，71 checks）。
+
 ### JUnit XML 测试报告
 - 新增 `ASL/Formats/JUnitXml.h`：testsuites/testsuite 两种根、通过/失败/错误/跳过
   四态、message 与失败详情、计数推导与写出、单套件根兼容；XML 损坏或根元素不符

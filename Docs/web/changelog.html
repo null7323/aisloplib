@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="sarif-210-静态分析结果">SARIF 2.1.0 静态分析结果</h3>
+<ul><li>新增 <code>ASL/Formats/Sarif.h</code>：runs/tool.driver/results 解析、级别白名单</li></ul>
+<p>（none/note/warning/error，缺省 warning）、消息必填、位置（uri/startLine/ startColumn/endLine）、计数与规范写出（$schema/version/runs）； 结构非法均报错且不修改输出（Round636，71 checks）。</p>
 <h3 id="junit-xml-测试报告">JUnit XML 测试报告</h3>
 <ul><li>新增 <code>ASL/Formats/JUnitXml.h</code>：testsuites/testsuite 两种根、通过/失败/错误/跳过</li></ul>
 <p>四态、message 与失败详情、计数推导与写出、单套件根兼容；XML 损坏或根元素不符 均报错且不修改输出（Round635，56 checks）。</p>
