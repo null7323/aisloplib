@@ -47,7 +47,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Resources` | 2 | 资源字典与本地化资源 |
 | `ASL/ReverseEngineering` | 7 | PE/ELF 解析、符号与反汇编辅助 |
 | `ASL/Runtime` | 24 | 运行时宿主、模块加载与调用约定 |
-| `ASL/Scripting` | 24 | JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM 与宿主互操作 |
+| `ASL/Scripting` | 25 | JS/TS/Lua/Brainfuck 前端、栈式/寄存器 VM、WASM 与宿主互操作 |
 | `ASL/Security` | 10 | 凭据、权限、令牌与安全策略 |
 | `ASL/Serialization` | 13 | 二进制/文本序列化框架与版本兼容 |
 | `ASL/ServiceProcess` | 2 | Windows 服务与进程托管 |
