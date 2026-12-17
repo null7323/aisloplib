@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 118 |
-| 类型 / 别名 | 378 |
-| 方法 / 函数 | 929 |
-| 字段 | 864 |
+| 头文件 | 119 |
+| 类型 / 别名 | 381 |
+| 方法 / 函数 | 931 |
+| 字段 | 876 |
 | 枚举值 | 202 |
-| 符号总数 | 2373 |
-| 已文档化 | 2373 |
+| 符号总数 | 2390 |
+| 已文档化 | 2390 |
 
 ## 头文件
 
@@ -115,6 +115,7 @@
 - `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/Vcd.h`
+- `ASL/Formats/Vcf.h`
 - `ASL/Formats/Vdf.h`
 - `ASL/Formats/Vmx.h`
 - `ASL/Formats/Warc.h`
@@ -19003,6 +19004,150 @@ static String Write(const VcdDocument& document)
 
 - 参数 `document`：VCD 文档。
 - 返回：VCD 文本；缺少信号表时返回空串。
+## ASL/Formats/Vcf.h
+
+#### `VcfRecord`（类型）
+
+```cpp
+struct VcfRecord final {
+```
+
+VCF 变异记录。
+
+#### `VcfRecord::Chrom`（字段）
+
+```cpp
+String Chrom
+```
+
+染色体。
+
+#### `VcfRecord::Position`（字段）
+
+```cpp
+UInt32 Position
+```
+
+位置（1 起始）。
+
+#### `VcfRecord::Id`（字段）
+
+```cpp
+String Id
+```
+
+变异 ID。
+
+#### `VcfRecord::Ref`（字段）
+
+```cpp
+String Ref
+```
+
+参考等位基因。
+
+#### `VcfRecord::Alt`（字段）
+
+```cpp
+String Alt
+```
+
+替代等位基因。
+
+#### `VcfRecord::Qual`（字段）
+
+```cpp
+String Qual
+```
+
+质量值。
+
+#### `VcfRecord::Filter`（字段）
+
+```cpp
+String Filter
+```
+
+过滤状态。
+
+#### `VcfRecord::Info`（字段）
+
+```cpp
+String Info
+```
+
+附加信息字段。
+
+#### `VcfRecord::Extra`（字段）
+
+```cpp
+Collections::List<String> Extra
+```
+
+第 9 列起的 FORMAT 与样本列。
+
+#### `VcfDocument`（类型）
+
+```cpp
+struct VcfDocument final {
+```
+
+VCF 文件。
+
+#### `VcfDocument::Meta`（字段）
+
+```cpp
+Collections::List<String> Meta
+```
+
+## 元信息行（含 ##）。
+
+#### `VcfDocument::HeaderColumns`（字段）
+
+```cpp
+Collections::List<String> HeaderColumns
+```
+
+## 之后是否还有非标准表头列记录。
+
+#### `VcfDocument::Records`（字段）
+
+```cpp
+Collections::List<VcfRecord> Records
+```
+
+变异记录列表。
+
+#### `Vcf`（类型）
+
+```cpp
+class Vcf final {
+```
+
+VCF 解析与写出。
+
+#### `Vcf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, VcfDocument& output, String* error = nullptr)
+```
+
+解析 VCF 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Vcf::Write`（方法）
+
+```cpp
+static String Write(const VcfDocument& document)
+```
+
+写出 VCF 文本。
+
+- 参数 `document`：VCF 文件。
+- 返回：VCF 文本；记录非法时返回空串。
 ## ASL/Formats/Vdf.h
 
 #### `VdfNode`（类型）

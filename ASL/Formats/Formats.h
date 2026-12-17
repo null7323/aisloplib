@@ -130,3 +130,4 @@
 #include "Fstab.h"
 #include "Newick.h"
 #include "Clustal.h"
+#include "Vcf.h"

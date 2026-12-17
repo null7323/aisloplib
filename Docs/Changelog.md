@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### VCF 变异文件
+- 新增 ASL/Formats/Vcf.h：元信息、#CHROM 表头、Tab 字段与样本列、写出往返；\n  缺表头/列数/位置非法报错且不修改输出（Round679，22 checks）。
+
 ### Clustal 多序列比对
 - 新增 ASL/Formats/Clustal.h：分块比对解析、Id 顺序保持、60 列规范写出；\n  缺头/长度不一致/非法行报错且不修改输出（Round678，24 checks）。
 

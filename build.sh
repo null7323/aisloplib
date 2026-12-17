@@ -1153,6 +1153,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Newick.h"
         # 第 678 批（Clustal 多序列比对）
         "ASL/Formats/Clustal.h"
+        # 第 679 批（VCF 变异文件）
+        "ASL/Formats/Vcf.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
