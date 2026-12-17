@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="base85-编码">Base85 编码</h3>
+<ul><li>新增 <code>ASL/Formats/Base85.h</code>：Adobe Ascii85（z 缩写、<code>&lt;~ ~&gt;</code>、部分末组）与 Z85</li></ul>
+<p>（RFC 32 字符表、4/5 倍数长度）；非法字符/z 错位/溢出报错且不修改输出（Round643，38 checks）。</p>
 <h3 id="base58-编码">Base58 编码</h3>
 <ul><li>新增 <code>ASL/Formats/Base58.h</code>：默认 Bitcoin 字母表与自定义 58 字符字母表、前导零</li></ul>
 <p>保留、二进制往返、字母表合法性校验；非法字符报错且不修改输出（Round642，31 checks）。</p>

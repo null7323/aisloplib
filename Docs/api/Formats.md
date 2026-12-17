@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 83 |
-| 类型 / 别名 | 271 |
-| 方法 / 函数 | 848 |
-| 字段 | 662 |
+| 头文件 | 85 |
+| 类型 / 别名 | 275 |
+| 方法 / 函数 | 854 |
+| 字段 | 669 |
 | 枚举值 | 189 |
-| 符号总数 | 1970 |
-| 已文档化 | 1970 |
+| 符号总数 | 1987 |
+| 已文档化 | 1987 |
 
 ## 头文件
 
@@ -42,6 +42,7 @@
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Ini.h`
+- `ASL/Formats/IntelHex.h`
 - `ASL/Formats/JUnitXml.h`
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
@@ -73,6 +74,7 @@
 - `ASL/Formats/Sarif.h`
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
+- `ASL/Formats/Srec.h`
 - `ASL/Formats/StlMesh.h`
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
@@ -6378,6 +6380,91 @@ void Clear() noexcept
 
 清空所有节与键。
 
+## ASL/Formats/IntelHex.h
+
+#### `IntelHexRecord`（类型）
+
+```cpp
+struct IntelHexRecord final {
+```
+
+一条 Intel HEX 记录。
+
+#### `IntelHexRecord::Count`（字段）
+
+```cpp
+Byte Count
+```
+
+数据字节数（0..255）。
+
+#### `IntelHexRecord::Address`（字段）
+
+```cpp
+UInt16 Address
+```
+
+16 位偏移地址。
+
+#### `IntelHexRecord::Type`（字段）
+
+```cpp
+Byte Type
+```
+
+记录类型（0 数据、1 EOF、2/3/4/5 扩展地址）。
+
+#### `IntelHexRecord::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+负载字节。
+
+#### `IntelHex`（类型）
+
+```cpp
+class IntelHex final {
+```
+
+Intel HEX 读写器。
+
+#### `IntelHex::Checksum`（方法）
+
+```cpp
+static Byte Checksum(Byte count, UInt16 address, Byte type, const Byte* data)
+```
+
+计算记录校验和。
+
+- 参数 `count`：数据字节数。
+- 参数 `address`：地址。
+- 参数 `type`：记录类型。
+- 参数 `data`：数据指针（可为空）。
+- 返回：校验和字节。
+#### `IntelHex::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<IntelHexRecord>& output, String* error = nullptr)
+```
+
+解析 Intel HEX 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：记录列表（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `IntelHex::Write`（方法）
+
+```cpp
+static String Write(const Collections::List<IntelHexRecord>& records)
+```
+
+写出 Intel HEX 文本。
+
+- 参数 `records`：记录列表。
+- 返回：HEX 文本；记录非法时返回空串。
 ## ASL/Formats/JUnitXml.h
 
 #### `JUnitResult`（类型）
@@ -12616,6 +12703,80 @@ bool Satisfies(StringView range) const
 - 参数 `range`：范围；空串表示任意版本。
 - 返回：满足返回 true。
 - 说明：多个范围用 `||` 分隔；同一范围内用空格或逗号分隔多个条件。
+## ASL/Formats/Srec.h
+
+#### `SrecRecord`（类型）
+
+```cpp
+struct SrecRecord final {
+```
+
+一条 S-record 记录。
+
+#### `SrecRecord::Type`（字段）
+
+```cpp
+Byte Type
+```
+
+记录类型数字（0..9）。
+
+#### `SrecRecord::Address`（字段）
+
+```cpp
+UInt32 Address
+```
+
+地址字段（S0/S5/S6/S7/S8/S9 语义按类型）。
+
+#### `SrecRecord::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+数据字节。
+
+#### `Srec`（类型）
+
+```cpp
+class Srec final {
+```
+
+S-record 读写器。
+
+#### `Srec::AddressWidth`（方法）
+
+```cpp
+static SizeType AddressWidth(Byte type) noexcept
+```
+
+返回指定类型记录的地址字节数。
+
+- 参数 `type`：记录类型 0..9。
+- 返回：地址字节数；未知类型返回 0。
+#### `Srec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<SrecRecord>& output, String* error = nullptr)
+```
+
+解析 S-record 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：记录列表（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Srec::Write`（方法）
+
+```cpp
+static String Write(const Collections::List<SrecRecord>& records)
+```
+
+写出 S-record 文本。
+
+- 参数 `records`：记录列表。
+- 返回：S-record 文本；记录非法时返回空串。
 ## ASL/Formats/StlMesh.h
 
 #### `StlTriangle`（类型）

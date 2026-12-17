@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### Base85 编码
+- 新增 `ASL/Formats/Base85.h`：Adobe Ascii85（z 缩写、`<~ ~>`、部分末组）与 Z85
+  （RFC 32 字符表、4/5 倍数长度）；非法字符/z 错位/溢出报错且不修改输出（Round643，38 checks）。
+
 ### Base58 编码
 - 新增 `ASL/Formats/Base58.h`：默认 Bitcoin 字母表与自定义 58 字符字母表、前导零
   保留、二进制往返、字母表合法性校验；非法字符报错且不修改输出（Round642，31 checks）。
