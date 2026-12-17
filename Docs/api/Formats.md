@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 133 |
-| 类型 / 别名 | 428 |
-| 方法 / 函数 | 959 |
-| 字段 | 968 |
+| 头文件 | 134 |
+| 类型 / 别名 | 431 |
+| 方法 / 函数 | 961 |
+| 字段 | 971 |
 | 枚举值 | 202 |
-| 符号总数 | 2557 |
-| 已文档化 | 2557 |
+| 符号总数 | 2565 |
+| 已文档化 | 2565 |
 
 ## 头文件
 
@@ -117,6 +117,7 @@
 - `ASL/Formats/StlMesh.h`
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
+- `ASL/Formats/Sudoers.h`
 - `ASL/Formats/SysctlConf.h`
 - `ASL/Formats/Syslog.h`
 - `ASL/Formats/SystemdUnit.h`
@@ -17177,6 +17178,78 @@ static bool Field(const std::vector<std::string>& format, const std::vector<std:
 - 参数 `name`：字段名（大小写不敏感）。
 - 参数 `value`：输出值。
 - 返回：字段存在且下标有效时返回 true。
+## ASL/Formats/Sudoers.h
+
+#### `SudoersEntry`（类型）
+
+```cpp
+struct SudoersEntry final {
+```
+
+sudoers 条目。
+
+#### `SudoersEntry::Kind`（字段）
+
+```cpp
+String Kind
+```
+
+条目类型：Defaults 或 Rule。
+
+#### `SudoersEntry::Content`（字段）
+
+```cpp
+String Content
+```
+
+规范化后的条目文本。
+
+#### `SudoersDocument`（类型）
+
+```cpp
+struct SudoersDocument final {
+```
+
+sudoers 配置文档。
+
+#### `SudoersDocument::Entries`（字段）
+
+```cpp
+Collections::List<SudoersEntry> Entries
+```
+
+条目列表。
+
+#### `Sudoers`（类型）
+
+```cpp
+class Sudoers final {
+```
+
+sudoers 解析与写出。
+
+#### `Sudoers::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SudoersDocument& output, String* error = nullptr)
+```
+
+解析 sudoers 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Sudoers::Write`（方法）
+
+```cpp
+static String Write(const SudoersDocument& document)
+```
+
+写出 sudoers 文本。
+
+- 参数 `document`：配置文档。
+- 返回：配置文本；条目非法时返回空串。
 ## ASL/Formats/SysctlConf.h
 
 #### `SysctlEntry`（类型）

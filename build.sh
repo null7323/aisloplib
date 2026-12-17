@@ -1183,6 +1183,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/LogrotateConf.h"
         # 第 693 批（Apache HTTP 配置）
         "ASL/Formats/ApacheConfig.h"
+        # 第 694 批（sudoers 配置）
+        "ASL/Formats/Sudoers.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

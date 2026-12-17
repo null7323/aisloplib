@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### sudoers 配置
+- 新增 ASL/Formats/Sudoers.h：Defaults/授权规则、反斜杠续行、注释与写出；\n  非法规则/悬空续行报错且不修改输出（Round694，19 checks）。
+
 ### Apache HTTP 配置
 - 新增 ASL/Formats/ApacheConfig.h：全局指令、单层 Section 块、引号参数与规范缩进写出；\n  未闭合/错配/嵌套标签报错且不修改输出（Round693，22 checks）。
 
