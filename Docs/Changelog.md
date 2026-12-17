@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Git 配置
+- 新增 ASL/Formats/GitConfig.h：section/subsection、键值与引号/转义、注释；\n  缺括号/缺等号/空键/非法转义报错且不修改输出（Round672，35 checks）。
+
 ### OpenSSH 配置
 - 新增 ASL/Formats/SshConfig.h：全局项、Host/Match 块、引号值与 # 注释；\n  缺值/非法块写出报错且不修改输出（Round671，38 checks）。
 

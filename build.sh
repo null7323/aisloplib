@@ -1139,6 +1139,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Edn.h"
         # 第 671 批（OpenSSH 配置）
         "ASL/Formats/SshConfig.h"
+        # 第 672 批（Git 配置）
+        "ASL/Formats/GitConfig.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

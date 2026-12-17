@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 111 |
-| 类型 / 别名 | 358 |
-| 方法 / 函数 | 915 |
-| 字段 | 830 |
+| 头文件 | 112 |
+| 类型 / 别名 | 361 |
+| 方法 / 函数 | 917 |
+| 字段 | 835 |
 | 枚举值 | 202 |
-| 符号总数 | 2305 |
-| 已文档化 | 2305 |
+| 符号总数 | 2315 |
+| 已文档化 | 2315 |
 
 ## 头文件
 
@@ -46,6 +46,7 @@
 - `ASL/Formats/Formats.h`
 - `ASL/Formats/Gedcom.h`
 - `ASL/Formats/GeoJson.h`
+- `ASL/Formats/GitConfig.h`
 - `ASL/Formats/GlbFile.h`
 - `ASL/Formats/Gpx.h`
 - `ASL/Formats/HarFile.h`
@@ -5294,6 +5295,94 @@ static bool ComputeBounds(const GeoDocument& document, double& minLongitude, dou
 - 参数 `maxLongitude`：输出最大经度。
 - 参数 `maxLatitude`：输出最大纬度。
 - 返回：至少有一个点返回 true。
+## ASL/Formats/GitConfig.h
+
+#### `GitConfigEntry`（类型）
+
+```cpp
+struct GitConfigEntry final {
+```
+
+Git 配置条目。
+
+#### `GitConfigEntry::Section`（字段）
+
+```cpp
+String Section
+```
+
+段名（原样保存）。
+
+#### `GitConfigEntry::Subsection`（字段）
+
+```cpp
+String Subsection
+```
+
+子段名（无则为空）。
+
+#### `GitConfigEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名。
+
+#### `GitConfigEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本（已反转义）。
+
+#### `GitConfigDocument`（类型）
+
+```cpp
+struct GitConfigDocument final {
+```
+
+Git 配置文件。
+
+#### `GitConfigDocument::Entries`（字段）
+
+```cpp
+Collections::List<GitConfigEntry> Entries
+```
+
+条目列表。
+
+#### `GitConfig`（类型）
+
+```cpp
+class GitConfig final {
+```
+
+Git 配置解析与写出。
+
+#### `GitConfig::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GitConfigDocument& output, String* error = nullptr)
+```
+
+解析 Git 配置文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `GitConfig::Write`（方法）
+
+```cpp
+static String Write(const GitConfigDocument& document)
+```
+
+写出 Git 配置文本。
+
+- 参数 `document`：配置文件。
+- 返回：配置文本；条目非法时返回空串。
 ## ASL/Formats/GlbFile.h
 
 #### `GlbFile`（类型）

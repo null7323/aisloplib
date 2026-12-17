@@ -123,3 +123,4 @@
 #include "Pgn.h"
 #include "Edn.h"
 #include "SshConfig.h"
+#include "GitConfig.h"
