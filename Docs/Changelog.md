@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### DNS zone 文件
+- 新增 ASL/Formats/DnsZone.h：/、SOA/A/AAAA/CNAME/MX/NS/TXT 记录与注释；\n  非法指令/类型/缺失值报错且不修改输出（Round664，38 checks）。
+
 ### WARC 网络归档
 - 新增 ASL/Formats/Warc.h：版本行、头字段、Content-Length 负载与多记录分隔；\n  长度不符/缺失字段/截断内容报错且不修改输出（Round663，38 checks）。
 

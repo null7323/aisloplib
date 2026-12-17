@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 103 |
-| 类型 / 别名 | 329 |
-| 方法 / 函数 | 899 |
-| 字段 | 786 |
+| 头文件 | 104 |
+| 类型 / 别名 | 332 |
+| 方法 / 函数 | 901 |
+| 字段 | 793 |
 | 枚举值 | 192 |
-| 符号总数 | 2206 |
-| 已文档化 | 2206 |
+| 符号总数 | 2218 |
+| 已文档化 | 2218 |
 
 ## 头文件
 
@@ -33,6 +33,7 @@
 - `ASL/Formats/Csv.h`
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
+- `ASL/Formats/DnsZone.h`
 - `ASL/Formats/Ebml.h`
 - `ASL/Formats/Edifact.h`
 - `ASL/Formats/ElfFile.h`
@@ -3346,6 +3347,110 @@ static bool Encode(const DdsImage& image, std::vector<UInt8>& output)
 - 参数 `image`：RGBA 图像。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：尺寸与像素数组长度合法时返回 true。
+## ASL/Formats/DnsZone.h
+
+#### `DnsRecord`（类型）
+
+```cpp
+struct DnsRecord final {
+```
+
+DNS 资源记录。
+
+#### `DnsRecord::Name`（字段）
+
+```cpp
+String Name
+```
+
+记录名（@ 表示 origin）。
+
+#### `DnsRecord::Ttl`（字段）
+
+```cpp
+UInt32 Ttl
+```
+
+TTL 秒数；0 表示继承 zone 默认。
+
+#### `DnsRecord::Type`（字段）
+
+```cpp
+String Type
+```
+
+记录类型（大写）。
+
+#### `DnsRecord::Values`（字段）
+
+```cpp
+Collections::List<String> Values
+```
+
+记录值字段；TXT 为引号内文本。
+
+#### `DnsZoneDocument`（类型）
+
+```cpp
+struct DnsZoneDocument final {
+```
+
+DNS zone 文件。
+
+#### `DnsZoneDocument::Origin`（字段）
+
+```cpp
+String Origin
+```
+
+默认 origin；空表示未声明。
+
+#### `DnsZoneDocument::DefaultTtl`（字段）
+
+```cpp
+UInt32 DefaultTtl
+```
+
+默认 TTL 秒数；0 表示未声明。
+
+#### `DnsZoneDocument::Records`（字段）
+
+```cpp
+Collections::List<DnsRecord> Records
+```
+
+资源记录列表。
+
+#### `DnsZone`（类型）
+
+```cpp
+class DnsZone final {
+```
+
+DNS zone 解析与写出。
+
+#### `DnsZone::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, DnsZoneDocument& output, String* error = nullptr)
+```
+
+解析 zone 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `DnsZone::Write`（方法）
+
+```cpp
+static String Write(const DnsZoneDocument& zone)
+```
+
+写出 zone 文本。
+
+- 参数 `zone`：zone 文件。
+- 返回：zone 文本；记录非法时返回空串。
 ## ASL/Formats/Ebml.h
 
 #### `EbmlElement`（类型）

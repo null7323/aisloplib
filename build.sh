@@ -1123,6 +1123,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Bibtex.h"
         # 第 663 批（WARC 网络归档）
         "ASL/Formats/Warc.h"
+        # 第 664 批（DNS zone 文件）
+        "ASL/Formats/DnsZone.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
