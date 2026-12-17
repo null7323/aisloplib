@@ -84,9 +84,9 @@ namespace ASL::Formats
                 {
                     return Fail(error, "missing <loc>");
                 }
-                Extract(block, "lastmod", url.LastMod);
-                Extract(block, "changefreq", url.ChangeFreq);
-                Extract(block, "priority", url.Priority);
+                (void)Extract(block, "lastmod", url.LastMod);
+                (void)Extract(block, "changefreq", url.ChangeFreq);
+                (void)Extract(block, "priority", url.Priority);
                 document.Urls.PushBack(std::move(url));
                 cursor = uClose + 6;
             }

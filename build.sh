@@ -1187,6 +1187,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Sudoers.h"
         # 第 695 批（sitemap.xml 站点地图）
         "ASL/Formats/SitemapXml.h"
+        # 第 696 批（.gitignore 规则）
+        "ASL/Formats/GitIgnore.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

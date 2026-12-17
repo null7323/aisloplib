@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### .gitignore 规则
+- 新增 ASL/Formats/GitIgnore.h：glob/否定/目录限定/转义、后序优先路径匹配与写出；\n  空规则报错且不修改输出（Round696，26 checks）。
+
 ### sitemap.xml 站点地图
 - 新增 ASL/Formats/SitemapXml.h：urlset/url、loc/lastmod/changefreq/priority、实体转义与写出；\n  缺 urlset/loc/未闭合标签报错且不修改输出（Round695，22 checks）。
 

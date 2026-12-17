@@ -147,3 +147,4 @@
 #include "ApacheConfig.h"
 #include "Sudoers.h"
 #include "SitemapXml.h"
+#include "GitIgnore.h"

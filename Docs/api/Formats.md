@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 135 |
-| 类型 / 别名 | 434 |
-| 方法 / 函数 | 963 |
-| 字段 | 977 |
+| 头文件 | 136 |
+| 类型 / 别名 | 437 |
+| 方法 / 函数 | 966 |
+| 字段 | 982 |
 | 枚举值 | 202 |
-| 符号总数 | 2576 |
-| 已文档化 | 2576 |
+| 符号总数 | 2587 |
+| 已文档化 | 2587 |
 
 ## 头文件
 
@@ -56,6 +56,7 @@
 - `ASL/Formats/GeoJson.h`
 - `ASL/Formats/Gff3.h`
 - `ASL/Formats/GitConfig.h`
+- `ASL/Formats/GitIgnore.h`
 - `ASL/Formats/GlbFile.h`
 - `ASL/Formats/Gpx.h`
 - `ASL/Formats/GraphvizDot.h`
@@ -6298,6 +6299,106 @@ static String Write(const GitConfigDocument& document)
 
 - 参数 `document`：配置文件。
 - 返回：配置文本；条目非法时返回空串。
+## ASL/Formats/GitIgnore.h
+
+#### `GitIgnoreRule`（类型）
+
+```cpp
+struct GitIgnoreRule final {
+```
+
+.gitignore 规则。
+
+#### `GitIgnoreRule::Pattern`（字段）
+
+```cpp
+String Pattern
+```
+
+glob 模式（不含前导 ! 或末尾目录 /）。
+
+#### `GitIgnoreRule::Negated`（字段）
+
+```cpp
+bool Negated = false
+```
+
+是否为 ! 否定规则。
+
+#### `GitIgnoreRule::DirectoryOnly`（字段）
+
+```cpp
+bool DirectoryOnly = false
+```
+
+是否仅匹配目录（尾部 /）。
+
+#### `GitIgnoreRule::Anchored`（字段）
+
+```cpp
+bool Anchored = false
+```
+
+是否相对根锚定（前导 /）。
+
+#### `GitIgnoreDocument`（类型）
+
+```cpp
+struct GitIgnoreDocument final {
+```
+
+.gitignore 文档。
+
+#### `GitIgnoreDocument::Rules`（字段）
+
+```cpp
+Collections::List<GitIgnoreRule> Rules
+```
+
+规则列表。
+
+#### `GitIgnore`（类型）
+
+```cpp
+class GitIgnore final {
+```
+
+.gitignore 解析、匹配与写出。
+
+#### `GitIgnore::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GitIgnoreDocument& output, String* error = nullptr)
+```
+
+解析 .gitignore 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `GitIgnore::Write`（方法）
+
+```cpp
+static String Write(const GitIgnoreDocument& document)
+```
+
+写出 .gitignore 文本。
+
+- 参数 `document`：规则文档。
+- 返回：规则文本；空模式时返回空串。
+#### `GitIgnore::Matches`（方法）
+
+```cpp
+static bool Matches(const GitIgnoreDocument& document, StringView path, bool isDirectory = false)
+```
+
+按 .gitignore 语义判断路径是否被忽略。
+
+- 参数 `document`：规则文档。
+- 参数 `path`：相对路径（/ 分隔）。
+- 参数 `isDirectory`：路径是否为目录。
+- 返回：路径被忽略返回 true。
 ## ASL/Formats/GlbFile.h
 
 #### `GlbFile`（类型）
