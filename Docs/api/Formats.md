@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 107 |
-| 类型 / 别名 | 342 |
-| 方法 / 函数 | 907 |
-| 字段 | 808 |
+| 头文件 | 108 |
+| 类型 / 别名 | 347 |
+| 方法 / 函数 | 909 |
+| 字段 | 814 |
 | 枚举值 | 192 |
-| 符号总数 | 2249 |
-| 已文档化 | 2249 |
+| 符号总数 | 2262 |
+| 已文档化 | 2262 |
 
 ## 头文件
 
@@ -92,6 +92,7 @@
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
 - `ASL/Formats/Sexpr.h`
+- `ASL/Formats/Sgf.h`
 - `ASL/Formats/Srec.h`
 - `ASL/Formats/StlMesh.h`
 - `ASL/Formats/SubRip.h`
@@ -14523,6 +14524,118 @@ static String Write(const Collections::List<SexprNode>& roots)
 
 - 参数 `roots`：顶层节点。
 - 返回：文本；节点含非法原子时返回空串。
+## ASL/Formats/Sgf.h
+
+#### `SgfProperty`（类型）
+
+```cpp
+struct SgfProperty final {
+```
+
+SGF 节属性。
+
+#### `SgfProperty::Identifier`（字段）
+
+```cpp
+String Identifier
+```
+
+属性标识符（如 FF、GM、B、W）。
+
+#### `SgfProperty::Values`（字段）
+
+```cpp
+Collections::List<String> Values
+```
+
+属性值列表，按 [..] 顺序保存已反转义文本。
+
+#### `SgfNode`（类型）
+
+```cpp
+struct SgfNode final {
+```
+
+SGF 节点（以 ; 开头）。
+
+#### `SgfNode::Properties`（字段）
+
+```cpp
+Collections::List<SgfProperty> Properties
+```
+
+节点属性列表。
+
+#### `SgfTree`（类型）
+
+```cpp
+struct SgfTree final {
+```
+
+SGF 棋谱树。
+
+#### `SgfTree::Nodes`（字段）
+
+```cpp
+Collections::List<SgfNode> Nodes
+```
+
+主序列节点列表。
+
+#### `SgfTree::Variations`（字段）
+
+```cpp
+Collections::List<SgfTree> Variations
+```
+
+嵌套变化树列表。
+
+#### `SgfCollection`（类型）
+
+```cpp
+struct SgfCollection final {
+```
+
+SGF 集合（一个文件可含多棵树）。
+
+#### `SgfCollection::Trees`（字段）
+
+```cpp
+Collections::List<SgfTree> Trees
+```
+
+棋谱树列表。
+
+#### `Sgf`（类型）
+
+```cpp
+class Sgf final {
+```
+
+SGF 棋谱解析与写出。
+
+#### `Sgf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SgfCollection& output, String* error = nullptr)
+```
+
+解析 SGF 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Sgf::Write`（方法）
+
+```cpp
+static String Write(const SgfCollection& collection)
+```
+
+写出 SGF 文本（规范单行形式）。
+
+- 参数 `collection`：SGF 集合。
+- 返回：SGF 文本；结构非法时返回空串。
 ## ASL/Formats/Srec.h
 
 #### `SrecRecord`（类型）

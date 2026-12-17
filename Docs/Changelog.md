@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### SGF 棋谱树
+- 新增 ASL/Formats/Sgf.h：节点属性、多值、嵌套变化、转义与集合写出；\n  缺失括号/空树/属性无值报错且不修改输出（Round668，40 checks）。
+
 ### Nginx 配置
 - 新增 ASL/Formats/NginxConfig.h：指令/嵌套块、注释与引号参数、规范缩进写出；\n  未闭合块/缺失分号/空指令报错且不修改输出（Round667，36 checks）。
 

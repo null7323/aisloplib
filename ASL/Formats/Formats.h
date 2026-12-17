@@ -119,3 +119,4 @@
 #include "DesktopEntry.h"
 #include "SystemdUnit.h"
 #include "NginxConfig.h"
+#include "Sgf.h"
