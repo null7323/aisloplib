@@ -1169,6 +1169,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/GraphvizDot.h"
         # 第 686 批（AIFF 音频容器）
         "ASL/Formats/Aiff.h"
+        # 第 687 批（PDB 蛋白质坐标）
+        "ASL/Formats/Pdb.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

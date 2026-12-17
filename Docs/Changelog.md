@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### PDB 蛋白质坐标
+- 新增 ASL/Formats/Pdb.h：TITLE/ATOM/HETATM 固定列、坐标与 B 因子、规范写出；\n  列不足/数值非法/无原子报错且不修改输出（Round687，30 checks）。
+
 ### AIFF 音频容器
 - 新增 ASL/Formats/Aiff.h：FORM/COMM/SSND、80 位扩展采样率、奇数块填充与写出往返；\n  魔数/长度/参数错误报错且不修改输出（Round686，26 checks）。
 

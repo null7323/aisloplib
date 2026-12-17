@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 126 |
-| 类型 / 别名 | 404 |
-| 方法 / 函数 | 945 |
-| 字段 | 925 |
+| 头文件 | 127 |
+| 类型 / 别名 | 407 |
+| 方法 / 函数 | 947 |
+| 字段 | 940 |
 | 枚举值 | 202 |
-| 符号总数 | 2476 |
-| 已文档化 | 2476 |
+| 符号总数 | 2496 |
+| 已文档化 | 2496 |
 
 ## 头文件
 
@@ -92,6 +92,7 @@
 - `ASL/Formats/Opml.h`
 - `ASL/Formats/Pcap.h`
 - `ASL/Formats/PcapNg.h`
+- `ASL/Formats/Pdb.h`
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/Pgn.h`
 - `ASL/Formats/Pls.h`
@@ -13422,6 +13423,174 @@ static double TimestampSeconds(const PcapNgPacket& packet, const PcapNgInterface
 - 参数 `packet`：数据包。
 - 参数 `interfaceInfo`：所属接口。
 - 返回：秒数（接口缺失按微秒解释）。
+## ASL/Formats/Pdb.h
+
+#### `PdbAtom`（类型）
+
+```cpp
+struct PdbAtom final {
+```
+
+PDB 原子记录。
+
+#### `PdbAtom::Record`（字段）
+
+```cpp
+String Record
+```
+
+记录类型：ATOM 或 HETATM。
+
+#### `PdbAtom::Serial`（字段）
+
+```cpp
+Int32 Serial
+```
+
+原子序列号。
+
+#### `PdbAtom::Name`（字段）
+
+```cpp
+String Name
+```
+
+原子名。
+
+#### `PdbAtom::AltLoc`（字段）
+
+```cpp
+String AltLoc
+```
+
+可选构象标识（A/B 等）。
+
+#### `PdbAtom::ResidueName`（字段）
+
+```cpp
+String ResidueName
+```
+
+残基名（三字母）。
+
+#### `PdbAtom::ChainId`（字段）
+
+```cpp
+String ChainId
+```
+
+链标识。
+
+#### `PdbAtom::ResidueSeq`（字段）
+
+```cpp
+Int32 ResidueSeq
+```
+
+残基序号。
+
+#### `PdbAtom::X`（字段）
+
+```cpp
+double X = 0.0
+```
+
+X 坐标。
+
+#### `PdbAtom::Y`（字段）
+
+```cpp
+double Y = 0.0
+```
+
+Y 坐标。
+
+#### `PdbAtom::Z`（字段）
+
+```cpp
+double Z = 0.0
+```
+
+Z 坐标。
+
+#### `PdbAtom::Occupancy`（字段）
+
+```cpp
+double Occupancy = 1.0
+```
+
+占用率。
+
+#### `PdbAtom::TempFactor`（字段）
+
+```cpp
+double TempFactor = 0.0
+```
+
+温度因子（B 因子）。
+
+#### `PdbAtom::Element`（字段）
+
+```cpp
+String Element
+```
+
+元素符号（可空）。
+
+#### `PdbDocument`（类型）
+
+```cpp
+struct PdbDocument final {
+```
+
+PDB 结构文档。
+
+#### `PdbDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题文本（拼接 TITLE 行）。
+
+#### `PdbDocument::Atoms`（字段）
+
+```cpp
+Collections::List<PdbAtom> Atoms
+```
+
+原子记录列表。
+
+#### `Pdb`（类型）
+
+```cpp
+class Pdb final {
+```
+
+PDB 解析与写出。
+
+#### `Pdb::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PdbDocument& output, String* error = nullptr)
+```
+
+解析 PDB 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Pdb::Write`（方法）
+
+```cpp
+static String Write(const PdbDocument& document)
+```
+
+写出 PDB 文本（含结尾 END）。
+
+- 参数 `document`：结构文档。
+- 返回：PDB 文本；原子非法时返回空串。
 ## ASL/Formats/PdfWriter.h
 
 #### `PdfTextOptions`（类型）
