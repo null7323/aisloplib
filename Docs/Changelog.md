@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### RDF Turtle
+- 新增 ASL/Formats/Turtle.h：前缀、IRI、字面量/@lang/^^type 与 ;/, 三元组缩写；\n  缺句点/前缀/宾语报错且不修改输出（Round684，28 checks）。
+
 ### LDIF 目录交换格式
 - 新增 ASL/Formats/Ldif.h：dn/属性/Base64 标记、续行折叠与多条目写出；\n  缺 dn/缺冒号/非法续行报错且不修改输出（Round683，28 checks）。
 

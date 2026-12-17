@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 123 |
-| 类型 / 别名 | 394 |
-| 方法 / 函数 | 939 |
-| 字段 | 898 |
+| 头文件 | 124 |
+| 类型 / 别名 | 398 |
+| 方法 / 函数 | 941 |
+| 字段 | 906 |
 | 枚举值 | 202 |
-| 符号总数 | 2433 |
-| 已文档化 | 2433 |
+| 符号总数 | 2447 |
+| 已文档化 | 2447 |
 
 ## 头文件
 
@@ -116,6 +116,7 @@
 - `ASL/Formats/ThriftBinary.h`
 - `ASL/Formats/Toml.h`
 - `ASL/Formats/TorrentFile.h`
+- `ASL/Formats/Turtle.h`
 - `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/Vcd.h`
@@ -18934,6 +18935,126 @@ String InfoDictionary() const
 info 字典的 bencode（用于计算 infohash 的 SHA-1 输入）。
 
 - 返回：bencode 文本。
+## ASL/Formats/Turtle.h
+
+#### `TurtlePrefix`（类型）
+
+```cpp
+struct TurtlePrefix final {
+```
+
+Turtle 前缀声明。
+
+#### `TurtlePrefix::Name`（字段）
+
+```cpp
+String Name
+```
+
+前缀名（含结尾冒号）。
+
+#### `TurtlePrefix::Iri`（字段）
+
+```cpp
+String Iri
+```
+
+前缀 IRI（含尖括号或裸 IRI）。
+
+#### `TurtleTriple`（类型）
+
+```cpp
+struct TurtleTriple final {
+```
+
+Turtle 三元组。
+
+#### `TurtleTriple::Subject`（字段）
+
+```cpp
+String Subject
+```
+
+主语词项原文。
+
+#### `TurtleTriple::Predicate`（字段）
+
+```cpp
+String Predicate
+```
+
+谓语词项原文（a 保留）。
+
+#### `TurtleTriple::Object`（字段）
+
+```cpp
+String Object
+```
+
+宾语词项原文（含字面量后缀）。
+
+#### `TurtleTriple::ObjectLiteral`（字段）
+
+```cpp
+bool ObjectLiteral = false
+```
+
+宾语是否为字面量。
+
+#### `TurtleDocument`（类型）
+
+```cpp
+struct TurtleDocument final {
+```
+
+Turtle 文档。
+
+#### `TurtleDocument::Prefixes`（字段）
+
+```cpp
+Collections::List<TurtlePrefix> Prefixes
+```
+
+前缀声明列表。
+
+#### `TurtleDocument::Triples`（字段）
+
+```cpp
+Collections::List<TurtleTriple> Triples
+```
+
+展开后的三元组列表。
+
+#### `Turtle`（类型）
+
+```cpp
+class Turtle final {
+```
+
+Turtle 解析与写出。
+
+#### `Turtle::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, TurtleDocument& output, String* error = nullptr)
+```
+
+解析 Turtle 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Turtle::Write`（方法）
+
+```cpp
+static String Write(const TurtleDocument& document)
+```
+
+写出 Turtle 文本（逐条三元组）。
+
+- 参数 `document`：Turtle 文档。
+- 返回：Turtle 文本；三元组非法时返回空串。
 ## ASL/Formats/Uuencode.h
 
 #### `UuFileInfo`（类型）

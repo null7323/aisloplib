@@ -1163,6 +1163,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Exports.h"
         # 第 683 批（LDIF 目录交换格式）
         "ASL/Formats/Ldif.h"
+        # 第 684 批（RDF Turtle）
+        "ASL/Formats/Turtle.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
