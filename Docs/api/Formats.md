@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 127 |
-| 类型 / 别名 | 407 |
-| 方法 / 函数 | 947 |
-| 字段 | 940 |
+| 头文件 | 128 |
+| 类型 / 别名 | 410 |
+| 方法 / 函数 | 949 |
+| 字段 | 943 |
 | 枚举值 | 202 |
-| 符号总数 | 2496 |
-| 已文档化 | 2496 |
+| 符号总数 | 2504 |
+| 已文档化 | 2504 |
 
 ## 头文件
 
@@ -46,6 +46,7 @@
 - `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
+- `ASL/Formats/FixProtocol.h`
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
 - `ASL/Formats/Fstab.h`
@@ -5013,6 +5014,79 @@ static String Write(const FastqFile& file)
 
 - 参数 `file`：FASTQ 文件。
 - 返回：FASTQ 文本；记录非法时返回空串。
+## ASL/Formats/FixProtocol.h
+
+#### `FixField`（类型）
+
+```cpp
+struct FixField final {
+```
+
+FIX 字段。
+
+#### `FixField::Tag`（字段）
+
+```cpp
+Int32 Tag
+```
+
+数字标签（如 8、35、10）。
+
+#### `FixField::Value`（字段）
+
+```cpp
+String Value
+```
+
+字段值。
+
+#### `FixMessage`（类型）
+
+```cpp
+struct FixMessage final {
+```
+
+FIX 消息。
+
+#### `FixMessage::Fields`（字段）
+
+```cpp
+Collections::List<FixField> Fields
+```
+
+字段列表（可含尾部 10 字段）。
+
+#### `FixProtocol`（类型）
+
+```cpp
+class FixProtocol final {
+```
+
+FIX 消息解析与写出。
+
+#### `FixProtocol::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, FixMessage& output, String* error = nullptr)
+```
+
+解析 FIX 文本。
+
+- 参数 `text`：输入文本（SOH 或 | 分隔）。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `FixProtocol::Write`（方法）
+
+```cpp
+static String Write(const FixMessage& message, char separator = '\x01')
+```
+
+写出 FIX 消息（SOH 分隔，自动重算 tag 10）。
+
+- 参数 `message`：FIX 消息。
+- 参数 `separator`：分隔符（默认 SOH 0x01，可用 |）。
+- 返回：FIX 文本；非法字段时返回空串。
 ## ASL/Formats/FlacMetadata.h
 
 #### `FlacStreamInfo`（类型）

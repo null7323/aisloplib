@@ -1171,6 +1171,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Aiff.h"
         # 第 687 批（PDB 蛋白质坐标）
         "ASL/Formats/Pdb.h"
+        # 第 688 批（FIX 协议消息）
+        "ASL/Formats/FixProtocol.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

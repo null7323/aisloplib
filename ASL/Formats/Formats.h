@@ -139,3 +139,4 @@
 #include "GraphvizDot.h"
 #include "Aiff.h"
 #include "Pdb.h"
+#include "FixProtocol.h"

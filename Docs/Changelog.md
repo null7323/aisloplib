@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### FIX 协议消息
+- 新增 ASL/Formats/FixProtocol.h：SOH/| 分隔、tag=value、10 校验和验证与重算；\n  非法标签/校验和不匹配报错且不修改输出（Round688，24 checks）。
+
 ### PDB 蛋白质坐标
 - 新增 ASL/Formats/Pdb.h：TITLE/ATOM/HETATM 固定列、坐标与 B 因子、规范写出；\n  列不足/数值非法/无原子报错且不修改输出（Round687，30 checks）。
 
