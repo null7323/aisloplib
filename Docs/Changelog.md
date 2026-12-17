@@ -4,6 +4,9 @@
 
 ## 2026-12-18
 
+### Scheme 解释器
+- 新增 ASL/Scripting/SchemeInterpreter.h：S 表达式解析、词法作用域闭包、quote/if/\n  define/set!/lambda/let/cond 特殊形式与 35 个内建函数、步数与深度双保护（Round699，125 checks）。
+
 ### 寄存器虚拟机
 - 新增 ASL/Scripting/RegisterMachine.h：三地址指令集、32 个 64 位寄存器与 64K 内存单元、\n  标签汇编/反汇编往返、除零与越界/步数保护（Round698，74 checks）。
 

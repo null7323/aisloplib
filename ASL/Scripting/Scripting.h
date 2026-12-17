@@ -64,3 +64,5 @@
 #include "Promise.h"
 #include "ScriptValue.h"
 #include "VirtualMachine.h"
+#include "RegisterMachine.h"
+#include "SchemeInterpreter.h"
