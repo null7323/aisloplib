@@ -1173,6 +1173,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Pdb.h"
         # 第 688 批（FIX 协议消息）
         "ASL/Formats/FixProtocol.h"
+        # 第 689 批（X12 EDI 交换文件）
+        "ASL/Formats/X12Edi.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

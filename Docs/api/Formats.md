@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 128 |
-| 类型 / 别名 | 410 |
-| 方法 / 函数 | 949 |
-| 字段 | 943 |
+| 头文件 | 129 |
+| 类型 / 别名 | 413 |
+| 方法 / 函数 | 951 |
+| 字段 | 946 |
 | 枚举值 | 202 |
-| 符号总数 | 2504 |
-| 已文档化 | 2504 |
+| 符号总数 | 2512 |
+| 已文档化 | 2512 |
 
 ## 头文件
 
@@ -130,6 +130,7 @@
 - `ASL/Formats/Warc.h`
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/Wkt.h`
+- `ASL/Formats/X12Edi.h`
 - `ASL/Formats/Xbel.h`
 - `ASL/Formats/Xspf.h`
 - `ASL/Formats/YEnc.h`
@@ -20638,6 +20639,78 @@ static String Write(const GeoGeometry& geometry)
 
 - 参数 `geometry`：几何。
 - 返回：WKT 文本；不支持的类型返回空串。
+## ASL/Formats/X12Edi.h
+
+#### `X12Segment`（类型）
+
+```cpp
+struct X12Segment final {
+```
+
+X12 段。
+
+#### `X12Segment::Tag`（字段）
+
+```cpp
+String Tag
+```
+
+两到三字符段标识（如 ISA、GS、ST）。
+
+#### `X12Segment::Elements`（字段）
+
+```cpp
+Collections::List<String> Elements
+```
+
+元素值列表（不含 Tag，组件分隔符 > 原样保留）。
+
+#### `X12Document`（类型）
+
+```cpp
+struct X12Document final {
+```
+
+X12 交换文档。
+
+#### `X12Document::Segments`（字段）
+
+```cpp
+Collections::List<X12Segment> Segments
+```
+
+段列表；首段 ISA、末段 IEA。
+
+#### `X12Edi`（类型）
+
+```cpp
+class X12Edi final {
+```
+
+X12 EDI 解析与写出。
+
+#### `X12Edi::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, X12Document& output, String* error = nullptr)
+```
+
+解析 X12 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `X12Edi::Write`（方法）
+
+```cpp
+static String Write(const X12Document& document)
+```
+
+写出 X12 文本（段末带 ~）。
+
+- 参数 `document`：交换文档。
+- 返回：X12 文本；非法段时返回空串。
 ## ASL/Formats/Xbel.h
 
 #### `XbelNodeKind`（类型）

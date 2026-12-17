@@ -96,6 +96,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="x12-edi-交换文件">X12 EDI 交换文件</h3>
+<ul><li>新增 ASL/Formats/X12Edi.h：ISA/IEA 封装、段与元素解析、组件原样保留与规范写出；\n  缺封装/非法段标识报错且不修改输出（Round689，20 checks）。</li></ul>
 <h3 id="fix-协议消息">FIX 协议消息</h3>
 <ul><li>新增 ASL/Formats/FixProtocol.h：SOH/| 分隔、tag=value、10 校验和验证与重算；\n  非法标签/校验和不匹配报错且不修改输出（Round688，24 checks）。</li></ul>
 <h3 id="pdb-蛋白质坐标">PDB 蛋白质坐标</h3>

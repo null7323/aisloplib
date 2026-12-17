@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### X12 EDI 交换文件
+- 新增 ASL/Formats/X12Edi.h：ISA/IEA 封装、段与元素解析、组件原样保留与规范写出；\n  缺封装/非法段标识报错且不修改输出（Round689，20 checks）。
+
 ### FIX 协议消息
 - 新增 ASL/Formats/FixProtocol.h：SOH/| 分隔、tag=value、10 校验和验证与重算；\n  非法标签/校验和不匹配报错且不修改输出（Round688，24 checks）。
 

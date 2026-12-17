@@ -140,3 +140,4 @@
 #include "Aiff.h"
 #include "Pdb.h"
 #include "FixProtocol.h"
+#include "X12Edi.h"
