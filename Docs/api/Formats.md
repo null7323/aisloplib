@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 130 |
-| 类型 / 别名 | 417 |
-| 方法 / 函数 | 953 |
-| 字段 | 952 |
+| 头文件 | 131 |
+| 类型 / 别名 | 420 |
+| 方法 / 函数 | 955 |
+| 字段 | 955 |
 | 枚举值 | 202 |
-| 符号总数 | 2524 |
-| 已文档化 | 2524 |
+| 符号总数 | 2532 |
+| 已文档化 | 2532 |
 
 ## 头文件
 
@@ -115,6 +115,7 @@
 - `ASL/Formats/StlMesh.h`
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
+- `ASL/Formats/SysctlConf.h`
 - `ASL/Formats/Syslog.h`
 - `ASL/Formats/SystemdUnit.h`
 - `ASL/Formats/Tar.h`
@@ -16958,6 +16959,78 @@ static bool Field(const std::vector<std::string>& format, const std::vector<std:
 - 参数 `name`：字段名（大小写不敏感）。
 - 参数 `value`：输出值。
 - 返回：字段存在且下标有效时返回 true。
+## ASL/Formats/SysctlConf.h
+
+#### `SysctlEntry`（类型）
+
+```cpp
+struct SysctlEntry final {
+```
+
+sysctl 参数条目。
+
+#### `SysctlEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+参数名（点分键）。
+
+#### `SysctlEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+参数值。
+
+#### `SysctlDocument`（类型）
+
+```cpp
+struct SysctlDocument final {
+```
+
+sysctl.conf 文档。
+
+#### `SysctlDocument::Entries`（字段）
+
+```cpp
+Collections::List<SysctlEntry> Entries
+```
+
+条目列表。
+
+#### `SysctlConf`（类型）
+
+```cpp
+class SysctlConf final {
+```
+
+sysctl.conf 解析与写出。
+
+#### `SysctlConf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SysctlDocument& output, String* error = nullptr)
+```
+
+解析 sysctl.conf 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `SysctlConf::Write`（方法）
+
+```cpp
+static String Write(const SysctlDocument& document)
+```
+
+写出 sysctl.conf 文本。
+
+- 参数 `document`：配置文档。
+- 返回：配置文本；条目非法时返回空串。
 ## ASL/Formats/Syslog.h
 
 #### `SyslogMessage`（类型）

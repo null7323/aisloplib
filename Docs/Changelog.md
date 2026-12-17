@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### sysctl.conf 配置
+- 新增 ASL/Formats/SysctlConf.h：等号/空格语法、注释、CRLF 与规范写出；\n  缺值/空键报错且不修改输出（Round691，18 checks）。
+
 ### EditorConfig
 - 新增 ASL/Formats/EditorConfig.h：root/glob 段、大小写规范化、注释与写出往返；\n  缺括号/缺等号/段外键报错且不修改输出（Round690，22 checks）。
 

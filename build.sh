@@ -1177,6 +1177,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/X12Edi.h"
         # 第 690 批（EditorConfig）
         "ASL/Formats/EditorConfig.h"
+        # 第 691 批（sysctl.conf 配置）
+        "ASL/Formats/SysctlConf.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
