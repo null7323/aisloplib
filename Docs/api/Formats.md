@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 109 |
-| 类型 / 别名 | 351 |
-| 方法 / 函数 | 911 |
-| 字段 | 820 |
-| 枚举值 | 192 |
-| 符号总数 | 2274 |
-| 已文档化 | 2274 |
+| 头文件 | 110 |
+| 类型 / 别名 | 354 |
+| 方法 / 函数 | 913 |
+| 字段 | 823 |
+| 枚举值 | 202 |
+| 符号总数 | 2292 |
+| 已文档化 | 2292 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `ASL/Formats/DnsZone.h`
 - `ASL/Formats/Ebml.h`
 - `ASL/Formats/Edifact.h`
+- `ASL/Formats/Edn.h`
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EnvFile.h`
 - `ASL/Formats/Fasta.h`
@@ -3892,6 +3893,158 @@ static String Escape(StringView value, const EdifactSeparators& separators)
 - 参数 `value`：原文。
 - 参数 `separators`：服务字符。
 - 返回：转义文本。
+## ASL/Formats/Edn.h
+
+#### `EdnType`（类型）
+
+```cpp
+enum class EdnType {
+```
+
+EDN 值种类。
+
+#### `Nil`（枚举值）
+
+```cpp
+Nil
+```
+
+nil。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean
+```
+
+true 或 false。
+
+#### `Number`（枚举值）
+
+```cpp
+Number
+```
+
+数字字面量。
+
+#### `String`（枚举值）
+
+```cpp
+String
+```
+
+字符串（Text 为反转义内容）。
+
+#### `Keyword`（枚举值）
+
+```cpp
+Keyword
+```
+
+关键字（Text 不含前导冒号）。
+
+#### `Symbol`（枚举值）
+
+```cpp
+Symbol
+```
+
+符号。
+
+#### `Vector`（枚举值）
+
+```cpp
+Vector
+```
+
+向量 [...]。
+
+#### `List`（枚举值）
+
+```cpp
+List
+```
+
+列表 (...)。
+
+#### `Map`（枚举值）
+
+```cpp
+Map
+```
+
+映射 {...}，Items 为交替键值。
+
+#### `Set`（枚举值）
+
+```cpp
+Set
+```
+
+集合 #{...}。
+
+#### `EdnValue`（类型）
+
+```cpp
+struct EdnValue final {
+```
+
+EDN 值节点。
+
+#### `EdnValue::Type`（字段）
+
+```cpp
+EdnType Type = EdnType::Nil
+```
+
+值类型。
+
+#### `EdnValue::Text`（字段）
+
+```cpp
+String Text
+```
+
+标量文本或原始标识符。
+
+#### `EdnValue::Items`（字段）
+
+```cpp
+Collections::List<EdnValue> Items
+```
+
+复合类型的子值。
+
+#### `Edn`（类型）
+
+```cpp
+class Edn final {
+```
+
+EDN 解析与写出。
+
+#### `Edn::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, EdnValue& output, String* error = nullptr)
+```
+
+解析 EDN 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Edn::Write`（方法）
+
+```cpp
+static String Write(const EdnValue& value)
+```
+
+写出 EDN 文本。
+
+- 参数 `value`：值树。
+- 返回：EDN 文本；节点非法时返回空串。
 ## ASL/Formats/ElfFile.h
 
 #### `ElfSection`（类型）

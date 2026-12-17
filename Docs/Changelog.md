@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### EDN 数据格式
+- 新增 ASL/Formats/Edn.h：标量/关键字/字符串转义、vector/list/map/set 嵌套解析；\n  注释与 #_ 丢弃、规范写出、未闭合/奇数映射/非法转义报错不改输出（Round670，40 checks）。
+
 ### PGN 棋谱
 - 新增 ASL/Formats/Pgn.h：标签对转义、走法记号、{} 注释、; 行注释与写出；\n  未闭合/缺引号/多余分隔符报错且不修改输出（Round669，38 checks）。
 

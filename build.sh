@@ -1135,6 +1135,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Sgf.h"
         # 第 669 批（PGN 棋谱）
         "ASL/Formats/Pgn.h"
+        # 第 670 批（EDN 数据格式）
+        "ASL/Formats/Edn.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

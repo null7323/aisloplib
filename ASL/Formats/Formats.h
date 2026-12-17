@@ -121,3 +121,4 @@
 #include "NginxConfig.h"
 #include "Sgf.h"
 #include "Pgn.h"
+#include "Edn.h"
