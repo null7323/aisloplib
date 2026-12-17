@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 80 |
-| 类型 / 别名 | 268 |
-| 方法 / 函数 | 833 |
+| 头文件 | 81 |
+| 类型 / 别名 | 269 |
+| 方法 / 函数 | 837 |
 | 字段 | 662 |
 | 枚举值 | 189 |
-| 符号总数 | 1952 |
-| 已文档化 | 1952 |
+| 符号总数 | 1957 |
+| 已文档化 | 1957 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/Formats/Asn1.h`
 - `ASL/Formats/AvroBinary.h`
 - `ASL/Formats/Barcode.h`
+- `ASL/Formats/Base32.h`
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
@@ -871,6 +872,63 @@ static bool Encode(BarcodeSymbology symbology, StringView text, BarcodeSymbol& o
 - 参数 `symbology`：制式。
 - 参数 `text`：输入文本。
 - 参数 `out`：输出符号。
+- 返回：成功返回 true。
+## ASL/Formats/Base32.h
+
+#### `Base32`（类型）
+
+```cpp
+class Base32 final {
+```
+
+Base32 编解码器。
+
+#### `Base32::Encode`（方法）
+
+```cpp
+static String Encode(const void* data, SizeType length, bool padding = true)
+```
+
+编码字节数据。
+
+- 参数 `data`：数据指针。
+- 参数 `length`：字节数。
+- 参数 `padding`：是否补 '=' 到 8 的倍数。
+- 返回：Base32 文本。
+#### `Base32::Encode`（方法）
+
+```cpp
+static String Encode(StringView text, bool padding = true)
+```
+
+编码字符串的 UTF-8 字节。
+
+- 参数 `text`：输入文本。
+- 参数 `padding`：是否补齐。
+- 返回：Base32 文本。
+#### `Base32::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+解码 Base32 文本。
+
+- 参数 `text`：Base32 文本。
+- 参数 `output`：解码字节（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Base32::DecodeText`（方法）
+
+```cpp
+static bool DecodeText(StringView text, String& output, String* error = nullptr)
+```
+
+解码为文本（UTF-8 字节）。
+
+- 参数 `text`：Base32 文本。
+- 参数 `output`：解码文本。
+- 参数 `error`：失败原因（可选）。
 - 返回：成功返回 true。
 ## ASL/Formats/Bencode.h
 

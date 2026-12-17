@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### LRC 歌词
+- 新增 `ASL/Formats/Lrc.h`：元数据标签（ti/ar/al/by/offset）、[mm:ss.xx|xxx] 多时间标签
+  展开与无小数时间、规范写出；非法时间/偏移报错且不修改输出（Round640，31 checks）。
+
 ### KML 地理标记
 - 新增 `ASL/Formats/Kml.h`：Document/Placemark/Point/LineString/Polygon 轻量解析与写出，
   坐标串（经度,纬度[,海拔]）、闭合多边形与点数校验、XML 实体与命名空间前缀；

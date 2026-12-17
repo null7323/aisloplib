@@ -90,26 +90,17 @@ namespace ASL::Formats
                     }
                     const StringView key(body.Data(), colon);
                     const StringView value(body.Data() + colon + 1, body.Length() - colon - 1);
-                    if (IsAllDigits(key) && value.Contains('.'))
+                    if (IsAllDigits(key))
                     {
+                        Int32 minutes = 0;
                         Int32 millis = 0;
-                        if (!ParseTime(value, millis))
+                        if (!ParseInt(key, minutes) || minutes > 999 ||
+                            !ParseTime(value, millis))
                         {
                             malformed = true;
                             break;
                         }
-                        times.PushBack(millis);
-                    }
-                    else if (IsAllDigits(key))
-                    {
-                        // \(mm:ss\) 无小数部分也合法（取整秒）
-                        Int32 millis = 0;
-                        if (!ParseTime(value, millis))
-                        {
-                            malformed = true;
-                            break;
-                        }
-                        times.PushBack(millis);
+                        times.PushBack(minutes * 60000 + millis);
                     }
                     else
                     {

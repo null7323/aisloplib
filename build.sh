@@ -993,6 +993,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Pls.h"
         "ASL/Formats/Xspf.h"
         "ASL/Formats/Kml.h"
+        "ASL/Formats/Lrc.h"
         "ASL/Compression/Lzf.h"
         "ASL/Cryptography/Pem.h"
         "ASL/Gui/GuiKanbanBoard.h"
