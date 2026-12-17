@@ -58,6 +58,7 @@ namespace ASL::Formats
         {
             if (error != nullptr) { error->Clear(); }
             EditorConfigDocument document;
+            bool root = false;
             EditorConfigSection* current = nullptr;
             SizeType start = 0;
             Int32 line = 0;
@@ -103,11 +104,12 @@ namespace ASL::Formats
                 if (current == nullptr)
                 {
                     if (entry.Key != String("root")) { return Fail(error, line, "key outside section"); }
-                    document.Root = entry.Value == String("true") || entry.Value == String("TRUE");
+                    root = entry.Value == String("true") || entry.Value == String("TRUE");
                     continue;
                 }
                 current->Entries.PushBack(std::move(entry));
             }
+            document.Root = root;
             output = std::move(document);
             return true;
         }
