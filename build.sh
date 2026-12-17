@@ -1167,6 +1167,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Turtle.h"
         # 第 685 批（Graphviz DOT 图描述）
         "ASL/Formats/GraphvizDot.h"
+        # 第 686 批（AIFF 音频容器）
+        "ASL/Formats/Aiff.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

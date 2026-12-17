@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### AIFF 音频容器
+- 新增 ASL/Formats/Aiff.h：FORM/COMM/SSND、80 位扩展采样率、奇数块填充与写出往返；\n  魔数/长度/参数错误报错且不修改输出（Round686，26 checks）。
+
 ### Graphviz DOT 图描述
 - 新增 ASL/Formats/GraphvizDot.h：有向/无向图、默认属性、边链、子图嵌套与规范缩进写出；\n  缺括号/非法箭头/缺属性报错且不修改输出（Round685，34 checks）。
 

@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 125 |
-| 类型 / 别名 | 402 |
-| 方法 / 函数 | 943 |
-| 字段 | 918 |
+| 头文件 | 126 |
+| 类型 / 别名 | 404 |
+| 方法 / 函数 | 945 |
+| 字段 | 925 |
 | 枚举值 | 202 |
-| 符号总数 | 2465 |
-| 已文档化 | 2465 |
+| 符号总数 | 2476 |
+| 已文档化 | 2476 |
 
 ## 头文件
 
+- `ASL/Formats/Aiff.h`
 - `ASL/Formats/ApeTag.h`
 - `ASL/Formats/ArArchive.h`
 - `ASL/Formats/Arff.h`
@@ -140,6 +141,105 @@
 - `Extension/Formats/JsonPath.h`
 - `Extension/Formats/JsonPointer.h`
 
+## ASL/Formats/Aiff.h
+
+#### `AiffDocument`（类型）
+
+```cpp
+struct AiffDocument final {
+```
+
+AIFF 音频文档。
+
+#### `AiffDocument::Channels`（字段）
+
+```cpp
+UInt16 Channels = 1
+```
+
+声道数。
+
+#### `AiffDocument::SampleFrames`（字段）
+
+```cpp
+UInt32 SampleFrames
+```
+
+每声道采样帧数。
+
+#### `AiffDocument::SampleSize`（字段）
+
+```cpp
+UInt16 SampleSize = 16
+```
+
+每采样位宽（通常 8/16/24/32）。
+
+#### `AiffDocument::SampleRate`（字段）
+
+```cpp
+double SampleRate = 44100.0
+```
+
+采样率（Hz）。
+
+#### `AiffDocument::SsndOffset`（字段）
+
+```cpp
+UInt32 SsndOffset
+```
+
+SSND 偏移字段。
+
+#### `AiffDocument::SsndBlockSize`（字段）
+
+```cpp
+UInt32 SsndBlockSize
+```
+
+SSND 块对齐字段。
+
+#### `AiffDocument::SampleData`（字段）
+
+```cpp
+Collections::List<Byte> SampleData
+```
+
+交错采样数据字节。
+
+#### `Aiff`（类型）
+
+```cpp
+class Aiff final {
+```
+
+AIFF 解析与写出。
+
+#### `Aiff::Parse`（方法）
+
+```cpp
+static bool Parse(const void* data, SizeType length, AiffDocument& output, String* error = nullptr)
+```
+
+解析 AIFF 二进制。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：输入字节数。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Aiff::Write`（方法）
+
+```cpp
+static bool Write(const AiffDocument& document, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+写出 AIFF 二进制。
+
+- 参数 `document`：音频文档。
+- 参数 `output`：输出字节（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：写出成功返回 true。
 ## ASL/Formats/ApeTag.h
 
 #### `ApeItem`（类型）

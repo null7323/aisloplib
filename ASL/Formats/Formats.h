@@ -137,3 +137,4 @@
 #include "Ldif.h"
 #include "Turtle.h"
 #include "GraphvizDot.h"
+#include "Aiff.h"
