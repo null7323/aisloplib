@@ -73,8 +73,8 @@ namespace ASL::Formats
                 const Byte type = static_cast<Byte>(line[1] - '0');
                 const SizeType width = AddressWidth(type);
                 if (width == 0) { return Fail(error, "unknown S-record type"); }
-                if ((line.Length() - 4) % 2 != 0) { return Fail(error, "odd hex length"); }
-                const SizeType total = (line.Length() - 4) / 2;
+                if ((line.Length() - 2) % 2 != 0) { return Fail(error, "odd hex length"); }
+                const SizeType total = (line.Length() - 2) / 2;
                 Collections::List<Byte> raw;
                 for (SizeType i = 0; i < total; ++i)
                 {

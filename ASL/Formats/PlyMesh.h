@@ -308,8 +308,6 @@ namespace ASL::Formats
         static void AppendInt(String& out, Int32 value)
         {
             char buffer[16]; int len = 0;
-            const bool negative = value < 32 ? false : false;
-            (void)negative;
             unsigned int number = static_cast<unsigned int>(value);
             if (number == 0) { buffer[len++] = '0'; }
             while (number > 0) { buffer[len++] = static_cast<char>('0' + number % 10); number /= 10; }

@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### Motorola S-record
+- 新增 `ASL/Formats/Srec.h`：S0-S9 记录解析/写出、地址宽度表、校验和、地址越界与
+  数据约束；非法前缀/类型/长度/校验和报错且不修改输出（Round645，32 checks）。
+
 ### Intel HEX 固件记录
 - 新增 `ASL/Formats/IntelHex.h`：记录解析/写出、校验和、扩展地址与 EOF 约束；
   非法十六进制/长度/校验和/EOF 位置报错且不修改输出（Round644，34 checks）。

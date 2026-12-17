@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 86 |
-| 类型 / 别名 | 278 |
-| 方法 / 函数 | 856 |
-| 字段 | 674 |
+| 头文件 | 87 |
+| 类型 / 别名 | 281 |
+| 方法 / 函数 | 858 |
+| 字段 | 687 |
 | 枚举值 | 189 |
-| 符号总数 | 1997 |
-| 已文档化 | 1997 |
+| 符号总数 | 2015 |
+| 已文档化 | 2015 |
 
 ## 头文件
 
@@ -55,6 +55,7 @@
 - `ASL/Formats/MessagePack.h`
 - `ASL/Formats/MidiFile.h`
 - `ASL/Formats/MimeMultipart.h`
+- `ASL/Formats/MtlMaterial.h`
 - `ASL/Formats/Netrc.h`
 - `ASL/Formats/Netstring.h`
 - `ASL/Formats/Nrbf.h`
@@ -8462,6 +8463,158 @@ String Build() const
 生成多段文本（CRLF 分隔）。
 
 - 返回：完整正文。
+## ASL/Formats/MtlMaterial.h
+
+#### `MtlColor`（类型）
+
+```cpp
+struct MtlColor final {
+```
+
+RGB 颜色分量。
+
+#### `MtlColor::R`（字段）
+
+```cpp
+double R = 0.0
+```
+
+红色分量。
+
+#### `MtlColor::G`（字段）
+
+```cpp
+double G = 0.0
+```
+
+绿色分量。
+
+#### `MtlColor::B`（字段）
+
+```cpp
+double B = 0.0
+```
+
+蓝色分量。
+
+#### `MtlMaterial`（类型）
+
+```cpp
+struct MtlMaterial final {
+```
+
+单个 MTL 材质。
+
+#### `MtlMaterial::Name`（字段）
+
+```cpp
+String Name
+```
+
+材质名（必填且唯一）。
+
+#### `MtlMaterial::Ambient`（字段）
+
+```cpp
+MtlColor Ambient
+```
+
+环境光 Ka。
+
+#### `MtlMaterial::Diffuse`（字段）
+
+```cpp
+MtlColor Diffuse
+```
+
+漫反射 Kd。
+
+#### `MtlMaterial::Specular`（字段）
+
+```cpp
+MtlColor Specular
+```
+
+镜面反射 Ks。
+
+#### `MtlMaterial::SpecularExponent`（字段）
+
+```cpp
+double SpecularExponent = 0.0
+```
+
+高光指数 Ns。
+
+#### `MtlMaterial::Dissolve`（字段）
+
+```cpp
+double Dissolve = 1.0
+```
+
+不透明度 d（0..1）。
+
+#### `MtlMaterial::IlluminationModel`（字段）
+
+```cpp
+Int32 IlluminationModel = -1
+```
+
+照明模型 illum；-1 表示未设置。
+
+#### `MtlMaterial::DiffuseMap`（字段）
+
+```cpp
+String DiffuseMap
+```
+
+漫反射贴图 map_Kd。
+
+#### `MtlMaterial::SpecularMap`（字段）
+
+```cpp
+String SpecularMap
+```
+
+镜面贴图 map_Ks。
+
+#### `MtlMaterial::BumpMap`（字段）
+
+```cpp
+String BumpMap
+```
+
+凹凸贴图 map_Bump/bump。
+
+#### `MtlMaterialLibrary`（类型）
+
+```cpp
+class MtlMaterialLibrary final {
+```
+
+MTL 材质库读写器。
+
+#### `MtlMaterialLibrary::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<MtlMaterial>& output, String* error = nullptr)
+```
+
+解析 MTL 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：材质列表（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `MtlMaterialLibrary::Write`（方法）
+
+```cpp
+static String Write(const Collections::List<MtlMaterial>& materials)
+```
+
+写出 MTL 文本。
+
+- 参数 `materials`：材质列表。
+- 返回：MTL 文本；空名称/重复名/非法不透明度返回空串。
 ## ASL/Formats/Netrc.h
 
 #### `NetrcEntry`（类型）
