@@ -108,3 +108,4 @@
 #include "Vcd.h"
 #include "Nmea.h"
 #include "Icns.h"
+#include "M3u8.h"

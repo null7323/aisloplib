@@ -1109,6 +1109,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Nmea.h"
         # 第 656 批（Apple ICNS 图标容器）
         "ASL/Formats/Icns.h"
+        # 第 657 批（HLS M3U8 播放列表）
+        "ASL/Formats/M3u8.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

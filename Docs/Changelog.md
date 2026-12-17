@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### HLS M3U8 播放列表
+- 新增 ASL/Formats/M3u8.h：master/media 列表、EXTINF/STREAM-INF 属性、写出往返；\n  缺失头/非法时长/混用列表报错且不修改输出（Round657，42 checks）。
+
 ### Apple ICNS 图标容器
 - 新增 ASL/Formats/Icns.h：icns 魔数、块类型与大端长度、字节往返；\n  截断/超长/尾随数据/非法类型报错且不修改输出（Round656，36 checks）。
 

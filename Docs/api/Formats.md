@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 96 |
-| 类型 / 别名 | 305 |
-| 方法 / 函数 | 885 |
-| 字段 | 738 |
+| 头文件 | 97 |
+| 类型 / 别名 | 309 |
+| 方法 / 函数 | 887 |
+| 字段 | 751 |
 | 枚举值 | 192 |
-| 符号总数 | 2120 |
-| 已文档化 | 2120 |
+| 符号总数 | 2139 |
+| 已文档化 | 2139 |
 
 ## 头文件
 
@@ -53,6 +53,7 @@
 - `ASL/Formats/Kml.h`
 - `ASL/Formats/Lrc.h`
 - `ASL/Formats/M3u.h`
+- `ASL/Formats/M3u8.h`
 - `ASL/Formats/Markdown.h`
 - `ASL/Formats/MatroskaInfo.h`
 - `ASL/Formats/Mbox.h`
@@ -7624,6 +7625,166 @@ static bool Format(const M3uPlaylist& playlist, std::string& output)
 - 参数 `playlist`：播放列表。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：字段合法时返回 true。
+## ASL/Formats/M3u8.h
+
+#### `M3u8Segment`（类型）
+
+```cpp
+struct M3u8Segment final {
+```
+
+M3U8 媒体段。
+
+#### `M3u8Segment::Duration`（字段）
+
+```cpp
+double Duration
+```
+
+段时长（秒）。
+
+#### `M3u8Segment::Title`（字段）
+
+```cpp
+String Title
+```
+
+段标题；可空。
+
+#### `M3u8Segment::Uri`（字段）
+
+```cpp
+String Uri
+```
+
+段 URI。
+
+#### `M3u8Variant`（类型）
+
+```cpp
+struct M3u8Variant final {
+```
+
+M3U8 master 变体。
+
+#### `M3u8Variant::Bandwidth`（字段）
+
+```cpp
+UInt32 Bandwidth
+```
+
+带宽（bit/s）。
+
+#### `M3u8Variant::Resolution`（字段）
+
+```cpp
+String Resolution
+```
+
+分辨率文本，如 1280x720；可空。
+
+#### `M3u8Variant::Codecs`（字段）
+
+```cpp
+String Codecs
+```
+
+编解码器列表；可空。
+
+#### `M3u8Variant::Uri`（字段）
+
+```cpp
+String Uri
+```
+
+变体播放列表 URI。
+
+#### `M3u8Playlist`（类型）
+
+```cpp
+struct M3u8Playlist final {
+```
+
+M3U8 播放列表。
+
+#### `M3u8Playlist::Master`（字段）
+
+```cpp
+bool Master = false
+```
+
+是否为 master 列表。
+
+#### `M3u8Playlist::Version`（字段）
+
+```cpp
+Int32 Version
+```
+
+EXT-X-VERSION 值；0 表示未声明。
+
+#### `M3u8Playlist::TargetDuration`（字段）
+
+```cpp
+Int32 TargetDuration
+```
+
+EXT-X-TARGETDURATION 值；0 表示未声明。
+
+#### `M3u8Playlist::EndList`（字段）
+
+```cpp
+bool EndList = false
+```
+
+是否声明 ENDLIST。
+
+#### `M3u8Playlist::Segments`（字段）
+
+```cpp
+Collections::List<M3u8Segment> Segments
+```
+
+媒体段列表。
+
+#### `M3u8Playlist::Variants`（字段）
+
+```cpp
+Collections::List<M3u8Variant> Variants
+```
+
+master 变体列表。
+
+#### `M3u8`（类型）
+
+```cpp
+class M3u8 final {
+```
+
+M3U8 解析与写出。
+
+#### `M3u8::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, M3u8Playlist& output, String* error = nullptr)
+```
+
+解析 M3U8 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `M3u8::Write`（方法）
+
+```cpp
+static String Write(const M3u8Playlist& playlist)
+```
+
+写出 M3U8 文本。
+
+- 参数 `playlist`：播放列表。
+- 返回：M3U8 文本；URI 缺失或主/媒体列表混用时返回空串。
 ## ASL/Formats/Markdown.h
 
 #### `MarkdownOptions`（类型）
