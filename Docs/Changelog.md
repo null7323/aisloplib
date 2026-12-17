@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### S-expression
+- 新增 `ASL/Formats/Sexpr.h`：原子/字符串/嵌套列表解析与规范写出、行注释、字符串转义、
+  括号与转义错误校验；失败不修改输出（Round648，32 checks）。
+
 ### Wavefront MTL 材质库
 - 新增 `ASL/Formats/MtlMaterial.h`：newmtl 与 Ka/Kd/Ks/Ns/d/illum/贴图解析、未知指令
   忽略、材质重名与缺失字段报错、规范写出（Round647，37 checks）。
