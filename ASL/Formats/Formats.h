@@ -110,3 +110,4 @@
 #include "Icns.h"
 #include "M3u8.h"
 #include "Cpio.h"
+#include "ArArchive.h"

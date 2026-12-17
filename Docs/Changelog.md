@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Unix ar 归档
+- 新增 ASL/Formats/ArArchive.h：60 字节成员头、十进制元数据、偶数填充与短文件名；\n  非法魔数/字段/填充报错且不修改输出（Round659，42 checks）。
+
 ### CPIO newc 归档
 - 新增 ASL/Formats/Cpio.h：070701 头、成员元数据、4 字节对齐与 TRAILER；\n  截断/非法头/缺失结束记录报错且不修改输出（Round658，42 checks）。
 

@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 98 |
-| 类型 / 别名 | 312 |
-| 方法 / 函数 | 889 |
-| 字段 | 758 |
+| 头文件 | 99 |
+| 类型 / 别名 | 315 |
+| 方法 / 函数 | 891 |
+| 字段 | 765 |
 | 枚举值 | 192 |
-| 符号总数 | 2151 |
-| 已文档化 | 2151 |
+| 符号总数 | 2163 |
+| 已文档化 | 2163 |
 
 ## 头文件
 
 - `ASL/Formats/ApeTag.h`
+- `ASL/Formats/ArArchive.h`
 - `ASL/Formats/Arff.h`
 - `ASL/Formats/AsciiTable.h`
 - `ASL/Formats/Asn1.h`
@@ -223,6 +224,113 @@ static bool Parse(const UInt8* data, SizeType size, ApeTag& tag)
 - 参数 `size`：字节数。
 - 参数 `tag`：输出；失败时保持原值。
 - 返回：页脚、项边界与键都合法时返回 true。
+## ASL/Formats/ArArchive.h
+
+#### `ArMember`（类型）
+
+```cpp
+struct ArMember final {
+```
+
+ar 归档成员。
+
+#### `ArMember::Name`（字段）
+
+```cpp
+String Name
+```
+
+成员名（最长 15 字符）。
+
+#### `ArMember::ModificationTime`（字段）
+
+```cpp
+UInt32 ModificationTime
+```
+
+修改时间（Unix 秒）。
+
+#### `ArMember::UserId`（字段）
+
+```cpp
+UInt32 UserId
+```
+
+用户 ID。
+
+#### `ArMember::GroupId`（字段）
+
+```cpp
+UInt32 GroupId
+```
+
+组 ID。
+
+#### `ArMember::Mode`（字段）
+
+```cpp
+UInt32 Mode
+```
+
+文件模式（八进制数值的十进制写法）。
+
+#### `ArMember::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+成员数据。
+
+#### `ArArchiveDocument`（类型）
+
+```cpp
+struct ArArchiveDocument final {
+```
+
+ar 归档。
+
+#### `ArArchiveDocument::Members`（字段）
+
+```cpp
+Collections::List<ArMember> Members
+```
+
+成员列表。
+
+#### `ArArchive`（类型）
+
+```cpp
+class ArArchive final {
+```
+
+ar 归档解析与写出。
+
+#### `ArArchive::Parse`（方法）
+
+```cpp
+static bool Parse(const void* data, SizeType length, ArArchiveDocument& output, String* error = nullptr)
+```
+
+解析 ar 二进制。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：输入字节数。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `ArArchive::Write`（方法）
+
+```cpp
+static bool Write(const ArArchiveDocument& archive, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+写出 ar 二进制。
+
+- 参数 `archive`：归档。
+- 参数 `output`：输出字节（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：写出成功返回 true。
 ## ASL/Formats/Arff.h
 
 #### `ArffCell`（类型）
