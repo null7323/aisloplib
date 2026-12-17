@@ -76,18 +76,35 @@ namespace ASL::Formats
             int bits = 0;
             SizeType symbols = 0;
             SizeType padding = 0;
+            SizeType expectedPadding = 0;
             for (SizeType i = 0; i < text.Length(); ++i)
             {
                 const char ch = text[i];
                 if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') { continue; }
                 if (ch == '=')
                 {
-                    if (symbols + padding == 0 || (symbols + padding) % 8 != 0)
+                    if (symbols == 0)
                     {
                         if (error != nullptr) { *error = String("misplaced padding"); }
                         return false;
                     }
+                    if (padding == 0)
+                    {
+                        const SizeType remainder = symbols % 8;
+                        if (remainder != 2 && remainder != 4 && remainder != 5 &&
+                            remainder != 7)
+                        {
+                            if (error != nullptr) { *error = String("misplaced padding"); }
+                            return false;
+                        }
+                        expectedPadding = 8 - remainder;
+                    }
                     ++padding;
+                    if (padding > expectedPadding)
+                    {
+                        if (error != nullptr) { *error = String("too much padding"); }
+                        return false;
+                    }
                     continue;
                 }
                 if (padding != 0)
@@ -113,7 +130,7 @@ namespace ASL::Formats
                     bits -= 8;
                 }
             }
-            if (padding != 0 && (symbols + padding) % 8 != 0)
+            if (padding != 0 && padding != expectedPadding)
             {
                 if (error != nullptr) { *error = String("invalid padding length"); }
                 return false;

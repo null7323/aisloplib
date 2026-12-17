@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 81 |
-| 类型 / 别名 | 269 |
-| 方法 / 函数 | 837 |
+| 头文件 | 82 |
+| 类型 / 别名 | 270 |
+| 方法 / 函数 | 842 |
 | 字段 | 662 |
 | 枚举值 | 189 |
-| 符号总数 | 1957 |
-| 已文档化 | 1957 |
+| 符号总数 | 1963 |
+| 已文档化 | 1963 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Formats/AvroBinary.h`
 - `ASL/Formats/Barcode.h`
 - `ASL/Formats/Base32.h`
+- `ASL/Formats/Base58.h`
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
@@ -928,6 +929,74 @@ static bool DecodeText(StringView text, String& output, String* error = nullptr)
 
 - 参数 `text`：Base32 文本。
 - 参数 `output`：解码文本。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+## ASL/Formats/Base58.h
+
+#### `Base58`（类型）
+
+```cpp
+class Base58 final {
+```
+
+Base58 编解码器。
+
+#### `Base58::DefaultAlphabet`（方法）
+
+```cpp
+static StringView DefaultAlphabet()
+```
+
+默认 Bitcoin 字母表。
+
+- 返回：58 字符字母表视图。
+#### `Base58::Encode`（方法）
+
+```cpp
+static String Encode(const void* data, SizeType length, StringView alphabet = DefaultAlphabet())
+```
+
+编码字节序列。
+
+- 参数 `data`：数据指针。
+- 参数 `length`：字节数。
+- 参数 `alphabet`：58 字符字母表。
+- 返回：Base58 文本；字母表非法时返回空串。
+#### `Base58::Encode`（方法）
+
+```cpp
+static String Encode(StringView text, StringView alphabet = DefaultAlphabet())
+```
+
+编码字符串的 UTF-8 字节。
+
+- 参数 `text`：输入文本。
+- 参数 `alphabet`：字母表。
+- 返回：Base58 文本。
+#### `Base58::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<Byte>& output, StringView alphabet = DefaultAlphabet(), String* error = nullptr)
+```
+
+解码 Base58 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字节（成功时写入）。
+- 参数 `alphabet`：字母表。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Base58::DecodeText`（方法）
+
+```cpp
+static bool DecodeText(StringView text, String& output, StringView alphabet = DefaultAlphabet(), String* error = nullptr)
+```
+
+解码为文本字节。
+
+- 参数 `text`：Base58 文本。
+- 参数 `output`：输出文本。
+- 参数 `alphabet`：字母表。
 - 参数 `error`：失败原因（可选）。
 - 返回：成功返回 true。
 ## ASL/Formats/Bencode.h

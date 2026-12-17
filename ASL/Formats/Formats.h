@@ -72,6 +72,7 @@
 #include "Xspf.h"
 #include "Kml.h"
 #include "Lrc.h"
+#include "Base32.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### Base32 编码
+- 新增 `ASL/Formats/Base32.h`：RFC 4648 编解码、可选填充、无填充/小写/空白宽容解码、
+  二进制安全与尾随位校验；非法字符/填充/长度报错且不修改输出（Round641，40 checks）。
+
 ### LRC 歌词
 - 新增 `ASL/Formats/Lrc.h`：元数据标签（ti/ar/al/by/offset）、[mm:ss.xx|xxx] 多时间标签
   展开与无小数时间、规范写出；非法时间/偏移报错且不修改输出（Round640，31 checks）。
