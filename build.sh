@@ -1105,6 +1105,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Arff.h"
         # 第 654 批（VCD 波形转储）
         "ASL/Formats/Vcd.h"
+        # 第 655 批（NMEA 0183 语句）
+        "ASL/Formats/Nmea.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

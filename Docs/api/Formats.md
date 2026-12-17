@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 94 |
-| 类型 / 别名 | 300 |
-| 方法 / 函数 | 879 |
-| 字段 | 731 |
+| 头文件 | 95 |
+| 类型 / 别名 | 302 |
+| 方法 / 函数 | 883 |
+| 字段 | 735 |
 | 枚举值 | 192 |
-| 符号总数 | 2102 |
-| 已文档化 | 2102 |
+| 符号总数 | 2112 |
+| 已文档化 | 2112 |
 
 ## 头文件
 
@@ -62,6 +62,7 @@
 - `ASL/Formats/Netpbm.h`
 - `ASL/Formats/Netrc.h`
 - `ASL/Formats/Netstring.h`
+- `ASL/Formats/Nmea.h`
 - `ASL/Formats/Nrbf.h`
 - `ASL/Formats/Ntriples.h`
 - `ASL/Formats/ObjModel.h`
@@ -9181,6 +9182,100 @@ static bool ReadOne(StringView text, SizeType offset, Collections::List<Byte>& v
 - 参数 `next`：输出下一个 netstring 的偏移。
 - 参数 `error`：可选错误说明。
 - 返回：成功返回 true。
+## ASL/Formats/Nmea.h
+
+#### `NmeaSentence`（类型）
+
+```cpp
+struct NmeaSentence final {
+```
+
+单条 NMEA 0183 语句。
+
+#### `NmeaSentence::Talker`（字段）
+
+```cpp
+String Talker
+```
+
+-talker 标识（如 GP/GL/GN）。
+
+#### `NmeaSentence::Type`（字段）
+
+```cpp
+String Type
+```
+
+语句类型（如 GGA/RMC）。
+
+#### `NmeaSentence::Fields`（字段）
+
+```cpp
+Collections::List<String> Fields
+```
+
+逗号分隔字段；不包含 talker 与类型。
+
+#### `NmeaSentence::Checksum`（字段）
+
+```cpp
+UInt8 Checksum
+```
+
+原句校验和（0-255）。
+
+#### `Nmea`（类型）
+
+```cpp
+class Nmea final {
+```
+
+NMEA 语句解析与写出。
+
+#### `Nmea::ParseLine`（方法）
+
+```cpp
+static bool ParseLine(StringView line, NmeaSentence& output, String* error = nullptr)
+```
+
+解析单行 NMEA 语句。
+
+- 参数 `line`：输入行（可含首尾空白）。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Nmea::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<NmeaSentence>& output, String* error = nullptr)
+```
+
+解析多行 NMEA 文本；空行与非 $ 开头的行忽略。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：语句列表（成功时写入。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Nmea::Write`（方法）
+
+```cpp
+static String Write(const NmeaSentence& sentence)
+```
+
+写出单条 NMEA 语句（不含行尾）。
+
+- 参数 `sentence`：语句。
+- 返回：NMEA 文本；头部非法时返回空串。
+#### `Nmea::WriteAll`（方法）
+
+```cpp
+static String WriteAll(const Collections::List<NmeaSentence>& sentences)
+```
+
+写出多条 NMEA 语句，每行以 CRLF 结束。
+
+- 参数 `sentences`：语句列表。
+- 返回：NMEA 文本；任一句非法时返回空串。
 ## ASL/Formats/Nrbf.h
 
 #### `RecordType`（类型）

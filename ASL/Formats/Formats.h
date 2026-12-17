@@ -106,3 +106,4 @@
 #include "MatroskaInfo.h"
 #include "Arff.h"
 #include "Vcd.h"
+#include "Nmea.h"

@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### NMEA 0183 语句
+- 新增 ASL/Formats/Nmea.h：语句头、字段拆分、XOR 校验和、CRLF 多行与写出往返；\n  前缀/校验和/头部错误不修改输出（Round655，40 checks）。
+
 ### VCD 波形转储
 - 新增 `ASL/Formats/Vcd.h`：$date/$version/$timescale/$scope/$var 声明、标量与向量变化、
   时间戳与写出往返；未终止声明/非法位宽/错误变化报错且不修改输出（Round654，57 checks）。
