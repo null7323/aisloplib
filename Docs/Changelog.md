@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Newick 系统发育树
+- 新增 ASL/Formats/Newick.h：嵌套子树、枝长、单引号标签与规范写出；\n  缺分号/非法枝长/括号错误报错且不修改输出（Round677，27 checks）。
+
 ### fstab 挂载表
 - 新增 ASL/Formats/Fstab.h：6 列解析、注释、CRLF、默认选项写出与字段校验；\n  字段数/数值非法报错且不修改输出（Round676，28 checks）。
 

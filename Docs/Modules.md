@@ -23,7 +23,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Drawing` | 23 | 颜色、几何、渐变、位图与字体度量 |
 | `ASL/Dynamic` | 3 | 动态调用与运行时派发 |
 | `ASL/Emulation` | 32 | x86/ARM/CHIP-8/WASM 等指令解释与反汇编 |
-| `ASL/Formats` | 108 | JSON/XML/CSV/归档/条码/Markdown/PDF/SemVer/QR/种子/MIME/JSON5/JSONL/netrc/robots/HAR/CUE/Mbox/yEnc/uuencode/QIF/GEDCOM/EDIFACT/GeoJSON/GPX/OPML/XBEL/pcapng/netstring/VDF/N-Triples/WKT/JUnit/SARIF/PLS/XSPF/KML/LRC/Base32/Base58/Base85/IntelHex/S-record/PLY/MTL/S-expression/HL7/Netpbm/syslog/Base91/ARFF/VCD /NMEA 0183 语句 /Apple ICNS 图标容器 /HLS M3U8 播放列表 /CPIO newc 归档 /Unix ar 归档 /FASTQ 测序 reads /FASTA 生物序列 /BibTeX 文献库 /WARC 网络归档 /DNS zone 文件 /XDG Desktop Entry /systemd unit 配置 /Nginx 配置 /SGF 棋谱树 /PGN 棋谱 /EDN 数据格式 /OpenSSH 配置 /Git 配置 /crontab 计划任务 /VMware VMX 配置 /hosts 主机映射 /fstab 挂载表 等格式读写 |
+| `ASL/Formats` | 109 | JSON/XML/CSV/归档/条码/Markdown/PDF/SemVer/QR/种子/MIME/JSON5/JSONL/netrc/robots/HAR/CUE/Mbox/yEnc/uuencode/QIF/GEDCOM/EDIFACT/GeoJSON/GPX/OPML/XBEL/pcapng/netstring/VDF/N-Triples/WKT/JUnit/SARIF/PLS/XSPF/KML/LRC/Base32/Base58/Base85/IntelHex/S-record/PLY/MTL/S-expression/HL7/Netpbm/syslog/Base91/ARFF/VCD /NMEA 0183 语句 /Apple ICNS 图标容器 /HLS M3U8 播放列表 /CPIO newc 归档 /Unix ar 归档 /FASTQ 测序 reads /FASTA 生物序列 /BibTeX 文献库 /WARC 网络归档 /DNS zone 文件 /XDG Desktop Entry /systemd unit 配置 /Nginx 配置 /SGF 棋谱树 /PGN 棋谱 /EDN 数据格式 /OpenSSH 配置 /Git 配置 /crontab 计划任务 /VMware VMX 配置 /hosts 主机映射 /fstab 挂载表 /Newick 系统发育树 等格式读写 |
 | `ASL/Geometry` | 6 | 二维/三维几何与碰撞 |
 | `ASL/Globalization` | 17 | 区域、文化、日期格式与本地化 |
 | `ASL/Graphics` | 64 | D3D11/12、OpenGL、Vulkan、Metal 后端与资源管理 |

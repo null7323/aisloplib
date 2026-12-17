@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 116 |
-| 类型 / 别名 | 373 |
-| 方法 / 函数 | 925 |
-| 字段 | 857 |
+| 头文件 | 117 |
+| 类型 / 别名 | 375 |
+| 方法 / 函数 | 927 |
+| 字段 | 861 |
 | 枚举值 | 202 |
-| 符号总数 | 2357 |
-| 已文档化 | 2357 |
+| 符号总数 | 2365 |
+| 已文档化 | 2365 |
 
 ## 头文件
 
@@ -76,6 +76,7 @@
 - `ASL/Formats/Netpbm.h`
 - `ASL/Formats/Netrc.h`
 - `ASL/Formats/Netstring.h`
+- `ASL/Formats/Newick.h`
 - `ASL/Formats/NginxConfig.h`
 - `ASL/Formats/Nmea.h`
 - `ASL/Formats/Nrbf.h`
@@ -10652,6 +10653,78 @@ static bool ReadOne(StringView text, SizeType offset, Collections::List<Byte>& v
 - 参数 `next`：输出下一个 netstring 的偏移。
 - 参数 `error`：可选错误说明。
 - 返回：成功返回 true。
+## ASL/Formats/Newick.h
+
+#### `NewickNode`（类型）
+
+```cpp
+struct NewickNode final {
+```
+
+Newick 树节点。
+
+#### `NewickNode::Name`（字段）
+
+```cpp
+String Name
+```
+
+叶或内部节点标签；可空。
+
+#### `NewickNode::Length`（字段）
+
+```cpp
+double Length = 0.0
+```
+
+到父节点的枝长；HasLength 为 false 时忽略。
+
+#### `NewickNode::HasLength`（字段）
+
+```cpp
+bool HasLength = false
+```
+
+是否存在枝长。
+
+#### `NewickNode::Children`（字段）
+
+```cpp
+Collections::List<NewickNode> Children
+```
+
+子节点列表。
+
+#### `Newick`（类型）
+
+```cpp
+class Newick final {
+```
+
+Newick 解析与写出。
+
+#### `Newick::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, NewickNode& output, String* error = nullptr)
+```
+
+解析 Newick 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：根节点（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Newick::Write`（方法）
+
+```cpp
+static String Write(const NewickNode& root)
+```
+
+写出 Newick 文本（含结尾分号）。
+
+- 参数 `root`：根节点。
+- 返回：Newick 文本；节点非法时返回空串。
 ## ASL/Formats/NginxConfig.h
 
 #### `NginxConfigNode`（类型）

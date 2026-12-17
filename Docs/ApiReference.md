@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 1527 |
-| 符号总数 | 43904 |
-| 已文档化 | 43904 |
+| 头文件 | 1528 |
+| 符号总数 | 43912 |
+| 已文档化 | 43912 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -37,7 +37,7 @@
 | [Dynamic](api-Dynamic.md) | 3 | 11 | 76 | 1 | 95 | 100.00% |
 | [Emulation](api-Emulation.md) | 32 | 96 | 435 | 277 | 1037 | 100.00% |
 | [Extension.h](api-Extension.h.md) | 1 | 0 | 0 | 0 | 0 | 100.00% |
-| [Formats](api-Formats.md) | 116 | 373 | 925 | 857 | 2357 | 100.00% |
+| [Formats](api-Formats.md) | 117 | 375 | 927 | 861 | 2365 | 100.00% |
 | [Geometry](api-Geometry.md) | 6 | 14 | 37 | 23 | 74 | 100.00% |
 | [Globalization](api-Globalization.md) | 17 | 42 | 196 | 105 | 375 | 100.00% |
 | [Graphics](api-Graphics.md) | 64 | 543 | 1757 | 1080 | 3568 | 100.00% |
