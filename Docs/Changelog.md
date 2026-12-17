@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Makefile
+- 新增 ASL/Formats/Makefile.h：变量赋值、目标/依赖、Tab 配方与续行解析写出；\n  无目标配方/空变量名报错且不修改输出（Round697，22 checks）。
+
 ### .gitignore 规则
 - 新增 ASL/Formats/GitIgnore.h：glob/否定/目录限定/转义、后序优先路径匹配与写出；\n  空规则报错且不修改输出（Round696，26 checks）。
 

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 136 |
-| 类型 / 别名 | 437 |
-| 方法 / 函数 | 966 |
-| 字段 | 982 |
+| 头文件 | 137 |
+| 类型 / 别名 | 441 |
+| 方法 / 函数 | 968 |
+| 字段 | 990 |
 | 枚举值 | 202 |
-| 符号总数 | 2587 |
-| 已文档化 | 2587 |
+| 符号总数 | 2601 |
+| 已文档化 | 2601 |
 
 ## 头文件
 
@@ -77,6 +77,7 @@
 - `ASL/Formats/Lrc.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/M3u8.h`
+- `ASL/Formats/Makefile.h`
 - `ASL/Formats/Markdown.h`
 - `ASL/Formats/MatroskaInfo.h`
 - `ASL/Formats/Mbox.h`
@@ -10158,6 +10159,126 @@ static String Write(const M3u8Playlist& playlist)
 
 - 参数 `playlist`：播放列表。
 - 返回：M3U8 文本；URI 缺失或主/媒体列表混用时返回空串。
+## ASL/Formats/Makefile.h
+
+#### `MakeVariable`（类型）
+
+```cpp
+struct MakeVariable final {
+```
+
+Makefile 变量赋值。
+
+#### `MakeVariable::Name`（字段）
+
+```cpp
+String Name
+```
+
+变量名。
+
+#### `MakeVariable::Operator`（字段）
+
+```cpp
+String Operator
+```
+
+赋值运算符（=、:=、?=、+=）。
+
+#### `MakeVariable::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本。
+
+#### `MakeRule`（类型）
+
+```cpp
+struct MakeRule final {
+```
+
+Makefile 规则。
+
+#### `MakeRule::Target`（字段）
+
+```cpp
+String Target
+```
+
+目标名。
+
+#### `MakeRule::Prerequisites`（字段）
+
+```cpp
+Collections::List<String> Prerequisites
+```
+
+依赖列表。
+
+#### `MakeRule::Recipe`（字段）
+
+```cpp
+Collections::List<String> Recipe
+```
+
+Tab 起始的配方行（保留前导 Tab）。
+
+#### `MakeDocument`（类型）
+
+```cpp
+struct MakeDocument final {
+```
+
+Makefile 文档。
+
+#### `MakeDocument::Variables`（字段）
+
+```cpp
+Collections::List<MakeVariable> Variables
+```
+
+变量赋值列表。
+
+#### `MakeDocument::Rules`（字段）
+
+```cpp
+Collections::List<MakeRule> Rules
+```
+
+规则列表。
+
+#### `Makefile`（类型）
+
+```cpp
+class Makefile final {
+```
+
+Makefile 解析与写出。
+
+#### `Makefile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, MakeDocument& output, String* error = nullptr)
+```
+
+解析 Makefile 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Makefile::Write`（方法）
+
+```cpp
+static String Write(const MakeDocument& document)
+```
+
+写出 Makefile 文本。
+
+- 参数 `document`：Makefile 文档。
+- 返回：Makefile 文本；条目非法时返回空串。
 ## ASL/Formats/Markdown.h
 
 #### `MarkdownOptions`（类型）
