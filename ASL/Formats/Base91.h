@@ -37,7 +37,6 @@ namespace ASL::Formats
             const StringView alphabet = Alphabet();
             const unsigned char* bytes = static_cast<const unsigned char*>(data);
             String out;
-            unsigned int bits = 0;
             int bitCount = 0;
             int accumulator = 0;
             for (SizeType i = 0; i < length && bytes != nullptr; ++i)
@@ -70,7 +69,6 @@ namespace ASL::Formats
                     out.PushBack(alphabet[accumulator / 91]);
                 }
             }
-            (void)bits;
             return out;
         }
 

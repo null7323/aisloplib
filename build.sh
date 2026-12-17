@@ -1004,6 +1004,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Sexpr.h"
         "ASL/Formats/Hl7.h"
         "ASL/Formats/Netpbm.h"
+        "ASL/Formats/Syslog.h"
         "ASL/Compression/Lzf.h"
         "ASL/Cryptography/Pem.h"
         "ASL/Gui/GuiKanbanBoard.h"

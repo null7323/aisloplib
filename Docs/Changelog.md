@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### RFC 5424 syslog
+- 新增 `ASL/Formats/Syslog.h`：PRI/版本/头部字段/结构化数据/消息解析与写出、NILVALUE、
+  转义与多 SD 元素；优先级/版本/字段空白/未闭合 SD 报错且不修改输出（Round651，37 checks）。
+
 ### Netpbm P1-P6 图像
 - 新增 `ASL/Formats/Netpbm.h`：PBM/PGM/PPM 的 ASCII 与二进制解析/写出、注释与位打包、
   像素范围与截断/尾随数据校验；失败不修改输出（Round650，42 checks）。
