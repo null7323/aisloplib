@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Nginx 配置
+- 新增 ASL/Formats/NginxConfig.h：指令/嵌套块、注释与引号参数、规范缩进写出；\n  未闭合块/缺失分号/空指令报错且不修改输出（Round667，36 checks）。
+
 ### systemd unit 配置
 - 新增 ASL/Formats/SystemdUnit.h：section、键值、反斜杠续行、引号与转义；\n  注释/CRLF/重复键/悬空续行校验且不修改输出（Round666，36 checks）。
 

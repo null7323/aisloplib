@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 106 |
-| 类型 / 别名 | 339 |
-| 方法 / 函数 | 905 |
-| 字段 | 803 |
+| 头文件 | 107 |
+| 类型 / 别名 | 342 |
+| 方法 / 函数 | 907 |
+| 字段 | 808 |
 | 枚举值 | 192 |
-| 符号总数 | 2239 |
-| 已文档化 | 2239 |
+| 符号总数 | 2249 |
+| 已文档化 | 2249 |
 
 ## 头文件
 
@@ -71,6 +71,7 @@
 - `ASL/Formats/Netpbm.h`
 - `ASL/Formats/Netrc.h`
 - `ASL/Formats/Netstring.h`
+- `ASL/Formats/NginxConfig.h`
 - `ASL/Formats/Nmea.h`
 - `ASL/Formats/Nrbf.h`
 - `ASL/Formats/Ntriples.h`
@@ -10106,6 +10107,94 @@ static bool ReadOne(StringView text, SizeType offset, Collections::List<Byte>& v
 - 参数 `next`：输出下一个 netstring 的偏移。
 - 参数 `error`：可选错误说明。
 - 返回：成功返回 true。
+## ASL/Formats/NginxConfig.h
+
+#### `NginxConfigNode`（类型）
+
+```cpp
+struct NginxConfigNode final {
+```
+
+Nginx 配置节点。
+
+#### `NginxConfigNode::Name`（字段）
+
+```cpp
+String Name
+```
+
+指令名或块名。
+
+#### `NginxConfigNode::Args`（字段）
+
+```cpp
+Collections::List<String> Args
+```
+
+参数列表；块无参数时为空。
+
+#### `NginxConfigNode::Children`（字段）
+
+```cpp
+Collections::List<NginxConfigNode> Children
+```
+
+子块节点；叶子节点为空。
+
+#### `NginxConfigNode::Block`（字段）
+
+```cpp
+bool Block = false
+```
+
+是否为花括号块。
+
+#### `NginxConfigDocument`（类型）
+
+```cpp
+struct NginxConfigDocument final {
+```
+
+Nginx 配置文档。
+
+#### `NginxConfigDocument::Nodes`（字段）
+
+```cpp
+Collections::List<NginxConfigNode> Nodes
+```
+
+顶层指令与块。
+
+#### `NginxConfig`（类型）
+
+```cpp
+class NginxConfig final {
+```
+
+Nginx 配置解析与写出。
+
+#### `NginxConfig::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, NginxConfigDocument& output, String* error = nullptr)
+```
+
+解析 Nginx 配置文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `NginxConfig::Write`（方法）
+
+```cpp
+static String Write(const NginxConfigDocument& document)
+```
+
+写出 Nginx 配置文本。
+
+- 参数 `document`：配置文档。
+- 返回：配置文本；非法节点时返回空串。
 ## ASL/Formats/Nmea.h
 
 #### `NmeaSentence`（类型）

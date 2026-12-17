@@ -1129,6 +1129,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/DesktopEntry.h"
         # 第 666 批（systemd unit 配置）
         "ASL/Formats/SystemdUnit.h"
+        # 第 667 批（Nginx 配置）
+        "ASL/Formats/NginxConfig.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

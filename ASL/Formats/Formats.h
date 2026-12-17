@@ -118,3 +118,4 @@
 #include "DnsZone.h"
 #include "DesktopEntry.h"
 #include "SystemdUnit.h"
+#include "NginxConfig.h"
