@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### BibTeX 文献库
+- 新增 ASL/Formats/Bibtex.h：条目/字段、嵌套括号、引号与数字值、@string 宏展开；\n  注释忽略与未闭合/缺失分隔符错误不改输出（Round662，40 checks）。
+
 ### FASTA 生物序列
 - 新增 ASL/Formats/Fasta.h：多行序列拼接、注释忽略、60 列折行与写出往返；\n  无效字符/缺失头部/空记录报错且不修改输出（Round661，34 checks）。
 

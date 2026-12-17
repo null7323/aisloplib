@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 101 |
-| 类型 / 别名 | 321 |
-| 方法 / 函数 | 895 |
-| 字段 | 773 |
+| 头文件 | 102 |
+| 类型 / 别名 | 325 |
+| 方法 / 函数 | 897 |
+| 字段 | 780 |
 | 枚举值 | 192 |
-| 符号总数 | 2181 |
-| 已文档化 | 2181 |
+| 符号总数 | 2194 |
+| 已文档化 | 2194 |
 
 ## 头文件
 
@@ -26,6 +26,7 @@
 - `ASL/Formats/Base85.h`
 - `ASL/Formats/Base91.h`
 - `ASL/Formats/Bencode.h`
+- `ASL/Formats/Bibtex.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
 - `ASL/Formats/Cpio.h`
@@ -1571,6 +1572,118 @@ static bool Decode(StringView text, BencodeValue& value)
 - 参数 `text`：Bencode 文本。
 - 参数 `value`：输出值树。
 - 返回：成功返回 true。
+## ASL/Formats/Bibtex.h
+
+#### `BibtexField`（类型）
+
+```cpp
+struct BibtexField final {
+```
+
+BibTeX 字段。
+
+#### `BibtexField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名（小写）。
+
+#### `BibtexField::Value`（字段）
+
+```cpp
+String Value
+```
+
+字段值；宏引用已在解析时展开。
+
+#### `BibtexEntry`（类型）
+
+```cpp
+struct BibtexEntry final {
+```
+
+BibTeX 文献条目。
+
+#### `BibtexEntry::Type`（字段）
+
+```cpp
+String Type
+```
+
+条目类型（小写，如 article）。
+
+#### `BibtexEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+引用键。
+
+#### `BibtexEntry::Fields`（字段）
+
+```cpp
+Collections::List<BibtexField> Fields
+```
+
+字段列表。
+
+#### `BibtexDocument`（类型）
+
+```cpp
+struct BibtexDocument final {
+```
+
+BibTeX 文档。
+
+#### `BibtexDocument::Entries`（字段）
+
+```cpp
+Collections::List<BibtexEntry> Entries
+```
+
+文献条目列表。
+
+#### `BibtexDocument::Strings`（字段）
+
+```cpp
+Collections::List<BibtexField> Strings
+```
+
+@string 宏定义（名称小写）。
+
+#### `Bibtex`（类型）
+
+```cpp
+class Bibtex final {
+```
+
+BibTeX 解析与写出。
+
+#### `Bibtex::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, BibtexDocument& output, String* error = nullptr)
+```
+
+解析 BibTeX 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Bibtex::Write`（方法）
+
+```cpp
+static String Write(const BibtexDocument& document)
+```
+
+写出 BibTeX 文本。
+
+- 参数 `document`：BibTeX 文档。
+- 返回：BibTeX 文本；条目非法时返回空串。
 ## ASL/Formats/Bson.h
 
 #### `BsonObjectId`（类型）

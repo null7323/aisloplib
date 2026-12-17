@@ -1119,6 +1119,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Fastq.h"
         # 第 661 批（FASTA 生物序列）
         "ASL/Formats/Fasta.h"
+        # 第 662 批（BibTeX 文献库）
+        "ASL/Formats/Bibtex.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

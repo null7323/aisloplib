@@ -113,3 +113,4 @@
 #include "ArArchive.h"
 #include "Fastq.h"
 #include "Fasta.h"
+#include "Bibtex.h"
