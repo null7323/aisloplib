@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 99 |
-| 类型 / 别名 | 315 |
-| 方法 / 函数 | 891 |
-| 字段 | 765 |
+| 头文件 | 100 |
+| 类型 / 别名 | 318 |
+| 方法 / 函数 | 893 |
+| 字段 | 770 |
 | 枚举值 | 192 |
-| 符号总数 | 2163 |
-| 已文档化 | 2163 |
+| 符号总数 | 2173 |
+| 已文档化 | 2173 |
 
 ## 头文件
 
@@ -36,6 +36,7 @@
 - `ASL/Formats/Edifact.h`
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EnvFile.h`
+- `ASL/Formats/Fastq.h`
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
 - `ASL/Formats/Gedcom.h`
@@ -4006,6 +4007,94 @@ void Clear() noexcept
 
 清空文档。
 
+## ASL/Formats/Fastq.h
+
+#### `FastqRecord`（类型）
+
+```cpp
+struct FastqRecord final {
+```
+
+FASTQ read 记录。
+
+#### `FastqRecord::Header`（字段）
+
+```cpp
+String Header
+```
+
+@ 之后的标题文本。
+
+#### `FastqRecord::Sequence`（字段）
+
+```cpp
+String Sequence
+```
+
+碱基序列。
+
+#### `FastqRecord::PlusExtra`（字段）
+
+```cpp
+String PlusExtra
+```
+
++ 行上的可选附加说明。
+
+#### `FastqRecord::Quality`（字段）
+
+```cpp
+String Quality
+```
+
+质量字符串；长度须与 Sequence 相同。
+
+#### `FastqFile`（类型）
+
+```cpp
+struct FastqFile final {
+```
+
+FASTQ 文件。
+
+#### `FastqFile::Records`（字段）
+
+```cpp
+Collections::List<FastqRecord> Records
+```
+
+read 记录列表。
+
+#### `Fastq`（类型）
+
+```cpp
+class Fastq final {
+```
+
+FASTQ 解析与写出。
+
+#### `Fastq::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, FastqFile& output, String* error = nullptr)
+```
+
+解析 FASTQ 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Fastq::Write`（方法）
+
+```cpp
+static String Write(const FastqFile& file)
+```
+
+写出 FASTQ 文本。
+
+- 参数 `file`：FASTQ 文件。
+- 返回：FASTQ 文本；记录非法时返回空串。
 ## ASL/Formats/FlacMetadata.h
 
 #### `FlacStreamInfo`（类型）

@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### FASTQ 测序 reads
+- 新增 ASL/Formats/Fastq.h：四行记录、多行序列/质量拼接、CRLF 与写出往返；\n  质量长度/缺失分隔符/空记录报错且不修改输出（Round660，36 checks）。
+
 ### Unix ar 归档
 - 新增 ASL/Formats/ArArchive.h：60 字节成员头、十进制元数据、偶数填充与短文件名；\n  非法魔数/字段/填充报错且不修改输出（Round659，42 checks）。
 

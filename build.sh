@@ -1115,6 +1115,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Cpio.h"
         # 第 659 批（Unix ar 归档）
         "ASL/Formats/ArArchive.h"
+        # 第 660 批（FASTQ 测序 reads）
+        "ASL/Formats/Fastq.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
