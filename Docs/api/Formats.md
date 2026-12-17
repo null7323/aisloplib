@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 77 |
-| 类型 / 别名 | 258 |
-| 方法 / 函数 | 827 |
-| 字段 | 637 |
+| 头文件 | 78 |
+| 类型 / 别名 | 261 |
+| 方法 / 函数 | 829 |
+| 字段 | 644 |
 | 枚举值 | 189 |
-| 符号总数 | 1911 |
-| 已文档化 | 1911 |
+| 符号总数 | 1923 |
+| 已文档化 | 1923 |
 
 ## 头文件
 
@@ -81,6 +81,7 @@
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/Wkt.h`
 - `ASL/Formats/Xbel.h`
+- `ASL/Formats/Xspf.h`
 - `ASL/Formats/YEnc.h`
 - `ASL/Formats/Yaml.h`
 - `Extension/Formats/Csv.h`
@@ -15666,6 +15667,110 @@ static String Write(const XbelDocument& document)
 
 - 参数 `document`：文档。
 - 返回：XBEL 文本。
+## ASL/Formats/Xspf.h
+
+#### `XspfTrack`（类型）
+
+```cpp
+struct XspfTrack final {
+```
+
+XSPF 曲目。
+
+#### `XspfTrack::Location`（字段）
+
+```cpp
+String Location
+```
+
+媒体位置 URI。
+
+#### `XspfTrack::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `XspfTrack::Creator`（字段）
+
+```cpp
+String Creator
+```
+
+创作者。
+
+#### `XspfTrack::DurationMs`（字段）
+
+```cpp
+Int32 DurationMs = -1
+```
+
+时长毫秒；-1 表示未提供。
+
+#### `XspfPlaylist`（类型）
+
+```cpp
+struct XspfPlaylist final {
+```
+
+XSPF 播放列表。
+
+#### `XspfPlaylist::Title`（字段）
+
+```cpp
+String Title
+```
+
+列表标题。
+
+#### `XspfPlaylist::Creator`（字段）
+
+```cpp
+String Creator
+```
+
+列表创作者。
+
+#### `XspfPlaylist::Tracks`（字段）
+
+```cpp
+Collections::List<XspfTrack> Tracks
+```
+
+曲目列表。
+
+#### `Xspf`（类型）
+
+```cpp
+class Xspf final {
+```
+
+XSPF 读写器。
+
+#### `Xspf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, XspfPlaylist& output, String* error = nullptr)
+```
+
+解析 XSPF 文档。
+
+- 参数 `text`：XML 文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Xspf::Write`（方法）
+
+```cpp
+static String Write(const XspfPlaylist& playlist)
+```
+
+写出 XSPF 文档。
+
+- 参数 `playlist`：播放列表。
+- 返回：XML 文本；曲目缺 location 或 duration 非法时返回空串。
 ## ASL/Formats/YEnc.h
 
 #### `YEncFileInfo`（类型）

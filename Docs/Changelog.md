@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### XSPF 播放列表
+- 新增 `ASL/Formats/Xspf.h`：playlist/trackList/track 的 location/title/creator/duration
+  解析，支持 XML 声明、注释、CDATA、命名空间前缀与实体解码；结构错误/非法时长/
+  缺 location 报错，失败不改输出（Round638，44 checks）。
+
 ### PLS 播放列表
 - 新增 `ASL/Formats/Pls.h`：`[playlist]` 解析（大小写不敏感、BOM/CRLF、注释）、
   `NumberOfEntries` 一致性校验、重复键与缺失 FileN 报错、规范写出；
