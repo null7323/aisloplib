@@ -233,7 +233,7 @@ namespace ASL::Formats
                 const StringView frac(value.Data() + dot + 1, value.Length() - dot - 1);
                 if (frac.IsEmpty() || frac.Length() > 3 || !IsAllDigits(frac)) { return false; }
                 Int32 raw = 0;
-                ParseInt(frac, raw);
+                (void)ParseInt(frac, raw);
                 if (frac.Length() == 2) { fraction = raw * 10; }
                 else if (frac.Length() == 1) { fraction = raw * 100; }
                 else { fraction = raw; }
