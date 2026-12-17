@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 87 |
-| 类型 / 别名 | 281 |
-| 方法 / 函数 | 858 |
-| 字段 | 687 |
-| 枚举值 | 189 |
-| 符号总数 | 2015 |
-| 已文档化 | 2015 |
+| 头文件 | 88 |
+| 类型 / 别名 | 284 |
+| 方法 / 函数 | 860 |
+| 字段 | 690 |
+| 枚举值 | 192 |
+| 符号总数 | 2026 |
+| 已文档化 | 2026 |
 
 ## 头文件
 
@@ -76,6 +76,7 @@
 - `ASL/Formats/Sarif.h`
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
+- `ASL/Formats/Sexpr.h`
 - `ASL/Formats/Srec.h`
 - `ASL/Formats/StlMesh.h`
 - `ASL/Formats/SubRip.h`
@@ -12945,6 +12946,102 @@ bool Satisfies(StringView range) const
 - 参数 `range`：范围；空串表示任意版本。
 - 返回：满足返回 true。
 - 说明：多个范围用 `||` 分隔；同一范围内用空格或逗号分隔多个条件。
+## ASL/Formats/Sexpr.h
+
+#### `SexprNode`（类型）
+
+```cpp
+struct SexprNode final {
+```
+
+S-expression 节点。
+
+#### `SexprNode::Kind`（类型）
+
+```cpp
+enum class Kind : UInt8 {
+```
+
+节点种类。
+
+#### `SexprNode::Symbol`（枚举值）
+
+```cpp
+Symbol = 0
+```
+
+符号或数字原子。
+
+#### `SexprNode::String`（枚举值）
+
+```cpp
+String = 1
+```
+
+字符串字面量（Text 为解码后的内容）。
+
+#### `SexprNode::List`（枚举值）
+
+```cpp
+List = 2
+```
+
+列表。
+
+#### `SexprNode::Type`（字段）
+
+```cpp
+Kind Type = Kind::Symbol
+```
+
+节点种类。
+
+#### `SexprNode::Text`（字段）
+
+```cpp
+String Text
+```
+
+原子/字符串文本；列表为空。
+
+#### `SexprNode::Items`（字段）
+
+```cpp
+Collections::List<SexprNode> Items
+```
+
+子节点（仅列表使用）。
+
+#### `Sexpr`（类型）
+
+```cpp
+class Sexpr final {
+```
+
+S-expression 读写器。
+
+#### `Sexpr::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<SexprNode>& output, String* error = nullptr)
+```
+
+解析文本为顶层节点列表。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：顶层节点列表（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Sexpr::Write`（方法）
+
+```cpp
+static String Write(const Collections::List<SexprNode>& roots)
+```
+
+写出节点列表。
+
+- 参数 `roots`：顶层节点。
+- 返回：文本；节点含非法原子时返回空串。
 ## ASL/Formats/Srec.h
 
 #### `SrecRecord`（类型）

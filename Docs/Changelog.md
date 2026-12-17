@@ -4,6 +4,10 @@
 
 ## 2026-12-17
 
+### PLY 网格
+- 新增 `ASL/Formats/PlyMesh.h`：PLY ASCII 顶点/面解析与写出、头部元素/属性声明、
+  注释忽略、索引越界与尾部多余内容校验；失败不修改输出（Round646，35 checks）。
+
 ### Motorola S-record
 - 新增 `ASL/Formats/Srec.h`：S0-S9 记录解析/写出、地址宽度表、校验和、地址越界与
   数据约束；非法前缀/类型/长度/校验和报错且不修改输出（Round645，32 checks）。

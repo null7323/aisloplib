@@ -77,6 +77,7 @@
 #include "Base85.h"
 #include "IntelHex.h"
 #include "Srec.h"
+#include "PlyMesh.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"
