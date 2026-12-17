@@ -1143,6 +1143,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/GitConfig.h"
         # 第 673 批（crontab 计划任务）
         "ASL/Formats/Crontab.h"
+        # 第 674 批（VMware VMX 配置）
+        "ASL/Formats/Vmx.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

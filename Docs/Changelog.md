@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### VMware VMX 配置
+- 新增 ASL/Formats/Vmx.h：键值、引号与转义、重复键、注释解析与规范写出；\n  缺等号/空键/未闭合引号报错且不修改输出（Round674，34 checks）。
+
 ### crontab 计划任务
 - 新增 ASL/Formats/Crontab.h：5 字段/特殊 @ 条目、引号命令、注释解析与写出；\n  字段缺失/非法时间域报错且不修改输出（Round673，32 checks）。
 

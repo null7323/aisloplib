@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 113 |
-| 类型 / 别名 | 364 |
-| 方法 / 函数 | 919 |
-| 字段 | 844 |
+| 头文件 | 114 |
+| 类型 / 别名 | 367 |
+| 方法 / 函数 | 921 |
+| 字段 | 847 |
 | 枚举值 | 202 |
-| 符号总数 | 2329 |
-| 已文档化 | 2329 |
+| 符号总数 | 2337 |
+| 已文档化 | 2337 |
 
 ## 头文件
 
@@ -112,6 +112,7 @@
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/Vcd.h`
 - `ASL/Formats/Vdf.h`
+- `ASL/Formats/Vmx.h`
 - `ASL/Formats/Warc.h`
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/Wkt.h`
@@ -18825,6 +18826,78 @@ static String Escape(StringView value)
 
 - 参数 `value`：原文。
 - 返回：转义文本。
+## ASL/Formats/Vmx.h
+
+#### `VmxEntry`（类型）
+
+```cpp
+struct VmxEntry final {
+```
+
+VMX 配置项。
+
+#### `VmxEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名。
+
+#### `VmxEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本（已反转义）。
+
+#### `VmxDocument`（类型）
+
+```cpp
+struct VmxDocument final {
+```
+
+VMX 配置文档。
+
+#### `VmxDocument::Entries`（字段）
+
+```cpp
+Collections::List<VmxEntry> Entries
+```
+
+配置项列表。
+
+#### `Vmx`（类型）
+
+```cpp
+class Vmx final {
+```
+
+VMX 解析与写出。
+
+#### `Vmx::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, VmxDocument& output, String* error = nullptr)
+```
+
+解析 VMX 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Vmx::Write`（方法）
+
+```cpp
+static String Write(const VmxDocument& document)
+```
+
+写出 VMX 文本。
+
+- 参数 `document`：VMX 配置。
+- 返回：VMX 文本；条目非法时返回空串。
 ## ASL/Formats/Warc.h
 
 #### `WarcHeader`（类型）

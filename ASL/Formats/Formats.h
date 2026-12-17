@@ -125,3 +125,4 @@
 #include "SshConfig.h"
 #include "GitConfig.h"
 #include "Crontab.h"
+#include "Vmx.h"
