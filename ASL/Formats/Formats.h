@@ -120,3 +120,4 @@
 #include "SystemdUnit.h"
 #include "NginxConfig.h"
 #include "Sgf.h"
+#include "Pgn.h"

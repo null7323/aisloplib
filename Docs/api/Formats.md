@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 108 |
-| 类型 / 别名 | 347 |
-| 方法 / 函数 | 909 |
-| 字段 | 814 |
+| 头文件 | 109 |
+| 类型 / 别名 | 351 |
+| 方法 / 函数 | 911 |
+| 字段 | 820 |
 | 枚举值 | 192 |
-| 符号总数 | 2262 |
-| 已文档化 | 2262 |
+| 符号总数 | 2274 |
+| 已文档化 | 2274 |
 
 ## 头文件
 
@@ -81,6 +81,7 @@
 - `ASL/Formats/Pcap.h`
 - `ASL/Formats/PcapNg.h`
 - `ASL/Formats/PdfWriter.h`
+- `ASL/Formats/Pgn.h`
 - `ASL/Formats/Pls.h`
 - `ASL/Formats/PlyMesh.h`
 - `ASL/Formats/PropertyList.h`
@@ -12304,6 +12305,110 @@ static String EscapeText(StringView text)
 
 - 参数 `text`：原始文本。
 - 返回：可直接放进 (...) 的字符串。
+## ASL/Formats/Pgn.h
+
+#### `PgnTag`（类型）
+
+```cpp
+struct PgnTag final {
+```
+
+PGN 标签对。
+
+#### `PgnTag::Name`（字段）
+
+```cpp
+String Name
+```
+
+标签名（如 Event、White）。
+
+#### `PgnTag::Value`（字段）
+
+```cpp
+String Value
+```
+
+标签值（已反转义）。
+
+#### `PgnToken`（类型）
+
+```cpp
+struct PgnToken final {
+```
+
+PGN 走法记号或注释。
+
+#### `PgnToken::Text`（字段）
+
+```cpp
+String Text
+```
+
+记号文本；注释时为花括号内文本。
+
+#### `PgnToken::Comment`（字段）
+
+```cpp
+bool Comment = false
+```
+
+是否为 {..} 注释。
+
+#### `PgnGame`（类型）
+
+```cpp
+struct PgnGame final {
+```
+
+PGN 对局。
+
+#### `PgnGame::Tags`（字段）
+
+```cpp
+Collections::List<PgnTag> Tags
+```
+
+标签对列表。
+
+#### `PgnGame::Moves`（字段）
+
+```cpp
+Collections::List<PgnToken> Moves
+```
+
+走法记号与注释列表（含结果记号）。
+
+#### `Pgn`（类型）
+
+```cpp
+class Pgn final {
+```
+
+PGN 解析与写出。
+
+#### `Pgn::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PgnGame& output, String* error = nullptr)
+```
+
+解析 PGN 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Pgn::Write`（方法）
+
+```cpp
+static String Write(const PgnGame& game)
+```
+
+写出 PGN 文本。
+
+- 参数 `game`：对局。
+- 返回：PGN 文本；标签或注释非法时返回空串。
 ## ASL/Formats/Pls.h
 
 #### `PlsEntry`（类型）
