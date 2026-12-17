@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 120 |
-| 类型 / 别名 | 384 |
-| 方法 / 函数 | 933 |
-| 字段 | 887 |
+| 头文件 | 121 |
+| 类型 / 别名 | 387 |
+| 方法 / 函数 | 935 |
+| 字段 | 890 |
 | 枚举值 | 202 |
-| 符号总数 | 2406 |
-| 已文档化 | 2406 |
+| 符号总数 | 2414 |
+| 已文档化 | 2414 |
 
 ## 头文件
 
@@ -96,6 +96,7 @@
 - `ASL/Formats/ProtobufWire.h`
 - `ASL/Formats/Qif.h`
 - `ASL/Formats/QrCode.h`
+- `ASL/Formats/ResolvConf.h`
 - `ASL/Formats/RobotsTxt.h`
 - `ASL/Formats/Sarif.h`
 - `ASL/Formats/Sdp.h`
@@ -14659,6 +14660,78 @@ static bool Encode(StringView text, QrEccLevel ecc, QrCode& out)
 - 参数 `ecc`：纠错等级。
 - 参数 `out`：输出结果。
 - 返回：成功返回 true（超长或空文本返回 false）。
+## ASL/Formats/ResolvConf.h
+
+#### `ResolvEntry`（类型）
+
+```cpp
+struct ResolvEntry final {
+```
+
+resolv.conf 指令条目。
+
+#### `ResolvEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+指令关键字（如 nameserver）。
+
+#### `ResolvEntry::Args`（字段）
+
+```cpp
+Collections::List<String> Args
+```
+
+参数列表。
+
+#### `ResolvDocument`（类型）
+
+```cpp
+struct ResolvDocument final {
+```
+
+resolv.conf 文档。
+
+#### `ResolvDocument::Entries`（字段）
+
+```cpp
+Collections::List<ResolvEntry> Entries
+```
+
+指令条目列表。
+
+#### `ResolvConf`（类型）
+
+```cpp
+class ResolvConf final {
+```
+
+resolv.conf 解析与写出。
+
+#### `ResolvConf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ResolvDocument& output, String* error = nullptr)
+```
+
+解析 resolv.conf 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `ResolvConf::Write`（方法）
+
+```cpp
+static String Write(const ResolvDocument& document)
+```
+
+写出 resolv.conf 文本。
+
+- 参数 `document`：配置文档。
+- 返回：配置文本；条目非法时返回空串。
 ## ASL/Formats/RobotsTxt.h
 
 #### `RobotsRule`（类型）

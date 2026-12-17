@@ -1157,6 +1157,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Vcf.h"
         # 第 680 批（GFF3 基因组注释）
         "ASL/Formats/Gff3.h"
+        # 第 681 批（resolv.conf 读写）
+        "ASL/Formats/ResolvConf.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

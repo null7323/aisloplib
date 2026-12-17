@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### resolv.conf 读写
+- 新增 ASL/Formats/ResolvConf.h：指令参数、注释、CRLF 与规范写出；\n  缺参数/非法条目报错且不修改输出（Round681，18 checks）。
+
 ### GFF3 基因组注释
 - 新增 ASL/Formats/Gff3.h：元信息、9 列特征、坐标/链/相位校验与写出往返；\n  非法版本/列数/坐标报错且不修改输出（Round680，26 checks）。
 

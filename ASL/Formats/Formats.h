@@ -132,3 +132,4 @@
 #include "Clustal.h"
 #include "Vcf.h"
 #include "Gff3.h"
+#include "ResolvConf.h"
