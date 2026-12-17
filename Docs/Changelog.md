@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### Apache HTTP 配置
+- 新增 ASL/Formats/ApacheConfig.h：全局指令、单层 Section 块、引号参数与规范缩进写出；\n  未闭合/错配/嵌套标签报错且不修改输出（Round693，22 checks）。
+
 ### logrotate 配置
 - 新增 ASL/Formats/LogrotateConf.h：全局指令、路径块、内联块、注释与缩进写出；\n  缺花括号/空路径/缺参数报错且不修改输出（Round692，22 checks）。
 

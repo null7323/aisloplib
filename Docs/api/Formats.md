@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 132 |
-| 类型 / 别名 | 424 |
-| 方法 / 函数 | 957 |
-| 字段 | 961 |
+| 头文件 | 133 |
+| 类型 / 别名 | 428 |
+| 方法 / 函数 | 959 |
+| 字段 | 968 |
 | 枚举值 | 202 |
-| 符号总数 | 2544 |
-| 已文档化 | 2544 |
+| 符号总数 | 2557 |
+| 已文档化 | 2557 |
 
 ## 头文件
 
 - `ASL/Formats/Aiff.h`
+- `ASL/Formats/ApacheConfig.h`
 - `ASL/Formats/ApeTag.h`
 - `ASL/Formats/ArArchive.h`
 - `ASL/Formats/Arff.h`
@@ -246,6 +247,118 @@ static bool Write(const AiffDocument& document, Collections::List<Byte>& output,
 - 参数 `output`：输出字节（成功时写入）。
 - 参数 `error`：失败原因（可选）。
 - 返回：写出成功返回 true。
+## ASL/Formats/ApacheConfig.h
+
+#### `ApacheDirective`（类型）
+
+```cpp
+struct ApacheDirective final {
+```
+
+Apache 配置指令。
+
+#### `ApacheDirective::Key`（字段）
+
+```cpp
+String Key
+```
+
+指令名。
+
+#### `ApacheDirective::Value`（字段）
+
+```cpp
+String Value
+```
+
+参数原文；无参数时为空。
+
+#### `ApacheBlock`（类型）
+
+```cpp
+struct ApacheBlock final {
+```
+
+Apache 配置块（如 <Directory>）。
+
+#### `ApacheBlock::Tag`（字段）
+
+```cpp
+String Tag
+```
+
+块标签名。
+
+#### `ApacheBlock::Argument`（字段）
+
+```cpp
+String Argument
+```
+
+块参数（可空）。
+
+#### `ApacheBlock::Directives`（字段）
+
+```cpp
+Collections::List<ApacheDirective> Directives
+```
+
+块内指令列表。
+
+#### `ApacheConfigDocument`（类型）
+
+```cpp
+struct ApacheConfigDocument final {
+```
+
+Apache 配置文档。
+
+#### `ApacheConfigDocument::Global`（字段）
+
+```cpp
+Collections::List<ApacheDirective> Global
+```
+
+全局指令列表。
+
+#### `ApacheConfigDocument::Blocks`（字段）
+
+```cpp
+Collections::List<ApacheBlock> Blocks
+```
+
+块列表。
+
+#### `ApacheConfig`（类型）
+
+```cpp
+class ApacheConfig final {
+```
+
+Apache 配置解析与写出。
+
+#### `ApacheConfig::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ApacheConfigDocument& output, String* error = nullptr)
+```
+
+解析 Apache 配置文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `ApacheConfig::Write`（方法）
+
+```cpp
+static String Write(const ApacheConfigDocument& document)
+```
+
+写出 Apache 配置文本。
+
+- 参数 `document`：配置文档。
+- 返回：配置文本；非法块时返回空串。
 ## ASL/Formats/ApeTag.h
 
 #### `ApeItem`（类型）
