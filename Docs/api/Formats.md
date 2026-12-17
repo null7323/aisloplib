@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 110 |
-| 类型 / 别名 | 354 |
-| 方法 / 函数 | 913 |
-| 字段 | 823 |
+| 头文件 | 111 |
+| 类型 / 别名 | 358 |
+| 方法 / 函数 | 915 |
+| 字段 | 830 |
 | 枚举值 | 202 |
-| 符号总数 | 2292 |
-| 已文档化 | 2292 |
+| 符号总数 | 2305 |
+| 已文档化 | 2305 |
 
 ## 头文件
 
@@ -96,6 +96,7 @@
 - `ASL/Formats/Sexpr.h`
 - `ASL/Formats/Sgf.h`
 - `ASL/Formats/Srec.h`
+- `ASL/Formats/SshConfig.h`
 - `ASL/Formats/StlMesh.h`
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
@@ -14968,6 +14969,118 @@ static String Write(const Collections::List<SrecRecord>& records)
 
 - 参数 `records`：记录列表。
 - 返回：S-record 文本；记录非法时返回空串。
+## ASL/Formats/SshConfig.h
+
+#### `SshOption`（类型）
+
+```cpp
+struct SshOption final {
+```
+
+SSH 配置选项。
+
+#### `SshOption::Key`（字段）
+
+```cpp
+String Key
+```
+
+选项名（保留原始大小写）。
+
+#### `SshOption::Value`（字段）
+
+```cpp
+String Value
+```
+
+选项值（去除外层单/双引号）。
+
+#### `SshBlock`（类型）
+
+```cpp
+struct SshBlock final {
+```
+
+SSH Host 或 Match 条件块。
+
+#### `SshBlock::Kind`（字段）
+
+```cpp
+String Kind
+```
+
+块关键字，规范为 Host 或 Match。
+
+#### `SshBlock::Matcher`（字段）
+
+```cpp
+String Matcher
+```
+
+条件模式或表达式。
+
+#### `SshBlock::Options`（字段）
+
+```cpp
+Collections::List<SshOption> Options
+```
+
+块内选项列表。
+
+#### `SshConfigDocument`（类型）
+
+```cpp
+struct SshConfigDocument final {
+```
+
+SSH 配置文件。
+
+#### `SshConfigDocument::Global`（字段）
+
+```cpp
+Collections::List<SshOption> Global
+```
+
+全局选项列表（出现在首个条件块之前）。
+
+#### `SshConfigDocument::Blocks`（字段）
+
+```cpp
+Collections::List<SshBlock> Blocks
+```
+
+条件块列表。
+
+#### `SshConfig`（类型）
+
+```cpp
+class SshConfig final {
+```
+
+SSH 配置解析与写出。
+
+#### `SshConfig::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SshConfigDocument& output, String* error = nullptr)
+```
+
+解析 OpenSSH 配置文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `SshConfig::Write`（方法）
+
+```cpp
+static String Write(const SshConfigDocument& document)
+```
+
+写出 OpenSSH 配置文本。
+
+- 参数 `document`：配置文件。
+- 返回：配置文本；缺键或值非法时返回空串。
 ## ASL/Formats/StlMesh.h
 
 #### `StlTriangle`（类型）

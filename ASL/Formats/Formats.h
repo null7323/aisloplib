@@ -122,3 +122,4 @@
 #include "Sgf.h"
 #include "Pgn.h"
 #include "Edn.h"
+#include "SshConfig.h"

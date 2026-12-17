@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### OpenSSH 配置
+- 新增 ASL/Formats/SshConfig.h：全局项、Host/Match 块、引号值与 # 注释；\n  缺值/非法块写出报错且不修改输出（Round671，38 checks）。
+
 ### EDN 数据格式
 - 新增 ASL/Formats/Edn.h：标量/关键字/字符串转义、vector/list/map/set 嵌套解析；\n  注释与 #_ 丢弃、规范写出、未闭合/奇数映射/非法转义报错不改输出（Round670，40 checks）。
 
