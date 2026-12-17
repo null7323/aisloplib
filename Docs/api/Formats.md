@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 119 |
-| 类型 / 别名 | 381 |
-| 方法 / 函数 | 931 |
-| 字段 | 876 |
+| 头文件 | 120 |
+| 类型 / 别名 | 384 |
+| 方法 / 函数 | 933 |
+| 字段 | 887 |
 | 枚举值 | 202 |
-| 符号总数 | 2390 |
-| 已文档化 | 2390 |
+| 符号总数 | 2406 |
+| 已文档化 | 2406 |
 
 ## 头文件
 
@@ -49,6 +49,7 @@
 - `ASL/Formats/Fstab.h`
 - `ASL/Formats/Gedcom.h`
 - `ASL/Formats/GeoJson.h`
+- `ASL/Formats/Gff3.h`
 - `ASL/Formats/GitConfig.h`
 - `ASL/Formats/GlbFile.h`
 - `ASL/Formats/Gpx.h`
@@ -5598,6 +5599,142 @@ static bool ComputeBounds(const GeoDocument& document, double& minLongitude, dou
 - 参数 `maxLongitude`：输出最大经度。
 - 参数 `maxLatitude`：输出最大纬度。
 - 返回：至少有一个点返回 true。
+## ASL/Formats/Gff3.h
+
+#### `Gff3Feature`（类型）
+
+```cpp
+struct Gff3Feature final {
+```
+
+GFF3 特征行。
+
+#### `Gff3Feature::SeqId`（字段）
+
+```cpp
+String SeqId
+```
+
+序列标识（第 1 列）。
+
+#### `Gff3Feature::Source`（字段）
+
+```cpp
+String Source
+```
+
+来源（第 2 列）。
+
+#### `Gff3Feature::Type`（字段）
+
+```cpp
+String Type
+```
+
+特征类型（第 3 列）。
+
+#### `Gff3Feature::Start`（字段）
+
+```cpp
+UInt32 Start
+```
+
+起始坐标（1 起始）。
+
+#### `Gff3Feature::End`（字段）
+
+```cpp
+UInt32 End
+```
+
+结束坐标（含）。
+
+#### `Gff3Feature::Score`（字段）
+
+```cpp
+String Score
+```
+
+得分（. 或数值）。
+
+#### `Gff3Feature::Strand`（字段）
+
+```cpp
+String Strand
+```
+
+链方向（+、-、. 或 ?）。
+
+#### `Gff3Feature::Phase`（字段）
+
+```cpp
+String Phase
+```
+
+相位（0/1/2 或 .）。
+
+#### `Gff3Feature::Attributes`（字段）
+
+```cpp
+String Attributes
+```
+
+属性串（分号分隔 key=value）。
+
+#### `Gff3Document`（类型）
+
+```cpp
+struct Gff3Document final {
+```
+
+GFF3 文件。
+
+#### `Gff3Document::Meta`（字段）
+
+```cpp
+Collections::List<String> Meta
+```
+
+## 元信息行（含 ##）。
+
+#### `Gff3Document::Features`（字段）
+
+```cpp
+Collections::List<Gff3Feature> Features
+```
+
+特征列表。
+
+#### `Gff3`（类型）
+
+```cpp
+class Gff3 final {
+```
+
+GFF3 解析与写出。
+
+#### `Gff3::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Gff3Document& output, String* error = nullptr)
+```
+
+解析 GFF3 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Gff3::Write`（方法）
+
+```cpp
+static String Write(const Gff3Document& document)
+```
+
+写出 GFF3 文本。
+
+- 参数 `document`：GFF3 文件。
+- 返回：GFF3 文本；特征非法时返回空串。
 ## ASL/Formats/GitConfig.h
 
 #### `GitConfigEntry`（类型）

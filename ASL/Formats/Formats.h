@@ -131,3 +131,4 @@
 #include "Newick.h"
 #include "Clustal.h"
 #include "Vcf.h"
+#include "Gff3.h"
