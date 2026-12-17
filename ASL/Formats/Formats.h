@@ -66,6 +66,7 @@
 #include "Vdf.h"
 #include "Ntriples.h"
 #include "Wkt.h"
+#include "JUnitXml.h"
 #include "AvroBinary.h"
 #include "VCard.h"
 #include "SubRip.h"

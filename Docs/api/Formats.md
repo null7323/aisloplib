@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 74 |
-| 类型 / 别名 | 245 |
-| 方法 / 函数 | 811 |
-| 字段 | 607 |
-| 枚举值 | 185 |
-| 符号总数 | 1848 |
-| 已文档化 | 1848 |
+| 头文件 | 75 |
+| 类型 / 别名 | 250 |
+| 方法 / 函数 | 817 |
+| 字段 | 617 |
+| 枚举值 | 189 |
+| 符号总数 | 1873 |
+| 已文档化 | 1873 |
 
 ## 头文件
 
@@ -39,6 +39,7 @@
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Ini.h`
+- `ASL/Formats/JUnitXml.h`
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
 - `ASL/Formats/M3u.h`
@@ -6167,6 +6168,220 @@ void Clear() noexcept
 
 清空所有节与键。
 
+## ASL/Formats/JUnitXml.h
+
+#### `JUnitResult`（类型）
+
+```cpp
+enum class JUnitResult : UInt8 {
+```
+
+用例结果。
+
+#### `Passed`（枚举值）
+
+```cpp
+Passed = 0
+```
+
+通过。
+
+#### `Failure`（枚举值）
+
+```cpp
+Failure = 1
+```
+
+断言失败。
+
+#### `Error`（枚举值）
+
+```cpp
+Error = 2
+```
+
+执行错误。
+
+#### `Skipped`（枚举值）
+
+```cpp
+Skipped = 3
+```
+
+跳过。
+
+#### `JUnitCase`（类型）
+
+```cpp
+struct JUnitCase {
+```
+
+一个测试用例。
+
+#### `JUnitCase::ClassName`（字段）
+
+```cpp
+String ClassName
+```
+
+类名/分组名。
+
+#### `JUnitCase::Name`（字段）
+
+```cpp
+String Name
+```
+
+用例名。
+
+#### `JUnitCase::Time`（字段）
+
+```cpp
+String Time
+```
+
+耗时文本（原样保留，如 "0.123"）。
+
+#### `JUnitCase::Result`（字段）
+
+```cpp
+JUnitResult Result = JUnitResult::Passed
+```
+
+结果。
+
+#### `JUnitCase::Message`（字段）
+
+```cpp
+String Message
+```
+
+失败/错误消息（message 属性）。
+
+#### `JUnitCase::Detail`（字段）
+
+```cpp
+String Detail
+```
+
+失败/错误详情（元素正文）。
+
+#### `JUnitSuite`（类型）
+
+```cpp
+struct JUnitSuite {
+```
+
+一个测试套件。
+
+#### `JUnitSuite::Name`（字段）
+
+```cpp
+String Name
+```
+
+套件名。
+
+#### `JUnitSuite::Cases`（字段）
+
+```cpp
+Collections::List<JUnitCase> Cases
+```
+
+用例列表。
+
+#### `JUnitSuite::TestCount`（方法）
+
+```cpp
+Int32 TestCount() const
+```
+
+用例总数。
+
+- 返回：数量。
+#### `JUnitSuite::CountOf`（方法）
+
+```cpp
+Int32 CountOf(JUnitResult result) const
+```
+
+按结果统计数量。
+
+- 参数 `result`：结果类别。
+- 返回：数量。
+#### `JUnitReport`（类型）
+
+```cpp
+struct JUnitReport {
+```
+
+一份测试报告。
+
+#### `JUnitReport::Name`（字段）
+
+```cpp
+String Name
+```
+
+报告名（可空）。
+
+#### `JUnitReport::Suites`（字段）
+
+```cpp
+Collections::List<JUnitSuite> Suites
+```
+
+套件列表。
+
+#### `JUnitReport::TestCount`（方法）
+
+```cpp
+Int32 TestCount() const
+```
+
+全部用例数量。
+
+- 返回：数量。
+#### `JUnitReport::CountOf`（方法）
+
+```cpp
+Int32 CountOf(JUnitResult result) const
+```
+
+按结果统计全部用例。
+
+- 参数 `result`：结果类别。
+- 返回：数量。
+#### `JUnitXml`（类型）
+
+```cpp
+class JUnitXml final {
+```
+
+JUnit XML 编解码器。
+
+#### `JUnitXml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, JUnitReport& report, String* error = nullptr)
+```
+
+解析 JUnit XML。
+
+- 参数 `text`：输入文本。
+- 参数 `report`：输出报告；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `JUnitXml::Write`（方法）
+
+```cpp
+static String Write(const JUnitReport& report)
+```
+
+生成 JUnit XML（含 XML 声明与缩进）。
+
+- 参数 `report`：报告。
+- 返回：XML 文本。
 ## ASL/Formats/Json5.h
 
 #### `Json5Options`（类型）

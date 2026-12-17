@@ -4,6 +4,11 @@
 
 ## 2026-12-17
 
+### JUnit XML 测试报告
+- 新增 `ASL/Formats/JUnitXml.h`：testsuites/testsuite 两种根、通过/失败/错误/跳过
+  四态、message 与失败详情、计数推导与写出、单套件根兼容；XML 损坏或根元素不符
+  均报错且不修改输出（Round635，56 checks）。
+
 ### Wizard 步骤向导
 - 新增 `ASL/Gui/GuiWizard.h`：步骤列表（标题/描述/可前进标记）、前进后退与
   完成/取消回调、首末步边界、键盘（Left/PageUp、Right/PageDown/Enter、Escape）、
