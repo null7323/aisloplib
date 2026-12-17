@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### sitemap.xml 站点地图
+- 新增 ASL/Formats/SitemapXml.h：urlset/url、loc/lastmod/changefreq/priority、实体转义与写出；\n  缺 urlset/loc/未闭合标签报错且不修改输出（Round695，22 checks）。
+
 ### sudoers 配置
 - 新增 ASL/Formats/Sudoers.h：Defaults/授权规则、反斜杠续行、注释与写出；\n  非法规则/悬空续行报错且不修改输出（Round694，19 checks）。
 

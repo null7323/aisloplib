@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 134 |
-| 类型 / 别名 | 431 |
-| 方法 / 函数 | 961 |
-| 字段 | 971 |
+| 头文件 | 135 |
+| 类型 / 别名 | 434 |
+| 方法 / 函数 | 963 |
+| 字段 | 977 |
 | 枚举值 | 202 |
-| 符号总数 | 2565 |
-| 已文档化 | 2565 |
+| 符号总数 | 2576 |
+| 已文档化 | 2576 |
 
 ## 头文件
 
@@ -112,6 +112,7 @@
 - `ASL/Formats/Semver.h`
 - `ASL/Formats/Sexpr.h`
 - `ASL/Formats/Sgf.h`
+- `ASL/Formats/SitemapXml.h`
 - `ASL/Formats/Srec.h`
 - `ASL/Formats/SshConfig.h`
 - `ASL/Formats/StlMesh.h`
@@ -16634,6 +16635,102 @@ static String Write(const SgfCollection& collection)
 
 - 参数 `collection`：SGF 集合。
 - 返回：SGF 文本；结构非法时返回空串。
+## ASL/Formats/SitemapXml.h
+
+#### `SitemapUrl`（类型）
+
+```cpp
+struct SitemapUrl final {
+```
+
+站点地图 URL 条目。
+
+#### `SitemapUrl::Location`（字段）
+
+```cpp
+String Location
+```
+
+页面 URL（<loc>）。
+
+#### `SitemapUrl::LastMod`（字段）
+
+```cpp
+String LastMod
+```
+
+最后修改日期（可空）。
+
+#### `SitemapUrl::ChangeFreq`（字段）
+
+```cpp
+String ChangeFreq
+```
+
+更新频率（可空）。
+
+#### `SitemapUrl::Priority`（字段）
+
+```cpp
+String Priority
+```
+
+优先级（可空）。
+
+#### `SitemapDocument`（类型）
+
+```cpp
+struct SitemapDocument final {
+```
+
+站点地图文档。
+
+#### `SitemapDocument::Xmlns`（字段）
+
+```cpp
+String Xmlns
+```
+
+xmlns 属性（可空）。
+
+#### `SitemapDocument::Urls`（字段）
+
+```cpp
+Collections::List<SitemapUrl> Urls
+```
+
+URL 条目列表。
+
+#### `SitemapXml`（类型）
+
+```cpp
+class SitemapXml final {
+```
+
+sitemap.xml 解析与写出。
+
+#### `SitemapXml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SitemapDocument& output, String* error = nullptr)
+```
+
+解析站点地图文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `SitemapXml::Write`（方法）
+
+```cpp
+static String Write(const SitemapDocument& document)
+```
+
+写出 sitemap.xml 文本。
+
+- 参数 `document`：站点地图文档。
+- 返回：XML 文本；URL 非法时返回空串。
 ## ASL/Formats/Srec.h
 
 #### `SrecRecord`（类型）

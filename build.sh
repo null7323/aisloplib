@@ -1185,6 +1185,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/ApacheConfig.h"
         # 第 694 批（sudoers 配置）
         "ASL/Formats/Sudoers.h"
+        # 第 695 批（sitemap.xml 站点地图）
+        "ASL/Formats/SitemapXml.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -146,3 +146,4 @@
 #include "LogrotateConf.h"
 #include "ApacheConfig.h"
 #include "Sudoers.h"
+#include "SitemapXml.h"
