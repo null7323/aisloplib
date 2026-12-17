@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 73 |
-| 类型 / 别名 | 244 |
-| 方法 / 函数 | 809 |
+| 头文件 | 74 |
+| 类型 / 别名 | 245 |
+| 方法 / 函数 | 811 |
 | 字段 | 607 |
 | 枚举值 | 185 |
-| 符号总数 | 1845 |
-| 已文档化 | 1845 |
+| 符号总数 | 1848 |
+| 已文档化 | 1848 |
 
 ## 头文件
 
@@ -76,6 +76,7 @@
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/Vdf.h`
 - `ASL/Formats/WebVtt.h`
+- `ASL/Formats/Wkt.h`
 - `ASL/Formats/Xbel.h`
 - `ASL/Formats/YEnc.h`
 - `ASL/Formats/Yaml.h`
@@ -14886,6 +14887,38 @@ static std::string FormatTime(UInt64 milliseconds)
 
 - 参数 `milliseconds`：毫秒数。
 - 返回：时间文本。
+## ASL/Formats/Wkt.h
+
+#### `Wkt`（类型）
+
+```cpp
+class Wkt final {
+```
+
+WKT 编解码器。
+
+#### `Wkt::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GeoGeometry& geometry, String* error = nullptr)
+```
+
+解析 WKT 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `geometry`：输出几何；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Wkt::Write`（方法）
+
+```cpp
+static String Write(const GeoGeometry& geometry)
+```
+
+生成 WKT 文本。
+
+- 参数 `geometry`：几何。
+- 返回：WKT 文本；不支持的类型返回空串。
 ## ASL/Formats/Xbel.h
 
 #### `XbelNodeKind`（类型）

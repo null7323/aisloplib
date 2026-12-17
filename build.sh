@@ -987,6 +987,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Netstring.h"
         "ASL/Formats/Vdf.h"
         "ASL/Formats/Ntriples.h"
+        "ASL/Formats/Wkt.h"
         "ASL/Compression/Lzf.h"
         "ASL/Cryptography/Pem.h"
         "ASL/Gui/GuiKanbanBoard.h"

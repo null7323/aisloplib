@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="wkt-几何文本">WKT 几何文本</h3>
+<ul><li>新增 <code>ASL/Formats/Wkt.h</code>：7 种几何（复用 <code>GeoGeometry</code>）、Z/M/ZM 维度标记、</li></ul>
+<p><code>SRID=</code> 前缀、<code>EMPTY</code> 空几何、MULTIPOINT 两种写法、大小写不敏感类型名、 规范大写写出（%.15g）；缺括号/坐标维数不足/非数字/尾部多余等均报错且不修改输出 （Round633，90 checks）。</p>
 <h3 id="rdf-n-triples">RDF N-Triples</h3>
 <ul><li>新增 <code>ASL/Formats/Ntriples.h</code>：IRI / 空白节点 / 字面量（<code>@lang</code>、<code>^^&lt;datatype&gt;</code>）、</li></ul>
 <p><code>\"</code>/<code>\\</code>/<code>\n</code>/<code>\r</code>/<code>\t</code> 与 <code>\uXXXX</code>/<code>\UXXXXXXXX</code> 转义（含码点合法性）、 注释与空行忽略、带行号的错误、规范写出；失败不修改输出（Round632，65 checks）。</p>

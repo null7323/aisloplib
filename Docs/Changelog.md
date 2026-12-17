@@ -4,6 +4,12 @@
 
 ## 2026-12-17
 
+### WKT 几何文本
+- 新增 `ASL/Formats/Wkt.h`：7 种几何（复用 `GeoGeometry`）、Z/M/ZM 维度标记、
+  `SRID=` 前缀、`EMPTY` 空几何、MULTIPOINT 两种写法、大小写不敏感类型名、
+  规范大写写出（%.15g）；缺括号/坐标维数不足/非数字/尾部多余等均报错且不修改输出
+  （Round633，90 checks）。
+
 ### RDF N-Triples
 - 新增 `ASL/Formats/Ntriples.h`：IRI / 空白节点 / 字面量（`@lang`、`^^<datatype>`）、
   `\"`/`\\`/`\n`/`\r`/`\t` 与 `\uXXXX`/`\UXXXXXXXX` 转义（含码点合法性）、
