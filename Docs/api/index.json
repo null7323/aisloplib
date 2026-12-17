@@ -1,5 +1,5 @@
 {
-  "headers": 1500,
+  "headers": 1502,
   "modules": [
     {
       "module": "ASL.h",
@@ -223,12 +223,12 @@
     },
     {
       "module": "Formats",
-      "headers": 89,
-      "types": 287,
-      "methods": 864,
-      "fields": 693,
-      "symbols": 2036,
-      "documented": 2036,
+      "headers": 91,
+      "types": 291,
+      "methods": 870,
+      "fields": 707,
+      "symbols": 2060,
+      "documented": 2060,
       "undocumented": 0
     },
     {

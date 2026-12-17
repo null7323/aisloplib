@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 89 |
-| 类型 / 别名 | 287 |
-| 方法 / 函数 | 864 |
-| 字段 | 693 |
+| 头文件 | 91 |
+| 类型 / 别名 | 291 |
+| 方法 / 函数 | 870 |
+| 字段 | 707 |
 | 枚举值 | 192 |
-| 符号总数 | 2036 |
-| 已文档化 | 2036 |
+| 符号总数 | 2060 |
+| 已文档化 | 2060 |
 
 ## 头文件
 
@@ -57,6 +57,7 @@
 - `ASL/Formats/MidiFile.h`
 - `ASL/Formats/MimeMultipart.h`
 - `ASL/Formats/MtlMaterial.h`
+- `ASL/Formats/Netpbm.h`
 - `ASL/Formats/Netrc.h`
 - `ASL/Formats/Netstring.h`
 - `ASL/Formats/Nrbf.h`
@@ -82,6 +83,7 @@
 - `ASL/Formats/StlMesh.h`
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
+- `ASL/Formats/Syslog.h`
 - `ASL/Formats/Tar.h`
 - `ASL/Formats/ThriftBinary.h`
 - `ASL/Formats/Toml.h`
@@ -8709,6 +8711,97 @@ static String Write(const Collections::List<MtlMaterial>& materials)
 
 - 参数 `materials`：材质列表。
 - 返回：MTL 文本；空名称/重复名/非法不透明度返回空串。
+## ASL/Formats/Netpbm.h
+
+#### `NetpbmImage`（类型）
+
+```cpp
+struct NetpbmImage final {
+```
+
+Netpbm 图像。
+
+#### `NetpbmImage::Format`（字段）
+
+```cpp
+Int32 Format = 2
+```
+
+格式编号 1..6。
+
+#### `NetpbmImage::Width`（字段）
+
+```cpp
+Int32 Width
+```
+
+宽度（像素）。
+
+#### `NetpbmImage::Height`（字段）
+
+```cpp
+Int32 Height
+```
+
+高度（像素）。
+
+#### `NetpbmImage::MaxValue`（字段）
+
+```cpp
+Int32 MaxValue = 1
+```
+
+最大采样值（PBM 固定为 1；其它 1..255）。
+
+#### `NetpbmImage::Pixels`（字段）
+
+```cpp
+Collections::List<Byte> Pixels
+```
+
+像素字节（按行优先；位图为 0/1，灰度 1 字节，真彩 RGB 3 字节）。
+
+#### `Netpbm`（类型）
+
+```cpp
+class Netpbm final {
+```
+
+Netpbm P1-P6 读写器。
+
+#### `Netpbm::Parse`（方法）
+
+```cpp
+static bool Parse(StringView data, NetpbmImage& output, String* error = nullptr)
+```
+
+解析 Netpbm 文本/二进制。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Netpbm::WriteAscii`（方法）
+
+```cpp
+static String WriteAscii(const NetpbmImage& image)
+```
+
+写出 ASCII 形式（P1/P2/P3）。
+
+- 参数 `image`：图像。
+- 返回：文本；图像非法时返回空串。
+#### `Netpbm::WriteBinary`（方法）
+
+```cpp
+static String WriteBinary(const NetpbmImage& image)
+```
+
+写出二进制形式（P4/P5/P6）。
+
+- 参数 `image`：图像。
+- 返回：字节文本；图像非法时返回空串。
 ## ASL/Formats/Netrc.h
 
 #### `NetrcEntry`（类型）
@@ -13567,6 +13660,126 @@ static bool Field(const std::vector<std::string>& format, const std::vector<std:
 - 参数 `name`：字段名（大小写不敏感）。
 - 参数 `value`：输出值。
 - 返回：字段存在且下标有效时返回 true。
+## ASL/Formats/Syslog.h
+
+#### `SyslogMessage`（类型）
+
+```cpp
+struct SyslogMessage final {
+```
+
+解析后的 syslog 消息。
+
+#### `SyslogMessage::Facility`（字段）
+
+```cpp
+Int32 Facility = 1
+```
+
+设施码 0..23。
+
+#### `SyslogMessage::Severity`（字段）
+
+```cpp
+Int32 Severity = 6
+```
+
+严重级别 0..7。
+
+#### `SyslogMessage::Version`（字段）
+
+```cpp
+Int32 Version = 1
+```
+
+版本（通常 1）。
+
+#### `SyslogMessage::Timestamp`（字段）
+
+```cpp
+String Timestamp
+```
+
+时间戳或 "-"。
+
+#### `SyslogMessage::Hostname`（字段）
+
+```cpp
+String Hostname
+```
+
+主机名或 "-"。
+
+#### `SyslogMessage::AppName`（字段）
+
+```cpp
+String AppName
+```
+
+应用名或 "-"。
+
+#### `SyslogMessage::ProcId`（字段）
+
+```cpp
+String ProcId
+```
+
+进程 ID 或 "-"。
+
+#### `SyslogMessage::MsgId`（字段）
+
+```cpp
+String MsgId
+```
+
+消息 ID 或 "-"。
+
+#### `SyslogMessage::String`（方法）
+
+```cpp
+String StructuredData = String("-")
+```
+
+结构化数据（"-" 或 [...] 串）。
+
+#### `SyslogMessage::Message`（字段）
+
+```cpp
+String Message
+```
+
+可选消息正文。
+
+#### `Syslog`（类型）
+
+```cpp
+class Syslog final {
+```
+
+RFC 5424 syslog 读写器。
+
+#### `Syslog::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SyslogMessage& output, String* error = nullptr)
+```
+
+解析 syslog 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：成功返回 true。
+#### `Syslog::Write`（方法）
+
+```cpp
+static String Write(const SyslogMessage& message)
+```
+
+写出 syslog 文本。
+
+- 参数 `message`：消息。
+- 返回：文本；字段非法时返回空串。
 ## ASL/Formats/Tar.h
 
 #### `TarEntryType`（类型）
