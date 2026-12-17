@@ -109,3 +109,4 @@
 #include "Nmea.h"
 #include "Icns.h"
 #include "M3u8.h"
+#include "Cpio.h"

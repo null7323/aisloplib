@@ -1111,6 +1111,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Icns.h"
         # 第 657 批（HLS M3U8 播放列表）
         "ASL/Formats/M3u8.h"
+        # 第 658 批（CPIO newc 归档）
+        "ASL/Formats/Cpio.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

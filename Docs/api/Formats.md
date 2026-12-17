@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 97 |
-| 类型 / 别名 | 309 |
-| 方法 / 函数 | 887 |
-| 字段 | 751 |
+| 头文件 | 98 |
+| 类型 / 别名 | 312 |
+| 方法 / 函数 | 889 |
+| 字段 | 758 |
 | 枚举值 | 192 |
-| 符号总数 | 2139 |
-| 已文档化 | 2139 |
+| 符号总数 | 2151 |
+| 已文档化 | 2151 |
 
 ## 头文件
 
@@ -27,6 +27,7 @@
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
+- `ASL/Formats/Cpio.h`
 - `ASL/Formats/Csv.h`
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
@@ -2464,6 +2465,113 @@ void SkipValue()
 跳过当前值（递归处理容器）
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/Cpio.h
+
+#### `CpioEntry`（类型）
+
+```cpp
+struct CpioEntry final {
+```
+
+CPIO 归档成员。
+
+#### `CpioEntry::Path`（字段）
+
+```cpp
+String Path
+```
+
+成员路径。
+
+#### `CpioEntry::Mode`（字段）
+
+```cpp
+UInt32 Mode
+```
+
+文件模式（十六进制值）。
+
+#### `CpioEntry::UserId`（字段）
+
+```cpp
+UInt32 UserId
+```
+
+用户 ID。
+
+#### `CpioEntry::GroupId`（字段）
+
+```cpp
+UInt32 GroupId
+```
+
+组 ID。
+
+#### `CpioEntry::ModificationTime`（字段）
+
+```cpp
+UInt32 ModificationTime
+```
+
+修改时间（Unix 秒）。
+
+#### `CpioEntry::Data`（字段）
+
+```cpp
+Collections::List<Byte> Data
+```
+
+文件数据。
+
+#### `CpioArchive`（类型）
+
+```cpp
+struct CpioArchive final {
+```
+
+CPIO newc 归档。
+
+#### `CpioArchive::Entries`（字段）
+
+```cpp
+Collections::List<CpioEntry> Entries
+```
+
+归档成员（不含 TRAILER 记录）。
+
+#### `Cpio`（类型）
+
+```cpp
+class Cpio final {
+```
+
+CPIO newc 归档解析与写出。
+
+#### `Cpio::Parse`（方法）
+
+```cpp
+static bool Parse(const void* data, SizeType length, CpioArchive& output, String* error = nullptr)
+```
+
+解析 CPIO newc 二进制。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：输入字节数。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Cpio::Write`（方法）
+
+```cpp
+static bool Write(const CpioArchive& archive, Collections::List<Byte>& output, String* error = nullptr)
+```
+
+写出 CPIO newc 二进制。
+
+- 参数 `archive`：归档。
+- 参数 `output`：输出字节（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：写出成功返回 true。
 ## ASL/Formats/Csv.h
 
 #### `CsvOptions`（类型）

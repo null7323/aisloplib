@@ -4,6 +4,9 @@
 
 ## 2026-12-17
 
+### CPIO newc 归档
+- 新增 ASL/Formats/Cpio.h：070701 头、成员元数据、4 字节对齐与 TRAILER；\n  截断/非法头/缺失结束记录报错且不修改输出（Round658，42 checks）。
+
 ### HLS M3U8 播放列表
 - 新增 ASL/Formats/M3u8.h：master/media 列表、EXTINF/STREAM-INF 属性、写出往返；\n  缺失头/非法时长/混用列表报错且不修改输出（Round657，42 checks）。
 
