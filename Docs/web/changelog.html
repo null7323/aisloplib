@@ -96,6 +96,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-17">2026-12-17</h2>
+<h3 id="ldif-目录交换格式">LDIF 目录交换格式</h3>
+<ul><li>新增 ASL/Formats/Ldif.h：dn/属性/Base64 标记、续行折叠与多条目写出；\n  缺 dn/缺冒号/非法续行报错且不修改输出（Round683，28 checks）。</li></ul>
 <h3 id="nfs-exports-导出表">NFS exports 导出表</h3>
 <ul><li>新增 ASL/Formats/Exports.h：导出路径、多客户端规格、括号选项校验、注释与写出往返；\n  缺客户端/非法规格报错且不修改输出（Round682，20 checks）。</li></ul>
 <h3 id="resolvconf-读写">resolv.conf 读写</h3>

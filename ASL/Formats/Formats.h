@@ -134,3 +134,4 @@
 #include "Gff3.h"
 #include "ResolvConf.h"
 #include "Exports.h"
+#include "Ldif.h"

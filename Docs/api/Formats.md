@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 122 |
-| 类型 / 别名 | 390 |
-| 方法 / 函数 | 937 |
-| 字段 | 893 |
+| 头文件 | 123 |
+| 类型 / 别名 | 394 |
+| 方法 / 函数 | 939 |
+| 字段 | 898 |
 | 枚举值 | 202 |
-| 符号总数 | 2422 |
-| 已文档化 | 2422 |
+| 符号总数 | 2433 |
+| 已文档化 | 2433 |
 
 ## 头文件
 
@@ -66,6 +66,7 @@
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
 - `ASL/Formats/Kml.h`
+- `ASL/Formats/Ldif.h`
 - `ASL/Formats/Lrc.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/M3u8.h`
@@ -8904,6 +8905,102 @@ static String Write(const KmlDocument& document)
 
 - 参数 `document`：KML 文档。
 - 返回：KML 文本；几何非法时返回空串。
+## ASL/Formats/Ldif.h
+
+#### `LdifAttribute`（类型）
+
+```cpp
+struct LdifAttribute final {
+```
+
+LDIF 属性行。
+
+#### `LdifAttribute::Name`（字段）
+
+```cpp
+String Name
+```
+
+属性名（如 dn、cn、changetype）。
+
+#### `LdifAttribute::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值；Base64 为 true 时保留 Base64 原文。
+
+#### `LdifAttribute::Base64`（字段）
+
+```cpp
+bool Base64 = false
+```
+
+是否为双冒号 Base64 值。
+
+#### `LdifRecord`（类型）
+
+```cpp
+struct LdifRecord final {
+```
+
+LDIF 条目。
+
+#### `LdifRecord::Attributes`（字段）
+
+```cpp
+Collections::List<LdifAttribute> Attributes
+```
+
+属性行列表；首行应为 dn。
+
+#### `LdifDocument`（类型）
+
+```cpp
+struct LdifDocument final {
+```
+
+LDIF 文档。
+
+#### `LdifDocument::Records`（字段）
+
+```cpp
+Collections::List<LdifRecord> Records
+```
+
+条目列表。
+
+#### `Ldif`（类型）
+
+```cpp
+class Ldif final {
+```
+
+LDIF 解析与写出。
+
+#### `Ldif::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, LdifDocument& output, String* error = nullptr)
+```
+
+解析 LDIF 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Ldif::Write`（方法）
+
+```cpp
+static String Write(const LdifDocument& document)
+```
+
+写出 LDIF 文本。
+
+- 参数 `document`：LDIF 文档。
+- 返回：LDIF 文本；条目非法时返回空串。
 ## ASL/Formats/Lrc.h
 
 #### `LrcLine`（类型）

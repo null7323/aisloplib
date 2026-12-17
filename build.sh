@@ -1161,6 +1161,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/ResolvConf.h"
         # 第 682 批（NFS exports 导出表）
         "ASL/Formats/Exports.h"
+        # 第 683 批（LDIF 目录交换格式）
+        "ASL/Formats/Ldif.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
