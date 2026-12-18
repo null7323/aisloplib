@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 142 |
-| 类型 / 别名 | 457 |
-| 方法 / 函数 | 978 |
-| 字段 | 1019 |
+| 头文件 | 143 |
+| 类型 / 别名 | 459 |
+| 方法 / 函数 | 980 |
+| 字段 | 1021 |
 | 枚举值 | 202 |
-| 符号总数 | 2656 |
-| 已文档化 | 2656 |
+| 符号总数 | 2662 |
+| 已文档化 | 2662 |
 
 ## 头文件
 
@@ -133,6 +133,7 @@
 - `ASL/Formats/ThriftBinary.h`
 - `ASL/Formats/Toml.h`
 - `ASL/Formats/TorrentFile.h`
+- `ASL/Formats/Tsv.h`
 - `ASL/Formats/Turtle.h`
 - `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
@@ -20705,6 +20706,62 @@ String InfoDictionary() const
 info 字典的 bencode（用于计算 infohash 的 SHA-1 输入）。
 
 - 返回：bencode 文本。
+## ASL/Formats/Tsv.h
+
+#### `TsvTable`（类型）
+
+```cpp
+struct TsvTable final {
+```
+
+TSV 表格。
+
+#### `TsvTable::Header`（字段）
+
+```cpp
+Collections::List<String> Header
+```
+
+表头列名。
+
+#### `TsvTable::Rows`（字段）
+
+```cpp
+Collections::List<Collections::List<String>> Rows
+```
+
+数据行列表；每行列数与 Header 相同。
+
+#### `Tsv`（类型）
+
+```cpp
+class Tsv final {
+```
+
+TSV 解析与写出。
+
+#### `Tsv::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, TsvTable& output, String* error = nullptr)
+```
+
+解析 TSV 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Tsv::Write`（方法）
+
+```cpp
+static String Write(const TsvTable& table)
+```
+
+写出 TSV 文本。
+
+- 参数 `table`：TSV 表格。
+- 返回：TSV 文本；列数不一致时返回空串。
 ## ASL/Formats/Turtle.h
 
 #### `TurtlePrefix`（类型）

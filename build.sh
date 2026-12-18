@@ -1216,6 +1216,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Sfz.h"
         # 第 717 批（Org-mode 大纲）
         "ASL/Formats/OrgMode.h"
+        # 第 718 批（TSV 表格）
+        "ASL/Formats/Tsv.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

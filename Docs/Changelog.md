@@ -4,6 +4,9 @@
 
 ## 2026-12-18
 
+### TSV 表格
+- 新增 ASL/Formats/Tsv.h：表头、引号字段、转义/换行/制表符、列数一致校验与规范写出；\n  未闭合引号/列数不一致/空表报错且不修改输出（Round718，22 checks）。
+
 ### Org-mode 大纲
 - 新增 ASL/Formats/OrgMode.h：标题层级、TODO/标签解析、正文与 preamble、规范写出；\n  空标题/非法层级报错且不修改输出（Round717，22 checks）。
 
