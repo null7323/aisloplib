@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### STUN 消息
+- 新增 ASL/Formats/StunMessage.h：20 字节头、magic cookie、4 字节对齐 TLV 属性与写出往返；
+  长度/cookie/事务标识错误报错且不修改输出（Round728，16 checks）。
+
 ### RFC 5322 电子邮件消息
 - 新增 ASL/Formats/EmlMessage.h：头字段折叠展开、正文、大小写不敏感取值与 CRLF 写出；
   缺冒号/悬空续行/非法名字报错且不修改输出（Round727，16 checks）。

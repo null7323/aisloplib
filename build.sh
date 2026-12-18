@@ -1236,6 +1236,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Rrule.h"
         # 第 727 批（RFC 5322 电子邮件消息）
         "ASL/Formats/EmlMessage.h"
+        # 第 728 批（STUN 消息）
+        "ASL/Formats/StunMessage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
