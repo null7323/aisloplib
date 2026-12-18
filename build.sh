@@ -1234,6 +1234,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/LdapFilter.h"
         # 第 726 批（RFC 5545 RRULE 重复规则）
         "ASL/Formats/Rrule.h"
+        # 第 727 批（RFC 5322 电子邮件消息）
+        "ASL/Formats/EmlMessage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

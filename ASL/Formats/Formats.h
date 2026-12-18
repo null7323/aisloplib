@@ -163,3 +163,4 @@
 #include "MqttPacket.h"
 #include "LdapFilter.h"
 #include "Rrule.h"
+#include "EmlMessage.h"

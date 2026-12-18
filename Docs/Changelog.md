@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### RFC 5322 电子邮件消息
+- 新增 ASL/Formats/EmlMessage.h：头字段折叠展开、正文、大小写不敏感取值与 CRLF 写出；
+  缺冒号/悬空续行/非法名字报错且不修改输出（Round727，16 checks）。
+
 ### RFC 5545 RRULE 重复规则
 - 新增 ASL/Formats/Rrule.h：频率/步长/COUNT/UNTIL/BYDAY/BYMONTH/BYMONTHDAY 解析写出与日期匹配；
   未知部件/冲突结束条件/非法步长报错且不修改输出（Round726，26 checks）。
