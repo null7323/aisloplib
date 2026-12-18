@@ -66,3 +66,4 @@
 #include "VirtualMachine.h"
 #include "RegisterMachine.h"
 #include "SchemeInterpreter.h"
+#include "ForthInterpreter.h"
