@@ -1208,6 +1208,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Makefile.h"
         # 第 713 批（FITS 头卡）
         "ASL/Formats/FitsHeader.h"
+        # 第 714 批（BED 基因组区间）
+        "ASL/Formats/Bed.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

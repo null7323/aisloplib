@@ -150,3 +150,4 @@
 #include "GitIgnore.h"
 #include "Makefile.h"
 #include "FitsHeader.h"
+#include "Bed.h"

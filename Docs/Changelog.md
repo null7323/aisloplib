@@ -4,6 +4,9 @@
 
 ## 2026-12-18
 
+### BED 基因组区间
+- 新增 ASL/Formats/Bed.h：3–12 列、坐标/链校验、track/browser 忽略、规范写出；\n  列数/区间/链方向错误报错且不修改输出（Round714，22 checks）。
+
 ### FITS 头卡
 - 新增 ASL/Formats/FitsHeader.h：80 字符卡、字符串/注释、END 与 2880 字节块写出；\n  长度/缺 END/关键字超长报错且不修改输出（Round713，20 checks）。
 

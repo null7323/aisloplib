@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 138 |
-| 类型 / 别名 | 444 |
-| 方法 / 函数 | 970 |
-| 字段 | 995 |
+| 头文件 | 139 |
+| 类型 / 别名 | 447 |
+| 方法 / 函数 | 972 |
+| 字段 | 1003 |
 | 枚举值 | 202 |
-| 符号总数 | 2611 |
-| 已文档化 | 2611 |
+| 符号总数 | 2624 |
+| 已文档化 | 2624 |
 
 ## 头文件
 
@@ -27,6 +27,7 @@
 - `ASL/Formats/Base58.h`
 - `ASL/Formats/Base85.h`
 - `ASL/Formats/Base91.h`
+- `ASL/Formats/Bed.h`
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bibtex.h`
 - `ASL/Formats/Bson.h`
@@ -1634,6 +1635,118 @@ static bool DecodeText(StringView text, String& output, String* error = nullptr)
 - 参数 `output`：输出文本。
 - 参数 `error`：失败原因（可选）。
 - 返回：成功返回 true。
+## ASL/Formats/Bed.h
+
+#### `BedRecord`（类型）
+
+```cpp
+struct BedRecord final {
+```
+
+BED 区间记录。
+
+#### `BedRecord::Chrom`（字段）
+
+```cpp
+String Chrom
+```
+
+染色体或序列名（第 1 列）。
+
+#### `BedRecord::Start`（字段）
+
+```cpp
+UInt32 Start
+```
+
+起始坐标（0 起始，含）。
+
+#### `BedRecord::End`（字段）
+
+```cpp
+UInt32 End
+```
+
+结束坐标（不含）。
+
+#### `BedRecord::Name`（字段）
+
+```cpp
+String Name
+```
+
+特征名（第 4 列，可空）。
+
+#### `BedRecord::Score`（字段）
+
+```cpp
+String Score
+```
+
+得分（第 5 列，可空）。
+
+#### `BedRecord::Strand`（字段）
+
+```cpp
+String Strand
+```
+
+链方向（+、-、. 或空）。
+
+#### `BedRecord::Extra`（字段）
+
+```cpp
+Collections::List<String> Extra
+```
+
+第 7 列起的扩展字段。
+
+#### `BedDocument`（类型）
+
+```cpp
+struct BedDocument final {
+```
+
+BED 文档。
+
+#### `BedDocument::Records`（字段）
+
+```cpp
+Collections::List<BedRecord> Records
+```
+
+区间记录列表。
+
+#### `Bed`（类型）
+
+```cpp
+class Bed final {
+```
+
+BED 解析与写出。
+
+#### `Bed::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, BedDocument& output, String* error = nullptr)
+```
+
+解析 BED 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Bed::Write`（方法）
+
+```cpp
+static String Write(const BedDocument& document)
+```
+
+写出 BED 文本。
+
+- 参数 `document`：BED 文档。
+- 返回：BED 文本；记录非法时返回空串。
 ## ASL/Formats/Bencode.h
 
 #### `BencodeValue`（类型）
