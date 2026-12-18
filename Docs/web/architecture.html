@@ -125,7 +125,11 @@ Scripting                                 VM、语言前端、宿主绑定</code
 <h2 id="5-并发模型">5. 并发模型</h2>
 <ul><li><code>Threading</code> 提供线程池、任务、锁、原子与并发容器。</li><li>定时与调度在 <code>Timers</code>，时区/日历在 <code>Time</code>。</li><li>GUI 不是线程安全的：所有控件操作都应在 UI 线程；后台结果通过事件队列回投。</li></ul>
 <h2 id="6-序列化与兼容">6. 序列化与兼容</h2>
-<ul><li><code>Serialization</code> 提供二进制/文本框架；<code>Formats</code> 负责 JSON/XML/CSV/归档。</li><li>二进制格式带魔数与版本号；升级时保留旧读取路径。</li><li>机器学习模型序列化使用 <code>ASLMLP01</code> 魔数，读写两侧同步升级。</li></ul>
+<ul><li><code>Serialization</code> 提供二进制/文本框架；<code>Formats</code> 负责 150+ 种文本/二进制格式</li></ul>
+<p>（JSON/XML/CSV/归档/音视频/图像/网络报文/系统配置/生物与天文数据等）。</p>
+<ul><li>格式模块统一采用「值语义结构体 + <code>Parse(...)</code> + <code>Write(...)</code>」模式：</li></ul>
+<p><code>String* error</code> 给出可读错误，解析失败绝不修改输出；二进制数据使用大端或小端 显式编码而不依赖主机字节序；写出侧重算校验和/填充并保持往返一致。</p>
+<ul><li>二进制格式带魔数与版本号；升级时保留旧读取路径。</li><li>机器学习模型序列化使用 <code>ASLMLP01</code> 魔数，读写两侧同步升级。</li></ul>
 <h2 id="7-测试与验证">7. 测试与验证</h2>
 <ul><li>测试按主题拆分在本地 <code>tests/</code> 目录（不随仓库发布），用 <code>CHECK_SECTION</code> / <code>CHECK</code> 组织。</li><li>提交前至少跑：<code>./build.sh check</code>、<code>release</code>、<code>debug</code>。</li><li>全量基线：约 55 万项检查；12 项既有 IO 临时目录失败是环境相关，非回归。</li></ul></article>
     <nav class="pager"><a class="prev" href="overview.html"><small>上一页</small>‹ 总览</a><a class="next" href="modules.html"><small>下一页</small>模块 ›</a></nav>

@@ -195,33 +195,10 @@ if (foreground.IsValid())
     (void)OS::Windowing::SetBounds(foreground,
         OS::WindowRect(100, 100, 800, 600));
 }
-if (foreground.IsValid())
-{
-    (void)OS::Windowing::SetBounds(foreground,
-        OS::WindowRect(100, 100, 800, 600));
-}
-for (const OS::WindowInfo&amp; info : OS::Windowing::EnumerateTopLevel())
-{
-    if (info.IsVisible) { /* 记录可见窗口 */ }
-}</code></pre>
-<h2 id="oslibrary窗口查询">OSLibrary：窗口查询</h2>
-<pre><code class="language-cpp">#include &quot;ASL/OSLibrary/Windows/Windowing.h&quot;
 
-namespace OS = ASL::OSLibrary::Windows;
-const OS::WindowHandle foreground = OS::Windowing::Foreground();
-const ASL::String title = OS::Windowing::GetTitle(foreground);
 for (const OS::WindowInfo&amp; info : OS::Windowing::EnumerateTopLevel())
 {
     if (info.IsVisible) { /* 记录可见窗口 */ }
-}</code></pre>
-<h2 id="模态对话框">模态对话框</h2>
-<pre><code class="language-cpp">ASL::Gui::ContentDialog dialog;
-dialog.Title = ASL::String(&quot;确认删除&quot;);
-dialog.SetContent(new ASL::Gui::TextBlock());
-dialog.Show();
-if (dialog.Result == ASL::Gui::ContentDialog::DialogResult::Primary)
-{
-    // 用户点了主按钮
 }</code></pre>
 <h2 id="模态对话框">模态对话框</h2>
 <pre><code class="language-cpp">ASL::Gui::ContentDialog dialog;
@@ -240,30 +217,6 @@ left-&gt;SetContent(new ASL::Gui::Border());
 manager.SetPane(ASL::Gui::DockingManager::Edge::Left, left);
 manager.SetEdgeSize(ASL::Gui::DockingManager::Edge::Left, 200);
 (void)left-&gt;Closing.Add([](ASL::Gui::DockPane&amp;) { /* 保存状态 */ });</code></pre>
-<h2 id="停靠布局">停靠布局</h2>
-<pre><code class="language-cpp">ASL::Gui::DockingManager manager;
-auto* left = new ASL::Gui::DockPane();
-left-&gt;Title = ASL::String(&quot;资源管理器&quot;);
-left-&gt;SetContent(new ASL::Gui::Border());
-manager.SetPane(ASL::Gui::DockingManager::Edge::Left, left);
-manager.SetEdgeSize(ASL::Gui::DockingManager::Edge::Left, 200);
-(void)left-&gt;Closing.Add([](ASL::Gui::DockPane&amp;) { /* 保存状态 */ });</code></pre>
-<h2 id="oslibrary键鼠输入">OSLibrary：键鼠输入</h2>
-<pre><code class="language-cpp">#include &quot;ASL/OSLibrary/Windows/InputDevices.h&quot;
-
-namespace OS = ASL::OSLibrary::Windows;
-
-OS::KeyStateTracker keys;
-keys.Update();
-if (keys.WasPressed(OS::VirtualKey::Space)) { /* 空格刚按下 */ }
-
-(void)OS::Keyboard::Chord(OS::VirtualKey::Control, OS::VirtualKey::KeyA);
-(void)OS::Keyboard::TypeText(ASL::String(&quot;Hello&quot;));
-
-const OS::ScreenPoint before = OS::Mouse::Position();
-(void)OS::Mouse::Drag(OS::ScreenPoint(100, 100), OS::ScreenPoint(300, 200));
-(void)OS::Mouse::SetPosition(before);   // 复位</code></pre>
-<blockquote>输入注入作用于当前桌面会话，测试时避免向不可预期的窗口发送按键。</blockquote>
 <h2 id="oslibrary键鼠输入">OSLibrary：键鼠输入</h2>
 <pre><code class="language-cpp">#include &quot;ASL/OSLibrary/Windows/InputDevices.h&quot;
 
@@ -304,7 +257,37 @@ const std::vector&lt;ASL::Byte&gt; bytes = model.Serialize();   // 魔数 ASLMLP
 <pre><code class="language-cpp">#include &quot;ASL/Cryptography/Cryptography.h&quot;
 
 const auto digest = ASL::Cryptography::Sha256::Compute(
-    reinterpret_cast&lt;const ASL::Byte*&gt;(data), length);</code></pre></article>
+    reinterpret_cast&lt;const ASL::Byte*&gt;(data), length);</code></pre>
+<h2 id="格式与编解码round-719738">格式与编解码（Round 719–738）</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Formats/Ubjson.h&quot;
+#include &quot;ASL/Formats/QoiImage.h&quot;
+#include &quot;ASL/Formats/DnsMessage.h&quot;
+#include &quot;ASL/Formats/SemverRange.h&quot;
+
+// UBJSON：二进制 JSON 值树
+ASL::Formats::UbjsonValue value;
+value.Type = ASL::Formats::UbjsonType::Object;
+value.Keys.PushBack(ASL::String(&quot;count&quot;));
+ASL::Formats::UbjsonValue number;
+number.Type = ASL::Formats::UbjsonType::Int;
+number.IntValue = 42;
+value.Items.PushBack(number);
+const ASL::String binary = ASL::Formats::Ubjson::Write(value);
+ASL::Formats::UbjsonValue parsed;
+ASL::String error;
+(void)ASL::Formats::Ubjson::Parse(ASL::StringView(binary), parsed, &amp;error);
+
+// QOI：RGBA 像素无损编解码
+ASL::Formats::QoiImage image;
+image.Header.Width = 1;
+image.Header.Height = 1;
+image.Header.Channels = 4;
+image.Pixels = ASL::String(&quot;\x10\x20\x30\xff&quot;, 4);
+const ASL::String qoi = ASL::Formats::QoiCodec::Write(image);
+
+// DNS 线格式与 SemVer 范围匹配
+const bool hit = ASL::Formats::SemverRange::Matches(
+    ASL::StringView(&quot;^1.2.3 || ~2.0.0&quot;), ASL::StringView(&quot;1.9.0&quot;));</code></pre></article>
     <nav class="pager"><a class="prev" href="conventions.html"><small>上一页</small>‹ 设计约定</a><a class="next" href="changelog.html"><small>下一页</small>变更摘要 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
