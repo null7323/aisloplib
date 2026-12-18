@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 159 |
-| 类型 / 别名 | 519 |
-| 方法 / 函数 | 1017 |
-| 字段 | 1206 |
+| 头文件 | 163 |
+| 类型 / 别名 | 532 |
+| 方法 / 函数 | 1030 |
+| 字段 | 1252 |
 | 枚举值 | 255 |
-| 符号总数 | 2997 |
-| 已文档化 | 2997 |
+| 符号总数 | 3069 |
+| 已文档化 | 3069 |
 
 ## 头文件
 
@@ -31,6 +31,7 @@
 - `ASL/Formats/Bed.h`
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bibtex.h`
+- `ASL/Formats/BmpImage.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
 - `ASL/Formats/Clustal.h`
@@ -60,6 +61,7 @@
 - `ASL/Formats/Gedcom.h`
 - `ASL/Formats/GeoJson.h`
 - `ASL/Formats/Gff3.h`
+- `ASL/Formats/GifImage.h`
 - `ASL/Formats/GitConfig.h`
 - `ASL/Formats/GitIgnore.h`
 - `ASL/Formats/GlbFile.h`
@@ -122,11 +124,13 @@
 - `ASL/Formats/QrCode.h`
 - `ASL/Formats/RegFile.h`
 - `ASL/Formats/ResolvConf.h`
+- `ASL/Formats/RiffChunk.h`
 - `ASL/Formats/RobotsTxt.h`
 - `ASL/Formats/Rrule.h`
 - `ASL/Formats/Sarif.h`
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
+- `ASL/Formats/SemverRange.h`
 - `ASL/Formats/Sexpr.h`
 - `ASL/Formats/Sf2SoundFont.h`
 - `ASL/Formats/Sfz.h`
@@ -2234,6 +2238,144 @@ static String Write(const BibtexDocument& document)
 
 - 参数 `document`：BibTeX 文档。
 - 返回：BibTeX 文本；条目非法时返回空串。
+## ASL/Formats/BmpImage.h
+
+#### `BmpHeader`（类型）
+
+```cpp
+struct BmpHeader {
+```
+
+BMP 图像头（BITMAPINFOHEADER）。
+
+#### `BmpHeader::Width`（字段）
+
+```cpp
+Int32 Width
+```
+
+图像宽度（像素）。
+
+#### `BmpHeader::Height`（字段）
+
+```cpp
+Int32 Height
+```
+
+有符号高度（负值表示自上而下）。
+
+#### `BmpHeader::Planes`（字段）
+
+```cpp
+UInt16 Planes = 1
+```
+
+颜色平面数（通常为 1）。
+
+#### `BmpHeader::BitsPerPixel`（字段）
+
+```cpp
+UInt16 BitsPerPixel = 24
+```
+
+每像素位数（8/24/32）。
+
+#### `BmpHeader::Compression`（字段）
+
+```cpp
+UInt32 Compression
+```
+
+压缩方式（0=BI_RGB）。
+
+#### `BmpHeader::XPixelsPerMeter`（字段）
+
+```cpp
+Int32 XPixelsPerMeter
+```
+
+每米水平分辨率。
+
+#### `BmpHeader::YPixelsPerMeter`（字段）
+
+```cpp
+Int32 YPixelsPerMeter
+```
+
+每米垂直分辨率。
+
+#### `BmpHeader::ColorsUsed`（字段）
+
+```cpp
+UInt32 ColorsUsed
+```
+
+实际使用的调色板项数。
+
+#### `BmpHeader::ImportantColors`（字段）
+
+```cpp
+UInt32 ImportantColors
+```
+
+重要颜色数。
+
+#### `BmpDocument`（类型）
+
+```cpp
+struct BmpDocument {
+```
+
+BMP 图像文档。
+
+#### `BmpDocument::Header`（字段）
+
+```cpp
+BmpHeader Header
+```
+
+DIB 头。
+
+#### `BmpDocument::Palette`（字段）
+
+```cpp
+String Palette
+```
+
+调色板原始字节（BRQU 四字节每项）。
+
+#### `BmpDocument::Pixels`（字段）
+
+```cpp
+String Pixels
+```
+
+紧密排列的像素字节（每行 Width * BitsPerPixel / 8，不含对齐填充）。
+
+#### `BmpImage`（类型）
+
+```cpp
+class BmpImage final {
+```
+
+BMP 图像编解码器。
+
+#### `BmpImage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, BmpDocument& output, String* error = nullptr)
+```
+
+解析 BMP 字节序列；失败时不修改 output。
+
+#### `BmpImage::Write`（方法）
+
+```cpp
+static String Write(const BmpDocument& document)
+```
+
+写出 BMP 字节序列；非法图像返回空串。
+
 ## ASL/Formats/Bson.h
 
 #### `BsonObjectId`（类型）
@@ -6832,6 +6974,224 @@ static String Write(const Gff3Document& document)
 
 - 参数 `document`：GFF3 文件。
 - 返回：GFF3 文本；特征非法时返回空串。
+## ASL/Formats/GifImage.h
+
+#### `GifExtension`（类型）
+
+```cpp
+struct GifExtension {
+```
+
+GIF 扩展块。
+
+#### `GifExtension::Label`（字段）
+
+```cpp
+UInt8 Label
+```
+
+扩展标签（0xF9 图形控制，0xFF 应用，0xFE 注释）。
+
+#### `GifExtension::Data`（字段）
+
+```cpp
+String Data
+```
+
+扩展子块负载（不含子块长度字节与终止 0）。
+
+#### `GifFrame`（类型）
+
+```cpp
+struct GifFrame {
+```
+
+GIF 单帧图像。
+
+#### `GifFrame::Left`（字段）
+
+```cpp
+UInt16 Left
+```
+
+帧左偏移。
+
+#### `GifFrame::Top`（字段）
+
+```cpp
+UInt16 Top
+```
+
+帧上偏移。
+
+#### `GifFrame::Width`（字段）
+
+```cpp
+UInt16 Width
+```
+
+帧宽度。
+
+#### `GifFrame::Height`（字段）
+
+```cpp
+UInt16 Height
+```
+
+帧高度。
+
+#### `GifFrame::Packed`（字段）
+
+```cpp
+UInt8 Packed
+```
+
+描述符打包位（局部色表、隔行等）。
+
+#### `GifFrame::LzwMinCodeSize`（字段）
+
+```cpp
+UInt8 LzwMinCodeSize = 8
+```
+
+LZW 最小代码位数（2..8）。
+
+#### `GifFrame::LocalColorTable`（字段）
+
+```cpp
+String LocalColorTable
+```
+
+局部颜色表原始字节。
+
+#### `GifFrame::Indices`（字段）
+
+```cpp
+String Indices
+```
+
+解码后的调色板索引序列（Width * Height 字节）。
+
+#### `GifDocument`（类型）
+
+```cpp
+struct GifDocument {
+```
+
+GIF 文档。
+
+#### `GifDocument::String`（方法）
+
+```cpp
+String Version = String("GIF89a")
+```
+
+版本标识（GIF87a 或 GIF89a）。
+
+#### `GifDocument::Width`（字段）
+
+```cpp
+UInt16 Width
+```
+
+逻辑屏幕宽度。
+
+#### `GifDocument::Height`（字段）
+
+```cpp
+UInt16 Height
+```
+
+逻辑屏幕高度。
+
+#### `GifDocument::Packed`（字段）
+
+```cpp
+UInt8 Packed
+```
+
+逻辑屏幕打包位。
+
+#### `GifDocument::Background`（字段）
+
+```cpp
+UInt8 Background
+```
+
+背景色索引。
+
+#### `GifDocument::AspectRatio`（字段）
+
+```cpp
+UInt8 AspectRatio
+```
+
+像素宽高比。
+
+#### `GifDocument::GlobalColorTable`（字段）
+
+```cpp
+String GlobalColorTable
+```
+
+全局颜色表原始字节。
+
+#### `GifDocument::Extensions`（字段）
+
+```cpp
+Collections::List<GifExtension> Extensions
+```
+
+扩展块列表。
+
+#### `GifDocument::Frames`（字段）
+
+```cpp
+Collections::List<GifFrame> Frames
+```
+
+帧列表。
+
+#### `GifImage`（类型）
+
+```cpp
+class GifImage final {
+```
+
+GIF 编解码器。
+
+#### `GifImage::LzwDecode`（方法）
+
+```cpp
+static bool LzwDecode(StringView data, UInt8 minCodeSize, SizeType expectedPixels, String& output, String* error = nullptr)
+```
+
+解码 GIF LZW 子块负载；失败时写入 error。
+
+#### `GifImage::LzwEncode`（方法）
+
+```cpp
+static String LzwEncode(StringView indices, UInt8 minCodeSize)
+```
+
+将调色板索引编码为 GIF LZW 子块负载。
+
+#### `GifImage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, GifDocument& output, String* error = nullptr)
+```
+
+解析 GIF 字节序列；失败时不修改 output。
+
+#### `GifImage::Write`（方法）
+
+```cpp
+static String Write(const GifDocument& document)
+```
+
+写出 GIF 字节序列；非法文档返回空串。
+
 ## ASL/Formats/GitConfig.h
 
 #### `GitConfigEntry`（类型）
@@ -18014,6 +18374,112 @@ static String Write(const ResolvDocument& document)
 
 - 参数 `document`：配置文档。
 - 返回：配置文本；条目非法时返回空串。
+## ASL/Formats/RiffChunk.h
+
+#### `RiffNode`（类型）
+
+```cpp
+struct RiffNode {
+```
+
+RIFF 块（数据或 LIST 容器）。
+
+#### `RiffNode::Id`（字段）
+
+```cpp
+String Id
+```
+
+4 字符块标识。
+
+#### `RiffNode::IsList`（字段）
+
+```cpp
+bool IsList = false
+```
+
+是否为 LIST 容器。
+
+#### `RiffNode::ListType`（字段）
+
+```cpp
+String ListType
+```
+
+LIST 的表类型（如 INFO、pdta）。
+
+#### `RiffNode::Data`（字段）
+
+```cpp
+String Data
+```
+
+非 LIST 块的原始数据。
+
+#### `RiffNode::Children`（字段）
+
+```cpp
+Collections::List<RiffNode> Children
+```
+
+LIST 块的子节点。
+
+#### `RiffDocument`（类型）
+
+```cpp
+struct RiffDocument {
+```
+
+RIFF / RIFX 文档。
+
+#### `RiffDocument::FormType`（字段）
+
+```cpp
+String FormType
+```
+
+表单类型（如 WAVE、sfbk、AVI）。
+
+#### `RiffDocument::BigEndian`（字段）
+
+```cpp
+bool BigEndian = false
+```
+
+是否使用大端 RIFX 字节序。
+
+#### `RiffDocument::Chunks`（字段）
+
+```cpp
+Collections::List<RiffNode> Chunks
+```
+
+顶层块列表。
+
+#### `RiffChunk`（类型）
+
+```cpp
+class RiffChunk final {
+```
+
+RIFF 容器编解码器。
+
+#### `RiffChunk::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, RiffDocument& output, String* error = nullptr)
+```
+
+解析 RIFF/RIFX 字节序列；失败时不修改 output。
+
+#### `RiffChunk::Write`（方法）
+
+```cpp
+static String Write(const RiffDocument& document)
+```
+
+写出 RIFF/RIFX 字节序列；非法文档返回空串。
+
 ## ASL/Formats/RobotsTxt.h
 
 #### `RobotsRule`（类型）
@@ -18877,6 +19343,128 @@ bool Satisfies(StringView range) const
 - 参数 `range`：范围；空串表示任意版本。
 - 返回：满足返回 true。
 - 说明：多个范围用 `||` 分隔；同一范围内用空格或逗号分隔多个条件。
+## ASL/Formats/SemverRange.h
+
+#### `SemverVersion`（类型）
+
+```cpp
+struct SemverVersion {
+```
+
+SemVer 版本号。
+
+#### `SemverVersion::Major`（字段）
+
+```cpp
+UInt64 Major
+```
+
+主版本号。
+
+#### `SemverVersion::Minor`（字段）
+
+```cpp
+UInt64 Minor
+```
+
+次版本号。
+
+#### `SemverVersion::Patch`（字段）
+
+```cpp
+UInt64 Patch
+```
+
+修订号。
+
+#### `SemverVersion::Prerelease`（字段）
+
+```cpp
+String Prerelease
+```
+
+预发布标识（不含前导 '-'）。
+
+#### `SemverVersion::Build`（字段）
+
+```cpp
+String Build
+```
+
+构建元数据（比较时忽略）。
+
+#### `SemverComparator`（类型）
+
+```cpp
+struct SemverComparator {
+```
+
+单个比较条件。
+
+#### `SemverComparator::Operator`（字段）
+
+```cpp
+String Operator
+```
+
+运算符（""、"="、">"、">="、"<"、"<="、"^"、"~"）。
+
+#### `SemverComparator::Version`（字段）
+
+```cpp
+SemverVersion Version
+```
+
+比较基准版本。
+
+#### `SemverComparator::Wildcard`（字段）
+
+```cpp
+Int32 Wildcard
+```
+
+通配符层级（0=无，1=主版本任意，2=次版本任意，3=修订任意）。
+
+#### `SemverRange`（类型）
+
+```cpp
+class SemverRange final {
+```
+
+SemVer 范围匹配器。
+
+#### `SemverRange::ParseVersion`（方法）
+
+```cpp
+static bool ParseVersion(StringView text, SemverVersion& output, String* error = nullptr)
+```
+
+解析单个 SemVer 版本号；失败时写入 error。
+
+#### `SemverRange::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<Collections::List<SemverComparator>>& output, String* error = nullptr)
+```
+
+解析版本范围（支持 || 与空格分隔的与组）；失败不改 output。
+
+#### `SemverRange::Matches`（方法）
+
+```cpp
+static bool Matches(StringView range, StringView version)
+```
+
+判断版本号是否命中范围表达式。
+
+#### `SemverRange::Compare`（方法）
+
+```cpp
+static Int32 Compare(const SemverVersion& left, const SemverVersion& right)
+```
+
+比较两个 SemVer 版本号，返回 -1/0/1（忽略构建元数据）。
+
 ## ASL/Formats/Sexpr.h
 
 #### `SexprNode`（类型）

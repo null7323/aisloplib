@@ -171,3 +171,4 @@
 #include "QoiImage.h"
 #include "MachOFile.h"
 #include "TgaImage.h"
+#include "GifImage.h"

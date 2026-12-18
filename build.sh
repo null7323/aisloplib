@@ -1250,6 +1250,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/MachOFile.h"
         # 第 734 批（Truevision TGA 图像）
         "ASL/Formats/TgaImage.h"
+        # 第 735 批（GIF87a/89a 图像与 LZW）
+        "ASL/Formats/GifImage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

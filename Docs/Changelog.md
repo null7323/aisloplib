@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### GIF87a/89a 图像与 LZW
+- 新增 ASL/Formats/GifImage.h：逻辑屏幕、全局/局部色表、扩展子块、多帧与 LZW 编解码；
+  魔数/码流/像素数错误报错且不修改输出（Round735，18 checks）。
+
 ### Truevision TGA 图像
 - 新增 ASL/Formats/TgaImage.h：18 字节头、颜色表、原始与 RLE 像素编解码、写出往返；
   图像类型/尺寸/截断错误报错且不修改输出（Round734，14 checks）。
