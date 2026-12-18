@@ -4,6 +4,18 @@
 
 ## 2026-12-18
 
+### proto3 schema 生成器
+- 新增 ASL/CodeDom/ProtoSchemaGenerator.h：message/service/RPC 渲染、repeated 与\n  三种 stream 方向、字段编号与重名校验（Round703，36 checks）。
+
+### SQL DDL 生成器
+- 新增 ASL/CodeDom/SqlDdlGenerator.h：CREATE TABLE、单列/复合主键、外键、\n  IF NOT EXISTS、MySQL 反引号与类型映射（Round702，51 checks）。
+
+### C# 模型类生成器
+- 新增 ASL/CodeDom/CSharpEmitter.h：using/命名空间/文档注释/自动属性/可空标注/\n  ToString 生成与标识符校验（Round701，44 checks）。
+
+### Forth 解释器
+- 新增 ASL/Scripting/ForthInterpreter.h：数据栈+字典+线程化代码、if/else/then、\n  begin/until、35 个内建词、递归与步数保护（Round700，77 checks）。
+
 ### Scheme 解释器
 - 新增 ASL/Scripting/SchemeInterpreter.h：S 表达式解析、词法作用域闭包、quote/if/\n  define/set!/lambda/let/cond 特殊形式与 35 个内建函数、步数与深度双保护（Round699，125 checks）。
 

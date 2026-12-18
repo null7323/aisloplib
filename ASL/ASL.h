@@ -1327,3 +1327,8 @@
 
 // ---- 第 333 批：寄存器分配 / 伙伴分配器 / 六边形网格 ----
 #include "Scripting/RegisterAllocator.h"
+
+// ---- 第 701-703 批：C# / SQL DDL / proto3 代码生成 ----
+#include "CodeDom/CSharpEmitter.h"
+#include "CodeDom/SqlDdlGenerator.h"
+#include "CodeDom/ProtoSchemaGenerator.h"

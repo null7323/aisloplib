@@ -11,7 +11,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Buffers` | 26 | 环形缓冲、位流、内存池与零拷贝缓冲视图 |
 | `ASL/Caching` | 6 | LRU/LFU、TTL 缓存与缓存统计 |
 | `ASL/Channels` | 3 | 生产者-消费者通道与背压 |
-| `ASL/CodeDom` | 18 | 代码模型、表达式编译与 UI 标记文档 |
+| `ASL/CodeDom` | 21 | 代码模型、C#/SQL/proto 代码生成、表达式编译与 UI 标记文档 |
 | `ASL/Collections` | 109 | List/Dictionary/HashSet/Tree 等容器与视图 |
 | `ASL/ComponentModel` | 6 | 属性描述符、类型转换与组件容器 |
 | `ASL/Compression` | 25 | Deflate/LZ/Huffman/Reed-Solomon/LZF 等压缩与纠错 |
@@ -47,7 +47,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Resources` | 2 | 资源字典与本地化资源 |
 | `ASL/ReverseEngineering` | 7 | PE/ELF 解析、符号与反汇编辅助 |
 | `ASL/Runtime` | 24 | 运行时宿主、模块加载与调用约定 |
-| `ASL/Scripting` | 26 | JS/TS/Lua/Brainfuck/Scheme 前端、栈式/寄存器 VM、WASM 与宿主互操作 |
+| `ASL/Scripting` | 27 | JS/TS/Lua/Brainfuck/Scheme/Forth 前端、栈式/寄存器 VM、WASM 与宿主互操作 |
 | `ASL/Security` | 10 | 凭据、权限、令牌与安全策略 |
 | `ASL/Serialization` | 13 | 二进制/文本序列化框架与版本兼容 |
 | `ASL/ServiceProcess` | 2 | Windows 服务与进程托管 |
