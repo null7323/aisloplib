@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 141 |
-| 类型 / 别名 | 454 |
-| 方法 / 函数 | 976 |
-| 字段 | 1012 |
+| 头文件 | 142 |
+| 类型 / 别名 | 457 |
+| 方法 / 函数 | 978 |
+| 字段 | 1019 |
 | 枚举值 | 202 |
-| 符号总数 | 2644 |
-| 已文档化 | 2644 |
+| 符号总数 | 2656 |
+| 已文档化 | 2656 |
 
 ## 头文件
 
@@ -98,6 +98,7 @@
 - `ASL/Formats/ObjModel.h`
 - `ASL/Formats/OggPage.h`
 - `ASL/Formats/Opml.h`
+- `ASL/Formats/OrgMode.h`
 - `ASL/Formats/Pcap.h`
 - `ASL/Formats/PcapNg.h`
 - `ASL/Formats/Pdb.h`
@@ -13897,6 +13898,110 @@ static String Write(const OpmlDocument& document)
 
 - 参数 `document`：文档。
 - 返回：OPML 文本。
+## ASL/Formats/OrgMode.h
+
+#### `OrgHeading`（类型）
+
+```cpp
+struct OrgHeading final {
+```
+
+Org 标题节点（扁平层级表示）。
+
+#### `OrgHeading::Level`（字段）
+
+```cpp
+Int32 Level = 1
+```
+
+标题层级（* 数量，>=1）。
+
+#### `OrgHeading::Todo`（字段）
+
+```cpp
+String Todo
+```
+
+TODO/DONE 等状态关键字；无则为空。
+
+#### `OrgHeading::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题正文（不含星号、状态与标签）。
+
+#### `OrgHeading::Tags`（字段）
+
+```cpp
+Collections::List<String> Tags
+```
+
+标签列表（不含冒号）。
+
+#### `OrgHeading::Body`（字段）
+
+```cpp
+Collections::List<String> Body
+```
+
+标题下正文行（含空行）。
+
+#### `OrgDocument`（类型）
+
+```cpp
+struct OrgDocument final {
+```
+
+Org 文档。
+
+#### `OrgDocument::Preamble`（字段）
+
+```cpp
+Collections::List<String> Preamble
+```
+
+首个标题之前的文本行。
+
+#### `OrgDocument::Headings`（字段）
+
+```cpp
+Collections::List<OrgHeading> Headings
+```
+
+标题节点列表。
+
+#### `OrgMode`（类型）
+
+```cpp
+class OrgMode final {
+```
+
+Org-mode 解析与写出。
+
+#### `OrgMode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, OrgDocument& output, String* error = nullptr)
+```
+
+解析 Org-mode 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `OrgMode::Write`（方法）
+
+```cpp
+static String Write(const OrgDocument& document)
+```
+
+写出 Org-mode 文本。
+
+- 参数 `document`：Org 文档。
+- 返回：Org 文本；标题非法时返回空串。
 ## ASL/Formats/Pcap.h
 
 #### `PcapRecord`（类型）

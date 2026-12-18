@@ -4,6 +4,9 @@
 
 ## 2026-12-18
 
+### Org-mode 大纲
+- 新增 ASL/Formats/OrgMode.h：标题层级、TODO/标签解析、正文与 preamble、规范写出；\n  空标题/非法层级报错且不修改输出（Round717，22 checks）。
+
 ### SFZ 采样器配置
 - 新增 ASL/Formats/Sfz.h：global/group/region 段、opcode、引号值、注释与写出；\n  段外 opcode/空段名/缺等号报错且不修改输出（Round716，20 checks）。
 

@@ -153,3 +153,4 @@
 #include "Bed.h"
 #include "Phylip.h"
 #include "Sfz.h"
+#include "OrgMode.h"
