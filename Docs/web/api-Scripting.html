@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--scripting">ASL API 参考 · Scripting</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>24</td></tr>
-<tr><td>类型 / 别名</td><td>82</td></tr>
-<tr><td>方法 / 函数</td><td>446</td></tr>
-<tr><td>字段</td><td>106</td></tr>
-<tr><td>枚举值</td><td>120</td></tr>
-<tr><td>符号总数</td><td>754</td></tr>
-<tr><td>已文档化</td><td>754</td></tr>
+<tr><td>头文件</td><td>27</td></tr>
+<tr><td>类型 / 别名</td><td>91</td></tr>
+<tr><td>方法 / 函数</td><td>483</td></tr>
+<tr><td>字段</td><td>134</td></tr>
+<tr><td>枚举值</td><td>148</td></tr>
+<tr><td>符号总数</td><td>856</td></tr>
+<tr><td>已文档化</td><td>856</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
+<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/ForthInterpreter.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/RegisterMachine.h</code></li><li><code>ASL/Scripting/SchemeInterpreter.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
 <h2 id="asl-scripting-brainfuckinterpreterh">ASL/Scripting/BrainfuckInterpreter.h</h2>
 <h4 id="brainfuckresult类型"><code>BrainfuckResult</code>（类型）</h4>
 <pre><code class="language-cpp">struct BrainfuckResult {</code></pre>
@@ -826,6 +826,88 @@
 <h4 id="scripteventloopinstallnatives方法"><code>ScriptEventLoop::InstallNatives</code>（方法）</h4>
 <pre><code class="language-cpp">void InstallNatives()</code></pre>
 <p>安装脚本原语：setTimeout / setInterval / clearTimeout / clearInterval / queueMicrotask（绑定本循环实例）。</p>
+<h2 id="asl-scripting-forthinterpreterh">ASL/Scripting/ForthInterpreter.h</h2>
+<h4 id="forthtokenkind类型"><code>ForthTokenKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class ForthTokenKind : UInt8 {</code></pre>
+<p>Forth 指令种类。</p>
+<h4 id="literal枚举值"><code>Literal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Literal = 0</code></pre>
+<p>压入立即数。</p>
+<h4 id="call枚举值"><code>Call</code>（枚举值）</h4>
+<pre><code class="language-cpp">Call = 1</code></pre>
+<p>调用字典中的词。</p>
+<h4 id="jumpifzero枚举值"><code>JumpIfZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">JumpIfZero = 2</code></pre>
+<p>栈顶为 0 时跳转。</p>
+<h4 id="jump枚举值"><code>Jump</code>（枚举值）</h4>
+<pre><code class="language-cpp">Jump = 3</code></pre>
+<p>无条件跳转。</p>
+<h4 id="forthtoken类型"><code>ForthToken</code>（类型）</h4>
+<pre><code class="language-cpp">struct ForthToken {</code></pre>
+<p>一条线程化指令。</p>
+<h4 id="forthtokenkind字段"><code>ForthToken::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">ForthTokenKind Kind = ForthTokenKind::Literal</code></pre>
+<p>种类。</p>
+<h4 id="forthtokenvalue字段"><code>ForthToken::Value</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Value</code></pre>
+<p>立即数（仅 Literal 有效）。</p>
+<h4 id="forthtokentarget字段"><code>ForthToken::Target</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Target</code></pre>
+<p>跳转目标（仅 Jump/JumpIfZero 有效）。</p>
+<h4 id="forthtokenword字段"><code>ForthToken::Word</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Word</code></pre>
+<p>被调用的词下标（仅 Call 有效）。</p>
+<h4 id="forthinterpreter类型"><code>ForthInterpreter</code>（类型）</h4>
+<pre><code class="language-cpp">class ForthInterpreter final {</code></pre>
+<p>Forth 解释器。</p>
+<h4 id="forthinterpreterdefaultsteplimit字段"><code>ForthInterpreter::DefaultStepLimit</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DefaultStepLimit = 500000</code></pre>
+<p>默认步数上限。</p>
+<h4 id="forthinterpretermaxcalldepth字段"><code>ForthInterpreter::MaxCallDepth</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Int32 MaxCallDepth = 500</code></pre>
+<p>默认调用深度上限。</p>
+<h4 id="forthinterpreterforthinterpreter方法"><code>ForthInterpreter::ForthInterpreter</code>（方法）</h4>
+<pre><code class="language-cpp">ForthInterpreter()</code></pre>
+<p>构造解释器（内建词已装好）。</p>
+<h4 id="forthinterpreterclear方法"><code>ForthInterpreter::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>清空字典、栈与输出（内建词重新安装）。</p>
+<h4 id="forthinterpretersetsteplimit方法"><code>ForthInterpreter::SetStepLimit</code>（方法）</h4>
+<pre><code class="language-cpp">void SetStepLimit(SizeType limit) noexcept</code></pre>
+<p>设置步数上限。</p>
+<ul><li>参数 <code>limit</code>：上限。</li></ul>
+<h4 id="forthinterpretersteps方法"><code>ForthInterpreter::Steps</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Steps() const noexcept</code></pre>
+<p>已执行指令数。</p>
+<ul><li>返回：步数。</li></ul>
+<h4 id="forthinterpreteroutput方法"><code>ForthInterpreter::Output</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Output() const noexcept</code></pre>
+<p>输出缓冲（由 . / cr / emit 写入）。</p>
+<ul><li>返回：输出文本。</li></ul>
+<h4 id="forthinterpreterdatastack方法"><code>ForthInterpreter::DataStack</code>（方法）</h4>
+<pre><code class="language-cpp">const Collections::List&lt;Int64&gt;&amp; DataStack() const noexcept</code></pre>
+<p>数据栈。</p>
+<ul><li>返回：数据栈只读引用。</li></ul>
+<h4 id="forthinterpreterdepth方法"><code>ForthInterpreter::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Depth() const noexcept</code></pre>
+<p>数据栈深度。</p>
+<ul><li>返回：元素个数。</li></ul>
+<h4 id="forthinterpreterwordcount方法"><code>ForthInterpreter::WordCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType WordCount() const noexcept</code></pre>
+<p>字典中的词数（含内建）。</p>
+<ul><li>返回：词数。</li></ul>
+<h4 id="forthinterpreterevaluate方法"><code>ForthInterpreter::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Evaluate(StringView source, String* error = nullptr)</code></pre>
+<p>编译并执行一段源码。</p>
+<ul><li>参数 <code>source</code>：源码。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="forthinterpretercompile方法"><code>ForthInterpreter::Compile</code>（方法）</h4>
+<pre><code class="language-cpp">bool Compile(StringView source, String* error = nullptr)</code></pre>
+<p>只编译不执行（用于检查语法）。</p>
+<ul><li>参数 <code>source</code>：源码。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：编译成功返回 true。</li></ul>
+<h4 id="forthinterpreterhasword方法"><code>ForthInterpreter::HasWord</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasWord(StringView name) const</code></pre>
+<p>某个词是否存在。</p>
+<ul><li>参数 <code>name</code>：词名。</li><li>返回：存在返回 true。</li></ul>
 <h2 id="asl-scripting-graphicsbindingh">ASL/Scripting/GraphicsBinding.h</h2>
 <h4 id="rootentry类型"><code>RootEntry</code>（类型）</h4>
 <pre><code class="language-cpp">struct RootEntry {</code></pre>
@@ -1609,6 +1691,264 @@
 <h4 id="registerallocatorminimumregisters方法"><code>RegisterAllocator::MinimumRegisters</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType MinimumRegisters( const std::vector&lt;LiveInterval&gt;&amp; intervals)</code></pre>
 <p>区间图的最少寄存器数（= 最大重叠数 = 团数）。也用作任意分配 的溢出下界：R 个寄存器对大小为 M 的团至少溢出 M-R 个区间。</p>
+<h2 id="asl-scripting-registermachineh">ASL/Scripting/RegisterMachine.h</h2>
+<h4 id="registeropcode类型"><code>RegisterOpcode</code>（类型）</h4>
+<pre><code class="language-cpp">enum class RegisterOpcode : UInt8 {</code></pre>
+<p>寄存器虚拟机的操作码。</p>
+<h4 id="nop枚举值"><code>Nop</code>（枚举值）</h4>
+<pre><code class="language-cpp">Nop = 0</code></pre>
+<p>空操作。</p>
+<h4 id="loadimm枚举值"><code>LoadImm</code>（枚举值）</h4>
+<pre><code class="language-cpp">LoadImm = 1</code></pre>
+<p>装入立即数。</p>
+<h4 id="move枚举值"><code>Move</code>（枚举值）</h4>
+<pre><code class="language-cpp">Move = 2</code></pre>
+<p>寄存器复制。</p>
+<h4 id="add枚举值"><code>Add</code>（枚举值）</h4>
+<pre><code class="language-cpp">Add = 3</code></pre>
+<p>加法。</p>
+<h4 id="sub枚举值"><code>Sub</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sub = 4</code></pre>
+<p>减法。</p>
+<h4 id="mul枚举值"><code>Mul</code>（枚举值）</h4>
+<pre><code class="language-cpp">Mul = 5</code></pre>
+<p>乘法。</p>
+<h4 id="div枚举值"><code>Div</code>（枚举值）</h4>
+<pre><code class="language-cpp">Div = 6</code></pre>
+<p>除法（整除）。</p>
+<h4 id="mod枚举值"><code>Mod</code>（枚举值）</h4>
+<pre><code class="language-cpp">Mod = 7</code></pre>
+<p>取余。</p>
+<h4 id="neg枚举值"><code>Neg</code>（枚举值）</h4>
+<pre><code class="language-cpp">Neg = 8</code></pre>
+<p>取负。</p>
+<h4 id="load枚举值"><code>Load</code>（枚举值）</h4>
+<pre><code class="language-cpp">Load = 9</code></pre>
+<p>内存读取。</p>
+<h4 id="store枚举值"><code>Store</code>（枚举值）</h4>
+<pre><code class="language-cpp">Store = 10</code></pre>
+<p>内存写入。</p>
+<h4 id="jump枚举值"><code>Jump</code>（枚举值）</h4>
+<pre><code class="language-cpp">Jump = 11</code></pre>
+<p>无条件跳转。</p>
+<h4 id="jumpifzero枚举值"><code>JumpIfZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">JumpIfZero = 12</code></pre>
+<p>为零跳转。</p>
+<h4 id="jumpifnotzero枚举值"><code>JumpIfNotZero</code>（枚举值）</h4>
+<pre><code class="language-cpp">JumpIfNotZero = 13</code></pre>
+<p>非零跳转。</p>
+<h4 id="jumpifless枚举值"><code>JumpIfLess</code>（枚举值）</h4>
+<pre><code class="language-cpp">JumpIfLess = 14</code></pre>
+<p>小于跳转。</p>
+<h4 id="halt枚举值"><code>Halt</code>（枚举值）</h4>
+<pre><code class="language-cpp">Halt = 15</code></pre>
+<p>停机。</p>
+<h4 id="registerinstruction类型"><code>RegisterInstruction</code>（类型）</h4>
+<pre><code class="language-cpp">struct RegisterInstruction {</code></pre>
+<p>一条寄存器指令。</p>
+<h4 id="registerinstructionop字段"><code>RegisterInstruction::Op</code>（字段）</h4>
+<pre><code class="language-cpp">RegisterOpcode Op = RegisterOpcode::Nop</code></pre>
+<p>操作码。</p>
+<h4 id="registerinstructiondestination字段"><code>RegisterInstruction::Destination</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Destination</code></pre>
+<p>目标/第一个源寄存器。</p>
+<h4 id="registerinstructionsourcea字段"><code>RegisterInstruction::SourceA</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 SourceA</code></pre>
+<p>第二个源寄存器。</p>
+<h4 id="registerinstructionsourceb字段"><code>RegisterInstruction::SourceB</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 SourceB</code></pre>
+<p>第三个源寄存器。</p>
+<h4 id="registerinstructionimmediate字段"><code>RegisterInstruction::Immediate</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Immediate</code></pre>
+<p>立即数（含跳转目标序号）。</p>
+<h4 id="registermachine类型"><code>RegisterMachine</code>（类型）</h4>
+<pre><code class="language-cpp">class RegisterMachine final {</code></pre>
+<p>寄存器式虚拟机。</p>
+<h4 id="registermachineregistercount字段"><code>RegisterMachine::RegisterCount</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Int32 RegisterCount = 32</code></pre>
+<p>寄存器数量。</p>
+<h4 id="registermachinememorysize字段"><code>RegisterMachine::MemorySize</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType MemorySize = 1u &lt;&lt; 16</code></pre>
+<p>内存单元数量。</p>
+<h4 id="registermachinecode字段"><code>RegisterMachine::Code</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;RegisterInstruction&gt; Code</code></pre>
+<p>程序指令。</p>
+<h4 id="registermachineregisters字段"><code>RegisterMachine::Registers</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Registers[RegisterCount] = {}</code></pre>
+<p>寄存器堆。</p>
+<h4 id="registermachinememory字段"><code>RegisterMachine::Memory</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;Int64&gt; Memory</code></pre>
+<p>内存（64 位单元）。</p>
+<h4 id="registermachineprogramcounter字段"><code>RegisterMachine::ProgramCounter</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 ProgramCounter</code></pre>
+<p>程序计数器。</p>
+<h4 id="registermachinehalted字段"><code>RegisterMachine::Halted</code>（字段）</h4>
+<pre><code class="language-cpp">bool Halted = false</code></pre>
+<p>是否已停机。</p>
+<h4 id="registermachinecycles字段"><code>RegisterMachine::Cycles</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Cycles</code></pre>
+<p>已执行指令数。</p>
+<h4 id="registermachineregistermachine方法"><code>RegisterMachine::RegisterMachine</code>（方法）</h4>
+<pre><code class="language-cpp">RegisterMachine()</code></pre>
+<p>构造：初始化内存。</p>
+<h4 id="registermachinereset方法"><code>RegisterMachine::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset()</code></pre>
+<p>清除寄存器、内存与运行状态（保留程序）。</p>
+<h4 id="registermachineregistervalue方法"><code>RegisterMachine::RegisterValue</code>（方法）</h4>
+<pre><code class="language-cpp">Int64 RegisterValue(Int32 index) const noexcept</code></pre>
+<p>取寄存器值（越界返回 0）。</p>
+<ul><li>参数 <code>index</code>：寄存器下标。</li><li>返回：值。</li></ul>
+<h4 id="registermachineassemble方法"><code>RegisterMachine::Assemble</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Assemble(StringView text, Collections::List&lt;RegisterInstruction&gt;&amp; code, String* error = nullptr)</code></pre>
+<p>汇编加载程序（支持 <code>标签:</code> 与 <code>;</code>/<code>#</code> 注释）。</p>
+<ul><li>参数 <code>text</code>：汇编文本。</li><li>参数 <code>error</code>：可选错误说明（含行号）。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="registermachineloadassembly方法"><code>RegisterMachine::LoadAssembly</code>（方法）</h4>
+<pre><code class="language-cpp">bool LoadAssembly(StringView text, String* error = nullptr)</code></pre>
+<p>汇编加载到本虚拟机（替换现有程序并重置状态）。</p>
+<ul><li>参数 <code>text</code>：汇编文本。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="registermachinerun方法"><code>RegisterMachine::Run</code>（方法）</h4>
+<pre><code class="language-cpp">bool Run(SizeType maxSteps = 1000000, String* error = nullptr)</code></pre>
+<p>执行程序。</p>
+<ul><li>参数 <code>maxSteps</code>：最大执行步数（防止死循环）。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：正常停机或到达程序末尾返回 true。</li></ul>
+<h4 id="registermachinedisassemble方法"><code>RegisterMachine::Disassemble</code>（方法）</h4>
+<pre><code class="language-cpp">String Disassemble() const</code></pre>
+<p>反汇编为文本（每行一条）。</p>
+<ul><li>返回：汇编文本。</li></ul>
+<h4 id="registermachineopcodename方法"><code>RegisterMachine::OpcodeName</code>（方法）</h4>
+<pre><code class="language-cpp">static String OpcodeName(RegisterOpcode op)</code></pre>
+<p>操作码转小写名称。</p>
+<ul><li>参数 <code>op</code>：操作码。</li><li>返回：名称。</li></ul>
+<h4 id="registermachinetryparseopcode方法"><code>RegisterMachine::TryParseOpcode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParseOpcode(StringView text, RegisterOpcode&amp; op)</code></pre>
+<p>解析操作码。</p>
+<ul><li>参数 <code>text</code>：名称（大小写不敏感）。</li><li>参数 <code>op</code>：输出操作码。</li><li>返回：成功返回 true。</li></ul>
+<h2 id="asl-scripting-schemeinterpreterh">ASL/Scripting/SchemeInterpreter.h</h2>
+<h4 id="schemekind类型"><code>SchemeKind</code>（类型）</h4>
+<pre><code class="language-cpp">enum class SchemeKind : UInt8 {</code></pre>
+<p>Scheme 值的种类。</p>
+<h4 id="nil枚举值"><code>Nil</code>（枚举值）</h4>
+<pre><code class="language-cpp">Nil = 0</code></pre>
+<p>空表 ()。</p>
+<h4 id="boolean枚举值"><code>Boolean</code>（枚举值）</h4>
+<pre><code class="language-cpp">Boolean = 1</code></pre>
+<p>布尔值 #t / #f。</p>
+<h4 id="number枚举值"><code>Number</code>（枚举值）</h4>
+<pre><code class="language-cpp">Number = 2</code></pre>
+<p>数值（统一用双精度表示）。</p>
+<h4 id="string枚举值"><code>String</code>（枚举值）</h4>
+<pre><code class="language-cpp">String = 3</code></pre>
+<p>字符串。</p>
+<h4 id="symbol枚举值"><code>Symbol</code>（枚举值）</h4>
+<pre><code class="language-cpp">Symbol = 4</code></pre>
+<p>符号（未求值的名字）。</p>
+<h4 id="pair枚举值"><code>Pair</code>（枚举值）</h4>
+<pre><code class="language-cpp">Pair = 5</code></pre>
+<p>序对（表的基本单元）。</p>
+<h4 id="builtin枚举值"><code>Builtin</code>（枚举值）</h4>
+<pre><code class="language-cpp">Builtin = 6</code></pre>
+<p>内建函数。</p>
+<h4 id="lambda枚举值"><code>Lambda</code>（枚举值）</h4>
+<pre><code class="language-cpp">Lambda = 7</code></pre>
+<p>用户闭包。</p>
+<h4 id="schemevalue类型"><code>SchemeValue</code>（类型）</h4>
+<pre><code class="language-cpp">struct SchemeValue {</code></pre>
+<p>一个 Scheme 值（arena 节点）。</p>
+<h4 id="schemevaluekind字段"><code>SchemeValue::Kind</code>（字段）</h4>
+<pre><code class="language-cpp">SchemeKind Kind = SchemeKind::Nil</code></pre>
+<p>种类。</p>
+<h4 id="schemevalueboolean字段"><code>SchemeValue::Boolean</code>（字段）</h4>
+<pre><code class="language-cpp">bool Boolean = false</code></pre>
+<p>布尔值（仅 Boolean 有效）。</p>
+<h4 id="schemevaluenumber字段"><code>SchemeValue::Number</code>（字段）</h4>
+<pre><code class="language-cpp">double Number = 0.0</code></pre>
+<p>数值（仅 Number 有效）。</p>
+<h4 id="schemevaluetext字段"><code>SchemeValue::Text</code>（字段）</h4>
+<pre><code class="language-cpp">String Text</code></pre>
+<p>符号名或字符串内容。</p>
+<h4 id="schemevaluepairindex字段"><code>SchemeValue::PairIndex</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 PairIndex = -1</code></pre>
+<p>序对下标（仅 Pair 有效）。</p>
+<h4 id="schemevaluebuiltinindex字段"><code>SchemeValue::BuiltinIndex</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 BuiltinIndex = -1</code></pre>
+<p>内建函数编号（仅 Builtin 有效）。</p>
+<h4 id="schemevaluelambdaindex字段"><code>SchemeValue::LambdaIndex</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 LambdaIndex = -1</code></pre>
+<p>闭包下标（仅 Lambda 有效）。</p>
+<h4 id="schemeinterpreter类型"><code>SchemeInterpreter</code>（类型）</h4>
+<pre><code class="language-cpp">class SchemeInterpreter final {</code></pre>
+<p>Scheme 解释器。</p>
+<h4 id="schemeinterpreterdefaultsteplimit字段"><code>SchemeInterpreter::DefaultStepLimit</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr SizeType DefaultStepLimit = 200000</code></pre>
+<p>默认步数上限。</p>
+<h4 id="schemeinterpretermaxdepth字段"><code>SchemeInterpreter::MaxDepth</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Int32 MaxDepth = 400</code></pre>
+<p>默认递归深度上限。</p>
+<h4 id="schemeinterpreterschemeinterpreter方法"><code>SchemeInterpreter::SchemeInterpreter</code>（方法）</h4>
+<pre><code class="language-cpp">SchemeInterpreter()</code></pre>
+<p>构造空解释器（全局环境与内建函数已就绪）。</p>
+<h4 id="schemeinterpreterclear方法"><code>SchemeInterpreter::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear()</code></pre>
+<p>重置 arena、全局环境与输出。</p>
+<h4 id="schemeinterpretersetsteplimit方法"><code>SchemeInterpreter::SetStepLimit</code>（方法）</h4>
+<pre><code class="language-cpp">void SetStepLimit(SizeType limit) noexcept</code></pre>
+<p>设置步数上限。</p>
+<ul><li>参数 <code>limit</code>：上限；0 表示立即失败。</li></ul>
+<h4 id="schemeinterpretersteps方法"><code>SchemeInterpreter::Steps</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Steps() const noexcept</code></pre>
+<p>已执行步数。</p>
+<ul><li>返回：步数。</li></ul>
+<h4 id="schemeinterpreteroutput方法"><code>SchemeInterpreter::Output</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Output() const noexcept</code></pre>
+<p>被 display / newline 写入的输出。</p>
+<ul><li>返回：输出文本。</li></ul>
+<h4 id="schemeinterpretermakenil方法"><code>SchemeInterpreter::MakeNil</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 MakeNil()</code></pre>
+<p>构造空表值。</p>
+<ul><li>返回：值句柄。</li></ul>
+<h4 id="schemeinterpretermakeboolean方法"><code>SchemeInterpreter::MakeBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 MakeBoolean(bool value)</code></pre>
+<p>构造布尔值。</p>
+<ul><li>参数 <code>value</code>：取值。</li><li>返回：值句柄。</li></ul>
+<h4 id="schemeinterpretermakenumber方法"><code>SchemeInterpreter::MakeNumber</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 MakeNumber(double value)</code></pre>
+<p>构造数值。</p>
+<ul><li>参数 <code>value</code>：数值。</li><li>返回：值句柄。</li></ul>
+<h4 id="schemeinterpretermakestring方法"><code>SchemeInterpreter::MakeString</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 MakeString(const String&amp; text)</code></pre>
+<p>构造字符串。</p>
+<ul><li>参数 <code>text</code>：内容。</li><li>返回：值句柄。</li></ul>
+<h4 id="schemeinterpreterintern方法"><code>SchemeInterpreter::Intern</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Intern(StringView name)</code></pre>
+<p>构造/复用符号（同名字符串返回同一句柄，保证 eq? 语义）。</p>
+<ul><li>参数 <code>name</code>：符号名。</li><li>返回：值句柄。</li></ul>
+<h4 id="schemeinterpretercons方法"><code>SchemeInterpreter::Cons</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 Cons(Int32 head, Int32 tail)</code></pre>
+<p>构造序对。</p>
+<ul><li>参数 <code>head</code>：head 值句柄。</li><li>参数 <code>tail</code>：tail 值句柄。</li><li>返回：值句柄。</li></ul>
+<h4 id="schemeinterpreterkindof方法"><code>SchemeInterpreter::KindOf</code>（方法）</h4>
+<pre><code class="language-cpp">SchemeKind KindOf(Int32 value) const</code></pre>
+<p>查询值种类。</p>
+<ul><li>参数 <code>value</code>：值句柄。</li><li>返回：种类；句柄非法时返回 Nil。</li></ul>
+<h4 id="schemeinterpreternumbervalue方法"><code>SchemeInterpreter::NumberValue</code>（方法）</h4>
+<pre><code class="language-cpp">double NumberValue(Int32 value) const</code></pre>
+<p>读数值。</p>
+<ul><li>参数 <code>value</code>：值句柄。</li><li>返回：数值；类型不符返回 0。</li></ul>
+<h4 id="schemeinterpreterevaluate方法"><code>SchemeInterpreter::Evaluate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Evaluate(StringView source, String* error = nullptr)</code></pre>
+<p>求值一段源码（可含多个顶层表达式，按顺序求值，返回最后一个）。</p>
+<ul><li>参数 <code>source</code>：源码。</li><li>参数 <code>error</code>：可选错误说明（含行号）。</li><li>返回：成功返回 true；失败时 给出原因。</li></ul>
+<h4 id="schemeinterpreterevaluatevalue方法"><code>SchemeInterpreter::EvaluateValue</code>（方法）</h4>
+<pre><code class="language-cpp">Int32 EvaluateValue(StringView source, String* error = nullptr)</code></pre>
+<p>求值源码并返回最后一个表达式的值句柄。</p>
+<ul><li>参数 <code>source</code>：源码。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：值句柄；失败返回 -1。</li></ul>
+<h4 id="schemeinterpreterevaluatenumber方法"><code>SchemeInterpreter::EvaluateNumber</code>（方法）</h4>
+<pre><code class="language-cpp">bool EvaluateNumber(StringView source, double&amp; value, String* error = nullptr)</code></pre>
+<p>求值源码并要求结果为数值。</p>
+<ul><li>参数 <code>source</code>：源码。</li><li>参数 <code>value</code>：输出数值。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="schemeinterpretertotext方法"><code>SchemeInterpreter::ToText</code>（方法）</h4>
+<pre><code class="language-cpp">String ToText(Int32 value) const</code></pre>
+<p>把值打印成 Scheme 文本形式。</p>
+<ul><li>参数 <code>value</code>：值句柄。</li><li>返回：文本；句柄非法时返回占位文本 #invalid。</li></ul>
 <h2 id="asl-scripting-scriptengineh">ASL/Scripting/ScriptEngine.h</h2>
 <h4 id="scriptlanguage类型"><code>ScriptLanguage</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ScriptLanguage : UInt8 {</code></pre>

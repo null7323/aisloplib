@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 81 |
-| 类型 / 别名 | 299 |
-| 方法 / 函数 | 1184 |
-| 字段 | 553 |
+| 头文件 | 85 |
+| 类型 / 别名 | 312 |
+| 方法 / 函数 | 1217 |
+| 字段 | 578 |
 | 枚举值 | 436 |
-| 符号总数 | 2472 |
-| 已文档化 | 2472 |
+| 符号总数 | 2543 |
+| 已文档化 | 2543 |
 
 ## 头文件
 
@@ -21,10 +21,13 @@
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
 - `ASL/Net/Http3Frame.h`
+- `ASL/Net/HttpMiddleware.h`
+- `ASL/Net/HttpRouter.h`
 - `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
 - `ASL/Net/IrcMessage.h`
+- `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
 - `ASL/Net/MacAddressBits.h`
 - `ASL/Net/MemcachedText.h`
@@ -47,6 +50,7 @@
 - `ASL/Net/SipMessage.h`
 - `ASL/Net/SnmpMessage.h`
 - `ASL/Net/Socks5.h`
+- `ASL/Net/SseWriter.h`
 - `ASL/Net/Stun.h`
 - `ASL/Net/Syslog.h`
 - `ASL/Net/TftpPacket.h`
@@ -1151,6 +1155,399 @@ static std::vector<UInt8> BuildMaxPushId(UInt64 pushId)
 
 MAX_PUSH_ID 载荷。
 
+## ASL/Net/HttpMiddleware.h
+
+#### `HttpHeaderPair`（类型）
+
+```cpp
+struct HttpHeaderPair {
+```
+
+一个请求头（名字 + 值）。
+
+#### `HttpHeaderPair::Name`（字段）
+
+```cpp
+String Name
+```
+
+头名。
+
+#### `HttpHeaderPair::Value`（字段）
+
+```cpp
+String Value
+```
+
+头值。
+
+#### `HttpPipelineRequest`（类型）
+
+```cpp
+struct HttpPipelineRequest {
+```
+
+管道请求。
+
+#### `HttpPipelineRequest::Method`（字段）
+
+```cpp
+String Method
+```
+
+方法（大写）。
+
+#### `HttpPipelineRequest::Path`（字段）
+
+```cpp
+String Path
+```
+
+路径。
+
+#### `HttpPipelineRequest::Body`（字段）
+
+```cpp
+String Body
+```
+
+请求体。
+
+#### `HttpPipelineRequest::Headers`（字段）
+
+```cpp
+Collections::List<HttpHeaderPair> Headers
+```
+
+请求头。
+
+#### `HttpPipelineRequest::Header`（方法）
+
+```cpp
+String Header(StringView name) const
+```
+
+取请求头（名字大小写不敏感，返回最后一个匹配项）。
+
+- 参数 `name`：头名。
+- 返回：头值；不存在返回空串。
+#### `HttpPipelineRequest::SetHeader`（方法）
+
+```cpp
+void SetHeader(const String& name, const String& value)
+```
+
+设置请求头（同名覆盖）。
+
+- 参数 `name`：头名。
+- 参数 `value`：头值。
+#### `HttpPipelineResponse`（类型）
+
+```cpp
+struct HttpPipelineResponse {
+```
+
+管道响应。
+
+#### `HttpPipelineResponse::StatusCode`（字段）
+
+```cpp
+Int32 StatusCode = 200
+```
+
+状态码。
+
+#### `HttpPipelineResponse::ContentType`（字段）
+
+```cpp
+String ContentType
+```
+
+内容类型。
+
+#### `HttpPipelineResponse::Body`（字段）
+
+```cpp
+String Body
+```
+
+响应体。
+
+#### `HttpPipelineResponse::Headers`（字段）
+
+```cpp
+Collections::List<HttpHeaderPair> Headers
+```
+
+响应头。
+
+#### `HttpPipelineResponse::Written`（字段）
+
+```cpp
+bool Written = false
+```
+
+是否已被某个中间件写过（用于终点判断）。
+
+#### `HttpPipelineResponse::Header`（方法）
+
+```cpp
+String Header(StringView name) const
+```
+
+取响应头（名字大小写不敏感）。
+
+- 参数 `name`：头名。
+- 返回：头值；不存在返回空串。
+#### `HttpPipelineResponse::SetHeader`（方法）
+
+```cpp
+void SetHeader(const String& name, const String& value)
+```
+
+设置响应头（同名覆盖）。
+
+- 参数 `name`：头名。
+- 参数 `value`：头值。
+#### `HttpTerminalHandler`（别名）
+
+```cpp
+using HttpTerminalHandler = std::function<void(HttpPipelineRequest&, HttpPipelineResponse&)>
+```
+
+终点处理函数。
+
+#### `HttpMiddleware`（别名）
+
+```cpp
+using HttpMiddleware = std::function<void(HttpPipelineRequest&, HttpPipelineResponse&, const std::function<void()>&)>
+```
+
+中间件函数（第三个参数是"继续"）。
+
+#### `HttpMiddlewarePipeline`（类型）
+
+```cpp
+class HttpMiddlewarePipeline final {
+```
+
+同步 HTTP 中间件管道。
+
+#### `HttpMiddlewarePipeline::Use`（方法）
+
+```cpp
+HttpMiddlewarePipeline& Use(HttpMiddleware middleware)
+```
+
+注册一个中间件（按注册顺序执行）。
+
+- 参数 `middleware`：中间件。
+- 返回：自身引用，便于链式注册。
+#### `HttpMiddlewarePipeline::SetHandler`（方法）
+
+```cpp
+HttpMiddlewarePipeline& SetHandler(HttpTerminalHandler handler)
+```
+
+设置终点处理函数。
+
+- 参数 `handler`：处理函数。
+- 返回：自身引用。
+#### `HttpMiddlewarePipeline::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+已注册中间件数量。
+
+- 返回：数量。
+#### `HttpMiddlewarePipeline::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空中间件与终点处理函数。
+
+#### `HttpMiddlewarePipeline::Run`（方法）
+
+```cpp
+void Run(HttpPipelineRequest& request, HttpPipelineResponse& response) const
+```
+
+执行管道。
+
+- 参数 `request`：请求。
+- 参数 `response`：响应（调用前应处于初始状态）。
+#### `HttpMiddlewarePipeline::MakePathPrefix`（方法）
+
+```cpp
+static HttpMiddleware MakePathPrefix(const String& prefix)
+```
+
+构造一个"仅在路径前缀匹配时继续"的中间件。
+
+- 参数 `prefix`：路径前缀（如 /api）。
+- 返回：中间件。
+#### `HttpMiddlewarePipeline::MakeResponseHeader`（方法）
+
+```cpp
+static HttpMiddleware MakeResponseHeader(const String& name, const String& value)
+```
+
+构造一个"在链条返回后追加响应头"的中间件。
+
+- 参数 `name`：头名。
+- 参数 `value`：头值。
+- 返回：中间件。
+#### `HttpMiddlewarePipeline::MakeRequireHeader`（方法）
+
+```cpp
+static HttpMiddleware MakeRequireHeader(const String& headerName)
+```
+
+构造一个"要求请求头存在"的中间件（缺失则 401）。
+
+- 参数 `headerName`：请求头名。
+- 返回：中间件。
+## ASL/Net/HttpRouter.h
+
+#### `HttpRouteParameter`（类型）
+
+```cpp
+struct HttpRouteParameter {
+```
+
+一个路径参数。
+
+#### `HttpRouteParameter::Name`（字段）
+
+```cpp
+String Name
+```
+
+参数名（模式里 ':' 或 '*' 之后的部分）。
+
+#### `HttpRouteParameter::Value`（字段）
+
+```cpp
+String Value
+```
+
+参数值。
+
+#### `HttpRouteMatchResult`（类型）
+
+```cpp
+struct HttpRouteMatchResult {
+```
+
+路由匹配结果。
+
+#### `HttpRouteMatchResult::Matched`（字段）
+
+```cpp
+bool Matched = false
+```
+
+是否命中。
+
+#### `HttpRouteMatchResult::RouteIndex`（字段）
+
+```cpp
+Int32 RouteIndex = -1
+```
+
+命中的路由下标；未命中为 -1。
+
+#### `HttpRouteMatchResult::Tag`（字段）
+
+```cpp
+Int32 Tag
+```
+
+注册时附带的标签（通常用作处理函数编号）。
+
+#### `HttpRouteMatchResult::Parameters`（字段）
+
+```cpp
+Collections::List<HttpRouteParameter> Parameters
+```
+
+提取到的路径参数（按模式中出现顺序）。
+
+#### `HttpRouter`（类型）
+
+```cpp
+class HttpRouter final {
+```
+
+HTTP 路由表。
+
+#### `HttpRouter::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空所有路由。
+
+#### `HttpRouter::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+已注册路由数。
+
+- 返回：路由数量。
+#### `HttpRouter::Add`（方法）
+
+```cpp
+bool Add(StringView method, StringView pattern, Int32 tag = 0, String* error = nullptr)
+```
+
+注册一条路由。
+
+- 参数 `method`：方法（大写；'*' 表示任意）。
+- 参数 `pattern`：路径模式。
+- 参数 `tag`：调用方标签。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `HttpRouter::Match`（方法）
+
+```cpp
+bool Match(StringView method, StringView path, HttpRouteMatchResult& result) const
+```
+
+匹配一个请求。
+
+- 参数 `method`：请求方法（大小写不敏感）。
+- 参数 `path`：请求路径（可带查询串）。
+- 参数 `result`：输出匹配结果。
+- 返回：命中返回 true。
+#### `HttpRouter::Match`（方法）
+
+```cpp
+bool Match(StringView method, StringView path, Int32& tag) const
+```
+
+只关心标签时的简化匹配。
+
+- 参数 `method`：请求方法。
+- 参数 `path`：请求路径。
+- 参数 `tag`：输出标签。
+- 返回：命中返回 true。
+#### `HttpRouter::ToText`（方法）
+
+```cpp
+String ToText() const
+```
+
+把路由表打印成文本（每行一条，便于日志排查）。
+
+- 返回：路由表文本。
 ## ASL/Net/Icmpv6Packet.h
 
 #### `Icmpv6Echo`（类型）
@@ -1543,6 +1940,129 @@ static bool Format(const IrcMessage& message, std::string& output)
 - 参数 `message`：消息内容。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：字段合法且总长不超过 512 时返回 true。
+## ASL/Net/JsonRpcDispatcher.h
+
+#### `JsonRpcErrorCodes`（类型）
+
+```cpp
+struct JsonRpcErrorCodes final {
+```
+
+JSON-RPC 2.0 标准错误码。
+
+#### `JsonRpcErrorCodes::ParseError`（字段）
+
+```cpp
+static constexpr Int32 ParseError = -32700
+```
+
+JSON 解析失败。
+
+#### `JsonRpcErrorCodes::InvalidRequest`（字段）
+
+```cpp
+static constexpr Int32 InvalidRequest = -32600
+```
+
+请求对象不合法。
+
+#### `JsonRpcErrorCodes::MethodNotFound`（字段）
+
+```cpp
+static constexpr Int32 MethodNotFound = -32601
+```
+
+方法不存在。
+
+#### `JsonRpcErrorCodes::InvalidParams`（字段）
+
+```cpp
+static constexpr Int32 InvalidParams = -32602
+```
+
+参数不合法。
+
+#### `JsonRpcDispatcher`（类型）
+
+```cpp
+class JsonRpcDispatcher final {
+```
+
+JSON-RPC 2.0 分派器。
+
+#### `JsonRpcDispatcher::Register`（方法）
+
+```cpp
+bool Register(StringView method, Int32 tag, String* error = nullptr)
+```
+
+注册一个方法。
+
+- 参数 `method`：方法名。
+- 参数 `tag`：调用方标签（通常映射到处理函数）。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `JsonRpcDispatcher::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+已注册方法数。
+
+- 返回：数量。
+#### `JsonRpcDispatcher::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空方法表。
+
+#### `JsonRpcDispatcher::TryFind`（方法）
+
+```cpp
+bool TryFind(StringView method, Int32& tag) const
+```
+
+查询方法标签。
+
+- 参数 `method`：方法名。
+- 参数 `tag`：输出标签。
+- 返回：存在返回 true。
+#### `JsonRpcDispatcher::Dispatch`（方法）
+
+```cpp
+Serialization::JsonValue Dispatch( const Serialization::JsonValue& request) const
+```
+
+分派一个已解析的请求。
+
+- 参数 `request`：请求值（对象或数组）。
+- 返回：响应值；通知或全通知批量返回 null。
+#### `JsonRpcDispatcher::DispatchText`（方法）
+
+```cpp
+String DispatchText(StringView text, String* error = nullptr) const
+```
+
+分派一段请求文本。
+
+- 参数 `text`：请求 JSON 文本。
+- 参数 `error`：可选错误说明（仅解析失败时填写）。
+- 返回：响应文本；通知返回空串。
+#### `JsonRpcDispatcher::MakeError`（方法）
+
+```cpp
+static Serialization::JsonValue MakeError( Int32 code, const String& message, const Serialization::JsonValue& id)
+```
+
+构造一个错误响应。
+
+- 参数 `code`：错误码。
+- 参数 `message`：错误消息。
+- 参数 `id`：请求 id（可为 null）。
+- 返回：错误响应对象。
 ## ASL/Net/MacAddress.h
 
 #### `MacAddress`（类型）
@@ -6045,6 +6565,133 @@ static bool ParseReply(const UInt8* data, SizeType size, Socks5ReplyMessage& rep
 
 解析应答。
 
+## ASL/Net/SseWriter.h
+
+#### `SseWriterEvent`（类型）
+
+```cpp
+struct SseWriterEvent {
+```
+
+一个 SSE 事件。
+
+#### `SseWriterEvent::Id`（字段）
+
+```cpp
+String Id
+```
+
+事件 id（可空；不能含换行）。
+
+#### `SseWriterEvent::Event`（字段）
+
+```cpp
+String Event
+```
+
+事件名（可空；不能含换行）。
+
+#### `SseWriterEvent::Data`（字段）
+
+```cpp
+String Data
+```
+
+数据（可空；可含多行）。
+
+#### `SseWriterEvent::RetryMilliseconds`（字段）
+
+```cpp
+Int32 RetryMilliseconds = -1
+```
+
+重连间隔毫秒；负数表示不写 retry 字段。
+
+#### `SseWriter`（类型）
+
+```cpp
+class SseWriter final {
+```
+
+SSE 事件流写出器。
+
+#### `SseWriter::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空累积内容与统计。
+
+#### `SseWriter::Text`（方法）
+
+```cpp
+const String& Text() const noexcept
+```
+
+累积的输出文本。
+
+- 返回：输出文本。
+#### `SseWriter::EventCount`（方法）
+
+```cpp
+SizeType EventCount() const noexcept
+```
+
+已写入的事件数（注释不计）。
+
+- 返回：事件数。
+#### `SseWriter::LastEventId`（方法）
+
+```cpp
+const String& LastEventId() const noexcept
+```
+
+最近一次带 id 的事件 id。
+
+- 返回：事件 id；从未设置时为空。
+#### `SseWriter::Send`（方法）
+
+```cpp
+bool Send(const SseWriterEvent& event, String* error = nullptr)
+```
+
+把一个事件追加到流中。
+
+- 参数 `event`：事件。
+- 参数 `error`：可选错误说明（id/event 含换行时）。
+- 返回：成功返回 true；失败时输出不变。
+#### `SseWriter::Comment`（方法）
+
+```cpp
+bool Comment(StringView comment, String* error = nullptr)
+```
+
+写一行注释（心跳常用）。
+
+- 参数 `comment`：注释文本（不能含换行）。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `SseWriter::Format`（方法）
+
+```cpp
+static String Format(const SseWriterEvent& event)
+```
+
+把事件渲染成文本（不写进流）。
+
+- 参数 `event`：事件。
+- 返回：渲染结果；id/event 含换行时返回空串。
+#### `SseWriter::ContainsNewline`（方法）
+
+```cpp
+static bool ContainsNewline(StringView value)
+```
+
+文本是否含 CR/LF。
+
+- 参数 `value`：文本。
+- 返回：含换行返回 true。
 ## ASL/Net/Stun.h
 
 #### `StunClass`（类型）

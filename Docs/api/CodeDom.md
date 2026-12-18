@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 18 |
-| 类型 / 别名 | 83 |
-| 方法 / 函数 | 300 |
-| 字段 | 71 |
-| 枚举值 | 48 |
-| 符号总数 | 502 |
-| 已文档化 | 502 |
+| 头文件 | 22 |
+| 类型 / 别名 | 99 |
+| 方法 / 函数 | 320 |
+| 字段 | 119 |
+| 枚举值 | 52 |
+| 符号总数 | 590 |
+| 已文档化 | 590 |
 
 ## 头文件
 
+- `ASL/CodeDom/CSharpEmitter.h`
 - `ASL/CodeDom/CodeBuilder.h`
 - `ASL/CodeDom/CodeFormatter.h`
 - `ASL/CodeDom/Compiler.h`
@@ -28,11 +29,188 @@
 - `ASL/CodeDom/Lexer.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
+- `ASL/CodeDom/ProtoSchemaGenerator.h`
 - `ASL/CodeDom/ShaderDiagnostic.h`
 - `ASL/CodeDom/SourceGenerator.h`
+- `ASL/CodeDom/SqlDdlGenerator.h`
 - `ASL/CodeDom/StructuredBufferGenerator.h`
+- `ASL/CodeDom/TypeScriptEmitter.h`
 - `ASL/CodeDom/UiMarkup.h`
 
+## ASL/CodeDom/CSharpEmitter.h
+
+#### `CSharpProperty`（类型）
+
+```cpp
+struct CSharpProperty {
+```
+
+C# 自动属性描述。
+
+#### `CSharpProperty::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（可用 ASL 类型名，发射前会映射为 C# 类型）。
+
+#### `CSharpProperty::Name`（字段）
+
+```cpp
+String Name
+```
+
+属性名。
+
+#### `CSharpProperty::DefaultValue`（字段）
+
+```cpp
+String DefaultValue
+```
+
+可选的初始化表达式；为空表示不写初始化。
+
+#### `CSharpProperty::Nullable`（字段）
+
+```cpp
+bool Nullable = false
+```
+
+是否按值类型加可空后缀（类型本身已带 ? 时忽略）。
+
+#### `CSharpClassDescriptor`（类型）
+
+```cpp
+struct CSharpClassDescriptor {
+```
+
+C# 类描述。
+
+#### `CSharpClassDescriptor::Namespace`（字段）
+
+```cpp
+String Namespace
+```
+
+命名空间（可空；多级用点分隔）。
+
+#### `CSharpClassDescriptor::Name`（字段）
+
+```cpp
+String Name
+```
+
+类名。
+
+#### `CSharpClassDescriptor::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+XML 文档摘要（可空）。
+
+#### `CSharpClassDescriptor::Properties`（字段）
+
+```cpp
+Collections::List<CSharpProperty> Properties
+```
+
+属性列表。
+
+#### `CSharpClassDescriptor::Sealed`（字段）
+
+```cpp
+bool Sealed = true
+```
+
+是否生成 sealed。
+
+#### `CSharpClassDescriptor::EmitUsings`（字段）
+
+```cpp
+bool EmitUsings = true
+```
+
+是否生成 using 段。
+
+#### `CSharpClassDescriptor::EmitToString`（字段）
+
+```cpp
+bool EmitToString = true
+```
+
+是否生成 ToString() 重写。
+
+#### `CSharpEmitter`（类型）
+
+```cpp
+class CSharpEmitter final {
+```
+
+C# 模型类发射器。
+
+#### `CSharpEmitter::CSharpEmitter`（方法）
+
+```cpp
+CSharpEmitter()
+```
+
+静态类，禁止实例化。
+
+#### `CSharpEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const CSharpClassDescriptor& descriptor, String& output, String* error = nullptr)
+```
+
+把类型描述渲染为 C# 源码。
+
+- 参数 `descriptor`：类描述。
+- 参数 `output`：输出源码；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `CSharpEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+ASL 概念类型名映射为 C# 类型名。
+
+- 参数 `type`：类型名（可带 ? 或 [] 后缀）。
+- 返回：映射后的类型名；未知类型原样返回。
+#### `CSharpEmitter::IsValueType`（方法）
+
+```cpp
+static bool IsValueType(StringView type)
+```
+
+是否为 C# 值类型（决定可空后缀是否合法）。
+
+- 参数 `type`：映射后的类型名（可带 ?）。
+- 返回：值类型返回 true。
+#### `CSharpEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name)
+```
+
+是否为合法 C# 标识符。
+
+- 参数 `name`：名字。
+- 返回：合法返回 true。
+#### `CSharpEmitter::IsValidNamespace`（方法）
+
+```cpp
+static bool IsValidNamespace(StringView name)
+```
+
+是否为合法命名空间（点分隔标识符）。
+
+- 参数 `name`：命名空间。
+- 返回：合法返回 true。
 ## ASL/CodeDom/CodeBuilder.h
 
 #### `CodeLanguage`（类型）
@@ -4156,6 +4334,232 @@ bool Process(StringView source, String& output, String& error)
 - 参数 `output`：输出文本。
 - 参数 `error`：失败原因。
 - 返回：成功返回 true。
+## ASL/CodeDom/ProtoSchemaGenerator.h
+
+#### `ProtoField`（类型）
+
+```cpp
+struct ProtoField {
+```
+
+proto 字段描述。
+
+#### `ProtoField::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（可用 ASL 类型名，生成时映射）。
+
+#### `ProtoField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `ProtoField::Number`（字段）
+
+```cpp
+Int32 Number
+```
+
+字段编号（1..536870911）。
+
+#### `ProtoField::Repeated`（字段）
+
+```cpp
+bool Repeated = false
+```
+
+是否 repeated。
+
+#### `ProtoMessage`（类型）
+
+```cpp
+struct ProtoMessage {
+```
+
+proto 消息描述。
+
+#### `ProtoMessage::Name`（字段）
+
+```cpp
+String Name
+```
+
+消息名。
+
+#### `ProtoMessage::Fields`（字段）
+
+```cpp
+Collections::List<ProtoField> Fields
+```
+
+字段列表。
+
+#### `ProtoRpc`（类型）
+
+```cpp
+struct ProtoRpc {
+```
+
+proto RPC 描述。
+
+#### `ProtoRpc::Name`（字段）
+
+```cpp
+String Name
+```
+
+方法名。
+
+#### `ProtoRpc::RequestType`（字段）
+
+```cpp
+String RequestType
+```
+
+请求消息类型。
+
+#### `ProtoRpc::ResponseType`（字段）
+
+```cpp
+String ResponseType
+```
+
+响应消息类型。
+
+#### `ProtoRpc::ClientStreaming`（字段）
+
+```cpp
+bool ClientStreaming = false
+```
+
+是否客户端流式。
+
+#### `ProtoRpc::ServerStreaming`（字段）
+
+```cpp
+bool ServerStreaming = false
+```
+
+是否服务端流式。
+
+#### `ProtoService`（类型）
+
+```cpp
+struct ProtoService {
+```
+
+proto 服务描述。
+
+#### `ProtoService::Name`（字段）
+
+```cpp
+String Name
+```
+
+服务名。
+
+#### `ProtoService::Methods`（字段）
+
+```cpp
+Collections::List<ProtoRpc> Methods
+```
+
+方法列表。
+
+#### `ProtoFile`（类型）
+
+```cpp
+struct ProtoFile {
+```
+
+proto 文件描述。
+
+#### `ProtoFile::Package`（字段）
+
+```cpp
+String Package
+```
+
+包名（可空，多级用点分隔）。
+
+#### `ProtoFile::Messages`（字段）
+
+```cpp
+Collections::List<ProtoMessage> Messages
+```
+
+消息列表。
+
+#### `ProtoFile::Services`（字段）
+
+```cpp
+Collections::List<ProtoService> Services
+```
+
+服务列表。
+
+#### `ProtoSchemaGenerator`（类型）
+
+```cpp
+class ProtoSchemaGenerator final {
+```
+
+proto3 schema 生成器。
+
+#### `ProtoSchemaGenerator::MaxFieldNumber`（字段）
+
+```cpp
+static constexpr Int32 MaxFieldNumber = 536870911
+```
+
+字段编号上限。
+
+#### `ProtoSchemaGenerator::ProtoSchemaGenerator`（方法）
+
+```cpp
+ProtoSchemaGenerator()
+```
+
+静态类，禁止实例化。
+
+#### `ProtoSchemaGenerator::Emit`（方法）
+
+```cpp
+static bool Emit(const ProtoFile& file, String& output, String* error = nullptr)
+```
+
+把描述渲染成 .proto 文本。
+
+- 参数 `file`：文件描述。
+- 参数 `output`：输出文本；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `ProtoSchemaGenerator::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+ASL 类型名映射为 proto3 标量类型。
+
+- 参数 `type`：类型名。
+- 返回：proto 类型名；未知类型原样返回。
+#### `ProtoSchemaGenerator::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name)
+```
+
+是否为合法 proto 标识符。
+
+- 参数 `name`：名字。
+- 返回：合法返回 true。
 ## ASL/CodeDom/ShaderDiagnostic.h
 
 #### `ShaderDiagnosticSeverity`（类型）
@@ -4449,6 +4853,228 @@ static String GenerateForwardDeclarations(const std::vector<String>& names)
 生成一组 struct 前向声明。
 
 - 参数 `names`：类型名列表；空名跳过。
+## ASL/CodeDom/SqlDdlGenerator.h
+
+#### `SqlDialect`（类型）
+
+```cpp
+enum class SqlDialect : UInt8 {
+```
+
+SQL 方言。
+
+#### `Generic`（枚举值）
+
+```cpp
+Generic = 0
+```
+
+通用方言，标识符用双引号。
+
+#### `Sqlite`（枚举值）
+
+```cpp
+Sqlite = 1
+```
+
+SQLite，标识符用双引号。
+
+#### `Postgres`（枚举值）
+
+```cpp
+Postgres = 2
+```
+
+PostgreSQL，标识符用双引号。
+
+#### `MySql`（枚举值）
+
+```cpp
+MySql = 3
+```
+
+MySQL，标识符用反引号。
+
+#### `SqlColumn`（类型）
+
+```cpp
+struct SqlColumn {
+```
+
+一列描述。
+
+#### `SqlColumn::Name`（字段）
+
+```cpp
+String Name
+```
+
+列名。
+
+#### `SqlColumn::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（可用 ASL 类型名，生成时映射为 SQL 类型）。
+
+#### `SqlColumn::PrimaryKey`（字段）
+
+```cpp
+bool PrimaryKey = false
+```
+
+是否主键。
+
+#### `SqlColumn::NotNull`（字段）
+
+```cpp
+bool NotNull = false
+```
+
+是否 NOT NULL。
+
+#### `SqlColumn::Unique`（字段）
+
+```cpp
+bool Unique = false
+```
+
+是否 UNIQUE。
+
+#### `SqlColumn::DefaultValue`（字段）
+
+```cpp
+String DefaultValue
+```
+
+默认值表达式；为空表示不写 DEFAULT。
+
+#### `SqlColumn::ReferenceTable`（字段）
+
+```cpp
+String ReferenceTable
+```
+
+外键引用的表名；为空表示无外键。
+
+#### `SqlColumn::ReferenceColumn`（字段）
+
+```cpp
+String ReferenceColumn
+```
+
+外键引用的列名（引用表非空时使用）。
+
+#### `SqlTable`（类型）
+
+```cpp
+struct SqlTable {
+```
+
+一张表描述。
+
+#### `SqlTable::Schema`（字段）
+
+```cpp
+String Schema
+```
+
+可选的 schema 前缀（如 public）。
+
+#### `SqlTable::Name`（字段）
+
+```cpp
+String Name
+```
+
+表名。
+
+#### `SqlTable::Columns`（字段）
+
+```cpp
+Collections::List<SqlColumn> Columns
+```
+
+列列表（按输出顺序）。
+
+#### `SqlDdlGenerator`（类型）
+
+```cpp
+class SqlDdlGenerator final {
+```
+
+DDL 生成器。
+
+#### `SqlDdlGenerator::SqlDdlGenerator`（方法）
+
+```cpp
+SqlDdlGenerator()
+```
+
+静态类，禁止实例化。
+
+#### `SqlDdlGenerator::Emit`（方法）
+
+```cpp
+static bool Emit(const SqlTable& table, SqlDialect dialect, String& output, bool ifNotExists = false, String* error = nullptr)
+```
+
+生成单张表的 CREATE TABLE 语句。
+
+- 参数 `table`：表描述。
+- 参数 `dialect`：目标方言。
+- 参数 `output`：输出 SQL；失败时保持不变。
+- 参数 `ifNotExists`：是否写 IF NOT EXISTS。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `SqlDdlGenerator::EmitSchema`（方法）
+
+```cpp
+static bool EmitSchema(const Collections::List<SqlTable>& tables, SqlDialect dialect, String& output, bool ifNotExists = false, String* error = nullptr)
+```
+
+生成多张表的 DDL（按输入顺序，空行分隔）。
+
+- 参数 `tables`：表列表。
+- 参数 `dialect`：目标方言。
+- 参数 `output`：输出 SQL；任一表失败时保持不变。
+- 参数 `ifNotExists`：是否写 IF NOT EXISTS。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `SqlDdlGenerator::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把 ASL 概念类型映射为 SQL 类型。
+
+- 参数 `type`：类型名。
+- 返回：SQL 类型名；未知类型原样返回。
+#### `SqlDdlGenerator::QuoteName`（方法）
+
+```cpp
+static String QuoteName(const String& name, SqlDialect dialect, bool quote)
+```
+
+按方言给标识符加引号。
+
+- 参数 `name`：标识符。
+- 参数 `dialect`：方言。
+- 参数 `quote`：是否加引号（false 时原样返回）。
+- 返回：带引号的标识符。
+#### `SqlDdlGenerator::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name)
+```
+
+是否为合法 SQL 标识符（字母/下划线开头，仅字母数字下划线）。
+
+- 参数 `name`：名字。
+- 返回：合法返回 true。
 ## ASL/CodeDom/StructuredBufferGenerator.h
 
 #### `StructuredBufferLanguage`（类型）
@@ -4507,6 +5133,144 @@ static String Generate(StructuredBufferLanguage language, Graphics::Compute::Sha
 
 生成结构体声明。
 
+## ASL/CodeDom/TypeScriptEmitter.h
+
+#### `TypeScriptField`（类型）
+
+```cpp
+struct TypeScriptField {
+```
+
+TypeScript 字段描述。
+
+#### `TypeScriptField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `TypeScriptField::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（ASL 概念名或任意 TS 类型文本）。
+
+#### `TypeScriptField::Optional`（字段）
+
+```cpp
+bool Optional = false
+```
+
+是否可选（输出 `?`）。
+
+#### `TypeScriptField::Readonly`（字段）
+
+```cpp
+bool Readonly = false
+```
+
+是否只读（输出 `readonly`）。
+
+#### `TypeScriptField::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+字段注释（输出为上一行的 // 注释）。
+
+#### `TypeScriptInterface`（类型）
+
+```cpp
+struct TypeScriptInterface {
+```
+
+TypeScript 接口描述。
+
+#### `TypeScriptInterface::Name`（字段）
+
+```cpp
+String Name
+```
+
+接口名。
+
+#### `TypeScriptInterface::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+接口注释（输出为 /** ... */）。
+
+#### `TypeScriptInterface::Fields`（字段）
+
+```cpp
+Collections::List<TypeScriptField> Fields
+```
+
+字段列表。
+
+#### `TypeScriptInterface::Export`（字段）
+
+```cpp
+bool Export = true
+```
+
+是否加 export 前缀。
+
+#### `TypeScriptEmitter`（类型）
+
+```cpp
+class TypeScriptEmitter final {
+```
+
+TypeScript 接口生成器。
+
+#### `TypeScriptEmitter::TypeScriptEmitter`（方法）
+
+```cpp
+TypeScriptEmitter()
+```
+
+静态类，禁止实例化。
+
+#### `TypeScriptEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const TypeScriptInterface& descriptor, String& output, String* error = nullptr)
+```
+
+渲染一个接口。
+
+- 参数 `descriptor`：接口描述。
+- 参数 `output`：输出文本；失败时保持不变。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `TypeScriptEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+ASL 概念类型映射为 TypeScript 类型。
+
+- 参数 `type`：类型名（可带 [] 或 <> 后缀）。
+- 返回：映射后的类型；未知类型原样返回。
+#### `TypeScriptEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name)
+```
+
+是否为合法 TypeScript 标识符。
+
+- 参数 `name`：名字。
+- 返回：合法返回 true。
 ## ASL/CodeDom/UiMarkup.h
 
 #### `UiMarkupDiagnostic`（类型）

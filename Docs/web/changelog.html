@@ -95,6 +95,37 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="dwarf-行号表">DWARF 行号表</h3>
+<ul><li>新增 ASL/ReverseEngineering/DwarfLineTable.h：v2/v3/v4 头部、特殊/标准/扩展\n  操作码执行、end_sequence 复位与文件/目录表（Round712，44 checks）。</li></ul>
+<h3 id="内联小缓冲">内联小缓冲</h3>
+<ul><li>新增 ASL/Memory/SmallBuffer.h：内联容量 + 按需升级堆、Resize 清零、Append、\n  Reserve 不缩容与移动语义（Round711，54 checks）。</li></ul>
+<h3 id="typescript-接口生成器">TypeScript 接口生成器</h3>
+<ul><li>新增 ASL/CodeDom/TypeScriptEmitter.h：export interface、readonly/可选字段、\n  注释与类型映射、标识符校验（Round710，32 checks）。</li></ul>
+<h3 id="coff-目标文件解析">COFF 目标文件解析</h3>
+<ul><li>新增 ASL/ReverseEngineering/CoffSymbols.h：文件头/节表/符号表/字符串表、\n  长名字间接寻址、辅助符号跳过与越界校验（Round709，44 checks）。</li></ul>
+<h3 id="json-rpc-20-分派器">JSON-RPC 2.0 分派器</h3>
+<ul><li>新增 ASL/Net/JsonRpcDispatcher.h：方法表、单条/批量请求、通知跳过与\n  -32700/-32600/-32601/-32602 错误码（Round708，36 checks）。</li></ul>
+<h3 id="sse-写出器">SSE 写出器</h3>
+<ul><li>新增 ASL/Net/SseWriter.h：id/event/retry/data 字段顺序、多行 data、CRLF 归一、\n  注释心跳与换行校验（Round707，34 checks）。</li></ul>
+<h3 id="http-中间件管道">HTTP 中间件管道</h3>
+<ul><li>新增 ASL/Net/HttpMiddleware.h：洋葱执行顺序、短路、后置响应头、路径前缀与\n  默认 404（Round706，25 checks）。</li></ul>
+<h3 id="http-路由表">HTTP 路由表</h3>
+<ul><li>新增 ASL/Net/HttpRouter.h：字面/参数/通配段匹配、查询串剥离、方法通配与\n  字面优先（Round705，63 checks）。</li></ul>
+<h3 id="二进制字符串提取">二进制字符串提取</h3>
+<ul><li>新增 ASL/ReverseEngineering/StringExtractor.h：ASCII/UTF-16LE 扫描、最小长度、\n  空格裁剪与偏移归并（Round704，34 checks）。</li></ul>
+<h3 id="proto3-schema-生成器">proto3 schema 生成器</h3>
+<ul><li>新增 ASL/CodeDom/ProtoSchemaGenerator.h：message/service/RPC 渲染、repeated 与\n  三种 stream 方向、字段编号与重名校验（Round703，36 checks）。</li></ul>
+<h3 id="sql-ddl-生成器">SQL DDL 生成器</h3>
+<ul><li>新增 ASL/CodeDom/SqlDdlGenerator.h：CREATE TABLE、单列/复合主键、外键、\n  IF NOT EXISTS、MySQL 反引号与类型映射（Round702，51 checks）。</li></ul>
+<h3 id="c-模型类生成器">C# 模型类生成器</h3>
+<ul><li>新增 ASL/CodeDom/CSharpEmitter.h：using/命名空间/文档注释/自动属性/可空标注/\n  ToString 生成与标识符校验（Round701，44 checks）。</li></ul>
+<h3 id="forth-解释器">Forth 解释器</h3>
+<ul><li>新增 ASL/Scripting/ForthInterpreter.h：数据栈+字典+线程化代码、if/else/then、\n  begin/until、35 个内建词、递归与步数保护（Round700，77 checks）。</li></ul>
+<h3 id="scheme-解释器">Scheme 解释器</h3>
+<ul><li>新增 ASL/Scripting/SchemeInterpreter.h：S 表达式解析、词法作用域闭包、quote/if/\n  define/set!/lambda/let/cond 特殊形式与 35 个内建函数、步数与深度双保护（Round699，125 checks）。</li></ul>
+<h3 id="寄存器虚拟机">寄存器虚拟机</h3>
+<ul><li>新增 ASL/Scripting/RegisterMachine.h：三地址指令集、32 个 64 位寄存器与 64K 内存单元、\n  标签汇编/反汇编往返、除零与越界/步数保护（Round698，74 checks）。</li></ul>
 <h2 id="2026-12-17">2026-12-17</h2>
 <h3 id="makefile">Makefile</h3>
 <ul><li>新增 ASL/Formats/Makefile.h：变量赋值、目标/依赖、Tab 配方与续行解析写出；\n  无目标配方/空变量名报错且不修改输出（Round697，22 checks）。</li></ul>

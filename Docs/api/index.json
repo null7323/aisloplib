@@ -1,5 +1,5 @@
 {
-  "headers": 1548,
+  "headers": 1563,
   "modules": [
     {
       "module": "ASL.h",
@@ -83,12 +83,12 @@
     },
     {
       "module": "CodeDom",
-      "headers": 18,
-      "types": 83,
-      "methods": 300,
-      "fields": 71,
-      "symbols": 502,
-      "documented": 502,
+      "headers": 22,
+      "types": 99,
+      "methods": 320,
+      "fields": 119,
+      "symbols": 590,
+      "documented": 590,
       "undocumented": 0
     },
     {
@@ -353,12 +353,12 @@
     },
     {
       "module": "Memory",
-      "headers": 13,
-      "types": 89,
-      "methods": 395,
+      "headers": 14,
+      "types": 90,
+      "methods": 415,
       "fields": 106,
-      "symbols": 590,
-      "documented": 590,
+      "symbols": 611,
+      "documented": 611,
       "undocumented": 0
     },
     {
@@ -373,12 +373,12 @@
     },
     {
       "module": "Net",
-      "headers": 81,
-      "types": 299,
-      "methods": 1184,
-      "fields": 553,
-      "symbols": 2472,
-      "documented": 2472,
+      "headers": 85,
+      "types": 312,
+      "methods": 1217,
+      "fields": 578,
+      "symbols": 2543,
+      "documented": 2543,
       "undocumented": 0
     },
     {
@@ -443,12 +443,12 @@
     },
     {
       "module": "ReverseEngineering",
-      "headers": 7,
-      "types": 35,
-      "methods": 60,
-      "fields": 118,
-      "symbols": 339,
-      "documented": 339,
+      "headers": 10,
+      "types": 46,
+      "methods": 73,
+      "fields": 168,
+      "symbols": 413,
+      "documented": 413,
       "undocumented": 0
     },
     {
@@ -463,12 +463,12 @@
     },
     {
       "module": "Scripting",
-      "headers": 24,
-      "types": 82,
-      "methods": 446,
-      "fields": 106,
-      "symbols": 754,
-      "documented": 754,
+      "headers": 27,
+      "types": 91,
+      "methods": 483,
+      "fields": 134,
+      "symbols": 856,
+      "documented": 856,
       "undocumented": 0
     },
     {

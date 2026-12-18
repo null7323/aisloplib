@@ -96,16 +96,82 @@
     <article><h1 id="asl-api-参考--codedom">ASL API 参考 · CodeDom</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>18</td></tr>
-<tr><td>类型 / 别名</td><td>83</td></tr>
-<tr><td>方法 / 函数</td><td>300</td></tr>
-<tr><td>字段</td><td>71</td></tr>
-<tr><td>枚举值</td><td>48</td></tr>
-<tr><td>符号总数</td><td>502</td></tr>
-<tr><td>已文档化</td><td>502</td></tr>
+<tr><td>头文件</td><td>22</td></tr>
+<tr><td>类型 / 别名</td><td>99</td></tr>
+<tr><td>方法 / 函数</td><td>320</td></tr>
+<tr><td>字段</td><td>119</td></tr>
+<tr><td>枚举值</td><td>52</td></tr>
+<tr><td>符号总数</td><td>590</td></tr>
+<tr><td>已文档化</td><td>590</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
+<ul><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
+<h2 id="asl-codedom-csharpemitterh">ASL/CodeDom/CSharpEmitter.h</h2>
+<h4 id="csharpproperty类型"><code>CSharpProperty</code>（类型）</h4>
+<pre><code class="language-cpp">struct CSharpProperty {</code></pre>
+<p>C# 自动属性描述。</p>
+<h4 id="csharppropertytype字段"><code>CSharpProperty::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>类型（可用 ASL 类型名，发射前会映射为 C# 类型）。</p>
+<h4 id="csharppropertyname字段"><code>CSharpProperty::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>属性名。</p>
+<h4 id="csharppropertydefaultvalue字段"><code>CSharpProperty::DefaultValue</code>（字段）</h4>
+<pre><code class="language-cpp">String DefaultValue</code></pre>
+<p>可选的初始化表达式；为空表示不写初始化。</p>
+<h4 id="csharppropertynullable字段"><code>CSharpProperty::Nullable</code>（字段）</h4>
+<pre><code class="language-cpp">bool Nullable = false</code></pre>
+<p>是否按值类型加可空后缀（类型本身已带 ? 时忽略）。</p>
+<h4 id="csharpclassdescriptor类型"><code>CSharpClassDescriptor</code>（类型）</h4>
+<pre><code class="language-cpp">struct CSharpClassDescriptor {</code></pre>
+<p>C# 类描述。</p>
+<h4 id="csharpclassdescriptornamespace字段"><code>CSharpClassDescriptor::Namespace</code>（字段）</h4>
+<pre><code class="language-cpp">String Namespace</code></pre>
+<p>命名空间（可空；多级用点分隔）。</p>
+<h4 id="csharpclassdescriptorname字段"><code>CSharpClassDescriptor::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>类名。</p>
+<h4 id="csharpclassdescriptorsummary字段"><code>CSharpClassDescriptor::Summary</code>（字段）</h4>
+<pre><code class="language-cpp">String Summary</code></pre>
+<p>XML 文档摘要（可空）。</p>
+<h4 id="csharpclassdescriptorproperties字段"><code>CSharpClassDescriptor::Properties</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;CSharpProperty&gt; Properties</code></pre>
+<p>属性列表。</p>
+<h4 id="csharpclassdescriptorsealed字段"><code>CSharpClassDescriptor::Sealed</code>（字段）</h4>
+<pre><code class="language-cpp">bool Sealed = true</code></pre>
+<p>是否生成 sealed。</p>
+<h4 id="csharpclassdescriptoremitusings字段"><code>CSharpClassDescriptor::EmitUsings</code>（字段）</h4>
+<pre><code class="language-cpp">bool EmitUsings = true</code></pre>
+<p>是否生成 using 段。</p>
+<h4 id="csharpclassdescriptoremittostring字段"><code>CSharpClassDescriptor::EmitToString</code>（字段）</h4>
+<pre><code class="language-cpp">bool EmitToString = true</code></pre>
+<p>是否生成 ToString() 重写。</p>
+<h4 id="csharpemitter类型"><code>CSharpEmitter</code>（类型）</h4>
+<pre><code class="language-cpp">class CSharpEmitter final {</code></pre>
+<p>C# 模型类发射器。</p>
+<h4 id="csharpemittercsharpemitter方法"><code>CSharpEmitter::CSharpEmitter</code>（方法）</h4>
+<pre><code class="language-cpp">CSharpEmitter()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="csharpemitteremit方法"><code>CSharpEmitter::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const CSharpClassDescriptor&amp; descriptor, String&amp; output, String* error = nullptr)</code></pre>
+<p>把类型描述渲染为 C# 源码。</p>
+<ul><li>参数 <code>descriptor</code>：类描述。</li><li>参数 <code>output</code>：输出源码；失败时保持不变。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="csharpemittermaptype方法"><code>CSharpEmitter::MapType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
+<p>ASL 概念类型名映射为 C# 类型名。</p>
+<ul><li>参数 <code>type</code>：类型名（可带 ? 或 [] 后缀）。</li><li>返回：映射后的类型名；未知类型原样返回。</li></ul>
+<h4 id="csharpemitterisvaluetype方法"><code>CSharpEmitter::IsValueType</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValueType(StringView type)</code></pre>
+<p>是否为 C# 值类型（决定可空后缀是否合法）。</p>
+<ul><li>参数 <code>type</code>：映射后的类型名（可带 ?）。</li><li>返回：值类型返回 true。</li></ul>
+<h4 id="csharpemitterisvalididentifier方法"><code>CSharpEmitter::IsValidIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidIdentifier(StringView name)</code></pre>
+<p>是否为合法 C# 标识符。</p>
+<ul><li>参数 <code>name</code>：名字。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="csharpemitterisvalidnamespace方法"><code>CSharpEmitter::IsValidNamespace</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidNamespace(StringView name)</code></pre>
+<p>是否为合法命名空间（点分隔标识符）。</p>
+<ul><li>参数 <code>name</code>：命名空间。</li><li>返回：合法返回 true。</li></ul>
 <h2 id="asl-codedom-codebuilderh">ASL/CodeDom/CodeBuilder.h</h2>
 <h4 id="codelanguage类型"><code>CodeLanguage</code>（类型）</h4>
 <pre><code class="language-cpp">enum class CodeLanguage : UInt8 {</code></pre>
@@ -1684,6 +1750,91 @@
 <pre><code class="language-cpp">bool Process(StringView source, String&amp; output, String&amp; error)</code></pre>
 <p>处理一段源码。</p>
 <ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>output</code>：输出文本。</li><li>参数 <code>error</code>：失败原因。</li><li>返回：成功返回 true。</li></ul>
+<h2 id="asl-codedom-protoschemageneratorh">ASL/CodeDom/ProtoSchemaGenerator.h</h2>
+<h4 id="protofield类型"><code>ProtoField</code>（类型）</h4>
+<pre><code class="language-cpp">struct ProtoField {</code></pre>
+<p>proto 字段描述。</p>
+<h4 id="protofieldtype字段"><code>ProtoField::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>类型（可用 ASL 类型名，生成时映射）。</p>
+<h4 id="protofieldname字段"><code>ProtoField::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>字段名。</p>
+<h4 id="protofieldnumber字段"><code>ProtoField::Number</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 Number</code></pre>
+<p>字段编号（1..536870911）。</p>
+<h4 id="protofieldrepeated字段"><code>ProtoField::Repeated</code>（字段）</h4>
+<pre><code class="language-cpp">bool Repeated = false</code></pre>
+<p>是否 repeated。</p>
+<h4 id="protomessage类型"><code>ProtoMessage</code>（类型）</h4>
+<pre><code class="language-cpp">struct ProtoMessage {</code></pre>
+<p>proto 消息描述。</p>
+<h4 id="protomessagename字段"><code>ProtoMessage::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>消息名。</p>
+<h4 id="protomessagefields字段"><code>ProtoMessage::Fields</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ProtoField&gt; Fields</code></pre>
+<p>字段列表。</p>
+<h4 id="protorpc类型"><code>ProtoRpc</code>（类型）</h4>
+<pre><code class="language-cpp">struct ProtoRpc {</code></pre>
+<p>proto RPC 描述。</p>
+<h4 id="protorpcname字段"><code>ProtoRpc::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>方法名。</p>
+<h4 id="protorpcrequesttype字段"><code>ProtoRpc::RequestType</code>（字段）</h4>
+<pre><code class="language-cpp">String RequestType</code></pre>
+<p>请求消息类型。</p>
+<h4 id="protorpcresponsetype字段"><code>ProtoRpc::ResponseType</code>（字段）</h4>
+<pre><code class="language-cpp">String ResponseType</code></pre>
+<p>响应消息类型。</p>
+<h4 id="protorpcclientstreaming字段"><code>ProtoRpc::ClientStreaming</code>（字段）</h4>
+<pre><code class="language-cpp">bool ClientStreaming = false</code></pre>
+<p>是否客户端流式。</p>
+<h4 id="protorpcserverstreaming字段"><code>ProtoRpc::ServerStreaming</code>（字段）</h4>
+<pre><code class="language-cpp">bool ServerStreaming = false</code></pre>
+<p>是否服务端流式。</p>
+<h4 id="protoservice类型"><code>ProtoService</code>（类型）</h4>
+<pre><code class="language-cpp">struct ProtoService {</code></pre>
+<p>proto 服务描述。</p>
+<h4 id="protoservicename字段"><code>ProtoService::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>服务名。</p>
+<h4 id="protoservicemethods字段"><code>ProtoService::Methods</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ProtoRpc&gt; Methods</code></pre>
+<p>方法列表。</p>
+<h4 id="protofile类型"><code>ProtoFile</code>（类型）</h4>
+<pre><code class="language-cpp">struct ProtoFile {</code></pre>
+<p>proto 文件描述。</p>
+<h4 id="protofilepackage字段"><code>ProtoFile::Package</code>（字段）</h4>
+<pre><code class="language-cpp">String Package</code></pre>
+<p>包名（可空，多级用点分隔）。</p>
+<h4 id="protofilemessages字段"><code>ProtoFile::Messages</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ProtoMessage&gt; Messages</code></pre>
+<p>消息列表。</p>
+<h4 id="protofileservices字段"><code>ProtoFile::Services</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;ProtoService&gt; Services</code></pre>
+<p>服务列表。</p>
+<h4 id="protoschemagenerator类型"><code>ProtoSchemaGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class ProtoSchemaGenerator final {</code></pre>
+<p>proto3 schema 生成器。</p>
+<h4 id="protoschemageneratormaxfieldnumber字段"><code>ProtoSchemaGenerator::MaxFieldNumber</code>（字段）</h4>
+<pre><code class="language-cpp">static constexpr Int32 MaxFieldNumber = 536870911</code></pre>
+<p>字段编号上限。</p>
+<h4 id="protoschemageneratorprotoschemagenerator方法"><code>ProtoSchemaGenerator::ProtoSchemaGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">ProtoSchemaGenerator()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="protoschemageneratoremit方法"><code>ProtoSchemaGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const ProtoFile&amp; file, String&amp; output, String* error = nullptr)</code></pre>
+<p>把描述渲染成 .proto 文本。</p>
+<ul><li>参数 <code>file</code>：文件描述。</li><li>参数 <code>output</code>：输出文本；失败时保持不变。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="protoschemageneratormaptype方法"><code>ProtoSchemaGenerator::MapType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
+<p>ASL 类型名映射为 proto3 标量类型。</p>
+<ul><li>参数 <code>type</code>：类型名。</li><li>返回：proto 类型名；未知类型原样返回。</li></ul>
+<h4 id="protoschemageneratorisvalididentifier方法"><code>ProtoSchemaGenerator::IsValidIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidIdentifier(StringView name)</code></pre>
+<p>是否为合法 proto 标识符。</p>
+<ul><li>参数 <code>name</code>：名字。</li><li>返回：合法返回 true。</li></ul>
 <h2 id="asl-codedom-shaderdiagnostich">ASL/CodeDom/ShaderDiagnostic.h</h2>
 <h4 id="shaderdiagnosticseverity类型"><code>ShaderDiagnosticSeverity</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ShaderDiagnosticSeverity : UInt8 {</code></pre>
@@ -1795,6 +1946,87 @@
 <pre><code class="language-cpp">static String GenerateForwardDeclarations(const std::vector&lt;String&gt;&amp; names)</code></pre>
 <p>生成一组 struct 前向声明。</p>
 <ul><li>参数 <code>names</code>：类型名列表；空名跳过。</li></ul>
+<h2 id="asl-codedom-sqlddlgeneratorh">ASL/CodeDom/SqlDdlGenerator.h</h2>
+<h4 id="sqldialect类型"><code>SqlDialect</code>（类型）</h4>
+<pre><code class="language-cpp">enum class SqlDialect : UInt8 {</code></pre>
+<p>SQL 方言。</p>
+<h4 id="generic枚举值"><code>Generic</code>（枚举值）</h4>
+<pre><code class="language-cpp">Generic = 0</code></pre>
+<p>通用方言，标识符用双引号。</p>
+<h4 id="sqlite枚举值"><code>Sqlite</code>（枚举值）</h4>
+<pre><code class="language-cpp">Sqlite = 1</code></pre>
+<p>SQLite，标识符用双引号。</p>
+<h4 id="postgres枚举值"><code>Postgres</code>（枚举值）</h4>
+<pre><code class="language-cpp">Postgres = 2</code></pre>
+<p>PostgreSQL，标识符用双引号。</p>
+<h4 id="mysql枚举值"><code>MySql</code>（枚举值）</h4>
+<pre><code class="language-cpp">MySql = 3</code></pre>
+<p>MySQL，标识符用反引号。</p>
+<h4 id="sqlcolumn类型"><code>SqlColumn</code>（类型）</h4>
+<pre><code class="language-cpp">struct SqlColumn {</code></pre>
+<p>一列描述。</p>
+<h4 id="sqlcolumnname字段"><code>SqlColumn::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>列名。</p>
+<h4 id="sqlcolumntype字段"><code>SqlColumn::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>类型（可用 ASL 类型名，生成时映射为 SQL 类型）。</p>
+<h4 id="sqlcolumnprimarykey字段"><code>SqlColumn::PrimaryKey</code>（字段）</h4>
+<pre><code class="language-cpp">bool PrimaryKey = false</code></pre>
+<p>是否主键。</p>
+<h4 id="sqlcolumnnotnull字段"><code>SqlColumn::NotNull</code>（字段）</h4>
+<pre><code class="language-cpp">bool NotNull = false</code></pre>
+<p>是否 NOT NULL。</p>
+<h4 id="sqlcolumnunique字段"><code>SqlColumn::Unique</code>（字段）</h4>
+<pre><code class="language-cpp">bool Unique = false</code></pre>
+<p>是否 UNIQUE。</p>
+<h4 id="sqlcolumndefaultvalue字段"><code>SqlColumn::DefaultValue</code>（字段）</h4>
+<pre><code class="language-cpp">String DefaultValue</code></pre>
+<p>默认值表达式；为空表示不写 DEFAULT。</p>
+<h4 id="sqlcolumnreferencetable字段"><code>SqlColumn::ReferenceTable</code>（字段）</h4>
+<pre><code class="language-cpp">String ReferenceTable</code></pre>
+<p>外键引用的表名；为空表示无外键。</p>
+<h4 id="sqlcolumnreferencecolumn字段"><code>SqlColumn::ReferenceColumn</code>（字段）</h4>
+<pre><code class="language-cpp">String ReferenceColumn</code></pre>
+<p>外键引用的列名（引用表非空时使用）。</p>
+<h4 id="sqltable类型"><code>SqlTable</code>（类型）</h4>
+<pre><code class="language-cpp">struct SqlTable {</code></pre>
+<p>一张表描述。</p>
+<h4 id="sqltableschema字段"><code>SqlTable::Schema</code>（字段）</h4>
+<pre><code class="language-cpp">String Schema</code></pre>
+<p>可选的 schema 前缀（如 public）。</p>
+<h4 id="sqltablename字段"><code>SqlTable::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>表名。</p>
+<h4 id="sqltablecolumns字段"><code>SqlTable::Columns</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;SqlColumn&gt; Columns</code></pre>
+<p>列列表（按输出顺序）。</p>
+<h4 id="sqlddlgenerator类型"><code>SqlDdlGenerator</code>（类型）</h4>
+<pre><code class="language-cpp">class SqlDdlGenerator final {</code></pre>
+<p>DDL 生成器。</p>
+<h4 id="sqlddlgeneratorsqlddlgenerator方法"><code>SqlDdlGenerator::SqlDdlGenerator</code>（方法）</h4>
+<pre><code class="language-cpp">SqlDdlGenerator()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="sqlddlgeneratoremit方法"><code>SqlDdlGenerator::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const SqlTable&amp; table, SqlDialect dialect, String&amp; output, bool ifNotExists = false, String* error = nullptr)</code></pre>
+<p>生成单张表的 CREATE TABLE 语句。</p>
+<ul><li>参数 <code>table</code>：表描述。</li><li>参数 <code>dialect</code>：目标方言。</li><li>参数 <code>output</code>：输出 SQL；失败时保持不变。</li><li>参数 <code>ifNotExists</code>：是否写 IF NOT EXISTS。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="sqlddlgeneratoremitschema方法"><code>SqlDdlGenerator::EmitSchema</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EmitSchema(const Collections::List&lt;SqlTable&gt;&amp; tables, SqlDialect dialect, String&amp; output, bool ifNotExists = false, String* error = nullptr)</code></pre>
+<p>生成多张表的 DDL（按输入顺序，空行分隔）。</p>
+<ul><li>参数 <code>tables</code>：表列表。</li><li>参数 <code>dialect</code>：目标方言。</li><li>参数 <code>output</code>：输出 SQL；任一表失败时保持不变。</li><li>参数 <code>ifNotExists</code>：是否写 IF NOT EXISTS。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="sqlddlgeneratormaptype方法"><code>SqlDdlGenerator::MapType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
+<p>把 ASL 概念类型映射为 SQL 类型。</p>
+<ul><li>参数 <code>type</code>：类型名。</li><li>返回：SQL 类型名；未知类型原样返回。</li></ul>
+<h4 id="sqlddlgeneratorquotename方法"><code>SqlDdlGenerator::QuoteName</code>（方法）</h4>
+<pre><code class="language-cpp">static String QuoteName(const String&amp; name, SqlDialect dialect, bool quote)</code></pre>
+<p>按方言给标识符加引号。</p>
+<ul><li>参数 <code>name</code>：标识符。</li><li>参数 <code>dialect</code>：方言。</li><li>参数 <code>quote</code>：是否加引号（false 时原样返回）。</li><li>返回：带引号的标识符。</li></ul>
+<h4 id="sqlddlgeneratorisvalididentifier方法"><code>SqlDdlGenerator::IsValidIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidIdentifier(StringView name)</code></pre>
+<p>是否为合法 SQL 标识符（字母/下划线开头，仅字母数字下划线）。</p>
+<ul><li>参数 <code>name</code>：名字。</li><li>返回：合法返回 true。</li></ul>
 <h2 id="asl-codedom-structuredbuffergeneratorh">ASL/CodeDom/StructuredBufferGenerator.h</h2>
 <h4 id="structuredbufferlanguage类型"><code>StructuredBufferLanguage</code>（类型）</h4>
 <pre><code class="language-cpp">enum class StructuredBufferLanguage : UInt8 {</code></pre>
@@ -1817,6 +2049,58 @@
 <h4 id="structuredbuffergeneratorgenerate方法"><code>StructuredBufferGenerator::Generate</code>（方法）</h4>
 <pre><code class="language-cpp">static String Generate(StructuredBufferLanguage language, Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)</code></pre>
 <p>生成结构体声明。</p>
+<h2 id="asl-codedom-typescriptemitterh">ASL/CodeDom/TypeScriptEmitter.h</h2>
+<h4 id="typescriptfield类型"><code>TypeScriptField</code>（类型）</h4>
+<pre><code class="language-cpp">struct TypeScriptField {</code></pre>
+<p>TypeScript 字段描述。</p>
+<h4 id="typescriptfieldname字段"><code>TypeScriptField::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>字段名。</p>
+<h4 id="typescriptfieldtype字段"><code>TypeScriptField::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>类型（ASL 概念名或任意 TS 类型文本）。</p>
+<h4 id="typescriptfieldoptional字段"><code>TypeScriptField::Optional</code>（字段）</h4>
+<pre><code class="language-cpp">bool Optional = false</code></pre>
+<p>是否可选（输出 <code>?</code>）。</p>
+<h4 id="typescriptfieldreadonly字段"><code>TypeScriptField::Readonly</code>（字段）</h4>
+<pre><code class="language-cpp">bool Readonly = false</code></pre>
+<p>是否只读（输出 <code>readonly</code>）。</p>
+<h4 id="typescriptfieldcomment字段"><code>TypeScriptField::Comment</code>（字段）</h4>
+<pre><code class="language-cpp">String Comment</code></pre>
+<p>字段注释（输出为上一行的 // 注释）。</p>
+<h4 id="typescriptinterface类型"><code>TypeScriptInterface</code>（类型）</h4>
+<pre><code class="language-cpp">struct TypeScriptInterface {</code></pre>
+<p>TypeScript 接口描述。</p>
+<h4 id="typescriptinterfacename字段"><code>TypeScriptInterface::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>接口名。</p>
+<h4 id="typescriptinterfacecomment字段"><code>TypeScriptInterface::Comment</code>（字段）</h4>
+<pre><code class="language-cpp">String Comment</code></pre>
+<p>接口注释（输出为 /** ... */）。</p>
+<h4 id="typescriptinterfacefields字段"><code>TypeScriptInterface::Fields</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;TypeScriptField&gt; Fields</code></pre>
+<p>字段列表。</p>
+<h4 id="typescriptinterfaceexport字段"><code>TypeScriptInterface::Export</code>（字段）</h4>
+<pre><code class="language-cpp">bool Export = true</code></pre>
+<p>是否加 export 前缀。</p>
+<h4 id="typescriptemitter类型"><code>TypeScriptEmitter</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeScriptEmitter final {</code></pre>
+<p>TypeScript 接口生成器。</p>
+<h4 id="typescriptemittertypescriptemitter方法"><code>TypeScriptEmitter::TypeScriptEmitter</code>（方法）</h4>
+<pre><code class="language-cpp">TypeScriptEmitter()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="typescriptemitteremit方法"><code>TypeScriptEmitter::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const TypeScriptInterface&amp; descriptor, String&amp; output, String* error = nullptr)</code></pre>
+<p>渲染一个接口。</p>
+<ul><li>参数 <code>descriptor</code>：接口描述。</li><li>参数 <code>output</code>：输出文本；失败时保持不变。</li><li>参数 <code>error</code>：可选错误说明。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="typescriptemittermaptype方法"><code>TypeScriptEmitter::MapType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
+<p>ASL 概念类型映射为 TypeScript 类型。</p>
+<ul><li>参数 <code>type</code>：类型名（可带 [] 或 &lt;&gt; 后缀）。</li><li>返回：映射后的类型；未知类型原样返回。</li></ul>
+<h4 id="typescriptemitterisvalididentifier方法"><code>TypeScriptEmitter::IsValidIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidIdentifier(StringView name)</code></pre>
+<p>是否为合法 TypeScript 标识符。</p>
+<ul><li>参数 <code>name</code>：名字。</li><li>返回：合法返回 true。</li></ul>
 <h2 id="asl-codedom-uimarkuph">ASL/CodeDom/UiMarkup.h</h2>
 <h4 id="uimarkupdiagnostic类型"><code>UiMarkupDiagnostic</code>（类型）</h4>
 <pre><code class="language-cpp">struct UiMarkupDiagnostic final {</code></pre>

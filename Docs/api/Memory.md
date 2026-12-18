@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 13 |
-| 类型 / 别名 | 89 |
-| 方法 / 函数 | 395 |
+| 头文件 | 14 |
+| 类型 / 别名 | 90 |
+| 方法 / 函数 | 415 |
 | 字段 | 106 |
 | 枚举值 | 0 |
-| 符号总数 | 590 |
-| 已文档化 | 590 |
+| 符号总数 | 611 |
+| 已文档化 | 611 |
 
 ## 头文件
 
@@ -27,6 +27,7 @@
 - `ASL/Memory/Pointer.h`
 - `ASL/Memory/RawMemory.h`
 - `ASL/Memory/SlabPool.h`
+- `ASL/Memory/SmallBuffer.h`
 
 ## ASL/Memory/AddressRange.h
 
@@ -5406,3 +5407,196 @@ UInt64 LargeAllocations() const noexcept
 超过最大分级的直分配次数（累计值，Deallocate 不回退）。
 
 - 返回：直分配次数。
+## ASL/Memory/SmallBuffer.h
+
+#### `SmallBuffer`（类型）
+
+```cpp
+class SmallBuffer final {
+```
+
+内联小缓冲：小数据不上堆，超出后升级为堆分配。
+
+- 类型参数 `InlineCapacity`：内联容量（字节）。
+#### `SmallBuffer::SmallBuffer`（方法）
+
+```cpp
+SmallBuffer() noexcept
+```
+
+构造空缓冲（完全内联）。
+
+#### `SmallBuffer::SmallBuffer`（方法）
+
+```cpp
+explicit SmallBuffer(SizeType size)
+```
+
+构造并调整到指定大小（新增字节清零）。
+
+- 参数 `size`：初始字节数。
+#### `SmallBuffer::~SmallBuffer`（方法）
+
+```cpp
+~SmallBuffer()
+```
+
+析构并释放可能存在的堆缓冲。
+
+#### `SmallBuffer::SmallBuffer`（方法）
+
+```cpp
+SmallBuffer(const SmallBuffer& other)
+```
+
+禁止拷贝构造（避免隐式大块复制）。
+
+- 参数 `other`：源对象。
+#### `SmallBuffer::operator`（方法）
+
+```cpp
+SmallBuffer& operator=(const SmallBuffer& other)
+```
+
+禁止拷贝赋值。
+
+- 参数 `other`：源对象。
+- 返回：自身引用。
+#### `SmallBuffer::SmallBuffer`（方法）
+
+```cpp
+SmallBuffer(SmallBuffer&& other) noexcept
+```
+
+移动构造：把堆块直接转交。
+
+- 参数 `other`：源对象；构造后变为空且内联。
+#### `SmallBuffer::operator`（方法）
+
+```cpp
+SmallBuffer& operator=(SmallBuffer&& other) noexcept
+```
+
+移动赋值。
+
+- 参数 `other`：源对象；赋值后变为空且内联。
+- 返回：自身引用。
+#### `SmallBuffer::Data`（方法）
+
+```cpp
+Byte* Data() noexcept
+```
+
+可写数据指针（内联或堆）。
+
+- 返回：指针；Size 为 0 时仍可读，但不应解引用。
+#### `SmallBuffer::Data`（方法）
+
+```cpp
+const Byte* Data() const noexcept
+```
+
+只读数据指针。
+
+- 返回：指针。
+#### `SmallBuffer::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+当前字节数。
+
+- 返回：字节数。
+#### `SmallBuffer::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+当前容量。
+
+- 返回：容量（字节）。
+#### `SmallBuffer::IsInline`（方法）
+
+```cpp
+bool IsInline() const noexcept
+```
+
+是否仍在使用内联存储。
+
+- 返回：内联返回 true。
+#### `SmallBuffer::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空。
+
+- 返回：Size 为 0 返回 true。
+#### `SmallBuffer::AsSpan`（方法）
+
+```cpp
+Collections::Span<const Byte> AsSpan() const noexcept
+```
+
+只读视图。
+
+- 返回：覆盖 [0, Size) 的 Span。
+#### `SmallBuffer::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空内容（保留容量与存储状态）。
+
+#### `SmallBuffer::Reserve`（方法）
+
+```cpp
+void Reserve(SizeType newCapacity)
+```
+
+确保容量至少为指定值。
+
+- 参数 `newCapacity`：目标容量。
+#### `SmallBuffer::Resize`（方法）
+
+```cpp
+void Resize(SizeType newSize)
+```
+
+调整大小（增大时新增字节清零）。
+
+- 参数 `newSize`：目标字节数。
+#### `SmallBuffer::Append`（方法）
+
+```cpp
+void Append(const Byte* data, SizeType count)
+```
+
+追加一段字节。
+
+- 参数 `data`：来源指针（可与自身缓冲重叠时行为未定义）。
+- 参数 `count`：字节数。
+#### `SmallBuffer::operator`（方法）
+
+```cpp
+Byte& operator[](SizeType index) noexcept
+```
+
+下标访问（不做越界检查）。
+
+- 参数 `index`：下标。
+- 返回：字节引用。
+#### `SmallBuffer::operator`（方法）
+
+```cpp
+const Byte& operator[](SizeType index) const noexcept
+```
+
+下标访问（不做越界检查）。
+
+- 参数 `index`：下标。
+- 返回：字节常量引用。

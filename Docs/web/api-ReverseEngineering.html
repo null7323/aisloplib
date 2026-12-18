@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--reverseengineering">ASL API 参考 · ReverseEngineering</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>7</td></tr>
-<tr><td>类型 / 别名</td><td>35</td></tr>
-<tr><td>方法 / 函数</td><td>60</td></tr>
-<tr><td>字段</td><td>118</td></tr>
+<tr><td>头文件</td><td>10</td></tr>
+<tr><td>类型 / 别名</td><td>46</td></tr>
+<tr><td>方法 / 函数</td><td>73</td></tr>
+<tr><td>字段</td><td>168</td></tr>
 <tr><td>枚举值</td><td>126</td></tr>
-<tr><td>符号总数</td><td>339</td></tr>
-<tr><td>已文档化</td><td>339</td></tr>
+<tr><td>符号总数</td><td>413</td></tr>
+<tr><td>已文档化</td><td>413</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/ReverseEngineering/Arm32Decoder.h</code></li><li><code>ASL/ReverseEngineering/Arm64Decoder.h</code></li><li><code>ASL/ReverseEngineering/BytePattern.h</code></li><li><code>ASL/ReverseEngineering/ElfSections.h</code></li><li><code>ASL/ReverseEngineering/MachOSections.h</code></li><li><code>ASL/ReverseEngineering/PeSections.h</code></li><li><code>ASL/ReverseEngineering/ReverseEngineering.h</code></li></ul>
+<ul><li><code>ASL/ReverseEngineering/Arm32Decoder.h</code></li><li><code>ASL/ReverseEngineering/Arm64Decoder.h</code></li><li><code>ASL/ReverseEngineering/BytePattern.h</code></li><li><code>ASL/ReverseEngineering/CoffSymbols.h</code></li><li><code>ASL/ReverseEngineering/DwarfLineTable.h</code></li><li><code>ASL/ReverseEngineering/ElfSections.h</code></li><li><code>ASL/ReverseEngineering/MachOSections.h</code></li><li><code>ASL/ReverseEngineering/PeSections.h</code></li><li><code>ASL/ReverseEngineering/ReverseEngineering.h</code></li><li><code>ASL/ReverseEngineering/StringExtractor.h</code></li></ul>
 <h2 id="asl-reverseengineering-arm32decoderh">ASL/ReverseEngineering/Arm32Decoder.h</h2>
 <h4 id="armstate类型"><code>ArmState</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ArmState : UInt8 {</code></pre>
@@ -567,6 +567,192 @@
 <pre><code class="language-cpp">static bool MatchesAt(Collections::Span&lt;const Byte&gt; data, SizeType start, const CompiledPattern&amp; pattern)</code></pre>
 <p>判定模式是否在指定位置匹配。</p>
 <ul><li>参数 <code>data</code>：被扫描的字节。</li><li>参数 <code>start</code>：候选起点（调用方保证 <code>start + Length</code> 不越界）。</li><li>参数 <code>pattern</code>：已编译的模式。</li><li>返回：匹配返回 true。</li><li>说明：逐字节按掩码比较：<code>(data &amp; mask) == (value &amp; mask)</code>。 注意右边也要与 mask 相与 —— 只对左边相与会让未定义位参与比较， 从而把「掩码允许差异」的字节判成不匹配。</li></ul>
+<h2 id="asl-reverseengineering-coffsymbolsh">ASL/ReverseEngineering/CoffSymbols.h</h2>
+<h4 id="coffsection类型"><code>CoffSection</code>（类型）</h4>
+<pre><code class="language-cpp">struct CoffSection final {</code></pre>
+<p>COFF 节头。</p>
+<h4 id="coffsectionname字段"><code>CoffSection::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>节名（已解出字符串表间接命名）。</p>
+<h4 id="coffsectionvirtualsize字段"><code>CoffSection::VirtualSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 VirtualSize</code></pre>
+<p>虚拟大小。</p>
+<h4 id="coffsectionvirtualaddress字段"><code>CoffSection::VirtualAddress</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 VirtualAddress</code></pre>
+<p>虚拟地址。</p>
+<h4 id="coffsectionrawsize字段"><code>CoffSection::RawSize</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 RawSize</code></pre>
+<p>原始数据大小。</p>
+<h4 id="coffsectionrawpointer字段"><code>CoffSection::RawPointer</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 RawPointer</code></pre>
+<p>原始数据偏移。</p>
+<h4 id="coffsectioncharacteristics字段"><code>CoffSection::Characteristics</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Characteristics</code></pre>
+<p>节属性。</p>
+<h4 id="coffsymbol类型"><code>CoffSymbol</code>（类型）</h4>
+<pre><code class="language-cpp">struct CoffSymbol final {</code></pre>
+<p>COFF 符号表项（辅助符号已跳过）。</p>
+<h4 id="coffsymbolname字段"><code>CoffSymbol::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>符号名（已解出字符串表间接命名）。</p>
+<h4 id="coffsymbolvalue字段"><code>CoffSymbol::Value</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Value</code></pre>
+<p>值（节内偏移或地址）。</p>
+<h4 id="coffsymbolsectionnumber字段"><code>CoffSymbol::SectionNumber</code>（字段）</h4>
+<pre><code class="language-cpp">Int16 SectionNumber</code></pre>
+<p>所属节号；0 表示未定义，负数表示绝对/调试。</p>
+<h4 id="coffsymboltype字段"><code>CoffSymbol::Type</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Type</code></pre>
+<p>类型字段（原始值）。</p>
+<h4 id="coffsymbolstorageclass字段"><code>CoffSymbol::StorageClass</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 StorageClass</code></pre>
+<p>存储类。</p>
+<h4 id="coffsymbolauxiliarycount字段"><code>CoffSymbol::AuxiliaryCount</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 AuxiliaryCount</code></pre>
+<p>跟随的辅助符号个数（已跳过）。</p>
+<h4 id="coffobject类型"><code>CoffObject</code>（类型）</h4>
+<pre><code class="language-cpp">struct CoffObject final {</code></pre>
+<p>COFF 解析结果。</p>
+<h4 id="coffobjectvalid字段"><code>CoffObject::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否解析成功。</p>
+<h4 id="coffobjectmachine字段"><code>CoffObject::Machine</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Machine</code></pre>
+<p>机器类型。</p>
+<h4 id="coffobjecttimedatestamp字段"><code>CoffObject::TimeDateStamp</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 TimeDateStamp</code></pre>
+<p>时间戳。</p>
+<h4 id="coffobjectpointertosymboltable字段"><code>CoffObject::PointerToSymbolTable</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 PointerToSymbolTable</code></pre>
+<p>符号表文件偏移。</p>
+<h4 id="coffobjectnumberofsymbols字段"><code>CoffObject::NumberOfSymbols</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 NumberOfSymbols</code></pre>
+<p>符号表项数（含辅助符号）。</p>
+<h4 id="coffobjectsections字段"><code>CoffObject::Sections</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;CoffSection&gt; Sections</code></pre>
+<p>节列表。</p>
+<h4 id="coffobjectsymbols字段"><code>CoffObject::Symbols</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;CoffSymbol&gt; Symbols</code></pre>
+<p>符号列表。</p>
+<h4 id="coffobjecterror字段"><code>CoffObject::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>错误说明（<code>Valid</code> 为 false 时有效）。</p>
+<h4 id="coffobjectmachinename方法"><code>CoffObject::MachineName</code>（方法）</h4>
+<pre><code class="language-cpp">String MachineName() const</code></pre>
+<p>机器类型的可读名字。</p>
+<ul><li>返回：x86 / x64 / ARM / ARM64 / unknown。</li></ul>
+<h4 id="cofffile类型"><code>CoffFile</code>（类型）</h4>
+<pre><code class="language-cpp">class CoffFile final {</code></pre>
+<p>COFF 解析器。</p>
+<h4 id="cofffilecofffile方法"><code>CoffFile::CoffFile</code>（方法）</h4>
+<pre><code class="language-cpp">CoffFile()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="cofffileparse方法"><code>CoffFile::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(Collections::Span&lt;const Byte&gt; image, CoffObject&amp; result)</code></pre>
+<p>解析一个 COFF 目标文件。</p>
+<ul><li>参数 <code>image</code>：完整文件内容。</li><li>参数 <code>result</code>：输出结果（失败时 <code>Valid</code> 为 false 且带 <code>Error</code>）。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="cofffilemachinename方法"><code>CoffFile::MachineName</code>（方法）</h4>
+<pre><code class="language-cpp">static String MachineName(UInt16 machine)</code></pre>
+<p>机器类型映射。</p>
+<ul><li>参数 <code>machine</code>：机器字段。</li><li>返回：可读名字。</li></ul>
+<h4 id="cofffileread16方法"><code>CoffFile::Read16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Read16(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 16 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：文件内容。</li><li>参数 <code>offset</code>：偏移。</li><li>返回：读到的值。</li></ul>
+<h4 id="cofffileread32方法"><code>CoffFile::Read32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Read32(Collections::Span&lt;const Byte&gt; image, UInt64 offset)</code></pre>
+<p>在指定偏移读 32 位小端；越界返回 0。</p>
+<ul><li>参数 <code>image</code>：文件内容。</li><li>参数 <code>offset</code>：偏移。</li><li>返回：读到的值。</li></ul>
+<h4 id="machinename方法"><code>MachineName</code>（方法）</h4>
+<pre><code class="language-cpp">inline String CoffObject::MachineName() const</code></pre>
+<p>机器类型的可读名字（结果对象方法实现）。</p>
+<ul><li>返回：x86 / x64 / ARM / ARM64 / unknown。</li></ul>
+<h2 id="asl-reverseengineering-dwarflinetableh">ASL/ReverseEngineering/DwarfLineTable.h</h2>
+<h4 id="dwarflinefile类型"><code>DwarfLineFile</code>（类型）</h4>
+<pre><code class="language-cpp">struct DwarfLineFile {</code></pre>
+<p>一个源文件条目。</p>
+<h4 id="dwarflinefilename字段"><code>DwarfLineFile::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>文件名。</p>
+<h4 id="dwarflinefiledirectoryindex字段"><code>DwarfLineFile::DirectoryIndex</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 DirectoryIndex</code></pre>
+<p>目录下标（1 起；0 表示编译目录）。</p>
+<h4 id="dwarflinefilemodifiedtime字段"><code>DwarfLineFile::ModifiedTime</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 ModifiedTime</code></pre>
+<p>修改时间（原样保留）。</p>
+<h4 id="dwarflinefilelength字段"><code>DwarfLineFile::Length</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Length</code></pre>
+<p>文件长度（原样保留）。</p>
+<h4 id="dwarflinerow类型"><code>DwarfLineRow</code>（类型）</h4>
+<pre><code class="language-cpp">struct DwarfLineRow {</code></pre>
+<p>行号表中的一行。</p>
+<h4 id="dwarflinerowaddress字段"><code>DwarfLineRow::Address</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Address</code></pre>
+<p>指令地址。</p>
+<h4 id="dwarflinerowfile字段"><code>DwarfLineRow::File</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 File = 1</code></pre>
+<p>文件下标（1 起）。</p>
+<h4 id="dwarflinerowline字段"><code>DwarfLineRow::Line</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Line = 1</code></pre>
+<p>行号（可因 advance_line 出现负值，保留原始语义）。</p>
+<h4 id="dwarflinerowcolumn字段"><code>DwarfLineRow::Column</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Column</code></pre>
+<p>列号。</p>
+<h4 id="dwarflinerowendsequence字段"><code>DwarfLineRow::EndSequence</code>（字段）</h4>
+<pre><code class="language-cpp">bool EndSequence = false</code></pre>
+<p>是否为序列结束行。</p>
+<h4 id="dwarflinerowstatement字段"><code>DwarfLineRow::Statement</code>（字段）</h4>
+<pre><code class="language-cpp">bool Statement = false</code></pre>
+<p>该行是否对应一条语句。</p>
+<h4 id="dwarflineprogram类型"><code>DwarfLineProgram</code>（类型）</h4>
+<pre><code class="language-cpp">struct DwarfLineProgram {</code></pre>
+<p>行号程序解析结果。</p>
+<h4 id="dwarflineprogramvalid字段"><code>DwarfLineProgram::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>是否解析成功。</p>
+<h4 id="dwarflineprogramversion字段"><code>DwarfLineProgram::Version</code>（字段）</h4>
+<pre><code class="language-cpp">UInt16 Version</code></pre>
+<p>版本。</p>
+<h4 id="dwarflineprogramminimuminstructionlength字段"><code>DwarfLineProgram::MinimumInstructionLength</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 MinimumInstructionLength = 1</code></pre>
+<p>最小指令长度。</p>
+<h4 id="dwarflineprogrammaximumoperationsperinstruction字段"><code>DwarfLineProgram::MaximumOperationsPerInstruction</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 MaximumOperationsPerInstruction = 1</code></pre>
+<p>每条指令的最大操作数（v4 起有效）。</p>
+<h4 id="dwarflineprogramdefaultisstatement字段"><code>DwarfLineProgram::DefaultIsStatement</code>（字段）</h4>
+<pre><code class="language-cpp">bool DefaultIsStatement = true</code></pre>
+<p>默认 is_stmt。</p>
+<h4 id="dwarflineprogramlinebase字段"><code>DwarfLineProgram::LineBase</code>（字段）</h4>
+<pre><code class="language-cpp">Int8 LineBase</code></pre>
+<p>行增量基数（有符号）。</p>
+<h4 id="dwarflineprogramlinerange字段"><code>DwarfLineProgram::LineRange</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 LineRange = 1</code></pre>
+<p>行增量范围。</p>
+<h4 id="dwarflineprogramopcodebase字段"><code>DwarfLineProgram::OpcodeBase</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 OpcodeBase = 13</code></pre>
+<p>操作码基数。</p>
+<h4 id="dwarflineprogramincludedirectories字段"><code>DwarfLineProgram::IncludeDirectories</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; IncludeDirectories</code></pre>
+<p>include_directories。</p>
+<h4 id="dwarflineprogramfiles字段"><code>DwarfLineProgram::Files</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;DwarfLineFile&gt; Files</code></pre>
+<p>文件表。</p>
+<h4 id="dwarflineprogramrows字段"><code>DwarfLineProgram::Rows</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;DwarfLineRow&gt; Rows</code></pre>
+<p>行表。</p>
+<h4 id="dwarflineprogramerror字段"><code>DwarfLineProgram::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>错误说明。</p>
+<h4 id="dwarflinetable类型"><code>DwarfLineTable</code>（类型）</h4>
+<pre><code class="language-cpp">class DwarfLineTable final {</code></pre>
+<p>.debug_line 行号程序解析器。</p>
+<h4 id="dwarflinetabledwarflinetable方法"><code>DwarfLineTable::DwarfLineTable</code>（方法）</h4>
+<pre><code class="language-cpp">DwarfLineTable()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="dwarflinetableparse方法"><code>DwarfLineTable::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(Collections::Span&lt;const Byte&gt; unit, DwarfLineProgram&amp; result)</code></pre>
+<p>解析一个行号程序单元。</p>
+<ul><li>参数 <code>unit</code>：从单元长度字段开始的字节。</li><li>参数 <code>result</code>：输出结果；失败时 <code>Valid</code> 为 false。</li><li>返回：成功返回 true。</li></ul>
 <h2 id="asl-reverseengineering-elfsectionsh">ASL/ReverseEngineering/ElfSections.h</h2>
 <h4 id="elfsectiontype类型"><code>ElfSectionType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ElfSectionType : UInt32 {</code></pre>
@@ -1174,7 +1360,56 @@
 <h4 id="pelayoutfirstexecutablesection方法"><code>PeLayout::FirstExecutableSection</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType FirstExecutableSection(const PeLayoutResult&amp; layout)</code></pre>
 <p>找到第一个可执行节。</p>
-<ul><li>参数 <code>layout</code>：已解析的布局。</li><li>返回：节下标；没有可执行节返回 <code>NPos</code>。</li><li>说明：反汇编的入口筛选：只扫代码节，避免把数据当指令。</li></ul></article>
+<ul><li>参数 <code>layout</code>：已解析的布局。</li><li>返回：节下标；没有可执行节返回 <code>NPos</code>。</li><li>说明：反汇编的入口筛选：只扫代码节，避免把数据当指令。</li></ul>
+<h2 id="asl-reverseengineering-stringextractorh">ASL/ReverseEngineering/StringExtractor.h</h2>
+<h4 id="stringextractoptions类型"><code>StringExtractOptions</code>（类型）</h4>
+<pre><code class="language-cpp">struct StringExtractOptions {</code></pre>
+<p>字符串提取选项。</p>
+<h4 id="stringextractoptionsminimumlength字段"><code>StringExtractOptions::MinimumLength</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MinimumLength = 4</code></pre>
+<p>最短字符数（小于该长度的连续可打印段会被丢弃）。</p>
+<h4 id="stringextractoptionsascii字段"><code>StringExtractOptions::Ascii</code>（字段）</h4>
+<pre><code class="language-cpp">bool Ascii = true</code></pre>
+<p>是否扫描单字节 ASCII 串。</p>
+<h4 id="stringextractoptionsutf16le字段"><code>StringExtractOptions::Utf16Le</code>（字段）</h4>
+<pre><code class="language-cpp">bool Utf16Le = false</code></pre>
+<p>是否扫描 UTF-16LE 宽串。</p>
+<h4 id="stringextractoptionstrimspace字段"><code>StringExtractOptions::TrimSpace</code>（字段）</h4>
+<pre><code class="language-cpp">bool TrimSpace = false</code></pre>
+<p>是否裁掉首尾空格。</p>
+<h4 id="extractedstring类型"><code>ExtractedString</code>（类型）</h4>
+<pre><code class="language-cpp">struct ExtractedString {</code></pre>
+<p>一个被提取到的字符串。</p>
+<h4 id="extractedstringoffset字段"><code>ExtractedString::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Offset</code></pre>
+<p>在输入缓冲区中的字节偏移。</p>
+<h4 id="extractedstringtext字段"><code>ExtractedString::Text</code>（字段）</h4>
+<pre><code class="language-cpp">String Text</code></pre>
+<p>文本内容。</p>
+<h4 id="extractedstringwide字段"><code>ExtractedString::Wide</code>（字段）</h4>
+<pre><code class="language-cpp">bool Wide = false</code></pre>
+<p>是否为 UTF-16LE 宽串。</p>
+<h4 id="extractedstringbytelength字段"><code>ExtractedString::ByteLength</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType ByteLength</code></pre>
+<p>占用的原始字节数（宽串为字符数 × 2）。</p>
+<h4 id="stringextractor类型"><code>StringExtractor</code>（类型）</h4>
+<pre><code class="language-cpp">class StringExtractor final {</code></pre>
+<p>二进制字符串提取器。</p>
+<h4 id="stringextractorstringextractor方法"><code>StringExtractor::StringExtractor</code>（方法）</h4>
+<pre><code class="language-cpp">StringExtractor()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="stringextractorextract方法"><code>StringExtractor::Extract</code>（方法）</h4>
+<pre><code class="language-cpp">static void Extract(Collections::Span&lt;const Byte&gt; data, const StringExtractOptions&amp; options, Collections::List&lt;ExtractedString&gt;&amp; results)</code></pre>
+<p>按选项提取字符串。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>options</code>：提取选项。</li><li>参数 <code>results</code>：输出列表（会先清空）。</li></ul>
+<h4 id="stringextractorextract方法"><code>StringExtractor::Extract</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;ExtractedString&gt; Extract( Collections::Span&lt;const Byte&gt; data, const StringExtractOptions&amp; options = StringExtractOptions())</code></pre>
+<p>按选项提取字符串并返回列表。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>options</code>：提取选项。</li><li>返回：按偏移升序的字符串列表。</li></ul>
+<h4 id="stringextractorisprintable方法"><code>StringExtractor::IsPrintable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsPrintable(Byte value) noexcept</code></pre>
+<p>是否是可打印 ASCII 字符。</p>
+<ul><li>参数 <code>value</code>：字节值。</li><li>返回：可打印返回 true。</li></ul></article>
     
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>

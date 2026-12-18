@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 24 |
-| 类型 / 别名 | 82 |
-| 方法 / 函数 | 446 |
-| 字段 | 106 |
-| 枚举值 | 120 |
-| 符号总数 | 754 |
-| 已文档化 | 754 |
+| 头文件 | 27 |
+| 类型 / 别名 | 91 |
+| 方法 / 函数 | 483 |
+| 字段 | 134 |
+| 枚举值 | 148 |
+| 符号总数 | 856 |
+| 已文档化 | 856 |
 
 ## 头文件
 
@@ -22,6 +22,7 @@
 - `ASL/Scripting/CronBridge.h`
 - `ASL/Scripting/Disassembler.h`
 - `ASL/Scripting/EventLoop.h`
+- `ASL/Scripting/ForthInterpreter.h`
 - `ASL/Scripting/GraphicsBinding.h`
 - `ASL/Scripting/HostBindings.h`
 - `ASL/Scripting/HotPath.h`
@@ -33,6 +34,8 @@
 - `ASL/Scripting/Optimizer.h`
 - `ASL/Scripting/Promise.h`
 - `ASL/Scripting/RegisterAllocator.h`
+- `ASL/Scripting/RegisterMachine.h`
+- `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptEngine.h`
 - `ASL/Scripting/ScriptValue.h`
 - `ASL/Scripting/Scripting.h`
@@ -1912,6 +1915,214 @@ void InstallNatives()
 
 安装脚本原语：setTimeout / setInterval / clearTimeout / clearInterval / queueMicrotask（绑定本循环实例）。
 
+## ASL/Scripting/ForthInterpreter.h
+
+#### `ForthTokenKind`（类型）
+
+```cpp
+enum class ForthTokenKind : UInt8 {
+```
+
+Forth 指令种类。
+
+#### `Literal`（枚举值）
+
+```cpp
+Literal = 0
+```
+
+压入立即数。
+
+#### `Call`（枚举值）
+
+```cpp
+Call = 1
+```
+
+调用字典中的词。
+
+#### `JumpIfZero`（枚举值）
+
+```cpp
+JumpIfZero = 2
+```
+
+栈顶为 0 时跳转。
+
+#### `Jump`（枚举值）
+
+```cpp
+Jump = 3
+```
+
+无条件跳转。
+
+#### `ForthToken`（类型）
+
+```cpp
+struct ForthToken {
+```
+
+一条线程化指令。
+
+#### `ForthToken::Kind`（字段）
+
+```cpp
+ForthTokenKind Kind = ForthTokenKind::Literal
+```
+
+种类。
+
+#### `ForthToken::Value`（字段）
+
+```cpp
+Int64 Value
+```
+
+立即数（仅 Literal 有效）。
+
+#### `ForthToken::Target`（字段）
+
+```cpp
+Int32 Target
+```
+
+跳转目标（仅 Jump/JumpIfZero 有效）。
+
+#### `ForthToken::Word`（字段）
+
+```cpp
+Int32 Word
+```
+
+被调用的词下标（仅 Call 有效）。
+
+#### `ForthInterpreter`（类型）
+
+```cpp
+class ForthInterpreter final {
+```
+
+Forth 解释器。
+
+#### `ForthInterpreter::DefaultStepLimit`（字段）
+
+```cpp
+static constexpr SizeType DefaultStepLimit = 500000
+```
+
+默认步数上限。
+
+#### `ForthInterpreter::MaxCallDepth`（字段）
+
+```cpp
+static constexpr Int32 MaxCallDepth = 500
+```
+
+默认调用深度上限。
+
+#### `ForthInterpreter::ForthInterpreter`（方法）
+
+```cpp
+ForthInterpreter()
+```
+
+构造解释器（内建词已装好）。
+
+#### `ForthInterpreter::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空字典、栈与输出（内建词重新安装）。
+
+#### `ForthInterpreter::SetStepLimit`（方法）
+
+```cpp
+void SetStepLimit(SizeType limit) noexcept
+```
+
+设置步数上限。
+
+- 参数 `limit`：上限。
+#### `ForthInterpreter::Steps`（方法）
+
+```cpp
+SizeType Steps() const noexcept
+```
+
+已执行指令数。
+
+- 返回：步数。
+#### `ForthInterpreter::Output`（方法）
+
+```cpp
+const String& Output() const noexcept
+```
+
+输出缓冲（由 . / cr / emit 写入）。
+
+- 返回：输出文本。
+#### `ForthInterpreter::DataStack`（方法）
+
+```cpp
+const Collections::List<Int64>& DataStack() const noexcept
+```
+
+数据栈。
+
+- 返回：数据栈只读引用。
+#### `ForthInterpreter::Depth`（方法）
+
+```cpp
+SizeType Depth() const noexcept
+```
+
+数据栈深度。
+
+- 返回：元素个数。
+#### `ForthInterpreter::WordCount`（方法）
+
+```cpp
+SizeType WordCount() const noexcept
+```
+
+字典中的词数（含内建）。
+
+- 返回：词数。
+#### `ForthInterpreter::Evaluate`（方法）
+
+```cpp
+bool Evaluate(StringView source, String* error = nullptr)
+```
+
+编译并执行一段源码。
+
+- 参数 `source`：源码。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `ForthInterpreter::Compile`（方法）
+
+```cpp
+bool Compile(StringView source, String* error = nullptr)
+```
+
+只编译不执行（用于检查语法）。
+
+- 参数 `source`：源码。
+- 参数 `error`：可选错误说明。
+- 返回：编译成功返回 true。
+#### `ForthInterpreter::HasWord`（方法）
+
+```cpp
+bool HasWord(StringView name) const
+```
+
+某个词是否存在。
+
+- 参数 `name`：词名。
+- 返回：存在返回 true。
 ## ASL/Scripting/GraphicsBinding.h
 
 #### `RootEntry`（类型）
@@ -4035,6 +4246,682 @@ static SizeType MinimumRegisters( const std::vector<LiveInterval>& intervals)
 
 区间图的最少寄存器数（= 最大重叠数 = 团数）。也用作任意分配 的溢出下界：R 个寄存器对大小为 M 的团至少溢出 M-R 个区间。
 
+## ASL/Scripting/RegisterMachine.h
+
+#### `RegisterOpcode`（类型）
+
+```cpp
+enum class RegisterOpcode : UInt8 {
+```
+
+寄存器虚拟机的操作码。
+
+#### `Nop`（枚举值）
+
+```cpp
+Nop = 0
+```
+
+空操作。
+
+#### `LoadImm`（枚举值）
+
+```cpp
+LoadImm = 1
+```
+
+装入立即数。
+
+#### `Move`（枚举值）
+
+```cpp
+Move = 2
+```
+
+寄存器复制。
+
+#### `Add`（枚举值）
+
+```cpp
+Add = 3
+```
+
+加法。
+
+#### `Sub`（枚举值）
+
+```cpp
+Sub = 4
+```
+
+减法。
+
+#### `Mul`（枚举值）
+
+```cpp
+Mul = 5
+```
+
+乘法。
+
+#### `Div`（枚举值）
+
+```cpp
+Div = 6
+```
+
+除法（整除）。
+
+#### `Mod`（枚举值）
+
+```cpp
+Mod = 7
+```
+
+取余。
+
+#### `Neg`（枚举值）
+
+```cpp
+Neg = 8
+```
+
+取负。
+
+#### `Load`（枚举值）
+
+```cpp
+Load = 9
+```
+
+内存读取。
+
+#### `Store`（枚举值）
+
+```cpp
+Store = 10
+```
+
+内存写入。
+
+#### `Jump`（枚举值）
+
+```cpp
+Jump = 11
+```
+
+无条件跳转。
+
+#### `JumpIfZero`（枚举值）
+
+```cpp
+JumpIfZero = 12
+```
+
+为零跳转。
+
+#### `JumpIfNotZero`（枚举值）
+
+```cpp
+JumpIfNotZero = 13
+```
+
+非零跳转。
+
+#### `JumpIfLess`（枚举值）
+
+```cpp
+JumpIfLess = 14
+```
+
+小于跳转。
+
+#### `Halt`（枚举值）
+
+```cpp
+Halt = 15
+```
+
+停机。
+
+#### `RegisterInstruction`（类型）
+
+```cpp
+struct RegisterInstruction {
+```
+
+一条寄存器指令。
+
+#### `RegisterInstruction::Op`（字段）
+
+```cpp
+RegisterOpcode Op = RegisterOpcode::Nop
+```
+
+操作码。
+
+#### `RegisterInstruction::Destination`（字段）
+
+```cpp
+UInt8 Destination
+```
+
+目标/第一个源寄存器。
+
+#### `RegisterInstruction::SourceA`（字段）
+
+```cpp
+UInt8 SourceA
+```
+
+第二个源寄存器。
+
+#### `RegisterInstruction::SourceB`（字段）
+
+```cpp
+UInt8 SourceB
+```
+
+第三个源寄存器。
+
+#### `RegisterInstruction::Immediate`（字段）
+
+```cpp
+Int64 Immediate
+```
+
+立即数（含跳转目标序号）。
+
+#### `RegisterMachine`（类型）
+
+```cpp
+class RegisterMachine final {
+```
+
+寄存器式虚拟机。
+
+#### `RegisterMachine::RegisterCount`（字段）
+
+```cpp
+static constexpr Int32 RegisterCount = 32
+```
+
+寄存器数量。
+
+#### `RegisterMachine::MemorySize`（字段）
+
+```cpp
+static constexpr SizeType MemorySize = 1u << 16
+```
+
+内存单元数量。
+
+#### `RegisterMachine::Code`（字段）
+
+```cpp
+Collections::List<RegisterInstruction> Code
+```
+
+程序指令。
+
+#### `RegisterMachine::Registers`（字段）
+
+```cpp
+Int64 Registers[RegisterCount] = {}
+```
+
+寄存器堆。
+
+#### `RegisterMachine::Memory`（字段）
+
+```cpp
+Collections::List<Int64> Memory
+```
+
+内存（64 位单元）。
+
+#### `RegisterMachine::ProgramCounter`（字段）
+
+```cpp
+Int32 ProgramCounter
+```
+
+程序计数器。
+
+#### `RegisterMachine::Halted`（字段）
+
+```cpp
+bool Halted = false
+```
+
+是否已停机。
+
+#### `RegisterMachine::Cycles`（字段）
+
+```cpp
+Int64 Cycles
+```
+
+已执行指令数。
+
+#### `RegisterMachine::RegisterMachine`（方法）
+
+```cpp
+RegisterMachine()
+```
+
+构造：初始化内存。
+
+#### `RegisterMachine::Reset`（方法）
+
+```cpp
+void Reset()
+```
+
+清除寄存器、内存与运行状态（保留程序）。
+
+#### `RegisterMachine::RegisterValue`（方法）
+
+```cpp
+Int64 RegisterValue(Int32 index) const noexcept
+```
+
+取寄存器值（越界返回 0）。
+
+- 参数 `index`：寄存器下标。
+- 返回：值。
+#### `RegisterMachine::Assemble`（方法）
+
+```cpp
+static bool Assemble(StringView text, Collections::List<RegisterInstruction>& code, String* error = nullptr)
+```
+
+汇编加载程序（支持 `标签:` 与 `;`/`#` 注释）。
+
+- 参数 `text`：汇编文本。
+- 参数 `error`：可选错误说明（含行号）。
+- 返回：成功返回 true。
+#### `RegisterMachine::LoadAssembly`（方法）
+
+```cpp
+bool LoadAssembly(StringView text, String* error = nullptr)
+```
+
+汇编加载到本虚拟机（替换现有程序并重置状态）。
+
+- 参数 `text`：汇编文本。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `RegisterMachine::Run`（方法）
+
+```cpp
+bool Run(SizeType maxSteps = 1000000, String* error = nullptr)
+```
+
+执行程序。
+
+- 参数 `maxSteps`：最大执行步数（防止死循环）。
+- 参数 `error`：可选错误说明。
+- 返回：正常停机或到达程序末尾返回 true。
+#### `RegisterMachine::Disassemble`（方法）
+
+```cpp
+String Disassemble() const
+```
+
+反汇编为文本（每行一条）。
+
+- 返回：汇编文本。
+#### `RegisterMachine::OpcodeName`（方法）
+
+```cpp
+static String OpcodeName(RegisterOpcode op)
+```
+
+操作码转小写名称。
+
+- 参数 `op`：操作码。
+- 返回：名称。
+#### `RegisterMachine::TryParseOpcode`（方法）
+
+```cpp
+static bool TryParseOpcode(StringView text, RegisterOpcode& op)
+```
+
+解析操作码。
+
+- 参数 `text`：名称（大小写不敏感）。
+- 参数 `op`：输出操作码。
+- 返回：成功返回 true。
+## ASL/Scripting/SchemeInterpreter.h
+
+#### `SchemeKind`（类型）
+
+```cpp
+enum class SchemeKind : UInt8 {
+```
+
+Scheme 值的种类。
+
+#### `Nil`（枚举值）
+
+```cpp
+Nil = 0
+```
+
+空表 ()。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 1
+```
+
+布尔值 #t / #f。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 2
+```
+
+数值（统一用双精度表示）。
+
+#### `String`（枚举值）
+
+```cpp
+String = 3
+```
+
+字符串。
+
+#### `Symbol`（枚举值）
+
+```cpp
+Symbol = 4
+```
+
+符号（未求值的名字）。
+
+#### `Pair`（枚举值）
+
+```cpp
+Pair = 5
+```
+
+序对（表的基本单元）。
+
+#### `Builtin`（枚举值）
+
+```cpp
+Builtin = 6
+```
+
+内建函数。
+
+#### `Lambda`（枚举值）
+
+```cpp
+Lambda = 7
+```
+
+用户闭包。
+
+#### `SchemeValue`（类型）
+
+```cpp
+struct SchemeValue {
+```
+
+一个 Scheme 值（arena 节点）。
+
+#### `SchemeValue::Kind`（字段）
+
+```cpp
+SchemeKind Kind = SchemeKind::Nil
+```
+
+种类。
+
+#### `SchemeValue::Boolean`（字段）
+
+```cpp
+bool Boolean = false
+```
+
+布尔值（仅 Boolean 有效）。
+
+#### `SchemeValue::Number`（字段）
+
+```cpp
+double Number = 0.0
+```
+
+数值（仅 Number 有效）。
+
+#### `SchemeValue::Text`（字段）
+
+```cpp
+String Text
+```
+
+符号名或字符串内容。
+
+#### `SchemeValue::PairIndex`（字段）
+
+```cpp
+Int32 PairIndex = -1
+```
+
+序对下标（仅 Pair 有效）。
+
+#### `SchemeValue::BuiltinIndex`（字段）
+
+```cpp
+Int32 BuiltinIndex = -1
+```
+
+内建函数编号（仅 Builtin 有效）。
+
+#### `SchemeValue::LambdaIndex`（字段）
+
+```cpp
+Int32 LambdaIndex = -1
+```
+
+闭包下标（仅 Lambda 有效）。
+
+#### `SchemeInterpreter`（类型）
+
+```cpp
+class SchemeInterpreter final {
+```
+
+Scheme 解释器。
+
+#### `SchemeInterpreter::DefaultStepLimit`（字段）
+
+```cpp
+static constexpr SizeType DefaultStepLimit = 200000
+```
+
+默认步数上限。
+
+#### `SchemeInterpreter::MaxDepth`（字段）
+
+```cpp
+static constexpr Int32 MaxDepth = 400
+```
+
+默认递归深度上限。
+
+#### `SchemeInterpreter::SchemeInterpreter`（方法）
+
+```cpp
+SchemeInterpreter()
+```
+
+构造空解释器（全局环境与内建函数已就绪）。
+
+#### `SchemeInterpreter::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+重置 arena、全局环境与输出。
+
+#### `SchemeInterpreter::SetStepLimit`（方法）
+
+```cpp
+void SetStepLimit(SizeType limit) noexcept
+```
+
+设置步数上限。
+
+- 参数 `limit`：上限；0 表示立即失败。
+#### `SchemeInterpreter::Steps`（方法）
+
+```cpp
+SizeType Steps() const noexcept
+```
+
+已执行步数。
+
+- 返回：步数。
+#### `SchemeInterpreter::Output`（方法）
+
+```cpp
+const String& Output() const noexcept
+```
+
+被 display / newline 写入的输出。
+
+- 返回：输出文本。
+#### `SchemeInterpreter::MakeNil`（方法）
+
+```cpp
+Int32 MakeNil()
+```
+
+构造空表值。
+
+- 返回：值句柄。
+#### `SchemeInterpreter::MakeBoolean`（方法）
+
+```cpp
+Int32 MakeBoolean(bool value)
+```
+
+构造布尔值。
+
+- 参数 `value`：取值。
+- 返回：值句柄。
+#### `SchemeInterpreter::MakeNumber`（方法）
+
+```cpp
+Int32 MakeNumber(double value)
+```
+
+构造数值。
+
+- 参数 `value`：数值。
+- 返回：值句柄。
+#### `SchemeInterpreter::MakeString`（方法）
+
+```cpp
+Int32 MakeString(const String& text)
+```
+
+构造字符串。
+
+- 参数 `text`：内容。
+- 返回：值句柄。
+#### `SchemeInterpreter::Intern`（方法）
+
+```cpp
+Int32 Intern(StringView name)
+```
+
+构造/复用符号（同名字符串返回同一句柄，保证 eq? 语义）。
+
+- 参数 `name`：符号名。
+- 返回：值句柄。
+#### `SchemeInterpreter::Cons`（方法）
+
+```cpp
+Int32 Cons(Int32 head, Int32 tail)
+```
+
+构造序对。
+
+- 参数 `head`：head 值句柄。
+- 参数 `tail`：tail 值句柄。
+- 返回：值句柄。
+#### `SchemeInterpreter::KindOf`（方法）
+
+```cpp
+SchemeKind KindOf(Int32 value) const
+```
+
+查询值种类。
+
+- 参数 `value`：值句柄。
+- 返回：种类；句柄非法时返回 Nil。
+#### `SchemeInterpreter::NumberValue`（方法）
+
+```cpp
+double NumberValue(Int32 value) const
+```
+
+读数值。
+
+- 参数 `value`：值句柄。
+- 返回：数值；类型不符返回 0。
+#### `SchemeInterpreter::Evaluate`（方法）
+
+```cpp
+bool Evaluate(StringView source, String* error = nullptr)
+```
+
+求值一段源码（可含多个顶层表达式，按顺序求值，返回最后一个）。
+
+- 参数 `source`：源码。
+- 参数 `error`：可选错误说明（含行号）。
+- 返回：成功返回 true；失败时 给出原因。
+#### `SchemeInterpreter::EvaluateValue`（方法）
+
+```cpp
+Int32 EvaluateValue(StringView source, String* error = nullptr)
+```
+
+求值源码并返回最后一个表达式的值句柄。
+
+- 参数 `source`：源码。
+- 参数 `error`：可选错误说明。
+- 返回：值句柄；失败返回 -1。
+#### `SchemeInterpreter::EvaluateNumber`（方法）
+
+```cpp
+bool EvaluateNumber(StringView source, double& value, String* error = nullptr)
+```
+
+求值源码并要求结果为数值。
+
+- 参数 `source`：源码。
+- 参数 `value`：输出数值。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `SchemeInterpreter::ToText`（方法）
+
+```cpp
+String ToText(Int32 value) const
+```
+
+把值打印成 Scheme 文本形式。
+
+- 参数 `value`：值句柄。
+- 返回：文本；句柄非法时返回占位文本 #invalid。
 ## ASL/Scripting/ScriptEngine.h
 
 #### `ScriptLanguage`（类型）

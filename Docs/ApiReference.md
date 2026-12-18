@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 1548 |
-| 符号总数 | 44148 |
-| 已文档化 | 44148 |
+| 头文件 | 1563 |
+| 符号总数 | 44504 |
+| 已文档化 | 44504 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -23,7 +23,7 @@
 | [Caching](api-Caching.md) | 6 | 30 | 146 | 17 | 201 | 100.00% |
 | [Channels](api-Channels.md) | 3 | 14 | 59 | 18 | 95 | 100.00% |
 | [Cli](api-Cli.md) | 1 | 1 | 15 | 0 | 16 | 100.00% |
-| [CodeDom](api-CodeDom.md) | 18 | 83 | 300 | 71 | 502 | 100.00% |
+| [CodeDom](api-CodeDom.md) | 22 | 99 | 320 | 119 | 590 | 100.00% |
 | [Collections](api-Collections.md) | 109 | 333 | 2202 | 67 | 2607 | 100.00% |
 | [ComponentModel](api-ComponentModel.md) | 6 | 40 | 178 | 16 | 234 | 100.00% |
 | [Compression](api-Compression.md) | 25 | 51 | 243 | 53 | 354 | 100.00% |
@@ -50,18 +50,18 @@
 | [MachineLearning](api-MachineLearning.md) | 29 | 82 | 287 | 106 | 506 | 100.00% |
 | [Mathematics](api-Mathematics.md) | 100 | 366 | 2031 | 652 | 3103 | 100.00% |
 | [Media](api-Media.md) | 4 | 17 | 76 | 19 | 120 | 100.00% |
-| [Memory](api-Memory.md) | 13 | 89 | 395 | 106 | 590 | 100.00% |
+| [Memory](api-Memory.md) | 14 | 90 | 415 | 106 | 611 | 100.00% |
 | [Microsoft](api-Microsoft.md) | 1 | 3 | 35 | 0 | 45 | 100.00% |
-| [Net](api-Net.md) | 81 | 299 | 1184 | 553 | 2472 | 100.00% |
+| [Net](api-Net.md) | 85 | 312 | 1217 | 578 | 2543 | 100.00% |
 | [Network](api-Network.md) | 10 | 29 | 190 | 46 | 308 | 100.00% |
 | [Numerics](api-Numerics.md) | 52 | 69 | 548 | 69 | 696 | 100.00% |
 | [OSLibrary](api-OSLibrary.md) | 29 | 100 | 458 | 217 | 1011 | 100.00% |
 | [Reactive](api-Reactive.md) | 4 | 48 | 174 | 20 | 242 | 100.00% |
 | [Reflection](api-Reflection.md) | 10 | 35 | 333 | 47 | 503 | 100.00% |
 | [Resources](api-Resources.md) | 2 | 6 | 46 | 1 | 53 | 100.00% |
-| [ReverseEngineering](api-ReverseEngineering.md) | 7 | 35 | 60 | 118 | 339 | 100.00% |
+| [ReverseEngineering](api-ReverseEngineering.md) | 10 | 46 | 73 | 168 | 413 | 100.00% |
 | [Runtime](api-Runtime.md) | 24 | 91 | 634 | 16 | 793 | 100.00% |
-| [Scripting](api-Scripting.md) | 24 | 82 | 446 | 106 | 754 | 100.00% |
+| [Scripting](api-Scripting.md) | 27 | 91 | 483 | 134 | 856 | 100.00% |
 | [Security](api-Security.md) | 10 | 41 | 280 | 17 | 396 | 100.00% |
 | [Serialization](api-Serialization.md) | 13 | 53 | 408 | 56 | 549 | 100.00% |
 | [ServiceProcess](api-ServiceProcess.md) | 2 | 11 | 35 | 12 | 81 | 100.00% |

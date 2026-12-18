@@ -4,23 +4,26 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 7 |
-| 类型 / 别名 | 35 |
-| 方法 / 函数 | 60 |
-| 字段 | 118 |
+| 头文件 | 10 |
+| 类型 / 别名 | 46 |
+| 方法 / 函数 | 73 |
+| 字段 | 168 |
 | 枚举值 | 126 |
-| 符号总数 | 339 |
-| 已文档化 | 339 |
+| 符号总数 | 413 |
+| 已文档化 | 413 |
 
 ## 头文件
 
 - `ASL/ReverseEngineering/Arm32Decoder.h`
 - `ASL/ReverseEngineering/Arm64Decoder.h`
 - `ASL/ReverseEngineering/BytePattern.h`
+- `ASL/ReverseEngineering/CoffSymbols.h`
+- `ASL/ReverseEngineering/DwarfLineTable.h`
 - `ASL/ReverseEngineering/ElfSections.h`
 - `ASL/ReverseEngineering/MachOSections.h`
 - `ASL/ReverseEngineering/PeSections.h`
 - `ASL/ReverseEngineering/ReverseEngineering.h`
+- `ASL/ReverseEngineering/StringExtractor.h`
 
 ## ASL/ReverseEngineering/Arm32Decoder.h
 
@@ -1259,6 +1262,498 @@ static bool MatchesAt(Collections::Span<const Byte> data, SizeType start, const 
 - 参数 `pattern`：已编译的模式。
 - 返回：匹配返回 true。
 - 说明：逐字节按掩码比较：`(data & mask) == (value & mask)`。 注意右边也要与 mask 相与 —— 只对左边相与会让未定义位参与比较， 从而把「掩码允许差异」的字节判成不匹配。
+## ASL/ReverseEngineering/CoffSymbols.h
+
+#### `CoffSection`（类型）
+
+```cpp
+struct CoffSection final {
+```
+
+COFF 节头。
+
+#### `CoffSection::Name`（字段）
+
+```cpp
+String Name
+```
+
+节名（已解出字符串表间接命名）。
+
+#### `CoffSection::VirtualSize`（字段）
+
+```cpp
+UInt32 VirtualSize
+```
+
+虚拟大小。
+
+#### `CoffSection::VirtualAddress`（字段）
+
+```cpp
+UInt32 VirtualAddress
+```
+
+虚拟地址。
+
+#### `CoffSection::RawSize`（字段）
+
+```cpp
+UInt32 RawSize
+```
+
+原始数据大小。
+
+#### `CoffSection::RawPointer`（字段）
+
+```cpp
+UInt32 RawPointer
+```
+
+原始数据偏移。
+
+#### `CoffSection::Characteristics`（字段）
+
+```cpp
+UInt32 Characteristics
+```
+
+节属性。
+
+#### `CoffSymbol`（类型）
+
+```cpp
+struct CoffSymbol final {
+```
+
+COFF 符号表项（辅助符号已跳过）。
+
+#### `CoffSymbol::Name`（字段）
+
+```cpp
+String Name
+```
+
+符号名（已解出字符串表间接命名）。
+
+#### `CoffSymbol::Value`（字段）
+
+```cpp
+UInt32 Value
+```
+
+值（节内偏移或地址）。
+
+#### `CoffSymbol::SectionNumber`（字段）
+
+```cpp
+Int16 SectionNumber
+```
+
+所属节号；0 表示未定义，负数表示绝对/调试。
+
+#### `CoffSymbol::Type`（字段）
+
+```cpp
+UInt16 Type
+```
+
+类型字段（原始值）。
+
+#### `CoffSymbol::StorageClass`（字段）
+
+```cpp
+UInt8 StorageClass
+```
+
+存储类。
+
+#### `CoffSymbol::AuxiliaryCount`（字段）
+
+```cpp
+UInt8 AuxiliaryCount
+```
+
+跟随的辅助符号个数（已跳过）。
+
+#### `CoffObject`（类型）
+
+```cpp
+struct CoffObject final {
+```
+
+COFF 解析结果。
+
+#### `CoffObject::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否解析成功。
+
+#### `CoffObject::Machine`（字段）
+
+```cpp
+UInt16 Machine
+```
+
+机器类型。
+
+#### `CoffObject::TimeDateStamp`（字段）
+
+```cpp
+UInt32 TimeDateStamp
+```
+
+时间戳。
+
+#### `CoffObject::PointerToSymbolTable`（字段）
+
+```cpp
+UInt32 PointerToSymbolTable
+```
+
+符号表文件偏移。
+
+#### `CoffObject::NumberOfSymbols`（字段）
+
+```cpp
+UInt32 NumberOfSymbols
+```
+
+符号表项数（含辅助符号）。
+
+#### `CoffObject::Sections`（字段）
+
+```cpp
+Collections::List<CoffSection> Sections
+```
+
+节列表。
+
+#### `CoffObject::Symbols`（字段）
+
+```cpp
+Collections::List<CoffSymbol> Symbols
+```
+
+符号列表。
+
+#### `CoffObject::Error`（字段）
+
+```cpp
+String Error
+```
+
+错误说明（`Valid` 为 false 时有效）。
+
+#### `CoffObject::MachineName`（方法）
+
+```cpp
+String MachineName() const
+```
+
+机器类型的可读名字。
+
+- 返回：x86 / x64 / ARM / ARM64 / unknown。
+#### `CoffFile`（类型）
+
+```cpp
+class CoffFile final {
+```
+
+COFF 解析器。
+
+#### `CoffFile::CoffFile`（方法）
+
+```cpp
+CoffFile()
+```
+
+静态类，禁止实例化。
+
+#### `CoffFile::Parse`（方法）
+
+```cpp
+static bool Parse(Collections::Span<const Byte> image, CoffObject& result)
+```
+
+解析一个 COFF 目标文件。
+
+- 参数 `image`：完整文件内容。
+- 参数 `result`：输出结果（失败时 `Valid` 为 false 且带 `Error`）。
+- 返回：成功返回 true。
+#### `CoffFile::MachineName`（方法）
+
+```cpp
+static String MachineName(UInt16 machine)
+```
+
+机器类型映射。
+
+- 参数 `machine`：机器字段。
+- 返回：可读名字。
+#### `CoffFile::Read16`（方法）
+
+```cpp
+static UInt16 Read16(Collections::Span<const Byte> image, UInt64 offset)
+```
+
+在指定偏移读 16 位小端；越界返回 0。
+
+- 参数 `image`：文件内容。
+- 参数 `offset`：偏移。
+- 返回：读到的值。
+#### `CoffFile::Read32`（方法）
+
+```cpp
+static UInt32 Read32(Collections::Span<const Byte> image, UInt64 offset)
+```
+
+在指定偏移读 32 位小端；越界返回 0。
+
+- 参数 `image`：文件内容。
+- 参数 `offset`：偏移。
+- 返回：读到的值。
+#### `MachineName`（方法）
+
+```cpp
+inline String CoffObject::MachineName() const
+```
+
+机器类型的可读名字（结果对象方法实现）。
+
+- 返回：x86 / x64 / ARM / ARM64 / unknown。
+## ASL/ReverseEngineering/DwarfLineTable.h
+
+#### `DwarfLineFile`（类型）
+
+```cpp
+struct DwarfLineFile {
+```
+
+一个源文件条目。
+
+#### `DwarfLineFile::Name`（字段）
+
+```cpp
+String Name
+```
+
+文件名。
+
+#### `DwarfLineFile::DirectoryIndex`（字段）
+
+```cpp
+UInt32 DirectoryIndex
+```
+
+目录下标（1 起；0 表示编译目录）。
+
+#### `DwarfLineFile::ModifiedTime`（字段）
+
+```cpp
+UInt32 ModifiedTime
+```
+
+修改时间（原样保留）。
+
+#### `DwarfLineFile::Length`（字段）
+
+```cpp
+UInt32 Length
+```
+
+文件长度（原样保留）。
+
+#### `DwarfLineRow`（类型）
+
+```cpp
+struct DwarfLineRow {
+```
+
+行号表中的一行。
+
+#### `DwarfLineRow::Address`（字段）
+
+```cpp
+UInt64 Address
+```
+
+指令地址。
+
+#### `DwarfLineRow::File`（字段）
+
+```cpp
+UInt32 File = 1
+```
+
+文件下标（1 起）。
+
+#### `DwarfLineRow::Line`（字段）
+
+```cpp
+Int64 Line = 1
+```
+
+行号（可因 advance_line 出现负值，保留原始语义）。
+
+#### `DwarfLineRow::Column`（字段）
+
+```cpp
+UInt32 Column
+```
+
+列号。
+
+#### `DwarfLineRow::EndSequence`（字段）
+
+```cpp
+bool EndSequence = false
+```
+
+是否为序列结束行。
+
+#### `DwarfLineRow::Statement`（字段）
+
+```cpp
+bool Statement = false
+```
+
+该行是否对应一条语句。
+
+#### `DwarfLineProgram`（类型）
+
+```cpp
+struct DwarfLineProgram {
+```
+
+行号程序解析结果。
+
+#### `DwarfLineProgram::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否解析成功。
+
+#### `DwarfLineProgram::Version`（字段）
+
+```cpp
+UInt16 Version
+```
+
+版本。
+
+#### `DwarfLineProgram::MinimumInstructionLength`（字段）
+
+```cpp
+UInt8 MinimumInstructionLength = 1
+```
+
+最小指令长度。
+
+#### `DwarfLineProgram::MaximumOperationsPerInstruction`（字段）
+
+```cpp
+UInt8 MaximumOperationsPerInstruction = 1
+```
+
+每条指令的最大操作数（v4 起有效）。
+
+#### `DwarfLineProgram::DefaultIsStatement`（字段）
+
+```cpp
+bool DefaultIsStatement = true
+```
+
+默认 is_stmt。
+
+#### `DwarfLineProgram::LineBase`（字段）
+
+```cpp
+Int8 LineBase
+```
+
+行增量基数（有符号）。
+
+#### `DwarfLineProgram::LineRange`（字段）
+
+```cpp
+UInt8 LineRange = 1
+```
+
+行增量范围。
+
+#### `DwarfLineProgram::OpcodeBase`（字段）
+
+```cpp
+UInt8 OpcodeBase = 13
+```
+
+操作码基数。
+
+#### `DwarfLineProgram::IncludeDirectories`（字段）
+
+```cpp
+Collections::List<String> IncludeDirectories
+```
+
+include_directories。
+
+#### `DwarfLineProgram::Files`（字段）
+
+```cpp
+Collections::List<DwarfLineFile> Files
+```
+
+文件表。
+
+#### `DwarfLineProgram::Rows`（字段）
+
+```cpp
+Collections::List<DwarfLineRow> Rows
+```
+
+行表。
+
+#### `DwarfLineProgram::Error`（字段）
+
+```cpp
+String Error
+```
+
+错误说明。
+
+#### `DwarfLineTable`（类型）
+
+```cpp
+class DwarfLineTable final {
+```
+
+.debug_line 行号程序解析器。
+
+#### `DwarfLineTable::DwarfLineTable`（方法）
+
+```cpp
+DwarfLineTable()
+```
+
+静态类，禁止实例化。
+
+#### `DwarfLineTable::Parse`（方法）
+
+```cpp
+static bool Parse(Collections::Span<const Byte> unit, DwarfLineProgram& result)
+```
+
+解析一个行号程序单元。
+
+- 参数 `unit`：从单元长度字段开始的字节。
+- 参数 `result`：输出结果；失败时 `Valid` 为 false。
+- 返回：成功返回 true。
 ## ASL/ReverseEngineering/ElfSections.h
 
 #### `ElfSectionType`（类型）
@@ -2893,3 +3388,133 @@ static SizeType FirstExecutableSection(const PeLayoutResult& layout)
 - 参数 `layout`：已解析的布局。
 - 返回：节下标；没有可执行节返回 `NPos`。
 - 说明：反汇编的入口筛选：只扫代码节，避免把数据当指令。
+## ASL/ReverseEngineering/StringExtractor.h
+
+#### `StringExtractOptions`（类型）
+
+```cpp
+struct StringExtractOptions {
+```
+
+字符串提取选项。
+
+#### `StringExtractOptions::MinimumLength`（字段）
+
+```cpp
+SizeType MinimumLength = 4
+```
+
+最短字符数（小于该长度的连续可打印段会被丢弃）。
+
+#### `StringExtractOptions::Ascii`（字段）
+
+```cpp
+bool Ascii = true
+```
+
+是否扫描单字节 ASCII 串。
+
+#### `StringExtractOptions::Utf16Le`（字段）
+
+```cpp
+bool Utf16Le = false
+```
+
+是否扫描 UTF-16LE 宽串。
+
+#### `StringExtractOptions::TrimSpace`（字段）
+
+```cpp
+bool TrimSpace = false
+```
+
+是否裁掉首尾空格。
+
+#### `ExtractedString`（类型）
+
+```cpp
+struct ExtractedString {
+```
+
+一个被提取到的字符串。
+
+#### `ExtractedString::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+在输入缓冲区中的字节偏移。
+
+#### `ExtractedString::Text`（字段）
+
+```cpp
+String Text
+```
+
+文本内容。
+
+#### `ExtractedString::Wide`（字段）
+
+```cpp
+bool Wide = false
+```
+
+是否为 UTF-16LE 宽串。
+
+#### `ExtractedString::ByteLength`（字段）
+
+```cpp
+SizeType ByteLength
+```
+
+占用的原始字节数（宽串为字符数 × 2）。
+
+#### `StringExtractor`（类型）
+
+```cpp
+class StringExtractor final {
+```
+
+二进制字符串提取器。
+
+#### `StringExtractor::StringExtractor`（方法）
+
+```cpp
+StringExtractor()
+```
+
+静态类，禁止实例化。
+
+#### `StringExtractor::Extract`（方法）
+
+```cpp
+static void Extract(Collections::Span<const Byte> data, const StringExtractOptions& options, Collections::List<ExtractedString>& results)
+```
+
+按选项提取字符串。
+
+- 参数 `data`：输入字节。
+- 参数 `options`：提取选项。
+- 参数 `results`：输出列表（会先清空）。
+#### `StringExtractor::Extract`（方法）
+
+```cpp
+static Collections::List<ExtractedString> Extract( Collections::Span<const Byte> data, const StringExtractOptions& options = StringExtractOptions())
+```
+
+按选项提取字符串并返回列表。
+
+- 参数 `data`：输入字节。
+- 参数 `options`：提取选项。
+- 返回：按偏移升序的字符串列表。
+#### `StringExtractor::IsPrintable`（方法）
+
+```cpp
+static bool IsPrintable(Byte value) noexcept
+```
+
+是否是可打印 ASCII 字符。
+
+- 参数 `value`：字节值。
+- 返回：可打印返回 true。
