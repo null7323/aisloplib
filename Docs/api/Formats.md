@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 137 |
-| 类型 / 别名 | 441 |
-| 方法 / 函数 | 968 |
-| 字段 | 990 |
+| 头文件 | 138 |
+| 类型 / 别名 | 444 |
+| 方法 / 函数 | 970 |
+| 字段 | 995 |
 | 枚举值 | 202 |
-| 符号总数 | 2601 |
-| 已文档化 | 2601 |
+| 符号总数 | 2611 |
+| 已文档化 | 2611 |
 
 ## 头文件
 
@@ -48,6 +48,7 @@
 - `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
+- `ASL/Formats/FitsHeader.h`
 - `ASL/Formats/FixProtocol.h`
 - `ASL/Formats/FlacMetadata.h`
 - `ASL/Formats/Formats.h`
@@ -5239,6 +5240,94 @@ static String Write(const FastqFile& file)
 
 - 参数 `file`：FASTQ 文件。
 - 返回：FASTQ 文本；记录非法时返回空串。
+## ASL/Formats/FitsHeader.h
+
+#### `FitsCard`（类型）
+
+```cpp
+struct FitsCard final {
+```
+
+FITS 头卡。
+
+#### `FitsCard::Keyword`（字段）
+
+```cpp
+String Keyword
+```
+
+8 字符关键字（去尾空格）。
+
+#### `FitsCard::HasValue`（字段）
+
+```cpp
+bool HasValue = false
+```
+
+是否为 KEYWORD= value 形式。
+
+#### `FitsCard::Value`（字段）
+
+```cpp
+String Value
+```
+
+值原文（字符串保留外层单引号）。
+
+#### `FitsCard::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+注释文本（不含 /）。
+
+#### `FitsHeader`（类型）
+
+```cpp
+struct FitsHeader final {
+```
+
+FITS 头部。
+
+#### `FitsHeader::Cards`（字段）
+
+```cpp
+Collections::List<FitsCard> Cards
+```
+
+卡列表（不含 END）。
+
+#### `Fits`（类型）
+
+```cpp
+class Fits final {
+```
+
+FITS 头卡解析与写出。
+
+#### `Fits::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, FitsHeader& output, String* error = nullptr)
+```
+
+解析 FITS 头文本（每 80 字符一张卡）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Fits::Write`（方法）
+
+```cpp
+static String Write(const FitsHeader& header)
+```
+
+写出 FITS 头文本（2880 字节对齐）。
+
+- 参数 `header`：FITS 头部。
+- 返回：头部文本；卡片超过 80 字符时返回空串。
 ## ASL/Formats/FixProtocol.h
 
 #### `FixField`（类型）

@@ -1206,6 +1206,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/GitIgnore.h"
         # 第 697 批（Makefile）
         "ASL/Formats/Makefile.h"
+        # 第 713 批（FITS 头卡）
+        "ASL/Formats/FitsHeader.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

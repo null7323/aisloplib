@@ -4,6 +4,9 @@
 
 ## 2026-12-18
 
+### FITS 头卡
+- 新增 ASL/Formats/FitsHeader.h：80 字符卡、字符串/注释、END 与 2880 字节块写出；\n  长度/缺 END/关键字超长报错且不修改输出（Round713，20 checks）。
+
 ### DWARF 行号表
 - 新增 ASL/ReverseEngineering/DwarfLineTable.h：v2/v3/v4 头部、特殊/标准/扩展\n  操作码执行、end_sequence 复位与文件/目录表（Round712，44 checks）。
 

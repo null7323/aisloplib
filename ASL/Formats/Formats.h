@@ -149,3 +149,4 @@
 #include "SitemapXml.h"
 #include "GitIgnore.h"
 #include "Makefile.h"
+#include "FitsHeader.h"
