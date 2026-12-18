@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Khronos Texture 1 容器
+- 新增 ASL/Formats/KtxTexture.h：64 字节头、键值对元数据、mip 级 4 字节对齐与写出往返；
+  标识/尺寸/截断/尾随字节报错且不修改输出（Round722，18 checks）。
+
 ### Sun Raster 图像
 - 新增 ASL/Formats/SunRaster.h：32 字节大端头、调色板、PackBits RLE 编解码与写出往返；
   魔数/深度/行宽/截断错误报错且不修改输出（Round721，24 checks）。

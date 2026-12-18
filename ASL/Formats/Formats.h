@@ -158,3 +158,4 @@
 #include "Ubjson.h"
 #include "AuSound.h"
 #include "SunRaster.h"
+#include "KtxTexture.h"

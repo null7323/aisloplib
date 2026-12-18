@@ -1224,6 +1224,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/AuSound.h"
         # 第 721 批（Sun Raster 图像）
         "ASL/Formats/SunRaster.h"
+        # 第 722 批（Khronos Texture 1 容器）
+        "ASL/Formats/KtxTexture.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

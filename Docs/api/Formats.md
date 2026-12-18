@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 146 |
-| 类型 / 别名 | 470 |
-| 方法 / 函数 | 986 |
-| 字段 | 1048 |
+| 头文件 | 147 |
+| 类型 / 别名 | 475 |
+| 方法 / 函数 | 988 |
+| 字段 | 1065 |
 | 枚举值 | 221 |
-| 符号总数 | 2725 |
-| 已文档化 | 2725 |
+| 符号总数 | 2749 |
+| 已文档化 | 2749 |
 
 ## 头文件
 
@@ -75,6 +75,7 @@
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
 - `ASL/Formats/Kml.h`
+- `ASL/Formats/KtxTexture.h`
 - `ASL/Formats/Ldif.h`
 - `ASL/Formats/LogrotateConf.h`
 - `ASL/Formats/Lrc.h`
@@ -9938,6 +9939,200 @@ static String Write(const KmlDocument& document)
 
 - 参数 `document`：KML 文档。
 - 返回：KML 文本；几何非法时返回空串。
+## ASL/Formats/KtxTexture.h
+
+#### `KtxHeader`（类型）
+
+```cpp
+struct KtxHeader {
+```
+
+KTX1 头部字段。
+
+#### `KtxHeader::GlType`（字段）
+
+```cpp
+UInt32 GlType
+```
+
+OpenGL 类型枚举（0 表示无）。
+
+#### `KtxHeader::GlTypeSize`（字段）
+
+```cpp
+UInt32 GlTypeSize = 1
+```
+
+单类型元素字节数。
+
+#### `KtxHeader::GlFormat`（字段）
+
+```cpp
+UInt32 GlFormat
+```
+
+OpenGL 格式枚举。
+
+#### `KtxHeader::GlInternalFormat`（字段）
+
+```cpp
+UInt32 GlInternalFormat
+```
+
+OpenGL 内部格式枚举。
+
+#### `KtxHeader::GlBaseInternalFormat`（字段）
+
+```cpp
+UInt32 GlBaseInternalFormat
+```
+
+OpenGL 基础内部格式枚举。
+
+#### `KtxHeader::PixelWidth`（字段）
+
+```cpp
+UInt32 PixelWidth
+```
+
+像素宽度。
+
+#### `KtxHeader::PixelHeight`（字段）
+
+```cpp
+UInt32 PixelHeight
+```
+
+像素高度（1D 为 0）。
+
+#### `KtxHeader::PixelDepth`（字段）
+
+```cpp
+UInt32 PixelDepth
+```
+
+像素深度（2D 为 0）。
+
+#### `KtxHeader::NumberOfArrayElements`（字段）
+
+```cpp
+UInt32 NumberOfArrayElements
+```
+
+数组元素数（非数组为 0）。
+
+#### `KtxHeader::NumberOfFaces`（字段）
+
+```cpp
+UInt32 NumberOfFaces
+```
+
+立方体面数（非立方体为 0）。
+
+#### `KtxHeader::NumberOfMipmapLevels`（字段）
+
+```cpp
+UInt32 NumberOfMipmapLevels = 1
+```
+
+mipmap 级数（含基础级，0 视为 1）。
+
+#### `KtxKeyValue`（类型）
+
+```cpp
+struct KtxKeyValue {
+```
+
+KTX 键值对元数据。
+
+#### `KtxKeyValue::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名（不含 NUL）。
+
+#### `KtxKeyValue::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本。
+
+#### `KtxLevel`（类型）
+
+```cpp
+struct KtxLevel {
+```
+
+KTX mip 级图像数据。
+
+#### `KtxLevel::Data`（字段）
+
+```cpp
+String Data
+```
+
+该级图像字节（不含 4 字节长度前缀）。
+
+#### `KtxDocument`（类型）
+
+```cpp
+struct KtxDocument {
+```
+
+KTX1 纹理文档。
+
+#### `KtxDocument::Header`（字段）
+
+```cpp
+KtxHeader Header
+```
+
+纹理头。
+
+#### `KtxDocument::Metadata`（字段）
+
+```cpp
+Collections::List<KtxKeyValue> Metadata
+```
+
+键值元数据。
+
+#### `KtxDocument::Levels`（字段）
+
+```cpp
+Collections::List<KtxLevel> Levels
+```
+
+按尺寸递减排列的 mip 级。
+
+#### `KtxTexture`（类型）
+
+```cpp
+class KtxTexture final {
+```
+
+KTX 1 纹理编解码器。
+
+#### `KtxTexture::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, KtxDocument& output, String* error = nullptr)
+```
+
+解析 KTX1 字节序列；失败时不修改 output。
+
+#### `KtxTexture::Write`（方法）
+
+```cpp
+static String Write(const KtxDocument& document)
+```
+
+写出 KTX1 字节序列；非法纹理返回空串。
+
 ## ASL/Formats/Ldif.h
 
 #### `LdifAttribute`（类型）
