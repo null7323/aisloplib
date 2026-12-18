@@ -1332,3 +1332,14 @@
 #include "CodeDom/CSharpEmitter.h"
 #include "CodeDom/SqlDdlGenerator.h"
 #include "CodeDom/ProtoSchemaGenerator.h"
+
+// ---- 第 704-712 批：字符串提取 / 路由 / 中间件 / SSE / JSON-RPC / COFF / DWARF / TS / SmallBuffer ----
+#include "ReverseEngineering/StringExtractor.h"
+#include "Net/HttpRouter.h"
+#include "Net/HttpMiddleware.h"
+#include "Net/SseWriter.h"
+#include "Net/JsonRpcDispatcher.h"
+#include "ReverseEngineering/CoffSymbols.h"
+#include "ReverseEngineering/DwarfLineTable.h"
+#include "CodeDom/TypeScriptEmitter.h"
+#include "Memory/SmallBuffer.h"

@@ -4,6 +4,33 @@
 
 ## 2026-12-18
 
+### DWARF 行号表
+- 新增 ASL/ReverseEngineering/DwarfLineTable.h：v2/v3/v4 头部、特殊/标准/扩展\n  操作码执行、end_sequence 复位与文件/目录表（Round712，44 checks）。
+
+### 内联小缓冲
+- 新增 ASL/Memory/SmallBuffer.h：内联容量 + 按需升级堆、Resize 清零、Append、\n  Reserve 不缩容与移动语义（Round711，54 checks）。
+
+### TypeScript 接口生成器
+- 新增 ASL/CodeDom/TypeScriptEmitter.h：export interface、readonly/可选字段、\n  注释与类型映射、标识符校验（Round710，32 checks）。
+
+### COFF 目标文件解析
+- 新增 ASL/ReverseEngineering/CoffSymbols.h：文件头/节表/符号表/字符串表、\n  长名字间接寻址、辅助符号跳过与越界校验（Round709，44 checks）。
+
+### JSON-RPC 2.0 分派器
+- 新增 ASL/Net/JsonRpcDispatcher.h：方法表、单条/批量请求、通知跳过与\n  -32700/-32600/-32601/-32602 错误码（Round708，36 checks）。
+
+### SSE 写出器
+- 新增 ASL/Net/SseWriter.h：id/event/retry/data 字段顺序、多行 data、CRLF 归一、\n  注释心跳与换行校验（Round707，34 checks）。
+
+### HTTP 中间件管道
+- 新增 ASL/Net/HttpMiddleware.h：洋葱执行顺序、短路、后置响应头、路径前缀与\n  默认 404（Round706，25 checks）。
+
+### HTTP 路由表
+- 新增 ASL/Net/HttpRouter.h：字面/参数/通配段匹配、查询串剥离、方法通配与\n  字面优先（Round705，63 checks）。
+
+### 二进制字符串提取
+- 新增 ASL/ReverseEngineering/StringExtractor.h：ASCII/UTF-16LE 扫描、最小长度、\n  空格裁剪与偏移归并（Round704，34 checks）。
+
 ### proto3 schema 生成器
 - 新增 ASL/CodeDom/ProtoSchemaGenerator.h：message/service/RPC 渲染、repeated 与\n  三种 stream 方向、字段编号与重名校验（Round703，36 checks）。
 
