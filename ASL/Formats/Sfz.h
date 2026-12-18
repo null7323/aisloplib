@@ -103,7 +103,7 @@ namespace ASL::Formats
                 opcode.Value = String(value);
                 current->Opcodes.PushBack(std::move(opcode));
             }
-            if (document.Sections.Count() == 0) { return Fail(error, "no sections"); }
+            if (document.Sections.Count() == 0) { return Fail(error, 0, "no sections"); }
             output = std::move(document);
             return true;
         }
@@ -146,6 +146,7 @@ namespace ASL::Formats
         static bool Fail(String* error, Int32 line, const char* message)
         {
             if (error == nullptr) { return false; }
+            if (line <= 0) { *error = String(message); return false; }
             String text("line ");
             char buffer[16];
             int n = 0;
