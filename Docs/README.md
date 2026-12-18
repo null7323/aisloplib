@@ -1,7 +1,7 @@
 # ASL（AISlopLibrary）文档
 
-ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：54 个分域模块、
-1 322 个头文件，
+ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：54 个分域目录、
+1 589 个头文件（其中 `ASL/Formats` 含 155 个头，覆盖 154 种独立格式与聚合头），
 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、数值与机器学习。
 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。
 

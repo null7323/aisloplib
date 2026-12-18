@@ -56,7 +56,11 @@ GUI 的绑定类（`Binding`、`ControlBinding`、`CommandBinding`、`XamlBindin
 
 ## 6. 序列化与兼容
 
-- `Serialization` 提供二进制/文本框架；`Formats` 负责 JSON/XML/CSV/归档。
+- `Serialization` 提供二进制/文本框架；`Formats` 负责 150+ 种文本/二进制格式
+  （JSON/XML/CSV/归档/音视频/图像/网络报文/系统配置/生物与天文数据等）。
+- 格式模块统一采用「值语义结构体 + `Parse(...)` + `Write(...)`」模式：
+  `String* error` 给出可读错误，解析失败绝不修改输出；二进制数据使用大端或小端
+  显式编码而不依赖主机字节序；写出侧重算校验和/填充并保持往返一致。
 - 二进制格式带魔数与版本号；升级时保留旧读取路径。
 - 机器学习模型序列化使用 `ASLMLP01` 魔数，读写两侧同步升级。
 

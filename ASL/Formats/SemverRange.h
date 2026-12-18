@@ -244,16 +244,17 @@ namespace ASL::Formats
             const SizeType hyphen = trimmed.IndexOf(StringView(" - "));
             if (hyphen != InvalidIndex)
             {
+                const String lowText = String(trimmed.SubString(0, hyphen).Trim());
                 SemverComparator low;
                 low.Operator = String(">=");
-                if (!ParsePartial(StringView(trimmed.SubString(0, hyphen).Trim()), low, error))
+                if (!ParsePartial(StringView(lowText), low, error))
                 {
                     return false;
                 }
+                const String highText = String(trimmed.SubString(hyphen + 3).Trim());
                 SemverComparator high;
                 high.Operator = String("<=");
-                if (!ParsePartial(StringView(trimmed.SubString(hyphen + 3).Trim()),
-                                  high, error))
+                if (!ParsePartial(StringView(highText), high, error))
                 {
                     return false;
                 }
@@ -270,7 +271,8 @@ namespace ASL::Formats
                 const SizeType begin = start;
                 while (start < trimmed.Length() &&
                        trimmed[start] != ' ' && trimmed[start] != '\t') { ++start; }
-                StringView token = StringView(trimmed.SubString(begin, start - begin));
+                const String tokenText = trimmed.SubString(begin, start - begin);
+                StringView token = StringView(tokenText);
                 SemverComparator comp;
                 if (token.StartsWith(StringView(">=")) ||
                     token.StartsWith(StringView("<=")))

@@ -142,41 +142,10 @@ if (foreground.IsValid())
     (void)OS::Windowing::SetBounds(foreground,
         OS::WindowRect(100, 100, 800, 600));
 }
-if (foreground.IsValid())
-{
-    (void)OS::Windowing::SetBounds(foreground,
-        OS::WindowRect(100, 100, 800, 600));
-}
+
 for (const OS::WindowInfo& info : OS::Windowing::EnumerateTopLevel())
 {
     if (info.IsVisible) { /* 记录可见窗口 */ }
-}
-```
-
-## OSLibrary：窗口查询
-
-```cpp
-#include "ASL/OSLibrary/Windows/Windowing.h"
-
-namespace OS = ASL::OSLibrary::Windows;
-const OS::WindowHandle foreground = OS::Windowing::Foreground();
-const ASL::String title = OS::Windowing::GetTitle(foreground);
-for (const OS::WindowInfo& info : OS::Windowing::EnumerateTopLevel())
-{
-    if (info.IsVisible) { /* 记录可见窗口 */ }
-}
-```
-
-## 模态对话框
-
-```cpp
-ASL::Gui::ContentDialog dialog;
-dialog.Title = ASL::String("确认删除");
-dialog.SetContent(new ASL::Gui::TextBlock());
-dialog.Show();
-if (dialog.Result == ASL::Gui::ContentDialog::DialogResult::Primary)
-{
-    // 用户点了主按钮
 }
 ```
 
@@ -204,39 +173,6 @@ manager.SetPane(ASL::Gui::DockingManager::Edge::Left, left);
 manager.SetEdgeSize(ASL::Gui::DockingManager::Edge::Left, 200);
 (void)left->Closing.Add([](ASL::Gui::DockPane&) { /* 保存状态 */ });
 ```
-
-## 停靠布局
-
-```cpp
-ASL::Gui::DockingManager manager;
-auto* left = new ASL::Gui::DockPane();
-left->Title = ASL::String("资源管理器");
-left->SetContent(new ASL::Gui::Border());
-manager.SetPane(ASL::Gui::DockingManager::Edge::Left, left);
-manager.SetEdgeSize(ASL::Gui::DockingManager::Edge::Left, 200);
-(void)left->Closing.Add([](ASL::Gui::DockPane&) { /* 保存状态 */ });
-```
-
-## OSLibrary：键鼠输入
-
-```cpp
-#include "ASL/OSLibrary/Windows/InputDevices.h"
-
-namespace OS = ASL::OSLibrary::Windows;
-
-OS::KeyStateTracker keys;
-keys.Update();
-if (keys.WasPressed(OS::VirtualKey::Space)) { /* 空格刚按下 */ }
-
-(void)OS::Keyboard::Chord(OS::VirtualKey::Control, OS::VirtualKey::KeyA);
-(void)OS::Keyboard::TypeText(ASL::String("Hello"));
-
-const OS::ScreenPoint before = OS::Mouse::Position();
-(void)OS::Mouse::Drag(OS::ScreenPoint(100, 100), OS::ScreenPoint(300, 200));
-(void)OS::Mouse::SetPosition(before);   // 复位
-```
-
-> 输入注入作用于当前桌面会话，测试时避免向不可预期的窗口发送按键。
 
 ## OSLibrary：键鼠输入
 
@@ -294,4 +230,38 @@ const std::vector<ASL::Byte> bytes = model.Serialize();   // 魔数 ASLMLP01
 
 const auto digest = ASL::Cryptography::Sha256::Compute(
     reinterpret_cast<const ASL::Byte*>(data), length);
+```
+
+## 格式与编解码（Round 719–738）
+
+```cpp
+#include "ASL/Formats/Ubjson.h"
+#include "ASL/Formats/QoiImage.h"
+#include "ASL/Formats/DnsMessage.h"
+#include "ASL/Formats/SemverRange.h"
+
+// UBJSON：二进制 JSON 值树
+ASL::Formats::UbjsonValue value;
+value.Type = ASL::Formats::UbjsonType::Object;
+value.Keys.PushBack(ASL::String("count"));
+ASL::Formats::UbjsonValue number;
+number.Type = ASL::Formats::UbjsonType::Int;
+number.IntValue = 42;
+value.Items.PushBack(number);
+const ASL::String binary = ASL::Formats::Ubjson::Write(value);
+ASL::Formats::UbjsonValue parsed;
+ASL::String error;
+(void)ASL::Formats::Ubjson::Parse(ASL::StringView(binary), parsed, &error);
+
+// QOI：RGBA 像素无损编解码
+ASL::Formats::QoiImage image;
+image.Header.Width = 1;
+image.Header.Height = 1;
+image.Header.Channels = 4;
+image.Pixels = ASL::String("\x10\x20\x30\xff", 4);
+const ASL::String qoi = ASL::Formats::QoiCodec::Write(image);
+
+// DNS 线格式与 SemVer 范围匹配
+const bool hit = ASL::Formats::SemverRange::Matches(
+    ASL::StringView("^1.2.3 || ~2.0.0"), ASL::StringView("1.9.0"));
 ```
