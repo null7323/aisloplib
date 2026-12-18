@@ -151,3 +151,4 @@
 #include "Makefile.h"
 #include "FitsHeader.h"
 #include "Bed.h"
+#include "Phylip.h"

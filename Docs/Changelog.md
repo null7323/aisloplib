@@ -4,6 +4,9 @@
 
 ## 2026-12-18
 
+### PHYLIP 顺序比对
+- 新增 ASL/Formats/Phylip.h：taxa/sites 头、跨行序列、字符集校验与规范写出；\n  头部/长度/字符错误报错且不修改输出（Round715，18 checks）。
+
 ### BED 基因组区间
 - 新增 ASL/Formats/Bed.h：3–12 列、坐标/链校验、track/browser 忽略、规范写出；\n  列数/区间/链方向错误报错且不修改输出（Round714，22 checks）。
 

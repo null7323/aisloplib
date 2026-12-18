@@ -1210,6 +1210,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/FitsHeader.h"
         # 第 714 批（BED 基因组区间）
         "ASL/Formats/Bed.h"
+        # 第 715 批（PHYLIP 顺序比对）
+        "ASL/Formats/Phylip.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

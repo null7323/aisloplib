@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 139 |
-| 类型 / 别名 | 447 |
-| 方法 / 函数 | 972 |
-| 字段 | 1003 |
+| 头文件 | 140 |
+| 类型 / 别名 | 450 |
+| 方法 / 函数 | 974 |
+| 字段 | 1007 |
 | 枚举值 | 202 |
-| 符号总数 | 2624 |
-| 已文档化 | 2624 |
+| 符号总数 | 2633 |
+| 已文档化 | 2633 |
 
 ## 头文件
 
@@ -103,6 +103,7 @@
 - `ASL/Formats/Pdb.h`
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/Pgn.h`
+- `ASL/Formats/Phylip.h`
 - `ASL/Formats/Pls.h`
 - `ASL/Formats/PlyMesh.h`
 - `ASL/Formats/PropertyList.h`
@@ -14655,6 +14656,86 @@ static String Write(const PgnGame& game)
 
 - 参数 `game`：对局。
 - 返回：PGN 文本；标签或注释非法时返回空串。
+## ASL/Formats/Phylip.h
+
+#### `PhylipRecord`（类型）
+
+```cpp
+struct PhylipRecord final {
+```
+
+PHYLIP 序列记录。
+
+#### `PhylipRecord::Name`（字段）
+
+```cpp
+String Name
+```
+
+分类单元名称。
+
+#### `PhylipRecord::Sequence`（字段）
+
+```cpp
+String Sequence
+```
+
+序列文本。
+
+#### `PhylipDocument`（类型）
+
+```cpp
+struct PhylipDocument final {
+```
+
+PHYLIP 比对文档。
+
+#### `PhylipDocument::Sites`（字段）
+
+```cpp
+Int32 Sites
+```
+
+位点总数。
+
+#### `PhylipDocument::Records`（字段）
+
+```cpp
+Collections::List<PhylipRecord> Records
+```
+
+序列记录列表。
+
+#### `Phylip`（类型）
+
+```cpp
+class Phylip final {
+```
+
+PHYLIP 解析与写出。
+
+#### `Phylip::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PhylipDocument& output, String* error = nullptr)
+```
+
+解析 PHYLIP 顺序格式文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Phylip::Write`（方法）
+
+```cpp
+static String Write(const PhylipDocument& document)
+```
+
+写出 PHYLIP 顺序格式文本。
+
+- 参数 `document`：比对文档。
+- 返回：PHYLIP 文本；记录非法时返回空串。
 ## ASL/Formats/Pls.h
 
 #### `PlsEntry`（类型）
