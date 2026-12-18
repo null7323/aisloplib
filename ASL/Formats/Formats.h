@@ -161,3 +161,4 @@
 #include "KtxTexture.h"
 #include "Sf2SoundFont.h"
 #include "MqttPacket.h"
+#include "LdapFilter.h"

@@ -1230,6 +1230,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Sf2SoundFont.h"
         # 第 724 批（MQTT 3.1.1 控制报文）
         "ASL/Formats/MqttPacket.h"
+        # 第 725 批（LDAP 搜索过滤器）
+        "ASL/Formats/LdapFilter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

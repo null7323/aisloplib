@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### LDAP 搜索过滤器
+- 新增 ASL/Formats/LdapFilter.h：RFC 4515 复合/比较/存在/子串/可扩展匹配与写出往返；
+  括号不匹配/空复合/缺属性报错且不修改输出（Round725，24 checks）。
+
 ### MQTT 3.1.1 控制报文
 - 新增 ASL/Formats/MqttPacket.h：可变剩余长度、CONNECT/CONNACK/PUBLISH/SUBSCRIBE/PING、写出往返；
   非法类型/标志/长度报错且不修改输出（Round724，20 checks）。
