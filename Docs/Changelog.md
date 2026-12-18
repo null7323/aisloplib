@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### QOI 无损图像编解码
+- 新增 ASL/Formats/QoiImage.h：qoif 头、64 项索引与 RGB/RGBA/DIFF/LUMA/RUN 编解码；
+  魔数/尾标/像素数错误报错且不修改输出（Round732，14 checks）。
+
 ### Windows .reg 注册表导出
 - 新增 ASL/Formats/RegFile.h：版本头、键段、默认/字符串/DWORD/QWORD/HEX 值与续行；
   头/路径/赋值错误报错且不修改输出（Round731，18 checks）。

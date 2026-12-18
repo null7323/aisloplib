@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 156 |
-| 类型 / 别名 | 508 |
-| 方法 / 函数 | 1011 |
-| 字段 | 1162 |
+| 头文件 | 159 |
+| 类型 / 别名 | 519 |
+| 方法 / 函数 | 1017 |
+| 字段 | 1206 |
 | 枚举值 | 255 |
-| 符号总数 | 2936 |
-| 已文档化 | 2936 |
+| 符号总数 | 2997 |
+| 已文档化 | 2997 |
 
 ## 头文件
 
@@ -85,6 +85,7 @@
 - `ASL/Formats/Lrc.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/M3u8.h`
+- `ASL/Formats/MachOFile.h`
 - `ASL/Formats/Makefile.h`
 - `ASL/Formats/Markdown.h`
 - `ASL/Formats/MatroskaInfo.h`
@@ -117,6 +118,7 @@
 - `ASL/Formats/PropertyList.h`
 - `ASL/Formats/ProtobufWire.h`
 - `ASL/Formats/Qif.h`
+- `ASL/Formats/QoiImage.h`
 - `ASL/Formats/QrCode.h`
 - `ASL/Formats/RegFile.h`
 - `ASL/Formats/ResolvConf.h`
@@ -142,6 +144,7 @@
 - `ASL/Formats/Syslog.h`
 - `ASL/Formats/SystemdUnit.h`
 - `ASL/Formats/Tar.h`
+- `ASL/Formats/TgaImage.h`
 - `ASL/Formats/ThriftBinary.h`
 - `ASL/Formats/Toml.h`
 - `ASL/Formats/TorrentFile.h`
@@ -11278,6 +11281,240 @@ static String Write(const M3u8Playlist& playlist)
 
 - 参数 `playlist`：播放列表。
 - 返回：M3U8 文本；URI 缺失或主/媒体列表混用时返回空串。
+## ASL/Formats/MachOFile.h
+
+#### `MachOSegment`（类型）
+
+```cpp
+struct MachOSegment {
+```
+
+Mach-O 段头。
+
+#### `MachOSegment::Name`（字段）
+
+```cpp
+String Name
+```
+
+段名称（最多 16 字节）。
+
+#### `MachOSegment::VirtualAddress`（字段）
+
+```cpp
+UInt64 VirtualAddress
+```
+
+虚拟地址。
+
+#### `MachOSegment::VirtualSize`（字段）
+
+```cpp
+UInt64 VirtualSize
+```
+
+虚拟大小。
+
+#### `MachOSegment::FileOffset`（字段）
+
+```cpp
+UInt64 FileOffset
+```
+
+文件偏移。
+
+#### `MachOSegment::FileSize`（字段）
+
+```cpp
+UInt64 FileSize
+```
+
+文件中大小。
+
+#### `MachOSegment::MaxProtection`（字段）
+
+```cpp
+UInt32 MaxProtection
+```
+
+最大内存保护。
+
+#### `MachOSegment::InitialProtection`（字段）
+
+```cpp
+UInt32 InitialProtection
+```
+
+初始内存保护。
+
+#### `MachOCommand`（类型）
+
+```cpp
+struct MachOCommand {
+```
+
+Mach-O 加载命令。
+
+#### `MachOCommand::Command`（字段）
+
+```cpp
+UInt32 Command
+```
+
+命令编号（LC_SEGMENT_64=0x19，LC_SYMTAB=0x2，LC_UUID=0x1b）。
+
+#### `MachOCommand::CommandSize`（字段）
+
+```cpp
+UInt32 CommandSize
+```
+
+命令总字节数（4 或 8 字节对齐）。
+
+#### `MachOCommand::Segment`（字段）
+
+```cpp
+MachOSegment Segment
+```
+
+段信息（仅段命令使用）。
+
+#### `MachOCommand::Uuid`（字段）
+
+```cpp
+String Uuid
+```
+
+UUID 字节（仅 LC_UUID 使用）。
+
+#### `MachOCommand::SymbolOffset`（字段）
+
+```cpp
+UInt32 SymbolOffset
+```
+
+符号表偏移与数量（仅 LC_SYMTAB 使用）。
+
+#### `MachOCommand::SymbolCount`（字段）
+
+```cpp
+UInt32 SymbolCount
+```
+
+符号个数。
+
+#### `MachOCommand::StringOffset`（字段）
+
+```cpp
+UInt32 StringOffset
+```
+
+字符串表偏移。
+
+#### `MachOCommand::StringSize`（字段）
+
+```cpp
+UInt32 StringSize
+```
+
+字符串表大小。
+
+#### `MachOSlice`（类型）
+
+```cpp
+struct MachOSlice {
+```
+
+单个 Mach-O 切片（架构镜像）。
+
+#### `MachOSlice::CpuType`（字段）
+
+```cpp
+Int32 CpuType
+```
+
+CPU 类型。
+
+#### `MachOSlice::CpuSubtype`（字段）
+
+```cpp
+Int32 CpuSubtype
+```
+
+CPU 子类型。
+
+#### `MachOSlice::FileType`（字段）
+
+```cpp
+UInt32 FileType = 2
+```
+
+文件类型（2=可执行，6=动态库）。
+
+#### `MachOSlice::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+加载命令标志。
+
+#### `MachOSlice::Is64Bit`（字段）
+
+```cpp
+bool Is64Bit = true
+```
+
+是否为 64 位头。
+
+#### `MachOSlice::Commands`（字段）
+
+```cpp
+Collections::List<MachOCommand> Commands
+```
+
+加载命令列表。
+
+#### `MachODocument`（类型）
+
+```cpp
+struct MachODocument {
+```
+
+Mach-O（含 Fat）文档。
+
+#### `MachODocument::Slices`（字段）
+
+```cpp
+Collections::List<MachOSlice> Slices
+```
+
+架构切片列表。
+
+#### `MachOFile`（类型）
+
+```cpp
+class MachOFile final {
+```
+
+Mach-O / Fat 二进制编解码器。
+
+#### `MachOFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, MachODocument& output, String* error = nullptr)
+```
+
+解析 Mach-O 或 Fat 字节序列；失败时不修改 output。
+
+#### `MachOFile::Write`（方法）
+
+```cpp
+static String Write(const MachODocument& document)
+```
+
+写出 Mach-O 字节序列；多切片输出 Fat 容器。
+
 ## ASL/Formats/Makefile.h
 
 #### `MakeVariable`（类型）
@@ -17271,6 +17508,96 @@ static bool TryParseDate(StringView text, Int32& year, Int32& month, Int32& day,
 - 参数 `day`：输出日。
 - 参数 `dayFirst`：true 表示先行 DD/MM/YYYY 口径。
 - 返回：合法返回 true。
+## ASL/Formats/QoiImage.h
+
+#### `QoiHeader`（类型）
+
+```cpp
+struct QoiHeader {
+```
+
+QOI 图像头。
+
+#### `QoiHeader::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（像素）。
+
+#### `QoiHeader::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（像素）。
+
+#### `QoiHeader::Channels`（字段）
+
+```cpp
+UInt8 Channels = 4
+```
+
+每像素通道数（3 或 4）。
+
+#### `QoiHeader::Colorspace`（字段）
+
+```cpp
+UInt8 Colorspace
+```
+
+色彩空间（0=sRGB，1=线性）。
+
+#### `QoiImage`（类型）
+
+```cpp
+struct QoiImage {
+```
+
+QOI 解码后的 RGBA 图像。
+
+#### `QoiImage::Header`（字段）
+
+```cpp
+QoiHeader Header
+```
+
+图像头。
+
+#### `QoiImage::Pixels`（字段）
+
+```cpp
+String Pixels
+```
+
+按行排列的 RGBA 像素（Width * Height * 4 字节）。
+
+#### `QoiCodec`（类型）
+
+```cpp
+class QoiCodec final {
+```
+
+QOI 编解码器。
+
+#### `QoiCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, QoiImage& output, String* error = nullptr)
+```
+
+解析 QOI 字节序列；失败时不修改 output。
+
+#### `QoiCodec::Write`（方法）
+
+```cpp
+static String Write(const QoiImage& image)
+```
+
+写出 QOI 字节序列；非法图像返回空串。
+
 ## ASL/Formats/QrCode.h
 
 #### `QrEccLevel`（类型）
@@ -20956,6 +21283,176 @@ bool ExtractToDirectory(const String& destination)
 
 - 参数 `destination`：目标对象或目标缓冲区。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/TgaImage.h
+
+#### `TgaHeader`（类型）
+
+```cpp
+struct TgaHeader {
+```
+
+TGA 图像头（18 字节）。
+
+#### `TgaHeader::IdLength`（字段）
+
+```cpp
+UInt8 IdLength
+```
+
+图像标识字段长度。
+
+#### `TgaHeader::ColorMapType`（字段）
+
+```cpp
+UInt8 ColorMapType
+```
+
+颜色表类型（0=无，1=有）。
+
+#### `TgaHeader::ImageType`（字段）
+
+```cpp
+UInt8 ImageType = 2
+```
+
+图像类型（1/2 未压缩，9/10 RLE）。
+
+#### `TgaHeader::ColorMapFirst`（字段）
+
+```cpp
+UInt16 ColorMapFirst
+```
+
+颜色表首项索引。
+
+#### `TgaHeader::ColorMapLength`（字段）
+
+```cpp
+UInt16 ColorMapLength
+```
+
+颜色表项数。
+
+#### `TgaHeader::ColorMapDepth`（字段）
+
+```cpp
+UInt8 ColorMapDepth
+```
+
+颜色表每位数（8/15/16/24/32）。
+
+#### `TgaHeader::XOrigin`（字段）
+
+```cpp
+UInt16 XOrigin
+```
+
+左下角 X 坐标。
+
+#### `TgaHeader::YOrigin`（字段）
+
+```cpp
+UInt16 YOrigin
+```
+
+左下角 Y 坐标。
+
+#### `TgaHeader::Width`（字段）
+
+```cpp
+UInt16 Width
+```
+
+图像宽度。
+
+#### `TgaHeader::Height`（字段）
+
+```cpp
+UInt16 Height
+```
+
+图像高度。
+
+#### `TgaHeader::PixelDepth`（字段）
+
+```cpp
+UInt8 PixelDepth = 24
+```
+
+每像素位数（8/16/24/32）。
+
+#### `TgaHeader::Descriptor`（字段）
+
+```cpp
+UInt8 Descriptor
+```
+
+图像描述符（高 4 位属性位，bit5 垂直翻转）。
+
+#### `TgaDocument`（类型）
+
+```cpp
+struct TgaDocument {
+```
+
+TGA 图像文档。
+
+#### `TgaDocument::Header`（字段）
+
+```cpp
+TgaHeader Header
+```
+
+图像头。
+
+#### `TgaDocument::ImageId`（字段）
+
+```cpp
+String ImageId
+```
+
+图像标识文本。
+
+#### `TgaDocument::ColorMap`（字段）
+
+```cpp
+String ColorMap
+```
+
+颜色表原始字节。
+
+#### `TgaDocument::Pixels`（字段）
+
+```cpp
+String Pixels
+```
+
+解码后的像素原始字节。
+
+#### `TgaImage`（类型）
+
+```cpp
+class TgaImage final {
+```
+
+TGA 图像编解码器。
+
+#### `TgaImage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, TgaDocument& output, String* error = nullptr)
+```
+
+解析 TGA 字节序列；失败时不修改 output。
+
+#### `TgaImage::Write`（方法）
+
+```cpp
+static String Write(const TgaDocument& document)
+```
+
+写出 TGA 字节序列；非法图像返回空串。
+
 ## ASL/Formats/ThriftBinary.h
 
 #### `ThriftType`（类型）

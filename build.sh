@@ -1244,6 +1244,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Ipv4Packet.h"
         # 第 731 批（Windows .reg 注册表导出）
         "ASL/Formats/RegFile.h"
+        # 第 732 批（QOI 无损图像编解码）
+        "ASL/Formats/QoiImage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

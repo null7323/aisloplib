@@ -168,3 +168,4 @@
 #include "DnsMessage.h"
 #include "Ipv4Packet.h"
 #include "RegFile.h"
+#include "QoiImage.h"
