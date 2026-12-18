@@ -9640,7 +9640,7 @@ UInt8 DifferentiatedServices
 #### `Ipv4Document::TotalLength`（字段）
 
 ```cpp
-UInt16 TotalLength = 20
+UInt16 TotalLength
 ```
 
 总长度（含首部与负载）。

@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### IPv4 数据包
+- 新增 ASL/Formats/Ipv4Packet.h：版本/IHL/总长度、校验和计算与验证、选项/负载与写出；
+  校验和不匹配/非法地址报错且不修改输出（Round730，16 checks）。
+
 ### DNS 线格式报文
 - 新增 ASL/Formats/DnsMessage.h：12 字节头、名称压缩指针、A/AAAA/CNAME/MX/TXT 记录与写出；
   指针环/截断/非法 RDATA 报错且不修改输出（Round729，24 checks）。

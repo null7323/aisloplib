@@ -1240,6 +1240,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/StunMessage.h"
         # 第 729 批（DNS 线格式报文）
         "ASL/Formats/DnsMessage.h"
+        # 第 730 批（IPv4 数据包）
+        "ASL/Formats/Ipv4Packet.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
