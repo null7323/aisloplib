@@ -285,7 +285,7 @@ namespace ASL::Formats
             case MqttType::PingReq:
             case MqttType::PingResp:
             case MqttType::Disconnect:
-                return body.IsEmpty();
+                return body.IsEmpty() ? true : Fail(error, "unexpected payload");
             default:
                 return Fail(error, "unsupported packet type");
             }
