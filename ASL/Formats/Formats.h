@@ -162,3 +162,4 @@
 #include "Sf2SoundFont.h"
 #include "MqttPacket.h"
 #include "LdapFilter.h"
+#include "Rrule.h"

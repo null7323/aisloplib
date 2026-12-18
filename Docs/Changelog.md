@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### RFC 5545 RRULE 重复规则
+- 新增 ASL/Formats/Rrule.h：频率/步长/COUNT/UNTIL/BYDAY/BYMONTH/BYMONTHDAY 解析写出与日期匹配；
+  未知部件/冲突结束条件/非法步长报错且不修改输出（Round726，26 checks）。
+
 ### LDAP 搜索过滤器
 - 新增 ASL/Formats/LdapFilter.h：RFC 4515 复合/比较/存在/子串/可扩展匹配与写出往返；
   括号不匹配/空复合/缺属性报错且不修改输出（Round725，24 checks）。

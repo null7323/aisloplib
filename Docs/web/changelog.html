@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="rfc-5545-rrule-重复规则">RFC 5545 RRULE 重复规则</h3>
+<ul><li>新增 ASL/Formats/Rrule.h：频率/步长/COUNT/UNTIL/BYDAY/BYMONTH/BYMONTHDAY 解析写出与日期匹配；</li></ul>
+<p>未知部件/冲突结束条件/非法步长报错且不修改输出（Round726，26 checks）。</p>
 <h3 id="ldap-搜索过滤器">LDAP 搜索过滤器</h3>
 <ul><li>新增 ASL/Formats/LdapFilter.h：RFC 4515 复合/比较/存在/子串/可扩展匹配与写出往返；</li></ul>
 <p>括号不匹配/空复合/缺属性报错且不修改输出（Round725，24 checks）。</p>

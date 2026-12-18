@@ -1232,6 +1232,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/MqttPacket.h"
         # 第 725 批（LDAP 搜索过滤器）
         "ASL/Formats/LdapFilter.h"
+        # 第 726 批（RFC 5545 RRULE 重复规则）
+        "ASL/Formats/Rrule.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

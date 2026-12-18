@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 150 |
-| 类型 / 别名 | 487 |
-| 方法 / 函数 | 994 |
-| 字段 | 1113 |
-| 枚举值 | 244 |
-| 符号总数 | 2838 |
-| 已文档化 | 2838 |
+| 头文件 | 153 |
+| 类型 / 别名 | 497 |
+| 方法 / 函数 | 1003 |
+| 字段 | 1131 |
+| 枚举值 | 251 |
+| 符号总数 | 2882 |
+| 已文档化 | 2882 |
 
 ## 头文件
 
@@ -46,6 +46,7 @@
 - `ASL/Formats/EditorConfig.h`
 - `ASL/Formats/Edn.h`
 - `ASL/Formats/ElfFile.h`
+- `ASL/Formats/EmlMessage.h`
 - `ASL/Formats/EnvFile.h`
 - `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
@@ -117,6 +118,7 @@
 - `ASL/Formats/QrCode.h`
 - `ASL/Formats/ResolvConf.h`
 - `ASL/Formats/RobotsTxt.h`
+- `ASL/Formats/Rrule.h`
 - `ASL/Formats/Sarif.h`
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
@@ -128,6 +130,7 @@
 - `ASL/Formats/Srec.h`
 - `ASL/Formats/SshConfig.h`
 - `ASL/Formats/StlMesh.h`
+- `ASL/Formats/StunMessage.h`
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
 - `ASL/Formats/Sudoers.h`
@@ -5128,6 +5131,88 @@ static bool Parse(const UInt8* data, SizeType size, ElfFile& file)
 - 参数 `size`：字节数。
 - 参数 `file`：输出；失败时保持原值。
 - 返回：头部、节表与符号表都合法时返回 true。
+## ASL/Formats/EmlMessage.h
+
+#### `EmlHeader`（类型）
+
+```cpp
+struct EmlHeader {
+```
+
+邮件头字段（保留原始顺序）。
+
+#### `EmlHeader::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名（不含冒号）。
+
+#### `EmlHeader::Value`（字段）
+
+```cpp
+String Value
+```
+
+展开折叠后的字段值（去除首尾空白）。
+
+#### `EmlDocument`（类型）
+
+```cpp
+struct EmlDocument {
+```
+
+电子邮件消息。
+
+#### `EmlDocument::Headers`（字段）
+
+```cpp
+Collections::List<EmlHeader> Headers
+```
+
+邮件头列表。
+
+#### `EmlDocument::Body`（字段）
+
+```cpp
+String Body
+```
+
+邮件正文（不含头体分隔空行）。
+
+#### `EmlMessage`（类型）
+
+```cpp
+class EmlMessage final {
+```
+
+RFC 5322 邮件编解码器。
+
+#### `EmlMessage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, EmlDocument& output, String* error = nullptr)
+```
+
+解析邮件文本；失败时不修改 output。
+
+#### `EmlMessage::Write`（方法）
+
+```cpp
+static String Write(const EmlDocument& document)
+```
+
+写出 CRLF 规范邮件文本；非法消息返回空串。
+
+#### `EmlMessage::GetHeader`（方法）
+
+```cpp
+static String GetHeader(const EmlDocument& document, StringView name)
+```
+
+获取指定名称的首个头字段值（大小写不敏感）。
+
 ## ASL/Formats/EnvFile.h
 
 #### `EnvFileOptions`（类型）
@@ -17296,6 +17381,168 @@ static bool MatchPattern(StringView pattern, StringView path)
 - 参数 `pattern`：规则模式。
 - 参数 `path`：请求路径。
 - 返回：匹配返回 true。
+## ASL/Formats/Rrule.h
+
+#### `RruleFrequency`（类型）
+
+```cpp
+enum class RruleFrequency {
+```
+
+RRULE 重复频率。
+
+#### `Daily`（枚举值）
+
+```cpp
+Daily
+```
+
+每天。
+
+#### `Weekly`（枚举值）
+
+```cpp
+Weekly
+```
+
+每周。
+
+#### `Monthly`（枚举值）
+
+```cpp
+Monthly
+```
+
+每月。
+
+#### `Yearly`（枚举值）
+
+```cpp
+Yearly
+```
+
+每年。
+
+#### `Rrule`（类型）
+
+```cpp
+struct Rrule {
+```
+
+RFC 5545 重复规则。
+
+#### `Rrule::Frequency`（字段）
+
+```cpp
+RruleFrequency Frequency = RruleFrequency::Daily
+```
+
+重复频率。
+
+#### `Rrule::Interval`（字段）
+
+```cpp
+Int32 Interval = 1
+```
+
+重复步长（至少 1）。
+
+#### `Rrule::Count`（字段）
+
+```cpp
+Int32 Count
+```
+
+最大发生次数（0 表示不限）。
+
+#### `Rrule::Until`（字段）
+
+```cpp
+String Until
+```
+
+终止日期文本（YYYYMMDD 或 YYYYMMDDTHHMMSSZ）。
+
+#### `Rrule::ByDay`（字段）
+
+```cpp
+Collections::List<String> ByDay
+```
+
+BYDAY 列表（MO、+1SU 等）。
+
+#### `Rrule::ByMonth`（字段）
+
+```cpp
+Collections::List<Int32> ByMonth
+```
+
+BYMONTH 列表（1–12）。
+
+#### `Rrule::ByMonthDay`（字段）
+
+```cpp
+Collections::List<Int32> ByMonthDay
+```
+
+BYMONTHDAY 列表（-31..31，不含 0）。
+
+#### `Rrule::BySetPos`（字段）
+
+```cpp
+Collections::List<Int32> BySetPos
+```
+
+BYSETPOS 列表（非零整数）。
+
+#### `Rrule::String`（方法）
+
+```cpp
+String WeekStart = String("MO")
+```
+
+周起始日（MO..SU）。
+
+#### `Rrule::StartDate`（字段）
+
+```cpp
+String StartDate
+```
+
+规则起始日期（用于频率与序号对齐，YYYY-MM-DD）。
+
+#### `RruleCodec`（类型）
+
+```cpp
+class RruleCodec final {
+```
+
+RRULE 编解码与匹配器。
+
+#### `RruleCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, Rrule& output, String* error = nullptr)
+```
+
+解析 RRULE 文本（可带可选 "RRULE:" 前缀）；失败不改 output。
+
+#### `RruleCodec::Write`（方法）
+
+```cpp
+static String Write(const Rrule& rule)
+```
+
+写出规范 RRULE 文本；规则非法返回空串。
+
+#### `RruleCodec::Matches`（方法）
+
+```cpp
+static bool Matches(const Rrule& rule, Int32 year, Int32 month, Int32 day, Int32 weekday)
+```
+
+判断给定公历日期与星期（1=周一..7=周日）是否命中规则。
+
 ## ASL/Formats/Sarif.h
 
 #### `SarifLocation`（类型）
@@ -18861,6 +19108,120 @@ static bool WriteAscii(const StlMesh& mesh, std::string& output)
 - 参数 `mesh`：网格。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：名称与浮点都合法时返回 true。
+## ASL/Formats/StunMessage.h
+
+#### `StunType`（类型）
+
+```cpp
+enum class StunType : UInt16 {
+```
+
+STUN 消息类型。
+
+#### `BindingRequest`（枚举值）
+
+```cpp
+BindingRequest = 0x0001
+```
+
+绑定请求（0x0001）。
+
+#### `BindingResponse`（枚举值）
+
+```cpp
+BindingResponse = 0x0101
+```
+
+绑定成功响应（0x0101）。
+
+#### `BindingError`（枚举值）
+
+```cpp
+BindingError = 0x0111
+```
+
+绑定错误响应（0x0111）。
+
+#### `StunAttribute`（类型）
+
+```cpp
+struct StunAttribute {
+```
+
+STUN TLV 属性。
+
+#### `StunAttribute::Type`（字段）
+
+```cpp
+UInt16 Type
+```
+
+属性类型编号。
+
+#### `StunAttribute::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值字节（不含 4 字节对齐填充）。
+
+#### `StunDocument`（类型）
+
+```cpp
+struct StunDocument {
+```
+
+STUN 消息。
+
+#### `StunDocument::Type`（字段）
+
+```cpp
+StunType Type = StunType::BindingRequest
+```
+
+消息类型。
+
+#### `StunDocument::TransactionId`（字段）
+
+```cpp
+String TransactionId
+```
+
+12 字节事务标识。
+
+#### `StunDocument::Attributes`（字段）
+
+```cpp
+Collections::List<StunAttribute> Attributes
+```
+
+属性列表。
+
+#### `StunMessage`（类型）
+
+```cpp
+class StunMessage final {
+```
+
+STUN 消息编解码器。
+
+#### `StunMessage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, StunDocument& output, String* error = nullptr)
+```
+
+解析 STUN 字节序列；失败时不修改 output。
+
+#### `StunMessage::Write`（方法）
+
+```cpp
+static String Write(const StunDocument& document)
+```
+
+写出 STUN 字节序列；非法消息返回空串。
+
 ## ASL/Formats/SubRip.h
 
 #### `SubRipCue`（类型）
