@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Truevision TGA 图像
+- 新增 ASL/Formats/TgaImage.h：18 字节头、颜色表、原始与 RLE 像素编解码、写出往返；
+  图像类型/尺寸/截断错误报错且不修改输出（Round734，14 checks）。
+
 ### Mach-O / Fat 二进制
 - 新增 ASL/Formats/MachOFile.h：薄 64/32 位头、LC_SEGMENT_64/LC_SYMTAB/LC_UUID、Fat 多切片；
   魔数/加载命令/切片越界报错且不修改输出（Round733，16 checks）。

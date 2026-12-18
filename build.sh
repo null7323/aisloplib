@@ -1248,6 +1248,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/QoiImage.h"
         # 第 733 批（Mach-O / Fat 二进制）
         "ASL/Formats/MachOFile.h"
+        # 第 734 批（Truevision TGA 图像）
+        "ASL/Formats/TgaImage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

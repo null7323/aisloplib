@@ -170,3 +170,4 @@
 #include "RegFile.h"
 #include "QoiImage.h"
 #include "MachOFile.h"
+#include "TgaImage.h"
