@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="ubjson-通用二进制-json">UBJSON 通用二进制 JSON</h3>
+<ul><li>新增 ASL/Formats/Ubjson.h：全标量标记、动态与优化容器、H 大长度、二进制写出往返；</li></ul>
+<p>非法标记/截断/尾随字节报错且不修改输出（Round719，30 checks）。</p>
 <h3 id="tsv-表格">TSV 表格</h3>
 <ul><li>新增 ASL/Formats/Tsv.h：表头、引号字段、转义/换行/制表符、列数一致校验与规范写出；\n  未闭合引号/列数不一致/空表报错且不修改输出（Round718，22 checks）。</li></ul>
 <h3 id="org-mode-大纲">Org-mode 大纲</h3>

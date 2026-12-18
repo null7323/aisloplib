@@ -1218,6 +1218,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/OrgMode.h"
         # 第 718 批（TSV 表格）
         "ASL/Formats/Tsv.h"
+        # 第 719 批（UBJSON 通用二进制 JSON）
+        "ASL/Formats/Ubjson.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

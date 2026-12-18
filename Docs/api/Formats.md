@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 143 |
-| 类型 / 别名 | 459 |
-| 方法 / 函数 | 980 |
-| 字段 | 1021 |
-| 枚举值 | 202 |
-| 符号总数 | 2662 |
-| 已文档化 | 2662 |
+| 头文件 | 144 |
+| 类型 / 别名 | 462 |
+| 方法 / 函数 | 982 |
+| 字段 | 1030 |
+| 枚举值 | 211 |
+| 符号总数 | 2685 |
+| 已文档化 | 2685 |
 
 ## 头文件
 
@@ -135,6 +135,7 @@
 - `ASL/Formats/TorrentFile.h`
 - `ASL/Formats/Tsv.h`
 - `ASL/Formats/Turtle.h`
+- `ASL/Formats/Ubjson.h`
 - `ASL/Formats/Uuencode.h`
 - `ASL/Formats/VCard.h`
 - `ASL/Formats/Vcd.h`
@@ -20882,6 +20883,192 @@ static String Write(const TurtleDocument& document)
 
 - 参数 `document`：Turtle 文档。
 - 返回：Turtle 文本；三元组非法时返回空串。
+## ASL/Formats/Ubjson.h
+
+#### `UbjsonType`（类型）
+
+```cpp
+enum class UbjsonType {
+```
+
+UBJSON 值类型。
+
+#### `Null`（枚举值）
+
+```cpp
+Null
+```
+
+空值（N）。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean
+```
+
+布尔值（T/F）。
+
+#### `Int`（枚举值）
+
+```cpp
+Int
+```
+
+有符号整数（i/I/l）。
+
+#### `UInt`（枚举值）
+
+```cpp
+UInt
+```
+
+无符号整数（U/u/L）。
+
+#### `Float`（枚举值）
+
+```cpp
+Float
+```
+
+浮点数（d/D）。
+
+#### `Char`（枚举值）
+
+```cpp
+Char
+```
+
+单字符（C）。
+
+#### `String`（枚举值）
+
+```cpp
+String
+```
+
+UTF-8 字符串（S）。
+
+#### `Array`（枚举值）
+
+```cpp
+Array
+```
+
+数组（A 或 []）。
+
+#### `Object`（枚举值）
+
+```cpp
+Object
+```
+
+对象（O 或 {}）。
+
+#### `UbjsonValue`（类型）
+
+```cpp
+struct UbjsonValue {
+```
+
+UBJSON 值节点；对象键名保存在 Keys，值保存在 Items（按位置对应）。
+
+#### `UbjsonValue::Type`（字段）
+
+```cpp
+UbjsonType Type = UbjsonType::Null
+```
+
+值类型。
+
+#### `UbjsonValue::Boolean`（字段）
+
+```cpp
+bool Boolean = false
+```
+
+布尔值。
+
+#### `UbjsonValue::IntValue`（字段）
+
+```cpp
+Int64 IntValue
+```
+
+有符号整数值。
+
+#### `UbjsonValue::UIntValue`（字段）
+
+```cpp
+UInt64 UIntValue
+```
+
+无符号整数值。
+
+#### `UbjsonValue::FloatValue`（字段）
+
+```cpp
+double FloatValue = 0.0
+```
+
+浮点数值。
+
+#### `UbjsonValue::CharValue`（字段）
+
+```cpp
+char CharValue = '\0'
+```
+
+字符值。
+
+#### `UbjsonValue::Text`（字段）
+
+```cpp
+String Text
+```
+
+字符串值。
+
+#### `UbjsonValue::Keys`（字段）
+
+```cpp
+Collections::List<String> Keys
+```
+
+对象键名列表（仅 Object 使用）。
+
+#### `UbjsonValue::Items`（字段）
+
+```cpp
+Collections::List<UbjsonValue> Items
+```
+
+数组元素或对象值列表。
+
+#### `Ubjson`（类型）
+
+```cpp
+class Ubjson final {
+```
+
+Universal Binary JSON 编解码器。
+
+#### `Ubjson::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, UbjsonValue& output, String* error = nullptr)
+```
+
+解析二进制 UBJSON 文档；失败时不修改 output。
+
+#### `Ubjson::Write`（方法）
+
+```cpp
+static String Write(const UbjsonValue& value)
+```
+
+写出二进制 UBJSON 文档；结构非法时返回空串。
+
 ## ASL/Formats/Uuencode.h
 
 #### `UuFileInfo`（类型）
