@@ -156,3 +156,4 @@
 #include "OrgMode.h"
 #include "Tsv.h"
 #include "Ubjson.h"
+#include "AuSound.h"

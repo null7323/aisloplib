@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 144 |
-| 类型 / 别名 | 462 |
-| 方法 / 函数 | 982 |
-| 字段 | 1030 |
-| 枚举值 | 211 |
-| 符号总数 | 2685 |
-| 已文档化 | 2685 |
+| 头文件 | 145 |
+| 类型 / 别名 | 466 |
+| 方法 / 函数 | 984 |
+| 字段 | 1038 |
+| 枚举值 | 218 |
+| 符号总数 | 2706 |
+| 已文档化 | 2706 |
 
 ## 头文件
 
@@ -21,6 +21,7 @@
 - `ASL/Formats/Arff.h`
 - `ASL/Formats/AsciiTable.h`
 - `ASL/Formats/Asn1.h`
+- `ASL/Formats/AuSound.h`
 - `ASL/Formats/AvroBinary.h`
 - `ASL/Formats/Barcode.h`
 - `ASL/Formats/Base32.h`
@@ -941,6 +942,176 @@ using ASL::Cryptography::Asn1::UniversalTag
 ```
 
 别名 `ASL::Cryptography::Asn1::UniversalTag`：等价于声明中的目标类型。
+
+## ASL/Formats/AuSound.h
+
+#### `AuEncoding`（类型）
+
+```cpp
+enum class AuEncoding : UInt32 {
+```
+
+AU 音频编码类型。
+
+#### `MuLaw`（枚举值）
+
+```cpp
+MuLaw = 1
+```
+
+8 位 mu-law 压缩。
+
+#### `Pcm8`（枚举值）
+
+```cpp
+Pcm8 = 2
+```
+
+8 位线性 PCM。
+
+#### `Pcm16`（枚举值）
+
+```cpp
+Pcm16 = 3
+```
+
+16 位大端 PCM。
+
+#### `Pcm24`（枚举值）
+
+```cpp
+Pcm24 = 4
+```
+
+24 位大端 PCM。
+
+#### `Pcm32`（枚举值）
+
+```cpp
+Pcm32 = 5
+```
+
+32 位大端 PCM。
+
+#### `Float32`（枚举值）
+
+```cpp
+Float32 = 6
+```
+
+32 位 IEEE 浮点。
+
+#### `Float64`（枚举值）
+
+```cpp
+Float64 = 7
+```
+
+64 位 IEEE 浮点。
+
+#### `AuHeader`（类型）
+
+```cpp
+struct AuHeader {
+```
+
+AU 文件头。
+
+#### `AuHeader::DataOffset`（字段）
+
+```cpp
+UInt32 DataOffset = 24
+```
+
+音频数据相对文件起始的字节偏移（4 字节对齐，至少 24）。
+
+#### `AuHeader::DataSize`（字段）
+
+```cpp
+UInt32 DataSize
+```
+
+音频数据字节数；0xFFFFFFFF 表示未知长度。
+
+#### `AuHeader::Encoding`（字段）
+
+```cpp
+AuEncoding Encoding = AuEncoding::Pcm16
+```
+
+音频编码编号。
+
+#### `AuHeader::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate = 8000
+```
+
+采样率（Hz）。
+
+#### `AuHeader::Channels`（字段）
+
+```cpp
+UInt32 Channels = 1
+```
+
+声道数。
+
+#### `AuHeader::Annotation`（字段）
+
+```cpp
+String Annotation
+```
+
+注释文本（不含尾部 NUL 填充）。
+
+#### `AuDocument`（类型）
+
+```cpp
+struct AuDocument {
+```
+
+AU 音频文档。
+
+#### `AuDocument::Header`（字段）
+
+```cpp
+AuHeader Header
+```
+
+文件头。
+
+#### `AuDocument::Data`（字段）
+
+```cpp
+String Data
+```
+
+原始音频数据字节。
+
+#### `AuSound`（类型）
+
+```cpp
+class AuSound final {
+```
+
+Sun/NeXT AU 音频容器编解码器。
+
+#### `AuSound::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, AuDocument& output, String* error = nullptr)
+```
+
+解析 AU 字节序列；失败时不修改 output。
+
+#### `AuSound::Write`（方法）
+
+```cpp
+static String Write(const AuDocument& document)
+```
+
+写出 AU 字节序列；参数非法时返回空串。
 
 ## ASL/Formats/AvroBinary.h
 

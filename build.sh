@@ -1220,6 +1220,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Tsv.h"
         # 第 719 批（UBJSON 通用二进制 JSON）
         "ASL/Formats/Ubjson.h"
+        # 第 720 批（Sun/NeXT AU 音频容器）
+        "ASL/Formats/AuSound.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

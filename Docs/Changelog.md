@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Sun/NeXT AU 音频容器
+- 新增 ASL/Formats/AuSound.h：.snd 头、编码/采样率/声道、注释对齐、未知长度与写出往返；
+  魔数/偏移/参数错误报错且不修改输出（Round720，24 checks）。
+
 ### UBJSON 通用二进制 JSON
 - 新增 ASL/Formats/Ubjson.h：全标量标记、动态与优化容器、H 大长度、二进制写出往返；
   非法标记/截断/尾随字节报错且不修改输出（Round719，30 checks）。
