@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### SemVer 版本范围匹配
+- 新增 ASL/Formats/SemverRange.h：版本解析/比较、|| 与组、比较符、^/~、通配与连字符区间；
+  版本格式/范围语法非法返回 false（Round738，18 checks）。
+
 ### RIFF / RIFX 通用块容器
 - 新增 ASL/Formats/RiffChunk.h：RIFF/RIFX 字节序、LIST 递归、偶数字节填充与写出往返；
   魔数/块越界/填充截断报错且不修改输出（Round737，16 checks）。

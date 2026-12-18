@@ -174,3 +174,4 @@
 #include "GifImage.h"
 #include "BmpImage.h"
 #include "RiffChunk.h"
+#include "SemverRange.h"

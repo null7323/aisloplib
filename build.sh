@@ -1256,6 +1256,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/BmpImage.h"
         # 第 737 批（RIFF / RIFX 通用块容器）
         "ASL/Formats/RiffChunk.h"
+        # 第 738 批（SemVer 版本范围匹配）
+        "ASL/Formats/SemverRange.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
