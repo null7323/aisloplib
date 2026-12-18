@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Sun Raster 图像
+- 新增 ASL/Formats/SunRaster.h：32 字节大端头、调色板、PackBits RLE 编解码与写出往返；
+  魔数/深度/行宽/截断错误报错且不修改输出（Round721，24 checks）。
+
 ### Sun/NeXT AU 音频容器
 - 新增 ASL/Formats/AuSound.h：.snd 头、编码/采样率/声道、注释对齐、未知长度与写出往返；
   魔数/偏移/参数错误报错且不修改输出（Round720，24 checks）。

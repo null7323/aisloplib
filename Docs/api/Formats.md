@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 145 |
-| 类型 / 别名 | 466 |
-| 方法 / 函数 | 984 |
-| 字段 | 1038 |
-| 枚举值 | 218 |
-| 符号总数 | 2706 |
-| 已文档化 | 2706 |
+| 头文件 | 146 |
+| 类型 / 别名 | 470 |
+| 方法 / 函数 | 986 |
+| 字段 | 1048 |
+| 枚举值 | 221 |
+| 符号总数 | 2725 |
+| 已文档化 | 2725 |
 
 ## 头文件
 
@@ -127,6 +127,7 @@
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
 - `ASL/Formats/Sudoers.h`
+- `ASL/Formats/SunRaster.h`
 - `ASL/Formats/SysctlConf.h`
 - `ASL/Formats/Syslog.h`
 - `ASL/Formats/SystemdUnit.h`
@@ -18227,6 +18228,160 @@ static String Write(const SudoersDocument& document)
 
 - 参数 `document`：配置文档。
 - 返回：配置文本；条目非法时返回空串。
+## ASL/Formats/SunRaster.h
+
+#### `SunRasterType`（类型）
+
+```cpp
+enum class SunRasterType : UInt32 {
+```
+
+Sun Raster 图像类型。
+
+#### `Old`（枚举值）
+
+```cpp
+Old = 0
+```
+
+经典格式。
+
+#### `Rgb`（枚举值）
+
+```cpp
+Rgb = 1
+```
+
+RGB 格式。
+
+#### `Rle`（枚举值）
+
+```cpp
+Rle = 2
+```
+
+PackBits RLE 格式。
+
+#### `SunRasterHeader`（类型）
+
+```cpp
+struct SunRasterHeader {
+```
+
+Sun Raster 头。
+
+#### `SunRasterHeader::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（像素）。
+
+#### `SunRasterHeader::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（像素）。
+
+#### `SunRasterHeader::Depth`（字段）
+
+```cpp
+UInt32 Depth = 8
+```
+
+每像素位数（1/8/24/32）。
+
+#### `SunRasterHeader::BytesPerLine`（字段）
+
+```cpp
+UInt32 BytesPerLine
+```
+
+每行字节数。
+
+#### `SunRasterHeader::Type`（字段）
+
+```cpp
+SunRasterType Type = SunRasterType::Rgb
+```
+
+图像编码类型。
+
+#### `SunRasterHeader::PaletteType`（字段）
+
+```cpp
+UInt32 PaletteType
+```
+
+调色板类型（0=无，1=RGB，2=原始）。
+
+#### `SunRasterHeader::PaletteSize`（字段）
+
+```cpp
+UInt32 PaletteSize
+```
+
+调色板字节数。
+
+#### `SunRasterImage`（类型）
+
+```cpp
+struct SunRasterImage {
+```
+
+Sun Raster 图像文档。
+
+#### `SunRasterImage::Header`（字段）
+
+```cpp
+SunRasterHeader Header
+```
+
+图像头。
+
+#### `SunRasterImage::Palette`（字段）
+
+```cpp
+String Palette
+```
+
+调色板原始字节。
+
+#### `SunRasterImage::Pixels`（字段）
+
+```cpp
+String Pixels
+```
+
+解码后的按行像素数据（BytesPerLine * Height 字节）。
+
+#### `SunRaster`（类型）
+
+```cpp
+class SunRaster final {
+```
+
+Sun Raster 图像编解码器。
+
+#### `SunRaster::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, SunRasterImage& output, String* error = nullptr)
+```
+
+解析 Sun Raster 字节序列；失败时不修改 output。
+
+#### `SunRaster::Write`（方法）
+
+```cpp
+static String Write(const SunRasterImage& image)
+```
+
+写出 Sun Raster 字节序列；非法图像返回空串。
+
 ## ASL/Formats/SysctlConf.h
 
 #### `SysctlEntry`（类型）

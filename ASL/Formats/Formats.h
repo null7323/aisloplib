@@ -157,3 +157,4 @@
 #include "Tsv.h"
 #include "Ubjson.h"
 #include "AuSound.h"
+#include "SunRaster.h"

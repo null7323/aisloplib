@@ -1222,6 +1222,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Ubjson.h"
         # 第 720 批（Sun/NeXT AU 音频容器）
         "ASL/Formats/AuSound.h"
+        # 第 721 批（Sun Raster 图像）
+        "ASL/Formats/SunRaster.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
