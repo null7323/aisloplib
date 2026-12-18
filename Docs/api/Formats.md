@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 153 |
-| 类型 / 别名 | 497 |
-| 方法 / 函数 | 1003 |
-| 字段 | 1131 |
-| 枚举值 | 251 |
-| 符号总数 | 2882 |
-| 已文档化 | 2882 |
+| 头文件 | 156 |
+| 类型 / 别名 | 508 |
+| 方法 / 函数 | 1011 |
+| 字段 | 1162 |
+| 枚举值 | 255 |
+| 符号总数 | 2936 |
+| 已文档化 | 2936 |
 
 ## 头文件
 
@@ -40,6 +40,7 @@
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/DesktopEntry.h`
+- `ASL/Formats/DnsMessage.h`
 - `ASL/Formats/DnsZone.h`
 - `ASL/Formats/Ebml.h`
 - `ASL/Formats/Edifact.h`
@@ -72,6 +73,7 @@
 - `ASL/Formats/Icns.h`
 - `ASL/Formats/Ini.h`
 - `ASL/Formats/IntelHex.h`
+- `ASL/Formats/Ipv4Packet.h`
 - `ASL/Formats/JUnitXml.h`
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
@@ -116,6 +118,7 @@
 - `ASL/Formats/ProtobufWire.h`
 - `ASL/Formats/Qif.h`
 - `ASL/Formats/QrCode.h`
+- `ASL/Formats/RegFile.h`
 - `ASL/Formats/ResolvConf.h`
 - `ASL/Formats/RobotsTxt.h`
 - `ASL/Formats/Rrule.h`
@@ -4169,6 +4172,152 @@ static String Write(const DesktopEntryDocument& document)
 
 - 参数 `document`：Desktop Entry 文档。
 - 返回：Desktop Entry 文本；缺少分组或必填键时返回空串。
+## ASL/Formats/DnsMessage.h
+
+#### `DnsWireQuestion`（类型）
+
+```cpp
+struct DnsWireQuestion {
+```
+
+DNS 问题记录。
+
+#### `DnsWireQuestion::Name`（字段）
+
+```cpp
+String Name
+```
+
+点分域名。
+
+#### `DnsWireQuestion::Type`（字段）
+
+```cpp
+UInt16 Type = 1
+```
+
+请求类型（1=A，28=AAAA，2=NS，5=CNAME，15=MX，16=TXT）。
+
+#### `DnsWireQuestion::Class`（字段）
+
+```cpp
+UInt16 Class = 1
+```
+
+请求类别（通常 1=IN）。
+
+#### `DnsWireRecord`（类型）
+
+```cpp
+struct DnsWireRecord {
+```
+
+DNS 资源记录。
+
+#### `DnsWireRecord::Name`（字段）
+
+```cpp
+String Name
+```
+
+点分域名。
+
+#### `DnsWireRecord::Type`（字段）
+
+```cpp
+UInt16 Type = 1
+```
+
+记录类型。
+
+#### `DnsWireRecord::Class`（字段）
+
+```cpp
+UInt16 Class = 1
+```
+
+记录类别。
+
+#### `DnsWireRecord::Ttl`（字段）
+
+```cpp
+UInt32 Ttl
+```
+
+生存时间（秒）。
+
+#### `DnsWireRecord::Data`（字段）
+
+```cpp
+String Data
+```
+
+记录数据的文本表示。
+
+#### `DnsMessageDocument`（类型）
+
+```cpp
+struct DnsMessageDocument {
+```
+
+DNS 报文。
+
+#### `DnsMessageDocument::Id`（字段）
+
+```cpp
+UInt16 Id
+```
+
+事务标识。
+
+#### `DnsMessageDocument::Flags`（字段）
+
+```cpp
+UInt16 Flags = 0x0100
+```
+
+2 字节标志位。
+
+#### `DnsMessageDocument::Questions`（字段）
+
+```cpp
+Collections::List<DnsWireQuestion> Questions
+```
+
+问题列表。
+
+#### `DnsMessageDocument::Answers`（字段）
+
+```cpp
+Collections::List<DnsWireRecord> Answers
+```
+
+答案列表。
+
+#### `DnsWireFormat`（类型）
+
+```cpp
+class DnsWireFormat final {
+```
+
+DNS 线格式编解码器。
+
+#### `DnsWireFormat::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, DnsMessageDocument& output, String* error = nullptr)
+```
+
+解析 DNS 报文；失败时不修改 output。
+
+#### `DnsWireFormat::Write`（方法）
+
+```cpp
+static String Write(const DnsMessageDocument& message)
+```
+
+写出未压缩的 DNS 报文；非法报文返回空串。
+
 ## ASL/Formats/DnsZone.h
 
 #### `DnsRecord`（类型）
@@ -9470,6 +9619,136 @@ static String Write(const Collections::List<IntelHexRecord>& records)
 
 - 参数 `records`：记录列表。
 - 返回：HEX 文本；记录非法时返回空串。
+## ASL/Formats/Ipv4Packet.h
+
+#### `Ipv4Document`（类型）
+
+```cpp
+struct Ipv4Document {
+```
+
+IPv4 数据包。
+
+#### `Ipv4Document::DifferentiatedServices`（字段）
+
+```cpp
+UInt8 DifferentiatedServices
+```
+
+区分服务字段（DSCP/ECN）。
+
+#### `Ipv4Document::TotalLength`（字段）
+
+```cpp
+UInt16 TotalLength = 20
+```
+
+总长度（含首部与负载）。
+
+#### `Ipv4Document::Identification`（字段）
+
+```cpp
+UInt16 Identification
+```
+
+标识。
+
+#### `Ipv4Document::FlagsAndOffset`（字段）
+
+```cpp
+UInt16 FlagsAndOffset
+```
+
+3 位标志与 13 位片偏移合并值。
+
+#### `Ipv4Document::TimeToLive`（字段）
+
+```cpp
+UInt8 TimeToLive = 64
+```
+
+生存时间。
+
+#### `Ipv4Document::Protocol`（字段）
+
+```cpp
+UInt8 Protocol
+```
+
+协议号（6=TCP，17=UDP）。
+
+#### `Ipv4Document::HeaderChecksum`（字段）
+
+```cpp
+UInt16 HeaderChecksum
+```
+
+首部校验和（写出时重算）。
+
+#### `Ipv4Document::SourceAddress`（字段）
+
+```cpp
+String SourceAddress
+```
+
+源 IP 点分十进制。
+
+#### `Ipv4Document::DestinationAddress`（字段）
+
+```cpp
+String DestinationAddress
+```
+
+目的 IP 点分十进制。
+
+#### `Ipv4Document::Options`（字段）
+
+```cpp
+String Options
+```
+
+IP 选项原始字节。
+
+#### `Ipv4Document::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+负载字节。
+
+#### `Ipv4Packet`（类型）
+
+```cpp
+class Ipv4Packet final {
+```
+
+IPv4 数据包编解码器。
+
+#### `Ipv4Packet::ComputeChecksum`（方法）
+
+```cpp
+static UInt16 ComputeChecksum(StringView header)
+```
+
+计算 IPv4 首部的 Internet 校验和（大端 16 位反码求和）。
+
+#### `Ipv4Packet::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, Ipv4Document& output, String* error = nullptr)
+```
+
+解析 IPv4 报文并校验首部校验和；失败时不修改 output。
+
+#### `Ipv4Packet::Write`（方法）
+
+```cpp
+static String Write(const Ipv4Document& packet)
+```
+
+写出 IPv4 报文并重算首部校验和；非法报文返回空串。
+
 ## ASL/Formats/JUnitXml.h
 
 #### `JUnitResult`（类型）
@@ -17174,6 +17453,168 @@ static bool Encode(StringView text, QrEccLevel ecc, QrCode& out)
 - 参数 `ecc`：纠错等级。
 - 参数 `out`：输出结果。
 - 返回：成功返回 true（超长或空文本返回 false）。
+## ASL/Formats/RegFile.h
+
+#### `RegValueType`（类型）
+
+```cpp
+enum class RegValueType {
+```
+
+注册表值类型。
+
+#### `String`（枚举值）
+
+```cpp
+String
+```
+
+REG_SZ 字符串。
+
+#### `Dword`（枚举值）
+
+```cpp
+Dword
+```
+
+REG_DWORD 32 位整数。
+
+#### `Qword`（枚举值）
+
+```cpp
+Qword
+```
+
+REG_QWORD 64 位整数。
+
+#### `Binary`（枚举值）
+
+```cpp
+Binary
+```
+
+REG_BINARY 十六进制字节序列。
+
+#### `RegValue`（类型）
+
+```cpp
+struct RegValue {
+```
+
+注册表键值。
+
+#### `RegValue::Name`（字段）
+
+```cpp
+String Name
+```
+
+值名称（空串表示默认值 @）。
+
+#### `RegValue::Type`（字段）
+
+```cpp
+RegValueType Type = RegValueType::String
+```
+
+值类型。
+
+#### `RegValue::Text`（字段）
+
+```cpp
+String Text
+```
+
+字符串值。
+
+#### `RegValue::Number`（字段）
+
+```cpp
+UInt64 Number
+```
+
+DWORD/QWORD 数值。
+
+#### `RegValue::HexBytes`（字段）
+
+```cpp
+String HexBytes
+```
+
+逗号分隔的十六进制字节文本。
+
+#### `RegKey`（类型）
+
+```cpp
+struct RegKey {
+```
+
+注册表键段。
+
+#### `RegKey::Path`（字段）
+
+```cpp
+String Path
+```
+
+完整键路径（例如 HKEY_CURRENT_USER\Software\Demo）。
+
+#### `RegKey::Values`（字段）
+
+```cpp
+Collections::List<RegValue> Values
+```
+
+键值列表。
+
+#### `RegDocument`（类型）
+
+```cpp
+struct RegDocument {
+```
+
+注册表导出文档。
+
+#### `RegDocument::String`（方法）
+
+```cpp
+String Header = String("Windows Registry Editor Version 5.00")
+```
+
+文件版本头（REGEDIT4 或 Windows Registry Editor Version 5.00）。
+
+#### `RegDocument::Keys`（字段）
+
+```cpp
+Collections::List<RegKey> Keys
+```
+
+键段列表。
+
+#### `RegFile`（类型）
+
+```cpp
+class RegFile final {
+```
+
+Windows .reg 文件编解码器。
+
+#### `RegFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, RegDocument& output, String* error = nullptr)
+```
+
+解析 .reg 文本；失败时不修改 output。
+
+#### `RegFile::Write`（方法）
+
+```cpp
+static String Write(const RegDocument& document)
+```
+
+写出规范 .reg 文本；非法文档返回空串。
+
 ## ASL/Formats/ResolvConf.h
 
 #### `ResolvEntry`（类型）

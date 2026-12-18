@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### DNS 线格式报文
+- 新增 ASL/Formats/DnsMessage.h：12 字节头、名称压缩指针、A/AAAA/CNAME/MX/TXT 记录与写出；
+  指针环/截断/非法 RDATA 报错且不修改输出（Round729，24 checks）。
+
 ### STUN 消息
 - 新增 ASL/Formats/StunMessage.h：20 字节头、magic cookie、4 字节对齐 TLV 属性与写出往返；
   长度/cookie/事务标识错误报错且不修改输出（Round728，16 checks）。

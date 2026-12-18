@@ -1238,6 +1238,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/EmlMessage.h"
         # 第 728 批（STUN 消息）
         "ASL/Formats/StunMessage.h"
+        # 第 729 批（DNS 线格式报文）
+        "ASL/Formats/DnsMessage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

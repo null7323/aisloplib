@@ -165,3 +165,4 @@
 #include "Rrule.h"
 #include "EmlMessage.h"
 #include "StunMessage.h"
+#include "DnsMessage.h"
