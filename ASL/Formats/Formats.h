@@ -159,3 +159,4 @@
 #include "AuSound.h"
 #include "SunRaster.h"
 #include "KtxTexture.h"
+#include "Sf2SoundFont.h"

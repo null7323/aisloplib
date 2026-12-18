@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### SoundFont 2 音色库
+- 新增 ASL/Formats/Sf2SoundFont.h：INFO/sdta/pdta LIST、phdr/shdr 固定记录与 RIFF 写出往返；
+  魔数/块溢出/记录长度错误报错且不修改输出（Round723，22 checks）。
+
 ### Khronos Texture 1 容器
 - 新增 ASL/Formats/KtxTexture.h：64 字节头、键值对元数据、mip 级 4 字节对齐与写出往返；
   标识/尺寸/截断/尾随字节报错且不修改输出（Round722，18 checks）。

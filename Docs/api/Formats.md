@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 147 |
-| 类型 / 别名 | 475 |
-| 方法 / 函数 | 988 |
-| 字段 | 1065 |
-| 枚举值 | 221 |
-| 符号总数 | 2749 |
-| 已文档化 | 2749 |
+| 头文件 | 150 |
+| 类型 / 别名 | 487 |
+| 方法 / 函数 | 994 |
+| 字段 | 1113 |
+| 枚举值 | 244 |
+| 符号总数 | 2838 |
+| 已文档化 | 2838 |
 
 ## 头文件
 
@@ -76,6 +76,7 @@
 - `ASL/Formats/Jsonl.h`
 - `ASL/Formats/Kml.h`
 - `ASL/Formats/KtxTexture.h`
+- `ASL/Formats/LdapFilter.h`
 - `ASL/Formats/Ldif.h`
 - `ASL/Formats/LogrotateConf.h`
 - `ASL/Formats/Lrc.h`
@@ -88,6 +89,7 @@
 - `ASL/Formats/MessagePack.h`
 - `ASL/Formats/MidiFile.h`
 - `ASL/Formats/MimeMultipart.h`
+- `ASL/Formats/MqttPacket.h`
 - `ASL/Formats/MtlMaterial.h`
 - `ASL/Formats/Netpbm.h`
 - `ASL/Formats/Netrc.h`
@@ -119,6 +121,7 @@
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
 - `ASL/Formats/Sexpr.h`
+- `ASL/Formats/Sf2SoundFont.h`
 - `ASL/Formats/Sfz.h`
 - `ASL/Formats/Sgf.h`
 - `ASL/Formats/SitemapXml.h`
@@ -10133,6 +10136,184 @@ static String Write(const KtxDocument& document)
 
 写出 KTX1 字节序列；非法纹理返回空串。
 
+## ASL/Formats/LdapFilter.h
+
+#### `LdapFilterType`（类型）
+
+```cpp
+enum class LdapFilterType {
+```
+
+LDAP 过滤器节点类型。
+
+#### `And`（枚举值）
+
+```cpp
+And
+```
+
+逻辑与（&）。
+
+#### `Or`（枚举值）
+
+```cpp
+Or
+```
+
+逻辑或（|）。
+
+#### `Not`（枚举值）
+
+```cpp
+Not
+```
+
+逻辑非（!）。
+
+#### `Equality`（枚举值）
+
+```cpp
+Equality
+```
+
+相等匹配（=）。
+
+#### `GreaterOrEqual`（枚举值）
+
+```cpp
+GreaterOrEqual
+```
+
+大于等于（>=）。
+
+#### `LessOrEqual`（枚举值）
+
+```cpp
+LessOrEqual
+```
+
+小于等于（<=）。
+
+#### `Present`（枚举值）
+
+```cpp
+Present
+```
+
+属性存在（=*）。
+
+#### `Substring`（枚举值）
+
+```cpp
+Substring
+```
+
+子串匹配（含 *）。
+
+#### `Extensible`（枚举值）
+
+```cpp
+Extensible
+```
+
+可扩展匹配（:=）。
+
+#### `LdapNode`（类型）
+
+```cpp
+struct LdapNode {
+```
+
+LDAP 过滤器语法树节点。
+
+#### `LdapNode::Type`（字段）
+
+```cpp
+LdapFilterType Type = LdapFilterType::Present
+```
+
+节点类型。
+
+#### `LdapNode::Attribute`（字段）
+
+```cpp
+String Attribute
+```
+
+属性描述（可为空，用于可扩展匹配）。
+
+#### `LdapNode::Value`（字段）
+
+```cpp
+String Value
+```
+
+完整断言值或相等值。
+
+#### `LdapNode::Initial`（字段）
+
+```cpp
+String Initial
+```
+
+子串起始部分。
+
+#### `LdapNode::Any`（字段）
+
+```cpp
+Collections::List<String> Any
+```
+
+子串中间部分列表。
+
+#### `LdapNode::Final`（字段）
+
+```cpp
+String Final
+```
+
+子串结尾部分。
+
+#### `LdapNode::DnAttributes`（字段）
+
+```cpp
+String DnAttributes
+```
+
+可扩展匹配 DN 属性列表。
+
+#### `LdapNode::Children`（字段）
+
+```cpp
+Collections::List<LdapNode> Children
+```
+
+子节点（And/Or/Not）。
+
+#### `LdapFilter`（类型）
+
+```cpp
+class LdapFilter final {
+```
+
+LDAP 过滤器编解码器。
+
+#### `LdapFilter::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, LdapNode& output, String* error = nullptr)
+```
+
+解析 RFC 4515 过滤器文本；失败时不修改 output。
+
+#### `LdapFilter::Write`（方法）
+
+```cpp
+static String Write(const LdapNode& node)
+```
+
+写出 RFC 4515 过滤器文本；非法节点返回空串。
+
 ## ASL/Formats/Ldif.h
 
 #### `LdifAttribute`（类型）
@@ -12052,6 +12233,280 @@ String Build() const
 生成多段文本（CRLF 分隔）。
 
 - 返回：完整正文。
+## ASL/Formats/MqttPacket.h
+
+#### `MqttType`（类型）
+
+```cpp
+enum class MqttType : UInt8 {
+```
+
+MQTT 控制报文类型。
+
+#### `Connect`（枚举值）
+
+```cpp
+Connect = 1
+```
+
+连接请求。
+
+#### `ConnAck`（枚举值）
+
+```cpp
+ConnAck = 2
+```
+
+连接确认。
+
+#### `Publish`（枚举值）
+
+```cpp
+Publish = 3
+```
+
+发布消息。
+
+#### `PubAck`（枚举值）
+
+```cpp
+PubAck = 4
+```
+
+发布确认（QoS 1）。
+
+#### `PubRec`（枚举值）
+
+```cpp
+PubRec = 5
+```
+
+发布收到（QoS 2）。
+
+#### `PubRel`（枚举值）
+
+```cpp
+PubRel = 6
+```
+
+发布释放（QoS 2）。
+
+#### `PubComp`（枚举值）
+
+```cpp
+PubComp = 7
+```
+
+发布完成（QoS 2）。
+
+#### `Subscribe`（枚举值）
+
+```cpp
+Subscribe = 8
+```
+
+订阅请求。
+
+#### `SubAck`（枚举值）
+
+```cpp
+SubAck = 9
+```
+
+订阅确认。
+
+#### `Unsubscribe`（枚举值）
+
+```cpp
+Unsubscribe = 10
+```
+
+取消订阅。
+
+#### `UnsubAck`（枚举值）
+
+```cpp
+UnsubAck = 11
+```
+
+取消订阅确认。
+
+#### `PingReq`（枚举值）
+
+```cpp
+PingReq = 12
+```
+
+心跳请求。
+
+#### `PingResp`（枚举值）
+
+```cpp
+PingResp = 13
+```
+
+心跳响应。
+
+#### `Disconnect`（枚举值）
+
+```cpp
+Disconnect = 14
+```
+
+断开连接。
+
+#### `MqttSubscription`（类型）
+
+```cpp
+struct MqttSubscription {
+```
+
+MQTT 订阅主题过滤器。
+
+#### `MqttSubscription::Filter`（字段）
+
+```cpp
+String Filter
+```
+
+主题过滤器。
+
+#### `MqttSubscription::RequestedQos`（字段）
+
+```cpp
+UInt8 RequestedQos
+```
+
+请求的服务质量（0/1/2）。
+
+#### `MqttPacket`（类型）
+
+```cpp
+struct MqttPacket {
+```
+
+MQTT 控制报文。
+
+#### `MqttPacket::Type`（字段）
+
+```cpp
+MqttType Type = MqttType::PingReq
+```
+
+控制报文类型。
+
+#### `MqttPacket::Flags`（字段）
+
+```cpp
+UInt8 Flags
+```
+
+固定头低 4 位标志。
+
+#### `MqttPacket::RemainingLength`（字段）
+
+```cpp
+UInt32 RemainingLength
+```
+
+可变头与负载总字节数。
+
+#### `MqttPacket::ClientId`（字段）
+
+```cpp
+String ClientId
+```
+
+CONNECT 客户端标识。
+
+#### `MqttPacket::ProtocolLevel`（字段）
+
+```cpp
+UInt8 ProtocolLevel = 4
+```
+
+CONNECT 协议级别（4 表示 3.1.1）。
+
+#### `MqttPacket::ConnectFlags`（字段）
+
+```cpp
+UInt8 ConnectFlags = 2
+```
+
+CONNECT 连接标志。
+
+#### `MqttPacket::KeepAlive`（字段）
+
+```cpp
+UInt16 KeepAlive = 60
+```
+
+CONNECT 保活时间（秒）。
+
+#### `MqttPacket::ReturnCode`（字段）
+
+```cpp
+UInt8 ReturnCode
+```
+
+CONNACK 返回码。
+
+#### `MqttPacket::Topic`（字段）
+
+```cpp
+String Topic
+```
+
+PUBLISH 主题名。
+
+#### `MqttPacket::PacketId`（字段）
+
+```cpp
+UInt16 PacketId
+```
+
+报文标识符（QoS > 0 或订阅类报文使用）。
+
+#### `MqttPacket::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+PUBLISH 负载。
+
+#### `MqttPacket::Subscriptions`（字段）
+
+```cpp
+Collections::List<MqttSubscription> Subscriptions
+```
+
+SUBSCRIBE 主题过滤器列表。
+
+#### `MqttPacketCodec`（类型）
+
+```cpp
+class MqttPacketCodec final {
+```
+
+MQTT 3.1.1 报文编解码器。
+
+#### `MqttPacketCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, MqttPacket& output, String* error = nullptr)
+```
+
+解析 MQTT 报文；失败时不修改 output。
+
+#### `MqttPacketCodec::Write`（方法）
+
+```cpp
+static String Write(const MqttPacket& packet)
+```
+
+写出 MQTT 报文；非法报文返回空串。
+
 ## ASL/Formats/MtlMaterial.h
 
 #### `MtlColor`（类型）
@@ -17503,6 +17958,272 @@ static String Write(const Collections::List<SexprNode>& roots)
 
 - 参数 `roots`：顶层节点。
 - 返回：文本；节点含非法原子时返回空串。
+## ASL/Formats/Sf2SoundFont.h
+
+#### `Sf2Info`（类型）
+
+```cpp
+struct Sf2Info {
+```
+
+SoundFont 2 库信息。
+
+#### `Sf2Info::VersionMajor`（字段）
+
+```cpp
+UInt16 VersionMajor = 2
+```
+
+格式主版本号（通常为 2）。
+
+#### `Sf2Info::VersionMinor`（字段）
+
+```cpp
+UInt16 VersionMinor = 1
+```
+
+格式次版本号（通常为 1）。
+
+#### `Sf2Info::Name`（字段）
+
+```cpp
+String Name
+```
+
+音色库名称。
+
+#### `Sf2Info::Engine`（字段）
+
+```cpp
+String Engine
+```
+
+声音引擎名称。
+
+#### `Sf2Preset`（类型）
+
+```cpp
+struct Sf2Preset {
+```
+
+SoundFont 2 预设头（phdr，38 字节）。
+
+#### `Sf2Preset::Name`（字段）
+
+```cpp
+String Name
+```
+
+预设名称（最多 20 字节）。
+
+#### `Sf2Preset::Preset`（字段）
+
+```cpp
+UInt16 Preset
+```
+
+预设编号。
+
+#### `Sf2Preset::Bank`（字段）
+
+```cpp
+UInt16 Bank
+```
+
+库编号。
+
+#### `Sf2Preset::GenIndex`（字段）
+
+```cpp
+UInt16 GenIndex
+```
+
+生成器区间起始索引。
+
+#### `Sf2Preset::LibraryIndex`（字段）
+
+```cpp
+UInt16 LibraryIndex
+```
+
+库索引编号。
+
+#### `Sf2Preset::Library`（字段）
+
+```cpp
+UInt32 Library
+```
+
+库标识。
+
+#### `Sf2Preset::Genre`（字段）
+
+```cpp
+UInt32 Genre
+```
+
+风格标识。
+
+#### `Sf2Preset::Morphology`（字段）
+
+```cpp
+UInt32 Morphology
+```
+
+形态标识。
+
+#### `Sf2Sample`（类型）
+
+```cpp
+struct Sf2Sample {
+```
+
+SoundFont 2 样本头（shdr，46 字节）。
+
+#### `Sf2Sample::Name`（字段）
+
+```cpp
+String Name
+```
+
+样本名称（最多 20 字节）。
+
+#### `Sf2Sample::Start`（字段）
+
+```cpp
+UInt32 Start
+```
+
+起始采样偏移。
+
+#### `Sf2Sample::End`（字段）
+
+```cpp
+UInt32 End
+```
+
+结束采样偏移。
+
+#### `Sf2Sample::LoopStart`（字段）
+
+```cpp
+UInt32 LoopStart
+```
+
+循环起点偏移。
+
+#### `Sf2Sample::LoopEnd`（字段）
+
+```cpp
+UInt32 LoopEnd
+```
+
+循环终点偏移。
+
+#### `Sf2Sample::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate = 44100
+```
+
+采样率。
+
+#### `Sf2Sample::OriginalPitch`（字段）
+
+```cpp
+UInt8 OriginalPitch = 60
+```
+
+原始 MIDI 音高。
+
+#### `Sf2Sample::PitchCorrection`（字段）
+
+```cpp
+Int8 PitchCorrection
+```
+
+音高修正（音分）。
+
+#### `Sf2Sample::SampleLink`（字段）
+
+```cpp
+UInt16 SampleLink
+```
+
+样本链接索引。
+
+#### `Sf2Sample::SampleType`（字段）
+
+```cpp
+UInt16 SampleType = 1
+```
+
+样本类型。
+
+#### `Sf2Document`（类型）
+
+```cpp
+struct Sf2Document {
+```
+
+SoundFont 2 文档。
+
+#### `Sf2Document::Info`（字段）
+
+```cpp
+Sf2Info Info
+```
+
+库信息。
+
+#### `Sf2Document::SampleData`（字段）
+
+```cpp
+String SampleData
+```
+
+smpl 样本数据原始字节。
+
+#### `Sf2Document::Presets`（字段）
+
+```cpp
+Collections::List<Sf2Preset> Presets
+```
+
+预设头列表。
+
+#### `Sf2Document::Samples`（字段）
+
+```cpp
+Collections::List<Sf2Sample> Samples
+```
+
+样本头列表。
+
+#### `Sf2SoundFont`（类型）
+
+```cpp
+class Sf2SoundFont final {
+```
+
+SoundFont 2 编解码器。
+
+#### `Sf2SoundFont::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, Sf2Document& output, String* error = nullptr)
+```
+
+解析 RIFF sfbk 字节序列；失败时不修改 output。
+
+#### `Sf2SoundFont::Write`（方法）
+
+```cpp
+static String Write(const Sf2Document& document)
+```
+
+写出 RIFF sfbk 字节序列；非法文档返回空串。
+
 ## ASL/Formats/Sfz.h
 
 #### `SfzOpcode`（类型）
