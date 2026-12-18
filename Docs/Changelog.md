@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Windows BMP 图像
+- 新增 ASL/Formats/BmpImage.h：BM 魔数、BITMAPINFOHEADER、4 字节行对齐与 8/24/32 位读写；
+  魔数/尺寸/调色板错误报错且不修改输出（Round736，14 checks）。
+
 ### GIF87a/89a 图像与 LZW
 - 新增 ASL/Formats/GifImage.h：逻辑屏幕、全局/局部色表、扩展子块、多帧与 LZW 编解码；
   魔数/码流/像素数错误报错且不修改输出（Round735，18 checks）。

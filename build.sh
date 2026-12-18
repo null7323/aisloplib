@@ -1252,6 +1252,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/TgaImage.h"
         # 第 735 批（GIF87a/89a 图像与 LZW）
         "ASL/Formats/GifImage.h"
+        # 第 736 批（Windows BMP 图像）
+        "ASL/Formats/BmpImage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

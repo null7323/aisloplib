@@ -172,3 +172,4 @@
 #include "MachOFile.h"
 #include "TgaImage.h"
 #include "GifImage.h"
+#include "BmpImage.h"

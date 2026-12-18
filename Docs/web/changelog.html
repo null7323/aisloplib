@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="windows-bmp-图像">Windows BMP 图像</h3>
+<ul><li>新增 ASL/Formats/BmpImage.h：BM 魔数、BITMAPINFOHEADER、4 字节行对齐与 8/24/32 位读写；</li></ul>
+<p>魔数/尺寸/调色板错误报错且不修改输出（Round736，14 checks）。</p>
 <h3 id="gif87a-89a-图像与-lzw">GIF87a/89a 图像与 LZW</h3>
 <ul><li>新增 ASL/Formats/GifImage.h：逻辑屏幕、全局/局部色表、扩展子块、多帧与 LZW 编解码；</li></ul>
 <p>魔数/码流/像素数错误报错且不修改输出（Round735，18 checks）。</p>
