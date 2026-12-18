@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Windows .reg 注册表导出
+- 新增 ASL/Formats/RegFile.h：版本头、键段、默认/字符串/DWORD/QWORD/HEX 值与续行；
+  头/路径/赋值错误报错且不修改输出（Round731，18 checks）。
+
 ### IPv4 数据包
 - 新增 ASL/Formats/Ipv4Packet.h：版本/IHL/总长度、校验和计算与验证、选项/负载与写出；
   校验和不匹配/非法地址报错且不修改输出（Round730，16 checks）。

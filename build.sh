@@ -1242,6 +1242,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/DnsMessage.h"
         # 第 730 批（IPv4 数据包）
         "ASL/Formats/Ipv4Packet.h"
+        # 第 731 批（Windows .reg 注册表导出）
+        "ASL/Formats/RegFile.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

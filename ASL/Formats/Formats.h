@@ -167,3 +167,4 @@
 #include "StunMessage.h"
 #include "DnsMessage.h"
 #include "Ipv4Packet.h"
+#include "RegFile.h"
