@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### RIFF / RIFX 通用块容器
+- 新增 ASL/Formats/RiffChunk.h：RIFF/RIFX 字节序、LIST 递归、偶数字节填充与写出往返；
+  魔数/块越界/填充截断报错且不修改输出（Round737，16 checks）。
+
 ### Windows BMP 图像
 - 新增 ASL/Formats/BmpImage.h：BM 魔数、BITMAPINFOHEADER、4 字节行对齐与 8/24/32 位读写；
   魔数/尺寸/调色板错误报错且不修改输出（Round736，14 checks）。

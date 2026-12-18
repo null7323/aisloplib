@@ -173,3 +173,4 @@
 #include "TgaImage.h"
 #include "GifImage.h"
 #include "BmpImage.h"
+#include "RiffChunk.h"

@@ -1254,6 +1254,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/GifImage.h"
         # 第 736 批（Windows BMP 图像）
         "ASL/Formats/BmpImage.h"
+        # 第 737 批（RIFF / RIFX 通用块容器）
+        "ASL/Formats/RiffChunk.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
