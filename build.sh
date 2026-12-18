@@ -1212,6 +1212,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Bed.h"
         # 第 715 批（PHYLIP 顺序比对）
         "ASL/Formats/Phylip.h"
+        # 第 716 批（SFZ 采样器配置）
+        "ASL/Formats/Sfz.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

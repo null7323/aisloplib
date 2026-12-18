@@ -4,6 +4,9 @@
 
 ## 2026-12-18
 
+### SFZ 采样器配置
+- 新增 ASL/Formats/Sfz.h：global/group/region 段、opcode、引号值、注释与写出；\n  段外 opcode/空段名/缺等号报错且不修改输出（Round716，20 checks）。
+
 ### PHYLIP 顺序比对
 - 新增 ASL/Formats/Phylip.h：taxa/sites 头、跨行序列、字符集校验与规范写出；\n  头部/长度/字符错误报错且不修改输出（Round715，18 checks）。
 

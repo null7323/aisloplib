@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 140 |
-| 类型 / 别名 | 450 |
-| 方法 / 函数 | 974 |
-| 字段 | 1007 |
+| 头文件 | 141 |
+| 类型 / 别名 | 454 |
+| 方法 / 函数 | 976 |
+| 字段 | 1012 |
 | 枚举值 | 202 |
-| 符号总数 | 2633 |
-| 已文档化 | 2633 |
+| 符号总数 | 2644 |
+| 已文档化 | 2644 |
 
 ## 头文件
 
@@ -116,6 +116,7 @@
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
 - `ASL/Formats/Sexpr.h`
+- `ASL/Formats/Sfz.h`
 - `ASL/Formats/Sgf.h`
 - `ASL/Formats/SitemapXml.h`
 - `ASL/Formats/Srec.h`
@@ -17028,6 +17029,102 @@ static String Write(const Collections::List<SexprNode>& roots)
 
 - 参数 `roots`：顶层节点。
 - 返回：文本；节点含非法原子时返回空串。
+## ASL/Formats/Sfz.h
+
+#### `SfzOpcode`（类型）
+
+```cpp
+struct SfzOpcode final {
+```
+
+SFZ opcode。
+
+#### `SfzOpcode::Key`（字段）
+
+```cpp
+String Key
+```
+
+小写 opcode 名。
+
+#### `SfzOpcode::Value`（字段）
+
+```cpp
+String Value
+```
+
+值原文（引号已去除）。
+
+#### `SfzSection`（类型）
+
+```cpp
+struct SfzSection final {
+```
+
+SFZ 段（global/group/region/master 等）。
+
+#### `SfzSection::Kind`（字段）
+
+```cpp
+String Kind
+```
+
+段类型名（不含尖括号）。
+
+#### `SfzSection::Opcodes`（字段）
+
+```cpp
+Collections::List<SfzOpcode> Opcodes
+```
+
+段内 opcode 列表。
+
+#### `SfzDocument`（类型）
+
+```cpp
+struct SfzDocument final {
+```
+
+SFZ 文档。
+
+#### `SfzDocument::Sections`（字段）
+
+```cpp
+Collections::List<SfzSection> Sections
+```
+
+段列表。
+
+#### `Sfz`（类型）
+
+```cpp
+class Sfz final {
+```
+
+SFZ 解析与写出。
+
+#### `Sfz::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SfzDocument& output, String* error = nullptr)
+```
+
+解析 SFZ 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：解析结果（成功时写入）。
+- 参数 `error`：失败原因（可选）。
+- 返回：解析成功返回 true。
+#### `Sfz::Write`（方法）
+
+```cpp
+static String Write(const SfzDocument& document)
+```
+
+写出 SFZ 文本。
+
+- 参数 `document`：SFZ 文档。
+- 返回：SFZ 文本；段非法时返回空串。
 ## ASL/Formats/Sgf.h
 
 #### `SgfProperty`（类型）
