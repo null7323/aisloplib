@@ -12355,15 +12355,15 @@ Disconnect = 14
 
 断开连接。
 
-#### `MqttSubscription`（类型）
+#### `MqttTopicFilter`（类型）
 
 ```cpp
-struct MqttSubscription {
+struct MqttTopicFilter {
 ```
 
 MQTT 订阅主题过滤器。
 
-#### `MqttSubscription::Filter`（字段）
+#### `MqttTopicFilter::Filter`（字段）
 
 ```cpp
 String Filter
@@ -12371,7 +12371,7 @@ String Filter
 
 主题过滤器。
 
-#### `MqttSubscription::RequestedQos`（字段）
+#### `MqttTopicFilter::RequestedQos`（字段）
 
 ```cpp
 UInt8 RequestedQos
@@ -12478,7 +12478,7 @@ PUBLISH 负载。
 #### `MqttPacket::Subscriptions`（字段）
 
 ```cpp
-Collections::List<MqttSubscription> Subscriptions
+Collections::List<MqttTopicFilter> Subscriptions
 ```
 
 SUBSCRIBE 主题过滤器列表。

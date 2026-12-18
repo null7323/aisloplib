@@ -1228,6 +1228,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/KtxTexture.h"
         # 第 723 批（SoundFont 2 音色库）
         "ASL/Formats/Sf2SoundFont.h"
+        # 第 724 批（MQTT 3.1.1 控制报文）
+        "ASL/Formats/MqttPacket.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -160,3 +160,4 @@
 #include "SunRaster.h"
 #include "KtxTexture.h"
 #include "Sf2SoundFont.h"
+#include "MqttPacket.h"

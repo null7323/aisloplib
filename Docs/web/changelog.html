@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="mqtt-311-控制报文">MQTT 3.1.1 控制报文</h3>
+<ul><li>新增 ASL/Formats/MqttPacket.h：可变剩余长度、CONNECT/CONNACK/PUBLISH/SUBSCRIBE/PING、写出往返；</li></ul>
+<p>非法类型/标志/长度报错且不修改输出（Round724，20 checks）。</p>
 <h3 id="soundfont-2-音色库">SoundFont 2 音色库</h3>
 <ul><li>新增 ASL/Formats/Sf2SoundFont.h：INFO/sdta/pdta LIST、phdr/shdr 固定记录与 RIFF 写出往返；</li></ul>
 <p>魔数/块溢出/记录长度错误报错且不修改输出（Round723，22 checks）。</p>

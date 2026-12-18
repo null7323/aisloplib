@@ -4731,13 +4731,13 @@
 <h4 id="disconnect枚举值"><code>Disconnect</code>（枚举值）</h4>
 <pre><code class="language-cpp">Disconnect = 14</code></pre>
 <p>断开连接。</p>
-<h4 id="mqttsubscription类型"><code>MqttSubscription</code>（类型）</h4>
-<pre><code class="language-cpp">struct MqttSubscription {</code></pre>
+<h4 id="mqtttopicfilter类型"><code>MqttTopicFilter</code>（类型）</h4>
+<pre><code class="language-cpp">struct MqttTopicFilter {</code></pre>
 <p>MQTT 订阅主题过滤器。</p>
-<h4 id="mqttsubscriptionfilter字段"><code>MqttSubscription::Filter</code>（字段）</h4>
+<h4 id="mqtttopicfilterfilter字段"><code>MqttTopicFilter::Filter</code>（字段）</h4>
 <pre><code class="language-cpp">String Filter</code></pre>
 <p>主题过滤器。</p>
-<h4 id="mqttsubscriptionrequestedqos字段"><code>MqttSubscription::RequestedQos</code>（字段）</h4>
+<h4 id="mqtttopicfilterrequestedqos字段"><code>MqttTopicFilter::RequestedQos</code>（字段）</h4>
 <pre><code class="language-cpp">UInt8 RequestedQos</code></pre>
 <p>请求的服务质量（0/1/2）。</p>
 <h4 id="mqttpacket类型"><code>MqttPacket</code>（类型）</h4>
@@ -4777,7 +4777,7 @@
 <pre><code class="language-cpp">String Payload</code></pre>
 <p>PUBLISH 负载。</p>
 <h4 id="mqttpacketsubscriptions字段"><code>MqttPacket::Subscriptions</code>（字段）</h4>
-<pre><code class="language-cpp">Collections::List&lt;MqttSubscription&gt; Subscriptions</code></pre>
+<pre><code class="language-cpp">Collections::List&lt;MqttTopicFilter&gt; Subscriptions</code></pre>
 <p>SUBSCRIBE 主题过滤器列表。</p>
 <h4 id="mqttpacketcodec类型"><code>MqttPacketCodec</code>（类型）</h4>
 <pre><code class="language-cpp">class MqttPacketCodec final {</code></pre>

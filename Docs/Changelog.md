@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### MQTT 3.1.1 控制报文
+- 新增 ASL/Formats/MqttPacket.h：可变剩余长度、CONNECT/CONNACK/PUBLISH/SUBSCRIBE/PING、写出往返；
+  非法类型/标志/长度报错且不修改输出（Round724，20 checks）。
+
 ### SoundFont 2 音色库
 - 新增 ASL/Formats/Sf2SoundFont.h：INFO/sdta/pdta LIST、phdr/shdr 固定记录与 RIFF 写出往返；
   魔数/块溢出/记录长度错误报错且不修改输出（Round723，22 checks）。
