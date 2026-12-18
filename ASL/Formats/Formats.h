@@ -169,3 +169,4 @@
 #include "Ipv4Packet.h"
 #include "RegFile.h"
 #include "QoiImage.h"
+#include "MachOFile.h"

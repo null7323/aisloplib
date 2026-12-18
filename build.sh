@@ -1246,6 +1246,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/RegFile.h"
         # 第 732 批（QOI 无损图像编解码）
         "ASL/Formats/QoiImage.h"
+        # 第 733 批（Mach-O / Fat 二进制）
+        "ASL/Formats/MachOFile.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
