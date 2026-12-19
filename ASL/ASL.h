@@ -1376,3 +1376,6 @@
 
 // ---- 第 815 批：十进制/十六进制整数查表解析 ----
 #include "Text/NumberParseFast.h"
+
+// ---- 第 816 批：PackBits 行程编码快速路径 ----
+#include "Compression/PackBitsFast.h"

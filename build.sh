@@ -1400,6 +1400,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Serialization/JsonStringFast.h"
         # 第 815 批（十进制/十六进制整数查表解析）
         "ASL/Text/NumberParseFast.h"
+        # 第 816 批（PackBits 行程编码快速路径）
+        "ASL/Compression/PackBitsFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

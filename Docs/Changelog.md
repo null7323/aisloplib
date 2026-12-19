@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### PackBits 行程编码快速路径
+- 新增 ASL/Compression/PackBitsFast.h：单次预留容量、字面段批量拷贝、EncodeInto/DecodeInto/DecodedLength/EncodedBound；与朴素参考实现对拍（Round816，468 checks）。
+
 ### 十进制/十六进制整数查表解析
 - 新增 ASL/Text/NumberParseFast.h：256 项数字表、逐位溢出检测、TryParseUInt64/Int64/Int32/Hex64 与 ParseInt64Or；与 LexicalCast/strtoull 严格对拍（Round815，668 checks）。
 

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 26 |
-| 类型 / 别名 | 53 |
-| 方法 / 函数 | 246 |
+| 头文件 | 27 |
+| 类型 / 别名 | 54 |
+| 方法 / 函数 | 253 |
 | 字段 | 53 |
 | 枚举值 | 10 |
-| 符号总数 | 362 |
-| 已文档化 | 362 |
+| 符号总数 | 370 |
+| 已文档化 | 370 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/Compression/LzfFast.h`
 - `ASL/Compression/Lzss.h`
 - `ASL/Compression/LzwCompression.h`
+- `ASL/Compression/PackBitsFast.h`
 - `ASL/Compression/RangeCoder.h`
 - `ASL/Compression/RansCoder.h`
 - `ASL/Compression/ReedSolomon.h`
@@ -2755,6 +2756,87 @@ static std::vector<UInt8> Decode(const std::vector<UInt32>& codes)
 
 - 参数 `codes`：码序列。
 - 返回：原始字节序列；非法流返回空。
+## ASL/Compression/PackBitsFast.h
+
+#### `PackBitsFast`（类型）
+
+```cpp
+class PackBitsFast final {
+```
+
+Apple PackBits 行程编码快速路径。
+
+#### `PackBitsFast::PackBitsFast`（方法）
+
+```cpp
+PackBitsFast()
+```
+
+静态类，禁止实例化。
+
+#### `PackBitsFast::EncodedBound`（方法）
+
+```cpp
+static SizeType EncodedBound(SizeType inputLength) noexcept
+```
+
+估算编码后最大字节数（不含安全余量之外的额外头）。
+
+- 参数 `inputLength`：原始字节数。
+- 返回：Encode 输出长度的上界。
+#### `PackBitsFast::EncodeInto`（方法）
+
+```cpp
+static bool EncodeInto(StringView input, String& output)
+```
+
+编码到目标字符串末尾（一次预留精确上界）。
+
+- 参数 `input`：原始字节。
+- 参数 `output`：追加目标；失败时保持不变（空输入时不追加）。
+- 返回：成功返回 true；输入为空返回 false。
+#### `PackBitsFast::Encode`（方法）
+
+```cpp
+static String Encode(StringView input)
+```
+
+编码为 PackBits 字节串。
+
+- 参数 `input`：原始字节。
+- 返回：编码结果；空输入返回空串。
+#### `PackBitsFast::DecodeInto`（方法）
+
+```cpp
+static bool DecodeInto(StringView input, String& output)
+```
+
+解码到目标字符串末尾（一次预留容量）。
+
+- 参数 `input`：PackBits 编码字节。
+- 参数 `output`：追加目标；解码失败时保持不变。
+- 返回：成功返回 true；控制码越界或负载截断返回 false。
+#### `PackBitsFast::Decode`（方法）
+
+```cpp
+static String Decode(StringView input)
+```
+
+解码为原始字节串。
+
+- 参数 `input`：PackBits 编码字节。
+- 返回：解码结果；失败返回空串。
+#### `PackBitsFast::DecodedLength`（方法）
+
+```cpp
+static bool DecodedLength(StringView input, SizeType& length) noexcept
+```
+
+预计算 PackBits 解码后的字节数（不解压）。
+
+- 参数 `input`：PackBits 编码字节。
+- 参数 `length`：输出解码字节数（失败时保持不变）。
+- 返回：码流合法返回 true，控制码或截断错误返回 false。
 ## ASL/Compression/RangeCoder.h
 
 #### `AdaptiveByteModel`（类型）
