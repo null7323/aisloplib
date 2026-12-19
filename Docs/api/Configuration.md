@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 7 |
-| 类型 / 别名 | 30 |
-| 方法 / 函数 | 171 |
-| 字段 | 24 |
+| 头文件 | 8 |
+| 类型 / 别名 | 32 |
+| 方法 / 函数 | 174 |
+| 字段 | 28 |
 | 枚举值 | 20 |
-| 符号总数 | 245 |
-| 已文档化 | 245 |
+| 符号总数 | 254 |
+| 已文档化 | 254 |
 
 ## 头文件
 
 - `ASL/Configuration/ConfigurationBuilder.h`
 - `ASL/Configuration/ConfigurationManager.h`
 - `ASL/Configuration/FeatureToggle.h`
+- `ASL/Configuration/IniScanFast.h`
 - `ASL/Configuration/PolicyEvaluator.h`
 - `Extension/Configuration/ConfigProfile.h`
 - `Extension/Configuration/EnvFile.h`
@@ -1381,6 +1382,89 @@ void Clear() noexcept
 
 清空所有已注册开关。
 
+## ASL/Configuration/IniScanFast.h
+
+#### `IniScanFast`（类型）
+
+```cpp
+class IniScanFast final {
+```
+
+INI 文件解析器与条目查询工具。
+
+#### `IniScanFast::Entry`（类型）
+
+```cpp
+struct Entry {
+```
+
+解析出的一条键值配置项。
+
+#### `IniScanFast::Entry::Section`（字段）
+
+```cpp
+String Section
+```
+
+所属节名（全局节为空串）。
+
+#### `IniScanFast::Entry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名（已去除两端空白）。
+
+#### `IniScanFast::Entry::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本（已去除两端空白，保留内部内容）。
+
+#### `IniScanFast::Entry::Line`（字段）
+
+```cpp
+SizeType Line
+```
+
+物理行号（从 1 开始，含注释与空行）。
+
+#### `IniScanFast::IniScanFast`（方法）
+
+```cpp
+IniScanFast()
+```
+
+静态类，禁止实例化。
+
+#### `IniScanFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<Entry>& output, String* error = nullptr)
+```
+
+解析 INI 文本为条目列表。
+
+- 参数 `text`：INI 文本。
+- 参数 `output`：成功时覆盖写入条目；失败保持不变。
+- 参数 `error`：可选：失败时写入含行号的错误说明。
+- 返回：全部行合法返回 true；空节名、未闭合节头或缺少等号返回 false。
+#### `IniScanFast::TryGet`（方法）
+
+```cpp
+static bool TryGet(const Collections::List<Entry>& entries, StringView section, StringView key, String& value)
+```
+
+按节名与键名查询首个匹配值。
+
+- 参数 `entries`：已解析条目列表。
+- 参数 `section`：节名，全局节传空视图。
+- 参数 `key`：键名（区分大小写精确匹配）。
+- 参数 `value`：命中时写入值副本，未命中保持不变。
+- 返回：找到返回 true。
 ## ASL/Configuration/PolicyEvaluator.h
 
 #### `PolicyEffect`（类型）

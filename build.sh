@@ -1502,6 +1502,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/PaddingFast.h"
         # 第 866 批（轻量词法扫描游标）
         "ASL/Text/TokenScanFast.h"
+        # 第 867 批（INI 配置快速扫描）
+        "ASL/Configuration/IniScanFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

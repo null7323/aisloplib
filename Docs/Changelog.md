@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### INI 配置快速扫描
+- 新增 ASL/Configuration/IniScanFast.h：BOM/CRLF 分行、节跟踪、注释跳过、首等号拆分与行号错误、TryGet 首匹配；解析与错误边界对拍（Round867，约 40 checks）。
+
 ### 轻量词法扫描游标
 - 新增 ASL/Text/TokenScanFast.h：零拷贝识别标识符/数字（小数与指数）/引号转义字符串/单字符运算符，未闭合归 Unknown；逐 token 类别与文本对拍（Round866，约 50 checks）。
 

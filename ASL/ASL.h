@@ -1529,3 +1529,6 @@
 
 // ---- 第 866 批：轻量词法扫描游标 ----
 #include "Text/TokenScanFast.h"
+
+// ---- 第 867 批：INI 配置快速扫描 ----
+#include "Configuration/IniScanFast.h"
