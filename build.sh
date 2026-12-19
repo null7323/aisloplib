@@ -1358,6 +1358,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/GoEmitter.h"
         # 第 788 批（Rust 结构体/枚举代码生成）
         "ASL/CodeDom/RustEmitter.h"
+        # 第 789 批（Python dataclass 代码生成）
+        "ASL/CodeDom/PythonEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

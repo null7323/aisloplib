@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 1639 |
-| 符号总数 | 45872 |
-| 已文档化 | 45872 |
+| 头文件 | 1640 |
+| 符号总数 | 45887 |
+| 已文档化 | 45887 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -23,7 +23,7 @@
 | [Caching](api-Caching.md) | 6 | 30 | 146 | 17 | 201 | 100.00% |
 | [Channels](api-Channels.md) | 3 | 14 | 59 | 18 | 95 | 100.00% |
 | [Cli](api-Cli.md) | 1 | 1 | 15 | 0 | 16 | 100.00% |
-| [CodeDom](api-CodeDom.md) | 24 | 106 | 326 | 139 | 623 | 100.00% |
+| [CodeDom](api-CodeDom.md) | 25 | 109 | 329 | 148 | 638 | 100.00% |
 | [Collections](api-Collections.md) | 109 | 333 | 2202 | 67 | 2607 | 100.00% |
 | [ComponentModel](api-ComponentModel.md) | 6 | 40 | 178 | 16 | 234 | 100.00% |
 | [Compression](api-Compression.md) | 25 | 51 | 243 | 53 | 354 | 100.00% |

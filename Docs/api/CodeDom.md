@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 24 |
-| 类型 / 别名 | 106 |
-| 方法 / 函数 | 326 |
-| 字段 | 139 |
+| 头文件 | 25 |
+| 类型 / 别名 | 109 |
+| 方法 / 函数 | 329 |
+| 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 623 |
-| 已文档化 | 623 |
+| 符号总数 | 638 |
+| 已文档化 | 638 |
 
 ## 头文件
 
@@ -31,6 +31,7 @@
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
 - `ASL/CodeDom/ProtoSchemaGenerator.h`
+- `ASL/CodeDom/PythonEmitter.h`
 - `ASL/CodeDom/RustEmitter.h`
 - `ASL/CodeDom/ShaderDiagnostic.h`
 - `ASL/CodeDom/SourceGenerator.h`
@@ -4691,6 +4692,136 @@ static bool IsValidIdentifier(StringView name)
 是否为合法 proto 标识符。
 
 - 参数 `name`：名字。
+- 返回：合法返回 true。
+## ASL/CodeDom/PythonEmitter.h
+
+#### `PythonField`（类型）
+
+```cpp
+struct PythonField final {
+```
+
+Python dataclass 字段描述。
+
+#### `PythonField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `PythonField::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型（常用语言类型名或 Python 类型名）。
+
+#### `PythonField::Default`（字段）
+
+```cpp
+String Default
+```
+
+显式默认值源码文本；为空且 Optional 为 true 时输出 None。
+
+#### `PythonField::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+字段注释（行尾 # 注释）。
+
+#### `PythonField::Optional`（字段）
+
+```cpp
+bool Optional = false
+```
+
+是否包装为 Optional[T]。
+
+#### `PythonClass`（类型）
+
+```cpp
+struct PythonClass final {
+```
+
+Python dataclass 描述。
+
+#### `PythonClass::Name`（字段）
+
+```cpp
+String Name
+```
+
+类名。
+
+#### `PythonClass::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+类文档注释。
+
+#### `PythonClass::Base`（字段）
+
+```cpp
+String Base
+```
+
+可选基类名（为空表示无基类）。
+
+#### `PythonClass::Fields`（字段）
+
+```cpp
+Collections::List<PythonField> Fields
+```
+
+字段列表。
+
+#### `PythonEmitter`（类型）
+
+```cpp
+class PythonEmitter final {
+```
+
+Python dataclass 代码生成器。
+
+#### `PythonEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const PythonClass& descriptor, String& output, String* error = nullptr)
+```
+
+生成 Python dataclass 源码。
+
+- 参数 `descriptor`：数据类描述。
+- 参数 `output`：输出：生成的源码；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `PythonEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 Python 类型注解。
+
+- 参数 `type`：类型名（支持 "T[]" 列表后缀）。
+- 返回：Python 类型文本。
+#### `PythonEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name) noexcept
+```
+
+判断是否为合法 Python 标识符（字母或下划线开头，后接字母/数字/下划线）。
+
+- 参数 `name`：标识符文本。
 - 返回：合法返回 true。
 ## ASL/CodeDom/RustEmitter.h
 

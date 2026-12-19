@@ -11,7 +11,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Buffers` | 26 | 环形缓冲、位流、内存池与零拷贝缓冲视图 |
 | `ASL/Caching` | 6 | LRU/LFU、TTL 缓存与缓存统计 |
 | `ASL/Channels` | 3 | 生产者-消费者通道与背压 |
-| `ASL/CodeDom` | 24 | 代码模型、C#/SQL/proto/TypeScript 代码生成、表达式编译与 UI 标记文档、GoEmitter、RustEmitter |
+| `ASL/CodeDom` | 25 | 代码模型、C#/SQL/proto/TypeScript 代码生成、表达式编译与 UI 标记文档、GoEmitter、RustEmitter、PythonEmitter |
 | `ASL/Collections` | 109 | List/Dictionary/HashSet/Tree 等容器与视图 |
 | `ASL/ComponentModel` | 6 | 属性描述符、类型转换与组件容器 |
 | `ASL/Compression` | 25 | Deflate/LZ/Huffman/Reed-Solomon/LZF 等压缩与纠错 |

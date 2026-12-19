@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### Python dataclass 代码生成
+- 新增 ASL/CodeDom/PythonEmitter.h：固定 typing 导入头、@dataclass/基类/文档串、Optional 默认值与行尾注释。
+
 ### Rust 结构体/枚举代码生成
 - 新增 ASL/CodeDom/RustEmitter.h：结构体/枚举 derive、文档注释、Option 包装、类型映射及失败保持输出。
 
