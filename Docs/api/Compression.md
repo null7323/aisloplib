@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
-| 类型 / 别名 | 60 |
-| 方法 / 函数 | 279 |
+| 头文件 | 33 |
+| 类型 / 别名 | 61 |
+| 方法 / 函数 | 283 |
 | 字段 | 56 |
 | 枚举值 | 10 |
-| 符号总数 | 405 |
-| 已文档化 | 405 |
+| 符号总数 | 410 |
+| 已文档化 | 410 |
 
 ## 头文件
 
@@ -28,6 +28,7 @@
 - `ASL/Compression/GZipStreamDecoder.h`
 - `ASL/Compression/GammaCoding.h`
 - `ASL/Compression/GolombRice.h`
+- `ASL/Compression/GolombRiceFast.h`
 - `ASL/Compression/HuffmanCoding.h`
 - `ASL/Compression/IntegerCodecs.h`
 - `ASL/Compression/Lz4Block.h`
@@ -1998,6 +1999,60 @@ SizeType BufferedInput() const noexcept
 当前保留的未解析输入字节数。
 
 - 返回：输入缓冲长度，不包含已经处理的成员数据。
+## ASL/Compression/GolombRiceFast.h
+
+#### `GolombRiceFast`（类型）
+
+```cpp
+class GolombRiceFast final {
+```
+
+无符号 Rice 编码器与解码器。
+
+#### `GolombRiceFast::GolombRiceFast`（方法）
+
+```cpp
+GolombRiceFast()
+```
+
+静态类，禁止实例化。
+
+#### `GolombRiceFast::Encode`（方法）
+
+```cpp
+static String Encode(const UInt32* values, SizeType count, UInt32 k)
+```
+
+把无符号整数序列按参数 k 编码为字节串。
+
+- 参数 `values`：非负整数数组。
+- 参数 `count`：元素个数。
+- 参数 `k`：余数位宽，范围 0..31（越界截断到 [0,31]）。
+- 返回：位打包后的字节串；空序列返回空串。
+#### `GolombRiceFast::Decode`（方法）
+
+```cpp
+static bool Decode(StringView stream, SizeType count, UInt32 k, Collections::List<UInt32>& output)
+```
+
+从位流解码指定个数的 Rice 编码值。
+
+- 参数 `stream`：Encode 产生的字节串。
+- 参数 `count`：要解码的元素个数。
+- 参数 `k`：编码时使用的余数位宽（截断到 [0,31]）。
+- 参数 `output`：成功时覆盖写入结果；失败保持不变。
+- 返回：完整解码 count 个值且无溢出返回 true；截断/溢出返回 false。
+#### `GolombRiceFast::EstimateK`（方法）
+
+```cpp
+static UInt32 EstimateK(const UInt32* values, SizeType count) noexcept
+```
+
+按均值估计一个启发式 Rice 参数 k（floor(log2(mean))）。
+
+- 参数 `values`：非负整数数组。
+- 参数 `count`：元素个数。
+- 返回：0..31 的参数；空或均值 < 2 返回 0。
 ## ASL/Compression/HuffmanCoding.h
 
 #### `HuffmanBuilder`（类型）

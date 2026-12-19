@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 1722 |
-| 符号总数 | 46712 |
-| 已文档化 | 46712 |
+| 头文件 | 1723 |
+| 符号总数 | 46717 |
+| 已文档化 | 46717 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -26,7 +26,7 @@
 | [CodeDom](api-CodeDom.md) | 34 | 144 | 375 | 237 | 808 | 100.00% |
 | [Collections](api-Collections.md) | 118 | 344 | 2270 | 73 | 2692 | 100.00% |
 | [ComponentModel](api-ComponentModel.md) | 6 | 40 | 178 | 16 | 234 | 100.00% |
-| [Compression](api-Compression.md) | 32 | 60 | 279 | 56 | 405 | 100.00% |
+| [Compression](api-Compression.md) | 33 | 61 | 283 | 56 | 410 | 100.00% |
 | [Configuration](api-Configuration.md) | 8 | 32 | 174 | 28 | 254 | 100.00% |
 | [Core](api-Core.md) | 28 | 166 | 752 | 54 | 1171 | 100.00% |
 | [Cryptography](api-Cryptography.md) | 43 | 148 | 596 | 148 | 944 | 100.00% |

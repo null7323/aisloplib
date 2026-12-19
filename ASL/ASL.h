@@ -1544,3 +1544,6 @@
 
 // ---- 第 871 批：半开区间归并快速路径 ----
 #include "Collections/IntervalMergeFast.h"
+
+// ---- 第 872 批：Rice 编码快速路径 ----
+#include "Compression/GolombRiceFast.h"

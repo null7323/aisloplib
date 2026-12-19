@@ -14,7 +14,7 @@ ASL 由 54 个分域目录、60 个 API 模块与 1 543 个 `ASL/` 头文件组�
 | `ASL/CodeDom` | 34 | 代码模型、C#/SQL/proto/TypeScript 代码生成、表达式编译与 UI 标记文档、GoEmitter、RustEmitter、PythonEmitter、JavaEmitter、CHeaderEmitter、JsonSchemaEmitter、GraphQlEmitter、OpenApiEmitter、MermaidEmitter、MarkdownDocEmitter、CodeIdentifierFast、IndentWriterFast |
 | `ASL/Collections` | 118 | List/Dictionary/HashSet/Tree、GapBuffer 批量编辑等容器与视图、SortFast、BitBlitFast、RingBufferFast、BinaryHeapFast、BitSetIterFast、HashIndexFast、BitFieldFast、IntervalMergeFast |
 | `ASL/ComponentModel` | 6 | 属性描述符、类型转换与组件容器 |
-| `ASL/Compression` | 32 | Deflate/LZ/Huffman/Reed-Solomon/LZF（含快速解压路径）等压缩与纠错、PackBitsFast、LzssFast、DeltaVarintFast、BitStreamFast、MtfFast、Adler32Fast |
+| `ASL/Compression` | 33 | Deflate/LZ/Huffman/Reed-Solomon/LZF（含快速解压路径）等压缩与纠错、PackBitsFast、LzssFast、DeltaVarintFast、BitStreamFast、MtfFast、Adler32Fast、GolombRiceFast |
 | `ASL/Configuration` | 5 | 配置项、环境覆盖与分层读取、IniScanFast |
 | `ASL/Core` | 28 | 类型定义、Delegate、异常、TypeToken 等基础设施 |
 | `ASL/Cryptography` | 43 | 哈希、HMAC、对称/非对称、X.509、TLS 原语与查表 Base64、Crc32Fast、Crc64Fast、ConstantTimeFast |

@@ -1512,6 +1512,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Data/TableColumnFast.h"
         # 第 871 批（半开区间归并快速路径）
         "ASL/Collections/IntervalMergeFast.h"
+        # 第 872 批（Rice 编码快速路径）
+        "ASL/Compression/GolombRiceFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

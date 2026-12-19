@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### Rice 编码快速路径
+- 新增 ASL/Compression/GolombRiceFast.h：商一元码+余数定宽 LSB 位流、EstimateK 启发式、严格解码失败不改输出；已知 0x06 位模式与随机/极值往返（Round872，2872 checks）。
+
 ### 半开区间归并快速路径
 - 新增 ASL/Collections/IntervalMergeFast.h：已排序单遍合并（可配置相接合并）、SortAndMerge、CoveredLength 与容量不足失败保持计数；与朴素排序合并随机对拍（Round871，约 750 checks）。
 
