@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### ZSoft PCX 图像
+- 新增 ASL/Formats/PcxImage.h：128 字节头、RLE 编解码、尾部 256 色调色板与写出往返；
+  头/尺寸/截断错误报错且不修改输出（Round741，12 checks）。
+
 ### ICO / CUR 图标容器
 - 新增 ASL/Formats/IcoFile.h：ICONDIR 头、16 字节目录项、ICO/CUR 类型与多图像负载往返；
   头/负载越界报错且不修改输出（Round740，20 checks）。

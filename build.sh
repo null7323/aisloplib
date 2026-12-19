@@ -1262,6 +1262,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/WavAudio.h"
         # 第 740 批（ICO / CUR 图标容器）
         "ASL/Formats/IcoFile.h"
+        # 第 741 批（ZSoft PCX 图像）
+        "ASL/Formats/PcxImage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

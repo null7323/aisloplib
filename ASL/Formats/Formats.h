@@ -177,3 +177,4 @@
 #include "SemverRange.h"
 #include "WavAudio.h"
 #include "IcoFile.h"
+#include "PcxImage.h"

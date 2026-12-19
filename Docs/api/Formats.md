@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 166 |
-| 类型 / 别名 | 541 |
-| 方法 / 函数 | 1036 |
-| 字段 | 1283 |
+| 头文件 | 169 |
+| 类型 / 别名 | 553 |
+| 方法 / 函数 | 1043 |
+| 字段 | 1341 |
 | 枚举值 | 255 |
-| 符号总数 | 3115 |
-| 已文档化 | 3115 |
+| 符号总数 | 3192 |
+| 已文档化 | 3192 |
 
 ## 头文件
 
+- `ASL/Formats/AfmMetrics.h`
 - `ASL/Formats/Aiff.h`
 - `ASL/Formats/ApacheConfig.h`
 - `ASL/Formats/ApeTag.h`
@@ -28,6 +29,7 @@
 - `ASL/Formats/Base58.h`
 - `ASL/Formats/Base85.h`
 - `ASL/Formats/Base91.h`
+- `ASL/Formats/BdfFont.h`
 - `ASL/Formats/Bed.h`
 - `ASL/Formats/Bencode.h`
 - `ASL/Formats/Bibtex.h`
@@ -115,6 +117,7 @@
 - `ASL/Formats/PcxImage.h`
 - `ASL/Formats/Pdb.h`
 - `ASL/Formats/PdfWriter.h`
+- `ASL/Formats/PeHeader.h`
 - `ASL/Formats/Pgn.h`
 - `ASL/Formats/Phylip.h`
 - `ASL/Formats/Pls.h`
@@ -180,6 +183,232 @@
 - `Extension/Formats/JsonMergePatch.h`
 - `Extension/Formats/JsonPath.h`
 - `Extension/Formats/JsonPointer.h`
+
+## ASL/Formats/AfmMetrics.h
+
+#### `AfmFontMetrics`（类型）
+
+```cpp
+struct AfmFontMetrics {
+```
+
+AFM 字体级度量。
+
+#### `AfmFontMetrics::FontName`（字段）
+
+```cpp
+String FontName
+```
+
+PostScript 字体名。
+
+#### `AfmFontMetrics::FullName`（字段）
+
+```cpp
+String FullName
+```
+
+完整名称。
+
+#### `AfmFontMetrics::FamilyName`（字段）
+
+```cpp
+String FamilyName
+```
+
+家族名。
+
+#### `AfmFontMetrics::Weight`（字段）
+
+```cpp
+String Weight
+```
+
+字重（如 Regular、Bold）。
+
+#### `AfmFontMetrics::FontBBox`（字段）
+
+```cpp
+Int32 FontBBox[4] = {0, 0, 0, 0}
+```
+
+包围盒（左下 x、左下 y、右上 x、右上 y）。
+
+#### `AfmFontMetrics::CapHeight`（字段）
+
+```cpp
+Int32 CapHeight
+```
+
+大写高度。
+
+#### `AfmFontMetrics::XHeight`（字段）
+
+```cpp
+Int32 XHeight
+```
+
+x 高度。
+
+#### `AfmFontMetrics::Ascender`（字段）
+
+```cpp
+Int32 Ascender
+```
+
+上伸部。
+
+#### `AfmFontMetrics::Descender`（字段）
+
+```cpp
+Int32 Descender
+```
+
+下伸部。
+
+#### `AfmFontMetrics::ItalicAngle`（字段）
+
+```cpp
+double ItalicAngle = 0.0
+```
+
+斜体角度（度）。
+
+#### `AfmFontMetrics::EncodingScheme`（字段）
+
+```cpp
+String EncodingScheme
+```
+
+编码方案。
+
+#### `AfmCharMetric`（类型）
+
+```cpp
+struct AfmCharMetric {
+```
+
+AFM 字符度量。
+
+#### `AfmCharMetric::Code`（字段）
+
+```cpp
+Int32 Code = -1
+```
+
+字符编码（-1 表示无编码）。
+
+#### `AfmCharMetric::Width`（字段）
+
+```cpp
+double Width = 0.0
+```
+
+字符宽度。
+
+#### `AfmCharMetric::Name`（字段）
+
+```cpp
+String Name
+```
+
+字形名。
+
+#### `AfmCharMetric::BBox`（字段）
+
+```cpp
+Int32 BBox[4] = {0, 0, 0, 0}
+```
+
+字形包围盒。
+
+#### `AfmKernPair`（类型）
+
+```cpp
+struct AfmKernPair {
+```
+
+AFM 字距对。
+
+#### `AfmKernPair::Left`（字段）
+
+```cpp
+String Left
+```
+
+左字形名。
+
+#### `AfmKernPair::Right`（字段）
+
+```cpp
+String Right
+```
+
+右字形名。
+
+#### `AfmKernPair::Adjustment`（字段）
+
+```cpp
+double Adjustment = 0.0
+```
+
+字距调整量。
+
+#### `AfmDocument`（类型）
+
+```cpp
+struct AfmDocument {
+```
+
+AFM 文档。
+
+#### `AfmDocument::Metrics`（字段）
+
+```cpp
+AfmFontMetrics Metrics
+```
+
+字体级度量。
+
+#### `AfmDocument::Chars`（字段）
+
+```cpp
+Collections::List<AfmCharMetric> Chars
+```
+
+字符度量列表。
+
+#### `AfmDocument::KernPairs`（字段）
+
+```cpp
+Collections::List<AfmKernPair> KernPairs
+```
+
+字距对列表。
+
+#### `AfmMetrics`（类型）
+
+```cpp
+class AfmMetrics final {
+```
+
+AFM 度量编解码器。
+
+#### `AfmMetrics::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, AfmDocument& output, String* error = nullptr)
+```
+
+解析 AFM 文本；失败时不修改 output。
+
+#### `AfmMetrics::Write`（方法）
+
+```cpp
+static String Write(const AfmDocument& document)
+```
+
+写出 AFM 文本；非法文档返回空串。
 
 ## ASL/Formats/Aiff.h
 
@@ -1832,6 +2061,224 @@ static bool DecodeText(StringView text, String& output, String* error = nullptr)
 - 参数 `output`：输出文本。
 - 参数 `error`：失败原因（可选）。
 - 返回：成功返回 true。
+## ASL/Formats/BdfFont.h
+
+#### `BdfProperty`（类型）
+
+```cpp
+struct BdfProperty {
+```
+
+BDF 字体属性。
+
+#### `BdfProperty::Name`（字段）
+
+```cpp
+String Name
+```
+
+属性名。
+
+#### `BdfProperty::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值文本。
+
+#### `BdfGlyph`（类型）
+
+```cpp
+struct BdfGlyph {
+```
+
+BDF 字形。
+
+#### `BdfGlyph::Name`（字段）
+
+```cpp
+String Name
+```
+
+字符名（如 A、space）。
+
+#### `BdfGlyph::Encoding`（字段）
+
+```cpp
+Int32 Encoding = -1
+```
+
+字符编码（-1 表示不可编码）。
+
+#### `BdfGlyph::DWidth`（字段）
+
+```cpp
+Int32 DWidth
+```
+
+设备宽度。
+
+#### `BdfGlyph::Width`（字段）
+
+```cpp
+Int32 Width
+```
+
+位图宽。
+
+#### `BdfGlyph::Height`（字段）
+
+```cpp
+Int32 Height
+```
+
+位图高。
+
+#### `BdfGlyph::XOffset`（字段）
+
+```cpp
+Int32 XOffset
+```
+
+位图 X 偏移。
+
+#### `BdfGlyph::YOffset`（字段）
+
+```cpp
+Int32 YOffset
+```
+
+位图 Y 偏移。
+
+#### `BdfGlyph::Rows`（字段）
+
+```cpp
+Collections::List<String> Rows
+```
+
+按行十六进制文本（每字节两个十六进制字符）。
+
+#### `BdfFontDocument`（类型）
+
+```cpp
+struct BdfFontDocument {
+```
+
+BDF 字体文档。
+
+#### `BdfFontDocument::String`（方法）
+
+```cpp
+String Version = String("2.1")
+```
+
+BDF 版本（如 2.1）。
+
+#### `BdfFontDocument::FontName`（字段）
+
+```cpp
+String FontName
+```
+
+字体名（FONT）。
+
+#### `BdfFontDocument::PointSize`（字段）
+
+```cpp
+Int32 PointSize
+```
+
+点大小。
+
+#### `BdfFontDocument::XResolution`（字段）
+
+```cpp
+Int32 XResolution = 75
+```
+
+水平分辨率。
+
+#### `BdfFontDocument::YResolution`（字段）
+
+```cpp
+Int32 YResolution = 75
+```
+
+垂直分辨率。
+
+#### `BdfFontDocument::BoundWidth`（字段）
+
+```cpp
+Int32 BoundWidth
+```
+
+字体包围盒宽。
+
+#### `BdfFontDocument::BoundHeight`（字段）
+
+```cpp
+Int32 BoundHeight
+```
+
+字体包围盒高。
+
+#### `BdfFontDocument::BoundXOffset`（字段）
+
+```cpp
+Int32 BoundXOffset
+```
+
+字体包围盒 X 偏移。
+
+#### `BdfFontDocument::BoundYOffset`（字段）
+
+```cpp
+Int32 BoundYOffset
+```
+
+字体包围盒 Y 偏移。
+
+#### `BdfFontDocument::Properties`（字段）
+
+```cpp
+Collections::List<BdfProperty> Properties
+```
+
+字体属性列表。
+
+#### `BdfFontDocument::Glyphs`（字段）
+
+```cpp
+Collections::List<BdfGlyph> Glyphs
+```
+
+字形列表。
+
+#### `BdfFont`（类型）
+
+```cpp
+class BdfFont final {
+```
+
+BDF 字体编解码器。
+
+#### `BdfFont::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, BdfFontDocument& output, String* error = nullptr)
+```
+
+解析 BDF 文本；失败时不修改 output。
+
+#### `BdfFont::Write`（方法）
+
+```cpp
+static String Write(const BdfFontDocument& document)
+```
+
+写出 BDF 文本；非法文档返回空串。
+
 ## ASL/Formats/Bed.h
 
 #### `BedRecord`（类型）
@@ -16714,6 +17161,184 @@ static String EscapeText(StringView text)
 
 - 参数 `text`：原始文本。
 - 返回：可直接放进 (...) 的字符串。
+## ASL/Formats/PeHeader.h
+
+#### `PeSection`（类型）
+
+```cpp
+struct PeSection {
+```
+
+PE 节表项。
+
+#### `PeSection::Name`（字段）
+
+```cpp
+String Name
+```
+
+节名（最多 8 字节）。
+
+#### `PeSection::VirtualSize`（字段）
+
+```cpp
+UInt32 VirtualSize
+```
+
+虚拟大小。
+
+#### `PeSection::VirtualAddress`（字段）
+
+```cpp
+UInt32 VirtualAddress
+```
+
+虚拟地址（RVA）。
+
+#### `PeSection::Characteristics`（字段）
+
+```cpp
+UInt32 Characteristics
+```
+
+节属性标志。
+
+#### `PeSection::Data`（字段）
+
+```cpp
+String Data
+```
+
+节原始数据（写出时计算大小与偏移）。
+
+#### `PeDocument`（类型）
+
+```cpp
+struct PeDocument {
+```
+
+PE 可执行文件头信息。
+
+#### `PeDocument::Machine`（字段）
+
+```cpp
+UInt16 Machine = 0x8664
+```
+
+COFF 机器类型（0x8664=AMD64，0x14c=x86）。
+
+#### `PeDocument::TimeDateStamp`（字段）
+
+```cpp
+UInt32 TimeDateStamp
+```
+
+COFF 时间戳。
+
+#### `PeDocument::Characteristics`（字段）
+
+```cpp
+UInt16 Characteristics = 0x0022
+```
+
+COFF 特征标志。
+
+#### `PeDocument::OptionalMagic`（字段）
+
+```cpp
+UInt16 OptionalMagic = 0x20B
+```
+
+可选头魔数（0x10B=PE32，0x20B=PE32+）。
+
+#### `PeDocument::AddressOfEntryPoint`（字段）
+
+```cpp
+UInt32 AddressOfEntryPoint
+```
+
+入口点 RVA。
+
+#### `PeDocument::ImageBase`（字段）
+
+```cpp
+UInt64 ImageBase = 0x140000000ULL
+```
+
+首选加载基址。
+
+#### `PeDocument::SectionAlignment`（字段）
+
+```cpp
+UInt32 SectionAlignment = 0x1000
+```
+
+节对齐。
+
+#### `PeDocument::FileAlignment`（字段）
+
+```cpp
+UInt32 FileAlignment = 0x200
+```
+
+文件对齐。
+
+#### `PeDocument::SizeOfImage`（字段）
+
+```cpp
+UInt32 SizeOfImage
+```
+
+映像总大小。
+
+#### `PeDocument::SizeOfHeaders`（字段）
+
+```cpp
+UInt32 SizeOfHeaders
+```
+
+头总大小。
+
+#### `PeDocument::Subsystem`（字段）
+
+```cpp
+UInt16 Subsystem = 3
+```
+
+子系统（3=控制台，2=GUI）。
+
+#### `PeDocument::Sections`（字段）
+
+```cpp
+Collections::List<PeSection> Sections
+```
+
+节列表。
+
+#### `PeHeader`（类型）
+
+```cpp
+class PeHeader final {
+```
+
+PE/COFF 头部编解码器。
+
+#### `PeHeader::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, PeDocument& output, String* error = nullptr)
+```
+
+解析 PE 文件头；失败时不修改 output。
+
+#### `PeHeader::Write`（方法）
+
+```cpp
+static String Write(const PeDocument& document)
+```
+
+写出 PE 文件；非法文档返回空串。
+
 ## ASL/Formats/Pgn.h
 
 #### `PgnTag`（类型）
