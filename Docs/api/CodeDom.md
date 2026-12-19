@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 25 |
-| 类型 / 别名 | 109 |
-| 方法 / 函数 | 329 |
-| 字段 | 148 |
+| 头文件 | 26 |
+| 类型 / 别名 | 112 |
+| 方法 / 函数 | 332 |
+| 字段 | 155 |
 | 枚举值 | 52 |
-| 符号总数 | 638 |
-| 已文档化 | 638 |
+| 符号总数 | 651 |
+| 已文档化 | 651 |
 
 ## 头文件
 
@@ -27,6 +27,7 @@
 - `ASL/CodeDom/IncrementalGenerator.h`
 - `ASL/CodeDom/IrBuilder.h`
 - `ASL/CodeDom/IrVerifier.h`
+- `ASL/CodeDom/JavaEmitter.h`
 - `ASL/CodeDom/Lexer.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
@@ -4122,6 +4123,120 @@ static SizeType CountBasicBlocks( const std::vector<IrInstruction>& instructions
 
 基本块数（入口：0、跳转目标、终止指令的下一条）。
 
+## ASL/CodeDom/JavaEmitter.h
+
+#### `JavaField`（类型）
+
+```cpp
+struct JavaField final {
+```
+
+Java 字段描述。
+
+#### `JavaField::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型（常用语言类型名或 Java 类型名）。
+
+#### `JavaField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `JavaField::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+字段注释（// 行）。
+
+#### `JavaClass`（类型）
+
+```cpp
+struct JavaClass final {
+```
+
+Java 类描述。
+
+#### `JavaClass::Package`（字段）
+
+```cpp
+String Package
+```
+
+包名（可为空表示默认包，非空时用点分隔各段标识符）。
+
+#### `JavaClass::Name`（字段）
+
+```cpp
+String Name
+```
+
+类名。
+
+#### `JavaClass::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+类注释。
+
+#### `JavaClass::Fields`（字段）
+
+```cpp
+Collections::List<JavaField> Fields
+```
+
+字段列表。
+
+#### `JavaEmitter`（类型）
+
+```cpp
+class JavaEmitter final {
+```
+
+Java POJO 代码生成器。
+
+#### `JavaEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const JavaClass& descriptor, String& output, String* error = nullptr)
+```
+
+生成 Java 类源码。
+
+- 参数 `descriptor`：类描述。
+- 参数 `output`：输出：生成的源码；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `JavaEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 Java 类型。
+
+- 参数 `type`：类型名（支持 "T[]" 列表后缀）。
+- 返回：Java 类型名。
+#### `JavaEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name) noexcept
+```
+
+判断是否为合法 Java 标识符（字母/下划线/美元符开头，后接字母/数字/下划线/美元符）。
+
+- 参数 `name`：标识符文本。
+- 返回：合法返回 true。
 ## ASL/CodeDom/Lexer.h
 
 #### `TokenKind`（类型）

@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### Java POJO 代码生成
+- 新增 ASL/CodeDom/JavaEmitter.h：package/List 导入、私有字段、无参构造、getter/is-getter/setter 与类型映射。
+
 ### Python dataclass 代码生成
 - 新增 ASL/CodeDom/PythonEmitter.h：固定 typing 导入头、@dataclass/基类/文档串、Optional 默认值与行尾注释。
 
