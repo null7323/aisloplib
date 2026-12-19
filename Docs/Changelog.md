@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 十六进制查表编解码
+- 新增 ASL/Text/HexFast.h：512 字节大小写双字符表、256 项半字节表、批量编码与严格/可跳空白解码；全字节及随机对拍（Round827，442 checks）。
+
 ### UTF-16/UTF-8 纯 ASCII 快速转换
 - 新增 ASL/Text/Utf16AsciiFast.h：ASCII 快速判定/前缀/非 ASCII 计数、零失败副作用追加转换与往返；含 NUL 单元与随机 ASCII 对拍（Round826，约 200 checks）。
 

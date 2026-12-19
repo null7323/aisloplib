@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 85 |
-| 类型 / 别名 | 184 |
-| 方法 / 函数 | 800 |
+| 头文件 | 86 |
+| 类型 / 别名 | 185 |
+| 方法 / 函数 | 810 |
 | 字段 | 203 |
 | 枚举值 | 111 |
-| 符号总数 | 1298 |
-| 已文档化 | 1298 |
+| 符号总数 | 1309 |
+| 已文档化 | 1309 |
 
 ## 头文件
 
@@ -33,6 +33,7 @@
 - `ASL/Text/EncodingDetection.h`
 - `ASL/Text/GlobMatcher.h`
 - `ASL/Text/GraphemeClusters.h`
+- `ASL/Text/HexFast.h`
 - `ASL/Text/HtmlEntities.h`
 - `ASL/Text/LexicalCast.h`
 - `ASL/Text/LineEndingNormalizeFast.h`
@@ -2666,6 +2667,116 @@ static String Reverse(const String& text)
 
 - 参数 `text`：文本。
 - 返回：反转后的文本。
+## ASL/Text/HexFast.h
+
+#### `HexFast`（类型）
+
+```cpp
+class HexFast final {
+```
+
+十六进制文本与字节串互转快速路径。
+
+#### `HexFast::HexFast`（方法）
+
+```cpp
+HexFast()
+```
+
+静态类，禁止实例化。
+
+#### `HexFast::LowerPairTable`（方法）
+
+```cpp
+static const char* LowerPairTable() noexcept
+```
+
+返回小写双字符表（长度 512，每个字节占两项）。
+
+- 返回：只读字符表指针。
+#### `HexFast::UpperPairTable`（方法）
+
+```cpp
+static const char* UpperPairTable() noexcept
+```
+
+返回大写双字符表（长度 512）。
+
+- 返回：只读字符表指针。
+#### `HexFast::NibbleTable`（方法）
+
+```cpp
+static const UInt8* NibbleTable() noexcept
+```
+
+返回 256 项半字节值表（非十六进制字符为 0xFF）。
+
+- 返回：只读表指针。
+#### `HexFast::Nibble`（方法）
+
+```cpp
+static int Nibble(char ch) noexcept
+```
+
+换算单个十六进制字符的半字节值。
+
+- 参数 `ch`：字符。
+- 返回：0–15；非法字符返回 -1。
+#### `HexFast::IsHex`（方法）
+
+```cpp
+static bool IsHex(StringView text) noexcept
+```
+
+判断文本是否为严格偶数长度的十六进制串。
+
+- 参数 `text`：输入文本。
+- 返回：长度偶数且全部字符合法返回 true（空串返回 true）。
+#### `HexFast::AppendEncode`（方法）
+
+```cpp
+static void AppendEncode(StringView bytes, String& output, bool upper = false)
+```
+
+把字节串追加编码为十六进制文本。
+
+- 参数 `bytes`：原始字节。
+- 参数 `output`：追加目标。
+- 参数 `upper`：true 使用大写字母，false 使用小写。
+#### `HexFast::Encode`（方法）
+
+```cpp
+static String Encode(StringView bytes, bool upper = false)
+```
+
+编码为独立十六进制字符串。
+
+- 参数 `bytes`：原始字节。
+- 参数 `upper`：true 使用大写字母。
+- 返回：十六进制文本；空输入返回空串。
+#### `HexFast::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(StringView hex, String& output, bool allowWhitespace = false)
+```
+
+严格解码十六进制文本为字节串。
+
+- 参数 `hex`：十六进制文本；allowWhitespace 为 true 时忽略 ASCII 空白。
+- 参数 `output`：追加目标；失败时保持不变。
+- 参数 `allowWhitespace`：是否跳过空格/制表/换行。
+- 返回：全部合法且高半字节齐全返回 true。
+#### `HexFast::DecodeOrEmpty`（方法）
+
+```cpp
+static String DecodeOrEmpty(StringView hex, bool allowWhitespace = false)
+```
+
+解码为独立字节串；失败返回空串。
+
+- 参数 `hex`：十六进制文本。
+- 参数 `allowWhitespace`：是否忽略 ASCII 空白。
+- 返回：解码字节；非法输入返回空串。
 ## ASL/Text/HtmlEntities.h
 
 #### `HtmlEntityOptions`（类型）

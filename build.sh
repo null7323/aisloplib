@@ -1422,6 +1422,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/Utf8ValidateFast.h"
         # 第 826 批（UTF-16/UTF-8 纯 ASCII 快速转换）
         "ASL/Text/Utf16AsciiFast.h"
+        # 第 827 批（十六进制查表编解码）
+        "ASL/Text/HexFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

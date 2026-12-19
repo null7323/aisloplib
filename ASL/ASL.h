@@ -1409,3 +1409,6 @@
 
 // ---- 第 826 批：UTF-16/UTF-8 纯 ASCII 快速转换 ----
 #include "Text/Utf16AsciiFast.h"
+
+// ---- 第 827 批：十六进制查表编解码 ----
+#include "Text/HexFast.h"
