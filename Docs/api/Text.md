@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 84 |
-| 类型 / 别名 | 183 |
-| 方法 / 函数 | 793 |
+| 头文件 | 85 |
+| 类型 / 别名 | 184 |
+| 方法 / 函数 | 800 |
 | 字段 | 203 |
 | 枚举值 | 111 |
-| 符号总数 | 1290 |
-| 已文档化 | 1290 |
+| 符号总数 | 1298 |
+| 已文档化 | 1298 |
 
 ## 头文件
 
@@ -78,6 +78,7 @@
 - `ASL/Text/UnicodeString.h`
 - `ASL/Text/UnifiedDiff.h`
 - `ASL/Text/UriParser.h`
+- `ASL/Text/Utf16AsciiFast.h`
 - `ASL/Text/Utf16Codec.h`
 - `ASL/Text/Utf8Scan.h`
 - `ASL/Text/Utf8ValidateFast.h`
@@ -9565,6 +9566,91 @@ static bool Apply(const Collections::List<String>& oldLines, const Collections::
 - 参数 `result`：成功时写入还原后的行序列；失败时保持原样（不写入任何内容）。
 - 返回：全部校验通过返回 true，任何不一致返回 false。
 - 说明：校验项包括：hunk 头部行号与当前位置一致、头部行数与正文标记 数量一致、标记本身合法、' ' 与 '-' 行的文本与旧序列对应行逐字 相等。hunk 之间未被覆盖的旧行原样拷贝。'+' 行作为权威新内容 直接写入结果，不参与文本校验（详见类级说明）。
+## ASL/Text/Utf16AsciiFast.h
+
+#### `Utf16AsciiFast`（类型）
+
+```cpp
+class Utf16AsciiFast final {
+```
+
+UTF-16 与 UTF-8 的 ASCII 快速转换器。
+
+#### `Utf16AsciiFast::Utf16AsciiFast`（方法）
+
+```cpp
+Utf16AsciiFast()
+```
+
+静态类，禁止实例化。
+
+#### `Utf16AsciiFast::IsAscii`（方法）
+
+```cpp
+static bool IsAscii(const UInt16* data, SizeType units) noexcept
+```
+
+判断 UTF-16 单元序列是否全部落在 ASCII 范围。
+
+- 参数 `data`：UTF-16 单元指针（可为空，此时 units 必须为 0）。
+- 参数 `units`：单元个数。
+- 返回：全部 ≤ U+007F 返回 true；空序列返回 true。
+#### `Utf16AsciiFast::AsciiPrefixLength`（方法）
+
+```cpp
+static SizeType AsciiPrefixLength(const UInt16* data, SizeType units) noexcept
+```
+
+计算 UTF-16 序列的连续 ASCII 前缀长度。
+
+- 参数 `data`：UTF-16 单元指针。
+- 参数 `units`：单元个数。
+- 返回：首个非 ASCII 单元下标；全 ASCII 返回 units。
+#### `Utf16AsciiFast::CountNonAscii`（方法）
+
+```cpp
+static SizeType CountNonAscii(const UInt16* data, SizeType units) noexcept
+```
+
+统计 UTF-16 序列中非 ASCII 的单元个数。
+
+- 参数 `data`：UTF-16 单元指针。
+- 参数 `units`：单元个数。
+- 返回：高位非零单元个数。
+#### `Utf16AsciiFast::AppendAsUtf8`（方法）
+
+```cpp
+static bool AppendAsUtf8(const UInt16* data, SizeType units, String& output)
+```
+
+把纯 ASCII 的 UTF-16 序列追加为 UTF-8 字节。
+
+- 参数 `data`：UTF-16 单元指针。
+- 参数 `units`：单元个数。
+- 参数 `output`：字节追加目标；遇到非 ASCII 时保持不变。
+- 返回：全部为 ASCII 并完成追加返回 true。
+#### `Utf16AsciiFast::AppendUtf16`（方法）
+
+```cpp
+static bool AppendUtf16(StringView text, Collections::List<UInt16>& output)
+```
+
+把纯 ASCII 的 UTF-8 文本转换为 UTF-16 单元序列。
+
+- 参数 `text`：UTF-8 文本；必须全部为 ASCII。
+- 参数 `output`：单元追加目标；遇到非 ASCII 时保持不变。
+- 返回：全部为 ASCII 并完成追加返回 true。
+#### `Utf16AsciiFast::ToUtf8OrEmpty`（方法）
+
+```cpp
+static String ToUtf8OrEmpty(const UInt16* data, SizeType units)
+```
+
+纯 ASCII 的 UTF-16 转 UTF-8；返回新字符串，失败返回空串。
+
+- 参数 `data`：UTF-16 单元指针。
+- 参数 `units`：单元个数。
+- 返回：UTF-8 字符串；含非 ASCII 时返回空串。
 ## ASL/Text/Utf8Scan.h
 
 #### `Utf8ScanStats`（类型）

@@ -1420,6 +1420,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/SplitAnyFast.h"
         # 第 825 批（UTF-8 严格校验快速路径）
         "ASL/Text/Utf8ValidateFast.h"
+        # 第 826 批（UTF-16/UTF-8 纯 ASCII 快速转换）
+        "ASL/Text/Utf16AsciiFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

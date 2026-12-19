@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### UTF-16/UTF-8 纯 ASCII 快速转换
+- 新增 ASL/Text/Utf16AsciiFast.h：ASCII 快速判定/前缀/非 ASCII 计数、零失败副作用追加转换与往返；含 NUL 单元与随机 ASCII 对拍（Round826，约 200 checks）。
+
 ### UTF-8 严格校验快速路径
 - 新增 ASL/Text/Utf8ValidateFast.h：8 字节 ASCII 字块跳读、RFC 3629 严格解码（拒绝 overlong/代理区/超范围）、FindInvalid 与 NextCodepoint；与 Utf8Scan 对拍（Round825，253 checks）。
 

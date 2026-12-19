@@ -1406,3 +1406,6 @@
 
 // ---- 第 825 批：UTF-8 严格校验快速路径 ----
 #include "Text/Utf8ValidateFast.h"
+
+// ---- 第 826 批：UTF-16/UTF-8 纯 ASCII 快速转换 ----
+#include "Text/Utf16AsciiFast.h"
