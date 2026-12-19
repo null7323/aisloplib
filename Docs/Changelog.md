@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 半开区间归并快速路径
+- 新增 ASL/Collections/IntervalMergeFast.h：已排序单遍合并（可配置相接合并）、SortAndMerge、CoveredLength 与容量不足失败保持计数；与朴素排序合并随机对拍（Round871，约 750 checks）。
+
 ### 数值列统计快速路径
 - 新增 ASL/Data/TableColumnFast.h：两遍 Min/Max/Sum/Mean/总体方差与 Sum/Mean 便捷函数，空列确定零值；与朴素统计随机对拍（Round870，约 4000 checks）。
 

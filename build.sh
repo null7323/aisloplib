@@ -1510,6 +1510,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Collections/BitFieldFast.h"
         # 第 870 批（数值列统计快速路径）
         "ASL/Data/TableColumnFast.h"
+        # 第 871 批（半开区间归并快速路径）
+        "ASL/Collections/IntervalMergeFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

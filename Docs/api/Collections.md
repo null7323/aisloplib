@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 117 |
-| 类型 / 别名 | 342 |
-| 方法 / 函数 | 2266 |
-| 字段 | 71 |
+| 头文件 | 118 |
+| 类型 / 别名 | 344 |
+| 方法 / 函数 | 2270 |
+| 字段 | 73 |
 | 枚举值 | 5 |
-| 符号总数 | 2684 |
-| 已文档化 | 2684 |
+| 符号总数 | 2692 |
+| 已文档化 | 2692 |
 
 ## 头文件
 
@@ -62,6 +62,7 @@
 - `ASL/Collections/HeapsAndQueues.h`
 - `ASL/Collections/IndexBinaryHeap.h`
 - `ASL/Collections/IntervalMap.h`
+- `ASL/Collections/IntervalMergeFast.h`
 - `ASL/Collections/IntervalTree.h`
 - `ASL/Collections/IteratorAccess.h`
 - `ASL/Collections/LeftistHeap.h`
@@ -10493,6 +10494,90 @@ void Clear() noexcept
 清空堆与 id 映射；比较器保持不变，对象可继续使用。
 
 - 说明：positions 一并清空，下一次 Insert 会按需重新扩展到所需 id 槽位。
+## ASL/Collections/IntervalMergeFast.h
+
+#### `IntervalMergeFast`（类型）
+
+```cpp
+class IntervalMergeFast final {
+```
+
+半开区间归并工具。
+
+#### `IntervalMergeFast::Interval`（类型）
+
+```cpp
+struct Interval {
+```
+
+半开区间 [Begin, End)，Begin >= End 视为空区间并忽略。
+
+#### `IntervalMergeFast::Interval::Begin`（字段）
+
+```cpp
+Int64 Begin
+```
+
+区间起点（含）。
+
+#### `IntervalMergeFast::Interval::End`（字段）
+
+```cpp
+Int64 End
+```
+
+区间终点（不含）。
+
+#### `IntervalMergeFast::IntervalMergeFast`（方法）
+
+```cpp
+IntervalMergeFast()
+```
+
+静态类，禁止实例化。
+
+#### `IntervalMergeFast::TryMergeSorted`（方法）
+
+```cpp
+static bool TryMergeSorted(const Interval* input, SizeType count, Interval* output, SizeType capacity, SizeType& outputCount, bool mergeTouching = true)
+```
+
+合并已按 Begin 升序排列的区间列表。
+
+- 参数 `input`：已排序区间数组。
+- 参数 `count`：区间个数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：输出缓冲容量（至少为有效区间数）。
+- 参数 `outputCount`：成功时写入合并后的区间数；失败保持不变。
+- 参数 `mergeTouching`：true 时 next.Begin == current.End 也合并。
+- 返回：容量足够并成功返回 true；容量不足或参数非法返回 false。
+#### `IntervalMergeFast::SortAndMerge`（方法）
+
+```cpp
+static bool SortAndMerge(const Interval* intervals, SizeType count, Interval* output, SizeType capacity, SizeType& outputCount, bool mergeTouching = true)
+```
+
+把任意顺序的区间排序后合并到输出缓冲。
+
+- 参数 `intervals`：输入区间数组（不会被修改）。
+- 参数 `count`：区间个数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：输出缓冲容量（至少为有效区间数）。
+- 参数 `outputCount`：成功时写入合并后的区间数；失败保持不变。
+- 参数 `mergeTouching`：true 时首尾相接也合并。
+- 返回：成功返回 true；容量不足或参数非法返回 false。
+#### `IntervalMergeFast::CoveredLength`（方法）
+
+```cpp
+static UInt64 CoveredLength(const Interval* intervals, SizeType count, bool mergeTouching = true)
+```
+
+计算合并后的总覆盖长度（半开区间并集大小）。
+
+- 参数 `intervals`：已排序区间数组。
+- 参数 `count`：区间个数。
+- 参数 `mergeTouching`：首尾相接是否合并（不影响总长度）。
+- 返回：所有非空区间并集的总长度（UInt64 累加）。
 ## ASL/Collections/IntervalTree.h
 
 #### `IntervalEntry`（类型）
