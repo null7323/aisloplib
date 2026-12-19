@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X25519::KeySize（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>X25519::KeySize</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Curves.h</code> · 第 61 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr SizeType KeySize = 32</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>KeySize</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>字段类型：<code>SizeType KeySize = 32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Curves.h&quot;
+
+using ExampleType = ASL::Cryptography::X25519;
+ExampleType value{};
+auto field = value.KeySize;  // 字段类型：SizeType KeySize = 32</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/field/X25519_KeySize~566dd58aa6.html">X25519::KeySize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/method/X25519_Prime~e25f196c64.html">X25519::Prime</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FromLittleEndian~2e041839f4.html">X25519::FromLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ToLittleEndian~75abe7a5fe.html">X25519::ToLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldAdd~11ac24202c.html">X25519::FieldAdd</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldSub~d1bbb1c059.html">X25519::FieldSub</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldMul~9ede44f9b0.html">X25519::FieldMul</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldSquare~4dfa16c5d2.html">X25519::FieldSquare</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldInverse~5445091a82.html">X25519::FieldInverse</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ConditionalSwap~cb808e57e5.html">X25519::ConditionalSwap</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ClampScalar~99f5882927.html">X25519::ClampScalar</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_GeneratePrivateKey~d9229c0130.html">X25519::GeneratePrivateKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ScalarMultiply~ab623c2f9a.html">X25519::ScalarMultiply</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_PublicFromPrivate~5e9b88e6b8.html">X25519::PublicFromPrivate</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ComputeSharedSecret~607bcb36d3.html">X25519::ComputeSharedSecret</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_TryComputeSharedSecret~dc53690667.html">X25519::TryComputeSharedSecret</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

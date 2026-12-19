@@ -28,7 +28,7 @@ PAGE_GROUPS = {
 PAGE_DESC = {
     'overview': '项目定位、核心特性、快速开始与文档导航。',
     'architecture': '分层结构、所有权约定、错误处理、平台抽象与测试基线。',
-    'modules': '53 个分域模块的职责说明与头文件统计。',
+    'modules': '分域模块的职责说明与头文件统计。',
     'gui': '控件目录、布局、XAML、绑定、主题、输入焦点与渲染后端。',
     'scripting': 'JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM 与宿主互操作。',
     'extensions': 'Extension 扩展层：Agent 工具桥、脚本工具、工具链编排与弹性包装。',
@@ -36,6 +36,7 @@ PAGE_DESC = {
     'build': 'build.sh 模式、环境变量、测试筛选与验收基线。',
     'conventions': '硬约束、命名规范、头文件卫生、事件生命周期与测试写法。',
     'cheatsheet': '常用模块的最小可用代码示例与速查片段。',
+    'symbols': '逐类型/逐方法独立网页：详细语义、参数、示例与预期结果。',
     'changelog': '近期批次的功能、修复与验证摘要。',
 }
 
@@ -53,7 +54,8 @@ def discover_api_pages():
             continue
         stem = name[:-3]
         pages.append(('api/%s.md' % stem, 'api-%s' % stem, 'API · %s' % stem))
-    if os.path.exists(os.path.join(api_dir, 'undocumented.md')):
+    undoc = os.path.join(api_dir, 'undocumented.md')
+    if os.path.exists(undoc) and os.path.getsize(undoc) > 260:
         pages.append(('api/undocumented.md', 'api-undocumented', '待补文档'))
     return pages
 
@@ -383,6 +385,9 @@ def build():
                 current = ngroup
             cls = ' class="active"' if npid == active else ''
             parts.append('<a href="%s.html"%s>%s</a>' % (npid, cls, nlabel))
+        parts.append('<div class="group">逐符号文档</div>')
+        parts.append('<a href="symbols/index.html"%s>逐符号目录</a>' %
+                     (' class="active"' if active == 'symbols' else ''))
         parts.append('<div class="group">交互演示</div>')
         parts.append('<a href="../webui/index.html">WebUI 演示</a>')
         return '\n'.join(parts)
@@ -411,6 +416,15 @@ def build():
         for _, _, files in os.walk(asl_dir):
             header_count += sum(1 for name in files if name.endswith('.h'))
 
+    symbol_count = 0
+    catalog = os.path.join(OUT, 'symbols', 'catalog.json')
+    if os.path.isfile(catalog):
+        try:
+            import json as _json
+            symbol_count = _json.load(open(catalog, encoding='utf-8')).get('symbols', 0)
+        except Exception:
+            symbol_count = 0
+
     features = [
         ('C++20 · header-only', '全部实现位于头文件，无外部依赖、无 GC、无运行时反射框架；按分域聚合头按需包含。'),
         ('GUI 与 XAML', '100+ 控件、布局、主题、数据绑定、输入焦点、虚拟化列表与 XAML 加载器。'),
@@ -427,13 +441,14 @@ def build():
         % (pid, label, PAGE_DESC.get(pid, ''))
         for md, pid, label in pages[:base_count])
     doc_cards = ''.join(
-        '<a class="card" href="%s.html"><strong>%s</strong><span>%s</span></a>'
-        % (pid, label, desc)
+        '<a class="card" href="%s"><strong>%s</strong><span>%s</span></a>'
+        % ('symbols/index.html' if pid == 'symbols' else pid + '.html', label, desc)
         for _, pid, label, desc in [
             ('', 'api', 'API 参考', '按模块浏览全部公共符号与签名（生成自头文件注释）。'),
-            ('', 'modules', '模块总览', '53 个分域模块的职责、头文件数与依赖方向。'),
+            ('', 'modules', '模块总览', '%d 个分域模块的职责、头文件数与依赖方向。' % module_count),
+            ('', 'symbols', '逐符号文档', '%d 个类型/方法/字段独立网页，含语义、参数、示例与预期结果。' % symbol_count),
             ('', 'gui', 'GUI 指南', '控件目录、XAML 示例、绑定与渲染说明。'),
-        ] if pid in converted)
+        ] if pid in converted or pid == 'symbols')
     hero = (
         '<div class="home">'
         '<section class="hero">'
@@ -443,6 +458,7 @@ def build():
         '文档覆盖架构、模块、控件、脚本 VM、构建验收与完整 API 参考；支持全文搜索、深浅色阅读，'
         '并提供零依赖交互 WebUI 用于模块浏览、控件示意与工具链演练。</p>'
         '<div class="stats"><span><b>%d</b>分域模块</span><span><b>%d</b>头文件</span>'
+        '<span><b>%d</b>独立符号网页</span>'
         '<span><b>100%%</b>公共符号文档化</span><span><b>Ctrl+K</b>全文搜索</span></div>'
         '<div class="hero-actions"><a class="btn primary" href="overview.html">开始阅读</a>'
         '<a class="btn" href="api.html">API 参考</a>'
@@ -459,7 +475,7 @@ def build():
         '<li>新模块必须接入聚合头、构建清单与测试，并通过模块头自包含检查。</li>'
         '</ul>'
         '</div>'
-    ) % (module_count, header_count, feature_html, cards, doc_cards)
+    ) % (module_count, header_count, symbol_count, feature_html, cards, doc_cards)
     landing = TPL.format(title='总览', nav=nav_html(), body=hero, pager='')
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(landing)
 

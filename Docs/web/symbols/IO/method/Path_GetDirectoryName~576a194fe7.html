@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path::GetDirectoryName（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Path::GetDirectoryName</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Path.h</code> · 第 277 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>static String GetDirectoryName(const String&amp; path)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>去掉文件名后的目录；没有目录部分时返回空串</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::GetDirectoryName(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>path</code></td><td><code>const String&amp;</code></td><td>文件或路径字符串。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Path.h&quot;
+
+ASL::IO::Path::GetDirectoryName(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/Path_DirectorySeparator~737ab59378.html">Path::DirectorySeparator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_AltDirectorySeparator~c4854768bd.html">Path::AltDirectorySeparator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_VolumeSeparator~eb76d21c06.html">Path::VolumeSeparator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_IsSeparator~76efcf2122.html">Path::IsSeparator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_Combine~ea8aacb6c7.html">Path::Combine</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_Combine~312908e76b.html">Path::Combine</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileName~80fb8281e1.html">Path::GetFileName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileName~ebc847c395.html">Path::GetFileName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileName~f034e245bc.html">Path::GetFileName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileName~55eb8ab639.html">Path::GetFileName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetDirectoryName~576a194fe7.html">Path::GetDirectoryName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetDirectoryName~d6ffef4119.html">Path::GetDirectoryName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetDirectoryName~2d8563e9bb.html">Path::GetDirectoryName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetDirectoryName~59b8a8d60a.html">Path::GetDirectoryName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetExtension~e68588fe03.html">Path::GetExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetExtension~a1edd647dc.html">Path::GetExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetExtension~c70174c776.html">Path::GetExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetExtension~c3d890f07a.html">Path::GetExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_HasExtension~517b79c2a2.html">Path::HasExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_HasExtension~121e7194c2.html">Path::HasExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_HasExtension~bcc80b674c.html">Path::HasExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_HasExtension~aec5d3fd93.html">Path::HasExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileNameWithoutExtension~6c0be7f491.html">Path::GetFileNameWithoutExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileNameWithoutExtension~48c32c3365.html">Path::GetFileNameWithoutExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileNameWithoutExtension~00c4fb8990.html">Path::GetFileNameWithoutExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFileNameWithoutExtension~c55f7d21c2.html">Path::GetFileNameWithoutExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_ChangeExtension~1547b77142.html">Path::ChangeExtension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetPathRoot~b2d049fc68.html">Path::GetPathRoot</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_IsPathRooted~2471016fd5.html">Path::IsPathRooted</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_IsAbsolute~928356fbcf.html">Path::IsAbsolute</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_Normalize~0c9dca80b4.html">Path::Normalize</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetFullPath~8862d1fa74.html">Path::GetFullPath</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetTempPath~1fd90a1e4a.html">Path::GetTempPath</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetTempFileName~f3c334f972.html">Path::GetTempFileName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_GetCurrentDirectory~e3cabc2c82.html">Path::GetCurrentDirectory</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Path_SetCurrentDirectory~64a02484f9.html">Path::SetCurrentDirectory</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

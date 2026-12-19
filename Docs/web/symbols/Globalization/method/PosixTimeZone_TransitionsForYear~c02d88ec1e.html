@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PosixTimeZone::TransitionsForYear（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Globalization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Globalization.html">Globalization</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PosixTimeZone::TransitionsForYear</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Globalization/PosixTz.h</code> · 第 286 行 · 命名空间 <code>ASL::Globalization</code></p>
+<h2>签名</h2>
+<pre><code>static void TransitionsForYear(const PosixTzResult&amp; tz, Int64 year, Int64&amp; startUtc, Int64&amp; endUtc)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算某年的两个切换时刻（Unix 秒）。</p><h3>补充说明</h3><p>进入时刻的墙钟按**标准时**解释（startUtc = local - 标准偏移）， 退出时刻按**夏令时**解释（endUtc = local - 夏令时偏移）——POSIX 的规定，两个偏移不同向时会出现&quot;先退出再进入&quot;的怪年（南半球）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TransitionsForYear(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>tz</code></td><td><code>const PosixTzResult&amp;</code></td><td>已解析的 TZ。</td></tr><tr><td><code>year</code></td><td><code>Int64</code></td><td>民用年（规则在该年的当地墙上时间生效）。</td></tr><tr><td><code>startUtc</code></td><td><code>Int64&amp;</code></td><td>输出：进入夏令时的 UTC 时点。</td></tr><tr><td><code>endUtc</code></td><td><code>Int64&amp;</code></td><td>输出：退出夏令时的 UTC 时点。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：有 DST 规则返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Globalization/PosixTz.h&quot;
+
+ASL::Int64 startUtc{};
+ASL::Int64 endUtc{};
+ASL::Globalization::PosixTimeZone::TransitionsForYear({}, 1, startUtc, endUtc);</code></pre>
+<h2>预期结果</h2>
+<p>有 DST 规则返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Globalization/method/PosixTimeZone_PosixTimeZone~cc7ec1cf95.html">PosixTimeZone::PosixTimeZone</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PosixTimeZone_TryParse~551b0ddfa8.html">PosixTimeZone::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PosixTimeZone_IsDstAt~2d55233ea3.html">PosixTimeZone::IsDstAt</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PosixTimeZone_OffsetAt~13cb01d3e0.html">PosixTimeZone::OffsetAt</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PosixTimeZone_TransitionsForYear~c02d88ec1e.html">PosixTimeZone::TransitionsForYear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

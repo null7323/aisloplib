@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabControl::GetTab（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TabControl::GetTab</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiContainers.h</code> · 第 689 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>TabItem* GetTab(SizeType index) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按下标取标签页。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TabControl</code> 实例。 返回类型：<code>TabItem*</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>标签下标，从 0 开始。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>TabItem*</code></li>
+<li><strong>返回说明</strong>：标签页指针；越界返回 nullptr。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiContainers.h&quot;
+
+using ExampleType = ASL::Gui::TabControl;
+ExampleType instance{};
+instance.GetTab(1);</code></pre>
+<h2>预期结果</h2>
+<p>标签页指针；越界返回 nullptr。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/TabControl_GetTypeName~2cd0630e99.html">TabControl::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_AsTabControl~cae23cc44d.html">TabControl::AsTabControl</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_IsFocusable~744c44d122.html">TabControl::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TabControl_SelectedIndex~cb9386aa74.html">TabControl::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TabControl_TabHeight~88efcd688f.html">TabControl::TabHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TabControl_TabPaddingX~f85ea1c0cb.html">TabControl::TabPaddingX</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TabControl_FromArgb~8fe264a7c5.html">TabControl::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_FromArgb~61f3933c84.html">TabControl::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TabControl_TabForeground~4cf6c8883e.html">TabControl::TabForeground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TabControl_FromArgb~c7a1ccf851.html">TabControl::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TabControl_TabCornerRadius~d0b0992e5b.html">TabControl::TabCornerRadius</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TabControl_FromArgb~01b3ef1536.html">TabControl::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TabControl_HoverIndex~c2e95b804e.html">TabControl::HoverIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TabControl_ShowCloseButtons~3a33943af0.html">TabControl::ShowCloseButtons</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TabControl_CloseButtonSize~759bfcc57d.html">TabControl::CloseButtonSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TabControl_FromArgb~afbe09fdab.html">TabControl::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_void~36ca62b05c.html">TabControl::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_void~5e9c9ffbf0.html">TabControl::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_OnMouseMove~00a6d194f3.html">TabControl::OnMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_void~29920efb1a.html">TabControl::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_AddTab~ea49602030.html">TabControl::AddTab</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_AddChild~fbaf911e3a.html">TabControl::AddChild</a> <span class="badge">方法</span></li><li><a href="../../Gui/alias/TabControl_UiElement-AddChild~67147a0bc9.html">TabControl::UiElement::AddChild</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/TabControl_RemoveChildAt~80f615b28d.html">TabControl::RemoveChildAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_TabCount~7df725be1a.html">TabControl::TabCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_GetTab~6f47c3ba97.html">TabControl::GetTab</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_SetSelectedIndex~bcc432a0ca.html">TabControl::SetSelectedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_GetTabRect~11087a10c6.html">TabControl::GetTabRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_GetTabCloseRect~7bb4fa19a3.html">TabControl::GetTabCloseRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_CloseTab~cba3b1719a.html">TabControl::CloseTab</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_MeasureOverride~f1b6134c6a.html">TabControl::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_ArrangeOverride~7a78cd6a5f.html">TabControl::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_OnMousePressed~9645fc0cd3.html">TabControl::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_OnKeyPressed~8cffdc3cd3.html">TabControl::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_ApplyThemeSurface~873ce31904.html">TabControl::ApplyThemeSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_OnRender~187e3a0a4a.html">TabControl::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TabControl_RenderSelfAndChildren~85a1325e32.html">TabControl::RenderSelfAndChildren</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PropertyList::TryParseBinary（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PropertyList::TryParseBinary</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/PropertyList.h</code> · 第 1878 行 · 命名空间 <code>ASL::Formats::PropertyList</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryParseBinary(const void* data, SizeType length, PlistValue&amp; output, String* errorMessage = nullptr)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析二进制 plist（bplist00）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryParseBinary(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const void*</code></td><td>字节起点。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>字节数。</td></tr><tr><td><code>output</code></td><td><code>PlistValue&amp;</code></td><td>输出值；失败时不修改。</td></tr><tr><td><code>errorMessage</code></td><td><code>String*</code></td><td>可选错误信息。（默认 <code>nullptr</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功时 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/PropertyList.h&quot;
+
+ASL::PlistValue output{};
+ASL::Formats::PropertyList::PropertyList::TryParseBinary(nullptr, 1, output);</code></pre>
+<h2>预期结果</h2>
+<p>成功时 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/PropertyList_PropertyList~05e8226004.html">PropertyList::PropertyList</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/PropertyList_TryParseXml~fd1d68225e.html">PropertyList::TryParseXml</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/PropertyList_WriteXml~b54a4e512c.html">PropertyList::WriteXml</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/PropertyList_TryParseBinary~0af83fab47.html">PropertyList::TryParseBinary</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/PropertyList_WriteBinary~b6511fedf5.html">PropertyList::WriteBinary</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectangle::Inflate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Drawing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Drawing.html">Drawing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Rectangle::Inflate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Drawing/Primitives.h</code> · 第 390 行 · 命名空间 <code>ASL::Drawing</code></p>
+<h2>签名</h2>
+<pre><code>void Inflate(Int32 widthAmount, Int32 heightAmount) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对应 Rectangle.Inflate(int, int)</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Rectangle</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>widthAmount</code></td><td><code>Int32</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>heightAmount</code></td><td><code>Int32</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Drawing/Primitives.h&quot;
+
+using ExampleType = ASL::Drawing::Rectangle;
+ExampleType instance{};
+instance.Inflate(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Drawing/field/Rectangle_X~06add6c680.html">Rectangle::X</a> <span class="badge">字段</span></li><li><a href="../../Drawing/field/Rectangle_Y~02c1dc7d95.html">Rectangle::Y</a> <span class="badge">字段</span></li><li><a href="../../Drawing/field/Rectangle_Width~a5ffafdf09.html">Rectangle::Width</a> <span class="badge">字段</span></li><li><a href="../../Drawing/field/Rectangle_Height~bf1ecd3333.html">Rectangle::Height</a> <span class="badge">字段</span></li><li><a href="../../Drawing/method/Rectangle_Rectangle~2761613139.html">Rectangle::Rectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Rectangle~8cca33cf8a.html">Rectangle::Rectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Rectangle~1bf3a9d4d9.html">Rectangle::Rectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_FromLTRB~aff67ca033.html">Rectangle::FromLTRB</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Left~376e0e6389.html">Rectangle::Left</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Top~0e22269ecc.html">Rectangle::Top</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Right~5a7d315767.html">Rectangle::Right</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Bottom~bf86351007.html">Rectangle::Bottom</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Location~90a92b63c7.html">Rectangle::Location</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_GetSize~0f0a89820c.html">Rectangle::GetSize</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_IsEmpty~a3aca84c7b.html">Rectangle::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Equals~ffb475caff.html">Rectangle::Equals</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_operator~ed36eaa0ab.html">Rectangle::operator</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_operator~d2fd1d811a.html">Rectangle::operator</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Contains~dedc6832d0.html">Rectangle::Contains</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Contains~fb180c8ce5.html">Rectangle::Contains</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Contains~ffd6e8a89d.html">Rectangle::Contains</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_IntersectsWith~2b3be0f010.html">Rectangle::IntersectsWith</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Intersect~1e3b25d23a.html">Rectangle::Intersect</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Inflate~a9dc4bac37.html">Rectangle::Inflate</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_Offset~9c86f5bcda.html">Rectangle::Offset</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Rectangle_ToString~fdeb0f617b.html">Rectangle::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

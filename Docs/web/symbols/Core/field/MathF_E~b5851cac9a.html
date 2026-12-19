@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathF::E（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>MathF::E</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Core/MathF.h</code> · 第 34 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr Float32 E = 2.71828175f</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>E</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>字段类型：<code>Float32 E = 2.71828175f</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/MathF.h&quot;
+
+using ExampleType = ASL::MathF;
+ExampleType value{};
+auto field = value.E;  // 字段类型：Float32 E = 2.71828175f</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/field/MathF_E~b5851cac9a.html">MathF::E</a> <span class="badge">字段</span></li><li><a href="../../Core/field/MathF_PI~d06565bbed.html">MathF::PI</a> <span class="badge">字段</span></li><li><a href="../../Core/field/MathF_Tau~2dbc4d25cf.html">MathF::Tau</a> <span class="badge">字段</span></li><li><a href="../../Core/method/MathF_epsilon~ac66f50147.html">MathF::epsilon</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_infinity~a6f6a6bbaf.html">MathF::infinity</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_infinity~678a4cca93.html">MathF::infinity</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_quiet_NaN~f487ed4eba.html">MathF::quiet_NaN</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Abs~45385653a1.html">MathF::Abs</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Sign~56a9c525df.html">MathF::Sign</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_CopySign~7522a3953f.html">MathF::CopySign</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Sin~62f18c8690.html">MathF::Sin</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Cos~8fa752d571.html">MathF::Cos</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Tan~d2bf388a79.html">MathF::Tan</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Asin~cd28081e0c.html">MathF::Asin</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Acos~00b620b8e6.html">MathF::Acos</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Atan~07b57f43f5.html">MathF::Atan</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Atan2~026ad63855.html">MathF::Atan2</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Sinh~62bd8dfc3c.html">MathF::Sinh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Cosh~c01db6b96c.html">MathF::Cosh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Tanh~38514151dc.html">MathF::Tanh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Asinh~9eb336f374.html">MathF::Asinh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Acosh~56882722bd.html">MathF::Acosh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Atanh~2248a3b325.html">MathF::Atanh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_SinCos~9972fcd5b7.html">MathF::SinCos</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Exp~db0a3b7602.html">MathF::Exp</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Exp2~43a6b32a36.html">MathF::Exp2</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Log~1564d86158.html">MathF::Log</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Log~3687d89b6b.html">MathF::Log</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Log2~a781da1753.html">MathF::Log2</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Log10~8ec3456dc3.html">MathF::Log10</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Pow~d4a1a719f4.html">MathF::Pow</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Sqrt~35a4ec4c44.html">MathF::Sqrt</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Cbrt~e000e69290.html">MathF::Cbrt</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_FusedMultiplyAdd~f1af20dae6.html">MathF::FusedMultiplyAdd</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_IEEERemainder~ff45f46734.html">MathF::IEEERemainder</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_ILogB~d284e17f89.html">MathF::ILogB</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_ScaleB~7b30cf10c9.html">MathF::ScaleB</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_ReciprocalEstimate~247a740e55.html">MathF::ReciprocalEstimate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_ReciprocalSqrtEstimate~91d61e78ec.html">MathF::ReciprocalSqrtEstimate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/MathF_Floor~ff4e6b2773.html">MathF::Floor</a> <span class="badge">方法</span></li><li class="muted">… 另有 17 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

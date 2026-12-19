@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextMetrics::LineCount（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>TextMetrics::LineCount</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Text/TextLayout.h</code> · 第 305 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>Int32 LineCount</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>硬换行切出的行数；空文本为 0，文本以换行结尾时会多算一个空行。</p><h3>要点</h3><p>字段类型：<code>Int32 LineCount</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/TextLayout.h&quot;
+
+using ExampleType = ASL::Text::TextMetrics;
+ExampleType value{};
+auto field = value.LineCount;  // 字段类型：Int32 LineCount</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/field/TextMetrics_LineCount~a41e7b00c9.html">TextMetrics::LineCount</a> <span class="badge">字段</span></li><li><a href="../../Text/field/TextMetrics_MaxLineWidth~0837d895b4.html">TextMetrics::MaxLineWidth</a> <span class="badge">字段</span></li><li><a href="../../Text/field/TextMetrics_TotalWidth~8db5ada413.html">TextMetrics::TotalWidth</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

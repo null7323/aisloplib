@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D11ComputeDiagnostics::Query（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D11ComputeDiagnostics::Query</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D11/D3D11Compute.h</code> · 第 1098 行 · 命名空间 <code>ASL::Graphics::Direct3D11</code></p>
+<h2>签名</h2>
+<pre><code>static D3D11ComputeDiagnostics Query(ID3D11Device* device)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>查询设备的计算能力。</p><h3>补充说明</h3><p>分三段判断： 1) D3D11_FEATURE_D3D10_X_HARDWARE_OPTIONS 的 ComputeShaders_Plus_RawAndStructuredBuffers_Via_Shader_4_x 在 11.0 以上设备上恒为 TRUE，在 10.x 设备上反映是否支持 CS4x； 2) D3D11_FEATURE_D3D11_OPTIONS 只有 11.x 设备才查询成功 （10.x 返回 E_INVALIDARG），用来确认&quot;确实是完整 11 级设备&quot;； 3) 线程组上限按特性级别给：11.0 与 CS4.1 是 1024/1024/64， CS4.0 是 768/768/64。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Query(...)</code> 直接调用，无需实例。 返回类型：<code>D3D11ComputeDiagnostics</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>device</code></td><td><code>ID3D11Device*</code></td><td>设备；为空时返回全零且 SupportsComputeShader 为 false。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>D3D11ComputeDiagnostics</code></li>
+<li><strong>返回说明</strong>：能力快照。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D11/D3D11Compute.h&quot;
+
+ASL::Graphics::Direct3D11::D3D11ComputeDiagnostics::Query(nullptr);</code></pre>
+<h2>预期结果</h2>
+<p>能力快照。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_SupportsComputeShader~e691a3fe60.html">D3D11ComputeDiagnostics::SupportsComputeShader</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_MaxThreadsPerGroup~cc98e78ccf.html">D3D11ComputeDiagnostics::MaxThreadsPerGroup</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_MaxGroupCountX~0e99dde6c6.html">D3D11ComputeDiagnostics::MaxGroupCountX</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_MaxGroupCountY~8a61e7eefb.html">D3D11ComputeDiagnostics::MaxGroupCountY</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_MaxGroupCountZ~3758a8abeb.html">D3D11ComputeDiagnostics::MaxGroupCountZ</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_MaxDispatch~34253d8610.html">D3D11ComputeDiagnostics::MaxDispatch</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_MaxUavSlots~e8e7e2cad0.html">D3D11ComputeDiagnostics::MaxUavSlots</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/D3D11ComputeDiagnostics_MaxSrvSlots~3bb9cb78e1.html">D3D11ComputeDiagnostics::MaxSrvSlots</a> <span class="badge">字段</span></li><li><a href="../../Graphics/method/D3D11ComputeDiagnostics_Query~69999a2a8a.html">D3D11ComputeDiagnostics::Query</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputeDiagnostics_ToText~0e76c2e54e.html">D3D11ComputeDiagnostics::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

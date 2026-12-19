@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IsoSurfaceAnalysis::IsWatertight（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Imaging.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Imaging.html">Imaging</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IsoSurfaceAnalysis::IsWatertight</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Imaging/IsoSurface.h</code> · 第 1285 行 · 命名空间 <code>ASL::Imaging</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsWatertight(const Mesh&amp; mesh)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断网格是否水密：每条有向边 <code>(a,b)</code> 恰好被一条 <code>(b,a)</code> 抵消。</p><h3>补充说明</h3><p>这是检验查表正确性的硬指标：三角表里任何一处方向错或漏三角形， 都会留下只出现一次（或同向出现两次）的边。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsWatertight(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>mesh</code></td><td><code>const Mesh&amp;</code></td><td>三角网格。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：严格闭合且定向一致时返回 true；空网格返回 false（没有面就谈不上闭合）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Imaging/IsoSurface.h&quot;
+
+ASL::Imaging::IsoSurfaceAnalysis::IsWatertight({});</code></pre>
+<h2>预期结果</h2>
+<p>严格闭合且定向一致时返回 true；空网格返回 false（没有面就谈不上闭合）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Imaging/type/IsoSurfaceAnalysis_BoundingBox3~87c2a35c7d.html">IsoSurfaceAnalysis::BoundingBox3</a> <span class="badge">类型</span></li><li><a href="../../Imaging/method/IsoSurfaceAnalysis_SurfaceArea~ead6595d98.html">IsoSurfaceAnalysis::SurfaceArea</a> <span class="badge">方法</span></li><li><a href="../../Imaging/method/IsoSurfaceAnalysis_VolumeEnclosed~f487f0e80d.html">IsoSurfaceAnalysis::VolumeEnclosed</a> <span class="badge">方法</span></li><li><a href="../../Imaging/method/IsoSurfaceAnalysis_IsWatertight~18a576b7bb.html">IsoSurfaceAnalysis::IsWatertight</a> <span class="badge">方法</span></li><li><a href="../../Imaging/method/IsoSurfaceAnalysis_Bounds~ffe92f5388.html">IsoSurfaceAnalysis::Bounds</a> <span class="badge">方法</span></li><li><a href="../../Imaging/method/IsoSurfaceAnalysis_Smooth~df0dcf9cc9.html">IsoSurfaceAnalysis::Smooth</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

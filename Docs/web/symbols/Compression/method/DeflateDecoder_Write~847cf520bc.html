@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeflateDecoder::Write（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DeflateDecoder::Write</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/DeflateStream.h</code> · 第 299 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>bool Write(const UInt8* data, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>喂入一段压缩数据，并尽可能多地把已完成的块解出来。</p><h3>补充说明</h3><p>返回 true 不代表流已经结束：调用 <code>IsComplete</code> 判断。返回 false 表示 已确定不可解（保留块类型、输出超过上限、输入缓冲区异常），此时对象的 状态不再可信。 流结束后再写入的字节会被直接忽略（不缓冲、不解码）——多成员拼接与尾部 校验由容器层负责，在这里无限缓冲只会变成内存增长点。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DeflateDecoder</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const UInt8*</code></td><td>压缩数据； 为 0 时可为 nullptr。</td></tr><tr><td><code>size</code></td><td><code>SizeType</code></td><td>字节数。</td></tr><tr><td><code>out</code></td><td><code>Collections::List&lt;UInt8&gt;&amp;</code></td><td>输出容器，解出的字节被追加。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：数据仍可能可解（含&quot;还需要更多输入&quot;）时返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/DeflateStream.h&quot;
+
+// 准备 out（类型 Collections::List&lt;UInt8&gt;&amp;）
+ASL::String error{};
+using ExampleType = ASL::Compression::DeflateDecoder;
+ExampleType instance{};
+instance.Write(1, 1, out, error);</code></pre>
+<h2>预期结果</h2>
+<p>数据仍可能可解（含&quot;还需要更多输入&quot;）时返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/method/DeflateDecoder_DeflateDecoder~e28df393b3.html">DeflateDecoder::DeflateDecoder</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_Write~847cf520bc.html">DeflateDecoder::Write</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_WriteStreaming~a6480b2f9f.html">DeflateDecoder::WriteStreaming</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_Finish~9cc8fdf710.html">DeflateDecoder::Finish</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_FinishStreaming~80e79df2c7.html">DeflateDecoder::FinishStreaming</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_IsComplete~33e6380e8e.html">DeflateDecoder::IsComplete</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_BufferedInput~b3f06ebb69.html">DeflateDecoder::BufferedInput</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_TakeUnconsumedInput~62e2da5255.html">DeflateDecoder::TakeUnconsumedInput</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DeflateDecoder_TotalOutput~72af1ccc1f.html">DeflateDecoder::TotalOutput</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

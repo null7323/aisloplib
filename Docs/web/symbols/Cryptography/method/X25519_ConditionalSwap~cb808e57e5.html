@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X25519::ConditionalSwap（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>X25519::ConditionalSwap</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Curves.h</code> · 第 174 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static void ConditionalSwap(Mathematics::BigInt&amp; a, Mathematics::BigInt&amp; b, int mask)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>常数时间的条件交换（mask 只能是 0 或 1）</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ConditionalSwap(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>a</code></td><td><code>Mathematics::BigInt&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>b</code></td><td><code>Mathematics::BigInt&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>mask</code></td><td><code>int</code></td><td>位掩码。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Curves.h&quot;
+
+ASL::Mathematics::BigInt a{};
+ASL::Mathematics::BigInt b{};
+ASL::Cryptography::X25519::ConditionalSwap(a, b, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/field/X25519_KeySize~566dd58aa6.html">X25519::KeySize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/method/X25519_Prime~e25f196c64.html">X25519::Prime</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FromLittleEndian~2e041839f4.html">X25519::FromLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ToLittleEndian~75abe7a5fe.html">X25519::ToLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldAdd~11ac24202c.html">X25519::FieldAdd</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldSub~d1bbb1c059.html">X25519::FieldSub</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldMul~9ede44f9b0.html">X25519::FieldMul</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldSquare~4dfa16c5d2.html">X25519::FieldSquare</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_FieldInverse~5445091a82.html">X25519::FieldInverse</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ConditionalSwap~cb808e57e5.html">X25519::ConditionalSwap</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ClampScalar~99f5882927.html">X25519::ClampScalar</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_GeneratePrivateKey~d9229c0130.html">X25519::GeneratePrivateKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ScalarMultiply~ab623c2f9a.html">X25519::ScalarMultiply</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_PublicFromPrivate~5e9b88e6b8.html">X25519::PublicFromPrivate</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_ComputeSharedSecret~607bcb36d3.html">X25519::ComputeSharedSecret</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/X25519_TryComputeSharedSecret~dc53690667.html">X25519::TryComputeSharedSecret</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

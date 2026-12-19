@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileSystemSecurity::AddAccessRule（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Security.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Security.html">Security</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileSystemSecurity::AddAccessRule</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Security/AccessControl/AccessControl.h</code> · 第 519 行 · 命名空间 <code>ASL::Security::AccessControl</code></p>
+<h2>签名</h2>
+<pre><code>void AddAccessRule(const FileSystemAccessRule&amp; rule)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileSystemSecurity</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>rule</code></td><td><code>const FileSystemAccessRule&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Security/AccessControl/AccessControl.h&quot;
+
+using ExampleType = ASL::Security::AccessControl::FileSystemSecurity;
+ExampleType instance{};
+instance.AddAccessRule({});</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Security/method/FileSystemSecurity_FileSystemSecurity~993d4b9251.html">FileSystemSecurity::FileSystemSecurity</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_FileSystemSecurity~45642f2804.html">FileSystemSecurity::FileSystemSecurity</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_Path~df5d8fbc47.html">FileSystemSecurity::Path</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_SetPath~f7348b41ca.html">FileSystemSecurity::SetPath</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_GetAccessRules~9c3e2112b7.html">FileSystemSecurity::GetAccessRules</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_GetAccessRules~6a95b66204.html">FileSystemSecurity::GetAccessRules</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_AddAccessRule~9eb30bb936.html">FileSystemSecurity::AddAccessRule</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_RemoveAccessRule~af551c4a0a.html">FileSystemSecurity::RemoveAccessRule</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_SetAccessRule~5c5fc9576d.html">FileSystemSecurity::SetAccessRule</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_ResetAccessRule~9736f215b0.html">FileSystemSecurity::ResetAccessRule</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_PurgeAccessRules~6fb92c9397.html">FileSystemSecurity::PurgeAccessRules</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_HasAccessRule~6507888d81.html">FileSystemSecurity::HasAccessRule</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_GetOwner~93864064e4.html">FileSystemSecurity::GetOwner</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_SetOwner~7cfdda0231.html">FileSystemSecurity::SetOwner</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_SetAccessRuleProtection~e6667cdc8b.html">FileSystemSecurity::SetAccessRuleProtection</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_IsDaclProtected~8613abe1af.html">FileSystemSecurity::IsDaclProtected</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_Persist~b6ddd342f1.html">FileSystemSecurity::Persist</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_Persist~af50814785.html">FileSystemSecurity::Persist</a> <span class="badge">方法</span></li><li><a href="../../Security/method/FileSystemSecurity_AddFullControl~b496302288.html">FileSystemSecurity::AddFullControl</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

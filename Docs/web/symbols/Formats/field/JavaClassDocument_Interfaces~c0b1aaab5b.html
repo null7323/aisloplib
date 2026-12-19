@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaClassDocument::Interfaces（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>JavaClassDocument::Interfaces</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/JavaClass.h</code> · 第 73 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>Collections::List&lt;UInt16&gt; Interfaces</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>接口常量索引列表。</p><h3>要点</h3><p>字段类型：<code>Collections::List&lt;UInt16&gt; Interfaces</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/JavaClass.h&quot;
+
+using ExampleType = ASL::Formats::JavaClassDocument;
+ExampleType value{};
+auto field = value.Interfaces;  // 字段类型：Collections::List&lt;UInt16&gt; Interfaces</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/field/JavaClassDocument_MinorVersion~9a2bcd9d08.html">JavaClassDocument::MinorVersion</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_MajorVersion~ded3eadb1b.html">JavaClassDocument::MajorVersion</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_Constants~8603168dd4.html">JavaClassDocument::Constants</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_AccessFlags~09c1818f79.html">JavaClassDocument::AccessFlags</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_ThisClass~c555818728.html">JavaClassDocument::ThisClass</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_SuperClass~029fb746fb.html">JavaClassDocument::SuperClass</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_Interfaces~c0b1aaab5b.html">JavaClassDocument::Interfaces</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_Fields~3caef31d19.html">JavaClassDocument::Fields</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_Methods~79bd824666.html">JavaClassDocument::Methods</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/JavaClassDocument_Attributes~686fa8b565.html">JavaClassDocument::Attributes</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

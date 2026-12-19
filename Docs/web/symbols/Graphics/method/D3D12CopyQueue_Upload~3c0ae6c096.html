@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D12CopyQueue::Upload（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D12CopyQueue::Upload</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D12/D3D12Workloads.h</code> · 第 1089 行 · 命名空间 <code>ASL::Graphics::Direct3D12</code></p>
+<h2>签名</h2>
+<pre><code>bool Upload(ID3D12Resource* destination, const void* data, UInt64 byteSize, UInt64 destinationOffset, UInt64&amp; fenceValue, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把一段 CPU 数据异步上传到目标 buffer。</p><h3>补充说明</h3><p>内部创建临时 UPLOAD 资源并立即 memcpy，随后录制 CopyBufferRegion、 ExecuteCommandLists 与 Signal。调用方必须为目标 buffer 留出从 destinationOffset 起 byteSize 字节的空间，并在 Wait 之前保持其存活。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D12CopyQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>destination</code></td><td><code>ID3D12Resource*</code></td><td>目标 buffer，非空且处于 COPY_DEST 状态。</td></tr><tr><td><code>data</code></td><td><code>const void*</code></td><td>源数据，byteSize 大于零时不能为空。</td></tr><tr><td><code>byteSize</code></td><td><code>UInt64</code></td><td>上传字节数，必须大于零。</td></tr><tr><td><code>destinationOffset</code></td><td><code>UInt64</code></td><td>目标 buffer 中的偏移。</td></tr><tr><td><code>fenceValue</code></td><td><code>UInt64&amp;</code></td><td>输出：本次提交对应的 fence 值。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败时写入原因，成功时清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功提交返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D12/D3D12Workloads.h&quot;
+
+ASL::UInt64 fenceValue{};
+ASL::String error{};
+using ExampleType = ASL::Graphics::Direct3D12::D3D12CopyQueue;
+ExampleType instance{};
+instance.Upload(nullptr, nullptr, 1, 1, fenceValue, error);</code></pre>
+<h2>预期结果</h2>
+<p>成功提交返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D12CopyQueue_Create~b21201a5cf.html">D3D12CopyQueue::Create</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12CopyQueue_Upload~3c0ae6c096.html">D3D12CopyQueue::Upload</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12CopyQueue_Wait~12434b17ae.html">D3D12CopyQueue::Wait</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12CopyQueue_Reset~ab71427eab.html">D3D12CopyQueue::Reset</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12CopyQueue_-D3D12CopyQueue~099b343943.html">D3D12CopyQueue::~D3D12CopyQueue</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

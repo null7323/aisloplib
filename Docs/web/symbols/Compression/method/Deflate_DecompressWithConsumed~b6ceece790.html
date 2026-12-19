@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deflate::DecompressWithConsumed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Deflate::DecompressWithConsumed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/Deflate.h</code> · 第 1200 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>static bool DecompressWithConsumed(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, SizeType maxOutputBytes, SizeType&amp; consumed, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解压原始 DEFLATE 位流，并报告它占用了多少字节输入。</p><h3>补充说明</h3><p>DEFLATE 流本身以位为单位结束，最后一个字节里通常还剩若干填充位。容器格式 （gzip、zlib）的尾部总在下一字节边界上，因此这里按 <code>ceil(bits/8)</code> 汇报占用长度，而不是精确的位数——调用方拿到的游标可以直接用于后续 定长字段的读取。 不检查&quot;位流之后还有没有多余字节&quot;：拼接多个 DEFLATE 流是合法用法， 判定尾部内容属于谁由容器层负责。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::DecompressWithConsumed(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>const UInt8*</code></td><td>位流起点； 为 0 时可为 nullptr。</td></tr><tr><td><code>size</code></td><td><code>SizeType</code></td><td>位流字节数。</td></tr><tr><td><code>out</code></td><td><code>Collections::List&lt;UInt8&gt;&amp;</code></td><td>输出容器；成功时被清空并填成解压结果。</td></tr><tr><td><code>maxOutputBytes</code></td><td><code>SizeType</code></td><td>允许的最大输出字节数，0 表示不限。</td></tr><tr><td><code>consumed</code></td><td><code>SizeType&amp;</code></td><td>成功时为位流占用的整字节数（末字节按向上取整）， 失败时为 0。用于在同一段输入里继续解析后续结构（gzip 的 CRC/ISIZE、 多成员拼接等）。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：解压成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/Deflate.h&quot;
+
+// 准备 out（类型 Collections::List&lt;UInt8&gt;&amp;）
+ASL::SizeType consumed{};
+ASL::String error{};
+ASL::Compression::Deflate::DecompressWithConsumed(1, 1, out, 1, consumed, error);</code></pre>
+<h2>预期结果</h2>
+<p>解压成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/method/Deflate_Compress~6c29dec980.html">Deflate::Compress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Deflate_Compress~47af328d75.html">Deflate::Compress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Deflate_CompressWithDictionary~aba52f55a4.html">Deflate::CompressWithDictionary</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Deflate_Decompress~a48f5ea30b.html">Deflate::Decompress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Deflate_DecompressWithConsumed~b6ceece790.html">Deflate::DecompressWithConsumed</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Deflate_DecompressWithDictionary~69c8b83d05.html">Deflate::DecompressWithDictionary</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Deflate_InflateOneBlock~8556e4dec5.html">Deflate::InflateOneBlock</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Deflate_DecompressTo~cac01afd31.html">Deflate::DecompressTo</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

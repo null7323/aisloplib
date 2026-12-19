@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReplaySubject::ObserverCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Reactive.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Reactive.html">Reactive</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ReplaySubject::ObserverCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Reactive/TimeOperators.h</code> · 第 1607 行 · 命名空间 <code>ASL::Reactive</code></p>
+<h2>签名</h2>
+<pre><code>SizeType ObserverCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>当前订阅者数量，不含已经终止的情况。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ReplaySubject</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：订阅表长度。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Reactive/TimeOperators.h&quot;
+
+using ExampleType = ASL::Reactive::ReplaySubject;
+ExampleType instance{};
+instance.ObserverCount();</code></pre>
+<h2>预期结果</h2>
+<p>订阅表长度。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Reactive/alias/ReplaySubject_ValueType~94045e1480.html">ReplaySubject::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Reactive/method/ReplaySubject_ReplaySubject~7c28f8afe3.html">ReplaySubject::ReplaySubject</a> <span class="badge">方法</span></li><li><a href="../../Reactive/method/ReplaySubject_BufferedCount~a804900114.html">ReplaySubject::BufferedCount</a> <span class="badge">方法</span></li><li><a href="../../Reactive/method/ReplaySubject_ObserverCount~584f450511.html">ReplaySubject::ObserverCount</a> <span class="badge">方法</span></li><li><a href="../../Reactive/method/ReplaySubject_IsStopped~5d1e176831.html">ReplaySubject::IsStopped</a> <span class="badge">方法</span></li><li><a href="../../Reactive/method/ReplaySubject_OnNext~1fa6c64b6b.html">ReplaySubject::OnNext</a> <span class="badge">方法</span></li><li><a href="../../Reactive/method/ReplaySubject_OnError~3f44d1d93d.html">ReplaySubject::OnError</a> <span class="badge">方法</span></li><li><a href="../../Reactive/method/ReplaySubject_OnCompleted~d2231437d0.html">ReplaySubject::OnCompleted</a> <span class="badge">方法</span></li><li><a href="../../Reactive/method/ReplaySubject_Subscribe~964a7ced76.html">ReplaySubject::Subscribe</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

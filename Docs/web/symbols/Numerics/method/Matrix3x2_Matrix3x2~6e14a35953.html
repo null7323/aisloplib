@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix3x2::Matrix3x2（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Matrix3x2::Matrix3x2</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Geometry.h</code> · 第 872 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>constexpr Matrix3x2() noexcept : M11(0.0f), M12(0.0f), M21(0.0f), M22(0.0f), M31(0.0f), M32(0.0f)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造全零矩阵。注意零矩阵不是单位矩阵，用作变换会塌缩所有点；需要恒等变换请用 Identity()。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Matrix3x2</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Geometry.h&quot;
+
+ASL::Numerics::Matrix3x2 instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/Matrix3x2_M12~9d415ef443.html">Matrix3x2::M12</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Matrix3x2_M22~078822ad93.html">Matrix3x2::M22</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Matrix3x2_M32~5b39276e13.html">Matrix3x2::M32</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/Matrix3x2_Matrix3x2~6e14a35953.html">Matrix3x2::Matrix3x2</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_Matrix3x2~3b260285b9.html">Matrix3x2::Matrix3x2</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_Identity~78eee7d1e0.html">Matrix3x2::Identity</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_CreateTranslation~3d8e0fa989.html">Matrix3x2::CreateTranslation</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_CreateScale~100e9d3d90.html">Matrix3x2::CreateScale</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_CreateRotation~0e2e6a4b43.html">Matrix3x2::CreateRotation</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_Determinant~7a4a446ca1.html">Matrix3x2::Determinant</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_Multiply~9f34baf1a4.html">Matrix3x2::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_operator~5c924599e7.html">Matrix3x2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix3x2_Invert~e1ad92a94f.html">Matrix3x2::Invert</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

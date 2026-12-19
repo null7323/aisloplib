@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TcpClient::RemoteEndPoint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TcpClient::RemoteEndPoint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/Tcp.h</code> · 第 331 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>IPEndPoint RemoteEndPoint() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>RemoteEndPoint</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TcpClient</code> 实例。 返回类型：<code>IPEndPoint</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>IPEndPoint</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/Tcp.h&quot;
+
+using ExampleType = ASL::Network::TcpClient;
+ExampleType instance{};
+instance.RemoteEndPoint();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/method/TcpClient_TcpClient~2f7d6514db.html">TcpClient::TcpClient</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_TcpClient~a5c45d1dfe.html">TcpClient::TcpClient</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_TcpClient~d0ad24b3c5.html">TcpClient::TcpClient</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_Connect~e873f3b3d8.html">TcpClient::Connect</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_Close~882c27dff0.html">TcpClient::Close</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_IsConnected~06de469f34.html">TcpClient::IsConnected</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_Send~3ad1f7c906.html">TcpClient::Send</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_Send~c59c0e30e1.html">TcpClient::Send</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_Receive~aa12d2566c.html">TcpClient::Receive</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_ReceiveExact~06974367d8.html">TcpClient::ReceiveExact</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_ReceiveToEnd~1d1a556cd8.html">TcpClient::ReceiveToEnd</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_SetReceiveTimeout~4f2c49654c.html">TcpClient::SetReceiveTimeout</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_SetSendTimeout~6efd36270b.html">TcpClient::SetSendTimeout</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_SetNoDelay~544f46ec2a.html">TcpClient::SetNoDelay</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_Shutdown~8dd12b061a.html">TcpClient::Shutdown</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_LocalEndPoint~1b50a46455.html">TcpClient::LocalEndPoint</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_RemoteEndPoint~41c297ed4f.html">TcpClient::RemoteEndPoint</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_GetSocket~e022e84b18.html">TcpClient::GetSocket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/TcpClient_GetSocket~73238c9014.html">TcpClient::GetSocket</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

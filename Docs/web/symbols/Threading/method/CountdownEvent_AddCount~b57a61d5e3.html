@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CountdownEvent::AddCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Threading.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Threading.html">Threading</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CountdownEvent::AddCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Threading/CountdownEvent.h</code> · 第 162 行 · 命名空间 <code>ASL::Threading</code></p>
+<h2>签名</h2>
+<pre><code>void AddCount(Int32 count)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>向当前对象追加内容；容量不足时的扩容策略由实现决定。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CountdownEvent</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>count</code></td><td><code>Int32</code></td><td>元素个数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Threading/CountdownEvent.h&quot;
+
+using ExampleType = ASL::Threading::CountdownEvent;
+ExampleType instance{};
+instance.AddCount(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Threading/method/CountdownEvent_CountdownEvent~3587549893.html">CountdownEvent::CountdownEvent</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_CountdownEvent~bc252ce44e.html">CountdownEvent::CountdownEvent</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_operator~29c68efa53.html">CountdownEvent::operator</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_InitialCount~ec1194ec40.html">CountdownEvent::InitialCount</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_CurrentCount~bcad09ed04.html">CountdownEvent::CurrentCount</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_IsSet~ffed7ca3bc.html">CountdownEvent::IsSet</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_Signal~07f6b26056.html">CountdownEvent::Signal</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_Signal~cb6394d514.html">CountdownEvent::Signal</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_TryAddCount~bd0609c9e6.html">CountdownEvent::TryAddCount</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_TryAddCount~14fc20ae1f.html">CountdownEvent::TryAddCount</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_AddCount~1a72a8db28.html">CountdownEvent::AddCount</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_AddCount~b57a61d5e3.html">CountdownEvent::AddCount</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_Reset~daeff1836f.html">CountdownEvent::Reset</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_Reset~33935f564a.html">CountdownEvent::Reset</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_Wait~bc556e8388.html">CountdownEvent::Wait</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CountdownEvent_Wait~709395219d.html">CountdownEvent::Wait</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

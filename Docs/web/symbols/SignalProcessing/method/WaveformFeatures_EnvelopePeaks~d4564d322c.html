@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveformFeatures::EnvelopePeaks（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-SignalProcessing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-SignalProcessing.html">SignalProcessing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WaveformFeatures::EnvelopePeaks</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/SignalProcessing/PeakAnalysis.h</code> · 第 1031 行 · 命名空间 <code>ASL::SignalProcessing</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;Float64&gt; EnvelopePeaks(const Collections::List&lt;Float64&gt;&amp; x, Int32 smoothTaps)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>包络的局部极大值序列：先平滑 <code>|x|</code> 得到包络，再取包络上的局部极大值。</p><h3>补充说明</h3><p>包络 = <code>|x|</code> 的居中滑动均值，窗长取 ， 边界处按实际可用的样本数平均（不补零，避免端点上出现虚假的包络谷）。 随后在包络上取局部极大值：下标 0 与最后一个点不算峰，判定用严格 大于左右邻（因此等值平台不产生峰），与 <code>PeakDetector</code> 的口径 一致。返回的是这些极大值的幅度而不是下标；需要下标请对包络直接调用 <code>PeakDetector::FindPeaks</code>。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::EnvelopePeaks(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;Float64&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>时域信号。</td></tr><tr><td><code>smoothTaps</code></td><td><code>Int32</code></td><td>平滑窗长（样本），小于等于 1 表示不平滑。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;Float64&gt;</code></li>
+<li><strong>返回说明</strong>：按时间顺序排列的包络峰幅度；信号为空或样本非有限时为空列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/SignalProcessing/PeakAnalysis.h&quot;
+
+ASL::SignalProcessing::WaveformFeatures::EnvelopePeaks(1.0, 1);</code></pre>
+<h2>预期结果</h2>
+<p>按时间顺序排列的包络峰幅度；信号为空或样本非有限时为空列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../SignalProcessing/method/WaveformFeatures_WaveformFeatures~a97fe49248.html">WaveformFeatures::WaveformFeatures</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/WaveformFeatures_CrestFactor~a5814a86da.html">WaveformFeatures::CrestFactor</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/WaveformFeatures_PeakToPeak~b4edcf3ccc.html">WaveformFeatures::PeakToPeak</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/WaveformFeatures_ZeroCrossings~1ed4609eed.html">WaveformFeatures::ZeroCrossings</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/WaveformFeatures_ZeroCrossingRate~d6d7eae32f.html">WaveformFeatures::ZeroCrossingRate</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/WaveformFeatures_DominantFrequency~f8c8fe4924.html">WaveformFeatures::DominantFrequency</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/WaveformFeatures_EnvelopePeaks~d4564d322c.html">WaveformFeatures::EnvelopePeaks</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CacheItem::CacheItem（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Caching.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Caching.html">Caching</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CacheItem::CacheItem</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Caching/MemoryCache.h</code> · 第 321 行 · 命名空间 <code>ASL::Caching</code></p>
+<h2>签名</h2>
+<pre><code>CacheItem(const String&amp; key, std::any value) : itemKey(key) , itemValue(std::move(value))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>CacheItem</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CacheItem</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>用于定位条目的键；比较规则由容器实现决定。</td></tr><tr><td><code>value</code></td><td><code>std::any</code></td><td>要写入、比较或匹配的值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Caching/MemoryCache.h&quot;
+
+ASL::Caching::CacheItem instance(ASL::String(&quot;value&quot;), std::any{});</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Caching/method/CacheItem_CacheItem~94f955c936.html">CacheItem::CacheItem</a> <span class="badge">方法</span></li><li><a href="../../Caching/method/CacheItem_CacheItem~693315d58c.html">CacheItem::CacheItem</a> <span class="badge">方法</span></li><li><a href="../../Caching/method/CacheItem_Key~2a1dbfba1b.html">CacheItem::Key</a> <span class="badge">方法</span></li><li><a href="../../Caching/method/CacheItem_SetKey~6529b22829.html">CacheItem::SetKey</a> <span class="badge">方法</span></li><li><a href="../../Caching/method/CacheItem_Value~5bf8bb36af.html">CacheItem::Value</a> <span class="badge">方法</span></li><li><a href="../../Caching/method/CacheItem_SetValue~6ba847cd89.html">CacheItem::SetValue</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

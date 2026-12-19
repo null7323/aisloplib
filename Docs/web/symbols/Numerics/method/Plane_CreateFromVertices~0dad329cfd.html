@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plane::CreateFromVertices（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Plane::CreateFromVertices</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Geometry.h</code> · 第 1587 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>static Plane CreateFromVertices(const Vector3&amp; point1, const Vector3&amp; point2, const Vector3&amp; point3) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>由三点构造平面（逆时针顺序决定法线方向）。退化情形：三点共线时叉积为零，归一化得到零法线，平面无效。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CreateFromVertices(...)</code> 直接调用，无需实例。 返回类型：<code>Plane</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>point1</code></td><td><code>const Vector3&amp;</code></td><td>参数 point1 的含义与约束见语义说明。</td></tr><tr><td><code>point2</code></td><td><code>const Vector3&amp;</code></td><td>参数 point2 的含义与约束见语义说明。</td></tr><tr><td><code>point3</code></td><td><code>const Vector3&amp;</code></td><td>参数 point3 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Plane</code></li>
+<li><strong>返回说明</strong>：返回 <code>Plane</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Geometry.h&quot;
+
+ASL::Numerics::Plane::CreateFromVertices({}, {}, {});</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>Plane</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/Plane_Normal~74c5a1a25e.html">Plane::Normal</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/Plane_Dot~9aa834ea2f.html">Plane::Dot</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Plane_Plane~6c2a611755.html">Plane::Plane</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Plane_Plane~4958bf9c88.html">Plane::Plane</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Plane_CreateFromVertices~0dad329cfd.html">Plane::CreateFromVertices</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Plane_Normalize~b1f3a2e68f.html">Plane::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Plane_Normalize~e1bd510771.html">Plane::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Plane_DotCoordinate~0ad34669cd.html">Plane::DotCoordinate</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Plane_DotNormal~bcadaf9636.html">Plane::DotNormal</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

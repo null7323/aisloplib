@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SharedPointer::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SharedPointer::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/Pointer.h</code> · 第 619 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>T* operator-&gt;() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>SharedPointer</code> 对象调用。 返回类型：<code>T* operator-&gt;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>T* operator-&gt;</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/Pointer.h&quot;
+
+using ExampleType = ASL::Memory::SharedPointer;
+ExampleType instance{};
+instance.operator();</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/alias/SharedPointer_ElementType~aea8764eb6.html">SharedPointer::ElementType</a> <span class="badge">别名</span></li><li><a href="../../Memory/method/SharedPointer_SharedPointer~800ce01513.html">SharedPointer::SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_SharedPointer~c1eb3ee28c.html">SharedPointer::SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_SharedPointer~a5f8d6a248.html">SharedPointer::SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_SharedPointer~c600f1a3e8.html">SharedPointer::SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_SharedPointer~5faa14ac78.html">SharedPointer::SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_SharedPointer~89656edb16.html">SharedPointer::SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_SharedPointer~a8e81db917.html">SharedPointer::SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_operator~3fc9410a70.html">SharedPointer::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_operator~f218678d1d.html">SharedPointer::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_-SharedPointer~2bb6aadbf0.html">SharedPointer::~SharedPointer</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_Reset~7ad770dcfb.html">SharedPointer::Reset</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_Reset~657ecac1cd.html">SharedPointer::Reset</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_Swap~51f26be8f3.html">SharedPointer::Swap</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_Get~7f80539b7c.html">SharedPointer::Get</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_operator~642bbdba7f.html">SharedPointer::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_operator~8356d63797.html">SharedPointer::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_bool~02b288e8bf.html">SharedPointer::bool</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_operator~6971472dd7.html">SharedPointer::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_operator~6eae0e8e8a.html">SharedPointer::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_ReferenceCount~a1174e22e3.html">SharedPointer::ReferenceCount</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/SharedPointer_IsUnique~30fcf54881.html">SharedPointer::IsUnique</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

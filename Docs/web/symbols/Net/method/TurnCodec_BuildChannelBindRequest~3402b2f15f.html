@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurnCodec::BuildChannelBindRequest（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TurnCodec::BuildChannelBindRequest</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/TurnMessage.h</code> · 第 284 行 · 命名空间 <code>ASL::Net</code></p>
+<h2>签名</h2>
+<pre><code>static bool BuildChannelBindRequest( const std::array&lt;UInt8, 12&gt;&amp; transactionId, UInt16 channel, const UInt8* peerAddress, bool ipv6, UInt16 peerPort, StunMessage&amp; message)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造 ChannelBind Request。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BuildChannelBindRequest(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>transactionId</code></td><td><code>const std::array&lt;UInt8, 12&gt;&amp;</code></td><td>参数 transactionId 的含义与约束见语义说明。</td></tr><tr><td><code>channel</code></td><td><code>UInt16</code></td><td>参数 channel 的含义与约束见语义说明。</td></tr><tr><td><code>peerAddress</code></td><td><code>const UInt8*</code></td><td>参数 peerAddress 的含义与约束见语义说明。</td></tr><tr><td><code>ipv6</code></td><td><code>bool</code></td><td>参数 ipv6 的含义与约束见语义说明。</td></tr><tr><td><code>peerPort</code></td><td><code>UInt16</code></td><td>参数 peerPort 的含义与约束见语义说明。</td></tr><tr><td><code>message</code></td><td><code>StunMessage&amp;</code></td><td>参数 message 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/TurnMessage.h&quot;
+
+ASL::StunMessage message{};
+ASL::Net::TurnCodec::BuildChannelBindRequest(1, 1, 1, true, 1, message);</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/field/TurnCodec_ChannelNumberType~9b37b3adf9.html">TurnCodec::ChannelNumberType</a> <span class="badge">字段</span></li><li><a href="../../Net/field/TurnCodec_LifetimeType~24651dcf4f.html">TurnCodec::LifetimeType</a> <span class="badge">字段</span></li><li><a href="../../Net/field/TurnCodec_XorPeerAddressType~8071fb2796.html">TurnCodec::XorPeerAddressType</a> <span class="badge">字段</span></li><li><a href="../../Net/field/TurnCodec_DataType~d32c324f32.html">TurnCodec::DataType</a> <span class="badge">字段</span></li><li><a href="../../Net/field/TurnCodec_XorRelayedAddressType~a2787f474f.html">TurnCodec::XorRelayedAddressType</a> <span class="badge">字段</span></li><li><a href="../../Net/field/TurnCodec_EvenPortType~8aec33edb0.html">TurnCodec::EvenPortType</a> <span class="badge">字段</span></li><li><a href="../../Net/field/TurnCodec_RequestedTransportType~782ba8dcb4.html">TurnCodec::RequestedTransportType</a> <span class="badge">字段</span></li><li><a href="../../Net/field/TurnCodec_RequestedAddressFamilyType~e05aaeef00.html">TurnCodec::RequestedAddressFamilyType</a> <span class="badge">字段</span></li><li><a href="../../Net/method/TurnCodec_TurnCodec~b0eca43526.html">TurnCodec::TurnCodec</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_IsValidChannel~2ed6a072d2.html">TurnCodec::IsValidChannel</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildRequestedTransport~cb3aa9869c.html">TurnCodec::BuildRequestedTransport</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_ParseRequestedTransport~4672e79f86.html">TurnCodec::ParseRequestedTransport</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildLifetime~745baece3b.html">TurnCodec::BuildLifetime</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_ParseLifetime~3ecb80713c.html">TurnCodec::ParseLifetime</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildChannelNumber~0d196c8110.html">TurnCodec::BuildChannelNumber</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_ParseChannelNumber~b57eb21d4a.html">TurnCodec::ParseChannelNumber</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildEvenPort~faca952739.html">TurnCodec::BuildEvenPort</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildRequestedAddressFamily~c23e0a2cfd.html">TurnCodec::BuildRequestedAddressFamily</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildXorPeerAddress~9ad5540240.html">TurnCodec::BuildXorPeerAddress</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_ParseXorPeerAddress~7107364bf2.html">TurnCodec::ParseXorPeerAddress</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildData~946324bfff.html">TurnCodec::BuildData</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildAllocateRequest~61067d268a.html">TurnCodec::BuildAllocateRequest</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildRefreshRequest~c3e4b833e6.html">TurnCodec::BuildRefreshRequest</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildSendIndication~6632b180da.html">TurnCodec::BuildSendIndication</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_BuildChannelBindRequest~3402b2f15f.html">TurnCodec::BuildChannelBindRequest</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_ParseDataIndication~9b820e0c37.html">TurnCodec::ParseDataIndication</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_EncodeChannelData~8bc6fbc365.html">TurnCodec::EncodeChannelData</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TurnCodec_DecodeChannelData~6a2f5c0b1f.html">TurnCodec::DecodeChannelData</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

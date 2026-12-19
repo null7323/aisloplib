@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulkanDevice::BackendName（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>VulkanDevice::BackendName</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Vulkan/VulkanBackend.h</code> · 第 1530 行 · 命名空间 <code>ASL::Graphics::Vulkan</code></p>
+<h2>签名</h2>
+<pre><code>const char* BackendName() const noexcept override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>BackendName</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>VulkanDevice</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Vulkan/VulkanBackend.h&quot;
+
+using ExampleType = ASL::Graphics::Vulkan::VulkanDevice;
+ExampleType instance{};
+instance.BackendName();</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/VulkanDevice_VulkanDevice~3708d60f67.html">VulkanDevice::VulkanDevice</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_-VulkanDevice~c938687449.html">VulkanDevice::~VulkanDevice</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_Info~7379e31172.html">VulkanDevice::Info</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_BackendName~e822eb4646.html">VulkanDevice::BackendName</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_Language~e8f75bda0e.html">VulkanDevice::Language</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_CreateBuffer~5b91ff38aa.html">VulkanDevice::CreateBuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_CreateTexture~acce4d580d.html">VulkanDevice::CreateTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_CreateShader~77c121ace3.html">VulkanDevice::CreateShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_CompileShader~9e84d244cf.html">VulkanDevice::CompileShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_CreatePipeline~94ed937ff9.html">VulkanDevice::CreatePipeline</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_CreateCommandList~4513b17fde.html">VulkanDevice::CreateCommandList</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_CreateSwapChain~6b7bc0f02b.html">VulkanDevice::CreateSwapChain</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_ReadTexture~e482e1c19a.html">VulkanDevice::ReadTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_WaitForIdle~371285b14b.html">VulkanDevice::WaitForIdle</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/VulkanDevice_NativeHandleDevice~6d0cf2db62.html">VulkanDevice::NativeHandleDevice</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

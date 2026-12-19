@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registry::ClickHandlers（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>Registry::ClickHandlers</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/GraphicsBinding.h</code> · 第 152 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;ScriptValue&gt; ClickHandlers</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>各句柄注册的闭包（下标与 Elements 对齐；空值表示未注册）。</p><h3>要点</h3><p>字段类型：<code>std::vector&lt;ScriptValue&gt; ClickHandlers</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/GraphicsBinding.h&quot;
+
+using ExampleType = ASL::Scripting::Registry;
+ExampleType value{};
+auto field = value.ClickHandlers;  // 字段类型：std::vector&lt;ScriptValue&gt; ClickHandlers</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/field/Registry_Roots~f327540489.html">Registry::Roots</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/Registry_ClickHandlers~f04511d8f8.html">Registry::ClickHandlers</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/Registry_ChangeHandlers~63dbe68991.html">Registry::ChangeHandlers</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/Registry_InputHandlers~d6ed654f15.html">Registry::InputHandlers</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/Registry_ClickBound~fdf8723cbe.html">Registry::ClickBound</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/Registry_ChangeBound~8161974052.html">Registry::ChangeBound</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/Registry_InputBound~69db285804.html">Registry::InputBound</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/Registry_PendingEvents~8143b4208d.html">Registry::PendingEvents</a> <span class="badge">字段</span></li><li><a href="../../Scripting/method/Registry_Add~12edd84fb6.html">Registry::Add</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Registry_RootIndexOf~ddee9d6a59.html">Registry::RootIndexOf</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Registry_Get~44314981f4.html">Registry::Get</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Registry_Clear~e7a41cd268.html">Registry::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

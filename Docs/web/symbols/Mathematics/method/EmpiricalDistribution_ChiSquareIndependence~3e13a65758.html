@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmpiricalDistribution::ChiSquareIndependence（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EmpiricalDistribution::ChiSquareIndependence</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/EmpiricalDistribution.h</code> · 第 425 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static ContingencyResult ChiSquareIndependence( const Collections::List&lt;SizeType&gt;&amp; table, SizeType rows, SizeType columns)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对列联表做 Pearson 卡方独立性检验。</p><h3>补充说明</h3><p>期望频数 E_ij = (row_i 的和 · column_j 的和) / 总数。 p 值用已有的 StatisticalInference::ChiSquarePValue，不重复实现。 明确不做 Yates 连续性校正（2×2 场合常用）：校正会改变统计量， 混在一起会让调用方无法判断拿到的是哪一个。需要校正请自行算 Σ(|O−E|−0.5)²/E 后调用 ChiSquarePValue。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ChiSquareIndependence(...)</code> 直接调用，无需实例。 返回类型：<code>ContingencyResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>const Collections::List&lt;SizeType&gt;&amp;</code></td><td>按行优先展开的观测频数，长度须为 rows×columns。</td></tr><tr><td><code>rows</code></td><td><code>SizeType</code></td><td>行数。</td></tr><tr><td><code>columns</code></td><td><code>SizeType</code></td><td>列数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ContingencyResult</code></li>
+<li><strong>返回说明</strong>：卡方、自由度、p 值与 Cramér&#x27;s V；退化输入时 Success=false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/EmpiricalDistribution.h&quot;
+
+ASL::EmpiricalDistribution::ChiSquareIndependence(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>卡方、自由度、p 值与 Cramér&#x27;s V；退化输入时 Success=false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/EmpiricalDistribution_EmpiricalDistribution~8d65c685de.html">EmpiricalDistribution::EmpiricalDistribution</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_EmpiricalDistribution~c1d6ec62b2.html">EmpiricalDistribution::EmpiricalDistribution</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Fit~84ee37a465.html">EmpiricalDistribution::Fit</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Count~8513246f4b.html">EmpiricalDistribution::Count</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_DroppedCount~c6edcda79f.html">EmpiricalDistribution::DroppedCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_IsFitted~ba5bde6bb1.html">EmpiricalDistribution::IsFitted</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_LastError~6a2ef2cc87.html">EmpiricalDistribution::LastError</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Cdf~be2b34b5a7.html">EmpiricalDistribution::Cdf</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Quantile~2da400af7c.html">EmpiricalDistribution::Quantile</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Minimum~1d3a165ce9.html">EmpiricalDistribution::Minimum</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Maximum~3bdeb1d2ec.html">EmpiricalDistribution::Maximum</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Mean~be8c703e76.html">EmpiricalDistribution::Mean</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_SortedAt~4fc90a1bda.html">EmpiricalDistribution::SortedAt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_ComputeHistogram~b976eb2faf.html">EmpiricalDistribution::ComputeHistogram</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_ComputeHistogram2D~beecd219c8.html">EmpiricalDistribution::ComputeHistogram2D</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_ChiSquareIndependence~3e13a65758.html">EmpiricalDistribution::ChiSquareIndependence</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_Marginals~c29889a299.html">EmpiricalDistribution::Marginals</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/EmpiricalDistribution_KolmogorovSmirnovDistance~6b82f06052.html">EmpiricalDistribution::KolmogorovSmirnovDistance</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

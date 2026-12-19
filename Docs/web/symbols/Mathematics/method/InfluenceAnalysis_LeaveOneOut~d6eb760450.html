@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfluenceAnalysis::LeaveOneOut（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>InfluenceAnalysis::LeaveOneOut</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/RobustStatistics.h</code> · 第 1222 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static InfluenceResult LeaveOneOut(const Collections::List&lt;Float64&gt;&amp; values)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>逐点删除（leave-one-out）影响：对每个下标 i，删掉第 i 个观测后 重算**均值**与**中位数**，同时给出各自的最大偏移。 Values[i] 与 MedianValues[i] 都是&quot;删掉原始下标 i 之后&quot;的估计； MaxInfluence = max_i |Values[i] − 全样本均值|， MedianMaxInfluence = max_i |MedianValues[i] − 全样本中位数|。 这两个数就是经验影响函数：均值的最大偏移可以做到 O(|x|)（单个 观测无界），中位数的最大偏移最多是半个样本跨度（有界）。 复杂度 O(n²)（每次删除都重新取中位数，nth_element）。 值为 NaN/Inf 的观测不参与计算，对应的 Values 项为 NaN。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::LeaveOneOut(...)</code> 直接调用，无需实例。 返回类型：<code>InfluenceResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>values</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>样本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>InfluenceResult</code></li>
+<li><strong>返回说明</strong>：逐点删除结果；空样本时各 List 为空、偏移为 0、均值/中位数为 NaN。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/RobustStatistics.h&quot;
+
+ASL::Mathematics::InfluenceAnalysis::LeaveOneOut(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>逐点删除结果；空样本时各 List 为空、偏移为 0、均值/中位数为 NaN。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/InfluenceAnalysis_LeaveOneOut~d6eb760450.html">InfluenceAnalysis::LeaveOneOut</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/type/InfluenceAnalysis_BreakdownEstimator~97b2b88759.html">InfluenceAnalysis::BreakdownEstimator</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/enumvalue/InfluenceAnalysis_Mean~f6f2394b4f.html">InfluenceAnalysis::Mean</a> <span class="badge">枚举值</span></li><li><a href="../../Mathematics/enumvalue/InfluenceAnalysis_Median~86757aa880.html">InfluenceAnalysis::Median</a> <span class="badge">枚举值</span></li><li><a href="../../Mathematics/enumvalue/InfluenceAnalysis_Huber~25252cdffe.html">InfluenceAnalysis::Huber</a> <span class="badge">枚举值</span></li><li><a href="../../Mathematics/enumvalue/InfluenceAnalysis_Tukey~91f85dbe4f.html">InfluenceAnalysis::Tukey</a> <span class="badge">枚举值</span></li><li><a href="../../Mathematics/enumvalue/InfluenceAnalysis_HuberProposal2~7fbeb2c86a.html">InfluenceAnalysis::HuberProposal2</a> <span class="badge">枚举值</span></li><li><a href="../../Mathematics/method/InfluenceAnalysis_BreakdownPoint~b93953efd8.html">InfluenceAnalysis::BreakdownPoint</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/InfluenceAnalysis_BreakdownPoint~4bf476d0b8.html">InfluenceAnalysis::BreakdownPoint</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/InfluenceAnalysis_ContaminationDisplacement~6a152fecc2.html">InfluenceAnalysis::ContaminationDisplacement</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

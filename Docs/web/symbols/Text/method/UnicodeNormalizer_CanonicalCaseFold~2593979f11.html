@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnicodeNormalizer::CanonicalCaseFold（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>UnicodeNormalizer::CanonicalCaseFold</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/Normalization.h</code> · 第 2591 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static String CanonicalCaseFold(StringView utf8)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>规范化感知的简单大小写折叠，可用于大小写不敏感的去重与搜索。</p><h3>补充说明</h3><p>流程是&quot;规范分解 → 逐码点简单折叠 → 规范重排 → 规范组合&quot;，所以同一个 字符的 NFD 写法与 NFC 写法折叠结果相同——这正是普通 Rune::ToLowerInvariant 做不到的。 这里用的是 CaseFolding.txt 的**简单**折叠，只做 1 对 1 映射：Unicode 有 104 个码点的**完整**折叠是 1 对多（U+00DF ß、U+0130 İ、U+0149、 U+01F0、U+0390、U+03B0、U+0587、U+1E96..U+1E9A、U+1F50 等希腊语 组合、U+1FB2..U+1FFC、U+FB00..U+FB06 与 U+FB13..U+FB17 连字）， 这些在本函数里保持原样，因此 &quot;STRASSE&quot; 与 &quot;straße&quot; **不会**折叠成同一串。 需要完整折叠请先用 NFKC 展开连字，再对 ß、İ 之类做业务层等价替换。 唯一的 1 对多例外是 U+1E9E（大写 ẞ）：按其 CaseFolding.txt 的 S 状态 折成 U+00DF。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CanonicalCaseFold(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>utf8</code></td><td><code>StringView</code></td><td>输入文本，UTF-8 字节串。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：折叠后的 UTF-8 文本；规范等价且仅大小写不同的文本会得到同一结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/Normalization.h&quot;
+
+ASL::Text::UnicodeNormalizer::CanonicalCaseFold(ASL::StringView(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>折叠后的 UTF-8 文本；规范等价且仅大小写不同的文本会得到同一结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/method/UnicodeNormalizer_Normalize~a7108387ea.html">UnicodeNormalizer::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Text/method/UnicodeNormalizer_TryNormalize~e8f670aa08.html">UnicodeNormalizer::TryNormalize</a> <span class="badge">方法</span></li><li><a href="../../Text/method/UnicodeNormalizer_IsNormalized~eb9e678647.html">UnicodeNormalizer::IsNormalized</a> <span class="badge">方法</span></li><li><a href="../../Text/method/UnicodeNormalizer_CanonicalCaseFold~2593979f11.html">UnicodeNormalizer::CanonicalCaseFold</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

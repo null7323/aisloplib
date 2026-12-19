@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPieceTokenizer::Encode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-MachineLearning.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-MachineLearning.html">MachineLearning</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WordPieceTokenizer::Encode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/MachineLearning/WordPieceTokenizer.h</code> · 第 55 行 · 命名空间 <code>ASL::MachineLearning</code></p>
+<h2>签名</h2>
+<pre><code>static bool Encode(U8StringView word, const Collections::Dictionary&lt;U8String, UInt32&gt;&amp; vocabulary, Collections::List&lt;UInt32&gt;&amp; ids) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>贪心最长匹配编码。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Encode(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>U8StringView</code></td><td>参数 word 的含义与约束见语义说明。</td></tr><tr><td><code>vocabulary</code></td><td><code>const Collections::Dictionary&lt;U8String, UInt32&gt;&amp;</code></td><td>参数 vocabulary 的含义与约束见语义说明。</td></tr><tr><td><code>ids</code></td><td><code>Collections::List&lt;UInt32&gt;&amp;</code></td><td>参数 ids 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/MachineLearning/WordPieceTokenizer.h&quot;
+
+// 准备 ids（类型 Collections::List&lt;UInt32&gt;&amp;）
+ASL::MachineLearning::WordPieceTokenizer::Encode(ASL::StringView(&quot;value&quot;), ASL::String(&quot;value&quot;), ids);</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../MachineLearning/field/WordPieceTokenizer_UnknownId~7803fcf105.html">WordPieceTokenizer::UnknownId</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/method/WordPieceTokenizer_WordPieceTokenizer~e9315d8844.html">WordPieceTokenizer::WordPieceTokenizer</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/WordPieceTokenizer_BuildVocabulary~8b6c6feb15.html">WordPieceTokenizer::BuildVocabulary</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/WordPieceTokenizer_Encode~dd1817682e.html">WordPieceTokenizer::Encode</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/WordPieceTokenizer_Decode~934d5bae34.html">WordPieceTokenizer::Decode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

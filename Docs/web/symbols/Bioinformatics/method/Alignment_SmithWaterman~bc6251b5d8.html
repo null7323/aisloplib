@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment::SmithWaterman（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Bioinformatics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Bioinformatics.html">Bioinformatics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Alignment::SmithWaterman</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Bioinformatics/Alignment.h</code> · 第 130 行 · 命名空间 <code>ASL::Bioinformatics</code></p>
+<h2>签名</h2>
+<pre><code>static AlignmentResult SmithWaterman( const StringView&amp; first, const StringView&amp; second, Int32 matchScore = 2, Int32 mismatchScore = -1, Int32 gapScore = -2)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Smith-Waterman 局部比对。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SmithWaterman(...)</code> 直接调用，无需实例。 返回类型：<code>AlignmentResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>first</code></td><td><code>const StringView&amp;</code></td><td>序列 A。</td></tr><tr><td><code>second</code></td><td><code>const StringView&amp;</code></td><td>序列 B。</td></tr><tr><td><code>matchScore</code></td><td><code>Int32</code></td><td>匹配得分。（默认 <code>2</code>）</td></tr><tr><td><code>mismatchScore</code></td><td><code>Int32</code></td><td>错配得分。（默认 <code>-1</code>）</td></tr><tr><td><code>gapScore</code></td><td><code>Int32</code></td><td>空位得分（通常为负）。（默认 <code>-2</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>AlignmentResult</code></li>
+<li><strong>返回说明</strong>：得分最高的局部比对；全为负分时返回空比对。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Bioinformatics/Alignment.h&quot;
+
+ASL::Bioinformatics::Alignment::SmithWaterman(ASL::StringView(&quot;value&quot;), ASL::StringView(&quot;value&quot;), 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>得分最高的局部比对；全为负分时返回空比对。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Bioinformatics/method/Alignment_Alignment~a376aed5a2.html">Alignment::Alignment</a> <span class="badge">方法</span></li><li><a href="../../Bioinformatics/method/Alignment_NeedlemanWunsch~e582aa5052.html">Alignment::NeedlemanWunsch</a> <span class="badge">方法</span></li><li><a href="../../Bioinformatics/method/Alignment_SmithWaterman~bc6251b5d8.html">Alignment::SmithWaterman</a> <span class="badge">方法</span></li><li><a href="../../Bioinformatics/method/Alignment_EditDistance~6222f6d83b.html">Alignment::EditDistance</a> <span class="badge">方法</span></li><li><a href="../../Bioinformatics/method/Alignment_Identity~8f61a4e5ae.html">Alignment::Identity</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

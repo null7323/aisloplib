@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZScoreAnomalyDetector（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-MachineLearning.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-MachineLearning.html">MachineLearning</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>ZScoreAnomalyDetector</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/MachineLearning/AnomalyDetection.h</code> · 第 73 行 · 命名空间 <code>ASL::MachineLearning</code></p>
+<h2>签名</h2>
+<pre><code>class ZScoreAnomalyDetector final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>逐特征 z-score 异常检测器。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/MachineLearning/AnomalyDetection.h</code> 第 73 行。 成员规模：当前头文件内该作用域共收录 127 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/MachineLearning/AnomalyDetection.h&quot;
+
+// 类型：逐特征 z-score 异常检测器。
+using ExampleType = ASL::MachineLearning::ZScoreAnomalyDetector;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../MachineLearning/method/SquaredDistance~a954608274.html">SquaredDistance</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/RequireRow~00866ae89a.html">RequireRow</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/type/ZScoreOptions~99eb3e5a75.html">ZScoreOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/ZScoreAnomalyDetector~a07829376f.html">ZScoreAnomalyDetector</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/LofOptions~2d40e4bb63.html">LofOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/LocalOutlierFactor~ba14528424.html">LocalOutlierFactor</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/IsolationForestOptions~dae41c30e7.html">IsolationForestOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/IsolationForest~2ea922a33f.html">IsolationForest</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/Attention~0ab25fa888.html">Attention</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/BanditPolicy~7eca75067d.html">BanditPolicy</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/enumvalue/EpsilonGreedy~df40dda314.html">EpsilonGreedy</a> <span class="badge">枚举值</span></li><li><a href="../../MachineLearning/enumvalue/Ucb1~5ef1078bcd.html">Ucb1</a> <span class="badge">枚举值</span></li><li><a href="../../MachineLearning/enumvalue/ThompsonSampling~aa9e87d3dd.html">ThompsonSampling</a> <span class="badge">枚举值</span></li><li><a href="../../MachineLearning/type/BanditOptions~c742c72cd1.html">BanditOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/BanditArmStatistics~144db630cc.html">BanditArmStatistics</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/MultiArmedBandit~d5a40f4810.html">MultiArmedBandit</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/BytePairEncoder~a17bd05c0c.html">BytePairEncoder</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/KNearestNeighborsModel~9d37e7369c.html">KNearestNeighborsModel</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/GaussianNaiveBayesModel~7baf04b453.html">GaussianNaiveBayesModel</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/DecisionTreeOptions~ec1a636294.html">DecisionTreeOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/DecisionTreeClassifier~72780c612d.html">DecisionTreeClassifier</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/KMeansOptions~7786f5ca26.html">KMeansOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/KMeansModel~f02a0d0e11.html">KMeansModel</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/DbScanOptions~75f05f6346.html">DbScanOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/DbScanModel~8b5cfad6e6.html">DbScanModel</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/PcaModel~7771caf5cb.html">PcaModel</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/method/UniqueSorted~3b68b9f6e6.html">UniqueSorted</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/Project~a96b70ba39.html">Project</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/MakeBag~eee0206bf3.html">MakeBag</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/MajorityVote~f97f45e893.html">MajorityVote</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/type/RandomForestOptions~7efb251154.html">RandomForestOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/RandomForestClassifier~60b9ce8c4a.html">RandomForestClassifier</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/AdaBoostOptions~e155189e67.html">AdaBoostOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/AdaBoostClassifier~81096f201b.html">AdaBoostClassifier</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/GradientBoostingOptions~e7ee185d53.html">GradientBoostingOptions</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/type/GradientBoostingRegressor~eaa6ebaa1e.html">GradientBoostingRegressor</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/method/Project~0a52d4d75e.html">Project</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/ProjectData~0a3102ed1e.html">ProjectData</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TopK~1d541ac3b9.html">TopK</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/RequireRow~b15b133943.html">RequireRow</a> <span class="badge">方法</span></li><li class="muted">… 另有 87 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

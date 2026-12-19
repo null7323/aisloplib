@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitCast::sizeof（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BitCast::sizeof</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/BitCast.h</code> · 第 87 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>static std::array&lt;Byte, sizeof(T)&gt; ToBytes(const T&amp; value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把对象的完整对象表示导出为字节数组（宿主字节序）。</p><h3>补充说明</h3><p>用 memcpy 而非 reinterpret_cast：虽然通过字符类型（Byte）访问对象是别名规则 允许的特例，但强转指针的对齐与对象表示边界仍需谨慎；memcpy 是标准明确安全的 复制路径，不做字节交换，也不产生未对齐访问。 字节序：导出的是宿主字节序（native endian），小端机上低位字节在前； 若要跨平台 / 网络传输，请自行使用 Endianness 做字节序转换。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::sizeof(...)</code> 直接调用，无需实例。 返回类型：<code>std::array&lt;Byte,</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>T</code></td><td><code>auto</code></td><td>参数 T 的含义与约束见语义说明。</td></tr><tr><td><code>value</code></td><td>—</td><td>源对象。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::array&lt;Byte,</code></li>
+<li><strong>返回说明</strong>：长度恰为 sizeof(T) 的字节数组，逐字节对应 value 的对象表示。</li>
+<li><code>T</code>：必须是 trivially copyable。</li></ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/BitCast.h&quot;
+
+ASL::Memory::BitCast::sizeof({});</code></pre>
+<h2>预期结果</h2>
+<p>长度恰为 sizeof(T) 的字节数组，逐字节对应 value 的对象表示。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/method/BitCast_From~9bdedae298.html">BitCast::From</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BitCast_sizeof~18e6933e06.html">BitCast::sizeof</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BitCast_TryFromBytes~bb522aa52f.html">BitCast::TryFromBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BitCast_FloatToBits~36f0b65e16.html">BitCast::FloatToBits</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BitCast_BitsToFloat~f6215347ec.html">BitCast::BitsToFloat</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BitCast_DoubleToBits~4f6ee70363.html">BitCast::DoubleToBits</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BitCast_BitsToDouble~dea1857fc9.html">BitCast::BitsToDouble</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

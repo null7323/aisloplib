@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoryMappedViewStream::Write（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MemoryMappedViewStream::Write</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/MemoryMappedFiles/MemoryMappedFile.h</code> · 第 499 行 · 命名空间 <code>ASL::IO::MemoryMappedFiles</code></p>
+<h2>签名</h2>
+<pre><code>Int64 Write(const void* buffer, SizeType length) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>执行 <code>Write</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MemoryMappedViewStream</code> 实例。 返回类型：<code>Int64</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>buffer</code></td><td><code>const void*</code></td><td>目标缓冲区。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>长度（元素个数或字节数）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int64</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/MemoryMappedFiles/MemoryMappedFile.h&quot;
+
+using ExampleType = ASL::IO::MemoryMappedFiles::MemoryMappedViewStream;
+ExampleType instance{};
+instance.Write(nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/MemoryMappedViewStream_MemoryMappedViewStream~f430ed8e58.html">MemoryMappedViewStream::MemoryMappedViewStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_MemoryMappedViewStream~7a2904f676.html">MemoryMappedViewStream::MemoryMappedViewStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_MemoryMappedViewStream~36fe246c39.html">MemoryMappedViewStream::MemoryMappedViewStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_operator~5f36f9ab35.html">MemoryMappedViewStream::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_MemoryMappedViewStream~15eab13251.html">MemoryMappedViewStream::MemoryMappedViewStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_operator~7f04c3428b.html">MemoryMappedViewStream::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_CanRead~4fc17453ca.html">MemoryMappedViewStream::CanRead</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_CanWrite~30e14d1567.html">MemoryMappedViewStream::CanWrite</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_CanSeek~de6349f374.html">MemoryMappedViewStream::CanSeek</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_Position~be5a63abe3.html">MemoryMappedViewStream::Position</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_SetPosition~631c7dffe5.html">MemoryMappedViewStream::SetPosition</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_Length~abf14fbdb3.html">MemoryMappedViewStream::Length</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_Read~40de7971bc.html">MemoryMappedViewStream::Read</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_Write~e0db8cc2f8.html">MemoryMappedViewStream::Write</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_Flush~93ec9b5fc6.html">MemoryMappedViewStream::Flush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_Seek~e7c008dc75.html">MemoryMappedViewStream::Seek</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryMappedViewStream_View~edd5708a0e.html">MemoryMappedViewStream::View</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

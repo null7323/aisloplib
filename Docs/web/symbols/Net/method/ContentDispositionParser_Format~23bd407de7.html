@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContentDispositionParser::Format（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ContentDispositionParser::Format</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/ContentDisposition.h</code> · 第 115 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>static String Format(const ContentDisposition&amp; disposition)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>生成 Content-Disposition 头值。</p><h3>补充说明</h3><p>文件名只含可打印 ASCII 且不含 <code>&quot;</code> / <code>\</code> 时输出 <code>filename=&quot;x&quot;</code>；否则输出 ASCII fallback（非 ASCII 码点替换为 <code>_</code>）加 <code>filename*=UTF-8&#x27;&#x27;...</code> 双参数，确保两端都能取到名字。 生成的串可直接被 <code>TryParse</code> 还原。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Format(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>disposition</code></td><td><code>const ContentDisposition&amp;</code></td><td>待序列化的数据。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：头值文本（不含头名与冒号）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/ContentDisposition.h&quot;
+
+ASL::Net::Http::ContentDispositionParser::Format({});</code></pre>
+<h2>预期结果</h2>
+<p>头值文本（不含头名与冒号）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/ContentDispositionParser_TryParse~92857359d7.html">ContentDispositionParser::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ContentDispositionParser_Format~23bd407de7.html">ContentDispositionParser::Format</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ContentDispositionParser_TryDecodeExtendedValue~73082bcf3b.html">ContentDispositionParser::TryDecodeExtendedValue</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

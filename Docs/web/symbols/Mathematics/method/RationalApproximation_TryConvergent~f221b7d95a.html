@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RationalApproximation::TryConvergent（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RationalApproximation::TryConvergent</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/RationalApproximation.h</code> · 第 266 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryConvergent(Float64 value, SizeType index, Fraction&amp; result)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取第 <code>index</code> 个渐近分数（index 从 0 开始，第 0 个是 a0/1）。</p><h3>补充说明</h3><p>与 Expand 使用同一套展开规则，因此 index 超过实际项数（例如 有理数的有限展开）时返回 false。递推 p_i = a_i*p_{i-1} + p_{i-2} 由 TAOCP 4.5.3 式 (3) 给出；中间量一旦超出 Int64 立即返回 false， 不做饱和处理——饱和出来的分子分母不再是最佳逼近。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryConvergent(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Float64</code></td><td>有限实数。</td></tr><tr><td><code>index</code></td><td><code>SizeType</code></td><td>渐近分数序号，从 0 开始。</td></tr><tr><td><code>result</code></td><td><code>Fraction&amp;</code></td><td>输出；仅在返回 true 时有效。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：该序号存在且未溢出时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/RationalApproximation.h&quot;
+
+ASL::Fraction result{};
+ASL::Mathematics::RationalApproximation::TryConvergent(1.0, 1, result);</code></pre>
+<h2>预期结果</h2>
+<p>该序号存在且未溢出时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/type/RationalApproximation_Fraction~2f6f9ff902.html">RationalApproximation::Fraction</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/RationalApproximation_Expand~da535efaa7.html">RationalApproximation::Expand</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TryConvergent~f221b7d95a.html">RationalApproximation::TryConvergent</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TryBestApproximation~4544dbccf2.html">RationalApproximation::TryBestApproximation</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TrySternBrocot~b901826ce2.html">RationalApproximation::TrySternBrocot</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

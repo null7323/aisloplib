@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnumerableExtensions::SelectMany（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Linq.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Linq.html">Linq</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EnumerableExtensions::SelectMany</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Linq/EnumerableExtensions.h</code> · 第 204 行 · 命名空间 <code>ASL::Linq</code></p>
+<h2>签名</h2>
+<pre><code>static auto SelectMany(const TContainer&amp; source, Selector selector)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>SelectMany</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SelectMany(...)</code> 直接调用，无需实例。 返回类型：<code>auto</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>source</code></td><td><code>const TContainer&amp;</code></td><td>源对象或源数据。</td></tr><tr><td><code>selector</code></td><td><code>Selector</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>auto</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Linq/EnumerableExtensions.h&quot;
+
+ASL::Linq::EnumerableExtensions::SelectMany({}, Selector{});</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Linq/method/EnumerableExtensions_GroupBy~815fac063f.html">EnumerableExtensions::GroupBy</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_GroupBy~1d465c9fc9.html">EnumerableExtensions::GroupBy</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_ToDictionary~b437b9aed7.html">EnumerableExtensions::ToDictionary</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_ToDictionary~d2507d5cb6.html">EnumerableExtensions::ToDictionary</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_SelectMany~8edd3db8c0.html">EnumerableExtensions::SelectMany</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_Join~87b15b58fa.html">EnumerableExtensions::Join</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_Zip~1910a5b0ce.html">EnumerableExtensions::Zip</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_Chunk~77d96f72cb.html">EnumerableExtensions::Chunk</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_TakeLast~6f1e6206ab.html">EnumerableExtensions::TakeLast</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_SkipLast~d1e27ad8da.html">EnumerableExtensions::SkipLast</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_DefaultIfEmpty~76697a7044.html">EnumerableExtensions::DefaultIfEmpty</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_Single~93b35f6f12.html">EnumerableExtensions::Single</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_SingleOrDefault~21065705f4.html">EnumerableExtensions::SingleOrDefault</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_ElementAt~408a1f74f2.html">EnumerableExtensions::ElementAt</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_ElementAtOrDefault~2e90dff4a0.html">EnumerableExtensions::ElementAtOrDefault</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_Index~36d9697498.html">EnumerableExtensions::Index</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_SequenceEqual~2ba528e499.html">EnumerableExtensions::SequenceEqual</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_DistinctBy~b319006495.html">EnumerableExtensions::DistinctBy</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_CountBy~6a06bb7f0d.html">EnumerableExtensions::CountBy</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_AggregateBy~279df00669.html">EnumerableExtensions::AggregateBy</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_Range~b5a957f58f.html">EnumerableExtensions::Range</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/EnumerableExtensions_Repeat~a323402414.html">EnumerableExtensions::Repeat</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

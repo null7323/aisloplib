@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiddenMarkovModel::Decode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HiddenMarkovModel::Decode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/HiddenMarkovModel.h</code> · 第 409 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>ViterbiResult Decode(const Collections::List&lt;UInt32&gt;&amp; observations) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Viterbi 解码：求最可能的状态路径及其 log 概率。</p><h3>补充说明</h3><p>δ_t(j) = max_i [ δ_{t-1}(i) + log A[i][j] ] + log B[j][o_t]， ψ_t(j) = argmax_i [ δ_{t-1}(i) + log A[i][j] ]。 用 max 而非 logsumexp 是 Viterbi 与前向算法的唯一结构差别 （Rabiner 1989, Problem 2）；log 单调保证 argmax 与线性空间一致。 全程为加法，-∞ 参与加法仍为 -∞，故不可能路径被自然淘汰。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HiddenMarkovModel</code> 实例。 返回类型：<code>ViterbiResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>observations</code></td><td><code>const Collections::List&lt;UInt32&gt;&amp;</code></td><td>观测序列。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ViterbiResult</code></li>
+<li><strong>返回说明</strong>：最可能路径与 log 概率；空序列返回空路径与 0；失败返回空路径与 -∞。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/HiddenMarkovModel.h&quot;
+
+using ExampleType = ASL::Mathematics::HiddenMarkovModel;
+ExampleType instance{};
+instance.Decode(1);</code></pre>
+<h2>预期结果</h2>
+<p>最可能路径与 log 概率；空序列返回空路径与 0；失败返回空路径与 -∞。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/type/HiddenMarkovModel_ViterbiResult~2a40ab29b0.html">HiddenMarkovModel::ViterbiResult</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/HiddenMarkovModel_InferenceResult~92149a2218.html">HiddenMarkovModel::InferenceResult</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/HiddenMarkovModel_HiddenMarkovModel~e6bd3c0bbc.html">HiddenMarkovModel::HiddenMarkovModel</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/HiddenMarkovModel_Decode~a0a764e0f5.html">HiddenMarkovModel::Decode</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/HiddenMarkovModel_Infer~6004bddb55.html">HiddenMarkovModel::Infer</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/HiddenMarkovModel_TrainOneStep~ca35411ace.html">HiddenMarkovModel::TrainOneStep</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/HiddenMarkovModel_StateCount~97c9fb60b8.html">HiddenMarkovModel::StateCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/HiddenMarkovModel_SymbolCount~f38ca25902.html">HiddenMarkovModel::SymbolCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

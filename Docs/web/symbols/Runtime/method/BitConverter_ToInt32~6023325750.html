@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitConverter::ToInt32（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BitConverter::ToInt32</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/Convert.h</code> · 第 100 行 · 命名空间 <code>ASL::Runtime</code></p>
+<h2>签名</h2>
+<pre><code>static Int32 ToInt32(const Byte* bytes, SizeType length, SizeType startIndex = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>ToInt32</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ToInt32(...)</code> 直接调用，无需实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>bytes</code></td><td><code>const Byte*</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>长度（元素个数或字节数）。</td></tr><tr><td><code>startIndex</code></td><td><code>SizeType</code></td><td>起始位置（从 0 开始）。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：返回格式化后的文本；失败或对象为空时返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/Convert.h&quot;
+
+ASL::Runtime::BitConverter::ToInt32(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回格式化后的文本；失败或对象为空时返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/method/BitConverter_BitConverter~6d40c91bd4.html">BitConverter::BitConverter</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_IsLittleEndian~1f40817597.html">BitConverter::IsLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_GetBytes~fdece9915b.html">BitConverter::GetBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToValue~f89741382e.html">BitConverter::ToValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToInt16~6431a11de5.html">BitConverter::ToInt16</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToInt32~6023325750.html">BitConverter::ToInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToInt64~6edfd2fdac.html">BitConverter::ToInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToUInt32~d91fb8382a.html">BitConverter::ToUInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToUInt64~f5a9a4c14a.html">BitConverter::ToUInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToDouble~11bb05ef2b.html">BitConverter::ToDouble</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_DoubleToInt64Bits~1de15158b7.html">BitConverter::DoubleToInt64Bits</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_Int64BitsToDouble~50960f6f6c.html">BitConverter::Int64BitsToDouble</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/BitConverter_ToString~ad8585afde.html">BitConverter::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

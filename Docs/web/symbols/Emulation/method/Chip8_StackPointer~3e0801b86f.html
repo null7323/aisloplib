@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip8::StackPointer（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Chip8::StackPointer</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/Chip8.h</code> · 第 376 行 · 命名空间 <code>ASL::Emulation</code></p>
+<h2>签名</h2>
+<pre><code>UInt8 StackPointer() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>栈指针（已压入项数）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Chip8</code> 实例。 返回类型：<code>UInt8</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt8</code></li>
+<li><strong>返回说明</strong>：0..16。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/Chip8.h&quot;
+
+using ExampleType = ASL::Emulation::Chip8;
+ExampleType instance{};
+instance.StackPointer();</code></pre>
+<h2>预期结果</h2>
+<p>0..16。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/field/Chip8_MemorySize~fc0a1b30ce.html">Chip8::MemorySize</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Chip8_DisplayWidth~9777e0e73f.html">Chip8::DisplayWidth</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Chip8_DisplayHeight~f60e553e54.html">Chip8::DisplayHeight</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Chip8_RegisterCount~ac068c4ac4.html">Chip8::RegisterCount</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Chip8_StackDepth~8d8aed6fe3.html">Chip8::StackDepth</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Chip8_ProgramStart~5320fba937.html">Chip8::ProgramStart</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Chip8_FontAddress~68defa7859.html">Chip8::FontAddress</a> <span class="badge">字段</span></li><li><a href="../../Emulation/method/Chip8_Chip8~8e76315214.html">Chip8::Chip8</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_Reset~c3f73a85eb.html">Chip8::Reset</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_LoadProgram~fdf59492ea.html">Chip8::LoadProgram</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_LoadProgram~87fb0e6adf.html">Chip8::LoadProgram</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_Step~bc35a25fd4.html">Chip8::Step</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_TickTimers~0701924fbd.html">Chip8::TickTimers</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_SetKey~3784ec0caa.html">Chip8::SetKey</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_ClearDisplay~5a85914708.html">Chip8::ClearDisplay</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_Register~cbbcd6ab4b.html">Chip8::Register</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_ReadMemory~baafb69551.html">Chip8::ReadMemory</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_Index~5135a24baa.html">Chip8::Index</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_ProgramCounter~410e07c354.html">Chip8::ProgramCounter</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_StackPointer~3e0801b86f.html">Chip8::StackPointer</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_DelayTimer~1e2d2c7fbd.html">Chip8::DelayTimer</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_SoundTimer~128897c87a.html">Chip8::SoundTimer</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_SoundActive~99ca0e2150.html">Chip8::SoundActive</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_IsWaitingForKey~ce1cb39984.html">Chip8::IsWaitingForKey</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_Pixel~107142ec9c.html">Chip8::Pixel</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_Key~cc2c6385ef.html">Chip8::Key</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Chip8_SetRandomSeed~de5d124f6c.html">Chip8::SetRandomSeed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

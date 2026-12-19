@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventBus::SubscriberCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Utility.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Utility.html">Utility</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EventBus::SubscriberCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Utility/Signal.h</code> · 第 344 行 · 命名空间 <code>ASL::Utility</code></p>
+<h2>签名</h2>
+<pre><code>SizeType SubscriberCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>活跃订阅数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EventBus</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Utility/Signal.h&quot;
+
+using ExampleType = ASL::Utility::EventBus;
+ExampleType instance{};
+instance.SubscriberCount();</code></pre>
+<h2>预期结果</h2>
+<p>数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Utility/method/EventBus_EventBus~c7101471a5.html">EventBus::EventBus</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/EventBus_EventBus~c13e0b05ed.html">EventBus::EventBus</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/EventBus_operator~ce54c8e0fe.html">EventBus::operator</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/EventBus_Subscribe~e3d5457bf8.html">EventBus::Subscribe</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/EventBus_Unsubscribe~a2738fc8af.html">EventBus::Unsubscribe</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/EventBus_Publish~3cb20554e6.html">EventBus::Publish</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/EventBus_SubscriberCount~cf595a51da.html">EventBus::SubscriberCount</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/EventBus_Clear~5fb91821ad.html">EventBus::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

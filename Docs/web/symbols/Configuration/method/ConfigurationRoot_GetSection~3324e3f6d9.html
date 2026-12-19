@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfigurationRoot::GetSection（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Configuration.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Configuration.html">Configuration</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ConfigurationRoot::GetSection</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Configuration/ConfigurationBuilder.h</code> · 第 833 行 · 命名空间 <code>ASL::Configuration</code></p>
+<h2>签名</h2>
+<pre><code>ConfigurationView GetSection(const String&amp; prefix) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得某个层级前缀的只读视图。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ConfigurationRoot</code> 实例。 返回类型：<code>ConfigurationView</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>prefix</code></td><td><code>const String&amp;</code></td><td>节前缀，大小写不敏感；空串表示整棵配置树。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ConfigurationView</code></li>
+<li><strong>返回说明</strong>：绑定到本 root 的视图；调用方须保证视图不比本 root 活得更久。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Configuration/ConfigurationBuilder.h&quot;
+
+using ExampleType = ASL::Configuration::ConfigurationRoot;
+ExampleType instance{};
+instance.GetSection(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>绑定到本 root 的视图；调用方须保证视图不比本 root 活得更久。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Configuration/method/ConfigurationRoot_ConfigurationRoot~8c330da147.html">ConfigurationRoot::ConfigurationRoot</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_-ConfigurationRoot~f5f8702e4a.html">ConfigurationRoot::~ConfigurationRoot</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_ConfigurationRoot~87e6489cb3.html">ConfigurationRoot::ConfigurationRoot</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_operator~48437adbd9.html">ConfigurationRoot::operator</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_ConfigurationRoot~8da3a2c5e6.html">ConfigurationRoot::ConfigurationRoot</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_operator~cc5649bec9.html">ConfigurationRoot::operator</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_AddProvider~1cda153b3f.html">ConfigurationRoot::AddProvider</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_TryGet~be18da9fe9.html">ConfigurationRoot::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_GetString~c294205929.html">ConfigurationRoot::GetString</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_GetBool~800029f3b2.html">ConfigurationRoot::GetBool</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_GetInt64~0ab25619ce.html">ConfigurationRoot::GetInt64</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_GetDouble~e6f73e6855.html">ConfigurationRoot::GetDouble</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_Keys~a1d52d9bcd.html">ConfigurationRoot::Keys</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_GetSection~3324e3f6d9.html">ConfigurationRoot::GetSection</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConfigurationRoot_Reload~3c705a4ed2.html">ConfigurationRoot::Reload</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

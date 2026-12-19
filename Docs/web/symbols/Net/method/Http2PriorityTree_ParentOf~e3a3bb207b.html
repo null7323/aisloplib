@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Http2PriorityTree::ParentOf（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Http2PriorityTree::ParentOf</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/Http2Priority.h</code> · 第 263 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 ParentOf(UInt32 streamId) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取父节点 ID；不存在的流按 RFC 9113 §5.3.1 视为依赖 root。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Http2PriorityTree</code> 实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>streamId</code></td><td><code>UInt32</code></td><td>流 ID。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：父节点 ID；不存在返回 RootStreamId。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/Http2Priority.h&quot;
+
+using ExampleType = ASL::Net::Http::Http2PriorityTree;
+ExampleType instance{};
+instance.ParentOf(1);</code></pre>
+<h2>预期结果</h2>
+<p>父节点 ID；不存在返回 RootStreamId。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/field/Http2PriorityTree_RootStreamId~e37cbd4978.html">Http2PriorityTree::RootStreamId</a> <span class="badge">字段</span></li><li><a href="../../Net/field/Http2PriorityTree_DefaultWeight~9266b1d711.html">Http2PriorityTree::DefaultWeight</a> <span class="badge">字段</span></li><li><a href="../../Net/type/Http2PriorityTree_Node~0803856f61.html">Http2PriorityTree::Node</a> <span class="badge">类型</span></li><li><a href="../../Net/method/Http2PriorityTree_SetNode~807312ca76.html">Http2PriorityTree::SetNode</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_Remove~e4f990c7f8.html">Http2PriorityTree::Remove</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_Contains~9a1f67c06e.html">Http2PriorityTree::Contains</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_TryGet~3cd70e9906.html">Http2PriorityTree::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_ParentOf~e3a3bb207b.html">Http2PriorityTree::ParentOf</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_WeightOf~80d5cac83e.html">Http2PriorityTree::WeightOf</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_ChildCount~b10a14b4e4.html">Http2PriorityTree::ChildCount</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_ChildrenOf~4930b1e0de.html">Http2PriorityTree::ChildrenOf</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_NextByWeight~8f8cb62628.html">Http2PriorityTree::NextByWeight</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_Height~d88e35807c.html">Http2PriorityTree::Height</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_NodeCount~d441f813d0.html">Http2PriorityTree::NodeCount</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Http2PriorityTree_Clear~3164dbe235.html">Http2PriorityTree::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

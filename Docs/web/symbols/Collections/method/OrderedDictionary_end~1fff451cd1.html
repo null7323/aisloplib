@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrderedDictionary::end（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>OrderedDictionary::end</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/OrderedDictionary.h</code> · 第 324 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>Iterator end() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>end</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>OrderedDictionary</code> 实例。 返回类型：<code>Iterator</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Iterator</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/OrderedDictionary.h&quot;
+
+using ExampleType = ASL::Collections::OrderedDictionary;
+ExampleType instance{};
+instance.end();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/type/OrderedDictionary_KeyValuePair~61584cfb16.html">OrderedDictionary::KeyValuePair</a> <span class="badge">类型</span></li><li><a href="../../Collections/alias/OrderedDictionary_KeyType~b90c8a7ce5.html">OrderedDictionary::KeyType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/OrderedDictionary_ValueType~6fe6a28ed2.html">OrderedDictionary::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/OrderedDictionary_EntryType~0be4b7ec51.html">OrderedDictionary::EntryType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/OrderedDictionary_Iterator~2abbfd7aae.html">OrderedDictionary::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/OrderedDictionary_ConstIterator~0d3213d2a7.html">OrderedDictionary::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/OrderedDictionary_OrderedDictionary~ce947fad1b.html">OrderedDictionary::OrderedDictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_OrderedDictionary~8109ffac0a.html">OrderedDictionary::OrderedDictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Count~722b571505.html">OrderedDictionary::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_IsEmpty~eaff44c2b7.html">OrderedDictionary::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Clear~5b43596e37.html">OrderedDictionary::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_EnsureCapacity~2f1ab412e9.html">OrderedDictionary::EnsureCapacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Add~381687f187.html">OrderedDictionary::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_TryAdd~c54ff08841.html">OrderedDictionary::TryAdd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Insert~e451d6f6c6.html">OrderedDictionary::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_RemoveAt~1a75e3c708.html">OrderedDictionary::RemoveAt</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Remove~893aa5479f.html">OrderedDictionary::Remove</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_ContainsKey~f9bd83131f.html">OrderedDictionary::ContainsKey</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_TryGetValue~f497d290f8.html">OrderedDictionary::TryGetValue</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_IndexOf~0edb673526.html">OrderedDictionary::IndexOf</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_GetAt~000e6a3d0e.html">OrderedDictionary::GetAt</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_KeyAt~00b1c7ce96.html">OrderedDictionary::KeyAt</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_ValueAt~cf0d125276.html">OrderedDictionary::ValueAt</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_SetAt~b5feb2960a.html">OrderedDictionary::SetAt</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_At~170c22dc33.html">OrderedDictionary::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_operator~6d467be68b.html">OrderedDictionary::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Keys~1c086236e7.html">OrderedDictionary::Keys</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Values~47b58ef027.html">OrderedDictionary::Values</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Begin~a27455bf5e.html">OrderedDictionary::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_End~60dbc72eaa.html">OrderedDictionary::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Begin~39f60eb0e2.html">OrderedDictionary::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_End~5e6f0ec062.html">OrderedDictionary::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_begin~932c5d4a3c.html">OrderedDictionary::begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_end~1fff451cd1.html">OrderedDictionary::end</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_begin~13bf41e58b.html">OrderedDictionary::begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_end~1bc7b584d5.html">OrderedDictionary::end</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_OrderedDictionary~405f7bc9db.html">OrderedDictionary::OrderedDictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Add~817bbb12c5.html">OrderedDictionary::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Insert~4c74c106c0.html">OrderedDictionary::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OrderedDictionary_Get~74d382d524.html">OrderedDictionary::Get</a> <span class="badge">方法</span></li><li class="muted">… 另有 11 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

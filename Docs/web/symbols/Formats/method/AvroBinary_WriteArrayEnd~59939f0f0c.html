@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvroBinary::WriteArrayEnd（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AvroBinary::WriteArrayEnd</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/AvroBinary.h</code> · 第 313 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>static void WriteArrayEnd(std::vector&lt;UInt8&gt;&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>写数组结束符。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::WriteArrayEnd(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>std::vector&lt;UInt8&gt;&amp;</code></td><td>参数 output 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/AvroBinary.h&quot;
+
+// 准备 output（类型 std::vector&lt;UInt8&gt;&amp;）
+ASL::Formats::AvroBinary::WriteArrayEnd(output);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/AvroBinary_AvroBinary~a24d1ffe03.html">AvroBinary::AvroBinary</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ZigZagEncode~c9d042dc30.html">AvroBinary::ZigZagEncode</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ZigZagDecode~4694f1e0d0.html">AvroBinary::ZigZagDecode</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteLong~b08671a508.html">AvroBinary::WriteLong</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteInt~b050e3bcef.html">AvroBinary::WriteInt</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadLong~5b94fa1328.html">AvroBinary::ReadLong</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadInt~d29c2df729.html">AvroBinary::ReadInt</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteBoolean~14f7e47639.html">AvroBinary::WriteBoolean</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadBoolean~eb4eef5370.html">AvroBinary::ReadBoolean</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteFloat~f64389ceae.html">AvroBinary::WriteFloat</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadFloat~32925aaea2.html">AvroBinary::ReadFloat</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteDouble~35ce5e7ea0.html">AvroBinary::WriteDouble</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadDouble~742fb17011.html">AvroBinary::ReadDouble</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteBytes~d285a72d17.html">AvroBinary::WriteBytes</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteBytes~96e719b417.html">AvroBinary::WriteBytes</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadBytes~0df9dc94c5.html">AvroBinary::ReadBytes</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteString~9fbbd57a6c.html">AvroBinary::WriteString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadString~7bbdd07259.html">AvroBinary::ReadString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadBlockHeader~19b594064f.html">AvroBinary::ReadBlockHeader</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteArrayStart~57d5626fe4.html">AvroBinary::WriteArrayStart</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteArrayEnd~59939f0f0c.html">AvroBinary::WriteArrayEnd</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteLongArray~64e8812e1a.html">AvroBinary::WriteLongArray</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadLongArray~27624c369b.html">AvroBinary::ReadLongArray</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteStringArray~db2f346da9.html">AvroBinary::WriteStringArray</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadStringArray~b2ba4fad05.html">AvroBinary::ReadStringArray</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_WriteStringLongMap~5d5c0bbd64.html">AvroBinary::WriteStringLongMap</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AvroBinary_ReadStringLongMap~741f9bf40e.html">AvroBinary::ReadStringLongMap</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

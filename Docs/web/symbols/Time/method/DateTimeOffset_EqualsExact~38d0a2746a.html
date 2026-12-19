@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DateTimeOffset::EqualsExact（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Time.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Time.html">Time</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DateTimeOffset::EqualsExact</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Time/DateTimeOffset.h</code> · 第 606 行 · 命名空间 <code>ASL::Time</code></p>
+<h2>签名</h2>
+<pre><code>constexpr bool EqualsExact(const DateTimeOffset&amp; other) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>除 UTC 时刻外还要求 Offset 相同</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DateTimeOffset</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const DateTimeOffset&amp;</code></td><td>与之比较的时刻。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：本地时钟 tick 与 UTC 偏移分钟完全一致时为 true；用于需要区分表示形式的场合。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Time/DateTimeOffset.h&quot;
+
+using ExampleType = ASL::Time::DateTimeOffset;
+ExampleType instance{};
+instance.EqualsExact({});</code></pre>
+<h2>预期结果</h2>
+<p>本地时钟 tick 与 UTC 偏移分钟完全一致时为 true；用于需要区分表示形式的场合。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Time/field/DateTimeOffset_TicksPerMicrosecond~4ef1450cc0.html">DateTimeOffset::TicksPerMicrosecond</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_TicksPerMillisecond~087b34d4df.html">DateTimeOffset::TicksPerMillisecond</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_TicksPerSecond~683268fe13.html">DateTimeOffset::TicksPerSecond</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_TicksPerMinute~a8b79ff957.html">DateTimeOffset::TicksPerMinute</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_TicksPerHour~40f0937c47.html">DateTimeOffset::TicksPerHour</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_TicksPerDay~d7c0f82bd6.html">DateTimeOffset::TicksPerDay</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_MinTicks~686f965743.html">DateTimeOffset::MinTicks</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_MaxTicks~49f2884680.html">DateTimeOffset::MaxTicks</a> <span class="badge">字段</span></li><li><a href="../../Time/field/DateTimeOffset_FileTimeEpochOffsetTicks~4daf5176fc.html">DateTimeOffset::FileTimeEpochOffsetTicks</a> <span class="badge">字段</span></li><li><a href="../../Time/method/DateTimeOffset_DateTimeOffset~5f7ec5f7d5.html">DateTimeOffset::DateTimeOffset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_DateTimeOffset~57e3fa3e0b.html">DateTimeOffset::DateTimeOffset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_DateTimeOffset~250170f072.html">DateTimeOffset::DateTimeOffset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_DateTimeOffset~8392dad81e.html">DateTimeOffset::DateTimeOffset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_DateTimeOffset~233f0fddb3.html">DateTimeOffset::DateTimeOffset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_DateTimeOffset~0ae2fd8040.html">DateTimeOffset::DateTimeOffset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_MinValue~a051a9d14e.html">DateTimeOffset::MinValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_MaxValue~352c5fd555.html">DateTimeOffset::MaxValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_UnixEpoch~5e8275127c.html">DateTimeOffset::UnixEpoch</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_UtcNow~6d37814926.html">DateTimeOffset::UtcNow</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Now~eec626862f.html">DateTimeOffset::Now</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_FromUnixTimeSeconds~96f73c1c6b.html">DateTimeOffset::FromUnixTimeSeconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_FromUnixTimeMilliseconds~7d7c381b6e.html">DateTimeOffset::FromUnixTimeMilliseconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_FromFileTime~87d51de579.html">DateTimeOffset::FromFileTime</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Ticks~f2d13403ea.html">DateTimeOffset::Ticks</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_UtcTicks~652c054c42.html">DateTimeOffset::UtcTicks</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Offset~2c49a55fed.html">DateTimeOffset::Offset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_OffsetMinutes~dcb951257f.html">DateTimeOffset::OffsetMinutes</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_TotalOffsetMinutes~800d183f14.html">DateTimeOffset::TotalOffsetMinutes</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_DateTimeValue~1d7524ab5b.html">DateTimeOffset::DateTimeValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_ClockDateTime~603bc38044.html">DateTimeOffset::ClockDateTime</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_UtcDateTime~6d9788339e.html">DateTimeOffset::UtcDateTime</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_LocalDateTime~7cc7d412f0.html">DateTimeOffset::LocalDateTime</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Date~279b281ab6.html">DateTimeOffset::Date</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_TimeOfDay~e46eaab8d7.html">DateTimeOffset::TimeOfDay</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Year~a04e88ff9f.html">DateTimeOffset::Year</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Month~12ed329c7f.html">DateTimeOffset::Month</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Day~1380a6659c.html">DateTimeOffset::Day</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Hour~50ca136d50.html">DateTimeOffset::Hour</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Minute~5736d5cacd.html">DateTimeOffset::Minute</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateTimeOffset_Second~33034a319b.html">DateTimeOffset::Second</a> <span class="badge">方法</span></li><li class="muted">… 另有 45 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

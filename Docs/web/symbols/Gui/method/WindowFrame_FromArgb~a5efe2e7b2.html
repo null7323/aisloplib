@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindowFrame::FromArgb（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WindowFrame::FromArgb</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWindowFrame.h</code> · 第 52 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Drawing::Color TitleBarForeground = Drawing::Color::FromArgb(0xFFF0F0F0u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>标题文字色。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>WindowFrame</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>xFFF0F0F0u</code></td><td><code>0</code></td><td>参数 xFFF0F0F0u 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWindowFrame.h&quot;
+
+using ExampleType = ASL::Gui::WindowFrame;
+ExampleType instance{};
+instance.FromArgb({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/WindowFrame_GetTypeName~6e0f4ee50e.html">WindowFrame::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_String~de530305b4.html">WindowFrame::String</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/WindowFrame_TitleBarHeight~3f5e32b5af.html">WindowFrame::TitleBarHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/WindowFrame_ButtonWidth~3ac18da8b8.html">WindowFrame::ButtonWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/WindowFrame_ShowMinimizeButton~bad8c45f6e.html">WindowFrame::ShowMinimizeButton</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/WindowFrame_ShowMaximizeButton~268358c43d.html">WindowFrame::ShowMaximizeButton</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/WindowFrame_ShowCloseButton~d44bc4b17b.html">WindowFrame::ShowCloseButton</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/WindowFrame_FromArgb~63cb014e19.html">WindowFrame::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_FromArgb~a5efe2e7b2.html">WindowFrame::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_FromArgb~33d336fcca.html">WindowFrame::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_FromArgb~060a1e4338.html">WindowFrame::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_FromArgb~ed1ebdfe75.html">WindowFrame::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_void~5f135cce4f.html">WindowFrame::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_void~3d92f62c0e.html">WindowFrame::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_IsMaximized~7332c09dce.html">WindowFrame::IsMaximized</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_SetContent~34fe20be14.html">WindowFrame::SetContent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_Content~f07e68e1d0.html">WindowFrame::Content</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_Close~246b00e301.html">WindowFrame::Close</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_ToggleMaximize~8381cabd56.html">WindowFrame::ToggleMaximize</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_MeasureOverride~43104418dd.html">WindowFrame::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_ArrangeOverride~f5b1cde727.html">WindowFrame::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_RenderSelfAndChildren~a341d22972.html">WindowFrame::RenderSelfAndChildren</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_OnMousePressed~57223e65b8.html">WindowFrame::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_OnMouseMove~e2e3fe9962.html">WindowFrame::OnMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WindowFrame_OnMouseReleased~c0db347a08.html">WindowFrame::OnMouseReleased</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

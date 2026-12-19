@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamError（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>StreamError</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Stream.h</code> · 第 38 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>inline constexpr Int64 StreamError = -1</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>流操作结果的约定值</p><h3>要点</h3><p>字段类型：<code>Int64 StreamError = -1</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Stream.h&quot;
+
+using ExampleType = ASL::IO::;
+ExampleType value{};
+auto field = value.StreamError;  // 字段类型：Int64 StreamError = -1</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/type/TempFile~1eb24413a2.html">TempFile</a> <span class="badge">类型</span></li><li><a href="../../IO/type/AtomicFile~0554748baf.html">AtomicFile</a> <span class="badge">类型</span></li><li><a href="../../IO/type/Directory~578e3e52f2.html">Directory</a> <span class="badge">类型</span></li><li><a href="../../IO/type/File~c265922a7c.html">File</a> <span class="badge">类型</span></li><li><a href="../../IO/type/FileAccess~4571219edc.html">FileAccess</a> <span class="badge">类型</span></li><li><a href="../../IO/enumvalue/Read~a15b55c9c2.html">Read</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Write~83df54bb9d.html">Write</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/ReadWrite~4320704056.html">ReadWrite</a> <span class="badge">枚举值</span></li><li><a href="../../IO/type/FileMode~06aeb297ed.html">FileMode</a> <span class="badge">类型</span></li><li><a href="../../IO/enumvalue/CreateNew~da5ea56031.html">CreateNew</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Create~a93efb565c.html">Create</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Open~1bdbacba6a.html">Open</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/OpenOrCreate~dc2624565f.html">OpenOrCreate</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Truncate~1d4f114114.html">Truncate</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Append~32b27424f3.html">Append</a> <span class="badge">枚举值</span></li><li><a href="../../IO/type/FileShare~64786cd0fd.html">FileShare</a> <span class="badge">类型</span></li><li><a href="../../IO/enumvalue/None~eae711d6d2.html">None</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Read~c0d2734a76.html">Read</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Write~250fd35599.html">Write</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/ReadWrite~242ff4c2bb.html">ReadWrite</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Delete~c3c02b620d.html">Delete</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Inheritable~56113af6fc.html">Inheritable</a> <span class="badge">枚举值</span></li><li><a href="../../IO/type/FileOptions~4af1bea675.html">FileOptions</a> <span class="badge">类型</span></li><li><a href="../../IO/enumvalue/None~57995f5461.html">None</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/WriteThrough~5307581301.html">WriteThrough</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Asynchronous~65b5980a1d.html">Asynchronous</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/RandomAccess~e6b460e59a.html">RandomAccess</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/DeleteOnClose~2fe2ed8f80.html">DeleteOnClose</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/SequentialScan~2fe3dbbb72.html">SequentialScan</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/Encrypted~79e9c0e98f.html">Encrypted</a> <span class="badge">枚举值</span></li><li><a href="../../IO/type/SearchOption~1f6ea44d79.html">SearchOption</a> <span class="badge">类型</span></li><li><a href="../../IO/enumvalue/TopDirectoryOnly~9c40cfad38.html">TopDirectoryOnly</a> <span class="badge">枚举值</span></li><li><a href="../../IO/enumvalue/AllDirectories~fa91942089.html">AllDirectories</a> <span class="badge">枚举值</span></li><li><a href="../../IO/method/operator~7fc94e6241.html">operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/HasFlag~0201d7d1b4.html">HasFlag</a> <span class="badge">方法</span></li><li><a href="../../IO/type/FileStreamOptions~449483c347.html">FileStreamOptions</a> <span class="badge">类型</span></li><li><a href="../../IO/type/FileLock~ac5465ee1c.html">FileLock</a> <span class="badge">类型</span></li><li><a href="../../IO/method/GetLastSystemError~0be04e911c.html">GetLastSystemError</a> <span class="badge">方法</span></li><li><a href="../../IO/type/FileSystemEntry~d785c17ffc.html">FileSystemEntry</a> <span class="badge">类型</span></li><li><a href="../../IO/method/FromFileTime~b75080544c.html">FromFileTime</a> <span class="badge">方法</span></li><li class="muted">… 另有 354 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

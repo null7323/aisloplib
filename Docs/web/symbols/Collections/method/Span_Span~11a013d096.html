@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Span::Span（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Span::Span</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Span.h</code> · 第 70 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>Span(T* pointer, SizeType count) noexcept : dataPointer(pointer) , elementCount(count)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Span</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Span</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>pointer</code></td><td><code>T*</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>元素个数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Span.h&quot;
+
+ASL::Collections::Span instance(nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/Span_ElementType~e63db3e05e.html">Span::ElementType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_ValueType~3abf363ef0.html">Span::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_SizeType~bbff976b65.html">Span::SizeType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_Pointer~1c1099ccfb.html">Span::Pointer</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_ConstPointer~154e80c219.html">Span::ConstPointer</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_Reference~08d82d3273.html">Span::Reference</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_ConstReference~3d18b67270.html">Span::ConstReference</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_Iterator~509b210ec4.html">Span::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_ConstIterator~4a89f7fcef.html">Span::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Span_ReverseIterator~480a344ef0.html">Span::ReverseIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/field/Span_ExtentValue~ee65b34226.html">Span::ExtentValue</a> <span class="badge">字段</span></li><li><a href="../../Collections/method/Span_Span~1d617b575e.html">Span::Span</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Span~11a013d096.html">Span::Span</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Span~76fe3b7e27.html">Span::Span</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Span~e3eb57fc0e.html">Span::Span</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Span~3bde0995ac.html">Span::Span</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Span~deb5bfb17c.html">Span::Span</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Data~d2f9ccb599.html">Span::Data</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Count~014d4003bf.html">Span::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_SizeInBytes~2eb28e8f9a.html">Span::SizeInBytes</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_IsEmpty~de0bbc5cf6.html">Span::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_operator~863b89fae5.html">Span::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_At~465deeea08.html">Span::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Front~da1715010b.html">Span::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Back~dcb9717744.html">Span::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_SubSpan~5376d7fdc3.html">Span::SubSpan</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_First~6e0469458e.html">Span::First</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Last~bb1c894c90.html">Span::Last</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Begin~fb26844a18.html">Span::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_End~7374f5d48e.html">Span::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_CBegin~58e3c11730.html">Span::CBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_CEnd~542c34f1ed.html">Span::CEnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_RBegin~977b8f6537.html">Span::RBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_REnd~ec00723899.html">Span::REnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_AsBytes~95a610d4fb.html">Span::AsBytes</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_AsWritableBytes~bbe3bb6034.html">Span::AsWritableBytes</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_CopyFrom~80ce1c750e.html">Span::CopyFrom</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_Fill~260105bebb.html">Span::Fill</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_From~06a423c133.html">Span::From</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Span_From~5dc61366f3.html">Span::From</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

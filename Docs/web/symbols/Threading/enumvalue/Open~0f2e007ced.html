@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open（枚举值）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Threading.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Threading.html">Threading</a> ›
+<span class="badge">枚举值</span></nav>
+<h1><code>Open</code> <span class="badge">枚举值</span></h1>
+<p class="muted">头文件 <code>ASL/Threading/ResiliencePatterns.h</code> · 第 34 行 · 命名空间 <code>ASL::Threading</code></p>
+<h2>签名</h2>
+<pre><code>Open = 1</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>断开（快速失败）。</p><h3>要点</h3><p>枚举值所属作用域：<code>匿名枚举</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Threading/ResiliencePatterns.h&quot;
+
+auto selected = ASL::Threading::Open;</code></pre>
+<h2>预期结果</h2>
+<p>selected 取得该枚举常量的值，可用于 switch 分支或等值比较。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Threading/method/ReadyTask~04ed682832.html">ReadyTask</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/FailedTask~98699d7ac3.html">FailedTask</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CaptureError~335172f010.html">CaptureError</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/ThrowTaskError~573888abf1.html">ThrowTaskError</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/TaskAwaiter~4d662981d3.html">TaskAwaiter</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/TaskAwaiter~ab4c0421ac.html">TaskAwaiter</a> <span class="badge">类型</span></li><li><a href="../../Threading/method/co_await~064e2c531f.html">co_await</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/AsyncTaskPromise~b239f67950.html">AsyncTaskPromise</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/AsyncTaskPromise~f30205cfd1.html">AsyncTaskPromise</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/AsyncTask~2936ba2792.html">AsyncTask</a> <span class="badge">类型</span></li><li><a href="../../Threading/method/get_return_object~c1fc3b9006.html">get_return_object</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/AsyncTask~e3924ef65a.html">AsyncTask</a> <span class="badge">类型</span></li><li><a href="../../Threading/method/get_return_object~828e9a1c86.html">get_return_object</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/AsyncGeneratorPromise~94a06d454e.html">AsyncGeneratorPromise</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/AsyncEnumerator~d372cd15e5.html">AsyncEnumerator</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/AsyncEnumerable~bc322a5a88.html">AsyncEnumerable</a> <span class="badge">类型</span></li><li><a href="../../Threading/method/get_return_object~7a90c67864.html">get_return_object</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/AsyncDisposable~c048bad801.html">AsyncDisposable</a> <span class="badge">类型</span></li><li><a href="../../Threading/method/ForEachAsync~3c46b7bf88.html">ForEachAsync</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/ToListAsync~0f20eda675.html">ToListAsync</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/SelectAsync~aef86208d2.html">SelectAsync</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/WhereAsync~2985024e01.html">WhereAsync</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/UseAsync~67846c4f70.html">UseAsync</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/Barrier~105bf1fa7f.html">Barrier</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/CancellationState~5997e54387.html">CancellationState</a> <span class="badge">类型</span></li><li><a href="../../Threading/field/state~59dde23790.html">state</a> <span class="badge">字段</span></li><li><a href="../../Threading/method/CancellationToken~57ad160517.html">CancellationToken</a> <span class="badge">方法</span></li><li><a href="../../Threading/field/CancellationTokenSource~727db3c13e.html">CancellationTokenSource</a> <span class="badge">字段</span></li><li><a href="../../Threading/method/CancellationToken~2cf2b979a8.html">CancellationToken</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/CanBeCanceled~64a4fe9e4f.html">CanBeCanceled</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/IsCancellationRequested~ba59d8004c.html">IsCancellationRequested</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/ThrowIfCancellationRequested~12a6fe06b7.html">ThrowIfCancellationRequested</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Register~b954024f15.html">Register</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/CancellationTokenSource~7744eda466.html">CancellationTokenSource</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/ChannelMpmc~01d46e93bb.html">ChannelMpmc</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/ConcurrentQueue~1f61fe5fb9.html">ConcurrentQueue</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/ThreadLocal~541631643e.html">ThreadLocal</a> <span class="badge">类型</span></li><li><a href="../../Threading/field/AsyncLocalStorage~672703f0dc.html">AsyncLocalStorage</a> <span class="badge">字段</span></li><li><a href="../../Threading/type/AsyncLocal~5cdf1b561c.html">AsyncLocal</a> <span class="badge">类型</span></li><li><a href="../../Threading/type/SynchronizationContext~998a520516.html">SynchronizationContext</a> <span class="badge">类型</span></li><li class="muted">… 另有 96 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

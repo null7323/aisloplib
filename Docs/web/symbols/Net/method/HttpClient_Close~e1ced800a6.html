@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HttpClient::Close（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HttpClient::Close</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/HttpClient.h</code> · 第 1869 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>void Close() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>关闭并释放 keep-alive 缓存的连接。</p><h3>补充说明</h3><p>keep-alive 的连接由客户端持有，直到客户端析构才真正关闭。需要立刻让 对端看到 FIN 时必须显式调用：典型场景是测试里服务端要读到 EOF，或者 想强制下一次请求重新建连。不调用也不会泄漏，只是连接会多留一会儿。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HttpClient</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/HttpClient.h&quot;
+
+using ExampleType = ASL::Net::Http::HttpClient;
+ExampleType instance{};
+instance.Close();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/HttpClient_HttpClient~fb75551597.html">HttpClient::HttpClient</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_HttpClient~c2cea4e194.html">HttpClient::HttpClient</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_BaseAddress~f6647a9666.html">HttpClient::BaseAddress</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_BaseAddress~51864c1725.html">HttpClient::BaseAddress</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_DefaultRequestHeaders~260e447a20.html">HttpClient::DefaultRequestHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_DefaultRequestHeaders~1bd326b6d5.html">HttpClient::DefaultRequestHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_Timeout~c14aff813d.html">HttpClient::Timeout</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetTimeout~6f9e8f1d1f.html">HttpClient::SetTimeout</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_MaxAutomaticRedirections~a858f9f825.html">HttpClient::MaxAutomaticRedirections</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetMaxAutomaticRedirections~176a711440.html">HttpClient::SetMaxAutomaticRedirections</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetProxy~e7bbd98395.html">HttpClient::SetProxy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_ClearProxy~fae3a0b26c.html">HttpClient::ClearProxy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_HasProxy~a8358bf980.html">HttpClient::HasProxy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetKeepAlive~fe400e4dd3.html">HttpClient::SetKeepAlive</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_IsKeepAlive~3135941a54.html">HttpClient::IsKeepAlive</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_Close~e1ced800a6.html">HttpClient::Close</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_Send~47af4aba36.html">HttpClient::Send</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SendStreaming~89921f3b23.html">HttpClient::SendStreaming</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SendAsync~2519d267d5.html">HttpClient::SendAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_GetAsync~d9646122ff.html">HttpClient::GetAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_GetAsync~128dea22c4.html">HttpClient::GetAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_PostAsync~64dffec202.html">HttpClient::PostAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_PutAsync~891ab91275.html">HttpClient::PutAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_DeleteAsync~3143eb6e1b.html">HttpClient::DeleteAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_GetString~153082a504.html">HttpClient::GetString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

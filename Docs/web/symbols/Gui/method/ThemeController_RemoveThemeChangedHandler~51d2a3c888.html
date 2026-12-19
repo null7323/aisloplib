@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThemeController::RemoveThemeChangedHandler（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ThemeController::RemoveThemeChangedHandler</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiThemes.h</code> · 第 1317 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool RemoveThemeChangedHandler(Token token)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>移除主题变化订阅。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ThemeController</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>token</code></td><td><code>Token</code></td><td>订阅令牌。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：移除成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiThemes.h&quot;
+
+using ExampleType = ASL::Gui::ThemeController;
+ExampleType instance{};
+instance.RemoveThemeChangedHandler(Token{});</code></pre>
+<h2>预期结果</h2>
+<p>移除成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/alias/ThemeController_Token~0eb1ab5889.html">ThemeController::Token</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/ThemeController_ThemeController~18d4693dbb.html">ThemeController::ThemeController</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_ThemeController~95794d3a5f.html">ThemeController::ThemeController</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_Current~3d2d426779.html">ThemeController::Current</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_IsDarkTheme~1591f579b0.html">ThemeController::IsDarkTheme</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_Preset~7c7ca29b10.html">ThemeController::Preset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_SetPreset~e766b7bd97.html">ThemeController::SetPreset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_AddThemeChangedHandler~af017cde3d.html">ThemeController::AddThemeChangedHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_RemoveThemeChangedHandler~51d2a3c888.html">ThemeController::RemoveThemeChangedHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_SetTheme~698988328e.html">ThemeController::SetTheme</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_SetDark~55b3ceb81e.html">ThemeController::SetDark</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_ToggleDarkLight~7226f36b42.html">ThemeController::ToggleDarkLight</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_SetAccentColor~ae552aa2fa.html">ThemeController::SetAccentColor</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ThemeController_ApplyTo~893ee5c154.html">ThemeController::ApplyTo</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

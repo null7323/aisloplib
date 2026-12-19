@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeSpan::FromSeconds（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Time.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Time.html">Time</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TimeSpan::FromSeconds</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Time/TimeSpan.h</code> · 第 92 行 · 命名空间 <code>ASL::Time</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr TimeSpan FromSeconds(Int64 value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>从输入构造或解析出 <code>FromSeconds</code> 对应的值；非法输入的处理方式见返回值说明。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::FromSeconds(...)</code> 直接调用，无需实例。 返回类型：<code>TimeSpan</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Int64</code></td><td>要写入、比较或匹配的值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>TimeSpan</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Time/TimeSpan.h&quot;
+
+ASL::Time::TimeSpan::FromSeconds(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Time/field/TimeSpan_TicksPerMicrosecond~4419a5a842.html">TimeSpan::TicksPerMicrosecond</a> <span class="badge">字段</span></li><li><a href="../../Time/field/TimeSpan_TicksPerMillisecond~bc57f74932.html">TimeSpan::TicksPerMillisecond</a> <span class="badge">字段</span></li><li><a href="../../Time/field/TimeSpan_TicksPerSecond~4e2c891e57.html">TimeSpan::TicksPerSecond</a> <span class="badge">字段</span></li><li><a href="../../Time/field/TimeSpan_TicksPerMinute~a43779685c.html">TimeSpan::TicksPerMinute</a> <span class="badge">字段</span></li><li><a href="../../Time/field/TimeSpan_TicksPerHour~8223709a7c.html">TimeSpan::TicksPerHour</a> <span class="badge">字段</span></li><li><a href="../../Time/field/TimeSpan_TicksPerDay~7fbff28fec.html">TimeSpan::TicksPerDay</a> <span class="badge">字段</span></li><li><a href="../../Time/method/TimeSpan_TimeSpan~5bfcb1ab21.html">TimeSpan::TimeSpan</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_TimeSpan~6d49347293.html">TimeSpan::TimeSpan</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_FromTicks~6787887588.html">TimeSpan::FromTicks</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_FromMicroseconds~d1724f346b.html">TimeSpan::FromMicroseconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_FromMilliseconds~952e760fa4.html">TimeSpan::FromMilliseconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_FromSeconds~36a4e3b2a7.html">TimeSpan::FromSeconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_FromMinutes~b2c837956b.html">TimeSpan::FromMinutes</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_FromHours~86cdb4ee95.html">TimeSpan::FromHours</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_FromDays~180005b89a.html">TimeSpan::FromDays</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Zero~3f8d94c3db.html">TimeSpan::Zero</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_MaxValue~a37c319a47.html">TimeSpan::MaxValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_MinValue~6449dee6cf.html">TimeSpan::MinValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Ticks~de99c0341e.html">TimeSpan::Ticks</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_TotalDays~ec5e3a2a29.html">TimeSpan::TotalDays</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_TotalHours~4ee451f9ea.html">TimeSpan::TotalHours</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_TotalMinutes~58234b0a0b.html">TimeSpan::TotalMinutes</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_TotalSeconds~201d571c84.html">TimeSpan::TotalSeconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_TotalMilliseconds~e95ff985ee.html">TimeSpan::TotalMilliseconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_TotalMicroseconds~e6d885b5d7.html">TimeSpan::TotalMicroseconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Days~8195317696.html">TimeSpan::Days</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Hours~cc905f0f22.html">TimeSpan::Hours</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Minutes~18e9b012b7.html">TimeSpan::Minutes</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Seconds~6effac6515.html">TimeSpan::Seconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Milliseconds~c76eef230d.html">TimeSpan::Milliseconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Microseconds~42d217efca.html">TimeSpan::Microseconds</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_IsZero~f5357a3a6c.html">TimeSpan::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_IsNegative~0108379a75.html">TimeSpan::IsNegative</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Duration~d815a6a7e7.html">TimeSpan::Duration</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_Negate~6b1c69ace2.html">TimeSpan::Negate</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_operator~fea3c291f3.html">TimeSpan::operator</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_operator~c3bf6921cd.html">TimeSpan::operator</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_operator~f99aa24f05.html">TimeSpan::operator</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_operator~70580960ca.html">TimeSpan::operator</a> <span class="badge">方法</span></li><li><a href="../../Time/method/TimeSpan_operator~b551445769.html">TimeSpan::operator</a> <span class="badge">方法</span></li><li class="muted">… 另有 29 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

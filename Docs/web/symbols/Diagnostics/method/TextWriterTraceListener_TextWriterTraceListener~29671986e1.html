@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextWriterTraceListener::TextWriterTraceListener（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Diagnostics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Diagnostics.html">Diagnostics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TextWriterTraceListener::TextWriterTraceListener</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Diagnostics/Trace.h</code> · 第 481 行 · 命名空间 <code>ASL::Diagnostics</code></p>
+<h2>签名</h2>
+<pre><code>explicit TextWriterTraceListener(const String&amp; path) : TraceListener(path.IsEmpty() ? String(&quot;Console.Out&quot;) : path) , ownsStream(false)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>path 为空 → 输出到标准输出，方便临时打开</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TextWriterTraceListener</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>path</code></td><td><code>const String&amp;</code></td><td>文件或路径字符串。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Diagnostics/Trace.h&quot;
+
+ASL::Diagnostics::TextWriterTraceListener instance(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Diagnostics/method/TextWriterTraceListener_TextWriterTraceListener~29671986e1.html">TextWriterTraceListener::TextWriterTraceListener</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TextWriterTraceListener_-TextWriterTraceListener~8b8fa42387.html">TextWriterTraceListener::~TextWriterTraceListener</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TextWriterTraceListener_IsOpen~06c6467862.html">TextWriterTraceListener::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TextWriterTraceListener_Flush~318bb7f67c.html">TextWriterTraceListener::Flush</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TextWriterTraceListener_Close~2bcaf84d38.html">TextWriterTraceListener::Close</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

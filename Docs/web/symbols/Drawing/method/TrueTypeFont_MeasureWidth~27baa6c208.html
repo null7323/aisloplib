@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrueTypeFont::MeasureWidth（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Drawing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Drawing.html">Drawing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TrueTypeFont::MeasureWidth</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Drawing/TrueType.h</code> · 第 300 行 · 命名空间 <code>ASL::Drawing</code></p>
+<h2>签名</h2>
+<pre><code>Float32 MeasureWidth(const String&amp; text) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>执行计算并返回结果；复杂度与边界条件见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TrueTypeFont</code> 实例。 返回类型：<code>Float32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>输入文本（UTF-8 编码）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float32</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Drawing/TrueType.h&quot;
+
+using ExampleType = ASL::Drawing::TrueTypeFont;
+ExampleType instance{};
+instance.MeasureWidth(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Drawing/type/TrueTypeFont_GlyphBitmap~2a257b22ce.html">TrueTypeFont::GlyphBitmap</a> <span class="badge">类型</span></li><li><a href="../../Drawing/method/TrueTypeFont_TrueTypeFont~6b72a47799.html">TrueTypeFont::TrueTypeFont</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_LoadFromFile~826de43034.html">TrueTypeFont::LoadFromFile</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_LoadFromMemory~b71e79a572.html">TrueTypeFont::LoadFromMemory</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_IsValid~f603b4dd81.html">TrueTypeFont::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_FamilyName~d96bcdb41a.html">TrueTypeFont::FamilyName</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_SubfamilyName~b499bf57db.html">TrueTypeFont::SubfamilyName</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_IsBoldStyle~513fd99b19.html">TrueTypeFont::IsBoldStyle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_IsItalicStyle~d5cf47257a.html">TrueTypeFont::IsItalicStyle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_GlyphCount~bfc863f990.html">TrueTypeFont::GlyphCount</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_UnitsPerEm~e3d1dd8139.html">TrueTypeFont::UnitsPerEm</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_PixelSize~79aebfa640.html">TrueTypeFont::PixelSize</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_SetSize~2129b64e0b.html">TrueTypeFont::SetSize</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_Ascent~d0c2cc2e10.html">TrueTypeFont::Ascent</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_Descent~5122db04e9.html">TrueTypeFont::Descent</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_LineHeight~86edbad181.html">TrueTypeFont::LineHeight</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_GlyphIndex~1efbb19d3d.html">TrueTypeFont::GlyphIndex</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_LookupBmpGlyph~2b8bf5983d.html">TrueTypeFont::LookupBmpGlyph</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_LookupFormat12Glyph~6d3356f801.html">TrueTypeFont::LookupFormat12Glyph</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_AdvanceWidth~86006a3a73.html">TrueTypeFont::AdvanceWidth</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_MeasureWidth~27baa6c208.html">TrueTypeFont::MeasureWidth</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_Rasterize~8a7f345d40.html">TrueTypeFont::Rasterize</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/TrueTypeFont_DecodeCodePoint~f4994be260.html">TrueTypeFont::DecodeCodePoint</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

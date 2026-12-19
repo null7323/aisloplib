@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D11ComputePass::UnbindUavs（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D11ComputePass::UnbindUavs</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D11/D3D11Compute.h</code> · 第 1011 行 · 命名空间 <code>ASL::Graphics::Direct3D11</code></p>
+<h2>签名</h2>
+<pre><code>void UnbindUavs()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解绑当前已绑定的全部 UAV 槽位。</p><h3>补充说明</h3><p>为什么必须提供这个动作：D3D11 的立即上下文会跟踪&quot;资源当前绑在哪个 管线的哪个槽&quot;，同一资源从 UAV 解绑之前不能再作为 SRV 读取， 否则读取结果未定义（DEBUG 层只给警告，Release 下静默出错）。 典型的多趟计算（写 → 读 → 再写）必须每趟之间调用一次。 实现上用槽位区间批量解绑：D3D11 没有单槽解绑之外的&quot;全部清空&quot;接口， 逐个槽调用会把驱动调用次数放大 8 倍，而一次传满 nullptr 的数组就能清完。 必须传&quot;全是 nullptr 的数组&quot;而不是直接把 ppUnorderedAccessViews 传 NULL： 传 NULL 时 WARP 的校验层会按 NumUAVs 解引用该指针并崩溃（实测在 Windows 11 + WARP 上稳定复现），所以这里填一个定长零数组。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D11ComputePass</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D11/D3D11Compute.h&quot;
+
+using ExampleType = ASL::Graphics::Direct3D11::D3D11ComputePass;
+ExampleType instance{};
+instance.UnbindUavs();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D11ComputePass_D3D11ComputePass~cdb29ede4e.html">D3D11ComputePass::D3D11ComputePass</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_SetShader~c9acc76a14.html">D3D11ComputePass::SetShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_SetConstantBuffer~2056616aaa.html">D3D11ComputePass::SetConstantBuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_SetSrv~c2bd4d6731.html">D3D11ComputePass::SetSrv</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_SetUav~36264d63c7.html">D3D11ComputePass::SetUav</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_ClearUav~e1cda7e0ce.html">D3D11ComputePass::ClearUav</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_Dispatch~5e5c745e01.html">D3D11ComputePass::Dispatch</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_UnbindUavs~b9c59aafa2.html">D3D11ComputePass::UnbindUavs</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_DispatchedGroups~a62ac0ea3e.html">D3D11ComputePass::DispatchedGroups</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ComputePass_Context~34874aa088.html">D3D11ComputePass::Context</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

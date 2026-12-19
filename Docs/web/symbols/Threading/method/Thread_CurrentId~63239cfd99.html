@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread::CurrentId（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Threading.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Threading.html">Threading</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Thread::CurrentId</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Threading/Thread.h</code> · 第 302 行 · 命名空间 <code>ASL::Threading</code></p>
+<h2>签名</h2>
+<pre><code>static UInt64 CurrentId() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>当前线程的标识（可用于日志 / 调试）</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CurrentId(...)</code> 直接调用，无需实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Threading/Thread.h&quot;
+
+ASL::Threading::Thread::CurrentId();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Threading/alias/Thread_Body~5fa8c9734a.html">Thread::Body</a> <span class="badge">别名</span></li><li><a href="../../Threading/method/Thread_Thread~ea1269620c.html">Thread::Thread</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Thread~b5765eeaa5.html">Thread::Thread</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Thread~bbf84c4628.html">Thread::Thread</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_-Thread~832653746a.html">Thread::~Thread</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Thread~ddf4912d23.html">Thread::Thread</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_operator~3c04b08d8a.html">Thread::operator</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Thread~4c807ca768.html">Thread::Thread</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_operator~2d49169eaa.html">Thread::operator</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_SetBody~f9a6219356.html">Thread::SetBody</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_SetName~8c4f04e9a9.html">Thread::SetName</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Name~fa885b2edb.html">Thread::Name</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Start~8e387691d9.html">Thread::Start</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Join~142b8df993.html">Thread::Join</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Join~12d94219e1.html">Thread::Join</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Detach~7f1fc2b583.html">Thread::Detach</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_IsStarted~ce66821abd.html">Thread::IsStarted</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_IsAlive~51e724e2ba.html">Thread::IsAlive</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Id~29ea38f92a.html">Thread::Id</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_YieldThread~f0d5d5dfb9.html">Thread::YieldThread</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_Sleep~662fa47a79.html">Thread::Sleep</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_SleepMilliseconds~89f13a45de.html">Thread::SleepMilliseconds</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_HardwareConcurrency~24e4a9a224.html">Thread::HardwareConcurrency</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Thread_CurrentId~63239cfd99.html">Thread::CurrentId</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

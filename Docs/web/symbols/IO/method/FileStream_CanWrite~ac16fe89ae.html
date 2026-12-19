@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileStream::CanWrite（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileStream::CanWrite</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Stream.h</code> · 第 999 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>bool CanWrite() const noexcept override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>文件已打开且模式串包含 &#x27;w&#x27; / &#x27;a&#x27; / &#x27;+&#x27; 时允许写入。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileStream</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：可写返回 true；未打开或只读模式返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Stream.h&quot;
+
+using ExampleType = ASL::IO::FileStream;
+ExampleType instance{};
+instance.CanWrite();</code></pre>
+<h2>预期结果</h2>
+<p>可写返回 true；未打开或只读模式返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/alias/FileStream_Stream-Seek~ada97b6cec.html">FileStream::Stream::Seek</a> <span class="badge">别名</span></li><li><a href="../../IO/method/FileStream_FileStream~68434389c2.html">FileStream::FileStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_FileStream~8e921464cf.html">FileStream::FileStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_-FileStream~b3e0c6c06a.html">FileStream::~FileStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_FileStream~082fb60b43.html">FileStream::FileStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_operator~52d915ee20.html">FileStream::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Open~66cb4d5c4c.html">FileStream::Open</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Close~eb73c9fa84.html">FileStream::Close</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_IsOpen~fb37ee7c93.html">FileStream::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Native~eb4c11e4cb.html">FileStream::Native</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_CanRead~e1c54c4a14.html">FileStream::CanRead</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_CanWrite~ac16fe89ae.html">FileStream::CanWrite</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_CanSeek~1ffc093567.html">FileStream::CanSeek</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Position~49cab0515e.html">FileStream::Position</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_SetPosition~23c6d1b0e3.html">FileStream::SetPosition</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Length~23fd3bc780.html">FileStream::Length</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Read~bee2111168.html">FileStream::Read</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Write~962015a434.html">FileStream::Write</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Flush~68cced5ccd.html">FileStream::Flush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileStream_Seek~6e41230d58.html">FileStream::Seek</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

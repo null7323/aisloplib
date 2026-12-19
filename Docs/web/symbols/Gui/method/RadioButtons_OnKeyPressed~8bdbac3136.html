@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadioButtons::OnKeyPressed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RadioButtons::OnKeyPressed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIExtra.h</code> · 第 2529 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool OnKeyPressed(const KeyEventArgs&amp; args) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>键盘：上下切换、Home/End 到端点、Space 选中当前项。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RadioButtons</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>args</code></td><td><code>const KeyEventArgs&amp;</code></td><td>键盘事件参数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：已处理返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIExtra.h&quot;
+
+using ExampleType = ASL::Gui::RadioButtons;
+ExampleType instance{};
+instance.OnKeyPressed({});</code></pre>
+<h2>预期结果</h2>
+<p>已处理返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/RadioButtons_GetTypeName~183cb9f29e.html">RadioButtons::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/RadioButtons_Items~0f0117b3b1.html">RadioButtons::Items</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RadioButtons_SelectedIndex~a02c86760a.html">RadioButtons::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RadioButtons_ItemHeight~3c7ff3fbf0.html">RadioButtons::ItemHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RadioButtons_Spacing~21b000a509.html">RadioButtons::Spacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RadioButtons_IndicatorSize~b305f0c573.html">RadioButtons::IndicatorSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RadioButtons_TextGap~10843707d1.html">RadioButtons::TextGap</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RadioButtons_Background~25cc987b90.html">RadioButtons::Background</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/RadioButtons_FromArgb~85853aef03.html">RadioButtons::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_FromArgb~5a6346741a.html">RadioButtons::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_FromArgb~02f35216b3.html">RadioButtons::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_FromArgb~cf31d52fcb.html">RadioButtons::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_void~555a3f61fa.html">RadioButtons::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_IsFocusable~afc3a878de.html">RadioButtons::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_Select~fd94c5e766.html">RadioButtons::Select</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_AddItem~fec368c850.html">RadioButtons::AddItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_ItemRect~c944c99cbb.html">RadioButtons::ItemRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_IndicatorRect~c3d2a10d4b.html">RadioButtons::IndicatorRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_MeasureOverride~faa8437799.html">RadioButtons::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_ArrangeOverride~119b092ee3.html">RadioButtons::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_OnRender~7cc974ea44.html">RadioButtons::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_OnMousePressed~6fff7dce5b.html">RadioButtons::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_OnKeyPressed~8bdbac3136.html">RadioButtons::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_ApplyThemeForeground~645f8dc079.html">RadioButtons::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RadioButtons_ApplyThemeSurface~fd1396c9fa.html">RadioButtons::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

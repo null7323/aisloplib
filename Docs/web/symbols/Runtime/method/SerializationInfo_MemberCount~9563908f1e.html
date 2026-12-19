@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SerializationInfo::MemberCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SerializationInfo::MemberCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/Serialization/Serialization.h</code> · 第 179 行 · 命名空间 <code>ASL::Runtime::Serialization</code></p>
+<h2>签名</h2>
+<pre><code>SizeType MemberCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>MemberCount</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SerializationInfo</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/Serialization/Serialization.h&quot;
+
+using ExampleType = ASL::Runtime::Serialization::SerializationInfo;
+ExampleType instance{};
+instance.MemberCount();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/method/SerializationInfo_SerializationInfo~8c7ea85bb5.html">SerializationInfo::SerializationInfo</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_SerializationInfo~66ae6a106c.html">SerializationInfo::SerializationInfo</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_FullTypeName~1475488919.html">SerializationInfo::FullTypeName</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AssemblyName~d236150a15.html">SerializationInfo::AssemblyName</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_MemberCount~9563908f1e.html">SerializationInfo::MemberCount</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_Contains~c00809913a.html">SerializationInfo::Contains</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AddValue~a1821f9ce2.html">SerializationInfo::AddValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AddValue~be5033f1bd.html">SerializationInfo::AddValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AddValue~427b0582fb.html">SerializationInfo::AddValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AddValue~cbb43ca74d.html">SerializationInfo::AddValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AddValue~94b5663cf9.html">SerializationInfo::AddValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AddValue~68bb10fbaf.html">SerializationInfo::AddValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_AddValue~908a68ce2b.html">SerializationInfo::AddValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_TryGetValue~7807e165af.html">SerializationInfo::TryGetValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_GetValue~3f9d98730f.html">SerializationInfo::GetValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_GetRequiredValue~973be9caca.html">SerializationInfo::GetRequiredValue</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_GetBoolean~9619fcfbe9.html">SerializationInfo::GetBoolean</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_GetInt64~782887e58a.html">SerializationInfo::GetInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_GetDouble~c5aa65fa35.html">SerializationInfo::GetDouble</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_GetString~884b9e3b4f.html">SerializationInfo::GetString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/SerializationInfo_RemoveValue~4c2f882ada.html">SerializationInfo::RemoveValue</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

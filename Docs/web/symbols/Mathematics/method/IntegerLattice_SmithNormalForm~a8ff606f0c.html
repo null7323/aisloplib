@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntegerLattice::SmithNormalForm（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IntegerLattice::SmithNormalForm</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/IntegerLattice.h</code> · 第 398 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static SmithResult SmithNormalForm(const IntegerMatrix&amp; input)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算 Smith 标准形 S = U·A·V。</p><h3>补充说明</h3><p>算法是「反复用行/列初等变换把当前子矩阵的非零元压到 (k,k)，再用带余除法 把第 k 行第 k 列以外全部清成 0，若余数非零就换主元重来」。 每次操作都**同时**作用在 U（左）与 V（右）上，因此 U·A·V == S 恒成立； 测试就是拿这条等式当硬约束。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SmithNormalForm(...)</code> 直接调用，无需实例。 返回类型：<code>SmithResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>const IntegerMatrix&amp;</code></td><td>输入整数矩阵。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SmithResult</code></li>
+<li><strong>返回说明</strong>：S、U、V 与秩；输入为空时返回空结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/IntegerLattice.h&quot;
+
+ASL::Mathematics::IntegerLattice::SmithNormalForm(1);</code></pre>
+<h2>预期结果</h2>
+<p>S、U、V 与秩；输入为空时返回空结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/field/IntegerLattice_DefaultDeltaNumerator~6ff9b1ee5d.html">IntegerLattice::DefaultDeltaNumerator</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/IntegerLattice_DefaultDeltaDenominator~4360651cdf.html">IntegerLattice::DefaultDeltaDenominator</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/method/IntegerLattice_IntegerLattice~202cea5371.html">IntegerLattice::IntegerLattice</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerLattice_Abs~9e49ad97d8.html">IntegerLattice::Abs</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerLattice_Gcd~0ca5500a37.html">IntegerLattice::Gcd</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerLattice_SquaredNorm~761f833e00.html">IntegerLattice::SquaredNorm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerLattice_Determinant~e233208a12.html">IntegerLattice::Determinant</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerLattice_SmithNormalForm~a8ff606f0c.html">IntegerLattice::SmithNormalForm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerLattice_HermiteNormalForm~81f360482d.html">IntegerLattice::HermiteNormalForm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerLattice_Reduce~1f5a2ba2de.html">IntegerLattice::Reduce</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

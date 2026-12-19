@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShortestPath::AStar（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ShortestPath::AStar</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/GraphAlgorithms.h</code> · 第 1055 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool AStar(const Graph&amp; graph, SizeType source, SizeType target, Delegate&lt;double(SizeType, SizeType)&gt; heuristic, Collections::List&lt;SizeType&gt;&amp; path, double&amp; cost, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>A* 单源单目标最短路径；启发式函数由调用方提供。</p><h3>补充说明</h3><p>时间复杂度取决于启发式质量：h 恒为 0 时退化为 Dijkstra，O(E log V)； h 越接近真实距离，扩展的顶点越少。空间 O(V)。 可采纳性（h(n) 不超过 n 到目标的真实距离）与一致性 （h(n) 不超过 w(n, n&#x27;) + h(n&#x27;)）由调用方保证——本函数无法在事先 验证，只能在注释里声明契约。违反一致性时与 Dijkstra 共用&quot;弹出即定稿&quot; 的剪枝会错过更优路径，因此不要把随意的估计函数传进来。 目标不可达与&quot;算法失败&quot;用同一返回值区分不了，但 error 文本会说明， 且 cost 恒为 +infinity，调用方应先看返回值再看 error。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::AStar(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>graph</code></td><td><code>const Graph&amp;</code></td><td>待计算的图；要求非负权，否则返回 false（A* 的正确性依赖非负权）。</td></tr><tr><td><code>source</code></td><td><code>SizeType</code></td><td>源点编号。</td></tr><tr><td><code>target</code></td><td><code>SizeType</code></td><td>目标顶点编号。</td></tr><tr><td><code>heuristic</code></td><td><code>Delegate&lt;double(SizeType, SizeType)&gt;</code></td><td>启发式估计：给定 (from, to) 返回 from 到 to 的距离下界；必须可采纳且一致，否则结果可能不是最优。</td></tr><tr><td><code>path</code></td><td><code>Collections::List&lt;SizeType&gt;&amp;</code></td><td>输出参数：成功时是从 source 到 target 的完整顶点序列；失败时被清空。</td></tr><tr><td><code>cost</code></td><td><code>double&amp;</code></td><td>输出参数：成功时是路径总权重；失败时为 +infinity。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：找到路径返回 true；参数越界、存在负权、启发式为空或目标不可达时返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/GraphAlgorithms.h&quot;
+
+// 准备 path（类型 Collections::List&lt;SizeType&gt;&amp;）
+ASL::double cost{};
+ASL::String error{};
+ASL::Algorithms::ShortestPath::AStar({}, 1, 1, 1, path, cost, error);</code></pre>
+<h2>预期结果</h2>
+<p>找到路径返回 true；参数越界、存在负权、启发式为空或目标不可达时返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/ShortestPath_Dijkstra~b1037e3162.html">ShortestPath::Dijkstra</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/ShortestPath_BellmanFord~edecebefaa.html">ShortestPath::BellmanFord</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/ShortestPath_FloydWarshall~1fe7445088.html">ShortestPath::FloydWarshall</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/ShortestPath_AStar~5aec88019c.html">ShortestPath::AStar</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

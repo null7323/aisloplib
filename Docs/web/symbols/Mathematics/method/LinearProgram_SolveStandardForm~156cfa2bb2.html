@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinearProgram::SolveStandardForm（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LinearProgram::SolveStandardForm</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/LinearProgramming.h</code> · 第 502 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static LpResult SolveStandardForm( SizeType variables, SizeType constraintRows, const Collections::List&lt;Float64&gt;&amp; standardCoefficients, const Collections::List&lt;Float64&gt;&amp; rightHandSide, const Collections::List&lt;Float64&gt;&amp; costs, UInt32 maxIterations = 10000)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>标准型求解：min c&#x27;x，Ax = b，x &gt;= 0（b &lt; 0 的行自动翻转）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SolveStandardForm(...)</code> 直接调用，无需实例。 返回类型：<code>LpResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>variables</code></td><td><code>SizeType</code></td><td>决策变量数 n。</td></tr><tr><td><code>constraintRows</code></td><td><code>SizeType</code></td><td>约束行数 m。</td></tr><tr><td><code>standardCoefficients</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>A（m * n，行主序）。</td></tr><tr><td><code>rightHandSide</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>b（长度 m）。</td></tr><tr><td><code>costs</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>c（长度 n）。</td></tr><tr><td><code>maxIterations</code></td><td><code>UInt32</code></td><td>迭代上限。（默认 <code>10000</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>LpResult</code></li>
+<li><strong>返回说明</strong>：求解结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/LinearProgramming.h&quot;
+
+ASL::Mathematics::LinearProgram::SolveStandardForm(1, 1, 1.0, 1.0, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>求解结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/LinearProgram_LinearProgram~cd50af38c4.html">LinearProgram::LinearProgram</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/LinearProgram_Solve~8026e1ebf1.html">LinearProgram::Solve</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/LinearProgram_SolveStandardForm~156cfa2bb2.html">LinearProgram::SolveStandardForm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/LinearProgram_SolveMixedInteger~b4ee8ec325.html">LinearProgram::SolveMixedInteger</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/LinearProgram_SolveInteger~d22a265cd8.html">LinearProgram::SolveInteger</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

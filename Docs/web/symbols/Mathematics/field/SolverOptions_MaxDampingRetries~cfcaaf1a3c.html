@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolverOptions::MaxDampingRetries（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>SolverOptions::MaxDampingRetries</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/NonlinearLeastSquares.h</code> · 第 642 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>Int32 MaxDampingRetries = 64</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>同一步内最多重试的阻尼次数。</p><h3>要点</h3><p>字段类型：<code>Int32 MaxDampingRetries = 64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/NonlinearLeastSquares.h&quot;
+
+using ExampleType = ASL::Mathematics::SolverOptions;
+ExampleType value{};
+auto field = value.MaxDampingRetries;  // 字段类型：Int32 MaxDampingRetries = 64</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/field/SolverOptions_MaxIterations~e653357d7b.html">SolverOptions::MaxIterations</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_GradientTolerance~191eacbb76.html">SolverOptions::GradientTolerance</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_StepTolerance~be6464d275.html">SolverOptions::StepTolerance</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_InitialLambda~271cef4580.html">SolverOptions::InitialLambda</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_LambdaIncrease~87f93f4a85.html">SolverOptions::LambdaIncrease</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_LambdaDecrease~4d612ce8ce.html">SolverOptions::LambdaDecrease</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_LambdaMinimum~952d16fe4b.html">SolverOptions::LambdaMinimum</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_LambdaMaximum~7415a8ac45.html">SolverOptions::LambdaMaximum</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_MaxDampingRetries~cfcaaf1a3c.html">SolverOptions::MaxDampingRetries</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_FiniteDifferenceStep~527c0627fa.html">SolverOptions::FiniteDifferenceStep</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_RobustEnabled~49e60f39e9.html">SolverOptions::RobustEnabled</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_Loss~d0da33327b.html">SolverOptions::Loss</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/SolverOptions_RobustDelta~bd74105711.html">SolverOptions::RobustDelta</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

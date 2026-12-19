@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolAllocator::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PoolAllocator::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/Allocator.h</code> · 第 720 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>bool operator==(const PoolAllocator&amp; other) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>PoolAllocator</code> 对象调用。 返回类型：<code>bool operator==</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const PoolAllocator&amp;</code></td><td>输入参数 <code>other</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool operator==</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/Allocator.h&quot;
+
+using ExampleType = ASL::Memory::PoolAllocator;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/alias/PoolAllocator_ValueType~d6a1753f31.html">PoolAllocator::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Memory/type/PoolAllocator_Rebind~478c7ee6f8.html">PoolAllocator::Rebind</a> <span class="badge">类型</span></li><li><a href="../../Memory/field/PoolAllocator_Capacity~acbfd297db.html">PoolAllocator::Capacity</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/PoolAllocator_PropagateOnCopyAssignment~a2dc16a25b.html">PoolAllocator::PropagateOnCopyAssignment</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/PoolAllocator_PropagateOnMoveAssignment~5da7a493e8.html">PoolAllocator::PropagateOnMoveAssignment</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/PoolAllocator_PropagateOnSwap~18ad03179e.html">PoolAllocator::PropagateOnSwap</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/PoolAllocator_IsAlwaysEqual~031e1a501f.html">PoolAllocator::IsAlwaysEqual</a> <span class="badge">字段</span></li><li><a href="../../Memory/method/PoolAllocator_PoolAllocator~c58dad36b0.html">PoolAllocator::PoolAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_PoolAllocator~ffdd0ab557.html">PoolAllocator::PoolAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_PoolAllocator~6ac3016234.html">PoolAllocator::PoolAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_operator~ccc60f9345.html">PoolAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_operator~18037e4cd6.html">PoolAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_-PoolAllocator~7092ec068c.html">PoolAllocator::~PoolAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_Allocate~45c63916a3.html">PoolAllocator::Allocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_Deallocate~eb48667771.html">PoolAllocator::Deallocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_Construct~9d85a35bf8.html">PoolAllocator::Construct</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_Destroy~f5f38731f7.html">PoolAllocator::Destroy</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_MaxSize~ceb0352003.html">PoolAllocator::MaxSize</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_Used~f4e3dae54d.html">PoolAllocator::Used</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_Available~8c895cea45.html">PoolAllocator::Available</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_IsFull~a4993d4a38.html">PoolAllocator::IsFull</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_operator~8624dc82db.html">PoolAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/PoolAllocator_operator~bc778df994.html">PoolAllocator::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

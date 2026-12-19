@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL 符号总目录</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../api.html">模块 API</a>
+  <a class="top-link" href="../cheatsheet.html">速查表</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article>
+<h1>ASL 逐符号文档目录</h1>
+<p class="muted">共 <b>46315</b> 个独立符号网页：每个类型、方法、字段、别名与枚举值均拥有独立页面，包含详细语义、参数、示例与预期结果。</p>
+<div class="sym-filters">
+  <input id="q" type="search" placeholder="搜索类型 / 方法 / 作用域（Ctrl+K）" autocomplete="off">
+  <select id="module"><option value="">全部模块</option><option value="Agent">Agent</option><option value="Algorithms">Algorithms</option><option value="Bioinformatics">Bioinformatics</option><option value="Buffers">Buffers</option><option value="Caching">Caching</option><option value="Channels">Channels</option><option value="Cli">Cli</option><option value="CodeDom">CodeDom</option><option value="Collections">Collections</option><option value="ComponentModel">ComponentModel</option><option value="Compression">Compression</option><option value="Configuration">Configuration</option><option value="Core">Core</option><option value="Cryptography">Cryptography</option><option value="Data">Data</option><option value="Decimal.h">Decimal.h</option><option value="Diagnostics">Diagnostics</option><option value="Drawing">Drawing</option><option value="Dynamic">Dynamic</option><option value="Emulation">Emulation</option><option value="Formats">Formats</option><option value="Geometry">Geometry</option><option value="Globalization">Globalization</option><option value="Graphics">Graphics</option><option value="Gui">Gui</option><option value="Hardware">Hardware</option><option value="IO">IO</option><option value="Imaging">Imaging</option><option value="Linq">Linq</option><option value="MachineLearning">MachineLearning</option><option value="Mathematics">Mathematics</option><option value="Media">Media</option><option value="Memory">Memory</option><option value="Microsoft">Microsoft</option><option value="Net">Net</option><option value="Network">Network</option><option value="Numerics">Numerics</option><option value="OSLibrary">OSLibrary</option><option value="Reactive">Reactive</option><option value="Reflection">Reflection</option><option value="Resources">Resources</option><option value="ReverseEngineering">ReverseEngineering</option><option value="Runtime">Runtime</option><option value="Scripting">Scripting</option><option value="Security">Security</option><option value="Serialization">Serialization</option><option value="ServiceProcess">ServiceProcess</option><option value="SignalProcessing">SignalProcessing</option><option value="String.h">String.h</option><option value="Text">Text</option><option value="Threading">Threading</option><option value="Time">Time</option><option value="Timers">Timers</option><option value="Transactions">Transactions</option><option value="Utility">Utility</option><option value="WebUi">WebUi</option><option value="Xml">Xml</option></select>
+  <select id="kind"><option value="">全部类别</option><option value="type">类型</option><option value="method">方法</option><option value="field">字段</option><option value="alias">别名</option><option value="enumvalue">枚举值</option></select>
+</div>
+<p class="muted" id="count"></p>
+<div id="sym-results"></div>
+</article></main>
+<script src="../app.js"></script>
+<script src="symbol-index.js"></script>
+<script>
+(function(){
+  var data = window.ASL_SYMBOLS || [];
+  var q = document.getElementById('q'), mod = document.getElementById('module'),
+      kind = document.getElementById('kind'), out = document.getElementById('sym-results'),
+      count = document.getElementById('count');
+  function render(){
+    var term = q.value.trim().toLowerCase(), shown = [];
+    for (var i = 0; i < data.length; i++) {
+      var s = data[i];
+      if (mod.value && s.m !== mod.value) continue;
+      if (kind.value && s.k !== kind.value) continue;
+      if (term && (s.n + ' ' + s.s + ' ' + s.d).toLowerCase().indexOf(term) < 0) continue;
+      shown.push(s);
+      if (shown.length >= 300) break;
+    }
+    count.textContent = '显示 ' + shown.length + ' 项（共 ' + data.length + ' 项，输入关键字缩小范围）';
+    out.innerHTML = shown.map(function(s){
+      return '<a href="' + s.h + '"><code>' + s.t + '</code> <span class="badge">' + s.kl + '</span>'
+        + '<small>' + s.m + ' · ' + s.d + '</small></a>';
+    }).join('');
+  }
+  q.addEventListener('input', render);
+  mod.addEventListener('change', render);
+  kind.addEventListener('change', render);
+  document.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

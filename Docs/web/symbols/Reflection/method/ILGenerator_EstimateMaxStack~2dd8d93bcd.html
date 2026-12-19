@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILGenerator::EstimateMaxStack（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Reflection.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Reflection.html">Reflection</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ILGenerator::EstimateMaxStack</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Reflection/Emit/ILGenerator.h</code> · 第 697 行 · 命名空间 <code>ASL::Reflection::Emit</code></p>
+<h2>签名</h2>
+<pre><code>Int32 EstimateMaxStack() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>粗略的栈深度变化（用于自检：负值代表消耗）</p><h3>补充说明</h3><p>逐指令按 pop/push 计数，可变操作数记为 0，故分支汇合处会低估；耗尽后从 0 重新累计。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ILGenerator</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：返回估算的峰值栈深，保底为 8；仅用于自检，不可替代方法头中的 maxstack 字段。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Reflection/Emit/ILGenerator.h&quot;
+
+using ExampleType = ASL::Reflection::Emit::ILGenerator;
+ExampleType instance{};
+instance.EstimateMaxStack();</code></pre>
+<h2>预期结果</h2>
+<p>返回估算的峰值栈深，保底为 8；仅用于自检，不可替代方法头中的 maxstack 字段。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Reflection/method/ILGenerator_ILGenerator~2d284aa0be.html">ILGenerator::ILGenerator</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_DeclareLocal~94e6c4847f.html">ILGenerator::DeclareLocal</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Locals~35acbac31b.html">ILGenerator::Locals</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_DefineLabel~6023c21057.html">ILGenerator::DefineLabel</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_MarkLabel~063da827a1.html">ILGenerator::MarkLabel</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Emit~3aaaa8fe8f.html">ILGenerator::Emit</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Emit~3ad3eef036.html">ILGenerator::Emit</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Emit~0f6bef2532.html">ILGenerator::Emit</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Emit~c02279a54c.html">ILGenerator::Emit</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Emit~8debe07688.html">ILGenerator::Emit</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_EmitToken~3cb155b972.html">ILGenerator::EmitToken</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Emit~4324fa8c3f.html">ILGenerator::Emit</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_EmitSwitch~1cf3abe9c3.html">ILGenerator::EmitSwitch</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_ToBytes~1c6a7e396d.html">ILGenerator::ToBytes</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Length~03ea37c74e.html">ILGenerator::Length</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Code~c72d0f900e.html">ILGenerator::Code</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_Strings~641ab5bc37.html">ILGenerator::Strings</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_MemberReferences~ba46efb89d.html">ILGenerator::MemberReferences</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/ILGenerator_EstimateMaxStack~2dd8d93bcd.html">ILGenerator::EstimateMaxStack</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button::SetText（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Button::SetText</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Ui/UiControls.h</code> · 第 632 行 · 命名空间 <code>ASL::Graphics::Ui</code></p>
+<h2>签名</h2>
+<pre><code>void SetText(String value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置文字。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Button</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>String</code></td><td>文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Ui/UiControls.h&quot;
+
+using ExampleType = ASL::Graphics::Ui::Button;
+ExampleType instance{};
+instance.SetText(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/field/Button_Click~feaefd1daa.html">Button::Click</a> <span class="badge">字段</span></li><li><a href="../../Graphics/method/Button_Button~f370dc164d.html">Button::Button</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_SetText~02674e5684.html">Button::SetText</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_Text~5ee0d7c99e.html">Button::Text</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_SetEnabled~76a54818d6.html">Button::SetEnabled</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_IsEnabled~38c5e6229f.html">Button::IsEnabled</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_IsHovered~46c550605c.html">Button::IsHovered</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_OnPointerEnter~9247792185.html">Button::OnPointerEnter</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_OnPointerLeave~9728532b0d.html">Button::OnPointerLeave</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_OnPointerDown~e1abe81132.html">Button::OnPointerDown</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Button_OnPointerUp~b18f6d8eb6.html">Button::OnPointerUp</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

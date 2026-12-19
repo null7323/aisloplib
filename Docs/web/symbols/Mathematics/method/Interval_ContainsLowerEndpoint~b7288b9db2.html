@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval::ContainsLowerEndpoint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Interval::ContainsLowerEndpoint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Interval.h</code> · 第 217 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>constexpr bool ContainsLowerEndpoint(const Interval&amp; other) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>比较两个区间的下界关系：本区间不晚于 other 的下界且包含其下界。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Interval</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const Interval&amp;</code></td><td>被比较区间。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：满足时返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Interval.h&quot;
+
+using ExampleType = ASL::Mathematics::Interval;
+ExampleType instance{};
+instance.ContainsLowerEndpoint(1);</code></pre>
+<h2>预期结果</h2>
+<p>满足时返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/Interval_Interval~be2e2d0e0c.html">Interval::Interval</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Closed~7edf0414cb.html">Interval::Closed</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Open~9aa7c435b2.html">Interval::Open</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_ClosedOpen~9dfd78e299.html">Interval::ClosedOpen</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_OpenClosed~2fa88d2be0.html">Interval::OpenClosed</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Degenerate~57975c3397.html">Interval::Degenerate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Empty~73ef272d4d.html">Interval::Empty</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_IsEmpty~00ebcd6a37.html">Interval::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Lower~acd8f641a6.html">Interval::Lower</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Upper~49fd65cf68.html">Interval::Upper</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_IsLowerClosed~f8d5dbed92.html">Interval::IsLowerClosed</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_IsUpperClosed~1c1f37f5e5.html">Interval::IsUpperClosed</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_IsDegenerate~bb1c0e7e0b.html">Interval::IsDegenerate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Contains~ef762a25ab.html">Interval::Contains</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Contains~d9043e9f9e.html">Interval::Contains</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_ContainsLowerEndpoint~b7288b9db2.html">Interval::ContainsLowerEndpoint</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_ContainsUpperEndpoint~8bcf408b66.html">Interval::ContainsUpperEndpoint</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Intersects~57ee6ba183.html">Interval::Intersects</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Intersection~c9b24e0cff.html">Interval::Intersection</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Hull~1826db387b.html">Interval::Hull</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Width~e9041d8da3.html">Interval::Width</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Midpoint~7fbe8a88ac.html">Interval::Midpoint</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_Translate~82b8dca841.html">Interval::Translate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_operator~9967a634dc.html">Interval::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_operator~8f94b8b3bf.html">Interval::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_operator~51005d7f94.html">Interval::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Interval_operator~f340236edd.html">Interval::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

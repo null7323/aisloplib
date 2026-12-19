@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zlib（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>Zlib</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/Deflate.h</code> · 第 2545 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>class Zlib final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>RFC 1950 zlib 容器：2 字节头 + DEFLATE 数据 + 大端 Adler-32。</p><h3>补充说明</h3><p>与 <code>Deflate</code> 的差别只在包装：头部携带压缩等级提示与窗口大小，尾部带 完整性校验。解压时**必须**校验 Adler-32，否则截断/篡改的数据会被当成成功。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/Compression/Deflate.h</code> 第 2545 行。 成员规模：当前头文件内该作用域共收录 95 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/Deflate.h&quot;
+
+// 类型：RFC 1950 zlib 容器：2 字节头 + DEFLATE 数据 + 大端 Adler-32。
+using ExampleType = ASL::Compression::Zlib;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/type/Bwt~2d33b5946f.html">Bwt</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/BwtCodec~5e9ca344da.html">BwtCodec</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/BwtStreamEncoder~8a18b74c8b.html">BwtStreamEncoder</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/BwtStreamDecoder~328c11f3de.html">BwtStreamDecoder</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/DeflateLevel~cb42e3247d.html">DeflateLevel</a> <span class="badge">类型</span></li><li><a href="../../Compression/enumvalue/Store~149278ec16.html">Store</a> <span class="badge">枚举值</span></li><li><a href="../../Compression/enumvalue/Fast~4f7e9c8ad2.html">Fast</a> <span class="badge">枚举值</span></li><li><a href="../../Compression/enumvalue/Default~bb08d37dbb.html">Default</a> <span class="badge">枚举值</span></li><li><a href="../../Compression/enumvalue/Best~44a57b9711.html">Best</a> <span class="badge">枚举值</span></li><li><a href="../../Compression/type/InflateStatus~e4fcf3ffed.html">InflateStatus</a> <span class="badge">类型</span></li><li><a href="../../Compression/enumvalue/BlockComplete~5177b61607.html">BlockComplete</a> <span class="badge">枚举值</span></li><li><a href="../../Compression/enumvalue/NeedMoreInput~fc590586df.html">NeedMoreInput</a> <span class="badge">枚举值</span></li><li><a href="../../Compression/enumvalue/Failed~159ca24245.html">Failed</a> <span class="badge">枚举值</span></li><li><a href="../../Compression/method/ReverseBits~c1f26a13b0.html">ReverseBits</a> <span class="badge">方法</span></li><li><a href="../../Compression/field/WindowSize~1817f86732.html">WindowSize</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/MinMatchLength~9539e02c66.html">MinMatchLength</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/MaxMatchLength~f77236d1e2.html">MaxMatchLength</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/MaxCodeLength~929caf82f6.html">MaxCodeLength</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/LiteralSymbolCount~f54831731d.html">LiteralSymbolCount</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/DistanceSymbolCount~f3d15962e4.html">DistanceSymbolCount</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/HashBucketCount~46535c9799.html">HashBucketCount</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/MaxStoredBlock~c95b23f496.html">MaxStoredBlock</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/MaxBlockTokens~757679421a.html">MaxBlockTokens</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/LengthBase~24f4361940.html">LengthBase</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/LengthExtraBits~c847547242.html">LengthExtraBits</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/DistanceBase~28b5e232cf.html">DistanceBase</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/DistanceExtraBits~5372ec855c.html">DistanceExtraBits</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/CodeLengthOrder~5c6cf5b787.html">CodeLengthOrder</a> <span class="badge">字段</span></li><li><a href="../../Compression/method/LengthCodeIndex~7e656647c2.html">LengthCodeIndex</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/DistanceCodeIndex~fc3ebce083.html">DistanceCodeIndex</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/FillFixedLiteralLengths~3c124f46c9.html">FillFixedLiteralLengths</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Hash3~f971b97a56.html">Hash3</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/ChainLimit~090e42a181.html">ChainLimit</a> <span class="badge">方法</span></li><li><a href="../../Compression/type/BitWriter~630994dc32.html">BitWriter</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/BitReader~4f26343256.html">BitReader</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/Checksums~5f0f703f47.html">Checksums</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/HuffmanCode~d3a0b633ac.html">HuffmanCode</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/Deflate~fff0c55b38.html">Deflate</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/Zlib~9bee82d6ad.html">Zlib</a> <span class="badge">类型</span></li><li><a href="../../Compression/type/CompressionUtil~2dcff9bda3.html">CompressionUtil</a> <span class="badge">类型</span></li><li class="muted">… 另有 55 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

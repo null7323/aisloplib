@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D9ConstantTable::Parse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D9ConstantTable::Parse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D9/D3D9Advanced.h</code> · 第 1100 行 · 命名空间 <code>ASL::Graphics::Direct3D9</code></p>
+<h2>签名</h2>
+<pre><code>static bool Parse(const void* bytecode, SizeType bytecodeSize, D3D9ConstantTable&amp; out, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析 vs_3_0 / ps_3_0 字节码里的 CTAB。</p><h3>补充说明</h3><p>只接受 SM3 及以上（低 16 位的 major &gt;= 3）：SM1/SM2 没有常量表注释块。 找不到 CTAB 也算失败——那说明字节码是 stripped 的（某些优化等级会 去掉注释），此时调用方必须自己记录常量名与寄存器映射。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Parse(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>bytecode</code></td><td><code>const void*</code></td><td>着色器字节码起始地址。</td></tr><tr><td><code>bytecodeSize</code></td><td><code>SizeType</code></td><td>字节码长度（字节）。</td></tr><tr><td><code>out</code></td><td><code>D3D9ConstantTable&amp;</code></td><td>输出：解析结果（失败时被清空）。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>输出：失败原因（中文、可直接展示）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D9/D3D9Advanced.h&quot;
+
+ASL::D3D9ConstantTable out{};
+ASL::String error{};
+ASL::Graphics::Direct3D9::D3D9ConstantTable::Parse(nullptr, 1, out, error);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D9ConstantTable_Parse~1f9a9943b5.html">D3D9ConstantTable::Parse</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9ConstantTable_Constants~e3ddbe238b.html">D3D9ConstantTable::Constants</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9ConstantTable_TryFind~4154e951c5.html">D3D9ConstantTable::TryFind</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9ConstantTable_IsValid~d01579a04e.html">D3D9ConstantTable::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9ConstantTable_Version~26edcc1300.html">D3D9ConstantTable::Version</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9ConstantTable_Target~f7f6c019b4.html">D3D9ConstantTable::Target</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9ConstantTable_ToText~a5cfc2c926.html">D3D9ConstantTable::ToText</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9ConstantTable_Reset~455bb88002.html">D3D9ConstantTable::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

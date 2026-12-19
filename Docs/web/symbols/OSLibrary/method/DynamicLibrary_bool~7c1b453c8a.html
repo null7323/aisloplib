@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynamicLibrary::bool（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DynamicLibrary::bool</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/Modules.h</code> · 第 224 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>explicit operator bool() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>显式判断运算符（便于 <code>if (library)</code>）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DynamicLibrary</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：已加载时 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/Modules.h&quot;
+
+using ExampleType = ASL::OSLibrary::Windows::DynamicLibrary;
+ExampleType instance{};
+instance.bool();</code></pre>
+<h2>预期结果</h2>
+<p>已加载时 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/DynamicLibrary_DynamicLibrary~927d7ce7aa.html">DynamicLibrary::DynamicLibrary</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_DynamicLibrary~af0f80c820.html">DynamicLibrary::DynamicLibrary</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Load~203587ee58.html">DynamicLibrary::Load</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_TryLoad~933bf84426.html">DynamicLibrary::TryLoad</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_IsLoaded~b22ba9975c.html">DynamicLibrary::IsLoaded</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Handle~190a9fd2c9.html">DynamicLibrary::Handle</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_bool~7c1b453c8a.html">DynamicLibrary::bool</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Path~54428c5a4a.html">DynamicLibrary::Path</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Name~c93b1c3d83.html">DynamicLibrary::Name</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_SymbolAddress~4062e4341c.html">DynamicLibrary::SymbolAddress</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_SymbolAddress~cdc5aeda98.html">DynamicLibrary::SymbolAddress</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_GetSymbol~a687ac8ad6.html">DynamicLibrary::GetSymbol</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_RequireSymbol~cac310cf9a.html">DynamicLibrary::RequireSymbol</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_HasSymbol~5408069a88.html">DynamicLibrary::HasSymbol</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Pin~6a31118714.html">DynamicLibrary::Pin</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Exports~3c85d17b7a.html">DynamicLibrary::Exports</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Share~10219d43ba.html">DynamicLibrary::Share</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Unload~b495253fc9.html">DynamicLibrary::Unload</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/DynamicLibrary_Release~86a3b16681.html">DynamicLibrary::Release</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

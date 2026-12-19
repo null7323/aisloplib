@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransformerDecoder::TransformerDecoder（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-MachineLearning.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-MachineLearning.html">MachineLearning</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TransformerDecoder::TransformerDecoder</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/MachineLearning/TransformerDecoder.h</code> · 第 83 行 · 命名空间 <code>ASL::MachineLearning</code></p>
+<h2>签名</h2>
+<pre><code>explicit TransformerDecoder(const Config&amp; config, UInt32 seed = 42) : decoderConfig(config) , valid(false) , block(TransformerBlock::Config{ config.ModelDim, config.Heads, config.FfnDim, config.Epsilon}, seed)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造解码器块并以固定 seed 初始化全部权重（自注意力与交叉注意力各四块 [ModelDim,ModelDim] 投影矩阵；FFN 与 LayerNorm 由内部 TransformerBlock 生成）。</p><h3>补充说明</h3><p>为什么八块投影矩阵用同一个 engine 依序生成：顺序固定本身即可复现性的一部分， 且保证 self 与 cross 的 W^Q/W^K/W^V/W^O 互不相等，两个子层学到不同的投影。 标准差取 0.02 与 Attention::MultiHeadAttention 一致，避免初始 softmax 饱和。 Config 非法时不初始化权重、valid 置 false，之后所有方法返回空矩阵。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TransformerDecoder</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>config</code></td><td><code>const Config&amp;</code></td><td>解码器块配置。</td></tr><tr><td><code>seed</code></td><td><code>UInt32</code></td><td>确定性 PRNG 种子，默认 42。（默认 <code>42</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/MachineLearning/TransformerDecoder.h&quot;
+
+ASL::MachineLearning::TransformerDecoder instance({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../MachineLearning/type/TransformerDecoder_Config~c72e3db3d9.html">TransformerDecoder::Config</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_TransformerDecoder~ded92ab540.html">TransformerDecoder::TransformerDecoder</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_Forward~7033d8561c.html">TransformerDecoder::Forward</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_Forward~926c185016.html">TransformerDecoder::Forward</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_Step~0523a6bb43.html">TransformerDecoder::Step</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_ParameterCount~1cf6df6892.html">TransformerDecoder::ParameterCount</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_IsCausalMaskCorrect~f18e6a5a51.html">TransformerDecoder::IsCausalMaskCorrect</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizard::FromArgb（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Wizard::FromArgb</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWizard.h</code> · 第 62 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Drawing::Color TitleColor = Drawing::Color::FromArgb(0xFF202124u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>标题文字颜色。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Wizard</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>xFF202124u</code></td><td><code>0</code></td><td>参数 xFF202124u 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWizard.h&quot;
+
+using ExampleType = ASL::Gui::Wizard;
+ExampleType instance{};
+instance.FromArgb({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/Wizard_GetTypeName~1ce8671480.html">Wizard::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Wizard_Steps~a8a067b9a4.html">Wizard::Steps</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Wizard_CurrentIndex~1ca3f328f8.html">Wizard::CurrentIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Wizard_StepHeaderHeight~c934ed5279.html">Wizard::StepHeaderHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Wizard_FooterHeight~0f4bf68851.html">Wizard::FooterHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Wizard_ButtonWidth~a9455acd08.html">Wizard::ButtonWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Wizard_ButtonHeight~5f8864e0e2.html">Wizard::ButtonHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Wizard_PreferredWidth~6d8f76feb4.html">Wizard::PreferredWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Wizard_PreferredHeight~5ba7a7ff67.html">Wizard::PreferredHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Wizard_FromArgb~76dd05551f.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~1078eb05d0.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~50f44a3443.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~595ba43f35.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~304aff730c.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~e74a75fe18.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~d3f0a44701.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~62dfe31d10.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~50e1f92b62.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FromArgb~72c6fea64c.html">Wizard::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_void~ecdc5dd033.html">Wizard::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_void~cd7850f15c.html">Wizard::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_void~9c852d658b.html">Wizard::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_Wizard~b827ba29bc.html">Wizard::Wizard</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_StepCount~8762afebe0.html">Wizard::StepCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_IsLastStep~81896f619b.html">Wizard::IsLastStep</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_IsFirstStep~3a9f6ca131.html">Wizard::IsFirstStep</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_CurrentStep~e996c03d16.html">Wizard::CurrentStep</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_AddStep~7713029db8.html">Wizard::AddStep</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_GoTo~8a57ef4fea.html">Wizard::GoTo</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_Next~f5efa16daa.html">Wizard::Next</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_Back~658af440d3.html">Wizard::Back</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_Cancel~7c47b1d234.html">Wizard::Cancel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_Reset~38ba6493d3.html">Wizard::Reset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_HeaderRect~1c2b4d9a9c.html">Wizard::HeaderRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_FooterRect~6c2e517605.html">Wizard::FooterRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_ContentRect~48b5513767.html">Wizard::ContentRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_DotRect~a0d987594d.html">Wizard::DotRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_ButtonRect~f730573386.html">Wizard::ButtonRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_MeasureOverride~87b8afdb86.html">Wizard::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Wizard_ArrangeOverride~9345c10467.html">Wizard::ArrangeOverride</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

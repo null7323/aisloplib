@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataColumnCollection::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DataColumnCollection::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/DataTable.h</code> · 第 516 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>const DataColumn&amp; operator[](const String&amp; name) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>DataColumnCollection</code> 对象调用。 返回类型：<code>const DataColumn&amp; operator[]</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>const String&amp;</code></td><td>输入参数 <code>name</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const DataColumn&amp; operator[]</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/DataTable.h&quot;
+
+using ExampleType = ASL::Data::DataColumnCollection;
+ExampleType instance{};
+instance.operator(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/DataColumnCollection_DataColumnCollection~0b3539e5ef.html">DataColumnCollection::DataColumnCollection</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Count~506e96cf3e.html">DataColumnCollection::Count</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_IsEmpty~b77cfa0890.html">DataColumnCollection::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_operator~b71f3b46b8.html">DataColumnCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_operator~ef670c4352.html">DataColumnCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_operator~6c7eba254e.html">DataColumnCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_operator~e3db368c23.html">DataColumnCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Add~05d5d2b66c.html">DataColumnCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Add~6c6c9f3489.html">DataColumnCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Add~5313dc6f98.html">DataColumnCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Contains~9265cee78c.html">DataColumnCollection::Contains</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Find~b3d81ed151.html">DataColumnCollection::Find</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_IndexOf~f4fde5ee23.html">DataColumnCollection::IndexOf</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Remove~9e9e389b4e.html">DataColumnCollection::Remove</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_RemoveAt~61760bd27d.html">DataColumnCollection::RemoveAt</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Clear~080f289c3f.html">DataColumnCollection::Clear</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Begin~2ed094a103.html">DataColumnCollection::Begin</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_End~2be78ca8cc.html">DataColumnCollection::End</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_Begin~0b7d000a7b.html">DataColumnCollection::Begin</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumnCollection_End~77bbcd838a.html">DataColumnCollection::End</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

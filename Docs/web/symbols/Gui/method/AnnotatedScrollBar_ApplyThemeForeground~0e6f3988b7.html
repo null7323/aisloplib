@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnnotatedScrollBar::ApplyThemeForeground（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AnnotatedScrollBar::ApplyThemeForeground</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIExtra.h</code> · 第 2787 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void ApplyThemeForeground(const Drawing::Color&amp; color) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>主题前景色：作用于滑块。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>AnnotatedScrollBar</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>color</code></td><td><code>const Drawing::Color&amp;</code></td><td>滑块颜色。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIExtra.h&quot;
+
+using ExampleType = ASL::Gui::AnnotatedScrollBar;
+ExampleType instance{};
+instance.ApplyThemeForeground({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/AnnotatedScrollBar_GetTypeName~a1b934493c.html">AnnotatedScrollBar::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_Minimum~ddaa7ecab6.html">AnnotatedScrollBar::Minimum</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_Maximum~c0d3ffb946.html">AnnotatedScrollBar::Maximum</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_Value~1b3464de81.html">AnnotatedScrollBar::Value</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_SmallChange~bde00e1583.html">AnnotatedScrollBar::SmallChange</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_LargeChange~e0daf059f0.html">AnnotatedScrollBar::LargeChange</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_TrackWidth~72a1364116.html">AnnotatedScrollBar::TrackWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_ThumbHeight~decee7e672.html">AnnotatedScrollBar::ThumbHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_AnnotationWidth~d6e3548d93.html">AnnotatedScrollBar::AnnotationWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_FromArgb~fecd971140.html">AnnotatedScrollBar::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_FromArgb~e923e0b4d2.html">AnnotatedScrollBar::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_FromArgb~c2d6ec8bde.html">AnnotatedScrollBar::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/AnnotatedScrollBar_Annotations~3c8038d56d.html">AnnotatedScrollBar::Annotations</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_void~a2e51f2051.html">AnnotatedScrollBar::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_IsFocusable~a55f99dc60.html">AnnotatedScrollBar::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_AddAnnotation~0839c1f80f.html">AnnotatedScrollBar::AddAnnotation</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_SetValue~ac6c05e7f4.html">AnnotatedScrollBar::SetValue</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_StepBy~f992d77bb2.html">AnnotatedScrollBar::StepBy</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_TrackRect~2aecbeb8e2.html">AnnotatedScrollBar::TrackRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_ValueToY~294019df0c.html">AnnotatedScrollBar::ValueToY</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_ThumbRect~e0c7c25a69.html">AnnotatedScrollBar::ThumbRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_AnnotationRect~f07c6dbfeb.html">AnnotatedScrollBar::AnnotationRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_MeasureOverride~ac17822464.html">AnnotatedScrollBar::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_ArrangeOverride~983258c2a8.html">AnnotatedScrollBar::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_OnRender~3a107637eb.html">AnnotatedScrollBar::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_OnMousePressed~9468db7c60.html">AnnotatedScrollBar::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_OnKeyPressed~ecc1530246.html">AnnotatedScrollBar::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_OnMouseWheel~9dcf83a050.html">AnnotatedScrollBar::OnMouseWheel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_ApplyThemeForeground~0e6f3988b7.html">AnnotatedScrollBar::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AnnotatedScrollBar_ApplyThemeSurface~4d63e992ba.html">AnnotatedScrollBar::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

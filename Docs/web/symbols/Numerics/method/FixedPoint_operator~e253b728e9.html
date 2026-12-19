@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixedPoint::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FixedPoint::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/FixedPoint.h</code> · 第 309 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>FixedPoint operator+(const FixedPoint&amp; other) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>加法（精确）。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>FixedPoint</code> 对象调用。 返回类型：<code>FixedPoint operator+</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const FixedPoint&amp;</code></td><td>另一个定点数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>FixedPoint operator+</code></li>
+<li><strong>返回说明</strong>：和。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/FixedPoint.h&quot;
+
+using ExampleType = ASL::Numerics::FixedPoint;
+ExampleType instance{};
+instance.operator(1);</code></pre>
+<h2>预期结果</h2>
+<p>和。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/alias/FixedPoint_StorageType~3b49deedf0.html">FixedPoint::StorageType</a> <span class="badge">别名</span></li><li><a href="../../Numerics/field/FixedPoint_Fraction~4a3c52f87a.html">FixedPoint::Fraction</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/FixedPoint_Half~c4a082bdf3.html">FixedPoint::Half</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/FixedPoint_FixedPoint~d83020a4db.html">FixedPoint::FixedPoint</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_FromRaw~c72b417b72.html">FixedPoint::FromRaw</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_FromInteger~2f225527d4.html">FixedPoint::FromInteger</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_FromDouble~5bde021d16.html">FixedPoint::FromDouble</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_TryParse~9a4c565bfc.html">FixedPoint::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_Raw~09c4899f37.html">FixedPoint::Raw</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_ToDouble~8e5e256c4f.html">FixedPoint::ToDouble</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_ToInteger~71fa620d86.html">FixedPoint::ToInteger</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_ToString~86ececb2fc.html">FixedPoint::ToString</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~0ef2db15d0.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~e253b728e9.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~0441ae8573.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~e8ae2c9c1f.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~9b729414bb.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_SaturatingAdd~42ab9d3621.html">FixedPoint::SaturatingAdd</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_SaturatingSub~6977913693.html">FixedPoint::SaturatingSub</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_SaturatingMul~424b6663a6.html">FixedPoint::SaturatingMul</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_IsSaturated~37f365cfa8.html">FixedPoint::IsSaturated</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_SaturatingNegate~d50a516698.html">FixedPoint::SaturatingNegate</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~5aff446079.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~735d6453fb.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~c7b09dd8cc.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~36981f61cb.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~369d88008b.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~e7f1f28b2e.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~fc41bc2b67.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~eaee65485a.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~d1122655e6.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_operator~b41fa61405.html">FixedPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_IsZero~453145732f.html">FixedPoint::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_Abs~5a850c85f3.html">FixedPoint::Abs</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_Min~0d31b1cb74.html">FixedPoint::Min</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_Max~85a3b7313e.html">FixedPoint::Max</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_Clamp~fc0500feab.html">FixedPoint::Clamp</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/FixedPoint_Round~8a22fbaea6.html">FixedPoint::Round</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

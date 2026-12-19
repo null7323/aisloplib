@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RRule::ByYearDay（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>RRule::ByYearDay</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/ICalendar.h</code> · 第 1116 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>Collections::List&lt;Int32&gt; ByYearDay</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>BYYEARDAY：±1..366 的升序去重列表（负数自年末倒数）。</p><h3>要点</h3><p>字段类型：<code>Collections::List&lt;Int32&gt; ByYearDay</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/ICalendar.h&quot;
+
+using ExampleType = ASL::Formats::RRule;
+ExampleType value{};
+auto field = value.ByYearDay;  // 字段类型：Collections::List&lt;Int32&gt; ByYearDay</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/field/RRule_Frequency~c02c5523ad.html">RRule::Frequency</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_HasFrequency~ef02506a51.html">RRule::HasFrequency</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_Interval~89df2ae771.html">RRule::Interval</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_Count~d68dadd745.html">RRule::Count</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_HasUntil~011db18fe0.html">RRule::HasUntil</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_UntilIsDateOnly~7a335f8a14.html">RRule::UntilIsDateOnly</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_WeekStart~8796141282.html">RRule::WeekStart</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_HasWeekStart~76b2e1c624.html">RRule::HasWeekStart</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_ByMonth~3600489620.html">RRule::ByMonth</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_ByWeekNo~a3bf334644.html">RRule::ByWeekNo</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_ByYearDay~02c19463d2.html">RRule::ByYearDay</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_ByMonthDay~f0e2974c98.html">RRule::ByMonthDay</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_ByDay~816b566055.html">RRule::ByDay</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_ByHour~7c72a918e5.html">RRule::ByHour</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_ByMinute~3e552d245b.html">RRule::ByMinute</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_BySecond~87e8bd84b6.html">RRule::BySecond</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/RRule_BySetPos~decdc986a1.html">RRule::BySetPos</a> <span class="badge">字段</span></li><li><a href="../../Formats/method/RRule_TryParse~7965ebbe2a.html">RRule::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/RRule_TryParse~3214467198.html">RRule::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/RRule_HasOrdinalByDay~1862b31577.html">RRule::HasOrdinalByDay</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/RRule_HasPlainByDay~af6f6a0c42.html">RRule::HasPlainByDay</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/RRule_HasByPart~e7bc22cf76.html">RRule::HasByPart</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/RRule_ToString~8e260e3ef2.html">RRule::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

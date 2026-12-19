@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NativeHandle::NativeHandle（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NativeHandle::NativeHandle</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/NativeHandle.h</code> · 第 29 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>explicit NativeHandle(IntPtr value) noexcept : value_(reinterpret_cast&lt;NativeInteger&gt;(value))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造 <code>NativeHandle</code>：按参数初始化实例。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NativeHandle</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>IntPtr</code></td><td>输入参数 <code>value</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/NativeHandle.h&quot;
+
+ASL::NativeHandle instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/method/NativeHandle_NativeHandle~2e742cfd32.html">NativeHandle::NativeHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_NativeHandle~509a0c8294.html">NativeHandle::NativeHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_NativeHandle~e61236e3a9.html">NativeHandle::NativeHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_NativeHandle~78f1e710bc.html">NativeHandle::NativeHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_IntPtr~131b99a7a2.html">NativeHandle::IntPtr</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_ToPointer~10e5a097d6.html">NativeHandle::ToPointer</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_ToInt64~18809f6133.html">NativeHandle::ToInt64</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_IsZero~b77e666593.html">NativeHandle::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_bool~48161b0bcf.html">NativeHandle::bool</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Zero~23c65b05d4.html">NativeHandle::Zero</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Size~efc0dab2a4.html">NativeHandle::Size</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Add~6b0a91077b.html">NativeHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Add~394c242ae9.html">NativeHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Add~cf8291240b.html">NativeHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Subtract~b7e6cfcaae.html">NativeHandle::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Subtract~3412e0c826.html">NativeHandle::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Add~761a1cd849.html">NativeHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Add~9c5bc450dc.html">NativeHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Subtract~18e179ee0f.html">NativeHandle::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_ToInt64~57562551c4.html">NativeHandle::ToInt64</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_ToIntPtr~b9bad8ff89.html">NativeHandle::ToIntPtr</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_Compare~3fbd8e1cd9.html">NativeHandle::Compare</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_GetHashCode~f449f29fab.html">NativeHandle::GetHashCode</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_operator~ddc0912815.html">NativeHandle::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeHandle_operator~c03a6241ca.html">NativeHandle::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

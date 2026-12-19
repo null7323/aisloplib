@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D11Device::CreateGpuTimer（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D11Device::CreateGpuTimer</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D11/D3D11Backend.h</code> · 第 1487 行 · 命名空间 <code>ASL::Graphics::Direct3D11</code></p>
+<h2>签名</h2>
+<pre><code>Ref&lt;IGpuTimer&gt; CreateGpuTimer() override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>创建 GPU 计时器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D11Device</code> 实例。 返回类型：<code>Ref&lt;IGpuTimer&gt;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Ref&lt;IGpuTimer&gt;</code></li>
+<li><strong>返回说明</strong>：计时器；查询创建失败时为空。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D11/D3D11Backend.h&quot;
+
+using ExampleType = ASL::Graphics::Direct3D11::D3D11Device;
+ExampleType instance{};
+instance.CreateGpuTimer();</code></pre>
+<h2>预期结果</h2>
+<p>计时器；查询创建失败时为空。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D11Device_D3D11Device~89dd3670da.html">D3D11Device::D3D11Device</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_-D3D11Device~09cdc6e070.html">D3D11Device::~D3D11Device</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_Info~8ff957f242.html">D3D11Device::Info</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_BackendName~93f588d973.html">D3D11Device::BackendName</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CreateBuffer~735e0b08b0.html">D3D11Device::CreateBuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CreateTexture~7cc7e5ae7e.html">D3D11Device::CreateTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CreateShader~c53db133e5.html">D3D11Device::CreateShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CompileShader~fb69d796b6.html">D3D11Device::CompileShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CreatePipeline~d715d2a4a6.html">D3D11Device::CreatePipeline</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CreateCommandList~8cd5c8bac0.html">D3D11Device::CreateCommandList</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CreateSwapChain~06efeba92d.html">D3D11Device::CreateSwapChain</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_ReadTexture~25440857e5.html">D3D11Device::ReadTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_SupportsFeature~e17dbd0c27.html">D3D11Device::SupportsFeature</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_ResolveTexture~7b410e67a7.html">D3D11Device::ResolveTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_CreateGpuTimer~bead21a670.html">D3D11Device::CreateGpuTimer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_WaitForIdle~7c49c407a0.html">D3D11Device::WaitForIdle</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_Raw~f0e2d90ce8.html">D3D11Device::Raw</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11Device_RawContext~eae87d4ed7.html">D3D11Device::RawContext</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

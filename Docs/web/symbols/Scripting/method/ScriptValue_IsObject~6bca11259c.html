@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptValue::IsObject（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScriptValue::IsObject</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ScriptValue.h</code> · 第 405 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>bool IsObject() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>IsObject</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScriptValue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ScriptValue.h&quot;
+
+using ExampleType = ASL::Scripting::ScriptValue;
+ExampleType instance{};
+instance.IsObject();</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/field/ScriptValue_InvalidHandle~394742ef5e.html">ScriptValue::InvalidHandle</a> <span class="badge">字段</span></li><li><a href="../../Scripting/method/ScriptValue_TryAppendInPlace~276c707ba1.html">ScriptValue::TryAppendInPlace</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_ScriptValue~455d2b48dd.html">ScriptValue::ScriptValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_ScriptValue~0bdc9d4c06.html">ScriptValue::ScriptValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_operator~35141fbbf1.html">ScriptValue::operator</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_ScriptValue~ce2fb5ddd1.html">ScriptValue::ScriptValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_operator~cb960f206f.html">ScriptValue::operator</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_-ScriptValue~a41f18e2a0.html">ScriptValue::~ScriptValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_HandleAssign~9ecd9c894d.html">ScriptValue::HandleAssign</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Undefined~5694b90b7f.html">ScriptValue::Undefined</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Null~48cd5f8c2f.html">ScriptValue::Null</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Boolean~592bdca764.html">ScriptValue::Boolean</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Number~e30b85fa83.html">ScriptValue::Number</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Text~f8ce076181.html">ScriptValue::Text</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Text~2156e15b98.html">ScriptValue::Text</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Type~b5474c95e5.html">ScriptValue::Type</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_AsNumber~e36cb792e9.html">ScriptValue::AsNumber</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_AsBoolean~d09a2ec794.html">ScriptValue::AsBoolean</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_HandleValue~b3ef799332.html">ScriptValue::HandleValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_AsString~6e16b1049b.html">ScriptValue::AsString</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_AsStringView~1224fa06f5.html">ScriptValue::AsStringView</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_Length~1e37efa055.html">ScriptValue::Length</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsUndefined~c874d256fe.html">ScriptValue::IsUndefined</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsNull~34ff1e5a25.html">ScriptValue::IsNull</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsBoolean~8bf986811a.html">ScriptValue::IsBoolean</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsNumber~eecaf8ea7f.html">ScriptValue::IsNumber</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsString~1cc05bc361.html">ScriptValue::IsString</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsArray~c5eb9d951c.html">ScriptValue::IsArray</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsObject~6bca11259c.html">ScriptValue::IsObject</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsFunction~a76a755920.html">ScriptValue::IsFunction</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptValue_IsCallable~485d9a5475.html">ScriptValue::IsCallable</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalendarEvent::HasRecurrence（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CalendarEvent::HasRecurrence</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/ICalendar.h</code> · 第 2705 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>bool HasRecurrence() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否存在任何递归规则。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CalendarEvent</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：<code>RRule</code> 非空时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/ICalendar.h&quot;
+
+using ExampleType = ASL::Formats::CalendarEvent;
+ExampleType instance{};
+instance.HasRecurrence();</code></pre>
+<h2>预期结果</h2>
+<p><code>RRule</code> 非空时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/field/CalendarEvent_UID~ec93aef457.html">CalendarEvent::UID</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_HasStart~fef643a871.html">CalendarEvent::HasStart</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_HasEnd~853476ba54.html">CalendarEvent::HasEnd</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_HasDuration~e08cab06be.html">CalendarEvent::HasDuration</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_Summary~bd8d3a51a4.html">CalendarEvent::Summary</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_Description~ea2fa59ddb.html">CalendarEvent::Description</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_Location~35240d9f98.html">CalendarEvent::Location</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_RRule~a1cdabc4db.html">CalendarEvent::RRule</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/CalendarEvent_RRules~adddcfb504.html">CalendarEvent::RRules</a> <span class="badge">字段</span></li><li><a href="../../Formats/method/CalendarEvent_HasRecurrence~f07c41cbb1.html">CalendarEvent::HasRecurrence</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/CalendarEvent_Equals~1070791fd3.html">CalendarEvent::Equals</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

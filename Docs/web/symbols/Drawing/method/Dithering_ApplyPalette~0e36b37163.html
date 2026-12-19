@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dithering::ApplyPalette（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Drawing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Drawing.html">Drawing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Dithering::ApplyPalette</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Drawing/Dithering.h</code> · 第 199 行 · 命名空间 <code>ASL::Drawing</code></p>
+<h2>签名</h2>
+<pre><code>static void ApplyPalette(UInt32* pixels, Int32 width, Int32 height, const Collections::List&lt;UInt32&gt;&amp; palette, DitherKernel kernel)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把像素抖动映射到调色板（就地修改，保留 alpha）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ApplyPalette(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>pixels</code></td><td><code>UInt32*</code></td><td>ARGB 像素数组，长度至少 width*height。</td></tr><tr><td><code>width</code></td><td><code>Int32</code></td><td>宽度。</td></tr><tr><td><code>height</code></td><td><code>Int32</code></td><td>高度。</td></tr><tr><td><code>palette</code></td><td><code>const Collections::List&lt;UInt32&gt;&amp;</code></td><td>调色板，不能为空。</td></tr><tr><td><code>kernel</code></td><td><code>DitherKernel</code></td><td>抖动核。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Drawing/Dithering.h&quot;
+
+ASL::Drawing::Dithering::ApplyPalette(1, 1, 1, 1, DitherKernel{});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Drawing/method/Dithering_BayerThreshold~23a77d4bf2.html">Dithering::BayerThreshold</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Dithering_ApplyPalette~0e36b37163.html">Dithering::ApplyPalette</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Dithering_ToMonochrome~4f24697e7f.html">Dithering::ToMonochrome</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

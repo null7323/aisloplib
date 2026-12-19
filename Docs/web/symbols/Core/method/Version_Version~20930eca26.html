@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version::Version（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Version::Version</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/Version.h</code> · 第 66 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>constexpr Version(Int32 majorValue, Int32 minorValue, Int32 buildValue) noexcept : major(majorValue) , minor(minorValue) , build(buildValue) , revision(Unset)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Version</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Version</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>majorValue</code></td><td><code>Int32</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>minorValue</code></td><td><code>Int32</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>buildValue</code></td><td><code>Int32</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/Version.h&quot;
+
+ASL::Version instance(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/field/Version_Unset~fe799c364e.html">Version::Unset</a> <span class="badge">字段</span></li><li><a href="../../Core/method/Version_Version~d7494c9dbe.html">Version::Version</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Version~ed04e5e222.html">Version::Version</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Version~20930eca26.html">Version::Version</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Version~3096d712cc.html">Version::Version</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Major~490476e325.html">Version::Major</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Minor~b711f8b946.html">Version::Minor</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Build~08b4b76db7.html">Version::Build</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Revision~dc7aecff7b.html">Version::Revision</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_MajorRevision~c9edc71826.html">Version::MajorRevision</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_MinorRevision~5073720104.html">Version::MinorRevision</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_FieldCount~072ddd41bb.html">Version::FieldCount</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_CompareTo~7a1095f0d9.html">Version::CompareTo</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Equals~bda9a6accb.html">Version::Equals</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_GetHashCode~6bd09a9ce9.html">Version::GetHashCode</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_operator~ab492e0331.html">Version::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_operator~f9a80f6917.html">Version::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_operator~0612dea7bf.html">Version::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_operator~2f285fe70c.html">Version::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_operator~43db2e8e09.html">Version::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_operator~14dd57e335.html">Version::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_ToString~c4e8cd0dd0.html">Version::ToString</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_ToString~e77cb83ad5.html">Version::ToString</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Parse~700e7d0ae2.html">Version::Parse</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Parse~f7d7be5326.html">Version::Parse</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Parse~1b64290964.html">Version::Parse</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_Parse~b52f58f39c.html">Version::Parse</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_TryParse~ae5fceed1a.html">Version::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_TryParse~7afcc0e333.html">Version::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_TryParse~097b7de7ec.html">Version::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Version_TryParse~150d6c178d.html">Version::TryParse</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

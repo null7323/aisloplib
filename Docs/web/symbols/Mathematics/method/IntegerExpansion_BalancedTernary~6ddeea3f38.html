@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntegerExpansion::BalancedTernary（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IntegerExpansion::BalancedTernary</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/IntegerExpansion.h</code> · 第 577 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;Int32&gt; BalancedTernary(Int64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把整数写成平衡三进制：数字取 −1 / 0 / +1，权为 3 的幂。</p><h3>补充说明</h3><p>做法是反复「取模 3，把 2 记成 −1 并把商加一」： 这样每一步的余数都落到 {−1, 0, +1}，而权仍是 3 的幂。 平衡三进制的位数比二进制多约 58%，但它是**对称**的 —— 取负只需把每位取反，不需要补码那套特殊处理。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BalancedTernary(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;Int32&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Int64</code></td><td>任意有符号整数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;Int32&gt;</code></li>
+<li><strong>返回说明</strong>：从低位到高位的数字串；0 返回空列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/IntegerExpansion.h&quot;
+
+ASL::Mathematics::IntegerExpansion::BalancedTernary(1);</code></pre>
+<h2>预期结果</h2>
+<p>从低位到高位的数字串；0 返回空列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/field/IntegerExpansion_DefaultEgyptianLimit~97fb40743a.html">IntegerExpansion::DefaultEgyptianLimit</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/method/IntegerExpansion_IntegerExpansion~df50af27a2.html">IntegerExpansion::IntegerExpansion</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_Zeckendorf~1254281623.html">IntegerExpansion::Zeckendorf</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_TryZeckendorfValue~93dd141808.html">IntegerExpansion::TryZeckendorfValue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_TryFibonacci~72ebd8e3c9.html">IntegerExpansion::TryFibonacci</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_EgyptianFractions~3fa36cfd82.html">IntegerExpansion::EgyptianFractions</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_TryEgyptianValue~5115ebf3de.html">IntegerExpansion::TryEgyptianValue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_NonAdjacentForm~a443af78c5.html">IntegerExpansion::NonAdjacentForm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_TryNonAdjacentFormValue~b8b5bca6d2.html">IntegerExpansion::TryNonAdjacentFormValue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_NonAdjacentFormWeight~cc04196c33.html">IntegerExpansion::NonAdjacentFormWeight</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_BinaryWeight~bf965703fa.html">IntegerExpansion::BinaryWeight</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_FactorialBase~df704e9395.html">IntegerExpansion::FactorialBase</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_TryFactorialBaseValue~03d705d103.html">IntegerExpansion::TryFactorialBaseValue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_BalancedTernary~6ddeea3f38.html">IntegerExpansion::BalancedTernary</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/IntegerExpansion_TryBalancedTernaryValue~4092dbd421.html">IntegerExpansion::TryBalancedTernaryValue</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProblemDetails::ToJson（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ProblemDetails::ToJson</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/ProblemDetails.h</code> · 第 291 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>String ToJson() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>序列化为 JSON（标准成员固定顺序，扩展按名称排序）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ProblemDetails</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：JSON 文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/ProblemDetails.h&quot;
+
+using ExampleType = ASL::Net::Http::ProblemDetails;
+ExampleType instance{};
+instance.ToJson();</code></pre>
+<h2>预期结果</h2>
+<p>JSON 文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/ProblemDetails_ProblemDetails~81da834e39.html">ProblemDetails::ProblemDetails</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_ProblemDetails~a10464dfc5.html">ProblemDetails::ProblemDetails</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_MediaType~16c3da7e6e.html">ProblemDetails::MediaType</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_ContentType~0b4d82a958.html">ProblemDetails::ContentType</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_SetType~544b82ccdf.html">ProblemDetails::SetType</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_Type~079086dd2c.html">ProblemDetails::Type</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_SetTitle~d8f3ca075d.html">ProblemDetails::SetTitle</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_Title~f7535ed43a.html">ProblemDetails::Title</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_SetDetail~2759db29da.html">ProblemDetails::SetDetail</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_Detail~6b685e17fc.html">ProblemDetails::Detail</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_SetInstance~16a32a0314.html">ProblemDetails::SetInstance</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_Instance~d8b6495c1e.html">ProblemDetails::Instance</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_SetStatus~56006f1717.html">ProblemDetails::SetStatus</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_Status~ecf5c38ab6.html">ProblemDetails::Status</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_AddExtension~88e2aed5e7.html">ProblemDetails::AddExtension</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_AddRawExtension~901cdcc8a2.html">ProblemDetails::AddRawExtension</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_RemoveExtension~f62bcf35ee.html">ProblemDetails::RemoveExtension</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_ClearExtensions~e62a9bc80a.html">ProblemDetails::ClearExtensions</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_ExtensionCount~df0cbbdd77.html">ProblemDetails::ExtensionCount</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_TryGetExtension~db93fdbd8c.html">ProblemDetails::TryGetExtension</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_TryGetStringExtension~31c0e29cbb.html">ProblemDetails::TryGetStringExtension</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_IsValid~b0738ccc9f.html">ProblemDetails::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_ToJson~28c0d6d8a3.html">ProblemDetails::ToJson</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ProblemDetails_TryParse~b5a2a26ddd.html">ProblemDetails::TryParse</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

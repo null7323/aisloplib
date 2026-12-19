@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColorPicker::ColorToken（别名）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">别名</span></nav>
+<h1><code>ColorPicker::ColorToken</code> <span class="badge">别名</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiInteractiveMore.h</code> · 第 843 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>using ColorToken = DelegateList&lt;void(ColorPicker&amp;, Drawing::Color)&gt;::Token</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>别名 <code>ColorToken</code>：等价于声明中的目标类型。</p><h3>要点</h3><p>别名声明：<code>using ColorToken = DelegateList&lt;void(ColorPicker&amp;, Drawing::Color)&gt;::Token</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>ColorPicker&amp;</code></td><td>参数 arg1 的含义与约束见语义说明。</td></tr><tr><td><code>Color</code></td><td><code>Drawing::</code></td><td>参数 Color 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiInteractiveMore.h&quot;
+
+using ExampleType = ASL::Gui::ColorToken;</code></pre>
+<h2>预期结果</h2>
+<p>ExampleType 成为签名中目标类型的同义别名，可用于变量声明与模板实参。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/ColorPicker_GetTypeName~18262c317f.html">ColorPicker::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/ColorPicker_Palette~48f2ecaabb.html">ColorPicker::Palette</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ColorPicker_Columns~2b1b709863.html">ColorPicker::Columns</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ColorPicker_SwatchSize~a92a35b4f7.html">ColorPicker::SwatchSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ColorPicker_Gap~bd91c6e28c.html">ColorPicker::Gap</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ColorPicker_PreviewHeight~9f68cf5fd8.html">ColorPicker::PreviewHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ColorPicker_SelectedIndex~117dfea46c.html">ColorPicker::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ColorPicker_FromArgb~7e21ea8cbb.html">ColorPicker::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/ColorPicker_SelectionBorder~c1064ca78d.html">ColorPicker::SelectionBorder</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ColorPicker_FromArgb~efb5d94d60.html">ColorPicker::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/alias/ColorPicker_ColorToken~e593479cef.html">ColorPicker::ColorToken</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/ColorPicker_ColorPicker~1ce8d8c4cb.html">ColorPicker::ColorPicker</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_AddColorHandler~3bf032e52c.html">ColorPicker::AddColorHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_RemoveColorHandler~2634ad2a8c.html">ColorPicker::RemoveColorHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_SetSelectedIndex~6ef8fb3511.html">ColorPicker::SetSelectedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_SetSelectedColor~35703d2361.html">ColorPicker::SetSelectedColor</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_IsFocusable~39d53d0ffe.html">ColorPicker::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_ApplyThemeAccent~dc6896c379.html">ColorPicker::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_ApplyThemeSurface~3bb7927483.html">ColorPicker::ApplyThemeSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_GetPreviewRect~c829a1fe1b.html">ColorPicker::GetPreviewRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_GetSwatchRect~7f4add764f.html">ColorPicker::GetSwatchRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_MeasureOverride~f23ce29843.html">ColorPicker::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_OnKeyPressed~c435423aaa.html">ColorPicker::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_OnMousePressed~66f5f187da.html">ColorPicker::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ColorPicker_OnRender~4b57dd44bb.html">ColorPicker::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

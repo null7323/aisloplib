@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delaunay::Triangulate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Delaunay::Triangulate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Triangulation.h</code> · 第 1046 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static TriangulationResult Triangulate( const Collections::List&lt;Point2&lt;Float64&gt;&gt;&amp; points)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对点集做 Delaunay 三角剖分（增量插点 + Lawson 边翻转）。</p><h3>补充说明</h3><p>插入顺序按 (x, y) 预排序并去重，因此同一输入永远得到同一输出。 时间复杂度最坏 O(n²)，空间 O(n)。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Triangulate(...)</code> 直接调用，无需实例。 返回类型：<code>TriangulationResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>points</code></td><td><code>const Collections::List&lt;Point2&lt;Float64&gt;&gt;&amp;</code></td><td>输入点集；允许有重合点与内部点，坐标必须有限。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>TriangulationResult</code></li>
+<li><strong>返回说明</strong>：剖分结果；失败时 <code>Success</code> 为 false 并给出 <code>Error</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Triangulation.h&quot;
+
+ASL::Mathematics::Delaunay::Triangulate(1);</code></pre>
+<h2>预期结果</h2>
+<p>剖分结果；失败时 <code>Success</code> 为 false 并给出 <code>Error</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/Delaunay_Triangulate~1a8abf6092.html">Delaunay::Triangulate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Delaunay_IsValid~4221be3fd4.html">Delaunay::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Delaunay_Boundary~c90500ac5b.html">Delaunay::Boundary</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Delaunay_Boundary~ccc6dbf54a.html">Delaunay::Boundary</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Delaunay_ConvexHull~5bd0730105.html">Delaunay::ConvexHull</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Delaunay_ConvexHullArea~3cf0214ba0.html">Delaunay::ConvexHullArea</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

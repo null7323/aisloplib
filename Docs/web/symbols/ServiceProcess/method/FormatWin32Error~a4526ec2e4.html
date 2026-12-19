@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormatWin32Error（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ServiceProcess.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ServiceProcess.html">ServiceProcess</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FormatWin32Error</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ServiceProcess/ServiceMonitor.h</code> · 第 131 行 · 命名空间 <code>ASL::ServiceProcess</code></p>
+<h2>签名</h2>
+<pre><code>inline String FormatWin32Error(const char* operation, DWORD code)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把 Win32 错误码连同操作名格式化成人类可读文本。</p><h3>补充说明</h3><p>消息正文来自 FormatMessageW，按系统习惯去掉尾部空白与句号；系统没有对应 描述时退回固定短语，并始终附上十进制错误码便于定位。与 ASL::OSLibrary::Windows::Describe 的口径一致，但不引入该模块的重量级头。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 `<code> 实例。 返回类型：</code>String`。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>operation</code></td><td><code>const char*</code></td><td>失败操作的名称，例如 OpenService。</td></tr><tr><td><code>code</code></td><td><code>DWORD</code></td><td>GetLastError 取得的错误码。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：形如 OpenService: Access is denied (Win32 error 5) 的文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ServiceProcess/ServiceMonitor.h&quot;
+
+ASL::ServiceProcess::FormatWin32Error(&quot;value&quot;, 1);</code></pre>
+<h2>预期结果</h2>
+<p>形如 OpenService: Access is denied (Win32 error 5) 的文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ServiceProcess/type/ServiceControllerStatus~31a971197e.html">ServiceControllerStatus</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/enumvalue/Stopped~721c85c4e7.html">Stopped</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/StartPending~91ee64e82d.html">StartPending</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/StopPending~00432ad83a.html">StopPending</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Running~bc2c315255.html">Running</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/ContinuePending~6c592c9c16.html">ContinuePending</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/PausePending~7e7822cebd.html">PausePending</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Paused~53a4ecb03e.html">Paused</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/type/ServiceType~1159e848df.html">ServiceType</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/enumvalue/KernelDriver~1ff8f28790.html">KernelDriver</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/FileSystemDriver~5cf7238d08.html">FileSystemDriver</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Adapter~cd86505457.html">Adapter</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/RecognizerDriver~73bc67e596.html">RecognizerDriver</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Win32OwnProcess~1e2b5456b0.html">Win32OwnProcess</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Win32ShareProcess~6aa27efe29.html">Win32ShareProcess</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/InteractiveProcess~7cb53e9c30.html">InteractiveProcess</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/type/ServiceStartMode~0b94d13eae.html">ServiceStartMode</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/enumvalue/Boot~1ecc8a5055.html">Boot</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/System~a3f787afc3.html">System</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Automatic~8ce6c88b4d.html">Automatic</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Manual~806b66f6fc.html">Manual</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/enumvalue/Disabled~e9034151e3.html">Disabled</a> <span class="badge">枚举值</span></li><li><a href="../../ServiceProcess/type/ServiceController~d23c9ec30d.html">ServiceController</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/type/ServiceController~4ce85d3633.html">ServiceController</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/method/ToWide~b805b8b7c0.html">ToWide</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/method/FromWide~557790f8e5.html">FromWide</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/method/FromWide~76fce43542.html">FromWide</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/method/FormatWin32Error~a4526ec2e4.html">FormatWin32Error</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/type/ServiceSnapshot~f7e12ae844.html">ServiceSnapshot</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/type/ServiceEnumerator~e9985eb6b3.html">ServiceEnumerator</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/type/ServiceStatusWatcher~bd551e8a80.html">ServiceStatusWatcher</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/type/ServiceFailureAction~b1b8a9952d.html">ServiceFailureAction</a> <span class="badge">类型</span></li><li><a href="../../ServiceProcess/type/ServiceFailureActions~f12d40d2e2.html">ServiceFailureActions</a> <span class="badge">类型</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

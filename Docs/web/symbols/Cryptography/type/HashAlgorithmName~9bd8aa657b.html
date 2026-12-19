@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashAlgorithmName（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>HashAlgorithmName</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/IncrementalHash.h</code> · 第 50 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>enum class HashAlgorithmName : Int32 {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>与 .NET 的 HashAlgorithmName 对应（只列本库实现了的）。 这是全库唯一的算法名枚举：IncrementalHash / Pbkdf2 / Rfc2898DeriveBytes 共用，避免同一个语义出现多个不兼容的类型。</p><h3>要点</h3><p>类型种类：枚举类型；定义于 <code>ASL/Cryptography/IncrementalHash.h</code> 第 50 行。 成员规模：当前头文件内该作用域共收录 232 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/IncrementalHash.h&quot;
+
+// 类型：与 .NET 的 HashAlgorithmName 对应（只列本库实现了的）。 这是全库唯一的算法名枚举：IncrementalHash / Pbkdf2 / Rfc2898DeriveBytes 共用，避免同一个语义出现多个不兼容的类型。
+using ExampleType = ASL::Cryptography::HashAlgorithmName;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/type/AesCmac~48984f03a3.html">AesCmac</a> <span class="badge">类型</span></li><li><a href="../../Cryptography/type/Argon2Type~537d91acc6.html">Argon2Type</a> <span class="badge">类型</span></li><li><a href="../../Cryptography/enumvalue/D~6c34a26304.html">D</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/I~ca8b1d5d88.html">I</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Id~5468104916.html">Id</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/type/Argon2Parameters~a56276a483.html">Argon2Parameters</a> <span class="badge">类型</span></li><li><a href="../../Cryptography/type/Argon2~0ce78793e3.html">Argon2</a> <span class="badge">类型</span></li><li><a href="../../Cryptography/type/TagClass~c9fd285e3e.html">TagClass</a> <span class="badge">类型</span></li><li><a href="../../Cryptography/enumvalue/Universal~860979a953.html">Universal</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Application~1127eaaa79.html">Application</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/ContextSpecific~f13eacf93d.html">ContextSpecific</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Private~bfe9db81fe.html">Private</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/type/UniversalTag~2872c71f0e.html">UniversalTag</a> <span class="badge">类型</span></li><li><a href="../../Cryptography/enumvalue/EndOfContents~a8e4752f96.html">EndOfContents</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Boolean~60070d7d6e.html">Boolean</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Integer~dd38316e1e.html">Integer</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/BitString~322e5d0993.html">BitString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/OctetString~77525c1f65.html">OctetString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Null~bb88e633fc.html">Null</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/ObjectIdentifier~61d93d2e30.html">ObjectIdentifier</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/ObjectDescriptor~2af5225964.html">ObjectDescriptor</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/External~11210e50cc.html">External</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Real~12169b3b98.html">Real</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Enumerated~6db8f27085.html">Enumerated</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Utf8String~7ac5dfe0ac.html">Utf8String</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/RelativeObjectIdentifier~b25ebd6716.html">RelativeObjectIdentifier</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Sequence~1dff68f332.html">Sequence</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Set~6531538e39.html">Set</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/NumericString~bb13d3ec8a.html">NumericString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/PrintableString~5ac3838686.html">PrintableString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/T61String~4e3bda7a50.html">T61String</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/VideotexString~c072bf84b3.html">VideotexString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/Ia5String~4ede81a088.html">Ia5String</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/UtcTime~df47b5d75d.html">UtcTime</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/GeneralizedTime~8ee292a66c.html">GeneralizedTime</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/GraphicString~f0c484c0d2.html">GraphicString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/VisibleString~0de58985ac.html">VisibleString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/GeneralString~ba0ad4300f.html">GeneralString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/UniversalString~5e30ad80a9.html">UniversalString</a> <span class="badge">枚举值</span></li><li><a href="../../Cryptography/enumvalue/BmpString~aa36cfe779.html">BmpString</a> <span class="badge">枚举值</span></li><li class="muted">… 另有 192 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

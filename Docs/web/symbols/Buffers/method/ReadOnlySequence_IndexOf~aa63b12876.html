@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadOnlySequence::IndexOf（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Buffers.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Buffers.html">Buffers</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ReadOnlySequence::IndexOf</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Buffers/Sequence.h</code> · 第 652 行 · 命名空间 <code>ASL::Buffers</code></p>
+<h2>签名</h2>
+<pre><code>SizeType IndexOf(T value) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>在整条序列里查找元素首次出现的位置。</p><h3>补充说明</h3><p>逐段调用 <code>MemoryExtensions::IndexOf</code>，O(总长度)；跨段匹配无需拼接，但长序列上仍是线性扫描。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ReadOnlySequence</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>T</code></td><td>要查找的元素值，按 <code>operator==</code> 比较（要求 T 可比较）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：首次出现的全局元素偏移；不存在时返回 <code>InvalidIndex</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Buffers/Sequence.h&quot;
+
+using ExampleType = ASL::Buffers::ReadOnlySequence;
+ExampleType instance{};
+instance.IndexOf(T{});</code></pre>
+<h2>预期结果</h2>
+<p>首次出现的全局元素偏移；不存在时返回 <code>InvalidIndex</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Buffers/alias/ReadOnlySequence_ElementType~1a890862f9.html">ReadOnlySequence::ElementType</a> <span class="badge">别名</span></li><li><a href="../../Buffers/alias/ReadOnlySequence_SegmentType~5d9e4ae8ea.html">ReadOnlySequence::SegmentType</a> <span class="badge">别名</span></li><li><a href="../../Buffers/method/ReadOnlySequence_ReadOnlySequence~55607ef58c.html">ReadOnlySequence::ReadOnlySequence</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_ReadOnlySequence~1f5a55bb7f.html">ReadOnlySequence::ReadOnlySequence</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_ReadOnlySequence~49af8397ad.html">ReadOnlySequence::ReadOnlySequence</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_ReadOnlySequence~a06018751e.html">ReadOnlySequence::ReadOnlySequence</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_IsEmpty~f42b323703.html">ReadOnlySequence::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_IsSingleSegment~1586f3ae03.html">ReadOnlySequence::IsSingleSegment</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_IsSpanBacked~ad6df9ed87.html">ReadOnlySequence::IsSpanBacked</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Start~9e35b85512.html">ReadOnlySequence::Start</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_End~33ebb21c15.html">ReadOnlySequence::End</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_First~bb140d28b9.html">ReadOnlySequence::First</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Last~fd0f319a63.html">ReadOnlySequence::Last</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Length~4661bca356.html">ReadOnlySequence::Length</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_FirstSpan~c3ac86659a.html">ReadOnlySequence::FirstSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_LastSpan~683caac502.html">ReadOnlySequence::LastSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_GetPosition~a2cad0cb5b.html">ReadOnlySequence::GetPosition</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_GetOffset~fa5b9589de.html">ReadOnlySequence::GetOffset</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Slice~b422d44315.html">ReadOnlySequence::Slice</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Slice~64ecfe05b1.html">ReadOnlySequence::Slice</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Slice~c11cb0c864.html">ReadOnlySequence::Slice</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Slice~79a85b160b.html">ReadOnlySequence::Slice</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_Slice~0c21057037.html">ReadOnlySequence::Slice</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_TryGet~298e4eb726.html">ReadOnlySequence::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_IndexOf~aa63b12876.html">ReadOnlySequence::IndexOf</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ReadOnlySequence_CopyTo~cae6049435.html">ReadOnlySequence::CopyTo</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

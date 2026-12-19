@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkdownEngine::InlineRenderer::Markers（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>MarkdownEngine::InlineRenderer::Markers</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Text/MarkdownRenderer.h</code> · 第 1821 行 · 命名空间 <code>ASL::Text</code><a href="../../Text/type/MarkdownEngine_TableColumnAlign~365b6b5bca.html">所属类型：MarkdownEngine::InlineRenderer</a></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;Delimiter&gt; Markers</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>待配对的 * / _ 运行。</p><h3>要点</h3><p>字段类型：<code>std::vector&lt;Delimiter&gt; Markers</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/MarkdownRenderer.h&quot;
+
+using ExampleType = ASL::Text::MarkdownEngine::InlineRenderer;
+ExampleType value{};
+auto field = value.Markers;  // 字段类型：std::vector&lt;Delimiter&gt; Markers</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/field/MarkdownEngine-InlineRenderer_Text~578c18c2ad.html">MarkdownEngine::InlineRenderer::Text</a> <span class="badge">字段</span></li><li><a href="../../Text/field/MarkdownEngine-InlineRenderer_Config~be3742eed4.html">MarkdownEngine::InlineRenderer::Config</a> <span class="badge">字段</span></li><li><a href="../../Text/field/MarkdownEngine-InlineRenderer_Links~a4fbe7d91a.html">MarkdownEngine::InlineRenderer::Links</a> <span class="badge">字段</span></li><li><a href="../../Text/field/MarkdownEngine-InlineRenderer_Footnotes~0b5d836e36.html">MarkdownEngine::InlineRenderer::Footnotes</a> <span class="badge">字段</span></li><li><a href="../../Text/field/MarkdownEngine-InlineRenderer_Chunks~834f9a4936.html">MarkdownEngine::InlineRenderer::Chunks</a> <span class="badge">字段</span></li><li><a href="../../Text/field/MarkdownEngine-InlineRenderer_Markers~6adafcd224.html">MarkdownEngine::InlineRenderer::Markers</a> <span class="badge">字段</span></li><li><a href="../../Text/field/MarkdownEngine-InlineRenderer_Pending~c9ae4d22e5.html">MarkdownEngine::InlineRenderer::Pending</a> <span class="badge">字段</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_InlineRenderer~5983da2c32.html">MarkdownEngine::InlineRenderer::InlineRenderer</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_Flush~4921dee367.html">MarkdownEngine::InlineRenderer::Flush</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_PushHtml~bbea2c3518.html">MarkdownEngine::InlineRenderer::PushHtml</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_PushLineBreak~6f689b1872.html">MarkdownEngine::InlineRenderer::PushLineBreak</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ConsumeCodeSpan~e7280bcd4b.html">MarkdownEngine::InlineRenderer::ConsumeCodeSpan</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ParseReferenceShape~d02074ed25.html">MarkdownEngine::InlineRenderer::ParseReferenceShape</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ConsumeFootnoteRef~4ac69049f6.html">MarkdownEngine::InlineRenderer::ConsumeFootnoteRef</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ConsumeReferenceLink~40a37e1f06.html">MarkdownEngine::InlineRenderer::ConsumeReferenceLink</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ConsumeLink~e7e2e017df.html">MarkdownEngine::InlineRenderer::ConsumeLink</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ConsumeAutolink~d4541ad464.html">MarkdownEngine::InlineRenderer::ConsumeAutolink</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_FindStrikethroughClose~12e00e34f0.html">MarkdownEngine::InlineRenderer::FindStrikethroughClose</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ConsumeStrikethrough~f95592da38.html">MarkdownEngine::InlineRenderer::ConsumeStrikethrough</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_IsRuleOfThree~0bd42f226a.html">MarkdownEngine::InlineRenderer::IsRuleOfThree</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_ResolveMarkers~16e4663110.html">MarkdownEngine::InlineRenderer::ResolveMarkers</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine-InlineRenderer_Run~86abbcfda8.html">MarkdownEngine::InlineRenderer::Run</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

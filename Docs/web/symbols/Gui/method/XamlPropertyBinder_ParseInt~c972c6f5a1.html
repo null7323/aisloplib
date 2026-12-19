@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XamlPropertyBinder::ParseInt（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>XamlPropertyBinder::ParseInt</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiXaml.h</code> · 第 717 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>static Int32 ParseInt(const String&amp; text, Int32 fallback = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析整数，失败返回 fallback。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ParseInt(...)</code> 直接调用，无需实例。 返回类型：<code>Int32</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>文本。</td></tr><tr><td><code>fallback</code></td><td><code>Int32</code></td><td>回退值。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：整数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiXaml.h&quot;
+
+ASL::Gui::XamlPropertyBinder::ParseInt(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>整数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/alias/XamlPropertyBinder_Setter~184a7e221b.html">XamlPropertyBinder::Setter</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/XamlPropertyBinder_Register~7a960ee09f.html">XamlPropertyBinder::Register</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_IsRegistered~d05aa3d132.html">XamlPropertyBinder::IsRegistered</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_Apply~bb874c38de.html">XamlPropertyBinder::Apply</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseBool~e60291efb9.html">XamlPropertyBinder::ParseBool</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ResolveFont~b5e34c52dd.html">XamlPropertyBinder::ResolveFont</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseHorizontal~70f4701f75.html">XamlPropertyBinder::ParseHorizontal</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseVertical~da86e62e4e.html">XamlPropertyBinder::ParseVertical</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseInt~c972c6f5a1.html">XamlPropertyBinder::ParseInt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseFloat~3ee7687792.html">XamlPropertyBinder::ParseFloat</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseDock~9e4c7e8737.html">XamlPropertyBinder::ParseDock</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseColor~a0cc89aafd.html">XamlPropertyBinder::ParseColor</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_ParseThickness~7a60131780.html">XamlPropertyBinder::ParseThickness</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlPropertyBinder_EnsureBuiltins~b50dccbcf7.html">XamlPropertyBinder::EnsureBuiltins</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

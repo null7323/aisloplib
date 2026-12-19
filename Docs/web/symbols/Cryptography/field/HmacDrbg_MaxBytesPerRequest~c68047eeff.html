@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HmacDrbg::MaxBytesPerRequest（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>HmacDrbg::MaxBytesPerRequest</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/HmacDrbg.h</code> · 第 53 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr SizeType MaxBytesPerRequest = 1 &lt;&lt; 16</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>单次 Generate 允许请求的最大字节数（64 KiB）。</p><h3>补充说明</h3><p>SP 800-90A 本身没有规定请求长度上限；此处设 64 KiB 是为了避免调用方一次索取 过大字节流而长时间占用 CPU，并在入口处即拒绝，而不是生成到一半才失败。</p><h3>要点</h3><p>字段类型：<code>SizeType MaxBytesPerRequest = 1 &lt;&lt; 16</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/HmacDrbg.h&quot;
+
+using ExampleType = ASL::Cryptography::HmacDrbg;
+ExampleType value{};
+auto field = value.MaxBytesPerRequest;  // 字段类型：SizeType MaxBytesPerRequest = 1 &lt;&lt; 16</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/field/HmacDrbg_MaxBytesPerRequest~c68047eeff.html">HmacDrbg::MaxBytesPerRequest</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/method/HmacDrbg_HmacDrbg~52e8ae4979.html">HmacDrbg::HmacDrbg</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/HmacDrbg_Instantiate~8967cca925.html">HmacDrbg::Instantiate</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/HmacDrbg_Reseed~1e7b7ce59e.html">HmacDrbg::Reseed</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/HmacDrbg_Generate~68a0a187a4.html">HmacDrbg::Generate</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

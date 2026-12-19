@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DerWriter::WriteBitString（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DerWriter::WriteBitString</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Asn1.h</code> · 第 827 行 · 命名空间 <code>ASL::Cryptography::Asn1</code></p>
+<h2>签名</h2>
+<pre><code>void WriteBitString(const Byte* data, SizeType length, Byte unusedBits = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>执行 <code>WriteBitString</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DerWriter</code> 实例。 返回类型：<code>void</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const Byte*</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>长度（元素个数或字节数）。</td></tr><tr><td><code>unusedBits</code></td><td><code>Byte</code></td><td>其类型与用途由方法签名决定。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Asn1.h&quot;
+
+using ExampleType = ASL::Cryptography::Asn1::DerWriter;
+ExampleType instance{};
+instance.WriteBitString(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/alias/DerWriter_BodyWriter~aafc8103d9.html">DerWriter::BodyWriter</a> <span class="badge">别名</span></li><li><a href="../../Cryptography/method/DerWriter_DerWriter~b05ea2cf78.html">DerWriter::DerWriter</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_Bytes~a1ac414fc9.html">DerWriter::Bytes</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_Length~015a6df38f.html">DerWriter::Length</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_Encode~64731a97f2.html">DerWriter::Encode</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_Reset~4426f2e371.html">DerWriter::Reset</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteNull~c3f5f6521f.html">DerWriter::WriteNull</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteBoolean~c1ed11ea84.html">DerWriter::WriteBoolean</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteInteger~9f88c5eb0a.html">DerWriter::WriteInteger</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteInteger~15a7988b72.html">DerWriter::WriteInteger</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteOctetString~9d18d7f577.html">DerWriter::WriteOctetString</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteOctetString~29037c8ed2.html">DerWriter::WriteOctetString</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteBitString~cac0fa03bb.html">DerWriter::WriteBitString</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteBitString~b8096ad3d9.html">DerWriter::WriteBitString</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteObjectIdentifier~2cdd4116b6.html">DerWriter::WriteObjectIdentifier</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteUtf8String~39b5ef33ce.html">DerWriter::WriteUtf8String</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteUtcTime~ca4d9f458c.html">DerWriter::WriteUtcTime</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteGeneralizedTime~dd43567fec.html">DerWriter::WriteGeneralizedTime</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WritePrintableString~6ad1b8c2e5.html">DerWriter::WritePrintableString</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteSequence~75bba367f1.html">DerWriter::WriteSequence</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteSet~20761f4a4c.html">DerWriter::WriteSet</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteContextSpecific~5feb00877a.html">DerWriter::WriteContextSpecific</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/DerWriter_WriteEncodedValue~2d165c61ad.html">DerWriter::WriteEncodedValue</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

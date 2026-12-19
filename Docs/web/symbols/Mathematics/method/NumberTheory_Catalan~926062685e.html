@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumberTheory::Catalan（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NumberTheory::Catalan</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/NumberTheory.h</code> · 第 418 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static UInt64 Catalan(UInt32 n)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>卡特兰数 C_n = C(2n,n)/(n+1)。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Catalan(...)</code> 直接调用，无需实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>n</code></td><td><code>UInt32</code></td><td>序号。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：C_n。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/NumberTheory.h&quot;
+
+ASL::Mathematics::NumberTheory::Catalan(1);</code></pre>
+<h2>预期结果</h2>
+<p>C_n。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/NumberTheory_Gcd~21b0f44d98.html">NumberTheory::Gcd</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_ExtendedGcd~e2f1d2670c.html">NumberTheory::ExtendedGcd</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_Lcm~3d8154eed9.html">NumberTheory::Lcm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_IsCoprime~e6be8efbcc.html">NumberTheory::IsCoprime</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_ModMultiply~2e46ab1b55.html">NumberTheory::ModMultiply</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_ModPow~eba796864a.html">NumberTheory::ModPow</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_IsPrime~1f1c2866e1.html">NumberTheory::IsPrime</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_NextPrime~c16daf6e63.html">NumberTheory::NextPrime</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_Sieve~19f3b11258.html">NumberTheory::Sieve</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_PrimeFactors~7e5fbff5a9.html">NumberTheory::PrimeFactors</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_EulerPhi~487df2c712.html">NumberTheory::EulerPhi</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_TryModInverse~fcfb263242.html">NumberTheory::TryModInverse</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_ChineseRemainder~7732cc41f6.html">NumberTheory::ChineseRemainder</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_Factorial~08df490570.html">NumberTheory::Factorial</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_Binomial~891dbcfeee.html">NumberTheory::Binomial</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_Catalan~926062685e.html">NumberTheory::Catalan</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_Fibonacci~a4a1ed29f6.html">NumberTheory::Fibonacci</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/NumberTheory_HarmonicNumber~c342955b83.html">NumberTheory::HarmonicNumber</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

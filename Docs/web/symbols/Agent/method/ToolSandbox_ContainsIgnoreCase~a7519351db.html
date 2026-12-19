@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolSandbox::ContainsIgnoreCase（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Agent.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Agent.html">Agent</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ToolSandbox::ContainsIgnoreCase</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Agent/ToolSandbox.h</code> · 第 208 行 · 命名空间 <code>ASL::Agent</code></p>
+<h2>签名</h2>
+<pre><code>static bool ContainsIgnoreCase(StringView text, StringView needle) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>大小写不敏感的子串查找，供 <code>CheckCommand</code> 复用。</p><h3>补充说明</h3><p>只折叠 ASCII 字母，非 ASCII 字节按原值比较；不依赖进程 locale， 避免拒绝列表的匹配结果随宿主环境变化。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ContainsIgnoreCase(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>StringView</code></td><td>被搜索的文本。</td></tr><tr><td><code>needle</code></td><td><code>StringView</code></td><td>要查找的子串；为空时返回 false。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：找到子串时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Agent/ToolSandbox.h&quot;
+
+ASL::Agent::ToolSandbox::ContainsIgnoreCase(ASL::StringView(&quot;value&quot;), ASL::StringView(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>找到子串时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Agent/field/ToolSandbox_AllowShell~5f43fd531f.html">ToolSandbox::AllowShell</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolSandbox_AllowFileRead~19a711754e.html">ToolSandbox::AllowFileRead</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolSandbox_AllowFileWrite~e5ad242f09.html">ToolSandbox::AllowFileWrite</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolSandbox_AllowDirectoryList~5d32e02ead.html">ToolSandbox::AllowDirectoryList</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolSandbox_AllowedRoots~54e93f9796.html">ToolSandbox::AllowedRoots</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolSandbox_DeniedCommands~5880076d96.html">ToolSandbox::DeniedCommands</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolSandbox_MaxReadBytes~d8a84d7699.html">ToolSandbox::MaxReadBytes</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolSandbox_MaxCommandLength~a4556eab83.html">ToolSandbox::MaxCommandLength</a> <span class="badge">字段</span></li><li><a href="../../Agent/method/ToolSandbox_ResolvePath~6920458561.html">ToolSandbox::ResolvePath</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/ToolSandbox_CheckCommand~5d8aca5fea.html">ToolSandbox::CheckCommand</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/ToolSandbox_ContainsIgnoreCase~a7519351db.html">ToolSandbox::ContainsIgnoreCase</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

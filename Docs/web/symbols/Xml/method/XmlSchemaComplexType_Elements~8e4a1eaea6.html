@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XmlSchemaComplexType::Elements（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Xml.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Xml.html">Xml</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>XmlSchemaComplexType::Elements</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Xml/Schema/XmlSchema.h</code> · 第 762 行 · 命名空间 <code>ASL::Xml::Schema</code></p>
+<h2>签名</h2>
+<pre><code>const Collections::List&lt;XmlSchemaElement&gt;&amp; Elements() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>返回该复杂类型的子元素声明列表（只读视图），对应内容模型中的 xs:element。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>XmlSchemaComplexType</code> 实例。 返回类型：<code>const Collections::List&lt;XmlSchemaElement&gt;&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const Collections::List&lt;XmlSchemaElement&gt;&amp;</code></li>
+<li><strong>返回说明</strong>：元素声明列表的常量引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Xml/Schema/XmlSchema.h&quot;
+
+using ExampleType = ASL::Xml::Schema::XmlSchemaComplexType;
+ExampleType instance{};
+instance.Elements();</code></pre>
+<h2>预期结果</h2>
+<p>元素声明列表的常量引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Xml/method/XmlSchemaComplexType_XmlSchemaComplexType~8f78dcd47b.html">XmlSchemaComplexType::XmlSchemaComplexType</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_TypeName~0cd5fd7e38.html">XmlSchemaComplexType::TypeName</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_SetTypeName~3fd5e844e1.html">XmlSchemaComplexType::SetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_ParticleKind~cb9f7b6e6b.html">XmlSchemaComplexType::ParticleKind</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_SetParticleKind~b49e7d4291.html">XmlSchemaComplexType::SetParticleKind</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_Elements~8e4a1eaea6.html">XmlSchemaComplexType::Elements</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_Elements~62bf497144.html">XmlSchemaComplexType::Elements</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_Attributes~281f1ed4ae.html">XmlSchemaComplexType::Attributes</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_Attributes~28c1aeee6f.html">XmlSchemaComplexType::Attributes</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_IsMixed~e62b9e57bc.html">XmlSchemaComplexType::IsMixed</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_SetMixed~5a0594ec49.html">XmlSchemaComplexType::SetMixed</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_AnyAttributeAllowed~e916146ce7.html">XmlSchemaComplexType::AnyAttributeAllowed</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_SetAnyAttributeAllowed~dda40adeb7.html">XmlSchemaComplexType::SetAnyAttributeAllowed</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_IsAnonymous~92160abcdc.html">XmlSchemaComplexType::IsAnonymous</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaComplexType_ContentType~60fcc6ec6c.html">XmlSchemaComplexType::ContentType</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

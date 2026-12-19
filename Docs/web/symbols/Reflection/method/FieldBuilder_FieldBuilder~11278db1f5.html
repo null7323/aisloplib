@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FieldBuilder::FieldBuilder（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Reflection.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Reflection.html">Reflection</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FieldBuilder::FieldBuilder</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Reflection/Emit/AssemblyBuilder.h</code> · 第 62 行 · 命名空间 <code>ASL::Reflection::Emit</code></p>
+<h2>签名</h2>
+<pre><code>FieldBuilder(String name, String typeName, bool isStatic, bool isInitOnly) : fieldName(std::move(name)) , fieldType(std::move(typeName)) , staticField(isStatic) , initOnly(isInitOnly)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>描述一个待生成的字段：字段名、字段类型的 ILAsm 文本、static / initonly 修饰。 只保存描述，不接触任何 IL 字节；真正输出发生在 <code>AssemblyBuilder::ToIlAsm</code> 遍历类型成员时。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FieldBuilder</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>String</code></td><td>字段名，原样写入 <code>.field &lt;类型&gt; &lt;名字&gt;</code>，本类不校验其合法性。</td></tr><tr><td><code>typeName</code></td><td><code>String</code></td><td>字段类型的 ILAsm 文本，如 <code>int32</code>、<code>string</code>、<code>class Demo.Person</code>；不做类型解析或补全。</td></tr><tr><td><code>isStatic</code></td><td><code>bool</code></td><td>true 生成静态字段（<code>static</code>），false 生成实例字段。</td></tr><tr><td><code>isInitOnly</code></td><td><code>bool</code></td><td>true 追加 <code>initonly</code> 修饰，语义近似 C# 的 readonly 字段。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Reflection/Emit/AssemblyBuilder.h&quot;
+
+ASL::Reflection::Emit::FieldBuilder instance(ASL::String(&quot;value&quot;), ASL::String(&quot;value&quot;), true, true);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Reflection/method/FieldBuilder_FieldBuilder~11278db1f5.html">FieldBuilder::FieldBuilder</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/FieldBuilder_Name~70051f4723.html">FieldBuilder::Name</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/FieldBuilder_FieldType~39bb103655.html">FieldBuilder::FieldType</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/FieldBuilder_IsStatic~3ca77caa26.html">FieldBuilder::IsStatic</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/FieldBuilder_IsInitOnly~7a4beae574.html">FieldBuilder::IsInitOnly</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/FieldBuilder_IsPublic~292ff34aad.html">FieldBuilder::IsPublic</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/FieldBuilder_SetPublic~81290dd259.html">FieldBuilder::SetPublic</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

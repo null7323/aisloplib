@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gl46VertexArray::Gl46VertexArray（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Gl46VertexArray::Gl46VertexArray</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/OpenGL/Gl46.h</code> · 第 2465 行 · 命名空间 <code>ASL::Graphics::OpenGL</code></p>
+<h2>签名</h2>
+<pre><code>Gl46VertexArray(Gl46VertexArray&amp;&amp; other) noexcept : handle(other.handle), ownerGeneration(other.ownerGeneration)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>转移句柄。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Gl46VertexArray</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>Gl46VertexArray&amp;&amp;</code></td><td>源对象，移出后句柄清零。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/OpenGL/Gl46.h&quot;
+
+ASL::Gl46VertexArray other{};
+ASL::Graphics::OpenGL::Gl46VertexArray instance(other);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/Gl46VertexArray_Gl46VertexArray~1f9327b254.html">Gl46VertexArray::Gl46VertexArray</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_Gl46VertexArray~4f353b1eb1.html">Gl46VertexArray::Gl46VertexArray</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_operator~eabc00a4e1.html">Gl46VertexArray::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_Gl46VertexArray~673194a400.html">Gl46VertexArray::Gl46VertexArray</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_operator~a847d5fb62.html">Gl46VertexArray::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_-Gl46VertexArray~ac5c70ea84.html">Gl46VertexArray::~Gl46VertexArray</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_BindVertexBuffer~4a6b6e6abf.html">Gl46VertexArray::BindVertexBuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_AttribFormat~658b037ec7.html">Gl46VertexArray::AttribFormat</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_AttribBinding~0262cf6c4f.html">Gl46VertexArray::AttribBinding</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_EnableAttrib~88f269de54.html">Gl46VertexArray::EnableAttrib</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_DisableAttrib~cddbedae9a.html">Gl46VertexArray::DisableAttrib</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_SetElementBuffer~64828444a7.html">Gl46VertexArray::SetElementBuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46VertexArray_Handle~600fa1b2b4.html">Gl46VertexArray::Handle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

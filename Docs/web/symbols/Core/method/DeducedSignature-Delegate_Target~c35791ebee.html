@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeducedSignature::Delegate::Target（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DeducedSignature::Delegate::Target</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/Delegate.h</code> · 第 695 行 · 命名空间 <code>ASL</code><a href="../../Core/type/DeducedSignature_DelegateList~d1a6bde3ba.html">所属类型：DeducedSignature::Delegate</a></p>
+<h2>签名</h2>
+<pre><code>RemoveCvRef&lt;T&gt;* Target() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取目标指针（可变）；类型不匹配或为空时返回 nullptr。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DeducedSignature::Delegate</code> 实例。 返回类型：<code>RemoveCvRef&lt;T&gt;*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>RemoveCvRef&lt;T&gt;*</code></li>
+<li><strong>返回说明</strong>：返回 <code>RemoveCvRef&lt;T&gt;*</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/Delegate.h&quot;
+
+using ExampleType = ASL::DeducedSignature::Delegate;
+ExampleType instance{};
+instance.Target();</code></pre>
+<h2>预期结果</h2>
+<p>返回指向目标数据的指针（或 nullptr 表示空/未找到），生命周期遵循接口约定。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/alias/DeducedSignature-Delegate_Signature~ca4dada036.html">DeducedSignature::Delegate::Signature</a> <span class="badge">别名</span></li><li><a href="../../Core/alias/DeducedSignature-Delegate_ResultType~f148462198.html">DeducedSignature::Delegate::ResultType</a> <span class="badge">别名</span></li><li><a href="../../Core/field/DeducedSignature-Delegate_InlineCapacity~8e0a0ae460.html">DeducedSignature::Delegate::InlineCapacity</a> <span class="badge">字段</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Delegate~bad17236cc.html">DeducedSignature::Delegate::Delegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Delegate~a4393c3d1f.html">DeducedSignature::Delegate::Delegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Delegate~b64cb5d5fa.html">DeducedSignature::Delegate::Delegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Delegate~83190c359d.html">DeducedSignature::Delegate::Delegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Delegate~d7d4f5b196.html">DeducedSignature::Delegate::Delegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_-Delegate~d982d104d9.html">DeducedSignature::Delegate::~Delegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_operator~a36bc153de.html">DeducedSignature::Delegate::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_operator~5e828eddb7.html">DeducedSignature::Delegate::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_operator~dbf17cda78.html">DeducedSignature::Delegate::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_operator~7a9086e3d7.html">DeducedSignature::Delegate::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_operator~6933ea8e28.html">DeducedSignature::Delegate::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_TryInvoke~051f54e257.html">DeducedSignature::Delegate::TryInvoke</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_TryInvoke~66b2c5d51e.html">DeducedSignature::Delegate::TryInvoke</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_IsEmpty~291d31a8a1.html">DeducedSignature::Delegate::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_bool~ec7db38ff8.html">DeducedSignature::Delegate::bool</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_operator~e3749dd87b.html">DeducedSignature::Delegate::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_operator~4c0d64fb70.html">DeducedSignature::Delegate::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_IsInline~e3ce1baba2.html">DeducedSignature::Delegate::IsInline</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_TargetSize~0ce63dc016.html">DeducedSignature::Delegate::TargetSize</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_TargetTypeToken~8391a2b871.html">DeducedSignature::Delegate::TargetTypeToken</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_HasTarget~07a377f6e8.html">DeducedSignature::Delegate::HasTarget</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Target~92854e3ca3.html">DeducedSignature::Delegate::Target</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Target~c35791ebee.html">DeducedSignature::Delegate::Target</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Clear~6c700ee43d.html">DeducedSignature::Delegate::Clear</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Reset~21b9ba350a.html">DeducedSignature::Delegate::Reset</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Reset~f57f2e116c.html">DeducedSignature::Delegate::Reset</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_Swap~2789ed14e1.html">DeducedSignature::Delegate::Swap</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature-Delegate_swap~4602ae3aa8.html">DeducedSignature::Delegate::swap</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

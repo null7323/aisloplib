@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DescriptorPool::Free（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DescriptorPool::Free</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Compute/ShaderResources.h</code> · 第 241 行 · 命名空间 <code>ASL::Graphics::Compute</code></p>
+<h2>签名</h2>
+<pre><code>bool Free(UInt32 kind, UInt32 base) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>释放一段（以起始槽标识）；非起始槽或已空返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DescriptorPool</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>UInt32</code></td><td>参数 kind 的含义与约束见语义说明。</td></tr><tr><td><code>base</code></td><td><code>UInt32</code></td><td>参数 base 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Compute/ShaderResources.h&quot;
+
+using ExampleType = ASL::Graphics::Compute::DescriptorPool;
+ExampleType instance{};
+instance.Free(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/field/DescriptorPool_KindCount~bf4eaefbba.html">DescriptorPool::KindCount</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/DescriptorPool_MaximumSlots~f8567a26a6.html">DescriptorPool::MaximumSlots</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/DescriptorPool_InvalidSlot~38c11b3636.html">DescriptorPool::InvalidSlot</a> <span class="badge">字段</span></li><li><a href="../../Graphics/method/DescriptorPool_DescriptorPool~53cffa95e6.html">DescriptorPool::DescriptorPool</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_Allocate~7912f69f11.html">DescriptorPool::Allocate</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_Free~ce074d211e.html">DescriptorPool::Free</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_Used~53fe3e0f0b.html">DescriptorPool::Used</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_FreeCount~69176a9f92.html">DescriptorPool::FreeCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_Peak~d0f206baae.html">DescriptorPool::Peak</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_FirstFree~16c5525c1b.html">DescriptorPool::FirstFree</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_CanAllocate~e55077563d.html">DescriptorPool::CanAllocate</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/DescriptorPool_Reset~2773b7b08a.html">DescriptorPool::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

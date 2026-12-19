@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArrayBufferWriter::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Buffers.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Buffers.html">Buffers</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ArrayBufferWriter::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Buffers/ArrayBufferWriter.h</code> · 第 123 行 · 命名空间 <code>ASL::Buffers</code></p>
+<h2>签名</h2>
+<pre><code>ArrayBufferWriter&amp; operator=(const ArrayBufferWriter&amp;)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>ArrayBufferWriter</code> 对象调用。 返回类型：<code>ArrayBufferWriter&amp; operator=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>const ArrayBufferWriter&amp;</code></td><td>参数 arg1 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ArrayBufferWriter&amp; operator=</code></li>
+<li><strong>返回说明</strong>：返回 <code>ArrayBufferWriter&amp; operator=</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Buffers/ArrayBufferWriter.h&quot;
+
+using ExampleType = ASL::Buffers::ArrayBufferWriter;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>ArrayBufferWriter&amp; operator=</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Buffers/alias/ArrayBufferWriter_ElementType~fb5ff6d5f8.html">ArrayBufferWriter::ElementType</a> <span class="badge">别名</span></li><li><a href="../../Buffers/alias/ArrayBufferWriter_AllocatorType~d223bc28a9.html">ArrayBufferWriter::AllocatorType</a> <span class="badge">别名</span></li><li><a href="../../Buffers/field/ArrayBufferWriter_DefaultInitialCapacity~c1261a3f8f.html">ArrayBufferWriter::DefaultInitialCapacity</a> <span class="badge">字段</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_ArrayBufferWriter~a3aa3eb562.html">ArrayBufferWriter::ArrayBufferWriter</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_ArrayBufferWriter~ad0f26f079.html">ArrayBufferWriter::ArrayBufferWriter</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_ArrayBufferWriter~7b879d0ab0.html">ArrayBufferWriter::ArrayBufferWriter</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_operator~277effc1cc.html">ArrayBufferWriter::operator</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_ArrayBufferWriter~7f897ecf97.html">ArrayBufferWriter::ArrayBufferWriter</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_operator~7e21ad23ed.html">ArrayBufferWriter::operator</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_GetSpan~be0a5bb50b.html">ArrayBufferWriter::GetSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Advance~eade870b8c.html">ArrayBufferWriter::Advance</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Write~c15a0daa3a.html">ArrayBufferWriter::Write</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Write~74bc32a10c.html">ArrayBufferWriter::Write</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_WrittenCount~fe34688ea6.html">ArrayBufferWriter::WrittenCount</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Capacity~24a2b26ab4.html">ArrayBufferWriter::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_FreeCapacity~b0e4525fbe.html">ArrayBufferWriter::FreeCapacity</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_WrittenSpan~c4d09626d6.html">ArrayBufferWriter::WrittenSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Data~d0036ab2f4.html">ArrayBufferWriter::Data</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Data~964a69cfdb.html">ArrayBufferWriter::Data</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Clear~0cfb243ec5.html">ArrayBufferWriter::Clear</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_Reset~5af57f8187.html">ArrayBufferWriter::Reset</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ArrayBufferWriter_TrimExcess~2faa7cd1d0.html">ArrayBufferWriter::TrimExcess</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

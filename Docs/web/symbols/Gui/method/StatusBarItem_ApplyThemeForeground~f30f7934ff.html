@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatusBarItem::ApplyThemeForeground（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StatusBarItem::ApplyThemeForeground</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiNavigation.h</code> · 第 2200 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void ApplyThemeForeground(const Drawing::Color&amp; color) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>测量：固定宽优先，否则文本宽 + 左右内边距；高度按字形高。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>StatusBarItem</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>color</code></td><td><code>const Drawing::Color&amp;</code></td><td>参数 color 的含义与约束见语义说明。</td></tr><tr><td><code>available</code></td><td>—</td><td>父级给出的可用空间（本控件不看它）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：内容期望尺寸。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiNavigation.h&quot;
+
+using ExampleType = ASL::Gui::StatusBarItem;
+ExampleType instance{};
+instance.ApplyThemeForeground({});</code></pre>
+<h2>预期结果</h2>
+<p>内容期望尺寸。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/StatusBarItem_Text~9e3caa2720.html">StatusBarItem::Text</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StatusBarItem_Width~e2961cfa1f.html">StatusBarItem::Width</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/StatusBarItem_FromArgb~57e37f70cf.html">StatusBarItem::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StatusBarItem_StatusBarItem~4ab836eba2.html">StatusBarItem::StatusBarItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StatusBarItem_ApplyThemeForeground~f30f7934ff.html">StatusBarItem::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StatusBarItem_MeasureOverride~a93becb193.html">StatusBarItem::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StatusBarItem_OnRender~bc480b16db.html">StatusBarItem::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineChart::AutoRange（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>LineChart::AutoRange</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiChartsMore.h</code> · 第 60 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool AutoRange = true</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否自动计算值域。</p><h3>要点</h3><p>字段类型：<code>bool AutoRange = true</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiChartsMore.h&quot;
+
+using ExampleType = ASL::Gui::LineChart;
+ExampleType value{};
+auto field = value.AutoRange;  // 字段类型：bool AutoRange = true</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/LineChart_GetTypeName~c0add8aedf.html">LineChart::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/LineChart_Values~c08d547f5c.html">LineChart::Values</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/LineChart_FromArgb~bceb434c87.html">LineChart::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/LineChart_Fill~a3662d2f4f.html">LineChart::Fill</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/LineChart_FromArgb~6c37c6ee53.html">LineChart::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/LineChart_FromArgb~3edcb6ec16.html">LineChart::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/LineChart_LineThickness~0edc84e90e.html">LineChart::LineThickness</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/LineChart_MarkerSize~59d99407cf.html">LineChart::MarkerSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/LineChart_GridDivisions~a3b630dbed.html">LineChart::GridDivisions</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/LineChart_ShowGrid~0976e68e11.html">LineChart::ShowGrid</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/LineChart_AutoRange~666ad93d93.html">LineChart::AutoRange</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/LineChart_Minimum~7c5ccc0ded.html">LineChart::Minimum</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/LineChart_Maximum~c08d503c26.html">LineChart::Maximum</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/LineChart_LineChart~b67e11c4bd.html">LineChart::LineChart</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/LineChart_ApplyThemeAccent~e92716d38c.html">LineChart::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/LineChart_MeasureOverride~5fe866d5fb.html">LineChart::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/LineChart_OnRender~9f51ae7e11.html">LineChart::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

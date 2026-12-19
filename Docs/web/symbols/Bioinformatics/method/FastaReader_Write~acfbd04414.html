@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastaReader::Write（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Bioinformatics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Bioinformatics.html">Bioinformatics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FastaReader::Write</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Bioinformatics/SequenceAlgorithms.h</code> · 第 675 行 · 命名空间 <code>ASL::Bioinformatics</code></p>
+<h2>签名</h2>
+<pre><code>static String Write(const Collections::List&lt;FastaRecord&gt;&amp; records, SizeType lineWidth = 60)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按固定宽度折行输出 FASTA 文本。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Write(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>records</code></td><td><code>const Collections::List&lt;FastaRecord&gt;&amp;</code></td><td>记录列表；空列表返回空文本。</td></tr><tr><td><code>lineWidth</code></td><td><code>SizeType</code></td><td>序列行宽度；传 0 表示不折行（整条序列写在一行）。（默认 <code>60</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：以 &#x27;\n&#x27; 结尾的 FASTA 文本：每条记录先写 <code>&gt;Name[ 空格 Description]</code>， 再按 lineWidth 切分序列写行。序列中的换行不会被额外插入，也不会被清理， 因此调用方应保证 Sequence 本身不含空白（Parse/Write 往返时天然成立）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Bioinformatics/SequenceAlgorithms.h&quot;
+
+ASL::Bioinformatics::FastaReader::Write({});</code></pre>
+<h2>预期结果</h2>
+<p>以 &#x27;\n&#x27; 结尾的 FASTA 文本：每条记录先写 <code>&gt;Name[ 空格 Description]</code>， 再按 lineWidth 切分序列写行。序列中的换行不会被额外插入，也不会被清理， 因此调用方应保证 Sequence 本身不含空白（Parse/Write 往返时天然成立）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Bioinformatics/method/FastaReader_FastaReader~c2ddddbccb.html">FastaReader::FastaReader</a> <span class="badge">方法</span></li><li><a href="../../Bioinformatics/method/FastaReader_Parse~c6aa123c0d.html">FastaReader::Parse</a> <span class="badge">方法</span></li><li><a href="../../Bioinformatics/method/FastaReader_LoadFile~1d1de2e003.html">FastaReader::LoadFile</a> <span class="badge">方法</span></li><li><a href="../../Bioinformatics/method/FastaReader_Write~acfbd04414.html">FastaReader::Write</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

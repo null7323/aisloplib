@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsyncTaskPromise::started（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Threading.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Threading.html">Threading</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>AsyncTaskPromise::started</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Threading/AsyncEnumerable.h</code> · 第 367 行 · 命名空间 <code>ASL::Threading</code></p>
+<h2>签名</h2>
+<pre><code>bool started = false</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>惰性启动标记，确保 Start 与首次 co_await 只恢复一次协程。</p><h3>要点</h3><p>字段类型：<code>bool started = false</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Threading/AsyncEnumerable.h&quot;
+
+using ExampleType = ASL::Threading::AsyncTaskPromise;
+ExampleType value{};
+auto field = value.started;  // 字段类型：bool started = false</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Threading/field/AsyncTaskPromise_value~5b538499b7.html">AsyncTaskPromise::value</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_error~bd86939fda.html">AsyncTaskPromise::error</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_mutex~975a1d7216.html">AsyncTaskPromise::mutex</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_condition~3bffafe073.html">AsyncTaskPromise::condition</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_continuation~632f44426b.html">AsyncTaskPromise::continuation</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_completed~3b6a4c9c3f.html">AsyncTaskPromise::completed</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_started~43bfcee1d2.html">AsyncTaskPromise::started</a> <span class="badge">字段</span></li><li><a href="../../Threading/method/AsyncTaskPromise_get_return_object~1dd0fc5fef.html">AsyncTaskPromise::get_return_object</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/AsyncTaskPromise_initial_suspend~ea2fe6b603.html">AsyncTaskPromise::initial_suspend</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/AsyncTaskPromise_FinalAwaiter~63960d5ce1.html">AsyncTaskPromise::FinalAwaiter</a> <span class="badge">类型</span></li><li><a href="../../Threading/method/AsyncTaskPromise_final_suspend~af4a49068b.html">AsyncTaskPromise::final_suspend</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/AsyncTaskPromise_return_value~ebc5fd39c0.html">AsyncTaskPromise::return_value</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/AsyncTaskPromise_unhandled_exception~b8c97279b7.html">AsyncTaskPromise::unhandled_exception</a> <span class="badge">方法</span></li><li><a href="../../Threading/field/AsyncTaskPromise_error~219523c1cf.html">AsyncTaskPromise::error</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_mutex~d862d521ff.html">AsyncTaskPromise::mutex</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_condition~a9c9f35259.html">AsyncTaskPromise::condition</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_continuation~2772cff962.html">AsyncTaskPromise::continuation</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_completed~464aae7c16.html">AsyncTaskPromise::completed</a> <span class="badge">字段</span></li><li><a href="../../Threading/field/AsyncTaskPromise_started~a4ba012a6b.html">AsyncTaskPromise::started</a> <span class="badge">字段</span></li><li><a href="../../Threading/method/AsyncTaskPromise_get_return_object~b1f834167c.html">AsyncTaskPromise::get_return_object</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/AsyncTaskPromise_initial_suspend~639f237737.html">AsyncTaskPromise::initial_suspend</a> <span class="badge">方法</span></li><li><a href="../../Threading/type/AsyncTaskPromise_FinalAwaiter~d3c4f3deb4.html">AsyncTaskPromise::FinalAwaiter</a> <span class="badge">类型</span></li><li><a href="../../Threading/method/AsyncTaskPromise_final_suspend~0830336158.html">AsyncTaskPromise::final_suspend</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/AsyncTaskPromise_return_void~4de0e6b13b.html">AsyncTaskPromise::return_void</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/AsyncTaskPromise_unhandled_exception~505f55c14e.html">AsyncTaskPromise::unhandled_exception</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

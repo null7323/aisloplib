@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StringTemplate::SetMissingPolicy（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StringTemplate::SetMissingPolicy</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Text/StringTemplate.h</code> · 第 219 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>StringTemplate&amp; SetMissingPolicy(MissingVariablePolicy policy) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置缺失变量策略。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>StringTemplate</code> 实例。 返回类型：<code>StringTemplate&amp;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>policy</code></td><td><code>MissingVariablePolicy</code></td><td>策略。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>StringTemplate&amp;</code></li>
+<li><strong>返回说明</strong>：自身引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Text/StringTemplate.h&quot;
+
+using ExampleType = ASL::Text::StringTemplate;
+ExampleType instance{};
+instance.SetMissingPolicy(MissingVariablePolicy{});</code></pre>
+<h2>预期结果</h2>
+<p>自身引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/method/StringTemplate_StringTemplate~fab93d7fd5.html">StringTemplate::StringTemplate</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_Set~74008c70d7.html">StringTemplate::Set</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_SetMissingPolicy~413f186ca7.html">StringTemplate::SetMissingPolicy</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_MissingPolicy~f4428deed9.html">StringTemplate::MissingPolicy</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_ClearValues~03eb954d88.html">StringTemplate::ClearValues</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_VariableCount~c88b30c171.html">StringTemplate::VariableCount</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_PlaceholderCount~e3786a7b29.html">StringTemplate::PlaceholderCount</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_Render~dc79311353.html">StringTemplate::Render</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_RenderWith~b94bced65b.html">StringTemplate::RenderWith</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_EscapeHtml~9f19bba74c.html">StringTemplate::EscapeHtml</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringTemplate_EncodeUrl~dbefc54f9e.html">StringTemplate::EncodeUrl</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

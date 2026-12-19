@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuddyAllocator::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BuddyAllocator::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/BuddyAllocator.h</code> · 第 113 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>BuddyAllocator&amp; operator=(BuddyAllocator&amp;&amp;)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>BuddyAllocator</code> 对象调用。 返回类型：<code>BuddyAllocator&amp; operator=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>BuddyAllocator&amp;&amp;</code></td><td>输入参数 <code>BuddyAllocator&amp;&amp;</code>。</td></tr><tr><td><code>arg1</code></td><td>—</td><td>输入参数 <code>BuddyAllocator&amp;&amp;</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BuddyAllocator&amp; operator=</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/BuddyAllocator.h&quot;
+
+ASL::BuddyAllocator arg1{};
+using ExampleType = ASL::Memory::BuddyAllocator;
+ExampleType instance{};
+instance.operator(arg1);</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/method/BuddyAllocator_sizeof~12e64f4666.html">BuddyAllocator::sizeof</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_BuddyAllocator~7485451cd5.html">BuddyAllocator::BuddyAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_BuddyAllocator~1846786efb.html">BuddyAllocator::BuddyAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_BuddyAllocator~6b182d9a63.html">BuddyAllocator::BuddyAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_operator~0340a0a91d.html">BuddyAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_BuddyAllocator~f66c2522b2.html">BuddyAllocator::BuddyAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_operator~ee3883ffd5.html">BuddyAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_Initialize~e71919d70d.html">BuddyAllocator::Initialize</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_IsValid~4df960d81c.html">BuddyAllocator::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_Capacity~e96b7cec9e.html">BuddyAllocator::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_MinimumBlock~ba644979b8.html">BuddyAllocator::MinimumBlock</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_MaxOrder~1f3d672c5e.html">BuddyAllocator::MaxOrder</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_AllocatedBytes~ad1747ec27.html">BuddyAllocator::AllocatedBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_RequestedBytes~5cb9fe4235.html">BuddyAllocator::RequestedBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_AllocationCount~c9856f35c9.html">BuddyAllocator::AllocationCount</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_PeakAllocatedBytes~017ffe1586.html">BuddyAllocator::PeakAllocatedBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_FreeBytes~d752845ee2.html">BuddyAllocator::FreeBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_Allocate~c33270f7b3.html">BuddyAllocator::Allocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_Deallocate~b2d7221161.html">BuddyAllocator::Deallocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_Reset~568d081ea0.html">BuddyAllocator::Reset</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_Owns~33074e9255.html">BuddyAllocator::Owns</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_LargestFreeBlock~7890dfd088.html">BuddyAllocator::LargestFreeBlock</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/BuddyAllocator_Validate~05467c303c.html">BuddyAllocator::Validate</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

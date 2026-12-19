@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleSetters::ThumbColor（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>StyleSetters::ThumbColor</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiThemes.h</code> · 第 919 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Drawing::Color ThumbColor = Drawing::Color::Empty</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>滑杆滑块。</p><h3>要点</h3><p>字段类型：<code>Drawing::Color ThumbColor = Drawing::Color::Empty</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiThemes.h&quot;
+
+using ExampleType = ASL::Gui::StyleSetters;
+ExampleType value{};
+auto field = value.ThumbColor;  // 字段类型：Drawing::Color ThumbColor = Drawing::Color::Empty</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/StyleSetters_Background~a1d92cf6bb.html">StyleSetters::Background</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_GradientTop~442c6af23d.html">StyleSetters::GradientTop</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_GradientBottom~34ba1ec1b4.html">StyleSetters::GradientBottom</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_BorderBrush~167a7fb521.html">StyleSetters::BorderBrush</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_Foreground~3b73a04f55.html">StyleSetters::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_ShadowColor~a24baa80ab.html">StyleSetters::ShadowColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_NormalBackground~751d88b664.html">StyleSetters::NormalBackground</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HoverBackground~6aacab7784.html">StyleSetters::HoverBackground</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_PressedBackground~3c2382b0bd.html">StyleSetters::PressedBackground</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_ButtonBorder~43d58162ce.html">StyleSetters::ButtonBorder</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_TrackColor~fcc3670fc4.html">StyleSetters::TrackColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_ThumbColor~2512af5d13.html">StyleSetters::ThumbColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_StrokeColor~bc667c20fe.html">StyleSetters::StrokeColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_ChartBarColor~7eb3a73972.html">StyleSetters::ChartBarColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_FillColor~362c00122f.html">StyleSetters::FillColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_BorderThickness~8de3faa3cd.html">StyleSetters::BorderThickness</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_CornerRadius~466dfdee91.html">StyleSetters::CornerRadius</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_FontScale~1329e51f1c.html">StyleSetters::FontScale</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasPadding~c14296e9db.html">StyleSetters::HasPadding</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_Padding~c8ce4a0391.html">StyleSetters::Padding</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasWidth~fca766348a.html">StyleSetters::HasWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_Width~3227df14fc.html">StyleSetters::Width</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasHeight~2c0a1ef3b8.html">StyleSetters::HasHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_Height~2fd464431b.html">StyleSetters::Height</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasMargin~944eddd782.html">StyleSetters::HasMargin</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_Margin~4758273265.html">StyleSetters::Margin</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasMinWidth~144f4c0bd5.html">StyleSetters::HasMinWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_MinWidth~5ca1dee2f3.html">StyleSetters::MinWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasMinHeight~aea6474b03.html">StyleSetters::HasMinHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_MinHeight~1815ba8c21.html">StyleSetters::MinHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasHorizontalAlignment~ae4a3179cd.html">StyleSetters::HasHorizontalAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HorizontalAlignment~7060e190ad.html">StyleSetters::HorizontalAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_HasVerticalAlignment~1848eb8622.html">StyleSetters::HasVerticalAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_VerticalAlignment~25e53c77ab.html">StyleSetters::VerticalAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/StyleSetters_CustomProperties~8cf7f75e45.html">StyleSetters::CustomProperties</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/StyleSetters_SetProperty~062c4a674a.html">StyleSetters::SetProperty</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StyleSetters_GetProperty~3675b9b43f.html">StyleSetters::GetProperty</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StyleSetters_HasProperty~eaabb67a84.html">StyleSetters::HasProperty</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StyleSetters_ApplyNeutral~7b3a52a56f.html">StyleSetters::ApplyNeutral</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/StyleSetters_ApplyTo~5b621a2404.html">StyleSetters::ApplyTo</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

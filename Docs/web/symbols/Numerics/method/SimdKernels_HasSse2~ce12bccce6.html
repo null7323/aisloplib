@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimdKernels::HasSse2（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SimdKernels::HasSse2</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/SimdLite.h</code> · 第 50 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr bool HasSse2() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>当前编译单元是否启用 SSE2 内核。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::HasSse2(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/SimdLite.h&quot;
+
+ASL::Numerics::SimdKernels::HasSse2();</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/method/SimdKernels_SimdKernels~7e74066441.html">SimdKernels::SimdKernels</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_HasSse2~ce12bccce6.html">SimdKernels::HasSse2</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_AddF32~7a928e0baf.html">SimdKernels::AddF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_MulF32~4d8db6c2fa.html">SimdKernels::MulF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_ScaleF32~40497d0043.html">SimdKernels::ScaleF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_AxpyF32~99a6f3a348.html">SimdKernels::AxpyF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_DotF32~c2a9da13b5.html">SimdKernels::DotF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_SumF32~44a788f853.html">SimdKernels::SumF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_MinF32~13a56c8b64.html">SimdKernels::MinF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_MaxF32~79ff09d048.html">SimdKernels::MaxF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_SqrtF32~4b49c3ddf4.html">SimdKernels::SqrtF32</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_AddF64~acad7ea939.html">SimdKernels::AddF64</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/SimdKernels_DotF64~e669d159d3.html">SimdKernels::DotF64</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

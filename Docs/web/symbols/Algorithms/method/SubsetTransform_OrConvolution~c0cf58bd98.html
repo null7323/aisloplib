@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubsetTransform::OrConvolution（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SubsetTransform::OrConvolution</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/SubsetTransform.h</code> · 第 415 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool OrConvolution(const Collections::List&lt;TValue&gt;&amp; left, const Collections::List&lt;TValue&gt;&amp; right, SizeType bits, Collections::List&lt;TAccumulate&gt;&amp; result)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>OR 卷积：<code>result[S] = Σ_{T ∨ U = S} left[T] · right[U]</code>。</p><h3>补充说明</h3><p>推导只用一条恒等式：两个子集 zeta 的**逐点乘积**等于 <code>Z_a[S]·Z_b[S] = Σ_{T⊆S,U⊆S} a[T]b[U] = Σ_{T∨U ⊆ S} a[T]b[U]</code> （因为 <code>T ⊆ S 且 U ⊆ S</code> 与 <code>T ∨ U ⊆ S</code> 等价）。也就是说这个 乘积**本身就是 OR 卷积结果的子集 zeta 变换**，于是还原必须用 **子集 Möbius**。 方向弄反是最常见的错误，后果是整组输出错位而不是数值略偏。 更麻烦的是，输入全为 0 或全为 1 时两种写法会给出相同答案， 所以测试必须用**随机**输入才抓得住。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::OrConvolution(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>left</code></td><td><code>const Collections::List&lt;TValue&gt;&amp;</code></td><td>第一个因子，长度至少为 2^bits。</td></tr><tr><td><code>right</code></td><td><code>const Collections::List&lt;TValue&gt;&amp;</code></td><td>第二个因子，长度至少为 2^bits。</td></tr><tr><td><code>bits</code></td><td><code>SizeType</code></td><td>位宽。</td></tr><tr><td><code>result</code></td><td><code>Collections::List&lt;TAccumulate&gt;&amp;</code></td><td>输出：被重设成 2^bits 个元素。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true；参数非法返回 false（此时输出被清空）。</li>
+<li><code>TValue</code>：输入元素类型。</li><li><code>TAccumulate</code>：累加器类型。</li></ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/SubsetTransform.h&quot;
+
+// 准备 result（类型 Collections::List&lt;TAccumulate&gt;&amp;）
+ASL::Algorithms::SubsetTransform::OrConvolution({}, {}, 1, result);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true；参数非法返回 false（此时输出被清空）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/field/SubsetTransform_MaxBits~be2d809f5b.html">SubsetTransform::MaxBits</a> <span class="badge">字段</span></li><li><a href="../../Algorithms/field/SubsetTransform_MaxConvolutionBits~acba7f0def.html">SubsetTransform::MaxConvolutionBits</a> <span class="badge">字段</span></li><li><a href="../../Algorithms/method/SubsetTransform_SubsetTransform~9b55fdea1e.html">SubsetTransform::SubsetTransform</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_TrySize~5d9636b8a7.html">SubsetTransform::TrySize</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_Size~f7bd4ba518.html">SubsetTransform::Size</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_ZetaTransform~4365f1d64f.html">SubsetTransform::ZetaTransform</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_SupersetZetaTransform~a2ba7e2a4b.html">SubsetTransform::SupersetZetaTransform</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_MobiusTransform~f3f6c8d538.html">SubsetTransform::MobiusTransform</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_SupersetMobiusTransform~274744136e.html">SubsetTransform::SupersetMobiusTransform</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_SubsetConvolution~1021a3c867.html">SubsetTransform::SubsetConvolution</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_OrConvolution~c0cf58bd98.html">SubsetTransform::OrConvolution</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_AndConvolution~ebfb60eeb7.html">SubsetTransform::AndConvolution</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_CountSubsets~f9ba7ec121.html">SubsetTransform::CountSubsets</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_CountSupersets~f2f1131d82.html">SubsetTransform::CountSupersets</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SubsetTransform_PopCount~e807439fec.html">SubsetTransform::PopCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

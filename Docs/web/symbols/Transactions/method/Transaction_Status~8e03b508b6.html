@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction::Status（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Transactions.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Transactions.html">Transactions</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Transaction::Status</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Transactions/Transactions.h</code> · 第 229 行 · 命名空间 <code>ASL::Transactions</code></p>
+<h2>签名</h2>
+<pre><code>TransactionStatus Status() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Status</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Transaction</code> 实例。 返回类型：<code>TransactionStatus</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>TransactionStatus</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Transactions/Transactions.h&quot;
+
+using ExampleType = ASL::Transactions::Transaction;
+ExampleType instance{};
+instance.Status();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Transactions/method/Transaction_Transaction~1f4f635b89.html">Transaction::Transaction</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_Transaction~1607066625.html">Transaction::Transaction</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_-Transaction~03b8d4eb5e.html">Transaction::~Transaction</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_Transaction~faa2a273d6.html">Transaction::Transaction</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_operator~705555e877.html">Transaction::operator</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_Current~8a78318c83.html">Transaction::Current</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_Status~8e03b508b6.html">Transaction::Status</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_Level~95e6905f02.html">Transaction::Level</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_IsCompleted~3c4d0d0cdf.html">Transaction::IsCompleted</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_Name~8fbda820fc.html">Transaction::Name</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_SetName~c16aec4f1d.html">Transaction::SetName</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_CreationTime~0aa3d6beea.html">Transaction::CreationTime</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_EnlistVolatile~3ee337ba36.html">Transaction::EnlistVolatile</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_void~e0edf96d9f.html">Transaction::void</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_CancelRollback~7b2f3fcdba.html">Transaction::CancelRollback</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_Rollback~28316ac428.html">Transaction::Rollback</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Transaction_EnlistmentCount~5b8ef5fdc7.html">Transaction::EnlistmentCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

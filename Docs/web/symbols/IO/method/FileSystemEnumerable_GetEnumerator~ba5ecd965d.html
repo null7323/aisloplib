@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileSystemEnumerable::GetEnumerator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileSystemEnumerable::GetEnumerator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Enumeration/FileSystemEnumerable.h</code> · 第 735 行 · 命名空间 <code>ASL::IO::Enumeration</code></p>
+<h2>签名</h2>
+<pre><code>Enumerator GetEnumerator() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>获取 <code>GetEnumerator</code> 对应的值；只读，不改变对象状态。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileSystemEnumerable</code> 实例。 返回类型：<code>Enumerator</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Enumerator</code></li>
+<li><strong>返回说明</strong>：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Enumeration/FileSystemEnumerable.h&quot;
+
+using ExampleType = ASL::IO::Enumeration::FileSystemEnumerable;
+ExampleType instance{};
+instance.GetEnumerator();</code></pre>
+<h2>预期结果</h2>
+<p>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/alias/FileSystemEnumerable_Transform~898eb9f67c.html">FileSystemEnumerable::Transform</a> <span class="badge">别名</span></li><li><a href="../../IO/type/FileSystemEnumerable_Enumerator~6b86a90354.html">FileSystemEnumerable::Enumerator</a> <span class="badge">类型</span></li><li><a href="../../IO/method/FileSystemEnumerable_FileSystemEnumerable~5d01999e87.html">FileSystemEnumerable::FileSystemEnumerable</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEnumerable_FileSystemEnumerable~c0f256e4c1.html">FileSystemEnumerable::FileSystemEnumerable</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEnumerable_GetEnumerator~ba5ecd965d.html">FileSystemEnumerable::GetEnumerator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEnumerable_ToList~1e047a21b2.html">FileSystemEnumerable::ToList</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -90,11 +90,13 @@
 <a href="api-WebUi.html">API · WebUi</a>
 <a href="api-Xml.html">API · Xml</a>
 <a href="api-undocumented.html">待补文档</a>
+<div class="group">逐符号文档</div>
+<a href="symbols/index.html">逐符号目录</a>
 <div class="group">交互演示</div>
 <a href="../webui/index.html">WebUI 演示</a></nav>
   <main id="content">
     <article><h1 id="aslaisloplibrary文档">ASL（AISlopLibrary）文档</h1>
-<p>ASL（AISlopLibrary）是一套 <strong>C++20 header-only</strong> 基础库：54 个分域目录、 1 649 个头文件（其中 <code>ASL/Formats</code> 含 185 个头，覆盖 184 种独立格式与聚合头）， 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、动态值查询、多语言代码生成、数值与机器学习。 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。</p>
+<p>ASL（AISlopLibrary）是一套 <strong>C++20 header-only</strong> 基础库：54 个分域目录、 <code>ASL/</code> 与 <code>Extension/</code> 合计 1 673 个头文件（<code>ASL/</code> 1 543 个，<code>ASL/Formats</code> 含 185 个头，覆盖 184 种独立格式与聚合头）， 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、动态值查询、多语言代码生成、数值与机器学习。 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。</p>
 <h2 id="webui-演示">WebUI 演示</h2>
 <p><code>Docs/webui/index.html</code> 是零依赖单页交互界面，可浏览模块与常用 API、预览 GUI 控件行为、演练 Agent 工具链。 它是文档演示而非 C++ 运行时；真实实现请查看 <code>ASL/</code>、<code>Extension/</code> 与 <code>Examples/</code> 源码。</p>
 <h2 id="快速开始">快速开始</h2>
@@ -115,12 +117,16 @@ int main()
 <p>仓库自带 <code>build.sh</code> 使用 Visual Studio 附带的 clang，详见 <a href="BuildAndTest.html">BuildAndTest.md</a>。</p>
 <h2 id="web-浏览">Web 浏览</h2>
 <p><code>Docs/web/</code> 是零依赖静态站点：直接用浏览器打开 <code>Docs/web/index.html</code> 即可， 支持侧栏、全文搜索（Ctrl+K）、深浅色切换与移动端布局。</p>
-<p>修改 <code>Docs/*.md</code> 后重新生成：</p>
-<pre><code class="language-bash">python Docs/build_site.py    # 生成 Docs/web 静态站点</code></pre>
+<p>文档目录结构与重建命令见 <a href="INDEX.html">INDEX.md</a>。修改 <code>Docs/*.md</code> 或源码 XML 注释后重新生成：</p>
+<pre><code class="language-bash">python tools/ApiDocGen.py        # 刷新 Docs/api/*.md
+python tools/SymbolDocSite.py    # 刷新 Docs/web/symbols/ 逐符号网页
+python Docs/build_site.py        # 生成 Docs/web 静态站点</code></pre>
 <h2 id="文档导航">文档导航</h2>
 <div class="table-wrap"><table><thead><tr><th>文档</th><th>内容</th></tr></thead><tbody>
 <tr><td><a href="Architecture.html">Architecture.md</a></td><td>分层、所有权、错误处理、平台抽象</td></tr>
-<tr><td><a href="Modules.html">Modules.md</a></td><td>53 个模块的职责与头文件数</td></tr>
+<tr><td><a href="INDEX.html">INDEX.md</a></td><td>文档目录结构、阅读路径、逐符号约定与重建命令</td></tr>
+<tr><td><a href="Modules.html">Modules.md</a></td><td>60 个 API 模块的职责与头文件数</td></tr>
+<tr><td><a href="web/symbols/index.html">逐符号目录</a></td><td>每个类型/方法/字段独立网页：语义、参数、示例与预期结果</td></tr>
 <tr><td><a href="Gui.html">Gui.md</a></td><td>控件、布局、XAML、主题、绑定、输入、渲染</td></tr>
 <tr><td><a href="Scripting.html">Scripting.md</a></td><td>JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM、宿主互操作</td></tr>
 <tr><td><a href="WebUi.html">WebUi.md</a></td><td>用 ASL 编写 WebUI 程序：HTML 生成、控件、路由与 HTTP 桥接</td></tr>

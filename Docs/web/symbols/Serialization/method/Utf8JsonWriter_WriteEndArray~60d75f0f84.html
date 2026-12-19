@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utf8JsonWriter::WriteEndArray（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Serialization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Serialization.html">Serialization</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Utf8JsonWriter::WriteEndArray</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Serialization/Utf8JsonWriter.h</code> · 第 104 行 · 命名空间 <code>ASL::Serialization</code></p>
+<h2>签名</h2>
+<pre><code>void WriteEndArray()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>闭合当前数组作用域：校验栈顶确为数组且无挂起属性名，按需缩进后写 <code>]</code> 出栈。</p><h3>补充说明</h3><p>作用域类型不匹配或存在未写值的属性名时抛 <code>InvalidOperationException</code>。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Utf8JsonWriter</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Serialization/Utf8JsonWriter.h&quot;
+
+using ExampleType = ASL::Serialization::Utf8JsonWriter;
+ExampleType instance{};
+instance.WriteEndArray();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Serialization/method/Utf8JsonWriter_Utf8JsonWriter~1e6b4c215a.html">Utf8JsonWriter::Utf8JsonWriter</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_Utf8JsonWriter~6140379bf9.html">Utf8JsonWriter::Utf8JsonWriter</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteStartObject~3134d0e7b5.html">Utf8JsonWriter::WriteStartObject</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteEndObject~af60ae172d.html">Utf8JsonWriter::WriteEndObject</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteStartArray~e21a653528.html">Utf8JsonWriter::WriteStartArray</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteEndArray~60d75f0f84.html">Utf8JsonWriter::WriteEndArray</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteStartObject~16bc0f7e83.html">Utf8JsonWriter::WriteStartObject</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteStartArray~1a1e520558.html">Utf8JsonWriter::WriteStartArray</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WritePropertyName~e2a75f6bae.html">Utf8JsonWriter::WritePropertyName</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WritePropertyName~76641a2569.html">Utf8JsonWriter::WritePropertyName</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteString~72e34e136f.html">Utf8JsonWriter::WriteString</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteString~9e87217e8e.html">Utf8JsonWriter::WriteString</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~7999a07daf.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~be4f8277a1.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~df9dbdd5d0.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~07ce5233b4.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteBoolean~e6fe0bc659.html">Utf8JsonWriter::WriteBoolean</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNull~a2096c356a.html">Utf8JsonWriter::WriteNull</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteStartObject~a1081d4013.html">Utf8JsonWriter::WriteStartObject</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteStartArray~a99d686665.html">Utf8JsonWriter::WriteStartArray</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteString~2f7db060ca.html">Utf8JsonWriter::WriteString</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~e5e75b0fef.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~b10c13b45b.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~c81ec98ef9.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~9e0ed4d237.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteBoolean~72ad410f66.html">Utf8JsonWriter::WriteBoolean</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNull~3f96aa46b7.html">Utf8JsonWriter::WriteNull</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteString~0ba6a8d9b7.html">Utf8JsonWriter::WriteString</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteString~aa4f25d63d.html">Utf8JsonWriter::WriteString</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~7665795eb5.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~92752ea592.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~0e22cfdbc8.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~91732761f9.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNumber~418b95d246.html">Utf8JsonWriter::WriteNumber</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteBoolean~ac0a5a41a7.html">Utf8JsonWriter::WriteBoolean</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteNull~bf8d625cef.html">Utf8JsonWriter::WriteNull</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteBase64String~9626ecaf51.html">Utf8JsonWriter::WriteBase64String</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WriteBase64String~3ab035f2b1.html">Utf8JsonWriter::WriteBase64String</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WritePropertyName~ed7ee8ef3d.html">Utf8JsonWriter::WritePropertyName</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonWriter_WritePropertyName~e941e1ad52.html">Utf8JsonWriter::WritePropertyName</a> <span class="badge">方法</span></li><li class="muted">… 另有 18 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

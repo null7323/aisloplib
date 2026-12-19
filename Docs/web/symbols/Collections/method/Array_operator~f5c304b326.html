@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Array::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Array::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Array.h</code> · 第 320 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>bool operator!=(const Array&amp; other) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>Array</code> 对象调用。 返回类型：<code>bool operator!=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const Array&amp;</code></td><td>输入参数 <code>other</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool operator!=</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Array.h&quot;
+
+using ExampleType = ASL::Collections::Array;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/Array_ValueType~7ddb800c6f.html">Array::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_SizeType~1e25d9895a.html">Array::SizeType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_DifferenceType~237bd3728b.html">Array::DifferenceType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_Reference~0d5b9e12df.html">Array::Reference</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_ConstReference~99be35b248.html">Array::ConstReference</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_Pointer~22d57af53b.html">Array::Pointer</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_ConstPointer~55d938a22d.html">Array::ConstPointer</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_Iterator~c811302b2c.html">Array::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_ConstIterator~e003a17320.html">Array::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_ReverseIterator~616ff13f8b.html">Array::ReverseIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Array_ConstReverseIterator~e52278333d.html">Array::ConstReverseIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/Array_Array~6b08048e18.html">Array::Array</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Array~a8e6c9717d.html">Array::Array</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_operator~4773e4eb27.html">Array::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_operator~a68f5f1af2.html">Array::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_At~e206086879.html">Array::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_At~c978918dff.html">Array::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Front~956ca5eca8.html">Array::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Front~92e054c463.html">Array::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Back~0bc46c41cb.html">Array::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Back~601b0d710c.html">Array::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Data~2473c772cf.html">Array::Data</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Data~b6f1651097.html">Array::Data</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Count~9b8f23f147.html">Array::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_SizeInBytes~840f87f8e0.html">Array::SizeInBytes</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_IsEmpty~f6a5d0680f.html">Array::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Begin~c9f45e582b.html">Array::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Begin~e3830cdf6e.html">Array::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_CBegin~0cc528c9f2.html">Array::CBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_End~3bf0cbed5a.html">Array::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_End~5e08df54b7.html">Array::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_CEnd~152f8ec4ba.html">Array::CEnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_RBegin~9926506bbb.html">Array::RBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_RBegin~02987fdf19.html">Array::RBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_REnd~a0deff35a5.html">Array::REnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_REnd~dc4ca0373c.html">Array::REnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Fill~913a19338f.html">Array::Fill</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Reverse~7b65f588b9.html">Array::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_Swap~3b18ca0ea2.html">Array::Swap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Array_AsSpan~cb2800c98f.html">Array::AsSpan</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

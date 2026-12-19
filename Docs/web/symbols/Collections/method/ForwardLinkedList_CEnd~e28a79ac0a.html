@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForwardLinkedList::CEnd（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ForwardLinkedList::CEnd</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/ForwardLinkedList.h</code> · 第 1142 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>ConstIterator CEnd() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>尾后迭代器（只读，显式版本）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ForwardLinkedList</code> 实例。 返回类型：<code>ConstIterator</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ConstIterator</code></li>
+<li><strong>返回说明</strong>：End 哨兵。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/ForwardLinkedList.h&quot;
+
+using ExampleType = ASL::Collections::ForwardLinkedList;
+ExampleType instance{};
+instance.CEnd();</code></pre>
+<h2>预期结果</h2>
+<p>End 哨兵。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/type/ForwardLinkedList_ForwardIterator~b80c05172f.html">ForwardLinkedList::ForwardIterator</a> <span class="badge">类型</span></li><li><a href="../../Collections/alias/ForwardLinkedList_Iterator~5da98dd0a0.html">ForwardLinkedList::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/ForwardLinkedList_ConstIterator~9ea8cb86b6.html">ForwardLinkedList::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/ForwardLinkedList_ForwardLinkedList~66a8fcc5ae.html">ForwardLinkedList::ForwardLinkedList</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_ForwardLinkedList~8224f01c03.html">ForwardLinkedList::ForwardLinkedList</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_ForwardLinkedList~0cef5e2211.html">ForwardLinkedList::ForwardLinkedList</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_ForwardLinkedList~c6b3aed86a.html">ForwardLinkedList::ForwardLinkedList</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_ForwardLinkedList~35a0254190.html">ForwardLinkedList::ForwardLinkedList</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_-ForwardLinkedList~2f829a6842.html">ForwardLinkedList::~ForwardLinkedList</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_operator~5b44a5f4d5.html">ForwardLinkedList::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_operator~029f710f29.html">ForwardLinkedList::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_operator~1a93c46b8b.html">ForwardLinkedList::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Front~8b38c936ae.html">ForwardLinkedList::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Front~30ec89f2f7.html">ForwardLinkedList::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Back~c31326bc76.html">ForwardLinkedList::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Back~378dbef1e3.html">ForwardLinkedList::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Count~4ccbea95d0.html">ForwardLinkedList::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_IsEmpty~8b73626f7a.html">ForwardLinkedList::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_PushFront~3bed076f5b.html">ForwardLinkedList::PushFront</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_PushFront~e951392999.html">ForwardLinkedList::PushFront</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_PushBack~bbb71b2a76.html">ForwardLinkedList::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_PushBack~091a5d9eb6.html">ForwardLinkedList::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_PopFront~ac8392d0ac.html">ForwardLinkedList::PopFront</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_PopBack~a09d9e6670.html">ForwardLinkedList::PopBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_AddFirst~df7a56080f.html">ForwardLinkedList::AddFirst</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_AddFirst~c19ee13520.html">ForwardLinkedList::AddFirst</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_AddLast~67656f3871.html">ForwardLinkedList::AddLast</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_AddLast~1e0878b992.html">ForwardLinkedList::AddLast</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Add~5c42f31b91.html">ForwardLinkedList::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Add~e07d6aaaec.html">ForwardLinkedList::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_RemoveFirst~8591d0368e.html">ForwardLinkedList::RemoveFirst</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_RemoveLast~da39998552.html">ForwardLinkedList::RemoveLast</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_InsertAfter~e82d35cbe6.html">ForwardLinkedList::InsertAfter</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_InsertAfter~d9307ab46e.html">ForwardLinkedList::InsertAfter</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_EraseAfter~eb20e36103.html">ForwardLinkedList::EraseAfter</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Insert~e553a36d19.html">ForwardLinkedList::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Insert~830ff7ce0d.html">ForwardLinkedList::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_InsertRange~f5026c6e77.html">ForwardLinkedList::InsertRange</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_Erase~f459694d85.html">ForwardLinkedList::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ForwardLinkedList_EraseRange~da2b45c471.html">ForwardLinkedList::EraseRange</a> <span class="badge">方法</span></li><li class="muted">… 另有 18 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

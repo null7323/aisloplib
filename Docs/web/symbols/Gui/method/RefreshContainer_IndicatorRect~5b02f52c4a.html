@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefreshContainer::IndicatorRect（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RefreshContainer::IndicatorRect</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIRefresh.h</code> · 第 109 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>UiRect IndicatorRect() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>指示条矩形（无下移时为空矩形）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RefreshContainer</code> 实例。 返回类型：<code>UiRect</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UiRect</code></li>
+<li><strong>返回说明</strong>：指示条矩形。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIRefresh.h&quot;
+
+using ExampleType = ASL::Gui::RefreshContainer;
+ExampleType instance{};
+instance.IndicatorRect();</code></pre>
+<h2>预期结果</h2>
+<p>指示条矩形。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/RefreshContainer_GetTypeName~d998d59c87.html">RefreshContainer::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/RefreshContainer_PullThreshold~067e14314c.html">RefreshContainer::PullThreshold</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RefreshContainer_IndicatorHeight~0c563ba91c.html">RefreshContainer::IndicatorHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RefreshContainer_MaxPullDistance~d3a9451993.html">RefreshContainer::MaxPullDistance</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RefreshContainer_PullDistance~160b7dbdbd.html">RefreshContainer::PullDistance</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/RefreshContainer_IsRefreshing~541f7c7e04.html">RefreshContainer::IsRefreshing</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/RefreshContainer_FromArgb~5a9dbe174a.html">RefreshContainer::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_FromArgb~19c48a501a.html">RefreshContainer::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_FromArgb~e59d4dc17d.html">RefreshContainer::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_void~cdf5933619.html">RefreshContainer::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_void~9bf093150f.html">RefreshContainer::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_SetContent~31c285476b.html">RefreshContainer::SetContent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_Content~c7ad51c78a.html">RefreshContainer::Content</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_BeginRefresh~bc2f12d869.html">RefreshContainer::BeginRefresh</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_EndRefresh~520c907b69.html">RefreshContainer::EndRefresh</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_ContentShift~eed534b202.html">RefreshContainer::ContentShift</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_ContentRect~35f33897cc.html">RefreshContainer::ContentRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_IndicatorRect~5b02f52c4a.html">RefreshContainer::IndicatorRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_PullProgress~32f19a0aff.html">RefreshContainer::PullProgress</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_MeasureOverride~4e6d61877c.html">RefreshContainer::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_ArrangeOverride~6507b77513.html">RefreshContainer::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_OnRender~2c95fb5feb.html">RefreshContainer::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_OnMousePressed~ea2195edf2.html">RefreshContainer::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_OnMouseMove~ec78214c1c.html">RefreshContainer::OnMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_OnMouseReleased~fcdf72d7b3.html">RefreshContainer::OnMouseReleased</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_OnKeyPressed~09935bb9bf.html">RefreshContainer::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_ApplyThemeForeground~fa1dfd435e.html">RefreshContainer::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/RefreshContainer_ApplyThemeSurface~28ace4a4fd.html">RefreshContainer::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

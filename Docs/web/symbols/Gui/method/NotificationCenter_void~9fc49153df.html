@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotificationCenter::void（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NotificationCenter::void</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiNotificationCenter.h</code> · 第 103 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>DelegateList&lt;void(NotificationCenter&amp;, Int32)&gt; Activated</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>点击卡片正文（非关闭按钮）通知。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NotificationCenter</code> 实例。 返回类型：<code>DelegateList&lt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>NotificationCenter&amp;</code></td><td>参数 arg1 的含义与约束见语义说明。</td></tr><tr><td><code>Int32</code></td><td><code>auto</code></td><td>参数 Int32 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>DelegateList&lt;</code></li>
+<li><strong>返回说明</strong>：返回 <code>DelegateList&lt;</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiNotificationCenter.h&quot;
+
+ASL::NotificationCenter arg1{};
+using ExampleType = ASL::Gui::NotificationCenter;
+ExampleType instance{};
+instance.void(arg1, {});</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>DelegateList&lt;</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/NotificationCenter_GetTypeName~95b5f6b71b.html">NotificationCenter::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/NotificationCenter_Items~f94fccd5c9.html">NotificationCenter::Items</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_Placement~19e51d49cf.html">NotificationCenter::Placement</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_MaxVisible~28f8e46029.html">NotificationCenter::MaxVisible</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_ItemWidth~54ffb4bd3a.html">NotificationCenter::ItemWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_ItemHeight~38ec925f2a.html">NotificationCenter::ItemHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_Spacing~44fe6177c9.html">NotificationCenter::Spacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_EdgeMargin~bffe1a9405.html">NotificationCenter::EdgeMargin</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_CloseSize~880f757b82.html">NotificationCenter::CloseSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NotificationCenter_SelectedIndex~78e854caf2.html">NotificationCenter::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/NotificationCenter_FromArgb~a0e1e2aff6.html">NotificationCenter::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_FromArgb~815fb80b79.html">NotificationCenter::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_FromArgb~470c00e872.html">NotificationCenter::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_FromArgb~3ef39ec864.html">NotificationCenter::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_FromArgb~1173496db2.html">NotificationCenter::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_FromArgb~7a8a5abbfb.html">NotificationCenter::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_void~585d676004.html">NotificationCenter::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_void~1cae8ee74c.html">NotificationCenter::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_void~9fc49153df.html">NotificationCenter::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_AccentFor~8563b5865e.html">NotificationCenter::AccentFor</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_Notify~0425c5e5d2.html">NotificationCenter::Notify</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_IndexOfId~67f0192637.html">NotificationCenter::IndexOfId</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_Dismiss~600a702db1.html">NotificationCenter::Dismiss</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_DismissById~d590afea84.html">NotificationCenter::DismissById</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_DismissAll~b8f46b9ea8.html">NotificationCenter::DismissAll</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_Update~a7d4cd8930.html">NotificationCenter::Update</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_Count~d6bb6ab1e1.html">NotificationCenter::Count</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_ItemAt~5716da5e8d.html">NotificationCenter::ItemAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_VisibleCount~af7188d29b.html">NotificationCenter::VisibleCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_ItemRect~9249eb2b9d.html">NotificationCenter::ItemRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_CloseRect~9f6783f4e5.html">NotificationCenter::CloseRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_MeasureOverride~0ffdc22771.html">NotificationCenter::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_ArrangeOverride~7cd20be78b.html">NotificationCenter::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_HitTest~f3e67834fb.html">NotificationCenter::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_OnRender~0a16857de5.html">NotificationCenter::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_OnMousePressed~eb8e94a3b9.html">NotificationCenter::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NotificationCenter_OnKeyPressed~6564e58eff.html">NotificationCenter::OnKeyPressed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

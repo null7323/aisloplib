@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CombinatorialOptimization::BoundedKnapsack（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CombinatorialOptimization::BoundedKnapsack</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/CombinatorialOptimization.h</code> · 第 419 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool BoundedKnapsack(SizeType count, const Collections::List&lt;UInt64&gt;&amp; weights, const Collections::List&lt;Int64&gt;&amp; values, const Collections::List&lt;UInt64&gt;&amp; limits, UInt64 capacity, KnapsackResult&amp; result)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>有界背包：每件物品有独立件数上限。</p><h3>补充说明</h3><p>用**二进制拆分**把「k 件同类物品」变成 O(log k) 个 0/1 物品 （1、2、4、…、余数），然后跑 0/1 背包。这比「三状态 DP」省一层循环， 也比逐件展开（k 件就是 k 个 0/1 物品）快得多。 拆分必须处理**余数**：把 k 写成 1+2+4+…+2^t + r，若漏掉 r， 可达件数就不再覆盖 0..k，会漏解。反过来，若把最后一段也当成 2 的幂（即凑到 2^(t+1)），则会超出上限，选出超过 k 件。 拆分后同类物品的「件数」通过一张虚拟物品 → 原物品的映射表还原， 因此 Counts 记录的是真实件数而不是包数。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BoundedKnapsack(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>count</code></td><td><code>SizeType</code></td><td>物品种类数。</td></tr><tr><td><code>weights</code></td><td><code>const Collections::List&lt;UInt64&gt;&amp;</code></td><td>每类物品单件重量。</td></tr><tr><td><code>values</code></td><td><code>const Collections::List&lt;Int64&gt;&amp;</code></td><td>每类物品单件价值。</td></tr><tr><td><code>limits</code></td><td><code>const Collections::List&lt;UInt64&gt;&amp;</code></td><td>每类物品的可用件数。</td></tr><tr><td><code>capacity</code></td><td><code>UInt64</code></td><td>总容量。</td></tr><tr><td><code>result</code></td><td><code>KnapsackResult&amp;</code></td><td>输出：最优价值与每类实际选中件数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：参数合法且规模可控返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/CombinatorialOptimization.h&quot;
+
+ASL::KnapsackResult result{};
+ASL::Algorithms::CombinatorialOptimization::BoundedKnapsack(1, 1, 1, 1, 1, result);</code></pre>
+<h2>预期结果</h2>
+<p>参数合法且规模可控返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/CombinatorialOptimization_CombinatorialOptimization~e4ec88baf5.html">CombinatorialOptimization::CombinatorialOptimization</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_ZeroOneKnapsack~07b53d2716.html">CombinatorialOptimization::ZeroOneKnapsack</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_ReconstructZeroOne~40a78180ef.html">CombinatorialOptimization::ReconstructZeroOne</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_BoundedKnapsack~19b847cc65.html">CombinatorialOptimization::BoundedKnapsack</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_UnboundedKnapsack~4f4371c74b.html">CombinatorialOptimization::UnboundedKnapsack</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_SubsetSum~b645d8b93e.html">CombinatorialOptimization::SubsetSum</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_CountSubsetSum~1da93bf2fd.html">CombinatorialOptimization::CountSubsetSum</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_MinCoinCount~71e8e17d17.html">CombinatorialOptimization::MinCoinCount</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_CoinChangeWays~5b67e5a5ed.html">CombinatorialOptimization::CoinChangeWays</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_BoundedCoinChangeWays~3d8f8e1ef8.html">CombinatorialOptimization::BoundedCoinChangeWays</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

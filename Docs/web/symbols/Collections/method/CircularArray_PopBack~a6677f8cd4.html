@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircularArray::PopBack（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CircularArray::PopBack</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/CircularArray.h</code> · 第 316 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>void PopBack() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>删除末元素（O(1)）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CircularArray</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/CircularArray.h&quot;
+
+using ExampleType = ASL::Collections::CircularArray;
+ExampleType instance{};
+instance.PopBack();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/method/CircularArray_CircularArray~66e21bb7a2.html">CircularArray::CircularArray</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_-CircularArray~342db8001f.html">CircularArray::~CircularArray</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_CircularArray~376d1fff76.html">CircularArray::CircularArray</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_operator~c7fab1698b.html">CircularArray::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_CircularArray~832cae5a7f.html">CircularArray::CircularArray</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_operator~e612d1738f.html">CircularArray::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Count~df00435898.html">CircularArray::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_IsEmpty~488258754f.html">CircularArray::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Capacity~cde40bfd4f.html">CircularArray::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_operator~b9128e1a52.html">CircularArray::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_operator~d3a8bb2e35.html">CircularArray::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Front~dc4b5f3115.html">CircularArray::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Front~eb6fd2867b.html">CircularArray::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Back~b8827fc9a7.html">CircularArray::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Back~fb3d4f2edd.html">CircularArray::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_PushBack~18c83c2f09.html">CircularArray::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_PushBack~96f102cd2d.html">CircularArray::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_PushFront~b0f79b783d.html">CircularArray::PushFront</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_PushFront~8e28648a31.html">CircularArray::PushFront</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_PopFront~ce8cea2446.html">CircularArray::PopFront</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_PopBack~a6677f8cd4.html">CircularArray::PopBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Insert~48ac1be846.html">CircularArray::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Insert~cf9c8d739b.html">CircularArray::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Erase~82e1333360.html">CircularArray::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_RemoveAt~21b68aed0a.html">CircularArray::RemoveAt</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Clear~43f1e555ee.html">CircularArray::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Reserve~5b9f6df1b1.html">CircularArray::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_TrimExcess~ddaaf85a2a.html">CircularArray::TrimExcess</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CircularArray_Swap~b45a3dd303.html">CircularArray::Swap</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

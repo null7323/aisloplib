@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockPane::FromArgb（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DockPane::FromArgb</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiDocking.h</code> · 第 38 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Drawing::Color BorderBrush = Drawing::Color::FromArgb(0xFF3F3F46u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>边框色。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DockPane</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>xFF3F3F46u</code></td><td><code>0</code></td><td>参数 xFF3F3F46u 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiDocking.h&quot;
+
+using ExampleType = ASL::Gui::DockPane;
+ExampleType instance{};
+instance.FromArgb({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/DockPane_GetTypeName~7cf7022888.html">DockPane::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/DockPane_Title~1ca8e09476.html">DockPane::Title</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/DockPane_ShowHeader~a6c7208745.html">DockPane::ShowHeader</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/DockPane_ShowCloseButton~8571d8d13a.html">DockPane::ShowCloseButton</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/DockPane_HeaderHeight~dfbf25af60.html">DockPane::HeaderHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/DockPane_FromArgb~77018369ed.html">DockPane::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_FromArgb~7ffe22cd71.html">DockPane::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_FromArgb~750b18d82c.html">DockPane::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_FromArgb~c09a6e72d1.html">DockPane::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/DockPane_IsActive~f7214110ec.html">DockPane::IsActive</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/DockPane_void~38ba5048e6.html">DockPane::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_SetContent~9b0e4001af.html">DockPane::SetContent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_Content~1ce386ed90.html">DockPane::Content</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_RequestClose~bd47b52ba2.html">DockPane::RequestClose</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_MeasureOverride~0ec8e501d8.html">DockPane::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_ArrangeOverride~1ff06f840a.html">DockPane::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_HeaderRect~89e5cd754b.html">DockPane::HeaderRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_CloseButtonRect~8ee5bb6e23.html">DockPane::CloseButtonRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_OnRender~5a45556552.html">DockPane::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_HitTest~ee1026bd66.html">DockPane::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_OnMousePressed~41c3182881.html">DockPane::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/DockPane_ApplyThemeSurface~c785efaab1.html">DockPane::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

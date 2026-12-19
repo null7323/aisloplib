@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecdsa::IsPointOnCurveP256（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Ecdsa::IsPointOnCurveP256</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Ecdsa.h</code> · 第 541 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsPointOnCurveP256(const EcPoint&amp; point)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>点是否落在 P-256 上（ECDH 校验对方公钥用）</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsPointOnCurveP256(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>point</code></td><td><code>const EcPoint&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Ecdsa.h&quot;
+
+ASL::Cryptography::Ecdsa::IsPointOnCurveP256(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/field/Ecdsa_CoordinateSize~de6aacebf5.html">Ecdsa::CoordinateSize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/field/Ecdsa_SignatureSize~9886d8ee0a.html">Ecdsa::SignatureSize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/method/Ecdsa_Ecdsa~d27cc8b97d.html">Ecdsa::Ecdsa</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_Ecdsa~f6f7a5769f.html">Ecdsa::Ecdsa</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_CreateP256~b9df7c0482.html">Ecdsa::CreateP256</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_P256CurveParameters~22b4057d69.html">Ecdsa::P256CurveParameters</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_Parameters~2dd5a3e414.html">Ecdsa::Parameters</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_MultiplyP256~3bf648f4a5.html">Ecdsa::MultiplyP256</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_IsPointOnCurveP256~49e57577a9.html">Ecdsa::IsPointOnCurveP256</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_FromPrivateKey~2280db6907.html">Ecdsa::FromPrivateKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_FromPublicKey~b0512fa6f2.html">Ecdsa::FromPublicKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_ImportParameters~7ae0e515f4.html">Ecdsa::ImportParameters</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_ExportParameters~85d213d0e5.html">Ecdsa::ExportParameters</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_HasPrivateKey~ba65fc99ca.html">Ecdsa::HasPrivateKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_PublicX~a008c36238.html">Ecdsa::PublicX</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_PublicY~dd54186fe4.html">Ecdsa::PublicY</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_HasValidPublicKey~0662f8722d.html">Ecdsa::HasValidPublicKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_CurveName~6d0da4d5b9.html">Ecdsa::CurveName</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_SignHash~ead6e5177f.html">Ecdsa::SignHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_SignHashP1363~b0c29c1805.html">Ecdsa::SignHashP1363</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_TrySignHash~93eb99ae38.html">Ecdsa::TrySignHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_VerifyHash~a8fbbd0fac.html">Ecdsa::VerifyHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_VerifyHashP1363~acb1a86978.html">Ecdsa::VerifyHashP1363</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_VerifyHash~75fc601681.html">Ecdsa::VerifyHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_WriteFixed~0ce41180a2.html">Ecdsa::WriteFixed</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_ReadFixed~c015736921.html">Ecdsa::ReadFixed</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_ExportPublicPoint~2ce402d729.html">Ecdsa::ExportPublicPoint</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_TryImportPublicPoint~a2984a669c.html">Ecdsa::TryImportPublicPoint</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Ecdsa_IsOnCurve~dbb8e48e5a.html">Ecdsa::IsOnCurve</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

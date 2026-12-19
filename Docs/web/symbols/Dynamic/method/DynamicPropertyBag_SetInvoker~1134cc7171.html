@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynamicPropertyBag::SetInvoker（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Dynamic.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Dynamic.html">Dynamic</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DynamicPropertyBag::SetInvoker</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Dynamic/DynamicDispatch.h</code> · 第 391 行 · 命名空间 <code>ASL::Dynamic</code></p>
+<h2>签名</h2>
+<pre><code>void SetInvoker(const DynamicInvoker* invoker) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>绑定一个可选的调用器；本类只保存裸指针，不拥有其生命周期。</p><h3>补充说明</h3><p>调用方必须保证指针在本对象使用期间有效；由 <code>FromJson</code> 重载数据时绑定保持不变。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DynamicPropertyBag</code> 实例。 返回类型：<code>void</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>invoker</code></td><td><code>const DynamicInvoker*</code></td><td>调用器指针，<code>nullptr</code> 表示解除绑定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Dynamic/DynamicDispatch.h&quot;
+
+using ExampleType = ASL::Dynamic::DynamicPropertyBag;
+ExampleType instance{};
+instance.SetInvoker(nullptr);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Dynamic/method/DynamicPropertyBag_DynamicPropertyBag~e1cc2810e3.html">DynamicPropertyBag::DynamicPropertyBag</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_Set~b52e4e051e.html">DynamicPropertyBag::Set</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_TryGet~bc0a29e4b1.html">DynamicPropertyBag::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_Contains~bf538b9e75.html">DynamicPropertyBag::Contains</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_Remove~953a086ceb.html">DynamicPropertyBag::Remove</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_SetInvoker~1134cc7171.html">DynamicPropertyBag::SetInvoker</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_TryCall~9f9606c127.html">DynamicPropertyBag::TryCall</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_ToJson~e26d37c097.html">DynamicPropertyBag::ToJson</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/DynamicPropertyBag_FromJson~c07313d960.html">DynamicPropertyBag::FromJson</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatisticalInference::PearsonCorrelation（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StatisticalInference::PearsonCorrelation</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/StatisticalInference.h</code> · 第 146 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static Float64 PearsonCorrelation( const Collections::List&lt;Float64&gt;&amp; first, const Collections::List&lt;Float64&gt;&amp; second)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Pearson 积差相关系数。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::PearsonCorrelation(...)</code> 直接调用，无需实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>first</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>变量 A。</td></tr><tr><td><code>second</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>变量 B。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：[-1,1] 相关系数；常量列为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/StatisticalInference.h&quot;
+
+ASL::Mathematics::StatisticalInference::PearsonCorrelation(1.0, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>[-1,1] 相关系数；常量列为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/StatisticalInference_Covariance~72fc181b39.html">StatisticalInference::Covariance</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_PearsonCorrelation~190b7ce9f3.html">StatisticalInference::PearsonCorrelation</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_Ranks~11668dbf28.html">StatisticalInference::Ranks</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_SpearmanRankCorrelation~0b916e5526.html">StatisticalInference::SpearmanRankCorrelation</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_Quantile~887b582bf3.html">StatisticalInference::Quantile</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_Median~e43bd73954.html">StatisticalInference::Median</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_InterquartileRange~f30dcadd77.html">StatisticalInference::InterquartileRange</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_CovarianceMatrix~966e4b00a7.html">StatisticalInference::CovarianceMatrix</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_CorrelationMatrix~5c6df94e67.html">StatisticalInference::CorrelationMatrix</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_OneSampleTTest~47c522a20c.html">StatisticalInference::OneSampleTTest</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_WelchTTest~95a0fb2dbf.html">StatisticalInference::WelchTTest</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_ChiSquarePValue~c0e80dcf8c.html">StatisticalInference::ChiSquarePValue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_KolmogorovSmirnovStatistic~21da9de569.html">StatisticalInference::KolmogorovSmirnovStatistic</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_BootstrapMeanInterval~2d78448aac.html">StatisticalInference::BootstrapMeanInterval</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_KernelDensityEstimate~036fa78a5a.html">StatisticalInference::KernelDensityEstimate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/StatisticalInference_ShannonEntropy~ffdb36c69f.html">StatisticalInference::ShannonEntropy</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixedBigInt::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FixedBigInt::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/BigInt.h</code> · 第 1566 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>FixedBigInt operator%(const FixedBigInt&amp; other) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>FixedBigInt</code> 对象调用。 返回类型：<code>FixedBigInt operator%</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const FixedBigInt&amp;</code></td><td>输入参数 <code>other</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>FixedBigInt operator%</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/BigInt.h&quot;
+
+using ExampleType = ASL::Mathematics::FixedBigInt;
+ExampleType instance{};
+instance.operator(1);</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/alias/FixedBigInt_Limb~dc2c41b8f3.html">FixedBigInt::Limb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/FixedBigInt_DoubleLimb~3c61a05097.html">FixedBigInt::DoubleLimb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/field/FixedBigInt_BitWidth~88a3b98983.html">FixedBigInt::BitWidth</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/method/FixedBigInt_FixedBigInt~3ebbad595f.html">FixedBigInt::FixedBigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_FixedBigInt~adb2f4ee45.html">FixedBigInt::FixedBigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_FixedBigInt~f03d2f1f78.html">FixedBigInt::FixedBigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_FromBigInt~5d3072d20c.html">FixedBigInt::FromBigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_ToBigInt~0c7fa19ee0.html">FixedBigInt::ToBigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_IsNegative~9b28d98e4a.html">FixedBigInt::IsNegative</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_IsZero~a5f2ce77d8.html">FixedBigInt::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_Sign~ebf401a88c.html">FixedBigInt::Sign</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_Data~e1b7b36743.html">FixedBigInt::Data</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_Data~4906e8c17e.html">FixedBigInt::Data</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_GetBit~329b3f69bc.html">FixedBigInt::GetBit</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~d4a828d9f7.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~aa81e71e30.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~63839d8c70.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~909bb71587.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~40cbfff3ba.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~4f7ebca5e9.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~0d0c4468ee.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~bd0f27d536.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~13b5b45b84.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~58b2d36be3.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~5b0db053eb.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_~5897900389.html">FixedBigInt::~</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~8ae52690ee.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~e857845594.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~9c261cf753.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~7916ee2465.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~63a906a97e.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~1bf5c45507.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~e5acdc1037.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~f80bf2773d.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~f9eb0a64b7.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~c71facc097.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~2123f1aca7.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~1caa7b7e2e.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_operator~b3fa5386f3.html">FixedBigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/FixedBigInt_ToString~ff7a41c0b0.html">FixedBigInt::ToString</a> <span class="badge">方法</span></li><li class="muted">… 另有 1 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SharedMemory::TryOpen（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SharedMemory::TryOpen</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/SharedMemory.h</code> · 第 166 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>static SharedMemory TryOpen(const String&amp; name, SizeType bytes = 0, bool canWrite = true) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>打开已存在的命名共享内存；失败返回空对象。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryOpen(...)</code> 直接调用，无需实例。 返回类型：<code>SharedMemory</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>const String&amp;</code></td><td>名字。</td></tr><tr><td><code>bytes</code></td><td><code>SizeType</code></td><td>期望字节数；0 表示按实际映射大小。（默认 <code>0</code>）</td></tr><tr><td><code>canWrite</code></td><td><code>bool</code></td><td>是否请求写权限。（默认 <code>true</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SharedMemory</code></li>
+<li><strong>返回说明</strong>：已映射的共享内存；失败为空。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/SharedMemory.h&quot;
+
+ASL::OSLibrary::Windows::SharedMemory::TryOpen(ASL::String(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>已映射的共享内存；失败为空。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/SharedMemory_SharedMemory~27fcd7e8e7.html">SharedMemory::SharedMemory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_SharedMemory~ce2be67d30.html">SharedMemory::SharedMemory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_operator~65dbfe01e4.html">SharedMemory::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_SharedMemory~d7acce620b.html">SharedMemory::SharedMemory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_operator~394db48190.html">SharedMemory::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_-SharedMemory~701ae96d61.html">SharedMemory::~SharedMemory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_Unmap~7581b9607f.html">SharedMemory::Unmap</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_IsValid~75eaeceb69.html">SharedMemory::IsValid</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_bool~ce5cffd5cf.html">SharedMemory::bool</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_Data~66abb65dce.html">SharedMemory::Data</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_Data~336a9cc73f.html">SharedMemory::Data</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_Size~96d93ec926.html">SharedMemory::Size</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_IsWritable~bbbfd1979b.html">SharedMemory::IsWritable</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_Create~0b3ee4d5ae.html">SharedMemory::Create</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_TryCreate~5793848a64.html">SharedMemory::TryCreate</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SharedMemory_TryOpen~1db799c089.html">SharedMemory::TryOpen</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

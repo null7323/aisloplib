@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PipeWriter::FlushAsync（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PipeWriter::FlushAsync</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Pipelines/Pipe.h</code> · 第 559 行 · 命名空间 <code>ASL::IO::Pipelines</code></p>
+<h2>签名</h2>
+<pre><code>Threading::Task&lt;FlushResult&gt; FlushAsync( Threading::CancellationToken token = Threading::CancellationToken())</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>刷新：数据对读端可见；缓冲超过 PauseWriterThreshold 时阻塞到降下来</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PipeWriter</code> 实例。 返回类型：<code>Threading::Task&lt;FlushResult&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>token</code></td><td><code>Threading::CancellationToken</code></td><td>参数 token 的含义与约束见语义说明。（默认 <code>Threading::CancellationToken()</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Threading::Task&lt;FlushResult&gt;</code></li>
+<li><strong>返回说明</strong>：返回 <code>Threading::Task&lt;FlushResult&gt;</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Pipelines/Pipe.h&quot;
+
+using ExampleType = ASL::IO::Pipelines::PipeWriter;
+ExampleType instance{};
+instance.FlushAsync();</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>Threading::Task&lt;FlushResult&gt;</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/PipeWriter_Write~048754049b.html">PipeWriter::Write</a> <span class="badge">方法</span></li><li><a href="../../IO/method/PipeWriter_Write~b8f0a37336.html">PipeWriter::Write</a> <span class="badge">方法</span></li><li><a href="../../IO/method/PipeWriter_FlushAsync~ff933b86a1.html">PipeWriter::FlushAsync</a> <span class="badge">方法</span></li><li><a href="../../IO/method/PipeWriter_Flush~69bc4a31ca.html">PipeWriter::Flush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/PipeWriter_CancelPendingFlush~91d875fcc1.html">PipeWriter::CancelPendingFlush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/PipeWriter_Complete~b87162cc4b.html">PipeWriter::Complete</a> <span class="badge">方法</span></li><li><a href="../../IO/method/PipeWriter_AsStream~bfd5ff1ffe.html">PipeWriter::AsStream</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

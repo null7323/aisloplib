@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebAppHost::Load（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WebAppHost::Load</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/WebAppHost.h</code> · 第 48 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool Load(StringView markupSource, Float32 width, Float32 height)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>加载标记并完成首次布局。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>WebAppHost</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>markupSource</code></td><td><code>StringView</code></td><td>参数 markupSource 的含义与约束见语义说明。</td></tr><tr><td><code>width</code></td><td><code>Float32</code></td><td>参数 width 的含义与约束见语义说明。</td></tr><tr><td><code>height</code></td><td><code>Float32</code></td><td>参数 height 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/WebAppHost.h&quot;
+
+using ExampleType = ASL::Gui::WebAppHost;
+ExampleType instance{};
+instance.Load(ASL::StringView(&quot;value&quot;), 1.0, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/WebAppHost_WebAppHost~8d46cf83d9.html">WebAppHost::WebAppHost</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_Load~baab3ac0a4.html">WebAppHost::Load</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_RunMainScript~c4993efa0b.html">WebAppHost::RunMainScript</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_BindAction~f60e31fffc.html">WebAppHost::BindAction</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_BindHandler~cdd09fda8b.html">WebAppHost::BindHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_ClickAt~aeec3be0a9.html">WebAppHost::ClickAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_Snapshot~01ae20cf95.html">WebAppHost::Snapshot</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_Runtime~23df3d26fc.html">WebAppHost::Runtime</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_LastError~bf220f2bb4.html">WebAppHost::LastError</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/WebAppHost_Log~02ce7d7f5b.html">WebAppHost::Log</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

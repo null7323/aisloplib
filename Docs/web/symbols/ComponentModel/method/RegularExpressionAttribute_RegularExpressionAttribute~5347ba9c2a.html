@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegularExpressionAttribute::RegularExpressionAttribute（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ComponentModel.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ComponentModel.html">ComponentModel</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RegularExpressionAttribute::RegularExpressionAttribute</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ComponentModel/DataAnnotations.h</code> · 第 693 行 · 命名空间 <code>ASL::ComponentModel::DataAnnotations</code></p>
+<h2>签名</h2>
+<pre><code>explicit RegularExpressionAttribute(const String&amp; expression) : pattern(expression) , compiled(expression)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用正则模式构造校验特性（对应 .NET 的 RegularExpressionAttribute）。</p><h3>补充说明</h3><p>编译发生在构造期，因此把特性对象做成静态或长期复用的成员能显著省掉重复编译； 模式非法时的行为由 <code>Text::Regex</code> 构造函数决定（通常抛异常）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RegularExpressionAttribute</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>expression</code></td><td><code>const String&amp;</code></td><td>正则模式串；在构造时一次性编译，之后不可更改。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ComponentModel/DataAnnotations.h&quot;
+
+ASL::ComponentModel::DataAnnotations::RegularExpressionAttribute instance(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ComponentModel/method/RegularExpressionAttribute_RegularExpressionAttribute~5347ba9c2a.html">RegularExpressionAttribute::RegularExpressionAttribute</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/RegularExpressionAttribute_Pattern~28e877a389.html">RegularExpressionAttribute::Pattern</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/RegularExpressionAttribute_IsValid~c456b56053.html">RegularExpressionAttribute::IsValid</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/RegularExpressionAttribute_TypeName~27d1e170e6.html">RegularExpressionAttribute::TypeName</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

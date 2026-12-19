@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BasicDecimalIeee::IsNegative（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Decimal.h.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Decimal.h.html">Decimal.h</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BasicDecimalIeee::IsNegative</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Decimal.h</code> · 第 2394 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsNegative(BasicDecimalIeee value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断符号位是否为负，对零或 NaN 也看符号位。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsNegative(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>BasicDecimalIeee</code></td><td>待判断的值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：符号位为 1 返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Decimal.h&quot;
+
+ASL::BasicDecimalIeee::IsNegative(BasicDecimalIeee{});</code></pre>
+<h2>预期结果</h2>
+<p>符号位为 1 返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Decimal.h/alias/BasicDecimalIeee_Storage~b8d4c5555e.html">BasicDecimalIeee::Storage</a> <span class="badge">别名</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_BasicDecimalIeee~5f4bfec244.html">BasicDecimalIeee::BasicDecimalIeee</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_BasicDecimalIeee~4f228c9e08.html">BasicDecimalIeee::BasicDecimalIeee</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_BasicDecimalIeee~bac146d756.html">BasicDecimalIeee::BasicDecimalIeee</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_BasicDecimalIeee~1be12561f2.html">BasicDecimalIeee::BasicDecimalIeee</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_BasicDecimalIeee~c0e5b1be30.html">BasicDecimalIeee::BasicDecimalIeee</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_FromBits~f75ab1ad9f.html">BasicDecimalIeee::FromBits</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_GetBits~b9398fb8f7.html">BasicDecimalIeee::GetBits</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_Zero~5358d1985b.html">BasicDecimalIeee::Zero</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_NegativeZero~e25450d345.html">BasicDecimalIeee::NegativeZero</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_One~5b475fadf9.html">BasicDecimalIeee::One</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_NegativeOne~75076bf94d.html">BasicDecimalIeee::NegativeOne</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_NaN~5cebdf5c12.html">BasicDecimalIeee::NaN</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_PositiveInfinity~6160c620e6.html">BasicDecimalIeee::PositiveInfinity</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_NegativeInfinity~f4341cb5e8.html">BasicDecimalIeee::NegativeInfinity</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_MaxValue~80034392c8.html">BasicDecimalIeee::MaxValue</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_MinValue~4dd1b08f12.html">BasicDecimalIeee::MinValue</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_Epsilon~d26dd86568.html">BasicDecimalIeee::Epsilon</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_Pi~01644e850e.html">BasicDecimalIeee::Pi</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_E~86efa63448.html">BasicDecimalIeee::E</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BasicDecimalIeee_Tau~d88a74c621.html">BasicDecimalIeee::Tau</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsNaN~ae0881f9c4.html">BasicDecimalIeee::IsNaN</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsInfinity~9feb478e90.html">BasicDecimalIeee::IsInfinity</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsFinite~581bd10b62.html">BasicDecimalIeee::IsFinite</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsNegative~8b6c080012.html">BasicDecimalIeee::IsNegative</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsPositiveInfinity~87d8a3fd8f.html">BasicDecimalIeee::IsPositiveInfinity</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsNegativeInfinity~059c69210d.html">BasicDecimalIeee::IsNegativeInfinity</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsZero~29b9c68bf1.html">BasicDecimalIeee::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsSignaling~7ac66928bc.html">BasicDecimalIeee::IsSignaling</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsSubnormal~47fd86111a.html">BasicDecimalIeee::IsSubnormal</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsNormal~d0627a0ff2.html">BasicDecimalIeee::IsNormal</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_IsInteger~517efd3835.html">BasicDecimalIeee::IsInteger</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_Sign~800f9a5812.html">BasicDecimalIeee::Sign</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_ILogB~2449e9a363.html">BasicDecimalIeee::ILogB</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_GetExponent~b44e9b0d0d.html">BasicDecimalIeee::GetExponent</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_GetCoefficient~64530f92cb.html">BasicDecimalIeee::GetCoefficient</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_Abs~f0c02f5914.html">BasicDecimalIeee::Abs</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_Negate~cabc449dc8.html">BasicDecimalIeee::Negate</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_CopySign~1f05319669.html">BasicDecimalIeee::CopySign</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BasicDecimalIeee_Compare~1c17d8d4a7.html">BasicDecimalIeee::Compare</a> <span class="badge">方法</span></li><li class="muted">… 另有 53 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileSystemWatcher::SetEnableRaisingEvents（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileSystemWatcher::SetEnableRaisingEvents</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/FileSystemWatcher.h</code> · 第 262 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>void SetEnableRaisingEvents(bool enabled)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>开始/停止监视（对应 EnableRaisingEvents）</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileSystemWatcher</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>bool</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/FileSystemWatcher.h&quot;
+
+using ExampleType = ASL::IO::FileSystemWatcher;
+ExampleType instance{};
+instance.SetEnableRaisingEvents(true);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/FileSystemWatcher_FileSystemWatcher~4654950e8b.html">FileSystemWatcher::FileSystemWatcher</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_FileSystemWatcher~c87bb5ff95.html">FileSystemWatcher::FileSystemWatcher</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_operator~8417dffe9e.html">FileSystemWatcher::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_-FileSystemWatcher~a6b1756c81.html">FileSystemWatcher::~FileSystemWatcher</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_Path~4d7d07d456.html">FileSystemWatcher::Path</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_Filter~82a21e3597.html">FileSystemWatcher::Filter</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_IncludeSubdirectories~679187e78f.html">FileSystemWatcher::IncludeSubdirectories</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_NotifyTypes~346af69311.html">FileSystemWatcher::NotifyTypes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_SetFilter~7036b41378.html">FileSystemWatcher::SetFilter</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_SetIncludeSubdirectories~a2fc4b5a54.html">FileSystemWatcher::SetIncludeSubdirectories</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_SetNotifyTypes~2ae0c52dc2.html">FileSystemWatcher::SetNotifyTypes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_SetEnableRaisingEvents~5adec92da0.html">FileSystemWatcher::SetEnableRaisingEvents</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_EnableRaisingEvents~2d8debd9e4.html">FileSystemWatcher::EnableRaisingEvents</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_WaitForChange~1a529718d1.html">FileSystemWatcher::WaitForChange</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemWatcher_PendingCount~e8c458d3b6.html">FileSystemWatcher::PendingCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

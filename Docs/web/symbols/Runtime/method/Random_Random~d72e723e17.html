@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random::Random（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Random::Random</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/Random.h</code> · 第 47 行 · 命名空间 <code>ASL::Runtime</code></p>
+<h2>签名</h2>
+<pre><code>explicit Random(Int64 seed) noexcept : generator(static_cast&lt;UInt64&gt;(seed))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Random</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Random</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>seed</code></td><td><code>Int64</code></td><td>随机种子；相同种子产生可复现的序列。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/Random.h&quot;
+
+ASL::Runtime::Random instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/method/Random_Random~7f1a33df6a.html">Random::Random</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Random~d72e723e17.html">Random::Random</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Random~302c1da7f9.html">Random::Random</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_operator~aebb0e2996.html">Random::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Shared~877c072c92.html">Random::Shared</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_GetItems~40ccb3cfa8.html">Random::GetItems</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_GetItems~9a39a62d80.html">Random::GetItems</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_GetItems~e10e21cf0d.html">Random::GetItems</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Shuffle~7e7690418b.html">Random::Shuffle</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Shuffle~d16b0e989c.html">Random::Shuffle</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_MixSeed~4a87d17928.html">Random::MixSeed</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Next~7b7c0986a1.html">Random::Next</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Next~d5563cf0db.html">Random::Next</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Next~6eecba2086.html">Random::Next</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextInt64~8898650ee4.html">Random::NextInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextInt64~954ea33d1e.html">Random::NextInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextInt64~659bd83fad.html">Random::NextInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextDouble~b0d69d1ebf.html">Random::NextDouble</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextSingle~6fcd1eb7bc.html">Random::NextSingle</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_Sample~794839ff79.html">Random::Sample</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextGaussian~e8513f575b.html">Random::NextGaussian</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextBytes~f2e4a28ecd.html">Random::NextBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextBytes~9eded8c02b.html">Random::NextBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Random_NextBytes~28d169806f.html">Random::NextBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

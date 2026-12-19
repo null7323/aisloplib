@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeImage::CliHeaderDirectoryIndex（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Reflection.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Reflection.html">Reflection</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>PeImage::CliHeaderDirectoryIndex</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Reflection/Metadata/PeImage.h</code> · 第 57 行 · 命名空间 <code>ASL::Reflection::Metadata</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr UInt32 CliHeaderDirectoryIndex = 14</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>PE 数据目录里 CLI 头的索引。</p><h3>要点</h3><p>字段类型：<code>UInt32 CliHeaderDirectoryIndex = 14</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Reflection/Metadata/PeImage.h&quot;
+
+using ExampleType = ASL::Reflection::Metadata::PeImage;
+ExampleType value{};
+auto field = value.CliHeaderDirectoryIndex;  // 字段类型：UInt32 CliHeaderDirectoryIndex = 14</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Reflection/field/PeImage_CliHeaderDirectoryIndex~32452f51e9.html">PeImage::CliHeaderDirectoryIndex</a> <span class="badge">字段</span></li><li><a href="../../Reflection/method/PeImage_PeImage~32a1c283a2.html">PeImage::PeImage</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_TryOpen~49c9167a8e.html">PeImage::TryOpen</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_IsValid~ce39699cd1.html">PeImage::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_Machine~d4897ec17b.html">PeImage::Machine</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_SectionCount~ee8949fb70.html">PeImage::SectionCount</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_IsPe32Plus~7b7aeeb6a1.html">PeImage::IsPe32Plus</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_Characteristics~6e251c03e5.html">PeImage::Characteristics</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_Section~f36738dccd.html">PeImage::Section</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_HasCliHeader~87b412877b.html">PeImage::HasCliHeader</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_CliHeaderOffset~482f2d0b10.html">PeImage::CliHeaderOffset</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_Image~00e0e297c3.html">PeImage::Image</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_TryRvaToOffset~68d403a562.html">PeImage::TryRvaToOffset</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_ReadUInt16At~4f6c382bea.html">PeImage::ReadUInt16At</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_ReadUInt32At~9fec769527.html">PeImage::ReadUInt32At</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_ReadUInt64At~b98eaa630d.html">PeImage::ReadUInt64At</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/PeImage_CheckRange~3e2dbb522d.html">PeImage::CheckRange</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

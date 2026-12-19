@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D11MultiRenderTargets::Download（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D11MultiRenderTargets::Download</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D11/D3D11Advanced.h</code> · 第 1521 行 · 命名空间 <code>ASL::Graphics::Direct3D11</code></p>
+<h2>签名</h2>
+<pre><code>bool Download(ID3D11DeviceContext* context, SizeType index, Collections::List&lt;UInt32&gt;&amp; pixels) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把第 index 张颜色目标回读到 CPU（0xAARRGGBB）。</p><h3>补充说明</h3><p>路径是 CopyResource 到 STAGING 纹理再 Map——D3D11 不允许直接 Map 一个 DEFAULT 用途的渲染目标，STAGING 是唯一可用于 CPU 读取的用途。staging 纹理每次都新建：它的尺寸随调用方的目标尺寸变化，缓存起来反而容易 在 Resize 之后读到上一次的内容。 会隐式等待 GPU 完成（Map 直到拷贝结束才返回），属于同步读回。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D11MultiRenderTargets</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>context</code></td><td><code>ID3D11DeviceContext*</code></td><td>上下文（必须与目标同设备）。</td></tr><tr><td><code>index</code></td><td><code>SizeType</code></td><td>目标序号。</td></tr><tr><td><code>pixels</code></td><td><code>Collections::List&lt;UInt32&gt;&amp;</code></td><td>输出：width*height 个像素，按行优先、自上而下。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：回读成功返回 true（格式不受支持或索引越界返回 false）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D11/D3D11Advanced.h&quot;
+
+// 准备 pixels（类型 Collections::List&lt;UInt32&gt;&amp;）
+using ExampleType = ASL::Graphics::Direct3D11::D3D11MultiRenderTargets;
+ExampleType instance{};
+instance.Download(nullptr, 1, pixels);</code></pre>
+<h2>预期结果</h2>
+<p>回读成功返回 true（格式不受支持或索引越界返回 false）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D11MultiRenderTargets_Create~399776f698.html">D3D11MultiRenderTargets::Create</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_Bind~c2fcd7d614.html">D3D11MultiRenderTargets::Bind</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_Unbind~96fb00cd83.html">D3D11MultiRenderTargets::Unbind</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_Count~8f9b604547.html">D3D11MultiRenderTargets::Count</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_ColorTarget~2212faf8ad.html">D3D11MultiRenderTargets::ColorTarget</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_ColorSrv~51efd535ba.html">D3D11MultiRenderTargets::ColorSrv</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_ColorTexture~41806f6a32.html">D3D11MultiRenderTargets::ColorTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_DepthView~656fa744c1.html">D3D11MultiRenderTargets::DepthView</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_Download~418c7c9a8e.html">D3D11MultiRenderTargets::Download</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11MultiRenderTargets_Reset~9c07c2b0fd.html">D3D11MultiRenderTargets::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

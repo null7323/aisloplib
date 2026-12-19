@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transform（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Transform</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Geometry.h</code> · 第 1689 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>inline Vector4 Vector4::Transform(const Vector4&amp; vector, const Matrix4x4&amp; matrix) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>Transform</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 `<code> 实例。 返回类型：</code>void` 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>vector</code></td><td><code>const Vector4&amp;</code></td><td>输入参数 <code>vector</code>。</td></tr><tr><td><code>matrix</code></td><td><code>const Matrix4x4&amp;</code></td><td>输入参数 <code>matrix</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Geometry.h&quot;
+
+ASL::Numerics::Transform instance({}, {});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/type/BitOperations~b9171cb677.html">BitOperations</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Complex~1ac9231698.html">Complex</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Convolution~c96ffcfd3d.html">Convolution</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/FixedPoint~768026a611.html">FixedPoint</a> <span class="badge">类型</span></li><li><a href="../../Numerics/alias/Q16_16~c082db58f1.html">Q16_16</a> <span class="badge">别名</span></li><li><a href="../../Numerics/alias/Q32_32~6cf2826f30.html">Q32_32</a> <span class="badge">别名</span></li><li><a href="../../Numerics/alias/Q8_24~f8fda2df28.html">Q8_24</a> <span class="badge">别名</span></li><li><a href="../../Numerics/type/Vector2~dbea12fd06.html">Vector2</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Vector3~c708ffd844.html">Vector3</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Vector4~ede32d2201.html">Vector4</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Quaternion~13679b5ae1.html">Quaternion</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Matrix3x2~6e8768f22e.html">Matrix3x2</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Matrix4x4~3df1b1c01d.html">Matrix4x4</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Plane~9771f248ff.html">Plane</a> <span class="badge">类型</span></li><li><a href="../../Numerics/method/Transform~089a043628.html">Transform</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Transform~791cf3328f.html">Transform</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/TransformNormal~18c9df5dd6.html">TransformNormal</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Transform~19884e0d1c.html">Transform</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Transform~ce54e8e20e.html">Transform</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/CreateFromRotationMatrix~1a6de89ae5.html">CreateFromRotationMatrix</a> <span class="badge">方法</span></li><li><a href="../../Numerics/type/CannyKernels~fa8cedf6d8.html">CannyKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/EdgeKernels~7bcbd9cd7f.html">EdgeKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/MorphologyKernels~f43972f9d0.html">MorphologyKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/HistogramKernels~4cca170d7e.html">HistogramKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/NoiseKernels~ea3f0c3d49.html">NoiseKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/NormalizationKernels~c2f99dd46b.html">NormalizationKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/IntegralImage~0d13548fda.html">IntegralImage</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/AdaptiveThreshold~4f9a06fa0b.html">AdaptiveThreshold</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/BlockConvolution~8752a6d3e7.html">BlockConvolution</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/ImageFilters~fef29f9fd8.html">ImageFilters</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Stencil~82d91b9695.html">Stencil</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/ComponentStats~7eaa36290b.html">ComponentStats</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/ConnectedComponents~18924087ab.html">ConnectedComponents</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/Enclosure~9ff9a3beb5.html">Enclosure</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/MatrixKernels~a1ea30cbc1.html">MatrixKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/MatrixMultiplyKernels~a4ee3bac70.html">MatrixMultiplyKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/TransposeKernels~159f78fe4c.html">TransposeKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/VectorDistanceKernels~1efd55caf1.html">VectorDistanceKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/SparseKernels~383d713d72.html">SparseKernels</a> <span class="badge">类型</span></li><li><a href="../../Numerics/type/BitPackKernels~bbf6f7c076.html">BitPackKernels</a> <span class="badge">类型</span></li><li class="muted">… 另有 46 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

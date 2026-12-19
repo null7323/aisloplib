@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BindGroupLayout::Validate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BindGroupLayout::Validate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Compute/BindGroupLayout.h</code> · 第 202 行 · 命名空间 <code>ASL::Graphics::Compute</code></p>
+<h2>签名</h2>
+<pre><code>BindGroupErrors Validate(const BindingLimits&amp; limits) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按上限校验，返回超限位。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BindGroupLayout</code> 实例。 返回类型：<code>BindGroupErrors</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>limits</code></td><td><code>const BindingLimits&amp;</code></td><td>参数 limits 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BindGroupErrors</code></li>
+<li><strong>返回说明</strong>：返回 <code>BindGroupErrors</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Compute/BindGroupLayout.h&quot;
+
+using ExampleType = ASL::Graphics::Compute::BindGroupLayout;
+ExampleType instance{};
+instance.Validate({});</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>BindGroupErrors</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/field/BindGroupLayout_MaximumBindings~44b48d7345.html">BindGroupLayout::MaximumBindings</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/BindGroupLayout_MaximumSlot~4a1f9b9e5d.html">BindGroupLayout::MaximumSlot</a> <span class="badge">字段</span></li><li><a href="../../Graphics/method/BindGroupLayout_BindGroupLayout~2f6febdb39.html">BindGroupLayout::BindGroupLayout</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_Add~efdb4a91ea.html">BindGroupLayout::Add</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_Count~ddb8778179.html">BindGroupLayout::Count</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_At~5c302f2dab.html">BindGroupLayout::At</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_DescriptorCount~0c65355bdd.html">BindGroupLayout::DescriptorCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_TotalDescriptors~1465b624bf.html">BindGroupLayout::TotalDescriptors</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_Validate~be150aee45.html">BindGroupLayout::Validate</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_Key~377dd0b277.html">BindGroupLayout::Key</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/BindGroupLayout_Clear~9929ad3ffa.html">BindGroupLayout::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetworkEnvironment::IsNetworkAvailable（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NetworkEnvironment::IsNetworkAvailable</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/AdapterInfo.h</code> · 第 664 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsNetworkAvailable()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否存在“可用”的网络连接。</p><h3>补充说明</h3><p>判定标准与 AdapterEnumerator::List 的快照一致：至少有一块 OperStatus 为 Up、非环回、且带至少一个单播地址的接口。 这里特意不用 InternetGetConnectedState，以免给使用方新增 wininet.lib 的链接依赖；因此它是“链路可用”而非“能访问互联网” 的判定，nat / 强制门户等场景可能返回 true。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsNetworkAvailable(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在满足条件的接口时返回 true；枚举失败返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/AdapterInfo.h&quot;
+
+ASL::Network::NetworkEnvironment::IsNetworkAvailable();</code></pre>
+<h2>预期结果</h2>
+<p>存在满足条件的接口时返回 true；枚举失败返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/method/NetworkEnvironment_IsNetworkAvailable~e11b239146.html">NetworkEnvironment::IsNetworkAvailable</a> <span class="badge">方法</span></li><li><a href="../../Network/method/NetworkEnvironment_LocalIpv4Addresses~472af22d82.html">NetworkEnvironment::LocalIpv4Addresses</a> <span class="badge">方法</span></li><li><a href="../../Network/method/NetworkEnvironment_PrimaryDnsSuffix~3b014aa1c5.html">NetworkEnvironment::PrimaryDnsSuffix</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

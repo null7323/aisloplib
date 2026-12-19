@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurveFitter::FitExponential（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CurveFitter::FitExponential</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/NonlinearLeastSquares.h</code> · 第 1457 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static NonlinearFitResult FitExponential(const Collections::List&lt;Float64&gt;&amp; x, const Collections::List&lt;Float64&gt;&amp; y, Float64&amp; a, Float64&amp; b, Float64&amp; c)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>拟合 y = a·exp(b·x) + c。 初值启发式：先假设 a &gt; 0（此时必有 c &lt; min(y)，取 c = min(y) - 0.25·(max-min)），对 ln(y-c) 关于 x 做线性最小二乘得到 ln|a| 与 b；再假设 a &lt; 0（c 取 max(y) + 0.25·(max-min)）做同样的 计算；最后选对数域残差更小的那组。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::FitExponential(...)</code> 直接调用，无需实例。 返回类型：<code>NonlinearFitResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>自变量样本（允许乱序）。</td></tr><tr><td><code>y</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>观测值样本，长度必须与 x 相同。</td></tr><tr><td><code>a</code></td><td><code>Float64&amp;</code></td><td>输出：指数项幅度；入参被忽略。</td></tr><tr><td><code>b</code></td><td><code>Float64&amp;</code></td><td>输出：指数增长率；入参被忽略。</td></tr><tr><td><code>c</code></td><td><code>Float64&amp;</code></td><td>输出：垂直偏移（渐近线）；入参被忽略。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>NonlinearFitResult</code></li>
+<li><strong>返回说明</strong>：拟合结果；失败时不修改 a、b、c。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/NonlinearLeastSquares.h&quot;
+
+ASL::Float64 a{};
+ASL::Float64 b{};
+ASL::Float64 c{};
+ASL::Mathematics::CurveFitter::FitExponential(1.0, 1.0, a, b, c);</code></pre>
+<h2>预期结果</h2>
+<p>拟合结果；失败时不修改 a、b、c。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/CurveFitter_CurveFitter~c2929a6ae5.html">CurveFitter::CurveFitter</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/CurveFitter_FitExponential~1d7c5bd5a3.html">CurveFitter::FitExponential</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/CurveFitter_FitGaussian~04ff17bc1b.html">CurveFitter::FitGaussian</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/CurveFitter_FitLogistic~8925546f5b.html">CurveFitter::FitLogistic</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/CurveFitter_FitPower~c8802e9d0c.html">CurveFitter::FitPower</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/CurveFitter_FitPolynomial~fbaab1c0db.html">CurveFitter::FitPolynomial</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/CurveFitter_RSquared~8bb9e89051.html">CurveFitter::RSquared</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/CurveFitter_RootMeanSquareError~77a847aed7.html">CurveFitter::RootMeanSquareError</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

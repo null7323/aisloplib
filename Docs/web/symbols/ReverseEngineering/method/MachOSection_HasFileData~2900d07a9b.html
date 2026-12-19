@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MachOSection::HasFileData（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ReverseEngineering.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ReverseEngineering.html">ReverseEngineering</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MachOSection::HasFileData</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ReverseEngineering/MachOSections.h</code> · 第 110 行 · 命名空间 <code>ASL::ReverseEngineering</code></p>
+<h2>签名</h2>
+<pre><code>bool HasFileData() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>该节是否占用文件字节（offset+size 有意义）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MachOSection</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ReverseEngineering/MachOSections.h&quot;
+
+using ExampleType = ASL::ReverseEngineering::MachOSection;
+ExampleType instance{};
+instance.HasFileData();</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ReverseEngineering/field/MachOSection_Name~89415a26a4.html">MachOSection::Name</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/field/MachOSection_SegmentName~b9445555f7.html">MachOSection::SegmentName</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/field/MachOSection_Address~f45f1f2578.html">MachOSection::Address</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/field/MachOSection_Size~fe4c56d0d7.html">MachOSection::Size</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/field/MachOSection_Offset~445aa4b366.html">MachOSection::Offset</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/field/MachOSection_Flags~4c29a26060.html">MachOSection::Flags</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/field/MachOSection_Alignment~deb785e99d.html">MachOSection::Alignment</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/method/MachOSection_HasFileData~2900d07a9b.html">MachOSection::HasFileData</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/MachOSection_IsExecutable~695f579fe9.html">MachOSection::IsExecutable</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

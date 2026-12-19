@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitView::RenderSelfAndChildren（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SplitView::RenderSelfAndChildren</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWpfEssentials.h</code> · 第 286 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void RenderSelfAndChildren(RenderContext&amp; context) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>分别裁剪侧边与内容后绘制（浮层模式侧边在上）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SplitView</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>context</code></td><td><code>RenderContext&amp;</code></td><td>参数 context 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWpfEssentials.h&quot;
+
+ASL::RenderContext context{};
+using ExampleType = ASL::Gui::SplitView;
+ExampleType instance{};
+instance.RenderSelfAndChildren(context);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/type/SplitView_PanePlacement~44445cef7a.html">SplitView::PanePlacement</a> <span class="badge">类型</span></li><li><a href="../../Gui/enumvalue/SplitView_Left~2dc31a5d71.html">SplitView::Left</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/enumvalue/SplitView_Right~e010eff73a.html">SplitView::Right</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/type/SplitView_DisplayMode~cdb997fd5e.html">SplitView::DisplayMode</a> <span class="badge">类型</span></li><li><a href="../../Gui/enumvalue/SplitView_Overlay~4fdf279b63.html">SplitView::Overlay</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/enumvalue/SplitView_CompactOverlay~a2482ae15f.html">SplitView::CompactOverlay</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/enumvalue/SplitView_Inline~d29456d49d.html">SplitView::Inline</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/enumvalue/SplitView_CompactInline~a601515d43.html">SplitView::CompactInline</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/method/SplitView_GetTypeName~12a5eb8808.html">SplitView::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_IsFocusable~23a761bb19.html">SplitView::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_OnKeyPressed~42e62e3730.html">SplitView::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/SplitView_IsPaneOpen~cb11754024.html">SplitView::IsPaneOpen</a> <span class="badge">字段</span></li><li><a href="../../Gui/alias/SplitView_PaneOpenChangedToken~e4f365e773.html">SplitView::PaneOpenChangedToken</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/SplitView_void~5c83ff7fb4.html">SplitView::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_SetIsPaneOpen~1055467974.html">SplitView::SetIsPaneOpen</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_Close~dcd903e76d.html">SplitView::Close</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/SplitView_PlacementSide~0925606cb2.html">SplitView::PlacementSide</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SplitView_Mode~4b882a6a9e.html">SplitView::Mode</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SplitView_OpenPaneLength~0feddedc60.html">SplitView::OpenPaneLength</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SplitView_CompactPaneLength~80955dd4f1.html">SplitView::CompactPaneLength</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/SplitView_FromArgb~e80e542e69.html">SplitView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_SetPane~c9c7ebf853.html">SplitView::SetPane</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_SetContent~5367e558c8.html">SplitView::SetContent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_Pane~2b9d893898.html">SplitView::Pane</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_Content~4e2327c575.html">SplitView::Content</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_EffectivePaneLength~e898ec62d8.html">SplitView::EffectivePaneLength</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_PaneRect~7a095f37ca.html">SplitView::PaneRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_ContentRect~47eaa42dc7.html">SplitView::ContentRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_MeasureOverride~6a86c9aacd.html">SplitView::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_ArrangeOverride~475c8084a4.html">SplitView::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_RenderSelfAndChildren~862ec5afcd.html">SplitView::RenderSelfAndChildren</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_HitTest~8e50c6eab7.html">SplitView::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SplitView_ApplyThemeSurface~e4446ce06b.html">SplitView::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

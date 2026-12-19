@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SankeyChart::MeasureOverride（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SankeyChart::MeasureOverride</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiChartsExtra.h</code> · 第 1270 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>UiSize MeasureOverride(const UiSize&amp; available) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>测量：默认 280×180。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SankeyChart</code> 实例。 返回类型：<code>UiSize</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>available</code></td><td><code>const UiSize&amp;</code></td><td>可用空间。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UiSize</code></li>
+<li><strong>返回说明</strong>：内容期望尺寸。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiChartsExtra.h&quot;
+
+using ExampleType = ASL::Gui::SankeyChart;
+ExampleType instance{};
+instance.MeasureOverride(1);</code></pre>
+<h2>预期结果</h2>
+<p>内容期望尺寸。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/SankeyChart_GetTypeName~17ca7364ac.html">SankeyChart::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/SankeyChart_Nodes~6144f33df9.html">SankeyChart::Nodes</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SankeyChart_Layers~2fff89e1a9.html">SankeyChart::Layers</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SankeyChart_Links~0aba7a76b9.html">SankeyChart::Links</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SankeyChart_Colors~f2ceede949.html">SankeyChart::Colors</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/SankeyChart_FromArgb~88a3a9f9d4.html">SankeyChart::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SankeyChart_FromArgb~2f863421d4.html">SankeyChart::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/SankeyChart_NodeWidth~c19fc94981.html">SankeyChart::NodeWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SankeyChart_NodeGap~7a33bf7015.html">SankeyChart::NodeGap</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/SankeyChart_ShowLabels~06d50573a8.html">SankeyChart::ShowLabels</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/SankeyChart_SankeyChart~f2cea4426d.html">SankeyChart::SankeyChart</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SankeyChart_ApplyThemeAccent~08e5723122.html">SankeyChart::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SankeyChart_ApplyThemeForeground~2d4e6dc43a.html">SankeyChart::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SankeyChart_MeasureOverride~6f5ad10962.html">SankeyChart::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SankeyChart_OnRender~93a7bba24b.html">SankeyChart::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

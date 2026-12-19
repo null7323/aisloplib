@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BufferedStream::CanRead（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BufferedStream::CanRead</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Readers.h</code> · 第 808 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>bool CanRead() const noexcept override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否可读：完全取决于底层流的 <code>CanRead</code>，本类不做额外限制。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BufferedStream</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：底层流可读时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Readers.h&quot;
+
+using ExampleType = ASL::IO::BufferedStream;
+ExampleType instance{};
+instance.CanRead();</code></pre>
+<h2>预期结果</h2>
+<p>底层流可读时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/alias/BufferedStream_Stream-Seek~82e79b679a.html">BufferedStream::Stream::Seek</a> <span class="badge">别名</span></li><li><a href="../../IO/method/BufferedStream_BufferedStream~8d1be9214b.html">BufferedStream::BufferedStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_-BufferedStream~73f55767b8.html">BufferedStream::~BufferedStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_CanRead~32af9b44f0.html">BufferedStream::CanRead</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_CanWrite~abf921e9c6.html">BufferedStream::CanWrite</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_CanSeek~af0be7ae6d.html">BufferedStream::CanSeek</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_Position~a1770b63d3.html">BufferedStream::Position</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_SetPosition~de5ef651f4.html">BufferedStream::SetPosition</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_Length~844cba0788.html">BufferedStream::Length</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_Read~4796d2e284.html">BufferedStream::Read</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_Write~eee8d7192a.html">BufferedStream::Write</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_Flush~0853455326.html">BufferedStream::Flush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BufferedStream_Seek~f00b01f9f6.html">BufferedStream::Seek</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

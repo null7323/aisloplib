@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetflowV5Record::InputInterface（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>NetflowV5Record::InputInterface</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/NetflowV5.h</code> · 第 26 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>UInt16 InputInterface</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>入接口索引。</p><h3>要点</h3><p>字段类型：<code>UInt16 InputInterface</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/NetflowV5.h&quot;
+
+using ExampleType = ASL::Formats::NetflowV5Record;
+ExampleType value{};
+auto field = value.InputInterface;  // 字段类型：UInt16 InputInterface</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/field/NetflowV5Record_SourceAddress~6a66c12b75.html">NetflowV5Record::SourceAddress</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_DestinationAddress~741baac87a.html">NetflowV5Record::DestinationAddress</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_NextHopAddress~e39e18cbfb.html">NetflowV5Record::NextHopAddress</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_InputInterface~a5d66ffd69.html">NetflowV5Record::InputInterface</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_OutputInterface~30f5cd150c.html">NetflowV5Record::OutputInterface</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_PacketCount~338abfe9db.html">NetflowV5Record::PacketCount</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_OctetCount~066cecf118.html">NetflowV5Record::OctetCount</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_FirstSwitched~ee62944654.html">NetflowV5Record::FirstSwitched</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_LastSwitched~2c13fef04d.html">NetflowV5Record::LastSwitched</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_SourcePort~f2382a6e1c.html">NetflowV5Record::SourcePort</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_DestinationPort~e91351bea9.html">NetflowV5Record::DestinationPort</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_TcpFlags~7c1214d6e4.html">NetflowV5Record::TcpFlags</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_Protocol~4e60b17386.html">NetflowV5Record::Protocol</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_Tos~b98b53bf67.html">NetflowV5Record::Tos</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_SourceAs~28a38addea.html">NetflowV5Record::SourceAs</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_DestinationAs~38184f87df.html">NetflowV5Record::DestinationAs</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_SourceMask~a3a85c52b3.html">NetflowV5Record::SourceMask</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/NetflowV5Record_DestinationMask~7b24e1dc23.html">NetflowV5Record::DestinationMask</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

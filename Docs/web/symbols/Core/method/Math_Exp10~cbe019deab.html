@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math::Exp10（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Math::Exp10</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/Math.h</code> · 第 1287 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static double Exp10(double value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算 10 的 value 次幂（对应 C/POSIX <code>exp10</code> / Boost.Math 的 <code>pow(10, x)</code>）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Exp10(...)</code> 直接调用，无需实例。 返回类型：<code>double</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>double</code></td><td>指数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>double</code></li>
+<li><strong>返回说明</strong>：10^value。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/Math.h&quot;
+
+ASL::Math::Exp10(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>10^value。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/field/Math_PI~ad38336c0f.html">Math::PI</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Math_E~ae89c142bf.html">Math::E</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Math_Tau~d3d3606d49.html">Math::Tau</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Math_DegreesPerRadian~11828bf062.html">Math::DegreesPerRadian</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Math_RadiansPerDegree~468a060223.html">Math::RadiansPerDegree</a> <span class="badge">字段</span></li><li><a href="../../Core/method/Math_Math~8607484869.html">Math::Math</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Abs~180953ffdc.html">Math::Abs</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Abs~de4f694324.html">Math::Abs</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Abs~33bf90a9de.html">Math::Abs</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Abs~44dd7aedca.html">Math::Abs</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Abs~4f13531db4.html">Math::Abs</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Sign~b25ec389a5.html">Math::Sign</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Sign~42a8367c53.html">Math::Sign</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Sign~853bc04e97.html">Math::Sign</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Sqrt~779c2cb0e2.html">Math::Sqrt</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Cbrt~5e0e4c524c.html">Math::Cbrt</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Pow~23c915f6b4.html">Math::Pow</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Exp~8c34ffeb74.html">Math::Exp</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Exp2~53cf43a731.html">Math::Exp2</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Log~e1e44702c8.html">Math::Log</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Log~c91d32ed47.html">Math::Log</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Log2~a93a91a810.html">Math::Log2</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Log10~a61cc3611f.html">Math::Log10</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Sin~6024fc6db5.html">Math::Sin</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Cos~420f07094a.html">Math::Cos</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Tan~9ba6b80d35.html">Math::Tan</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Asin~4c6c8f78c3.html">Math::Asin</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Acos~bfc89f41e6.html">Math::Acos</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Atan~1cc48abbf9.html">Math::Atan</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Atan2~fb39a5e437.html">Math::Atan2</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Sinh~e787fd1cfa.html">Math::Sinh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Cosh~4c71841cf2.html">Math::Cosh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Tanh~9daf9003b6.html">Math::Tanh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Asinh~366c6c1e82.html">Math::Asinh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Acosh~df0f604ded.html">Math::Acosh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Atanh~7654d6dd30.html">Math::Atanh</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_SinCos~2133256a9a.html">Math::SinCos</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_DegreesToRadians~42c3ee4c82.html">Math::DegreesToRadians</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_RadiansToDegrees~2317235834.html">Math::RadiansToDegrees</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Math_Floor~7e63a5cb93.html">Math::Floor</a> <span class="badge">方法</span></li><li class="muted">… 另有 64 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

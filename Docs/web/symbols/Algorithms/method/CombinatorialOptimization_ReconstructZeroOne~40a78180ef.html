@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CombinatorialOptimization::ReconstructZeroOne（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CombinatorialOptimization::ReconstructZeroOne</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/CombinatorialOptimization.h</code> · 第 320 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool ReconstructZeroOne( SizeType count, const Collections::List&lt;UInt64&gt;&amp; weights, const Collections::List&lt;Int64&gt;&amp; values, UInt64 limit, Collections::List&lt;UInt32&gt;&amp; counts)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>从 0/1 背包的最优值重建一件可行方案（每件至多一次）。</p><h3>补充说明</h3><p>**为什么不能用一维的 <code>choice[c]</code> 表回溯**：一维滚动表只保留「最终值」， 而 <code>choice[c]</code> 记的是「最后一次把 best[c] 推高的物品」。 第 i 件物品更新后，<code>choice[c]</code> 可能指向第 i 件，但 <code>best[c − w_i]</code> 又可能是**同一个 i** 在更早的迭代里写下的，于是回溯会把第 i 件 用两次。实测 <code>weights=[6,3,2]</code>、<code>values=[5,9,6]</code>、<code>limits=[0,2,2]</code>、 容量 9（有界背包展开成 4 个束）时，回溯出 4 个束、总价值 27， 而真实最优是 24 —— Counts 与 Value 互相矛盾。 正确做法是保留**逐物品的前缀表** <code>prefix[i][c]</code> = 只考虑前 i 件、 容量 c 的最优值，然后从 (count, limit) 反向走： 若 <code>prefix[i][c] != prefix[i−1][c]</code>，说明第 i 件被选中。 这样每一步都是精确判定，不存在「同一件被用两次」的可能。 代价是 O(count·limit) 的内存，因此这里加了预算守卫： 超过 <code>kMaxReconstructEntries</code> 就返回 false，让调用方知道 「值是对的，但方案没给出来」，而不是悄悄给出一个错误方案。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ReconstructZeroOne(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>count</code></td><td><code>SizeType</code></td><td>物品数。</td></tr><tr><td><code>weights</code></td><td><code>const Collections::List&lt;UInt64&gt;&amp;</code></td><td>每件物品重量。</td></tr><tr><td><code>values</code></td><td><code>const Collections::List&lt;Int64&gt;&amp;</code></td><td>每件物品价值。</td></tr><tr><td><code>limit</code></td><td><code>UInt64</code></td><td>有效容量。</td></tr><tr><td><code>counts</code></td><td><code>Collections::List&lt;UInt32&gt;&amp;</code></td><td>输出：每件物品选中件数（0 或 1）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：重建成功返回 true；所需内存超出预算时返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/CombinatorialOptimization.h&quot;
+
+// 准备 counts（类型 Collections::List&lt;UInt32&gt;&amp;）
+ASL::Algorithms::CombinatorialOptimization::ReconstructZeroOne(1, 1, 1, 1, counts);</code></pre>
+<h2>预期结果</h2>
+<p>重建成功返回 true；所需内存超出预算时返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/CombinatorialOptimization_CombinatorialOptimization~e4ec88baf5.html">CombinatorialOptimization::CombinatorialOptimization</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_ZeroOneKnapsack~07b53d2716.html">CombinatorialOptimization::ZeroOneKnapsack</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_ReconstructZeroOne~40a78180ef.html">CombinatorialOptimization::ReconstructZeroOne</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_BoundedKnapsack~19b847cc65.html">CombinatorialOptimization::BoundedKnapsack</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_UnboundedKnapsack~4f4371c74b.html">CombinatorialOptimization::UnboundedKnapsack</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_SubsetSum~b645d8b93e.html">CombinatorialOptimization::SubsetSum</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_CountSubsetSum~1da93bf2fd.html">CombinatorialOptimization::CountSubsetSum</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_MinCoinCount~71e8e17d17.html">CombinatorialOptimization::MinCoinCount</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_CoinChangeWays~5b67e5a5ed.html">CombinatorialOptimization::CoinChangeWays</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/CombinatorialOptimization_BoundedCoinChangeWays~3d8f8e1ef8.html">CombinatorialOptimization::BoundedCoinChangeWays</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListView::SortAscending（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>ListView::SortAscending</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiNavigation.h</code> · 第 2395 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool SortAscending = true</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>当前排序方向（true = 升序）。</p><h3>要点</h3><p>字段类型：<code>bool SortAscending = true</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiNavigation.h&quot;
+
+using ExampleType = ASL::Gui::ListView;
+ExampleType value{};
+auto field = value.SortAscending;  // 字段类型：bool SortAscending = true</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/ListView_rows~33e1ccfa12.html">ListView::rows</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ListView_SelectedIndex~daaf06fbb0.html">ListView::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ListView_RowHeight~adffb06541.html">ListView::RowHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ListView_HeaderHeight~2dbcfa7261.html">ListView::HeaderHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ListView_void~52f379a9ef.html">ListView::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_void~a02398622b.html">ListView::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_FromArgb~0c0542f2cb.html">ListView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_FromArgb~4bb58860c5.html">ListView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_FromArgb~9ef4e27fa8.html">ListView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_FromArgb~84c1adaed4.html">ListView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_FromArgb~5d5b495612.html">ListView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/ListView_SortColumn~348fcf20e1.html">ListView::SortColumn</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ListView_SortAscending~f4cd51397e.html">ListView::SortAscending</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ListView_ListView~c944569bc2.html">ListView::ListView</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_AddColumn~ad7408013f.html">ListView::AddColumn</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_AddRow~b9c3aa58a6.html">ListView::AddRow</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_ColumnCount~8479b81027.html">ListView::ColumnCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_RowCount~ac1bb9e188.html">ListView::RowCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_ColumnAt~07dc6efdba.html">ListView::ColumnAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_SortByColumn~9a8f0277f1.html">ListView::SortByColumn</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_CellAt~d40c0812ab.html">ListView::CellAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_CellLess~869215235f.html">ListView::CellLess</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_TryParseNumber~fb8368ecb3.html">ListView::TryParseNumber</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_IsFocusable~dd09e9d058.html">ListView::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_PageRows~416f8607fb.html">ListView::PageRows</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_SelectRow~f737e38f44.html">ListView::SelectRow</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_ClearSelection~725a13778c.html">ListView::ClearSelection</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_OnKeyPressed~6e243a38bf.html">ListView::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_MeasureOverride~8b30f007ee.html">ListView::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_ArrangeOverride~ffbaf32053.html">ListView::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_OnRender~4bb3350e0e.html">ListView::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ListView_OnMousePressed~d308a64527.html">ListView::OnMousePressed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

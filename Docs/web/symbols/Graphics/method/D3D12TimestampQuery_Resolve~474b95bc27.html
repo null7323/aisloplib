@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D12TimestampQuery::Resolve（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D12TimestampQuery::Resolve</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D12/D3D12Advanced.h</code> · 第 1175 行 · 命名空间 <code>ASL::Graphics::Direct3D12</code></p>
+<h2>签名</h2>
+<pre><code>bool Resolve(ID3D12Device* device, ID3D12CommandQueue* queue, ID3D12GraphicsCommandList* list, Collections::List&lt;double&gt;&amp; milliseconds, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析所有已配对的槽位，得到每段毫秒数。</p><h3>补充说明</h3><p>关键副作用有两个，调用方必须知道： 该命令列表在本方法返回时**已经 Close 并被提交**，复用前必须 Reset； 本方法在 CPU 上阻塞，直到队列执行完这条列表——回读缓冲只有那时才能 安全 Map。这是&quot;解析即同步&quot;的取舍：换取调用方不必自己管 fence。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D12TimestampQuery</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>device</code></td><td><code>ID3D12Device*</code></td><td>设备（当前实现只用于参数校验）。</td></tr><tr><td><code>queue</code></td><td><code>ID3D12CommandQueue*</code></td><td>命令队列，用来执行 resolve 并 Signal fence。</td></tr><tr><td><code>list</code></td><td><code>ID3D12GraphicsCommandList*</code></td><td>**未关闭**的命令列表；本方法会 ResolveQueryData、Close、提交并等待。</td></tr><tr><td><code>milliseconds</code></td><td><code>Collections::List&lt;double&gt;&amp;</code></td><td>输出：每段的毫秒数（先清空）。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败时写入原因。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：至少解析出一段返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D12/D3D12Advanced.h&quot;
+
+// 准备 milliseconds（类型 Collections::List&lt;double&gt;&amp;）
+ASL::String error{};
+using ExampleType = ASL::Graphics::Direct3D12::D3D12TimestampQuery;
+ExampleType instance{};
+instance.Resolve(nullptr, nullptr, {}, milliseconds, error);</code></pre>
+<h2>预期结果</h2>
+<p>至少解析出一段返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D12TimestampQuery_D3D12TimestampQuery~0752b514f7.html">D3D12TimestampQuery::D3D12TimestampQuery</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_-D3D12TimestampQuery~08cdff4c49.html">D3D12TimestampQuery::~D3D12TimestampQuery</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_D3D12TimestampQuery~d3fb96b866.html">D3D12TimestampQuery::D3D12TimestampQuery</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_operator~5441355f8e.html">D3D12TimestampQuery::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_Create~f90d5a8f98.html">D3D12TimestampQuery::Create</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_Begin~86ecd67fd7.html">D3D12TimestampQuery::Begin</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_End~4d9a501bf6.html">D3D12TimestampQuery::End</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_Resolve~474b95bc27.html">D3D12TimestampQuery::Resolve</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_Count~426b4a9a03.html">D3D12TimestampQuery::Count</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12TimestampQuery_Reset~192a0d6fd5.html">D3D12TimestampQuery::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

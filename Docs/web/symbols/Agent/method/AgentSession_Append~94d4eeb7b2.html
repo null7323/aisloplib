@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSession::Append（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Agent.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Agent.html">Agent</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AgentSession::Append</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Agent/AgentSession.h</code> · 第 90 行 · 命名空间 <code>ASL::Agent</code></p>
+<h2>签名</h2>
+<pre><code>void Append(StringView role, StringView content)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按角色与内容追加一条消息（ToolCallId 为空）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>AgentSession</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>role</code></td><td><code>StringView</code></td><td>角色文本。</td></tr><tr><td><code>content</code></td><td><code>StringView</code></td><td>内容文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Agent/AgentSession.h&quot;
+
+using ExampleType = ASL::Agent::AgentSession;
+ExampleType instance{};
+instance.Append(ASL::StringView(&quot;value&quot;), ASL::StringView(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Agent/method/AgentSession_AgentSession~d49a68641e.html">AgentSession::AgentSession</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_AgentSession~d38c28970d.html">AgentSession::AgentSession</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_SetSystemPrompt~469226c9b8.html">AgentSession::SetSystemPrompt</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_SystemPrompt~9f4e13bf15.html">AgentSession::SystemPrompt</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_Append~5d1d491162.html">AgentSession::Append</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_Append~94d4eeb7b2.html">AgentSession::Append</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_Messages~5b6772314d.html">AgentSession::Messages</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_Count~716e6de613.html">AgentSession::Count</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_Trim~5e1342eead.html">AgentSession::Trim</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_ToJson~037a2ac6b7.html">AgentSession::ToJson</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_TryFromJson~484d47b693.html">AgentSession::TryFromJson</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AgentSession_Clear~351023180a.html">AgentSession::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

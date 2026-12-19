@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SqlArithmetic::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SqlArithmetic::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/SqlTypes.h</code> · 第 584 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>SqlBoolean operator&gt;=(const SqlArithmetic&amp; other) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>SqlArithmetic</code> 对象调用。 返回类型：<code>SqlBoolean operator&gt;=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const SqlArithmetic&amp;</code></td><td>输入参数 <code>other</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SqlBoolean operator&gt;=</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/SqlTypes.h&quot;
+
+using ExampleType = ASL::SqlArithmetic;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/alias/SqlArithmetic_ValueType~45ab9071bb.html">SqlArithmetic::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Data/method/SqlArithmetic_SqlArithmetic~4a0e164f04.html">SqlArithmetic::SqlArithmetic</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_SqlArithmetic~61b02fe3be.html">SqlArithmetic::SqlArithmetic</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_Null~1d70ba311a.html">SqlArithmetic::Null</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_IsNull~8f13a8575e.html">SqlArithmetic::IsNull</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_Value~f71e55be85.html">SqlArithmetic::Value</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_TValue~7795b0ba94.html">SqlArithmetic::TValue</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_TryParse~3c5e261387.html">SqlArithmetic::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_Parse~73bc86e6f4.html">SqlArithmetic::Parse</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_ToString~51ef5c4c76.html">SqlArithmetic::ToString</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~0456cc16fd.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~fdd441e573.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~9a32583341.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~0f6d75f92b.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~4561291dfd.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~df96a0da08.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~6fcd7288b5.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~3b396ac890.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~dcf2522ded.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~d79c1e9199.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~b4c707eeb4.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_operator~6fa70f56e7.html">SqlArithmetic::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_Equals~6ee26e6992.html">SqlArithmetic::Equals</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlArithmetic_GetHashCode~61ff1b7ab9.html">SqlArithmetic::GetHashCode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

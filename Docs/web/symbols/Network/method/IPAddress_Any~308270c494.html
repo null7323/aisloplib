@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPAddress::Any（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IPAddress::Any</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/IPAddress.h</code> · 第 98 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>static IPAddress Any(AddressFamily addressFamily = AddressFamily::InterNetwork) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Any</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Any(...)</code> 直接调用，无需实例。 返回类型：<code>IPAddress</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>addressFamily</code></td><td><code>AddressFamily</code></td><td>其类型与用途由方法签名决定。（默认 <code>AddressFamily::InterNetwork</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>IPAddress</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/IPAddress.h&quot;
+
+ASL::Network::IPAddress::Any();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/field/IPAddress_MaxBytes~77882c39e1.html">IPAddress::MaxBytes</a> <span class="badge">字段</span></li><li><a href="../../Network/method/IPAddress_IPAddress~7f0ac8fcc4.html">IPAddress::IPAddress</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_IPAddress~0d4790f723.html">IPAddress::IPAddress</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_memcpy~51c2260122.html">IPAddress::memcpy</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_FromIPv4~3dfcd88616.html">IPAddress::FromIPv4</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_FromIPv6~c61d26bf72.html">IPAddress::FromIPv6</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_Any~308270c494.html">IPAddress::Any</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_Loopback~63dd7671dc.html">IPAddress::Loopback</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_Broadcast~0c9056712f.html">IPAddress::Broadcast</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_Family~cfd0a514c8.html">IPAddress::Family</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_ScopeId~c9fec40cb9.html">IPAddress::ScopeId</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_IsIPv4~13ac0ad6d5.html">IPAddress::IsIPv4</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_IsIPv6~f62c7b8088.html">IPAddress::IsIPv6</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_IsUnspecified~cca4e35e2c.html">IPAddress::IsUnspecified</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_IsLoopback~6fe0ca2a2a.html">IPAddress::IsLoopback</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_GetBytes~7b0f91c666.html">IPAddress::GetBytes</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_ByteCount~0da6cfac82.html">IPAddress::ByteCount</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_TryParse~fc0b2bfc6f.html">IPAddress::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_Parse~e6ef52bdb8.html">IPAddress::Parse</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_ToString~42a1dbaa16.html">IPAddress::ToString</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_ToString~b7f59a2ba0.html">IPAddress::ToString</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_operator~a0c072e1dc.html">IPAddress::operator</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_operator~67ba8fae10.html">IPAddress::operator</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_operator~78f3cbe1af.html">IPAddress::operator</a> <span class="badge">方法</span></li><li><a href="../../Network/method/IPAddress_GetHashCode~25c9ff3ee6.html">IPAddress::GetHashCode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

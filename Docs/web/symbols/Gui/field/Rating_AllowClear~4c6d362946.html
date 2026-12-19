@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating::AllowClear（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>Rating::AllowClear</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWidgets.h</code> · 第 610 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool AllowClear = true</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>允许点击当前值清零（评分控件的常见语义）。</p><h3>要点</h3><p>字段类型：<code>bool AllowClear = true</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWidgets.h&quot;
+
+using ExampleType = ASL::Gui::Rating;
+ExampleType value{};
+auto field = value.AllowClear;  // 字段类型：bool AllowClear = true</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/Rating_GetTypeName~81ac09dce2.html">Rating::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Rating_MaxValue~ffa67fe7ae.html">Rating::MaxValue</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Rating_Value~972b369719.html">Rating::Value</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Rating_HoverValue~bc5bfc259b.html">Rating::HoverValue</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Rating_IsReadOnly~6d0c8e05f8.html">Rating::IsReadOnly</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Rating_AllowClear~4c6d362946.html">Rating::AllowClear</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Rating_ShowValueText~42f3b54312.html">Rating::ShowValueText</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Rating_StarSize~98caed95de.html">Rating::StarSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Rating_Spacing~4421fd6164.html">Rating::Spacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Rating_FromArgb~d3d6175ee5.html">Rating::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_FromArgb~78cbdfdbf8.html">Rating::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_FromArgb~ea922b23e3.html">Rating::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Rating_Foreground~6ca0ba9fe4.html">Rating::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Rating_void~8b23b20f06.html">Rating::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_Rating~69e2bbfe45.html">Rating::Rating</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_IsFocusable~bd62ae02f0.html">Rating::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_ApplyThemeAccent~a93b98daca.html">Rating::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_ApplyThemeForeground~07021243ab.html">Rating::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_SetValue~a39c6e5335.html">Rating::SetValue</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_SetMaxValue~c38ac13156.html">Rating::SetMaxValue</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_ValueText~b90edfdf13.html">Rating::ValueText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_GetStarRect~04b35e55cc.html">Rating::GetStarRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_ValueAt~ebc2eed7a8.html">Rating::ValueAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_MeasureOverride~cf065e8f5b.html">Rating::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_OnMouseMove~f9af7a7e67.html">Rating::OnMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_OnMousePressed~b7203a6fe7.html">Rating::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_OnKeyPressed~a0dad8e6dc.html">Rating::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Rating_OnRender~31d3742b4a.html">Rating::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

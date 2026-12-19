@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diff::Compute（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Diff::Compute</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/Diff.h</code> · 第 133 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static Result Compute(const Collections::List&lt;StringView&gt;&amp; left, const Collections::List&lt;StringView&gt;&amp; right, SizeType maxDistance = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对已切分好的行 / 项序列执行 Myers 差分。</p><h3>补充说明</h3><p>时间复杂度 O((N+M)*D)，空间复杂度 O(D^2)（trace 快照）外加结果本身。 内层循环只保存 [-d, d] 的 V 片段，因此 trace 总共约 (D+1)^2 个 ptrdiff_t，而不是每轮一份完整的 2(N+M)+1 数组。 maxDistance 适合「只关心差异是否过大」的快速判定：它在第 maxDistance 轮结束仍未见终点时立即放弃，避免 D 很大时 trace 的 平方级内存膨胀。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Compute(...)</code> 直接调用，无需实例。 返回类型：<code>Result</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>left</code></td><td><code>const Collections::List&lt;StringView&gt;&amp;</code></td><td>左侧序列（旧文本的行）。</td></tr><tr><td><code>right</code></td><td><code>const Collections::List&lt;StringView&gt;&amp;</code></td><td>右侧序列（新文本的行）。</td></tr><tr><td><code>maxDistance</code></td><td><code>SizeType</code></td><td>编辑距离上限；0 表示不限制。非 0 且实际距离超过该值时提前返回， 此时 <code>Distance == maxDistance + 1</code>、<code>Edits</code> 为空。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Result</code></li>
+<li><strong>返回说明</strong>：差分结果；<code>Edits</code> 为从左到右的合并序列，<code>Distance</code> 为 D， <code>CommonLength</code> 为 LCS 长度。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/Diff.h&quot;
+
+ASL::Text::Diff::Compute(ASL::StringView(&quot;value&quot;), ASL::StringView(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>差分结果；<code>Edits</code> 为从左到右的合并序列，<code>Distance</code> 为 D， <code>CommonLength</code> 为 LCS 长度。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/type/Diff_EditKind~c7886786dc.html">Diff::EditKind</a> <span class="badge">类型</span></li><li><a href="../../Text/enumvalue/Diff_Equal~cdec307989.html">Diff::Equal</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Diff_Insert~7e04e8a592.html">Diff::Insert</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Diff_Delete~75425f5ea4.html">Diff::Delete</a> <span class="badge">枚举值</span></li><li><a href="../../Text/type/Diff_Edit~ccf0e79a81.html">Diff::Edit</a> <span class="badge">类型</span></li><li><a href="../../Text/type/Diff_Result~b1f6704548.html">Diff::Result</a> <span class="badge">类型</span></li><li><a href="../../Text/method/Diff_Diff~cdede4e822.html">Diff::Diff</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Diff_Compute~964958ca31.html">Diff::Compute</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Diff_ComputeLines~d4fefd1604.html">Diff::ComputeLines</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Diff_FormatUnified~fc36b8b4bc.html">Diff::FormatUnified</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Diff_Similarity~3f00fbdd54.html">Diff::Similarity</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

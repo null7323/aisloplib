@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utf8JsonReader::Utf8JsonReader（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Serialization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Serialization.html">Serialization</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Utf8JsonReader::Utf8JsonReader</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Serialization/Utf8JsonReader.h</code> · 第 109 行 · 命名空间 <code>ASL::Serialization</code></p>
+<h2>签名</h2>
+<pre><code>Utf8JsonReader(const Byte* data, SizeType length, JsonReaderOptions options = JsonReaderOptions()) : data(data) , length(length) , options(options)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造 <code>Utf8JsonReader</code>：按参数初始化实例。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Utf8JsonReader</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const Byte*</code></td><td>输入参数 <code>data</code>。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>输入参数 <code>length</code>。</td></tr><tr><td><code>options</code></td><td><code>JsonReaderOptions</code></td><td>输入参数 <code>options</code>。（默认 <code>JsonReaderOptions()</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Serialization/Utf8JsonReader.h&quot;
+
+ASL::Serialization::Utf8JsonReader instance(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Serialization/method/Utf8JsonReader_Utf8JsonReader~201de3ee0c.html">Utf8JsonReader::Utf8JsonReader</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_Utf8JsonReader~7440b7414f.html">Utf8JsonReader::Utf8JsonReader</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_Reset~cfc1dafb5e.html">Utf8JsonReader::Reset</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_Reset~2b6c93417d.html">Utf8JsonReader::Reset</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_Read~e15f3c2b4f.html">Utf8JsonReader::Read</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_Skip~2ad8001e28.html">Utf8JsonReader::Skip</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_TokenType~102e097f68.html">Utf8JsonReader::TokenType</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_TokenStartIndex~2e8c6118c3.html">Utf8JsonReader::TokenStartIndex</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_BytesConsumed~11d61532f5.html">Utf8JsonReader::BytesConsumed</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_CurrentDepth~abf127ce54.html">Utf8JsonReader::CurrentDepth</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_HasValue~f78181c636.html">Utf8JsonReader::HasValue</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_ValueSpan~54fb99941c.html">Utf8JsonReader::ValueSpan</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_GetString~82cf7f00a9.html">Utf8JsonReader::GetString</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_TryGetInt32~30463585e3.html">Utf8JsonReader::TryGetInt32</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_TryGetInt64~830f426717.html">Utf8JsonReader::TryGetInt64</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_TryGetUInt64~d57bb03fc9.html">Utf8JsonReader::TryGetUInt64</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_TryGetDouble~28031dcc33.html">Utf8JsonReader::TryGetDouble</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_GetBoolean~76b6b66b5e.html">Utf8JsonReader::GetBoolean</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_IsNull~af001096a7.html">Utf8JsonReader::IsNull</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_HasError~c98bccf5fa.html">Utf8JsonReader::HasError</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_ErrorMessage~0a7cb6c8fc.html">Utf8JsonReader::ErrorMessage</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf8JsonReader_ErrorOffset~e9cee8a8dc.html">Utf8JsonReader::ErrorOffset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

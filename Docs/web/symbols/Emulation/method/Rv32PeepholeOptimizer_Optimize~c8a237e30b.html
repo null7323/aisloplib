@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rv32PeepholeOptimizer::Optimize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Rv32PeepholeOptimizer::Optimize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/RiscV/Rv32PeepholeOptimizer.h</code> · 第 353 行 · 命名空间 <code>ASL::Emulation::RiscV</code></p>
+<h2>签名</h2>
+<pre><code>static Rv32PeepholeError Optimize(const UInt32* input, SizeType count, UInt32* output, SizeType capacity, SizeType&amp; outputCount, Rv32PeepholeStats* stats = nullptr) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>优化一段 RV32IM 指令序列。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Optimize(...)</code> 直接调用，无需实例。 返回类型：<code>Rv32PeepholeError</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>const UInt32*</code></td><td>输入指令数组；<code>count == 0</code> 时可为空。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>输入指令条数（&lt;= 16384）。</td></tr><tr><td><code>output</code></td><td><code>UInt32*</code></td><td>输出缓冲区；允许与 相同（原地优化）， 不同时要求不重叠。</td></tr><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>输出缓冲区可容纳的指令条数，必须 &gt;= 。</td></tr><tr><td><code>outputCount</code></td><td><code>SizeType&amp;</code></td><td>输出：优化后的指令条数；失败时为 0。</td></tr><tr><td><code>stats</code></td><td><code>Rv32PeepholeStats*</code></td><td>可选输出：本次优化的统计信息。（默认 <code>nullptr</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Rv32PeepholeError</code></li>
+<li><strong>返回说明</strong>：错误码；成功为 <code>None</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/RiscV/Rv32PeepholeOptimizer.h&quot;
+
+ASL::SizeType outputCount{};
+ASL::Emulation::RiscV::Rv32PeepholeOptimizer::Optimize(1, 1, 1, 1, outputCount);</code></pre>
+<h2>预期结果</h2>
+<p>错误码；成功为 <code>None</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/field/Rv32PeepholeOptimizer_MaxInstructions~1992801fa7.html">Rv32PeepholeOptimizer::MaxInstructions</a> <span class="badge">字段</span></li><li><a href="../../Emulation/method/Rv32PeepholeOptimizer_Optimize~c8a237e30b.html">Rv32PeepholeOptimizer::Optimize</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

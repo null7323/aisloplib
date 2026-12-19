@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtualMachine::Execute（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>VirtualMachine::Execute</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/VirtualMachine.h</code> · 第 50 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>static bool Execute(ScriptRuntime&amp; runtime, const ScriptModule&amp; module, ScriptValue&amp; result, std::string&amp; error, bool luaMode = false, const ScriptHotPathOptions* hotPath = nullptr, ScriptHotPathReport* hotPathReport = nullptr)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>执行编译产物。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Execute(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>runtime</code></td><td><code>ScriptRuntime&amp;</code></td><td>运行时状态。</td></tr><tr><td><code>module</code></td><td><code>const ScriptModule&amp;</code></td><td>编译产物。</td></tr><tr><td><code>result</code></td><td><code>ScriptValue&amp;</code></td><td>脚本最后一个表达式的值。</td></tr><tr><td><code>error</code></td><td><code>std::string&amp;</code></td><td>失败原因。</td></tr><tr><td><code>luaMode</code></td><td><code>bool</code></td><td>参数 luaMode 的含义与约束见语义说明。（默认 <code>false</code>）</td></tr><tr><td><code>hotPath</code></td><td><code>const ScriptHotPathOptions*</code></td><td>参数 hotPath 的含义与约束见语义说明。（默认 <code>nullptr</code>）</td></tr><tr><td><code>hotPathReport</code></td><td><code>ScriptHotPathReport*</code></td><td>参数 hotPathReport 的含义与约束见语义说明。（默认 <code>nullptr</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：是否执行成功。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/VirtualMachine.h&quot;
+
+ASL::ScriptRuntime runtime{};
+ASL::ScriptValue result{};
+ASL::std::string error{};
+ASL::Scripting::VirtualMachine::Execute(runtime, {}, result, error, true, nullptr);</code></pre>
+<h2>预期结果</h2>
+<p>是否执行成功。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/method/VirtualMachine_Execute~2657078bc8.html">VirtualMachine::Execute</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/VirtualMachine_Invoke~72777f0a0b.html">VirtualMachine::Invoke</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

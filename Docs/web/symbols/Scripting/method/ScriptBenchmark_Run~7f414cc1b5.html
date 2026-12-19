@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptBenchmark::Run（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScriptBenchmark::Run</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ScriptBenchmark.h</code> · 第 100 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>RunResult Run(const String&amp; name, StringView source, const Options&amp; options, ScriptLanguage language = ScriptLanguage::JavaScript)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>运行单条基准用例。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScriptBenchmark</code> 实例。 返回类型：<code>RunResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>const String&amp;</code></td><td>用例名称。</td></tr><tr><td><code>source</code></td><td><code>StringView</code></td><td>脚本源码。</td></tr><tr><td><code>options</code></td><td><code>const Options&amp;</code></td><td>运行选项。</td></tr><tr><td><code>language</code></td><td><code>ScriptLanguage</code></td><td>语言前端。（默认 <code>ScriptLanguage::JavaScript</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>RunResult</code></li>
+<li><strong>返回说明</strong>：计时结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ScriptBenchmark.h&quot;
+
+using ExampleType = ASL::Scripting::ScriptBenchmark;
+ExampleType instance{};
+instance.Run(ASL::String(&quot;value&quot;), ASL::StringView(&quot;value&quot;), {});</code></pre>
+<h2>预期结果</h2>
+<p>计时结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/type/ScriptBenchmark_Options~d6d8262871.html">ScriptBenchmark::Options</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptBenchmark_RunResult~d3e16bb82c.html">ScriptBenchmark::RunResult</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptBenchmark_Case~2344832778.html">ScriptBenchmark::Case</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptBenchmark_SuiteResult~782458c9df.html">ScriptBenchmark::SuiteResult</a> <span class="badge">类型</span></li><li><a href="../../Scripting/method/ScriptBenchmark_Engine~cdee07b139.html">ScriptBenchmark::Engine</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBenchmark_Engine~81acc2c699.html">ScriptBenchmark::Engine</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBenchmark_Run~7f414cc1b5.html">ScriptBenchmark::Run</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBenchmark_RunAll~ae7e497a91.html">ScriptBenchmark::RunAll</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBenchmark_Format~9cdccdab59.html">ScriptBenchmark::Format</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBenchmark_FormatSuite~1322720593.html">ScriptBenchmark::FormatSuite</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

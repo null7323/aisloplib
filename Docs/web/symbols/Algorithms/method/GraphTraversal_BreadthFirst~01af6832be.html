@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphTraversal::BreadthFirst（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GraphTraversal::BreadthFirst</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/GraphAlgorithms.h</code> · 第 428 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;SizeType&gt; BreadthFirst(const Graph&amp; graph, SizeType start, Collections::List&lt;bool&gt;* reachable = nullptr)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>从 start 出发做广度优先搜索，返回访问顺序。</p><h3>补充说明</h3><p>时间复杂度 O(V + E)，空间 O(V)。用显式队列而不是递归，因此不受图深度 影响。多个连通分量时只遍历起点所在的那一个；其余顶点在 reachable 中 保持 false。访问顺序取决于邻接表的插入顺序，同一张图多次调用结果一致。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BreadthFirst(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;SizeType&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>graph</code></td><td><code>const Graph&amp;</code></td><td>待遍历的图。</td></tr><tr><td><code>start</code></td><td><code>SizeType</code></td><td>起点编号；越界时返回空表。</td></tr><tr><td><code>reachable</code></td><td><code>Collections::List&lt;bool&gt;*</code></td><td>可选的输出参数：非空时被重设为长度 VertexCount() 的布尔表，标记每个顶点是否可达（含起点自身）。（默认 <code>nullptr</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;SizeType&gt;</code></li>
+<li><strong>返回说明</strong>：按出队顺序排列的顶点编号；每个顶点至多出现一次。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/GraphAlgorithms.h&quot;
+
+ASL::Algorithms::GraphTraversal::BreadthFirst({}, 1);</code></pre>
+<h2>预期结果</h2>
+<p>按出队顺序排列的顶点编号；每个顶点至多出现一次。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/GraphTraversal_BreadthFirst~01af6832be.html">GraphTraversal::BreadthFirst</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphTraversal_DepthFirst~62780fd5a6.html">GraphTraversal::DepthFirst</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphTraversal_DepthFirstIterative~5ac062876b.html">GraphTraversal::DepthFirstIterative</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphTraversal_ConnectedComponents~74dff7da2d.html">GraphTraversal::ConnectedComponents</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphTraversal_HasCycle~573db66ced.html">GraphTraversal::HasCycle</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphTraversal_FindCycle~e2027ae0b9.html">GraphTraversal::FindCycle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

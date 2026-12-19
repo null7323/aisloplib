@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D12Device::ResourceHeap（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D12Device::ResourceHeap</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D12/D3D12Backend.h</code> · 第 490 行 · 命名空间 <code>ASL::Graphics::Direct3D12</code></p>
+<h2>签名</h2>
+<pre><code>ID3D12DescriptorHeap* ResourceHeap() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>SRV/CBV/UAV 描述符堆。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D12Device</code> 实例。 返回类型：<code>ID3D12DescriptorHeap*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ID3D12DescriptorHeap*</code></li>
+<li><strong>返回说明</strong>：堆。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D12/D3D12Backend.h&quot;
+
+using ExampleType = ASL::Graphics::Direct3D12::D3D12Device;
+ExampleType instance{};
+instance.ResourceHeap();</code></pre>
+<h2>预期结果</h2>
+<p>堆。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D12Device_D3D12Device~edb86a8110.html">D3D12Device::D3D12Device</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_-D3D12Device~35ba6ce139.html">D3D12Device::~D3D12Device</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_Info~0d693346aa.html">D3D12Device::Info</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_BackendName~868413148a.html">D3D12Device::BackendName</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_Raw~7691180c21.html">D3D12Device::Raw</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_RootSignature~42d95c69d4.html">D3D12Device::RootSignature</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_Queue~8abf05011c.html">D3D12Device::Queue</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ResourceHeap~ddf5443741.html">D3D12Device::ResourceHeap</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_RtvHeap~37d74956d6.html">D3D12Device::RtvHeap</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_DsvHeap~2896256d4a.html">D3D12Device::DsvHeap</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_RtvSize~ad9dc548c6.html">D3D12Device::RtvSize</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_DsvSize~a79bbd2e27.html">D3D12Device::DsvSize</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_AllocateRtv~3f6d81b680.html">D3D12Device::AllocateRtv</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_AllocateDsv~e02f3e992c.html">D3D12Device::AllocateDsv</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ShaderVisibleCpu~ce1e823f53.html">D3D12Device::ShaderVisibleCpu</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ShaderVisibleSrvCpu~b76b373294.html">D3D12Device::ShaderVisibleSrvCpu</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ShaderVisibleGpu~93a85777a6.html">D3D12Device::ShaderVisibleGpu</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_SamplerCpu~b84d844ebe.html">D3D12Device::SamplerCpu</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_SamplerGpuBase~35623d02c1.html">D3D12Device::SamplerGpuBase</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ShaderVisibleSamplerHeap~628d365a14.html">D3D12Device::ShaderVisibleSamplerHeap</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_AllocateShaderVisibleSrv~5221a8e90d.html">D3D12Device::AllocateShaderVisibleSrv</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ShaderVisibleHeap~61d813a5e9.html">D3D12Device::ShaderVisibleHeap</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ComputeRootSignature~99298d69df.html">D3D12Device::ComputeRootSignature</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ComputeVisibleUavHeap~2ceb0b623d.html">D3D12Device::ComputeVisibleUavHeap</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ComputeVisibleUavGpu~3c22f99f1d.html">D3D12Device::ComputeVisibleUavGpu</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_SupportsFeature~efd4b83361.html">D3D12Device::SupportsFeature</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_ResolveTexture~747d8322e2.html">D3D12Device::ResolveTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CreateGpuTimer~d349bfdb32.html">D3D12Device::CreateGpuTimer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_WaitForIdle~e2748ee93e.html">D3D12Device::WaitForIdle</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_UploadTexture~2946f75488.html">D3D12Device::UploadTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_UploadBuffer~35bbc0105b.html">D3D12Device::UploadBuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_GetRtvFor~2abb9fd896.html">D3D12Device::GetRtvFor</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_GetDsvFor~c8500c3069.html">D3D12Device::GetDsvFor</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CreateBuffer~aca0dd4042.html">D3D12Device::CreateBuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CreateTexture~2706f58753.html">D3D12Device::CreateTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CreateShader~cdd0e83287.html">D3D12Device::CreateShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CompileShader~9891a3cf1e.html">D3D12Device::CompileShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CreatePipeline~d6608e73a8.html">D3D12Device::CreatePipeline</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CreateCommandList~0ff4360be8.html">D3D12Device::CreateCommandList</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12Device_CreateSwapChain~f61e46e40d.html">D3D12Device::CreateSwapChain</a> <span class="badge">方法</span></li><li class="muted">… 另有 26 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

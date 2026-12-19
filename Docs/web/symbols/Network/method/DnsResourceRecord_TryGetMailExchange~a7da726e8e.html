@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DnsResourceRecord::TryGetMailExchange（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DnsResourceRecord::TryGetMailExchange</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/DnsClient.h</code> · 第 165 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>bool TryGetMailExchange(const Collections::List&lt;Byte&gt;&amp; message, UInt16&amp; preference, String&amp; exchange) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把 Rdata 解释为 MX（优先级 + 交换主机）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DnsResourceRecord</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>message</code></td><td><code>const Collections::List&lt;Byte&gt;&amp;</code></td><td>完整报文（解压缩用）。</td></tr><tr><td><code>preference</code></td><td><code>UInt16&amp;</code></td><td>输出优先级。</td></tr><tr><td><code>exchange</code></td><td><code>String&amp;</code></td><td>输出交换主机名。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：是否成功。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/DnsClient.h&quot;
+
+ASL::UInt16 preference{};
+ASL::String exchange{};
+using ExampleType = ASL::Network::DnsResourceRecord;
+ExampleType instance{};
+instance.TryGetMailExchange(1, preference, exchange);</code></pre>
+<h2>预期结果</h2>
+<p>是否成功。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/field/DnsResourceRecord_Name~49c3c5ab83.html">DnsResourceRecord::Name</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsResourceRecord_Type~7313deee49.html">DnsResourceRecord::Type</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsResourceRecord_Class~a6243a8597.html">DnsResourceRecord::Class</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsResourceRecord_Ttl~5774c97b99.html">DnsResourceRecord::Ttl</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsResourceRecord_Rdata~a9ec8752b6.html">DnsResourceRecord::Rdata</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsResourceRecord_RdataOffset~817293cd19.html">DnsResourceRecord::RdataOffset</a> <span class="badge">字段</span></li><li><a href="../../Network/method/DnsResourceRecord_TryGetAddress~3841821675.html">DnsResourceRecord::TryGetAddress</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsResourceRecord_TryGetDomainName~711095b49e.html">DnsResourceRecord::TryGetDomainName</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsResourceRecord_TryGetTexts~926a4560a4.html">DnsResourceRecord::TryGetTexts</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsResourceRecord_TryGetMailExchange~a7da726e8e.html">DnsResourceRecord::TryGetMailExchange</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsResourceRecord_TryGetService~9a75172506.html">DnsResourceRecord::TryGetService</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsResourceRecord_DecodeName~7b5f9c7ae1.html">DnsResourceRecord::DecodeName</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

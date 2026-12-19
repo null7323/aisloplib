@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExpressionEvaluator::FunctionNames（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Utility.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Utility.html">Utility</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ExpressionEvaluator::FunctionNames</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Utility/ExpressionEvaluator.h</code> · 第 623 行 · 命名空间 <code>ASL::Utility</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;String&gt; FunctionNames()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>支持的内置函数名列表。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::FunctionNames(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;String&gt;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;String&gt;</code></li>
+<li><strong>返回说明</strong>：按字典序排列的函数名。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Utility/ExpressionEvaluator.h&quot;
+
+ASL::Utility::ExpressionEvaluator::FunctionNames();</code></pre>
+<h2>预期结果</h2>
+<p>按字典序排列的函数名。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Utility/method/ExpressionEvaluator_ExpressionEvaluator~5d7ca6d11b.html">ExpressionEvaluator::ExpressionEvaluator</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_SetVariable~2914aae859.html">ExpressionEvaluator::SetVariable</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_RemoveVariable~e46e8973c8.html">ExpressionEvaluator::RemoveVariable</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_ClearVariables~db27670dd7.html">ExpressionEvaluator::ClearVariables</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_VariableCount~5b3fa0a53c.html">ExpressionEvaluator::VariableCount</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_TryGetVariable~99d3f8ec98.html">ExpressionEvaluator::TryGetVariable</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_Evaluate~f0cad8f10d.html">ExpressionEvaluator::Evaluate</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_TryEvaluate~e760dd8023.html">ExpressionEvaluator::TryEvaluate</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/ExpressionEvaluator_FunctionNames~420e5f4b29.html">ExpressionEvaluator::FunctionNames</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

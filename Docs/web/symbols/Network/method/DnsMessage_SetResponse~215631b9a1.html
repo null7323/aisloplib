@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DnsMessage::SetResponse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DnsMessage::SetResponse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/DnsClient.h</code> · 第 312 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>void SetResponse(bool isResponse) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置 QR 位。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DnsMessage</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>isResponse</code></td><td><code>bool</code></td><td>是否响应。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/DnsClient.h&quot;
+
+using ExampleType = ASL::Network::DnsMessage;
+ExampleType instance{};
+instance.SetResponse(true);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/field/DnsMessage_Id~3c382b5987.html">DnsMessage::Id</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsMessage_Flags~fe2ade73ef.html">DnsMessage::Flags</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsMessage_Questions~7ef7c4b0d8.html">DnsMessage::Questions</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsMessage_Answers~a1e977e8f3.html">DnsMessage::Answers</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsMessage_Authority~7161890ab3.html">DnsMessage::Authority</a> <span class="badge">字段</span></li><li><a href="../../Network/field/DnsMessage_Additional~fc6459a43e.html">DnsMessage::Additional</a> <span class="badge">字段</span></li><li><a href="../../Network/method/DnsMessage_IsResponse~1aff0b248a.html">DnsMessage::IsResponse</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsMessage_SetResponse~215631b9a1.html">DnsMessage::SetResponse</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsMessage_RecursionDesired~0fefa606e6.html">DnsMessage::RecursionDesired</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsMessage_SetRecursionDesired~ddc8e4604e.html">DnsMessage::SetRecursionDesired</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsMessage_Truncated~6b522ab87b.html">DnsMessage::Truncated</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsMessage_ResponseCode~601df18472.html">DnsMessage::ResponseCode</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsMessage_Encode~79f44df450.html">DnsMessage::Encode</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsMessage_TryDecode~47e16f0b8b.html">DnsMessage::TryDecode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

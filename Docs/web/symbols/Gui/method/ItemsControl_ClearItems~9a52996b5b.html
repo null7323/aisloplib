@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemsControl::ClearItems（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ItemsControl::ClearItems</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiItemsControl.h</code> · 第 96 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void ClearItems()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空数据与容器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ItemsControl</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiItemsControl.h&quot;
+
+using ExampleType = ASL::Gui::ItemsControl;
+ExampleType instance{};
+instance.ClearItems();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/ItemsControl_GetTypeName~2e28704657.html">ItemsControl::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_IsFocusable~599d1c84b3.html">ItemsControl::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/ItemsControl_Items~c477713926.html">ItemsControl::Items</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsControl_ItemHeight~08c8cb366f.html">ItemsControl::ItemHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsControl_ItemSpacing~04deabc8c7.html">ItemsControl::ItemSpacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsControl_ViewportRows~9eabfdbe09.html">ItemsControl::ViewportRows</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsControl_IsVirtualizing~312ba9cc37.html">ItemsControl::IsVirtualizing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsControl_ScrollOffset~a995899bc2.html">ItemsControl::ScrollOffset</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsControl_SelectedIndex~a356932801.html">ItemsControl::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsControl_Foreground~aeddf92c21.html">ItemsControl::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ItemsControl_FromArgb~d08fea7589.html">ItemsControl::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_FromArgb~5eae39db77.html">ItemsControl::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_void~c35d9fbbb4.html">ItemsControl::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_SetItemTemplate~f4fa1bc903.html">ItemsControl::SetItemTemplate</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_AddItem~b9e3a5d000.html">ItemsControl::AddItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_ClearItems~9a52996b5b.html">ItemsControl::ClearItems</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_RealizedCount~c0d4048382.html">ItemsControl::RealizedCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_FirstRealizedIndex~a329a1ff21.html">ItemsControl::FirstRealizedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_ScrollIntoView~e97df94a03.html">ItemsControl::ScrollIntoView</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_SetScrollOffset~9bf0ce3768.html">ItemsControl::SetScrollOffset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_ContentHeight~3cb499fbfc.html">ItemsControl::ContentHeight</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_MaxScrollOffset~8b7e813106.html">ItemsControl::MaxScrollOffset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_SelectedItem~f6aa8108e3.html">ItemsControl::SelectedItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_IndexAt~1746de0677.html">ItemsControl::IndexAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_MeasureOverride~3257c2cea8.html">ItemsControl::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_ArrangeOverride~dc5f707e7b.html">ItemsControl::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_RenderSelfAndChildren~d400c0d6f3.html">ItemsControl::RenderSelfAndChildren</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_OnMousePressed~3fba3339c1.html">ItemsControl::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_OnKeyPressed~18fc0aedfc.html">ItemsControl::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsControl_SetSelectedIndex~a48d78c232.html">ItemsControl::SetSelectedIndex</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

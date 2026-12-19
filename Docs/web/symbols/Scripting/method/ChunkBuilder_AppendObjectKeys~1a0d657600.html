@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChunkBuilder::AppendObjectKeys（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ChunkBuilder::AppendObjectKeys</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/Bytecode.h</code> · 第 465 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>Int32 AppendObjectKeys(const std::vector&lt;UInt32&gt;&amp; keys)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把一组键 ID 追加到 chunk 的键表，返回起始下标。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ChunkBuilder</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>keys</code></td><td><code>const std::vector&lt;UInt32&gt;&amp;</code></td><td>键 ID 列表。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：起始下标；空列表返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/Bytecode.h&quot;
+
+using ExampleType = ASL::Scripting::ChunkBuilder;
+ExampleType instance{};
+instance.AppendObjectKeys(1);</code></pre>
+<h2>预期结果</h2>
+<p>起始下标；空列表返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/method/ChunkBuilder_ChunkBuilder~9dd0a4640c.html">ChunkBuilder::ChunkBuilder</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_Chunk~f49c5f3598.html">ChunkBuilder::Chunk</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_Emit~a99d71dbbb.html">ChunkBuilder::Emit</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_AddConstant~ea9ae29418.html">ChunkBuilder::AddConstant</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_SameConstant~79c9d67580.html">ChunkBuilder::SameConstant</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_AddName~1a4397505e.html">ChunkBuilder::AddName</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_InternName~f4bc9a2402.html">ChunkBuilder::InternName</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_AppendObjectKeys~1a0d657600.html">ChunkBuilder::AppendObjectKeys</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_Offset~c2328bf4a3.html">ChunkBuilder::Offset</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_EmitJump~330112b284.html">ChunkBuilder::EmitJump</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_Patch~b04f9f6c60.html">ChunkBuilder::Patch</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_ScopeDepth~db3e9fdca9.html">ChunkBuilder::ScopeDepth</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_BeginScope~20b385d738.html">ChunkBuilder::BeginScope</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_EndScope~71768326ea.html">ChunkBuilder::EndScope</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_DeclareLocal~2341586e62.html">ChunkBuilder::DeclareLocal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_ResolveLocal~2eb62ecdd6.html">ChunkBuilder::ResolveLocal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ChunkBuilder_ReserveLocals~ae459a2213.html">ChunkBuilder::ReserveLocals</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

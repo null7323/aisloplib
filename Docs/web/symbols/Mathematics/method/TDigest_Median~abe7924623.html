@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDigest::Median（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TDigest::Median</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/TDigest.h</code> · 第 253 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>double Median() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>中位数（= Quantile(0.5)）；空 digest 返回 0。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TDigest</code> 实例。 返回类型：<code>double</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>double</code></li>
+<li><strong>返回说明</strong>：中位数估计值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/TDigest.h&quot;
+
+using ExampleType = ASL::Mathematics::TDigest;
+ExampleType instance{};
+instance.Median();</code></pre>
+<h2>预期结果</h2>
+<p>中位数估计值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/type/TDigest_QuantileSnapshot~aef5abfca7.html">TDigest::QuantileSnapshot</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/TDigest_PrepareQuantiles~25222f0b01.html">TDigest::PrepareQuantiles</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/field/TDigest_MinCompression~b040a61bc8.html">TDigest::MinCompression</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/TDigest_MaxCompression~e9b266bed2.html">TDigest::MaxCompression</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/TDigest_DefaultCompression~db8a566755.html">TDigest::DefaultCompression</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/method/TDigest_TDigest~278884229d.html">TDigest::TDigest</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Add~c31b2b4b1f.html">TDigest::Add</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Merge~a2126bb973.html">TDigest::Merge</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Quantile~c302c99ae3.html">TDigest::Quantile</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Median~abe7924623.html">TDigest::Median</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Min~ee2e49b451.html">TDigest::Min</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Max~61af1dac9c.html">TDigest::Max</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Count~6a41575334.html">TDigest::Count</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Sum~8a058b11f5.html">TDigest::Sum</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_CentroidCount~85b45efdd6.html">TDigest::CentroidCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_IsEmpty~451a837b3e.html">TDigest::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_Clear~7b6a5385ba.html">TDigest::Clear</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_ToText~9d8f3679b1.html">TDigest::ToText</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/TDigest_TryFromText~35e485c9f1.html">TDigest::TryFromText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

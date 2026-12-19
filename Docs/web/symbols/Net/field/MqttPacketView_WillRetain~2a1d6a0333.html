@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MqttPacketView::WillRetain（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>MqttPacketView::WillRetain</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Mqtt/MqttCodec.h</code> · 第 165 行 · 命名空间 <code>ASL::Net::Mqtt</code></p>
+<h2>签名</h2>
+<pre><code>bool WillRetain = false</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>CONNECT 解出：遗嘱保留。</p><h3>要点</h3><p>字段类型：<code>bool WillRetain = false</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Mqtt/MqttCodec.h&quot;
+
+using ExampleType = ASL::Net::Mqtt::MqttPacketView;
+ExampleType value{};
+auto field = value.WillRetain;  // 字段类型：bool WillRetain = false</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/field/MqttPacketView_Type~da0067a15d.html">MqttPacketView::Type</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Flags~7fb590accc.html">MqttPacketView::Flags</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_PacketId~0063e09d09.html">MqttPacketView::PacketId</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_SessionPresent~e4a5925130.html">MqttPacketView::SessionPresent</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_ConnectCode~5d1682a7e4.html">MqttPacketView::ConnectCode</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Topic~12bfcac82b.html">MqttPacketView::Topic</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Payload~3865f74e55.html">MqttPacketView::Payload</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Qos~02845a5dcc.html">MqttPacketView::Qos</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Retain~88bd7e447f.html">MqttPacketView::Retain</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Dup~024878e4eb.html">MqttPacketView::Dup</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_ClientId~d04e8b5d99.html">MqttPacketView::ClientId</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_UserName~1ccaccb21d.html">MqttPacketView::UserName</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Password~0d6875e1e5.html">MqttPacketView::Password</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_KeepAliveSeconds~3902b36e61.html">MqttPacketView::KeepAliveSeconds</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_CleanSession~1987d9af52.html">MqttPacketView::CleanSession</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_WillTopic~7e224130cd.html">MqttPacketView::WillTopic</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_WillMessage~1c69398333.html">MqttPacketView::WillMessage</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_WillQos~10c83b639f.html">MqttPacketView::WillQos</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_WillRetain~2a1d6a0333.html">MqttPacketView::WillRetain</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_Subscriptions~2f24e3d1af.html">MqttPacketView::Subscriptions</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_AckCodes~d5dbe59b69.html">MqttPacketView::AckCodes</a> <span class="badge">字段</span></li><li><a href="../../Net/field/MqttPacketView_UnsubscribeFilters~9c26f18499.html">MqttPacketView::UnsubscribeFilters</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

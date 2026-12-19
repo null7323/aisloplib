@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubspaceMethods::ComputeProny（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-SignalProcessing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-SignalProcessing.html">SignalProcessing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SubspaceMethods::ComputeProny</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/SignalProcessing/SubspaceMethods.h</code> · 第 444 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;SpectralComponent&gt; ComputeProny( const Collections::List&lt;Float64&gt;&amp; samples, SizeType modelOrder, const SubspaceOptions&amp; options = SubspaceOptions())</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用 Prony 方法把序列拟合为指数（实数据下为阻尼余弦）之和。</p><h3>补充说明</h3><p>三步：线性预测求 a_k（Σ a_k x[n-k] = x[n]）→ 解 z^p = a₁z^{p-1}+…+a_p 的根 → 实值最小二乘求每对的幅值与相位。 对实信号，根成共轭对；|z|=1 表示无阻尼，|z|&lt;1 表示衰减。 返回的项数等于 **正频率根的个数**（= p/2，p 为偶数时）， 因为共轭对的两个成员描述的是同一个实余弦。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ComputeProny(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;SpectralComponent&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>samples</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>观测序列。</td></tr><tr><td><code>modelOrder</code></td><td><code>SizeType</code></td><td>多项式阶数 p，需满足 2p ≤ N 且 p ≥ 1。</td></tr><tr><td><code>options</code></td><td><code>const SubspaceOptions&amp;</code></td><td>排序设置。（默认 <code>SubspaceOptions()</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;SpectralComponent&gt;</code></li>
+<li><strong>返回说明</strong>：每个共轭对一项（频率/阻尼/幅值/相位）；失败时返回空列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/SignalProcessing/SubspaceMethods.h&quot;
+
+ASL::SubspaceMethods::ComputeProny(1.0, 1);</code></pre>
+<h2>预期结果</h2>
+<p>每个共轭对一项（频率/阻尼/幅值/相位）；失败时返回空列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../SignalProcessing/field/SubspaceMethods_MaxGridPoints~b7a16b1ecd.html">SubspaceMethods::MaxGridPoints</a> <span class="badge">字段</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_AutocorrelationMatrix~663fc098f3.html">SubspaceMethods::AutocorrelationMatrix</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_EstimateOrder~8855488371.html">SubspaceMethods::EstimateOrder</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeMusic~52cf8f4aab.html">SubspaceMethods::ComputeMusic</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeMusicFromCovariance~2305ba8756.html">SubspaceMethods::ComputeMusicFromCovariance</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeEsprit~02f26ffdf2.html">SubspaceMethods::ComputeEsprit</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeProny~2eae92d04b.html">SubspaceMethods::ComputeProny</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeChirpZ~e0aa95128f.html">SubspaceMethods::ComputeChirpZ</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

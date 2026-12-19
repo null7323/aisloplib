@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipView::FromArgb（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FlipView::FromArgb</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIFlip.h</code> · 第 50 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Drawing::Color AccentColor = Drawing::Color::FromArgb(0xFF0067C0u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>导航箭头与当前圆点颜色。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FlipView</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>xFF0067C0u</code></td><td><code>0</code></td><td>参数 xFF0067C0u 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIFlip.h&quot;
+
+using ExampleType = ASL::Gui::FlipView;
+ExampleType instance{};
+instance.FromArgb({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/FlipView_GetTypeName~fed2dbfa9b.html">FlipView::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/FlipView_Items~0ceb49bcfe.html">FlipView::Items</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/FlipView_SelectedIndex~6a2c342c8b.html">FlipView::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/FlipView_IsLooping~6a910a5580.html">FlipView::IsLooping</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/FlipView_ShowNavigation~962a513138.html">FlipView::ShowNavigation</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/FlipView_NavigationWidth~e33622f080.html">FlipView::NavigationWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/FlipView_DotSize~c1f2b0abb3.html">FlipView::DotSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/FlipView_DotSpacing~b575b87f6f.html">FlipView::DotSpacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/FlipView_ContentMinimumHeight~1d2db205e3.html">FlipView::ContentMinimumHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/FlipView_FromArgb~1b756cb8fa.html">FlipView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_FromArgb~06574cf452.html">FlipView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_FromArgb~8b6babd68b.html">FlipView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_FromArgb~65e5a4b2bc.html">FlipView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_void~3bde821682.html">FlipView::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_IsFocusable~df1662dbe6.html">FlipView::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_NormalizeSelection~5f25ca6c10.html">FlipView::NormalizeSelection</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_GoTo~4eaad12621.html">FlipView::GoTo</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_Next~c4cec1b07d.html">FlipView::Next</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_Previous~a8557faf72.html">FlipView::Previous</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_ContentRect~1e95d78576.html">FlipView::ContentRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_PreviousButtonRect~4b535ae798.html">FlipView::PreviousButtonRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_NextButtonRect~644da8a081.html">FlipView::NextButtonRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_DotRect~48ff4724ab.html">FlipView::DotRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_MeasureOverride~8d9934ef73.html">FlipView::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_ArrangeOverride~0bbc3e30fa.html">FlipView::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_OnRender~0c1e472827.html">FlipView::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_OnMousePressed~6286936c73.html">FlipView::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_OnKeyPressed~1ac6baecec.html">FlipView::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_OnMouseWheel~cac3836a7c.html">FlipView::OnMouseWheel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_ApplyThemeForeground~e04fdafd67.html">FlipView::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FlipView_ApplyThemeSurface~260b307e15.html">FlipView::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

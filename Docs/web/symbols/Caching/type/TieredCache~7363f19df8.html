@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TieredCache（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Caching.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Caching.html">Caching</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>TieredCache</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Caching/TieredCache.h</code> · 第 50 行 · 命名空间 <code>ASL::Caching</code></p>
+<h2>签名</h2>
+<pre><code>class TieredCache final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>两级缓存：L1 进程内 LRU + 可选 L2 外部后端。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/Caching/TieredCache.h</code> 第 50 行。 成员规模：当前头文件内该作用域共收录 27 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+<li><code>TValue</code>：缓存值类型，需要可拷贝。</li></ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Caching/TieredCache.h&quot;
+
+// 类型：两级缓存：L1 进程内 LRU + 可选 L2 外部后端。
+using ExampleType = ASL::Caching::TieredCache;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Caching/type/CacheStatistics~974f43028c.html">CacheStatistics</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/LruCache~48c9bb8a15.html">LruCache</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/LfuCache~c4c304447a.html">LfuCache</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/TtlCache~7bdd7f0a27.html">TtlCache</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/Memoizer~f087df0494.html">Memoizer</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/CachePolicy~25c32341a0.html">CachePolicy</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/LruTtlCache~053a4ec31d.html">LruTtlCache</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/EvictionReason~38c5b7df7b.html">EvictionReason</a> <span class="badge">类型</span></li><li><a href="../../Caching/enumvalue/None~efdbbec4e3.html">None</a> <span class="badge">枚举值</span></li><li><a href="../../Caching/enumvalue/Removed~e97057a860.html">Removed</a> <span class="badge">枚举值</span></li><li><a href="../../Caching/enumvalue/Replaced~d437b24deb.html">Replaced</a> <span class="badge">枚举值</span></li><li><a href="../../Caching/enumvalue/Expired~1fa07dd36f.html">Expired</a> <span class="badge">枚举值</span></li><li><a href="../../Caching/enumvalue/TokenExpired~5d25c435de.html">TokenExpired</a> <span class="badge">枚举值</span></li><li><a href="../../Caching/enumvalue/Capacity~3881ae1c31.html">Capacity</a> <span class="badge">枚举值</span></li><li><a href="../../Caching/type/EvictionReasonExtensions~7853809414.html">EvictionReasonExtensions</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/ChangeToken~ffcffa611c.html">ChangeToken</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/NeverChangeToken~bf6a1fb3c8.html">NeverChangeToken</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/CancellationChangeToken~c116d2998e.html">CancellationChangeToken</a> <span class="badge">类型</span></li><li><a href="../../Caching/method/Never~7fd2d7c0b7.html">Never</a> <span class="badge">方法</span></li><li><a href="../../Caching/type/CancellationChangeTokenSource~35e6f33685.html">CancellationChangeTokenSource</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/CacheEntryRemovedArguments~f56bcc078a.html">CacheEntryRemovedArguments</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/CacheItemPolicy~cfc4e80a47.html">CacheItemPolicy</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/CacheItem~6c238990b2.html">CacheItem</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/MemoryCache~065e167a0e.html">MemoryCache</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/IPooledObjectPolicy~427fed6793.html">IPooledObjectPolicy</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/HasClearMember~e507f3baff.html">HasClearMember</a> <span class="badge">类型</span></li><li><a href="../../Caching/type/TieredCache~7363f19df8.html">TieredCache</a> <span class="badge">类型</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

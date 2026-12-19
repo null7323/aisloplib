@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DexHeader::ProtoIdsOffset（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>DexHeader::ProtoIdsOffset</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/DexHeader.h</code> · 第 44 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 ProtoIdsOffset</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>原型 ID 表偏移。</p><h3>要点</h3><p>字段类型：<code>UInt32 ProtoIdsOffset</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/DexHeader.h&quot;
+
+using ExampleType = ASL::Formats::DexHeader;
+ExampleType value{};
+auto field = value.ProtoIdsOffset;  // 字段类型：UInt32 ProtoIdsOffset</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/DexHeader_String~4014cd12e8.html">DexHeader::String</a> <span class="badge">方法</span></li><li><a href="../../Formats/field/DexHeader_Checksum~0f3c227e74.html">DexHeader::Checksum</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_Signature~ca3ca78bad.html">DexHeader::Signature</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_FileSize~3cb25e8225.html">DexHeader::FileSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_HeaderSize~56ac48acc6.html">DexHeader::HeaderSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_EndianTag~68a07b5299.html">DexHeader::EndianTag</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_MapOffset~cbd932cd67.html">DexHeader::MapOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_StringIdsSize~1aaf7c34cc.html">DexHeader::StringIdsSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_StringIdsOffset~24479200ac.html">DexHeader::StringIdsOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_TypeIdsSize~57f2e21562.html">DexHeader::TypeIdsSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_TypeIdsOffset~0c93adc1b6.html">DexHeader::TypeIdsOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_ProtoIdsSize~118ccb1657.html">DexHeader::ProtoIdsSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_ProtoIdsOffset~e74e383ea8.html">DexHeader::ProtoIdsOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_FieldIdsSize~6209700dc8.html">DexHeader::FieldIdsSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_FieldIdsOffset~21039dff17.html">DexHeader::FieldIdsOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_MethodIdsSize~ab7d20e173.html">DexHeader::MethodIdsSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_MethodIdsOffset~44783d2f6c.html">DexHeader::MethodIdsOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_ClassDefsSize~17fc824beb.html">DexHeader::ClassDefsSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_ClassDefsOffset~2db1fa6ecb.html">DexHeader::ClassDefsOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_DataSize~1177f102a1.html">DexHeader::DataSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_DataOffset~50bcae7fe7.html">DexHeader::DataOffset</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/DexHeader_Strings~9cd4adee51.html">DexHeader::Strings</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

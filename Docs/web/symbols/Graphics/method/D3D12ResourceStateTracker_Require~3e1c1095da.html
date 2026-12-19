@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D12ResourceStateTracker::Require（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D12ResourceStateTracker::Require</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D12/D3D12Advanced.h</code> · 第 1987 行 · 命名空间 <code>ASL::Graphics::Direct3D12</code></p>
+<h2>签名</h2>
+<pre><code>void Require(ID3D12Resource* resource, D3D12_RESOURCE_STATES state, D3D12BarrierBatch&amp; batch)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>确保资源处于目标状态，必要时把转换塞进批次。</p><h3>补充说明</h3><p>未登记过的资源按 <code>COMMON</code> 起点处理。这对缓冲总是正确（缓冲的 COMMON 就是可读写），对纹理则可能不对——纹理创建在 COPY_DEST 后 不经过显式转换直接当 COMMON 用，调试层会报&quot;状态不匹配&quot;。 因此纹理请在创建后立刻 <code>Track</code> 真实初态。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D12ResourceStateTracker</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>resource</code></td><td><code>ID3D12Resource*</code></td><td>资源，非空。</td></tr><tr><td><code>state</code></td><td><code>D3D12_RESOURCE_STATES</code></td><td>目标状态。</td></tr><tr><td><code>batch</code></td><td><code>D3D12BarrierBatch&amp;</code></td><td>屏障批次；只有真正需要转换时才会被写入。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D12/D3D12Advanced.h&quot;
+
+ASL::D3D12BarrierBatch batch{};
+using ExampleType = ASL::Graphics::Direct3D12::D3D12ResourceStateTracker;
+ExampleType instance{};
+instance.Require(nullptr, D3D12_RESOURCE_STATES{}, batch);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D12ResourceStateTracker_Track~a4e1da32d4.html">D3D12ResourceStateTracker::Track</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12ResourceStateTracker_Require~3e1c1095da.html">D3D12ResourceStateTracker::Require</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12ResourceStateTracker_StateOf~5aad767312.html">D3D12ResourceStateTracker::StateOf</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12ResourceStateTracker_Forget~6c0abbf46d.html">D3D12ResourceStateTracker::Forget</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D12ResourceStateTracker_Clear~318ffab51f.html">D3D12ResourceStateTracker::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

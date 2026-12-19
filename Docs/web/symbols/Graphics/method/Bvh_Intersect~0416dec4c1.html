@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bvh::Intersect（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Bvh::Intersect</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Bvh.h</code> · 第 225 行 · 命名空间 <code>ASL::Graphics</code></p>
+<h2>签名</h2>
+<pre><code>bool Intersect(const Float32 origin[3], const Float32 direction[3], Float32 maxDistance, UInt32&amp; primitive, Float32&amp; distance) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>最近命中射线求交。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Bvh</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>origin</code></td><td><code>const Float32</code></td><td>射线起点。</td></tr><tr><td><code>direction</code></td><td><code>const Float32</code></td><td>射线方向（无需归一化，但不能全零）。</td></tr><tr><td><code>maxDistance</code></td><td><code>Float32</code></td><td>最大命中距离。</td></tr><tr><td><code>primitive</code></td><td><code>UInt32&amp;</code></td><td>输出盒子下标。</td></tr><tr><td><code>distance</code></td><td><code>Float32&amp;</code></td><td>输出命中距离。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：命中返回 true；未命中或参数非法返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Bvh.h&quot;
+
+ASL::UInt32 primitive{};
+ASL::Float32 distance{};
+using ExampleType = ASL::Graphics::Bvh;
+ExampleType instance{};
+instance.Intersect(1.0, 1.0, 1.0, primitive, distance);</code></pre>
+<h2>预期结果</h2>
+<p>命中返回 true；未命中或参数非法返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/Bvh_CullBvh~dd88e0e957.html">Bvh::CullBvh</a> <span class="badge">方法</span></li><li><a href="../../Graphics/field/Bvh_InvalidPrimitive~480fc402ae.html">Bvh::InvalidPrimitive</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/Bvh_LeafCapacity~8ead498e68.html">Bvh::LeafCapacity</a> <span class="badge">字段</span></li><li><a href="../../Graphics/method/Bvh_Build~6b76b89240.html">Bvh::Build</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_Build~8ab03eb44a.html">Bvh::Build</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_PrimitiveCount~4740ff6f88.html">Bvh::PrimitiveCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_NodeCount~15726a49b3.html">Bvh::NodeCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_Depth~92e138e5f3.html">Bvh::Depth</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_Bounds~1c5fc712cb.html">Bvh::Bounds</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_Strategy~b9544a2836.html">Bvh::Strategy</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_UpdateBox~4c11fda472.html">Bvh::UpdateBox</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_Refit~7e69b26752.html">Bvh::Refit</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_Intersect~0416dec4c1.html">Bvh::Intersect</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_IntersectAny~ba56249e8e.html">Bvh::IntersectAny</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_IntersectPacket~e4aebc6288.html">Bvh::IntersectPacket</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Bvh_ForEachCandidate~f061be2501.html">Bvh::ForEachCandidate</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

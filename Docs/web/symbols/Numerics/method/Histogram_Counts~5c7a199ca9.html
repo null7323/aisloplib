@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histogram::Counts（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Histogram::Counts</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Statistics.h</code> · 第 452 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>const Collections::List&lt;UInt64&gt;&amp; Counts() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>各箱频数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Histogram</code> 实例。 返回类型：<code>const Collections::List&lt;UInt64&gt;&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const Collections::List&lt;UInt64&gt;&amp;</code></li>
+<li><strong>返回说明</strong>：长度为 BinCount() 的只读计数列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Statistics.h&quot;
+
+using ExampleType = ASL::Numerics::Histogram;
+ExampleType instance{};
+instance.Counts();</code></pre>
+<h2>预期结果</h2>
+<p>长度为 BinCount() 的只读计数列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/method/Histogram_Histogram~6e37a03f67.html">Histogram::Histogram</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Histogram_Build~4d46c9a807.html">Histogram::Build</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Histogram_BinCount~d2ba9c7b5a.html">Histogram::BinCount</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Histogram_BinWidth~a505f4ff13.html">Histogram::BinWidth</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Histogram_LowerBound~b0b241b04d.html">Histogram::LowerBound</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Histogram_Counts~5c7a199ca9.html">Histogram::Counts</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Histogram_ModeBin~0f72344915.html">Histogram::ModeBin</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Histogram_ToAscii~a2caf5e791.html">Histogram::ToAscii</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

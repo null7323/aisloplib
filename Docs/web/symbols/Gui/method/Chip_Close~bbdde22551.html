@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip::Close（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Chip::Close</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWidgets.h</code> · 第 930 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void Close()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>关闭：置 Collapsed 并回调一次；已关闭时重复调用无副作用。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Chip</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWidgets.h&quot;
+
+using ExampleType = ASL::Gui::Chip;
+ExampleType instance{};
+instance.Close();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/Chip_GetTypeName~cabd504e48.html">Chip::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Chip_Text~12bc4e79ac.html">Chip::Text</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Chip_IsSelected~9431d7e95a.html">Chip::IsSelected</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Chip_ShowCloseButton~8239715de7.html">Chip::ShowCloseButton</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Chip_IsClosed~acaabce700.html">Chip::IsClosed</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Chip_FontScale~1b919f76e7.html">Chip::FontScale</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Chip_Foreground~ce2a7a5941.html">Chip::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Chip_FromArgb~e1d7f6d084.html">Chip::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_FromArgb~6bbeab2893.html">Chip::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_FromArgb~b0777fe1ab.html">Chip::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Chip_BorderColor~c057944d18.html">Chip::BorderColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Chip_CloseSize~40ff8452a7.html">Chip::CloseSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Chip_void~20b59caa33.html">Chip::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_void~02c177c868.html">Chip::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_Chip~82c2b5672c.html">Chip::Chip</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_IsFocusable~ea97664e71.html">Chip::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_ApplyThemeAccent~9678b9e5b0.html">Chip::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_ApplyThemeForeground~5e5e3b087c.html">Chip::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_SetText~bb8c3c2017.html">Chip::SetText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_Close~bbdde22551.html">Chip::Close</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_Reopen~d7551a0cd5.html">Chip::Reopen</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_GetCloseRect~59d2e4bb1b.html">Chip::GetCloseRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_MeasureOverride~8174f3cdd4.html">Chip::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_OnMouseMove~6c2d2eb690.html">Chip::OnMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_OnMousePressed~b5292aa064.html">Chip::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_OnKeyPressed~8a54c2780a.html">Chip::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Chip_OnRender~80d2b21811.html">Chip::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

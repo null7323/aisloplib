@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoCompleteTextBox::FromArgb（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AutoCompleteTextBox::FromArgb</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiInputControls.h</code> · 第 1959 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Drawing::Color PlaceholderColor = Drawing::Color::FromArgb(0xFF9A9A9Au)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>占位提示色。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>AutoCompleteTextBox</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>xFF9A9A9Au</code></td><td><code>0</code></td><td>参数 xFF9A9A9Au 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiInputControls.h&quot;
+
+using ExampleType = ASL::Gui::AutoCompleteTextBox;
+ExampleType instance{};
+instance.FromArgb({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/AutoCompleteTextBox_GetTypeName~5bf54634d6.html">AutoCompleteTextBox::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_Text~93bb2469d4.html">AutoCompleteTextBox::Text</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_Placeholder~b52acd661c.html">AutoCompleteTextBox::Placeholder</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_Suggestions~a07767e788.html">AutoCompleteTextBox::Suggestions</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_IsDropDownOpen~6f6464ecfd.html">AutoCompleteTextBox::IsDropDownOpen</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_SelectedSuggestion~ee2eaf2a6c.html">AutoCompleteTextBox::SelectedSuggestion</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_MaxSuggestions~b29855f86b.html">AutoCompleteTextBox::MaxSuggestions</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_CaseSensitive~40717d44d7.html">AutoCompleteTextBox::CaseSensitive</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_IsReadOnly~6cffda27ec.html">AutoCompleteTextBox::IsReadOnly</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_HasFocus~ac1173a0bf.html">AutoCompleteTextBox::HasFocus</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_Foreground~c48bb7fee9.html">AutoCompleteTextBox::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_FromArgb~8583fa656a.html">AutoCompleteTextBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_FromArgb~5e516f62c5.html">AutoCompleteTextBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/AutoCompleteTextBox_SuggestionBackground~e3b8b7ce00.html">AutoCompleteTextBox::SuggestionBackground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_FromArgb~6dc84437d3.html">AutoCompleteTextBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_void~eef4bd58eb.html">AutoCompleteTextBox::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_void~a8d0fa4da8.html">AutoCompleteTextBox::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_AutoCompleteTextBox~ecad5e95d6.html">AutoCompleteTextBox::AutoCompleteTextBox</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_IsFocusable~dbf1210161.html">AutoCompleteTextBox::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_OnFocusChanged~ea657fc342.html">AutoCompleteTextBox::OnFocusChanged</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_SetFocus~085380a23c.html">AutoCompleteTextBox::SetFocus</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_ApplyThemeSurface~61f32fbfc4.html">AutoCompleteTextBox::ApplyThemeSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_ApplyThemeForeground~05363c8cfd.html">AutoCompleteTextBox::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_ApplyThemeAccent~b622878ef7.html">AutoCompleteTextBox::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_SetText~026dfc8299.html">AutoCompleteTextBox::SetText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_VisibleCount~b40486a375.html">AutoCompleteTextBox::VisibleCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_VisibleSuggestion~7514b85a3e.html">AutoCompleteTextBox::VisibleSuggestion</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_GetDropDownRect~d9ede5042a.html">AutoCompleteTextBox::GetDropDownRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_GetRowRect~e3fe5eb63b.html">AutoCompleteTextBox::GetRowRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_CommitSuggestion~5e1664aace.html">AutoCompleteTextBox::CommitSuggestion</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_HitTest~73f5cb4054.html">AutoCompleteTextBox::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_OnKeyPressed~d26f4df2d8.html">AutoCompleteTextBox::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_OnMousePressed~f6da99e998.html">AutoCompleteTextBox::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_MeasureOverride~657aab824a.html">AutoCompleteTextBox::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/AutoCompleteTextBox_OnRender~dd3ce2a64a.html">AutoCompleteTextBox::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

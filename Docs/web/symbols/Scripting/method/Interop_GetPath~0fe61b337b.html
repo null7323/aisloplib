@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interop::GetPath（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Interop::GetPath</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/NativeInterop.h</code> · 第 712 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>static ScriptValue GetPath(const ScriptRuntime&amp; runtime, const ScriptValue&amp; root, StringView path)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按点分路径读取属性（数组段用数字下标）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::GetPath(...)</code> 直接调用，无需实例。 返回类型：<code>ScriptValue</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>runtime</code></td><td><code>const ScriptRuntime&amp;</code></td><td>运行时。</td></tr><tr><td><code>root</code></td><td><code>const ScriptValue&amp;</code></td><td>根值。</td></tr><tr><td><code>path</code></td><td><code>StringView</code></td><td>形如 <code>user.tags.0.name</code> 的路径；空路径返回根值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ScriptValue</code></li>
+<li><strong>返回说明</strong>：路径末端值；任一段缺失返回 undefined。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/NativeInterop.h&quot;
+
+ASL::Scripting::Interop::GetPath({}, {}, ASL::StringView(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>路径末端值；任一段缺失返回 undefined。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/method/Interop_Interop~a5373dde45.html">Interop::Interop</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToInt~2ef2b0045d.html">Interop::ToInt</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToFloat~97c75541c4.html">Interop::ToFloat</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToBool~1e30903d1a.html">Interop::ToBool</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToText~031cf05aeb.html">Interop::ToText</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromNumber~2a33d10ae0.html">Interop::FromNumber</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromText~b2650e2f58.html">Interop::FromText</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromBool~49b4067ffb.html">Interop::FromBool</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToValue~b6eaa53b14.html">Interop::ToValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromValue~e272edbe93.html">Interop::FromValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_IsCallable~1c41647499.html">Interop::IsCallable</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_CallableArity~bab4e0b538.html">Interop::CallableArity</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToNumbers~c8dc32263b.html">Interop::ToNumbers</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromNumbers~bdf38fd07b.html">Interop::FromNumbers</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToInts~1543c48f80.html">Interop::ToInts</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromInts~d13ec900d4.html">Interop::FromInts</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToInt64s~1982554faa.html">Interop::ToInt64s</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromInt64s~6e6e7a5eb2.html">Interop::FromInt64s</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToBools~3d52edca36.html">Interop::ToBools</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromBools~02220e2f6c.html">Interop::FromBools</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToTexts~8c045f8557.html">Interop::ToTexts</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FieldCount~69a1dd7514.html">Interop::FieldCount</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_RenameField~56aef04eb3.html">Interop::RenameField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_RemoveField~be8ef3f26c.html">Interop::RemoveField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_ToFields~5f8e2685d7.html">Interop::ToFields</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromFields~21c1e0576b.html">Interop::FromFields</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromNumberFields~f21e78d327.html">Interop::FromNumberFields</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_FromTexts~fae13f744e.html">Interop::FromTexts</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_CloneValue~5adedaa234.html">Interop::CloneValue</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_MergeFields~ede752da23.html">Interop::MergeFields</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_KeysOf~338181f91e.html">Interop::KeysOf</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_TryGetField~987b19a565.html">Interop::TryGetField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_GetNumberField~8cddf16985.html">Interop::GetNumberField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_GetTextField~a15d8f2dbb.html">Interop::GetTextField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_GetBoolField~91f23c160a.html">Interop::GetBoolField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_SetNumberField~cee49ce76b.html">Interop::SetNumberField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_SetTextField~bebbe2a6b4.html">Interop::SetTextField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_SetBoolField~aadacdd5d7.html">Interop::SetBoolField</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_DeepEquals~2260ec3e3d.html">Interop::DeepEquals</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Interop_GetPath~0fe61b337b.html">Interop::GetPath</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NullStream::Position（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NullStream::Position</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Stream.h</code> · 第 394 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>Int64 Position() const override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>恒定返回 0：空流没有内容，读写下标也不会前进。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NullStream</code> 实例。 返回类型：<code>Int64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int64</code></li>
+<li><strong>返回说明</strong>：总是 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Stream.h&quot;
+
+using ExampleType = ASL::IO::NullStream;
+ExampleType instance{};
+instance.Position();</code></pre>
+<h2>预期结果</h2>
+<p>总是 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/alias/NullStream_Stream-Seek~802065bbdf.html">NullStream::Stream::Seek</a> <span class="badge">别名</span></li><li><a href="../../IO/method/NullStream_CanRead~f4e7d85682.html">NullStream::CanRead</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_CanWrite~26f687332d.html">NullStream::CanWrite</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_CanSeek~bc5fddfc2b.html">NullStream::CanSeek</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_Position~1c3ea912e2.html">NullStream::Position</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_SetPosition~807a42a672.html">NullStream::SetPosition</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_Length~89edc6cf30.html">NullStream::Length</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_Read~d5a3c2a6db.html">NullStream::Read</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_Write~05bacc0913.html">NullStream::Write</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_Flush~f165b399d5.html">NullStream::Flush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/NullStream_Seek~62c4c72659.html">NullStream::Seek</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

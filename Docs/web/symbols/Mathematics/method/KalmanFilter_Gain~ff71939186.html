@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KalmanFilter::Gain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>KalmanFilter::Gain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/KalmanFilter.h</code> · 第 716 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>const Matrix&lt;T&gt;&amp; Gain() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>最近一次成功更新的卡尔曼增益 K（n×m）；未融合时为空。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>KalmanFilter</code> 实例。 返回类型：<code>const Matrix&lt;T&gt;&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const Matrix&lt;T&gt;&amp;</code></li>
+<li><strong>返回说明</strong>：增益矩阵引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/KalmanFilter.h&quot;
+
+using ExampleType = ASL::Mathematics::KalmanFilter;
+ExampleType instance{};
+instance.Gain();</code></pre>
+<h2>预期结果</h2>
+<p>增益矩阵引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/KalmanFilter_KalmanFilter~01f0e87f12.html">KalmanFilter::KalmanFilter</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_KalmanFilter~598096019d.html">KalmanFilter::KalmanFilter</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_KalmanFilter~97027fda39.html">KalmanFilter::KalmanFilter</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_KalmanFilter~7ef6590a33.html">KalmanFilter::KalmanFilter</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_Predict~a8fb84acde.html">KalmanFilter::Predict</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_Predict~6713c94bdb.html">KalmanFilter::Predict</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_Update~6df834f40d.html">KalmanFilter::Update</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_Reset~94ebc6a909.html">KalmanFilter::Reset</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_SetUpdateForm~e1309110ad.html">KalmanFilter::SetUpdateForm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_UpdateForm~5ee20edf4b.html">KalmanFilter::UpdateForm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_PredictedMeasurement~9ffe1323e6.html">KalmanFilter::PredictedMeasurement</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_State~565405f3f3.html">KalmanFilter::State</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_Covariance~0911c0619e.html">KalmanFilter::Covariance</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_Innovation~58ad737533.html">KalmanFilter::Innovation</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_InnovationCovariance~a367ef2077.html">KalmanFilter::InnovationCovariance</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_Gain~ff71939186.html">KalmanFilter::Gain</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_LastUpdate~f27d4c22ba.html">KalmanFilter::LastUpdate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_StateSize~072861363e.html">KalmanFilter::StateSize</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_ObservationSize~e52df0b999.html">KalmanFilter::ObservationSize</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_ControlSize~0642e3303a.html">KalmanFilter::ControlSize</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_IsValid~a6e40adccf.html">KalmanFilter::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_PredictCount~ec11e91c87.html">KalmanFilter::PredictCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_UpdateCount~3c95186a2c.html">KalmanFilter::UpdateCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_SkipCount~c8b5e929a6.html">KalmanFilter::SkipCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/KalmanFilter_SingularCount~6584cb6bd3.html">KalmanFilter::SingularCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

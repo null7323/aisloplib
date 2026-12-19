@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecialFunctions::NormalQuantile（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SpecialFunctions::NormalQuantile</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/SpecialFunctions.h</code> · 第 241 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static Float64 NormalQuantile(Float64 probability) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>标准正态分位数 Φ⁻¹(p)（Acklam 有理近似 + Halley 精修）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::NormalQuantile(...)</code> 直接调用，无需实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>probability</code></td><td><code>Float64</code></td><td>概率 p，必须在 (0,1)。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：分位数；端点返回 ±∞，非法输入返回 NaN。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/SpecialFunctions.h&quot;
+
+ASL::Mathematics::SpecialFunctions::NormalQuantile(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>分位数；端点返回 ±∞，非法输入返回 NaN。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/SpecialFunctions_Gamma~331e12a825.html">SpecialFunctions::Gamma</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_LogGamma~09f74c1ffb.html">SpecialFunctions::LogGamma</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_Digamma~f524c7a659.html">SpecialFunctions::Digamma</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_Beta~eed4836a04.html">SpecialFunctions::Beta</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_LogBeta~32662b3380.html">SpecialFunctions::LogBeta</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_Erf~373110bf09.html">SpecialFunctions::Erf</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_Erfc~13f47e06da.html">SpecialFunctions::Erfc</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_NormalCdf~0388113542.html">SpecialFunctions::NormalCdf</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_NormalQuantile~b97d04935c.html">SpecialFunctions::NormalQuantile</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_InverseErf~f62b5ae150.html">SpecialFunctions::InverseErf</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_RegularizedLowerGammaP~9e61e84a85.html">SpecialFunctions::RegularizedLowerGammaP</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_RegularizedBetaI~d13eff4f20.html">SpecialFunctions::RegularizedBetaI</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_Softplus~3fa5a30561.html">SpecialFunctions::Softplus</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SpecialFunctions_LogSumExp~3af549348e.html">SpecialFunctions::LogSumExp</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

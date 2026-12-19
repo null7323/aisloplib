@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackAllocator::ValueType（别名）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">别名</span></nav>
+<h1><code>StackAllocator::ValueType</code> <span class="badge">别名</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/Allocator.h</code> · 第 1520 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>using ValueType = T</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>别名 <code>ValueType</code>：等价于声明中的目标类型。</p><h3>要点</h3><p>别名声明：<code>using ValueType = T</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/Allocator.h&quot;
+
+using ExampleType = ASL::Memory::ValueType;</code></pre>
+<h2>预期结果</h2>
+<p>ExampleType 成为签名中目标类型的同义别名，可用于变量声明与模板实参。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/type/StackAllocator_SavePoint~02fa6bf59b.html">StackAllocator::SavePoint</a> <span class="badge">类型</span></li><li><a href="../../Memory/alias/StackAllocator_ValueType~dc35eb8b5b.html">StackAllocator::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Memory/type/StackAllocator_Rebind~7eb006abb5.html">StackAllocator::Rebind</a> <span class="badge">类型</span></li><li><a href="../../Memory/field/StackAllocator_Capacity~bf2c5bf807.html">StackAllocator::Capacity</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/StackAllocator_PropagateOnCopyAssignment~8fc6b07724.html">StackAllocator::PropagateOnCopyAssignment</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/StackAllocator_PropagateOnMoveAssignment~54c5f7616a.html">StackAllocator::PropagateOnMoveAssignment</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/StackAllocator_PropagateOnSwap~02f16785d6.html">StackAllocator::PropagateOnSwap</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/StackAllocator_IsAlwaysEqual~db36d04a67.html">StackAllocator::IsAlwaysEqual</a> <span class="badge">字段</span></li><li><a href="../../Memory/method/StackAllocator_StackAllocator~d409a40afc.html">StackAllocator::StackAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_StackAllocator~88d6973738.html">StackAllocator::StackAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_StackAllocator~531834aa35.html">StackAllocator::StackAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_operator~dbd51121b5.html">StackAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_operator~253919809d.html">StackAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_-StackAllocator~ccc3799022.html">StackAllocator::~StackAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_Allocate~6373619b2d.html">StackAllocator::Allocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_Deallocate~a0435c239e.html">StackAllocator::Deallocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_Construct~b6e6e9e6bc.html">StackAllocator::Construct</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_Destroy~69eff4d7ac.html">StackAllocator::Destroy</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_MaxSize~d490858ab8.html">StackAllocator::MaxSize</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_GetSavePoint~4f45f35923.html">StackAllocator::GetSavePoint</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_Restore~490c913885.html">StackAllocator::Restore</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_Reset~f9aec29813.html">StackAllocator::Reset</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_UsedBytes~efc5022f76.html">StackAllocator::UsedBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_UsedElements~5a69907405.html">StackAllocator::UsedElements</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_AvailableElements~ace0139949.html">StackAllocator::AvailableElements</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_operator~e8f8f38927.html">StackAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/StackAllocator_operator~a558fc9788.html">StackAllocator::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

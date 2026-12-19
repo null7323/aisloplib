@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SipHash::Streaming（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>SipHash::Streaming</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/SipHash.h</code> · 第 122 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>class Streaming final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>SipHash-2-4 的流式版本（大输入避免一次性缓冲）。</p><h3>补充说明</h3><p>使用顺序：构造时传入密钥 → 任意次 <code>Update</code> → <code>Final</code>。 <code>Final</code> 是 const 的，可在同一状态上重复调用并得到相同结果 （内部先复制状态再终结），便于&quot;算一次摘要、同时输出到多处&quot;的场景。 只支持 2-4：长度字节与轮数参数在构造时固定，不提供 1-3 的流式入口， 以避免两套状态机并存带来的误用（例如对一个流一半用 2-4、一半用 1-3）。 若确需 1-3，用 <code>Compute13</code> 一次性计算。 对象自身不做动态分配；拷贝语义为隐式生成的按值拷贝，可用于&quot;分叉&quot; 计算（例如对同一前缀的两个不同后缀分别求值）。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/Cryptography/SipHash.h</code> 第 122 行。 成员规模：当前头文件内该作用域共收录 3 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/SipHash.h&quot;
+
+// 类型：SipHash-2-4 的流式版本（大输入避免一次性缓冲）。
+using ExampleType = ASL::Cryptography::SipHash::Streaming;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/method/SipHash_Compute24~d254c38c8d.html">SipHash::Compute24</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/SipHash_Compute13~e735666d3f.html">SipHash::Compute13</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/type/SipHash_Streaming~005c518085.html">SipHash::Streaming</a> <span class="badge">类型</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

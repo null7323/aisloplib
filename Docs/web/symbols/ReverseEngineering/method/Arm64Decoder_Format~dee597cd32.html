@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm64Decoder::Format（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ReverseEngineering.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ReverseEngineering.html">ReverseEngineering</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Arm64Decoder::Format</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ReverseEngineering/Arm64Decoder.h</code> · 第 481 行 · 命名空间 <code>ASL::ReverseEngineering</code></p>
+<h2>签名</h2>
+<pre><code>static String Format(const Arm64Instruction&amp; instruction)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把指令格式化成可读文本（用于调试与测试对齐）。</p><h3>补充说明</h3><p>只用于人工核对与测试输出，**不追求与任何汇编器逐字一致**。 特别是位移量一律按十进制打印（除 ADRP 用十六进制页偏移）， 因为这里的目标是「人能读懂」，而不是「能再汇编回去」。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Format(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>instruction</code></td><td><code>const Arm64Instruction&amp;</code></td><td>已解码的指令。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：形如 <code>&quot;add x0, x1, #4&quot;</code> 的文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ReverseEngineering/Arm64Decoder.h&quot;
+
+ASL::ReverseEngineering::Arm64Decoder::Format({});</code></pre>
+<h2>预期结果</h2>
+<p>形如 <code>&quot;add x0, x1, #4&quot;</code> 的文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ReverseEngineering/field/Arm64Decoder_kInstructionSize~ac7ed7754d.html">Arm64Decoder::kInstructionSize</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_Arm64Decoder~ade9563ce7.html">Arm64Decoder::Arm64Decoder</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_Decode~68eb2d05fc.html">Arm64Decoder::Decode</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_Format~dee597cd32.html">Arm64Decoder::Format</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_ConditionName~bcc71220af.html">Arm64Decoder::ConditionName</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_IsBlockTerminator~e4baa5f3f2.html">Arm64Decoder::IsBlockTerminator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SetIntOption（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SetIntOption</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/SocketPlatform.h</code> · 第 402 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>inline SocketError SetIntOption(NativeSocket handle, Int32 level, Int32 option, Int32 value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置整型套接字选项</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 `<code> 实例。 返回类型：</code>SocketError`。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>handle</code></td><td><code>NativeSocket</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>level</code></td><td><code>Int32</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>option</code></td><td><code>Int32</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>value</code></td><td><code>Int32</code></td><td>要写入、比较或匹配的值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SocketError</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/SocketPlatform.h&quot;
+
+ASL::Network::SetIntOption(NativeSocket{}, 1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/method/FromWide~a7b2d6acee.html">FromWide</a> <span class="badge">方法</span></li><li><a href="../../Network/method/FromWide~dbc15fef83.html">FromWide</a> <span class="badge">方法</span></li><li><a href="../../Network/method/FormatWin32Error~bcf5bfe19c.html">FormatWin32Error</a> <span class="badge">方法</span></li><li><a href="../../Network/method/AddressFromSockaddr~af141d6a2d.html">AddressFromSockaddr</a> <span class="badge">方法</span></li><li><a href="../../Network/method/MacText~4d2f6fba84.html">MacText</a> <span class="badge">方法</span></li><li><a href="../../Network/method/LowerAscii~851efb9055.html">LowerAscii</a> <span class="badge">方法</span></li><li><a href="../../Network/method/ContainsIgnoreCase~a278090363.html">ContainsIgnoreCase</a> <span class="badge">方法</span></li><li><a href="../../Network/method/EnumerateRaw~4b97816913.html">EnumerateRaw</a> <span class="badge">方法</span></li><li><a href="../../Network/type/AdapterAddress~4915f943f2.html">AdapterAddress</a> <span class="badge">类型</span></li><li><a href="../../Network/type/AdapterInfo~3a869e4cfc.html">AdapterInfo</a> <span class="badge">类型</span></li><li><a href="../../Network/type/AdapterEnumerator~798ad7bd48.html">AdapterEnumerator</a> <span class="badge">类型</span></li><li><a href="../../Network/type/AdapterStatistics~2d1e091336.html">AdapterStatistics</a> <span class="badge">类型</span></li><li><a href="../../Network/type/AdapterStatsReader~6107c9c1b6.html">AdapterStatsReader</a> <span class="badge">类型</span></li><li><a href="../../Network/type/NetworkEnvironment~65adf3c2f7.html">NetworkEnvironment</a> <span class="badge">类型</span></li><li><a href="../../Network/method/ToText~b39812941b.html">ToText</a> <span class="badge">方法</span></li><li><a href="../../Network/method/ToText~e82ead7c58.html">ToText</a> <span class="badge">方法</span></li><li><a href="../../Network/type/Dns~fa5634fafa.html">Dns</a> <span class="badge">类型</span></li><li><a href="../../Network/type/DnsRecordType~077922dc10.html">DnsRecordType</a> <span class="badge">类型</span></li><li><a href="../../Network/enumvalue/A~45cf5c3f2d.html">A</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Ns~4da0552348.html">Ns</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/CName~3222fee3f7.html">CName</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Soa~afb2e8aaec.html">Soa</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Ptr~aeb72779f9.html">Ptr</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Mx~160e73e1f2.html">Mx</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Txt~10ec0835df.html">Txt</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Aaaa~7fe3c1a971.html">Aaaa</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Srv~e54b97efb3.html">Srv</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Caa~5d8627a9d6.html">Caa</a> <span class="badge">枚举值</span></li><li><a href="../../Network/type/DnsResponseCode~2e32ae5bd6.html">DnsResponseCode</a> <span class="badge">类型</span></li><li><a href="../../Network/enumvalue/NoError~5687446310.html">NoError</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/FormatError~87cc77bb29.html">FormatError</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/ServerFailure~c391de77f9.html">ServerFailure</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/NameError~ed3fed6cd0.html">NameError</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/NotImplemented~6da57d9e30.html">NotImplemented</a> <span class="badge">枚举值</span></li><li><a href="../../Network/enumvalue/Refused~67c5c8373a.html">Refused</a> <span class="badge">枚举值</span></li><li><a href="../../Network/type/DnsQuestion~44975f05f6.html">DnsQuestion</a> <span class="badge">类型</span></li><li><a href="../../Network/type/DnsResourceRecord~31abc80dca.html">DnsResourceRecord</a> <span class="badge">类型</span></li><li><a href="../../Network/type/DnsMessage~2ad7cf05c0.html">DnsMessage</a> <span class="badge">类型</span></li><li><a href="../../Network/type/DnsClient~d3b3e49b37.html">DnsClient</a> <span class="badge">类型</span></li><li><a href="../../Network/method/TryQueryTcp~6eeda17ac8.html">TryQueryTcp</a> <span class="badge">方法</span></li><li class="muted">… 另有 59 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

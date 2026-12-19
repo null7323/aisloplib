@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SequenceSegment::Append（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Buffers.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Buffers.html">Buffers</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SequenceSegment::Append</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Buffers/Sequence.h</code> · 第 1453 行 · 命名空间 <code>ASL::Buffers</code></p>
+<h2>签名</h2>
+<pre><code>bool Append(Collections::Span&lt;const T&gt; data)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>追加一段数据；放不下返回 false</p><h3>补充说明</h3><p>只追加不覆盖，用 <code>memcpy</code> 搬 <code>data.Count()</code> 个元素；追加后同步更新 <code>Memory()</code> 视图。 需要继续追加更多数据时应换新段并用 <code>ChainTo</code> 串起来。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SequenceSegment</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>Collections::Span&lt;const T&gt;</code></td><td>要追加的元素，允许为空（空追加直接返回 true）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：容量足够并写入成功返回 true；剩余空间不足时返回 false，且既有内容不变（不做部分写入）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Buffers/Sequence.h&quot;
+
+using ExampleType = ASL::Buffers::SequenceSegment;
+ExampleType instance{};
+instance.Append({});</code></pre>
+<h2>预期结果</h2>
+<p>容量足够并写入成功返回 true；剩余空间不足时返回 false，且既有内容不变（不做部分写入）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Buffers/method/SequenceSegment_SequenceSegment~60d150c049.html">SequenceSegment::SequenceSegment</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceSegment_Capacity~b6eb708bb3.html">SequenceSegment::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceSegment_Used~987315e0e0.html">SequenceSegment::Used</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceSegment_Append~d52cc6a1ad.html">SequenceSegment::Append</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceSegment_ChainTo~dd0c64629e.html">SequenceSegment::ChainTo</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zlib::Compress（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Zlib::Compress</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/Deflate.h</code> · 第 2561 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>static bool Compress(const UInt8* input, SizeType size, Collections::List&lt;UInt8&gt;&amp; out, DeflateLevel level, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>压缩为 zlib 流。</p><h3>补充说明</h3><p>头部第二字节按 RFC 1950 §2.2 选择：Store/Fast 用 0x01（FLEVEL=0，最快）、 Default 用 0x9C（FLEVEL=2）、Best 用 0xDA（FLEVEL=3）。三者都满足 (0x78*256 + FLG) % 31 == 0 的 FCHECK 约定，因此任意解压器都能直接接受。 FLEVEL 只是给解压端的性能提示，不参与解码决策。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Compress(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>const UInt8*</code></td><td>输入数据； 为 0 时可为 nullptr。</td></tr><tr><td><code>size</code></td><td><code>SizeType</code></td><td>字节数。</td></tr><tr><td><code>out</code></td><td><code>Collections::List&lt;UInt8&gt;&amp;</code></td><td>输出容器；成功时被覆写为完整 zlib 流。</td></tr><tr><td><code>level</code></td><td><code>DeflateLevel</code></td><td>压缩等级，决定 <code>FLEVEL</code> 提示位与 DEFLATE 块类型。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：压缩成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/Deflate.h&quot;
+
+// 准备 out（类型 Collections::List&lt;UInt8&gt;&amp;）
+ASL::String error{};
+ASL::Compression::Zlib::Compress(1, 1, out, DeflateLevel{}, error);</code></pre>
+<h2>预期结果</h2>
+<p>压缩成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/method/Zlib_Compress~cc82bf10b7.html">Zlib::Compress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_Compress~91d8279fc7.html">Zlib::Compress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_CompressWithDictionary~7e8e566201.html">Zlib::CompressWithDictionary</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_DecompressWithDictionary~9951083678.html">Zlib::DecompressWithDictionary</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_Decompress~731874cff6.html">Zlib::Decompress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_ValidateHeader~5b5c5fc11e.html">Zlib::ValidateHeader</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XmlValueCodec::Decode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Xml.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Xml.html">Xml</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>XmlValueCodec::Decode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Xml/Serialization/XmlSerializer.h</code> · 第 517 行 · 命名空间 <code>ASL::Xml::Serialization</code></p>
+<h2>签名</h2>
+<pre><code>static bool Decode(const String&amp; text, T&amp; value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Decode</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Decode(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>输入文本（UTF-8 编码）。</td></tr><tr><td><code>value</code></td><td><code>T&amp;</code></td><td>要写入、比较或匹配的值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Xml/Serialization/XmlSerializer.h&quot;
+
+// 准备 value（类型 T&amp;）
+ASL::Xml::Serialization::XmlValueCodec::Decode(ASL::String(&quot;value&quot;), value);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Xml/method/XmlValueCodec_Encode~2723540343.html">XmlValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Decode~5d253917d6.html">XmlValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Encode~643383f808.html">XmlValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Decode~adefa1e8e2.html">XmlValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Encode~4eb342c028.html">XmlValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Decode~05b1799ab9.html">XmlValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Encode~dde94914c5.html">XmlValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Decode~26db6a5a2c.html">XmlValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Encode~013e27bb16.html">XmlValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Decode~e21039c3a7.html">XmlValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Encode~9eeb923f19.html">XmlValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Decode~9ebb84a0e2.html">XmlValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_WriteElement~89b05f7a8c.html">XmlValueCodec::WriteElement</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_ReadElement~17bc8ea238.html">XmlValueCodec::ReadElement</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Encode~01976ff7f4.html">XmlValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_Decode~ae78976d8a.html">XmlValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_WriteElement~1e284762a2.html">XmlValueCodec::WriteElement</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlValueCodec_ReadElement~a18609f498.html">XmlValueCodec::ReadElement</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

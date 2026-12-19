@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aes::DecryptCbc（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Aes::DecryptCbc</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Symmetric.h</code> · 第 673 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>Collections::List&lt;Byte&gt; DecryptCbc(const void* input, SizeType length, const Byte iv[16]) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>CBC 解密（自动去掉 PKCS#7 填充）</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Aes</code> 实例。 返回类型：<code>Collections::List&lt;Byte&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>const void*</code></td><td>参数 input 的含义与约束见语义说明。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>参数 length 的含义与约束见语义说明。</td></tr><tr><td><code>iv</code></td><td><code>const Byte</code></td><td>参数 iv 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;Byte&gt;</code></li>
+<li><strong>返回说明</strong>：返回 <code>Collections::List&lt;Byte&gt;</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Symmetric.h&quot;
+
+using ExampleType = ASL::Cryptography::Aes;
+ExampleType instance{};
+instance.DecryptCbc(nullptr, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回按语义计算得到的数值结果；非法输入时按接口约定返回回退值或错误码。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/field/Aes_BlockSize~29b92c117d.html">Aes::BlockSize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/method/Aes_Aes~d920a6ed17.html">Aes::Aes</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_SetKey~b3ee0138af.html">Aes::SetKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/alias/Aes_Vector128~e223a4d979.html">Aes::Vector128</a> <span class="badge">别名</span></li><li><a href="../../Cryptography/alias/Aes_Vector128~281412df61.html">Aes::Vector128</a> <span class="badge">别名</span></li><li><a href="../../Cryptography/method/Aes_LoadBlock~45dad65c49.html">Aes::LoadBlock</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_StoreBlock~47e62034d6.html">Aes::StoreBlock</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_XorBlock~b30a20d26f.html">Aes::XorBlock</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_AesRound~636eb72b5c.html">Aes::AesRound</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_AesLastRound~f41147eadc.html">Aes::AesLastRound</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_AesInverseRound~1de5b834b4.html">Aes::AesInverseRound</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_AesInverseLastRound~b5f9f2f397.html">Aes::AesInverseLastRound</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_InverseMixColumns~7dd2188ba6.html">Aes::InverseMixColumns</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_LoadRoundKey~3eeb5251bb.html">Aes::LoadRoundKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_EncryptBlockHardware~cfc99fe3a5.html">Aes::EncryptBlockHardware</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_DecryptBlockHardware~76035ccdf4.html">Aes::DecryptBlockHardware</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_EncryptBlock~24df646778.html">Aes::EncryptBlock</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_DecryptBlock~a0f059137b.html">Aes::DecryptBlock</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_KeyLength~85e128e3a5.html">Aes::KeyLength</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_PadPkcs7~4e1d2988a8.html">Aes::PadPkcs7</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_UnpadPkcs7~fda6033bea.html">Aes::UnpadPkcs7</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_EncryptEcb~1bd403cd6a.html">Aes::EncryptEcb</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_DecryptEcb~2ce8950017.html">Aes::DecryptEcb</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_EncryptCbc~a5919daacf.html">Aes::EncryptCbc</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_DecryptCbc~c7b8b53122.html">Aes::DecryptCbc</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_EncryptCtr~0d9e650de9.html">Aes::EncryptCtr</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Aes_DecryptCtr~41d5027f14.html">Aes::DecryptCtr</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

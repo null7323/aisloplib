@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileSystemInfo::IsDirectory（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileSystemInfo::IsDirectory</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/FileSystemInfo.h</code> · 第 136 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>virtual bool IsDirectory() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断 <code>IsDirectory</code> 描述的条件是否成立。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileSystemInfo</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/FileSystemInfo.h&quot;
+
+using ExampleType = ASL::IO::FileSystemInfo;
+ExampleType instance{};
+instance.IsDirectory();</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/FileSystemInfo_-FileSystemInfo~6fcb8ecc56.html">FileSystemInfo::~FileSystemInfo</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_FileSystemInfo~e658211475.html">FileSystemInfo::FileSystemInfo</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_operator~7e2b887c04.html">FileSystemInfo::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_FileSystemInfo~602a65d8f5.html">FileSystemInfo::FileSystemInfo</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_operator~2cf9c3cbda.html">FileSystemInfo::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_FullName~1d6ff24207.html">FileSystemInfo::FullName</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_Name~f5e7f012a7.html">FileSystemInfo::Name</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_Extension~8474b1353b.html">FileSystemInfo::Extension</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_IsDirectory~f347b6f20a.html">FileSystemInfo::IsDirectory</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_Exists~cd1ea4b7da.html">FileSystemInfo::Exists</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_Length~c414ffac30.html">FileSystemInfo::Length</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_CreationTimeUtc~21c3c33f00.html">FileSystemInfo::CreationTimeUtc</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_LastWriteTimeUtc~299d7f7f1f.html">FileSystemInfo::LastWriteTimeUtc</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_Attributes~c77d7c63d4.html">FileSystemInfo::Attributes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_Delete~438a498e13.html">FileSystemInfo::Delete</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemInfo_Refresh~73f9941968.html">FileSystemInfo::Refresh</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NtpPacket::ReferenceId（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>NtpPacket::ReferenceId</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Net/NtpPacket.h</code> · 第 72 行 · 命名空间 <code>ASL::Net</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 ReferenceId</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>参考标识（stratum 0/1 为四字符码，否则为 IPv4）。</p><h3>要点</h3><p>字段类型：<code>UInt32 ReferenceId</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/NtpPacket.h&quot;
+
+using ExampleType = ASL::Net::NtpPacket;
+ExampleType value{};
+auto field = value.ReferenceId;  // 字段类型：UInt32 ReferenceId</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/field/NtpPacket_Size~2bdcea245d.html">NtpPacket::Size</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_UnixEpochOffset~0cd322adbe.html">NtpPacket::UnixEpochOffset</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_LeapIndicator~496a19077a.html">NtpPacket::LeapIndicator</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_Version~d8f6ee89b1.html">NtpPacket::Version</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_Mode~97286d27e6.html">NtpPacket::Mode</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_Stratum~83d41d98de.html">NtpPacket::Stratum</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_Poll~fed81c3b03.html">NtpPacket::Poll</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_Precision~ca04b88f2a.html">NtpPacket::Precision</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_RootDelayRaw~6c58af27a8.html">NtpPacket::RootDelayRaw</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_RootDispersionRaw~5128fab643.html">NtpPacket::RootDispersionRaw</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_ReferenceId~469b1ca46a.html">NtpPacket::ReferenceId</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_ReferenceTime~a8a09a5e28.html">NtpPacket::ReferenceTime</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_OriginTime~56170cac17.html">NtpPacket::OriginTime</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_ReceiveTime~5a5400faf7.html">NtpPacket::ReceiveTime</a> <span class="badge">字段</span></li><li><a href="../../Net/field/NtpPacket_TransmitTime~e94d89c761.html">NtpPacket::TransmitTime</a> <span class="badge">字段</span></li><li><a href="../../Net/method/NtpPacket_RootDelaySeconds~e02edea4bd.html">NtpPacket::RootDelaySeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_SetRootDelaySeconds~22b1c2eb54.html">NtpPacket::SetRootDelaySeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_RootDispersionSeconds~917ac384a2.html">NtpPacket::RootDispersionSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_SetRootDispersionSeconds~bc96a37ec6.html">NtpPacket::SetRootDispersionSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_Parse~2c41654e88.html">NtpPacket::Parse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_Write~903aeaff15.html">NtpPacket::Write</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_ToUnixSeconds~54061cf6a6.html">NtpPacket::ToUnixSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_FromUnixSeconds~ce1c614011.html">NtpPacket::FromUnixSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/NtpPacket_FromUnixTime~669df4cb06.html">NtpPacket::FromUnixTime</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

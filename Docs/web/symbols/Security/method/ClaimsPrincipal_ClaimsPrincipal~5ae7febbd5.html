@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimsPrincipal::ClaimsPrincipal（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Security.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Security.html">Security</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ClaimsPrincipal::ClaimsPrincipal</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Security/Claims.h</code> · 第 301 行 · 命名空间 <code>ASL::Security::Claims</code></p>
+<h2>签名</h2>
+<pre><code>explicit ClaimsPrincipal(Collections::List&lt;ClaimsIdentity&gt; identities) : identities(std::move(identities))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>ClaimsPrincipal</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ClaimsPrincipal</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>identities</code></td><td><code>Collections::List&lt;ClaimsIdentity&gt;</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Security/Claims.h&quot;
+
+ASL::Security::Claims::ClaimsPrincipal instance({});</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Security/method/ClaimsPrincipal_ClaimsPrincipal~5623bea44a.html">ClaimsPrincipal::ClaimsPrincipal</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_ClaimsPrincipal~5ae7febbd5.html">ClaimsPrincipal::ClaimsPrincipal</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_ClaimsPrincipal~32912c1283.html">ClaimsPrincipal::ClaimsPrincipal</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_Identity~d0053365c2.html">ClaimsPrincipal::Identity</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_IsInRole~184de1c9ea.html">ClaimsPrincipal::IsInRole</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_Identities~143bd514f8.html">ClaimsPrincipal::Identities</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_FindAll~f5548f2071.html">ClaimsPrincipal::FindAll</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_FindFirst~3ba4a44a6f.html">ClaimsPrincipal::FindFirst</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_HasClaim~0a95e96bf0.html">ClaimsPrincipal::HasClaim</a> <span class="badge">方法</span></li><li><a href="../../Security/method/ClaimsPrincipal_AddIdentity~0909b4dbff.html">ClaimsPrincipal::AddIdentity</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

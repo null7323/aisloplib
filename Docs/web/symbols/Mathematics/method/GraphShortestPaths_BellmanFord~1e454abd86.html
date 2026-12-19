@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphShortestPaths::BellmanFord（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GraphShortestPaths::BellmanFord</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/GraphShortestPaths.h</code> · 第 131 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static PathTreeResult&lt;T&gt; BellmanFord( SizeType vertexCount, const Collections::List&lt;WeightedEdge&lt;T&gt;&gt;&amp; edges, SizeType source)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Bellman-Ford 单源最短路（允许负权）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BellmanFord(...)</code> 直接调用，无需实例。 返回类型：<code>PathTreeResult&lt;T&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>vertexCount</code></td><td><code>SizeType</code></td><td>顶点数。</td></tr><tr><td><code>edges</code></td><td><code>const Collections::List&lt;WeightedEdge&lt;T&gt;&gt;&amp;</code></td><td>有向边。</td></tr><tr><td><code>source</code></td><td><code>SizeType</code></td><td>源点。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>PathTreeResult&lt;T&gt;</code></li>
+<li><strong>返回说明</strong>：距离、前驱与负环标志。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/GraphShortestPaths.h&quot;
+
+ASL::Mathematics::GraphShortestPaths::BellmanFord(1, {}, 1);</code></pre>
+<h2>预期结果</h2>
+<p>距离、前驱与负环标志。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/GraphShortestPaths_BellmanFord~1e454abd86.html">GraphShortestPaths::BellmanFord</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GraphShortestPaths_FloydWarshall~09b9b27ef6.html">GraphShortestPaths::FloydWarshall</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GraphShortestPaths_AStar~901a987e71.html">GraphShortestPaths::AStar</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

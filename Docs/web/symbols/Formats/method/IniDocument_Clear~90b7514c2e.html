@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IniDocument::Clear（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IniDocument::Clear</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/Ini.h</code> · 第 495 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>void Clear() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空所有节与键。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IniDocument</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/Ini.h&quot;
+
+using ExampleType = ASL::Formats::IniDocument;
+ExampleType instance{};
+instance.Clear();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/IniDocument_IniDocument~086ae785ad.html">IniDocument::IniDocument</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Parse~65e294e51b.html">IniDocument::Parse</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Serialize~345ae06c96.html">IniDocument::Serialize</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_HasSection~3d44e3d467.html">IniDocument::HasSection</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_SectionCount~827dbfd43a.html">IniDocument::SectionCount</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_SectionName~776e88e2fd.html">IniDocument::SectionName</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_ContainsKey~150c1ef87b.html">IniDocument::ContainsKey</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_GetString~c9f588da9d.html">IniDocument::GetString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_GetBool~7171d841c9.html">IniDocument::GetBool</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_GetInt32~2db8b60025.html">IniDocument::GetInt32</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_GetDouble~a95f0d4333.html">IniDocument::GetDouble</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_SetValue~0b607db0e6.html">IniDocument::SetValue</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_RemoveKey~aa00f40c22.html">IniDocument::RemoveKey</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_RemoveSection~6dc6f7f3c5.html">IniDocument::RemoveSection</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Clear~90b7514c2e.html">IniDocument::Clear</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_IniDocument~d9e982fc13.html">IniDocument::IniDocument</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Parse~c6bac4c38a.html">IniDocument::Parse</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_TryGet~5eacf5b7d8.html">IniDocument::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Get~7a3f6c3bf6.html">IniDocument::Get</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Set~50de2b30cd.html">IniDocument::Set</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Remove~7970b7fbf6.html">IniDocument::Remove</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_SectionNames~359a364780.html">IniDocument::SectionNames</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Keys~4ffacbe78e.html">IniDocument::Keys</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_ToString~586beca22c.html">IniDocument::ToString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_SectionCount~620685b91c.html">IniDocument::SectionCount</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/IniDocument_Clear~5c15c25acf.html">IniDocument::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

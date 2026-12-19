@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newton（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Newton</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Numerical.h</code> · 第 582 行 · 命名空间 <code>ASL::Mathematics::Numerical</code></p>
+<h2>签名</h2>
+<pre><code>T Newton(TFunction&amp;&amp; function, TDerivative&amp;&amp; derivative, T initial, T tolerance = T(1e-12), SizeType maxIterations = 100)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Newton 迭代求根（需要导数）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 `<code> 实例。 返回类型：</code>T`。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>function</code></td><td><code>TFunction&amp;&amp;</code></td><td>目标函数。</td></tr><tr><td><code>derivative</code></td><td><code>TDerivative&amp;&amp;</code></td><td>导函数。</td></tr><tr><td><code>initial</code></td><td><code>T</code></td><td>初始猜测。</td></tr><tr><td><code>tolerance</code></td><td><code>T</code></td><td>收敛容限（|x_{n+1} − x_n|）。（默认 <code>T(1e-12)</code>）</td></tr><tr><td><code>maxIterations</code></td><td><code>SizeType</code></td><td>最大迭代次数。（默认 <code>100</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>T</code></li>
+<li><strong>返回说明</strong>：根。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Numerical.h&quot;
+
+// 准备 function（类型 TFunction&amp;&amp;）
+// 准备 derivative（类型 TDerivative&amp;&amp;）
+ASL::Mathematics::Numerical::Newton(function, derivative, T{}, T{});</code></pre>
+<h2>预期结果</h2>
+<p>根。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/type/ReverseTape~7573ed44e0.html">ReverseTape</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/ReverseVar~225685c9ea.html">ReverseVar</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/operator~f40a220a79.html">operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/operator~0d5164cdf5.html">operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/operator~a126db3c28.html">operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/operator~e5d19ec764.html">operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/sin~8155a1b736.html">sin</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/cos~8101b1a5e9.html">cos</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/exp~e2e018b136.html">exp</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/log~5daab91d0e.html">log</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/sqrt~32acd7f029.html">sqrt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/type/BerlekampMassey~546f7145c4.html">BerlekampMassey</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/field/DefaultFloatPrecision~b8fe34f52f.html">DefaultFloatPrecision</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/type/BigFloat~73fc8686b7.html">BigFloat</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/FixedBigFloat~81356562ca.html">FixedBigFloat</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/alias/Float128~89d2341e52.html">Float128</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/Float256~8188a44c09.html">Float256</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/Float512~9b3cb5d38f.html">Float512</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/type/BigInt~e6e19ee1fb.html">BigInt</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/FixedBigInt~235492faf9.html">FixedBigInt</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/alias/Int128Fixed~fcccc38034.html">Int128Fixed</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/Int256Fixed~2253f41b5b.html">Int256Fixed</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/Int512Fixed~9128b518b7.html">Int512Fixed</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/BigInteger~8e81609f98.html">BigInteger</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/type/Hash~01da2536ad.html">Hash</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/alias/Limb~e451790a19.html">Limb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/DoubleLimb~5b836c8238.html">DoubleLimb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/field/LimbBits~346e22c7fb.html">LimbBits</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/alias/Limb~7f44f8643e.html">Limb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/DoubleLimb~3337300381.html">DoubleLimb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/field/LimbBits~82d5eff84a.html">LimbBits</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/method/sizeof~183c6ed03e.html">sizeof</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/alias/LimbList~fa6238c38d.html">LimbList</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/LimbSpan~befa523444.html">LimbSpan</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/field/DecimalChunkBase~4b6b7d2b76.html">DecimalChunkBase</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/DecimalChunkDigits~15bf750217.html">DecimalChunkDigits</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/type/LimbMath~6b56bb772f.html">LimbMath</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/BigIntCore~5d077ce72e.html">BigIntCore</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/BvpPoint~c441094e5f.html">BvpPoint</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/BvpSolution~a32038d2d6.html">BvpSolution</a> <span class="badge">类型</span></li><li class="muted">… 另有 730 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NativeUIntHandle::NativeUIntHandle（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NativeUIntHandle::NativeUIntHandle</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/NativeHandle.h</code> · 第 232 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>explicit NativeUIntHandle(UIntPtr value) noexcept : value_(reinterpret_cast&lt;NativeUnsignedInteger&gt;(value))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造 <code>NativeUIntHandle</code>：按参数初始化实例。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NativeUIntHandle</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>UIntPtr</code></td><td>输入参数 <code>value</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/NativeHandle.h&quot;
+
+ASL::NativeUIntHandle instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/method/NativeUIntHandle_NativeUIntHandle~d29ec59e49.html">NativeUIntHandle::NativeUIntHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_NativeUIntHandle~499ecc6cb7.html">NativeUIntHandle::NativeUIntHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_NativeUIntHandle~9cddc32af7.html">NativeUIntHandle::NativeUIntHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_NativeUIntHandle~51c7b577c4.html">NativeUIntHandle::NativeUIntHandle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_UIntPtr~00f070c8fb.html">NativeUIntHandle::UIntPtr</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_ToPointer~35b04d2808.html">NativeUIntHandle::ToPointer</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_ToUInt64~4def112d93.html">NativeUIntHandle::ToUInt64</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_IsZero~2487dc092d.html">NativeUIntHandle::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_bool~5c212324c0.html">NativeUIntHandle::bool</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Zero~b3713f366c.html">NativeUIntHandle::Zero</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Size~acb20acde8.html">NativeUIntHandle::Size</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Add~a4435c8b24.html">NativeUIntHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Add~72ef8bc63e.html">NativeUIntHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Add~75af73554e.html">NativeUIntHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Subtract~cbe1f3be03.html">NativeUIntHandle::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Subtract~e8b1be11f5.html">NativeUIntHandle::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Add~ad19d50899.html">NativeUIntHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Add~438e2606e2.html">NativeUIntHandle::Add</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Subtract~a435e9c0ac.html">NativeUIntHandle::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_ToUInt64~1c863a3c04.html">NativeUIntHandle::ToUInt64</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_ToUIntPtr~3e3a150e18.html">NativeUIntHandle::ToUIntPtr</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_Compare~8447f7c7e8.html">NativeUIntHandle::Compare</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_GetHashCode~beb6f970f9.html">NativeUIntHandle::GetHashCode</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_operator~fb08f99da1.html">NativeUIntHandle::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/NativeUIntHandle_operator~dbd4fc152d.html">NativeUIntHandle::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

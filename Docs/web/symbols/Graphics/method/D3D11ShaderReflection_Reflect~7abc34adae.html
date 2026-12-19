@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D11ShaderReflection::Reflect（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D11ShaderReflection::Reflect</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D11/D3D11Advanced.h</code> · 第 681 行 · 命名空间 <code>ASL::Graphics::Direct3D11</code></p>
+<h2>签名</h2>
+<pre><code>static bool Reflect(const void* bytecode, SizeType size, D3D11ShaderReflection&amp; out, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对已编译的着色器字节码做反射。</p><h3>补充说明</h3><p>只接受 D3D11 着色器（vs_5_0/gs_5_0/ps_5_0 等）；D3D9 字节码或非着色器 blob 会让 D3DReflect 返回 E_INVALIDARG，这里翻译成 false + 文本。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Reflect(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>bytecode</code></td><td><code>const void*</code></td><td>D3DCompile 产物或等价签名的字节码首地址。</td></tr><tr><td><code>size</code></td><td><code>SizeType</code></td><td>字节码长度。</td></tr><tr><td><code>out</code></td><td><code>D3D11ShaderReflection&amp;</code></td><td>输出：反射结果（失败时被清空）。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>输出：失败原因。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：反射成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D11/D3D11Advanced.h&quot;
+
+ASL::D3D11ShaderReflection out{};
+ASL::String error{};
+ASL::Graphics::Direct3D11::D3D11ShaderReflection::Reflect(nullptr, 1, out, error);</code></pre>
+<h2>预期结果</h2>
+<p>反射成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D11ShaderReflection_Reflect~7abc34adae.html">D3D11ShaderReflection::Reflect</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_ConstantBuffers~d429a86d4f.html">D3D11ShaderReflection::ConstantBuffers</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_BoundResources~8b6d38f94e.html">D3D11ShaderReflection::BoundResources</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_InputParameters~0e09009f00.html">D3D11ShaderReflection::InputParameters</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_InputSlotCount~c13099f1d6.html">D3D11ShaderReflection::InputSlotCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_InputFormat~4234cc5421.html">D3D11ShaderReflection::InputFormat</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_ToText~182b67cb43.html">D3D11ShaderReflection::ToText</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_IsValid~c2f4c4318e.html">D3D11ShaderReflection::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11ShaderReflection_Reset~a3f41761a1.html">D3D11ShaderReflection::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HttpContent::TryGetBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HttpContent::TryGetBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/HttpClient.h</code> · 第 421 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>virtual bool TryGetBytes(Collections::List&lt;Byte&gt;&amp; output) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>尝试完成 <code>TryGetBytes</code> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HttpContent</code> 实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>Collections::List&lt;Byte&gt;&amp;</code></td><td>输出缓冲；成功时被写入结果。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/HttpClient.h&quot;
+
+// 准备 output（类型 Collections::List&lt;Byte&gt;&amp;）
+using ExampleType = ASL::Net::Http::HttpContent;
+ExampleType instance{};
+instance.TryGetBytes(output);</code></pre>
+<h2>预期结果</h2>
+<p>成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/HttpContent_-HttpContent~90d3baff79.html">HttpContent::~HttpContent</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpContent_TryGetBytes~c452c41ea5.html">HttpContent::TryGetBytes</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpContent_TryGetSpan~a1c5c4ddfa.html">HttpContent::TryGetSpan</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpContent_Headers~80350fcaf0.html">HttpContent::Headers</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpContent_Headers~9a80035e11.html">HttpContent::Headers</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpContent_ReadAsString~96954fee5e.html">HttpContent::ReadAsString</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpContent_ContentLength~0634b9f3a6.html">HttpContent::ContentLength</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

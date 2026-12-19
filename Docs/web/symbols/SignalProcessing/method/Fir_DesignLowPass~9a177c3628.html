@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fir::DesignLowPass（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-SignalProcessing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-SignalProcessing.html">SignalProcessing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Fir::DesignLowPass</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/SignalProcessing/Filters.h</code> · 第 192 行 · 命名空间 <code>ASL::SignalProcessing</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;Float64&gt; DesignLowPass( SizeType taps, Float64 normalizedCutoff, WindowType window = WindowType::Hamming, Float64 parameter = 0.0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>理想低通的加窗脉冲响应。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::DesignLowPass(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;Float64&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>taps</code></td><td><code>SizeType</code></td><td>抽头数（奇数时群延迟为整数）。</td></tr><tr><td><code>normalizedCutoff</code></td><td><code>Float64</code></td><td>归一化截止频率，取值 (0, 0.5)。</td></tr><tr><td><code>window</code></td><td><code>WindowType</code></td><td>窗类型。（默认 <code>WindowType::Hamming</code>）</td></tr><tr><td><code>parameter</code></td><td><code>Float64</code></td><td>Kaiser 的 beta 或 Gaussian 的 sigma 比例。（默认 <code>0.0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;Float64&gt;</code></li>
+<li><strong>返回说明</strong>：FIR 系数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/SignalProcessing/Filters.h&quot;
+
+ASL::SignalProcessing::Fir::DesignLowPass(1, 1.0, WindowType{});</code></pre>
+<h2>预期结果</h2>
+<p>FIR 系数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../SignalProcessing/method/Fir_Fir~31b1dfc1e5.html">Fir::Fir</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Fir_DesignLowPass~9a177c3628.html">Fir::DesignLowPass</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Fir_DesignHighPass~a61840c2d8.html">Fir::DesignHighPass</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Fir_DesignBandPass~6d5c50521f.html">Fir::DesignBandPass</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Fir_DesignBandStop~b16e701f08.html">Fir::DesignBandStop</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Fir_Apply~cf4a1c63ce.html">Fir::Apply</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

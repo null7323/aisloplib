@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamingToolCalls（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Agent.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Agent.html">Agent</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>StreamingToolCalls</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Agent/StreamingToolCalls.h</code> · 第 63 行 · 命名空间 <code>ASL::Agent</code></p>
+<h2>签名</h2>
+<pre><code>class StreamingToolCalls final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>流式 tool_calls 片段累积器：把 OpenAI SSE delta 里的分片按 index 聚合， 产出与非流式响应同形的 JSON。所有操作不抛异常；畸形输入安全忽略。</p><h3>补充说明</h3><p>类本身不做 SSE 分帧与 JSON 解析（由 SseEventStream 与 JsonValue::TryParse 负责）；Feed 接收的已经是解析好的完整 SSE data 对象。线程安全由调用方保证。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/Agent/StreamingToolCalls.h</code> 第 63 行。 成员规模：当前头文件内该作用域共收录 47 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Agent/StreamingToolCalls.h&quot;
+
+// 类型：流式 tool_calls 片段累积器：把 OpenAI SSE delta 里的分片按 index 聚合， 产出与非流式响应同形的 JSON。所有操作不抛异常；畸形输入安全忽略。
+using ExampleType = ASL::Agent::StreamingToolCalls;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Agent/type/AgentClient~321fe724dc.html">AgentClient</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AgentOptions~a146fa8108.html">AgentOptions</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AgentResult~4181a06c43.html">AgentResult</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AgentLoop~1a4b46787f.html">AgentLoop</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AgentRunRecord~1fc683d905.html">AgentRunRecord</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AgentMetrics~c357834b06.html">AgentMetrics</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AgentSession~6f7d4777a0.html">AgentSession</a> <span class="badge">类型</span></li><li><a href="../../Agent/alias/ASL-Net-Uri~345be5920f.html">ASL::Net::Uri</a> <span class="badge">别名</span></li><li><a href="../../Agent/field/Role~b98f1797f3.html">Role</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/Content~29e2f03a49.html">Content</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolCallId~23e7505e60.html">ToolCallId</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/ToolCalls~c03206a4ec.html">ToolCalls</a> <span class="badge">字段</span></li><li><a href="../../Agent/type/AiChatResult~7ebdb67577.html">AiChatResult</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AiRequestException~7b27cd5de1.html">AiRequestException</a> <span class="badge">类型</span></li><li><a href="../../Agent/method/ResponseBodyText~a6ef4d0a88.html">ResponseBodyText</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/BuildOpenAiBody~5c691c15a5.html">BuildOpenAiBody</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/ParseOpenAiShape~f2aba4c6a8.html">ParseOpenAiShape</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/ResponseBodyText~6e8034e377.html">ResponseBodyText</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/EnsureSuccess~8c2f22f6fa.html">EnsureSuccess</a> <span class="badge">方法</span></li><li><a href="../../Agent/type/OpenAiClient~0df428ae96.html">OpenAiClient</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/GrokClient~bd8f213297.html">GrokClient</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/AnthropicClient~b8483d2a4e.html">AnthropicClient</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/GeminiClient~a7869cbb59.html">GeminiClient</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/BuiltinTools~8aa2fc6354.html">BuiltinTools</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/ClientAdapter~7289996e6f.html">ClientAdapter</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/JsonSchemaValidator~63045ebdf7.html">JsonSchemaValidator</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/PromptBuilder~cb107aebab.html">PromptBuilder</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/RequestBuilder~9b6183edac.html">RequestBuilder</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/RetryChat~93a27c2f43.html">RetryChat</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/SseEvent~b5cec80555.html">SseEvent</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/SseEventStream~ea6e1c467c.html">SseEventStream</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/StreamedToolCall~eba8f8b0b2.html">StreamedToolCall</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/StreamingToolCalls~ea885c91ea.html">StreamingToolCalls</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/SystemTools~cec1846db7.html">SystemTools</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/TokenBudget~3b2c49ca44.html">TokenBudget</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/ToolHelpers~28cc773da1.html">ToolHelpers</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/ToolCall~de1ad88d84.html">ToolCall</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/ToolRegistry~647e95ecd3.html">ToolRegistry</a> <span class="badge">类型</span></li><li><a href="../../Agent/type/ToolSandbox~52ba075d0a.html">ToolSandbox</a> <span class="badge">类型</span></li><li><a href="../../Agent/alias/JsonValue~8ad5f2d6f9.html">JsonValue</a> <span class="badge">别名</span></li><li class="muted">… 另有 7 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

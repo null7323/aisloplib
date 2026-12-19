@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphStructure::MinimumSpanningTreePrim（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GraphStructure::MinimumSpanningTreePrim</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/GraphAlgorithms.h</code> · 第 1253 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool MinimumSpanningTreePrim(const Graph&amp; graph, SizeType start, Collections::List&lt;Edge&gt;&amp; edges, double&amp; totalWeight, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Prim 最小生成树（优先队列 + 已选标记），适用于无向图。</p><h3>补充说明</h3><p>时间复杂度 O(E log V)，空间 O(V + E)。与 Kruskal 的结果权重相同 （最小生成树总权重唯一），但边集可能不同——权重相等时两者选择不同。 图不连通时只覆盖 start 所在的分量，返回该分量的生成树；需要覆盖全图 时应自行对每个未访问分量再调用一次。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::MinimumSpanningTreePrim(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>graph</code></td><td><code>const Graph&amp;</code></td><td>无向图；有向图直接返回 false。</td></tr><tr><td><code>start</code></td><td><code>SizeType</code></td><td>起始顶点；越界时返回 false。</td></tr><tr><td><code>edges</code></td><td><code>Collections::List&lt;Edge&gt;&amp;</code></td><td>输出参数：生成树的边，顺序等于&quot;顶点被并入树&quot;的顺序。</td></tr><tr><td><code>totalWeight</code></td><td><code>double&amp;</code></td><td>输出参数：生成树总权重；失败时为 0。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true；有向图或起点越界返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/GraphAlgorithms.h&quot;
+
+// 准备 edges（类型 Collections::List&lt;Edge&gt;&amp;）
+ASL::double totalWeight{};
+ASL::String error{};
+ASL::Algorithms::GraphStructure::MinimumSpanningTreePrim({}, 1, edges, totalWeight, error);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true；有向图或起点越界返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/GraphStructure_MinimumSpanningTreeKruskal~0d16a387a1.html">GraphStructure::MinimumSpanningTreeKruskal</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphStructure_MinimumSpanningTreePrim~e96102fe25.html">GraphStructure::MinimumSpanningTreePrim</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphStructure_TopologicalSort~f7f6f4edee.html">GraphStructure::TopologicalSort</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphStructure_StronglyConnectedComponents~ee4f805364.html">GraphStructure::StronglyConnectedComponents</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/GraphStructure_IsBipartite~99f9d8dd93.html">GraphStructure::IsBipartite</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

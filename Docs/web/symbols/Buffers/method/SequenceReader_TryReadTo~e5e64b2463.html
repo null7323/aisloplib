@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SequenceReader::TryReadTo（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Buffers.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Buffers.html">Buffers</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SequenceReader::TryReadTo</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Buffers/Sequence.h</code> · 第 1240 行 · 命名空间 <code>ASL::Buffers</code></p>
+<h2>签名</h2>
+<pre><code>bool TryReadTo(Collections::Span&lt;const T&gt;&amp; value, T delimiter, bool advancePastDelimiter = true) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>读到分隔符为止（分隔符本身可选是否吃掉）；要求分隔符在当前段内</p><h3>补充说明</h3><p>只搜当前段，比跨段版本便宜；适合“一行通常不会跨段”的协议解析。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SequenceReader</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Collections::Span&lt;const T&gt;&amp;</code></td><td>输出参数：分隔符之前的内容，是指向当前段的视图（不拷贝，可能为空）。</td></tr><tr><td><code>delimiter</code></td><td><code>T</code></td><td>目标分隔符，单元素。</td></tr><tr><td><code>advancePastDelimiter</code></td><td><code>bool</code></td><td>true 表示连分隔符一起消费；false 表示停在分隔符前面，下次还会读到它。（默认 <code>true</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：当前段里找到分隔符返回 true；否则返回 false 且游标不动（即使后续段里存在也不会跨段继续找）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Buffers/Sequence.h&quot;
+
+// 准备 value（类型 Collections::Span&lt;const T&gt;&amp;）
+using ExampleType = ASL::Buffers::SequenceReader;
+ExampleType instance{};
+instance.TryReadTo(value, T{});</code></pre>
+<h2>预期结果</h2>
+<p>当前段里找到分隔符返回 true；否则返回 false 且游标不动（即使后续段里存在也不会跨段继续找）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Buffers/alias/SequenceReader_ElementType~564a4f5285.html">SequenceReader::ElementType</a> <span class="badge">别名</span></li><li><a href="../../Buffers/alias/SequenceReader_SegmentType~9e073ac24c.html">SequenceReader::SegmentType</a> <span class="badge">别名</span></li><li><a href="../../Buffers/alias/SequenceReader_SequenceType~3669760319.html">SequenceReader::SequenceType</a> <span class="badge">别名</span></li><li><a href="../../Buffers/method/SequenceReader_SequenceReader~15a1296dc6.html">SequenceReader::SequenceReader</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_SequenceReader~eaec34a65b.html">SequenceReader::SequenceReader</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_Sequence~5e890b8070.html">SequenceReader::Sequence</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_Length~d5d2f3a456.html">SequenceReader::Length</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_Consumed~0e7c92bf05.html">SequenceReader::Consumed</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_Remaining~0a72bc42cb.html">SequenceReader::Remaining</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_End~5daac00b53.html">SequenceReader::End</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_CurrentSpan~6b2c0f2abb.html">SequenceReader::CurrentSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_UnreadSpan~f54bc64e92.html">SequenceReader::UnreadSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_Position~7fba0c5dd0.html">SequenceReader::Position</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_ConsumedSequence~f055e6c2e0.html">SequenceReader::ConsumedSequence</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_RemainingSequence~fc566c775b.html">SequenceReader::RemainingSequence</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_Advance~348cb54d03.html">SequenceReader::Advance</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_AdvanceToEnd~059122a3d7.html">SequenceReader::AdvanceToEnd</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_Rewind~a584528ee4.html">SequenceReader::Rewind</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryAdvanceTo~b30bd59270.html">SequenceReader::TryAdvanceTo</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryPeek~adf940e4f9.html">SequenceReader::TryPeek</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryRead~f87e2fc2a1.html">SequenceReader::TryRead</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadExact~40301bd429.html">SequenceReader::TryReadExact</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadTo~e5e64b2463.html">SequenceReader::TryReadTo</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadTo~a37850780e.html">SequenceReader::TryReadTo</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadTo~099fa6edc6.html">SequenceReader::TryReadTo</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadBigEndian~7946ada75d.html">SequenceReader::TryReadBigEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadBigEndian~8c657adae1.html">SequenceReader::TryReadBigEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadBigEndian~a85c2a03a8.html">SequenceReader::TryReadBigEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadBigEndian~d2473ad93f.html">SequenceReader::TryReadBigEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadBigEndian~0d16d9c211.html">SequenceReader::TryReadBigEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadBigEndian~6ebda339f7.html">SequenceReader::TryReadBigEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadLittleEndian~4a29395250.html">SequenceReader::TryReadLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadLittleEndian~c3c266f97c.html">SequenceReader::TryReadLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadLittleEndian~da335c9b51.html">SequenceReader::TryReadLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadLittleEndian~6bb8b71b8a.html">SequenceReader::TryReadLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadLittleEndian~9d1051b790.html">SequenceReader::TryReadLittleEndian</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/SequenceReader_TryReadLittleEndian~95d267cd1d.html">SequenceReader::TryReadLittleEndian</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

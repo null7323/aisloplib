@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParameterReference（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ParameterReference</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/QueryBuilder.h</code> · 第 295 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>inline String ParameterReference(SqlDialect dialect, SizeType ordinal, const String&amp; bareName)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>生成第 个（0 基）参数的 SQL 引用，已含目标方言的前缀 / 序号。</p><h3>补充说明</h3><p>PostgreSql 只接受位置编号（<code>$1</code> 从 1 开始），MySql / Sqlite 只接受裸 <code>?</code>； 这两种情况下 被忽略，参数名只用于让 SqlParameter 表与位置对齐。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 `<code> 实例。 返回类型：</code>String`。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>dialect</code></td><td><code>SqlDialect</code></td><td>目标方言。</td></tr><tr><td><code>ordinal</code></td><td><code>SizeType</code></td><td>该参数在整个参数表中的 0 基下标，决定 PostgreSql 的 <code>$n</code> 编号。</td></tr><tr><td><code>bareName</code></td><td><code>const String&amp;</code></td><td>不带前缀的参数名，仅命名参数方言使用。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：<code>@p0</code> / <code>$1</code> / <code>?</code> 之一。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/QueryBuilder.h&quot;
+
+ASL::Data::ParameterReference(SqlDialect{}, 1, ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p><code>@p0</code> / <code>$1</code> / <code>?</code> 之一。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/type/ContentDefinedChunk~62457c48a2.html">ContentDefinedChunk</a> <span class="badge">类型</span></li><li><a href="../../Data/type/ContentDefinedChunker~a1e7aed903.html">ContentDefinedChunker</a> <span class="badge">类型</span></li><li><a href="../../Data/type/CsvScanFast~5b726c6671.html">CsvScanFast</a> <span class="badge">类型</span></li><li><a href="../../Data/field/DataTable~d685f3cf38.html">DataTable</a> <span class="badge">字段</span></li><li><a href="../../Data/field/DataColumnCollection~d21db2610a.html">DataColumnCollection</a> <span class="badge">字段</span></li><li><a href="../../Data/method/DataColumn~2dcc8771ac.html">DataColumn</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumn~c8ce0ddfdf.html">DataColumn</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataColumn~efe501c5c8.html">DataColumn</a> <span class="badge">方法</span></li><li><a href="../../Data/method/ColumnName~144afb45b6.html">ColumnName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetColumnName~1c9b36c089.html">SetColumnName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/Type~c62ef9567f.html">Type</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetDataType~f216e4c346.html">SetDataType</a> <span class="badge">方法</span></li><li><a href="../../Data/method/AllowDBNull~6759d93213.html">AllowDBNull</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetAllowDBNull~9b6d4a2cf5.html">SetAllowDBNull</a> <span class="badge">方法</span></li><li><a href="../../Data/method/Unique~35049f6cbc.html">Unique</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetUnique~5c3dfdb2ad.html">SetUnique</a> <span class="badge">方法</span></li><li><a href="../../Data/method/ReadOnly~044da2f376.html">ReadOnly</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetReadOnly~d194e5e7e1.html">SetReadOnly</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DefaultValue~4efbd0f5de.html">DefaultValue</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetDefaultValue~f0c4017f72.html">SetDefaultValue</a> <span class="badge">方法</span></li><li><a href="../../Data/method/AutoIncrement~e50b8a6797.html">AutoIncrement</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetAutoIncrement~b634f3e85c.html">SetAutoIncrement</a> <span class="badge">方法</span></li><li><a href="../../Data/method/AutoIncrementSeed~b854b590ab.html">AutoIncrementSeed</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetAutoIncrementSeed~f05a44e42b.html">SetAutoIncrementSeed</a> <span class="badge">方法</span></li><li><a href="../../Data/method/AutoIncrementStep~1889633a14.html">AutoIncrementStep</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetAutoIncrementStep~e1f894e05e.html">SetAutoIncrementStep</a> <span class="badge">方法</span></li><li><a href="../../Data/method/MaxLength~0f0d482476.html">MaxLength</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SetMaxLength~171d22dc26.html">SetMaxLength</a> <span class="badge">方法</span></li><li><a href="../../Data/method/Table~c40c9e9933.html">Table</a> <span class="badge">方法</span></li><li><a href="../../Data/method/Ordinal~e894eb492d.html">Ordinal</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DefaultForType~91bd519772.html">DefaultForType</a> <span class="badge">方法</span></li><li><a href="../../Data/field/columnName~869534cf8b.html">columnName</a> <span class="badge">字段</span></li><li><a href="../../Data/field/dataType~6182b1953c.html">dataType</a> <span class="badge">字段</span></li><li><a href="../../Data/field/allowNull~c896a50281.html">allowNull</a> <span class="badge">字段</span></li><li><a href="../../Data/field/unique~f7aeae1a01.html">unique</a> <span class="badge">字段</span></li><li><a href="../../Data/field/readOnly~958ad178df.html">readOnly</a> <span class="badge">字段</span></li><li><a href="../../Data/field/autoIncrement~2a5eaadcd1.html">autoIncrement</a> <span class="badge">字段</span></li><li><a href="../../Data/field/autoIncrementSeed~86518c1f0e.html">autoIncrementSeed</a> <span class="badge">字段</span></li><li><a href="../../Data/field/autoIncrementStep~b85d058bcd.html">autoIncrementStep</a> <span class="badge">字段</span></li><li><a href="../../Data/field/maxLength~0e4356cdf8.html">maxLength</a> <span class="badge">字段</span></li><li class="muted">… 另有 271 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

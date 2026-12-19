@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralNetworkOptions::Optimizer（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-MachineLearning.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-MachineLearning.html">MachineLearning</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>NeuralNetworkOptions::Optimizer</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/MachineLearning/NeuralNetwork.h</code> · 第 91 行 · 命名空间 <code>ASL::MachineLearning</code></p>
+<h2>签名</h2>
+<pre><code>OptimizerKind Optimizer = OptimizerKind::Adam</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>优化器种类。</p><h3>要点</h3><p>字段类型：<code>OptimizerKind Optimizer = OptimizerKind::Adam</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/MachineLearning/NeuralNetwork.h&quot;
+
+using ExampleType = ASL::MachineLearning::NeuralNetworkOptions;
+ExampleType value{};
+auto field = value.Optimizer;  // 字段类型：OptimizerKind Optimizer = OptimizerKind::Adam</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../MachineLearning/field/NeuralNetworkOptions_HiddenLayers~698629fc15.html">NeuralNetworkOptions::HiddenLayers</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_Activation~3c130ceead.html">NeuralNetworkOptions::Activation</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_Task~8793d45016.html">NeuralNetworkOptions::Task</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_ClassCount~83c7fe11bf.html">NeuralNetworkOptions::ClassCount</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_Epochs~951696043f.html">NeuralNetworkOptions::Epochs</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_BatchSize~6172aa25cc.html">NeuralNetworkOptions::BatchSize</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_Optimizer~3b85a65915.html">NeuralNetworkOptions::Optimizer</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_LearningRate~a853adbc5d.html">NeuralNetworkOptions::LearningRate</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_Momentum~50d91b18d0.html">NeuralNetworkOptions::Momentum</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_L2~34f2f968fe.html">NeuralNetworkOptions::L2</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_Patience~dda5e119de.html">NeuralNetworkOptions::Patience</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_Seed~c09b8f2b92.html">NeuralNetworkOptions::Seed</a> <span class="badge">字段</span></li><li><a href="../../MachineLearning/field/NeuralNetworkOptions_NormalizeInputs~f09d989b76.html">NeuralNetworkOptions::NormalizeInputs</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdempotencyStore::ExecuteOnce（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Transactions.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Transactions.html">Transactions</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IdempotencyStore::ExecuteOnce</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Transactions/TransactionProtocols.h</code> · 第 752 行 · 命名空间 <code>ASL::Transactions</code></p>
+<h2>签名</h2>
+<pre><code>bool ExecuteOnce(const String&amp; key, Int64 nowMs, Int64 ttlMs, Delegate&lt;bool(String&amp;)&gt; execute, String&amp; result, bool&amp; wasCached)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>执行一次：命中缓存直接回放结果，未命中才调用业务动作并记住结果。</p><h3>补充说明</h3><p>业务动作返回 false 或抛异常时**不写记录**，因此同样的键可以立即重试， 不会把一次临时故障变成永久结论。此时 result 保持调用前的内容不变。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IdempotencyStore</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>幂等键；为空时直接失败，不调用业务动作。</td></tr><tr><td><code>nowMs</code></td><td><code>Int64</code></td><td>当前时刻的毫秒时间戳。</td></tr><tr><td><code>ttlMs</code></td><td><code>Int64</code></td><td>写入记录的生存期；0 表示永不过期。</td></tr><tr><td><code>execute</code></td><td><code>Delegate&lt;bool(String&amp;)&gt;</code></td><td>业务动作，返回 true 表示执行成功并把结果写进参数。</td></tr><tr><td><code>result</code></td><td><code>String&amp;</code></td><td>输出：缓存回放的结果，或本次执行产生的结果。</td></tr><tr><td><code>wasCached</code></td><td><code>bool&amp;</code></td><td>输出：本次是否走了缓存回放（true 表示业务动作未被调用）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：最终拿到可用结果时为 true；业务动作失败或键无效时为 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Transactions/TransactionProtocols.h&quot;
+
+ASL::String result{};
+ASL::bool wasCached{};
+using ExampleType = ASL::Transactions::IdempotencyStore;
+ExampleType instance{};
+instance.ExecuteOnce(ASL::String(&quot;value&quot;), 1, 1, ASL::String(&quot;value&quot;), result, wasCached);</code></pre>
+<h2>预期结果</h2>
+<p>最终拿到可用结果时为 true；业务动作失败或键无效时为 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Transactions/method/IdempotencyStore_Remember~960cf47a4b.html">IdempotencyStore::Remember</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_TryGet~b47cbb4574.html">IdempotencyStore::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_ExecuteOnce~ecedd96624.html">IdempotencyStore::ExecuteOnce</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Remove~d6187d30db.html">IdempotencyStore::Remove</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Count~5d4a8cd5e1.html">IdempotencyStore::Count</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_HitCount~a2094ecf89.html">IdempotencyStore::HitCount</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_PurgeExpired~3b8558f960.html">IdempotencyStore::PurgeExpired</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Clear~40422c7f23.html">IdempotencyStore::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

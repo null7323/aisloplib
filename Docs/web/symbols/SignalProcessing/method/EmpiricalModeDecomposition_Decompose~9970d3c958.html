@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmpiricalModeDecomposition::Decompose（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-SignalProcessing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-SignalProcessing.html">SignalProcessing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EmpiricalModeDecomposition::Decompose</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/SignalProcessing/AdaptiveAnalysis.h</code> · 第 427 行 · 命名空间 <code>ASL::SignalProcessing</code></p>
+<h2>签名</h2>
+<pre><code>static ImfResult Decompose(const Collections::List&lt;Float64&gt;&amp; signal, Int32 maxImfs, Int32 maxSifts, Float64 siftTolerance)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把信号分解为一组本征模态函数与一个残余趋势。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Decompose(...)</code> 直接调用，无需实例。 返回类型：<code>ImfResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>signal</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>待分解的实值信号，长度至少 5 且样本必须全部有限。</td></tr><tr><td><code>maxImfs</code></td><td><code>Int32</code></td><td>最多提取的 IMF 个数，必须不小于 1。</td></tr><tr><td><code>maxSifts</code></td><td><code>Int32</code></td><td>单个 IMF 内最多迭代的筛次数，必须不小于 1。</td></tr><tr><td><code>siftTolerance</code></td><td><code>Float64</code></td><td>筛停止阈值，必须为正的有限值；文献常用 0.2 到 0.3。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ImfResult</code></li>
+<li><strong>返回说明</strong>：分解结果。失败时 <code>Success</code> 为 false、<code>Error</code> 给出原因，且 <code>Imfs</code> 为空、<code>Residual</code> 等于输入，因此 Imfs 之和加 Residual 仍精确等于输入。信号没有足够的极值（常数、单调、长度不足）也视为失败。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/SignalProcessing/AdaptiveAnalysis.h&quot;
+
+ASL::SignalProcessing::EmpiricalModeDecomposition::Decompose(1.0, 1, 1, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>分解结果。失败时 <code>Success</code> 为 false、<code>Error</code> 给出原因，且 <code>Imfs</code> 为空、<code>Residual</code> 等于输入，因此 Imfs 之和加 Residual 仍精确等于输入。信号没有足够的极值（常数、单调、长度不足）也视为失败。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../SignalProcessing/method/EmpiricalModeDecomposition_EmpiricalModeDecomposition~2a8f79079a.html">EmpiricalModeDecomposition::EmpiricalModeDecomposition</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/EmpiricalModeDecomposition_Decompose~9970d3c958.html">EmpiricalModeDecomposition::Decompose</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/EmpiricalModeDecomposition_EnvelopeUpper~f3279e1283.html">EmpiricalModeDecomposition::EnvelopeUpper</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/EmpiricalModeDecomposition_EnvelopeLower~465f431e9f.html">EmpiricalModeDecomposition::EnvelopeLower</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/EmpiricalModeDecomposition_CountExtrema~bd3bdbe481.html">EmpiricalModeDecomposition::CountExtrema</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/EmpiricalModeDecomposition_CountZeroCrossings~873bf89bbf.html">EmpiricalModeDecomposition::CountZeroCrossings</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

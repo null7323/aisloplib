@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transforms::AmplitudeSpectrum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-SignalProcessing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-SignalProcessing.html">SignalProcessing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Transforms::AmplitudeSpectrum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/SignalProcessing/Transforms.h</code> · 第 138 行 · 命名空间 <code>ASL::SignalProcessing</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;Float64&gt; AmplitudeSpectrum( const Collections::List&lt;Float64&gt;&amp; input, SizeType bins = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>单边幅度谱（直接 DFT，适合中小规模信号）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::AmplitudeSpectrum(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;Float64&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>input</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>输入信号。</td></tr><tr><td><code>bins</code></td><td><code>SizeType</code></td><td>频点个数，0 表示取 count/2+1。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;Float64&gt;</code></li>
+<li><strong>返回说明</strong>：归一化幅度序列。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/SignalProcessing/Transforms.h&quot;
+
+ASL::SignalProcessing::Transforms::AmplitudeSpectrum(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>归一化幅度序列。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../SignalProcessing/method/Transforms_Transforms~969cf416d4.html">Transforms::Transforms</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_Goertzel~5fcf508cd1.html">Transforms::Goertzel</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_Dct~20e60b2fc2.html">Transforms::Dct</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_Idct~6eb85f60f7.html">Transforms::Idct</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_AmplitudeSpectrum~dc95b1a739.html">Transforms::AmplitudeSpectrum</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_Stft~db8589d598.html">Transforms::Stft</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_HaarForward~3694ab823e.html">Transforms::HaarForward</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_HaarInverse~279d5cbd14.html">Transforms::HaarInverse</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_HaarMultiLevel~226e5c8d6f.html">Transforms::HaarMultiLevel</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/Transforms_HaarMultiLevelInverse~70b28f993c.html">Transforms::HaarMultiLevelInverse</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

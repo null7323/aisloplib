@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtualMemory::PageSize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>VirtualMemory::PageSize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/Memory.h</code> · 第 131 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 PageSize() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>系统页大小（字节），通常是 4096。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::PageSize(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：页大小。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/Memory.h&quot;
+
+ASL::OSLibrary::Windows::VirtualMemory::PageSize();</code></pre>
+<h2>预期结果</h2>
+<p>页大小。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/VirtualMemory_PageSize~5270c0b005.html">VirtualMemory::PageSize</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_AllocationGranularity~365a148581.html">VirtualMemory::AllocationGranularity</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_RoundToGranularity~770c892028.html">VirtualMemory::RoundToGranularity</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_RoundToPage~35116d92ba.html">VirtualMemory::RoundToPage</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_Allocate~24bdd5b6fc.html">VirtualMemory::Allocate</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_Reserve~76d7ceb90b.html">VirtualMemory::Reserve</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_Commit~889a2d50b9.html">VirtualMemory::Commit</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_Decommit~2b109e22d7.html">VirtualMemory::Decommit</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_Release~216d497d05.html">VirtualMemory::Release</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_Protect~5b2939ce75.html">VirtualMemory::Protect</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_Query~18652a70f7.html">VirtualMemory::Query</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_WorkingSetBytes~3eabe86ead.html">VirtualMemory::WorkingSetBytes</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_PrivateBytes~509a996d6e.html">VirtualMemory::PrivateBytes</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_TrimWorkingSet~2139c7ac18.html">VirtualMemory::TrimWorkingSet</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualMemory_AvailableVirtualBytes~0b1463dbca.html">VirtualMemory::AvailableVirtualBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

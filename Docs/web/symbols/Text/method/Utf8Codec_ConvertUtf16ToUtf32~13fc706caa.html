@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utf8Codec::ConvertUtf16ToUtf32（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Utf8Codec::ConvertUtf16ToUtf32</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/Encoding.h</code> · 第 647 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static inline ConversionResult ConvertUtf16ToUtf32(Collections::Span&lt;const char16_t&gt; source, Collections::List&lt;char32_t&gt;&amp; destination)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>UTF-16 -&gt; UTF-32</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ConvertUtf16ToUtf32(...)</code> 直接调用，无需实例。 返回类型：<code>ConversionResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>source</code></td><td><code>Collections::Span&lt;const char16_t&gt;</code></td><td>参数 source 的含义与约束见语义说明。</td></tr><tr><td><code>destination</code></td><td><code>Collections::List&lt;char32_t&gt;&amp;</code></td><td>参数 destination 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ConversionResult</code></li>
+<li><strong>返回说明</strong>：返回 <code>ConversionResult</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/Encoding.h&quot;
+
+// 准备 destination（类型 Collections::List&lt;char32_t&gt;&amp;）
+ASL::Text::Utf8Codec::ConvertUtf16ToUtf32({}, destination);</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>ConversionResult</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/method/Utf8Codec_Utf8SequenceLength~8e3c99eac0.html">Utf8Codec::Utf8SequenceLength</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_EncodeUtf8~62c8cbcbbb.html">Utf8Codec::EncodeUtf8</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_DecodeUtf8~2db9e281e4.html">Utf8Codec::DecodeUtf8</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_EncodeUtf16~91acc36edd.html">Utf8Codec::EncodeUtf16</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_DecodeUtf16~6d3245ed97.html">Utf8Codec::DecodeUtf16</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_FindFirstNonAscii~82213ac4ef.html">Utf8Codec::FindFirstNonAscii</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_WidenAsciiToUtf16~be0fadfaa9.html">Utf8Codec::WidenAsciiToUtf16</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_WidenAsciiToUtf32~7ba0135dc0.html">Utf8Codec::WidenAsciiToUtf32</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_WidenAsciiUtf16ToUtf32~95a11fd860.html">Utf8Codec::WidenAsciiUtf16ToUtf32</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_FindFirstNonAsciiUtf16~d5d6bb7638.html">Utf8Codec::FindFirstNonAsciiUtf16</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_NarrowAsciiFromUtf16~5a1edac46c.html">Utf8Codec::NarrowAsciiFromUtf16</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_ConvertUtf8ToUtf16~b8e0b721a7.html">Utf8Codec::ConvertUtf8ToUtf16</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_ConvertUtf16ToUtf8~648f94192e.html">Utf8Codec::ConvertUtf16ToUtf8</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_ConvertUtf8ToUtf32~e2850c1f0a.html">Utf8Codec::ConvertUtf8ToUtf32</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_ConvertUtf32ToUtf8~9aaf1eb810.html">Utf8Codec::ConvertUtf32ToUtf8</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_ConvertUtf16ToUtf32~13fc706caa.html">Utf8Codec::ConvertUtf16ToUtf32</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_ConvertUtf32ToUtf16~96cfa89c4f.html">Utf8Codec::ConvertUtf32ToUtf16</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_IsValidUtf8~68cfd1b893.html">Utf8Codec::IsValidUtf8</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Codec_CountCodePointsUtf8~a8d627f56d.html">Utf8Codec::CountCodePointsUtf8</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

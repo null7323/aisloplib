@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pen::SetStartCap（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Drawing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Drawing.html">Drawing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Pen::SetStartCap</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Drawing/Graphics.h</code> · 第 401 行 · 命名空间 <code>ASL::Drawing</code></p>
+<h2>签名</h2>
+<pre><code>void SetStartCap(LineCap cap) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置线段起点端点样式，决定线条起点在线宽范围内额外绘制什么形状。</p><h3>补充说明</h3><p>端点形状只在每条线段自己的起止点绘制，不影响虚线内部各实线段的断口。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Pen</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>cap</code></td><td><code>LineCap</code></td><td>起点样式；Flat 不额外绘制，Round/Square/Triangle 按线宽扩展。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Drawing/Graphics.h&quot;
+
+using ExampleType = ASL::Drawing::Pen;
+ExampleType instance{};
+instance.SetStartCap(LineCap{});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Drawing/method/Pen_Pen~d343331771.html">Pen::Pen</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_GetColor~62622b7d54.html">Pen::GetColor</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_Width~adce6ea928.html">Pen::Width</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetColor~820c6636cc.html">Pen::SetColor</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetWidth~5c1092651a.html">Pen::SetWidth</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_GetDashStyle~a374b97736.html">Pen::GetDashStyle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetDashStyle~fc198c74c5.html">Pen::SetDashStyle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_DashPattern~d29c62489b.html">Pen::DashPattern</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetDashPattern~c75d2ba80a.html">Pen::SetDashPattern</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_DashOffset~61c1a4a675.html">Pen::DashOffset</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetDashOffset~81e627d998.html">Pen::SetDashOffset</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_GetStartCap~3fd7a438d2.html">Pen::GetStartCap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_GetEndCap~66a660d447.html">Pen::GetEndCap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetStartCap~f9517b07bb.html">Pen::SetStartCap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetEndCap~9c2438f900.html">Pen::SetEndCap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_GetLineJoin~17f76aee64.html">Pen::GetLineJoin</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetLineJoin~28ef66f0fe.html">Pen::SetLineJoin</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_MiterLimit~ac5e58f123.html">Pen::MiterLimit</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Pen_SetMiterLimit~eecee57bea.html">Pen::SetMiterLimit</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

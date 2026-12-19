@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simd::Max（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Simd::Max</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/Simd.h</code> · 第 1253 行 · 命名空间 <code>ASL::Runtime</code></p>
+<h2>签名</h2>
+<pre><code>static float Max(const float* data, SizeType count) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Max</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Max(...)</code> 直接调用，无需实例。 返回类型：<code>float</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const float*</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>元素个数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>float</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/Simd.h&quot;
+
+ASL::Runtime::Simd::Max(1.0, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/method/Simd_HasSse2~328afe5ecb.html">Simd::HasSse2</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_HasAvx2~807d8b78d3.html">Simd::HasAvx2</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_HasAvx512~39416fc4f0.html">Simd::HasAvx512</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_ActiveLevelName~6474f67e08.html">Simd::ActiveLevelName</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Sum~35c4c3162b.html">Simd::Sum</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Sum~6514da8e45.html">Simd::Sum</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Sum~0e75b712d2.html">Simd::Sum</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Sum~3e1f021e99.html">Simd::Sum</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Dot~b9510db908.html">Simd::Dot</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Add~ed3adbd36f.html">Simd::Add</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Multiply~034ca82815.html">Simd::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Saxpy~89da8ebcfc.html">Simd::Saxpy</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Fill~2a983394d0.html">Simd::Fill</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Min~03b9a8d7af.html">Simd::Min</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Max~14a530266a.html">Simd::Max</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Simd_Sum~8f5ca55c77.html">Simd::Sum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

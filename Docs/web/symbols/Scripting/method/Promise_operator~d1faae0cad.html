@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promise::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Promise::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/Promise.h</code> · 第 107 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>Promise&amp; operator=(const Promise&amp;)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>Promise</code> 对象调用。 返回类型：<code>Promise&amp; operator=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>const Promise&amp;</code></td><td>输入参数 <code>const Promise&amp;</code>。</td></tr><tr><td><code>arg1</code></td><td>—</td><td>输入参数 <code>const Promise&amp;</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Promise&amp; operator=</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/Promise.h&quot;
+
+using ExampleType = ASL::Scripting::Promise;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/alias/Promise_Handler~bc84bce161.html">Promise::Handler</a> <span class="badge">别名</span></li><li><a href="../../Scripting/method/Promise_Promise~40a7fb5cef.html">Promise::Promise</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Resolved~0e3cbaa2b5.html">Promise::Resolved</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Rejected~343b9ff00d.html">Promise::Rejected</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Promise~0c89715dd1.html">Promise::Promise</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_operator~d1faae0cad.html">Promise::operator</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Promise~ad35192624.html">Promise::Promise</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_operator~554c92a254.html">Promise::operator</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Resolve~29a011dee3.html">Promise::Resolve</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Reject~7b7c3f5546.html">Promise::Reject</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Then~a137f98474.html">Promise::Then</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Catch~1b6e4e25de.html">Promise::Catch</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_GetState~81eb209233.html">Promise::GetState</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/Promise_Result~4749d8be81.html">Promise::Result</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

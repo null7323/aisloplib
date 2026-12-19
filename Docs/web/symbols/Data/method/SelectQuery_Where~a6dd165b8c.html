@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SelectQuery::Where（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SelectQuery::Where</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/QueryBuilder.h</code> · 第 421 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>SelectQuery&amp; Where(const String&amp; condition, const String&amp; parameterName, const String&amp; value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>追加一个带参数的条件，多个条件之间用 <code>AND</code> 连接。</p><h3>补充说明</h3><p>参数按调用顺序追加，PostgreSql 的 <code>$n</code> 编号也按这个顺序生成；因此应先写 WHERE 再写 HAVING， 否则参数编号会与 SQL 中出现的先后不一致（仍然合法，只是可读性差）。 条件里若没有 <code>?</code>，该参数仍会进入参数表却不会被 SQL 引用——那是调用方错误， 无参条件请用 <code>WhereRaw</code>。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SelectQuery</code> 实例。 返回类型：<code>SelectQuery&amp;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>condition</code></td><td><code>const String&amp;</code></td><td>条件片段，其中的 <code>?</code> 会被替换成该方言的参数引用（如 <code>[x]=?</code> 变成 <code>[x]=@p0</code>）。 片段里的列名由调用方自行撰写与定界，本方法不改写除 <code>?</code> 之外的任何字符。</td></tr><tr><td><code>parameterName</code></td><td><code>const String&amp;</code></td><td>参数名，可带 <code>@</code> / <code>$</code> / <code>:</code> 前缀（会被剥掉），存进参数表时一律是裸名。</td></tr><tr><td><code>value</code></td><td><code>const String&amp;</code></td><td>参数文本值，只进参数表，绝不拼进 SQL。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SelectQuery&amp;</code></li>
+<li><strong>返回说明</strong>：自身引用，便于链式调用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/QueryBuilder.h&quot;
+
+using ExampleType = ASL::Data::SelectQuery;
+ExampleType instance{};
+instance.Where(ASL::String(&quot;value&quot;), ASL::String(&quot;value&quot;), ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>自身引用，便于链式调用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/SelectQuery_SelectQuery~e06d25bda0.html">SelectQuery::SelectQuery</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_From~40bf9b9fd2.html">SelectQuery::From</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_Select~8c9109a311.html">SelectQuery::Select</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_Where~a6dd165b8c.html">SelectQuery::Where</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_WhereRaw~0b69df2033.html">SelectQuery::WhereRaw</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_OrderBy~446e59a6dc.html">SelectQuery::OrderBy</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_GroupBy~6219a61b51.html">SelectQuery::GroupBy</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_Having~de43303f59.html">SelectQuery::Having</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_Limit~1fb81e3e38.html">SelectQuery::Limit</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_ToSql~c5082c05ad.html">SelectQuery::ToSql</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_Parameters~06b0070e1c.html">SelectQuery::Parameters</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SelectQuery_ParameterCount~0aa5f7d8e3.html">SelectQuery::ParameterCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetryChat::Options::MaxAttempts（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Agent.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Agent.html">Agent</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>RetryChat::Options::MaxAttempts</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Agent/RetryChat.h</code> · 第 64 行 · 命名空间 <code>ASL::Agent</code><a href="../../Agent/type/RetryChat_Options~806b1a49f4.html">所属类型：RetryChat::Options</a></p>
+<h2>签名</h2>
+<pre><code>UInt32 MaxAttempts = 3</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>总尝试次数（含首次）。0 与 1 都等价于&quot;只调用一次、不重试&quot;， 这样配置里写 0 表示&quot;关闭重试&quot;时不会意外地一次都不调用。</p><h3>要点</h3><p>字段类型：<code>UInt32 MaxAttempts = 3</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Agent/RetryChat.h&quot;
+
+using ExampleType = ASL::Agent::RetryChat::Options;
+ExampleType value{};
+auto field = value.MaxAttempts;  // 字段类型：UInt32 MaxAttempts = 3</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Agent/method/RetryChat-Options_Options~a074200b6a.html">RetryChat::Options::Options</a> <span class="badge">方法</span></li><li><a href="../../Agent/field/RetryChat-Options_MaxAttempts~a600d834d9.html">RetryChat::Options::MaxAttempts</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/RetryChat-Options_BaseDelayMs~6a1536cece.html">RetryChat::Options::BaseDelayMs</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/RetryChat-Options_MaxDelayMs~111da6aa3a.html">RetryChat::Options::MaxDelayMs</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/RetryChat-Options_UseSleep~c8044f4e28.html">RetryChat::Options::UseSleep</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

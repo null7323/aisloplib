@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rv32Linker::Link（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Rv32Linker::Link</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/RiscV/Rv32Linker.h</code> · 第 210 行 · 命名空间 <code>ASL::Emulation::RiscV</code></p>
+<h2>签名</h2>
+<pre><code>static Rv32LinkError Link(const Rv32LinkObject* objects, UInt32 objectCount, const Rv32LinkSymbol* symbols, UInt32 symbolCount, const Rv32LinkReloc* relocs, UInt32 relocCount, UInt32 baseAddress, UInt32* output, SizeType outputCapacity, SizeType&amp; wordCount, Rv32LinkStats* stats = nullptr) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把多个目标对象链接成一段连续镜像，并应用全部重定位。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Link(...)</code> 直接调用，无需实例。 返回类型：<code>Rv32LinkError</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>objects</code></td><td><code>const Rv32LinkObject*</code></td><td>对象数组；<code>objectCount</code> 为 0 时可为空。</td></tr><tr><td><code>objectCount</code></td><td><code>UInt32</code></td><td>对象个数，不得超过 <code>MaxObjects</code>。</td></tr><tr><td><code>symbols</code></td><td><code>const Rv32LinkSymbol*</code></td><td>符号数组；<code>symbolCount</code> 为 0 时可为空。</td></tr><tr><td><code>symbolCount</code></td><td><code>UInt32</code></td><td>符号个数。</td></tr><tr><td><code>relocs</code></td><td><code>const Rv32LinkReloc*</code></td><td>重定位数组；<code>relocCount</code> 为 0 时可为空。</td></tr><tr><td><code>relocCount</code></td><td><code>UInt32</code></td><td>重定位个数。</td></tr><tr><td><code>baseAddress</code></td><td><code>UInt32</code></td><td>第一个字的地址，必须 4 字节对齐。</td></tr><tr><td><code>output</code></td><td><code>UInt32*</code></td><td>输出缓冲区；总字数为 0 时可为空。</td></tr><tr><td><code>outputCapacity</code></td><td><code>SizeType</code></td><td>输出缓冲区可容纳的字数。</td></tr><tr><td><code>wordCount</code></td><td><code>SizeType&amp;</code></td><td>成功时写入输出镜像的字数；入口先被清零。</td></tr><tr><td><code>stats</code></td><td><code>Rv32LinkStats*</code></td><td>可选的统计输出。（默认 <code>nullptr</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Rv32LinkError</code></li>
+<li><strong>返回说明</strong>：<code>None</code> 表示成功，否则为首个失败原因。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/RiscV/Rv32Linker.h&quot;
+
+ASL::SizeType wordCount{};
+ASL::Emulation::RiscV::Rv32Linker::Link(nullptr, 1, nullptr, 1, nullptr, 1, 1, 1, 1, wordCount);</code></pre>
+<h2>预期结果</h2>
+<p><code>None</code> 表示成功，否则为首个失败原因。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/field/Rv32Linker_MaxObjects~61b4e6c933.html">Rv32Linker::MaxObjects</a> <span class="badge">字段</span></li><li><a href="../../Emulation/method/Rv32Linker_Link~e2848945ff.html">Rv32Linker::Link</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

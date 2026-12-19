@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix4x4::Invert（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Matrix4x4::Invert</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Geometry.h</code> · 第 1493 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>Matrix4x4 Invert() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>求逆：高斯-约当消元；奇异矩阵返回单位矩阵（与 .NET 的容错行为一致），不抛异常。对可逆矩阵满足 M·M⁻¹=Identity。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Matrix4x4</code> 实例。 返回类型：<code>Matrix4x4</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Matrix4x4</code></li>
+<li><strong>返回说明</strong>：逆矩阵；当主元绝对值小于 1e-15（视为奇异）时返回 Identity()。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Geometry.h&quot;
+
+using ExampleType = ASL::Numerics::Matrix4x4;
+ExampleType instance{};
+instance.Invert();</code></pre>
+<h2>预期结果</h2>
+<p>逆矩阵；当主元绝对值小于 1e-15（视为奇异）时返回 Identity()。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/Matrix4x4_M14~0de35f9b33.html">Matrix4x4::M14</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Matrix4x4_M24~5c1ea21b3e.html">Matrix4x4::M24</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Matrix4x4_M34~bcaf2227e2.html">Matrix4x4::M34</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Matrix4x4_M44~83486c0b32.html">Matrix4x4::M44</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/Matrix4x4_Matrix4x4~ef13b8da41.html">Matrix4x4::Matrix4x4</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_Data~295a211866.html">Matrix4x4::Data</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_Data~5fa0ae8473.html">Matrix4x4::Data</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_At~b8d8ad1cf7.html">Matrix4x4::At</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_SetAt~83deac8f44.html">Matrix4x4::SetAt</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_Identity~d7ceb304c3.html">Matrix4x4::Identity</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateTranslation~edd8bb50f1.html">Matrix4x4::CreateTranslation</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateScale~3b2f4ceeab.html">Matrix4x4::CreateScale</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateScale~8e8b0db8d7.html">Matrix4x4::CreateScale</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateRotationX~ec6d584afe.html">Matrix4x4::CreateRotationX</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateRotationY~4e11330d88.html">Matrix4x4::CreateRotationY</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateRotationZ~40dc9204de.html">Matrix4x4::CreateRotationZ</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateFromAxisAngle~013f5c54db.html">Matrix4x4::CreateFromAxisAngle</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateFromQuaternion~d6e82d95e4.html">Matrix4x4::CreateFromQuaternion</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateLookAt~7ccd3f9b95.html">Matrix4x4::CreateLookAt</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreatePerspectiveFieldOfView~1c354bd828.html">Matrix4x4::CreatePerspectiveFieldOfView</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateOrthographic~a11094d131.html">Matrix4x4::CreateOrthographic</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateBillboard~f230e45a0b.html">Matrix4x4::CreateBillboard</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateBillboardLeftHanded~5eea53df1b.html">Matrix4x4::CreateBillboardLeftHanded</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateConstrainedBillboard~7d1eb65e7f.html">Matrix4x4::CreateConstrainedBillboard</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_CreateConstrainedBillboardLeftHanded~ce710f8f69.html">Matrix4x4::CreateConstrainedBillboardLeftHanded</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_Multiply~108d1223cf.html">Matrix4x4::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_operator~733c546c00.html">Matrix4x4::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_Transpose~657dd25611.html">Matrix4x4::Transpose</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_Determinant~68f04899b8.html">Matrix4x4::Determinant</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Matrix4x4_Invert~07665925ad.html">Matrix4x4::Invert</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

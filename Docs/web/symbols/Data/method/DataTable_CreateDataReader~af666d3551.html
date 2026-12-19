@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataTable::CreateDataReader（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DataTable::CreateDataReader</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/DataTable.h</code> · 第 976 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>DataTableReader CreateDataReader() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>创建基于当前行快照的只进只读读取器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DataTable</code> 实例。 返回类型：<code>DataTableReader</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>DataTableReader</code></li>
+<li><strong>返回说明</strong>：<code>DataTableReader</code>，其行集在构造时固定。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/DataTable.h&quot;
+
+using ExampleType = ASL::Data::DataTable;
+ExampleType instance{};
+instance.CreateDataReader();</code></pre>
+<h2>预期结果</h2>
+<p><code>DataTableReader</code>，其行集在构造时固定。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/DataTable_DataTable~112cb0f16e.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DataTable~e52fe2e7c8.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_-DataTable~178a0654d2.html">DataTable::~DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DataTable~76df3aeedb.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_operator~80f42f8a3d.html">DataTable::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DataTable~71261e07c3.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_operator~e017aa02f3.html">DataTable::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_TableName~859bcac2c5.html">DataTable::TableName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetTableName~619a5d1b59.html">DataTable::SetTableName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Namespace~b8e9f91e80.html">DataTable::Namespace</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetNamespace~653c038cc0.html">DataTable::SetNamespace</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_CaseSensitive~01d3dcd845.html">DataTable::CaseSensitive</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetCaseSensitive~ed03b4fd5e.html">DataTable::SetCaseSensitive</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Columns~d4a017da11.html">DataTable::Columns</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Columns~266308c0bf.html">DataTable::Columns</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Rows~7aa01e9ceb.html">DataTable::Rows</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Rows~dfffe629f4.html">DataTable::Rows</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_GetDataSet~f418cb3b0b.html">DataTable::GetDataSet</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_IndexOfColumn~39470e263a.html">DataTable::IndexOfColumn</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetPrimaryKey~37c5adc991.html">DataTable::SetPrimaryKey</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetPrimaryKey~f7c7bc6c24.html">DataTable::SetPrimaryKey</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_PrimaryKey~be790e7c14.html">DataTable::PrimaryKey</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_NewRow~e4d0db7a0f.html">DataTable::NewRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_HasChanges~758b566686.html">DataTable::HasChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_AcceptChanges~972b94217a.html">DataTable::AcceptChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_RejectChanges~6cad21557e.html">DataTable::RejectChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Clear~1a19403ca9.html">DataTable::Clear</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Merge~361e4dad9f.html">DataTable::Merge</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Clone~f92ba167c8.html">DataTable::Clone</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Copy~4323c27893.html">DataTable::Copy</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_GetChanges~daf9af928e.html">DataTable::GetChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Select~42aef67ce6.html">DataTable::Select</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Select~ade346944a.html">DataTable::Select</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SelectWhere~7809e8606d.html">DataTable::SelectWhere</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Compute~b40ac7f3c7.html">DataTable::Compute</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DefaultView~1d5c775e25.html">DataTable::DefaultView</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_CreateDataReader~af666d3551.html">DataTable::CreateDataReader</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_InsertRow~085d97052b.html">DataTable::InsertRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_RemoveDetachedRow~77b3abde82.html">DataTable::RemoveDetachedRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_ValidateRow~4ea0a66476.html">DataTable::ValidateRow</a> <span class="badge">方法</span></li><li class="muted">… 另有 1 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

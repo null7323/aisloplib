@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CronMaxSearchDays（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Time.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Time.html">Time</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>CronMaxSearchDays</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Time/CronExpression.h</code> · 第 57 行 · 命名空间 <code>ASL::Time</code></p>
+<h2>签名</h2>
+<pre><code>inline constexpr Int32 CronMaxSearchDays = 1500</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>向前/向后搜索的最大天数（约 4 年，覆盖一次闰年周期）。</p><h3>要点</h3><p>字段类型：<code>Int32 CronMaxSearchDays = 1500</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Time/CronExpression.h&quot;
+
+using ExampleType = ASL::Time::;
+ExampleType value{};
+auto field = value.CronMaxSearchDays;  // 字段类型：Int32 CronMaxSearchDays = 1500</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Time/type/BusinessCalendar~ee806452f5.html">BusinessCalendar</a> <span class="badge">类型</span></li><li><a href="../../Time/type/CalendarArithmetic~f244376cab.html">CalendarArithmetic</a> <span class="badge">类型</span></li><li><a href="../../Time/method/CivilFromDays~c2b3e77c82.html">CivilFromDays</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DaysFromCivil~a11526f679.html">DaysFromCivil</a> <span class="badge">方法</span></li><li><a href="../../Time/method/IsLeapYear~dec0658391.html">IsLeapYear</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DaysInMonth~77e4ad19ba.html">DaysInMonth</a> <span class="badge">方法</span></li><li><a href="../../Time/field/CronMaxSearchDays~dbf0607fdd.html">CronMaxSearchDays</a> <span class="badge">字段</span></li><li><a href="../../Time/method/CronToUpper~19f00f33ea.html">CronToUpper</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronIsSpace~f6ae335ffb.html">CronIsSpace</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronFloorDivide~c41888b1d4.html">CronFloorDivide</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronParseNumber~b308c735a6.html">CronParseNumber</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronNameEquals~8b524cf54a.html">CronNameEquals</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronParseValue~b732c9d9e3.html">CronParseValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronParseField~58df4064a0.html">CronParseField</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronAppendField~715b980d16.html">CronAppendField</a> <span class="badge">方法</span></li><li><a href="../../Time/type/CronExpression~ea909e6756.html">CronExpression</a> <span class="badge">类型</span></li><li><a href="../../Time/type/CronScheduler~353bde397b.html">CronScheduler</a> <span class="badge">类型</span></li><li><a href="../../Time/type/DateTimeParseDetail~4bc9df244d.html">DateTimeParseDetail</a> <span class="badge">类型</span></li><li><a href="../../Time/field/DayNumberFromEpoch~ed40bde4b9.html">DayNumberFromEpoch</a> <span class="badge">字段</span></li><li><a href="../../Time/method/DateOnly~891c6742bf.html">DateOnly</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateOnly~efe01c2e00.html">DateOnly</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DateOnly~9bcc893d73.html">DateOnly</a> <span class="badge">方法</span></li><li><a href="../../Time/method/FromDayNumber~15f760dac3.html">FromDayNumber</a> <span class="badge">方法</span></li><li><a href="../../Time/method/FromDateTime~3eced322c2.html">FromDateTime</a> <span class="badge">方法</span></li><li><a href="../../Time/method/MinValue~b03f756427.html">MinValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/MaxValue~989b6956d5.html">MaxValue</a> <span class="badge">方法</span></li><li><a href="../../Time/method/Today~28a947c3a5.html">Today</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DayNumber~62e237b3c5.html">DayNumber</a> <span class="badge">方法</span></li><li><a href="../../Time/method/Year~f0a3fe1ba2.html">Year</a> <span class="badge">方法</span></li><li><a href="../../Time/method/Month~c7391406cd.html">Month</a> <span class="badge">方法</span></li><li><a href="../../Time/method/Day~7244af8f96.html">Day</a> <span class="badge">方法</span></li><li><a href="../../Time/method/Weekday~92c7652181.html">Weekday</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DayOfYear~b8a0203da3.html">DayOfYear</a> <span class="badge">方法</span></li><li><a href="../../Time/method/IsLeapYear~c29e33b883.html">IsLeapYear</a> <span class="badge">方法</span></li><li><a href="../../Time/method/AddDays~fb4b8c129b.html">AddDays</a> <span class="badge">方法</span></li><li><a href="../../Time/method/AddMonths~1ebb7c77e3.html">AddMonths</a> <span class="badge">方法</span></li><li><a href="../../Time/method/AddYears~4492637fff.html">AddYears</a> <span class="badge">方法</span></li><li><a href="../../Time/method/DaysSince~c7919e5fff.html">DaysSince</a> <span class="badge">方法</span></li><li><a href="../../Time/method/ToDateTime~64e77d10bf.html">ToDateTime</a> <span class="badge">方法</span></li><li><a href="../../Time/method/ToDateTime~9cb73db633.html">ToDateTime</a> <span class="badge">方法</span></li><li class="muted">… 另有 154 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

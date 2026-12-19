@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utf8Scan::CodePointToByte（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Utf8Scan::CodePointToByte</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/Utf8Scan.h</code> · 第 169 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType CodePointToByte(StringView text, SizeType codePointIndex, bool* valid = nullptr) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把码点下标换算成字节偏移。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CodePointToByte(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>StringView</code></td><td>文本。</td></tr><tr><td><code>codePointIndex</code></td><td><code>SizeType</code></td><td>码点下标（0 起）。</td></tr><tr><td><code>valid</code></td><td><code>bool*</code></td><td>可选：输出扫描过程是否合法。（默认 <code>nullptr</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：字节偏移；越界返回 InvalidIndex。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/Utf8Scan.h&quot;
+
+ASL::Text::Utf8Scan::CodePointToByte(ASL::StringView(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>字节偏移；越界返回 InvalidIndex。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/field/Utf8Scan_ReplacementCharacter~388c9f57f4.html">Utf8Scan::ReplacementCharacter</a> <span class="badge">字段</span></li><li><a href="../../Text/method/Utf8Scan_Utf8Scan~9d99bcaec0.html">Utf8Scan::Utf8Scan</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Scan_IsAscii~6a212f58fe.html">Utf8Scan::IsAscii</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Scan_Validate~8d00391633.html">Utf8Scan::Validate</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Scan_CountCodePoints~e43e27caa2.html">Utf8Scan::CountCodePoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Scan_TryDecode~52ef0046fa.html">Utf8Scan::TryDecode</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Scan_Encode~de319517ef.html">Utf8Scan::Encode</a> <span class="badge">方法</span></li><li><a href="../../Text/method/Utf8Scan_CodePointToByte~7943cdbe18.html">Utf8Scan::CodePointToByte</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

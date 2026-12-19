@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix::Multiply（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Drawing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Drawing.html">Drawing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Matrix::Multiply</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Drawing/Drawing2D/Matrix.h</code> · 第 316 行 · 命名空间 <code>ASL::Drawing::Drawing2D</code></p>
+<h2>签名</h2>
+<pre><code>void Multiply(const Matrix&amp; other) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>级联另一个矩阵：<code>this = this * other</code>。</p><h3>补充说明</h3><p>按行向量约定，结果是&quot;先应用 this、再应用 other&quot;，与 <code>MatrixOrder.Append</code> 的含义相同（.NET 的 <code>Multiply</code> 默认是前置）。 展开后六个元素为： m11&#x27; = m11*M11 + m12*M21 m12&#x27; = m11*M12 + m12*M22 m21&#x27; = m21*M11 + m22*M21 m22&#x27; = m21*M12 + m22*M22 dx&#x27; = dx*M11 + dy*M21 + Dx dy&#x27; = dx*M12 + dy*M22 + Dy 全部元素先读入局部变量再写回，因此 <code>m.Multiply(m)</code> 不会读到半新半旧的值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Matrix</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const Matrix&amp;</code></td><td>要追加的矩阵，允许传入 <code>*this</code> 自身。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Drawing/Drawing2D/Matrix.h&quot;
+
+using ExampleType = ASL::Drawing::Drawing2D::Matrix;
+ExampleType instance{};
+instance.Multiply({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Drawing/method/Matrix_Matrix~3b1d88c0ea.html">Matrix::Matrix</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Matrix~5a0f8b7e81.html">Matrix::Matrix</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Identity~6a5c9a09a2.html">Matrix::Identity</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Translation~aaf9bff72a.html">Matrix::Translation</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Scaling~add1bbf9ce.html">Matrix::Scaling</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Rotation~f8deb2b704.html">Matrix::Rotation</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_RotationAt~8f5256c753.html">Matrix::RotationAt</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_M11~606d1f7bfe.html">Matrix::M11</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_M12~af487f5139.html">Matrix::M12</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_M21~e1afa9220c.html">Matrix::M21</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_M22~a23d638b78.html">Matrix::M22</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_OffsetX~b3f0696f30.html">Matrix::OffsetX</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_OffsetY~174a332fcc.html">Matrix::OffsetY</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_SetElements~754c162338.html">Matrix::SetElements</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_IsIdentity~423f21d688.html">Matrix::IsIdentity</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_IsInvertible~e23fe59e43.html">Matrix::IsInvertible</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_TryInvert~49905e1d78.html">Matrix::TryInvert</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Invert~88a911c0be.html">Matrix::Invert</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Translate~e0424241be.html">Matrix::Translate</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Scale~bf6a54ce04.html">Matrix::Scale</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Rotate~5e6f213807.html">Matrix::Rotate</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_RotateAt~041c2f6c93.html">Matrix::RotateAt</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Multiply~f6d6a62867.html">Matrix::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Reset~bd7708b8e2.html">Matrix::Reset</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_TransformPoint~0969a242a9.html">Matrix::TransformPoint</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_TransformVector~bfab2e6d3c.html">Matrix::TransformVector</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_TransformPoints~531a6deabc.html">Matrix::TransformPoints</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_Equals~acf03e4cd5.html">Matrix::Equals</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Matrix_ToText~16565011c7.html">Matrix::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

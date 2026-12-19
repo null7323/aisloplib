@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnthropicClient::ChatWithTools（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Agent.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Agent.html">Agent</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AnthropicClient::ChatWithTools</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Agent/AiClients.h</code> · 第 547 行 · 命名空间 <code>ASL::Agent</code></p>
+<h2>签名</h2>
+<pre><code>AiChatResult ChatWithTools(const Collections::List&lt;AiChatMessage&gt;&amp; messages, const Serialization::JsonValue&amp; tools, const String&amp; model = String())</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>工具调用对话（Anthropic Messages 协议）。tools 为 ToolRegistry::ToolsJsonAnthropic() 的结果（{&quot;name&quot;,&quot;description&quot;, &quot;input_schema&quot;} 数组）。</p><h3>补充说明</h3><p>协议适配要点（第 73 轮）：Anthropic 的 tool 结果以 user 消息里 type==&quot;tool_result&quot; 块回传（OpenAI 是独立的 role==&quot;tool&quot; 消息）； AgentLoop 的轨迹只有文本内容，未保留 tool_use id，因此本轮把 tool 结果作为带前缀的纯文本 user 消息回传（&quot;Tool &lt;name&gt; result: ...&quot;） ——单轮工具调用可正常闭环；需要精确 tool_result 块的多轮嵌套调用 是已登记的后续工作。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>AnthropicClient</code> 实例。 返回类型：<code>AiChatResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>messages</code></td><td><code>const Collections::List&lt;AiChatMessage&gt;&amp;</code></td><td>消息轨迹（AgentLoop 的 user/assistant/tool 序列）。</td></tr><tr><td><code>tools</code></td><td><code>const Serialization::JsonValue&amp;</code></td><td>Anthropic 形状的工具定义数组。</td></tr><tr><td><code>model</code></td><td><code>const String&amp;</code></td><td>模型标识（空 = 用默认模型）。（默认 <code>String()</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>AiChatResult</code></li>
+<li><strong>返回说明</strong>：统一回复。**Raw 已归一化为 OpenAI 形状**： content 里的 tool_use 块合成为 choices[0].message.tool_calls （arguments 是 JSON 文本），text 块拼成 message.content； AgentLoop::Run 因此无需任何改动即可驱动 Anthropic 工具循环。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Agent/AiClients.h&quot;
+
+using ExampleType = ASL::Agent::AnthropicClient;
+ExampleType instance{};
+instance.ChatWithTools({}, {});</code></pre>
+<h2>预期结果</h2>
+<p>统一回复。**Raw 已归一化为 OpenAI 形状**： content 里的 tool_use 块合成为 choices[0].message.tool_calls （arguments 是 JSON 文本），text 块拼成 message.content； AgentLoop::Run 因此无需任何改动即可驱动 Anthropic 工具循环。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Agent/field/AnthropicClient_ApiKey~e4fa73c2f8.html">AnthropicClient::ApiKey</a> <span class="badge">字段</span></li><li><a href="../../Agent/method/AnthropicClient_String~00e655d836.html">AnthropicClient::String</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AnthropicClient_String~25d19ae69d.html">AnthropicClient::String</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AnthropicClient_String~956a06e78c.html">AnthropicClient::String</a> <span class="badge">方法</span></li><li><a href="../../Agent/field/AnthropicClient_MaxTokens~ba2bc6be0c.html">AnthropicClient::MaxTokens</a> <span class="badge">字段</span></li><li><a href="../../Agent/method/AnthropicClient_quiet_NaN~cd483e912f.html">AnthropicClient::quiet_NaN</a> <span class="badge">方法</span></li><li><a href="../../Agent/field/AnthropicClient_SystemPrompt~9ed6b374fc.html">AnthropicClient::SystemPrompt</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/AnthropicClient_Client~90c4c4c2e6.html">AnthropicClient::Client</a> <span class="badge">字段</span></li><li><a href="../../Agent/field/AnthropicClient_pendingToolCalls_~4555c60f0a.html">AnthropicClient::pendingToolCalls_</a> <span class="badge">字段</span></li><li><a href="../../Agent/method/AnthropicClient_Chat~2bc18ccf19.html">AnthropicClient::Chat</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/AnthropicClient_ChatWithTools~ee16e82b07.html">AnthropicClient::ChatWithTools</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

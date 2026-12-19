@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rv32Memory::Write8（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Rv32Memory::Write8</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/RiscV/Rv32Memory.h</code> · 第 141 行 · 命名空间 <code>ASL::Emulation::RiscV</code></p>
+<h2>签名</h2>
+<pre><code>void Write8(UInt32 address, UInt8 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>写一个字节（页不存在时自动分配）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Rv32Memory</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>address</code></td><td><code>UInt32</code></td><td>32 位物理地址。</td></tr><tr><td><code>value</code></td><td><code>UInt8</code></td><td>要写入的字节。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/RiscV/Rv32Memory.h&quot;
+
+using ExampleType = ASL::Emulation::RiscV::Rv32Memory;
+ExampleType instance{};
+instance.Write8(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/field/Rv32Memory_PageShift~350622745a.html">Rv32Memory::PageShift</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Rv32Memory_PageSize~24f41f47d3.html">Rv32Memory::PageSize</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Rv32Memory_PageMask~08686a8924.html">Rv32Memory::PageMask</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Rv32Memory_Level1Shift~8374ade1bf.html">Rv32Memory::Level1Shift</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Rv32Memory_TableCount~4c015b9c58.html">Rv32Memory::TableCount</a> <span class="badge">字段</span></li><li><a href="../../Emulation/method/Rv32Memory_Rv32Memory~a6410264c3.html">Rv32Memory::Rv32Memory</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_-Rv32Memory~099d76b7fb.html">Rv32Memory::~Rv32Memory</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Rv32Memory~6b6e5eb7e8.html">Rv32Memory::Rv32Memory</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_operator~70fd58728b.html">Rv32Memory::operator</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Rv32Memory~c2d9b1b45a.html">Rv32Memory::Rv32Memory</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_operator~7cfe345ccb.html">Rv32Memory::operator</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Read8~fb3d906b20.html">Rv32Memory::Read8</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Read16~01254899d0.html">Rv32Memory::Read16</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Read32~f63551415a.html">Rv32Memory::Read32</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Write8~7245574062.html">Rv32Memory::Write8</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Write16~6d21c225e3.html">Rv32Memory::Write16</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Write32~6ad03c5768.html">Rv32Memory::Write32</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_LoadImage~411e18d7a6.html">Rv32Memory::LoadImage</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_LoadWords~cd2706d7c3.html">Rv32Memory::LoadWords</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_Fill~8715e999b0.html">Rv32Memory::Fill</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Memory_IsMapped~0915bce004.html">Rv32Memory::IsMapped</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

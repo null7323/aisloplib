@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SipHash::Compute13（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SipHash::Compute13</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/SipHash.h</code> · 第 98 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static UInt64 Compute13(const Byte key[16], const void* data, SizeType length) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算 SipHash-1-3：更快的变体，抗碰撞弱于 2-4。</p><h3>补充说明</h3><p>论文把 1-3 列为性能优先的备选参数：压缩轮数与终结轮数各减 1， 每 8 字节少 2 次 SipRound，短输入上大致快 1.5 倍。代价是差分 / 伪造攻击的安全裕度下降（论文给出的攻击复杂度随之显著降低）， 因此除非协议已经固定该参数，否则应优先使用 <code>Compute24</code>。 注意 1-3 与 2-4 的结果不兼容，混用会造成静默的校验失败。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Compute13(...)</code> 直接调用，无需实例。 返回类型：<code>UInt64</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const Byte</code></td><td>16 字节密钥；前 8 字节为 k0，后 8 字节为 k1（均按小端解释）。</td></tr><tr><td><code>data</code></td><td><code>const void*</code></td><td>输入字节起点； 为 0 时可为 nullptr。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>输入字节长度。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：64 位哈希值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/SipHash.h&quot;
+
+ASL::Cryptography::SipHash::Compute13(1, nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>64 位哈希值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/method/SipHash_Compute24~d254c38c8d.html">SipHash::Compute24</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/SipHash_Compute13~e735666d3f.html">SipHash::Compute13</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/type/SipHash_Streaming~005c518085.html">SipHash::Streaming</a> <span class="badge">类型</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

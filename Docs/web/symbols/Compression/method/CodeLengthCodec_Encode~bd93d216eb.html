@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeLengthCodec::Encode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CodeLengthCodec::Encode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/HuffmanCoding.h</code> · 第 546 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>static void Encode(const UInt8* lengths, UInt32 count, Collections::List&lt;CodeLengthRun&gt;&amp; out)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把码长表编码为游程序列。</p><h3>补充说明</h3><p>游程阈值刻意与 RFC 对齐：零游程 3~10 用 17、11~138 用 18，非零游程 3~6 用 16。把阈值调得更激进（例如 2 也用游程）会让码长表的位数变多， 因为游程符号自身还要占 1~7 位。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Encode(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>lengths</code></td><td><code>const UInt8*</code></td><td>码长表；每项 0~15。</td></tr><tr><td><code>count</code></td><td><code>UInt32</code></td><td>码长个数，0 时输出为空。</td></tr><tr><td><code>out</code></td><td><code>Collections::List&lt;CodeLengthRun&gt;&amp;</code></td><td>输出容器；内容被追加（不清空），便于把字面量表与距离表 拼进同一个码长流。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/HuffmanCoding.h&quot;
+
+// 准备 out（类型 Collections::List&lt;CodeLengthRun&gt;&amp;）
+ASL::Compression::CodeLengthCodec::Encode(1, 1, out);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/field/CodeLengthCodec_SymbolCount~1ab3c2b440.html">CodeLengthCodec::SymbolCount</a> <span class="badge">字段</span></li><li><a href="../../Compression/method/CodeLengthCodec_CodeLengthCodec~ea6f66961a.html">CodeLengthCodec::CodeLengthCodec</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CodeLengthCodec_Encode~bd93d216eb.html">CodeLengthCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CodeLengthCodec_Decode~2dbaba4923.html">CodeLengthCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CodeLengthCodec_Frequencies~fcde0176af.html">CodeLengthCodec::Frequencies</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CodeLengthCodec_ExtraBitCount~22de5d8be0.html">CodeLengthCodec::ExtraBitCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

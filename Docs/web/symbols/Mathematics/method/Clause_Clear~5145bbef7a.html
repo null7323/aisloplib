@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clause::Clear（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Clause::Clear</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/SatSolving.h</code> · 第 152 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>void Clear() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空所有文字，保留已分配容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Clause</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/SatSolving.h&quot;
+
+using ExampleType = ASL::Mathematics::Clause;
+ExampleType instance{};
+instance.Clear();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/alias/Clause_Storage~75cd9a5a9f.html">Clause::Storage</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/method/Clause_Clause~7194cf0bca.html">Clause::Clause</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_Push~0b94b445fc.html">Clause::Push</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_Reserve~0cc017a1ee.html">Clause::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_Clear~5145bbef7a.html">Clause::Clear</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_Count~937a7b66c6.html">Clause::Count</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_IsEmpty~699d114d2c.html">Clause::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_IsUnit~d31464f1b4.html">Clause::IsUnit</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_IsBinary~f2e10add0e.html">Clause::IsBinary</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_operator~2fde5fe40f.html">Clause::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_Literals~8b3d127814.html">Clause::Literals</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_Contains~15a2005c77.html">Clause::Contains</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_IsTautology~4d1f4818a1.html">Clause::IsTautology</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Clause_IsSatisfiedBy~847c197714.html">Clause::IsSatisfiedBy</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShortestPath::BellmanFord（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ShortestPath::BellmanFord</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/GraphAlgorithms.h</code> · 第 909 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool BellmanFord(const Graph&amp; graph, SizeType source, ShortestPathResult&amp; out, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Bellman-Ford 单源最短路，支持负权并检测负环。</p><h3>补充说明</h3><p>时间复杂度 O(V * E)，空间 O(V)。对全部边做 V-1 轮松弛，第 V 轮若仍能 松弛说明存在负环。提前退出条件（某一轮没有任何更新）让常见输入的实际 轮数远小于 V。 不可达顶点保持 +infinity，且不参与松弛（infinity + w 仍是 infinity， 但显式跳过可以避免 -infinity 之类的病态输入干扰判断）。 负环只报告&quot;存在&quot;，不给出环上的顶点；需要定位环时可在失败后用 <code>GraphTraversal::FindCycle</code> 检查子图。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BellmanFord(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>graph</code></td><td><code>const Graph&amp;</code></td><td>待计算的图；允许负权边，无向图的负权边必然被视为负环。</td></tr><tr><td><code>source</code></td><td><code>SizeType</code></td><td>源点编号，越界时返回 false。</td></tr><tr><td><code>out</code></td><td><code>ShortestPathResult&amp;</code></td><td>结果输出；检测到负环时内容未定义。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true；源点越界或存在从源点可达的负环时返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/GraphAlgorithms.h&quot;
+
+ASL::ShortestPathResult out{};
+ASL::String error{};
+ASL::Algorithms::ShortestPath::BellmanFord({}, 1, out, error);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true；源点越界或存在从源点可达的负环时返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/ShortestPath_Dijkstra~b1037e3162.html">ShortestPath::Dijkstra</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/ShortestPath_BellmanFord~edecebefaa.html">ShortestPath::BellmanFord</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/ShortestPath_FloydWarshall~1fe7445088.html">ShortestPath::FloydWarshall</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/ShortestPath_AStar~5aec88019c.html">ShortestPath::AStar</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

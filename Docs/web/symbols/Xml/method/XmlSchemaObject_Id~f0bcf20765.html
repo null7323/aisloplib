@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XmlSchemaObject::Id（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Xml.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Xml.html">Xml</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>XmlSchemaObject::Id</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Xml/Schema/XmlSchema.h</code> · 第 369 行 · 命名空间 <code>ASL::Xml::Schema</code></p>
+<h2>签名</h2>
+<pre><code>const String&amp; Id() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>返回组件的 xs:ID 属性值，用于在 schema 内唯一标识该组件；未设置时为空串。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>XmlSchemaObject</code> 实例。 返回类型：<code>const String&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const String&amp;</code></li>
+<li><strong>返回说明</strong>：Id 字符串的常量引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Xml/Schema/XmlSchema.h&quot;
+
+using ExampleType = ASL::Xml::Schema::XmlSchemaObject;
+ExampleType instance{};
+instance.Id();</code></pre>
+<h2>预期结果</h2>
+<p>Id 字符串的常量引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Xml/method/XmlSchemaObject_XmlSchemaObject~18afee0493.html">XmlSchemaObject::XmlSchemaObject</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaObject_-XmlSchemaObject~0bcf95c86a.html">XmlSchemaObject::~XmlSchemaObject</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaObject_Id~f0bcf20765.html">XmlSchemaObject::Id</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaObject_SetId~9c57cec5c8.html">XmlSchemaObject::SetId</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaObject_LineNumber~8aa86b51c8.html">XmlSchemaObject::LineNumber</a> <span class="badge">方法</span></li><li><a href="../../Xml/method/XmlSchemaObject_LinePosition~feb9ad5b39.html">XmlSchemaObject::LinePosition</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

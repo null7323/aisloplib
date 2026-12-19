@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveletTree::RangeQuantile（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WaveletTree::RangeQuantile</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Succinct.h</code> · 第 739 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 RangeQuantile(SizeType left, SizeType right, SizeType k) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>区间第 k 小：返回 [left, right) 里第 k 小的符号，**k 为 0 基**。</p><h3>补充说明</h3><p>自根向下，每层用两次 rank 把区间映射到选中子节点，直到叶节点即答案。 代价 O(值域位宽 × log n) = O(log σ × log n)，不扫描区间元素。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>WaveletTree</code> 实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>left</code></td><td><code>SizeType</code></td><td>区间左端（含），越界自动夹取。</td></tr><tr><td><code>right</code></td><td><code>SizeType</code></td><td>区间右端（不含），越界自动夹取。</td></tr><tr><td><code>k</code></td><td><code>SizeType</code></td><td>0 基名次：k = 0 取最小值，k = right - left - 1 取最大值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：第 k 小的符号；区间为空或 k 越界时返回 <code>InvalidSymbol</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Succinct.h&quot;
+
+using ExampleType = ASL::Collections::WaveletTree;
+ExampleType instance{};
+instance.RangeQuantile(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>第 k 小的符号；区间为空或 k 越界时返回 <code>InvalidSymbol</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/field/WaveletTree_ByteAlphabet~5e37649de2.html">WaveletTree::ByteAlphabet</a> <span class="badge">字段</span></li><li><a href="../../Collections/method/WaveletTree_WaveletTree~4727f0ee73.html">WaveletTree::WaveletTree</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_WaveletTree~a318406149.html">WaveletTree::WaveletTree</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_Build~3b30218e7e.html">WaveletTree::Build</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_Clear~e93f1449af.html">WaveletTree::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_Count~51a145ee15.html">WaveletTree::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_IsEmpty~6fa6b6edd4.html">WaveletTree::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_MaxSymbol~37434be9bc.html">WaveletTree::MaxSymbol</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_NodeCount~e77192d7d8.html">WaveletTree::NodeCount</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_SpaceBytes~98a77fb092.html">WaveletTree::SpaceBytes</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_RangeQuantile~6e1141011d.html">WaveletTree::RangeQuantile</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_RangeCount~8509031465.html">WaveletTree::RangeCount</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_RangePositions~0513a2c337.html">WaveletTree::RangePositions</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_Access~f922364b2f.html">WaveletTree::Access</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/WaveletTree_SymbolAt~30364d7f57.html">WaveletTree::SymbolAt</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

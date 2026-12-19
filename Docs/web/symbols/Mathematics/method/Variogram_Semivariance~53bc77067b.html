@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variogram::Semivariance（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Variogram::Semivariance</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Kriging.h</code> · 第 341 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static Float64 Semivariance(VariogramModel model, const VariogramParameters&amp; params, Float64 distance) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>克里金 / 高斯过程实际使用的半方差：与 <code>Evaluate</code> 逐点相同，只有 h = 0 处返回 0（半方差的数学定义 γ(0) = 0）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Semivariance(...)</code> 直接调用，无需实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>model</code></td><td><code>VariogramModel</code></td><td>模型类型。</td></tr><tr><td><code>params</code></td><td><code>const VariogramParameters&amp;</code></td><td>模型参数。</td></tr><tr><td><code>distance</code></td><td><code>Float64</code></td><td>点间距离，负值与 NaN 一律按 0 处理。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：半方差 γ(h)，且 γ(0) = 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Kriging.h&quot;
+
+ASL::Mathematics::Variogram::Semivariance(VariogramModel{}, {}, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>半方差 γ(h)，且 γ(0) = 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/Variogram_Variogram~fb84552fae.html">Variogram::Variogram</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Variogram_Evaluate~5ded71b959.html">Variogram::Evaluate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Variogram_Semivariance~53bc77067b.html">Variogram::Semivariance</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Variogram_ModelName~3662b19af8.html">Variogram::ModelName</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Variogram_Distance~ca8a6099a1.html">Variogram::Distance</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Variogram_IsValid~90cc1eb1a6.html">Variogram::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Variogram_Covariance~63286f3486.html">Variogram::Covariance</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

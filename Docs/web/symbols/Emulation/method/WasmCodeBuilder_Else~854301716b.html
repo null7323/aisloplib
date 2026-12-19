@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WasmCodeBuilder::Else（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WasmCodeBuilder::Else</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/Wasm/WasmMvpInterpreter.h</code> · 第 430 行 · 命名空间 <code>ASL::Emulation::Wasm</code></p>
+<h2>签名</h2>
+<pre><code>WasmCodeBuilder&amp; Else()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>追加 else。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>WasmCodeBuilder</code> 实例。 返回类型：<code>WasmCodeBuilder&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>WasmCodeBuilder&amp;</code></li>
+<li><strong>返回说明</strong>：自身引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/Wasm/WasmMvpInterpreter.h&quot;
+
+using ExampleType = ASL::Emulation::Wasm::WasmCodeBuilder;
+ExampleType instance{};
+instance.Else();</code></pre>
+<h2>预期结果</h2>
+<p>自身引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/method/WasmCodeBuilder_Op~1d3913f5b7.html">WasmCodeBuilder::Op</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_U32~9a5ecffb09.html">WasmCodeBuilder::U32</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_I32Const~6d9442008d.html">WasmCodeBuilder::I32Const</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_I64Const~27990048ef.html">WasmCodeBuilder::I64Const</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_F32Const~ae078ae486.html">WasmCodeBuilder::F32Const</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_F64Const~e7a58222b7.html">WasmCodeBuilder::F64Const</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_I32Extend8S~061847a85b.html">WasmCodeBuilder::I32Extend8S</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_I32Extend16S~99befa72fe.html">WasmCodeBuilder::I32Extend16S</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_I64Extend8S~1c4ddd935e.html">WasmCodeBuilder::I64Extend8S</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_I64Extend16S~aaf1f2554a.html">WasmCodeBuilder::I64Extend16S</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_I64Extend32S~c269c10072.html">WasmCodeBuilder::I64Extend32S</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_SaturatingTrunc~b710c5c7fa.html">WasmCodeBuilder::SaturatingTrunc</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_MemoryCopy~8878f5a8a1.html">WasmCodeBuilder::MemoryCopy</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_MemoryFill~712ada3ee3.html">WasmCodeBuilder::MemoryFill</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Block~148a7fddca.html">WasmCodeBuilder::Block</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Loop~9bc911a3f9.html">WasmCodeBuilder::Loop</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_If~4e63d54da5.html">WasmCodeBuilder::If</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Else~854301716b.html">WasmCodeBuilder::Else</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_End~ff304c6577.html">WasmCodeBuilder::End</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Br~d845f12b2f.html">WasmCodeBuilder::Br</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_BrIf~33deb54a01.html">WasmCodeBuilder::BrIf</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_BrTable~936a0a0a7c.html">WasmCodeBuilder::BrTable</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Return~ea402a91d8.html">WasmCodeBuilder::Return</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_CallIndirect~c72d2f18fa.html">WasmCodeBuilder::CallIndirect</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Call~b2ef7007c4.html">WasmCodeBuilder::Call</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Drop~db09244891.html">WasmCodeBuilder::Drop</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Select~282ceb22c9.html">WasmCodeBuilder::Select</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_LocalGet~8c1c8151a1.html">WasmCodeBuilder::LocalGet</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_LocalSet~52a6a4ea43.html">WasmCodeBuilder::LocalSet</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_LocalTee~39ad43adfb.html">WasmCodeBuilder::LocalTee</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_GlobalGet~a18ea8bfdb.html">WasmCodeBuilder::GlobalGet</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_GlobalSet~02c89bdfee.html">WasmCodeBuilder::GlobalSet</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_MemorySize~db518ec56e.html">WasmCodeBuilder::MemorySize</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_MemoryGrow~ec8a544bf7.html">WasmCodeBuilder::MemoryGrow</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Memory~fad51ce4f3.html">WasmCodeBuilder::Memory</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/WasmCodeBuilder_Code~e0f981ec5b.html">WasmCodeBuilder::Code</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

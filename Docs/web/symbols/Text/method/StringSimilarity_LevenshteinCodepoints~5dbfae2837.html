@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StringSimilarity::LevenshteinCodepoints（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StringSimilarity::LevenshteinCodepoints</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/StringSimilarity.h</code> · 第 234 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType LevenshteinCodepoints(StringView a, StringView b)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Levenshtein 编辑距离的 **Unicode 码点级**变体：多字节字符（CJK、 带变音符的拉丁字母、emoji）按一个&quot;字符&quot;计，而不是按 UTF-8 字节计。</p><h3>补充说明</h3><p>与按字节的 <code>Levenshtein</code> 的差异：&quot;héllo&quot; vs &quot;hello&quot; 字节距离是 2（é 占 2 字节），码点距离是 1（é 是一个码点）—— 用户感知的&quot;错了一个字符&quot;应当报告 1。先解码成码点数组再跑同一套 滚动数组 DP，复杂度 O(m*n)（m、n 为码点数），空间 O(min(m,n))。 组合字符（NFD 的 combining accent）按独立码点计——需要 NFC 归一 后比较的场景应先归一化再调用（本库不做 Unicode 归一化）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::LevenshteinCodepoints(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>a</code></td><td><code>StringView</code></td><td>第一个视图。</td></tr><tr><td><code>b</code></td><td><code>StringView</code></td><td>第二个视图。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：码点级编辑距离。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/StringSimilarity.h&quot;
+
+ASL::Text::StringSimilarity::LevenshteinCodepoints(ASL::StringView(&quot;value&quot;), ASL::StringView(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>码点级编辑距离。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/method/StringSimilarity_StringSimilarity~cd5bba81e8.html">StringSimilarity::StringSimilarity</a> <span class="badge">方法</span></li><li><a href="../../Text/field/StringSimilarity_InlineDpCapacity~50cfa3f709.html">StringSimilarity::InlineDpCapacity</a> <span class="badge">字段</span></li><li><a href="../../Text/method/StringSimilarity_Levenshtein~a46f1e738c.html">StringSimilarity::Levenshtein</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DecodeCodepoints~69f44a2315.html">StringSimilarity::DecodeCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_CodepointCount~775279b376.html">StringSimilarity::CodepointCount</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_LevenshteinCodepoints~5dbfae2837.html">StringSimilarity::LevenshteinCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_LevenshteinGraphemes~78e1cd9dab.html">StringSimilarity::LevenshteinGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroGraphemes~15bec023b2.html">StringSimilarity::JaroGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroWinklerGraphemes~d6afee608a.html">StringSimilarity::JaroWinklerGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DiceCoefficientGraphemes~3b101682e2.html">StringSimilarity::DiceCoefficientGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DamerauLevenshtein~3f34181b80.html">StringSimilarity::DamerauLevenshtein</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_Hamming~14b13eae40.html">StringSimilarity::Hamming</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_LongestCommonSubsequence~174ba59719.html">StringSimilarity::LongestCommonSubsequence</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_Jaro~ccb07f4ac6.html">StringSimilarity::Jaro</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroCodepoints~bc76200c5a.html">StringSimilarity::JaroCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroWinklerCodepoints~2b7a7204f8.html">StringSimilarity::JaroWinklerCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DiceCoefficientCodepoints~0ce30c0fda.html">StringSimilarity::DiceCoefficientCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroWinkler~31370f6e7d.html">StringSimilarity::JaroWinkler</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DiceCoefficient~594b5f5638.html">StringSimilarity::DiceCoefficient</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_NormalizedLevenshtein~09066917a7.html">StringSimilarity::NormalizedLevenshtein</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

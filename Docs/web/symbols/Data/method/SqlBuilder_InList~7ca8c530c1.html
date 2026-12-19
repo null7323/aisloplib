@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SqlBuilder::InList（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SqlBuilder::InList</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/QueryBuilder.h</code> · 第 989 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>static String InList(const Collections::List&lt;String&gt;&amp; values, SqlDialect dialect, Collections::List&lt;SqlParameter&gt;&amp; parameters, const String&amp; prefix = String(&quot;p&quot;))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把一组值拼成 <code>IN (...)</code> 需要的括号列表，每个值占一个参数。</p><h3>补充说明</h3><p>值本身只进参数表，不会被拼进括号里，因此不需要对引号做任何处理，天然免疫注入。 编号同样接续 的现有长度，可与 <code>Bind</code> 混用。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::InList(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>values</code></td><td><code>const Collections::List&lt;String&gt;&amp;</code></td><td>参与 IN 的文本值。</td></tr><tr><td><code>dialect</code></td><td><code>SqlDialect</code></td><td>目标方言，决定括号里的引用写法。</td></tr><tr><td><code>parameters</code></td><td><code>Collections::List&lt;SqlParameter&gt;&amp;</code></td><td>输出参数表，新参数追加在已有元素之后。</td></tr><tr><td><code>prefix</code></td><td><code>const String&amp;</code></td><td>参数名前缀，默认 <code>p</code>，即 <code>p0</code>、<code>p1</code>……（默认 <code>String(&quot;p&quot;)</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：形如 <code>(@p0,@p1,@p2)</code> 的片段； 为空时返回空串 （<code>IN ()</code> 在所有方言里都是语法错误，调用方应据此跳过整个条件）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/QueryBuilder.h&quot;
+
+// 准备 parameters（类型 Collections::List&lt;SqlParameter&gt;&amp;）
+ASL::Data::SqlBuilder::InList(ASL::String(&quot;value&quot;), SqlDialect{}, parameters);</code></pre>
+<h2>预期结果</h2>
+<p>形如 <code>(@p0,@p1,@p2)</code> 的片段； 为空时返回空串 （<code>IN ()</code> 在所有方言里都是语法错误，调用方应据此跳过整个条件）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/SqlBuilder_Bind~b619abee56.html">SqlBuilder::Bind</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlBuilder_InList~7ca8c530c1.html">SqlBuilder::InList</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlBuilder_IsSafeIdentifier~ba0530dc38.html">SqlBuilder::IsSafeIdentifier</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

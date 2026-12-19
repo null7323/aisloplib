@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BytePatternScanner::TryCompileMasked（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ReverseEngineering.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ReverseEngineering.html">ReverseEngineering</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BytePatternScanner::TryCompileMasked</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ReverseEngineering/BytePattern.h</code> · 第 181 行 · 命名空间 <code>ASL::ReverseEngineering</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryCompileMasked(const Collections::List&lt;Byte&gt;&amp; values, const Collections::List&lt;Byte&gt;&amp; mask, CompiledPattern&amp; pattern)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>直接用「值数组 + 掩码数组」构造编译模式。</p><h3>补充说明</h3><p>这是给「半字节有效」这类精细模糊度留的入口。 掩码中间值必须被真正支持：把它当成布尔（非 0 即要求相等）会让 <code>0xF0</code> 掩码退化成 <code>0xFF</code>，从而漏掉所有低半字节不同的匹配。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryCompileMasked(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>values</code></td><td><code>const Collections::List&lt;Byte&gt;&amp;</code></td><td>期望字节值。</td></tr><tr><td><code>mask</code></td><td><code>const Collections::List&lt;Byte&gt;&amp;</code></td><td>等长掩码；<code>0xFF</code> 精确比较、<code>0x00</code> 任意。 中间值表示按位比较（例如 <code>0xF0</code> 只比较高 4 位）。</td></tr><tr><td><code>pattern</code></td><td><code>CompiledPattern&amp;</code></td><td>输出：编译模式。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：长度一致且非空返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ReverseEngineering/BytePattern.h&quot;
+
+ASL::CompiledPattern pattern{};
+ASL::ReverseEngineering::BytePatternScanner::TryCompileMasked(1, 1, pattern);</code></pre>
+<h2>预期结果</h2>
+<p>长度一致且非空返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ReverseEngineering/field/BytePatternScanner_NPos~5f275763ed.html">BytePatternScanner::NPos</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_BytePatternScanner~95171f4be3.html">BytePatternScanner::BytePatternScanner</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_TryParse~91bff319f6.html">BytePatternScanner::TryParse</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_TryCompileMasked~add71f2ea1.html">BytePatternScanner::TryCompileMasked</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_FindFirst~f70101e262.html">BytePatternScanner::FindFirst</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_ScanAll~cf114c2081.html">BytePatternScanner::ScanAll</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_ScanMultiple~6ae371453c.html">BytePatternScanner::ScanMultiple</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_MatchesAt~498b029ea3.html">BytePatternScanner::MatchesAt</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

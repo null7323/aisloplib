@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinaryReader::EndOfStream（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BinaryReader::EndOfStream</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Readers.h</code> · 第 184 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>bool EndOfStream()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否已到末尾（会尝试读 1 字节并回退；不可定位的流返回 false）</p><h3>补充说明</h3><p>探测需要 <code>CanSeek</code> 且一次额外的读 + 定位，代价高于普通读取； 循环里逐条判断会影响性能，且对&quot;恰好读完&quot;的流会多一次空读。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BinaryReader</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：已无字节可读时为 true；不可定位的流恒为 false；回退失败被忽略。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Readers.h&quot;
+
+using ExampleType = ASL::IO::BinaryReader;
+ExampleType instance{};
+instance.EndOfStream();</code></pre>
+<h2>预期结果</h2>
+<p>已无字节可读时为 true；不可定位的流恒为 false；回退失败被忽略。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/BinaryReader_BinaryReader~409d97a2b1.html">BinaryReader::BinaryReader</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_BinaryReader~cb7f79c2ef.html">BinaryReader::BinaryReader</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_operator~0c5a799ef0.html">BinaryReader::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_BaseStream~58578435c5.html">BinaryReader::BaseStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_LeaveOpen~aa9aec6faa.html">BinaryReader::LeaveOpen</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_EndOfStream~0a690ad3e8.html">BinaryReader::EndOfStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadBoolean~c60c717557.html">BinaryReader::ReadBoolean</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadByte~1ac7dd9b33.html">BinaryReader::ReadByte</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadSByte~22781e200d.html">BinaryReader::ReadSByte</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadInt16~30b01ff965.html">BinaryReader::ReadInt16</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadUInt16~14f12d2628.html">BinaryReader::ReadUInt16</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadInt32~c36880a53a.html">BinaryReader::ReadInt32</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadUInt32~74b572cd5d.html">BinaryReader::ReadUInt32</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadInt64~d33834fae4.html">BinaryReader::ReadInt64</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadUInt64~75c234f28f.html">BinaryReader::ReadUInt64</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadSingle~1f14df763a.html">BinaryReader::ReadSingle</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadDouble~3c25208fb1.html">BinaryReader::ReadDouble</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadBytes~e12c583cf0.html">BinaryReader::ReadBytes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadBytes~526dd9b8c1.html">BinaryReader::ReadBytes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_Skip~e2280c178f.html">BinaryReader::Skip</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadString~0515c1d18a.html">BinaryReader::ReadString</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadString~cd44ee8b61.html">BinaryReader::ReadString</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadChar~72cf8e83d4.html">BinaryReader::ReadChar</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_ReadChars~5deba68c9c.html">BinaryReader::ReadChars</a> <span class="badge">方法</span></li><li><a href="../../IO/method/BinaryReader_PeekChar~acf13a78ab.html">BinaryReader::PeekChar</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

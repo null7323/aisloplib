@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReverseAutodiff::Adjoint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ReverseAutodiff::Adjoint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/ReverseAutodiff.h</code> · 第 218 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Adjoint(SizeType index) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>节点伴随值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ReverseAutodiff</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>参数 index 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：返回 <code>Float64</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/ReverseAutodiff.h&quot;
+
+using ExampleType = ASL::Numerics::ReverseAutodiff;
+ExampleType instance{};
+instance.Adjoint(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回按语义计算得到的数值结果；非法输入时按接口约定返回回退值或错误码。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/ReverseAutodiff_MaximumNodes~f9cb7bec4d.html">ReverseAutodiff::MaximumNodes</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/ReverseAutodiff_ReverseAutodiff~bbd3bba0d0.html">ReverseAutodiff::ReverseAutodiff</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_CreateVariable~5bb3cac38b.html">ReverseAutodiff::CreateVariable</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Add~f2bd64bb66.html">ReverseAutodiff::Add</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Subtract~4587fe9aca.html">ReverseAutodiff::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Multiply~5c984f2a79.html">ReverseAutodiff::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Divide~b7ff3bd893.html">ReverseAutodiff::Divide</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Exponential~599464d30c.html">ReverseAutodiff::Exponential</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Logarithm~c682820a07.html">ReverseAutodiff::Logarithm</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Sine~05acf26437.html">ReverseAutodiff::Sine</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Cosine~8f1f24b344.html">ReverseAutodiff::Cosine</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Backward~8ba423760b.html">ReverseAutodiff::Backward</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Value~b5d9ec6a71.html">ReverseAutodiff::Value</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Adjoint~94dc75b64f.html">ReverseAutodiff::Adjoint</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_ValidNode~6244c10095.html">ReverseAutodiff::ValidNode</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Clear~1219a1e6be.html">ReverseAutodiff::Clear</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/ReverseAutodiff_Count~dc9a789517.html">ReverseAutodiff::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

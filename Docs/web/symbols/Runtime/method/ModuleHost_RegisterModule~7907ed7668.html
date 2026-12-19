@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModuleHost::RegisterModule（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ModuleHost::RegisterModule</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/ModuleHost.h</code> · 第 173 行 · 命名空间 <code>ASL::Runtime</code></p>
+<h2>签名</h2>
+<pre><code>bool RegisterModule(StringView name, Int32 dependency1, Int32 dependency2, Hook initialize, Hook start, Hook stop)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>注册模块；名字重复或依赖下标无效返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ModuleHost</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>StringView</code></td><td>参数 name 的含义与约束见语义说明。</td></tr><tr><td><code>dependency1</code></td><td><code>Int32</code></td><td>参数 dependency1 的含义与约束见语义说明。</td></tr><tr><td><code>dependency2</code></td><td><code>Int32</code></td><td>参数 dependency2 的含义与约束见语义说明。</td></tr><tr><td><code>initialize</code></td><td><code>Hook</code></td><td>参数 initialize 的含义与约束见语义说明。</td></tr><tr><td><code>start</code></td><td><code>Hook</code></td><td>参数 start 的含义与约束见语义说明。</td></tr><tr><td><code>stop</code></td><td><code>Hook</code></td><td>参数 stop 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/ModuleHost.h&quot;
+
+using ExampleType = ASL::Runtime::ModuleHost;
+ExampleType instance{};
+instance.RegisterModule(ASL::StringView(&quot;value&quot;), 1, 1, Hook{}, Hook{}, Hook{});</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/alias/ModuleHost_Hook~2bd415a691.html">ModuleHost::Hook</a> <span class="badge">别名</span></li><li><a href="../../Runtime/type/ModuleHost_ModuleState~7d0ca78978.html">ModuleHost::ModuleState</a> <span class="badge">类型</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Registered~133df9dc99.html">ModuleHost::Registered</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Initialized~683084c113.html">ModuleHost::Initialized</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Started~2e5b211b18.html">ModuleHost::Started</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Stopped~062e258aad.html">ModuleHost::Stopped</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Failed~4e35990528.html">ModuleHost::Failed</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Missing~090a6a2c7c.html">ModuleHost::Missing</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/type/ModuleHost_LogEntry~d64a77fd08.html">ModuleHost::LogEntry</a> <span class="badge">类型</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleHost~65e128d254.html">ModuleHost::ModuleHost</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleHost~a1f151bf1e.html">ModuleHost::ModuleHost</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_operator~4d7da10c50.html">ModuleHost::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleHost~fe412265ca.html">ModuleHost::ModuleHost</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_operator~0892bfe273.html">ModuleHost::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_RegisterModule~7907ed7668.html">ModuleHost::RegisterModule</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Initialize~c89848d7b8.html">ModuleHost::Initialize</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Start~83832196e4.html">ModuleHost::Start</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Stop~39865f3489.html">ModuleHost::Stop</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Clear~140981f2d0.html">ModuleHost::Clear</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleCount~05754c569c.html">ModuleHost::ModuleCount</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_LogCount~9da5f2ca53.html">ModuleHost::LogCount</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_LogAt~91e5cb2c05.html">ModuleHost::LogAt</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_StateOf~a530dce306.html">ModuleHost::StateOf</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

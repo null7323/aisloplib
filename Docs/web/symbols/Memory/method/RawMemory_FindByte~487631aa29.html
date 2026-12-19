@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RawMemory::FindByte（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RawMemory::FindByte</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/RawMemory.h</code> · 第 275 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType FindByte(const void* data, SizeType length, Byte value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>在字节序列中查找单字节，返回首次出现的下标；未找到返回 NPos。 为什么用 memchr：它是 C 标准库针对单字节扫描优化的实现（通常向量化）， 比手写循环快；返回指针再相减得到下标，避免自己管理循环变量。</p><h3>补充说明</h3><p>length == 0 或 data 为空时返回 NPos；找不到亦返回 NPos。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::FindByte(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const void*</code></td><td>字节序列首地址。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>要扫描的字节数。</td></tr><tr><td><code>value</code></td><td><code>Byte</code></td><td>要查找的字节值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：首次出现的下标；未找到返回 NPos。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/RawMemory.h&quot;
+
+ASL::Memory::RawMemory::FindByte(nullptr, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>首次出现的下标；未找到返回 NPos。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/method/RawMemory_Copy~abdbb609a8.html">RawMemory::Copy</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/RawMemory_Move~99e298e9ba.html">RawMemory::Move</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/RawMemory_Compare~4457a38160.html">RawMemory::Compare</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/RawMemory_Fill~c027b8301e.html">RawMemory::Fill</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/RawMemory_Swap~0d35e9f414.html">RawMemory::Swap</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/RawMemory_Reverse~2fec846bf0.html">RawMemory::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/RawMemory_FindByte~487631aa29.html">RawMemory::FindByte</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/RawMemory_FindSequence~651f6db1c9.html">RawMemory::FindSequence</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dsa::FromPublicKey（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Dsa::FromPublicKey</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Dsa.h</code> · 第 174 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static Dsa FromPublicKey(const Mathematics::BigInt&amp; p, const Mathematics::BigInt&amp; q, const Mathematics::BigInt&amp; g, const Mathematics::BigInt&amp; y)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>只用公钥构造（验证签名用）</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::FromPublicKey(...)</code> 直接调用，无需实例。 返回类型：<code>Dsa</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>p</code></td><td><code>const Mathematics::BigInt&amp;</code></td><td>参数 p 的含义与约束见语义说明。</td></tr><tr><td><code>q</code></td><td><code>const Mathematics::BigInt&amp;</code></td><td>参数 q 的含义与约束见语义说明。</td></tr><tr><td><code>g</code></td><td><code>const Mathematics::BigInt&amp;</code></td><td>参数 g 的含义与约束见语义说明。</td></tr><tr><td><code>y</code></td><td><code>const Mathematics::BigInt&amp;</code></td><td>参数 y 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Dsa</code></li>
+<li><strong>返回说明</strong>：返回 <code>Dsa</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Dsa.h&quot;
+
+ASL::Cryptography::Dsa::FromPublicKey(1, 1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>Dsa</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/method/Dsa_Dsa~f7ea16f64d.html">Dsa::Dsa</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_Dsa~a3a4370db4.html">Dsa::Dsa</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_FromPrivateKey~74887e88d5.html">Dsa::FromPrivateKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_FromPublicKey~3f0e30e4ab.html">Dsa::FromPublicKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_ImportParameters~813068977c.html">Dsa::ImportParameters</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_ExportParameters~07499e3601.html">Dsa::ExportParameters</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_HasPrivateKey~0003e54df2.html">Dsa::HasPrivateKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_KeySize~c1191e0e89.html">Dsa::KeySize</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_GenerateKey~f33a8d90b5.html">Dsa::GenerateKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_SignHash~ac7e20da19.html">Dsa::SignHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_SignHashP1363~56608aa76c.html">Dsa::SignHashP1363</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_TrySignHash~6ca1283c90.html">Dsa::TrySignHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_VerifyHash~09a250cb43.html">Dsa::VerifyHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_VerifyHashP1363~7a2e26a727.html">Dsa::VerifyHashP1363</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_VerifyHash~9b394df383.html">Dsa::VerifyHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_WriteFixed~4e8dd25c0a.html">Dsa::WriteFixed</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Dsa_ReadFixed~41d6739fe3.html">Dsa::ReadFixed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

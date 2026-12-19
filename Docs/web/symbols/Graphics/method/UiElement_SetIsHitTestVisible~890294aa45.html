@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UiElement::SetIsHitTestVisible（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>UiElement::SetIsHitTestVisible</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Ui/UiElement.h</code> · 第 956 行 · 命名空间 <code>ASL::Graphics::Ui</code></p>
+<h2>签名</h2>
+<pre><code>void SetIsHitTestVisible(bool value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否参与命中测试（顶层容器可关掉以避免拦截）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>UiElement</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>bool</code></td><td>true 表示可交互。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Ui/UiElement.h&quot;
+
+using ExampleType = ASL::Graphics::Ui::UiElement;
+ExampleType instance{};
+instance.SetIsHitTestVisible(true);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/UiElement_UiElement~42857d2d4d.html">UiElement::UiElement</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_-UiElement~7558981f95.html">UiElement::~UiElement</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_UiElement~c89c76ff54.html">UiElement::UiElement</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_operator~b17b9c6e1d.html">UiElement::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetWidth~7d303e1b46.html">UiElement::SetWidth</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetHeight~35cbb99ed8.html">UiElement::SetHeight</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetMinWidth~3f8a1f5d06.html">UiElement::SetMinWidth</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetMinHeight~54868d52e7.html">UiElement::SetMinHeight</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetMaxWidth~18f5e3fccb.html">UiElement::SetMaxWidth</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetMaxHeight~fe07a6d93c.html">UiElement::SetMaxHeight</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetMargin~530b3a5e8d.html">UiElement::SetMargin</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetHorizontalAlignment~8eee9121c3.html">UiElement::SetHorizontalAlignment</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetVerticalAlignment~d21a0e5ba1.html">UiElement::SetVerticalAlignment</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_GetVisibility~9f725ec641.html">UiElement::GetVisibility</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetVisibility~8189d772bf.html">UiElement::SetVisibility</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetOpacity~00928fdd3a.html">UiElement::SetOpacity</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetBackground~723a3ca259.html">UiElement::SetBackground</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetCornerRadius~8577b47982.html">UiElement::SetCornerRadius</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetIsHitTestVisible~890294aa45.html">UiElement::SetIsHitTestVisible</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Width~97877be5be.html">UiElement::Width</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Height~552d0d9768.html">UiElement::Height</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Margin~239cfd18d4.html">UiElement::Margin</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Background~4d192400da.html">UiElement::Background</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Visible~ee05ca4790.html">UiElement::Visible</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Opacity~b857abf5dd.html">UiElement::Opacity</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Theme~b20ac8576c.html">UiElement::Theme</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_SetThemeOverride~32f78c4e48.html">UiElement::SetThemeOverride</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Parent~785a09e9d4.html">UiElement::Parent</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Children~61bcb784b8.html">UiElement::Children</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_AddChild~b8aceaf915.html">UiElement::AddChild</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_TakeChildren~27b734a390.html">UiElement::TakeChildren</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_ClearChildren~b1b2f68991.html">UiElement::ClearChildren</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_DesiredSize~431d6d9655.html">UiElement::DesiredSize</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Bounds~9c1e7ee97f.html">UiElement::Bounds</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Measure~cb3f1adfdf.html">UiElement::Measure</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Arrange~3f3de553a9.html">UiElement::Arrange</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_Render~4de9588c30.html">UiElement::Render</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_HitTest~ae0f8248ac.html">UiElement::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_HitTestTree~3222d98420.html">UiElement::HitTestTree</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/UiElement_OnPointerEnter~b33bd68dca.html">UiElement::OnPointerEnter</a> <span class="badge">方法</span></li><li class="muted">… 另有 13 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

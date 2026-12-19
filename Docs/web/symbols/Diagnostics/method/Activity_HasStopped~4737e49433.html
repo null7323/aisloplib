@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity::HasStopped（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Diagnostics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Diagnostics.html">Diagnostics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Activity::HasStopped</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Diagnostics/Activity.h</code> · 第 507 行 · 命名空间 <code>ASL::Diagnostics</code></p>
+<h2>签名</h2>
+<pre><code>bool HasStopped() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断当前对象是否具有 <code>HasStopped</code> 描述的特征或成员。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Activity</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Diagnostics/Activity.h&quot;
+
+using ExampleType = ASL::Diagnostics::Activity;
+ExampleType instance{};
+instance.HasStopped();</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Diagnostics/method/Activity_Activity~5232df9ef5.html">Activity::Activity</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Activity~d94f845f41.html">Activity::Activity</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Activity~6edabb7fd3.html">Activity::Activity</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_operator~e98de6027c.html">Activity::operator</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_-Activity~a0ea280e0c.html">Activity::~Activity</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_OperationName~12ece5f03c.html">Activity::OperationName</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_TraceId~3abbdfdb6f.html">Activity::TraceId</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_SetTraceId~b0eb3c072b.html">Activity::SetTraceId</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_SpanId~807c7b9c66.html">Activity::SpanId</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_ParentSpanId~eda7f653f0.html">Activity::ParentSpanId</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_SetParentSpanId~7ffdd75708.html">Activity::SetParentSpanId</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Id~35a952151f.html">Activity::Id</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_ParentId~2694ec292f.html">Activity::ParentId</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_SetParentId~2dd00c06ac.html">Activity::SetParentId</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_StartTimeUtc~a0db314691.html">Activity::StartTimeUtc</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Duration~d857bf0c51.html">Activity::Duration</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_IsRecording~66b84750b9.html">Activity::IsRecording</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_HasStopped~4737e49433.html">Activity::HasStopped</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Status~c776a52f25.html">Activity::Status</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_SetStatus~d837b10ab3.html">Activity::SetStatus</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_StatusDescription~13699d2ad5.html">Activity::StatusDescription</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_SetTag~7086298757.html">Activity::SetTag</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Tags~ee95582eae.html">Activity::Tags</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_AddEvent~ad474d44f0.html">Activity::AddEvent</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Events~7c810016ac.html">Activity::Events</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Start~12ce45727d.html">Activity::Start</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Stop~02f6da47cf.html">Activity::Stop</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_Current~95e5681359.html">Activity::Current</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_SetCurrent~8d5cdbc669.html">Activity::SetCurrent</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Activity_ToString~29b1e32b57.html">Activity::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

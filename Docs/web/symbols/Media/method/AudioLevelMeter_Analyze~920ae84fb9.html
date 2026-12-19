@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioLevelMeter::Analyze（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Media.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Media.html">Media</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AudioLevelMeter::Analyze</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Media/AudioCapture.h</code> · 第 294 行 · 命名空间 <code>ASL::Media</code></p>
+<h2>签名</h2>
+<pre><code>AudioLevel Analyze(const Int16* samples, SizeType frameCount, UInt32 channels) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>分析交错 16 位 PCM：所有声道合并成一路峰值/RMS。</p><h3>补充说明</h3><p>输入不做对齐假设，按 <code>Int16</code> 逐样本读取。调用方需保证 <code>frameCount * channels</code> 个样本确实可读；本函数不做越界检查。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>AudioLevelMeter</code> 实例。 返回类型：<code>AudioLevel</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>samples</code></td><td><code>const Int16*</code></td><td>交错样本首地址；为 nullptr 时返回静音。</td></tr><tr><td><code>frameCount</code></td><td><code>SizeType</code></td><td>帧数（每帧包含 个样本）。</td></tr><tr><td><code>channels</code></td><td><code>UInt32</code></td><td>声道数；为 0 时返回静音。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>AudioLevel</code></li>
+<li><strong>返回说明</strong>：合并后的电平；无有效样本时 Peak=0、Rms=0、Dbfs=-96。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Media/AudioCapture.h&quot;
+
+using ExampleType = ASL::Media::AudioLevelMeter;
+ExampleType instance{};
+instance.Analyze(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>合并后的电平；无有效样本时 Peak=0、Rms=0、Dbfs=-96。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Media/method/AudioLevelMeter_Analyze~920ae84fb9.html">AudioLevelMeter::Analyze</a> <span class="badge">方法</span></li><li><a href="../../Media/method/AudioLevelMeter_AnalyzePerChannel~930cbfbe57.html">AudioLevelMeter::AnalyzePerChannel</a> <span class="badge">方法</span></li><li><a href="../../Media/method/AudioLevelMeter_SetSmoothing~baddb8e171.html">AudioLevelMeter::SetSmoothing</a> <span class="badge">方法</span></li><li><a href="../../Media/method/AudioLevelMeter_Smoothed~8c6d516aff.html">AudioLevelMeter::Smoothed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

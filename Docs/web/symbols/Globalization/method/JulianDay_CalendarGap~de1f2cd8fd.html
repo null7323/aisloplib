@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JulianDay::CalendarGap（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Globalization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Globalization.html">Globalization</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JulianDay::CalendarGap</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Globalization/JulianDay.h</code> · 第 378 行 · 命名空间 <code>ASL::Globalization</code></p>
+<h2>签名</h2>
+<pre><code>static Int32 CalendarGap(Int32 year, UInt8 month, UInt8 day)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>某公历日期所处历法下，儒略历比公历超前（落后）的天数差。</p><h3>补充说明</h3><p>1582-10-15 之前通行儒略历、无改历差，故返回 0。改历后按 Meeus Ch.7 的修正式 floor(Y/100) - floor(Y/400) - 2：1582 年为 10 天，1900 年起 为 13 天（每遇一个公历平百年 1700/1800/1900/2100... 再加一）。 非法日期抛 Runtime::ArgumentException。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CalendarGap(...)</code> 直接调用，无需实例。 返回类型：<code>Int32</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>year</code></td><td><code>Int32</code></td><td>公历年份（天文年编号）。</td></tr><tr><td><code>month</code></td><td><code>UInt8</code></td><td>公历月份 [1,12]。</td></tr><tr><td><code>day</code></td><td><code>UInt8</code></td><td>公历日 [1, 该月天数]。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：1582-10-15 之前返回 0；之后返回 10/11/12/13/...</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Globalization/JulianDay.h&quot;
+
+ASL::Globalization::JulianDay::CalendarGap(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>1582-10-15 之前返回 0；之后返回 10/11/12/13/...</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Globalization/method/JulianDay_FromGregorian~9a5c797fb1.html">JulianDay::FromGregorian</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/JulianDay_ToGregorian~35c08798e8.html">JulianDay::ToGregorian</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/JulianDay_FromJulian~0fc0fa41aa.html">JulianDay::FromJulian</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/JulianDay_ToJulian~d8f174f653.html">JulianDay::ToJulian</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/JulianDay_CalendarGap~de1f2cd8fd.html">JulianDay::CalendarGap</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

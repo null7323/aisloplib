@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtualBuffer::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>VirtualBuffer::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/Memory.h</code> · 第 391 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>VirtualBuffer&amp; operator=(const VirtualBuffer&amp;)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>VirtualBuffer</code> 对象调用。 返回类型：<code>VirtualBuffer&amp; operator=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>const VirtualBuffer&amp;</code></td><td>参数 arg1 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>VirtualBuffer&amp; operator=</code></li>
+<li><strong>返回说明</strong>：返回 <code>VirtualBuffer&amp; operator=</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/Memory.h&quot;
+
+using ExampleType = ASL::OSLibrary::Windows::VirtualBuffer;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>VirtualBuffer&amp; operator=</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/VirtualBuffer_VirtualBuffer~bca7367619.html">VirtualBuffer::VirtualBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_VirtualBuffer~8444235dff.html">VirtualBuffer::VirtualBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_VirtualBuffer~6a4d7e8b1c.html">VirtualBuffer::VirtualBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_operator~fae96ee962.html">VirtualBuffer::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_VirtualBuffer~31ba19ffbc.html">VirtualBuffer::VirtualBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_operator~edc907ed46.html">VirtualBuffer::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_-VirtualBuffer~aa4d17bad3.html">VirtualBuffer::~VirtualBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Reserve~95f73d43a0.html">VirtualBuffer::Reserve</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Data~a0fdfdec2b.html">VirtualBuffer::Data</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Size~fdc5094f3c.html">VirtualBuffer::Size</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_CommittedSize~38f1f21df1.html">VirtualBuffer::CommittedSize</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Protection~690c44e085.html">VirtualBuffer::Protection</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_IsValid~bcb4980336.html">VirtualBuffer::IsValid</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_CommitMore~4008143961.html">VirtualBuffer::CommitMore</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_DecommitAll~954b6564a2.html">VirtualBuffer::DecommitAll</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Protect~98b1c65acc.html">VirtualBuffer::Protect</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Clear~548c20ffd8.html">VirtualBuffer::Clear</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Free~5b60a64559.html">VirtualBuffer::Free</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/VirtualBuffer_Release~1416bcf520.html">VirtualBuffer::Release</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

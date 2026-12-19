@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModuleHost::LogEntry（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>ModuleHost::LogEntry</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/ModuleHost.h</code> · 第 61 行 · 命名空间 <code>ASL::Runtime</code></p>
+<h2>签名</h2>
+<pre><code>struct LogEntry {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>一条生命周期日志。</p><h3>要点</h3><p>类型种类：结构体；定义于 <code>ASL/Runtime/ModuleHost.h</code> 第 61 行。 成员规模：当前头文件内该作用域共收录 23 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/ModuleHost.h&quot;
+
+// 类型：一条生命周期日志。
+using ExampleType = ASL::Runtime::ModuleHost::LogEntry;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/alias/ModuleHost_Hook~2bd415a691.html">ModuleHost::Hook</a> <span class="badge">别名</span></li><li><a href="../../Runtime/type/ModuleHost_ModuleState~7d0ca78978.html">ModuleHost::ModuleState</a> <span class="badge">类型</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Registered~133df9dc99.html">ModuleHost::Registered</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Initialized~683084c113.html">ModuleHost::Initialized</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Started~2e5b211b18.html">ModuleHost::Started</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Stopped~062e258aad.html">ModuleHost::Stopped</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Failed~4e35990528.html">ModuleHost::Failed</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/enumvalue/ModuleHost_Missing~090a6a2c7c.html">ModuleHost::Missing</a> <span class="badge">枚举值</span></li><li><a href="../../Runtime/type/ModuleHost_LogEntry~d64a77fd08.html">ModuleHost::LogEntry</a> <span class="badge">类型</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleHost~65e128d254.html">ModuleHost::ModuleHost</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleHost~a1f151bf1e.html">ModuleHost::ModuleHost</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_operator~4d7da10c50.html">ModuleHost::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleHost~fe412265ca.html">ModuleHost::ModuleHost</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_operator~0892bfe273.html">ModuleHost::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_RegisterModule~7907ed7668.html">ModuleHost::RegisterModule</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Initialize~c89848d7b8.html">ModuleHost::Initialize</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Start~83832196e4.html">ModuleHost::Start</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Stop~39865f3489.html">ModuleHost::Stop</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_Clear~140981f2d0.html">ModuleHost::Clear</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_ModuleCount~05754c569c.html">ModuleHost::ModuleCount</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_LogCount~9da5f2ca53.html">ModuleHost::LogCount</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_LogAt~91e5cb2c05.html">ModuleHost::LogAt</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/ModuleHost_StateOf~a530dce306.html">ModuleHost::StateOf</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

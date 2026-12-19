@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StableMatching::StableRoommates（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StableMatching::StableRoommates</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/StableMatching.h</code> · 第 488 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool StableRoommates(SizeType count, const Collections::List&lt;SizeType&gt;&amp; preferences, Collections::List&lt;SizeType&gt;&amp; partner)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判定并构造稳定室友配对（任意关系的稳定匹配）。</p><h3>补充说明</h3><p>与稳定婚姻的关键区别是**可能无解**。经典无解例子是 4 人： 每人把「除自己外最不喜欢的那个」排在最后，且偏好循环对称 —— 无论怎么配都有一对互为次优。 本实现用回溯搜索构造稳定配对：每次取「当前偏好最高的未配对人」， 尝试与其偏好序里的人配对，一旦产生的配对导致某个已配对的人 与其新对象构成阻塞对就剪掉。复杂度是指数最坏，但只用于 小规模判定（人数 &lt;= 12）；更大规模应上 Irving 算法。 搜索而不是 Irving 的理由：Irving 的实现里有大量「指针相位」 的状态要保持一致，写错时输出仍是合法匹配、只是不稳定 —— 这种错误极难在测试里定位。回溯版慢但每一步都可解释， 配合结尾的 <code>IsStableRoommates</code> 独立校验，正确性有保障。 若将来需要处理大规模输入，应当**新增** Irving 而不是替换它。 人数为奇数直接返回 false：无法两两配对。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::StableRoommates(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>count</code></td><td><code>SizeType</code></td><td>人数，必须为偶数。</td></tr><tr><td><code>preferences</code></td><td><code>const Collections::List&lt;SizeType&gt;&amp;</code></td><td>偏好表，<code>count·(count−1)</code> 项；第 i 行是「除自己之外」的 <code>count−1</code> 个人从最喜欢到最不喜欢。</td></tr><tr><td><code>partner</code></td><td><code>Collections::List&lt;SizeType&gt;&amp;</code></td><td>输出：长度 ，配对或 <code>kUnmatched</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在稳定配对返回 true；不存在返回 false 且输出为空。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/StableMatching.h&quot;
+
+// 准备 partner（类型 Collections::List&lt;SizeType&gt;&amp;）
+ASL::Algorithms::StableMatching::StableRoommates(1, 1, partner);</code></pre>
+<h2>预期结果</h2>
+<p>存在稳定配对返回 true；不存在返回 false 且输出为空。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/StableMatching_StableMatching~45de679994.html">StableMatching::StableMatching</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/StableMatching_GaleShapley~ddef02fcbd.html">StableMatching::GaleShapley</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/StableMatching_IsStableMarriage~4d59cbea25.html">StableMatching::IsStableMarriage</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/StableMatching_HospitalResidents~2e98f92acd.html">StableMatching::HospitalResidents</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/StableMatching_StableRoommates~3ae0b38cca.html">StableMatching::StableRoommates</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/StableMatching_IsStableRoommates~abfbc1cdec.html">StableMatching::IsStableRoommates</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/StableMatching_PreferenceRank~4eb87fa223.html">StableMatching::PreferenceRank</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

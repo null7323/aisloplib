@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrdinaryKriging::LastError（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>OrdinaryKriging::LastError</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Kriging.h</code> · 第 994 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>const String&amp; LastError() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>最近一次 Build / Predict 的失败原因（英文，便于日志检索）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>OrdinaryKriging</code> 实例。 返回类型：<code>const String&amp;</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const String&amp;</code></li>
+<li><strong>返回说明</strong>：错误消息的只读引用；成功时为空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Kriging.h&quot;
+
+using ExampleType = ASL::Mathematics::OrdinaryKriging;
+ExampleType instance{};
+instance.LastError();</code></pre>
+<h2>预期结果</h2>
+<p>错误消息的只读引用；成功时为空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/alias/OrdinaryKriging_Sample~fff73f4e27.html">OrdinaryKriging::Sample</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/field/OrdinaryKriging_MinimumSamples~17c8382c51.html">OrdinaryKriging::MinimumSamples</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/type/OrdinaryKriging_Prediction~302e7af5bd.html">OrdinaryKriging::Prediction</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_OrdinaryKriging~2ded8f2896.html">OrdinaryKriging::OrdinaryKriging</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_SetSamples~f3766cce85.html">OrdinaryKriging::SetSamples</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_SetVariogram~631bc0ba2e.html">OrdinaryKriging::SetVariogram</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_Build~c478492cd0.html">OrdinaryKriging::Build</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_SampleCount~772f5879ff.html">OrdinaryKriging::SampleCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_IsBuilt~fa3028a092.html">OrdinaryKriging::IsBuilt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_LastError~af71702c61.html">OrdinaryKriging::LastError</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_Predict~299c336a5e.html">OrdinaryKriging::Predict</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_PredictMany~09f9604cd3.html">OrdinaryKriging::PredictMany</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/OrdinaryKriging_CrossValidate~59739eb1b0.html">OrdinaryKriging::CrossValidate</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

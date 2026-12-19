@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processes::GetThreads（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Processes::GetThreads</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/Processes.h</code> · 第 328 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;ThreadInfo&gt; GetThreads(UInt32 processId)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>枚举指定进程的所有线程。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::GetThreads(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;ThreadInfo&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>processId</code></td><td><code>UInt32</code></td><td>进程 ID。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;ThreadInfo&gt;</code></li>
+<li><strong>返回说明</strong>：线程列表；快照失败时为空。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/Processes.h&quot;
+
+ASL::OSLibrary::Windows::Processes::GetThreads(1);</code></pre>
+<h2>预期结果</h2>
+<p>线程列表；快照失败时为空。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/Processes_CurrentProcessId~3a741f6953.html">Processes::CurrentProcessId</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetProcesses~ecb96d0dd4.html">Processes::GetProcesses</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_FindByName~b14a1d100a.html">Processes::FindByName</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetChildren~1e642bc40c.html">Processes::GetChildren</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_Summarize~f507376efc.html">Processes::Summarize</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetStatistics~ce0cc83a59.html">Processes::GetStatistics</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetThreads~57d1a39c89.html">Processes::GetThreads</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetModules~14f3fa58c6.html">Processes::GetModules</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_TryGetProcess~e9f66bde7e.html">Processes::TryGetProcess</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetProcess~775ea83859.html">Processes::GetProcess</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_Exists~fd8c89484c.html">Processes::Exists</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetExecutablePath~80ce269de6.html">Processes::GetExecutablePath</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetOwner~fe67150488.html">Processes::GetOwner</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_GetToken~f7a9cb9570.html">Processes::GetToken</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_IsCurrentProcessElevated~1359417df5.html">Processes::IsCurrentProcessElevated</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_Terminate~677fd5c500.html">Processes::Terminate</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_WaitForExit~25f5a093c2.html">Processes::WaitForExit</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/Processes_TryGetExitCode~b486435710.html">Processes::TryGetExitCode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

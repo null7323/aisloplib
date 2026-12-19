@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socket::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Socket::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/Socket.h</code> · 第 120 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>Socket&amp; operator=(const Socket&amp;)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>operator</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>Socket</code> 对象调用。 返回类型：<code>Socket&amp; operator=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>const Socket&amp;</code></td><td>参数 arg1 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Socket&amp; operator=</code></li>
+<li><strong>返回说明</strong>：返回 <code>Socket&amp; operator=</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/Socket.h&quot;
+
+using ExampleType = ASL::Network::Socket;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>Socket&amp; operator=</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/method/Socket_Socket~d875102ca5.html">Socket::Socket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Socket~ce4f3831e0.html">Socket::Socket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_-Socket~f1b89a1fc8.html">Socket::~Socket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Socket~64952b9775.html">Socket::Socket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_operator~3c8f9e2f7b.html">Socket::operator</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Socket~ffa341fea0.html">Socket::Socket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_operator~d889a639c7.html">Socket::operator</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_IsValid~5532c25742.html">Socket::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Handle~c93850cb64.html">Socket::Handle</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Family~0addff381a.html">Socket::Family</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Type~3772ddd821.html">Socket::Type</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Open~23cec0995c.html">Socket::Open</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Close~e293215b94.html">Socket::Close</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Release~00d2b52ded.html">Socket::Release</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Bind~69939a019f.html">Socket::Bind</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Listen~9e5855ba1b.html">Socket::Listen</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Connect~593eafca59.html">Socket::Connect</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Accept~9df282b0b5.html">Socket::Accept</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Send~6ee262a319.html">Socket::Send</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Receive~ced567ac8f.html">Socket::Receive</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SendTo~c1823256a7.html">Socket::SendTo</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_ReceiveFrom~f19d4b0e2e.html">Socket::ReceiveFrom</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Shutdown~41f9ee3187.html">Socket::Shutdown</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SetReceiveTimeout~40f8f78848.html">Socket::SetReceiveTimeout</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SetSendTimeout~825bb01764.html">Socket::SetSendTimeout</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SetNonBlocking~72a74c4994.html">Socket::SetNonBlocking</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SetReuseAddress~b1ed65d20a.html">Socket::SetReuseAddress</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SetNoDelay~4bb80e9686.html">Socket::SetNoDelay</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SetReceiveBufferSize~48813cb2e7.html">Socket::SetReceiveBufferSize</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_SetSendBufferSize~f8d11ac7ec.html">Socket::SetSendBufferSize</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_Wait~040cd7ea72.html">Socket::Wait</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_LocalEndPoint~9be446ec76.html">Socket::LocalEndPoint</a> <span class="badge">方法</span></li><li><a href="../../Network/method/Socket_RemoteEndPoint~0256291461.html">Socket::RemoteEndPoint</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemsRepeater::HitTest（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ItemsRepeater::HitTest</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIExtra.h</code> · 第 809 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>UiElement* HitTest(const UiPoint&amp; point) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>HitTest</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ItemsRepeater</code> 实例。 返回类型：<code>UiElement*</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>point</code></td><td><code>const UiPoint&amp;</code></td><td>输入参数 <code>point</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UiElement*</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIExtra.h&quot;
+
+using ExampleType = ASL::Gui::ItemsRepeater;
+ExampleType instance{};
+instance.HitTest(1);</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/ItemsRepeater_GetTypeName~11b57a8901.html">ItemsRepeater::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/ItemsRepeater_ItemCount~f7d9b21cec.html">ItemsRepeater::ItemCount</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsRepeater_ItemHeight~517816bb83.html">ItemsRepeater::ItemHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsRepeater_ItemSpacing~9cc5356db8.html">ItemsRepeater::ItemSpacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsRepeater_SelectedIndex~7dd1b76b16.html">ItemsRepeater::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsRepeater_ScrollOffset~95d1b82729.html">ItemsRepeater::ScrollOffset</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ItemsRepeater_WheelStep~33395c3b21.html">ItemsRepeater::WheelStep</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ItemsRepeater_FromArgb~f02a40727c.html">ItemsRepeater::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_FromArgb~8853143f88.html">ItemsRepeater::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_void~7abfa43be7.html">ItemsRepeater::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_void~56ce0dc192.html">ItemsRepeater::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_void~7f67c66550.html">ItemsRepeater::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_void~3410c3bcc1.html">ItemsRepeater::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_IsFocusable~5d223a8f8c.html">ItemsRepeater::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_RowStride~f4a81b815b.html">ItemsRepeater::RowStride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_ContentHeight~d1813b2937.html">ItemsRepeater::ContentHeight</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_FirstVisibleIndex~7eee951dc0.html">ItemsRepeater::FirstVisibleIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_MaxScroll~50a76b921b.html">ItemsRepeater::MaxScroll</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_SetScrollOffset~49bb385c56.html">ItemsRepeater::SetScrollOffset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_ScrollToItem~9bcafb7f65.html">ItemsRepeater::ScrollToItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_SetSelectedIndex~2c04685820.html">ItemsRepeater::SetSelectedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_MeasureOverride~b194f86568.html">ItemsRepeater::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_ArrangeOverride~aebe9ea63f.html">ItemsRepeater::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_ItemRect~d2b686aad0.html">ItemsRepeater::ItemRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_OnRender~d0df6f2b5f.html">ItemsRepeater::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_HitTest~df8d503aad.html">ItemsRepeater::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_OnMouseWheel~d56b1603e0.html">ItemsRepeater::OnMouseWheel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_OnMousePressed~da4f19709f.html">ItemsRepeater::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ItemsRepeater_OnKeyPressed~c7cf48e39e.html">ItemsRepeater::OnKeyPressed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

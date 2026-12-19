@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XamlContext::Bind（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>XamlContext::Bind</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiXaml.h</code> · 第 395 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool Bind(UiElement&amp; element, const String&amp; property, const String&amp; path, bool twoWay = false)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>建立一条数据绑定（需要 DataContext）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>XamlContext</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>element</code></td><td><code>UiElement&amp;</code></td><td>目标控件。</td></tr><tr><td><code>property</code></td><td><code>const String&amp;</code></td><td>目标属性名。</td></tr><tr><td><code>path</code></td><td><code>const String&amp;</code></td><td>源属性名。</td></tr><tr><td><code>twoWay</code></td><td><code>bool</code></td><td>参数 twoWay 的含义与约束见语义说明。（默认 <code>false</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiXaml.h&quot;
+
+ASL::UiElement element{};
+using ExampleType = ASL::Gui::XamlContext;
+ExampleType instance{};
+instance.Bind(element, ASL::String(&quot;value&quot;), ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/XamlContext_DataContext~457619f5cc.html">XamlContext::DataContext</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_Bindings~2732cb22d3.html">XamlContext::Bindings</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_Commands~842b602e9b.html">XamlContext::Commands</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/XamlContext_RegisterCommand~44392ce444.html">XamlContext::RegisterCommand</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/XamlContext_Resources~120bba2569.html">XamlContext::Resources</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_Styles~a20c36c263.html">XamlContext::Styles</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_ThemeStyles~0fe75acfb3.html">XamlContext::ThemeStyles</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_BasePath~e6acc9587a.html">XamlContext::BasePath</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_Errors~5c6a9409f3.html">XamlContext::Errors</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_StrictProperties~4ff43542df.html">XamlContext::StrictProperties</a> <span class="badge">字段</span></li><li><a href="../../Gui/type/XamlContext_EventBinding~ef8c3cbeac.html">XamlContext::EventBinding</a> <span class="badge">类型</span></li><li><a href="../../Gui/field/XamlContext_EventBindings~5b65d19d2c.html">XamlContext::EventBindings</a> <span class="badge">字段</span></li><li><a href="../../Gui/type/XamlContext_LayoutHint~e0c8b9e21b.html">XamlContext::LayoutHint</a> <span class="badge">类型</span></li><li><a href="../../Gui/field/XamlContext_LayoutHints~dc08c4dfb7.html">XamlContext::LayoutHints</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/XamlContext_PendingSelection~3e166f4663.html">XamlContext::PendingSelection</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/XamlContext_HintFor~11d9f649e4.html">XamlContext::HintFor</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlContext_Bind~68599b9eb6.html">XamlContext::Bind</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlContext_Error~47c9d1904f.html">XamlContext::Error</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/XamlContext_HasErrors~a1088ec67c.html">XamlContext::HasErrors</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

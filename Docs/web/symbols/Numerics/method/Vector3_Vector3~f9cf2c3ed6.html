@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector3::Vector3（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Vector3::Vector3</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Geometry.h</code> · 第 225 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>constexpr Vector3() noexcept : X(0.0f), Y(0.0f), Z(0.0f)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造零向量 (0, 0, 0)。constexpr，可在编译期使用；常作为累加初值或退化返回值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Vector3</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Geometry.h&quot;
+
+ASL::Numerics::Vector3 instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/Vector3_X~9d65ac9151.html">Vector3::X</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Vector3_Y~9847fa83af.html">Vector3::Y</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Vector3_Z~dc81daa414.html">Vector3::Z</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/Vector3_Vector3~f9cf2c3ed6.html">Vector3::Vector3</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Vector3~780dc9fa22.html">Vector3::Vector3</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Zero~5c5fa2592f.html">Vector3::Zero</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_One~60859cf7b3.html">Vector3::One</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_UnitX~eaec89e4bb.html">Vector3::UnitX</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_UnitY~e262987c9f.html">Vector3::UnitY</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_UnitZ~45434c0fbe.html">Vector3::UnitZ</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_LengthSquared~b21b8b3e33.html">Vector3::LengthSquared</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Length~c5fb450fd2.html">Vector3::Length</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Dot~6eb91d5ba8.html">Vector3::Dot</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Cross~53e0df3600.html">Vector3::Cross</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Distance~92bd1593da.html">Vector3::Distance</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_DistanceSquared~0e6b31b5a6.html">Vector3::DistanceSquared</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Normalize~5c0f8c1ccd.html">Vector3::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Normalize~aac761a12f.html">Vector3::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Lerp~9ecf9738d0.html">Vector3::Lerp</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Min~5a3a36dba9.html">Vector3::Min</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Max~f4a06a3d60.html">Vector3::Max</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Abs~6c5057f1f1.html">Vector3::Abs</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Clamp~c44875a35a.html">Vector3::Clamp</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Transform~c9b857c751.html">Vector3::Transform</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_TransformNormal~e5c80a67a4.html">Vector3::TransformNormal</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_Transform~464e550884.html">Vector3::Transform</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~08f2d39ae2.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~d960502050.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~d096f3da85.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~52b9c5d002.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~1fed670510.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~8441c766ea.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~7aae8dce7e.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~077daeca05.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~3cffaedba6.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_operator~5b244c6d90.html">Vector3::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector3_ToString~38424ec966.html">Vector3::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BytePatternScanner::ScanMultiple（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ReverseEngineering.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ReverseEngineering.html">ReverseEngineering</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BytePatternScanner::ScanMultiple</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ReverseEngineering/BytePattern.h</code> · 第 293 行 · 命名空间 <code>ASL::ReverseEngineering</code></p>
+<h2>签名</h2>
+<pre><code>static bool ScanMultiple(Collections::Span&lt;const Byte&gt; data, const Collections::List&lt;CompiledPattern&gt;&amp; patterns, Collections::List&lt;PatternMatch&gt;&amp; matches)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>一次遍历同时匹配多个模式，结果按偏移升序。</p><h3>补充说明</h3><p>用「首固定字节」建 256 个桶。扫描到位置 <code>p</code> 时， 只看 <code>data[p]</code> 对应的桶 —— 桶里是「锚点恰好等于该字节」的模式。 没有固定字节的模式（全通配）单独放在一组，每个位置都要试。 这个索引只有在**有锚点**的模式上才有意义。若把所有模式都塞进 「每个位置都试」的慢路径，功能上没错，但多模式扫描就退化成 「每个位置 × 每个模式」，与逐个 <code>ScanAll</code> 没有区别 —— 那这个 API 就失去了存在理由。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ScanMultiple(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>Collections::Span&lt;const Byte&gt;</code></td><td>被扫描的字节。</td></tr><tr><td><code>patterns</code></td><td><code>const Collections::List&lt;CompiledPattern&gt;&amp;</code></td><td>已编译的模式集合。</td></tr><tr><td><code>matches</code></td><td><code>Collections::List&lt;PatternMatch&gt;&amp;</code></td><td>输出：命中列表，先按偏移升序、再按模式下标升序。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：至少命中一次返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ReverseEngineering/BytePattern.h&quot;
+
+// 准备 matches（类型 Collections::List&lt;PatternMatch&gt;&amp;）
+ASL::ReverseEngineering::BytePatternScanner::ScanMultiple(1, {}, matches);</code></pre>
+<h2>预期结果</h2>
+<p>至少命中一次返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ReverseEngineering/field/BytePatternScanner_NPos~5f275763ed.html">BytePatternScanner::NPos</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_BytePatternScanner~95171f4be3.html">BytePatternScanner::BytePatternScanner</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_TryParse~91bff319f6.html">BytePatternScanner::TryParse</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_TryCompileMasked~add71f2ea1.html">BytePatternScanner::TryCompileMasked</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_FindFirst~f70101e262.html">BytePatternScanner::FindFirst</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_ScanAll~cf114c2081.html">BytePatternScanner::ScanAll</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_ScanMultiple~6ae371453c.html">BytePatternScanner::ScanMultiple</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/BytePatternScanner_MatchesAt~498b029ea3.html">BytePatternScanner::MatchesAt</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

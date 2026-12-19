@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IncrementalHash::AppendFunction（别名）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">别名</span></nav>
+<h1><code>IncrementalHash::AppendFunction</code> <span class="badge">别名</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/IncrementalHash.h</code> · 第 88 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>using AppendFunction = Delegate&lt;void(const void*, SizeType)&gt;</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>别名 <code>AppendFunction</code>：等价于声明中的目标类型。</p><h3>要点</h3><p>别名声明：<code>using AppendFunction = Delegate&lt;void(const void*, SizeType)&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>const void*</code></td><td>参数 arg1 的含义与约束见语义说明。</td></tr><tr><td><code>SizeType</code></td><td><code>auto</code></td><td>参数 SizeType 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/IncrementalHash.h&quot;
+
+using ExampleType = ASL::Cryptography::AppendFunction;</code></pre>
+<h2>预期结果</h2>
+<p>ExampleType 成为签名中目标类型的同义别名，可用于变量声明与模板实参。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/alias/IncrementalHash_AppendFunction~3513595b4b.html">IncrementalHash::AppendFunction</a> <span class="badge">别名</span></li><li><a href="../../Cryptography/alias/IncrementalHash_FinishFunction~38043ac31b.html">IncrementalHash::FinishFunction</a> <span class="badge">别名</span></li><li><a href="../../Cryptography/method/IncrementalHash_IncrementalHash~1187b1f253.html">IncrementalHash::IncrementalHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/IncrementalHash_CreateHash~a1defe61e0.html">IncrementalHash::CreateHash</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/IncrementalHash_CreateHmac~9fdfb42886.html">IncrementalHash::CreateHmac</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/IncrementalHash_IsValid~9bed6366d3.html">IncrementalHash::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/IncrementalHash_HashSizeInBytes~43d934d2da.html">IncrementalHash::HashSizeInBytes</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/IncrementalHash_AppendData~4fec706315.html">IncrementalHash::AppendData</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/IncrementalHash_AppendData~0a0429df3a.html">IncrementalHash::AppendData</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/IncrementalHash_GetHashAndReset~3f5fe30570.html">IncrementalHash::GetHashAndReset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

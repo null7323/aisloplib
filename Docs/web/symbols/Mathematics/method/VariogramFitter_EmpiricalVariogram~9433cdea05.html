@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VariogramFitter::EmpiricalVariogram（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>VariogramFitter::EmpiricalVariogram</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Kriging.h</code> · 第 472 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;EmpiricalBin&gt; EmpiricalVariogram( const Collections::List&lt;Sample&gt;&amp; samples, Int32 binCount, Float64 maxDistance)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>实验变差函数（Matheron 估计量）。把所有 i &lt; j 的点对按距离分箱， 每箱返回 (zᵢ - zⱼ)²/2 的均值与点对数。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::EmpiricalVariogram(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;EmpiricalBin&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>samples</code></td><td><code>const Collections::List&lt;Sample&gt;&amp;</code></td><td>样本表；少于 2 个点时返回空列表。</td></tr><tr><td><code>binCount</code></td><td><code>Int32</code></td><td>箱数，非正值按 12 处理。</td></tr><tr><td><code>maxDistance</code></td><td><code>Float64</code></td><td>最大分箱距离；非正或非有限时自动取「最远点对距离的一半」（地统计惯例： 超过半最大距离的点对方向信息不足）。距离 &gt; maxDistance 的点对被丢弃。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;EmpiricalBin&gt;</code></li>
+<li><strong>返回说明</strong>：按距离升序排列的非空箱；空箱不返回。距离为 0 的重复点对被跳过。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Kriging.h&quot;
+
+ASL::Mathematics::VariogramFitter::EmpiricalVariogram({}, 1, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>按距离升序排列的非空箱；空箱不返回。距离为 0 的重复点对被跳过。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/VariogramFitter_VariogramFitter~ff61ae08ce.html">VariogramFitter::VariogramFitter</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/alias/VariogramFitter_Sample~242e708b12.html">VariogramFitter::Sample</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/type/VariogramFitter_EmpiricalBin~0efa968743.html">VariogramFitter::EmpiricalBin</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/VariogramFitter_EmpiricalVariogram~9433cdea05.html">VariogramFitter::EmpiricalVariogram</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/VariogramFitter_Fit~5d1485c476.html">VariogramFitter::Fit</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/VariogramFitter_WeightedResidualSum~0af002bfc6.html">VariogramFitter::WeightedResidualSum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

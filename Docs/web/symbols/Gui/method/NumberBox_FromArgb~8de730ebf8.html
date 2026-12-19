@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumberBox::FromArgb（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NumberBox::FromArgb</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIExtra.h</code> · 第 1216 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Drawing::Color ArrowColor = Drawing::Color::FromArgb(0xFF404040u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按钮箭头颜色。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NumberBox</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>xFF404040u</code></td><td><code>0</code></td><td>参数 xFF404040u 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIExtra.h&quot;
+
+using ExampleType = ASL::Gui::NumberBox;
+ExampleType instance{};
+instance.FromArgb({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/NumberBox_GetTypeName~bc736da4d4.html">NumberBox::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/NumberBox_Value~763f159887.html">NumberBox::Value</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_Minimum~33adae519e.html">NumberBox::Minimum</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_Maximum~7a78b58030.html">NumberBox::Maximum</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_Step~dbed77abe2.html">NumberBox::Step</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_DecimalPlaces~eea9ca3f23.html">NumberBox::DecimalPlaces</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_Suffix~707af5d602.html">NumberBox::Suffix</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_IsWrap~0d80958b6e.html">NumberBox::IsWrap</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_ButtonsVisible~8d2723e433.html">NumberBox::ButtonsVisible</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumberBox_Foreground~b82aa796f2.html">NumberBox::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/NumberBox_FromArgb~8de730ebf8.html">NumberBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_FromArgb~37204b432f.html">NumberBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/NumberBox_ButtonWidth~746a700242.html">NumberBox::ButtonWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/NumberBox_NumberBox~d7e1ecf638.html">NumberBox::NumberBox</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_IsFocusable~1328f5fff7.html">NumberBox::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_ArrangeOverride~c68ff8b8c2.html">NumberBox::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_ApplyThemeForeground~1be6c4a9bc.html">NumberBox::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_ApplyThemeSurface~637897bbcb.html">NumberBox::ApplyThemeSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_SetValue~5d2333ada2.html">NumberBox::SetValue</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_StepBy~6d8c638f25.html">NumberBox::StepBy</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_FormatText~9524498674.html">NumberBox::FormatText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_ContentRect~4dd80140b6.html">NumberBox::ContentRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_UpButtonRect~c458acb95c.html">NumberBox::UpButtonRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_DownButtonRect~73560bb995.html">NumberBox::DownButtonRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_MeasureOverride~39f9d56786.html">NumberBox::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_OnRender~acf5723546.html">NumberBox::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_OnMousePressed~3e98fcaaae.html">NumberBox::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_OnKeyPressed~89836800a8.html">NumberBox::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumberBox_OnMouseWheel~a8df0a8f7a.html">NumberBox::OnMouseWheel</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

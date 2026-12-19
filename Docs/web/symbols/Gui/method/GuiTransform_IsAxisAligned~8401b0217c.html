@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuiTransform::IsAxisAligned（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GuiTransform::IsAxisAligned</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiGeometry.h</code> · 第 109 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool IsAxisAligned() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否含旋转/斜切（此时轴对齐原语必须降级为多边形）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GuiTransform</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiGeometry.h&quot;
+
+using ExampleType = ASL::Gui::GuiTransform;
+ExampleType instance{};
+instance.IsAxisAligned();</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/GuiTransform_M11~8f68c3f6cb.html">GuiTransform::M11</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/GuiTransform_M12~ce62514f6a.html">GuiTransform::M12</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/GuiTransform_M21~7cf3db2f4f.html">GuiTransform::M21</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/GuiTransform_M22~d6d4398ac5.html">GuiTransform::M22</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/GuiTransform_OffsetX~cae181375e.html">GuiTransform::OffsetX</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/GuiTransform_OffsetY~6d4a8e87a5.html">GuiTransform::OffsetY</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/GuiTransform_Identity~49cfff40ed.html">GuiTransform::Identity</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_Translate~e5ae0e396a.html">GuiTransform::Translate</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_Scale~d4f59ada88.html">GuiTransform::Scale</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_Rotate~410a50d3f6.html">GuiTransform::Rotate</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_RotateAt~4a2c9604b7.html">GuiTransform::RotateAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_IsIdentity~c0115634f6.html">GuiTransform::IsIdentity</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_IsAxisAligned~8401b0217c.html">GuiTransform::IsAxisAligned</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_Then~6a9bd4ff6e.html">GuiTransform::Then</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_Apply~1774e0dd06.html">GuiTransform::Apply</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/GuiTransform_ApplyToRect~cb0cd54022.html">GuiTransform::ApplyToRect</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

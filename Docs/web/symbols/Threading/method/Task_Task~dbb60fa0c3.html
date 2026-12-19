@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task::Task（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Threading.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Threading.html">Threading</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Task::Task</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Threading/Task.h</code> · 第 133 行 · 命名空间 <code>ASL::Threading</code></p>
+<h2>签名</h2>
+<pre><code>explicit Task(Memory::SharedPointer&lt;State&gt; sharedState) noexcept : state(std::move(sharedState))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Task</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Task</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>sharedState</code></td><td><code>Memory::SharedPointer&lt;State&gt;</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Threading/Task.h&quot;
+
+ASL::Threading::Task instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Threading/alias/Task_ResultType~5d22da57bb.html">Task::ResultType</a> <span class="badge">别名</span></li><li><a href="../../Threading/method/Task_Task~66dabd271f.html">Task::Task</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Task~dbb60fa0c3.html">Task::Task</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_CreatePending~27a630da79.html">Task::CreatePending</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_IsValid~27771a95d9.html">Task::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_IsCompleted~bc13e68c66.html">Task::IsCompleted</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Wait~2beec2559c.html">Task::Wait</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Wait~fc7861ee89.html">Task::Wait</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Result~0c9f90191c.html">Task::Result</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_IsFaulted~07a155dc77.html">Task::IsFaulted</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Error~4e83195152.html">Task::Error</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_ContinueWith~f3136210bd.html">Task::ContinueWith</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Complete~45e13adf9c.html">Task::Complete</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Fail~7a10a85a80.html">Task::Fail</a> <span class="badge">方法</span></li><li><a href="../../Threading/alias/Task_ResultType~ea7c6ced5e.html">Task::ResultType</a> <span class="badge">别名</span></li><li><a href="../../Threading/method/Task_Task~d1f0f7018f.html">Task::Task</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Task~73ebf33e79.html">Task::Task</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_CreatePending~732d641ace.html">Task::CreatePending</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_IsValid~bfe1e3cea8.html">Task::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_IsCompleted~0fa94abeff.html">Task::IsCompleted</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Wait~7e0ee4a312.html">Task::Wait</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Wait~6898aaeed4.html">Task::Wait</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_IsFaulted~d79fc590fa.html">Task::IsFaulted</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Error~202a734971.html">Task::Error</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_ContinueWith~878f3a886a.html">Task::ContinueWith</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Complete~81ba732b6b.html">Task::Complete</a> <span class="badge">方法</span></li><li><a href="../../Threading/method/Task_Fail~423977693f.html">Task::Fail</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

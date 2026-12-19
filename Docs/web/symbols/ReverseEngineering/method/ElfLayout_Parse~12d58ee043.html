@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElfLayout::Parse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ReverseEngineering.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ReverseEngineering.html">ReverseEngineering</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ElfLayout::Parse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ReverseEngineering/ElfSections.h</code> · 第 365 行 · 命名空间 <code>ASL::ReverseEngineering</code></p>
+<h2>签名</h2>
+<pre><code>static bool Parse(Collections::Span&lt;const Byte&gt; image, ElfLayoutResult&amp; result)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析 ELF 头与节头表。</p><h3>补充说明</h3><p>校验链：魔数 <code>0x7F &#x27;E&#x27; &#x27;L&#x27; &#x27;F&#x27;</code> → <code>EI_CLASS</code> 是 1 或 2 → <code>EI_DATA</code> 是 1（小端）→ <code>e_shoff</code> 非 0 → 节头表落在文件内 → 节名字符串表可用。 支持 ELF 扩展编号：<code>e_shnum == 0</code> 时真实节数取自 <code>section[0].sh_size</code>，<code>e_shstrndx == SHN_XINDEX</code>（0xFFFF）时 真实节名表下标取自 <code>section[0].sh_link</code>。 节头表步长取自 <code>e_shentsize</code>（大于自然大小时按它走）。 **不做**的校验：<code>e_version</code>、<code>e_flags</code>、节头 <code>sh_addralign</code>。 这些字段在真实样本里常年不规范（尤其固件与手写链接脚本产物）， 用它们做门禁会把正常文件判死，而它们对「读节区」毫无影响。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Parse(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>image</code></td><td><code>Collections::Span&lt;const Byte&gt;</code></td><td>完整文件映像。</td></tr><tr><td><code>result</code></td><td><code>ElfLayoutResult&amp;</code></td><td>输出：布局信息。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：合法 ELF 返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ReverseEngineering/ElfSections.h&quot;
+
+ASL::ElfLayoutResult result{};
+ASL::ReverseEngineering::ElfLayout::Parse(1, result);</code></pre>
+<h2>预期结果</h2>
+<p>合法 ELF 返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ReverseEngineering/method/ElfLayout_ElfLayout~4670c59095.html">ElfLayout::ElfLayout</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_Read16~89da728b0c.html">ElfLayout::Read16</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_Read32~5f7bc6688d.html">ElfLayout::Read32</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_Read64~ed5257abe0.html">ElfLayout::Read64</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_Parse~12d58ee043.html">ElfLayout::Parse</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_ReadSymbols~0512d707f5.html">ElfLayout::ReadSymbols</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_ReadRelocations~04baaaea2e.html">ElfLayout::ReadRelocations</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_FindSection~0edfb3d027.html">ElfLayout::FindSection</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_FirstExecutableSection~c9f4034254.html">ElfLayout::FirstExecutableSection</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/ElfLayout_CollectExports~d66c336e52.html">ElfLayout::CollectExports</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histogram::Record（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Diagnostics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Diagnostics.html">Diagnostics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Histogram::Record</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Diagnostics/Metrics.h</code> · 第 547 行 · 命名空间 <code>ASL::Diagnostics::Metrics</code></p>
+<h2>签名</h2>
+<pre><code>void Record(T value, const MetricTags&amp; tags)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>记录一次采样并把标签随测量转发给监听者。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Histogram</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>T</code></td><td>采样值，转为 double；NaN / Inf 不校验。</td></tr><tr><td><code>tags</code></td><td><code>const MetricTags&amp;</code></td><td>标签列表，按引用传入不持有；内核不按它分桶。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Diagnostics/Metrics.h&quot;
+
+using ExampleType = ASL::Diagnostics::Metrics::Histogram;
+ExampleType instance{};
+instance.Record(T{}, {});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Diagnostics/method/Histogram_Histogram~b4759517ca.html">Histogram::Histogram</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Histogram_Record~0bb0890fb8.html">Histogram::Record</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Histogram_Record~a77f7983a0.html">Histogram::Record</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Histogram_Record~b98092a159.html">Histogram::Record</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Histogram_Count~c7f1ec84b4.html">Histogram::Count</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Histogram_Sum~d7a2988467.html">Histogram::Sum</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Histogram_Name~ca72b0d2df.html">Histogram::Name</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Histogram_Info~9715a4f229.html">Histogram::Info</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

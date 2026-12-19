@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List::List（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>List::List</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/List.h</code> · 第 205 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>List(InputIterator first, InputIterator last) : dataPointer(nullptr) , elementCount(0) , capacityValue(0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用 [first, last) 迭代器区间构造列表，要求 InputIterator 为前向迭代器。</p><h3>补充说明</h3><p>空区间构造出空列表；区间元素按拷贝方式逐个追加。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>List</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>first</code></td><td><code>InputIterator</code></td><td>区间起始迭代器（含）。</td></tr><tr><td><code>last</code></td><td><code>InputIterator</code></td><td>区间结束迭代器（不含）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/List.h&quot;
+
+ASL::Collections::List instance(InputIterator{}, InputIterator{});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/List_ValueType~93cb145a70.html">List::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_AllocatorType~598edb1e40.html">List::AllocatorType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_SizeType~d3ce0ea98d.html">List::SizeType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_DifferenceType~0989b29b90.html">List::DifferenceType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_Reference~a4bbeba0e3.html">List::Reference</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_ConstReference~dd9b96e889.html">List::ConstReference</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_Pointer~8dd4cf7cac.html">List::Pointer</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_ConstPointer~781027d2a4.html">List::ConstPointer</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_Iterator~c4279c7fe2.html">List::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_ConstIterator~91c08d4ef8.html">List::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_ReverseIterator~6784872b30.html">List::ReverseIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/List_ConstReverseIterator~49974b7df4.html">List::ConstReverseIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/List_List~0459ee3310.html">List::List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_List~626c9c18f0.html">List::List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_List~47b6c48ff7.html">List::List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_List~77a49ab267.html">List::List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_List~a7f98bfb78.html">List::List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_List~113230791c.html">List::List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_List~11aefee073.html">List::List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_-List~9df55ed5e1.html">List::~List</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_operator~3e76a8492e.html">List::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_operator~1f47671404.html">List::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_operator~a0a0fc846c.html">List::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Assign~b7cfa6054c.html">List::Assign</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Assign~4105ecfe8d.html">List::Assign</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Assign~347c0c9fbe.html">List::Assign</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Reserve~f39ff997ac.html">List::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_ShrinkToFit~0e27a4779f.html">List::ShrinkToFit</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Clear~5e054d7ed8.html">List::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Resize~89c6995b39.html">List::Resize</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Resize~ae3c131e58.html">List::Resize</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_At~508915e6f2.html">List::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_At~302a23036a.html">List::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_operator~150d67f288.html">List::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_operator~b53445bd5a.html">List::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Front~8e494adb29.html">List::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Front~cf884d6eef.html">List::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Back~ddcd41a64e.html">List::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Back~67f58c0054.html">List::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/List_Data~942f514ef7.html">List::Data</a> <span class="badge">方法</span></li><li class="muted">… 另有 100 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

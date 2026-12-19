@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalendarArithmetic::CronFieldMatches（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Time.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Time.html">Time</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CalendarArithmetic::CronFieldMatches</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Time/CalendarArithmetic.h</code> · 第 213 行 · 命名空间 <code>ASL::Time</code></p>
+<h2>签名</h2>
+<pre><code>static bool CronFieldMatches(StringView field, Int32 minimum, Int32 maximum, Int32 query) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Cron 单字段是否匹配。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CronFieldMatches(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>field</code></td><td><code>StringView</code></td><td>字段文本（* / */n / 具体值）。</td></tr><tr><td><code>minimum</code></td><td><code>Int32</code></td><td>该字段最小值。</td></tr><tr><td><code>maximum</code></td><td><code>Int32</code></td><td>该字段最大值。</td></tr><tr><td><code>query</code></td><td><code>Int32</code></td><td>待查值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：匹配返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Time/CalendarArithmetic.h&quot;
+
+ASL::Time::CalendarArithmetic::CronFieldMatches(ASL::StringView(&quot;value&quot;), 1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>匹配返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Time/method/CalendarArithmetic_CalendarArithmetic~eea64ea674.html">CalendarArithmetic::CalendarArithmetic</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_IsLeapYear~f6d3077d92.html">CalendarArithmetic::IsLeapYear</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_DaysInMonth~1822d4eb46.html">CalendarArithmetic::DaysInMonth</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_JulianDay~bbeb82e6b9.html">CalendarArithmetic::JulianDay</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_IsoWeekday~7e4f15af4a.html">CalendarArithmetic::IsoWeekday</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_IsoWeek~1ceed6b321.html">CalendarArithmetic::IsoWeek</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_ParseTimeZoneOffset~c5fed75932.html">CalendarArithmetic::ParseTimeZoneOffset</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_ParseDuration~0dd684a259.html">CalendarArithmetic::ParseDuration</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_AddWorkdays~536e766b23.html">CalendarArithmetic::AddWorkdays</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_FromJulianDay~2c500734c0.html">CalendarArithmetic::FromJulianDay</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CalendarArithmetic_CronFieldMatches~f02a046360.html">CalendarArithmetic::CronFieldMatches</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

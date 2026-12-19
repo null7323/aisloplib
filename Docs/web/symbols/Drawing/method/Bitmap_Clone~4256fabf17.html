@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitmap::Clone（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Drawing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Drawing.html">Drawing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Bitmap::Clone</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Drawing/Bitmap.h</code> · 第 357 行 · 命名空间 <code>ASL::Drawing</code></p>
+<h2>签名</h2>
+<pre><code>Bitmap Clone() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对应 Bitmap.Clone：深拷贝像素</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Bitmap</code> 实例。 返回类型：<code>Bitmap</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Bitmap</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Drawing/Bitmap.h&quot;
+
+using ExampleType = ASL::Drawing::Bitmap;
+ExampleType instance{};
+instance.Clone();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Drawing/type/Bitmap_LockedArea~9aef6e6fd7.html">Bitmap::LockedArea</a> <span class="badge">类型</span></li><li><a href="../../Drawing/method/Bitmap_Bitmap~a198d9e5eb.html">Bitmap::Bitmap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Bitmap~c28b164c01.html">Bitmap::Bitmap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Bitmap~b9064e4ff4.html">Bitmap::Bitmap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Bitmap~5f1000086a.html">Bitmap::Bitmap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_operator~b8158bedf2.html">Bitmap::operator</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_operator~02e8cdad25.html">Bitmap::operator</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_-Bitmap~5eef45db6a.html">Bitmap::~Bitmap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Swap~a348f05c7c.html">Bitmap::Swap</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Width~568ee2f528.html">Bitmap::Width</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Height~4894d22eb0.html">Bitmap::Height</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_IsEmpty~548bb87937.html">Bitmap::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_GetSize~a04a86d814.html">Bitmap::GetSize</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_GetBounds~876ce1f025.html">Bitmap::GetBounds</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_PixelData~89b9a12ab4.html">Bitmap::PixelData</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_PixelData~9b37868cff.html">Bitmap::PixelData</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_PixelCount~76ca25af80.html">Bitmap::PixelCount</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Scan0~c180c39dda.html">Bitmap::Scan0</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Scan0~56d69f35c0.html">Bitmap::Scan0</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_LockBits~eafb5c6611.html">Bitmap::LockBits</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_GetPixel~86088c4679.html">Bitmap::GetPixel</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_SetPixel~03ecc2145c.html">Bitmap::SetPixel</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Clear~8656928cbf.html">Bitmap::Clear</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Clone~4256fabf17.html">Bitmap::Clone</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_RotateFlip~30d21b8cad.html">Bitmap::RotateFlip</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Encode~dc9d588443.html">Bitmap::Encode</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_EncodePng~c0c42698a8.html">Bitmap::EncodePng</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Save~b2e970a984.html">Bitmap::Save</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Decode~927b4e84df.html">Bitmap::Decode</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_DecodePng~3075c871dc.html">Bitmap::DecodePng</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_FromFile~69157bd1ef.html">Bitmap::FromFile</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Bitmap_Load~e5fe7a6cfd.html">Bitmap::Load</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

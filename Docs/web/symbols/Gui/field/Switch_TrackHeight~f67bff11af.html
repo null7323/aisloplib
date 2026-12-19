@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch::TrackHeight（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>Switch::TrackHeight</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiInteractiveMore.h</code> · 第 320 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Int32 TrackHeight = 24</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>开关轨道高度。</p><h3>要点</h3><p>字段类型：<code>Int32 TrackHeight = 24</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiInteractiveMore.h&quot;
+
+using ExampleType = ASL::Gui::Switch;
+ExampleType value{};
+auto field = value.TrackHeight;  // 字段类型：Int32 TrackHeight = 24</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/Switch_GetTypeName~0a9ba4aeff.html">Switch::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Switch_TrackWidth~1d0f03f0a6.html">Switch::TrackWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Switch_TrackHeight~f67bff11af.html">Switch::TrackHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Switch_IsOn~4376d1de54.html">Switch::IsOn</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Switch_FromArgb~d0421f2a2a.html">Switch::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_FromArgb~9ce9e35ecd.html">Switch::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Switch_KnobColor~241db3dfe3.html">Switch::KnobColor</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Switch_Duration~5d3d4a6782.html">Switch::Duration</a> <span class="badge">字段</span></li><li><a href="../../Gui/alias/Switch_ToggleToken~88561cbf82.html">Switch::ToggleToken</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/Switch_AddToggleHandler~2a5ede97ee.html">Switch::AddToggleHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_RemoveToggleHandler~0cd94d13a2.html">Switch::RemoveToggleHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_SetIsOn~2a4008d66a.html">Switch::SetIsOn</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_ApplyThemeAccent~5275e7f00e.html">Switch::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_IsFocusable~57e8d044c3.html">Switch::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_OnKeyPressed~e2fb70fbae.html">Switch::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_OnAccessKey~7302e31e7c.html">Switch::OnAccessKey</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_ApplyThemeSurface~ee56f1b263.html">Switch::ApplyThemeSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_Advance~67e0e2e700.html">Switch::Advance</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_Progress~f27adc2b9e.html">Switch::Progress</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_MeasureOverride~3d16c5ed9f.html">Switch::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_TrackRect~f257acf87b.html">Switch::TrackRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_OnRender~ccd25d3232.html">Switch::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_OnMousePressed~c8d908f17a.html">Switch::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Switch_OnMouseReleased~93ddb1bfbd.html">Switch::OnMouseReleased</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

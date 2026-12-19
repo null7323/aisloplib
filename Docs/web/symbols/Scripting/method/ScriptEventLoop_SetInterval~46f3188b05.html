@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptEventLoop::SetInterval（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScriptEventLoop::SetInterval</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/EventLoop.h</code> · 第 140 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>UInt64 SetInterval(ScriptValue callback, Float64 intervalMilliseconds, std::vector&lt;ScriptValue&gt; arguments = std::vector&lt;ScriptValue&gt;())</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>安排周期回调（JS setInterval 语义）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScriptEventLoop</code> 实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>callback</code></td><td><code>ScriptValue</code></td><td>可调用值。</td></tr><tr><td><code>intervalMilliseconds</code></td><td><code>Float64</code></td><td>间隔毫秒（必须为正）。</td></tr><tr><td><code>arguments</code></td><td><code>std::vector&lt;ScriptValue&gt;</code></td><td>派发时传给回调的实参。（默认 <code>std::vector&lt;ScriptValue&gt;()</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：定时器 id。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/EventLoop.h&quot;
+
+using ExampleType = ASL::Scripting::ScriptEventLoop;
+ExampleType instance{};
+instance.SetInterval(ScriptValue{}, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>定时器 id。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/alias/ScriptEventLoop_ClockFunction~1e3e629ba6.html">ScriptEventLoop::ClockFunction</a> <span class="badge">别名</span></li><li><a href="../../Scripting/method/ScriptEventLoop_ScriptEventLoop~a63e883288.html">ScriptEventLoop::ScriptEventLoop</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_ScriptEventLoop~8c4ca741c4.html">ScriptEventLoop::ScriptEventLoop</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_operator~41a17dcdd2.html">ScriptEventLoop::operator</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_Engine~2daa9246a7.html">ScriptEventLoop::Engine</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_SetClock~1608931e37.html">ScriptEventLoop::SetClock</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_NowSeconds~abb002ff9e.html">ScriptEventLoop::NowSeconds</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_SetMaxWorkPerPump~4ff4726074.html">ScriptEventLoop::SetMaxWorkPerPump</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_SetTimeout~200be68e13.html">ScriptEventLoop::SetTimeout</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_SetInterval~46f3188b05.html">ScriptEventLoop::SetInterval</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_CancelTimer~9244746807.html">ScriptEventLoop::CancelTimer</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_QueueMicrotask~81ad2b2d88.html">ScriptEventLoop::QueueMicrotask</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_Pump~57b396eb1e.html">ScriptEventLoop::Pump</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_RunFor~9c32784315.html">ScriptEventLoop::RunFor</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_HasDueWork~5a2a6438f4.html">ScriptEventLoop::HasDueWork</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_HasTimers~1e49cd2d38.html">ScriptEventLoop::HasTimers</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_PendingTimerCount~3ed4e912ec.html">ScriptEventLoop::PendingTimerCount</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_PendingMicrotaskCount~e96f7efa13.html">ScriptEventLoop::PendingMicrotaskCount</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_ErrorCount~279ed521de.html">ScriptEventLoop::ErrorCount</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_LastError~3824cad79d.html">ScriptEventLoop::LastError</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_Clear~19905d4bb0.html">ScriptEventLoop::Clear</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEventLoop_InstallNatives~8872d0698f.html">ScriptEventLoop::InstallNatives</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

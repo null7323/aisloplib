@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioCapture（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Media.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Media.html">Media</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>AudioCapture</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Media/AudioCapture.h</code> · 第 486 行 · 命名空间 <code>ASL::Media</code></p>
+<h2>签名</h2>
+<pre><code>class AudioCapture final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>基于 <code>waveIn*</code> 的 16 位交错 PCM 录音器。</p><h3>补充说明</h3><p>生命周期分三段：<code>Open</code> 分配并提交固定数量的缓冲， <code>Start</code> 让驱动开始录音，<code>Read</code> 取走已完成的数据并 重新入队。对象持有 Win32 句柄，因此禁止拷贝；析构会自动 Stop、Reset、 UnprepareHeader 并 Close。 线程约束：<code>Open</code>/<code>Start</code>/<code>Stop</code>/<code>Read</code> 必须由同一个控制线程 串行调用；驱动回调线程只执行 <code>SetEvent</code>，不会分配内存或加锁。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/Media/AudioCapture.h</code> 第 486 行。 成员规模：当前头文件内该作用域共收录 27 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Media/AudioCapture.h&quot;
+
+// 类型：基于 `waveIn*` 的 16 位交错 PCM 录音器。
+using ExampleType = ASL::Media::AudioCapture;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Media/method/WideToUtf8~72358c90de.html">WideToUtf8</a> <span class="badge">方法</span></li><li><a href="../../Media/method/WaveInErrorText~8734e1aa1f.html">WaveInErrorText</a> <span class="badge">方法</span></li><li><a href="../../Media/type/AudioCaptureDevice~181f394090.html">AudioCaptureDevice</a> <span class="badge">类型</span></li><li><a href="../../Media/type/AudioCaptureDevices~9b9b8213be.html">AudioCaptureDevices</a> <span class="badge">类型</span></li><li><a href="../../Media/type/AudioLevel~d5db53bbe5.html">AudioLevel</a> <span class="badge">类型</span></li><li><a href="../../Media/type/AudioLevelMeter~6ff5c31c70.html">AudioLevelMeter</a> <span class="badge">类型</span></li><li><a href="../../Media/type/AudioCaptureStats~6a3656ec38.html">AudioCaptureStats</a> <span class="badge">类型</span></li><li><a href="../../Media/type/AudioCapture~7c5057b9fd.html">AudioCapture</a> <span class="badge">类型</span></li><li><a href="../../Media/type/WaveFormat~7cd0b42678.html">WaveFormat</a> <span class="badge">类型</span></li><li><a href="../../Media/type/WaveFile~ae886e2c80.html">WaveFile</a> <span class="badge">类型</span></li><li><a href="../../Media/type/SystemSoundType~7e90de713f.html">SystemSoundType</a> <span class="badge">类型</span></li><li><a href="../../Media/enumvalue/Beep~318c58d527.html">Beep</a> <span class="badge">枚举值</span></li><li><a href="../../Media/enumvalue/Asterisk~b2c201af4d.html">Asterisk</a> <span class="badge">枚举值</span></li><li><a href="../../Media/enumvalue/Exclamation~934c75af12.html">Exclamation</a> <span class="badge">枚举值</span></li><li><a href="../../Media/enumvalue/Hand~708d9f8c0f.html">Hand</a> <span class="badge">枚举值</span></li><li><a href="../../Media/enumvalue/Question~241ecd59bc.html">Question</a> <span class="badge">枚举值</span></li><li><a href="../../Media/type/SystemSounds~f1974778b9.html">SystemSounds</a> <span class="badge">类型</span></li><li><a href="../../Media/type/SoundPlayer~b6050a5388.html">SoundPlayer</a> <span class="badge">类型</span></li><li><a href="../../Media/type/ResampleQuality~a607000dd1.html">ResampleQuality</a> <span class="badge">类型</span></li><li><a href="../../Media/enumvalue/Nearest~c51ef1fc58.html">Nearest</a> <span class="badge">枚举值</span></li><li><a href="../../Media/enumvalue/Linear~47b3ff0b5a.html">Linear</a> <span class="badge">枚举值</span></li><li><a href="../../Media/enumvalue/Cubic~f5719c6a62.html">Cubic</a> <span class="badge">枚举值</span></li><li><a href="../../Media/type/WaveResampler~6b22526c32.html">WaveResampler</a> <span class="badge">类型</span></li><li><a href="../../Media/type/ChannelConverter~635af6382d.html">ChannelConverter</a> <span class="badge">类型</span></li><li><a href="../../Media/type/PcmConverter~03e3962c8d.html">PcmConverter</a> <span class="badge">类型</span></li><li><a href="../../Media/type/WaveFormatConverter~4ef7f230a0.html">WaveFormatConverter</a> <span class="badge">类型</span></li><li><a href="../../Media/type/WaveWriter~33c1216ad7.html">WaveWriter</a> <span class="badge">类型</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

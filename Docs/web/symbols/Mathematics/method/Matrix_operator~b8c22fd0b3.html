@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Matrix::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Matrix.h</code> · 第 402 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>Matrix operator/(const T&amp; scalar) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>标量除法。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>Matrix</code> 对象调用。 返回类型：<code>Matrix operator/</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>scalar</code></td><td><code>const T&amp;</code></td><td>标量。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Matrix operator/</code></li>
+<li><strong>返回说明</strong>：新矩阵。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Matrix.h&quot;
+
+using ExampleType = ASL::Mathematics::Matrix;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>新矩阵。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/alias/Matrix_ValueType~9e272241e8.html">Matrix::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/method/Matrix_Matrix~62c3551017.html">Matrix::Matrix</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Matrix~f652710a60.html">Matrix::Matrix</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Matrix~6a8a5b9990.html">Matrix::Matrix</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_FromRows~ff7045d1a7.html">Matrix::FromRows</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Zero~430a7c0e80.html">Matrix::Zero</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Identity~9ad9fc1b6d.html">Matrix::Identity</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_RowCount~2d2a9f80f0.html">Matrix::RowCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_ColumnCount~f3332fc7c7.html">Matrix::ColumnCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Count~bfa80906fa.html">Matrix::Count</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_IsEmpty~7e1b080219.html">Matrix::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_IsSquare~9aa0593914.html">Matrix::IsSquare</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Data~74ac63ee85.html">Matrix::Data</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Data~d840d0a04f.html">Matrix::Data</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~43e02b6540.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~3ead0a22bc.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_At~947bdc0c5b.html">Matrix::At</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_At~bd46232ef3.html">Matrix::At</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Clear~7c1f26e022.html">Matrix::Clear</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Reset~94fb1b7c38.html">Matrix::Reset</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~18f43016c7.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~fda38d012f.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~5a93c70b5f.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~e2a3156415.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~16cb352b85.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~8d4d638904.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~70c5022348.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~b8c22fd0b3.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_operator~99e8204a39.html">Matrix::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Transpose~75af72758d.html">Matrix::Transpose</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Trace~248a52c038.html">Matrix::Trace</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_MaxAbs~d8701e4779.html">Matrix::MaxAbs</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_FrobeniusNorm~f808652e37.html">Matrix::FrobeniusNorm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Determinant~c246f6ee2a.html">Matrix::Determinant</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Rank~de04fa4a15.html">Matrix::Rank</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_TryInverse~d99134d8e1.html">Matrix::TryInverse</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Inverse~c3578a3cea.html">Matrix::Inverse</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_TrySolve~4e91bee036.html">Matrix::TrySolve</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_Solve~8a6bbb4c5d.html">Matrix::Solve</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Matrix_ApproximatelyEquals~a5edc32dfb.html">Matrix::ApproximatelyEquals</a> <span class="badge">方法</span></li><li class="muted">… 另有 2 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

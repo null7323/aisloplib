@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jwt::TryVerifyEs（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Jwt::TryVerifyEs</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Security/Jwt.h</code> · 第 322 行 · 命名空间 <code>ASL::Net::Security</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryVerifyEs(const StringView&amp; token, const Mathematics::BigInt&amp; publicX, const Mathematics::BigInt&amp; publicY, JwtClaimsView&amp; output, const JwtValidationOptions&amp; options = JwtValidationOptions())</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>验证 ES256 签名的 JWT。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryVerifyEs(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>token</code></td><td><code>const StringView&amp;</code></td><td>紧凑 JWT 文本。</td></tr><tr><td><code>publicX</code></td><td><code>const Mathematics::BigInt&amp;</code></td><td>公钥点 X 坐标。</td></tr><tr><td><code>publicY</code></td><td><code>const Mathematics::BigInt&amp;</code></td><td>公钥点 Y 坐标。</td></tr><tr><td><code>output</code></td><td><code>JwtClaimsView&amp;</code></td><td>输出解析结果。</td></tr><tr><td><code>options</code></td><td><code>const JwtValidationOptions&amp;</code></td><td>验证选项。（默认 <code>JwtValidationOptions()</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：全部通过时 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Security/Jwt.h&quot;
+
+ASL::JwtClaimsView output{};
+ASL::Net::Security::Jwt::TryVerifyEs(ASL::StringView(&quot;value&quot;), 1, 1, output);</code></pre>
+<h2>预期结果</h2>
+<p>全部通过时 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/Jwt_Jwt~69adcd79fd.html">Jwt::Jwt</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_EncodeHs~d6a95b4a09.html">Jwt::EncodeHs</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_TryVerifyHs~f62c08e030.html">Jwt::TryVerifyHs</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_EncodeRsa~38399e98b5.html">Jwt::EncodeRsa</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_TryVerifyRsa~c5b7e3acdd.html">Jwt::TryVerifyRsa</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_EncodeEs~07b4e129bc.html">Jwt::EncodeEs</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_TryVerifyEs~3c20b4787c.html">Jwt::TryVerifyEs</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_TryParse~6b8c6ff884.html">Jwt::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/Jwt_BuildSigningInput~6c41c26acb.html">Jwt::BuildSigningInput</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetadataAssembly::TryOpen（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Reflection.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Reflection.html">Reflection</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MetadataAssembly::TryOpen</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Reflection/Metadata/MetadataAssembly.h</code> · 第 97 行 · 命名空间 <code>ASL::Reflection::Metadata</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryOpen(const PeImage&amp; pe, MetadataAssembly&amp; out, String&amp; error) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>打开程序集。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryOpen(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>pe</code></td><td><code>const PeImage&amp;</code></td><td>已解析的 PE 映像。</td></tr><tr><td><code>out</code></td><td><code>MetadataAssembly&amp;</code></td><td>输出：程序集视图（失败时不修改）。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>输出：失败原因。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Reflection/Metadata/MetadataAssembly.h&quot;
+
+ASL::MetadataAssembly out{};
+ASL::String error{};
+ASL::Reflection::Metadata::MetadataAssembly::TryOpen({}, out, error);</code></pre>
+<h2>预期结果</h2>
+<p>成功时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Reflection/method/MetadataAssembly_MetadataAssembly~3288e0f283.html">MetadataAssembly::MetadataAssembly</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_TryOpen~ca91ec14a3.html">MetadataAssembly::TryOpen</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_Reader~a61c7ecd73.html">MetadataAssembly::Reader</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_Name~8859a266a5.html">MetadataAssembly::Name</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_Version~2b58ddf0b4.html">MetadataAssembly::Version</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_TypeCount~29cc10ba17.html">MetadataAssembly::TypeCount</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_TypeAt~ec3dc70a6d.html">MetadataAssembly::TypeAt</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_TryFindType~7a75e64139.html">MetadataAssembly::TryFindType</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_MethodNames~06fd342a53.html">MetadataAssembly::MethodNames</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_FieldNames~d0ca27352f.html">MetadataAssembly::FieldNames</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_PropertyNames~c7f2824e8a.html">MetadataAssembly::PropertyNames</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_EventNames~19e12021e4.html">MetadataAssembly::EventNames</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_InterfaceNames~01745c8f26.html">MetadataAssembly::InterfaceNames</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_NestedTypeNames~cd0bf05184.html">MetadataAssembly::NestedTypeNames</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_TryGetPInvoke~04e1a6ba66.html">MetadataAssembly::TryGetPInvoke</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/MetadataAssembly_BuildTypeName~2146189d29.html">MetadataAssembly::BuildTypeName</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

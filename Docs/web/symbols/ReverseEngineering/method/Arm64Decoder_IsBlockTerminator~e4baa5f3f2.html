@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm64Decoder::IsBlockTerminator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ReverseEngineering.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ReverseEngineering.html">ReverseEngineering</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Arm64Decoder::IsBlockTerminator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ReverseEngineering/Arm64Decoder.h</code> · 第 612 行 · 命名空间 <code>ASL::ReverseEngineering</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsBlockTerminator(const Arm64Instruction&amp; instruction, UInt64 address)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断一条指令是否是「控制流结束」（可用于基本块切分）。</p><h3>补充说明</h3><p>这里的判据只包含**无条件**的终结：<code>ret</code>、<code>br</code>、以及指向非下一条的 无条件 <code>b</code>。条件分支、<code>bl</code>/<code>blr</code> 是**不**终结基本块的 —— 它们都还有一条「不跳」的后继。把条件分支当终结会让基本块切分 凭空少一半后继，后续的数据流分析随之全错。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsBlockTerminator(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>instruction</code></td><td><code>const Arm64Instruction&amp;</code></td><td>已解码的指令。</td></tr><tr><td><code>address</code></td><td><code>UInt64</code></td><td>参数 address 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：是终结指令返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ReverseEngineering/Arm64Decoder.h&quot;
+
+ASL::ReverseEngineering::Arm64Decoder::IsBlockTerminator({}, 1);</code></pre>
+<h2>预期结果</h2>
+<p>是终结指令返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ReverseEngineering/field/Arm64Decoder_kInstructionSize~ac7ed7754d.html">Arm64Decoder::kInstructionSize</a> <span class="badge">字段</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_Arm64Decoder~ade9563ce7.html">Arm64Decoder::Arm64Decoder</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_Decode~68eb2d05fc.html">Arm64Decoder::Decode</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_Format~dee597cd32.html">Arm64Decoder::Format</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_ConditionName~bcc71220af.html">Arm64Decoder::ConditionName</a> <span class="badge">方法</span></li><li><a href="../../ReverseEngineering/method/Arm64Decoder_IsBlockTerminator~e4baa5f3f2.html">Arm64Decoder::IsBlockTerminator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

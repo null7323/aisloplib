@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HuffmanBuilder::IsComplete（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HuffmanBuilder::IsComplete</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/HuffmanCoding.h</code> · 第 242 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsComplete(const UInt8* lengths, UInt32 symbolCount, UInt32 maxBits) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断码长表是否恰好用满码空间（Kraft 和等于 1）。</p><h3>补充说明</h3><p>用整数比较而不是浮点累加 2^-len：浮点在 15 层时仍然精确，但一旦有人把 上限改成 30 层以上就会因为舍入把&quot;差一个单位&quot;判成相等。这里统一左移到 位，全程整数，不会出现这种误判。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsComplete(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>lengths</code></td><td><code>const UInt8*</code></td><td>码长表。</td></tr><tr><td><code>symbolCount</code></td><td><code>UInt32</code></td><td>符号个数。</td></tr><tr><td><code>maxBits</code></td><td><code>UInt32</code></td><td>码长上限，用于把 Kraft 和换算成整数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：完备（或&quot;单个 1 位码&quot;这一 DEFLATE 特例）时返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/HuffmanCoding.h&quot;
+
+ASL::Compression::HuffmanBuilder::IsComplete(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>完备（或&quot;单个 1 位码&quot;这一 DEFLATE 特例）时返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/field/HuffmanBuilder_MaxAlphabet~d292675f41.html">HuffmanBuilder::MaxAlphabet</a> <span class="badge">字段</span></li><li><a href="../../Compression/method/HuffmanBuilder_HuffmanBuilder~557c89e693.html">HuffmanBuilder::HuffmanBuilder</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/HuffmanBuilder_BuildLengths~2c1557388a.html">HuffmanBuilder::BuildLengths</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/HuffmanBuilder_AssignCanonicalCodes~daaa151893.html">HuffmanBuilder::AssignCanonicalCodes</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/HuffmanBuilder_IsComplete~210870321f.html">HuffmanBuilder::IsComplete</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/HuffmanBuilder_BitCost~ff7bea42b1.html">HuffmanBuilder::BitCost</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

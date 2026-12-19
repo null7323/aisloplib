@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LruCache::Put（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Utility.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Utility.html">Utility</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LruCache::Put</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Utility/LruCache.h</code> · 第 286 行 · 命名空间 <code>ASL::Utility</code></p>
+<h2>签名</h2>
+<pre><code>void Put(TKey&amp;&amp; key, TValue&amp;&amp; value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>插入或更新（键与值都移动版）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LruCache</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>TKey&amp;&amp;</code></td><td>键。</td></tr><tr><td><code>value</code></td><td><code>TValue&amp;&amp;</code></td><td>值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Utility/LruCache.h&quot;
+
+// 准备 key（类型 TKey&amp;&amp;）
+// 准备 value（类型 TValue&amp;&amp;）
+using ExampleType = ASL::Utility::LruCache;
+ExampleType instance{};
+instance.Put(key, value);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Utility/method/LruCache_LruCache~66bb88afd8.html">LruCache::LruCache</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_-LruCache~21fb9ca54d.html">LruCache::~LruCache</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_LruCache~7d18ea9d2a.html">LruCache::LruCache</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_operator~c5e89ab8a3.html">LruCache::operator</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_Count~c79ef60fe6.html">LruCache::Count</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_IsEmpty~fe08d462ec.html">LruCache::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_Capacity~3aafdf4d1e.html">LruCache::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_SetCapacity~f5b3276387.html">LruCache::SetCapacity</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_SetEvictionHandler~9de544583c.html">LruCache::SetEvictionHandler</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_TryGet~6133a7f1a5.html">LruCache::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_Peek~274e923a37.html">LruCache::Peek</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_Put~0fddc8aae1.html">LruCache::Put</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_Put~786f74230a.html">LruCache::Put</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_Remove~c7a7148fa3.html">LruCache::Remove</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_Clear~04e51d8816.html">LruCache::Clear</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_HitCount~db66323c83.html">LruCache::HitCount</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/LruCache_MissCount~08f2f76d1b.html">LruCache::MissCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

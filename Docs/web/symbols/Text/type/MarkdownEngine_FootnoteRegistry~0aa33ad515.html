@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkdownEngine::FootnoteRegistry（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>MarkdownEngine::FootnoteRegistry</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Text/MarkdownRenderer.h</code> · 第 1416 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>struct FootnoteRegistry final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>脚注注册表：定义表（预扫描收集）+ 引用顺序（行内渲染期填充）。</p><h3>补充说明</h3><p>编号 = 首次引用顺序（1 起），与 Pandoc 一致；只渲染**被引用过** 的定义，未被引用的定义静默丢弃。标签匹配是原文精确比较—— 链接标签的&quot;小写 + 空白折叠&quot;规范化是 CommonMark 给链接的规则， 脚注扩展（Pandoc / PHP-Markdown-Extra）没有规定，保持原样最不 意外。整个注册表随一次 RenderDocument 调用生灭，不跨调用持有。</p><h3>要点</h3><p>类型种类：结构体；定义于 <code>ASL/Text/MarkdownRenderer.h</code> 第 1416 行。 成员规模：当前头文件内该作用域共收录 64 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/MarkdownRenderer.h&quot;
+
+// 类型：脚注注册表：定义表（预扫描收集）+ 引用顺序（行内渲染期填充）。
+using ExampleType = ASL::Text::MarkdownEngine::FootnoteRegistry;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/type/MarkdownEngine_Chunk~ce8b5bb5b4.html">MarkdownEngine::Chunk</a> <span class="badge">类型</span></li><li><a href="../../Text/type/MarkdownEngine_Delimiter~9ae9abe709.html">MarkdownEngine::Delimiter</a> <span class="badge">类型</span></li><li><a href="../../Text/type/MarkdownEngine_ListMarker~3841b0bdda.html">MarkdownEngine::ListMarker</a> <span class="badge">类型</span></li><li><a href="../../Text/type/MarkdownEngine_FenceInfo~08cb0bd67a.html">MarkdownEngine::FenceInfo</a> <span class="badge">类型</span></li><li><a href="../../Text/method/MarkdownEngine_AppendEscaped~fedeaa54e1.html">MarkdownEngine::AppendEscaped</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_EscapeText~3609b891c0.html">MarkdownEngine::EscapeText</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_EscapeText~1b859cdb3a.html">MarkdownEngine::EscapeText</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsInlineWhitespace~ac3b500190.html">MarkdownEngine::IsInlineWhitespace</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsAsciiPunctuation~ea30b78a3a.html">MarkdownEngine::IsAsciiPunctuation</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsAsciiDigit~a906f5f4c9.html">MarkdownEngine::IsAsciiDigit</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsAsciiAlpha~87e8a1ae7a.html">MarkdownEngine::IsAsciiAlpha</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsAsciiAlphaNumeric~7a881950bf.html">MarkdownEngine::IsAsciiAlphaNumeric</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_TrimLeft~2dccc2e738.html">MarkdownEngine::TrimLeft</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_TrimRight~ae26469205.html">MarkdownEngine::TrimRight</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsBlankLine~1803b795e1.html">MarkdownEngine::IsBlankLine</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_LeadingSpaces~244b28fff2.html">MarkdownEngine::LeadingSpaces</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_FirstWord~3e5d14d908.html">MarkdownEngine::FirstWord</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_JoinBlocks~88891bb6eb.html">MarkdownEngine::JoinBlocks</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_SplitLines~7938101f5e.html">MarkdownEngine::SplitLines</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_TryParseAtxHeading~10d6e68cca.html">MarkdownEngine::TryParseAtxHeading</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_TryParseSetext~c0a81fb116.html">MarkdownEngine::TryParseSetext</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsThematicBreak~71c7843179.html">MarkdownEngine::IsThematicBreak</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_TryParseFenceStart~ee4902994b.html">MarkdownEngine::TryParseFenceStart</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsFenceClose~02faad5f87.html">MarkdownEngine::IsFenceClose</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_TryParseListMarker~65afb4779a.html">MarkdownEngine::TryParseListMarker</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_LooksLikeHtmlBlock~b6314af312.html">MarkdownEngine::LooksLikeHtmlBlock</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsBlockStartLine~f11360d0e1.html">MarkdownEngine::IsBlockStartLine</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_ParseCodeSpan~f3825e1877.html">MarkdownEngine::ParseCodeSpan</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_ParseDestination~e60693e70f.html">MarkdownEngine::ParseDestination</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_ParseLinkAt~6584325fe1.html">MarkdownEngine::ParseLinkAt</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsUriAutolink~370afd06ff.html">MarkdownEngine::IsUriAutolink</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_IsEmailAutolink~e62775b658.html">MarkdownEngine::IsEmailAutolink</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_ParseAutolink~3f042cb1b3.html">MarkdownEngine::ParseAutolink</a> <span class="badge">方法</span></li><li><a href="../../Text/method/MarkdownEngine_StripInlineMarkup~6baa6322ac.html">MarkdownEngine::StripInlineMarkup</a> <span class="badge">方法</span></li><li><a href="../../Text/type/MarkdownEngine_LinkDefinition~fadb7f2078.html">MarkdownEngine::LinkDefinition</a> <span class="badge">类型</span></li><li><a href="../../Text/alias/MarkdownEngine_LinkDefinitionMap~586d4c50cc.html">MarkdownEngine::LinkDefinitionMap</a> <span class="badge">别名</span></li><li><a href="../../Text/type/MarkdownEngine_FootnoteDefinition~10fb9dbb56.html">MarkdownEngine::FootnoteDefinition</a> <span class="badge">类型</span></li><li><a href="../../Text/alias/MarkdownEngine_FootnoteDefinitionMap~4e90a5077d.html">MarkdownEngine::FootnoteDefinitionMap</a> <span class="badge">别名</span></li><li><a href="../../Text/type/MarkdownEngine_FootnoteRegistry~0aa33ad515.html">MarkdownEngine::FootnoteRegistry</a> <span class="badge">类型</span></li><li><a href="../../Text/method/MarkdownEngine_TryParseFootnoteDefinitionLine~a4c70add9d.html">MarkdownEngine::TryParseFootnoteDefinitionLine</a> <span class="badge">方法</span></li><li class="muted">… 另有 24 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

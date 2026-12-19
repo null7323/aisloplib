@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HmacDrbg::Generate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HmacDrbg::Generate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/HmacDrbg.h</code> · 第 262 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>bool Generate(Byte* output, SizeType outputLen, const void* addin = nullptr, SizeType addinLen = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按 §10.1.2.5 生成 outputLen 字节伪随机输出。</p><h3>补充说明</h3><p>生成前后各调用一次 Update(addin)：前者让附加输入影响本次输出，后者是规范要求的 状态后处理，使同一附加输入不会在连续请求间以完全相同的方式重复注入。 所有拒绝分支都放在写 output 之前，保证失败时输出缓冲不被部分覆盖。 V 超过请求长度的部分按规范截断（左取 outputLen 字节）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HmacDrbg</code> 实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>Byte*</code></td><td>输出缓冲，至少 outputLen 字节。</td></tr><tr><td><code>outputLen</code></td><td><code>SizeType</code></td><td>请求字节数，须不超过 MaxBytesPerRequest。</td></tr><tr><td><code>addin</code></td><td><code>const void*</code></td><td>附加输入（可为空）。（默认 <code>nullptr</code>）</td></tr><tr><td><code>addinLen</code></td><td><code>SizeType</code></td><td>附加输入字节数。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true；未实例化、计数器超过 2^48、请求超长或缓冲为空时返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/HmacDrbg.h&quot;
+
+using ExampleType = ASL::Cryptography::HmacDrbg;
+ExampleType instance{};
+instance.Generate(1, 1, nullptr);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true；未实例化、计数器超过 2^48、请求超长或缓冲为空时返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/field/HmacDrbg_MaxBytesPerRequest~c68047eeff.html">HmacDrbg::MaxBytesPerRequest</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/method/HmacDrbg_HmacDrbg~52e8ae4979.html">HmacDrbg::HmacDrbg</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/HmacDrbg_Instantiate~8967cca925.html">HmacDrbg::Instantiate</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/HmacDrbg_Reseed~1e7b7ce59e.html">HmacDrbg::Reseed</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/HmacDrbg_Generate~68a0a187a4.html">HmacDrbg::Generate</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

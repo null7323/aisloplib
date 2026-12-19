@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceListener::SetIndentLevel（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Diagnostics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Diagnostics.html">Diagnostics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TraceListener::SetIndentLevel</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Diagnostics/Trace.h</code> · 第 277 行 · 命名空间 <code>ASL::Diagnostics</code></p>
+<h2>签名</h2>
+<pre><code>void SetIndentLevel(int level) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置 <code>SetIndentLevel</code> 对应的值；校验与副作用见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TraceListener</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>level</code></td><td><code>int</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Diagnostics/Trace.h&quot;
+
+using ExampleType = ASL::Diagnostics::TraceListener;
+ExampleType instance{};
+instance.SetIndentLevel(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Diagnostics/method/TraceListener_TraceListener~d165ef18e5.html">TraceListener::TraceListener</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_-TraceListener~6423b58b10.html">TraceListener::~TraceListener</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_TraceListener~ac4b0800b2.html">TraceListener::TraceListener</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_operator~90b0f5514a.html">TraceListener::operator</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_Name~cbacf742fb.html">TraceListener::Name</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_SetName~7c6da30c80.html">TraceListener::SetName</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_IndentLevel~9574e85f48.html">TraceListener::IndentLevel</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_SetIndentLevel~3f3579f35e.html">TraceListener::SetIndentLevel</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_Indent~58e8385da7.html">TraceListener::Indent</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_Unindent~14a04c1f54.html">TraceListener::Unindent</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_Write~ca98974cdb.html">TraceListener::Write</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_WriteLine~c6ac4a849c.html">TraceListener::WriteLine</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_TraceEvent~378b7b04cf.html">TraceListener::TraceEvent</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_TraceData~8b45316f4f.html">TraceListener::TraceData</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_Flush~9827b5eccb.html">TraceListener::Flush</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/TraceListener_Close~e8cff13c5e.html">TraceListener::Close</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

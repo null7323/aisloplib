@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobObject::SetProcessMemoryLimit（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JobObject::SetProcessMemoryLimit</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/KernelObjects.h</code> · 第 672 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>bool SetProcessMemoryLimit(UInt64 bytes) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置单进程内存上限。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JobObject</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>bytes</code></td><td><code>UInt64</code></td><td>字节数（0 表示不限制）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/KernelObjects.h&quot;
+
+using ExampleType = ASL::OSLibrary::Windows::JobObject;
+ExampleType instance{};
+instance.SetProcessMemoryLimit(1);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/field/JobObject_LimitActiveProcess~1e0fdac287.html">JobObject::LimitActiveProcess</a> <span class="badge">字段</span></li><li><a href="../../OSLibrary/field/JobObject_LimitDieOnUnhandledException~b89b88edf5.html">JobObject::LimitDieOnUnhandledException</a> <span class="badge">字段</span></li><li><a href="../../OSLibrary/field/JobObject_LimitBreakawayOk~9715035e12.html">JobObject::LimitBreakawayOk</a> <span class="badge">字段</span></li><li><a href="../../OSLibrary/field/JobObject_LimitSilentBreakawayOk~ee4d2d4f24.html">JobObject::LimitSilentBreakawayOk</a> <span class="badge">字段</span></li><li><a href="../../OSLibrary/field/JobObject_LimitKillOnJobClose~71c0cbacd3.html">JobObject::LimitKillOnJobClose</a> <span class="badge">字段</span></li><li><a href="../../OSLibrary/field/JobObject_LimitProcessMemory~34adf792a5.html">JobObject::LimitProcessMemory</a> <span class="badge">字段</span></li><li><a href="../../OSLibrary/field/JobObject_LimitJobMemory~c96b9e1f8b.html">JobObject::LimitJobMemory</a> <span class="badge">字段</span></li><li><a href="../../OSLibrary/method/JobObject_JobObject~0467b75254.html">JobObject::JobObject</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_JobObject~cdf44404b2.html">JobObject::JobObject</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_operator~946d9f3f76.html">JobObject::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_JobObject~570c021e9a.html">JobObject::JobObject</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_operator~fce53c3fec.html">JobObject::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_Create~b49b35a4b6.html">JobObject::Create</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_Open~8922a32a76.html">JobObject::Open</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_IsValid~246e889c74.html">JobObject::IsValid</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_Name~fe4caabf85.html">JobObject::Name</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_Get~a33b36d6f4.html">JobObject::Get</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_Close~60b9af007f.html">JobObject::Close</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_AssignProcess~19ae03a652.html">JobObject::AssignProcess</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_Terminate~9692e37e0a.html">JobObject::Terminate</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_QueryStatistics~1fb021592f.html">JobObject::QueryStatistics</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_QueryLimits~5d1be4ad98.html">JobObject::QueryLimits</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_SetLimitFlags~5b1eca9a89.html">JobObject::SetLimitFlags</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_SetActiveProcessLimit~1d069ba929.html">JobObject::SetActiveProcessLimit</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_SetProcessMemoryLimit~5f8737415e.html">JobObject::SetProcessMemoryLimit</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/JobObject_SetJobMemoryLimit~2db00a88c5.html">JobObject::SetJobMemoryLimit</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

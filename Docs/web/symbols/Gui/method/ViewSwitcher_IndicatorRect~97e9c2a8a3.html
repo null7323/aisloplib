@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViewSwitcher::IndicatorRect（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ViewSwitcher::IndicatorRect</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIFlip.h</code> · 第 389 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>UiRect IndicatorRect() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>选中项底部指示条矩形。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ViewSwitcher</code> 实例。 返回类型：<code>UiRect</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UiRect</code></li>
+<li><strong>返回说明</strong>：指示条矩形；无选中项时为空。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIFlip.h&quot;
+
+using ExampleType = ASL::Gui::ViewSwitcher;
+ExampleType instance{};
+instance.IndicatorRect();</code></pre>
+<h2>预期结果</h2>
+<p>指示条矩形；无选中项时为空。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/ViewSwitcher_GetTypeName~0a62cf4c91.html">ViewSwitcher::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/ViewSwitcher_Items~6caa6eb2ff.html">ViewSwitcher::Items</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ViewSwitcher_SelectedIndex~a2b37205ea.html">ViewSwitcher::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ViewSwitcher_IsBackButtonVisible~0cf38ee5de.html">ViewSwitcher::IsBackButtonVisible</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ViewSwitcher_IsBackButtonEnabled~897beb1e62.html">ViewSwitcher::IsBackButtonEnabled</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ViewSwitcher_BackButtonWidth~fb58bdce32.html">ViewSwitcher::BackButtonWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ViewSwitcher_BarHeight~8742c166fe.html">ViewSwitcher::BarHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ViewSwitcher_MinItemWidth~e486816678.html">ViewSwitcher::MinItemWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ViewSwitcher_FromArgb~d6c3a3fe02.html">ViewSwitcher::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_FromArgb~9576ae945d.html">ViewSwitcher::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/ViewSwitcher_SelectedForeground~be74e0d0fa.html">ViewSwitcher::SelectedForeground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ViewSwitcher_FromArgb~202ac281ce.html">ViewSwitcher::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_void~b00ae81d00.html">ViewSwitcher::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_void~cb31920853.html">ViewSwitcher::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_IsFocusable~9f31312e4c.html">ViewSwitcher::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_NormalizeSelection~94fc4f40b4.html">ViewSwitcher::NormalizeSelection</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_Select~f91f908750.html">ViewSwitcher::Select</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_RequestBack~efa981aca8.html">ViewSwitcher::RequestBack</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_BackButtonRect~913a7486cc.html">ViewSwitcher::BackButtonRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_ItemRect~69582b453b.html">ViewSwitcher::ItemRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_IndicatorRect~97e9c2a8a3.html">ViewSwitcher::IndicatorRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_MeasureOverride~120ae5977b.html">ViewSwitcher::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_ArrangeOverride~ad8ab2351a.html">ViewSwitcher::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_OnRender~6574e907d7.html">ViewSwitcher::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_OnMousePressed~ae1c6da153.html">ViewSwitcher::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_OnKeyPressed~836f610612.html">ViewSwitcher::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_ApplyThemeForeground~ceee502a74.html">ViewSwitcher::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ViewSwitcher_ApplyThemeSurface~87c4e6cfbe.html">ViewSwitcher::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

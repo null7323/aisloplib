@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecurityHeaderPolicy::IsCspReportOnly（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SecurityHeaderPolicy::IsCspReportOnly</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/SecurityHeaders.h</code> · 第 687 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>bool IsCspReportOnly() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否为只上报模式。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SecurityHeaderPolicy</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：是时 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/SecurityHeaders.h&quot;
+
+using ExampleType = ASL::Net::Http::SecurityHeaderPolicy;
+ExampleType instance{};
+instance.IsCspReportOnly();</code></pre>
+<h2>预期结果</h2>
+<p>是时 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/SecurityHeaderPolicy_SecurityHeaderPolicy~31ccea08c0.html">SecurityHeaderPolicy::SecurityHeaderPolicy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_Csp~c3a1e79fac.html">SecurityHeaderPolicy::Csp</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_Csp~b988940df8.html">SecurityHeaderPolicy::Csp</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetCspReportOnly~7e1806d798.html">SecurityHeaderPolicy::SetCspReportOnly</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_IsCspReportOnly~8d011c1a0d.html">SecurityHeaderPolicy::IsCspReportOnly</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetHsts~f380115ad1.html">SecurityHeaderPolicy::SetHsts</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_HasHsts~f972b40aad.html">SecurityHeaderPolicy::HasHsts</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetContentTypeNoSniff~aafc72c189.html">SecurityHeaderPolicy::SetContentTypeNoSniff</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetFrameOptions~c351b9cd72.html">SecurityHeaderPolicy::SetFrameOptions</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetReferrerPolicy~d47605498a.html">SecurityHeaderPolicy::SetReferrerPolicy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_AddPermission~181f7a1c20.html">SecurityHeaderPolicy::AddPermission</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_ClearPermissions~bff3bff95a.html">SecurityHeaderPolicy::ClearPermissions</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_PermissionCount~b86c57b4ae.html">SecurityHeaderPolicy::PermissionCount</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetCoop~88468e2e65.html">SecurityHeaderPolicy::SetCoop</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetCoep~857365fff9.html">SecurityHeaderPolicy::SetCoep</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_SetCorp~9694c1dfb6.html">SecurityHeaderPolicy::SetCorp</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_UseRecommendedDefaults~7541e40387.html">SecurityHeaderPolicy::UseRecommendedDefaults</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderPolicy_Evaluate~c0ebe7454c.html">SecurityHeaderPolicy::Evaluate</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

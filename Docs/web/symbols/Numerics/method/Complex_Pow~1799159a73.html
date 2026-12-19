@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex::Pow（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Complex::Pow</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Complex.h</code> · 第 286 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>static Complex Pow(const Complex&amp; value, const Complex&amp; exponent)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Pow</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Pow(...)</code> 直接调用，无需实例。 返回类型：<code>Complex</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const Complex&amp;</code></td><td>要写入、比较或匹配的值。</td></tr><tr><td><code>exponent</code></td><td><code>const Complex&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Complex</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Complex.h&quot;
+
+ASL::Numerics::Complex::Pow({}, {});</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/Complex_Real~e43564b72d.html">Complex::Real</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Complex_Imaginary~40a1a4039c.html">Complex::Imaginary</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/Complex_Complex~da94f1dbee.html">Complex::Complex</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Complex~26887d28b8.html">Complex::Complex</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Zero~e195f9c741.html">Complex::Zero</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_One~abbc6ae6aa.html">Complex::One</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_ImaginaryOne~0eeba66798.html">Complex::ImaginaryOne</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_FromPolarCoordinates~512e538dfa.html">Complex::FromPolarCoordinates</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Magnitude~a50579458c.html">Complex::Magnitude</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Phase~341dfd3fc3.html">Complex::Phase</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Conjugate~9a4c96dcf6.html">Complex::Conjugate</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Negate~850fab63bb.html">Complex::Negate</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Reciprocal~30e6232019.html">Complex::Reciprocal</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~32c25066c7.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~2bf295461e.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~1f31832254.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~04d3c46ba3.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~c4b688b169.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~a3dddc3a3d.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~47441e9d5c.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~fb12457edf.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~2888495619.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~82b66b626c.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_operator~e72e37642f.html">Complex::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Abs~bb6a93be00.html">Complex::Abs</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Exp~ff726971b3.html">Complex::Exp</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Log~8930dd18e0.html">Complex::Log</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Log10~a34bcfa514.html">Complex::Log10</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Sqrt~dc10e6ca14.html">Complex::Sqrt</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Pow~1799159a73.html">Complex::Pow</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Sin~4b1b6c5bb4.html">Complex::Sin</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Cos~6089c8ecd1.html">Complex::Cos</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Tan~25726cc634.html">Complex::Tan</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Sinh~ab90ab1bdc.html">Complex::Sinh</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Cosh~f75f2e6d7b.html">Complex::Cosh</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Tanh~219b4af0c6.html">Complex::Tanh</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Asin~da6c40791c.html">Complex::Asin</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Acos~cec913c489.html">Complex::Acos</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_Atan~2fc4d81263.html">Complex::Atan</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Complex_IsNaN~d3cc9473ff.html">Complex::IsNaN</a> <span class="badge">方法</span></li><li class="muted">… 另有 5 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

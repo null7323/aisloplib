@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left（枚举值）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">枚举值</span></nav>
+<h1><code>Left</code> <span class="badge">枚举值</span></h1>
+<p class="muted">头文件 <code>ASL/Text/DisplayWidth.h</code> · 第 241 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>Left</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>左对齐（右侧补空格）。</p><h3>要点</h3><p>枚举值所属作用域：<code>匿名枚举</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/DisplayWidth.h&quot;
+
+auto selected = ASL::Text::Left;</code></pre>
+<h2>预期结果</h2>
+<p>selected 取得该枚举常量的值，可用于 switch 分支或等值比较。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/type/MultiPatternReplacer~e48c53b58a.html">MultiPatternReplacer</a> <span class="badge">类型</span></li><li><a href="../../Text/type/KeywordExtractionResult~7e6cf0b2ec.html">KeywordExtractionResult</a> <span class="badge">类型</span></li><li><a href="../../Text/type/KeywordExtractor~9d6eb06881.html">KeywordExtractor</a> <span class="badge">类型</span></li><li><a href="../../Text/type/AnsiText~a00a06f636.html">AnsiText</a> <span class="badge">类型</span></li><li><a href="../../Text/method/MakeDecodeTable~0215aad442.html">MakeDecodeTable</a> <span class="badge">方法</span></li><li><a href="../../Text/type/Base32Encoding~499868d6df.html">Base32Encoding</a> <span class="badge">类型</span></li><li><a href="../../Text/type/Base58~92b5e17b79.html">Base58</a> <span class="badge">类型</span></li><li><a href="../../Text/type/Base85Encoding~e3bccee322.html">Base85Encoding</a> <span class="badge">类型</span></li><li><a href="../../Text/type/Base91~39f83c9dbd.html">Base91</a> <span class="badge">类型</span></li><li><a href="../../Text/type/BoyerMooreMatch~9562fadccc.html">BoyerMooreMatch</a> <span class="badge">类型</span></li><li><a href="../../Text/type/BoyerMooreStats~ea12d30264.html">BoyerMooreStats</a> <span class="badge">类型</span></li><li><a href="../../Text/type/BoyerMooreSearch~262784c305.html">BoyerMooreSearch</a> <span class="badge">类型</span></li><li><a href="../../Text/type/CaseFoldFast~d0ccc09b03.html">CaseFoldFast</a> <span class="badge">类型</span></li><li><a href="../../Text/type/CharClassFast~2adc211ba0.html">CharClassFast</a> <span class="badge">类型</span></li><li><a href="../../Text/type/Diff~69d3c35527.html">Diff</a> <span class="badge">类型</span></li><li><a href="../../Text/type/CharWidth~a612a9bbfd.html">CharWidth</a> <span class="badge">类型</span></li><li><a href="../../Text/type/WidthAlignment~6376151002.html">WidthAlignment</a> <span class="badge">类型</span></li><li><a href="../../Text/enumvalue/Left~1315c07ff6.html">Left</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Right~2cdc35546c.html">Right</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Center~b818f19ba7.html">Center</a> <span class="badge">枚举值</span></li><li><a href="../../Text/type/DisplayWidth~698120ae0b.html">DisplayWidth</a> <span class="badge">类型</span></li><li><a href="../../Text/type/ConversionResult~021a413add.html">ConversionResult</a> <span class="badge">类型</span></li><li><a href="../../Text/enumvalue/Success~f2350884d4.html">Success</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/InvalidSequence~ab42471699.html">InvalidSequence</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/IncompleteSequence~45b8ddbfe7.html">IncompleteSequence</a> <span class="badge">枚举值</span></li><li><a href="../../Text/field/ReplacementCharacter~1f189db4c2.html">ReplacementCharacter</a> <span class="badge">字段</span></li><li><a href="../../Text/field/MaxCodePoint~20ccf71e35.html">MaxCodePoint</a> <span class="badge">字段</span></li><li><a href="../../Text/type/Surrogates~8d5d0a6eb4.html">Surrogates</a> <span class="badge">类型</span></li><li><a href="../../Text/type/Utf8Codec~dea130ff94.html">Utf8Codec</a> <span class="badge">类型</span></li><li><a href="../../Text/type/Encoding~abfe9de5c0.html">Encoding</a> <span class="badge">类型</span></li><li><a href="../../Text/type/TextEncodingKind~7bc9b04397.html">TextEncodingKind</a> <span class="badge">类型</span></li><li><a href="../../Text/enumvalue/Unknown~15d0c44619.html">Unknown</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Ascii~7ba1a06b83.html">Ascii</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Utf8~5166cbeaa9.html">Utf8</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Utf8Bom~8ced2bd8da.html">Utf8Bom</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Utf16LE~8cbd45e3b7.html">Utf16LE</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Utf16BE~609ef0b23d.html">Utf16BE</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Utf32LE~f658d08e99.html">Utf32LE</a> <span class="badge">枚举值</span></li><li><a href="../../Text/enumvalue/Utf32BE~d634f88d3b.html">Utf32BE</a> <span class="badge">枚举值</span></li><li><a href="../../Text/type/EncodingDetection~c0f520a1f4.html">EncodingDetection</a> <span class="badge">类型</span></li><li class="muted">… 另有 298 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

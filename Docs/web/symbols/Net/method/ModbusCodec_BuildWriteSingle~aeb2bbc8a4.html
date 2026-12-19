@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModbusCodec::BuildWriteSingle（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ModbusCodec::BuildWriteSingle</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/ModbusFrame.h</code> · 第 310 行 · 命名空间 <code>ASL::Net</code></p>
+<h2>签名</h2>
+<pre><code>static bool BuildWriteSingle( UInt8 function, UInt16 address, UInt16 value, std::vector&lt;UInt8&gt;&amp; pdu)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造写单个线圈/寄存器请求 PDU。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BuildWriteSingle(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>function</code></td><td><code>UInt8</code></td><td>参数 function 的含义与约束见语义说明。</td></tr><tr><td><code>address</code></td><td><code>UInt16</code></td><td>参数 address 的含义与约束见语义说明。</td></tr><tr><td><code>value</code></td><td><code>UInt16</code></td><td>参数 value 的含义与约束见语义说明。</td></tr><tr><td><code>pdu</code></td><td><code>std::vector&lt;UInt8&gt;&amp;</code></td><td>参数 pdu 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回 <code>bool</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/ModbusFrame.h&quot;
+
+// 准备 pdu（类型 std::vector&lt;UInt8&gt;&amp;）
+ASL::Net::ModbusCodec::BuildWriteSingle(1, 1, 1, pdu);</code></pre>
+<h2>预期结果</h2>
+<p>返回 true 表示条件成立或操作成功，返回 false 表示条件不成立或输入非法（具体判定见语义说明）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/field/ModbusCodec_MinimumPdu~3aa2dcab56.html">ModbusCodec::MinimumPdu</a> <span class="badge">字段</span></li><li><a href="../../Net/field/ModbusCodec_MaximumPdu~8c5fc57225.html">ModbusCodec::MaximumPdu</a> <span class="badge">字段</span></li><li><a href="../../Net/field/ModbusCodec_MinimumTcpSize~5b6c64bed9.html">ModbusCodec::MinimumTcpSize</a> <span class="badge">字段</span></li><li><a href="../../Net/field/ModbusCodec_MaximumTcpSize~1a9b3ac6a2.html">ModbusCodec::MaximumTcpSize</a> <span class="badge">字段</span></li><li><a href="../../Net/field/ModbusCodec_MinimumRtuSize~731cbdfc9e.html">ModbusCodec::MinimumRtuSize</a> <span class="badge">字段</span></li><li><a href="../../Net/field/ModbusCodec_MaximumRtuSize~5d2bb7d80f.html">ModbusCodec::MaximumRtuSize</a> <span class="badge">字段</span></li><li><a href="../../Net/method/ModbusCodec_ModbusCodec~45ff0861c5.html">ModbusCodec::ModbusCodec</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ReadTcp~f0ebc6fee9.html">ModbusCodec::ReadTcp</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_WriteTcp~65965a6d90.html">ModbusCodec::WriteTcp</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ReadRtu~8f2e5b648c.html">ModbusCodec::ReadRtu</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_WriteRtu~5fe5577dea.html">ModbusCodec::WriteRtu</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_Crc16~47343a682d.html">ModbusCodec::Crc16</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_BuildReadRequest~8401dbfe51.html">ModbusCodec::BuildReadRequest</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ParseReadRequest~147807f631.html">ModbusCodec::ParseReadRequest</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_BuildReadResponse~d7c2f0d978.html">ModbusCodec::BuildReadResponse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ParseReadResponse~50b1460682.html">ModbusCodec::ParseReadResponse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_BuildWriteSingle~aeb2bbc8a4.html">ModbusCodec::BuildWriteSingle</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ParseWriteSingle~ed060ff7d6.html">ModbusCodec::ParseWriteSingle</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_BuildWriteMultiple~ff3d1608de.html">ModbusCodec::BuildWriteMultiple</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ParseWriteMultiple~bca73ba617.html">ModbusCodec::ParseWriteMultiple</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_BuildWriteMultipleResponse~4ea816679e.html">ModbusCodec::BuildWriteMultipleResponse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ParseWriteMultipleResponse~f874b53f1d.html">ModbusCodec::ParseWriteMultipleResponse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_BuildException~b15aa553c3.html">ModbusCodec::BuildException</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_ParseException~c3604e5368.html">ModbusCodec::ParseException</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_PackCoils~538ae5e67d.html">ModbusCodec::PackCoils</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_UnpackCoils~6daf381b2b.html">ModbusCodec::UnpackCoils</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_PackRegisters~e31d85dbfd.html">ModbusCodec::PackRegisters</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ModbusCodec_UnpackRegisters~c3d84d14e6.html">ModbusCodec::UnpackRegisters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

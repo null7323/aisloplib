@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumberFormatInfo::UseGroupSeparator（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Globalization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Globalization.html">Globalization</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>NumberFormatInfo::UseGroupSeparator</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Globalization/CultureInfo.h</code> · 第 106 行 · 命名空间 <code>ASL::Globalization</code></p>
+<h2>签名</h2>
+<pre><code>bool UseGroupSeparator</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>UseGroupSeparator</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>字段类型：<code>bool UseGroupSeparator</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Globalization/CultureInfo.h&quot;
+
+using ExampleType = ASL::Globalization::NumberFormatInfo;
+ExampleType value{};
+auto field = value.UseGroupSeparator;  // 字段类型：bool UseGroupSeparator</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Globalization/field/NumberFormatInfo_DecimalSeparator~cbc3bf46c8.html">NumberFormatInfo::DecimalSeparator</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_GroupSeparator~1594c6edd2.html">NumberFormatInfo::GroupSeparator</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_NegativeSign~0076db7596.html">NumberFormatInfo::NegativeSign</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_PositiveSign~90e0c97f01.html">NumberFormatInfo::PositiveSign</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_CurrencySymbol~7060063a12.html">NumberFormatInfo::CurrencySymbol</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_NaN~342287cd92.html">NumberFormatInfo::NaN</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_PositiveInfinity~5213d4d9a3.html">NumberFormatInfo::PositiveInfinity</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_NegativeInfinity~c7a98e92b6.html">NumberFormatInfo::NegativeInfinity</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_NumberDecimalDigits~3919e878ba.html">NumberFormatInfo::NumberDecimalDigits</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_CurrencyDecimalDigits~e70152090e.html">NumberFormatInfo::CurrencyDecimalDigits</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/NumberFormatInfo_UseGroupSeparator~e62f03dc05.html">NumberFormatInfo::UseGroupSeparator</a> <span class="badge">字段</span></li><li><a href="../../Globalization/method/NumberFormatInfo_NumberFormatInfo~f6283ac0c4.html">NumberFormatInfo::NumberFormatInfo</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/NumberFormatInfo_FormatInt64~d1e0b0666c.html">NumberFormatInfo::FormatInt64</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/NumberFormatInfo_FormatDouble~9b854b9f27.html">NumberFormatInfo::FormatDouble</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/NumberFormatInfo_TryParse~8765f3543d.html">NumberFormatInfo::TryParse</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

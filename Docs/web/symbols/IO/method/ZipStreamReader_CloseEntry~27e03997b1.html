@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZipStreamReader::CloseEntry（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ZipStreamReader::CloseEntry</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Compression/ZipStreamReader.h</code> · 第 471 行 · 命名空间 <code>ASL::IO::Compression</code></p>
+<h2>签名</h2>
+<pre><code>bool CloseEntry(String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>结束当前条目并校验 CRC-32 与长度。</p><h3>补充说明</h3><p>未读完时按中央目录声明的压缩尺寸直接定位到下一条目，不做 CRC 校验： 调用方已经放弃内容，强行解码只会浪费时间。完全读完的条目则必须同时满足 两个长度一致与 CRC 一致，否则返回 false——&quot;能解出来但内容不可信&quot;比报错更糟。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ZipStreamReader</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：校验通过（或明确跳过未读内容）时返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Compression/ZipStreamReader.h&quot;
+
+ASL::String error{};
+using ExampleType = ASL::IO::Compression::ZipStreamReader;
+ExampleType instance{};
+instance.CloseEntry(error);</code></pre>
+<h2>预期结果</h2>
+<p>校验通过（或明确跳过未读内容）时返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/ZipStreamReader_ZipStreamReader~4df4e5d84c.html">ZipStreamReader::ZipStreamReader</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_ZipStreamReader~dfe8df22bd.html">ZipStreamReader::ZipStreamReader</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_operator~3401108852.html">ZipStreamReader::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_Open~c757416270.html">ZipStreamReader::Open</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_EntryCount~5c48e63f84.html">ZipStreamReader::EntryCount</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_EntryAt~544ba609b5.html">ZipStreamReader::EntryAt</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_FindEntry~c8a986cb67.html">ZipStreamReader::FindEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_OpenEntry~a41f246376.html">ZipStreamReader::OpenEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_Read~51534ea17f.html">ZipStreamReader::Read</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_CloseEntry~27e03997b1.html">ZipStreamReader::CloseEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_HasOpenEntry~310548a110.html">ZipStreamReader::HasOpenEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipStreamReader_LastEntrySkipped~8c8d528669.html">ZipStreamReader::LastEntrySkipped</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

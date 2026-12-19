@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransformerDecoder::Step（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-MachineLearning.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-MachineLearning.html">MachineLearning</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TransformerDecoder::Step</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/MachineLearning/TransformerDecoder.h</code> · 第 180 行 · 命名空间 <code>ASL::MachineLearning</code></p>
+<h2>签名</h2>
+<pre><code>Mathematics::Matrix&lt;Float64&gt; Step( const Mathematics::Matrix&lt;Float64&gt;&amp; prefix, const Mathematics::Matrix&lt;Float64&gt;&amp; newToken, const Mathematics::Matrix&lt;Float64&gt;&amp; source) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>单步增量解码：已生成前缀 + 一个新 token（1 行），返回 1 行输出。</p><h3>补充说明</h3><p>为什么拼接后复用整段前向而不是做 KV 缓存：因果注意力保证第 i 行只依赖 j&lt;=i 的键/值，前缀表示在追加新 token 后保持不变，因此拼接法与 Forward(prefix+newToken, source) 的最后一行逐元素严格相等；KV 缓存若与 全序列投影/归一化口径不一致则会产生偏差，这里以正确性优先，不做缓存优化。 prefix 允许为空（表示从第一个 token 开始）；newToken 必须为 1 行且列数为 ModelDim。Step 的返回形状恒为 [1,ModelDim]。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TransformerDecoder</code> 实例。 返回类型：<code>Mathematics::Matrix&lt;Float64&gt;</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>prefix</code></td><td><code>const Mathematics::Matrix&lt;Float64&gt;&amp;</code></td><td>已生成前缀 [p,ModelDim]，可为空。</td></tr><tr><td><code>newToken</code></td><td><code>const Mathematics::Matrix&lt;Float64&gt;&amp;</code></td><td>新 token [1,ModelDim]。</td></tr><tr><td><code>source</code></td><td><code>const Mathematics::Matrix&lt;Float64&gt;&amp;</code></td><td>源序列 [m,ModelDim]，UseCrossAttention=false 时忽略。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Mathematics::Matrix&lt;Float64&gt;</code></li>
+<li><strong>返回说明</strong>：单步输出 [1,ModelDim]；输入非法时为空矩阵。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/MachineLearning/TransformerDecoder.h&quot;
+
+using ExampleType = ASL::MachineLearning::TransformerDecoder;
+ExampleType instance{};
+instance.Step(1.0, 1.0, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>单步输出 [1,ModelDim]；输入非法时为空矩阵。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../MachineLearning/type/TransformerDecoder_Config~c72e3db3d9.html">TransformerDecoder::Config</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_TransformerDecoder~ded92ab540.html">TransformerDecoder::TransformerDecoder</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_Forward~7033d8561c.html">TransformerDecoder::Forward</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_Forward~926c185016.html">TransformerDecoder::Forward</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_Step~0523a6bb43.html">TransformerDecoder::Step</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_ParameterCount~1cf6df6892.html">TransformerDecoder::ParameterCount</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerDecoder_IsCausalMaskCorrect~f18e6a5a51.html">TransformerDecoder::IsCausalMaskCorrect</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

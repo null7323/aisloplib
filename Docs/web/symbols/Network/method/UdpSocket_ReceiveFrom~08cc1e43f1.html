@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UdpSocket::ReceiveFrom（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>UdpSocket::ReceiveFrom</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/Udp.h</code> · 第 98 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>IoStatus ReceiveFrom(void* buffer, SizeType capacity, IPEndPoint&amp; sender) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>单次接收；sender 回填来源地址</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>UdpSocket</code> 实例。 返回类型：<code>IoStatus</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>buffer</code></td><td><code>void*</code></td><td>目标缓冲区。</td></tr><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>容量上限。</td></tr><tr><td><code>sender</code></td><td><code>IPEndPoint&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>IoStatus</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/Udp.h&quot;
+
+ASL::IPEndPoint sender{};
+using ExampleType = ASL::Network::UdpSocket;
+ExampleType instance{};
+instance.ReceiveFrom(nullptr, 1, sender);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/method/UdpSocket_UdpSocket~393ebfe2a0.html">UdpSocket::UdpSocket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_Bind~8f8ceec6b0.html">UdpSocket::Bind</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_Close~ba6518b126.html">UdpSocket::Close</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_IsOpen~efdd484483.html">UdpSocket::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_SendTo~e47b8a310c.html">UdpSocket::SendTo</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_SendTo~78b98bda56.html">UdpSocket::SendTo</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_ReceiveFrom~08cc1e43f1.html">UdpSocket::ReceiveFrom</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_ReceiveFrom~9d672ca869.html">UdpSocket::ReceiveFrom</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_SetReceiveTimeout~54e3c7413a.html">UdpSocket::SetReceiveTimeout</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_SetSendTimeout~b873dd96ba.html">UdpSocket::SetSendTimeout</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_LocalEndPoint~d97d1dc72a.html">UdpSocket::LocalEndPoint</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_GetSocket~fd2e87d5d7.html">UdpSocket::GetSocket</a> <span class="badge">方法</span></li><li><a href="../../Network/method/UdpSocket_GetSocket~6caa2fd0dc.html">UdpSocket::GetSocket</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

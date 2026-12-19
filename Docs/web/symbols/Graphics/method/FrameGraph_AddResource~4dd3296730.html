@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameGraph::AddResource（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FrameGraph::AddResource</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Compute/FrameGraph.h</code> · 第 106 行 · 命名空间 <code>ASL::Graphics::Compute</code></p>
+<h2>签名</h2>
+<pre><code>Int32 AddResource(UInt64 size, UInt64 alignment = 16, bool persistent = false) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>添加资源，返回索引；超限返回 InvalidIndex。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FrameGraph</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>UInt64</code></td><td>参数 size 的含义与约束见语义说明。</td></tr><tr><td><code>alignment</code></td><td><code>UInt64</code></td><td>参数 alignment 的含义与约束见语义说明。（默认 <code>16</code>）</td></tr><tr><td><code>persistent</code></td><td><code>bool</code></td><td>参数 persistent 的含义与约束见语义说明。（默认 <code>false</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：返回 <code>Int32</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Compute/FrameGraph.h&quot;
+
+using ExampleType = ASL::Graphics::Compute::FrameGraph;
+ExampleType instance{};
+instance.AddResource(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回按语义计算得到的数值结果；非法输入时按接口约定返回回退值或错误码。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/field/FrameGraph_MaximumPasses~4b6e4de79e.html">FrameGraph::MaximumPasses</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/FrameGraph_MaximumResources~9d49d34daa.html">FrameGraph::MaximumResources</a> <span class="badge">字段</span></li><li><a href="../../Graphics/field/FrameGraph_InvalidIndex~f231e9e6f4.html">FrameGraph::InvalidIndex</a> <span class="badge">字段</span></li><li><a href="../../Graphics/method/FrameGraph_FrameGraph~ec32bd4194.html">FrameGraph::FrameGraph</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_AddResource~4dd3296730.html">FrameGraph::AddResource</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_AddPass~e7779972ad.html">FrameGraph::AddPass</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_Compile~342a3918ed.html">FrameGraph::Compile</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_PassCount~c1fd20a723.html">FrameGraph::PassCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_ResourceCount~b7510d235d.html">FrameGraph::ResourceCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_IsCompiled~319ae7535f.html">FrameGraph::IsCompiled</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_BarrierCount~eee443f872.html">FrameGraph::BarrierCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_PeakBytes~29878432e0.html">FrameGraph::PeakBytes</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_OrderAt~5b3dac3c70.html">FrameGraph::OrderAt</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_OffsetOf~7a5830ae1f.html">FrameGraph::OffsetOf</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_FirstUse~9b869d4ec0.html">FrameGraph::FirstUse</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_LastUse~581fe5430b.html">FrameGraph::LastUse</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/FrameGraph_Clear~fcfede8846.html">FrameGraph::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

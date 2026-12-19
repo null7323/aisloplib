@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Dynamic.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Dynamic.html">Dynamic</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Variant::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Dynamic/Variant.h</code> · 第 200 行 · 命名空间 <code>ASL::Dynamic</code></p>
+<h2>签名</h2>
+<pre><code>Variant&amp; operator=(const Variant&amp; other)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>Variant</code> 对象调用。 返回类型：<code>Variant&amp; operator=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const Variant&amp;</code></td><td>输入参数 <code>other</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Variant&amp; operator=</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Dynamic/Variant.h&quot;
+
+using ExampleType = ASL::Dynamic::Variant;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Dynamic/field/Variant_InlineTextCapacity~f4cf8aab43.html">Variant::InlineTextCapacity</a> <span class="badge">字段</span></li><li><a href="../../Dynamic/method/Variant_Variant~227d7ae7e4.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~839a7b3db5.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~1a5c610c2a.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~c7c29c5921.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~dc0a09f83a.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~a33fa3d628.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~7933ed2ed4.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~a10985bb83.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~07956ab214.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~6a56f0302b.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_-Variant~2bdd3add60.html">Variant::~Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~7c9dbca509.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Variant~586dea71e9.html">Variant::Variant</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_operator~11617970b8.html">Variant::operator</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_operator~4910dd6913.html">Variant::operator</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Swap~61787c6a46.html">Variant::Swap</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Kind~90398515ff.html">Variant::Kind</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_IsEmpty~e8c9c342a9.html">Variant::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_IsTextInline~31abbccc19.html">Variant::IsTextInline</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_AsInt64~c804f65015.html">Variant::AsInt64</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_AsDouble~207b22c9c5.html">Variant::AsDouble</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_AsBool~009cc34d68.html">Variant::AsBool</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_AsPointer~5d56061554.html">Variant::AsPointer</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_AsView~4e84b69ae4.html">Variant::AsView</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/Variant_Equals~a7960ffc68.html">Variant::Equals</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IsList::EnumerableMore::Window（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Linq.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Linq.html">Linq</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IsList::EnumerableMore::Window</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Linq/EnumerableMore.h</code> · 第 418 行 · 命名空间 <code>ASL::Linq</code><a href="../../Linq/type/IsList_EnumerableMore~8f50110e26.html">所属类型：IsList::EnumerableMore</a></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt;&gt; Window(const TContainer&amp; source, SizeType width, SizeType step)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>以 width 为窗口宽度、step 为起点步长，按起点升序输出所有完整窗口。 尾部不足 width 的窗口被丢弃；空输入或 width 大于元素数时返回空列表； width 为 0 时返回空列表，step 为 0 时按 width 处理（窗口互不重叠）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Window(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt;&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>source</code></td><td><code>const TContainer&amp;</code></td><td>提供元素的容器，须支持 Begin() 与 End()。</td></tr><tr><td><code>width</code></td><td><code>SizeType</code></td><td>每个窗口的元素数；为 0 时返回空列表。</td></tr><tr><td><code>step</code></td><td><code>SizeType</code></td><td>相邻窗口起点的间隔；为 0 时等价于 width。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;Collections::List&lt;Implementation::ElementType&lt;TContainer&gt;&gt;&gt;</code></li>
+<li><strong>返回说明</strong>：完整窗口的有序列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Linq/EnumerableMore.h&quot;
+
+ASL::Linq::IsList::EnumerableMore::Window({}, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>完整窗口的有序列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Linq/method/IsList-EnumerableMore_Chunk~ba7439e1db.html">IsList::EnumerableMore::Chunk</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_DistinctBy~803d3f0cbf.html">IsList::EnumerableMore::DistinctBy</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_decltype~6ba8a56c39.html">IsList::EnumerableMore::decltype</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_Scan~f087e8fb74.html">IsList::EnumerableMore::Scan</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_TakeWhile~3cdba1b155.html">IsList::EnumerableMore::TakeWhile</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_SkipWhile~a13b443343.html">IsList::EnumerableMore::SkipWhile</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_TakeUntil~a59171dff0.html">IsList::EnumerableMore::TakeUntil</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_SkipUntil~687a66ce18.html">IsList::EnumerableMore::SkipUntil</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_ZipShortest~4eda78241a.html">IsList::EnumerableMore::ZipShortest</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_ZipLongest~1f4f461588.html">IsList::EnumerableMore::ZipLongest</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_Flatten~fbf75fb6bf.html">IsList::EnumerableMore::Flatten</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_FlattenDeep~db6f376cd0.html">IsList::EnumerableMore::FlattenDeep</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_Window~fa3426f23d.html">IsList::EnumerableMore::Window</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_Pairwise~67761553ac.html">IsList::EnumerableMore::Pairwise</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_decltype~875ab42592.html">IsList::EnumerableMore::decltype</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/IsList-EnumerableMore_Interleave~d6fe338afd.html">IsList::EnumerableMore::Interleave</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HarRequest::Url（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>HarRequest::Url</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/HarFile.h</code> · 第 39 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>String Url</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>完整 URL。</p><h3>要点</h3><p>字段类型：<code>String Url</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/HarFile.h&quot;
+
+using ExampleType = ASL::Formats::HarRequest;
+ExampleType value{};
+auto field = value.Url;  // 字段类型：String Url</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/field/HarRequest_Method~004649aff6.html">HarRequest::Method</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/HarRequest_Url~9b94966ab5.html">HarRequest::Url</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/HarRequest_HttpVersion~45717385bb.html">HarRequest::HttpVersion</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/HarRequest_Headers~79c4e6e98e.html">HarRequest::Headers</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/HarRequest_QueryString~5c0ef05992.html">HarRequest::QueryString</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/HarRequest_PostDataMimeType~4468678873.html">HarRequest::PostDataMimeType</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/HarRequest_PostDataText~8704ae04e5.html">HarRequest::PostDataText</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/HarRequest_BodySize~b0182890bc.html">HarRequest::BodySize</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

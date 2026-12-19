@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeapSuballocator::HeapSuballocator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HeapSuballocator::HeapSuballocator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Compute/HeapSuballocator.h</code> · 第 104 行 · 命名空间 <code>ASL::Graphics::Compute</code></p>
+<h2>签名</h2>
+<pre><code>explicit constexpr HeapSuballocator(UInt64 totalBytes, UInt64 defaultAlignment = 256) noexcept : total_(totalBytes) , defaultAlignment_((defaultAlignment == 0) ? 1 : defaultAlignment)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造一个容量为 totalBytes 的堆。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HeapSuballocator</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>totalBytes</code></td><td><code>UInt64</code></td><td>参数 totalBytes 的含义与约束见语义说明。</td></tr><tr><td><code>defaultAlignment</code></td><td><code>UInt64</code></td><td>参数 defaultAlignment 的含义与约束见语义说明。（默认 <code>256</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Compute/HeapSuballocator.h&quot;
+
+ASL::Graphics::Compute::HeapSuballocator instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/field/HeapSuballocator_MaximumBlocks~1bd91a2c72.html">HeapSuballocator::MaximumBlocks</a> <span class="badge">字段</span></li><li><a href="../../Graphics/method/HeapSuballocator_HeapSuballocator~f494d0c2cd.html">HeapSuballocator::HeapSuballocator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_Reset~e71556cd61.html">HeapSuballocator::Reset</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_Allocate~acba4cb4d7.html">HeapSuballocator::Allocate</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_Free~d8aaa5db46.html">HeapSuballocator::Free</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_Used~0915b5e7b9.html">HeapSuballocator::Used</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_PeakUsed~1fa917714b.html">HeapSuballocator::PeakUsed</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_LargestFreeBlock~3d65461695.html">HeapSuballocator::LargestFreeBlock</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_FreeBlockCount~1f68b3f644.html">HeapSuballocator::FreeBlockCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_Capacity~bcc28c767e.html">HeapSuballocator::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/HeapSuballocator_FragmentationBasisPoints~ca07dd8b7d.html">HeapSuballocator::FragmentationBasisPoints</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half::IsFinite（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Half::IsFinite</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/Half.h</code> · 第 159 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsFinite(Half value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断 <code>IsFinite</code> 描述的条件是否成立。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsFinite(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Half</code></td><td>要写入、比较或匹配的值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/Half.h&quot;
+
+ASL::Half::IsFinite(Half{});</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/method/Half_Half~f011b54e02.html">Half::Half</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_Half~5c29c532c1.html">Half::Half</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_Half~f495caae6c.html">Half::Half</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_FromBits~c90b086297.html">Half::FromBits</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_GetBits~2a931ab136.html">Half::GetBits</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_ToSingle~30e912485c.html">Half::ToSingle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_Float32~058f4f4a71.html">Half::Float32</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_Float64~8ee4cccddb.html">Half::Float64</a> <span class="badge">方法</span></li><li><a href="../../Core/field/Half_MaxValue~b734153dd0.html">Half::MaxValue</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Half_MinValue~1919b8178e.html">Half::MinValue</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Half_Epsilon~1099562632.html">Half::Epsilon</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Half_PositiveInfinity~f5f21246ea.html">Half::PositiveInfinity</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Half_NegativeInfinity~f0a7dfe2d5.html">Half::NegativeInfinity</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Half_NaN~396ddb19fd.html">Half::NaN</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Half_Zero~dff7e5e796.html">Half::Zero</a> <span class="badge">字段</span></li><li><a href="../../Core/field/Half_NegativeZero~e7eb0388a4.html">Half::NegativeZero</a> <span class="badge">字段</span></li><li><a href="../../Core/method/Half_IsNaN~cf17a96b77.html">Half::IsNaN</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_IsInfinity~45e581692a.html">Half::IsInfinity</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_IsPositiveInfinity~26e8bdb1d7.html">Half::IsPositiveInfinity</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_IsNegativeInfinity~7af2784727.html">Half::IsNegativeInfinity</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_IsFinite~62c19fb9d9.html">Half::IsFinite</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_IsNegative~6f716c4a76.html">Half::IsNegative</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_IsNormal~7e60cfa04b.html">Half::IsNormal</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_IsSubnormal~db65421a8a.html">Half::IsSubnormal</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_CompareTo~307eec478f.html">Half::CompareTo</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_Equals~64830e02e9.html">Half::Equals</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_GetHashCode~0dd5ee0696.html">Half::GetHashCode</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~bef0cb313d.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~c68351a39a.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~6c0c71059e.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~ccd4415600.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~e6c2fed886.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~b14740a6ca.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~0f141d9230.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~ade1383e58.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~079dff614d.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~412148e653.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~0592796499.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~de278ca7a0.html">Half::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/Half_operator~7803cd9b94.html">Half::operator</a> <span class="badge">方法</span></li><li class="muted">… 另有 12 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

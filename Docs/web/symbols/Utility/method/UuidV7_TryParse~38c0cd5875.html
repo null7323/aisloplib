@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UuidV7::TryParse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Utility.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Utility.html">Utility</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>UuidV7::TryParse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Utility/UuidV7.h</code> · 第 169 行 · 命名空间 <code>ASL::Utility</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryParse(StringView text, Runtime::Guid&amp; result, UInt64&amp; timestampMs)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析文本，校验版本/变体，成功后输出 Guid 与时间戳。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryParse(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>StringView</code></td><td>任意 Guid 支持的格式（D/N/B/P/X + 首尾空白）。</td></tr><tr><td><code>result</code></td><td><code>Runtime::Guid&amp;</code></td><td>解析结果。</td></tr><tr><td><code>timestampMs</code></td><td><code>UInt64&amp;</code></td><td>时间戳输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：格式合法且确为 UUIDv7 时 true；失败不修改 result。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Utility/UuidV7.h&quot;
+
+ASL::Runtime::Guid result{};
+ASL::UInt64 timestampMs{};
+ASL::Utility::UuidV7::TryParse(ASL::StringView(&quot;value&quot;), result, timestampMs);</code></pre>
+<h2>预期结果</h2>
+<p>格式合法且确为 UUIDv7 时 true；失败不修改 result。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Utility/method/UuidV7_UuidV7~2733cbbe64.html">UuidV7::UuidV7</a> <span class="badge">方法</span></li><li><a href="../../Utility/field/UuidV7_RandAMask~fd1c80c31f.html">UuidV7::RandAMask</a> <span class="badge">字段</span></li><li><a href="../../Utility/method/UuidV7_CurrentTimestampMilliseconds~6256ecd39f.html">UuidV7::CurrentTimestampMilliseconds</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_FromFields~ed5e4e44e4.html">UuidV7::FromFields</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_RandomA~9493c62959.html">UuidV7::RandomA</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_RandomB~73bc1953a5.html">UuidV7::RandomB</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_Generate~cd1df3b2bb.html">UuidV7::Generate</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_GenerateAt~b70fd44961.html">UuidV7::GenerateAt</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_Version~0ba1fa2717.html">UuidV7::Version</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_Variant~fb1eab8e8c.html">UuidV7::Variant</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_IsValid~f4557a9212.html">UuidV7::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_TimestampMilliseconds~82b6be134e.html">UuidV7::TimestampMilliseconds</a> <span class="badge">方法</span></li><li><a href="../../Utility/method/UuidV7_TryParse~38c0cd5875.html">UuidV7::TryParse</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

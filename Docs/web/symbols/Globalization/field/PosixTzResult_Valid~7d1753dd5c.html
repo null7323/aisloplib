@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PosixTzResult::Valid（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Globalization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Globalization.html">Globalization</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>PosixTzResult::Valid</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Globalization/PosixTz.h</code> · 第 81 行 · 命名空间 <code>ASL::Globalization</code></p>
+<h2>签名</h2>
+<pre><code>bool Valid = false</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析成功。</p><h3>要点</h3><p>字段类型：<code>bool Valid = false</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Globalization/PosixTz.h&quot;
+
+using ExampleType = ASL::Globalization::PosixTzResult;
+ExampleType value{};
+auto field = value.Valid;  // 字段类型：bool Valid = false</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Globalization/field/PosixTzResult_Valid~7d1753dd5c.html">PosixTzResult::Valid</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_StandardName~8f16c84b04.html">PosixTzResult::StandardName</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_StandardOffset~2555ba9430.html">PosixTzResult::StandardOffset</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_HasDst~0ab2a98f25.html">PosixTzResult::HasDst</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_DstName~4db0072f47.html">PosixTzResult::DstName</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_DstOffset~3677cfce17.html">PosixTzResult::DstOffset</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_Start~434d945a30.html">PosixTzResult::Start</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_End~751564a0de.html">PosixTzResult::End</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/PosixTzResult_Error~d865675766.html">PosixTzResult::Error</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

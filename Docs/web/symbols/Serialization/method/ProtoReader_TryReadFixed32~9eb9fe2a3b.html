@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoReader::TryReadFixed32（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Serialization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Serialization.html">Serialization</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ProtoReader::TryReadFixed32</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Serialization/Protobuf.h</code> · 第 344 行 · 命名空间 <code>ASL::Serialization::Protobuf</code></p>
+<h2>签名</h2>
+<pre><code>bool TryReadFixed32(UInt32&amp; value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>读 4 字节小端。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ProtoReader</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>UInt32&amp;</code></td><td>输出值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：是否成功。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Serialization/Protobuf.h&quot;
+
+ASL::UInt32 value{};
+using ExampleType = ASL::Serialization::Protobuf::ProtoReader;
+ExampleType instance{};
+instance.TryReadFixed32(value);</code></pre>
+<h2>预期结果</h2>
+<p>是否成功。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Serialization/method/ProtoReader_ProtoReader~dd701deaf0.html">ProtoReader::ProtoReader</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_IsEof~c0b1bb25f1.html">ProtoReader::IsEof</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_GetPosition~fcdce87b1c.html">ProtoReader::GetPosition</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_TryReadTag~7bd449e7ec.html">ProtoReader::TryReadTag</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_TryReadVarint~bd0a66fa7b.html">ProtoReader::TryReadVarint</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_TryReadFixed32~9eb9fe2a3b.html">ProtoReader::TryReadFixed32</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_TryReadFixed64~41e9e4c85d.html">ProtoReader::TryReadFixed64</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_TryReadBytes~d7551db3bc.html">ProtoReader::TryReadBytes</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_SkipField~c4be92a40f.html">ProtoReader::SkipField</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_UnzigZag32~2d0c58caf5.html">ProtoReader::UnzigZag32</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/ProtoReader_UnzigZag64~2a688da35a.html">ProtoReader::UnzigZag64</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

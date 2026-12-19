@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X86Decoded::Rm（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>X86Decoded::Rm</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/Cisc/X86Decoder.h</code> · 第 46 行 · 命名空间 <code>ASL::Emulation::Cisc</code></p>
+<h2>签名</h2>
+<pre><code>UInt8 Rm</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>ModRM.rm。</p><h3>要点</h3><p>字段类型：<code>UInt8 Rm</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/Cisc/X86Decoder.h&quot;
+
+using ExampleType = ASL::Emulation::Cisc::X86Decoded;
+ExampleType value{};
+auto field = value.Rm;  // 字段类型：UInt8 Rm</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/field/X86Decoded_Valid~dd25521d03.html">X86Decoded::Valid</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_Length~b4a57e153b.html">X86Decoded::Length</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_Opcode~12f74b2fbe.html">X86Decoded::Opcode</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_HasModrm~b6cf30e0bf.html">X86Decoded::HasModrm</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_Mod~8139e6ad4b.html">X86Decoded::Mod</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_Reg~1946d0647d.html">X86Decoded::Reg</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_Rm~e675a1cc02.html">X86Decoded::Rm</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_HasSib~93d112699c.html">X86Decoded::HasSib</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_SibBase~16009d7444.html">X86Decoded::SibBase</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_SibIndex~e390f50be0.html">X86Decoded::SibIndex</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_SibScale~b85e56a1e8.html">X86Decoded::SibScale</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_DispSize~21c0fd1741.html">X86Decoded::DispSize</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/X86Decoded_ImmSize~9847c0a402.html">X86Decoded::ImmSize</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

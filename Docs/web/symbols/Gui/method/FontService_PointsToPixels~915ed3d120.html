@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FontService::PointsToPixels（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FontService::PointsToPixels</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiFontService.h</code> · 第 59 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>static Int32 PointsToPixels(Float32 points, Float32 dpi = 0.0f) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>磅值 → 像素 em 高度。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::PointsToPixels(...)</code> 直接调用，无需实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>points</code></td><td><code>Float32</code></td><td>磅值。</td></tr><tr><td><code>dpi</code></td><td><code>Float32</code></td><td>DPI；≤0 时用当前值。（默认 <code>0.0f</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：像素高度（四舍五入到整数）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiFontService.h&quot;
+
+ASL::Gui::FontService::PointsToPixels(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>像素高度（四舍五入到整数）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/FontService_FontService~1ce66be2d2.html">FontService::FontService</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_SetDpi~1427116584.html">FontService::SetDpi</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_Dpi~3a87de2d2d.html">FontService::Dpi</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_PointsToPixels~915ed3d120.html">FontService::PointsToPixels</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_Load~0b4fb64467.html">FontService::Load</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_Load~92c6aa1795.html">FontService::Load</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_CachedCount~24089695bf.html">FontService::CachedCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_ClearCache~e675f03dd4.html">FontService::ClearCache</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_SetDefaultFace~82aa7b601c.html">FontService::SetDefaultFace</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_DefaultFamily~f381472659.html">FontService::DefaultFamily</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_DefaultPoints~9d3a6ada97.html">FontService::DefaultPoints</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_SetDefaultPoints~3474f78679.html">FontService::SetDefaultPoints</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_DefaultMonoFace~7b52f9ad34.html">FontService::DefaultMonoFace</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_DefaultFace~b098b96078.html">FontService::DefaultFace</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_DefaultFaceAtDpi~72c9540ed6.html">FontService::DefaultFaceAtDpi</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_DefaultMonoFaceAtDpi~82531a99b1.html">FontService::DefaultMonoFaceAtDpi</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_DefaultChainLength~b7b69bd6f7.html">FontService::DefaultChainLength</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/FontService_ResetDefaultChain~ac29a37104.html">FontService::ResetDefaultChain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

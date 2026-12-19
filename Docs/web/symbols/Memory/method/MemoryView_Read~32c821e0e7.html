@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoryView::Read（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MemoryView::Read</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/MemoryView.h</code> · 第 266 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>T Read(SizeType offset) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>读取一个平凡可复制的 T；越界抛 ArgumentOutOfRangeException（参数名 offset）。先 memcpy 到局部对象再返回，规避未对齐访问。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MemoryView</code> 实例。 返回类型：<code>T</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>offset</code></td><td><code>SizeType</code></td><td>相对起始位置的偏移量。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>T</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/MemoryView.h&quot;
+
+using ExampleType = ASL::Memory::MemoryView;
+ExampleType instance{};
+instance.Read(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/method/MemoryView_MemoryView~1327e23f4b.html">MemoryView::MemoryView</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_MemoryView~a11e647c9c.html">MemoryView::MemoryView</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_MemoryView~d7b8acdcb7.html">MemoryView::MemoryView</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_FromObject~cc8087fb9e.html">MemoryView::FromObject</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_Address~e7e3bd5e67.html">MemoryView::Address</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_ByteLength~67662d33eb.html">MemoryView::ByteLength</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_IsEmpty~cb07d3b863.html">MemoryView::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_IsValid~2167d78aaf.html">MemoryView::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_Contains~df131785be.html">MemoryView::Contains</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_ContainsRange~f24054d1db.html">MemoryView::ContainsRange</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_Overlaps~b0e554eaa6.html">MemoryView::Overlaps</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_SubView~b27cd49946.html">MemoryView::SubView</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_Slice~286f80a4dd.html">MemoryView::Slice</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_TryRead~d801be00cf.html">MemoryView::TryRead</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_TryWrite~b0057ec7df.html">MemoryView::TryWrite</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_Read~32c821e0e7.html">MemoryView::Read</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_Write~219280fd8a.html">MemoryView::Write</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_IsAligned~051964d2fb.html">MemoryView::IsAligned</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_AsBytes~0d38ce6828.html">MemoryView::AsBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_AsBytes~1c0ae12e8b.html">MemoryView::AsBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/MemoryView_operator~5c99201d1d.html">MemoryView::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

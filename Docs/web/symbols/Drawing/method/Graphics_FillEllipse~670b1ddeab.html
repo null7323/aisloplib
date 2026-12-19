@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphics::FillEllipse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Drawing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Drawing.html">Drawing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Graphics::FillEllipse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Drawing/Graphics.h</code> · 第 1810 行 · 命名空间 <code>ASL::Drawing</code></p>
+<h2>签名</h2>
+<pre><code>void FillEllipse(const Brush&amp; brush, const Rectangle&amp; rectangle) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用画刷填充 Rectangle 外接框内的椭圆，等价于按分量调用整数坐标版本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Graphics</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>brush</code></td><td><code>const Brush&amp;</code></td><td>提供颜色的画刷，非拥有引用。</td></tr><tr><td><code>rectangle</code></td><td><code>const Rectangle&amp;</code></td><td>椭圆的外接矩形；宽或高非正时无效果。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Drawing/Graphics.h&quot;
+
+using ExampleType = ASL::Drawing::Graphics;
+ExampleType instance{};
+instance.FillEllipse({}, {});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Drawing/method/Graphics_Graphics~d680570f77.html">Graphics::Graphics</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Graphics~1b07cf67cc.html">Graphics::Graphics</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_GetSmoothingMode~9a160a774a.html">Graphics::GetSmoothingMode</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_SetSmoothingMode~e931262cb3.html">Graphics::SetSmoothingMode</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_GetTextRenderingHint~e958cb0f38.html">Graphics::GetTextRenderingHint</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_SetTextRenderingHint~a245b378b6.html">Graphics::SetTextRenderingHint</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Target~ffcc060d60.html">Graphics::Target</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Transform~cf210971c5.html">Graphics::Transform</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_SetTransform~ec6fe66fa1.html">Graphics::SetTransform</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_ResetTransform~0f78440599.html">Graphics::ResetTransform</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_TranslateTransform~2bed5bb670.html">Graphics::TranslateTransform</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_RotateTransform~2b06ba032d.html">Graphics::RotateTransform</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_ScaleTransform~e8b1e12bc2.html">Graphics::ScaleTransform</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_MultiplyTransform~a13d6539dd.html">Graphics::MultiplyTransform</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_TransformPoint~02831e7f29.html">Graphics::TransformPoint</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_SetClip~730fee136c.html">Graphics::SetClip</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_SetClip~269bd5e33d.html">Graphics::SetClip</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_ResetClip~24eabd94c1.html">Graphics::ResetClip</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_HasClip~ee5190c5b4.html">Graphics::HasClip</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Clip~84f8680769.html">Graphics::Clip</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Save~2472896766.html">Graphics::Save</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Restore~bfbb030a55.html">Graphics::Restore</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Restore~a3cd309d72.html">Graphics::Restore</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_Clear~810c0fb458.html">Graphics::Clear</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawLine~b51b83c441.html">Graphics::DrawLine</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawLine~b38cb386fd.html">Graphics::DrawLine</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_FillRectangle~8e243202e6.html">Graphics::FillRectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_FillRectangle~c92461ec72.html">Graphics::FillRectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_FillRectangle~f3d9114147.html">Graphics::FillRectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawRectangle~ebfca1b161.html">Graphics::DrawRectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawRectangle~10190734e4.html">Graphics::DrawRectangle</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_FillEllipse~ecf4a2bec5.html">Graphics::FillEllipse</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_FillEllipse~670b1ddeab.html">Graphics::FillEllipse</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawEllipse~10aa4ec061.html">Graphics::DrawEllipse</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawEllipse~28b8e8cb4b.html">Graphics::DrawEllipse</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawArc~2bd87543dc.html">Graphics::DrawArc</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_DrawArc~4ae16c5265.html">Graphics::DrawArc</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_FillPie~175987262a.html">Graphics::FillPie</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_FillPie~0a0720e3b0.html">Graphics::FillPie</a> <span class="badge">方法</span></li><li><a href="../../Drawing/method/Graphics_PointInPolygon~9c4504340a.html">Graphics::PointInPolygon</a> <span class="badge">方法</span></li><li class="muted">… 另有 19 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

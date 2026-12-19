@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StringSimilarity::JaroWinklerGraphemes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StringSimilarity::JaroWinklerGraphemes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/StringSimilarity.h</code> · 第 396 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static Float64 JaroWinklerGraphemes(StringView a, StringView b, Float64 prefixScale = 0.1, SizeType maxPrefix = 4)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Jaro-Winkler 相似度的字素簇级变体：前缀奖励按**簇**计数。</p><h3>补充说明</h3><p>前缀相等判定基于簇（同一组合序列才算相等）：&quot;👨‍👩‍👧‍👦ab&quot; 与 &quot;👨‍👩‍👧‍👦ac&quot; 的共同前缀是 2 个簇（emoji 与 &#x27;a&#x27;）， 码点版只会数出 emoji 的第一个码点。0.7 门槛与 maxPrefix=4 上限同字节版/码点版。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::JaroWinklerGraphemes(...)</code> 直接调用，无需实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>a</code></td><td><code>StringView</code></td><td>第一个视图。</td></tr><tr><td><code>b</code></td><td><code>StringView</code></td><td>第二个视图。</td></tr><tr><td><code>prefixScale</code></td><td><code>Float64</code></td><td>前缀奖励系数 p，经典取值 0.1。（默认 <code>0.1</code>）</td></tr><tr><td><code>maxPrefix</code></td><td><code>SizeType</code></td><td>参与奖励的最大前缀长度，经典取值 4。（默认 <code>4</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：[0,1] 区间内的相似度。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/StringSimilarity.h&quot;
+
+ASL::Text::StringSimilarity::JaroWinklerGraphemes(ASL::StringView(&quot;value&quot;), ASL::StringView(&quot;value&quot;), 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>[0,1] 区间内的相似度。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/method/StringSimilarity_StringSimilarity~cd5bba81e8.html">StringSimilarity::StringSimilarity</a> <span class="badge">方法</span></li><li><a href="../../Text/field/StringSimilarity_InlineDpCapacity~50cfa3f709.html">StringSimilarity::InlineDpCapacity</a> <span class="badge">字段</span></li><li><a href="../../Text/method/StringSimilarity_Levenshtein~a46f1e738c.html">StringSimilarity::Levenshtein</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DecodeCodepoints~69f44a2315.html">StringSimilarity::DecodeCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_CodepointCount~775279b376.html">StringSimilarity::CodepointCount</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_LevenshteinCodepoints~5dbfae2837.html">StringSimilarity::LevenshteinCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_LevenshteinGraphemes~78e1cd9dab.html">StringSimilarity::LevenshteinGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroGraphemes~15bec023b2.html">StringSimilarity::JaroGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroWinklerGraphemes~d6afee608a.html">StringSimilarity::JaroWinklerGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DiceCoefficientGraphemes~3b101682e2.html">StringSimilarity::DiceCoefficientGraphemes</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DamerauLevenshtein~3f34181b80.html">StringSimilarity::DamerauLevenshtein</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_Hamming~14b13eae40.html">StringSimilarity::Hamming</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_LongestCommonSubsequence~174ba59719.html">StringSimilarity::LongestCommonSubsequence</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_Jaro~ccb07f4ac6.html">StringSimilarity::Jaro</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroCodepoints~bc76200c5a.html">StringSimilarity::JaroCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroWinklerCodepoints~2b7a7204f8.html">StringSimilarity::JaroWinklerCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DiceCoefficientCodepoints~0ce30c0fda.html">StringSimilarity::DiceCoefficientCodepoints</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_JaroWinkler~31370f6e7d.html">StringSimilarity::JaroWinkler</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_DiceCoefficient~594b5f5638.html">StringSimilarity::DiceCoefficient</a> <span class="badge">方法</span></li><li><a href="../../Text/method/StringSimilarity_NormalizedLevenshtein~09066917a7.html">StringSimilarity::NormalizedLevenshtein</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrozenSet::ElementList（别名）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">别名</span></nav>
+<h1><code>FrozenSet::ElementList</code> <span class="badge">别名</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Frozen/FrozenSet.h</code> · 第 44 行 · 命名空间 <code>ASL::Collections::Frozen</code></p>
+<h2>签名</h2>
+<pre><code>using ElementList = Collections::List&lt;TElement&gt;</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>别名 <code>ElementList</code>：等价于声明中的目标类型。</p><h3>要点</h3><p>别名声明：<code>using ElementList = Collections::List&lt;TElement&gt;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Frozen/FrozenSet.h&quot;
+
+using ExampleType = ASL::Collections::Frozen::ElementList;</code></pre>
+<h2>预期结果</h2>
+<p>ExampleType 成为签名中目标类型的同义别名，可用于变量声明与模板实参。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/FrozenSet_ElementType~661d80d947.html">FrozenSet::ElementType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/FrozenSet_ElementList~5c0d72544a.html">FrozenSet::ElementList</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/FrozenSet_FrozenSet~c271c515ed.html">FrozenSet::FrozenSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_FrozenSet~b604a4d2c5.html">FrozenSet::FrozenSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_FrozenSet~7b88ab3419.html">FrozenSet::FrozenSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_operator~6592c75a8a.html">FrozenSet::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_operator~f3034f5a09.html">FrozenSet::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Create~5cadfbebd6.html">FrozenSet::Create</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Create~dfc335e20b.html">FrozenSet::Create</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Create~d7f84609cd.html">FrozenSet::Create</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Count~ed8ad740e1.html">FrozenSet::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_IsEmpty~499f90cb6c.html">FrozenSet::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Contains~92e513e60a.html">FrozenSet::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_TryGetValue~78b87be947.html">FrozenSet::TryGetValue</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_IsSubsetOf~6823d8401d.html">FrozenSet::IsSubsetOf</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_IsProperSubsetOf~4631891aa8.html">FrozenSet::IsProperSubsetOf</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_IsSupersetOf~38a281a285.html">FrozenSet::IsSupersetOf</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_IsProperSupersetOf~cf89c46cf6.html">FrozenSet::IsProperSupersetOf</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Overlaps~7bce2d4f3e.html">FrozenSet::Overlaps</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_SetEquals~dfb8693647.html">FrozenSet::SetEquals</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_SetEquals~43209066d4.html">FrozenSet::SetEquals</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Items~974dd15893.html">FrozenSet::Items</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_Begin~ffd79aa720.html">FrozenSet::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/FrozenSet_End~f023fd2036.html">FrozenSet::End</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

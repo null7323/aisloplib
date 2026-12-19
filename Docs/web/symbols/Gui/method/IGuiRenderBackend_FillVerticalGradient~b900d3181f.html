@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGuiRenderBackend::FillVerticalGradient（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IGuiRenderBackend::FillVerticalGradient</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiPrimitives.h</code> · 第 919 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>virtual void FillVerticalGradient(const UiRect&amp; rect, const Drawing::Color&amp; top, const Drawing::Color&amp; bottom)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>FillVerticalGradient</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IGuiRenderBackend</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>rect</code></td><td><code>const UiRect&amp;</code></td><td>输入参数 <code>rect</code>。</td></tr><tr><td><code>top</code></td><td><code>const Drawing::Color&amp;</code></td><td>输入参数 <code>top</code>。</td></tr><tr><td><code>bottom</code></td><td><code>const Drawing::Color&amp;</code></td><td>输入参数 <code>bottom</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiPrimitives.h&quot;
+
+using ExampleType = ASL::Gui::IGuiRenderBackend;
+ExampleType instance{};
+instance.FillVerticalGradient({}, {}, {});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/IGuiRenderBackend_-IGuiRenderBackend~67585285bd.html">IGuiRenderBackend::~IGuiRenderBackend</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_PushClip~b6f5f39979.html">IGuiRenderBackend::PushClip</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_PopClip~d6800d5b4f.html">IGuiRenderBackend::PopClip</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillRectangle~ee6f0a0a90.html">IGuiRenderBackend::FillRectangle</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_DrawRectangleOutline~d91372737f.html">IGuiRenderBackend::DrawRectangleOutline</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillHorizontalLine~3d22648f8b.html">IGuiRenderBackend::FillHorizontalLine</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_DrawText~eaf4822882.html">IGuiRenderBackend::DrawText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillRoundedRectangle~f06acfa28a.html">IGuiRenderBackend::FillRoundedRectangle</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillRoundedVerticalGradient~26ac72dd29.html">IGuiRenderBackend::FillRoundedVerticalGradient</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_DrawRoundedRectangleOutline~8a4bad741e.html">IGuiRenderBackend::DrawRoundedRectangleOutline</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillSoftShadow~d6124d87d1.html">IGuiRenderBackend::FillSoftShadow</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_DrawLine~51c732d4a3.html">IGuiRenderBackend::DrawLine</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillEllipse~35f4065b85.html">IGuiRenderBackend::FillEllipse</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillVerticalGradient~b900d3181f.html">IGuiRenderBackend::FillVerticalGradient</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_FillPolygon~6652f742bc.html">IGuiRenderBackend::FillPolygon</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/IGuiRenderBackend_DrawImage~d26f01cf6c.html">IGuiRenderBackend::DrawImage</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

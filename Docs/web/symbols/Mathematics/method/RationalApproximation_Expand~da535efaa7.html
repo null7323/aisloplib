@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RationalApproximation::Expand（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RationalApproximation::Expand</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/RationalApproximation.h</code> · 第 192 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType Expand(Float64 value, Int32* terms, SizeType maxTerms)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算 value 的正规简单连分数系数，最多写 <code>maxTerms</code> 项。</p><h3>补充说明</h3><p>提前终止的三种情形：余项恰为 0（value 是有理数，展开有限）、 下一项超出 Int32（terms 装不下，且必然连带 q_i 溢出）、 渐近分数分母溢出 Int64。第三种情况让本函数与 TryConvergent 对“展开到哪一项为止”保持一致。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Expand(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Float64</code></td><td>有限实数；负数按 floor 展开（-0.75 → [-1, 4]）。</td></tr><tr><td><code>terms</code></td><td><code>Int32*</code></td><td>输出缓冲，长度至少 <code>maxTerms</code>；可为空（此时返回 0）。</td></tr><tr><td><code>maxTerms</code></td><td><code>SizeType</code></td><td>最多写入的项数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：实际写入的项数（截断、提前终止或输入非法时小于 <code>maxTerms</code>）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/RationalApproximation.h&quot;
+
+ASL::Mathematics::RationalApproximation::Expand(1.0, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>实际写入的项数（截断、提前终止或输入非法时小于 <code>maxTerms</code>）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/type/RationalApproximation_Fraction~2f6f9ff902.html">RationalApproximation::Fraction</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/RationalApproximation_Expand~da535efaa7.html">RationalApproximation::Expand</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TryConvergent~f221b7d95a.html">RationalApproximation::TryConvergent</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TryBestApproximation~4544dbccf2.html">RationalApproximation::TryBestApproximation</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TrySternBrocot~b901826ce2.html">RationalApproximation::TrySternBrocot</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

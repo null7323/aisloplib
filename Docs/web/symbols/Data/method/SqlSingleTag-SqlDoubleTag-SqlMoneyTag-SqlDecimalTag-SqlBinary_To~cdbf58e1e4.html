@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::ToString（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::ToString</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/SqlTypes.h</code> · 第 1010 行 · 命名空间 <code>ASL</code><a href="../../Data/type/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag_SqlGuid~8e86716bce.html">所属类型：SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary</a></p>
+<h2>签名</h2>
+<pre><code>String ToString() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：返回格式化后的文本；失败或对象为空时返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/SqlTypes.h&quot;
+
+using ExampleType = ASL::SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary;
+ExampleType instance{};
+instance.ToString();</code></pre>
+<h2>预期结果</h2>
+<p>返回格式化后的文本；失败或对象为空时返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_Sq~5bdfed0094.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::SqlBinary</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_Sq~de40377e6d.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::SqlBinary</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_Nu~a9f7791493.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::Null</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_Is~d24b65fbc9.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::IsNull</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_Va~f5dacf6643.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::Value</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_Le~4755b2e212.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::Length</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_op~6f6045909b.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_To~cdbf58e1e4.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::ToString</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_op~0ab268017b.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_op~16601c4b8a.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlBinary_Eq~9143554be0.html">SqlSingleTag::SqlDoubleTag::SqlMoneyTag::SqlDecimalTag::SqlBinary::Equals</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

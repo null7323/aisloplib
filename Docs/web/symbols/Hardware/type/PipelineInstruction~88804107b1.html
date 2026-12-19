@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PipelineInstruction（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Hardware.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Hardware.html">Hardware</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>PipelineInstruction</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Hardware/HardwareSimulators.h</code> · 第 278 行 · 命名空间 <code>ASL::Hardware</code></p>
+<h2>签名</h2>
+<pre><code>struct PipelineInstruction {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>一条流水线指令。</p><h3>要点</h3><p>类型种类：结构体；定义于 <code>ASL/Hardware/HardwareSimulators.h</code> 第 278 行。 成员规模：当前头文件内该作用域共收录 51 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Hardware/HardwareSimulators.h&quot;
+
+// 类型：一条流水线指令。
+using ExampleType = ASL::Hardware::PipelineInstruction;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Hardware/type/CpuTopology~3e35aa4114.html">CpuTopology</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/CpuArchitecture~e331f5b00d.html">CpuArchitecture</a> <span class="badge">类型</span></li><li><a href="../../Hardware/enumvalue/Unknown~18f8fe0af2.html">Unknown</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/X86~2dc978cb95.html">X86</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/X64~9b470c3e34.html">X64</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Arm~2ade9d31dc.html">Arm</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Arm64~26bd1d8b97.html">Arm64</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/type/ByteOrder~5d31b5b03b.html">ByteOrder</a> <span class="badge">类型</span></li><li><a href="../../Hardware/enumvalue/Little~fcdb77161f.html">Little</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Big~e9f069c242.html">Big</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/type/CacheEntry~40cfff29a3.html">CacheEntry</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/HardwareInfo~e8b51ee86c.html">HardwareInfo</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/CacheSimulator~9e6d0c1c8c.html">CacheSimulator</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/DramAccessKind~debce09eae.html">DramAccessKind</a> <span class="badge">类型</span></li><li><a href="../../Hardware/enumvalue/RowHit~66253c42ce.html">RowHit</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/RowMiss~3b23c66366.html">RowMiss</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/RowConflict~b5400cda68.html">RowConflict</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/type/DramSimulator~62fe319be8.html">DramSimulator</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/PipeOpcode~81a7a1955c.html">PipeOpcode</a> <span class="badge">类型</span></li><li><a href="../../Hardware/enumvalue/Alu~2696737388.html">Alu</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Load~d1775382fd.html">Load</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Store~801d8af952.html">Store</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/BranchTaken~4605062879.html">BranchTaken</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/type/PipelineInstruction~88804107b1.html">PipelineInstruction</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/PipelineResult~78d782f33c.html">PipelineResult</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/PipelineSimulator~dfaec06d1c.html">PipelineSimulator</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/BranchPredictor~339c7bb5d8.html">BranchPredictor</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/PageTableWalker~48f0767add.html">PageTableWalker</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/EccDecodeResult~ac24833ead.html">EccDecodeResult</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/EccSimulator~1e453e007e.html">EccSimulator</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/InterleaveSplit~3f5989b62b.html">InterleaveSplit</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/MemoryInterleave~f76fd4c943.html">MemoryInterleave</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/MesiState~b849f8ba18.html">MesiState</a> <span class="badge">类型</span></li><li><a href="../../Hardware/enumvalue/Invalid~9eb75b593c.html">Invalid</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Shared~a015019e33.html">Shared</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Exclusive~dbdf23f7e6.html">Exclusive</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/enumvalue/Modified~3ef82e205a.html">Modified</a> <span class="badge">枚举值</span></li><li><a href="../../Hardware/type/MesiStatistics~eb5ea0fe22.html">MesiStatistics</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/MesiCoherence~52dd40a36d.html">MesiCoherence</a> <span class="badge">类型</span></li><li><a href="../../Hardware/type/RegisterFieldCodec~e15ea59e63.html">RegisterFieldCodec</a> <span class="badge">类型</span></li><li class="muted">… 另有 11 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

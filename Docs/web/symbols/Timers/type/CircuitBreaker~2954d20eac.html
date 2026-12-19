@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircuitBreaker（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Timers.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Timers.html">Timers</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>CircuitBreaker</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Timers/RetryPolicy.h</code> · 第 338 行 · 命名空间 <code>ASL::Timers</code></p>
+<h2>签名</h2>
+<pre><code>class CircuitBreaker final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>熔断状态机。所有时间都由调用方以毫秒时间戳传入，自身不读时钟， 因此可以在测试里把&quot;冷却 30 秒&quot;压缩成两次函数调用。</p><h3>补充说明</h3><p>状态机语义： * Closed：成功清零连续失败；失败累加，达到阈值即转 Open，TrippedCount 加 1； * Open：拒绝一切请求；成功与失败记录都被忽略（请求本不该被放行）， 冷却期结束后由 AllowRequest 放行一次并转入 HalfOpen； * HalfOpen：只放行过一次试探，等待 RecordSuccess / RecordFailure； 成功转 Closed 并清零连续失败，失败重新转 Open 并把冷却起点重置为本次时间， TrippedCount 再加 1。HalfOpen 不会自行超时退出，必须有一个结果落到这里。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/Timers/RetryPolicy.h</code> 第 338 行。 成员规模：当前头文件内该作用域共收录 20 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Timers/RetryPolicy.h&quot;
+
+// 类型：熔断状态机。所有时间都由调用方以毫秒时间戳传入，自身不读时钟， 因此可以在测试里把&quot;冷却 30 秒&quot;压缩成两次函数调用。
+using ExampleType = ASL::Timers::CircuitBreaker;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Timers/type/PeriodicTimer~bf67ccaf00.html">PeriodicTimer</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/BackoffKind~78587aae47.html">BackoffKind</a> <span class="badge">类型</span></li><li><a href="../../Timers/enumvalue/Fixed~8589eacfc5.html">Fixed</a> <span class="badge">枚举值</span></li><li><a href="../../Timers/enumvalue/Linear~cb9751353f.html">Linear</a> <span class="badge">枚举值</span></li><li><a href="../../Timers/enumvalue/Exponential~a2ad504093.html">Exponential</a> <span class="badge">枚举值</span></li><li><a href="../../Timers/type/RetryOptions~a4b1d3788c.html">RetryOptions</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/RetryPolicy~6fc32095d1.html">RetryPolicy</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/CircuitState~6f21a5c361.html">CircuitState</a> <span class="badge">类型</span></li><li><a href="../../Timers/enumvalue/Closed~5ea5c2dddc.html">Closed</a> <span class="badge">枚举值</span></li><li><a href="../../Timers/enumvalue/Open~a02ba3cb2b.html">Open</a> <span class="badge">枚举值</span></li><li><a href="../../Timers/enumvalue/HalfOpen~47e6f1628c.html">HalfOpen</a> <span class="badge">枚举值</span></li><li><a href="../../Timers/type/CircuitBreaker~2954d20eac.html">CircuitBreaker</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/RetryResult~48f4a228da.html">RetryResult</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/RetryExecutor~6f1c17c6ea.html">RetryExecutor</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/RetryTelemetry~4e16993549.html">RetryTelemetry</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/ITimer~00055431b0.html">ITimer</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/Timer~5fca4f46c1.html">Timer</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/ElapsedEventArgs~c0f0099358.html">ElapsedEventArgs</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/SystemTimer~0f8dc2d65f.html">SystemTimer</a> <span class="badge">类型</span></li><li><a href="../../Timers/type/TimerQueue~304c11c4d3.html">TimerQueue</a> <span class="badge">类型</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

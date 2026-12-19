@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BasicStringBuilder::Length（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-String.h.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-String.h.html">String.h</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BasicStringBuilder::Length</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/String.h</code> · 第 4819 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Length() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>当前长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BasicStringBuilder</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：字符数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/String.h&quot;
+
+using ExampleType = ASL::BasicStringBuilder;
+ExampleType instance{};
+instance.Length();</code></pre>
+<h2>预期结果</h2>
+<p>字符数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../String.h/alias/BasicStringBuilder_CharacterType~4743f0405d.html">BasicStringBuilder::CharacterType</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/BasicStringBuilder_StringType~759b0e1b4a.html">BasicStringBuilder::StringType</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/BasicStringBuilder_ViewType~7edb6c8be5.html">BasicStringBuilder::ViewType</a> <span class="badge">别名</span></li><li><a href="../../String.h/method/BasicStringBuilder_BasicStringBuilder~b4f49c1ad0.html">BasicStringBuilder::BasicStringBuilder</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_BasicStringBuilder~3d26cefeb3.html">BasicStringBuilder::BasicStringBuilder</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_BasicStringBuilder~ac2b1640e1.html">BasicStringBuilder::BasicStringBuilder</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_BasicStringBuilder~3a4ab9928b.html">BasicStringBuilder::BasicStringBuilder</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~55d0dfb449.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~87e7f2b232.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~71f0463bcb.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~523faee391.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~991137ca42.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~661bb0a8a4.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~c35cd67e40.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~b7c4520852.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~64ff240f2c.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~71f65928f5.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~71c3e73541.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~79a3d40002.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~a2f211b8d2.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Append~18a9fb0e9c.html">BasicStringBuilder::Append</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_AppendLine~8af401eba5.html">BasicStringBuilder::AppendLine</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_AppendLine~59715d1892.html">BasicStringBuilder::AppendLine</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_AppendFormat~a61b92f4a3.html">BasicStringBuilder::AppendFormat</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Insert~151d985467.html">BasicStringBuilder::Insert</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Insert~ce87476c8a.html">BasicStringBuilder::Insert</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Insert~b41b5fe632.html">BasicStringBuilder::Insert</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Remove~38bd017af0.html">BasicStringBuilder::Remove</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Replace~5d93c07152.html">BasicStringBuilder::Replace</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Clear~4b410240f2.html">BasicStringBuilder::Clear</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Length~e5d2e80370.html">BasicStringBuilder::Length</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Capacity~27ace11c25.html">BasicStringBuilder::Capacity</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_IsEmpty~f10e59a189.html">BasicStringBuilder::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Reserve~b000c221f0.html">BasicStringBuilder::Reserve</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_EnsureCapacity~29d15a3796.html">BasicStringBuilder::EnsureCapacity</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_CopyTo~22f3469f25.html">BasicStringBuilder::CopyTo</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_ToString~41efb3c5d1.html">BasicStringBuilder::ToString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_operator~cb4c9bd8dd.html">BasicStringBuilder::operator</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_Data~4496545dcc.html">BasicStringBuilder::Data</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicStringBuilder_View~c7f749aa23.html">BasicStringBuilder::View</a> <span class="badge">方法</span></li><li class="muted">… 另有 3 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

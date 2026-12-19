@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigUInt::ExtractField（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Decimal.h.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Decimal.h.html">Decimal.h</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BigUInt::ExtractField</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Decimal.h</code> · 第 327 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>BigUInt ExtractField(int position, int count) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>读取任意宽度的位域（返回低位对齐的大整数）</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BigUInt</code> 实例。 返回类型：<code>BigUInt</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>position</code></td><td><code>int</code></td><td>起始位下标。</td></tr><tr><td><code>count</code></td><td><code>int</code></td><td>位域宽度。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BigUInt</code></li>
+<li><strong>返回说明</strong>：由这 count 位构成的大整数，低位对齐。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Decimal.h&quot;
+
+using ExampleType = ASL::BigUInt;
+ExampleType instance{};
+instance.ExtractField(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>由这 count 位构成的大整数，低位对齐。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Decimal.h/field/BigUInt_LimbCount~7600514464.html">BigUInt::LimbCount</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BigUInt_BitCount~9fb99b2945.html">BigUInt::BitCount</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BigUInt_DigitCapacity~80c44af683.html">BigUInt::DigitCapacity</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/BigUInt_limbs~04bffeac7a.html">BigUInt::limbs</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/method/BigUInt_BigUInt~36cca5930b.html">BigUInt::BigUInt</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_FromUInt64~ead5f04d72.html">BigUInt::FromUInt64</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_IsZero~08e89d2c2c.html">BigUInt::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_IsOdd~59da8b38ba.html">BigUInt::IsOdd</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_LowUInt64~7155f95f54.html">BigUInt::LowUInt64</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_Compare~b1bc7e2318.html">BigUInt::Compare</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_Add~312de0ed14.html">BigUInt::Add</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_Subtract~47b3566741.html">BigUInt::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_MultiplySmall~e45f01b7a0.html">BigUInt::MultiplySmall</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_AddSmall~85bf82ffbc.html">BigUInt::AddSmall</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_DivideSmall~11c266b3ea.html">BigUInt::DivideSmall</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_MultiplyPow10~80b2fb12f6.html">BigUInt::MultiplyPow10</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_TryMultiplyPow10~34ab8e1dea.html">BigUInt::TryMultiplyPow10</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_BitLength~745ba03baa.html">BigUInt::BitLength</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_TestBit~027e7cf7f1.html">BigUInt::TestBit</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_SetBit~95856e334d.html">BigUInt::SetBit</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_ClearBit~41707fbb70.html">BigUInt::ClearBit</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_ShiftLeft~2805fb6dd5.html">BigUInt::ShiftLeft</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_ShiftRight~6646fb24d5.html">BigUInt::ShiftRight</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_Extract~aa848a2c14.html">BigUInt::Extract</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_ExtractField~19358b7e81.html">BigUInt::ExtractField</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_Or~f26e784eed.html">BigUInt::Or</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_Multiply~c58ffeba32.html">BigUInt::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_DivMod~6ff9e2ac37.html">BigUInt::DivMod</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_ToDigits~f4ba5039e0.html">BigUInt::ToDigits</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/BigUInt_FromDigits~d110af8a12.html">BigUInt::FromDigits</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

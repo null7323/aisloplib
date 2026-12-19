@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector2::Dot（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Vector2::Dot</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Geometry.h</code> · 第 75 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>static float Dot(const Vector2&amp; left, const Vector2&amp; right) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算两个二维向量的点积（内积），结果等于两者长度乘积再乘夹角余弦。几何上可用于判断垂直（点积为 0）与同向/反向。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Dot(...)</code> 直接调用，无需实例。 返回类型：<code>float</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>left</code></td><td><code>const Vector2&amp;</code></td><td>第一个向量，可为任意方向。</td></tr><tr><td><code>right</code></td><td><code>const Vector2&amp;</code></td><td>第二个向量，可为任意方向。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>float</code></li>
+<li><strong>返回说明</strong>：点积标量：大于 0 表示夹角小于 90°，等于 0 表示垂直，小于 0 表示夹角大于 90°。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Geometry.h&quot;
+
+ASL::Numerics::Vector2::Dot({}, {});</code></pre>
+<h2>预期结果</h2>
+<p>点积标量：大于 0 表示夹角小于 90°，等于 0 表示垂直，小于 0 表示夹角大于 90°。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/Vector2_X~eaa295ee38.html">Vector2::X</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Vector2_Y~40c49736b7.html">Vector2::Y</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/Vector2_Vector2~b372106180.html">Vector2::Vector2</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Vector2~a0edfe51b1.html">Vector2::Vector2</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Zero~1567688f1d.html">Vector2::Zero</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_One~4b5f3d31b2.html">Vector2::One</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_UnitX~72b6649e7f.html">Vector2::UnitX</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_UnitY~dcae467e13.html">Vector2::UnitY</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_LengthSquared~832048309f.html">Vector2::LengthSquared</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Length~5dca2fae29.html">Vector2::Length</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Dot~e31733e308.html">Vector2::Dot</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Distance~0b52287afa.html">Vector2::Distance</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_DistanceSquared~a2c3dded69.html">Vector2::DistanceSquared</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Normalize~541352b62c.html">Vector2::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Lerp~2c17355480.html">Vector2::Lerp</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Min~1b09f69e43.html">Vector2::Min</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Max~5cf285b418.html">Vector2::Max</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Abs~de6ef2fb2e.html">Vector2::Abs</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_Transform~18629df293.html">Vector2::Transform</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_operator~5916fd79e1.html">Vector2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_operator~f5b7daa99d.html">Vector2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_operator~1bae5c4a73.html">Vector2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_operator~3d35064226.html">Vector2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_operator~6e0082c281.html">Vector2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_operator~eb35542839.html">Vector2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_operator~9fb53fcc85.html">Vector2::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Vector2_ToString~cfecee9df4.html">Vector2::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

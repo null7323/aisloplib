@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataSet::~DataSet（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DataSet::~DataSet</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/DataTable.h</code> · 第 1384 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>~DataSet()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>析构时释放其中所有表。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DataSet</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/DataTable.h&quot;
+
+using ExampleType = ASL::Data::DataSet;
+ExampleType instance{};
+instance.~DataSet();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/DataSet_DataSet~069bb0720b.html">DataSet::DataSet</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_DataSet~fcc54b1718.html">DataSet::DataSet</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_-DataSet~7452c29a7a.html">DataSet::~DataSet</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_DataSet~3bcadab8ba.html">DataSet::DataSet</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_operator~e528f4827e.html">DataSet::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_DataSet~b492c4e170.html">DataSet::DataSet</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_operator~e6eef5c1b3.html">DataSet::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_DataSetName~03ff84a8cc.html">DataSet::DataSetName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_SetDataSetName~ebe7959181.html">DataSet::SetDataSetName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_Tables~4e28fde173.html">DataSet::Tables</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_Tables~3b130e8471.html">DataSet::Tables</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_Relations~2af4842600.html">DataSet::Relations</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_Relations~abdf291373.html">DataSet::Relations</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_AddRelation~0e73671394.html">DataSet::AddRelation</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_AcceptChanges~7af3ab8b54.html">DataSet::AcceptChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_RejectChanges~af0ca9e7b0.html">DataSet::RejectChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_Clear~bc51cbab77.html">DataSet::Clear</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_HasChanges~e7fe8937b8.html">DataSet::HasChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_Clone~2da079a46a.html">DataSet::Clone</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataSet_Copy~4c8fdde07c.html">DataSet::Copy</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

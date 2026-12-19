@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeducedSignature::MakeMoveOnlyDelegate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DeducedSignature::MakeMoveOnlyDelegate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/Delegate.h</code> · 第 1498 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>MoveOnlyDelegate&lt;Signature&gt; MakeMoveOnlyDelegate(F&amp;&amp; callable)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>MakeMoveOnlyDelegate</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DeducedSignature</code> 实例。 返回类型：<code>MoveOnlyDelegate&lt;Signature&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>callable</code></td><td><code>F&amp;&amp;</code></td><td>输入参数 <code>callable</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>MoveOnlyDelegate&lt;Signature&gt;</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/Delegate.h&quot;
+
+ASL::F callable{};
+using ExampleType = ASL::DeducedSignature;
+ExampleType instance{};
+instance.MakeMoveOnlyDelegate(callable);</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/type/DeducedSignature_DeducedSignature~86163ef250.html">DeducedSignature::DeducedSignature</a> <span class="badge">类型</span></li><li><a href="../../Core/type/DeducedSignature_Delegate~6807718a04.html">DeducedSignature::Delegate</a> <span class="badge">类型</span></li><li><a href="../../Core/method/DeducedSignature_Delegate~987b84bb7e.html">DeducedSignature::Delegate</a> <span class="badge">方法</span></li><li><a href="../../Core/type/DeducedSignature_DelegateRef~ca63799fe0.html">DeducedSignature::DelegateRef</a> <span class="badge">类型</span></li><li><a href="../../Core/method/DeducedSignature_DelegateRef~5b6c4cf6a4.html">DeducedSignature::DelegateRef</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature_MakeDelegateRef~af7ead86d3.html">DeducedSignature::MakeDelegateRef</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature_MakeDelegate~0dbe41bcf9.html">DeducedSignature::MakeDelegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature_R~8ac52abef3.html">DeducedSignature::R</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature_R~8ff631061d.html">DeducedSignature::R</a> <span class="badge">方法</span></li><li><a href="../../Core/type/DeducedSignature_MoveOnlyDelegate~529e5af52c.html">DeducedSignature::MoveOnlyDelegate</a> <span class="badge">类型</span></li><li><a href="../../Core/method/DeducedSignature_MoveOnlyDelegate~31e7efc771.html">DeducedSignature::MoveOnlyDelegate</a> <span class="badge">方法</span></li><li><a href="../../Core/method/DeducedSignature_MakeMoveOnlyDelegate~fe07dd98fe.html">DeducedSignature::MakeMoveOnlyDelegate</a> <span class="badge">方法</span></li><li><a href="../../Core/type/DeducedSignature_DelegateList~d1a6bde3ba.html">DeducedSignature::DelegateList</a> <span class="badge">类型</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

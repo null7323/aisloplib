@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decimal::Divide（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Decimal.h.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Decimal.h.html">Decimal.h</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Decimal::Divide</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Decimal.h</code> · 第 1376 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static Decimal Divide(Decimal dividend, Decimal divisor)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>长除法求商并按银行家舍入，结果去掉尾随零。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Divide(...)</code> 直接调用，无需实例。 返回类型：<code>Decimal</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>dividend</code></td><td><code>Decimal</code></td><td>被除数。</td></tr><tr><td><code>divisor</code></td><td><code>Decimal</code></td><td>除数，为零抛 <code>DivideByZeroException</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Decimal</code></li>
+<li><strong>返回说明</strong>：商；溢出抛 <code>OverflowException</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Decimal.h&quot;
+
+ASL::Decimal::Divide(Decimal{}, Decimal{});</code></pre>
+<h2>预期结果</h2>
+<p>商；溢出抛 <code>OverflowException</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Decimal.h/method/Decimal_Decimal~10ce8e79f5.html">Decimal::Decimal</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Decimal~6f56d45e06.html">Decimal::Decimal</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Decimal~5f391f74ca.html">Decimal::Decimal</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Decimal~7454eda4e3.html">Decimal::Decimal</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_FromParts~2496760ed0.html">Decimal::FromParts</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_FromBits~3730353f17.html">Decimal::FromBits</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_GetBits~76c3da35e9.html">Decimal::GetBits</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Scale~ae1b70906a.html">Decimal::Scale</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_IsNegative~2bfc112c01.html">Decimal::IsNegative</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_IsZero~c0ad2ad83b.html">Decimal::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Sign~d290b3bfd6.html">Decimal::Sign</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_IsInteger~62193cc6da.html">Decimal::IsInteger</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/field/Decimal_Zero~45057c2a92.html">Decimal::Zero</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/Decimal_One~3fe1a79f2a.html">Decimal::One</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/Decimal_MinusOne~c0d0730a5c.html">Decimal::MinusOne</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/Decimal_MaxValue~81d8982b9e.html">Decimal::MaxValue</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/field/Decimal_MinValue~63b77b4072.html">Decimal::MinValue</a> <span class="badge">字段</span></li><li><a href="../../Decimal.h/method/Decimal_Parse~1bb8e00205.html">Decimal::Parse</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Parse~d95d016b29.html">Decimal::Parse</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_TryParse~e921bee56e.html">Decimal::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_TryParse~24fbfb1c0e.html">Decimal::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_TryParse~2182f3c5bd.html">Decimal::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_TryParse~a795c0d4a6.html">Decimal::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Parse~62fe8d6cee.html">Decimal::Parse</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_ToString~34ae33bb53.html">Decimal::ToString</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_ToDouble~8aa8f77833.html">Decimal::ToDouble</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_ToSingle~c3c6d63422.html">Decimal::ToSingle</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_ToInt64~faa9793ee0.html">Decimal::ToInt64</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_ToInt32~c3ce6f91d4.html">Decimal::ToInt32</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_ToUInt64~b960977401.html">Decimal::ToUInt64</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_ToUInt32~8b037cdbad.html">Decimal::ToUInt32</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Add~a868fa517f.html">Decimal::Add</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Subtract~1ca999b19a.html">Decimal::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Multiply~9cad58c8de.html">Decimal::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Normalize~a78498cc12.html">Decimal::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Divide~c16328ae95.html">Decimal::Divide</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Remainder~e279ccfbdb.html">Decimal::Remainder</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Negate~6682aaf600.html">Decimal::Negate</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Abs~9d0f63939c.html">Decimal::Abs</a> <span class="badge">方法</span></li><li><a href="../../Decimal.h/method/Decimal_Floor~b7bd71bac3.html">Decimal::Floor</a> <span class="badge">方法</span></li><li class="muted">… 另有 15 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

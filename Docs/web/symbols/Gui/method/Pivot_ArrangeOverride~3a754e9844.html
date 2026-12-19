@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivot::ArrangeOverride（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Pivot::ArrangeOverride</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIPivot.h</code> · 第 196 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void ArrangeOverride(const UiRect&amp; rect) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>排列：记录矩形并钳制滚动偏移。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Pivot</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>rect</code></td><td><code>const UiRect&amp;</code></td><td>最终矩形。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIPivot.h&quot;
+
+using ExampleType = ASL::Gui::Pivot;
+ExampleType instance{};
+instance.ArrangeOverride({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/Pivot_GetTypeName~21393526df.html">Pivot::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Pivot_Items~9e3dcfc0a9.html">Pivot::Items</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Pivot_SelectedIndex~2f90c90944.html">Pivot::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Pivot_HeaderHeight~8060539b94.html">Pivot::HeaderHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Pivot_ItemMinWidth~187ac8ed5f.html">Pivot::ItemMinWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Pivot_ItemPadding~8efe841a35.html">Pivot::ItemPadding</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Pivot_ScrollOffset~10c192c788.html">Pivot::ScrollOffset</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Pivot_WheelStep~8b2a2d7cbf.html">Pivot::WheelStep</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Pivot_IsLooping~a73a631d13.html">Pivot::IsLooping</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Pivot_FromArgb~a9adfbac3f.html">Pivot::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_FromArgb~1f35b2cef0.html">Pivot::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_FromArgb~2705236114.html">Pivot::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_FromArgb~81e4625f1d.html">Pivot::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_void~6002e8ad49.html">Pivot::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_void~f16980e5c3.html">Pivot::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_Pivot~2e674a2d06.html">Pivot::Pivot</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_NormalizeSelection~ebb308e955.html">Pivot::NormalizeSelection</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_SetSelectedIndex~69dd7e1315.html">Pivot::SetSelectedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_ItemWidth~9389843ebd.html">Pivot::ItemWidth</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_HeaderContentWidth~ce0db336a0.html">Pivot::HeaderContentWidth</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_MaxScroll~a577098eac.html">Pivot::MaxScroll</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_SetScrollOffset~727905c7a7.html">Pivot::SetScrollOffset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_HeaderRect~cb12af886d.html">Pivot::HeaderRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_SelectedHeaderRect~31f954d7ef.html">Pivot::SelectedHeaderRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_ContentArea~272a2ad9ce.html">Pivot::ContentArea</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_EnsureVisible~a9110002db.html">Pivot::EnsureVisible</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_MeasureOverride~b698f5aac6.html">Pivot::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_ArrangeOverride~3a754e9844.html">Pivot::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_OnRender~4bf8cc08d7.html">Pivot::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_HitTest~b1100a93dc.html">Pivot::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_OnMousePressed~958bf9e470.html">Pivot::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_OnMouseWheel~14edc3541b.html">Pivot::OnMouseWheel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_OnKeyPressed~42ed72764d.html">Pivot::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_ApplyThemeForeground~3252a14b38.html">Pivot::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Pivot_ApplyThemeSurface~683188f87b.html">Pivot::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

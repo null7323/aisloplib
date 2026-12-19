@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatrixFunctions::ExpmScaled（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MatrixFunctions::ExpmScaled</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/MatrixFunctions.h</code> · 第 280 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static MatrixFunctionResult&lt;T&gt; ExpmScaled(const Matrix&lt;T&gt;&amp; matrix, Float64 time)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算 expm(A·t)，连续时间状态转移矩阵的常用形式。</p><h3>补充说明</h3><p>直接把 A 的每个元素乘以 t 再走 Expm，比「先 expm 再逐元素求幂」更稳 （后者在 t 很大时会把中间误差指数放大）。t = 0 返回单位阵。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ExpmScaled(...)</code> 直接调用，无需实例。 返回类型：<code>MatrixFunctionResult&lt;T&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>matrix</code></td><td><code>const Matrix&lt;T&gt;&amp;</code></td><td>实方阵 A（系统矩阵）。</td></tr><tr><td><code>time</code></td><td><code>Float64</code></td><td>标量时间 t。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>MatrixFunctionResult&lt;T&gt;</code></li>
+<li><strong>返回说明</strong>：结果结构体。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/MatrixFunctions.h&quot;
+
+ASL::Mathematics::MatrixFunctions::ExpmScaled({}, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>结果结构体。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/MatrixFunctions_MatrixFunctions~441f961274.html">MatrixFunctions::MatrixFunctions</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixFunctions_Expm~3d90cb8395.html">MatrixFunctions::Expm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixFunctions_Sqrtm~cd59e53d3c.html">MatrixFunctions::Sqrtm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixFunctions_Logm~fdf03f0016.html">MatrixFunctions::Logm</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixFunctions_ExpmScaled~64dd14ccdf.html">MatrixFunctions::ExpmScaled</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

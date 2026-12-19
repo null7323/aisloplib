@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdempotencyStore::Remember（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Transactions.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Transactions.html">Transactions</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IdempotencyStore::Remember</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Transactions/TransactionProtocols.h</code> · 第 679 行 · 命名空间 <code>ASL::Transactions</code></p>
+<h2>签名</h2>
+<pre><code>bool Remember(const String&amp; key, const String&amp; result, Int64 nowMs, Int64 ttlMs = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>写入或覆盖一条幂等记录。</p><h3>补充说明</h3><p>键已存在时按&quot;后写覆盖&quot;处理：结果与有效期都更新，生效时刻取本次 nowMs。 覆盖不会让旧记录先过期，因此可以用于主动刷新缓存结果。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IdempotencyStore</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>幂等键；为空时拒绝写入。</td></tr><tr><td><code>result</code></td><td><code>const String&amp;</code></td><td>首次执行成功的结果，重放时原样返回。</td></tr><tr><td><code>nowMs</code></td><td><code>Int64</code></td><td>当前时刻的毫秒时间戳，作为记录的生效时刻。</td></tr><tr><td><code>ttlMs</code></td><td><code>Int64</code></td><td>生存期（毫秒）；0 或不大于 0 表示永不过期。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：写入成功返回 true；键为空返回 false 且不做任何修改。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Transactions/TransactionProtocols.h&quot;
+
+using ExampleType = ASL::Transactions::IdempotencyStore;
+ExampleType instance{};
+instance.Remember(ASL::String(&quot;value&quot;), ASL::String(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>写入成功返回 true；键为空返回 false 且不做任何修改。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Transactions/method/IdempotencyStore_Remember~960cf47a4b.html">IdempotencyStore::Remember</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_TryGet~b47cbb4574.html">IdempotencyStore::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_ExecuteOnce~ecedd96624.html">IdempotencyStore::ExecuteOnce</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Remove~d6187d30db.html">IdempotencyStore::Remove</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Count~5d4a8cd5e1.html">IdempotencyStore::Count</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_HitCount~a2094ecf89.html">IdempotencyStore::HitCount</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_PurgeExpired~3b8558f960.html">IdempotencyStore::PurgeExpired</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Clear~40422c7f23.html">IdempotencyStore::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

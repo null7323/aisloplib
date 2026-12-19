@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileSystemEntry::LastAccessTimeUtc（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>FileSystemEntry::LastAccessTimeUtc</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Enumeration/FileSystemEnumerable.h</code> · 第 305 行 · 命名空间 <code>ASL::IO::Enumeration</code></p>
+<h2>签名</h2>
+<pre><code>Time::DateTime LastAccessTimeUtc</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>LastAccessTimeUtc</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>字段类型：<code>Time::DateTime LastAccessTimeUtc</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Enumeration/FileSystemEnumerable.h&quot;
+
+using ExampleType = ASL::IO::Enumeration::FileSystemEntry;
+ExampleType value{};
+auto field = value.LastAccessTimeUtc;  // 字段类型：Time::DateTime LastAccessTimeUtc</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/field/FileSystemEntry_exists~e4e2689cda.html">FileSystemEntry::exists</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_isDirectory~0b44e85411.html">FileSystemEntry::isDirectory</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_size~13ab35277f.html">FileSystemEntry::size</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_creationTimeUtc~a9876af88d.html">FileSystemEntry::creationTimeUtc</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_lastWriteTimeUtc~36285b078b.html">FileSystemEntry::lastWriteTimeUtc</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_Length~d3fc46a6d1.html">FileSystemEntry::Length</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_IsDirectory~e4878043b4.html">FileSystemEntry::IsDirectory</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_Attributes~f1cb2ea22f.html">FileSystemEntry::Attributes</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_CreationTimeUtc~6fc3c857e8.html">FileSystemEntry::CreationTimeUtc</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_LastAccessTimeUtc~9749b4b95e.html">FileSystemEntry::LastAccessTimeUtc</a> <span class="badge">字段</span></li><li><a href="../../IO/field/FileSystemEntry_LastWriteTimeUtc~0c2fb101a7.html">FileSystemEntry::LastWriteTimeUtc</a> <span class="badge">字段</span></li><li><a href="../../IO/method/FileSystemEntry_FileSystemEntry~b8744a7c73.html">FileSystemEntry::FileSystemEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEntry_IsHidden~1cf5351e1e.html">FileSystemEntry::IsHidden</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEntry_IsReadOnly~462c8ee3ae.html">FileSystemEntry::IsReadOnly</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEntry_FullPath~4a816deea0.html">FileSystemEntry::FullPath</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEntry_ToSpecifiedFullPath~575e28fab2.html">FileSystemEntry::ToSpecifiedFullPath</a> <span class="badge">方法</span></li><li><a href="../../IO/method/FileSystemEntry_Extension~356ad07095.html">FileSystemEntry::Extension</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

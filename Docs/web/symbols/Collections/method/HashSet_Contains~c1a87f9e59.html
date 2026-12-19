@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashSet::Contains（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HashSet::Contains</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/HashSet.h</code> · 第 284 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>bool Contains(const T&amp; value) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HashSet</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const T&amp;</code></td><td>要写入、比较或匹配的值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/HashSet.h&quot;
+
+using ExampleType = ASL::Collections::HashSet;
+ExampleType instance{};
+instance.Contains({});</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/HashSet_KeyType~5208c39490.html">HashSet::KeyType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_ValueType~1cd397eb2d.html">HashSet::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_HasherType~2abd794755.html">HashSet::HasherType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_EqualType~4febde1b0c.html">HashSet::EqualType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_AllocatorType~f02a06c998.html">HashSet::AllocatorType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_SizeType~ced9b431c7.html">HashSet::SizeType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_Iterator~fc45c5c50b.html">HashSet::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_ConstIterator~542f7a1d0c.html">HashSet::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/HashSet_SelfType~07a152e419.html">HashSet::SelfType</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/HashSet_HashSet~94735ef7c7.html">HashSet::HashSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_HashSet~628cf6bbf7.html">HashSet::HashSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_HashSet~a8b758ef65.html">HashSet::HashSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Begin~400e5795ca.html">HashSet::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Begin~fe75a0ec02.html">HashSet::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_CBegin~6c41586649.html">HashSet::CBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_End~4ffd8eadab.html">HashSet::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_End~f7e6bce095.html">HashSet::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_CEnd~ba6d6eaa2e.html">HashSet::CEnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_IsEmpty~be81c70993.html">HashSet::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Count~71242f1856.html">HashSet::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Capacity~c6cc663475.html">HashSet::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_LoadFactor~c6b2f1ab74.html">HashSet::LoadFactor</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Reserve~bf97b3d222.html">HashSet::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Insert~e1cd7e13c4.html">HashSet::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Insert~2cd7edb62b.html">HashSet::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Add~d7e52acbd9.html">HashSet::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Add~cbe0df5de8.html">HashSet::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Remove~88d86eb3cb.html">HashSet::Remove</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Emplace~f1d5aebe76.html">HashSet::Emplace</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Erase~cc10abdcf3.html">HashSet::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Erase~c6b8777eb8.html">HashSet::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Clear~0fc44cd39c.html">HashSet::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Swap~b64bc7561e.html">HashSet::Swap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Find~3f446d99d3.html">HashSet::Find</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Find~721e08a2c3.html">HashSet::Find</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Contains~c1a87f9e59.html">HashSet::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_Contains~3732f7deed.html">HashSet::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_operator~db01f0c38d.html">HashSet::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_operator~3bb66ec52e.html">HashSet::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashSet_UnionWith~c5f3220fe5.html">HashSet::UnionWith</a> <span class="badge">方法</span></li><li class="muted">… 另有 9 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

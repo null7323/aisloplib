@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoryStream::MemoryStream（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MemoryStream::MemoryStream</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Stream.h</code> · 第 552 行 · 命名空间 <code>ASL::IO</code></p>
+<h2>签名</h2>
+<pre><code>MemoryStream(const void* data, SizeType length, bool allowWrite, bool exposeBuffer) : MemoryStream(Collections::Span&lt;const Byte&gt;( static_cast&lt;const Byte*&gt;(data), length), allowWrite, exposeBuffer)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用一段数据初始化，并指定写入权限与内部缓冲可见性。</p><h3>补充说明</h3><p>转发到视图重载，数据同样被拷贝一份，不与调用方共享存储。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MemoryStream</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const void*</code></td><td>初始字节指针； 大于 0 时不可为 nullptr。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>初始字节数。</td></tr><tr><td><code>allowWrite</code></td><td><code>bool</code></td><td>是否允许写入；false 时 <code>Write</code> / <code>SetLength</code> 会抛异常。</td></tr><tr><td><code>exposeBuffer</code></td><td><code>bool</code></td><td>是否允许 <code>GetBuffer</code> / <code>TryGetBuffer</code> 暴露内部缓冲。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Stream.h&quot;
+
+ASL::IO::MemoryStream instance(nullptr, 1, true, true);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/alias/MemoryStream_Stream-ReadExactly~106865b7ee.html">MemoryStream::Stream::ReadExactly</a> <span class="badge">别名</span></li><li><a href="../../IO/alias/MemoryStream_Stream-Seek~61b50e48f0.html">MemoryStream::Stream::Seek</a> <span class="badge">别名</span></li><li><a href="../../IO/method/MemoryStream_MemoryStream~31ac319017.html">MemoryStream::MemoryStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_MemoryStream~8dd08d7ca9.html">MemoryStream::MemoryStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_MemoryStream~ff73ba5a3b.html">MemoryStream::MemoryStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_MemoryStream~43171c3aa8.html">MemoryStream::MemoryStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_MemoryStream~0c1ebf06ae.html">MemoryStream::MemoryStream</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_CanRead~921f655337.html">MemoryStream::CanRead</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_CanWrite~c883f521ca.html">MemoryStream::CanWrite</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_CanSeek~7cc98afb5c.html">MemoryStream::CanSeek</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Position~87f0bec2f0.html">MemoryStream::Position</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_SetPosition~8a07d4f864.html">MemoryStream::SetPosition</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Length~98f55dcfaa.html">MemoryStream::Length</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Read~a798d01669.html">MemoryStream::Read</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Write~faa6a791ac.html">MemoryStream::Write</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Flush~10274350ee.html">MemoryStream::Flush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Seek~77934a2709.html">MemoryStream::Seek</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_GetBuffer~b405e5198b.html">MemoryStream::GetBuffer</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_GetBuffer~4b39497630.html">MemoryStream::GetBuffer</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_AsSpan~7908ecb430.html">MemoryStream::AsSpan</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_ToArray~d759118067.html">MemoryStream::ToArray</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_SetLength~bc5f595f3d.html">MemoryStream::SetLength</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Clear~9288d2a3d6.html">MemoryStream::Clear</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Capacity~aa53204b1c.html">MemoryStream::Capacity</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_SetCapacity~5375d7cdfe.html">MemoryStream::SetCapacity</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_TryGetBuffer~6a950fb902.html">MemoryStream::TryGetBuffer</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_WriteTo~dabf4e8381.html">MemoryStream::WriteTo</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_IsOpen~72861b9824.html">MemoryStream::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../IO/method/MemoryStream_Close~f958541053.html">MemoryStream::Close</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

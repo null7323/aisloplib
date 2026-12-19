@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContentNegotiation::TrySelect（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ContentNegotiation::TrySelect</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/ContentNegotiation.h</code> · 第 306 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>static bool TrySelect( const String&amp; header, const Collections::List&lt;String&gt;&amp; offers, String&amp; selected, NegotiationKind kind = NegotiationKind::MediaType)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>从服务器候选中选出最合适的一个。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TrySelect(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>header</code></td><td><code>const String&amp;</code></td><td>请求头部值（可为空）。</td></tr><tr><td><code>offers</code></td><td><code>const Collections::List&lt;String&gt;&amp;</code></td><td>服务器支持的候选（按服务器优先级排列）。</td></tr><tr><td><code>selected</code></td><td><code>String&amp;</code></td><td>输出：选中的候选原文。</td></tr><tr><td><code>kind</code></td><td><code>NegotiationKind</code></td><td>协商类别。（默认 <code>NegotiationKind::MediaType</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在可接受候选时 true；否则应回 406 Not Acceptable。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/ContentNegotiation.h&quot;
+
+ASL::String selected{};
+ASL::Net::Http::ContentNegotiation::TrySelect(ASL::String(&quot;value&quot;), ASL::String(&quot;value&quot;), selected);</code></pre>
+<h2>预期结果</h2>
+<p>存在可接受候选时 true；否则应回 406 Not Acceptable。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/ContentNegotiation_Parse~401a0f195e.html">ContentNegotiation::Parse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ContentNegotiation_QualityOf~232a008a46.html">ContentNegotiation::QualityOf</a> <span class="badge">方法</span></li><li><a href="../../Net/method/ContentNegotiation_TrySelect~eda7f8496f.html">ContentNegotiation::TrySelect</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

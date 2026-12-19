@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaturalSort::Key（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NaturalSort::Key</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/NaturalSort.h</code> · 第 194 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static String Key(StringView value, [[maybe_unused]] UInt32 digitWidth = 20, const NaturalSortOptions&amp; options = {})</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>生成与 <code>Compare</code> 同序的二进制键，用于索引和反复比较。</p><h3>补充说明</h3><p>数字段使用 &#x27;0&#x27; 作标签，后跟有效位数、有效数字、反序编码的前导零数。 长度字段是自定界的，支持 SizeType 的完整范围。不要与旧版本生成的键混排； 若持久化，应重新生成并使用二进制排序规则。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Key(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>StringView</code></td><td>源字符串，可以包含 NUL。</td></tr><tr><td><code>digitWidth</code></td><td><code>[[maybe_unused]] UInt32</code></td><td>保留旧调用的参数；变长编码不再使用固定宽度。（默认 <code>20</code>）</td></tr><tr><td><code>options</code></td><td><code>const NaturalSortOptions&amp;</code></td><td>与比较时一致的大小写及数字识别选项。（默认 <code>{}</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：按无符号字节比较的键；可能含 NUL 和非 UTF-8 字节。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/NaturalSort.h&quot;
+
+ASL::Text::NaturalSort::Key(ASL::StringView(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>按无符号字节比较的键；可能含 NUL 和非 UTF-8 字节。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/method/NaturalSort_NaturalSort~7c74cb41cc.html">NaturalSort::NaturalSort</a> <span class="badge">方法</span></li><li><a href="../../Text/method/NaturalSort_Compare~302ef6e0ed.html">NaturalSort::Compare</a> <span class="badge">方法</span></li><li><a href="../../Text/method/NaturalSort_Less~93c8a6cf64.html">NaturalSort::Less</a> <span class="badge">方法</span></li><li><a href="../../Text/method/NaturalSort_Sort~5d7098fa0b.html">NaturalSort::Sort</a> <span class="badge">方法</span></li><li><a href="../../Text/method/NaturalSort_SortByKey~5fd75fb764.html">NaturalSort::SortByKey</a> <span class="badge">方法</span></li><li><a href="../../Text/method/NaturalSort_Key~1aae50b643.html">NaturalSort::Key</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

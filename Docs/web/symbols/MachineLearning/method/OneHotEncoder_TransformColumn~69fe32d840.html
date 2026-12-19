@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneHotEncoder::TransformColumn（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-MachineLearning.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-MachineLearning.html">MachineLearning</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>OneHotEncoder::TransformColumn</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/MachineLearning/Transforms.h</code> · 第 303 行 · 命名空间 <code>ASL::MachineLearning</code></p>
+<h2>签名</h2>
+<pre><code>MlDataView TransformColumn(const MlDataView&amp; data, SizeType column) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把表中某一列展开成若干 one-hot 列。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>OneHotEncoder</code> 实例。 返回类型：<code>MlDataView</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const MlDataView&amp;</code></td><td>数据表。</td></tr><tr><td><code>column</code></td><td><code>SizeType</code></td><td>要展开的列下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>MlDataView</code></li>
+<li><strong>返回说明</strong>：新表（其它列原样保留）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/MachineLearning/Transforms.h&quot;
+
+using ExampleType = ASL::MachineLearning::OneHotEncoder;
+ExampleType instance{};
+instance.TransformColumn({}, 1);</code></pre>
+<h2>预期结果</h2>
+<p>新表（其它列原样保留）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../MachineLearning/method/OneHotEncoder_Fit~f31fbfa1a8.html">OneHotEncoder::Fit</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/OneHotEncoder_CategoryCount~ef2d490157.html">OneHotEncoder::CategoryCount</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/OneHotEncoder_Encode~eaf3a98765.html">OneHotEncoder::Encode</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/OneHotEncoder_TransformColumn~69fe32d840.html">OneHotEncoder::TransformColumn</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

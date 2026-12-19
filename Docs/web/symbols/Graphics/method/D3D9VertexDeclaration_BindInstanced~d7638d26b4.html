@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D9VertexDeclaration::BindInstanced（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D9VertexDeclaration::BindInstanced</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D9/D3D9Advanced.h</code> · 第 430 行 · 命名空间 <code>ASL::Graphics::Direct3D9</code></p>
+<h2>签名</h2>
+<pre><code>bool BindInstanced(IDirect3DDevice9* device, UInt32 instanceCount) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>绑定声明并设置实例化绘制的实例数。</p><h3>补充说明</h3><p>实例化绘制要求&quot;索引数据流&quot;（通常是流 0）带 <code>D3DSTREAMSOURCE_INDEXEDDATA | instanceCount</code>，其余实例化流带 <code>D3DSTREAMSOURCE_INSTANCEDATA | freq</code>。<code>instanceCount</code> 只占 低 30 位，超出部分会被 D3D9 忽略，这里先按 0x3FFFFFFF 截断。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D9VertexDeclaration</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>device</code></td><td><code>IDirect3DDevice9*</code></td><td>设备。</td></tr><tr><td><code>instanceCount</code></td><td><code>UInt32</code></td><td>实例数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：绑定成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D9/D3D9Advanced.h&quot;
+
+using ExampleType = ASL::Graphics::Direct3D9::D3D9VertexDeclaration;
+ExampleType instance{};
+instance.BindInstanced(nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>绑定成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D9VertexDeclaration_Build~310ed41b83.html">D3D9VertexDeclaration::Build</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9VertexDeclaration_Stride~9f441f951a.html">D3D9VertexDeclaration::Stride</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9VertexDeclaration_Raw~a73fd9049e.html">D3D9VertexDeclaration::Raw</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9VertexDeclaration_IsValid~5d23c527a5.html">D3D9VertexDeclaration::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9VertexDeclaration_Reset~a59730cfb5.html">D3D9VertexDeclaration::Reset</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9VertexDeclaration_Bind~5ee9736aaf.html">D3D9VertexDeclaration::Bind</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D9VertexDeclaration_BindInstanced~d7638d26b4.html">D3D9VertexDeclaration::BindInstanced</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

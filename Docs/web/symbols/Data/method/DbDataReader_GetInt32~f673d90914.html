@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DbDataReader::GetInt32（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DbDataReader::GetInt32</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/Common/DbCommon.h</code> · 第 391 行 · 命名空间 <code>ASL::Data::Common</code></p>
+<h2>签名</h2>
+<pre><code>Int32 GetInt32(SizeType ordinal) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按 32 位有符号整数读取列值。</p><h3>补充说明</h3><p>走 <code>AsInt32</code>，会做范围检查：超出 <code>Int32</code> 范围抛 <code>OverflowException</code>，文本无法解析抛 <code>FormatException</code>。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DbDataReader</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>ordinal</code></td><td><code>SizeType</code></td><td>列序数，从 0 开始。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：转换后的 <code>Int32</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/Common/DbCommon.h&quot;
+
+using ExampleType = ASL::Data::Common::DbDataReader;
+ExampleType instance{};
+instance.GetInt32(1);</code></pre>
+<h2>预期结果</h2>
+<p>转换后的 <code>Int32</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/DbDataReader_DbDataReader~f75c6e91b0.html">DbDataReader::DbDataReader</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_-DbDataReader~e75f2a96f4.html">DbDataReader::~DbDataReader</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_DbDataReader~3cd2976597.html">DbDataReader::DbDataReader</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_operator~dc0720e939.html">DbDataReader::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_Read~c6257f5331.html">DbDataReader::Read</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_FieldCount~847aea1d11.html">DbDataReader::FieldCount</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetName~a75f5ef6d5.html">DbDataReader::GetName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetValue~c3be6ccc73.html">DbDataReader::GetValue</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_IsDBNull~abffb81310.html">DbDataReader::IsDBNull</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_Close~b5e9b34e3e.html">DbDataReader::Close</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_NextResult~dcdac1c9ea.html">DbDataReader::NextResult</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetOrdinal~456288415d.html">DbDataReader::GetOrdinal</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_HasRows~2ccf254476.html">DbDataReader::HasRows</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_Depth~21b3ae026a.html">DbDataReader::Depth</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_RecordsAffected~6d2e047948.html">DbDataReader::RecordsAffected</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_IsClosed~64e3000be1.html">DbDataReader::IsClosed</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetBoolean~62b265ec80.html">DbDataReader::GetBoolean</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetByte~029ef9d7d2.html">DbDataReader::GetByte</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetInt16~671f12f58a.html">DbDataReader::GetInt16</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetInt32~f673d90914.html">DbDataReader::GetInt32</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetInt64~8fff5ec68f.html">DbDataReader::GetInt64</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetFloat~61c06a71f4.html">DbDataReader::GetFloat</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetDouble~52084eda43.html">DbDataReader::GetDouble</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetString~ab8c78fe74.html">DbDataReader::GetString</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DbDataReader_GetDateTime~077e38c393.html">DbDataReader::GetDateTime</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

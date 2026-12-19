@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadrature::GaussHermite（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Quadrature::GaussHermite</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Quadrature.h</code> · 第 321 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static QuadratureResult GaussHermite(TFunction&amp;&amp; function, SizeType nodes)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>带权 Gauss-Hermite 求积：计算 ∫_-inf^inf e^-(x^2) f(x) dx。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::GaussHermite(...)</code> 直接调用，无需实例。 返回类型：<code>QuadratureResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>function</code></td><td><code>TFunction&amp;&amp;</code></td><td>被积函数 f(x)，只需在整条实轴上有定义。</td></tr><tr><td><code>nodes</code></td><td><code>SizeType</code></td><td>节点个数，只支持 2、3、4、5、8、10、16、20、32。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>QuadratureResult</code></li>
+<li><strong>返回说明</strong>：阶数受支持时返回积分值、真实求值次数（等于节点个数），Converged 为 true； 否则返回全零失败结果。EstimatedError 恒为 0。</li>
+<li><code>TFunction</code>：被积函数类型，须能以 Float64 调用并返回可转换为 Float64 的值。</li></ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Quadrature.h&quot;
+
+// 准备 function（类型 TFunction&amp;&amp;）
+ASL::Mathematics::Quadrature::GaussHermite(function, 1);</code></pre>
+<h2>预期结果</h2>
+<p>阶数受支持时返回积分值、真实求值次数（等于节点个数），Converged 为 true； 否则返回全零失败结果。EstimatedError 恒为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/Quadrature_IsSupportedOrder~948502bdb1.html">Quadrature::IsSupportedOrder</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_TryGetRule~8d4a10d73b.html">Quadrature::TryGetRule</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GetGaussKronrodRule~0750d310f5.html">Quadrature::GetGaussKronrodRule</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GetGaussRuleOfKronrod~7207409c45.html">Quadrature::GetGaussRuleOfKronrod</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Trapezoidal~5f6a281d56.html">Quadrature::Trapezoidal</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Trapezoidal~a046433ef3.html">Quadrature::Trapezoidal</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Simpson~d3f127f405.html">Quadrature::Simpson</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Simpson~c922223ff9.html">Quadrature::Simpson</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussLegendre~82fc1bf121.html">Quadrature::GaussLegendre</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussLegendre~fab11a4f8f.html">Quadrature::GaussLegendre</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussLaguerre~e52edac580.html">Quadrature::GaussLaguerre</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussLaguerre~d190d4e6e6.html">Quadrature::GaussLaguerre</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussHermite~bfe868783c.html">Quadrature::GaussHermite</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussHermite~2a06aeb1eb.html">Quadrature::GaussHermite</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussKronrod~545542d4b5.html">Quadrature::GaussKronrod</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_GaussKronrod~37ab872421.html">Quadrature::GaussKronrod</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Adaptive~31b7bf4487.html">Quadrature::Adaptive</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Adaptive~3c38ff3c7c.html">Quadrature::Adaptive</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Romberg~65a754b983.html">Quadrature::Romberg</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_Romberg~66022fe115.html">Quadrature::Romberg</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_TanhSinh~53cf18a206.html">Quadrature::TanhSinh</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_TanhSinh~3c6149ff93.html">Quadrature::TanhSinh</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_DoubleExponential~1988b43577.html">Quadrature::DoubleExponential</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Quadrature_DoubleExponential~4e6bd61fd0.html">Quadrature::DoubleExponential</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

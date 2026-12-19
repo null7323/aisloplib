@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArenaAllocator::IsAlwaysEqual（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Memory.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Memory.html">Memory</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>ArenaAllocator::IsAlwaysEqual</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Memory/Allocator.h</code> · 第 1215 行 · 命名空间 <code>ASL::Memory</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr bool IsAlwaysEqual = false</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>保存 <code>IsAlwaysEqual</code> 的状态；类型与取值范围见声明。</p><h3>要点</h3><p>字段类型：<code>bool IsAlwaysEqual = false</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Memory/Allocator.h&quot;
+
+using ExampleType = ASL::Memory::ArenaAllocator;
+ExampleType value{};
+auto field = value.IsAlwaysEqual;  // 字段类型：bool IsAlwaysEqual = false</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Memory/alias/ArenaAllocator_ValueType~51f05f4ae7.html">ArenaAllocator::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Memory/type/ArenaAllocator_Rebind~58ff9814df.html">ArenaAllocator::Rebind</a> <span class="badge">类型</span></li><li><a href="../../Memory/field/ArenaAllocator_PropagateOnCopyAssignment~4d39d3b948.html">ArenaAllocator::PropagateOnCopyAssignment</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/ArenaAllocator_PropagateOnMoveAssignment~e4c9832c68.html">ArenaAllocator::PropagateOnMoveAssignment</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/ArenaAllocator_PropagateOnSwap~54a8c740ca.html">ArenaAllocator::PropagateOnSwap</a> <span class="badge">字段</span></li><li><a href="../../Memory/field/ArenaAllocator_IsAlwaysEqual~917720184f.html">ArenaAllocator::IsAlwaysEqual</a> <span class="badge">字段</span></li><li><a href="../../Memory/method/ArenaAllocator_ArenaAllocator~925e2bca39.html">ArenaAllocator::ArenaAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_ArenaAllocator~535c3ee707.html">ArenaAllocator::ArenaAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_ArenaAllocator~afd9d4af1f.html">ArenaAllocator::ArenaAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_operator~68ce8e2e17.html">ArenaAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_operator~cc31bc25ce.html">ArenaAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_-ArenaAllocator~38d80ecc26.html">ArenaAllocator::~ArenaAllocator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_Allocate~efcf6822d7.html">ArenaAllocator::Allocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_Deallocate~2e0ef85578.html">ArenaAllocator::Deallocate</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_Construct~8e203bed05.html">ArenaAllocator::Construct</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_Destroy~7b084ecb43.html">ArenaAllocator::Destroy</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_MaxSize~b05ccf455f.html">ArenaAllocator::MaxSize</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_Clear~96e3a81264.html">ArenaAllocator::Clear</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_UsedBytes~57b87a8fb3.html">ArenaAllocator::UsedBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_ReservedBytes~5d3240c64f.html">ArenaAllocator::ReservedBytes</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_ChunkCount~9532eb782a.html">ArenaAllocator::ChunkCount</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_operator~b8119c0ab4.html">ArenaAllocator::operator</a> <span class="badge">方法</span></li><li><a href="../../Memory/method/ArenaAllocator_operator~f3d26be006.html">ArenaAllocator::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

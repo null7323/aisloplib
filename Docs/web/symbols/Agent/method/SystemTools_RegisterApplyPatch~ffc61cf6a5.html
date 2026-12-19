@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SystemTools::RegisterApplyPatch（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Agent.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Agent.html">Agent</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SystemTools::RegisterApplyPatch</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Agent/SystemTools.h</code> · 第 304 行 · 命名空间 <code>ASL::Agent</code></p>
+<h2>签名</h2>
+<pre><code>static bool RegisterApplyPatch(ToolRegistry&amp; registry, const ToolSandbox&amp; sandbox)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>注册 &quot;apply_patch&quot;：对文件做精确匹配的查找替换（文本补丁）。</p><h3>补充说明</h3><p>参数：path(string)、old_text(string)、new_text(string)、 replace_all(boolean，默认 false)。 先判 AllowFileWrite，再 ResolvePath；任一失败返回 &quot;error: path not allowed&quot;。 文件不存在返回 &quot;error: cannot open&quot;；文件超过 sandbox.MaxReadBytes 返回 &quot;error: file too large&quot;——补丁必须整文件读入后整体替换，不能像 read_file 那样截断（截断会把未读入的尾部一起丢掉），因此超限一律 fail-closed。old_text 为空串返回 &quot;error: empty old_text&quot;。 统计非重叠出现次数：0 次返回 &quot;error: old_text not found&quot;；多于 1 次 且未开 replace_all 返回 &quot;error: ambiguous match (N occurrences)&quot;—— 宁可拒绝也不替调用方猜要改哪一处，要求显式确认后才批量替换。 成功返回 &quot;ok: replaced N occurrence(s)&quot;，整体截断重写（与 write_file 相同的 ofstream 路径，不创建父目录）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::RegisterApplyPatch(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>registry</code></td><td><code>ToolRegistry&amp;</code></td><td>目标注册表。</td></tr><tr><td><code>sandbox</code></td><td><code>const ToolSandbox&amp;</code></td><td>安全策略；按值快照进处理器。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Agent/SystemTools.h&quot;
+
+ASL::ToolRegistry registry{};
+ASL::Agent::SystemTools::RegisterApplyPatch(registry, {});</code></pre>
+<h2>预期结果</h2>
+<p>注册成功返回 true；同名工具已存在返回 false（不覆盖原处理器）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Agent/method/SystemTools_SetWorkingDirectory~33760b7d5a.html">SystemTools::SetWorkingDirectory</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/SystemTools_RegisterGrep~5407e3a5c5.html">SystemTools::RegisterGrep</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/SystemTools_RegisterReadFile~f84eaff209.html">SystemTools::RegisterReadFile</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/SystemTools_RegisterWriteFile~7fef32fb02.html">SystemTools::RegisterWriteFile</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/SystemTools_RegisterListDirectory~b76c1b8c35.html">SystemTools::RegisterListDirectory</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/SystemTools_RegisterGlob~4ea6f1a276.html">SystemTools::RegisterGlob</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/SystemTools_RegisterShell~8807b91fae.html">SystemTools::RegisterShell</a> <span class="badge">方法</span></li><li><a href="../../Agent/method/SystemTools_RegisterApplyPatch~ffc61cf6a5.html">SystemTools::RegisterApplyPatch</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

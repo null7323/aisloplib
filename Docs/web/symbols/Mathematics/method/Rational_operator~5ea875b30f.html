@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rational::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Rational::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Rational.h</code> · 第 330 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>bool operator&lt;=(const Rational&amp; other) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>operator</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>Rational</code> 对象调用。 返回类型：<code>bool operator&lt;=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const Rational&amp;</code></td><td>参与比较或合并的另一个对象。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool operator&lt;=</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Rational.h&quot;
+
+using ExampleType = ASL::Mathematics::Rational;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/alias/Rational_ValueType~18c382b3b4.html">Rational::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/Rational_UnsignedType~6258af7746.html">Rational::UnsignedType</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/method/Rational_Rational~c698d4408f.html">Rational::Rational</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Create~19ea85cc69.html">Rational::Create</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Numerator~ae28b2653b.html">Rational::Numerator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Denominator~01b45a6cc5.html">Rational::Denominator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_IsZero~ee3fc871c2.html">Rational::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_IsInteger~7bcae5403f.html">Rational::IsInteger</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Sign~6575b6e987.html">Rational::Sign</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_ToDouble~8ab828663b.html">Rational::ToDouble</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Abs~8539c5e15f.html">Rational::Abs</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Reciprocal~0237a7fb4b.html">Rational::Reciprocal</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Floor~3d9b51ef46.html">Rational::Floor</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Ceiling~9cccef8530.html">Rational::Ceiling</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_Truncate~dc0a6ffc39.html">Rational::Truncate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_ToString~c954d51132.html">Rational::ToString</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~1530be9072.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~6353674788.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~c2d020b6d2.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~bb72ccec2d.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~55728cc3e6.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~6569cac8f2.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~9bc97653cd.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~2b65ceb0b6.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~d7104999aa.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~24d29258eb.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~c5a7e24b5c.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~04e887a81c.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_CompareTo~874c98e615.html">Rational::CompareTo</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~11270e18f6.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~20460176cc.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~5ea875b30f.html">Rational::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Rational_operator~c25b562822.html">Rational::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

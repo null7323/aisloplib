@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavigationView::PaneOpenChangedToken（别名）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">别名</span></nav>
+<h1><code>NavigationView::PaneOpenChangedToken</code> <span class="badge">别名</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWpfEssentials.h</code> · 第 429 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>using PaneOpenChangedToken = DelegateList&lt;void(NavigationView&amp;)&gt;::Token</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>开合变化令牌。</p><h3>要点</h3><p>别名声明：<code>using PaneOpenChangedToken = DelegateList&lt;void(NavigationView&amp;)&gt;::Token</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>arg1</code></td><td><code>NavigationView&amp;</code></td><td>参数 arg1 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWpfEssentials.h&quot;
+
+using ExampleType = ASL::Gui::PaneOpenChangedToken;</code></pre>
+<h2>预期结果</h2>
+<p>ExampleType 成为签名中目标类型的同义别名，可用于变量声明与模板实参。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/NavigationView_GetTypeName~6071133313.html">NavigationView::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_IsFocusable~7517462ec5.html">NavigationView::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_OnKeyPressed~a9076cd321.html">NavigationView::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/alias/NavigationView_SelectionChangedToken~8b677d3025.html">NavigationView::SelectionChangedToken</a> <span class="badge">别名</span></li><li><a href="../../Gui/type/NavigationView_Item~6725bcc167.html">NavigationView::Item</a> <span class="badge">类型</span></li><li><a href="../../Gui/field/NavigationView_PaneLength~6cec0261ac.html">NavigationView::PaneLength</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NavigationView_CollapsedPaneLength~ba0d01f21a.html">NavigationView::CollapsedPaneLength</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NavigationView_IsPaneOpen~5a108395e3.html">NavigationView::IsPaneOpen</a> <span class="badge">字段</span></li><li><a href="../../Gui/alias/NavigationView_PaneOpenChangedToken~605f6d9063.html">NavigationView::PaneOpenChangedToken</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/NavigationView_void~ac3699e851.html">NavigationView::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/NavigationView_ItemHeight~ccee85c0a7.html">NavigationView::ItemHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NavigationView_SelectedIndex~054f9cf122.html">NavigationView::SelectedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/NavigationView_FromArgb~b64590ae8c.html">NavigationView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_FromArgb~531cad4282.html">NavigationView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_FromArgb~02ae0edaa6.html">NavigationView::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_void~680cf8f924.html">NavigationView::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_AddItem~a30eae0d1e.html">NavigationView::AddItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_AddHeader~9ccaeb7c11.html">NavigationView::AddHeader</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_SetFooter~ed84afd0cb.html">NavigationView::SetFooter</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_Footer~19d531ce9a.html">NavigationView::Footer</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_EffectivePaneLength~8886c4fce7.html">NavigationView::EffectivePaneLength</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_SetIsPaneOpen~d6aafc8e66.html">NavigationView::SetIsPaneOpen</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_TogglePane~d6891d864f.html">NavigationView::TogglePane</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_ItemCount~b281ea2abe.html">NavigationView::ItemCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_ItemAt~651e12510c.html">NavigationView::ItemAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_CurrentPage~2f3c5703b0.html">NavigationView::CurrentPage</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_SetSelectedIndex~04d4d27133.html">NavigationView::SetSelectedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_PaneRect~80ae8eeb02.html">NavigationView::PaneRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_MeasureOverride~7e8e1d7a47.html">NavigationView::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_ArrangeOverride~15ee0129b7.html">NavigationView::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_ItemRect~916d7d325b.html">NavigationView::ItemRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_RenderSelfAndChildren~94f359550a.html">NavigationView::RenderSelfAndChildren</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_OnMousePressed~4242dc3f92.html">NavigationView::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_HitTest~23e9fa141b.html">NavigationView::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_ApplyThemeSurface~2fb30bf324.html">NavigationView::ApplyThemeSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_ApplyThemeAccent~d2622214b1.html">NavigationView::ApplyThemeAccent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NavigationView_ApplyThemeForeground~65ef8f03f8.html">NavigationView::ApplyThemeForeground</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

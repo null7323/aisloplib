@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GaussianProcess::LogMarginalLikelihoodCurve（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GaussianProcess::LogMarginalLikelihoodCurve</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Kriging.h</code> · 第 1436 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>Collections::List&lt;HyperparameterPoint&gt; LogMarginalLikelihoodCurve( Int32 pointCount, Float64 minimumRange, Float64 maximumRange, Float64 jitter) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>沿变程方向的对数边际似然曲线：在 [minimumRange, maximumRange] 上按对数等距 取 pointCount 个候选 Range，其余参数（Nugget、Sill、signalVariance）沿用 SetKernel 的值，逐点计算 log p(y | θ) = -½·(n·log 2π + log|K| + yᵀK⁻¹y)。</p><h3>补充说明</h3><p>这是「超参数搜索」的入口：曲线最高点对应的 Range 就是最大边际似然估计。 signalVariance 固定在 SetKernel 给的值上（这样才能在同一个尺度上比较不同 Range 的似然）；若想同时搜索 σ²，请对若干个 σ² 重复调用再比较。每个候选点 都要做一次 O(n³) 的 LU，因此总代价是 pointCount·O(n³)。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GaussianProcess</code> 实例。 返回类型：<code>Collections::List&lt;HyperparameterPoint&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>pointCount</code></td><td><code>Int32</code></td><td>候选点个数，小于 2 按 2 处理。</td></tr><tr><td><code>minimumRange</code></td><td><code>Float64</code></td><td>最小候选变程，必须 &gt; 0。</td></tr><tr><td><code>maximumRange</code></td><td><code>Float64</code></td><td>最大候选变程，必须 &gt; minimumRange。</td></tr><tr><td><code>jitter</code></td><td><code>Float64</code></td><td>同 Build 的抖动量；非正或非有限按 0 处理。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;HyperparameterPoint&gt;</code></li>
+<li><strong>返回说明</strong>：按 Range 升序排列的曲线；参数非法时返回空表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Kriging.h&quot;
+
+using ExampleType = ASL::Mathematics::GaussianProcess;
+ExampleType instance{};
+instance.LogMarginalLikelihoodCurve(1, 1.0, 1.0, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>按 Range 升序排列的曲线；参数非法时返回空表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/field/GaussianProcess_RecommendedRelativeJitter~e9e536af6d.html">GaussianProcess::RecommendedRelativeJitter</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/GaussianProcess_GaussianRelativeJitter~4037f1867c.html">GaussianProcess::GaussianRelativeJitter</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/type/GaussianProcess_GpPrediction~3538ddb16d.html">GaussianProcess::GpPrediction</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/GaussianProcess_HyperparameterPoint~300106aa38.html">GaussianProcess::HyperparameterPoint</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/GaussianProcess_GaussianProcess~937fae9d44.html">GaussianProcess::GaussianProcess</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_SetTrainingData~8f82ab1df4.html">GaussianProcess::SetTrainingData</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_SetKernel~34a4411d88.html">GaussianProcess::SetKernel</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_Build~a26669f087.html">GaussianProcess::Build</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_Predict~0e8c1bbd35.html">GaussianProcess::Predict</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_LogMarginalLikelihoodCurve~cc44fe9f0d.html">GaussianProcess::LogMarginalLikelihoodCurve</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_TrainingCount~d70bf61c84.html">GaussianProcess::TrainingCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_IsBuilt~58f06b2ab8.html">GaussianProcess::IsBuilt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_LastError~a7bb0063c6.html">GaussianProcess::LastError</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

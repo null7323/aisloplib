@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PngFile::Save（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Imaging.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Imaging.html">Imaging</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PngFile::Save</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Imaging/PngCodec.h</code> · 第 1887 行 · 命名空间 <code>ASL::Imaging</code></p>
+<h2>签名</h2>
+<pre><code>static bool Save(const String&amp; path, const UInt8* rgba, UInt32 width, UInt32 height, Int32 compressionLevel, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把 RGBA8 编码并写入文件（覆盖已存在的内容）。</p><h3>补充说明</h3><p>先完整编码到内存再写文件：这样写失败时不会留下半截 PNG（那比完全不写 更糟，因为下游会把它当成&quot;文件损坏&quot;）。需要原子写请叠加 IO::AtomicFile。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Save(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>path</code></td><td><code>const String&amp;</code></td><td>目标路径（UTF-8），目录必须已存在。</td></tr><tr><td><code>rgba</code></td><td><code>const UInt8*</code></td><td>输入像素，长度必须为 width*height*4。</td></tr><tr><td><code>width</code></td><td><code>UInt32</code></td><td>宽（像素数），为 0 时编码阶段直接失败。</td></tr><tr><td><code>height</code></td><td><code>UInt32</code></td><td>高（像素数），为 0 时编码阶段直接失败。</td></tr><tr><td><code>compressionLevel</code></td><td><code>Int32</code></td><td>zlib 压缩等级 0..9，超出按端点夹取。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>失败原因；成功时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：编码成功且全部字节落盘时返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Imaging/PngCodec.h&quot;
+
+ASL::String error{};
+ASL::Imaging::PngFile::Save(ASL::String(&quot;value&quot;), 1, 1, 1, 1, error);</code></pre>
+<h2>预期结果</h2>
+<p>编码成功且全部字节落盘时返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Imaging/method/PngFile_PngFile~618cff6d07.html">PngFile::PngFile</a> <span class="badge">方法</span></li><li><a href="../../Imaging/method/PngFile_Load~a516768034.html">PngFile::Load</a> <span class="badge">方法</span></li><li><a href="../../Imaging/method/PngFile_Save~9f4632d9ad.html">PngFile::Save</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

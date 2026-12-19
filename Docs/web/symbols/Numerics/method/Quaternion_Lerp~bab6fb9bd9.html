@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaternion::Lerp（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Quaternion::Lerp</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/Geometry.h</code> · 第 764 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>static Quaternion Lerp(const Quaternion&amp; a, const Quaternion&amp; b, float amount) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对两个四元数逐分量线性插值后再归一化（nlerp）。比 Slerp 更快，但中间角度变化非匀速；适用于对精度要求不高或需要高频调用的场景。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Lerp(...)</code> 直接调用，无需实例。 返回类型：<code>Quaternion</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>a</code></td><td><code>const Quaternion&amp;</code></td><td>插值起点旋转。</td></tr><tr><td><code>b</code></td><td><code>const Quaternion&amp;</code></td><td>插值终点旋转。</td></tr><tr><td><code>amount</code></td><td><code>float</code></td><td>插值权重，通常在 [0, 1] 内。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Quaternion</code></li>
+<li><strong>返回说明</strong>：插值并归一化后的单位四元数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/Geometry.h&quot;
+
+ASL::Numerics::Quaternion::Lerp({}, {}, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>插值并归一化后的单位四元数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/field/Quaternion_X~0184082a69.html">Quaternion::X</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Quaternion_Y~4c5e26925f.html">Quaternion::Y</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Quaternion_Z~e3b52abb67.html">Quaternion::Z</a> <span class="badge">字段</span></li><li><a href="../../Numerics/field/Quaternion_W~ca9b5f0517.html">Quaternion::W</a> <span class="badge">字段</span></li><li><a href="../../Numerics/method/Quaternion_Quaternion~face649f25.html">Quaternion::Quaternion</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Quaternion~f910a3b1fc.html">Quaternion::Quaternion</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Quaternion~e874c3bbe0.html">Quaternion::Quaternion</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Identity~11de9b441c.html">Quaternion::Identity</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_LengthSquared~e931e9fae8.html">Quaternion::LengthSquared</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Length~4d286a83bb.html">Quaternion::Length</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Normalize~7dd485b4b2.html">Quaternion::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Conjugate~c3492527f9.html">Quaternion::Conjugate</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Inverse~de0ddb9007.html">Quaternion::Inverse</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Dot~a398da7aa5.html">Quaternion::Dot</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_CreateFromAxisAngle~6a013909c6.html">Quaternion::CreateFromAxisAngle</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_CreateFromYawPitchRoll~c36b132537.html">Quaternion::CreateFromYawPitchRoll</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_CreateFromRotationMatrix~7dbafdc838.html">Quaternion::CreateFromRotationMatrix</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Multiply~26024af69d.html">Quaternion::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Concatenate~338240d1b4.html">Quaternion::Concatenate</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Lerp~bab6fb9bd9.html">Quaternion::Lerp</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_Slerp~6f7103aaa1.html">Quaternion::Slerp</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_operator~e88bae9d4c.html">Quaternion::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_operator~8165014d06.html">Quaternion::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_operator~03619f4174.html">Quaternion::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_operator~aa47f7a0a1.html">Quaternion::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_operator~571b9ce839.html">Quaternion::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_operator~c218b84755.html">Quaternion::operator</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/Quaternion_ToString~7f1f1ee0e0.html">Quaternion::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

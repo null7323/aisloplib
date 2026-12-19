@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iban::IbanInfo::CheckDigits（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Globalization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Globalization.html">Globalization</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>Iban::IbanInfo::CheckDigits</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Globalization/Iban.h</code> · 第 48 行 · 命名空间 <code>ASL::Globalization</code><a href="../../Globalization/type/Iban_IbanInfo~a003301497.html">所属类型：Iban::IbanInfo</a></p>
+<h2>签名</h2>
+<pre><code>String CheckDigits</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>两位校验位（数字字符）。</p><h3>要点</h3><p>字段类型：<code>String CheckDigits</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Globalization/Iban.h&quot;
+
+using ExampleType = ASL::Globalization::Iban::IbanInfo;
+ExampleType value{};
+auto field = value.CheckDigits;  // 字段类型：String CheckDigits</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Globalization/field/Iban-IbanInfo_CountryCode~b100d299bd.html">Iban::IbanInfo::CountryCode</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/Iban-IbanInfo_CheckDigits~816ce35d0c.html">Iban::IbanInfo::CheckDigits</a> <span class="badge">字段</span></li><li><a href="../../Globalization/field/Iban-IbanInfo_Bban~4d83f9b021.html">Iban::IbanInfo::Bban</a> <span class="badge">字段</span></li><li><a href="../../Globalization/method/Iban-IbanInfo_Format~300cd85312.html">Iban::IbanInfo::Format</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/Iban-IbanInfo_PrintFormat~45d6fc16f2.html">Iban::IbanInfo::PrintFormat</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

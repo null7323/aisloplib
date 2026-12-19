@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CuckooFilter::CuckooFilter（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CuckooFilter::CuckooFilter</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/CuckooFilter.h</code> · 第 293 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>explicit CuckooFilter(SizeType expectedItems, UInt32 fingerprintBits = 12, UInt32 bucketSize = 4, UInt32 maxKicks = 500, UInt32 seed = 0x9E3779B9u, bool exactCounting = false) : bucketSize_(bucketSize == 0 ? 1 : static_cast&lt;SizeType&gt;(bucketSize)) , fingerprintBits_(fingerprintBits == 0 ? 1 : (fin...</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按期望容量构造。</p><h3>补充说明</h3><p>桶数取不小于 “期望元素数 / (bucketSize * 目标装载率 0.75)” 的最小 2 的幂， 留足冗余以降低 kicks 失败率；expectedItems = 0 时仍保留 1 只桶， 使 Contains 在空表上安全返回 false（不会除零 / 越界）。 fingerprintBits 与 bucketSize 越界时收敛到合法区间（1..16 / 至少 1）， 其中 16 是 UInt16 槽位的硬上限。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CuckooFilter</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>expectedItems</code></td><td><code>SizeType</code></td><td>期望插入元素数。</td></tr><tr><td><code>fingerprintBits</code></td><td><code>UInt32</code></td><td>指纹位宽，通常 8..16。（默认 <code>12</code>）</td></tr><tr><td><code>bucketSize</code></td><td><code>UInt32</code></td><td>每桶槽位数，通常 4。（默认 <code>4</code>）</td></tr><tr><td><code>maxKicks</code></td><td><code>UInt32</code></td><td>单次插入最多搬迁次数。（默认 <code>500</code>）</td></tr><tr><td><code>seed</code></td><td><code>UInt32</code></td><td>确定性哈希 / 随机源种子。（默认 <code>0x9E3779B9u</code>）</td></tr><tr><td><code>exactCounting</code></td><td><code>bool</code></td><td>精确计数模式（默认关闭）：关闭时 Add 用近似 Contains 去重， 指纹相同的不同元素可能被跳过（Count 偏小）；开启时跳过去重， 每次成功 Add 都占用新槽位，Count 精确等于存活元素数。（默认 <code>false</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/CuckooFilter.h&quot;
+
+ASL::Collections::CuckooFilter instance(1, 1, 1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/method/CuckooFilter_CuckooFilter~3274fc276b.html">CuckooFilter::CuckooFilter</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_Add~dcddd5e000.html">CuckooFilter::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_Add~58e45fc914.html">CuckooFilter::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_Contains~9b8c683f90.html">CuckooFilter::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_Contains~e9db1256de.html">CuckooFilter::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_Remove~b61d4f0477.html">CuckooFilter::Remove</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_Count~b6b500dd75.html">CuckooFilter::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_BucketCount~2c88594f70.html">CuckooFilter::BucketCount</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_FalsePositiveRateEstimate~279605a38d.html">CuckooFilter::FalsePositiveRateEstimate</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/CuckooFilter_Clear~2cc9db17b1.html">CuckooFilter::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

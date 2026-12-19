@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptBatchRunner::Engine（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScriptBatchRunner::Engine</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ScriptBatchRunner.h</code> · 第 84 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>const ScriptEngine&amp; Engine() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取脚本引擎（只读）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScriptBatchRunner</code> 实例。 返回类型：<code>const ScriptEngine&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const ScriptEngine&amp;</code></li>
+<li><strong>返回说明</strong>：脚本引擎常量引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ScriptBatchRunner.h&quot;
+
+using ExampleType = ASL::Scripting::ScriptBatchRunner;
+ExampleType instance{};
+instance.Engine();</code></pre>
+<h2>预期结果</h2>
+<p>脚本引擎常量引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/type/ScriptBatchRunner_Item~87b3d1204a.html">ScriptBatchRunner::Item</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptBatchRunner_ItemResult~341e9ba59d.html">ScriptBatchRunner::ItemResult</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptBatchRunner_Options~e89758e543.html">ScriptBatchRunner::Options</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptBatchRunner_Summary~e9bede4c0c.html">ScriptBatchRunner::Summary</a> <span class="badge">类型</span></li><li><a href="../../Scripting/method/ScriptBatchRunner_Engine~db9f1cf1fc.html">ScriptBatchRunner::Engine</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBatchRunner_Engine~7ba9a4eb93.html">ScriptBatchRunner::Engine</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBatchRunner_RunItem~34080b2fbc.html">ScriptBatchRunner::RunItem</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBatchRunner_RunAll~49e93eff9f.html">ScriptBatchRunner::RunAll</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptBatchRunner_Format~d6250466b1.html">ScriptBatchRunner::Format</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

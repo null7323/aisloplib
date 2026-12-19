@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlTexture::Framebuffer（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GlTexture::Framebuffer</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/OpenGL/OpenGLBackend.h</code> · 第 1187 行 · 命名空间 <code>ASL::Graphics::OpenGL</code></p>
+<h2>签名</h2>
+<pre><code>Detail::GLuint Framebuffer() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>渲染用 FBO（非渲染目标返回 0）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GlTexture</code> 实例。 返回类型：<code>Detail::GLuint</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Detail::GLuint</code></li>
+<li><strong>返回说明</strong>：帧缓冲名。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/OpenGL/OpenGLBackend.h&quot;
+
+using ExampleType = ASL::Graphics::OpenGL::GlTexture;
+ExampleType instance{};
+instance.Framebuffer();</code></pre>
+<h2>预期结果</h2>
+<p>帧缓冲名。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/GlTexture_GlTexture~0fb48b192c.html">GlTexture::GlTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_-GlTexture~bb791af5fa.html">GlTexture::~GlTexture</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_Desc~05c20ff125.html">GlTexture::Desc</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_NativeHandle~1762e3e138.html">GlTexture::NativeHandle</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_Name~a4755a267e.html">GlTexture::Name</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_IsMultisampled~8caad9ca50.html">GlTexture::IsMultisampled</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_Framebuffer~354094f808.html">GlTexture::Framebuffer</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_IsDepth~67506daa93.html">GlTexture::IsDepth</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/GlTexture_Create~42e29deb3f.html">GlTexture::Create</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

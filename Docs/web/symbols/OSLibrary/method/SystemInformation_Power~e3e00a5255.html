@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SystemInformation::Power（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SystemInformation::Power</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/SystemInformation.h</code> · 第 833 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>static PowerStatus Power() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>查询电源状态（交流电、电池、电量与续航）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Power(...)</code> 直接调用，无需实例。 返回类型：<code>PowerStatus</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>PowerStatus</code></li>
+<li><strong>返回说明</strong>：电源状态；查询失败时字段保持默认值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/SystemInformation.h&quot;
+
+ASL::OSLibrary::Windows::SystemInformation::Power();</code></pre>
+<h2>预期结果</h2>
+<p>电源状态；查询失败时字段保持默认值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/SystemInformation_OsVersion~8486d65885.html">SystemInformation::OsVersion</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_ComputerName~793fd67a47.html">SystemInformation::ComputerName</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_DnsHostName~da17944094.html">SystemInformation::DnsHostName</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_UserName~8b152f5204.html">SystemInformation::UserName</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_UserDomain~e3316477ad.html">SystemInformation::UserDomain</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_UserProfileDirectory~682da67ccc.html">SystemInformation::UserProfileDirectory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_ProcessorCount~76d3aab7f9.html">SystemInformation::ProcessorCount</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_Architecture~9f9b0ccfb7.html">SystemInformation::Architecture</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_PageSize~d005b7011d.html">SystemInformation::PageSize</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_AllocationGranularity~5785c2996c.html">SystemInformation::AllocationGranularity</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_Memory~f9f493765d.html">SystemInformation::Memory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_TotalPhysicalMemory~d226ae2805.html">SystemInformation::TotalPhysicalMemory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_Performance~4dcadc6c85.html">SystemInformation::Performance</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_TickCount~e955706856.html">SystemInformation::TickCount</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_UptimeMilliseconds~8836300117.html">SystemInformation::UptimeMilliseconds</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_BootTimeFileTime~fac0f7bb58.html">SystemInformation::BootTimeFileTime</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_SystemDirectory~1bda7c321b.html">SystemInformation::SystemDirectory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_WindowsDirectory~854713efc6.html">SystemInformation::WindowsDirectory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_TempPath~919577df9c.html">SystemInformation::TempPath</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_Screen~1c128dfd7e.html">SystemInformation::Screen</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_Monitors~f6ba3287e8.html">SystemInformation::Monitors</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_Power~e3e00a5255.html">SystemInformation::Power</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_ExpandEnvironment~c94f73fa64.html">SystemInformation::ExpandEnvironment</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_CommandLine~0b47e70683.html">SystemInformation::CommandLine</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_CurrentDirectory~8cc0d0dc8b.html">SystemInformation::CurrentDirectory</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_IsRemoteSession~89b1ee0569.html">SystemInformation::IsRemoteSession</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/SystemInformation_IsServer~068c9851d8.html">SystemInformation::IsServer</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

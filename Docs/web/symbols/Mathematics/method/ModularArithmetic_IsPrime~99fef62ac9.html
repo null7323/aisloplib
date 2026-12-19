@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModularArithmetic::IsPrime（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ModularArithmetic::IsPrime</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/ModularArithmetic.h</code> · 第 600 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static bool IsPrime(UInt64 candidate) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Miller–Rabin 确定性素数判定（64 位全域）。</p><h3>补充说明</h3><p>用前 12 个素数作基。这组基对 <code>n &lt; 3.3×10^24</code> 是**确定性**的， 因此对全部 64 位整数（上限约 1.8×10^19）不存在伪素数。 写成 2 的幂分解 + 平方探测的标准形式： <code>n−1 = d·2^s</code>，对每个基 a 检查 <code>a^d ≡ 1</code> 或存在 <code>r &lt; s</code> 使 <code>a^{d·2^r} ≡ −1</code>。少检查一端的实现会把 一些合数判成素数（例如把 r 的范围写成 <code>r &lt;= s</code> 就恒真）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::IsPrime(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>candidate</code></td><td><code>UInt64</code></td><td>待判定数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：是素数返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/ModularArithmetic.h&quot;
+
+ASL::Mathematics::ModularArithmetic::IsPrime(1);</code></pre>
+<h2>预期结果</h2>
+<p>是素数返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/ModularArithmetic_ModularArithmetic~c2d9f606b5.html">ModularArithmetic::ModularArithmetic</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_MultiplyMod~730e93caab.html">ModularArithmetic::MultiplyMod</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_PowerMod~3d06f537ab.html">ModularArithmetic::PowerMod</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_Gcd~afa0ec6220.html">ModularArithmetic::Gcd</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_ExtendedGcd~41a10b40f7.html">ModularArithmetic::ExtendedGcd</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_LegendreSymbol~3df66f1401.html">ModularArithmetic::LegendreSymbol</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_JacobiSymbol~fc471ff44a.html">ModularArithmetic::JacobiSymbol</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_ModularSqrt~6671b877e8.html">ModularArithmetic::ModularSqrt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_IntegerSqrt~b89c206ece.html">ModularArithmetic::IntegerSqrt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_TryPerfectSquare~b1eeeae807.html">ModularArithmetic::TryPerfectSquare</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_DiscreteLog~e8895e841c.html">ModularArithmetic::DiscreteLog</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_IsPrime~99fef62ac9.html">ModularArithmetic::IsPrime</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_PollardRho~129c1e6758.html">ModularArithmetic::PollardRho</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/ModularArithmetic_Factorize~080b53e992.html">ModularArithmetic::Factorize</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

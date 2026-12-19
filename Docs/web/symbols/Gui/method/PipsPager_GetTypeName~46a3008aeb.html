@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PipsPager::GetTypeName（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PipsPager::GetTypeName</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIExtra.h</code> · 第 32 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>const char* GetTypeName() const noexcept override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>类型名。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PipsPager</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：返回 <code>const char*</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIExtra.h&quot;
+
+using ExampleType = ASL::Gui::PipsPager;
+ExampleType instance{};
+instance.GetTypeName();</code></pre>
+<h2>预期结果</h2>
+<p>返回指向目标数据的指针（或 nullptr 表示空/未找到），生命周期遵循接口约定。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/PipsPager_GetTypeName~46a3008aeb.html">PipsPager::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/type/PipsPager_PagerOrientation~d896c42d7c.html">PipsPager::PagerOrientation</a> <span class="badge">类型</span></li><li><a href="../../Gui/enumvalue/PipsPager_Horizontal~43573c19ee.html">PipsPager::Horizontal</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/enumvalue/PipsPager_Vertical~d2e1478985.html">PipsPager::Vertical</a> <span class="badge">枚举值</span></li><li><a href="../../Gui/field/PipsPager_NumberOfPages~b4d1bfc5df.html">PipsPager::NumberOfPages</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/PipsPager_SelectedPageIndex~7e4f1169da.html">PipsPager::SelectedPageIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/PipsPager_Orientation~7cf6b91dab.html">PipsPager::Orientation</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/PipsPager_PipSize~17d9b05f51.html">PipsPager::PipSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/PipsPager_PipSpacing~d28f7485e8.html">PipsPager::PipSpacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/PipsPager_WrapAround~8de9956951.html">PipsPager::WrapAround</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/PipsPager_FromArgb~bd26d5f5f2.html">PipsPager::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_FromArgb~e5b7bcb5d6.html">PipsPager::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_void~75cbef52e8.html">PipsPager::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_IsFocusable~180c8eba65.html">PipsPager::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_SetSelectedPage~215a35e404.html">PipsPager::SetSelectedPage</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_Step~f2485c3733.html">PipsPager::Step</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_MeasureOverride~b674a1e05e.html">PipsPager::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_ArrangeOverride~0e41c3b4c1.html">PipsPager::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_PipRect~b66e5ab607.html">PipsPager::PipRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_OnRender~b4c72e145b.html">PipsPager::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_OnMousePressed~0a3ce7a80c.html">PipsPager::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PipsPager_OnKeyPressed~f5bde06b56.html">PipsPager::OnKeyPressed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

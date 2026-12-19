@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubspaceMethods::ComputeChirpZ（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-SignalProcessing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-SignalProcessing.html">SignalProcessing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SubspaceMethods::ComputeChirpZ</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/SignalProcessing/SubspaceMethods.h</code> · 第 590 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static ChirpZResult ComputeChirpZ(const Collections::List&lt;Float64&gt;&amp; samples, Int32 pointCount, Float64 startFrequency, Float64 stepFrequency)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>Chirp-Z 变换：在任意等间隔频率弧上求 z 变换。</p><h3>补充说明</h3><p>按定义直接求和：X[k] = Σ_n x[n]·e^{-j(ω₀+kΔω)n}，代价 O(N·M)。 没有走 Bluestein 卷积：那需要接触 FFT 的内存布局，会把本文件与 Transforms.h 绑死，收益（从 O(NM) 到 O((N+M)log)）只在 M、N 都很大时 才明显，而那类场景应该直接用已有 FFT。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ComputeChirpZ(...)</code> 直接调用，无需实例。 返回类型：<code>ChirpZResult</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>samples</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>输入序列，长度 N。</td></tr><tr><td><code>pointCount</code></td><td><code>Int32</code></td><td>输出点数 M。</td></tr><tr><td><code>startFrequency</code></td><td><code>Float64</code></td><td>第一个输出点的频率，rad/sample。</td></tr><tr><td><code>stepFrequency</code></td><td><code>Float64</code></td><td>频率步长，rad/sample，可为负。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ChirpZResult</code></li>
+<li><strong>返回说明</strong>：M 个复数值；输入非法或 N·M &gt; 2^24 时返回空结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/SignalProcessing/SubspaceMethods.h&quot;
+
+ASL::SubspaceMethods::ComputeChirpZ(1.0, 1, 1.0, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>M 个复数值；输入非法或 N·M &gt; 2^24 时返回空结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../SignalProcessing/field/SubspaceMethods_MaxGridPoints~b7a16b1ecd.html">SubspaceMethods::MaxGridPoints</a> <span class="badge">字段</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_AutocorrelationMatrix~663fc098f3.html">SubspaceMethods::AutocorrelationMatrix</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_EstimateOrder~8855488371.html">SubspaceMethods::EstimateOrder</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeMusic~52cf8f4aab.html">SubspaceMethods::ComputeMusic</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeMusicFromCovariance~2305ba8756.html">SubspaceMethods::ComputeMusicFromCovariance</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeEsprit~02f26ffdf2.html">SubspaceMethods::ComputeEsprit</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeProny~2eae92d04b.html">SubspaceMethods::ComputeProny</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SubspaceMethods_ComputeChirpZ~e0aa95128f.html">SubspaceMethods::ComputeChirpZ</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

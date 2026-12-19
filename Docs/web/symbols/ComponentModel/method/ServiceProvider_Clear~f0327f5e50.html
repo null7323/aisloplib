@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceProvider::Clear（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ComponentModel.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ComponentModel.html">ComponentModel</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ServiceProvider::Clear</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ComponentModel/ServiceProvider.h</code> · 第 260 行 · 命名空间 <code>ASL::ComponentModel</code></p>
+<h2>签名</h2>
+<pre><code>void Clear() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空所有注册并释放容器分配的对象。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ServiceProvider</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ComponentModel/ServiceProvider.h&quot;
+
+using ExampleType = ASL::ComponentModel::ServiceProvider;
+ExampleType instance{};
+instance.Clear();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ComponentModel/alias/ServiceProvider_TypeId~2bef659bf4.html">ServiceProvider::TypeId</a> <span class="badge">别名</span></li><li><a href="../../ComponentModel/alias/ServiceProvider_Factory~019c1f53af.html">ServiceProvider::Factory</a> <span class="badge">别名</span></li><li><a href="../../ComponentModel/alias/ServiceProvider_Deleter~e4bd2d60b2.html">ServiceProvider::Deleter</a> <span class="badge">别名</span></li><li><a href="../../ComponentModel/method/ServiceProvider_ServiceProvider~957754f9f6.html">ServiceProvider::ServiceProvider</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_ServiceProvider~1e7628130c.html">ServiceProvider::ServiceProvider</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_ServiceProvider~a68729845e.html">ServiceProvider::ServiceProvider</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_operator~6a01dc7f05.html">ServiceProvider::operator</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_ServiceProvider~00b0c6c49c.html">ServiceProvider::ServiceProvider</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_operator~5fda987108.html">ServiceProvider::operator</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_TypeOf~c4d5e42d2b.html">ServiceProvider::TypeOf</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_-ServiceProvider~13887b94de.html">ServiceProvider::~ServiceProvider</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_RegisterSingleton~2612143011.html">ServiceProvider::RegisterSingleton</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_RegisterFactory~d2b3916a2b.html">ServiceProvider::RegisterFactory</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_RegisterInstance~5e1a7f170a.html">ServiceProvider::RegisterInstance</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_Resolve~3cfb12aded.html">ServiceProvider::Resolve</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_TryResolve~2a7538c879.html">ServiceProvider::TryResolve</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_Contains~52d8e71f81.html">ServiceProvider::Contains</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_Count~9e76d576d5.html">ServiceProvider::Count</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_Parent~b227cc1435.html">ServiceProvider::Parent</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/ServiceProvider_Clear~f0327f5e50.html">ServiceProvider::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhoneNumber::ToE123（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Globalization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Globalization.html">Globalization</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PhoneNumber::ToE123</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Globalization/PhoneNumber.h</code> · 第 242 行 · 命名空间 <code>ASL::Globalization</code></p>
+<h2>签名</h2>
+<pre><code>static String ToE123(const Parsed&amp; number)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按 E.123 风格输出 &quot;+CC national&quot;，其中国家码与国内号码之间以一个空格分隔。</p><h3>补充说明</h3><p>分组规则（必须明确说明，故在此写清楚）： - 国家码后恒定插入 1 个空格，与国内号码分开； - 国家码为 &quot;1&quot;（NANP）时，国内号码按 3-3-4 分组（NPA-NXX-XXXX）， 这与 E.123 示例中 &quot;+1 202 555 0123&quot; 的通行写法一致； - 其它国家码按「自左向右每 3 位一组，最后一组容纳剩余 1..3 位」的通用规则分组。 Parsed 只保存数字、不保留用户原始排版，因此 ToE123 不承诺还原输入的分组方式， 只保证输出稳定、可读且符合 E.123 的表示形式；本函数不重新校验号码合法性， 调用方应传入由 TryParse 产生的 Parsed（或自行保证字段为纯数字）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ToE123(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>number</code></td><td><code>const Parsed&amp;</code></td><td>由 TryParse 得到的解析结果。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：E.123 风格的带空格字符串；空字段按原样输出，仅保证不崩溃。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Globalization/PhoneNumber.h&quot;
+
+ASL::Globalization::PhoneNumber::ToE123({});</code></pre>
+<h2>预期结果</h2>
+<p>E.123 风格的带空格字符串；空字段按原样输出，仅保证不崩溃。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Globalization/type/PhoneNumber_Parsed~b308265fcd.html">PhoneNumber::Parsed</a> <span class="badge">类型</span></li><li><a href="../../Globalization/method/PhoneNumber_PhoneNumber~b9c8a445b4.html">PhoneNumber::PhoneNumber</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PhoneNumber_TryParse~f9c1a72792.html">PhoneNumber::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PhoneNumber_IsValidE164~8842d5f83f.html">PhoneNumber::IsValidE164</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PhoneNumber_ToE123~0b111e626b.html">PhoneNumber::ToE123</a> <span class="badge">方法</span></li><li><a href="../../Globalization/method/PhoneNumber_GetNationalNumberLengthRange~58820f8aad.html">PhoneNumber::GetNationalNumberLengthRange</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process::TotalProcessorTime（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Diagnostics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Diagnostics.html">Diagnostics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Process::TotalProcessorTime</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Diagnostics/Process.h</code> · 第 838 行 · 命名空间 <code>ASL::Diagnostics</code></p>
+<h2>签名</h2>
+<pre><code>Time::TimeSpan TotalProcessorTime() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用户态 + 内核态 CPU 时间</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Process</code> 实例。 返回类型：<code>Time::TimeSpan</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Time::TimeSpan</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Diagnostics/Process.h&quot;
+
+using ExampleType = ASL::Diagnostics::Process;
+ExampleType instance{};
+instance.TotalProcessorTime();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Diagnostics/method/Process_Process~f609ce4266.html">Process::Process</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_Process~c50f5d1b9b.html">Process::Process</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_-Process~7ee85b43e2.html">Process::~Process</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_Process~7c1cd94660.html">Process::Process</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_operator~df52fde735.html">Process::operator</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_Process~b972ff88fb.html">Process::Process</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_operator~f5341b94ee.html">Process::operator</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_CloseHandleIfOwned~a96b66b77b.html">Process::CloseHandleIfOwned</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_GetCurrentProcess~3599d7c550.html">Process::GetCurrentProcess</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_Start~bf93f04064.html">Process::Start</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_Id~6529791d8f.html">Process::Id</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_IsValid~ea67a6d76d.html">Process::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_MainModulePath~d1cf10bd82.html">Process::MainModulePath</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_ProcessName~aa9c71d4f1.html">Process::ProcessName</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_WorkingSet64~123738443c.html">Process::WorkingSet64</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_PrivateMemorySize64~61ad93f6bf.html">Process::PrivateMemorySize64</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_PeakWorkingSet64~73950d2918.html">Process::PeakWorkingSet64</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_TotalProcessorTime~b7cf118d8c.html">Process::TotalProcessorTime</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_StartTime~0cfd8525e9.html">Process::StartTime</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_ThreadCount~babe593bd2.html">Process::ThreadCount</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_HasExited~bb00a0094d.html">Process::HasExited</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_ExitCode~38307ed4fa.html">Process::ExitCode</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_HasRedirectedOutput~cc7efe560b.html">Process::HasRedirectedOutput</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_HasRedirectedError~ba988d13de.html">Process::HasRedirectedError</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_StandardOutput~6dd81ae7ea.html">Process::StandardOutput</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_StandardError~3d73668f6f.html">Process::StandardError</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_WriteStandardInput~86d2fa6edf.html">Process::WriteStandardInput</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_WriteStandardInput~f3419cf74a.html">Process::WriteStandardInput</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_CloseStandardInput~b8e0fb5771.html">Process::CloseStandardInput</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/type/Process_CapturedResult~35bcbeb13f.html">Process::CapturedResult</a> <span class="badge">类型</span></li><li><a href="../../Diagnostics/method/Process_Run~335e331f7a.html">Process::Run</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_WaitForExit~3dbec6781f.html">Process::WaitForExit</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/Process_Kill~00169827e1.html">Process::Kill</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

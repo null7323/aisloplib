@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumericUpDown::Clamp（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NumericUpDown::Clamp</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiInputControls.h</code> · 第 318 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>Int32 Clamp(Int32 value) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把任意整数收进当前合法区间。区间反序（Minimum 大于 Maximum）时 直接返回 Minimum，保证结果确定而不是随机落在端点。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NumericUpDown</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Int32</code></td><td>待钳制的原始值，可远超出区间。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：位于 [Minimum, Maximum] 内的结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiInputControls.h&quot;
+
+using ExampleType = ASL::Gui::NumericUpDown;
+ExampleType instance{};
+instance.Clamp(1);</code></pre>
+<h2>预期结果</h2>
+<p>位于 [Minimum, Maximum] 内的结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/NumericUpDown_Value~ea7e37d45b.html">NumericUpDown::Value</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_Minimum~aa22e19d7f.html">NumericUpDown::Minimum</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_Maximum~2ac328a7b2.html">NumericUpDown::Maximum</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_Step~34e497779e.html">NumericUpDown::Step</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_ButtonWidth~49efea0348.html">NumericUpDown::ButtonWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_HasFocus~25b90b4e93.html">NumericUpDown::HasFocus</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_Prefix~7e0eac2790.html">NumericUpDown::Prefix</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_Suffix~6a9cea7e1b.html">NumericUpDown::Suffix</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/NumericUpDown_IsWrapEnabled~5c4e03ac53.html">NumericUpDown::IsWrapEnabled</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/NumericUpDown_void~634aecff45.html">NumericUpDown::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/NumericUpDown_Foreground~bd0c718f1f.html">NumericUpDown::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/NumericUpDown_FromArgb~b8cdd6330d.html">NumericUpDown::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_NumericUpDown~7c64fbc857.html">NumericUpDown::NumericUpDown</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_Clamp~d6cc65c9e3.html">NumericUpDown::Clamp</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_SetValue~a3e5366c5b.html">NumericUpDown::SetValue</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_StepBy~d12411feb9.html">NumericUpDown::StepBy</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_DisplayText~bc35ac27fd.html">NumericUpDown::DisplayText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_SetFocus~b19e9e11e1.html">NumericUpDown::SetFocus</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_IsFocusable~b3296c8965.html">NumericUpDown::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_OnFocusChanged~b4c9b22bfd.html">NumericUpDown::OnFocusChanged</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_IsEditing~f2aabf13b0.html">NumericUpDown::IsEditing</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_EditingText~80d5a6f906.html">NumericUpDown::EditingText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_CommitEdit~15fc4f5070.html">NumericUpDown::CommitEdit</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_CancelEdit~ac5d9050f1.html">NumericUpDown::CancelEdit</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_MeasureOverride~b32176f9c6.html">NumericUpDown::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_OnMousePressed~63bed7c539.html">NumericUpDown::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_OnKeyPressed~01797e4e4d.html">NumericUpDown::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_OnMouseWheel~6b01663daf.html">NumericUpDown::OnMouseWheel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/NumericUpDown_OnRender~09a911f73b.html">NumericUpDown::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

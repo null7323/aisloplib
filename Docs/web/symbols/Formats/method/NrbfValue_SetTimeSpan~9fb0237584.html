@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NrbfValue::SetTimeSpan（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NrbfValue::SetTimeSpan</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/Nrbf.h</code> · 第 339 行 · 命名空间 <code>ASL::Formats::Nrbf</code></p>
+<h2>签名</h2>
+<pre><code>void SetTimeSpan(Int64 ticks) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把节点改写为时间段，时长以 ticks 存入整数字段。</p><h3>补充说明</h3><p>读取侧仍通过 <code>AsInteger()</code> 取 ticks，没有单独的 TimeSpan 访问器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NrbfValue</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>ticks</code></td><td><code>Int64</code></td><td>时长（100 纳秒为单位），可为负值表示负时长。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/Nrbf.h&quot;
+
+using ExampleType = ASL::Formats::Nrbf::NrbfValue;
+ExampleType instance{};
+instance.SetTimeSpan(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/NrbfValue_NrbfValue~23b976f533.html">NrbfValue::NrbfValue</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_Kind~0771476de3.html">NrbfValue::Kind</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_IsNull~2228d24fed.html">NrbfValue::IsNull</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_AsBoolean~c790024ca5.html">NrbfValue::AsBoolean</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_AsInteger~ceb400cbdd.html">NrbfValue::AsInteger</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_AsNumber~91de059868.html">NrbfValue::AsNumber</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_AsString~3600f2c04e.html">NrbfValue::AsString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_AsDateTime~8cd5469a0c.html">NrbfValue::AsDateTime</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_ClassName~ea7acbb051.html">NrbfValue::ClassName</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_Members~afaaf9529c.html">NrbfValue::Members</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_FindMember~e8d140571e.html">NrbfValue::FindMember</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_Items~8bb187bc39.html">NrbfValue::Items</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_ArrayRank~03c2ec0e1a.html">NrbfValue::ArrayRank</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_Lengths~a25bd3aa23.html">NrbfValue::Lengths</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetNull~18d3390c53.html">NrbfValue::SetNull</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetBoolean~9191470839.html">NrbfValue::SetBoolean</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetInteger~11031959a0.html">NrbfValue::SetInteger</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetNumber~538a96dd19.html">NrbfValue::SetNumber</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetString~a2b906aaa1.html">NrbfValue::SetString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetDateTime~a85bb51980.html">NrbfValue::SetDateTime</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetTimeSpan~9fb0237584.html">NrbfValue::SetTimeSpan</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetObject~56400b333d.html">NrbfValue::SetObject</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_SetArray~c67c7e44e5.html">NrbfValue::SetArray</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_MutableMembers~a6abdc5388.html">NrbfValue::MutableMembers</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_MutableItems~fcf8d3aa41.html">NrbfValue::MutableItems</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_MutableLengths~379f29a2c4.html">NrbfValue::MutableLengths</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/NrbfValue_MutableClassName~50643155b4.html">NrbfValue::MutableClassName</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

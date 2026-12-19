@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommandStack::SetLimit（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ComponentModel.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ComponentModel.html">ComponentModel</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CommandStack::SetLimit</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ComponentModel/CommandStack.h</code> · 第 162 行 · 命名空间 <code>ASL::ComponentModel</code></p>
+<h2>签名</h2>
+<pre><code>void SetLimit(SizeType limit) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置撤销深度上限；立即裁掉多余的最旧记录。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CommandStack</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>limit</code></td><td><code>SizeType</code></td><td>参数 limit 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ComponentModel/CommandStack.h&quot;
+
+using ExampleType = ASL::ComponentModel::CommandStack;
+ExampleType instance{};
+instance.SetLimit(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ComponentModel/alias/CommandStack_Command~974835b907.html">CommandStack::Command</a> <span class="badge">别名</span></li><li><a href="../../ComponentModel/type/CommandStack_Record~79040f8f01.html">CommandStack::Record</a> <span class="badge">类型</span></li><li><a href="../../ComponentModel/method/CommandStack_CommandStack~6d55b18a17.html">CommandStack::CommandStack</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_CommandStack~0d8dc45857.html">CommandStack::CommandStack</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_operator~df77707719.html">CommandStack::operator</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_CommandStack~9541e1f41e.html">CommandStack::CommandStack</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_operator~b06cc7e510.html">CommandStack::operator</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_Execute~3ad19cadf4.html">CommandStack::Execute</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_Undo~dbc5d44145.html">CommandStack::Undo</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_Redo~9f8c8a7a34.html">CommandStack::Redo</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_BeginBatch~f1057f620c.html">CommandStack::BeginBatch</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_EndBatch~286643db18.html">CommandStack::EndBatch</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_SetLimit~2eb4d80944.html">CommandStack::SetLimit</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_Clear~a52ba7e88b.html">CommandStack::Clear</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_CanUndo~15ad772821.html">CommandStack::CanUndo</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_CanRedo~bbca04549e.html">CommandStack::CanRedo</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_UndoCount~cd5409558f.html">CommandStack::UndoCount</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_RedoCount~ea71ffd22f.html">CommandStack::RedoCount</a> <span class="badge">方法</span></li><li><a href="../../ComponentModel/method/CommandStack_IsBatching~3c1f279155.html">CommandStack::IsBatching</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

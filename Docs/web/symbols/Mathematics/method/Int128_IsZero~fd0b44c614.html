@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Int128::IsZero（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Int128::IsZero</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Int128.h</code> · 第 823 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>constexpr bool IsZero() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断 <code>IsZero</code> 描述的条件是否成立。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Int128</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Int128.h&quot;
+
+using ExampleType = ASL::Int128;
+ExampleType instance{};
+instance.IsZero();</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/field/Int128_Low~68cd2d8629.html">Int128::Low</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/Int128_High~5b8965047f.html">Int128::High</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/method/Int128_Int128~99c1be4dda.html">Int128::Int128</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_Int128~ea238ca3be.html">Int128::Int128</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_Int128~508816d6f1.html">Int128::Int128</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_Zero~9e90e3ec36.html">Int128::Zero</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_One~8b7e6af396.html">Int128::One</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_MaxValue~2d274f329b.html">Int128::MaxValue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_MinValue~711b991356.html">Int128::MinValue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_IsNegative~68a1f86eef.html">Int128::IsNegative</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_IsZero~fd0b44c614.html">Int128::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_AsUInt128~15fe971546.html">Int128::AsUInt128</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_FromUInt128~4b1225ad32.html">Int128::FromUInt128</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_Int64~4e3507cb1a.html">Int128::Int64</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_bool~9f69e86897.html">Int128::bool</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~d14d338d4c.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~5fdf299263.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~d454067832.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~c6e212e980.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~92d48347bd.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~69a37e016b.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~67e9aec947.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~8d8d804bb8.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~006759f89a.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_~66de0998a8.html">Int128::~</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~0331ebfab5.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~422075bd00.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~e11223f5bd.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_DivideModulo~6aa6499aa0.html">Int128::DivideModulo</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~884806ac2c.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~38bf767440.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~1d5eaccdd0.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~2d8e1fa5e8.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~fcd5d9a41b.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~eda0e1d02c.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~44c65dce63.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~36ea4d3d6d.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~37c1217bb7.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~35f65f6286.html">Int128::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/Int128_operator~8741334875.html">Int128::operator</a> <span class="badge">方法</span></li><li class="muted">… 另有 3 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

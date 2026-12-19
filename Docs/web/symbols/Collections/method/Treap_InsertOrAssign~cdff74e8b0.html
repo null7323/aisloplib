@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treap::InsertOrAssign（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Treap::InsertOrAssign</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Treap.h</code> · 第 220 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>bool InsertOrAssign(const Key&amp; key, const Value&amp; value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>插入键值对；键已存在则覆盖其值。</p><h3>补充说明</h3><p>与 Insert 共用同一条旋转插入路径，仅在命中既有键时改写 value。覆盖 不改变键也不改变 priority，故不影响树形或随机序列。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Treap</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const Key&amp;</code></td><td>键。</td></tr><tr><td><code>value</code></td><td><code>const Value&amp;</code></td><td>值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：新建节点返回 true；覆盖既有值返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Treap.h&quot;
+
+using ExampleType = ASL::Collections::Treap;
+ExampleType instance{};
+instance.InsertOrAssign({}, {});</code></pre>
+<h2>预期结果</h2>
+<p>新建节点返回 true；覆盖既有值返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/method/Treap_Treap~07765bc664.html">Treap::Treap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_-Treap~e8aa7b054c.html">Treap::~Treap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Treap~b3c05b171f.html">Treap::Treap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_operator~cde76aeab5.html">Treap::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Treap~f856646a3e.html">Treap::Treap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_operator~0b673dbc9d.html">Treap::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Insert~d0e0cb172c.html">Treap::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_InsertOrAssign~cdff74e8b0.html">Treap::InsertOrAssign</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Remove~bef28dc6a7.html">Treap::Remove</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_TryGet~3f31c20834.html">Treap::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Contains~07977f21e4.html">Treap::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Count~a5dd744520.html">Treap::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Clear~35094f33f3.html">Treap::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_ForEach~856a44af64.html">Treap::ForEach</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Treap_Height~e19b48154d.html">Treap::Height</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

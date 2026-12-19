@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpectralAnalysis::FindPeaks（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-SignalProcessing.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-SignalProcessing.html">SignalProcessing</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SpectralAnalysis::FindPeaks</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/SignalProcessing/SpectralAnalysis.h</code> · 第 441 行 · 命名空间 <code>ASL::SignalProcessing</code></p>
+<h2>签名</h2>
+<pre><code>static bool FindPeaks(const Collections::List&lt;Float64&gt;&amp; freqs, const Collections::List&lt;Float64&gt;&amp; psd, Float64 minProminence, SizeType maxPeaks, Collections::List&lt;SpectralPeak&gt;&amp; peaks)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>拾取谱峰：局部极大值 + 突出度（prominence）过滤，按峰高降序输出。</p><h3>补充说明</h3><p>与 <code>scipy.signal.find_peaks</code> 的判定完全一致，可以直接对拍： 端点（首尾频点）永远不算峰；一个局部极大点是「严格高于左邻」且 「严格高于右侧平台的下一项」；若极大值是一段连续相等的平台， 只报一个峰，下标取平台中点 <code>(平台首 + 平台尾) / 2</code> （整除，与 scipy 相同）。因此长度为 n 的序列至少需要 3 个频点。 突出度用 <code>scipy.signal.peak_prominences</code> 的地形学定义： 从峰值分别向左右下坡，直到遇到严格高于峰值的样本或数组边界； 两侧各自记下沿途最低值（谷底），突出度 = 峰高 - max(左谷底, 右谷底)。 滚出数组边界时该侧取扫过的整段最小值，与 scipy 的边界处理相同。 复杂度 O(峰数 × 轴长)。 输出按峰高降序（峰高相同则低频在前）， 只保留前若干个。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::FindPeaks(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>freqs</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>单调递增的频率轴（Hz）。</td></tr><tr><td><code>psd</code></td><td><code>const Collections::List&lt;Float64&gt;&amp;</code></td><td>与 等长的功率谱。</td></tr><tr><td><code>minProminence</code></td><td><code>Float64</code></td><td>最小突出度（与 psd 同单位），小于它的峰被丢弃。</td></tr><tr><td><code>maxPeaks</code></td><td><code>SizeType</code></td><td>最多返回的峰数；为 0 表示不限制。</td></tr><tr><td><code>peaks</code></td><td><code>Collections::List&lt;SpectralPeak&gt;&amp;</code></td><td>输出峰列表，从高到低排列（峰高相同则低频在前）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：长度不匹配、频点少于 3 个、 为 NaN 时返回 false （输出清空）；只是没找到峰时返回 true 且输出为空。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/SignalProcessing/SpectralAnalysis.h&quot;
+
+// 准备 peaks（类型 Collections::List&lt;SpectralPeak&gt;&amp;）
+ASL::SignalProcessing::SpectralAnalysis::FindPeaks(1.0, 1.0, 1.0, 1, peaks);</code></pre>
+<h2>预期结果</h2>
+<p>长度不匹配、频点少于 3 个、 为 NaN 时返回 false （输出清空）；只是没找到峰时返回 true 且输出为空。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../SignalProcessing/method/SpectralAnalysis_SpectralAnalysis~1263c854e4.html">SpectralAnalysis::SpectralAnalysis</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/field/SpectralAnalysis_DefaultSegmentLength~b315b467f0.html">SpectralAnalysis::DefaultSegmentLength</a> <span class="badge">字段</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_PeriodicWindow~d343aad919.html">SpectralAnalysis::PeriodicWindow</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_Periodogram~3f2c238b59.html">SpectralAnalysis::Periodogram</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_Welch~2b7b90e732.html">SpectralAnalysis::Welch</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_BandPower~11ed4d2812.html">SpectralAnalysis::BandPower</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_FindPeaks~a7a45afb1b.html">SpectralAnalysis::FindPeaks</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_SpectralCentroid~f193287a98.html">SpectralAnalysis::SpectralCentroid</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_SpectralSpread~93fd7239d7.html">SpectralAnalysis::SpectralSpread</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_SpectralRolloff~81d7947010.html">SpectralAnalysis::SpectralRolloff</a> <span class="badge">方法</span></li><li><a href="../../SignalProcessing/method/SpectralAnalysis_ToDecibels~d45297a5b9.html">SpectralAnalysis::ToDecibels</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

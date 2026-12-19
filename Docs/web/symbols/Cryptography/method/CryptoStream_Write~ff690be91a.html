@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoStream::Write（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CryptoStream::Write</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/CryptoStream.h</code> · 第 196 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>Int64 Write(const void* buffer, SizeType length) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>执行 <code>Write</code> 描述的读写或生命周期操作；失败条件见返回值说明。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CryptoStream</code> 实例。 返回类型：<code>Int64</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>buffer</code></td><td><code>const void*</code></td><td>目标缓冲区。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>长度（元素个数或字节数）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int64</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/CryptoStream.h&quot;
+
+using ExampleType = ASL::Cryptography::CryptoStream;
+ExampleType instance{};
+instance.Write(nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/method/CryptoStream_CryptoStream~671f85f813.html">CryptoStream::CryptoStream</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_CryptoStream~d26e35d5ca.html">CryptoStream::CryptoStream</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_operator~ca0f0ca54c.html">CryptoStream::operator</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_CanRead~3d266ef899.html">CryptoStream::CanRead</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_CanWrite~08953bb595.html">CryptoStream::CanWrite</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_CanSeek~aeb084a2e4.html">CryptoStream::CanSeek</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_Position~b7fb418a43.html">CryptoStream::Position</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_SetPosition~97d70f9558.html">CryptoStream::SetPosition</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_Length~f6bc9dfbb5.html">CryptoStream::Length</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_Read~f1cc83616e.html">CryptoStream::Read</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_Write~ff690be91a.html">CryptoStream::Write</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_Flush~6137fcc188.html">CryptoStream::Flush</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_FlushFinalBlock~84ad40c8e2.html">CryptoStream::FlushFinalBlock</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/CryptoStream_Seek~3fbcd9f7bb.html">CryptoStream::Seek</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

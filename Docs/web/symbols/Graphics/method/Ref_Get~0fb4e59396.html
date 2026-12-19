@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ref::Get（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Ref::Get</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/GraphicsDevice.h</code> · 第 215 行 · 命名空间 <code>ASL::Graphics</code></p>
+<h2>签名</h2>
+<pre><code>T* Get() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取裸指针（不转移所有权）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Ref</code> 实例。 返回类型：<code>T*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>T*</code></li>
+<li><strong>返回说明</strong>：裸指针，可能为空。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/GraphicsDevice.h&quot;
+
+using ExampleType = ASL::Graphics::Ref;
+ExampleType instance{};
+instance.Get();</code></pre>
+<h2>预期结果</h2>
+<p>裸指针，可能为空。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/Ref_Ref~39f30ca3fc.html">Ref::Ref</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Ref~d98006f03f.html">Ref::Ref</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Ref~90cac3851d.html">Ref::Ref</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Ref~24a12708c0.html">Ref::Ref</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Ref~cd31b0b266.html">Ref::Ref</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Ref~a496d0590b.html">Ref::Ref</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_-Ref~80d3aab821.html">Ref::~Ref</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_operator~a28afaa28b.html">Ref::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_operator~58430c5689.html">Ref::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_operator~fd46d6a7e0.html">Ref::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Reset~e794800cae.html">Ref::Reset</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Detach~d709106f38.html">Ref::Detach</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_Get~0fb4e59396.html">Ref::Get</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_operator~320852e660.html">Ref::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_operator~9a9e976654.html">Ref::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_bool~b71eb30b98.html">Ref::bool</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_IsEmpty~9be996831a.html">Ref::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_operator~1a92e189a8.html">Ref::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Ref_operator~5dff8ec361.html">Ref::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

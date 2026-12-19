@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RationalApproximation::TrySternBrocot（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RationalApproximation::TrySternBrocot</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/RationalApproximation.h</code> · 第 453 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static bool TrySternBrocot(Float64 value, UInt64 maxDenominator, Fraction&amp; result)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>在 [0, +inf) 内用 Stern–Brocot 夹逼求分母不超过 <code>maxDenominator</code> 且最接近 value 的分数。</p><h3>补充说明</h3><p>两端取 0/1 与 1/0（+inf），每步用中位分数 (p1+p2)/(q1+q2) 与 value 比较并替换一端；当 (q1+q2) &gt; N 时区间内已无分母 &lt;= N 的分数 （TAOCP 4.5.3 图 10 的 Stern–Brocot 树性质），两端点中误差更小者 即最优。为避免 value 很大或很小时退化成 O(value) 或 O(N) 次单步， 这里按同一方向一次跳 k 步（仍是合法的 SB 路径，因为跳过的每一步 都在 value 的同一侧），k 的上界由分母约束与“不越过 value”共同决定。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TrySternBrocot(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Float64</code></td><td>有限且 &gt;= 0 的实数。</td></tr><tr><td><code>maxDenominator</code></td><td><code>UInt64</code></td><td>分母上限，必须 &gt;= 1。</td></tr><tr><td><code>result</code></td><td><code>Fraction&amp;</code></td><td>输出；仅在返回 true 时有效。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：找到解时为 true；负数、非有限输入、分母上限 0 或超出 Int64 范围、分子溢出均返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/RationalApproximation.h&quot;
+
+ASL::Fraction result{};
+ASL::Mathematics::RationalApproximation::TrySternBrocot(1.0, 1, result);</code></pre>
+<h2>预期结果</h2>
+<p>找到解时为 true；负数、非有限输入、分母上限 0 或超出 Int64 范围、分子溢出均返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/type/RationalApproximation_Fraction~2f6f9ff902.html">RationalApproximation::Fraction</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/RationalApproximation_Expand~da535efaa7.html">RationalApproximation::Expand</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TryConvergent~f221b7d95a.html">RationalApproximation::TryConvergent</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TryBestApproximation~4544dbccf2.html">RationalApproximation::TryBestApproximation</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/RationalApproximation_TrySternBrocot~b901826ce2.html">RationalApproximation::TrySternBrocot</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominatorTree::BuildLengauerTarjan（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DominatorTree::BuildLengauerTarjan</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/DominatorTree.h</code> · 第 111 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool BuildLengauerTarjan(SizeType vertexCount, const Collections::List&lt;SizeType&gt;&amp; from, const Collections::List&lt;SizeType&gt;&amp; to, SizeType root, Collections::List&lt;SizeType&gt;&amp; idom)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用 Lengauer–Tarjan 算法计算直接支配点。</p><h3>补充说明</h3><p>完整的三步流程，一步都不能省： **DFS 编号**：给每个可达顶点一个 dfn，同时记下 DFS 树上的父节点。 **半支配点**：按 dfn 从大到小处理，对 v 的每个前驱 w 求 <code>semi[v] = min(semi[v], semi[Eval(w)])</code>；把 v 挂进 <code>bucket[vertex[semi[v]]]</code>；然后 <code>Link(parent[v], v)</code>， 并给 <code>bucket[parent[v]]</code> 里所有点定下 idom。 **回填**：按 dfn 从小到大，凡 <code>idom[w] != vertex[semi[w]]</code> 的，改写成 <code>idom[idom[w]]</code>。 第 3 步是必须的：第 2 步给出的只是「可能是 idom 的候选」， 只有当候选恰好是半支配点本身时它才是最终答案，否则要沿 idom 链上溯一层。 漏掉这一步会让一部分点的 idom 停在某个**非直接**支配点上， 树看起来还成立（每个点都有父亲、都能走到入口），但支配边界全错。 <code>Eval</code>/<code>Link</code> 用路径压缩（不做按秩合并）。这是 LT 论文里 的简化版，复杂度退到 O((V+E)·log V)，但对本库的目标规模 （控制流图动辄上万点）已经足够，而且比带平衡的版本短得多、更容易写对。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::BuildLengauerTarjan(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>vertexCount</code></td><td><code>SizeType</code></td><td>顶点数。</td></tr><tr><td><code>from</code></td><td><code>const Collections::List&lt;SizeType&gt;&amp;</code></td><td>弧尾数组。</td></tr><tr><td><code>to</code></td><td><code>const Collections::List&lt;SizeType&gt;&amp;</code></td><td>弧头数组，与 等长。</td></tr><tr><td><code>root</code></td><td><code>SizeType</code></td><td>入口顶点编号。</td></tr><tr><td><code>idom</code></td><td><code>Collections::List&lt;SizeType&gt;&amp;</code></td><td>输出：长度 ； 入口指向自己，不可达点为 <code>kUnreachable</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功返回 true；参数非法返回 false（输出被清空）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/DominatorTree.h&quot;
+
+// 准备 idom（类型 Collections::List&lt;SizeType&gt;&amp;）
+ASL::Algorithms::DominatorTree::BuildLengauerTarjan(1, 1, 1, 1, idom);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回 true；参数非法返回 false（输出被清空）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/DominatorTree_DominatorTree~798053b068.html">DominatorTree::DominatorTree</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/DominatorTree_BuildLengauerTarjan~9e01368e5e.html">DominatorTree::BuildLengauerTarjan</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/DominatorTree_BuildIterative~941100b6d8.html">DominatorTree::BuildIterative</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/DominatorTree_Dominates~4cdb85559a.html">DominatorTree::Dominates</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/DominatorTree_Depth~7cf7231506.html">DominatorTree::Depth</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/DominatorTree_BuildChildren~5324d59838.html">DominatorTree::BuildChildren</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/DominatorTree_BuildDominanceFrontier~bc82aa970a.html">DominatorTree::BuildDominanceFrontier</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/DominatorTree_Validate~2ce119cea2.html">DominatorTree::Validate</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

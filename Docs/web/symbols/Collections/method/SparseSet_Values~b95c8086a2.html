@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparseSet::Values（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SparseSet::Values</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/SparseSet.h</code> · 第 160 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>const List&lt;T&gt;&amp; Values() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>紧密元素数组（只读，遍历顺序不保证稳定）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SparseSet</code> 实例。 返回类型：<code>const List&lt;T&gt;&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const List&lt;T&gt;&amp;</code></li>
+<li><strong>返回说明</strong>：返回 <code>const List&lt;T&gt;&amp;</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/SparseSet.h&quot;
+
+using ExampleType = ASL::Collections::SparseSet;
+ExampleType instance{};
+instance.Values();</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>const List&lt;T&gt;&amp;</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/SparseSet_ValueType~3ae0674d94.html">SparseSet::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/SparseSet_SparseSet~d8ad4c84f6.html">SparseSet::SparseSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_SparseSet~ee7911e1dc.html">SparseSet::SparseSet</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Reserve~3d4e41d9f5.html">SparseSet::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Capacity~c04b6b99c4.html">SparseSet::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Count~1da4046cbd.html">SparseSet::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_IsEmpty~31ac8f663b.html">SparseSet::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Contains~f3e1bd1da4.html">SparseSet::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Insert~c34a5caef9.html">SparseSet::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Remove~20676703be.html">SparseSet::Remove</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Clear~2351651a1b.html">SparseSet::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_ShrinkToFit~54b7a05bcd.html">SparseSet::ShrinkToFit</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_Values~b95c8086a2.html">SparseSet::Values</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_ForEach~e46ddaf3df.html">SparseSet::ForEach</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_UnionWith~0e986f82db.html">SparseSet::UnionWith</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SparseSet_IntersectWith~5ee6adc4fc.html">SparseSet::IntersectWith</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

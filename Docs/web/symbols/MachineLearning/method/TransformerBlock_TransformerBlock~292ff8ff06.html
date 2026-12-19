@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransformerBlock::TransformerBlock（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-MachineLearning.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-MachineLearning.html">MachineLearning</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TransformerBlock::TransformerBlock</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/MachineLearning/TransformerBlock.h</code> · 第 82 行 · 命名空间 <code>ASL::MachineLearning</code></p>
+<h2>签名</h2>
+<pre><code>explicit TransformerBlock(const Config&amp; config, UInt32 seed = 42) : blockConfig(config) , blockSeed(seed) , valid(false)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造编码器块并按固定 seed 初始化全部权重（含 FFN 的 W1/W2/b1/b2 与 LayerNorm 的 gamma/beta）。</p><h3>补充说明</h3><p>为什么 gamma 初始化为 1、beta 初始化为 0：这是 LayerNorm 的恒等起点 （标准化后不引入任何缩放/平移），既符合常见实践，也让&quot;归一化后每行 均值≈0、方差≈1&quot;这一数学性质可直接成立、便于对拍验证。 W1 用 He 缩放 sqrt(2/d_model)（其后接 ReLU），W2 用 Xavier 缩放 sqrt(1/d_ff)，b1/b2 取 0；缩放避免初始激活爆炸。 多头注意力的 W^Q/W^K/W^V/W^O 由 Attention::MultiHeadAttention 内部 以同一 seed 生成，因此整块权重完全由 seed 决定。 Config 非法时不初始化权重，仅把 valid 置 false，所有方法随后返回空矩阵。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TransformerBlock</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>config</code></td><td><code>const Config&amp;</code></td><td>编码器块配置。</td></tr><tr><td><code>seed</code></td><td><code>UInt32</code></td><td>确定性 PRNG 种子，默认 42。（默认 <code>42</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/MachineLearning/TransformerBlock.h&quot;
+
+ASL::MachineLearning::TransformerBlock instance({});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../MachineLearning/type/TransformerBlock_Config~3e9df0fb2f.html">TransformerBlock::Config</a> <span class="badge">类型</span></li><li><a href="../../MachineLearning/method/TransformerBlock_TransformerBlock~292ff8ff06.html">TransformerBlock::TransformerBlock</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerBlock_LayerNorm~02c4ce0252.html">TransformerBlock::LayerNorm</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerBlock_FeedForward~cf0b62379e.html">TransformerBlock::FeedForward</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerBlock_Forward~ba5b91582a.html">TransformerBlock::Forward</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerBlock_ForwardStacked~ff3ff6b135.html">TransformerBlock::ForwardStacked</a> <span class="badge">方法</span></li><li><a href="../../MachineLearning/method/TransformerBlock_ParameterCount~27ebd940ae.html">TransformerBlock::ParameterCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gl46Compute::Dispatch（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Gl46Compute::Dispatch</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/OpenGL/Gl46.h</code> · 第 3513 行 · 命名空间 <code>ASL::Graphics::OpenGL</code></p>
+<h2>签名</h2>
+<pre><code>static void Dispatch(const Gl46Program&amp; program, int gx, int gy, int gz, GlBitfield barrierBits = 0u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按工作组数派发计算，随后插入内存屏障。</p><h3>补充说明</h3><p>SSBO 与纹理写入对后续绘制/派发不是自动可见的，必须插屏障；本函数 直接把 <code>ShaderStorageBarrierBit | TextureFetchBarrierBit</code> 并进去， 因此最常见的&quot;写完就给下一次派发读&quot;不需要调用方再想。 入口缺失时静默返回（不抛异常，也不留下半套状态）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Dispatch(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>program</code></td><td><code>const Gl46Program&amp;</code></td><td>计算程序（须已链接且未在别处 Use 成别的程序）。</td></tr><tr><td><code>gx</code></td><td><code>int</code></td><td>X 方向工作组数。</td></tr><tr><td><code>gy</code></td><td><code>int</code></td><td>Y 方向工作组数。</td></tr><tr><td><code>gz</code></td><td><code>int</code></td><td>Z 方向工作组数。</td></tr><tr><td><code>barrierBits</code></td><td><code>GlBitfield</code></td><td>额外的屏障位，会与 SHADER_STORAGE / TEXTURE_FETCH 合并。（默认 <code>0u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/OpenGL/Gl46.h&quot;
+
+ASL::Graphics::OpenGL::Gl46Compute::Dispatch({}, 1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/Gl46Compute_Gl46Compute~459491072b.html">Gl46Compute::Gl46Compute</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46Compute_Dispatch~cc7e500c02.html">Gl46Compute::Dispatch</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46Compute_DispatchIndirect~a890f565b5.html">Gl46Compute::DispatchIndirect</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/Gl46Compute_Barrier~61f6f1e74e.html">Gl46Compute::Barrier</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

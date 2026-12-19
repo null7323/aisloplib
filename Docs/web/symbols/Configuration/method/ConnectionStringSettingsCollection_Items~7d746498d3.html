@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConnectionStringSettingsCollection::Items（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Configuration.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Configuration.html">Configuration</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ConnectionStringSettingsCollection::Items</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Configuration/ConfigurationManager.h</code> · 第 243 行 · 命名空间 <code>ASL::Configuration</code></p>
+<h2>签名</h2>
+<pre><code>const Collections::List&lt;ConnectionStringSettings&gt;&amp; Items() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Items</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ConnectionStringSettingsCollection</code> 实例。 返回类型：<code>const Collections::List&lt;ConnectionStringSettings&gt;&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const Collections::List&lt;ConnectionStringSettings&gt;&amp;</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Configuration/ConfigurationManager.h&quot;
+
+using ExampleType = ASL::Configuration::ConnectionStringSettingsCollection;
+ExampleType instance{};
+instance.Items();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_Count~a485740aca.html">ConnectionStringSettingsCollection::Count</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_IsEmpty~0d0775f433.html">ConnectionStringSettingsCollection::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_Add~fb11789c80.html">ConnectionStringSettingsCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_operator~fae5463b7a.html">ConnectionStringSettingsCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_operator~b81c25ae26.html">ConnectionStringSettingsCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_Contains~d335bd9a13.html">ConnectionStringSettingsCollection::Contains</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_Clear~c027182297.html">ConnectionStringSettingsCollection::Clear</a> <span class="badge">方法</span></li><li><a href="../../Configuration/method/ConnectionStringSettingsCollection_Items~7d746498d3.html">ConnectionStringSettingsCollection::Items</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

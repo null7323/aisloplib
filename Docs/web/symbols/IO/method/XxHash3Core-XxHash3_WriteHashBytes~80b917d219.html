@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XxHash3Core::XxHash3::WriteHashBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>XxHash3Core::XxHash3::WriteHashBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Hashing/XxHash3.h</code> · 第 1017 行 · 命名空间 <code>ASL::IO::Hashing</code><a href="../../IO/type/XxHash3Core_XxHash128~5cab3bc632.html">所属类型：XxHash3Core::XxHash3</a></p>
+<h2>签名</h2>
+<pre><code>void WriteHashBytes(Byte* destination) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把当前 64 位摘要按大端字节序写成 8 字节（与 .NET GetCurrentHash(Span) 的字节序约定一致：最高有效字节在前）。不改变内部状态。调用方须保证目标可写且不少于 8 字节。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>XxHash3Core::XxHash3</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>destination</code></td><td><code>Byte*</code></td><td>至少 8 字节可写缓冲区的首地址；非空。函数写入后不返回写入长度，固定为 8 字节。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Hashing/XxHash3.h&quot;
+
+using ExampleType = ASL::IO::Hashing::XxHash3Core::XxHash3;
+ExampleType instance{};
+instance.WriteHashBytes(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/alias/XxHash3Core-XxHash3_Base-Append~29b09c6ea3.html">XxHash3Core::XxHash3::Base::Append</a> <span class="badge">别名</span></li><li><a href="../../IO/alias/XxHash3Core-XxHash3_Base-GetCurrentHash~7d6b3a9a9c.html">XxHash3Core::XxHash3::Base::GetCurrentHash</a> <span class="badge">别名</span></li><li><a href="../../IO/alias/XxHash3Core-XxHash3_Base-GetHashAndReset~1efa9259e2.html">XxHash3Core::XxHash3::Base::GetHashAndReset</a> <span class="badge">别名</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_XxHash3~70cf668a40.html">XxHash3Core::XxHash3::XxHash3</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_XxHash3~f0ce481541.html">XxHash3Core::XxHash3::XxHash3</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_Append~69c77e98a1.html">XxHash3Core::XxHash3::Append</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_Reset~60c80eff3d.html">XxHash3Core::XxHash3::Reset</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_GetCurrentHash~df8ee0f332.html">XxHash3Core::XxHash3::GetCurrentHash</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_GetHashAndReset~5438936bab.html">XxHash3Core::XxHash3::GetHashAndReset</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_WriteHashBytes~80b917d219.html">XxHash3Core::XxHash3::WriteHashBytes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_Hash~6044d57aef.html">XxHash3Core::XxHash3::Hash</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_Hash~e2f00272f2.html">XxHash3Core::XxHash3::Hash</a> <span class="badge">方法</span></li><li><a href="../../IO/method/XxHash3Core-XxHash3_TryHash~40fdc814a7.html">XxHash3Core::XxHash3::TryHash</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

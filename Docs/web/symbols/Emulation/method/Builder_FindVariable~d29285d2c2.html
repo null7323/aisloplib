@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder::FindVariable（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Builder::FindVariable</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/RiscV/Rv32MiniCompiler.h</code> · 第 358 行 · 命名空间 <code>ASL::Emulation::RiscV</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 FindVariable(SizeType start, SizeType length) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>在已声明变量里查找名字。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Builder</code> 实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>start</code></td><td><code>SizeType</code></td><td>起始偏移。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>字节数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：变量下标；未找到返回 <code>InvalidVariable</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/RiscV/Rv32MiniCompiler.h&quot;
+
+using ExampleType = ASL::Emulation::RiscV::Builder;
+ExampleType instance{};
+instance.FindVariable(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>变量下标；未找到返回 <code>InvalidVariable</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/field/Builder_Text~a9fdea6bf0.html">Builder::Text</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_Length~d21e3c8aec.html">Builder::Length</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_Position~192c479149.html">Builder::Position</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_Output~04dbf4fc74.html">Builder::Output</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_Capacity~b72df78bb0.html">Builder::Capacity</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_Count~5b7b54eb96.html">Builder::Count</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_VariableCount~e63b9ad0e1.html">Builder::VariableCount</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_BlockDepth~459227237e.html">Builder::BlockDepth</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_Error~7535a0fc23.html">Builder::Error</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_ErrorOffset~d7b1866062.html">Builder::ErrorOffset</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_NameLengths~668b8d8db5.html">Builder::NameLengths</a> <span class="badge">字段</span></li><li><a href="../../Emulation/field/Builder_NamePointers~6329f8aa82.html">Builder::NamePointers</a> <span class="badge">字段</span></li><li><a href="../../Emulation/method/Builder_Failed~4f935e4456.html">Builder::Failed</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_Peek~b972c445f0.html">Builder::Peek</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_Fail~757d25b4b3.html">Builder::Fail</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_FailHere~fd93e28d57.html">Builder::FailHere</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_SkipSpace~cd96b3e7fd.html">Builder::SkipSpace</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_Emit~b7e69b9065.html">Builder::Emit</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ExpectChar~93d9fa552f.html">Builder::ExpectChar</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_PeekKeyword~977389069e.html">Builder::PeekKeyword</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ReadIdentifier~4f50f3b4e5.html">Builder::ReadIdentifier</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_EqualsText~b88c92f0e8.html">Builder::EqualsText</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_IsKeyword~aafe36efc4.html">Builder::IsKeyword</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_FindVariable~d29285d2c2.html">Builder::FindVariable</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_CopyIdentifier~3e9e274e34.html">Builder::CopyIdentifier</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_MapExpressionError~dc4a3e126a.html">Builder::MapExpressionError</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_CompileExpressionRange~206e738a98.html">Builder::CompileExpressionRange</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ScanExpressionToSemicolon~5189568a85.html">Builder::ScanExpressionToSemicolon</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ScanConditionToCloseParen~5112ced47b.html">Builder::ScanConditionToCloseParen</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_PatchBranch~425216cbc3.html">Builder::PatchBranch</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_PatchJump~364942ee78.html">Builder::PatchJump</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseStatement~97f441ff43.html">Builder::ParseStatement</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseStatements~bfa5c336a2.html">Builder::ParseStatements</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseBlock~648f1536be.html">Builder::ParseBlock</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseLet~a21f12196a.html">Builder::ParseLet</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseAssignment~86842a1373.html">Builder::ParseAssignment</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseCall~e9a01f85fe.html">Builder::ParseCall</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseIf~c46fa44039.html">Builder::ParseIf</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_ParseWhile~0f50a3387e.html">Builder::ParseWhile</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Builder_Run~496c0dc843.html">Builder::Run</a> <span class="badge">方法</span></li><li class="muted">… 另有 2 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

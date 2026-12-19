@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoundingBox::CenterY（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BoundingBox::CenterY</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/SpatialIndex.h</code> · 第 183 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>Float64 CenterY() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>中心点纵坐标。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BoundingBox</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：MinY 与 MaxY 的中点（大坐标下不会溢出）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/SpatialIndex.h&quot;
+
+using ExampleType = ASL::Algorithms::BoundingBox;
+ExampleType instance{};
+instance.CenterY();</code></pre>
+<h2>预期结果</h2>
+<p>MinY 与 MaxY 的中点（大坐标下不会溢出）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/field/BoundingBox_MinX~0ae8f66974.html">BoundingBox::MinX</a> <span class="badge">字段</span></li><li><a href="../../Algorithms/field/BoundingBox_MinY~e0190f6ffc.html">BoundingBox::MinY</a> <span class="badge">字段</span></li><li><a href="../../Algorithms/field/BoundingBox_MaxX~32f50a6cb1.html">BoundingBox::MaxX</a> <span class="badge">字段</span></li><li><a href="../../Algorithms/field/BoundingBox_MaxY~ccf89b43d3.html">BoundingBox::MaxY</a> <span class="badge">字段</span></li><li><a href="../../Algorithms/method/BoundingBox_Empty~6d86681215.html">BoundingBox::Empty</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_FromCenter~4576f3cef1.html">BoundingBox::FromCenter</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Union~6a1c3de4d5.html">BoundingBox::Union</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Width~1f83bd7616.html">BoundingBox::Width</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Height~94ac8adea1.html">BoundingBox::Height</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_CenterX~d7c9cede0a.html">BoundingBox::CenterX</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_CenterY~cc395ab96e.html">BoundingBox::CenterY</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_IsFinite~597a234f4c.html">BoundingBox::IsFinite</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_IsEmpty~3d9ddd1859.html">BoundingBox::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Contains~7fe6844080.html">BoundingBox::Contains</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Contains~1c99ff1cfe.html">BoundingBox::Contains</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Intersects~d92b4a370c.html">BoundingBox::Intersects</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_SquaredDistanceTo~f3e3f64d50.html">BoundingBox::SquaredDistanceTo</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Area~ab389218dd.html">BoundingBox::Area</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Expand~bf0245c2ce.html">BoundingBox::Expand</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Include~bf3139cdd9.html">BoundingBox::Include</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BoundingBox_Include~8db55e43ee.html">BoundingBox::Include</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

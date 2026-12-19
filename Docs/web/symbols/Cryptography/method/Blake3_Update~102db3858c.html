@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blake3::Update（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Blake3::Update</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Blake3.h</code> · 第 409 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>void Update(const void* data, SizeType length)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>追加消息字节。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Blake3</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const void*</code></td><td>数据起点。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>字节数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Blake3.h&quot;
+
+using ExampleType = ASL::Cryptography::Blake3;
+ExampleType instance{};
+instance.Update(nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/field/Blake3_BlockSize~1ffe8ca2c9.html">Blake3::BlockSize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/field/Blake3_ChunkSize~0e7aa9e94e.html">Blake3::ChunkSize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/field/Blake3_DigestSize~6298ab35bc.html">Blake3::DigestSize</a> <span class="badge">字段</span></li><li><a href="../../Cryptography/method/Blake3_Blake3~19c9837050.html">Blake3::Blake3</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_Blake3~98811f15c0.html">Blake3::Blake3</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_Reset~53cc239f67.html">Blake3::Reset</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_ResetKeyed~66a657621a.html">Blake3::ResetKeyed</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_ResetDeriveKey~3f885a4235.html">Blake3::ResetDeriveKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_Update~102db3858c.html">Blake3::Update</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_Final~358999cee1.html">Blake3::Final</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_Compute~1b04b79f69.html">Blake3::Compute</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_ComputeKeyed~e3a9179225.html">Blake3::ComputeKeyed</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_DeriveKey~03ba7ed9c2.html">Blake3::DeriveKey</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Blake3_ComputeHex~6521f8baf6.html">Blake3::ComputeHex</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

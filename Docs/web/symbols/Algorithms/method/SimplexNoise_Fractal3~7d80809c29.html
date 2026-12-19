@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimplexNoise::Fractal3（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SimplexNoise::Fractal3</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/SimplexNoise.h</code> · 第 215 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>float Fractal3(float x, float y, float z, Int32 octaves, float lacunarity = 2.0f, float gain = 0.5f) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>三维分形叠加。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SimplexNoise</code> 实例。 返回类型：<code>float</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>float</code></td><td>X 坐标。</td></tr><tr><td><code>y</code></td><td><code>float</code></td><td>Y 坐标。</td></tr><tr><td><code>z</code></td><td><code>float</code></td><td>Z 坐标。</td></tr><tr><td><code>octaves</code></td><td><code>Int32</code></td><td>层数（1..16，超出按边界截断）。</td></tr><tr><td><code>lacunarity</code></td><td><code>float</code></td><td>每层频率倍数。（默认 <code>2.0f</code>）</td></tr><tr><td><code>gain</code></td><td><code>float</code></td><td>每层振幅倍数。（默认 <code>0.5f</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>float</code></li>
+<li><strong>返回说明</strong>：约 -1..1 的值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/SimplexNoise.h&quot;
+
+using ExampleType = ASL::Algorithms::SimplexNoise;
+ExampleType instance{};
+instance.Fractal3(1.0, 1.0, 1.0, 1, 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>约 -1..1 的值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/SimplexNoise_SimplexNoise~b819e783f1.html">SimplexNoise::SimplexNoise</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SimplexNoise_Noise2~3753548cd2.html">SimplexNoise::Noise2</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SimplexNoise_Noise3~bb393f078d.html">SimplexNoise::Noise3</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SimplexNoise_Fractal2~86f9c02b22.html">SimplexNoise::Fractal2</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/SimplexNoise_Fractal3~7d80809c29.html">SimplexNoise::Fractal3</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

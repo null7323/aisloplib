@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rv32Dominance::IsReachable（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Emulation.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Emulation.html">Emulation</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Rv32Dominance::IsReachable</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Emulation/RiscV/Rv32Dominance.h</code> · 第 154 行 · 命名空间 <code>ASL::Emulation::RiscV</code></p>
+<h2>签名</h2>
+<pre><code>bool IsReachable(UInt32 block) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>块是否从入口可达。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Rv32Dominance</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>block</code></td><td><code>UInt32</code></td><td>块下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：可达返回 true；越界返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Emulation/RiscV/Rv32Dominance.h&quot;
+
+using ExampleType = ASL::Emulation::RiscV::Rv32Dominance;
+ExampleType instance{};
+instance.IsReachable(1);</code></pre>
+<h2>预期结果</h2>
+<p>可达返回 true；越界返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Emulation/method/Rv32Dominance_Rv32Dominance~f5d4f1b789.html">Rv32Dominance::Rv32Dominance</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_Build~a5b6e6fac7.html">Rv32Dominance::Build</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_Error~bc6c0396e9.html">Rv32Dominance::Error</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_BlockCount~1a74aad691.html">Rv32Dominance::BlockCount</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_ReachableCount~b6441477e3.html">Rv32Dominance::ReachableCount</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_EntryBlock~b44e443f55.html">Rv32Dominance::EntryBlock</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_BackEdgeCount~91e5ebe0b2.html">Rv32Dominance::BackEdgeCount</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_LoopCount~011b26512f.html">Rv32Dominance::LoopCount</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_IsReachable~010b31d803.html">Rv32Dominance::IsReachable</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_ImmediateDominator~3832fd7e94.html">Rv32Dominance::ImmediateDominator</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_IsDominator~4a0fd887e4.html">Rv32Dominance::IsDominator</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_DominatorDepth~83db1b837f.html">Rv32Dominance::DominatorDepth</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_DominatorTreeParent~16dcfcd106.html">Rv32Dominance::DominatorTreeParent</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_DominatorTreeChildCount~5d4eccd599.html">Rv32Dominance::DominatorTreeChildCount</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_DominatorTreeChild~44bdd6e8ad.html">Rv32Dominance::DominatorTreeChild</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_LoopHeader~1739770f7d.html">Rv32Dominance::LoopHeader</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_LoopSize~6525416cdd.html">Rv32Dominance::LoopSize</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_LoopDepth~af8c9306e7.html">Rv32Dominance::LoopDepth</a> <span class="badge">方法</span></li><li><a href="../../Emulation/method/Rv32Dominance_LoopContains~6edba596e8.html">Rv32Dominance::LoopContains</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

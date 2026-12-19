@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsyncLogSink::AsyncLogSink（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Diagnostics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Diagnostics.html">Diagnostics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AsyncLogSink::AsyncLogSink</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Diagnostics/Logging/Logging.h</code> · 第 622 行 · 命名空间 <code>ASL::Diagnostics::Logging</code></p>
+<h2>签名</h2>
+<pre><code>explicit AsyncLogSink(ILogSink&amp; target) : inner(target) , running(true) , dropped(0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>包装一个同步 sink 并立即启动后台线程；此后 Write 只入队，业务线程不再等 I/O。</p><h3>补充说明</h3><p>队列无界，因此消费跟不上时内存会持续增长（不会阻塞生产者）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>AsyncLogSink</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>target</code></td><td><code>ILogSink&amp;</code></td><td>被包装的 sink，按引用保存；调用方必须保证它比本对象活得久。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Diagnostics/Logging/Logging.h&quot;
+
+ASL::ILogSink target{};
+ASL::Diagnostics::Logging::AsyncLogSink instance(target);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Diagnostics/method/AsyncLogSink_AsyncLogSink~f8446be963.html">AsyncLogSink::AsyncLogSink</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/AsyncLogSink_-AsyncLogSink~6008ffcaef.html">AsyncLogSink::~AsyncLogSink</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/AsyncLogSink_Write~212432d8c7.html">AsyncLogSink::Write</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/AsyncLogSink_Stop~b6206f83f5.html">AsyncLogSink::Stop</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/AsyncLogSink_Flush~a4c0a1b169.html">AsyncLogSink::Flush</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/AsyncLogSink_DroppedCount~8cecbb102f.html">AsyncLogSink::DroppedCount</a> <span class="badge">方法</span></li><li><a href="../../Diagnostics/method/AsyncLogSink_Name~cc69c9a505.html">AsyncLogSink::Name</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

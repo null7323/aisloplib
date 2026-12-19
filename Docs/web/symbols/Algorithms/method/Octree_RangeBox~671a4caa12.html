@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octree::RangeBox（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Octree::RangeBox</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/Octree.h</code> · 第 419 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>SizeType RangeBox(const Numerics::Vector3&amp; low, const Numerics::Vector3&amp; high, Collections::List&lt;SizeType&gt;&amp; indices) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>轴对齐包围盒查询。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Octree</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>low</code></td><td><code>const Numerics::Vector3&amp;</code></td><td>盒下界。</td></tr><tr><td><code>high</code></td><td><code>const Numerics::Vector3&amp;</code></td><td>盒上界。</td></tr><tr><td><code>indices</code></td><td><code>Collections::List&lt;SizeType&gt;&amp;</code></td><td>输出命中下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：命中数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/Octree.h&quot;
+
+// 准备 indices（类型 Collections::List&lt;SizeType&gt;&amp;）
+using ExampleType = ASL::Algorithms::Octree;
+ExampleType instance{};
+instance.RangeBox({}, {}, indices);</code></pre>
+<h2>预期结果</h2>
+<p>命中数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/Octree_Octree~2a39ca8916.html">Octree::Octree</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/Octree_Insert~89fbdd68af.html">Octree::Insert</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/Octree_RangeSphere~7a5b11db7d.html">Octree::RangeSphere</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/Octree_RangeBox~671a4caa12.html">Octree::RangeBox</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/Octree_Nearest~9f0c4c2d8c.html">Octree::Nearest</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/Octree_KNearest~cb3dcc8874.html">Octree::KNearest</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/Octree_PointCount~7e8663b082.html">Octree::PointCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

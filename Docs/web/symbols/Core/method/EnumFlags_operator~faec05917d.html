@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnumFlags::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EnumFlags::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Core/EnumFlags.h</code> · 第 251 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>constexpr EnumFlags&amp; operator|=(EnumFlags other) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>EnumFlags</code> 对象调用。 返回类型：<code>EnumFlags&amp; operator|=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>EnumFlags</code></td><td>输入参数 <code>other</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>EnumFlags&amp; operator|=</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/EnumFlags.h&quot;
+
+using ExampleType = ASL::EnumFlags;
+ExampleType instance{};
+instance.operator(EnumFlags{});</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/alias/EnumFlags_Underlying~6deeb6f4ef.html">EnumFlags::Underlying</a> <span class="badge">别名</span></li><li><a href="../../Core/alias/EnumFlags_Mask~1eaa72407b.html">EnumFlags::Mask</a> <span class="badge">别名</span></li><li><a href="../../Core/method/EnumFlags_EnumFlags~290f694fb3.html">EnumFlags::EnumFlags</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_EnumFlags~1bdbb82c53.html">EnumFlags::EnumFlags</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_EnumFlags~0307bd1e10.html">EnumFlags::EnumFlags</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_All~2328d06aab.html">EnumFlags::All</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_FromRaw~e67a5c7e12.html">EnumFlags::FromRaw</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Raw~9311279d98.html">EnumFlags::Raw</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_IsEmpty~7a7eddbc08.html">EnumFlags::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_bool~ade42bc6b0.html">EnumFlags::bool</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Has~b8a0281ce2.html">EnumFlags::Has</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Has~87a08dffb1.html">EnumFlags::Has</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_HasAll~e88e64804e.html">EnumFlags::HasAll</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_HasAny~23e6faf9db.html">EnumFlags::HasAny</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Set~79e70196dd.html">EnumFlags::Set</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Set~22f1876ef9.html">EnumFlags::Set</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Clear~42016de3f6.html">EnumFlags::Clear</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Clear~72448ec96d.html">EnumFlags::Clear</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Toggle~6452ea698a.html">EnumFlags::Toggle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Toggle~ddc34f2ed0.html">EnumFlags::Toggle</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Assign~4856a78edc.html">EnumFlags::Assign</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_ClearAll~e5bd005c18.html">EnumFlags::ClearAll</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_Normalize~e715c84fa7.html">EnumFlags::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_~b175cd3bd8.html">EnumFlags::~</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~0422297456.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~eebbad2b5f.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~97997ce427.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~faec05917d.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~aeb078d72e.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~61c333954e.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~60b1a86db2.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~7a22273fb5.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~c82fd9e1ca.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~4f1768ee0d.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~a7f8d7285a.html">EnumFlags::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/EnumFlags_operator~71a404a74d.html">EnumFlags::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CacheControlHeaderValue::MustRevalidate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CacheControlHeaderValue::MustRevalidate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/Headers.h</code> · 第 1845 行 · 命名空间 <code>ASL::Net::Http::Headers</code></p>
+<h2>签名</h2>
+<pre><code>bool MustRevalidate() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>获取 must-revalidate 指令是否启用。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CacheControlHeaderValue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：启用返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/Headers.h&quot;
+
+using ExampleType = ASL::Net::Http::Headers::CacheControlHeaderValue;
+ExampleType instance{};
+instance.MustRevalidate();</code></pre>
+<h2>预期结果</h2>
+<p>启用返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/field/CacheControlHeaderValue_Unset~38862d6f33.html">CacheControlHeaderValue::Unset</a> <span class="badge">字段</span></li><li><a href="../../Net/method/CacheControlHeaderValue_CacheControlHeaderValue~67fcac6f6c.html">CacheControlHeaderValue::CacheControlHeaderValue</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_NoStore~60e9a71e9e.html">CacheControlHeaderValue::NoStore</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetNoStore~7acbbee36f.html">CacheControlHeaderValue::SetNoStore</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_NoTransform~965f555bdc.html">CacheControlHeaderValue::NoTransform</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetNoTransform~316eb588b0.html">CacheControlHeaderValue::SetNoTransform</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_OnlyIfCached~98a076f7c1.html">CacheControlHeaderValue::OnlyIfCached</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetOnlyIfCached~ccdb350c7f.html">CacheControlHeaderValue::SetOnlyIfCached</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_Public~e1fd9175f2.html">CacheControlHeaderValue::Public</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetPublic~931861f671.html">CacheControlHeaderValue::SetPublic</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_MustRevalidate~1b6fd018c9.html">CacheControlHeaderValue::MustRevalidate</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetMustRevalidate~317ff0affe.html">CacheControlHeaderValue::SetMustRevalidate</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_ProxyRevalidate~67c72c3eab.html">CacheControlHeaderValue::ProxyRevalidate</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetProxyRevalidate~0913d7718e.html">CacheControlHeaderValue::SetProxyRevalidate</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_NoCache~1390653289.html">CacheControlHeaderValue::NoCache</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetNoCache~1c4a3f436f.html">CacheControlHeaderValue::SetNoCache</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_MaxStale~8fb1bc862b.html">CacheControlHeaderValue::MaxStale</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetMaxStale~263ba7f960.html">CacheControlHeaderValue::SetMaxStale</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_Private~249ea9783e.html">CacheControlHeaderValue::Private</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetPrivate~820437846e.html">CacheControlHeaderValue::SetPrivate</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_MaxAgeSeconds~2c75bd7902.html">CacheControlHeaderValue::MaxAgeSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetMaxAgeSeconds~1399b5489d.html">CacheControlHeaderValue::SetMaxAgeSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SharedMaxAgeSeconds~b34c500f44.html">CacheControlHeaderValue::SharedMaxAgeSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetSharedMaxAgeSeconds~6b6200bf79.html">CacheControlHeaderValue::SetSharedMaxAgeSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_MaxStaleLimitSeconds~ab22d96b2c.html">CacheControlHeaderValue::MaxStaleLimitSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetMaxStaleLimitSeconds~593938a152.html">CacheControlHeaderValue::SetMaxStaleLimitSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_MinFreshSeconds~1729c74011.html">CacheControlHeaderValue::MinFreshSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_SetMinFreshSeconds~59c57f98b5.html">CacheControlHeaderValue::SetMinFreshSeconds</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_NoCacheHeaders~4d46dd4bcf.html">CacheControlHeaderValue::NoCacheHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_PrivateHeaders~4c90fe7e35.html">CacheControlHeaderValue::PrivateHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_Extensions~2d59b30b4c.html">CacheControlHeaderValue::Extensions</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_NoCacheHeaders~28dc927f9e.html">CacheControlHeaderValue::NoCacheHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_PrivateHeaders~20bcd2e94a.html">CacheControlHeaderValue::PrivateHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_TryParse~f0fe2239bb.html">CacheControlHeaderValue::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_Parse~c27ade0063.html">CacheControlHeaderValue::Parse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_ToString~6c6256a4f7.html">CacheControlHeaderValue::ToString</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_Equals~fa6b580d6c.html">CacheControlHeaderValue::Equals</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CacheControlHeaderValue_GetHashCode~04d3ff58f7.html">CacheControlHeaderValue::GetHashCode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

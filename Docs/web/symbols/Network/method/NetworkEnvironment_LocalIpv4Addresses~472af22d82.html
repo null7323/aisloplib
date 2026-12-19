@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetworkEnvironment::LocalIpv4Addresses（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NetworkEnvironment::LocalIpv4Addresses</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/AdapterInfo.h</code> · 第 691 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>static Collections::List&lt;String&gt; LocalIpv4Addresses()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>本机全部 IPv4 单播地址（包含回环 127.0.0.1 与未启用接口上的地址）。</p><h3>补充说明</h3><p>地址按适配器枚举顺序输出，重复值只保留第一次出现。 枚举失败时返回空列表——本方法没有 error 参数，需要原因时改用 AdapterEnumerator::List。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::LocalIpv4Addresses(...)</code> 直接调用，无需实例。 返回类型：<code>Collections::List&lt;String&gt;</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;String&gt;</code></li>
+<li><strong>返回说明</strong>：点分 IPv4 文本列表；没有地址或枚举失败时为空列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/AdapterInfo.h&quot;
+
+ASL::Network::NetworkEnvironment::LocalIpv4Addresses();</code></pre>
+<h2>预期结果</h2>
+<p>点分 IPv4 文本列表；没有地址或枚举失败时为空列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/method/NetworkEnvironment_IsNetworkAvailable~e11b239146.html">NetworkEnvironment::IsNetworkAvailable</a> <span class="badge">方法</span></li><li><a href="../../Network/method/NetworkEnvironment_LocalIpv4Addresses~472af22d82.html">NetworkEnvironment::LocalIpv4Addresses</a> <span class="badge">方法</span></li><li><a href="../../Network/method/NetworkEnvironment_PrimaryDnsSuffix~3b014aa1c5.html">NetworkEnvironment::PrimaryDnsSuffix</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

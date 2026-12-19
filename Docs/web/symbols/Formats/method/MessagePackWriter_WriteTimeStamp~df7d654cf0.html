@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MessagePackWriter::WriteTimeStamp（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MessagePackWriter::WriteTimeStamp</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/MessagePack.h</code> · 第 464 行 · 命名空间 <code>ASL::Formats::MessagePack</code></p>
+<h2>签名</h2>
+<pre><code>void WriteTimeStamp(Int64 seconds, UInt32 nanoseconds = 0)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>写入 TimeStamp 扩展（类型号 -1），自动选择 32 / 64 / 96 位形式。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MessagePackWriter</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>seconds</code></td><td><code>Int64</code></td><td>自 Unix 纪元起的秒数。</td></tr><tr><td><code>nanoseconds</code></td><td><code>UInt32</code></td><td>纳秒部分，取值 0 到 999999999。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/MessagePack.h&quot;
+
+using ExampleType = ASL::Formats::MessagePack::MessagePackWriter;
+ExampleType instance{};
+instance.WriteTimeStamp(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/MessagePackWriter_MessagePackWriter~7d2eddcdab.html">MessagePackWriter::MessagePackWriter</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_MessagePackWriter~a2aaf1f743.html">MessagePackWriter::MessagePackWriter</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_MessagePackWriter~cd2702ac1c.html">MessagePackWriter::MessagePackWriter</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_operator~1dfb2eec6e.html">MessagePackWriter::operator</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_MessagePackWriter~0267462459.html">MessagePackWriter::MessagePackWriter</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_operator~bb6c9ff53e.html">MessagePackWriter::operator</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_-MessagePackWriter~05a7e3c3f7.html">MessagePackWriter::~MessagePackWriter</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteNil~29ae4a52a1.html">MessagePackWriter::WriteNil</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteBoolean~c36cbd7316.html">MessagePackWriter::WriteBoolean</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteUInt64~9fc0c39dfe.html">MessagePackWriter::WriteUInt64</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteInt64~b2944cc2a2.html">MessagePackWriter::WriteInt64</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteDouble~00ef5a788e.html">MessagePackWriter::WriteDouble</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteSingle~c8902e6a64.html">MessagePackWriter::WriteSingle</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteString~2c5ef0d5e3.html">MessagePackWriter::WriteString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteBinary~953ed67881.html">MessagePackWriter::WriteBinary</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteArrayHeader~19899cb87c.html">MessagePackWriter::WriteArrayHeader</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteMapHeader~0aed676091.html">MessagePackWriter::WriteMapHeader</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteExtension~86d41db0f5.html">MessagePackWriter::WriteExtension</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_WriteTimeStamp~df7d654cf0.html">MessagePackWriter::WriteTimeStamp</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_Size~85bb63624f.html">MessagePackWriter::Size</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/MessagePackWriter_Encode~68ccd3e42c.html">MessagePackWriter::Encode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>
