@@ -1400,3 +1400,6 @@
 
 // ---- 第 823 批：任意字符集合裁剪快速路径 ----
 #include "Text/TrimSetFast.h"
+
+// ---- 第 824 批：多分隔符零拷贝分词游标 ----
+#include "Text/SplitAnyFast.h"

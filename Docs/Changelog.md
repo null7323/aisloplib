@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 多分隔符零拷贝分词游标
+- 新增 ASL/Text/SplitAnyFast.h：256 项分隔符位图、游标式 Next/Count/Collect、去空段与限量；与 StringView::SplitAny 对拍（Round824，约 500 checks）。
+
 ### 任意字符集合裁剪快速路径
 - 新增 ASL/Text/TrimSetFast.h：256 项字符集合位图、零拷贝视图/原地收缩、IsAllInSet 与 CountOutside；与朴素集合裁剪对拍（Round823，约 250 checks）。
 

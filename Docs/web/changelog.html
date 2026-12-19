@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="多分隔符零拷贝分词游标">多分隔符零拷贝分词游标</h3>
+<ul><li>新增 ASL/Text/SplitAnyFast.h：256 项分隔符位图、游标式 Next/Count/Collect、去空段与限量；与 StringView::SplitAny 对拍（Round824，约 500 checks）。</li></ul>
 <h3 id="任意字符集合裁剪快速路径">任意字符集合裁剪快速路径</h3>
 <ul><li>新增 ASL/Text/TrimSetFast.h：256 项字符集合位图、零拷贝视图/原地收缩、IsAllInSet 与 CountOutside；与朴素集合裁剪对拍（Round823，约 250 checks）。</li></ul>
 <h3 id="文档大幅优化逐符号独立网页与目录整理">文档大幅优化：逐符号独立网页与目录整理</h3>

@@ -1416,6 +1416,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/CharClassFast.h"
         # 第 823 批（任意字符集合裁剪快速路径）
         "ASL/Text/TrimSetFast.h"
+        # 第 824 批（多分隔符零拷贝分词游标）
+        "ASL/Text/SplitAnyFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

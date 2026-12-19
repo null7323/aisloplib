@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 82 |
-| 类型 / 别名 | 180 |
-| 方法 / 函数 | 783 |
-| 字段 | 199 |
+| 头文件 | 83 |
+| 类型 / 别名 | 182 |
+| 方法 / 函数 | 788 |
+| 字段 | 203 |
 | 枚举值 | 111 |
-| 符号总数 | 1273 |
-| 已文档化 | 1273 |
+| 符号总数 | 1284 |
+| 已文档化 | 1284 |
 
 ## 头文件
 
@@ -56,6 +56,7 @@
 - `ASL/Text/SecretMasking.h`
 - `ASL/Text/Slugify.h`
 - `ASL/Text/Sparkline.h`
+- `ASL/Text/SplitAnyFast.h`
 - `ASL/Text/SprintfFormat.h`
 - `ASL/Text/StringAlgorithms.h`
 - `ASL/Text/StringFormat.h`
@@ -5753,6 +5754,110 @@ class Slugify final {
 
 ASCII slug 生成器；全部为静态函数，无状态且线程安全。
 
+## ASL/Text/SplitAnyFast.h
+
+#### `SplitAnyFast`（类型）
+
+```cpp
+class SplitAnyFast final {
+```
+
+按任意 ASCII 分隔符集合切分的零拷贝游标。
+
+#### `SplitAnyFast::Cursor`（类型）
+
+```cpp
+struct Cursor {
+```
+
+分词游标：源视图、当前位置与分隔符位图。
+
+#### `SplitAnyFast::Cursor::Source`（字段）
+
+```cpp
+StringView Source
+```
+
+待扫描源文本。
+
+#### `SplitAnyFast::Cursor::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+当前读取偏移。
+
+#### `SplitAnyFast::Cursor::Separators`（字段）
+
+```cpp
+UInt8 Separators[256] = {}
+```
+
+256 项分隔符位图（1 表示该字节为分隔符）。
+
+#### `SplitAnyFast::Cursor::Done`（字段）
+
+```cpp
+bool Done = false
+```
+
+是否已产出最后一个片段（用于无分隔符与末尾空段）。
+
+#### `SplitAnyFast::SplitAnyFast`（方法）
+
+```cpp
+SplitAnyFast()
+```
+
+静态类，禁止实例化。
+
+#### `SplitAnyFast::Begin`（方法）
+
+```cpp
+static Cursor Begin(StringView text, StringView separators) noexcept
+```
+
+构建指向文本起点的分词游标。
+
+- 参数 `text`：源文本。
+- 参数 `separators`：任意字符分隔符集合；空集合视为无分隔符。
+- 返回：已布置位图的游标。
+#### `SplitAnyFast::Next`（方法）
+
+```cpp
+static bool Next(Cursor& cursor, StringView& piece) noexcept
+```
+
+读取下一个字段视图。
+
+- 参数 `cursor`：读写游标。
+- 参数 `piece`：成功时写入片段视图，结束后为空；片段可为空串。
+- 返回：仍有片段返回 true，读完返回 false。
+#### `SplitAnyFast::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text, StringView separators) noexcept
+```
+
+统计切分后的片段总数（含空片段）。
+
+- 参数 `text`：源文本。
+- 参数 `separators`：分隔符集合。
+- 返回：片段个数；空文本返回 1。
+#### `SplitAnyFast::Collect`（方法）
+
+```cpp
+static Collections::List<StringView> Collect( StringView text, StringView separators, bool removeEmpty = false, SizeType limit = 0)
+```
+
+收集全部片段视图。
+
+- 参数 `text`：源文本。
+- 参数 `separators`：分隔符集合。
+- 参数 `removeEmpty`：true 时丢弃空片段。
+- 参数 `limit`：最多收集片段数；0 表示不限制。
+- 返回：片段视图列表，生命周期与 text 一致。
 ## ASL/Text/StringAlgorithms.h
 
 #### `BasicStringAlgorithms`（类型）
