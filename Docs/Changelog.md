@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### IPv4 严格解析与格式化
+- 新增 ASL/Net/Ipv4ParseFast.h：单遍四段严格解析（拒前导零/空白/越界）、主机序 UInt32 与无 snprintf 格式化、AppendNormalized 失败不改输出；与朴素解析随机对拍（Round857，约 700 checks）。
+
 ### Cookie 请求头零拷贝解析
 - 新增 ASL/Net/CookieParseFast.h：分号切分、OWS 修剪、首等号拆分、TryGet 首匹配与失败保持输出；引号值/值含等号/重复名/末段无分号边界对拍（Round856，73 checks）。
 

@@ -1482,6 +1482,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Net/UrlCodecFast.h"
         # 第 856 批（Cookie 请求头零拷贝解析）
         "ASL/Net/CookieParseFast.h"
+        # 第 857 批（IPv4 严格解析与格式化）
+        "ASL/Net/Ipv4ParseFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

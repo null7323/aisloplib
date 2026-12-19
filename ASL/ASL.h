@@ -1499,3 +1499,6 @@
 
 // ---- 第 856 批：Cookie 请求头零拷贝解析 ----
 #include "Net/CookieParseFast.h"
+
+// ---- 第 857 批：IPv4 严格解析与格式化 ----
+#include "Net/Ipv4ParseFast.h"

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 89 |
-| 类型 / 别名 | 319 |
-| 方法 / 函数 | 1241 |
+| 头文件 | 90 |
+| 类型 / 别名 | 320 |
+| 方法 / 函数 | 1246 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2580 |
-| 已文档化 | 2580 |
+| 符号总数 | 2586 |
+| 已文档化 | 2586 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
+- `ASL/Net/Ipv4ParseFast.h`
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
@@ -2129,6 +2130,66 @@ static bool ParseResponse(const std::string& text, ImapResponse& response, SizeT
 
 解析一条响应；失败返回 false 且 response 不变。
 
+## ASL/Net/Ipv4ParseFast.h
+
+#### `Ipv4ParseFast`（类型）
+
+```cpp
+class Ipv4ParseFast final {
+```
+
+IPv4 文本地址解析与格式化工具。
+
+#### `Ipv4ParseFast::Ipv4ParseFast`（方法）
+
+```cpp
+Ipv4ParseFast()
+```
+
+静态类，禁止实例化。
+
+#### `Ipv4ParseFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt32& address) noexcept
+```
+
+解析严格点分十进制 IPv4 地址。
+
+- 参数 `text`：形如 "192.168.0.1" 的文本。
+- 参数 `address`：成功时写入主机序 UInt32（高字节为第一段），失败保持不变。
+- 返回：恰好 4 段且每段 0..255、无前导零（单个 0 除外）、无空白返回 true。
+#### `Ipv4ParseFast::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+检查文本是否为合法严格 IPv4 地址。
+
+- 参数 `text`：待检查文本。
+- 返回：合法返回 true。
+#### `Ipv4ParseFast::Format`（方法）
+
+```cpp
+static String Format(UInt32 address)
+```
+
+把主机序 UInt32 地址格式化为点分十进制。
+
+- 参数 `address`：高字节为第 1 段的 32 位地址。
+- 返回：点分十进制文本，无多余前导零。
+#### `Ipv4ParseFast::AppendNormalized`（方法）
+
+```cpp
+static bool AppendNormalized(StringView text, String& output)
+```
+
+把点分十进制文本追加到目标字符串（先校验，失败不改目标）。
+
+- 参数 `text`：IPv4 文本。
+- 参数 `output`：追加目标。
+- 返回：合法并追加成功返回 true。
 ## ASL/Net/IrcMessage.h
 
 #### `IrcMessage`（类型）
