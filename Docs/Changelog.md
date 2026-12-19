@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### UInt64→UInt32 开放寻址哈希索引
+- 新增 ASL/Collections/HashIndexFast.h：splitmix64 混合、线性探测、墓碑与 0.7 装载率重哈希、Insert/Set/Find/Erase/Reserve；与 unordered_map 4000 步随机对拍（Round838，约 18100 checks）。
+
 ### 固定大小块池
 - 新增 ASL/Memory/BlockPoolFast.h：外部存储切分、块内嵌空闲索引链表、O(1) Acquire/Release、归属与对齐校验、Reset；随机/边界与隔离对拍（Round837，约 130 checks）。
 

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 115 |
-| 类型 / 别名 | 339 |
-| 方法 / 函数 | 2250 |
-| 字段 | 68 |
+| 头文件 | 116 |
+| 类型 / 别名 | 341 |
+| 方法 / 函数 | 2261 |
+| 字段 | 71 |
 | 枚举值 | 5 |
-| 符号总数 | 2662 |
-| 已文档化 | 2662 |
+| 符号总数 | 2678 |
+| 已文档化 | 2678 |
 
 ## 头文件
 
@@ -56,6 +56,7 @@
 - `ASL/Collections/ForwardLinkedList.h`
 - `ASL/Collections/GapBuffer.h`
 - `ASL/Collections/GapBufferBatch.h`
+- `ASL/Collections/HashIndexFast.h`
 - `ASL/Collections/HashSet.h`
 - `ASL/Collections/HeapsAndQueues.h`
 - `ASL/Collections/IndexBinaryHeap.h`
@@ -9201,6 +9202,154 @@ static SizeType Count(const GapBuffer<T>& buffer, T value)
 - 参数 `buffer`：缓冲。
 - 参数 `value`：目标元素。
 - 返回：次数。
+## ASL/Collections/HashIndexFast.h
+
+#### `HashIndexFast`（类型）
+
+```cpp
+class HashIndexFast final {
+```
+
+64 位键到 32 位值的开放寻址哈希索引。
+
+#### `HashIndexFast::Slot`（类型）
+
+```cpp
+struct Slot {
+```
+
+哈希槽：键、值与使用状态。
+
+#### `HashIndexFast::Slot::Key`（字段）
+
+```cpp
+UInt64 Key
+```
+
+键值（State 为 0 时无意义）。
+
+#### `HashIndexFast::Slot::Value`（字段）
+
+```cpp
+UInt32 Value
+```
+
+映射到的 32 位值。
+
+#### `HashIndexFast::Slot::State`（字段）
+
+```cpp
+UInt8 State
+```
+
+槽状态：0 空，1 占用，2 墓碑。
+
+#### `HashIndexFast::HashIndexFast`（方法）
+
+```cpp
+HashIndexFast()
+```
+
+构造空索引。
+
+#### `HashIndexFast::Mix`（方法）
+
+```cpp
+static UInt64 Mix(UInt64 key) noexcept
+```
+
+splitmix64 混合函数。
+
+- 参数 `key`：原始 64 位键。
+- 返回：雪崩混合后的 64 位哈希值。
+#### `HashIndexFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前映射条目数。
+
+- 返回：有效键值对个数。
+#### `HashIndexFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+当前槽数组容量（2 的幂）。
+
+- 返回：槽个数；未分配时为 0。
+#### `HashIndexFast::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空所有映射但保留容量。
+
+#### `HashIndexFast::Reserve`（方法）
+
+```cpp
+bool Reserve(SizeType expectedCount)
+```
+
+预留容量以容纳期望条目数，必要时原地重哈希。
+
+- 参数 `expectedCount`：期望下界。
+- 返回：成功（含已足够）返回 true。
+#### `HashIndexFast::Insert`（方法）
+
+```cpp
+bool Insert(UInt64 key, UInt32 value)
+```
+
+插入新键；键已存在时失败且不覆盖。
+
+- 参数 `key`：键。
+- 参数 `value`：关联值。
+- 返回：插入成功返回 true；键已存在返回 false。
+#### `HashIndexFast::Set`（方法）
+
+```cpp
+bool Set(UInt64 key, UInt32 value)
+```
+
+写入键值：键存在时覆盖值，不存在时插入。
+
+- 参数 `key`：键。
+- 参数 `value`：新值。
+- 返回：创建了新条目返回 true，覆盖已有条目返回 false。
+#### `HashIndexFast::Find`（方法）
+
+```cpp
+bool Find(UInt64 key, UInt32& value) const noexcept
+```
+
+按键查找关联值。
+
+- 参数 `key`：键。
+- 参数 `value`：命中时写入关联值，未命中保持不变。
+- 返回：命中返回 true。
+#### `HashIndexFast::Erase`（方法）
+
+```cpp
+bool Erase(UInt64 key) noexcept
+```
+
+按键删除条目（写入墓碑）。
+
+- 参数 `key`：键。
+- 返回：键存在并删除返回 true；不存在返回 false。
+#### `HashIndexFast::Slots`（方法）
+
+```cpp
+const List<Slot>& Slots() const noexcept
+```
+
+只读访问槽数组（用于遍历或诊断）。
+
+- 返回：槽列表常量引用。
 ## ASL/Collections/HashSet.h
 
 #### `HashSet`（类型）

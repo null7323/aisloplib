@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="uint64uint32-开放寻址哈希索引">UInt64→UInt32 开放寻址哈希索引</h3>
+<ul><li>新增 ASL/Collections/HashIndexFast.h：splitmix64 混合、线性探测、墓碑与 0.7 装载率重哈希、Insert/Set/Find/Erase/Reserve；与 unordered_map 4000 步随机对拍（Round838，约 18100 checks）。</li></ul>
 <h3 id="固定大小块池">固定大小块池</h3>
 <ul><li>新增 ASL/Memory/BlockPoolFast.h：外部存储切分、块内嵌空闲索引链表、O(1) Acquire/Release、归属与对齐校验、Reset；随机/边界与隔离对拍（Round837，约 130 checks）。</li></ul>
 <h3 id="线性竞技场分配器">线性竞技场分配器</h3>

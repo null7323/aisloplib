@@ -1442,3 +1442,6 @@
 
 // ---- 第 837 批：固定大小块池 ----
 #include "Memory/BlockPoolFast.h"
+
+// ---- 第 838 批：UInt64→UInt32 开放寻址哈希索引 ----
+#include "Collections/HashIndexFast.h"
