@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### BDF 位图字体
+- 新增 ASL/Formats/BdfFont.h：FONT/SIZE/FONTBOUNDINGBOX、属性块、字形 BBX 与位图行、写出往返；
+  位图行数/非法十六进制行/缺失头尾报错且不修改输出（Round742，18 checks）。
+
 ### ZSoft PCX 图像
 - 新增 ASL/Formats/PcxImage.h：128 字节头、RLE 编解码、尾部 256 色调色板与写出往返；
   头/尺寸/截断错误报错且不修改输出（Round741，12 checks）。

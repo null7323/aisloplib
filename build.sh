@@ -1264,6 +1264,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/IcoFile.h"
         # 第 741 批（ZSoft PCX 图像）
         "ASL/Formats/PcxImage.h"
+        # 第 742 批（BDF 位图字体）
+        "ASL/Formats/BdfFont.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

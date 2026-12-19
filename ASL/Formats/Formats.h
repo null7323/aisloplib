@@ -178,3 +178,4 @@
 #include "WavAudio.h"
 #include "IcoFile.h"
 #include "PcxImage.h"
+#include "BdfFont.h"
