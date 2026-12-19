@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### JSON 字符串转义查表快速路径
+- 新增 ASL/Serialization/JsonStringFast.h：256 项转义宽度表、精确长度预计算与一次 Reserve、安全区段批量拷贝；与 JsonValue::ToText 全字节对拍（Round814，383 checks）。
+
 ### ASCII 空白分词零拷贝游标
 - 新增 ASL/Text/WhitespaceSplitFast.h：256 项空白查表、游标式单遍分词、Count/Collect/EqualsTokens/SkipWhitespace；与 StringView::SplitAny 对拍（Round813，68 checks）。
 

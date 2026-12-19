@@ -1396,6 +1396,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Collections/SortFast.h"
         # 第 813 批（ASCII 空白分词零拷贝游标）
         "ASL/Text/WhitespaceSplitFast.h"
+        # 第 814 批（JSON 字符串转义查表快速路径）
+        "ASL/Serialization/JsonStringFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

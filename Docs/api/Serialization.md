@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 14 |
-| 类型 / 别名 | 54 |
-| 方法 / 函数 | 414 |
+| 头文件 | 15 |
+| 类型 / 别名 | 55 |
+| 方法 / 函数 | 419 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 556 |
-| 已文档化 | 556 |
+| 符号总数 | 562 |
+| 已文档化 | 562 |
 
 ## 头文件
 
@@ -22,6 +22,7 @@
 - `ASL/Serialization/JsonScan.h`
 - `ASL/Serialization/JsonSchema.h`
 - `ASL/Serialization/JsonSerializer.h`
+- `ASL/Serialization/JsonStringFast.h`
 - `ASL/Serialization/Protobuf.h`
 - `ASL/Serialization/Serialization.h`
 - `ASL/Serialization/Utf8JsonReader.h`
@@ -2787,6 +2788,66 @@ inline String ToJsonText(const T& object, bool pretty = false)
 - 参数 `object`：其类型与用途由方法签名决定。
 - 参数 `pretty`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Serialization/JsonStringFast.h
+
+#### `JsonStringFast`（类型）
+
+```cpp
+class JsonStringFast final {
+```
+
+JSON 字符串转义快速路径。
+
+#### `JsonStringFast::JsonStringFast`（方法）
+
+```cpp
+JsonStringFast()
+```
+
+静态类，禁止实例化。
+
+#### `JsonStringFast::EscapeWidthTable`（方法）
+
+```cpp
+static const UInt8* EscapeWidthTable() noexcept
+```
+
+返回 256 项转义长度表（不含首尾引号）。
+
+- 返回：表指针：普通字节为 1，需转义字节为 2 或 6。
+#### `JsonStringFast::EscapedLength`（方法）
+
+```cpp
+static SizeType EscapedLength(StringView text, bool quoted = true) noexcept
+```
+
+计算转义后所需字节数。
+
+- 参数 `text`：原始文本。
+- 参数 `quoted`：是否包含首尾双引号。
+- 返回：精确字节数或 0（输入为空且 quoted 为 false）。
+#### `JsonStringFast::AppendEscaped`（方法）
+
+```cpp
+static void AppendEscaped(StringView text, String& output, bool quoted = true)
+```
+
+把转义结果追加到已有 String，一次预留精确容量。
+
+- 参数 `text`：原始文本。
+- 参数 `output`：目标字符串（内容为已有前缀 + 转义结果）。
+- 参数 `quoted`：是否写入首尾双引号。
+#### `JsonStringFast::Escape`（方法）
+
+```cpp
+static String Escape(StringView text, bool quoted = true)
+```
+
+转义为独立 JSON 字符串。
+
+- 参数 `text`：原始文本。
+- 参数 `quoted`：是否包含首尾双引号。
+- 返回：转义后的字符串。
 ## ASL/Serialization/Protobuf.h
 
 #### `WireType`（类型）

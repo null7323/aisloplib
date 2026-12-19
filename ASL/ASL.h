@@ -1370,3 +1370,6 @@
 
 // ---- 第 813 批：ASCII 空白分词零拷贝游标 ----
 #include "Text/WhitespaceSplitFast.h"
+
+// ---- 第 814 批：JSON 字符串转义查表快速路径 ----
+#include "Serialization/JsonStringFast.h"
