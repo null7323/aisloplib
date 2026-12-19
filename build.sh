@@ -1426,6 +1426,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/HexFast.h"
         # 第 828 批（贪心单词换行快速路径）
         "ASL/Text/WordWrapFast.h"
+        # 第 829 批（零拷贝行游标）
+        "ASL/Text/LineScanFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

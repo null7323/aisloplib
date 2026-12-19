@@ -1415,3 +1415,6 @@
 
 // ---- 第 828 批：贪心单词换行快速路径 ----
 #include "Text/WordWrapFast.h"
+
+// ---- 第 829 批：零拷贝行游标 ----
+#include "Text/LineScanFast.h"

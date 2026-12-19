@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 87 |
-| 类型 / 别名 | 186 |
-| 方法 / 函数 | 814 |
-| 字段 | 203 |
+| 头文件 | 88 |
+| 类型 / 别名 | 188 |
+| 方法 / 函数 | 820 |
+| 字段 | 206 |
 | 枚举值 | 111 |
-| 符号总数 | 1314 |
-| 已文档化 | 1314 |
+| 符号总数 | 1325 |
+| 已文档化 | 1325 |
 
 ## 头文件
 
@@ -38,6 +38,7 @@
 - `ASL/Text/LexicalCast.h`
 - `ASL/Text/LineEndingNormalizeFast.h`
 - `ASL/Text/LineIndex.h`
+- `ASL/Text/LineScanFast.h`
 - `ASL/Text/MarkdownRenderer.h`
 - `ASL/Text/MorseCode.h`
 - `ASL/Text/MustacheTemplate.h`
@@ -3247,6 +3248,109 @@ SizeType Column(SizeType offset) const noexcept
 
 - 参数 `offset`：字节偏移。
 - 返回：列号；越界返回 InvalidIndex。
+## ASL/Text/LineScanFast.h
+
+#### `LineScanFast`（类型）
+
+```cpp
+class LineScanFast final {
+```
+
+零拷贝逐行扫描游标工具。
+
+#### `LineScanFast::Cursor`（类型）
+
+```cpp
+struct Cursor {
+```
+
+扫描状态：源文本、当前偏移与已读行号。
+
+#### `LineScanFast::Cursor::Source`（字段）
+
+```cpp
+StringView Source
+```
+
+源文本视图。
+
+#### `LineScanFast::Cursor::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+下一行起始字节偏移。
+
+#### `LineScanFast::Cursor::LineIndex`（字段）
+
+```cpp
+SizeType LineIndex
+```
+
+已返回行数（从 0 开始计数）。
+
+#### `LineScanFast::LineScanFast`（方法）
+
+```cpp
+LineScanFast()
+```
+
+静态类，禁止实例化。
+
+#### `LineScanFast::Begin`（方法）
+
+```cpp
+static Cursor Begin(StringView text) noexcept
+```
+
+创建指向文本起点的行游标。
+
+- 参数 `text`：源文本。
+- 返回：初始游标。
+#### `LineScanFast::Next`（方法）
+
+```cpp
+static bool Next(Cursor& cursor, StringView& line) noexcept
+```
+
+读取下一行内容（不含行尾换行符）。
+
+- 参数 `cursor`：读写游标，成功后推进到下一行。
+- 参数 `line`：输出行视图；结束后清空。
+- 返回：读到一行返回 true；到达末尾返回 false。
+#### `LineScanFast::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计文本行数（空文本为 0，末尾换行不额外计行）。
+
+- 参数 `text`：源文本。
+- 返回：行数。
+#### `LineScanFast::Collect`（方法）
+
+```cpp
+static Collections::List<StringView> Collect(StringView text)
+```
+
+收集全部行视图。
+
+- 参数 `text`：源文本。
+- 返回：行视图列表，生命周期与 text 一致。
+#### `LineScanFast::LineAt`（方法）
+
+```cpp
+static bool LineAt(StringView text, SizeType lineIndex, StringView& line) noexcept
+```
+
+按零基行号取单行视图。
+
+- 参数 `text`：源文本。
+- 参数 `lineIndex`：目标行号（从 0 开始）。
+- 参数 `line`：命中行视图。
+- 返回：行号存在返回 true，否则 false 且不修改 line。
 ## ASL/Text/MarkdownRenderer.h
 
 #### `MarkdownRenderer`（类型）

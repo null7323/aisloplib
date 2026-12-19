@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 零拷贝行游标
+- 新增 ASL/Text/LineScanFast.h：统一 LF/CRLF/CR 行尾零拷贝扫描、末尾换行不补空行、Count/Collect/LineAt 与行号推进；与朴素切分对拍（Round829，184 checks）。
+
 ### 贪心单词换行快速路径
 - 新增 ASL/Text/WordWrapFast.h：单遍扫描回退覆盖行尾空白、硬断行/CRLF 保留、长词可选硬切、精确预留与行数统计；与朴素参考实现对拍（Round828，114 checks）。
 
