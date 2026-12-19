@@ -1404,6 +1404,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Compression/PackBitsFast.h"
         # 第 817 批（行尾归一化快速路径）
         "ASL/Text/LineEndingNormalizeFast.h"
+        # 第 818 批（有序数组二分与指数搜索快速路径）
+        "ASL/Algorithms/BinarySearchFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

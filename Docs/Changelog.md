@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 有序数组二分与指数搜索快速路径
+- 新增 ASL/Algorithms/BinarySearchFast.h：LowerBound/UpperBound/EqualRange/Contains/Rank/GallopingLowerBound，无递归与 galloping 前端扩张；与 STL 对拍（Round818，1709 checks）。
+
 ### 行尾归一化快速路径
 - 新增 ASL/Text/LineEndingNormalizeFast.h：CRLF/CR → LF 单遍精确预留、安全区段批量拷贝、原地压缩与行尾分类统计；与朴素实现对拍（Round817，465 checks）。
 

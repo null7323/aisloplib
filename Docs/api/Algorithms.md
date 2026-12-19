@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 170 |
-| 类型 / 别名 | 240 |
-| 方法 / 函数 | 1024 |
-| 字段 | 202 |
+| 头文件 | 171 |
+| 类型 / 别名 | 242 |
+| 方法 / 函数 | 1033 |
+| 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1485 |
-| 已文档化 | 1485 |
+| 符号总数 | 1498 |
+| 已文档化 | 1498 |
 
 ## 头文件
 
@@ -25,6 +25,7 @@
 - `ASL/Algorithms/BTreeMap.h`
 - `ASL/Algorithms/BallTree.h`
 - `ASL/Algorithms/BinaryLifting.h`
+- `ASL/Algorithms/BinarySearchFast.h`
 - `ASL/Algorithms/BinaryTrie.h`
 - `ASL/Algorithms/BipartiteMatching.h`
 - `ASL/Algorithms/BurrowsWheeler.h`
@@ -1134,6 +1135,156 @@ static bool SolveMaximize(const T* cost, SizeType rows, SizeType columns, const 
 - 参数 `error`：失败原因；成功时清空。
 - 类型参数 `T`：成本（收益）元素类型（整数或浮点）。
 - 返回：成功返回 true。
+## ASL/Algorithms/BinarySearchFast.h
+
+#### `BinarySearchFast`（类型）
+
+```cpp
+class BinarySearchFast final {
+```
+
+有序连续区间的二分/指数搜索工具。
+
+#### `BinarySearchFast::Range`（类型）
+
+```cpp
+struct Range {
+```
+
+等值或插入位置区间。
+
+#### `BinarySearchFast::Range::Begin`（字段）
+
+```cpp
+SizeType Begin
+```
+
+第一个不小于目标值的下标。
+
+#### `BinarySearchFast::Range::End`（字段）
+
+```cpp
+SizeType End
+```
+
+第一个大于目标值的下标（半开区间末端）。
+
+#### `BinarySearchFast::Range::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+区间是否为空。
+
+- 返回：Begin >= End 时返回 true。
+#### `BinarySearchFast::Range::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+区间内元素个数。
+
+- 返回：End - Begin。
+#### `BinarySearchFast::BinarySearchFast`（方法）
+
+```cpp
+BinarySearchFast()
+```
+
+静态类，禁止实例化。
+
+#### `BinarySearchFast::LowerBound`（方法）
+
+```cpp
+static SizeType LowerBound(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+查找第一个满足 !comparison(data[i], value) 的下标。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数（须按 comparison 非递减排列）。
+- 参数 `value`：目标值。
+- 参数 `comparison`：元素与目标的比较器，返回 element < value。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：下界下标，范围 [0, count]。
+#### `BinarySearchFast::UpperBound`（方法）
+
+```cpp
+static SizeType UpperBound(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+查找第一个满足 comparison(value, data[i]) 的下标。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：目标与元素的比较器，返回 value < element。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：上界下标，范围 [0, count]。
+#### `BinarySearchFast::EqualRange`（方法）
+
+```cpp
+static Range EqualRange(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+用同一比较器求等值元素的半开下标区间。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器，返回 element < value。
+- 返回：等值范围；不存在时 Begin == End。
+#### `BinarySearchFast::Contains`（方法）
+
+```cpp
+static bool Contains(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+判断有序数组中是否存在等值元素。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器。
+- 返回：存在返回 true。
+#### `BinarySearchFast::GallopingLowerBound`（方法）
+
+```cpp
+static SizeType GallopingLowerBound(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+指数（galloping）下界搜索：从前端按 1,2,4,... 扩张后折半。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器。
+- 返回：下界下标，与 LowerBound 完全一致。
+#### `BinarySearchFast::Rank`（方法）
+
+```cpp
+static SizeType Rank(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+统计严格小于目标值的元素个数（在有序数组中等价于下界）。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器。
+- 返回：小于目标值的元素数。
 ## ASL/Algorithms/CentroidDecomposition.h
 
 #### `CentroidDecomposition`（类型）
