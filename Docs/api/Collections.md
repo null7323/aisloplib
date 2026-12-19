@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 111 |
-| 类型 / 别名 | 335 |
-| 方法 / 函数 | 2215 |
-| 字段 | 67 |
+| 头文件 | 112 |
+| 类型 / 别名 | 336 |
+| 方法 / 函数 | 2225 |
+| 字段 | 68 |
 | 枚举值 | 5 |
-| 符号总数 | 2622 |
-| 已文档化 | 2622 |
+| 符号总数 | 2634 |
+| 已文档化 | 2634 |
 
 ## 头文件
 
@@ -22,6 +22,7 @@
 - `ASL/Collections/BidirectionalMap.h`
 - `ASL/Collections/BinomialHeap.h`
 - `ASL/Collections/BitArray.h`
+- `ASL/Collections/BitBlitFast.h`
 - `ASL/Collections/BitMatrix.h`
 - `ASL/Collections/BitSet2D.h`
 - `ASL/Collections/BitpackedVector.h`
@@ -1956,6 +1957,131 @@ void Swap(BitArray& other) noexcept
 
 - 参数 `other`：参与比较或合并的另一个对象。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Collections/BitBlitFast.h
+
+#### `BitBlitFast`（类型）
+
+```cpp
+class BitBlitFast final {
+```
+
+字对齐批量位运算快速路径。
+
+#### `BitBlitFast::BitBlitFast`（方法）
+
+```cpp
+BitBlitFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitBlitFast::BitsPerWord`（字段）
+
+```cpp
+static constexpr SizeType BitsPerWord = 64
+```
+
+每个 UInt64 字的位数。
+
+#### `BitBlitFast::WordsFor`（方法）
+
+```cpp
+static SizeType WordsFor(SizeType bitCount) noexcept
+```
+
+计算覆盖 bitCount 位所需的 UInt64 字数。
+
+- 参数 `bitCount`：位数。
+- 返回：字数；0 位返回 0。
+#### `BitBlitFast::TailMask`（方法）
+
+```cpp
+static UInt64 TailMask(SizeType bitCount) noexcept
+```
+
+计算最后一个字中有效位的掩码。
+
+- 参数 `bitCount`：位数。
+- 返回：尾字有效位掩码（位数为 64 的倍数时返回 ~0ull）。
+#### `BitBlitFast::AndInto`（方法）
+
+```cpp
+static void AndInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位与（dst &= src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::OrInto`（方法）
+
+```cpp
+static void OrInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位或（dst |= src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::XorInto`（方法）
+
+```cpp
+static void XorInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位异或（dst ^= src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::AndNotInto`（方法）
+
+```cpp
+static void AndNotInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位清除（dst &= ~src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::SetRange`（方法）
+
+```cpp
+static void SetRange(UInt64* words, SizeType bitCount, SizeType start, SizeType length, bool value) noexcept
+```
+
+把指定位区间统一置 1 或清 0（支持任意非对齐起点与长度）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：总有效位数。
+- 参数 `start`：区间起点（含）。
+- 参数 `length`：区间长度。
+- 参数 `value`：true 置位，false 清除。
+#### `BitBlitFast::CountSetBits`（方法）
+
+```cpp
+static SizeType CountSetBits(const UInt64* words, SizeType bitCount) noexcept
+```
+
+统计有效位中置位（1）的个数。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：有效位数。
+- 返回：置位总数；空位图返回 0。
+#### `BitBlitFast::FindFirstSet`（方法）
+
+```cpp
+static SizeType FindFirstSet(const UInt64* words, SizeType bitCount) noexcept
+```
+
+查找第一个置位位的下标。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：有效位数。
+- 返回：首个置位下标；没有置位返回 InvalidIndex。
 ## ASL/Collections/BitMatrix.h
 
 #### `BitMatrix`（类型）

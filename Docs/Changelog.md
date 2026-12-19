@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 字对齐批量位运算快速路径
+- 新增 ASL/Collections/BitBlitFast.h：UInt64 字对齐 And/Or/Xor/AndNot、任意区间 SetRange、PopCount/FindFirstSet 与尾字掩码保护；与 BitArray 逐位对拍（Round820，26511 checks）。
+
 ### RFC 4180 CSV 零拷贝扫描
 - 新增 ASL/Data/CsvScanFast.h：零拷贝流式字段视图、BOM/空行/引号内换行/双写引号与 UnescapeQuoted；与 CsvReader 默认方言逐字段对拍（Round819，127 checks）。
 

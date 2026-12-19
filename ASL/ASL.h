@@ -1388,3 +1388,6 @@
 
 // ---- 第 819 批：RFC 4180 CSV 零拷贝扫描 ----
 #include "Data/CsvScanFast.h"
+
+// ---- 第 820 批：字对齐批量位运算快速路径 ----
+#include "Collections/BitBlitFast.h"

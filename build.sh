@@ -1408,6 +1408,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/BinarySearchFast.h"
         # 第 819 批（RFC 4180 CSV 零拷贝扫描）
         "ASL/Data/CsvScanFast.h"
+        # 第 820 批（字对齐批量位运算快速路径）
+        "ASL/Collections/BitBlitFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
