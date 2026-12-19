@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--codedom">ASL API 参考 · CodeDom</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>22</td></tr>
-<tr><td>类型 / 别名</td><td>99</td></tr>
-<tr><td>方法 / 函数</td><td>320</td></tr>
-<tr><td>字段</td><td>119</td></tr>
+<tr><td>头文件</td><td>23</td></tr>
+<tr><td>类型 / 别名</td><td>102</td></tr>
+<tr><td>方法 / 函数</td><td>323</td></tr>
+<tr><td>字段</td><td>128</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>590</td></tr>
-<tr><td>已文档化</td><td>590</td></tr>
+<tr><td>符号总数</td><td>605</td></tr>
+<tr><td>已文档化</td><td>605</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
+<ul><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
 <h2 id="asl-codedom-csharpemitterh">ASL/CodeDom/CSharpEmitter.h</h2>
 <h4 id="csharpproperty类型"><code>CSharpProperty</code>（类型）</h4>
 <pre><code class="language-cpp">struct CSharpProperty {</code></pre>
@@ -1369,6 +1369,55 @@
 <pre><code class="language-cpp">inline Int32 CompiledExpression::Parser::ParseAdditive(Int32 depth)</code></pre>
 <p>函数 <code>ParseAdditive</code>：按参数完成对应操作。</p>
 <ul><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-codedom-goemitterh">ASL/CodeDom/GoEmitter.h</h2>
+<h4 id="gofield类型"><code>GoField</code>（类型）</h4>
+<pre><code class="language-cpp">struct GoField final {</code></pre>
+<p>Go 结构体字段描述。</p>
+<h4 id="gofieldname字段"><code>GoField::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>字段名（导出字段以大写字母开头）。</p>
+<h4 id="gofieldtype字段"><code>GoField::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>字段类型（ASL/常用语言类型名或 Go 类型名）。</p>
+<h4 id="gofieldjsontag字段"><code>GoField::JsonTag</code>（字段）</h4>
+<pre><code class="language-cpp">String JsonTag</code></pre>
+<p>json 标签名；为空时使用字段名并省略标签。</p>
+<h4 id="gofieldomitempty字段"><code>GoField::OmitEmpty</code>（字段）</h4>
+<pre><code class="language-cpp">bool OmitEmpty = false</code></pre>
+<p>是否在 json 标签中追加 omitempty。</p>
+<h4 id="gofieldcomment字段"><code>GoField::Comment</code>（字段）</h4>
+<pre><code class="language-cpp">String Comment</code></pre>
+<p>字段注释。</p>
+<h4 id="gostruct类型"><code>GoStruct</code>（类型）</h4>
+<pre><code class="language-cpp">struct GoStruct final {</code></pre>
+<p>Go 结构体描述。</p>
+<h4 id="gostructpackage字段"><code>GoStruct::Package</code>（字段）</h4>
+<pre><code class="language-cpp">String Package</code></pre>
+<p>所在包名。</p>
+<h4 id="gostructname字段"><code>GoStruct::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>结构体名。</p>
+<h4 id="gostructcomment字段"><code>GoStruct::Comment</code>（字段）</h4>
+<pre><code class="language-cpp">String Comment</code></pre>
+<p>结构体注释。</p>
+<h4 id="gostructfields字段"><code>GoStruct::Fields</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;GoField&gt; Fields</code></pre>
+<p>字段列表。</p>
+<h4 id="goemitter类型"><code>GoEmitter</code>（类型）</h4>
+<pre><code class="language-cpp">class GoEmitter final {</code></pre>
+<p>Go 代码生成器。</p>
+<h4 id="goemitteremit方法"><code>GoEmitter::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const GoStruct&amp; descriptor, String&amp; output, String* error = nullptr)</code></pre>
+<p>生成 Go 结构体代码。</p>
+<ul><li>参数 <code>descriptor</code>：结构体描述。</li><li>参数 <code>output</code>：输出：生成的源码；失败时保持不变。</li><li>参数 <code>error</code>：可选错误消息输出。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="goemittermaptype方法"><code>GoEmitter::MapType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
+<p>把常用类型名映射为 Go 类型。</p>
+<ul><li>参数 <code>type</code>：类型名（支持 "T[]" 切片后缀）。</li><li>返回：Go 类型名。</li></ul>
+<h4 id="goemitterisvalididentifier方法"><code>GoEmitter::IsValidIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidIdentifier(StringView name) noexcept</code></pre>
+<p>判断是否为合法 Go 标识符（字母或下划线开头，后接字母/数字/下划线）。</p>
+<ul><li>参数 <code>name</code>：标识符文本。</li><li>返回：合法返回 true。</li></ul>
 <h2 id="asl-codedom-includeanalyzerh">ASL/CodeDom/IncludeAnalyzer.h</h2>
 <h4 id="includerecord类型"><code>IncludeRecord</code>（类型）</h4>
 <pre><code class="language-cpp">struct IncludeRecord final {</code></pre>

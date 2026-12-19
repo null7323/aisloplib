@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 22 |
-| 类型 / 别名 | 99 |
-| 方法 / 函数 | 320 |
-| 字段 | 119 |
+| 头文件 | 23 |
+| 类型 / 别名 | 102 |
+| 方法 / 函数 | 323 |
+| 字段 | 128 |
 | 枚举值 | 52 |
-| 符号总数 | 590 |
-| 已文档化 | 590 |
+| 符号总数 | 605 |
+| 已文档化 | 605 |
 
 ## 头文件
 
@@ -22,6 +22,7 @@
 - `ASL/CodeDom/ComputeShaderGenerator.h`
 - `ASL/CodeDom/DiagnosticParser.h`
 - `ASL/CodeDom/ExpressionCompiler.h`
+- `ASL/CodeDom/GoEmitter.h`
 - `ASL/CodeDom/IncludeAnalyzer.h`
 - `ASL/CodeDom/IncrementalGenerator.h`
 - `ASL/CodeDom/IrBuilder.h`
@@ -3319,6 +3320,136 @@ inline Int32 CompiledExpression::Parser::ParseAdditive(Int32 depth)
 
 - 参数 `depth`：输入参数 `depth`。
 - 返回：操作结果。
+## ASL/CodeDom/GoEmitter.h
+
+#### `GoField`（类型）
+
+```cpp
+struct GoField final {
+```
+
+Go 结构体字段描述。
+
+#### `GoField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名（导出字段以大写字母开头）。
+
+#### `GoField::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型（ASL/常用语言类型名或 Go 类型名）。
+
+#### `GoField::JsonTag`（字段）
+
+```cpp
+String JsonTag
+```
+
+json 标签名；为空时使用字段名并省略标签。
+
+#### `GoField::OmitEmpty`（字段）
+
+```cpp
+bool OmitEmpty = false
+```
+
+是否在 json 标签中追加 omitempty。
+
+#### `GoField::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+字段注释。
+
+#### `GoStruct`（类型）
+
+```cpp
+struct GoStruct final {
+```
+
+Go 结构体描述。
+
+#### `GoStruct::Package`（字段）
+
+```cpp
+String Package
+```
+
+所在包名。
+
+#### `GoStruct::Name`（字段）
+
+```cpp
+String Name
+```
+
+结构体名。
+
+#### `GoStruct::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+结构体注释。
+
+#### `GoStruct::Fields`（字段）
+
+```cpp
+Collections::List<GoField> Fields
+```
+
+字段列表。
+
+#### `GoEmitter`（类型）
+
+```cpp
+class GoEmitter final {
+```
+
+Go 代码生成器。
+
+#### `GoEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const GoStruct& descriptor, String& output, String* error = nullptr)
+```
+
+生成 Go 结构体代码。
+
+- 参数 `descriptor`：结构体描述。
+- 参数 `output`：输出：生成的源码；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `GoEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 Go 类型。
+
+- 参数 `type`：类型名（支持 "T[]" 切片后缀）。
+- 返回：Go 类型名。
+#### `GoEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name) noexcept
+```
+
+判断是否为合法 Go 标识符（字母或下划线开头，后接字母/数字/下划线）。
+
+- 参数 `name`：标识符文本。
+- 返回：合法返回 true。
 ## ASL/CodeDom/IncludeAnalyzer.h
 
 #### `IncludeRecord`（类型）

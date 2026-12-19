@@ -1354,6 +1354,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Dynamic/VariantFormat.h"
         # 第 786 批（动态值路径访问与标量强转）
         "ASL/Dynamic/DynamicCoercion.h"
+        # 第 787 批（Go 结构体代码生成）
+        "ASL/CodeDom/GoEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
