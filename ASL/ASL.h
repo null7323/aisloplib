@@ -1514,3 +1514,6 @@
 
 // ---- 第 861 批：缩进感知代码写出器 ----
 #include "CodeDom/IndentWriterFast.h"
+
+// ---- 第 862 批：预编译动态值路径 ----
+#include "Dynamic/DynamicPathFast.h"

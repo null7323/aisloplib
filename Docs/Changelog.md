@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 预编译动态值路径
+- 新增 ASL/Dynamic/DynamicPathFast.h：路径预编译为键/下标段、零字符串分配 TryGet、语法错误定位；与 DynamicCoercion::FindPath 在嵌套对象/数组/缺失/越界/语法错误上对拍（Round862，约 80 checks）。
+
 ### 缩进感知代码写出器
 - 新增 ASL/CodeDom/IndentWriterFast.h：缩进层级栈、每行自动缩进、空行/Raw 不缩进、Clear 与自定义缩进单元；嵌套块精确保真对拍（Round861，约 20 checks）。
 

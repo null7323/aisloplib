@@ -1492,6 +1492,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/CodeIdentifierFast.h"
         # 第 861 批（缩进感知代码写出器）
         "ASL/CodeDom/IndentWriterFast.h"
+        # 第 862 批（预编译动态值路径）
+        "ASL/Dynamic/DynamicPathFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

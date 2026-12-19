@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 9 |
-| 类型 / 别名 | 21 |
-| 方法 / 函数 | 114 |
-| 字段 | 7 |
+| 头文件 | 10 |
+| 类型 / 别名 | 24 |
+| 方法 / 函数 | 118 |
+| 字段 | 11 |
 | 枚举值 | 13 |
-| 符号总数 | 155 |
-| 已文档化 | 155 |
+| 符号总数 | 166 |
+| 已文档化 | 166 |
 
 ## 头文件
 
 - `ASL/Dynamic/DynamicCoercion.h`
 - `ASL/Dynamic/DynamicDiff.h`
 - `ASL/Dynamic/DynamicDispatch.h`
+- `ASL/Dynamic/DynamicPathFast.h`
 - `ASL/Dynamic/DynamicQuery.h`
 - `ASL/Dynamic/DynamicTemplate.h`
 - `ASL/Dynamic/ExpandoObject.h`
@@ -625,6 +626,105 @@ SizeType BoundCount() const noexcept
 返回当前已注册的绑定数量。
 
 - 返回：绑定条目数；无绑定时返回 0。
+## ASL/Dynamic/DynamicPathFast.h
+
+#### `DynamicPathFast`（类型）
+
+```cpp
+class DynamicPathFast final {
+```
+
+动态值路径预编译器与求值器。
+
+#### `DynamicPathFast::Segment`（类型）
+
+```cpp
+struct Segment {
+```
+
+路径中的单个段：对象键名或数组下标。
+
+#### `DynamicPathFast::Segment::Name`（字段）
+
+```cpp
+String Name
+```
+
+对象键名（IsIndex 为 false 时有效）。
+
+#### `DynamicPathFast::Segment::Index`（字段）
+
+```cpp
+SizeType Index
+```
+
+数组下标（IsIndex 为 true 时有效）。
+
+#### `DynamicPathFast::Segment::IsIndex`（字段）
+
+```cpp
+bool IsIndex = false
+```
+
+true 表示数组下标段，false 表示对象键段。
+
+#### `DynamicPathFast::CompiledPath`（类型）
+
+```cpp
+struct CompiledPath {
+```
+
+编译后的路径段序列。
+
+#### `DynamicPathFast::CompiledPath::Segments`（字段）
+
+```cpp
+Collections::List<Segment> Segments
+```
+
+按访问顺序排列的段列表。
+
+#### `DynamicPathFast::CompiledPath::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空路径（直接代表根值）。
+
+- 返回：无段时返回 true。
+#### `DynamicPathFast::DynamicPathFast`（方法）
+
+```cpp
+DynamicPathFast()
+```
+
+静态类，禁止实例化。
+
+#### `DynamicPathFast::Compile`（方法）
+
+```cpp
+static bool Compile(StringView path, CompiledPath& output, String* error = nullptr)
+```
+
+把路径文本编译为段序列。
+
+- 参数 `path`：路径文本，支持 "a.b[0].c" 语法；空串表示根值。
+- 参数 `output`：成功时写入编译结果；失败保持不变。
+- 参数 `error`：可选：失败时写入原因说明。
+- 返回：路径合法返回 true；空段、非法括号或未闭合括号返回 false。
+#### `DynamicPathFast::TryGet`（方法）
+
+```cpp
+static bool TryGet(const DynamicValue& root, const CompiledPath& path, const DynamicValue*& output) noexcept
+```
+
+按预编译路径在动态值中查找子值。
+
+- 参数 `root`：根动态值。
+- 参数 `path`：已编译路径。
+- 参数 `output`：命中时写入值指针；未命中保持不变。
+- 返回：路径存在返回 true。
 ## ASL/Dynamic/DynamicQuery.h
 
 #### `DynamicQuery`（类型）
