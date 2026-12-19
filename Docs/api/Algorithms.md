@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 177 |
-| 类型 / 别名 | 248 |
-| 方法 / 函数 | 1056 |
+| 头文件 | 178 |
+| 类型 / 别名 | 249 |
+| 方法 / 函数 | 1064 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1527 |
-| 已文档化 | 1527 |
+| 符号总数 | 1536 |
+| 已文档化 | 1536 |
 
 ## 头文件
 
@@ -58,6 +58,7 @@
 - `ASL/Algorithms/Hashing.h`
 - `ASL/Algorithms/HeavyLightDecomposition.h`
 - `ASL/Algorithms/HilbertCurve.h`
+- `ASL/Algorithms/HistogramFast.h`
 - `ASL/Algorithms/HyperLogLogLite.h`
 - `ASL/Algorithms/IntervalUnion.h`
 - `ASL/Algorithms/IntroSortLite.h`
@@ -4151,6 +4152,99 @@ bool PathSum(UInt32 a, UInt32 b, Int64& sum) const noexcept
 - 参数 `b`：终点。
 - 参数 `sum`：输出和。
 - 返回：两端合法且在同一棵树返回 true。
+## ASL/Algorithms/HistogramFast.h
+
+#### `HistogramFast`（类型）
+
+```cpp
+class HistogramFast final {
+```
+
+256 桶字节直方图统计工具。
+
+#### `HistogramFast::HistogramFast`（方法）
+
+```cpp
+HistogramFast()
+```
+
+静态类，禁止实例化。
+
+#### `HistogramFast::Build`（方法）
+
+```cpp
+static void Build(const UInt8* data, SizeType count, SizeType* histogram) noexcept
+```
+
+统计字节数组出现次数，覆盖写入 256 项计数。
+
+- 参数 `data`：字节数组首指针（可为空，此时 count 须为 0）。
+- 参数 `count`：字节数。
+- 参数 `histogram`：调用方提供的 256 项计数数组。
+#### `HistogramFast::Build`（方法）
+
+```cpp
+static void Build(StringView text, SizeType* histogram) noexcept
+```
+
+统计字符串字节的出现次数。
+
+- 参数 `text`：输入文本。
+- 参数 `histogram`：调用方提供的 256 项计数数组。
+#### `HistogramFast::Prefix`（方法）
+
+```cpp
+static void Prefix(const SizeType* histogram, SizeType* prefix) noexcept
+```
+
+计算包含式前缀和：prefix[i] 为字节 0..i 的总数。
+
+- 参数 `histogram`：256 项计数数组。
+- 参数 `prefix`：256 项前缀输出数组。
+#### `HistogramFast::Mode`（方法）
+
+```cpp
+static UInt8 Mode(const SizeType* histogram, SizeType* outCount = nullptr) noexcept
+```
+
+求出现次数最多的字节（并列取较小值）。
+
+- 参数 `histogram`：256 项计数数组。
+- 参数 `outCount`：可选：写入该字节的出现次数。
+- 返回：众数字节；所有计数为 0 时返回 0。
+#### `HistogramFast::CountRange`（方法）
+
+```cpp
+static SizeType CountRange(const SizeType* prefix, UInt8 low, UInt8 high) noexcept
+```
+
+统计值落在闭区间 [low, high] 的字节数，使用前缀数组 O(1) 查询。
+
+- 参数 `prefix`：Prefix 产生的 256 项前缀数组。
+- 参数 `low`：下界字节（含）。
+- 参数 `high`：上界字节（含）。
+- 返回：区间计数；low > high 或空指针返回 0。
+#### `HistogramFast::DistinctCount`（方法）
+
+```cpp
+static SizeType DistinctCount(const SizeType* histogram) noexcept
+```
+
+统计出现次数非零的字节种类数。
+
+- 参数 `histogram`：256 项计数数组。
+- 返回：不同字节值个数。
+#### `HistogramFast::EntropyBits`（方法）
+
+```cpp
+static double EntropyBits(const SizeType* histogram, SizeType total) noexcept
+```
+
+按直方图计算以 2 为底的香农熵（单位 bit/字节）。
+
+- 参数 `histogram`：256 项计数数组。
+- 参数 `total`：字节总数（通常为 Prefix 的最后一项）。
+- 返回：熵值；total 为 0 返回 0。
 ## ASL/Algorithms/KShortestPaths.h
 
 #### `KShortestEdge`（类型）

@@ -1463,3 +1463,6 @@
 
 // ---- 第 844 批：位并行 LCS 长度 ----
 #include "Algorithms/LcsFast.h"
+
+// ---- 第 845 批：字节直方图快速路径 ----
+#include "Algorithms/HistogramFast.h"

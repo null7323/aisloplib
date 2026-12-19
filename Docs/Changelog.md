@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 字节直方图快速路径
+- 新增 ASL/Algorithms/HistogramFast.h：256 项单遍计数、前缀累计、众数/区间计数/不同值数/香农熵；与朴素计数全字节对拍（Round845，约 11000 checks）。
+
 ### 位并行 LCS 长度
 - 新增 ASL/Algorithms/LcsFast.h：字节字母表位图 + 多字 borrow 减法状态更新，O(m*n/64) 求最长公共子序列长度；与两行 DP 对拍并覆盖 63/64/65 字边界（Round844，约 300 checks）。
 

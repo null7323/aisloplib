@@ -1458,6 +1458,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/EditDistanceFast.h"
         # 第 844 批（位并行 LCS 长度）
         "ASL/Algorithms/LcsFast.h"
+        # 第 845 批（字节直方图快速路径）
+        "ASL/Algorithms/HistogramFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
