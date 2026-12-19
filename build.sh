@@ -1296,6 +1296,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/DiameterMessage.h"
         # 第 757 批（BGP-4 消息）
         "ASL/Formats/BgpMessage.h"
+        # 第 758 批（TCP 段）
+        "ASL/Formats/TcpSegment.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -194,3 +194,4 @@
 #include "Dhcpv4Message.h"
 #include "DiameterMessage.h"
 #include "BgpMessage.h"
+#include "TcpSegment.h"

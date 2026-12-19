@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### TCP 段
+- 新增 ASL/Formats/TcpSegment.h：20–60 字节头、选项、负载、IPv4 伪首部校验和计算与验证；
+  头部/数据偏移/选项对齐错误报错且不修改输出（Round758，18 checks）。
+
 ### BGP-4 消息
 - 新增 ASL/Formats/BgpMessage.h：16 字节标记与长度、OPEN/UPDATE/NOTIFICATION/KEEPALIVE 与路径属性；
   标记/长度/版本/属性越界报错且不修改输出（Round757，22 checks）。
