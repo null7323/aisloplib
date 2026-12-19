@@ -1300,6 +1300,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/TcpSegment.h"
         # 第 759 批（NetFlow v5 导出包）
         "ASL/Formats/NetflowV5.h"
+        # 第 760 批（SWIFT MT940 对账单）
+        "ASL/Formats/Mt940.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

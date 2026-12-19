@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 184 |
-| 类型 / 别名 | 594 |
-| 方法 / 函数 | 1084 |
-| 字段 | 1504 |
+| 头文件 | 187 |
+| 类型 / 别名 | 609 |
+| 方法 / 函数 | 1093 |
+| 字段 | 1550 |
 | 枚举值 | 255 |
-| 符号总数 | 3437 |
-| 已文档化 | 3437 |
+| 符号总数 | 3507 |
+| 已文档化 | 3507 |
 
 ## 头文件
 
@@ -108,6 +108,7 @@
 - `ASL/Formats/MidiFile.h`
 - `ASL/Formats/MimeMultipart.h`
 - `ASL/Formats/MqttPacket.h`
+- `ASL/Formats/Mt940.h`
 - `ASL/Formats/MtlMaterial.h`
 - `ASL/Formats/NetflowV5.h`
 - `ASL/Formats/Netpbm.h`
@@ -122,6 +123,7 @@
 - `ASL/Formats/OggPage.h`
 - `ASL/Formats/Opml.h`
 - `ASL/Formats/OrgMode.h`
+- `ASL/Formats/OsmXml.h`
 - `ASL/Formats/Pcap.h`
 - `ASL/Formats/PcapNg.h`
 - `ASL/Formats/PcxImage.h`
@@ -151,6 +153,7 @@
 - `ASL/Formats/Sf2SoundFont.h`
 - `ASL/Formats/Sfz.h`
 - `ASL/Formats/Sgf.h`
+- `ASL/Formats/Shapefile.h`
 - `ASL/Formats/SitemapXml.h`
 - `ASL/Formats/SqliteHeader.h`
 - `ASL/Formats/Srec.h`
@@ -15169,6 +15172,200 @@ static String Write(const MqttPacket& packet)
 
 写出 MQTT 报文；非法报文返回空串。
 
+## ASL/Formats/Mt940.h
+
+#### `Mt940Balance`（类型）
+
+```cpp
+struct Mt940Balance {
+```
+
+MT940 余额字段（:60F:/:62F:）。
+
+#### `Mt940Balance::String`（方法）
+
+```cpp
+String Mark = String("C")
+```
+
+借贷标记（C=贷方，D=借方）。
+
+#### `Mt940Balance::Date`（字段）
+
+```cpp
+String Date
+```
+
+日期（YYMMDD）。
+
+#### `Mt940Balance::Currency`（字段）
+
+```cpp
+String Currency
+```
+
+货币代码（ISO 4217）。
+
+#### `Mt940Balance::Amount`（字段）
+
+```cpp
+String Amount
+```
+
+金额（以文本保存的定点小数）。
+
+#### `Mt940Transaction`（类型）
+
+```cpp
+struct Mt940Transaction {
+```
+
+MT940 交易明细（:61: 与 :86:）。
+
+#### `Mt940Transaction::ValueDate`（字段）
+
+```cpp
+String ValueDate
+```
+
+起息日（YYMMDD）。
+
+#### `Mt940Transaction::EntryDate`（字段）
+
+```cpp
+String EntryDate
+```
+
+记账日（YYMMDD，可空）。
+
+#### `Mt940Transaction::String`（方法）
+
+```cpp
+String Mark = String("C")
+```
+
+借贷标记（C/D）。
+
+#### `Mt940Transaction::Amount`（字段）
+
+```cpp
+String Amount
+```
+
+金额文本。
+
+#### `Mt940Transaction::Type`（字段）
+
+```cpp
+String Type
+```
+
+交易类型代码（如 NTRF）。
+
+#### `Mt940Transaction::Reference`（字段）
+
+```cpp
+String Reference
+```
+
+客户参考。
+
+#### `Mt940Transaction::Details`（字段）
+
+```cpp
+String Details
+```
+
+附加说明（:86: 原文，保留换行）。
+
+#### `Mt940Document`（类型）
+
+```cpp
+struct Mt940Document {
+```
+
+MT940 对账单文档。
+
+#### `Mt940Document::TransactionReference`（字段）
+
+```cpp
+String TransactionReference
+```
+
+交易参考号（:20:）。
+
+#### `Mt940Document::AccountId`（字段）
+
+```cpp
+String AccountId
+```
+
+账号（:25:）。
+
+#### `Mt940Document::StatementNumber`（字段）
+
+```cpp
+String StatementNumber
+```
+
+对账单号（:28C: 斜杠前）。
+
+#### `Mt940Document::SequenceNumber`（字段）
+
+```cpp
+String SequenceNumber
+```
+
+页序号（:28C: 斜杠后）。
+
+#### `Mt940Document::Opening`（字段）
+
+```cpp
+Mt940Balance Opening
+```
+
+期初余额（:60F:/:60M:）。
+
+#### `Mt940Document::Closing`（字段）
+
+```cpp
+Mt940Balance Closing
+```
+
+期末余额（:62F:/:62M:）。
+
+#### `Mt940Document::Transactions`（字段）
+
+```cpp
+Collections::List<Mt940Transaction> Transactions
+```
+
+交易列表。
+
+#### `Mt940`（类型）
+
+```cpp
+class Mt940 final {
+```
+
+MT940 对账单编解码器。
+
+#### `Mt940::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, Mt940Document& output, String* error = nullptr)
+```
+
+解析 MT940 文本；失败时不修改 output。
+
+#### `Mt940::Write`（方法）
+
+```cpp
+static String Write(const Mt940Document& document)
+```
+
+写出 MT940 文本；非法文档返回空串。
+
 ## ASL/Formats/MtlMaterial.h
 
 #### `MtlColor`（类型）
@@ -17738,6 +17935,240 @@ static String Write(const OrgDocument& document)
 
 - 参数 `document`：Org 文档。
 - 返回：Org 文本；标题非法时返回空串。
+## ASL/Formats/OsmXml.h
+
+#### `OsmTag`（类型）
+
+```cpp
+struct OsmTag {
+```
+
+OSM 键值标签。
+
+#### `OsmTag::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名。
+
+#### `OsmTag::Value`（字段）
+
+```cpp
+String Value
+```
+
+值。
+
+#### `OsmNode`（类型）
+
+```cpp
+struct OsmNode {
+```
+
+OSM 节点。
+
+#### `OsmNode::Id`（字段）
+
+```cpp
+String Id
+```
+
+节点 ID。
+
+#### `OsmNode::Latitude`（字段）
+
+```cpp
+double Latitude = 0.0
+```
+
+纬度。
+
+#### `OsmNode::Longitude`（字段）
+
+```cpp
+double Longitude = 0.0
+```
+
+经度。
+
+#### `OsmNode::Tags`（字段）
+
+```cpp
+Collections::List<OsmTag> Tags
+```
+
+标签列表。
+
+#### `OsmWay`（类型）
+
+```cpp
+struct OsmWay {
+```
+
+OSM 路径。
+
+#### `OsmWay::Id`（字段）
+
+```cpp
+String Id
+```
+
+路径 ID。
+
+#### `OsmWay::Nodes`（字段）
+
+```cpp
+Collections::List<String> Nodes
+```
+
+引用的节点 ID 列表。
+
+#### `OsmWay::Tags`（字段）
+
+```cpp
+Collections::List<OsmTag> Tags
+```
+
+标签列表。
+
+#### `OsmMember`（类型）
+
+```cpp
+struct OsmMember {
+```
+
+OSM 关系成员。
+
+#### `OsmMember::Type`（字段）
+
+```cpp
+String Type
+```
+
+成员类型（node/way/relation）。
+
+#### `OsmMember::Ref`（字段）
+
+```cpp
+String Ref
+```
+
+成员引用 ID。
+
+#### `OsmMember::Role`（字段）
+
+```cpp
+String Role
+```
+
+成员角色。
+
+#### `OsmRelation`（类型）
+
+```cpp
+struct OsmRelation {
+```
+
+OSM 关系。
+
+#### `OsmRelation::Id`（字段）
+
+```cpp
+String Id
+```
+
+关系 ID。
+
+#### `OsmRelation::Members`（字段）
+
+```cpp
+Collections::List<OsmMember> Members
+```
+
+成员列表。
+
+#### `OsmRelation::Tags`（字段）
+
+```cpp
+Collections::List<OsmTag> Tags
+```
+
+标签列表。
+
+#### `OsmDocument`（类型）
+
+```cpp
+struct OsmDocument {
+```
+
+OSM XML 文档。
+
+#### `OsmDocument::String`（方法）
+
+```cpp
+String Version = String("0.6")
+```
+
+OSM API 版本。
+
+#### `OsmDocument::Generator`（字段）
+
+```cpp
+String Generator
+```
+
+生成器名称。
+
+#### `OsmDocument::Nodes`（字段）
+
+```cpp
+Collections::List<OsmNode> Nodes
+```
+
+节点列表。
+
+#### `OsmDocument::Ways`（字段）
+
+```cpp
+Collections::List<OsmWay> Ways
+```
+
+路径列表。
+
+#### `OsmDocument::Relations`（字段）
+
+```cpp
+Collections::List<OsmRelation> Relations
+```
+
+关系列表。
+
+#### `OsmXml`（类型）
+
+```cpp
+class OsmXml final {
+```
+
+OSM XML 编解码器。
+
+#### `OsmXml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, OsmDocument& output, String* error = nullptr)
+```
+
+解析 OSM XML；失败时不修改 output。
+
+#### `OsmXml::Write`（方法）
+
+```cpp
+static String Write(const OsmDocument& document)
+```
+
+写出 OSM XML；非法文档返回空串。
+
 ## ASL/Formats/Pcap.h
 
 #### `PcapRecord`（类型）
@@ -22400,6 +22831,144 @@ static String Write(const SgfCollection& collection)
 
 - 参数 `collection`：SGF 集合。
 - 返回：SGF 文本；结构非法时返回空串。
+## ASL/Formats/Shapefile.h
+
+#### `ShpPoint`（类型）
+
+```cpp
+struct ShpPoint {
+```
+
+Shapefile 二维点。
+
+#### `ShpPoint::X`（字段）
+
+```cpp
+double X = 0.0
+```
+
+X 坐标。
+
+#### `ShpPoint::Y`（字段）
+
+```cpp
+double Y = 0.0
+```
+
+Y 坐标。
+
+#### `ShpRecord`（类型）
+
+```cpp
+struct ShpRecord {
+```
+
+Shapefile 记录。
+
+#### `ShpRecord::Number`（字段）
+
+```cpp
+UInt32 Number = 1
+```
+
+记录号（从 1 开始）。
+
+#### `ShpRecord::ShapeType`（字段）
+
+```cpp
+UInt32 ShapeType = 1
+```
+
+几何类型（1=Point，3=PolyLine，5=Polygon）。
+
+#### `ShpRecord::Point`（字段）
+
+```cpp
+ShpPoint Point
+```
+
+点记录坐标（PolyLine/Polygon 使用 Points）。
+
+#### `ShpRecord::Points`（字段）
+
+```cpp
+Collections::List<ShpPoint> Points
+```
+
+PolyLine/Polygon 的顶点序列。
+
+#### `ShpRecord::PartCount`（字段）
+
+```cpp
+UInt32 PartCount = 1
+```
+
+PolyLine/Polygon 的分段计数。
+
+#### `ShpRecord::Parts`（字段）
+
+```cpp
+Collections::List<UInt32> Parts
+```
+
+PolyLine/Polygon 各分段起始点索引。
+
+#### `ShpDocument`（类型）
+
+```cpp
+struct ShpDocument {
+```
+
+Shapefile 文档。
+
+#### `ShpDocument::ShapeType`（字段）
+
+```cpp
+UInt32 ShapeType = 1
+```
+
+文件级几何类型。
+
+#### `ShpDocument::Bounds`（字段）
+
+```cpp
+double Bounds[4] = {0.0, 0.0, 0.0, 0.0}
+```
+
+外接矩形（xmin、ymin、xmax、ymax）。
+
+#### `ShpDocument::Records`（字段）
+
+```cpp
+Collections::List<ShpRecord> Records
+```
+
+记录列表。
+
+#### `Shapefile`（类型）
+
+```cpp
+class Shapefile final {
+```
+
+ESRI Shapefile 编解码器。
+
+#### `Shapefile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, ShpDocument& output, String* error = nullptr)
+```
+
+解析 .shp 字节序列；失败时不修改 output。
+
+#### `Shapefile::Write`（方法）
+
+```cpp
+static String Write(const ShpDocument& document)
+```
+
+写出 .shp 字节序列；非法文档返回空串。
+
 ## ASL/Formats/SitemapXml.h
 
 #### `SitemapUrl`（类型）
