@@ -203,3 +203,4 @@
 #include "GerberLayer.h"
 #include "JavaClass.h"
 #include "DexHeader.h"
+#include "ChessFen.h"

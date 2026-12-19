@@ -1314,6 +1314,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/JavaClass.h"
         # 第 766 批（Android DEX 文件头）
         "ASL/Formats/DexHeader.h"
+        # 第 767 批（FEN 棋局位置）
+        "ASL/Formats/ChessFen.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

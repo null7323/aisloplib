@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### FEN 棋局位置
+- 新增 ASL/Formats/ChessFen.h：棋子摆放、走棋方、易位/过路兵、回合计数校验与写出往返；
+  字段数/摆放/走棋方/易位错误报错且不修改输出（Round767，20 checks）。
+
 ### Android DEX 文件头
 - 新增 ASL/Formats/DexHeader.h：112 字节头、字符串表、ULEB128、Adler-32 与写出往返；
   魔数/版本/字节序/偏移越界报错且不修改输出（Round766，18 checks）。
