@@ -1418,6 +1418,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/TrimSetFast.h"
         # 第 824 批（多分隔符零拷贝分词游标）
         "ASL/Text/SplitAnyFast.h"
+        # 第 825 批（UTF-8 严格校验快速路径）
+        "ASL/Text/Utf8ValidateFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

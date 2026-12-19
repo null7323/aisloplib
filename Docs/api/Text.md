@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 83 |
-| 类型 / 别名 | 182 |
-| 方法 / 函数 | 788 |
+| 头文件 | 84 |
+| 类型 / 别名 | 183 |
+| 方法 / 函数 | 793 |
 | 字段 | 203 |
 | 枚举值 | 111 |
-| 符号总数 | 1284 |
-| 已文档化 | 1284 |
+| 符号总数 | 1290 |
+| 已文档化 | 1290 |
 
 ## 头文件
 
@@ -80,6 +80,7 @@
 - `ASL/Text/UriParser.h`
 - `ASL/Text/Utf16Codec.h`
 - `ASL/Text/Utf8Scan.h`
+- `ASL/Text/Utf8ValidateFast.h`
 - `ASL/Text/WhitespaceSplitFast.h`
 - `ASL/Text/Encodings/WebEncoders.h`
 - `Extension/Text/AhoCorasick.h`
@@ -9712,6 +9713,67 @@ static SizeType CodePointToByte(StringView text, SizeType codePointIndex, bool* 
 - 参数 `codePointIndex`：码点下标（0 起）。
 - 参数 `valid`：可选：输出扫描过程是否合法。
 - 返回：字节偏移；越界返回 InvalidIndex。
+## ASL/Text/Utf8ValidateFast.h
+
+#### `Utf8ValidateFast`（类型）
+
+```cpp
+class Utf8ValidateFast final {
+```
+
+UTF-8 严格校验与码点迭代快速路径。
+
+#### `Utf8ValidateFast::Utf8ValidateFast`（方法）
+
+```cpp
+Utf8ValidateFast()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8ValidateFast::AsciiPrefixLength`（方法）
+
+```cpp
+static SizeType AsciiPrefixLength(StringView text) noexcept
+```
+
+计算从起点连续 ASCII 字节数（按 8 字节块跳读）。
+
+- 参数 `text`：输入文本。
+- 返回：首个高位为 1 的字节下标；全 ASCII 时返回文本长度。
+#### `Utf8ValidateFast::Validate`（方法）
+
+```cpp
+static bool Validate(StringView text, SizeType* codePointCount = nullptr) noexcept
+```
+
+严格验证整段文本是否为合法 UTF-8。
+
+- 参数 `text`：输入文本。
+- 参数 `codePointCount`：可选：合法时写入码点数。
+- 返回：全部序列合法返回 true。
+#### `Utf8ValidateFast::FindInvalid`（方法）
+
+```cpp
+static SizeType FindInvalid(StringView text) noexcept
+```
+
+定位首个非法 UTF-8 字节偏移。
+
+- 参数 `text`：输入文本。
+- 返回：首个非法序列起始下标；完全合法返回 InvalidIndex。
+#### `Utf8ValidateFast::NextCodepoint`（方法）
+
+```cpp
+static bool NextCodepoint(StringView text, SizeType& offset, UInt32& codePoint) noexcept
+```
+
+从偏移处严格解码一个码点并前进游标。
+
+- 参数 `text`：输入文本。
+- 参数 `offset`：字节偏移；成功时推进，失败保持不变。
+- 参数 `codePoint`：成功时写入解码码点。
+- 返回：成功返回 true；非法或截断返回 false。
 ## ASL/Text/WhitespaceSplitFast.h
 
 #### `WhitespaceSplitFast`（类型）

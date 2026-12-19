@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="utf-8-严格校验快速路径">UTF-8 严格校验快速路径</h3>
+<ul><li>新增 ASL/Text/Utf8ValidateFast.h：8 字节 ASCII 字块跳读、RFC 3629 严格解码（拒绝 overlong/代理区/超范围）、FindInvalid 与 NextCodepoint；与 Utf8Scan 对拍（Round825，253 checks）。</li></ul>
 <h3 id="多分隔符零拷贝分词游标">多分隔符零拷贝分词游标</h3>
 <ul><li>新增 ASL/Text/SplitAnyFast.h：256 项分隔符位图、游标式 Next/Count/Collect、去空段与限量；与 StringView::SplitAny 对拍（Round824，约 500 checks）。</li></ul>
 <h3 id="任意字符集合裁剪快速路径">任意字符集合裁剪快速路径</h3>

@@ -1403,3 +1403,6 @@
 
 // ---- 第 824 批：多分隔符零拷贝分词游标 ----
 #include "Text/SplitAnyFast.h"
+
+// ---- 第 825 批：UTF-8 严格校验快速路径 ----
+#include "Text/Utf8ValidateFast.h"

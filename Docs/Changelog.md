@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### UTF-8 严格校验快速路径
+- 新增 ASL/Text/Utf8ValidateFast.h：8 字节 ASCII 字块跳读、RFC 3629 严格解码（拒绝 overlong/代理区/超范围）、FindInvalid 与 NextCodepoint；与 Utf8Scan 对拍（Round825，253 checks）。
+
 ### 多分隔符零拷贝分词游标
 - 新增 ASL/Text/SplitAnyFast.h：256 项分隔符位图、游标式 Next/Count/Collect、去空段与限量；与 StringView::SplitAny 对拍（Round824，约 500 checks）。
 
