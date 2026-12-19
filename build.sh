@@ -1286,6 +1286,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/IcmpMessage.h"
         # 第 752 批（以太网帧与 MAC 地址）
         "ASL/Formats/EthernetFrame.h"
+        # 第 753 批（ARP 报文）
+        "ASL/Formats/ArpPacket.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

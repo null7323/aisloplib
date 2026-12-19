@@ -189,3 +189,4 @@
 #include "ZipStore.h"
 #include "IcmpMessage.h"
 #include "EthernetFrame.h"
+#include "ArpPacket.h"

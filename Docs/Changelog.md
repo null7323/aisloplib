@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### ARP 报文
+- 新增 ASL/Formats/ArpPacket.h：28 字节封装、硬件/协议地址、IPv4 文本转换与写出往返；
+  格式/截断/地址非法错误报错且不修改输出（Round753，14 checks）。
+
 ### 以太网帧与 MAC 地址
 - 新增 ASL/Formats/EthernetFrame.h：14 字节头、802.1Q VLAN 标签、MAC 地址解析/格式化与写出往返；
   截断/地址非法错误报错且不修改输出（Round752，18 checks）。
