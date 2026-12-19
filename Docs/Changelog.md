@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本交互式求值会话
+- 新增 ASL/Scripting/ScriptRepl.h：逐行求值/值格式化、历史记录、冒号命令与 JS/TS/Lua 语言切换。
+
 ### 脚本诊断格式化
 - 新增 ASL/Scripting/ScriptDiagnosticFormatter.h：三行源码摘录/紧凑格式、条数截断与摘要、模块诊断重载。
 

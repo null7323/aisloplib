@@ -69,3 +69,4 @@
 #include "ForthInterpreter.h"
 #include "ScriptSourceMap.h"
 #include "ScriptDiagnosticFormatter.h"
+#include "ScriptRepl.h"

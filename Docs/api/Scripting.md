@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 29 |
-| 类型 / 别名 | 95 |
-| 方法 / 函数 | 506 |
-| 字段 | 140 |
+| 头文件 | 30 |
+| 类型 / 别名 | 97 |
+| 方法 / 函数 | 517 |
+| 字段 | 146 |
 | 枚举值 | 148 |
-| 符号总数 | 889 |
-| 已文档化 | 889 |
+| 符号总数 | 908 |
+| 已文档化 | 908 |
 
 ## 头文件
 
@@ -38,6 +38,7 @@
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
+- `ASL/Scripting/ScriptRepl.h`
 - `ASL/Scripting/ScriptSourceMap.h`
 - `ASL/Scripting/ScriptValue.h`
 - `ASL/Scripting/Scripting.h`
@@ -5387,6 +5388,171 @@ bool RunBrainfuck(const StringView& program, const StringView& input, ScriptResu
 - 参数 `input`：输入文本（',' 读取）。
 - 参数 `result`：执行结果；Output 为程序输出。
 - 返回：成功返回 true。
+## ASL/Scripting/ScriptRepl.h
+
+#### `ScriptRepl`（类型）
+
+```cpp
+class ScriptRepl final {
+```
+
+交互式脚本求值会话。
+
+#### `ScriptRepl::ReplResponse`（类型）
+
+```cpp
+struct ReplResponse final {
+```
+
+一次输入的处理结果。
+
+#### `ScriptRepl::ReplResponse::Continue`（字段）
+
+```cpp
+bool Continue = true
+```
+
+会话是否继续（:quit 等命令为 false）。
+
+#### `ScriptRepl::ReplResponse::Success`（字段）
+
+```cpp
+bool Success = true
+```
+
+本次输入是否成功执行或识别。
+
+#### `ScriptRepl::ReplResponse::IsCommand`（字段）
+
+```cpp
+bool IsCommand = false
+```
+
+输入是否按内建命令处理。
+
+#### `ScriptRepl::ReplResponse::Output`（字段）
+
+```cpp
+String Output
+```
+
+脚本 print 产生的输出。
+
+#### `ScriptRepl::ReplResponse::Value`（字段）
+
+```cpp
+String Value
+```
+
+表达式值 / return 值的文本表示；无值或失败时为空。
+
+#### `ScriptRepl::ReplResponse::Error`（字段）
+
+```cpp
+String Error
+```
+
+命令反馈或脚本错误消息。
+
+#### `ScriptRepl::ScriptRepl`（方法）
+
+```cpp
+explicit ScriptRepl(ScriptLanguage language = ScriptLanguage::JavaScript) : language_(language)
+```
+
+构造会话并指定初始语言前端。
+
+- 参数 `language`：初始脚本语言。
+#### `ScriptRepl::Engine`（方法）
+
+```cpp
+ScriptEngine& Engine() noexcept
+```
+
+取底层脚本引擎（可注册宿主函数或预设全局）。
+
+- 返回：脚本引擎引用。
+#### `ScriptRepl::Engine`（方法）
+
+```cpp
+const ScriptEngine& Engine() const noexcept
+```
+
+取底层脚本引擎（只读）。
+
+- 返回：脚本引擎常量引用。
+#### `ScriptRepl::Language`（方法）
+
+```cpp
+ScriptLanguage Language() const noexcept
+```
+
+取当前语言前端。
+
+- 返回：当前语言。
+#### `ScriptRepl::SetLanguage`（方法）
+
+```cpp
+void SetLanguage(ScriptLanguage language) noexcept
+```
+
+切换语言前端（不重置已有全局状态）。
+
+- 参数 `language`：目标语言。
+#### `ScriptRepl::History`（方法）
+
+```cpp
+const Collections::List<String>& History() const noexcept
+```
+
+取历史输入记录。
+
+- 返回：按输入顺序保存的历史行。
+#### `ScriptRepl::ClearHistory`（方法）
+
+```cpp
+void ClearHistory() noexcept
+```
+
+清空历史记录。
+
+#### `ScriptRepl::ResetSession`（方法）
+
+```cpp
+void ResetSession()
+```
+
+重建空白脚本引擎（清空全局与输出，保留语言与历史）。
+
+#### `ScriptRepl::Feed`（方法）
+
+```cpp
+ReplResponse Feed(StringView line)
+```
+
+处理一行输入（命令或脚本）。
+
+- 参数 `line`：单行输入文本（可含前后空白）。
+- 返回：处理结果。
+#### `ScriptRepl::HelpText`（方法）
+
+```cpp
+static String HelpText()
+```
+
+内建命令帮助文本。
+
+- 返回：多行帮助说明（不含末尾换行）。
+#### `ScriptRepl::FormatValue`（方法）
+
+```cpp
+String FormatValue(const ScriptValue& value)
+```
+
+把脚本值格式化为展示文本。
+
+- 参数 `value`：值。
+- 返回：文本表示；Undefined 为 "undefined"。
 ## ASL/Scripting/ScriptSourceMap.h
 
 #### `ScriptSourceMap`（类型）
