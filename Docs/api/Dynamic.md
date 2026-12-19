@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 7 |
-| 类型 / 别名 | 19 |
-| 方法 / 函数 | 96 |
+| 头文件 | 8 |
+| 类型 / 别名 | 20 |
+| 方法 / 函数 | 102 |
 | 字段 | 7 |
 | 枚举值 | 13 |
-| 符号总数 | 135 |
-| 已文档化 | 135 |
+| 符号总数 | 142 |
+| 已文档化 | 142 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Dynamic/DynamicTemplate.h`
 - `ASL/Dynamic/ExpandoObject.h`
 - `ASL/Dynamic/Variant.h`
+- `ASL/Dynamic/VariantFormat.h`
 - `ASL/Dynamic/VariantJson.h`
 
 ## ASL/Dynamic/DynamicDiff.h
@@ -1254,6 +1255,81 @@ bool Equals(const Variant& other) const noexcept
 
 值相等（文本按内容比较，不区分内联/堆存储）。
 
+## ASL/Dynamic/VariantFormat.h
+
+#### `VariantFormat`（类型）
+
+```cpp
+class VariantFormat final {
+```
+
+Variant 文本格式化、解析、比较与哈希工具。
+
+#### `VariantFormat::ToText`（方法）
+
+```cpp
+static String ToText(const Variant& value, bool quoteText = false)
+```
+
+把 Variant 格式化为可读文本。
+
+- 参数 `value`：输入变体。
+- 参数 `quoteText`：为 true 时文本值加双引号并转义控制字符。
+- 返回：格式化文本。
+#### `VariantFormat::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, Variant& output)
+```
+
+尝试解析文本为布尔、整数或实数（失败不修改输出）。
+
+- 参数 `text`：输入文本（前后空白忽略）。
+- 参数 `output`：输出：解析结果。
+- 返回：识别成功返回 true。
+#### `VariantFormat::TryParseInt`（方法）
+
+```cpp
+static bool TryParseInt(StringView text, Int64& output) noexcept
+```
+
+严格解析十进制整数（可带 +/- 符号）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出：整数值；失败时不变。
+- 返回：合法整数返回 true。
+#### `VariantFormat::TryParseReal`（方法）
+
+```cpp
+static bool TryParseReal(StringView text, Float64& output) noexcept
+```
+
+解析实数（整数、小数或科学计数法形式）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出：浮点值；失败时不变。
+- 返回：合法实数返回 true。
+#### `VariantFormat::Compare`（方法）
+
+```cpp
+static int Compare(const Variant& left, const Variant& right) noexcept
+```
+
+按文档化规则比较两个 Variant。
+
+- 参数 `left`：左侧值。
+- 参数 `right`：右侧值。
+- 返回：负数表示 left 小，0 表示相等，正数表示 left 大。
+#### `VariantFormat::Hash`（方法）
+
+```cpp
+static UInt64 Hash(const Variant& value) noexcept
+```
+
+计算 Variant 的 FNV-1a 64 位哈希（与 Compare 相等语义一致）。
+
+- 参数 `value`：输入变体。
+- 返回：哈希值。
 ## ASL/Dynamic/VariantJson.h
 
 #### `VariantJson`（类型）
