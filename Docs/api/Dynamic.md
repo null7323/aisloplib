@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 6 |
-| 类型 / 别名 | 18 |
-| 方法 / 函数 | 89 |
+| 头文件 | 7 |
+| 类型 / 别名 | 19 |
+| 方法 / 函数 | 96 |
 | 字段 | 7 |
 | 枚举值 | 13 |
-| 符号总数 | 127 |
-| 已文档化 | 127 |
+| 符号总数 | 135 |
+| 已文档化 | 135 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Dynamic/DynamicTemplate.h`
 - `ASL/Dynamic/ExpandoObject.h`
 - `ASL/Dynamic/Variant.h`
+- `ASL/Dynamic/VariantJson.h`
 
 ## ASL/Dynamic/DynamicDiff.h
 
@@ -1252,3 +1253,89 @@ bool Equals(const Variant& other) const noexcept
 ```
 
 值相等（文本按内容比较，不区分内联/堆存储）。
+
+## ASL/Dynamic/VariantJson.h
+
+#### `VariantJson`（类型）
+
+```cpp
+class VariantJson final {
+```
+
+Variant 与 JSON 值/文本之间的标量转换工具。
+
+#### `VariantJson::ToJson`（方法）
+
+```cpp
+static Serialization::JsonValue ToJson(const Variant& value)
+```
+
+把 Variant 转为 JSON 值（Pointer 与 Empty 均为 null）。
+
+- 参数 `value`：输入变体。
+- 返回：对应的 JSON 标量值。
+#### `VariantJson::TryFromJson`（方法）
+
+```cpp
+static bool TryFromJson(const Serialization::JsonValue& value, Variant& output)
+```
+
+尝试把 JSON 标量值转为 Variant。
+
+- 参数 `value`：输入 JSON 值。
+- 参数 `output`：输出：转换结果；失败时保持不变。
+- 返回：输入为标量（null/布尔/数字/字符串）时返回 true。
+#### `VariantJson::FromJson`（方法）
+
+```cpp
+static Variant FromJson(const Serialization::JsonValue& value)
+```
+
+把 JSON 值转为 Variant；容器与未知类型返回 Empty。
+
+- 参数 `value`：输入 JSON 值。
+- 返回：转换结果（失败返回空 Variant）。
+#### `VariantJson::ToJsonText`（方法）
+
+```cpp
+static String ToJsonText(const Variant& value)
+```
+
+把 Variant 序列化为 JSON 标量文本。
+
+- 参数 `value`：输入变体。
+- 返回：JSON 文本（字符串带引号与转义，Pointer/Empty 为 "null"）。
+#### `VariantJson::FromJsonText`（方法）
+
+```cpp
+static bool FromJsonText(StringView text, Variant& output, String* error = nullptr)
+```
+
+解析 JSON 标量文本为 Variant。
+
+- 参数 `text`：JSON 文本。
+- 参数 `output`：输出：解析结果；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：解析到标量并转换成功返回 true。
+#### `VariantJson::TryGetInt64`（方法）
+
+```cpp
+static bool TryGetInt64(const Variant& value, Int64& output) noexcept
+```
+
+尝试读取整数（仅 Integer 类型）。
+
+- 参数 `value`：输入变体。
+- 参数 `output`：输出：整数值；失败时不变。
+- 返回：类型为 Integer 时返回 true。
+#### `VariantJson::TryGetDouble`（方法）
+
+```cpp
+static bool TryGetDouble(const Variant& value, Float64& output) noexcept
+```
+
+尝试读取浮点数（Integer 与 Real 均可）。
+
+- 参数 `value`：输入变体。
+- 参数 `output`：输出：浮点值；失败时不变。
+- 返回：类型为 Integer 或 Real 时返回 true。

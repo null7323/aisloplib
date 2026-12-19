@@ -1348,6 +1348,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Dynamic/DynamicDiff.h"
         # 第 783 批（动态值上下文模板渲染）
         "ASL/Dynamic/DynamicTemplate.h"
+        # 第 784 批（Variant 与 JSON 标量互转）
+        "ASL/Dynamic/VariantJson.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

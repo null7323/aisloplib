@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### Variant 与 JSON 标量互转
+- 新增 ASL/Dynamic/VariantJson.h：Variant↔JsonValue/JSON 文本标量映射、严格容器拒绝与整型/浮点读取。
+
 ### 动态值上下文模板渲染
 - 新增 ASL/Dynamic/DynamicTemplate.h：点路径占位符替换、值文本规则、缺失策略与 HTML 转义。
 
