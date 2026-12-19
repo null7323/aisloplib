@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 41 |
-| 类型 / 别名 | 146 |
-| 方法 / 函数 | 584 |
+| 头文件 | 42 |
+| 类型 / 别名 | 147 |
+| 方法 / 函数 | 590 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 930 |
-| 已文档化 | 930 |
+| 符号总数 | 937 |
+| 已文档化 | 937 |
 
 ## 头文件
 
@@ -25,6 +25,7 @@
 - `ASL/Cryptography/ConstantTime.h`
 - `ASL/Cryptography/Crc.h`
 - `ASL/Cryptography/Crc32Fast.h`
+- `ASL/Cryptography/Crc64Fast.h`
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
 - `ASL/Cryptography/Curves.h`
@@ -2192,6 +2193,76 @@ static UInt32 ComputeIso(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：32 位校验值。
+## ASL/Cryptography/Crc64Fast.h
+
+#### `Crc64Fast`（类型）
+
+```cpp
+class Crc64Fast final {
+```
+
+CRC-64/XZ 切片表快速实现。
+
+#### `Crc64Fast::Crc64Fast`（方法）
+
+```cpp
+Crc64Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc64Fast::Init`（方法）
+
+```cpp
+static UInt64 Init() noexcept
+```
+
+CRC-64/XZ 初始内部状态（全 1）。
+
+- 返回：未取反初始余数。
+#### `Crc64Fast::Finalize`（方法）
+
+```cpp
+static UInt64 Finalize(UInt64 state) noexcept
+```
+
+CRC-64/XZ 终点取反。
+
+- 参数 `state`：Update 返回的内部状态。
+- 返回：最终校验值。
+#### `Crc64Fast::Update`（方法）
+
+```cpp
+static UInt64 Update(UInt64 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 8 字节切片更新 CRC-64/XZ 内部状态。
+
+- 参数 `state`：当前状态（首次传 Init()）。
+- 参数 `data`：字节起点（length 为 0 时可为空）。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc64Fast::Compute`（方法）
+
+```cpp
+static UInt64 Compute(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-64/XZ 校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：64 位校验值；空输入返回 0。
+#### `Crc64Fast::Compute`（方法）
+
+```cpp
+static UInt64 Compute(StringView text) noexcept
+```
+
+计算字符串字节的 CRC-64/XZ 校验值。
+
+- 参数 `text`：输入文本。
+- 返回：64 位校验值。
 ## ASL/Cryptography/CryptoStream.h
 
 #### `CryptoStreamMode`（类型）

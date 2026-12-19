@@ -17,7 +17,7 @@ ASL 由 54 个分域目录、60 个 API 模块与 1 543 个 `ASL/` 头文件组�
 | `ASL/Compression` | 32 | Deflate/LZ/Huffman/Reed-Solomon/LZF（含快速解压路径）等压缩与纠错、PackBitsFast、LzssFast、DeltaVarintFast、BitStreamFast、MtfFast、Adler32Fast |
 | `ASL/Configuration` | 4 | 配置项、环境覆盖与分层读取 |
 | `ASL/Core` | 28 | 类型定义、Delegate、异常、TypeToken 等基础设施 |
-| `ASL/Cryptography` | 41 | 哈希、HMAC、对称/非对称、X.509、TLS 原语与查表 Base64、Crc32Fast |
+| `ASL/Cryptography` | 42 | 哈希、HMAC、对称/非对称、X.509、TLS 原语与查表 Base64、Crc32Fast、Crc64Fast |
 | `ASL/Data` | 10 | 数据集、表与轻量 ORM 结构、CsvScanFast |
 | `ASL/Diagnostics` | 16 | 日志、断言、代码分析、性能计数器与追踪 |
 | `ASL/Drawing` | 23 | 颜色、几何、渐变、位图与字体度量 |

@@ -1487,3 +1487,6 @@
 
 // ---- 第 852 批：CRC-32/CRC-32C 切片四字节表快速路径 ----
 #include "Cryptography/Crc32Fast.h"
+
+// ---- 第 853 批：CRC-64/XZ 切片八字节表快速路径 ----
+#include "Cryptography/Crc64Fast.h"

@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### CRC-64/XZ 切片八字节表快速路径
+- 新增 ASL/Cryptography/Crc64Fast.h：ECMA-182 反射多项式 8×256 切片表、UInt64 流式 Init/Update/Finalize；与 Crc::Compute(Crc64Xz) 随机长度对拍（Round853，约 60 checks）。
+
 ### CRC-32/CRC-32C 切片四字节表快速路径
 - 新增 ASL/Cryptography/Crc32Fast.h：IEEE/Castagnoli 4×256 切片表四字节推进、流式 Init/Update/Finalize 与字符串重载；已知向量并与 Crc::Compute 随机长度对拍（Round852，约 90 checks）。
 
