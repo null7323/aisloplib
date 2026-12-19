@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Java .class 文件
+- 新增 ASL/Formats/JavaClass.h：魔数/版本、常量池（含 Long/Double 双槽）、字段/方法/属性与写出往返；
+  魔数/标签/截断/尾随字节报错且不修改输出（Round765，22 checks）。
+
 ### Gerber RS-274X 光绘文件
 - 新增 ASL/Formats/GerberLayer.h：FS/MO/AD 扩展命令、G04 注释、D01/D02/D03 操作与光圈切换；
   缺 M02/未闭合扩展命令/非法 D 码报错且不修改输出（Round764，22 checks）。

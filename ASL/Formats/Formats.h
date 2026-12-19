@@ -201,3 +201,4 @@
 #include "OsmXml.h"
 #include "SpiceNetlist.h"
 #include "GerberLayer.h"
+#include "JavaClass.h"

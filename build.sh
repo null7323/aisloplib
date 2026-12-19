@@ -1310,6 +1310,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/SpiceNetlist.h"
         # 第 764 批（Gerber RS-274X 光绘文件）
         "ASL/Formats/GerberLayer.h"
+        # 第 765 批（Java .class 文件）
+        "ASL/Formats/JavaClass.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
