@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### ASCII 字符类别位图与批量扫描
+- 新增 ASL/Text/CharClassFast.h：256 项 UInt16 类别位图（9 类 ASCII 属性）与 HasAll/CountWith/FindFirstWith/FindFirstWithout 批量扫描；与 CharTraits 全字节对拍（Round822，3328 checks）。
+
 ### LEB128 varint 快速编解码
 - 新增 ASL/Serialization/VarintFast.h：精确长度、一次预留追加、严格 10 字节溢出校验、TryDecode/TryDecodeAll 与 ZigZag；与 ProtoWriter/ProtoReader 对拍（Round821，477 checks）。
 

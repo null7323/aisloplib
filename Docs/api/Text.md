@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 80 |
-| 类型 / 别名 | 177 |
-| 方法 / 函数 | 768 |
+| 头文件 | 81 |
+| 类型 / 别名 | 179 |
+| 方法 / 函数 | 776 |
 | 字段 | 199 |
-| 枚举值 | 102 |
-| 符号总数 | 1246 |
-| 已文档化 | 1245 |
+| 枚举值 | 111 |
+| 符号总数 | 1265 |
+| 已文档化 | 1264 |
 
 ## 头文件
 
@@ -25,6 +25,7 @@
 - `ASL/Text/BraillePattern.h`
 - `ASL/Text/CaesarCipher.h`
 - `ASL/Text/CaseFoldFast.h`
+- `ASL/Text/CharClassFast.h`
 - `ASL/Text/Diff.h`
 - `ASL/Text/DisplayWidth.h`
 - `ASL/Text/Eertree.h`
@@ -791,6 +792,180 @@ static bool IsUpper(StringView text) noexcept
 
 - 参数 `text`：文本。
 - 返回：全是大写返回 true（空串返回 false）。
+## ASL/Text/CharClassFast.h
+
+#### `CharClassFast`（类型）
+
+```cpp
+class CharClassFast final {
+```
+
+ASCII 字符类别位掩码快速判定。
+
+#### `CharClassFast::Flags`（类型）
+
+```cpp
+enum class Flags : UInt16 {
+```
+
+字符属性位（可按位或组合）。
+
+#### `CharClassFast::Space`（枚举值）
+
+```cpp
+Space = 1u << 0
+```
+
+ASCII 空白（0x09–0x0D 与空格）。
+
+#### `CharClassFast::Digit`（枚举值）
+
+```cpp
+Digit = 1u << 1
+```
+
+十进制数字 0–9。
+
+#### `CharClassFast::Lower`（枚举值）
+
+```cpp
+Lower = 1u << 2
+```
+
+小写字母 a–z。
+
+#### `CharClassFast::Upper`（枚举值）
+
+```cpp
+Upper = 1u << 3
+```
+
+大写字母 A–Z。
+
+#### `CharClassFast::Alpha`（枚举值）
+
+```cpp
+Alpha = 1u << 4
+```
+
+ASCII 字母。
+
+#### `CharClassFast::Alnum`（枚举值）
+
+```cpp
+Alnum = 1u << 5
+```
+
+字母或数字。
+
+#### `CharClassFast::Hex`（枚举值）
+
+```cpp
+Hex = 1u << 6
+```
+
+十六进制数字。
+
+#### `CharClassFast::IdentStart`（枚举值）
+
+```cpp
+IdentStart = 1u << 7
+```
+
+标识符起始字符（字母或下划线）。
+
+#### `CharClassFast::IdentContinue`（枚举值）
+
+```cpp
+IdentContinue = 1u << 8
+```
+
+标识符后续字符（字母、数字或下划线）。
+
+#### `CharClassFast::CharClassFast`（方法）
+
+```cpp
+CharClassFast()
+```
+
+静态类，禁止实例化。
+
+#### `CharClassFast::FlagTable`（方法）
+
+```cpp
+static const UInt16* FlagTable() noexcept
+```
+
+返回 256 项字符类别位图表。
+
+- 返回：只读 UInt16 表指针，按字节值索引。
+#### `CharClassFast::FlagsOf`（方法）
+
+```cpp
+static UInt16 FlagsOf(char value) noexcept
+```
+
+取字节的全部类别位。
+
+- 参数 `value`：字符字节。
+- 返回：属性位掩码。
+#### `CharClassFast::Is`（方法）
+
+```cpp
+static bool Is(char value, Flags required) noexcept
+```
+
+判断字符是否满足指定的全部类别位。
+
+- 参数 `value`：字符字节。
+- 参数 `required`：所需类别位组合。
+- 返回：全部类别位均置位返回 true。
+#### `CharClassFast::HasAll`（方法）
+
+```cpp
+static bool HasAll(StringView text, Flags required) noexcept
+```
+
+判断文本非空且每个字节都满足指定类别位。
+
+- 参数 `text`：输入文本。
+- 参数 `required`：所需类别位组合。
+- 返回：全部满足返回 true；空输入返回 false。
+#### `CharClassFast::CountWith`（方法）
+
+```cpp
+static SizeType CountWith(StringView text, Flags required) noexcept
+```
+
+统计文本中满足指定类别位的字节数。
+
+- 参数 `text`：输入文本。
+- 参数 `required`：所需类别位组合。
+- 返回：命中字节数。
+#### `CharClassFast::FindFirstWith`（方法）
+
+```cpp
+static SizeType FindFirstWith(StringView text, Flags required, SizeType start = 0) noexcept
+```
+
+查找第一个满足指定类别位的字节下标。
+
+- 参数 `text`：输入文本。
+- 参数 `required`：所需类别位组合。
+- 参数 `start`：起始下标。
+- 返回：命中下标；未找到返回 InvalidIndex。
+#### `CharClassFast::FindFirstWithout`（方法）
+
+```cpp
+static SizeType FindFirstWithout(StringView text, Flags required, SizeType start = 0) noexcept
+```
+
+查找第一个不满足指定类别位的字节下标。
+
+- 参数 `text`：输入文本。
+- 参数 `required`：所需类别位组合。
+- 参数 `start`：起始下标。
+- 返回：首个不匹配下标；全部匹配返回 InvalidIndex。
 ## ASL/Text/Diff.h
 
 #### `Diff`（类型）

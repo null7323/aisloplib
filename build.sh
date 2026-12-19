@@ -1412,6 +1412,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Collections/BitBlitFast.h"
         # 第 821 批（LEB128 varint 快速编解码）
         "ASL/Serialization/VarintFast.h"
+        # 第 822 批（ASCII 字符类别位图与批量扫描）
+        "ASL/Text/CharClassFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

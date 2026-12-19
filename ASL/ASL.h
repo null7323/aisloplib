@@ -1394,3 +1394,6 @@
 
 // ---- 第 821 批：LEB128 varint 快速编解码 ----
 #include "Serialization/VarintFast.h"
+
+// ---- 第 822 批：ASCII 字符类别位图与批量扫描 ----
+#include "Text/CharClassFast.h"
