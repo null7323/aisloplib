@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本批处理运行器
+- 新增 ASL/Scripting/ScriptBatchRunner.h：混合语言批执行、值/输出采集、共享/隔离引擎、遇错停止与汇总报告。
+
 ### 脚本微基准测试
 - 新增 ASL/Scripting/ScriptBenchmark.h：预热+多轮迭代计时、min/mean/median/max 统计、步数上限与套件格式。
 

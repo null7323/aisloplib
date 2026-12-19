@@ -74,3 +74,4 @@
 #include "ScriptTemplate.h"
 #include "ScriptAssert.h"
 #include "ScriptBenchmark.h"
+#include "ScriptBatchRunner.h"

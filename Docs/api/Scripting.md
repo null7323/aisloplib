@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 34 |
-| 类型 / 别名 | 108 |
-| 方法 / 函数 | 547 |
-| 字段 | 176 |
+| 头文件 | 35 |
+| 类型 / 别名 | 113 |
+| 方法 / 函数 | 553 |
+| 字段 | 190 |
 | 枚举值 | 148 |
-| 符号总数 | 979 |
-| 已文档化 | 979 |
+| 符号总数 | 1004 |
+| 已文档化 | 1004 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `ASL/Scripting/RegisterMachine.h`
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptAssert.h`
+- `ASL/Scripting/ScriptBatchRunner.h`
 - `ASL/Scripting/ScriptBenchmark.h`
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
@@ -5060,6 +5061,221 @@ Report LastReport() const
 取最近一次运行的状态（不含历史）。
 
 - 返回：内部报告副本。
+## ASL/Scripting/ScriptBatchRunner.h
+
+#### `ScriptBatchRunner`（类型）
+
+```cpp
+class ScriptBatchRunner final {
+```
+
+脚本批处理运行器。
+
+#### `ScriptBatchRunner::Item`（类型）
+
+```cpp
+struct Item final {
+```
+
+一条待执行脚本。
+
+#### `ScriptBatchRunner::Item::Name`（字段）
+
+```cpp
+String Name
+```
+
+条目名称（用于结果标识）。
+
+#### `ScriptBatchRunner::Item::Source`（字段）
+
+```cpp
+String Source
+```
+
+脚本源码。
+
+#### `ScriptBatchRunner::Item::Language`（字段）
+
+```cpp
+ScriptLanguage Language = ScriptLanguage::JavaScript
+```
+
+语言前端。
+
+#### `ScriptBatchRunner::ItemResult`（类型）
+
+```cpp
+struct ItemResult final {
+```
+
+单条脚本的执行结果。
+
+#### `ScriptBatchRunner::ItemResult::Name`（字段）
+
+```cpp
+String Name
+```
+
+条目名称。
+
+#### `ScriptBatchRunner::ItemResult::Success`（字段）
+
+```cpp
+bool Success = false
+```
+
+是否成功。
+
+#### `ScriptBatchRunner::ItemResult::Output`（字段）
+
+```cpp
+String Output
+```
+
+脚本 print 输出。
+
+#### `ScriptBatchRunner::ItemResult::Value`（字段）
+
+```cpp
+String Value
+```
+
+返回值文本；undefined 或失败时为空。
+
+#### `ScriptBatchRunner::ItemResult::Error`（字段）
+
+```cpp
+String Error
+```
+
+编译或运行错误消息。
+
+#### `ScriptBatchRunner::Options`（类型）
+
+```cpp
+struct Options final {
+```
+
+批处理运行选项。
+
+#### `ScriptBatchRunner::Options::StopOnError`（字段）
+
+```cpp
+bool StopOnError = false
+```
+
+遇失败是否立即停止后续条目。
+
+#### `ScriptBatchRunner::Options::Isolated`（字段）
+
+```cpp
+bool Isolated = false
+```
+
+每条脚本是否在独立的新引擎中运行。
+
+#### `ScriptBatchRunner::Summary`（类型）
+
+```cpp
+struct Summary final {
+```
+
+批处理汇总统计。
+
+#### `ScriptBatchRunner::Summary::Total`（字段）
+
+```cpp
+SizeType Total
+```
+
+实际尝试执行的条目数（含失败条目）。
+
+#### `ScriptBatchRunner::Summary::Passed`（字段）
+
+```cpp
+SizeType Passed
+```
+
+成功条目数。
+
+#### `ScriptBatchRunner::Summary::Failed`（字段）
+
+```cpp
+SizeType Failed
+```
+
+失败条目数。
+
+#### `ScriptBatchRunner::Summary::Skipped`（字段）
+
+```cpp
+SizeType Skipped
+```
+
+因 StopOnError 未执行的条目数。
+
+#### `ScriptBatchRunner::Summary::AllPassed`（方法）
+
+```cpp
+bool AllPassed() const noexcept
+```
+
+是否全部尝试条目均成功。
+
+- 返回：Failed == 0 返回 true。
+#### `ScriptBatchRunner::Engine`（方法）
+
+```cpp
+ScriptEngine& Engine() noexcept
+```
+
+取可用的脚本引擎（非隔离模式下用于预设全局或宿主函数）。
+
+- 返回：脚本引擎引用。
+#### `ScriptBatchRunner::Engine`（方法）
+
+```cpp
+const ScriptEngine& Engine() const noexcept
+```
+
+取脚本引擎（只读）。
+
+- 返回：脚本引擎常量引用。
+#### `ScriptBatchRunner::RunItem`（方法）
+
+```cpp
+ItemResult RunItem(const Item& item, bool isolated)
+```
+
+执行单条脚本。
+
+- 参数 `item`：脚本条目。
+- 参数 `isolated`：是否在全新引擎中执行且不保留其状态。
+- 返回：执行结果。
+#### `ScriptBatchRunner::RunAll`（方法）
+
+```cpp
+Summary RunAll(const Collections::List<Item>& items, const Options& options, Collections::List<ItemResult>& results)
+```
+
+顺序执行一组脚本。
+
+- 参数 `items`：脚本列表。
+- 参数 `options`：运行选项。
+- 参数 `results`：输出：按执行顺序写入各条目结果。
+- 返回：汇总统计。
+#### `ScriptBatchRunner::Format`（方法）
+
+```cpp
+static String Format(const Summary& summary, const Collections::List<ItemResult>& results)
+```
+
+格式化批处理报告为多行文本。
+
+- 参数 `summary`：汇总统计。
+- 参数 `results`：各条目结果。
+- 返回：逐条结论 + 汇总行。
 ## ASL/Scripting/ScriptBenchmark.h
 
 #### `ScriptBenchmark`（类型）
