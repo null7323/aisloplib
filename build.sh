@@ -1490,6 +1490,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Data/DecimalFormatFast.h"
         # 第 860 批（代码标识符快速转换与净化）
         "ASL/CodeDom/CodeIdentifierFast.h"
+        # 第 861 批（缩进感知代码写出器）
+        "ASL/CodeDom/IndentWriterFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

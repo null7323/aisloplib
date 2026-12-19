@@ -1511,3 +1511,6 @@
 
 // ---- 第 860 批：代码标识符快速转换与净化 ----
 #include "CodeDom/CodeIdentifierFast.h"
+
+// ---- 第 861 批：缩进感知代码写出器 ----
+#include "CodeDom/IndentWriterFast.h"

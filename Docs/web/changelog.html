@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="缩进感知代码写出器">缩进感知代码写出器</h3>
+<ul><li>新增 ASL/CodeDom/IndentWriterFast.h：缩进层级栈、每行自动缩进、空行/Raw 不缩进、Clear 与自定义缩进单元；嵌套块精确保真对拍（Round861，约 20 checks）。</li></ul>
 <h3 id="代码标识符快速转换与净化">代码标识符快速转换与净化</h3>
 <ul><li>新增 ASL/CodeDom/CodeIdentifierFast.h：ASCII 标识符分类、驼峰/缩写转 snake_case、分隔词转 PascalCase 与非法字符 Sanitize（保证合法标识符）；已知用例与全 ASCII 净化对拍（Round860，约 400 checks）。</li></ul>
 <h3 id="整数千分位分组快速路径">整数千分位分组快速路径</h3>

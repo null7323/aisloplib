@@ -1,5 +1,5 @@
 {
-  "headers": 1711,
+  "headers": 1712,
   "modules": [
     {
       "module": "ASL.h",
@@ -83,12 +83,12 @@
     },
     {
       "module": "CodeDom",
-      "headers": 33,
-      "types": 143,
-      "methods": 364,
+      "headers": 34,
+      "types": 144,
+      "methods": 375,
       "fields": 237,
-      "symbols": 796,
-      "documented": 796,
+      "symbols": 808,
+      "documented": 808,
       "undocumented": 0
     },
     {

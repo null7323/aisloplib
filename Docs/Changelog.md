@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 缩进感知代码写出器
+- 新增 ASL/CodeDom/IndentWriterFast.h：缩进层级栈、每行自动缩进、空行/Raw 不缩进、Clear 与自定义缩进单元；嵌套块精确保真对拍（Round861，约 20 checks）。
+
 ### 代码标识符快速转换与净化
 - 新增 ASL/CodeDom/CodeIdentifierFast.h：ASCII 标识符分类、驼峰/缩写转 snake_case、分隔词转 PascalCase 与非法字符 Sanitize（保证合法标识符）；已知用例与全 ASCII 净化对拍（Round860，约 400 checks）。
 

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 33 |
-| 类型 / 别名 | 143 |
-| 方法 / 函数 | 364 |
+| 头文件 | 34 |
+| 类型 / 别名 | 144 |
+| 方法 / 函数 | 375 |
 | 字段 | 237 |
 | 枚举值 | 52 |
-| 符号总数 | 796 |
-| 已文档化 | 796 |
+| 符号总数 | 808 |
+| 已文档化 | 808 |
 
 ## 头文件
 
@@ -28,6 +28,7 @@
 - `ASL/CodeDom/GraphQlEmitter.h`
 - `ASL/CodeDom/IncludeAnalyzer.h`
 - `ASL/CodeDom/IncrementalGenerator.h`
+- `ASL/CodeDom/IndentWriterFast.h`
 - `ASL/CodeDom/IrBuilder.h`
 - `ASL/CodeDom/IrVerifier.h`
 - `ASL/CodeDom/JavaEmitter.h`
@@ -4255,6 +4256,111 @@ bool Run(GenerationCache& cache, const Generator& generator, SizeType& generated
 - 参数 `generated`：实际生成数（输出）
 - 参数 `skipped`：跳过数（输出）
 - 返回：没有生成器返回空串时返回 true。
+## ASL/CodeDom/IndentWriterFast.h
+
+#### `IndentWriterFast`（类型）
+
+```cpp
+class IndentWriterFast final {
+```
+
+带缩进层级的文本构建器。
+
+#### `IndentWriterFast::IndentWriterFast`（方法）
+
+```cpp
+explicit IndentWriterFast(StringView indentUnit = StringView(" ")) : unit_(indentUnit)
+```
+
+构造写入器并设置每级缩进单元。
+
+- 参数 `indentUnit`：每级缩进内容，默认 4 个空格。
+#### `IndentWriterFast::Push`（方法）
+
+```cpp
+void Push() noexcept
+```
+
+进入更深的缩进层级。
+
+#### `IndentWriterFast::Pop`（方法）
+
+```cpp
+void Pop() noexcept
+```
+
+退回上一级缩进（层级不会小于 0）。
+
+#### `IndentWriterFast::Level`（方法）
+
+```cpp
+UInt32 Level() const noexcept
+```
+
+当前缩进层级。
+
+- 返回：非负层级值。
+#### `IndentWriterFast::SetLevel`（方法）
+
+```cpp
+void SetLevel(UInt32 level) noexcept
+```
+
+直接设置缩进层级。
+
+- 参数 `level`：新的层级值。
+#### `IndentWriterFast::Line`（方法）
+
+```cpp
+void Line(StringView text)
+```
+
+按当前层级写出一行（空文本仅输出换行）。
+
+- 参数 `text`：行内容（不含换行）。
+#### `IndentWriterFast::Raw`（方法）
+
+```cpp
+void Raw(StringView text)
+```
+
+不缩进地追加原始片段（用于已有排版的片段或多行文本）。
+
+- 参数 `text`：原始文本。
+#### `IndentWriterFast::Blank`（方法）
+
+```cpp
+void Blank()
+```
+
+追加空白行（一个换行）。
+
+#### `IndentWriterFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空内容与缩进层级（保留缩进单元设置）。
+
+#### `IndentWriterFast::Text`（方法）
+
+```cpp
+const String& Text() const noexcept
+```
+
+当前输出内容只读引用。
+
+- 返回：已写文本。
+#### `IndentWriterFast::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+当前输出字节长度。
+
+- 返回：字节数。
 ## ASL/CodeDom/IrBuilder.h
 
 #### `IrOpCode`（类型）
