@@ -191,3 +191,4 @@
 #include "EthernetFrame.h"
 #include "ArpPacket.h"
 #include "TftpMessage.h"
+#include "Dhcpv4Message.h"

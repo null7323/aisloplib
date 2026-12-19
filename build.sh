@@ -1290,6 +1290,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/ArpPacket.h"
         # 第 754 批（TFTP 报文）
         "ASL/Formats/TftpMessage.h"
+        # 第 755 批（DHCPv4 报文）
+        "ASL/Formats/Dhcpv4Message.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### DHCPv4 报文
+- 新增 ASL/Formats/Dhcpv4Message.h：236 字节固定头、magic cookie、TLV 选项与地址字段往返；
+  截断/魔数/选项越界错误报错且不修改输出（Round755，18 checks）。
+
 ### TFTP 报文
 - 新增 ASL/Formats/TftpMessage.h：RRQ/WRQ 文件与模式、选项键值、DATA/ACK/ERROR 与写出往返；
   截断/非法模式/空选项错误报错且不修改输出（Round754，18 checks）。
