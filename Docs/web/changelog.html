@@ -96,6 +96,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="十进制-十六进制整数查表解析">十进制/十六进制整数查表解析</h3>
+<ul><li>新增 ASL/Text/NumberParseFast.h：256 项数字表、逐位溢出检测、TryParseUInt64/Int64/Int32/Hex64 与 ParseInt64Or；与 LexicalCast/strtoull 严格对拍（Round815，668 checks）。</li></ul>
 <h3 id="json-字符串转义查表快速路径">JSON 字符串转义查表快速路径</h3>
 <ul><li>新增 ASL/Serialization/JsonStringFast.h：256 项转义宽度表、精确长度预计算与一次 Reserve、安全区段批量拷贝；与 JsonValue::ToText 全字节对拍（Round814，383 checks）。</li></ul>
 <h3 id="ascii-空白分词零拷贝游标">ASCII 空白分词零拷贝游标</h3>

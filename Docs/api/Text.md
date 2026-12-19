@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 78 |
-| 类型 / 别名 | 174 |
-| 方法 / 函数 | 751 |
+| 头文件 | 79 |
+| 类型 / 别名 | 175 |
+| 方法 / 函数 | 760 |
 | 字段 | 196 |
 | 枚举值 | 102 |
-| 符号总数 | 1223 |
-| 已文档化 | 1223 |
+| 符号总数 | 1233 |
+| 已文档化 | 1232 |
 
 ## 头文件
 
@@ -40,6 +40,7 @@
 - `ASL/Text/MustacheTemplate.h`
 - `ASL/Text/NaturalSort.h`
 - `ASL/Text/Normalization.h`
+- `ASL/Text/NumberParseFast.h`
 - `ASL/Text/PhoneticCodes.h`
 - `ASL/Text/PieceTable.h`
 - `ASL/Text/PluralRules.h`
@@ -4268,6 +4269,108 @@ static String CanonicalCaseFold(StringView utf8)
 - 参数 `utf8`：输入文本，UTF-8 字节串。
 - 返回：折叠后的 UTF-8 文本；规范等价且仅大小写不同的文本会得到同一结果。
 - 说明：流程是"规范分解 → 逐码点简单折叠 → 规范重排 → 规范组合"，所以同一个 字符的 NFD 写法与 NFC 写法折叠结果相同——这正是普通 Rune::ToLowerInvariant 做不到的。 这里用的是 CaseFolding.txt 的**简单**折叠，只做 1 对 1 映射：Unicode 有 104 个码点的**完整**折叠是 1 对多（U+00DF ß、U+0130 İ、U+0149、 U+01F0、U+0390、U+03B0、U+0587、U+1E96..U+1E9A、U+1F50 等希腊语 组合、U+1FB2..U+1FFC、U+FB00..U+FB06 与 U+FB13..U+FB17 连字）， 这些在本函数里保持原样，因此 "STRASSE" 与 "straße" **不会**折叠成同一串。 需要完整折叠请先用 NFKC 展开连字，再对 ß、İ 之类做业务层等价替换。 唯一的 1 对多例外是 U+1E9E（大写 ẞ）：按其 CaseFolding.txt 的 S 状态 折成 U+00DF。
+## ASL/Text/NumberParseFast.h
+
+#### `NumberParseFast`（类型）
+
+```cpp
+class NumberParseFast final {
+```
+
+严格整数文本解析快速路径。
+
+#### `NumberParseFast::NumberParseFast`（方法）
+
+```cpp
+NumberParseFast()
+```
+
+静态类，禁止实例化。
+
+#### `NumberParseFast::SkipLeadingSpace`（方法）
+
+```cpp
+static StringView SkipLeadingSpace(StringView text) noexcept
+```
+
+返回 256 项十进制数字值表（非数字为 0xFF）。
+
+- 返回：只读表指针。
+#### `NumberParseFast::DecimalDigitTable`（方法）
+
+```cpp
+static const UInt8* DecimalDigitTable() noexcept
+```
+
+（源码尚未提供 XML 注释，以下由签名推导）
+
+- 返回类型：`const UInt8* DecimalDigitTable`
+- 参数：无
+
+#### `NumberParseFast::HexDigitTable`（方法）
+
+```cpp
+static const UInt8* HexDigitTable() noexcept
+```
+
+返回 256 项十六进制数字值表（非十六进制数字为 0xFF）。
+
+- 返回：只读表指针。
+#### `NumberParseFast::TryParseUInt64`（方法）
+
+```cpp
+static bool TryParseUInt64(StringView text, UInt64& output) noexcept
+```
+
+解析无符号十进制整数（允许前导 ASCII 空白与单个 +，与 LexicalCast 一致）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：成功时写入结果，失败保持不变。
+- 返回：整串合法且未溢出返回 true。
+#### `NumberParseFast::TryParseInt64`（方法）
+
+```cpp
+static bool TryParseInt64(StringView text, Int64& output) noexcept
+```
+
+解析有符号十进制整数（允许前导 ASCII 空白与 +/-，与 LexicalCast 一致）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：成功时写入结果，失败保持不变。
+- 返回：整串合法且在 Int64 范围内返回 true。
+#### `NumberParseFast::TryParseInt32`（方法）
+
+```cpp
+static bool TryParseInt32(StringView text, Int32& output) noexcept
+```
+
+解析 32 位有符号十进制整数。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：成功时写入结果，失败保持不变。
+- 返回：整串合法且在 Int32 范围内返回 true。
+#### `NumberParseFast::TryParseHex64`（方法）
+
+```cpp
+static bool TryParseHex64(StringView text, UInt64& output) noexcept
+```
+
+解析十六进制整数（可选 0x/0X 前缀，不允许空白与符号）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：成功时写入结果，失败保持不变。
+- 返回：整串合法且未溢出返回 true。
+#### `NumberParseFast::ParseInt64Or`（方法）
+
+```cpp
+static Int64 ParseInt64Or(StringView text, Int64 fallback) noexcept
+```
+
+解析失败时返回回退值的有符号整数读取。
+
+- 参数 `text`：输入文本。
+- 参数 `fallback`：解析失败时返回的值。
+- 返回：解析结果或 fallback。
 ## ASL/Text/PhoneticCodes.h
 
 #### `PhoneticCodes`（类型）

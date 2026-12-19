@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 十进制/十六进制整数查表解析
+- 新增 ASL/Text/NumberParseFast.h：256 项数字表、逐位溢出检测、TryParseUInt64/Int64/Int32/Hex64 与 ParseInt64Or；与 LexicalCast/strtoull 严格对拍（Round815，668 checks）。
+
 ### JSON 字符串转义查表快速路径
 - 新增 ASL/Serialization/JsonStringFast.h：256 项转义宽度表、精确长度预计算与一次 Reserve、安全区段批量拷贝；与 JsonValue::ToText 全字节对拍（Round814，383 checks）。
 

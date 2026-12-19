@@ -1373,3 +1373,6 @@
 
 // ---- 第 814 批：JSON 字符串转义查表快速路径 ----
 #include "Serialization/JsonStringFast.h"
+
+// ---- 第 815 批：十进制/十六进制整数查表解析 ----
+#include "Text/NumberParseFast.h"
