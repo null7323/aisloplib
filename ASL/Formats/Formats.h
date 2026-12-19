@@ -186,3 +186,4 @@
 #include "ExifTiff.h"
 #include "JpegSegments.h"
 #include "PngChunks.h"
+#include "ZipStore.h"

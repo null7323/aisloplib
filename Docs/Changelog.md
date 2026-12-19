@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### ZIP 存储归档
+- 新增 ASL/Formats/ZipStore.h：本地文件头、中央目录、EOCD、CRC-32 校验与归档注释；
+  EOCD/中央目录/CRC/路径错误报错且不修改输出（Round750，17 checks）。
+
 ### PNG 块容器
 - 新增 ASL/Formats/PngChunks.h：8 字节签名、块长度/类型/数据、CRC-32 计算校验与 IHDR 宽高读取；
   签名/CRC/IHDR/IEND 错误报错且不修改输出（Round749，16 checks）。
