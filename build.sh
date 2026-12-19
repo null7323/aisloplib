@@ -1276,6 +1276,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/SqliteHeader.h"
         # 第 747 批（TIFF / EXIF IFD）
         "ASL/Formats/ExifTiff.h"
+        # 第 748 批（JPEG 标记段）
+        "ASL/Formats/JpegSegments.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

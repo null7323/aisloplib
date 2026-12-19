@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### JPEG 标记段
+- 新增 ASL/Formats/JpegSegments.h：SOI/段长度/负载、SOS 扫描数据字节填充与重启标记、EOI；
+  SOI/EOI/长度错误报错且不修改输出（Round748，16 checks）。
+
 ### TIFF / EXIF IFD
 - 新增 ASL/Formats/ExifTiff.h：II/MM 字节序、IFD 条目、内联/外置数据与整型读取、写出往返；
   字节序/魔数/类型/越界报错且不修改输出（Round747，22 checks）。

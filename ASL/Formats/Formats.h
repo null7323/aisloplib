@@ -184,3 +184,4 @@
 #include "CoffObject.h"
 #include "SqliteHeader.h"
 #include "ExifTiff.h"
+#include "JpegSegments.h"

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 172 |
-| 类型 / 别名 | 562 |
-| 方法 / 函数 | 1051 |
-| 字段 | 1380 |
+| 头文件 | 175 |
+| 类型 / 别名 | 571 |
+| 方法 / 函数 | 1059 |
+| 字段 | 1393 |
 | 枚举值 | 255 |
-| 符号总数 | 3248 |
-| 已文档化 | 3248 |
+| 符号总数 | 3278 |
+| 已文档化 | 3278 |
 
 ## 头文件
 
@@ -82,6 +82,7 @@
 - `ASL/Formats/IntelHex.h`
 - `ASL/Formats/Ipv4Packet.h`
 - `ASL/Formats/JUnitXml.h`
+- `ASL/Formats/JpegSegments.h`
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
 - `ASL/Formats/Kml.h`
@@ -124,6 +125,7 @@
 - `ASL/Formats/Phylip.h`
 - `ASL/Formats/Pls.h`
 - `ASL/Formats/PlyMesh.h`
+- `ASL/Formats/PngChunks.h`
 - `ASL/Formats/PropertyList.h`
 - `ASL/Formats/ProtobufWire.h`
 - `ASL/Formats/Qif.h`
@@ -178,6 +180,7 @@
 - `ASL/Formats/Xspf.h`
 - `ASL/Formats/YEnc.h`
 - `ASL/Formats/Yaml.h`
+- `ASL/Formats/ZipStore.h`
 - `Extension/Formats/Csv.h`
 - `Extension/Formats/Gorilla.h`
 - `Extension/Formats/Ini.h`
@@ -11161,6 +11164,80 @@ static String Write(const JUnitReport& report)
 
 - 参数 `report`：报告。
 - 返回：XML 文本。
+## ASL/Formats/JpegSegments.h
+
+#### `JpegSegment`（类型）
+
+```cpp
+struct JpegSegment {
+```
+
+JPEG 标记段。
+
+#### `JpegSegment::Marker`（字段）
+
+```cpp
+UInt8 Marker
+```
+
+标记码（不含 0xFF 前缀，如 0xE0=APP0，0xDB=DQT，0xDA=SOS）。
+
+#### `JpegSegment::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+段负载（不含长度字段；SOS 为头部负载）。
+
+#### `JpegDocument`（类型）
+
+```cpp
+struct JpegDocument {
+```
+
+JPEG 文档。
+
+#### `JpegDocument::Segments`（字段）
+
+```cpp
+Collections::List<JpegSegment> Segments
+```
+
+段列表（按文件顺序）。
+
+#### `JpegDocument::ScanData`（字段）
+
+```cpp
+String ScanData
+```
+
+SOS 之后的熵编码扫描数据（含填充与重启标记）。
+
+#### `JpegSegments`（类型）
+
+```cpp
+class JpegSegments final {
+```
+
+JPEG 标记段编解码器。
+
+#### `JpegSegments::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, JpegDocument& output, String* error = nullptr)
+```
+
+解析 JPEG 字节序列；失败时不修改 output。
+
+#### `JpegSegments::Write`（方法）
+
+```cpp
+static String Write(const JpegDocument& document)
+```
+
+写出 JPEG 字节序列；非法文档返回空串。
+
 ## ASL/Formats/Json5.h
 
 #### `Json5Options`（类型）
@@ -17978,6 +18055,88 @@ static String Write(const PlyMesh& mesh)
 
 - 参数 `mesh`：网格。
 - 返回：PLY 文本；面索引非法时返回空串。
+## ASL/Formats/PngChunks.h
+
+#### `PngChunk`（类型）
+
+```cpp
+struct PngChunk {
+```
+
+PNG 块。
+
+#### `PngChunk::Type`（字段）
+
+```cpp
+String Type
+```
+
+4 字符块类型（如 IHDR、IDAT、IEND）。
+
+#### `PngChunk::Data`（字段）
+
+```cpp
+String Data
+```
+
+块数据（不含长度、类型与 CRC）。
+
+#### `PngDocument`（类型）
+
+```cpp
+struct PngDocument {
+```
+
+PNG 文档。
+
+#### `PngDocument::Chunks`（字段）
+
+```cpp
+Collections::List<PngChunk> Chunks
+```
+
+块列表（按文件顺序）。
+
+#### `PngChunks`（类型）
+
+```cpp
+class PngChunks final {
+```
+
+PNG 块编解码器。
+
+#### `PngChunks::Crc32`（方法）
+
+```cpp
+static UInt32 Crc32(StringView data)
+```
+
+计算 PNG CRC-32（多项式 0xEDB88320）。
+
+#### `PngChunks::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, PngDocument& output, String* error = nullptr)
+```
+
+解析 PNG 字节序列；失败时不修改 output。
+
+#### `PngChunks::Write`（方法）
+
+```cpp
+static String Write(const PngDocument& document)
+```
+
+写出 PNG 字节序列（自动计算 CRC）；非法文档返回空串。
+
+#### `PngChunks::ReadDimensions`（方法）
+
+```cpp
+static bool ReadDimensions(const PngDocument& document, UInt32& width, UInt32& height)
+```
+
+读取 IHDR 中的宽高（需先成功解析）。
+
 ## ASL/Formats/PropertyList.h
 
 #### `PlistType`（类型）
@@ -27450,6 +27609,96 @@ static Serialization::JsonValue Parse(const StringView& text)
 
 - 参数 `text`：YAML 文本。
 - 返回：JSON 值（失败为 null）。
+## ASL/Formats/ZipStore.h
+
+#### `ZipEntry`（类型）
+
+```cpp
+struct ZipEntry {
+```
+
+ZIP 条目。
+
+#### `ZipEntry::Name`（字段）
+
+```cpp
+String Name
+```
+
+条目路径（使用 '/' 分隔）。
+
+#### `ZipEntry::Data`（字段）
+
+```cpp
+String Data
+```
+
+未压缩数据（本模块仅支持存储，无压缩）。
+
+#### `ZipEntry::ModTime`（字段）
+
+```cpp
+UInt16 ModTime
+```
+
+MS-DOS 修改时间。
+
+#### `ZipEntry::ModDate`（字段）
+
+```cpp
+UInt16 ModDate
+```
+
+MS-DOS 修改日期。
+
+#### `ZipDocument`（类型）
+
+```cpp
+struct ZipDocument {
+```
+
+ZIP 归档文档。
+
+#### `ZipDocument::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+归档注释。
+
+#### `ZipDocument::Entries`（字段）
+
+```cpp
+Collections::List<ZipEntry> Entries
+```
+
+条目列表。
+
+#### `ZipStore`（类型）
+
+```cpp
+class ZipStore final {
+```
+
+ZIP 存储归档编解码器。
+
+#### `ZipStore::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, ZipDocument& output, String* error = nullptr)
+```
+
+解析 ZIP 存储归档；失败时不修改 output。
+
+#### `ZipStore::Write`（方法）
+
+```cpp
+static String Write(const ZipDocument& document)
+```
+
+写出 ZIP 存储归档；非法文档返回空串。
+
 ## Extension/Formats/Csv.h
 
 #### `CsvOptions`（类型）

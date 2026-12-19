@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="jpeg-标记段">JPEG 标记段</h3>
+<ul><li>新增 ASL/Formats/JpegSegments.h：SOI/段长度/负载、SOS 扫描数据字节填充与重启标记、EOI；</li></ul>
+<p>SOI/EOI/长度错误报错且不修改输出（Round748，16 checks）。</p>
 <h3 id="tiff---exif-ifd">TIFF / EXIF IFD</h3>
 <ul><li>新增 ASL/Formats/ExifTiff.h：II/MM 字节序、IFD 条目、内联/外置数据与整型读取、写出往返；</li></ul>
 <p>字节序/魔数/类型/越界报错且不修改输出（Round747，22 checks）。</p>
