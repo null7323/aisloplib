@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 奇数位素数筛
+- 新增 ASL/Algorithms/SieveFast.h：奇数标记表从 p*p 按 2p 步长筛并收集 2+奇数、试除 IsPrime；已知 π(10000)=1229 与 0..2000 全量试除对拍（Round868，约 1200 checks）。
+
 ### INI 配置快速扫描
 - 新增 ASL/Configuration/IniScanFast.h：BOM/CRLF 分行、节跟踪、注释跳过、首等号拆分与行号错误、TryGet 首匹配；解析与错误边界对拍（Round867，约 40 checks）。
 

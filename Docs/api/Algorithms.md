@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 179 |
-| 类型 / 别名 | 250 |
-| 方法 / 函数 | 1067 |
+| 头文件 | 180 |
+| 类型 / 别名 | 251 |
+| 方法 / 函数 | 1070 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1540 |
-| 已文档化 | 1540 |
+| 符号总数 | 1544 |
+| 已文档化 | 1544 |
 
 ## 头文件
 
@@ -107,6 +107,7 @@
 - `ASL/Algorithms/SegmentTree2D.h`
 - `ASL/Algorithms/SegmentTreeBeats.h`
 - `ASL/Algorithms/SequenceAlgorithms.h`
+- `ASL/Algorithms/SieveFast.h`
 - `ASL/Algorithms/SimplexNoise.h`
 - `ASL/Algorithms/SlidingWindowFast.h`
 - `ASL/Algorithms/Sort.h`
@@ -7973,6 +7974,45 @@ static WindowResult MinimumWindowSubstring(StringView source, StringView require
 - 参数 `source`：被搜索的文本。
 - 参数 `required`：需要覆盖的字符集合（按 ASCII 统计）。
 - 返回：窗口位置与长度；不存在时 `Found` 为 false。
+## ASL/Algorithms/SieveFast.h
+
+#### `SieveFast`（类型）
+
+```cpp
+class SieveFast final {
+```
+
+素数筛与试除判定工具。
+
+#### `SieveFast::SieveFast`（方法）
+
+```cpp
+SieveFast()
+```
+
+静态类，禁止实例化。
+
+#### `SieveFast::PrimesUpTo`（方法）
+
+```cpp
+static SizeType PrimesUpTo(SizeType limit, Collections::List<SizeType>& primes)
+```
+
+筛出所有不超过 limit 的素数（升序）。
+
+- 参数 `limit`：上界（含）。
+- 参数 `primes`：输出列表（调用前清空）。
+- 返回：写入的素数个数。
+#### `SieveFast::IsPrime`（方法）
+
+```cpp
+static bool IsPrime(SizeType value) noexcept
+```
+
+用试除法判断单个整数是否为素数。
+
+- 参数 `value`：待判定整数。
+- 返回：value 为不小于 2 的素数返回 true。
 ## ASL/Algorithms/SimplexNoise.h
 
 #### `SimplexNoise`（类型）

@@ -1532,3 +1532,6 @@
 
 // ---- 第 867 批：INI 配置快速扫描 ----
 #include "Configuration/IniScanFast.h"
+
+// ---- 第 868 批：奇数位素数筛 ----
+#include "Algorithms/SieveFast.h"
