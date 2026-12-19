@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--codedom">ASL API 参考 · CodeDom</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>28</td></tr>
-<tr><td>类型 / 别名</td><td>121</td></tr>
-<tr><td>方法 / 函数</td><td>337</td></tr>
-<tr><td>字段</td><td>184</td></tr>
+<tr><td>头文件</td><td>29</td></tr>
+<tr><td>类型 / 别名</td><td>126</td></tr>
+<tr><td>方法 / 函数</td><td>341</td></tr>
+<tr><td>字段</td><td>200</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>694</td></tr>
-<tr><td>已文档化</td><td>694</td></tr>
+<tr><td>符号总数</td><td>719</td></tr>
+<tr><td>已文档化</td><td>719</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
+<ul><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
 <h2 id="asl-codedom-cheaderemitterh">ASL/CodeDom/CHeaderEmitter.h</h2>
 <h4 id="cfield类型"><code>CField</code>（类型）</h4>
 <pre><code class="language-cpp">struct CField final {</code></pre>
@@ -1496,6 +1496,86 @@
 <h4 id="goemitterisvalididentifier方法"><code>GoEmitter::IsValidIdentifier</code>（方法）</h4>
 <pre><code class="language-cpp">static bool IsValidIdentifier(StringView name) noexcept</code></pre>
 <p>判断是否为合法 Go 标识符（字母或下划线开头，后接字母/数字/下划线）。</p>
+<ul><li>参数 <code>name</code>：标识符文本。</li><li>返回：合法返回 true。</li></ul>
+<h2 id="asl-codedom-graphqlemitterh">ASL/CodeDom/GraphQlEmitter.h</h2>
+<h4 id="graphqlargument类型"><code>GraphQlArgument</code>（类型）</h4>
+<pre><code class="language-cpp">struct GraphQlArgument final {</code></pre>
+<p>GraphQL 字段参数描述。</p>
+<h4 id="graphqlargumentname字段"><code>GraphQlArgument::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>参数名。</p>
+<h4 id="graphqlargumenttype字段"><code>GraphQlArgument::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>参数类型（常用语言类型名或 GraphQL 类型名）。</p>
+<h4 id="graphqlargumentnonnull字段"><code>GraphQlArgument::NonNull</code>（字段）</h4>
+<pre><code class="language-cpp">bool NonNull = false</code></pre>
+<p>是否非空（追加 !）。</p>
+<h4 id="graphqlargumentdefaultvalue字段"><code>GraphQlArgument::DefaultValue</code>（字段）</h4>
+<pre><code class="language-cpp">String DefaultValue</code></pre>
+<p>默认值源码文本；为空则不输出。</p>
+<h4 id="graphqlfield类型"><code>GraphQlField</code>（类型）</h4>
+<pre><code class="language-cpp">struct GraphQlField final {</code></pre>
+<p>GraphQL 字段描述。</p>
+<h4 id="graphqlfieldname字段"><code>GraphQlField::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>字段名。</p>
+<h4 id="graphqlfieldtype字段"><code>GraphQlField::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>字段类型（支持 "T[]" 列表后缀）。</p>
+<h4 id="graphqlfieldnonnull字段"><code>GraphQlField::NonNull</code>（字段）</h4>
+<pre><code class="language-cpp">bool NonNull = false</code></pre>
+<p>是否非空（追加 !）。</p>
+<h4 id="graphqlfielddescription字段"><code>GraphQlField::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>字段描述。</p>
+<h4 id="graphqlfieldarguments字段"><code>GraphQlField::Arguments</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;GraphQlArgument&gt; Arguments</code></pre>
+<p>参数列表。</p>
+<h4 id="graphqltype类型"><code>GraphQlType</code>（类型）</h4>
+<pre><code class="language-cpp">struct GraphQlType final {</code></pre>
+<p>GraphQL 对象或输入类型描述。</p>
+<h4 id="graphqltypename字段"><code>GraphQlType::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>类型名。</p>
+<h4 id="graphqltypedescription字段"><code>GraphQlType::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>类型描述。</p>
+<h4 id="graphqltypeinput字段"><code>GraphQlType::Input</code>（字段）</h4>
+<pre><code class="language-cpp">bool Input = false</code></pre>
+<p>为 true 时输出 input 定义，否则输出 type 定义。</p>
+<h4 id="graphqltypefields字段"><code>GraphQlType::Fields</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;GraphQlField&gt; Fields</code></pre>
+<p>字段列表（至少一个）。</p>
+<h4 id="graphqlenum类型"><code>GraphQlEnum</code>（类型）</h4>
+<pre><code class="language-cpp">struct GraphQlEnum final {</code></pre>
+<p>GraphQL 枚举描述。</p>
+<h4 id="graphqlenumname字段"><code>GraphQlEnum::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>枚举名。</p>
+<h4 id="graphqlenumdescription字段"><code>GraphQlEnum::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>枚举描述。</p>
+<h4 id="graphqlenumvalues字段"><code>GraphQlEnum::Values</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Values</code></pre>
+<p>枚举值列表（至少一个，均为合法标识符）。</p>
+<h4 id="graphqlemitter类型"><code>GraphQlEmitter</code>（类型）</h4>
+<pre><code class="language-cpp">class GraphQlEmitter final {</code></pre>
+<p>GraphQL SDL 代码生成器。</p>
+<h4 id="graphqlemitteremit方法"><code>GraphQlEmitter::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const GraphQlType&amp; descriptor, String&amp; output, String* error = nullptr)</code></pre>
+<p>生成 GraphQL 对象 / 输入类型定义。</p>
+<ul><li>参数 <code>descriptor</code>：类型描述。</li><li>参数 <code>output</code>：输出：SDL 文本；失败时保持不变。</li><li>参数 <code>error</code>：可选错误消息输出。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="graphqlemitteremitenum方法"><code>GraphQlEmitter::EmitEnum</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EmitEnum(const GraphQlEnum&amp; descriptor, String&amp; output, String* error = nullptr)</code></pre>
+<p>生成 GraphQL 枚举定义。</p>
+<ul><li>参数 <code>descriptor</code>：枚举描述。</li><li>参数 <code>output</code>：输出：SDL 文本；失败时保持不变。</li><li>参数 <code>error</code>：可选错误消息输出。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="graphqlemittermaptype方法"><code>GraphQlEmitter::MapType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
+<p>把常用类型名映射为 GraphQL 类型（不含非空标记）。</p>
+<ul><li>参数 <code>type</code>：类型名（支持 "T[]" 列表后缀）。</li><li>返回：GraphQL 类型文本。</li></ul>
+<h4 id="graphqlemitterisvalididentifier方法"><code>GraphQlEmitter::IsValidIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidIdentifier(StringView name) noexcept</code></pre>
+<p>判断是否为合法 GraphQL 标识符（字母或下划线开头）。</p>
 <ul><li>参数 <code>name</code>：标识符文本。</li><li>返回：合法返回 true。</li></ul>
 <h2 id="asl-codedom-includeanalyzerh">ASL/CodeDom/IncludeAnalyzer.h</h2>
 <h4 id="includerecord类型"><code>IncludeRecord</code>（类型）</h4>

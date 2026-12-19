@@ -1366,6 +1366,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/CHeaderEmitter.h"
         # 第 792 批（JSON Schema 生成）
         "ASL/CodeDom/JsonSchemaEmitter.h"
+        # 第 793 批（GraphQL SDL 代码生成）
+        "ASL/CodeDom/GraphQlEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

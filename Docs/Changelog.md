@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### GraphQL SDL 代码生成
+- 新增 ASL/CodeDom/GraphQlEmitter.h：type/input 定义、字段参数与默认值、非空/列表映射、枚举导出与标识符校验。
+
 ### JSON Schema 生成
 - 新增 ASL/CodeDom/JsonSchemaEmitter.h：2020-12 schema 输出、数组 items、日期/字节 format、数值与长度/模式约束、required 列表。
 

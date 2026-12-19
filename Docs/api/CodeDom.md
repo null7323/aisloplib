@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 121 |
-| 方法 / 函数 | 337 |
-| 字段 | 184 |
+| 头文件 | 29 |
+| 类型 / 别名 | 126 |
+| 方法 / 函数 | 341 |
+| 字段 | 200 |
 | 枚举值 | 52 |
-| 符号总数 | 694 |
-| 已文档化 | 694 |
+| 符号总数 | 719 |
+| 已文档化 | 719 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/CodeDom/DiagnosticParser.h`
 - `ASL/CodeDom/ExpressionCompiler.h`
 - `ASL/CodeDom/GoEmitter.h`
+- `ASL/CodeDom/GraphQlEmitter.h`
 - `ASL/CodeDom/IncludeAnalyzer.h`
 - `ASL/CodeDom/IncrementalGenerator.h`
 - `ASL/CodeDom/IrBuilder.h`
@@ -3662,6 +3663,220 @@ static bool IsValidIdentifier(StringView name) noexcept
 ```
 
 判断是否为合法 Go 标识符（字母或下划线开头，后接字母/数字/下划线）。
+
+- 参数 `name`：标识符文本。
+- 返回：合法返回 true。
+## ASL/CodeDom/GraphQlEmitter.h
+
+#### `GraphQlArgument`（类型）
+
+```cpp
+struct GraphQlArgument final {
+```
+
+GraphQL 字段参数描述。
+
+#### `GraphQlArgument::Name`（字段）
+
+```cpp
+String Name
+```
+
+参数名。
+
+#### `GraphQlArgument::Type`（字段）
+
+```cpp
+String Type
+```
+
+参数类型（常用语言类型名或 GraphQL 类型名）。
+
+#### `GraphQlArgument::NonNull`（字段）
+
+```cpp
+bool NonNull = false
+```
+
+是否非空（追加 !）。
+
+#### `GraphQlArgument::DefaultValue`（字段）
+
+```cpp
+String DefaultValue
+```
+
+默认值源码文本；为空则不输出。
+
+#### `GraphQlField`（类型）
+
+```cpp
+struct GraphQlField final {
+```
+
+GraphQL 字段描述。
+
+#### `GraphQlField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `GraphQlField::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型（支持 "T[]" 列表后缀）。
+
+#### `GraphQlField::NonNull`（字段）
+
+```cpp
+bool NonNull = false
+```
+
+是否非空（追加 !）。
+
+#### `GraphQlField::Description`（字段）
+
+```cpp
+String Description
+```
+
+字段描述。
+
+#### `GraphQlField::Arguments`（字段）
+
+```cpp
+Collections::List<GraphQlArgument> Arguments
+```
+
+参数列表。
+
+#### `GraphQlType`（类型）
+
+```cpp
+struct GraphQlType final {
+```
+
+GraphQL 对象或输入类型描述。
+
+#### `GraphQlType::Name`（字段）
+
+```cpp
+String Name
+```
+
+类型名。
+
+#### `GraphQlType::Description`（字段）
+
+```cpp
+String Description
+```
+
+类型描述。
+
+#### `GraphQlType::Input`（字段）
+
+```cpp
+bool Input = false
+```
+
+为 true 时输出 input 定义，否则输出 type 定义。
+
+#### `GraphQlType::Fields`（字段）
+
+```cpp
+Collections::List<GraphQlField> Fields
+```
+
+字段列表（至少一个）。
+
+#### `GraphQlEnum`（类型）
+
+```cpp
+struct GraphQlEnum final {
+```
+
+GraphQL 枚举描述。
+
+#### `GraphQlEnum::Name`（字段）
+
+```cpp
+String Name
+```
+
+枚举名。
+
+#### `GraphQlEnum::Description`（字段）
+
+```cpp
+String Description
+```
+
+枚举描述。
+
+#### `GraphQlEnum::Values`（字段）
+
+```cpp
+Collections::List<String> Values
+```
+
+枚举值列表（至少一个，均为合法标识符）。
+
+#### `GraphQlEmitter`（类型）
+
+```cpp
+class GraphQlEmitter final {
+```
+
+GraphQL SDL 代码生成器。
+
+#### `GraphQlEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const GraphQlType& descriptor, String& output, String* error = nullptr)
+```
+
+生成 GraphQL 对象 / 输入类型定义。
+
+- 参数 `descriptor`：类型描述。
+- 参数 `output`：输出：SDL 文本；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `GraphQlEmitter::EmitEnum`（方法）
+
+```cpp
+static bool EmitEnum(const GraphQlEnum& descriptor, String& output, String* error = nullptr)
+```
+
+生成 GraphQL 枚举定义。
+
+- 参数 `descriptor`：枚举描述。
+- 参数 `output`：输出：SDL 文本；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `GraphQlEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 GraphQL 类型（不含非空标记）。
+
+- 参数 `type`：类型名（支持 "T[]" 列表后缀）。
+- 返回：GraphQL 类型文本。
+#### `GraphQlEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name) noexcept
+```
+
+判断是否为合法 GraphQL 标识符（字母或下划线开头）。
 
 - 参数 `name`：标识符文本。
 - 返回：合法返回 true。
