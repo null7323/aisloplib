@@ -1278,6 +1278,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/ExifTiff.h"
         # 第 748 批（JPEG 标记段）
         "ASL/Formats/JpegSegments.h"
+        # 第 749 批（PNG 块容器）
+        "ASL/Formats/PngChunks.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

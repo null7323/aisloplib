@@ -185,3 +185,4 @@
 #include "SqliteHeader.h"
 #include "ExifTiff.h"
 #include "JpegSegments.h"
+#include "PngChunks.h"

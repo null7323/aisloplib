@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### PNG 块容器
+- 新增 ASL/Formats/PngChunks.h：8 字节签名、块长度/类型/数据、CRC-32 计算校验与 IHDR 宽高读取；
+  签名/CRC/IHDR/IEND 错误报错且不修改输出（Round749，16 checks）。
+
 ### JPEG 标记段
 - 新增 ASL/Formats/JpegSegments.h：SOI/段长度/负载、SOS 扫描数据字节填充与重启标记、EOI；
   SOI/EOI/长度错误报错且不修改输出（Round748，16 checks）。
