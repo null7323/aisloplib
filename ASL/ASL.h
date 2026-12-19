@@ -1538,3 +1538,6 @@
 
 // ---- 第 869 批：跨字位域提取与写入 ----
 #include "Collections/BitFieldFast.h"
+
+// ---- 第 870 批：数值列统计快速路径 ----
+#include "Data/TableColumnFast.h"

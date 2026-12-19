@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--data">ASL API 参考 · Data</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>12</td></tr>
-<tr><td>类型 / 别名</td><td>80</td></tr>
-<tr><td>方法 / 函数</td><td>612</td></tr>
-<tr><td>字段</td><td>53</td></tr>
+<tr><td>头文件</td><td>13</td></tr>
+<tr><td>类型 / 别名</td><td>82</td></tr>
+<tr><td>方法 / 函数</td><td>616</td></tr>
+<tr><td>字段</td><td>59</td></tr>
 <tr><td>枚举值</td><td>78</td></tr>
-<tr><td>符号总数</td><td>823</td></tr>
-<tr><td>已文档化</td><td>823</td></tr>
+<tr><td>符号总数</td><td>835</td></tr>
+<tr><td>已文档化</td><td>835</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/CsvEscapeFast.h</code></li><li><code>ASL/Data/CsvScanFast.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DecimalFormatFast.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
+<ul><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/CsvEscapeFast.h</code></li><li><code>ASL/Data/CsvScanFast.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DecimalFormatFast.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/TableColumnFast.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
 <h2 id="asl-data-contentdefinedchunkingh">ASL/Data/ContentDefinedChunking.h</h2>
 <h4 id="contentdefinedchunk类型"><code>ContentDefinedChunk</code>（类型）</h4>
 <pre><code class="language-cpp">struct ContentDefinedChunk final {</code></pre>
@@ -2641,6 +2641,46 @@
 <pre><code class="language-cpp">bool Equals(const SqlGuid&amp; other) const noexcept</code></pre>
 <p>提供 <code>Equals</code> 相关的功能；具体语义见实现。</p>
 <ul><li>参数 <code>other</code>：参与比较或合并的另一个对象。</li><li>返回：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li></ul>
+<h2 id="asl-data-tablecolumnfasth">ASL/Data/TableColumnFast.h</h2>
+<h4 id="tablecolumnfast类型"><code>TableColumnFast</code>（类型）</h4>
+<pre><code class="language-cpp">class TableColumnFast final {</code></pre>
+<p>数值列统计计算器。</p>
+<h4 id="tablecolumnfaststats类型"><code>TableColumnFast::Stats</code>（类型）</h4>
+<pre><code class="language-cpp">struct Stats {</code></pre>
+<p>整列描述统计结果。</p>
+<h4 id="tablecolumnfaststatscount字段"><code>TableColumnFast::Stats::Count</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Count</code></pre>
+<p>样本元素个数。</p>
+<h4 id="tablecolumnfaststatsmin字段"><code>TableColumnFast::Stats::Min</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Min</code></pre>
+<p>最小值（空列为 0）。</p>
+<h4 id="tablecolumnfaststatsmax字段"><code>TableColumnFast::Stats::Max</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Max</code></pre>
+<p>最大值（空列为 0）。</p>
+<h4 id="tablecolumnfaststatssum字段"><code>TableColumnFast::Stats::Sum</code>（字段）</h4>
+<pre><code class="language-cpp">Int64 Sum</code></pre>
+<p>元素总和（模 2^64 环绕语义，Int64 精确累加可能溢出）。</p>
+<h4 id="tablecolumnfaststatsmean字段"><code>TableColumnFast::Stats::Mean</code>（字段）</h4>
+<pre><code class="language-cpp">double Mean = 0.0</code></pre>
+<p>算术均值（空列为 0）。</p>
+<h4 id="tablecolumnfaststatsvariance字段"><code>TableColumnFast::Stats::Variance</code>（字段）</h4>
+<pre><code class="language-cpp">double Variance = 0.0</code></pre>
+<p>总体方差（除以 Count；空列/单元素为 0）。</p>
+<h4 id="tablecolumnfasttablecolumnfast方法"><code>TableColumnFast::TableColumnFast</code>（方法）</h4>
+<pre><code class="language-cpp">TableColumnFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="tablecolumnfastanalyze方法"><code>TableColumnFast::Analyze</code>（方法）</h4>
+<pre><code class="language-cpp">static void Analyze(const Int64* data, SizeType count, Stats&amp; output)</code></pre>
+<p>计算列的基础统计信息。</p>
+<ul><li>参数 <code>data</code>：Int64 数据数组（count 为 0 时可为空）。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：统计结果（覆盖写入）。</li></ul>
+<h4 id="tablecolumnfastsum方法"><code>TableColumnFast::Sum</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 Sum(const Int64* data, SizeType count) noexcept</code></pre>
+<p>计算数组元素总和。</p>
+<ul><li>参数 <code>data</code>：数据数组。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：总和；空数组返回 0。</li></ul>
+<h4 id="tablecolumnfastmean方法"><code>TableColumnFast::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">static double Mean(const Int64* data, SizeType count) noexcept</code></pre>
+<p>计算数组算术均值。</p>
+<ul><li>参数 <code>data</code>：数据数组。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：均值；空数组返回 0。</li></ul>
 <h2 id="asl-data-common-dbcommonh">ASL/Data/Common/DbCommon.h</h2>
 <h4 id="dbtype类型"><code>DbType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class DbType : Int32 {</code></pre>

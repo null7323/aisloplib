@@ -1508,6 +1508,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/SieveFast.h"
         # 第 869 批（跨字位域提取与写入）
         "ASL/Collections/BitFieldFast.h"
+        # 第 870 批（数值列统计快速路径）
+        "ASL/Data/TableColumnFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

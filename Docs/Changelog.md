@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 数值列统计快速路径
+- 新增 ASL/Data/TableColumnFast.h：两遍 Min/Max/Sum/Mean/总体方差与 Sum/Mean 便捷函数，空列确定零值；与朴素统计随机对拍（Round870，约 4000 checks）。
+
 ### 跨字位域提取与写入
 - 新增 ASL/Collections/BitFieldFast.h：1..64 位任意偏移跨字 TryExtract/TryDeposit 与 GetBit/SetBit，越界/非法宽度不改存储；与逐位模型随机对拍（Round869，约 13000 checks）。
 
