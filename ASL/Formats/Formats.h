@@ -179,3 +179,4 @@
 #include "IcoFile.h"
 #include "PcxImage.h"
 #include "BdfFont.h"
+#include "AfmMetrics.h"

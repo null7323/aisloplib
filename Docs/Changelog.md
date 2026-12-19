@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Adobe Font Metrics 字体度量
+- 新增 ASL/Formats/AfmMetrics.h：字体级度量、字符度量列表、字距对与规范写出；
+  缺少起止标记/字符度量缺名报错且不修改输出（Round743，20 checks）。
+
 ### BDF 位图字体
 - 新增 ASL/Formats/BdfFont.h：FONT/SIZE/FONTBOUNDINGBOX、属性块、字形 BBX 与位图行、写出往返；
   位图行数/非法十六进制行/缺失头尾报错且不修改输出（Round742，18 checks）。

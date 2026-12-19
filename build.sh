@@ -1266,6 +1266,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/PcxImage.h"
         # 第 742 批（BDF 位图字体）
         "ASL/Formats/BdfFont.h"
+        # 第 743 批（Adobe Font Metrics 字体度量）
+        "ASL/Formats/AfmMetrics.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
