@@ -147,7 +147,10 @@ engine.RegisterFunction(StringView(&quot;sum&quot;), total);</code></pre>
 <h2 id="7-互操作的安全边界">7. 互操作的安全边界</h2>
 <ul><li>脚本只能看到显式注册的宿主函数与全局变量。</li><li>每个宿主函数自行决定参数校验；<code>BindFunction</code> 会检查参数个数。</li><li>脚本数组/对象是运行时池中的句柄，宿主取用应通过 <code>Interop</code>，不要长期持有裸指针。</li><li>绑定到 GUI 的脚本回调必须考虑控件生命周期：<code>XamlBinding</code> 已接入 <code>Destroying</code>。</li></ul>
 <h2 id="8-内省与调试">8. 内省与调试</h2>
-<ul><li><code>ScriptEngine::Functions()</code> / <code>Globals()</code>（按版本命名）用于列出可调用项。</li><li><code>Disassembler::Dump(module)</code> 输出可读指令。</li><li><code>ScriptResult::Diagnostics</code> 保留编译期行列号与消息。</li></ul></article>
+<ul><li><code>ScriptEngine::Functions()</code> / <code>Globals()</code>（按版本命名）用于列出可调用项。</li><li><code>Disassembler::Dump(module)</code> 输出可读指令。</li><li><code>ScriptResult::Diagnostics</code> 保留编译期行列号与消息。</li></ul>
+<h2 id="9-工具链与代码生成2026-12-19">9. 工具链与代码生成（2026-12-19）</h2>
+<p>本轮集中扩充既有模块（Round 769–798），新增头文件均保持 header-only 与失败不改输出：</p>
+<ul><li><strong>Scripting 工具链</strong>：<code>ScriptSourceMap</code>（行列索引与摘录）、<code>ScriptDiagnosticFormatter</code>（三行/紧凑诊断）、<code>ScriptRepl</code>（冒号命令与语言切换）、<code>ScriptModuleCache</code>（LRU 编译缓存）、<code>ScriptTemplate</code>（模板表达式）、<code>ScriptAssert</code>（断言运行器）、<code>ScriptBenchmark</code>（迭代计时）、<code>ScriptBatchRunner</code>（批处理）、<code>BytecodeDiff</code>（模块差异）、<code>ScriptValueFormatter</code>（缩进/排序/循环检测）、<code>RegisterOptimizer</code>（可达性分析与窥孔优化）、<code>ScriptSession</code>（命名模块会话）。</li><li><strong>Dynamic 工具箱</strong>：<code>DynamicQuery</code>（过滤/投影/排序/分组）、<code>DynamicDiff</code>（结构差异与补丁）、<code>DynamicTemplate</code>（上下文模板）、<code>VariantJson</code>、<code>VariantFormat</code>、<code>DynamicCoercion</code>。</li><li><strong>CodeDom 生成器</strong>：<code>GoEmitter</code>、<code>RustEmitter</code>、<code>PythonEmitter</code>、<code>JavaEmitter</code>、<code>CHeaderEmitter</code>、<code>JsonSchemaEmitter</code>、<code>GraphQlEmitter</code>、<code>OpenApiEmitter</code>、<code>MermaidEmitter</code>、<code>MarkdownDocEmitter</code>。</li><li><strong>Emulation 辅助</strong>：<code>Chip8Disassembler</code>（35 条标准指令）、<code>WasmSectionParser</code>（段目录与长度校验）。</li></ul></article>
     <nav class="pager"><a class="prev" href="gui.html"><small>上一页</small>‹ GUI</a><a class="next" href="extensions.html"><small>下一页</small>扩展 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>

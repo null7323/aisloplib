@@ -323,7 +323,58 @@ ASL::Formats::Mt940Document statement;
 ASL::String mt940;
 (void)ASL::Formats::Mt940::Parse(
     ASL::StringView(&quot;:20:REF\n:25:ACC\n:60F:C261218EUR10,00\n:62F:C261218EUR10,00\n-\n&quot;),
-    statement, &amp;mt940);</code></pre></article>
+    statement, &amp;mt940);</code></pre>
+<h2 id="脚本工具链动态查询与多语言生成round-769798">脚本工具链、动态查询与多语言生成（Round 769–798）</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Scripting/ScriptRepl.h&quot;
+#include &quot;ASL/Scripting/ScriptTemplate.h&quot;
+#include &quot;ASL/Scripting/ScriptSourceMap.h&quot;
+#include &quot;ASL/Dynamic/DynamicQuery.h&quot;
+#include &quot;ASL/Dynamic/DynamicDiff.h&quot;
+#include &quot;ASL/CodeDom/GoEmitter.h&quot;
+#include &quot;ASL/CodeDom/JsonSchemaEmitter.h&quot;
+
+// REPL 会话：逐行求值与命令
+ASL::Scripting::ScriptRepl repl;
+auto reply = repl.Feed(ASL::StringView(&quot;2 * 21&quot;));
+const ASL::Scripting::ScriptRepl::ReplResponse collected = reply;
+
+// 源码行列索引与模板插值
+ASL::Scripting::ScriptSourceMap sourceMap{ASL::StringView(&quot;let x = 1;\nfoo();&quot;)};
+const auto position = sourceMap.PositionAt(14);
+ASL::Scripting::ScriptEngine engine;
+engine.SetGlobal(ASL::StringView(&quot;name&quot;), ASL::Scripting::ScriptValue::Text(ASL::String(&quot;ASL&quot;)));
+ASL::String rendered;
+ASL::String error;
+(void)ASL::Scripting::ScriptTemplate::Render(
+    engine, ASL::StringView(&quot;Hello ${name}&quot;), rendered, error);
+
+// 动态值查询与结构差异
+ASL::Dynamic::DynamicValue users;
+(void)ASL::Dynamic::DynamicValue::TryParse(
+    ASL::String(&quot;[{\&quot;name\&quot;:\&quot;Alice\&quot;,\&quot;role\&quot;:\&quot;admin\&quot;},{\&quot;name\&quot;:\&quot;Bob\&quot;,\&quot;role\&quot;:\&quot;user\&quot;}]&quot;),
+    users, &amp;error);
+ASL::Dynamic::DynamicValue admins;
+(void)ASL::Dynamic::DynamicQuery::Filter(
+    users, ASL::StringView(&quot;role&quot;), ASL::Dynamic::DynamicValue(ASL::String(&quot;admin&quot;)), admins);
+ASL::Collections::List&lt;ASL::Dynamic::DynamicDiff::Change&gt; changes;
+(void)ASL::Dynamic::DynamicDiff::Diff(users, users, changes);
+
+// 多语言代码生成
+ASL::CodeDom::GoStruct go;
+go.Package = ASL::String(&quot;demo&quot;);
+go.Name = ASL::String(&quot;User&quot;);
+ASL::CodeDom::GoField field;
+field.Name = ASL::String(&quot;ID&quot;);
+field.Type = ASL::String(&quot;Int64&quot;);
+field.JsonTag = ASL::String(&quot;id&quot;);
+go.Fields.PushBack(field);
+ASL::String goCode;
+(void)ASL::CodeDom::GoEmitter::Emit(go, goCode, &amp;error);
+
+ASL::CodeDom::JsonSchemaObject schema;
+schema.Title = ASL::String(&quot;User&quot;);
+ASL::String schemaText;
+(void)ASL::CodeDom::JsonSchemaEmitter::Emit(schema, schemaText, &amp;error);</code></pre></article>
     <nav class="pager"><a class="prev" href="conventions.html"><small>上一页</small>‹ 设计约定</a><a class="next" href="changelog.html"><small>下一页</small>变更摘要 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>

@@ -125,7 +125,7 @@ Scripting                                 VM、语言前端、宿主绑定</code
 <h2 id="5-并发模型">5. 并发模型</h2>
 <ul><li><code>Threading</code> 提供线程池、任务、锁、原子与并发容器。</li><li>定时与调度在 <code>Timers</code>，时区/日历在 <code>Time</code>。</li><li>GUI 不是线程安全的：所有控件操作都应在 UI 线程；后台结果通过事件队列回投。</li></ul>
 <h2 id="6-序列化与兼容">6. 序列化与兼容</h2>
-<ul><li><code>Serialization</code> 提供二进制/文本框架；<code>Formats</code> 负责 180+ 种文本/二进制格式</li></ul>
+<ul><li><code>Serialization</code> 提供二进制/文本框架；<code>Formats</code> 负责 180+ 种文本/二进制格式</li><li><code>Scripting</code> 工具链：源码行列索引/诊断格式化、REPL、模块 LRU 编译缓存、模板插值、断言与基准运行器、批处理会话、字节码差异、值格式化与寄存器 VM 窥孔优化</li><li><code>Dynamic</code> 工具箱：类型化查询管道、结构差异补丁、上下文模板、Variant 与 JSON 互转/格式化/比较哈希、路径访问与标量强转</li><li><code>CodeDom</code> 多语言生成：Go / Rust / Python / Java / C 头文件，JSON Schema、GraphQL SDL、OpenAPI YAML、Mermaid 图表与 Markdown 文档</li></ul>
 <p>（JSON/XML/CSV/归档/音视频/图像/字体/可执行文件/数据库/网络报文/系统配置/生物与天文数据等）。</p>
 <ul><li>格式模块统一采用「值语义结构体 + <code>Parse(...)</code> + <code>Write(...)</code>」模式：</li></ul>
 <p><code>String* error</code> 给出可读错误，解析失败绝不修改输出；二进制数据使用大端或小端 显式编码而不依赖主机字节序；写出侧重算校验和/填充并保持往返一致。</p>

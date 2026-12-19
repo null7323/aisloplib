@@ -305,3 +305,58 @@ ASL::String mt940;
     ASL::StringView(":20:REF\n:25:ACC\n:60F:C261218EUR10,00\n:62F:C261218EUR10,00\n-\n"),
     statement, &mt940);
 ```
+
+## 脚本工具链、动态查询与多语言生成（Round 769–798）
+
+```cpp
+#include "ASL/Scripting/ScriptRepl.h"
+#include "ASL/Scripting/ScriptTemplate.h"
+#include "ASL/Scripting/ScriptSourceMap.h"
+#include "ASL/Dynamic/DynamicQuery.h"
+#include "ASL/Dynamic/DynamicDiff.h"
+#include "ASL/CodeDom/GoEmitter.h"
+#include "ASL/CodeDom/JsonSchemaEmitter.h"
+
+// REPL 会话：逐行求值与命令
+ASL::Scripting::ScriptRepl repl;
+auto reply = repl.Feed(ASL::StringView("2 * 21"));
+const ASL::Scripting::ScriptRepl::ReplResponse collected = reply;
+
+// 源码行列索引与模板插值
+ASL::Scripting::ScriptSourceMap sourceMap{ASL::StringView("let x = 1;\nfoo();")};
+const auto position = sourceMap.PositionAt(14);
+ASL::Scripting::ScriptEngine engine;
+engine.SetGlobal(ASL::StringView("name"), ASL::Scripting::ScriptValue::Text(ASL::String("ASL")));
+ASL::String rendered;
+ASL::String error;
+(void)ASL::Scripting::ScriptTemplate::Render(
+    engine, ASL::StringView("Hello ${name}"), rendered, error);
+
+// 动态值查询与结构差异
+ASL::Dynamic::DynamicValue users;
+(void)ASL::Dynamic::DynamicValue::TryParse(
+    ASL::String("[{\"name\":\"Alice\",\"role\":\"admin\"},{\"name\":\"Bob\",\"role\":\"user\"}]"),
+    users, &error);
+ASL::Dynamic::DynamicValue admins;
+(void)ASL::Dynamic::DynamicQuery::Filter(
+    users, ASL::StringView("role"), ASL::Dynamic::DynamicValue(ASL::String("admin")), admins);
+ASL::Collections::List<ASL::Dynamic::DynamicDiff::Change> changes;
+(void)ASL::Dynamic::DynamicDiff::Diff(users, users, changes);
+
+// 多语言代码生成
+ASL::CodeDom::GoStruct go;
+go.Package = ASL::String("demo");
+go.Name = ASL::String("User");
+ASL::CodeDom::GoField field;
+field.Name = ASL::String("ID");
+field.Type = ASL::String("Int64");
+field.JsonTag = ASL::String("id");
+go.Fields.PushBack(field);
+ASL::String goCode;
+(void)ASL::CodeDom::GoEmitter::Emit(go, goCode, &error);
+
+ASL::CodeDom::JsonSchemaObject schema;
+schema.Title = ASL::String("User");
+ASL::String schemaText;
+(void)ASL::CodeDom::JsonSchemaEmitter::Emit(schema, schemaText, &error);
+```

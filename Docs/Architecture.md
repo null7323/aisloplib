@@ -57,6 +57,9 @@ GUI 的绑定类（`Binding`、`ControlBinding`、`CommandBinding`、`XamlBindin
 ## 6. 序列化与兼容
 
 - `Serialization` 提供二进制/文本框架；`Formats` 负责 180+ 种文本/二进制格式
+- `Scripting` 工具链：源码行列索引/诊断格式化、REPL、模块 LRU 编译缓存、模板插值、断言与基准运行器、批处理会话、字节码差异、值格式化与寄存器 VM 窥孔优化
+- `Dynamic` 工具箱：类型化查询管道、结构差异补丁、上下文模板、Variant 与 JSON 互转/格式化/比较哈希、路径访问与标量强转
+- `CodeDom` 多语言生成：Go / Rust / Python / Java / C 头文件，JSON Schema、GraphQL SDL、OpenAPI YAML、Mermaid 图表与 Markdown 文档
   （JSON/XML/CSV/归档/音视频/图像/字体/可执行文件/数据库/网络报文/系统配置/生物与天文数据等）。
 - 格式模块统一采用「值语义结构体 + `Parse(...)` + `Write(...)`」模式：
   `String* error` 给出可读错误，解析失败绝不修改输出；二进制数据使用大端或小端

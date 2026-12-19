@@ -97,3 +97,12 @@ engine.RegisterFunction(StringView("sum"), total);
 - `ScriptEngine::Functions()` / `Globals()`（按版本命名）用于列出可调用项。
 - `Disassembler::Dump(module)` 输出可读指令。
 - `ScriptResult::Diagnostics` 保留编译期行列号与消息。
+
+## 9. 工具链与代码生成（2026-12-19）
+
+本轮集中扩充既有模块（Round 769–798），新增头文件均保持 header-only 与失败不改输出：
+
+- **Scripting 工具链**：`ScriptSourceMap`（行列索引与摘录）、`ScriptDiagnosticFormatter`（三行/紧凑诊断）、`ScriptRepl`（冒号命令与语言切换）、`ScriptModuleCache`（LRU 编译缓存）、`ScriptTemplate`（模板表达式）、`ScriptAssert`（断言运行器）、`ScriptBenchmark`（迭代计时）、`ScriptBatchRunner`（批处理）、`BytecodeDiff`（模块差异）、`ScriptValueFormatter`（缩进/排序/循环检测）、`RegisterOptimizer`（可达性分析与窥孔优化）、`ScriptSession`（命名模块会话）。
+- **Dynamic 工具箱**：`DynamicQuery`（过滤/投影/排序/分组）、`DynamicDiff`（结构差异与补丁）、`DynamicTemplate`（上下文模板）、`VariantJson`、`VariantFormat`、`DynamicCoercion`。
+- **CodeDom 生成器**：`GoEmitter`、`RustEmitter`、`PythonEmitter`、`JavaEmitter`、`CHeaderEmitter`、`JsonSchemaEmitter`、`GraphQlEmitter`、`OpenApiEmitter`、`MermaidEmitter`、`MarkdownDocEmitter`。
+- **Emulation 辅助**：`Chip8Disassembler`（35 条标准指令）、`WasmSectionParser`（段目录与长度校验）。
