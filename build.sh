@@ -1456,6 +1456,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/PartitionFast.h"
         # 第 843 批（编辑距离与阈值带查询）
         "ASL/Algorithms/EditDistanceFast.h"
+        # 第 844 批（位并行 LCS 长度）
+        "ASL/Algorithms/LcsFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

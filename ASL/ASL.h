@@ -1460,3 +1460,6 @@
 
 // ---- 第 843 批：编辑距离与阈值带查询 ----
 #include "Algorithms/EditDistanceFast.h"
+
+// ---- 第 844 批：位并行 LCS 长度 ----
+#include "Algorithms/LcsFast.h"

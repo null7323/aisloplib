@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 位并行 LCS 长度
+- 新增 ASL/Algorithms/LcsFast.h：字节字母表位图 + 多字 borrow 减法状态更新，O(m*n/64) 求最长公共子序列长度；与两行 DP 对拍并覆盖 63/64/65 字边界（Round844，约 300 checks）。
+
 ### 编辑距离与阈值带查询
 - 新增 ASL/Algorithms/EditDistanceFast.h：双行滚动 Levenshtein 与 O(k*min) 阈值带剪枝、行最小值早停；与朴素 DP 随机对拍（Round843，约 250 checks）。
 

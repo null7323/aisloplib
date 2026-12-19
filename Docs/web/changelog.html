@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="位并行-lcs-长度">位并行 LCS 长度</h3>
+<ul><li>新增 ASL/Algorithms/LcsFast.h：字节字母表位图 + 多字 borrow 减法状态更新，O(m*n/64) 求最长公共子序列长度；与两行 DP 对拍并覆盖 63/64/65 字边界（Round844，约 300 checks）。</li></ul>
 <h3 id="编辑距离与阈值带查询">编辑距离与阈值带查询</h3>
 <ul><li>新增 ASL/Algorithms/EditDistanceFast.h：双行滚动 Levenshtein 与 O(k*min) 阈值带剪枝、行最小值早停；与朴素 DP 随机对拍（Round843，约 250 checks）。</li></ul>
 <h3 id="三路划分与快速选择">三路划分与快速选择</h3>

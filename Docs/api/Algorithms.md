@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 176 |
-| 类型 / 别名 | 247 |
-| 方法 / 函数 | 1054 |
+| 头文件 | 177 |
+| 类型 / 别名 | 248 |
+| 方法 / 函数 | 1056 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1524 |
-| 已文档化 | 1524 |
+| 符号总数 | 1527 |
+| 已文档化 | 1527 |
 
 ## 头文件
 
@@ -62,6 +62,7 @@
 - `ASL/Algorithms/IntervalUnion.h`
 - `ASL/Algorithms/IntroSortLite.h`
 - `ASL/Algorithms/KShortestPaths.h`
+- `ASL/Algorithms/LcsFast.h`
 - `ASL/Algorithms/LevenshteinAutomaton.h`
 - `ASL/Algorithms/LiChaoTree.h`
 - `ASL/Algorithms/LinearBasis.h`
@@ -4229,6 +4230,35 @@ static std::vector<KShortestPath> Compute( const std::vector<std::vector<KShorte
 - 参数 `target`：终点。
 - 参数 `k`：路径数。
 - 返回：按代价升序的结果（可能少于 k，若不存在更多路径）。
+## ASL/Algorithms/LcsFast.h
+
+#### `LcsFast`（类型）
+
+```cpp
+class LcsFast final {
+```
+
+位并行最长公共子序列长度计算。
+
+#### `LcsFast::LcsFast`（方法）
+
+```cpp
+LcsFast()
+```
+
+静态类，禁止实例化。
+
+#### `LcsFast::Length`（方法）
+
+```cpp
+static SizeType Length(StringView left, StringView right)
+```
+
+计算两个字符串的最长公共子序列长度。
+
+- 参数 `left`：字符串 A（作为位图列）。
+- 参数 `right`：字符串 B（作为扫描行）。
+- 返回：LCS 长度；任一为空返回 0。
 ## ASL/Algorithms/LevenshteinAutomaton.h
 
 #### `LevenshteinAutomaton`（类型）
