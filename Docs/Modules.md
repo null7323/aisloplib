@@ -52,7 +52,7 @@ ASL 由 54 个分域目录、60 个 API 模块与 1 543 个 `ASL/` 头文件组�
 | `ASL/Serialization` | 16 | 二进制/文本序列化框架、JSON 只读扫描与版本兼容、JsonStringFast、VarintFast |
 | `ASL/ServiceProcess` | 2 | Windows 服务与进程托管 |
 | `ASL/SignalProcessing` | 15 | FFT、滤波器、窗函数与重采样 |
-| `ASL/Text` | 66 | 字符串、编码、正则、Unicode、BMH 搜索、行号索引、TextRank 加速与词干缓存、TrimFast、WhitespaceSplitFast、NumberParseFast、LineEndingNormalizeFast、CharClassFast |
+| `ASL/Text` | 67 | 字符串、编码、正则、Unicode、BMH 搜索、行号索引、TextRank 加速与词干缓存、TrimFast、WhitespaceSplitFast、NumberParseFast、LineEndingNormalizeFast、CharClassFast、TrimSetFast |
 | `ASL/Threading` | 32 | 线程池、任务、锁、原子与并发容器 |
 | `ASL/Time` | 18 | 时间点、时长、时区、日历与 Cron |
 | `ASL/Timers` | 5 | 定时器、调度与节流 |

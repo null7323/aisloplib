@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 81 |
-| 类型 / 别名 | 179 |
-| 方法 / 函数 | 776 |
+| 头文件 | 82 |
+| 类型 / 别名 | 180 |
+| 方法 / 函数 | 783 |
 | 字段 | 199 |
 | 枚举值 | 111 |
-| 符号总数 | 1265 |
-| 已文档化 | 1264 |
+| 符号总数 | 1273 |
+| 已文档化 | 1273 |
 
 ## 头文件
 
@@ -72,6 +72,7 @@
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
 - `ASL/Text/TrimFast.h`
+- `ASL/Text/TrimSetFast.h`
 - `ASL/Text/Unicode.h`
 - `ASL/Text/UnicodeString.h`
 - `ASL/Text/UnifiedDiff.h`
@@ -4583,26 +4584,15 @@ NumberParseFast()
 
 静态类，禁止实例化。
 
-#### `NumberParseFast::SkipLeadingSpace`（方法）
-
-```cpp
-static StringView SkipLeadingSpace(StringView text) noexcept
-```
-
-返回 256 项十进制数字值表（非数字为 0xFF）。
-
-- 返回：只读表指针。
 #### `NumberParseFast::DecimalDigitTable`（方法）
 
 ```cpp
 static const UInt8* DecimalDigitTable() noexcept
 ```
 
-（源码尚未提供 XML 注释，以下由签名推导）
+返回 256 项十进制数字值表（非数字为 0xFF）。
 
-- 返回类型：`const UInt8* DecimalDigitTable`
-- 参数：无
-
+- 返回：只读表指针。
 #### `NumberParseFast::HexDigitTable`（方法）
 
 ```cpp
@@ -8688,6 +8678,101 @@ static bool IsBlank(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：全空白或无字符返回 true。
+## ASL/Text/TrimSetFast.h
+
+#### `TrimSetFast`（类型）
+
+```cpp
+class TrimSetFast final {
+```
+
+按任意 ASCII 字符集合裁剪首尾的工具。
+
+#### `TrimSetFast::TrimSetFast`（方法）
+
+```cpp
+TrimSetFast()
+```
+
+静态类，禁止实例化。
+
+#### `TrimSetFast::BuildTable`（方法）
+
+```cpp
+static void BuildTable(StringView chars, UInt8* table) noexcept
+```
+
+建立 256 项字符集合位图（按字节值索引，1 表示属于集合）。
+
+- 参数 `chars`：集合字符；重复字符只置位一次。
+- 参数 `table`：调用方提供的 256 字节可写位图，调用前覆盖写入。
+#### `TrimSetFast::Trim`（方法）
+
+```cpp
+static StringView Trim(StringView text, StringView chars) noexcept
+```
+
+裁剪首尾属于集合的字节并返回零拷贝视图。
+
+- 参数 `text`：输入文本。
+- 参数 `chars`：要裁剪的字符集合。
+- 返回：裁剪后的视图；全部命中时为空视图。
+#### `TrimSetFast::TrimStart`（方法）
+
+```cpp
+static StringView TrimStart(StringView text, StringView chars) noexcept
+```
+
+裁剪首部属于集合的字节并返回零拷贝视图。
+
+- 参数 `text`：输入文本。
+- 参数 `chars`：要裁剪的字符集合。
+- 返回：首部不在集合内的起始视图。
+#### `TrimSetFast::TrimEnd`（方法）
+
+```cpp
+static StringView TrimEnd(StringView text, StringView chars) noexcept
+```
+
+裁剪尾部属于集合的字节并返回零拷贝视图。
+
+- 参数 `text`：输入文本。
+- 参数 `chars`：要裁剪的字符集合。
+- 返回：尾部不在集合内的结束视图。
+#### `TrimSetFast::TrimInPlace`（方法）
+
+```cpp
+static StringView TrimInPlace(char* data, SizeType length, StringView chars) noexcept
+```
+
+原地收缩可变缓冲区的首尾集合并返回收缩后的视图。
+
+- 参数 `data`：可写字符缓冲。
+- 参数 `length`：有效字节数。
+- 参数 `chars`：要裁剪的字符集合。
+- 返回：指向原缓冲内部的收缩视图；不移动任何字节。
+#### `TrimSetFast::IsAllInSet`（方法）
+
+```cpp
+static bool IsAllInSet(StringView text, StringView chars) noexcept
+```
+
+判断文本是否全部字节都属于集合（空文本返回 true）。
+
+- 参数 `text`：输入文本。
+- 参数 `chars`：字符集合。
+- 返回：全部命中或文本为空返回 true。
+#### `TrimSetFast::CountOutside`（方法）
+
+```cpp
+static SizeType CountOutside(StringView text, StringView chars) noexcept
+```
+
+统计文本中不属于集合的字节数。
+
+- 参数 `text`：输入文本。
+- 参数 `chars`：字符集合。
+- 返回：不在集合内的字节个数。
 ## ASL/Text/Unicode.h
 
 #### `UnicodeRange`（类型）

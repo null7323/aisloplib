@@ -1414,6 +1414,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Serialization/VarintFast.h"
         # 第 822 批（ASCII 字符类别位图与批量扫描）
         "ASL/Text/CharClassFast.h"
+        # 第 823 批（任意字符集合裁剪快速路径）
+        "ASL/Text/TrimSetFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

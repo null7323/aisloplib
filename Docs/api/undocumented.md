@@ -5,4 +5,3 @@
 
 | 头文件 | 作用域 | 名称 | 种类 |
 |---|---|---|---|
-| `ASL/Text/NumberParseFast.h` | `NumberParseFast` | `DecimalDigitTable` | method |

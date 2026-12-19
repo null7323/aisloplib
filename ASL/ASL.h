@@ -1397,3 +1397,6 @@
 
 // ---- 第 822 批：ASCII 字符类别位图与批量扫描 ----
 #include "Text/CharClassFast.h"
+
+// ---- 第 823 批：任意字符集合裁剪快速路径 ----
+#include "Text/TrimSetFast.h"

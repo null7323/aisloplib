@@ -89,7 +89,6 @@
 <a href="api-Utility.html">API · Utility</a>
 <a href="api-WebUi.html">API · WebUi</a>
 <a href="api-Xml.html">API · Xml</a>
-<a href="api-undocumented.html">待补文档</a>
 <div class="group">逐符号文档</div>
 <a href="symbols/index.html">逐符号目录</a>
 <div class="group">交互演示</div>
@@ -98,6 +97,10 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="任意字符集合裁剪快速路径">任意字符集合裁剪快速路径</h3>
+<ul><li>新增 ASL/Text/TrimSetFast.h：256 项字符集合位图、零拷贝视图/原地收缩、IsAllInSet 与 CountOutside；与朴素集合裁剪对拍（Round823，约 250 checks）。</li></ul>
+<h3 id="文档大幅优化逐符号独立网页与目录整理">文档大幅优化：逐符号独立网页与目录整理</h3>
+<ul><li>新增 <code>tools/SymbolDocSite.py</code>：为 46 315 个公共符号（5 799 类型 / 27 959 方法 / 9 138 字段 / 别名 / 枚举值）各生成一张独立网页，覆盖详细语义、参数表、返回与约束、C++ 示例与预期结果、同作用域成员导航。</li><li>新增 <code>Docs/web/symbols/index.html</code> 可筛选符号总目录（模块/类别/关键字 + Ctrl+K）与 <code>symbol-index.js</code> / <code>catalog.json</code> 检索数据；站点主导航与首页统计接入 46 315 独立网页。</li><li>整理 <code>Docs/</code>：新增 <code>Docs/INDEX.md</code>（目录结构、阅读路径、逐符号约定、重建命令）；刷新 <code>README.md</code>/<code>Modules.md</code>/<code>build_site.py</code> 的计数与链接；100% 覆盖时自动隐藏空的待补文档页；修正首页卡片 URL。</li><li>同步 12 个性能批次（Round 811–822）的 API 文档与站点：TrimFast、SortFast、WhitespaceSplitFast、JsonStringFast、NumberParseFast、PackBitsFast、LineEndingNormalizeFast、BinarySearchFast、CsvScanFast、BitBlitFast、VarintFast、CharClassFast。</li><li>闸口：XML blocks=58172 invalid=0、占位注释 0、API 46 315 符号 100% 文档化、逐符号网页 46 315/46 315 完整；debug 606301 checks / release 606295 checks 无新增非环境失败。</li></ul>
 <h3 id="ascii-字符类别位图与批量扫描">ASCII 字符类别位图与批量扫描</h3>
 <ul><li>新增 ASL/Text/CharClassFast.h：256 项 UInt16 类别位图（9 类 ASCII 属性）与 HasAll/CountWith/FindFirstWith/FindFirstWithout 批量扫描；与 CharTraits 全字节对拍（Round822，3328 checks）。</li></ul>
 <h3 id="leb128-varint-快速编解码">LEB128 varint 快速编解码</h3>
