@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 十六进制转储快速路径
+- 新增 ASL/Serialization/HexDumpFast.h：查表写十六进制、每 8 字节分组、ASCII 可打印柱与缺列对齐、自定义宽度/偏移；标准与多行精确输出对拍（Round864，约 20 checks）。
+
 ### JSON 数字严格解析与整数格式化
 - 新增 ASL/Serialization/JsonNumberFast.h：手工 JSON 数字文法校验与尾数/指数计算、严格 ParseInt64、AppendInt64 栈逆序取位；与 JsonValue/strtod 对拍（Round863，约 500 checks）。
 

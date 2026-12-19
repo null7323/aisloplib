@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 17 |
-| 类型 / 别名 | 57 |
-| 方法 / 函数 | 432 |
+| 头文件 | 18 |
+| 类型 / 别名 | 58 |
+| 方法 / 函数 | 435 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 577 |
-| 已文档化 | 577 |
+| 符号总数 | 581 |
+| 已文档化 | 581 |
 
 ## 头文件
 
+- `ASL/Serialization/HexDumpFast.h`
 - `ASL/Serialization/Json.h`
 - `ASL/Serialization/JsonConverter.h`
 - `ASL/Serialization/JsonDocument.h`
@@ -32,6 +33,48 @@
 - `ASL/Serialization/Json/JsonCanonical.h`
 - `ASL/Serialization/Json/JsonNode.h`
 
+## ASL/Serialization/HexDumpFast.h
+
+#### `HexDumpFast`（类型）
+
+```cpp
+class HexDumpFast final {
+```
+
+缓冲区十六进制转储格式化工具。
+
+#### `HexDumpFast::HexDumpFast`（方法）
+
+```cpp
+HexDumpFast()
+```
+
+静态类，禁止实例化。
+
+#### `HexDumpFast::Format`（方法）
+
+```cpp
+static String Format(StringView data, SizeType width = 16, UInt32 baseOffset = 0)
+```
+
+把字节缓冲格式化为多行十六进制转储文本。
+
+- 参数 `data`：字节缓冲。
+- 参数 `width`：每行字节数，有效范围 1..32；0 按 16 处理。
+- 参数 `baseOffset`：首行偏移地址（按 8 位十六进制输出）。
+- 返回：转储文本；空输入返回空串。
+#### `HexDumpFast::AppendFormatted`（方法）
+
+```cpp
+static void AppendFormatted(StringView data, String& output, SizeType width = 16, UInt32 baseOffset = 0)
+```
+
+把转储文本追加到目标字符串。
+
+- 参数 `data`：字节缓冲。
+- 参数 `output`：追加目标。
+- 参数 `width`：每行字节数，0 按 16 处理。
+- 参数 `baseOffset`：首行偏移。
 ## ASL/Serialization/Json.h
 
 #### `JsonType`（类型）

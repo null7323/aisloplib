@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 1714 |
-| 符号总数 | 46647 |
-| 已文档化 | 46647 |
+| 头文件 | 1715 |
+| 符号总数 | 46651 |
+| 已文档化 | 46651 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -63,7 +63,7 @@
 | [Runtime](api-Runtime.md) | 24 | 91 | 634 | 16 | 793 | 100.00% |
 | [Scripting](api-Scripting.md) | 39 | 123 | 576 | 233 | 1080 | 100.00% |
 | [Security](api-Security.md) | 10 | 41 | 280 | 17 | 396 | 100.00% |
-| [Serialization](api-Serialization.md) | 17 | 57 | 432 | 56 | 577 | 100.00% |
+| [Serialization](api-Serialization.md) | 18 | 58 | 435 | 56 | 581 | 100.00% |
 | [ServiceProcess](api-ServiceProcess.md) | 2 | 11 | 35 | 12 | 81 | 100.00% |
 | [SignalProcessing](api-SignalProcessing.md) | 15 | 54 | 163 | 192 | 444 | 100.00% |
 | [String.h](api-String.h.md) | 1 | 50 | 327 | 2 | 379 | 100.00% |

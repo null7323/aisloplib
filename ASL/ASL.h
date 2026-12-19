@@ -1520,3 +1520,6 @@
 
 // ---- 第 863 批：JSON 数字严格解析与整数格式化 ----
 #include "Serialization/JsonNumberFast.h"
+
+// ---- 第 864 批：十六进制转储快速路径 ----
+#include "Serialization/HexDumpFast.h"

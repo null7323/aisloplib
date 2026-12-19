@@ -1496,6 +1496,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Dynamic/DynamicPathFast.h"
         # 第 863 批（JSON 数字严格解析与整数格式化）
         "ASL/Serialization/JsonNumberFast.h"
+        # 第 864 批（十六进制转储快速路径）
+        "ASL/Serialization/HexDumpFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

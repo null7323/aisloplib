@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="十六进制转储快速路径">十六进制转储快速路径</h3>
+<ul><li>新增 ASL/Serialization/HexDumpFast.h：查表写十六进制、每 8 字节分组、ASCII 可打印柱与缺列对齐、自定义宽度/偏移；标准与多行精确输出对拍（Round864，约 20 checks）。</li></ul>
 <h3 id="json-数字严格解析与整数格式化">JSON 数字严格解析与整数格式化</h3>
 <ul><li>新增 ASL/Serialization/JsonNumberFast.h：手工 JSON 数字文法校验与尾数/指数计算、严格 ParseInt64、AppendInt64 栈逆序取位；与 JsonValue/strtod 对拍（Round863，约 500 checks）。</li></ul>
 <h3 id="预编译动态值路径">预编译动态值路径</h3>
