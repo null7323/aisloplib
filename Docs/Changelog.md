@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 动态值路径访问与标量强转
+- 新增 ASL/Dynamic/DynamicCoercion.h：点键/下标路径查找、整数/浮点/布尔/文本强转、列表转换与回退值接口。
+
 ### Variant 格式化、解析、比较与哈希
 - 新增 ASL/Dynamic/VariantFormat.h：文本格式化/引号转义、整数/实数/布尔解析、全序比较与 FNV-1a 哈希。
 

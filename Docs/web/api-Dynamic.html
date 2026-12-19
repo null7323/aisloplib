@@ -96,16 +96,68 @@
     <article><h1 id="asl-api-参考--dynamic">ASL API 参考 · Dynamic</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>8</td></tr>
-<tr><td>类型 / 别名</td><td>20</td></tr>
-<tr><td>方法 / 函数</td><td>102</td></tr>
+<tr><td>头文件</td><td>9</td></tr>
+<tr><td>类型 / 别名</td><td>21</td></tr>
+<tr><td>方法 / 函数</td><td>114</td></tr>
 <tr><td>字段</td><td>7</td></tr>
 <tr><td>枚举值</td><td>13</td></tr>
-<tr><td>符号总数</td><td>142</td></tr>
-<tr><td>已文档化</td><td>142</td></tr>
+<tr><td>符号总数</td><td>155</td></tr>
+<tr><td>已文档化</td><td>155</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Dynamic/DynamicDiff.h</code></li><li><code>ASL/Dynamic/DynamicDispatch.h</code></li><li><code>ASL/Dynamic/DynamicQuery.h</code></li><li><code>ASL/Dynamic/DynamicTemplate.h</code></li><li><code>ASL/Dynamic/ExpandoObject.h</code></li><li><code>ASL/Dynamic/Variant.h</code></li><li><code>ASL/Dynamic/VariantFormat.h</code></li><li><code>ASL/Dynamic/VariantJson.h</code></li></ul>
+<ul><li><code>ASL/Dynamic/DynamicCoercion.h</code></li><li><code>ASL/Dynamic/DynamicDiff.h</code></li><li><code>ASL/Dynamic/DynamicDispatch.h</code></li><li><code>ASL/Dynamic/DynamicQuery.h</code></li><li><code>ASL/Dynamic/DynamicTemplate.h</code></li><li><code>ASL/Dynamic/ExpandoObject.h</code></li><li><code>ASL/Dynamic/Variant.h</code></li><li><code>ASL/Dynamic/VariantFormat.h</code></li><li><code>ASL/Dynamic/VariantJson.h</code></li></ul>
+<h2 id="asl-dynamic-dynamiccoercionh">ASL/Dynamic/DynamicCoercion.h</h2>
+<h4 id="dynamiccoercion类型"><code>DynamicCoercion</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicCoercion final {</code></pre>
+<p>动态值路径访问与标量强转工具。</p>
+<h4 id="dynamiccoercionfindpath方法"><code>DynamicCoercion::FindPath</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FindPath(const DynamicValue&amp; root, StringView path, const DynamicValue*&amp; output)</code></pre>
+<p>按键/下标路径查找值指针。</p>
+<ul><li>参数 <code>root</code>：根值。</li><li>参数 <code>path</code>：路径（点分隔键与 [下标]）；空路径返回根。</li><li>参数 <code>output</code>：输出：命中值指针；失败时不变。</li><li>返回：路径存在返回 true。</li></ul>
+<h4 id="dynamiccoerciongetpathor方法"><code>DynamicCoercion::GetPathOr</code>（方法）</h4>
+<pre><code class="language-cpp">static DynamicValue GetPathOr(const DynamicValue&amp; root, StringView path, const DynamicValue&amp; fallback)</code></pre>
+<p>按路径读取值，缺失时返回回退值副本。</p>
+<ul><li>参数 <code>root</code>：根值。</li><li>参数 <code>path</code>：路径。</li><li>参数 <code>fallback</code>：缺失回退值。</li><li>返回：命中的值副本或 fallback。</li></ul>
+<h4 id="dynamiccoerciontrygetint64方法"><code>DynamicCoercion::TryGetInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetInt64(const DynamicValue&amp; value, Int64&amp; output) noexcept</code></pre>
+<p>尝试把动态值转换为整数。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>output</code>：输出：整数；失败时不变。</li><li>返回：转换成功返回 true。</li></ul>
+<h4 id="dynamiccoerciontoint64方法"><code>DynamicCoercion::ToInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 ToInt64(const DynamicValue&amp; value, Int64 fallback = 0) noexcept</code></pre>
+<p>把动态值转换为整数，失败返回回退值。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>fallback</code>：回退值。</li><li>返回：整数值或回退值。</li></ul>
+<h4 id="dynamiccoerciontrygetdouble方法"><code>DynamicCoercion::TryGetDouble</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryGetDouble(const DynamicValue&amp; value, Float64&amp; output) noexcept</code></pre>
+<p>尝试把动态值转换为浮点数。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>output</code>：输出：浮点值；失败时不变。</li><li>返回：转换成功返回 true。</li></ul>
+<h4 id="dynamiccoerciontodouble方法"><code>DynamicCoercion::ToDouble</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 ToDouble(const DynamicValue&amp; value, Float64 fallback = 0.0) noexcept</code></pre>
+<p>把动态值转换为浮点数，失败返回回退值。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>fallback</code>：回退值。</li><li>返回：浮点值或回退值。</li></ul>
+<h4 id="dynamiccoerciontoboolean方法"><code>DynamicCoercion::ToBoolean</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ToBoolean(const DynamicValue&amp; value, bool&amp; output) noexcept</code></pre>
+<p>按文档化真值规则把动态值转换为布尔。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>output</code>：输出：布尔值。</li><li>返回：恒为 true。</li></ul>
+<h4 id="dynamiccoerciontostring方法"><code>DynamicCoercion::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">static String ToString(const DynamicValue&amp; value)</code></pre>
+<p>把动态值转换为文本。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>返回：文本表示。</li></ul>
+<h4 id="dynamiccoerciontostringlist方法"><code>DynamicCoercion::ToStringList</code>（方法）</h4>
+<pre><code class="language-cpp">static Collections::List&lt;String&gt; ToStringList(const DynamicValue&amp; value)</code></pre>
+<p>把数组逐元素转为文本列表；非数组返回空列表。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>返回：文本列表。</li></ul>
+<h4 id="dynamiccoerciongetint64方法"><code>DynamicCoercion::GetInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 GetInt64(const DynamicValue&amp; root, StringView path, Int64 fallback = 0) noexcept</code></pre>
+<p>按路径读取整数值（借助默认值回退）。</p>
+<ul><li>参数 <code>root</code>：根值。</li><li>参数 <code>path</code>：路径。</li><li>参数 <code>fallback</code>：缺失或无法转换时的回退值。</li><li>返回：整数值或回退值。</li></ul>
+<h4 id="dynamiccoerciongetstring方法"><code>DynamicCoercion::GetString</code>（方法）</h4>
+<pre><code class="language-cpp">static String GetString(const DynamicValue&amp; root, StringView path, const String&amp; fallback = String())</code></pre>
+<p>按路径读取文本值（缺失或非标量返回回退值）。</p>
+<ul><li>参数 <code>root</code>：根值。</li><li>参数 <code>path</code>：路径。</li><li>参数 <code>fallback</code>：缺失时的回退值。</li><li>返回：文本值或回退值。</li></ul>
+<h4 id="dynamiccoerciongetbool方法"><code>DynamicCoercion::GetBool</code>（方法）</h4>
+<pre><code class="language-cpp">static bool GetBool(const DynamicValue&amp; root, StringView path, bool fallback = false) noexcept</code></pre>
+<p>按路径读取布尔值。</p>
+<ul><li>参数 <code>root</code>：根值。</li><li>参数 <code>path</code>：路径。</li><li>参数 <code>fallback</code>：缺失时的回退值。</li><li>返回：布尔值或回退值。</li></ul>
 <h2 id="asl-dynamic-dynamicdiffh">ASL/Dynamic/DynamicDiff.h</h2>
 <h4 id="dynamicdiff类型"><code>DynamicDiff</code>（类型）</h4>
 <pre><code class="language-cpp">class DynamicDiff final {</code></pre>

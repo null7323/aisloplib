@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 8 |
-| 类型 / 别名 | 20 |
-| 方法 / 函数 | 102 |
+| 头文件 | 9 |
+| 类型 / 别名 | 21 |
+| 方法 / 函数 | 114 |
 | 字段 | 7 |
 | 枚举值 | 13 |
-| 符号总数 | 142 |
-| 已文档化 | 142 |
+| 符号总数 | 155 |
+| 已文档化 | 155 |
 
 ## 头文件
 
+- `ASL/Dynamic/DynamicCoercion.h`
 - `ASL/Dynamic/DynamicDiff.h`
 - `ASL/Dynamic/DynamicDispatch.h`
 - `ASL/Dynamic/DynamicQuery.h`
@@ -23,6 +24,151 @@
 - `ASL/Dynamic/VariantFormat.h`
 - `ASL/Dynamic/VariantJson.h`
 
+## ASL/Dynamic/DynamicCoercion.h
+
+#### `DynamicCoercion`（类型）
+
+```cpp
+class DynamicCoercion final {
+```
+
+动态值路径访问与标量强转工具。
+
+#### `DynamicCoercion::FindPath`（方法）
+
+```cpp
+static bool FindPath(const DynamicValue& root, StringView path, const DynamicValue*& output)
+```
+
+按键/下标路径查找值指针。
+
+- 参数 `root`：根值。
+- 参数 `path`：路径（点分隔键与 [下标]）；空路径返回根。
+- 参数 `output`：输出：命中值指针；失败时不变。
+- 返回：路径存在返回 true。
+#### `DynamicCoercion::GetPathOr`（方法）
+
+```cpp
+static DynamicValue GetPathOr(const DynamicValue& root, StringView path, const DynamicValue& fallback)
+```
+
+按路径读取值，缺失时返回回退值副本。
+
+- 参数 `root`：根值。
+- 参数 `path`：路径。
+- 参数 `fallback`：缺失回退值。
+- 返回：命中的值副本或 fallback。
+#### `DynamicCoercion::TryGetInt64`（方法）
+
+```cpp
+static bool TryGetInt64(const DynamicValue& value, Int64& output) noexcept
+```
+
+尝试把动态值转换为整数。
+
+- 参数 `value`：输入值。
+- 参数 `output`：输出：整数；失败时不变。
+- 返回：转换成功返回 true。
+#### `DynamicCoercion::ToInt64`（方法）
+
+```cpp
+static Int64 ToInt64(const DynamicValue& value, Int64 fallback = 0) noexcept
+```
+
+把动态值转换为整数，失败返回回退值。
+
+- 参数 `value`：输入值。
+- 参数 `fallback`：回退值。
+- 返回：整数值或回退值。
+#### `DynamicCoercion::TryGetDouble`（方法）
+
+```cpp
+static bool TryGetDouble(const DynamicValue& value, Float64& output) noexcept
+```
+
+尝试把动态值转换为浮点数。
+
+- 参数 `value`：输入值。
+- 参数 `output`：输出：浮点值；失败时不变。
+- 返回：转换成功返回 true。
+#### `DynamicCoercion::ToDouble`（方法）
+
+```cpp
+static Float64 ToDouble(const DynamicValue& value, Float64 fallback = 0.0) noexcept
+```
+
+把动态值转换为浮点数，失败返回回退值。
+
+- 参数 `value`：输入值。
+- 参数 `fallback`：回退值。
+- 返回：浮点值或回退值。
+#### `DynamicCoercion::ToBoolean`（方法）
+
+```cpp
+static bool ToBoolean(const DynamicValue& value, bool& output) noexcept
+```
+
+按文档化真值规则把动态值转换为布尔。
+
+- 参数 `value`：输入值。
+- 参数 `output`：输出：布尔值。
+- 返回：恒为 true。
+#### `DynamicCoercion::ToString`（方法）
+
+```cpp
+static String ToString(const DynamicValue& value)
+```
+
+把动态值转换为文本。
+
+- 参数 `value`：输入值。
+- 返回：文本表示。
+#### `DynamicCoercion::ToStringList`（方法）
+
+```cpp
+static Collections::List<String> ToStringList(const DynamicValue& value)
+```
+
+把数组逐元素转为文本列表；非数组返回空列表。
+
+- 参数 `value`：输入值。
+- 返回：文本列表。
+#### `DynamicCoercion::GetInt64`（方法）
+
+```cpp
+static Int64 GetInt64(const DynamicValue& root, StringView path, Int64 fallback = 0) noexcept
+```
+
+按路径读取整数值（借助默认值回退）。
+
+- 参数 `root`：根值。
+- 参数 `path`：路径。
+- 参数 `fallback`：缺失或无法转换时的回退值。
+- 返回：整数值或回退值。
+#### `DynamicCoercion::GetString`（方法）
+
+```cpp
+static String GetString(const DynamicValue& root, StringView path, const String& fallback = String())
+```
+
+按路径读取文本值（缺失或非标量返回回退值）。
+
+- 参数 `root`：根值。
+- 参数 `path`：路径。
+- 参数 `fallback`：缺失时的回退值。
+- 返回：文本值或回退值。
+#### `DynamicCoercion::GetBool`（方法）
+
+```cpp
+static bool GetBool(const DynamicValue& root, StringView path, bool fallback = false) noexcept
+```
+
+按路径读取布尔值。
+
+- 参数 `root`：根值。
+- 参数 `path`：路径。
+- 参数 `fallback`：缺失时的回退值。
+- 返回：布尔值或回退值。
 ## ASL/Dynamic/DynamicDiff.h
 
 #### `DynamicDiff`（类型）
