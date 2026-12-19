@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 175 |
-| 类型 / 别名 | 571 |
-| 方法 / 函数 | 1059 |
-| 字段 | 1393 |
+| 头文件 | 178 |
+| 类型 / 别名 | 577 |
+| 方法 / 函数 | 1070 |
+| 字段 | 1414 |
 | 枚举值 | 255 |
-| 符号总数 | 3278 |
-| 已文档化 | 3278 |
+| 符号总数 | 3316 |
+| 已文档化 | 3316 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Formats/ApeTag.h`
 - `ASL/Formats/ArArchive.h`
 - `ASL/Formats/Arff.h`
+- `ASL/Formats/ArpPacket.h`
 - `ASL/Formats/AsciiTable.h`
 - `ASL/Formats/Asn1.h`
 - `ASL/Formats/AuSound.h`
@@ -53,6 +54,7 @@
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EmlMessage.h`
 - `ASL/Formats/EnvFile.h`
+- `ASL/Formats/EthernetFrame.h`
 - `ASL/Formats/ExifTiff.h`
 - `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
@@ -76,6 +78,7 @@
 - `ASL/Formats/HostsFile.h`
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
+- `ASL/Formats/IcmpMessage.h`
 - `ASL/Formats/Icns.h`
 - `ASL/Formats/IcoFile.h`
 - `ASL/Formats/Ini.h`
@@ -964,6 +967,128 @@ static String Write(const ArffDocument& document)
 
 - 参数 `document`：ARFF 文档。
 - 返回：ARFF 文本；文档非法时返回空串。
+## ASL/Formats/ArpPacket.h
+
+#### `ArpDocument`（类型）
+
+```cpp
+struct ArpDocument {
+```
+
+ARP 报文。
+
+#### `ArpDocument::HardwareType`（字段）
+
+```cpp
+UInt16 HardwareType = 1
+```
+
+硬件类型（1=Ethernet）。
+
+#### `ArpDocument::ProtocolType`（字段）
+
+```cpp
+UInt16 ProtocolType = 0x0800
+```
+
+协议类型（0x0800=IPv4）。
+
+#### `ArpDocument::HardwareLength`（字段）
+
+```cpp
+UInt8 HardwareLength = 6
+```
+
+硬件地址长度（6）。
+
+#### `ArpDocument::ProtocolLength`（字段）
+
+```cpp
+UInt8 ProtocolLength = 4
+```
+
+协议地址长度（4）。
+
+#### `ArpDocument::Operation`（字段）
+
+```cpp
+UInt16 Operation = 1
+```
+
+操作码（1=请求，2=应答）。
+
+#### `ArpDocument::SenderHardware`（字段）
+
+```cpp
+String SenderHardware
+```
+
+发送方 MAC（6 字节）。
+
+#### `ArpDocument::SenderProtocol`（字段）
+
+```cpp
+String SenderProtocol
+```
+
+发送方 IPv4（4 字节）。
+
+#### `ArpDocument::TargetHardware`（字段）
+
+```cpp
+String TargetHardware
+```
+
+目标 MAC（6 字节）。
+
+#### `ArpDocument::TargetProtocol`（字段）
+
+```cpp
+String TargetProtocol
+```
+
+目标 IPv4（4 字节）。
+
+#### `ArpPacket`（类型）
+
+```cpp
+class ArpPacket final {
+```
+
+ARP 编解码器。
+
+#### `ArpPacket::FormatIpv4`（方法）
+
+```cpp
+static String FormatIpv4(StringView bytes)
+```
+
+将 4 字节 IPv4 格式化为点分十进制。
+
+#### `ArpPacket::ParseIpv4`（方法）
+
+```cpp
+static bool ParseIpv4(StringView text, String& output)
+```
+
+解析点分十进制 IPv4 为 4 字节。
+
+#### `ArpPacket::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, ArpDocument& output, String* error = nullptr)
+```
+
+解析 ARP 报文；失败时不修改 output。
+
+#### `ArpPacket::Write`（方法）
+
+```cpp
+static String Write(const ArpDocument& packet)
+```
+
+写出 ARP 报文；非法报文返回空串。
+
 ## ASL/Formats/AsciiTable.h
 
 #### `TableAlignment`（类型）
@@ -6299,6 +6424,104 @@ void Clear() noexcept
 
 清空文档。
 
+## ASL/Formats/EthernetFrame.h
+
+#### `EthernetDocument`（类型）
+
+```cpp
+struct EthernetDocument {
+```
+
+以太网帧。
+
+#### `EthernetDocument::Destination`（字段）
+
+```cpp
+String Destination
+```
+
+目的 MAC（6 字节原始值）。
+
+#### `EthernetDocument::Source`（字段）
+
+```cpp
+String Source
+```
+
+源 MAC（6 字节原始值）。
+
+#### `EthernetDocument::EtherType`（字段）
+
+```cpp
+UInt16 EtherType = 0x0800
+```
+
+上层 EtherType（如 0x0800=IPv4，0x0806=ARP）。
+
+#### `EthernetDocument::HasVlan`（字段）
+
+```cpp
+bool HasVlan = false
+```
+
+是否包含 802.1Q VLAN 标签。
+
+#### `EthernetDocument::VlanTci`（字段）
+
+```cpp
+UInt16 VlanTci
+```
+
+VLAN 标签控制信息（优先级/DEI/VID）。
+
+#### `EthernetDocument::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+帧负载。
+
+#### `EthernetFrame`（类型）
+
+```cpp
+class EthernetFrame final {
+```
+
+以太网帧编解码器。
+
+#### `EthernetFrame::FormatAddress`（方法）
+
+```cpp
+static String FormatAddress(StringView bytes)
+```
+
+将 6 字节 MAC 格式化为 aa:bb:cc:dd:ee:ff。
+
+#### `EthernetFrame::ParseAddress`（方法）
+
+```cpp
+static bool ParseAddress(StringView text, String& output)
+```
+
+解析 aa:bb:cc:dd:ee:ff 或 aa-bb-... 为 6 字节 MAC。
+
+#### `EthernetFrame::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, EthernetDocument& output, String* error = nullptr)
+```
+
+解析以太网帧；失败时不修改 output。
+
+#### `EthernetFrame::Write`（方法）
+
+```cpp
+static String Write(const EthernetDocument& frame)
+```
+
+写出以太网帧；非法帧返回空串。
+
 ## ASL/Formats/ExifTiff.h
 
 #### `TiffEntry`（类型）
@@ -10318,6 +10541,96 @@ static bool Parse(const UInt8* data, SizeType size, IccProfile& profile)
 - 参数 `size`：字节数。
 - 参数 `profile`：输出；失败时保持原值。
 - 返回：头、签名与标签表都合法时返回 true。
+## ASL/Formats/IcmpMessage.h
+
+#### `IcmpDocument`（类型）
+
+```cpp
+struct IcmpDocument {
+```
+
+ICMP 报文。
+
+#### `IcmpDocument::Type`（字段）
+
+```cpp
+UInt8 Type = 8
+```
+
+类型（0=应答，8=请求，3=不可达，11=超时）。
+
+#### `IcmpDocument::Code`（字段）
+
+```cpp
+UInt8 Code
+```
+
+代码。
+
+#### `IcmpDocument::Identifier`（字段）
+
+```cpp
+UInt16 Identifier
+```
+
+回显标识（Type 0/8）。
+
+#### `IcmpDocument::Sequence`（字段）
+
+```cpp
+UInt16 Sequence
+```
+
+回显序号（Type 0/8）。
+
+#### `IcmpDocument::RestOfHeader`（字段）
+
+```cpp
+UInt32 RestOfHeader
+```
+
+非回显报文的 32 位 rest-of-header 字段。
+
+#### `IcmpDocument::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+负载字节。
+
+#### `IcmpMessage`（类型）
+
+```cpp
+class IcmpMessage final {
+```
+
+ICMPv4 编解码器。
+
+#### `IcmpMessage::ComputeChecksum`（方法）
+
+```cpp
+static UInt16 ComputeChecksum(StringView data)
+```
+
+计算 ICMP 校验和（16 位反码求和）。
+
+#### `IcmpMessage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, IcmpDocument& output, String* error = nullptr)
+```
+
+解析 ICMP 报文并验证校验和；失败时不修改 output。
+
+#### `IcmpMessage::Write`（方法）
+
+```cpp
+static String Write(const IcmpDocument& packet)
+```
+
+写出 ICMP 报文并重算校验和；非法报文返回空串。
+
 ## ASL/Formats/Icns.h
 
 #### `IcnsEntry`（类型）

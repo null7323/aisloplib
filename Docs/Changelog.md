@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### ICMPv4 报文
+- 新增 ASL/Formats/IcmpMessage.h：Echo 标识/序号、非回显 rest-of-header、校验和计算验证；
+  头部/校验和错误报错且不修改输出（Round751，14 checks）。
+
 ### ZIP 存储归档
 - 新增 ASL/Formats/ZipStore.h：本地文件头、中央目录、EOCD、CRC-32 校验与归档注释；
   EOCD/中央目录/CRC/路径错误报错且不修改输出（Round750，17 checks）。

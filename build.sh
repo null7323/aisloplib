@@ -1282,6 +1282,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/PngChunks.h"
         # 第 750 批（ZIP 存储归档）
         "ASL/Formats/ZipStore.h"
+        # 第 751 批（ICMPv4 报文）
+        "ASL/Formats/IcmpMessage.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

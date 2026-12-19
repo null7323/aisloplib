@@ -187,3 +187,4 @@
 #include "JpegSegments.h"
 #include "PngChunks.h"
 #include "ZipStore.h"
+#include "IcmpMessage.h"
