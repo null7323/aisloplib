@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Diameter 消息
+- 新增 ASL/Formats/DiameterMessage.h：20 字节头、24 位长度/命令码、AVP 与 vendor 标志、4 字节填充；
+  版本/长度/AVP 越界错误报错且不修改输出（Round756，18 checks）。
+
 ### DHCPv4 报文
 - 新增 ASL/Formats/Dhcpv4Message.h：236 字节固定头、magic cookie、TLV 选项与地址字段往返；
   截断/魔数/选项越界错误报错且不修改输出（Round755，18 checks）。
