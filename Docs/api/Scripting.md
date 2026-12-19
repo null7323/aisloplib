@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 38 |
-| 类型 / 别名 | 122 |
-| 方法 / 函数 | 563 |
+| 头文件 | 39 |
+| 类型 / 别名 | 123 |
+| 方法 / 函数 | 576 |
 | 字段 | 233 |
 | 枚举值 | 148 |
-| 符号总数 | 1066 |
-| 已文档化 | 1066 |
+| 符号总数 | 1080 |
+| 已文档化 | 1080 |
 
 ## 头文件
 
@@ -45,6 +45,7 @@
 - `ASL/Scripting/ScriptEngine.h`
 - `ASL/Scripting/ScriptModuleCache.h`
 - `ASL/Scripting/ScriptRepl.h`
+- `ASL/Scripting/ScriptSession.h`
 - `ASL/Scripting/ScriptSourceMap.h`
 - `ASL/Scripting/ScriptTemplate.h`
 - `ASL/Scripting/ScriptValue.h`
@@ -6761,6 +6762,147 @@ String FormatValue(const ScriptValue& value)
 
 - 参数 `value`：值。
 - 返回：文本表示；Undefined 为 "undefined"。
+## ASL/Scripting/ScriptSession.h
+
+#### `ScriptSession`（类型）
+
+```cpp
+class ScriptSession final {
+```
+
+命名脚本模块会话。
+
+#### `ScriptSession::ScriptSession`（方法）
+
+```cpp
+ScriptSession() : engine_(new ScriptEngine())
+```
+
+构造会话并创建内部脚本引擎。
+
+#### `ScriptSession::Engine`（方法）
+
+```cpp
+ScriptEngine& Engine() noexcept
+```
+
+取底层脚本引擎（可注册宿主函数或宿主全局）。
+
+- 返回：脚本引擎引用。
+#### `ScriptSession::Engine`（方法）
+
+```cpp
+const ScriptEngine& Engine() const noexcept
+```
+
+取底层脚本引擎（只读）。
+
+- 返回：脚本引擎常量引用。
+#### `ScriptSession::Load`（方法）
+
+```cpp
+bool Load(const String& name, StringView source, ScriptLanguage language = ScriptLanguage::JavaScript, String* error = nullptr)
+```
+
+装入并编译一个命名脚本；编译失败时不注册。
+
+- 参数 `name`：模块名。
+- 参数 `source`：脚本源码。
+- 参数 `language`：语言前端。
+- 参数 `error`：可选输出：失败原因。
+- 返回：编译并注册成功返回 true。
+#### `ScriptSession::Execute`（方法）
+
+```cpp
+bool Execute(const String& name, ScriptResult& result, String* error = nullptr)
+```
+
+执行已注册模块。
+
+- 参数 `name`：模块名。
+- 参数 `result`：输出：执行结果。
+- 参数 `error`：可选输出：模块不存在时的错误。
+- 返回：执行成功返回 true。
+#### `ScriptSession::Call`（方法）
+
+```cpp
+bool Call(const String& moduleName, StringView functionName, const Collections::List<ScriptValue>& arguments, ScriptResult& result, String* error = nullptr)
+```
+
+按模块名与函数名调用脚本函数。
+
+- 参数 `moduleName`：模块名。
+- 参数 `functionName`：全局函数名。
+- 参数 `arguments`：实参数组。
+- 参数 `result`：输出：调用结果。
+- 参数 `error`：可选输出：模块不存在时的错误。
+- 返回：调用成功返回 true。
+#### `ScriptSession::Has`（方法）
+
+```cpp
+bool Has(const String& name) const noexcept
+```
+
+判断是否存在指定名字的模块。
+
+- 参数 `name`：模块名。
+- 返回：存在返回 true。
+#### `ScriptSession::Remove`（方法）
+
+```cpp
+bool Remove(const String& name)
+```
+
+移除指定名字的模块。
+
+- 参数 `name`：模块名。
+- 返回：找到并移除返回 true。
+#### `ScriptSession::Names`（方法）
+
+```cpp
+Collections::List<String> Names() const
+```
+
+按注册顺序列出全部模块名。
+
+- 返回：模块名列表。
+#### `ScriptSession::Module`（方法）
+
+```cpp
+const ScriptModule* Module(const String& name) const noexcept
+```
+
+取已注册模块的编译产物。
+
+- 参数 `name`：模块名。
+- 返回：模块指针；不存在返回 nullptr。
+#### `ScriptSession::ModuleCount`（方法）
+
+```cpp
+SizeType ModuleCount() const noexcept
+```
+
+取已注册模块数量。
+
+- 返回：模块数。
+#### `ScriptSession::Reset`（方法）
+
+```cpp
+void Reset()
+```
+
+清空全部模块并重建空白引擎。
+
+#### `ScriptSession::Describe`（方法）
+
+```cpp
+static String Describe(const ScriptModule& module)
+```
+
+生成模块的紧凑规模描述。
+
+- 参数 `module`：编译产物。
+- 返回：形如 "chunks=1 instructions=12 constants=3 names=5" 的文本。
 ## ASL/Scripting/ScriptSourceMap.h
 
 #### `ScriptSourceMap`（类型）

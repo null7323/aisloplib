@@ -78,3 +78,4 @@
 #include "BytecodeDiff.h"
 #include "ScriptValueFormatter.h"
 #include "RegisterOptimizer.h"
+#include "ScriptSession.h"
