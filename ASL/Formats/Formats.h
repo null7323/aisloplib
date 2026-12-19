@@ -199,3 +199,4 @@
 #include "Mt940.h"
 #include "Shapefile.h"
 #include "OsmXml.h"
+#include "SpiceNetlist.h"

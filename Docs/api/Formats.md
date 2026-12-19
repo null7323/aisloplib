@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 187 |
-| 类型 / 别名 | 609 |
-| 方法 / 函数 | 1093 |
-| 字段 | 1550 |
+| 头文件 | 190 |
+| 类型 / 别名 | 623 |
+| 方法 / 函数 | 1101 |
+| 字段 | 1595 |
 | 枚举值 | 255 |
-| 符号总数 | 3507 |
-| 已文档化 | 3507 |
+| 符号总数 | 3574 |
+| 已文档化 | 3574 |
 
 ## 头文件
 
@@ -69,6 +69,7 @@
 - `ASL/Formats/Fstab.h`
 - `ASL/Formats/Gedcom.h`
 - `ASL/Formats/GeoJson.h`
+- `ASL/Formats/GerberLayer.h`
 - `ASL/Formats/Gff3.h`
 - `ASL/Formats/GifImage.h`
 - `ASL/Formats/GitConfig.h`
@@ -88,6 +89,7 @@
 - `ASL/Formats/IntelHex.h`
 - `ASL/Formats/Ipv4Packet.h`
 - `ASL/Formats/JUnitXml.h`
+- `ASL/Formats/JavaClass.h`
 - `ASL/Formats/JpegSegments.h`
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
@@ -155,6 +157,7 @@
 - `ASL/Formats/Sgf.h`
 - `ASL/Formats/Shapefile.h`
 - `ASL/Formats/SitemapXml.h`
+- `ASL/Formats/SpiceNetlist.h`
 - `ASL/Formats/SqliteHeader.h`
 - `ASL/Formats/Srec.h`
 - `ASL/Formats/SshConfig.h`
@@ -8264,6 +8267,136 @@ static bool ComputeBounds(const GeoDocument& document, double& minLongitude, dou
 - 参数 `maxLongitude`：输出最大经度。
 - 参数 `maxLatitude`：输出最大纬度。
 - 返回：至少有一个点返回 true。
+## ASL/Formats/GerberLayer.h
+
+#### `GerberAperture`（类型）
+
+```cpp
+struct GerberAperture {
+```
+
+Gerber 光圈定义（%ADD）。
+
+#### `GerberAperture::Code`（字段）
+
+```cpp
+Int32 Code = 10
+```
+
+光圈编号（通常 >= 10）。
+
+#### `GerberAperture::Definition`（字段）
+
+```cpp
+String Definition
+```
+
+形状与参数文本（如 "C,0.5" 或 "R,1.0X0.5"）。
+
+#### `GerberOp`（类型）
+
+```cpp
+struct GerberOp {
+```
+
+Gerber 绘制操作（坐标 + D 码）。
+
+#### `GerberOp::Coordinates`（字段）
+
+```cpp
+String Coordinates
+```
+
+坐标命令原文（如 "X10000Y20000"；可为空）。
+
+#### `GerberOp::DCode`（字段）
+
+```cpp
+UInt8 DCode = 1
+```
+
+D 码（1=画线，2=移动，3=曝光）。
+
+#### `GerberOp::Aperture`（字段）
+
+```cpp
+Int32 Aperture
+```
+
+当前光圈编号（0 表示未选择）。
+
+#### `GerberDocument`（类型）
+
+```cpp
+struct GerberDocument {
+```
+
+Gerber 图层文档。
+
+#### `GerberDocument::String`（方法）
+
+```cpp
+String Units = String("MM")
+```
+
+单位（MM 或 IN）。
+
+#### `GerberDocument::String`（方法）
+
+```cpp
+String Format = String("LAX36Y36")
+```
+
+坐标格式（如 "LAX36Y36"）。
+
+#### `GerberDocument::Apertures`（字段）
+
+```cpp
+Collections::List<GerberAperture> Apertures
+```
+
+光圈定义列表。
+
+#### `GerberDocument::Operations`（字段）
+
+```cpp
+Collections::List<GerberOp> Operations
+```
+
+绘制操作列表。
+
+#### `GerberDocument::Comments`（字段）
+
+```cpp
+Collections::List<String> Comments
+```
+
+G04 注释列表。
+
+#### `GerberLayer`（类型）
+
+```cpp
+class GerberLayer final {
+```
+
+Gerber RS-274X 编解码器。
+
+#### `GerberLayer::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, GerberDocument& output, String* error = nullptr)
+```
+
+解析 Gerber 文本；失败时不修改 output。
+
+#### `GerberLayer::Write`（方法）
+
+```cpp
+static String Write(const GerberDocument& document)
+```
+
+写出 Gerber 文本；非法文档返回空串。
+
 ## ASL/Formats/Gff3.h
 
 #### `Gff3Feature`（类型）
@@ -11956,6 +12089,248 @@ static String Write(const JUnitReport& report)
 
 - 参数 `report`：报告。
 - 返回：XML 文本。
+## ASL/Formats/JavaClass.h
+
+#### `JavaConstant`（类型）
+
+```cpp
+struct JavaConstant {
+```
+
+Java 常量池项。
+
+#### `JavaConstant::Tag`（字段）
+
+```cpp
+UInt8 Tag = 1
+```
+
+常量标签（1=Utf8，3=Integer，4=Float，5=Long，6=Double，7=Class...）。
+
+#### `JavaConstant::Text`（字段）
+
+```cpp
+String Text
+```
+
+Utf8 文本（Tag=1）。
+
+#### `JavaConstant::IntBits`（字段）
+
+```cpp
+UInt32 IntBits
+```
+
+u32 位模式（Tag=3/4）。
+
+#### `JavaConstant::LongBits`（字段）
+
+```cpp
+UInt64 LongBits
+```
+
+u64 位模式（Tag=5/6）。
+
+#### `JavaConstant::Index1`（字段）
+
+```cpp
+UInt16 Index1
+```
+
+第一索引（类/字符串/引用/描述符）。
+
+#### `JavaConstant::Index2`（字段）
+
+```cpp
+UInt16 Index2
+```
+
+第二索引（NameAndType 等）。
+
+#### `JavaConstant::ReferenceKind`（字段）
+
+```cpp
+UInt8 ReferenceKind
+```
+
+MethodHandle 引用类型。
+
+#### `JavaAttribute`（类型）
+
+```cpp
+struct JavaAttribute {
+```
+
+Java 属性。
+
+#### `JavaAttribute::NameIndex`（字段）
+
+```cpp
+UInt16 NameIndex
+```
+
+属性名常量索引。
+
+#### `JavaAttribute::Info`（字段）
+
+```cpp
+String Info
+```
+
+属性原始内容。
+
+#### `JavaMember`（类型）
+
+```cpp
+struct JavaMember {
+```
+
+Java 字段或方法。
+
+#### `JavaMember::AccessFlags`（字段）
+
+```cpp
+UInt16 AccessFlags
+```
+
+访问标志。
+
+#### `JavaMember::NameIndex`（字段）
+
+```cpp
+UInt16 NameIndex
+```
+
+名称常量索引。
+
+#### `JavaMember::DescriptorIndex`（字段）
+
+```cpp
+UInt16 DescriptorIndex
+```
+
+描述符常量索引。
+
+#### `JavaMember::Attributes`（字段）
+
+```cpp
+Collections::List<JavaAttribute> Attributes
+```
+
+属性列表。
+
+#### `JavaClassDocument`（类型）
+
+```cpp
+struct JavaClassDocument {
+```
+
+Java 类文件文档。
+
+#### `JavaClassDocument::MinorVersion`（字段）
+
+```cpp
+UInt16 MinorVersion
+```
+
+次版本号。
+
+#### `JavaClassDocument::MajorVersion`（字段）
+
+```cpp
+UInt16 MajorVersion = 52
+```
+
+主版本号（52=Java 8）。
+
+#### `JavaClassDocument::Constants`（字段）
+
+```cpp
+Collections::List<JavaConstant> Constants
+```
+
+常量池（索引从 1 开始，Constants[0] 为占位）。
+
+#### `JavaClassDocument::AccessFlags`（字段）
+
+```cpp
+UInt16 AccessFlags = 0x0021
+```
+
+类访问标志。
+
+#### `JavaClassDocument::ThisClass`（字段）
+
+```cpp
+UInt16 ThisClass = 1
+```
+
+本类常量索引。
+
+#### `JavaClassDocument::SuperClass`（字段）
+
+```cpp
+UInt16 SuperClass
+```
+
+父类常量索引（0 表示 Object 无父类）。
+
+#### `JavaClassDocument::Interfaces`（字段）
+
+```cpp
+Collections::List<UInt16> Interfaces
+```
+
+接口常量索引列表。
+
+#### `JavaClassDocument::Fields`（字段）
+
+```cpp
+Collections::List<JavaMember> Fields
+```
+
+字段列表。
+
+#### `JavaClassDocument::Methods`（字段）
+
+```cpp
+Collections::List<JavaMember> Methods
+```
+
+方法列表。
+
+#### `JavaClassDocument::Attributes`（字段）
+
+```cpp
+Collections::List<JavaAttribute> Attributes
+```
+
+类属性列表。
+
+#### `JavaClass`（类型）
+
+```cpp
+class JavaClass final {
+```
+
+Java .class 文件编解码器。
+
+#### `JavaClass::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, JavaClassDocument& output, String* error = nullptr)
+```
+
+解析 .class 字节序列；失败时不修改 output。
+
+#### `JavaClass::Write`（方法）
+
+```cpp
+static String Write(const JavaClassDocument& document)
+```
+
+写出 .class 字节序列；非法文档返回空串。
+
 ## ASL/Formats/JpegSegments.h
 
 #### `JpegSegment`（类型）
@@ -23065,6 +23440,176 @@ static String Write(const SitemapDocument& document)
 
 - 参数 `document`：站点地图文档。
 - 返回：XML 文本；URL 非法时返回空串。
+## ASL/Formats/SpiceNetlist.h
+
+#### `SpiceElement`（类型）
+
+```cpp
+struct SpiceElement {
+```
+
+SPICE 元件行。
+
+#### `SpiceElement::Name`（字段）
+
+```cpp
+String Name
+```
+
+元件名（如 R1、M1、XU1）。
+
+#### `SpiceElement::Kind`（字段）
+
+```cpp
+char Kind = 'R'
+```
+
+元件类别首字母（R/C/L/D/Q/M/X/V/I 等）。
+
+#### `SpiceElement::Nodes`（字段）
+
+```cpp
+Collections::List<String> Nodes
+```
+
+连接节点列表。
+
+#### `SpiceElement::Value`（字段）
+
+```cpp
+String Value
+```
+
+值或模型名（行尾记号）。
+
+#### `SpiceModel`（类型）
+
+```cpp
+struct SpiceModel {
+```
+
+SPICE .model 定义。
+
+#### `SpiceModel::Name`（字段）
+
+```cpp
+String Name
+```
+
+模型名。
+
+#### `SpiceModel::Type`（字段）
+
+```cpp
+String Type
+```
+
+模型类型（如 NMOS、D、PNP）。
+
+#### `SpiceModel::Parameters`（字段）
+
+```cpp
+String Parameters
+```
+
+参数文本（括号内）。
+
+#### `SpiceSubckt`（类型）
+
+```cpp
+struct SpiceSubckt {
+```
+
+SPICE 子电路。
+
+#### `SpiceSubckt::Name`（字段）
+
+```cpp
+String Name
+```
+
+子电路名。
+
+#### `SpiceSubckt::Ports`（字段）
+
+```cpp
+Collections::List<String> Ports
+```
+
+端口节点列表。
+
+#### `SpiceSubckt::Elements`（字段）
+
+```cpp
+Collections::List<SpiceElement> Elements
+```
+
+内部元件列表。
+
+#### `SpiceNetlistDocument`（类型）
+
+```cpp
+struct SpiceNetlistDocument {
+```
+
+SPICE 网表文档。
+
+#### `SpiceNetlistDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+首行标题。
+
+#### `SpiceNetlistDocument::Elements`（字段）
+
+```cpp
+Collections::List<SpiceElement> Elements
+```
+
+顶层元件列表。
+
+#### `SpiceNetlistDocument::Models`（字段）
+
+```cpp
+Collections::List<SpiceModel> Models
+```
+
+模型定义列表。
+
+#### `SpiceNetlistDocument::Subckts`（字段）
+
+```cpp
+Collections::List<SpiceSubckt> Subckts
+```
+
+子电路列表。
+
+#### `SpiceNetlist`（类型）
+
+```cpp
+class SpiceNetlist final {
+```
+
+SPICE 网表编解码器。
+
+#### `SpiceNetlist::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, SpiceNetlistDocument& output, String* error = nullptr)
+```
+
+解析 SPICE 网表文本；失败时不修改 output。
+
+#### `SpiceNetlist::Write`（方法）
+
+```cpp
+static String Write(const SpiceNetlistDocument& document)
+```
+
+写出 SPICE 网表文本；非法文档返回空串。
+
 ## ASL/Formats/SqliteHeader.h
 
 #### `SqliteHeader`（类型）

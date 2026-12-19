@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### SPICE 电路网表
+- 新增 ASL/Formats/SpiceNetlist.h：标题、元件行、.model/.subckt/.ends 指令、注释与写出往返；
+  续行/缺标题/非法元件/unmatched .ends 报错且不修改输出（Round763，20 checks）。
+
 ### OpenStreetMap XML
 - 新增 ASL/Formats/OsmXml.h：node/way/relation、tag/nd/member、属性实体反转义与写出往返；
   未闭合标签/缺 id/非法坐标报错且不修改输出（Round762，22 checks）。

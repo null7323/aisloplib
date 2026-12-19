@@ -1306,6 +1306,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Shapefile.h"
         # 第 762 批（OpenStreetMap XML）
         "ASL/Formats/OsmXml.h"
+        # 第 763 批（SPICE 电路网表）
+        "ASL/Formats/SpiceNetlist.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
