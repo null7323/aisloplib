@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 31 |
-| 类型 / 别名 | 99 |
-| 方法 / 函数 | 528 |
-| 字段 | 150 |
+| 头文件 | 32 |
+| 类型 / 别名 | 101 |
+| 方法 / 函数 | 533 |
+| 字段 | 152 |
 | 枚举值 | 148 |
-| 符号总数 | 925 |
-| 已文档化 | 925 |
+| 符号总数 | 934 |
+| 已文档化 | 934 |
 
 ## 头文件
 
@@ -41,6 +41,7 @@
 - `ASL/Scripting/ScriptModuleCache.h`
 - `ASL/Scripting/ScriptRepl.h`
 - `ASL/Scripting/ScriptSourceMap.h`
+- `ASL/Scripting/ScriptTemplate.h`
 - `ASL/Scripting/ScriptValue.h`
 - `ASL/Scripting/Scripting.h`
 - `ASL/Scripting/TypedScript.h`
@@ -5916,6 +5917,93 @@ String Format(Int32 line, Int32 column, StringView message, SizeType context = 4
 - 参数 `message`：诊断消息。
 - 参数 `context`：列两侧保留的最大字符数。
 - 返回：多行诊断文本（不含末尾换行）。
+## ASL/Scripting/ScriptTemplate.h
+
+#### `ScriptTemplate`（类型）
+
+```cpp
+class ScriptTemplate final {
+```
+
+脚本模板渲染器。
+
+#### `ScriptTemplate::Options`（类型）
+
+```cpp
+struct Options final {
+```
+
+模板渲染选项。
+
+#### `ScriptTemplate::Options::String`（方法）
+
+```cpp
+String Open = String("${")
+```
+
+表达式起始定界符。
+
+#### `ScriptTemplate::Options::String`（方法）
+
+```cpp
+String Close = String("}")
+```
+
+表达式结束定界符。
+
+#### `ScriptTemplate::Options::EscapeHtml`（字段）
+
+```cpp
+bool EscapeHtml = false
+```
+
+是否对表达式结果做 HTML 转义。
+
+#### `ScriptTemplate::Options::Strict`（字段）
+
+```cpp
+bool Strict = false
+```
+
+严格模式：表达式求值为 undefined 时视为错误。
+
+#### `ScriptTemplate::Render`（方法）
+
+```cpp
+static bool Render(ScriptEngine& engine, StringView templateText, const Options& options, String& output, String& error)
+```
+
+按选项渲染模板。
+
+- 参数 `engine`：用于求值表达式的脚本引擎（通常已预设全局变量）。
+- 参数 `templateText`：模板文本。
+- 参数 `options`：渲染选项。
+- 参数 `output`：输出：成功时写入渲染结果；失败时保持不变。
+- 参数 `error`：输出：失败原因；成功时清空。
+- 返回：渲染成功返回 true。
+#### `ScriptTemplate::Render`（方法）
+
+```cpp
+static bool Render(ScriptEngine& engine, StringView templateText, String& output, String& error)
+```
+
+以默认选项（`${...}`、不转义、非严格）渲染模板。
+
+- 参数 `engine`：脚本引擎。
+- 参数 `templateText`：模板文本。
+- 参数 `output`：输出：渲染结果；失败时保持不变。
+- 参数 `error`：输出：失败原因。
+- 返回：渲染成功返回 true。
+#### `ScriptTemplate::EscapeHtml`（方法）
+
+```cpp
+static String EscapeHtml(StringView text)
+```
+
+HTML 实体转义：& < > &quot; &#39;。
+
+- 参数 `text`：原始文本。
+- 返回：转义后文本。
 ## ASL/Scripting/ScriptValue.h
 
 #### `ScriptType`（类型）

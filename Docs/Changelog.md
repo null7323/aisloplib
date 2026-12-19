@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本模板渲染
+- 新增 ASL/Scripting/ScriptTemplate.h：可配置定界符的表达式插值、HTML 转义、严格模式与原子错误语义。
+
 ### 脚本模块编译缓存
 - 新增 ASL/Scripting/ScriptModuleCache.h：源码+语言键的 LRU 编译缓存、失败编译缓存、命中/淘汰统计与稳定键哈希。
 
