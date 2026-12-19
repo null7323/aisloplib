@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 寄存器 VM 程序分析与窥孔优化
+- 新增 ASL/Scripting/RegisterOptimizer.h：寄存器/跳转校验、可达性与基本块分析、Nop/自拷贝/跳转下一条删除、跳转链穿透与格式输出。
+
 ### 脚本值文本格式化
 - 新增 ASL/Scripting/ScriptValueFormatter.h：缩进/紧凑输出、对象键排序、深度上限、循环引用标记与函数占位。
 

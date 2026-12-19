@@ -1338,6 +1338,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/BytecodeDiff.h"
         # 第 778 批（脚本值文本格式化）
         "ASL/Scripting/ScriptValueFormatter.h"
+        # 第 779 批（寄存器 VM 程序分析与窥孔优化）
+        "ASL/Scripting/RegisterOptimizer.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

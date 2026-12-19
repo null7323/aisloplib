@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 37 |
-| 类型 / 别名 | 119 |
-| 方法 / 函数 | 559 |
-| 字段 | 219 |
+| 头文件 | 38 |
+| 类型 / 别名 | 122 |
+| 方法 / 函数 | 563 |
+| 字段 | 233 |
 | 枚举值 | 148 |
-| 符号总数 | 1045 |
-| 已文档化 | 1045 |
+| 符号总数 | 1066 |
+| 已文档化 | 1066 |
 
 ## 头文件
 
@@ -36,6 +36,7 @@
 - `ASL/Scripting/Promise.h`
 - `ASL/Scripting/RegisterAllocator.h`
 - `ASL/Scripting/RegisterMachine.h`
+- `ASL/Scripting/RegisterOptimizer.h`
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptAssert.h`
 - `ASL/Scripting/ScriptBatchRunner.h`
@@ -4867,6 +4868,184 @@ static bool TryParseOpcode(StringView text, RegisterOpcode& op)
 - 参数 `text`：名称（大小写不敏感）。
 - 参数 `op`：输出操作码。
 - 返回：成功返回 true。
+## ASL/Scripting/RegisterOptimizer.h
+
+#### `RegisterOptimizer`（类型）
+
+```cpp
+class RegisterOptimizer final {
+```
+
+寄存器程序分析与窥孔优化工具。
+
+#### `RegisterOptimizer::Stats`（类型）
+
+```cpp
+struct Stats final {
+```
+
+优化前后的变换计数。
+
+#### `RegisterOptimizer::Stats::RemovedNops`（字段）
+
+```cpp
+SizeType RemovedNops
+```
+
+删除的 Nop 条数。
+
+#### `RegisterOptimizer::Stats::RemovedMoves`（字段）
+
+```cpp
+SizeType RemovedMoves
+```
+
+删除的自拷贝 Move 条数。
+
+#### `RegisterOptimizer::Stats::RemovedJumps`（字段）
+
+```cpp
+SizeType RemovedJumps
+```
+
+删除的跳转到下一条指令的跳转条数。
+
+#### `RegisterOptimizer::Stats::ThreadedJumps`（字段）
+
+```cpp
+SizeType ThreadedJumps
+```
+
+发生目标重定向的 Jump 条数。
+
+#### `RegisterOptimizer::Stats::Passes`（字段）
+
+```cpp
+SizeType Passes
+```
+
+执行的不动点迭代轮数（至少 1）。
+
+#### `RegisterOptimizer::Stats::Unchanged`（方法）
+
+```cpp
+bool Unchanged() const noexcept
+```
+
+是否没有发生任何变换。
+
+- 返回：全部删除与穿透计数为 0 时返回 true。
+#### `RegisterOptimizer::Analysis`（类型）
+
+```cpp
+struct Analysis final {
+```
+
+寄存器程序静态分析结果。
+
+#### `RegisterOptimizer::Analysis::Valid`（字段）
+
+```cpp
+bool Valid = true
+```
+
+程序是否通过合法性校验。
+
+#### `RegisterOptimizer::Analysis::Errors`（字段）
+
+```cpp
+Collections::List<String> Errors
+```
+
+非法项错误消息。
+
+#### `RegisterOptimizer::Analysis::Warnings`（字段）
+
+```cpp
+Collections::List<String> Warnings
+```
+
+非致命提示（空程序、不可达指令等）。
+
+#### `RegisterOptimizer::Analysis::InstructionCount`（字段）
+
+```cpp
+SizeType InstructionCount
+```
+
+指令总数。
+
+#### `RegisterOptimizer::Analysis::ReachableCount`（字段）
+
+```cpp
+SizeType ReachableCount
+```
+
+从入口可达的指令数。
+
+#### `RegisterOptimizer::Analysis::UnreachableCount`（字段）
+
+```cpp
+SizeType UnreachableCount
+```
+
+不可达指令数。
+
+#### `RegisterOptimizer::Analysis::JumpCount`（字段）
+
+```cpp
+SizeType JumpCount
+```
+
+跳转类指令数（含条件跳转）。
+
+#### `RegisterOptimizer::Analysis::BasicBlockCount`（字段）
+
+```cpp
+SizeType BasicBlockCount
+```
+
+基本块数量。
+
+#### `RegisterOptimizer::Analysis::MaxRegister`（字段）
+
+```cpp
+SizeType MaxRegister
+```
+
+使用到的最大寄存器编号；未使用任何寄存器时为 0。
+
+#### `RegisterOptimizer::Analyze`（方法）
+
+```cpp
+static Analysis Analyze( const Collections::List<RegisterInstruction>& code)
+```
+
+静态分析寄存器程序。
+
+- 参数 `code`：指令序列。
+- 返回：分析结果。
+#### `RegisterOptimizer::Optimize`（方法）
+
+```cpp
+static Stats Optimize(Collections::List<RegisterInstruction>& code)
+```
+
+对寄存器程序执行语义保持的窥孔优化。
+
+- 参数 `code`：输入输出：指令序列，原地更新。
+- 返回：变换统计。
+#### `RegisterOptimizer::Format`（方法）
+
+```cpp
+static String Format( const Collections::List<RegisterInstruction>& code, bool addresses)
+```
+
+格式化指令序列为汇编文本。
+
+- 参数 `code`：指令序列。
+- 参数 `addresses`：是否在每行前输出 "序号: "。
+- 返回：每行一条指令的文本（末尾换行）。
 ## ASL/Scripting/SchemeInterpreter.h
 
 #### `SchemeKind`（类型）
