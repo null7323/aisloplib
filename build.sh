@@ -1466,6 +1466,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Compression/LzssFast.h"
         # 第 848 批（增量 ZigZag varint 序列）
         "ASL/Compression/DeltaVarintFast.h"
+        # 第 849 批（LSB 优先位流读写器）
+        "ASL/Compression/BitStreamFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

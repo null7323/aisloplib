@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### LSB 优先位流读写器
+- 新增 ASL/Compression/BitStreamFast.h：BitWriterFast 64 位位累加器批量写/对齐/取字节、BitReaderFast 位窗口读取/剩余位数/越界不推进；已知位序与随机混合位宽对拍（Round849，3663 checks）。
+
 ### 增量 ZigZag varint 序列
 - 新增 ASL/Compression/DeltaVarintFast.h：首值+相邻差值 ZigZag LEB128 编码、增量 Append、严格解码失败保持输出；随机/极值/压缩收益对拍（Round848，约 300 checks）。
 

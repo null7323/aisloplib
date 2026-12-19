@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 29 |
-| 类型 / 别名 | 56 |
-| 方法 / 函数 | 261 |
+| 头文件 | 31 |
+| 类型 / 别名 | 59 |
+| 方法 / 函数 | 275 |
 | 字段 | 56 |
 | 枚举值 | 10 |
-| 符号总数 | 383 |
-| 已文档化 | 383 |
+| 符号总数 | 400 |
+| 已文档化 | 400 |
 
 ## 头文件
 
+- `ASL/Compression/BitStreamFast.h`
 - `ASL/Compression/Bwt.h`
 - `ASL/Compression/BwtStream.h`
 - `ASL/Compression/Compression.h`
@@ -34,6 +35,7 @@
 - `ASL/Compression/Lzss.h`
 - `ASL/Compression/LzssFast.h`
 - `ASL/Compression/LzwCompression.h`
+- `ASL/Compression/MtfFast.h`
 - `ASL/Compression/PackBitsFast.h`
 - `ASL/Compression/RangeCoder.h`
 - `ASL/Compression/RansCoder.h`
@@ -44,6 +46,123 @@
 - `ASL/Compression/StreamVByte.h`
 - `ASL/Compression/VarintG8iu.h`
 
+## ASL/Compression/BitStreamFast.h
+
+#### `BitWriterFast`（类型）
+
+```cpp
+class BitWriterFast final {
+```
+
+LSB 优先的位写入器（写入到内部字节缓冲）。
+
+#### `BitWriterFast::BitWriterFast`（方法）
+
+```cpp
+BitWriterFast() noexcept
+```
+
+构造空写入器。
+
+#### `BitWriterFast::PutBits`（方法）
+
+```cpp
+bool PutBits(UInt32 value, UInt32 bits)
+```
+
+写入低位对齐的若干位（低 位有效）。
+
+- 参数 `value`：待写入值。
+- 参数 `bits`：位宽，范围 1..32。
+- 返回：成功返回 true；位宽非法返回 false 且状态不变。
+#### `BitWriterFast::AlignToByte`（方法）
+
+```cpp
+void AlignToByte()
+```
+
+填充 0 位直到当前字节边界。
+
+#### `BitWriterFast::BitCount`（方法）
+
+```cpp
+SizeType BitCount() const noexcept
+```
+
+已写入的总位数（含尚未刷出的位）。
+
+- 返回：位数。
+#### `BitWriterFast::TakeBytes`（方法）
+
+```cpp
+String TakeBytes()
+```
+
+刷新尾部不足一字节的位并返回字节缓冲（消费内部缓冲）。
+
+- 返回：完整位流字节。
+#### `BitWriterFast::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+丢弃全部未完成位与字节，回到空状态。
+
+#### `BitReaderFast`（类型）
+
+```cpp
+class BitReaderFast final {
+```
+
+LSB 优先的位读取器（从给定字节流按位读取）。
+
+#### `BitReaderFast::BitReaderFast`（方法）
+
+```cpp
+explicit BitReaderFast(StringView source) noexcept : source_(source)
+```
+
+构造读取器并绑定字节视图。
+
+- 参数 `source`：位流字节。
+#### `BitReaderFast::ReadBits`（方法）
+
+```cpp
+bool ReadBits(UInt32 bits, UInt32& value) noexcept
+```
+
+读取若干位（LSB 优先组合）。
+
+- 参数 `bits`：位宽，范围 1..32。
+- 参数 `value`：成功时写入低位对齐的值；失败保持不变。
+- 返回：剩余位数足够返回 true；否则不推进位置返回 false。
+#### `BitReaderFast::AlignToByte`（方法）
+
+```cpp
+void AlignToByte() noexcept
+```
+
+跳过到下一个字节边界。
+
+#### `BitReaderFast::BitsRemaining`（方法）
+
+```cpp
+SizeType BitsRemaining() const noexcept
+```
+
+剩余可读位数。
+
+- 返回：总位数 - 当前位偏移。
+#### `BitReaderFast::BitPosition`（方法）
+
+```cpp
+SizeType BitPosition() const noexcept
+```
+
+当前位偏移（自流起点）。
+
+- 返回：已消费位数。
 ## ASL/Compression/Bwt.h
 
 #### `Bwt`（类型）
@@ -2883,6 +3002,44 @@ static std::vector<UInt8> Decode(const std::vector<UInt32>& codes)
 
 - 参数 `codes`：码序列。
 - 返回：原始字节序列；非法流返回空。
+## ASL/Compression/MtfFast.h
+
+#### `MtfFast`（类型）
+
+```cpp
+class MtfFast final {
+```
+
+字节 Move-To-Front 编解码器。
+
+#### `MtfFast::MtfFast`（方法）
+
+```cpp
+MtfFast()
+```
+
+静态类，禁止实例化。
+
+#### `MtfFast::Encode`（方法）
+
+```cpp
+static String Encode(StringView input)
+```
+
+执行 Move-To-Front 变换。
+
+- 参数 `input`：原始字节流。
+- 返回：索引字节流（长度与输入相同）。
+#### `MtfFast::Decode`（方法）
+
+```cpp
+static String Decode(StringView input)
+```
+
+逆 Move-To-Front 变换，还原原始字节流。
+
+- 参数 `input`：索引字节流（每字节作为 0..255 索引）。
+- 返回：还原字节流（长度相同）。
 ## ASL/Compression/PackBitsFast.h
 
 #### `PackBitsFast`（类型）

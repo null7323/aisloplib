@@ -1475,3 +1475,6 @@
 
 // ---- 第 848 批：增量 ZigZag varint 序列 ----
 #include "Compression/DeltaVarintFast.h"
+
+// ---- 第 849 批：LSB 优先位流读写器 ----
+#include "Compression/BitStreamFast.h"
