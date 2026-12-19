@@ -176,3 +176,4 @@
 #include "RiffChunk.h"
 #include "SemverRange.h"
 #include "WavAudio.h"
+#include "IcoFile.h"

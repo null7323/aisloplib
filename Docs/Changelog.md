@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### ICO / CUR 图标容器
+- 新增 ASL/Formats/IcoFile.h：ICONDIR 头、16 字节目录项、ICO/CUR 类型与多图像负载往返；
+  头/负载越界报错且不修改输出（Round740，20 checks）。
+
 ### RIFF WAVE 音频
 - 新增 ASL/Formats/WavAudio.h：RIFF/WAVE、fmt/data 块、PCM 参数与字节对齐校验、写出往返；
   非法头/缺块/格式错误报错且不修改输出（Round739，14 checks）。

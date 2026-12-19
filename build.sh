@@ -1260,6 +1260,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/SemverRange.h"
         # 第 739 批（RIFF WAVE 音频）
         "ASL/Formats/WavAudio.h"
+        # 第 740 批（ICO / CUR 图标容器）
+        "ASL/Formats/IcoFile.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
