@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="json-数字严格解析与整数格式化">JSON 数字严格解析与整数格式化</h3>
+<ul><li>新增 ASL/Serialization/JsonNumberFast.h：手工 JSON 数字文法校验与尾数/指数计算、严格 ParseInt64、AppendInt64 栈逆序取位；与 JsonValue/strtod 对拍（Round863，约 500 checks）。</li></ul>
 <h3 id="预编译动态值路径">预编译动态值路径</h3>
 <ul><li>新增 ASL/Dynamic/DynamicPathFast.h：路径预编译为键/下标段、零字符串分配 TryGet、语法错误定位；与 DynamicCoercion::FindPath 在嵌套对象/数组/缺失/越界/语法错误上对拍（Round862，约 80 checks）。</li></ul>
 <h3 id="缩进感知代码写出器">缩进感知代码写出器</h3>

@@ -1517,3 +1517,6 @@
 
 // ---- 第 862 批：预编译动态值路径 ----
 #include "Dynamic/DynamicPathFast.h"
+
+// ---- 第 863 批：JSON 数字严格解析与整数格式化 ----
+#include "Serialization/JsonNumberFast.h"

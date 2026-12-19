@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 16 |
-| 类型 / 别名 | 56 |
-| 方法 / 函数 | 427 |
+| 头文件 | 17 |
+| 类型 / 别名 | 57 |
+| 方法 / 函数 | 432 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 571 |
-| 已文档化 | 571 |
+| 符号总数 | 577 |
+| 已文档化 | 577 |
 
 ## 头文件
 
 - `ASL/Serialization/Json.h`
 - `ASL/Serialization/JsonConverter.h`
 - `ASL/Serialization/JsonDocument.h`
+- `ASL/Serialization/JsonNumberFast.h`
 - `ASL/Serialization/JsonPatch.h`
 - `ASL/Serialization/JsonPathLite.h`
 - `ASL/Serialization/JsonScan.h`
@@ -2129,6 +2130,66 @@ static T Deserialize(const String& text, const JsonSerializerOptions& options = 
 
 便捷版本：失败返回默认构造的 T
 
+## ASL/Serialization/JsonNumberFast.h
+
+#### `JsonNumberFast`（类型）
+
+```cpp
+class JsonNumberFast final {
+```
+
+JSON 数字解析与整数格式化快速路径。
+
+#### `JsonNumberFast::JsonNumberFast`（方法）
+
+```cpp
+JsonNumberFast()
+```
+
+静态类，禁止实例化。
+
+#### `JsonNumberFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, double& value) noexcept
+```
+
+按 JSON 数字文法解析为 double。
+
+- 参数 `text`：候选数字文本（整串必须完全匹配）。
+- 参数 `value`：成功时写入结果；失败保持不变。
+- 返回：文法合法且未上溢返回 true；非法、空白、前导零或上溢返回 false。
+#### `JsonNumberFast::ParseInt64`（方法）
+
+```cpp
+static bool ParseInt64(StringView text, Int64& value) noexcept
+```
+
+按 JSON 整数文法解析为 64 位有符号整数（不接受小数点与指数）。
+
+- 参数 `text`：候选整数文本。
+- 参数 `value`：成功时写入结果；失败保持不变。
+- 返回：合法且未溢出返回 true。
+#### `JsonNumberFast::AppendInt64`（方法）
+
+```cpp
+static void AppendInt64(Int64 value, String& output)
+```
+
+把十进制整数追加到目标字符串（无区域设置、无格式化开销）。
+
+- 参数 `value`：有符号整数。
+- 参数 `output`：追加目标。
+#### `JsonNumberFast::FormatInt64`（方法）
+
+```cpp
+static String FormatInt64(Int64 value)
+```
+
+格式化为独立十进制字符串。
+
+- 参数 `value`：有符号整数。
+- 返回：十进制文本。
 ## ASL/Serialization/JsonPatch.h
 
 #### `JsonPatchOperation`（类型）

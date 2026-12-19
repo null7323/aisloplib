@@ -1494,6 +1494,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/IndentWriterFast.h"
         # 第 862 批（预编译动态值路径）
         "ASL/Dynamic/DynamicPathFast.h"
+        # 第 863 批（JSON 数字严格解析与整数格式化）
+        "ASL/Serialization/JsonNumberFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

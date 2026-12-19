@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### JSON 数字严格解析与整数格式化
+- 新增 ASL/Serialization/JsonNumberFast.h：手工 JSON 数字文法校验与尾数/指数计算、严格 ParseInt64、AppendInt64 栈逆序取位；与 JsonValue/strtod 对拍（Round863，约 500 checks）。
+
 ### 预编译动态值路径
 - 新增 ASL/Dynamic/DynamicPathFast.h：路径预编译为键/下标段、零字符串分配 TryGet、语法错误定位；与 DynamicCoercion::FindPath 在嵌套对象/数组/缺失/越界/语法错误上对拍（Round862，约 80 checks）。
 
