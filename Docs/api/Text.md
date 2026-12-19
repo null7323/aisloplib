@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 86 |
-| 类型 / 别名 | 185 |
-| 方法 / 函数 | 810 |
+| 头文件 | 87 |
+| 类型 / 别名 | 186 |
+| 方法 / 函数 | 814 |
 | 字段 | 203 |
 | 枚举值 | 111 |
-| 符号总数 | 1309 |
-| 已文档化 | 1309 |
+| 符号总数 | 1314 |
+| 已文档化 | 1314 |
 
 ## 头文件
 
@@ -84,6 +84,7 @@
 - `ASL/Text/Utf8Scan.h`
 - `ASL/Text/Utf8ValidateFast.h`
 - `ASL/Text/WhitespaceSplitFast.h`
+- `ASL/Text/WordWrapFast.h`
 - `ASL/Text/Encodings/WebEncoders.h`
 - `Extension/Text/AhoCorasick.h`
 - `Extension/Text/CaseConverter.h`
@@ -10086,6 +10087,60 @@ static bool EqualsTokens(StringView left, StringView right) noexcept
 - 参数 `left`：左文本。
 - 参数 `right`：右文本。
 - 返回：token 数量与内容逐项一致返回 true。
+## ASL/Text/WordWrapFast.h
+
+#### `WordWrapFast`（类型）
+
+```cpp
+class WordWrapFast final {
+```
+
+按目标列宽的贪心单词换行工具。
+
+#### `WordWrapFast::WordWrapFast`（方法）
+
+```cpp
+WordWrapFast()
+```
+
+静态类，禁止实例化。
+
+#### `WordWrapFast::WrapInto`（方法）
+
+```cpp
+static void WrapInto(StringView text, SizeType width, String& output, bool breakLongWords = false)
+```
+
+把文本按列宽折行并追加到输出。
+
+- 参数 `text`：输入文本；换行符按硬断行处理。
+- 参数 `width`：每行最大列数；0 表示只保留硬断行。
+- 参数 `output`：追加目标。
+- 参数 `breakLongWords`：为 true 时超长单词在列宽处直接切断。
+#### `WordWrapFast::Wrap`（方法）
+
+```cpp
+static String Wrap(StringView text, SizeType width, bool breakLongWords = false)
+```
+
+折行文本并返回新字符串。
+
+- 参数 `text`：输入文本。
+- 参数 `width`：每行最大列数；0 表示只保留硬断行。
+- 参数 `breakLongWords`：是否硬切超长单词。
+- 返回：折行结果。
+#### `WordWrapFast::LineCount`（方法）
+
+```cpp
+static SizeType LineCount(StringView text, SizeType width, bool breakLongWords = false)
+```
+
+统计按指定宽度折行后的逻辑行数。
+
+- 参数 `text`：输入文本。
+- 参数 `width`：每行最大列数；0 表示只按硬断行计。
+- 参数 `breakLongWords`：是否硬切超长单词。
+- 返回：行数；空文本返回 1。
 ## ASL/Text/Encodings/WebEncoders.h
 
 #### `TextEncoderSettings`（类型）

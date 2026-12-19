@@ -1412,3 +1412,6 @@
 
 // ---- 第 827 批：十六进制查表编解码 ----
 #include "Text/HexFast.h"
+
+// ---- 第 828 批：贪心单词换行快速路径 ----
+#include "Text/WordWrapFast.h"
