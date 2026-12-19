@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 11 |
-| 类型 / 别名 | 79 |
-| 方法 / 函数 | 607 |
+| 头文件 | 12 |
+| 类型 / 别名 | 80 |
+| 方法 / 函数 | 612 |
 | 字段 | 53 |
 | 枚举值 | 78 |
-| 符号总数 | 817 |
-| 已文档化 | 817 |
+| 符号总数 | 823 |
+| 已文档化 | 823 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
+- `ASL/Data/DecimalFormatFast.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
 - `ASL/Data/SqlParser.h`
@@ -4045,6 +4046,68 @@ bool operator>=(const DataValue& other) const
 
 - 参数 `other`：输入参数 `other`。
 - 返回：操作结果。
+## ASL/Data/DecimalFormatFast.h
+
+#### `DecimalFormatFast`（类型）
+
+```cpp
+class DecimalFormatFast final {
+```
+
+整数千分位分组格式化工具。
+
+#### `DecimalFormatFast::DecimalFormatFast`（方法）
+
+```cpp
+DecimalFormatFast()
+```
+
+静态类，禁止实例化。
+
+#### `DecimalFormatFast::AppendUnsigned`（方法）
+
+```cpp
+static void AppendUnsigned(UInt64 value, char separator, String& output)
+```
+
+把无符号整数分组追加到目标字符串。
+
+- 参数 `value`：非负整数。
+- 参数 `separator`：千分位分隔符；0 表示不插入分隔符。
+- 参数 `output`：追加目标。
+#### `DecimalFormatFast::AppendSigned`（方法）
+
+```cpp
+static void AppendSigned(Int64 value, char separator, String& output)
+```
+
+把有符号整数分组追加到目标字符串。
+
+- 参数 `value`：有符号整数。
+- 参数 `separator`：千分位分隔符；0 表示不插入分隔符。
+- 参数 `output`：追加目标。
+#### `DecimalFormatFast::FormatUnsigned`（方法）
+
+```cpp
+static String FormatUnsigned(UInt64 value, char separator = ',')
+```
+
+格式化无符号整数为分组字符串。
+
+- 参数 `value`：非负整数。
+- 参数 `separator`：千分位分隔符。
+- 返回：分组后的十进制文本。
+#### `DecimalFormatFast::Format`（方法）
+
+```cpp
+static String Format(Int64 value, char separator = ',')
+```
+
+格式化有符号整数为分组字符串。
+
+- 参数 `value`：有符号整数。
+- 参数 `separator`：千分位分隔符。
+- 返回：分组后的十进制文本。
 ## ASL/Data/PropertyGraph.h
 
 #### `PropertyGraph`（类型）

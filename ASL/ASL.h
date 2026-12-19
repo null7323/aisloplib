@@ -1505,3 +1505,6 @@
 
 // ---- 第 858 批：RFC 4180 CSV 字段转义快速路径 ----
 #include "Data/CsvEscapeFast.h"
+
+// ---- 第 859 批：整数千分位分组快速路径 ----
+#include "Data/DecimalFormatFast.h"

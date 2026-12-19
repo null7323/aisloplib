@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 整数千分位分组快速路径
+- 新增 ASL/Data/DecimalFormatFast.h：栈上逆序取位、首组长度计算与一次预留写分组；含负数/INT64_MIN/u64 上限与自定义分隔符，与朴素分组随机对拍（Round859，约 800 checks）。
+
 ### RFC 4180 CSV 字段转义快速路径
 - 新增 ASL/Data/CsvEscapeFast.h：NeedsQuotes 单遍判定、AppendField 引号翻倍批量写、AppendRow 自定义分隔/引号/行尾；与朴素转义对拍（Round858，约 90 checks）。
 
