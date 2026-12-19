@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 14 |
-| 类型 / 别名 | 90 |
-| 方法 / 函数 | 415 |
+| 头文件 | 15 |
+| 类型 / 别名 | 91 |
+| 方法 / 函数 | 425 |
 | 字段 | 106 |
 | 枚举值 | 0 |
-| 符号总数 | 611 |
-| 已文档化 | 611 |
+| 符号总数 | 622 |
+| 已文档化 | 622 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Memory/AlignedBuffer.h`
 - `ASL/Memory/AllocationDiagnostics.h`
 - `ASL/Memory/Allocator.h`
+- `ASL/Memory/ArenaFast.h`
 - `ASL/Memory/BitCast.h`
 - `ASL/Memory/BuddyAllocator.h`
 - `ASL/Memory/ConcurrentAllocators.h`
@@ -2244,6 +2245,110 @@ void Reset(SizeType count = 0)
 
 - 参数 `count`：元素个数。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Memory/ArenaFast.h
+
+#### `ArenaFast`（类型）
+
+```cpp
+class ArenaFast final {
+```
+
+绑定外部缓冲的线性（bump）竞技场分配器。
+
+#### `ArenaFast::ArenaFast`（方法）
+
+```cpp
+ArenaFast() noexcept
+```
+
+构造未绑定存储的分配器。
+
+#### `ArenaFast::Bind`（方法）
+
+```cpp
+bool Bind(void* buffer, SizeType size) noexcept
+```
+
+绑定外部缓冲并重置偏移。
+
+- 参数 `buffer`：可写连续内存起始地址。
+- 参数 `size`：缓冲字节数。
+- 返回：参数合法并绑定成功返回 true；空指针或零大小返回 false。
+#### `ArenaFast::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+重置分配偏移到缓冲区起点（不释放或清零内存）。
+
+#### `ArenaFast::Mark`（方法）
+
+```cpp
+SizeType Mark() const noexcept
+```
+
+返回当前分配标记，供 Rewind 回退。
+
+- 返回：已使用的字节数。
+#### `ArenaFast::Rewind`（方法）
+
+```cpp
+void Rewind(SizeType mark) noexcept
+```
+
+回退到先前保存的标记。
+
+- 参数 `mark`：Mark 返回值；大于当前偏移时忽略。
+#### `ArenaFast::Used`（方法）
+
+```cpp
+SizeType Used() const noexcept
+```
+
+已分配字节数（含对齐填充）。
+
+- 返回：当前偏移。
+#### `ArenaFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+绑定缓冲的总容量。
+
+- 返回：容量字节数；未绑定为 0。
+#### `ArenaFast::Remaining`（方法）
+
+```cpp
+SizeType Remaining() const noexcept
+```
+
+剩余可用字节数。
+
+- 返回：Capacity() - Used()。
+#### `ArenaFast::Allocate`（方法）
+
+```cpp
+void* Allocate(SizeType bytes, SizeType alignment = alignof(std::max_align_t)) noexcept
+```
+
+按指定对齐分配一块内存。
+
+- 参数 `bytes`：请求字节数。
+- 参数 `alignment`：对齐字节数，必须为 2 的幂。
+- 返回：对齐后的可写指针；未绑定、对齐非法或空间不足返回 nullptr（偏移不变）。
+#### `ArenaFast::AllocateArray`（方法）
+
+```cpp
+T* AllocateArray(SizeType count) noexcept
+```
+
+按类型对齐分配一个对象数组（不调用构造函数）。
+
+- 参数 `count`：元素个数。
+- 类型参数 `T`：元素类型。
+- 返回：数组首指针；空间不足或溢出返回 nullptr。
 ## ASL/Memory/BitCast.h
 
 #### `BitCast`（类型）

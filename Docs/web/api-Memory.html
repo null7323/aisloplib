@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--memory">ASL API 参考 · Memory</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>14</td></tr>
-<tr><td>类型 / 别名</td><td>90</td></tr>
-<tr><td>方法 / 函数</td><td>415</td></tr>
+<tr><td>头文件</td><td>15</td></tr>
+<tr><td>类型 / 别名</td><td>91</td></tr>
+<tr><td>方法 / 函数</td><td>425</td></tr>
 <tr><td>字段</td><td>106</td></tr>
 <tr><td>枚举值</td><td>0</td></tr>
-<tr><td>符号总数</td><td>611</td></tr>
-<tr><td>已文档化</td><td>611</td></tr>
+<tr><td>符号总数</td><td>622</td></tr>
+<tr><td>已文档化</td><td>622</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Memory/AddressRange.h</code></li><li><code>ASL/Memory/AlignedBuffer.h</code></li><li><code>ASL/Memory/AllocationDiagnostics.h</code></li><li><code>ASL/Memory/Allocator.h</code></li><li><code>ASL/Memory/BitCast.h</code></li><li><code>ASL/Memory/BuddyAllocator.h</code></li><li><code>ASL/Memory/ConcurrentAllocators.h</code></li><li><code>ASL/Memory/IntrusivePtr.h</code></li><li><code>ASL/Memory/Memory.h</code></li><li><code>ASL/Memory/MemoryView.h</code></li><li><code>ASL/Memory/Pointer.h</code></li><li><code>ASL/Memory/RawMemory.h</code></li><li><code>ASL/Memory/SlabPool.h</code></li><li><code>ASL/Memory/SmallBuffer.h</code></li></ul>
+<ul><li><code>ASL/Memory/AddressRange.h</code></li><li><code>ASL/Memory/AlignedBuffer.h</code></li><li><code>ASL/Memory/AllocationDiagnostics.h</code></li><li><code>ASL/Memory/Allocator.h</code></li><li><code>ASL/Memory/ArenaFast.h</code></li><li><code>ASL/Memory/BitCast.h</code></li><li><code>ASL/Memory/BuddyAllocator.h</code></li><li><code>ASL/Memory/ConcurrentAllocators.h</code></li><li><code>ASL/Memory/IntrusivePtr.h</code></li><li><code>ASL/Memory/Memory.h</code></li><li><code>ASL/Memory/MemoryView.h</code></li><li><code>ASL/Memory/Pointer.h</code></li><li><code>ASL/Memory/RawMemory.h</code></li><li><code>ASL/Memory/SlabPool.h</code></li><li><code>ASL/Memory/SmallBuffer.h</code></li></ul>
 <h2 id="asl-memory-addressrangeh">ASL/Memory/AddressRange.h</h2>
 <h4 id="addressrange类型"><code>AddressRange</code>（类型）</h4>
 <pre><code class="language-cpp">struct AddressRange final {</code></pre>
@@ -981,6 +981,48 @@
 <pre><code class="language-cpp">void Reset(SizeType count = 0)</code></pre>
 <p>释放当前内存；count &gt; 0 时同时申请一块新内存</p>
 <ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-memory-arenafasth">ASL/Memory/ArenaFast.h</h2>
+<h4 id="arenafast类型"><code>ArenaFast</code>（类型）</h4>
+<pre><code class="language-cpp">class ArenaFast final {</code></pre>
+<p>绑定外部缓冲的线性（bump）竞技场分配器。</p>
+<h4 id="arenafastarenafast方法"><code>ArenaFast::ArenaFast</code>（方法）</h4>
+<pre><code class="language-cpp">ArenaFast() noexcept</code></pre>
+<p>构造未绑定存储的分配器。</p>
+<h4 id="arenafastbind方法"><code>ArenaFast::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">bool Bind(void* buffer, SizeType size) noexcept</code></pre>
+<p>绑定外部缓冲并重置偏移。</p>
+<ul><li>参数 <code>buffer</code>：可写连续内存起始地址。</li><li>参数 <code>size</code>：缓冲字节数。</li><li>返回：参数合法并绑定成功返回 true；空指针或零大小返回 false。</li></ul>
+<h4 id="arenafastreset方法"><code>ArenaFast::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>重置分配偏移到缓冲区起点（不释放或清零内存）。</p>
+<h4 id="arenafastmark方法"><code>ArenaFast::Mark</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Mark() const noexcept</code></pre>
+<p>返回当前分配标记，供 Rewind 回退。</p>
+<ul><li>返回：已使用的字节数。</li></ul>
+<h4 id="arenafastrewind方法"><code>ArenaFast::Rewind</code>（方法）</h4>
+<pre><code class="language-cpp">void Rewind(SizeType mark) noexcept</code></pre>
+<p>回退到先前保存的标记。</p>
+<ul><li>参数 <code>mark</code>：Mark 返回值；大于当前偏移时忽略。</li></ul>
+<h4 id="arenafastused方法"><code>ArenaFast::Used</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Used() const noexcept</code></pre>
+<p>已分配字节数（含对齐填充）。</p>
+<ul><li>返回：当前偏移。</li></ul>
+<h4 id="arenafastcapacity方法"><code>ArenaFast::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>绑定缓冲的总容量。</p>
+<ul><li>返回：容量字节数；未绑定为 0。</li></ul>
+<h4 id="arenafastremaining方法"><code>ArenaFast::Remaining</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Remaining() const noexcept</code></pre>
+<p>剩余可用字节数。</p>
+<ul><li>返回：Capacity() - Used()。</li></ul>
+<h4 id="arenafastallocate方法"><code>ArenaFast::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">void* Allocate(SizeType bytes, SizeType alignment = alignof(std::max_align_t)) noexcept</code></pre>
+<p>按指定对齐分配一块内存。</p>
+<ul><li>参数 <code>bytes</code>：请求字节数。</li><li>参数 <code>alignment</code>：对齐字节数，必须为 2 的幂。</li><li>返回：对齐后的可写指针；未绑定、对齐非法或空间不足返回 nullptr（偏移不变）。</li></ul>
+<h4 id="arenafastallocatearray方法"><code>ArenaFast::AllocateArray</code>（方法）</h4>
+<pre><code class="language-cpp">T* AllocateArray(SizeType count) noexcept</code></pre>
+<p>按类型对齐分配一个对象数组（不调用构造函数）。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：数组首指针；空间不足或溢出返回 nullptr。</li></ul>
 <h2 id="asl-memory-bitcasth">ASL/Memory/BitCast.h</h2>
 <h4 id="bitcast类型"><code>BitCast</code>（类型）</h4>
 <pre><code class="language-cpp">class BitCast final {</code></pre>

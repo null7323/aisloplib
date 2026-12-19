@@ -1440,6 +1440,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Collections/BinaryHeapFast.h"
         # 第 835 批（位图置位/清零位检索快速路径）
         "ASL/Collections/BitSetIterFast.h"
+        # 第 836 批（线性竞技场分配器）
+        "ASL/Memory/ArenaFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

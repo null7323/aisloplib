@@ -1436,3 +1436,6 @@
 
 // ---- 第 835 批：位图置位/清零位检索快速路径 ----
 #include "Collections/BitSetIterFast.h"
+
+// ---- 第 836 批：线性竞技场分配器 ----
+#include "Memory/ArenaFast.h"

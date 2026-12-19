@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 线性竞技场分配器
+- 新增 ASL/Memory/ArenaFast.h：外部缓冲绑定、任意 2 的幂对齐 bump 分配、Mark/Rewind/Reset、容量与乘法溢出检查；对齐与边界对拍（Round836，32 checks）。
+
 ### 位图置位/清零位检索快速路径
 - 新增 ASL/Collections/BitSetIterFast.h：整字跳过 + 尾零计数定位 NextSet/NextClear/PrevSet、区间 CountRange 与限量 CollectSet；与 BitArray 逐位对拍（Round835，约 3000 checks）。
 

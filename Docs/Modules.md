@@ -36,7 +36,7 @@ ASL 由 54 个分域目录、60 个 API 模块与 1 543 个 `ASL/` 头文件组�
 | `ASL/MachineLearning` | 29 | 神经网络、聚类、回归与序列化 |
 | `ASL/Mathematics` | 100 | 线性代数、数值分析、统计、信号与优化 |
 | `ASL/Media` | 4 | 音频/视频容器与帧处理 |
-| `ASL/Memory` | 14 | 分配器、智能指针、Arena、对象池与内联小缓冲 |
+| `ASL/Memory` | 15 | 分配器、智能指针、Arena、对象池与内联小缓冲、ArenaFast |
 | `ASL/Microsoft` | 1 | Win32/COM 兼容层 |
 | `ASL/Net` | 81 | HTTP/1.1、HTTP/2、WebSocket、路由/中间件/头扫描/查询串、SSE、JSON-RPC、DNS、SMTP 等 |
 | `ASL/Network` | 10 | 套接字、地址、接口与抓包 |
