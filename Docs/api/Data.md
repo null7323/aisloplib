@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
-| 类型 / 别名 | 78 |
-| 方法 / 函数 | 602 |
+| 头文件 | 11 |
+| 类型 / 别名 | 79 |
+| 方法 / 函数 | 607 |
 | 字段 | 53 |
 | 枚举值 | 78 |
-| 符号总数 | 811 |
-| 已文档化 | 811 |
+| 符号总数 | 817 |
+| 已文档化 | 817 |
 
 ## 头文件
 
 - `ASL/Data/ContentDefinedChunking.h`
+- `ASL/Data/CsvEscapeFast.h`
 - `ASL/Data/CsvScanFast.h`
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
@@ -138,6 +139,74 @@ void Chunk(const UInt8* data, SizeType size, std::vector<ContentDefinedChunk>& c
 - 参数 `data`：输入字节；空指针视为空输入。
 - 参数 `size`：字节数。
 - 参数 `chunks`：输出块列表（覆盖旧内容）。
+## ASL/Data/CsvEscapeFast.h
+
+#### `CsvEscapeFast`（类型）
+
+```cpp
+class CsvEscapeFast final {
+```
+
+CSV 字段与行转义写出工具。
+
+#### `CsvEscapeFast::CsvEscapeFast`（方法）
+
+```cpp
+CsvEscapeFast()
+```
+
+静态类，禁止实例化。
+
+#### `CsvEscapeFast::NeedsQuotes`（方法）
+
+```cpp
+static bool NeedsQuotes(StringView field, char delimiter = ',', char quote = '"') noexcept
+```
+
+判断字段是否必须加引号。
+
+- 参数 `field`：原始字段文本。
+- 参数 `delimiter`：字段分隔符，默认逗号。
+- 参数 `quote`：引号字符，默认双引号。
+- 返回：含分隔符、引号、CR 或 LF 时返回 true。
+#### `CsvEscapeFast::AppendField`（方法）
+
+```cpp
+static void AppendField(StringView field, String& output, char delimiter = ',', char quote = '"')
+```
+
+按 RFC 4180 写出单个字段到目标字符串。
+
+- 参数 `field`：原始字段文本。
+- 参数 `output`：追加目标。
+- 参数 `delimiter`：字段分隔符。
+- 参数 `quote`：引号字符。
+#### `CsvEscapeFast::AppendRow`（方法）
+
+```cpp
+static void AppendRow(const StringView* fields, SizeType count, String& output, char delimiter = ',', char quote = '"', StringView lineEnding = StringView("\r\n"))
+```
+
+写出完整一行 CSV 记录（字段间以分隔符连接，末尾追加 CRLF）。
+
+- 参数 `fields`：字段视图数组。
+- 参数 `count`：字段个数。
+- 参数 `output`：追加目标。
+- 参数 `delimiter`：字段分隔符。
+- 参数 `quote`：引号字符。
+- 参数 `lineEnding`：行尾字节，默认 "\r\n"。
+#### `CsvEscapeFast::Escape`（方法）
+
+```cpp
+static String Escape(StringView field, char delimiter = ',', char quote = '"')
+```
+
+转义单字段为独立字符串。
+
+- 参数 `field`：原始字段。
+- 参数 `delimiter`：分隔符。
+- 参数 `quote`：引号字符。
+- 返回：转义结果。
 ## ASL/Data/CsvScanFast.h
 
 #### `CsvScanFast`（类型）

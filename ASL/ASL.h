@@ -1502,3 +1502,6 @@
 
 // ---- 第 857 批：IPv4 严格解析与格式化 ----
 #include "Net/Ipv4ParseFast.h"
+
+// ---- 第 858 批：RFC 4180 CSV 字段转义快速路径 ----
+#include "Data/CsvEscapeFast.h"

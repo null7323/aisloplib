@@ -1484,6 +1484,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Net/CookieParseFast.h"
         # 第 857 批（IPv4 严格解析与格式化）
         "ASL/Net/Ipv4ParseFast.h"
+        # 第 858 批（RFC 4180 CSV 字段转义快速路径）
+        "ASL/Data/CsvEscapeFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

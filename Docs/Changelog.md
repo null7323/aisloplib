@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### RFC 4180 CSV 字段转义快速路径
+- 新增 ASL/Data/CsvEscapeFast.h：NeedsQuotes 单遍判定、AppendField 引号翻倍批量写、AppendRow 自定义分隔/引号/行尾；与朴素转义对拍（Round858，约 90 checks）。
+
 ### IPv4 严格解析与格式化
 - 新增 ASL/Net/Ipv4ParseFast.h：单遍四段严格解析（拒前导零/空白/越界）、主机序 UInt32 与无 snprintf 格式化、AppendNormalized 失败不改输出；与朴素解析随机对拍（Round857，约 700 checks）。
 
