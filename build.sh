@@ -1468,6 +1468,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Compression/DeltaVarintFast.h"
         # 第 849 批（LSB 优先位流读写器）
         "ASL/Compression/BitStreamFast.h"
+        # 第 850 批（字节 Move-To-Front 变换）
+        "ASL/Compression/MtfFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

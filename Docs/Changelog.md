@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 字节 Move-To-Front 变换
+- 新增 ASL/Compression/MtfFast.h：256 项反向位置表 O(1) 定位编码与顺序表解码；与朴素线性查找参考实现随机对拍（Round850，约 160 checks）。
+
 ### LSB 优先位流读写器
 - 新增 ASL/Compression/BitStreamFast.h：BitWriterFast 64 位位累加器批量写/对齐/取字节、BitReaderFast 位窗口读取/剩余位数/越界不推进；已知位序与随机混合位宽对拍（Round849，3663 checks）。
 

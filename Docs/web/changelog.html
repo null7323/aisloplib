@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="字节-move-to-front-变换">字节 Move-To-Front 变换</h3>
+<ul><li>新增 ASL/Compression/MtfFast.h：256 项反向位置表 O(1) 定位编码与顺序表解码；与朴素线性查找参考实现随机对拍（Round850，约 160 checks）。</li></ul>
 <h3 id="lsb-优先位流读写器">LSB 优先位流读写器</h3>
 <ul><li>新增 ASL/Compression/BitStreamFast.h：BitWriterFast 64 位位累加器批量写/对齐/取字节、BitReaderFast 位窗口读取/剩余位数/越界不推进；已知位序与随机混合位宽对拍（Round849，3663 checks）。</li></ul>
 <h3 id="增量-zigzag-varint-序列">增量 ZigZag varint 序列</h3>
