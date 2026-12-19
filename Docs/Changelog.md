@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### BGP-4 消息
+- 新增 ASL/Formats/BgpMessage.h：16 字节标记与长度、OPEN/UPDATE/NOTIFICATION/KEEPALIVE 与路径属性；
+  标记/长度/版本/属性越界报错且不修改输出（Round757，22 checks）。
+
 ### Diameter 消息
 - 新增 ASL/Formats/DiameterMessage.h：20 字节头、24 位长度/命令码、AVP 与 vendor 标志、4 字节填充；
   版本/长度/AVP 越界错误报错且不修改输出（Round756，18 checks）。

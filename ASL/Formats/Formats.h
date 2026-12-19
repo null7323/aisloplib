@@ -193,3 +193,4 @@
 #include "TftpMessage.h"
 #include "Dhcpv4Message.h"
 #include "DiameterMessage.h"
+#include "BgpMessage.h"

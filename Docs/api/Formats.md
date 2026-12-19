@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 181 |
-| 类型 / 别名 | 586 |
-| 方法 / 函数 | 1076 |
-| 字段 | 1452 |
+| 头文件 | 184 |
+| 类型 / 别名 | 594 |
+| 方法 / 函数 | 1084 |
+| 字段 | 1504 |
 | 枚举值 | 255 |
-| 符号总数 | 3369 |
-| 已文档化 | 3369 |
+| 符号总数 | 3437 |
+| 已文档化 | 3437 |
 
 ## 头文件
 
@@ -33,6 +33,7 @@
 - `ASL/Formats/BdfFont.h`
 - `ASL/Formats/Bed.h`
 - `ASL/Formats/Bencode.h`
+- `ASL/Formats/BgpMessage.h`
 - `ASL/Formats/Bibtex.h`
 - `ASL/Formats/BmpImage.h`
 - `ASL/Formats/Bson.h`
@@ -108,6 +109,7 @@
 - `ASL/Formats/MimeMultipart.h`
 - `ASL/Formats/MqttPacket.h`
 - `ASL/Formats/MtlMaterial.h`
+- `ASL/Formats/NetflowV5.h`
 - `ASL/Formats/Netpbm.h`
 - `ASL/Formats/Netrc.h`
 - `ASL/Formats/Netstring.h`
@@ -163,6 +165,7 @@
 - `ASL/Formats/Syslog.h`
 - `ASL/Formats/SystemdUnit.h`
 - `ASL/Formats/Tar.h`
+- `ASL/Formats/TcpSegment.h`
 - `ASL/Formats/TftpMessage.h`
 - `ASL/Formats/TgaImage.h`
 - `ASL/Formats/ThriftBinary.h`
@@ -2710,6 +2713,168 @@ static bool Decode(StringView text, BencodeValue& value)
 - 参数 `text`：Bencode 文本。
 - 参数 `value`：输出值树。
 - 返回：成功返回 true。
+## ASL/Formats/BgpMessage.h
+
+#### `BgpPathAttribute`（类型）
+
+```cpp
+struct BgpPathAttribute {
+```
+
+BGP 路径属性。
+
+#### `BgpPathAttribute::Flags`（字段）
+
+```cpp
+UInt8 Flags = 0x40
+```
+
+属性标志（0x80=可选，0x40=传递，0x10=扩展长度）。
+
+#### `BgpPathAttribute::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+属性类型（1=ORIGIN，2=AS_PATH，4=MULTI_EXIT_DISC，8=COMMUNITY）。
+
+#### `BgpPathAttribute::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值原始字节。
+
+#### `BgpDocument`（类型）
+
+```cpp
+struct BgpDocument {
+```
+
+BGP-4 消息。
+
+#### `BgpDocument::Type`（字段）
+
+```cpp
+UInt8 Type = 4
+```
+
+消息类型（1=OPEN，2=UPDATE，3=NOTIFICATION，4=KEEPALIVE）。
+
+#### `BgpDocument::Version`（字段）
+
+```cpp
+UInt8 Version = 4
+```
+
+OPEN：协议版本（4）。
+
+#### `BgpDocument::MyAs`（字段）
+
+```cpp
+UInt16 MyAs
+```
+
+OPEN：本地 AS 号。
+
+#### `BgpDocument::HoldTime`（字段）
+
+```cpp
+UInt16 HoldTime = 90
+```
+
+OPEN：保持时间（秒）。
+
+#### `BgpDocument::Identifier`（字段）
+
+```cpp
+String Identifier
+```
+
+OPEN：BGP 标识（IPv4 地址）。
+
+#### `BgpDocument::OpenParameters`（字段）
+
+```cpp
+String OpenParameters
+```
+
+OPEN：可选参数原始字节。
+
+#### `BgpDocument::WithdrawnRoutes`（字段）
+
+```cpp
+String WithdrawnRoutes
+```
+
+UPDATE：撤销路由原始字节。
+
+#### `BgpDocument::PathAttributes`（字段）
+
+```cpp
+Collections::List<BgpPathAttribute> PathAttributes
+```
+
+UPDATE：路径属性列表。
+
+#### `BgpDocument::Nlri`（字段）
+
+```cpp
+String Nlri
+```
+
+UPDATE：NLRI 原始字节。
+
+#### `BgpDocument::ErrorCode`（字段）
+
+```cpp
+UInt8 ErrorCode
+```
+
+NOTIFICATION：错误码。
+
+#### `BgpDocument::ErrorSubcode`（字段）
+
+```cpp
+UInt8 ErrorSubcode
+```
+
+NOTIFICATION：错误子码。
+
+#### `BgpDocument::ErrorData`（字段）
+
+```cpp
+String ErrorData
+```
+
+NOTIFICATION：错误数据。
+
+#### `BgpMessage`（类型）
+
+```cpp
+class BgpMessage final {
+```
+
+BGP-4 消息编解码器。
+
+#### `BgpMessage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, BgpDocument& output, String* error = nullptr)
+```
+
+解析 BGP 消息；失败时不修改 output。
+
+#### `BgpMessage::Write`（方法）
+
+```cpp
+static String Write(const BgpDocument& message)
+```
+
+写出 BGP 消息；非法消息返回空串。
+
 ## ASL/Formats/Bibtex.h
 
 #### `BibtexField`（类型）
@@ -15156,6 +15321,256 @@ static String Write(const Collections::List<MtlMaterial>& materials)
 
 - 参数 `materials`：材质列表。
 - 返回：MTL 文本；空名称/重复名/非法不透明度返回空串。
+## ASL/Formats/NetflowV5.h
+
+#### `NetflowV5Record`（类型）
+
+```cpp
+struct NetflowV5Record {
+```
+
+NetFlow v5 流记录。
+
+#### `NetflowV5Record::SourceAddress`（字段）
+
+```cpp
+String SourceAddress
+```
+
+源 IPv4 地址（点分十进制）。
+
+#### `NetflowV5Record::DestinationAddress`（字段）
+
+```cpp
+String DestinationAddress
+```
+
+目的 IPv4 地址（点分十进制）。
+
+#### `NetflowV5Record::NextHopAddress`（字段）
+
+```cpp
+String NextHopAddress
+```
+
+下一跳 IPv4 地址（点分十进制）。
+
+#### `NetflowV5Record::InputInterface`（字段）
+
+```cpp
+UInt16 InputInterface
+```
+
+入接口索引。
+
+#### `NetflowV5Record::OutputInterface`（字段）
+
+```cpp
+UInt16 OutputInterface
+```
+
+出接口索引。
+
+#### `NetflowV5Record::PacketCount`（字段）
+
+```cpp
+UInt32 PacketCount
+```
+
+数据包数。
+
+#### `NetflowV5Record::OctetCount`（字段）
+
+```cpp
+UInt32 OctetCount
+```
+
+字节数。
+
+#### `NetflowV5Record::FirstSwitched`（字段）
+
+```cpp
+UInt32 FirstSwitched
+```
+
+流起始时间（系统运行毫秒）。
+
+#### `NetflowV5Record::LastSwitched`（字段）
+
+```cpp
+UInt32 LastSwitched
+```
+
+流结束时间（系统运行毫秒）。
+
+#### `NetflowV5Record::SourcePort`（字段）
+
+```cpp
+UInt16 SourcePort
+```
+
+源端口。
+
+#### `NetflowV5Record::DestinationPort`（字段）
+
+```cpp
+UInt16 DestinationPort
+```
+
+目的端口。
+
+#### `NetflowV5Record::TcpFlags`（字段）
+
+```cpp
+UInt8 TcpFlags
+```
+
+TCP 标志。
+
+#### `NetflowV5Record::Protocol`（字段）
+
+```cpp
+UInt8 Protocol
+```
+
+协议号。
+
+#### `NetflowV5Record::Tos`（字段）
+
+```cpp
+UInt8 Tos
+```
+
+服务类型。
+
+#### `NetflowV5Record::SourceAs`（字段）
+
+```cpp
+UInt16 SourceAs
+```
+
+源 AS 号。
+
+#### `NetflowV5Record::DestinationAs`（字段）
+
+```cpp
+UInt16 DestinationAs
+```
+
+目的 AS 号。
+
+#### `NetflowV5Record::SourceMask`（字段）
+
+```cpp
+UInt8 SourceMask
+```
+
+源地址掩码长度。
+
+#### `NetflowV5Record::DestinationMask`（字段）
+
+```cpp
+UInt8 DestinationMask
+```
+
+目的地址掩码长度。
+
+#### `NetflowV5Document`（类型）
+
+```cpp
+struct NetflowV5Document {
+```
+
+NetFlow v5 导出包。
+
+#### `NetflowV5Document::SysUptime`（字段）
+
+```cpp
+UInt32 SysUptime
+```
+
+设备运行时间（毫秒）。
+
+#### `NetflowV5Document::UnixSeconds`（字段）
+
+```cpp
+UInt32 UnixSeconds
+```
+
+UNIX 秒数。
+
+#### `NetflowV5Document::UnixNanoseconds`（字段）
+
+```cpp
+UInt32 UnixNanoseconds
+```
+
+UNIX 纳秒部分。
+
+#### `NetflowV5Document::FlowSequence`（字段）
+
+```cpp
+UInt32 FlowSequence
+```
+
+流序列号。
+
+#### `NetflowV5Document::EngineType`（字段）
+
+```cpp
+UInt8 EngineType
+```
+
+引擎类型。
+
+#### `NetflowV5Document::EngineId`（字段）
+
+```cpp
+UInt8 EngineId
+```
+
+引擎编号。
+
+#### `NetflowV5Document::SamplingInterval`（字段）
+
+```cpp
+UInt16 SamplingInterval
+```
+
+采样间隔模式。
+
+#### `NetflowV5Document::Records`（字段）
+
+```cpp
+Collections::List<NetflowV5Record> Records
+```
+
+流记录列表。
+
+#### `NetflowV5`（类型）
+
+```cpp
+class NetflowV5 final {
+```
+
+NetFlow v5 编解码器。
+
+#### `NetflowV5::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, NetflowV5Document& output, String* error = nullptr)
+```
+
+解析 NetFlow v5 报文；失败时不修改 output。
+
+#### `NetflowV5::Write`（方法）
+
+```cpp
+static String Write(const NetflowV5Document& document)
+```
+
+写出 NetFlow v5 报文；非法文档返回空串。
+
 ## ASL/Formats/Netpbm.h
 
 #### `NetpbmImage`（类型）
@@ -24007,6 +24422,144 @@ bool ExtractToDirectory(const String& destination)
 
 - 参数 `destination`：目标对象或目标缓冲区。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/TcpSegment.h
+
+#### `TcpDocument`（类型）
+
+```cpp
+struct TcpDocument {
+```
+
+TCP 段。
+
+#### `TcpDocument::SourcePort`（字段）
+
+```cpp
+UInt16 SourcePort
+```
+
+源端口。
+
+#### `TcpDocument::DestinationPort`（字段）
+
+```cpp
+UInt16 DestinationPort
+```
+
+目的端口。
+
+#### `TcpDocument::SequenceNumber`（字段）
+
+```cpp
+UInt32 SequenceNumber
+```
+
+序列号。
+
+#### `TcpDocument::AcknowledgmentNumber`（字段）
+
+```cpp
+UInt32 AcknowledgmentNumber
+```
+
+确认号。
+
+#### `TcpDocument::Flags`（字段）
+
+```cpp
+UInt8 Flags = 0x02
+```
+
+8 位标志（CWR/ECE/URG/ACK/PSH/RST/SYN/FIN）。
+
+#### `TcpDocument::WindowSize`（字段）
+
+```cpp
+UInt16 WindowSize = 65535
+```
+
+窗口大小。
+
+#### `TcpDocument::UrgentPointer`（字段）
+
+```cpp
+UInt16 UrgentPointer
+```
+
+紧急指针。
+
+#### `TcpDocument::Options`（字段）
+
+```cpp
+String Options
+```
+
+选项字节（长度须为 4 的倍数，最多 40）。
+
+#### `TcpDocument::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+负载数据。
+
+#### `TcpDocument::SourceAddress`（字段）
+
+```cpp
+String SourceAddress
+```
+
+源 IPv4 地址（4 字节原始值，用于校验和；为空则校验和置 0）。
+
+#### `TcpDocument::DestinationAddress`（字段）
+
+```cpp
+String DestinationAddress
+```
+
+目的 IPv4 地址（4 字节原始值，用于校验和）。
+
+#### `TcpSegment`（类型）
+
+```cpp
+class TcpSegment final {
+```
+
+TCP 段编解码器。
+
+#### `TcpSegment::ComputeChecksum`（方法）
+
+```cpp
+static UInt16 ComputeChecksum(StringView sourceAddress, StringView destinationAddress, StringView segment)
+```
+
+计算含 IPv4 伪首部的 TCP 校验和。
+
+#### `TcpSegment::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, TcpDocument& output, String* error = nullptr)
+```
+
+解析 TCP 段（不校验校验和）；失败时不修改 output。
+
+#### `TcpSegment::VerifyChecksum`（方法）
+
+```cpp
+static bool VerifyChecksum(StringView sourceAddress, StringView destinationAddress, StringView segment)
+```
+
+验证 TCP 段校验和（需要源/目的 IPv4 原始字节）。
+
+#### `TcpSegment::Write`（方法）
+
+```cpp
+static String Write(const TcpDocument& segment)
+```
+
+写出 TCP 段并计算校验和（缺少地址时校验和为 0）；非法段返回空串。
+
 ## ASL/Formats/TftpMessage.h
 
 #### `TftpOption`（类型）
