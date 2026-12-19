@@ -195,3 +195,4 @@
 #include "DiameterMessage.h"
 #include "BgpMessage.h"
 #include "TcpSegment.h"
+#include "NetflowV5.h"

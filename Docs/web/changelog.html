@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="netflow-v5-导出包">NetFlow v5 导出包</h3>
+<ul><li>新增 ASL/Formats/NetflowV5.h：24 字节头、48 字节流记录、地址/计数/端口字段与写出往返；</li></ul>
+<p>版本/计数/长度/地址错误报错且不修改输出（Round759，20 checks）。</p>
 <h3 id="tcp-段">TCP 段</h3>
 <ul><li>新增 ASL/Formats/TcpSegment.h：20–60 字节头、选项、负载、IPv4 伪首部校验和计算与验证；</li></ul>
 <p>头部/数据偏移/选项对齐错误报错且不修改输出（Round758，18 checks）。</p>

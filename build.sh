@@ -1298,6 +1298,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/BgpMessage.h"
         # 第 758 批（TCP 段）
         "ASL/Formats/TcpSegment.h"
+        # 第 759 批（NetFlow v5 导出包）
+        "ASL/Formats/NetflowV5.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

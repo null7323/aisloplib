@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### NetFlow v5 导出包
+- 新增 ASL/Formats/NetflowV5.h：24 字节头、48 字节流记录、地址/计数/端口字段与写出往返；
+  版本/计数/长度/地址错误报错且不修改输出（Round759，20 checks）。
+
 ### TCP 段
 - 新增 ASL/Formats/TcpSegment.h：20–60 字节头、选项、负载、IPv4 伪首部校验和计算与验证；
   头部/数据偏移/选项对齐错误报错且不修改输出（Round758，18 checks）。
