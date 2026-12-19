@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 25 |
-| 类型 / 别名 | 51 |
-| 方法 / 函数 | 243 |
+| 头文件 | 26 |
+| 类型 / 别名 | 53 |
+| 方法 / 函数 | 246 |
 | 字段 | 53 |
-| 枚举值 | 7 |
-| 符号总数 | 354 |
-| 已文档化 | 354 |
+| 枚举值 | 10 |
+| 符号总数 | 362 |
+| 已文档化 | 362 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/Compression/IntegerCodecs.h`
 - `ASL/Compression/Lz4Block.h`
 - `ASL/Compression/Lzf.h`
+- `ASL/Compression/LzfFast.h`
 - `ASL/Compression/Lzss.h`
 - `ASL/Compression/LzwCompression.h`
 - `ASL/Compression/RangeCoder.h`
@@ -2558,6 +2559,83 @@ static bool Decompress(const void* data, SizeType length, SizeType expectedLengt
 - 参数 `expectedLength`：期望解压长度；0 表示不校验。
 - 参数 `output`：输出缓冲（会先清空）。
 - 返回：成功返回 true。
+## ASL/Compression/LzfFast.h
+
+#### `LzfDecodeStatus`（类型）
+
+```cpp
+enum class LzfDecodeStatus : UInt8 {
+```
+
+LZF 解压状态。
+
+#### `Ok`（枚举值）
+
+```cpp
+Ok = 0
+```
+
+成功。
+
+#### `Malformed`（枚举值）
+
+```cpp
+Malformed = 1
+```
+
+数据损坏（截断/距离越界）。
+
+#### `Capacity`（枚举值）
+
+```cpp
+Capacity = 2
+```
+
+输出缓冲区不足（仅 DecompressInto 会返回）。
+
+#### `LzfFast`（类型）
+
+```cpp
+class LzfFast final {
+```
+
+LZF 解压快速路径。
+
+#### `LzfFast::LzfFast`（方法）
+
+```cpp
+LzfFast()
+```
+
+静态类，禁止实例化。
+
+#### `LzfFast::Decompress`（方法）
+
+```cpp
+static bool Decompress(const void* data, SizeType length, SizeType expectedLength, Collections::List<Byte>& output)
+```
+
+解压到字节列表。
+
+- 参数 `data`：压缩数据（长度非零时不可为空）。
+- 参数 `length`：压缩数据字节数。
+- 参数 `expectedLength`：期望解压长度；0 表示不校验。
+- 参数 `output`：输出（成功时写入，失败时清空）。
+- 返回：成功返回 true。
+#### `LzfFast::DecompressInto`（方法）
+
+```cpp
+static LzfDecodeStatus DecompressInto(const void* data, SizeType length, Byte* destination, SizeType capacity, SizeType& written)
+```
+
+解压到调用方缓冲区（零临时分配）。
+
+- 参数 `data`：压缩数据。
+- 参数 `length`：压缩数据字节数。
+- 参数 `destination`：目标缓冲区。
+- 参数 `capacity`：目标容量。
+- 参数 `written`：输出：实际写入字节数。
+- 返回：状态码。
 ## ASL/Compression/Lzss.h
 
 #### `LzssToken`（类型）

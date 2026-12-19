@@ -12,7 +12,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Caching` | 6 | LRU/LFU、TTL 缓存与缓存统计 |
 | `ASL/Channels` | 3 | 生产者-消费者通道与背压 |
 | `ASL/CodeDom` | 32 | 代码模型、C#/SQL/proto/TypeScript 代码生成、表达式编译与 UI 标记文档、GoEmitter、RustEmitter、PythonEmitter、JavaEmitter、CHeaderEmitter、JsonSchemaEmitter、GraphQlEmitter、OpenApiEmitter、MermaidEmitter、MarkdownDocEmitter |
-| `ASL/Collections` | 109 | List/Dictionary/HashSet/Tree 等容器与视图 |
+| `ASL/Collections` | 110 | List/Dictionary/HashSet/Tree、GapBuffer 批量编辑等容器与视图 |
 | `ASL/ComponentModel` | 6 | 属性描述符、类型转换与组件容器 |
 | `ASL/Compression` | 26 | Deflate/LZ/Huffman/Reed-Solomon/LZF（含快速解压路径）等压缩与纠错 |
 | `ASL/Configuration` | 4 | 配置项、环境覆盖与分层读取 |
@@ -38,7 +38,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Media` | 4 | 音频/视频容器与帧处理 |
 | `ASL/Memory` | 14 | 分配器、智能指针、Arena、对象池与内联小缓冲 |
 | `ASL/Microsoft` | 1 | Win32/COM 兼容层 |
-| `ASL/Net` | 80 | HTTP/1.1、HTTP/2、WebSocket、路由/中间件/头扫描、SSE、JSON-RPC、DNS、SMTP 等 |
+| `ASL/Net` | 81 | HTTP/1.1、HTTP/2、WebSocket、路由/中间件/头扫描/查询串、SSE、JSON-RPC、DNS、SMTP 等 |
 | `ASL/Network` | 10 | 套接字、地址、接口与抓包 |
 | `ASL/Numerics` | 52 | 大整数、定点/浮点、矩阵与多项式 |
 | `ASL/OSLibrary` | 29 | Windows 系统 API 封装（注册表、服务、进程、证书、键鼠、窗口） |
@@ -52,7 +52,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Serialization` | 14 | 二进制/文本序列化框架、JSON 只读扫描与版本兼容 |
 | `ASL/ServiceProcess` | 2 | Windows 服务与进程托管 |
 | `ASL/SignalProcessing` | 15 | FFT、滤波器、窗函数与重采样 |
-| `ASL/Text` | 59 | 字符串、编码、正则、Unicode、BMH 搜索、行号索引与 TextRank 加速 |
+| `ASL/Text` | 61 | 字符串、编码、正则、Unicode、BMH 搜索、行号索引、TextRank 加速与词干缓存 |
 | `ASL/Threading` | 32 | 线程池、任务、锁、原子与并发容器 |
 | `ASL/Time` | 18 | 时间点、时长、时区、日历与 Cron |
 | `ASL/Timers` | 5 | 定时器、调度与节流 |

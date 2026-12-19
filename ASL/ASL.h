@@ -1349,3 +1349,15 @@
 #include "Text/Utf8Scan.h"
 #include "Cryptography/Base64Fast.h"
 #include "Compression/LzfFast.h"
+
+// ---- 第 803-806 批：行号索引 / TextRank 加速 / HTTP 头扫描 / JSON 只读扫描 ----
+#include "Text/LineIndex.h"
+#include "Text/TextRankFast.h"
+#include "Net/HttpHeaderScan.h"
+#include "Serialization/JsonScan.h"
+
+// ---- 第 807-810 批：GapBuffer 批量编辑 / 查询串扫描 / 词干缓存 / ASCII 折叠 ----
+#include "Collections/GapBufferBatch.h"
+#include "Net/HttpQueryScan.h"
+#include "Text/PorterStemmerFast.h"
+#include "Text/CaseFoldFast.h"

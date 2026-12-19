@@ -4,6 +4,30 @@
 
 ## 2026-12-19
 
+### ASCII 大小写折叠查表
+- 新增 ASL/Text/CaseFoldFast.h：256 项小写/大写查表、原地转换、\n  不敏感比较与子串查找（Round810，37 checks）。
+
+### 带缓存的 Porter 词干提取
+- 新增 ASL/Text/PorterStemmerFast.h：与 PorterStemmer 结果一致的词干缓存、\n  非 ASCII 原样返回与命中统计（Round809，51 checks）。
+
+### URL 查询串零拷贝解析
+- 新增 ASL/Net/HttpQueryScan.h：参数切分/TryGet、组件编解码（+↔空格、%XX）、\n  非法 % 保留（Round808，41 checks）。
+
+### GapBuffer 批量编辑
+- 新增 ASL/Collections/GapBufferBatch.h：定位插入/区间删除/替换、跨 gap 查找、\n  与逐元素模拟对拍（Round807，109 checks）。
+
+### JSON 只读扫描
+- 新增 ASL/Serialization/JsonScan.h：跳过值、整体校验、字符串解码（含代理对）、\n  数组计数与深度上限（Round806，58 checks）。
+
+### HTTP 头部零拷贝扫描
+- 新增 ASL/Net/HttpHeaderScan.h：行解析、字段查找、Content-Length、\n  逗号 token 匹配与 LF-only 支持（Round805，43 checks）。
+
+### TextRank 倒排剪枝加速
+- 新增 ASL/Text/TextRankFast.h：句对候选剪枝、与 TextRank 分数逐项一致、\n  比较对数统计（Round804，23 checks）。
+
+### 行号索引
+- 新增 ASL/Text/LineIndex.h：LF/CRLF/CR 行首索引、二分定位与列号、\n  行视图（Round803，40 checks）。
+
 ### LZF 解压快速路径
 - 新增 ASL/Compression/LzfFast.h：字面量整段 memcpy、已知长度预分配、\n  零分配 DecompressInto 与损坏数据保护（Round802，36 checks）。
 

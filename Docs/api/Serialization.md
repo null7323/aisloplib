@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 13 |
-| 类型 / 别名 | 53 |
-| 方法 / 函数 | 408 |
+| 头文件 | 14 |
+| 类型 / 别名 | 54 |
+| 方法 / 函数 | 414 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 549 |
-| 已文档化 | 549 |
+| 符号总数 | 556 |
+| 已文档化 | 556 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/Serialization/JsonDocument.h`
 - `ASL/Serialization/JsonPatch.h`
 - `ASL/Serialization/JsonPathLite.h`
+- `ASL/Serialization/JsonScan.h`
 - `ASL/Serialization/JsonSchema.h`
 - `ASL/Serialization/JsonSerializer.h`
 - `ASL/Serialization/Protobuf.h`
@@ -2479,6 +2480,78 @@ static bool TryGetInteger(StringView document, StringView path, Int64& output)
 - 参数 `path`：路径（如 $.a.b[0]）。
 - 参数 `output`：输出整数。
 - 返回：路径存在且为整数返回 true。
+## ASL/Serialization/JsonScan.h
+
+#### `JsonScan`（类型）
+
+```cpp
+class JsonScan final {
+```
+
+JSON 只读扫描器。
+
+#### `JsonScan::JsonScan`（方法）
+
+```cpp
+JsonScan()
+```
+
+静态类，禁止实例化。
+
+#### `JsonScan::SkipWhitespace`（方法）
+
+```cpp
+static void SkipWhitespace(StringView text, SizeType& position) noexcept
+```
+
+跳过空白（空格、制表、回车、换行）。
+
+- 参数 `text`：文本。
+- 参数 `position`：游标。
+#### `JsonScan::SkipValue`（方法）
+
+```cpp
+static bool SkipValue(StringView text, SizeType& position, Int32 maxDepth = 64) noexcept
+```
+
+跳过一个完整的 JSON 值。
+
+- 参数 `text`：文本。
+- 参数 `position`：游标（成功时停在值之后）。
+- 参数 `maxDepth`：最大嵌套深度。
+- 返回：成功返回 true；失败时游标不变。
+#### `JsonScan::IsValidValue`（方法）
+
+```cpp
+static bool IsValidValue(StringView text) noexcept
+```
+
+校验整段文本是否恰好是一个 JSON 值。
+
+- 参数 `text`：文本。
+- 返回：合法返回 true。
+#### `JsonScan::TryReadString`（方法）
+
+```cpp
+static bool TryReadString(StringView text, SizeType& position, String& value) noexcept
+```
+
+解码一个 JSON 字符串（调用时游标须指向引号）。
+
+- 参数 `text`：文本。
+- 参数 `position`：游标（成功时停在闭引号之后）。
+- 参数 `value`：输出解码结果。
+- 返回：成功返回 true；失败时游标与输出不变。
+#### `JsonScan::CountArrayElements`（方法）
+
+```cpp
+static SizeType CountArrayElements(StringView text) noexcept
+```
+
+统计顶层数组的元素个数。
+
+- 参数 `text`：数组文本。
+- 返回：元素个数；非法输入返回 InvalidIndex。
 ## ASL/Serialization/JsonSchema.h
 
 #### `SchemaError`（类型）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 70 |
-| 类型 / 别名 | 161 |
-| 方法 / 函数 | 690 |
-| 字段 | 179 |
+| 头文件 | 76 |
+| 类型 / 别名 | 171 |
+| 方法 / 函数 | 735 |
+| 字段 | 194 |
 | 枚举值 | 102 |
-| 符号总数 | 1132 |
-| 已文档化 | 1132 |
+| 符号总数 | 1202 |
+| 已文档化 | 1202 |
 
 ## 头文件
 
@@ -21,8 +21,10 @@
 - `ASL/Text/Base85Encoding.h`
 - `ASL/Text/Base91.h`
 - `ASL/Text/BaseEncoding.h`
+- `ASL/Text/BoyerMooreSearch.h`
 - `ASL/Text/BraillePattern.h`
 - `ASL/Text/CaesarCipher.h`
+- `ASL/Text/CaseFoldFast.h`
 - `ASL/Text/Diff.h`
 - `ASL/Text/DisplayWidth.h`
 - `ASL/Text/Eertree.h`
@@ -32,6 +34,7 @@
 - `ASL/Text/GraphemeClusters.h`
 - `ASL/Text/HtmlEntities.h`
 - `ASL/Text/LexicalCast.h`
+- `ASL/Text/LineIndex.h`
 - `ASL/Text/MarkdownRenderer.h`
 - `ASL/Text/MorseCode.h`
 - `ASL/Text/MustacheTemplate.h`
@@ -41,6 +44,7 @@
 - `ASL/Text/PieceTable.h`
 - `ASL/Text/PluralRules.h`
 - `ASL/Text/PorterStemmer.h`
+- `ASL/Text/PorterStemmerFast.h`
 - `ASL/Text/PrattParser.h`
 - `ASL/Text/RegularExpressions.h`
 - `ASL/Text/RollingHash.h`
@@ -60,6 +64,7 @@
 - `ASL/Text/TextLayout.h`
 - `ASL/Text/TextProcessing.h`
 - `ASL/Text/TextRank.h`
+- `ASL/Text/TextRankFast.h`
 - `ASL/Text/TextStructures.h`
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
@@ -68,6 +73,7 @@
 - `ASL/Text/UnifiedDiff.h`
 - `ASL/Text/UriParser.h`
 - `ASL/Text/Utf16Codec.h`
+- `ASL/Text/Utf8Scan.h`
 - `ASL/Text/Encodings/WebEncoders.h`
 - `Extension/Text/AhoCorasick.h`
 - `Extension/Text/CaseConverter.h`
@@ -529,6 +535,258 @@ static const char* Alphabet() noexcept
 
 91 字符编码表。
 
+## ASL/Text/BoyerMooreSearch.h
+
+#### `BoyerMooreMatch`（类型）
+
+```cpp
+struct BoyerMooreMatch {
+```
+
+一次匹配的位置与长度。
+
+#### `BoyerMooreMatch::Index`（字段）
+
+```cpp
+SizeType Index
+```
+
+匹配起始下标（字节）。
+
+#### `BoyerMooreMatch::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+匹配长度（等于模式长度）。
+
+#### `BoyerMooreStats`（类型）
+
+```cpp
+struct BoyerMooreStats {
+```
+
+搜索过程的统计信息（用于证明跳转确实生效）。
+
+#### `BoyerMooreStats::Comparisons`（字段）
+
+```cpp
+SizeType Comparisons
+```
+
+字符比较次数。
+
+#### `BoyerMooreStats::Windows`（字段）
+
+```cpp
+SizeType Windows
+```
+
+尝试过的窗口数。
+
+#### `BoyerMooreStats::Matches`（字段）
+
+```cpp
+SizeType Matches
+```
+
+命中次数。
+
+#### `BoyerMooreSearch`（类型）
+
+```cpp
+class BoyerMooreSearch final {
+```
+
+BMH 子串搜索。
+
+#### `BoyerMooreSearch::AlphabetSize`（字段）
+
+```cpp
+static constexpr SizeType AlphabetSize = 256
+```
+
+字母表大小（按字节）。
+
+#### `BoyerMooreSearch::BoyerMooreSearch`（方法）
+
+```cpp
+BoyerMooreSearch()
+```
+
+静态类，禁止实例化。
+
+#### `BoyerMooreSearch::BuildShiftTable`（方法）
+
+```cpp
+static void BuildShiftTable(StringView pattern, SizeType (&shift)[AlphabetSize])
+```
+
+建立坏字符跳转表。
+
+- 参数 `pattern`：模式。
+- 参数 `shift`：输出：256 项跳转距离。
+#### `BoyerMooreSearch::Find`（方法）
+
+```cpp
+static SizeType Find(StringView text, StringView pattern, SizeType start = 0, BoyerMooreStats* stats = nullptr)
+```
+
+查找首次出现位置。
+
+- 参数 `text`：被搜索文本。
+- 参数 `pattern`：模式。
+- 参数 `start`：起始下标。
+- 参数 `stats`：可选统计输出。
+- 返回：匹配下标；未找到返回 InvalidIndex。
+#### `BoyerMooreSearch::FindAll`（方法）
+
+```cpp
+static void FindAll(StringView text, StringView pattern, Collections::List<BoyerMooreMatch>& matches, SizeType start = 0, SizeType limit = InvalidIndex)
+```
+
+查找全部匹配（不重叠，按出现顺序）。
+
+- 参数 `text`：被搜索文本。
+- 参数 `pattern`：模式。
+- 参数 `matches`：输出列表（会先清空）。
+- 参数 `start`：起始下标。
+- 参数 `limit`：最多返回个数；InvalidIndex 表示不限。
+#### `BoyerMooreSearch::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text, StringView pattern, bool overlapping = false)
+```
+
+统计匹配次数。
+
+- 参数 `text`：被搜索文本。
+- 参数 `pattern`：模式。
+- 参数 `overlapping`：是否允许重叠计数。
+- 返回：匹配次数。
+#### `BoyerMooreSearch::FindNaive`（方法）
+
+```cpp
+static SizeType FindNaive(StringView text, StringView pattern, SizeType start = 0, SizeType* comparisons = nullptr)
+```
+
+朴素搜索（仅用于对拍与基线比较）。
+
+- 参数 `text`：被搜索文本。
+- 参数 `pattern`：模式。
+- 参数 `start`：起始下标。
+- 参数 `comparisons`：可选：输出字符比较次数。
+- 返回：匹配下标；未找到返回 InvalidIndex。
+## ASL/Text/CaseFoldFast.h
+
+#### `CaseFoldFast`（类型）
+
+```cpp
+class CaseFoldFast final {
+```
+
+ASCII 大小写折叠工具。
+
+#### `CaseFoldFast::CaseFoldFast`（方法）
+
+```cpp
+CaseFoldFast()
+```
+
+静态类，禁止实例化。
+
+#### `CaseFoldFast::LowerTable`（方法）
+
+```cpp
+static const UInt8* LowerTable() noexcept
+```
+
+小写查表（256 项，非字母项映射到自身）。
+
+- 返回：表指针。
+#### `CaseFoldFast::UpperTable`（方法）
+
+```cpp
+static const UInt8* UpperTable() noexcept
+```
+
+大写查表（256 项）。
+
+- 返回：表指针。
+#### `CaseFoldFast::ToLower`（方法）
+
+```cpp
+static String ToLower(StringView text)
+```
+
+转小写（返回新字符串）。
+
+- 参数 `text`：输入。
+- 返回：折叠结果。
+#### `CaseFoldFast::ToUpper`（方法）
+
+```cpp
+static String ToUpper(StringView text)
+```
+
+转大写（返回新字符串）。
+
+- 参数 `text`：输入。
+- 返回：折叠结果。
+#### `CaseFoldFast::ToLowerInPlace`（方法）
+
+```cpp
+static void ToLowerInPlace(char* data, SizeType length) noexcept
+```
+
+原地转小写。
+
+- 参数 `data`：可写缓冲区。
+- 参数 `length`：字节数。
+#### `CaseFoldFast::ToUpperInPlace`（方法）
+
+```cpp
+static void ToUpperInPlace(char* data, SizeType length) noexcept
+```
+
+原地转大写。
+
+- 参数 `data`：可写缓冲区。
+- 参数 `length`：字节数。
+#### `CaseFoldFast::EqualsIgnoreCase`（方法）
+
+```cpp
+static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
+```
+
+ASCII 不敏感相等比较（零分配）。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：相等返回 true。
+#### `CaseFoldFast::IndexOfIgnoreCase`（方法）
+
+```cpp
+static SizeType IndexOfIgnoreCase(StringView text, StringView pattern, SizeType start = 0) noexcept
+```
+
+ASCII 不敏感子串查找。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：模式。
+- 参数 `start`：起始下标。
+- 返回：下标；未找到返回 InvalidIndex。
+#### `CaseFoldFast::IsUpper`（方法）
+
+```cpp
+static bool IsUpper(StringView text) noexcept
+```
+
+是否全为 ASCII 大写字面量。
+
+- 参数 `text`：文本。
+- 返回：全是大写返回 true（空串返回 false）。
 ## ASL/Text/Diff.h
 
 #### `Diff`（类型）
@@ -2477,6 +2735,103 @@ bool TryLexicalCast(StringView text, Target& result)
 - 参数 `result`：输出：转换结果。
 - 类型参数 `Target`：目标类型。
 - 返回：成功时返回 true。
+## ASL/Text/LineIndex.h
+
+#### `LineIndex`（类型）
+
+```cpp
+class LineIndex final {
+```
+
+行号索引。
+
+#### `LineIndex::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空索引。
+
+#### `LineIndex::Build`（方法）
+
+```cpp
+void Build(StringView text)
+```
+
+扫描文本并建立行首索引。
+
+- 参数 `text`：文本。
+#### `LineIndex::LineCount`（方法）
+
+```cpp
+SizeType LineCount() const noexcept
+```
+
+行数。
+
+- 返回：行数（空文本为 0）。
+#### `LineIndex::Starts`（方法）
+
+```cpp
+const Collections::List<SizeType>& Starts() const noexcept
+```
+
+行首偏移表。
+
+- 返回：行首偏移列表。
+#### `LineIndex::LineStart`（方法）
+
+```cpp
+SizeType LineStart(SizeType line) const noexcept
+```
+
+第 N 行的起始字节偏移。
+
+- 参数 `line`：行号（0 起）。
+- 返回：偏移；越界返回 InvalidIndex。
+#### `LineIndex::LineEnd`（方法）
+
+```cpp
+SizeType LineEnd(SizeType line, StringView text) const noexcept
+```
+
+第 N 行的结束偏移（不含换行符）。
+
+- 参数 `line`：行号（0 起）。
+- 参数 `text`：构建索引时的文本。
+- 返回：结束偏移；越界返回 InvalidIndex。
+#### `LineIndex::Line`（方法）
+
+```cpp
+StringView Line(SizeType line, StringView text) const noexcept
+```
+
+第 N 行的视图（不含换行符）。
+
+- 参数 `line`：行号（0 起）。
+- 参数 `text`：构建索引时的文本。
+- 返回：行视图；越界返回空视图。
+#### `LineIndex::FindLine`（方法）
+
+```cpp
+SizeType FindLine(SizeType offset) const noexcept
+```
+
+字节偏移落在第几行（二分查找）。
+
+- 参数 `offset`：字节偏移。
+- 返回：行号；空索引返回 InvalidIndex。
+#### `LineIndex::Column`（方法）
+
+```cpp
+SizeType Column(SizeType offset) const noexcept
+```
+
+字节偏移在该行内的列号。
+
+- 参数 `offset`：字节偏移。
+- 返回：列号；越界返回 InvalidIndex。
 ## ASL/Text/MarkdownRenderer.h
 
 #### `MarkdownRenderer`（类型）
@@ -4001,6 +4356,89 @@ static std::string Stem(const std::string& word)
 
 返回 word 的词干。
 
+## ASL/Text/PorterStemmerFast.h
+
+#### `PorterStemmerFast`（类型）
+
+```cpp
+class PorterStemmerFast final {
+```
+
+带缓存的 Porter 词干提取器。
+
+#### `PorterStemmerFast::MaxCacheEntries`（字段）
+
+```cpp
+static constexpr SizeType MaxCacheEntries = 4096
+```
+
+缓存容量上限。
+
+#### `PorterStemmerFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空缓存与计数。
+
+#### `PorterStemmerFast::CacheHits`（方法）
+
+```cpp
+SizeType CacheHits() const noexcept
+```
+
+命中次数。
+
+- 返回：缓存命中数。
+#### `PorterStemmerFast::CacheMisses`（方法）
+
+```cpp
+SizeType CacheMisses() const noexcept
+```
+
+未命中次数。
+
+- 返回：缓存未命中数。
+#### `PorterStemmerFast::CacheSize`（方法）
+
+```cpp
+SizeType CacheSize() const noexcept
+```
+
+当前缓存条目数。
+
+- 返回：条目数。
+#### `PorterStemmerFast::Stem`（方法）
+
+```cpp
+String Stem(StringView word)
+```
+
+取词干（带缓存）。
+
+- 参数 `word`：单词。
+- 返回：词干；非 ASCII 词原样返回。
+#### `PorterStemmerFast::StemUncached`（方法）
+
+```cpp
+static String StemUncached(StringView word)
+```
+
+取词干（不走缓存，直接调用 PorterStemmer）。
+
+- 参数 `word`：单词。
+- 返回：词干；非 ASCII 词原样返回。
+#### `PorterStemmerFast::IsAsciiWord`（方法）
+
+```cpp
+static bool IsAsciiWord(StringView word) noexcept
+```
+
+是否只含 ASCII 字母（允许结尾撇号与内部连字符由调用方过滤）。
+
+- 参数 `word`：单词。
+- 返回：全是 ASCII 字符返回 true（空词返回 false）。
 ## ASL/Text/RegularExpressions.h
 
 #### `RegexOptions`（类型）
@@ -6991,6 +7429,92 @@ static Collections::List<String> Keywords(StringView text, Int32 maxKeywords, In
 - 参数 `damping`：阻尼系数。
 - 参数 `iterations`：迭代次数。
 - 返回：按分数降序的关键词。
+## ASL/Text/TextRankFast.h
+
+#### `TextRankFast`（类型）
+
+```cpp
+class TextRankFast final {
+```
+
+TextRank 摘要加速实现。
+
+#### `TextRankFast::Profile`（类型）
+
+```cpp
+struct Profile {
+```
+
+句子的分词结果（允许重复项）。
+
+#### `TextRankFast::Profile::Terms`（字段）
+
+```cpp
+Collections::List<String> Terms
+```
+
+词序列。
+
+#### `TextRankFast::TextRankFast`（方法）
+
+```cpp
+TextRankFast()
+```
+
+静态类，禁止实例化。
+
+#### `TextRankFast::LastComparedPairs`（方法）
+
+```cpp
+static SizeType LastComparedPairs() noexcept
+```
+
+最近一次 RankSentences 实际计算相似度的句对数。
+
+- 返回：句对数。
+#### `TextRankFast::LastCandidatePairs`（方法）
+
+```cpp
+static SizeType LastCandidatePairs() noexcept
+```
+
+最近一次 RankSentences 标记出的候选句对数。
+
+- 返回：候选句对数。
+#### `TextRankFast::BuildProfile`（方法）
+
+```cpp
+static Profile BuildProfile(StringView sentence)
+```
+
+对单个句子分词。
+
+- 参数 `sentence`：句子。
+- 返回：分词结果。
+#### `TextRankFast::Similarity`（方法）
+
+```cpp
+static Float64 Similarity(const Profile& left, const Profile& right)
+```
+
+按 TextRank 的定义计算两个 Profile 的相似度。
+
+- 参数 `left`：左句分词。
+- 参数 `right`：右句分词。
+- 返回：相似度（无共同词时为 0）。
+#### `TextRankFast::RankSentences`（方法）
+
+```cpp
+static Collections::List<TextRankSentence> RankSentences( StringView text, Int32 maxSentences, Float64 damping = 0.85, Int32 iterations = 30)
+```
+
+句子排序（与 TextRank::RankSentences 结果一致）。
+
+- 参数 `text`：输入文本。
+- 参数 `maxSentences`：最多返回的句子数（<= 0 返回空）。
+- 参数 `damping`：阻尼系数。
+- 参数 `iterations`：迭代次数。
+- 返回：按分数降序的句子。
 ## ASL/Text/TextStructures.h
 
 #### `RopeText`（类型）
@@ -8361,6 +8885,154 @@ static bool Apply(const Collections::List<String>& oldLines, const Collections::
 - 参数 `result`：成功时写入还原后的行序列；失败时保持原样（不写入任何内容）。
 - 返回：全部校验通过返回 true，任何不一致返回 false。
 - 说明：校验项包括：hunk 头部行号与当前位置一致、头部行数与正文标记 数量一致、标记本身合法、' ' 与 '-' 行的文本与旧序列对应行逐字 相等。hunk 之间未被覆盖的旧行原样拷贝。'+' 行作为权威新内容 直接写入结果，不参与文本校验（详见类级说明）。
+## ASL/Text/Utf8Scan.h
+
+#### `Utf8ScanStats`（类型）
+
+```cpp
+struct Utf8ScanStats {
+```
+
+UTF-8 扫描统计。
+
+#### `Utf8ScanStats::Bytes`（字段）
+
+```cpp
+SizeType Bytes
+```
+
+总字节数。
+
+#### `Utf8ScanStats::CodePoints`（字段）
+
+```cpp
+SizeType CodePoints
+```
+
+码点数（含非法序列按 1 个计）。
+
+#### `Utf8ScanStats::AsciiCodePoints`（字段）
+
+```cpp
+SizeType AsciiCodePoints
+```
+
+其中单字节 ASCII 码点数。
+
+#### `Utf8ScanStats::MultiByteCodePoints`（字段）
+
+```cpp
+SizeType MultiByteCodePoints
+```
+
+多字节码点数。
+
+#### `Utf8ScanStats::InvalidSequences`（字段）
+
+```cpp
+SizeType InvalidSequences
+```
+
+非法序列个数。
+
+#### `Utf8ScanStats::MaxCodePoint`（字段）
+
+```cpp
+UInt32 MaxCodePoint
+```
+
+观察到的最大码点。
+
+#### `Utf8Scan`（类型）
+
+```cpp
+class Utf8Scan final {
+```
+
+UTF-8 扫描器。
+
+#### `Utf8Scan::ReplacementCharacter`（字段）
+
+```cpp
+static constexpr UInt32 ReplacementCharacter = 0xFFFD
+```
+
+替换字符（解码失败时的常用替代值）。
+
+#### `Utf8Scan::Utf8Scan`（方法）
+
+```cpp
+Utf8Scan()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8Scan::IsAscii`（方法）
+
+```cpp
+static bool IsAscii(StringView text) noexcept
+```
+
+是否全部为 ASCII 字节。
+
+- 参数 `text`：文本。
+- 返回：全是 < 0x80 返回 true（空文本返回 true）。
+#### `Utf8Scan::Validate`（方法）
+
+```cpp
+static bool Validate(StringView text, Utf8ScanStats* stats = nullptr) noexcept
+```
+
+验证 UTF-8 并（可选）输出统计。
+
+- 参数 `text`：文本。
+- 参数 `stats`：可选统计输出。
+- 返回：完全合法返回 true。
+#### `Utf8Scan::CountCodePoints`（方法）
+
+```cpp
+static SizeType CountCodePoints(StringView text, bool* valid = nullptr) noexcept
+```
+
+统计码点数。
+
+- 参数 `text`：文本。
+- 参数 `valid`：可选：输出是否完全合法。
+- 返回：码点数（非法序列按 1 个计）。
+#### `Utf8Scan::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(StringView text, SizeType& position, UInt32& codePoint) noexcept
+```
+
+从指定字节位置解码一个码点。
+
+- 参数 `text`：文本。
+- 参数 `position`：游标（成功时前进）。
+- 参数 `codePoint`：输出码点。
+- 返回：成功返回 true；失败时游标不变。
+#### `Utf8Scan::Encode`（方法）
+
+```cpp
+static String Encode(UInt32 codePoint)
+```
+
+把码点编码为 UTF-8 字节序列。
+
+- 参数 `codePoint`：码点（超出 U+10FFFF 或代理区时用替换字符）。
+- 返回：1–4 字节的字符串。
+#### `Utf8Scan::CodePointToByte`（方法）
+
+```cpp
+static SizeType CodePointToByte(StringView text, SizeType codePointIndex, bool* valid = nullptr) noexcept
+```
+
+把码点下标换算成字节偏移。
+
+- 参数 `text`：文本。
+- 参数 `codePointIndex`：码点下标（0 起）。
+- 参数 `valid`：可选：输出扫描过程是否合法。
+- 返回：字节偏移；越界返回 InvalidIndex。
 ## ASL/Text/Encodings/WebEncoders.h
 
 #### `TextEncoderSettings`（类型）

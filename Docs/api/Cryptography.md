@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 39 |
-| 类型 / 别名 | 144 |
-| 方法 / 函数 | 568 |
+| 头文件 | 40 |
+| 类型 / 别名 | 145 |
+| 方法 / 函数 | 576 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 912 |
-| 已文档化 | 912 |
+| 符号总数 | 921 |
+| 已文档化 | 921 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Cryptography/Argon2.h`
 - `ASL/Cryptography/Asn1.h`
 - `ASL/Cryptography/Base45.h`
+- `ASL/Cryptography/Base64Fast.h`
 - `ASL/Cryptography/Blake2.h`
 - `ASL/Cryptography/Blake3.h`
 - `ASL/Cryptography/ChaCha20Poly1305.h`
@@ -1351,6 +1352,95 @@ static bool Decode(const StringView& text, Collections::List<Byte>& output)
 - 参数 `text`：编码文本。
 - 参数 `output`：输出字节；失败时不修改。
 - 返回：长度非法 / 字符越界时 false。
+## ASL/Cryptography/Base64Fast.h
+
+#### `Base64Fast`（类型）
+
+```cpp
+class Base64Fast final {
+```
+
+查表版 Base64 编解码器。
+
+#### `Base64Fast::Base64Fast`（方法）
+
+```cpp
+Base64Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Base64Fast::Encode`（方法）
+
+```cpp
+static String Encode(const void* data, SizeType length, bool urlSafe = false)
+```
+
+编码为 Base64 文本。
+
+- 参数 `data`：字节指针（长度非零时不可为空）。
+- 参数 `length`：字节数。
+- 参数 `urlSafe`：是否使用 URL 安全字母表且不填充。
+- 返回：编码文本；空输入返回空串。
+#### `Base64Fast::Encode`（方法）
+
+```cpp
+static String Encode(const Collections::List<Byte>& data, bool urlSafe = false)
+```
+
+编码字节列表。
+
+- 参数 `data`：字节列表。
+- 参数 `urlSafe`：是否 URL 安全字母表。
+- 返回：编码文本。
+#### `Base64Fast::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<Byte>& output)
+```
+
+解码 Base64 文本（同时接受两种字母表）。
+
+- 参数 `text`：文本。
+- 参数 `output`：输出（成功时被写入；失败时清空）。
+- 返回：成功返回 true。
+#### `Base64Fast::Decode`（方法）
+
+```cpp
+static Collections::List<Byte> Decode(StringView text)
+```
+
+解码并返回字节列表（失败时返回空列表）。
+
+- 参数 `text`：文本。
+- 返回：解码结果。
+#### `Base64Fast::StandardAlphabet`（方法）
+
+```cpp
+static const char* StandardAlphabet() noexcept
+```
+
+标准字母表。
+
+- 返回：64 字符表指针。
+#### `Base64Fast::UrlAlphabet`（方法）
+
+```cpp
+static const char* UrlAlphabet() noexcept
+```
+
+URL 安全字母表。
+
+- 返回：64 字符表指针。
+#### `Base64Fast::DecodeTable`（方法）
+
+```cpp
+static const UInt8* DecodeTable() noexcept
+```
+
+解码查表（0–63 为有效值，0xFF 为非法）。
+
+- 返回：256 项表指针。
 ## ASL/Cryptography/Blake2.h
 
 #### `Blake2b`（类型）

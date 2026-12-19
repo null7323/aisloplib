@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--serialization">ASL API 参考 · Serialization</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>13</td></tr>
-<tr><td>类型 / 别名</td><td>53</td></tr>
-<tr><td>方法 / 函数</td><td>408</td></tr>
+<tr><td>头文件</td><td>14</td></tr>
+<tr><td>类型 / 别名</td><td>54</td></tr>
+<tr><td>方法 / 函数</td><td>414</td></tr>
 <tr><td>字段</td><td>56</td></tr>
 <tr><td>枚举值</td><td>32</td></tr>
-<tr><td>符号总数</td><td>549</td></tr>
-<tr><td>已文档化</td><td>549</td></tr>
+<tr><td>符号总数</td><td>556</td></tr>
+<tr><td>已文档化</td><td>556</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Serialization/Json.h</code></li><li><code>ASL/Serialization/JsonConverter.h</code></li><li><code>ASL/Serialization/JsonDocument.h</code></li><li><code>ASL/Serialization/JsonPatch.h</code></li><li><code>ASL/Serialization/JsonPathLite.h</code></li><li><code>ASL/Serialization/JsonSchema.h</code></li><li><code>ASL/Serialization/JsonSerializer.h</code></li><li><code>ASL/Serialization/Protobuf.h</code></li><li><code>ASL/Serialization/Serialization.h</code></li><li><code>ASL/Serialization/Utf8JsonReader.h</code></li><li><code>ASL/Serialization/Utf8JsonWriter.h</code></li><li><code>ASL/Serialization/Json/JsonCanonical.h</code></li><li><code>ASL/Serialization/Json/JsonNode.h</code></li></ul>
+<ul><li><code>ASL/Serialization/Json.h</code></li><li><code>ASL/Serialization/JsonConverter.h</code></li><li><code>ASL/Serialization/JsonDocument.h</code></li><li><code>ASL/Serialization/JsonPatch.h</code></li><li><code>ASL/Serialization/JsonPathLite.h</code></li><li><code>ASL/Serialization/JsonScan.h</code></li><li><code>ASL/Serialization/JsonSchema.h</code></li><li><code>ASL/Serialization/JsonSerializer.h</code></li><li><code>ASL/Serialization/Protobuf.h</code></li><li><code>ASL/Serialization/Serialization.h</code></li><li><code>ASL/Serialization/Utf8JsonReader.h</code></li><li><code>ASL/Serialization/Utf8JsonWriter.h</code></li><li><code>ASL/Serialization/Json/JsonCanonical.h</code></li><li><code>ASL/Serialization/Json/JsonNode.h</code></li></ul>
 <h2 id="asl-serialization-jsonh">ASL/Serialization/Json.h</h2>
 <h4 id="jsontype类型"><code>JsonType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class JsonType : UInt8 {</code></pre>
@@ -1058,6 +1058,33 @@
 <pre><code class="language-cpp">static bool TryGetInteger(StringView document, StringView path, Int64&amp; output)</code></pre>
 <p>按路径取整数。</p>
 <ul><li>参数 <code>document</code>：JSON 文本。</li><li>参数 <code>path</code>：路径（如 $.a.b[0]）。</li><li>参数 <code>output</code>：输出整数。</li><li>返回：路径存在且为整数返回 true。</li></ul>
+<h2 id="asl-serialization-jsonscanh">ASL/Serialization/JsonScan.h</h2>
+<h4 id="jsonscan类型"><code>JsonScan</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonScan final {</code></pre>
+<p>JSON 只读扫描器。</p>
+<h4 id="jsonscanjsonscan方法"><code>JsonScan::JsonScan</code>（方法）</h4>
+<pre><code class="language-cpp">JsonScan()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="jsonscanskipwhitespace方法"><code>JsonScan::SkipWhitespace</code>（方法）</h4>
+<pre><code class="language-cpp">static void SkipWhitespace(StringView text, SizeType&amp; position) noexcept</code></pre>
+<p>跳过空白（空格、制表、回车、换行）。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>参数 <code>position</code>：游标。</li></ul>
+<h4 id="jsonscanskipvalue方法"><code>JsonScan::SkipValue</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SkipValue(StringView text, SizeType&amp; position, Int32 maxDepth = 64) noexcept</code></pre>
+<p>跳过一个完整的 JSON 值。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>参数 <code>position</code>：游标（成功时停在值之后）。</li><li>参数 <code>maxDepth</code>：最大嵌套深度。</li><li>返回：成功返回 true；失败时游标不变。</li></ul>
+<h4 id="jsonscanisvalidvalue方法"><code>JsonScan::IsValidValue</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidValue(StringView text) noexcept</code></pre>
+<p>校验整段文本是否恰好是一个 JSON 值。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="jsonscantryreadstring方法"><code>JsonScan::TryReadString</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryReadString(StringView text, SizeType&amp; position, String&amp; value) noexcept</code></pre>
+<p>解码一个 JSON 字符串（调用时游标须指向引号）。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>参数 <code>position</code>：游标（成功时停在闭引号之后）。</li><li>参数 <code>value</code>：输出解码结果。</li><li>返回：成功返回 true；失败时游标与输出不变。</li></ul>
+<h4 id="jsonscancountarrayelements方法"><code>JsonScan::CountArrayElements</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountArrayElements(StringView text) noexcept</code></pre>
+<p>统计顶层数组的元素个数。</p>
+<ul><li>参数 <code>text</code>：数组文本。</li><li>返回：元素个数；非法输入返回 InvalidIndex。</li></ul>
 <h2 id="asl-serialization-jsonschemah">ASL/Serialization/JsonSchema.h</h2>
 <h4 id="schemaerror类型"><code>SchemaError</code>（类型）</h4>
 <pre><code class="language-cpp">struct SchemaError final {</code></pre>

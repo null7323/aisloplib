@@ -1382,6 +1382,14 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/Utf8Scan.h"
         "ASL/Cryptography/Base64Fast.h"
         "ASL/Compression/LzfFast.h"
+        "ASL/Text/LineIndex.h"
+        "ASL/Text/TextRankFast.h"
+        "ASL/Net/HttpHeaderScan.h"
+        "ASL/Serialization/JsonScan.h"
+        "ASL/Collections/GapBufferBatch.h"
+        "ASL/Net/HttpQueryScan.h"
+        "ASL/Text/PorterStemmerFast.h"
+        "ASL/Text/CaseFoldFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

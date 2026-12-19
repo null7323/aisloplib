@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 109 |
-| 类型 / 别名 | 333 |
-| 方法 / 函数 | 2202 |
+| 头文件 | 110 |
+| 类型 / 别名 | 334 |
+| 方法 / 函数 | 2209 |
 | 字段 | 67 |
 | 枚举值 | 5 |
-| 符号总数 | 2607 |
-| 已文档化 | 2607 |
+| 符号总数 | 2615 |
+| 已文档化 | 2615 |
 
 ## 头文件
 
@@ -52,6 +52,7 @@
 - `ASL/Collections/FlatSet.h`
 - `ASL/Collections/ForwardLinkedList.h`
 - `ASL/Collections/GapBuffer.h`
+- `ASL/Collections/GapBufferBatch.h`
 - `ASL/Collections/HashSet.h`
 - `ASL/Collections/HeapsAndQueues.h`
 - `ASL/Collections/IndexBinaryHeap.h`
@@ -8797,6 +8798,99 @@ void Swap(GapBuffer<T>& left, GapBuffer<T>& right) noexcept
 - 参数 `left`：输入参数 `left`。
 - 参数 `right`：输入参数 `right`。
 - 返回：操作结果。
+## ASL/Collections/GapBufferBatch.h
+
+#### `GapBufferBatch`（类型）
+
+```cpp
+class GapBufferBatch final {
+```
+
+GapBuffer 批量编辑工具。
+
+- 类型参数 `T`：元素类型。
+#### `GapBufferBatch::GapBufferBatch`（方法）
+
+```cpp
+GapBufferBatch()
+```
+
+静态类，禁止实例化。
+
+#### `GapBufferBatch::Insert`（方法）
+
+```cpp
+static void Insert(GapBuffer<T>& buffer, SizeType position, const T* data, SizeType count)
+```
+
+在指定位置插入一段元素。
+
+- 参数 `buffer`：目标缓冲。
+- 参数 `position`：逻辑下标。
+- 参数 `data`：源数据（count 非零时不可为空）。
+- 参数 `count`：元素个数。
+#### `GapBufferBatch::Delete`（方法）
+
+```cpp
+static SizeType Delete(GapBuffer<T>& buffer, SizeType position, SizeType count)
+```
+
+删除指定位置起的一段元素。
+
+- 参数 `buffer`：目标缓冲。
+- 参数 `position`：逻辑下标。
+- 参数 `count`：希望删除的元素个数。
+- 返回：实际删除的元素个数。
+#### `GapBufferBatch::Replace`（方法）
+
+```cpp
+static SizeType Replace(GapBuffer<T>& buffer, SizeType position, SizeType removeCount, const T* data, SizeType count)
+```
+
+用一段元素替换指定区间。
+
+- 参数 `buffer`：目标缓冲。
+- 参数 `position`：起始逻辑下标。
+- 参数 `removeCount`：要删除的元素个数。
+- 参数 `data`：新数据（count 非零时不可为空）。
+- 参数 `count`：新数据元素个数。
+- 返回：实际删除的元素个数。
+#### `GapBufferBatch::FindChar`（方法）
+
+```cpp
+static SizeType FindChar(const GapBuffer<T>& buffer, T value, SizeType start = 0)
+```
+
+查找单个元素的首次出现。
+
+- 参数 `buffer`：缓冲。
+- 参数 `value`：目标元素。
+- 参数 `start`：起始逻辑下标。
+- 返回：下标；未找到返回 InvalidIndex。
+#### `GapBufferBatch::Find`（方法）
+
+```cpp
+static SizeType Find(const GapBuffer<T>& buffer, const T* pattern, SizeType count, SizeType start = 0)
+```
+
+查找一段序列的首次出现。
+
+- 参数 `buffer`：缓冲。
+- 参数 `pattern`：模式数据。
+- 参数 `count`：模式长度。
+- 参数 `start`：起始逻辑下标。
+- 返回：起始下标；未找到返回 InvalidIndex。
+#### `GapBufferBatch::Count`（方法）
+
+```cpp
+static SizeType Count(const GapBuffer<T>& buffer, T value)
+```
+
+统计某元素出现次数。
+
+- 参数 `buffer`：缓冲。
+- 参数 `value`：目标元素。
+- 返回：次数。
 ## ASL/Collections/HashSet.h
 
 #### `HashSet`（类型）

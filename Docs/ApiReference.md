@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 1649 |
-| 符号总数 | 46064 |
-| 已文档化 | 46064 |
+| 头文件 | 1661 |
+| 符号总数 | 46189 |
+| 已文档化 | 46189 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -24,12 +24,12 @@
 | [Channels](api-Channels.md) | 3 | 14 | 59 | 18 | 95 | 100.00% |
 | [Cli](api-Cli.md) | 1 | 1 | 15 | 0 | 16 | 100.00% |
 | [CodeDom](api-CodeDom.md) | 32 | 142 | 357 | 237 | 788 | 100.00% |
-| [Collections](api-Collections.md) | 109 | 333 | 2202 | 67 | 2607 | 100.00% |
+| [Collections](api-Collections.md) | 110 | 334 | 2209 | 67 | 2615 | 100.00% |
 | [ComponentModel](api-ComponentModel.md) | 6 | 40 | 178 | 16 | 234 | 100.00% |
-| [Compression](api-Compression.md) | 25 | 51 | 243 | 53 | 354 | 100.00% |
+| [Compression](api-Compression.md) | 26 | 53 | 246 | 53 | 362 | 100.00% |
 | [Configuration](api-Configuration.md) | 7 | 30 | 171 | 24 | 245 | 100.00% |
 | [Core](api-Core.md) | 28 | 166 | 752 | 54 | 1171 | 100.00% |
-| [Cryptography](api-Cryptography.md) | 39 | 144 | 568 | 148 | 912 | 100.00% |
+| [Cryptography](api-Cryptography.md) | 40 | 145 | 576 | 148 | 921 | 100.00% |
 | [Data](api-Data.md) | 9 | 76 | 597 | 51 | 802 | 100.00% |
 | [Decimal.h](api-Decimal.h.md) | 1 | 21 | 231 | 55 | 311 | 100.00% |
 | [Diagnostics](api-Diagnostics.md) | 20 | 108 | 511 | 134 | 816 | 100.00% |
@@ -52,7 +52,7 @@
 | [Media](api-Media.md) | 4 | 17 | 76 | 19 | 120 | 100.00% |
 | [Memory](api-Memory.md) | 14 | 90 | 415 | 106 | 611 | 100.00% |
 | [Microsoft](api-Microsoft.md) | 1 | 3 | 35 | 0 | 45 | 100.00% |
-| [Net](api-Net.md) | 85 | 312 | 1217 | 578 | 2543 | 100.00% |
+| [Net](api-Net.md) | 87 | 316 | 1232 | 582 | 2566 | 100.00% |
 | [Network](api-Network.md) | 10 | 29 | 190 | 46 | 308 | 100.00% |
 | [Numerics](api-Numerics.md) | 52 | 69 | 548 | 69 | 696 | 100.00% |
 | [OSLibrary](api-OSLibrary.md) | 29 | 100 | 458 | 217 | 1011 | 100.00% |
@@ -63,11 +63,11 @@
 | [Runtime](api-Runtime.md) | 24 | 91 | 634 | 16 | 793 | 100.00% |
 | [Scripting](api-Scripting.md) | 39 | 123 | 576 | 233 | 1080 | 100.00% |
 | [Security](api-Security.md) | 10 | 41 | 280 | 17 | 396 | 100.00% |
-| [Serialization](api-Serialization.md) | 13 | 53 | 408 | 56 | 549 | 100.00% |
+| [Serialization](api-Serialization.md) | 14 | 54 | 414 | 56 | 556 | 100.00% |
 | [ServiceProcess](api-ServiceProcess.md) | 2 | 11 | 35 | 12 | 81 | 100.00% |
 | [SignalProcessing](api-SignalProcessing.md) | 15 | 54 | 163 | 192 | 444 | 100.00% |
 | [String.h](api-String.h.md) | 1 | 50 | 327 | 2 | 379 | 100.00% |
-| [Text](api-Text.md) | 70 | 161 | 690 | 179 | 1132 | 100.00% |
+| [Text](api-Text.md) | 76 | 171 | 735 | 194 | 1202 | 100.00% |
 | [Threading](api-Threading.md) | 32 | 121 | 717 | 68 | 911 | 100.00% |
 | [Time](api-Time.md) | 20 | 51 | 508 | 88 | 665 | 100.00% |
 | [Timers](api-Timers.md) | 5 | 18 | 69 | 16 | 109 | 100.00% |

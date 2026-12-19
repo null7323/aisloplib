@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 85 |
-| 类型 / 别名 | 312 |
-| 方法 / 函数 | 1217 |
-| 字段 | 578 |
+| 头文件 | 87 |
+| 类型 / 别名 | 316 |
+| 方法 / 函数 | 1232 |
+| 字段 | 582 |
 | 枚举值 | 436 |
-| 符号总数 | 2543 |
-| 已文档化 | 2543 |
+| 符号总数 | 2566 |
+| 已文档化 | 2566 |
 
 ## 头文件
 
@@ -21,7 +21,9 @@
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
 - `ASL/Net/Http3Frame.h`
+- `ASL/Net/HttpHeaderScan.h`
 - `ASL/Net/HttpMiddleware.h`
+- `ASL/Net/HttpQueryScan.h`
 - `ASL/Net/HttpRouter.h`
 - `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
@@ -1155,6 +1157,125 @@ static std::vector<UInt8> BuildMaxPushId(UInt64 pushId)
 
 MAX_PUSH_ID 载荷。
 
+## ASL/Net/HttpHeaderScan.h
+
+#### `HttpHeaderView`（类型）
+
+```cpp
+struct HttpHeaderView {
+```
+
+一个头部字段的只读视图。
+
+#### `HttpHeaderView::Name`（字段）
+
+```cpp
+StringView Name
+```
+
+字段名（去首尾 OWS，指向输入文本）。
+
+#### `HttpHeaderView::Value`（字段）
+
+```cpp
+StringView Value
+```
+
+字段值（去首尾 OWS，指向输入文本）。
+
+#### `HttpHeaderScan`（类型）
+
+```cpp
+class HttpHeaderScan final {
+```
+
+HTTP 头部零拷贝扫描器。
+
+#### `HttpHeaderScan::HttpHeaderScan`（方法）
+
+```cpp
+HttpHeaderScan()
+```
+
+静态类，禁止实例化。
+
+#### `HttpHeaderScan::FindHeaderEnd`（方法）
+
+```cpp
+static SizeType FindHeaderEnd(StringView head)
+```
+
+查找头部结束位置（含空行）。
+
+- 参数 `head`：从第一行开始的头部文本。
+- 返回：消息体起点；未找到返回 InvalidIndex。
+#### `HttpHeaderScan::TryReadHeaderLine`（方法）
+
+```cpp
+static bool TryReadHeaderLine(StringView text, SizeType& position, HttpHeaderView& header)
+```
+
+读取一行头部。
+
+- 参数 `text`：头部文本。
+- 参数 `position`：游标：成功时推进到下一行。
+- 参数 `header`：输出字段视图。
+- 返回：读到有效字段返回 true；遇到空行/结尾/非法行返回 false。
+#### `HttpHeaderScan::TryGetHeader`（方法）
+
+```cpp
+static bool TryGetHeader(StringView head, StringView name, StringView& value)
+```
+
+取指定字段的值（名字大小写不敏感，返回第一个匹配）。
+
+- 参数 `head`：头部文本。
+- 参数 `name`：字段名。
+- 参数 `value`：输出值视图。
+- 返回：找到返回 true。
+#### `HttpHeaderScan::TryParseContentLength`（方法）
+
+```cpp
+static bool TryParseContentLength(StringView head, SizeType& length)
+```
+
+解析 Content-Length。
+
+- 参数 `head`：头部文本。
+- 参数 `length`：输出长度。
+- 返回：存在且为合法无符号十进制数返回 true。
+#### `HttpHeaderScan::CountHeaders`（方法）
+
+```cpp
+static SizeType CountHeaders(StringView head)
+```
+
+统计头部字段个数（不含空行）。
+
+- 参数 `head`：头部文本。
+- 返回：字段个数。
+#### `HttpHeaderScan::ContainsToken`（方法）
+
+```cpp
+static bool ContainsToken(StringView value, StringView token)
+```
+
+逗号分隔列表中是否包含指定 token（大小写不敏感）。
+
+- 参数 `value`：列表文本，如 "gzip, deflate"。
+- 参数 `token`：目标 token。
+- 返回：包含返回 true。
+#### `HttpHeaderScan::AsciiCaseEqual`（方法）
+
+```cpp
+static bool AsciiCaseEqual(StringView left, StringView right) noexcept
+```
+
+ASCII 大小写不敏感比较。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：相等返回 true。
 ## ASL/Net/HttpMiddleware.h
 
 #### `HttpHeaderPair`（类型）
@@ -1411,6 +1532,111 @@ static HttpMiddleware MakeRequireHeader(const String& headerName)
 
 - 参数 `headerName`：请求头名。
 - 返回：中间件。
+## ASL/Net/HttpQueryScan.h
+
+#### `HttpQueryParam`（类型）
+
+```cpp
+struct HttpQueryParam {
+```
+
+一个查询参数（指向原查询串的视图）。
+
+#### `HttpQueryParam::Name`（字段）
+
+```cpp
+StringView Name
+```
+
+参数名（未解码）。
+
+#### `HttpQueryParam::Value`（字段）
+
+```cpp
+StringView Value
+```
+
+参数值（未解码；无等号时为空视图）。
+
+#### `HttpQueryScan`（类型）
+
+```cpp
+class HttpQueryScan final {
+```
+
+查询串解析与组件编解码。
+
+#### `HttpQueryScan::HttpQueryScan`（方法）
+
+```cpp
+HttpQueryScan()
+```
+
+静态类，禁止实例化。
+
+#### `HttpQueryScan::Split`（方法）
+
+```cpp
+static void Split(StringView query, Collections::List<HttpQueryParam>& parameters, SizeType limit = InvalidIndex)
+```
+
+切分查询串。
+
+- 参数 `query`：查询串（可带前导 '?'）。
+- 参数 `parameters`：输出列表（会先清空）。
+- 参数 `limit`：最多输出个数；InvalidIndex 表示不限。
+#### `HttpQueryScan::TryGet`（方法）
+
+```cpp
+static bool TryGet(StringView query, StringView name, StringView& value)
+```
+
+取指定参数的值（名字区分大小写，返回第一次出现）。
+
+- 参数 `query`：查询串。
+- 参数 `name`：参数名（未解码）。
+- 参数 `value`：输出值视图。
+- 返回：找到返回 true。
+#### `HttpQueryScan::Count`（方法）
+
+```cpp
+static SizeType Count(StringView query)
+```
+
+统计参数个数（空段不计）。
+
+- 参数 `query`：查询串。
+- 返回：参数个数。
+#### `HttpQueryScan::EncodeComponent`（方法）
+
+```cpp
+static String EncodeComponent(StringView text)
+```
+
+编码一个查询组件（空格 → '+'）。
+
+- 参数 `text`：原文。
+- 返回：编码结果。
+#### `HttpQueryScan::DecodeComponent`（方法）
+
+```cpp
+static String DecodeComponent(StringView text)
+```
+
+解码一个查询组件（'+' → 空格，非法 % 原样保留）。
+
+- 参数 `text`：编码文本。
+- 返回：解码结果。
+#### `HttpQueryScan::HexValue`（方法）
+
+```cpp
+static int HexValue(char c) noexcept
+```
+
+十六进制字符转数值。
+
+- 参数 `c`：字符。
+- 返回：0–15；非法返回 -1。
 ## ASL/Net/HttpRouter.h
 
 #### `HttpRouteParameter`（类型）
