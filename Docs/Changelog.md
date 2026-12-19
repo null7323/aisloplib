@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### Rust 结构体/枚举代码生成
+- 新增 ASL/CodeDom/RustEmitter.h：结构体/枚举 derive、文档注释、Option 包装、类型映射及失败保持输出。
+
 ### Go 结构体代码生成
 - 新增 ASL/CodeDom/GoEmitter.h：package/import/注释/字段/json 标签与 omitempty、类型映射及失败保持输出。
 

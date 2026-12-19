@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 23 |
-| 类型 / 别名 | 102 |
-| 方法 / 函数 | 323 |
-| 字段 | 128 |
+| 头文件 | 24 |
+| 类型 / 别名 | 106 |
+| 方法 / 函数 | 326 |
+| 字段 | 139 |
 | 枚举值 | 52 |
-| 符号总数 | 605 |
-| 已文档化 | 605 |
+| 符号总数 | 623 |
+| 已文档化 | 623 |
 
 ## 头文件
 
@@ -31,6 +31,7 @@
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
 - `ASL/CodeDom/ProtoSchemaGenerator.h`
+- `ASL/CodeDom/RustEmitter.h`
 - `ASL/CodeDom/ShaderDiagnostic.h`
 - `ASL/CodeDom/SourceGenerator.h`
 - `ASL/CodeDom/SqlDdlGenerator.h`
@@ -4690,6 +4691,160 @@ static bool IsValidIdentifier(StringView name)
 是否为合法 proto 标识符。
 
 - 参数 `name`：名字。
+- 返回：合法返回 true。
+## ASL/CodeDom/RustEmitter.h
+
+#### `RustField`（类型）
+
+```cpp
+struct RustField final {
+```
+
+Rust 结构体字段描述。
+
+#### `RustField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名（snake_case）。
+
+#### `RustField::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型（常用语言类型名或 Rust 类型名）。
+
+#### `RustField::Optional`（字段）
+
+```cpp
+bool Optional = false
+```
+
+是否包装为 Option<T>。
+
+#### `RustField::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+字段文档注释。
+
+#### `RustVariant`（类型）
+
+```cpp
+struct RustVariant final {
+```
+
+Rust 枚举变体描述。
+
+#### `RustVariant::Name`（字段）
+
+```cpp
+String Name
+```
+
+变体名（UpperCamelCase）。
+
+#### `RustVariant::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+变体文档注释。
+
+#### `RustType`（类型）
+
+```cpp
+struct RustType final {
+```
+
+Rust 类型描述（结构体或枚举）。
+
+#### `RustType::Name`（字段）
+
+```cpp
+String Name
+```
+
+类型名。
+
+#### `RustType::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+类型文档注释。
+
+#### `RustType::IsEnum`（字段）
+
+```cpp
+bool IsEnum = false
+```
+
+为 true 时按枚举生成，否则按结构体生成。
+
+#### `RustType::Fields`（字段）
+
+```cpp
+Collections::List<RustField> Fields
+```
+
+结构体字段列表（IsEnum 为 false 时使用）。
+
+#### `RustType::Variants`（字段）
+
+```cpp
+Collections::List<RustVariant> Variants
+```
+
+枚举变体列表（IsEnum 为 true 时使用）。
+
+#### `RustEmitter`（类型）
+
+```cpp
+class RustEmitter final {
+```
+
+Rust 结构体 / 枚举代码生成器。
+
+#### `RustEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const RustType& descriptor, String& output, String* error = nullptr)
+```
+
+生成 Rust 类型定义。
+
+- 参数 `descriptor`：类型描述。
+- 参数 `output`：输出：生成的源码；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `RustEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 Rust 类型。
+
+- 参数 `type`：类型名（支持 "T[]" 切片后缀）。
+- 返回：Rust 类型名。
+#### `RustEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name) noexcept
+```
+
+判断是否为合法 Rust 标识符（字母或下划线开头，后接字母/数字/下划线）。
+
+- 参数 `name`：标识符文本。
 - 返回：合法返回 true。
 ## ASL/CodeDom/ShaderDiagnostic.h
 

@@ -1356,6 +1356,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Dynamic/DynamicCoercion.h"
         # 第 787 批（Go 结构体代码生成）
         "ASL/CodeDom/GoEmitter.h"
+        # 第 788 批（Rust 结构体/枚举代码生成）
+        "ASL/CodeDom/RustEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
