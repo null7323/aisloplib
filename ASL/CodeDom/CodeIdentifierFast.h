@@ -133,7 +133,7 @@ namespace ASL::CodeDom
             for (SizeType i = 0; i < text.Length(); ++i)
             {
                 const char ch = text[i];
-                if (!IsPart(ch))
+                if (!IsPart(ch) || ch == '_')
                 {
                     capitalize = true;
                     continue;
