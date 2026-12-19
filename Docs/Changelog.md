@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本微基准测试
+- 新增 ASL/Scripting/ScriptBenchmark.h：预热+多轮迭代计时、min/mean/median/max 统计、步数上限与套件格式。
+
 ### 脚本断言运行器
 - 新增 ASL/Scripting/ScriptAssert.h：assert/assertEq/fail 宿主函数、真值规则、失败汇总与报告格式化。
 

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 33 |
-| 类型 / 别名 | 103 |
-| 方法 / 函数 | 541 |
-| 字段 | 157 |
+| 头文件 | 34 |
+| 类型 / 别名 | 108 |
+| 方法 / 函数 | 547 |
+| 字段 | 176 |
 | 枚举值 | 148 |
-| 符号总数 | 949 |
-| 已文档化 | 949 |
+| 符号总数 | 979 |
+| 已文档化 | 979 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `ASL/Scripting/RegisterMachine.h`
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptAssert.h`
+- `ASL/Scripting/ScriptBenchmark.h`
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
 - `ASL/Scripting/ScriptModuleCache.h`
@@ -5059,6 +5060,262 @@ Report LastReport() const
 取最近一次运行的状态（不含历史）。
 
 - 返回：内部报告副本。
+## ASL/Scripting/ScriptBenchmark.h
+
+#### `ScriptBenchmark`（类型）
+
+```cpp
+class ScriptBenchmark final {
+```
+
+脚本微基准运行器。
+
+#### `ScriptBenchmark::Options`（类型）
+
+```cpp
+struct Options final {
+```
+
+基准运行选项。
+
+#### `ScriptBenchmark::Options::Warmup`（字段）
+
+```cpp
+SizeType Warmup = 1
+```
+
+预热迭代次数（不计入统计）。
+
+#### `ScriptBenchmark::Options::Iterations`（字段）
+
+```cpp
+SizeType Iterations = 5
+```
+
+计时迭代次数。
+
+#### `ScriptBenchmark::Options::MaxSteps`（字段）
+
+```cpp
+SizeType MaxSteps = 1000000
+```
+
+每次迭代的最大 VM 步数。
+
+#### `ScriptBenchmark::RunResult`（类型）
+
+```cpp
+struct RunResult final {
+```
+
+单条用例的计时结果。
+
+#### `ScriptBenchmark::RunResult::Name`（字段）
+
+```cpp
+String Name
+```
+
+用例名称。
+
+#### `ScriptBenchmark::RunResult::Success`（字段）
+
+```cpp
+bool Success = false
+```
+
+全部迭代是否成功。
+
+#### `ScriptBenchmark::RunResult::Error`（字段）
+
+```cpp
+String Error
+```
+
+失败原因（编译 / 运行错误）。
+
+#### `ScriptBenchmark::RunResult::Iterations`（字段）
+
+```cpp
+SizeType Iterations
+```
+
+实际完成的计时迭代次数。
+
+#### `ScriptBenchmark::RunResult::TotalMs`（字段）
+
+```cpp
+Float64 TotalMs = 0.0
+```
+
+计时迭代总耗时（毫秒）。
+
+#### `ScriptBenchmark::RunResult::MinMs`（字段）
+
+```cpp
+Float64 MinMs = 0.0
+```
+
+单次最短耗时（毫秒）。
+
+#### `ScriptBenchmark::RunResult::MeanMs`（字段）
+
+```cpp
+Float64 MeanMs = 0.0
+```
+
+单次平均耗时（毫秒）。
+
+#### `ScriptBenchmark::RunResult::MedianMs`（字段）
+
+```cpp
+Float64 MedianMs = 0.0
+```
+
+单次中位耗时（毫秒）。
+
+#### `ScriptBenchmark::RunResult::MaxMs`（字段）
+
+```cpp
+Float64 MaxMs = 0.0
+```
+
+单次最长耗时（毫秒）。
+
+#### `ScriptBenchmark::RunResult::Output`（字段）
+
+```cpp
+String Output
+```
+
+最后一次迭代的脚本 print 输出。
+
+#### `ScriptBenchmark::Case`（类型）
+
+```cpp
+struct Case final {
+```
+
+一条基准用例定义。
+
+#### `ScriptBenchmark::Case::Name`（字段）
+
+```cpp
+String Name
+```
+
+用例名称。
+
+#### `ScriptBenchmark::Case::Source`（字段）
+
+```cpp
+String Source
+```
+
+脚本源码。
+
+#### `ScriptBenchmark::Case::Language`（字段）
+
+```cpp
+ScriptLanguage Language = ScriptLanguage::JavaScript
+```
+
+语言前端。
+
+#### `ScriptBenchmark::SuiteResult`（类型）
+
+```cpp
+struct SuiteResult final {
+```
+
+一组用例的执行结果。
+
+#### `ScriptBenchmark::SuiteResult::AllSuccess`（字段）
+
+```cpp
+bool AllSuccess = true
+```
+
+是否全部用例成功。
+
+#### `ScriptBenchmark::SuiteResult::Results`（字段）
+
+```cpp
+Collections::List<RunResult> Results
+```
+
+各用例结果（与输入顺序一致）。
+
+#### `ScriptBenchmark::SuiteResult::TotalMs`（字段）
+
+```cpp
+Float64 TotalMs = 0.0
+```
+
+全部用例累计计时耗时（毫秒）。
+
+#### `ScriptBenchmark::Engine`（方法）
+
+```cpp
+ScriptEngine& Engine() noexcept
+```
+
+取内部脚本引擎（用于预设全局变量或宿主函数）。
+
+- 返回：脚本引擎引用。
+#### `ScriptBenchmark::Engine`（方法）
+
+```cpp
+const ScriptEngine& Engine() const noexcept
+```
+
+取内部脚本引擎（只读）。
+
+- 返回：脚本引擎常量引用。
+#### `ScriptBenchmark::Run`（方法）
+
+```cpp
+RunResult Run(const String& name, StringView source, const Options& options, ScriptLanguage language = ScriptLanguage::JavaScript)
+```
+
+运行单条基准用例。
+
+- 参数 `name`：用例名称。
+- 参数 `source`：脚本源码。
+- 参数 `options`：运行选项。
+- 参数 `language`：语言前端。
+- 返回：计时结果。
+#### `ScriptBenchmark::RunAll`（方法）
+
+```cpp
+SuiteResult RunAll(const Collections::List<Case>& cases, const Options& options)
+```
+
+按顺序运行一组用例。
+
+- 参数 `cases`：用例列表。
+- 参数 `options`：运行选项。
+- 返回：汇总结果。
+#### `ScriptBenchmark::Format`（方法）
+
+```cpp
+static String Format(const RunResult& result)
+```
+
+格式化单条结果（一行）。
+
+- 参数 `result`：计时结果。
+- 返回：描述文本。
+#### `ScriptBenchmark::FormatSuite`（方法）
+
+```cpp
+static String FormatSuite(const SuiteResult& suite)
+```
+
+格式化整组结果（逐行）。
+
+- 参数 `suite`：汇总结果。
+- 返回：多行描述文本。
 ## ASL/Scripting/ScriptDiagnosticFormatter.h
 
 #### `ScriptDiagnosticFormatter`（类型）

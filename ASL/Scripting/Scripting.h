@@ -73,3 +73,4 @@
 #include "ScriptModuleCache.h"
 #include "ScriptTemplate.h"
 #include "ScriptAssert.h"
+#include "ScriptBenchmark.h"

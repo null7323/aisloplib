@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--scripting">ASL API 参考 · Scripting</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>33</td></tr>
-<tr><td>类型 / 别名</td><td>103</td></tr>
-<tr><td>方法 / 函数</td><td>541</td></tr>
-<tr><td>字段</td><td>157</td></tr>
+<tr><td>头文件</td><td>34</td></tr>
+<tr><td>类型 / 别名</td><td>108</td></tr>
+<tr><td>方法 / 函数</td><td>547</td></tr>
+<tr><td>字段</td><td>176</td></tr>
 <tr><td>枚举值</td><td>148</td></tr>
-<tr><td>符号总数</td><td>949</td></tr>
-<tr><td>已文档化</td><td>949</td></tr>
+<tr><td>符号总数</td><td>979</td></tr>
+<tr><td>已文档化</td><td>979</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/ForthInterpreter.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/RegisterMachine.h</code></li><li><code>ASL/Scripting/SchemeInterpreter.h</code></li><li><code>ASL/Scripting/ScriptAssert.h</code></li><li><code>ASL/Scripting/ScriptDiagnosticFormatter.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptModuleCache.h</code></li><li><code>ASL/Scripting/ScriptRepl.h</code></li><li><code>ASL/Scripting/ScriptSourceMap.h</code></li><li><code>ASL/Scripting/ScriptTemplate.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
+<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/ForthInterpreter.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/RegisterMachine.h</code></li><li><code>ASL/Scripting/SchemeInterpreter.h</code></li><li><code>ASL/Scripting/ScriptAssert.h</code></li><li><code>ASL/Scripting/ScriptBenchmark.h</code></li><li><code>ASL/Scripting/ScriptDiagnosticFormatter.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptModuleCache.h</code></li><li><code>ASL/Scripting/ScriptRepl.h</code></li><li><code>ASL/Scripting/ScriptSourceMap.h</code></li><li><code>ASL/Scripting/ScriptTemplate.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
 <h2 id="asl-scripting-brainfuckinterpreterh">ASL/Scripting/BrainfuckInterpreter.h</h2>
 <h4 id="brainfuckresult类型"><code>BrainfuckResult</code>（类型）</h4>
 <pre><code class="language-cpp">struct BrainfuckResult {</code></pre>
@@ -2001,6 +2001,103 @@
 <pre><code class="language-cpp">Report LastReport() const</code></pre>
 <p>取最近一次运行的状态（不含历史）。</p>
 <ul><li>返回：内部报告副本。</li></ul>
+<h2 id="asl-scripting-scriptbenchmarkh">ASL/Scripting/ScriptBenchmark.h</h2>
+<h4 id="scriptbenchmark类型"><code>ScriptBenchmark</code>（类型）</h4>
+<pre><code class="language-cpp">class ScriptBenchmark final {</code></pre>
+<p>脚本微基准运行器。</p>
+<h4 id="scriptbenchmarkoptions类型"><code>ScriptBenchmark::Options</code>（类型）</h4>
+<pre><code class="language-cpp">struct Options final {</code></pre>
+<p>基准运行选项。</p>
+<h4 id="scriptbenchmarkoptionswarmup字段"><code>ScriptBenchmark::Options::Warmup</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Warmup = 1</code></pre>
+<p>预热迭代次数（不计入统计）。</p>
+<h4 id="scriptbenchmarkoptionsiterations字段"><code>ScriptBenchmark::Options::Iterations</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Iterations = 5</code></pre>
+<p>计时迭代次数。</p>
+<h4 id="scriptbenchmarkoptionsmaxsteps字段"><code>ScriptBenchmark::Options::MaxSteps</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType MaxSteps = 1000000</code></pre>
+<p>每次迭代的最大 VM 步数。</p>
+<h4 id="scriptbenchmarkrunresult类型"><code>ScriptBenchmark::RunResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct RunResult final {</code></pre>
+<p>单条用例的计时结果。</p>
+<h4 id="scriptbenchmarkrunresultname字段"><code>ScriptBenchmark::RunResult::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>用例名称。</p>
+<h4 id="scriptbenchmarkrunresultsuccess字段"><code>ScriptBenchmark::RunResult::Success</code>（字段）</h4>
+<pre><code class="language-cpp">bool Success = false</code></pre>
+<p>全部迭代是否成功。</p>
+<h4 id="scriptbenchmarkrunresulterror字段"><code>ScriptBenchmark::RunResult::Error</code>（字段）</h4>
+<pre><code class="language-cpp">String Error</code></pre>
+<p>失败原因（编译 / 运行错误）。</p>
+<h4 id="scriptbenchmarkrunresultiterations字段"><code>ScriptBenchmark::RunResult::Iterations</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Iterations</code></pre>
+<p>实际完成的计时迭代次数。</p>
+<h4 id="scriptbenchmarkrunresulttotalms字段"><code>ScriptBenchmark::RunResult::TotalMs</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 TotalMs = 0.0</code></pre>
+<p>计时迭代总耗时（毫秒）。</p>
+<h4 id="scriptbenchmarkrunresultminms字段"><code>ScriptBenchmark::RunResult::MinMs</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MinMs = 0.0</code></pre>
+<p>单次最短耗时（毫秒）。</p>
+<h4 id="scriptbenchmarkrunresultmeanms字段"><code>ScriptBenchmark::RunResult::MeanMs</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MeanMs = 0.0</code></pre>
+<p>单次平均耗时（毫秒）。</p>
+<h4 id="scriptbenchmarkrunresultmedianms字段"><code>ScriptBenchmark::RunResult::MedianMs</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MedianMs = 0.0</code></pre>
+<p>单次中位耗时（毫秒）。</p>
+<h4 id="scriptbenchmarkrunresultmaxms字段"><code>ScriptBenchmark::RunResult::MaxMs</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 MaxMs = 0.0</code></pre>
+<p>单次最长耗时（毫秒）。</p>
+<h4 id="scriptbenchmarkrunresultoutput字段"><code>ScriptBenchmark::RunResult::Output</code>（字段）</h4>
+<pre><code class="language-cpp">String Output</code></pre>
+<p>最后一次迭代的脚本 print 输出。</p>
+<h4 id="scriptbenchmarkcase类型"><code>ScriptBenchmark::Case</code>（类型）</h4>
+<pre><code class="language-cpp">struct Case final {</code></pre>
+<p>一条基准用例定义。</p>
+<h4 id="scriptbenchmarkcasename字段"><code>ScriptBenchmark::Case::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>用例名称。</p>
+<h4 id="scriptbenchmarkcasesource字段"><code>ScriptBenchmark::Case::Source</code>（字段）</h4>
+<pre><code class="language-cpp">String Source</code></pre>
+<p>脚本源码。</p>
+<h4 id="scriptbenchmarkcaselanguage字段"><code>ScriptBenchmark::Case::Language</code>（字段）</h4>
+<pre><code class="language-cpp">ScriptLanguage Language = ScriptLanguage::JavaScript</code></pre>
+<p>语言前端。</p>
+<h4 id="scriptbenchmarksuiteresult类型"><code>ScriptBenchmark::SuiteResult</code>（类型）</h4>
+<pre><code class="language-cpp">struct SuiteResult final {</code></pre>
+<p>一组用例的执行结果。</p>
+<h4 id="scriptbenchmarksuiteresultallsuccess字段"><code>ScriptBenchmark::SuiteResult::AllSuccess</code>（字段）</h4>
+<pre><code class="language-cpp">bool AllSuccess = true</code></pre>
+<p>是否全部用例成功。</p>
+<h4 id="scriptbenchmarksuiteresultresults字段"><code>ScriptBenchmark::SuiteResult::Results</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;RunResult&gt; Results</code></pre>
+<p>各用例结果（与输入顺序一致）。</p>
+<h4 id="scriptbenchmarksuiteresulttotalms字段"><code>ScriptBenchmark::SuiteResult::TotalMs</code>（字段）</h4>
+<pre><code class="language-cpp">Float64 TotalMs = 0.0</code></pre>
+<p>全部用例累计计时耗时（毫秒）。</p>
+<h4 id="scriptbenchmarkengine方法"><code>ScriptBenchmark::Engine</code>（方法）</h4>
+<pre><code class="language-cpp">ScriptEngine&amp; Engine() noexcept</code></pre>
+<p>取内部脚本引擎（用于预设全局变量或宿主函数）。</p>
+<ul><li>返回：脚本引擎引用。</li></ul>
+<h4 id="scriptbenchmarkengine方法"><code>ScriptBenchmark::Engine</code>（方法）</h4>
+<pre><code class="language-cpp">const ScriptEngine&amp; Engine() const noexcept</code></pre>
+<p>取内部脚本引擎（只读）。</p>
+<ul><li>返回：脚本引擎常量引用。</li></ul>
+<h4 id="scriptbenchmarkrun方法"><code>ScriptBenchmark::Run</code>（方法）</h4>
+<pre><code class="language-cpp">RunResult Run(const String&amp; name, StringView source, const Options&amp; options, ScriptLanguage language = ScriptLanguage::JavaScript)</code></pre>
+<p>运行单条基准用例。</p>
+<ul><li>参数 <code>name</code>：用例名称。</li><li>参数 <code>source</code>：脚本源码。</li><li>参数 <code>options</code>：运行选项。</li><li>参数 <code>language</code>：语言前端。</li><li>返回：计时结果。</li></ul>
+<h4 id="scriptbenchmarkrunall方法"><code>ScriptBenchmark::RunAll</code>（方法）</h4>
+<pre><code class="language-cpp">SuiteResult RunAll(const Collections::List&lt;Case&gt;&amp; cases, const Options&amp; options)</code></pre>
+<p>按顺序运行一组用例。</p>
+<ul><li>参数 <code>cases</code>：用例列表。</li><li>参数 <code>options</code>：运行选项。</li><li>返回：汇总结果。</li></ul>
+<h4 id="scriptbenchmarkformat方法"><code>ScriptBenchmark::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(const RunResult&amp; result)</code></pre>
+<p>格式化单条结果（一行）。</p>
+<ul><li>参数 <code>result</code>：计时结果。</li><li>返回：描述文本。</li></ul>
+<h4 id="scriptbenchmarkformatsuite方法"><code>ScriptBenchmark::FormatSuite</code>（方法）</h4>
+<pre><code class="language-cpp">static String FormatSuite(const SuiteResult&amp; suite)</code></pre>
+<p>格式化整组结果（逐行）。</p>
+<ul><li>参数 <code>suite</code>：汇总结果。</li><li>返回：多行描述文本。</li></ul>
 <h2 id="asl-scripting-scriptdiagnosticformatterh">ASL/Scripting/ScriptDiagnosticFormatter.h</h2>
 <h4 id="scriptdiagnosticformatter类型"><code>ScriptDiagnosticFormatter</code>（类型）</h4>
 <pre><code class="language-cpp">class ScriptDiagnosticFormatter final {</code></pre>
