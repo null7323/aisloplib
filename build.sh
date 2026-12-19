@@ -1320,6 +1320,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/TmxMap.h"
         # 第 769 批（脚本源码行列索引）
         "ASL/Scripting/ScriptSourceMap.h"
+        # 第 770 批（脚本诊断格式化）
+        "ASL/Scripting/ScriptDiagnosticFormatter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

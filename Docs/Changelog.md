@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本诊断格式化
+- 新增 ASL/Scripting/ScriptDiagnosticFormatter.h：三行源码摘录/紧凑格式、条数截断与摘要、模块诊断重载。
+
 ### 脚本源码行列索引
 - 新增 ASL/Scripting/ScriptSourceMap.h：LF/CRLF/CR 行索引、偏移↔行列、行切片与摘录/脱字符。
 

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 93 |
-| 方法 / 函数 | 500 |
-| 字段 | 136 |
+| 头文件 | 29 |
+| 类型 / 别名 | 95 |
+| 方法 / 函数 | 506 |
+| 字段 | 140 |
 | 枚举值 | 148 |
-| 符号总数 | 877 |
-| 已文档化 | 877 |
+| 符号总数 | 889 |
+| 已文档化 | 889 |
 
 ## 头文件
 
@@ -36,6 +36,7 @@
 - `ASL/Scripting/RegisterAllocator.h`
 - `ASL/Scripting/RegisterMachine.h`
 - `ASL/Scripting/SchemeInterpreter.h`
+- `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
 - `ASL/Scripting/ScriptSourceMap.h`
 - `ASL/Scripting/ScriptValue.h`
@@ -4923,6 +4924,123 @@ String ToText(Int32 value) const
 
 - 参数 `value`：值句柄。
 - 返回：文本；句柄非法时返回占位文本 #invalid。
+## ASL/Scripting/ScriptDiagnosticFormatter.h
+
+#### `ScriptDiagnosticFormatter`（类型）
+
+```cpp
+class ScriptDiagnosticFormatter final {
+```
+
+脚本诊断文本格式化器。
+
+#### `ScriptDiagnosticFormatter::FormatOptions`（类型）
+
+```cpp
+struct FormatOptions final {
+```
+
+格式化选项。
+
+#### `ScriptDiagnosticFormatter::FormatOptions::IncludeSource`（字段）
+
+```cpp
+bool IncludeSource = true
+```
+
+是否附带源码摘录与脱字符指示行。
+
+#### `ScriptDiagnosticFormatter::FormatOptions::IncludeSummary`（字段）
+
+```cpp
+bool IncludeSummary = true
+```
+
+是否在末尾追加总数/显示数摘要行。
+
+#### `ScriptDiagnosticFormatter::FormatOptions::Context`（字段）
+
+```cpp
+SizeType Context = 40
+```
+
+摘录围绕目标列保留的最大字符数。
+
+#### `ScriptDiagnosticFormatter::FormatOptions::MaxDiagnostics`（字段）
+
+```cpp
+SizeType MaxDiagnostics
+```
+
+最多显示的诊断条数；0 表示不限制。
+
+#### `ScriptDiagnosticFormatter::Format`（方法）
+
+```cpp
+static String Format(StringView source, const Collections::List<ScriptDiagnostic>& diagnostics, const FormatOptions& options)
+```
+
+以默认格式渲染诊断列表。
+
+- 参数 `source`：对应源码文本。
+- 参数 `diagnostics`：诊断列表。
+- 参数 `options`：格式化选项。
+- 返回：格式化文本；无诊断时为空串。
+#### `ScriptDiagnosticFormatter::FormatModule`（方法）
+
+```cpp
+static String FormatModule(const ScriptModule& module, StringView source, const FormatOptions& options)
+```
+
+渲染编译模块自带的诊断列表。
+
+- 参数 `module`：编译产物。
+- 参数 `source`：对应源码文本。
+- 参数 `options`：格式化选项。
+- 返回：格式化文本；无诊断时为空串。
+#### `ScriptDiagnosticFormatter::Format`（方法）
+
+```cpp
+static String Format(StringView source, const Collections::List<ScriptDiagnostic>& diagnostics)
+```
+
+以默认选项渲染诊断列表。
+
+- 参数 `source`：对应源码文本。
+- 参数 `diagnostics`：诊断列表。
+- 返回：格式化文本；无诊断时为空串。
+#### `ScriptDiagnosticFormatter::FormatModule`（方法）
+
+```cpp
+static String FormatModule(const ScriptModule& module, StringView source)
+```
+
+以默认选项渲染编译模块诊断。
+
+- 参数 `module`：编译产物。
+- 参数 `source`：对应源码文本。
+- 返回：格式化文本；无诊断时为空串。
+#### `ScriptDiagnosticFormatter::Compact`（方法）
+
+```cpp
+static String Compact(const Collections::List<ScriptDiagnostic>& diagnostics, SizeType maxDiagnostics = 0)
+```
+
+紧凑单行格式："行:列: 消息"，逐行输出。
+
+- 参数 `diagnostics`：诊断列表。
+- 参数 `maxDiagnostics`：最多显示条数；0 表示不限制。
+- 返回：每行一条诊断的文本；无诊断时为空串。
+#### `ScriptDiagnosticFormatter::FirstLine`（方法）
+
+```cpp
+static String FirstLine( const Collections::List<ScriptDiagnostic>& diagnostics)
+```
+
+取首条诊断的紧凑文本（无诊断时返回空串）。
+
+- 参数 `diagnostics`：诊断列表。
+- 返回："行:列: 消息"；无诊断时为空串。
 ## ASL/Scripting/ScriptEngine.h
 
 #### `ScriptLanguage`（类型）
