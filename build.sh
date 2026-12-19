@@ -1342,6 +1342,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/RegisterOptimizer.h"
         # 第 780 批（命名脚本会话）
         "ASL/Scripting/ScriptSession.h"
+        # 第 781 批（动态值查询管道）
+        "ASL/Dynamic/DynamicQuery.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

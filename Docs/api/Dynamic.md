@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 3 |
-| 类型 / 别名 | 11 |
-| 方法 / 函数 | 76 |
+| 头文件 | 4 |
+| 类型 / 别名 | 12 |
+| 方法 / 函数 | 83 |
 | 字段 | 1 |
 | 枚举值 | 7 |
-| 符号总数 | 95 |
-| 已文档化 | 95 |
+| 符号总数 | 103 |
+| 已文档化 | 103 |
 
 ## 头文件
 
 - `ASL/Dynamic/DynamicDispatch.h`
+- `ASL/Dynamic/DynamicQuery.h`
 - `ASL/Dynamic/ExpandoObject.h`
 - `ASL/Dynamic/Variant.h`
 
@@ -356,6 +357,111 @@ SizeType BoundCount() const noexcept
 返回当前已注册的绑定数量。
 
 - 返回：绑定条目数；无绑定时返回 0。
+## ASL/Dynamic/DynamicQuery.h
+
+#### `DynamicQuery`（类型）
+
+```cpp
+class DynamicQuery final {
+```
+
+DynamicValue 数组的查询与聚合工具。
+
+#### `DynamicQuery::Filter`（方法）
+
+```cpp
+static bool Filter(const DynamicValue& array, StringView path, const DynamicValue& expected, DynamicValue& output, String* error = nullptr)
+```
+
+按路径解析结果与期望值判等来过滤数组元素。
+
+- 参数 `array`：输入数组。
+- 参数 `path`：元素内的取值路径；空路径表示元素本身。
+- 参数 `expected`：期望值（JSON 等值比较）。
+- 参数 `output`：输出：匹配元素组成的新数组；失败时不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `DynamicQuery::Count`（方法）
+
+```cpp
+static bool Count(const DynamicValue& array, StringView path, const DynamicValue& expected, SizeType& count, String* error = nullptr)
+```
+
+统计满足条件的数组元素数量。
+
+- 参数 `array`：输入数组。
+- 参数 `path`：元素内的取值路径；空路径表示元素本身。
+- 参数 `expected`：期望值。
+- 参数 `count`：输出：匹配数量；失败时不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `DynamicQuery::Select`（方法）
+
+```cpp
+static bool Select(const DynamicValue& array, StringView path, DynamicValue& output, String* error = nullptr)
+```
+
+投影数组：取每个元素指定路径的值组成新数组（缺失写 null）。
+
+- 参数 `array`：输入数组。
+- 参数 `path`：取值路径；空路径表示元素本身。
+- 参数 `output`：输出：投影数组；失败时不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `DynamicQuery::Sum`（方法）
+
+```cpp
+static bool Sum(const DynamicValue& array, StringView path, Float64& sum, String* error = nullptr)
+```
+
+对指定路径的数值字段求和。
+
+- 参数 `array`：输入数组。
+- 参数 `path`：数值字段路径。
+- 参数 `sum`：输出：总和；失败时不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：所有元素均解析到数字时返回 true。
+#### `DynamicQuery::OrderBy`（方法）
+
+```cpp
+static bool OrderBy(const DynamicValue& array, StringView path, bool descending, DynamicValue& output, String* error = nullptr)
+```
+
+按路径值排序（稳定排序，缺失值按 null 排在最前）。
+
+- 参数 `array`：输入数组。
+- 参数 `path`：排序键路径。
+- 参数 `descending`：true 为降序，false 为升序。
+- 参数 `output`：输出：排序后的新数组；失败时不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `DynamicQuery::Distinct`（方法）
+
+```cpp
+static bool Distinct(const DynamicValue& array, StringView path, DynamicValue& output, String* error = nullptr)
+```
+
+按路径值去重，保留首次出现的元素。
+
+- 参数 `array`：输入数组。
+- 参数 `path`：去重键路径。
+- 参数 `output`：输出：去重后的新数组；失败时不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `DynamicQuery::GroupBy`（方法）
+
+```cpp
+static bool GroupBy(const DynamicValue& array, StringView path, DynamicValue& output, String* error = nullptr)
+```
+
+按键路径分组：输出对象，键为分组值的文本表示，值为元素数组。
+
+- 参数 `array`：输入数组。
+- 参数 `path`：分组键路径。
+- 参数 `output`：输出：分组对象；失败时不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+- 说明：字符串键取原文本，数字/布尔取紧凑 JSON 文本，null 取 "null"， 路径缺失取空串键。
 ## ASL/Dynamic/ExpandoObject.h
 
 #### `DynamicValue`（别名）
