@@ -1378,6 +1378,10 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Emulation/Chip8Disassembler.h"
         # 第 798 批（WebAssembly 段布局解析）
         "ASL/Emulation/Wasm/WasmSectionParser.h"
+        "ASL/Text/BoyerMooreSearch.h"
+        "ASL/Text/Utf8Scan.h"
+        "ASL/Cryptography/Base64Fast.h"
+        "ASL/Compression/LzfFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

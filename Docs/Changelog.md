@@ -4,6 +4,18 @@
 
 ## 2026-12-19
 
+### LZF 解压快速路径
+- 新增 ASL/Compression/LzfFast.h：字面量整段 memcpy、已知长度预分配、\n  零分配 DecompressInto 与损坏数据保护（Round802，36 checks）。
+
+### Base64 查表快速编解码
+- 新增 ASL/Cryptography/Base64Fast.h：256 项解码表 + 3 字节分组编码，\n  与 Cryptography::Base64 逐字节对拍（Round801，54 checks）。
+
+### UTF-8 快速扫描
+- 新增 ASL/Text/Utf8Scan.h：一次线性扫描完成严格验证、码点统计、\n  码点下标换算与编码往返（Round800，55 checks）。
+
+### BMH 子串搜索
+- 新增 ASL/Text/BoyerMooreSearch.h：坏字符跳转表、尾部优先比较、\n  全部匹配/重叠计数与比较次数统计（Round799，41 checks）。
+
 ### WebAssembly 段布局解析
 - 新增 ASL/Emulation/Wasm/WasmSectionParser.h：8 字节头校验、LEB128 负载长度、段目录/偏移/长度、重复与顺序规则（data-count 豁免）。
 

@@ -1343,3 +1343,9 @@
 #include "ReverseEngineering/DwarfLineTable.h"
 #include "CodeDom/TypeScriptEmitter.h"
 #include "Memory/SmallBuffer.h"
+
+// ---- 第 799-802 批：搜索 / UTF-8 / Base64 / LZF 快速路径（性能优化） ----
+#include "Text/BoyerMooreSearch.h"
+#include "Text/Utf8Scan.h"
+#include "Cryptography/Base64Fast.h"
+#include "Compression/LzfFast.h"
