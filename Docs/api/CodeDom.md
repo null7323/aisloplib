@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 26 |
-| 类型 / 别名 | 112 |
-| 方法 / 函数 | 332 |
-| 字段 | 155 |
+| 头文件 | 27 |
+| 类型 / 别名 | 118 |
+| 方法 / 函数 | 335 |
+| 字段 | 171 |
 | 枚举值 | 52 |
-| 符号总数 | 651 |
-| 已文档化 | 651 |
+| 符号总数 | 676 |
+| 已文档化 | 676 |
 
 ## 头文件
 
+- `ASL/CodeDom/CHeaderEmitter.h`
 - `ASL/CodeDom/CSharpEmitter.h`
 - `ASL/CodeDom/CodeBuilder.h`
 - `ASL/CodeDom/CodeFormatter.h`
@@ -41,6 +42,216 @@
 - `ASL/CodeDom/TypeScriptEmitter.h`
 - `ASL/CodeDom/UiMarkup.h`
 
+## ASL/CodeDom/CHeaderEmitter.h
+
+#### `CField`（类型）
+
+```cpp
+struct CField final {
+```
+
+C 结构体字段描述。
+
+#### `CField::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型（常用语言类型名或 C 类型名）。
+
+#### `CField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `CField::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+字段行尾注释（/* ... */）。
+
+#### `CStruct`（类型）
+
+```cpp
+struct CStruct final {
+```
+
+C 结构体描述。
+
+#### `CStruct::Name`（字段）
+
+```cpp
+String Name
+```
+
+结构体名（同时作为 typedef 名）。
+
+#### `CStruct::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+结构体注释。
+
+#### `CStruct::Packed`（字段）
+
+```cpp
+bool Packed = false
+```
+
+是否按 1 字节对齐包装。
+
+#### `CStruct::Fields`（字段）
+
+```cpp
+Collections::List<CField> Fields
+```
+
+字段列表。
+
+#### `CEnumValue`（类型）
+
+```cpp
+struct CEnumValue final {
+```
+
+C 枚举成员描述。
+
+#### `CEnumValue::Name`（字段）
+
+```cpp
+String Name
+```
+
+枚举常量名。
+
+#### `CEnumValue::Value`（字段）
+
+```cpp
+Int64 Value
+```
+
+显式枚举值。
+
+#### `CEnumValue::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+成员注释。
+
+#### `CEnum`（类型）
+
+```cpp
+struct CEnum final {
+```
+
+C 枚举描述。
+
+#### `CEnum::Name`（字段）
+
+```cpp
+String Name
+```
+
+枚举类型名。
+
+#### `CEnum::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+枚举注释。
+
+#### `CEnum::Values`（字段）
+
+```cpp
+Collections::List<CEnumValue> Values
+```
+
+枚举成员列表（至少一项）。
+
+#### `CHeaderModel`（类型）
+
+```cpp
+struct CHeaderModel final {
+```
+
+C 头文件模型。
+
+#### `CHeaderModel::Guard`（字段）
+
+```cpp
+String Guard
+```
+
+include guard 宏名。
+
+#### `CHeaderModel::Structs`（字段）
+
+```cpp
+Collections::List<CStruct> Structs
+```
+
+结构体列表。
+
+#### `CHeaderModel::Enums`（字段）
+
+```cpp
+Collections::List<CEnum> Enums
+```
+
+枚举列表。
+
+#### `CHeaderEmitter`（类型）
+
+```cpp
+class CHeaderEmitter final {
+```
+
+C 头文件代码生成器。
+
+#### `CHeaderEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const CHeaderModel& model, String& output, String* error = nullptr)
+```
+
+生成 C 头文件片段。
+
+- 参数 `model`：头文件模型。
+- 参数 `output`：输出：生成的源码；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `CHeaderEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 C 类型。
+
+- 参数 `type`：类型名。
+- 返回：C 类型名。
+#### `CHeaderEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name) noexcept
+```
+
+判断是否为合法 C 标识符。
+
+- 参数 `name`：标识符文本。
+- 返回：合法返回 true。
 ## ASL/CodeDom/CSharpEmitter.h
 
 #### `CSharpProperty`（类型）

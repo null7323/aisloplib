@@ -1362,6 +1362,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/PythonEmitter.h"
         # 第 790 批（Java POJO 代码生成）
         "ASL/CodeDom/JavaEmitter.h"
+        # 第 791 批（C 头文件代码生成）
+        "ASL/CodeDom/CHeaderEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

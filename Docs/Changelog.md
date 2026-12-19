@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### C 头文件代码生成
+- 新增 ASL/CodeDom/CHeaderEmitter.h：include guard、stdint/stdbool 包含、结构体/枚举/注释、packed 包装与类型映射。
+
 ### Java POJO 代码生成
 - 新增 ASL/CodeDom/JavaEmitter.h：package/List 导入、私有字段、无参构造、getter/is-getter/setter 与类型映射。
 
