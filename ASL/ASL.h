@@ -1448,3 +1448,6 @@
 
 // ---- 第 839 批：前缀和快速路径 ----
 #include "Algorithms/PrefixSumFast.h"
+
+// ---- 第 840 批：定长滑动窗口统计 ----
+#include "Algorithms/SlidingWindowFast.h"

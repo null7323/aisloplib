@@ -1448,6 +1448,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Collections/HashIndexFast.h"
         # 第 839 批（前缀和快速路径）
         "ASL/Algorithms/PrefixSumFast.h"
+        # 第 840 批（定长滑动窗口统计）
+        "ASL/Algorithms/SlidingWindowFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 172 |
-| 类型 / 别名 | 243 |
-| 方法 / 函数 | 1038 |
+| 头文件 | 173 |
+| 类型 / 别名 | 244 |
+| 方法 / 函数 | 1042 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1504 |
-| 已文档化 | 1504 |
+| 符号总数 | 1509 |
+| 已文档化 | 1509 |
 
 ## 头文件
 
@@ -104,6 +104,7 @@
 - `ASL/Algorithms/SegmentTreeBeats.h`
 - `ASL/Algorithms/SequenceAlgorithms.h`
 - `ASL/Algorithms/SimplexNoise.h`
+- `ASL/Algorithms/SlidingWindowFast.h`
 - `ASL/Algorithms/Sort.h`
 - `ASL/Algorithms/Sorting.h`
 - `ASL/Algorithms/SpaceFilling.h`
@@ -7824,6 +7825,60 @@ float Fractal3(float x, float y, float z, Int32 octaves, float lacunarity = 2.0f
 - 参数 `lacunarity`：每层频率倍数。
 - 参数 `gain`：每层振幅倍数。
 - 返回：约 -1..1 的值。
+## ASL/Algorithms/SlidingWindowFast.h
+
+#### `SlidingWindowFast`（类型）
+
+```cpp
+class SlidingWindowFast final {
+```
+
+定长滑动窗口最大/最小/总和计算。
+
+#### `SlidingWindowFast::SlidingWindowFast`（方法）
+
+```cpp
+SlidingWindowFast()
+```
+
+静态类，禁止实例化。
+
+#### `SlidingWindowFast::Max`（方法）
+
+```cpp
+static Collections::List<Int64> Max(const Int64* data, SizeType count, SizeType window)
+```
+
+计算每个窗口的最大值。
+
+- 参数 `data`：输入数据数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
+- 返回：长度 count-window+1 的最大值列表。
+#### `SlidingWindowFast::Min`（方法）
+
+```cpp
+static Collections::List<Int64> Min(const Int64* data, SizeType count, SizeType window)
+```
+
+计算每个窗口的最小值。
+
+- 参数 `data`：输入数据数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
+- 返回：长度 count-window+1 的最小值列表。
+#### `SlidingWindowFast::Sum`（方法）
+
+```cpp
+static Collections::List<Int64> Sum(const Int64* data, SizeType count, SizeType window)
+```
+
+计算每个窗口的元素总和。
+
+- 参数 `data`：输入数据数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
+- 返回：长度 count-window+1 的窗口和列表。
 ## ASL/Algorithms/Sort.h
 
 #### `InsertionSort`（方法）

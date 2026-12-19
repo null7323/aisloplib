@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 定长滑动窗口统计
+- 新增 ASL/Algorithms/SlidingWindowFast.h：单调队列 O(n) 求窗口最大/最小，增量法求窗口和；与 O(n*w) 朴素扫描随机对拍（Round840，约 6000 checks）。
+
 ### 前缀和快速路径
 - 新增 ASL/Algorithms/PrefixSumFast.h：包含/排除式前缀和、原位包含式、O(1) 区间和，模板适配有/无符号整数；与朴素嵌套求和对拍（Round839，约 700 checks）。
 
