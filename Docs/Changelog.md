@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 编辑距离与阈值带查询
+- 新增 ASL/Algorithms/EditDistanceFast.h：双行滚动 Levenshtein 与 O(k*min) 阈值带剪枝、行最小值早停；与朴素 DP 随机对拍（Round843，约 250 checks）。
+
 ### 三路划分与快速选择
 - 新增 ASL/Algorithms/PartitionFast.h：荷兰国旗三路划分、三数取中主元 quickselect 与小分区插入排序；与 std::nth_element/std::sort 对拍（Round842，约 4000 checks）。
 

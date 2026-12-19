@@ -1457,3 +1457,6 @@
 
 // ---- 第 842 批：三路划分与快速选择 ----
 #include "Algorithms/PartitionFast.h"
+
+// ---- 第 843 批：编辑距离与阈值带查询 ----
+#include "Algorithms/EditDistanceFast.h"

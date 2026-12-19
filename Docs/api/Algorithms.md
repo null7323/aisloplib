@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 175 |
-| 类型 / 别名 | 246 |
-| 方法 / 函数 | 1051 |
+| 头文件 | 176 |
+| 类型 / 别名 | 247 |
+| 方法 / 函数 | 1054 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1520 |
-| 已文档化 | 1520 |
+| 符号总数 | 1524 |
+| 已文档化 | 1524 |
 
 ## 头文件
 
@@ -42,6 +42,7 @@
 - `ASL/Algorithms/DominatorTree.h`
 - `ASL/Algorithms/DoubleArrayTrie.h`
 - `ASL/Algorithms/DynamicConnectivity.h`
+- `ASL/Algorithms/EditDistanceFast.h`
 - `ASL/Algorithms/EulerianPath.h`
 - `ASL/Algorithms/ExactCover.h`
 - `ASL/Algorithms/FastWalshHadamard.h`
@@ -1911,6 +1912,48 @@ static std::vector<UInt8> Solve( SizeType nodeCount, const std::vector<DynamicCo
 - 参数 `nodeCount`：顶点数。
 - 参数 `operations`：按时间排列的操作。
 - 返回：每条 Query 的 1/0 结果。
+## ASL/Algorithms/EditDistanceFast.h
+
+#### `EditDistanceFast`（类型）
+
+```cpp
+class EditDistanceFast final {
+```
+
+Levenshtein 编辑距离与阈值带查询。
+
+#### `EditDistanceFast::EditDistanceFast`（方法）
+
+```cpp
+EditDistanceFast()
+```
+
+静态类，禁止实例化。
+
+#### `EditDistanceFast::Levenshtein`（方法）
+
+```cpp
+static SizeType Levenshtein(StringView left, StringView right)
+```
+
+计算完整 Levenshtein 编辑距离（插入/删除/替换各计 1）。
+
+- 参数 `left`：字符串 A。
+- 参数 `right`：字符串 B。
+- 返回：最小编辑次数。
+#### `EditDistanceFast::WithinDistance`（方法）
+
+```cpp
+static bool WithinDistance(StringView left, StringView right, SizeType maxDistance, SizeType* distance = nullptr)
+```
+
+判断编辑距离是否不超过阈值，并可选返回精确距离。
+
+- 参数 `left`：字符串 A。
+- 参数 `right`：字符串 B。
+- 参数 `maxDistance`：允许的最大编辑距离。
+- 参数 `distance`：可选：在距离 ≤ maxDistance 时写入精确值，否则保持不变。
+- 返回：距离 ≤ maxDistance 返回 true，否则 false。
 ## ASL/Algorithms/EulerianPath.h
 
 #### `EulerianKind`（类型）

@@ -6,7 +6,7 @@ ASL 由 54 个分域目录、60 个 API 模块与 1 543 个 `ASL/` 头文件组�
 | 模块 | 头文件 | 职责 |
 |---|---:|---|
 | `ASL/Agent` | 20 | LLM 代理循环、提示词拼装、SSE 解析与工具调用协议 |
-| `ASL/Algorithms` | 116 | 图论、字符串算法、平衡树、堆、近似检索等经典算法、BinarySearchFast、PrefixSumFast、SlidingWindowFast、SortedSetOpsFast、PartitionFast |
+| `ASL/Algorithms` | 117 | 图论、字符串算法、平衡树、堆、近似检索等经典算法、BinarySearchFast、PrefixSumFast、SlidingWindowFast、SortedSetOpsFast、PartitionFast、EditDistanceFast |
 | `ASL/Bioinformatics` | 6 | 序列比对、k-mer 与生物信息基础结构 |
 | `ASL/Buffers` | 28 | 环形缓冲、位流、内存池与零拷贝缓冲视图、ByteWriterFast、ByteReaderFast |
 | `ASL/Caching` | 6 | LRU/LFU、TTL 缓存与缓存统计 |

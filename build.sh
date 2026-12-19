@@ -1454,6 +1454,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/SortedSetOpsFast.h"
         # 第 842 批（三路划分与快速选择）
         "ASL/Algorithms/PartitionFast.h"
+        # 第 843 批（编辑距离与阈值带查询）
+        "ASL/Algorithms/EditDistanceFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
