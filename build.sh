@@ -1430,6 +1430,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/LineScanFast.h"
         # 第 830 批（HTML 转义快速路径）
         "ASL/Text/EscapeHtmlFast.h"
+        # 第 831 批（定宽整数字节写出快速路径）
+        "ASL/Buffers/ByteWriterFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

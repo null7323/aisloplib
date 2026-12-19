@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 26 |
-| 类型 / 别名 | 51 |
-| 方法 / 函数 | 455 |
+| 头文件 | 27 |
+| 类型 / 别名 | 52 |
+| 方法 / 函数 | 468 |
 | 字段 | 15 |
 | 枚举值 | 6 |
-| 符号总数 | 527 |
-| 已文档化 | 527 |
+| 符号总数 | 541 |
+| 已文档化 | 541 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Buffers/ArrayPool.h`
 - `ASL/Buffers/ArrayPoolBufferWriter.h`
 - `ASL/Buffers/Buffers.h`
+- `ASL/Buffers/ByteWriterFast.h`
 - `ASL/Buffers/MemoryExtensions.h`
 - `ASL/Buffers/MemoryPool.h`
 - `ASL/Buffers/OperationStatus.h`
@@ -530,6 +531,150 @@ void Clear() noexcept
 清空已写内容（保留底层缓冲，供下一轮复用）
 
 - 返回：返回计数、长度或容量；空对象返回 0。
+## ASL/Buffers/ByteWriterFast.h
+
+#### `ByteWriterFast`（类型）
+
+```cpp
+class ByteWriterFast final {
+```
+
+向字符串追加定宽整数的快速写出工具。
+
+#### `ByteWriterFast::ByteWriterFast`（方法）
+
+```cpp
+ByteWriterFast()
+```
+
+静态类，禁止实例化。
+
+#### `ByteWriterFast::AppendU8`（方法）
+
+```cpp
+static void AppendU8(String& output, UInt8 value)
+```
+
+追加 1 个字节。
+
+- 参数 `output`：目标缓冲。
+- 参数 `value`：字节值。
+#### `ByteWriterFast::AppendU16LE`（方法）
+
+```cpp
+static void AppendU16LE(String& output, UInt16 value)
+```
+
+追加小端 16 位整数。
+
+- 参数 `output`：目标缓冲。
+- 参数 `value`：待写入值。
+#### `ByteWriterFast::AppendU16BE`（方法）
+
+```cpp
+static void AppendU16BE(String& output, UInt16 value)
+```
+
+追加大端 16 位整数。
+
+- 参数 `output`：目标缓冲。
+- 参数 `value`：待写入值。
+#### `ByteWriterFast::AppendU32LE`（方法）
+
+```cpp
+static void AppendU32LE(String& output, UInt32 value)
+```
+
+追加小端 32 位整数。
+
+- 参数 `output`：目标缓冲。
+- 参数 `value`：待写入值。
+#### `ByteWriterFast::AppendU32BE`（方法）
+
+```cpp
+static void AppendU32BE(String& output, UInt32 value)
+```
+
+追加大端 32 位整数。
+
+- 参数 `output`：目标缓冲。
+- 参数 `value`：待写入值。
+#### `ByteWriterFast::AppendU64LE`（方法）
+
+```cpp
+static void AppendU64LE(String& output, UInt64 value)
+```
+
+追加小端 64 位整数。
+
+- 参数 `output`：目标缓冲。
+- 参数 `value`：待写入值。
+#### `ByteWriterFast::AppendU64BE`（方法）
+
+```cpp
+static void AppendU64BE(String& output, UInt64 value)
+```
+
+追加大端 64 位整数。
+
+- 参数 `output`：目标缓冲。
+- 参数 `value`：待写入值。
+#### `ByteWriterFast::AppendBytes`（方法）
+
+```cpp
+static void AppendBytes(String& output, StringView bytes)
+```
+
+追加一段原始字节。
+
+- 参数 `output`：目标缓冲。
+- 参数 `bytes`：字节视图。
+#### `ByteWriterFast::AppendZeros`（方法）
+
+```cpp
+static void AppendZeros(String& output, SizeType count)
+```
+
+追加指定个数的零字节。
+
+- 参数 `output`：目标缓冲。
+- 参数 `count`：零字节个数。
+#### `ByteWriterFast::PatchU16LE`（方法）
+
+```cpp
+static bool PatchU16LE(String& output, SizeType offset, UInt16 value)
+```
+
+在指定偏移原位写入小端 16 位整数（用于回填长度/校验）。
+
+- 参数 `output`：已有缓冲。
+- 参数 `offset`：起始偏移。
+- 参数 `value`：写入值。
+- 返回：偏移与长度在范围内返回 true；否则不改缓冲返回 false。
+#### `ByteWriterFast::PatchU32BE`（方法）
+
+```cpp
+static bool PatchU32BE(String& output, SizeType offset, UInt32 value)
+```
+
+在指定偏移原位写入大端 32 位整数。
+
+- 参数 `output`：已有缓冲。
+- 参数 `offset`：起始偏移。
+- 参数 `value`：写入值。
+- 返回：偏移与长度在范围内返回 true；否则不改缓冲返回 false。
+#### `ByteWriterFast::PatchU32LE`（方法）
+
+```cpp
+static bool PatchU32LE(String& output, SizeType offset, UInt32 value)
+```
+
+在指定偏移原位写入小端 32 位整数。
+
+- 参数 `output`：已有缓冲。
+- 参数 `offset`：起始偏移。
+- 参数 `value`：写入值。
+- 返回：偏移与长度在范围内返回 true；否则不改缓冲返回 false。
 ## ASL/Buffers/MemoryExtensions.h
 
 #### `MemoryExtensions`（类型）

@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 定宽整数字节写出快速路径
+- 新增 ASL/Buffers/ByteWriterFast.h：U8/U16/U32/U64 大小端追加、零填充、字节追加与原位补写（越界不改缓冲）；字节级精确对拍（Round831，52 checks）。
+
 ### HTML 转义快速路径
 - 新增 ASL/Text/EscapeHtmlFast.h：256 项转义宽度表、精确长度预留、安全区段批量拷贝、IsSafe 与 AppendEscaped；与朴素映射对拍（Round830，约 300 checks）。
 
