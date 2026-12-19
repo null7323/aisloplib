@@ -1452,6 +1452,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/SlidingWindowFast.h"
         # 第 841 批（有序数组去重与集合运算）
         "ASL/Algorithms/SortedSetOpsFast.h"
+        # 第 842 批（三路划分与快速选择）
+        "ASL/Algorithms/PartitionFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 174 |
-| 类型 / 别名 | 245 |
-| 方法 / 函数 | 1048 |
+| 头文件 | 175 |
+| 类型 / 别名 | 246 |
+| 方法 / 函数 | 1051 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1516 |
-| 已文档化 | 1516 |
+| 符号总数 | 1520 |
+| 已文档化 | 1520 |
 
 ## 头文件
 
@@ -88,6 +88,7 @@
 - `ASL/Algorithms/MoveToFront.h`
 - `ASL/Algorithms/Octree.h`
 - `ASL/Algorithms/OrderStatisticTree.h`
+- `ASL/Algorithms/PartitionFast.h`
 - `ASL/Algorithms/PolynomialAlgorithms.h`
 - `ASL/Algorithms/PolynomialInterpolation.h`
 - `ASL/Algorithms/PrefixSumFast.h`
@@ -5777,6 +5778,55 @@ SizeType PointCount() const noexcept
 已插入点的数量（按用户下标上限计）。
 
 - 返回：点数组长度。
+## ASL/Algorithms/PartitionFast.h
+
+#### `PartitionFast`（类型）
+
+```cpp
+class PartitionFast final {
+```
+
+原地数组划分与第 k 小选择算法。
+
+#### `PartitionFast::PartitionFast`（方法）
+
+```cpp
+PartitionFast()
+```
+
+静态类，禁止实例化。
+
+#### `PartitionFast::ThreeWay`（方法）
+
+```cpp
+static SizeType ThreeWay(T* data, SizeType count, const T& pivot, TComparison comparison, SizeType& lessEnd, SizeType& greaterBegin)
+```
+
+荷兰国旗三路划分：小于主元、等于主元、大于主元。
+
+- 参数 `data`：可写数组。
+- 参数 `count`：元素个数。
+- 参数 `pivot`：主元值（按值传入，避免原地搬移影响比较）。
+- 参数 `comparison`：严格弱序比较器。
+- 参数 `lessEnd`：输出：小于主元区间的结束下标（等于区起点）。
+- 参数 `greaterBegin`：输出：大于主元区间的起始下标（等于区终点）。
+- 类型参数 `T`：元素类型，须可移动赋值与拷贝。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：等于主元的元素个数。
+#### `PartitionFast::NthElement`（方法）
+
+```cpp
+static void NthElement(T* data, SizeType count, SizeType nth, TComparison comparison)
+```
+
+将数组重排，使下标 nth 处元素等于整体排序后的该位置元素。
+
+- 参数 `data`：可写数组。
+- 参数 `count`：元素个数。
+- 参数 `nth`：目标下标，须小于 count。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值与拷贝。
+- 类型参数 `TComparison`：严格弱序比较器。
 ## ASL/Algorithms/PolynomialAlgorithms.h
 
 #### `ContinuedFractionResult`（类型）

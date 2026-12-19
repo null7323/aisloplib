@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 三路划分与快速选择
+- 新增 ASL/Algorithms/PartitionFast.h：荷兰国旗三路划分、三数取中主元 quickselect 与小分区插入排序；与 std::nth_element/std::sort 对拍（Round842，约 4000 checks）。
+
 ### 有序数组去重与集合运算
 - 新增 ASL/Algorithms/SortedSetOpsFast.h：原地去重与单遍双指针归并/并/交/差，零额外分配；与 std::unique/std::merge/std::set_* 随机对拍（Round841，约 1000 checks）。
 

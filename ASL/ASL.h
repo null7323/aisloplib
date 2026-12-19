@@ -1454,3 +1454,6 @@
 
 // ---- 第 841 批：有序数组去重与集合运算 ----
 #include "Algorithms/SortedSetOpsFast.h"
+
+// ---- 第 842 批：三路划分与快速选择 ----
+#include "Algorithms/PartitionFast.h"
