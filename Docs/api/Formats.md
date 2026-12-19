@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 190 |
-| 类型 / 别名 | 623 |
-| 方法 / 函数 | 1101 |
-| 字段 | 1595 |
+| 头文件 | 193 |
+| 类型 / 别名 | 633 |
+| 方法 / 函数 | 1115 |
+| 字段 | 1649 |
 | 枚举值 | 255 |
-| 符号总数 | 3574 |
-| 已文档化 | 3574 |
+| 符号总数 | 3652 |
+| 已文档化 | 3652 |
 
 ## 头文件
 
@@ -38,6 +38,7 @@
 - `ASL/Formats/BmpImage.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
+- `ASL/Formats/ChessFen.h`
 - `ASL/Formats/Clustal.h`
 - `ASL/Formats/CoffObject.h`
 - `ASL/Formats/Cpio.h`
@@ -46,6 +47,7 @@
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/DesktopEntry.h`
+- `ASL/Formats/DexHeader.h`
 - `ASL/Formats/Dhcpv4Message.h`
 - `ASL/Formats/DiameterMessage.h`
 - `ASL/Formats/DnsMessage.h`
@@ -175,6 +177,7 @@
 - `ASL/Formats/TftpMessage.h`
 - `ASL/Formats/TgaImage.h`
 - `ASL/Formats/ThriftBinary.h`
+- `ASL/Formats/TmxMap.h`
 - `ASL/Formats/Toml.h`
 - `ASL/Formats/TorrentFile.h`
 - `ASL/Formats/Tsv.h`
@@ -4135,6 +4138,88 @@ void SkipValue()
 跳过当前值（递归处理容器）
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/ChessFen.h
+
+#### `ChessFenDocument`（类型）
+
+```cpp
+struct ChessFenDocument {
+```
+
+FEN 棋局位置。
+
+#### `ChessFenDocument::String`（方法）
+
+```cpp
+String Placement = String("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR")
+```
+
+棋子摆放（8 段以 '/' 分隔）。
+
+#### `ChessFenDocument::WhiteToMove`（字段）
+
+```cpp
+bool WhiteToMove = true
+```
+
+是否白方走棋。
+
+#### `ChessFenDocument::String`（方法）
+
+```cpp
+String Castling = String("KQkq")
+```
+
+易位权利（KQkq 子集或 "-"）。
+
+#### `ChessFenDocument::String`（方法）
+
+```cpp
+String EnPassant = String("-")
+```
+
+吃过路兵目标格（如 e3）或 "-"。
+
+#### `ChessFenDocument::HalfmoveClock`（字段）
+
+```cpp
+Int32 HalfmoveClock
+```
+
+半回合计数（50 步规则）。
+
+#### `ChessFenDocument::FullmoveNumber`（字段）
+
+```cpp
+Int32 FullmoveNumber = 1
+```
+
+回合数（从 1 开始）。
+
+#### `ChessFen`（类型）
+
+```cpp
+class ChessFen final {
+```
+
+FEN 编解码器。
+
+#### `ChessFen::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, ChessFenDocument& output, String* error = nullptr)
+```
+
+解析 FEN 文本；失败时不修改 output。
+
+#### `ChessFen::Write`（方法）
+
+```cpp
+static String Write(const ChessFenDocument& document)
+```
+
+写出规范 FEN 文本；非法位置返回空串。
+
 ## ASL/Formats/Clustal.h
 
 #### `ClustalRecord`（类型）
@@ -5234,6 +5319,232 @@ static String Write(const DesktopEntryDocument& document)
 
 - 参数 `document`：Desktop Entry 文档。
 - 返回：Desktop Entry 文本；缺少分组或必填键时返回空串。
+## ASL/Formats/DexHeader.h
+
+#### `DexHeader`（类型）
+
+```cpp
+struct DexHeader {
+```
+
+DEX 文件头与字符串表。
+
+#### `DexHeader::String`（方法）
+
+```cpp
+String Version = String("035")
+```
+
+格式版本（如 "035"）。
+
+#### `DexHeader::Checksum`（字段）
+
+```cpp
+UInt32 Checksum
+```
+
+文件校验和（Adler-32，覆盖 checksum 之后的数据）。
+
+#### `DexHeader::Signature`（字段）
+
+```cpp
+String Signature
+```
+
+SHA-1 签名（20 字节）。
+
+#### `DexHeader::FileSize`（字段）
+
+```cpp
+UInt32 FileSize
+```
+
+文件总大小。
+
+#### `DexHeader::HeaderSize`（字段）
+
+```cpp
+UInt32 HeaderSize = 0x70
+```
+
+头大小（固定 0x70）。
+
+#### `DexHeader::EndianTag`（字段）
+
+```cpp
+UInt32 EndianTag = 0x12345678
+```
+
+字节序标记（0x12345678）。
+
+#### `DexHeader::MapOffset`（字段）
+
+```cpp
+UInt32 MapOffset
+```
+
+映射表偏移。
+
+#### `DexHeader::StringIdsSize`（字段）
+
+```cpp
+UInt32 StringIdsSize
+```
+
+字符串 ID 数。
+
+#### `DexHeader::StringIdsOffset`（字段）
+
+```cpp
+UInt32 StringIdsOffset
+```
+
+字符串 ID 表偏移。
+
+#### `DexHeader::TypeIdsSize`（字段）
+
+```cpp
+UInt32 TypeIdsSize
+```
+
+类型 ID 数。
+
+#### `DexHeader::TypeIdsOffset`（字段）
+
+```cpp
+UInt32 TypeIdsOffset
+```
+
+类型 ID 表偏移。
+
+#### `DexHeader::ProtoIdsSize`（字段）
+
+```cpp
+UInt32 ProtoIdsSize
+```
+
+原型 ID 数。
+
+#### `DexHeader::ProtoIdsOffset`（字段）
+
+```cpp
+UInt32 ProtoIdsOffset
+```
+
+原型 ID 表偏移。
+
+#### `DexHeader::FieldIdsSize`（字段）
+
+```cpp
+UInt32 FieldIdsSize
+```
+
+字段 ID 数。
+
+#### `DexHeader::FieldIdsOffset`（字段）
+
+```cpp
+UInt32 FieldIdsOffset
+```
+
+字段 ID 表偏移。
+
+#### `DexHeader::MethodIdsSize`（字段）
+
+```cpp
+UInt32 MethodIdsSize
+```
+
+方法 ID 数。
+
+#### `DexHeader::MethodIdsOffset`（字段）
+
+```cpp
+UInt32 MethodIdsOffset
+```
+
+方法 ID 表偏移。
+
+#### `DexHeader::ClassDefsSize`（字段）
+
+```cpp
+UInt32 ClassDefsSize
+```
+
+类定义数。
+
+#### `DexHeader::ClassDefsOffset`（字段）
+
+```cpp
+UInt32 ClassDefsOffset
+```
+
+类定义表偏移。
+
+#### `DexHeader::DataSize`（字段）
+
+```cpp
+UInt32 DataSize
+```
+
+数据区大小。
+
+#### `DexHeader::DataOffset`（字段）
+
+```cpp
+UInt32 DataOffset
+```
+
+数据区偏移。
+
+#### `DexHeader::Strings`（字段）
+
+```cpp
+Collections::List<String> Strings
+```
+
+字符串表（按 string_ids 顺序）。
+
+#### `DexHeaderCodec`（类型）
+
+```cpp
+class DexHeaderCodec final {
+```
+
+DEX 头部编解码器。
+
+#### `DexHeaderCodec::Adler32`（方法）
+
+```cpp
+static UInt32 Adler32(StringView data)
+```
+
+计算 Adler-32 校验和。
+
+#### `DexHeaderCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, DexHeader& output, String* error = nullptr)
+```
+
+解析 DEX 头部与字符串表；失败时不修改 output。
+
+#### `DexHeaderCodec::Write`（方法）
+
+```cpp
+static String Write(const DexHeader& header)
+```
+
+写出 DEX 字节序列（64 字节对齐字符串区）；非法文档返回空串。
+
+#### `DexHeaderCodec::ReadUleb128`（方法）
+
+```cpp
+static bool ReadUleb128(StringView input, SizeType& offset, UInt64& value)
+```
+
+读取无符号 LEB128（最多 5 字节）；失败不改 offset。
+
 ## ASL/Formats/Dhcpv4Message.h
 
 #### `DhcpOption`（类型）
@@ -26333,6 +26644,328 @@ bool Skip(ThriftType type)
 
 - 参数 `type`：值类型。
 - 返回：成功返回 true。
+## ASL/Formats/TmxMap.h
+
+#### `TmxTileset`（类型）
+
+```cpp
+struct TmxTileset {
+```
+
+TMX 图块集。
+
+#### `TmxTileset::FirstGid`（字段）
+
+```cpp
+UInt32 FirstGid = 1
+```
+
+首个全局图块 ID。
+
+#### `TmxTileset::Name`（字段）
+
+```cpp
+String Name
+```
+
+图块集名称。
+
+#### `TmxTileset::TileWidth`（字段）
+
+```cpp
+UInt32 TileWidth = 16
+```
+
+图块宽（像素）。
+
+#### `TmxTileset::TileHeight`（字段）
+
+```cpp
+UInt32 TileHeight = 16
+```
+
+图块高（像素）。
+
+#### `TmxTileset::TileCount`（字段）
+
+```cpp
+UInt32 TileCount
+```
+
+图块总数。
+
+#### `TmxTileset::Columns`（字段）
+
+```cpp
+UInt32 Columns
+```
+
+图块列数。
+
+#### `TmxTileset::Source`（字段）
+
+```cpp
+String Source
+```
+
+外部图块集路径（内嵌时为空）。
+
+#### `TmxTileset::ImageSource`（字段）
+
+```cpp
+String ImageSource
+```
+
+图像源路径（内嵌图块集的 image 元素）。
+
+#### `TmxLayer`（类型）
+
+```cpp
+struct TmxLayer {
+```
+
+TMX 图层。
+
+#### `TmxLayer::Id`（字段）
+
+```cpp
+UInt32 Id = 1
+```
+
+图层 ID。
+
+#### `TmxLayer::Name`（字段）
+
+```cpp
+String Name
+```
+
+图层名。
+
+#### `TmxLayer::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图块列数。
+
+#### `TmxLayer::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图块行数。
+
+#### `TmxLayer::Data`（字段）
+
+```cpp
+Collections::List<UInt32> Data
+```
+
+CSV 解码后的 GID 列表（长度 = Width * Height）。
+
+#### `TmxObject`（类型）
+
+```cpp
+struct TmxObject {
+```
+
+TMX 地图对象。
+
+#### `TmxObject::Id`（字段）
+
+```cpp
+UInt32 Id = 1
+```
+
+对象 ID。
+
+#### `TmxObject::Name`（字段）
+
+```cpp
+String Name
+```
+
+对象名。
+
+#### `TmxObject::Type`（字段）
+
+```cpp
+String Type
+```
+
+对象类型。
+
+#### `TmxObject::X`（字段）
+
+```cpp
+double X = 0.0
+```
+
+X 坐标。
+
+#### `TmxObject::Y`（字段）
+
+```cpp
+double Y = 0.0
+```
+
+Y 坐标。
+
+#### `TmxObject::Width`（字段）
+
+```cpp
+double Width = 0.0
+```
+
+宽。
+
+#### `TmxObject::Height`（字段）
+
+```cpp
+double Height = 0.0
+```
+
+高。
+
+#### `TmxObjectGroup`（类型）
+
+```cpp
+struct TmxObjectGroup {
+```
+
+TMX 对象组。
+
+#### `TmxObjectGroup::Id`（字段）
+
+```cpp
+UInt32 Id = 1
+```
+
+对象组 ID。
+
+#### `TmxObjectGroup::Name`（字段）
+
+```cpp
+String Name
+```
+
+对象组名。
+
+#### `TmxObjectGroup::Objects`（字段）
+
+```cpp
+Collections::List<TmxObject> Objects
+```
+
+对象列表。
+
+#### `TmxMapDocument`（类型）
+
+```cpp
+struct TmxMapDocument {
+```
+
+TMX 地图文档。
+
+#### `TmxMapDocument::String`（方法）
+
+```cpp
+String Version = String("1.10")
+```
+
+TMX 版本。
+
+#### `TmxMapDocument::String`（方法）
+
+```cpp
+String Orientation = String("orthogonal")
+```
+
+朝向（orthogonal 等）。
+
+#### `TmxMapDocument::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+地图宽（图块数）。
+
+#### `TmxMapDocument::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+地图高（图块数）。
+
+#### `TmxMapDocument::TileWidth`（字段）
+
+```cpp
+UInt32 TileWidth = 16
+```
+
+图块宽（像素）。
+
+#### `TmxMapDocument::TileHeight`（字段）
+
+```cpp
+UInt32 TileHeight = 16
+```
+
+图块高（像素）。
+
+#### `TmxMapDocument::Tilesets`（字段）
+
+```cpp
+Collections::List<TmxTileset> Tilesets
+```
+
+图块集列表。
+
+#### `TmxMapDocument::Layers`（字段）
+
+```cpp
+Collections::List<TmxLayer> Layers
+```
+
+图层列表。
+
+#### `TmxMapDocument::ObjectGroups`（字段）
+
+```cpp
+Collections::List<TmxObjectGroup> ObjectGroups
+```
+
+对象组列表。
+
+#### `TmxMap`（类型）
+
+```cpp
+class TmxMap final {
+```
+
+Tiled TMX 编解码器。
+
+#### `TmxMap::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, TmxMapDocument& output, String* error = nullptr)
+```
+
+解析 TMX XML；失败时不修改 output。
+
+#### `TmxMap::Write`（方法）
+
+```cpp
+static String Write(const TmxMapDocument& document)
+```
+
+写出 TMX XML；非法地图返回空串。
+
 ## ASL/Formats/Toml.h
 
 #### `Type`（类型）
