@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 跨字位域提取与写入
+- 新增 ASL/Collections/BitFieldFast.h：1..64 位任意偏移跨字 TryExtract/TryDeposit 与 GetBit/SetBit，越界/非法宽度不改存储；与逐位模型随机对拍（Round869，约 13000 checks）。
+
 ### 奇数位素数筛
 - 新增 ASL/Algorithms/SieveFast.h：奇数标记表从 p*p 按 2p 步长筛并收集 2+奇数、试除 IsPrime；已知 π(10000)=1229 与 0..2000 全量试除对拍（Round868，约 1200 checks）。
 

@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="跨字位域提取与写入">跨字位域提取与写入</h3>
+<ul><li>新增 ASL/Collections/BitFieldFast.h：1..64 位任意偏移跨字 TryExtract/TryDeposit 与 GetBit/SetBit，越界/非法宽度不改存储；与逐位模型随机对拍（Round869，约 13000 checks）。</li></ul>
 <h3 id="奇数位素数筛">奇数位素数筛</h3>
 <ul><li>新增 ASL/Algorithms/SieveFast.h：奇数标记表从 p*p 按 2p 步长筛并收集 2+奇数、试除 IsPrime；已知 π(10000)=1229 与 0..2000 全量试除对拍（Round868，约 1200 checks）。</li></ul>
 <h3 id="ini-配置快速扫描">INI 配置快速扫描</h3>

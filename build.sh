@@ -1506,6 +1506,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Configuration/IniScanFast.h"
         # 第 868 批（奇数位素数筛）
         "ASL/Algorithms/SieveFast.h"
+        # 第 869 批（跨字位域提取与写入）
+        "ASL/Collections/BitFieldFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

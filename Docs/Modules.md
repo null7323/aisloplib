@@ -12,7 +12,7 @@ ASL 由 54 个分域目录、60 个 API 模块与 1 543 个 `ASL/` 头文件组�
 | `ASL/Caching` | 6 | LRU/LFU、TTL 缓存与缓存统计 |
 | `ASL/Channels` | 3 | 生产者-消费者通道与背压 |
 | `ASL/CodeDom` | 34 | 代码模型、C#/SQL/proto/TypeScript 代码生成、表达式编译与 UI 标记文档、GoEmitter、RustEmitter、PythonEmitter、JavaEmitter、CHeaderEmitter、JsonSchemaEmitter、GraphQlEmitter、OpenApiEmitter、MermaidEmitter、MarkdownDocEmitter、CodeIdentifierFast、IndentWriterFast |
-| `ASL/Collections` | 116 | List/Dictionary/HashSet/Tree、GapBuffer 批量编辑等容器与视图、SortFast、BitBlitFast、RingBufferFast、BinaryHeapFast、BitSetIterFast、HashIndexFast |
+| `ASL/Collections` | 117 | List/Dictionary/HashSet/Tree、GapBuffer 批量编辑等容器与视图、SortFast、BitBlitFast、RingBufferFast、BinaryHeapFast、BitSetIterFast、HashIndexFast、BitFieldFast |
 | `ASL/ComponentModel` | 6 | 属性描述符、类型转换与组件容器 |
 | `ASL/Compression` | 32 | Deflate/LZ/Huffman/Reed-Solomon/LZF（含快速解压路径）等压缩与纠错、PackBitsFast、LzssFast、DeltaVarintFast、BitStreamFast、MtfFast、Adler32Fast |
 | `ASL/Configuration` | 5 | 配置项、环境覆盖与分层读取、IniScanFast |

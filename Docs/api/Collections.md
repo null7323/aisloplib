@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 116 |
-| 类型 / 别名 | 341 |
-| 方法 / 函数 | 2261 |
+| 头文件 | 117 |
+| 类型 / 别名 | 342 |
+| 方法 / 函数 | 2266 |
 | 字段 | 71 |
 | 枚举值 | 5 |
-| 符号总数 | 2678 |
-| 已文档化 | 2678 |
+| 符号总数 | 2684 |
+| 已文档化 | 2684 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Collections/BinomialHeap.h`
 - `ASL/Collections/BitArray.h`
 - `ASL/Collections/BitBlitFast.h`
+- `ASL/Collections/BitFieldFast.h`
 - `ASL/Collections/BitMatrix.h`
 - `ASL/Collections/BitSet2D.h`
 - `ASL/Collections/BitSetIterFast.h`
@@ -2186,6 +2187,77 @@ static SizeType FindFirstSet(const UInt64* words, SizeType bitCount) noexcept
 - 参数 `words`：字数组。
 - 参数 `bitCount`：有效位数。
 - 返回：首个置位下标；没有置位返回 InvalidIndex。
+## ASL/Collections/BitFieldFast.h
+
+#### `BitFieldFast`（类型）
+
+```cpp
+class BitFieldFast final {
+```
+
+UInt64 字数组上的跨字位域读写工具。
+
+#### `BitFieldFast::BitFieldFast`（方法）
+
+```cpp
+BitFieldFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitFieldFast::TryExtract`（方法）
+
+```cpp
+static bool TryExtract(const UInt64* words, SizeType wordCount, SizeType bitOffset, UInt32 width, UInt64& output) noexcept
+```
+
+从位数组提取指定偏移与宽度的无符号字段。
+
+- 参数 `words`：位数组（每字 64 位，小端位编号）。
+- 参数 `wordCount`：字个数。
+- 参数 `bitOffset`：字段起始位偏移。
+- 参数 `width`：字段宽度，范围 1..64。
+- 参数 `output`：成功时写入低位对齐的字段值，失败保持不变。
+- 返回：字数组范围足够返回 true；宽度非法或越界返回 false。
+#### `BitFieldFast::TryDeposit`（方法）
+
+```cpp
+static bool TryDeposit(UInt64* words, SizeType wordCount, SizeType bitOffset, UInt32 width, UInt64 value) noexcept
+```
+
+向位数组写入指定偏移与宽度的无符号字段（保留位域外位）。
+
+- 参数 `words`：可写位数组。
+- 参数 `wordCount`：字个数。
+- 参数 `bitOffset`：字段起始位偏移。
+- 参数 `width`：字段宽度，范围 1..64。
+- 参数 `value`：待写入值（仅低 width 位有效）。
+- 返回：成功写入返回 true；宽度非法或越界返回 false 且不改存储。
+#### `BitFieldFast::GetBit`（方法）
+
+```cpp
+static bool GetBit(const UInt64* words, SizeType wordCount, SizeType bitIndex, bool& output) noexcept
+```
+
+读取单个位（0 或 1）。
+
+- 参数 `words`：位数组。
+- 参数 `wordCount`：字个数。
+- 参数 `bitIndex`：位下标。
+- 返回：位值；越界返回 false。
+#### `BitFieldFast::SetBit`（方法）
+
+```cpp
+static bool SetBit(UInt64* words, SizeType wordCount, SizeType bitIndex, bool value) noexcept
+```
+
+设置单个位（不修改其他位）。
+
+- 参数 `words`：可写位数组。
+- 参数 `wordCount`：字个数。
+- 参数 `bitIndex`：位下标。
+- 参数 `value`：目标位值。
+- 返回：位下标越界返回 false 且不修改存储。
 ## ASL/Collections/BitMatrix.h
 
 #### `BitMatrix`（类型）

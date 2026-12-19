@@ -1535,3 +1535,6 @@
 
 // ---- 第 868 批：奇数位素数筛 ----
 #include "Algorithms/SieveFast.h"
+
+// ---- 第 869 批：跨字位域提取与写入 ----
+#include "Collections/BitFieldFast.h"
