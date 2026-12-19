@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 110 |
-| 类型 / 别名 | 334 |
-| 方法 / 函数 | 2209 |
+| 头文件 | 111 |
+| 类型 / 别名 | 335 |
+| 方法 / 函数 | 2215 |
 | 字段 | 67 |
 | 枚举值 | 5 |
-| 符号总数 | 2615 |
-| 已文档化 | 2615 |
+| 符号总数 | 2622 |
+| 已文档化 | 2622 |
 
 ## 头文件
 
@@ -92,6 +92,7 @@
 - `ASL/Collections/SegmentTree.h`
 - `ASL/Collections/SkewHeap.h`
 - `ASL/Collections/SkipList.h`
+- `ASL/Collections/SortFast.h`
 - `ASL/Collections/SortedDictionary.h`
 - `ASL/Collections/SortedList.h`
 - `ASL/Collections/SortedSet.h`
@@ -15499,6 +15500,84 @@ UInt32 Level() const noexcept
 当前最高层级（诊断用）。
 
 - 返回：层级数。
+## ASL/Collections/SortFast.h
+
+#### `SortFast`（类型）
+
+```cpp
+class SortFast final {
+```
+
+连续数组的原地内省排序。
+
+#### `SortFast::SortFast`（方法）
+
+```cpp
+SortFast()
+```
+
+静态类，禁止实例化。
+
+#### `SortFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count, TComparison comparison)
+```
+
+以严格弱序比较器排序原始数组区间。
+
+- 参数 `data`：数组首指针（可为空，此时 count 必须为 0）。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：返回 a < b 的比较器类型。
+#### `SortFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count)
+```
+
+以默认升序排序原始数组区间。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：元素类型，须支持 operator< 与移动赋值。
+#### `SortFast::SortList`（方法）
+
+```cpp
+static void SortList(List<T>& list, TComparison comparison)
+```
+
+以严格弱序比较器原地排序 List。
+
+- 参数 `list`：待排序列表。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：比较器类型。
+#### `SortFast::SortList`（方法）
+
+```cpp
+static void SortList(List<T>& list)
+```
+
+按默认升序原地排序 List。
+
+- 参数 `list`：待排序列表。
+- 类型参数 `T`：元素类型，须支持 operator<。
+#### `SortFast::IsSorted`（方法）
+
+```cpp
+static bool IsSorted(const T* data, SizeType count, TComparison comparison)
+```
+
+检查区间是否已按比较器非递减排列。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：比较器类型。
+- 返回：已排序返回 true；空区间返回 true。
 ## ASL/Collections/SortedDictionary.h
 
 #### `SortedDictionary`（类型）

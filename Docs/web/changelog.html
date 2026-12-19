@@ -96,6 +96,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="连续数组内省排序快速路径">连续数组内省排序快速路径</h3>
+<ul><li>新增 ASL/Collections/SortFast.h：小分区插入排序 + 三点取中 Hoare 分区 + 堆排序兜底、尾递归消除、零分配；与 std::sort / List::Sort 对拍（Round812，7142 checks）。</li></ul>
 <h3 id="ascii-空白裁剪查表">ASCII 空白裁剪查表</h3>
 <ul><li>新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits&lt;char&gt;::IsWhiteSpace 语义严格对齐（Round811，570 checks）。</li></ul>
 <h2 id="2026-12-19">2026-12-19</h2>

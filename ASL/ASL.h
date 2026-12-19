@@ -1364,3 +1364,6 @@
 
 // ---- 第 811 批：ASCII 空白裁剪查表 ----
 #include "Text/TrimFast.h"
+
+// ---- 第 812 批：连续数组内省排序快速路径 ----
+#include "Collections/SortFast.h"

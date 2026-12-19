@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 连续数组内省排序快速路径
+- 新增 ASL/Collections/SortFast.h：小分区插入排序 + 三点取中 Hoare 分区 + 堆排序兜底、尾递归消除、零分配；与 std::sort / List::Sort 对拍（Round812，7142 checks）。
+
 ### ASCII 空白裁剪查表
 - 新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits<char>::IsWhiteSpace 语义严格对齐（Round811，570 checks）。
 
