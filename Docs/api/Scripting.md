@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 35 |
-| 类型 / 别名 | 113 |
-| 方法 / 函数 | 553 |
-| 字段 | 190 |
+| 头文件 | 36 |
+| 类型 / 别名 | 117 |
+| 方法 / 函数 | 556 |
+| 字段 | 215 |
 | 枚举值 | 148 |
-| 符号总数 | 1004 |
-| 已文档化 | 1004 |
+| 符号总数 | 1036 |
+| 已文档化 | 1036 |
 
 ## 头文件
 
 - `ASL/Scripting/BrainfuckInterpreter.h`
 - `ASL/Scripting/Bytecode.h`
+- `ASL/Scripting/BytecodeDiff.h`
 - `ASL/Scripting/BytecodeMetrics.h`
 - `ASL/Scripting/BytecodeVerifier.h`
 - `ASL/Scripting/ChunkCompactor.h`
@@ -1283,6 +1284,270 @@ inline Memory::SharedPointer<const ScriptChunk> ShareChunk( const ScriptChunk& b
 
 - 参数 `body`：函数体。
 - 返回：共享指针；拷贝一次 chunk，之后多次调用共享同一份。
+## ASL/Scripting/BytecodeDiff.h
+
+#### `BytecodeDiff`（类型）
+
+```cpp
+class BytecodeDiff final {
+```
+
+两个字节码模块的结构差异比较器。
+
+#### `BytecodeDiff::OpcodeChange`（类型）
+
+```cpp
+struct OpcodeChange final {
+```
+
+单个操作码的数量变化。
+
+#### `BytecodeDiff::OpcodeChange::Name`（字段）
+
+```cpp
+String Name
+```
+
+操作码名称。
+
+#### `BytecodeDiff::OpcodeChange::Left`（字段）
+
+```cpp
+Int64 Left
+```
+
+左侧模块出现次数。
+
+#### `BytecodeDiff::OpcodeChange::Right`（字段）
+
+```cpp
+Int64 Right
+```
+
+右侧模块出现次数。
+
+#### `BytecodeDiff::OpcodeChange::Delta`（字段）
+
+```cpp
+Int64 Delta
+```
+
+右侧减左侧的差值。
+
+#### `BytecodeDiff::ChunkDiff`（类型）
+
+```cpp
+struct ChunkDiff final {
+```
+
+单个字节码块的差异摘要。
+
+#### `BytecodeDiff::ChunkDiff::Index`（字段）
+
+```cpp
+SizeType Index
+```
+
+块下标。
+
+#### `BytecodeDiff::ChunkDiff::Name`（字段）
+
+```cpp
+String Name
+```
+
+块名称（优先取右侧，缺失时取左侧）。
+
+#### `BytecodeDiff::ChunkDiff::SameCode`（字段）
+
+```cpp
+bool SameCode = true
+```
+
+指令序列（操作码 + 两个操作数）是否完全一致。
+
+#### `BytecodeDiff::ChunkDiff::SameConstants`（字段）
+
+```cpp
+bool SameConstants = true
+```
+
+常量池内容与数量是否一致。
+
+#### `BytecodeDiff::ChunkDiff::LeftInstructions`（字段）
+
+```cpp
+SizeType LeftInstructions
+```
+
+左侧指令数。
+
+#### `BytecodeDiff::ChunkDiff::RightInstructions`（字段）
+
+```cpp
+SizeType RightInstructions
+```
+
+右侧指令数。
+
+#### `BytecodeDiff::ChunkDiff::LeftConstants`（字段）
+
+```cpp
+SizeType LeftConstants
+```
+
+左侧常量数。
+
+#### `BytecodeDiff::ChunkDiff::RightConstants`（字段）
+
+```cpp
+SizeType RightConstants
+```
+
+右侧常量数。
+
+#### `BytecodeDiff::DiffResult`（类型）
+
+```cpp
+struct DiffResult final {
+```
+
+两个模块的比较结果。
+
+#### `BytecodeDiff::DiffResult::SameSuccess`（字段）
+
+```cpp
+bool SameSuccess = true
+```
+
+成功标志是否一致。
+
+#### `BytecodeDiff::DiffResult::SameLuaSemantics`（字段）
+
+```cpp
+bool SameLuaSemantics = true
+```
+
+Lua 语义标志是否一致。
+
+#### `BytecodeDiff::DiffResult::SameChunkCount`（字段）
+
+```cpp
+bool SameChunkCount = true
+```
+
+块数量是否一致。
+
+#### `BytecodeDiff::DiffResult::LeftChunks`（字段）
+
+```cpp
+SizeType LeftChunks
+```
+
+左侧块数。
+
+#### `BytecodeDiff::DiffResult::RightChunks`（字段）
+
+```cpp
+SizeType RightChunks
+```
+
+右侧块数。
+
+#### `BytecodeDiff::DiffResult::LeftInstructions`（字段）
+
+```cpp
+SizeType LeftInstructions
+```
+
+左侧指令总数。
+
+#### `BytecodeDiff::DiffResult::RightInstructions`（字段）
+
+```cpp
+SizeType RightInstructions
+```
+
+右侧指令总数。
+
+#### `BytecodeDiff::DiffResult::LeftConstants`（字段）
+
+```cpp
+SizeType LeftConstants
+```
+
+左侧常量总数。
+
+#### `BytecodeDiff::DiffResult::RightConstants`（字段）
+
+```cpp
+SizeType RightConstants
+```
+
+右侧常量总数。
+
+#### `BytecodeDiff::DiffResult::LeftNames`（字段）
+
+```cpp
+SizeType LeftNames
+```
+
+左侧名字表条目数。
+
+#### `BytecodeDiff::DiffResult::RightNames`（字段）
+
+```cpp
+SizeType RightNames
+```
+
+右侧名字表条目数。
+
+#### `BytecodeDiff::DiffResult::OpcodeChanges`（字段）
+
+```cpp
+Collections::List<OpcodeChange> OpcodeChanges
+```
+
+非零增量的操作码统计（按 OpCode 枚举顺序）。
+
+#### `BytecodeDiff::DiffResult::ChunkChanges`（字段）
+
+```cpp
+Collections::List<ChunkDiff> ChunkChanges
+```
+
+存在差异的公共块（代码或常量不同）。
+
+#### `BytecodeDiff::DiffResult::Identical`（方法）
+
+```cpp
+bool Identical() const noexcept
+```
+
+两个模块是否在比较维度上完全一致。
+
+- 返回：所有标志与差异列表均一致时返回 true。
+#### `BytecodeDiff::Compare`（方法）
+
+```cpp
+static DiffResult Compare(const ScriptModule& left, const ScriptModule& right)
+```
+
+比较两个脚本模块。
+
+- 参数 `left`：左侧模块（基线）。
+- 参数 `right`：右侧模块（对比对象）。
+- 返回：差异结果。
+#### `BytecodeDiff::Format`（方法）
+
+```cpp
+static String Format(const DiffResult& result)
+```
+
+把比较结果格式化为多行文本。
+
+- 参数 `result`：比较结果。
+- 返回：摘要与差异清单。
 ## ASL/Scripting/BytecodeMetrics.h
 
 #### `BytecodeMetricsReport`（类型）
