@@ -1488,6 +1488,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Data/CsvEscapeFast.h"
         # 第 859 批（整数千分位分组快速路径）
         "ASL/Data/DecimalFormatFast.h"
+        # 第 860 批（代码标识符快速转换与净化）
+        "ASL/CodeDom/CodeIdentifierFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

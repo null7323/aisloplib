@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
-| 类型 / 别名 | 142 |
-| 方法 / 函数 | 357 |
+| 头文件 | 33 |
+| 类型 / 别名 | 143 |
+| 方法 / 函数 | 364 |
 | 字段 | 237 |
 | 枚举值 | 52 |
-| 符号总数 | 788 |
-| 已文档化 | 788 |
+| 符号总数 | 796 |
+| 已文档化 | 796 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/CodeDom/CSharpEmitter.h`
 - `ASL/CodeDom/CodeBuilder.h`
 - `ASL/CodeDom/CodeFormatter.h`
+- `ASL/CodeDom/CodeIdentifierFast.h`
 - `ASL/CodeDom/Compiler.h`
 - `ASL/CodeDom/CompilerParameters.h`
 - `ASL/CodeDom/ComputeShaderGenerator.h`
@@ -886,6 +887,85 @@ static String Format(StringView source, const CodeFormatterOptions& options = Co
 - 参数 `source`：源码文本。
 - 参数 `options`：格式选项。
 - 返回：格式化后的文本；空输入返回空串。
+## ASL/CodeDom/CodeIdentifierFast.h
+
+#### `CodeIdentifierFast`（类型）
+
+```cpp
+class CodeIdentifierFast final {
+```
+
+ASCII 标识符分类、转换与净化工具。
+
+#### `CodeIdentifierFast::CodeIdentifierFast`（方法）
+
+```cpp
+CodeIdentifierFast()
+```
+
+静态类，禁止实例化。
+
+#### `CodeIdentifierFast::IsStart`（方法）
+
+```cpp
+static bool IsStart(char ch) noexcept
+```
+
+判断字节能否作为标识符首字符（字母或下划线）。
+
+- 参数 `ch`：字节。
+- 返回：ASCII 字母或 '_' 返回 true。
+#### `CodeIdentifierFast::IsPart`（方法）
+
+```cpp
+static bool IsPart(char ch) noexcept
+```
+
+判断字节能否作为标识符后续字符（字母、数字或下划线）。
+
+- 参数 `ch`：字节。
+- 返回：首字符集合或数字返回 true。
+#### `CodeIdentifierFast::IsIdentifier`（方法）
+
+```cpp
+static bool IsIdentifier(StringView text) noexcept
+```
+
+判断文本是否为合法 ASCII 标识符。
+
+- 参数 `text`：候选文本。
+- 返回：非空、首字节合法且其余字节均为后续字符返回 true。
+#### `CodeIdentifierFast::ToSnakeCase`（方法）
+
+```cpp
+static void ToSnakeCase(StringView text, String& output)
+```
+
+转换为 snake_case（小写加下划线）。
+
+- 参数 `text`：输入标识符，可含驼峰与分隔符。
+- 参数 `output`：输出（调用前清空）。
+#### `CodeIdentifierFast::ToPascalCase`（方法）
+
+```cpp
+static void ToPascalCase(StringView text, String& output)
+```
+
+按分隔符分词并转为首字母大写的 PascalCase。
+
+- 参数 `text`：输入文本（分隔符可为 _ - 空格 . /）。
+- 参数 `output`：输出（调用前清空）。
+#### `CodeIdentifierFast::Sanitize`（方法）
+
+```cpp
+static void Sanitize(StringView text, String& output, char replacement = '_')
+```
+
+把任意文本净化为合法标识符（非法字符替换为指定字符）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出（调用前清空）。
+- 参数 `replacement`：非法字符替换字符，默认下划线。
 ## ASL/CodeDom/Compiler.h
 
 #### `CodeDomException`（类型）

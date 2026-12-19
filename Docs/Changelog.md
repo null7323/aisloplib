@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 代码标识符快速转换与净化
+- 新增 ASL/CodeDom/CodeIdentifierFast.h：ASCII 标识符分类、驼峰/缩写转 snake_case、分隔词转 PascalCase 与非法字符 Sanitize（保证合法标识符）；已知用例与全 ASCII 净化对拍（Round860，约 400 checks）。
+
 ### 整数千分位分组快速路径
 - 新增 ASL/Data/DecimalFormatFast.h：栈上逆序取位、首组长度计算与一次预留写分组；含负数/INT64_MIN/u64 上限与自定义分隔符，与朴素分组随机对拍（Round859，约 800 checks）。
 
