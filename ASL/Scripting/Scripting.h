@@ -67,3 +67,4 @@
 #include "RegisterMachine.h"
 #include "SchemeInterpreter.h"
 #include "ForthInterpreter.h"
+#include "ScriptSourceMap.h"
