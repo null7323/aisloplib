@@ -1390,6 +1390,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Net/HttpQueryScan.h"
         "ASL/Text/PorterStemmerFast.h"
         "ASL/Text/CaseFoldFast.h"
+        # 第 811 批（ASCII 空白裁剪查表）
+        "ASL/Text/TrimFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

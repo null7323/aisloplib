@@ -2,6 +2,11 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-20
+
+### ASCII 空白裁剪查表
+- 新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits<char>::IsWhiteSpace 语义严格对齐（Round811，570 checks）。
+
 ## 2026-12-19
 
 ### ASCII 大小写折叠查表

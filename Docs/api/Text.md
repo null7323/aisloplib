@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 76 |
-| 类型 / 别名 | 171 |
-| 方法 / 函数 | 735 |
+| 头文件 | 77 |
+| 类型 / 别名 | 172 |
+| 方法 / 函数 | 743 |
 | 字段 | 194 |
 | 枚举值 | 102 |
-| 符号总数 | 1202 |
-| 已文档化 | 1202 |
+| 符号总数 | 1211 |
+| 已文档化 | 1211 |
 
 ## 头文件
 
@@ -68,6 +68,7 @@
 - `ASL/Text/TextStructures.h`
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
+- `ASL/Text/TrimFast.h`
 - `ASL/Text/Unicode.h`
 - `ASL/Text/UnicodeString.h`
 - `ASL/Text/UnifiedDiff.h`
@@ -8199,6 +8200,94 @@ UTF-16 字解码为码点。
 - 参数 `consumed`：实际消费字数。
 - 参数 `codePoint`：输出码点。
 - 返回：成功返回 true。
+## ASL/Text/TrimFast.h
+
+#### `TrimFast`（类型）
+
+```cpp
+class TrimFast final {
+```
+
+ASCII 空白裁剪快速路径。
+
+#### `TrimFast::TrimFast`（方法）
+
+```cpp
+TrimFast()
+```
+
+静态类，禁止实例化。
+
+#### `TrimFast::WhitespaceTable`（方法）
+
+```cpp
+static const UInt8* WhitespaceTable() noexcept
+```
+
+返回 256 项空白标记表（空格、制表、换行、回车、垂直制表、换页、NUL）。
+
+- 返回：只读表指针，下标为字节值。
+#### `TrimFast::IsWhite`（方法）
+
+```cpp
+static bool IsWhite(char value) noexcept
+```
+
+判断单个字节是否为 ASCII 空白。
+
+- 参数 `value`：字节值。
+- 返回：是空白返回 true。
+#### `TrimFast::Trim`（方法）
+
+```cpp
+static StringView Trim(StringView text) noexcept
+```
+
+裁剪首尾 ASCII 空白并返回零拷贝视图。
+
+- 参数 `text`：输入文本。
+- 返回：裁剪后的视图；全空白时为空视图。
+#### `TrimFast::TrimStart`（方法）
+
+```cpp
+static StringView TrimStart(StringView text) noexcept
+```
+
+裁剪首部 ASCII 空白并返回零拷贝视图。
+
+- 参数 `text`：输入文本。
+- 返回：首部非空白起始的视图。
+#### `TrimFast::TrimEnd`（方法）
+
+```cpp
+static StringView TrimEnd(StringView text) noexcept
+```
+
+裁剪尾部 ASCII 空白并返回零拷贝视图。
+
+- 参数 `text`：输入文本。
+- 返回：尾部非空白结束的视图。
+#### `TrimFast::TrimInPlace`（方法）
+
+```cpp
+static StringView TrimInPlace(char* data, SizeType length) noexcept
+```
+
+原地收缩可变缓冲区首尾空白，不移动任何字节。
+
+- 参数 `data`：可写字符缓冲区。
+- 参数 `length`：有效字节数。
+- 返回：指向原缓冲区内部、收缩后的视图；调用方仍负责原缓冲区释放。
+#### `TrimFast::IsBlank`（方法）
+
+```cpp
+static bool IsBlank(StringView text) noexcept
+```
+
+判断文本是否全部由 ASCII 空白组成（空串视为空白）。
+
+- 参数 `text`：输入文本。
+- 返回：全空白或无字符返回 true。
 ## ASL/Text/Unicode.h
 
 #### `UnicodeRange`（类型）

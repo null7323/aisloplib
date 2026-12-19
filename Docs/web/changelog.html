@@ -95,6 +95,9 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="ascii-空白裁剪查表">ASCII 空白裁剪查表</h3>
+<ul><li>新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits&lt;char&gt;::IsWhiteSpace 语义严格对齐（Round811，570 checks）。</li></ul>
 <h2 id="2026-12-19">2026-12-19</h2>
 <h3 id="ascii-大小写折叠查表">ASCII 大小写折叠查表</h3>
 <ul><li>新增 ASL/Text/CaseFoldFast.h：256 项小写/大写查表、原地转换、\n  不敏感比较与子串查找（Round810，37 checks）。</li></ul>

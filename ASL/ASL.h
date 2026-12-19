@@ -1361,3 +1361,6 @@
 #include "Net/HttpQueryScan.h"
 #include "Text/PorterStemmerFast.h"
 #include "Text/CaseFoldFast.h"
+
+// ---- 第 811 批：ASCII 空白裁剪查表 ----
+#include "Text/TrimFast.h"
