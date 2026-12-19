@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 113 |
-| 类型 / 别名 | 337 |
-| 方法 / 函数 | 2237 |
+| 头文件 | 114 |
+| 类型 / 别名 | 338 |
+| 方法 / 函数 | 2244 |
 | 字段 | 68 |
 | 枚举值 | 5 |
-| 符号总数 | 2647 |
-| 已文档化 | 2647 |
+| 符号总数 | 2655 |
+| 已文档化 | 2655 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Collections/BPlusTree.h`
 - `ASL/Collections/BTree.h`
 - `ASL/Collections/BidirectionalMap.h`
+- `ASL/Collections/BinaryHeapFast.h`
 - `ASL/Collections/BinomialHeap.h`
 - `ASL/Collections/BitArray.h`
 - `ASL/Collections/BitBlitFast.h`
@@ -1677,6 +1678,106 @@ UInt32 Height() const noexcept
 
 - 返回：根到叶的节点层数。
 - 说明：沿最左路径即可测得高度。由于所有叶子同深度，任何路径长度都等于树高； 该值应为 O(log_t n)，可用于调试时验证平衡不变量。
+## ASL/Collections/BinaryHeapFast.h
+
+#### `BinaryHeapFast`（类型）
+
+```cpp
+class BinaryHeapFast final {
+```
+
+基于连续数组的二叉堆算法集合。
+
+#### `BinaryHeapFast::BinaryHeapFast`（方法）
+
+```cpp
+BinaryHeapFast()
+```
+
+静态类，禁止实例化。
+
+#### `BinaryHeapFast::Heapify`（方法）
+
+```cpp
+static void Heapify(T* data, SizeType count, TComparison comparison)
+```
+
+自底向上原地堆化，复杂度 O(n)。
+
+- 参数 `data`：连续数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：comp(a,b) 为 true 表示 a 优先级低于 b。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
+#### `BinaryHeapFast::Push`（方法）
+
+```cpp
+static bool Push(T* data, SizeType& count, SizeType capacity, T&& value, TComparison comparison)
+```
+
+向已堆化数组追加一个元素并保持堆性质。
+
+- 参数 `data`：堆数组（调用后 count 增加 1）。
+- 参数 `count`：当前元素个数，成功时自增。
+- 参数 `capacity`：数组容量上限。
+- 参数 `value`：待插入元素（按移动写入）。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：容量允许并插入成功返回 true；已满或 data 为空返回 false。
+#### `BinaryHeapFast::Pop`（方法）
+
+```cpp
+static bool Pop(T* data, SizeType& count, T& out, TComparison comparison)
+```
+
+弹出堆顶元素并保持堆性质。
+
+- 参数 `data`：堆数组。
+- 参数 `count`：当前元素个数，成功时自减。
+- 参数 `out`：成功时写入堆顶元素；空堆保持不变。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：非空并弹出成功返回 true；空堆返回 false。
+#### `BinaryHeapFast::Top`（方法）
+
+```cpp
+static const T& Top(const T* data) noexcept
+```
+
+读取堆顶元素引用。
+
+- 参数 `data`：堆数组（非空）。
+- 类型参数 `T`：元素类型。
+- 返回：堆顶元素的常量引用。
+#### `BinaryHeapFast::IsHeap`（方法）
+
+```cpp
+static bool IsHeap(const T* data, SizeType count, TComparison comparison)
+```
+
+检查数组是否满足堆性质。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：满足堆性质返回 true（0/1 个元素恒为 true）。
+#### `BinaryHeapFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count, TComparison comparison)
+```
+
+原地堆排序：按比较器升序（comp 语义）排列整个数组。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
 ## ASL/Collections/BitArray.h
 
 #### `BitArray`（类型）

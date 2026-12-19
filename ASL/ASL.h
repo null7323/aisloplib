@@ -1430,3 +1430,6 @@
 
 // ---- 第 833 批：2 的幂容量环形缓冲 ----
 #include "Collections/RingBufferFast.h"
+
+// ---- 第 834 批：连续数组二叉堆快速路径 ----
+#include "Collections/BinaryHeapFast.h"

@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 连续数组二叉堆快速路径
+- 新增 ASL/Collections/BinaryHeapFast.h：O(n) 原地堆化、无分配 Push/Pop、Top、IsHeap 与原地堆排序；与 std::priority_queue/std::make_heap/std::sort 对拍（Round834，约 5000 checks）。
+
 ### 2 的幂容量环形缓冲
 - 新增 ASL/Collections/RingBufferFast.h：位掩码取模、外部存储绑定与容量校验、批量写入/消费与回绕连续视图；与 deque 模型 2000 步随机对拍（Round833，约 10096 checks）。
 
