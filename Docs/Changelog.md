@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Tiled TMX 地图
+- 新增 ASL/Formats/TmxMap.h：map/tileset/layer/objectgroup/object、CSV 图块数据与写出往返；
+  属性缺失/地图尺寸/图层数据长度错误报错且不修改输出（Round768，22 checks）。
+
 ### FEN 棋局位置
 - 新增 ASL/Formats/ChessFen.h：棋子摆放、走棋方、易位/过路兵、回合计数校验与写出往返；
   字段数/摆放/走棋方/易位错误报错且不修改输出（Round767，20 checks）。

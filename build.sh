@@ -1316,6 +1316,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/DexHeader.h"
         # 第 767 批（FEN 棋局位置）
         "ASL/Formats/ChessFen.h"
+        # 第 768 批（Tiled TMX 地图）
+        "ASL/Formats/TmxMap.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

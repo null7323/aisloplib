@@ -204,3 +204,4 @@
 #include "JavaClass.h"
 #include "DexHeader.h"
 #include "ChessFen.h"
+#include "TmxMap.h"
