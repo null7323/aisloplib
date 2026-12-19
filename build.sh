@@ -1302,6 +1302,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/NetflowV5.h"
         # 第 760 批（SWIFT MT940 对账单）
         "ASL/Formats/Mt940.h"
+        # 第 761 批（ESRI Shapefile）
+        "ASL/Formats/Shapefile.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

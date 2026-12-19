@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### ESRI Shapefile
+- 新增 ASL/Formats/Shapefile.h：100 字节头、Point/PolyLine/Polygon 记录、外接矩形与写出往返；
+  文件码/版本/长度/记录越界错误报错且不修改输出（Round761，18 checks）。
+
 ### SWIFT MT940 对账单
 - 新增 ASL/Formats/Mt940.h：:20:/:25:/:28C:/:60F:/:61:/:86:/:62F: 字段解析、金额校验与写出往返；
   非法行/余额/交易明细错误报错且不修改输出（Round760，24 checks）。
