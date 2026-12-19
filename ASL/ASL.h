@@ -1427,3 +1427,6 @@
 
 // ---- 第 832 批：定宽整数顺序读取快速路径 ----
 #include "Buffers/ByteReaderFast.h"
+
+// ---- 第 833 批：2 的幂容量环形缓冲 ----
+#include "Collections/RingBufferFast.h"

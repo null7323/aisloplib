@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 2 的幂容量环形缓冲
+- 新增 ASL/Collections/RingBufferFast.h：位掩码取模、外部存储绑定与容量校验、批量写入/消费与回绕连续视图；与 deque 模型 2000 步随机对拍（Round833，约 10096 checks）。
+
 ### 定宽整数顺序读取快速路径
 - 新增 ASL/Buffers/ByteReaderFast.h：单游标顺序读取大小端 U8–U64、切片、Skip 与 Remaining，截断失败不推进游标不修改输出；往返与边界对拍（Round832，约 70 checks）。
 

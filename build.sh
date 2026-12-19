@@ -1434,6 +1434,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Buffers/ByteWriterFast.h"
         # 第 832 批（定宽整数顺序读取快速路径）
         "ASL/Buffers/ByteReaderFast.h"
+        # 第 833 批（2 的幂容量环形缓冲）
+        "ASL/Collections/RingBufferFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 112 |
-| 类型 / 别名 | 336 |
-| 方法 / 函数 | 2225 |
+| 头文件 | 113 |
+| 类型 / 别名 | 337 |
+| 方法 / 函数 | 2237 |
 | 字段 | 68 |
 | 枚举值 | 5 |
-| 符号总数 | 2634 |
-| 已文档化 | 2634 |
+| 符号总数 | 2647 |
+| 已文档化 | 2647 |
 
 ## 头文件
 
@@ -86,6 +86,7 @@
 - `ASL/Collections/RandomAccessList.h`
 - `ASL/Collections/RangeQueries.h`
 - `ASL/Collections/RankSelectBitvector.h`
+- `ASL/Collections/RingBufferFast.h`
 - `ASL/Collections/RoaringBitmap.h`
 - `ASL/Collections/RobinHoodHash.h`
 - `ASL/Collections/RollbackUnionFind.h`
@@ -14617,6 +14618,128 @@ SizeType VersionCount() const noexcept
 
 版本数量。
 
+## ASL/Collections/RingBufferFast.h
+
+#### `RingBufferFast`（类型）
+
+```cpp
+class RingBufferFast final {
+```
+
+基于调用方提供的 2 的幂容量字节缓冲的环形队列。
+
+#### `RingBufferFast::RingBufferFast`（方法）
+
+```cpp
+RingBufferFast() noexcept
+```
+
+构造空环形缓冲（未绑定存储）。
+
+#### `RingBufferFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt8* storage, SizeType capacity) noexcept
+```
+
+绑定外部存储并复位读写指针。
+
+- 参数 `storage`：外部字节数组，长度必须为 2 的幂且非 0。
+- 参数 `capacity`：字节容量。
+- 返回：容量合法并绑定成功返回 true；否则保持原有状态返回 false。
+#### `RingBufferFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空队列但保留外部存储绑定。
+
+#### `RingBufferFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前已存字节数。
+
+- 返回：队列长度。
+#### `RingBufferFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+绑定容量。
+
+- 返回：容量字节数；未绑定时为 0。
+#### `RingBufferFast::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+队列是否为空。
+
+- 返回：无字节返回 true。
+#### `RingBufferFast::IsFull`（方法）
+
+```cpp
+bool IsFull() const noexcept
+```
+
+队列是否已满。
+
+- 返回：已存字节等于容量返回 true。
+#### `RingBufferFast::PushBack`（方法）
+
+```cpp
+bool PushBack(UInt8 value) noexcept
+```
+
+从队尾写入单个字节。
+
+- 参数 `value`：待写入字节。
+- 返回：成功返回 true；未绑定或已满返回 false。
+#### `RingBufferFast::PushBack`（方法）
+
+```cpp
+SizeType PushBack(StringView bytes) noexcept
+```
+
+从队尾批量写入字节，写满即止。
+
+- 参数 `bytes`：待写入字节视图。
+- 返回：实际写入的字节数（0 到 min(bytes.Length(), 剩余容量)）。
+#### `RingBufferFast::PopFront`（方法）
+
+```cpp
+bool PopFront(UInt8& value) noexcept
+```
+
+弹出队首单个字节。
+
+- 参数 `value`：成功时写入字节；失败保持不变。
+- 返回：成功返回 true；空队列或未绑定返回 false。
+#### `RingBufferFast::FrontContiguous`（方法）
+
+```cpp
+StringView FrontContiguous() const noexcept
+```
+
+获取队首连续可读片段（不跨回绕点）。
+
+- 返回：连续可读字节视图；空队列或未绑定返回空视图。
+#### `RingBufferFast::Consume`（方法）
+
+```cpp
+SizeType Consume(SizeType count) noexcept
+```
+
+从队首消费指定字节数。
+
+- 参数 `count`：消费字节数；超过当前长度时全部消费。
+- 返回：实际消费的字节数。
 ## ASL/Collections/RobinHoodHash.h
 
 #### `RobinHoodKeyHash`（类型）
