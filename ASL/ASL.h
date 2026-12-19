@@ -1451,3 +1451,6 @@
 
 // ---- 第 840 批：定长滑动窗口统计 ----
 #include "Algorithms/SlidingWindowFast.h"
+
+// ---- 第 841 批：有序数组去重与集合运算 ----
+#include "Algorithms/SortedSetOpsFast.h"

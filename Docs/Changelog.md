@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 有序数组去重与集合运算
+- 新增 ASL/Algorithms/SortedSetOpsFast.h：原地去重与单遍双指针归并/并/交/差，零额外分配；与 std::unique/std::merge/std::set_* 随机对拍（Round841，约 1000 checks）。
+
 ### 定长滑动窗口统计
 - 新增 ASL/Algorithms/SlidingWindowFast.h：单调队列 O(n) 求窗口最大/最小，增量法求窗口和；与 O(n*w) 朴素扫描随机对拍（Round840，约 6000 checks）。
 

@@ -1450,6 +1450,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/PrefixSumFast.h"
         # 第 840 批（定长滑动窗口统计）
         "ASL/Algorithms/SlidingWindowFast.h"
+        # 第 841 批（有序数组去重与集合运算）
+        "ASL/Algorithms/SortedSetOpsFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

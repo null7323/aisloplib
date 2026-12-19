@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 173 |
-| 类型 / 别名 | 244 |
-| 方法 / 函数 | 1042 |
+| 头文件 | 174 |
+| 类型 / 别名 | 245 |
+| 方法 / 函数 | 1048 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1509 |
-| 已文档化 | 1509 |
+| 符号总数 | 1516 |
+| 已文档化 | 1516 |
 
 ## 头文件
 
@@ -106,6 +106,7 @@
 - `ASL/Algorithms/SimplexNoise.h`
 - `ASL/Algorithms/SlidingWindowFast.h`
 - `ASL/Algorithms/Sort.h`
+- `ASL/Algorithms/SortedSetOpsFast.h`
 - `ASL/Algorithms/Sorting.h`
 - `ASL/Algorithms/SpaceFilling.h`
 - `ASL/Algorithms/SparseTable.h`
@@ -8384,6 +8385,106 @@ static void NthElement(Iterator first, Iterator nth, Iterator last, Compare comp
 - 参数 `last`：其类型与用途由方法签名决定。
 - 参数 `compare`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Algorithms/SortedSetOpsFast.h
+
+#### `SortedSetOpsFast`（类型）
+
+```cpp
+class SortedSetOpsFast final {
+```
+
+有序数组去重与集合运算。
+
+#### `SortedSetOpsFast::SortedSetOpsFast`（方法）
+
+```cpp
+SortedSetOpsFast()
+```
+
+静态类，禁止实例化。
+
+#### `SortedSetOpsFast::UniqueInPlace`（方法）
+
+```cpp
+static SizeType UniqueInPlace(T* data, SizeType count, TComparison comparison)
+```
+
+原地去除已排序数组中的相邻重复元素。
+
+- 参数 `data`：已按比较器排序的可写数组。
+- 参数 `count`：原始元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：去重后的元素个数（前缀有效）。
+#### `SortedSetOpsFast::Merge`（方法）
+
+```cpp
+static SizeType Merge(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+归并两个有序数组（保留重复）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 leftCount+rightCount。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：输出元素个数。
+#### `SortedSetOpsFast::Union`（方法）
+
+```cpp
+static SizeType Union(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+求两个有序数组的并集（去重）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 leftCount+rightCount。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：并集元素个数。
+#### `SortedSetOpsFast::Intersect`（方法）
+
+```cpp
+static SizeType Intersect(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+求两个有序数组的交集（每个值只出现一次）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 min(leftCount, rightCount)。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：交集元素个数。
+#### `SortedSetOpsFast::Difference`（方法）
+
+```cpp
+static SizeType Difference(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+求差集 left \ right（保留 left 中不属于 right 的元素，去重）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 leftCount。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：差集元素个数。
 ## ASL/Algorithms/Sorting.h
 
 #### `RadixSortLsd`（类型）
