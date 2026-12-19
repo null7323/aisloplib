@@ -1344,6 +1344,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/ScriptSession.h"
         # 第 781 批（动态值查询管道）
         "ASL/Dynamic/DynamicQuery.h"
+        # 第 782 批（动态值结构差异与补丁）
+        "ASL/Dynamic/DynamicDiff.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

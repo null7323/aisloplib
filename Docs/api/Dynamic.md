@@ -4,21 +4,140 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 4 |
-| 类型 / 别名 | 12 |
-| 方法 / 函数 | 83 |
-| 字段 | 1 |
-| 枚举值 | 7 |
-| 符号总数 | 103 |
-| 已文档化 | 103 |
+| 头文件 | 5 |
+| 类型 / 别名 | 15 |
+| 方法 / 函数 | 86 |
+| 字段 | 5 |
+| 枚举值 | 10 |
+| 符号总数 | 116 |
+| 已文档化 | 116 |
 
 ## 头文件
 
+- `ASL/Dynamic/DynamicDiff.h`
 - `ASL/Dynamic/DynamicDispatch.h`
 - `ASL/Dynamic/DynamicQuery.h`
 - `ASL/Dynamic/ExpandoObject.h`
 - `ASL/Dynamic/Variant.h`
 
+## ASL/Dynamic/DynamicDiff.h
+
+#### `DynamicDiff`（类型）
+
+```cpp
+class DynamicDiff final {
+```
+
+DynamicValue 树的结构差异计算与补丁应用工具。
+
+#### `DynamicDiff::ChangeKind`（类型）
+
+```cpp
+enum class ChangeKind : UInt8 {
+```
+
+单条差异的类型。
+
+#### `DynamicDiff::Added`（枚举值）
+
+```cpp
+Added = 0
+```
+
+右侧新增（左侧不存在）。
+
+#### `DynamicDiff::Removed`（枚举值）
+
+```cpp
+Removed = 1
+```
+
+右侧删除（左侧存在）。
+
+#### `DynamicDiff::Changed`（枚举值）
+
+```cpp
+Changed = 2
+```
+
+两侧均存在但值不同。
+
+#### `DynamicDiff::Change`（类型）
+
+```cpp
+struct Change final {
+```
+
+一条结构差异记录。
+
+#### `DynamicDiff::Change::Path`（字段）
+
+```cpp
+String Path
+```
+
+目标路径（根为空串）。
+
+#### `DynamicDiff::Change::Kind`（字段）
+
+```cpp
+ChangeKind Kind = ChangeKind::Changed
+```
+
+差异类型。
+
+#### `DynamicDiff::Change::Left`（字段）
+
+```cpp
+DynamicValue Left
+```
+
+左侧旧值（Added 时为 null）。
+
+#### `DynamicDiff::Change::Right`（字段）
+
+```cpp
+DynamicValue Right
+```
+
+右侧新值（Removed 时为 null）。
+
+#### `DynamicDiff::Diff`（方法）
+
+```cpp
+static bool Diff(const DynamicValue& left, const DynamicValue& right, Collections::List<Change>& changes, String* error = nullptr)
+```
+
+递归比较两棵 DynamicValue 树。
+
+- 参数 `left`：左侧（旧）值。
+- 参数 `right`：右侧（新）值。
+- 参数 `changes`：输出：差异列表（先清空）。
+- 参数 `error`：可选错误输出（当前保留参数以统一接口）。
+- 返回：成功返回 true。
+#### `DynamicDiff::Apply`（方法）
+
+```cpp
+static bool Apply(const DynamicValue& target, const Collections::List<Change>& changes, DynamicValue& output, String* error = nullptr)
+```
+
+把差异列表应用到目标值上。
+
+- 参数 `target`：原始值。
+- 参数 `changes`：差异列表。
+- 参数 `output`：输出：应用后的新值；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：全部差异成功应用返回 true。
+#### `DynamicDiff::Format`（方法）
+
+```cpp
+static String Format(const Collections::List<Change>& changes)
+```
+
+把差异列表格式化为文本行。
+
+- 参数 `changes`：差异列表。
+- 返回：每行一条：changed 用 "~ path: old => new"，added 用 "+ path: value"， removed 用 "- path: value"。
 ## ASL/Dynamic/DynamicDispatch.h
 
 #### `DynamicValueOps`（类型）
