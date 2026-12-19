@@ -1470,6 +1470,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Compression/BitStreamFast.h"
         # 第 850 批（字节 Move-To-Front 变换）
         "ASL/Compression/MtfFast.h"
+        # 第 851 批（Adler-32 展开快速路径）
+        "ASL/Compression/Adler32Fast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

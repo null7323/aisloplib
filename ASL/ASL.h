@@ -1481,3 +1481,6 @@
 
 // ---- 第 850 批：字节 Move-To-Front 变换 ----
 #include "Compression/MtfFast.h"
+
+// ---- 第 851 批：Adler-32 展开快速路径 ----
+#include "Compression/Adler32Fast.h"

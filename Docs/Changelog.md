@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### Adler-32 展开快速路径
+- 新增 ASL/Compression/Adler32Fast.h：16 字节展开延迟取模的 Adler-32、增量 seed 与 zlib 等价 Combine；与 Checksums::Adler32 跨 5552 块随机对拍（Round851，51 checks）。
+
 ### 字节 Move-To-Front 变换
 - 新增 ASL/Compression/MtfFast.h：256 项反向位置表 O(1) 定位编码与顺序表解码；与朴素线性查找参考实现随机对拍（Round850，约 160 checks）。
 

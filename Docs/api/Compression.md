@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 31 |
-| 类型 / 别名 | 59 |
-| 方法 / 函数 | 275 |
+| 头文件 | 32 |
+| 类型 / 别名 | 60 |
+| 方法 / 函数 | 279 |
 | 字段 | 56 |
 | 枚举值 | 10 |
-| 符号总数 | 400 |
-| 已文档化 | 400 |
+| 符号总数 | 405 |
+| 已文档化 | 405 |
 
 ## 头文件
 
+- `ASL/Compression/Adler32Fast.h`
 - `ASL/Compression/BitStreamFast.h`
 - `ASL/Compression/Bwt.h`
 - `ASL/Compression/BwtStream.h`
@@ -46,6 +47,59 @@
 - `ASL/Compression/StreamVByte.h`
 - `ASL/Compression/VarintG8iu.h`
 
+## ASL/Compression/Adler32Fast.h
+
+#### `Adler32Fast`（类型）
+
+```cpp
+class Adler32Fast final {
+```
+
+Adler-32 校验和快速计算与组合。
+
+#### `Adler32Fast::Adler32Fast`（方法）
+
+```cpp
+Adler32Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Adler32Fast::Compute`（方法）
+
+```cpp
+static UInt32 Compute(const UInt8* data, SizeType size, UInt32 seed = 1) noexcept
+```
+
+计算 RFC 1950 Adler-32。
+
+- 参数 `data`：字节数组（size 为 0 时可为空）。
+- 参数 `size`：字节数。
+- 参数 `seed`：前一状态；首次传 1。
+- 返回：高 16 位为 B、低 16 位为 A 的校验值。
+#### `Adler32Fast::Compute`（方法）
+
+```cpp
+static UInt32 Compute(StringView text, UInt32 seed = 1) noexcept
+```
+
+计算字符串字节的 Adler-32。
+
+- 参数 `text`：输入文本。
+- 参数 `seed`：前一状态；首次传 1。
+- 返回：32 位校验值。
+#### `Adler32Fast::Combine`（方法）
+
+```cpp
+static UInt32 Combine(UInt32 adler1, UInt32 adler2, SizeType length2) noexcept
+```
+
+合并两段数据的 Adler-32 校验值（等价于拼接后整体计算）。
+
+- 参数 `adler1`：第一段校验值。
+- 参数 `adler2`：第二段校验值。
+- 参数 `length2`：第二段字节数。
+- 返回：两段拼接后的 Adler-32。
 ## ASL/Compression/BitStreamFast.h
 
 #### `BitWriterFast`（类型）

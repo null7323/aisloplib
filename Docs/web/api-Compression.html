@@ -97,16 +97,35 @@
     <article><h1 id="asl-api-参考--compression">ASL API 参考 · Compression</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>31</td></tr>
-<tr><td>类型 / 别名</td><td>59</td></tr>
-<tr><td>方法 / 函数</td><td>275</td></tr>
+<tr><td>头文件</td><td>32</td></tr>
+<tr><td>类型 / 别名</td><td>60</td></tr>
+<tr><td>方法 / 函数</td><td>279</td></tr>
 <tr><td>字段</td><td>56</td></tr>
 <tr><td>枚举值</td><td>10</td></tr>
-<tr><td>符号总数</td><td>400</td></tr>
-<tr><td>已文档化</td><td>400</td></tr>
+<tr><td>符号总数</td><td>405</td></tr>
+<tr><td>已文档化</td><td>405</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Compression/BitStreamFast.h</code></li><li><code>ASL/Compression/Bwt.h</code></li><li><code>ASL/Compression/BwtStream.h</code></li><li><code>ASL/Compression/Compression.h</code></li><li><code>ASL/Compression/Deflate.h</code></li><li><code>ASL/Compression/DeflateStream.h</code></li><li><code>ASL/Compression/DeltaEncoding.h</code></li><li><code>ASL/Compression/DeltaVarintFast.h</code></li><li><code>ASL/Compression/EliasFano.h</code></li><li><code>ASL/Compression/GZip.h</code></li><li><code>ASL/Compression/GZipStreamDecoder.h</code></li><li><code>ASL/Compression/GammaCoding.h</code></li><li><code>ASL/Compression/GolombRice.h</code></li><li><code>ASL/Compression/HuffmanCoding.h</code></li><li><code>ASL/Compression/IntegerCodecs.h</code></li><li><code>ASL/Compression/Lz4Block.h</code></li><li><code>ASL/Compression/Lzf.h</code></li><li><code>ASL/Compression/LzfFast.h</code></li><li><code>ASL/Compression/Lzss.h</code></li><li><code>ASL/Compression/LzssFast.h</code></li><li><code>ASL/Compression/LzwCompression.h</code></li><li><code>ASL/Compression/MtfFast.h</code></li><li><code>ASL/Compression/PackBitsFast.h</code></li><li><code>ASL/Compression/RangeCoder.h</code></li><li><code>ASL/Compression/RansCoder.h</code></li><li><code>ASL/Compression/ReedSolomon.h</code></li><li><code>ASL/Compression/RleEncoding.h</code></li><li><code>ASL/Compression/Simple8b.h</code></li><li><code>ASL/Compression/SimpleCodecs.h</code></li><li><code>ASL/Compression/StreamVByte.h</code></li><li><code>ASL/Compression/VarintG8iu.h</code></li></ul>
+<ul><li><code>ASL/Compression/Adler32Fast.h</code></li><li><code>ASL/Compression/BitStreamFast.h</code></li><li><code>ASL/Compression/Bwt.h</code></li><li><code>ASL/Compression/BwtStream.h</code></li><li><code>ASL/Compression/Compression.h</code></li><li><code>ASL/Compression/Deflate.h</code></li><li><code>ASL/Compression/DeflateStream.h</code></li><li><code>ASL/Compression/DeltaEncoding.h</code></li><li><code>ASL/Compression/DeltaVarintFast.h</code></li><li><code>ASL/Compression/EliasFano.h</code></li><li><code>ASL/Compression/GZip.h</code></li><li><code>ASL/Compression/GZipStreamDecoder.h</code></li><li><code>ASL/Compression/GammaCoding.h</code></li><li><code>ASL/Compression/GolombRice.h</code></li><li><code>ASL/Compression/HuffmanCoding.h</code></li><li><code>ASL/Compression/IntegerCodecs.h</code></li><li><code>ASL/Compression/Lz4Block.h</code></li><li><code>ASL/Compression/Lzf.h</code></li><li><code>ASL/Compression/LzfFast.h</code></li><li><code>ASL/Compression/Lzss.h</code></li><li><code>ASL/Compression/LzssFast.h</code></li><li><code>ASL/Compression/LzwCompression.h</code></li><li><code>ASL/Compression/MtfFast.h</code></li><li><code>ASL/Compression/PackBitsFast.h</code></li><li><code>ASL/Compression/RangeCoder.h</code></li><li><code>ASL/Compression/RansCoder.h</code></li><li><code>ASL/Compression/ReedSolomon.h</code></li><li><code>ASL/Compression/RleEncoding.h</code></li><li><code>ASL/Compression/Simple8b.h</code></li><li><code>ASL/Compression/SimpleCodecs.h</code></li><li><code>ASL/Compression/StreamVByte.h</code></li><li><code>ASL/Compression/VarintG8iu.h</code></li></ul>
+<h2 id="asl-compression-adler32fasth">ASL/Compression/Adler32Fast.h</h2>
+<h4 id="adler32fast类型"><code>Adler32Fast</code>（类型）</h4>
+<pre><code class="language-cpp">class Adler32Fast final {</code></pre>
+<p>Adler-32 校验和快速计算与组合。</p>
+<h4 id="adler32fastadler32fast方法"><code>Adler32Fast::Adler32Fast</code>（方法）</h4>
+<pre><code class="language-cpp">Adler32Fast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="adler32fastcompute方法"><code>Adler32Fast::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Compute(const UInt8* data, SizeType size, UInt32 seed = 1) noexcept</code></pre>
+<p>计算 RFC 1950 Adler-32。</p>
+<ul><li>参数 <code>data</code>：字节数组（size 为 0 时可为空）。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>seed</code>：前一状态；首次传 1。</li><li>返回：高 16 位为 B、低 16 位为 A 的校验值。</li></ul>
+<h4 id="adler32fastcompute方法"><code>Adler32Fast::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Compute(StringView text, UInt32 seed = 1) noexcept</code></pre>
+<p>计算字符串字节的 Adler-32。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>seed</code>：前一状态；首次传 1。</li><li>返回：32 位校验值。</li></ul>
+<h4 id="adler32fastcombine方法"><code>Adler32Fast::Combine</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Combine(UInt32 adler1, UInt32 adler2, SizeType length2) noexcept</code></pre>
+<p>合并两段数据的 Adler-32 校验值（等价于拼接后整体计算）。</p>
+<ul><li>参数 <code>adler1</code>：第一段校验值。</li><li>参数 <code>adler2</code>：第二段校验值。</li><li>参数 <code>length2</code>：第二段字节数。</li><li>返回：两段拼接后的 Adler-32。</li></ul>
 <h2 id="asl-compression-bitstreamfasth">ASL/Compression/BitStreamFast.h</h2>
 <h4 id="bitwriterfast类型"><code>BitWriterFast</code>（类型）</h4>
 <pre><code class="language-cpp">class BitWriterFast final {</code></pre>
