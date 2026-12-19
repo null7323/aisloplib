@@ -1442,6 +1442,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Collections/BitSetIterFast.h"
         # 第 836 批（线性竞技场分配器）
         "ASL/Memory/ArenaFast.h"
+        # 第 837 批（固定大小块池）
+        "ASL/Memory/BlockPoolFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

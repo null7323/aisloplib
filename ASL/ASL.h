@@ -1439,3 +1439,6 @@
 
 // ---- 第 836 批：线性竞技场分配器 ----
 #include "Memory/ArenaFast.h"
+
+// ---- 第 837 批：固定大小块池 ----
+#include "Memory/BlockPoolFast.h"

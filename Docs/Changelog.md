@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 固定大小块池
+- 新增 ASL/Memory/BlockPoolFast.h：外部存储切分、块内嵌空闲索引链表、O(1) Acquire/Release、归属与对齐校验、Reset；随机/边界与隔离对拍（Round837，约 130 checks）。
+
 ### 线性竞技场分配器
 - 新增 ASL/Memory/ArenaFast.h：外部缓冲绑定、任意 2 的幂对齐 bump 分配、Mark/Rewind/Reset、容量与乘法溢出检查；对齐与边界对拍（Round836，32 checks）。
 

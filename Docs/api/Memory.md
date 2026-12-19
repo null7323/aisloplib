@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 15 |
-| 类型 / 别名 | 91 |
-| 方法 / 函数 | 425 |
+| 头文件 | 16 |
+| 类型 / 别名 | 92 |
+| 方法 / 函数 | 434 |
 | 字段 | 106 |
 | 枚举值 | 0 |
-| 符号总数 | 622 |
-| 已文档化 | 622 |
+| 符号总数 | 632 |
+| 已文档化 | 632 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Memory/Allocator.h`
 - `ASL/Memory/ArenaFast.h`
 - `ASL/Memory/BitCast.h`
+- `ASL/Memory/BlockPoolFast.h`
 - `ASL/Memory/BuddyAllocator.h`
 - `ASL/Memory/ConcurrentAllocators.h`
 - `ASL/Memory/IntrusivePtr.h`
@@ -2441,6 +2442,99 @@ IEEE 754 位型：把 UInt64 的对象表示原样解释为 double。
 - 参数 `bits`：64 位 IEEE 754 位型（含 NaN / Inf）。
 - 返回：按位重解释得到的 Float64。
 - 说明：不做任何数值校验或规范化；NaN payload 与符号位原样保留。
+## ASL/Memory/BlockPoolFast.h
+
+#### `BlockPoolFast`（类型）
+
+```cpp
+class BlockPoolFast final {
+```
+
+固定块大小的零分配对象块池。
+
+#### `BlockPoolFast::BlockPoolFast`（方法）
+
+```cpp
+BlockPoolFast() noexcept
+```
+
+构造未绑定的空块池。
+
+#### `BlockPoolFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt8* storage, SizeType blockSize, SizeType blockCount) noexcept
+```
+
+绑定外部存储并初始化空闲链表。
+
+- 参数 `storage`：外部字节数组。
+- 参数 `blockSize`：每块字节数，须不小于索引类型宽度（4 字节）。
+- 参数 `blockCount`：块个数。
+- 返回：参数合法并初始化成功返回 true；否则保持原状态返回 false。
+#### `BlockPoolFast::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+重置池：所有块重新进入空闲链表（不要求先归还）。
+
+#### `BlockPoolFast::Acquire`（方法）
+
+```cpp
+void* Acquire() noexcept
+```
+
+获取一个空闲块。
+
+- 返回：块起始地址；池已耗尽或未绑定返回 nullptr。
+#### `BlockPoolFast::Release`（方法）
+
+```cpp
+bool Release(void* block) noexcept
+```
+
+归还一个先前获取的块。
+
+- 参数 `block`：块起始地址。
+- 返回：指针属于本池且按块对齐返回 true；否则返回 false 且池状态不变。
+#### `BlockPoolFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+块容量（总块数）。
+
+- 返回：Bind 提供的块个数；未绑定为 0。
+#### `BlockPoolFast::Available`（方法）
+
+```cpp
+SizeType Available() const noexcept
+```
+
+当前空闲块个数。
+
+- 返回：可再次获取的块数。
+#### `BlockPoolFast::BlockSize`（方法）
+
+```cpp
+SizeType BlockSize() const noexcept
+```
+
+每块字节数。
+
+- 返回：块大小；未绑定为 0。
+#### `BlockPoolFast::IsExhausted`（方法）
+
+```cpp
+bool IsExhausted() const noexcept
+```
+
+是否已耗尽全部块。
+
+- 返回：无空闲块返回 true。
 ## ASL/Memory/BuddyAllocator.h
 
 #### `BlockHeader`（类型）

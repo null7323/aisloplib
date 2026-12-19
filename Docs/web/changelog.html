@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="固定大小块池">固定大小块池</h3>
+<ul><li>新增 ASL/Memory/BlockPoolFast.h：外部存储切分、块内嵌空闲索引链表、O(1) Acquire/Release、归属与对齐校验、Reset；随机/边界与隔离对拍（Round837，约 130 checks）。</li></ul>
 <h3 id="线性竞技场分配器">线性竞技场分配器</h3>
 <ul><li>新增 ASL/Memory/ArenaFast.h：外部缓冲绑定、任意 2 的幂对齐 bump 分配、Mark/Rewind/Reset、容量与乘法溢出检查；对齐与边界对拍（Round836，32 checks）。</li></ul>
 <h3 id="位图置位-清零位检索快速路径">位图置位/清零位检索快速路径</h3>
