@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 常数时间字节工具
+- 新增 ASL/Cryptography/ConstantTimeFast.h：无早退 Equals/IsZero、XorInto、掩码 SelectBytes 与 volatile Zeroize；长度差异与首尾字节差异对拍（Round854，约 110 checks）。
+
 ### CRC-64/XZ 切片八字节表快速路径
 - 新增 ASL/Cryptography/Crc64Fast.h：ECMA-182 反射多项式 8×256 切片表、UInt64 流式 Init/Update/Finalize；与 Crc::Compute(Crc64Xz) 随机长度对拍（Round853，约 60 checks）。
 

@@ -1476,6 +1476,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Cryptography/Crc32Fast.h"
         # 第 853 批（CRC-64/XZ 切片八字节表快速路径）
         "ASL/Cryptography/Crc64Fast.h"
+        # 第 854 批（常数时间字节工具）
+        "ASL/Cryptography/ConstantTimeFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

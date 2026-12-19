@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 42 |
-| 类型 / 别名 | 147 |
-| 方法 / 函数 | 590 |
+| 头文件 | 43 |
+| 类型 / 别名 | 148 |
+| 方法 / 函数 | 596 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 937 |
-| 已文档化 | 937 |
+| 符号总数 | 944 |
+| 已文档化 | 944 |
 
 ## 头文件
 
@@ -23,6 +23,7 @@
 - `ASL/Cryptography/Blake3.h`
 - `ASL/Cryptography/ChaCha20Poly1305.h`
 - `ASL/Cryptography/ConstantTime.h`
+- `ASL/Cryptography/ConstantTimeFast.h`
 - `ASL/Cryptography/Crc.h`
 - `ASL/Cryptography/Crc32Fast.h`
 - `ASL/Cryptography/Crc64Fast.h`
@@ -1916,6 +1917,80 @@ static void Xor(Byte* destination, const Byte* left, const Byte* right, SizeType
 - 参数 `right`：右源缓冲。
 - 参数 `count`：异或的字节数；为 0 时三个指针均可为 nullptr。
 - 说明：每个字节先完整读出两个源再写目的，故原地与分离缓冲都安全；count == 0 时不解引用。
+## ASL/Cryptography/ConstantTimeFast.h
+
+#### `ConstantTimeFast`（类型）
+
+```cpp
+class ConstantTimeFast final {
+```
+
+无数据相关早退的字节操作集合。
+
+#### `ConstantTimeFast::ConstantTimeFast`（方法）
+
+```cpp
+ConstantTimeFast()
+```
+
+静态类，禁止实例化。
+
+#### `ConstantTimeFast::Equals`（方法）
+
+```cpp
+static bool Equals(StringView left, StringView right) noexcept
+```
+
+常数时间比较两段字节是否完全相等（长度也参与比较）。
+
+- 参数 `left`：左字节视图。
+- 参数 `right`：右字节视图。
+- 返回：长度与全部字节相等返回 true。
+#### `ConstantTimeFast::IsZero`（方法）
+
+```cpp
+static bool IsZero(const UInt8* data, SizeType length) noexcept
+```
+
+常数时间判断字节缓冲是否全部为 0。
+
+- 参数 `data`：字节数组（length 为 0 时可为空）。
+- 参数 `length`：字节数。
+- 返回：全部为 0 返回 true（空缓冲返回 true）。
+#### `ConstantTimeFast::XorInto`（方法）
+
+```cpp
+static void XorInto(UInt8* dst, const UInt8* src, SizeType length) noexcept
+```
+
+原地异或（dst[i] ^= src[i]）。
+
+- 参数 `dst`：目标可写缓冲。
+- 参数 `src`：源字节数组。
+- 参数 `length`：字节数。
+#### `ConstantTimeFast::SelectBytes`（方法）
+
+```cpp
+static void SelectBytes(UInt8* dst, const UInt8* first, const UInt8* second, SizeType length, bool pickSecond) noexcept
+```
+
+按布尔选择从两个等长数组拷贝到目标（无分支掩码）。
+
+- 参数 `dst`：目标缓冲。
+- 参数 `first`：pickSecond 为 false 时选取的数组。
+- 参数 `second`：pickSecond 为 true 时选取的数组。
+- 参数 `length`：字节数。
+- 参数 `pickSecond`：选择开关。
+#### `ConstantTimeFast::Zeroize`（方法）
+
+```cpp
+static void Zeroize(void* buffer, SizeType length) noexcept
+```
+
+使用 volatile 写入把缓冲清零，避免被优化器消除。
+
+- 参数 `buffer`：目标缓冲。
+- 参数 `length`：字节数。
 ## ASL/Cryptography/Crc.h
 
 #### `Crc`（类型）
