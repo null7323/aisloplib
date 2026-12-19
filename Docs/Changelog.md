@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### Mermaid 流程图与类图生成
+- 新增 ASL/CodeDom/MermaidEmitter.h：flowchart 节点/标签转义/实虚线边、classDiagram 成员/空类/四种关系与引用校验。
+
 ### OpenAPI 3.0 YAML 生成
 - 新增 ASL/CodeDom/OpenApiEmitter.h：info/paths 归组、operationId/summary、参数位置与必填校验、响应 schema 与数组 items、YAML 标量引用。
 

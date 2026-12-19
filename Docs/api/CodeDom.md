@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 30 |
-| 类型 / 别名 | 132 |
-| 方法 / 函数 | 350 |
-| 字段 | 212 |
+| 头文件 | 31 |
+| 类型 / 别名 | 137 |
+| 方法 / 函数 | 354 |
+| 字段 | 223 |
 | 枚举值 | 52 |
-| 符号总数 | 746 |
-| 已文档化 | 746 |
+| 符号总数 | 766 |
+| 已文档化 | 766 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/CodeDom/JavaEmitter.h`
 - `ASL/CodeDom/JsonSchemaEmitter.h`
 - `ASL/CodeDom/Lexer.h`
+- `ASL/CodeDom/MermaidEmitter.h`
 - `ASL/CodeDom/OpenApiEmitter.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
@@ -5019,6 +5020,182 @@ SizeType Position() const noexcept
 
 已消费的 token 数。
 
+## ASL/CodeDom/MermaidEmitter.h
+
+#### `MermaidNode`（类型）
+
+```cpp
+struct MermaidNode final {
+```
+
+流程图节点描述。
+
+#### `MermaidNode::Id`（字段）
+
+```cpp
+String Id
+```
+
+节点标识（合法标识符，全图唯一）。
+
+#### `MermaidNode::Label`（字段）
+
+```cpp
+String Label
+```
+
+节点显示标签；为空时仅输出标识。
+
+#### `MermaidEdge`（类型）
+
+```cpp
+struct MermaidEdge final {
+```
+
+流程图边描述。
+
+#### `MermaidEdge::From`（字段）
+
+```cpp
+String From
+```
+
+起点节点标识。
+
+#### `MermaidEdge::To`（字段）
+
+```cpp
+String To
+```
+
+终点节点标识。
+
+#### `MermaidEdge::Label`（字段）
+
+```cpp
+String Label
+```
+
+边标签；为空则不带标签。
+
+#### `MermaidEdge::Dashed`（字段）
+
+```cpp
+bool Dashed = false
+```
+
+是否为虚线边。
+
+#### `MermaidClass`（类型）
+
+```cpp
+struct MermaidClass final {
+```
+
+类图成员/类描述。
+
+#### `MermaidClass::Name`（字段）
+
+```cpp
+String Name
+```
+
+类名（合法标识符，全图唯一）。
+
+#### `MermaidClass::Members`（字段）
+
+```cpp
+Collections::List<String> Members
+```
+
+成员行文本（如 "+int id"）。
+
+#### `MermaidRelation`（类型）
+
+```cpp
+struct MermaidRelation final {
+```
+
+类图关系描述。
+
+#### `MermaidRelation::From`（字段）
+
+```cpp
+String From
+```
+
+起点类名。
+
+#### `MermaidRelation::To`（字段）
+
+```cpp
+String To
+```
+
+终点类名。
+
+#### `MermaidRelation::Label`（字段）
+
+```cpp
+String Label
+```
+
+关系标签；为空则不带标签。
+
+#### `MermaidRelation::String`（方法）
+
+```cpp
+String Kind = String("association")
+```
+
+关系类型：association / inherits / composition / aggregation。
+
+#### `MermaidEmitter`（类型）
+
+```cpp
+class MermaidEmitter final {
+```
+
+Mermaid 文本图生成器。
+
+#### `MermaidEmitter::Flowchart`（方法）
+
+```cpp
+static bool Flowchart(const String& title, const Collections::List<MermaidNode>& nodes, const Collections::List<MermaidEdge>& edges, String& output, String* error = nullptr)
+```
+
+生成 Mermaid 流程图。
+
+- 参数 `title`：图标题；为空不输出注释行。
+- 参数 `nodes`：节点列表。
+- 参数 `edges`：边列表。
+- 参数 `output`：输出：Mermaid 文本；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `MermaidEmitter::ClassDiagram`（方法）
+
+```cpp
+static bool ClassDiagram(const String& title, const Collections::List<MermaidClass>& classes, const Collections::List<MermaidRelation>& relations, String& output, String* error = nullptr)
+```
+
+生成 Mermaid 类图。
+
+- 参数 `title`：图标题；为空不输出注释行。
+- 参数 `classes`：类列表。
+- 参数 `relations`：关系列表。
+- 参数 `output`：输出：Mermaid 文本；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `MermaidEmitter::IsValidIdentifier`（方法）
+
+```cpp
+static bool IsValidIdentifier(StringView name) noexcept
+```
+
+判断是否为合法 Mermaid 标识符。
+
+- 参数 `name`：标识符文本。
+- 返回：合法返回 true。
 ## ASL/CodeDom/OpenApiEmitter.h
 
 #### `OpenApiParameter`（类型）

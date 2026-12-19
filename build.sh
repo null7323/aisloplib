@@ -1370,6 +1370,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/GraphQlEmitter.h"
         # 第 794 批（OpenAPI 3.0 YAML 生成）
         "ASL/CodeDom/OpenApiEmitter.h"
+        # 第 795 批（Mermaid 流程图与类图生成）
+        "ASL/CodeDom/MermaidEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
