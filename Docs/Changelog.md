@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Android DEX 文件头
+- 新增 ASL/Formats/DexHeader.h：112 字节头、字符串表、ULEB128、Adler-32 与写出往返；
+  魔数/版本/字节序/偏移越界报错且不修改输出（Round766，18 checks）。
+
 ### Java .class 文件
 - 新增 ASL/Formats/JavaClass.h：魔数/版本、常量池（含 Long/Double 双槽）、字段/方法/属性与写出往返；
   魔数/标签/截断/尾随字节报错且不修改输出（Round765，22 checks）。

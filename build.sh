@@ -1312,6 +1312,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/GerberLayer.h"
         # 第 765 批（Java .class 文件）
         "ASL/Formats/JavaClass.h"
+        # 第 766 批（Android DEX 文件头）
+        "ASL/Formats/DexHeader.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
