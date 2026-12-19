@@ -198,3 +198,4 @@
 #include "NetflowV5.h"
 #include "Mt940.h"
 #include "Shapefile.h"
+#include "OsmXml.h"

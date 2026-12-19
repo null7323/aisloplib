@@ -1304,6 +1304,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/Mt940.h"
         # 第 761 批（ESRI Shapefile）
         "ASL/Formats/Shapefile.h"
+        # 第 762 批（OpenStreetMap XML）
+        "ASL/Formats/OsmXml.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

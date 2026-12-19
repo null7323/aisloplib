@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### OpenStreetMap XML
+- 新增 ASL/Formats/OsmXml.h：node/way/relation、tag/nd/member、属性实体反转义与写出往返；
+  未闭合标签/缺 id/非法坐标报错且不修改输出（Round762，22 checks）。
+
 ### ESRI Shapefile
 - 新增 ASL/Formats/Shapefile.h：100 字节头、Point/PolyLine/Polygon 记录、外接矩形与写出往返；
   文件码/版本/长度/记录越界错误报错且不修改输出（Round761，18 checks）。
