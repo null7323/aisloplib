@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 轻量词法扫描游标
+- 新增 ASL/Text/TokenScanFast.h：零拷贝识别标识符/数字（小数与指数）/引号转义字符串/单字符运算符，未闭合归 Unknown；逐 token 类别与文本对拍（Round866，约 50 checks）。
+
 ### 文本与数字填充快速路径
 - 新增 ASL/Text/PaddingFast.h：左/右/居中单次预留填充（奇数余量右倾）、有符号整数零填充（符号计宽、INT64_MIN 安全）；边界精确输出对拍（Round865，约 26 checks）。
 

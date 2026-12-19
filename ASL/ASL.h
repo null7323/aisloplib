@@ -1526,3 +1526,6 @@
 
 // ---- 第 865 批：文本与数字填充快速路径 ----
 #include "Text/PaddingFast.h"
+
+// ---- 第 866 批：轻量词法扫描游标 ----
+#include "Text/TokenScanFast.h"

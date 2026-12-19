@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 90 |
-| 类型 / 别名 | 190 |
-| 方法 / 函数 | 834 |
-| 字段 | 206 |
-| 枚举值 | 111 |
-| 符号总数 | 1341 |
-| 已文档化 | 1341 |
+| 头文件 | 91 |
+| 类型 / 别名 | 193 |
+| 方法 / 函数 | 836 |
+| 字段 | 208 |
+| 枚举值 | 117 |
+| 符号总数 | 1354 |
+| 已文档化 | 1354 |
 
 ## 头文件
 
@@ -74,6 +74,7 @@
 - `ASL/Text/TextRank.h`
 - `ASL/Text/TextRankFast.h`
 - `ASL/Text/TextStructures.h`
+- `ASL/Text/TokenScanFast.h`
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
 - `ASL/Text/TrimFast.h`
@@ -8860,6 +8861,116 @@ SizeType Count() const noexcept
 
 条目数。
 
+## ASL/Text/TokenScanFast.h
+
+#### `TokenKind`（类型）
+
+```cpp
+enum class TokenKind : UInt8 {
+```
+
+粗粒度词法单元类别。
+
+#### `End`（枚举值）
+
+```cpp
+End = 0
+```
+
+输入结束标记。
+
+#### `Identifier`（枚举值）
+
+```cpp
+Identifier = 1
+```
+
+标识符或关键字。
+
+#### `Number`（枚举值）
+
+```cpp
+Number = 2
+```
+
+十进制数字字面量。
+
+#### `String`（枚举值）
+
+```cpp
+String = 3
+```
+
+单引号或双引号字符串（含引号）。
+
+#### `Operator`（枚举值）
+
+```cpp
+Operator = 4
+```
+
+单个运算符或标点字符。
+
+#### `Unknown`（枚举值）
+
+```cpp
+Unknown = 5
+```
+
+无法识别的片段（如未闭合字符串）。
+
+#### `Token`（类型）
+
+```cpp
+struct Token {
+```
+
+扫描得到的词法单元视图。
+
+#### `Token::Text`（字段）
+
+```cpp
+StringView Text
+```
+
+token 文本（未闭合字符串为剩余输入）。
+
+#### `Token::Kind`（字段）
+
+```cpp
+TokenKind Kind = TokenKind::End
+```
+
+token 类别；输入结束时为 End。
+
+#### `TokenScanFast`（类型）
+
+```cpp
+class TokenScanFast final {
+```
+
+零拷贝词法扫描工具。
+
+#### `TokenScanFast::TokenScanFast`（方法）
+
+```cpp
+TokenScanFast()
+```
+
+静态类，禁止实例化。
+
+#### `TokenScanFast::Next`（方法）
+
+```cpp
+static bool Next(StringView text, SizeType& offset, Token& token) noexcept
+```
+
+读取下一个 token。
+
+- 参数 `text`：完整源文本。
+- 参数 `offset`：读写字节偏移，成功后推进到 token 末尾。
+- 参数 `token`：输出 token 视图与类别。
+- 返回：读到 token 返回 true；输入空白或结束时返回 false（token.Kind 为 End）。
 ## ASL/Text/Transliteration.h
 
 #### `BraillePattern`（类型）

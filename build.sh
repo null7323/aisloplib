@@ -1500,6 +1500,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Serialization/HexDumpFast.h"
         # 第 865 批（文本与数字填充快速路径）
         "ASL/Text/PaddingFast.h"
+        # 第 866 批（轻量词法扫描游标）
+        "ASL/Text/TokenScanFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
