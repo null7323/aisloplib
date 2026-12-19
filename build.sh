@@ -1498,6 +1498,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Serialization/JsonNumberFast.h"
         # 第 864 批（十六进制转储快速路径）
         "ASL/Serialization/HexDumpFast.h"
+        # 第 865 批（文本与数字填充快速路径）
+        "ASL/Text/PaddingFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -1523,3 +1523,6 @@
 
 // ---- 第 864 批：十六进制转储快速路径 ----
 #include "Serialization/HexDumpFast.h"
+
+// ---- 第 865 批：文本与数字填充快速路径 ----
+#include "Text/PaddingFast.h"

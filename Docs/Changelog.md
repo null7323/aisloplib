@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 文本与数字填充快速路径
+- 新增 ASL/Text/PaddingFast.h：左/右/居中单次预留填充（奇数余量右倾）、有符号整数零填充（符号计宽、INT64_MIN 安全）；边界精确输出对拍（Round865，约 26 checks）。
+
 ### 十六进制转储快速路径
 - 新增 ASL/Serialization/HexDumpFast.h：查表写十六进制、每 8 字节分组、ASCII 可打印柱与缺列对齐、自定义宽度/偏移；标准与多行精确输出对拍（Round864，约 20 checks）。
 

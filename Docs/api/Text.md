@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 89 |
-| 类型 / 别名 | 189 |
-| 方法 / 函数 | 826 |
+| 头文件 | 90 |
+| 类型 / 别名 | 190 |
+| 方法 / 函数 | 834 |
 | 字段 | 206 |
 | 枚举值 | 111 |
-| 符号总数 | 1332 |
-| 已文档化 | 1332 |
+| 符号总数 | 1341 |
+| 已文档化 | 1341 |
 
 ## 头文件
 
@@ -46,6 +46,7 @@
 - `ASL/Text/NaturalSort.h`
 - `ASL/Text/Normalization.h`
 - `ASL/Text/NumberParseFast.h`
+- `ASL/Text/PaddingFast.h`
 - `ASL/Text/PhoneticCodes.h`
 - `ASL/Text/PieceTable.h`
 - `ASL/Text/PluralRules.h`
@@ -4944,6 +4945,107 @@ static Int64 ParseInt64Or(StringView text, Int64 fallback) noexcept
 - 参数 `text`：输入文本。
 - 参数 `fallback`：解析失败时返回的值。
 - 返回：解析结果或 fallback。
+## ASL/Text/PaddingFast.h
+
+#### `PaddingFast`（类型）
+
+```cpp
+class PaddingFast final {
+```
+
+字符串与数字填充格式化工具。
+
+#### `PaddingFast::PaddingFast`（方法）
+
+```cpp
+PaddingFast()
+```
+
+静态类，禁止实例化。
+
+#### `PaddingFast::AppendLeft`（方法）
+
+```cpp
+static void AppendLeft(StringView text, SizeType width, String& output, char fill = ' ')
+```
+
+左侧填充直到达到指定宽度并追加到输出。
+
+- 参数 `text`：原始文本。
+- 参数 `width`：目标字节宽度。
+- 参数 `output`：追加目标。
+- 参数 `fill`：填充字节，默认空格。
+#### `PaddingFast::AppendRight`（方法）
+
+```cpp
+static void AppendRight(StringView text, SizeType width, String& output, char fill = ' ')
+```
+
+右侧填充直到达到指定宽度并追加到输出。
+
+- 参数 `text`：原始文本。
+- 参数 `width`：目标字节宽度。
+- 参数 `output`：追加目标。
+- 参数 `fill`：填充字节。
+#### `PaddingFast::AppendCenter`（方法）
+
+```cpp
+static void AppendCenter(StringView text, SizeType width, String& output, char fill = ' ')
+```
+
+两侧填充使其居中（奇数余量右侧多 1）。
+
+- 参数 `text`：原始文本。
+- 参数 `width`：目标字节宽度。
+- 参数 `output`：追加目标。
+- 参数 `fill`：填充字节。
+#### `PaddingFast::Left`（方法）
+
+```cpp
+static String Left(StringView text, SizeType width, char fill = ' ')
+```
+
+左侧填充并返回新字符串。
+
+- 参数 `text`：原始文本。
+- 参数 `width`：目标宽度。
+- 参数 `fill`：填充字节。
+- 返回：填充结果。
+#### `PaddingFast::Right`（方法）
+
+```cpp
+static String Right(StringView text, SizeType width, char fill = ' ')
+```
+
+右侧填充并返回新字符串。
+
+- 参数 `text`：原始文本。
+- 参数 `width`：目标宽度。
+- 参数 `fill`：填充字节。
+- 返回：填充结果。
+#### `PaddingFast::Center`（方法）
+
+```cpp
+static String Center(StringView text, SizeType width, char fill = ' ')
+```
+
+居中填充并返回新字符串。
+
+- 参数 `text`：原始文本。
+- 参数 `width`：目标宽度。
+- 参数 `fill`：填充字节。
+- 返回：填充结果。
+#### `PaddingFast::AppendZeroPadded`（方法）
+
+```cpp
+static void AppendZeroPadded(Int64 value, SizeType width, String& output)
+```
+
+把有符号整数按指定最小宽度零填充并追加。
+
+- 参数 `value`：有符号整数。
+- 参数 `width`：最小总字符数（负号计入宽度）。
+- 参数 `output`：追加目标。
 ## ASL/Text/PhoneticCodes.h
 
 #### `PhoneticCodes`（类型）
