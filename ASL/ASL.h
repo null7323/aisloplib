@@ -1445,3 +1445,6 @@
 
 // ---- 第 838 批：UInt64→UInt32 开放寻址哈希索引 ----
 #include "Collections/HashIndexFast.h"
+
+// ---- 第 839 批：前缀和快速路径 ----
+#include "Algorithms/PrefixSumFast.h"

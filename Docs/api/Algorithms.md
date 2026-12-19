@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 171 |
-| 类型 / 别名 | 242 |
-| 方法 / 函数 | 1033 |
+| 头文件 | 172 |
+| 类型 / 别名 | 243 |
+| 方法 / 函数 | 1038 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1498 |
-| 已文档化 | 1498 |
+| 符号总数 | 1504 |
+| 已文档化 | 1504 |
 
 ## 头文件
 
@@ -90,6 +90,7 @@
 - `ASL/Algorithms/OrderStatisticTree.h`
 - `ASL/Algorithms/PolynomialAlgorithms.h`
 - `ASL/Algorithms/PolynomialInterpolation.h`
+- `ASL/Algorithms/PrefixSumFast.h`
 - `ASL/Algorithms/RadixSort.h`
 - `ASL/Algorithms/RadixSortLsd.h`
 - `ASL/Algorithms/RadixTree.h`
@@ -6171,6 +6172,72 @@ static std::vector<Int64> OrConvolution( const std::vector<Int64>& left, const s
 
 OR 卷积：c[k] = Σ_{i|j=k} a[i]·b[j]。
 
+## ASL/Algorithms/PrefixSumFast.h
+
+#### `PrefixSumFast`（类型）
+
+```cpp
+class PrefixSumFast final {
+```
+
+连续数组前缀和计算工具。
+
+#### `PrefixSumFast::PrefixSumFast`（方法）
+
+```cpp
+PrefixSumFast()
+```
+
+静态类，禁止实例化。
+
+#### `PrefixSumFast::Inclusive`（方法）
+
+```cpp
+static void Inclusive(const T* input, SizeType count, T* output) noexcept
+```
+
+计算包含式前缀和（out[i] = sum(in[0..i])）。
+
+- 参数 `input`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，至少容纳 count 个元素（可与 input 相同）。
+- 类型参数 `T`：整数类型。
+#### `PrefixSumFast::Exclusive`（方法）
+
+```cpp
+static void Exclusive(const T* input, SizeType count, T* output) noexcept
+```
+
+计算排除式前缀和（out[0]=0，out[i+1] 为前 i+1 项和）。
+
+- 参数 `input`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，至少容纳 count+1 个元素（不可与 input 同址）。
+- 类型参数 `T`：整数类型。
+#### `PrefixSumFast::InclusiveInPlace`（方法）
+
+```cpp
+static void InclusiveInPlace(T* data, SizeType count) noexcept
+```
+
+原地把数组变为包含式前缀和。
+
+- 参数 `data`：待变换数组（就地修改）。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：整数类型。
+#### `PrefixSumFast::RangeSum`（方法）
+
+```cpp
+static T RangeSum(const T* exclusivePrefix, SizeType begin, SizeType end) noexcept
+```
+
+用排除式前缀和查询半开区间 [begin, end) 的元素和。
+
+- 参数 `exclusivePrefix`：长度为 count+1 的排除式前缀和数组。
+- 参数 `begin`：区间起点（含），须不大于 end。
+- 参数 `end`：区间终点（不含）。
+- 类型参数 `T`：整数类型。
+- 返回：区间元素之和；benign 顺序下等于 prefix[end] - prefix[begin]。
 ## ASL/Algorithms/RangeStructures.h
 
 #### `IntervalUnion`（类型）

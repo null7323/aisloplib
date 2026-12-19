@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 前缀和快速路径
+- 新增 ASL/Algorithms/PrefixSumFast.h：包含/排除式前缀和、原位包含式、O(1) 区间和，模板适配有/无符号整数；与朴素嵌套求和对拍（Round839，约 700 checks）。
+
 ### UInt64→UInt32 开放寻址哈希索引
 - 新增 ASL/Collections/HashIndexFast.h：splitmix64 混合、线性探测、墓碑与 0.7 装载率重哈希、Insert/Set/Find/Erase/Reserve；与 unordered_map 4000 步随机对拍（Round838，约 18100 checks）。
 

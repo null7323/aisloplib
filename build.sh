@@ -1446,6 +1446,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Memory/BlockPoolFast.h"
         # 第 838 批（UInt64→UInt32 开放寻址哈希索引）
         "ASL/Collections/HashIndexFast.h"
+        # 第 839 批（前缀和快速路径）
+        "ASL/Algorithms/PrefixSumFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
