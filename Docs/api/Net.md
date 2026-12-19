@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 88 |
-| 类型 / 别名 | 317 |
-| 方法 / 函数 | 1238 |
-| 字段 | 582 |
+| 头文件 | 89 |
+| 类型 / 别名 | 319 |
+| 方法 / 函数 | 1241 |
+| 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2573 |
-| 已文档化 | 2573 |
+| 符号总数 | 2580 |
+| 已文档化 | 2580 |
 
 ## 头文件
 
 - `ASL/Net/CidrBlock.h`
 - `ASL/Net/CoapMessage.h`
 - `ASL/Net/CongestionControlAimd.h`
+- `ASL/Net/CookieParseFast.h`
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
@@ -308,6 +309,71 @@ static bool FindOption(const CoapMessage& message, UInt32 number, const CoapOpti
 - 参数 `number`：选项编号。
 - 参数 `option`：输出指针；未找到时保持原值。
 - 返回：找到时返回 true。
+## ASL/Net/CookieParseFast.h
+
+#### `CookieParseFast`（类型）
+
+```cpp
+class CookieParseFast final {
+```
+
+Cookie 请求头零拷贝解析器。
+
+#### `CookieParseFast::Pair`（类型）
+
+```cpp
+struct Pair {
+```
+
+解析出的名称/值视图对。
+
+#### `CookieParseFast::Pair::Name`（字段）
+
+```cpp
+StringView Name
+```
+
+去除两端 OWS 的 Cookie 名称。
+
+#### `CookieParseFast::Pair::Value`（字段）
+
+```cpp
+StringView Value
+```
+
+去除两端 OWS 的 Cookie 值（保留引号原样）。
+
+#### `CookieParseFast::CookieParseFast`（方法）
+
+```cpp
+CookieParseFast()
+```
+
+静态类，禁止实例化。
+
+#### `CookieParseFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, Collections::List<Pair>& pairs)
+```
+
+解析 Cookie 头为键值视图列表。
+
+- 参数 `header`：Cookie 头字段值（不含 "Cookie:"）。
+- 参数 `pairs`：输出列表（成功时覆盖，失败保持不变）。
+- 返回：每段均含非空名称与 '=' 返回 true；空段忽略。
+#### `CookieParseFast::TryGet`（方法）
+
+```cpp
+static bool TryGet(StringView header, StringView name, StringView& value)
+```
+
+按名称查找第一个匹配的 Cookie 值。
+
+- 参数 `header`：Cookie 头值。
+- 参数 `name`：目标名称（区分大小写、精确匹配）。
+- 参数 `value`：命中时写入值视图。
+- 返回：找到返回 true；未找到或格式错误返回 false 且不修改 value。
 ## ASL/Net/DhcpPacket.h
 
 #### `DhcpHeaderSize`（字段）

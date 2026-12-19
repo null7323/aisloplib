@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="cookie-请求头零拷贝解析">Cookie 请求头零拷贝解析</h3>
+<ul><li>新增 ASL/Net/CookieParseFast.h：分号切分、OWS 修剪、首等号拆分、TryGet 首匹配与失败保持输出；引号值/值含等号/重复名/末段无分号边界对拍（Round856，73 checks）。</li></ul>
 <h3 id="url-百分号编解码快速路径">URL 百分号编解码快速路径</h3>
 <ul><li>新增 ASL/Net/UrlCodecFast.h：unreserved 位图、表单空格/+ 保留斜杠模式、严格 %XX 解码失败不改输出；与 HttpQueryScan 组件编解码对拍并全字节往返（Round855，约 90 checks）。</li></ul>
 <h3 id="常数时间字节工具">常数时间字节工具</h3>

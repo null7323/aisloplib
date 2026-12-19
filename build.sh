@@ -1480,6 +1480,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Cryptography/ConstantTimeFast.h"
         # 第 855 批（URL 百分号编解码快速路径）
         "ASL/Net/UrlCodecFast.h"
+        # 第 856 批（Cookie 请求头零拷贝解析）
+        "ASL/Net/CookieParseFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -1496,3 +1496,6 @@
 
 // ---- 第 855 批：URL 百分号编解码快速路径 ----
 #include "Net/UrlCodecFast.h"
+
+// ---- 第 856 批：Cookie 请求头零拷贝解析 ----
+#include "Net/CookieParseFast.h"

@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### Cookie 请求头零拷贝解析
+- 新增 ASL/Net/CookieParseFast.h：分号切分、OWS 修剪、首等号拆分、TryGet 首匹配与失败保持输出；引号值/值含等号/重复名/末段无分号边界对拍（Round856，73 checks）。
+
 ### URL 百分号编解码快速路径
 - 新增 ASL/Net/UrlCodecFast.h：unreserved 位图、表单空格/+ 保留斜杠模式、严格 %XX 解码失败不改输出；与 HttpQueryScan 组件编解码对拍并全字节往返（Round855，约 90 checks）。
 
