@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
-| 类型 / 别名 | 101 |
-| 方法 / 函数 | 533 |
-| 字段 | 152 |
+| 头文件 | 33 |
+| 类型 / 别名 | 103 |
+| 方法 / 函数 | 541 |
+| 字段 | 157 |
 | 枚举值 | 148 |
-| 符号总数 | 934 |
-| 已文档化 | 934 |
+| 符号总数 | 949 |
+| 已文档化 | 949 |
 
 ## 头文件
 
@@ -36,6 +36,7 @@
 - `ASL/Scripting/RegisterAllocator.h`
 - `ASL/Scripting/RegisterMachine.h`
 - `ASL/Scripting/SchemeInterpreter.h`
+- `ASL/Scripting/ScriptAssert.h`
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
 - `ASL/Scripting/ScriptModuleCache.h`
@@ -4927,6 +4928,137 @@ String ToText(Int32 value) const
 
 - 参数 `value`：值句柄。
 - 返回：文本；句柄非法时返回占位文本 #invalid。
+## ASL/Scripting/ScriptAssert.h
+
+#### `ScriptAssert`（类型）
+
+```cpp
+class ScriptAssert final {
+```
+
+脚本断言运行器：注册断言宿主函数并汇总结果。
+
+#### `ScriptAssert::Report`（类型）
+
+```cpp
+struct Report final {
+```
+
+一次脚本运行的断言报告。
+
+#### `ScriptAssert::Report::Success`（字段）
+
+```cpp
+bool Success = true
+```
+
+是否全部通过（无断言失败且无脚本错误）。
+
+#### `ScriptAssert::Report::Assertions`（字段）
+
+```cpp
+SizeType Assertions
+```
+
+执行的断言总数（assert / assertEq / fail 均计数）。
+
+#### `ScriptAssert::Report::Failures`（字段）
+
+```cpp
+Collections::List<String> Failures
+```
+
+失败消息列表（按发生顺序）。
+
+#### `ScriptAssert::Report::Output`（字段）
+
+```cpp
+String Output
+```
+
+脚本打印输出。
+
+#### `ScriptAssert::Report::ScriptError`（字段）
+
+```cpp
+String ScriptError
+```
+
+脚本编译或运行错误；无错误时为空。
+
+#### `ScriptAssert::Report::FailureCount`（方法）
+
+```cpp
+SizeType FailureCount() const noexcept
+```
+
+失败断言条数。
+
+- 返回：Failures 列表长度。
+#### `ScriptAssert::ScriptAssert`（方法）
+
+```cpp
+ScriptAssert()
+```
+
+构造运行器并在内部引擎注册断言宿主函数。
+
+#### `ScriptAssert::Engine`（方法）
+
+```cpp
+ScriptEngine& Engine() noexcept
+```
+
+取底层脚本引擎（可预设全局变量）。
+
+- 返回：脚本引擎引用。
+#### `ScriptAssert::Engine`（方法）
+
+```cpp
+const ScriptEngine& Engine() const noexcept
+```
+
+取底层脚本引擎（只读）。
+
+- 返回：脚本引擎常量引用。
+#### `ScriptAssert::Run`（方法）
+
+```cpp
+Report Run(StringView source, ScriptLanguage language = ScriptLanguage::JavaScript)
+```
+
+运行一段脚本并返回断言报告。
+
+- 参数 `source`：脚本源码。
+- 参数 `language`：语言前端，默认 JavaScript。
+- 返回：本次运行的报告。
+#### `ScriptAssert::ResetSession`（方法）
+
+```cpp
+void ResetSession()
+```
+
+重建空白会话（重新注册断言函数，清空报告与全局状态）。
+
+#### `ScriptAssert::FormatReport`（方法）
+
+```cpp
+static String FormatReport(const Report& report)
+```
+
+格式化报告为多行文本。
+
+- 参数 `report`：断言报告。
+- 返回："assertions: A, failures: F" 汇总行 + 每条失败 + 可选脚本错误。
+#### `ScriptAssert::LastReport`（方法）
+
+```cpp
+Report LastReport() const
+```
+
+取最近一次运行的状态（不含历史）。
+
+- 返回：内部报告副本。
 ## ASL/Scripting/ScriptDiagnosticFormatter.h
 
 #### `ScriptDiagnosticFormatter`（类型）

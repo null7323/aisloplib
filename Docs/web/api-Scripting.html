@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--scripting">ASL API 参考 · Scripting</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>32</td></tr>
-<tr><td>类型 / 别名</td><td>101</td></tr>
-<tr><td>方法 / 函数</td><td>533</td></tr>
-<tr><td>字段</td><td>152</td></tr>
+<tr><td>头文件</td><td>33</td></tr>
+<tr><td>类型 / 别名</td><td>103</td></tr>
+<tr><td>方法 / 函数</td><td>541</td></tr>
+<tr><td>字段</td><td>157</td></tr>
 <tr><td>枚举值</td><td>148</td></tr>
-<tr><td>符号总数</td><td>934</td></tr>
-<tr><td>已文档化</td><td>934</td></tr>
+<tr><td>符号总数</td><td>949</td></tr>
+<tr><td>已文档化</td><td>949</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/ForthInterpreter.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/RegisterMachine.h</code></li><li><code>ASL/Scripting/SchemeInterpreter.h</code></li><li><code>ASL/Scripting/ScriptDiagnosticFormatter.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptModuleCache.h</code></li><li><code>ASL/Scripting/ScriptRepl.h</code></li><li><code>ASL/Scripting/ScriptSourceMap.h</code></li><li><code>ASL/Scripting/ScriptTemplate.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
+<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/ForthInterpreter.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/RegisterMachine.h</code></li><li><code>ASL/Scripting/SchemeInterpreter.h</code></li><li><code>ASL/Scripting/ScriptAssert.h</code></li><li><code>ASL/Scripting/ScriptDiagnosticFormatter.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptModuleCache.h</code></li><li><code>ASL/Scripting/ScriptRepl.h</code></li><li><code>ASL/Scripting/ScriptSourceMap.h</code></li><li><code>ASL/Scripting/ScriptTemplate.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
 <h2 id="asl-scripting-brainfuckinterpreterh">ASL/Scripting/BrainfuckInterpreter.h</h2>
 <h4 id="brainfuckresult类型"><code>BrainfuckResult</code>（类型）</h4>
 <pre><code class="language-cpp">struct BrainfuckResult {</code></pre>
@@ -1949,6 +1949,58 @@
 <pre><code class="language-cpp">String ToText(Int32 value) const</code></pre>
 <p>把值打印成 Scheme 文本形式。</p>
 <ul><li>参数 <code>value</code>：值句柄。</li><li>返回：文本；句柄非法时返回占位文本 #invalid。</li></ul>
+<h2 id="asl-scripting-scriptasserth">ASL/Scripting/ScriptAssert.h</h2>
+<h4 id="scriptassert类型"><code>ScriptAssert</code>（类型）</h4>
+<pre><code class="language-cpp">class ScriptAssert final {</code></pre>
+<p>脚本断言运行器：注册断言宿主函数并汇总结果。</p>
+<h4 id="scriptassertreport类型"><code>ScriptAssert::Report</code>（类型）</h4>
+<pre><code class="language-cpp">struct Report final {</code></pre>
+<p>一次脚本运行的断言报告。</p>
+<h4 id="scriptassertreportsuccess字段"><code>ScriptAssert::Report::Success</code>（字段）</h4>
+<pre><code class="language-cpp">bool Success = true</code></pre>
+<p>是否全部通过（无断言失败且无脚本错误）。</p>
+<h4 id="scriptassertreportassertions字段"><code>ScriptAssert::Report::Assertions</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Assertions</code></pre>
+<p>执行的断言总数（assert / assertEq / fail 均计数）。</p>
+<h4 id="scriptassertreportfailures字段"><code>ScriptAssert::Report::Failures</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; Failures</code></pre>
+<p>失败消息列表（按发生顺序）。</p>
+<h4 id="scriptassertreportoutput字段"><code>ScriptAssert::Report::Output</code>（字段）</h4>
+<pre><code class="language-cpp">String Output</code></pre>
+<p>脚本打印输出。</p>
+<h4 id="scriptassertreportscripterror字段"><code>ScriptAssert::Report::ScriptError</code>（字段）</h4>
+<pre><code class="language-cpp">String ScriptError</code></pre>
+<p>脚本编译或运行错误；无错误时为空。</p>
+<h4 id="scriptassertreportfailurecount方法"><code>ScriptAssert::Report::FailureCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FailureCount() const noexcept</code></pre>
+<p>失败断言条数。</p>
+<ul><li>返回：Failures 列表长度。</li></ul>
+<h4 id="scriptassertscriptassert方法"><code>ScriptAssert::ScriptAssert</code>（方法）</h4>
+<pre><code class="language-cpp">ScriptAssert()</code></pre>
+<p>构造运行器并在内部引擎注册断言宿主函数。</p>
+<h4 id="scriptassertengine方法"><code>ScriptAssert::Engine</code>（方法）</h4>
+<pre><code class="language-cpp">ScriptEngine&amp; Engine() noexcept</code></pre>
+<p>取底层脚本引擎（可预设全局变量）。</p>
+<ul><li>返回：脚本引擎引用。</li></ul>
+<h4 id="scriptassertengine方法"><code>ScriptAssert::Engine</code>（方法）</h4>
+<pre><code class="language-cpp">const ScriptEngine&amp; Engine() const noexcept</code></pre>
+<p>取底层脚本引擎（只读）。</p>
+<ul><li>返回：脚本引擎常量引用。</li></ul>
+<h4 id="scriptassertrun方法"><code>ScriptAssert::Run</code>（方法）</h4>
+<pre><code class="language-cpp">Report Run(StringView source, ScriptLanguage language = ScriptLanguage::JavaScript)</code></pre>
+<p>运行一段脚本并返回断言报告。</p>
+<ul><li>参数 <code>source</code>：脚本源码。</li><li>参数 <code>language</code>：语言前端，默认 JavaScript。</li><li>返回：本次运行的报告。</li></ul>
+<h4 id="scriptassertresetsession方法"><code>ScriptAssert::ResetSession</code>（方法）</h4>
+<pre><code class="language-cpp">void ResetSession()</code></pre>
+<p>重建空白会话（重新注册断言函数，清空报告与全局状态）。</p>
+<h4 id="scriptassertformatreport方法"><code>ScriptAssert::FormatReport</code>（方法）</h4>
+<pre><code class="language-cpp">static String FormatReport(const Report&amp; report)</code></pre>
+<p>格式化报告为多行文本。</p>
+<ul><li>参数 <code>report</code>：断言报告。</li><li>返回："assertions: A, failures: F" 汇总行 + 每条失败 + 可选脚本错误。</li></ul>
+<h4 id="scriptassertlastreport方法"><code>ScriptAssert::LastReport</code>（方法）</h4>
+<pre><code class="language-cpp">Report LastReport() const</code></pre>
+<p>取最近一次运行的状态（不含历史）。</p>
+<ul><li>返回：内部报告副本。</li></ul>
 <h2 id="asl-scripting-scriptdiagnosticformatterh">ASL/Scripting/ScriptDiagnosticFormatter.h</h2>
 <h4 id="scriptdiagnosticformatter类型"><code>ScriptDiagnosticFormatter</code>（类型）</h4>
 <pre><code class="language-cpp">class ScriptDiagnosticFormatter final {</code></pre>

@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本断言运行器
+- 新增 ASL/Scripting/ScriptAssert.h：assert/assertEq/fail 宿主函数、真值规则、失败汇总与报告格式化。
+
 ### 脚本模板渲染
 - 新增 ASL/Scripting/ScriptTemplate.h：可配置定界符的表达式插值、HTML 转义、严格模式与原子错误语义。
 

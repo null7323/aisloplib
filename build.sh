@@ -1328,6 +1328,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/ScriptModuleCache.h"
         # 第 773 批（脚本模板渲染）
         "ASL/Scripting/ScriptTemplate.h"
+        # 第 774 批（脚本断言运行器）
+        "ASL/Scripting/ScriptAssert.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

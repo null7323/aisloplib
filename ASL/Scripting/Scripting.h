@@ -72,3 +72,4 @@
 #include "ScriptRepl.h"
 #include "ScriptModuleCache.h"
 #include "ScriptTemplate.h"
+#include "ScriptAssert.h"
