@@ -1272,6 +1272,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/PeHeader.h"
         # 第 745 批（COFF 目标文件）
         "ASL/Formats/CoffObject.h"
+        # 第 746 批（SQLite 3 数据库文件头）
+        "ASL/Formats/SqliteHeader.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

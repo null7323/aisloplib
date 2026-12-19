@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### SQLite 3 数据库文件头
+- 新增 ASL/Formats/SqliteHeader.h：100 字节头、页大小/编码/计数器校验、varint 解码与写出；
+  魔数/页大小/字段错误报错且不修改输出（Round746，16 checks）。
+
 ### COFF 目标文件
 - 新增 ASL/Formats/CoffObject.h：文件头、节表、符号表、长名称字符串表与写出往返；
   头部/节/符号越界报错且不修改输出（Round745，14 checks）。

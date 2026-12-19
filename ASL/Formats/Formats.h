@@ -182,3 +182,4 @@
 #include "AfmMetrics.h"
 #include "PeHeader.h"
 #include "CoffObject.h"
+#include "SqliteHeader.h"
