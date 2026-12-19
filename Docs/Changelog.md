@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### 以太网帧与 MAC 地址
+- 新增 ASL/Formats/EthernetFrame.h：14 字节头、802.1Q VLAN 标签、MAC 地址解析/格式化与写出往返；
+  截断/地址非法错误报错且不修改输出（Round752，18 checks）。
+
 ### ICMPv4 报文
 - 新增 ASL/Formats/IcmpMessage.h：Echo 标识/序号、非回显 rest-of-header、校验和计算验证；
   头部/校验和错误报错且不修改输出（Round751，14 checks）。

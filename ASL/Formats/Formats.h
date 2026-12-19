@@ -188,3 +188,4 @@
 #include "PngChunks.h"
 #include "ZipStore.h"
 #include "IcmpMessage.h"
+#include "EthernetFrame.h"

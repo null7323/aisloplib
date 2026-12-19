@@ -1284,6 +1284,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/ZipStore.h"
         # 第 751 批（ICMPv4 报文）
         "ASL/Formats/IcmpMessage.h"
+        # 第 752 批（以太网帧与 MAC 地址）
+        "ASL/Formats/EthernetFrame.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
