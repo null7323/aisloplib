@@ -175,3 +175,4 @@
 #include "BmpImage.h"
 #include "RiffChunk.h"
 #include "SemverRange.h"
+#include "WavAudio.h"

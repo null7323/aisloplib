@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 163 |
-| 类型 / 别名 | 532 |
-| 方法 / 函数 | 1030 |
-| 字段 | 1252 |
+| 头文件 | 166 |
+| 类型 / 别名 | 541 |
+| 方法 / 函数 | 1036 |
+| 字段 | 1283 |
 | 枚举值 | 255 |
-| 符号总数 | 3069 |
-| 已文档化 | 3069 |
+| 符号总数 | 3115 |
+| 已文档化 | 3115 |
 
 ## 头文件
 
@@ -73,6 +73,7 @@
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/Icns.h`
+- `ASL/Formats/IcoFile.h`
 - `ASL/Formats/Ini.h`
 - `ASL/Formats/IntelHex.h`
 - `ASL/Formats/Ipv4Packet.h`
@@ -111,6 +112,7 @@
 - `ASL/Formats/OrgMode.h`
 - `ASL/Formats/Pcap.h`
 - `ASL/Formats/PcapNg.h`
+- `ASL/Formats/PcxImage.h`
 - `ASL/Formats/Pdb.h`
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/Pgn.h`
@@ -162,6 +164,7 @@
 - `ASL/Formats/Vdf.h`
 - `ASL/Formats/Vmx.h`
 - `ASL/Formats/Warc.h`
+- `ASL/Formats/WavAudio.h`
 - `ASL/Formats/WebVtt.h`
 - `ASL/Formats/Wkt.h`
 - `ASL/Formats/X12Edi.h`
@@ -9669,6 +9672,120 @@ static bool Write(const IcnsDocument& document, Collections::List<Byte>& output,
 - 参数 `output`：输出字节（成功时写入）。
 - 参数 `error`：失败原因（可选）。
 - 返回：写出成功返回 true。
+## ASL/Formats/IcoFile.h
+
+#### `IcoEntry`（类型）
+
+```cpp
+struct IcoEntry {
+```
+
+图标目录项。
+
+#### `IcoEntry::Width`（字段）
+
+```cpp
+UInt8 Width
+```
+
+宽度（0 表示 256）。
+
+#### `IcoEntry::Height`（字段）
+
+```cpp
+UInt8 Height
+```
+
+高度（0 表示 256）。
+
+#### `IcoEntry::ColorCount`（字段）
+
+```cpp
+UInt8 ColorCount
+```
+
+调色板颜色数（0 表示真彩）。
+
+#### `IcoEntry::Reserved`（字段）
+
+```cpp
+UInt8 Reserved
+```
+
+保留字段。
+
+#### `IcoEntry::Planes`（字段）
+
+```cpp
+UInt16 Planes = 1
+```
+
+ICO 为颜色平面数，CUR 为热点 X。
+
+#### `IcoEntry::BitCount`（字段）
+
+```cpp
+UInt16 BitCount = 32
+```
+
+ICO 为每像素位数，CUR 为热点 Y。
+
+#### `IcoEntry::Data`（字段）
+
+```cpp
+String Data
+```
+
+图像负载（PNG 或 DIB 字节）。
+
+#### `IcoDocument`（类型）
+
+```cpp
+struct IcoDocument {
+```
+
+ICO/CUR 文档。
+
+#### `IcoDocument::Type`（字段）
+
+```cpp
+UInt16 Type = 1
+```
+
+容器类型（1=ICO，2=CUR）。
+
+#### `IcoDocument::Entries`（字段）
+
+```cpp
+Collections::List<IcoEntry> Entries
+```
+
+图标项列表。
+
+#### `IcoFile`（类型）
+
+```cpp
+class IcoFile final {
+```
+
+ICO / CUR 编解码器。
+
+#### `IcoFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, IcoDocument& output, String* error = nullptr)
+```
+
+解析 ICO/CUR 字节序列；失败时不修改 output。
+
+#### `IcoFile::Write`（方法）
+
+```cpp
+static String Write(const IcoDocument& document)
+```
+
+写出 ICO/CUR 字节序列；非法文档返回空串。
+
 ## ASL/Formats/Ini.h
 
 #### `IniOptions`（类型）
@@ -16140,6 +16257,160 @@ static double TimestampSeconds(const PcapNgPacket& packet, const PcapNgInterface
 - 参数 `packet`：数据包。
 - 参数 `interfaceInfo`：所属接口。
 - 返回：秒数（接口缺失按微秒解释）。
+## ASL/Formats/PcxImage.h
+
+#### `PcxHeader`（类型）
+
+```cpp
+struct PcxHeader {
+```
+
+PCX 头部字段。
+
+#### `PcxHeader::Version`（字段）
+
+```cpp
+UInt8 Version = 5
+```
+
+版本（5=PC Paintbrush 3.0+）。
+
+#### `PcxHeader::BitsPerPixel`（字段）
+
+```cpp
+UInt8 BitsPerPixel = 8
+```
+
+每像素位数（8 表示 8 位索引或 24 位 3 平面）。
+
+#### `PcxHeader::XMin`（字段）
+
+```cpp
+UInt16 XMin
+```
+
+图像左边界。
+
+#### `PcxHeader::YMin`（字段）
+
+```cpp
+UInt16 YMin
+```
+
+图像上边界。
+
+#### `PcxHeader::XMax`（字段）
+
+```cpp
+UInt16 XMax
+```
+
+图像右边界（含）。
+
+#### `PcxHeader::YMax`（字段）
+
+```cpp
+UInt16 YMax
+```
+
+图像下边界（含）。
+
+#### `PcxHeader::HDpi`（字段）
+
+```cpp
+UInt16 HDpi = 72
+```
+
+水平 DPI。
+
+#### `PcxHeader::VDpi`（字段）
+
+```cpp
+UInt16 VDpi = 72
+```
+
+垂直 DPI。
+
+#### `PcxHeader::PaletteInfo`（字段）
+
+```cpp
+UInt16 PaletteInfo = 1
+```
+
+调色板信息（1=有 256 色）.
+
+#### `PcxHeader::ColorPlanes`（字段）
+
+```cpp
+UInt8 ColorPlanes = 1
+```
+
+颜色平面数（1=256 色索引，3=24 位真彩）。
+
+#### `PcxHeader::BytesPerLine`（字段）
+
+```cpp
+UInt16 BytesPerLine
+```
+
+每行字节数（每平面）。
+
+#### `PcxDocument`（类型）
+
+```cpp
+struct PcxDocument {
+```
+
+PCX 图像文档。
+
+#### `PcxDocument::Header`（字段）
+
+```cpp
+PcxHeader Header
+```
+
+图像头。
+
+#### `PcxDocument::Palette`（字段）
+
+```cpp
+String Palette
+```
+
+768 字节 RGB 调色板（无则为空）。
+
+#### `PcxDocument::Pixels`（字段）
+
+```cpp
+String Pixels
+```
+
+解码后的按行原始字节（BytesPerLine * ColorPlanes * Height）.
+
+#### `PcxImage`（类型）
+
+```cpp
+class PcxImage final {
+```
+
+PCX 图像编解码器。
+
+#### `PcxImage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, PcxDocument& output, String* error = nullptr)
+```
+
+解析 PCX 字节序列；失败时不修改 output。
+
+#### `PcxImage::Write`（方法）
+
+```cpp
+static String Write(const PcxDocument& document)
+```
+
+写出 PCX 字节序列；非法图像返回空串。
+
 ## ASL/Formats/Pdb.h
 
 #### `PdbAtom`（类型）
@@ -25115,6 +25386,112 @@ static String Write(const WarcFile& file)
 
 - 参数 `file`：WARC 文件。
 - 返回：WARC 文本；缺失内容长度或非法字段时返回空串。
+## ASL/Formats/WavAudio.h
+
+#### `WavFormat`（类型）
+
+```cpp
+struct WavFormat {
+```
+
+WAVE fmt 块信息。
+
+#### `WavFormat::FormatTag`（字段）
+
+```cpp
+UInt16 FormatTag = 1
+```
+
+编码格式（1=PCM）。
+
+#### `WavFormat::Channels`（字段）
+
+```cpp
+UInt16 Channels = 1
+```
+
+声道数。
+
+#### `WavFormat::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate = 44100
+```
+
+采样率（Hz）。
+
+#### `WavFormat::ByteRate`（字段）
+
+```cpp
+UInt32 ByteRate = 88200
+```
+
+每秒字节数。
+
+#### `WavFormat::BlockAlign`（字段）
+
+```cpp
+UInt16 BlockAlign = 2
+```
+
+每帧字节对齐数。
+
+#### `WavFormat::BitsPerSample`（字段）
+
+```cpp
+UInt16 BitsPerSample = 16
+```
+
+每样本位数（8/16/24/32）。
+
+#### `WavDocument`（类型）
+
+```cpp
+struct WavDocument {
+```
+
+WAVE 音频文档。
+
+#### `WavDocument::Format`（字段）
+
+```cpp
+WavFormat Format
+```
+
+格式信息。
+
+#### `WavDocument::Data`（字段）
+
+```cpp
+String Data
+```
+
+data 块的原始采样字节。
+
+#### `WavAudio`（类型）
+
+```cpp
+class WavAudio final {
+```
+
+RIFF WAVE 编解码器。
+
+#### `WavAudio::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, WavDocument& output, String* error = nullptr)
+```
+
+解析 WAVE 字节序列；失败时不修改 output。
+
+#### `WavAudio::Write`（方法）
+
+```cpp
+static String Write(const WavDocument& document)
+```
+
+写出 WAVE 字节序列；非法文档返回空串。
+
 ## ASL/Formats/WebVtt.h
 
 #### `WebVttCue`（类型）

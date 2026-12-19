@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### RIFF WAVE 音频
+- 新增 ASL/Formats/WavAudio.h：RIFF/WAVE、fmt/data 块、PCM 参数与字节对齐校验、写出往返；
+  非法头/缺块/格式错误报错且不修改输出（Round739，14 checks）。
+
 ### SemVer 版本范围匹配
 - 新增 ASL/Formats/SemverRange.h：版本解析/比较、|| 与组、比较符、^/~、通配与连字符区间；
   版本格式/范围语法非法返回 false（Round738，18 checks）。
