@@ -1394,6 +1394,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/TrimFast.h"
         # 第 812 批（连续数组内省排序快速路径）
         "ASL/Collections/SortFast.h"
+        # 第 813 批（ASCII 空白分词零拷贝游标）
+        "ASL/Text/WhitespaceSplitFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

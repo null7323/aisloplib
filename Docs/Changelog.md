@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### ASCII 空白分词零拷贝游标
+- 新增 ASL/Text/WhitespaceSplitFast.h：256 项空白查表、游标式单遍分词、Count/Collect/EqualsTokens/SkipWhitespace；与 StringView::SplitAny 对拍（Round813，68 checks）。
+
 ### 连续数组内省排序快速路径
 - 新增 ASL/Collections/SortFast.h：小分区插入排序 + 三点取中 Hoare 分区 + 堆排序兜底、尾递归消除、零分配；与 std::sort / List::Sort 对拍（Round812，7142 checks）。
 

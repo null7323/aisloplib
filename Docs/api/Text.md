@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 77 |
-| 类型 / 别名 | 172 |
-| 方法 / 函数 | 743 |
-| 字段 | 194 |
+| 头文件 | 78 |
+| 类型 / 别名 | 174 |
+| 方法 / 函数 | 751 |
+| 字段 | 196 |
 | 枚举值 | 102 |
-| 符号总数 | 1211 |
-| 已文档化 | 1211 |
+| 符号总数 | 1223 |
+| 已文档化 | 1223 |
 
 ## 头文件
 
@@ -75,6 +75,7 @@
 - `ASL/Text/UriParser.h`
 - `ASL/Text/Utf16Codec.h`
 - `ASL/Text/Utf8Scan.h`
+- `ASL/Text/WhitespaceSplitFast.h`
 - `ASL/Text/Encodings/WebEncoders.h`
 - `Extension/Text/AhoCorasick.h`
 - `Extension/Text/CaseConverter.h`
@@ -9122,6 +9123,121 @@ static SizeType CodePointToByte(StringView text, SizeType codePointIndex, bool* 
 - 参数 `codePointIndex`：码点下标（0 起）。
 - 参数 `valid`：可选：输出扫描过程是否合法。
 - 返回：字节偏移；越界返回 InvalidIndex。
+## ASL/Text/WhitespaceSplitFast.h
+
+#### `WhitespaceSplitFast`（类型）
+
+```cpp
+class WhitespaceSplitFast final {
+```
+
+ASCII 空白分词的零拷贝扫描器。
+
+#### `WhitespaceSplitFast::Cursor`（类型）
+
+```cpp
+struct Cursor {
+```
+
+分词游标：保存源视图与当前读取位置。
+
+#### `WhitespaceSplitFast::Cursor::Source`（字段）
+
+```cpp
+StringView Source
+```
+
+待扫描的源文本视图。
+
+#### `WhitespaceSplitFast::Cursor::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+当前字节偏移。
+
+#### `WhitespaceSplitFast::WhitespaceSplitFast`（方法）
+
+```cpp
+WhitespaceSplitFast()
+```
+
+静态类，禁止实例化。
+
+#### `WhitespaceSplitFast::WhitespaceTable`（方法）
+
+```cpp
+static const UInt8* WhitespaceTable() noexcept
+```
+
+返回 256 项 ASCII 空白标记表。
+
+- 返回：只读表指针。
+#### `WhitespaceSplitFast::Begin`（方法）
+
+```cpp
+static Cursor Begin(StringView text) noexcept
+```
+
+创建指向文本起点的游标。
+
+- 参数 `text`：待扫描文本。
+- 返回：初始游标。
+#### `WhitespaceSplitFast::Next`（方法）
+
+```cpp
+static bool Next(Cursor& cursor, StringView& token) noexcept
+```
+
+读取下一个非空白 token（不复制字节）。
+
+- 参数 `cursor`：读写游标，成功后推进到 token 末尾。
+- 参数 `token`：输出的 token 视图；无更多 token 时清空。
+- 返回：读到 token 返回 true，否则 false。
+#### `WhitespaceSplitFast::SkipWhitespace`（方法）
+
+```cpp
+static SizeType SkipWhitespace(StringView text, SizeType start = 0) noexcept
+```
+
+跳过当前位置的空白，返回下一个非空白偏移。
+
+- 参数 `text`：输入文本。
+- 参数 `start`：起始偏移（越界时按末尾处理）。
+- 返回：下一个非空白偏移；若已到末尾则返回 text.Length()。
+#### `WhitespaceSplitFast::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计文本中非空白 token 的个数。
+
+- 参数 `text`：输入文本。
+- 返回：token 数量。
+#### `WhitespaceSplitFast::Collect`（方法）
+
+```cpp
+static Collections::List<StringView> Collect(StringView text, SizeType limit = 0)
+```
+
+收集最多 limit 个 token 视图（limit 为 0 表示不限制）。
+
+- 参数 `text`：输入文本。
+- 参数 `limit`：最大 token 个数。
+- 返回：token 视图列表，生命周期与 text 一致。
+#### `WhitespaceSplitFast::EqualsTokens`（方法）
+
+```cpp
+static bool EqualsTokens(StringView left, StringView right) noexcept
+```
+
+逐 token 比较两个文本的空白分词结果是否一致。
+
+- 参数 `left`：左文本。
+- 参数 `right`：右文本。
+- 返回：token 数量与内容逐项一致返回 true。
 ## ASL/Text/Encodings/WebEncoders.h
 
 #### `TextEncoderSettings`（类型）
