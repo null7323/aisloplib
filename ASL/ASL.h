@@ -1418,3 +1418,6 @@
 
 // ---- 第 829 批：零拷贝行游标 ----
 #include "Text/LineScanFast.h"
+
+// ---- 第 830 批：HTML 转义快速路径 ----
+#include "Text/EscapeHtmlFast.h"

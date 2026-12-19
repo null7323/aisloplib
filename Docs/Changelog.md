@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### HTML 转义快速路径
+- 新增 ASL/Text/EscapeHtmlFast.h：256 项转义宽度表、精确长度预留、安全区段批量拷贝、IsSafe 与 AppendEscaped；与朴素映射对拍（Round830，约 300 checks）。
+
 ### 零拷贝行游标
 - 新增 ASL/Text/LineScanFast.h：统一 LF/CRLF/CR 行尾零拷贝扫描、末尾换行不补空行、Count/Collect/LineAt 与行号推进；与朴素切分对拍（Round829，184 checks）。
 

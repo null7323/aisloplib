@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 88 |
-| 类型 / 别名 | 188 |
-| 方法 / 函数 | 820 |
+| 头文件 | 89 |
+| 类型 / 别名 | 189 |
+| 方法 / 函数 | 826 |
 | 字段 | 206 |
 | 枚举值 | 111 |
-| 符号总数 | 1325 |
-| 已文档化 | 1325 |
+| 符号总数 | 1332 |
+| 已文档化 | 1332 |
 
 ## 头文件
 
@@ -31,6 +31,7 @@
 - `ASL/Text/Eertree.h`
 - `ASL/Text/Encoding.h`
 - `ASL/Text/EncodingDetection.h`
+- `ASL/Text/EscapeHtmlFast.h`
 - `ASL/Text/GlobMatcher.h`
 - `ASL/Text/GraphemeClusters.h`
 - `ASL/Text/HexFast.h`
@@ -2461,6 +2462,73 @@ static Collections::List<String> Split(const String& text)
 
 - 参数 `text`：文本。
 - 返回：行列表。
+## ASL/Text/EscapeHtmlFast.h
+
+#### `EscapeHtmlFast`（类型）
+
+```cpp
+class EscapeHtmlFast final {
+```
+
+HTML 特殊字符转义快速路径。
+
+#### `EscapeHtmlFast::EscapeHtmlFast`（方法）
+
+```cpp
+EscapeHtmlFast()
+```
+
+静态类，禁止实例化。
+
+#### `EscapeHtmlFast::EscapeWidthTable`（方法）
+
+```cpp
+static const UInt8* EscapeWidthTable() noexcept
+```
+
+返回 256 项转义宽度表（普通字节为 1，特殊字符为实体长度）。
+
+- 返回：只读表指针。
+#### `EscapeHtmlFast::EscapedLength`（方法）
+
+```cpp
+static SizeType EscapedLength(StringView text) noexcept
+```
+
+计算转义后的精确字节数。
+
+- 参数 `text`：原始文本。
+- 返回：转义输出长度。
+#### `EscapeHtmlFast::IsSafe`（方法）
+
+```cpp
+static bool IsSafe(StringView text) noexcept
+```
+
+判断文本是否无需转义（不含任何 HTML 特殊字符）。
+
+- 参数 `text`：原始文本。
+- 返回：无需转义返回 true（空文本返回 true）。
+#### `EscapeHtmlFast::AppendEscaped`（方法）
+
+```cpp
+static void AppendEscaped(StringView text, String& output)
+```
+
+把转义结果追加到目标字符串（一次预留精确容量）。
+
+- 参数 `text`：原始文本。
+- 参数 `output`：追加目标。
+#### `EscapeHtmlFast::Escape`（方法）
+
+```cpp
+static String Escape(StringView text)
+```
+
+转义并返回独立字符串。
+
+- 参数 `text`：原始文本。
+- 返回：转义结果。
 ## ASL/Text/GlobMatcher.h
 
 #### `GlobMatcher`（类型）
