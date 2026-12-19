@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本模块编译缓存
+- 新增 ASL/Scripting/ScriptModuleCache.h：源码+语言键的 LRU 编译缓存、失败编译缓存、命中/淘汰统计与稳定键哈希。
+
 ### 脚本交互式求值会话
 - 新增 ASL/Scripting/ScriptRepl.h：逐行求值/值格式化、历史记录、冒号命令与 JS/TS/Lua 语言切换。
 

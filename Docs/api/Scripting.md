@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 30 |
-| 类型 / 别名 | 97 |
-| 方法 / 函数 | 517 |
-| 字段 | 146 |
+| 头文件 | 31 |
+| 类型 / 别名 | 99 |
+| 方法 / 函数 | 528 |
+| 字段 | 150 |
 | 枚举值 | 148 |
-| 符号总数 | 908 |
-| 已文档化 | 908 |
+| 符号总数 | 925 |
+| 已文档化 | 925 |
 
 ## 头文件
 
@@ -38,6 +38,7 @@
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
+- `ASL/Scripting/ScriptModuleCache.h`
 - `ASL/Scripting/ScriptRepl.h`
 - `ASL/Scripting/ScriptSourceMap.h`
 - `ASL/Scripting/ScriptValue.h`
@@ -5388,6 +5389,162 @@ bool RunBrainfuck(const StringView& program, const StringView& input, ScriptResu
 - 参数 `input`：输入文本（',' 读取）。
 - 参数 `result`：执行结果；Output 为程序输出。
 - 返回：成功返回 true。
+## ASL/Scripting/ScriptModuleCache.h
+
+#### `ScriptModuleCache`（类型）
+
+```cpp
+class ScriptModuleCache final {
+```
+
+脚本模块 LRU 编译缓存。
+
+#### `ScriptModuleCache::Stats`（类型）
+
+```cpp
+struct Stats final {
+```
+
+缓存统计计数。
+
+#### `ScriptModuleCache::Stats::Hits`（字段）
+
+```cpp
+UInt64 Hits
+```
+
+命中次数。
+
+#### `ScriptModuleCache::Stats::Misses`（字段）
+
+```cpp
+UInt64 Misses
+```
+
+未命中次数（含新编译与失败编译）。
+
+#### `ScriptModuleCache::Stats::Evictions`（字段）
+
+```cpp
+UInt64 Evictions
+```
+
+因容量限制被淘汰的条目数。
+
+#### `ScriptModuleCache::Stats::Compiles`（字段）
+
+```cpp
+UInt64 Compiles
+```
+
+实际调用编译器的次数。
+
+#### `ScriptModuleCache::ScriptModuleCache`（方法）
+
+```cpp
+explicit ScriptModuleCache(SizeType capacity = 32) : capacity_(capacity < 1 ? 1 : capacity)
+```
+
+构造缓存。
+
+- 参数 `capacity`：最大条目数；小于 1 时按 1 处理。
+#### `ScriptModuleCache::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+取当前容量上限。
+
+- 返回：最大条目数。
+#### `ScriptModuleCache::SetCapacity`（方法）
+
+```cpp
+void SetCapacity(SizeType capacity)
+```
+
+调整容量上限，超出的条目按最近最少使用顺序淘汰。
+
+- 参数 `capacity`：新容量；小于 1 时按 1 处理。
+#### `ScriptModuleCache::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+取当前缓存条目数。
+
+- 返回：条目数。
+#### `ScriptModuleCache::Snapshot`（方法）
+
+```cpp
+Stats Snapshot() const noexcept
+```
+
+取累计统计快照。
+
+- 返回：统计副本。
+#### `ScriptModuleCache::ResetStats`（方法）
+
+```cpp
+void ResetStats() noexcept
+```
+
+清零统计计数（不影响缓存内容）。
+
+#### `ScriptModuleCache::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空全部缓存条目（保留统计与容量）。
+
+#### `ScriptModuleCache::Find`（方法）
+
+```cpp
+const ScriptModule* Find(ScriptLanguage language, StringView source) const noexcept
+```
+
+查找已缓存模块（不更新 LRU 时间与统计）。
+
+- 参数 `language`：语言前端。
+- 参数 `source`：源码文本。
+- 返回：命中返回模块指针；否则返回 nullptr。
+#### `ScriptModuleCache::GetOrCompile`（方法）
+
+```cpp
+const ScriptModule* GetOrCompile(const ScriptEngine& engine, ScriptLanguage language, StringView source, String* error = nullptr)
+```
+
+取出或编译模块，命中时刷新 LRU 顺序。
+
+- 参数 `engine`：用于编译的脚本引擎（只调用其 Compile）。
+- 参数 `language`：语言前端。
+- 参数 `source`：源码文本。
+- 参数 `error`：可选输出：编译失败时的首条诊断摘要；成功时清空。
+- 返回：模块指针（可能为编译失败模块，Success=false），永不为 null。
+#### `ScriptModuleCache::HashSource`（方法）
+
+```cpp
+static UInt64 HashSource(StringView source) noexcept
+```
+
+源码 FNV-1a 64 位哈希。
+
+- 参数 `source`：源码文本。
+- 返回：64 位哈希值。
+#### `ScriptModuleCache::MakeKey`（方法）
+
+```cpp
+static String MakeKey(ScriptLanguage language, StringView source)
+```
+
+生成稳定的缓存键文本（语言 + 长度 + 哈希）。
+
+- 参数 `language`：语言前端。
+- 参数 `source`：源码文本。
+- 返回：形如 "js:12:0123456789abcdef" 的键。
 ## ASL/Scripting/ScriptRepl.h
 
 #### `ScriptRepl`（类型）

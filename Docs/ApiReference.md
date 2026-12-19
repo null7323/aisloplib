@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 1622 |
-| 符号总数 | 45607 |
-| 已文档化 | 45607 |
+| 头文件 | 1623 |
+| 符号总数 | 45624 |
+| 已文档化 | 45624 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -61,7 +61,7 @@
 | [Resources](api-Resources.md) | 2 | 6 | 46 | 1 | 53 | 100.00% |
 | [ReverseEngineering](api-ReverseEngineering.md) | 10 | 46 | 73 | 168 | 413 | 100.00% |
 | [Runtime](api-Runtime.md) | 24 | 91 | 634 | 16 | 793 | 100.00% |
-| [Scripting](api-Scripting.md) | 30 | 97 | 517 | 146 | 908 | 100.00% |
+| [Scripting](api-Scripting.md) | 31 | 99 | 528 | 150 | 925 | 100.00% |
 | [Security](api-Security.md) | 10 | 41 | 280 | 17 | 396 | 100.00% |
 | [Serialization](api-Serialization.md) | 13 | 53 | 408 | 56 | 549 | 100.00% |
 | [ServiceProcess](api-ServiceProcess.md) | 2 | 11 | 35 | 12 | 81 | 100.00% |

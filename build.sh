@@ -1324,6 +1324,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/ScriptDiagnosticFormatter.h"
         # 第 771 批（脚本交互式求值会话）
         "ASL/Scripting/ScriptRepl.h"
+        # 第 772 批（脚本模块编译缓存）
+        "ASL/Scripting/ScriptModuleCache.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

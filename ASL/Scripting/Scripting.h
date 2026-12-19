@@ -70,3 +70,4 @@
 #include "ScriptSourceMap.h"
 #include "ScriptDiagnosticFormatter.h"
 #include "ScriptRepl.h"
+#include "ScriptModuleCache.h"
