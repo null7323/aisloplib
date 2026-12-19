@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### 脚本值文本格式化
+- 新增 ASL/Scripting/ScriptValueFormatter.h：缩进/紧凑输出、对象键排序、深度上限、循环引用标记与函数占位。
+
 ### 字节码模块差异比较
 - 新增 ASL/Scripting/BytecodeDiff.h：块/指令/常量/名字规模统计、操作码直方图增量、逐块内容差异与格式文本。
 

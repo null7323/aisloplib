@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 36 |
-| 类型 / 别名 | 117 |
-| 方法 / 函数 | 556 |
-| 字段 | 215 |
+| 头文件 | 37 |
+| 类型 / 别名 | 119 |
+| 方法 / 函数 | 559 |
+| 字段 | 219 |
 | 枚举值 | 148 |
-| 符号总数 | 1036 |
-| 已文档化 | 1036 |
+| 符号总数 | 1045 |
+| 已文档化 | 1045 |
 
 ## 头文件
 
@@ -47,6 +47,7 @@
 - `ASL/Scripting/ScriptSourceMap.h`
 - `ASL/Scripting/ScriptTemplate.h`
 - `ASL/Scripting/ScriptValue.h`
+- `ASL/Scripting/ScriptValueFormatter.h`
 - `ASL/Scripting/Scripting.h`
 - `ASL/Scripting/TypedScript.h`
 - `ASL/Scripting/VirtualMachine.h`
@@ -9123,6 +9124,90 @@ std::string → ASL::String（诊断 / 错误信息桥接）。
 
 - 参数 `text`：文本。
 - 返回：文本。
+## ASL/Scripting/ScriptValueFormatter.h
+
+#### `ScriptValueFormatter`（类型）
+
+```cpp
+class ScriptValueFormatter final {
+```
+
+脚本值结构化文本格式化器。
+
+#### `ScriptValueFormatter::Options`（类型）
+
+```cpp
+struct Options final {
+```
+
+格式化选项。
+
+#### `ScriptValueFormatter::Options::IndentWidth`（字段）
+
+```cpp
+SizeType IndentWidth = 2
+```
+
+每级缩进空格数（仅 Pretty 为 true 时生效）。
+
+#### `ScriptValueFormatter::Options::Pretty`（字段）
+
+```cpp
+bool Pretty = true
+```
+
+是否多行缩进输出。
+
+#### `ScriptValueFormatter::Options::SortKeys`（字段）
+
+```cpp
+bool SortKeys = false
+```
+
+是否按字典序排序对象键。
+
+#### `ScriptValueFormatter::Options::MaxDepth`（字段）
+
+```cpp
+SizeType MaxDepth = 32
+```
+
+容器最大展开深度；达到上限的非空容器输出 "..."。
+
+#### `ScriptValueFormatter::Format`（方法）
+
+```cpp
+static String Format(ScriptRuntime& runtime, const ScriptValue& value, const Options& options)
+```
+
+按选项格式化脚本值。
+
+- 参数 `runtime`：脚本运行时（读取数组/对象池）。
+- 参数 `value`：待格式化的脚本值。
+- 参数 `options`：格式化选项。
+- 返回：文本结果。
+#### `ScriptValueFormatter::Format`（方法）
+
+```cpp
+static String Format(ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+以默认选项（两级缩进、多行、不排序）格式化脚本值。
+
+- 参数 `runtime`：脚本运行时。
+- 参数 `value`：待格式化的脚本值。
+- 返回：多行文本。
+#### `ScriptValueFormatter::Compact`（方法）
+
+```cpp
+static String Compact(ScriptRuntime& runtime, const ScriptValue& value)
+```
+
+紧凑单行格式化（无空格缩进）。
+
+- 参数 `runtime`：脚本运行时。
+- 参数 `value`：待格式化的脚本值。
+- 返回：单行文本。
 ## ASL/Scripting/TypedScript.h
 
 #### `TsType`（类型）

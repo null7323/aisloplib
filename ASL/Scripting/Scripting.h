@@ -76,3 +76,4 @@
 #include "ScriptBenchmark.h"
 #include "ScriptBatchRunner.h"
 #include "BytecodeDiff.h"
+#include "ScriptValueFormatter.h"

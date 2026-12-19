@@ -1336,6 +1336,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/ScriptBatchRunner.h"
         # 第 777 批（字节码模块差异比较）
         "ASL/Scripting/BytecodeDiff.h"
+        # 第 778 批（脚本值文本格式化）
+        "ASL/Scripting/ScriptValueFormatter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
