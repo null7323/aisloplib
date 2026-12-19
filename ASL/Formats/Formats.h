@@ -200,3 +200,4 @@
 #include "Shapefile.h"
 #include "OsmXml.h"
 #include "SpiceNetlist.h"
+#include "GerberLayer.h"

@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="gerber-rs-274x-光绘文件">Gerber RS-274X 光绘文件</h3>
+<ul><li>新增 ASL/Formats/GerberLayer.h：FS/MO/AD 扩展命令、G04 注释、D01/D02/D03 操作与光圈切换；</li></ul>
+<p>缺 M02/未闭合扩展命令/非法 D 码报错且不修改输出（Round764，22 checks）。</p>
 <h3 id="spice-电路网表">SPICE 电路网表</h3>
 <ul><li>新增 ASL/Formats/SpiceNetlist.h：标题、元件行、.model/.subckt/.ends 指令、注释与写出往返；</li></ul>
 <p>续行/缺标题/非法元件/unmatched .ends 报错且不修改输出（Round763，20 checks）。</p>

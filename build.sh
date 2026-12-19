@@ -1308,6 +1308,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/OsmXml.h"
         # 第 763 批（SPICE 电路网表）
         "ASL/Formats/SpiceNetlist.h"
+        # 第 764 批（Gerber RS-274X 光绘文件）
+        "ASL/Formats/GerberLayer.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Gerber RS-274X 光绘文件
+- 新增 ASL/Formats/GerberLayer.h：FS/MO/AD 扩展命令、G04 注释、D01/D02/D03 操作与光圈切换；
+  缺 M02/未闭合扩展命令/非法 D 码报错且不修改输出（Round764，22 checks）。
+
 ### SPICE 电路网表
 - 新增 ASL/Formats/SpiceNetlist.h：标题、元件行、.model/.subckt/.ends 指令、注释与写出往返；
   续行/缺标题/非法元件/unmatched .ends 报错且不修改输出（Round763，20 checks）。
