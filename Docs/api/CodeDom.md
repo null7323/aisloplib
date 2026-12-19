@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 29 |
-| 类型 / 别名 | 126 |
-| 方法 / 函数 | 341 |
-| 字段 | 200 |
+| 头文件 | 30 |
+| 类型 / 别名 | 132 |
+| 方法 / 函数 | 350 |
+| 字段 | 212 |
 | 枚举值 | 52 |
-| 符号总数 | 719 |
-| 已文档化 | 719 |
+| 符号总数 | 746 |
+| 已文档化 | 746 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/CodeDom/JavaEmitter.h`
 - `ASL/CodeDom/JsonSchemaEmitter.h`
 - `ASL/CodeDom/Lexer.h`
+- `ASL/CodeDom/OpenApiEmitter.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
 - `ASL/CodeDom/ProtoSchemaGenerator.h`
@@ -5018,6 +5019,230 @@ SizeType Position() const noexcept
 
 已消费的 token 数。
 
+## ASL/CodeDom/OpenApiEmitter.h
+
+#### `OpenApiParameter`（类型）
+
+```cpp
+struct OpenApiParameter final {
+```
+
+OpenAPI 参数描述。
+
+#### `OpenApiParameter::Name`（字段）
+
+```cpp
+String Name
+```
+
+参数名。
+
+#### `OpenApiParameter::String`（方法）
+
+```cpp
+String In = String("query")
+```
+
+参数位置：query / header / path / cookie。
+
+#### `OpenApiParameter::Required`（字段）
+
+```cpp
+bool Required = false
+```
+
+是否必填。
+
+#### `OpenApiParameter::String`（方法）
+
+```cpp
+String Type = String("String")
+```
+
+参数类型（常用语言类型名）。
+
+#### `OpenApiParameter::Description`（字段）
+
+```cpp
+String Description
+```
+
+参数说明。
+
+#### `OpenApiResponse`（类型）
+
+```cpp
+struct OpenApiResponse final {
+```
+
+OpenAPI 响应描述。
+
+#### `OpenApiResponse::String`（方法）
+
+```cpp
+String Status = String("200")
+```
+
+HTTP 状态码文本，默认 "200"。
+
+#### `OpenApiResponse::String`（方法）
+
+```cpp
+String Description = String("OK")
+```
+
+响应说明，默认 "OK"。
+
+#### `OpenApiResponse::SchemaType`（字段）
+
+```cpp
+String SchemaType
+```
+
+响应体类型；为空表示无响应体。
+
+#### `OpenApiOperation`（类型）
+
+```cpp
+struct OpenApiOperation final {
+```
+
+OpenAPI 操作描述。
+
+#### `OpenApiOperation::String`（方法）
+
+```cpp
+String Method = String("get")
+```
+
+HTTP 方法（get/post/put/delete/patch/head/options/trace）。
+
+#### `OpenApiOperation::Path`（字段）
+
+```cpp
+String Path
+```
+
+路径模板（以 '/' 开头）。
+
+#### `OpenApiOperation::OperationId`（字段）
+
+```cpp
+String OperationId
+```
+
+操作标识。
+
+#### `OpenApiOperation::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+操作摘要。
+
+#### `OpenApiOperation::Parameters`（字段）
+
+```cpp
+Collections::List<OpenApiParameter> Parameters
+```
+
+参数列表。
+
+#### `OpenApiOperation::Responses`（字段）
+
+```cpp
+Collections::List<OpenApiResponse> Responses
+```
+
+响应列表（至少一个）。
+
+#### `OpenApiInfo`（类型）
+
+```cpp
+struct OpenApiInfo final {
+```
+
+OpenAPI 文档元信息。
+
+#### `OpenApiInfo::String`（方法）
+
+```cpp
+String Title = String("API")
+```
+
+API 标题。
+
+#### `OpenApiInfo::String`（方法）
+
+```cpp
+String Version = String("1.0.0")
+```
+
+API 版本。
+
+#### `OpenApiInfo::Description`（字段）
+
+```cpp
+String Description
+```
+
+API 描述。
+
+#### `OpenApiDocument`（类型）
+
+```cpp
+struct OpenApiDocument final {
+```
+
+OpenAPI 文档模型。
+
+#### `OpenApiDocument::Info`（字段）
+
+```cpp
+OpenApiInfo Info
+```
+
+文档元信息。
+
+#### `OpenApiDocument::Operations`（字段）
+
+```cpp
+Collections::List<OpenApiOperation> Operations
+```
+
+操作列表（可为空）。
+
+#### `OpenApiEmitter`（类型）
+
+```cpp
+class OpenApiEmitter final {
+```
+
+OpenAPI 3.0 YAML 生成器。
+
+#### `OpenApiEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const OpenApiDocument& document, String& output, String* error = nullptr)
+```
+
+生成 OpenAPI YAML 文档。
+
+- 参数 `document`：文档模型。
+- 参数 `output`：输出：YAML 文本；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `OpenApiEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 OpenAPI schema type。
+
+- 参数 `type`：类型名（数组返回 array）。
+- 返回：Schema type 文本。
 ## ASL/CodeDom/ParameterStructGenerator.h
 
 #### `StructMember`（类型）

@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### OpenAPI 3.0 YAML 生成
+- 新增 ASL/CodeDom/OpenApiEmitter.h：info/paths 归组、operationId/summary、参数位置与必填校验、响应 schema 与数组 items、YAML 标量引用。
+
 ### GraphQL SDL 代码生成
 - 新增 ASL/CodeDom/GraphQlEmitter.h：type/input 定义、字段参数与默认值、非空/列表映射、枚举导出与标识符校验。
 

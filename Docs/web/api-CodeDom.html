@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--codedom">ASL API 参考 · CodeDom</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>29</td></tr>
-<tr><td>类型 / 别名</td><td>126</td></tr>
-<tr><td>方法 / 函数</td><td>341</td></tr>
-<tr><td>字段</td><td>200</td></tr>
+<tr><td>头文件</td><td>30</td></tr>
+<tr><td>类型 / 别名</td><td>132</td></tr>
+<tr><td>方法 / 函数</td><td>350</td></tr>
+<tr><td>字段</td><td>212</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>719</td></tr>
-<tr><td>已文档化</td><td>719</td></tr>
+<tr><td>符号总数</td><td>746</td></tr>
+<tr><td>已文档化</td><td>746</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
+<ul><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/OpenApiEmitter.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
 <h2 id="asl-codedom-cheaderemitterh">ASL/CodeDom/CHeaderEmitter.h</h2>
 <h4 id="cfield类型"><code>CField</code>（类型）</h4>
 <pre><code class="language-cpp">struct CField final {</code></pre>
@@ -2005,6 +2005,90 @@
 <h4 id="tokenstreamposition方法"><code>TokenStream::Position</code>（方法）</h4>
 <pre><code class="language-cpp">SizeType Position() const noexcept</code></pre>
 <p>已消费的 token 数。</p>
+<h2 id="asl-codedom-openapiemitterh">ASL/CodeDom/OpenApiEmitter.h</h2>
+<h4 id="openapiparameter类型"><code>OpenApiParameter</code>（类型）</h4>
+<pre><code class="language-cpp">struct OpenApiParameter final {</code></pre>
+<p>OpenAPI 参数描述。</p>
+<h4 id="openapiparametername字段"><code>OpenApiParameter::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>参数名。</p>
+<h4 id="openapiparameterstring方法"><code>OpenApiParameter::String</code>（方法）</h4>
+<pre><code class="language-cpp">String In = String(&quot;query&quot;)</code></pre>
+<p>参数位置：query / header / path / cookie。</p>
+<h4 id="openapiparameterrequired字段"><code>OpenApiParameter::Required</code>（字段）</h4>
+<pre><code class="language-cpp">bool Required = false</code></pre>
+<p>是否必填。</p>
+<h4 id="openapiparameterstring方法"><code>OpenApiParameter::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Type = String(&quot;String&quot;)</code></pre>
+<p>参数类型（常用语言类型名）。</p>
+<h4 id="openapiparameterdescription字段"><code>OpenApiParameter::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>参数说明。</p>
+<h4 id="openapiresponse类型"><code>OpenApiResponse</code>（类型）</h4>
+<pre><code class="language-cpp">struct OpenApiResponse final {</code></pre>
+<p>OpenAPI 响应描述。</p>
+<h4 id="openapiresponsestring方法"><code>OpenApiResponse::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Status = String(&quot;200&quot;)</code></pre>
+<p>HTTP 状态码文本，默认 "200"。</p>
+<h4 id="openapiresponsestring方法"><code>OpenApiResponse::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Description = String(&quot;OK&quot;)</code></pre>
+<p>响应说明，默认 "OK"。</p>
+<h4 id="openapiresponseschematype字段"><code>OpenApiResponse::SchemaType</code>（字段）</h4>
+<pre><code class="language-cpp">String SchemaType</code></pre>
+<p>响应体类型；为空表示无响应体。</p>
+<h4 id="openapioperation类型"><code>OpenApiOperation</code>（类型）</h4>
+<pre><code class="language-cpp">struct OpenApiOperation final {</code></pre>
+<p>OpenAPI 操作描述。</p>
+<h4 id="openapioperationstring方法"><code>OpenApiOperation::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Method = String(&quot;get&quot;)</code></pre>
+<p>HTTP 方法（get/post/put/delete/patch/head/options/trace）。</p>
+<h4 id="openapioperationpath字段"><code>OpenApiOperation::Path</code>（字段）</h4>
+<pre><code class="language-cpp">String Path</code></pre>
+<p>路径模板（以 '/' 开头）。</p>
+<h4 id="openapioperationoperationid字段"><code>OpenApiOperation::OperationId</code>（字段）</h4>
+<pre><code class="language-cpp">String OperationId</code></pre>
+<p>操作标识。</p>
+<h4 id="openapioperationsummary字段"><code>OpenApiOperation::Summary</code>（字段）</h4>
+<pre><code class="language-cpp">String Summary</code></pre>
+<p>操作摘要。</p>
+<h4 id="openapioperationparameters字段"><code>OpenApiOperation::Parameters</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;OpenApiParameter&gt; Parameters</code></pre>
+<p>参数列表。</p>
+<h4 id="openapioperationresponses字段"><code>OpenApiOperation::Responses</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;OpenApiResponse&gt; Responses</code></pre>
+<p>响应列表（至少一个）。</p>
+<h4 id="openapiinfo类型"><code>OpenApiInfo</code>（类型）</h4>
+<pre><code class="language-cpp">struct OpenApiInfo final {</code></pre>
+<p>OpenAPI 文档元信息。</p>
+<h4 id="openapiinfostring方法"><code>OpenApiInfo::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Title = String(&quot;API&quot;)</code></pre>
+<p>API 标题。</p>
+<h4 id="openapiinfostring方法"><code>OpenApiInfo::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Version = String(&quot;1.0.0&quot;)</code></pre>
+<p>API 版本。</p>
+<h4 id="openapiinfodescription字段"><code>OpenApiInfo::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>API 描述。</p>
+<h4 id="openapidocument类型"><code>OpenApiDocument</code>（类型）</h4>
+<pre><code class="language-cpp">struct OpenApiDocument final {</code></pre>
+<p>OpenAPI 文档模型。</p>
+<h4 id="openapidocumentinfo字段"><code>OpenApiDocument::Info</code>（字段）</h4>
+<pre><code class="language-cpp">OpenApiInfo Info</code></pre>
+<p>文档元信息。</p>
+<h4 id="openapidocumentoperations字段"><code>OpenApiDocument::Operations</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;OpenApiOperation&gt; Operations</code></pre>
+<p>操作列表（可为空）。</p>
+<h4 id="openapiemitter类型"><code>OpenApiEmitter</code>（类型）</h4>
+<pre><code class="language-cpp">class OpenApiEmitter final {</code></pre>
+<p>OpenAPI 3.0 YAML 生成器。</p>
+<h4 id="openapiemitteremit方法"><code>OpenApiEmitter::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const OpenApiDocument&amp; document, String&amp; output, String* error = nullptr)</code></pre>
+<p>生成 OpenAPI YAML 文档。</p>
+<ul><li>参数 <code>document</code>：文档模型。</li><li>参数 <code>output</code>：输出：YAML 文本；失败时保持不变。</li><li>参数 <code>error</code>：可选错误消息输出。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="openapiemittermaptype方法"><code>OpenApiEmitter::MapType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
+<p>把常用类型名映射为 OpenAPI schema type。</p>
+<ul><li>参数 <code>type</code>：类型名（数组返回 array）。</li><li>返回：Schema type 文本。</li></ul>
 <h2 id="asl-codedom-parameterstructgeneratorh">ASL/CodeDom/ParameterStructGenerator.h</h2>
 <h4 id="structmember类型"><code>StructMember</code>（类型）</h4>
 <pre><code class="language-cpp">struct StructMember final {</code></pre>

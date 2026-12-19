@@ -1368,6 +1368,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/JsonSchemaEmitter.h"
         # 第 793 批（GraphQL SDL 代码生成）
         "ASL/CodeDom/GraphQlEmitter.h"
+        # 第 794 批（OpenAPI 3.0 YAML 生成）
+        "ASL/CodeDom/OpenApiEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
