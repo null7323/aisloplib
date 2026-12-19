@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### Windows PE/COFF 可执行文件头
+- 新增 ASL/Formats/PeHeader.h：MZ/PE 签名、COFF 头、PE32/PE32+ 可选头、节表与原始数据往返；
+  DOS/PE 签名/偏移/节越界报错且不修改输出（Round744，20 checks）。
+
 ### Adobe Font Metrics 字体度量
 - 新增 ASL/Formats/AfmMetrics.h：字体级度量、字符度量列表、字距对与规范写出；
   缺少起止标记/字符度量缺名报错且不修改输出（Round743，20 checks）。

@@ -180,3 +180,4 @@
 #include "PcxImage.h"
 #include "BdfFont.h"
 #include "AfmMetrics.h"
+#include "PeHeader.h"

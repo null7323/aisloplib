@@ -1268,6 +1268,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/BdfFont.h"
         # 第 743 批（Adobe Font Metrics 字体度量）
         "ASL/Formats/AfmMetrics.h"
+        # 第 744 批（Windows PE/COFF 可执行文件头）
+        "ASL/Formats/PeHeader.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
