@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 118 |
-| 方法 / 函数 | 335 |
-| 字段 | 171 |
+| 头文件 | 28 |
+| 类型 / 别名 | 121 |
+| 方法 / 函数 | 337 |
+| 字段 | 184 |
 | 枚举值 | 52 |
-| 符号总数 | 676 |
-| 已文档化 | 676 |
+| 符号总数 | 694 |
+| 已文档化 | 694 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/CodeDom/IrBuilder.h`
 - `ASL/CodeDom/IrVerifier.h`
 - `ASL/CodeDom/JavaEmitter.h`
+- `ASL/CodeDom/JsonSchemaEmitter.h`
 - `ASL/CodeDom/Lexer.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
@@ -4448,6 +4449,158 @@ static bool IsValidIdentifier(StringView name) noexcept
 
 - 参数 `name`：标识符文本。
 - 返回：合法返回 true。
+## ASL/CodeDom/JsonSchemaEmitter.h
+
+#### `JsonSchemaProperty`（类型）
+
+```cpp
+struct JsonSchemaProperty final {
+```
+
+JSON Schema 属性描述。
+
+#### `JsonSchemaProperty::Name`（字段）
+
+```cpp
+String Name
+```
+
+属性名（对象键）。
+
+#### `JsonSchemaProperty::Type`（字段）
+
+```cpp
+String Type
+```
+
+属性类型（常用语言类型名，支持 "T[]" 数组后缀）。
+
+#### `JsonSchemaProperty::Required`（字段）
+
+```cpp
+bool Required = false
+```
+
+是否列入 required 数组。
+
+#### `JsonSchemaProperty::Description`（字段）
+
+```cpp
+String Description
+```
+
+属性说明文本。
+
+#### `JsonSchemaProperty::HasMinimum`（字段）
+
+```cpp
+bool HasMinimum = false
+```
+
+是否输出 minimum 约束。
+
+#### `JsonSchemaProperty::Minimum`（字段）
+
+```cpp
+Int64 Minimum
+```
+
+minimum 约束值。
+
+#### `JsonSchemaProperty::HasMaximum`（字段）
+
+```cpp
+bool HasMaximum = false
+```
+
+是否输出 maximum 约束。
+
+#### `JsonSchemaProperty::Maximum`（字段）
+
+```cpp
+Int64 Maximum
+```
+
+maximum 约束值。
+
+#### `JsonSchemaProperty::MaxLength`（字段）
+
+```cpp
+SizeType MaxLength
+```
+
+字符串最大长度；0 表示不限制。
+
+#### `JsonSchemaProperty::Pattern`（字段）
+
+```cpp
+String Pattern
+```
+
+正则模式文本；为空则不输出。
+
+#### `JsonSchemaObject`（类型）
+
+```cpp
+struct JsonSchemaObject final {
+```
+
+JSON Schema 对象描述。
+
+#### `JsonSchemaObject::Title`（字段）
+
+```cpp
+String Title
+```
+
+schema 标题（非空）。
+
+#### `JsonSchemaObject::Description`（字段）
+
+```cpp
+String Description
+```
+
+schema 说明。
+
+#### `JsonSchemaObject::Properties`（字段）
+
+```cpp
+Collections::List<JsonSchemaProperty> Properties
+```
+
+属性列表。
+
+#### `JsonSchemaEmitter`（类型）
+
+```cpp
+class JsonSchemaEmitter final {
+```
+
+JSON Schema 生成器。
+
+#### `JsonSchemaEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const JsonSchemaObject& descriptor, String& output, String* error = nullptr)
+```
+
+生成 JSON Schema 文本。
+
+- 参数 `descriptor`：对象描述。
+- 参数 `output`：输出：生成的 JSON 文本；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `JsonSchemaEmitter::MapType`（方法）
+
+```cpp
+static String MapType(StringView type)
+```
+
+把常用类型名映射为 JSON Schema type 值。
+
+- 参数 `type`：类型名（支持 "T[]" 数组后缀）。
+- 返回："integer" / "number" / "boolean" / "string" / "array" / "object"。
 ## ASL/CodeDom/Lexer.h
 
 #### `TokenKind`（类型）

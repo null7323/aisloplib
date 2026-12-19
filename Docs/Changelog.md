@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### JSON Schema 生成
+- 新增 ASL/CodeDom/JsonSchemaEmitter.h：2020-12 schema 输出、数组 items、日期/字节 format、数值与长度/模式约束、required 列表。
+
 ### C 头文件代码生成
 - 新增 ASL/CodeDom/CHeaderEmitter.h：include guard、stdint/stdbool 包含、结构体/枚举/注释、packed 包装与类型映射。
 

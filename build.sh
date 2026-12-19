@@ -1364,6 +1364,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/JavaEmitter.h"
         # 第 791 批（C 头文件代码生成）
         "ASL/CodeDom/CHeaderEmitter.h"
+        # 第 792 批（JSON Schema 生成）
+        "ASL/CodeDom/JsonSchemaEmitter.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
