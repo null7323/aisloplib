@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--data">ASL API 参考 · Data</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>9</td></tr>
-<tr><td>类型 / 别名</td><td>76</td></tr>
-<tr><td>方法 / 函数</td><td>597</td></tr>
-<tr><td>字段</td><td>51</td></tr>
+<tr><td>头文件</td><td>10</td></tr>
+<tr><td>类型 / 别名</td><td>78</td></tr>
+<tr><td>方法 / 函数</td><td>602</td></tr>
+<tr><td>字段</td><td>53</td></tr>
 <tr><td>枚举值</td><td>78</td></tr>
-<tr><td>符号总数</td><td>802</td></tr>
-<tr><td>已文档化</td><td>802</td></tr>
+<tr><td>符号总数</td><td>811</td></tr>
+<tr><td>已文档化</td><td>811</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
+<ul><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/CsvScanFast.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
 <h2 id="asl-data-contentdefinedchunkingh">ASL/Data/ContentDefinedChunking.h</h2>
 <h4 id="contentdefinedchunk类型"><code>ContentDefinedChunk</code>（类型）</h4>
 <pre><code class="language-cpp">struct ContentDefinedChunk final {</code></pre>
@@ -150,6 +150,38 @@
 <pre><code class="language-cpp">void Chunk(const UInt8* data, SizeType size, std::vector&lt;ContentDefinedChunk&gt;&amp; chunks) const</code></pre>
 <p>把数据切分为内容定义块。</p>
 <ul><li>参数 <code>data</code>：输入字节；空指针视为空输入。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>chunks</code>：输出块列表（覆盖旧内容）。</li></ul>
+<h2 id="asl-data-csvscanfasth">ASL/Data/CsvScanFast.h</h2>
+<h4 id="csvscanfast类型"><code>CsvScanFast</code>（类型）</h4>
+<pre><code class="language-cpp">class CsvScanFast final {</code></pre>
+<p>CSV 零拷贝流式扫描器。</p>
+<h4 id="csvscanfastcursor类型"><code>CsvScanFast::Cursor</code>（类型）</h4>
+<pre><code class="language-cpp">struct Cursor {</code></pre>
+<p>扫描游标：记录源视图与当前字节偏移。</p>
+<h4 id="csvscanfastcursorsource字段"><code>CsvScanFast::Cursor::Source</code>（字段）</h4>
+<pre><code class="language-cpp">StringView Source</code></pre>
+<p>完整 CSV 文本。</p>
+<h4 id="csvscanfastcursoroffset字段"><code>CsvScanFast::Cursor::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Offset</code></pre>
+<p>下一个待读取字节偏移。</p>
+<h4 id="csvscanfastcsvscanfast方法"><code>CsvScanFast::CsvScanFast</code>（方法）</h4>
+<pre><code class="language-cpp">CsvScanFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="csvscanfastbegin方法"><code>CsvScanFast::Begin</code>（方法）</h4>
+<pre><code class="language-cpp">static Cursor Begin(StringView text) noexcept</code></pre>
+<p>创建指向文本起点的游标（跳过 UTF-8 BOM）。</p>
+<ul><li>参数 <code>text</code>：CSV 文本。</li><li>返回：初始游标。</li></ul>
+<h4 id="csvscanfastnextrow方法"><code>CsvScanFast::NextRow</code>（方法）</h4>
+<pre><code class="language-cpp">static bool NextRow(Cursor&amp; cursor, Collections::List&lt;StringView&gt;&amp; fields, String* error = nullptr, char delimiter = &#x27;,&#x27;, char quote = &#x27;&quot;&#x27;)</code></pre>
+<p>读取下一非空行的字段视图。</p>
+<ul><li>参数 <code>cursor</code>：读写游标，失败或结束时保持在行首。</li><li>参数 <code>fields</code>：输出的字段视图列表（调用前清空）。</li><li>参数 <code>error</code>：可选错误输出；成功时清空。</li><li>参数 <code>delimiter</code>：字段分隔符，默认逗号。</li><li>参数 <code>quote</code>：引号字符，默认双引号。</li><li>返回：读到非空行返回 true；到达末尾返回 false；格式错误亦返回 false 并写入 error。</li></ul>
+<h4 id="csvscanfastunescapequoted方法"><code>CsvScanFast::UnescapeQuoted</code>（方法）</h4>
+<pre><code class="language-cpp">static void UnescapeQuoted(StringView inner, String&amp; output, char quote = &#x27;&quot;&#x27;)</code></pre>
+<p>把引号字段的内部原始视图还原为单个引号字符（双写引号 → 引号）。</p>
+<ul><li>参数 <code>inner</code>：去掉首尾引号后的字段视图。</li><li>参数 <code>output</code>：还原结果（调用前清空）。</li><li>参数 <code>quote</code>：引号字符，默认双引号。</li></ul>
+<h4 id="csvscanfastreadall方法"><code>CsvScanFast::ReadAll</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadAll(StringView text, Collections::List&lt;Collections::List&lt;StringView&gt;&gt;&amp; rows, String* error = nullptr)</code></pre>
+<p>一次性扫描全部非空行。</p>
+<ul><li>参数 <code>text</code>：CSV 文本。</li><li>参数 <code>rows</code>：输出行列表；失败时保持原状。</li><li>参数 <code>error</code>：可选错误输出。</li><li>返回：全部解析成功返回 true。</li></ul>
 <h2 id="asl-data-datatableh">ASL/Data/DataTable.h</h2>
 <h4 id="datatable字段"><code>DataTable</code>（字段）</h4>
 <pre><code class="language-cpp">friend class DataTable</code></pre>

@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 9 |
-| 类型 / 别名 | 76 |
-| 方法 / 函数 | 597 |
-| 字段 | 51 |
+| 头文件 | 10 |
+| 类型 / 别名 | 78 |
+| 方法 / 函数 | 602 |
+| 字段 | 53 |
 | 枚举值 | 78 |
-| 符号总数 | 802 |
-| 已文档化 | 802 |
+| 符号总数 | 811 |
+| 已文档化 | 811 |
 
 ## 头文件
 
 - `ASL/Data/ContentDefinedChunking.h`
+- `ASL/Data/CsvScanFast.h`
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
@@ -137,6 +138,95 @@ void Chunk(const UInt8* data, SizeType size, std::vector<ContentDefinedChunk>& c
 - 参数 `data`：输入字节；空指针视为空输入。
 - 参数 `size`：字节数。
 - 参数 `chunks`：输出块列表（覆盖旧内容）。
+## ASL/Data/CsvScanFast.h
+
+#### `CsvScanFast`（类型）
+
+```cpp
+class CsvScanFast final {
+```
+
+CSV 零拷贝流式扫描器。
+
+#### `CsvScanFast::Cursor`（类型）
+
+```cpp
+struct Cursor {
+```
+
+扫描游标：记录源视图与当前字节偏移。
+
+#### `CsvScanFast::Cursor::Source`（字段）
+
+```cpp
+StringView Source
+```
+
+完整 CSV 文本。
+
+#### `CsvScanFast::Cursor::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+下一个待读取字节偏移。
+
+#### `CsvScanFast::CsvScanFast`（方法）
+
+```cpp
+CsvScanFast()
+```
+
+静态类，禁止实例化。
+
+#### `CsvScanFast::Begin`（方法）
+
+```cpp
+static Cursor Begin(StringView text) noexcept
+```
+
+创建指向文本起点的游标（跳过 UTF-8 BOM）。
+
+- 参数 `text`：CSV 文本。
+- 返回：初始游标。
+#### `CsvScanFast::NextRow`（方法）
+
+```cpp
+static bool NextRow(Cursor& cursor, Collections::List<StringView>& fields, String* error = nullptr, char delimiter = ',', char quote = '"')
+```
+
+读取下一非空行的字段视图。
+
+- 参数 `cursor`：读写游标，失败或结束时保持在行首。
+- 参数 `fields`：输出的字段视图列表（调用前清空）。
+- 参数 `error`：可选错误输出；成功时清空。
+- 参数 `delimiter`：字段分隔符，默认逗号。
+- 参数 `quote`：引号字符，默认双引号。
+- 返回：读到非空行返回 true；到达末尾返回 false；格式错误亦返回 false 并写入 error。
+#### `CsvScanFast::UnescapeQuoted`（方法）
+
+```cpp
+static void UnescapeQuoted(StringView inner, String& output, char quote = '"')
+```
+
+把引号字段的内部原始视图还原为单个引号字符（双写引号 → 引号）。
+
+- 参数 `inner`：去掉首尾引号后的字段视图。
+- 参数 `output`：还原结果（调用前清空）。
+- 参数 `quote`：引号字符，默认双引号。
+#### `CsvScanFast::ReadAll`（方法）
+
+```cpp
+static bool ReadAll(StringView text, Collections::List<Collections::List<StringView>>& rows, String* error = nullptr)
+```
+
+一次性扫描全部非空行。
+
+- 参数 `text`：CSV 文本。
+- 参数 `rows`：输出行列表；失败时保持原状。
+- 参数 `error`：可选错误输出。
+- 返回：全部解析成功返回 true。
 ## ASL/Data/DataTable.h
 
 #### `DataTable`（字段）

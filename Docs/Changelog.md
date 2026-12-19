@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### RFC 4180 CSV 零拷贝扫描
+- 新增 ASL/Data/CsvScanFast.h：零拷贝流式字段视图、BOM/空行/引号内换行/双写引号与 UnescapeQuoted；与 CsvReader 默认方言逐字段对拍（Round819，127 checks）。
+
 ### 有序数组二分与指数搜索快速路径
 - 新增 ASL/Algorithms/BinarySearchFast.h：LowerBound/UpperBound/EqualRange/Contains/Rank/GallopingLowerBound，无递归与 galloping 前端扩张；与 STL 对拍（Round818，1709 checks）。
 

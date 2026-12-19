@@ -1385,3 +1385,6 @@
 
 // ---- 第 818 批：有序数组二分与指数搜索快速路径 ----
 #include "Algorithms/BinarySearchFast.h"
+
+// ---- 第 819 批：RFC 4180 CSV 零拷贝扫描 ----
+#include "Data/CsvScanFast.h"

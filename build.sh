@@ -1406,6 +1406,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/LineEndingNormalizeFast.h"
         # 第 818 批（有序数组二分与指数搜索快速路径）
         "ASL/Algorithms/BinarySearchFast.h"
+        # 第 819 批（RFC 4180 CSV 零拷贝扫描）
+        "ASL/Data/CsvScanFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
