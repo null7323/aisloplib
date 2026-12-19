@@ -1432,6 +1432,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/EscapeHtmlFast.h"
         # 第 831 批（定宽整数字节写出快速路径）
         "ASL/Buffers/ByteWriterFast.h"
+        # 第 832 批（定宽整数顺序读取快速路径）
+        "ASL/Buffers/ByteReaderFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -1424,3 +1424,6 @@
 
 // ---- 第 831 批：定宽整数字节写出快速路径 ----
 #include "Buffers/ByteWriterFast.h"
+
+// ---- 第 832 批：定宽整数顺序读取快速路径 ----
+#include "Buffers/ByteReaderFast.h"

@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 定宽整数顺序读取快速路径
+- 新增 ASL/Buffers/ByteReaderFast.h：单游标顺序读取大小端 U8–U64、切片、Skip 与 Remaining，截断失败不推进游标不修改输出；往返与边界对拍（Round832，约 70 checks）。
+
 ### 定宽整数字节写出快速路径
 - 新增 ASL/Buffers/ByteWriterFast.h：U8/U16/U32/U64 大小端追加、零填充、字节追加与原位补写（越界不改缓冲）；字节级精确对拍（Round831，52 checks）。
 

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 52 |
-| 方法 / 函数 | 468 |
-| 字段 | 15 |
+| 头文件 | 28 |
+| 类型 / 别名 | 54 |
+| 方法 / 函数 | 480 |
+| 字段 | 17 |
 | 枚举值 | 6 |
-| 符号总数 | 541 |
-| 已文档化 | 541 |
+| 符号总数 | 557 |
+| 已文档化 | 557 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Buffers/ArrayPool.h`
 - `ASL/Buffers/ArrayPoolBufferWriter.h`
 - `ASL/Buffers/Buffers.h`
+- `ASL/Buffers/ByteReaderFast.h`
 - `ASL/Buffers/ByteWriterFast.h`
 - `ASL/Buffers/MemoryExtensions.h`
 - `ASL/Buffers/MemoryPool.h`
@@ -531,6 +532,168 @@ void Clear() noexcept
 清空已写内容（保留底层缓冲，供下一轮复用）
 
 - 返回：返回计数、长度或容量；空对象返回 0。
+## ASL/Buffers/ByteReaderFast.h
+
+#### `ByteReaderFast`（类型）
+
+```cpp
+class ByteReaderFast final {
+```
+
+顺序读取定宽整数的边界安全游标。
+
+#### `ByteReaderFast::Cursor`（类型）
+
+```cpp
+struct Cursor {
+```
+
+读取状态：源字节视图与当前偏移。
+
+#### `ByteReaderFast::Cursor::Source`（字段）
+
+```cpp
+StringView Source
+```
+
+待读取的完整字节缓冲。
+
+#### `ByteReaderFast::Cursor::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+下一个待读字节偏移。
+
+#### `ByteReaderFast::ByteReaderFast`（方法）
+
+```cpp
+ByteReaderFast()
+```
+
+静态类，禁止实例化。
+
+#### `ByteReaderFast::Begin`（方法）
+
+```cpp
+static Cursor Begin(StringView source) noexcept
+```
+
+创建指向缓冲起点的读取游标。
+
+- 参数 `source`：源字节缓冲。
+- 返回：初始游标。
+#### `ByteReaderFast::Remaining`（方法）
+
+```cpp
+static SizeType Remaining(const Cursor& cursor) noexcept
+```
+
+剩余未读字节数。
+
+- 参数 `cursor`：读取游标。
+- 返回：Source.Length() - Offset（Offset 超界时为 0）。
+#### `ByteReaderFast::ReadU8`（方法）
+
+```cpp
+static bool ReadU8(Cursor& cursor, UInt8& value) noexcept
+```
+
+读取 1 字节。
+
+- 参数 `cursor`：读写游标。
+- 参数 `value`：成功时写入值；失败保持不变。
+- 返回：成功返回 true；剩余不足返回 false。
+#### `ByteReaderFast::ReadU16LE`（方法）
+
+```cpp
+static bool ReadU16LE(Cursor& cursor, UInt16& value) noexcept
+```
+
+读取小端 16 位整数。
+
+- 参数 `cursor`：读写游标。
+- 参数 `value`：成功时写入值；失败保持不变。
+- 返回：成功返回 true；剩余不足返回 false。
+#### `ByteReaderFast::ReadU16BE`（方法）
+
+```cpp
+static bool ReadU16BE(Cursor& cursor, UInt16& value) noexcept
+```
+
+读取大端 16 位整数。
+
+- 参数 `cursor`：读写游标。
+- 参数 `value`：成功时写入值；失败保持不变。
+- 返回：成功返回 true；剩余不足返回 false。
+#### `ByteReaderFast::ReadU32LE`（方法）
+
+```cpp
+static bool ReadU32LE(Cursor& cursor, UInt32& value) noexcept
+```
+
+读取小端 32 位整数。
+
+- 参数 `cursor`：读写游标。
+- 参数 `value`：成功时写入值；失败保持不变。
+- 返回：成功返回 true；剩余不足返回 false。
+#### `ByteReaderFast::ReadU32BE`（方法）
+
+```cpp
+static bool ReadU32BE(Cursor& cursor, UInt32& value) noexcept
+```
+
+读取大端 32 位整数。
+
+- 参数 `cursor`：读写游标。
+- 参数 `value`：成功时写入值；失败保持不变。
+- 返回：成功返回 true；剩余不足返回 false。
+#### `ByteReaderFast::ReadU64LE`（方法）
+
+```cpp
+static bool ReadU64LE(Cursor& cursor, UInt64& value) noexcept
+```
+
+读取小端 64 位整数。
+
+- 参数 `cursor`：读写游标。
+- 参数 `value`：成功时写入值；失败保持不变。
+- 返回：成功返回 true；剩余不足返回 false。
+#### `ByteReaderFast::ReadU64BE`（方法）
+
+```cpp
+static bool ReadU64BE(Cursor& cursor, UInt64& value) noexcept
+```
+
+读取大端 64 位整数。
+
+- 参数 `cursor`：读写游标。
+- 参数 `value`：成功时写入值；失败保持不变。
+- 返回：成功返回 true；剩余不足返回 false。
+#### `ByteReaderFast::ReadBytes`（方法）
+
+```cpp
+static bool ReadBytes(Cursor& cursor, SizeType count, StringView& bytes) noexcept
+```
+
+读取原始字节切片视图。
+
+- 参数 `cursor`：读写游标。
+- 参数 `count`：要读取的字节数。
+- 参数 `bytes`：成功时写入切片视图；失败保持不变。
+- 返回：剩余字节足够返回 true。
+#### `ByteReaderFast::Skip`（方法）
+
+```cpp
+static bool Skip(Cursor& cursor, SizeType count) noexcept
+```
+
+跳过指定字节数。
+
+- 参数 `cursor`：读写游标。
+- 参数 `count`：要跳过的字节数。
+- 返回：剩余字节足够并完成推进返回 true；否则游标不变。
 ## ASL/Buffers/ByteWriterFast.h
 
 #### `ByteWriterFast`（类型）
