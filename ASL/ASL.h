@@ -1379,3 +1379,6 @@
 
 // ---- 第 816 批：PackBits 行程编码快速路径 ----
 #include "Compression/PackBitsFast.h"
+
+// ---- 第 817 批：行尾归一化快速路径 ----
+#include "Text/LineEndingNormalizeFast.h"

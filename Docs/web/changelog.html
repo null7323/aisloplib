@@ -96,6 +96,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="行尾归一化快速路径">行尾归一化快速路径</h3>
+<ul><li>新增 ASL/Text/LineEndingNormalizeFast.h：CRLF/CR → LF 单遍精确预留、安全区段批量拷贝、原地压缩与行尾分类统计；与朴素实现对拍（Round817，465 checks）。</li></ul>
 <h3 id="packbits-行程编码快速路径">PackBits 行程编码快速路径</h3>
 <ul><li>新增 ASL/Compression/PackBitsFast.h：单次预留容量、字面段批量拷贝、EncodeInto/DecodeInto/DecodedLength/EncodedBound；与朴素参考实现对拍（Round816，468 checks）。</li></ul>
 <h3 id="十进制-十六进制整数查表解析">十进制/十六进制整数查表解析</h3>

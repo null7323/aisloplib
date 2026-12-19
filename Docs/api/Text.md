@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 79 |
-| 类型 / 别名 | 175 |
-| 方法 / 函数 | 760 |
-| 字段 | 196 |
+| 头文件 | 80 |
+| 类型 / 别名 | 177 |
+| 方法 / 函数 | 768 |
+| 字段 | 199 |
 | 枚举值 | 102 |
-| 符号总数 | 1233 |
-| 已文档化 | 1232 |
+| 符号总数 | 1246 |
+| 已文档化 | 1245 |
 
 ## 头文件
 
@@ -34,6 +34,7 @@
 - `ASL/Text/GraphemeClusters.h`
 - `ASL/Text/HtmlEntities.h`
 - `ASL/Text/LexicalCast.h`
+- `ASL/Text/LineEndingNormalizeFast.h`
 - `ASL/Text/LineIndex.h`
 - `ASL/Text/MarkdownRenderer.h`
 - `ASL/Text/MorseCode.h`
@@ -2738,6 +2739,126 @@ bool TryLexicalCast(StringView text, Target& result)
 - 参数 `result`：输出：转换结果。
 - 类型参数 `Target`：目标类型。
 - 返回：成功时返回 true。
+## ASL/Text/LineEndingNormalizeFast.h
+
+#### `LineEndingNormalizeFast`（类型）
+
+```cpp
+class LineEndingNormalizeFast final {
+```
+
+行尾归一化（CRLF / CR → LF）工具。
+
+#### `LineEndingNormalizeFast::LineEndingNormalizeFast`（方法）
+
+```cpp
+LineEndingNormalizeFast()
+```
+
+静态类，禁止实例化。
+
+#### `LineEndingNormalizeFast::Counts`（类型）
+
+```cpp
+struct Counts {
+```
+
+统计三类行尾出现次数。
+
+#### `LineEndingNormalizeFast::Counts::CrLf`（字段）
+
+```cpp
+SizeType CrLf
+```
+
+CRLF 双字节行尾个数。
+
+#### `LineEndingNormalizeFast::Counts::Lf`（字段）
+
+```cpp
+SizeType Lf
+```
+
+独立的 LF（非 CRLF）个数。
+
+#### `LineEndingNormalizeFast::Counts::Cr`（字段）
+
+```cpp
+SizeType Cr
+```
+
+独立的 CR（非 CRLF）个数。
+
+#### `LineEndingNormalizeFast::Counts::Total`（方法）
+
+```cpp
+SizeType Total() const noexcept
+```
+
+总行数（行尾总数）。
+
+- 返回：CrLf + Lf + Cr。
+#### `LineEndingNormalizeFast::Count`（方法）
+
+```cpp
+static Counts Count(StringView text) noexcept
+```
+
+统计文本中的行尾类别。
+
+- 参数 `text`：输入文本。
+- 返回：分类计数。
+#### `LineEndingNormalizeFast::NormalizedLength`（方法）
+
+```cpp
+static SizeType NormalizedLength(StringView text) noexcept
+```
+
+计算归一化后的精确字节数。
+
+- 参数 `text`：输入文本。
+- 返回：Normalize 返回的字符串长度。
+#### `LineEndingNormalizeFast::IsNormalized`（方法）
+
+```cpp
+static bool IsNormalized(StringView text) noexcept
+```
+
+判断文本是否已全部使用 LF（不含 CR 字节）。
+
+- 参数 `text`：输入文本。
+- 返回：无 CR 返回 true。
+#### `LineEndingNormalizeFast::NormalizeInto`（方法）
+
+```cpp
+static void NormalizeInto(StringView text, String& output)
+```
+
+归一化并追加到目标字符串（精确预留一次）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：追加目标。
+#### `LineEndingNormalizeFast::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView text)
+```
+
+归一化文本为 LF 行尾。
+
+- 参数 `text`：输入文本。
+- 返回：归一化结果。
+#### `LineEndingNormalizeFast::NormalizeInPlace`（方法）
+
+```cpp
+static SizeType NormalizeInPlace(char* data, SizeType length) noexcept
+```
+
+原地归一化可变缓冲区，返回新的有效长度（≤ 原长度）。
+
+- 参数 `data`：可写字符缓冲区。
+- 参数 `length`：原始有效长度。
+- 返回：归一化后的有效长度；data 为空时返回 0。
 ## ASL/Text/LineIndex.h
 
 #### `LineIndex`（类型）
