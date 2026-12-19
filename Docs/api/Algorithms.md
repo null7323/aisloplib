@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 178 |
-| 类型 / 别名 | 249 |
-| 方法 / 函数 | 1064 |
+| 头文件 | 179 |
+| 类型 / 别名 | 250 |
+| 方法 / 函数 | 1067 |
 | 字段 | 204 |
 | 枚举值 | 19 |
-| 符号总数 | 1536 |
-| 已文档化 | 1536 |
+| 符号总数 | 1540 |
+| 已文档化 | 1540 |
 
 ## 头文件
 
@@ -125,6 +125,7 @@
 - `ASL/Algorithms/SuffixTree.h`
 - `ASL/Algorithms/TernarySearchTree.h`
 - `ASL/Algorithms/TimSortLite.h`
+- `ASL/Algorithms/TopKFast.h`
 - `ASL/Algorithms/TopKHeap.h`
 - `ASL/Algorithms/TravelingSalesman.h`
 - `ASL/Algorithms/TreapMap.h`
@@ -10754,6 +10755,56 @@ Int32 DistinctSubstrings() const
 统计文本中不同子串的个数（不含空串）。
 
 - 返回：不同子串数。
+## ASL/Algorithms/TopKFast.h
+
+#### `TopKFast`（类型）
+
+```cpp
+class TopKFast final {
+```
+
+从数组中选择最大的 or 最小的 k 个元素。
+
+#### `TopKFast::TopKFast`（方法）
+
+```cpp
+TopKFast()
+```
+
+静态类，禁止实例化。
+
+#### `TopKFast::Largest`（方法）
+
+```cpp
+static SizeType Largest(const T* data, SizeType count, SizeType k, T* output, TComparison comparison)
+```
+
+选出最大的 k 个元素并按降序写入输出。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `k`：需要选出的个数；0 返回 0，大于 count 按 count 处理。
+- 参数 `output`：输出缓冲，容量至少 min(k, count)。
+- 参数 `comparison`：升序比较器。
+- 类型参数 `T`：元素类型，须可拷贝赋值。
+- 类型参数 `TComparison`：升序比较器（a 小于 b 返回 true）。
+- 返回：实际写出元素个数。
+#### `TopKFast::Smallest`（方法）
+
+```cpp
+static SizeType Smallest(const T* data, SizeType count, SizeType k, T* output, TComparison comparison)
+```
+
+选出最小的 k 个元素并按升序写入输出。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `k`：需要选出的个数；0 返回 0，大于 count 按 count 处理。
+- 参数 `output`：输出缓冲，容量至少 min(k, count)。
+- 参数 `comparison`：升序比较器。
+- 类型参数 `T`：元素类型，须可拷贝赋值。
+- 类型参数 `TComparison`：升序比较器（a 小于 b 返回 true）。
+- 返回：实际写出元素个数。
 ## ASL/Algorithms/TopKHeap.h
 
 #### `TopKHeap`（类型）

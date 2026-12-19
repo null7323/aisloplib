@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### Top-K 堆筛选快速路径
+- 新增 ASL/Algorithms/TopKFast.h：容量 k 的堆筛选 O(n log k)、Largest 降序与 Smallest 升序输出；与 std::sort 切片随机对拍（Round846，16981 checks）。
+
 ### 字节直方图快速路径
 - 新增 ASL/Algorithms/HistogramFast.h：256 项单遍计数、前缀累计、众数/区间计数/不同值数/香农熵；与朴素计数全字节对拍（Round845，约 11000 checks）。
 

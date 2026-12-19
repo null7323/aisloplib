@@ -1466,3 +1466,6 @@
 
 // ---- 第 845 批：字节直方图快速路径 ----
 #include "Algorithms/HistogramFast.h"
+
+// ---- 第 846 批：Top-K 堆筛选快速路径 ----
+#include "Algorithms/TopKFast.h"
