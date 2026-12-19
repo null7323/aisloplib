@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### WebAssembly 段布局解析
+- 新增 ASL/Emulation/Wasm/WasmSectionParser.h：8 字节头校验、LEB128 负载长度、段目录/偏移/长度、重复与顺序规则（data-count 豁免）。
+
 ### CHIP-8 指令反汇编
 - 新增 ASL/Emulation/Chip8Disassembler.h：35 条标准指令解码、DW 未知回退、带地址格式化、内存读取与区间反汇编。
 

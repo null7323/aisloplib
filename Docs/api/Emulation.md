@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 33 |
-| 类型 / 别名 | 98 |
-| 方法 / 函数 | 439 |
-| 字段 | 282 |
+| 头文件 | 34 |
+| 类型 / 别名 | 101 |
+| 方法 / 函数 | 444 |
+| 字段 | 290 |
 | 枚举值 | 229 |
-| 符号总数 | 1048 |
-| 已文档化 | 1048 |
+| 符号总数 | 1064 |
+| 已文档化 | 1064 |
 
 ## 头文件
 
@@ -46,6 +46,7 @@
 - `ASL/Emulation/Wasm/WasmInterpreter.h`
 - `ASL/Emulation/Wasm/WasmModule.h`
 - `ASL/Emulation/Wasm/WasmMvpInterpreter.h`
+- `ASL/Emulation/Wasm/WasmSectionParser.h`
 - `ASL/Emulation/Wasm/WasmValidator.h`
 
 ## ASL/Emulation/Chip8.h
@@ -9043,6 +9044,153 @@ const WasmModuleImage& Module() const noexcept
 只读模块镜像。
 
 - 返回：模块引用。
+## ASL/Emulation/Wasm/WasmSectionParser.h
+
+#### `WasmSectionInfo`（类型）
+
+```cpp
+struct WasmSectionInfo final {
+```
+
+单个 WebAssembly 段的布局信息。
+
+#### `WasmSectionInfo::Id`（字段）
+
+```cpp
+UInt8 Id
+```
+
+段 id（0 custom，1 type，2 import，3 function，4 table，5 memory，6 global，7 export，8 start，9 element，10 code，11 data，12 data-count）。
+
+#### `WasmSectionInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+段名称。
+
+#### `WasmSectionInfo::PayloadOffset`（字段）
+
+```cpp
+SizeType PayloadOffset
+```
+
+负载起始字节偏移。
+
+#### `WasmSectionInfo::PayloadLength`（字段）
+
+```cpp
+SizeType PayloadLength
+```
+
+负载字节长度。
+
+#### `WasmModuleLayout`（类型）
+
+```cpp
+struct WasmModuleLayout final {
+```
+
+WebAssembly 模块段布局。
+
+#### `WasmModuleLayout::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `WasmModuleLayout::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+模块版本号（固定为 1）。
+
+#### `WasmModuleLayout::TotalBytes`（字段）
+
+```cpp
+SizeType TotalBytes
+```
+
+模块总字节数。
+
+#### `WasmModuleLayout::Sections`（字段）
+
+```cpp
+Collections::List<WasmSectionInfo> Sections
+```
+
+按出现顺序排列的段信息。
+
+#### `WasmSectionParser`（类型）
+
+```cpp
+class WasmSectionParser final {
+```
+
+WebAssembly 段布局解析器。
+
+#### `WasmSectionParser::SectionName`（方法）
+
+```cpp
+static String SectionName(UInt8 id)
+```
+
+取段 id 对应的标准名称。
+
+- 参数 `id`：段 id。
+- 返回：段名；未知 id 返回 "unknown"。
+#### `WasmSectionParser::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* bytes, SizeType size, WasmModuleLayout& output, String* error = nullptr)
+```
+
+解析字节缓冲区中的 WebAssembly 段布局。
+
+- 参数 `bytes`：字节起始地址。
+- 参数 `size`：字节数。
+- 参数 `output`：输出：布局；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `WasmSectionParser::Parse`（方法）
+
+```cpp
+static bool Parse(const String& bytes, WasmModuleLayout& output, String* error = nullptr)
+```
+
+解析 String 缓冲区中的 WebAssembly 字节。
+
+- 参数 `bytes`：原始字节文本。
+- 参数 `output`：输出：布局；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `WasmSectionParser::Find`（方法）
+
+```cpp
+static const WasmSectionInfo* Find(const WasmModuleLayout& layout, UInt8 id) noexcept
+```
+
+按 id 查找首个匹配段。
+
+- 参数 `layout`：模块布局。
+- 参数 `id`：段 id。
+- 返回：命中段指针；未找到返回 nullptr。
+#### `WasmSectionParser::Count`（方法）
+
+```cpp
+static SizeType Count(const WasmModuleLayout& layout, UInt8 id) noexcept
+```
+
+统计指定 id 的段数量（custom 段可能多个）。
+
+- 参数 `layout`：模块布局。
+- 参数 `id`：段 id。
+- 返回：段数量。
 ## ASL/Emulation/Wasm/WasmValidator.h
 
 #### `WasmOpKind`（类型）

@@ -1,5 +1,5 @@
 {
-  "headers": 1648,
+  "headers": 1649,
   "modules": [
     {
       "module": "ASL.h",
@@ -203,12 +203,12 @@
     },
     {
       "module": "Emulation",
-      "headers": 33,
-      "types": 98,
-      "methods": 439,
-      "fields": 282,
-      "symbols": 1048,
-      "documented": 1048,
+      "headers": 34,
+      "types": 101,
+      "methods": 444,
+      "fields": 290,
+      "symbols": 1064,
+      "documented": 1064,
       "undocumented": 0
     },
     {

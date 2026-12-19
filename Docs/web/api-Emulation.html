@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--emulation">ASL API 参考 · Emulation</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>33</td></tr>
-<tr><td>类型 / 别名</td><td>98</td></tr>
-<tr><td>方法 / 函数</td><td>439</td></tr>
-<tr><td>字段</td><td>282</td></tr>
+<tr><td>头文件</td><td>34</td></tr>
+<tr><td>类型 / 别名</td><td>101</td></tr>
+<tr><td>方法 / 函数</td><td>444</td></tr>
+<tr><td>字段</td><td>290</td></tr>
 <tr><td>枚举值</td><td>229</td></tr>
-<tr><td>符号总数</td><td>1048</td></tr>
-<tr><td>已文档化</td><td>1048</td></tr>
+<tr><td>符号总数</td><td>1064</td></tr>
+<tr><td>已文档化</td><td>1064</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Emulation/Chip8.h</code></li><li><code>ASL/Emulation/Chip8Disassembler.h</code></li><li><code>ASL/Emulation/Emulation.h</code></li><li><code>ASL/Emulation/ProcessScheduler.h</code></li><li><code>ASL/Emulation/Cisc/Eflags.h</code></li><li><code>ASL/Emulation/Cisc/MicrocodeRom.h</code></li><li><code>ASL/Emulation/Cisc/Scoreboard.h</code></li><li><code>ASL/Emulation/Cisc/X86Decoder.h</code></li><li><code>ASL/Emulation/Risc/DependencyScheduler.h</code></li><li><code>ASL/Emulation/Risc/MipsDecoder.h</code></li><li><code>ASL/Emulation/Risc/RvcDecoder.h</code></li><li><code>ASL/Emulation/Risc/ThumbDecoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Assembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32CodeBuilder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ControlFlow.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Cpu.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Debugger.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Disassembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Dominance.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfLoader.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfWriter.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Encoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ExprCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Host.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Linker.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Memory.h</code></li><li><code>ASL/Emulation/RiscV/Rv32MiniCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32PeepholeOptimizer.h</code></li><li><code>ASL/Emulation/Wasm/Leb128.h</code></li><li><code>ASL/Emulation/Wasm/WasmInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmModule.h</code></li><li><code>ASL/Emulation/Wasm/WasmMvpInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmValidator.h</code></li></ul>
+<ul><li><code>ASL/Emulation/Chip8.h</code></li><li><code>ASL/Emulation/Chip8Disassembler.h</code></li><li><code>ASL/Emulation/Emulation.h</code></li><li><code>ASL/Emulation/ProcessScheduler.h</code></li><li><code>ASL/Emulation/Cisc/Eflags.h</code></li><li><code>ASL/Emulation/Cisc/MicrocodeRom.h</code></li><li><code>ASL/Emulation/Cisc/Scoreboard.h</code></li><li><code>ASL/Emulation/Cisc/X86Decoder.h</code></li><li><code>ASL/Emulation/Risc/DependencyScheduler.h</code></li><li><code>ASL/Emulation/Risc/MipsDecoder.h</code></li><li><code>ASL/Emulation/Risc/RvcDecoder.h</code></li><li><code>ASL/Emulation/Risc/ThumbDecoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Assembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32CodeBuilder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ControlFlow.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Cpu.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Debugger.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Disassembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Dominance.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfLoader.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfWriter.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Encoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ExprCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Host.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Linker.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Memory.h</code></li><li><code>ASL/Emulation/RiscV/Rv32MiniCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32PeepholeOptimizer.h</code></li><li><code>ASL/Emulation/Wasm/Leb128.h</code></li><li><code>ASL/Emulation/Wasm/WasmInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmModule.h</code></li><li><code>ASL/Emulation/Wasm/WasmMvpInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmSectionParser.h</code></li><li><code>ASL/Emulation/Wasm/WasmValidator.h</code></li></ul>
 <h2 id="asl-emulation-chip8h">ASL/Emulation/Chip8.h</h2>
 <h4 id="chip8类型"><code>Chip8</code>（类型）</h4>
 <pre><code class="language-cpp">class Chip8 final {</code></pre>
@@ -3528,6 +3528,60 @@
 <pre><code class="language-cpp">const WasmModuleImage&amp; Module() const noexcept</code></pre>
 <p>只读模块镜像。</p>
 <ul><li>返回：模块引用。</li></ul>
+<h2 id="asl-emulation-wasm-wasmsectionparserh">ASL/Emulation/Wasm/WasmSectionParser.h</h2>
+<h4 id="wasmsectioninfo类型"><code>WasmSectionInfo</code>（类型）</h4>
+<pre><code class="language-cpp">struct WasmSectionInfo final {</code></pre>
+<p>单个 WebAssembly 段的布局信息。</p>
+<h4 id="wasmsectioninfoid字段"><code>WasmSectionInfo::Id</code>（字段）</h4>
+<pre><code class="language-cpp">UInt8 Id</code></pre>
+<p>段 id（0 custom，1 type，2 import，3 function，4 table，5 memory，6 global，7 export，8 start，9 element，10 code，11 data，12 data-count）。</p>
+<h4 id="wasmsectioninfoname字段"><code>WasmSectionInfo::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>段名称。</p>
+<h4 id="wasmsectioninfopayloadoffset字段"><code>WasmSectionInfo::PayloadOffset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType PayloadOffset</code></pre>
+<p>负载起始字节偏移。</p>
+<h4 id="wasmsectioninfopayloadlength字段"><code>WasmSectionInfo::PayloadLength</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType PayloadLength</code></pre>
+<p>负载字节长度。</p>
+<h4 id="wasmmodulelayout类型"><code>WasmModuleLayout</code>（类型）</h4>
+<pre><code class="language-cpp">struct WasmModuleLayout final {</code></pre>
+<p>WebAssembly 模块段布局。</p>
+<h4 id="wasmmodulelayoutvalid字段"><code>WasmModuleLayout::Valid</code>（字段）</h4>
+<pre><code class="language-cpp">bool Valid = false</code></pre>
+<p>解析是否成功。</p>
+<h4 id="wasmmodulelayoutversion字段"><code>WasmModuleLayout::Version</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Version</code></pre>
+<p>模块版本号（固定为 1）。</p>
+<h4 id="wasmmodulelayouttotalbytes字段"><code>WasmModuleLayout::TotalBytes</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType TotalBytes</code></pre>
+<p>模块总字节数。</p>
+<h4 id="wasmmodulelayoutsections字段"><code>WasmModuleLayout::Sections</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;WasmSectionInfo&gt; Sections</code></pre>
+<p>按出现顺序排列的段信息。</p>
+<h4 id="wasmsectionparser类型"><code>WasmSectionParser</code>（类型）</h4>
+<pre><code class="language-cpp">class WasmSectionParser final {</code></pre>
+<p>WebAssembly 段布局解析器。</p>
+<h4 id="wasmsectionparsersectionname方法"><code>WasmSectionParser::SectionName</code>（方法）</h4>
+<pre><code class="language-cpp">static String SectionName(UInt8 id)</code></pre>
+<p>取段 id 对应的标准名称。</p>
+<ul><li>参数 <code>id</code>：段 id。</li><li>返回：段名；未知 id 返回 "unknown"。</li></ul>
+<h4 id="wasmsectionparserparse方法"><code>WasmSectionParser::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(const UInt8* bytes, SizeType size, WasmModuleLayout&amp; output, String* error = nullptr)</code></pre>
+<p>解析字节缓冲区中的 WebAssembly 段布局。</p>
+<ul><li>参数 <code>bytes</code>：字节起始地址。</li><li>参数 <code>size</code>：字节数。</li><li>参数 <code>output</code>：输出：布局；失败时保持不变。</li><li>参数 <code>error</code>：可选错误消息输出。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="wasmsectionparserparse方法"><code>WasmSectionParser::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(const String&amp; bytes, WasmModuleLayout&amp; output, String* error = nullptr)</code></pre>
+<p>解析 String 缓冲区中的 WebAssembly 字节。</p>
+<ul><li>参数 <code>bytes</code>：原始字节文本。</li><li>参数 <code>output</code>：输出：布局；失败时保持不变。</li><li>参数 <code>error</code>：可选错误消息输出。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="wasmsectionparserfind方法"><code>WasmSectionParser::Find</code>（方法）</h4>
+<pre><code class="language-cpp">static const WasmSectionInfo* Find(const WasmModuleLayout&amp; layout, UInt8 id) noexcept</code></pre>
+<p>按 id 查找首个匹配段。</p>
+<ul><li>参数 <code>layout</code>：模块布局。</li><li>参数 <code>id</code>：段 id。</li><li>返回：命中段指针；未找到返回 nullptr。</li></ul>
+<h4 id="wasmsectionparsercount方法"><code>WasmSectionParser::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Count(const WasmModuleLayout&amp; layout, UInt8 id) noexcept</code></pre>
+<p>统计指定 id 的段数量（custom 段可能多个）。</p>
+<ul><li>参数 <code>layout</code>：模块布局。</li><li>参数 <code>id</code>：段 id。</li><li>返回：段数量。</li></ul>
 <h2 id="asl-emulation-wasm-wasmvalidatorh">ASL/Emulation/Wasm/WasmValidator.h</h2>
 <h4 id="wasmopkind类型"><code>WasmOpKind</code>（类型）</h4>
 <pre><code class="language-cpp">enum class WasmOpKind : Int32 {</code></pre>

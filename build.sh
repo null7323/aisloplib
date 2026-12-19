@@ -1376,6 +1376,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/MarkdownDocEmitter.h"
         # 第 797 批（CHIP-8 指令反汇编）
         "ASL/Emulation/Chip8Disassembler.h"
+        # 第 798 批（WebAssembly 段布局解析）
+        "ASL/Emulation/Wasm/WasmSectionParser.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
