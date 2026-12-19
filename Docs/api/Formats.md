@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 178 |
-| 类型 / 别名 | 577 |
-| 方法 / 函数 | 1070 |
-| 字段 | 1414 |
+| 头文件 | 181 |
+| 类型 / 别名 | 586 |
+| 方法 / 函数 | 1076 |
+| 字段 | 1452 |
 | 枚举值 | 255 |
-| 符号总数 | 3316 |
-| 已文档化 | 3316 |
+| 符号总数 | 3369 |
+| 已文档化 | 3369 |
 
 ## 头文件
 
@@ -45,6 +45,8 @@
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/DesktopEntry.h`
+- `ASL/Formats/Dhcpv4Message.h`
+- `ASL/Formats/DiameterMessage.h`
 - `ASL/Formats/DnsMessage.h`
 - `ASL/Formats/DnsZone.h`
 - `ASL/Formats/Ebml.h`
@@ -161,6 +163,7 @@
 - `ASL/Formats/Syslog.h`
 - `ASL/Formats/SystemdUnit.h`
 - `ASL/Formats/Tar.h`
+- `ASL/Formats/TftpMessage.h`
 - `ASL/Formats/TgaImage.h`
 - `ASL/Formats/ThriftBinary.h`
 - `ASL/Formats/Toml.h`
@@ -5060,6 +5063,314 @@ static String Write(const DesktopEntryDocument& document)
 
 - 参数 `document`：Desktop Entry 文档。
 - 返回：Desktop Entry 文本；缺少分组或必填键时返回空串。
+## ASL/Formats/Dhcpv4Message.h
+
+#### `DhcpOption`（类型）
+
+```cpp
+struct DhcpOption {
+```
+
+DHCP 选项。
+
+#### `DhcpOption::Code`（字段）
+
+```cpp
+UInt8 Code
+```
+
+选项码（53=消息类型，12=主机名，50=请求 IP，54=服务器标识）。
+
+#### `DhcpOption::Data`（字段）
+
+```cpp
+String Data
+```
+
+选项数据字节。
+
+#### `DhcpDocument`（类型）
+
+```cpp
+struct DhcpDocument {
+```
+
+DHCPv4 报文。
+
+#### `DhcpDocument::Op`（字段）
+
+```cpp
+UInt8 Op = 1
+```
+
+操作（1=BOOTREQUEST，2=BOOTREPLY）。
+
+#### `DhcpDocument::HardwareType`（字段）
+
+```cpp
+UInt8 HardwareType = 1
+```
+
+硬件类型（1=Ethernet）。
+
+#### `DhcpDocument::HardwareLength`（字段）
+
+```cpp
+UInt8 HardwareLength = 6
+```
+
+硬件地址长度（6）。
+
+#### `DhcpDocument::Hops`（字段）
+
+```cpp
+UInt8 Hops
+```
+
+跳数。
+
+#### `DhcpDocument::TransactionId`（字段）
+
+```cpp
+UInt32 TransactionId
+```
+
+事务标识。
+
+#### `DhcpDocument::Seconds`（字段）
+
+```cpp
+UInt16 Seconds
+```
+
+秒数。
+
+#### `DhcpDocument::Flags`（字段）
+
+```cpp
+UInt16 Flags
+```
+
+标志位。
+
+#### `DhcpDocument::ClientAddress`（字段）
+
+```cpp
+String ClientAddress
+```
+
+客户端地址（点分十进制，可空）。
+
+#### `DhcpDocument::YourAddress`（字段）
+
+```cpp
+String YourAddress
+```
+
+分配地址（点分十进制，可空）。
+
+#### `DhcpDocument::ServerAddress`（字段）
+
+```cpp
+String ServerAddress
+```
+
+服务器地址（点分十进制，可空）。
+
+#### `DhcpDocument::GatewayAddress`（字段）
+
+```cpp
+String GatewayAddress
+```
+
+网关地址（点分十进制，可空）。
+
+#### `DhcpDocument::ClientHardware`（字段）
+
+```cpp
+String ClientHardware
+```
+
+客户端硬件地址（6 字节）。
+
+#### `DhcpDocument::ServerName`（字段）
+
+```cpp
+String ServerName
+```
+
+服务器主机名（sname 原始文本）。
+
+#### `DhcpDocument::BootFile`（字段）
+
+```cpp
+String BootFile
+```
+
+启动文件名（file 原始文本）。
+
+#### `DhcpDocument::Options`（字段）
+
+```cpp
+Collections::List<DhcpOption> Options
+```
+
+选项列表。
+
+#### `Dhcpv4Message`（类型）
+
+```cpp
+class Dhcpv4Message final {
+```
+
+DHCPv4 编解码器。
+
+#### `Dhcpv4Message::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, DhcpDocument& output, String* error = nullptr)
+```
+
+解析 DHCPv4 报文；失败时不修改 output。
+
+#### `Dhcpv4Message::Write`（方法）
+
+```cpp
+static String Write(const DhcpDocument& packet)
+```
+
+写出 DHCPv4 报文；非法报文返回空串。
+
+## ASL/Formats/DiameterMessage.h
+
+#### `DiameterAvp`（类型）
+
+```cpp
+struct DiameterAvp {
+```
+
+Diameter AVP 属性。
+
+#### `DiameterAvp::Code`（字段）
+
+```cpp
+UInt32 Code
+```
+
+AVP 代码。
+
+#### `DiameterAvp::Flags`（字段）
+
+```cpp
+UInt8 Flags
+```
+
+AVP 标志（0x40=M，0x80=V，0x20=P）。
+
+#### `DiameterAvp::VendorId`（字段）
+
+```cpp
+UInt32 VendorId
+```
+
+厂商标识（仅 V 标志位置位时有效）。
+
+#### `DiameterAvp::Data`（字段）
+
+```cpp
+String Data
+```
+
+AVP 原始数据（不含头部与填充）。
+
+#### `DiameterDocument`（类型）
+
+```cpp
+struct DiameterDocument {
+```
+
+Diameter 消息。
+
+#### `DiameterDocument::Version`（字段）
+
+```cpp
+UInt8 Version = 1
+```
+
+协议版本（固定为 1）。
+
+#### `DiameterDocument::Flags`（字段）
+
+```cpp
+UInt8 Flags = 0x80
+```
+
+消息标志（0x80=请求，0x40=错误，0x20=可重传）。
+
+#### `DiameterDocument::CommandCode`（字段）
+
+```cpp
+UInt32 CommandCode
+```
+
+命令代码。
+
+#### `DiameterDocument::ApplicationId`（字段）
+
+```cpp
+UInt32 ApplicationId
+```
+
+应用标识。
+
+#### `DiameterDocument::HopByHopId`（字段）
+
+```cpp
+UInt32 HopByHopId
+```
+
+逐跳标识。
+
+#### `DiameterDocument::EndToEndId`（字段）
+
+```cpp
+UInt32 EndToEndId
+```
+
+端到端标识。
+
+#### `DiameterDocument::Avps`（字段）
+
+```cpp
+Collections::List<DiameterAvp> Avps
+```
+
+AVP 列表。
+
+#### `DiameterMessage`（类型）
+
+```cpp
+class DiameterMessage final {
+```
+
+Diameter 编解码器。
+
+#### `DiameterMessage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, DiameterDocument& output, String* error = nullptr)
+```
+
+解析 Diameter 消息；失败时不修改 output。
+
+#### `DiameterMessage::Write`（方法）
+
+```cpp
+static String Write(const DiameterDocument& message)
+```
+
+写出 Diameter 消息；非法消息返回空串。
+
 ## ASL/Formats/DnsMessage.h
 
 #### `DnsWireQuestion`（类型）
@@ -23696,6 +24007,128 @@ bool ExtractToDirectory(const String& destination)
 
 - 参数 `destination`：目标对象或目标缓冲区。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/TftpMessage.h
+
+#### `TftpOption`（类型）
+
+```cpp
+struct TftpOption {
+```
+
+TFTP 选项键值对。
+
+#### `TftpOption::Name`（字段）
+
+```cpp
+String Name
+```
+
+选项名（如 blksize、tsize）。
+
+#### `TftpOption::Value`（字段）
+
+```cpp
+String Value
+```
+
+选项值文本。
+
+#### `TftpDocument`（类型）
+
+```cpp
+struct TftpDocument {
+```
+
+TFTP 报文。
+
+#### `TftpDocument::Opcode`（字段）
+
+```cpp
+UInt16 Opcode = 1
+```
+
+操作码（1=RRQ，2=WRQ，3=DATA，4=ACK，5=ERROR）。
+
+#### `TftpDocument::Filename`（字段）
+
+```cpp
+String Filename
+```
+
+请求文件名（RRQ/WRQ）。
+
+#### `TftpDocument::Mode`（字段）
+
+```cpp
+String Mode
+```
+
+传输模式（netascii/octet/mail）。
+
+#### `TftpDocument::Options`（字段）
+
+```cpp
+Collections::List<TftpOption> Options
+```
+
+选项列表（RRQ/WRQ）。
+
+#### `TftpDocument::Block`（字段）
+
+```cpp
+UInt16 Block
+```
+
+数据块号（DATA/ACK）。
+
+#### `TftpDocument::Data`（字段）
+
+```cpp
+String Data
+```
+
+数据块负载（DATA，最多 512 字节）。
+
+#### `TftpDocument::ErrorCode`（字段）
+
+```cpp
+UInt16 ErrorCode
+```
+
+错误码（ERROR）。
+
+#### `TftpDocument::ErrorMessage`（字段）
+
+```cpp
+String ErrorMessage
+```
+
+错误消息（ERROR）。
+
+#### `TftpMessage`（类型）
+
+```cpp
+class TftpMessage final {
+```
+
+TFTP 报文编解码器。
+
+#### `TftpMessage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, TftpDocument& output, String* error = nullptr)
+```
+
+解析 TFTP 报文；失败时不修改 output。
+
+#### `TftpMessage::Write`（方法）
+
+```cpp
+static String Write(const TftpDocument& packet)
+```
+
+写出 TFTP 报文；非法报文返回空串。
+
 ## ASL/Formats/TgaImage.h
 
 #### `TgaHeader`（类型）

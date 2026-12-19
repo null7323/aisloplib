@@ -96,6 +96,9 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-18">2026-12-18</h2>
+<h3 id="tftp-报文">TFTP 报文</h3>
+<ul><li>新增 ASL/Formats/TftpMessage.h：RRQ/WRQ 文件与模式、选项键值、DATA/ACK/ERROR 与写出往返；</li></ul>
+<p>截断/非法模式/空选项错误报错且不修改输出（Round754，18 checks）。</p>
 <h3 id="arp-报文">ARP 报文</h3>
 <ul><li>新增 ASL/Formats/ArpPacket.h：28 字节封装、硬件/协议地址、IPv4 文本转换与写出往返；</li></ul>
 <p>格式/截断/地址非法错误报错且不修改输出（Round753，14 checks）。</p>

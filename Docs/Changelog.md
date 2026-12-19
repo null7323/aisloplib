@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### TFTP 报文
+- 新增 ASL/Formats/TftpMessage.h：RRQ/WRQ 文件与模式、选项键值、DATA/ACK/ERROR 与写出往返；
+  截断/非法模式/空选项错误报错且不修改输出（Round754，18 checks）。
+
 ### ARP 报文
 - 新增 ASL/Formats/ArpPacket.h：28 字节封装、硬件/协议地址、IPv4 文本转换与写出往返；
   格式/截断/地址非法错误报错且不修改输出（Round753，14 checks）。
