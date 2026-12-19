@@ -26,8 +26,7 @@ namespace ASL::Text
         /// <summary>静态类，禁止实例化。</summary>
         NumberParseFast() = delete;
 
-        /// <summary>返回 256 项十进制数字值表（非数字为 0xFF）。</summary>
-        /// <returns>只读表指针。</returns>
+    private:
         [[nodiscard]] static StringView SkipLeadingSpace(StringView text) noexcept
         {
             SizeType i = 0;
@@ -40,6 +39,9 @@ namespace ASL::Text
             return text.SubView(i);
         }
 
+    public:
+        /// <summary>返回 256 项十进制数字值表（非数字为 0xFF）。</summary>
+        /// <returns>只读表指针。</returns>
         [[nodiscard]] static const UInt8* DecimalDigitTable() noexcept
         {
             struct Table
