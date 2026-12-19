@@ -1462,6 +1462,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/HistogramFast.h"
         # 第 846 批（Top-K 堆筛选快速路径）
         "ASL/Algorithms/TopKFast.h"
+        # 第 847 批（LZSS 滑动窗口压缩）
+        "ASL/Compression/LzssFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

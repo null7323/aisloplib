@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### LZSS 滑动窗口压缩
+- 新增 ASL/Compression/LzssFast.h：4 KB 窗口、3 字节哈希索引、3..18 字节匹配与字节对齐令牌；随机/重复往返与损坏令牌拒绝（Round847，约 250 checks）。
+
 ### Top-K 堆筛选快速路径
 - 新增 ASL/Algorithms/TopKFast.h：容量 k 的堆筛选 O(n log k)、Largest 降序与 Smallest 升序输出；与 std::sort 切片随机对拍（Round846，16981 checks）。
 

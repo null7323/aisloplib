@@ -1469,3 +1469,6 @@
 
 // ---- 第 846 批：Top-K 堆筛选快速路径 ----
 #include "Algorithms/TopKFast.h"
+
+// ---- 第 847 批：LZSS 滑动窗口压缩 ----
+#include "Compression/LzssFast.h"

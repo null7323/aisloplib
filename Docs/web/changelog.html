@@ -97,6 +97,8 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-20">2026-12-20</h2>
+<h3 id="lzss-滑动窗口压缩">LZSS 滑动窗口压缩</h3>
+<ul><li>新增 ASL/Compression/LzssFast.h：4 KB 窗口、3 字节哈希索引、3..18 字节匹配与字节对齐令牌；随机/重复往返与损坏令牌拒绝（Round847，约 250 checks）。</li></ul>
 <h3 id="top-k-堆筛选快速路径">Top-K 堆筛选快速路径</h3>
 <ul><li>新增 ASL/Algorithms/TopKFast.h：容量 k 的堆筛选 O(n log k)、Largest 降序与 Smallest 升序输出；与 std::sort 切片随机对拍（Round846，16981 checks）。</li></ul>
 <h3 id="字节直方图快速路径">字节直方图快速路径</h3>

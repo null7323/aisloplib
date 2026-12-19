@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 54 |
-| 方法 / 函数 | 253 |
-| 字段 | 53 |
+| 头文件 | 29 |
+| 类型 / 别名 | 56 |
+| 方法 / 函数 | 261 |
+| 字段 | 56 |
 | 枚举值 | 10 |
-| 符号总数 | 370 |
-| 已文档化 | 370 |
+| 符号总数 | 383 |
+| 已文档化 | 383 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Compression/Deflate.h`
 - `ASL/Compression/DeflateStream.h`
 - `ASL/Compression/DeltaEncoding.h`
+- `ASL/Compression/DeltaVarintFast.h`
 - `ASL/Compression/EliasFano.h`
 - `ASL/Compression/GZip.h`
 - `ASL/Compression/GZipStreamDecoder.h`
@@ -31,6 +32,7 @@
 - `ASL/Compression/Lzf.h`
 - `ASL/Compression/LzfFast.h`
 - `ASL/Compression/Lzss.h`
+- `ASL/Compression/LzssFast.h`
 - `ASL/Compression/LzwCompression.h`
 - `ASL/Compression/PackBitsFast.h`
 - `ASL/Compression/RangeCoder.h`
@@ -1419,6 +1421,58 @@ UInt64 TotalOutput() const noexcept
 累计交付给调用方的字节数。
 
 - 返回：输出总量。
+## ASL/Compression/DeltaVarintFast.h
+
+#### `DeltaVarintFast`（类型）
+
+```cpp
+class DeltaVarintFast final {
+```
+
+有符号整数序列的增量 ZigZag varint 编码器。
+
+#### `DeltaVarintFast::DeltaVarintFast`（方法）
+
+```cpp
+DeltaVarintFast()
+```
+
+静态类，禁止实例化。
+
+#### `DeltaVarintFast::Encode`（方法）
+
+```cpp
+static String Encode(const Int64* values, SizeType count)
+```
+
+把整数数组编码为增量 varint 字节串。
+
+- 参数 `values`：有符号整数序列。
+- 参数 `count`：元素个数。
+- 返回：编码字节串；空序列返回空串。
+#### `DeltaVarintFast::Append`（方法）
+
+```cpp
+static void Append(Int64& previous, bool first, Int64 value, String& output)
+```
+
+单值追加到已有编码流（首值需由调用方单独调用并维护前值）。
+
+- 参数 `previous`：前一个绝对值，首值传 0 且 为 true。
+- 参数 `first`：是否序列首值。
+- 参数 `value`：当前绝对值。
+- 参数 `output`：追加目标。
+#### `DeltaVarintFast::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(StringView input, Collections::List<Int64>& output)
+```
+
+解码增量 varint 字节串。
+
+- 参数 `input`：编码字节。
+- 参数 `output`：成功时写入解码序列（调用前清空）；失败保持不变。
+- 返回：全部字节恰好构成合法序列返回 true；截断/溢出/尾随返回 false。
 ## ASL/Compression/GZip.h
 
 #### `GZipHeader`（类型）
@@ -2718,6 +2772,79 @@ static std::vector<UInt8> Decompress(const std::vector<LzssToken>& tokens)
 
 - 参数 `tokens`：token 列表。
 - 返回：恢复的字节序列。
+## ASL/Compression/LzssFast.h
+
+#### `LzssFast`（类型）
+
+```cpp
+class LzssFast final {
+```
+
+字节对齐令牌的 LZSS 压缩/解压器。
+
+#### `LzssFast::LzssFast`（方法）
+
+```cpp
+LzssFast()
+```
+
+静态类，禁止实例化。
+
+#### `LzssFast::WindowSize`（字段）
+
+```cpp
+static constexpr SizeType WindowSize = 4096
+```
+
+滑动窗口最大回溯距离。
+
+#### `LzssFast::MinMatch`（字段）
+
+```cpp
+static constexpr SizeType MinMatch = 3
+```
+
+最短匹配长度。
+
+#### `LzssFast::MaxMatch`（字段）
+
+```cpp
+static constexpr SizeType MaxMatch = 18
+```
+
+最长匹配长度。
+
+#### `LzssFast::Compress`（方法）
+
+```cpp
+static String Compress(StringView input)
+```
+
+压缩字节串；空输入返回空串。
+
+- 参数 `input`：原始字节。
+- 返回：压缩令牌流。
+#### `LzssFast::DecompressInto`（方法）
+
+```cpp
+static bool DecompressInto(StringView input, String& output)
+```
+
+解压令牌流到目标字符串（失败时保持目标不变）。
+
+- 参数 `input`：压缩令牌流。
+- 参数 `output`：追加目标；损坏输入返回 false 且不追加任何字节。
+- 返回：解压成功返回 true；截断、非法长度或偏移越界返回 false。
+#### `LzssFast::Decompress`（方法）
+
+```cpp
+static String Decompress(StringView input)
+```
+
+解压为独立字符串；失败返回空串。
+
+- 参数 `input`：压缩令牌流。
+- 返回：解压结果。
 ## ASL/Compression/LzwCompression.h
 
 #### `LzwCompression`（类型）
