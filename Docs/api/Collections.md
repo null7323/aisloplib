@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 114 |
-| 类型 / 别名 | 338 |
-| 方法 / 函数 | 2244 |
+| 头文件 | 115 |
+| 类型 / 别名 | 339 |
+| 方法 / 函数 | 2250 |
 | 字段 | 68 |
 | 枚举值 | 5 |
-| 符号总数 | 2655 |
-| 已文档化 | 2655 |
+| 符号总数 | 2662 |
+| 已文档化 | 2662 |
 
 ## 头文件
 
@@ -26,6 +26,7 @@
 - `ASL/Collections/BitBlitFast.h`
 - `ASL/Collections/BitMatrix.h`
 - `ASL/Collections/BitSet2D.h`
+- `ASL/Collections/BitSetIterFast.h`
 - `ASL/Collections/BitpackedVector.h`
 - `ASL/Collections/BloomFilter.h`
 - `ASL/Collections/BoundedQueue.h`
@@ -2380,6 +2381,86 @@ void SwapColumns(SizeType a, SizeType b)
 
 - 参数 `a`：第一列。
 - 参数 `b`：第二列。
+## ASL/Collections/BitSetIterFast.h
+
+#### `BitSetIterFast`（类型）
+
+```cpp
+class BitSetIterFast final {
+```
+
+UInt64 位图的置位/清零位检索工具。
+
+#### `BitSetIterFast::BitSetIterFast`（方法）
+
+```cpp
+BitSetIterFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitSetIterFast::NextSet`（方法）
+
+```cpp
+static SizeType NextSet(const UInt64* words, SizeType bitCount, SizeType start = 0) noexcept
+```
+
+查找从 start 起第一个置位位。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `start`：起始位下标。
+- 返回：首个置位下标；无命中返回 InvalidIndex。
+#### `BitSetIterFast::NextClear`（方法）
+
+```cpp
+static SizeType NextClear(const UInt64* words, SizeType bitCount, SizeType start = 0) noexcept
+```
+
+查找从 start 起第一个清零位。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `start`：起始位下标。
+- 返回：首个清零位下标；无命中返回 InvalidIndex。
+#### `BitSetIterFast::PrevSet`（方法）
+
+```cpp
+static SizeType PrevSet(const UInt64* words, SizeType bitCount, SizeType start) noexcept
+```
+
+查找不晚于 start 的最后一个置位位。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `start`：搜索起点上界（含）；超出有效位时按末位处理。
+- 返回：最后一个置位下标；无命中返回 InvalidIndex。
+#### `BitSetIterFast::CountRange`（方法）
+
+```cpp
+static SizeType CountRange(const UInt64* words, SizeType bitCount, SizeType bitBegin, SizeType bitEnd) noexcept
+```
+
+统计半开位区间 [bitBegin, bitEnd) 内的置位个数。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `bitBegin`：区间起点（含）。
+- 参数 `bitEnd`：区间终点（不含），超出 bitCount 时截断。
+- 返回：区间内置位个数。
+#### `BitSetIterFast::CollectSet`（方法）
+
+```cpp
+static SizeType CollectSet(const UInt64* words, SizeType bitCount, List<SizeType>& output, SizeType limit = 0)
+```
+
+收集置位下标到列表中。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `output`：输出列表（调用前清空）。
+- 参数 `limit`：最多收集个数；0 表示不限制。
+- 返回：实际收集个数。
 ## ASL/Collections/BloomFilter.h
 
 #### `FnvOffsetBasis`（字段）

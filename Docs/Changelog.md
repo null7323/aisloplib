@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 位图置位/清零位检索快速路径
+- 新增 ASL/Collections/BitSetIterFast.h：整字跳过 + 尾零计数定位 NextSet/NextClear/PrevSet、区间 CountRange 与限量 CollectSet；与 BitArray 逐位对拍（Round835，约 3000 checks）。
+
 ### 连续数组二叉堆快速路径
 - 新增 ASL/Collections/BinaryHeapFast.h：O(n) 原地堆化、无分配 Push/Pop、Top、IsHeap 与原地堆排序；与 std::priority_queue/std::make_heap/std::sort 对拍（Round834，约 5000 checks）。
 

@@ -1433,3 +1433,6 @@
 
 // ---- 第 834 批：连续数组二叉堆快速路径 ----
 #include "Collections/BinaryHeapFast.h"
+
+// ---- 第 835 批：位图置位/清零位检索快速路径 ----
+#include "Collections/BitSetIterFast.h"
