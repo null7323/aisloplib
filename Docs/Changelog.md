@@ -4,6 +4,14 @@
 
 ## 2026-12-20
 
+### 文档大幅优化：逐符号独立网页与目录整理
+
+- 新增 `tools/SymbolDocSite.py`：为 46 315 个公共符号（5 799 类型 / 27 959 方法 / 9 138 字段 / 别名 / 枚举值）各生成一张独立网页，覆盖详细语义、参数表、返回与约束、C++ 示例与预期结果、同作用域成员导航。
+- 新增 `Docs/web/symbols/index.html` 可筛选符号总目录（模块/类别/关键字 + Ctrl+K）与 `symbol-index.js` / `catalog.json` 检索数据；站点主导航与首页统计接入 46 315 独立网页。
+- 整理 `Docs/`：新增 `Docs/INDEX.md`（目录结构、阅读路径、逐符号约定、重建命令）；刷新 `README.md`/`Modules.md`/`build_site.py` 的计数与链接；100% 覆盖时自动隐藏空的待补文档页；修正首页卡片 URL。
+- 同步 12 个性能批次（Round 811–822）的 API 文档与站点：TrimFast、SortFast、WhitespaceSplitFast、JsonStringFast、NumberParseFast、PackBitsFast、LineEndingNormalizeFast、BinarySearchFast、CsvScanFast、BitBlitFast、VarintFast、CharClassFast。
+- 闸口：XML blocks=58172 invalid=0、占位注释 0、API 46 315 符号 100% 文档化、逐符号网页 46 315/46 315 完整；debug 606301 checks / release 606295 checks 无新增非环境失败。
+
 ### ASCII 字符类别位图与批量扫描
 - 新增 ASL/Text/CharClassFast.h：256 项 UInt16 类别位图（9 类 ASCII 属性）与 HasAll/CountWith/FindFirstWith/FindFirstWithout 批量扫描；与 CharTraits 全字节对拍（Round822，3328 checks）。
 

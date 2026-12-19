@@ -84,3 +84,7 @@ Examples/output/
 
 # Windows 保留名误建文件（重定向到 nul 时产生）
 nul
+
+# 全量测试运行留下的临时产物
+/ASL_RandomAccess_Test.bin
+/xcl_watch_test/
