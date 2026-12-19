@@ -1464,6 +1464,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/TopKFast.h"
         # 第 847 批（LZSS 滑动窗口压缩）
         "ASL/Compression/LzssFast.h"
+        # 第 848 批（增量 ZigZag varint 序列）
+        "ASL/Compression/DeltaVarintFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

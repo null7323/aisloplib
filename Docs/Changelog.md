@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### 增量 ZigZag varint 序列
+- 新增 ASL/Compression/DeltaVarintFast.h：首值+相邻差值 ZigZag LEB128 编码、增量 Append、严格解码失败保持输出；随机/极值/压缩收益对拍（Round848，约 300 checks）。
+
 ### LZSS 滑动窗口压缩
 - 新增 ASL/Compression/LzssFast.h：4 KB 窗口、3 字节哈希索引、3..18 字节匹配与字节对齐令牌；随机/重复往返与损坏令牌拒绝（Round847，约 250 checks）。
 

@@ -1472,3 +1472,6 @@
 
 // ---- 第 847 批：LZSS 滑动窗口压缩 ----
 #include "Compression/LzssFast.h"
+
+// ---- 第 848 批：增量 ZigZag varint 序列 ----
+#include "Compression/DeltaVarintFast.h"
