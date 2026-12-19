@@ -1472,6 +1472,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Compression/MtfFast.h"
         # 第 851 批（Adler-32 展开快速路径）
         "ASL/Compression/Adler32Fast.h"
+        # 第 852 批（CRC-32/CRC-32C 切片四字节表快速路径）
+        "ASL/Cryptography/Crc32Fast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

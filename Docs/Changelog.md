@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### CRC-32/CRC-32C 切片四字节表快速路径
+- 新增 ASL/Cryptography/Crc32Fast.h：IEEE/Castagnoli 4×256 切片表四字节推进、流式 Init/Update/Finalize 与字符串重载；已知向量并与 Crc::Compute 随机长度对拍（Round852，约 90 checks）。
+
 ### Adler-32 展开快速路径
 - 新增 ASL/Compression/Adler32Fast.h：16 字节展开延迟取模的 Adler-32、增量 seed 与 zlib 等价 Combine；与 Checksums::Adler32 跨 5552 块随机对拍（Round851，51 checks）。
 

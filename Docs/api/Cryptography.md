@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 40 |
-| 类型 / 别名 | 145 |
-| 方法 / 函数 | 576 |
+| 头文件 | 41 |
+| 类型 / 别名 | 146 |
+| 方法 / 函数 | 584 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 921 |
-| 已文档化 | 921 |
+| 符号总数 | 930 |
+| 已文档化 | 930 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Cryptography/ChaCha20Poly1305.h`
 - `ASL/Cryptography/ConstantTime.h`
 - `ASL/Cryptography/Crc.h`
+- `ASL/Cryptography/Crc32Fast.h`
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
 - `ASL/Cryptography/Curves.h`
@@ -2098,6 +2099,99 @@ static Parameters Crc8() noexcept
 CRC-8：poly 0x07，SMBus PEC / 1-Wire / MIFARE 等使用（与 CRC-8/ATM 同参数）。
 
 - 返回：width=8 poly=0x07 init=0x00 refin=false refout=false xorout=0x00 check=0xF4。
+## ASL/Cryptography/Crc32Fast.h
+
+#### `Crc32Fast`（类型）
+
+```cpp
+class Crc32Fast final {
+```
+
+CRC-32（IEEE）与 CRC-32C（Castagnoli）固定多项式快速实现。
+
+#### `Crc32Fast::Crc32Fast`（方法）
+
+```cpp
+Crc32Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc32Fast::Init`（方法）
+
+```cpp
+static UInt32 Init() noexcept
+```
+
+CRC-32 初始余数（0xFFFFFFFF）。
+
+- 返回：未取反的初始状态。
+#### `Crc32Fast::Finalize`（方法）
+
+```cpp
+static UInt32 Finalize(UInt32 state) noexcept
+```
+
+CRC-32 终点取反。
+
+- 参数 `state`：Update 返回的内部状态。
+- 返回：最终校验值。
+#### `Crc32Fast::UpdateIso`（方法）
+
+```cpp
+static UInt32 UpdateIso(UInt32 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 4 字节切片更新 CRC-32（IEEE 多项式 0xEDB88320）内部状态。
+
+- 参数 `state`：当前内部状态（首次传 Init()）。
+- 参数 `data`：字节起点（length 为 0 时可为空）。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc32Fast::UpdateCastagnoli`（方法）
+
+```cpp
+static UInt32 UpdateCastagnoli(UInt32 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 4 字节切片更新 CRC-32C（Castagnoli 多项式 0x82F63B78）。
+
+- 参数 `state`：当前内部状态（首次传 Init()）。
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc32Fast::ComputeIso`（方法）
+
+```cpp
+static UInt32 ComputeIso(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-32（IEEE）校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：32 位校验值；空输入返回 0。
+#### `Crc32Fast::ComputeCastagnoli`（方法）
+
+```cpp
+static UInt32 ComputeCastagnoli(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-32C（Castagnoli）校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：32 位校验值；空输入返回 0。
+#### `Crc32Fast::ComputeIso`（方法）
+
+```cpp
+static UInt32 ComputeIso(StringView text) noexcept
+```
+
+计算字符串字节的 CRC-32（IEEE）校验值。
+
+- 参数 `text`：输入文本。
+- 返回：32 位校验值。
 ## ASL/Cryptography/CryptoStream.h
 
 #### `CryptoStreamMode`（类型）

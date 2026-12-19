@@ -1484,3 +1484,6 @@
 
 // ---- 第 851 批：Adler-32 展开快速路径 ----
 #include "Compression/Adler32Fast.h"
+
+// ---- 第 852 批：CRC-32/CRC-32C 切片四字节表快速路径 ----
+#include "Cryptography/Crc32Fast.h"
