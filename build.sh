@@ -1478,6 +1478,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Cryptography/Crc64Fast.h"
         # 第 854 批（常数时间字节工具）
         "ASL/Cryptography/ConstantTimeFast.h"
+        # 第 855 批（URL 百分号编解码快速路径）
+        "ASL/Net/UrlCodecFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

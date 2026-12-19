@@ -1493,3 +1493,6 @@
 
 // ---- 第 854 批：常数时间字节工具 ----
 #include "Cryptography/ConstantTimeFast.h"
+
+// ---- 第 855 批：URL 百分号编解码快速路径 ----
+#include "Net/UrlCodecFast.h"

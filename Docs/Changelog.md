@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### URL 百分号编解码快速路径
+- 新增 ASL/Net/UrlCodecFast.h：unreserved 位图、表单空格/+ 保留斜杠模式、严格 %XX 解码失败不改输出；与 HttpQueryScan 组件编解码对拍并全字节往返（Round855，约 90 checks）。
+
 ### 常数时间字节工具
 - 新增 ASL/Cryptography/ConstantTimeFast.h：无早退 Equals/IsZero、XorInto、掩码 SelectBytes 与 volatile Zeroize；长度差异与首尾字节差异对拍（Round854，约 110 checks）。
 

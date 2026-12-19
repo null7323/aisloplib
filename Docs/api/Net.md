@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 87 |
-| 类型 / 别名 | 316 |
-| 方法 / 函数 | 1232 |
+| 头文件 | 88 |
+| 类型 / 别名 | 317 |
+| 方法 / 函数 | 1238 |
 | 字段 | 582 |
 | 枚举值 | 436 |
-| 符号总数 | 2566 |
-| 已文档化 | 2566 |
+| 符号总数 | 2573 |
+| 已文档化 | 2573 |
 
 ## 头文件
 
@@ -59,6 +59,7 @@
 - `ASL/Net/TurnMessage.h`
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
+- `ASL/Net/UrlCodecFast.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
 - `ASL/Net/WebSocketFrame.h`
@@ -8469,6 +8470,80 @@ SizeType GetHashCode() const noexcept
 获取 `GetHashCode` 对应的值；只读，不改变对象状态。
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Net/UrlCodecFast.h
+
+#### `UrlCodecFast`（类型）
+
+```cpp
+class UrlCodecFast final {
+```
+
+URL 百分号编解码器。
+
+#### `UrlCodecFast::UrlCodecFast`（方法）
+
+```cpp
+UrlCodecFast()
+```
+
+静态类，禁止实例化。
+
+#### `UrlCodecFast::SafeTable`（方法）
+
+```cpp
+static const UInt8* SafeTable() noexcept
+```
+
+返回 256 项安全字节位图（unreserved 字符置 1）。
+
+- 返回：只读表指针。
+#### `UrlCodecFast::Encode`（方法）
+
+```cpp
+static String Encode(StringView text, bool spaceAsPlus = false, bool keepSlash = false)
+```
+
+执行百分号编码。
+
+- 参数 `text`：原始文本。
+- 参数 `spaceAsPlus`：true 时空格编码为 '+'（application/x-www-form-urlencoded）。
+- 参数 `keepSlash`：true 时保留 '/' 不编码（路径整体编码）。
+- 返回：编码后的文本。
+#### `UrlCodecFast::AppendEncoded`（方法）
+
+```cpp
+static void AppendEncoded(StringView text, String& output, bool spaceAsPlus = false, bool keepSlash = false)
+```
+
+把百分号编码结果追加到目标字符串。
+
+- 参数 `text`：原始文本。
+- 参数 `output`：追加目标。
+- 参数 `spaceAsPlus`：空格是否编码为 '+'。
+- 参数 `keepSlash`：是否保留 '/'。
+#### `UrlCodecFast::DecodeInto`（方法）
+
+```cpp
+static bool DecodeInto(StringView text, String& output, bool plusAsSpace = false)
+```
+
+解码百分号编码文本到目标（失败时目标保持不变）。
+
+- 参数 `text`：编码文本。
+- 参数 `output`：追加目标。
+- 参数 `plusAsSpace`：true 时 '+' 还原为空格。
+- 返回：全部 % 后均为两个十六进制字符返回 true，否则 false 且不追加。
+#### `UrlCodecFast::DecodeOrEmpty`（方法）
+
+```cpp
+static String DecodeOrEmpty(StringView text, bool plusAsSpace = false)
+```
+
+解码百分号编码文本；失败返回空串。
+
+- 参数 `text`：编码文本。
+- 参数 `plusAsSpace`：'+' 是否还原为空格。
+- 返回：解码结果。
 ## ASL/Net/Web.h
 
 #### `WebUtility`（类型）
