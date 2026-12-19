@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
-| 类型 / 别名 | 96 |
-| 方法 / 函数 | 435 |
-| 字段 | 277 |
+| 头文件 | 33 |
+| 类型 / 别名 | 98 |
+| 方法 / 函数 | 439 |
+| 字段 | 282 |
 | 枚举值 | 229 |
-| 符号总数 | 1037 |
-| 已文档化 | 1037 |
+| 符号总数 | 1048 |
+| 已文档化 | 1048 |
 
 ## 头文件
 
 - `ASL/Emulation/Chip8.h`
+- `ASL/Emulation/Chip8Disassembler.h`
 - `ASL/Emulation/Emulation.h`
 - `ASL/Emulation/ProcessScheduler.h`
 - `ASL/Emulation/Cisc/Eflags.h`
@@ -300,6 +301,110 @@ void SetRandomSeed(UInt64 seed) noexcept
 设置随机种子（影响 CXNN）。
 
 - 参数 `seed`：任意 64 位种子。
+## ASL/Emulation/Chip8Disassembler.h
+
+#### `Chip8Instruction`（类型）
+
+```cpp
+struct Chip8Instruction final {
+```
+
+一条已解码的 CHIP-8 指令。
+
+#### `Chip8Instruction::Address`（字段）
+
+```cpp
+UInt16 Address
+```
+
+指令所在内存地址。
+
+#### `Chip8Instruction::Opcode`（字段）
+
+```cpp
+UInt16 Opcode
+```
+
+16 位原始操作码。
+
+#### `Chip8Instruction::Mnemonic`（字段）
+
+```cpp
+String Mnemonic
+```
+
+助记符（未知时为 DW）。
+
+#### `Chip8Instruction::Operands`（字段）
+
+```cpp
+String Operands
+```
+
+操作数文本（无操作数时为空）。
+
+#### `Chip8Instruction::Known`（字段）
+
+```cpp
+bool Known = false
+```
+
+是否为已识别的标准指令。
+
+#### `Chip8Disassembler`（类型）
+
+```cpp
+class Chip8Disassembler final {
+```
+
+CHIP-8 指令解码与反汇编器。
+
+#### `Chip8Disassembler::Decode`（方法）
+
+```cpp
+static void Decode(UInt16 opcode, String& mnemonic, String& operands, bool* known = nullptr)
+```
+
+解码 16 位操作码为助记符与操作数。
+
+- 参数 `opcode`：操作码。
+- 参数 `mnemonic`：输出：助记符。
+- 参数 `operands`：输出：操作数文本（无操作数为空）。
+- 参数 `known`：可选输出：是否为标准指令。
+#### `Chip8Disassembler::Format`（方法）
+
+```cpp
+static String Format(UInt16 address, UInt16 opcode)
+```
+
+把一条指令格式化为带地址与原始码的文本行（无末尾换行）。
+
+- 参数 `address`：指令地址。
+- 参数 `opcode`：操作码。
+- 返回：形如 "0x0200: 6A05 LD V10, 0x05" 的文本。
+#### `Chip8Disassembler::DecodeAt`（方法）
+
+```cpp
+static Chip8Instruction DecodeAt(const Chip8& chip, UInt16 address)
+```
+
+从 CHIP-8 内存读取并解码指定地址的指令。
+
+- 参数 `chip`：模拟器实例（只读取内存）。
+- 参数 `address`：指令地址。
+- 返回：解码结果；越界时返回 DW 0x0000 且 Known=false。
+#### `Chip8Disassembler::Disassemble`（方法）
+
+```cpp
+static String Disassemble(const Chip8& chip, UInt16 start, SizeType count)
+```
+
+反汇编内存区间（每行一条，末尾换行）。
+
+- 参数 `chip`：模拟器实例。
+- 参数 `start`：起始地址。
+- 参数 `count`：最多解码的指令条数。
+- 返回：多行文本；区间无效或 count 为 0 时为空的。
 ## ASL/Emulation/ProcessScheduler.h
 
 #### `ScheduledProcess`（类型）

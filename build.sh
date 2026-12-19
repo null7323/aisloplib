@@ -1374,6 +1374,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/MermaidEmitter.h"
         # 第 796 批（Markdown API 文档生成）
         "ASL/CodeDom/MarkdownDocEmitter.h"
+        # 第 797 批（CHIP-8 指令反汇编）
+        "ASL/Emulation/Chip8Disassembler.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

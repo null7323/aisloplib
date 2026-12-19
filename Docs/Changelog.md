@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### CHIP-8 指令反汇编
+- 新增 ASL/Emulation/Chip8Disassembler.h：35 条标准指令解码、DW 未知回退、带地址格式化、内存读取与区间反汇编。
+
 ### Markdown API 文档生成
 - 新增 ASL/CodeDom/MarkdownDocEmitter.h：模块/类型/字段表格/方法签名与 Returns、单元格转义、校验失败保持输出。
 
