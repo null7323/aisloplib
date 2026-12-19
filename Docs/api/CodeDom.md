@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 31 |
-| 类型 / 别名 | 137 |
-| 方法 / 函数 | 354 |
-| 字段 | 223 |
+| 头文件 | 32 |
+| 类型 / 别名 | 142 |
+| 方法 / 函数 | 357 |
+| 字段 | 237 |
 | 枚举值 | 52 |
-| 符号总数 | 766 |
-| 已文档化 | 766 |
+| 符号总数 | 788 |
+| 已文档化 | 788 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/CodeDom/JavaEmitter.h`
 - `ASL/CodeDom/JsonSchemaEmitter.h`
 - `ASL/CodeDom/Lexer.h`
+- `ASL/CodeDom/MarkdownDocEmitter.h`
 - `ASL/CodeDom/MermaidEmitter.h`
 - `ASL/CodeDom/OpenApiEmitter.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
@@ -5020,6 +5021,190 @@ SizeType Position() const noexcept
 
 已消费的 token 数。
 
+## ASL/CodeDom/MarkdownDocEmitter.h
+
+#### `MarkdownField`（类型）
+
+```cpp
+struct MarkdownField final {
+```
+
+Markdown 字段条目。
+
+#### `MarkdownField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名。
+
+#### `MarkdownField::Type`（字段）
+
+```cpp
+String Type
+```
+
+字段类型。
+
+#### `MarkdownField::Description`（字段）
+
+```cpp
+String Description
+```
+
+字段说明。
+
+#### `MarkdownMethod`（类型）
+
+```cpp
+struct MarkdownMethod final {
+```
+
+Markdown 方法条目。
+
+#### `MarkdownMethod::Name`（字段）
+
+```cpp
+String Name
+```
+
+方法名（类型内唯一）。
+
+#### `MarkdownMethod::Signature`（字段）
+
+```cpp
+String Signature
+```
+
+完整签名文本；为空时以 Name 代替。
+
+#### `MarkdownMethod::Description`（字段）
+
+```cpp
+String Description
+```
+
+方法说明。
+
+#### `MarkdownMethod::Returns`（字段）
+
+```cpp
+String Returns
+```
+
+返回类型文本；为空则不输出 Returns 行。
+
+#### `MarkdownType`（类型）
+
+```cpp
+struct MarkdownType final {
+```
+
+Markdown 类型条目。
+
+#### `MarkdownType::Name`（字段）
+
+```cpp
+String Name
+```
+
+类型名。
+
+#### `MarkdownType::String`（方法）
+
+```cpp
+String Kind = String("class")
+```
+
+类型种类（class / struct / interface 等）。
+
+#### `MarkdownType::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+类型摘要。
+
+#### `MarkdownType::Fields`（字段）
+
+```cpp
+Collections::List<MarkdownField> Fields
+```
+
+字段列表。
+
+#### `MarkdownType::Methods`（字段）
+
+```cpp
+Collections::List<MarkdownMethod> Methods
+```
+
+方法列表。
+
+#### `MarkdownModule`（类型）
+
+```cpp
+struct MarkdownModule final {
+```
+
+Markdown 模块文档描述。
+
+#### `MarkdownModule::Name`（字段）
+
+```cpp
+String Name
+```
+
+模块名。
+
+#### `MarkdownModule::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+模块简介。
+
+#### `MarkdownModule::Types`（字段）
+
+```cpp
+Collections::List<MarkdownType> Types
+```
+
+类型列表。
+
+#### `MarkdownDocEmitter`（类型）
+
+```cpp
+class MarkdownDocEmitter final {
+```
+
+Markdown API 文档生成器。
+
+#### `MarkdownDocEmitter::Emit`（方法）
+
+```cpp
+static bool Emit(const MarkdownModule& module, String& output, String* error = nullptr)
+```
+
+生成 Markdown 文档文本。
+
+- 参数 `module`：模块描述。
+- 参数 `output`：输出：Markdown 文本；失败时保持不变。
+- 参数 `error`：可选错误消息输出。
+- 返回：成功返回 true。
+#### `MarkdownDocEmitter::EscapeCell`（方法）
+
+```cpp
+static String EscapeCell(StringView text)
+```
+
+转义 Markdown 表格单元格文本（竖线转义、换行替换为空格）。
+
+- 参数 `text`：原始文本。
+- 返回：转义后文本。
 ## ASL/CodeDom/MermaidEmitter.h
 
 #### `MermaidNode`（类型）

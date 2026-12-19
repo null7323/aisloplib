@@ -4,6 +4,9 @@
 
 ## 2026-12-19
 
+### Markdown API 文档生成
+- 新增 ASL/CodeDom/MarkdownDocEmitter.h：模块/类型/字段表格/方法签名与 Returns、单元格转义、校验失败保持输出。
+
 ### Mermaid 流程图与类图生成
 - 新增 ASL/CodeDom/MermaidEmitter.h：flowchart 节点/标签转义/实虚线边、classDiagram 成员/空类/四种关系与引用校验。
 

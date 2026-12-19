@@ -96,16 +96,16 @@
     <article><h1 id="asl-api-参考--codedom">ASL API 参考 · CodeDom</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>31</td></tr>
-<tr><td>类型 / 别名</td><td>137</td></tr>
-<tr><td>方法 / 函数</td><td>354</td></tr>
-<tr><td>字段</td><td>223</td></tr>
+<tr><td>头文件</td><td>32</td></tr>
+<tr><td>类型 / 别名</td><td>142</td></tr>
+<tr><td>方法 / 函数</td><td>357</td></tr>
+<tr><td>字段</td><td>237</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>766</td></tr>
-<tr><td>已文档化</td><td>766</td></tr>
+<tr><td>符号总数</td><td>788</td></tr>
+<tr><td>已文档化</td><td>788</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/MermaidEmitter.h</code></li><li><code>ASL/CodeDom/OpenApiEmitter.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
+<ul><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/MarkdownDocEmitter.h</code></li><li><code>ASL/CodeDom/MermaidEmitter.h</code></li><li><code>ASL/CodeDom/OpenApiEmitter.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
 <h2 id="asl-codedom-cheaderemitterh">ASL/CodeDom/CHeaderEmitter.h</h2>
 <h4 id="cfield类型"><code>CField</code>（类型）</h4>
 <pre><code class="language-cpp">struct CField final {</code></pre>
@@ -2005,6 +2005,75 @@
 <h4 id="tokenstreamposition方法"><code>TokenStream::Position</code>（方法）</h4>
 <pre><code class="language-cpp">SizeType Position() const noexcept</code></pre>
 <p>已消费的 token 数。</p>
+<h2 id="asl-codedom-markdowndocemitterh">ASL/CodeDom/MarkdownDocEmitter.h</h2>
+<h4 id="markdownfield类型"><code>MarkdownField</code>（类型）</h4>
+<pre><code class="language-cpp">struct MarkdownField final {</code></pre>
+<p>Markdown 字段条目。</p>
+<h4 id="markdownfieldname字段"><code>MarkdownField::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>字段名。</p>
+<h4 id="markdownfieldtype字段"><code>MarkdownField::Type</code>（字段）</h4>
+<pre><code class="language-cpp">String Type</code></pre>
+<p>字段类型。</p>
+<h4 id="markdownfielddescription字段"><code>MarkdownField::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>字段说明。</p>
+<h4 id="markdownmethod类型"><code>MarkdownMethod</code>（类型）</h4>
+<pre><code class="language-cpp">struct MarkdownMethod final {</code></pre>
+<p>Markdown 方法条目。</p>
+<h4 id="markdownmethodname字段"><code>MarkdownMethod::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>方法名（类型内唯一）。</p>
+<h4 id="markdownmethodsignature字段"><code>MarkdownMethod::Signature</code>（字段）</h4>
+<pre><code class="language-cpp">String Signature</code></pre>
+<p>完整签名文本；为空时以 Name 代替。</p>
+<h4 id="markdownmethoddescription字段"><code>MarkdownMethod::Description</code>（字段）</h4>
+<pre><code class="language-cpp">String Description</code></pre>
+<p>方法说明。</p>
+<h4 id="markdownmethodreturns字段"><code>MarkdownMethod::Returns</code>（字段）</h4>
+<pre><code class="language-cpp">String Returns</code></pre>
+<p>返回类型文本；为空则不输出 Returns 行。</p>
+<h4 id="markdowntype类型"><code>MarkdownType</code>（类型）</h4>
+<pre><code class="language-cpp">struct MarkdownType final {</code></pre>
+<p>Markdown 类型条目。</p>
+<h4 id="markdowntypename字段"><code>MarkdownType::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>类型名。</p>
+<h4 id="markdowntypestring方法"><code>MarkdownType::String</code>（方法）</h4>
+<pre><code class="language-cpp">String Kind = String(&quot;class&quot;)</code></pre>
+<p>类型种类（class / struct / interface 等）。</p>
+<h4 id="markdowntypesummary字段"><code>MarkdownType::Summary</code>（字段）</h4>
+<pre><code class="language-cpp">String Summary</code></pre>
+<p>类型摘要。</p>
+<h4 id="markdowntypefields字段"><code>MarkdownType::Fields</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MarkdownField&gt; Fields</code></pre>
+<p>字段列表。</p>
+<h4 id="markdowntypemethods字段"><code>MarkdownType::Methods</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MarkdownMethod&gt; Methods</code></pre>
+<p>方法列表。</p>
+<h4 id="markdownmodule类型"><code>MarkdownModule</code>（类型）</h4>
+<pre><code class="language-cpp">struct MarkdownModule final {</code></pre>
+<p>Markdown 模块文档描述。</p>
+<h4 id="markdownmodulename字段"><code>MarkdownModule::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>模块名。</p>
+<h4 id="markdownmodulesummary字段"><code>MarkdownModule::Summary</code>（字段）</h4>
+<pre><code class="language-cpp">String Summary</code></pre>
+<p>模块简介。</p>
+<h4 id="markdownmoduletypes字段"><code>MarkdownModule::Types</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;MarkdownType&gt; Types</code></pre>
+<p>类型列表。</p>
+<h4 id="markdowndocemitter类型"><code>MarkdownDocEmitter</code>（类型）</h4>
+<pre><code class="language-cpp">class MarkdownDocEmitter final {</code></pre>
+<p>Markdown API 文档生成器。</p>
+<h4 id="markdowndocemitteremit方法"><code>MarkdownDocEmitter::Emit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Emit(const MarkdownModule&amp; module, String&amp; output, String* error = nullptr)</code></pre>
+<p>生成 Markdown 文档文本。</p>
+<ul><li>参数 <code>module</code>：模块描述。</li><li>参数 <code>output</code>：输出：Markdown 文本；失败时保持不变。</li><li>参数 <code>error</code>：可选错误消息输出。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="markdowndocemitterescapecell方法"><code>MarkdownDocEmitter::EscapeCell</code>（方法）</h4>
+<pre><code class="language-cpp">static String EscapeCell(StringView text)</code></pre>
+<p>转义 Markdown 表格单元格文本（竖线转义、换行替换为空格）。</p>
+<ul><li>参数 <code>text</code>：原始文本。</li><li>返回：转义后文本。</li></ul>
 <h2 id="asl-codedom-mermaidemitterh">ASL/CodeDom/MermaidEmitter.h</h2>
 <h4 id="mermaidnode类型"><code>MermaidNode</code>（类型）</h4>
 <pre><code class="language-cpp">struct MermaidNode final {</code></pre>
