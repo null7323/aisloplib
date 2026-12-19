@@ -49,7 +49,7 @@ ASL 由 53 个分域模块、约 1 300 个头文件组成，全部 header-only�
 | `ASL/Runtime` | 24 | 运行时宿主、模块加载与调用约定 |
 | `ASL/Scripting` | 39 | JS/TS/Lua/Brainfuck/Scheme/Forth 前端、栈式/寄存器 VM、WASM 与宿主互操作、ScriptSourceMap、ScriptDiagnosticFormatter、ScriptRepl、ScriptModuleCache、ScriptTemplate、ScriptAssert、ScriptBenchmark、ScriptBatchRunner、BytecodeDiff、ScriptValueFormatter、RegisterOptimizer、ScriptSession |
 | `ASL/Security` | 10 | 凭据、权限、令牌与安全策略 |
-| `ASL/Serialization` | 15 | 二进制/文本序列化框架、JSON 只读扫描与版本兼容、JsonStringFast |
+| `ASL/Serialization` | 16 | 二进制/文本序列化框架、JSON 只读扫描与版本兼容、JsonStringFast、VarintFast |
 | `ASL/ServiceProcess` | 2 | Windows 服务与进程托管 |
 | `ASL/SignalProcessing` | 15 | FFT、滤波器、窗函数与重采样 |
 | `ASL/Text` | 65 | 字符串、编码、正则、Unicode、BMH 搜索、行号索引、TextRank 加速与词干缓存、TrimFast、WhitespaceSplitFast、NumberParseFast、LineEndingNormalizeFast |

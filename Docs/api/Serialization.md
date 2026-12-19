@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 15 |
-| 类型 / 别名 | 55 |
-| 方法 / 函数 | 419 |
+| 头文件 | 16 |
+| 类型 / 别名 | 56 |
+| 方法 / 函数 | 427 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 562 |
-| 已文档化 | 562 |
+| 符号总数 | 571 |
+| 已文档化 | 571 |
 
 ## 头文件
 
@@ -27,6 +27,7 @@
 - `ASL/Serialization/Serialization.h`
 - `ASL/Serialization/Utf8JsonReader.h`
 - `ASL/Serialization/Utf8JsonWriter.h`
+- `ASL/Serialization/VarintFast.h`
 - `ASL/Serialization/Json/JsonCanonical.h`
 - `ASL/Serialization/Json/JsonNode.h`
 
@@ -4522,6 +4523,98 @@ String ToText() const
 取全部输出（纯内存模式）。空文档返回**空字符串**而不是默认构造的 String—— 后者 CStr() 是 nullptr，调用方 `std::string(writer.ToText().CStr())` 会崩。
 
 - 返回：返回由缓冲字节直接构造的 `String`（按 UTF-8 解释）；空缓冲返回空串而非空指针。
+## ASL/Serialization/VarintFast.h
+
+#### `VarintFast`（类型）
+
+```cpp
+class VarintFast final {
+```
+
+无符号 LEB128（proto2/proto3 varint）快速路径。
+
+#### `VarintFast::VarintFast`（方法）
+
+```cpp
+VarintFast()
+```
+
+静态类，禁止实例化。
+
+#### `VarintFast::EncodedLength`（方法）
+
+```cpp
+static SizeType EncodedLength(UInt64 value) noexcept
+```
+
+计算无符号整数的 varint 字节数。
+
+- 参数 `value`：64 位无符号值。
+- 返回：字节数，范围 1..10。
+#### `VarintFast::Append`（方法）
+
+```cpp
+static SizeType Append(UInt64 value, String& output)
+```
+
+把 varint 追加到字节字符串（精确预留一次）。
+
+- 参数 `value`：待编码值。
+- 参数 `output`：字节输出（可已有前缀）。
+- 返回：追加的字节数。
+#### `VarintFast::Encode`（方法）
+
+```cpp
+static String Encode(UInt64 value)
+```
+
+编码为独立字节串。
+
+- 参数 `value`：待编码值。
+- 返回：varint 字节串。
+#### `VarintFast::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(StringView input, SizeType& offset, UInt64& output) noexcept
+```
+
+从偏移处解码一个 varint，并报告消费的字节数。
+
+- 参数 `input`：字节输入。
+- 参数 `offset`：起始偏移；成功时推进到下一个字节。
+- 参数 `output`：成功时写入解码值，失败保持不变。
+- 返回：成功返回 true；截断、超过 10 字节或第 10 字节溢出返回 false。
+#### `VarintFast::TryDecodeAll`（方法）
+
+```cpp
+static bool TryDecodeAll(StringView input, UInt64& output) noexcept
+```
+
+要求整个输入恰好是一个合法 varint。
+
+- 参数 `input`：字节输入。
+- 参数 `output`：成功时写入解码值，失败保持不变。
+- 返回：整串合法返回 true。
+#### `VarintFast::ZigZagEncode`（方法）
+
+```cpp
+static UInt64 ZigZagEncode(Int64 value) noexcept
+```
+
+ZigZag 有符号编码（将小负数映射为小无符号数）。
+
+- 参数 `value`：有符号值。
+- 返回：无符号 ZigZag 值。
+#### `VarintFast::ZigZagDecode`（方法）
+
+```cpp
+static Int64 ZigZagDecode(UInt64 value) noexcept
+```
+
+ZigZag 解码。
+
+- 参数 `value`：无符号 ZigZag 值。
+- 返回：原始有符号值。
 ## ASL/Serialization/Json/JsonCanonical.h
 
 #### `AppendQuoted`（方法）

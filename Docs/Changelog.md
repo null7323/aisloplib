@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+### LEB128 varint 快速编解码
+- 新增 ASL/Serialization/VarintFast.h：精确长度、一次预留追加、严格 10 字节溢出校验、TryDecode/TryDecodeAll 与 ZigZag；与 ProtoWriter/ProtoReader 对拍（Round821，477 checks）。
+
 ### 字对齐批量位运算快速路径
 - 新增 ASL/Collections/BitBlitFast.h：UInt64 字对齐 And/Or/Xor/AndNot、任意区间 SetRange、PopCount/FindFirstSet 与尾字掩码保护；与 BitArray 逐位对拍（Round820，26511 checks）。
 

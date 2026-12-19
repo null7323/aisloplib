@@ -1410,6 +1410,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Data/CsvScanFast.h"
         # 第 820 批（字对齐批量位运算快速路径）
         "ASL/Collections/BitBlitFast.h"
+        # 第 821 批（LEB128 varint 快速编解码）
+        "ASL/Serialization/VarintFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
