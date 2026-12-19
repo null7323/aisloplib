@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 91 |
-| 方法 / 函数 | 483 |
-| 字段 | 134 |
+| 头文件 | 28 |
+| 类型 / 别名 | 93 |
+| 方法 / 函数 | 500 |
+| 字段 | 136 |
 | 枚举值 | 148 |
-| 符号总数 | 856 |
-| 已文档化 | 856 |
+| 符号总数 | 877 |
+| 已文档化 | 877 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `ASL/Scripting/RegisterMachine.h`
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptEngine.h`
+- `ASL/Scripting/ScriptSourceMap.h`
 - `ASL/Scripting/ScriptValue.h`
 - `ASL/Scripting/Scripting.h`
 - `ASL/Scripting/TypedScript.h`
@@ -5268,6 +5269,212 @@ bool RunBrainfuck(const StringView& program, const StringView& input, ScriptResu
 - 参数 `input`：输入文本（',' 读取）。
 - 参数 `result`：执行结果；Output 为程序输出。
 - 返回：成功返回 true。
+## ASL/Scripting/ScriptSourceMap.h
+
+#### `ScriptSourceMap`（类型）
+
+```cpp
+class ScriptSourceMap final {
+```
+
+脚本源码行列索引：把字节偏移换算为 1 基行列并提供摘录文本。
+
+#### `ScriptSourceMap::Position`（类型）
+
+```cpp
+struct Position final {
+```
+
+1 基行列坐标。
+
+#### `ScriptSourceMap::Position::Line`（字段）
+
+```cpp
+Int32 Line = 1
+```
+
+行号（1 基）。
+
+#### `ScriptSourceMap::Position::Column`（字段）
+
+```cpp
+Int32 Column = 1
+```
+
+列号（1 基，按字节计）。
+
+#### `ScriptSourceMap::Position::operator`（方法）
+
+```cpp
+bool operator==(const Position& other) const noexcept
+```
+
+比较两个坐标是否相同。
+
+- 参数 `other`：右侧坐标。
+- 返回：行列均相等时返回 true。
+#### `ScriptSourceMap::Position::operator`（方法）
+
+```cpp
+bool operator!=(const Position& other) const noexcept
+```
+
+比较两个坐标是否不同。
+
+- 参数 `other`：右侧坐标。
+- 返回：任一分量不同时返回 true。
+#### `ScriptSourceMap::ScriptSourceMap`（方法）
+
+```cpp
+ScriptSourceMap() noexcept
+```
+
+构造空索引（仅一个空行）。
+
+#### `ScriptSourceMap::ScriptSourceMap`（方法）
+
+```cpp
+explicit ScriptSourceMap(StringView source)
+```
+
+按源码构造并建立行起始表。
+
+- 参数 `source`：源码视图；对象只保存视图不复制内容。
+#### `ScriptSourceMap::Rebuild`（方法）
+
+```cpp
+void Rebuild(StringView source) noexcept
+```
+
+重新绑定源码并重建行索引。
+
+- 参数 `source`：新的源码视图。
+#### `ScriptSourceMap::Source`（方法）
+
+```cpp
+StringView Source() const noexcept
+```
+
+取绑定的源码视图。
+
+- 返回：源码视图。
+#### `ScriptSourceMap::SourceLength`（方法）
+
+```cpp
+SizeType SourceLength() const noexcept
+```
+
+取源码字节长度。
+
+- 返回：字节数。
+#### `ScriptSourceMap::LineCount`（方法）
+
+```cpp
+SizeType LineCount() const noexcept
+```
+
+取行数（含末尾换行产生的空行）。
+
+- 返回：行数，至少为 1。
+#### `ScriptSourceMap::LineStart`（方法）
+
+```cpp
+SizeType LineStart(Int32 line) const noexcept
+```
+
+取指定行首的字节偏移。
+
+- 参数 `line`：行号（1 基）；越界时钳制到合法范围。
+- 返回：行首偏移。
+#### `ScriptSourceMap::Line`（方法）
+
+```cpp
+StringView Line(Int32 line) const noexcept
+```
+
+取指定行文本（不含行结束符）。
+
+- 参数 `line`：行号（1 基）；越界时钳制到合法范围。
+- 返回：指向源码内部的行文本视图。
+#### `ScriptSourceMap::LineLength`（方法）
+
+```cpp
+SizeType LineLength(Int32 line) const noexcept
+```
+
+取指定行的字节长度（不含行结束符）。
+
+- 参数 `line`：行号（1 基）；越界时钳制到合法范围。
+- 返回：字节长度。
+#### `ScriptSourceMap::PositionAt`（方法）
+
+```cpp
+Position PositionAt(SizeType offset) const noexcept
+```
+
+把字节偏移换算为行列坐标。
+
+- 参数 `offset`：字节偏移；超出范围时钳制到源码末尾。
+- 返回：1 基行列坐标。
+#### `ScriptSourceMap::OffsetOf`（方法）
+
+```cpp
+SizeType OffsetOf(Int32 line, Int32 column) const noexcept
+```
+
+把行列坐标换算为字节偏移。
+
+- 参数 `line`：行号（1 基）；越界返回 InvalidIndex。
+- 参数 `column`：列号（1 基）；小于 1 按 1 处理，超过行尾钳制到行尾。
+- 返回：字节偏移；行号无效时返回 InvalidIndex。
+#### `ScriptSourceMap::Slice`（方法）
+
+```cpp
+StringView Slice(SizeType start, SizeType length) const noexcept
+```
+
+截取源码区间。
+
+- 参数 `start`：起始偏移；超出末尾时返回空视图。
+- 参数 `length`：期望长度；越过末尾自动截短。
+- 返回：区间视图。
+#### `ScriptSourceMap::Excerpt`（方法）
+
+```cpp
+String Excerpt(Int32 line, Int32 column, SizeType context = 40) const
+```
+
+取某行围绕指定列的摘录文本，过长时以 "..." 截断。
+
+- 参数 `line`：行号（1 基）；越界时钳制。
+- 参数 `column`：列号（1 基）；越界时钳制到行尾。
+- 参数 `context`：列两侧保留的最大字符数。
+- 返回：摘录文本。
+#### `ScriptSourceMap::CaretLine`（方法）
+
+```cpp
+String CaretLine(Int32 line, Int32 column, SizeType context = 40) const
+```
+
+生成与 `Excerpt` 对齐的脱字符指示行。
+
+- 参数 `line`：行号（1 基）；越界时钳制。
+- 参数 `column`：列号（1 基）；越界时钳制到行尾。
+- 参数 `context`：列两侧保留的最大字符数，需与摘录调用一致。
+- 返回：由空格与 '^' 组成的指示行。
+#### `ScriptSourceMap::Format`（方法）
+
+```cpp
+String Format(Int32 line, Int32 column, StringView message, SizeType context = 40) const
+```
+
+生成完整诊断片段："line L, column C: 消息" + 摘录 + 指示行。
+
+- 参数 `line`：行号（1 基）；越界时钳制。
+- 参数 `column`：列号（1 基）；越界时钳制到行尾。
+- 参数 `message`：诊断消息。
+- 参数 `context`：列两侧保留的最大字符数。
+- 返回：多行诊断文本（不含末尾换行）。
 ## ASL/Scripting/ScriptValue.h
 
 #### `ScriptType`（类型）

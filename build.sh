@@ -1318,6 +1318,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/ChessFen.h"
         # 第 768 批（Tiled TMX 地图）
         "ASL/Formats/TmxMap.h"
+        # 第 769 批（脚本源码行列索引）
+        "ASL/Scripting/ScriptSourceMap.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
