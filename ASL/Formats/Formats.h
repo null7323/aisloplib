@@ -181,3 +181,4 @@
 #include "BdfFont.h"
 #include "AfmMetrics.h"
 #include "PeHeader.h"
+#include "CoffObject.h"

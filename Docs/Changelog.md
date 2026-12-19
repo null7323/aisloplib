@@ -4,6 +4,10 @@
 
 ## 2026-12-18
 
+### COFF 目标文件
+- 新增 ASL/Formats/CoffObject.h：文件头、节表、符号表、长名称字符串表与写出往返；
+  头部/节/符号越界报错且不修改输出（Round745，14 checks）。
+
 ### Windows PE/COFF 可执行文件头
 - 新增 ASL/Formats/PeHeader.h：MZ/PE 签名、COFF 头、PE32/PE32+ 可选头、节表与原始数据往返；
   DOS/PE 签名/偏移/节越界报错且不修改输出（Round744，20 checks）。

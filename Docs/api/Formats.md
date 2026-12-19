@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 169 |
-| 类型 / 别名 | 553 |
-| 方法 / 函数 | 1043 |
-| 字段 | 1341 |
+| 头文件 | 172 |
+| 类型 / 别名 | 562 |
+| 方法 / 函数 | 1051 |
+| 字段 | 1380 |
 | 枚举值 | 255 |
-| 符号总数 | 3192 |
-| 已文档化 | 3192 |
+| 符号总数 | 3248 |
+| 已文档化 | 3248 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/Cbor.h`
 - `ASL/Formats/Clustal.h`
+- `ASL/Formats/CoffObject.h`
 - `ASL/Formats/Cpio.h`
 - `ASL/Formats/Crontab.h`
 - `ASL/Formats/Csv.h`
@@ -52,6 +53,7 @@
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EmlMessage.h`
 - `ASL/Formats/EnvFile.h`
+- `ASL/Formats/ExifTiff.h`
 - `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
@@ -141,6 +143,7 @@
 - `ASL/Formats/Sfz.h`
 - `ASL/Formats/Sgf.h`
 - `ASL/Formats/SitemapXml.h`
+- `ASL/Formats/SqliteHeader.h`
 - `ASL/Formats/Srec.h`
 - `ASL/Formats/SshConfig.h`
 - `ASL/Formats/StlMesh.h`
@@ -3902,6 +3905,168 @@ static String Write(const ClustalDocument& document)
 
 - 参数 `document`：比对文档。
 - 返回：Clustal 文本；记录非法或长度不一致时返回空串。
+## ASL/Formats/CoffObject.h
+
+#### `CoffSection`（类型）
+
+```cpp
+struct CoffSection {
+```
+
+COFF 节。
+
+#### `CoffSection::Name`（字段）
+
+```cpp
+String Name
+```
+
+节名（支持字符串表中的长名称）。
+
+#### `CoffSection::VirtualSize`（字段）
+
+```cpp
+UInt32 VirtualSize
+```
+
+虚拟大小。
+
+#### `CoffSection::Characteristics`（字段）
+
+```cpp
+UInt32 Characteristics
+```
+
+节特征。
+
+#### `CoffSection::Data`（字段）
+
+```cpp
+String Data
+```
+
+节原始数据。
+
+#### `CoffSymbol`（类型）
+
+```cpp
+struct CoffSymbol {
+```
+
+COFF 符号。
+
+#### `CoffSymbol::Name`（字段）
+
+```cpp
+String Name
+```
+
+符号名。
+
+#### `CoffSymbol::Value`（字段）
+
+```cpp
+UInt32 Value
+```
+
+符号值。
+
+#### `CoffSymbol::SectionNumber`（字段）
+
+```cpp
+Int16 SectionNumber
+```
+
+所在节号（0=未定义，负数为特殊节）。
+
+#### `CoffSymbol::Type`（字段）
+
+```cpp
+UInt16 Type
+```
+
+符号类型。
+
+#### `CoffSymbol::StorageClass`（字段）
+
+```cpp
+UInt8 StorageClass
+```
+
+存储类。
+
+#### `CoffDocument`（类型）
+
+```cpp
+struct CoffDocument {
+```
+
+COFF 目标文件。
+
+#### `CoffDocument::Machine`（字段）
+
+```cpp
+UInt16 Machine = 0x8664
+```
+
+机器类型（0x8664=AMD64，0x14c=x86）。
+
+#### `CoffDocument::TimeDateStamp`（字段）
+
+```cpp
+UInt32 TimeDateStamp
+```
+
+时间戳。
+
+#### `CoffDocument::Characteristics`（字段）
+
+```cpp
+UInt16 Characteristics
+```
+
+文件特征。
+
+#### `CoffDocument::Sections`（字段）
+
+```cpp
+Collections::List<CoffSection> Sections
+```
+
+节列表。
+
+#### `CoffDocument::Symbols`（字段）
+
+```cpp
+Collections::List<CoffSymbol> Symbols
+```
+
+符号列表。
+
+#### `CoffObject`（类型）
+
+```cpp
+class CoffObject final {
+```
+
+COFF 目标文件编解码器。
+
+#### `CoffObject::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, CoffDocument& output, String* error = nullptr)
+```
+
+解析 COFF 字节序列；失败时不修改 output。
+
+#### `CoffObject::Write`（方法）
+
+```cpp
+static String Write(const CoffDocument& document)
+```
+
+写出 COFF 字节序列；非法文档返回空串。
+
 ## ASL/Formats/Cpio.h
 
 #### `CpioEntry`（类型）
@@ -6130,6 +6295,112 @@ void Clear() noexcept
 ```
 
 清空文档。
+
+## ASL/Formats/ExifTiff.h
+
+#### `TiffEntry`（类型）
+
+```cpp
+struct TiffEntry {
+```
+
+TIFF 标签项。
+
+#### `TiffEntry::Tag`（字段）
+
+```cpp
+UInt16 Tag
+```
+
+标签编号（如 0x010F=Make，0x0110=Model，0x0112=Orientation）。
+
+#### `TiffEntry::Type`（字段）
+
+```cpp
+UInt16 Type
+```
+
+数据类型（1=BYTE，2=ASCII，3=SHORT，4=LONG，5=RATIONAL，7=UNDEFINED）。
+
+#### `TiffEntry::Count`（字段）
+
+```cpp
+UInt32 Count
+```
+
+元素个数。
+
+#### `TiffEntry::Ascii`（字段）
+
+```cpp
+String Ascii
+```
+
+ASCII 文本（仅 Type=2 使用，不含结尾 NUL）。
+
+#### `TiffEntry::Raw`（字段）
+
+```cpp
+String Raw
+```
+
+原始值字节（文件字节序，非 ASCII 类型使用）。
+
+#### `TiffDocument`（类型）
+
+```cpp
+struct TiffDocument {
+```
+
+TIFF/EXIF 文档。
+
+#### `TiffDocument::BigEndian`（字段）
+
+```cpp
+bool BigEndian = false
+```
+
+是否为大端字节序（MM）；否则为小端（II）。
+
+#### `TiffDocument::Entries`（字段）
+
+```cpp
+Collections::List<TiffEntry> Entries
+```
+
+IFD0 条目列表。
+
+#### `ExifTiff`（类型）
+
+```cpp
+class ExifTiff final {
+```
+
+TIFF / EXIF 编解码器。
+
+#### `ExifTiff::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, TiffDocument& output, String* error = nullptr)
+```
+
+解析 TIFF/EXIF 字节序列；失败时不修改 output。
+
+#### `ExifTiff::Write`（方法）
+
+```cpp
+static String Write(const TiffDocument& document)
+```
+
+写出 TIFF/EXIF 字节序列；非法文档返回空串。
+
+#### `ExifTiff::GetUnsigned`（方法）
+
+```cpp
+static bool GetUnsigned(const TiffDocument& document, const TiffEntry& entry, SizeType index, UInt32& value)
+```
+
+读取整型标签的第 index 个无符号值（BYTE/SHORT/LONG）。
 
 ## ASL/Formats/Exports.h
 
@@ -21027,6 +21298,192 @@ static String Write(const SitemapDocument& document)
 
 - 参数 `document`：站点地图文档。
 - 返回：XML 文本；URL 非法时返回空串。
+## ASL/Formats/SqliteHeader.h
+
+#### `SqliteHeader`（类型）
+
+```cpp
+struct SqliteHeader {
+```
+
+SQLite 3 数据库文件头。
+
+#### `SqliteHeader::PageSize`（字段）
+
+```cpp
+UInt32 PageSize = 4096
+```
+
+页大小（512–65536，2 的幂）。
+
+#### `SqliteHeader::WriteVersion`（字段）
+
+```cpp
+UInt8 WriteVersion = 1
+```
+
+文件格式写版本（1 或 2）。
+
+#### `SqliteHeader::ReadVersion`（字段）
+
+```cpp
+UInt8 ReadVersion = 1
+```
+
+文件格式读版本（1 或 2）。
+
+#### `SqliteHeader::ReservedSpace`（字段）
+
+```cpp
+UInt8 ReservedSpace
+```
+
+每页保留字节数。
+
+#### `SqliteHeader::ChangeCounter`（字段）
+
+```cpp
+UInt32 ChangeCounter
+```
+
+文件变更计数器。
+
+#### `SqliteHeader::PageCount`（字段）
+
+```cpp
+UInt32 PageCount
+```
+
+数据库总页数。
+
+#### `SqliteHeader::FirstFreelistPage`（字段）
+
+```cpp
+UInt32 FirstFreelistPage
+```
+
+首个空闲页号。
+
+#### `SqliteHeader::FreelistPageCount`（字段）
+
+```cpp
+UInt32 FreelistPageCount
+```
+
+空闲页总数。
+
+#### `SqliteHeader::SchemaCookie`（字段）
+
+```cpp
+UInt32 SchemaCookie
+```
+
+模式 Cookie。
+
+#### `SqliteHeader::SchemaFormat`（字段）
+
+```cpp
+UInt32 SchemaFormat = 4
+```
+
+模式格式号（1–4）。
+
+#### `SqliteHeader::DefaultCacheSize`（字段）
+
+```cpp
+UInt32 DefaultCacheSize
+```
+
+默认页缓存大小。
+
+#### `SqliteHeader::LargestRootPage`（字段）
+
+```cpp
+UInt32 LargestRootPage
+```
+
+最大根 B 树页号。
+
+#### `SqliteHeader::TextEncoding`（字段）
+
+```cpp
+UInt32 TextEncoding = 1
+```
+
+文本编码（1=UTF-8，2=UTF-16le，3=UTF-16be）。
+
+#### `SqliteHeader::UserVersion`（字段）
+
+```cpp
+UInt32 UserVersion
+```
+
+用户版本。
+
+#### `SqliteHeader::IncrementalVacuum`（字段）
+
+```cpp
+UInt32 IncrementalVacuum
+```
+
+增量 vacuum 模式。
+
+#### `SqliteHeader::ApplicationId`（字段）
+
+```cpp
+UInt32 ApplicationId
+```
+
+应用标识。
+
+#### `SqliteHeader::VersionValidFor`（字段）
+
+```cpp
+UInt32 VersionValidFor
+```
+
+版本有效计数器。
+
+#### `SqliteHeader::SqliteVersionNumber`（字段）
+
+```cpp
+UInt32 SqliteVersionNumber = 3045000
+```
+
+写入该文件的 SQLite 版本号。
+
+#### `SqliteHeaderCodec`（类型）
+
+```cpp
+class SqliteHeaderCodec final {
+```
+
+SQLite 头与 varint 编解码器。
+
+#### `SqliteHeaderCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView input, SqliteHeader& output, String* error = nullptr)
+```
+
+解析 SQLite 头 100 字节；失败时不修改 output。
+
+#### `SqliteHeaderCodec::Write`（方法）
+
+```cpp
+static String Write(const SqliteHeader& header)
+```
+
+写出 SQLite 头 100 字节；非法字段返回空串。
+
+#### `SqliteHeaderCodec::ReadVarint`（方法）
+
+```cpp
+static bool ReadVarint(StringView input, SizeType& offset, UInt64& value)
+```
+
+解码一个 SQLite varint（1–9 字节大端）；失败不改 offset。
+
 ## ASL/Formats/Srec.h
 
 #### `SrecRecord`（类型）

@@ -1270,6 +1270,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/AfmMetrics.h"
         # 第 744 批（Windows PE/COFF 可执行文件头）
         "ASL/Formats/PeHeader.h"
+        # 第 745 批（COFF 目标文件）
+        "ASL/Formats/CoffObject.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \
