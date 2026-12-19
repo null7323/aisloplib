@@ -265,3 +265,43 @@ const ASL::String qoi = ASL::Formats::QoiCodec::Write(image);
 const bool hit = ASL::Formats::SemverRange::Matches(
     ASL::StringView("^1.2.3 || ~2.0.0"), ASL::StringView("1.9.0"));
 ```
+
+## 格式与编解码（Round 739–768）
+
+```cpp
+#include "ASL/Formats/WavAudio.h"
+#include "ASL/Formats/PngChunks.h"
+#include "ASL/Formats/JavaClass.h"
+#include "ASL/Formats/Mt940.h"
+
+// WAVE：PCM 音频容器
+ASL::Formats::WavDocument wav;
+wav.Format.Channels = 1;
+wav.Format.SampleRate = 8000;
+wav.Format.BitsPerSample = 16;
+wav.Format.BlockAlign = 2;
+wav.Format.ByteRate = 16000;
+wav.Data = ASL::String("\x00\x01", 2);
+const ASL::String waveBytes = ASL::Formats::WavAudio::Write(wav);
+ASL::Formats::WavDocument parsedWav;
+ASL::String error;
+(void)ASL::Formats::WavAudio::Parse(ASL::StringView(waveBytes), parsedWav, &error);
+
+// PNG：块容器与 CRC 校验
+ASL::Formats::PngDocument png;
+ASL::Formats::PngChunk ihdr;
+ihdr.Type = ASL::String("IHDR");
+ihdr.Data = ASL::String("\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00", 13);
+png.Chunks.PushBack(ihdr);
+ASL::Formats::PngChunk iend;
+iend.Type = ASL::String("IEND");
+png.Chunks.PushBack(iend);
+const ASL::String pngBytes = ASL::Formats::PngChunks::Write(png);
+
+// MT940 对账单与 Java .class
+ASL::Formats::Mt940Document statement;
+ASL::String mt940;
+(void)ASL::Formats::Mt940::Parse(
+    ASL::StringView(":20:REF\n:25:ACC\n:60F:C261218EUR10,00\n:62F:C261218EUR10,00\n-\n"),
+    statement, &mt940);
+```

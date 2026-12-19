@@ -287,7 +287,43 @@ const ASL::String qoi = ASL::Formats::QoiCodec::Write(image);
 
 // DNS 线格式与 SemVer 范围匹配
 const bool hit = ASL::Formats::SemverRange::Matches(
-    ASL::StringView(&quot;^1.2.3 || ~2.0.0&quot;), ASL::StringView(&quot;1.9.0&quot;));</code></pre></article>
+    ASL::StringView(&quot;^1.2.3 || ~2.0.0&quot;), ASL::StringView(&quot;1.9.0&quot;));</code></pre>
+<h2 id="格式与编解码round-739768">格式与编解码（Round 739–768）</h2>
+<pre><code class="language-cpp">#include &quot;ASL/Formats/WavAudio.h&quot;
+#include &quot;ASL/Formats/PngChunks.h&quot;
+#include &quot;ASL/Formats/JavaClass.h&quot;
+#include &quot;ASL/Formats/Mt940.h&quot;
+
+// WAVE：PCM 音频容器
+ASL::Formats::WavDocument wav;
+wav.Format.Channels = 1;
+wav.Format.SampleRate = 8000;
+wav.Format.BitsPerSample = 16;
+wav.Format.BlockAlign = 2;
+wav.Format.ByteRate = 16000;
+wav.Data = ASL::String(&quot;\x00\x01&quot;, 2);
+const ASL::String waveBytes = ASL::Formats::WavAudio::Write(wav);
+ASL::Formats::WavDocument parsedWav;
+ASL::String error;
+(void)ASL::Formats::WavAudio::Parse(ASL::StringView(waveBytes), parsedWav, &amp;error);
+
+// PNG：块容器与 CRC 校验
+ASL::Formats::PngDocument png;
+ASL::Formats::PngChunk ihdr;
+ihdr.Type = ASL::String(&quot;IHDR&quot;);
+ihdr.Data = ASL::String(&quot;\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00&quot;, 13);
+png.Chunks.PushBack(ihdr);
+ASL::Formats::PngChunk iend;
+iend.Type = ASL::String(&quot;IEND&quot;);
+png.Chunks.PushBack(iend);
+const ASL::String pngBytes = ASL::Formats::PngChunks::Write(png);
+
+// MT940 对账单与 Java .class
+ASL::Formats::Mt940Document statement;
+ASL::String mt940;
+(void)ASL::Formats::Mt940::Parse(
+    ASL::StringView(&quot;:20:REF\n:25:ACC\n:60F:C261218EUR10,00\n:62F:C261218EUR10,00\n-\n&quot;),
+    statement, &amp;mt940);</code></pre></article>
     <nav class="pager"><a class="prev" href="conventions.html"><small>上一页</small>‹ 设计约定</a><a class="next" href="changelog.html"><small>下一页</small>变更摘要 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>
