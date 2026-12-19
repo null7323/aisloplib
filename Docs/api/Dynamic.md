@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 5 |
-| 类型 / 别名 | 15 |
-| 方法 / 函数 | 86 |
-| 字段 | 5 |
-| 枚举值 | 10 |
-| 符号总数 | 116 |
-| 已文档化 | 116 |
+| 头文件 | 6 |
+| 类型 / 别名 | 18 |
+| 方法 / 函数 | 89 |
+| 字段 | 7 |
+| 枚举值 | 13 |
+| 符号总数 | 127 |
+| 已文档化 | 127 |
 
 ## 头文件
 
 - `ASL/Dynamic/DynamicDiff.h`
 - `ASL/Dynamic/DynamicDispatch.h`
 - `ASL/Dynamic/DynamicQuery.h`
+- `ASL/Dynamic/DynamicTemplate.h`
 - `ASL/Dynamic/ExpandoObject.h`
 - `ASL/Dynamic/Variant.h`
 
@@ -581,6 +582,109 @@ static bool GroupBy(const DynamicValue& array, StringView path, DynamicValue& ou
 - 参数 `error`：可选错误消息输出。
 - 返回：成功返回 true。
 - 说明：字符串键取原文本，数字/布尔取紧凑 JSON 文本，null 取 "null"， 路径缺失取空串键。
+## ASL/Dynamic/DynamicTemplate.h
+
+#### `DynamicTemplate`（类型）
+
+```cpp
+class DynamicTemplate final {
+```
+
+基于 DynamicValue 上下文的文本模板渲染器。
+
+#### `DynamicTemplate::MissingPolicy`（类型）
+
+```cpp
+enum class MissingPolicy : UInt8 {
+```
+
+占位符路径缺失时的处理策略。
+
+#### `DynamicTemplate::Empty`（枚举值）
+
+```cpp
+Empty = 0
+```
+
+替换为空串。
+
+#### `DynamicTemplate::Keep`（枚举值）
+
+```cpp
+Keep = 1
+```
+
+原样保留占位符（含两侧花括号）。
+
+#### `DynamicTemplate::Error`（枚举值）
+
+```cpp
+Error = 2
+```
+
+视为渲染错误并返回 false。
+
+#### `DynamicTemplate::Options`（类型）
+
+```cpp
+struct Options final {
+```
+
+渲染选项。
+
+#### `DynamicTemplate::Options::EscapeHtml`（字段）
+
+```cpp
+bool EscapeHtml = false
+```
+
+是否对替换文本做 HTML 实体转义。
+
+#### `DynamicTemplate::Options::Missing`（字段）
+
+```cpp
+MissingPolicy Missing = MissingPolicy::Empty
+```
+
+缺失路径处理策略。
+
+#### `DynamicTemplate::Render`（方法）
+
+```cpp
+static bool Render(const DynamicValue& context, StringView templateText, const Options& options, String& output, String& error)
+```
+
+按选项渲染模板。
+
+- 参数 `context`：取值上下文（通常为对象）。
+- 参数 `templateText`：模板文本。
+- 参数 `options`：渲染选项。
+- 参数 `output`：输出：渲染结果；失败时保持不变。
+- 参数 `error`：输出：失败原因；成功时清空。
+- 返回：渲染成功返回 true。
+#### `DynamicTemplate::Render`（方法）
+
+```cpp
+static bool Render(const DynamicValue& context, StringView templateText, String& output, String& error)
+```
+
+以默认选项（缺失为空串、不转义）渲染模板。
+
+- 参数 `context`：取值上下文。
+- 参数 `templateText`：模板文本。
+- 参数 `output`：输出：渲染结果；失败时保持不变。
+- 参数 `error`：输出：失败原因。
+- 返回：渲染成功返回 true。
+#### `DynamicTemplate::EscapeHtml`（方法）
+
+```cpp
+static String EscapeHtml(StringView text)
+```
+
+HTML 实体转义：& < > &quot; &#39;。
+
+- 参数 `text`：原始文本。
+- 返回：转义后文本。
 ## ASL/Dynamic/ExpandoObject.h
 
 #### `DynamicValue`（别名）
