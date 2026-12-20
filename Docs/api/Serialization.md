@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 18 |
-| 类型 / 别名 | 58 |
-| 方法 / 函数 | 435 |
+| 头文件 | 21 |
+| 类型 / 别名 | 61 |
+| 方法 / 函数 | 452 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 581 |
-| 已文档化 | 581 |
+| 符号总数 | 601 |
+| 已文档化 | 601 |
 
 ## 头文件
 
@@ -21,10 +21,13 @@
 - `ASL/Serialization/JsonNumberFast.h`
 - `ASL/Serialization/JsonPatch.h`
 - `ASL/Serialization/JsonPathLite.h`
+- `ASL/Serialization/JsonPointerFast.h`
 - `ASL/Serialization/JsonScan.h`
 - `ASL/Serialization/JsonSchema.h`
 - `ASL/Serialization/JsonSerializer.h`
 - `ASL/Serialization/JsonStringFast.h`
+- `ASL/Serialization/JsonValidateFast.h`
+- `ASL/Serialization/Leb128Fast.h`
 - `ASL/Serialization/Protobuf.h`
 - `ASL/Serialization/Serialization.h`
 - `ASL/Serialization/Utf8JsonReader.h`
@@ -2586,6 +2589,89 @@ static bool TryGetInteger(StringView document, StringView path, Int64& output)
 - 参数 `path`：路径（如 $.a.b[0]）。
 - 参数 `output`：输出整数。
 - 返回：路径存在且为整数返回 true。
+## ASL/Serialization/JsonPointerFast.h
+
+#### `JsonPointerFast`（类型）
+
+```cpp
+class JsonPointerFast final {
+```
+
+JSON Pointer 转义、分段与数组下标解析工具。
+
+#### `JsonPointerFast::JsonPointerFast`（方法）
+
+```cpp
+JsonPointerFast()
+```
+
+静态类，禁止实例化。
+
+#### `JsonPointerFast::EscapeToken`（方法）
+
+```cpp
+static SizeType EscapeToken(StringView token, String& output)
+```
+
+把单个引用令牌转义为 JSON Pointer 片段。
+
+- 参数 `token`：原始键名。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：转义后长度。
+#### `JsonPointerFast::UnescapeToken`（方法）
+
+```cpp
+static bool UnescapeToken(StringView token, String& output)
+```
+
+还原 JSON Pointer 令牌中的 ~0 与 ~1 转义。
+
+- 参数 `token`：已转义令牌。
+- 参数 `output`：输出字符串，先清空后写入；非法输入保持不变。
+- 返回：成功返回 true；~ 后不是 0 或 1 返回 false。
+#### `JsonPointerFast::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView pointer) noexcept
+```
+
+校验整条 JSON Pointer 的语法。
+
+- 参数 `pointer`：指针文本；空串表示整个文档。
+- 返回：空串或以 / 开头且转义合法返回 true。
+#### `JsonPointerFast::CountTokens`（方法）
+
+```cpp
+static SizeType CountTokens(StringView pointer) noexcept
+```
+
+统计 JSON Pointer 中的令牌个数。
+
+- 参数 `pointer`：指针文本。
+- 返回：令牌个数；空指针返回 0，非法指针也返回 0。
+#### `JsonPointerFast::GetToken`（方法）
+
+```cpp
+static bool GetToken(StringView pointer, SizeType index, StringView& rawToken) noexcept
+```
+
+按序号提取指针中的原始（未反转义）令牌视图。
+
+- 参数 `pointer`：指针文本。
+- 参数 `index`：令牌序号，从 0 开始。
+- 参数 `rawToken`：成功时写入原始令牌视图。
+- 返回：存在该令牌返回 true；空指针或越界返回 false。
+#### `JsonPointerFast::ArrayIndex`（方法）
+
+```cpp
+static bool ArrayIndex(StringView rawToken, SizeType& index) noexcept
+```
+
+把数组令牌解析为非负下标（禁止前导零）。
+
+- 参数 `rawToken`：未反转义的令牌，如 "0" 或 "12"。
+- 参数 `index`：成功时写入下标。
+- 返回：合法返回 true；空串、负号、前导零、非数字或溢出返回 false。
 ## ASL/Serialization/JsonScan.h
 
 #### `JsonScan`（类型）
@@ -2953,6 +3039,132 @@ static String Escape(StringView text, bool quoted = true)
 - 参数 `text`：原始文本。
 - 参数 `quoted`：是否包含首尾双引号。
 - 返回：转义后的字符串。
+## ASL/Serialization/JsonValidateFast.h
+
+#### `JsonValidateFast`（类型）
+
+```cpp
+class JsonValidateFast final {
+```
+
+严格 JSON 语法校验工具。
+
+#### `JsonValidateFast::JsonValidateFast`（方法）
+
+```cpp
+JsonValidateFast()
+```
+
+静态类，禁止实例化。
+
+#### `JsonValidateFast::Validate`（方法）
+
+```cpp
+static bool Validate(StringView text) noexcept
+```
+
+校验文本是否为完整合法的 JSON 值（允许首尾空白）。
+
+- 参数 `text`：待校验文本。
+- 返回：合法返回 true；空文本或存在尾随内容返回 false。
+#### `JsonValidateFast::ValidateNumber`（方法）
+
+```cpp
+static bool ValidateNumber(StringView text) noexcept
+```
+
+校验文本是否为单个合法 JSON 数字（不含首尾空白）。
+
+- 参数 `text`：数字文本。
+- 返回：符合 JSON number 文法返回 true。
+## ASL/Serialization/Leb128Fast.h
+
+#### `Leb128Fast`（类型）
+
+```cpp
+class Leb128Fast final {
+```
+
+LEB128 变长整数编码与解码工具。
+
+#### `Leb128Fast::Leb128Fast`（方法）
+
+```cpp
+Leb128Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Leb128Fast::EncodedLengthUInt`（方法）
+
+```cpp
+static SizeType EncodedLengthUInt(UInt64 value) noexcept
+```
+
+计算无符号 LEB128 编码字节数。
+
+- 参数 `value`：无符号值。
+- 返回：1..10 字节。
+#### `Leb128Fast::EncodedLengthInt`（方法）
+
+```cpp
+static SizeType EncodedLengthInt(Int64 value) noexcept
+```
+
+计算有符号 LEB128 编码字节数。
+
+- 参数 `value`：有符号值。
+- 返回：1..10 字节。
+#### `Leb128Fast::EncodeUInt`（方法）
+
+```cpp
+static SizeType EncodeUInt(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把无符号整数编码为 LEB128。
+
+- 参数 `value`：待编码值。
+- 参数 `output`：输出字节缓冲。
+- 参数 `capacity`：输出缓冲容量。
+- 返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。
+#### `Leb128Fast::DecodeUInt`（方法）
+
+```cpp
+static bool DecodeUInt(const UInt8* data, SizeType length, UInt64& value, SizeType& consumed) noexcept
+```
+
+解码无符号 LEB128。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：输入字节数。
+- 参数 `value`：成功时写入解码值。
+- 参数 `consumed`：成功时写入消耗字节数。
+- 返回：成功返回 true；截断或溢出返回 false 且不改输出。
+#### `Leb128Fast::EncodeInt`（方法）
+
+```cpp
+static SizeType EncodeInt(Int64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把有符号整数编码为 SLEB128。
+
+- 参数 `value`：待编码值。
+- 参数 `output`：输出字节缓冲。
+- 参数 `capacity`：输出缓冲容量。
+- 返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。
+#### `Leb128Fast::DecodeInt`（方法）
+
+```cpp
+static bool DecodeInt(const UInt8* data, SizeType length, Int64& value, SizeType& consumed) noexcept
+```
+
+解码有符号 SLEB128。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：输入字节数。
+- 参数 `value`：成功时写入解码值。
+- 参数 `consumed`：成功时写入消耗字节数。
+- 返回：成功返回 true；截断或格式非法返回 false 且不改输出。
 ## ASL/Serialization/Protobuf.h
 
 #### `WireType`（类型）

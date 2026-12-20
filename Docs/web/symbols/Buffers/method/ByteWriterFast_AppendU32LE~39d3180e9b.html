@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteWriterFast::AppendU32LE（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Buffers.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Buffers.html">Buffers</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ByteWriterFast::AppendU32LE</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Buffers/ByteWriterFast.h</code> · 第 58 行 · 命名空间 <code>ASL::Buffers</code></p>
+<h2>签名</h2>
+<pre><code>static void AppendU32LE(String&amp; output, UInt32 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>追加小端 32 位整数。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::AppendU32LE(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>String&amp;</code></td><td>目标缓冲。</td></tr><tr><td><code>value</code></td><td><code>UInt32</code></td><td>待写入值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Buffers/ByteWriterFast.h&quot;
+
+ASL::String output{};
+ASL::Buffers::ByteWriterFast::AppendU32LE(output, 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Buffers/method/ByteWriterFast_ByteWriterFast~8da3804f82.html">ByteWriterFast::ByteWriterFast</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendU8~3dec8328fe.html">ByteWriterFast::AppendU8</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendU16LE~4ce2934b66.html">ByteWriterFast::AppendU16LE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendU16BE~c4ad0f30bc.html">ByteWriterFast::AppendU16BE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendU32LE~39d3180e9b.html">ByteWriterFast::AppendU32LE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendU32BE~110b080ee4.html">ByteWriterFast::AppendU32BE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendU64LE~d98bb79f78.html">ByteWriterFast::AppendU64LE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendU64BE~de89fa93fc.html">ByteWriterFast::AppendU64BE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendBytes~feefbcc8cd.html">ByteWriterFast::AppendBytes</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_AppendZeros~78ad2eac15.html">ByteWriterFast::AppendZeros</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_PatchU16LE~e3249977fb.html">ByteWriterFast::PatchU16LE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_PatchU32BE~282356a334.html">ByteWriterFast::PatchU32BE</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/ByteWriterFast_PatchU32LE~c1bec704d4.html">ByteWriterFast::PatchU32LE</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

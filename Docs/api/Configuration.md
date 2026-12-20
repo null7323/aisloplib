@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 8 |
-| 类型 / 别名 | 32 |
-| 方法 / 函数 | 174 |
+| 头文件 | 9 |
+| 类型 / 别名 | 33 |
+| 方法 / 函数 | 178 |
 | 字段 | 28 |
 | 枚举值 | 20 |
-| 符号总数 | 254 |
-| 已文档化 | 254 |
+| 符号总数 | 259 |
+| 已文档化 | 259 |
 
 ## 头文件
 
 - `ASL/Configuration/ConfigurationBuilder.h`
 - `ASL/Configuration/ConfigurationManager.h`
+- `ASL/Configuration/EnvExpandFast.h`
 - `ASL/Configuration/FeatureToggle.h`
 - `ASL/Configuration/IniScanFast.h`
 - `ASL/Configuration/PolicyEvaluator.h`
@@ -1286,6 +1287,61 @@ static void Refresh()
 重新从磁盘读取（修改配置文件后调用）
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Configuration/EnvExpandFast.h
+
+#### `EnvExpandFast`（类型）
+
+```cpp
+class EnvExpandFast final {
+```
+
+环境变量占位符展开工具。
+
+#### `EnvExpandFast::EnvExpandFast`（方法）
+
+```cpp
+EnvExpandFast()
+```
+
+静态类，禁止实例化。
+
+#### `EnvExpandFast::IsValidName`（方法）
+
+```cpp
+static bool IsValidName(StringView name) noexcept
+```
+
+判断名称是否由字母/下划线开头且仅含字母数字下划线。
+
+- 参数 `name`：变量名。
+- 返回：合法返回 true；空串或含非法字符返回 false。
+#### `EnvExpandFast::Expand`（方法）
+
+```cpp
+static SizeType Expand(StringView text, TResolver resolve, String& output)
+```
+
+使用回调解析变量并展开文本。
+
+- 参数 `text`：含占位符的文本。
+- 参数 `resolve`：变量解析回调；未知变量返回空视图表示展开为空。
+- 参数 `output`：输出字符串，先清空后写入。
+- 类型参数 `TResolver`：可调用类型，接收变量名 StringView 并返回 StringView 替换值。
+- 返回：输出字节数。
+#### `EnvExpandFast::ExpandTable`（方法）
+
+```cpp
+static SizeType ExpandTable(StringView text, const StringView* names, const StringView* values, SizeType count, String& output)
+```
+
+使用名称/值表展开文本（同名取第一次出现）。
+
+- 参数 `text`：含占位符的文本。
+- 参数 `names`：变量名数组。
+- 参数 `values`：变量值数组，与 names 等长。
+- 参数 `count`：表项个数。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
 ## ASL/Configuration/FeatureToggle.h
 
 #### `FeatureToggle`（类型）

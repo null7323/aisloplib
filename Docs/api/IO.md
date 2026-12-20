@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 47 |
-| 类型 / 别名 | 202 |
-| 方法 / 函数 | 1045 |
+| 头文件 | 48 |
+| 类型 / 别名 | 203 |
+| 方法 / 函数 | 1050 |
 | 字段 | 139 |
 | 枚举值 | 113 |
-| 符号总数 | 1499 |
-| 已文档化 | 1499 |
+| 符号总数 | 1505 |
+| 已文档化 | 1505 |
 
 ## 头文件
 
@@ -25,6 +25,7 @@
 - `ASL/IO/IO.h`
 - `ASL/IO/LineTail.h`
 - `ASL/IO/Path.h`
+- `ASL/IO/PathNormalizeFast.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
@@ -2472,6 +2473,65 @@ inline String Path::GetFullPath(const String& path)
 
 - 参数 `path`：输入参数 `path`。
 - 返回：操作结果。
+## ASL/IO/PathNormalizeFast.h
+
+#### `PathNormalizeFast`（类型）
+
+```cpp
+class PathNormalizeFast final {
+```
+
+POSIX 风格词法路径规范化与组成部分提取工具。
+
+#### `PathNormalizeFast::PathNormalizeFast`（方法）
+
+```cpp
+PathNormalizeFast()
+```
+
+静态类，禁止实例化。
+
+#### `PathNormalizeFast::IsAbsolute`（方法）
+
+```cpp
+static bool IsAbsolute(StringView path) noexcept
+```
+
+判断路径是否以分隔符开头（绝对路径）。
+
+- 参数 `path`：路径文本。
+- 返回：以 '/' 或 '\\' 开头返回 true。
+#### `PathNormalizeFast::Normalize`（方法）
+
+```cpp
+static SizeType Normalize(StringView path, String& output)
+```
+
+规范化路径文本（'\\' 视为分隔符，输出统一用 '/'）。
+
+- 参数 `path`：原始路径。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `PathNormalizeFast::FileName`（方法）
+
+```cpp
+static StringView FileName(StringView path) noexcept
+```
+
+提取最后一个分隔符之后的文件名词。
+
+- 参数 `path`：路径文本。
+- 返回：文件名视图；尾部为分隔符或空路径时为空。
+#### `PathNormalizeFast::Extension`（方法）
+
+```cpp
+static StringView Extension(StringView path) noexcept
+```
+
+提取文件名最后一个点开始的扩展名（含点）。
+
+- 参数 `path`：路径文本。
+- 返回：扩展名视图；无扩展名或以点开头的隐藏文件返回空。
 ## ASL/IO/PathTemplate.h
 
 #### `PathTemplate`（类型）

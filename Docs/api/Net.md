@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 90 |
-| 类型 / 别名 | 320 |
-| 方法 / 函数 | 1246 |
+| 头文件 | 93 |
+| 类型 / 别名 | 323 |
+| 方法 / 函数 | 1265 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2586 |
-| 已文档化 | 2586 |
+| 符号总数 | 2608 |
+| 已文档化 | 2608 |
 
 ## 头文件
 
@@ -26,10 +26,12 @@
 - `ASL/Net/HttpMiddleware.h`
 - `ASL/Net/HttpQueryScan.h`
 - `ASL/Net/HttpRouter.h`
+- `ASL/Net/HttpStatusFast.h`
 - `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
 - `ASL/Net/Ipv4ParseFast.h`
+- `ASL/Net/Ipv6TextFast.h`
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
@@ -44,6 +46,7 @@
 - `ASL/Net/Pop3Parser.h`
 - `ASL/Net/ProxyProtocol.h`
 - `ASL/Net/QpackStatic.h`
+- `ASL/Net/QueryStringFast.h`
 - `ASL/Net/QuicPacket.h`
 - `ASL/Net/RadiusPacket.h`
 - `ASL/Net/RateLimiting.h`
@@ -1842,6 +1845,115 @@ String ToText() const
 把路由表打印成文本（每行一条，便于日志排查）。
 
 - 返回：路由表文本。
+## ASL/Net/HttpStatusFast.h
+
+#### `HttpStatusFast`（类型）
+
+```cpp
+class HttpStatusFast final {
+```
+
+HTTP 状态码分类、原因短语与解析工具。
+
+#### `HttpStatusFast::HttpStatusFast`（方法）
+
+```cpp
+HttpStatusFast()
+```
+
+静态类，禁止实例化。
+
+#### `HttpStatusFast::Reason`（方法）
+
+```cpp
+static const char* Reason(UInt16 status) noexcept
+```
+
+返回状态码对应的标准原因短语。
+
+- 参数 `status`：三位状态码。
+- 返回：静态原因短语；未知状态码返回 "Unknown"。
+#### `HttpStatusFast::Category`（方法）
+
+```cpp
+static UInt8 Category(UInt16 status) noexcept
+```
+
+返回状态码所属类别（1..5）。
+
+- 参数 `status`：状态码。
+- 返回：status/100；不在 100..599 范围返回 0。
+#### `HttpStatusFast::IsInformational`（方法）
+
+```cpp
+static bool IsInformational(UInt16 status) noexcept
+```
+
+判断是否为 1xx 信息响应。
+
+- 参数 `status`：状态码。
+- 返回：1xx 返回 true。
+#### `HttpStatusFast::IsSuccess`（方法）
+
+```cpp
+static bool IsSuccess(UInt16 status) noexcept
+```
+
+判断是否为 2xx 成功响应。
+
+- 参数 `status`：状态码。
+- 返回：2xx 返回 true。
+#### `HttpStatusFast::IsRedirect`（方法）
+
+```cpp
+static bool IsRedirect(UInt16 status) noexcept
+```
+
+判断是否为 3xx 重定向响应。
+
+- 参数 `status`：状态码。
+- 返回：3xx 返回 true。
+#### `HttpStatusFast::IsClientError`（方法）
+
+```cpp
+static bool IsClientError(UInt16 status) noexcept
+```
+
+判断是否为 4xx 客户端错误。
+
+- 参数 `status`：状态码。
+- 返回：4xx 返回 true。
+#### `HttpStatusFast::IsServerError`（方法）
+
+```cpp
+static bool IsServerError(UInt16 status) noexcept
+```
+
+判断是否为 5xx 服务端错误。
+
+- 参数 `status`：状态码。
+- 返回：5xx 返回 true。
+#### `HttpStatusFast::IsError`（方法）
+
+```cpp
+static bool IsError(UInt16 status) noexcept
+```
+
+判断是否为错误响应（4xx 或 5xx）。
+
+- 参数 `status`：状态码。
+- 返回：4xx 或 5xx 返回 true。
+#### `HttpStatusFast::TryParseCode`（方法）
+
+```cpp
+static bool TryParseCode(StringView text, UInt16& status) noexcept
+```
+
+把严格三位数字文本解析为状态码。
+
+- 参数 `text`：输入文本，必须恰好三个 ASCII 数字。
+- 参数 `status`：成功时写入状态码。
+- 返回：解析成功返回 true；长度不符或含非数字返回 false。
 ## ASL/Net/Icmpv6Packet.h
 
 #### `Icmpv6Echo`（类型）
@@ -2190,6 +2302,57 @@ static bool AppendNormalized(StringView text, String& output)
 - 参数 `text`：IPv4 文本。
 - 参数 `output`：追加目标。
 - 返回：合法并追加成功返回 true。
+## ASL/Net/Ipv6TextFast.h
+
+#### `Ipv6TextFast`（类型）
+
+```cpp
+class Ipv6TextFast final {
+```
+
+IPv6 文本解析与前缀比较工具。
+
+#### `Ipv6TextFast::Ipv6TextFast`（方法）
+
+```cpp
+Ipv6TextFast()
+```
+
+静态类，禁止实例化。
+
+#### `Ipv6TextFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt8* output) noexcept
+```
+
+把 IPv6 文本解析为 16 字节大端地址。
+
+- 参数 `text`：IPv6 文本，支持 :: 压缩与内嵌 IPv4 尾部。
+- 参数 `output`：长度至少 16 字节的输出缓冲，失败时保持不变。
+- 返回：解析成功返回 true；格式非法返回 false。
+#### `Ipv6TextFast::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+判断文本是否为合法 IPv6 地址。
+
+- 参数 `text`：IPv6 文本。
+- 返回：合法返回 true。
+#### `Ipv6TextFast::PrefixEqual`（方法）
+
+```cpp
+static bool PrefixEqual(const UInt8* left, const UInt8* right, UInt32 bits) noexcept
+```
+
+比较两个 128 位地址的前 bits 位是否相同。
+
+- 参数 `left`：左地址 16 字节。
+- 参数 `right`：右地址 16 字节。
+- 参数 `bits`：比较的前缀位数，超过 128 按 128 处理。
+- 返回：前缀相同返回 true；空指针返回 false。
 ## ASL/Net/IrcMessage.h
 
 #### `IrcMessage`（类型）
@@ -4615,6 +4778,71 @@ static bool DecodeFields(const UInt8* data, SizeType size, std::vector<QpackFiel
 
 解码一组字段行（要求全部字节消耗完）。
 
+## ASL/Net/QueryStringFast.h
+
+#### `QueryStringFast`（类型）
+
+```cpp
+class QueryStringFast final {
+```
+
+URL 查询串键值遍历与百分号解码工具。
+
+#### `QueryStringFast::QueryStringFast`（方法）
+
+```cpp
+QueryStringFast()
+```
+
+静态类，禁止实例化。
+
+#### `QueryStringFast::NextPair`（方法）
+
+```cpp
+static bool NextPair(StringView query, SizeType& offset, StringView& key, StringView& value) noexcept
+```
+
+读取下一个查询键值对。
+
+- 参数 `query`：查询串（可含前导 ?）。
+- 参数 `offset`：读写字节偏移，首次传入 0。
+- 参数 `key`：输出等号前的原始键视图。
+- 参数 `value`：输出等号后的原始值视图；无等号时为空。
+- 返回：读到键值对返回 true；结束时返回 false。
+#### `QueryStringFast::CountPairs`（方法）
+
+```cpp
+static SizeType CountPairs(StringView query) noexcept
+```
+
+统计查询串中非空键值对数量。
+
+- 参数 `query`：查询串。
+- 返回：键值对个数。
+#### `QueryStringFast::Find`（方法）
+
+```cpp
+static bool Find(StringView query, StringView wantedKey, StringView& value) noexcept
+```
+
+按键查找第一个匹配的原始值视图。
+
+- 参数 `query`：查询串。
+- 参数 `wantedKey`：要查找的完整键（未解码）。
+- 参数 `value`：找到时写入原始值视图。
+- 返回：找到返回 true；否则返回 false 且不改 value。
+#### `QueryStringFast::PercentDecode`（方法）
+
+```cpp
+static bool PercentDecode(StringView input, bool plusAsSpace, String& output)
+```
+
+对单个组件做百分号解码。
+
+- 参数 `input`：原始组件视图。
+- 参数 `plusAsSpace`：是否把 '+' 解码为空格。
+- 参数 `output`：输出字符串，先清空后写入；非法输入保持不变。
+- 返回：解码成功返回 true；存在不完整或非法 % 转义返回 false。
 ## ASL/Net/QuicPacket.h
 
 #### `QuicPacketType`（类型）

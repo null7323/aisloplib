@@ -4,21 +4,25 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 54 |
-| 方法 / 函数 | 480 |
+| 头文件 | 32 |
+| 类型 / 别名 | 58 |
+| 方法 / 函数 | 506 |
 | 字段 | 17 |
 | 枚举值 | 6 |
-| 符号总数 | 557 |
-| 已文档化 | 557 |
+| 符号总数 | 587 |
+| 已文档化 | 587 |
 
 ## 头文件
 
 - `ASL/Buffers/ArrayBufferWriter.h`
 - `ASL/Buffers/ArrayPool.h`
 - `ASL/Buffers/ArrayPoolBufferWriter.h`
+- `ASL/Buffers/BufferDiffFast.h`
+- `ASL/Buffers/BufferRepeatFast.h`
 - `ASL/Buffers/Buffers.h`
+- `ASL/Buffers/BytePatternFast.h`
 - `ASL/Buffers/ByteReaderFast.h`
+- `ASL/Buffers/ByteSwapFast.h`
 - `ASL/Buffers/ByteWriterFast.h`
 - `ASL/Buffers/MemoryExtensions.h`
 - `ASL/Buffers/MemoryPool.h`
@@ -532,6 +536,258 @@ void Clear() noexcept
 清空已写内容（保留底层缓冲，供下一轮复用）
 
 - 返回：返回计数、长度或容量；空对象返回 0。
+## ASL/Buffers/BufferDiffFast.h
+
+#### `BufferDiffFast`（类型）
+
+```cpp
+class BufferDiffFast final {
+```
+
+字节缓冲差异与重叠长度计算工具。
+
+#### `BufferDiffFast::BufferDiffFast`（方法）
+
+```cpp
+BufferDiffFast()
+```
+
+静态类，禁止实例化。
+
+#### `BufferDiffFast::CommonPrefix`（方法）
+
+```cpp
+static SizeType CommonPrefix(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept
+```
+
+计算两个缓冲的公共前缀字节数。
+
+- 参数 `left`：左缓冲。
+- 参数 `leftLength`：左字节数。
+- 参数 `right`：右缓冲。
+- 参数 `rightLength`：右字节数。
+- 返回：公共前缀长度；空指针按长度 0 处理。
+#### `BufferDiffFast::CommonSuffix`（方法）
+
+```cpp
+static SizeType CommonSuffix(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept
+```
+
+计算两个缓冲的公共后缀字节数。
+
+- 参数 `left`：左缓冲。
+- 参数 `leftLength`：左字节数。
+- 参数 `right`：右缓冲。
+- 参数 `rightLength`：右字节数。
+- 返回：公共后缀长度；空指针按长度 0 处理。
+#### `BufferDiffFast::FirstDifference`（方法）
+
+```cpp
+static SizeType FirstDifference(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept
+```
+
+返回两个缓冲首个不同字节的位置。
+
+- 参数 `left`：左缓冲。
+- 参数 `leftLength`：左字节数。
+- 参数 `right`：右缓冲。
+- 参数 `rightLength`：右字节数。
+- 返回：首个不同下标；一方为另一方前缀时返回较短长度。
+#### `BufferDiffFast::Equal`（方法）
+
+```cpp
+static bool Equal(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept
+```
+
+判断两个缓冲长度与内容是否完全相等。
+
+- 参数 `left`：左缓冲。
+- 参数 `leftLength`：左字节数。
+- 参数 `right`：右缓冲。
+- 参数 `rightLength`：右字节数。
+- 返回：完全相等返回 true；两个空缓冲视为相等。
+#### `BufferDiffFast::SuffixPrefixOverlap`（方法）
+
+```cpp
+static SizeType SuffixPrefixOverlap(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept
+```
+
+计算左缓冲后缀与右缓冲前缀的最大重叠长度。
+
+- 参数 `left`：左缓冲。
+- 参数 `leftLength`：左字节数。
+- 参数 `right`：右缓冲。
+- 参数 `rightLength`：右字节数。
+- 返回：最大重叠字节数；无重叠或空指针返回 0。
+## ASL/Buffers/BufferRepeatFast.h
+
+#### `BufferRepeatFast`（类型）
+
+```cpp
+class BufferRepeatFast final {
+```
+
+周期缓冲填充与周期长度计算工具。
+
+#### `BufferRepeatFast::BufferRepeatFast`（方法）
+
+```cpp
+BufferRepeatFast()
+```
+
+静态类，禁止实例化。
+
+#### `BufferRepeatFast::Repeat`（方法）
+
+```cpp
+static SizeType Repeat(UInt8* destination, SizeType length, const UInt8* pattern, SizeType patternLength) noexcept
+```
+
+把模式重复写入目标缓冲，末尾不足一个周期时截断。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `length`：要写入的字节数。
+- 参数 `pattern`：周期模式。
+- 参数 `patternLength`：模式长度，必须大于 0。
+- 返回：写入字节数（等于 length）；参数非法返回 0。
+#### `BufferRepeatFast::MinimalPeriod`（方法）
+
+```cpp
+static SizeType MinimalPeriod(const UInt8* data, SizeType length)
+```
+
+计算缓冲的最小周期长度（允许末尾为不完整周期）。
+
+- 参数 `data`：缓冲。
+- 参数 `length`：字节数。
+- 返回：最小周期；空缓冲返回 0。
+#### `BufferRepeatFast::IsRepeating`（方法）
+
+```cpp
+static bool IsRepeating(const UInt8* data, SizeType length, SizeType unitLength) noexcept
+```
+
+判断缓冲是否由长度 unitLength 的重复单元组成。
+
+- 参数 `data`：缓冲。
+- 参数 `length`：字节数。
+- 参数 `unitLength`：单元长度，必须为 0 到 length 之间。
+- 返回：每个字节都等于 data[i % unitLength] 时返回 true。
+#### `BufferRepeatFast::Fill`（方法）
+
+```cpp
+static SizeType Fill(UInt8* destination, SizeType length, UInt8 value) noexcept
+```
+
+用单字节值填充整个缓冲。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `length`：字节数。
+- 参数 `value`：填充字节。
+- 返回：写入字节数；空指针返回 0。
+## ASL/Buffers/BytePatternFast.h
+
+#### `BytePatternFast`（类型）
+
+```cpp
+class BytePatternFast final {
+```
+
+字节缓冲查找、周期填充与异或工具。
+
+#### `BytePatternFast::BytePatternFast`（方法）
+
+```cpp
+BytePatternFast()
+```
+
+静态类，禁止实例化。
+
+#### `BytePatternFast::FindByte`（方法）
+
+```cpp
+static SizeType FindByte(const UInt8* data, SizeType length, UInt8 value) noexcept
+```
+
+查找指定字节首次出现位置。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `value`：目标字节。
+- 返回：首次出现的下标；未找到或空缓冲返回 length。
+#### `BytePatternFast::FindAny`（方法）
+
+```cpp
+static SizeType FindAny(const UInt8* data, SizeType length, const UInt8* needles, SizeType needleCount) noexcept
+```
+
+查找任意目标字节首次出现位置（目标集合构建 256 项位图）。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `needles`：目标字节数组。
+- 参数 `needleCount`：目标字节个数。
+- 返回：首次命中下标；未命中、空输入或空集合返回 length。
+#### `BytePatternFast::CountByte`（方法）
+
+```cpp
+static SizeType CountByte(const UInt8* data, SizeType length, UInt8 value) noexcept
+```
+
+统计指定字节在缓冲中的出现次数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `value`：目标字节。
+- 返回：出现次数；空缓冲返回 0。
+#### `BytePatternFast::FillPattern`（方法）
+
+```cpp
+static SizeType FillPattern(UInt8* destination, SizeType length, const UInt8* pattern, SizeType patternLength) noexcept
+```
+
+用周期模式重复填充目标缓冲。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `length`：目标字节数。
+- 参数 `pattern`：周期模式字节。
+- 参数 `patternLength`：模式长度，必须大于 0。
+- 返回：写入字节数（等于 length）；参数非法返回 0。
+#### `BytePatternFast::CheckPattern`（方法）
+
+```cpp
+static bool CheckPattern(const UInt8* data, SizeType length, const UInt8* pattern, SizeType patternLength) noexcept
+```
+
+检查缓冲是否完全由周期模式重复组成（末周期可截断）。
+
+- 参数 `data`：待检查缓冲。
+- 参数 `length`：字节数。
+- 参数 `pattern`：周期模式字节。
+- 参数 `patternLength`：模式长度，必须大于 0。
+- 返回：完全匹配返回 true；参数非法或空模式返回 false。
+#### `BytePatternFast::Reverse`（方法）
+
+```cpp
+static void Reverse(UInt8* data, SizeType length) noexcept
+```
+
+原地反转字节顺序。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+#### `BytePatternFast::XorInPlace`（方法）
+
+```cpp
+static SizeType XorInPlace(UInt8* data, SizeType length, UInt8 key) noexcept
+```
+
+原地用单字节密钥异或缓冲。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `key`：异或密钥。
+- 返回：处理的字节数；空指针返回 0。
 ## ASL/Buffers/ByteReaderFast.h
 
 #### `ByteReaderFast`（类型）
@@ -694,6 +950,87 @@ static bool Skip(Cursor& cursor, SizeType count) noexcept
 - 参数 `cursor`：读写游标。
 - 参数 `count`：要跳过的字节数。
 - 返回：剩余字节足够并完成推进返回 true；否则游标不变。
+## ASL/Buffers/ByteSwapFast.h
+
+#### `ByteSwapFast`（类型）
+
+```cpp
+class ByteSwapFast final {
+```
+
+16/32/64 位整数字节序翻转工具。
+
+#### `ByteSwapFast::ByteSwapFast`（方法）
+
+```cpp
+ByteSwapFast()
+```
+
+静态类，禁止实例化。
+
+#### `ByteSwapFast::Swap16`（方法）
+
+```cpp
+static UInt16 Swap16(UInt16 value) noexcept
+```
+
+翻转 16 位整数的高低字节。
+
+- 参数 `value`：输入值。
+- 返回：字节序翻转后的值。
+#### `ByteSwapFast::Swap32`（方法）
+
+```cpp
+static UInt32 Swap32(UInt32 value) noexcept
+```
+
+翻转 32 位整数的四个字节。
+
+- 参数 `value`：输入值。
+- 返回：字节序翻转后的值。
+#### `ByteSwapFast::Swap64`（方法）
+
+```cpp
+static UInt64 Swap64(UInt64 value) noexcept
+```
+
+翻转 64 位整数的八个字节。
+
+- 参数 `value`：输入值。
+- 返回：字节序翻转后的值。
+#### `ByteSwapFast::Swap16Array`（方法）
+
+```cpp
+static SizeType Swap16Array(UInt16* values, SizeType count) noexcept
+```
+
+原地翻转 16 位整型数组的每个元素。
+
+- 参数 `values`：数组首地址。
+- 参数 `count`：元素个数。
+- 返回：处理的元素个数；空指针返回 0。
+#### `ByteSwapFast::Swap32Array`（方法）
+
+```cpp
+static SizeType Swap32Array(UInt32* values, SizeType count) noexcept
+```
+
+原地翻转 32 位整型数组的每个元素。
+
+- 参数 `values`：数组首地址。
+- 参数 `count`：元素个数。
+- 返回：处理的元素个数；空指针返回 0。
+#### `ByteSwapFast::Swap64Array`（方法）
+
+```cpp
+static SizeType Swap64Array(UInt64* values, SizeType count) noexcept
+```
+
+原地翻转 64 位整型数组的每个元素。
+
+- 参数 `values`：数组首地址。
+- 参数 `count`：元素个数。
+- 返回：处理的元素个数；空指针返回 0。
 ## ASL/Buffers/ByteWriterFast.h
 
 #### `ByteWriterFast`（类型）

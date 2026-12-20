@@ -18,7 +18,7 @@
 namespace ASL::Text
 {
     /// <summary>粗粒度词法单元类别。</summary>
-    enum class TokenKind : UInt8
+    enum class TokenScanKind : UInt8
     {
         /// <summary>输入结束标记。</summary>
         End = 0,
@@ -35,12 +35,12 @@ namespace ASL::Text
     };
 
     /// <summary>扫描得到的词法单元视图。</summary>
-    struct Token
+    struct TokenScanToken
     {
         /// <summary>token 文本（未闭合字符串为剩余输入）。</summary>
         StringView Text;
         /// <summary>token 类别；输入结束时为 End。</summary>
-        TokenKind Kind = TokenKind::End;
+        TokenScanKind Kind = TokenScanKind::End;
     };
 
     /// <summary>零拷贝词法扫描工具。</summary>
@@ -55,10 +55,10 @@ namespace ASL::Text
         /// <param name="offset">读写字节偏移，成功后推进到 token 末尾。</param>
         /// <param name="token">输出 token 视图与类别。</param>
         /// <returns>读到 token 返回 true；输入空白或结束时返回 false（token.Kind 为 End）。</returns>
-        static bool Next(StringView text, SizeType& offset, Token& token) noexcept
+        static bool Next(StringView text, SizeType& offset, TokenScanToken& token) noexcept
         {
             token.Text = StringView();
-            token.Kind = TokenKind::End;
+            token.Kind = TokenScanKind::End;
             const SizeType length = text.Length();
             SizeType pos = offset;
             while (pos < length && IsSpace(text[pos])) { ++pos; }
@@ -73,7 +73,7 @@ namespace ASL::Text
                 const SizeType start = pos++;
                 while (pos < length && IsIdentifierPart(text[pos])) { ++pos; }
                 token.Text = text.SubView(start, pos - start);
-                token.Kind = TokenKind::Identifier;
+                token.Kind = TokenScanKind::Identifier;
                 offset = pos;
                 return true;
             }
@@ -106,7 +106,7 @@ namespace ASL::Text
                     }
                 }
                 token.Text = text.SubView(start, pos - start);
-                token.Kind = TokenKind::Number;
+                token.Kind = TokenScanKind::Number;
                 offset = pos;
                 return true;
             }
@@ -130,13 +130,13 @@ namespace ASL::Text
                     }
                 }
                 token.Text = text.SubView(start, pos - start);
-                token.Kind = closed ? TokenKind::String : TokenKind::Unknown;
+                token.Kind = closed ? TokenScanKind::String : TokenScanKind::Unknown;
                 offset = pos;
                 return true;
             }
             ++pos;
             token.Text = text.SubView(pos - 1, 1);
-            token.Kind = TokenKind::Operator;
+            token.Kind = TokenScanKind::Operator;
             offset = pos;
             return true;
         }

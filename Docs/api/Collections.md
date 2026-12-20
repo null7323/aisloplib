@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 118 |
-| 类型 / 别名 | 344 |
-| 方法 / 函数 | 2270 |
+| 头文件 | 123 |
+| 类型 / 别名 | 349 |
+| 方法 / 函数 | 2315 |
 | 字段 | 73 |
 | 枚举值 | 5 |
-| 符号总数 | 2692 |
-| 已文档化 | 2692 |
+| 符号总数 | 2742 |
+| 已文档化 | 2742 |
 
 ## 头文件
 
@@ -28,6 +28,7 @@
 - `ASL/Collections/BitMatrix.h`
 - `ASL/Collections/BitSet2D.h`
 - `ASL/Collections/BitSetIterFast.h`
+- `ASL/Collections/BitSetScanFast.h`
 - `ASL/Collections/BitpackedVector.h`
 - `ASL/Collections/BloomFilter.h`
 - `ASL/Collections/BoundedQueue.h`
@@ -71,10 +72,12 @@
 - `ASL/Collections/List.h`
 - `ASL/Collections/LruCacheTtl.h`
 - `ASL/Collections/LsmMemTable.h`
+- `ASL/Collections/MedianTrackerFast.h`
 - `ASL/Collections/MinMaxHeap.h`
 - `ASL/Collections/MinMaxQueue.h`
 - `ASL/Collections/MinMaxStack.h`
 - `ASL/Collections/MultiDictionary.h`
+- `ASL/Collections/OrderStatisticFast.h`
 - `ASL/Collections/OrderedDictionary.h`
 - `ASL/Collections/PackedBitset.h`
 - `ASL/Collections/PairingHeap.h`
@@ -100,6 +103,7 @@
 - `ASL/Collections/SkewHeap.h`
 - `ASL/Collections/SkipList.h`
 - `ASL/Collections/SortFast.h`
+- `ASL/Collections/SortedArrayOpsFast.h`
 - `ASL/Collections/SortedDictionary.h`
 - `ASL/Collections/SortedList.h`
 - `ASL/Collections/SortedSet.h`
@@ -111,6 +115,7 @@
 - `ASL/Collections/SplayTree.h`
 - `ASL/Collections/SqrtDecomposition.h`
 - `ASL/Collections/Stack.h`
+- `ASL/Collections/StaticBitVectorFast.h`
 - `ASL/Collections/StaticVector.h`
 - `ASL/Collections/Succinct.h`
 - `ASL/Collections/Treap.h`
@@ -2535,6 +2540,110 @@ static SizeType CollectSet(const UInt64* words, SizeType bitCount, List<SizeType
 - 参数 `output`：输出列表（调用前清空）。
 - 参数 `limit`：最多收集个数；0 表示不限制。
 - 返回：实际收集个数。
+## ASL/Collections/BitSetScanFast.h
+
+#### `BitSetScanFast`（类型）
+
+```cpp
+class BitSetScanFast final {
+```
+
+位向量区间操作与置位位扫描工具。
+
+#### `BitSetScanFast::BitSetScanFast`（方法）
+
+```cpp
+BitSetScanFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitSetScanFast::WordCount`（方法）
+
+```cpp
+static SizeType WordCount(SizeType bitCount) noexcept
+```
+
+计算容纳指定位数需要的 UInt64 字个数。
+
+- 参数 `bitCount`：逻辑位数。
+- 返回：字个数；0 位返回 0。
+#### `BitSetScanFast::SetRange`（方法）
+
+```cpp
+static SizeType SetRange(UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+把区间内所有位置为 1（超出逻辑位数的尾部保持为 0）。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：实际置位的位数；空指针或空区间返回 0。
+#### `BitSetScanFast::ClearRange`（方法）
+
+```cpp
+static SizeType ClearRange(UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+把区间内所有位清零。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：实际清除的位数；空指针或空区间返回 0。
+#### `BitSetScanFast::CountRange`（方法）
+
+```cpp
+static SizeType CountRange(const UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+统计区间内置位的个数。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：区间内 1 的个数；空指针或空区间返回 0。
+#### `BitSetScanFast::AnyInRange`（方法）
+
+```cpp
+static bool AnyInRange(const UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+判断区间内是否存在至少一个置位。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：存在置位返回 true；否则返回 false。
+#### `BitSetScanFast::NextSetBit`（方法）
+
+```cpp
+static SizeType NextSetBit(const UInt64* words, SizeType bitCount, SizeType from) noexcept
+```
+
+查找从 from 起第一个置位的位置。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `from`：起始位下标。
+- 返回：首个为 1 的下标；不存在返回 bitCount。
+#### `BitSetScanFast::NextClearBit`（方法）
+
+```cpp
+static SizeType NextClearBit(const UInt64* words, SizeType bitCount, SizeType from) noexcept
+```
+
+查找从 from 起第一个清零的位置。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `from`：起始位下标。
+- 返回：首个为 0 的下标；不存在返回 bitCount。
 ## ASL/Collections/BloomFilter.h
 
 #### `FnvOffsetBasis`（字段）
@@ -13060,6 +13169,239 @@ inline void Swap(List<T, Allocator>& lhs, List<T, Allocator>& rhs) noexcept
 - 参数 `lhs`：第一个列表，交换后持有 rhs 原先的内容。
 - 参数 `rhs`：第二个列表，交换后持有 lhs 原先的内容。
 - 说明：noexcept，常数时间；等价于 lhs.Swap(rhs)。
+## ASL/Collections/MedianTrackerFast.h
+
+#### `MedianTrackerFast`（类型）
+
+```cpp
+class MedianTrackerFast final {
+```
+
+固定容量升序样本集合与统计查询。
+
+#### `MedianTrackerFast::MedianTrackerFast`（方法）
+
+```cpp
+MedianTrackerFast() noexcept
+```
+
+构造未绑定存储的空跟踪器。
+
+#### `MedianTrackerFast::Bind`（方法）
+
+```cpp
+bool Bind(Int32* storage, SizeType capacity) noexcept
+```
+
+绑定调用方存储并清空样本计数。
+
+- 参数 `storage`：可写 Int32 数组。
+- 参数 `capacity`：数组容量。
+- 返回：绑定成功返回 true；空指针或零容量返回 false。
+#### `MedianTrackerFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空样本计数（不修改底层数组内容）。
+
+#### `MedianTrackerFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前样本个数。
+
+- 返回：已插入样本数。
+#### `MedianTrackerFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+样本容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `MedianTrackerFast::IsFull`（方法）
+
+```cpp
+bool IsFull() const noexcept
+```
+
+是否已满。
+
+- 返回：样本数等于容量返回 true。
+#### `MedianTrackerFast::Add`（方法）
+
+```cpp
+bool Add(Int32 value) noexcept
+```
+
+保持升序插入一个样本。
+
+- 参数 `value`：待插入值。
+- 返回：未绑定或已满返回 false；插入成功返回 true。
+#### `MedianTrackerFast::ValueAt`（方法）
+
+```cpp
+bool ValueAt(SizeType index, Int32& result) const noexcept
+```
+
+读取升序样本中指定下标的元素。
+
+- 参数 `index`：0 基下标。
+- 参数 `result`：成功时写入元素值。
+- 返回：下标有效返回 true；否则返回 false。
+#### `MedianTrackerFast::Median`（方法）
+
+```cpp
+bool Median(double& result) const noexcept
+```
+
+计算中位数（偶数个样本时取中间两值平均）。
+
+- 参数 `result`：非空时写入中位数。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Percentile`（方法）
+
+```cpp
+bool Percentile(UInt32 percent, Int32& result) const noexcept
+```
+
+按最近排名取百分位（下标 floor(percent × (n-1) / 100)）。
+
+- 参数 `percent`：百分位，范围 0..100，越界时钳制。
+- 参数 `result`：非空时写入对应样本。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Min`（方法）
+
+```cpp
+bool Min(Int32& result) const noexcept
+```
+
+读取最小值。
+
+- 参数 `result`：非空时写入最小值。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Max`（方法）
+
+```cpp
+bool Max(Int32& result) const noexcept
+```
+
+读取最大值。
+
+- 参数 `result`：非空时写入最大值。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Contains`（方法）
+
+```cpp
+bool Contains(Int32 value) const noexcept
+```
+
+判断样本集合是否包含指定值（二分查找）。
+
+- 参数 `value`：查找值。
+- 返回：存在返回 true。
+## ASL/Collections/OrderStatisticFast.h
+
+#### `OrderStatisticFast`（类型）
+
+```cpp
+class OrderStatisticFast final {
+```
+
+绑定外部数组的 Fenwick 树与顺序统计查询。
+
+#### `OrderStatisticFast::OrderStatisticFast`（方法）
+
+```cpp
+OrderStatisticFast() noexcept
+```
+
+构造未绑定数组的空树。
+
+#### `OrderStatisticFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt32* tree, SizeType size) noexcept
+```
+
+绑定调用方提供的 Fenwick 树数组并清零。
+
+- 参数 `tree`：长度至少为 size+1 的可写数组。
+- 参数 `size`：逻辑元素个数。
+- 返回：绑定成功返回 true；空指针或 size 为 0 返回 false。
+#### `OrderStatisticFast::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+把整棵树清零并重置为无权重状态。
+
+#### `OrderStatisticFast::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+返回逻辑元素个数。
+
+- 返回：元素个数；未绑定为 0。
+#### `OrderStatisticFast::Add`（方法）
+
+```cpp
+bool Add(SizeType index, UInt32 delta) noexcept
+```
+
+给指定下标的权重累加非负增量。
+
+- 参数 `index`：0 基下标。
+- 参数 `delta`：增量。
+- 返回：下标合法返回 true；未绑定或越界返回 false。
+#### `OrderStatisticFast::PrefixSum`（方法）
+
+```cpp
+UInt32 PrefixSum(SizeType count) const noexcept
+```
+
+查询前 count 个元素的权重和。
+
+- 参数 `count`：元素个数，大于 size 时按 size 处理。
+- 返回：[0, min(count, Size())) 的权重和。
+#### `OrderStatisticFast::RangeSum`（方法）
+
+```cpp
+UInt32 RangeSum(SizeType begin, SizeType end) const noexcept
+```
+
+查询半开区间 [begin, end) 的权重和。
+
+- 参数 `begin`：起始下标，超过 size 时钳制。
+- 参数 `end`：结束下标，超过 size 时钳制。
+- 返回：区间权重和；end 不大于 begin 时返回 0。
+#### `OrderStatisticFast::Total`（方法）
+
+```cpp
+UInt32 Total() const noexcept
+```
+
+返回全部元素的权重和。
+
+- 返回：总权重。
+#### `OrderStatisticFast::FindByOrder`（方法）
+
+```cpp
+SizeType FindByOrder(UInt32 order) const noexcept
+```
+
+按权重序号查找所在下标。
+
+- 参数 `order`：0 基权重序号，范围为 [0, Total())。
+- 返回：最小满足前缀和大于 order 的下标；越界或无权重返回 Size()。
 ## ASL/Collections/OrderedDictionary.h
 
 #### `OrderedDictionary`（类型）
@@ -16315,6 +16657,102 @@ static bool IsSorted(const T* data, SizeType count, TComparison comparison)
 - 类型参数 `T`：元素类型。
 - 类型参数 `TComparison`：比较器类型。
 - 返回：已排序返回 true；空区间返回 true。
+## ASL/Collections/SortedArrayOpsFast.h
+
+#### `SortedArrayOpsFast`（类型）
+
+```cpp
+class SortedArrayOpsFast final {
+```
+
+升序数组的二分查找与原地维护工具。
+
+#### `SortedArrayOpsFast::SortedArrayOpsFast`（方法）
+
+```cpp
+SortedArrayOpsFast()
+```
+
+静态类，禁止实例化。
+
+#### `SortedArrayOpsFast::LowerBound`（方法）
+
+```cpp
+static SizeType LowerBound(const T* data, SizeType count, const T& value) noexcept
+```
+
+返回第一个不小于 value 的下标。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：查找值。
+- 类型参数 `T`：可比较元素类型。
+- 返回：插入位置；全部小于 value 时返回 count。
+#### `SortedArrayOpsFast::UpperBound`（方法）
+
+```cpp
+static SizeType UpperBound(const T* data, SizeType count, const T& value) noexcept
+```
+
+返回第一个大于 value 的下标。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：查找值。
+- 类型参数 `T`：可比较元素类型。
+- 返回：上界位置；全部不大于 value 时返回 count。
+#### `SortedArrayOpsFast::Contains`（方法）
+
+```cpp
+static bool Contains(const T* data, SizeType count, const T& value) noexcept
+```
+
+判断升序数组是否包含 value。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：查找值。
+- 类型参数 `T`：可比较元素类型。
+- 返回：存在相等元素返回 true。
+#### `SortedArrayOpsFast::Insert`（方法）
+
+```cpp
+static bool Insert(T* data, SizeType& count, SizeType capacity, const T& value)
+```
+
+把 value 插入升序数组并保持有序（允许重复值）。
+
+- 参数 `data`：固定容量数组。
+- 参数 `count`：当前元素个数，成功时加 1。
+- 参数 `capacity`：数组容量。
+- 参数 `value`：待插入值。
+- 类型参数 `T`：可拷贝赋值元素类型。
+- 返回：空间足够并插入成功返回 true；满或空指针返回 false。
+#### `SortedArrayOpsFast::Erase`（方法）
+
+```cpp
+static bool Erase(T* data, SizeType& count, const T& value)
+```
+
+删除升序数组中第一个等于 value 的元素。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：当前元素个数，成功时减 1。
+- 参数 `value`：待删除值。
+- 类型参数 `T`：可比较且可赋值元素类型。
+- 返回：找到并删除返回 true；未找到或空指针返回 false。
+#### `SortedArrayOpsFast::Unique`（方法）
+
+```cpp
+static SizeType Unique(T* data, SizeType count)
+```
+
+原地去除升序数组中的相邻重复元素。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：可比较且可赋值元素类型。
+- 返回：去重后的元素个数；空指针返回 0。
 ## ASL/Collections/SortedDictionary.h
 
 #### `SortedDictionary`（类型）
@@ -20155,6 +20593,105 @@ inline void Swap(Stack<T, Allocator>& lhs, Stack<T, Allocator>& rhs) noexcept
 - 参数 `lhs`：其类型与用途由方法签名决定。
 - 参数 `rhs`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Collections/StaticBitVectorFast.h
+
+#### `StaticBitVectorFast`（类型）
+
+```cpp
+class StaticBitVectorFast final {
+```
+
+基于外部 UInt64 字数组的位向量统计与定位工具。
+
+#### `StaticBitVectorFast::StaticBitVectorFast`（方法）
+
+```cpp
+StaticBitVectorFast()
+```
+
+静态类，禁止实例化。
+
+#### `StaticBitVectorFast::ClearAll`（方法）
+
+```cpp
+static void ClearAll(UInt64* words, SizeType wordCount) noexcept
+```
+
+清零整个字数组。
+
+- 参数 `words`：字数组。
+- 参数 `wordCount`：字个数。
+#### `StaticBitVectorFast::SetBit`（方法）
+
+```cpp
+static bool SetBit(UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+置位指定下标（越界忽略）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：位下标。
+- 返回：下标在范围内并成功置位返回 true。
+#### `StaticBitVectorFast::ClearBit`（方法）
+
+```cpp
+static bool ClearBit(UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+清除指定下标（越界忽略）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：位下标。
+- 返回：下标在范围内返回 true。
+#### `StaticBitVectorFast::GetBit`（方法）
+
+```cpp
+static bool GetBit(const UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+读取指定下标的位值。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：位下标。
+- 返回：位为 1 返回 true；为 0 或越界返回 false。
+#### `StaticBitVectorFast::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt64* words, SizeType bitCount) noexcept
+```
+
+统计逻辑位范围内置位的总数。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 返回：置位个数。
+#### `StaticBitVectorFast::Rank`（方法）
+
+```cpp
+static SizeType Rank(const UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+统计下标小于 bitIndex 的置位数（Rank 查询）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：上界下标，超过 bitCount 时按 bitCount 处理。
+- 返回：[0, min(bitIndex, bitCount)) 内置位个数。
+#### `StaticBitVectorFast::Select`（方法）
+
+```cpp
+static SizeType Select(const UInt64* words, SizeType bitCount, SizeType order) noexcept
+```
+
+选择第 order 个置位（从 0 开始）的下标。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `order`：置位序号，从 0 开始。
+- 返回：对应位下标；不存在返回 bitCount。
 ## ASL/Collections/StaticVector.h
 
 #### `StaticVector`（类型）

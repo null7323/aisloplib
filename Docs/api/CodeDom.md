@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 34 |
-| 类型 / 别名 | 144 |
-| 方法 / 函数 | 375 |
+| 头文件 | 36 |
+| 类型 / 别名 | 146 |
+| 方法 / 函数 | 384 |
 | 字段 | 237 |
 | 枚举值 | 52 |
-| 符号总数 | 808 |
-| 已文档化 | 808 |
+| 符号总数 | 819 |
+| 已文档化 | 819 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/CodeDom/CodeBuilder.h`
 - `ASL/CodeDom/CodeFormatter.h`
 - `ASL/CodeDom/CodeIdentifierFast.h`
+- `ASL/CodeDom/CommentStripFast.h`
 - `ASL/CodeDom/Compiler.h`
 - `ASL/CodeDom/CompilerParameters.h`
 - `ASL/CodeDom/ComputeShaderGenerator.h`
@@ -44,6 +45,7 @@
 - `ASL/CodeDom/RustEmitter.h`
 - `ASL/CodeDom/ShaderDiagnostic.h`
 - `ASL/CodeDom/SourceGenerator.h`
+- `ASL/CodeDom/SourceLineTableFast.h`
 - `ASL/CodeDom/SqlDdlGenerator.h`
 - `ASL/CodeDom/StructuredBufferGenerator.h`
 - `ASL/CodeDom/TypeScriptEmitter.h`
@@ -967,6 +969,55 @@ static void Sanitize(StringView text, String& output, char replacement = '_')
 - 参数 `text`：输入文本。
 - 参数 `output`：输出（调用前清空）。
 - 参数 `replacement`：非法字符替换字符，默认下划线。
+## ASL/CodeDom/CommentStripFast.h
+
+#### `CommentStripFast`（类型）
+
+```cpp
+class CommentStripFast final {
+```
+
+C/C++ 风格注释剥离、检测与计数工具。
+
+#### `CommentStripFast::CommentStripFast`（方法）
+
+```cpp
+CommentStripFast()
+```
+
+静态类，禁止实例化。
+
+#### `CommentStripFast::Strip`（方法）
+
+```cpp
+static SizeType Strip(StringView source, String& output)
+```
+
+剥离源码中的 // 与 /* */ 注释，保留字符串字面量与换行。
+
+- 参数 `source`：源码文本。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `CommentStripFast::HasComments`（方法）
+
+```cpp
+static bool HasComments(StringView source) noexcept
+```
+
+判断源码中是否存在位于字面量之外的注释。
+
+- 参数 `source`：源码文本。
+- 返回：存在至少一个注释返回 true。
+#### `CommentStripFast::CountComments`（方法）
+
+```cpp
+static SizeType CountComments(StringView source) noexcept
+```
+
+统计源码中注释块的个数（连续 // 行算一个块）。
+
+- 参数 `source`：源码文本。
+- 返回：注释起始个数；字面量内的标记不计入。
 ## ASL/CodeDom/Compiler.h
 
 #### `CodeDomException`（类型）
@@ -6737,6 +6788,72 @@ static String GenerateForwardDeclarations(const std::vector<String>& names)
 生成一组 struct 前向声明。
 
 - 参数 `names`：类型名列表；空名跳过。
+## ASL/CodeDom/SourceLineTableFast.h
+
+#### `SourceLineTableFast`（类型）
+
+```cpp
+class SourceLineTableFast final {
+```
+
+源码行起始表构建与偏移定位工具。
+
+#### `SourceLineTableFast::SourceLineTableFast`（方法）
+
+```cpp
+SourceLineTableFast()
+```
+
+静态类，禁止实例化。
+
+#### `SourceLineTableFast::LineCount`（方法）
+
+```cpp
+static SizeType LineCount(StringView source) noexcept
+```
+
+统计源码行数（以 \n 分段）。
+
+- 参数 `source`：源码文本。
+- 返回：行数；空文本返回 0。
+#### `SourceLineTableFast::BuildLineStarts`（方法）
+
+```cpp
+static SizeType BuildLineStarts(StringView source, SizeType* starts, SizeType capacity) noexcept
+```
+
+构建每行起始字节偏移数组。
+
+- 参数 `source`：源码文本。
+- 参数 `starts`：输出数组，写入 min(总行数, capacity) 项。
+- 参数 `capacity`：输出数组容量。
+- 返回：源码总行数（可能大于已写入项数）；空文本返回 0。
+#### `SourceLineTableFast::Locate`（方法）
+
+```cpp
+static bool Locate(const SizeType* starts, SizeType lineCount, StringView source, SizeType offset, SizeType& line, SizeType& column) noexcept
+```
+
+把字节偏移定位为 0 基行号与列号。
+
+- 参数 `starts`：行起始偏移数组。
+- 参数 `lineCount`：数组中有效行数。
+- 参数 `source`：源码文本，用于钳制偏移。
+- 参数 `offset`：字节偏移，超过源码长度时按末尾处理。
+- 参数 `line`：输出 0 基行号。
+- 参数 `column`：输出 0 基列号（字节偏移减行首）。
+- 返回：定位成功返回 true；starts 为空或 lineCount 为 0 返回 false。
+#### `SourceLineTableFast::LineLength`（方法）
+
+```cpp
+static SizeType LineLength(StringView source, SizeType lineStart) noexcept
+```
+
+返回从指定行首到行界（不含 \r 与 \n）的字节数。
+
+- 参数 `source`：源码文本。
+- 参数 `lineStart`：行起始字节偏移。
+- 返回：行内容字节数；越界或空行返回 0。
 ## ASL/CodeDom/SqlDdlGenerator.h
 
 #### `SqlDialect`（类型）

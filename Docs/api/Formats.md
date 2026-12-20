@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 193 |
-| 类型 / 别名 | 633 |
-| 方法 / 函数 | 1115 |
+| 头文件 | 194 |
+| 类型 / 别名 | 635 |
+| 方法 / 函数 | 1119 |
 | 字段 | 1649 |
-| 枚举值 | 255 |
-| 符号总数 | 3652 |
-| 已文档化 | 3652 |
+| 枚举值 | 271 |
+| 符号总数 | 3674 |
+| 已文档化 | 3674 |
 
 ## 头文件
 
@@ -64,6 +64,7 @@
 - `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
+- `ASL/Formats/FileSignatureFast.h`
 - `ASL/Formats/FitsHeader.h`
 - `ASL/Formats/FixProtocol.h`
 - `ASL/Formats/FlacMetadata.h`
@@ -7653,6 +7654,191 @@ static String Write(const FastqFile& file)
 
 - 参数 `file`：FASTQ 文件。
 - 返回：FASTQ 文本；记录非法时返回空串。
+## ASL/Formats/FileSignatureFast.h
+
+#### `SignatureKind`（类型）
+
+```cpp
+enum class SignatureKind : UInt8 {
+```
+
+可识别的常见文件容器/格式类型。
+
+#### `Unknown`（枚举值）
+
+```cpp
+Unknown = 0
+```
+
+无法识别。
+
+#### `Png`（枚举值）
+
+```cpp
+Png = 1
+```
+
+PNG 图像。
+
+#### `Jpeg`（枚举值）
+
+```cpp
+Jpeg = 2
+```
+
+JPEG 图像。
+
+#### `Gif`（枚举值）
+
+```cpp
+Gif = 3
+```
+
+GIF 图像。
+
+#### `Pdf`（枚举值）
+
+```cpp
+Pdf = 4
+```
+
+PDF 文档。
+
+#### `Zip`（枚举值）
+
+```cpp
+Zip = 5
+```
+
+ZIP 归档。
+
+#### `Gzip`（枚举值）
+
+```cpp
+Gzip = 6
+```
+
+GZIP 压缩流。
+
+#### `Bmp`（枚举值）
+
+```cpp
+Bmp = 7
+```
+
+Windows BMP 位图。
+
+#### `Elf`（枚举值）
+
+```cpp
+Elf = 8
+```
+
+ELF 可执行/目标文件。
+
+#### `Pe`（枚举值）
+
+```cpp
+Pe = 9
+```
+
+MZ 头（DOS/PE 可执行）。
+
+#### `Webp`（枚举值）
+
+```cpp
+Webp = 10
+```
+
+WebP 图像。
+
+#### `Wav`（枚举值）
+
+```cpp
+Wav = 11
+```
+
+WAV 音频。
+
+#### `Tiff`（枚举值）
+
+```cpp
+Tiff = 12
+```
+
+TIFF 图像。
+
+#### `Ogg`（枚举值）
+
+```cpp
+Ogg = 13
+```
+
+Ogg 容器。
+
+#### `Rar`（枚举值）
+
+```cpp
+Rar = 14
+```
+
+RAR 归档。
+
+#### `Sqlite`（枚举值）
+
+```cpp
+Sqlite = 15
+```
+
+SQLite 3 数据库。
+
+#### `FileSignatureFast`（类型）
+
+```cpp
+class FileSignatureFast final {
+```
+
+文件魔数识别与元信息映射工具。
+
+#### `FileSignatureFast::FileSignatureFast`（方法）
+
+```cpp
+FileSignatureFast()
+```
+
+静态类，禁止实例化。
+
+#### `FileSignatureFast::Detect`（方法）
+
+```cpp
+static SignatureKind Detect(const UInt8* data, SizeType length) noexcept
+```
+
+根据文件头字节识别格式。
+
+- 参数 `data`：文件起始字节。
+- 参数 `length`：可用字节数。
+- 返回：识别出的类型；无法识别或空指针返回 Unknown。
+#### `FileSignatureFast::Extension`（方法）
+
+```cpp
+static const char* Extension(SignatureKind kind) noexcept
+```
+
+返回类型对应的规范小写扩展名（不带点）。
+
+- 参数 `kind`：文件类型。
+- 返回：扩展名；Unknown 返回空串。
+#### `FileSignatureFast::Name`（方法）
+
+```cpp
+static const char* Name(SignatureKind kind) noexcept
+```
+
+返回类型的展示名称。
+
+- 参数 `kind`：文件类型。
+- 返回：静态名称；Unknown 返回 "Unknown"。
 ## ASL/Formats/FitsHeader.h
 
 #### `FitsCard`（类型）

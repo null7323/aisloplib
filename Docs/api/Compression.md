@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 33 |
-| 类型 / 别名 | 61 |
-| 方法 / 函数 | 283 |
-| 字段 | 56 |
+| 头文件 | 37 |
+| 类型 / 别名 | 66 |
+| 方法 / 函数 | 308 |
+| 字段 | 58 |
 | 枚举值 | 10 |
-| 符号总数 | 410 |
-| 已文档化 | 410 |
+| 符号总数 | 442 |
+| 已文档化 | 442 |
 
 ## 头文件
 
 - `ASL/Compression/Adler32Fast.h`
+- `ASL/Compression/BitPackingWidthFast.h`
 - `ASL/Compression/BitStreamFast.h`
 - `ASL/Compression/Bwt.h`
 - `ASL/Compression/BwtStream.h`
@@ -24,6 +25,7 @@
 - `ASL/Compression/DeltaEncoding.h`
 - `ASL/Compression/DeltaVarintFast.h`
 - `ASL/Compression/EliasFano.h`
+- `ASL/Compression/FrequencyNormalizeFast.h`
 - `ASL/Compression/GZip.h`
 - `ASL/Compression/GZipStreamDecoder.h`
 - `ASL/Compression/GammaCoding.h`
@@ -43,10 +45,12 @@
 - `ASL/Compression/RansCoder.h`
 - `ASL/Compression/ReedSolomon.h`
 - `ASL/Compression/RleEncoding.h`
+- `ASL/Compression/RunLengthFast.h`
 - `ASL/Compression/Simple8b.h`
 - `ASL/Compression/SimpleCodecs.h`
 - `ASL/Compression/StreamVByte.h`
 - `ASL/Compression/VarintG8iu.h`
+- `ASL/Compression/ZigZagFast.h`
 
 ## ASL/Compression/Adler32Fast.h
 
@@ -101,6 +105,73 @@ static UInt32 Combine(UInt32 adler1, UInt32 adler2, SizeType length2) noexcept
 - 参数 `adler2`：第二段校验值。
 - 参数 `length2`：第二段字节数。
 - 返回：两段拼接后的 Adler-32。
+## ASL/Compression/BitPackingWidthFast.h
+
+#### `BitPackingWidthFast`（类型）
+
+```cpp
+class BitPackingWidthFast final {
+```
+
+定宽整数位打包与解包工具。
+
+#### `BitPackingWidthFast::BitPackingWidthFast`（方法）
+
+```cpp
+BitPackingWidthFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitPackingWidthFast::BitsRequired`（方法）
+
+```cpp
+static UInt32 BitsRequired(UInt64 maxValue) noexcept
+```
+
+计算表示最大值所需的最少位数。
+
+- 参数 `maxValue`：最大无符号值。
+- 返回：1..64 位；0 返回 1。
+#### `BitPackingWidthFast::PackedBytes`（方法）
+
+```cpp
+static SizeType PackedBytes(SizeType count, UInt32 width) noexcept
+```
+
+计算打包 count 个 width 位值需要的字节数。
+
+- 参数 `count`：值个数。
+- 参数 `width`：每个值位宽，范围 1..64。
+- 返回：所需字节数；宽度非法返回 0。
+#### `BitPackingWidthFast::Pack`（方法）
+
+```cpp
+static SizeType Pack(const UInt64* values, SizeType count, UInt32 width, UInt8* output, SizeType outputBytes) noexcept
+```
+
+把无符号值按固定位宽连续打包到输出缓冲。
+
+- 参数 `values`：输入值数组。
+- 参数 `count`：值个数。
+- 参数 `width`：每个值位宽，范围 1..64。
+- 参数 `output`：输出字节缓冲。
+- 参数 `outputBytes`：输出缓冲容量。
+- 返回：写出的字节数；容量不足或参数非法返回 0。
+#### `BitPackingWidthFast::Unpack`（方法）
+
+```cpp
+static SizeType Unpack(const UInt8* input, SizeType inputBytes, SizeType count, UInt32 width, UInt64* output) noexcept
+```
+
+按固定位宽从字节缓冲解包无符号值。
+
+- 参数 `input`：输入字节缓冲。
+- 参数 `inputBytes`：输入字节数。
+- 参数 `count`：要解包的值个数。
+- 参数 `width`：每个值位宽，范围 1..64。
+- 参数 `output`：输出值数组。
+- 返回：成功返回解包个数 count；参数非法或数据不足返回 0。
 ## ASL/Compression/BitStreamFast.h
 
 #### `BitWriterFast`（类型）
@@ -1647,6 +1718,72 @@ static bool TryDecode(StringView input, Collections::List<Int64>& output)
 - 参数 `input`：编码字节。
 - 参数 `output`：成功时写入解码序列（调用前清空）；失败保持不变。
 - 返回：全部字节恰好构成合法序列返回 true；截断/溢出/尾随返回 false。
+## ASL/Compression/FrequencyNormalizeFast.h
+
+#### `FrequencyNormalizeFast`（类型）
+
+```cpp
+class FrequencyNormalizeFast final {
+```
+
+符号频次表归一化与校验工具。
+
+#### `FrequencyNormalizeFast::FrequencyNormalizeFast`（方法）
+
+```cpp
+FrequencyNormalizeFast()
+```
+
+静态类，禁止实例化。
+
+#### `FrequencyNormalizeFast::Total`（方法）
+
+```cpp
+static UInt64 Total(const UInt32* counts, SizeType alphabet) noexcept
+```
+
+计算频次表总和。
+
+- 参数 `counts`：频次数组。
+- 参数 `alphabet`：符号个数。
+- 返回：总和；空指针返回 0。
+#### `FrequencyNormalizeFast::NonZeroCount`（方法）
+
+```cpp
+static SizeType NonZeroCount(const UInt32* counts, SizeType alphabet) noexcept
+```
+
+统计频次非零的符号个数。
+
+- 参数 `counts`：频次数组。
+- 参数 `alphabet`：符号个数。
+- 返回：非零频次个数；空指针返回 0。
+#### `FrequencyNormalizeFast::Normalize`（方法）
+
+```cpp
+static bool Normalize(const UInt32* counts, SizeType alphabet, UInt32 target, UInt32* output) noexcept
+```
+
+把原始频次表归一化到指定总和。
+
+- 参数 `counts`：原始频次数组。
+- 参数 `alphabet`：符号个数。
+- 参数 `target`：目标总和，必须不小于非零符号数且大于 0。
+- 参数 `output`：归一化结果数组，失败时保持不变。
+- 返回：成功返回 true；参数非法或无有效频次返回 false。
+#### `FrequencyNormalizeFast::Verify`（方法）
+
+```cpp
+static bool Verify(const UInt32* counts, const UInt32* normalized, SizeType alphabet, UInt32 target) noexcept
+```
+
+校验归一化结果的总和与零符号约束。
+
+- 参数 `counts`：原始频次数组。
+- 参数 `normalized`：归一化结果数组。
+- 参数 `alphabet`：符号个数。
+- 参数 `target`：期望目标总和。
+- 返回：总和等于 target、零保持为零、非零不小于 1 时返回 true。
 ## ASL/Compression/GZip.h
 
 #### `GZipHeader`（类型）
@@ -3629,6 +3766,107 @@ bool Decode(const std::vector<UInt8>& received, std::vector<UInt8>& data, ReedSo
 
 解码：输入完整码字（data + parity）。返回 false 表示输入非法 （空、超长、短于 parity）；否则 result.Success 表示是否恢复成功。
 
+## ASL/Compression/RunLengthFast.h
+
+#### `RunLengthRun`（类型）
+
+```cpp
+struct RunLengthRun {
+```
+
+单个游程：重复字节值与其连续长度。
+
+#### `RunLengthRun::Value`（字段）
+
+```cpp
+UInt8 Value
+```
+
+重复出现的字节值。
+
+#### `RunLengthRun::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+连续重复的字节个数。
+
+#### `RunLengthFast`（类型）
+
+```cpp
+class RunLengthFast final {
+```
+
+游程编码与解码工具。
+
+#### `RunLengthFast::RunLengthFast`（方法）
+
+```cpp
+RunLengthFast()
+```
+
+静态类，禁止实例化。
+
+#### `RunLengthFast::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt8* data, SizeType length, RunLengthRun* output, SizeType capacity) noexcept
+```
+
+把字节缓冲编码为游程数组。
+
+- 参数 `data`：输入字节缓冲。
+- 参数 `length`：输入字节数。
+- 参数 `output`：游程输出数组。
+- 参数 `capacity`：输出数组可容纳的游程数。
+- 返回：实际写出的游程数；容量不足时可能只编码前缀。
+#### `RunLengthFast::Decode`（方法）
+
+```cpp
+static SizeType Decode(const RunLengthRun* runs, SizeType runCount, UInt8* output, SizeType capacity) noexcept
+```
+
+把游程数组解码回字节并写入输出缓冲。
+
+- 参数 `runs`：游程数组。
+- 参数 `runCount`：游程个数。
+- 参数 `output`：输出字节缓冲。
+- 参数 `capacity`：输出容量。
+- 返回：实际写出字节数；达到容量后停止。
+#### `RunLengthFast::CountRuns`（方法）
+
+```cpp
+static SizeType CountRuns(const UInt8* data, SizeType length) noexcept
+```
+
+统计缓冲包含的游程个数（不写出）。
+
+- 参数 `data`：输入字节缓冲。
+- 参数 `length`：输入字节数。
+- 返回：游程数；空缓冲返回 0。
+#### `RunLengthFast::MaxRunLength`（方法）
+
+```cpp
+static SizeType MaxRunLength(const UInt8* data, SizeType length) noexcept
+```
+
+计算最长游程的字节长度。
+
+- 参数 `data`：输入字节缓冲。
+- 参数 `length`：输入字节数。
+- 返回：最长游程长度；空缓冲返回 0。
+#### `RunLengthFast::DecodedLength`（方法）
+
+```cpp
+static SizeType DecodedLength(const RunLengthRun* runs, SizeType runCount) noexcept
+```
+
+计算游程数组解码后的总字节数。
+
+- 参数 `runs`：游程数组。
+- 参数 `runCount`：游程个数。
+- 返回：解码总长度；空指针返回 0。
 ## ASL/Compression/SimpleCodecs.h
 
 #### `SetError`（方法）
@@ -4128,3 +4366,113 @@ static bool Decode(const std::vector<UInt8>& data, SizeType valueCount, std::vec
 - 参数 `valueCount`：期望值数量。
 - 参数 `values`：输出（覆盖旧内容）。
 - 返回：结构合法且恰好消耗全部输入时返回 true。
+## ASL/Compression/ZigZagFast.h
+
+#### `ZigZagFast`（类型）
+
+```cpp
+class ZigZagFast final {
+```
+
+有符号整数 ZigZag 映射与数组差分编码工具。
+
+#### `ZigZagFast::ZigZagFast`（方法）
+
+```cpp
+ZigZagFast()
+```
+
+静态类，禁止实例化。
+
+#### `ZigZagFast::Encode32`（方法）
+
+```cpp
+static UInt32 Encode32(Int32 value) noexcept
+```
+
+把 32 位有符号整数映射为无符号 ZigZag 码。
+
+- 参数 `value`：有符号输入。
+- 返回：ZigZag 编码值。
+#### `ZigZagFast::Decode32`（方法）
+
+```cpp
+static Int32 Decode32(UInt32 value) noexcept
+```
+
+还原 32 位 ZigZag 码为有符号整数。
+
+- 参数 `value`：ZigZag 编码值。
+- 返回：原始有符号整数。
+#### `ZigZagFast::Encode64`（方法）
+
+```cpp
+static UInt64 Encode64(Int64 value) noexcept
+```
+
+把 64 位有符号整数映射为无符号 ZigZag 码。
+
+- 参数 `value`：有符号输入。
+- 返回：ZigZag 编码值。
+#### `ZigZagFast::Decode64`（方法）
+
+```cpp
+static Int64 Decode64(UInt64 value) noexcept
+```
+
+还原 64 位 ZigZag 码为有符号整数。
+
+- 参数 `value`：ZigZag 编码值。
+- 返回：原始有符号整数。
+#### `ZigZagFast::EncodeDelta32`（方法）
+
+```cpp
+static SizeType EncodeDelta32(const Int32* data, SizeType count, UInt32* output, Int32 previous = 0) noexcept
+```
+
+对 32 位数组做前向差分并编码为 ZigZag 无符号值。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，可与输入相同。
+- 参数 `previous`：首个元素之前的前值，默认为 0。
+- 返回：写出元素数；空指针返回 0。
+#### `ZigZagFast::DecodeDelta32`（方法）
+
+```cpp
+static SizeType DecodeDelta32(const UInt32* data, SizeType count, Int32* output, Int32 previous = 0) noexcept
+```
+
+还原差分 ZigZag 数组为原始 32 位序列。
+
+- 参数 `data`：ZigZag 差分数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，可与输入相同。
+- 参数 `previous`：首个元素之前的前值，默认为 0。
+- 返回：写出元素数；空指针返回 0。
+#### `ZigZagFast::EncodeDelta64`（方法）
+
+```cpp
+static SizeType EncodeDelta64(const Int64* data, SizeType count, UInt64* output, Int64 previous = 0) noexcept
+```
+
+对 64 位数组做前向差分并编码为 ZigZag 无符号值。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，可与输入相同。
+- 参数 `previous`：首个元素之前的前值，默认为 0。
+- 返回：写出元素数；空指针返回 0。
+#### `ZigZagFast::DecodeDelta64`（方法）
+
+```cpp
+static SizeType DecodeDelta64(const UInt64* data, SizeType count, Int64* output, Int64 previous = 0) noexcept
+```
+
+还原差分 ZigZag 数组为原始 64 位序列。
+
+- 参数 `data`：ZigZag 差分数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，可与输入相同。
+- 参数 `previous`：首个元素之前的前值，默认为 0。
+- 返回：写出元素数；空指针返回 0。

@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 13 |
-| 类型 / 别名 | 82 |
-| 方法 / 函数 | 616 |
+| 头文件 | 16 |
+| 类型 / 别名 | 85 |
+| 方法 / 函数 | 629 |
 | 字段 | 59 |
 | 枚举值 | 78 |
-| 符号总数 | 835 |
-| 已文档化 | 835 |
+| 符号总数 | 851 |
+| 已文档化 | 851 |
 
 ## 头文件
 
+- `ASL/Data/BoolParseFast.h`
 - `ASL/Data/ContentDefinedChunking.h`
 - `ASL/Data/CsvEscapeFast.h`
 - `ASL/Data/CsvScanFast.h`
@@ -23,11 +24,75 @@
 - `ASL/Data/DecimalFormatFast.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
+- `ASL/Data/ScaledDecimalFast.h`
 - `ASL/Data/SqlParser.h`
 - `ASL/Data/SqlTypes.h`
 - `ASL/Data/TableColumnFast.h`
+- `ASL/Data/TableSortFast.h`
 - `ASL/Data/Common/DbCommon.h`
 
+## ASL/Data/BoolParseFast.h
+
+#### `BoolParseFast`（类型）
+
+```cpp
+class BoolParseFast final {
+```
+
+布尔文本解析与格式化工具。
+
+#### `BoolParseFast::BoolParseFast`（方法）
+
+```cpp
+BoolParseFast()
+```
+
+静态类，禁止实例化。
+
+#### `BoolParseFast::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, bool& value) noexcept
+```
+
+解析常见真假词（ASCII 忽略大小写）。
+
+- 参数 `text`：输入文本，不含首尾空白。
+- 参数 `value`：成功时写入解析结果；失败保持不变。
+- 返回：识别成功返回 true；未知文本返回 false。
+#### `BoolParseFast::ParseOrDefault`（方法）
+
+```cpp
+static bool ParseOrDefault(StringView text, bool defaultValue) noexcept
+```
+
+解析布尔文本，无法识别时返回默认值。
+
+- 参数 `text`：输入文本。
+- 参数 `defaultValue`：无法识别时返回的值。
+- 返回：识别出的布尔值或默认值。
+#### `BoolParseFast::Format`（方法）
+
+```cpp
+static SizeType Format(bool value, String& output)
+```
+
+把布尔值格式化为 "true" 或 "false"。
+
+- 参数 `value`：布尔值。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `BoolParseFast::FormatYesNo`（方法）
+
+```cpp
+static SizeType FormatYesNo(bool value, String& output)
+```
+
+把布尔值格式化为 "yes" 或 "no"。
+
+- 参数 `value`：布尔值。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
 ## ASL/Data/ContentDefinedChunking.h
 
 #### `ContentDefinedChunk`（类型）
@@ -4807,6 +4872,61 @@ static bool IsSafeIdentifier(const String& identifier) noexcept
 - 参数 `identifier`：待校验的列名 / 表名。
 - 返回：非空且全部字符都属于 ASCII 字母、数字、下划线时返回 true。
 - 说明：用于挡住 `a-b`、`a;drop`、`a b`、`a)` 这类会把语句改写出别的结构（或直接语法错误）的输入。 它只做白名单字符检查：通过检查不代表对象存在，也不处理非 ASCII 标识符（中文列名会被拒绝， 那种情况应改用 `SqlDialectInfo::QuoteIdentifier` 定界后再拼）。
+## ASL/Data/ScaledDecimalFast.h
+
+#### `ScaledDecimalFast`（类型）
+
+```cpp
+class ScaledDecimalFast final {
+```
+
+Int64 定点十进制解析、格式化与比例缩放工具。
+
+#### `ScaledDecimalFast::ScaledDecimalFast`（方法）
+
+```cpp
+ScaledDecimalFast()
+```
+
+静态类，禁止实例化。
+
+#### `ScaledDecimalFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt32 scale, Int64& output) noexcept
+```
+
+把十进制文本解析为放大 10^scale 的定点整数。
+
+- 参数 `text`：可带正负号与小数点的十进制文本，不接受空白。
+- 参数 `scale`：小数位数，范围 0..9。
+- 参数 `output`：成功时写入定点值；失败保持不变。
+- 返回：解析成功返回 true；格式非法、小数位过多或溢出返回 false。
+#### `ScaledDecimalFast::Format`（方法）
+
+```cpp
+static bool Format(Int64 value, UInt32 scale, String& output)
+```
+
+把定点整数格式化为带指定小数位的十进制文本。
+
+- 参数 `value`：定点整数。
+- 参数 `scale`：小数位数，范围 0..9。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：成功返回 true；scale 超范围返回 false 且不修改输出。
+#### `ScaledDecimalFast::Rescale`（方法）
+
+```cpp
+static bool Rescale(Int64 value, UInt32 fromScale, UInt32 toScale, Int64& output) noexcept
+```
+
+把定点值从一种小数位缩放到另一种小数位。
+
+- 参数 `value`：原始定点值。
+- 参数 `fromScale`：原始小数位数，范围 0..9。
+- 参数 `toScale`：目标小数位数，范围 0..9。
+- 参数 `output`：成功时写入缩放结果；失败保持不变。
+- 返回：成功返回 true；小数位非法或放大溢出返回 false。
 ## ASL/Data/SqlParser.h
 
 #### `SqlStatementKind`（类型）
@@ -6429,6 +6549,64 @@ static double Mean(const Int64* data, SizeType count) noexcept
 - 参数 `data`：数据数组。
 - 参数 `count`：元素个数。
 - 返回：均值；空数组返回 0。
+## ASL/Data/TableSortFast.h
+
+#### `TableSortFast`（类型）
+
+```cpp
+class TableSortFast final {
+```
+
+单列值的行索引排序与稠密排名工具。
+
+#### `TableSortFast::TableSortFast`（方法）
+
+```cpp
+TableSortFast()
+```
+
+静态类，禁止实例化。
+
+#### `TableSortFast::SortByInt64`（方法）
+
+```cpp
+static bool SortByInt64(const Int64* values, SizeType rowCount, SizeType* order, SizeType* scratch) noexcept
+```
+
+按 Int64 列值升序稳定排序行索引。
+
+- 参数 `values`：列值数组。
+- 参数 `rowCount`：行数。
+- 参数 `order`：输出行索引数组，长度 rowCount。
+- 参数 `scratch`：归并工作区，长度 rowCount。
+- 返回：成功返回 true；行数大于 0 且空指针返回 false。
+#### `TableSortFast::SortByString`（方法）
+
+```cpp
+static bool SortByString(const StringView* values, SizeType rowCount, SizeType* order, SizeType* scratch) noexcept
+```
+
+按字符串视图列值字典序升序稳定排序行索引。
+
+- 参数 `values`：列值视图数组。
+- 参数 `rowCount`：行数。
+- 参数 `order`：输出行索引数组，长度 rowCount。
+- 参数 `scratch`：归并工作区，长度 rowCount。
+- 返回：成功返回 true；行数大于 0 且空指针返回 false。
+#### `TableSortFast::RankInt64`（方法）
+
+```cpp
+static SizeType RankInt64(const Int64* values, SizeType rowCount, SizeType* order, SizeType* scratch, UInt32* ranks) noexcept
+```
+
+按 Int64 列值计算每行的 0 基稠密排名。
+
+- 参数 `values`：列值数组。
+- 参数 `rowCount`：行数。
+- 参数 `order`：排序输出索引数组，长度 rowCount。
+- 参数 `scratch`：归并工作区，长度 rowCount。
+- 参数 `ranks`：输出排名数组，长度 rowCount。
+- 返回：不同值组数；参数非法返回 0。
 ## ASL/Data/Common/DbCommon.h
 
 #### `DbType`（类型）
