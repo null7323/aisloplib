@@ -1,6 +1,6 @@
 {
- "headers": 1823,
- "symbols": 47448,
+ "headers": 1830,
+ "symbols": 47503,
  "items": [
   {
    "t": "AgentClient",
@@ -8463,6 +8463,56 @@
    "d": "一组位完全相同的概率上界（把位近似当作独立的简化模型）。"
   },
   {
+   "t": "LongestRunFast",
+   "n": "LongestRunFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/LongestRunFast~07adde4a47.html",
+   "d": "连续相同字节游程统计工具。"
+  },
+  {
+   "t": "LongestRunFast::LongestRunFast",
+   "n": "LongestRunFast",
+   "s": "LongestRunFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/LongestRunFast_LongestRunFast~74b387e8d2.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LongestRunFast::LongestRun",
+   "n": "LongestRun",
+   "s": "LongestRunFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/LongestRunFast_LongestRun~17194460bc.html",
+   "d": "统计指定字节值的最长连续游程。"
+  },
+  {
+   "t": "LongestRunFast::LongestEqualRun",
+   "n": "LongestEqualRun",
+   "s": "LongestRunFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/LongestRunFast_LongestEqualRun~ee605be8e9.html",
+   "d": "统计任意字节值的最长连续游程。"
+  },
+  {
+   "t": "LongestRunFast::CountRuns",
+   "n": "CountRuns",
+   "s": "LongestRunFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/LongestRunFast_CountRuns~21b6e7c8d1.html",
+   "d": "统计字节数组中极大连续游程的段数。"
+  },
+  {
    "t": "MajorityFast",
    "n": "MajorityFast",
    "s": "",
@@ -9821,6 +9871,66 @@
    "m": "Algorithms",
    "h": "Algorithms/method/MonotonicSearchFast_LongestStrictlyIncreasingRun~8e6043c411.html",
    "d": "计算最长连续严格递增子段长度。"
+  },
+  {
+   "t": "NextGreaterFast",
+   "n": "NextGreaterFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/NextGreaterFast~9e8d53c2e6.html",
+   "d": "基于单调栈的相邻更大/更小元素定位。"
+  },
+  {
+   "t": "NextGreaterFast::NextGreaterFast",
+   "n": "NextGreaterFast",
+   "s": "NextGreaterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/NextGreaterFast_NextGreaterFast~af28b65732.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "NextGreaterFast::NextGreater",
+   "n": "NextGreater",
+   "s": "NextGreaterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/NextGreaterFast_NextGreater~c0b41caf50.html",
+   "d": "对每个位置求右侧第一个严格更大的元素下标。"
+  },
+  {
+   "t": "NextGreaterFast::NextGreaterOrEqual",
+   "n": "NextGreaterOrEqual",
+   "s": "NextGreaterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/NextGreaterFast_NextGreaterOrEqual~d1113a9949.html",
+   "d": "对每个位置求右侧第一个大于等于的元素下标。"
+  },
+  {
+   "t": "NextGreaterFast::NextSmaller",
+   "n": "NextSmaller",
+   "s": "NextGreaterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/NextGreaterFast_NextSmaller~974ba06dcd.html",
+   "d": "对每个位置求右侧第一个严格更小的元素下标。"
+  },
+  {
+   "t": "NextGreaterFast::NextSmallerOrEqual",
+   "n": "NextSmallerOrEqual",
+   "s": "NextGreaterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/NextGreaterFast_NextSmallerOrEqual~5f8f9d43b8.html",
+   "d": "对每个位置求右侧第一个小于等于的元素下标。"
   },
   {
    "t": "NextPermutationFast",
@@ -34981,6 +35091,46 @@
    "m": "CodeDom",
    "h": "CodeDom/method/IncludeAnalyzer_TransitiveClosureCount~ef1a3d0d36.html",
    "d": "从 source 出发可达的本地依赖数（不含自身）。"
+  },
+  {
+   "t": "IncludeGuardFast",
+   "n": "IncludeGuardFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/IncludeGuardFast~db8b603f5c.html",
+   "d": "include guard 生成与识别工具。"
+  },
+  {
+   "t": "IncludeGuardFast::IncludeGuardFast",
+   "n": "IncludeGuardFast",
+   "s": "IncludeGuardFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IncludeGuardFast_IncludeGuardFast~bcfc3dd537.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IncludeGuardFast::BuildGuard",
+   "n": "BuildGuard",
+   "s": "IncludeGuardFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IncludeGuardFast_BuildGuard~530f15beec.html",
+   "d": "按路径生成保护宏名（大写、非字母数字折成单下划线并追加 _H）。"
+  },
+  {
+   "t": "IncludeGuardFast::Detect",
+   "n": "Detect",
+   "s": "IncludeGuardFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IncludeGuardFast_Detect~6dce3c4c07.html",
+   "d": "从源码中检测配对的 #ifndef / #define 保护宏。"
   },
   {
    "t": "GenerationCache",
@@ -89213,96 +89363,6 @@
    "d": "解码 Base45 文本。"
   },
   {
-   "t": "Base64Fast",
-   "n": "Base64Fast",
-   "s": "",
-   "k": "type",
-   "kl": "类型",
-   "m": "Cryptography",
-   "h": "Cryptography/type/Base64Fast~c78fe3277d.html",
-   "d": "查表版 Base64 编解码器。"
-  },
-  {
-   "t": "Base64Fast::Base64Fast",
-   "n": "Base64Fast",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_Base64Fast~ab50e5bb3b.html",
-   "d": "静态类，禁止实例化。"
-  },
-  {
-   "t": "Base64Fast::Encode",
-   "n": "Encode",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_Encode~aebe069d95.html",
-   "d": "编码为 Base64 文本。"
-  },
-  {
-   "t": "Base64Fast::Encode",
-   "n": "Encode",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_Encode~95eca94721.html",
-   "d": "编码字节列表。"
-  },
-  {
-   "t": "Base64Fast::Decode",
-   "n": "Decode",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_Decode~9d71f95f95.html",
-   "d": "解码 Base64 文本（同时接受两种字母表）。"
-  },
-  {
-   "t": "Base64Fast::Decode",
-   "n": "Decode",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_Decode~cf7c0b8827.html",
-   "d": "解码并返回字节列表（失败时返回空列表）。"
-  },
-  {
-   "t": "Base64Fast::StandardAlphabet",
-   "n": "StandardAlphabet",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_StandardAlphabet~85d4684810.html",
-   "d": "标准字母表。"
-  },
-  {
-   "t": "Base64Fast::UrlAlphabet",
-   "n": "UrlAlphabet",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_UrlAlphabet~6a6c8d0c33.html",
-   "d": "URL 安全字母表。"
-  },
-  {
-   "t": "Base64Fast::DecodeTable",
-   "n": "DecodeTable",
-   "s": "Base64Fast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/Base64Fast_DecodeTable~9f222ee3aa.html",
-   "d": "解码查表（0–63 为有效值，0xFF 为非法）。"
-  },
-  {
    "t": "Blake2b",
    "n": "Blake2b",
    "s": "",
@@ -89783,73 +89843,43 @@
    "d": "逐字节异或：destination[i] = left[i] ^ right[i]。"
   },
   {
-   "t": "ConstantTimeFast",
-   "n": "ConstantTimeFast",
-   "s": "",
-   "k": "type",
-   "kl": "类型",
-   "m": "Cryptography",
-   "h": "Cryptography/type/ConstantTimeFast~6635f53100.html",
-   "d": "无数据相关早退的字节操作集合。"
-  },
-  {
-   "t": "ConstantTimeFast::ConstantTimeFast",
-   "n": "ConstantTimeFast",
-   "s": "ConstantTimeFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/ConstantTimeFast_ConstantTimeFast~6c33ee0467.html",
-   "d": "静态类，禁止实例化。"
-  },
-  {
-   "t": "ConstantTimeFast::Equals",
-   "n": "Equals",
-   "s": "ConstantTimeFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Cryptography",
-   "h": "Cryptography/method/ConstantTimeFast_Equals~9785147d67.html",
-   "d": "常数时间比较两段字节是否完全相等（长度也参与比较）。"
-  },
-  {
-   "t": "ConstantTimeFast::IsZero",
+   "t": "ConstantTime::IsZero",
    "n": "IsZero",
-   "s": "ConstantTimeFast",
+   "s": "ConstantTime",
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/ConstantTimeFast_IsZero~8385d80a4f.html",
-   "d": "常数时间判断字节缓冲是否全部为 0。"
+   "h": "Cryptography/method/ConstantTime_IsZero~6c017583b3.html",
+   "d": "常量时间判断字节缓冲是否全部为 0。"
   },
   {
-   "t": "ConstantTimeFast::XorInto",
+   "t": "ConstantTime::XorInto",
    "n": "XorInto",
-   "s": "ConstantTimeFast",
+   "s": "ConstantTime",
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/ConstantTimeFast_XorInto~fdc8c71b46.html",
-   "d": "原地异或（dst[i] ^= src[i]）。"
+   "h": "Cryptography/method/ConstantTime_XorInto~0984befa63.html",
+   "d": "原地异或：dst[i] ^= src[i]。"
   },
   {
-   "t": "ConstantTimeFast::SelectBytes",
+   "t": "ConstantTime::SelectBytes",
    "n": "SelectBytes",
-   "s": "ConstantTimeFast",
+   "s": "ConstantTime",
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/ConstantTimeFast_SelectBytes~873d0749fc.html",
-   "d": "按布尔选择从两个等长数组拷贝到目标（无分支掩码）。"
+   "h": "Cryptography/method/ConstantTime_SelectBytes~75728eede7.html",
+   "d": "无分支按布尔开关从两个等长数组选择字节写入目标。"
   },
   {
-   "t": "ConstantTimeFast::Zeroize",
+   "t": "ConstantTime::Zeroize",
    "n": "Zeroize",
-   "s": "ConstantTimeFast",
+   "s": "ConstantTime",
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/ConstantTimeFast_Zeroize~6f307d5b8b.html",
+   "h": "Cryptography/method/ConstantTime_Zeroize~91b85aa74d.html",
    "d": "使用 volatile 写入把缓冲清零，避免被优化器消除。"
   },
   {
@@ -92020,7 +92050,7 @@
    "kl": "方法",
    "m": "Cryptography",
    "h": "Cryptography/method/Base64_Encode~52eede2d87.html",
-   "d": "编码。urlSafe = true 时使用 -_ 并且省略 '=' 填充"
+   "d": "编码为 Base64 文本；urlSafe 使用 -_ 字母表并省略填充。"
   },
   {
    "t": "Base64::Encode",
@@ -92029,8 +92059,8 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Encode~d542ee85fd.html",
-   "d": "提供 `Encode` 相关的功能；具体语义见实现。"
+   "h": "Cryptography/method/Base64_Encode~be9a5a0056.html",
+   "d": "编码字节列表为 Base64 文本。"
   },
   {
    "t": "Base64::Decode",
@@ -92039,8 +92069,8 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Decode~e30ac8ffa5.html",
-   "d": "解码（同时接受标准与 URL 安全字母表）；失败返回 false"
+   "h": "Cryptography/method/Base64_Decode~1c6951ebd2.html",
+   "d": "解码 Base64 文本（同时接受标准与 URL 安全字母表）。"
   },
   {
    "t": "Base64::Decode",
@@ -92049,8 +92079,58 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Decode~d2ce3b0082.html",
-   "d": "提供 `Decode` 相关的功能；具体语义见实现。"
+   "h": "Cryptography/method/Base64_Decode~5f93cffbf1.html",
+   "d": "解码 Base64 文本并返回字节列表。"
+  },
+  {
+   "t": "Base64::Decode",
+   "n": "Decode",
+   "s": "Base64",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64_Decode~0da227876d.html",
+   "d": "解码 Base64 文本视图（同时接受两种字母表）。"
+  },
+  {
+   "t": "Base64::Decode",
+   "n": "Decode",
+   "s": "Base64",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64_Decode~82b8c1f8b6.html",
+   "d": "解码 Base64 文本视图并返回字节列表。"
+  },
+  {
+   "t": "Base64::StandardAlphabet",
+   "n": "StandardAlphabet",
+   "s": "Base64",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64_StandardAlphabet~2dc636fdec.html",
+   "d": "标准 Base64 字母表。"
+  },
+  {
+   "t": "Base64::UrlAlphabet",
+   "n": "UrlAlphabet",
+   "s": "Base64",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64_UrlAlphabet~ed244e1513.html",
+   "d": "URL 安全 Base64 字母表。"
+  },
+  {
+   "t": "Base64::DecodeTable",
+   "n": "DecodeTable",
+   "s": "Base64",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64_DecodeTable~039505aa6f.html",
+   "d": "解码查表（0-63 为有效值，0xFF 为非法）。"
   },
   {
    "t": "Base32",
@@ -92059,7 +92139,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Cryptography",
-   "h": "Cryptography/type/Base32~3decabcfa2.html",
+   "h": "Cryptography/type/Base32~5df3db73ab.html",
    "d": "类型 `Base32`：职责与用法见下列公开成员。"
   },
   {
@@ -92069,7 +92149,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base32_Encode~594fdaf02c.html",
+   "h": "Cryptography/method/Base32_Encode~f2bf54d592.html",
    "d": "提供 `Encode` 相关的功能；具体语义见实现。"
   },
   {
@@ -92079,7 +92159,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base32_Decode~3b4e23303e.html",
+   "h": "Cryptography/method/Base32_Decode~4396397d57.html",
    "d": "提供 `Decode` 相关的功能；具体语义见实现。"
   },
   {
@@ -97521,6 +97601,56 @@
    "m": "Data",
    "h": "Data/method/BoolParseFast_FormatYesNo~251053a153.html",
    "d": "把布尔值格式化为 \"yes\" 或 \"no\"。"
+  },
+  {
+   "t": "CellAddressFast",
+   "n": "CellAddressFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/CellAddressFast~aeb8571bdf.html",
+   "d": "电子表格单元格地址解析与格式化（行列均从 1 开始）。"
+  },
+  {
+   "t": "CellAddressFast::CellAddressFast",
+   "n": "CellAddressFast",
+   "s": "CellAddressFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CellAddressFast_CellAddressFast~8541f53726.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CellAddressFast::Parse",
+   "n": "Parse",
+   "s": "CellAddressFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CellAddressFast_Parse~b581458b28.html",
+   "d": "解析 A1 风格地址（允许 $ 绝对引用标记）。"
+  },
+  {
+   "t": "CellAddressFast::Format",
+   "n": "Format",
+   "s": "CellAddressFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CellAddressFast_Format~e2bc67543b.html",
+   "d": "格式化行列号为 A1 风格地址。"
+  },
+  {
+   "t": "CellAddressFast::ColumnName",
+   "n": "ColumnName",
+   "s": "CellAddressFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CellAddressFast_ColumnName~de5421ee86.html",
+   "d": "把列号转换为列名（1 -> A，26 -> Z，27 -> AA）。"
   },
   {
    "t": "ContentDefinedChunk",
@@ -110931,6 +111061,106 @@
    "m": "Diagnostics",
    "h": "Diagnostics/method/Debug_PrintSeparator~642b7be70a.html",
    "d": "打印分隔线，常用于把一段输出框起来"
+  },
+  {
+   "t": "EmaMeterFast",
+   "n": "EmaMeterFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/EmaMeterFast~65d2000c13.html",
+   "d": "指数滑动平均计量器（非线程安全，适合单线程统计热点）。"
+  },
+  {
+   "t": "EmaMeterFast::EmaMeterFast",
+   "n": "EmaMeterFast",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_EmaMeterFast~168d546db8.html",
+   "d": "用平滑系数构造计量器。"
+  },
+  {
+   "t": "EmaMeterFast::Reset",
+   "n": "Reset",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_Reset~ad7821f35a.html",
+   "d": "清空计数与均值，回到未采样状态。"
+  },
+  {
+   "t": "EmaMeterFast::Update",
+   "n": "Update",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_Update~dc78b83fb9.html",
+   "d": "加入一个样本；首个样本直接作为初值。"
+  },
+  {
+   "t": "EmaMeterFast::IsPrimed",
+   "n": "IsPrimed",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_IsPrimed~3af96981cb.html",
+   "d": "是否已采样至少一次。"
+  },
+  {
+   "t": "EmaMeterFast::Value",
+   "n": "Value",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_Value~9e8091efa5.html",
+   "d": "当前指数平均。"
+  },
+  {
+   "t": "EmaMeterFast::Count",
+   "n": "Count",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_Count~c6562954a7.html",
+   "d": "累计样本数。"
+  },
+  {
+   "t": "EmaMeterFast::Alpha",
+   "n": "Alpha",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_Alpha~02e12e6867.html",
+   "d": "当前平滑系数。"
+  },
+  {
+   "t": "EmaMeterFast::SetAlpha",
+   "n": "SetAlpha",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_SetAlpha~a361cc1e6f.html",
+   "d": "修改平滑系数。"
+  },
+  {
+   "t": "EmaMeterFast::Step",
+   "n": "Step",
+   "s": "EmaMeterFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/EmaMeterFast_Step~a99137edf8.html",
+   "d": "纯函数形式推进一次均值。"
   },
   {
    "t": "EventLogEntryType",
@@ -329603,6 +329833,116 @@
    "d": "单次分配上限。"
   },
   {
+   "t": "FreeListFast",
+   "n": "FreeListFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Memory",
+   "h": "Memory/type/FreeListFast~8d0ec95871.html",
+   "d": "定长块空闲链表分配器（状态保存于对象内，不动态分配）。"
+  },
+  {
+   "t": "FreeListFast::FreeListFast",
+   "n": "FreeListFast",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_FreeListFast~a5b420be66.html",
+   "d": "构造未初始化的分配器。"
+  },
+  {
+   "t": "FreeListFast::Initialize",
+   "n": "Initialize",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_Initialize~371840e4bf.html",
+   "d": "初始化空闲链表并串联全部块。"
+  },
+  {
+   "t": "FreeListFast::Allocate",
+   "n": "Allocate",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_Allocate~af66b23e7c.html",
+   "d": "分配一个块。"
+  },
+  {
+   "t": "FreeListFast::Release",
+   "n": "Release",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_Release~aea4541ae0.html",
+   "d": "释放先前分配的块（LIFO 压回空闲链表）。"
+  },
+  {
+   "t": "FreeListFast::Clear",
+   "n": "Clear",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_Clear~0f8ebd9c1e.html",
+   "d": "重置为空闲状态（不写块内容，仅重建空闲链表）。"
+  },
+  {
+   "t": "FreeListFast::IsInitialized",
+   "n": "IsInitialized",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_IsInitialized~0c35a5d883.html",
+   "d": "是否已初始化。"
+  },
+  {
+   "t": "FreeListFast::BlockCount",
+   "n": "BlockCount",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_BlockCount~3953acf6ef.html",
+   "d": "总块数。"
+  },
+  {
+   "t": "FreeListFast::UsedCount",
+   "n": "UsedCount",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_UsedCount~8133e4dff4.html",
+   "d": "已使用块数。"
+  },
+  {
+   "t": "FreeListFast::FreeCount",
+   "n": "FreeCount",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_FreeCount~bc86b85b1f.html",
+   "d": "空闲块数。"
+  },
+  {
+   "t": "FreeListFast::BlockSize",
+   "n": "BlockSize",
+   "s": "FreeListFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Memory",
+   "h": "Memory/method/FreeListFast_BlockSize~26daf03636.html",
+   "d": "单块字节数。"
+  },
+  {
    "t": "IntrusiveRefCounted",
    "n": "IntrusiveRefCounted",
    "s": "",
@@ -333903,6 +334243,56 @@
    "d": "按下标删除头并前移后续元素。"
   },
   {
+   "t": "HostPortFast",
+   "n": "HostPortFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HostPortFast~067af24416.html",
+   "d": "主机与端口文本工具（不做 DNS 解析与地址合法性校验）。"
+  },
+  {
+   "t": "HostPortFast::HostPortFast",
+   "n": "HostPortFast",
+   "s": "HostPortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostPortFast_HostPortFast~244cafde00.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HostPortFast::Parse",
+   "n": "Parse",
+   "s": "HostPortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostPortFast_Parse~7d5195b983.html",
+   "d": "解析 host[:port] 或 [IPv6][:port]。"
+  },
+  {
+   "t": "HostPortFast::Format",
+   "n": "Format",
+   "s": "HostPortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostPortFast_Format~7e73621f29.html",
+   "d": "格式化主机与端口为文本。"
+  },
+  {
+   "t": "HostPortFast::AppendPort",
+   "n": "AppendPort",
+   "s": "HostPortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostPortFast_AppendPort~9713fe67cf.html",
+   "d": "把端口追加到输出末尾（十进制）。"
+  },
+  {
    "t": "Http3FrameType",
    "n": "Http3FrameType",
    "s": "",
@@ -337691,6 +338081,66 @@
    "m": "Net",
    "h": "Net/method/NtpPacket_FromUnixTime~669df4cb06.html",
    "d": "Unix 秒 + 纳秒转 NTP 时间戳。"
+  },
+  {
+   "t": "PortRangeFast",
+   "n": "PortRangeFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/PortRangeFast~b66c248cdc.html",
+   "d": "端口范围列表校验与成员判定（逗号分隔，支持 a-b 区间）。"
+  },
+  {
+   "t": "PortRangeFast::PortRangeFast",
+   "n": "PortRangeFast",
+   "s": "PortRangeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortRangeFast_PortRangeFast~d085718698.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PortRangeFast::Contains",
+   "n": "Contains",
+   "s": "PortRangeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortRangeFast_Contains~e047e18235.html",
+   "d": "判断端口是否落在列表任一范围内。"
+  },
+  {
+   "t": "PortRangeFast::IsValid",
+   "n": "IsValid",
+   "s": "PortRangeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortRangeFast_IsValid~48df27c304.html",
+   "d": "校验端口范围列表语法。"
+  },
+  {
+   "t": "PortRangeFast::CoveredCount",
+   "n": "CoveredCount",
+   "s": "PortRangeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortRangeFast_CoveredCount~0e3fcee629.html",
+   "d": "统计实际覆盖的端口数量（重叠区间会重复计数）。"
+  },
+  {
+   "t": "PortRangeFast::ParseRange",
+   "n": "ParseRange",
+   "s": "PortRangeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortRangeFast_ParseRange~dbe0d0c029.html",
+   "d": "解析单个范围段 \"a\" 或 \"a-b\"。"
   },
   {
    "t": "ProxyCommand",
@@ -430643,6 +431093,76 @@
    "d": "把文本中的 ASCII 大写字母转为小写并写出。"
   },
   {
+   "t": "Base36Fast",
+   "n": "Base36Fast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/Base36Fast~b5fd480a47.html",
+   "d": "Base36 编解码器（大端字节串按无符号大整数解释）。"
+  },
+  {
+   "t": "Base36Fast::Base36Fast",
+   "n": "Base36Fast",
+   "s": "Base36Fast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Base36Fast_Base36Fast~45626a393d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Base36Fast::Alphabet",
+   "n": "Alphabet",
+   "s": "Base36Fast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Base36Fast_Alphabet~3e3bd60944.html",
+   "d": "Base36 字符表（小写）。"
+  },
+  {
+   "t": "Base36Fast::Encode",
+   "n": "Encode",
+   "s": "Base36Fast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Base36Fast_Encode~3399315c9f.html",
+   "d": "把字节串编码为 Base36 文本。"
+  },
+  {
+   "t": "Base36Fast::Decode",
+   "n": "Decode",
+   "s": "Base36Fast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Base36Fast_Decode~ee7955c1c1.html",
+   "d": "解码 Base36 文本为大端字节串（忽略前导零）。"
+  },
+  {
+   "t": "Base36Fast::IsValid",
+   "n": "IsValid",
+   "s": "Base36Fast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Base36Fast_IsValid~d1e5bcbf69.html",
+   "d": "判断文本是否为合法 Base36（允许前导零）。"
+  },
+  {
+   "t": "Base36Fast::ValueOf",
+   "n": "ValueOf",
+   "s": "Base36Fast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Base36Fast_ValueOf~ce65634f9f.html",
+   "d": "字符对应的 36 进制数值。"
+  },
+  {
    "t": "MakeDecodeTable",
    "n": "MakeDecodeTable",
    "s": "",
@@ -439273,13 +439793,73 @@
    "d": "TextRank 算法实现（纯函数）。"
   },
   {
+   "t": "TextRank::Profile",
+   "n": "Profile",
+   "s": "TextRank",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/TextRank_Profile~19c5d40b8a.html",
+   "d": "句子的分词结果（允许重复项）。"
+  },
+  {
+   "t": "TextRank::Profile::Terms",
+   "n": "Terms",
+   "s": "TextRank::Profile",
+   "k": "field",
+   "kl": "字段",
+   "m": "Text",
+   "h": "Text/field/TextRank-Profile_Terms~b672ffe6da.html",
+   "d": "词序列。"
+  },
+  {
+   "t": "TextRank::LastComparedPairs",
+   "n": "LastComparedPairs",
+   "s": "TextRank",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TextRank_LastComparedPairs~a4e5b9ed71.html",
+   "d": "最近一次 RankSentences 实际计算相似度的句对数。"
+  },
+  {
+   "t": "TextRank::LastCandidatePairs",
+   "n": "LastCandidatePairs",
+   "s": "TextRank",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TextRank_LastCandidatePairs~2f48a41c87.html",
+   "d": "最近一次 RankSentences 标记出的候选句对数。"
+  },
+  {
+   "t": "TextRank::BuildProfile",
+   "n": "BuildProfile",
+   "s": "TextRank",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TextRank_BuildProfile~ec5a41c29e.html",
+   "d": "对单个句子分词。"
+  },
+  {
+   "t": "TextRank::Similarity",
+   "n": "Similarity",
+   "s": "TextRank",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TextRank_Similarity~8e2f059329.html",
+   "d": "按 TextRank 的定义计算两个 Profile 的相似度。"
+  },
+  {
    "t": "TextRank::SplitSentences",
    "n": "SplitSentences",
    "s": "TextRank",
    "k": "method",
    "kl": "方法",
    "m": "Text",
-   "h": "Text/method/TextRank_SplitSentences~74290efc2d.html",
+   "h": "Text/method/TextRank_SplitSentences~0cc1201ca0.html",
    "d": "按标点切分句子。"
   },
   {
@@ -439289,7 +439869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Text",
-   "h": "Text/method/TextRank_Tokenize~1f147a479c.html",
+   "h": "Text/method/TextRank_Tokenize~6cf1624bd9.html",
    "d": "切词（ASCII 单词转小写，CJK 按码点）。"
   },
   {
@@ -439299,7 +439879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Text",
-   "h": "Text/method/TextRank_Similarity~fd5582c0fe.html",
+   "h": "Text/method/TextRank_Similarity~89da22bc55.html",
    "d": "两句相似度（共同词 / 对数长度和）。"
   },
   {
@@ -439309,8 +439889,8 @@
    "k": "method",
    "kl": "方法",
    "m": "Text",
-   "h": "Text/method/TextRank_RankSentences~fc91616603.html",
-   "d": "句子排序（抽取式摘要）。"
+   "h": "Text/method/TextRank_RankSentences~f7c55edee3.html",
+   "d": "句子排序（抽取式摘要，倒排索引剪枝加速）。"
   },
   {
    "t": "TextRank::Keywords",
@@ -439319,98 +439899,8 @@
    "k": "method",
    "kl": "方法",
    "m": "Text",
-   "h": "Text/method/TextRank_Keywords~7d92aa742d.html",
+   "h": "Text/method/TextRank_Keywords~4856c17461.html",
    "d": "关键词抽取（窗口共现图上的 PageRank）。"
-  },
-  {
-   "t": "TextRankFast",
-   "n": "TextRankFast",
-   "s": "",
-   "k": "type",
-   "kl": "类型",
-   "m": "Text",
-   "h": "Text/type/TextRankFast~6d598f6692.html",
-   "d": "TextRank 摘要加速实现。"
-  },
-  {
-   "t": "TextRankFast::Profile",
-   "n": "Profile",
-   "s": "TextRankFast",
-   "k": "type",
-   "kl": "类型",
-   "m": "Text",
-   "h": "Text/type/TextRankFast_Profile~1fd5ba7f6f.html",
-   "d": "句子的分词结果（允许重复项）。"
-  },
-  {
-   "t": "TextRankFast::Profile::Terms",
-   "n": "Terms",
-   "s": "TextRankFast::Profile",
-   "k": "field",
-   "kl": "字段",
-   "m": "Text",
-   "h": "Text/field/TextRankFast-Profile_Terms~927419269e.html",
-   "d": "词序列。"
-  },
-  {
-   "t": "TextRankFast::TextRankFast",
-   "n": "TextRankFast",
-   "s": "TextRankFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/TextRankFast_TextRankFast~3219115763.html",
-   "d": "静态类，禁止实例化。"
-  },
-  {
-   "t": "TextRankFast::LastComparedPairs",
-   "n": "LastComparedPairs",
-   "s": "TextRankFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/TextRankFast_LastComparedPairs~30b9e0b44a.html",
-   "d": "最近一次 RankSentences 实际计算相似度的句对数。"
-  },
-  {
-   "t": "TextRankFast::LastCandidatePairs",
-   "n": "LastCandidatePairs",
-   "s": "TextRankFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/TextRankFast_LastCandidatePairs~7feaab8c0f.html",
-   "d": "最近一次 RankSentences 标记出的候选句对数。"
-  },
-  {
-   "t": "TextRankFast::BuildProfile",
-   "n": "BuildProfile",
-   "s": "TextRankFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/TextRankFast_BuildProfile~2ee7076792.html",
-   "d": "对单个句子分词。"
-  },
-  {
-   "t": "TextRankFast::Similarity",
-   "n": "Similarity",
-   "s": "TextRankFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/TextRankFast_Similarity~22c9460a54.html",
-   "d": "按 TextRank 的定义计算两个 Profile 的相似度。"
-  },
-  {
-   "t": "TextRankFast::RankSentences",
-   "n": "RankSentences",
-   "s": "TextRankFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/TextRankFast_RankSentences~ac5ca5e176.html",
-   "d": "句子排序（与 TextRank::RankSentences 结果一致）。"
   },
   {
    "t": "RopeText",
@@ -441491,6 +441981,66 @@
    "m": "Text",
    "h": "Text/method/Utf8Scan_CodePointToByte~7943cdbe18.html",
    "d": "把码点下标换算成字节偏移。"
+  },
+  {
+   "t": "Utf8TruncateFast",
+   "n": "Utf8TruncateFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/Utf8TruncateFast~1ecdf426dd.html",
+   "d": "UTF-8 码点边界截断与计数工具。"
+  },
+  {
+   "t": "Utf8TruncateFast::Utf8TruncateFast",
+   "n": "Utf8TruncateFast",
+   "s": "Utf8TruncateFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8TruncateFast_Utf8TruncateFast~93229094c8.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Utf8TruncateFast::SequenceLength",
+   "n": "SequenceLength",
+   "s": "Utf8TruncateFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8TruncateFast_SequenceLength~238433c4b2.html",
+   "d": "按首字节推断 UTF-8 序列长度。"
+  },
+  {
+   "t": "Utf8TruncateFast::PrefixBytes",
+   "n": "PrefixBytes",
+   "s": "Utf8TruncateFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8TruncateFast_PrefixBytes~05646e699c.html",
+   "d": "返回不超过 maxBytes 的最长完整码点前缀字节数。"
+  },
+  {
+   "t": "Utf8TruncateFast::CodePointCount",
+   "n": "CodePointCount",
+   "s": "Utf8TruncateFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8TruncateFast_CodePointCount~fbc96cd0f1.html",
+   "d": "统计合法码点数（非法字节按单字节计）。"
+  },
+  {
+   "t": "Utf8TruncateFast::Truncate",
+   "n": "Truncate",
+   "s": "Utf8TruncateFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8TruncateFast_Truncate~a96aaa1f97.html",
+   "d": "按最大字节数截断并在末尾追加后缀（如 \"...\"）。"
   },
   {
    "t": "Utf8ValidateFast",

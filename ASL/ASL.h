@@ -1347,12 +1347,10 @@
 // ---- 第 799-802 批：搜索 / UTF-8 / Base64 / LZF 快速路径（性能优化） ----
 #include "Text/BoyerMooreSearch.h"
 #include "Text/Utf8Scan.h"
-#include "Cryptography/Base64Fast.h"
 #include "Compression/LzfFast.h"
 
 // ---- 第 803-806 批：行号索引 / TextRank 加速 / HTTP 头扫描 / JSON 只读扫描 ----
 #include "Text/LineIndex.h"
-#include "Text/TextRankFast.h"
 #include "Net/HttpHeaderScan.h"
 #include "Serialization/JsonScan.h"
 
@@ -1492,7 +1490,6 @@
 #include "Cryptography/Crc64Fast.h"
 
 // ---- 第 854 批：常数时间字节工具 ----
-#include "Cryptography/ConstantTimeFast.h"
 
 // ---- 第 855 批：URL 百分号编解码快速路径 ----
 #include "Net/UrlCodecFast.h"
@@ -1847,3 +1844,33 @@
 
 // ---- 第 972 批：分层配置有序合并 ----
 #include "Configuration/SettingMergeFast.h"
+
+// ---- 第 973 批：定长块空闲链表分配器 ----
+#include "Memory/FreeListFast.h"
+
+// ---- 第 974 批：Base36 大整数编码 ----
+#include "Text/Base36Fast.h"
+
+// ---- 第 975 批：host:port 文本解析与格式化 ----
+#include "Net/HostPortFast.h"
+
+// ---- 第 976 批：指数滑动平均计量器 ----
+#include "Diagnostics/EmaMeterFast.h"
+
+// ---- 第 977 批：端口范围列表校验与判定 ----
+#include "Net/PortRangeFast.h"
+
+// ---- 第 978 批：头文件保护宏生成与识别 ----
+#include "CodeDom/IncludeGuardFast.h"
+
+// ---- 第 979 批：UTF-8 安全截断与码点计数 ----
+#include "Text/Utf8TruncateFast.h"
+
+// ---- 第 980 批：电子表格单元格地址解析格式化 ----
+#include "Data/CellAddressFast.h"
+
+// ---- 第 981 批：最长连续游程统计 ----
+#include "Algorithms/LongestRunFast.h"
+
+// ---- 第 982 批：单调栈下一个更大/更小元素 ----
+#include "Algorithms/NextGreaterFast.h"

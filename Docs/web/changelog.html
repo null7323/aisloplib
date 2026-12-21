@@ -329,6 +329,28 @@
 <h3 id="ascii-空白裁剪查表">ASCII 空白裁剪查表</h3>
 <ul><li>新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits&lt;char&gt;::IsWhiteSpace 语义严格对齐（Round811，570 checks）。</li></ul>
 <h2 id="2026-12-21">2026-12-21</h2>
+<h3 id="查表-base64---常量时间---textrank-合并回原实现">查表 Base64 / 常量时间 / TextRank 合并回原实现</h3>
+<ul><li>删除 <code>ASL/Cryptography/Base64Fast.h</code>，查表编解码与 <code>StringView</code>/<code>List&lt;Byte&gt;</code> 重载全部并入 <code>Cryptography::Base64</code>；解码非法字符时统一清空输出。</li><li>删除 <code>ASL/Cryptography/ConstantTimeFast.h</code>，<code>IsZero</code>/<code>XorInto</code>/<code>SelectBytes</code>/<code>Zeroize</code> 并入 <code>Cryptography::ConstantTime</code>，原有比较与掩码接口保持不变。</li><li>删除 <code>ASL/Text/TextRankFast.h</code>，倒排索引剪枝版 <code>RankSentences</code>、<code>Profile</code>、<code>BuildProfile</code> 与 <code>LastComparedPairs/LastCandidatePairs</code> 并入 <code>Text::TextRank</code>；<code>tests/Round801/804/854</code> 改为直接测原实现。</li><li><code>ASL/</code> 头文件由 1693 调整为 1690；本轮 973–982 新增 10 个头后为 1700（含 <code>Extension/</code> 1830）。</li></ul>
+<h3 id="单调栈下一个更大-更小元素">单调栈下一个更大/更小元素</h3>
+<p>新增 <code>ASL/Algorithms/NextGreaterFast.h</code>（单调栈下一个更大/更小元素），配套 <code>tests/Round982.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="最长连续游程统计">最长连续游程统计</h3>
+<p>新增 <code>ASL/Algorithms/LongestRunFast.h</code>（最长连续游程统计），配套 <code>tests/Round981.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="电子表格单元格地址解析格式化">电子表格单元格地址解析格式化</h3>
+<p>新增 <code>ASL/Data/CellAddressFast.h</code>（电子表格单元格地址解析格式化），配套 <code>tests/Round980.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="utf-8-安全截断与码点计数">UTF-8 安全截断与码点计数</h3>
+<p>新增 <code>ASL/Text/Utf8TruncateFast.h</code>（UTF-8 安全截断与码点计数），配套 <code>tests/Round979.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="头文件保护宏生成与识别">头文件保护宏生成与识别</h3>
+<p>新增 <code>ASL/CodeDom/IncludeGuardFast.h</code>（头文件保护宏生成与识别），配套 <code>tests/Round978.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="端口范围列表校验与判定">端口范围列表校验与判定</h3>
+<p>新增 <code>ASL/Net/PortRangeFast.h</code>（端口范围列表校验与判定），配套 <code>tests/Round977.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="指数滑动平均计量器">指数滑动平均计量器</h3>
+<p>新增 <code>ASL/Diagnostics/EmaMeterFast.h</code>（指数滑动平均计量器），配套 <code>tests/Round976.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="hostport-文本解析与格式化">host:port 文本解析与格式化</h3>
+<p>新增 <code>ASL/Net/HostPortFast.h</code>（host:port 文本解析与格式化），配套 <code>tests/Round975.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="base36-大整数编码">Base36 大整数编码</h3>
+<p>新增 <code>ASL/Text/Base36Fast.h</code>（Base36 大整数编码），配套 <code>tests/Round974.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="定长块空闲链表分配器">定长块空闲链表分配器</h3>
+<p>新增 <code>ASL/Memory/FreeListFast.h</code>（定长块空闲链表分配器），配套 <code>tests/Round973.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
 <h3 id="分层配置有序合并">分层配置有序合并</h3>
 <p>新增 <code>ASL/Configuration/SettingMergeFast.h</code>（分层配置有序合并），配套 <code>tests/Round972.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
 <h3 id="ansi-转义序列剥离">ANSI 转义序列剥离</h3>

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 21 |
-| 类型 / 别名 | 109 |
-| 方法 / 函数 | 521 |
+| 头文件 | 22 |
+| 类型 / 别名 | 110 |
+| 方法 / 函数 | 530 |
 | 字段 | 134 |
 | 枚举值 | 63 |
-| 符号总数 | 827 |
-| 已文档化 | 827 |
+| 符号总数 | 837 |
+| 已文档化 | 837 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/Diagnostics/CodeAnalysis.h`
 - `ASL/Diagnostics/Debug.h`
 - `ASL/Diagnostics/Diagnostics.h`
+- `ASL/Diagnostics/EmaMeterFast.h`
 - `ASL/Diagnostics/EventLog.h`
 - `ASL/Diagnostics/HeapSnapshot.h`
 - `ASL/Diagnostics/HexDump.h`
@@ -1686,6 +1687,99 @@ static void PrintSeparator(char character = '-', int width = 60) noexcept
 - 参数 `character`：其类型与用途由方法签名决定。
 - 参数 `width`：宽度（元素或像素列数）。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Diagnostics/EmaMeterFast.h
+
+#### `EmaMeterFast`（类型）
+
+```cpp
+class EmaMeterFast final {
+```
+
+指数滑动平均计量器（非线程安全，适合单线程统计热点）。
+
+#### `EmaMeterFast::EmaMeterFast`（方法）
+
+```cpp
+explicit EmaMeterFast(Float64 alpha = 0.2) noexcept : alpha_(ClampAlpha(alpha))
+```
+
+用平滑系数构造计量器。
+
+- 参数 `alpha`：平滑系数（0..1，越大约束越弱；越界被钳制）。
+#### `EmaMeterFast::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空计数与均值，回到未采样状态。
+
+#### `EmaMeterFast::Update`（方法）
+
+```cpp
+void Update(Float64 sample) noexcept
+```
+
+加入一个样本；首个样本直接作为初值。
+
+- 参数 `sample`：样本值。
+#### `EmaMeterFast::IsPrimed`（方法）
+
+```cpp
+bool IsPrimed() const noexcept
+```
+
+是否已采样至少一次。
+
+- 返回：已采样返回 true。
+#### `EmaMeterFast::Value`（方法）
+
+```cpp
+Float64 Value() const noexcept
+```
+
+当前指数平均。
+
+- 返回：均值；未采样时为 0。
+#### `EmaMeterFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+累计样本数。
+
+- 返回：样本总数。
+#### `EmaMeterFast::Alpha`（方法）
+
+```cpp
+Float64 Alpha() const noexcept
+```
+
+当前平滑系数。
+
+- 返回：0..1 之间的系数。
+#### `EmaMeterFast::SetAlpha`（方法）
+
+```cpp
+void SetAlpha(Float64 alpha) noexcept
+```
+
+修改平滑系数。
+
+- 参数 `alpha`：新系数，越界被钳制到 0..1。
+#### `EmaMeterFast::Step`（方法）
+
+```cpp
+static Float64 Step(Float64 current, Float64 sample, Float64 alpha) noexcept
+```
+
+纯函数形式推进一次均值。
+
+- 参数 `current`：当前均值。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数（越界被钳制）。
+- 返回：更新后的均值。
 ## ASL/Diagnostics/EventLog.h
 
 #### `EventLogEntryType`（类型）

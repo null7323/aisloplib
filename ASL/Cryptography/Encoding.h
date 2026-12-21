@@ -130,17 +130,14 @@ namespace ASL::Cryptography
     class Base64 final
     {
     public:
-        /// <summary>编码。urlSafe = true 时使用 -_ 并且省略 '=' 填充</summary>
-        /// <param name="data">其类型与用途由方法签名决定。</param>
-        /// <param name="length">长度（元素个数或字节数）。</param>
-        /// <param name="urlSafe">其类型与用途由方法签名决定。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>编码为 Base64 文本；urlSafe 使用 -_ 字母表并省略填充。</summary>
+        /// <param name="data">字节指针；length 非零时不可为空。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="urlSafe">是否使用 URL 安全字母表且不写 '=' 填充。</param>
+        /// <returns>编码结果；空输入返回空串。</returns>
         [[nodiscard]] static String Encode(const void* data, SizeType length, bool urlSafe = false)
         {
-            static const char* standard = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-            static const char* url = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-            const char* table = urlSafe ? url : standard;
-
+            const char* table = urlSafe ? UrlAlphabet() : StandardAlphabet();
             const Byte* bytes = static_cast<const Byte*>(data);
             if (length == 0 || bytes == nullptr)
             {
@@ -149,18 +146,13 @@ namespace ASL::Cryptography
 
             const SizeType fullTriples = length / 3;
             const SizeType remaining = length - fullTriples * 3;
-            SizeType totalLength = fullTriples * 4;
-            if (remaining == 1)
+            SizeType outLength = fullTriples * 4;
+            if (remaining != 0)
             {
-                totalLength += urlSafe ? 2 : 4;
-            }
-            else if (remaining == 2)
-            {
-                totalLength += urlSafe ? 3 : 4;
+                outLength += remaining == 1 ? (urlSafe ? 2 : 4) : (urlSafe ? 3 : 4);
             }
 
-            // 长度可由输入确定，直接写目标缓冲（避免 List 扩容 + 二次拷贝）。
-            return String::Build(totalLength, [bytes, length, fullTriples, remaining, urlSafe, table](
+            return String::Build(outLength, [bytes, length, fullTriples, remaining, urlSafe, table](
                                                  char* destination)
             {
                 SizeType out = 0;
@@ -202,43 +194,44 @@ namespace ASL::Cryptography
             });
         }
 
-        /// <summary>提供 <c>Encode</c> 相关的功能；具体语义见实现。</summary>
-        /// <param name="data">其类型与用途由方法签名决定。</param>
-        /// <param name="urlSafe">其类型与用途由方法签名决定。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>编码字节列表为 Base64 文本。</summary>
+        /// <param name="data">字节列表。</param>
+        /// <param name="urlSafe">是否使用 URL 安全字母表。</param>
+        /// <returns>编码结果。</returns>
         [[nodiscard]] static String Encode(const Collections::List<Byte>& data, bool urlSafe = false)
         {
             return Encode(data.Data(), data.Count(), urlSafe);
         }
 
-        /// <summary>解码（同时接受标准与 URL 安全字母表）；失败返回 false</summary>
-        /// <param name="text">输入文本（UTF-8 编码）。</param>
-        /// <param name="length">长度（元素个数或字节数）。</param>
-        /// <param name="output">输出缓冲；成功时被写入结果。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>解码 Base64 文本（同时接受标准与 URL 安全字母表）。</summary>
+        /// <param name="text">输入文本。</param>
+        /// <param name="length">文本长度。</param>
+        /// <param name="output">输出列表；失败时被清空。</param>
+        /// <returns>全部字符合法返回 true。</returns>
         [[nodiscard]] static bool Decode(const char* text, SizeType length, Collections::List<Byte>& output)
         {
             output.Clear();
+            if (length == 0) { return true; }
+            if (text == nullptr) { return false; }
             output.Reserve((length / 4) * 3 + 3);
-
+            const UInt8* table = DecodeTable();
             UInt32 accumulator = 0;
             int bitsCollected = 0;
-
             for (SizeType i = 0; i < length; ++i)
             {
-                char c = text[i];
+                const unsigned char c = static_cast<unsigned char>(text[i]);
                 if (c == '=' || c == '\n' || c == '\r' || c == ' ' || c == '\t')
                 {
                     continue;
                 }
-                int value = ValueOf(c);
-                if (value < 0)
+                const UInt8 value = table[c];
+                if (value == 0xFF)
                 {
+                    output.Clear();
                     return false;
                 }
                 accumulator = (accumulator << 6) | static_cast<UInt32>(value);
                 bitsCollected += 6;
-
                 if (bitsCollected >= 8)
                 {
                     bitsCollected -= 8;
@@ -248,10 +241,10 @@ namespace ASL::Cryptography
             return true;
         }
 
-        /// <summary>提供 <c>Decode</c> 相关的功能；具体语义见实现。</summary>
-        /// <param name="text">输入文本（UTF-8 编码）。</param>
-        /// <param name="length">长度（元素个数或字节数）。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>解码 Base64 文本并返回字节列表。</summary>
+        /// <param name="text">输入文本。</param>
+        /// <param name="length">文本长度。</param>
+        /// <returns>解码结果；失败时为空列表。</returns>
         [[nodiscard]] static Collections::List<Byte> Decode(const char* text, SizeType length)
         {
             Collections::List<Byte> result;
@@ -259,18 +252,71 @@ namespace ASL::Cryptography
             return result;
         }
 
+        /// <summary>解码 Base64 文本视图（同时接受两种字母表）。</summary>
+        /// <param name="text">输入文本视图。</param>
+        /// <param name="output">输出列表；失败时被清空。</param>
+        /// <returns>成功返回 true。</returns>
+        [[nodiscard]] static bool Decode(StringView text, Collections::List<Byte>& output)
+        {
+            return Decode(text.Data(), text.Length(), output);
+        }
+
+        /// <summary>解码 Base64 文本视图并返回字节列表。</summary>
+        /// <param name="text">输入文本视图。</param>
+        /// <returns>解码结果；失败时为空列表。</returns>
+        [[nodiscard]] static Collections::List<Byte> Decode(StringView text)
+        {
+            Collections::List<Byte> result;
+            (void)Decode(text.Data(), text.Length(), result);
+            return result;
+        }
+
+        /// <summary>标准 Base64 字母表。</summary>
+        /// <returns>64 字符表指针。</returns>
+        [[nodiscard]] static const char* StandardAlphabet() noexcept
+        {
+            return "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        }
+
+        /// <summary>URL 安全 Base64 字母表。</summary>
+        /// <returns>64 字符表指针。</returns>
+        [[nodiscard]] static const char* UrlAlphabet() noexcept
+        {
+            return "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+        }
+
+        /// <summary>解码查表（0-63 为有效值，0xFF 为非法）。</summary>
+        /// <returns>256 项表指针。</returns>
+        [[nodiscard]] static const UInt8* DecodeTable() noexcept
+        {
+            struct Table
+            {
+                UInt8 values[256];
+                Table()
+                {
+                    for (int index = 0; index < 256; ++index) { values[index] = 0xFF; }
+                    const char* standard = StandardAlphabet();
+                    for (int index = 0; index < 64; ++index)
+                    {
+                        values[static_cast<unsigned char>(standard[index])] =
+                            static_cast<UInt8>(index);
+                    }
+                    values[static_cast<unsigned char>('-')] = 62;
+                    values[static_cast<unsigned char>('_')] = 63;
+                }
+            };
+            static const Table table;
+            return table.values;
+        }
+
     private:
-        /// <summary>提供 <c>ValueOf</c> 相关的功能；具体语义见实现。</summary>
-        /// <param name="c">其类型与用途由方法签名决定。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>字符对应的 6 位值；非法返回 -1。</summary>
+        /// <param name="c">待判定字符。</param>
+        /// <returns>0-63 或 -1。</returns>
         [[nodiscard]] static int ValueOf(char c)
         {
-            if (c >= 'A' && c <= 'Z') { return c - 'A'; }
-            if (c >= 'a' && c <= 'z') { return c - 'a' + 26; }
-            if (c >= '0' && c <= '9') { return c - '0' + 52; }
-            if (c == '+' || c == '-') { return 62; }
-            if (c == '/' || c == '_') { return 63; }
-            return -1;
+            const UInt8 value = DecodeTable()[static_cast<unsigned char>(c)];
+            return value == 0xFF ? -1 : static_cast<int>(value);
         }
     };
 

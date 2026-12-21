@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 16 |
-| 类型 / 别名 | 85 |
-| 方法 / 函数 | 629 |
+| 头文件 | 17 |
+| 类型 / 别名 | 86 |
+| 方法 / 函数 | 633 |
 | 字段 | 59 |
 | 枚举值 | 78 |
-| 符号总数 | 851 |
-| 已文档化 | 851 |
+| 符号总数 | 856 |
+| 已文档化 | 856 |
 
 ## 头文件
 
 - `ASL/Data/BoolParseFast.h`
+- `ASL/Data/CellAddressFast.h`
 - `ASL/Data/ContentDefinedChunking.h`
 - `ASL/Data/CsvEscapeFast.h`
 - `ASL/Data/CsvScanFast.h`
@@ -93,6 +94,59 @@ static SizeType FormatYesNo(bool value, String& output)
 - 参数 `value`：布尔值。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
+## ASL/Data/CellAddressFast.h
+
+#### `CellAddressFast`（类型）
+
+```cpp
+class CellAddressFast final {
+```
+
+电子表格单元格地址解析与格式化（行列均从 1 开始）。
+
+#### `CellAddressFast::CellAddressFast`（方法）
+
+```cpp
+CellAddressFast()
+```
+
+静态类，禁止实例化。
+
+#### `CellAddressFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt32& row, UInt32& column) noexcept
+```
+
+解析 A1 风格地址（允许 $ 绝对引用标记）。
+
+- 参数 `text`：地址文本，如 "A1"、"$AB$12"。
+- 参数 `row`：输出行号（1 起）。
+- 参数 `column`：输出列号（1 起，A=1）。
+- 返回：格式合法返回 true；失败时输出为 0。
+#### `CellAddressFast::Format`（方法）
+
+```cpp
+static bool Format(UInt32 row, UInt32 column, String& output, bool absolute = false)
+```
+
+格式化行列号为 A1 风格地址。
+
+- 参数 `row`：行号（1 起）。
+- 参数 `column`：列号（1 起）。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `absolute`：是否给行列都加 $ 绝对引用标记。
+- 返回：参数合法返回 true。
+#### `CellAddressFast::ColumnName`（方法）
+
+```cpp
+static String ColumnName(UInt32 column)
+```
+
+把列号转换为列名（1 -> A，26 -> Z，27 -> AA）。
+
+- 参数 `column`：列号（1 起）。
+- 返回：列名；0 返回空串。
 ## ASL/Data/ContentDefinedChunking.h
 
 #### `ContentDefinedChunk`（类型）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 103 |
-| 类型 / 别名 | 206 |
-| 方法 / 函数 | 901 |
+| 头文件 | 104 |
+| 类型 / 别名 | 207 |
+| 方法 / 函数 | 910 |
 | 字段 | 208 |
 | 枚举值 | 123 |
-| 符号总数 | 1438 |
-| 已文档化 | 1438 |
+| 符号总数 | 1448 |
+| 已文档化 | 1448 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Text/AnsiText.h`
 - `ASL/Text/AsciiTransformFast.h`
 - `ASL/Text/Base32Encoding.h`
+- `ASL/Text/Base36Fast.h`
 - `ASL/Text/Base58.h`
 - `ASL/Text/Base85Encoding.h`
 - `ASL/Text/Base91.h`
@@ -81,7 +82,6 @@
 - `ASL/Text/TextLayout.h`
 - `ASL/Text/TextProcessing.h`
 - `ASL/Text/TextRank.h`
-- `ASL/Text/TextRankFast.h`
 - `ASL/Text/TextStructures.h`
 - `ASL/Text/TokenScanFast.h`
 - `ASL/Text/TomlLite.h`
@@ -96,6 +96,7 @@
 - `ASL/Text/Utf16Codec.h`
 - `ASL/Text/Utf8PositionFast.h`
 - `ASL/Text/Utf8Scan.h`
+- `ASL/Text/Utf8TruncateFast.h`
 - `ASL/Text/Utf8ValidateFast.h`
 - `ASL/Text/WhitespaceSplitFast.h`
 - `ASL/Text/WordMetricsFast.h`
@@ -626,6 +627,75 @@ static SizeType ToLower(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
+## ASL/Text/Base36Fast.h
+
+#### `Base36Fast`（类型）
+
+```cpp
+class Base36Fast final {
+```
+
+Base36 编解码器（大端字节串按无符号大整数解释）。
+
+#### `Base36Fast::Base36Fast`（方法）
+
+```cpp
+Base36Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Base36Fast::Alphabet`（方法）
+
+```cpp
+static const char* Alphabet() noexcept
+```
+
+Base36 字符表（小写）。
+
+- 返回：36 字符字母表指针。
+#### `Base36Fast::Encode`（方法）
+
+```cpp
+static String Encode(const UInt8* data, SizeType length)
+```
+
+把字节串编码为 Base36 文本。
+
+- 参数 `data`：大端字节串；空或空指针返回空串。
+- 参数 `length`：字节数。
+- 返回：规范 Base36 文本（最小长度，零字节串为 "0"）。
+#### `Base36Fast::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<UInt8>& output)
+```
+
+解码 Base36 文本为大端字节串（忽略前导零）。
+
+- 参数 `text`：Base36 文本，大小写均可。
+- 参数 `output`：输出字节列表；失败时被清空。
+- 返回：字符合法返回 true；空文本成功且输出为空。
+#### `Base36Fast::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+判断文本是否为合法 Base36（允许前导零）。
+
+- 参数 `text`：待判定文本。
+- 返回：非空且全部字符合法返回 true。
+#### `Base36Fast::ValueOf`（方法）
+
+```cpp
+static int ValueOf(char ch) noexcept
+```
+
+字符对应的 36 进制数值。
+
+- 参数 `ch`：输入字符。
+- 返回：0..35；非法字符返回 -1。
 ## ASL/Text/BaseEncoding.h
 
 #### `MakeDecodeTable`（方法）
@@ -8936,6 +9006,61 @@ class TextRank {
 
 TextRank 算法实现（纯函数）。
 
+#### `TextRank::Profile`（类型）
+
+```cpp
+struct Profile {
+```
+
+句子的分词结果（允许重复项）。
+
+#### `TextRank::Profile::Terms`（字段）
+
+```cpp
+Collections::List<String> Terms
+```
+
+词序列。
+
+#### `TextRank::LastComparedPairs`（方法）
+
+```cpp
+static SizeType LastComparedPairs() noexcept
+```
+
+最近一次 RankSentences 实际计算相似度的句对数。
+
+- 返回：句对数。
+#### `TextRank::LastCandidatePairs`（方法）
+
+```cpp
+static SizeType LastCandidatePairs() noexcept
+```
+
+最近一次 RankSentences 标记出的候选句对数。
+
+- 返回：候选句对数。
+#### `TextRank::BuildProfile`（方法）
+
+```cpp
+static Profile BuildProfile(StringView sentence)
+```
+
+对单个句子分词。
+
+- 参数 `sentence`：句子。
+- 返回：分词结果。
+#### `TextRank::Similarity`（方法）
+
+```cpp
+static Float64 Similarity(const Profile& left, const Profile& right)
+```
+
+按 TextRank 的定义计算两个 Profile 的相似度。
+
+- 参数 `left`：左句分词。
+- 参数 `right`：右句分词。
+- 返回：相似度（无共同词时为 0）。
 #### `TextRank::SplitSentences`（方法）
 
 ```cpp
@@ -8974,7 +9099,7 @@ static Float64 Similarity(StringView left, StringView right)
 static Collections::List<TextRankSentence> RankSentences( StringView text, Int32 maxSentences, Float64 damping = 0.85, Int32 iterations = 30)
 ```
 
-句子排序（抽取式摘要）。
+句子排序（抽取式摘要，倒排索引剪枝加速）。
 
 - 参数 `text`：输入文本。
 - 参数 `maxSentences`：最多返回的句子数（<= 0 返回空）。
@@ -8995,92 +9120,6 @@ static Collections::List<String> Keywords(StringView text, Int32 maxKeywords, In
 - 参数 `damping`：阻尼系数。
 - 参数 `iterations`：迭代次数。
 - 返回：按分数降序的关键词。
-## ASL/Text/TextRankFast.h
-
-#### `TextRankFast`（类型）
-
-```cpp
-class TextRankFast final {
-```
-
-TextRank 摘要加速实现。
-
-#### `TextRankFast::Profile`（类型）
-
-```cpp
-struct Profile {
-```
-
-句子的分词结果（允许重复项）。
-
-#### `TextRankFast::Profile::Terms`（字段）
-
-```cpp
-Collections::List<String> Terms
-```
-
-词序列。
-
-#### `TextRankFast::TextRankFast`（方法）
-
-```cpp
-TextRankFast()
-```
-
-静态类，禁止实例化。
-
-#### `TextRankFast::LastComparedPairs`（方法）
-
-```cpp
-static SizeType LastComparedPairs() noexcept
-```
-
-最近一次 RankSentences 实际计算相似度的句对数。
-
-- 返回：句对数。
-#### `TextRankFast::LastCandidatePairs`（方法）
-
-```cpp
-static SizeType LastCandidatePairs() noexcept
-```
-
-最近一次 RankSentences 标记出的候选句对数。
-
-- 返回：候选句对数。
-#### `TextRankFast::BuildProfile`（方法）
-
-```cpp
-static Profile BuildProfile(StringView sentence)
-```
-
-对单个句子分词。
-
-- 参数 `sentence`：句子。
-- 返回：分词结果。
-#### `TextRankFast::Similarity`（方法）
-
-```cpp
-static Float64 Similarity(const Profile& left, const Profile& right)
-```
-
-按 TextRank 的定义计算两个 Profile 的相似度。
-
-- 参数 `left`：左句分词。
-- 参数 `right`：右句分词。
-- 返回：相似度（无共同词时为 0）。
-#### `TextRankFast::RankSentences`（方法）
-
-```cpp
-static Collections::List<TextRankSentence> RankSentences( StringView text, Int32 maxSentences, Float64 damping = 0.85, Int32 iterations = 30)
-```
-
-句子排序（与 TextRank::RankSentences 结果一致）。
-
-- 参数 `text`：输入文本。
-- 参数 `maxSentences`：最多返回的句子数（<= 0 返回空）。
-- 参数 `damping`：阻尼系数。
-- 参数 `iterations`：迭代次数。
-- 返回：按分数降序的句子。
 ## ASL/Text/TextStructures.h
 
 #### `RopeText`（类型）
@@ -11040,6 +11079,68 @@ static SizeType CodePointToByte(StringView text, SizeType codePointIndex, bool* 
 - 参数 `codePointIndex`：码点下标（0 起）。
 - 参数 `valid`：可选：输出扫描过程是否合法。
 - 返回：字节偏移；越界返回 InvalidIndex。
+## ASL/Text/Utf8TruncateFast.h
+
+#### `Utf8TruncateFast`（类型）
+
+```cpp
+class Utf8TruncateFast final {
+```
+
+UTF-8 码点边界截断与计数工具。
+
+#### `Utf8TruncateFast::Utf8TruncateFast`（方法）
+
+```cpp
+Utf8TruncateFast()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8TruncateFast::SequenceLength`（方法）
+
+```cpp
+static SizeType SequenceLength(UInt8 lead) noexcept
+```
+
+按首字节推断 UTF-8 序列长度。
+
+- 参数 `lead`：首字节。
+- 返回：1..4；非法前导字节返回 1。
+#### `Utf8TruncateFast::PrefixBytes`（方法）
+
+```cpp
+static SizeType PrefixBytes(StringView text, SizeType maxBytes) noexcept
+```
+
+返回不超过 maxBytes 的最长完整码点前缀字节数。
+
+- 参数 `text`：输入文本。
+- 参数 `maxBytes`：最大字节数。
+- 返回：前缀字节数（0..text.Length()）。
+#### `Utf8TruncateFast::CodePointCount`（方法）
+
+```cpp
+static SizeType CodePointCount(StringView text) noexcept
+```
+
+统计合法码点数（非法字节按单字节计）。
+
+- 参数 `text`：输入文本。
+- 返回：码点数。
+#### `Utf8TruncateFast::Truncate`（方法）
+
+```cpp
+static SizeType Truncate(StringView text, SizeType maxBytes, String& output, StringView suffix = StringView())
+```
+
+按最大字节数截断并在末尾追加后缀（如 "..."）。
+
+- 参数 `text`：输入文本。
+- 参数 `maxBytes`：输出最大字节数。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `suffix`：省略后缀；长度超过 maxBytes 时不追加。
+- 返回：输出字节数。
 ## ASL/Text/Utf8ValidateFast.h
 
 #### `Utf8ValidateFast`（类型）

@@ -95,23 +95,23 @@
 <a href="../webui/index.html">WebUI 演示</a></nav>
   <main id="content">
     <article><h1 id="asl-模块总览">ASL 模块总览</h1>
-<p>ASL 由 54 个分域目录、60 个 API 模块与 1 693 个 <code>ASL/</code> 头文件组成（含 <code>Extension/</code> 共 1 823 个），全部 header-only。下表按目录名排序， “头文件数”含子目录（如 <code>Net/Http</code>）；每个公开类型/方法的独立网页见 <a href="web/symbols/index.html">逐符号目录</a>。</p>
+<p>ASL 由 54 个分域目录、60 个 API 模块与 1 700 个 <code>ASL/</code> 头文件组成（含 <code>Extension/</code> 共 1 830 个），全部 header-only。下表按目录名排序， “头文件数”含子目录（如 <code>Net/Http</code>）；每个公开类型/方法的独立网页见 <a href="web/symbols/index.html">逐符号目录</a>。</p>
 <div class="table-wrap"><table><thead><tr><th>模块</th><th>头文件</th><th>职责</th></tr></thead><tbody>
 <tr><td><code>ASL/Agent</code></td><td>20</td><td>LLM 代理循环、提示词拼装、SSE 解析与工具调用协议</td></tr>
-<tr><td><code>ASL/Algorithms</code></td><td>138</td><td>图论、字符串算法、平衡树、堆、近似检索等经典算法、BinarySearchFast、PrefixSumFast、SlidingWindowFast、SortedSetOpsFast、PartitionFast、EditDistanceFast、LcsFast、HistogramFast、TopKFast、SieveFast、MonotonicSearchFast、KadaneFast、MajorityFast、AnagramFast、RotateFast、PairSumFast、CountingSortFast、InversionCountFast、TransposeFast、NextPermutationFast、ConvexHullFast、MergeKFast、BitonicSearchFast、HeapSortFast、MatrixMultiplyFast、MedianOfTwoSortedFast、SubsequenceFast</td></tr>
+<tr><td><code>ASL/Algorithms</code></td><td>140</td><td>图论、字符串算法、平衡树、堆、近似检索等经典算法、BinarySearchFast、PrefixSumFast、SlidingWindowFast、SortedSetOpsFast、PartitionFast、EditDistanceFast、LcsFast、HistogramFast、TopKFast、SieveFast、MonotonicSearchFast、KadaneFast、MajorityFast、AnagramFast、RotateFast、PairSumFast、CountingSortFast、InversionCountFast、TransposeFast、NextPermutationFast、ConvexHullFast、MergeKFast、BitonicSearchFast、HeapSortFast、MatrixMultiplyFast、MedianOfTwoSortedFast、SubsequenceFast、LongestRunFast、NextGreaterFast</td></tr>
 <tr><td><code>ASL/Bioinformatics</code></td><td>6</td><td>序列比对、k-mer 与生物信息基础结构</td></tr>
 <tr><td><code>ASL/Buffers</code></td><td>32</td><td>环形缓冲、位流、内存池与零拷贝缓冲视图、ByteWriterFast、ByteReaderFast、BytePatternFast、BufferDiffFast、ByteSwapFast、BufferRepeatFast</td></tr>
 <tr><td><code>ASL/Caching</code></td><td>6</td><td>LRU/LFU、TTL 缓存与缓存统计</td></tr>
 <tr><td><code>ASL/Channels</code></td><td>3</td><td>生产者-消费者通道与背压</td></tr>
-<tr><td><code>ASL/CodeDom</code></td><td>47</td><td>代码模型、C#/SQL/proto/TypeScript 代码生成、表达式编译与 UI 标记文档、GoEmitter、RustEmitter、PythonEmitter、JavaEmitter、CHeaderEmitter、JsonSchemaEmitter、GraphQlEmitter、OpenApiEmitter、MermaidEmitter、MarkdownDocEmitter、CodeIdentifierFast、IndentWriterFast、CommentStripFast、SourceLineTableFast、EmitterBufferFast、BlankLineFast、TypeRefFormatFast、CodeNamespaceFast、EscapeIdentifierFast、IndentStackFast、CodeBuilderFast、DiagnosticFormatFast、ExpressionDepthFast、GeneratedFileMapFast、CodeRegionFast</td></tr>
+<tr><td><code>ASL/CodeDom</code></td><td>48</td><td>代码模型、C#/SQL/proto/TypeScript 代码生成、表达式编译与 UI 标记文档、GoEmitter、RustEmitter、PythonEmitter、JavaEmitter、CHeaderEmitter、JsonSchemaEmitter、GraphQlEmitter、OpenApiEmitter、MermaidEmitter、MarkdownDocEmitter、CodeIdentifierFast、IndentWriterFast、CommentStripFast、SourceLineTableFast、EmitterBufferFast、BlankLineFast、TypeRefFormatFast、CodeNamespaceFast、EscapeIdentifierFast、IndentStackFast、CodeBuilderFast、DiagnosticFormatFast、ExpressionDepthFast、GeneratedFileMapFast、CodeRegionFast、IncludeGuardFast</td></tr>
 <tr><td><code>ASL/Collections</code></td><td>125</td><td>List/Dictionary/HashSet/Tree、GapBuffer 批量编辑等容器与视图、SortFast、BitBlitFast、RingBufferFast、BinaryHeapFast、BitSetIterFast、HashIndexFast、BitFieldFast、IntervalMergeFast、StaticBitVectorFast、OrderStatisticFast、BitSetScanFast、SortedArrayOpsFast、MedianTrackerFast、LruIndexFast、DeadlineQueueFast</td></tr>
 <tr><td><code>ASL/ComponentModel</code></td><td>6</td><td>属性描述符、类型转换与组件容器</td></tr>
 <tr><td><code>ASL/Compression</code></td><td>38</td><td>Deflate/LZ/Huffman/Reed-Solomon/LZF（含快速解压路径）等压缩与纠错、PackBitsFast、LzssFast、DeltaVarintFast、BitStreamFast、MtfFast、Adler32Fast、GolombRiceFast、RunLengthFast、ZigZagFast、BitPackingWidthFast、FrequencyNormalizeFast、HuffmanTableFast</td></tr>
 <tr><td><code>ASL/Configuration</code></td><td>7</td><td>配置项、环境覆盖与分层读取、IniScanFast、EnvExpandFast、SettingMergeFast</td></tr>
 <tr><td><code>ASL/Core</code></td><td>28</td><td>类型定义、Delegate、异常、TypeToken 等基础设施</td></tr>
-<tr><td><code>ASL/Cryptography</code></td><td>46</td><td>哈希、HMAC、对称/非对称、X.509、TLS 原语与查表 Base64、Crc32Fast、Crc64Fast、ConstantTimeFast、Crc16Fast、Crc8Fast、FnvHashFast</td></tr>
-<tr><td><code>ASL/Data</code></td><td>16</td><td>数据集、表与轻量 ORM 结构、CsvScanFast、CsvEscapeFast、DecimalFormatFast、TableColumnFast、TableSortFast、ScaledDecimalFast、BoolParseFast</td></tr>
-<tr><td><code>ASL/Diagnostics</code></td><td>17</td><td>日志、断言、代码分析、性能计数器与追踪、ThroughputStatsFast</td></tr>
+<tr><td><code>ASL/Cryptography</code></td><td>46</td><td>哈希、HMAC、对称/非对称、X.509、TLS 原语与查表 Base64、Crc32Fast、Crc64Fast、Crc16Fast、Crc8Fast、FnvHashFast</td></tr>
+<tr><td><code>ASL/Data</code></td><td>17</td><td>数据集、表与轻量 ORM 结构、CsvScanFast、CsvEscapeFast、DecimalFormatFast、TableColumnFast、TableSortFast、ScaledDecimalFast、BoolParseFast、CellAddressFast</td></tr>
+<tr><td><code>ASL/Diagnostics</code></td><td>18</td><td>日志、断言、代码分析、性能计数器与追踪、ThroughputStatsFast、EmaMeterFast</td></tr>
 <tr><td><code>ASL/Drawing</code></td><td>23</td><td>颜色、几何、渐变、位图与字体度量</td></tr>
 <tr><td><code>ASL/Dynamic</code></td><td>15</td><td>动态调用与运行时派发、DynamicQuery、DynamicDiff、DynamicTemplate、VariantJson、VariantFormat、DynamicCoercion、DynamicPathFast、VariantKeyFast、NumericCoerceFast、VariantMergeFast、VariantHashFast、VariantCompareFast</td></tr>
 <tr><td><code>ASL/Emulation</code></td><td>34</td><td>x86/ARM/CHIP-8/WASM 等指令解释与反汇编、Chip8Disassembler、WasmSectionParser</td></tr>
@@ -128,9 +128,9 @@
 <tr><td><code>ASL/MachineLearning</code></td><td>29</td><td>神经网络、聚类、回归与序列化</td></tr>
 <tr><td><code>ASL/Mathematics</code></td><td>100</td><td>线性代数、数值分析、统计、信号与优化</td></tr>
 <tr><td><code>ASL/Media</code></td><td>4</td><td>音频/视频容器与帧处理</td></tr>
-<tr><td><code>ASL/Memory</code></td><td>16</td><td>分配器、智能指针、Arena、对象池与内联小缓冲、ArenaFast、BlockPoolFast</td></tr>
+<tr><td><code>ASL/Memory</code></td><td>17</td><td>分配器、智能指针、Arena、对象池与内联小缓冲、ArenaFast、BlockPoolFast、FreeListFast</td></tr>
 <tr><td><code>ASL/Microsoft</code></td><td>1</td><td>Win32/COM 兼容层</td></tr>
-<tr><td><code>ASL/Net</code></td><td>91</td><td>HTTP/1.1、HTTP/2、WebSocket、路由/中间件/头扫描/查询串、SSE、JSON-RPC、DNS、SMTP 等、UrlCodecFast、CookieParseFast、Ipv4ParseFast、Ipv6TextFast、QueryStringFast、HttpStatusFast、HeaderTableFast、StatusLineFast、ChunkedFrameFast、Base64UrlFast</td></tr>
+<tr><td><code>ASL/Net</code></td><td>93</td><td>HTTP/1.1、HTTP/2、WebSocket、路由/中间件/头扫描/查询串、SSE、JSON-RPC、DNS、SMTP 等、UrlCodecFast、CookieParseFast、Ipv4ParseFast、Ipv6TextFast、QueryStringFast、HttpStatusFast、HeaderTableFast、StatusLineFast、ChunkedFrameFast、Base64UrlFast、HostPortFast、PortRangeFast</td></tr>
 <tr><td><code>ASL/Network</code></td><td>10</td><td>套接字、地址、接口与抓包</td></tr>
 <tr><td><code>ASL/Numerics</code></td><td>52</td><td>大整数、定点/浮点、矩阵与多项式</td></tr>
 <tr><td><code>ASL/OSLibrary</code></td><td>29</td><td>Windows 系统 API 封装（注册表、服务、进程、证书、键鼠、窗口）</td></tr>
@@ -144,7 +144,7 @@
 <tr><td><code>ASL/Serialization</code></td><td>22</td><td>二进制/文本序列化框架、JSON 只读扫描与版本兼容、JsonStringFast、VarintFast、JsonNumberFast、HexDumpFast、JsonValidateFast、JsonPointerFast、Leb128Fast、BinaryRecordFast</td></tr>
 <tr><td><code>ASL/ServiceProcess</code></td><td>2</td><td>Windows 服务与进程托管</td></tr>
 <tr><td><code>ASL/SignalProcessing</code></td><td>15</td><td>FFT、滤波器、窗函数与重采样</td></tr>
-<tr><td><code>ASL/Text</code></td><td>88</td><td>字符串、编码、正则、Unicode、BMH 搜索、行号索引、TextRank 加速与词干缓存、TrimFast、WhitespaceSplitFast、NumberParseFast、LineEndingNormalizeFast、CharClassFast、TrimSetFast、SplitAnyFast、Utf8ValidateFast、Utf16AsciiFast、HexFast、WordWrapFast、LineScanFast、EscapeHtmlFast、PaddingFast、TokenScanFast、CharFrequencyFast、AffixFast、XmlEscapeFast、Utf8PositionFast、GlobMatchFast、AsciiTransformFast、WordMetricsFast、ReplaceAllFast、BomFast、JoinFast、LineDiffFast、AnsiStripFast</td></tr>
+<tr><td><code>ASL/Text</code></td><td>90</td><td>字符串、编码、正则、Unicode、BMH 搜索、行号索引、TextRank 加速与词干缓存、TrimFast、WhitespaceSplitFast、NumberParseFast、LineEndingNormalizeFast、CharClassFast、TrimSetFast、SplitAnyFast、Utf8ValidateFast、Utf16AsciiFast、HexFast、WordWrapFast、LineScanFast、EscapeHtmlFast、PaddingFast、TokenScanFast、CharFrequencyFast、AffixFast、XmlEscapeFast、Utf8PositionFast、GlobMatchFast、AsciiTransformFast、WordMetricsFast、ReplaceAllFast、BomFast、JoinFast、LineDiffFast、AnsiStripFast、Base36Fast、Utf8TruncateFast</td></tr>
 <tr><td><code>ASL/Threading</code></td><td>32</td><td>线程池、任务、锁、原子与并发容器</td></tr>
 <tr><td><code>ASL/Time</code></td><td>18</td><td>时间点、时长、时区、日历与 Cron</td></tr>
 <tr><td><code>ASL/Timers</code></td><td>5</td><td>定时器、调度与节流</td></tr>

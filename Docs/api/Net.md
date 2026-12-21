@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 97 |
-| 类型 / 别名 | 327 |
-| 方法 / 函数 | 1287 |
+| 头文件 | 99 |
+| 类型 / 别名 | 329 |
+| 方法 / 函数 | 1296 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2634 |
-| 已文档化 | 2634 |
+| 符号总数 | 2645 |
+| 已文档化 | 2645 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
 - `ASL/Net/HeaderTableFast.h`
+- `ASL/Net/HostPortFast.h`
 - `ASL/Net/Http3Frame.h`
 - `ASL/Net/HttpHeaderScan.h`
 - `ASL/Net/HttpMiddleware.h`
@@ -47,6 +48,7 @@
 - `ASL/Net/NetworkProtocols.h`
 - `ASL/Net/NtpPacket.h`
 - `ASL/Net/Pop3Parser.h`
+- `ASL/Net/PortRangeFast.h`
 - `ASL/Net/ProxyProtocol.h`
 - `ASL/Net/QpackStatic.h`
 - `ASL/Net/QueryStringFast.h`
@@ -1256,6 +1258,59 @@ static bool RemoveAt(StringView* names, UInt32* hashes, UInt64* values, SizeType
 - 参数 `count`：当前项数，成功时减 1。
 - 参数 `index`：目标下标。
 - 返回：下标合法返回 true。
+## ASL/Net/HostPortFast.h
+
+#### `HostPortFast`（类型）
+
+```cpp
+class HostPortFast final {
+```
+
+主机与端口文本工具（不做 DNS 解析与地址合法性校验）。
+
+#### `HostPortFast::HostPortFast`（方法）
+
+```cpp
+HostPortFast()
+```
+
+静态类，禁止实例化。
+
+#### `HostPortFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, String& host, UInt16& port, bool requirePort = false)
+```
+
+解析 host[:port] 或 [IPv6][:port]。
+
+- 参数 `text`：输入文本；不允许空白字符。
+- 参数 `host`：输出主机（IPv6 不含方括号）；失败时为空。
+- 参数 `port`：输出端口；缺省为 0，失败为 0。
+- 参数 `requirePort`：是否要求必须显式给出端口。
+- 返回：格式合法返回 true。
+#### `HostPortFast::Format`（方法）
+
+```cpp
+static String Format(StringView host, UInt16 port, bool includePort = true)
+```
+
+格式化主机与端口为文本。
+
+- 参数 `host`：主机名或 IPv6 地址。
+- 参数 `port`：端口（0..65535）。
+- 参数 `includePort`：是否写出端口；为 false 时仅输出主机。
+- 返回：格式化文本；空主机返回空串。
+#### `HostPortFast::AppendPort`（方法）
+
+```cpp
+static void AppendPort(UInt16 port, String& output)
+```
+
+把端口追加到输出末尾（十进制）。
+
+- 参数 `port`：端口值。
+- 参数 `output`：目标字符串。
 ## ASL/Net/Http3Frame.h
 
 #### `Http3FrameType`（类型）
@@ -4620,6 +4675,68 @@ Unix 秒 + 纳秒转 NTP 时间戳。
 - 参数 `nanoseconds`：0..999999999。
 - 参数 `stamp`：输出时间戳。
 - 返回：纳秒越界时返回 false。
+## ASL/Net/PortRangeFast.h
+
+#### `PortRangeFast`（类型）
+
+```cpp
+class PortRangeFast final {
+```
+
+端口范围列表校验与成员判定（逗号分隔，支持 a-b 区间）。
+
+#### `PortRangeFast::PortRangeFast`（方法）
+
+```cpp
+PortRangeFast()
+```
+
+静态类，禁止实例化。
+
+#### `PortRangeFast::Contains`（方法）
+
+```cpp
+static bool Contains(StringView spec, UInt16 port) noexcept
+```
+
+判断端口是否落在列表任一范围内。
+
+- 参数 `spec`：端口范围列表，例如 "80,443,8000-8080"。
+- 参数 `port`：待判定端口。
+- 返回：规范合法且命中返回 true；规范非法返回 false。
+#### `PortRangeFast::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView spec, SizeType* rangeCount = nullptr) noexcept
+```
+
+校验端口范围列表语法。
+
+- 参数 `spec`：端口范围列表。
+- 参数 `rangeCount`：可选输出：范围段数量。
+- 返回：至少一段且全部合法返回 true。
+#### `PortRangeFast::CoveredCount`（方法）
+
+```cpp
+static SizeType CoveredCount(StringView spec) noexcept
+```
+
+统计实际覆盖的端口数量（重叠区间会重复计数）。
+
+- 参数 `spec`：端口范围列表。
+- 返回：各段长度之和；非法返回 0。
+#### `PortRangeFast::ParseRange`（方法）
+
+```cpp
+static bool ParseRange(StringView token, UInt16& low, UInt16& high) noexcept
+```
+
+解析单个范围段 "a" 或 "a-b"。
+
+- 参数 `token`：范围段（允许两侧 ASCII 空白）。
+- 参数 `low`：输出下界。
+- 参数 `high`：输出上界。
+- 返回：格式合法且 low <= high 返回 true。
 ## ASL/Net/ProxyProtocol.h
 
 #### `ProxyCommand`（类型）

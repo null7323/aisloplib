@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--diagnostics">ASL API 参考 · Diagnostics</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>21</td></tr>
-<tr><td>类型 / 别名</td><td>109</td></tr>
-<tr><td>方法 / 函数</td><td>521</td></tr>
+<tr><td>头文件</td><td>22</td></tr>
+<tr><td>类型 / 别名</td><td>110</td></tr>
+<tr><td>方法 / 函数</td><td>530</td></tr>
 <tr><td>字段</td><td>134</td></tr>
 <tr><td>枚举值</td><td>63</td></tr>
-<tr><td>符号总数</td><td>827</td></tr>
-<tr><td>已文档化</td><td>827</td></tr>
+<tr><td>符号总数</td><td>837</td></tr>
+<tr><td>已文档化</td><td>837</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/ThroughputStatsFast.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
+<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EmaMeterFast.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/ThroughputStatsFast.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
 <h2 id="asl-diagnostics-activityh">ASL/Diagnostics/Activity.h</h2>
 <h4 id="activityidgenerator类型"><code>ActivityIdGenerator</code>（类型）</h4>
 <pre><code class="language-cpp">class ActivityIdGenerator {</code></pre>
@@ -762,6 +762,45 @@
 <pre><code class="language-cpp">static void PrintSeparator(char character = &#x27;-&#x27;, int width = 60) noexcept</code></pre>
 <p>打印分隔线，常用于把一段输出框起来</p>
 <ul><li>参数 <code>character</code>：其类型与用途由方法签名决定。</li><li>参数 <code>width</code>：宽度（元素或像素列数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-diagnostics-emameterfasth">ASL/Diagnostics/EmaMeterFast.h</h2>
+<h4 id="emameterfast类型"><code>EmaMeterFast</code>（类型）</h4>
+<pre><code class="language-cpp">class EmaMeterFast final {</code></pre>
+<p>指数滑动平均计量器（非线程安全，适合单线程统计热点）。</p>
+<h4 id="emameterfastemameterfast方法"><code>EmaMeterFast::EmaMeterFast</code>（方法）</h4>
+<pre><code class="language-cpp">explicit EmaMeterFast(Float64 alpha = 0.2) noexcept : alpha_(ClampAlpha(alpha))</code></pre>
+<p>用平滑系数构造计量器。</p>
+<ul><li>参数 <code>alpha</code>：平滑系数（0..1，越大约束越弱；越界被钳制）。</li></ul>
+<h4 id="emameterfastreset方法"><code>EmaMeterFast::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空计数与均值，回到未采样状态。</p>
+<h4 id="emameterfastupdate方法"><code>EmaMeterFast::Update</code>（方法）</h4>
+<pre><code class="language-cpp">void Update(Float64 sample) noexcept</code></pre>
+<p>加入一个样本；首个样本直接作为初值。</p>
+<ul><li>参数 <code>sample</code>：样本值。</li></ul>
+<h4 id="emameterfastisprimed方法"><code>EmaMeterFast::IsPrimed</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsPrimed() const noexcept</code></pre>
+<p>是否已采样至少一次。</p>
+<ul><li>返回：已采样返回 true。</li></ul>
+<h4 id="emameterfastvalue方法"><code>EmaMeterFast::Value</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Value() const noexcept</code></pre>
+<p>当前指数平均。</p>
+<ul><li>返回：均值；未采样时为 0。</li></ul>
+<h4 id="emameterfastcount方法"><code>EmaMeterFast::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>累计样本数。</p>
+<ul><li>返回：样本总数。</li></ul>
+<h4 id="emameterfastalpha方法"><code>EmaMeterFast::Alpha</code>（方法）</h4>
+<pre><code class="language-cpp">Float64 Alpha() const noexcept</code></pre>
+<p>当前平滑系数。</p>
+<ul><li>返回：0..1 之间的系数。</li></ul>
+<h4 id="emameterfastsetalpha方法"><code>EmaMeterFast::SetAlpha</code>（方法）</h4>
+<pre><code class="language-cpp">void SetAlpha(Float64 alpha) noexcept</code></pre>
+<p>修改平滑系数。</p>
+<ul><li>参数 <code>alpha</code>：新系数，越界被钳制到 0..1。</li></ul>
+<h4 id="emameterfaststep方法"><code>EmaMeterFast::Step</code>（方法）</h4>
+<pre><code class="language-cpp">static Float64 Step(Float64 current, Float64 sample, Float64 alpha) noexcept</code></pre>
+<p>纯函数形式推进一次均值。</p>
+<ul><li>参数 <code>current</code>：当前均值。</li><li>参数 <code>sample</code>：新样本。</li><li>参数 <code>alpha</code>：平滑系数（越界被钳制）。</li><li>返回：更新后的均值。</li></ul>
 <h2 id="asl-diagnostics-eventlogh">ASL/Diagnostics/EventLog.h</h2>
 <h4 id="eventlogentrytype类型"><code>EventLogEntryType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class EventLogEntryType : UInt16 {</code></pre>

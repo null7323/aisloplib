@@ -364,6 +364,42 @@
 
 ## 2026-12-21
 
+### 查表 Base64 / 常量时间 / TextRank 合并回原实现
+- 删除 `ASL/Cryptography/Base64Fast.h`，查表编解码与 `StringView`/`List<Byte>` 重载全部并入 `Cryptography::Base64`；解码非法字符时统一清空输出。
+- 删除 `ASL/Cryptography/ConstantTimeFast.h`，`IsZero`/`XorInto`/`SelectBytes`/`Zeroize` 并入 `Cryptography::ConstantTime`，原有比较与掩码接口保持不变。
+- 删除 `ASL/Text/TextRankFast.h`，倒排索引剪枝版 `RankSentences`、`Profile`、`BuildProfile` 与 `LastComparedPairs/LastCandidatePairs` 并入 `Text::TextRank`；`tests/Round801/804/854` 改为直接测原实现。
+- `ASL/` 头文件由 1693 调整为 1690；本轮 973–982 新增 10 个头后为 1700（含 `Extension/` 1830）。
+
+### 单调栈下一个更大/更小元素
+新增 `ASL/Algorithms/NextGreaterFast.h`（单调栈下一个更大/更小元素），配套 `tests/Round982.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 最长连续游程统计
+新增 `ASL/Algorithms/LongestRunFast.h`（最长连续游程统计），配套 `tests/Round981.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 电子表格单元格地址解析格式化
+新增 `ASL/Data/CellAddressFast.h`（电子表格单元格地址解析格式化），配套 `tests/Round980.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### UTF-8 安全截断与码点计数
+新增 `ASL/Text/Utf8TruncateFast.h`（UTF-8 安全截断与码点计数），配套 `tests/Round979.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 头文件保护宏生成与识别
+新增 `ASL/CodeDom/IncludeGuardFast.h`（头文件保护宏生成与识别），配套 `tests/Round978.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 端口范围列表校验与判定
+新增 `ASL/Net/PortRangeFast.h`（端口范围列表校验与判定），配套 `tests/Round977.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 指数滑动平均计量器
+新增 `ASL/Diagnostics/EmaMeterFast.h`（指数滑动平均计量器），配套 `tests/Round976.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### host:port 文本解析与格式化
+新增 `ASL/Net/HostPortFast.h`（host:port 文本解析与格式化），配套 `tests/Round975.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Base36 大整数编码
+新增 `ASL/Text/Base36Fast.h`（Base36 大整数编码），配套 `tests/Round974.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定长块空闲链表分配器
+新增 `ASL/Memory/FreeListFast.h`（定长块空闲链表分配器），配套 `tests/Round973.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
 ### 分层配置有序合并
 新增 `ASL/Configuration/SettingMergeFast.h`（分层配置有序合并），配套 `tests/Round972.inl` 对拍测试；接入聚合头、构建清单与模块文档。
 

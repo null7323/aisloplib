@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 16 |
-| 类型 / 别名 | 92 |
-| 方法 / 函数 | 434 |
+| 头文件 | 17 |
+| 类型 / 别名 | 93 |
+| 方法 / 函数 | 444 |
 | 字段 | 106 |
 | 枚举值 | 0 |
-| 符号总数 | 632 |
-| 已文档化 | 632 |
+| 符号总数 | 643 |
+| 已文档化 | 643 |
 
 ## 头文件
 
@@ -23,6 +23,7 @@
 - `ASL/Memory/BlockPoolFast.h`
 - `ASL/Memory/BuddyAllocator.h`
 - `ASL/Memory/ConcurrentAllocators.h`
+- `ASL/Memory/FreeListFast.h`
 - `ASL/Memory/IntrusivePtr.h`
 - `ASL/Memory/Memory.h`
 - `ASL/Memory/MemoryView.h`
@@ -3362,6 +3363,108 @@ SizeType MaxSize() const noexcept
 单次分配上限。
 
 - 返回：元素个数上限。
+## ASL/Memory/FreeListFast.h
+
+#### `FreeListFast`（类型）
+
+```cpp
+class FreeListFast final {
+```
+
+定长块空闲链表分配器（状态保存于对象内，不动态分配）。
+
+#### `FreeListFast::FreeListFast`（方法）
+
+```cpp
+FreeListFast() noexcept
+```
+
+构造未初始化的分配器。
+
+#### `FreeListFast::Initialize`（方法）
+
+```cpp
+bool Initialize(void* buffer, SizeType blockCount, SizeType blockSize) noexcept
+```
+
+初始化空闲链表并串联全部块。
+
+- 参数 `buffer`：块缓冲区，容量至少 blockCount * blockSize。
+- 参数 `blockCount`：块数量。
+- 参数 `blockSize`：每块字节数，至少为 4。
+- 返回：参数合法且初始化成功返回 true。
+#### `FreeListFast::Allocate`（方法）
+
+```cpp
+void* Allocate() noexcept
+```
+
+分配一个块。
+
+- 返回：块首地址；未初始化或已满返回 nullptr。
+#### `FreeListFast::Release`（方法）
+
+```cpp
+bool Release(void* block) noexcept
+```
+
+释放先前分配的块（LIFO 压回空闲链表）。
+
+- 参数 `block`：Allocate 返回的指针。
+- 返回：指针属于本池且按块对齐时返回 true。
+#### `FreeListFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+重置为空闲状态（不写块内容，仅重建空闲链表）。
+
+#### `FreeListFast::IsInitialized`（方法）
+
+```cpp
+bool IsInitialized() const noexcept
+```
+
+是否已初始化。
+
+- 返回：已初始化返回 true。
+#### `FreeListFast::BlockCount`（方法）
+
+```cpp
+SizeType BlockCount() const noexcept
+```
+
+总块数。
+
+- 返回：块数量。
+#### `FreeListFast::UsedCount`（方法）
+
+```cpp
+SizeType UsedCount() const noexcept
+```
+
+已使用块数。
+
+- 返回：已分配块数量。
+#### `FreeListFast::FreeCount`（方法）
+
+```cpp
+SizeType FreeCount() const noexcept
+```
+
+空闲块数。
+
+- 返回：可分配块数量。
+#### `FreeListFast::BlockSize`（方法）
+
+```cpp
+SizeType BlockSize() const noexcept
+```
+
+单块字节数。
+
+- 返回：块大小。
 ## ASL/Memory/IntrusivePtr.h
 
 #### `IntrusiveRefCounted`（类型）

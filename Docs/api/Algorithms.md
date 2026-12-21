@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 197 |
-| 类型 / 别名 | 269 |
-| 方法 / 函数 | 1145 |
+| 头文件 | 199 |
+| 类型 / 别名 | 271 |
+| 方法 / 函数 | 1154 |
 | 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1639 |
-| 已文档化 | 1639 |
+| 符号总数 | 1650 |
+| 已文档化 | 1650 |
 
 ## 头文件
 
@@ -77,6 +77,7 @@
 - `ASL/Algorithms/LinearSorts.h`
 - `ASL/Algorithms/LinkCutTree.h`
 - `ASL/Algorithms/LocalitySensitive.h`
+- `ASL/Algorithms/LongestRunFast.h`
 - `ASL/Algorithms/LyndonFactorization.h`
 - `ASL/Algorithms/MajorityFast.h`
 - `ASL/Algorithms/Manacher.h`
@@ -101,6 +102,7 @@
 - `ASL/Algorithms/MonotonicSearchFast.h`
 - `ASL/Algorithms/MortonCode.h`
 - `ASL/Algorithms/MoveToFront.h`
+- `ASL/Algorithms/NextGreaterFast.h`
 - `ASL/Algorithms/NextPermutationFast.h`
 - `ASL/Algorithms/Octree.h`
 - `ASL/Algorithms/OrderStatisticTree.h`
@@ -5264,6 +5266,61 @@ static Float64 CollisionProbability(Float64 similarity, SizeType groups, SizeTyp
 - 参数 `bits`：每组位数。
 - 返回：至少一组相同的概率；参数非法时返回 0。
 - 说明：SimHash 的位**不是**独立的，所以这只是个上界估计，不能当作精确召回率。 测试里只用它做「相似度越高、概率越大」的单调性检查，不用来断言具体数值。
+## ASL/Algorithms/LongestRunFast.h
+
+#### `LongestRunFast`（类型）
+
+```cpp
+class LongestRunFast final {
+```
+
+连续相同字节游程统计工具。
+
+#### `LongestRunFast::LongestRunFast`（方法）
+
+```cpp
+LongestRunFast()
+```
+
+静态类，禁止实例化。
+
+#### `LongestRunFast::LongestRun`（方法）
+
+```cpp
+static SizeType LongestRun(const UInt8* data, SizeType count, UInt8 value, SizeType* start = nullptr) noexcept
+```
+
+统计指定字节值的最长连续游程。
+
+- 参数 `data`：字节数组；count 为 0 时可为空。
+- 参数 `count`：字节数。
+- 参数 `value`：要匹配的字节值。
+- 参数 `start`：可选输出：最长游程起始下标。
+- 返回：最长游程长度；无匹配返回 0。
+#### `LongestRunFast::LongestEqualRun`（方法）
+
+```cpp
+static SizeType LongestEqualRun(const UInt8* data, SizeType count, SizeType& start, UInt8& value) noexcept
+```
+
+统计任意字节值的最长连续游程。
+
+- 参数 `data`：字节数组。
+- 参数 `count`：字节数。
+- 参数 `start`：输出：最长游程起始下标（无数据为 0）。
+- 参数 `value`：输出：最长游程的字节值（无数据为 0）。
+- 返回：最长游程长度。
+#### `LongestRunFast::CountRuns`（方法）
+
+```cpp
+static SizeType CountRuns(const UInt8* data, SizeType count) noexcept
+```
+
+统计字节数组中极大连续游程的段数。
+
+- 参数 `data`：字节数组。
+- 参数 `count`：字节数。
+- 返回：游程段数；空输入返回 0。
 ## ASL/Algorithms/MajorityFast.h
 
 #### `MajorityFast`（类型）
@@ -6568,6 +6625,68 @@ static SizeType LongestStrictlyIncreasingRun(const T* data, SizeType count) noex
 - 参数 `count`：元素个数。
 - 类型参数 `T`：支持小于比较的类型。
 - 返回：最长连续严格递增段长度；空序列返回 0。
+## ASL/Algorithms/NextGreaterFast.h
+
+#### `NextGreaterFast`（类型）
+
+```cpp
+class NextGreaterFast final {
+```
+
+基于单调栈的相邻更大/更小元素定位。
+
+#### `NextGreaterFast::NextGreaterFast`（方法）
+
+```cpp
+NextGreaterFast()
+```
+
+静态类，禁止实例化。
+
+#### `NextGreaterFast::NextGreater`（方法）
+
+```cpp
+static void NextGreater(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个严格更大的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组（长度至少 count）；无解写 InvalidIndex。
+#### `NextGreaterFast::NextGreaterOrEqual`（方法）
+
+```cpp
+static void NextGreaterOrEqual(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个大于等于的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组；无解写 InvalidIndex。
+#### `NextGreaterFast::NextSmaller`（方法）
+
+```cpp
+static void NextSmaller(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个严格更小的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组；无解写 InvalidIndex。
+#### `NextGreaterFast::NextSmallerOrEqual`（方法）
+
+```cpp
+static void NextSmallerOrEqual(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个小于等于的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组；无解写 InvalidIndex。
 ## ASL/Algorithms/NextPermutationFast.h
 
 #### `NextPermutationFast`（类型）

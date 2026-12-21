@@ -38,6 +38,68 @@ namespace ASL::Text
     class TextRank
     {
     public:
+        /// <summary>句子的分词结果（允许重复项）。</summary>
+        struct Profile
+        {
+            /// <summary>词序列。</summary>
+            Collections::List<String> Terms;
+        };
+
+        /// <summary>最近一次 RankSentences 实际计算相似度的句对数。</summary>
+        /// <returns>句对数。</returns>
+        [[nodiscard]] static SizeType LastComparedPairs() noexcept
+        {
+            return lastComparedPairs;
+        }
+
+        /// <summary>最近一次 RankSentences 标记出的候选句对数。</summary>
+        /// <returns>候选句对数。</returns>
+        [[nodiscard]] static SizeType LastCandidatePairs() noexcept
+        {
+            return lastCandidatePairs;
+        }
+
+        /// <summary>对单个句子分词。</summary>
+        /// <param name="sentence">句子。</param>
+        /// <returns>分词结果。</returns>
+        [[nodiscard]] static Profile BuildProfile(StringView sentence)
+        {
+            Profile profile;
+            profile.Terms = Tokenize(sentence);
+            return profile;
+        }
+
+        /// <summary>按 TextRank 的定义计算两个 Profile 的相似度。</summary>
+        /// <param name="left">左句分词。</param>
+        /// <param name="right">右句分词。</param>
+        /// <returns>相似度（无共同词时为 0）。</returns>
+        [[nodiscard]] static Float64 Similarity(const Profile& left, const Profile& right)
+        {
+            const Collections::List<String>& a = left.Terms;
+            const Collections::List<String>& b = right.Terms;
+            if (a.Count() == 0 || b.Count() == 0) { return 0.0; }
+            std::vector<char> used(b.Count(), 0);
+            Int32 common = 0;
+            for (SizeType i = 0; i < a.Count(); ++i)
+            {
+                for (SizeType j = 0; j < b.Count(); ++j)
+                {
+                    if (used[j] != 0) { continue; }
+                    if (a[i] == b[j])
+                    {
+                        used[j] = 1;
+                        ++common;
+                        break;
+                    }
+                }
+            }
+            if (common == 0) { return 0.0; }
+            const Float64 denominator = std::log(static_cast<Float64>(a.Count()) + 1.0) +
+                                        std::log(static_cast<Float64>(b.Count()) + 1.0);
+            if (denominator <= 0.0) { return 0.0; }
+            return static_cast<Float64>(common) / denominator;
+        }
+
         /// <summary>按标点切分句子。</summary>
         /// <param name="text">输入文本。</param>
         /// <returns>句子列表（去除空白与空句）。</returns>
@@ -167,7 +229,7 @@ namespace ASL::Text
             return static_cast<Float64>(common) / denominator;
         }
 
-        /// <summary>句子排序（抽取式摘要）。</summary>
+        /// <summary>句子排序（抽取式摘要，倒排索引剪枝加速）。</summary>
         /// <param name="text">输入文本。</param>
         /// <param name="maxSentences">最多返回的句子数（&lt;= 0 返回空）。</param>
         /// <param name="damping">阻尼系数。</param>
@@ -177,20 +239,72 @@ namespace ASL::Text
             StringView text, Int32 maxSentences, Float64 damping = 0.85,
             Int32 iterations = 30)
         {
+            lastComparedPairs = 0;
+            lastCandidatePairs = 0;
             Collections::List<TextRankSentence> results;
             if (maxSentences <= 0) { return results; }
             Collections::List<String> sentences = SplitSentences(text);
             const Int32 count = static_cast<Int32>(sentences.Count());
             if (count == 0) { return results; }
-            std::vector<Float64> matrix(static_cast<SizeType>(count * count), 0.0);
+            std::vector<Profile> profiles(static_cast<SizeType>(count));
+            for (Int32 index = 0; index < count; ++index)
+            {
+                profiles[static_cast<SizeType>(index)] =
+                    BuildProfile(StringView(sentences[static_cast<SizeType>(index)]));
+            }
+            // 倒排表：词 -> 出现过的句子
+            Collections::List<Posting> postings;
+            for (Int32 sentence = 0; sentence < count; ++sentence)
+            {
+                const Collections::List<String>& terms =
+                    profiles[static_cast<SizeType>(sentence)].Terms;
+                for (SizeType index = 0; index < terms.Count(); ++index)
+                {
+                    AddPosting(postings, terms[index], sentence);
+                }
+            }
+            // 候选位图：只有共享过词的句对才需要算相似度
+            std::vector<UInt8> candidate(static_cast<SizeType>(count) *
+                                             static_cast<SizeType>(count),
+                                         0);
+            for (SizeType posting = 0; posting < postings.Count(); ++posting)
+            {
+                const Collections::List<Int32>& where = postings[posting].Sentences;
+                for (SizeType left = 0; left < where.Count(); ++left)
+                {
+                    for (SizeType right = left + 1; right < where.Count(); ++right)
+                    {
+                        const Int32 a = where[left] < where[right] ? where[left] : where[right];
+                        const Int32 b = where[left] < where[right] ? where[right] : where[left];
+                        UInt8& slot = candidate[static_cast<SizeType>(a) *
+                                                    static_cast<SizeType>(count) +
+                                                static_cast<SizeType>(b)];
+                        if (slot == 0)
+                        {
+                            slot = 1;
+                            ++lastCandidatePairs;
+                        }
+                    }
+                }
+            }
+            // 与逐对实现相同的 (i, j) 升序求和，保证浮点结果逐位一致
+            std::vector<Float64> matrix(static_cast<SizeType>(count) *
+                                            static_cast<SizeType>(count),
+                                        0.0);
             std::vector<Float64> rowSum(static_cast<SizeType>(count), 0.0);
             for (Int32 i = 0; i < count; ++i)
             {
                 for (Int32 j = i + 1; j < count; ++j)
                 {
+                    if (candidate[static_cast<SizeType>(i) * static_cast<SizeType>(count) +
+                                  static_cast<SizeType>(j)] == 0)
+                    {
+                        continue;
+                    }
                     const Float64 similarity =
-                        Similarity(StringView(sentences[static_cast<SizeType>(i)]),
-                                   StringView(sentences[static_cast<SizeType>(j)]));
+                        Similarity(profiles[static_cast<SizeType>(i)],
+                                   profiles[static_cast<SizeType>(j)]);
+                    ++lastComparedPairs;
                     matrix[static_cast<SizeType>(i * count + j)] = similarity;
                     matrix[static_cast<SizeType>(j * count + i)] = similarity;
                     rowSum[static_cast<SizeType>(i)] += similarity;
@@ -332,6 +446,41 @@ namespace ASL::Text
         }
 
     private:
+        /// <summary>倒排表条目。</summary>
+        struct Posting
+        {
+            /// <summary>词。</summary>
+            String Term;
+            /// <summary>出现该词的句子下标（已按加入顺序去重）。</summary>
+            Collections::List<Int32> Sentences;
+        };
+
+        /// <summary>把句子加入某个词的倒排列表（同一句只记一次）。</summary>
+        /// <param name="postings">倒排表。</param>
+        /// <param name="term">词。</param>
+        /// <param name="sentence">句子下标。</param>
+        static void AddPosting(Collections::List<Posting>& postings, const String& term,
+                               Int32 sentence)
+        {
+            for (SizeType index = 0; index < postings.Count(); ++index)
+            {
+                if (postings[index].Term != term) { continue; }
+                Collections::List<Int32>& where = postings[index].Sentences;
+                if (!where.IsEmpty() && where[where.Count() - 1] == sentence) { return; }
+                where.PushBack(sentence);
+                return;
+            }
+            Posting posting;
+            posting.Term = term;
+            posting.Sentences.PushBack(sentence);
+            postings.PushBack(std::move(posting));
+        }
+
+        /// <summary>最近一次实际计算的句对数。</summary>
+        inline static SizeType lastComparedPairs = 0;
+        /// <summary>最近一次候选句对数。</summary>
+        inline static SizeType lastCandidatePairs = 0;
+
         /// <summary>是否为 ASCII 单词字符（字母或数字）。</summary>
         /// <param name="c">字符。</param>
         /// <returns>是返回 true。</returns>

@@ -117,6 +117,59 @@ namespace ASL::Cryptography
             }
         }
 
+        /// <summary>常量时间判断字节缓冲是否全部为 0。</summary>
+        /// <param name="data">字节数组；length 为 0 时可为空。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>全部为 0 返回 true（空缓冲返回 true）。</returns>
+        [[nodiscard]] static bool IsZero(const UInt8* data, SizeType length) noexcept
+        {
+            UInt32 accumulated = 0;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                accumulated |= data == nullptr ? 0u : static_cast<UInt32>(data[index]);
+            }
+            return accumulated == 0;
+        }
+
+        /// <summary>原地异或：dst[i] ^= src[i]。</summary>
+        /// <param name="dst">目标可写缓冲。</param>
+        /// <param name="src">源字节数组。</param>
+        /// <param name="length">字节数。</param>
+        static void XorInto(UInt8* dst, const UInt8* src, SizeType length) noexcept
+        {
+            for (SizeType index = 0; index < length; ++index) { dst[index] ^= src[index]; }
+        }
+
+        /// <summary>无分支按布尔开关从两个等长数组选择字节写入目标。</summary>
+        /// <param name="dst">目标缓冲。</param>
+        /// <param name="first">pickSecond 为 false 时选取的数组。</param>
+        /// <param name="second">pickSecond 为 true 时选取的数组。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="pickSecond">选择开关。</param>
+        static void SelectBytes(UInt8* dst, const UInt8* first,
+                                 const UInt8* second, SizeType length,
+                                 bool pickSecond) noexcept
+        {
+            const UInt32 mask = static_cast<UInt32>(-static_cast<Int32>(pickSecond ? 1 : 0)) & 0xFFu;
+            const UInt32 inverse = mask ^ 0xFFu;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                dst[index] = static_cast<UInt8>(
+                    (static_cast<UInt32>(first[index]) & inverse) |
+                    (static_cast<UInt32>(second[index]) & mask));
+            }
+        }
+
+        /// <summary>使用 volatile 写入把缓冲清零，避免被优化器消除。</summary>
+        /// <param name="buffer">目标缓冲。</param>
+        /// <param name="length">字节数。</param>
+        static void Zeroize(void* buffer, SizeType length) noexcept
+        {
+            if (buffer == nullptr) { return; }
+            volatile UInt8* bytes = static_cast<volatile UInt8*>(buffer);
+            for (SizeType index = 0; index < length; ++index) { bytes[index] = 0; }
+        }
+
     private:
         /// <summary>把任意 UInt32 值归一化为 0 或 1：值为 0 得 0，非 0 得 1。</summary>
         /// <param name="value">待归一化的值。</param>

@@ -1380,10 +1380,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Emulation/Wasm/WasmSectionParser.h"
         "ASL/Text/BoyerMooreSearch.h"
         "ASL/Text/Utf8Scan.h"
-        "ASL/Cryptography/Base64Fast.h"
         "ASL/Compression/LzfFast.h"
         "ASL/Text/LineIndex.h"
-        "ASL/Text/TextRankFast.h"
         "ASL/Net/HttpHeaderScan.h"
         "ASL/Serialization/JsonScan.h"
         "ASL/Collections/GapBufferBatch.h"
@@ -1477,7 +1475,6 @@ if [ "${MODE}" = "check" ]; then
         # 第 853 批（CRC-64/XZ 切片八字节表快速路径）
         "ASL/Cryptography/Crc64Fast.h"
         # 第 854 批（常数时间字节工具）
-        "ASL/Cryptography/ConstantTimeFast.h"
         # 第 855 批（URL 百分号编解码快速路径）
         "ASL/Net/UrlCodecFast.h"
         # 第 856 批（Cookie 请求头零拷贝解析）
@@ -1714,6 +1711,26 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/AnsiStripFast.h"
         # 第 972 批（分层配置有序合并）
         "ASL/Configuration/SettingMergeFast.h"
+        # 第 973 批（定长块空闲链表分配器）
+        "ASL/Memory/FreeListFast.h"
+        # 第 974 批（Base36 大整数编码）
+        "ASL/Text/Base36Fast.h"
+        # 第 975 批（host:port 文本解析与格式化）
+        "ASL/Net/HostPortFast.h"
+        # 第 976 批（指数滑动平均计量器）
+        "ASL/Diagnostics/EmaMeterFast.h"
+        # 第 977 批（端口范围列表校验与判定）
+        "ASL/Net/PortRangeFast.h"
+        # 第 978 批（头文件保护宏生成与识别）
+        "ASL/CodeDom/IncludeGuardFast.h"
+        # 第 979 批（UTF-8 安全截断与码点计数）
+        "ASL/Text/Utf8TruncateFast.h"
+        # 第 980 批（电子表格单元格地址解析格式化）
+        "ASL/Data/CellAddressFast.h"
+        # 第 981 批（最长连续游程统计）
+        "ASL/Algorithms/LongestRunFast.h"
+        # 第 982 批（单调栈下一个更大/更小元素）
+        "ASL/Algorithms/NextGreaterFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

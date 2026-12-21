@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 47 |
-| 类型 / 别名 | 158 |
-| 方法 / 函数 | 449 |
+| 头文件 | 48 |
+| 类型 / 别名 | 159 |
+| 方法 / 函数 | 452 |
 | 字段 | 239 |
 | 枚举值 | 52 |
-| 符号总数 | 898 |
-| 已文档化 | 898 |
+| 符号总数 | 902 |
+| 已文档化 | 902 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `ASL/CodeDom/GoEmitter.h`
 - `ASL/CodeDom/GraphQlEmitter.h`
 - `ASL/CodeDom/IncludeAnalyzer.h`
+- `ASL/CodeDom/IncludeGuardFast.h`
 - `ASL/CodeDom/IncrementalGenerator.h`
 - `ASL/CodeDom/IndentStackFast.h`
 - `ASL/CodeDom/IndentWriterFast.h`
@@ -4793,6 +4794,45 @@ SizeType TransitiveClosureCount(StringView source) const
 
 从 source 出发可达的本地依赖数（不含自身）。
 
+## ASL/CodeDom/IncludeGuardFast.h
+
+#### `IncludeGuardFast`（类型）
+
+```cpp
+class IncludeGuardFast final {
+```
+
+include guard 生成与识别工具。
+
+#### `IncludeGuardFast::IncludeGuardFast`（方法）
+
+```cpp
+IncludeGuardFast()
+```
+
+静态类，禁止实例化。
+
+#### `IncludeGuardFast::BuildGuard`（方法）
+
+```cpp
+static String BuildGuard(StringView path)
+```
+
+按路径生成保护宏名（大写、非字母数字折成单下划线并追加 _H）。
+
+- 参数 `path`：文件路径（/ 或 \ 均可）。
+- 返回：保护宏名；空路径返回 "HEADER_H"。
+#### `IncludeGuardFast::Detect`（方法）
+
+```cpp
+static bool Detect(StringView source, String& guard)
+```
+
+从源码中检测配对的 #ifndef / #define 保护宏。
+
+- 参数 `source`：源码文本。
+- 参数 `guard`：输出保护宏名；未找到时为空。
+- 返回：找到并配对成功返回 true。
 ## ASL/CodeDom/IncrementalGenerator.h
 
 #### `GenerationCache`（类型）
