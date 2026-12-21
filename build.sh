@@ -1395,7 +1395,6 @@ if [ "${MODE}" = "check" ]; then
         # 第 813 批（ASCII 空白分词零拷贝游标）
         "ASL/Text/WhitespaceSplitFast.h"
         # 第 814 批（JSON 字符串转义查表快速路径）
-        "ASL/Serialization/JsonStringFast.h"
         # 第 815 批（十进制/十六进制整数查表解析）
         "ASL/Text/NumberParseFast.h"
         # 第 816 批（PackBits 行程编码快速路径）
@@ -1421,7 +1420,6 @@ if [ "${MODE}" = "check" ]; then
         # 第 826 批（UTF-16/UTF-8 纯 ASCII 快速转换）
         "ASL/Text/Utf16AsciiFast.h"
         # 第 827 批（十六进制查表编解码）
-        "ASL/Text/HexFast.h"
         # 第 828 批（贪心单词换行快速路径）
         "ASL/Text/WordWrapFast.h"
         # 第 829 批（零拷贝行游标）
@@ -1731,6 +1729,36 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/LongestRunFast.h"
         # 第 982 批（单调栈下一个更大/更小元素）
         "ASL/Algorithms/NextGreaterFast.h"
+        # 第 983 批（POSIX shell 参数引用）
+        "ASL/Text/ShellQuoteFast.h"
+        # 第 984 批（KMP 前缀函数与匹配）
+        "ASL/Algorithms/PrefixFunctionFast.h"
+        # 第 985 批（Z 函数与线性搜索）
+        "ASL/Algorithms/ZFunctionFast.h"
+        # 第 986 批（文件名净化与保留名规避）
+        "ASL/IO/FileNameSanitizeFast.h"
+        # 第 987 批（点分版本解析与比较）
+        "ASL/Runtime/DottedVersionFast.h"
+        # 第 988 批（定宽字段解析与格式化）
+        "ASL/Data/FixedWidthFast.h"
+        # 第 989 批（空白折叠与词数统计）
+        "ASL/Text/SqueezeSpacesFast.h"
+        # 第 990 批（C/C++ 关键字识别）
+        "ASL/CodeDom/KeywordFast.h"
+        # 第 991 批（媒体类型与参数解析）
+        "ASL/Net/MediaTypeFast.h"
+        # 第 992 批（位反转与字节序列位反转）
+        "ASL/Algorithms/BitReverseFast.h"
+        # 第 993 批（HTML 标签剥离）
+        "ASL/Text/HtmlTagStripFast.h"
+        # 第 994 批（字符集名称规范化）
+        "ASL/Text/CharsetNameFast.h"
+        # 第 995 批（HTTP Basic 认证头编解码）
+        "ASL/Net/BasicAuthFast.h"
+        # 第 996 批（切片说明解析与归一化）
+        "ASL/Data/SliceSpecFast.h"
+        # 第 997 批（URL 路径合并与点段消除）
+        "ASL/Net/UrlPathJoinFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

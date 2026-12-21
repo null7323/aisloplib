@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 50 |
-| 类型 / 别名 | 205 |
-| 方法 / 函数 | 1059 |
+| 头文件 | 51 |
+| 类型 / 别名 | 206 |
+| 方法 / 函数 | 1062 |
 | 字段 | 139 |
 | 枚举值 | 113 |
-| 符号总数 | 1516 |
-| 已文档化 | 1516 |
+| 符号总数 | 1520 |
+| 已文档化 | 1520 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
 - `ASL/IO/FileLock.h`
+- `ASL/IO/FileNameSanitizeFast.h`
 - `ASL/IO/FileSystem.h`
 - `ASL/IO/FileSystemInfo.h`
 - `ASL/IO/FileSystemWatcher.h`
@@ -1001,6 +1002,47 @@ bool Release() noexcept
 释放锁并关闭文件（幂等）。
 
 - 返回：原本持有锁并成功释放时 true。
+## ASL/IO/FileNameSanitizeFast.h
+
+#### `FileNameSanitizeFast`（类型）
+
+```cpp
+class FileNameSanitizeFast final {
+```
+
+跨平台文件名净化工具（不作文件系统存在性检查）。
+
+#### `FileNameSanitizeFast::FileNameSanitizeFast`（方法）
+
+```cpp
+FileNameSanitizeFast()
+```
+
+静态类，禁止实例化。
+
+#### `FileNameSanitizeFast::Sanitize`（方法）
+
+```cpp
+static SizeType Sanitize(StringView name, String& output, bool windows = true, SizeType maxLength = 255)
+```
+
+净化文件名或单段路径。
+
+- 参数 `name`：原始名称。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `windows`：是否额外替换 Windows 禁用字符并规避保留名。
+- 参数 `maxLength`：最大字节数；0 表示不限制。
+- 返回：输出字节数。
+#### `FileNameSanitizeFast::IsReserved`（方法）
+
+```cpp
+static bool IsReserved(StringView name) noexcept
+```
+
+判断名称是否为 Windows 保留设备名（大小写不敏感，忽略扩展名）。
+
+- 参数 `name`：文件名。
+- 返回：属于 CON/PRN/AUX/NUL/COM1-9/LPT1-9 返回 true。
 ## ASL/IO/FileSystem.h
 
 #### `GetLastSystemError`（方法）

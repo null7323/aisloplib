@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--serialization">ASL API 参考 · Serialization</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>22</td></tr>
-<tr><td>类型 / 别名</td><td>62</td></tr>
-<tr><td>方法 / 函数</td><td>457</td></tr>
+<tr><td>头文件</td><td>21</td></tr>
+<tr><td>类型 / 别名</td><td>61</td></tr>
+<tr><td>方法 / 函数</td><td>456</td></tr>
 <tr><td>字段</td><td>56</td></tr>
 <tr><td>枚举值</td><td>32</td></tr>
-<tr><td>符号总数</td><td>607</td></tr>
-<tr><td>已文档化</td><td>607</td></tr>
+<tr><td>符号总数</td><td>605</td></tr>
+<tr><td>已文档化</td><td>605</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Serialization/BinaryRecordFast.h</code></li><li><code>ASL/Serialization/HexDumpFast.h</code></li><li><code>ASL/Serialization/Json.h</code></li><li><code>ASL/Serialization/JsonConverter.h</code></li><li><code>ASL/Serialization/JsonDocument.h</code></li><li><code>ASL/Serialization/JsonNumberFast.h</code></li><li><code>ASL/Serialization/JsonPatch.h</code></li><li><code>ASL/Serialization/JsonPathLite.h</code></li><li><code>ASL/Serialization/JsonPointerFast.h</code></li><li><code>ASL/Serialization/JsonScan.h</code></li><li><code>ASL/Serialization/JsonSchema.h</code></li><li><code>ASL/Serialization/JsonSerializer.h</code></li><li><code>ASL/Serialization/JsonStringFast.h</code></li><li><code>ASL/Serialization/JsonValidateFast.h</code></li><li><code>ASL/Serialization/Leb128Fast.h</code></li><li><code>ASL/Serialization/Protobuf.h</code></li><li><code>ASL/Serialization/Serialization.h</code></li><li><code>ASL/Serialization/Utf8JsonReader.h</code></li><li><code>ASL/Serialization/Utf8JsonWriter.h</code></li><li><code>ASL/Serialization/VarintFast.h</code></li><li><code>ASL/Serialization/Json/JsonCanonical.h</code></li><li><code>ASL/Serialization/Json/JsonNode.h</code></li></ul>
+<ul><li><code>ASL/Serialization/BinaryRecordFast.h</code></li><li><code>ASL/Serialization/HexDumpFast.h</code></li><li><code>ASL/Serialization/Json.h</code></li><li><code>ASL/Serialization/JsonConverter.h</code></li><li><code>ASL/Serialization/JsonDocument.h</code></li><li><code>ASL/Serialization/JsonNumberFast.h</code></li><li><code>ASL/Serialization/JsonPatch.h</code></li><li><code>ASL/Serialization/JsonPathLite.h</code></li><li><code>ASL/Serialization/JsonPointerFast.h</code></li><li><code>ASL/Serialization/JsonScan.h</code></li><li><code>ASL/Serialization/JsonSchema.h</code></li><li><code>ASL/Serialization/JsonSerializer.h</code></li><li><code>ASL/Serialization/JsonValidateFast.h</code></li><li><code>ASL/Serialization/Leb128Fast.h</code></li><li><code>ASL/Serialization/Protobuf.h</code></li><li><code>ASL/Serialization/Serialization.h</code></li><li><code>ASL/Serialization/Utf8JsonReader.h</code></li><li><code>ASL/Serialization/Utf8JsonWriter.h</code></li><li><code>ASL/Serialization/VarintFast.h</code></li><li><code>ASL/Serialization/Json/JsonCanonical.h</code></li><li><code>ASL/Serialization/Json/JsonNode.h</code></li></ul>
 <h2 id="asl-serialization-binaryrecordfasth">ASL/Serialization/BinaryRecordFast.h</h2>
 <h4 id="binaryrecordfast类型"><code>BinaryRecordFast</code>（类型）</h4>
 <pre><code class="language-cpp">class BinaryRecordFast final {</code></pre>
@@ -393,6 +393,22 @@
 <pre><code class="language-cpp">static bool TryParse(const String&amp; text, JsonValue&amp; output, String* errorMessage = nullptr, bool allowDuplicateProperties = true)</code></pre>
 <p>按 JSON 语法解析 <code>String</code>，语义同 C 字符串重载。</p>
 <ul><li>参数 <code>text</code>：待解析文本；不要求 NUL 结尾，内部先拷入连续缓冲。</li><li>参数 <code>output</code>：输出：成功时写入解析结果，失败时保持不变。</li><li>参数 <code>errorMessage</code>：可选：失败时写入含偏移量的错误描述。</li><li>参数 <code>allowDuplicateProperties</code>：为 true 允许重复键，为 false 时重复键视为错误。</li><li>返回：解析成功为 true，否则为 false。</li></ul>
+<h4 id="jsonvalueescapewidthtable方法"><code>JsonValue::EscapeWidthTable</code>（方法）</h4>
+<pre><code class="language-cpp">static const UInt8* EscapeWidthTable() noexcept</code></pre>
+<p>返回 256 项转义长度表（不含首尾引号）。</p>
+<ul><li>返回：表指针：普通字节为 1，需转义字节为 2 或 6。</li></ul>
+<h4 id="jsonvalueescapedlength方法"><code>JsonValue::EscapedLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EscapedLength(StringView text, bool quoted = true) noexcept</code></pre>
+<p>计算 JSON 字符串转义后所需字节数。</p>
+<ul><li>参数 <code>text</code>：原始文本。</li><li>参数 <code>quoted</code>：是否计入首尾双引号。</li><li>返回：精确字节数。</li></ul>
+<h4 id="jsonvalueappendescaped方法"><code>JsonValue::AppendEscaped</code>（方法）</h4>
+<pre><code class="language-cpp">static void AppendEscaped(StringView text, String&amp; output, bool quoted = true)</code></pre>
+<p>把 JSON 转义结果追加到已有 String，一次预留精确容量。</p>
+<ul><li>参数 <code>text</code>：原始文本。</li><li>参数 <code>output</code>：目标字符串（写入已有前缀之后）。</li><li>参数 <code>quoted</code>：是否写入首尾双引号。</li></ul>
+<h4 id="jsonvalueescape方法"><code>JsonValue::Escape</code>（方法）</h4>
+<pre><code class="language-cpp">static String Escape(StringView text, bool quoted = true)</code></pre>
+<p>转义为独立 JSON 字符串。</p>
+<ul><li>参数 <code>text</code>：原始文本。</li><li>参数 <code>quoted</code>：是否包含首尾双引号。</li><li>返回：转义后的字符串。</li></ul>
 <h4 id="jsonparser类型"><code>JsonParser</code>（类型）</h4>
 <pre><code class="language-cpp">class JsonParser {</code></pre>
 <p>类型 <code>JsonParser</code>：职责与用法见下列公开成员。</p>
@@ -1266,29 +1282,6 @@
 <pre><code class="language-cpp">inline String ToJsonText(const T&amp; object, bool pretty = false)</code></pre>
 <p>结构体 -&gt; JSON 文本</p>
 <ul><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>参数 <code>pretty</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
-<h2 id="asl-serialization-jsonstringfasth">ASL/Serialization/JsonStringFast.h</h2>
-<h4 id="jsonstringfast类型"><code>JsonStringFast</code>（类型）</h4>
-<pre><code class="language-cpp">class JsonStringFast final {</code></pre>
-<p>JSON 字符串转义快速路径。</p>
-<h4 id="jsonstringfastjsonstringfast方法"><code>JsonStringFast::JsonStringFast</code>（方法）</h4>
-<pre><code class="language-cpp">JsonStringFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="jsonstringfastescapewidthtable方法"><code>JsonStringFast::EscapeWidthTable</code>（方法）</h4>
-<pre><code class="language-cpp">static const UInt8* EscapeWidthTable() noexcept</code></pre>
-<p>返回 256 项转义长度表（不含首尾引号）。</p>
-<ul><li>返回：表指针：普通字节为 1，需转义字节为 2 或 6。</li></ul>
-<h4 id="jsonstringfastescapedlength方法"><code>JsonStringFast::EscapedLength</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EscapedLength(StringView text, bool quoted = true) noexcept</code></pre>
-<p>计算转义后所需字节数。</p>
-<ul><li>参数 <code>text</code>：原始文本。</li><li>参数 <code>quoted</code>：是否包含首尾双引号。</li><li>返回：精确字节数或 0（输入为空且 quoted 为 false）。</li></ul>
-<h4 id="jsonstringfastappendescaped方法"><code>JsonStringFast::AppendEscaped</code>（方法）</h4>
-<pre><code class="language-cpp">static void AppendEscaped(StringView text, String&amp; output, bool quoted = true)</code></pre>
-<p>把转义结果追加到已有 String，一次预留精确容量。</p>
-<ul><li>参数 <code>text</code>：原始文本。</li><li>参数 <code>output</code>：目标字符串（内容为已有前缀 + 转义结果）。</li><li>参数 <code>quoted</code>：是否写入首尾双引号。</li></ul>
-<h4 id="jsonstringfastescape方法"><code>JsonStringFast::Escape</code>（方法）</h4>
-<pre><code class="language-cpp">static String Escape(StringView text, bool quoted = true)</code></pre>
-<p>转义为独立 JSON 字符串。</p>
-<ul><li>参数 <code>text</code>：原始文本。</li><li>参数 <code>quoted</code>：是否包含首尾双引号。</li><li>返回：转义后的字符串。</li></ul>
 <h2 id="asl-serialization-jsonvalidatefasth">ASL/Serialization/JsonValidateFast.h</h2>
 <h4 id="jsonvalidatefast类型"><code>JsonValidateFast</code>（类型）</h4>
 <pre><code class="language-cpp">class JsonValidateFast final {</code></pre>

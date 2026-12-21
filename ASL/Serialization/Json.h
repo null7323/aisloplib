@@ -723,6 +723,108 @@ namespace ASL::Serialization
         static bool TryParse(const String& text, JsonValue& output, String* errorMessage = nullptr,
                              bool allowDuplicateProperties = true);
 
+        /// <summary>返回 256 项转义长度表（不含首尾引号）。</summary>
+        /// <returns>表指针：普通字节为 1，需转义字节为 2 或 6。</returns>
+        [[nodiscard]] static const UInt8* EscapeWidthTable() noexcept
+        {
+            struct Table
+            {
+                UInt8 values[256];
+                Table()
+                {
+                    for (int i = 0; i < 256; ++i) { values[i] = 1; }
+                    for (int i = 0x00; i < 0x20; ++i) { values[i] = 6; }
+                    values['\b'] = 2;
+                    values['\f'] = 2;
+                    values['\n'] = 2;
+                    values['\r'] = 2;
+                    values['\t'] = 2;
+                    values['"'] = 2;
+                    values['\\'] = 2;
+                }
+            };
+            static const Table table;
+            return table.values;
+        }
+
+        /// <summary>计算 JSON 字符串转义后所需字节数。</summary>
+        /// <param name="text">原始文本。</param>
+        /// <param name="quoted">是否计入首尾双引号。</param>
+        /// <returns>精确字节数。</returns>
+        [[nodiscard]] static SizeType EscapedLength(StringView text,
+                                                    bool quoted = true) noexcept
+        {
+            const UInt8* table = EscapeWidthTable();
+            SizeType total = quoted ? 2 : 0;
+            for (SizeType i = 0; i < text.Length(); ++i)
+            {
+                total += table[static_cast<unsigned char>(text[i])];
+            }
+            return total;
+        }
+
+        /// <summary>把 JSON 转义结果追加到已有 String，一次预留精确容量。</summary>
+        /// <param name="text">原始文本。</param>
+        /// <param name="output">目标字符串（写入已有前缀之后）。</param>
+        /// <param name="quoted">是否写入首尾双引号。</param>
+        static void AppendEscaped(StringView text, String& output,
+                                  bool quoted = true)
+        {
+            const SizeType extra = EscapedLength(text, quoted);
+            if (extra == 0) { return; }
+            output.Reserve(output.Length() + extra);
+            if (quoted) { output.PushBack('"'); }
+            const UInt8* table = EscapeWidthTable();
+            SizeType safeStart = 0;
+            for (SizeType i = 0; i < text.Length(); ++i)
+            {
+                const unsigned char code = static_cast<unsigned char>(text[i]);
+                const UInt8 width = table[code];
+                if (width == 1) { continue; }
+                if (i > safeStart)
+                {
+                    output.Append(StringView(text.Data() + safeStart, i - safeStart));
+                }
+                switch (code)
+                {
+                case '"':  output.Append(StringView("\\\"")); break;
+                case '\\': output.Append(StringView("\\\\")); break;
+                case '\b': output.Append(StringView("\\b")); break;
+                case '\f': output.Append(StringView("\\f")); break;
+                case '\n': output.Append(StringView("\\n")); break;
+                case '\r': output.Append(StringView("\\r")); break;
+                case '\t': output.Append(StringView("\\t")); break;
+                default:
+                {
+                    static const char digits[] = "0123456789abcdef";
+                    char buffer[6] = { '\\', 'u', '0', '0',
+                                       digits[(code >> 4) & 0xFu],
+                                       digits[code & 0xFu] };
+                    output.Append(StringView(buffer, sizeof(buffer)));
+                    break;
+                }
+                }
+                safeStart = i + 1;
+            }
+            if (text.Length() > safeStart)
+            {
+                output.Append(StringView(text.Data() + safeStart,
+                                         text.Length() - safeStart));
+            }
+            if (quoted) { output.PushBack('"'); }
+        }
+
+        /// <summary>转义为独立 JSON 字符串。</summary>
+        /// <param name="text">原始文本。</param>
+        /// <param name="quoted">是否包含首尾双引号。</param>
+        /// <returns>转义后的字符串。</returns>
+        [[nodiscard]] static String Escape(StringView text, bool quoted = true)
+        {
+            String output;
+            AppendEscaped(text, output, quoted);
+            return output;
+        }
+
     private:
         /// <summary>把当前值递归写入字符串构造器。</summary>
         /// <param name="builder">目标构造器，追加写入。</param>
@@ -870,12 +972,20 @@ namespace ASL::Serialization
         static void AppendQuoted(StringBuilder& builder, const String& text)
         {
             builder.Append('"');
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const UInt8* table = EscapeWidthTable();
+            const StringView view(text);
+            SizeType safeStart = 0;
+            for (SizeType i = 0; i < view.Length(); ++i)
             {
-                char character = text[i];
-                switch (character)
+                const unsigned char code = static_cast<unsigned char>(view[i]);
+                if (table[code] == 1) { continue; }
+                if (i > safeStart)
                 {
-                case '"': builder.Append("\\\""); break;
+                    builder.Append(view.Data() + safeStart, i - safeStart);
+                }
+                switch (code)
+                {
+                case '"':  builder.Append("\\\""); break;
                 case '\\': builder.Append("\\\\"); break;
                 case '\b': builder.Append("\\b"); break;
                 case '\f': builder.Append("\\f"); break;
@@ -883,19 +993,20 @@ namespace ASL::Serialization
                 case '\r': builder.Append("\\r"); break;
                 case '\t': builder.Append("\\t"); break;
                 default:
-                    if (static_cast<unsigned char>(character) < 0x20)
-                    {
-                        char escape[8];
-                        std::snprintf(escape, sizeof(escape), "\\u%04x",
-                                      static_cast<unsigned>(static_cast<unsigned char>(character)));
-                        builder.Append(escape, 6);
-                    }
-                    else
-                    {
-                        builder.Append(character);
-                    }
+                {
+                    static const char digits[] = "0123456789abcdef";
+                    char escape[6] = { '\\', 'u', '0', '0',
+                                       digits[(code >> 4) & 0xFu],
+                                       digits[code & 0xFu] };
+                    builder.Append(escape, 6);
                     break;
                 }
+                }
+                safeStart = i + 1;
+            }
+            if (view.Length() > safeStart)
+            {
+                builder.Append(view.Data() + safeStart, view.Length() - safeStart);
             }
             builder.Append('"');
         }

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 94 |
-| 方法 / 函数 | 653 |
+| 头文件 | 28 |
+| 类型 / 别名 | 95 |
+| 方法 / 函数 | 657 |
 | 字段 | 16 |
 | 枚举值 | 52 |
-| 符号总数 | 815 |
-| 已文档化 | 815 |
+| 符号总数 | 820 |
+| 已文档化 | 820 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Runtime/CompilerServices.h`
 - `ASL/Runtime/Console.h`
 - `ASL/Runtime/Convert.h`
+- `ASL/Runtime/DottedVersionFast.h`
 - `ASL/Runtime/Environment.h`
 - `ASL/Runtime/Exceptions.h`
 - `ASL/Runtime/GarbageCollector.h`
@@ -1735,6 +1736,58 @@ static bool TryFromHexString(StringView text, Collections::List<Byte>& output) n
 - 参数 `text`：十六进制视图。
 - 参数 `output`：解码结果。
 - 返回：合法时为 true。
+## ASL/Runtime/DottedVersionFast.h
+
+#### `DottedVersionFast`（类型）
+
+```cpp
+class DottedVersionFast final {
+```
+
+点分数字版本（如 1.2.10）的解析与比较。
+
+#### `DottedVersionFast::DottedVersionFast`（方法）
+
+```cpp
+DottedVersionFast()
+```
+
+静态类，禁止实例化。
+
+#### `DottedVersionFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<UInt32>& parts)
+```
+
+解析为无符号整数段列表。
+
+- 参数 `text`：版本文本，每段为非空十进制数字。
+- 参数 `parts`：输出段列表（先清空）。
+- 返回：格式合法且每段不超过 UInt32 最大值返回 true。
+#### `DottedVersionFast::TryCompare`（方法）
+
+```cpp
+static bool TryCompare(StringView left, StringView right, int& result)
+```
+
+解析并比较两个版本号。
+
+- 参数 `left`：左版本文本。
+- 参数 `right`：右版本文本。
+- 参数 `result`：输出：-1/0/1 表示小于/等于/大于。
+- 返回：两侧均合法返回 true；否则 result 置 0 并返回 false。
+#### `DottedVersionFast::Compare`（方法）
+
+```cpp
+static int Compare(StringView left, StringView right)
+```
+
+比较两个版本号（任一非法时返回 0）。
+
+- 参数 `left`：左版本文本。
+- 参数 `right`：右版本文本。
+- 返回：-1/0/1；非法输入返回 0。
 ## ASL/Runtime/Environment.h
 
 #### `FromWide`（方法）

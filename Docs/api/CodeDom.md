@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 48 |
-| 类型 / 别名 | 159 |
-| 方法 / 函数 | 452 |
+| 头文件 | 49 |
+| 类型 / 别名 | 160 |
+| 方法 / 函数 | 457 |
 | 字段 | 239 |
 | 枚举值 | 52 |
-| 符号总数 | 902 |
-| 已文档化 | 902 |
+| 符号总数 | 908 |
+| 已文档化 | 908 |
 
 ## 头文件
 
@@ -45,6 +45,7 @@
 - `ASL/CodeDom/IrVerifier.h`
 - `ASL/CodeDom/JavaEmitter.h`
 - `ASL/CodeDom/JsonSchemaEmitter.h`
+- `ASL/CodeDom/KeywordFast.h`
 - `ASL/CodeDom/Lexer.h`
 - `ASL/CodeDom/MarkdownDocEmitter.h`
 - `ASL/CodeDom/MermaidEmitter.h`
@@ -5860,6 +5861,65 @@ static String MapType(StringView type)
 
 - 参数 `type`：类型名（支持 "T[]" 数组后缀）。
 - 返回："integer" / "number" / "boolean" / "string" / "array" / "object"。
+## ASL/CodeDom/KeywordFast.h
+
+#### `KeywordFast`（类型）
+
+```cpp
+class KeywordFast final {
+```
+
+C 与 C++ 关键字识别工具。
+
+#### `KeywordFast::KeywordFast`（方法）
+
+```cpp
+KeywordFast()
+```
+
+静态类，禁止实例化。
+
+#### `KeywordFast::IsCKeyword`（方法）
+
+```cpp
+static bool IsCKeyword(StringView word) noexcept
+```
+
+判断是否为 C11 关键字。
+
+- 参数 `word`：候选标识符。
+- 返回：是 C 关键字返回 true。
+#### `KeywordFast::IsCPlusPlusKeyword`（方法）
+
+```cpp
+static bool IsCPlusPlusKeyword(StringView word) noexcept
+```
+
+判断是否为 C++20 关键字（含替代记号）。
+
+- 参数 `word`：候选标识符。
+- 返回：是 C++ 关键字返回 true。
+#### `KeywordFast::IsReserved`（方法）
+
+```cpp
+static bool IsReserved(StringView word, bool cplusplus) noexcept
+```
+
+按语言判断是否为保留字。
+
+- 参数 `word`：候选标识符。
+- 参数 `cplusplus`：true 按 C++20，false 按 C11。
+- 返回：是保留字返回 true。
+#### `KeywordFast::IsIdentifier`（方法）
+
+```cpp
+static bool IsIdentifier(StringView word) noexcept
+```
+
+判断是否为合法 C/C++ 标识符（关键字不另行排除）。
+
+- 参数 `word`：候选文本。
+- 返回：首字符非数字且全部为字母数字下划线返回 true。
 ## ASL/CodeDom/Lexer.h
 
 #### `TokenKind`（类型）

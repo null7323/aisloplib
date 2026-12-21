@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 99 |
-| 类型 / 别名 | 329 |
-| 方法 / 函数 | 1296 |
+| 头文件 | 102 |
+| 类型 / 别名 | 332 |
+| 方法 / 函数 | 1306 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2645 |
-| 已文档化 | 2645 |
+| 符号总数 | 2658 |
+| 已文档化 | 2658 |
 
 ## 头文件
 
 - `ASL/Net/Base64UrlFast.h`
+- `ASL/Net/BasicAuthFast.h`
 - `ASL/Net/ChunkedFrameFast.h`
 - `ASL/Net/CidrBlock.h`
 - `ASL/Net/CoapMessage.h`
@@ -40,6 +41,7 @@
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
 - `ASL/Net/MacAddressBits.h`
+- `ASL/Net/MediaTypeFast.h`
 - `ASL/Net/MemcachedText.h`
 - `ASL/Net/MimeTypes.h`
 - `ASL/Net/ModbusFrame.h`
@@ -71,6 +73,7 @@
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
 - `ASL/Net/UrlCodecFast.h`
+- `ASL/Net/UrlPathJoinFast.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
 - `ASL/Net/WebSocketFrame.h`
@@ -176,6 +179,58 @@ static SizeType Decode(StringView text, UInt8* output, SizeType capacity) noexce
 - 参数 `output`：输出字节缓冲。
 - 参数 `capacity`：输出容量。
 - 返回：写出字节数；非法字符、尾位非零或容量不足返回 0 且不写缓冲。
+## ASL/Net/BasicAuthFast.h
+
+#### `BasicAuthFast`（类型）
+
+```cpp
+class BasicAuthFast final {
+```
+
+HTTP Basic 认证凭据编解码工具。
+
+#### `BasicAuthFast::BasicAuthFast`（方法）
+
+```cpp
+BasicAuthFast()
+```
+
+静态类，禁止实例化。
+
+#### `BasicAuthFast::Generate`（方法）
+
+```cpp
+static bool Generate(StringView user, StringView password, String& header)
+```
+
+生成 Authorization 头的 Basic 凭据值。
+
+- 参数 `user`：用户名：非空且不含冒号与控制字符。
+- 参数 `password`：口令：不含控制字符。
+- 参数 `header`：输出：形如 "Basic dXNlcjpwYXNz"。
+- 返回：参数合法返回 true；失败时 header 为空。
+#### `BasicAuthFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, String& user, String& password)
+```
+
+解析 Authorization 头的 Basic 凭据值。
+
+- 参数 `header`：头部值，方案名大小写不敏感。
+- 参数 `user`：输出用户名。
+- 参数 `password`：输出口令（允许包含冒号）。
+- 返回：方案、Base64 与分隔冒号均合法返回 true。
+#### `BasicAuthFast::IsBasicScheme`（方法）
+
+```cpp
+static bool IsBasicScheme(StringView header) noexcept
+```
+
+判断头部是否以 Basic 方案开头（大小写不敏感）。
+
+- 参数 `header`：头部文本。
+- 返回：方案为 Basic 且后接空白或结束返回 true。
 ## ASL/Net/ChunkedFrameFast.h
 
 #### `ChunkedFrameFast`（类型）
@@ -2996,6 +3051,48 @@ bool IsUnicast() const noexcept
 
 - 返回：首字节 bit0 为 0 返回 true。
 - 说明：直接以 I/G 位为准：bit0 为 0 即为单播；广播地址的 bit0 为 1， 已被 IsMulticast 排除，无需再单独判全 FF。
+## ASL/Net/MediaTypeFast.h
+
+#### `MediaTypeFast`（类型）
+
+```cpp
+class MediaTypeFast final {
+```
+
+媒体类型（type/subtype; name=value）解析工具。
+
+#### `MediaTypeFast::MediaTypeFast`（方法）
+
+```cpp
+MediaTypeFast()
+```
+
+静态类，禁止实例化。
+
+#### `MediaTypeFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, String& type, String& subtype)
+```
+
+解析媒体类型主类型与子类型（小写归一）。
+
+- 参数 `text`：Content-Type 文本。
+- 参数 `type`：输出主类型（小写）；失败时为空。
+- 参数 `subtype`：输出子类型（小写）；失败时为空。
+- 返回：含合法 token/token 返回 true。
+#### `MediaTypeFast::Parameter`（方法）
+
+```cpp
+static bool Parameter(StringView text, StringView name, String& value)
+```
+
+提取指定参数值（参数名大小写不敏感，引用值反转义）。
+
+- 参数 `text`：Content-Type 文本。
+- 参数 `name`：参数名。
+- 参数 `value`：输出参数值；未找到时为空。
+- 返回：找到合法参数返回 true。
 ## ASL/Net/MemcachedText.h
 
 #### `MemcachedStatus`（类型）
@@ -9300,6 +9397,47 @@ static String DecodeOrEmpty(StringView text, bool plusAsSpace = false)
 - 参数 `text`：编码文本。
 - 参数 `plusAsSpace`：'+' 是否还原为空格。
 - 返回：解码结果。
+## ASL/Net/UrlPathJoinFast.h
+
+#### `UrlPathJoinFast`（类型）
+
+```cpp
+class UrlPathJoinFast final {
+```
+
+URL 路径拼接与点段（. / ..）消除。
+
+#### `UrlPathJoinFast::UrlPathJoinFast`（方法）
+
+```cpp
+UrlPathJoinFast()
+```
+
+静态类，禁止实例化。
+
+#### `UrlPathJoinFast::RemoveDotSegments`（方法）
+
+```cpp
+static SizeType RemoveDotSegments(StringView path, String& output)
+```
+
+消除路径中的 "." 与 ".." 段并规范斜杠。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出路径（先清空）。
+- 返回：输出字节数。
+#### `UrlPathJoinFast::Resolve`（方法）
+
+```cpp
+static SizeType Resolve(StringView basePath, StringView reference, String& output)
+```
+
+按相对引用解析路径（忽略引用的查询串与片段）。
+
+- 参数 `basePath`：基础路径（目录或文件路径）。
+- 参数 `reference`：相对/绝对路径引用。
+- 参数 `output`：解析结果（先清空）。
+- 返回：输出字节数。
 ## ASL/Net/Web.h
 
 #### `WebUtility`（类型）

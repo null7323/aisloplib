@@ -364,11 +364,58 @@
 
 ## 2026-12-21
 
+### URL 路径合并与点段消除
+新增 `ASL/Net/UrlPathJoinFast.h`（URL 路径合并与点段消除），配套 `tests/Round997.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 切片说明解析与归一化
+新增 `ASL/Data/SliceSpecFast.h`（切片说明解析与归一化），配套 `tests/Round996.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### HTTP Basic 认证头编解码
+新增 `ASL/Net/BasicAuthFast.h`（HTTP Basic 认证头编解码），配套 `tests/Round995.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字符集名称规范化
+新增 `ASL/Text/CharsetNameFast.h`（字符集名称规范化），配套 `tests/Round994.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### HTML 标签剥离
+新增 `ASL/Text/HtmlTagStripFast.h`（HTML 标签剥离），配套 `tests/Round993.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 位反转与字节序列位反转
+新增 `ASL/Algorithms/BitReverseFast.h`（位反转与字节序列位反转），配套 `tests/Round992.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 媒体类型与参数解析
+新增 `ASL/Net/MediaTypeFast.h`（媒体类型与参数解析），配套 `tests/Round991.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### C/C++ 关键字识别
+新增 `ASL/CodeDom/KeywordFast.h`（C/C++ 关键字识别），配套 `tests/Round990.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 空白折叠与词数统计
+新增 `ASL/Text/SqueezeSpacesFast.h`（空白折叠与词数统计），配套 `tests/Round989.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定宽字段解析与格式化
+新增 `ASL/Data/FixedWidthFast.h`（定宽字段解析与格式化），配套 `tests/Round988.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 点分版本解析与比较
+新增 `ASL/Runtime/DottedVersionFast.h`（点分版本解析与比较），配套 `tests/Round987.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 文件名净化与保留名规避
+新增 `ASL/IO/FileNameSanitizeFast.h`（文件名净化与保留名规避），配套 `tests/Round986.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Z 函数与线性搜索
+新增 `ASL/Algorithms/ZFunctionFast.h`（Z 函数与线性搜索），配套 `tests/Round985.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### KMP 前缀函数与匹配
+新增 `ASL/Algorithms/PrefixFunctionFast.h`（KMP 前缀函数与匹配），配套 `tests/Round984.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### POSIX shell 参数引用
+新增 `ASL/Text/ShellQuoteFast.h`（POSIX shell 参数引用），配套 `tests/Round983.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
 ### 查表 Base64 / 常量时间 / TextRank 合并回原实现
 - 删除 `ASL/Cryptography/Base64Fast.h`，查表编解码与 `StringView`/`List<Byte>` 重载全部并入 `Cryptography::Base64`；解码非法字符时统一清空输出。
 - 删除 `ASL/Cryptography/ConstantTimeFast.h`，`IsZero`/`XorInto`/`SelectBytes`/`Zeroize` 并入 `Cryptography::ConstantTime`，原有比较与掩码接口保持不变。
 - 删除 `ASL/Text/TextRankFast.h`，倒排索引剪枝版 `RankSentences`、`Profile`、`BuildProfile` 与 `LastComparedPairs/LastCandidatePairs` 并入 `Text::TextRank`；`tests/Round801/804/854` 改为直接测原实现。
 - `ASL/` 头文件由 1693 调整为 1690；本轮 973–982 新增 10 个头后为 1700（含 `Extension/` 1830）。
+- 另删除 `ASL/Text/HexFast.h`，查表编解码、严格文本解码与 `StringView` 重载并入 `Cryptography::Hex`；删除 `ASL/Serialization/JsonStringFast.h`，转义宽度表、`EscapedLength`/`AppendEscaped`/`Escape` 并入 `JsonValue` 并用于 `AppendQuoted`；`tests/Round827/814` 改为测原实现。
+- 第 983–997 批新增 15 个头后，`ASL/` 为 1713（含 `Extension/` 1843）。
 
 ### 单调栈下一个更大/更小元素
 新增 `ASL/Algorithms/NextGreaterFast.h`（单调栈下一个更大/更小元素），配套 `tests/Round982.inl` 对拍测试；接入聚合头、构建清单与模块文档。

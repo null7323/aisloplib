@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 44 |
 | 类型 / 别名 | 149 |
-| 方法 / 函数 | 610 |
+| 方法 / 函数 | 619 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 959 |
-| 已文档化 | 959 |
+| 符号总数 | 968 |
+| 已文档化 | 968 |
 
 ## 头文件
 
@@ -3885,52 +3885,144 @@ class Hex final {
 
 类型 `Hex`：职责与用法见下列公开成员。
 
+#### `Hex::LowerPairTable`（方法）
+
+```cpp
+static const char* LowerPairTable() noexcept
+```
+
+返回小写双字符表（长度 512，每个字节占两项）。
+
+- 返回：只读字符表指针。
+#### `Hex::UpperPairTable`（方法）
+
+```cpp
+static const char* UpperPairTable() noexcept
+```
+
+返回大写双字符表（长度 512）。
+
+- 返回：只读字符表指针。
+#### `Hex::NibbleTable`（方法）
+
+```cpp
+static const UInt8* NibbleTable() noexcept
+```
+
+返回 256 项半字节反查表（非法字符为 0xFF）。
+
+- 返回：只读表指针。
+#### `Hex::Nibble`（方法）
+
+```cpp
+static int Nibble(char ch) noexcept
+```
+
+查询单个十六进制字符的半字节值。
+
+- 参数 `ch`：输入字符。
+- 返回：0-15；非法字符返回 -1。
+#### `Hex::IsHex`（方法）
+
+```cpp
+static bool IsHex(StringView text) noexcept
+```
+
+判断文本是否为严格偶数长度的十六进制串。
+
+- 参数 `text`：输入文本。
+- 返回：长度偶数且全部字符合法返回 true（空串返回 true）。
 #### `Hex::Encode`（方法）
 
 ```cpp
 static String Encode(const void* data, SizeType length, bool upperCase = false)
 ```
 
-编码为十六进制字符串
+编码字节缓冲为十六进制字符串。
 
-- 参数 `data`：其类型与用途由方法签名决定。
-- 参数 `length`：长度（元素个数或字节数）。
-- 参数 `upperCase`：其类型与用途由方法签名决定。
-- 返回：返回操作结果或计算值；失败条件见方法说明。
+- 参数 `data`：字节指针；length 为 0 时可为空。
+- 参数 `length`：字节数。
+- 参数 `upperCase`：是否使用大写字母。
+- 返回：十六进制文本；空输入返回空串。
 #### `Hex::Encode`（方法）
 
 ```cpp
 static String Encode(const Collections::List<Byte>& data, bool upperCase = false)
 ```
 
-提供 `Encode` 相关的功能；具体语义见实现。
+编码字节列表为十六进制字符串。
 
-- 参数 `data`：其类型与用途由方法签名决定。
-- 参数 `upperCase`：其类型与用途由方法签名决定。
-- 返回：返回操作结果或计算值；失败条件见方法说明。
+- 参数 `data`：字节列表。
+- 参数 `upperCase`：是否使用大写字母。
+- 返回：十六进制文本。
+#### `Hex::AppendEncode`（方法）
+
+```cpp
+static void AppendEncode(StringView bytes, String& output, bool upper = false)
+```
+
+把字节串追加编码为十六进制文本。
+
+- 参数 `bytes`：原始字节视图。
+- 参数 `output`：追加目标。
+- 参数 `upper`：true 使用大写字母，false 使用小写。
+#### `Hex::Encode`（方法）
+
+```cpp
+static String Encode(StringView bytes, bool upper = false)
+```
+
+把字节串编码为十六进制字符串。
+
+- 参数 `bytes`：原始字节视图。
+- 参数 `upper`：是否使用大写字母。
+- 返回：十六进制文本；空输入返回空串。
+#### `Hex::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(StringView hex, String& output, bool allowWhitespace = false)
+```
+
+严格解码十六进制文本为字节串。
+
+- 参数 `hex`：十六进制文本；allowWhitespace 为 true 时忽略 ASCII 空白。
+- 参数 `output`：追加目标；失败时保持不变。
+- 参数 `allowWhitespace`：是否跳过空格/制表/换行。
+- 返回：全部合法且高半字节齐全返回 true。
+#### `Hex::DecodeOrEmpty`（方法）
+
+```cpp
+static String DecodeOrEmpty(StringView hex, bool allowWhitespace = false)
+```
+
+解码为独立字节串；失败返回空串。
+
+- 参数 `hex`：十六进制文本。
+- 参数 `allowWhitespace`：是否忽略 ASCII 空白。
+- 返回：解码字节；非法输入返回空串。
 #### `Hex::Decode`（方法）
 
 ```cpp
 static bool Decode(const char* text, SizeType length, Collections::List<Byte>& output)
 ```
 
-解码；遇到非法字符返回 false
+解码十六进制文本为字节列表；奇数长度或非法字符返回 false。
 
-- 参数 `text`：输入文本（UTF-8 编码）。
-- 参数 `length`：长度（元素个数或字节数）。
-- 参数 `output`：输出缓冲；成功时被写入结果。
-- 返回：返回操作结果或计算值；失败条件见方法说明。
+- 参数 `text`：输入文本。
+- 参数 `length`：文本长度。
+- 参数 `output`：输出列表（先清空）。
+- 返回：全部字符合法返回 true。
 #### `Hex::Decode`（方法）
 
 ```cpp
 static Collections::List<Byte> Decode(const char* text, SizeType length)
 ```
 
-提供 `Decode` 相关的功能；具体语义见实现。
+解码十六进制文本为字节列表。
 
-- 参数 `text`：输入文本（UTF-8 编码）。
-- 参数 `length`：长度（元素个数或字节数）。
-- 返回：返回操作结果或计算值；失败条件见方法说明。
+- 参数 `text`：输入文本。
+- 参数 `length`：文本长度。
+- 返回：解码结果；失败时为空列表。
 #### `Base64`（类型）
 
 ```cpp

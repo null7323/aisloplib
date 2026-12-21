@@ -25,75 +25,226 @@ namespace ASL::Cryptography
     class Hex final
     {
     public:
-        /// <summary>编码为十六进制字符串</summary>
-        /// <param name="data">其类型与用途由方法签名决定。</param>
-        /// <param name="length">长度（元素个数或字节数）。</param>
-        /// <param name="upperCase">其类型与用途由方法签名决定。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>返回小写双字符表（长度 512，每个字节占两项）。</summary>
+        /// <returns>只读字符表指针。</returns>
+        [[nodiscard]] static const char* LowerPairTable() noexcept
+        {
+            struct Table
+            {
+                char values[512];
+                Table()
+                {
+                    const char* digits = "0123456789abcdef";
+                    for (int i = 0; i < 256; ++i)
+                    {
+                        values[i * 2] = digits[(i >> 4) & 0xF];
+                        values[i * 2 + 1] = digits[i & 0xF];
+                    }
+                }
+            };
+            static const Table table;
+            return table.values;
+        }
+
+        /// <summary>返回大写双字符表（长度 512）。</summary>
+        /// <returns>只读字符表指针。</returns>
+        [[nodiscard]] static const char* UpperPairTable() noexcept
+        {
+            struct Table
+            {
+                char values[512];
+                Table()
+                {
+                    const char* digits = "0123456789ABCDEF";
+                    for (int i = 0; i < 256; ++i)
+                    {
+                        values[i * 2] = digits[(i >> 4) & 0xF];
+                        values[i * 2 + 1] = digits[i & 0xF];
+                    }
+                }
+            };
+            static const Table table;
+            return table.values;
+        }
+
+        /// <summary>返回 256 项半字节反查表（非法字符为 0xFF）。</summary>
+        /// <returns>只读表指针。</returns>
+        [[nodiscard]] static const UInt8* NibbleTable() noexcept
+        {
+            struct Table
+            {
+                UInt8 values[256];
+                Table()
+                {
+                    for (int i = 0; i < 256; ++i) { values[i] = 0xFFu; }
+                    for (int i = 0; i < 10; ++i) { values['0' + i] = static_cast<UInt8>(i); }
+                    for (int i = 0; i < 6; ++i)
+                    {
+                        values['a' + i] = static_cast<UInt8>(10 + i);
+                        values['A' + i] = static_cast<UInt8>(10 + i);
+                    }
+                }
+            };
+            static const Table table;
+            return table.values;
+        }
+
+        /// <summary>查询单个十六进制字符的半字节值。</summary>
+        /// <param name="ch">输入字符。</param>
+        /// <returns>0-15；非法字符返回 -1。</returns>
+        [[nodiscard]] static int Nibble(char ch) noexcept
+        {
+            const UInt8 value = NibbleTable()[static_cast<unsigned char>(ch)];
+            return value == 0xFFu ? -1 : static_cast<int>(value);
+        }
+
+        /// <summary>判断文本是否为严格偶数长度的十六进制串。</summary>
+        /// <param name="text">输入文本。</param>
+        /// <returns>长度偶数且全部字符合法返回 true（空串返回 true）。</returns>
+        [[nodiscard]] static bool IsHex(StringView text) noexcept
+        {
+            if ((text.Length() % 2) != 0) { return false; }
+            const UInt8* table = NibbleTable();
+            for (SizeType i = 0; i < text.Length(); ++i)
+            {
+                if (table[static_cast<unsigned char>(text[i])] == 0xFFu) { return false; }
+            }
+            return true;
+        }
+
+        /// <summary>编码字节缓冲为十六进制字符串。</summary>
+        /// <param name="data">字节指针；length 为 0 时可为空。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="upperCase">是否使用大写字母。</param>
+        /// <returns>十六进制文本；空输入返回空串。</returns>
         [[nodiscard]] static String Encode(const void* data, SizeType length, bool upperCase = false)
         {
-            static const char* lower = "0123456789abcdef";
-            static const char* upper = "0123456789ABCDEF";
-            const char* table = upperCase ? upper : lower;
-
             const Byte* bytes = static_cast<const Byte*>(data);
-            if (length == 0 || bytes == nullptr)
-            {
-                return String();
-            }
-            // 输出长度事先可知：直接写目标缓冲，省掉 List 中转与二次拷贝。
+            if (length == 0 || bytes == nullptr) { return String(); }
+            const char* table = upperCase ? UpperPairTable() : LowerPairTable();
             return String::Build(length * 2, [bytes, length, table](char* destination)
             {
                 SizeType out = 0;
                 for (SizeType i = 0; i < length; ++i)
                 {
-                    destination[out++] = table[(bytes[i] >> 4) & 0x0F];
-                    destination[out++] = table[bytes[i] & 0x0F];
+                    const unsigned char value = static_cast<unsigned char>(bytes[i]);
+                    destination[out++] = table[value * 2];
+                    destination[out++] = table[value * 2 + 1];
                 }
             });
         }
 
-        /// <summary>提供 <c>Encode</c> 相关的功能；具体语义见实现。</summary>
-        /// <param name="data">其类型与用途由方法签名决定。</param>
-        /// <param name="upperCase">其类型与用途由方法签名决定。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>编码字节列表为十六进制字符串。</summary>
+        /// <param name="data">字节列表。</param>
+        /// <param name="upperCase">是否使用大写字母。</param>
+        /// <returns>十六进制文本。</returns>
         [[nodiscard]] static String Encode(const Collections::List<Byte>& data, bool upperCase = false)
         {
             return Encode(data.Data(), data.Count(), upperCase);
         }
 
-        /// <summary>解码；遇到非法字符返回 false</summary>
-        /// <param name="text">输入文本（UTF-8 编码）。</param>
-        /// <param name="length">长度（元素个数或字节数）。</param>
-        /// <param name="output">输出缓冲；成功时被写入结果。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
-        [[nodiscard]] static bool Decode(const char* text, SizeType length, Collections::List<Byte>& output)
+        /// <summary>把字节串追加编码为十六进制文本。</summary>
+        /// <param name="bytes">原始字节视图。</param>
+        /// <param name="output">追加目标。</param>
+        /// <param name="upper">true 使用大写字母，false 使用小写。</param>
+        static void AppendEncode(StringView bytes, String& output, bool upper = false)
         {
-            if ((length % 2) != 0)
+            if (bytes.IsEmpty()) { return; }
+            output.Reserve(output.Length() + bytes.Length() * 2);
+            const char* table = upper ? UpperPairTable() : LowerPairTable();
+            for (SizeType i = 0; i < bytes.Length(); ++i)
             {
-                return false;
+                const unsigned char value = static_cast<unsigned char>(bytes[i]);
+                output.PushBack(table[value * 2]);
+                output.PushBack(table[value * 2 + 1]);
             }
+        }
 
-            output.Clear();
-            output.Reserve(length / 2);
+        /// <summary>把字节串编码为十六进制字符串。</summary>
+        /// <param name="bytes">原始字节视图。</param>
+        /// <param name="upper">是否使用大写字母。</param>
+        /// <returns>十六进制文本；空输入返回空串。</returns>
+        [[nodiscard]] static String Encode(StringView bytes, bool upper = false)
+        {
+            String output;
+            AppendEncode(bytes, output, upper);
+            return output;
+        }
 
-            for (SizeType i = 0; i < length; i += 2)
+        /// <summary>严格解码十六进制文本为字节串。</summary>
+        /// <param name="hex">十六进制文本；allowWhitespace 为 true 时忽略 ASCII 空白。</param>
+        /// <param name="output">追加目标；失败时保持不变。</param>
+        /// <param name="allowWhitespace">是否跳过空格/制表/换行。</param>
+        /// <returns>全部合法且高半字节齐全返回 true。</returns>
+        static bool TryDecode(StringView hex, String& output, bool allowWhitespace = false)
+        {
+            const UInt8* table = NibbleTable();
+            String decoded;
+            SizeType pos = 0;
+            SizeType digits = 0;
+            UInt8 high = 0;
+            while (pos < hex.Length())
             {
-                int high = ValueOf(text[i]);
-                int low = ValueOf(text[i + 1]);
-                if (high < 0 || low < 0)
+                const char ch = hex[pos++];
+                const UInt8 value = table[static_cast<unsigned char>(ch)];
+                if (value == 0xFFu)
                 {
+                    if (allowWhitespace && (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n'))
+                    {
+                        continue;
+                    }
                     return false;
                 }
+                if ((digits & 1u) == 0)
+                {
+                    high = value;
+                }
+                else
+                {
+                    decoded.PushBack(static_cast<char>((high << 4) | value));
+                }
+                ++digits;
+            }
+            if ((digits & 1u) != 0) { return false; }
+            output.Append(StringView(decoded));
+            return true;
+        }
+
+        /// <summary>解码为独立字节串；失败返回空串。</summary>
+        /// <param name="hex">十六进制文本。</param>
+        /// <param name="allowWhitespace">是否忽略 ASCII 空白。</param>
+        /// <returns>解码字节；非法输入返回空串。</returns>
+        [[nodiscard]] static String DecodeOrEmpty(StringView hex,
+                                                  bool allowWhitespace = false)
+        {
+            String output;
+            return TryDecode(hex, output, allowWhitespace) ? output : String();
+        }
+
+        /// <summary>解码十六进制文本为字节列表；奇数长度或非法字符返回 false。</summary>
+        /// <param name="text">输入文本。</param>
+        /// <param name="length">文本长度。</param>
+        /// <param name="output">输出列表（先清空）。</param>
+        /// <returns>全部字符合法返回 true。</returns>
+        [[nodiscard]] static bool Decode(const char* text, SizeType length, Collections::List<Byte>& output)
+        {
+            if ((length % 2) != 0) { return false; }
+            output.Clear();
+            output.Reserve(length / 2);
+            for (SizeType i = 0; i < length; i += 2)
+            {
+                const int high = ValueOf(text[i]);
+                const int low = ValueOf(text[i + 1]);
+                if (high < 0 || low < 0) { return false; }
                 output.PushBack(static_cast<Byte>((high << 4) | low));
             }
             return true;
         }
 
-        /// <summary>提供 <c>Decode</c> 相关的功能；具体语义见实现。</summary>
-        /// <param name="text">输入文本（UTF-8 编码）。</param>
-        /// <param name="length">长度（元素个数或字节数）。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>解码十六进制文本为字节列表。</summary>
+        /// <param name="text">输入文本。</param>
+        /// <param name="length">文本长度。</param>
+        /// <returns>解码结果；失败时为空列表。</returns>
         [[nodiscard]] static Collections::List<Byte> Decode(const char* text, SizeType length)
         {
             Collections::List<Byte> result;
@@ -102,24 +253,12 @@ namespace ASL::Cryptography
         }
 
     private:
-        /// <summary>提供 <c>ValueOf</c> 相关的功能；具体语义见实现。</summary>
-        /// <param name="c">其类型与用途由方法签名决定。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>字符对应的半字节值；非法返回 -1。</summary>
+        /// <param name="c">输入字符。</param>
+        /// <returns>0-15 或 -1。</returns>
         [[nodiscard]] static int ValueOf(char c)
         {
-            if (c >= '0' && c <= '9')
-            {
-                return c - '0';
-            }
-            if (c >= 'a' && c <= 'f')
-            {
-                return c - 'a' + 10;
-            }
-            if (c >= 'A' && c <= 'F')
-            {
-                return c - 'A' + 10;
-            }
-            return -1;
+            return Nibble(c);
         }
     };
 

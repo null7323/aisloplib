@@ -1,6 +1,6 @@
 {
- "headers": 1830,
- "symbols": 47503,
+ "headers": 1843,
+ "symbols": 47576,
  "items": [
   {
    "t": "AgentClient",
@@ -4431,6 +4431,76 @@
    "m": "Algorithms",
    "h": "Algorithms/method/BinarySearchFast_Rank~a3ba63fdf3.html",
    "d": "统计严格小于目标值的元素个数（在有序数组中等价于下界）。"
+  },
+  {
+   "t": "BitReverseFast",
+   "n": "BitReverseFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/BitReverseFast~260b65243a.html",
+   "d": "位序翻转工具。"
+  },
+  {
+   "t": "BitReverseFast::BitReverseFast",
+   "n": "BitReverseFast",
+   "s": "BitReverseFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitReverseFast_BitReverseFast~d814b2e0f0.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BitReverseFast::Reverse8",
+   "n": "Reverse8",
+   "s": "BitReverseFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitReverseFast_Reverse8~89eccac1d1.html",
+   "d": "翻转 8 位整数的位顺序。"
+  },
+  {
+   "t": "BitReverseFast::Reverse16",
+   "n": "Reverse16",
+   "s": "BitReverseFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitReverseFast_Reverse16~e09c56594f.html",
+   "d": "翻转 16 位整数的位顺序。"
+  },
+  {
+   "t": "BitReverseFast::Reverse32",
+   "n": "Reverse32",
+   "s": "BitReverseFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitReverseFast_Reverse32~a1b00a6f58.html",
+   "d": "翻转 32 位整数的位顺序。"
+  },
+  {
+   "t": "BitReverseFast::Reverse64",
+   "n": "Reverse64",
+   "s": "BitReverseFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitReverseFast_Reverse64~1c966be5e2.html",
+   "d": "翻转 64 位整数的位顺序。"
+  },
+  {
+   "t": "BitReverseFast::ReverseBitsInPlace",
+   "n": "ReverseBitsInPlace",
+   "s": "BitReverseFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitReverseFast_ReverseBitsInPlace~738830887f.html",
+   "d": "原地反转字节序列的整个位序（字节倒序且每字节位翻转）。"
   },
   {
    "t": "BitonicSearchFast",
@@ -10643,6 +10713,56 @@
    "d": "OR 卷积：c[k] = Σ_{i|j=k} a[i]·b[j]。"
   },
   {
+   "t": "PrefixFunctionFast",
+   "n": "PrefixFunctionFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/PrefixFunctionFast~a541a6e685.html",
+   "d": "KMP 前缀函数计算与线性模式匹配。"
+  },
+  {
+   "t": "PrefixFunctionFast::PrefixFunctionFast",
+   "n": "PrefixFunctionFast",
+   "s": "PrefixFunctionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixFunctionFast_PrefixFunctionFast~53ad733e81.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PrefixFunctionFast::Compute",
+   "n": "Compute",
+   "s": "PrefixFunctionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixFunctionFast_Compute~7716a780b4.html",
+   "d": "计算字节串的前缀函数（最长相等真前后缀长度）。"
+  },
+  {
+   "t": "PrefixFunctionFast::FindAll",
+   "n": "FindAll",
+   "s": "PrefixFunctionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixFunctionFast_FindAll~fc2755f583.html",
+   "d": "查找模式在文本中的全部起始位置（允许重叠）。"
+  },
+  {
+   "t": "PrefixFunctionFast::LongestBorder",
+   "n": "LongestBorder",
+   "s": "PrefixFunctionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixFunctionFast_LongestBorder~10fbba5687.html",
+   "d": "返回串的最长相等真前后缀长度。"
+  },
+  {
    "t": "PrefixSumFast",
    "n": "PrefixSumFast",
    "s": "",
@@ -16021,6 +16141,46 @@
    "m": "Algorithms",
    "h": "Algorithms/method/ZAlgorithm_ShortestPeriod~123947c602.html",
    "d": "求最短周期长度。"
+  },
+  {
+   "t": "ZFunctionFast",
+   "n": "ZFunctionFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/ZFunctionFast~9c642c3a99.html",
+   "d": "Z 函数计算与基于 Z 盒的线性模式搜索。"
+  },
+  {
+   "t": "ZFunctionFast::ZFunctionFast",
+   "n": "ZFunctionFast",
+   "s": "ZFunctionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ZFunctionFast_ZFunctionFast~692e87defa.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ZFunctionFast::ZArray",
+   "n": "ZArray",
+   "s": "ZFunctionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ZFunctionFast_ZArray~530019bcc1.html",
+   "d": "计算字节串的 Z 数组。"
+  },
+  {
+   "t": "ZFunctionFast::Search",
+   "n": "Search",
+   "s": "ZFunctionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ZFunctionFast_Search~c1684b5e27.html",
+   "d": "线性时间查找模式在文本中的全部起始位置。"
   },
   {
    "t": "ArraySweepClassics",
@@ -36341,6 +36501,66 @@
    "m": "CodeDom",
    "h": "CodeDom/method/JsonSchemaEmitter_MapType~19f9a6415c.html",
    "d": "把常用类型名映射为 JSON Schema type 值。"
+  },
+  {
+   "t": "KeywordFast",
+   "n": "KeywordFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/KeywordFast~121a3c8154.html",
+   "d": "C 与 C++ 关键字识别工具。"
+  },
+  {
+   "t": "KeywordFast::KeywordFast",
+   "n": "KeywordFast",
+   "s": "KeywordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/KeywordFast_KeywordFast~2fa2b154ef.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "KeywordFast::IsCKeyword",
+   "n": "IsCKeyword",
+   "s": "KeywordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/KeywordFast_IsCKeyword~5ec41cef31.html",
+   "d": "判断是否为 C11 关键字。"
+  },
+  {
+   "t": "KeywordFast::IsCPlusPlusKeyword",
+   "n": "IsCPlusPlusKeyword",
+   "s": "KeywordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/KeywordFast_IsCPlusPlusKeyword~1ab8ef26c8.html",
+   "d": "判断是否为 C++20 关键字（含替代记号）。"
+  },
+  {
+   "t": "KeywordFast::IsReserved",
+   "n": "IsReserved",
+   "s": "KeywordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/KeywordFast_IsReserved~66d1d46b5e.html",
+   "d": "按语言判断是否为保留字。"
+  },
+  {
+   "t": "KeywordFast::IsIdentifier",
+   "n": "IsIdentifier",
+   "s": "KeywordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/KeywordFast_IsIdentifier~74b215d5d2.html",
+   "d": "判断是否为合法 C/C++ 标识符（关键字不另行排除）。"
   },
   {
    "t": "TokenKind",
@@ -91993,14 +92213,54 @@
    "d": "类型 `Hex`：职责与用法见下列公开成员。"
   },
   {
-   "t": "Hex::Encode",
-   "n": "Encode",
+   "t": "Hex::LowerPairTable",
+   "n": "LowerPairTable",
    "s": "Hex",
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Hex_Encode~9be39fdecd.html",
-   "d": "编码为十六进制字符串"
+   "h": "Cryptography/method/Hex_LowerPairTable~db61bf7cb9.html",
+   "d": "返回小写双字符表（长度 512，每个字节占两项）。"
+  },
+  {
+   "t": "Hex::UpperPairTable",
+   "n": "UpperPairTable",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_UpperPairTable~b4c8c67358.html",
+   "d": "返回大写双字符表（长度 512）。"
+  },
+  {
+   "t": "Hex::NibbleTable",
+   "n": "NibbleTable",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_NibbleTable~7c1aaf5cba.html",
+   "d": "返回 256 项半字节反查表（非法字符为 0xFF）。"
+  },
+  {
+   "t": "Hex::Nibble",
+   "n": "Nibble",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_Nibble~fe5dd9676a.html",
+   "d": "查询单个十六进制字符的半字节值。"
+  },
+  {
+   "t": "Hex::IsHex",
+   "n": "IsHex",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_IsHex~45afc584b4.html",
+   "d": "判断文本是否为严格偶数长度的十六进制串。"
   },
   {
    "t": "Hex::Encode",
@@ -92009,8 +92269,58 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Hex_Encode~5729182f2d.html",
-   "d": "提供 `Encode` 相关的功能；具体语义见实现。"
+   "h": "Cryptography/method/Hex_Encode~572ff8d285.html",
+   "d": "编码字节缓冲为十六进制字符串。"
+  },
+  {
+   "t": "Hex::Encode",
+   "n": "Encode",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_Encode~f1cd210214.html",
+   "d": "编码字节列表为十六进制字符串。"
+  },
+  {
+   "t": "Hex::AppendEncode",
+   "n": "AppendEncode",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_AppendEncode~6d438b868f.html",
+   "d": "把字节串追加编码为十六进制文本。"
+  },
+  {
+   "t": "Hex::Encode",
+   "n": "Encode",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_Encode~cf78aa1f0a.html",
+   "d": "把字节串编码为十六进制字符串。"
+  },
+  {
+   "t": "Hex::TryDecode",
+   "n": "TryDecode",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_TryDecode~90e5b68579.html",
+   "d": "严格解码十六进制文本为字节串。"
+  },
+  {
+   "t": "Hex::DecodeOrEmpty",
+   "n": "DecodeOrEmpty",
+   "s": "Hex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Hex_DecodeOrEmpty~06efb6542e.html",
+   "d": "解码为独立字节串；失败返回空串。"
   },
   {
    "t": "Hex::Decode",
@@ -92019,8 +92329,8 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Hex_Decode~192a9de9bb.html",
-   "d": "解码；遇到非法字符返回 false"
+   "h": "Cryptography/method/Hex_Decode~759364138d.html",
+   "d": "解码十六进制文本为字节列表；奇数长度或非法字符返回 false。"
   },
   {
    "t": "Hex::Decode",
@@ -92029,8 +92339,8 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Hex_Decode~bb9a41c7b0.html",
-   "d": "提供 `Decode` 相关的功能；具体语义见实现。"
+   "h": "Cryptography/method/Hex_Decode~71ab13cc3e.html",
+   "d": "解码十六进制文本为字节列表。"
   },
   {
    "t": "Base64",
@@ -92039,7 +92349,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Cryptography",
-   "h": "Cryptography/type/Base64~24309f8295.html",
+   "h": "Cryptography/type/Base64~d21c5f78e9.html",
    "d": "类型 `Base64`：职责与用法见下列公开成员。"
   },
   {
@@ -92049,7 +92359,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Encode~52eede2d87.html",
+   "h": "Cryptography/method/Base64_Encode~25abe612f1.html",
    "d": "编码为 Base64 文本；urlSafe 使用 -_ 字母表并省略填充。"
   },
   {
@@ -92059,7 +92369,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Encode~be9a5a0056.html",
+   "h": "Cryptography/method/Base64_Encode~5174479e1a.html",
    "d": "编码字节列表为 Base64 文本。"
   },
   {
@@ -92069,7 +92379,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Decode~1c6951ebd2.html",
+   "h": "Cryptography/method/Base64_Decode~d4077b923a.html",
    "d": "解码 Base64 文本（同时接受标准与 URL 安全字母表）。"
   },
   {
@@ -92079,7 +92389,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Decode~5f93cffbf1.html",
+   "h": "Cryptography/method/Base64_Decode~8f366270f2.html",
    "d": "解码 Base64 文本并返回字节列表。"
   },
   {
@@ -92089,7 +92399,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Decode~0da227876d.html",
+   "h": "Cryptography/method/Base64_Decode~42b01e61dd.html",
    "d": "解码 Base64 文本视图（同时接受两种字母表）。"
   },
   {
@@ -92099,7 +92409,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_Decode~82b8c1f8b6.html",
+   "h": "Cryptography/method/Base64_Decode~e1dd1e91cd.html",
    "d": "解码 Base64 文本视图并返回字节列表。"
   },
   {
@@ -92109,7 +92419,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_StandardAlphabet~2dc636fdec.html",
+   "h": "Cryptography/method/Base64_StandardAlphabet~94647a8386.html",
    "d": "标准 Base64 字母表。"
   },
   {
@@ -92119,7 +92429,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_UrlAlphabet~ed244e1513.html",
+   "h": "Cryptography/method/Base64_UrlAlphabet~5dbdbaf33a.html",
    "d": "URL 安全 Base64 字母表。"
   },
   {
@@ -92129,7 +92439,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base64_DecodeTable~039505aa6f.html",
+   "h": "Cryptography/method/Base64_DecodeTable~0ca02d56ec.html",
    "d": "解码查表（0-63 为有效值，0xFF 为非法）。"
   },
   {
@@ -92139,7 +92449,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Cryptography",
-   "h": "Cryptography/type/Base32~5df3db73ab.html",
+   "h": "Cryptography/type/Base32~f2601a9d37.html",
    "d": "类型 `Base32`：职责与用法见下列公开成员。"
   },
   {
@@ -92149,7 +92459,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base32_Encode~f2bf54d592.html",
+   "h": "Cryptography/method/Base32_Encode~4adc400784.html",
    "d": "提供 `Encode` 相关的功能；具体语义见实现。"
   },
   {
@@ -92159,7 +92469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Cryptography",
-   "h": "Cryptography/method/Base32_Decode~4396397d57.html",
+   "h": "Cryptography/method/Base32_Decode~d14e4f1363.html",
    "d": "提供 `Decode` 相关的功能；具体语义见实现。"
   },
   {
@@ -102043,6 +102353,46 @@
    "d": "格式化有符号整数为分组字符串。"
   },
   {
+   "t": "FixedWidthFast",
+   "n": "FixedWidthFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/FixedWidthFast~151786005c.html",
+   "d": "定宽文本记录的字段切分与格式化。"
+  },
+  {
+   "t": "FixedWidthFast::FixedWidthFast",
+   "n": "FixedWidthFast",
+   "s": "FixedWidthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/FixedWidthFast_FixedWidthFast~ad4deea77e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FixedWidthFast::Parse",
+   "n": "Parse",
+   "s": "FixedWidthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/FixedWidthFast_Parse~9ee5fce6f1.html",
+   "d": "按列宽切分一行定宽文本。"
+  },
+  {
+   "t": "FixedWidthFast::Format",
+   "n": "Format",
+   "s": "FixedWidthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/FixedWidthFast_Format~caca5b92bd.html",
+   "d": "按列宽格式化字段数组，不足补 pad，超出截断。"
+  },
+  {
    "t": "PropertyGraph",
    "n": "PropertyGraph",
    "s": "",
@@ -102791,6 +103141,116 @@
    "m": "Data",
    "h": "Data/method/ScaledDecimalFast_Rescale~cafbf67f69.html",
    "d": "把定点值从一种小数位缩放到另一种小数位。"
+  },
+  {
+   "t": "SliceSpec",
+   "n": "SliceSpec",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/SliceSpec~84cf46a2f9.html",
+   "d": "切片说明（step 仅支持正数）。"
+  },
+  {
+   "t": "SliceSpec::HasStart",
+   "n": "HasStart",
+   "s": "SliceSpec",
+   "k": "field",
+   "kl": "字段",
+   "m": "Data",
+   "h": "Data/field/SliceSpec_HasStart~a270e52759.html",
+   "d": "是否显式给出起点。"
+  },
+  {
+   "t": "SliceSpec::HasStop",
+   "n": "HasStop",
+   "s": "SliceSpec",
+   "k": "field",
+   "kl": "字段",
+   "m": "Data",
+   "h": "Data/field/SliceSpec_HasStop~edf6393064.html",
+   "d": "是否显式给出终点。"
+  },
+  {
+   "t": "SliceSpec::HasStep",
+   "n": "HasStep",
+   "s": "SliceSpec",
+   "k": "field",
+   "kl": "字段",
+   "m": "Data",
+   "h": "Data/field/SliceSpec_HasStep~6d693f32e7.html",
+   "d": "是否显式给出步长。"
+  },
+  {
+   "t": "SliceSpec::Start",
+   "n": "Start",
+   "s": "SliceSpec",
+   "k": "field",
+   "kl": "字段",
+   "m": "Data",
+   "h": "Data/field/SliceSpec_Start~d6f032927c.html",
+   "d": "起点原始值（负数从末尾计）。"
+  },
+  {
+   "t": "SliceSpec::Stop",
+   "n": "Stop",
+   "s": "SliceSpec",
+   "k": "field",
+   "kl": "字段",
+   "m": "Data",
+   "h": "Data/field/SliceSpec_Stop~d23f5d6efb.html",
+   "d": "终点原始值（负数从末尾计）。"
+  },
+  {
+   "t": "SliceSpec::Step",
+   "n": "Step",
+   "s": "SliceSpec",
+   "k": "field",
+   "kl": "字段",
+   "m": "Data",
+   "h": "Data/field/SliceSpec_Step~f2fa0575d9.html",
+   "d": "步长（正数，默认 1）。"
+  },
+  {
+   "t": "SliceSpecFast",
+   "n": "SliceSpecFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/SliceSpecFast~00e07ca895.html",
+   "d": "切片表达式解析与区间计算。"
+  },
+  {
+   "t": "SliceSpecFast::SliceSpecFast",
+   "n": "SliceSpecFast",
+   "s": "SliceSpecFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/SliceSpecFast_SliceSpecFast~b11d530174.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SliceSpecFast::Parse",
+   "n": "Parse",
+   "s": "SliceSpecFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/SliceSpecFast_Parse~e6e1bd4f05.html",
+   "d": "解析 start:stop[:step] 形式的切片说明。"
+  },
+  {
+   "t": "SliceSpecFast::Resolve",
+   "n": "Resolve",
+   "s": "SliceSpecFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/SliceSpecFast_Resolve~48942e00ea.html",
+   "d": "把切片说明归一化为 [begin, end) 区间、步长与元素个数。"
   },
   {
    "t": "SqlStatementKind",
@@ -266293,6 +266753,46 @@
    "d": "释放锁并关闭文件（幂等）。"
   },
   {
+   "t": "FileNameSanitizeFast",
+   "n": "FileNameSanitizeFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/FileNameSanitizeFast~2df59caad4.html",
+   "d": "跨平台文件名净化工具（不作文件系统存在性检查）。"
+  },
+  {
+   "t": "FileNameSanitizeFast::FileNameSanitizeFast",
+   "n": "FileNameSanitizeFast",
+   "s": "FileNameSanitizeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileNameSanitizeFast_FileNameSanitizeFast~682178f43d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FileNameSanitizeFast::Sanitize",
+   "n": "Sanitize",
+   "s": "FileNameSanitizeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileNameSanitizeFast_Sanitize~89cb7c6454.html",
+   "d": "净化文件名或单段路径。"
+  },
+  {
+   "t": "FileNameSanitizeFast::IsReserved",
+   "n": "IsReserved",
+   "s": "FileNameSanitizeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileNameSanitizeFast_IsReserved~65d9af84b6.html",
+   "d": "判断名称是否为 Windows 保留设备名（大小写不敏感，忽略扩展名）。"
+  },
+  {
    "t": "GetLastSystemError",
    "n": "GetLastSystemError",
    "s": "",
@@ -333043,6 +333543,56 @@
    "d": "解码 URL 安全无填充 Base64。"
   },
   {
+   "t": "BasicAuthFast",
+   "n": "BasicAuthFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/BasicAuthFast~0b723e0ec3.html",
+   "d": "HTTP Basic 认证凭据编解码工具。"
+  },
+  {
+   "t": "BasicAuthFast::BasicAuthFast",
+   "n": "BasicAuthFast",
+   "s": "BasicAuthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/BasicAuthFast_BasicAuthFast~d6c0cebef5.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BasicAuthFast::Generate",
+   "n": "Generate",
+   "s": "BasicAuthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/BasicAuthFast_Generate~3dd3bad832.html",
+   "d": "生成 Authorization 头的 Basic 凭据值。"
+  },
+  {
+   "t": "BasicAuthFast::Parse",
+   "n": "Parse",
+   "s": "BasicAuthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/BasicAuthFast_Parse~3b7ed3d6a0.html",
+   "d": "解析 Authorization 头的 Basic 凭据值。"
+  },
+  {
+   "t": "BasicAuthFast::IsBasicScheme",
+   "n": "IsBasicScheme",
+   "s": "BasicAuthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/BasicAuthFast_IsBasicScheme~b505048cda.html",
+   "d": "判断头部是否以 Basic 方案开头（大小写不敏感）。"
+  },
+  {
    "t": "ChunkedFrameFast",
    "n": "ChunkedFrameFast",
    "s": "",
@@ -336141,6 +336691,46 @@
    "m": "Net",
    "h": "Net/method/MacAddress_IsUnicast~33da130445.html",
    "d": "判断是否为单播（individual）地址：既非组播也非广播。"
+  },
+  {
+   "t": "MediaTypeFast",
+   "n": "MediaTypeFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/MediaTypeFast~4de4cced65.html",
+   "d": "媒体类型（type/subtype; name=value）解析工具。"
+  },
+  {
+   "t": "MediaTypeFast::MediaTypeFast",
+   "n": "MediaTypeFast",
+   "s": "MediaTypeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/MediaTypeFast_MediaTypeFast~a880078136.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MediaTypeFast::Parse",
+   "n": "Parse",
+   "s": "MediaTypeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/MediaTypeFast_Parse~245044708a.html",
+   "d": "解析媒体类型主类型与子类型（小写归一）。"
+  },
+  {
+   "t": "MediaTypeFast::Parameter",
+   "n": "Parameter",
+   "s": "MediaTypeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/MediaTypeFast_Parameter~f1fef4c719.html",
+   "d": "提取指定参数值（参数名大小写不敏感，引用值反转义）。"
   },
   {
    "t": "MemcachedStatus",
@@ -343511,6 +344101,46 @@
    "m": "Net",
    "h": "Net/method/UrlCodecFast_DecodeOrEmpty~bb05273766.html",
    "d": "解码百分号编码文本；失败返回空串。"
+  },
+  {
+   "t": "UrlPathJoinFast",
+   "n": "UrlPathJoinFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/UrlPathJoinFast~c54ebe8b25.html",
+   "d": "URL 路径拼接与点段（. / ..）消除。"
+  },
+  {
+   "t": "UrlPathJoinFast::UrlPathJoinFast",
+   "n": "UrlPathJoinFast",
+   "s": "UrlPathJoinFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlPathJoinFast_UrlPathJoinFast~dece766d65.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UrlPathJoinFast::RemoveDotSegments",
+   "n": "RemoveDotSegments",
+   "s": "UrlPathJoinFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlPathJoinFast_RemoveDotSegments~eabd8b7c20.html",
+   "d": "消除路径中的 \".\" 与 \"..\" 段并规范斜杠。"
+  },
+  {
+   "t": "UrlPathJoinFast::Resolve",
+   "n": "Resolve",
+   "s": "UrlPathJoinFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlPathJoinFast_Resolve~f2abfd203a.html",
+   "d": "按相对引用解析路径（忽略引用的查询串与片段）。"
   },
   {
    "t": "WebUtility",
@@ -393383,6 +394013,56 @@
    "d": "严格 Hex 解码的 Try 版本（失败时 output 清空）。"
   },
   {
+   "t": "DottedVersionFast",
+   "n": "DottedVersionFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/DottedVersionFast~9b445f60a3.html",
+   "d": "点分数字版本（如 1.2.10）的解析与比较。"
+  },
+  {
+   "t": "DottedVersionFast::DottedVersionFast",
+   "n": "DottedVersionFast",
+   "s": "DottedVersionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/DottedVersionFast_DottedVersionFast~8f1d578243.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DottedVersionFast::Parse",
+   "n": "Parse",
+   "s": "DottedVersionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/DottedVersionFast_Parse~82d889bd89.html",
+   "d": "解析为无符号整数段列表。"
+  },
+  {
+   "t": "DottedVersionFast::TryCompare",
+   "n": "TryCompare",
+   "s": "DottedVersionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/DottedVersionFast_TryCompare~5d56728604.html",
+   "d": "解析并比较两个版本号。"
+  },
+  {
+   "t": "DottedVersionFast::Compare",
+   "n": "Compare",
+   "s": "DottedVersionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/DottedVersionFast_Compare~dcbd371806.html",
+   "d": "比较两个版本号（任一非法时返回 0）。"
+  },
+  {
    "t": "FromWide",
    "n": "FromWide",
    "s": "",
@@ -416233,13 +416913,53 @@
    "d": "按 JSON 语法解析 `String`，语义同 C 字符串重载。"
   },
   {
+   "t": "JsonValue::EscapeWidthTable",
+   "n": "EscapeWidthTable",
+   "s": "JsonValue",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonValue_EscapeWidthTable~1e83aa8a84.html",
+   "d": "返回 256 项转义长度表（不含首尾引号）。"
+  },
+  {
+   "t": "JsonValue::EscapedLength",
+   "n": "EscapedLength",
+   "s": "JsonValue",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonValue_EscapedLength~6e50529dc3.html",
+   "d": "计算 JSON 字符串转义后所需字节数。"
+  },
+  {
+   "t": "JsonValue::AppendEscaped",
+   "n": "AppendEscaped",
+   "s": "JsonValue",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonValue_AppendEscaped~ece61e94f2.html",
+   "d": "把 JSON 转义结果追加到已有 String，一次预留精确容量。"
+  },
+  {
+   "t": "JsonValue::Escape",
+   "n": "Escape",
+   "s": "JsonValue",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonValue_Escape~98b1c46f1e.html",
+   "d": "转义为独立 JSON 字符串。"
+  },
+  {
    "t": "JsonParser",
    "n": "JsonParser",
    "s": "",
    "k": "type",
    "kl": "类型",
    "m": "Serialization",
-   "h": "Serialization/type/JsonParser~7088e047c0.html",
+   "h": "Serialization/type/JsonParser~6b1ca3c67c.html",
    "d": "类型 `JsonParser`：职责与用法见下列公开成员。"
   },
   {
@@ -416249,7 +416969,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Serialization",
-   "h": "Serialization/method/JsonParser_JsonParser~76119a04a3.html",
+   "h": "Serialization/method/JsonParser_JsonParser~0c7082fd72.html",
    "d": "用待解析文本构造解析器。"
   },
   {
@@ -416259,7 +416979,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Serialization",
-   "h": "Serialization/method/JsonParser_Run~74f413909c.html",
+   "h": "Serialization/method/JsonParser_Run~62cd76aca8.html",
    "d": "执行解析，要求整个文本恰为一个 JSON 值且不含尾随字符。"
   },
   {
@@ -416269,7 +416989,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Serialization",
-   "h": "Serialization/method/JsonParser_Error~8b2aff0d0f.html",
+   "h": "Serialization/method/JsonParser_Error~e2db760763.html",
    "d": "返回首个错误的描述（含字符偏移量）。"
   },
   {
@@ -416279,7 +416999,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Serialization",
-   "h": "Serialization/method/TryParse~017f0cd6b4.html",
+   "h": "Serialization/method/TryParse~a876355e7e.html",
    "d": "函数 `TryParse`：按参数完成对应操作。"
   },
   {
@@ -416289,7 +417009,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Serialization",
-   "h": "Serialization/method/TryParse~6cd62e2955.html",
+   "h": "Serialization/method/TryParse~984b32bbc0.html",
    "d": "函数 `TryParse`：按参数完成对应操作。"
   },
   {
@@ -418641,66 +419361,6 @@
    "m": "Serialization",
    "h": "Serialization/method/ToJsonText~080ec5c6af.html",
    "d": "结构体 -> JSON 文本"
-  },
-  {
-   "t": "JsonStringFast",
-   "n": "JsonStringFast",
-   "s": "",
-   "k": "type",
-   "kl": "类型",
-   "m": "Serialization",
-   "h": "Serialization/type/JsonStringFast~34ad34ce8b.html",
-   "d": "JSON 字符串转义快速路径。"
-  },
-  {
-   "t": "JsonStringFast::JsonStringFast",
-   "n": "JsonStringFast",
-   "s": "JsonStringFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Serialization",
-   "h": "Serialization/method/JsonStringFast_JsonStringFast~bb7cf795ef.html",
-   "d": "静态类，禁止实例化。"
-  },
-  {
-   "t": "JsonStringFast::EscapeWidthTable",
-   "n": "EscapeWidthTable",
-   "s": "JsonStringFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Serialization",
-   "h": "Serialization/method/JsonStringFast_EscapeWidthTable~9cacd8fe70.html",
-   "d": "返回 256 项转义长度表（不含首尾引号）。"
-  },
-  {
-   "t": "JsonStringFast::EscapedLength",
-   "n": "EscapedLength",
-   "s": "JsonStringFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Serialization",
-   "h": "Serialization/method/JsonStringFast_EscapedLength~ca339a6866.html",
-   "d": "计算转义后所需字节数。"
-  },
-  {
-   "t": "JsonStringFast::AppendEscaped",
-   "n": "AppendEscaped",
-   "s": "JsonStringFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Serialization",
-   "h": "Serialization/method/JsonStringFast_AppendEscaped~112809f76b.html",
-   "d": "把转义结果追加到已有 String，一次预留精确容量。"
-  },
-  {
-   "t": "JsonStringFast::Escape",
-   "n": "Escape",
-   "s": "JsonStringFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Serialization",
-   "h": "Serialization/method/JsonStringFast_Escape~c8142bd84c.html",
-   "d": "转义为独立 JSON 字符串。"
   },
   {
    "t": "JsonValidateFast",
@@ -432043,6 +432703,36 @@
    "d": "统计指定字节出现次数。"
   },
   {
+   "t": "CharsetNameFast",
+   "n": "CharsetNameFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/CharsetNameFast~21fec08f3c.html",
+   "d": "字符集别名规范化工具。"
+  },
+  {
+   "t": "CharsetNameFast::CharsetNameFast",
+   "n": "CharsetNameFast",
+   "s": "CharsetNameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CharsetNameFast_CharsetNameFast~3595cc580a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CharsetNameFast::Canonical",
+   "n": "Canonical",
+   "s": "CharsetNameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CharsetNameFast_Canonical~2ea9bf3013.html",
+   "d": "把字符集别名规范化为标准小写名称。"
+  },
+  {
    "t": "Diff",
    "n": "Diff",
    "s": "",
@@ -433953,116 +434643,6 @@
    "d": "按字素簇反转文本（不拆散组合符号与 Emoji 序列）。"
   },
   {
-   "t": "HexFast",
-   "n": "HexFast",
-   "s": "",
-   "k": "type",
-   "kl": "类型",
-   "m": "Text",
-   "h": "Text/type/HexFast~545e407c59.html",
-   "d": "十六进制文本与字节串互转快速路径。"
-  },
-  {
-   "t": "HexFast::HexFast",
-   "n": "HexFast",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_HexFast~c3616d733a.html",
-   "d": "静态类，禁止实例化。"
-  },
-  {
-   "t": "HexFast::LowerPairTable",
-   "n": "LowerPairTable",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_LowerPairTable~a050e8284d.html",
-   "d": "返回小写双字符表（长度 512，每个字节占两项）。"
-  },
-  {
-   "t": "HexFast::UpperPairTable",
-   "n": "UpperPairTable",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_UpperPairTable~b1d7aab343.html",
-   "d": "返回大写双字符表（长度 512）。"
-  },
-  {
-   "t": "HexFast::NibbleTable",
-   "n": "NibbleTable",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_NibbleTable~d100f40265.html",
-   "d": "返回 256 项半字节值表（非十六进制字符为 0xFF）。"
-  },
-  {
-   "t": "HexFast::Nibble",
-   "n": "Nibble",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_Nibble~1384b91895.html",
-   "d": "换算单个十六进制字符的半字节值。"
-  },
-  {
-   "t": "HexFast::IsHex",
-   "n": "IsHex",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_IsHex~6f95683369.html",
-   "d": "判断文本是否为严格偶数长度的十六进制串。"
-  },
-  {
-   "t": "HexFast::AppendEncode",
-   "n": "AppendEncode",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_AppendEncode~d7ad5224a1.html",
-   "d": "把字节串追加编码为十六进制文本。"
-  },
-  {
-   "t": "HexFast::Encode",
-   "n": "Encode",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_Encode~5fc4ce5eff.html",
-   "d": "编码为独立十六进制字符串。"
-  },
-  {
-   "t": "HexFast::TryDecode",
-   "n": "TryDecode",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_TryDecode~fd2581aec2.html",
-   "d": "严格解码十六进制文本为字节串。"
-  },
-  {
-   "t": "HexFast::DecodeOrEmpty",
-   "n": "DecodeOrEmpty",
-   "s": "HexFast",
-   "k": "method",
-   "kl": "方法",
-   "m": "Text",
-   "h": "Text/method/HexFast_DecodeOrEmpty~31e83b7926.html",
-   "d": "解码为独立字节串；失败返回空串。"
-  },
-  {
    "t": "HtmlEntityOptions",
    "n": "HtmlEntityOptions",
    "s": "",
@@ -434131,6 +434711,46 @@
    "m": "Text",
    "h": "Text/method/HtmlEntityDecoder_DecodeLenient~f8f2cee268.html",
    "d": "宽容解码，永不失败。"
+  },
+  {
+   "t": "HtmlTagStripFast",
+   "n": "HtmlTagStripFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/HtmlTagStripFast~04faca7c24.html",
+   "d": "HTML 标签剥离工具（不做实体解码）。"
+  },
+  {
+   "t": "HtmlTagStripFast::HtmlTagStripFast",
+   "n": "HtmlTagStripFast",
+   "s": "HtmlTagStripFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/HtmlTagStripFast_HtmlTagStripFast~465e25f934.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HtmlTagStripFast::Strip",
+   "n": "Strip",
+   "s": "HtmlTagStripFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/HtmlTagStripFast_Strip~e320ccf1d4.html",
+   "d": "移除标签与注释，仅保留文本节点。"
+  },
+  {
+   "t": "HtmlTagStripFast::CountTags",
+   "n": "CountTags",
+   "s": "HtmlTagStripFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/HtmlTagStripFast_CountTags~4a1f18f4ae.html",
+   "d": "统计非注释标签的起始个数。"
   },
   {
    "t": "JoinFast",
@@ -437543,6 +438163,56 @@
    "d": "对整段文本应用脱敏，返回新字符串，不修改入参。"
   },
   {
+   "t": "ShellQuoteFast",
+   "n": "ShellQuoteFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/ShellQuoteFast~9a0a74513f.html",
+   "d": "POSIX shell 参数引用工具。"
+  },
+  {
+   "t": "ShellQuoteFast::ShellQuoteFast",
+   "n": "ShellQuoteFast",
+   "s": "ShellQuoteFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ShellQuoteFast_ShellQuoteFast~ea04cecd0d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ShellQuoteFast::NeedsQuote",
+   "n": "NeedsQuote",
+   "s": "ShellQuoteFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ShellQuoteFast_NeedsQuote~59c3faecbc.html",
+   "d": "判断文本是否需要引用。"
+  },
+  {
+   "t": "ShellQuoteFast::Quote",
+   "n": "Quote",
+   "s": "ShellQuoteFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ShellQuoteFast_Quote~ebe6256173.html",
+   "d": "把文本引用为单个 shell 参数。"
+  },
+  {
+   "t": "ShellQuoteFast::QuoteAll",
+   "n": "QuoteAll",
+   "s": "ShellQuoteFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ShellQuoteFast_QuoteAll~6823a81145.html",
+   "d": "把参数数组引用为以空格分隔的命令行片段。"
+  },
+  {
    "t": "SlugifyOptions",
    "n": "SlugifyOptions",
    "s": "",
@@ -437721,6 +438391,66 @@
    "m": "Text",
    "h": "Text/method/SplitAnyFast_Collect~cc1f9e1c17.html",
    "d": "收集全部片段视图。"
+  },
+  {
+   "t": "SqueezeSpacesFast",
+   "n": "SqueezeSpacesFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/SqueezeSpacesFast~74f743ab47.html",
+   "d": "ASCII 空白折叠、词数统计与空文本判断。"
+  },
+  {
+   "t": "SqueezeSpacesFast::SqueezeSpacesFast",
+   "n": "SqueezeSpacesFast",
+   "s": "SqueezeSpacesFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SqueezeSpacesFast_SqueezeSpacesFast~ba1d9380fd.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SqueezeSpacesFast::IsSpace",
+   "n": "IsSpace",
+   "s": "SqueezeSpacesFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SqueezeSpacesFast_IsSpace~d6d212ff89.html",
+   "d": "是否为 ASCII 空白（空格、制表、回车、换行、垂直制表、换页）。"
+  },
+  {
+   "t": "SqueezeSpacesFast::Squeeze",
+   "n": "Squeeze",
+   "s": "SqueezeSpacesFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SqueezeSpacesFast_Squeeze~7e299e5569.html",
+   "d": "折叠连续 ASCII 空白为单个空格。"
+  },
+  {
+   "t": "SqueezeSpacesFast::CountWords",
+   "n": "CountWords",
+   "s": "SqueezeSpacesFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SqueezeSpacesFast_CountWords~7d6e2eade9.html",
+   "d": "统计以 ASCII 空白分隔的词数量。"
+  },
+  {
+   "t": "SqueezeSpacesFast::IsBlank",
+   "n": "IsBlank",
+   "s": "SqueezeSpacesFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SqueezeSpacesFast_IsBlank~99a41abf17.html",
+   "d": "判断文本是否全为空白（空串视为空白）。"
   },
   {
    "t": "BasicStringAlgorithms",

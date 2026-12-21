@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 104 |
-| 类型 / 别名 | 207 |
-| 方法 / 函数 | 910 |
+| 头文件 | 107 |
+| 类型 / 别名 | 210 |
+| 方法 / 函数 | 914 |
 | 字段 | 208 |
 | 枚举值 | 123 |
-| 符号总数 | 1448 |
-| 已文档化 | 1448 |
+| 符号总数 | 1455 |
+| 已文档化 | 1455 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/Text/CaseFoldFast.h`
 - `ASL/Text/CharClassFast.h`
 - `ASL/Text/CharFrequencyFast.h`
+- `ASL/Text/CharsetNameFast.h`
 - `ASL/Text/Diff.h`
 - `ASL/Text/DisplayWidth.h`
 - `ASL/Text/Eertree.h`
@@ -41,8 +42,8 @@
 - `ASL/Text/GlobMatchFast.h`
 - `ASL/Text/GlobMatcher.h`
 - `ASL/Text/GraphemeClusters.h`
-- `ASL/Text/HexFast.h`
 - `ASL/Text/HtmlEntities.h`
+- `ASL/Text/HtmlTagStripFast.h`
 - `ASL/Text/JoinFast.h`
 - `ASL/Text/LexicalCast.h`
 - `ASL/Text/LineDiffFast.h`
@@ -68,10 +69,12 @@
 - `ASL/Text/RomanNumeral.h`
 - `ASL/Text/RopeText.h`
 - `ASL/Text/SecretMasking.h`
+- `ASL/Text/ShellQuoteFast.h`
 - `ASL/Text/Slugify.h`
 - `ASL/Text/Sparkline.h`
 - `ASL/Text/SplitAnyFast.h`
 - `ASL/Text/SprintfFormat.h`
+- `ASL/Text/SqueezeSpacesFast.h`
 - `ASL/Text/StringAlgorithms.h`
 - `ASL/Text/StringFormat.h`
 - `ASL/Text/StringSimilarity.h`
@@ -1503,6 +1506,35 @@ static SizeType CountChar(StringView text, char value) noexcept
 - 参数 `text`：输入文本。
 - 参数 `value`：待统计字节。
 - 返回：出现次数。
+## ASL/Text/CharsetNameFast.h
+
+#### `CharsetNameFast`（类型）
+
+```cpp
+class CharsetNameFast final {
+```
+
+字符集别名规范化工具。
+
+#### `CharsetNameFast::CharsetNameFast`（方法）
+
+```cpp
+CharsetNameFast()
+```
+
+静态类，禁止实例化。
+
+#### `CharsetNameFast::Canonical`（方法）
+
+```cpp
+static bool Canonical(StringView name, String& canonical)
+```
+
+把字符集别名规范化为标准小写名称。
+
+- 参数 `name`：输入名称（大小写、连字符、下划线、空格不限）。
+- 参数 `canonical`：输出标准名；未知时为空。
+- 返回：已识别返回 true。
 ## ASL/Text/Diff.h
 
 #### `Diff`（类型）
@@ -3317,116 +3349,6 @@ static String Reverse(const String& text)
 
 - 参数 `text`：文本。
 - 返回：反转后的文本。
-## ASL/Text/HexFast.h
-
-#### `HexFast`（类型）
-
-```cpp
-class HexFast final {
-```
-
-十六进制文本与字节串互转快速路径。
-
-#### `HexFast::HexFast`（方法）
-
-```cpp
-HexFast()
-```
-
-静态类，禁止实例化。
-
-#### `HexFast::LowerPairTable`（方法）
-
-```cpp
-static const char* LowerPairTable() noexcept
-```
-
-返回小写双字符表（长度 512，每个字节占两项）。
-
-- 返回：只读字符表指针。
-#### `HexFast::UpperPairTable`（方法）
-
-```cpp
-static const char* UpperPairTable() noexcept
-```
-
-返回大写双字符表（长度 512）。
-
-- 返回：只读字符表指针。
-#### `HexFast::NibbleTable`（方法）
-
-```cpp
-static const UInt8* NibbleTable() noexcept
-```
-
-返回 256 项半字节值表（非十六进制字符为 0xFF）。
-
-- 返回：只读表指针。
-#### `HexFast::Nibble`（方法）
-
-```cpp
-static int Nibble(char ch) noexcept
-```
-
-换算单个十六进制字符的半字节值。
-
-- 参数 `ch`：字符。
-- 返回：0–15；非法字符返回 -1。
-#### `HexFast::IsHex`（方法）
-
-```cpp
-static bool IsHex(StringView text) noexcept
-```
-
-判断文本是否为严格偶数长度的十六进制串。
-
-- 参数 `text`：输入文本。
-- 返回：长度偶数且全部字符合法返回 true（空串返回 true）。
-#### `HexFast::AppendEncode`（方法）
-
-```cpp
-static void AppendEncode(StringView bytes, String& output, bool upper = false)
-```
-
-把字节串追加编码为十六进制文本。
-
-- 参数 `bytes`：原始字节。
-- 参数 `output`：追加目标。
-- 参数 `upper`：true 使用大写字母，false 使用小写。
-#### `HexFast::Encode`（方法）
-
-```cpp
-static String Encode(StringView bytes, bool upper = false)
-```
-
-编码为独立十六进制字符串。
-
-- 参数 `bytes`：原始字节。
-- 参数 `upper`：true 使用大写字母。
-- 返回：十六进制文本；空输入返回空串。
-#### `HexFast::TryDecode`（方法）
-
-```cpp
-static bool TryDecode(StringView hex, String& output, bool allowWhitespace = false)
-```
-
-严格解码十六进制文本为字节串。
-
-- 参数 `hex`：十六进制文本；allowWhitespace 为 true 时忽略 ASCII 空白。
-- 参数 `output`：追加目标；失败时保持不变。
-- 参数 `allowWhitespace`：是否跳过空格/制表/换行。
-- 返回：全部合法且高半字节齐全返回 true。
-#### `HexFast::DecodeOrEmpty`（方法）
-
-```cpp
-static String DecodeOrEmpty(StringView hex, bool allowWhitespace = false)
-```
-
-解码为独立字节串；失败返回空串。
-
-- 参数 `hex`：十六进制文本。
-- 参数 `allowWhitespace`：是否忽略 ASCII 空白。
-- 返回：解码字节；非法输入返回空串。
 ## ASL/Text/HtmlEntities.h
 
 #### `HtmlEntityOptions`（类型）
@@ -3498,6 +3420,45 @@ static String DecodeLenient(const String& text)
 
 - 参数 `text`：输入文本。
 - 返回：实体还原后的文本；非法实体按策略保留或替换为 U+FFFD。
+## ASL/Text/HtmlTagStripFast.h
+
+#### `HtmlTagStripFast`（类型）
+
+```cpp
+class HtmlTagStripFast final {
+```
+
+HTML 标签剥离工具（不做实体解码）。
+
+#### `HtmlTagStripFast::HtmlTagStripFast`（方法）
+
+```cpp
+HtmlTagStripFast()
+```
+
+静态类，禁止实例化。
+
+#### `HtmlTagStripFast::Strip`（方法）
+
+```cpp
+static SizeType Strip(StringView html, String& output)
+```
+
+移除标签与注释，仅保留文本节点。
+
+- 参数 `html`：输入 HTML 文本。
+- 参数 `output`：输出文本（先清空）。
+- 返回：输出字节数。
+#### `HtmlTagStripFast::CountTags`（方法）
+
+```cpp
+static SizeType CountTags(StringView html) noexcept
+```
+
+统计非注释标签的起始个数。
+
+- 参数 `html`：输入 HTML 文本。
+- 返回：标签数量（不含注释与未闭合的 '<'）。
 ## ASL/Text/JoinFast.h
 
 #### `JoinFast`（类型）
@@ -6835,6 +6796,57 @@ inline String SecretMasking::Apply(StringView text, const Options& options = {})
 - 参数 `options`：脱敏选项；省略时全部类别开启、掩码为三个星号。
 - 返回：脱敏后的字符串；空串或无命中时内容与原串一致。
 - 说明：默认实参置于类外定义：嵌套聚合类的默认成员初始化器不能在该类体作用域内被默认实参求值。
+## ASL/Text/ShellQuoteFast.h
+
+#### `ShellQuoteFast`（类型）
+
+```cpp
+class ShellQuoteFast final {
+```
+
+POSIX shell 参数引用工具。
+
+#### `ShellQuoteFast::ShellQuoteFast`（方法）
+
+```cpp
+ShellQuoteFast()
+```
+
+静态类，禁止实例化。
+
+#### `ShellQuoteFast::NeedsQuote`（方法）
+
+```cpp
+static bool NeedsQuote(StringView text) noexcept
+```
+
+判断文本是否需要引用。
+
+- 参数 `text`：待判定文本。
+- 返回：空串或含不安全字符返回 true。
+#### `ShellQuoteFast::Quote`（方法）
+
+```cpp
+static SizeType Quote(StringView text, String& output)
+```
+
+把文本引用为单个 shell 参数。
+
+- 参数 `text`：原始文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `ShellQuoteFast::QuoteAll`（方法）
+
+```cpp
+static SizeType QuoteAll(const StringView* arguments, SizeType count, String& output)
+```
+
+把参数数组引用为以空格分隔的命令行片段。
+
+- 参数 `arguments`：参数视图数组。
+- 参数 `count`：参数个数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/Slugify.h
 
 #### `SlugifyOptions`（类型）
@@ -6998,6 +7010,66 @@ static Collections::List<StringView> Collect( StringView text, StringView separa
 - 参数 `removeEmpty`：true 时丢弃空片段。
 - 参数 `limit`：最多收集片段数；0 表示不限制。
 - 返回：片段视图列表，生命周期与 text 一致。
+## ASL/Text/SqueezeSpacesFast.h
+
+#### `SqueezeSpacesFast`（类型）
+
+```cpp
+class SqueezeSpacesFast final {
+```
+
+ASCII 空白折叠、词数统计与空文本判断。
+
+#### `SqueezeSpacesFast::SqueezeSpacesFast`（方法）
+
+```cpp
+SqueezeSpacesFast()
+```
+
+静态类，禁止实例化。
+
+#### `SqueezeSpacesFast::IsSpace`（方法）
+
+```cpp
+static bool IsSpace(char ch) noexcept
+```
+
+是否为 ASCII 空白（空格、制表、回车、换行、垂直制表、换页）。
+
+- 参数 `ch`：输入字节。
+- 返回：是空白返回 true。
+#### `SqueezeSpacesFast::Squeeze`（方法）
+
+```cpp
+static SizeType Squeeze(StringView text, String& output, bool trim = true)
+```
+
+折叠连续 ASCII 空白为单个空格。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `trim`：是否去除首尾空白。
+- 返回：输出字节数。
+#### `SqueezeSpacesFast::CountWords`（方法）
+
+```cpp
+static SizeType CountWords(StringView text) noexcept
+```
+
+统计以 ASCII 空白分隔的词数量。
+
+- 参数 `text`：输入文本。
+- 返回：词数（连续空白不重复计数）。
+#### `SqueezeSpacesFast::IsBlank`（方法）
+
+```cpp
+static bool IsBlank(StringView text) noexcept
+```
+
+判断文本是否全为空白（空串视为空白）。
+
+- 参数 `text`：输入文本。
+- 返回：全为空白返回 true。
 ## ASL/Text/StringAlgorithms.h
 
 #### `BasicStringAlgorithms`（类型）

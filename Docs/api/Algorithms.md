@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 199 |
-| 类型 / 别名 | 271 |
-| 方法 / 函数 | 1154 |
+| 头文件 | 202 |
+| 类型 / 别名 | 274 |
+| 方法 / 函数 | 1167 |
 | 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1650 |
-| 已文档化 | 1650 |
+| 符号总数 | 1666 |
+| 已文档化 | 1666 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/Algorithms/BinarySearchFast.h`
 - `ASL/Algorithms/BinaryTrie.h`
 - `ASL/Algorithms/BipartiteMatching.h`
+- `ASL/Algorithms/BitReverseFast.h`
 - `ASL/Algorithms/BitonicSearchFast.h`
 - `ASL/Algorithms/BurrowsWheeler.h`
 - `ASL/Algorithms/CartesianTree.h`
@@ -110,6 +111,7 @@
 - `ASL/Algorithms/PartitionFast.h`
 - `ASL/Algorithms/PolynomialAlgorithms.h`
 - `ASL/Algorithms/PolynomialInterpolation.h`
+- `ASL/Algorithms/PrefixFunctionFast.h`
 - `ASL/Algorithms/PrefixSumFast.h`
 - `ASL/Algorithms/RadixSort.h`
 - `ASL/Algorithms/RadixSortLsd.h`
@@ -153,6 +155,7 @@
 - `ASL/Algorithms/TrieAndKeyValue.h`
 - `ASL/Algorithms/UnionFind.h`
 - `ASL/Algorithms/ZAlgorithm.h`
+- `ASL/Algorithms/ZFunctionFast.h`
 - `ASL/Algorithms/ZOrderMorton.h`
 - `ASL/Algorithms/ZobristHash.h`
 - `Extension/Algorithms/ArraySweepClassics.h`
@@ -1363,6 +1366,74 @@ static SizeType Rank(const T* data, SizeType count, const T& value, TComparison 
 - 类型参数 `T`：元素类型。
 - 类型参数 `TComparison`：元素与目标的比较器。
 - 返回：小于目标值的元素数。
+## ASL/Algorithms/BitReverseFast.h
+
+#### `BitReverseFast`（类型）
+
+```cpp
+class BitReverseFast final {
+```
+
+位序翻转工具。
+
+#### `BitReverseFast::BitReverseFast`（方法）
+
+```cpp
+BitReverseFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitReverseFast::Reverse8`（方法）
+
+```cpp
+static UInt8 Reverse8(UInt8 value) noexcept
+```
+
+翻转 8 位整数的位顺序。
+
+- 参数 `value`：输入字节。
+- 返回：位反转结果。
+#### `BitReverseFast::Reverse16`（方法）
+
+```cpp
+static UInt16 Reverse16(UInt16 value) noexcept
+```
+
+翻转 16 位整数的位顺序。
+
+- 参数 `value`：输入值。
+- 返回：位反转结果。
+#### `BitReverseFast::Reverse32`（方法）
+
+```cpp
+static UInt32 Reverse32(UInt32 value) noexcept
+```
+
+翻转 32 位整数的位顺序。
+
+- 参数 `value`：输入值。
+- 返回：位反转结果。
+#### `BitReverseFast::Reverse64`（方法）
+
+```cpp
+static UInt64 Reverse64(UInt64 value) noexcept
+```
+
+翻转 64 位整数的位顺序。
+
+- 参数 `value`：输入值。
+- 返回：位反转结果。
+#### `BitReverseFast::ReverseBitsInPlace`（方法）
+
+```cpp
+static void ReverseBitsInPlace(UInt8* data, SizeType length) noexcept
+```
+
+原地反转字节序列的整个位序（字节倒序且每字节位翻转）。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
 ## ASL/Algorithms/BitonicSearchFast.h
 
 #### `BitonicSearchFast`（类型）
@@ -7372,6 +7443,57 @@ static std::vector<Int64> OrConvolution( const std::vector<Int64>& left, const s
 
 OR 卷积：c[k] = Σ_{i|j=k} a[i]·b[j]。
 
+## ASL/Algorithms/PrefixFunctionFast.h
+
+#### `PrefixFunctionFast`（类型）
+
+```cpp
+class PrefixFunctionFast final {
+```
+
+KMP 前缀函数计算与线性模式匹配。
+
+#### `PrefixFunctionFast::PrefixFunctionFast`（方法）
+
+```cpp
+PrefixFunctionFast()
+```
+
+静态类，禁止实例化。
+
+#### `PrefixFunctionFast::Compute`（方法）
+
+```cpp
+static void Compute(const char* data, SizeType length, SizeType* pi) noexcept
+```
+
+计算字节串的前缀函数（最长相等真前后缀长度）。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
+- 参数 `pi`：输出数组，长度至少 length。
+#### `PrefixFunctionFast::FindAll`（方法）
+
+```cpp
+static SizeType FindAll(StringView text, StringView pattern, Collections::List<SizeType>& positions)
+```
+
+查找模式在文本中的全部起始位置（允许重叠）。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：模式；空模式不产生匹配。
+- 参数 `positions`：输出位置列表（先清空）。
+- 返回：匹配次数。
+#### `PrefixFunctionFast::LongestBorder`（方法）
+
+```cpp
+static SizeType LongestBorder(StringView text)
+```
+
+返回串的最长相等真前后缀长度。
+
+- 参数 `text`：文本。
+- 返回：最长 border 长度；空串返回 0。
 ## ASL/Algorithms/PrefixSumFast.h
 
 #### `PrefixSumFast`（类型）
@@ -12623,6 +12745,47 @@ static SizeType ShortestPeriod(const String& text)
 
 - 参数 `text`：输入串。
 - 返回：最短周期；无周期时返回串长。
+## ASL/Algorithms/ZFunctionFast.h
+
+#### `ZFunctionFast`（类型）
+
+```cpp
+class ZFunctionFast final {
+```
+
+Z 函数计算与基于 Z 盒的线性模式搜索。
+
+#### `ZFunctionFast::ZFunctionFast`（方法）
+
+```cpp
+ZFunctionFast()
+```
+
+静态类，禁止实例化。
+
+#### `ZFunctionFast::ZArray`（方法）
+
+```cpp
+static void ZArray(const char* data, SizeType length, SizeType* z) noexcept
+```
+
+计算字节串的 Z 数组。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
+- 参数 `z`：输出数组，长度至少 length；z[0] 为 length。
+#### `ZFunctionFast::Search`（方法）
+
+```cpp
+static SizeType Search(StringView text, StringView pattern, Collections::List<SizeType>& positions)
+```
+
+线性时间查找模式在文本中的全部起始位置。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：模式；空模式不产生匹配。
+- 参数 `positions`：输出位置列表（先清空）。
+- 返回：匹配次数。
 ## Extension/Algorithms/ArraySweepClassics.h
 
 #### `ArraySweepClassics`（类型）

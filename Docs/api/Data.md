@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 17 |
-| 类型 / 别名 | 86 |
-| 方法 / 函数 | 633 |
-| 字段 | 59 |
+| 头文件 | 19 |
+| 类型 / 别名 | 89 |
+| 方法 / 函数 | 639 |
+| 字段 | 65 |
 | 枚举值 | 78 |
-| 符号总数 | 856 |
-| 已文档化 | 856 |
+| 符号总数 | 871 |
+| 已文档化 | 871 |
 
 ## 头文件
 
@@ -23,9 +23,11 @@
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
 - `ASL/Data/DecimalFormatFast.h`
+- `ASL/Data/FixedWidthFast.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
 - `ASL/Data/ScaledDecimalFast.h`
+- `ASL/Data/SliceSpecFast.h`
 - `ASL/Data/SqlParser.h`
 - `ASL/Data/SqlTypes.h`
 - `ASL/Data/TableColumnFast.h`
@@ -4228,6 +4230,52 @@ static String Format(Int64 value, char separator = ',')
 - 参数 `value`：有符号整数。
 - 参数 `separator`：千分位分隔符。
 - 返回：分组后的十进制文本。
+## ASL/Data/FixedWidthFast.h
+
+#### `FixedWidthFast`（类型）
+
+```cpp
+class FixedWidthFast final {
+```
+
+定宽文本记录的字段切分与格式化。
+
+#### `FixedWidthFast::FixedWidthFast`（方法）
+
+```cpp
+FixedWidthFast()
+```
+
+静态类，禁止实例化。
+
+#### `FixedWidthFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, const SizeType* widths, SizeType fieldCount, Collections::List<StringView>& fields, bool trim = true)
+```
+
+按列宽切分一行定宽文本。
+
+- 参数 `line`：输入行。
+- 参数 `widths`：各字段列宽数组。
+- 参数 `fieldCount`：字段数量。
+- 参数 `fields`：输出视图列表（指向 line，先清空）。
+- 参数 `trim`：是否裁剪字段首尾空格与制表符。
+- 返回：参数合法返回 true；行短于列宽时缺失字段为空视图。
+#### `FixedWidthFast::Format`（方法）
+
+```cpp
+static SizeType Format(const StringView* fields, const SizeType* widths, SizeType count, String& output, char pad = ' ')
+```
+
+按列宽格式化字段数组，不足补 pad，超出截断。
+
+- 参数 `fields`：字段视图数组。
+- 参数 `widths`：各字段列宽。
+- 参数 `count`：字段数量。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `pad`：填充字符，默认空格。
+- 返回：输出字节数；参数非法返回 0。
 ## ASL/Data/PropertyGraph.h
 
 #### `PropertyGraph`（类型）
@@ -4981,6 +5029,105 @@ static bool Rescale(Int64 value, UInt32 fromScale, UInt32 toScale, Int64& output
 - 参数 `toScale`：目标小数位数，范围 0..9。
 - 参数 `output`：成功时写入缩放结果；失败保持不变。
 - 返回：成功返回 true；小数位非法或放大溢出返回 false。
+## ASL/Data/SliceSpecFast.h
+
+#### `SliceSpec`（类型）
+
+```cpp
+struct SliceSpec {
+```
+
+切片说明（step 仅支持正数）。
+
+#### `SliceSpec::HasStart`（字段）
+
+```cpp
+bool HasStart = false
+```
+
+是否显式给出起点。
+
+#### `SliceSpec::HasStop`（字段）
+
+```cpp
+bool HasStop = false
+```
+
+是否显式给出终点。
+
+#### `SliceSpec::HasStep`（字段）
+
+```cpp
+bool HasStep = false
+```
+
+是否显式给出步长。
+
+#### `SliceSpec::Start`（字段）
+
+```cpp
+Int64 Start
+```
+
+起点原始值（负数从末尾计）。
+
+#### `SliceSpec::Stop`（字段）
+
+```cpp
+Int64 Stop
+```
+
+终点原始值（负数从末尾计）。
+
+#### `SliceSpec::Step`（字段）
+
+```cpp
+Int64 Step = 1
+```
+
+步长（正数，默认 1）。
+
+#### `SliceSpecFast`（类型）
+
+```cpp
+class SliceSpecFast final {
+```
+
+切片表达式解析与区间计算。
+
+#### `SliceSpecFast::SliceSpecFast`（方法）
+
+```cpp
+SliceSpecFast()
+```
+
+静态类，禁止实例化。
+
+#### `SliceSpecFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SliceSpec& spec)
+```
+
+解析 start:stop[:step] 形式的切片说明。
+
+- 参数 `text`：切片文本，如 "1:5"、":3"、"::2"、"-3:"。
+- 参数 `spec`：输出切片说明（失败时重置为默认）。
+- 返回：格式合法且步长为正返回 true。
+#### `SliceSpecFast::Resolve`（方法）
+
+```cpp
+static void Resolve(const SliceSpec& spec, SizeType length, SizeType& begin, SizeType& end, SizeType& step, SizeType& count) noexcept
+```
+
+把切片说明归一化为 [begin, end) 区间、步长与元素个数。
+
+- 参数 `spec`：切片说明。
+- 参数 `length`：序列长度。
+- 参数 `begin`：输出起始下标（0..length）。
+- 参数 `end`：输出结束下标（0..length）。
+- 参数 `step`：输出步长。
+- 参数 `count`：输出选中元素个数。
 ## ASL/Data/SqlParser.h
 
 #### `SqlStatementKind`（类型）

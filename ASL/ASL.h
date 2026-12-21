@@ -1370,7 +1370,6 @@
 #include "Text/WhitespaceSplitFast.h"
 
 // ---- 第 814 批：JSON 字符串转义查表快速路径 ----
-#include "Serialization/JsonStringFast.h"
 
 // ---- 第 815 批：十进制/十六进制整数查表解析 ----
 #include "Text/NumberParseFast.h"
@@ -1409,7 +1408,6 @@
 #include "Text/Utf16AsciiFast.h"
 
 // ---- 第 827 批：十六进制查表编解码 ----
-#include "Text/HexFast.h"
 
 // ---- 第 828 批：贪心单词换行快速路径 ----
 #include "Text/WordWrapFast.h"
@@ -1874,3 +1872,48 @@
 
 // ---- 第 982 批：单调栈下一个更大/更小元素 ----
 #include "Algorithms/NextGreaterFast.h"
+
+// ---- 第 983 批：POSIX shell 参数引用 ----
+#include "Text/ShellQuoteFast.h"
+
+// ---- 第 984 批：KMP 前缀函数与匹配 ----
+#include "Algorithms/PrefixFunctionFast.h"
+
+// ---- 第 985 批：Z 函数与线性搜索 ----
+#include "Algorithms/ZFunctionFast.h"
+
+// ---- 第 986 批：文件名净化与保留名规避 ----
+#include "IO/FileNameSanitizeFast.h"
+
+// ---- 第 987 批：点分版本解析与比较 ----
+#include "Runtime/DottedVersionFast.h"
+
+// ---- 第 988 批：定宽字段解析与格式化 ----
+#include "Data/FixedWidthFast.h"
+
+// ---- 第 989 批：空白折叠与词数统计 ----
+#include "Text/SqueezeSpacesFast.h"
+
+// ---- 第 990 批：C/C++ 关键字识别 ----
+#include "CodeDom/KeywordFast.h"
+
+// ---- 第 991 批：媒体类型与参数解析 ----
+#include "Net/MediaTypeFast.h"
+
+// ---- 第 992 批：位反转与字节序列位反转 ----
+#include "Algorithms/BitReverseFast.h"
+
+// ---- 第 993 批：HTML 标签剥离 ----
+#include "Text/HtmlTagStripFast.h"
+
+// ---- 第 994 批：字符集名称规范化 ----
+#include "Text/CharsetNameFast.h"
+
+// ---- 第 995 批：HTTP Basic 认证头编解码 ----
+#include "Net/BasicAuthFast.h"
+
+// ---- 第 996 批：切片说明解析与归一化 ----
+#include "Data/SliceSpecFast.h"
+
+// ---- 第 997 批：URL 路径合并与点段消除 ----
+#include "Net/UrlPathJoinFast.h"
