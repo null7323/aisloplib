@@ -4,7 +4,7 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
+| 头文件 | 8 |
 | 类型 / 别名 | 34 |
 | 方法 / 函数 | 182 |
 | 字段 | 28 |
@@ -14,17 +14,214 @@
 
 ## 头文件
 
+- `ASL/Configuration/Configuration.h`
 - `ASL/Configuration/ConfigurationBuilder.h`
 - `ASL/Configuration/ConfigurationManager.h`
-- `ASL/Configuration/EnvExpandFast.h`
 - `ASL/Configuration/FeatureToggle.h`
-- `ASL/Configuration/IniScanFast.h`
 - `ASL/Configuration/PolicyEvaluator.h`
-- `ASL/Configuration/SettingMergeFast.h`
 - `Extension/Configuration/ConfigProfile.h`
 - `Extension/Configuration/EnvFile.h`
 - `Extension/Configuration/FeatureFlags.h`
 
+## ASL/Configuration/Configuration.h
+
+#### `EnvExpandFast`（类型）
+
+```cpp
+class EnvExpandFast final {
+```
+
+环境变量占位符展开工具。
+
+#### `EnvExpandFast::EnvExpandFast`（方法）
+
+```cpp
+EnvExpandFast()
+```
+
+静态类，禁止实例化。
+
+#### `EnvExpandFast::IsValidName`（方法）
+
+```cpp
+static bool IsValidName(StringView name) noexcept
+```
+
+判断名称是否由字母/下划线开头且仅含字母数字下划线。
+
+- 参数 `name`：变量名。
+- 返回：合法返回 true；空串或含非法字符返回 false。
+#### `EnvExpandFast::Expand`（方法）
+
+```cpp
+static SizeType Expand(StringView text, TResolver resolve, String& output)
+```
+
+使用回调解析变量并展开文本。
+
+- 参数 `text`：含占位符的文本。
+- 参数 `resolve`：变量解析回调；未知变量返回空视图表示展开为空。
+- 参数 `output`：输出字符串，先清空后写入。
+- 类型参数 `TResolver`：可调用类型，接收变量名 StringView 并返回 StringView 替换值。
+- 返回：输出字节数。
+#### `EnvExpandFast::ExpandTable`（方法）
+
+```cpp
+static SizeType ExpandTable(StringView text, const StringView* names, const StringView* values, SizeType count, String& output)
+```
+
+使用名称/值表展开文本（同名取第一次出现）。
+
+- 参数 `text`：含占位符的文本。
+- 参数 `names`：变量名数组。
+- 参数 `values`：变量值数组，与 names 等长。
+- 参数 `count`：表项个数。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `IniScanFast`（类型）
+
+```cpp
+class IniScanFast final {
+```
+
+INI 文件解析器与条目查询工具。
+
+#### `IniScanFast::Entry`（类型）
+
+```cpp
+struct Entry {
+```
+
+解析出的一条键值配置项。
+
+#### `IniScanFast::Entry::Section`（字段）
+
+```cpp
+String Section
+```
+
+所属节名（全局节为空串）。
+
+#### `IniScanFast::Entry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名（已去除两端空白）。
+
+#### `IniScanFast::Entry::Value`（字段）
+
+```cpp
+String Value
+```
+
+值文本（已去除两端空白，保留内部内容）。
+
+#### `IniScanFast::Entry::Line`（字段）
+
+```cpp
+SizeType Line
+```
+
+物理行号（从 1 开始，含注释与空行）。
+
+#### `IniScanFast::IniScanFast`（方法）
+
+```cpp
+IniScanFast()
+```
+
+静态类，禁止实例化。
+
+#### `IniScanFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<Entry>& output, String* error = nullptr)
+```
+
+解析 INI 文本为条目列表。
+
+- 参数 `text`：INI 文本。
+- 参数 `output`：成功时覆盖写入条目；失败保持不变。
+- 参数 `error`：可选：失败时写入含行号的错误说明。
+- 返回：全部行合法返回 true；空节名、未闭合节头或缺少等号返回 false。
+#### `IniScanFast::TryGet`（方法）
+
+```cpp
+static bool TryGet(const Collections::List<Entry>& entries, StringView section, StringView key, String& value)
+```
+
+按节名与键名查询首个匹配值。
+
+- 参数 `entries`：已解析条目列表。
+- 参数 `section`：节名，全局节传空视图。
+- 参数 `key`：键名（区分大小写精确匹配）。
+- 参数 `value`：命中时写入值副本，未命中保持不变。
+- 返回：找到返回 true。
+#### `SettingMergeFast`（类型）
+
+```cpp
+class SettingMergeFast final {
+```
+
+有序配置键值表的查询与分层合并工具。
+
+#### `SettingMergeFast::SettingMergeFast`（方法）
+
+```cpp
+SettingMergeFast()
+```
+
+静态类，禁止实例化。
+
+#### `SettingMergeFast::Lookup`（方法）
+
+```cpp
+static bool Lookup(const StringView* keys, const UInt64* values, SizeType count, StringView key, UInt64& value) noexcept
+```
+
+在升序配置表中二分查找键。
+
+- 参数 `keys`：升序键数组。
+- 参数 `values`：值数组。
+- 参数 `count`：条目数。
+- 参数 `key`：目标键。
+- 参数 `value`：成功时写入值。
+- 返回：找到返回 true。
+#### `SettingMergeFast::Merge`（方法）
+
+```cpp
+static SizeType Merge( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
+```
+
+合并默认层与覆盖层（覆盖层优先）。
+
+- 参数 `baseKeys`：默认层升序键数组。
+- 参数 `baseValues`：默认层值数组。
+- 参数 `baseCount`：默认层条目数。
+- 参数 `overrideKeys`：覆盖层升序键数组。
+- 参数 `overrideValues`：覆盖层值数组。
+- 参数 `overrideCount`：覆盖层条目数。
+- 参数 `outKeys`：输出升序键数组。
+- 参数 `outValues`：输出值数组。
+- 参数 `capacity`：输出容量。
+- 返回：实际写出条目数；参数非法返回 0。
+#### `SettingMergeFast::CountOverrides`（方法）
+
+```cpp
+static SizeType CountOverrides( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount) noexcept
+```
+
+统计覆盖层带来的新增或值变更项数。
+
+- 参数 `baseKeys`：默认层升序键数组。
+- 参数 `baseValues`：默认层值数组。
+- 参数 `baseCount`：默认层条目数。
+- 参数 `overrideKeys`：覆盖层升序键数组。
+- 参数 `overrideValues`：覆盖层值数组。
+- 参数 `overrideCount`：覆盖层条目数。
+- 返回：新增或改写的配置项数。
 ## ASL/Configuration/ConfigurationBuilder.h
 
 #### `NormalizeKey`（方法）
@@ -1288,61 +1485,6 @@ static void Refresh()
 重新从磁盘读取（修改配置文件后调用）
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
-## ASL/Configuration/EnvExpandFast.h
-
-#### `EnvExpandFast`（类型）
-
-```cpp
-class EnvExpandFast final {
-```
-
-环境变量占位符展开工具。
-
-#### `EnvExpandFast::EnvExpandFast`（方法）
-
-```cpp
-EnvExpandFast()
-```
-
-静态类，禁止实例化。
-
-#### `EnvExpandFast::IsValidName`（方法）
-
-```cpp
-static bool IsValidName(StringView name) noexcept
-```
-
-判断名称是否由字母/下划线开头且仅含字母数字下划线。
-
-- 参数 `name`：变量名。
-- 返回：合法返回 true；空串或含非法字符返回 false。
-#### `EnvExpandFast::Expand`（方法）
-
-```cpp
-static SizeType Expand(StringView text, TResolver resolve, String& output)
-```
-
-使用回调解析变量并展开文本。
-
-- 参数 `text`：含占位符的文本。
-- 参数 `resolve`：变量解析回调；未知变量返回空视图表示展开为空。
-- 参数 `output`：输出字符串，先清空后写入。
-- 类型参数 `TResolver`：可调用类型，接收变量名 StringView 并返回 StringView 替换值。
-- 返回：输出字节数。
-#### `EnvExpandFast::ExpandTable`（方法）
-
-```cpp
-static SizeType ExpandTable(StringView text, const StringView* names, const StringView* values, SizeType count, String& output)
-```
-
-使用名称/值表展开文本（同名取第一次出现）。
-
-- 参数 `text`：含占位符的文本。
-- 参数 `names`：变量名数组。
-- 参数 `values`：变量值数组，与 names 等长。
-- 参数 `count`：表项个数。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：输出字节数。
 ## ASL/Configuration/FeatureToggle.h
 
 #### `FeatureToggle`（类型）
@@ -1439,89 +1581,6 @@ void Clear() noexcept
 
 清空所有已注册开关。
 
-## ASL/Configuration/IniScanFast.h
-
-#### `IniScanFast`（类型）
-
-```cpp
-class IniScanFast final {
-```
-
-INI 文件解析器与条目查询工具。
-
-#### `IniScanFast::Entry`（类型）
-
-```cpp
-struct Entry {
-```
-
-解析出的一条键值配置项。
-
-#### `IniScanFast::Entry::Section`（字段）
-
-```cpp
-String Section
-```
-
-所属节名（全局节为空串）。
-
-#### `IniScanFast::Entry::Key`（字段）
-
-```cpp
-String Key
-```
-
-键名（已去除两端空白）。
-
-#### `IniScanFast::Entry::Value`（字段）
-
-```cpp
-String Value
-```
-
-值文本（已去除两端空白，保留内部内容）。
-
-#### `IniScanFast::Entry::Line`（字段）
-
-```cpp
-SizeType Line
-```
-
-物理行号（从 1 开始，含注释与空行）。
-
-#### `IniScanFast::IniScanFast`（方法）
-
-```cpp
-IniScanFast()
-```
-
-静态类，禁止实例化。
-
-#### `IniScanFast::Parse`（方法）
-
-```cpp
-static bool Parse(StringView text, Collections::List<Entry>& output, String* error = nullptr)
-```
-
-解析 INI 文本为条目列表。
-
-- 参数 `text`：INI 文本。
-- 参数 `output`：成功时覆盖写入条目；失败保持不变。
-- 参数 `error`：可选：失败时写入含行号的错误说明。
-- 返回：全部行合法返回 true；空节名、未闭合节头或缺少等号返回 false。
-#### `IniScanFast::TryGet`（方法）
-
-```cpp
-static bool TryGet(const Collections::List<Entry>& entries, StringView section, StringView key, String& value)
-```
-
-按节名与键名查询首个匹配值。
-
-- 参数 `entries`：已解析条目列表。
-- 参数 `section`：节名，全局节传空视图。
-- 参数 `key`：键名（区分大小写精确匹配）。
-- 参数 `value`：命中时写入值副本，未命中保持不变。
-- 返回：找到返回 true。
 ## ASL/Configuration/PolicyEvaluator.h
 
 #### `PolicyEffect`（类型）
@@ -1650,71 +1709,6 @@ void Clear() noexcept
 
 清空全部规则。
 
-## ASL/Configuration/SettingMergeFast.h
-
-#### `SettingMergeFast`（类型）
-
-```cpp
-class SettingMergeFast final {
-```
-
-有序配置键值表的查询与分层合并工具。
-
-#### `SettingMergeFast::SettingMergeFast`（方法）
-
-```cpp
-SettingMergeFast()
-```
-
-静态类，禁止实例化。
-
-#### `SettingMergeFast::Lookup`（方法）
-
-```cpp
-static bool Lookup(const StringView* keys, const UInt64* values, SizeType count, StringView key, UInt64& value) noexcept
-```
-
-在升序配置表中二分查找键。
-
-- 参数 `keys`：升序键数组。
-- 参数 `values`：值数组。
-- 参数 `count`：条目数。
-- 参数 `key`：目标键。
-- 参数 `value`：成功时写入值。
-- 返回：找到返回 true。
-#### `SettingMergeFast::Merge`（方法）
-
-```cpp
-static SizeType Merge( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
-```
-
-合并默认层与覆盖层（覆盖层优先）。
-
-- 参数 `baseKeys`：默认层升序键数组。
-- 参数 `baseValues`：默认层值数组。
-- 参数 `baseCount`：默认层条目数。
-- 参数 `overrideKeys`：覆盖层升序键数组。
-- 参数 `overrideValues`：覆盖层值数组。
-- 参数 `overrideCount`：覆盖层条目数。
-- 参数 `outKeys`：输出升序键数组。
-- 参数 `outValues`：输出值数组。
-- 参数 `capacity`：输出容量。
-- 返回：实际写出条目数；参数非法返回 0。
-#### `SettingMergeFast::CountOverrides`（方法）
-
-```cpp
-static SizeType CountOverrides( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount) noexcept
-```
-
-统计覆盖层带来的新增或值变更项数。
-
-- 参数 `baseKeys`：默认层升序键数组。
-- 参数 `baseValues`：默认层值数组。
-- 参数 `baseCount`：默认层条目数。
-- 参数 `overrideKeys`：覆盖层升序键数组。
-- 参数 `overrideValues`：覆盖层值数组。
-- 参数 `overrideCount`：覆盖层条目数。
-- 返回：新增或改写的配置项数。
 ## Extension/Configuration/ConfigProfile.h
 
 #### `ConfigLayer`（类型）

@@ -5,12 +5,12 @@
 | 指标 | 数量 |
 |---|---:|
 | 头文件 | 22 |
-| 类型 / 别名 | 110 |
-| 方法 / 函数 | 530 |
+| 类型 / 别名 | 114 |
+| 方法 / 函数 | 544 |
 | 字段 | 134 |
-| 枚举值 | 63 |
-| 符号总数 | 837 |
-| 已文档化 | 837 |
+| 枚举值 | 72 |
+| 符号总数 | 864 |
+| 已文档化 | 864 |
 
 ## 头文件
 
@@ -19,16 +19,16 @@
 - `ASL/Diagnostics/CodeAnalysis.h`
 - `ASL/Diagnostics/Debug.h`
 - `ASL/Diagnostics/Diagnostics.h`
-- `ASL/Diagnostics/EmaMeterFast.h`
 - `ASL/Diagnostics/EventLog.h`
 - `ASL/Diagnostics/HeapSnapshot.h`
 - `ASL/Diagnostics/HexDump.h`
+- `ASL/Diagnostics/LogSeverity.h`
 - `ASL/Diagnostics/Metrics.h`
 - `ASL/Diagnostics/Process.h`
 - `ASL/Diagnostics/PrometheusExporter.h`
 - `ASL/Diagnostics/StackTrace.h`
+- `ASL/Diagnostics/StatusSummary.h`
 - `ASL/Diagnostics/Stopwatch.h`
-- `ASL/Diagnostics/ThroughputStatsFast.h`
 - `ASL/Diagnostics/Trace.h`
 - `ASL/Diagnostics/Logging/Logging.h`
 - `ASL/Diagnostics/Tracing/EventSource.h`
@@ -1687,7 +1687,7 @@ static void PrintSeparator(char character = '-', int width = 60) noexcept
 - 参数 `character`：其类型与用途由方法签名决定。
 - 参数 `width`：宽度（元素或像素列数）。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-## ASL/Diagnostics/EmaMeterFast.h
+## ASL/Diagnostics/Diagnostics.h
 
 #### `EmaMeterFast`（类型）
 
@@ -1780,6 +1780,108 @@ static Float64 Step(Float64 current, Float64 sample, Float64 alpha) noexcept
 - 参数 `sample`：新样本。
 - 参数 `alpha`：平滑系数（越界被钳制）。
 - 返回：更新后的均值。
+#### `ThroughputStatsFast`（类型）
+
+```cpp
+class ThroughputStatsFast final {
+```
+
+绑定外部数组的滑动窗口数值统计器。
+
+#### `ThroughputStatsFast::ThroughputStatsFast`（方法）
+
+```cpp
+ThroughputStatsFast() noexcept
+```
+
+构造未绑定的空统计器。
+
+#### `ThroughputStatsFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt64* samples, SizeType capacity) noexcept
+```
+
+绑定样本数组并清空统计。
+
+- 参数 `samples`：UInt64 样本数组。
+- 参数 `capacity`：窗口容量。
+- 返回：参数合法返回 true。
+#### `ThroughputStatsFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空窗口与累计和。
+
+#### `ThroughputStatsFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前窗口样本数。
+
+- 返回：不超过容量的样本数。
+#### `ThroughputStatsFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+窗口容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `ThroughputStatsFast::Add`（方法）
+
+```cpp
+bool Add(UInt64 value) noexcept
+```
+
+加入一个样本，满窗口时覆盖最旧样本。
+
+- 参数 `value`：样本值。
+- 返回：未绑定返回 false；成功返回 true。
+#### `ThroughputStatsFast::Sum`（方法）
+
+```cpp
+UInt64 Sum() const noexcept
+```
+
+窗口内所有样本之和（UInt64 自然回绕）。
+
+- 返回：累加和。
+#### `ThroughputStatsFast::Min`（方法）
+
+```cpp
+bool Min(UInt64& value) const noexcept
+```
+
+窗口最小值。
+
+- 参数 `value`：成功时写入最小值。
+- 返回：窗口非空返回 true。
+#### `ThroughputStatsFast::Max`（方法）
+
+```cpp
+bool Max(UInt64& value) const noexcept
+```
+
+窗口最大值。
+
+- 参数 `value`：成功时写入最大值。
+- 返回：窗口非空返回 true。
+#### `ThroughputStatsFast::Average`（方法）
+
+```cpp
+bool Average(double& value) const noexcept
+```
+
+计算窗口均值。
+
+- 参数 `value`：成功时写入均值。
+- 返回：窗口非空返回 true。
 ## ASL/Diagnostics/EventLog.h
 
 #### `EventLogEntryType`（类型）
@@ -2268,6 +2370,123 @@ static String Dump(const Collections::List<Byte>& data, UInt32 baseAddress = 0, 
 - 参数 `baseAddress`：偏移基数。
 - 参数 `bytesPerLine`：每行字节数。
 - 返回：多行文本。
+## ASL/Diagnostics/LogSeverity.h
+
+#### `LogSeverityLevel`（类型）
+
+```cpp
+enum class LogSeverityLevel : UInt8 {
+```
+
+日志严重级别。
+
+#### `Trace`（枚举值）
+
+```cpp
+Trace = 0
+```
+
+追踪级。
+
+#### `Debug`（枚举值）
+
+```cpp
+Debug = 1
+```
+
+调试级。
+
+#### `Info`（枚举值）
+
+```cpp
+Info = 2
+```
+
+信息级。
+
+#### `Warning`（枚举值）
+
+```cpp
+Warning = 3
+```
+
+警告级。
+
+#### `Error`（枚举值）
+
+```cpp
+Error = 4
+```
+
+错误级。
+
+#### `Fatal`（枚举值）
+
+```cpp
+Fatal = 5
+```
+
+致命级。
+
+#### `LogSeverity`（类型）
+
+```cpp
+class LogSeverity final {
+```
+
+日志级别解析与阈值判断。
+
+#### `LogSeverity::LogSeverity`（方法）
+
+```cpp
+LogSeverity()
+```
+
+静态类，禁止实例化。
+
+#### `LogSeverity::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, LogSeverityLevel& level) noexcept
+```
+
+解析级别名称（大小写不敏感，支持别名）。
+
+- 参数 `text`：名称文本。
+- 参数 `level`：输出级别。
+- 返回：识别成功返回 true。
+#### `LogSeverity::ToString`（方法）
+
+```cpp
+static const char* ToString(LogSeverityLevel level) noexcept
+```
+
+级别转小写标准名。
+
+- 参数 `level`：级别。
+- 返回：静态名称。
+#### `LogSeverity::ShouldLog`（方法）
+
+```cpp
+static bool ShouldLog(LogSeverityLevel message, LogSeverityLevel threshold) noexcept
+```
+
+判断消息是否达到输出阈值。
+
+- 参数 `message`：消息级别。
+- 参数 `threshold`：最低输出级别。
+- 返回：消息级别不低于阈值返回 true。
+#### `LogSeverity::FromInt`（方法）
+
+```cpp
+static bool FromInt(Int32 value, LogSeverityLevel& level) noexcept
+```
+
+由整数构造级别。
+
+- 参数 `value`：整数 0..5。
+- 参数 `level`：输出级别。
+- 返回：范围合法返回 true。
 ## ASL/Diagnostics/Metrics.h
 
 #### `MetricTag`（类型）
@@ -4360,6 +4579,127 @@ String ToString() const
 返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。
 
 - 返回：返回格式化后的文本；失败或对象为空时返回空串。
+## ASL/Diagnostics/StatusSummary.h
+
+#### `AggregateStatus`（类型）
+
+```cpp
+enum class AggregateStatus : UInt8 {
+```
+
+聚合状态级别。
+
+#### `Ok`（枚举值）
+
+```cpp
+Ok = 0
+```
+
+全部正常。
+
+#### `Warning`（枚举值）
+
+```cpp
+Warning = 1
+```
+
+存在警告。
+
+#### `Error`（枚举值）
+
+```cpp
+Error = 2
+```
+
+存在错误。
+
+#### `StatusSummary`（类型）
+
+```cpp
+class StatusSummary final {
+```
+
+状态计数器。
+
+#### `StatusSummary::StatusSummary`（方法）
+
+```cpp
+StatusSummary()
+```
+
+构造空汇总。
+
+#### `StatusSummary::Add`（方法）
+
+```cpp
+void Add(AggregateStatus status) noexcept
+```
+
+记录一个状态。
+
+- 参数 `status`：状态。
+#### `StatusSummary::Merge`（方法）
+
+```cpp
+void Merge(const StatusSummary& other) noexcept
+```
+
+合并另一个汇总。
+
+- 参数 `other`：被合并对象。
+#### `StatusSummary::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空计数。
+
+#### `StatusSummary::OkCount`（方法）
+
+```cpp
+SizeType OkCount() const noexcept
+```
+
+Ok 数量。
+
+- 返回：计数。
+#### `StatusSummary::WarningCount`（方法）
+
+```cpp
+SizeType WarningCount() const noexcept
+```
+
+Warning 数量。
+
+- 返回：计数。
+#### `StatusSummary::ErrorCount`（方法）
+
+```cpp
+SizeType ErrorCount() const noexcept
+```
+
+Error 数量。
+
+- 返回：计数。
+#### `StatusSummary::Total`（方法）
+
+```cpp
+SizeType Total() const noexcept
+```
+
+总数量。
+
+- 返回：三者之和。
+#### `StatusSummary::Worst`（方法）
+
+```cpp
+AggregateStatus Worst() const noexcept
+```
+
+最差状态。
+
+- 返回：存在错误返回 Error，否则存在警告返回 Warning，否则 Ok。
 ## ASL/Diagnostics/Stopwatch.h
 
 #### `Time::TimeSpan`（别名）
@@ -4558,110 +4898,6 @@ ScopedTimer& operator=(const ScopedTimer&)
 提供 `~ScopedTimer` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-## ASL/Diagnostics/ThroughputStatsFast.h
-
-#### `ThroughputStatsFast`（类型）
-
-```cpp
-class ThroughputStatsFast final {
-```
-
-绑定外部数组的滑动窗口数值统计器。
-
-#### `ThroughputStatsFast::ThroughputStatsFast`（方法）
-
-```cpp
-ThroughputStatsFast() noexcept
-```
-
-构造未绑定的空统计器。
-
-#### `ThroughputStatsFast::Bind`（方法）
-
-```cpp
-bool Bind(UInt64* samples, SizeType capacity) noexcept
-```
-
-绑定样本数组并清空统计。
-
-- 参数 `samples`：UInt64 样本数组。
-- 参数 `capacity`：窗口容量。
-- 返回：参数合法返回 true。
-#### `ThroughputStatsFast::Clear`（方法）
-
-```cpp
-void Clear() noexcept
-```
-
-清空窗口与累计和。
-
-#### `ThroughputStatsFast::Count`（方法）
-
-```cpp
-SizeType Count() const noexcept
-```
-
-当前窗口样本数。
-
-- 返回：不超过容量的样本数。
-#### `ThroughputStatsFast::Capacity`（方法）
-
-```cpp
-SizeType Capacity() const noexcept
-```
-
-窗口容量。
-
-- 返回：绑定容量；未绑定为 0。
-#### `ThroughputStatsFast::Add`（方法）
-
-```cpp
-bool Add(UInt64 value) noexcept
-```
-
-加入一个样本，满窗口时覆盖最旧样本。
-
-- 参数 `value`：样本值。
-- 返回：未绑定返回 false；成功返回 true。
-#### `ThroughputStatsFast::Sum`（方法）
-
-```cpp
-UInt64 Sum() const noexcept
-```
-
-窗口内所有样本之和（UInt64 自然回绕）。
-
-- 返回：累加和。
-#### `ThroughputStatsFast::Min`（方法）
-
-```cpp
-bool Min(UInt64& value) const noexcept
-```
-
-窗口最小值。
-
-- 参数 `value`：成功时写入最小值。
-- 返回：窗口非空返回 true。
-#### `ThroughputStatsFast::Max`（方法）
-
-```cpp
-bool Max(UInt64& value) const noexcept
-```
-
-窗口最大值。
-
-- 参数 `value`：成功时写入最大值。
-- 返回：窗口非空返回 true。
-#### `ThroughputStatsFast::Average`（方法）
-
-```cpp
-bool Average(double& value) const noexcept
-```
-
-计算窗口均值。
-
-- 参数 `value`：成功时写入均值。
-- 返回：窗口非空返回 true。
 ## ASL/Diagnostics/Trace.h
 
 #### `TraceEventType`（类型）

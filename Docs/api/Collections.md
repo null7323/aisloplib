@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 125 |
-| 类型 / 别名 | 351 |
-| 方法 / 函数 | 2338 |
+| 头文件 | 114 |
+| 类型 / 别名 | 355 |
+| 方法 / 函数 | 2362 |
 | 字段 | 73 |
 | 枚举值 | 5 |
-| 符号总数 | 2767 |
-| 已文档化 | 2767 |
+| 符号总数 | 2795 |
+| 已文档化 | 2795 |
 
 ## 头文件
 
@@ -20,16 +20,12 @@
 - `ASL/Collections/BPlusTree.h`
 - `ASL/Collections/BTree.h`
 - `ASL/Collections/BidirectionalMap.h`
-- `ASL/Collections/BinaryHeapFast.h`
 - `ASL/Collections/BinomialHeap.h`
 - `ASL/Collections/BitArray.h`
-- `ASL/Collections/BitBlitFast.h`
-- `ASL/Collections/BitFieldFast.h`
 - `ASL/Collections/BitMatrix.h`
 - `ASL/Collections/BitSet2D.h`
-- `ASL/Collections/BitSetIterFast.h`
-- `ASL/Collections/BitSetScanFast.h`
 - `ASL/Collections/BitpackedVector.h`
+- `ASL/Collections/BlockRangeSum.h`
 - `ASL/Collections/BloomFilter.h`
 - `ASL/Collections/BoundedQueue.h`
 - `ASL/Collections/BucketQueue.h`
@@ -43,7 +39,6 @@
 - `ASL/Collections/CuckooFilter.h`
 - `ASL/Collections/CuckooFilterLite.h`
 - `ASL/Collections/DaryHeap.h`
-- `ASL/Collections/DeadlineQueueFast.h`
 - `ASL/Collections/Deque.h`
 - `ASL/Collections/Dictionary.h`
 - `ASL/Collections/DisjointSet.h`
@@ -57,14 +52,13 @@
 - `ASL/Collections/FlatMap.h`
 - `ASL/Collections/FlatSet.h`
 - `ASL/Collections/ForwardLinkedList.h`
+- `ASL/Collections/FreeIndexPool.h`
 - `ASL/Collections/GapBuffer.h`
 - `ASL/Collections/GapBufferBatch.h`
-- `ASL/Collections/HashIndexFast.h`
 - `ASL/Collections/HashSet.h`
 - `ASL/Collections/HeapsAndQueues.h`
 - `ASL/Collections/IndexBinaryHeap.h`
 - `ASL/Collections/IntervalMap.h`
-- `ASL/Collections/IntervalMergeFast.h`
 - `ASL/Collections/IntervalTree.h`
 - `ASL/Collections/IteratorAccess.h`
 - `ASL/Collections/LeftistHeap.h`
@@ -72,14 +66,11 @@
 - `ASL/Collections/LinkedList.h`
 - `ASL/Collections/List.h`
 - `ASL/Collections/LruCacheTtl.h`
-- `ASL/Collections/LruIndexFast.h`
 - `ASL/Collections/LsmMemTable.h`
-- `ASL/Collections/MedianTrackerFast.h`
 - `ASL/Collections/MinMaxHeap.h`
 - `ASL/Collections/MinMaxQueue.h`
 - `ASL/Collections/MinMaxStack.h`
 - `ASL/Collections/MultiDictionary.h`
-- `ASL/Collections/OrderStatisticFast.h`
 - `ASL/Collections/OrderedDictionary.h`
 - `ASL/Collections/PackedBitset.h`
 - `ASL/Collections/PairingHeap.h`
@@ -96,7 +87,7 @@
 - `ASL/Collections/RandomAccessList.h`
 - `ASL/Collections/RangeQueries.h`
 - `ASL/Collections/RankSelectBitvector.h`
-- `ASL/Collections/RingBufferFast.h`
+- `ASL/Collections/RingAverage.h`
 - `ASL/Collections/RoaringBitmap.h`
 - `ASL/Collections/RobinHoodHash.h`
 - `ASL/Collections/RollbackUnionFind.h`
@@ -104,8 +95,7 @@
 - `ASL/Collections/SegmentTree.h`
 - `ASL/Collections/SkewHeap.h`
 - `ASL/Collections/SkipList.h`
-- `ASL/Collections/SortFast.h`
-- `ASL/Collections/SortedArrayOpsFast.h`
+- `ASL/Collections/SmallOrderedSet.h`
 - `ASL/Collections/SortedDictionary.h`
 - `ASL/Collections/SortedList.h`
 - `ASL/Collections/SortedSet.h`
@@ -117,7 +107,6 @@
 - `ASL/Collections/SplayTree.h`
 - `ASL/Collections/SqrtDecomposition.h`
 - `ASL/Collections/Stack.h`
-- `ASL/Collections/StaticBitVectorFast.h`
 - `ASL/Collections/StaticVector.h`
 - `ASL/Collections/Succinct.h`
 - `ASL/Collections/Treap.h`
@@ -1689,106 +1678,6 @@ UInt32 Height() const noexcept
 
 - 返回：根到叶的节点层数。
 - 说明：沿最左路径即可测得高度。由于所有叶子同深度，任何路径长度都等于树高； 该值应为 O(log_t n)，可用于调试时验证平衡不变量。
-## ASL/Collections/BinaryHeapFast.h
-
-#### `BinaryHeapFast`（类型）
-
-```cpp
-class BinaryHeapFast final {
-```
-
-基于连续数组的二叉堆算法集合。
-
-#### `BinaryHeapFast::BinaryHeapFast`（方法）
-
-```cpp
-BinaryHeapFast()
-```
-
-静态类，禁止实例化。
-
-#### `BinaryHeapFast::Heapify`（方法）
-
-```cpp
-static void Heapify(T* data, SizeType count, TComparison comparison)
-```
-
-自底向上原地堆化，复杂度 O(n)。
-
-- 参数 `data`：连续数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `comparison`：comp(a,b) 为 true 表示 a 优先级低于 b。
-- 类型参数 `T`：元素类型，须可移动赋值。
-- 类型参数 `TComparison`：严格弱序比较器。
-#### `BinaryHeapFast::Push`（方法）
-
-```cpp
-static bool Push(T* data, SizeType& count, SizeType capacity, T&& value, TComparison comparison)
-```
-
-向已堆化数组追加一个元素并保持堆性质。
-
-- 参数 `data`：堆数组（调用后 count 增加 1）。
-- 参数 `count`：当前元素个数，成功时自增。
-- 参数 `capacity`：数组容量上限。
-- 参数 `value`：待插入元素（按移动写入）。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型，须可移动赋值。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：容量允许并插入成功返回 true；已满或 data 为空返回 false。
-#### `BinaryHeapFast::Pop`（方法）
-
-```cpp
-static bool Pop(T* data, SizeType& count, T& out, TComparison comparison)
-```
-
-弹出堆顶元素并保持堆性质。
-
-- 参数 `data`：堆数组。
-- 参数 `count`：当前元素个数，成功时自减。
-- 参数 `out`：成功时写入堆顶元素；空堆保持不变。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型，须可移动赋值。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：非空并弹出成功返回 true；空堆返回 false。
-#### `BinaryHeapFast::Top`（方法）
-
-```cpp
-static const T& Top(const T* data) noexcept
-```
-
-读取堆顶元素引用。
-
-- 参数 `data`：堆数组（非空）。
-- 类型参数 `T`：元素类型。
-- 返回：堆顶元素的常量引用。
-#### `BinaryHeapFast::IsHeap`（方法）
-
-```cpp
-static bool IsHeap(const T* data, SizeType count, TComparison comparison)
-```
-
-检查数组是否满足堆性质。
-
-- 参数 `data`：数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：满足堆性质返回 true（0/1 个元素恒为 true）。
-#### `BinaryHeapFast::Sort`（方法）
-
-```cpp
-static void Sort(T* data, SizeType count, TComparison comparison)
-```
-
-原地堆排序：按比较器升序（comp 语义）排列整个数组。
-
-- 参数 `data`：数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型，须可移动赋值。
-- 类型参数 `TComparison`：严格弱序比较器。
 ## ASL/Collections/BitArray.h
 
 #### `BitArray`（类型）
@@ -2070,202 +1959,6 @@ void Swap(BitArray& other) noexcept
 
 - 参数 `other`：参与比较或合并的另一个对象。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-## ASL/Collections/BitBlitFast.h
-
-#### `BitBlitFast`（类型）
-
-```cpp
-class BitBlitFast final {
-```
-
-字对齐批量位运算快速路径。
-
-#### `BitBlitFast::BitBlitFast`（方法）
-
-```cpp
-BitBlitFast()
-```
-
-静态类，禁止实例化。
-
-#### `BitBlitFast::BitsPerWord`（字段）
-
-```cpp
-static constexpr SizeType BitsPerWord = 64
-```
-
-每个 UInt64 字的位数。
-
-#### `BitBlitFast::WordsFor`（方法）
-
-```cpp
-static SizeType WordsFor(SizeType bitCount) noexcept
-```
-
-计算覆盖 bitCount 位所需的 UInt64 字数。
-
-- 参数 `bitCount`：位数。
-- 返回：字数；0 位返回 0。
-#### `BitBlitFast::TailMask`（方法）
-
-```cpp
-static UInt64 TailMask(SizeType bitCount) noexcept
-```
-
-计算最后一个字中有效位的掩码。
-
-- 参数 `bitCount`：位数。
-- 返回：尾字有效位掩码（位数为 64 的倍数时返回 ~0ull）。
-#### `BitBlitFast::AndInto`（方法）
-
-```cpp
-static void AndInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
-```
-
-原地按位与（dst &= src）。
-
-- 参数 `dst`：目标字数组。
-- 参数 `src`：源字数组。
-- 参数 `bitCount`：有效位数。
-#### `BitBlitFast::OrInto`（方法）
-
-```cpp
-static void OrInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
-```
-
-原地按位或（dst |= src）。
-
-- 参数 `dst`：目标字数组。
-- 参数 `src`：源字数组。
-- 参数 `bitCount`：有效位数。
-#### `BitBlitFast::XorInto`（方法）
-
-```cpp
-static void XorInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
-```
-
-原地按位异或（dst ^= src）。
-
-- 参数 `dst`：目标字数组。
-- 参数 `src`：源字数组。
-- 参数 `bitCount`：有效位数。
-#### `BitBlitFast::AndNotInto`（方法）
-
-```cpp
-static void AndNotInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
-```
-
-原地按位清除（dst &= ~src）。
-
-- 参数 `dst`：目标字数组。
-- 参数 `src`：源字数组。
-- 参数 `bitCount`：有效位数。
-#### `BitBlitFast::SetRange`（方法）
-
-```cpp
-static void SetRange(UInt64* words, SizeType bitCount, SizeType start, SizeType length, bool value) noexcept
-```
-
-把指定位区间统一置 1 或清 0（支持任意非对齐起点与长度）。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：总有效位数。
-- 参数 `start`：区间起点（含）。
-- 参数 `length`：区间长度。
-- 参数 `value`：true 置位，false 清除。
-#### `BitBlitFast::CountSetBits`（方法）
-
-```cpp
-static SizeType CountSetBits(const UInt64* words, SizeType bitCount) noexcept
-```
-
-统计有效位中置位（1）的个数。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：有效位数。
-- 返回：置位总数；空位图返回 0。
-#### `BitBlitFast::FindFirstSet`（方法）
-
-```cpp
-static SizeType FindFirstSet(const UInt64* words, SizeType bitCount) noexcept
-```
-
-查找第一个置位位的下标。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：有效位数。
-- 返回：首个置位下标；没有置位返回 InvalidIndex。
-## ASL/Collections/BitFieldFast.h
-
-#### `BitFieldFast`（类型）
-
-```cpp
-class BitFieldFast final {
-```
-
-UInt64 字数组上的跨字位域读写工具。
-
-#### `BitFieldFast::BitFieldFast`（方法）
-
-```cpp
-BitFieldFast()
-```
-
-静态类，禁止实例化。
-
-#### `BitFieldFast::TryExtract`（方法）
-
-```cpp
-static bool TryExtract(const UInt64* words, SizeType wordCount, SizeType bitOffset, UInt32 width, UInt64& output) noexcept
-```
-
-从位数组提取指定偏移与宽度的无符号字段。
-
-- 参数 `words`：位数组（每字 64 位，小端位编号）。
-- 参数 `wordCount`：字个数。
-- 参数 `bitOffset`：字段起始位偏移。
-- 参数 `width`：字段宽度，范围 1..64。
-- 参数 `output`：成功时写入低位对齐的字段值，失败保持不变。
-- 返回：字数组范围足够返回 true；宽度非法或越界返回 false。
-#### `BitFieldFast::TryDeposit`（方法）
-
-```cpp
-static bool TryDeposit(UInt64* words, SizeType wordCount, SizeType bitOffset, UInt32 width, UInt64 value) noexcept
-```
-
-向位数组写入指定偏移与宽度的无符号字段（保留位域外位）。
-
-- 参数 `words`：可写位数组。
-- 参数 `wordCount`：字个数。
-- 参数 `bitOffset`：字段起始位偏移。
-- 参数 `width`：字段宽度，范围 1..64。
-- 参数 `value`：待写入值（仅低 width 位有效）。
-- 返回：成功写入返回 true；宽度非法或越界返回 false 且不改存储。
-#### `BitFieldFast::GetBit`（方法）
-
-```cpp
-static bool GetBit(const UInt64* words, SizeType wordCount, SizeType bitIndex, bool& output) noexcept
-```
-
-读取单个位（0 或 1）。
-
-- 参数 `words`：位数组。
-- 参数 `wordCount`：字个数。
-- 参数 `bitIndex`：位下标。
-- 返回：位值；越界返回 false。
-#### `BitFieldFast::SetBit`（方法）
-
-```cpp
-static bool SetBit(UInt64* words, SizeType wordCount, SizeType bitIndex, bool value) noexcept
-```
-
-设置单个位（不修改其他位）。
-
-- 参数 `words`：可写位数组。
-- 参数 `wordCount`：字个数。
-- 参数 `bitIndex`：位下标。
-- 参数 `value`：目标位值。
-- 返回：位下标越界返回 false 且不修改存储。
 ## ASL/Collections/BitMatrix.h
 
 #### `BitMatrix`（类型）
@@ -2462,190 +2155,57 @@ void SwapColumns(SizeType a, SizeType b)
 
 - 参数 `a`：第一列。
 - 参数 `b`：第二列。
-## ASL/Collections/BitSetIterFast.h
+## ASL/Collections/BlockRangeSum.h
 
-#### `BitSetIterFast`（类型）
-
-```cpp
-class BitSetIterFast final {
-```
-
-UInt64 位图的置位/清零位检索工具。
-
-#### `BitSetIterFast::BitSetIterFast`（方法）
+#### `BlockRangeSum`（类型）
 
 ```cpp
-BitSetIterFast()
+class BlockRangeSum final {
 ```
 
-静态类，禁止实例化。
+平方根分块动态区间求和。
 
-#### `BitSetIterFast::NextSet`（方法）
+#### `BlockRangeSum::Initialize`（方法）
 
 ```cpp
-static SizeType NextSet(const UInt64* words, SizeType bitCount, SizeType start = 0) noexcept
+void Initialize(const Int64* values, SizeType count)
 ```
 
-查找从 start 起第一个置位位。
+用初始数组初始化。
 
-- 参数 `words`：位图字数组。
-- 参数 `bitCount`：有效位数。
-- 参数 `start`：起始位下标。
-- 返回：首个置位下标；无命中返回 InvalidIndex。
-#### `BitSetIterFast::NextClear`（方法）
+- 参数 `values`：初始值数组。
+- 参数 `count`：元素个数。
+#### `BlockRangeSum::PointAdd`（方法）
 
 ```cpp
-static SizeType NextClear(const UInt64* words, SizeType bitCount, SizeType start = 0) noexcept
+bool PointAdd(SizeType index, Int64 delta) noexcept
 ```
 
-查找从 start 起第一个清零位。
+单点增加。
 
-- 参数 `words`：位图字数组。
-- 参数 `bitCount`：有效位数。
-- 参数 `start`：起始位下标。
-- 返回：首个清零位下标；无命中返回 InvalidIndex。
-#### `BitSetIterFast::PrevSet`（方法）
+- 参数 `index`：下标。
+- 参数 `delta`：增量。
+- 返回：下标合法返回 true。
+#### `BlockRangeSum::RangeSum`（方法）
 
 ```cpp
-static SizeType PrevSet(const UInt64* words, SizeType bitCount, SizeType start) noexcept
+Int64 RangeSum(SizeType left, SizeType right) const noexcept
 ```
 
-查找不晚于 start 的最后一个置位位。
+区间 [left, right) 求和。
 
-- 参数 `words`：位图字数组。
-- 参数 `bitCount`：有效位数。
-- 参数 `start`：搜索起点上界（含）；超出有效位时按末位处理。
-- 返回：最后一个置位下标；无命中返回 InvalidIndex。
-#### `BitSetIterFast::CountRange`（方法）
+- 参数 `left`：起始下标（含）。
+- 参数 `right`：结束下标（不含）。
+- 返回：区间和；越界裁剪。
+#### `BlockRangeSum::Size`（方法）
 
 ```cpp
-static SizeType CountRange(const UInt64* words, SizeType bitCount, SizeType bitBegin, SizeType bitEnd) noexcept
+SizeType Size() const noexcept
 ```
 
-统计半开位区间 [bitBegin, bitEnd) 内的置位个数。
+元素个数。
 
-- 参数 `words`：位图字数组。
-- 参数 `bitCount`：有效位数。
-- 参数 `bitBegin`：区间起点（含）。
-- 参数 `bitEnd`：区间终点（不含），超出 bitCount 时截断。
-- 返回：区间内置位个数。
-#### `BitSetIterFast::CollectSet`（方法）
-
-```cpp
-static SizeType CollectSet(const UInt64* words, SizeType bitCount, List<SizeType>& output, SizeType limit = 0)
-```
-
-收集置位下标到列表中。
-
-- 参数 `words`：位图字数组。
-- 参数 `bitCount`：有效位数。
-- 参数 `output`：输出列表（调用前清空）。
-- 参数 `limit`：最多收集个数；0 表示不限制。
-- 返回：实际收集个数。
-## ASL/Collections/BitSetScanFast.h
-
-#### `BitSetScanFast`（类型）
-
-```cpp
-class BitSetScanFast final {
-```
-
-位向量区间操作与置位位扫描工具。
-
-#### `BitSetScanFast::BitSetScanFast`（方法）
-
-```cpp
-BitSetScanFast()
-```
-
-静态类，禁止实例化。
-
-#### `BitSetScanFast::WordCount`（方法）
-
-```cpp
-static SizeType WordCount(SizeType bitCount) noexcept
-```
-
-计算容纳指定位数需要的 UInt64 字个数。
-
-- 参数 `bitCount`：逻辑位数。
-- 返回：字个数；0 位返回 0。
-#### `BitSetScanFast::SetRange`（方法）
-
-```cpp
-static SizeType SetRange(UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
-```
-
-把区间内所有位置为 1（超出逻辑位数的尾部保持为 0）。
-
-- 参数 `words`：位数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `begin`：起始位下标。
-- 参数 `count`：区间位数。
-- 返回：实际置位的位数；空指针或空区间返回 0。
-#### `BitSetScanFast::ClearRange`（方法）
-
-```cpp
-static SizeType ClearRange(UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
-```
-
-把区间内所有位清零。
-
-- 参数 `words`：位数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `begin`：起始位下标。
-- 参数 `count`：区间位数。
-- 返回：实际清除的位数；空指针或空区间返回 0。
-#### `BitSetScanFast::CountRange`（方法）
-
-```cpp
-static SizeType CountRange(const UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
-```
-
-统计区间内置位的个数。
-
-- 参数 `words`：位数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `begin`：起始位下标。
-- 参数 `count`：区间位数。
-- 返回：区间内 1 的个数；空指针或空区间返回 0。
-#### `BitSetScanFast::AnyInRange`（方法）
-
-```cpp
-static bool AnyInRange(const UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
-```
-
-判断区间内是否存在至少一个置位。
-
-- 参数 `words`：位数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `begin`：起始位下标。
-- 参数 `count`：区间位数。
-- 返回：存在置位返回 true；否则返回 false。
-#### `BitSetScanFast::NextSetBit`（方法）
-
-```cpp
-static SizeType NextSetBit(const UInt64* words, SizeType bitCount, SizeType from) noexcept
-```
-
-查找从 from 起第一个置位的位置。
-
-- 参数 `words`：位数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `from`：起始位下标。
-- 返回：首个为 1 的下标；不存在返回 bitCount。
-#### `BitSetScanFast::NextClearBit`（方法）
-
-```cpp
-static SizeType NextClearBit(const UInt64* words, SizeType bitCount, SizeType from) noexcept
-```
-
-查找从 from 起第一个清零的位置。
-
-- 参数 `words`：位数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `from`：起始位下标。
-- 返回：首个为 0 的下标；不存在返回 bitCount。
+- 返回：数量。
 ## ASL/Collections/BloomFilter.h
 
 #### `FnvOffsetBasis`（字段）
@@ -3710,6 +3270,1562 @@ List<T> ToArray() const
 按逻辑顺序导出一份独立副本。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Collections/Collections.h
+
+#### `BinaryHeapFast`（类型）
+
+```cpp
+class BinaryHeapFast final {
+```
+
+基于连续数组的二叉堆算法集合。
+
+#### `BinaryHeapFast::BinaryHeapFast`（方法）
+
+```cpp
+BinaryHeapFast()
+```
+
+静态类，禁止实例化。
+
+#### `BinaryHeapFast::Heapify`（方法）
+
+```cpp
+static void Heapify(T* data, SizeType count, TComparison comparison)
+```
+
+自底向上原地堆化，复杂度 O(n)。
+
+- 参数 `data`：连续数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：comp(a,b) 为 true 表示 a 优先级低于 b。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
+#### `BinaryHeapFast::Push`（方法）
+
+```cpp
+static bool Push(T* data, SizeType& count, SizeType capacity, T&& value, TComparison comparison)
+```
+
+向已堆化数组追加一个元素并保持堆性质。
+
+- 参数 `data`：堆数组（调用后 count 增加 1）。
+- 参数 `count`：当前元素个数，成功时自增。
+- 参数 `capacity`：数组容量上限。
+- 参数 `value`：待插入元素（按移动写入）。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：容量允许并插入成功返回 true；已满或 data 为空返回 false。
+#### `BinaryHeapFast::Pop`（方法）
+
+```cpp
+static bool Pop(T* data, SizeType& count, T& out, TComparison comparison)
+```
+
+弹出堆顶元素并保持堆性质。
+
+- 参数 `data`：堆数组。
+- 参数 `count`：当前元素个数，成功时自减。
+- 参数 `out`：成功时写入堆顶元素；空堆保持不变。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：非空并弹出成功返回 true；空堆返回 false。
+#### `BinaryHeapFast::Top`（方法）
+
+```cpp
+static const T& Top(const T* data) noexcept
+```
+
+读取堆顶元素引用。
+
+- 参数 `data`：堆数组（非空）。
+- 类型参数 `T`：元素类型。
+- 返回：堆顶元素的常量引用。
+#### `BinaryHeapFast::IsHeap`（方法）
+
+```cpp
+static bool IsHeap(const T* data, SizeType count, TComparison comparison)
+```
+
+检查数组是否满足堆性质。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：满足堆性质返回 true（0/1 个元素恒为 true）。
+#### `BinaryHeapFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count, TComparison comparison)
+```
+
+原地堆排序：按比较器升序（comp 语义）排列整个数组。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：严格弱序比较器。
+#### `BitBlitFast`（类型）
+
+```cpp
+class BitBlitFast final {
+```
+
+字对齐批量位运算快速路径。
+
+#### `BitBlitFast::BitBlitFast`（方法）
+
+```cpp
+BitBlitFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitBlitFast::BitsPerWord`（字段）
+
+```cpp
+static constexpr SizeType BitsPerWord = 64
+```
+
+每个 UInt64 字的位数。
+
+#### `BitBlitFast::WordsFor`（方法）
+
+```cpp
+static SizeType WordsFor(SizeType bitCount) noexcept
+```
+
+计算覆盖 bitCount 位所需的 UInt64 字数。
+
+- 参数 `bitCount`：位数。
+- 返回：字数；0 位返回 0。
+#### `BitBlitFast::TailMask`（方法）
+
+```cpp
+static UInt64 TailMask(SizeType bitCount) noexcept
+```
+
+计算最后一个字中有效位的掩码。
+
+- 参数 `bitCount`：位数。
+- 返回：尾字有效位掩码（位数为 64 的倍数时返回 ~0ull）。
+#### `BitBlitFast::AndInto`（方法）
+
+```cpp
+static void AndInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位与（dst &= src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::OrInto`（方法）
+
+```cpp
+static void OrInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位或（dst |= src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::XorInto`（方法）
+
+```cpp
+static void XorInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位异或（dst ^= src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::AndNotInto`（方法）
+
+```cpp
+static void AndNotInto(UInt64* dst, const UInt64* src, SizeType bitCount) noexcept
+```
+
+原地按位清除（dst &= ~src）。
+
+- 参数 `dst`：目标字数组。
+- 参数 `src`：源字数组。
+- 参数 `bitCount`：有效位数。
+#### `BitBlitFast::SetRange`（方法）
+
+```cpp
+static void SetRange(UInt64* words, SizeType bitCount, SizeType start, SizeType length, bool value) noexcept
+```
+
+把指定位区间统一置 1 或清 0（支持任意非对齐起点与长度）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：总有效位数。
+- 参数 `start`：区间起点（含）。
+- 参数 `length`：区间长度。
+- 参数 `value`：true 置位，false 清除。
+#### `BitBlitFast::CountSetBits`（方法）
+
+```cpp
+static SizeType CountSetBits(const UInt64* words, SizeType bitCount) noexcept
+```
+
+统计有效位中置位（1）的个数。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：有效位数。
+- 返回：置位总数；空位图返回 0。
+#### `BitBlitFast::FindFirstSet`（方法）
+
+```cpp
+static SizeType FindFirstSet(const UInt64* words, SizeType bitCount) noexcept
+```
+
+查找第一个置位位的下标。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：有效位数。
+- 返回：首个置位下标；没有置位返回 InvalidIndex。
+#### `BitFieldFast`（类型）
+
+```cpp
+class BitFieldFast final {
+```
+
+UInt64 字数组上的跨字位域读写工具。
+
+#### `BitFieldFast::BitFieldFast`（方法）
+
+```cpp
+BitFieldFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitFieldFast::TryExtract`（方法）
+
+```cpp
+static bool TryExtract(const UInt64* words, SizeType wordCount, SizeType bitOffset, UInt32 width, UInt64& output) noexcept
+```
+
+从位数组提取指定偏移与宽度的无符号字段。
+
+- 参数 `words`：位数组（每字 64 位，小端位编号）。
+- 参数 `wordCount`：字个数。
+- 参数 `bitOffset`：字段起始位偏移。
+- 参数 `width`：字段宽度，范围 1..64。
+- 参数 `output`：成功时写入低位对齐的字段值，失败保持不变。
+- 返回：字数组范围足够返回 true；宽度非法或越界返回 false。
+#### `BitFieldFast::TryDeposit`（方法）
+
+```cpp
+static bool TryDeposit(UInt64* words, SizeType wordCount, SizeType bitOffset, UInt32 width, UInt64 value) noexcept
+```
+
+向位数组写入指定偏移与宽度的无符号字段（保留位域外位）。
+
+- 参数 `words`：可写位数组。
+- 参数 `wordCount`：字个数。
+- 参数 `bitOffset`：字段起始位偏移。
+- 参数 `width`：字段宽度，范围 1..64。
+- 参数 `value`：待写入值（仅低 width 位有效）。
+- 返回：成功写入返回 true；宽度非法或越界返回 false 且不改存储。
+#### `BitFieldFast::GetBit`（方法）
+
+```cpp
+static bool GetBit(const UInt64* words, SizeType wordCount, SizeType bitIndex, bool& output) noexcept
+```
+
+读取单个位（0 或 1）。
+
+- 参数 `words`：位数组。
+- 参数 `wordCount`：字个数。
+- 参数 `bitIndex`：位下标。
+- 返回：位值；越界返回 false。
+#### `BitFieldFast::SetBit`（方法）
+
+```cpp
+static bool SetBit(UInt64* words, SizeType wordCount, SizeType bitIndex, bool value) noexcept
+```
+
+设置单个位（不修改其他位）。
+
+- 参数 `words`：可写位数组。
+- 参数 `wordCount`：字个数。
+- 参数 `bitIndex`：位下标。
+- 参数 `value`：目标位值。
+- 返回：位下标越界返回 false 且不修改存储。
+#### `BitSetIterFast`（类型）
+
+```cpp
+class BitSetIterFast final {
+```
+
+UInt64 位图的置位/清零位检索工具。
+
+#### `BitSetIterFast::BitSetIterFast`（方法）
+
+```cpp
+BitSetIterFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitSetIterFast::NextSet`（方法）
+
+```cpp
+static SizeType NextSet(const UInt64* words, SizeType bitCount, SizeType start = 0) noexcept
+```
+
+查找从 start 起第一个置位位。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `start`：起始位下标。
+- 返回：首个置位下标；无命中返回 InvalidIndex。
+#### `BitSetIterFast::NextClear`（方法）
+
+```cpp
+static SizeType NextClear(const UInt64* words, SizeType bitCount, SizeType start = 0) noexcept
+```
+
+查找从 start 起第一个清零位。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `start`：起始位下标。
+- 返回：首个清零位下标；无命中返回 InvalidIndex。
+#### `BitSetIterFast::PrevSet`（方法）
+
+```cpp
+static SizeType PrevSet(const UInt64* words, SizeType bitCount, SizeType start) noexcept
+```
+
+查找不晚于 start 的最后一个置位位。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `start`：搜索起点上界（含）；超出有效位时按末位处理。
+- 返回：最后一个置位下标；无命中返回 InvalidIndex。
+#### `BitSetIterFast::CountRange`（方法）
+
+```cpp
+static SizeType CountRange(const UInt64* words, SizeType bitCount, SizeType bitBegin, SizeType bitEnd) noexcept
+```
+
+统计半开位区间 [bitBegin, bitEnd) 内的置位个数。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `bitBegin`：区间起点（含）。
+- 参数 `bitEnd`：区间终点（不含），超出 bitCount 时截断。
+- 返回：区间内置位个数。
+#### `BitSetIterFast::CollectSet`（方法）
+
+```cpp
+static SizeType CollectSet(const UInt64* words, SizeType bitCount, List<SizeType>& output, SizeType limit = 0)
+```
+
+收集置位下标到列表中。
+
+- 参数 `words`：位图字数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `output`：输出列表（调用前清空）。
+- 参数 `limit`：最多收集个数；0 表示不限制。
+- 返回：实际收集个数。
+#### `BitSetScanFast`（类型）
+
+```cpp
+class BitSetScanFast final {
+```
+
+位向量区间操作与置位位扫描工具。
+
+#### `BitSetScanFast::BitSetScanFast`（方法）
+
+```cpp
+BitSetScanFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitSetScanFast::WordCount`（方法）
+
+```cpp
+static SizeType WordCount(SizeType bitCount) noexcept
+```
+
+计算容纳指定位数需要的 UInt64 字个数。
+
+- 参数 `bitCount`：逻辑位数。
+- 返回：字个数；0 位返回 0。
+#### `BitSetScanFast::SetRange`（方法）
+
+```cpp
+static SizeType SetRange(UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+把区间内所有位置为 1（超出逻辑位数的尾部保持为 0）。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：实际置位的位数；空指针或空区间返回 0。
+#### `BitSetScanFast::ClearRange`（方法）
+
+```cpp
+static SizeType ClearRange(UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+把区间内所有位清零。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：实际清除的位数；空指针或空区间返回 0。
+#### `BitSetScanFast::CountRange`（方法）
+
+```cpp
+static SizeType CountRange(const UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+统计区间内置位的个数。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：区间内 1 的个数；空指针或空区间返回 0。
+#### `BitSetScanFast::AnyInRange`（方法）
+
+```cpp
+static bool AnyInRange(const UInt64* words, SizeType bitCount, SizeType begin, SizeType count) noexcept
+```
+
+判断区间内是否存在至少一个置位。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `begin`：起始位下标。
+- 参数 `count`：区间位数。
+- 返回：存在置位返回 true；否则返回 false。
+#### `BitSetScanFast::NextSetBit`（方法）
+
+```cpp
+static SizeType NextSetBit(const UInt64* words, SizeType bitCount, SizeType from) noexcept
+```
+
+查找从 from 起第一个置位的位置。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `from`：起始位下标。
+- 返回：首个为 1 的下标；不存在返回 bitCount。
+#### `BitSetScanFast::NextClearBit`（方法）
+
+```cpp
+static SizeType NextClearBit(const UInt64* words, SizeType bitCount, SizeType from) noexcept
+```
+
+查找从 from 起第一个清零的位置。
+
+- 参数 `words`：位数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `from`：起始位下标。
+- 返回：首个为 0 的下标；不存在返回 bitCount。
+#### `DeadlineQueueFast`（类型）
+
+```cpp
+class DeadlineQueueFast final {
+```
+
+绑定外部数组的截止时刻小顶堆。
+
+#### `DeadlineQueueFast::DeadlineQueueFast`（方法）
+
+```cpp
+DeadlineQueueFast() noexcept
+```
+
+构造未绑定的空队列。
+
+#### `DeadlineQueueFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt64* deadlines, UInt32* ids, SizeType capacity) noexcept
+```
+
+绑定截止时刻与 ID 数组并清空。
+
+- 参数 `deadlines`：UInt64 截止时刻数组。
+- 参数 `ids`：UInt32 任务 ID 数组。
+- 参数 `capacity`：容量，两数组均须至少该长度。
+- 返回：参数合法返回 true。
+#### `DeadlineQueueFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空队列计数。
+
+#### `DeadlineQueueFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前元素数。
+
+- 返回：队列长度。
+#### `DeadlineQueueFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+队列容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `DeadlineQueueFast::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空。
+
+- 返回：计数为 0 返回 true。
+#### `DeadlineQueueFast::IsFull`（方法）
+
+```cpp
+bool IsFull() const noexcept
+```
+
+是否已满。
+
+- 返回：未绑定或计数等于容量返回 true。
+#### `DeadlineQueueFast::Push`（方法）
+
+```cpp
+bool Push(UInt64 deadline, UInt32 id) noexcept
+```
+
+入队一个定时任务。
+
+- 参数 `deadline`：截止时刻。
+- 参数 `id`：任务 ID。
+- 返回：未满返回 true。
+#### `DeadlineQueueFast::Peek`（方法）
+
+```cpp
+bool Peek(UInt64& deadline, UInt32& id) const noexcept
+```
+
+读取堆顶（最早截止）任务而不出队。
+
+- 参数 `deadline`：成功时写入截止时刻。
+- 参数 `id`：成功时写入任务 ID。
+- 返回：非空返回 true。
+#### `DeadlineQueueFast::Pop`（方法）
+
+```cpp
+bool Pop(UInt64& deadline, UInt32& id) noexcept
+```
+
+弹出最早截止任务。
+
+- 参数 `deadline`：成功时写入截止时刻。
+- 参数 `id`：成功时写入任务 ID。
+- 返回：非空返回 true；空队列输出不变。
+#### `DeadlineQueueFast::CountExpired`（方法）
+
+```cpp
+SizeType CountExpired(UInt64 now) const noexcept
+```
+
+统计截止时刻不晚于 now 的任务数。
+
+- 参数 `now`：当前时刻。
+- 返回：已到期数量。
+#### `HashIndexFast`（类型）
+
+```cpp
+class HashIndexFast final {
+```
+
+64 位键到 32 位值的开放寻址哈希索引。
+
+#### `HashIndexFast::Slot`（类型）
+
+```cpp
+struct Slot {
+```
+
+哈希槽：键、值与使用状态。
+
+#### `HashIndexFast::Slot::Key`（字段）
+
+```cpp
+UInt64 Key
+```
+
+键值（State 为 0 时无意义）。
+
+#### `HashIndexFast::Slot::Value`（字段）
+
+```cpp
+UInt32 Value
+```
+
+映射到的 32 位值。
+
+#### `HashIndexFast::Slot::State`（字段）
+
+```cpp
+UInt8 State
+```
+
+槽状态：0 空，1 占用，2 墓碑。
+
+#### `HashIndexFast::HashIndexFast`（方法）
+
+```cpp
+HashIndexFast()
+```
+
+构造空索引。
+
+#### `HashIndexFast::Mix`（方法）
+
+```cpp
+static UInt64 Mix(UInt64 key) noexcept
+```
+
+splitmix64 混合函数。
+
+- 参数 `key`：原始 64 位键。
+- 返回：雪崩混合后的 64 位哈希值。
+#### `HashIndexFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前映射条目数。
+
+- 返回：有效键值对个数。
+#### `HashIndexFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+当前槽数组容量（2 的幂）。
+
+- 返回：槽个数；未分配时为 0。
+#### `HashIndexFast::Clear`（方法）
+
+```cpp
+void Clear()
+```
+
+清空所有映射但保留容量。
+
+#### `HashIndexFast::Reserve`（方法）
+
+```cpp
+bool Reserve(SizeType expectedCount)
+```
+
+预留容量以容纳期望条目数，必要时原地重哈希。
+
+- 参数 `expectedCount`：期望下界。
+- 返回：成功（含已足够）返回 true。
+#### `HashIndexFast::Insert`（方法）
+
+```cpp
+bool Insert(UInt64 key, UInt32 value)
+```
+
+插入新键；键已存在时失败且不覆盖。
+
+- 参数 `key`：键。
+- 参数 `value`：关联值。
+- 返回：插入成功返回 true；键已存在返回 false。
+#### `HashIndexFast::Set`（方法）
+
+```cpp
+bool Set(UInt64 key, UInt32 value)
+```
+
+写入键值：键存在时覆盖值，不存在时插入。
+
+- 参数 `key`：键。
+- 参数 `value`：新值。
+- 返回：创建了新条目返回 true，覆盖已有条目返回 false。
+#### `HashIndexFast::Find`（方法）
+
+```cpp
+bool Find(UInt64 key, UInt32& value) const noexcept
+```
+
+按键查找关联值。
+
+- 参数 `key`：键。
+- 参数 `value`：命中时写入关联值，未命中保持不变。
+- 返回：命中返回 true。
+#### `HashIndexFast::Erase`（方法）
+
+```cpp
+bool Erase(UInt64 key) noexcept
+```
+
+按键删除条目（写入墓碑）。
+
+- 参数 `key`：键。
+- 返回：键存在并删除返回 true；不存在返回 false。
+#### `HashIndexFast::Slots`（方法）
+
+```cpp
+const List<Slot>& Slots() const noexcept
+```
+
+只读访问槽数组（用于遍历或诊断）。
+
+- 返回：槽列表常量引用。
+#### `SortFast`（类型）
+
+```cpp
+class SortFast final {
+```
+
+连续数组的原地内省排序。
+
+#### `SortFast::SortFast`（方法）
+
+```cpp
+SortFast()
+```
+
+静态类，禁止实例化。
+
+#### `SortFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count, TComparison comparison)
+```
+
+以严格弱序比较器排序原始数组区间。
+
+- 参数 `data`：数组首指针（可为空，此时 count 必须为 0）。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值。
+- 类型参数 `TComparison`：返回 a < b 的比较器类型。
+#### `SortFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count)
+```
+
+以默认升序排序原始数组区间。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：元素类型，须支持 operator< 与移动赋值。
+#### `SortFast::SortList`（方法）
+
+```cpp
+static void SortList(List<T>& list, TComparison comparison)
+```
+
+以严格弱序比较器原地排序 List。
+
+- 参数 `list`：待排序列表。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：比较器类型。
+#### `SortFast::SortList`（方法）
+
+```cpp
+static void SortList(List<T>& list)
+```
+
+按默认升序原地排序 List。
+
+- 参数 `list`：待排序列表。
+- 类型参数 `T`：元素类型，须支持 operator<。
+#### `SortFast::IsSorted`（方法）
+
+```cpp
+static bool IsSorted(const T* data, SizeType count, TComparison comparison)
+```
+
+检查区间是否已按比较器非递减排列。
+
+- 参数 `data`：数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：比较器类型。
+- 返回：已排序返回 true；空区间返回 true。
+#### `IntervalMergeFast`（类型）
+
+```cpp
+class IntervalMergeFast final {
+```
+
+半开区间归并工具。
+
+#### `IntervalMergeFast::Interval`（类型）
+
+```cpp
+struct Interval {
+```
+
+半开区间 [Begin, End)，Begin >= End 视为空区间并忽略。
+
+#### `IntervalMergeFast::Interval::Begin`（字段）
+
+```cpp
+Int64 Begin
+```
+
+区间起点（含）。
+
+#### `IntervalMergeFast::Interval::End`（字段）
+
+```cpp
+Int64 End
+```
+
+区间终点（不含）。
+
+#### `IntervalMergeFast::IntervalMergeFast`（方法）
+
+```cpp
+IntervalMergeFast()
+```
+
+静态类，禁止实例化。
+
+#### `IntervalMergeFast::TryMergeSorted`（方法）
+
+```cpp
+static bool TryMergeSorted(const Interval* input, SizeType count, Interval* output, SizeType capacity, SizeType& outputCount, bool mergeTouching = true)
+```
+
+合并已按 Begin 升序排列的区间列表。
+
+- 参数 `input`：已排序区间数组。
+- 参数 `count`：区间个数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：输出缓冲容量（至少为有效区间数）。
+- 参数 `outputCount`：成功时写入合并后的区间数；失败保持不变。
+- 参数 `mergeTouching`：true 时 next.Begin == current.End 也合并。
+- 返回：容量足够并成功返回 true；容量不足或参数非法返回 false。
+#### `IntervalMergeFast::SortAndMerge`（方法）
+
+```cpp
+static bool SortAndMerge(const Interval* intervals, SizeType count, Interval* output, SizeType capacity, SizeType& outputCount, bool mergeTouching = true)
+```
+
+把任意顺序的区间排序后合并到输出缓冲。
+
+- 参数 `intervals`：输入区间数组（不会被修改）。
+- 参数 `count`：区间个数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：输出缓冲容量（至少为有效区间数）。
+- 参数 `outputCount`：成功时写入合并后的区间数；失败保持不变。
+- 参数 `mergeTouching`：true 时首尾相接也合并。
+- 返回：成功返回 true；容量不足或参数非法返回 false。
+#### `IntervalMergeFast::CoveredLength`（方法）
+
+```cpp
+static UInt64 CoveredLength(const Interval* intervals, SizeType count, bool mergeTouching = true)
+```
+
+计算合并后的总覆盖长度（半开区间并集大小）。
+
+- 参数 `intervals`：已排序区间数组。
+- 参数 `count`：区间个数。
+- 参数 `mergeTouching`：首尾相接是否合并（不影响总长度）。
+- 返回：所有非空区间并集的总长度（UInt64 累加）。
+#### `LruIndexFast`（类型）
+
+```cpp
+class LruIndexFast final {
+```
+
+绑定外部数组的定长 UInt32 键 LRU 索引。
+
+#### `LruIndexFast::NoKey`（方法）
+
+```cpp
+static constexpr UInt32 NoKey() noexcept
+```
+
+无效键/无淘汰哨兵值。
+
+- 返回：0xFFFFFFFF。
+#### `LruIndexFast::LruIndexFast`（方法）
+
+```cpp
+LruIndexFast() noexcept
+```
+
+构造未绑定的空索引。
+
+#### `LruIndexFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt32* keys, Int32* prev, Int32* next, SizeType capacity) noexcept
+```
+
+绑定键与链表数组并清空。
+
+- 参数 `keys`：UInt32 键数组。
+- 参数 `prev`：前驱下标数组。
+- 参数 `next`：后继下标数组。
+- 参数 `capacity`：最大缓存槽数。
+- 返回：参数合法返回 true。
+#### `LruIndexFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空索引并标记所有槽位空闲。
+
+#### `LruIndexFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前缓存条目数。
+
+- 返回：活动条目数。
+#### `LruIndexFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+缓存容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `LruIndexFast::Contains`（方法）
+
+```cpp
+bool Contains(UInt32 key) const noexcept
+```
+
+查询键是否存在且不改变顺序。
+
+- 参数 `key`：目标键。
+- 返回：存在返回 true。
+#### `LruIndexFast::Touch`（方法）
+
+```cpp
+bool Touch(UInt32 key) noexcept
+```
+
+命中键时将其提升到 MRU。
+
+- 参数 `key`：目标键。
+- 返回：存在并提升返回 true；未命中返回 false。
+#### `LruIndexFast::InsertOrTouch`（方法）
+
+```cpp
+Int32 InsertOrTouch(UInt32 key, UInt32& evicted) noexcept
+```
+
+插入或提升键，必要时淘汰 LRU 条目。
+
+- 参数 `key`：目标键。
+- 参数 `evicted`：成功时写入被淘汰键；无淘汰为 NoKey()。
+- 返回：写入或提升的槽位下标；未绑定返回 -1。
+#### `LruIndexFast::LeastRecentKey`（方法）
+
+```cpp
+bool LeastRecentKey(UInt32& key) const noexcept
+```
+
+读取最久未使用键。
+
+- 参数 `key`：成功时写入键。
+- 返回：非空返回 true。
+#### `LruIndexFast::MostRecentKey`（方法）
+
+```cpp
+bool MostRecentKey(UInt32& key) const noexcept
+```
+
+读取最近使用键。
+
+- 参数 `key`：成功时写入键。
+- 返回：非空返回 true。
+#### `LruIndexFast::Remove`（方法）
+
+```cpp
+bool Remove(UInt32 key) noexcept
+```
+
+按键删除条目。
+
+- 参数 `key`：目标键。
+- 返回：找到并删除返回 true。
+#### `MedianTrackerFast`（类型）
+
+```cpp
+class MedianTrackerFast final {
+```
+
+固定容量升序样本集合与统计查询。
+
+#### `MedianTrackerFast::MedianTrackerFast`（方法）
+
+```cpp
+MedianTrackerFast() noexcept
+```
+
+构造未绑定存储的空跟踪器。
+
+#### `MedianTrackerFast::Bind`（方法）
+
+```cpp
+bool Bind(Int32* storage, SizeType capacity) noexcept
+```
+
+绑定调用方存储并清空样本计数。
+
+- 参数 `storage`：可写 Int32 数组。
+- 参数 `capacity`：数组容量。
+- 返回：绑定成功返回 true；空指针或零容量返回 false。
+#### `MedianTrackerFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空样本计数（不修改底层数组内容）。
+
+#### `MedianTrackerFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前样本个数。
+
+- 返回：已插入样本数。
+#### `MedianTrackerFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+样本容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `MedianTrackerFast::IsFull`（方法）
+
+```cpp
+bool IsFull() const noexcept
+```
+
+是否已满。
+
+- 返回：样本数等于容量返回 true。
+#### `MedianTrackerFast::Add`（方法）
+
+```cpp
+bool Add(Int32 value) noexcept
+```
+
+保持升序插入一个样本。
+
+- 参数 `value`：待插入值。
+- 返回：未绑定或已满返回 false；插入成功返回 true。
+#### `MedianTrackerFast::ValueAt`（方法）
+
+```cpp
+bool ValueAt(SizeType index, Int32& result) const noexcept
+```
+
+读取升序样本中指定下标的元素。
+
+- 参数 `index`：0 基下标。
+- 参数 `result`：成功时写入元素值。
+- 返回：下标有效返回 true；否则返回 false。
+#### `MedianTrackerFast::Median`（方法）
+
+```cpp
+bool Median(double& result) const noexcept
+```
+
+计算中位数（偶数个样本时取中间两值平均）。
+
+- 参数 `result`：非空时写入中位数。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Percentile`（方法）
+
+```cpp
+bool Percentile(UInt32 percent, Int32& result) const noexcept
+```
+
+按最近排名取百分位（下标 floor(percent × (n-1) / 100)）。
+
+- 参数 `percent`：百分位，范围 0..100，越界时钳制。
+- 参数 `result`：非空时写入对应样本。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Min`（方法）
+
+```cpp
+bool Min(Int32& result) const noexcept
+```
+
+读取最小值。
+
+- 参数 `result`：非空时写入最小值。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Max`（方法）
+
+```cpp
+bool Max(Int32& result) const noexcept
+```
+
+读取最大值。
+
+- 参数 `result`：非空时写入最大值。
+- 返回：存在样本返回 true；为空返回 false。
+#### `MedianTrackerFast::Contains`（方法）
+
+```cpp
+bool Contains(Int32 value) const noexcept
+```
+
+判断样本集合是否包含指定值（二分查找）。
+
+- 参数 `value`：查找值。
+- 返回：存在返回 true。
+#### `OrderStatisticFast`（类型）
+
+```cpp
+class OrderStatisticFast final {
+```
+
+绑定外部数组的 Fenwick 树与顺序统计查询。
+
+#### `OrderStatisticFast::OrderStatisticFast`（方法）
+
+```cpp
+OrderStatisticFast() noexcept
+```
+
+构造未绑定数组的空树。
+
+#### `OrderStatisticFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt32* tree, SizeType size) noexcept
+```
+
+绑定调用方提供的 Fenwick 树数组并清零。
+
+- 参数 `tree`：长度至少为 size+1 的可写数组。
+- 参数 `size`：逻辑元素个数。
+- 返回：绑定成功返回 true；空指针或 size 为 0 返回 false。
+#### `OrderStatisticFast::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+把整棵树清零并重置为无权重状态。
+
+#### `OrderStatisticFast::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+返回逻辑元素个数。
+
+- 返回：元素个数；未绑定为 0。
+#### `OrderStatisticFast::Add`（方法）
+
+```cpp
+bool Add(SizeType index, UInt32 delta) noexcept
+```
+
+给指定下标的权重累加非负增量。
+
+- 参数 `index`：0 基下标。
+- 参数 `delta`：增量。
+- 返回：下标合法返回 true；未绑定或越界返回 false。
+#### `OrderStatisticFast::PrefixSum`（方法）
+
+```cpp
+UInt32 PrefixSum(SizeType count) const noexcept
+```
+
+查询前 count 个元素的权重和。
+
+- 参数 `count`：元素个数，大于 size 时按 size 处理。
+- 返回：[0, min(count, Size())) 的权重和。
+#### `OrderStatisticFast::RangeSum`（方法）
+
+```cpp
+UInt32 RangeSum(SizeType begin, SizeType end) const noexcept
+```
+
+查询半开区间 [begin, end) 的权重和。
+
+- 参数 `begin`：起始下标，超过 size 时钳制。
+- 参数 `end`：结束下标，超过 size 时钳制。
+- 返回：区间权重和；end 不大于 begin 时返回 0。
+#### `OrderStatisticFast::Total`（方法）
+
+```cpp
+UInt32 Total() const noexcept
+```
+
+返回全部元素的权重和。
+
+- 返回：总权重。
+#### `OrderStatisticFast::FindByOrder`（方法）
+
+```cpp
+SizeType FindByOrder(UInt32 order) const noexcept
+```
+
+按权重序号查找所在下标。
+
+- 参数 `order`：0 基权重序号，范围为 [0, Total())。
+- 返回：最小满足前缀和大于 order 的下标；越界或无权重返回 Size()。
+#### `RingBufferFast`（类型）
+
+```cpp
+class RingBufferFast final {
+```
+
+基于调用方提供的 2 的幂容量字节缓冲的环形队列。
+
+#### `RingBufferFast::RingBufferFast`（方法）
+
+```cpp
+RingBufferFast() noexcept
+```
+
+构造空环形缓冲（未绑定存储）。
+
+#### `RingBufferFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt8* storage, SizeType capacity) noexcept
+```
+
+绑定外部存储并复位读写指针。
+
+- 参数 `storage`：外部字节数组，长度必须为 2 的幂且非 0。
+- 参数 `capacity`：字节容量。
+- 返回：容量合法并绑定成功返回 true；否则保持原有状态返回 false。
+#### `RingBufferFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空队列但保留外部存储绑定。
+
+#### `RingBufferFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前已存字节数。
+
+- 返回：队列长度。
+#### `RingBufferFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+绑定容量。
+
+- 返回：容量字节数；未绑定时为 0。
+#### `RingBufferFast::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+队列是否为空。
+
+- 返回：无字节返回 true。
+#### `RingBufferFast::IsFull`（方法）
+
+```cpp
+bool IsFull() const noexcept
+```
+
+队列是否已满。
+
+- 返回：已存字节等于容量返回 true。
+#### `RingBufferFast::PushBack`（方法）
+
+```cpp
+bool PushBack(UInt8 value) noexcept
+```
+
+从队尾写入单个字节。
+
+- 参数 `value`：待写入字节。
+- 返回：成功返回 true；未绑定或已满返回 false。
+#### `RingBufferFast::PushBack`（方法）
+
+```cpp
+SizeType PushBack(StringView bytes) noexcept
+```
+
+从队尾批量写入字节，写满即止。
+
+- 参数 `bytes`：待写入字节视图。
+- 返回：实际写入的字节数（0 到 min(bytes.Length(), 剩余容量)）。
+#### `RingBufferFast::PopFront`（方法）
+
+```cpp
+bool PopFront(UInt8& value) noexcept
+```
+
+弹出队首单个字节。
+
+- 参数 `value`：成功时写入字节；失败保持不变。
+- 返回：成功返回 true；空队列或未绑定返回 false。
+#### `RingBufferFast::FrontContiguous`（方法）
+
+```cpp
+StringView FrontContiguous() const noexcept
+```
+
+获取队首连续可读片段（不跨回绕点）。
+
+- 返回：连续可读字节视图；空队列或未绑定返回空视图。
+#### `RingBufferFast::Consume`（方法）
+
+```cpp
+SizeType Consume(SizeType count) noexcept
+```
+
+从队首消费指定字节数。
+
+- 参数 `count`：消费字节数；超过当前长度时全部消费。
+- 返回：实际消费的字节数。
+#### `SortedArrayOpsFast`（类型）
+
+```cpp
+class SortedArrayOpsFast final {
+```
+
+升序数组的二分查找与原地维护工具。
+
+#### `SortedArrayOpsFast::SortedArrayOpsFast`（方法）
+
+```cpp
+SortedArrayOpsFast()
+```
+
+静态类，禁止实例化。
+
+#### `SortedArrayOpsFast::LowerBound`（方法）
+
+```cpp
+static SizeType LowerBound(const T* data, SizeType count, const T& value) noexcept
+```
+
+返回第一个不小于 value 的下标。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：查找值。
+- 类型参数 `T`：可比较元素类型。
+- 返回：插入位置；全部小于 value 时返回 count。
+#### `SortedArrayOpsFast::UpperBound`（方法）
+
+```cpp
+static SizeType UpperBound(const T* data, SizeType count, const T& value) noexcept
+```
+
+返回第一个大于 value 的下标。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：查找值。
+- 类型参数 `T`：可比较元素类型。
+- 返回：上界位置；全部不大于 value 时返回 count。
+#### `SortedArrayOpsFast::Contains`（方法）
+
+```cpp
+static bool Contains(const T* data, SizeType count, const T& value) noexcept
+```
+
+判断升序数组是否包含 value。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：查找值。
+- 类型参数 `T`：可比较元素类型。
+- 返回：存在相等元素返回 true。
+#### `SortedArrayOpsFast::Insert`（方法）
+
+```cpp
+static bool Insert(T* data, SizeType& count, SizeType capacity, const T& value)
+```
+
+把 value 插入升序数组并保持有序（允许重复值）。
+
+- 参数 `data`：固定容量数组。
+- 参数 `count`：当前元素个数，成功时加 1。
+- 参数 `capacity`：数组容量。
+- 参数 `value`：待插入值。
+- 类型参数 `T`：可拷贝赋值元素类型。
+- 返回：空间足够并插入成功返回 true；满或空指针返回 false。
+#### `SortedArrayOpsFast::Erase`（方法）
+
+```cpp
+static bool Erase(T* data, SizeType& count, const T& value)
+```
+
+删除升序数组中第一个等于 value 的元素。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：当前元素个数，成功时减 1。
+- 参数 `value`：待删除值。
+- 类型参数 `T`：可比较且可赋值元素类型。
+- 返回：找到并删除返回 true；未找到或空指针返回 false。
+#### `SortedArrayOpsFast::Unique`（方法）
+
+```cpp
+static SizeType Unique(T* data, SizeType count)
+```
+
+原地去除升序数组中的相邻重复元素。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：可比较且可赋值元素类型。
+- 返回：去重后的元素个数；空指针返回 0。
+#### `StaticBitVectorFast`（类型）
+
+```cpp
+class StaticBitVectorFast final {
+```
+
+基于外部 UInt64 字数组的位向量统计与定位工具。
+
+#### `StaticBitVectorFast::StaticBitVectorFast`（方法）
+
+```cpp
+StaticBitVectorFast()
+```
+
+静态类，禁止实例化。
+
+#### `StaticBitVectorFast::ClearAll`（方法）
+
+```cpp
+static void ClearAll(UInt64* words, SizeType wordCount) noexcept
+```
+
+清零整个字数组。
+
+- 参数 `words`：字数组。
+- 参数 `wordCount`：字个数。
+#### `StaticBitVectorFast::SetBit`（方法）
+
+```cpp
+static bool SetBit(UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+置位指定下标（越界忽略）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：位下标。
+- 返回：下标在范围内并成功置位返回 true。
+#### `StaticBitVectorFast::ClearBit`（方法）
+
+```cpp
+static bool ClearBit(UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+清除指定下标（越界忽略）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：位下标。
+- 返回：下标在范围内返回 true。
+#### `StaticBitVectorFast::GetBit`（方法）
+
+```cpp
+static bool GetBit(const UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+读取指定下标的位值。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：位下标。
+- 返回：位为 1 返回 true；为 0 或越界返回 false。
+#### `StaticBitVectorFast::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt64* words, SizeType bitCount) noexcept
+```
+
+统计逻辑位范围内置位的总数。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 返回：置位个数。
+#### `StaticBitVectorFast::Rank`（方法）
+
+```cpp
+static SizeType Rank(const UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
+```
+
+统计下标小于 bitIndex 的置位数（Rank 查询）。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `bitIndex`：上界下标，超过 bitCount 时按 bitCount 处理。
+- 返回：[0, min(bitIndex, bitCount)) 内置位个数。
+#### `StaticBitVectorFast::Select`（方法）
+
+```cpp
+static SizeType Select(const UInt64* words, SizeType bitCount, SizeType order) noexcept
+```
+
+选择第 order 个置位（从 0 开始）的下标。
+
+- 参数 `words`：字数组。
+- 参数 `bitCount`：逻辑位数。
+- 参数 `order`：置位序号，从 0 开始。
+- 返回：对应位下标；不存在返回 bitCount。
 ## ASL/Collections/CompactBitStructures.h
 
 #### `RankSelectBitvector`（类型）
@@ -4922,123 +6038,6 @@ bool IsEmpty() const noexcept
 是否为空。
 
 - 返回：空堆返回 true。
-## ASL/Collections/DeadlineQueueFast.h
-
-#### `DeadlineQueueFast`（类型）
-
-```cpp
-class DeadlineQueueFast final {
-```
-
-绑定外部数组的截止时刻小顶堆。
-
-#### `DeadlineQueueFast::DeadlineQueueFast`（方法）
-
-```cpp
-DeadlineQueueFast() noexcept
-```
-
-构造未绑定的空队列。
-
-#### `DeadlineQueueFast::Bind`（方法）
-
-```cpp
-bool Bind(UInt64* deadlines, UInt32* ids, SizeType capacity) noexcept
-```
-
-绑定截止时刻与 ID 数组并清空。
-
-- 参数 `deadlines`：UInt64 截止时刻数组。
-- 参数 `ids`：UInt32 任务 ID 数组。
-- 参数 `capacity`：容量，两数组均须至少该长度。
-- 返回：参数合法返回 true。
-#### `DeadlineQueueFast::Clear`（方法）
-
-```cpp
-void Clear() noexcept
-```
-
-清空队列计数。
-
-#### `DeadlineQueueFast::Count`（方法）
-
-```cpp
-SizeType Count() const noexcept
-```
-
-当前元素数。
-
-- 返回：队列长度。
-#### `DeadlineQueueFast::Capacity`（方法）
-
-```cpp
-SizeType Capacity() const noexcept
-```
-
-队列容量。
-
-- 返回：绑定容量；未绑定为 0。
-#### `DeadlineQueueFast::IsEmpty`（方法）
-
-```cpp
-bool IsEmpty() const noexcept
-```
-
-是否为空。
-
-- 返回：计数为 0 返回 true。
-#### `DeadlineQueueFast::IsFull`（方法）
-
-```cpp
-bool IsFull() const noexcept
-```
-
-是否已满。
-
-- 返回：未绑定或计数等于容量返回 true。
-#### `DeadlineQueueFast::Push`（方法）
-
-```cpp
-bool Push(UInt64 deadline, UInt32 id) noexcept
-```
-
-入队一个定时任务。
-
-- 参数 `deadline`：截止时刻。
-- 参数 `id`：任务 ID。
-- 返回：未满返回 true。
-#### `DeadlineQueueFast::Peek`（方法）
-
-```cpp
-bool Peek(UInt64& deadline, UInt32& id) const noexcept
-```
-
-读取堆顶（最早截止）任务而不出队。
-
-- 参数 `deadline`：成功时写入截止时刻。
-- 参数 `id`：成功时写入任务 ID。
-- 返回：非空返回 true。
-#### `DeadlineQueueFast::Pop`（方法）
-
-```cpp
-bool Pop(UInt64& deadline, UInt32& id) noexcept
-```
-
-弹出最早截止任务。
-
-- 参数 `deadline`：成功时写入截止时刻。
-- 参数 `id`：成功时写入任务 ID。
-- 返回：非空返回 true；空队列输出不变。
-#### `DeadlineQueueFast::CountExpired`（方法）
-
-```cpp
-SizeType CountExpired(UInt64 now) const noexcept
-```
-
-统计截止时刻不晚于 now 的任务数。
-
-- 参数 `now`：当前时刻。
-- 返回：已到期数量。
 ## ASL/Collections/Deque.h
 
 #### `DequeGeometry`（类型）
@@ -9194,6 +10193,79 @@ ConstIterator CEnd() const noexcept
 尾后迭代器（只读，显式版本）。
 
 - 返回：End 哨兵。
+## ASL/Collections/FreeIndexPool.h
+
+#### `FreeIndexPool`（类型）
+
+```cpp
+class FreeIndexPool final {
+```
+
+定容整数索引分配池。
+
+#### `FreeIndexPool::FreeIndexPool`（方法）
+
+```cpp
+FreeIndexPool()
+```
+
+构造空池。
+
+#### `FreeIndexPool::Initialize`（方法）
+
+```cpp
+void Initialize(SizeType capacity)
+```
+
+初始化并重置全部索引为空闲。
+
+- 参数 `capacity`：索引总数。
+#### `FreeIndexPool::Allocate`（方法）
+
+```cpp
+Int32 Allocate()
+```
+
+分配一个空闲索引。
+
+- 返回：索引；池满返回 -1。
+#### `FreeIndexPool::Release`（方法）
+
+```cpp
+bool Release(Int32 index)
+```
+
+释放已分配索引。
+
+- 参数 `index`：索引。
+- 返回：成功释放返回 true；未分配或越界返回 false。
+#### `FreeIndexPool::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+总容量。
+
+- 返回：索引总数。
+#### `FreeIndexPool::Used`（方法）
+
+```cpp
+SizeType Used() const noexcept
+```
+
+已分配数量。
+
+- 返回：使用中索引数。
+#### `FreeIndexPool::Free`（方法）
+
+```cpp
+SizeType Free() const noexcept
+```
+
+空闲数量。
+
+- 返回：可分配索引数。
 ## ASL/Collections/GapBuffer.h
 
 #### `GapBuffer`（类型）
@@ -9503,154 +10575,6 @@ static SizeType Count(const GapBuffer<T>& buffer, T value)
 - 参数 `buffer`：缓冲。
 - 参数 `value`：目标元素。
 - 返回：次数。
-## ASL/Collections/HashIndexFast.h
-
-#### `HashIndexFast`（类型）
-
-```cpp
-class HashIndexFast final {
-```
-
-64 位键到 32 位值的开放寻址哈希索引。
-
-#### `HashIndexFast::Slot`（类型）
-
-```cpp
-struct Slot {
-```
-
-哈希槽：键、值与使用状态。
-
-#### `HashIndexFast::Slot::Key`（字段）
-
-```cpp
-UInt64 Key
-```
-
-键值（State 为 0 时无意义）。
-
-#### `HashIndexFast::Slot::Value`（字段）
-
-```cpp
-UInt32 Value
-```
-
-映射到的 32 位值。
-
-#### `HashIndexFast::Slot::State`（字段）
-
-```cpp
-UInt8 State
-```
-
-槽状态：0 空，1 占用，2 墓碑。
-
-#### `HashIndexFast::HashIndexFast`（方法）
-
-```cpp
-HashIndexFast()
-```
-
-构造空索引。
-
-#### `HashIndexFast::Mix`（方法）
-
-```cpp
-static UInt64 Mix(UInt64 key) noexcept
-```
-
-splitmix64 混合函数。
-
-- 参数 `key`：原始 64 位键。
-- 返回：雪崩混合后的 64 位哈希值。
-#### `HashIndexFast::Count`（方法）
-
-```cpp
-SizeType Count() const noexcept
-```
-
-当前映射条目数。
-
-- 返回：有效键值对个数。
-#### `HashIndexFast::Capacity`（方法）
-
-```cpp
-SizeType Capacity() const noexcept
-```
-
-当前槽数组容量（2 的幂）。
-
-- 返回：槽个数；未分配时为 0。
-#### `HashIndexFast::Clear`（方法）
-
-```cpp
-void Clear()
-```
-
-清空所有映射但保留容量。
-
-#### `HashIndexFast::Reserve`（方法）
-
-```cpp
-bool Reserve(SizeType expectedCount)
-```
-
-预留容量以容纳期望条目数，必要时原地重哈希。
-
-- 参数 `expectedCount`：期望下界。
-- 返回：成功（含已足够）返回 true。
-#### `HashIndexFast::Insert`（方法）
-
-```cpp
-bool Insert(UInt64 key, UInt32 value)
-```
-
-插入新键；键已存在时失败且不覆盖。
-
-- 参数 `key`：键。
-- 参数 `value`：关联值。
-- 返回：插入成功返回 true；键已存在返回 false。
-#### `HashIndexFast::Set`（方法）
-
-```cpp
-bool Set(UInt64 key, UInt32 value)
-```
-
-写入键值：键存在时覆盖值，不存在时插入。
-
-- 参数 `key`：键。
-- 参数 `value`：新值。
-- 返回：创建了新条目返回 true，覆盖已有条目返回 false。
-#### `HashIndexFast::Find`（方法）
-
-```cpp
-bool Find(UInt64 key, UInt32& value) const noexcept
-```
-
-按键查找关联值。
-
-- 参数 `key`：键。
-- 参数 `value`：命中时写入关联值，未命中保持不变。
-- 返回：命中返回 true。
-#### `HashIndexFast::Erase`（方法）
-
-```cpp
-bool Erase(UInt64 key) noexcept
-```
-
-按键删除条目（写入墓碑）。
-
-- 参数 `key`：键。
-- 返回：键存在并删除返回 true；不存在返回 false。
-#### `HashIndexFast::Slots`（方法）
-
-```cpp
-const List<Slot>& Slots() const noexcept
-```
-
-只读访问槽数组（用于遍历或诊断）。
-
-- 返回：槽列表常量引用。
 ## ASL/Collections/HashSet.h
 
 #### `HashSet`（类型）
@@ -10722,90 +11646,6 @@ void Clear() noexcept
 清空堆与 id 映射；比较器保持不变，对象可继续使用。
 
 - 说明：positions 一并清空，下一次 Insert 会按需重新扩展到所需 id 槽位。
-## ASL/Collections/IntervalMergeFast.h
-
-#### `IntervalMergeFast`（类型）
-
-```cpp
-class IntervalMergeFast final {
-```
-
-半开区间归并工具。
-
-#### `IntervalMergeFast::Interval`（类型）
-
-```cpp
-struct Interval {
-```
-
-半开区间 [Begin, End)，Begin >= End 视为空区间并忽略。
-
-#### `IntervalMergeFast::Interval::Begin`（字段）
-
-```cpp
-Int64 Begin
-```
-
-区间起点（含）。
-
-#### `IntervalMergeFast::Interval::End`（字段）
-
-```cpp
-Int64 End
-```
-
-区间终点（不含）。
-
-#### `IntervalMergeFast::IntervalMergeFast`（方法）
-
-```cpp
-IntervalMergeFast()
-```
-
-静态类，禁止实例化。
-
-#### `IntervalMergeFast::TryMergeSorted`（方法）
-
-```cpp
-static bool TryMergeSorted(const Interval* input, SizeType count, Interval* output, SizeType capacity, SizeType& outputCount, bool mergeTouching = true)
-```
-
-合并已按 Begin 升序排列的区间列表。
-
-- 参数 `input`：已排序区间数组。
-- 参数 `count`：区间个数。
-- 参数 `output`：输出缓冲。
-- 参数 `capacity`：输出缓冲容量（至少为有效区间数）。
-- 参数 `outputCount`：成功时写入合并后的区间数；失败保持不变。
-- 参数 `mergeTouching`：true 时 next.Begin == current.End 也合并。
-- 返回：容量足够并成功返回 true；容量不足或参数非法返回 false。
-#### `IntervalMergeFast::SortAndMerge`（方法）
-
-```cpp
-static bool SortAndMerge(const Interval* intervals, SizeType count, Interval* output, SizeType capacity, SizeType& outputCount, bool mergeTouching = true)
-```
-
-把任意顺序的区间排序后合并到输出缓冲。
-
-- 参数 `intervals`：输入区间数组（不会被修改）。
-- 参数 `count`：区间个数。
-- 参数 `output`：输出缓冲。
-- 参数 `capacity`：输出缓冲容量（至少为有效区间数）。
-- 参数 `outputCount`：成功时写入合并后的区间数；失败保持不变。
-- 参数 `mergeTouching`：true 时首尾相接也合并。
-- 返回：成功返回 true；容量不足或参数非法返回 false。
-#### `IntervalMergeFast::CoveredLength`（方法）
-
-```cpp
-static UInt64 CoveredLength(const Interval* intervals, SizeType count, bool mergeTouching = true)
-```
-
-计算合并后的总覆盖长度（半开区间并集大小）。
-
-- 参数 `intervals`：已排序区间数组。
-- 参数 `count`：区间个数。
-- 参数 `mergeTouching`：首尾相接是否合并（不影响总长度）。
-- 返回：所有非空区间并集的总长度（UInt64 累加）。
 ## ASL/Collections/IntervalTree.h
 
 #### `IntervalEntry`（类型）
@@ -13288,366 +14128,6 @@ inline void Swap(List<T, Allocator>& lhs, List<T, Allocator>& rhs) noexcept
 - 参数 `lhs`：第一个列表，交换后持有 rhs 原先的内容。
 - 参数 `rhs`：第二个列表，交换后持有 lhs 原先的内容。
 - 说明：noexcept，常数时间；等价于 lhs.Swap(rhs)。
-## ASL/Collections/LruIndexFast.h
-
-#### `LruIndexFast`（类型）
-
-```cpp
-class LruIndexFast final {
-```
-
-绑定外部数组的定长 UInt32 键 LRU 索引。
-
-#### `LruIndexFast::NoKey`（方法）
-
-```cpp
-static constexpr UInt32 NoKey() noexcept
-```
-
-无效键/无淘汰哨兵值。
-
-- 返回：0xFFFFFFFF。
-#### `LruIndexFast::LruIndexFast`（方法）
-
-```cpp
-LruIndexFast() noexcept
-```
-
-构造未绑定的空索引。
-
-#### `LruIndexFast::Bind`（方法）
-
-```cpp
-bool Bind(UInt32* keys, Int32* prev, Int32* next, SizeType capacity) noexcept
-```
-
-绑定键与链表数组并清空。
-
-- 参数 `keys`：UInt32 键数组。
-- 参数 `prev`：前驱下标数组。
-- 参数 `next`：后继下标数组。
-- 参数 `capacity`：最大缓存槽数。
-- 返回：参数合法返回 true。
-#### `LruIndexFast::Clear`（方法）
-
-```cpp
-void Clear() noexcept
-```
-
-清空索引并标记所有槽位空闲。
-
-#### `LruIndexFast::Count`（方法）
-
-```cpp
-SizeType Count() const noexcept
-```
-
-当前缓存条目数。
-
-- 返回：活动条目数。
-#### `LruIndexFast::Capacity`（方法）
-
-```cpp
-SizeType Capacity() const noexcept
-```
-
-缓存容量。
-
-- 返回：绑定容量；未绑定为 0。
-#### `LruIndexFast::Contains`（方法）
-
-```cpp
-bool Contains(UInt32 key) const noexcept
-```
-
-查询键是否存在且不改变顺序。
-
-- 参数 `key`：目标键。
-- 返回：存在返回 true。
-#### `LruIndexFast::Touch`（方法）
-
-```cpp
-bool Touch(UInt32 key) noexcept
-```
-
-命中键时将其提升到 MRU。
-
-- 参数 `key`：目标键。
-- 返回：存在并提升返回 true；未命中返回 false。
-#### `LruIndexFast::InsertOrTouch`（方法）
-
-```cpp
-Int32 InsertOrTouch(UInt32 key, UInt32& evicted) noexcept
-```
-
-插入或提升键，必要时淘汰 LRU 条目。
-
-- 参数 `key`：目标键。
-- 参数 `evicted`：成功时写入被淘汰键；无淘汰为 NoKey()。
-- 返回：写入或提升的槽位下标；未绑定返回 -1。
-#### `LruIndexFast::LeastRecentKey`（方法）
-
-```cpp
-bool LeastRecentKey(UInt32& key) const noexcept
-```
-
-读取最久未使用键。
-
-- 参数 `key`：成功时写入键。
-- 返回：非空返回 true。
-#### `LruIndexFast::MostRecentKey`（方法）
-
-```cpp
-bool MostRecentKey(UInt32& key) const noexcept
-```
-
-读取最近使用键。
-
-- 参数 `key`：成功时写入键。
-- 返回：非空返回 true。
-#### `LruIndexFast::Remove`（方法）
-
-```cpp
-bool Remove(UInt32 key) noexcept
-```
-
-按键删除条目。
-
-- 参数 `key`：目标键。
-- 返回：找到并删除返回 true。
-## ASL/Collections/MedianTrackerFast.h
-
-#### `MedianTrackerFast`（类型）
-
-```cpp
-class MedianTrackerFast final {
-```
-
-固定容量升序样本集合与统计查询。
-
-#### `MedianTrackerFast::MedianTrackerFast`（方法）
-
-```cpp
-MedianTrackerFast() noexcept
-```
-
-构造未绑定存储的空跟踪器。
-
-#### `MedianTrackerFast::Bind`（方法）
-
-```cpp
-bool Bind(Int32* storage, SizeType capacity) noexcept
-```
-
-绑定调用方存储并清空样本计数。
-
-- 参数 `storage`：可写 Int32 数组。
-- 参数 `capacity`：数组容量。
-- 返回：绑定成功返回 true；空指针或零容量返回 false。
-#### `MedianTrackerFast::Clear`（方法）
-
-```cpp
-void Clear() noexcept
-```
-
-清空样本计数（不修改底层数组内容）。
-
-#### `MedianTrackerFast::Count`（方法）
-
-```cpp
-SizeType Count() const noexcept
-```
-
-当前样本个数。
-
-- 返回：已插入样本数。
-#### `MedianTrackerFast::Capacity`（方法）
-
-```cpp
-SizeType Capacity() const noexcept
-```
-
-样本容量。
-
-- 返回：绑定容量；未绑定为 0。
-#### `MedianTrackerFast::IsFull`（方法）
-
-```cpp
-bool IsFull() const noexcept
-```
-
-是否已满。
-
-- 返回：样本数等于容量返回 true。
-#### `MedianTrackerFast::Add`（方法）
-
-```cpp
-bool Add(Int32 value) noexcept
-```
-
-保持升序插入一个样本。
-
-- 参数 `value`：待插入值。
-- 返回：未绑定或已满返回 false；插入成功返回 true。
-#### `MedianTrackerFast::ValueAt`（方法）
-
-```cpp
-bool ValueAt(SizeType index, Int32& result) const noexcept
-```
-
-读取升序样本中指定下标的元素。
-
-- 参数 `index`：0 基下标。
-- 参数 `result`：成功时写入元素值。
-- 返回：下标有效返回 true；否则返回 false。
-#### `MedianTrackerFast::Median`（方法）
-
-```cpp
-bool Median(double& result) const noexcept
-```
-
-计算中位数（偶数个样本时取中间两值平均）。
-
-- 参数 `result`：非空时写入中位数。
-- 返回：存在样本返回 true；为空返回 false。
-#### `MedianTrackerFast::Percentile`（方法）
-
-```cpp
-bool Percentile(UInt32 percent, Int32& result) const noexcept
-```
-
-按最近排名取百分位（下标 floor(percent × (n-1) / 100)）。
-
-- 参数 `percent`：百分位，范围 0..100，越界时钳制。
-- 参数 `result`：非空时写入对应样本。
-- 返回：存在样本返回 true；为空返回 false。
-#### `MedianTrackerFast::Min`（方法）
-
-```cpp
-bool Min(Int32& result) const noexcept
-```
-
-读取最小值。
-
-- 参数 `result`：非空时写入最小值。
-- 返回：存在样本返回 true；为空返回 false。
-#### `MedianTrackerFast::Max`（方法）
-
-```cpp
-bool Max(Int32& result) const noexcept
-```
-
-读取最大值。
-
-- 参数 `result`：非空时写入最大值。
-- 返回：存在样本返回 true；为空返回 false。
-#### `MedianTrackerFast::Contains`（方法）
-
-```cpp
-bool Contains(Int32 value) const noexcept
-```
-
-判断样本集合是否包含指定值（二分查找）。
-
-- 参数 `value`：查找值。
-- 返回：存在返回 true。
-## ASL/Collections/OrderStatisticFast.h
-
-#### `OrderStatisticFast`（类型）
-
-```cpp
-class OrderStatisticFast final {
-```
-
-绑定外部数组的 Fenwick 树与顺序统计查询。
-
-#### `OrderStatisticFast::OrderStatisticFast`（方法）
-
-```cpp
-OrderStatisticFast() noexcept
-```
-
-构造未绑定数组的空树。
-
-#### `OrderStatisticFast::Bind`（方法）
-
-```cpp
-bool Bind(UInt32* tree, SizeType size) noexcept
-```
-
-绑定调用方提供的 Fenwick 树数组并清零。
-
-- 参数 `tree`：长度至少为 size+1 的可写数组。
-- 参数 `size`：逻辑元素个数。
-- 返回：绑定成功返回 true；空指针或 size 为 0 返回 false。
-#### `OrderStatisticFast::Reset`（方法）
-
-```cpp
-void Reset() noexcept
-```
-
-把整棵树清零并重置为无权重状态。
-
-#### `OrderStatisticFast::Size`（方法）
-
-```cpp
-SizeType Size() const noexcept
-```
-
-返回逻辑元素个数。
-
-- 返回：元素个数；未绑定为 0。
-#### `OrderStatisticFast::Add`（方法）
-
-```cpp
-bool Add(SizeType index, UInt32 delta) noexcept
-```
-
-给指定下标的权重累加非负增量。
-
-- 参数 `index`：0 基下标。
-- 参数 `delta`：增量。
-- 返回：下标合法返回 true；未绑定或越界返回 false。
-#### `OrderStatisticFast::PrefixSum`（方法）
-
-```cpp
-UInt32 PrefixSum(SizeType count) const noexcept
-```
-
-查询前 count 个元素的权重和。
-
-- 参数 `count`：元素个数，大于 size 时按 size 处理。
-- 返回：[0, min(count, Size())) 的权重和。
-#### `OrderStatisticFast::RangeSum`（方法）
-
-```cpp
-UInt32 RangeSum(SizeType begin, SizeType end) const noexcept
-```
-
-查询半开区间 [begin, end) 的权重和。
-
-- 参数 `begin`：起始下标，超过 size 时钳制。
-- 参数 `end`：结束下标，超过 size 时钳制。
-- 返回：区间权重和；end 不大于 begin 时返回 0。
-#### `OrderStatisticFast::Total`（方法）
-
-```cpp
-UInt32 Total() const noexcept
-```
-
-返回全部元素的权重和。
-
-- 返回：总权重。
-#### `OrderStatisticFast::FindByOrder`（方法）
-
-```cpp
-SizeType FindByOrder(UInt32 order) const noexcept
-```
-
-按权重序号查找所在下标。
-
-- 参数 `order`：0 基权重序号，范围为 [0, Total())。
-- 返回：最小满足前缀和大于 order 的下标；越界或无权重返回 Size()。
 ## ASL/Collections/OrderedDictionary.h
 
 #### `OrderedDictionary`（类型）
@@ -15694,128 +16174,78 @@ SizeType VersionCount() const noexcept
 
 版本数量。
 
-## ASL/Collections/RingBufferFast.h
+## ASL/Collections/RingAverage.h
 
-#### `RingBufferFast`（类型）
-
-```cpp
-class RingBufferFast final {
-```
-
-基于调用方提供的 2 的幂容量字节缓冲的环形队列。
-
-#### `RingBufferFast::RingBufferFast`（方法）
+#### `RingAverage`（类型）
 
 ```cpp
-RingBufferFast() noexcept
+class RingAverage final {
 ```
 
-构造空环形缓冲（未绑定存储）。
+固定窗口大小的滑动平均值计算器。
 
-#### `RingBufferFast::Bind`（方法）
+#### `RingAverage::RingAverage`（方法）
 
 ```cpp
-bool Bind(UInt8* storage, SizeType capacity) noexcept
+RingAverage()
 ```
 
-绑定外部存储并复位读写指针。
+构造空窗口。
 
-- 参数 `storage`：外部字节数组，长度必须为 2 的幂且非 0。
-- 参数 `capacity`：字节容量。
-- 返回：容量合法并绑定成功返回 true；否则保持原有状态返回 false。
-#### `RingBufferFast::Clear`（方法）
+#### `RingAverage::Initialize`（方法）
 
 ```cpp
-void Clear() noexcept
+void Initialize(SizeType capacity)
 ```
 
-清空队列但保留外部存储绑定。
+初始化窗口容量。
 
-#### `RingBufferFast::Count`（方法）
+- 参数 `capacity`：窗口大小；0 表示保持为空。
+#### `RingAverage::Push`（方法）
+
+```cpp
+Float64 Push(Float64 value)
+```
+
+写入一个样本并返回窗口均值。
+
+- 参数 `value`：新样本。
+- 返回：加入后的均值；未初始化返回 0。
+#### `RingAverage::Average`（方法）
+
+```cpp
+Float64 Average() const noexcept
+```
+
+当前窗口均值。
+
+- 返回：均值；窗口为空返回 0。
+#### `RingAverage::Count`（方法）
 
 ```cpp
 SizeType Count() const noexcept
 ```
 
-当前已存字节数。
+当前样本数。
 
-- 返回：队列长度。
-#### `RingBufferFast::Capacity`（方法）
+- 返回：样本数（不超过容量）。
+#### `RingAverage::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
 ```
 
-绑定容量。
+窗口容量。
 
-- 返回：容量字节数；未绑定时为 0。
-#### `RingBufferFast::IsEmpty`（方法）
-
-```cpp
-bool IsEmpty() const noexcept
-```
-
-队列是否为空。
-
-- 返回：无字节返回 true。
-#### `RingBufferFast::IsFull`（方法）
+- 返回：容量。
+#### `RingAverage::Reset`（方法）
 
 ```cpp
-bool IsFull() const noexcept
+void Reset() noexcept
 ```
 
-队列是否已满。
+清空样本但保留容量。
 
-- 返回：已存字节等于容量返回 true。
-#### `RingBufferFast::PushBack`（方法）
-
-```cpp
-bool PushBack(UInt8 value) noexcept
-```
-
-从队尾写入单个字节。
-
-- 参数 `value`：待写入字节。
-- 返回：成功返回 true；未绑定或已满返回 false。
-#### `RingBufferFast::PushBack`（方法）
-
-```cpp
-SizeType PushBack(StringView bytes) noexcept
-```
-
-从队尾批量写入字节，写满即止。
-
-- 参数 `bytes`：待写入字节视图。
-- 返回：实际写入的字节数（0 到 min(bytes.Length(), 剩余容量)）。
-#### `RingBufferFast::PopFront`（方法）
-
-```cpp
-bool PopFront(UInt8& value) noexcept
-```
-
-弹出队首单个字节。
-
-- 参数 `value`：成功时写入字节；失败保持不变。
-- 返回：成功返回 true；空队列或未绑定返回 false。
-#### `RingBufferFast::FrontContiguous`（方法）
-
-```cpp
-StringView FrontContiguous() const noexcept
-```
-
-获取队首连续可读片段（不跨回绕点）。
-
-- 返回：连续可读字节视图；空队列或未绑定返回空视图。
-#### `RingBufferFast::Consume`（方法）
-
-```cpp
-SizeType Consume(SizeType count) noexcept
-```
-
-从队首消费指定字节数。
-
-- 参数 `count`：消费字节数；超过当前长度时全部消费。
-- 返回：实际消费的字节数。
 ## ASL/Collections/RobinHoodHash.h
 
 #### `RobinHoodKeyHash`（类型）
@@ -16825,180 +17255,73 @@ UInt32 Level() const noexcept
 当前最高层级（诊断用）。
 
 - 返回：层级数。
-## ASL/Collections/SortFast.h
+## ASL/Collections/SmallOrderedSet.h
 
-#### `SortFast`（类型）
-
-```cpp
-class SortFast final {
-```
-
-连续数组的原地内省排序。
-
-#### `SortFast::SortFast`（方法）
+#### `SmallOrderedSet`（类型）
 
 ```cpp
-SortFast()
+class SmallOrderedSet final {
 ```
 
-静态类，禁止实例化。
+小型升序唯一整数集合。
 
-#### `SortFast::Sort`（方法）
+#### `SmallOrderedSet::Insert`（方法）
 
 ```cpp
-static void Sort(T* data, SizeType count, TComparison comparison)
+bool Insert(Int32 value)
 ```
 
-以严格弱序比较器排序原始数组区间。
+插入元素。
 
-- 参数 `data`：数组首指针（可为空，此时 count 必须为 0）。
-- 参数 `count`：元素个数。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型，须可移动赋值。
-- 类型参数 `TComparison`：返回 a < b 的比较器类型。
-#### `SortFast::Sort`（方法）
+- 参数 `value`：待插入整数。
+- 返回：新插入返回 true；已存在返回 false。
+#### `SmallOrderedSet::Erase`（方法）
 
 ```cpp
-static void Sort(T* data, SizeType count)
+bool Erase(Int32 value)
 ```
 
-以默认升序排序原始数组区间。
+删除元素。
 
-- 参数 `data`：数组首指针。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：元素类型，须支持 operator< 与移动赋值。
-#### `SortFast::SortList`（方法）
+- 参数 `value`：待删除整数。
+- 返回：存在并删除返回 true。
+#### `SmallOrderedSet::Contains`（方法）
 
 ```cpp
-static void SortList(List<T>& list, TComparison comparison)
+bool Contains(Int32 value) const noexcept
 ```
 
-以严格弱序比较器原地排序 List。
+判断元素是否存在。
 
-- 参数 `list`：待排序列表。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：比较器类型。
-#### `SortFast::SortList`（方法）
+- 参数 `value`：待查整数。
+- 返回：存在返回 true。
+#### `SmallOrderedSet::Size`（方法）
 
 ```cpp
-static void SortList(List<T>& list)
+SizeType Size() const noexcept
 ```
 
-按默认升序原地排序 List。
+元素数量。
 
-- 参数 `list`：待排序列表。
-- 类型参数 `T`：元素类型，须支持 operator<。
-#### `SortFast::IsSorted`（方法）
+- 返回：数量。
+#### `SmallOrderedSet::At`（方法）
 
 ```cpp
-static bool IsSorted(const T* data, SizeType count, TComparison comparison)
+Int32 At(SizeType index) const noexcept
 ```
 
-检查区间是否已按比较器非递减排列。
+按升序获取第 index 个元素。
 
-- 参数 `data`：数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：比较器类型。
-- 返回：已排序返回 true；空区间返回 true。
-## ASL/Collections/SortedArrayOpsFast.h
-
-#### `SortedArrayOpsFast`（类型）
+- 参数 `index`：下标。
+- 返回：元素值。
+#### `SmallOrderedSet::Clear`（方法）
 
 ```cpp
-class SortedArrayOpsFast final {
+void Clear() noexcept
 ```
 
-升序数组的二分查找与原地维护工具。
+清空集合。
 
-#### `SortedArrayOpsFast::SortedArrayOpsFast`（方法）
-
-```cpp
-SortedArrayOpsFast()
-```
-
-静态类，禁止实例化。
-
-#### `SortedArrayOpsFast::LowerBound`（方法）
-
-```cpp
-static SizeType LowerBound(const T* data, SizeType count, const T& value) noexcept
-```
-
-返回第一个不小于 value 的下标。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：元素个数。
-- 参数 `value`：查找值。
-- 类型参数 `T`：可比较元素类型。
-- 返回：插入位置；全部小于 value 时返回 count。
-#### `SortedArrayOpsFast::UpperBound`（方法）
-
-```cpp
-static SizeType UpperBound(const T* data, SizeType count, const T& value) noexcept
-```
-
-返回第一个大于 value 的下标。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：元素个数。
-- 参数 `value`：查找值。
-- 类型参数 `T`：可比较元素类型。
-- 返回：上界位置；全部不大于 value 时返回 count。
-#### `SortedArrayOpsFast::Contains`（方法）
-
-```cpp
-static bool Contains(const T* data, SizeType count, const T& value) noexcept
-```
-
-判断升序数组是否包含 value。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：元素个数。
-- 参数 `value`：查找值。
-- 类型参数 `T`：可比较元素类型。
-- 返回：存在相等元素返回 true。
-#### `SortedArrayOpsFast::Insert`（方法）
-
-```cpp
-static bool Insert(T* data, SizeType& count, SizeType capacity, const T& value)
-```
-
-把 value 插入升序数组并保持有序（允许重复值）。
-
-- 参数 `data`：固定容量数组。
-- 参数 `count`：当前元素个数，成功时加 1。
-- 参数 `capacity`：数组容量。
-- 参数 `value`：待插入值。
-- 类型参数 `T`：可拷贝赋值元素类型。
-- 返回：空间足够并插入成功返回 true；满或空指针返回 false。
-#### `SortedArrayOpsFast::Erase`（方法）
-
-```cpp
-static bool Erase(T* data, SizeType& count, const T& value)
-```
-
-删除升序数组中第一个等于 value 的元素。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：当前元素个数，成功时减 1。
-- 参数 `value`：待删除值。
-- 类型参数 `T`：可比较且可赋值元素类型。
-- 返回：找到并删除返回 true；未找到或空指针返回 false。
-#### `SortedArrayOpsFast::Unique`（方法）
-
-```cpp
-static SizeType Unique(T* data, SizeType count)
-```
-
-原地去除升序数组中的相邻重复元素。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：可比较且可赋值元素类型。
-- 返回：去重后的元素个数；空指针返回 0。
 ## ASL/Collections/SortedDictionary.h
 
 #### `SortedDictionary`（类型）
@@ -20839,105 +21162,6 @@ inline void Swap(Stack<T, Allocator>& lhs, Stack<T, Allocator>& rhs) noexcept
 - 参数 `lhs`：其类型与用途由方法签名决定。
 - 参数 `rhs`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-## ASL/Collections/StaticBitVectorFast.h
-
-#### `StaticBitVectorFast`（类型）
-
-```cpp
-class StaticBitVectorFast final {
-```
-
-基于外部 UInt64 字数组的位向量统计与定位工具。
-
-#### `StaticBitVectorFast::StaticBitVectorFast`（方法）
-
-```cpp
-StaticBitVectorFast()
-```
-
-静态类，禁止实例化。
-
-#### `StaticBitVectorFast::ClearAll`（方法）
-
-```cpp
-static void ClearAll(UInt64* words, SizeType wordCount) noexcept
-```
-
-清零整个字数组。
-
-- 参数 `words`：字数组。
-- 参数 `wordCount`：字个数。
-#### `StaticBitVectorFast::SetBit`（方法）
-
-```cpp
-static bool SetBit(UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
-```
-
-置位指定下标（越界忽略）。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `bitIndex`：位下标。
-- 返回：下标在范围内并成功置位返回 true。
-#### `StaticBitVectorFast::ClearBit`（方法）
-
-```cpp
-static bool ClearBit(UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
-```
-
-清除指定下标（越界忽略）。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `bitIndex`：位下标。
-- 返回：下标在范围内返回 true。
-#### `StaticBitVectorFast::GetBit`（方法）
-
-```cpp
-static bool GetBit(const UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
-```
-
-读取指定下标的位值。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `bitIndex`：位下标。
-- 返回：位为 1 返回 true；为 0 或越界返回 false。
-#### `StaticBitVectorFast::Count`（方法）
-
-```cpp
-static SizeType Count(const UInt64* words, SizeType bitCount) noexcept
-```
-
-统计逻辑位范围内置位的总数。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：逻辑位数。
-- 返回：置位个数。
-#### `StaticBitVectorFast::Rank`（方法）
-
-```cpp
-static SizeType Rank(const UInt64* words, SizeType bitCount, SizeType bitIndex) noexcept
-```
-
-统计下标小于 bitIndex 的置位数（Rank 查询）。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `bitIndex`：上界下标，超过 bitCount 时按 bitCount 处理。
-- 返回：[0, min(bitIndex, bitCount)) 内置位个数。
-#### `StaticBitVectorFast::Select`（方法）
-
-```cpp
-static SizeType Select(const UInt64* words, SizeType bitCount, SizeType order) noexcept
-```
-
-选择第 order 个置位（从 0 开始）的下标。
-
-- 参数 `words`：字数组。
-- 参数 `bitCount`：逻辑位数。
-- 参数 `order`：置位序号，从 0 开始。
-- 返回：对应位下标；不存在返回 bitCount。
 ## ASL/Collections/StaticVector.h
 
 #### `StaticVector`（类型）

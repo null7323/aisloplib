@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VariantMergeFast::Union（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Dynamic.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Dynamic.html">Dynamic</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>VariantMergeFast::Union</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Dynamic/Dynamic.h</code> · 第 733 行 · 命名空间 <code>ASL::Dynamic</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType Union( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, const UInt64* valuesB, SizeType countB, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>求两张升序表键的并集（同键取左值）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Union(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>keysA</code></td><td><code>const StringView*</code></td><td>左键数组。</td></tr><tr><td><code>valuesA</code></td><td><code>const UInt64*</code></td><td>左值数组。</td></tr><tr><td><code>countA</code></td><td><code>SizeType</code></td><td>左表长度。</td></tr><tr><td><code>keysB</code></td><td><code>const StringView*</code></td><td>右键数组。</td></tr><tr><td><code>valuesB</code></td><td><code>const UInt64*</code></td><td>右值数组。</td></tr><tr><td><code>countB</code></td><td><code>SizeType</code></td><td>右表长度。</td></tr><tr><td><code>outKeys</code></td><td><code>StringView*</code></td><td>输出键数组。</td></tr><tr><td><code>outValues</code></td><td><code>UInt64*</code></td><td>输出值数组。</td></tr><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>输出容量。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：实际写出的项数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Dynamic/Dynamic.h&quot;
+
+ASL::Dynamic::VariantMergeFast::Union(ASL::StringView(&quot;value&quot;), 1, 1, ASL::StringView(&quot;value&quot;), 1, 1, ASL::StringView(&quot;value&quot;), 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>实际写出的项数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Dynamic/method/VariantMergeFast_VariantMergeFast~ba5419c277.html">VariantMergeFast::VariantMergeFast</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/VariantMergeFast_CompareKeys~c6ea0f1d99.html">VariantMergeFast::CompareKeys</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/VariantMergeFast_Intersect~2dc58f23aa.html">VariantMergeFast::Intersect</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/VariantMergeFast_Union~4cba175f9b.html">VariantMergeFast::Union</a> <span class="badge">方法</span></li><li><a href="../../Dynamic/method/VariantMergeFast_Difference~b36855ed76.html">VariantMergeFast::Difference</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

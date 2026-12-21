@@ -97,39 +97,16 @@
     <article><h1 id="asl-api-参考--codedom">ASL API 参考 · CodeDom</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>49</td></tr>
-<tr><td>类型 / 别名</td><td>160</td></tr>
-<tr><td>方法 / 函数</td><td>457</td></tr>
+<tr><td>头文件</td><td>35</td></tr>
+<tr><td>类型 / 别名</td><td>162</td></tr>
+<tr><td>方法 / 函数</td><td>462</td></tr>
 <tr><td>字段</td><td>239</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>908</td></tr>
-<tr><td>已文档化</td><td>908</td></tr>
+<tr><td>符号总数</td><td>915</td></tr>
+<tr><td>已文档化</td><td>915</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/CodeDom/BlankLineFast.h</code></li><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeBuilderFast.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/CodeIdentifierFast.h</code></li><li><code>ASL/CodeDom/CodeNamespaceFast.h</code></li><li><code>ASL/CodeDom/CodeRegionFast.h</code></li><li><code>ASL/CodeDom/CommentStripFast.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticFormatFast.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/EmitterBufferFast.h</code></li><li><code>ASL/CodeDom/EscapeIdentifierFast.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/ExpressionDepthFast.h</code></li><li><code>ASL/CodeDom/GeneratedFileMapFast.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncludeGuardFast.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IndentStackFast.h</code></li><li><code>ASL/CodeDom/IndentWriterFast.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/KeywordFast.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/MarkdownDocEmitter.h</code></li><li><code>ASL/CodeDom/MermaidEmitter.h</code></li><li><code>ASL/CodeDom/OpenApiEmitter.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SourceLineTableFast.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeRefFormatFast.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
-<h2 id="asl-codedom-blanklinefasth">ASL/CodeDom/BlankLineFast.h</h2>
-<h4 id="blanklinefast类型"><code>BlankLineFast</code>（类型）</h4>
-<pre><code class="language-cpp">class BlankLineFast final {</code></pre>
-<p>代码文本行尾空白与空行折叠工具。</p>
-<h4 id="blanklinefastblanklinefast方法"><code>BlankLineFast::BlankLineFast</code>（方法）</h4>
-<pre><code class="language-cpp">BlankLineFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="blanklinefasttrimtrailingwhitespace方法"><code>BlankLineFast::TrimTrailingWhitespace</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType TrimTrailingWhitespace(StringView source, String&amp; output)</code></pre>
-<p>移除每行行尾的空格与制表并统一换行为 LF。</p>
-<ul><li>参数 <code>source</code>：源码视图。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="blanklinefastcollapseblanklines方法"><code>BlankLineFast::CollapseBlankLines</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CollapseBlankLines(StringView source, SizeType maxBlank, String&amp; output)</code></pre>
-<p>折叠连续空行到最多 maxBlank 行（统一输出 LF）。</p>
-<ul><li>参数 <code>source</code>：输入文本。</li><li>参数 <code>maxBlank</code>：允许连续空行数，0 表示不留空行。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="blanklinefastclean方法"><code>BlankLineFast::Clean</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Clean(StringView source, SizeType maxBlank, String&amp; output)</code></pre>
-<p>先裁剪行尾空白再折叠连续空行。</p>
-<ul><li>参数 <code>source</code>：输入文本。</li><li>参数 <code>maxBlank</code>：允许连续空行数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="blanklinefastcountblanklines方法"><code>BlankLineFast::CountBlankLines</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountBlankLines(StringView source) noexcept</code></pre>
-<p>统计仅含空格或制表的行数。</p>
-<ul><li>参数 <code>source</code>：输入文本。</li><li>返回：空行数；空文本返回 0。</li></ul>
+<ul><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeDom.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/DocCommentWrap.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/MarkdownDocEmitter.h</code></li><li><code>ASL/CodeDom/MermaidEmitter.h</code></li><li><code>ASL/CodeDom/OpenApiEmitter.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StringLiteral.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li></ul>
 <h2 id="asl-codedom-cheaderemitterh">ASL/CodeDom/CHeaderEmitter.h</h2>
 <h4 id="cfield类型"><code>CField</code>（类型）</h4>
 <pre><code class="language-cpp">struct CField final {</code></pre>
@@ -417,7 +394,29 @@
 <pre><code class="language-cpp">String ToMarkdown() const</code></pre>
 <p>转成 Markdown 围栏代码块。</p>
 <ul><li>返回：```<code>Language</code>、正文、````<code> 三段；正文末尾没有换行时补一个， 正文为空时得到 </code>``<code>Language</code> 与紧接的 ````` 两行。</li><li>说明：不校验语言标签是否合法，也不转义正文中的反引号。</li></ul>
-<h2 id="asl-codedom-codebuilderfasth">ASL/CodeDom/CodeBuilderFast.h</h2>
+<h2 id="asl-codedom-codedomh">ASL/CodeDom/CodeDom.h</h2>
+<h4 id="blanklinefast类型"><code>BlankLineFast</code>（类型）</h4>
+<pre><code class="language-cpp">class BlankLineFast final {</code></pre>
+<p>代码文本行尾空白与空行折叠工具。</p>
+<h4 id="blanklinefastblanklinefast方法"><code>BlankLineFast::BlankLineFast</code>（方法）</h4>
+<pre><code class="language-cpp">BlankLineFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="blanklinefasttrimtrailingwhitespace方法"><code>BlankLineFast::TrimTrailingWhitespace</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType TrimTrailingWhitespace(StringView source, String&amp; output)</code></pre>
+<p>移除每行行尾的空格与制表并统一换行为 LF。</p>
+<ul><li>参数 <code>source</code>：源码视图。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="blanklinefastcollapseblanklines方法"><code>BlankLineFast::CollapseBlankLines</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CollapseBlankLines(StringView source, SizeType maxBlank, String&amp; output)</code></pre>
+<p>折叠连续空行到最多 maxBlank 行（统一输出 LF）。</p>
+<ul><li>参数 <code>source</code>：输入文本。</li><li>参数 <code>maxBlank</code>：允许连续空行数，0 表示不留空行。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="blanklinefastclean方法"><code>BlankLineFast::Clean</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Clean(StringView source, SizeType maxBlank, String&amp; output)</code></pre>
+<p>先裁剪行尾空白再折叠连续空行。</p>
+<ul><li>参数 <code>source</code>：输入文本。</li><li>参数 <code>maxBlank</code>：允许连续空行数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="blanklinefastcountblanklines方法"><code>BlankLineFast::CountBlankLines</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountBlankLines(StringView source) noexcept</code></pre>
+<p>统计仅含空格或制表的行数。</p>
+<ul><li>参数 <code>source</code>：输入文本。</li><li>返回：空行数；空文本返回 0。</li></ul>
 <h4 id="codebuilderfast类型"><code>CodeBuilderFast</code>（类型）</h4>
 <pre><code class="language-cpp">class CodeBuilderFast final {</code></pre>
 <p>代码片段精确预留拼接工具。</p>
@@ -440,6 +439,400 @@
 <pre><code class="language-cpp">static SizeType AppendLine(StringView text, StringView eol, String&amp; output)</code></pre>
 <p>追加一行文本与行尾符。</p>
 <ul><li>参数 <code>text</code>：行内容。</li><li>参数 <code>eol</code>：行尾符（如 "\\n" 或 "\\r\\n"）。</li><li>参数 <code>output</code>：目标字符串，保留原有内容。</li><li>返回：本次追加字节数。</li></ul>
+<h4 id="codeidentifierfast类型"><code>CodeIdentifierFast</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeIdentifierFast final {</code></pre>
+<p>ASCII 标识符分类、转换与净化工具。</p>
+<h4 id="codeidentifierfastcodeidentifierfast方法"><code>CodeIdentifierFast::CodeIdentifierFast</code>（方法）</h4>
+<pre><code class="language-cpp">CodeIdentifierFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="codeidentifierfastisstart方法"><code>CodeIdentifierFast::IsStart</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsStart(char ch) noexcept</code></pre>
+<p>判断字节能否作为标识符首字符（字母或下划线）。</p>
+<ul><li>参数 <code>ch</code>：字节。</li><li>返回：ASCII 字母或 '_' 返回 true。</li></ul>
+<h4 id="codeidentifierfastispart方法"><code>CodeIdentifierFast::IsPart</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsPart(char ch) noexcept</code></pre>
+<p>判断字节能否作为标识符后续字符（字母、数字或下划线）。</p>
+<ul><li>参数 <code>ch</code>：字节。</li><li>返回：首字符集合或数字返回 true。</li></ul>
+<h4 id="codeidentifierfastisidentifier方法"><code>CodeIdentifierFast::IsIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsIdentifier(StringView text) noexcept</code></pre>
+<p>判断文本是否为合法 ASCII 标识符。</p>
+<ul><li>参数 <code>text</code>：候选文本。</li><li>返回：非空、首字节合法且其余字节均为后续字符返回 true。</li></ul>
+<h4 id="codeidentifierfasttosnakecase方法"><code>CodeIdentifierFast::ToSnakeCase</code>（方法）</h4>
+<pre><code class="language-cpp">static void ToSnakeCase(StringView text, String&amp; output)</code></pre>
+<p>转换为 snake_case（小写加下划线）。</p>
+<ul><li>参数 <code>text</code>：输入标识符，可含驼峰与分隔符。</li><li>参数 <code>output</code>：输出（调用前清空）。</li></ul>
+<h4 id="codeidentifierfasttopascalcase方法"><code>CodeIdentifierFast::ToPascalCase</code>（方法）</h4>
+<pre><code class="language-cpp">static void ToPascalCase(StringView text, String&amp; output)</code></pre>
+<p>按分隔符分词并转为首字母大写的 PascalCase。</p>
+<ul><li>参数 <code>text</code>：输入文本（分隔符可为 _ - 空格 . /）。</li><li>参数 <code>output</code>：输出（调用前清空）。</li></ul>
+<h4 id="codeidentifierfastsanitize方法"><code>CodeIdentifierFast::Sanitize</code>（方法）</h4>
+<pre><code class="language-cpp">static void Sanitize(StringView text, String&amp; output, char replacement = &#x27;_&#x27;)</code></pre>
+<p>把任意文本净化为合法标识符（非法字符替换为指定字符）。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>output</code>：输出（调用前清空）。</li><li>参数 <code>replacement</code>：非法字符替换字符，默认下划线。</li></ul>
+<h4 id="codenamespacefast类型"><code>CodeNamespaceFast</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeNamespaceFast final {</code></pre>
+<p>点分命名空间校验与分段工具。</p>
+<h4 id="codenamespacefastcodenamespacefast方法"><code>CodeNamespaceFast::CodeNamespaceFast</code>（方法）</h4>
+<pre><code class="language-cpp">CodeNamespaceFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="codenamespacefastisvalidsegment方法"><code>CodeNamespaceFast::IsValidSegment</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidSegment(StringView segment) noexcept</code></pre>
+<p>判断段是否为合法标识符（字母或下划线开头）。</p>
+<ul><li>参数 <code>segment</code>：段视图。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="codenamespacefastisvalid方法"><code>CodeNamespaceFast::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(StringView ns) noexcept</code></pre>
+<p>判断点分命名空间是否合法。</p>
+<ul><li>参数 <code>ns</code>：命名空间视图；空串视为全局命名空间。</li><li>返回：所有段均合法返回 true；含空段或非法字符返回 false。</li></ul>
+<h4 id="codenamespacefastcountsegments方法"><code>CodeNamespaceFast::CountSegments</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountSegments(StringView ns) noexcept</code></pre>
+<p>统计命名空间段数。</p>
+<ul><li>参数 <code>ns</code>：命名空间视图。</li><li>返回：段数；空串返回 0。</li></ul>
+<h4 id="codenamespacefastsegmentat方法"><code>CodeNamespaceFast::SegmentAt</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SegmentAt(StringView ns, SizeType index, StringView&amp; segment) noexcept</code></pre>
+<p>提取指定序号的命名空间段视图。</p>
+<ul><li>参数 <code>ns</code>：命名空间视图。</li><li>参数 <code>index</code>：0 基段序号。</li><li>参数 <code>segment</code>：成功时写入段视图。</li><li>返回：序号有效返回 true。</li></ul>
+<h4 id="codenamespacefastjoin方法"><code>CodeNamespaceFast::Join</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Join(const StringView* segments, SizeType count, String&amp; output)</code></pre>
+<p>用点连接命名空间段数组。</p>
+<ul><li>参数 <code>segments</code>：段数组。</li><li>参数 <code>count</code>：段个数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="coderegionfast类型"><code>CodeRegionFast</code>（类型）</h4>
+<pre><code class="language-cpp">class CodeRegionFast final {</code></pre>
+<p>#region/#endregion 指令扫描工具。</p>
+<h4 id="coderegionfastcoderegionfast方法"><code>CodeRegionFast::CodeRegionFast</code>（方法）</h4>
+<pre><code class="language-cpp">CodeRegionFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="coderegionfastisdirectiveline方法"><code>CodeRegionFast::IsDirectiveLine</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsDirectiveLine(StringView line, bool&amp; isRegion) noexcept</code></pre>
+<p>识别单行是否为 #region 或 #endregion 指令。</p>
+<ul><li>参数 <code>line</code>：单行文本（不含行尾）。</li><li>参数 <code>isRegion</code>：成功时写入是否为 #region；#endregion 为 false。</li><li>返回：是区域指令返回 true；普通行返回 false。</li></ul>
+<h4 id="coderegionfastbalance方法"><code>CodeRegionFast::Balance</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Balance(StringView text, SizeType&amp; maxDepth, SizeType&amp; unmatchedLine) noexcept</code></pre>
+<p>扫描区域嵌套深度并检查配对。</p>
+<ul><li>参数 <code>text</code>：源码文本。</li><li>参数 <code>maxDepth</code>：写入观察到的最大嵌套深度。</li><li>参数 <code>unmatchedLine</code>：失败时写入失配的 1 基行号；成功为 0。</li><li>返回：配对返回 true；多余 #endregion 或末尾未闭合返回 false。</li></ul>
+<h4 id="coderegionfastcountregions方法"><code>CodeRegionFast::CountRegions</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountRegions(StringView text) noexcept</code></pre>
+<p>统计 #region 指令的总个数（含未闭合）。</p>
+<ul><li>参数 <code>text</code>：源码文本。</li><li>返回：#region 行数。</li></ul>
+<h4 id="commentstripfast类型"><code>CommentStripFast</code>（类型）</h4>
+<pre><code class="language-cpp">class CommentStripFast final {</code></pre>
+<p>C/C++ 风格注释剥离、检测与计数工具。</p>
+<h4 id="commentstripfastcommentstripfast方法"><code>CommentStripFast::CommentStripFast</code>（方法）</h4>
+<pre><code class="language-cpp">CommentStripFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="commentstripfaststrip方法"><code>CommentStripFast::Strip</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Strip(StringView source, String&amp; output)</code></pre>
+<p>剥离源码中的 // 与 /<em> </em>/ 注释，保留字符串字面量与换行。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="commentstripfasthascomments方法"><code>CommentStripFast::HasComments</code>（方法）</h4>
+<pre><code class="language-cpp">static bool HasComments(StringView source) noexcept</code></pre>
+<p>判断源码中是否存在位于字面量之外的注释。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>返回：存在至少一个注释返回 true。</li></ul>
+<h4 id="commentstripfastcountcomments方法"><code>CommentStripFast::CountComments</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountComments(StringView source) noexcept</code></pre>
+<p>统计源码中注释块的个数（连续 // 行算一个块）。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>返回：注释起始个数；字面量内的标记不计入。</li></ul>
+<h4 id="diagnosticformatfast类型"><code>DiagnosticFormatFast</code>（类型）</h4>
+<pre><code class="language-cpp">class DiagnosticFormatFast final {</code></pre>
+<p>编译器诊断文本格式化与前缀解析工具。</p>
+<h4 id="diagnosticformatfastdiagnosticformatfast方法"><code>DiagnosticFormatFast::DiagnosticFormatFast</code>（方法）</h4>
+<pre><code class="language-cpp">DiagnosticFormatFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="diagnosticformatfastisseverity方法"><code>DiagnosticFormatFast::IsSeverity</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsSeverity(StringView token, bool&amp; isError) noexcept</code></pre>
+<p>识别 error/warning 级别词。</p>
+<ul><li>参数 <code>token</code>：级别词。</li><li>参数 <code>isError</code>：成功时写入是否为 error。</li><li>返回：识别成功返回 true。</li></ul>
+<h4 id="diagnosticformatfastformat方法"><code>DiagnosticFormatFast::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Format(UInt32 line, UInt32 column, bool isError, StringView code, StringView message, String&amp; output)</code></pre>
+<p>格式化诊断前缀与消息。</p>
+<ul><li>参数 <code>line</code>：1 基行号。</li><li>参数 <code>column</code>：1 基列号。</li><li>参数 <code>isError</code>：true 写 error，false 写 warning。</li><li>参数 <code>code</code>：诊断编号，可为空。</li><li>参数 <code>message</code>：诊断消息。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="diagnosticformatfasttryparseprefix方法"><code>DiagnosticFormatFast::TryParsePrefix</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryParsePrefix(StringView text, UInt32&amp; line, UInt32&amp; column, bool&amp; isError, StringView&amp; rest) noexcept</code></pre>
+<p>解析诊断行前缀 line:col: error/warning: 并提取剩余消息。</p>
+<ul><li>参数 <code>text</code>：诊断行。</li><li>参数 <code>line</code>：成功时写入行号。</li><li>参数 <code>column</code>：成功时写入列号。</li><li>参数 <code>isError</code>：成功时写入级别。</li><li>参数 <code>rest</code>：成功时写入级别后的剩余文本视图。</li><li>返回：前缀合法返回 true；否则返回 false 且不改输出。</li></ul>
+<h4 id="emitterbufferfast类型"><code>EmitterBufferFast</code>（类型）</h4>
+<pre><code class="language-cpp">class EmitterBufferFast final {</code></pre>
+<p>绑定外部定长缓冲的代码输出器。</p>
+<h4 id="emitterbufferfastemitterbufferfast方法"><code>EmitterBufferFast::EmitterBufferFast</code>（方法）</h4>
+<pre><code class="language-cpp">EmitterBufferFast() noexcept</code></pre>
+<p>构造未绑定的输出器。</p>
+<h4 id="emitterbufferfastbind方法"><code>EmitterBufferFast::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">bool Bind(char* buffer, SizeType capacity) noexcept</code></pre>
+<p>绑定可写字符数组并重置状态。</p>
+<ul><li>参数 <code>buffer</code>：目标字符数组。</li><li>参数 <code>capacity</code>：容量。</li><li>返回：参数合法返回 true。</li></ul>
+<h4 id="emitterbufferfastclear方法"><code>EmitterBufferFast::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空输出长度与溢出标记。</p>
+<h4 id="emitterbufferfastlength方法"><code>EmitterBufferFast::Length</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
+<p>已写入字符数（截断前的请求不计）。</p>
+<ul><li>返回：缓冲内字符数。</li></ul>
+<h4 id="emitterbufferfastcapacity方法"><code>EmitterBufferFast::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>缓冲容量。</p>
+<ul><li>返回：绑定容量；未绑定为 0。</li></ul>
+<h4 id="emitterbufferfastisoverflow方法"><code>EmitterBufferFast::IsOverflow</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsOverflow() const noexcept</code></pre>
+<p>是否曾发生容量不足。</p>
+<ul><li>返回：发生截断或写入失败返回 true。</li></ul>
+<h4 id="emitterbufferfastwrite方法"><code>EmitterBufferFast::Write</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Write(StringView text) noexcept</code></pre>
+<p>追加字符串视图。</p>
+<ul><li>参数 <code>text</code>：待写入文本。</li><li>返回：实际写入字符数；未绑定返回 0。</li></ul>
+<h4 id="emitterbufferfastwritechar方法"><code>EmitterBufferFast::WriteChar</code>（方法）</h4>
+<pre><code class="language-cpp">bool WriteChar(char ch) noexcept</code></pre>
+<p>追加单个字符。</p>
+<ul><li>参数 <code>ch</code>：字符。</li><li>返回：成功写入返回 true；容量不足或空指针返回 false。</li></ul>
+<h4 id="emitterbufferfastwriteindent方法"><code>EmitterBufferFast::WriteIndent</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType WriteIndent(SizeType level, SizeType width = 4, char fill = &#x27; &#x27;) noexcept</code></pre>
+<p>写入 level×width 个缩进字符。</p>
+<ul><li>参数 <code>level</code>：缩进层数。</li><li>参数 <code>width</code>：每层字符数。</li><li>参数 <code>fill</code>：缩进字符。</li><li>返回：实际写入字符数。</li></ul>
+<h4 id="emitterbufferfasttostring方法"><code>EmitterBufferFast::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>写出当前缓冲内容到 String。</p>
+<ul><li>返回：长度为 Length() 的字符串；未绑定返回空串。</li></ul>
+<h4 id="escapeidentifierfast类型"><code>EscapeIdentifierFast</code>（类型）</h4>
+<pre><code class="language-cpp">class EscapeIdentifierFast final {</code></pre>
+<p>多语言代码标识符转义与还原工具。</p>
+<h4 id="escapeidentifierfastescapeidentifierfast方法"><code>EscapeIdentifierFast::EscapeIdentifierFast</code>（方法）</h4>
+<pre><code class="language-cpp">EscapeIdentifierFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="escapeidentifierfastiscsharpkeyword方法"><code>EscapeIdentifierFast::IsCSharpKeyword</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsCSharpKeyword(StringView name) noexcept</code></pre>
+<p>判断标识符是否为常见 C# 保留关键字。</p>
+<ul><li>参数 <code>name</code>：标识符。</li><li>返回：命中关键字返回 true。</li></ul>
+<h4 id="escapeidentifierfastescapecsharp方法"><code>EscapeIdentifierFast::EscapeCSharp</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EscapeCSharp(StringView name, String&amp; output)</code></pre>
+<p>按 C# 规则输出标识符（关键字或数字开头加 @）。</p>
+<ul><li>参数 <code>name</code>：原始标识符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="escapeidentifierfastescapesql方法"><code>EscapeIdentifierFast::EscapeSql</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EscapeSql(StringView name, String&amp; output)</code></pre>
+<p>按 SQL Server 规则以 [ ] 包裹并双写 ]。</p>
+<ul><li>参数 <code>name</code>：原始标识符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="escapeidentifierfastescapebacktick方法"><code>EscapeIdentifierFast::EscapeBacktick</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EscapeBacktick(StringView name, String&amp; output)</code></pre>
+<p>以反引号包裹并双写内部反引号（MySQL/TypeScript 风格）。</p>
+<ul><li>参数 <code>name</code>：原始标识符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="escapeidentifierfastunquote方法"><code>EscapeIdentifierFast::Unquote</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Unquote(StringView quoted, char openQuote, char closeQuote, String&amp; output)</code></pre>
+<p>还原成对引用并把双写引号合并为单个。</p>
+<ul><li>参数 <code>quoted</code>：已引用文本。</li><li>参数 <code>openQuote</code>：起始引用字符。</li><li>参数 <code>closeQuote</code>：结束引用字符；内部双写时同样使用该字符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入；未配对时保持不变。</li><li>返回：配对合法返回 true；首尾引号不匹配返回 false。</li></ul>
+<h4 id="expressiondepthfast类型"><code>ExpressionDepthFast</code>（类型）</h4>
+<pre><code class="language-cpp">class ExpressionDepthFast final {</code></pre>
+<p>表达式括号平衡、深度与配对定位工具。</p>
+<h4 id="expressiondepthfastexpressiondepthfast方法"><code>ExpressionDepthFast::ExpressionDepthFast</code>（方法）</h4>
+<pre><code class="language-cpp">ExpressionDepthFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="expressiondepthfastmaxdepth方法"><code>ExpressionDepthFast::MaxDepth</code>（方法）</h4>
+<pre><code class="language-cpp">static bool MaxDepth(StringView text, SizeType&amp; maxDepth, SizeType&amp; mismatchPos) noexcept</code></pre>
+<p>扫描括号最大深度并检查配对。</p>
+<ul><li>参数 <code>text</code>：表达式文本。</li><li>参数 <code>maxDepth</code>：成功或失败时写入已观察到的最大深度。</li><li>参数 <code>mismatchPos</code>：失败时写入失配下标；成功写入 text.Length()。</li><li>返回：全部配对返回 true；多余右括号或结束时仍有未闭合返回 false。</li></ul>
+<h4 id="expressiondepthfastisbalanced方法"><code>ExpressionDepthFast::IsBalanced</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsBalanced(StringView text) noexcept</code></pre>
+<p>判断表达式括号是否平衡。</p>
+<ul><li>参数 <code>text</code>：表达式文本。</li><li>返回：配对返回 true。</li></ul>
+<h4 id="expressiondepthfastcountpairs方法"><code>ExpressionDepthFast::CountPairs</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountPairs(StringView text, char open, char close) noexcept</code></pre>
+<p>统计某种括号的有效配对数量。</p>
+<ul><li>参数 <code>text</code>：表达式文本。</li><li>参数 <code>open</code>：左括号字符。</li><li>参数 <code>close</code>：右括号字符。</li><li>返回：配对数；字符串字面量内不计入。</li></ul>
+<h4 id="expressiondepthfastfindmatching方法"><code>ExpressionDepthFast::FindMatching</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FindMatching(StringView text, SizeType openPos, SizeType&amp; closePos) noexcept</code></pre>
+<p>查找与 openPos 处左括号配对的右括号下标。</p>
+<ul><li>参数 <code>text</code>：表达式文本。</li><li>参数 <code>openPos</code>：左括号下标。</li><li>参数 <code>closePos</code>：成功时写入右括号下标。</li><li>返回：找到匹配右括号返回 true；越界或不是左括号返回 false。</li></ul>
+<h4 id="generatedfileentry类型"><code>GeneratedFileEntry</code>（类型）</h4>
+<pre><code class="language-cpp">struct GeneratedFileEntry {</code></pre>
+<p>单个生成文件的路径与内容指纹。</p>
+<h4 id="generatedfileentrypath字段"><code>GeneratedFileEntry::Path</code>（字段）</h4>
+<pre><code class="language-cpp">StringView Path</code></pre>
+<p>输出路径视图。</p>
+<h4 id="generatedfileentryhash字段"><code>GeneratedFileEntry::Hash</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Hash</code></pre>
+<p>内容指纹（如 FNV-1a 64 位）。</p>
+<h4 id="generatedfilemapfast类型"><code>GeneratedFileMapFast</code>（类型）</h4>
+<pre><code class="language-cpp">class GeneratedFileMapFast final {</code></pre>
+<p>有序生成文件指纹表查询与更新工具。</p>
+<h4 id="generatedfilemapfastgeneratedfilemapfast方法"><code>GeneratedFileMapFast::GeneratedFileMapFast</code>（方法）</h4>
+<pre><code class="language-cpp">GeneratedFileMapFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="generatedfilemapfastcomparepath方法"><code>GeneratedFileMapFast::ComparePath</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 ComparePath(StringView left, StringView right) noexcept</code></pre>
+<p>比较两个路径的无符号字节序。</p>
+<ul><li>参数 <code>left</code>：左路径。</li><li>参数 <code>right</code>：右路径。</li><li>返回：-1、0 或 1。</li></ul>
+<h4 id="generatedfilemapfastissorted方法"><code>GeneratedFileMapFast::IsSorted</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsSorted(const GeneratedFileEntry* entries, SizeType count) noexcept</code></pre>
+<p>判断指纹表是否按路径升序。</p>
+<ul><li>参数 <code>entries</code>：指纹表。</li><li>参数 <code>count</code>：条目数。</li><li>返回：升序或空表返回 true。</li></ul>
+<h4 id="generatedfilemapfastfind方法"><code>GeneratedFileMapFast::Find</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Find(const GeneratedFileEntry* entries, SizeType count, StringView path, UInt64&amp; hash) noexcept</code></pre>
+<p>按路径二分查找指纹。</p>
+<ul><li>参数 <code>entries</code>：升序指纹表。</li><li>参数 <code>count</code>：条目数。</li><li>参数 <code>path</code>：目标路径。</li><li>参数 <code>hash</code>：成功时写入指纹。</li><li>返回：找到返回 true。</li></ul>
+<h4 id="generatedfilemapfastupsert方法"><code>GeneratedFileMapFast::Upsert</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Upsert(GeneratedFileEntry* entries, SizeType&amp; count, SizeType capacity, StringView path, UInt64 hash) noexcept</code></pre>
+<p>更新已有路径指纹或按序插入新路径。</p>
+<ul><li>参数 <code>entries</code>：升序指纹表数组。</li><li>参数 <code>count</code>：当前条目数，插入成功时加 1。</li><li>参数 <code>capacity</code>：数组容量。</li><li>参数 <code>path</code>：文件路径。</li><li>参数 <code>hash</code>：新指纹。</li><li>返回：写入下标；表满或参数非法时返回当前 count 且不修改。</li></ul>
+<h4 id="generatedfilemapfastchangedcount方法"><code>GeneratedFileMapFast::ChangedCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ChangedCount( const GeneratedFileEntry* oldEntries, SizeType oldCount, const GeneratedFileEntry* newEntries, SizeType newCount) noexcept</code></pre>
+<p>统计新指纹表中新增或指纹变化的文件数。</p>
+<ul><li>参数 <code>oldEntries</code>：上一轮升序指纹表。</li><li>参数 <code>oldCount</code>：上一轮条目数。</li><li>参数 <code>newEntries</code>：本轮升序指纹表。</li><li>参数 <code>newCount</code>：本轮条目数。</li><li>返回：需要重新生成的文件数；空指针返回 0。</li></ul>
+<h4 id="includeguardfast类型"><code>IncludeGuardFast</code>（类型）</h4>
+<pre><code class="language-cpp">class IncludeGuardFast final {</code></pre>
+<p>include guard 生成与识别工具。</p>
+<h4 id="includeguardfastincludeguardfast方法"><code>IncludeGuardFast::IncludeGuardFast</code>（方法）</h4>
+<pre><code class="language-cpp">IncludeGuardFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="includeguardfastbuildguard方法"><code>IncludeGuardFast::BuildGuard</code>（方法）</h4>
+<pre><code class="language-cpp">static String BuildGuard(StringView path)</code></pre>
+<p>按路径生成保护宏名（大写、非字母数字折成单下划线并追加 _H）。</p>
+<ul><li>参数 <code>path</code>：文件路径（/ 或 \ 均可）。</li><li>返回：保护宏名；空路径返回 "HEADER_H"。</li></ul>
+<h4 id="includeguardfastdetect方法"><code>IncludeGuardFast::Detect</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Detect(StringView source, String&amp; guard)</code></pre>
+<p>从源码中检测配对的 #ifndef / #define 保护宏。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>guard</code>：输出保护宏名；未找到时为空。</li><li>返回：找到并配对成功返回 true。</li></ul>
+<h4 id="indentstackfast类型"><code>IndentStackFast</code>（类型）</h4>
+<pre><code class="language-cpp">class IndentStackFast final {</code></pre>
+<p>绑定外部数组的缩进作用域栈。</p>
+<h4 id="indentstackfastindentstackfast方法"><code>IndentStackFast::IndentStackFast</code>（方法）</h4>
+<pre><code class="language-cpp">IndentStackFast() noexcept</code></pre>
+<p>构造未绑定的缩进栈。</p>
+<h4 id="indentstackfastbind方法"><code>IndentStackFast::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">bool Bind(UInt32* steps, SizeType capacity) noexcept</code></pre>
+<p>绑定作用域数组并清空栈。</p>
+<ul><li>参数 <code>steps</code>：每层缩进增量数组。</li><li>参数 <code>capacity</code>：最大嵌套层数。</li><li>返回：参数合法返回 true。</li></ul>
+<h4 id="indentstackfastclear方法"><code>IndentStackFast::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空所有缩进层。</p>
+<h4 id="indentstackfastdepth方法"><code>IndentStackFast::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Depth() const noexcept</code></pre>
+<p>当前嵌套层数。</p>
+<ul><li>返回：活动作用域数。</li></ul>
+<h4 id="indentstackfasttotalsteps方法"><code>IndentStackFast::TotalSteps</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 TotalSteps() const noexcept</code></pre>
+<p>当前总缩进增量。</p>
+<ul><li>返回：各层增量之和。</li></ul>
+<h4 id="indentstackfastindentcolumns方法"><code>IndentStackFast::IndentColumns</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType IndentColumns(UInt32 width) const noexcept</code></pre>
+<p>按每层字符宽度计算当前缩进空格数。</p>
+<ul><li>参数 <code>width</code>：每层宽度。</li><li>返回：total_ × width。</li></ul>
+<h4 id="indentstackfastpush方法"><code>IndentStackFast::Push</code>（方法）</h4>
+<pre><code class="language-cpp">bool Push(UInt32 step = 1) noexcept</code></pre>
+<p>压入一层缩进增量。</p>
+<ul><li>参数 <code>step</code>：该层增量，0 表示不增加缩进。</li><li>返回：未绑定或栈满返回 false。</li></ul>
+<h4 id="indentstackfastpop方法"><code>IndentStackFast::Pop</code>（方法）</h4>
+<pre><code class="language-cpp">bool Pop(UInt32&amp; step) noexcept</code></pre>
+<p>弹出栈顶缩进层。</p>
+<ul><li>参数 <code>step</code>：成功时写入弹出层的增量。</li><li>返回：栈非空返回 true。</li></ul>
+<h4 id="indentstackfastpeek方法"><code>IndentStackFast::Peek</code>（方法）</h4>
+<pre><code class="language-cpp">bool Peek(UInt32&amp; step) const noexcept</code></pre>
+<p>读取栈顶缩进增量。</p>
+<ul><li>参数 <code>step</code>：成功时写入增量。</li><li>返回：栈非空返回 true。</li></ul>
+<h4 id="indentwriterfast类型"><code>IndentWriterFast</code>（类型）</h4>
+<pre><code class="language-cpp">class IndentWriterFast final {</code></pre>
+<p>带缩进层级的文本构建器。</p>
+<h4 id="indentwriterfastindentwriterfast方法"><code>IndentWriterFast::IndentWriterFast</code>（方法）</h4>
+<pre><code class="language-cpp">explicit IndentWriterFast(StringView indentUnit = StringView(&quot; &quot;)) : unit_(indentUnit)</code></pre>
+<p>构造写入器并设置每级缩进单元。</p>
+<ul><li>参数 <code>indentUnit</code>：每级缩进内容，默认 4 个空格。</li></ul>
+<h4 id="indentwriterfastpush方法"><code>IndentWriterFast::Push</code>（方法）</h4>
+<pre><code class="language-cpp">void Push() noexcept</code></pre>
+<p>进入更深的缩进层级。</p>
+<h4 id="indentwriterfastpop方法"><code>IndentWriterFast::Pop</code>（方法）</h4>
+<pre><code class="language-cpp">void Pop() noexcept</code></pre>
+<p>退回上一级缩进（层级不会小于 0）。</p>
+<h4 id="indentwriterfastlevel方法"><code>IndentWriterFast::Level</code>（方法）</h4>
+<pre><code class="language-cpp">UInt32 Level() const noexcept</code></pre>
+<p>当前缩进层级。</p>
+<ul><li>返回：非负层级值。</li></ul>
+<h4 id="indentwriterfastsetlevel方法"><code>IndentWriterFast::SetLevel</code>（方法）</h4>
+<pre><code class="language-cpp">void SetLevel(UInt32 level) noexcept</code></pre>
+<p>直接设置缩进层级。</p>
+<ul><li>参数 <code>level</code>：新的层级值。</li></ul>
+<h4 id="indentwriterfastline方法"><code>IndentWriterFast::Line</code>（方法）</h4>
+<pre><code class="language-cpp">void Line(StringView text)</code></pre>
+<p>按当前层级写出一行（空文本仅输出换行）。</p>
+<ul><li>参数 <code>text</code>：行内容（不含换行）。</li></ul>
+<h4 id="indentwriterfastraw方法"><code>IndentWriterFast::Raw</code>（方法）</h4>
+<pre><code class="language-cpp">void Raw(StringView text)</code></pre>
+<p>不缩进地追加原始片段（用于已有排版的片段或多行文本）。</p>
+<ul><li>参数 <code>text</code>：原始文本。</li></ul>
+<h4 id="indentwriterfastblank方法"><code>IndentWriterFast::Blank</code>（方法）</h4>
+<pre><code class="language-cpp">void Blank()</code></pre>
+<p>追加空白行（一个换行）。</p>
+<h4 id="indentwriterfastclear方法"><code>IndentWriterFast::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空内容与缩进层级（保留缩进单元设置）。</p>
+<h4 id="indentwriterfasttext方法"><code>IndentWriterFast::Text</code>（方法）</h4>
+<pre><code class="language-cpp">const String&amp; Text() const noexcept</code></pre>
+<p>当前输出内容只读引用。</p>
+<ul><li>返回：已写文本。</li></ul>
+<h4 id="indentwriterfastsize方法"><code>IndentWriterFast::Size</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Size() const noexcept</code></pre>
+<p>当前输出字节长度。</p>
+<ul><li>返回：字节数。</li></ul>
+<h4 id="keywordfast类型"><code>KeywordFast</code>（类型）</h4>
+<pre><code class="language-cpp">class KeywordFast final {</code></pre>
+<p>C 与 C++ 关键字识别工具。</p>
+<h4 id="keywordfastkeywordfast方法"><code>KeywordFast::KeywordFast</code>（方法）</h4>
+<pre><code class="language-cpp">KeywordFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="keywordfastisckeyword方法"><code>KeywordFast::IsCKeyword</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsCKeyword(StringView word) noexcept</code></pre>
+<p>判断是否为 C11 关键字。</p>
+<ul><li>参数 <code>word</code>：候选标识符。</li><li>返回：是 C 关键字返回 true。</li></ul>
+<h4 id="keywordfastiscpluspluskeyword方法"><code>KeywordFast::IsCPlusPlusKeyword</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsCPlusPlusKeyword(StringView word) noexcept</code></pre>
+<p>判断是否为 C++20 关键字（含替代记号）。</p>
+<ul><li>参数 <code>word</code>：候选标识符。</li><li>返回：是 C++ 关键字返回 true。</li></ul>
+<h4 id="keywordfastisreserved方法"><code>KeywordFast::IsReserved</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsReserved(StringView word, bool cplusplus) noexcept</code></pre>
+<p>按语言判断是否为保留字。</p>
+<ul><li>参数 <code>word</code>：候选标识符。</li><li>参数 <code>cplusplus</code>：true 按 C++20，false 按 C11。</li><li>返回：是保留字返回 true。</li></ul>
+<h4 id="keywordfastisidentifier方法"><code>KeywordFast::IsIdentifier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsIdentifier(StringView word) noexcept</code></pre>
+<p>判断是否为合法 C/C++ 标识符（关键字不另行排除）。</p>
+<ul><li>参数 <code>word</code>：候选文本。</li><li>返回：首字符非数字且全部为字母数字下划线返回 true。</li></ul>
+<h4 id="sourcelinetablefast类型"><code>SourceLineTableFast</code>（类型）</h4>
+<pre><code class="language-cpp">class SourceLineTableFast final {</code></pre>
+<p>源码行起始表构建与偏移定位工具。</p>
+<h4 id="sourcelinetablefastsourcelinetablefast方法"><code>SourceLineTableFast::SourceLineTableFast</code>（方法）</h4>
+<pre><code class="language-cpp">SourceLineTableFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="sourcelinetablefastlinecount方法"><code>SourceLineTableFast::LineCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType LineCount(StringView source) noexcept</code></pre>
+<p>统计源码行数（以 \n 分段）。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>返回：行数；空文本返回 0。</li></ul>
+<h4 id="sourcelinetablefastbuildlinestarts方法"><code>SourceLineTableFast::BuildLineStarts</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BuildLineStarts(StringView source, SizeType* starts, SizeType capacity) noexcept</code></pre>
+<p>构建每行起始字节偏移数组。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>starts</code>：输出数组，写入 min(总行数, capacity) 项。</li><li>参数 <code>capacity</code>：输出数组容量。</li><li>返回：源码总行数（可能大于已写入项数）；空文本返回 0。</li></ul>
+<h4 id="sourcelinetablefastlocate方法"><code>SourceLineTableFast::Locate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Locate(const SizeType* starts, SizeType lineCount, StringView source, SizeType offset, SizeType&amp; line, SizeType&amp; column) noexcept</code></pre>
+<p>把字节偏移定位为 0 基行号与列号。</p>
+<ul><li>参数 <code>starts</code>：行起始偏移数组。</li><li>参数 <code>lineCount</code>：数组中有效行数。</li><li>参数 <code>source</code>：源码文本，用于钳制偏移。</li><li>参数 <code>offset</code>：字节偏移，超过源码长度时按末尾处理。</li><li>参数 <code>line</code>：输出 0 基行号。</li><li>参数 <code>column</code>：输出 0 基列号（字节偏移减行首）。</li><li>返回：定位成功返回 true；starts 为空或 lineCount 为 0 返回 false。</li></ul>
+<h4 id="sourcelinetablefastlinelength方法"><code>SourceLineTableFast::LineLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType LineLength(StringView source, SizeType lineStart) noexcept</code></pre>
+<p>返回从指定行首到行界（不含 \r 与 \n）的字节数。</p>
+<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>lineStart</code>：行起始字节偏移。</li><li>返回：行内容字节数；越界或空行返回 0。</li></ul>
+<h4 id="typerefformatfast类型"><code>TypeRefFormatFast</code>（类型）</h4>
+<pre><code class="language-cpp">class TypeRefFormatFast final {</code></pre>
+<p>泛型类型名拆解与格式化工具。</p>
+<h4 id="typerefformatfasttyperefformatfast方法"><code>TypeRefFormatFast::TypeRefFormatFast</code>（方法）</h4>
+<pre><code class="language-cpp">TypeRefFormatFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="typerefformatfastsplitarity方法"><code>TypeRefFormatFast::SplitArity</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SplitArity(StringView name, StringView&amp; baseName, SizeType&amp; arity) noexcept</code></pre>
+<p>拆解 CLR 风格反引号元数（如 List`1 → List、1）。</p>
+<ul><li>参数 <code>name</code>：类型名。</li><li>参数 <code>baseName</code>：成功时写入去元数的名称。</li><li>参数 <code>arity</code>：成功时写入元数；无反引号为 0。</li><li>返回：合法返回 true；空输入或非法数字返回 false。</li></ul>
+<h4 id="typerefformatfastcounttoplevelcommas方法"><code>TypeRefFormatFast::CountTopLevelCommas</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountTopLevelCommas(StringView text) noexcept</code></pre>
+<p>统计尖括号嵌套中的顶层逗号个数。</p>
+<ul><li>参数 <code>text</code>：类型参数列表文本。</li><li>返回：顶层逗号个数；括号未配对时仍按深度统计。</li></ul>
+<h4 id="typerefformatfastformat方法"><code>TypeRefFormatFast::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Format(StringView ns, StringView name, const StringView* arguments, SizeType argumentCount, String&amp; output)</code></pre>
+<p>格式化命名空间、类型名与可选泛型实参列表。</p>
+<ul><li>参数 <code>ns</code>：命名空间，可为空。</li><li>参数 <code>name</code>：类型名。</li><li>参数 <code>arguments</code>：泛型实参视图数组，可为空。</li><li>参数 <code>argumentCount</code>：泛型实参个数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="typerefformatfastjoinarguments方法"><code>TypeRefFormatFast::JoinArguments</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType JoinArguments(const StringView* names, SizeType count, String&amp; output)</code></pre>
+<p>用 ", " 连接多个类型名。</p>
+<ul><li>参数 <code>names</code>：类型名数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
 <h2 id="asl-codedom-codeformatterh">ASL/CodeDom/CodeFormatter.h</h2>
 <h4 id="codebracestyle类型"><code>CodeBraceStyle</code>（类型）</h4>
 <pre><code class="language-cpp">enum class CodeBraceStyle : UInt8 {</code></pre>
@@ -472,102 +865,6 @@
 <pre><code class="language-cpp">static String Format(StringView source, const CodeFormatterOptions&amp; options = CodeFormatterOptions{})</code></pre>
 <p>格式化一段 C 风格源码。</p>
 <ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>options</code>：格式选项。</li><li>返回：格式化后的文本；空输入返回空串。</li></ul>
-<h2 id="asl-codedom-codeidentifierfasth">ASL/CodeDom/CodeIdentifierFast.h</h2>
-<h4 id="codeidentifierfast类型"><code>CodeIdentifierFast</code>（类型）</h4>
-<pre><code class="language-cpp">class CodeIdentifierFast final {</code></pre>
-<p>ASCII 标识符分类、转换与净化工具。</p>
-<h4 id="codeidentifierfastcodeidentifierfast方法"><code>CodeIdentifierFast::CodeIdentifierFast</code>（方法）</h4>
-<pre><code class="language-cpp">CodeIdentifierFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="codeidentifierfastisstart方法"><code>CodeIdentifierFast::IsStart</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsStart(char ch) noexcept</code></pre>
-<p>判断字节能否作为标识符首字符（字母或下划线）。</p>
-<ul><li>参数 <code>ch</code>：字节。</li><li>返回：ASCII 字母或 '_' 返回 true。</li></ul>
-<h4 id="codeidentifierfastispart方法"><code>CodeIdentifierFast::IsPart</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsPart(char ch) noexcept</code></pre>
-<p>判断字节能否作为标识符后续字符（字母、数字或下划线）。</p>
-<ul><li>参数 <code>ch</code>：字节。</li><li>返回：首字符集合或数字返回 true。</li></ul>
-<h4 id="codeidentifierfastisidentifier方法"><code>CodeIdentifierFast::IsIdentifier</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsIdentifier(StringView text) noexcept</code></pre>
-<p>判断文本是否为合法 ASCII 标识符。</p>
-<ul><li>参数 <code>text</code>：候选文本。</li><li>返回：非空、首字节合法且其余字节均为后续字符返回 true。</li></ul>
-<h4 id="codeidentifierfasttosnakecase方法"><code>CodeIdentifierFast::ToSnakeCase</code>（方法）</h4>
-<pre><code class="language-cpp">static void ToSnakeCase(StringView text, String&amp; output)</code></pre>
-<p>转换为 snake_case（小写加下划线）。</p>
-<ul><li>参数 <code>text</code>：输入标识符，可含驼峰与分隔符。</li><li>参数 <code>output</code>：输出（调用前清空）。</li></ul>
-<h4 id="codeidentifierfasttopascalcase方法"><code>CodeIdentifierFast::ToPascalCase</code>（方法）</h4>
-<pre><code class="language-cpp">static void ToPascalCase(StringView text, String&amp; output)</code></pre>
-<p>按分隔符分词并转为首字母大写的 PascalCase。</p>
-<ul><li>参数 <code>text</code>：输入文本（分隔符可为 _ - 空格 . /）。</li><li>参数 <code>output</code>：输出（调用前清空）。</li></ul>
-<h4 id="codeidentifierfastsanitize方法"><code>CodeIdentifierFast::Sanitize</code>（方法）</h4>
-<pre><code class="language-cpp">static void Sanitize(StringView text, String&amp; output, char replacement = &#x27;_&#x27;)</code></pre>
-<p>把任意文本净化为合法标识符（非法字符替换为指定字符）。</p>
-<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>output</code>：输出（调用前清空）。</li><li>参数 <code>replacement</code>：非法字符替换字符，默认下划线。</li></ul>
-<h2 id="asl-codedom-codenamespacefasth">ASL/CodeDom/CodeNamespaceFast.h</h2>
-<h4 id="codenamespacefast类型"><code>CodeNamespaceFast</code>（类型）</h4>
-<pre><code class="language-cpp">class CodeNamespaceFast final {</code></pre>
-<p>点分命名空间校验与分段工具。</p>
-<h4 id="codenamespacefastcodenamespacefast方法"><code>CodeNamespaceFast::CodeNamespaceFast</code>（方法）</h4>
-<pre><code class="language-cpp">CodeNamespaceFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="codenamespacefastisvalidsegment方法"><code>CodeNamespaceFast::IsValidSegment</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsValidSegment(StringView segment) noexcept</code></pre>
-<p>判断段是否为合法标识符（字母或下划线开头）。</p>
-<ul><li>参数 <code>segment</code>：段视图。</li><li>返回：合法返回 true。</li></ul>
-<h4 id="codenamespacefastisvalid方法"><code>CodeNamespaceFast::IsValid</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsValid(StringView ns) noexcept</code></pre>
-<p>判断点分命名空间是否合法。</p>
-<ul><li>参数 <code>ns</code>：命名空间视图；空串视为全局命名空间。</li><li>返回：所有段均合法返回 true；含空段或非法字符返回 false。</li></ul>
-<h4 id="codenamespacefastcountsegments方法"><code>CodeNamespaceFast::CountSegments</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountSegments(StringView ns) noexcept</code></pre>
-<p>统计命名空间段数。</p>
-<ul><li>参数 <code>ns</code>：命名空间视图。</li><li>返回：段数；空串返回 0。</li></ul>
-<h4 id="codenamespacefastsegmentat方法"><code>CodeNamespaceFast::SegmentAt</code>（方法）</h4>
-<pre><code class="language-cpp">static bool SegmentAt(StringView ns, SizeType index, StringView&amp; segment) noexcept</code></pre>
-<p>提取指定序号的命名空间段视图。</p>
-<ul><li>参数 <code>ns</code>：命名空间视图。</li><li>参数 <code>index</code>：0 基段序号。</li><li>参数 <code>segment</code>：成功时写入段视图。</li><li>返回：序号有效返回 true。</li></ul>
-<h4 id="codenamespacefastjoin方法"><code>CodeNamespaceFast::Join</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Join(const StringView* segments, SizeType count, String&amp; output)</code></pre>
-<p>用点连接命名空间段数组。</p>
-<ul><li>参数 <code>segments</code>：段数组。</li><li>参数 <code>count</code>：段个数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h2 id="asl-codedom-coderegionfasth">ASL/CodeDom/CodeRegionFast.h</h2>
-<h4 id="coderegionfast类型"><code>CodeRegionFast</code>（类型）</h4>
-<pre><code class="language-cpp">class CodeRegionFast final {</code></pre>
-<p>#region/#endregion 指令扫描工具。</p>
-<h4 id="coderegionfastcoderegionfast方法"><code>CodeRegionFast::CodeRegionFast</code>（方法）</h4>
-<pre><code class="language-cpp">CodeRegionFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="coderegionfastisdirectiveline方法"><code>CodeRegionFast::IsDirectiveLine</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsDirectiveLine(StringView line, bool&amp; isRegion) noexcept</code></pre>
-<p>识别单行是否为 #region 或 #endregion 指令。</p>
-<ul><li>参数 <code>line</code>：单行文本（不含行尾）。</li><li>参数 <code>isRegion</code>：成功时写入是否为 #region；#endregion 为 false。</li><li>返回：是区域指令返回 true；普通行返回 false。</li></ul>
-<h4 id="coderegionfastbalance方法"><code>CodeRegionFast::Balance</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Balance(StringView text, SizeType&amp; maxDepth, SizeType&amp; unmatchedLine) noexcept</code></pre>
-<p>扫描区域嵌套深度并检查配对。</p>
-<ul><li>参数 <code>text</code>：源码文本。</li><li>参数 <code>maxDepth</code>：写入观察到的最大嵌套深度。</li><li>参数 <code>unmatchedLine</code>：失败时写入失配的 1 基行号；成功为 0。</li><li>返回：配对返回 true；多余 #endregion 或末尾未闭合返回 false。</li></ul>
-<h4 id="coderegionfastcountregions方法"><code>CodeRegionFast::CountRegions</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountRegions(StringView text) noexcept</code></pre>
-<p>统计 #region 指令的总个数（含未闭合）。</p>
-<ul><li>参数 <code>text</code>：源码文本。</li><li>返回：#region 行数。</li></ul>
-<h2 id="asl-codedom-commentstripfasth">ASL/CodeDom/CommentStripFast.h</h2>
-<h4 id="commentstripfast类型"><code>CommentStripFast</code>（类型）</h4>
-<pre><code class="language-cpp">class CommentStripFast final {</code></pre>
-<p>C/C++ 风格注释剥离、检测与计数工具。</p>
-<h4 id="commentstripfastcommentstripfast方法"><code>CommentStripFast::CommentStripFast</code>（方法）</h4>
-<pre><code class="language-cpp">CommentStripFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="commentstripfaststrip方法"><code>CommentStripFast::Strip</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Strip(StringView source, String&amp; output)</code></pre>
-<p>剥离源码中的 // 与 /<em> </em>/ 注释，保留字符串字面量与换行。</p>
-<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="commentstripfasthascomments方法"><code>CommentStripFast::HasComments</code>（方法）</h4>
-<pre><code class="language-cpp">static bool HasComments(StringView source) noexcept</code></pre>
-<p>判断源码中是否存在位于字面量之外的注释。</p>
-<ul><li>参数 <code>source</code>：源码文本。</li><li>返回：存在至少一个注释返回 true。</li></ul>
-<h4 id="commentstripfastcountcomments方法"><code>CommentStripFast::CountComments</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountComments(StringView source) noexcept</code></pre>
-<p>统计源码中注释块的个数（连续 // 行算一个块）。</p>
-<ul><li>参数 <code>source</code>：源码文本。</li><li>返回：注释起始个数；字面量内的标记不计入。</li></ul>
 <h2 id="asl-codedom-compilerh">ASL/CodeDom/Compiler.h</h2>
 <h4 id="codedomexception类型"><code>CodeDomException</code>（类型）</h4>
 <pre><code class="language-cpp">class CodeDomException : public Runtime::SystemException {</code></pre>
@@ -1407,25 +1704,6 @@
 <h4 id="computeshadergeneratorgenerate方法"><code>ComputeShaderGenerator::Generate</code>（方法）</h4>
 <pre><code class="language-cpp">static String Generate(const ComputeShaderDescriptor&amp; descriptor)</code></pre>
 <p>生成完整计算着色器源码。</p>
-<h2 id="asl-codedom-diagnosticformatfasth">ASL/CodeDom/DiagnosticFormatFast.h</h2>
-<h4 id="diagnosticformatfast类型"><code>DiagnosticFormatFast</code>（类型）</h4>
-<pre><code class="language-cpp">class DiagnosticFormatFast final {</code></pre>
-<p>编译器诊断文本格式化与前缀解析工具。</p>
-<h4 id="diagnosticformatfastdiagnosticformatfast方法"><code>DiagnosticFormatFast::DiagnosticFormatFast</code>（方法）</h4>
-<pre><code class="language-cpp">DiagnosticFormatFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="diagnosticformatfastisseverity方法"><code>DiagnosticFormatFast::IsSeverity</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsSeverity(StringView token, bool&amp; isError) noexcept</code></pre>
-<p>识别 error/warning 级别词。</p>
-<ul><li>参数 <code>token</code>：级别词。</li><li>参数 <code>isError</code>：成功时写入是否为 error。</li><li>返回：识别成功返回 true。</li></ul>
-<h4 id="diagnosticformatfastformat方法"><code>DiagnosticFormatFast::Format</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Format(UInt32 line, UInt32 column, bool isError, StringView code, StringView message, String&amp; output)</code></pre>
-<p>格式化诊断前缀与消息。</p>
-<ul><li>参数 <code>line</code>：1 基行号。</li><li>参数 <code>column</code>：1 基列号。</li><li>参数 <code>isError</code>：true 写 error，false 写 warning。</li><li>参数 <code>code</code>：诊断编号，可为空。</li><li>参数 <code>message</code>：诊断消息。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="diagnosticformatfasttryparseprefix方法"><code>DiagnosticFormatFast::TryParsePrefix</code>（方法）</h4>
-<pre><code class="language-cpp">static bool TryParsePrefix(StringView text, UInt32&amp; line, UInt32&amp; column, bool&amp; isError, StringView&amp; rest) noexcept</code></pre>
-<p>解析诊断行前缀 line:col: error/warning: 并提取剩余消息。</p>
-<ul><li>参数 <code>text</code>：诊断行。</li><li>参数 <code>line</code>：成功时写入行号。</li><li>参数 <code>column</code>：成功时写入列号。</li><li>参数 <code>isError</code>：成功时写入级别。</li><li>参数 <code>rest</code>：成功时写入级别后的剩余文本视图。</li><li>返回：前缀合法返回 true；否则返回 false 且不改输出。</li></ul>
 <h2 id="asl-codedom-diagnosticparserh">ASL/CodeDom/DiagnosticParser.h</h2>
 <h4 id="diagnosticseverity类型"><code>DiagnosticSeverity</code>（类型）</h4>
 <pre><code class="language-cpp">enum class DiagnosticSeverity : UInt8 {</code></pre>
@@ -1509,75 +1787,17 @@
 <pre><code class="language-cpp">static SizeType ParseAllJson(const String&amp; text, Collections::List&lt;CompilerDiagnostic&gt;&amp; diagnostics)</code></pre>
 <p>解析 JSON 格式的诊断流（多个对象可直接拼接，无需分隔符）。</p>
 <ul><li>参数 <code>text</code>：编译器输出。</li><li>参数 <code>diagnostics</code>：输出列表。</li><li>返回：成功解析的诊断条数；非 JSON 内容会被跳过。</li></ul>
-<h2 id="asl-codedom-emitterbufferfasth">ASL/CodeDom/EmitterBufferFast.h</h2>
-<h4 id="emitterbufferfast类型"><code>EmitterBufferFast</code>（类型）</h4>
-<pre><code class="language-cpp">class EmitterBufferFast final {</code></pre>
-<p>绑定外部定长缓冲的代码输出器。</p>
-<h4 id="emitterbufferfastemitterbufferfast方法"><code>EmitterBufferFast::EmitterBufferFast</code>（方法）</h4>
-<pre><code class="language-cpp">EmitterBufferFast() noexcept</code></pre>
-<p>构造未绑定的输出器。</p>
-<h4 id="emitterbufferfastbind方法"><code>EmitterBufferFast::Bind</code>（方法）</h4>
-<pre><code class="language-cpp">bool Bind(char* buffer, SizeType capacity) noexcept</code></pre>
-<p>绑定可写字符数组并重置状态。</p>
-<ul><li>参数 <code>buffer</code>：目标字符数组。</li><li>参数 <code>capacity</code>：容量。</li><li>返回：参数合法返回 true。</li></ul>
-<h4 id="emitterbufferfastclear方法"><code>EmitterBufferFast::Clear</code>（方法）</h4>
-<pre><code class="language-cpp">void Clear() noexcept</code></pre>
-<p>清空输出长度与溢出标记。</p>
-<h4 id="emitterbufferfastlength方法"><code>EmitterBufferFast::Length</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
-<p>已写入字符数（截断前的请求不计）。</p>
-<ul><li>返回：缓冲内字符数。</li></ul>
-<h4 id="emitterbufferfastcapacity方法"><code>EmitterBufferFast::Capacity</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
-<p>缓冲容量。</p>
-<ul><li>返回：绑定容量；未绑定为 0。</li></ul>
-<h4 id="emitterbufferfastisoverflow方法"><code>EmitterBufferFast::IsOverflow</code>（方法）</h4>
-<pre><code class="language-cpp">bool IsOverflow() const noexcept</code></pre>
-<p>是否曾发生容量不足。</p>
-<ul><li>返回：发生截断或写入失败返回 true。</li></ul>
-<h4 id="emitterbufferfastwrite方法"><code>EmitterBufferFast::Write</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Write(StringView text) noexcept</code></pre>
-<p>追加字符串视图。</p>
-<ul><li>参数 <code>text</code>：待写入文本。</li><li>返回：实际写入字符数；未绑定返回 0。</li></ul>
-<h4 id="emitterbufferfastwritechar方法"><code>EmitterBufferFast::WriteChar</code>（方法）</h4>
-<pre><code class="language-cpp">bool WriteChar(char ch) noexcept</code></pre>
-<p>追加单个字符。</p>
-<ul><li>参数 <code>ch</code>：字符。</li><li>返回：成功写入返回 true；容量不足或空指针返回 false。</li></ul>
-<h4 id="emitterbufferfastwriteindent方法"><code>EmitterBufferFast::WriteIndent</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType WriteIndent(SizeType level, SizeType width = 4, char fill = &#x27; &#x27;) noexcept</code></pre>
-<p>写入 level×width 个缩进字符。</p>
-<ul><li>参数 <code>level</code>：缩进层数。</li><li>参数 <code>width</code>：每层字符数。</li><li>参数 <code>fill</code>：缩进字符。</li><li>返回：实际写入字符数。</li></ul>
-<h4 id="emitterbufferfasttostring方法"><code>EmitterBufferFast::ToString</code>（方法）</h4>
-<pre><code class="language-cpp">String ToString() const</code></pre>
-<p>写出当前缓冲内容到 String。</p>
-<ul><li>返回：长度为 Length() 的字符串；未绑定返回空串。</li></ul>
-<h2 id="asl-codedom-escapeidentifierfasth">ASL/CodeDom/EscapeIdentifierFast.h</h2>
-<h4 id="escapeidentifierfast类型"><code>EscapeIdentifierFast</code>（类型）</h4>
-<pre><code class="language-cpp">class EscapeIdentifierFast final {</code></pre>
-<p>多语言代码标识符转义与还原工具。</p>
-<h4 id="escapeidentifierfastescapeidentifierfast方法"><code>EscapeIdentifierFast::EscapeIdentifierFast</code>（方法）</h4>
-<pre><code class="language-cpp">EscapeIdentifierFast()</code></pre>
+<h2 id="asl-codedom-doccommentwraph">ASL/CodeDom/DocCommentWrap.h</h2>
+<h4 id="doccommentwrap类型"><code>DocCommentWrap</code>（类型）</h4>
+<pre><code class="language-cpp">class DocCommentWrap final {</code></pre>
+<p>文档注释折行工具。</p>
+<h4 id="doccommentwrapdoccommentwrap方法"><code>DocCommentWrap::DocCommentWrap</code>（方法）</h4>
+<pre><code class="language-cpp">DocCommentWrap()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="escapeidentifierfastiscsharpkeyword方法"><code>EscapeIdentifierFast::IsCSharpKeyword</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsCSharpKeyword(StringView name) noexcept</code></pre>
-<p>判断标识符是否为常见 C# 保留关键字。</p>
-<ul><li>参数 <code>name</code>：标识符。</li><li>返回：命中关键字返回 true。</li></ul>
-<h4 id="escapeidentifierfastescapecsharp方法"><code>EscapeIdentifierFast::EscapeCSharp</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EscapeCSharp(StringView name, String&amp; output)</code></pre>
-<p>按 C# 规则输出标识符（关键字或数字开头加 @）。</p>
-<ul><li>参数 <code>name</code>：原始标识符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="escapeidentifierfastescapesql方法"><code>EscapeIdentifierFast::EscapeSql</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EscapeSql(StringView name, String&amp; output)</code></pre>
-<p>按 SQL Server 规则以 [ ] 包裹并双写 ]。</p>
-<ul><li>参数 <code>name</code>：原始标识符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="escapeidentifierfastescapebacktick方法"><code>EscapeIdentifierFast::EscapeBacktick</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EscapeBacktick(StringView name, String&amp; output)</code></pre>
-<p>以反引号包裹并双写内部反引号（MySQL/TypeScript 风格）。</p>
-<ul><li>参数 <code>name</code>：原始标识符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="escapeidentifierfastunquote方法"><code>EscapeIdentifierFast::Unquote</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Unquote(StringView quoted, char openQuote, char closeQuote, String&amp; output)</code></pre>
-<p>还原成对引用并把双写引号合并为单个。</p>
-<ul><li>参数 <code>quoted</code>：已引用文本。</li><li>参数 <code>openQuote</code>：起始引用字符。</li><li>参数 <code>closeQuote</code>：结束引用字符；内部双写时同样使用该字符。</li><li>参数 <code>output</code>：输出字符串，先清空后写入；未配对时保持不变。</li><li>返回：配对合法返回 true；首尾引号不匹配返回 false。</li></ul>
+<h4 id="doccommentwrapwrap方法"><code>DocCommentWrap::Wrap</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Wrap(StringView text, SizeType width, String&amp; output)</code></pre>
+<p>把文本折行为 "/// " 前缀的多行注释。</p>
+<ul><li>参数 <code>text</code>：输入文本（空白分隔单词）。</li><li>参数 <code>width</code>：每行最大字符数（含前缀）。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数。</li></ul>
 <h2 id="asl-codedom-expressioncompilerh">ASL/CodeDom/ExpressionCompiler.h</h2>
 <h4 id="expressionopcode类型"><code>ExpressionOpCode</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ExpressionOpCode : UInt8 {</code></pre>
@@ -1679,65 +1899,6 @@
 <pre><code class="language-cpp">inline Int32 CompiledExpression::Parser::ParseAdditive(Int32 depth)</code></pre>
 <p>函数 <code>ParseAdditive</code>：按参数完成对应操作。</p>
 <ul><li>参数 <code>depth</code>：输入参数 <code>depth</code>。</li><li>返回：操作结果。</li></ul>
-<h2 id="asl-codedom-expressiondepthfasth">ASL/CodeDom/ExpressionDepthFast.h</h2>
-<h4 id="expressiondepthfast类型"><code>ExpressionDepthFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ExpressionDepthFast final {</code></pre>
-<p>表达式括号平衡、深度与配对定位工具。</p>
-<h4 id="expressiondepthfastexpressiondepthfast方法"><code>ExpressionDepthFast::ExpressionDepthFast</code>（方法）</h4>
-<pre><code class="language-cpp">ExpressionDepthFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="expressiondepthfastmaxdepth方法"><code>ExpressionDepthFast::MaxDepth</code>（方法）</h4>
-<pre><code class="language-cpp">static bool MaxDepth(StringView text, SizeType&amp; maxDepth, SizeType&amp; mismatchPos) noexcept</code></pre>
-<p>扫描括号最大深度并检查配对。</p>
-<ul><li>参数 <code>text</code>：表达式文本。</li><li>参数 <code>maxDepth</code>：成功或失败时写入已观察到的最大深度。</li><li>参数 <code>mismatchPos</code>：失败时写入失配下标；成功写入 text.Length()。</li><li>返回：全部配对返回 true；多余右括号或结束时仍有未闭合返回 false。</li></ul>
-<h4 id="expressiondepthfastisbalanced方法"><code>ExpressionDepthFast::IsBalanced</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsBalanced(StringView text) noexcept</code></pre>
-<p>判断表达式括号是否平衡。</p>
-<ul><li>参数 <code>text</code>：表达式文本。</li><li>返回：配对返回 true。</li></ul>
-<h4 id="expressiondepthfastcountpairs方法"><code>ExpressionDepthFast::CountPairs</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountPairs(StringView text, char open, char close) noexcept</code></pre>
-<p>统计某种括号的有效配对数量。</p>
-<ul><li>参数 <code>text</code>：表达式文本。</li><li>参数 <code>open</code>：左括号字符。</li><li>参数 <code>close</code>：右括号字符。</li><li>返回：配对数；字符串字面量内不计入。</li></ul>
-<h4 id="expressiondepthfastfindmatching方法"><code>ExpressionDepthFast::FindMatching</code>（方法）</h4>
-<pre><code class="language-cpp">static bool FindMatching(StringView text, SizeType openPos, SizeType&amp; closePos) noexcept</code></pre>
-<p>查找与 openPos 处左括号配对的右括号下标。</p>
-<ul><li>参数 <code>text</code>：表达式文本。</li><li>参数 <code>openPos</code>：左括号下标。</li><li>参数 <code>closePos</code>：成功时写入右括号下标。</li><li>返回：找到匹配右括号返回 true；越界或不是左括号返回 false。</li></ul>
-<h2 id="asl-codedom-generatedfilemapfasth">ASL/CodeDom/GeneratedFileMapFast.h</h2>
-<h4 id="generatedfileentry类型"><code>GeneratedFileEntry</code>（类型）</h4>
-<pre><code class="language-cpp">struct GeneratedFileEntry {</code></pre>
-<p>单个生成文件的路径与内容指纹。</p>
-<h4 id="generatedfileentrypath字段"><code>GeneratedFileEntry::Path</code>（字段）</h4>
-<pre><code class="language-cpp">StringView Path</code></pre>
-<p>输出路径视图。</p>
-<h4 id="generatedfileentryhash字段"><code>GeneratedFileEntry::Hash</code>（字段）</h4>
-<pre><code class="language-cpp">UInt64 Hash</code></pre>
-<p>内容指纹（如 FNV-1a 64 位）。</p>
-<h4 id="generatedfilemapfast类型"><code>GeneratedFileMapFast</code>（类型）</h4>
-<pre><code class="language-cpp">class GeneratedFileMapFast final {</code></pre>
-<p>有序生成文件指纹表查询与更新工具。</p>
-<h4 id="generatedfilemapfastgeneratedfilemapfast方法"><code>GeneratedFileMapFast::GeneratedFileMapFast</code>（方法）</h4>
-<pre><code class="language-cpp">GeneratedFileMapFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="generatedfilemapfastcomparepath方法"><code>GeneratedFileMapFast::ComparePath</code>（方法）</h4>
-<pre><code class="language-cpp">static Int32 ComparePath(StringView left, StringView right) noexcept</code></pre>
-<p>比较两个路径的无符号字节序。</p>
-<ul><li>参数 <code>left</code>：左路径。</li><li>参数 <code>right</code>：右路径。</li><li>返回：-1、0 或 1。</li></ul>
-<h4 id="generatedfilemapfastissorted方法"><code>GeneratedFileMapFast::IsSorted</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsSorted(const GeneratedFileEntry* entries, SizeType count) noexcept</code></pre>
-<p>判断指纹表是否按路径升序。</p>
-<ul><li>参数 <code>entries</code>：指纹表。</li><li>参数 <code>count</code>：条目数。</li><li>返回：升序或空表返回 true。</li></ul>
-<h4 id="generatedfilemapfastfind方法"><code>GeneratedFileMapFast::Find</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Find(const GeneratedFileEntry* entries, SizeType count, StringView path, UInt64&amp; hash) noexcept</code></pre>
-<p>按路径二分查找指纹。</p>
-<ul><li>参数 <code>entries</code>：升序指纹表。</li><li>参数 <code>count</code>：条目数。</li><li>参数 <code>path</code>：目标路径。</li><li>参数 <code>hash</code>：成功时写入指纹。</li><li>返回：找到返回 true。</li></ul>
-<h4 id="generatedfilemapfastupsert方法"><code>GeneratedFileMapFast::Upsert</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Upsert(GeneratedFileEntry* entries, SizeType&amp; count, SizeType capacity, StringView path, UInt64 hash) noexcept</code></pre>
-<p>更新已有路径指纹或按序插入新路径。</p>
-<ul><li>参数 <code>entries</code>：升序指纹表数组。</li><li>参数 <code>count</code>：当前条目数，插入成功时加 1。</li><li>参数 <code>capacity</code>：数组容量。</li><li>参数 <code>path</code>：文件路径。</li><li>参数 <code>hash</code>：新指纹。</li><li>返回：写入下标；表满或参数非法时返回当前 count 且不修改。</li></ul>
-<h4 id="generatedfilemapfastchangedcount方法"><code>GeneratedFileMapFast::ChangedCount</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType ChangedCount( const GeneratedFileEntry* oldEntries, SizeType oldCount, const GeneratedFileEntry* newEntries, SizeType newCount) noexcept</code></pre>
-<p>统计新指纹表中新增或指纹变化的文件数。</p>
-<ul><li>参数 <code>oldEntries</code>：上一轮升序指纹表。</li><li>参数 <code>oldCount</code>：上一轮条目数。</li><li>参数 <code>newEntries</code>：本轮升序指纹表。</li><li>参数 <code>newCount</code>：本轮条目数。</li><li>返回：需要重新生成的文件数；空指针返回 0。</li></ul>
 <h2 id="asl-codedom-goemitterh">ASL/CodeDom/GoEmitter.h</h2>
 <h4 id="gofield类型"><code>GoField</code>（类型）</h4>
 <pre><code class="language-cpp">struct GoField final {</code></pre>
@@ -1908,21 +2069,6 @@
 <h4 id="includeanalyzertransitiveclosurecount方法"><code>IncludeAnalyzer::TransitiveClosureCount</code>（方法）</h4>
 <pre><code class="language-cpp">SizeType TransitiveClosureCount(StringView source) const</code></pre>
 <p>从 source 出发可达的本地依赖数（不含自身）。</p>
-<h2 id="asl-codedom-includeguardfasth">ASL/CodeDom/IncludeGuardFast.h</h2>
-<h4 id="includeguardfast类型"><code>IncludeGuardFast</code>（类型）</h4>
-<pre><code class="language-cpp">class IncludeGuardFast final {</code></pre>
-<p>include guard 生成与识别工具。</p>
-<h4 id="includeguardfastincludeguardfast方法"><code>IncludeGuardFast::IncludeGuardFast</code>（方法）</h4>
-<pre><code class="language-cpp">IncludeGuardFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="includeguardfastbuildguard方法"><code>IncludeGuardFast::BuildGuard</code>（方法）</h4>
-<pre><code class="language-cpp">static String BuildGuard(StringView path)</code></pre>
-<p>按路径生成保护宏名（大写、非字母数字折成单下划线并追加 _H）。</p>
-<ul><li>参数 <code>path</code>：文件路径（/ 或 \ 均可）。</li><li>返回：保护宏名；空路径返回 "HEADER_H"。</li></ul>
-<h4 id="includeguardfastdetect方法"><code>IncludeGuardFast::Detect</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Detect(StringView source, String&amp; guard)</code></pre>
-<p>从源码中检测配对的 #ifndef / #define 保护宏。</p>
-<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>guard</code>：输出保护宏名；未找到时为空。</li><li>返回：找到并配对成功返回 true。</li></ul>
 <h2 id="asl-codedom-incrementalgeneratorh">ASL/CodeDom/IncrementalGenerator.h</h2>
 <h4 id="generationcache类型"><code>GenerationCache</code>（类型）</h4>
 <pre><code class="language-cpp">class GenerationCache final {</code></pre>
@@ -1991,88 +2137,6 @@
 <pre><code class="language-cpp">bool Run(GenerationCache&amp; cache, const Generator&amp; generator, SizeType&amp; generated, SizeType&amp; skipped)</code></pre>
 <p>执行：仅生成输入变化的任务。</p>
 <ul><li>参数 <code>cache</code>：结果缓存。</li><li>参数 <code>generator</code>：生成器（小闭包内联存储）。</li><li>参数 <code>generated</code>：实际生成数（输出）</li><li>参数 <code>skipped</code>：跳过数（输出）</li><li>返回：没有生成器返回空串时返回 true。</li></ul>
-<h2 id="asl-codedom-indentstackfasth">ASL/CodeDom/IndentStackFast.h</h2>
-<h4 id="indentstackfast类型"><code>IndentStackFast</code>（类型）</h4>
-<pre><code class="language-cpp">class IndentStackFast final {</code></pre>
-<p>绑定外部数组的缩进作用域栈。</p>
-<h4 id="indentstackfastindentstackfast方法"><code>IndentStackFast::IndentStackFast</code>（方法）</h4>
-<pre><code class="language-cpp">IndentStackFast() noexcept</code></pre>
-<p>构造未绑定的缩进栈。</p>
-<h4 id="indentstackfastbind方法"><code>IndentStackFast::Bind</code>（方法）</h4>
-<pre><code class="language-cpp">bool Bind(UInt32* steps, SizeType capacity) noexcept</code></pre>
-<p>绑定作用域数组并清空栈。</p>
-<ul><li>参数 <code>steps</code>：每层缩进增量数组。</li><li>参数 <code>capacity</code>：最大嵌套层数。</li><li>返回：参数合法返回 true。</li></ul>
-<h4 id="indentstackfastclear方法"><code>IndentStackFast::Clear</code>（方法）</h4>
-<pre><code class="language-cpp">void Clear() noexcept</code></pre>
-<p>清空所有缩进层。</p>
-<h4 id="indentstackfastdepth方法"><code>IndentStackFast::Depth</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Depth() const noexcept</code></pre>
-<p>当前嵌套层数。</p>
-<ul><li>返回：活动作用域数。</li></ul>
-<h4 id="indentstackfasttotalsteps方法"><code>IndentStackFast::TotalSteps</code>（方法）</h4>
-<pre><code class="language-cpp">UInt32 TotalSteps() const noexcept</code></pre>
-<p>当前总缩进增量。</p>
-<ul><li>返回：各层增量之和。</li></ul>
-<h4 id="indentstackfastindentcolumns方法"><code>IndentStackFast::IndentColumns</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType IndentColumns(UInt32 width) const noexcept</code></pre>
-<p>按每层字符宽度计算当前缩进空格数。</p>
-<ul><li>参数 <code>width</code>：每层宽度。</li><li>返回：total_ × width。</li></ul>
-<h4 id="indentstackfastpush方法"><code>IndentStackFast::Push</code>（方法）</h4>
-<pre><code class="language-cpp">bool Push(UInt32 step = 1) noexcept</code></pre>
-<p>压入一层缩进增量。</p>
-<ul><li>参数 <code>step</code>：该层增量，0 表示不增加缩进。</li><li>返回：未绑定或栈满返回 false。</li></ul>
-<h4 id="indentstackfastpop方法"><code>IndentStackFast::Pop</code>（方法）</h4>
-<pre><code class="language-cpp">bool Pop(UInt32&amp; step) noexcept</code></pre>
-<p>弹出栈顶缩进层。</p>
-<ul><li>参数 <code>step</code>：成功时写入弹出层的增量。</li><li>返回：栈非空返回 true。</li></ul>
-<h4 id="indentstackfastpeek方法"><code>IndentStackFast::Peek</code>（方法）</h4>
-<pre><code class="language-cpp">bool Peek(UInt32&amp; step) const noexcept</code></pre>
-<p>读取栈顶缩进增量。</p>
-<ul><li>参数 <code>step</code>：成功时写入增量。</li><li>返回：栈非空返回 true。</li></ul>
-<h2 id="asl-codedom-indentwriterfasth">ASL/CodeDom/IndentWriterFast.h</h2>
-<h4 id="indentwriterfast类型"><code>IndentWriterFast</code>（类型）</h4>
-<pre><code class="language-cpp">class IndentWriterFast final {</code></pre>
-<p>带缩进层级的文本构建器。</p>
-<h4 id="indentwriterfastindentwriterfast方法"><code>IndentWriterFast::IndentWriterFast</code>（方法）</h4>
-<pre><code class="language-cpp">explicit IndentWriterFast(StringView indentUnit = StringView(&quot; &quot;)) : unit_(indentUnit)</code></pre>
-<p>构造写入器并设置每级缩进单元。</p>
-<ul><li>参数 <code>indentUnit</code>：每级缩进内容，默认 4 个空格。</li></ul>
-<h4 id="indentwriterfastpush方法"><code>IndentWriterFast::Push</code>（方法）</h4>
-<pre><code class="language-cpp">void Push() noexcept</code></pre>
-<p>进入更深的缩进层级。</p>
-<h4 id="indentwriterfastpop方法"><code>IndentWriterFast::Pop</code>（方法）</h4>
-<pre><code class="language-cpp">void Pop() noexcept</code></pre>
-<p>退回上一级缩进（层级不会小于 0）。</p>
-<h4 id="indentwriterfastlevel方法"><code>IndentWriterFast::Level</code>（方法）</h4>
-<pre><code class="language-cpp">UInt32 Level() const noexcept</code></pre>
-<p>当前缩进层级。</p>
-<ul><li>返回：非负层级值。</li></ul>
-<h4 id="indentwriterfastsetlevel方法"><code>IndentWriterFast::SetLevel</code>（方法）</h4>
-<pre><code class="language-cpp">void SetLevel(UInt32 level) noexcept</code></pre>
-<p>直接设置缩进层级。</p>
-<ul><li>参数 <code>level</code>：新的层级值。</li></ul>
-<h4 id="indentwriterfastline方法"><code>IndentWriterFast::Line</code>（方法）</h4>
-<pre><code class="language-cpp">void Line(StringView text)</code></pre>
-<p>按当前层级写出一行（空文本仅输出换行）。</p>
-<ul><li>参数 <code>text</code>：行内容（不含换行）。</li></ul>
-<h4 id="indentwriterfastraw方法"><code>IndentWriterFast::Raw</code>（方法）</h4>
-<pre><code class="language-cpp">void Raw(StringView text)</code></pre>
-<p>不缩进地追加原始片段（用于已有排版的片段或多行文本）。</p>
-<ul><li>参数 <code>text</code>：原始文本。</li></ul>
-<h4 id="indentwriterfastblank方法"><code>IndentWriterFast::Blank</code>（方法）</h4>
-<pre><code class="language-cpp">void Blank()</code></pre>
-<p>追加空白行（一个换行）。</p>
-<h4 id="indentwriterfastclear方法"><code>IndentWriterFast::Clear</code>（方法）</h4>
-<pre><code class="language-cpp">void Clear() noexcept</code></pre>
-<p>清空内容与缩进层级（保留缩进单元设置）。</p>
-<h4 id="indentwriterfasttext方法"><code>IndentWriterFast::Text</code>（方法）</h4>
-<pre><code class="language-cpp">const String&amp; Text() const noexcept</code></pre>
-<p>当前输出内容只读引用。</p>
-<ul><li>返回：已写文本。</li></ul>
-<h4 id="indentwriterfastsize方法"><code>IndentWriterFast::Size</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Size() const noexcept</code></pre>
-<p>当前输出字节长度。</p>
-<ul><li>返回：字节数。</li></ul>
 <h2 id="asl-codedom-irbuilderh">ASL/CodeDom/IrBuilder.h</h2>
 <h4 id="iropcode类型"><code>IrOpCode</code>（类型）</h4>
 <pre><code class="language-cpp">enum class IrOpCode : UInt8 {</code></pre>
@@ -2316,29 +2380,6 @@
 <pre><code class="language-cpp">static String MapType(StringView type)</code></pre>
 <p>把常用类型名映射为 JSON Schema type 值。</p>
 <ul><li>参数 <code>type</code>：类型名（支持 "T[]" 数组后缀）。</li><li>返回："integer" / "number" / "boolean" / "string" / "array" / "object"。</li></ul>
-<h2 id="asl-codedom-keywordfasth">ASL/CodeDom/KeywordFast.h</h2>
-<h4 id="keywordfast类型"><code>KeywordFast</code>（类型）</h4>
-<pre><code class="language-cpp">class KeywordFast final {</code></pre>
-<p>C 与 C++ 关键字识别工具。</p>
-<h4 id="keywordfastkeywordfast方法"><code>KeywordFast::KeywordFast</code>（方法）</h4>
-<pre><code class="language-cpp">KeywordFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="keywordfastisckeyword方法"><code>KeywordFast::IsCKeyword</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsCKeyword(StringView word) noexcept</code></pre>
-<p>判断是否为 C11 关键字。</p>
-<ul><li>参数 <code>word</code>：候选标识符。</li><li>返回：是 C 关键字返回 true。</li></ul>
-<h4 id="keywordfastiscpluspluskeyword方法"><code>KeywordFast::IsCPlusPlusKeyword</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsCPlusPlusKeyword(StringView word) noexcept</code></pre>
-<p>判断是否为 C++20 关键字（含替代记号）。</p>
-<ul><li>参数 <code>word</code>：候选标识符。</li><li>返回：是 C++ 关键字返回 true。</li></ul>
-<h4 id="keywordfastisreserved方法"><code>KeywordFast::IsReserved</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsReserved(StringView word, bool cplusplus) noexcept</code></pre>
-<p>按语言判断是否为保留字。</p>
-<ul><li>参数 <code>word</code>：候选标识符。</li><li>参数 <code>cplusplus</code>：true 按 C++20，false 按 C11。</li><li>返回：是保留字返回 true。</li></ul>
-<h4 id="keywordfastisidentifier方法"><code>KeywordFast::IsIdentifier</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsIdentifier(StringView word) noexcept</code></pre>
-<p>判断是否为合法 C/C++ 标识符（关键字不另行排除）。</p>
-<ul><li>参数 <code>word</code>：候选文本。</li><li>返回：首字符非数字且全部为字母数字下划线返回 true。</li></ul>
 <h2 id="asl-codedom-lexerh">ASL/CodeDom/Lexer.h</h2>
 <h4 id="tokenkind类型"><code>TokenKind</code>（类型）</h4>
 <pre><code class="language-cpp">enum class TokenKind : UInt8 {</code></pre>
@@ -2988,29 +3029,6 @@
 <pre><code class="language-cpp">static String GenerateForwardDeclarations(const std::vector&lt;String&gt;&amp; names)</code></pre>
 <p>生成一组 struct 前向声明。</p>
 <ul><li>参数 <code>names</code>：类型名列表；空名跳过。</li></ul>
-<h2 id="asl-codedom-sourcelinetablefasth">ASL/CodeDom/SourceLineTableFast.h</h2>
-<h4 id="sourcelinetablefast类型"><code>SourceLineTableFast</code>（类型）</h4>
-<pre><code class="language-cpp">class SourceLineTableFast final {</code></pre>
-<p>源码行起始表构建与偏移定位工具。</p>
-<h4 id="sourcelinetablefastsourcelinetablefast方法"><code>SourceLineTableFast::SourceLineTableFast</code>（方法）</h4>
-<pre><code class="language-cpp">SourceLineTableFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="sourcelinetablefastlinecount方法"><code>SourceLineTableFast::LineCount</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType LineCount(StringView source) noexcept</code></pre>
-<p>统计源码行数（以 \n 分段）。</p>
-<ul><li>参数 <code>source</code>：源码文本。</li><li>返回：行数；空文本返回 0。</li></ul>
-<h4 id="sourcelinetablefastbuildlinestarts方法"><code>SourceLineTableFast::BuildLineStarts</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType BuildLineStarts(StringView source, SizeType* starts, SizeType capacity) noexcept</code></pre>
-<p>构建每行起始字节偏移数组。</p>
-<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>starts</code>：输出数组，写入 min(总行数, capacity) 项。</li><li>参数 <code>capacity</code>：输出数组容量。</li><li>返回：源码总行数（可能大于已写入项数）；空文本返回 0。</li></ul>
-<h4 id="sourcelinetablefastlocate方法"><code>SourceLineTableFast::Locate</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Locate(const SizeType* starts, SizeType lineCount, StringView source, SizeType offset, SizeType&amp; line, SizeType&amp; column) noexcept</code></pre>
-<p>把字节偏移定位为 0 基行号与列号。</p>
-<ul><li>参数 <code>starts</code>：行起始偏移数组。</li><li>参数 <code>lineCount</code>：数组中有效行数。</li><li>参数 <code>source</code>：源码文本，用于钳制偏移。</li><li>参数 <code>offset</code>：字节偏移，超过源码长度时按末尾处理。</li><li>参数 <code>line</code>：输出 0 基行号。</li><li>参数 <code>column</code>：输出 0 基列号（字节偏移减行首）。</li><li>返回：定位成功返回 true；starts 为空或 lineCount 为 0 返回 false。</li></ul>
-<h4 id="sourcelinetablefastlinelength方法"><code>SourceLineTableFast::LineLength</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType LineLength(StringView source, SizeType lineStart) noexcept</code></pre>
-<p>返回从指定行首到行界（不含 \r 与 \n）的字节数。</p>
-<ul><li>参数 <code>source</code>：源码文本。</li><li>参数 <code>lineStart</code>：行起始字节偏移。</li><li>返回：行内容字节数；越界或空行返回 0。</li></ul>
 <h2 id="asl-codedom-sqlddlgeneratorh">ASL/CodeDom/SqlDdlGenerator.h</h2>
 <h4 id="sqldialect类型"><code>SqlDialect</code>（类型）</h4>
 <pre><code class="language-cpp">enum class SqlDialect : UInt8 {</code></pre>
@@ -3092,6 +3110,21 @@
 <pre><code class="language-cpp">static bool IsValidIdentifier(StringView name)</code></pre>
 <p>是否为合法 SQL 标识符（字母/下划线开头，仅字母数字下划线）。</p>
 <ul><li>参数 <code>name</code>：名字。</li><li>返回：合法返回 true。</li></ul>
+<h2 id="asl-codedom-stringliteralh">ASL/CodeDom/StringLiteral.h</h2>
+<h4 id="stringliteral类型"><code>StringLiteral</code>（类型）</h4>
+<pre><code class="language-cpp">class StringLiteral final {</code></pre>
+<p>字符串字面量转义工具。</p>
+<h4 id="stringliteralstringliteral方法"><code>StringLiteral::StringLiteral</code>（方法）</h4>
+<pre><code class="language-cpp">StringLiteral()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="stringliteralescape方法"><code>StringLiteral::Escape</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Escape(StringView text, char quote, String&amp; output, bool includeQuotes = true)</code></pre>
+<p>转义文本为字面量内容。</p>
+<ul><li>参数 <code>text</code>：原始文本。</li><li>参数 <code>quote</code>：包围引号字符（用于转义该字符）。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>参数 <code>includeQuotes</code>：是否包含首尾引号。</li><li>返回：输出字节数。</li></ul>
+<h4 id="stringliteralunescape方法"><code>StringLiteral::Unescape</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Unescape(StringView text, String&amp; output)</code></pre>
+<p>反转义字面量内容（不含外层引号）。</p>
+<ul><li>参数 <code>text</code>：转义文本。</li><li>参数 <code>output</code>：输出字符串（先清空；失败时为空）。</li><li>返回：转义序列全部合法返回 true。</li></ul>
 <h2 id="asl-codedom-structuredbuffergeneratorh">ASL/CodeDom/StructuredBufferGenerator.h</h2>
 <h4 id="structuredbufferlanguage类型"><code>StructuredBufferLanguage</code>（类型）</h4>
 <pre><code class="language-cpp">enum class StructuredBufferLanguage : UInt8 {</code></pre>
@@ -3114,29 +3147,6 @@
 <h4 id="structuredbuffergeneratorgenerate方法"><code>StructuredBufferGenerator::Generate</code>（方法）</h4>
 <pre><code class="language-cpp">static String Generate(StructuredBufferLanguage language, Graphics::Compute::ShaderLayout layout, StringView name, const StructMember* members, SizeType count)</code></pre>
 <p>生成结构体声明。</p>
-<h2 id="asl-codedom-typerefformatfasth">ASL/CodeDom/TypeRefFormatFast.h</h2>
-<h4 id="typerefformatfast类型"><code>TypeRefFormatFast</code>（类型）</h4>
-<pre><code class="language-cpp">class TypeRefFormatFast final {</code></pre>
-<p>泛型类型名拆解与格式化工具。</p>
-<h4 id="typerefformatfasttyperefformatfast方法"><code>TypeRefFormatFast::TypeRefFormatFast</code>（方法）</h4>
-<pre><code class="language-cpp">TypeRefFormatFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="typerefformatfastsplitarity方法"><code>TypeRefFormatFast::SplitArity</code>（方法）</h4>
-<pre><code class="language-cpp">static bool SplitArity(StringView name, StringView&amp; baseName, SizeType&amp; arity) noexcept</code></pre>
-<p>拆解 CLR 风格反引号元数（如 List`1 → List、1）。</p>
-<ul><li>参数 <code>name</code>：类型名。</li><li>参数 <code>baseName</code>：成功时写入去元数的名称。</li><li>参数 <code>arity</code>：成功时写入元数；无反引号为 0。</li><li>返回：合法返回 true；空输入或非法数字返回 false。</li></ul>
-<h4 id="typerefformatfastcounttoplevelcommas方法"><code>TypeRefFormatFast::CountTopLevelCommas</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountTopLevelCommas(StringView text) noexcept</code></pre>
-<p>统计尖括号嵌套中的顶层逗号个数。</p>
-<ul><li>参数 <code>text</code>：类型参数列表文本。</li><li>返回：顶层逗号个数；括号未配对时仍按深度统计。</li></ul>
-<h4 id="typerefformatfastformat方法"><code>TypeRefFormatFast::Format</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Format(StringView ns, StringView name, const StringView* arguments, SizeType argumentCount, String&amp; output)</code></pre>
-<p>格式化命名空间、类型名与可选泛型实参列表。</p>
-<ul><li>参数 <code>ns</code>：命名空间，可为空。</li><li>参数 <code>name</code>：类型名。</li><li>参数 <code>arguments</code>：泛型实参视图数组，可为空。</li><li>参数 <code>argumentCount</code>：泛型实参个数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
-<h4 id="typerefformatfastjoinarguments方法"><code>TypeRefFormatFast::JoinArguments</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType JoinArguments(const StringView* names, SizeType count, String&amp; output)</code></pre>
-<p>用 ", " 连接多个类型名。</p>
-<ul><li>参数 <code>names</code>：类型名数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
 <h2 id="asl-codedom-typescriptemitterh">ASL/CodeDom/TypeScriptEmitter.h</h2>
 <h4 id="typescriptfield类型"><code>TypeScriptField</code>（类型）</h4>
 <pre><code class="language-cpp">struct TypeScriptField {</code></pre>

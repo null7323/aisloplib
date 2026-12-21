@@ -4,46 +4,40 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 49 |
-| 类型 / 别名 | 135 |
-| 方法 / 函数 | 647 |
+| 头文件 | 40 |
+| 类型 / 别名 | 136 |
+| 方法 / 函数 | 654 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1168 |
-| 已文档化 | 1168 |
+| 符号总数 | 1176 |
+| 已文档化 | 1176 |
 
 ## 头文件
 
 - `ASL/Scripting/BrainfuckInterpreter.h`
+- `ASL/Scripting/BreakpointSet.h`
 - `ASL/Scripting/Bytecode.h`
 - `ASL/Scripting/BytecodeDiff.h`
 - `ASL/Scripting/BytecodeMetrics.h`
 - `ASL/Scripting/BytecodeVerifier.h`
-- `ASL/Scripting/BytecodeVerifyFast.h`
-- `ASL/Scripting/BytecodeWalkFast.h`
 - `ASL/Scripting/ChunkCompactor.h`
 - `ASL/Scripting/CronBridge.h`
-- `ASL/Scripting/DebugLineMapFast.h`
 - `ASL/Scripting/Disassembler.h`
 - `ASL/Scripting/EventLoop.h`
 - `ASL/Scripting/ForthInterpreter.h`
 - `ASL/Scripting/GraphicsBinding.h`
 - `ASL/Scripting/HostBindings.h`
 - `ASL/Scripting/HotPath.h`
-- `ASL/Scripting/InstructionOffsetFast.h`
 - `ASL/Scripting/JavaScriptCompiler.h`
-- `ASL/Scripting/JumpPatchFast.h`
 - `ASL/Scripting/LuaCompiler.h`
 - `ASL/Scripting/NameTable.h`
 - `ASL/Scripting/NativeBinding.h`
 - `ASL/Scripting/NativeInterop.h`
 - `ASL/Scripting/Optimizer.h`
 - `ASL/Scripting/Promise.h`
-- `ASL/Scripting/ReadyQueueFast.h`
 - `ASL/Scripting/RegisterAllocator.h`
 - `ASL/Scripting/RegisterMachine.h`
 - `ASL/Scripting/RegisterOptimizer.h`
-- `ASL/Scripting/RegisterSlotFast.h`
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptAssert.h`
 - `ASL/Scripting/ScriptBatchRunner.h`
@@ -51,7 +45,6 @@
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
 - `ASL/Scripting/ScriptModuleCache.h`
-- `ASL/Scripting/ScriptOperandFast.h`
 - `ASL/Scripting/ScriptRepl.h`
 - `ASL/Scripting/ScriptSession.h`
 - `ASL/Scripting/ScriptSourceMap.h`
@@ -59,8 +52,6 @@
 - `ASL/Scripting/ScriptValue.h`
 - `ASL/Scripting/ScriptValueFormatter.h`
 - `ASL/Scripting/Scripting.h`
-- `ASL/Scripting/StackFrameFast.h`
-- `ASL/Scripting/StringInternFast.h`
 - `ASL/Scripting/TypedScript.h`
 - `ASL/Scripting/VirtualMachine.h`
 
@@ -141,6 +132,84 @@ static BrainfuckResult Run(StringView program, StringView input)
 - 参数 `program`：程序文本。
 - 参数 `input`：输入文本。
 - 返回：执行结果。
+## ASL/Scripting/BreakpointSet.h
+
+#### `BreakpointSet`（类型）
+
+```cpp
+class BreakpointSet final {
+```
+
+有序断点行号集合。
+
+#### `BreakpointSet::Insert`（方法）
+
+```cpp
+bool Insert(Int32 line)
+```
+
+添加断点行。
+
+- 参数 `line`：行号。
+- 返回：新添加返回 true；已存在返回 false。
+#### `BreakpointSet::Remove`（方法）
+
+```cpp
+bool Remove(Int32 line)
+```
+
+移除断点行。
+
+- 参数 `line`：行号。
+- 返回：存在并移除返回 true。
+#### `BreakpointSet::Toggle`（方法）
+
+```cpp
+bool Toggle(Int32 line)
+```
+
+切换断点行。
+
+- 参数 `line`：行号。
+- 返回：切换后处于启用状态返回 true。
+#### `BreakpointSet::Contains`（方法）
+
+```cpp
+bool Contains(Int32 line) const noexcept
+```
+
+判断行是否设置断点。
+
+- 参数 `line`：行号。
+- 返回：存在返回 true。
+#### `BreakpointSet::NextAtOrAfter`（方法）
+
+```cpp
+bool NextAtOrAfter(Int32 line, Int32& foundLine) const noexcept
+```
+
+查找大于等于给定行的下一个断点。
+
+- 参数 `line`：起始行。
+- 参数 `foundLine`：输出断点行。
+- 返回：存在返回 true。
+#### `BreakpointSet::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+断点数量。
+
+- 返回：数量。
+#### `BreakpointSet::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空断点。
+
 ## ASL/Scripting/Bytecode.h
 
 #### `OpCode`（类型）
@@ -1715,156 +1784,6 @@ static bool Verify(const ScriptModule& module, std::string& error)
 - 参数 `module`：输入参数 `module`。
 - 参数 `error`：输入参数 `error`。
 - 返回：操作结果。
-## ASL/Scripting/BytecodeVerifyFast.h
-
-#### `BytecodeVerifyFast`（类型）
-
-```cpp
-class BytecodeVerifyFast final {
-```
-
-字节码栈深度静态校验工具。
-
-#### `BytecodeVerifyFast::BytecodeVerifyFast`（方法）
-
-```cpp
-BytecodeVerifyFast()
-```
-
-静态类，禁止实例化。
-
-#### `BytecodeVerifyFast::IsValidEffectTable`（方法）
-
-```cpp
-static bool IsValidEffectTable(const Int8* effects, SizeType count) noexcept
-```
-
-检查栈实效表中每项是否处于 -8..8。
-
-- 参数 `effects`：栈实效数组。
-- 参数 `count`：表长度。
-- 返回：全部合法返回 true。
-#### `BytecodeVerifyFast::Compute`（方法）
-
-```cpp
-static bool Compute(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, const Int8* effects, SizeType effectCount, SizeType initialDepth, SizeType& maxDepth, SizeType& finalDepth) noexcept
-```
-
-计算字节码执行后的峰值与末尾栈深。
-
-- 参数 `code`：字节码缓冲。
-- 参数 `length`：字节数。
-- 参数 `widths`：宽度表。
-- 参数 `widthCount`：宽度表长度。
-- 参数 `effects`：栈实效表。
-- 参数 `effectCount`：栈实效表长度。
-- 参数 `initialDepth`：初始栈深。
-- 参数 `maxDepth`：成功时写入执行期间峰值栈深。
-- 参数 `finalDepth`：成功时写入末尾栈深。
-- 返回：无下溢、截断与非法操作码返回 true；失败不改输出。
-#### `BytecodeVerifyFast::Verify`（方法）
-
-```cpp
-static bool Verify(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, const Int8* effects, SizeType effectCount, SizeType initialDepth, SizeType allowedMaxDepth, SizeType& finalDepth) noexcept
-```
-
-校验字节码栈深不越过指定上限。
-
-- 参数 `code`：字节码缓冲。
-- 参数 `length`：字节数。
-- 参数 `widths`：宽度表。
-- 参数 `widthCount`：宽度表长度。
-- 参数 `effects`：栈实效表。
-- 参数 `effectCount`：栈实效表长度。
-- 参数 `initialDepth`：初始栈深。
-- 参数 `allowedMaxDepth`：允许的最大栈深。
-- 参数 `finalDepth`：成功时写入末尾栈深。
-- 返回：合法且峰值不超过 allowedMaxDepth 返回 true。
-## ASL/Scripting/BytecodeWalkFast.h
-
-#### `BytecodeWalkFast`（类型）
-
-```cpp
-class BytecodeWalkFast final {
-```
-
-按外部宽度表遍历字节码的工具。
-
-#### `BytecodeWalkFast::BytecodeWalkFast`（方法）
-
-```cpp
-BytecodeWalkFast()
-```
-
-静态类，禁止实例化。
-
-#### `BytecodeWalkFast::IsValidWidthTable`（方法）
-
-```cpp
-static bool IsValidWidthTable(const UInt8* widths, SizeType count) noexcept
-```
-
-检查宽度表中每项是否在 1..8 字节范围内。
-
-- 参数 `widths`：宽度表。
-- 参数 `count`：表长度。
-- 返回：全部有效返回 true；空指针或零长度返回 false。
-#### `BytecodeWalkFast::Next`（方法）
-
-```cpp
-static bool Next(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, SizeType& pc, SizeType& start, UInt8& opcode) noexcept
-```
-
-从字节码缓冲读取下一条指令。
-
-- 参数 `code`：字节码缓冲。
-- 参数 `length`：字节码长度。
-- 参数 `widths`：宽度表。
-- 参数 `widthCount`：宽度表长度。
-- 参数 `pc`：读写程序计数器，成功时推进到下一条。
-- 参数 `start`：成功时写入本条指令起始偏移。
-- 参数 `opcode`：成功时写入操作码。
-- 返回：指令完整且操作码有效返回 true；越界返回 false。
-#### `BytecodeWalkFast::Count`（方法）
-
-```cpp
-static SizeType Count(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount) noexcept
-```
-
-统计字节码中完整指令的条数。
-
-- 参数 `code`：字节码缓冲。
-- 参数 `length`：字节数。
-- 参数 `widths`：宽度表。
-- 参数 `widthCount`：宽度表长度。
-- 返回：指令条数；尾部截断或非法操作码时返回已解析条数。
-#### `BytecodeWalkFast::IsAligned`（方法）
-
-```cpp
-static bool IsAligned(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount) noexcept
-```
-
-判断字节码能否被宽度表正好完整覆盖。
-
-- 参数 `code`：字节码缓冲。
-- 参数 `length`：字节数。
-- 参数 `widths`：宽度表。
-- 参数 `widthCount`：宽度表长度。
-- 返回：无截断且无非法操作码返回 true；空字节码返回 true。
-#### `BytecodeWalkFast::CountOpcode`（方法）
-
-```cpp
-static SizeType CountOpcode(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, UInt8 target) noexcept
-```
-
-统计指定操作码出现次数。
-
-- 参数 `code`：字节码缓冲。
-- 参数 `length`：字节数。
-- 参数 `widths`：宽度表。
-- 参数 `widthCount`：宽度表长度。
-- 参数 `target`：目标操作码。
-- 返回：完整指令中目标操作码出现次数。
 ## ASL/Scripting/ChunkCompactor.h
 
 #### `ChunkCompactionReport`（类型）
@@ -2033,108 +1952,6 @@ SizeType PumpUntil(const Time::DateTime& now)
 - 参数 `now`：当前时刻（含）。
 - 返回：入队的微任务数量（即触发次数）。
 - 说明：入队顺序 = 按 (触发时刻, 规则编号) 升序；入队后调用方用 ScriptEventLoop::Pump 实际派发（本方法只入队不派发，便于与其他 任务源合并推进）。单条规则单次调用最多补跑 1024 个时刻。
-## ASL/Scripting/DebugLineMapFast.h
-
-#### `DebugLineEntry`（类型）
-
-```cpp
-struct DebugLineEntry {
-```
-
-一条 PC 到源码位置的映射记录。
-
-#### `DebugLineEntry::Pc`（字段）
-
-```cpp
-UInt32 Pc
-```
-
-字节码程序计数器。
-
-#### `DebugLineEntry::Line`（字段）
-
-```cpp
-UInt32 Line
-```
-
-1 基源码行号。
-
-#### `DebugLineEntry::Column`（字段）
-
-```cpp
-UInt16 Column
-```
-
-0 基列号。
-
-#### `DebugLineMapFast`（类型）
-
-```cpp
-class DebugLineMapFast final {
-```
-
-PC/源码行映射表的二分查询工具。
-
-#### `DebugLineMapFast::DebugLineMapFast`（方法）
-
-```cpp
-DebugLineMapFast()
-```
-
-静态类，禁止实例化。
-
-#### `DebugLineMapFast::IsSorted`（方法）
-
-```cpp
-static bool IsSorted(const DebugLineEntry* entries, SizeType count) noexcept
-```
-
-判断行映射表是否按 PC 升序。
-
-- 参数 `entries`：映射数组。
-- 参数 `count`：条目数。
-- 返回：升序或空表返回 true。
-#### `DebugLineMapFast::Lookup`（方法）
-
-```cpp
-static bool Lookup(const DebugLineEntry* entries, SizeType count, UInt32 pc, DebugLineEntry& entry) noexcept
-```
-
-查找不超过 pc 的最后一条映射记录。
-
-- 参数 `entries`：升序映射数组。
-- 参数 `count`：条目数。
-- 参数 `pc`：字节码程序计数器。
-- 参数 `entry`：成功时写入匹配记录。
-- 返回：存在前驱记录返回 true；空表或 pc 小于首条返回 false。
-#### `DebugLineMapFast::LineForPc`（方法）
-
-```cpp
-static bool LineForPc(const DebugLineEntry* entries, SizeType count, UInt32 pc, UInt32& line, UInt16& column) noexcept
-```
-
-查询 pc 对应的源码行列。
-
-- 参数 `entries`：升序映射数组。
-- 参数 `count`：条目数。
-- 参数 `pc`：字节码程序计数器。
-- 参数 `line`：成功时写入 1 基行号。
-- 参数 `column`：成功时写入 0 基列号。
-- 返回：存在前驱记录返回 true。
-#### `DebugLineMapFast::SpanForLine`（方法）
-
-```cpp
-static bool SpanForLine(const DebugLineEntry* entries, SizeType count, UInt32 line, UInt32& beginPc, UInt32& endPc) noexcept
-```
-
-计算指定源码行在映射表中覆盖的 PC 区间。
-
-- 参数 `entries`：升序映射数组。
-- 参数 `count`：条目数。
-- 参数 `line`：目标 1 基行号。
-- 参数 `beginPc`：成功时写入最小 PC。
-- 参数 `endPc`：成功时写入下一条映射 PC 或最后一条 PC+1。
-- 返回：该行存在映射记录返回 true。
 ## ASL/Scripting/Disassembler.h
 
 #### `ScriptModuleSummary`（类型）
@@ -3234,78 +3051,6 @@ SizeType HotBlockCount(UInt64 threshold) const noexcept
 
 - 参数 `threshold`：执行次数阈值。
 - 返回：达标块数。
-## ASL/Scripting/InstructionOffsetFast.h
-
-#### `InstructionOffsetFast`（类型）
-
-```cpp
-class InstructionOffsetFast final {
-```
-
-字节码指令起点偏移表构建与查询工具。
-
-#### `InstructionOffsetFast::InstructionOffsetFast`（方法）
-
-```cpp
-InstructionOffsetFast()
-```
-
-静态类，禁止实例化。
-
-#### `InstructionOffsetFast::Build`（方法）
-
-```cpp
-static SizeType Build(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, UInt32* offsets, SizeType capacity) noexcept
-```
-
-按宽度表构建每条指令的起始偏移。
-
-- 参数 `code`：字节码缓冲。
-- 参数 `length`：字节数。
-- 参数 `widths`：宽度表。
-- 参数 `widthCount`：宽度表长度。
-- 参数 `offsets`：输出起点数组，最多写 capacity 项。
-- 参数 `capacity`：输出数组容量。
-- 返回：总指令数；字节码非法或截断返回 0。
-#### `InstructionOffsetFast::IndexOfPc`（方法）
-
-```cpp
-static SizeType IndexOfPc(const UInt32* offsets, SizeType count, UInt32 pc) noexcept
-```
-
-查找指令起点正好等于 pc 的指令下标。
-
-- 参数 `offsets`：升序起点数组。
-- 参数 `count`：指令条数。
-- 参数 `pc`：目标字节偏移。
-- 返回：找到返回下标；未找到返回 count。
-#### `InstructionOffsetFast::PcAt`（方法）
-
-```cpp
-static bool PcAt(const UInt32* offsets, SizeType count, SizeType index, UInt32& pc) noexcept
-```
-
-按下标读取指令起始偏移。
-
-- 参数 `offsets`：起点数组。
-- 参数 `count`：指令条数。
-- 参数 `index`：指令下标。
-- 参数 `pc`：成功时写入起始偏移。
-- 返回：下标合法返回 true。
-#### `InstructionOffsetFast::NearestBefore`（方法）
-
-```cpp
-static bool NearestBefore(const UInt32* offsets, SizeType count, UInt32 pc, UInt32& pcOut, SizeType& index) noexcept
-```
-
-查找起点不超过 pc 的最后一条指令。
-
-- 参数 `offsets`：升序起点数组。
-- 参数 `count`：指令条数。
-- 参数 `pc`：目标字节偏移。
-- 参数 `pcOut`：成功时写入该指令起点。
-- 参数 `index`：成功时写入该指令下标。
-- 返回：存在前驱指令返回 true。
 ## ASL/Scripting/JavaScriptCompiler.h
 
 #### `StaticType`（类型）
@@ -3424,112 +3169,6 @@ static ScriptModule Compile(const std::string& source, bool typeScript, bool typ
 - 参数 `typeScript`：是否按 TypeScript 解析（类型注解）。
 - 参数 `typeChecking`：是否执行编译期类型检查。
 - 返回：编译产物；失败时 Success 为 false 且带诊断。
-## ASL/Scripting/JumpPatchFast.h
-
-#### `JumpPatch`（类型）
-
-```cpp
-struct JumpPatch {
-```
-
-单个跳转回填点：指令操作数起始偏移与目标偏移。
-
-#### `JumpPatch::Site`（字段）
-
-```cpp
-SizeType Site
-```
-
-待写入目标的字节起始偏移。
-
-#### `JumpPatch::Target`（字段）
-
-```cpp
-SizeType Target
-```
-
-目标字节码偏移。
-
-#### `JumpPatchFast`（类型）
-
-```cpp
-class JumpPatchFast final {
-```
-
-跳转回填记录与写入工具。
-
-#### `JumpPatchFast::JumpPatchFast`（方法）
-
-```cpp
-JumpPatchFast()
-```
-
-静态类，禁止实例化。
-
-#### `JumpPatchFast::Record`（方法）
-
-```cpp
-static bool Record(JumpPatch* patches, SizeType& count, SizeType capacity, SizeType site, SizeType target) noexcept
-```
-
-记录一个跳转补丁点（同 Site 重复时忽略）。
-
-- 参数 `patches`：补丁数组。
-- 参数 `count`：当前补丁数量，成功时加 1。
-- 参数 `capacity`：补丁数组容量。
-- 参数 `site`：操作数字节偏移。
-- 参数 `target`：目标字节码偏移。
-- 返回：成功记录返回 true；满、空指针或重复站点返回 false。
-#### `JumpPatchFast::Resolve`（方法）
-
-```cpp
-static bool Resolve(const JumpPatch* patches, SizeType count, SizeType site, SizeType& target) noexcept
-```
-
-按站点查找目标偏移。
-
-- 参数 `patches`：补丁数组。
-- 参数 `count`：补丁数量。
-- 参数 `site`：操作数字节偏移。
-- 参数 `target`：成功时写入目标偏移。
-- 返回：找到返回 true。
-#### `JumpPatchFast::CountTargeting`（方法）
-
-```cpp
-static SizeType CountTargeting(const JumpPatch* patches, SizeType count, SizeType target) noexcept
-```
-
-统计指向同一目标的补丁数。
-
-- 参数 `patches`：补丁数组。
-- 参数 `count`：补丁数量。
-- 参数 `target`：目标字节码偏移。
-- 返回：匹配数量；空指针返回 0。
-#### `JumpPatchFast::Validate`（方法）
-
-```cpp
-static bool Validate(SizeType codeLength, const JumpPatch* patches, SizeType count) noexcept
-```
-
-校验所有补丁的 4 字节写区与目标都在字节码范围内。
-
-- 参数 `codeLength`：字节码总长度。
-- 参数 `patches`：补丁数组。
-- 参数 `count`：补丁数量。
-- 返回：全部合法返回 true；越界或空指针返回 false。
-#### `JumpPatchFast::Apply`（方法）
-
-```cpp
-static bool Apply(UInt8* code, SizeType codeLength, const JumpPatch* patches, SizeType count) noexcept
-```
-
-把全部补丁的小端 32 位绝对目标写入字节码。
-
-- 参数 `code`：可写字节码缓冲。
-- 参数 `codeLength`：字节码总长度。
-- 参数 `patches`：补丁数组。
-- 参数 `count`：补丁数量。
-- 返回：全部合法并写入返回 true；失败时不修改字节码。
 ## ASL/Scripting/LuaCompiler.h
 
 #### `LuaCompiler`（类型）
@@ -4776,129 +4415,6 @@ const ScriptValue& Result() const noexcept
 
 兑现值（Fulfilled）或拒绝原因（Rejected）；Pending 时为 Undefined。
 
-## ASL/Scripting/ReadyQueueFast.h
-
-#### `ReadyQueueFast`（类型）
-
-```cpp
-class ReadyQueueFast final {
-```
-
-绑定外部数组的定长 FIFO 就绪 ID 队列。
-
-#### `ReadyQueueFast::ReadyQueueFast`（方法）
-
-```cpp
-ReadyQueueFast() noexcept
-```
-
-构造未绑定的空队列。
-
-#### `ReadyQueueFast::Bind`（方法）
-
-```cpp
-bool Bind(UInt32* storage, SizeType capacity) noexcept
-```
-
-绑定外部缓冲并重置队列。
-
-- 参数 `storage`：UInt32 数组。
-- 参数 `capacity`：容量，必须大于 0。
-- 返回：参数合法返回 true。
-#### `ReadyQueueFast::Clear`（方法）
-
-```cpp
-void Clear() noexcept
-```
-
-清空队列（不改动底层数组）。
-
-#### `ReadyQueueFast::Count`（方法）
-
-```cpp
-SizeType Count() const noexcept
-```
-
-当前元素数。
-
-- 返回：队列长度。
-#### `ReadyQueueFast::Capacity`（方法）
-
-```cpp
-SizeType Capacity() const noexcept
-```
-
-队列容量。
-
-- 返回：绑定容量；未绑定为 0。
-#### `ReadyQueueFast::IsEmpty`（方法）
-
-```cpp
-bool IsEmpty() const noexcept
-```
-
-队列是否为空。
-
-- 返回：长度为 0 返回 true。
-#### `ReadyQueueFast::IsFull`（方法）
-
-```cpp
-bool IsFull() const noexcept
-```
-
-队列是否已满。
-
-- 返回：长度等于容量返回 true。
-#### `ReadyQueueFast::Push`（方法）
-
-```cpp
-bool Push(UInt32 id) noexcept
-```
-
-入队一个任务 ID。
-
-- 参数 `id`：任务 ID。
-- 返回：未满返回 true；未绑定或已满返回 false。
-#### `ReadyQueueFast::Pop`（方法）
-
-```cpp
-bool Pop(UInt32& id) noexcept
-```
-
-出队最早入队的任务 ID。
-
-- 参数 `id`：成功时写入任务 ID。
-- 返回：非空返回 true；空队列返回 false 且不改输出。
-#### `ReadyQueueFast::Peek`（方法）
-
-```cpp
-bool Peek(UInt32& id) const noexcept
-```
-
-读取队首元素而不出队。
-
-- 参数 `id`：成功时写入任务 ID。
-- 返回：非空返回 true。
-#### `ReadyQueueFast::Contains`（方法）
-
-```cpp
-bool Contains(UInt32 id) const noexcept
-```
-
-判断队列是否包含指定 ID。
-
-- 参数 `id`：目标 ID。
-- 返回：存在返回 true。
-#### `ReadyQueueFast::Remove`（方法）
-
-```cpp
-bool Remove(UInt32 id) noexcept
-```
-
-移除队列中第一个匹配的 ID 并前移后续元素。
-
-- 参数 `id`：目标 ID。
-- 返回：找到并移除返回 true；未找到返回 false。
 ## ASL/Scripting/RegisterAllocator.h
 
 #### `LiveInterval`（类型）
@@ -5610,114 +5126,6 @@ static String Format( const Collections::List<RegisterInstruction>& code, bool a
 - 参数 `code`：指令序列。
 - 参数 `addresses`：是否在每行前输出 "序号: "。
 - 返回：每行一条指令的文本（末尾换行）。
-## ASL/Scripting/RegisterSlotFast.h
-
-#### `RegisterSlotFast`（类型）
-
-```cpp
-class RegisterSlotFast final {
-```
-
-绑定外部寄存器数组与脏位图的寄存器文件。
-
-#### `RegisterSlotFast::RegisterSlotFast`（方法）
-
-```cpp
-RegisterSlotFast() noexcept
-```
-
-构造未绑定的寄存器文件。
-
-#### `RegisterSlotFast::Bind`（方法）
-
-```cpp
-bool Bind(UInt64* values, UInt32* dirtyWords, SizeType slotCount) noexcept
-```
-
-绑定寄存器值数组与脏位图并清零脏位。
-
-- 参数 `values`：UInt64 寄存器数组。
-- 参数 `dirtyWords`：脏位图数组，长度至少为 (slotCount+31)/32。
-- 参数 `slotCount`：寄存器个数。
-- 返回：参数合法返回 true。
-#### `RegisterSlotFast::Set`（方法）
-
-```cpp
-bool Set(SizeType slot, UInt64 value) noexcept
-```
-
-写入寄存器并置脏位。
-
-- 参数 `slot`：寄存器下标。
-- 参数 `value`：写入值。
-- 返回：下标合法返回 true。
-#### `RegisterSlotFast::Get`（方法）
-
-```cpp
-bool Get(SizeType slot, UInt64& value) const noexcept
-```
-
-读取寄存器值。
-
-- 参数 `slot`：寄存器下标。
-- 参数 `value`：成功时写入寄存器值。
-- 返回：下标合法返回 true。
-#### `RegisterSlotFast::IsDirty`（方法）
-
-```cpp
-bool IsDirty(SizeType slot) const noexcept
-```
-
-判断寄存器是否脏。
-
-- 参数 `slot`：寄存器下标。
-- 返回：脏返回 true；越界返回 false。
-#### `RegisterSlotFast::ClearDirty`（方法）
-
-```cpp
-bool ClearDirty(SizeType slot) noexcept
-```
-
-清除单个寄存器的脏位。
-
-- 参数 `slot`：寄存器下标。
-- 返回：下标合法返回 true。
-#### `RegisterSlotFast::FirstDirty`（方法）
-
-```cpp
-bool FirstDirty(SizeType from, SizeType& slot) const noexcept
-```
-
-查找从 from 起第一个脏寄存器。
-
-- 参数 `from`：起始下标，超过寄存器个数时按末尾处理。
-- 参数 `slot`：成功时写入脏寄存器下标。
-- 返回：找到返回 true；无脏寄存器返回 false。
-#### `RegisterSlotFast::CountDirty`（方法）
-
-```cpp
-SizeType CountDirty() const noexcept
-```
-
-统计脏寄存器个数。
-
-- 返回：脏位为 1 的寄存器数量。
-#### `RegisterSlotFast::CommitAll`（方法）
-
-```cpp
-void CommitAll() noexcept
-```
-
-清空所有脏位（模拟写回完成）。
-
-#### `RegisterSlotFast::Reset`（方法）
-
-```cpp
-void Reset() noexcept
-```
-
-清零寄存器值与脏位。
-
 ## ASL/Scripting/SchemeInterpreter.h
 
 #### `SchemeKind`（类型）
@@ -7268,105 +6676,6 @@ static String MakeKey(ScriptLanguage language, StringView source)
 - 参数 `language`：语言前端。
 - 参数 `source`：源码文本。
 - 返回：形如 "js:12:0123456789abcdef" 的键。
-## ASL/Scripting/ScriptOperandFast.h
-
-#### `ScriptOperandFast`（类型）
-
-```cpp
-class ScriptOperandFast final {
-```
-
-带类型标签的紧凑操作数打包与流读写工具。
-
-#### `ScriptOperandFast::ScriptOperandFast`（方法）
-
-```cpp
-ScriptOperandFast()
-```
-
-静态类，禁止实例化。
-
-#### `ScriptOperandFast::Pack`（方法）
-
-```cpp
-static UInt64 Pack(UInt8 tag, UInt64 payload) noexcept
-```
-
-把 8 位标签与低 56 位负载打包为 UInt64。
-
-- 参数 `tag`：操作类型标签。
-- 参数 `payload`：负载，仅低 56 位有效。
-- 返回：打包结果。
-#### `ScriptOperandFast::Tag`（方法）
-
-```cpp
-static UInt8 Tag(UInt64 operand) noexcept
-```
-
-提取打包操作数的标签。
-
-- 参数 `operand`：打包值。
-- 返回：高 8 位标签。
-#### `ScriptOperandFast::Payload`（方法）
-
-```cpp
-static UInt64 Payload(UInt64 operand) noexcept
-```
-
-提取打包操作数的 56 位负载。
-
-- 参数 `operand`：打包值。
-- 返回：低 56 位负载。
-#### `ScriptOperandFast::PackRegisters`（方法）
-
-```cpp
-static UInt64 PackRegisters(UInt16 first, UInt16 second, UInt16 third) noexcept
-```
-
-把三个 16 位寄存器号打包到一个 UInt64。
-
-- 参数 `first`：第一操作数寄存器。
-- 参数 `second`：第二操作数寄存器。
-- 参数 `third`：目标寄存器。
-- 返回：每 16 位一槽的打包值。
-#### `ScriptOperandFast::RegisterAt`（方法）
-
-```cpp
-static UInt16 RegisterAt(UInt64 packed, SizeType index) noexcept
-```
-
-读取三寄存器打包值中的指定槽。
-
-- 参数 `packed`：打包值。
-- 参数 `index`：槽序号 0..2。
-- 返回：对应 16 位寄存器号；越界返回 0。
-#### `ScriptOperandFast::Write`（方法）
-
-```cpp
-static SizeType Write(UInt8* buffer, SizeType capacity, UInt8 tag, UInt64 payload) noexcept
-```
-
-把标签与负载以最短小端形式写入字节流。
-
-- 参数 `buffer`：输出缓冲。
-- 参数 `capacity`：输出缓冲容量。
-- 参数 `tag`：标签字节。
-- 参数 `payload`：负载值。
-- 返回：写入字节数（2..9）；空指针或容量不足返回 0 且不写缓冲。
-#### `ScriptOperandFast::Read`（方法）
-
-```cpp
-static bool Read(const UInt8* buffer, SizeType length, SizeType& offset, UInt8& tag, UInt64& payload) noexcept
-```
-
-从字节流读取一个紧凑操作数。
-
-- 参数 `buffer`：字节流。
-- 参数 `length`：可用字节数。
-- 参数 `offset`：读写偏移，成功时推进。
-- 参数 `tag`：成功时写入标签。
-- 参数 `payload`：成功时写入负载。
-- 返回：读取成功返回 true；宽度非法或截断返回 false 且偏移不变。
 ## ASL/Scripting/ScriptRepl.h
 
 #### `ScriptRepl`（类型）
@@ -10299,8 +9608,752 @@ static String Compact(ScriptRuntime& runtime, const ScriptValue& value)
 - 参数 `runtime`：脚本运行时。
 - 参数 `value`：待格式化的脚本值。
 - 返回：单行文本。
-## ASL/Scripting/StackFrameFast.h
+## ASL/Scripting/Scripting.h
 
+#### `BytecodeVerifyFast`（类型）
+
+```cpp
+class BytecodeVerifyFast final {
+```
+
+字节码栈深度静态校验工具。
+
+#### `BytecodeVerifyFast::BytecodeVerifyFast`（方法）
+
+```cpp
+BytecodeVerifyFast()
+```
+
+静态类，禁止实例化。
+
+#### `BytecodeVerifyFast::IsValidEffectTable`（方法）
+
+```cpp
+static bool IsValidEffectTable(const Int8* effects, SizeType count) noexcept
+```
+
+检查栈实效表中每项是否处于 -8..8。
+
+- 参数 `effects`：栈实效数组。
+- 参数 `count`：表长度。
+- 返回：全部合法返回 true。
+#### `BytecodeVerifyFast::Compute`（方法）
+
+```cpp
+static bool Compute(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, const Int8* effects, SizeType effectCount, SizeType initialDepth, SizeType& maxDepth, SizeType& finalDepth) noexcept
+```
+
+计算字节码执行后的峰值与末尾栈深。
+
+- 参数 `code`：字节码缓冲。
+- 参数 `length`：字节数。
+- 参数 `widths`：宽度表。
+- 参数 `widthCount`：宽度表长度。
+- 参数 `effects`：栈实效表。
+- 参数 `effectCount`：栈实效表长度。
+- 参数 `initialDepth`：初始栈深。
+- 参数 `maxDepth`：成功时写入执行期间峰值栈深。
+- 参数 `finalDepth`：成功时写入末尾栈深。
+- 返回：无下溢、截断与非法操作码返回 true；失败不改输出。
+#### `BytecodeVerifyFast::Verify`（方法）
+
+```cpp
+static bool Verify(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, const Int8* effects, SizeType effectCount, SizeType initialDepth, SizeType allowedMaxDepth, SizeType& finalDepth) noexcept
+```
+
+校验字节码栈深不越过指定上限。
+
+- 参数 `code`：字节码缓冲。
+- 参数 `length`：字节数。
+- 参数 `widths`：宽度表。
+- 参数 `widthCount`：宽度表长度。
+- 参数 `effects`：栈实效表。
+- 参数 `effectCount`：栈实效表长度。
+- 参数 `initialDepth`：初始栈深。
+- 参数 `allowedMaxDepth`：允许的最大栈深。
+- 参数 `finalDepth`：成功时写入末尾栈深。
+- 返回：合法且峰值不超过 allowedMaxDepth 返回 true。
+#### `BytecodeWalkFast`（类型）
+
+```cpp
+class BytecodeWalkFast final {
+```
+
+按外部宽度表遍历字节码的工具。
+
+#### `BytecodeWalkFast::BytecodeWalkFast`（方法）
+
+```cpp
+BytecodeWalkFast()
+```
+
+静态类，禁止实例化。
+
+#### `BytecodeWalkFast::IsValidWidthTable`（方法）
+
+```cpp
+static bool IsValidWidthTable(const UInt8* widths, SizeType count) noexcept
+```
+
+检查宽度表中每项是否在 1..8 字节范围内。
+
+- 参数 `widths`：宽度表。
+- 参数 `count`：表长度。
+- 返回：全部有效返回 true；空指针或零长度返回 false。
+#### `BytecodeWalkFast::Next`（方法）
+
+```cpp
+static bool Next(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, SizeType& pc, SizeType& start, UInt8& opcode) noexcept
+```
+
+从字节码缓冲读取下一条指令。
+
+- 参数 `code`：字节码缓冲。
+- 参数 `length`：字节码长度。
+- 参数 `widths`：宽度表。
+- 参数 `widthCount`：宽度表长度。
+- 参数 `pc`：读写程序计数器，成功时推进到下一条。
+- 参数 `start`：成功时写入本条指令起始偏移。
+- 参数 `opcode`：成功时写入操作码。
+- 返回：指令完整且操作码有效返回 true；越界返回 false。
+#### `BytecodeWalkFast::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount) noexcept
+```
+
+统计字节码中完整指令的条数。
+
+- 参数 `code`：字节码缓冲。
+- 参数 `length`：字节数。
+- 参数 `widths`：宽度表。
+- 参数 `widthCount`：宽度表长度。
+- 返回：指令条数；尾部截断或非法操作码时返回已解析条数。
+#### `BytecodeWalkFast::IsAligned`（方法）
+
+```cpp
+static bool IsAligned(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount) noexcept
+```
+
+判断字节码能否被宽度表正好完整覆盖。
+
+- 参数 `code`：字节码缓冲。
+- 参数 `length`：字节数。
+- 参数 `widths`：宽度表。
+- 参数 `widthCount`：宽度表长度。
+- 返回：无截断且无非法操作码返回 true；空字节码返回 true。
+#### `BytecodeWalkFast::CountOpcode`（方法）
+
+```cpp
+static SizeType CountOpcode(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, UInt8 target) noexcept
+```
+
+统计指定操作码出现次数。
+
+- 参数 `code`：字节码缓冲。
+- 参数 `length`：字节数。
+- 参数 `widths`：宽度表。
+- 参数 `widthCount`：宽度表长度。
+- 参数 `target`：目标操作码。
+- 返回：完整指令中目标操作码出现次数。
+#### `DebugLineEntry`（类型）
+
+```cpp
+struct DebugLineEntry {
+```
+
+一条 PC 到源码位置的映射记录。
+
+#### `DebugLineEntry::Pc`（字段）
+
+```cpp
+UInt32 Pc
+```
+
+字节码程序计数器。
+
+#### `DebugLineEntry::Line`（字段）
+
+```cpp
+UInt32 Line
+```
+
+1 基源码行号。
+
+#### `DebugLineEntry::Column`（字段）
+
+```cpp
+UInt16 Column
+```
+
+0 基列号。
+
+#### `DebugLineMapFast`（类型）
+
+```cpp
+class DebugLineMapFast final {
+```
+
+PC/源码行映射表的二分查询工具。
+
+#### `DebugLineMapFast::DebugLineMapFast`（方法）
+
+```cpp
+DebugLineMapFast()
+```
+
+静态类，禁止实例化。
+
+#### `DebugLineMapFast::IsSorted`（方法）
+
+```cpp
+static bool IsSorted(const DebugLineEntry* entries, SizeType count) noexcept
+```
+
+判断行映射表是否按 PC 升序。
+
+- 参数 `entries`：映射数组。
+- 参数 `count`：条目数。
+- 返回：升序或空表返回 true。
+#### `DebugLineMapFast::Lookup`（方法）
+
+```cpp
+static bool Lookup(const DebugLineEntry* entries, SizeType count, UInt32 pc, DebugLineEntry& entry) noexcept
+```
+
+查找不超过 pc 的最后一条映射记录。
+
+- 参数 `entries`：升序映射数组。
+- 参数 `count`：条目数。
+- 参数 `pc`：字节码程序计数器。
+- 参数 `entry`：成功时写入匹配记录。
+- 返回：存在前驱记录返回 true；空表或 pc 小于首条返回 false。
+#### `DebugLineMapFast::LineForPc`（方法）
+
+```cpp
+static bool LineForPc(const DebugLineEntry* entries, SizeType count, UInt32 pc, UInt32& line, UInt16& column) noexcept
+```
+
+查询 pc 对应的源码行列。
+
+- 参数 `entries`：升序映射数组。
+- 参数 `count`：条目数。
+- 参数 `pc`：字节码程序计数器。
+- 参数 `line`：成功时写入 1 基行号。
+- 参数 `column`：成功时写入 0 基列号。
+- 返回：存在前驱记录返回 true。
+#### `DebugLineMapFast::SpanForLine`（方法）
+
+```cpp
+static bool SpanForLine(const DebugLineEntry* entries, SizeType count, UInt32 line, UInt32& beginPc, UInt32& endPc) noexcept
+```
+
+计算指定源码行在映射表中覆盖的 PC 区间。
+
+- 参数 `entries`：升序映射数组。
+- 参数 `count`：条目数。
+- 参数 `line`：目标 1 基行号。
+- 参数 `beginPc`：成功时写入最小 PC。
+- 参数 `endPc`：成功时写入下一条映射 PC 或最后一条 PC+1。
+- 返回：该行存在映射记录返回 true。
+#### `InstructionOffsetFast`（类型）
+
+```cpp
+class InstructionOffsetFast final {
+```
+
+字节码指令起点偏移表构建与查询工具。
+
+#### `InstructionOffsetFast::InstructionOffsetFast`（方法）
+
+```cpp
+InstructionOffsetFast()
+```
+
+静态类，禁止实例化。
+
+#### `InstructionOffsetFast::Build`（方法）
+
+```cpp
+static SizeType Build(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, UInt32* offsets, SizeType capacity) noexcept
+```
+
+按宽度表构建每条指令的起始偏移。
+
+- 参数 `code`：字节码缓冲。
+- 参数 `length`：字节数。
+- 参数 `widths`：宽度表。
+- 参数 `widthCount`：宽度表长度。
+- 参数 `offsets`：输出起点数组，最多写 capacity 项。
+- 参数 `capacity`：输出数组容量。
+- 返回：总指令数；字节码非法或截断返回 0。
+#### `InstructionOffsetFast::IndexOfPc`（方法）
+
+```cpp
+static SizeType IndexOfPc(const UInt32* offsets, SizeType count, UInt32 pc) noexcept
+```
+
+查找指令起点正好等于 pc 的指令下标。
+
+- 参数 `offsets`：升序起点数组。
+- 参数 `count`：指令条数。
+- 参数 `pc`：目标字节偏移。
+- 返回：找到返回下标；未找到返回 count。
+#### `InstructionOffsetFast::PcAt`（方法）
+
+```cpp
+static bool PcAt(const UInt32* offsets, SizeType count, SizeType index, UInt32& pc) noexcept
+```
+
+按下标读取指令起始偏移。
+
+- 参数 `offsets`：起点数组。
+- 参数 `count`：指令条数。
+- 参数 `index`：指令下标。
+- 参数 `pc`：成功时写入起始偏移。
+- 返回：下标合法返回 true。
+#### `InstructionOffsetFast::NearestBefore`（方法）
+
+```cpp
+static bool NearestBefore(const UInt32* offsets, SizeType count, UInt32 pc, UInt32& pcOut, SizeType& index) noexcept
+```
+
+查找起点不超过 pc 的最后一条指令。
+
+- 参数 `offsets`：升序起点数组。
+- 参数 `count`：指令条数。
+- 参数 `pc`：目标字节偏移。
+- 参数 `pcOut`：成功时写入该指令起点。
+- 参数 `index`：成功时写入该指令下标。
+- 返回：存在前驱指令返回 true。
+#### `JumpPatch`（类型）
+
+```cpp
+struct JumpPatch {
+```
+
+单个跳转回填点：指令操作数起始偏移与目标偏移。
+
+#### `JumpPatch::Site`（字段）
+
+```cpp
+SizeType Site
+```
+
+待写入目标的字节起始偏移。
+
+#### `JumpPatch::Target`（字段）
+
+```cpp
+SizeType Target
+```
+
+目标字节码偏移。
+
+#### `JumpPatchFast`（类型）
+
+```cpp
+class JumpPatchFast final {
+```
+
+跳转回填记录与写入工具。
+
+#### `JumpPatchFast::JumpPatchFast`（方法）
+
+```cpp
+JumpPatchFast()
+```
+
+静态类，禁止实例化。
+
+#### `JumpPatchFast::Record`（方法）
+
+```cpp
+static bool Record(JumpPatch* patches, SizeType& count, SizeType capacity, SizeType site, SizeType target) noexcept
+```
+
+记录一个跳转补丁点（同 Site 重复时忽略）。
+
+- 参数 `patches`：补丁数组。
+- 参数 `count`：当前补丁数量，成功时加 1。
+- 参数 `capacity`：补丁数组容量。
+- 参数 `site`：操作数字节偏移。
+- 参数 `target`：目标字节码偏移。
+- 返回：成功记录返回 true；满、空指针或重复站点返回 false。
+#### `JumpPatchFast::Resolve`（方法）
+
+```cpp
+static bool Resolve(const JumpPatch* patches, SizeType count, SizeType site, SizeType& target) noexcept
+```
+
+按站点查找目标偏移。
+
+- 参数 `patches`：补丁数组。
+- 参数 `count`：补丁数量。
+- 参数 `site`：操作数字节偏移。
+- 参数 `target`：成功时写入目标偏移。
+- 返回：找到返回 true。
+#### `JumpPatchFast::CountTargeting`（方法）
+
+```cpp
+static SizeType CountTargeting(const JumpPatch* patches, SizeType count, SizeType target) noexcept
+```
+
+统计指向同一目标的补丁数。
+
+- 参数 `patches`：补丁数组。
+- 参数 `count`：补丁数量。
+- 参数 `target`：目标字节码偏移。
+- 返回：匹配数量；空指针返回 0。
+#### `JumpPatchFast::Validate`（方法）
+
+```cpp
+static bool Validate(SizeType codeLength, const JumpPatch* patches, SizeType count) noexcept
+```
+
+校验所有补丁的 4 字节写区与目标都在字节码范围内。
+
+- 参数 `codeLength`：字节码总长度。
+- 参数 `patches`：补丁数组。
+- 参数 `count`：补丁数量。
+- 返回：全部合法返回 true；越界或空指针返回 false。
+#### `JumpPatchFast::Apply`（方法）
+
+```cpp
+static bool Apply(UInt8* code, SizeType codeLength, const JumpPatch* patches, SizeType count) noexcept
+```
+
+把全部补丁的小端 32 位绝对目标写入字节码。
+
+- 参数 `code`：可写字节码缓冲。
+- 参数 `codeLength`：字节码总长度。
+- 参数 `patches`：补丁数组。
+- 参数 `count`：补丁数量。
+- 返回：全部合法并写入返回 true；失败时不修改字节码。
+#### `ReadyQueueFast`（类型）
+
+```cpp
+class ReadyQueueFast final {
+```
+
+绑定外部数组的定长 FIFO 就绪 ID 队列。
+
+#### `ReadyQueueFast::ReadyQueueFast`（方法）
+
+```cpp
+ReadyQueueFast() noexcept
+```
+
+构造未绑定的空队列。
+
+#### `ReadyQueueFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt32* storage, SizeType capacity) noexcept
+```
+
+绑定外部缓冲并重置队列。
+
+- 参数 `storage`：UInt32 数组。
+- 参数 `capacity`：容量，必须大于 0。
+- 返回：参数合法返回 true。
+#### `ReadyQueueFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空队列（不改动底层数组）。
+
+#### `ReadyQueueFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前元素数。
+
+- 返回：队列长度。
+#### `ReadyQueueFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+队列容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `ReadyQueueFast::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+队列是否为空。
+
+- 返回：长度为 0 返回 true。
+#### `ReadyQueueFast::IsFull`（方法）
+
+```cpp
+bool IsFull() const noexcept
+```
+
+队列是否已满。
+
+- 返回：长度等于容量返回 true。
+#### `ReadyQueueFast::Push`（方法）
+
+```cpp
+bool Push(UInt32 id) noexcept
+```
+
+入队一个任务 ID。
+
+- 参数 `id`：任务 ID。
+- 返回：未满返回 true；未绑定或已满返回 false。
+#### `ReadyQueueFast::Pop`（方法）
+
+```cpp
+bool Pop(UInt32& id) noexcept
+```
+
+出队最早入队的任务 ID。
+
+- 参数 `id`：成功时写入任务 ID。
+- 返回：非空返回 true；空队列返回 false 且不改输出。
+#### `ReadyQueueFast::Peek`（方法）
+
+```cpp
+bool Peek(UInt32& id) const noexcept
+```
+
+读取队首元素而不出队。
+
+- 参数 `id`：成功时写入任务 ID。
+- 返回：非空返回 true。
+#### `ReadyQueueFast::Contains`（方法）
+
+```cpp
+bool Contains(UInt32 id) const noexcept
+```
+
+判断队列是否包含指定 ID。
+
+- 参数 `id`：目标 ID。
+- 返回：存在返回 true。
+#### `ReadyQueueFast::Remove`（方法）
+
+```cpp
+bool Remove(UInt32 id) noexcept
+```
+
+移除队列中第一个匹配的 ID 并前移后续元素。
+
+- 参数 `id`：目标 ID。
+- 返回：找到并移除返回 true；未找到返回 false。
+#### `RegisterSlotFast`（类型）
+
+```cpp
+class RegisterSlotFast final {
+```
+
+绑定外部寄存器数组与脏位图的寄存器文件。
+
+#### `RegisterSlotFast::RegisterSlotFast`（方法）
+
+```cpp
+RegisterSlotFast() noexcept
+```
+
+构造未绑定的寄存器文件。
+
+#### `RegisterSlotFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt64* values, UInt32* dirtyWords, SizeType slotCount) noexcept
+```
+
+绑定寄存器值数组与脏位图并清零脏位。
+
+- 参数 `values`：UInt64 寄存器数组。
+- 参数 `dirtyWords`：脏位图数组，长度至少为 (slotCount+31)/32。
+- 参数 `slotCount`：寄存器个数。
+- 返回：参数合法返回 true。
+#### `RegisterSlotFast::Set`（方法）
+
+```cpp
+bool Set(SizeType slot, UInt64 value) noexcept
+```
+
+写入寄存器并置脏位。
+
+- 参数 `slot`：寄存器下标。
+- 参数 `value`：写入值。
+- 返回：下标合法返回 true。
+#### `RegisterSlotFast::Get`（方法）
+
+```cpp
+bool Get(SizeType slot, UInt64& value) const noexcept
+```
+
+读取寄存器值。
+
+- 参数 `slot`：寄存器下标。
+- 参数 `value`：成功时写入寄存器值。
+- 返回：下标合法返回 true。
+#### `RegisterSlotFast::IsDirty`（方法）
+
+```cpp
+bool IsDirty(SizeType slot) const noexcept
+```
+
+判断寄存器是否脏。
+
+- 参数 `slot`：寄存器下标。
+- 返回：脏返回 true；越界返回 false。
+#### `RegisterSlotFast::ClearDirty`（方法）
+
+```cpp
+bool ClearDirty(SizeType slot) noexcept
+```
+
+清除单个寄存器的脏位。
+
+- 参数 `slot`：寄存器下标。
+- 返回：下标合法返回 true。
+#### `RegisterSlotFast::FirstDirty`（方法）
+
+```cpp
+bool FirstDirty(SizeType from, SizeType& slot) const noexcept
+```
+
+查找从 from 起第一个脏寄存器。
+
+- 参数 `from`：起始下标，超过寄存器个数时按末尾处理。
+- 参数 `slot`：成功时写入脏寄存器下标。
+- 返回：找到返回 true；无脏寄存器返回 false。
+#### `RegisterSlotFast::CountDirty`（方法）
+
+```cpp
+SizeType CountDirty() const noexcept
+```
+
+统计脏寄存器个数。
+
+- 返回：脏位为 1 的寄存器数量。
+#### `RegisterSlotFast::CommitAll`（方法）
+
+```cpp
+void CommitAll() noexcept
+```
+
+清空所有脏位（模拟写回完成）。
+
+#### `RegisterSlotFast::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清零寄存器值与脏位。
+
+#### `ScriptOperandFast`（类型）
+
+```cpp
+class ScriptOperandFast final {
+```
+
+带类型标签的紧凑操作数打包与流读写工具。
+
+#### `ScriptOperandFast::ScriptOperandFast`（方法）
+
+```cpp
+ScriptOperandFast()
+```
+
+静态类，禁止实例化。
+
+#### `ScriptOperandFast::Pack`（方法）
+
+```cpp
+static UInt64 Pack(UInt8 tag, UInt64 payload) noexcept
+```
+
+把 8 位标签与低 56 位负载打包为 UInt64。
+
+- 参数 `tag`：操作类型标签。
+- 参数 `payload`：负载，仅低 56 位有效。
+- 返回：打包结果。
+#### `ScriptOperandFast::Tag`（方法）
+
+```cpp
+static UInt8 Tag(UInt64 operand) noexcept
+```
+
+提取打包操作数的标签。
+
+- 参数 `operand`：打包值。
+- 返回：高 8 位标签。
+#### `ScriptOperandFast::Payload`（方法）
+
+```cpp
+static UInt64 Payload(UInt64 operand) noexcept
+```
+
+提取打包操作数的 56 位负载。
+
+- 参数 `operand`：打包值。
+- 返回：低 56 位负载。
+#### `ScriptOperandFast::PackRegisters`（方法）
+
+```cpp
+static UInt64 PackRegisters(UInt16 first, UInt16 second, UInt16 third) noexcept
+```
+
+把三个 16 位寄存器号打包到一个 UInt64。
+
+- 参数 `first`：第一操作数寄存器。
+- 参数 `second`：第二操作数寄存器。
+- 参数 `third`：目标寄存器。
+- 返回：每 16 位一槽的打包值。
+#### `ScriptOperandFast::RegisterAt`（方法）
+
+```cpp
+static UInt16 RegisterAt(UInt64 packed, SizeType index) noexcept
+```
+
+读取三寄存器打包值中的指定槽。
+
+- 参数 `packed`：打包值。
+- 参数 `index`：槽序号 0..2。
+- 返回：对应 16 位寄存器号；越界返回 0。
+#### `ScriptOperandFast::Write`（方法）
+
+```cpp
+static SizeType Write(UInt8* buffer, SizeType capacity, UInt8 tag, UInt64 payload) noexcept
+```
+
+把标签与负载以最短小端形式写入字节流。
+
+- 参数 `buffer`：输出缓冲。
+- 参数 `capacity`：输出缓冲容量。
+- 参数 `tag`：标签字节。
+- 参数 `payload`：负载值。
+- 返回：写入字节数（2..9）；空指针或容量不足返回 0 且不写缓冲。
+#### `ScriptOperandFast::Read`（方法）
+
+```cpp
+static bool Read(const UInt8* buffer, SizeType length, SizeType& offset, UInt8& tag, UInt64& payload) noexcept
+```
+
+从字节流读取一个紧凑操作数。
+
+- 参数 `buffer`：字节流。
+- 参数 `length`：可用字节数。
+- 参数 `offset`：读写偏移，成功时推进。
+- 参数 `tag`：成功时写入标签。
+- 参数 `payload`：成功时写入负载。
+- 返回：读取成功返回 true；宽度非法或截断返回 false 且偏移不变。
 #### `StackFrameFast`（类型）
 
 ```cpp
@@ -10407,8 +10460,6 @@ bool UnwindTo(SizeType targetDepth) noexcept
 
 - 参数 `targetDepth`：目标深度，大于当前深度时不改动。
 - 返回：目标深度不超过当前深度返回 true。
-## ASL/Scripting/StringInternFast.h
-
 #### `StringInternFast`（类型）
 
 ```cpp

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedianTrackerFast::Capacity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MedianTrackerFast::Capacity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Collections.h</code> · 第 2065 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Capacity() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>样本容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MedianTrackerFast</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：绑定容量；未绑定为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Collections.h&quot;
+
+using ExampleType = ASL::Collections::MedianTrackerFast;
+ExampleType instance{};
+instance.Capacity();</code></pre>
+<h2>预期结果</h2>
+<p>绑定容量；未绑定为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/method/MedianTrackerFast_MedianTrackerFast~873f9107ac.html">MedianTrackerFast::MedianTrackerFast</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Bind~a19cc64c71.html">MedianTrackerFast::Bind</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Clear~ddcc5fb678.html">MedianTrackerFast::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Count~20f1641fad.html">MedianTrackerFast::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Capacity~15be49855a.html">MedianTrackerFast::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_IsFull~a5c3a7d801.html">MedianTrackerFast::IsFull</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Add~8902c2026b.html">MedianTrackerFast::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_ValueAt~3faa30d4ae.html">MedianTrackerFast::ValueAt</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Median~e062412991.html">MedianTrackerFast::Median</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Percentile~a068ca78c8.html">MedianTrackerFast::Percentile</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Min~ad831dab4b.html">MedianTrackerFast::Min</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Max~b5d20cd3de.html">MedianTrackerFast::Max</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/MedianTrackerFast_Contains~8400dfe05d.html">MedianTrackerFast::Contains</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

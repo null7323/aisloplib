@@ -4,29 +4,26 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 44 |
-| 类型 / 别名 | 149 |
-| 方法 / 函数 | 619 |
+| 头文件 | 41 |
+| 类型 / 别名 | 151 |
+| 方法 / 函数 | 628 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 968 |
-| 已文档化 | 968 |
+| 符号总数 | 979 |
+| 已文档化 | 979 |
 
 ## 头文件
 
 - `ASL/Cryptography/AesCmac.h`
 - `ASL/Cryptography/Argon2.h`
 - `ASL/Cryptography/Asn1.h`
+- `ASL/Cryptography/Base32Crockford.h`
 - `ASL/Cryptography/Base45.h`
 - `ASL/Cryptography/Blake2.h`
 - `ASL/Cryptography/Blake3.h`
 - `ASL/Cryptography/ChaCha20Poly1305.h`
 - `ASL/Cryptography/ConstantTime.h`
 - `ASL/Cryptography/Crc.h`
-- `ASL/Cryptography/Crc16Fast.h`
-- `ASL/Cryptography/Crc32Fast.h`
-- `ASL/Cryptography/Crc64Fast.h`
-- `ASL/Cryptography/Crc8Fast.h`
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
 - `ASL/Cryptography/Curves.h`
@@ -36,7 +33,6 @@
 - `ASL/Cryptography/Ed25519.h`
 - `ASL/Cryptography/Encoding.h`
 - `ASL/Cryptography/Encoding85.h`
-- `ASL/Cryptography/FnvHashFast.h`
 - `ASL/Cryptography/Hash.h`
 - `ASL/Cryptography/Hkdf.h`
 - `ASL/Cryptography/HmacDrbg.h`
@@ -50,6 +46,7 @@
 - `ASL/Cryptography/Random.h`
 - `ASL/Cryptography/Rsa.h`
 - `ASL/Cryptography/Scrypt.h`
+- `ASL/Cryptography/SdbmHash.h`
 - `ASL/Cryptography/Sha3.h`
 - `ASL/Cryptography/Sha384.h`
 - `ASL/Cryptography/SipHash.h`
@@ -1306,6 +1303,65 @@ void WriteEncodedValue(const Collections::List<Byte>& encoded)
 
 - 参数 `encoded`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Cryptography/Base32Crockford.h
+
+#### `Base32Crockford`（类型）
+
+```cpp
+class Base32Crockford final {
+```
+
+Crockford Base32 编解码器。
+
+#### `Base32Crockford::Base32Crockford`（方法）
+
+```cpp
+Base32Crockford()
+```
+
+静态类，禁止实例化。
+
+#### `Base32Crockford::Alphabet`（方法）
+
+```cpp
+static const char* Alphabet() noexcept
+```
+
+字母表。
+
+- 返回：32 字符表指针。
+#### `Base32Crockford::Encode`（方法）
+
+```cpp
+static String Encode(const UInt8* data, SizeType length)
+```
+
+编码字节串为 Crockford Base32（无填充）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：编码文本；空输入返回空串。
+#### `Base32Crockford::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<UInt8>& output)
+```
+
+解码 Crockford Base32。
+
+- 参数 `text`：输入文本（忽略连字符与大小写）。
+- 参数 `output`：输出字节列表（失败时清空）。
+- 返回：字符合法返回 true。
+#### `Base32Crockford::ValueOf`（方法）
+
+```cpp
+static int ValueOf(char ch) noexcept
+```
+
+字符转 5 位数值（I/L→1，O→0，大小写不敏感）。
+
+- 参数 `ch`：输入字符。
+- 返回：0-31 或 -1。
 ## ASL/Cryptography/Base45.h
 
 #### `Base45`（类型）
@@ -2058,293 +2114,6 @@ static Parameters Crc8() noexcept
 CRC-8：poly 0x07，SMBus PEC / 1-Wire / MIFARE 等使用（与 CRC-8/ATM 同参数）。
 
 - 返回：width=8 poly=0x07 init=0x00 refin=false refout=false xorout=0x00 check=0xF4。
-## ASL/Cryptography/Crc16Fast.h
-
-#### `Crc16Fast`（类型）
-
-```cpp
-class Crc16Fast final {
-```
-
-CRC-16/CCITT-FALSE 查表计算工具。
-
-#### `Crc16Fast::Crc16Fast`（方法）
-
-```cpp
-Crc16Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Crc16Fast::Table`（方法）
-
-```cpp
-static const UInt16* Table() noexcept
-```
-
-返回 256 项 CRC-16/CCITT 表。
-
-- 返回：只读表指针。
-#### `Crc16Fast::Update`（方法）
-
-```cpp
-static UInt16 Update(UInt16 crc, const UInt8* data, SizeType length) noexcept
-```
-
-在已有 CRC 状态上继续累计字节。
-
-- 参数 `crc`：当前 CRC 状态，新计算使用 0xFFFF。
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：更新后的 CRC 状态。
-#### `Crc16Fast::ComputeWithInit`（方法）
-
-```cpp
-static UInt16 ComputeWithInit(const UInt8* data, SizeType length, UInt16 initial) noexcept
-```
-
-使用给定初值计算字节串 CRC。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 参数 `initial`：初始 CRC 状态。
-- 返回：CRC 结果。
-#### `Crc16Fast::Compute`（方法）
-
-```cpp
-static UInt16 Compute(const UInt8* data, SizeType length) noexcept
-```
-
-以标准初值 0xFFFF 计算字节串 CRC-16/CCITT-FALSE。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：CRC 结果；空输入返回 0xFFFF。
-## ASL/Cryptography/Crc32Fast.h
-
-#### `Crc32Fast`（类型）
-
-```cpp
-class Crc32Fast final {
-```
-
-CRC-32（IEEE）与 CRC-32C（Castagnoli）固定多项式快速实现。
-
-#### `Crc32Fast::Crc32Fast`（方法）
-
-```cpp
-Crc32Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Crc32Fast::Init`（方法）
-
-```cpp
-static UInt32 Init() noexcept
-```
-
-CRC-32 初始余数（0xFFFFFFFF）。
-
-- 返回：未取反的初始状态。
-#### `Crc32Fast::Finalize`（方法）
-
-```cpp
-static UInt32 Finalize(UInt32 state) noexcept
-```
-
-CRC-32 终点取反。
-
-- 参数 `state`：Update 返回的内部状态。
-- 返回：最终校验值。
-#### `Crc32Fast::UpdateIso`（方法）
-
-```cpp
-static UInt32 UpdateIso(UInt32 state, const UInt8* data, SizeType length) noexcept
-```
-
-按 4 字节切片更新 CRC-32（IEEE 多项式 0xEDB88320）内部状态。
-
-- 参数 `state`：当前内部状态（首次传 Init()）。
-- 参数 `data`：字节起点（length 为 0 时可为空）。
-- 参数 `length`：字节数。
-- 返回：更新后的内部状态。
-#### `Crc32Fast::UpdateCastagnoli`（方法）
-
-```cpp
-static UInt32 UpdateCastagnoli(UInt32 state, const UInt8* data, SizeType length) noexcept
-```
-
-按 4 字节切片更新 CRC-32C（Castagnoli 多项式 0x82F63B78）。
-
-- 参数 `state`：当前内部状态（首次传 Init()）。
-- 参数 `data`：字节起点。
-- 参数 `length`：字节数。
-- 返回：更新后的内部状态。
-#### `Crc32Fast::ComputeIso`（方法）
-
-```cpp
-static UInt32 ComputeIso(const UInt8* data, SizeType length) noexcept
-```
-
-计算 CRC-32（IEEE）校验值。
-
-- 参数 `data`：字节起点。
-- 参数 `length`：字节数。
-- 返回：32 位校验值；空输入返回 0。
-#### `Crc32Fast::ComputeCastagnoli`（方法）
-
-```cpp
-static UInt32 ComputeCastagnoli(const UInt8* data, SizeType length) noexcept
-```
-
-计算 CRC-32C（Castagnoli）校验值。
-
-- 参数 `data`：字节起点。
-- 参数 `length`：字节数。
-- 返回：32 位校验值；空输入返回 0。
-#### `Crc32Fast::ComputeIso`（方法）
-
-```cpp
-static UInt32 ComputeIso(StringView text) noexcept
-```
-
-计算字符串字节的 CRC-32（IEEE）校验值。
-
-- 参数 `text`：输入文本。
-- 返回：32 位校验值。
-## ASL/Cryptography/Crc64Fast.h
-
-#### `Crc64Fast`（类型）
-
-```cpp
-class Crc64Fast final {
-```
-
-CRC-64/XZ 切片表快速实现。
-
-#### `Crc64Fast::Crc64Fast`（方法）
-
-```cpp
-Crc64Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Crc64Fast::Init`（方法）
-
-```cpp
-static UInt64 Init() noexcept
-```
-
-CRC-64/XZ 初始内部状态（全 1）。
-
-- 返回：未取反初始余数。
-#### `Crc64Fast::Finalize`（方法）
-
-```cpp
-static UInt64 Finalize(UInt64 state) noexcept
-```
-
-CRC-64/XZ 终点取反。
-
-- 参数 `state`：Update 返回的内部状态。
-- 返回：最终校验值。
-#### `Crc64Fast::Update`（方法）
-
-```cpp
-static UInt64 Update(UInt64 state, const UInt8* data, SizeType length) noexcept
-```
-
-按 8 字节切片更新 CRC-64/XZ 内部状态。
-
-- 参数 `state`：当前状态（首次传 Init()）。
-- 参数 `data`：字节起点（length 为 0 时可为空）。
-- 参数 `length`：字节数。
-- 返回：更新后的内部状态。
-#### `Crc64Fast::Compute`（方法）
-
-```cpp
-static UInt64 Compute(const UInt8* data, SizeType length) noexcept
-```
-
-计算 CRC-64/XZ 校验值。
-
-- 参数 `data`：字节起点。
-- 参数 `length`：字节数。
-- 返回：64 位校验值；空输入返回 0。
-#### `Crc64Fast::Compute`（方法）
-
-```cpp
-static UInt64 Compute(StringView text) noexcept
-```
-
-计算字符串字节的 CRC-64/XZ 校验值。
-
-- 参数 `text`：输入文本。
-- 返回：64 位校验值。
-## ASL/Cryptography/Crc8Fast.h
-
-#### `Crc8Fast`（类型）
-
-```cpp
-class Crc8Fast final {
-```
-
-CRC-8（多项式 0x07）查表计算工具。
-
-#### `Crc8Fast::Crc8Fast`（方法）
-
-```cpp
-Crc8Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Crc8Fast::Table`（方法）
-
-```cpp
-static const UInt8* Table() noexcept
-```
-
-返回 256 项 CRC-8 表。
-
-- 返回：只读表指针。
-#### `Crc8Fast::Update`（方法）
-
-```cpp
-static UInt8 Update(UInt8 crc, const UInt8* data, SizeType length) noexcept
-```
-
-在已有 CRC 状态上继续累计字节。
-
-- 参数 `crc`：当前 CRC 状态，新计算使用 0x00。
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：更新后的 CRC 状态。
-#### `Crc8Fast::ComputeWithInit`（方法）
-
-```cpp
-static UInt8 ComputeWithInit(const UInt8* data, SizeType length, UInt8 initial) noexcept
-```
-
-使用给定初值计算字节串 CRC-8。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 参数 `initial`：初始 CRC 状态。
-- 返回：CRC 结果。
-#### `Crc8Fast::Compute`（方法）
-
-```cpp
-static UInt8 Compute(const UInt8* data, SizeType length) noexcept
-```
-
-以标准初值 0x00 计算字节串 CRC-8/SMBUS。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：CRC 结果；空输入返回 0。
 ## ASL/Cryptography/CryptoStream.h
 
 #### `CryptoStreamMode`（类型）
@@ -2510,6 +2279,387 @@ Int64 Seek(Int64 /*offset*/, int /*origin*/) override
 - 参数 `arg1`：输入参数 `Int64 offset`。
 - 参数 `arg2`：输入参数 `int origin`。
 - 返回：操作结果。
+## ASL/Cryptography/Cryptography.h
+
+#### `Crc16Fast`（类型）
+
+```cpp
+class Crc16Fast final {
+```
+
+CRC-16/CCITT-FALSE 查表计算工具。
+
+#### `Crc16Fast::Crc16Fast`（方法）
+
+```cpp
+Crc16Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc16Fast::Table`（方法）
+
+```cpp
+static const UInt16* Table() noexcept
+```
+
+返回 256 项 CRC-16/CCITT 表。
+
+- 返回：只读表指针。
+#### `Crc16Fast::Update`（方法）
+
+```cpp
+static UInt16 Update(UInt16 crc, const UInt8* data, SizeType length) noexcept
+```
+
+在已有 CRC 状态上继续累计字节。
+
+- 参数 `crc`：当前 CRC 状态，新计算使用 0xFFFF。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：更新后的 CRC 状态。
+#### `Crc16Fast::ComputeWithInit`（方法）
+
+```cpp
+static UInt16 ComputeWithInit(const UInt8* data, SizeType length, UInt16 initial) noexcept
+```
+
+使用给定初值计算字节串 CRC。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `initial`：初始 CRC 状态。
+- 返回：CRC 结果。
+#### `Crc16Fast::Compute`（方法）
+
+```cpp
+static UInt16 Compute(const UInt8* data, SizeType length) noexcept
+```
+
+以标准初值 0xFFFF 计算字节串 CRC-16/CCITT-FALSE。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC 结果；空输入返回 0xFFFF。
+#### `Crc32Fast`（类型）
+
+```cpp
+class Crc32Fast final {
+```
+
+CRC-32（IEEE）与 CRC-32C（Castagnoli）固定多项式快速实现。
+
+#### `Crc32Fast::Crc32Fast`（方法）
+
+```cpp
+Crc32Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc32Fast::Init`（方法）
+
+```cpp
+static UInt32 Init() noexcept
+```
+
+CRC-32 初始余数（0xFFFFFFFF）。
+
+- 返回：未取反的初始状态。
+#### `Crc32Fast::Finalize`（方法）
+
+```cpp
+static UInt32 Finalize(UInt32 state) noexcept
+```
+
+CRC-32 终点取反。
+
+- 参数 `state`：Update 返回的内部状态。
+- 返回：最终校验值。
+#### `Crc32Fast::UpdateIso`（方法）
+
+```cpp
+static UInt32 UpdateIso(UInt32 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 4 字节切片更新 CRC-32（IEEE 多项式 0xEDB88320）内部状态。
+
+- 参数 `state`：当前内部状态（首次传 Init()）。
+- 参数 `data`：字节起点（length 为 0 时可为空）。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc32Fast::UpdateCastagnoli`（方法）
+
+```cpp
+static UInt32 UpdateCastagnoli(UInt32 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 4 字节切片更新 CRC-32C（Castagnoli 多项式 0x82F63B78）。
+
+- 参数 `state`：当前内部状态（首次传 Init()）。
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc32Fast::ComputeIso`（方法）
+
+```cpp
+static UInt32 ComputeIso(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-32（IEEE）校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：32 位校验值；空输入返回 0。
+#### `Crc32Fast::ComputeCastagnoli`（方法）
+
+```cpp
+static UInt32 ComputeCastagnoli(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-32C（Castagnoli）校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：32 位校验值；空输入返回 0。
+#### `Crc32Fast::ComputeIso`（方法）
+
+```cpp
+static UInt32 ComputeIso(StringView text) noexcept
+```
+
+计算字符串字节的 CRC-32（IEEE）校验值。
+
+- 参数 `text`：输入文本。
+- 返回：32 位校验值。
+#### `Crc64Fast`（类型）
+
+```cpp
+class Crc64Fast final {
+```
+
+CRC-64/XZ 切片表快速实现。
+
+#### `Crc64Fast::Crc64Fast`（方法）
+
+```cpp
+Crc64Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc64Fast::Init`（方法）
+
+```cpp
+static UInt64 Init() noexcept
+```
+
+CRC-64/XZ 初始内部状态（全 1）。
+
+- 返回：未取反初始余数。
+#### `Crc64Fast::Finalize`（方法）
+
+```cpp
+static UInt64 Finalize(UInt64 state) noexcept
+```
+
+CRC-64/XZ 终点取反。
+
+- 参数 `state`：Update 返回的内部状态。
+- 返回：最终校验值。
+#### `Crc64Fast::Update`（方法）
+
+```cpp
+static UInt64 Update(UInt64 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 8 字节切片更新 CRC-64/XZ 内部状态。
+
+- 参数 `state`：当前状态（首次传 Init()）。
+- 参数 `data`：字节起点（length 为 0 时可为空）。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc64Fast::Compute`（方法）
+
+```cpp
+static UInt64 Compute(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-64/XZ 校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：64 位校验值；空输入返回 0。
+#### `Crc64Fast::Compute`（方法）
+
+```cpp
+static UInt64 Compute(StringView text) noexcept
+```
+
+计算字符串字节的 CRC-64/XZ 校验值。
+
+- 参数 `text`：输入文本。
+- 返回：64 位校验值。
+#### `Crc8Fast`（类型）
+
+```cpp
+class Crc8Fast final {
+```
+
+CRC-8（多项式 0x07）查表计算工具。
+
+#### `Crc8Fast::Crc8Fast`（方法）
+
+```cpp
+Crc8Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc8Fast::Table`（方法）
+
+```cpp
+static const UInt8* Table() noexcept
+```
+
+返回 256 项 CRC-8 表。
+
+- 返回：只读表指针。
+#### `Crc8Fast::Update`（方法）
+
+```cpp
+static UInt8 Update(UInt8 crc, const UInt8* data, SizeType length) noexcept
+```
+
+在已有 CRC 状态上继续累计字节。
+
+- 参数 `crc`：当前 CRC 状态，新计算使用 0x00。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：更新后的 CRC 状态。
+#### `Crc8Fast::ComputeWithInit`（方法）
+
+```cpp
+static UInt8 ComputeWithInit(const UInt8* data, SizeType length, UInt8 initial) noexcept
+```
+
+使用给定初值计算字节串 CRC-8。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `initial`：初始 CRC 状态。
+- 返回：CRC 结果。
+#### `Crc8Fast::Compute`（方法）
+
+```cpp
+static UInt8 Compute(const UInt8* data, SizeType length) noexcept
+```
+
+以标准初值 0x00 计算字节串 CRC-8/SMBUS。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC 结果；空输入返回 0。
+#### `FnvHashFast`（类型）
+
+```cpp
+class FnvHashFast final {
+```
+
+FNV-1a 32/64 位哈希计算工具。
+
+#### `FnvHashFast::FnvHashFast`（方法）
+
+```cpp
+FnvHashFast()
+```
+
+静态类，禁止实例化。
+
+#### `FnvHashFast::Basis32`（方法）
+
+```cpp
+static constexpr UInt32 Basis32() noexcept
+```
+
+FNV-1a 32 位偏移基数。
+
+- 返回：2166136261。
+#### `FnvHashFast::Prime32`（方法）
+
+```cpp
+static constexpr UInt32 Prime32() noexcept
+```
+
+FNV-1a 32 位素数。
+
+- 返回：16777619。
+#### `FnvHashFast::Basis64`（方法）
+
+```cpp
+static constexpr UInt64 Basis64() noexcept
+```
+
+FNV-1a 64 位偏移基数。
+
+- 返回：14695981039346656037。
+#### `FnvHashFast::Prime64`（方法）
+
+```cpp
+static constexpr UInt64 Prime64() noexcept
+```
+
+FNV-1a 64 位素数。
+
+- 返回：1099511628211。
+#### `FnvHashFast::Update32`（方法）
+
+```cpp
+static UInt32 Update32(UInt32 state, const UInt8* data, SizeType length) noexcept
+```
+
+在已有 32 位状态上累计字节。
+
+- 参数 `state`：当前状态，新哈希使用 Basis32()。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：更新后的 32 位状态。
+#### `FnvHashFast::Hash32`（方法）
+
+```cpp
+static UInt32 Hash32(const UInt8* data, SizeType length, UInt32 basis = Basis32()) noexcept
+```
+
+计算字节串的 32 位 FNV-1a 哈希。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `basis`：初始状态，默认为标准基数。
+- 返回：32 位哈希值；空输入返回 basis。
+#### `FnvHashFast::Update64`（方法）
+
+```cpp
+static UInt64 Update64(UInt64 state, const UInt8* data, SizeType length) noexcept
+```
+
+在已有 64 位状态上累计字节。
+
+- 参数 `state`：当前状态，新哈希使用 Basis64()。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：更新后的 64 位状态。
+#### `FnvHashFast::Hash64`（方法）
+
+```cpp
+static UInt64 Hash64(const UInt8* data, SizeType length, UInt64 basis = Basis64()) noexcept
+```
+
+计算字节串的 64 位 FNV-1a 哈希。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `basis`：初始状态，默认为标准基数。
+- 返回：64 位哈希值；空输入返回 basis。
 ## ASL/Cryptography/Curves.h
 
 #### `X25519`（类型）
@@ -4220,108 +4370,6 @@ Z85 解码；文本长度必须是 5 的倍数。
 - 参数 `text`：编码文本。
 - 参数 `output`：输出字节；失败时不修改。
 - 返回：长度非法或字符越界时 false。
-## ASL/Cryptography/FnvHashFast.h
-
-#### `FnvHashFast`（类型）
-
-```cpp
-class FnvHashFast final {
-```
-
-FNV-1a 32/64 位哈希计算工具。
-
-#### `FnvHashFast::FnvHashFast`（方法）
-
-```cpp
-FnvHashFast()
-```
-
-静态类，禁止实例化。
-
-#### `FnvHashFast::Basis32`（方法）
-
-```cpp
-static constexpr UInt32 Basis32() noexcept
-```
-
-FNV-1a 32 位偏移基数。
-
-- 返回：2166136261。
-#### `FnvHashFast::Prime32`（方法）
-
-```cpp
-static constexpr UInt32 Prime32() noexcept
-```
-
-FNV-1a 32 位素数。
-
-- 返回：16777619。
-#### `FnvHashFast::Basis64`（方法）
-
-```cpp
-static constexpr UInt64 Basis64() noexcept
-```
-
-FNV-1a 64 位偏移基数。
-
-- 返回：14695981039346656037。
-#### `FnvHashFast::Prime64`（方法）
-
-```cpp
-static constexpr UInt64 Prime64() noexcept
-```
-
-FNV-1a 64 位素数。
-
-- 返回：1099511628211。
-#### `FnvHashFast::Update32`（方法）
-
-```cpp
-static UInt32 Update32(UInt32 state, const UInt8* data, SizeType length) noexcept
-```
-
-在已有 32 位状态上累计字节。
-
-- 参数 `state`：当前状态，新哈希使用 Basis32()。
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：更新后的 32 位状态。
-#### `FnvHashFast::Hash32`（方法）
-
-```cpp
-static UInt32 Hash32(const UInt8* data, SizeType length, UInt32 basis = Basis32()) noexcept
-```
-
-计算字节串的 32 位 FNV-1a 哈希。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 参数 `basis`：初始状态，默认为标准基数。
-- 返回：32 位哈希值；空输入返回 basis。
-#### `FnvHashFast::Update64`（方法）
-
-```cpp
-static UInt64 Update64(UInt64 state, const UInt8* data, SizeType length) noexcept
-```
-
-在已有 64 位状态上累计字节。
-
-- 参数 `state`：当前状态，新哈希使用 Basis64()。
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：更新后的 64 位状态。
-#### `FnvHashFast::Hash64`（方法）
-
-```cpp
-static UInt64 Hash64(const UInt8* data, SizeType length, UInt64 basis = Basis64()) noexcept
-```
-
-计算字节串的 64 位 FNV-1a 哈希。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 参数 `basis`：初始状态，默认为标准基数。
-- 返回：64 位哈希值；空输入返回 basis。
 ## ASL/Cryptography/Hash.h
 
 #### `Crc32`（类型）
@@ -7411,6 +7459,57 @@ static Collections::List<Byte> Derive(const void* password, SizeType passwordLen
 - 参数 `parallelizationP`：并行化因子 p。
 - 参数 `outputLength`：期望密钥长度（字节）。
 - 返回：长度为 outputLength 的密钥字节。
+## ASL/Cryptography/SdbmHash.h
+
+#### `SdbmHash`（类型）
+
+```cpp
+class SdbmHash final {
+```
+
+SDBM 哈希计算工具。
+
+#### `SdbmHash::SdbmHash`（方法）
+
+```cpp
+SdbmHash()
+```
+
+静态类，禁止实例化。
+
+#### `SdbmHash::Update`（方法）
+
+```cpp
+static UInt64 Update(UInt64 hash, const void* data, SizeType length) noexcept
+```
+
+在已有哈希上继续更新。
+
+- 参数 `hash`：当前哈希值。
+- 参数 `data`：字节数据。
+- 参数 `length`：字节数。
+- 返回：更新后的哈希。
+#### `SdbmHash::Hash`（方法）
+
+```cpp
+static UInt64 Hash(const void* data, SizeType length) noexcept
+```
+
+计算字节缓冲的 SDBM 哈希。
+
+- 参数 `data`：字节数据。
+- 参数 `length`：字节数。
+- 返回：哈希值；空输入返回 0。
+#### `SdbmHash::HashString`（方法）
+
+```cpp
+static UInt64 HashString(StringView text) noexcept
+```
+
+计算字符串视图的 SDBM 哈希。
+
+- 参数 `text`：文本。
+- 返回：哈希值。
 ## ASL/Cryptography/Sha3.h
 
 #### `KeccakRotateLeft`（方法）

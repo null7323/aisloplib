@@ -4,7 +4,7 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
+| 头文件 | 26 |
 | 类型 / 别名 | 58 |
 | 方法 / 函数 | 506 |
 | 字段 | 17 |
@@ -17,13 +17,7 @@
 - `ASL/Buffers/ArrayBufferWriter.h`
 - `ASL/Buffers/ArrayPool.h`
 - `ASL/Buffers/ArrayPoolBufferWriter.h`
-- `ASL/Buffers/BufferDiffFast.h`
-- `ASL/Buffers/BufferRepeatFast.h`
 - `ASL/Buffers/Buffers.h`
-- `ASL/Buffers/BytePatternFast.h`
-- `ASL/Buffers/ByteReaderFast.h`
-- `ASL/Buffers/ByteSwapFast.h`
-- `ASL/Buffers/ByteWriterFast.h`
 - `ASL/Buffers/MemoryExtensions.h`
 - `ASL/Buffers/MemoryPool.h`
 - `ASL/Buffers/OperationStatus.h`
@@ -536,7 +530,7 @@ void Clear() noexcept
 清空已写内容（保留底层缓冲，供下一轮复用）
 
 - 返回：返回计数、长度或容量；空对象返回 0。
-## ASL/Buffers/BufferDiffFast.h
+## ASL/Buffers/Buffers.h
 
 #### `BufferDiffFast`（类型）
 
@@ -619,8 +613,6 @@ static SizeType SuffixPrefixOverlap(const UInt8* left, SizeType leftLength, cons
 - 参数 `right`：右缓冲。
 - 参数 `rightLength`：右字节数。
 - 返回：最大重叠字节数；无重叠或空指针返回 0。
-## ASL/Buffers/BufferRepeatFast.h
-
 #### `BufferRepeatFast`（类型）
 
 ```cpp
@@ -685,8 +677,6 @@ static SizeType Fill(UInt8* destination, SizeType length, UInt8 value) noexcept
 - 参数 `length`：字节数。
 - 参数 `value`：填充字节。
 - 返回：写入字节数；空指针返回 0。
-## ASL/Buffers/BytePatternFast.h
-
 #### `BytePatternFast`（类型）
 
 ```cpp
@@ -788,8 +778,6 @@ static SizeType XorInPlace(UInt8* data, SizeType length, UInt8 key) noexcept
 - 参数 `length`：字节数。
 - 参数 `key`：异或密钥。
 - 返回：处理的字节数；空指针返回 0。
-## ASL/Buffers/ByteReaderFast.h
-
 #### `ByteReaderFast`（类型）
 
 ```cpp
@@ -950,8 +938,6 @@ static bool Skip(Cursor& cursor, SizeType count) noexcept
 - 参数 `cursor`：读写游标。
 - 参数 `count`：要跳过的字节数。
 - 返回：剩余字节足够并完成推进返回 true；否则游标不变。
-## ASL/Buffers/ByteSwapFast.h
-
 #### `ByteSwapFast`（类型）
 
 ```cpp
@@ -1031,8 +1017,6 @@ static SizeType Swap64Array(UInt64* values, SizeType count) noexcept
 - 参数 `values`：数组首地址。
 - 参数 `count`：元素个数。
 - 返回：处理的元素个数；空指针返回 0。
-## ASL/Buffers/ByteWriterFast.h
-
 #### `ByteWriterFast`（类型）
 
 ```cpp

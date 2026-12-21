@@ -98,15 +98,15 @@
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
 <tr><td>头文件</td><td>22</td></tr>
-<tr><td>类型 / 别名</td><td>110</td></tr>
-<tr><td>方法 / 函数</td><td>530</td></tr>
+<tr><td>类型 / 别名</td><td>114</td></tr>
+<tr><td>方法 / 函数</td><td>544</td></tr>
 <tr><td>字段</td><td>134</td></tr>
-<tr><td>枚举值</td><td>63</td></tr>
-<tr><td>符号总数</td><td>837</td></tr>
-<tr><td>已文档化</td><td>837</td></tr>
+<tr><td>枚举值</td><td>72</td></tr>
+<tr><td>符号总数</td><td>864</td></tr>
+<tr><td>已文档化</td><td>864</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EmaMeterFast.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/ThroughputStatsFast.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
+<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
 <h2 id="asl-diagnostics-activityh">ASL/Diagnostics/Activity.h</h2>
 <h4 id="activityidgenerator类型"><code>ActivityIdGenerator</code>（类型）</h4>
 <pre><code class="language-cpp">class ActivityIdGenerator {</code></pre>
@@ -762,7 +762,7 @@
 <pre><code class="language-cpp">static void PrintSeparator(char character = &#x27;-&#x27;, int width = 60) noexcept</code></pre>
 <p>打印分隔线，常用于把一段输出框起来</p>
 <ul><li>参数 <code>character</code>：其类型与用途由方法签名决定。</li><li>参数 <code>width</code>：宽度（元素或像素列数）。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
-<h2 id="asl-diagnostics-emameterfasth">ASL/Diagnostics/EmaMeterFast.h</h2>
+<h2 id="asl-diagnostics-diagnosticsh">ASL/Diagnostics/Diagnostics.h</h2>
 <h4 id="emameterfast类型"><code>EmaMeterFast</code>（类型）</h4>
 <pre><code class="language-cpp">class EmaMeterFast final {</code></pre>
 <p>指数滑动平均计量器（非线程安全，适合单线程统计热点）。</p>
@@ -801,6 +801,47 @@
 <pre><code class="language-cpp">static Float64 Step(Float64 current, Float64 sample, Float64 alpha) noexcept</code></pre>
 <p>纯函数形式推进一次均值。</p>
 <ul><li>参数 <code>current</code>：当前均值。</li><li>参数 <code>sample</code>：新样本。</li><li>参数 <code>alpha</code>：平滑系数（越界被钳制）。</li><li>返回：更新后的均值。</li></ul>
+<h4 id="throughputstatsfast类型"><code>ThroughputStatsFast</code>（类型）</h4>
+<pre><code class="language-cpp">class ThroughputStatsFast final {</code></pre>
+<p>绑定外部数组的滑动窗口数值统计器。</p>
+<h4 id="throughputstatsfastthroughputstatsfast方法"><code>ThroughputStatsFast::ThroughputStatsFast</code>（方法）</h4>
+<pre><code class="language-cpp">ThroughputStatsFast() noexcept</code></pre>
+<p>构造未绑定的空统计器。</p>
+<h4 id="throughputstatsfastbind方法"><code>ThroughputStatsFast::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">bool Bind(UInt64* samples, SizeType capacity) noexcept</code></pre>
+<p>绑定样本数组并清空统计。</p>
+<ul><li>参数 <code>samples</code>：UInt64 样本数组。</li><li>参数 <code>capacity</code>：窗口容量。</li><li>返回：参数合法返回 true。</li></ul>
+<h4 id="throughputstatsfastclear方法"><code>ThroughputStatsFast::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空窗口与累计和。</p>
+<h4 id="throughputstatsfastcount方法"><code>ThroughputStatsFast::Count</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
+<p>当前窗口样本数。</p>
+<ul><li>返回：不超过容量的样本数。</li></ul>
+<h4 id="throughputstatsfastcapacity方法"><code>ThroughputStatsFast::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>窗口容量。</p>
+<ul><li>返回：绑定容量；未绑定为 0。</li></ul>
+<h4 id="throughputstatsfastadd方法"><code>ThroughputStatsFast::Add</code>（方法）</h4>
+<pre><code class="language-cpp">bool Add(UInt64 value) noexcept</code></pre>
+<p>加入一个样本，满窗口时覆盖最旧样本。</p>
+<ul><li>参数 <code>value</code>：样本值。</li><li>返回：未绑定返回 false；成功返回 true。</li></ul>
+<h4 id="throughputstatsfastsum方法"><code>ThroughputStatsFast::Sum</code>（方法）</h4>
+<pre><code class="language-cpp">UInt64 Sum() const noexcept</code></pre>
+<p>窗口内所有样本之和（UInt64 自然回绕）。</p>
+<ul><li>返回：累加和。</li></ul>
+<h4 id="throughputstatsfastmin方法"><code>ThroughputStatsFast::Min</code>（方法）</h4>
+<pre><code class="language-cpp">bool Min(UInt64&amp; value) const noexcept</code></pre>
+<p>窗口最小值。</p>
+<ul><li>参数 <code>value</code>：成功时写入最小值。</li><li>返回：窗口非空返回 true。</li></ul>
+<h4 id="throughputstatsfastmax方法"><code>ThroughputStatsFast::Max</code>（方法）</h4>
+<pre><code class="language-cpp">bool Max(UInt64&amp; value) const noexcept</code></pre>
+<p>窗口最大值。</p>
+<ul><li>参数 <code>value</code>：成功时写入最大值。</li><li>返回：窗口非空返回 true。</li></ul>
+<h4 id="throughputstatsfastaverage方法"><code>ThroughputStatsFast::Average</code>（方法）</h4>
+<pre><code class="language-cpp">bool Average(double&amp; value) const noexcept</code></pre>
+<p>计算窗口均值。</p>
+<ul><li>参数 <code>value</code>：成功时写入均值。</li><li>返回：窗口非空返回 true。</li></ul>
 <h2 id="asl-diagnostics-eventlogh">ASL/Diagnostics/EventLog.h</h2>
 <h4 id="eventlogentrytype类型"><code>EventLogEntryType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class EventLogEntryType : UInt16 {</code></pre>
@@ -993,6 +1034,50 @@
 <pre><code class="language-cpp">static String Dump(const Collections::List&lt;Byte&gt;&amp; data, UInt32 baseAddress = 0, SizeType bytesPerLine = DefaultBytesPerLine)</code></pre>
 <p>生成 hexdump 文本（列表重载）。</p>
 <ul><li>参数 <code>data</code>：数据列表。</li><li>参数 <code>baseAddress</code>：偏移基数。</li><li>参数 <code>bytesPerLine</code>：每行字节数。</li><li>返回：多行文本。</li></ul>
+<h2 id="asl-diagnostics-logseverityh">ASL/Diagnostics/LogSeverity.h</h2>
+<h4 id="logseveritylevel类型"><code>LogSeverityLevel</code>（类型）</h4>
+<pre><code class="language-cpp">enum class LogSeverityLevel : UInt8 {</code></pre>
+<p>日志严重级别。</p>
+<h4 id="trace枚举值"><code>Trace</code>（枚举值）</h4>
+<pre><code class="language-cpp">Trace = 0</code></pre>
+<p>追踪级。</p>
+<h4 id="debug枚举值"><code>Debug</code>（枚举值）</h4>
+<pre><code class="language-cpp">Debug = 1</code></pre>
+<p>调试级。</p>
+<h4 id="info枚举值"><code>Info</code>（枚举值）</h4>
+<pre><code class="language-cpp">Info = 2</code></pre>
+<p>信息级。</p>
+<h4 id="warning枚举值"><code>Warning</code>（枚举值）</h4>
+<pre><code class="language-cpp">Warning = 3</code></pre>
+<p>警告级。</p>
+<h4 id="error枚举值"><code>Error</code>（枚举值）</h4>
+<pre><code class="language-cpp">Error = 4</code></pre>
+<p>错误级。</p>
+<h4 id="fatal枚举值"><code>Fatal</code>（枚举值）</h4>
+<pre><code class="language-cpp">Fatal = 5</code></pre>
+<p>致命级。</p>
+<h4 id="logseverity类型"><code>LogSeverity</code>（类型）</h4>
+<pre><code class="language-cpp">class LogSeverity final {</code></pre>
+<p>日志级别解析与阈值判断。</p>
+<h4 id="logseveritylogseverity方法"><code>LogSeverity::LogSeverity</code>（方法）</h4>
+<pre><code class="language-cpp">LogSeverity()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="logseverityparse方法"><code>LogSeverity::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(StringView text, LogSeverityLevel&amp; level) noexcept</code></pre>
+<p>解析级别名称（大小写不敏感，支持别名）。</p>
+<ul><li>参数 <code>text</code>：名称文本。</li><li>参数 <code>level</code>：输出级别。</li><li>返回：识别成功返回 true。</li></ul>
+<h4 id="logseveritytostring方法"><code>LogSeverity::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* ToString(LogSeverityLevel level) noexcept</code></pre>
+<p>级别转小写标准名。</p>
+<ul><li>参数 <code>level</code>：级别。</li><li>返回：静态名称。</li></ul>
+<h4 id="logseverityshouldlog方法"><code>LogSeverity::ShouldLog</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ShouldLog(LogSeverityLevel message, LogSeverityLevel threshold) noexcept</code></pre>
+<p>判断消息是否达到输出阈值。</p>
+<ul><li>参数 <code>message</code>：消息级别。</li><li>参数 <code>threshold</code>：最低输出级别。</li><li>返回：消息级别不低于阈值返回 true。</li></ul>
+<h4 id="logseverityfromint方法"><code>LogSeverity::FromInt</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FromInt(Int32 value, LogSeverityLevel&amp; level) noexcept</code></pre>
+<p>由整数构造级别。</p>
+<ul><li>参数 <code>value</code>：整数 0..5。</li><li>参数 <code>level</code>：输出级别。</li><li>返回：范围合法返回 true。</li></ul>
 <h2 id="asl-diagnostics-metricsh">ASL/Diagnostics/Metrics.h</h2>
 <h4 id="metrictag类型"><code>MetricTag</code>（类型）</h4>
 <pre><code class="language-cpp">struct MetricTag {</code></pre>
@@ -1831,6 +1916,56 @@
 <pre><code class="language-cpp">String ToString() const</code></pre>
 <p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
 <ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h2 id="asl-diagnostics-statussummaryh">ASL/Diagnostics/StatusSummary.h</h2>
+<h4 id="aggregatestatus类型"><code>AggregateStatus</code>（类型）</h4>
+<pre><code class="language-cpp">enum class AggregateStatus : UInt8 {</code></pre>
+<p>聚合状态级别。</p>
+<h4 id="ok枚举值"><code>Ok</code>（枚举值）</h4>
+<pre><code class="language-cpp">Ok = 0</code></pre>
+<p>全部正常。</p>
+<h4 id="warning枚举值"><code>Warning</code>（枚举值）</h4>
+<pre><code class="language-cpp">Warning = 1</code></pre>
+<p>存在警告。</p>
+<h4 id="error枚举值"><code>Error</code>（枚举值）</h4>
+<pre><code class="language-cpp">Error = 2</code></pre>
+<p>存在错误。</p>
+<h4 id="statussummary类型"><code>StatusSummary</code>（类型）</h4>
+<pre><code class="language-cpp">class StatusSummary final {</code></pre>
+<p>状态计数器。</p>
+<h4 id="statussummarystatussummary方法"><code>StatusSummary::StatusSummary</code>（方法）</h4>
+<pre><code class="language-cpp">StatusSummary()</code></pre>
+<p>构造空汇总。</p>
+<h4 id="statussummaryadd方法"><code>StatusSummary::Add</code>（方法）</h4>
+<pre><code class="language-cpp">void Add(AggregateStatus status) noexcept</code></pre>
+<p>记录一个状态。</p>
+<ul><li>参数 <code>status</code>：状态。</li></ul>
+<h4 id="statussummarymerge方法"><code>StatusSummary::Merge</code>（方法）</h4>
+<pre><code class="language-cpp">void Merge(const StatusSummary&amp; other) noexcept</code></pre>
+<p>合并另一个汇总。</p>
+<ul><li>参数 <code>other</code>：被合并对象。</li></ul>
+<h4 id="statussummaryreset方法"><code>StatusSummary::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>清空计数。</p>
+<h4 id="statussummaryokcount方法"><code>StatusSummary::OkCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType OkCount() const noexcept</code></pre>
+<p>Ok 数量。</p>
+<ul><li>返回：计数。</li></ul>
+<h4 id="statussummarywarningcount方法"><code>StatusSummary::WarningCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType WarningCount() const noexcept</code></pre>
+<p>Warning 数量。</p>
+<ul><li>返回：计数。</li></ul>
+<h4 id="statussummaryerrorcount方法"><code>StatusSummary::ErrorCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType ErrorCount() const noexcept</code></pre>
+<p>Error 数量。</p>
+<ul><li>返回：计数。</li></ul>
+<h4 id="statussummarytotal方法"><code>StatusSummary::Total</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Total() const noexcept</code></pre>
+<p>总数量。</p>
+<ul><li>返回：三者之和。</li></ul>
+<h4 id="statussummaryworst方法"><code>StatusSummary::Worst</code>（方法）</h4>
+<pre><code class="language-cpp">AggregateStatus Worst() const noexcept</code></pre>
+<p>最差状态。</p>
+<ul><li>返回：存在错误返回 Error，否则存在警告返回 Warning，否则 Ok。</li></ul>
 <h2 id="asl-diagnostics-stopwatchh">ASL/Diagnostics/Stopwatch.h</h2>
 <h4 id="timetimespan别名"><code>Time::TimeSpan</code>（别名）</h4>
 <pre><code class="language-cpp">using Time::TimeSpan</code></pre>
@@ -1916,48 +2051,6 @@
 <pre><code class="language-cpp">~ScopedTimer()</code></pre>
 <p>提供 <code>~ScopedTimer</code> 相关的功能；具体语义见实现。</p>
 <ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
-<h2 id="asl-diagnostics-throughputstatsfasth">ASL/Diagnostics/ThroughputStatsFast.h</h2>
-<h4 id="throughputstatsfast类型"><code>ThroughputStatsFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ThroughputStatsFast final {</code></pre>
-<p>绑定外部数组的滑动窗口数值统计器。</p>
-<h4 id="throughputstatsfastthroughputstatsfast方法"><code>ThroughputStatsFast::ThroughputStatsFast</code>（方法）</h4>
-<pre><code class="language-cpp">ThroughputStatsFast() noexcept</code></pre>
-<p>构造未绑定的空统计器。</p>
-<h4 id="throughputstatsfastbind方法"><code>ThroughputStatsFast::Bind</code>（方法）</h4>
-<pre><code class="language-cpp">bool Bind(UInt64* samples, SizeType capacity) noexcept</code></pre>
-<p>绑定样本数组并清空统计。</p>
-<ul><li>参数 <code>samples</code>：UInt64 样本数组。</li><li>参数 <code>capacity</code>：窗口容量。</li><li>返回：参数合法返回 true。</li></ul>
-<h4 id="throughputstatsfastclear方法"><code>ThroughputStatsFast::Clear</code>（方法）</h4>
-<pre><code class="language-cpp">void Clear() noexcept</code></pre>
-<p>清空窗口与累计和。</p>
-<h4 id="throughputstatsfastcount方法"><code>ThroughputStatsFast::Count</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Count() const noexcept</code></pre>
-<p>当前窗口样本数。</p>
-<ul><li>返回：不超过容量的样本数。</li></ul>
-<h4 id="throughputstatsfastcapacity方法"><code>ThroughputStatsFast::Capacity</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
-<p>窗口容量。</p>
-<ul><li>返回：绑定容量；未绑定为 0。</li></ul>
-<h4 id="throughputstatsfastadd方法"><code>ThroughputStatsFast::Add</code>（方法）</h4>
-<pre><code class="language-cpp">bool Add(UInt64 value) noexcept</code></pre>
-<p>加入一个样本，满窗口时覆盖最旧样本。</p>
-<ul><li>参数 <code>value</code>：样本值。</li><li>返回：未绑定返回 false；成功返回 true。</li></ul>
-<h4 id="throughputstatsfastsum方法"><code>ThroughputStatsFast::Sum</code>（方法）</h4>
-<pre><code class="language-cpp">UInt64 Sum() const noexcept</code></pre>
-<p>窗口内所有样本之和（UInt64 自然回绕）。</p>
-<ul><li>返回：累加和。</li></ul>
-<h4 id="throughputstatsfastmin方法"><code>ThroughputStatsFast::Min</code>（方法）</h4>
-<pre><code class="language-cpp">bool Min(UInt64&amp; value) const noexcept</code></pre>
-<p>窗口最小值。</p>
-<ul><li>参数 <code>value</code>：成功时写入最小值。</li><li>返回：窗口非空返回 true。</li></ul>
-<h4 id="throughputstatsfastmax方法"><code>ThroughputStatsFast::Max</code>（方法）</h4>
-<pre><code class="language-cpp">bool Max(UInt64&amp; value) const noexcept</code></pre>
-<p>窗口最大值。</p>
-<ul><li>参数 <code>value</code>：成功时写入最大值。</li><li>返回：窗口非空返回 true。</li></ul>
-<h4 id="throughputstatsfastaverage方法"><code>ThroughputStatsFast::Average</code>（方法）</h4>
-<pre><code class="language-cpp">bool Average(double&amp; value) const noexcept</code></pre>
-<p>计算窗口均值。</p>
-<ul><li>参数 <code>value</code>：成功时写入均值。</li><li>返回：窗口非空返回 true。</li></ul>
 <h2 id="asl-diagnostics-traceh">ASL/Diagnostics/Trace.h</h2>
 <h4 id="traceeventtype类型"><code>TraceEventType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class TraceEventType : Int32 {</code></pre>

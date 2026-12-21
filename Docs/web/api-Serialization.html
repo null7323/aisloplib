@@ -97,54 +97,73 @@
     <article><h1 id="asl-api-参考--serialization">ASL API 参考 · Serialization</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>21</td></tr>
-<tr><td>类型 / 别名</td><td>61</td></tr>
-<tr><td>方法 / 函数</td><td>456</td></tr>
+<tr><td>头文件</td><td>18</td></tr>
+<tr><td>类型 / 别名</td><td>65</td></tr>
+<tr><td>方法 / 函数</td><td>470</td></tr>
 <tr><td>字段</td><td>56</td></tr>
 <tr><td>枚举值</td><td>32</td></tr>
-<tr><td>符号总数</td><td>605</td></tr>
-<tr><td>已文档化</td><td>605</td></tr>
+<tr><td>符号总数</td><td>623</td></tr>
+<tr><td>已文档化</td><td>623</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Serialization/BinaryRecordFast.h</code></li><li><code>ASL/Serialization/HexDumpFast.h</code></li><li><code>ASL/Serialization/Json.h</code></li><li><code>ASL/Serialization/JsonConverter.h</code></li><li><code>ASL/Serialization/JsonDocument.h</code></li><li><code>ASL/Serialization/JsonNumberFast.h</code></li><li><code>ASL/Serialization/JsonPatch.h</code></li><li><code>ASL/Serialization/JsonPathLite.h</code></li><li><code>ASL/Serialization/JsonPointerFast.h</code></li><li><code>ASL/Serialization/JsonScan.h</code></li><li><code>ASL/Serialization/JsonSchema.h</code></li><li><code>ASL/Serialization/JsonSerializer.h</code></li><li><code>ASL/Serialization/JsonValidateFast.h</code></li><li><code>ASL/Serialization/Leb128Fast.h</code></li><li><code>ASL/Serialization/Protobuf.h</code></li><li><code>ASL/Serialization/Serialization.h</code></li><li><code>ASL/Serialization/Utf8JsonReader.h</code></li><li><code>ASL/Serialization/Utf8JsonWriter.h</code></li><li><code>ASL/Serialization/VarintFast.h</code></li><li><code>ASL/Serialization/Json/JsonCanonical.h</code></li><li><code>ASL/Serialization/Json/JsonNode.h</code></li></ul>
-<h2 id="asl-serialization-binaryrecordfasth">ASL/Serialization/BinaryRecordFast.h</h2>
-<h4 id="binaryrecordfast类型"><code>BinaryRecordFast</code>（类型）</h4>
-<pre><code class="language-cpp">class BinaryRecordFast final {</code></pre>
-<p>长度前缀二进制记录与字段解析工具。</p>
-<h4 id="binaryrecordfastbinaryrecordfast方法"><code>BinaryRecordFast::BinaryRecordFast</code>（方法）</h4>
-<pre><code class="language-cpp">BinaryRecordFast()</code></pre>
+<ul><li><code>ASL/Serialization/Base62.h</code></li><li><code>ASL/Serialization/Base64LineWrap.h</code></li><li><code>ASL/Serialization/BitFlagText.h</code></li><li><code>ASL/Serialization/Json.h</code></li><li><code>ASL/Serialization/JsonConverter.h</code></li><li><code>ASL/Serialization/JsonDocument.h</code></li><li><code>ASL/Serialization/JsonPatch.h</code></li><li><code>ASL/Serialization/JsonPathLite.h</code></li><li><code>ASL/Serialization/JsonScan.h</code></li><li><code>ASL/Serialization/JsonSchema.h</code></li><li><code>ASL/Serialization/JsonSerializer.h</code></li><li><code>ASL/Serialization/JsonUnescape.h</code></li><li><code>ASL/Serialization/Protobuf.h</code></li><li><code>ASL/Serialization/Serialization.h</code></li><li><code>ASL/Serialization/Utf8JsonReader.h</code></li><li><code>ASL/Serialization/Utf8JsonWriter.h</code></li><li><code>ASL/Serialization/Json/JsonCanonical.h</code></li><li><code>ASL/Serialization/Json/JsonNode.h</code></li></ul>
+<h2 id="asl-serialization-base62h">ASL/Serialization/Base62.h</h2>
+<h4 id="base62类型"><code>Base62</code>（类型）</h4>
+<pre><code class="language-cpp">class Base62 final {</code></pre>
+<p>Base62 大整数编解码器。</p>
+<h4 id="base62base62方法"><code>Base62::Base62</code>（方法）</h4>
+<pre><code class="language-cpp">Base62()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="binaryrecordfastbuildframe方法"><code>BinaryRecordFast::BuildFrame</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType BuildFrame(StringView payload, String&amp; output)</code></pre>
-<p>写出一条 [UInt32 长度][负载] 记录。</p>
-<ul><li>参数 <code>payload</code>：负载视图。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数（4 + 负载长度）。</li></ul>
-<h4 id="binaryrecordfastskiprecord方法"><code>BinaryRecordFast::SkipRecord</code>（方法）</h4>
-<pre><code class="language-cpp">static bool SkipRecord(const UInt8* data, SizeType length, SizeType&amp; offset, SizeType&amp; payloadLength) noexcept</code></pre>
-<p>跳过当前完整记录帧。</p>
-<ul><li>参数 <code>data</code>：字节流。</li><li>参数 <code>length</code>：可用字节数。</li><li>参数 <code>offset</code>：读写偏移，成功时推进到下一帧。</li><li>参数 <code>payloadLength</code>：成功时写入负载长度。</li><li>返回：头部与负载均完整返回 true；否则返回 false 且不改输出。</li></ul>
-<h4 id="binaryrecordfastcountrecords方法"><code>BinaryRecordFast::CountRecords</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountRecords(const UInt8* data, SizeType length) noexcept</code></pre>
-<p>统计从开头连续可解析的完整帧数。</p>
-<ul><li>参数 <code>data</code>：字节流。</li><li>参数 <code>length</code>：可用字节数。</li><li>返回：完整帧数量。</li></ul>
-<h4 id="binaryrecordfastreadfield方法"><code>BinaryRecordFast::ReadField</code>（方法）</h4>
-<pre><code class="language-cpp">static bool ReadField(const UInt8* payload, SizeType payloadLength, SizeType&amp; offset, StringView&amp; field) noexcept</code></pre>
-<p>从记录负载中读取一个 UInt16 长度前缀字段。</p>
-<ul><li>参数 <code>payload</code>：负载字节。</li><li>参数 <code>payloadLength</code>：负载长度。</li><li>参数 <code>offset</code>：读写偏移，成功时推进到下一字段。</li><li>参数 <code>field</code>：成功时写入字段视图。</li><li>返回：头部与字段完整返回 true；否则返回 false 且不改输出。</li></ul>
-<h2 id="asl-serialization-hexdumpfasth">ASL/Serialization/HexDumpFast.h</h2>
-<h4 id="hexdumpfast类型"><code>HexDumpFast</code>（类型）</h4>
-<pre><code class="language-cpp">class HexDumpFast final {</code></pre>
-<p>缓冲区十六进制转储格式化工具。</p>
-<h4 id="hexdumpfasthexdumpfast方法"><code>HexDumpFast::HexDumpFast</code>（方法）</h4>
-<pre><code class="language-cpp">HexDumpFast()</code></pre>
+<h4 id="base62alphabet方法"><code>Base62::Alphabet</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Alphabet() noexcept</code></pre>
+<p>Base62 字母表。</p>
+<ul><li>返回：62 字符表指针。</li></ul>
+<h4 id="base62encode方法"><code>Base62::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(const UInt8* data, SizeType length)</code></pre>
+<p>把大端字节串编码为 Base62 文本。</p>
+<ul><li>参数 <code>data</code>：字节数组；空返回空串。</li><li>参数 <code>length</code>：字节数。</li><li>返回：规范 Base62 文本。</li></ul>
+<h4 id="base62decode方法"><code>Base62::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(StringView text, Collections::List&lt;UInt8&gt;&amp; output)</code></pre>
+<p>解码 Base62 文本为大端字节串。</p>
+<ul><li>参数 <code>text</code>：Base62 文本（大小写敏感）。</li><li>参数 <code>output</code>：输出字节列表；失败时清空。</li><li>返回：字符合法返回 true；空文本成功且输出为空。</li></ul>
+<h4 id="base62isvalid方法"><code>Base62::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(StringView text) noexcept</code></pre>
+<p>判断文本是否为非空合法 Base62。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：全部字符合法返回 true。</li></ul>
+<h4 id="base62valueof方法"><code>Base62::ValueOf</code>（方法）</h4>
+<pre><code class="language-cpp">static int ValueOf(char ch) noexcept</code></pre>
+<p>字符转 62 进制数值。</p>
+<ul><li>参数 <code>ch</code>：输入字符。</li><li>返回：0-61 或 -1。</li></ul>
+<h2 id="asl-serialization-base64linewraph">ASL/Serialization/Base64LineWrap.h</h2>
+<h4 id="base64linewrap类型"><code>Base64LineWrap</code>（类型）</h4>
+<pre><code class="language-cpp">class Base64LineWrap final {</code></pre>
+<p>折行 Base64 编解码工具。</p>
+<h4 id="base64linewrapbase64linewrap方法"><code>Base64LineWrap::Base64LineWrap</code>（方法）</h4>
+<pre><code class="language-cpp">Base64LineWrap()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="hexdumpfastformat方法"><code>HexDumpFast::Format</code>（方法）</h4>
-<pre><code class="language-cpp">static String Format(StringView data, SizeType width = 16, UInt32 baseOffset = 0)</code></pre>
-<p>把字节缓冲格式化为多行十六进制转储文本。</p>
-<ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>width</code>：每行字节数，有效范围 1..32；0 按 16 处理。</li><li>参数 <code>baseOffset</code>：首行偏移地址（按 8 位十六进制输出）。</li><li>返回：转储文本；空输入返回空串。</li></ul>
-<h4 id="hexdumpfastappendformatted方法"><code>HexDumpFast::AppendFormatted</code>（方法）</h4>
-<pre><code class="language-cpp">static void AppendFormatted(StringView data, String&amp; output, SizeType width = 16, UInt32 baseOffset = 0)</code></pre>
-<p>把转储文本追加到目标字符串。</p>
-<ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>output</code>：追加目标。</li><li>参数 <code>width</code>：每行字节数，0 按 16 处理。</li><li>参数 <code>baseOffset</code>：首行偏移。</li></ul>
+<h4 id="base64linewrapencode方法"><code>Base64LineWrap::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Encode(const UInt8* data, SizeType length, String&amp; output, SizeType width = 76, bool crlf = true)</code></pre>
+<p>编码并按行宽插入换行符。</p>
+<ul><li>参数 <code>data</code>：字节数据。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>参数 <code>width</code>：每行字符数；0 表示不折行。</li><li>参数 <code>crlf</code>：true 使用 CRLF，false 使用 LF。</li><li>返回：输出字节数。</li></ul>
+<h4 id="base64linewrapdecode方法"><code>Base64LineWrap::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(StringView text, Collections::List&lt;UInt8&gt;&amp; output)</code></pre>
+<p>解码折行 Base64（忽略空白与填充）。</p>
+<ul><li>参数 <code>text</code>：文本。</li><li>参数 <code>output</code>：输出字节列表（失败时清空）。</li><li>返回：成功返回 true。</li></ul>
+<h2 id="asl-serialization-bitflagtexth">ASL/Serialization/BitFlagText.h</h2>
+<h4 id="bitflagtext类型"><code>BitFlagText</code>（类型）</h4>
+<pre><code class="language-cpp">class BitFlagText final {</code></pre>
+<p>位标志名称集合的文本编解码。</p>
+<h4 id="bitflagtextbitflagtext方法"><code>BitFlagText::BitFlagText</code>（方法）</h4>
+<pre><code class="language-cpp">BitFlagText()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="bitflagtextencode方法"><code>BitFlagText::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Encode(UInt64 flags, const StringView* names, SizeType count, String&amp; output)</code></pre>
+<p>把标志位编码为名称列表。</p>
+<ul><li>参数 <code>flags</code>：位集合。</li><li>参数 <code>names</code>：名称表，最多 64 项。</li><li>参数 <code>count</code>：名称数量。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数；无置位返回 0。</li></ul>
+<h4 id="bitflagtextdecode方法"><code>BitFlagText::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(StringView text, const StringView* names, SizeType count, UInt64&amp; flags)</code></pre>
+<p>解析名称列表为标志位，未知名称返回 false。</p>
+<ul><li>参数 <code>text</code>：名称文本，逗号或竖线分隔，允许空白。</li><li>参数 <code>names</code>：名称表。</li><li>参数 <code>count</code>：名称数量。</li><li>参数 <code>flags</code>：输出位集合（先清零）。</li><li>返回：全部名称合法返回 true。</li></ul>
 <h2 id="asl-serialization-jsonh">ASL/Serialization/Json.h</h2>
 <h4 id="jsontype类型"><code>JsonType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class JsonType : UInt8 {</code></pre>
@@ -993,29 +1012,6 @@
 <h4 id="jsonserializerdeserialize方法"><code>JsonSerializer::Deserialize</code>（方法）</h4>
 <pre><code class="language-cpp">static T Deserialize(const String&amp; text, const JsonSerializerOptions&amp; options = JsonSerializerOptions())</code></pre>
 <p>便捷版本：失败返回默认构造的 T</p>
-<h2 id="asl-serialization-jsonnumberfasth">ASL/Serialization/JsonNumberFast.h</h2>
-<h4 id="jsonnumberfast类型"><code>JsonNumberFast</code>（类型）</h4>
-<pre><code class="language-cpp">class JsonNumberFast final {</code></pre>
-<p>JSON 数字解析与整数格式化快速路径。</p>
-<h4 id="jsonnumberfastjsonnumberfast方法"><code>JsonNumberFast::JsonNumberFast</code>（方法）</h4>
-<pre><code class="language-cpp">JsonNumberFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="jsonnumberfastparse方法"><code>JsonNumberFast::Parse</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Parse(StringView text, double&amp; value) noexcept</code></pre>
-<p>按 JSON 数字文法解析为 double。</p>
-<ul><li>参数 <code>text</code>：候选数字文本（整串必须完全匹配）。</li><li>参数 <code>value</code>：成功时写入结果；失败保持不变。</li><li>返回：文法合法且未上溢返回 true；非法、空白、前导零或上溢返回 false。</li></ul>
-<h4 id="jsonnumberfastparseint64方法"><code>JsonNumberFast::ParseInt64</code>（方法）</h4>
-<pre><code class="language-cpp">static bool ParseInt64(StringView text, Int64&amp; value) noexcept</code></pre>
-<p>按 JSON 整数文法解析为 64 位有符号整数（不接受小数点与指数）。</p>
-<ul><li>参数 <code>text</code>：候选整数文本。</li><li>参数 <code>value</code>：成功时写入结果；失败保持不变。</li><li>返回：合法且未溢出返回 true。</li></ul>
-<h4 id="jsonnumberfastappendint64方法"><code>JsonNumberFast::AppendInt64</code>（方法）</h4>
-<pre><code class="language-cpp">static void AppendInt64(Int64 value, String&amp; output)</code></pre>
-<p>把十进制整数追加到目标字符串（无区域设置、无格式化开销）。</p>
-<ul><li>参数 <code>value</code>：有符号整数。</li><li>参数 <code>output</code>：追加目标。</li></ul>
-<h4 id="jsonnumberfastformatint64方法"><code>JsonNumberFast::FormatInt64</code>（方法）</h4>
-<pre><code class="language-cpp">static String FormatInt64(Int64 value)</code></pre>
-<p>格式化为独立十进制字符串。</p>
-<ul><li>参数 <code>value</code>：有符号整数。</li><li>返回：十进制文本。</li></ul>
 <h2 id="asl-serialization-jsonpatchh">ASL/Serialization/JsonPatch.h</h2>
 <h4 id="jsonpatchoperation类型"><code>JsonPatchOperation</code>（类型）</h4>
 <pre><code class="language-cpp">struct JsonPatchOperation final {</code></pre>
@@ -1136,37 +1132,6 @@
 <pre><code class="language-cpp">static bool TryGetInteger(StringView document, StringView path, Int64&amp; output)</code></pre>
 <p>按路径取整数。</p>
 <ul><li>参数 <code>document</code>：JSON 文本。</li><li>参数 <code>path</code>：路径（如 $.a.b[0]）。</li><li>参数 <code>output</code>：输出整数。</li><li>返回：路径存在且为整数返回 true。</li></ul>
-<h2 id="asl-serialization-jsonpointerfasth">ASL/Serialization/JsonPointerFast.h</h2>
-<h4 id="jsonpointerfast类型"><code>JsonPointerFast</code>（类型）</h4>
-<pre><code class="language-cpp">class JsonPointerFast final {</code></pre>
-<p>JSON Pointer 转义、分段与数组下标解析工具。</p>
-<h4 id="jsonpointerfastjsonpointerfast方法"><code>JsonPointerFast::JsonPointerFast</code>（方法）</h4>
-<pre><code class="language-cpp">JsonPointerFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="jsonpointerfastescapetoken方法"><code>JsonPointerFast::EscapeToken</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EscapeToken(StringView token, String&amp; output)</code></pre>
-<p>把单个引用令牌转义为 JSON Pointer 片段。</p>
-<ul><li>参数 <code>token</code>：原始键名。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：转义后长度。</li></ul>
-<h4 id="jsonpointerfastunescapetoken方法"><code>JsonPointerFast::UnescapeToken</code>（方法）</h4>
-<pre><code class="language-cpp">static bool UnescapeToken(StringView token, String&amp; output)</code></pre>
-<p>还原 JSON Pointer 令牌中的 ~0 与 ~1 转义。</p>
-<ul><li>参数 <code>token</code>：已转义令牌。</li><li>参数 <code>output</code>：输出字符串，先清空后写入；非法输入保持不变。</li><li>返回：成功返回 true；~ 后不是 0 或 1 返回 false。</li></ul>
-<h4 id="jsonpointerfastisvalid方法"><code>JsonPointerFast::IsValid</code>（方法）</h4>
-<pre><code class="language-cpp">static bool IsValid(StringView pointer) noexcept</code></pre>
-<p>校验整条 JSON Pointer 的语法。</p>
-<ul><li>参数 <code>pointer</code>：指针文本；空串表示整个文档。</li><li>返回：空串或以 / 开头且转义合法返回 true。</li></ul>
-<h4 id="jsonpointerfastcounttokens方法"><code>JsonPointerFast::CountTokens</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountTokens(StringView pointer) noexcept</code></pre>
-<p>统计 JSON Pointer 中的令牌个数。</p>
-<ul><li>参数 <code>pointer</code>：指针文本。</li><li>返回：令牌个数；空指针返回 0，非法指针也返回 0。</li></ul>
-<h4 id="jsonpointerfastgettoken方法"><code>JsonPointerFast::GetToken</code>（方法）</h4>
-<pre><code class="language-cpp">static bool GetToken(StringView pointer, SizeType index, StringView&amp; rawToken) noexcept</code></pre>
-<p>按序号提取指针中的原始（未反转义）令牌视图。</p>
-<ul><li>参数 <code>pointer</code>：指针文本。</li><li>参数 <code>index</code>：令牌序号，从 0 开始。</li><li>参数 <code>rawToken</code>：成功时写入原始令牌视图。</li><li>返回：存在该令牌返回 true；空指针或越界返回 false。</li></ul>
-<h4 id="jsonpointerfastarrayindex方法"><code>JsonPointerFast::ArrayIndex</code>（方法）</h4>
-<pre><code class="language-cpp">static bool ArrayIndex(StringView rawToken, SizeType&amp; index) noexcept</code></pre>
-<p>把数组令牌解析为非负下标（禁止前导零）。</p>
-<ul><li>参数 <code>rawToken</code>：未反转义的令牌，如 "0" 或 "12"。</li><li>参数 <code>index</code>：成功时写入下标。</li><li>返回：合法返回 true；空串、负号、前导零、非数字或溢出返回 false。</li></ul>
 <h2 id="asl-serialization-jsonscanh">ASL/Serialization/JsonScan.h</h2>
 <h4 id="jsonscan类型"><code>JsonScan</code>（类型）</h4>
 <pre><code class="language-cpp">class JsonScan final {</code></pre>
@@ -1282,52 +1247,17 @@
 <pre><code class="language-cpp">inline String ToJsonText(const T&amp; object, bool pretty = false)</code></pre>
 <p>结构体 -&gt; JSON 文本</p>
 <ul><li>参数 <code>object</code>：其类型与用途由方法签名决定。</li><li>参数 <code>pretty</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
-<h2 id="asl-serialization-jsonvalidatefasth">ASL/Serialization/JsonValidateFast.h</h2>
-<h4 id="jsonvalidatefast类型"><code>JsonValidateFast</code>（类型）</h4>
-<pre><code class="language-cpp">class JsonValidateFast final {</code></pre>
-<p>严格 JSON 语法校验工具。</p>
-<h4 id="jsonvalidatefastjsonvalidatefast方法"><code>JsonValidateFast::JsonValidateFast</code>（方法）</h4>
-<pre><code class="language-cpp">JsonValidateFast()</code></pre>
+<h2 id="asl-serialization-jsonunescapeh">ASL/Serialization/JsonUnescape.h</h2>
+<h4 id="jsonunescape类型"><code>JsonUnescape</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonUnescape final {</code></pre>
+<p>JSON 字符串内容反转义工具。</p>
+<h4 id="jsonunescapejsonunescape方法"><code>JsonUnescape::JsonUnescape</code>（方法）</h4>
+<pre><code class="language-cpp">JsonUnescape()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="jsonvalidatefastvalidate方法"><code>JsonValidateFast::Validate</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Validate(StringView text) noexcept</code></pre>
-<p>校验文本是否为完整合法的 JSON 值（允许首尾空白）。</p>
-<ul><li>参数 <code>text</code>：待校验文本。</li><li>返回：合法返回 true；空文本或存在尾随内容返回 false。</li></ul>
-<h4 id="jsonvalidatefastvalidatenumber方法"><code>JsonValidateFast::ValidateNumber</code>（方法）</h4>
-<pre><code class="language-cpp">static bool ValidateNumber(StringView text) noexcept</code></pre>
-<p>校验文本是否为单个合法 JSON 数字（不含首尾空白）。</p>
-<ul><li>参数 <code>text</code>：数字文本。</li><li>返回：符合 JSON number 文法返回 true。</li></ul>
-<h2 id="asl-serialization-leb128fasth">ASL/Serialization/Leb128Fast.h</h2>
-<h4 id="leb128fast类型"><code>Leb128Fast</code>（类型）</h4>
-<pre><code class="language-cpp">class Leb128Fast final {</code></pre>
-<p>LEB128 变长整数编码与解码工具。</p>
-<h4 id="leb128fastleb128fast方法"><code>Leb128Fast::Leb128Fast</code>（方法）</h4>
-<pre><code class="language-cpp">Leb128Fast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="leb128fastencodedlengthuint方法"><code>Leb128Fast::EncodedLengthUInt</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EncodedLengthUInt(UInt64 value) noexcept</code></pre>
-<p>计算无符号 LEB128 编码字节数。</p>
-<ul><li>参数 <code>value</code>：无符号值。</li><li>返回：1..10 字节。</li></ul>
-<h4 id="leb128fastencodedlengthint方法"><code>Leb128Fast::EncodedLengthInt</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EncodedLengthInt(Int64 value) noexcept</code></pre>
-<p>计算有符号 LEB128 编码字节数。</p>
-<ul><li>参数 <code>value</code>：有符号值。</li><li>返回：1..10 字节。</li></ul>
-<h4 id="leb128fastencodeuint方法"><code>Leb128Fast::EncodeUInt</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EncodeUInt(UInt64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
-<p>把无符号整数编码为 LEB128。</p>
-<ul><li>参数 <code>value</code>：待编码值。</li><li>参数 <code>output</code>：输出字节缓冲。</li><li>参数 <code>capacity</code>：输出缓冲容量。</li><li>返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。</li></ul>
-<h4 id="leb128fastdecodeuint方法"><code>Leb128Fast::DecodeUInt</code>（方法）</h4>
-<pre><code class="language-cpp">static bool DecodeUInt(const UInt8* data, SizeType length, UInt64&amp; value, SizeType&amp; consumed) noexcept</code></pre>
-<p>解码无符号 LEB128。</p>
-<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：输入字节数。</li><li>参数 <code>value</code>：成功时写入解码值。</li><li>参数 <code>consumed</code>：成功时写入消耗字节数。</li><li>返回：成功返回 true；截断或溢出返回 false 且不改输出。</li></ul>
-<h4 id="leb128fastencodeint方法"><code>Leb128Fast::EncodeInt</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EncodeInt(Int64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
-<p>把有符号整数编码为 SLEB128。</p>
-<ul><li>参数 <code>value</code>：待编码值。</li><li>参数 <code>output</code>：输出字节缓冲。</li><li>参数 <code>capacity</code>：输出缓冲容量。</li><li>返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。</li></ul>
-<h4 id="leb128fastdecodeint方法"><code>Leb128Fast::DecodeInt</code>（方法）</h4>
-<pre><code class="language-cpp">static bool DecodeInt(const UInt8* data, SizeType length, Int64&amp; value, SizeType&amp; consumed) noexcept</code></pre>
-<p>解码有符号 SLEB128。</p>
-<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：输入字节数。</li><li>参数 <code>value</code>：成功时写入解码值。</li><li>参数 <code>consumed</code>：成功时写入消耗字节数。</li><li>返回：成功返回 true；截断或格式非法返回 false 且不改输出。</li></ul>
+<h4 id="jsonunescapedecode方法"><code>JsonUnescape::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(StringView input, String&amp; output)</code></pre>
+<p>反转义 JSON 字符串内容（不包含外层引号）。</p>
+<ul><li>参数 <code>input</code>：转义文本。</li><li>参数 <code>output</code>：输出字符串（先清空；失败时为空）。</li><li>返回：全部转义合法返回 true。</li></ul>
 <h2 id="asl-serialization-protobufh">ASL/Serialization/Protobuf.h</h2>
 <h4 id="wiretype类型"><code>WireType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class WireType : UInt8 {</code></pre>
@@ -1614,6 +1544,173 @@
 <pre><code class="language-cpp">static bool TryReadFixed64s(const Byte* payload, SizeType length, Collections::List&lt;UInt64&gt;&amp; values)</code></pre>
 <p>把 packed fixed64 载荷拆成标量序列。</p>
 <ul><li>参数 <code>payload</code>：载荷起点。</li><li>参数 <code>length</code>：载荷字节数。</li><li>参数 <code>values</code>：输出标量序列。</li><li>返回：长度为 8 的倍数时 true。</li></ul>
+<h2 id="asl-serialization-serializationh">ASL/Serialization/Serialization.h</h2>
+<h4 id="binaryrecordfast类型"><code>BinaryRecordFast</code>（类型）</h4>
+<pre><code class="language-cpp">class BinaryRecordFast final {</code></pre>
+<p>长度前缀二进制记录与字段解析工具。</p>
+<h4 id="binaryrecordfastbinaryrecordfast方法"><code>BinaryRecordFast::BinaryRecordFast</code>（方法）</h4>
+<pre><code class="language-cpp">BinaryRecordFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="binaryrecordfastbuildframe方法"><code>BinaryRecordFast::BuildFrame</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BuildFrame(StringView payload, String&amp; output)</code></pre>
+<p>写出一条 [UInt32 长度][负载] 记录。</p>
+<ul><li>参数 <code>payload</code>：负载视图。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数（4 + 负载长度）。</li></ul>
+<h4 id="binaryrecordfastskiprecord方法"><code>BinaryRecordFast::SkipRecord</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SkipRecord(const UInt8* data, SizeType length, SizeType&amp; offset, SizeType&amp; payloadLength) noexcept</code></pre>
+<p>跳过当前完整记录帧。</p>
+<ul><li>参数 <code>data</code>：字节流。</li><li>参数 <code>length</code>：可用字节数。</li><li>参数 <code>offset</code>：读写偏移，成功时推进到下一帧。</li><li>参数 <code>payloadLength</code>：成功时写入负载长度。</li><li>返回：头部与负载均完整返回 true；否则返回 false 且不改输出。</li></ul>
+<h4 id="binaryrecordfastcountrecords方法"><code>BinaryRecordFast::CountRecords</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountRecords(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>统计从开头连续可解析的完整帧数。</p>
+<ul><li>参数 <code>data</code>：字节流。</li><li>参数 <code>length</code>：可用字节数。</li><li>返回：完整帧数量。</li></ul>
+<h4 id="binaryrecordfastreadfield方法"><code>BinaryRecordFast::ReadField</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ReadField(const UInt8* payload, SizeType payloadLength, SizeType&amp; offset, StringView&amp; field) noexcept</code></pre>
+<p>从记录负载中读取一个 UInt16 长度前缀字段。</p>
+<ul><li>参数 <code>payload</code>：负载字节。</li><li>参数 <code>payloadLength</code>：负载长度。</li><li>参数 <code>offset</code>：读写偏移，成功时推进到下一字段。</li><li>参数 <code>field</code>：成功时写入字段视图。</li><li>返回：头部与字段完整返回 true；否则返回 false 且不改输出。</li></ul>
+<h4 id="hexdumpfast类型"><code>HexDumpFast</code>（类型）</h4>
+<pre><code class="language-cpp">class HexDumpFast final {</code></pre>
+<p>缓冲区十六进制转储格式化工具。</p>
+<h4 id="hexdumpfasthexdumpfast方法"><code>HexDumpFast::HexDumpFast</code>（方法）</h4>
+<pre><code class="language-cpp">HexDumpFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="hexdumpfastformat方法"><code>HexDumpFast::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(StringView data, SizeType width = 16, UInt32 baseOffset = 0)</code></pre>
+<p>把字节缓冲格式化为多行十六进制转储文本。</p>
+<ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>width</code>：每行字节数，有效范围 1..32；0 按 16 处理。</li><li>参数 <code>baseOffset</code>：首行偏移地址（按 8 位十六进制输出）。</li><li>返回：转储文本；空输入返回空串。</li></ul>
+<h4 id="hexdumpfastappendformatted方法"><code>HexDumpFast::AppendFormatted</code>（方法）</h4>
+<pre><code class="language-cpp">static void AppendFormatted(StringView data, String&amp; output, SizeType width = 16, UInt32 baseOffset = 0)</code></pre>
+<p>把转储文本追加到目标字符串。</p>
+<ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>output</code>：追加目标。</li><li>参数 <code>width</code>：每行字节数，0 按 16 处理。</li><li>参数 <code>baseOffset</code>：首行偏移。</li></ul>
+<h4 id="jsonnumberfast类型"><code>JsonNumberFast</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonNumberFast final {</code></pre>
+<p>JSON 数字解析与整数格式化快速路径。</p>
+<h4 id="jsonnumberfastjsonnumberfast方法"><code>JsonNumberFast::JsonNumberFast</code>（方法）</h4>
+<pre><code class="language-cpp">JsonNumberFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="jsonnumberfastparse方法"><code>JsonNumberFast::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(StringView text, double&amp; value) noexcept</code></pre>
+<p>按 JSON 数字文法解析为 double。</p>
+<ul><li>参数 <code>text</code>：候选数字文本（整串必须完全匹配）。</li><li>参数 <code>value</code>：成功时写入结果；失败保持不变。</li><li>返回：文法合法且未上溢返回 true；非法、空白、前导零或上溢返回 false。</li></ul>
+<h4 id="jsonnumberfastparseint64方法"><code>JsonNumberFast::ParseInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ParseInt64(StringView text, Int64&amp; value) noexcept</code></pre>
+<p>按 JSON 整数文法解析为 64 位有符号整数（不接受小数点与指数）。</p>
+<ul><li>参数 <code>text</code>：候选整数文本。</li><li>参数 <code>value</code>：成功时写入结果；失败保持不变。</li><li>返回：合法且未溢出返回 true。</li></ul>
+<h4 id="jsonnumberfastappendint64方法"><code>JsonNumberFast::AppendInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static void AppendInt64(Int64 value, String&amp; output)</code></pre>
+<p>把十进制整数追加到目标字符串（无区域设置、无格式化开销）。</p>
+<ul><li>参数 <code>value</code>：有符号整数。</li><li>参数 <code>output</code>：追加目标。</li></ul>
+<h4 id="jsonnumberfastformatint64方法"><code>JsonNumberFast::FormatInt64</code>（方法）</h4>
+<pre><code class="language-cpp">static String FormatInt64(Int64 value)</code></pre>
+<p>格式化为独立十进制字符串。</p>
+<ul><li>参数 <code>value</code>：有符号整数。</li><li>返回：十进制文本。</li></ul>
+<h4 id="jsonpointerfast类型"><code>JsonPointerFast</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonPointerFast final {</code></pre>
+<p>JSON Pointer 转义、分段与数组下标解析工具。</p>
+<h4 id="jsonpointerfastjsonpointerfast方法"><code>JsonPointerFast::JsonPointerFast</code>（方法）</h4>
+<pre><code class="language-cpp">JsonPointerFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="jsonpointerfastescapetoken方法"><code>JsonPointerFast::EscapeToken</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EscapeToken(StringView token, String&amp; output)</code></pre>
+<p>把单个引用令牌转义为 JSON Pointer 片段。</p>
+<ul><li>参数 <code>token</code>：原始键名。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：转义后长度。</li></ul>
+<h4 id="jsonpointerfastunescapetoken方法"><code>JsonPointerFast::UnescapeToken</code>（方法）</h4>
+<pre><code class="language-cpp">static bool UnescapeToken(StringView token, String&amp; output)</code></pre>
+<p>还原 JSON Pointer 令牌中的 ~0 与 ~1 转义。</p>
+<ul><li>参数 <code>token</code>：已转义令牌。</li><li>参数 <code>output</code>：输出字符串，先清空后写入；非法输入保持不变。</li><li>返回：成功返回 true；~ 后不是 0 或 1 返回 false。</li></ul>
+<h4 id="jsonpointerfastisvalid方法"><code>JsonPointerFast::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(StringView pointer) noexcept</code></pre>
+<p>校验整条 JSON Pointer 的语法。</p>
+<ul><li>参数 <code>pointer</code>：指针文本；空串表示整个文档。</li><li>返回：空串或以 / 开头且转义合法返回 true。</li></ul>
+<h4 id="jsonpointerfastcounttokens方法"><code>JsonPointerFast::CountTokens</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountTokens(StringView pointer) noexcept</code></pre>
+<p>统计 JSON Pointer 中的令牌个数。</p>
+<ul><li>参数 <code>pointer</code>：指针文本。</li><li>返回：令牌个数；空指针返回 0，非法指针也返回 0。</li></ul>
+<h4 id="jsonpointerfastgettoken方法"><code>JsonPointerFast::GetToken</code>（方法）</h4>
+<pre><code class="language-cpp">static bool GetToken(StringView pointer, SizeType index, StringView&amp; rawToken) noexcept</code></pre>
+<p>按序号提取指针中的原始（未反转义）令牌视图。</p>
+<ul><li>参数 <code>pointer</code>：指针文本。</li><li>参数 <code>index</code>：令牌序号，从 0 开始。</li><li>参数 <code>rawToken</code>：成功时写入原始令牌视图。</li><li>返回：存在该令牌返回 true；空指针或越界返回 false。</li></ul>
+<h4 id="jsonpointerfastarrayindex方法"><code>JsonPointerFast::ArrayIndex</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ArrayIndex(StringView rawToken, SizeType&amp; index) noexcept</code></pre>
+<p>把数组令牌解析为非负下标（禁止前导零）。</p>
+<ul><li>参数 <code>rawToken</code>：未反转义的令牌，如 "0" 或 "12"。</li><li>参数 <code>index</code>：成功时写入下标。</li><li>返回：合法返回 true；空串、负号、前导零、非数字或溢出返回 false。</li></ul>
+<h4 id="jsonvalidatefast类型"><code>JsonValidateFast</code>（类型）</h4>
+<pre><code class="language-cpp">class JsonValidateFast final {</code></pre>
+<p>严格 JSON 语法校验工具。</p>
+<h4 id="jsonvalidatefastjsonvalidatefast方法"><code>JsonValidateFast::JsonValidateFast</code>（方法）</h4>
+<pre><code class="language-cpp">JsonValidateFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="jsonvalidatefastvalidate方法"><code>JsonValidateFast::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Validate(StringView text) noexcept</code></pre>
+<p>校验文本是否为完整合法的 JSON 值（允许首尾空白）。</p>
+<ul><li>参数 <code>text</code>：待校验文本。</li><li>返回：合法返回 true；空文本或存在尾随内容返回 false。</li></ul>
+<h4 id="jsonvalidatefastvalidatenumber方法"><code>JsonValidateFast::ValidateNumber</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ValidateNumber(StringView text) noexcept</code></pre>
+<p>校验文本是否为单个合法 JSON 数字（不含首尾空白）。</p>
+<ul><li>参数 <code>text</code>：数字文本。</li><li>返回：符合 JSON number 文法返回 true。</li></ul>
+<h4 id="leb128fast类型"><code>Leb128Fast</code>（类型）</h4>
+<pre><code class="language-cpp">class Leb128Fast final {</code></pre>
+<p>LEB128 变长整数编码与解码工具。</p>
+<h4 id="leb128fastleb128fast方法"><code>Leb128Fast::Leb128Fast</code>（方法）</h4>
+<pre><code class="language-cpp">Leb128Fast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="leb128fastencodedlengthuint方法"><code>Leb128Fast::EncodedLengthUInt</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodedLengthUInt(UInt64 value) noexcept</code></pre>
+<p>计算无符号 LEB128 编码字节数。</p>
+<ul><li>参数 <code>value</code>：无符号值。</li><li>返回：1..10 字节。</li></ul>
+<h4 id="leb128fastencodedlengthint方法"><code>Leb128Fast::EncodedLengthInt</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodedLengthInt(Int64 value) noexcept</code></pre>
+<p>计算有符号 LEB128 编码字节数。</p>
+<ul><li>参数 <code>value</code>：有符号值。</li><li>返回：1..10 字节。</li></ul>
+<h4 id="leb128fastencodeuint方法"><code>Leb128Fast::EncodeUInt</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeUInt(UInt64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>把无符号整数编码为 LEB128。</p>
+<ul><li>参数 <code>value</code>：待编码值。</li><li>参数 <code>output</code>：输出字节缓冲。</li><li>参数 <code>capacity</code>：输出缓冲容量。</li><li>返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。</li></ul>
+<h4 id="leb128fastdecodeuint方法"><code>Leb128Fast::DecodeUInt</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecodeUInt(const UInt8* data, SizeType length, UInt64&amp; value, SizeType&amp; consumed) noexcept</code></pre>
+<p>解码无符号 LEB128。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：输入字节数。</li><li>参数 <code>value</code>：成功时写入解码值。</li><li>参数 <code>consumed</code>：成功时写入消耗字节数。</li><li>返回：成功返回 true；截断或溢出返回 false 且不改输出。</li></ul>
+<h4 id="leb128fastencodeint方法"><code>Leb128Fast::EncodeInt</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeInt(Int64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>把有符号整数编码为 SLEB128。</p>
+<ul><li>参数 <code>value</code>：待编码值。</li><li>参数 <code>output</code>：输出字节缓冲。</li><li>参数 <code>capacity</code>：输出缓冲容量。</li><li>返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。</li></ul>
+<h4 id="leb128fastdecodeint方法"><code>Leb128Fast::DecodeInt</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecodeInt(const UInt8* data, SizeType length, Int64&amp; value, SizeType&amp; consumed) noexcept</code></pre>
+<p>解码有符号 SLEB128。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：输入字节数。</li><li>参数 <code>value</code>：成功时写入解码值。</li><li>参数 <code>consumed</code>：成功时写入消耗字节数。</li><li>返回：成功返回 true；截断或格式非法返回 false 且不改输出。</li></ul>
+<h4 id="varintfast类型"><code>VarintFast</code>（类型）</h4>
+<pre><code class="language-cpp">class VarintFast final {</code></pre>
+<p>无符号 LEB128（proto2/proto3 varint）快速路径。</p>
+<h4 id="varintfastvarintfast方法"><code>VarintFast::VarintFast</code>（方法）</h4>
+<pre><code class="language-cpp">VarintFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="varintfastencodedlength方法"><code>VarintFast::EncodedLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodedLength(UInt64 value) noexcept</code></pre>
+<p>计算无符号整数的 varint 字节数。</p>
+<ul><li>参数 <code>value</code>：64 位无符号值。</li><li>返回：字节数，范围 1..10。</li></ul>
+<h4 id="varintfastappend方法"><code>VarintFast::Append</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Append(UInt64 value, String&amp; output)</code></pre>
+<p>把 varint 追加到字节字符串（精确预留一次）。</p>
+<ul><li>参数 <code>value</code>：待编码值。</li><li>参数 <code>output</code>：字节输出（可已有前缀）。</li><li>返回：追加的字节数。</li></ul>
+<h4 id="varintfastencode方法"><code>VarintFast::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static String Encode(UInt64 value)</code></pre>
+<p>编码为独立字节串。</p>
+<ul><li>参数 <code>value</code>：待编码值。</li><li>返回：varint 字节串。</li></ul>
+<h4 id="varintfasttrydecode方法"><code>VarintFast::TryDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecode(StringView input, SizeType&amp; offset, UInt64&amp; output) noexcept</code></pre>
+<p>从偏移处解码一个 varint，并报告消费的字节数。</p>
+<ul><li>参数 <code>input</code>：字节输入。</li><li>参数 <code>offset</code>：起始偏移；成功时推进到下一个字节。</li><li>参数 <code>output</code>：成功时写入解码值，失败保持不变。</li><li>返回：成功返回 true；截断、超过 10 字节或第 10 字节溢出返回 false。</li></ul>
+<h4 id="varintfasttrydecodeall方法"><code>VarintFast::TryDecodeAll</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryDecodeAll(StringView input, UInt64&amp; output) noexcept</code></pre>
+<p>要求整个输入恰好是一个合法 varint。</p>
+<ul><li>参数 <code>input</code>：字节输入。</li><li>参数 <code>output</code>：成功时写入解码值，失败保持不变。</li><li>返回：整串合法返回 true。</li></ul>
+<h4 id="varintfastzigzagencode方法"><code>VarintFast::ZigZagEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ZigZagEncode(Int64 value) noexcept</code></pre>
+<p>ZigZag 有符号编码（将小负数映射为小无符号数）。</p>
+<ul><li>参数 <code>value</code>：有符号值。</li><li>返回：无符号 ZigZag 值。</li></ul>
+<h4 id="varintfastzigzagdecode方法"><code>VarintFast::ZigZagDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 ZigZagDecode(UInt64 value) noexcept</code></pre>
+<p>ZigZag 解码。</p>
+<ul><li>参数 <code>value</code>：无符号 ZigZag 值。</li><li>返回：原始有符号值。</li></ul>
 <h2 id="asl-serialization-utf8jsonreaderh">ASL/Serialization/Utf8JsonReader.h</h2>
 <h4 id="jsontokentype类型"><code>JsonTokenType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class JsonTokenType : UInt8 {</code></pre>
@@ -1989,41 +2086,6 @@
 <pre><code class="language-cpp">String ToText() const</code></pre>
 <p>取全部输出（纯内存模式）。空文档返回<strong>空字符串</strong>而不是默认构造的 String—— 后者 CStr() 是 nullptr，调用方 <code>std::string(writer.ToText().CStr())</code> 会崩。</p>
 <ul><li>返回：返回由缓冲字节直接构造的 <code>String</code>（按 UTF-8 解释）；空缓冲返回空串而非空指针。</li></ul>
-<h2 id="asl-serialization-varintfasth">ASL/Serialization/VarintFast.h</h2>
-<h4 id="varintfast类型"><code>VarintFast</code>（类型）</h4>
-<pre><code class="language-cpp">class VarintFast final {</code></pre>
-<p>无符号 LEB128（proto2/proto3 varint）快速路径。</p>
-<h4 id="varintfastvarintfast方法"><code>VarintFast::VarintFast</code>（方法）</h4>
-<pre><code class="language-cpp">VarintFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="varintfastencodedlength方法"><code>VarintFast::EncodedLength</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType EncodedLength(UInt64 value) noexcept</code></pre>
-<p>计算无符号整数的 varint 字节数。</p>
-<ul><li>参数 <code>value</code>：64 位无符号值。</li><li>返回：字节数，范围 1..10。</li></ul>
-<h4 id="varintfastappend方法"><code>VarintFast::Append</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Append(UInt64 value, String&amp; output)</code></pre>
-<p>把 varint 追加到字节字符串（精确预留一次）。</p>
-<ul><li>参数 <code>value</code>：待编码值。</li><li>参数 <code>output</code>：字节输出（可已有前缀）。</li><li>返回：追加的字节数。</li></ul>
-<h4 id="varintfastencode方法"><code>VarintFast::Encode</code>（方法）</h4>
-<pre><code class="language-cpp">static String Encode(UInt64 value)</code></pre>
-<p>编码为独立字节串。</p>
-<ul><li>参数 <code>value</code>：待编码值。</li><li>返回：varint 字节串。</li></ul>
-<h4 id="varintfasttrydecode方法"><code>VarintFast::TryDecode</code>（方法）</h4>
-<pre><code class="language-cpp">static bool TryDecode(StringView input, SizeType&amp; offset, UInt64&amp; output) noexcept</code></pre>
-<p>从偏移处解码一个 varint，并报告消费的字节数。</p>
-<ul><li>参数 <code>input</code>：字节输入。</li><li>参数 <code>offset</code>：起始偏移；成功时推进到下一个字节。</li><li>参数 <code>output</code>：成功时写入解码值，失败保持不变。</li><li>返回：成功返回 true；截断、超过 10 字节或第 10 字节溢出返回 false。</li></ul>
-<h4 id="varintfasttrydecodeall方法"><code>VarintFast::TryDecodeAll</code>（方法）</h4>
-<pre><code class="language-cpp">static bool TryDecodeAll(StringView input, UInt64&amp; output) noexcept</code></pre>
-<p>要求整个输入恰好是一个合法 varint。</p>
-<ul><li>参数 <code>input</code>：字节输入。</li><li>参数 <code>output</code>：成功时写入解码值，失败保持不变。</li><li>返回：整串合法返回 true。</li></ul>
-<h4 id="varintfastzigzagencode方法"><code>VarintFast::ZigZagEncode</code>（方法）</h4>
-<pre><code class="language-cpp">static UInt64 ZigZagEncode(Int64 value) noexcept</code></pre>
-<p>ZigZag 有符号编码（将小负数映射为小无符号数）。</p>
-<ul><li>参数 <code>value</code>：有符号值。</li><li>返回：无符号 ZigZag 值。</li></ul>
-<h4 id="varintfastzigzagdecode方法"><code>VarintFast::ZigZagDecode</code>（方法）</h4>
-<pre><code class="language-cpp">static Int64 ZigZagDecode(UInt64 value) noexcept</code></pre>
-<p>ZigZag 解码。</p>
-<ul><li>参数 <code>value</code>：无符号 ZigZag 值。</li><li>返回：原始有符号值。</li></ul>
 <h2 id="asl-serialization-json-jsoncanonicalh">ASL/Serialization/Json/JsonCanonical.h</h2>
 <h4 id="appendquoted方法"><code>AppendQuoted</code>（方法）</h4>
 <pre><code class="language-cpp">inline void AppendQuoted(StringBuilder&amp; output, const String&amp; text)</code></pre>

@@ -4,7 +4,7 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 15 |
+| 头文件 | 10 |
 | 类型 / 别名 | 29 |
 | 方法 / 函数 | 150 |
 | 字段 | 11 |
@@ -14,22 +14,522 @@
 
 ## 头文件
 
+- `ASL/Dynamic/Dynamic.h`
 - `ASL/Dynamic/DynamicCoercion.h`
 - `ASL/Dynamic/DynamicDiff.h`
 - `ASL/Dynamic/DynamicDispatch.h`
-- `ASL/Dynamic/DynamicPathFast.h`
 - `ASL/Dynamic/DynamicQuery.h`
 - `ASL/Dynamic/DynamicTemplate.h`
 - `ASL/Dynamic/ExpandoObject.h`
-- `ASL/Dynamic/NumericCoerceFast.h`
 - `ASL/Dynamic/Variant.h`
-- `ASL/Dynamic/VariantCompareFast.h`
 - `ASL/Dynamic/VariantFormat.h`
-- `ASL/Dynamic/VariantHashFast.h`
 - `ASL/Dynamic/VariantJson.h`
-- `ASL/Dynamic/VariantKeyFast.h`
-- `ASL/Dynamic/VariantMergeFast.h`
 
+## ASL/Dynamic/Dynamic.h
+
+#### `DynamicPathFast`（类型）
+
+```cpp
+class DynamicPathFast final {
+```
+
+动态值路径预编译器与求值器。
+
+#### `DynamicPathFast::Segment`（类型）
+
+```cpp
+struct Segment {
+```
+
+路径中的单个段：对象键名或数组下标。
+
+#### `DynamicPathFast::Segment::Name`（字段）
+
+```cpp
+String Name
+```
+
+对象键名（IsIndex 为 false 时有效）。
+
+#### `DynamicPathFast::Segment::Index`（字段）
+
+```cpp
+SizeType Index
+```
+
+数组下标（IsIndex 为 true 时有效）。
+
+#### `DynamicPathFast::Segment::IsIndex`（字段）
+
+```cpp
+bool IsIndex = false
+```
+
+true 表示数组下标段，false 表示对象键段。
+
+#### `DynamicPathFast::CompiledPath`（类型）
+
+```cpp
+struct CompiledPath {
+```
+
+编译后的路径段序列。
+
+#### `DynamicPathFast::CompiledPath::Segments`（字段）
+
+```cpp
+Collections::List<Segment> Segments
+```
+
+按访问顺序排列的段列表。
+
+#### `DynamicPathFast::CompiledPath::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空路径（直接代表根值）。
+
+- 返回：无段时返回 true。
+#### `DynamicPathFast::DynamicPathFast`（方法）
+
+```cpp
+DynamicPathFast()
+```
+
+静态类，禁止实例化。
+
+#### `DynamicPathFast::Compile`（方法）
+
+```cpp
+static bool Compile(StringView path, CompiledPath& output, String* error = nullptr)
+```
+
+把路径文本编译为段序列。
+
+- 参数 `path`：路径文本，支持 "a.b[0].c" 语法；空串表示根值。
+- 参数 `output`：成功时写入编译结果；失败保持不变。
+- 参数 `error`：可选：失败时写入原因说明。
+- 返回：路径合法返回 true；空段、非法括号或未闭合括号返回 false。
+#### `DynamicPathFast::TryGet`（方法）
+
+```cpp
+static bool TryGet(const DynamicValue& root, const CompiledPath& path, const DynamicValue*& output) noexcept
+```
+
+按预编译路径在动态值中查找子值。
+
+- 参数 `root`：根动态值。
+- 参数 `path`：已编译路径。
+- 参数 `output`：命中时写入值指针；未命中保持不变。
+- 返回：路径存在返回 true。
+#### `NumericCoerceFast`（类型）
+
+```cpp
+class NumericCoerceFast final {
+```
+
+动态数值饱和转换与溢出检测工具。
+
+#### `NumericCoerceFast::NumericCoerceFast`（方法）
+
+```cpp
+NumericCoerceFast()
+```
+
+静态类，禁止实例化。
+
+#### `NumericCoerceFast::ToInt64Saturated`（方法）
+
+```cpp
+static Int64 ToInt64Saturated(UInt64 value) noexcept
+```
+
+把无符号 64 位值饱和转换为有符号 64 位。
+
+- 参数 `value`：输入值。
+- 返回：不超过 Int64 最大值时保持原值，否则返回 Int64 最大值。
+#### `NumericCoerceFast::ToUInt64Saturated`（方法）
+
+```cpp
+static UInt64 ToUInt64Saturated(Int64 value) noexcept
+```
+
+把有符号 64 位值饱和转换为无符号 64 位。
+
+- 参数 `value`：输入值。
+- 返回：负数返回 0，其余保持原值。
+#### `NumericCoerceFast::ClampInt64`（方法）
+
+```cpp
+static Int64 ClampInt64(Int64 value, Int64 low, Int64 high) noexcept
+```
+
+把整数钳制到闭区间 [low, high]（上下界颠倒时先交换）。
+
+- 参数 `value`：输入值。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 返回：钳制后的值。
+#### `NumericCoerceFast::DoubleToInt64`（方法）
+
+```cpp
+static bool DoubleToInt64(double value, Int64& output) noexcept
+```
+
+把 double 安全转换为 Int64（向零截断）。
+
+- 参数 `value`：输入浮点数。
+- 参数 `output`：成功时写入整数结果。
+- 返回：NaN、无穷或超出 Int64 范围返回 false，输出不变。
+#### `NumericCoerceFast::TryAddInt64`（方法）
+
+```cpp
+static bool TryAddInt64(Int64 left, Int64 right, Int64& output) noexcept
+```
+
+检测两个 Int64 相加是否溢出。
+
+- 参数 `left`：第一个加数。
+- 参数 `right`：第二个加数。
+- 参数 `output`：成功时写入和。
+- 返回：不溢出返回 true；溢出返回 false 且输出不变。
+#### `VariantCompareFast`（类型）
+
+```cpp
+class VariantCompareFast final {
+```
+
+动态标量三路比较工具。
+
+#### `VariantCompareFast::VariantCompareFast`（方法）
+
+```cpp
+VariantCompareFast()
+```
+
+静态类，禁止实例化。
+
+#### `VariantCompareFast::CompareInt64`（方法）
+
+```cpp
+static Int32 CompareInt64(Int64 left, Int64 right) noexcept
+```
+
+比较两个有符号 64 位整数。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：-1、0 或 1。
+#### `VariantCompareFast::CompareUInt64`（方法）
+
+```cpp
+static Int32 CompareUInt64(UInt64 left, UInt64 right) noexcept
+```
+
+比较两个无符号 64 位整数。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：-1、0 或 1。
+#### `VariantCompareFast::CompareInt64UInt64`（方法）
+
+```cpp
+static Int32 CompareInt64UInt64(Int64 left, UInt64 right) noexcept
+```
+
+安全比较有符号与无符号 64 位整数（负数恒小于非负数）。
+
+- 参数 `left`：有符号左值。
+- 参数 `right`：无符号右值。
+- 返回：-1、0 或 1。
+#### `VariantCompareFast::CompareDouble`（方法）
+
+```cpp
+static Int32 CompareDouble(double left, double right) noexcept
+```
+
+比较两个 double（NaN 与任何数视为相等）。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：-1、0 或 1。
+#### `VariantCompareFast::CompareString`（方法）
+
+```cpp
+static Int32 CompareString(StringView left, StringView right) noexcept
+```
+
+按无符号字节字典序比较两个视图。
+
+- 参数 `left`：左视图。
+- 参数 `right`：右视图。
+- 返回：-1、0 或 1。
+#### `VariantCompareFast::CompareBool`（方法）
+
+```cpp
+static Int32 CompareBool(bool left, bool right) noexcept
+```
+
+比较两个布尔值（false 小于 true）。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：-1、0 或 1。
+#### `VariantHashFast`（类型）
+
+```cpp
+class VariantHashFast final {
+```
+
+动态标量值的稳定哈希计算与混合工具。
+
+#### `VariantHashFast::VariantHashFast`（方法）
+
+```cpp
+VariantHashFast()
+```
+
+静态类，禁止实例化。
+
+#### `VariantHashFast::Combine`（方法）
+
+```cpp
+static UInt32 Combine(UInt32 seed, UInt32 part) noexcept
+```
+
+混合两段 32 位值（32 位 finalizer 风格）。
+
+- 参数 `seed`：累积种子。
+- 参数 `part`：新加入的 32 位片段。
+- 返回：混合后的种子。
+#### `VariantHashFast::HashBool`（方法）
+
+```cpp
+static UInt32 HashBool(bool value) noexcept
+```
+
+计算布尔值哈希。
+
+- 参数 `value`：布尔值。
+- 返回：32 位哈希。
+#### `VariantHashFast::HashInt64`（方法）
+
+```cpp
+static UInt32 HashInt64(Int64 value) noexcept
+```
+
+计算有符号 64 位整数哈希。
+
+- 参数 `value`：输入值。
+- 返回：32 位哈希。
+#### `VariantHashFast::HashUInt64`（方法）
+
+```cpp
+static UInt32 HashUInt64(UInt64 value) noexcept
+```
+
+计算无符号 64 位整数哈希。
+
+- 参数 `value`：输入值。
+- 返回：32 位哈希。
+#### `VariantHashFast::HashDouble`（方法）
+
+```cpp
+static UInt32 HashDouble(double value) noexcept
+```
+
+按 IEEE 754 位模式计算 double 哈希。
+
+- 参数 `value`：输入浮点数。
+- 返回：32 位哈希。
+#### `VariantHashFast::HashString`（方法）
+
+```cpp
+static UInt32 HashString(StringView text) noexcept
+```
+
+按字节计算字符串视图哈希。
+
+- 参数 `text`：输入文本。
+- 返回：32 位哈希。
+#### `VariantHashFast::HashTagged`（方法）
+
+```cpp
+static UInt32 HashTagged(UInt8 tag, UInt64 bits) noexcept
+```
+
+把类型标签与 64 位有效负载混合为带类型哈希。
+
+- 参数 `tag`：类型标签。
+- 参数 `bits`：类型位模式或负载。
+- 返回：32 位哈希。
+#### `VariantKeyFast`（类型）
+
+```cpp
+class VariantKeyFast final {
+```
+
+字符串键到 UInt64 值槽的查找与更新工具。
+
+#### `VariantKeyFast::VariantKeyFast`（方法）
+
+```cpp
+VariantKeyFast()
+```
+
+静态类，禁止实例化。
+
+#### `VariantKeyFast::Hash`（方法）
+
+```cpp
+static UInt32 Hash(StringView key) noexcept
+```
+
+计算属性键的 32 位 FNV-1a 哈希。
+
+- 参数 `key`：属性键。
+- 返回：哈希值。
+#### `VariantKeyFast::Find`（方法）
+
+```cpp
+static SizeType Find(const StringView* keys, const UInt32* hashes, SizeType count, StringView key) noexcept
+```
+
+按键查找值槽下标。
+
+- 参数 `keys`：键数组。
+- 参数 `hashes`：哈希数组。
+- 参数 `count`：表项数。
+- 参数 `key`：目标键。
+- 返回：找到返回下标；未找到返回 count。
+#### `VariantKeyFast::TryGet`（方法）
+
+```cpp
+static bool TryGet(const StringView* keys, const UInt32* hashes, const UInt64* values, SizeType count, StringView key, UInt64& value) noexcept
+```
+
+按键读取值。
+
+- 参数 `keys`：键数组。
+- 参数 `hashes`：哈希数组。
+- 参数 `values`：值数组。
+- 参数 `count`：表项数。
+- 参数 `key`：目标键。
+- 参数 `value`：成功时写入值。
+- 返回：找到返回 true；否则返回 false。
+#### `VariantKeyFast::Upsert`（方法）
+
+```cpp
+static SizeType Upsert(StringView* keys, UInt32* hashes, UInt64* values, SizeType& count, SizeType capacity, StringView key, UInt64 value)
+```
+
+设置键对应的值；键不存在时尝试追加新项。
+
+- 参数 `keys`：键数组。
+- 参数 `hashes`：哈希数组。
+- 参数 `values`：值数组。
+- 参数 `count`：当前项数，追加成功时加 1。
+- 参数 `capacity`：数组容量。
+- 参数 `key`：属性键。
+- 参数 `value`：待写入值。
+- 返回：写入下标；表满或参数非法时返回当前 count 且不修改。
+#### `VariantKeyFast::RemoveAt`（方法）
+
+```cpp
+static bool RemoveAt(StringView* keys, UInt32* hashes, UInt64* values, SizeType& count, SizeType index) noexcept
+```
+
+按下标删除键并前移后续元素。
+
+- 参数 `keys`：键数组。
+- 参数 `hashes`：哈希数组。
+- 参数 `values`：值数组。
+- 参数 `count`：当前项数，成功时减 1。
+- 参数 `index`：待删除下标。
+- 返回：下标合法返回 true。
+#### `VariantMergeFast`（类型）
+
+```cpp
+class VariantMergeFast final {
+```
+
+两张升序键值表的交、并、差归并工具。
+
+#### `VariantMergeFast::VariantMergeFast`（方法）
+
+```cpp
+VariantMergeFast()
+```
+
+静态类，禁止实例化。
+
+#### `VariantMergeFast::CompareKeys`（方法）
+
+```cpp
+static Int32 CompareKeys(StringView left, StringView right) noexcept
+```
+
+比较两个键的字典序。
+
+- 参数 `left`：左键。
+- 参数 `right`：右键。
+- 返回：left 小于 right 返回 -1，大于返回 1，相等返回 0。
+#### `VariantMergeFast::Intersect`（方法）
+
+```cpp
+static SizeType Intersect( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, const UInt64* valuesB, SizeType countB, StringView* outKeys, UInt64* outA, UInt64* outB, SizeType capacity) noexcept
+```
+
+求两张升序表键的交集并输出两侧对应值。
+
+- 参数 `keysA`：左键数组。
+- 参数 `valuesA`：左值数组。
+- 参数 `countA`：左表长度。
+- 参数 `keysB`：右键数组。
+- 参数 `valuesB`：右值数组。
+- 参数 `countB`：右表长度。
+- 参数 `outKeys`：输出键数组。
+- 参数 `outA`：输出左值数组。
+- 参数 `outB`：输出右值数组。
+- 参数 `capacity`：输出容量。
+- 返回：实际写出的公共项数。
+#### `VariantMergeFast::Union`（方法）
+
+```cpp
+static SizeType Union( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, const UInt64* valuesB, SizeType countB, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
+```
+
+求两张升序表键的并集（同键取左值）。
+
+- 参数 `keysA`：左键数组。
+- 参数 `valuesA`：左值数组。
+- 参数 `countA`：左表长度。
+- 参数 `keysB`：右键数组。
+- 参数 `valuesB`：右值数组。
+- 参数 `countB`：右表长度。
+- 参数 `outKeys`：输出键数组。
+- 参数 `outValues`：输出值数组。
+- 参数 `capacity`：输出容量。
+- 返回：实际写出的项数。
+#### `VariantMergeFast::Difference`（方法）
+
+```cpp
+static SizeType Difference( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, SizeType countB, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
+```
+
+求左表相对于右表的差集（仅保留左表独有键）。
+
+- 参数 `keysA`：左键数组。
+- 参数 `valuesA`：左值数组。
+- 参数 `countA`：左表长度。
+- 参数 `keysB`：右键数组。
+- 参数 `countB`：右表长度。
+- 参数 `outKeys`：输出键数组。
+- 参数 `outValues`：输出左值数组。
+- 参数 `capacity`：输出容量。
+- 返回：实际写出的项数。
 ## ASL/Dynamic/DynamicCoercion.h
 
 #### `DynamicCoercion`（类型）
@@ -631,105 +1131,6 @@ SizeType BoundCount() const noexcept
 返回当前已注册的绑定数量。
 
 - 返回：绑定条目数；无绑定时返回 0。
-## ASL/Dynamic/DynamicPathFast.h
-
-#### `DynamicPathFast`（类型）
-
-```cpp
-class DynamicPathFast final {
-```
-
-动态值路径预编译器与求值器。
-
-#### `DynamicPathFast::Segment`（类型）
-
-```cpp
-struct Segment {
-```
-
-路径中的单个段：对象键名或数组下标。
-
-#### `DynamicPathFast::Segment::Name`（字段）
-
-```cpp
-String Name
-```
-
-对象键名（IsIndex 为 false 时有效）。
-
-#### `DynamicPathFast::Segment::Index`（字段）
-
-```cpp
-SizeType Index
-```
-
-数组下标（IsIndex 为 true 时有效）。
-
-#### `DynamicPathFast::Segment::IsIndex`（字段）
-
-```cpp
-bool IsIndex = false
-```
-
-true 表示数组下标段，false 表示对象键段。
-
-#### `DynamicPathFast::CompiledPath`（类型）
-
-```cpp
-struct CompiledPath {
-```
-
-编译后的路径段序列。
-
-#### `DynamicPathFast::CompiledPath::Segments`（字段）
-
-```cpp
-Collections::List<Segment> Segments
-```
-
-按访问顺序排列的段列表。
-
-#### `DynamicPathFast::CompiledPath::IsEmpty`（方法）
-
-```cpp
-bool IsEmpty() const noexcept
-```
-
-是否为空路径（直接代表根值）。
-
-- 返回：无段时返回 true。
-#### `DynamicPathFast::DynamicPathFast`（方法）
-
-```cpp
-DynamicPathFast()
-```
-
-静态类，禁止实例化。
-
-#### `DynamicPathFast::Compile`（方法）
-
-```cpp
-static bool Compile(StringView path, CompiledPath& output, String* error = nullptr)
-```
-
-把路径文本编译为段序列。
-
-- 参数 `path`：路径文本，支持 "a.b[0].c" 语法；空串表示根值。
-- 参数 `output`：成功时写入编译结果；失败保持不变。
-- 参数 `error`：可选：失败时写入原因说明。
-- 返回：路径合法返回 true；空段、非法括号或未闭合括号返回 false。
-#### `DynamicPathFast::TryGet`（方法）
-
-```cpp
-static bool TryGet(const DynamicValue& root, const CompiledPath& path, const DynamicValue*& output) noexcept
-```
-
-按预编译路径在动态值中查找子值。
-
-- 参数 `root`：根动态值。
-- 参数 `path`：已编译路径。
-- 参数 `output`：命中时写入值指针；未命中保持不变。
-- 返回：路径存在返回 true。
 ## ASL/Dynamic/DynamicQuery.h
 
 #### `DynamicQuery`（类型）
@@ -1208,79 +1609,6 @@ static bool IsMemberDefined(const DynamicObject& target, const String& name)
 - 参数 `target`：其类型与用途由方法签名决定。
 - 参数 `name`：名称标识。
 - 返回：条件成立时返回 `true`，否则返回 `false`。
-## ASL/Dynamic/NumericCoerceFast.h
-
-#### `NumericCoerceFast`（类型）
-
-```cpp
-class NumericCoerceFast final {
-```
-
-动态数值饱和转换与溢出检测工具。
-
-#### `NumericCoerceFast::NumericCoerceFast`（方法）
-
-```cpp
-NumericCoerceFast()
-```
-
-静态类，禁止实例化。
-
-#### `NumericCoerceFast::ToInt64Saturated`（方法）
-
-```cpp
-static Int64 ToInt64Saturated(UInt64 value) noexcept
-```
-
-把无符号 64 位值饱和转换为有符号 64 位。
-
-- 参数 `value`：输入值。
-- 返回：不超过 Int64 最大值时保持原值，否则返回 Int64 最大值。
-#### `NumericCoerceFast::ToUInt64Saturated`（方法）
-
-```cpp
-static UInt64 ToUInt64Saturated(Int64 value) noexcept
-```
-
-把有符号 64 位值饱和转换为无符号 64 位。
-
-- 参数 `value`：输入值。
-- 返回：负数返回 0，其余保持原值。
-#### `NumericCoerceFast::ClampInt64`（方法）
-
-```cpp
-static Int64 ClampInt64(Int64 value, Int64 low, Int64 high) noexcept
-```
-
-把整数钳制到闭区间 [low, high]（上下界颠倒时先交换）。
-
-- 参数 `value`：输入值。
-- 参数 `low`：下界。
-- 参数 `high`：上界。
-- 返回：钳制后的值。
-#### `NumericCoerceFast::DoubleToInt64`（方法）
-
-```cpp
-static bool DoubleToInt64(double value, Int64& output) noexcept
-```
-
-把 double 安全转换为 Int64（向零截断）。
-
-- 参数 `value`：输入浮点数。
-- 参数 `output`：成功时写入整数结果。
-- 返回：NaN、无穷或超出 Int64 范围返回 false，输出不变。
-#### `NumericCoerceFast::TryAddInt64`（方法）
-
-```cpp
-static bool TryAddInt64(Int64 left, Int64 right, Int64& output) noexcept
-```
-
-检测两个 Int64 相加是否溢出。
-
-- 参数 `left`：第一个加数。
-- 参数 `right`：第二个加数。
-- 参数 `output`：成功时写入和。
-- 返回：不溢出返回 true；溢出返回 false 且输出不变。
 ## ASL/Dynamic/Variant.h
 
 #### `VariantKind`（类型）
@@ -1579,90 +1907,6 @@ bool Equals(const Variant& other) const noexcept
 
 值相等（文本按内容比较，不区分内联/堆存储）。
 
-## ASL/Dynamic/VariantCompareFast.h
-
-#### `VariantCompareFast`（类型）
-
-```cpp
-class VariantCompareFast final {
-```
-
-动态标量三路比较工具。
-
-#### `VariantCompareFast::VariantCompareFast`（方法）
-
-```cpp
-VariantCompareFast()
-```
-
-静态类，禁止实例化。
-
-#### `VariantCompareFast::CompareInt64`（方法）
-
-```cpp
-static Int32 CompareInt64(Int64 left, Int64 right) noexcept
-```
-
-比较两个有符号 64 位整数。
-
-- 参数 `left`：左值。
-- 参数 `right`：右值。
-- 返回：-1、0 或 1。
-#### `VariantCompareFast::CompareUInt64`（方法）
-
-```cpp
-static Int32 CompareUInt64(UInt64 left, UInt64 right) noexcept
-```
-
-比较两个无符号 64 位整数。
-
-- 参数 `left`：左值。
-- 参数 `right`：右值。
-- 返回：-1、0 或 1。
-#### `VariantCompareFast::CompareInt64UInt64`（方法）
-
-```cpp
-static Int32 CompareInt64UInt64(Int64 left, UInt64 right) noexcept
-```
-
-安全比较有符号与无符号 64 位整数（负数恒小于非负数）。
-
-- 参数 `left`：有符号左值。
-- 参数 `right`：无符号右值。
-- 返回：-1、0 或 1。
-#### `VariantCompareFast::CompareDouble`（方法）
-
-```cpp
-static Int32 CompareDouble(double left, double right) noexcept
-```
-
-比较两个 double（NaN 与任何数视为相等）。
-
-- 参数 `left`：左值。
-- 参数 `right`：右值。
-- 返回：-1、0 或 1。
-#### `VariantCompareFast::CompareString`（方法）
-
-```cpp
-static Int32 CompareString(StringView left, StringView right) noexcept
-```
-
-按无符号字节字典序比较两个视图。
-
-- 参数 `left`：左视图。
-- 参数 `right`：右视图。
-- 返回：-1、0 或 1。
-#### `VariantCompareFast::CompareBool`（方法）
-
-```cpp
-static Int32 CompareBool(bool left, bool right) noexcept
-```
-
-比较两个布尔值（false 小于 true）。
-
-- 参数 `left`：左值。
-- 参数 `right`：右值。
-- 返回：-1、0 或 1。
 ## ASL/Dynamic/VariantFormat.h
 
 #### `VariantFormat`（类型）
@@ -1738,96 +1982,6 @@ static UInt64 Hash(const Variant& value) noexcept
 
 - 参数 `value`：输入变体。
 - 返回：哈希值。
-## ASL/Dynamic/VariantHashFast.h
-
-#### `VariantHashFast`（类型）
-
-```cpp
-class VariantHashFast final {
-```
-
-动态标量值的稳定哈希计算与混合工具。
-
-#### `VariantHashFast::VariantHashFast`（方法）
-
-```cpp
-VariantHashFast()
-```
-
-静态类，禁止实例化。
-
-#### `VariantHashFast::Combine`（方法）
-
-```cpp
-static UInt32 Combine(UInt32 seed, UInt32 part) noexcept
-```
-
-混合两段 32 位值（32 位 finalizer 风格）。
-
-- 参数 `seed`：累积种子。
-- 参数 `part`：新加入的 32 位片段。
-- 返回：混合后的种子。
-#### `VariantHashFast::HashBool`（方法）
-
-```cpp
-static UInt32 HashBool(bool value) noexcept
-```
-
-计算布尔值哈希。
-
-- 参数 `value`：布尔值。
-- 返回：32 位哈希。
-#### `VariantHashFast::HashInt64`（方法）
-
-```cpp
-static UInt32 HashInt64(Int64 value) noexcept
-```
-
-计算有符号 64 位整数哈希。
-
-- 参数 `value`：输入值。
-- 返回：32 位哈希。
-#### `VariantHashFast::HashUInt64`（方法）
-
-```cpp
-static UInt32 HashUInt64(UInt64 value) noexcept
-```
-
-计算无符号 64 位整数哈希。
-
-- 参数 `value`：输入值。
-- 返回：32 位哈希。
-#### `VariantHashFast::HashDouble`（方法）
-
-```cpp
-static UInt32 HashDouble(double value) noexcept
-```
-
-按 IEEE 754 位模式计算 double 哈希。
-
-- 参数 `value`：输入浮点数。
-- 返回：32 位哈希。
-#### `VariantHashFast::HashString`（方法）
-
-```cpp
-static UInt32 HashString(StringView text) noexcept
-```
-
-按字节计算字符串视图哈希。
-
-- 参数 `text`：输入文本。
-- 返回：32 位哈希。
-#### `VariantHashFast::HashTagged`（方法）
-
-```cpp
-static UInt32 HashTagged(UInt8 tag, UInt64 bits) noexcept
-```
-
-把类型标签与 64 位有效负载混合为带类型哈希。
-
-- 参数 `tag`：类型标签。
-- 参数 `bits`：类型位模式或负载。
-- 返回：32 位哈希。
 ## ASL/Dynamic/VariantJson.h
 
 #### `VariantJson`（类型）
@@ -1913,172 +2067,3 @@ static bool TryGetDouble(const Variant& value, Float64& output) noexcept
 - 参数 `value`：输入变体。
 - 参数 `output`：输出：浮点值；失败时不变。
 - 返回：类型为 Integer 或 Real 时返回 true。
-## ASL/Dynamic/VariantKeyFast.h
-
-#### `VariantKeyFast`（类型）
-
-```cpp
-class VariantKeyFast final {
-```
-
-字符串键到 UInt64 值槽的查找与更新工具。
-
-#### `VariantKeyFast::VariantKeyFast`（方法）
-
-```cpp
-VariantKeyFast()
-```
-
-静态类，禁止实例化。
-
-#### `VariantKeyFast::Hash`（方法）
-
-```cpp
-static UInt32 Hash(StringView key) noexcept
-```
-
-计算属性键的 32 位 FNV-1a 哈希。
-
-- 参数 `key`：属性键。
-- 返回：哈希值。
-#### `VariantKeyFast::Find`（方法）
-
-```cpp
-static SizeType Find(const StringView* keys, const UInt32* hashes, SizeType count, StringView key) noexcept
-```
-
-按键查找值槽下标。
-
-- 参数 `keys`：键数组。
-- 参数 `hashes`：哈希数组。
-- 参数 `count`：表项数。
-- 参数 `key`：目标键。
-- 返回：找到返回下标；未找到返回 count。
-#### `VariantKeyFast::TryGet`（方法）
-
-```cpp
-static bool TryGet(const StringView* keys, const UInt32* hashes, const UInt64* values, SizeType count, StringView key, UInt64& value) noexcept
-```
-
-按键读取值。
-
-- 参数 `keys`：键数组。
-- 参数 `hashes`：哈希数组。
-- 参数 `values`：值数组。
-- 参数 `count`：表项数。
-- 参数 `key`：目标键。
-- 参数 `value`：成功时写入值。
-- 返回：找到返回 true；否则返回 false。
-#### `VariantKeyFast::Upsert`（方法）
-
-```cpp
-static SizeType Upsert(StringView* keys, UInt32* hashes, UInt64* values, SizeType& count, SizeType capacity, StringView key, UInt64 value)
-```
-
-设置键对应的值；键不存在时尝试追加新项。
-
-- 参数 `keys`：键数组。
-- 参数 `hashes`：哈希数组。
-- 参数 `values`：值数组。
-- 参数 `count`：当前项数，追加成功时加 1。
-- 参数 `capacity`：数组容量。
-- 参数 `key`：属性键。
-- 参数 `value`：待写入值。
-- 返回：写入下标；表满或参数非法时返回当前 count 且不修改。
-#### `VariantKeyFast::RemoveAt`（方法）
-
-```cpp
-static bool RemoveAt(StringView* keys, UInt32* hashes, UInt64* values, SizeType& count, SizeType index) noexcept
-```
-
-按下标删除键并前移后续元素。
-
-- 参数 `keys`：键数组。
-- 参数 `hashes`：哈希数组。
-- 参数 `values`：值数组。
-- 参数 `count`：当前项数，成功时减 1。
-- 参数 `index`：待删除下标。
-- 返回：下标合法返回 true。
-## ASL/Dynamic/VariantMergeFast.h
-
-#### `VariantMergeFast`（类型）
-
-```cpp
-class VariantMergeFast final {
-```
-
-两张升序键值表的交、并、差归并工具。
-
-#### `VariantMergeFast::VariantMergeFast`（方法）
-
-```cpp
-VariantMergeFast()
-```
-
-静态类，禁止实例化。
-
-#### `VariantMergeFast::CompareKeys`（方法）
-
-```cpp
-static Int32 CompareKeys(StringView left, StringView right) noexcept
-```
-
-比较两个键的字典序。
-
-- 参数 `left`：左键。
-- 参数 `right`：右键。
-- 返回：left 小于 right 返回 -1，大于返回 1，相等返回 0。
-#### `VariantMergeFast::Intersect`（方法）
-
-```cpp
-static SizeType Intersect( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, const UInt64* valuesB, SizeType countB, StringView* outKeys, UInt64* outA, UInt64* outB, SizeType capacity) noexcept
-```
-
-求两张升序表键的交集并输出两侧对应值。
-
-- 参数 `keysA`：左键数组。
-- 参数 `valuesA`：左值数组。
-- 参数 `countA`：左表长度。
-- 参数 `keysB`：右键数组。
-- 参数 `valuesB`：右值数组。
-- 参数 `countB`：右表长度。
-- 参数 `outKeys`：输出键数组。
-- 参数 `outA`：输出左值数组。
-- 参数 `outB`：输出右值数组。
-- 参数 `capacity`：输出容量。
-- 返回：实际写出的公共项数。
-#### `VariantMergeFast::Union`（方法）
-
-```cpp
-static SizeType Union( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, const UInt64* valuesB, SizeType countB, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
-```
-
-求两张升序表键的并集（同键取左值）。
-
-- 参数 `keysA`：左键数组。
-- 参数 `valuesA`：左值数组。
-- 参数 `countA`：左表长度。
-- 参数 `keysB`：右键数组。
-- 参数 `valuesB`：右值数组。
-- 参数 `countB`：右表长度。
-- 参数 `outKeys`：输出键数组。
-- 参数 `outValues`：输出值数组。
-- 参数 `capacity`：输出容量。
-- 返回：实际写出的项数。
-#### `VariantMergeFast::Difference`（方法）
-
-```cpp
-static SizeType Difference( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, SizeType countB, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
-```
-
-求左表相对于右表的差集（仅保留左表独有键）。
-
-- 参数 `keysA`：左键数组。
-- 参数 `valuesA`：左值数组。
-- 参数 `countA`：左表长度。
-- 参数 `keysB`：右键数组。
-- 参数 `countB`：右表长度。
-- 参数 `outKeys`：输出键数组。
-- 参数 `outValues`：输出左值数组。
-- 参数 `capacity`：输出容量。
-- 返回：实际写出的项数。

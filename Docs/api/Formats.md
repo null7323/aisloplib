@@ -5,12 +5,12 @@
 | 指标 | 数量 |
 |---|---:|
 | 头文件 | 194 |
-| 类型 / 别名 | 635 |
-| 方法 / 函数 | 1119 |
+| 类型 / 别名 | 636 |
+| 方法 / 函数 | 1122 |
 | 字段 | 1649 |
 | 枚举值 | 271 |
-| 符号总数 | 3674 |
-| 已文档化 | 3674 |
+| 符号总数 | 3678 |
+| 已文档化 | 3678 |
 
 ## 头文件
 
@@ -64,7 +64,6 @@
 - `ASL/Formats/Exports.h`
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
-- `ASL/Formats/FileSignatureFast.h`
 - `ASL/Formats/FitsHeader.h`
 - `ASL/Formats/FixProtocol.h`
 - `ASL/Formats/FlacMetadata.h`
@@ -98,6 +97,7 @@
 - `ASL/Formats/Jsonl.h`
 - `ASL/Formats/Kml.h`
 - `ASL/Formats/KtxTexture.h`
+- `ASL/Formats/KvLine.h`
 - `ASL/Formats/LdapFilter.h`
 - `ASL/Formats/Ldif.h`
 - `ASL/Formats/LogrotateConf.h`
@@ -7654,191 +7654,6 @@ static String Write(const FastqFile& file)
 
 - 参数 `file`：FASTQ 文件。
 - 返回：FASTQ 文本；记录非法时返回空串。
-## ASL/Formats/FileSignatureFast.h
-
-#### `SignatureKind`（类型）
-
-```cpp
-enum class SignatureKind : UInt8 {
-```
-
-可识别的常见文件容器/格式类型。
-
-#### `Unknown`（枚举值）
-
-```cpp
-Unknown = 0
-```
-
-无法识别。
-
-#### `Png`（枚举值）
-
-```cpp
-Png = 1
-```
-
-PNG 图像。
-
-#### `Jpeg`（枚举值）
-
-```cpp
-Jpeg = 2
-```
-
-JPEG 图像。
-
-#### `Gif`（枚举值）
-
-```cpp
-Gif = 3
-```
-
-GIF 图像。
-
-#### `Pdf`（枚举值）
-
-```cpp
-Pdf = 4
-```
-
-PDF 文档。
-
-#### `Zip`（枚举值）
-
-```cpp
-Zip = 5
-```
-
-ZIP 归档。
-
-#### `Gzip`（枚举值）
-
-```cpp
-Gzip = 6
-```
-
-GZIP 压缩流。
-
-#### `Bmp`（枚举值）
-
-```cpp
-Bmp = 7
-```
-
-Windows BMP 位图。
-
-#### `Elf`（枚举值）
-
-```cpp
-Elf = 8
-```
-
-ELF 可执行/目标文件。
-
-#### `Pe`（枚举值）
-
-```cpp
-Pe = 9
-```
-
-MZ 头（DOS/PE 可执行）。
-
-#### `Webp`（枚举值）
-
-```cpp
-Webp = 10
-```
-
-WebP 图像。
-
-#### `Wav`（枚举值）
-
-```cpp
-Wav = 11
-```
-
-WAV 音频。
-
-#### `Tiff`（枚举值）
-
-```cpp
-Tiff = 12
-```
-
-TIFF 图像。
-
-#### `Ogg`（枚举值）
-
-```cpp
-Ogg = 13
-```
-
-Ogg 容器。
-
-#### `Rar`（枚举值）
-
-```cpp
-Rar = 14
-```
-
-RAR 归档。
-
-#### `Sqlite`（枚举值）
-
-```cpp
-Sqlite = 15
-```
-
-SQLite 3 数据库。
-
-#### `FileSignatureFast`（类型）
-
-```cpp
-class FileSignatureFast final {
-```
-
-文件魔数识别与元信息映射工具。
-
-#### `FileSignatureFast::FileSignatureFast`（方法）
-
-```cpp
-FileSignatureFast()
-```
-
-静态类，禁止实例化。
-
-#### `FileSignatureFast::Detect`（方法）
-
-```cpp
-static SignatureKind Detect(const UInt8* data, SizeType length) noexcept
-```
-
-根据文件头字节识别格式。
-
-- 参数 `data`：文件起始字节。
-- 参数 `length`：可用字节数。
-- 返回：识别出的类型；无法识别或空指针返回 Unknown。
-#### `FileSignatureFast::Extension`（方法）
-
-```cpp
-static const char* Extension(SignatureKind kind) noexcept
-```
-
-返回类型对应的规范小写扩展名（不带点）。
-
-- 参数 `kind`：文件类型。
-- 返回：扩展名；Unknown 返回空串。
-#### `FileSignatureFast::Name`（方法）
-
-```cpp
-static const char* Name(SignatureKind kind) noexcept
-```
-
-返回类型的展示名称。
-
-- 参数 `kind`：文件类型。
-- 返回：静态名称；Unknown 返回 "Unknown"。
 ## ASL/Formats/FitsHeader.h
 
 #### `FitsCard`（类型）
@@ -8278,6 +8093,191 @@ static bool Parse(const UInt8* data, SizeType size, FlacMetadata& metadata)
 - 参数 `size`：字节数。
 - 参数 `metadata`：输出；失败时保持原值。
 - 返回：魔数、块链与各块内容都合法时返回 true。
+## ASL/Formats/Formats.h
+
+#### `SignatureKind`（类型）
+
+```cpp
+enum class SignatureKind : UInt8 {
+```
+
+可识别的常见文件容器/格式类型。
+
+#### `Unknown`（枚举值）
+
+```cpp
+Unknown = 0
+```
+
+无法识别。
+
+#### `Png`（枚举值）
+
+```cpp
+Png = 1
+```
+
+PNG 图像。
+
+#### `Jpeg`（枚举值）
+
+```cpp
+Jpeg = 2
+```
+
+JPEG 图像。
+
+#### `Gif`（枚举值）
+
+```cpp
+Gif = 3
+```
+
+GIF 图像。
+
+#### `Pdf`（枚举值）
+
+```cpp
+Pdf = 4
+```
+
+PDF 文档。
+
+#### `Zip`（枚举值）
+
+```cpp
+Zip = 5
+```
+
+ZIP 归档。
+
+#### `Gzip`（枚举值）
+
+```cpp
+Gzip = 6
+```
+
+GZIP 压缩流。
+
+#### `Bmp`（枚举值）
+
+```cpp
+Bmp = 7
+```
+
+Windows BMP 位图。
+
+#### `Elf`（枚举值）
+
+```cpp
+Elf = 8
+```
+
+ELF 可执行/目标文件。
+
+#### `Pe`（枚举值）
+
+```cpp
+Pe = 9
+```
+
+MZ 头（DOS/PE 可执行）。
+
+#### `Webp`（枚举值）
+
+```cpp
+Webp = 10
+```
+
+WebP 图像。
+
+#### `Wav`（枚举值）
+
+```cpp
+Wav = 11
+```
+
+WAV 音频。
+
+#### `Tiff`（枚举值）
+
+```cpp
+Tiff = 12
+```
+
+TIFF 图像。
+
+#### `Ogg`（枚举值）
+
+```cpp
+Ogg = 13
+```
+
+Ogg 容器。
+
+#### `Rar`（枚举值）
+
+```cpp
+Rar = 14
+```
+
+RAR 归档。
+
+#### `Sqlite`（枚举值）
+
+```cpp
+Sqlite = 15
+```
+
+SQLite 3 数据库。
+
+#### `FileSignatureFast`（类型）
+
+```cpp
+class FileSignatureFast final {
+```
+
+文件魔数识别与元信息映射工具。
+
+#### `FileSignatureFast::FileSignatureFast`（方法）
+
+```cpp
+FileSignatureFast()
+```
+
+静态类，禁止实例化。
+
+#### `FileSignatureFast::Detect`（方法）
+
+```cpp
+static SignatureKind Detect(const UInt8* data, SizeType length) noexcept
+```
+
+根据文件头字节识别格式。
+
+- 参数 `data`：文件起始字节。
+- 参数 `length`：可用字节数。
+- 返回：识别出的类型；无法识别或空指针返回 Unknown。
+#### `FileSignatureFast::Extension`（方法）
+
+```cpp
+static const char* Extension(SignatureKind kind) noexcept
+```
+
+返回类型对应的规范小写扩展名（不带点）。
+
+- 参数 `kind`：文件类型。
+- 返回：扩展名；Unknown 返回空串。
+#### `FileSignatureFast::Name`（方法）
+
+```cpp
+static const char* Name(SignatureKind kind) noexcept
+```
+
+返回类型的展示名称。
+
+- 参数 `kind`：文件类型。
+- 返回：静态名称；Unknown 返回 "Unknown"。
 ## ASL/Formats/Fstab.h
 
 #### `FstabEntry`（类型）
@@ -13439,6 +13439,51 @@ static String Write(const KtxDocument& document)
 
 写出 KTX1 字节序列；非法纹理返回空串。
 
+## ASL/Formats/KvLine.h
+
+#### `KvLine`（类型）
+
+```cpp
+class KvLine final {
+```
+
+简单键值行工具。
+
+#### `KvLine::KvLine`（方法）
+
+```cpp
+KvLine()
+```
+
+静态类，禁止实例化。
+
+#### `KvLine::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, String& key, String& value, char separator = '=', bool trim = true)
+```
+
+解析一行键值文本。
+
+- 参数 `line`：输入行。
+- 参数 `key`：输出键（先清空）。
+- 参数 `value`：输出值（先清空）。
+- 参数 `separator`：键值分隔符。
+- 参数 `trim`：是否裁剪键值首尾空白。
+- 返回：非空且键非空返回 true；注释/空行返回 false。
+#### `KvLine::Format`（方法）
+
+```cpp
+static SizeType Format(StringView key, StringView value, String& output, char separator = '=')
+```
+
+格式化键值行。
+
+- 参数 `key`：键（非空且不含换行与分隔符）。
+- 参数 `value`：值（不含换行）。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `separator`：分隔符。
+- 返回：成功返回输出字节数；非法输入返回 0。
 ## ASL/Formats/LdapFilter.h
 
 #### `LdapFilterType`（类型）

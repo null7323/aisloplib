@@ -1347,7 +1347,6 @@
 // ---- 第 799-802 批：搜索 / UTF-8 / Base64 / LZF 快速路径（性能优化） ----
 #include "Text/BoyerMooreSearch.h"
 #include "Text/Utf8Scan.h"
-#include "Compression/LzfFast.h"
 
 // ---- 第 803-806 批：行号索引 / TextRank 加速 / HTTP 头扫描 / JSON 只读扫描 ----
 #include "Text/LineIndex.h"
@@ -1357,563 +1356,515 @@
 // ---- 第 807-810 批：GapBuffer 批量编辑 / 查询串扫描 / 词干缓存 / ASCII 折叠 ----
 #include "Collections/GapBufferBatch.h"
 #include "Net/HttpQueryScan.h"
-#include "Text/PorterStemmerFast.h"
-#include "Text/CaseFoldFast.h"
 
 // ---- 第 811 批：ASCII 空白裁剪查表 ----
-#include "Text/TrimFast.h"
 
 // ---- 第 812 批：连续数组内省排序快速路径 ----
-#include "Collections/SortFast.h"
 
 // ---- 第 813 批：ASCII 空白分词零拷贝游标 ----
-#include "Text/WhitespaceSplitFast.h"
 
 // ---- 第 814 批：JSON 字符串转义查表快速路径 ----
 
 // ---- 第 815 批：十进制/十六进制整数查表解析 ----
-#include "Text/NumberParseFast.h"
 
 // ---- 第 816 批：PackBits 行程编码快速路径 ----
-#include "Compression/PackBitsFast.h"
 
 // ---- 第 817 批：行尾归一化快速路径 ----
-#include "Text/LineEndingNormalizeFast.h"
 
 // ---- 第 818 批：有序数组二分与指数搜索快速路径 ----
-#include "Algorithms/BinarySearchFast.h"
 
 // ---- 第 819 批：RFC 4180 CSV 零拷贝扫描 ----
-#include "Data/CsvScanFast.h"
 
 // ---- 第 820 批：字对齐批量位运算快速路径 ----
-#include "Collections/BitBlitFast.h"
 
 // ---- 第 821 批：LEB128 varint 快速编解码 ----
-#include "Serialization/VarintFast.h"
 
 // ---- 第 822 批：ASCII 字符类别位图与批量扫描 ----
-#include "Text/CharClassFast.h"
 
 // ---- 第 823 批：任意字符集合裁剪快速路径 ----
-#include "Text/TrimSetFast.h"
 
 // ---- 第 824 批：多分隔符零拷贝分词游标 ----
-#include "Text/SplitAnyFast.h"
 
 // ---- 第 825 批：UTF-8 严格校验快速路径 ----
-#include "Text/Utf8ValidateFast.h"
 
 // ---- 第 826 批：UTF-16/UTF-8 纯 ASCII 快速转换 ----
-#include "Text/Utf16AsciiFast.h"
 
 // ---- 第 827 批：十六进制查表编解码 ----
 
 // ---- 第 828 批：贪心单词换行快速路径 ----
-#include "Text/WordWrapFast.h"
 
 // ---- 第 829 批：零拷贝行游标 ----
-#include "Text/LineScanFast.h"
 
 // ---- 第 830 批：HTML 转义快速路径 ----
-#include "Text/EscapeHtmlFast.h"
 
 // ---- 第 831 批：定宽整数字节写出快速路径 ----
-#include "Buffers/ByteWriterFast.h"
 
 // ---- 第 832 批：定宽整数顺序读取快速路径 ----
-#include "Buffers/ByteReaderFast.h"
 
 // ---- 第 833 批：2 的幂容量环形缓冲 ----
-#include "Collections/RingBufferFast.h"
 
 // ---- 第 834 批：连续数组二叉堆快速路径 ----
-#include "Collections/BinaryHeapFast.h"
 
 // ---- 第 835 批：位图置位/清零位检索快速路径 ----
-#include "Collections/BitSetIterFast.h"
 
 // ---- 第 836 批：线性竞技场分配器 ----
-#include "Memory/ArenaFast.h"
 
 // ---- 第 837 批：固定大小块池 ----
-#include "Memory/BlockPoolFast.h"
 
 // ---- 第 838 批：UInt64→UInt32 开放寻址哈希索引 ----
-#include "Collections/HashIndexFast.h"
 
 // ---- 第 839 批：前缀和快速路径 ----
-#include "Algorithms/PrefixSumFast.h"
 
 // ---- 第 840 批：定长滑动窗口统计 ----
-#include "Algorithms/SlidingWindowFast.h"
 
 // ---- 第 841 批：有序数组去重与集合运算 ----
-#include "Algorithms/SortedSetOpsFast.h"
 
 // ---- 第 842 批：三路划分与快速选择 ----
-#include "Algorithms/PartitionFast.h"
 
 // ---- 第 843 批：编辑距离与阈值带查询 ----
-#include "Algorithms/EditDistanceFast.h"
 
 // ---- 第 844 批：位并行 LCS 长度 ----
-#include "Algorithms/LcsFast.h"
 
 // ---- 第 845 批：字节直方图快速路径 ----
-#include "Algorithms/HistogramFast.h"
 
 // ---- 第 846 批：Top-K 堆筛选快速路径 ----
-#include "Algorithms/TopKFast.h"
 
 // ---- 第 847 批：LZSS 滑动窗口压缩 ----
-#include "Compression/LzssFast.h"
 
 // ---- 第 848 批：增量 ZigZag varint 序列 ----
-#include "Compression/DeltaVarintFast.h"
 
 // ---- 第 849 批：LSB 优先位流读写器 ----
-#include "Compression/BitStreamFast.h"
 
 // ---- 第 850 批：字节 Move-To-Front 变换 ----
-#include "Compression/MtfFast.h"
 
 // ---- 第 851 批：Adler-32 展开快速路径 ----
-#include "Compression/Adler32Fast.h"
 
 // ---- 第 852 批：CRC-32/CRC-32C 切片四字节表快速路径 ----
-#include "Cryptography/Crc32Fast.h"
 
 // ---- 第 853 批：CRC-64/XZ 切片八字节表快速路径 ----
-#include "Cryptography/Crc64Fast.h"
 
 // ---- 第 854 批：常数时间字节工具 ----
 
 // ---- 第 855 批：URL 百分号编解码快速路径 ----
-#include "Net/UrlCodecFast.h"
 
 // ---- 第 856 批：Cookie 请求头零拷贝解析 ----
-#include "Net/CookieParseFast.h"
 
 // ---- 第 857 批：IPv4 严格解析与格式化 ----
-#include "Net/Ipv4ParseFast.h"
 
 // ---- 第 858 批：RFC 4180 CSV 字段转义快速路径 ----
-#include "Data/CsvEscapeFast.h"
 
 // ---- 第 859 批：整数千分位分组快速路径 ----
-#include "Data/DecimalFormatFast.h"
 
 // ---- 第 860 批：代码标识符快速转换与净化 ----
-#include "CodeDom/CodeIdentifierFast.h"
 
 // ---- 第 861 批：缩进感知代码写出器 ----
-#include "CodeDom/IndentWriterFast.h"
 
 // ---- 第 862 批：预编译动态值路径 ----
-#include "Dynamic/DynamicPathFast.h"
 
 // ---- 第 863 批：JSON 数字严格解析与整数格式化 ----
-#include "Serialization/JsonNumberFast.h"
 
 // ---- 第 864 批：十六进制转储快速路径 ----
-#include "Serialization/HexDumpFast.h"
 
 // ---- 第 865 批：文本与数字填充快速路径 ----
-#include "Text/PaddingFast.h"
 
 // ---- 第 866 批：轻量词法扫描游标 ----
-#include "Text/TokenScanFast.h"
 
 // ---- 第 867 批：INI 配置快速扫描 ----
-#include "Configuration/IniScanFast.h"
 
 // ---- 第 868 批：奇数位素数筛 ----
-#include "Algorithms/SieveFast.h"
 
 // ---- 第 869 批：跨字位域提取与写入 ----
-#include "Collections/BitFieldFast.h"
 
 // ---- 第 870 批：数值列统计快速路径 ----
-#include "Data/TableColumnFast.h"
 
 // ---- 第 871 批：半开区间归并快速路径 ----
-#include "Collections/IntervalMergeFast.h"
 
 // ---- 第 872 批：Rice 编码快速路径 ----
-#include "Compression/GolombRiceFast.h"
 
 // ---- 第 873 批：ASCII 字节频率统计快速路径 ----
-#include "Text/CharFrequencyFast.h"
 
 // ---- 第 874 批：前后缀判定与公共首尾快速路径 ----
-#include "Text/AffixFast.h"
 
 // ---- 第 875 批：XML 转义与实体还原快速路径 ----
-#include "Text/XmlEscapeFast.h"
 
 // ---- 第 876 批：UTF-8 码位定位与按码位切片 ----
-#include "Text/Utf8PositionFast.h"
 
 // ---- 第 877 批：shell 通配符匹配快速路径 ----
-#include "Text/GlobMatchFast.h"
 
 // ---- 第 878 批：ASCII 大小写变换快速路径 ----
-#include "Text/AsciiTransformFast.h"
 
 // ---- 第 879 批：文本词行与出现次数度量 ----
-#include "Text/WordMetricsFast.h"
 
 // ---- 第 880 批：子串批量替换与删除快速路径 ----
-#include "Text/ReplaceAllFast.h"
 
 // ---- 第 881 批：Unicode BOM 识别与剥离 ----
-#include "Text/BomFast.h"
 
 // ---- 第 882 批：字符串视图连接快速路径 ----
-#include "Text/JoinFast.h"
 
 // ---- 第 883 批：字节模式查找与批量变换快速路径 ----
-#include "Buffers/BytePatternFast.h"
 
 // ---- 第 884 批：字节缓冲差异与重叠长度快速路径 ----
-#include "Buffers/BufferDiffFast.h"
 
 // ---- 第 885 批：字节序翻转快速路径 ----
-#include "Buffers/ByteSwapFast.h"
 
 // ---- 第 886 批：周期缓冲填充与最小周期计算 ----
-#include "Buffers/BufferRepeatFast.h"
 
 // ---- 第 887 批：定点位向量 Rank/Select 快速路径 ----
-#include "Collections/StaticBitVectorFast.h"
 
 // ---- 第 888 批：Fenwick 顺序统计快速路径 ----
-#include "Collections/OrderStatisticFast.h"
 
 // ---- 第 889 批：位向量区间操作与置位扫描 ----
-#include "Collections/BitSetScanFast.h"
 
 // ---- 第 890 批：有序数组二分定位与原地增删 ----
-#include "Collections/SortedArrayOpsFast.h"
 
 // ---- 第 891 批：固定容量有序样本中位数跟踪 ----
-#include "Collections/MedianTrackerFast.h"
 
 // ---- 第 892 批：游程编码与解码快速路径 ----
-#include "Compression/RunLengthFast.h"
 
 // ---- 第 893 批：单调与旋转序列定位快速路径 ----
-#include "Algorithms/MonotonicSearchFast.h"
 
 // ---- 第 894 批：最大最小连续子段和快速路径 ----
-#include "Algorithms/KadaneFast.h"
 
 // ---- 第 895 批：多数元素投票与确认快速路径 ----
-#include "Algorithms/MajorityFast.h"
 
 // ---- 第 896 批：变位词判定与滑动窗口计数 ----
-#include "Algorithms/AnagramFast.h"
 
 // ---- 第 897 批：数组原地旋转快速路径 ----
-#include "Algorithms/RotateFast.h"
 
 // ---- 第 898 批：有序数组双指针配对求和 ----
-#include "Algorithms/PairSumFast.h"
 
 // ---- 第 899 批：小整数键稳定计数排序 ----
-#include "Algorithms/CountingSortFast.h"
 
 // ---- 第 900 批：归并逆序对计数快速路径 ----
-#include "Algorithms/InversionCountFast.h"
 
 // ---- 第 901 批：矩阵转置旋转与翻转 ----
-#include "Algorithms/TransposeFast.h"
 
 // ---- 第 902 批：字典序排列推进快速路径 ----
-#include "Algorithms/NextPermutationFast.h"
 
 // ---- 第 903 批：ZigZag 映射与差分编码 ----
-#include "Compression/ZigZagFast.h"
 
 // ---- 第 904 批：定宽位打包与解包快速路径 ----
-#include "Compression/BitPackingWidthFast.h"
 
 // ---- 第 905 批：频率表归一化快速路径 ----
-#include "Compression/FrequencyNormalizeFast.h"
 
 // ---- 第 906 批：CRC-16/CCITT-FALSE 查表路径 ----
-#include "Cryptography/Crc16Fast.h"
 
 // ---- 第 907 批：CRC-8/SMBUS 查表路径 ----
-#include "Cryptography/Crc8Fast.h"
 
 // ---- 第 908 批：FNV-1a 32/64 位哈希快速路径 ----
-#include "Cryptography/FnvHashFast.h"
 
 // ---- 第 909 批：IPv6 文本解析与前缀比较 ----
-#include "Net/Ipv6TextFast.h"
 
 // ---- 第 910 批：查询串解析与百分号解码 ----
-#include "Net/QueryStringFast.h"
 
 // ---- 第 911 批：HTTP 状态码分类与解析 ----
-#include "Net/HttpStatusFast.h"
 
 // ---- 第 912 批：表格行索引稳定排序与排名 ----
-#include "Data/TableSortFast.h"
 
 // ---- 第 913 批：定点十进制解析格式化与缩放 ----
-#include "Data/ScaledDecimalFast.h"
 
 // ---- 第 914 批：布尔文本解析与格式化 ----
-#include "Data/BoolParseFast.h"
 
 // ---- 第 915 批：C/C++ 注释剥离与计数 ----
-#include "CodeDom/CommentStripFast.h"
 
 // ---- 第 916 批：源码行起始表与行列定位 ----
-#include "CodeDom/SourceLineTableFast.h"
 
 // ---- 第 917 批：严格 JSON 语法校验 ----
-#include "Serialization/JsonValidateFast.h"
 
 // ---- 第 918 批：JSON Pointer 转义与分段 ----
-#include "Serialization/JsonPointerFast.h"
 
 // ---- 第 919 批：LEB128 变长整数编解码 ----
-#include "Serialization/Leb128Fast.h"
 
 // ---- 第 920 批：环境变量占位符展开 ----
-#include "Configuration/EnvExpandFast.h"
 
 // ---- 第 921 批：魔数文件类型识别 ----
-#include "Formats/FileSignatureFast.h"
 
 // ---- 第 922 批：词法路径规范化与组成提取 ----
-#include "IO/PathNormalizeFast.h"
 
 // ---- 第 923 批：字节码宽度表遍历快速路径 ----
-#include "Scripting/BytecodeWalkFast.h"
 
 // ---- 第 924 批：固定容量调用栈帧 ----
-#include "Scripting/StackFrameFast.h"
 
 // ---- 第 925 批：虚拟机寄存器槽与脏位图 ----
-#include "Scripting/RegisterSlotFast.h"
 
 // ---- 第 926 批：前向跳转回填表快速路径 ----
-#include "Scripting/JumpPatchFast.h"
 
 // ---- 第 927 批：虚拟机操作数字压缩与流 ----
-#include "Scripting/ScriptOperandFast.h"
 
 // ---- 第 928 批：脚本名称字符串驻留 ----
-#include "Scripting/StringInternFast.h"
 
 // ---- 第 929 批：字节码栈深度静态校验 ----
-#include "Scripting/BytecodeVerifyFast.h"
 
 // ---- 第 930 批：事件循环就绪队列 ----
-#include "Scripting/ReadyQueueFast.h"
 
 // ---- 第 931 批：调试行号映射表 ----
-#include "Scripting/DebugLineMapFast.h"
 
 // ---- 第 932 批：指令起点偏移表 ----
-#include "Scripting/InstructionOffsetFast.h"
 
 // ---- 第 933 批：动态对象键表快速路径 ----
-#include "Dynamic/VariantKeyFast.h"
 
 // ---- 第 934 批：动态数值饱和转换与溢出检查 ----
-#include "Dynamic/NumericCoerceFast.h"
 
 // ---- 第 935 批：有序键值表交并差归并 ----
-#include "Dynamic/VariantMergeFast.h"
 
 // ---- 第 936 批：动态标量哈希混合 ----
-#include "Dynamic/VariantHashFast.h"
 
 // ---- 第 937 批：动态标量三路比较 ----
-#include "Dynamic/VariantCompareFast.h"
 
 // ---- 第 938 批：定长缓冲代码输出器 ----
-#include "CodeDom/EmitterBufferFast.h"
 
 // ---- 第 939 批：生成代码空白行整理 ----
-#include "CodeDom/BlankLineFast.h"
 
 // ---- 第 940 批：泛型类型名格式与元数解析 ----
-#include "CodeDom/TypeRefFormatFast.h"
 
 // ---- 第 941 批：点分命名空间词法工具 ----
-#include "CodeDom/CodeNamespaceFast.h"
 
 // ---- 第 942 批：多语言标识符转义 ----
-#include "CodeDom/EscapeIdentifierFast.h"
 
 // ---- 第 943 批：缩进作用域栈 ----
-#include "CodeDom/IndentStackFast.h"
 
 // ---- 第 944 批：代码片段精确预留拼接 ----
-#include "CodeDom/CodeBuilderFast.h"
 
 // ---- 第 945 批：编译器诊断格式化与解析 ----
-#include "CodeDom/DiagnosticFormatFast.h"
 
 // ---- 第 946 批：表达式括号平衡与深度 ----
-#include "CodeDom/ExpressionDepthFast.h"
 
 // ---- 第 947 批：增量生成文件指纹表 ----
-#include "CodeDom/GeneratedFileMapFast.h"
 
 // ---- 第 948 批：#region/#endregion 指令扫描 ----
-#include "CodeDom/CodeRegionFast.h"
 
 // ---- 第 949 批：Snowflake 风格 ID 打包与拆解 ----
-#include "Runtime/IdDecodeFast.h"
 
 // ---- 第 950 批：GUID 文本解析与格式化 ----
-#include "Runtime/GuidTextFast.h"
 
 // ---- 第 951 批：SPSC 无锁环形队列 ----
-#include "Runtime/LockFreeRingFast.h"
 
 // ---- 第 952 批：字节量可读格式互转 ----
-#include "IO/ByteSizeFormatFast.h"
 
 // ---- 第 953 批：路径树词法层级与祖先关系 ----
-#include "IO/PathTreeFast.h"
 
 // ---- 第 954 批：HTTP 头名大小写不敏感表 ----
-#include "Net/HeaderTableFast.h"
 
 // ---- 第 955 批：HTTP 状态行解析与生成 ----
-#include "Net/StatusLineFast.h"
 
 // ---- 第 956 批：HTTP chunked 分块帧编解码 ----
-#include "Net/ChunkedFrameFast.h"
 
 // ---- 第 957 批：URL 安全无填充 Base64 ----
-#include "Net/Base64UrlFast.h"
 
 // ---- 第 958 批：二维整数凸包快速路径 ----
-#include "Algorithms/ConvexHullFast.h"
 
 // ---- 第 959 批：k 路有序数组归并 ----
-#include "Algorithms/MergeKFast.h"
 
 // ---- 第 960 批：双调序列二分搜索 ----
-#include "Algorithms/BitonicSearchFast.h"
 
 // ---- 第 961 批：原地堆排序快速路径 ----
-#include "Algorithms/HeapSortFast.h"
 
 // ---- 第 962 批：整数矩阵乘法基础运算 ----
-#include "Algorithms/MatrixMultiplyFast.h"
 
 // ---- 第 963 批：两有序数组中位数与第 k 小 ----
-#include "Algorithms/MedianOfTwoSortedFast.h"
 
 // ---- 第 964 批：子序列判定计数与 LIS ----
-#include "Algorithms/SubsequenceFast.h"
 
 // ---- 第 965 批：整数键 LRU 索引 ----
-#include "Collections/LruIndexFast.h"
 
 // ---- 第 966 批：定时器截止时刻小顶堆 ----
-#include "Collections/DeadlineQueueFast.h"
 
 // ---- 第 967 批：行级 LCS 差异快速路径 ----
-#include "Text/LineDiffFast.h"
 
 // ---- 第 968 批：规范 Huffman 码表构建 ----
-#include "Compression/HuffmanTableFast.h"
 
 // ---- 第 969 批：长度前缀二进制记录 ----
-#include "Serialization/BinaryRecordFast.h"
 
 // ---- 第 970 批：滑动窗口吞吐统计 ----
-#include "Diagnostics/ThroughputStatsFast.h"
 
 // ---- 第 971 批：ANSI 转义序列剥离 ----
-#include "Text/AnsiStripFast.h"
 
 // ---- 第 972 批：分层配置有序合并 ----
-#include "Configuration/SettingMergeFast.h"
 
 // ---- 第 973 批：定长块空闲链表分配器 ----
-#include "Memory/FreeListFast.h"
 
 // ---- 第 974 批：Base36 大整数编码 ----
-#include "Text/Base36Fast.h"
 
 // ---- 第 975 批：host:port 文本解析与格式化 ----
-#include "Net/HostPortFast.h"
 
 // ---- 第 976 批：指数滑动平均计量器 ----
-#include "Diagnostics/EmaMeterFast.h"
 
 // ---- 第 977 批：端口范围列表校验与判定 ----
-#include "Net/PortRangeFast.h"
 
 // ---- 第 978 批：头文件保护宏生成与识别 ----
-#include "CodeDom/IncludeGuardFast.h"
 
 // ---- 第 979 批：UTF-8 安全截断与码点计数 ----
-#include "Text/Utf8TruncateFast.h"
 
 // ---- 第 980 批：电子表格单元格地址解析格式化 ----
-#include "Data/CellAddressFast.h"
 
 // ---- 第 981 批：最长连续游程统计 ----
-#include "Algorithms/LongestRunFast.h"
 
 // ---- 第 982 批：单调栈下一个更大/更小元素 ----
-#include "Algorithms/NextGreaterFast.h"
 
 // ---- 第 983 批：POSIX shell 参数引用 ----
-#include "Text/ShellQuoteFast.h"
 
 // ---- 第 984 批：KMP 前缀函数与匹配 ----
-#include "Algorithms/PrefixFunctionFast.h"
 
 // ---- 第 985 批：Z 函数与线性搜索 ----
-#include "Algorithms/ZFunctionFast.h"
 
 // ---- 第 986 批：文件名净化与保留名规避 ----
-#include "IO/FileNameSanitizeFast.h"
 
 // ---- 第 987 批：点分版本解析与比较 ----
-#include "Runtime/DottedVersionFast.h"
 
 // ---- 第 988 批：定宽字段解析与格式化 ----
-#include "Data/FixedWidthFast.h"
 
 // ---- 第 989 批：空白折叠与词数统计 ----
-#include "Text/SqueezeSpacesFast.h"
 
 // ---- 第 990 批：C/C++ 关键字识别 ----
-#include "CodeDom/KeywordFast.h"
 
 // ---- 第 991 批：媒体类型与参数解析 ----
-#include "Net/MediaTypeFast.h"
 
 // ---- 第 992 批：位反转与字节序列位反转 ----
-#include "Algorithms/BitReverseFast.h"
 
 // ---- 第 993 批：HTML 标签剥离 ----
-#include "Text/HtmlTagStripFast.h"
 
 // ---- 第 994 批：字符集名称规范化 ----
-#include "Text/CharsetNameFast.h"
 
 // ---- 第 995 批：HTTP Basic 认证头编解码 ----
-#include "Net/BasicAuthFast.h"
 
 // ---- 第 996 批：切片说明解析与归一化 ----
-#include "Data/SliceSpecFast.h"
 
 // ---- 第 997 批：URL 路径合并与点段消除 ----
-#include "Net/UrlPathJoinFast.h"
+
+// 合并后的模块汇总头
+#include "Algorithms/Algorithms.h"
+
+// 合并后的模块汇总头
+#include "CodeDom/CodeDom.h"
+
+// 合并后的模块汇总头
+#include "Configuration/Configuration.h"
+
+// 合并后的模块汇总头
+#include "Cryptography/Cryptography.h"
+
+// 合并后的模块汇总头
+#include "Dynamic/Dynamic.h"
+
+// 合并后的模块汇总头
+#include "Net/Net.h"
+
+// ---- 第 998 批：英文序数词格式化 ----
+#include "Text/OrdinalFormat.h"
+
+// ---- 第 999 批：十六进制颜色解析格式化 ----
+#include "Text/HexColor.h"
+
+// ---- 第 1000 批：成对引号括号剥离 ----
+#include "Text/TrimQuotes.h"
+
+// ---- 第 1001 批：句首大写转换 ----
+#include "Text/SentenceCase.h"
+
+// ---- 第 1002 批：词频统计与 Top-K ----
+#include "Text/WordFrequency.h"
+
+// ---- 第 1003 批：最大连续子数组乘积 ----
+#include "Algorithms/MaxProductSubarray.h"
+
+// ---- 第 1004 批：三数之和小干阈值计数 ----
+#include "Algorithms/ThreeSumCount.h"
+
+// ---- 第 1005 批：差分数组区间加 ----
+#include "Algorithms/DifferenceArray.h"
+
+// ---- 第 1006 批：子集和位图 DP ----
+#include "Algorithms/SubsetSumBits.h"
+
+// ---- 第 1007 批：模乘与模幂 ----
+#include "Algorithms/ModularExponent.h"
+
+// ---- 第 1008 批：HTTP 方法表 ----
+#include "Net/HttpMethodTable.h"
+
+// ---- 第 1009 批：主机名通配匹配 ----
+#include "Net/HostnameMatch.h"
+
+// ---- 第 1010 批：查询串构造器 ----
+#include "Net/QueryStringBuilder.h"
+
+// ---- 第 1011 批：ETag 解析格式化与比较 ----
+#include "Net/HttpETag.h"
+
+// ---- 第 1012 批：Accept-Language 协商 ----
+#include "Net/HttpLanguage.h"
+
+// ---- 第 1013 批：Base62 大整数编码 ----
+#include "Serialization/Base62.h"
+
+// ---- 第 1014 批：JSON 字符串反转义 ----
+#include "Serialization/JsonUnescape.h"
+
+// ---- 第 1015 批：Base64 折行编解码 ----
+#include "Serialization/Base64LineWrap.h"
+
+// ---- 第 1016 批：位标志名称编解码 ----
+#include "Serialization/BitFlagText.h"
+
+// ---- 第 1017 批：百分位与中位数统计 ----
+#include "Data/RankStats.h"
+
+// ---- 第 1018 批：文本脱敏掩码 ----
+#include "Data/MaskText.h"
+
+// ---- 第 1019 批：分页窗口计算 ----
+#include "Data/RowWindow.h"
+
+// ---- 第 1020 批：整数列统计摘要 ----
+#include "Data/ColumnStats.h"
+
+// ---- 第 1021 批：定容整数索引池 ----
+#include "Collections/FreeIndexPool.h"
+
+// ---- 第 1022 批：环形滑动均值 ----
+#include "Collections/RingAverage.h"
+
+// ---- 第 1023 批：有序整数集合 ----
+#include "Collections/SmallOrderedSet.h"
+
+// ---- 第 1024 批：平方根分块区间和 ----
+#include "Collections/BlockRangeSum.h"
+
+// ---- 第 1025 批：分块行累加器 ----
+#include "IO/LineAccumulator.h"
+
+// ---- 第 1026 批：路径公共根提取 ----
+#include "IO/PathCommonRoot.h"
+
+// ---- 第 1027 批：行尾风格检测 ----
+#include "IO/LineEndingStyle.h"
+
+// ---- 第 1028 批：时长可读格式化 ----
+#include "Runtime/TimeSpanText.h"
+
+// ---- 第 1029 批：指数退避延迟 ----
+#include "Runtime/Backoff.h"
+
+// ---- 第 1030 批：日志级别解析与判断 ----
+#include "Diagnostics/LogSeverity.h"
+
+// ---- 第 1031 批：状态计数汇总 ----
+#include "Diagnostics/StatusSummary.h"
+
+// ---- 第 1032 批：Crockford Base32 ----
+#include "Cryptography/Base32Crockford.h"
+
+// ---- 第 1033 批：SDBM 哈希 ----
+#include "Cryptography/SdbmHash.h"
+
+// ---- 第 1034 批：文档注释折行 ----
+#include "CodeDom/DocCommentWrap.h"
+
+// ---- 第 1035 批：字符串字面量转义 ----
+#include "CodeDom/StringLiteral.h"
+
+// ---- 第 1036 批：调试断点行集合 ----
+#include "Scripting/BreakpointSet.h"
+
+// ---- 第 1037 批：键值行解析与格式化 ----
+#include "Formats/KvLine.h"

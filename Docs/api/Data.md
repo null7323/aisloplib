@@ -4,151 +4,107 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 19 |
-| 类型 / 别名 | 89 |
-| 方法 / 函数 | 639 |
-| 字段 | 65 |
+| 头文件 | 13 |
+| 类型 / 别名 | 94 |
+| 方法 / 函数 | 649 |
+| 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 871 |
-| 已文档化 | 871 |
+| 符号总数 | 891 |
+| 已文档化 | 891 |
 
 ## 头文件
 
-- `ASL/Data/BoolParseFast.h`
-- `ASL/Data/CellAddressFast.h`
+- `ASL/Data/ColumnStats.h`
 - `ASL/Data/ContentDefinedChunking.h`
-- `ASL/Data/CsvEscapeFast.h`
-- `ASL/Data/CsvScanFast.h`
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
-- `ASL/Data/DecimalFormatFast.h`
-- `ASL/Data/FixedWidthFast.h`
+- `ASL/Data/MaskText.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
-- `ASL/Data/ScaledDecimalFast.h`
-- `ASL/Data/SliceSpecFast.h`
+- `ASL/Data/RankStats.h`
+- `ASL/Data/RowWindow.h`
 - `ASL/Data/SqlParser.h`
 - `ASL/Data/SqlTypes.h`
-- `ASL/Data/TableColumnFast.h`
-- `ASL/Data/TableSortFast.h`
 - `ASL/Data/Common/DbCommon.h`
 
-## ASL/Data/BoolParseFast.h
+## ASL/Data/ColumnStats.h
 
-#### `BoolParseFast`（类型）
+#### `ColumnStatsSummary`（类型）
 
 ```cpp
-class BoolParseFast final {
+struct ColumnStatsSummary {
 ```
 
-布尔文本解析与格式化工具。
+整数列统计摘要。
 
-#### `BoolParseFast::BoolParseFast`（方法）
+#### `ColumnStatsSummary::Count`（字段）
 
 ```cpp
-BoolParseFast()
+SizeType Count
 ```
 
-静态类，禁止实例化。
+有效样本数。
 
-#### `BoolParseFast::TryParse`（方法）
+#### `ColumnStatsSummary::Min`（字段）
 
 ```cpp
-static bool TryParse(StringView text, bool& value) noexcept
+Int64 Min
 ```
 
-解析常见真假词（ASCII 忽略大小写）。
+最小值。
 
-- 参数 `text`：输入文本，不含首尾空白。
-- 参数 `value`：成功时写入解析结果；失败保持不变。
-- 返回：识别成功返回 true；未知文本返回 false。
-#### `BoolParseFast::ParseOrDefault`（方法）
+#### `ColumnStatsSummary::Max`（字段）
 
 ```cpp
-static bool ParseOrDefault(StringView text, bool defaultValue) noexcept
+Int64 Max
 ```
 
-解析布尔文本，无法识别时返回默认值。
+最大值。
 
-- 参数 `text`：输入文本。
-- 参数 `defaultValue`：无法识别时返回的值。
-- 返回：识别出的布尔值或默认值。
-#### `BoolParseFast::Format`（方法）
+#### `ColumnStatsSummary::Sum`（字段）
 
 ```cpp
-static SizeType Format(bool value, String& output)
+Int64 Sum
 ```
 
-把布尔值格式化为 "true" 或 "false"。
+总和。
 
-- 参数 `value`：布尔值。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：输出字节数。
-#### `BoolParseFast::FormatYesNo`（方法）
+#### `ColumnStatsSummary::Mean`（字段）
 
 ```cpp
-static SizeType FormatYesNo(bool value, String& output)
+Float64 Mean = 0.0
 ```
 
-把布尔值格式化为 "yes" 或 "no"。
+算术平均。
 
-- 参数 `value`：布尔值。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：输出字节数。
-## ASL/Data/CellAddressFast.h
-
-#### `CellAddressFast`（类型）
+#### `ColumnStats`（类型）
 
 ```cpp
-class CellAddressFast final {
+class ColumnStats final {
 ```
 
-电子表格单元格地址解析与格式化（行列均从 1 开始）。
+整数列统计计算工具。
 
-#### `CellAddressFast::CellAddressFast`（方法）
+#### `ColumnStats::ColumnStats`（方法）
 
 ```cpp
-CellAddressFast()
+ColumnStats()
 ```
 
 静态类，禁止实例化。
 
-#### `CellAddressFast::Parse`（方法）
+#### `ColumnStats::Compute`（方法）
 
 ```cpp
-static bool Parse(StringView text, UInt32& row, UInt32& column) noexcept
+static ColumnStatsSummary Compute(const Int64* data, SizeType count) noexcept
 ```
 
-解析 A1 风格地址（允许 $ 绝对引用标记）。
+计算整数列统计摘要。
 
-- 参数 `text`：地址文本，如 "A1"、"$AB$12"。
-- 参数 `row`：输出行号（1 起）。
-- 参数 `column`：输出列号（1 起，A=1）。
-- 返回：格式合法返回 true；失败时输出为 0。
-#### `CellAddressFast::Format`（方法）
-
-```cpp
-static bool Format(UInt32 row, UInt32 column, String& output, bool absolute = false)
-```
-
-格式化行列号为 A1 风格地址。
-
-- 参数 `row`：行号（1 起）。
-- 参数 `column`：列号（1 起）。
-- 参数 `output`：输出字符串（先清空）。
-- 参数 `absolute`：是否给行列都加 $ 绝对引用标记。
-- 返回：参数合法返回 true。
-#### `CellAddressFast::ColumnName`（方法）
-
-```cpp
-static String ColumnName(UInt32 column)
-```
-
-把列号转换为列名（1 -> A，26 -> Z，27 -> AA）。
-
-- 参数 `column`：列号（1 起）。
-- 返回：列名；0 返回空串。
+- 参数 `data`：整数数组。
+- 参数 `count`：元素个数。
+- 返回：统计摘要；空输入各字段为 0。
 ## ASL/Data/ContentDefinedChunking.h
 
 #### `ContentDefinedChunk`（类型）
@@ -262,8 +218,119 @@ void Chunk(const UInt8* data, SizeType size, std::vector<ContentDefinedChunk>& c
 - 参数 `data`：输入字节；空指针视为空输入。
 - 参数 `size`：字节数。
 - 参数 `chunks`：输出块列表（覆盖旧内容）。
-## ASL/Data/CsvEscapeFast.h
+## ASL/Data/Data.h
 
+#### `BoolParseFast`（类型）
+
+```cpp
+class BoolParseFast final {
+```
+
+布尔文本解析与格式化工具。
+
+#### `BoolParseFast::BoolParseFast`（方法）
+
+```cpp
+BoolParseFast()
+```
+
+静态类，禁止实例化。
+
+#### `BoolParseFast::TryParse`（方法）
+
+```cpp
+static bool TryParse(StringView text, bool& value) noexcept
+```
+
+解析常见真假词（ASCII 忽略大小写）。
+
+- 参数 `text`：输入文本，不含首尾空白。
+- 参数 `value`：成功时写入解析结果；失败保持不变。
+- 返回：识别成功返回 true；未知文本返回 false。
+#### `BoolParseFast::ParseOrDefault`（方法）
+
+```cpp
+static bool ParseOrDefault(StringView text, bool defaultValue) noexcept
+```
+
+解析布尔文本，无法识别时返回默认值。
+
+- 参数 `text`：输入文本。
+- 参数 `defaultValue`：无法识别时返回的值。
+- 返回：识别出的布尔值或默认值。
+#### `BoolParseFast::Format`（方法）
+
+```cpp
+static SizeType Format(bool value, String& output)
+```
+
+把布尔值格式化为 "true" 或 "false"。
+
+- 参数 `value`：布尔值。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `BoolParseFast::FormatYesNo`（方法）
+
+```cpp
+static SizeType FormatYesNo(bool value, String& output)
+```
+
+把布尔值格式化为 "yes" 或 "no"。
+
+- 参数 `value`：布尔值。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `CellAddressFast`（类型）
+
+```cpp
+class CellAddressFast final {
+```
+
+电子表格单元格地址解析与格式化（行列均从 1 开始）。
+
+#### `CellAddressFast::CellAddressFast`（方法）
+
+```cpp
+CellAddressFast()
+```
+
+静态类，禁止实例化。
+
+#### `CellAddressFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt32& row, UInt32& column) noexcept
+```
+
+解析 A1 风格地址（允许 $ 绝对引用标记）。
+
+- 参数 `text`：地址文本，如 "A1"、"$AB$12"。
+- 参数 `row`：输出行号（1 起）。
+- 参数 `column`：输出列号（1 起，A=1）。
+- 返回：格式合法返回 true；失败时输出为 0。
+#### `CellAddressFast::Format`（方法）
+
+```cpp
+static bool Format(UInt32 row, UInt32 column, String& output, bool absolute = false)
+```
+
+格式化行列号为 A1 风格地址。
+
+- 参数 `row`：行号（1 起）。
+- 参数 `column`：列号（1 起）。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `absolute`：是否给行列都加 $ 绝对引用标记。
+- 返回：参数合法返回 true。
+#### `CellAddressFast::ColumnName`（方法）
+
+```cpp
+static String ColumnName(UInt32 column)
+```
+
+把列号转换为列名（1 -> A，26 -> Z，27 -> AA）。
+
+- 参数 `column`：列号（1 起）。
+- 返回：列名；0 返回空串。
 #### `CsvEscapeFast`（类型）
 
 ```cpp
@@ -330,8 +397,6 @@ static String Escape(StringView field, char delimiter = ',', char quote = '"')
 - 参数 `delimiter`：分隔符。
 - 参数 `quote`：引号字符。
 - 返回：转义结果。
-## ASL/Data/CsvScanFast.h
-
 #### `CsvScanFast`（类型）
 
 ```cpp
@@ -419,6 +484,421 @@ static bool ReadAll(StringView text, Collections::List<Collections::List<StringV
 - 参数 `rows`：输出行列表；失败时保持原状。
 - 参数 `error`：可选错误输出。
 - 返回：全部解析成功返回 true。
+#### `DecimalFormatFast`（类型）
+
+```cpp
+class DecimalFormatFast final {
+```
+
+整数千分位分组格式化工具。
+
+#### `DecimalFormatFast::DecimalFormatFast`（方法）
+
+```cpp
+DecimalFormatFast()
+```
+
+静态类，禁止实例化。
+
+#### `DecimalFormatFast::AppendUnsigned`（方法）
+
+```cpp
+static void AppendUnsigned(UInt64 value, char separator, String& output)
+```
+
+把无符号整数分组追加到目标字符串。
+
+- 参数 `value`：非负整数。
+- 参数 `separator`：千分位分隔符；0 表示不插入分隔符。
+- 参数 `output`：追加目标。
+#### `DecimalFormatFast::AppendSigned`（方法）
+
+```cpp
+static void AppendSigned(Int64 value, char separator, String& output)
+```
+
+把有符号整数分组追加到目标字符串。
+
+- 参数 `value`：有符号整数。
+- 参数 `separator`：千分位分隔符；0 表示不插入分隔符。
+- 参数 `output`：追加目标。
+#### `DecimalFormatFast::FormatUnsigned`（方法）
+
+```cpp
+static String FormatUnsigned(UInt64 value, char separator = ',')
+```
+
+格式化无符号整数为分组字符串。
+
+- 参数 `value`：非负整数。
+- 参数 `separator`：千分位分隔符。
+- 返回：分组后的十进制文本。
+#### `DecimalFormatFast::Format`（方法）
+
+```cpp
+static String Format(Int64 value, char separator = ',')
+```
+
+格式化有符号整数为分组字符串。
+
+- 参数 `value`：有符号整数。
+- 参数 `separator`：千分位分隔符。
+- 返回：分组后的十进制文本。
+#### `FixedWidthFast`（类型）
+
+```cpp
+class FixedWidthFast final {
+```
+
+定宽文本记录的字段切分与格式化。
+
+#### `FixedWidthFast::FixedWidthFast`（方法）
+
+```cpp
+FixedWidthFast()
+```
+
+静态类，禁止实例化。
+
+#### `FixedWidthFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, const SizeType* widths, SizeType fieldCount, Collections::List<StringView>& fields, bool trim = true)
+```
+
+按列宽切分一行定宽文本。
+
+- 参数 `line`：输入行。
+- 参数 `widths`：各字段列宽数组。
+- 参数 `fieldCount`：字段数量。
+- 参数 `fields`：输出视图列表（指向 line，先清空）。
+- 参数 `trim`：是否裁剪字段首尾空格与制表符。
+- 返回：参数合法返回 true；行短于列宽时缺失字段为空视图。
+#### `FixedWidthFast::Format`（方法）
+
+```cpp
+static SizeType Format(const StringView* fields, const SizeType* widths, SizeType count, String& output, char pad = ' ')
+```
+
+按列宽格式化字段数组，不足补 pad，超出截断。
+
+- 参数 `fields`：字段视图数组。
+- 参数 `widths`：各字段列宽。
+- 参数 `count`：字段数量。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `pad`：填充字符，默认空格。
+- 返回：输出字节数；参数非法返回 0。
+#### `ScaledDecimalFast`（类型）
+
+```cpp
+class ScaledDecimalFast final {
+```
+
+Int64 定点十进制解析、格式化与比例缩放工具。
+
+#### `ScaledDecimalFast::ScaledDecimalFast`（方法）
+
+```cpp
+ScaledDecimalFast()
+```
+
+静态类，禁止实例化。
+
+#### `ScaledDecimalFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt32 scale, Int64& output) noexcept
+```
+
+把十进制文本解析为放大 10^scale 的定点整数。
+
+- 参数 `text`：可带正负号与小数点的十进制文本，不接受空白。
+- 参数 `scale`：小数位数，范围 0..9。
+- 参数 `output`：成功时写入定点值；失败保持不变。
+- 返回：解析成功返回 true；格式非法、小数位过多或溢出返回 false。
+#### `ScaledDecimalFast::Format`（方法）
+
+```cpp
+static bool Format(Int64 value, UInt32 scale, String& output)
+```
+
+把定点整数格式化为带指定小数位的十进制文本。
+
+- 参数 `value`：定点整数。
+- 参数 `scale`：小数位数，范围 0..9。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：成功返回 true；scale 超范围返回 false 且不修改输出。
+#### `ScaledDecimalFast::Rescale`（方法）
+
+```cpp
+static bool Rescale(Int64 value, UInt32 fromScale, UInt32 toScale, Int64& output) noexcept
+```
+
+把定点值从一种小数位缩放到另一种小数位。
+
+- 参数 `value`：原始定点值。
+- 参数 `fromScale`：原始小数位数，范围 0..9。
+- 参数 `toScale`：目标小数位数，范围 0..9。
+- 参数 `output`：成功时写入缩放结果；失败保持不变。
+- 返回：成功返回 true；小数位非法或放大溢出返回 false。
+#### `SliceSpec`（类型）
+
+```cpp
+struct SliceSpec {
+```
+
+切片说明（step 仅支持正数）。
+
+#### `SliceSpec::HasStart`（字段）
+
+```cpp
+bool HasStart = false
+```
+
+是否显式给出起点。
+
+#### `SliceSpec::HasStop`（字段）
+
+```cpp
+bool HasStop = false
+```
+
+是否显式给出终点。
+
+#### `SliceSpec::HasStep`（字段）
+
+```cpp
+bool HasStep = false
+```
+
+是否显式给出步长。
+
+#### `SliceSpec::Start`（字段）
+
+```cpp
+Int64 Start
+```
+
+起点原始值（负数从末尾计）。
+
+#### `SliceSpec::Stop`（字段）
+
+```cpp
+Int64 Stop
+```
+
+终点原始值（负数从末尾计）。
+
+#### `SliceSpec::Step`（字段）
+
+```cpp
+Int64 Step = 1
+```
+
+步长（正数，默认 1）。
+
+#### `SliceSpecFast`（类型）
+
+```cpp
+class SliceSpecFast final {
+```
+
+切片表达式解析与区间计算。
+
+#### `SliceSpecFast::SliceSpecFast`（方法）
+
+```cpp
+SliceSpecFast()
+```
+
+静态类，禁止实例化。
+
+#### `SliceSpecFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SliceSpec& spec)
+```
+
+解析 start:stop[:step] 形式的切片说明。
+
+- 参数 `text`：切片文本，如 "1:5"、":3"、"::2"、"-3:"。
+- 参数 `spec`：输出切片说明（失败时重置为默认）。
+- 返回：格式合法且步长为正返回 true。
+#### `SliceSpecFast::Resolve`（方法）
+
+```cpp
+static void Resolve(const SliceSpec& spec, SizeType length, SizeType& begin, SizeType& end, SizeType& step, SizeType& count) noexcept
+```
+
+把切片说明归一化为 [begin, end) 区间、步长与元素个数。
+
+- 参数 `spec`：切片说明。
+- 参数 `length`：序列长度。
+- 参数 `begin`：输出起始下标（0..length）。
+- 参数 `end`：输出结束下标（0..length）。
+- 参数 `step`：输出步长。
+- 参数 `count`：输出选中元素个数。
+#### `TableColumnFast`（类型）
+
+```cpp
+class TableColumnFast final {
+```
+
+数值列统计计算器。
+
+#### `TableColumnFast::Stats`（类型）
+
+```cpp
+struct Stats {
+```
+
+整列描述统计结果。
+
+#### `TableColumnFast::Stats::Count`（字段）
+
+```cpp
+SizeType Count
+```
+
+样本元素个数。
+
+#### `TableColumnFast::Stats::Min`（字段）
+
+```cpp
+Int64 Min
+```
+
+最小值（空列为 0）。
+
+#### `TableColumnFast::Stats::Max`（字段）
+
+```cpp
+Int64 Max
+```
+
+最大值（空列为 0）。
+
+#### `TableColumnFast::Stats::Sum`（字段）
+
+```cpp
+Int64 Sum
+```
+
+元素总和（模 2^64 环绕语义，Int64 精确累加可能溢出）。
+
+#### `TableColumnFast::Stats::Mean`（字段）
+
+```cpp
+double Mean = 0.0
+```
+
+算术均值（空列为 0）。
+
+#### `TableColumnFast::Stats::Variance`（字段）
+
+```cpp
+double Variance = 0.0
+```
+
+总体方差（除以 Count；空列/单元素为 0）。
+
+#### `TableColumnFast::TableColumnFast`（方法）
+
+```cpp
+TableColumnFast()
+```
+
+静态类，禁止实例化。
+
+#### `TableColumnFast::Analyze`（方法）
+
+```cpp
+static void Analyze(const Int64* data, SizeType count, Stats& output)
+```
+
+计算列的基础统计信息。
+
+- 参数 `data`：Int64 数据数组（count 为 0 时可为空）。
+- 参数 `count`：元素个数。
+- 参数 `output`：统计结果（覆盖写入）。
+#### `TableColumnFast::Sum`（方法）
+
+```cpp
+static Int64 Sum(const Int64* data, SizeType count) noexcept
+```
+
+计算数组元素总和。
+
+- 参数 `data`：数据数组。
+- 参数 `count`：元素个数。
+- 返回：总和；空数组返回 0。
+#### `TableColumnFast::Mean`（方法）
+
+```cpp
+static double Mean(const Int64* data, SizeType count) noexcept
+```
+
+计算数组算术均值。
+
+- 参数 `data`：数据数组。
+- 参数 `count`：元素个数。
+- 返回：均值；空数组返回 0。
+#### `TableSortFast`（类型）
+
+```cpp
+class TableSortFast final {
+```
+
+单列值的行索引排序与稠密排名工具。
+
+#### `TableSortFast::TableSortFast`（方法）
+
+```cpp
+TableSortFast()
+```
+
+静态类，禁止实例化。
+
+#### `TableSortFast::SortByInt64`（方法）
+
+```cpp
+static bool SortByInt64(const Int64* values, SizeType rowCount, SizeType* order, SizeType* scratch) noexcept
+```
+
+按 Int64 列值升序稳定排序行索引。
+
+- 参数 `values`：列值数组。
+- 参数 `rowCount`：行数。
+- 参数 `order`：输出行索引数组，长度 rowCount。
+- 参数 `scratch`：归并工作区，长度 rowCount。
+- 返回：成功返回 true；行数大于 0 且空指针返回 false。
+#### `TableSortFast::SortByString`（方法）
+
+```cpp
+static bool SortByString(const StringView* values, SizeType rowCount, SizeType* order, SizeType* scratch) noexcept
+```
+
+按字符串视图列值字典序升序稳定排序行索引。
+
+- 参数 `values`：列值视图数组。
+- 参数 `rowCount`：行数。
+- 参数 `order`：输出行索引数组，长度 rowCount。
+- 参数 `scratch`：归并工作区，长度 rowCount。
+- 返回：成功返回 true；行数大于 0 且空指针返回 false。
+#### `TableSortFast::RankInt64`（方法）
+
+```cpp
+static SizeType RankInt64(const Int64* values, SizeType rowCount, SizeType* order, SizeType* scratch, UInt32* ranks) noexcept
+```
+
+按 Int64 列值计算每行的 0 基稠密排名。
+
+- 参数 `values`：列值数组。
+- 参数 `rowCount`：行数。
+- 参数 `order`：排序输出索引数组，长度 rowCount。
+- 参数 `scratch`：归并工作区，长度 rowCount。
+- 参数 `ranks`：输出排名数组，长度 rowCount。
+- 返回：不同值组数；参数非法返回 0。
 ## ASL/Data/DataTable.h
 
 #### `DataTable`（字段）
@@ -4168,114 +4648,38 @@ bool operator>=(const DataValue& other) const
 
 - 参数 `other`：输入参数 `other`。
 - 返回：操作结果。
-## ASL/Data/DecimalFormatFast.h
+## ASL/Data/MaskText.h
 
-#### `DecimalFormatFast`（类型）
+#### `MaskText`（类型）
 
 ```cpp
-class DecimalFormatFast final {
+class MaskText final {
 ```
 
-整数千分位分组格式化工具。
+文本掩码工具。
 
-#### `DecimalFormatFast::DecimalFormatFast`（方法）
-
-```cpp
-DecimalFormatFast()
-```
-
-静态类，禁止实例化。
-
-#### `DecimalFormatFast::AppendUnsigned`（方法）
+#### `MaskText::MaskText`（方法）
 
 ```cpp
-static void AppendUnsigned(UInt64 value, char separator, String& output)
-```
-
-把无符号整数分组追加到目标字符串。
-
-- 参数 `value`：非负整数。
-- 参数 `separator`：千分位分隔符；0 表示不插入分隔符。
-- 参数 `output`：追加目标。
-#### `DecimalFormatFast::AppendSigned`（方法）
-
-```cpp
-static void AppendSigned(Int64 value, char separator, String& output)
-```
-
-把有符号整数分组追加到目标字符串。
-
-- 参数 `value`：有符号整数。
-- 参数 `separator`：千分位分隔符；0 表示不插入分隔符。
-- 参数 `output`：追加目标。
-#### `DecimalFormatFast::FormatUnsigned`（方法）
-
-```cpp
-static String FormatUnsigned(UInt64 value, char separator = ',')
-```
-
-格式化无符号整数为分组字符串。
-
-- 参数 `value`：非负整数。
-- 参数 `separator`：千分位分隔符。
-- 返回：分组后的十进制文本。
-#### `DecimalFormatFast::Format`（方法）
-
-```cpp
-static String Format(Int64 value, char separator = ',')
-```
-
-格式化有符号整数为分组字符串。
-
-- 参数 `value`：有符号整数。
-- 参数 `separator`：千分位分隔符。
-- 返回：分组后的十进制文本。
-## ASL/Data/FixedWidthFast.h
-
-#### `FixedWidthFast`（类型）
-
-```cpp
-class FixedWidthFast final {
-```
-
-定宽文本记录的字段切分与格式化。
-
-#### `FixedWidthFast::FixedWidthFast`（方法）
-
-```cpp
-FixedWidthFast()
+MaskText()
 ```
 
 静态类，禁止实例化。
 
-#### `FixedWidthFast::Parse`（方法）
+#### `MaskText::Mask`（方法）
 
 ```cpp
-static bool Parse(StringView line, const SizeType* widths, SizeType fieldCount, Collections::List<StringView>& fields, bool trim = true)
+static SizeType Mask(StringView input, SizeType keepStart, SizeType keepEnd, char mask, String& output)
 ```
 
-按列宽切分一行定宽文本。
+保留首尾字符，中间替换为掩码。
 
-- 参数 `line`：输入行。
-- 参数 `widths`：各字段列宽数组。
-- 参数 `fieldCount`：字段数量。
-- 参数 `fields`：输出视图列表（指向 line，先清空）。
-- 参数 `trim`：是否裁剪字段首尾空格与制表符。
-- 返回：参数合法返回 true；行短于列宽时缺失字段为空视图。
-#### `FixedWidthFast::Format`（方法）
-
-```cpp
-static SizeType Format(const StringView* fields, const SizeType* widths, SizeType count, String& output, char pad = ' ')
-```
-
-按列宽格式化字段数组，不足补 pad，超出截断。
-
-- 参数 `fields`：字段视图数组。
-- 参数 `widths`：各字段列宽。
-- 参数 `count`：字段数量。
+- 参数 `input`：原文。
+- 参数 `keepStart`：保留开头字符数。
+- 参数 `keepEnd`：保留结尾字符数。
+- 参数 `mask`：掩码字符。
 - 参数 `output`：输出字符串（先清空）。
-- 参数 `pad`：填充字符，默认空格。
-- 返回：输出字节数；参数非法返回 0。
+- 返回：输出长度（与输入等长）。
 ## ASL/Data/PropertyGraph.h
 
 #### `PropertyGraph`（类型）
@@ -4974,160 +5378,91 @@ static bool IsSafeIdentifier(const String& identifier) noexcept
 - 参数 `identifier`：待校验的列名 / 表名。
 - 返回：非空且全部字符都属于 ASCII 字母、数字、下划线时返回 true。
 - 说明：用于挡住 `a-b`、`a;drop`、`a b`、`a)` 这类会把语句改写出别的结构（或直接语法错误）的输入。 它只做白名单字符检查：通过检查不代表对象存在，也不处理非 ASCII 标识符（中文列名会被拒绝， 那种情况应改用 `SqlDialectInfo::QuoteIdentifier` 定界后再拼）。
-## ASL/Data/ScaledDecimalFast.h
+## ASL/Data/RankStats.h
 
-#### `ScaledDecimalFast`（类型）
+#### `RankStats`（类型）
 
 ```cpp
-class ScaledDecimalFast final {
+class RankStats final {
 ```
 
-Int64 定点十进制解析、格式化与比例缩放工具。
+基于排序的百分位与中位数统计。
 
-#### `ScaledDecimalFast::ScaledDecimalFast`（方法）
-
-```cpp
-ScaledDecimalFast()
-```
-
-静态类，禁止实例化。
-
-#### `ScaledDecimalFast::Parse`（方法）
+#### `RankStats::RankStats`（方法）
 
 ```cpp
-static bool Parse(StringView text, UInt32 scale, Int64& output) noexcept
-```
-
-把十进制文本解析为放大 10^scale 的定点整数。
-
-- 参数 `text`：可带正负号与小数点的十进制文本，不接受空白。
-- 参数 `scale`：小数位数，范围 0..9。
-- 参数 `output`：成功时写入定点值；失败保持不变。
-- 返回：解析成功返回 true；格式非法、小数位过多或溢出返回 false。
-#### `ScaledDecimalFast::Format`（方法）
-
-```cpp
-static bool Format(Int64 value, UInt32 scale, String& output)
-```
-
-把定点整数格式化为带指定小数位的十进制文本。
-
-- 参数 `value`：定点整数。
-- 参数 `scale`：小数位数，范围 0..9。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：成功返回 true；scale 超范围返回 false 且不修改输出。
-#### `ScaledDecimalFast::Rescale`（方法）
-
-```cpp
-static bool Rescale(Int64 value, UInt32 fromScale, UInt32 toScale, Int64& output) noexcept
-```
-
-把定点值从一种小数位缩放到另一种小数位。
-
-- 参数 `value`：原始定点值。
-- 参数 `fromScale`：原始小数位数，范围 0..9。
-- 参数 `toScale`：目标小数位数，范围 0..9。
-- 参数 `output`：成功时写入缩放结果；失败保持不变。
-- 返回：成功返回 true；小数位非法或放大溢出返回 false。
-## ASL/Data/SliceSpecFast.h
-
-#### `SliceSpec`（类型）
-
-```cpp
-struct SliceSpec {
-```
-
-切片说明（step 仅支持正数）。
-
-#### `SliceSpec::HasStart`（字段）
-
-```cpp
-bool HasStart = false
-```
-
-是否显式给出起点。
-
-#### `SliceSpec::HasStop`（字段）
-
-```cpp
-bool HasStop = false
-```
-
-是否显式给出终点。
-
-#### `SliceSpec::HasStep`（字段）
-
-```cpp
-bool HasStep = false
-```
-
-是否显式给出步长。
-
-#### `SliceSpec::Start`（字段）
-
-```cpp
-Int64 Start
-```
-
-起点原始值（负数从末尾计）。
-
-#### `SliceSpec::Stop`（字段）
-
-```cpp
-Int64 Stop
-```
-
-终点原始值（负数从末尾计）。
-
-#### `SliceSpec::Step`（字段）
-
-```cpp
-Int64 Step = 1
-```
-
-步长（正数，默认 1）。
-
-#### `SliceSpecFast`（类型）
-
-```cpp
-class SliceSpecFast final {
-```
-
-切片表达式解析与区间计算。
-
-#### `SliceSpecFast::SliceSpecFast`（方法）
-
-```cpp
-SliceSpecFast()
+RankStats()
 ```
 
 静态类，禁止实例化。
 
-#### `SliceSpecFast::Parse`（方法）
+#### `RankStats::NearestRank`（方法）
 
 ```cpp
-static bool Parse(StringView text, SliceSpec& spec)
+static bool NearestRank(const Float64* values, SizeType count, Float64 percentile, Float64& result)
 ```
 
-解析 start:stop[:step] 形式的切片说明。
+计算最近秩百分位数。
 
-- 参数 `text`：切片文本，如 "1:5"、":3"、"::2"、"-3:"。
-- 参数 `spec`：输出切片说明（失败时重置为默认）。
-- 返回：格式合法且步长为正返回 true。
-#### `SliceSpecFast::Resolve`（方法）
+- 参数 `values`：样本数组。
+- 参数 `count`：样本数。
+- 参数 `percentile`：百分位（0..100，越界钳制）。
+- 参数 `result`：输出结果。
+- 返回：样本非空返回 true。
+#### `RankStats::Median`（方法）
 
 ```cpp
-static void Resolve(const SliceSpec& spec, SizeType length, SizeType& begin, SizeType& end, SizeType& step, SizeType& count) noexcept
+static bool Median(const Float64* values, SizeType count, Float64& result)
 ```
 
-把切片说明归一化为 [begin, end) 区间、步长与元素个数。
+计算中位数（偶数个样本取中间两值平均）。
 
-- 参数 `spec`：切片说明。
-- 参数 `length`：序列长度。
-- 参数 `begin`：输出起始下标（0..length）。
-- 参数 `end`：输出结束下标（0..length）。
-- 参数 `step`：输出步长。
-- 参数 `count`：输出选中元素个数。
+- 参数 `values`：样本数组。
+- 参数 `count`：样本数。
+- 参数 `result`：输出中位数。
+- 返回：样本非空返回 true。
+## ASL/Data/RowWindow.h
+
+#### `RowWindow`（类型）
+
+```cpp
+class RowWindow final {
+```
+
+表格分页窗口计算工具。
+
+#### `RowWindow::RowWindow`（方法）
+
+```cpp
+RowWindow()
+```
+
+静态类，禁止实例化。
+
+#### `RowWindow::PageCount`（方法）
+
+```cpp
+static SizeType PageCount(SizeType total, SizeType pageSize) noexcept
+```
+
+计算总页数。
+
+- 参数 `total`：总行数。
+- 参数 `pageSize`：每页行数；0 返回 0。
+- 返回：页数。
+#### `RowWindow::Window`（方法）
+
+```cpp
+static void Window(SizeType total, SizeType pageIndex, SizeType pageSize, SizeType& begin, SizeType& count) noexcept
+```
+
+计算指定页的起始行与行数。
+
+- 参数 `total`：总行数。
+- 参数 `pageIndex`：页号（从 0 开始）。
+- 参数 `pageSize`：每页行数。
+- 参数 `begin`：输出起始行下标。
+- 参数 `count`：输出本页行数；越界页为 0。
 ## ASL/Data/SqlParser.h
 
 #### `SqlStatementKind`（类型）
@@ -6643,171 +6978,6 @@ bool Equals(const SqlGuid& other) const noexcept
 
 - 参数 `other`：参与比较或合并的另一个对象。
 - 返回：条件成立时返回 `true`，否则返回 `false`。
-## ASL/Data/TableColumnFast.h
-
-#### `TableColumnFast`（类型）
-
-```cpp
-class TableColumnFast final {
-```
-
-数值列统计计算器。
-
-#### `TableColumnFast::Stats`（类型）
-
-```cpp
-struct Stats {
-```
-
-整列描述统计结果。
-
-#### `TableColumnFast::Stats::Count`（字段）
-
-```cpp
-SizeType Count
-```
-
-样本元素个数。
-
-#### `TableColumnFast::Stats::Min`（字段）
-
-```cpp
-Int64 Min
-```
-
-最小值（空列为 0）。
-
-#### `TableColumnFast::Stats::Max`（字段）
-
-```cpp
-Int64 Max
-```
-
-最大值（空列为 0）。
-
-#### `TableColumnFast::Stats::Sum`（字段）
-
-```cpp
-Int64 Sum
-```
-
-元素总和（模 2^64 环绕语义，Int64 精确累加可能溢出）。
-
-#### `TableColumnFast::Stats::Mean`（字段）
-
-```cpp
-double Mean = 0.0
-```
-
-算术均值（空列为 0）。
-
-#### `TableColumnFast::Stats::Variance`（字段）
-
-```cpp
-double Variance = 0.0
-```
-
-总体方差（除以 Count；空列/单元素为 0）。
-
-#### `TableColumnFast::TableColumnFast`（方法）
-
-```cpp
-TableColumnFast()
-```
-
-静态类，禁止实例化。
-
-#### `TableColumnFast::Analyze`（方法）
-
-```cpp
-static void Analyze(const Int64* data, SizeType count, Stats& output)
-```
-
-计算列的基础统计信息。
-
-- 参数 `data`：Int64 数据数组（count 为 0 时可为空）。
-- 参数 `count`：元素个数。
-- 参数 `output`：统计结果（覆盖写入）。
-#### `TableColumnFast::Sum`（方法）
-
-```cpp
-static Int64 Sum(const Int64* data, SizeType count) noexcept
-```
-
-计算数组元素总和。
-
-- 参数 `data`：数据数组。
-- 参数 `count`：元素个数。
-- 返回：总和；空数组返回 0。
-#### `TableColumnFast::Mean`（方法）
-
-```cpp
-static double Mean(const Int64* data, SizeType count) noexcept
-```
-
-计算数组算术均值。
-
-- 参数 `data`：数据数组。
-- 参数 `count`：元素个数。
-- 返回：均值；空数组返回 0。
-## ASL/Data/TableSortFast.h
-
-#### `TableSortFast`（类型）
-
-```cpp
-class TableSortFast final {
-```
-
-单列值的行索引排序与稠密排名工具。
-
-#### `TableSortFast::TableSortFast`（方法）
-
-```cpp
-TableSortFast()
-```
-
-静态类，禁止实例化。
-
-#### `TableSortFast::SortByInt64`（方法）
-
-```cpp
-static bool SortByInt64(const Int64* values, SizeType rowCount, SizeType* order, SizeType* scratch) noexcept
-```
-
-按 Int64 列值升序稳定排序行索引。
-
-- 参数 `values`：列值数组。
-- 参数 `rowCount`：行数。
-- 参数 `order`：输出行索引数组，长度 rowCount。
-- 参数 `scratch`：归并工作区，长度 rowCount。
-- 返回：成功返回 true；行数大于 0 且空指针返回 false。
-#### `TableSortFast::SortByString`（方法）
-
-```cpp
-static bool SortByString(const StringView* values, SizeType rowCount, SizeType* order, SizeType* scratch) noexcept
-```
-
-按字符串视图列值字典序升序稳定排序行索引。
-
-- 参数 `values`：列值视图数组。
-- 参数 `rowCount`：行数。
-- 参数 `order`：输出行索引数组，长度 rowCount。
-- 参数 `scratch`：归并工作区，长度 rowCount。
-- 返回：成功返回 true；行数大于 0 且空指针返回 false。
-#### `TableSortFast::RankInt64`（方法）
-
-```cpp
-static SizeType RankInt64(const Int64* values, SizeType rowCount, SizeType* order, SizeType* scratch, UInt32* ranks) noexcept
-```
-
-按 Int64 列值计算每行的 0 基稠密排名。
-
-- 参数 `values`：列值数组。
-- 参数 `rowCount`：行数。
-- 参数 `order`：排序输出索引数组，长度 rowCount。
-- 参数 `scratch`：归并工作区，长度 rowCount。
-- 参数 `ranks`：输出排名数组，长度 rowCount。
-- 返回：不同值组数；参数非法返回 0。
 ## ASL/Data/Common/DbCommon.h
 
 #### `DbType`（类型）

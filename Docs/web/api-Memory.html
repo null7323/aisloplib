@@ -97,7 +97,7 @@
     <article><h1 id="asl-api-参考--memory">ASL API 参考 · Memory</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>17</td></tr>
+<tr><td>头文件</td><td>14</td></tr>
 <tr><td>类型 / 别名</td><td>93</td></tr>
 <tr><td>方法 / 函数</td><td>444</td></tr>
 <tr><td>字段</td><td>106</td></tr>
@@ -106,7 +106,7 @@
 <tr><td>已文档化</td><td>643</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Memory/AddressRange.h</code></li><li><code>ASL/Memory/AlignedBuffer.h</code></li><li><code>ASL/Memory/AllocationDiagnostics.h</code></li><li><code>ASL/Memory/Allocator.h</code></li><li><code>ASL/Memory/ArenaFast.h</code></li><li><code>ASL/Memory/BitCast.h</code></li><li><code>ASL/Memory/BlockPoolFast.h</code></li><li><code>ASL/Memory/BuddyAllocator.h</code></li><li><code>ASL/Memory/ConcurrentAllocators.h</code></li><li><code>ASL/Memory/FreeListFast.h</code></li><li><code>ASL/Memory/IntrusivePtr.h</code></li><li><code>ASL/Memory/Memory.h</code></li><li><code>ASL/Memory/MemoryView.h</code></li><li><code>ASL/Memory/Pointer.h</code></li><li><code>ASL/Memory/RawMemory.h</code></li><li><code>ASL/Memory/SlabPool.h</code></li><li><code>ASL/Memory/SmallBuffer.h</code></li></ul>
+<ul><li><code>ASL/Memory/AddressRange.h</code></li><li><code>ASL/Memory/AlignedBuffer.h</code></li><li><code>ASL/Memory/AllocationDiagnostics.h</code></li><li><code>ASL/Memory/Allocator.h</code></li><li><code>ASL/Memory/BitCast.h</code></li><li><code>ASL/Memory/BuddyAllocator.h</code></li><li><code>ASL/Memory/ConcurrentAllocators.h</code></li><li><code>ASL/Memory/IntrusivePtr.h</code></li><li><code>ASL/Memory/Memory.h</code></li><li><code>ASL/Memory/MemoryView.h</code></li><li><code>ASL/Memory/Pointer.h</code></li><li><code>ASL/Memory/RawMemory.h</code></li><li><code>ASL/Memory/SlabPool.h</code></li><li><code>ASL/Memory/SmallBuffer.h</code></li></ul>
 <h2 id="asl-memory-addressrangeh">ASL/Memory/AddressRange.h</h2>
 <h4 id="addressrange类型"><code>AddressRange</code>（类型）</h4>
 <pre><code class="language-cpp">struct AddressRange final {</code></pre>
@@ -981,48 +981,6 @@
 <pre><code class="language-cpp">void Reset(SizeType count = 0)</code></pre>
 <p>释放当前内存；count &gt; 0 时同时申请一块新内存</p>
 <ul><li>参数 <code>count</code>：元素个数。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
-<h2 id="asl-memory-arenafasth">ASL/Memory/ArenaFast.h</h2>
-<h4 id="arenafast类型"><code>ArenaFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ArenaFast final {</code></pre>
-<p>绑定外部缓冲的线性（bump）竞技场分配器。</p>
-<h4 id="arenafastarenafast方法"><code>ArenaFast::ArenaFast</code>（方法）</h4>
-<pre><code class="language-cpp">ArenaFast() noexcept</code></pre>
-<p>构造未绑定存储的分配器。</p>
-<h4 id="arenafastbind方法"><code>ArenaFast::Bind</code>（方法）</h4>
-<pre><code class="language-cpp">bool Bind(void* buffer, SizeType size) noexcept</code></pre>
-<p>绑定外部缓冲并重置偏移。</p>
-<ul><li>参数 <code>buffer</code>：可写连续内存起始地址。</li><li>参数 <code>size</code>：缓冲字节数。</li><li>返回：参数合法并绑定成功返回 true；空指针或零大小返回 false。</li></ul>
-<h4 id="arenafastreset方法"><code>ArenaFast::Reset</code>（方法）</h4>
-<pre><code class="language-cpp">void Reset() noexcept</code></pre>
-<p>重置分配偏移到缓冲区起点（不释放或清零内存）。</p>
-<h4 id="arenafastmark方法"><code>ArenaFast::Mark</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Mark() const noexcept</code></pre>
-<p>返回当前分配标记，供 Rewind 回退。</p>
-<ul><li>返回：已使用的字节数。</li></ul>
-<h4 id="arenafastrewind方法"><code>ArenaFast::Rewind</code>（方法）</h4>
-<pre><code class="language-cpp">void Rewind(SizeType mark) noexcept</code></pre>
-<p>回退到先前保存的标记。</p>
-<ul><li>参数 <code>mark</code>：Mark 返回值；大于当前偏移时忽略。</li></ul>
-<h4 id="arenafastused方法"><code>ArenaFast::Used</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Used() const noexcept</code></pre>
-<p>已分配字节数（含对齐填充）。</p>
-<ul><li>返回：当前偏移。</li></ul>
-<h4 id="arenafastcapacity方法"><code>ArenaFast::Capacity</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
-<p>绑定缓冲的总容量。</p>
-<ul><li>返回：容量字节数；未绑定为 0。</li></ul>
-<h4 id="arenafastremaining方法"><code>ArenaFast::Remaining</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Remaining() const noexcept</code></pre>
-<p>剩余可用字节数。</p>
-<ul><li>返回：Capacity() - Used()。</li></ul>
-<h4 id="arenafastallocate方法"><code>ArenaFast::Allocate</code>（方法）</h4>
-<pre><code class="language-cpp">void* Allocate(SizeType bytes, SizeType alignment = alignof(std::max_align_t)) noexcept</code></pre>
-<p>按指定对齐分配一块内存。</p>
-<ul><li>参数 <code>bytes</code>：请求字节数。</li><li>参数 <code>alignment</code>：对齐字节数，必须为 2 的幂。</li><li>返回：对齐后的可写指针；未绑定、对齐非法或空间不足返回 nullptr（偏移不变）。</li></ul>
-<h4 id="arenafastallocatearray方法"><code>ArenaFast::AllocateArray</code>（方法）</h4>
-<pre><code class="language-cpp">T* AllocateArray(SizeType count) noexcept</code></pre>
-<p>按类型对齐分配一个对象数组（不调用构造函数）。</p>
-<ul><li>参数 <code>count</code>：元素个数。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：数组首指针；空间不足或溢出返回 nullptr。</li></ul>
 <h2 id="asl-memory-bitcasth">ASL/Memory/BitCast.h</h2>
 <h4 id="bitcast类型"><code>BitCast</code>（类型）</h4>
 <pre><code class="language-cpp">class BitCast final {</code></pre>
@@ -1056,44 +1014,6 @@
 <pre><code class="language-cpp">static Float64 BitsToDouble(UInt64 bits) noexcept</code></pre>
 <p>IEEE 754 位型：把 UInt64 的对象表示原样解释为 double。</p>
 <ul><li>参数 <code>bits</code>：64 位 IEEE 754 位型（含 NaN / Inf）。</li><li>返回：按位重解释得到的 Float64。</li><li>说明：不做任何数值校验或规范化；NaN payload 与符号位原样保留。</li></ul>
-<h2 id="asl-memory-blockpoolfasth">ASL/Memory/BlockPoolFast.h</h2>
-<h4 id="blockpoolfast类型"><code>BlockPoolFast</code>（类型）</h4>
-<pre><code class="language-cpp">class BlockPoolFast final {</code></pre>
-<p>固定块大小的零分配对象块池。</p>
-<h4 id="blockpoolfastblockpoolfast方法"><code>BlockPoolFast::BlockPoolFast</code>（方法）</h4>
-<pre><code class="language-cpp">BlockPoolFast() noexcept</code></pre>
-<p>构造未绑定的空块池。</p>
-<h4 id="blockpoolfastbind方法"><code>BlockPoolFast::Bind</code>（方法）</h4>
-<pre><code class="language-cpp">bool Bind(UInt8* storage, SizeType blockSize, SizeType blockCount) noexcept</code></pre>
-<p>绑定外部存储并初始化空闲链表。</p>
-<ul><li>参数 <code>storage</code>：外部字节数组。</li><li>参数 <code>blockSize</code>：每块字节数，须不小于索引类型宽度（4 字节）。</li><li>参数 <code>blockCount</code>：块个数。</li><li>返回：参数合法并初始化成功返回 true；否则保持原状态返回 false。</li></ul>
-<h4 id="blockpoolfastreset方法"><code>BlockPoolFast::Reset</code>（方法）</h4>
-<pre><code class="language-cpp">void Reset() noexcept</code></pre>
-<p>重置池：所有块重新进入空闲链表（不要求先归还）。</p>
-<h4 id="blockpoolfastacquire方法"><code>BlockPoolFast::Acquire</code>（方法）</h4>
-<pre><code class="language-cpp">void* Acquire() noexcept</code></pre>
-<p>获取一个空闲块。</p>
-<ul><li>返回：块起始地址；池已耗尽或未绑定返回 nullptr。</li></ul>
-<h4 id="blockpoolfastrelease方法"><code>BlockPoolFast::Release</code>（方法）</h4>
-<pre><code class="language-cpp">bool Release(void* block) noexcept</code></pre>
-<p>归还一个先前获取的块。</p>
-<ul><li>参数 <code>block</code>：块起始地址。</li><li>返回：指针属于本池且按块对齐返回 true；否则返回 false 且池状态不变。</li></ul>
-<h4 id="blockpoolfastcapacity方法"><code>BlockPoolFast::Capacity</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
-<p>块容量（总块数）。</p>
-<ul><li>返回：Bind 提供的块个数；未绑定为 0。</li></ul>
-<h4 id="blockpoolfastavailable方法"><code>BlockPoolFast::Available</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType Available() const noexcept</code></pre>
-<p>当前空闲块个数。</p>
-<ul><li>返回：可再次获取的块数。</li></ul>
-<h4 id="blockpoolfastblocksize方法"><code>BlockPoolFast::BlockSize</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType BlockSize() const noexcept</code></pre>
-<p>每块字节数。</p>
-<ul><li>返回：块大小；未绑定为 0。</li></ul>
-<h4 id="blockpoolfastisexhausted方法"><code>BlockPoolFast::IsExhausted</code>（方法）</h4>
-<pre><code class="language-cpp">bool IsExhausted() const noexcept</code></pre>
-<p>是否已耗尽全部块。</p>
-<ul><li>返回：无空闲块返回 true。</li></ul>
 <h2 id="asl-memory-buddyallocatorh">ASL/Memory/BuddyAllocator.h</h2>
 <h4 id="blockheader类型"><code>BlockHeader</code>（类型）</h4>
 <pre><code class="language-cpp">struct BlockHeader final {</code></pre>
@@ -1414,48 +1334,6 @@
 <pre><code class="language-cpp">SizeType MaxSize() const noexcept</code></pre>
 <p>单次分配上限。</p>
 <ul><li>返回：元素个数上限。</li></ul>
-<h2 id="asl-memory-freelistfasth">ASL/Memory/FreeListFast.h</h2>
-<h4 id="freelistfast类型"><code>FreeListFast</code>（类型）</h4>
-<pre><code class="language-cpp">class FreeListFast final {</code></pre>
-<p>定长块空闲链表分配器（状态保存于对象内，不动态分配）。</p>
-<h4 id="freelistfastfreelistfast方法"><code>FreeListFast::FreeListFast</code>（方法）</h4>
-<pre><code class="language-cpp">FreeListFast() noexcept</code></pre>
-<p>构造未初始化的分配器。</p>
-<h4 id="freelistfastinitialize方法"><code>FreeListFast::Initialize</code>（方法）</h4>
-<pre><code class="language-cpp">bool Initialize(void* buffer, SizeType blockCount, SizeType blockSize) noexcept</code></pre>
-<p>初始化空闲链表并串联全部块。</p>
-<ul><li>参数 <code>buffer</code>：块缓冲区，容量至少 blockCount * blockSize。</li><li>参数 <code>blockCount</code>：块数量。</li><li>参数 <code>blockSize</code>：每块字节数，至少为 4。</li><li>返回：参数合法且初始化成功返回 true。</li></ul>
-<h4 id="freelistfastallocate方法"><code>FreeListFast::Allocate</code>（方法）</h4>
-<pre><code class="language-cpp">void* Allocate() noexcept</code></pre>
-<p>分配一个块。</p>
-<ul><li>返回：块首地址；未初始化或已满返回 nullptr。</li></ul>
-<h4 id="freelistfastrelease方法"><code>FreeListFast::Release</code>（方法）</h4>
-<pre><code class="language-cpp">bool Release(void* block) noexcept</code></pre>
-<p>释放先前分配的块（LIFO 压回空闲链表）。</p>
-<ul><li>参数 <code>block</code>：Allocate 返回的指针。</li><li>返回：指针属于本池且按块对齐时返回 true。</li></ul>
-<h4 id="freelistfastclear方法"><code>FreeListFast::Clear</code>（方法）</h4>
-<pre><code class="language-cpp">void Clear() noexcept</code></pre>
-<p>重置为空闲状态（不写块内容，仅重建空闲链表）。</p>
-<h4 id="freelistfastisinitialized方法"><code>FreeListFast::IsInitialized</code>（方法）</h4>
-<pre><code class="language-cpp">bool IsInitialized() const noexcept</code></pre>
-<p>是否已初始化。</p>
-<ul><li>返回：已初始化返回 true。</li></ul>
-<h4 id="freelistfastblockcount方法"><code>FreeListFast::BlockCount</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType BlockCount() const noexcept</code></pre>
-<p>总块数。</p>
-<ul><li>返回：块数量。</li></ul>
-<h4 id="freelistfastusedcount方法"><code>FreeListFast::UsedCount</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType UsedCount() const noexcept</code></pre>
-<p>已使用块数。</p>
-<ul><li>返回：已分配块数量。</li></ul>
-<h4 id="freelistfastfreecount方法"><code>FreeListFast::FreeCount</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType FreeCount() const noexcept</code></pre>
-<p>空闲块数。</p>
-<ul><li>返回：可分配块数量。</li></ul>
-<h4 id="freelistfastblocksize方法"><code>FreeListFast::BlockSize</code>（方法）</h4>
-<pre><code class="language-cpp">SizeType BlockSize() const noexcept</code></pre>
-<p>单块字节数。</p>
-<ul><li>返回：块大小。</li></ul>
 <h2 id="asl-memory-intrusiveptrh">ASL/Memory/IntrusivePtr.h</h2>
 <h4 id="intrusiverefcounted类型"><code>IntrusiveRefCounted</code>（类型）</h4>
 <pre><code class="language-cpp">class IntrusiveRefCounted {</code></pre>
@@ -1592,6 +1470,125 @@
 <pre><code class="language-cpp">static inline SizeType RangeLength(Iterator first, Iterator last)</code></pre>
 <p>提供 <code>RangeLength</code> 相关的功能；具体语义见实现。</p>
 <ul><li>参数 <code>first</code>：其类型与用途由方法签名决定。</li><li>参数 <code>last</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h4 id="arenafast类型"><code>ArenaFast</code>（类型）</h4>
+<pre><code class="language-cpp">class ArenaFast final {</code></pre>
+<p>绑定外部缓冲的线性（bump）竞技场分配器。</p>
+<h4 id="arenafastarenafast方法"><code>ArenaFast::ArenaFast</code>（方法）</h4>
+<pre><code class="language-cpp">ArenaFast() noexcept</code></pre>
+<p>构造未绑定存储的分配器。</p>
+<h4 id="arenafastbind方法"><code>ArenaFast::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">bool Bind(void* buffer, SizeType size) noexcept</code></pre>
+<p>绑定外部缓冲并重置偏移。</p>
+<ul><li>参数 <code>buffer</code>：可写连续内存起始地址。</li><li>参数 <code>size</code>：缓冲字节数。</li><li>返回：参数合法并绑定成功返回 true；空指针或零大小返回 false。</li></ul>
+<h4 id="arenafastreset方法"><code>ArenaFast::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>重置分配偏移到缓冲区起点（不释放或清零内存）。</p>
+<h4 id="arenafastmark方法"><code>ArenaFast::Mark</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Mark() const noexcept</code></pre>
+<p>返回当前分配标记，供 Rewind 回退。</p>
+<ul><li>返回：已使用的字节数。</li></ul>
+<h4 id="arenafastrewind方法"><code>ArenaFast::Rewind</code>（方法）</h4>
+<pre><code class="language-cpp">void Rewind(SizeType mark) noexcept</code></pre>
+<p>回退到先前保存的标记。</p>
+<ul><li>参数 <code>mark</code>：Mark 返回值；大于当前偏移时忽略。</li></ul>
+<h4 id="arenafastused方法"><code>ArenaFast::Used</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Used() const noexcept</code></pre>
+<p>已分配字节数（含对齐填充）。</p>
+<ul><li>返回：当前偏移。</li></ul>
+<h4 id="arenafastcapacity方法"><code>ArenaFast::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>绑定缓冲的总容量。</p>
+<ul><li>返回：容量字节数；未绑定为 0。</li></ul>
+<h4 id="arenafastremaining方法"><code>ArenaFast::Remaining</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Remaining() const noexcept</code></pre>
+<p>剩余可用字节数。</p>
+<ul><li>返回：Capacity() - Used()。</li></ul>
+<h4 id="arenafastallocate方法"><code>ArenaFast::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">void* Allocate(SizeType bytes, SizeType alignment = alignof(std::max_align_t)) noexcept</code></pre>
+<p>按指定对齐分配一块内存。</p>
+<ul><li>参数 <code>bytes</code>：请求字节数。</li><li>参数 <code>alignment</code>：对齐字节数，必须为 2 的幂。</li><li>返回：对齐后的可写指针；未绑定、对齐非法或空间不足返回 nullptr（偏移不变）。</li></ul>
+<h4 id="arenafastallocatearray方法"><code>ArenaFast::AllocateArray</code>（方法）</h4>
+<pre><code class="language-cpp">T* AllocateArray(SizeType count) noexcept</code></pre>
+<p>按类型对齐分配一个对象数组（不调用构造函数）。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>类型参数 <code>T</code>：元素类型。</li><li>返回：数组首指针；空间不足或溢出返回 nullptr。</li></ul>
+<h4 id="blockpoolfast类型"><code>BlockPoolFast</code>（类型）</h4>
+<pre><code class="language-cpp">class BlockPoolFast final {</code></pre>
+<p>固定块大小的零分配对象块池。</p>
+<h4 id="blockpoolfastblockpoolfast方法"><code>BlockPoolFast::BlockPoolFast</code>（方法）</h4>
+<pre><code class="language-cpp">BlockPoolFast() noexcept</code></pre>
+<p>构造未绑定的空块池。</p>
+<h4 id="blockpoolfastbind方法"><code>BlockPoolFast::Bind</code>（方法）</h4>
+<pre><code class="language-cpp">bool Bind(UInt8* storage, SizeType blockSize, SizeType blockCount) noexcept</code></pre>
+<p>绑定外部存储并初始化空闲链表。</p>
+<ul><li>参数 <code>storage</code>：外部字节数组。</li><li>参数 <code>blockSize</code>：每块字节数，须不小于索引类型宽度（4 字节）。</li><li>参数 <code>blockCount</code>：块个数。</li><li>返回：参数合法并初始化成功返回 true；否则保持原状态返回 false。</li></ul>
+<h4 id="blockpoolfastreset方法"><code>BlockPoolFast::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>重置池：所有块重新进入空闲链表（不要求先归还）。</p>
+<h4 id="blockpoolfastacquire方法"><code>BlockPoolFast::Acquire</code>（方法）</h4>
+<pre><code class="language-cpp">void* Acquire() noexcept</code></pre>
+<p>获取一个空闲块。</p>
+<ul><li>返回：块起始地址；池已耗尽或未绑定返回 nullptr。</li></ul>
+<h4 id="blockpoolfastrelease方法"><code>BlockPoolFast::Release</code>（方法）</h4>
+<pre><code class="language-cpp">bool Release(void* block) noexcept</code></pre>
+<p>归还一个先前获取的块。</p>
+<ul><li>参数 <code>block</code>：块起始地址。</li><li>返回：指针属于本池且按块对齐返回 true；否则返回 false 且池状态不变。</li></ul>
+<h4 id="blockpoolfastcapacity方法"><code>BlockPoolFast::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>块容量（总块数）。</p>
+<ul><li>返回：Bind 提供的块个数；未绑定为 0。</li></ul>
+<h4 id="blockpoolfastavailable方法"><code>BlockPoolFast::Available</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Available() const noexcept</code></pre>
+<p>当前空闲块个数。</p>
+<ul><li>返回：可再次获取的块数。</li></ul>
+<h4 id="blockpoolfastblocksize方法"><code>BlockPoolFast::BlockSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BlockSize() const noexcept</code></pre>
+<p>每块字节数。</p>
+<ul><li>返回：块大小；未绑定为 0。</li></ul>
+<h4 id="blockpoolfastisexhausted方法"><code>BlockPoolFast::IsExhausted</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExhausted() const noexcept</code></pre>
+<p>是否已耗尽全部块。</p>
+<ul><li>返回：无空闲块返回 true。</li></ul>
+<h4 id="freelistfast类型"><code>FreeListFast</code>（类型）</h4>
+<pre><code class="language-cpp">class FreeListFast final {</code></pre>
+<p>定长块空闲链表分配器（状态保存于对象内，不动态分配）。</p>
+<h4 id="freelistfastfreelistfast方法"><code>FreeListFast::FreeListFast</code>（方法）</h4>
+<pre><code class="language-cpp">FreeListFast() noexcept</code></pre>
+<p>构造未初始化的分配器。</p>
+<h4 id="freelistfastinitialize方法"><code>FreeListFast::Initialize</code>（方法）</h4>
+<pre><code class="language-cpp">bool Initialize(void* buffer, SizeType blockCount, SizeType blockSize) noexcept</code></pre>
+<p>初始化空闲链表并串联全部块。</p>
+<ul><li>参数 <code>buffer</code>：块缓冲区，容量至少 blockCount * blockSize。</li><li>参数 <code>blockCount</code>：块数量。</li><li>参数 <code>blockSize</code>：每块字节数，至少为 4。</li><li>返回：参数合法且初始化成功返回 true。</li></ul>
+<h4 id="freelistfastallocate方法"><code>FreeListFast::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">void* Allocate() noexcept</code></pre>
+<p>分配一个块。</p>
+<ul><li>返回：块首地址；未初始化或已满返回 nullptr。</li></ul>
+<h4 id="freelistfastrelease方法"><code>FreeListFast::Release</code>（方法）</h4>
+<pre><code class="language-cpp">bool Release(void* block) noexcept</code></pre>
+<p>释放先前分配的块（LIFO 压回空闲链表）。</p>
+<ul><li>参数 <code>block</code>：Allocate 返回的指针。</li><li>返回：指针属于本池且按块对齐时返回 true。</li></ul>
+<h4 id="freelistfastclear方法"><code>FreeListFast::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>重置为空闲状态（不写块内容，仅重建空闲链表）。</p>
+<h4 id="freelistfastisinitialized方法"><code>FreeListFast::IsInitialized</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInitialized() const noexcept</code></pre>
+<p>是否已初始化。</p>
+<ul><li>返回：已初始化返回 true。</li></ul>
+<h4 id="freelistfastblockcount方法"><code>FreeListFast::BlockCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BlockCount() const noexcept</code></pre>
+<p>总块数。</p>
+<ul><li>返回：块数量。</li></ul>
+<h4 id="freelistfastusedcount方法"><code>FreeListFast::UsedCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType UsedCount() const noexcept</code></pre>
+<p>已使用块数。</p>
+<ul><li>返回：已分配块数量。</li></ul>
+<h4 id="freelistfastfreecount方法"><code>FreeListFast::FreeCount</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType FreeCount() const noexcept</code></pre>
+<p>空闲块数。</p>
+<ul><li>返回：可分配块数量。</li></ul>
+<h4 id="freelistfastblocksize方法"><code>FreeListFast::BlockSize</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType BlockSize() const noexcept</code></pre>
+<p>单块字节数。</p>
+<ul><li>返回：块大小。</li></ul>
 <h2 id="asl-memory-memoryviewh">ASL/Memory/MemoryView.h</h2>
 <h4 id="isbounded方法"><code>IsBounded</code>（方法）</h4>
 <pre><code class="language-cpp">inline bool IsBounded(SizeType offset, SizeType size, SizeType length) noexcept</code></pre>

@@ -4,32 +4,31 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 51 |
-| 类型 / 别名 | 206 |
-| 方法 / 函数 | 1062 |
-| 字段 | 139 |
+| 头文件 | 50 |
+| 类型 / 别名 | 210 |
+| 方法 / 函数 | 1071 |
+| 字段 | 142 |
 | 枚举值 | 113 |
-| 符号总数 | 1520 |
-| 已文档化 | 1520 |
+| 符号总数 | 1536 |
+| 已文档化 | 1536 |
 
 ## 头文件
 
 - `ASL/IO/AtomicFile.h`
-- `ASL/IO/ByteSizeFormatFast.h`
 - `ASL/IO/Directory.h`
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
 - `ASL/IO/FileLock.h`
-- `ASL/IO/FileNameSanitizeFast.h`
 - `ASL/IO/FileSystem.h`
 - `ASL/IO/FileSystemInfo.h`
 - `ASL/IO/FileSystemWatcher.h`
 - `ASL/IO/IO.h`
+- `ASL/IO/LineAccumulator.h`
+- `ASL/IO/LineEndingStyle.h`
 - `ASL/IO/LineTail.h`
 - `ASL/IO/Path.h`
-- `ASL/IO/PathNormalizeFast.h`
+- `ASL/IO/PathCommonRoot.h`
 - `ASL/IO/PathTemplate.h`
-- `ASL/IO/PathTreeFast.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
 - `ASL/IO/RecordFraming.h`
@@ -228,57 +227,6 @@ static bool WriteAllText(const String& path, const String& text, bool withBom = 
 - 参数 `text`：文本。
 - 参数 `withBom`：是否写 UTF-8 BOM。
 - 返回：成功时 true。
-## ASL/IO/ByteSizeFormatFast.h
-
-#### `ByteSizeFormatFast`（类型）
-
-```cpp
-class ByteSizeFormatFast final {
-```
-
-字节数量与人类可读单位的互转工具。
-
-#### `ByteSizeFormatFast::ByteSizeFormatFast`（方法）
-
-```cpp
-ByteSizeFormatFast()
-```
-
-静态类，禁止实例化。
-
-#### `ByteSizeFormatFast::Format`（方法）
-
-```cpp
-static SizeType Format(UInt64 bytes, String& output)
-```
-
-把字节数格式化为 B/KB/MB/GB/TB 文本（保留一位小数）。
-
-- 参数 `bytes`：字节数。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：输出字节数。
-#### `ByteSizeFormatFast::Parse`（方法）
-
-```cpp
-static bool Parse(StringView text, UInt64& output) noexcept
-```
-
-解析带可选单位的字节量文本。
-
-- 参数 `text`：如 "512"、"1.5 KB"、"2 MiB"。
-- 参数 `output`：成功时写入字节数；失败保持不变。
-- 返回：合法且无溢出返回 true。
-#### `ByteSizeFormatFast::ParseUnit`（方法）
-
-```cpp
-static bool ParseUnit(StringView unit, UInt64& scale) noexcept
-```
-
-解析字节单位后缀并给出 1024 进制倍率。
-
-- 参数 `unit`：单位文本（忽略大小写与末尾 i）。
-- 参数 `scale`：成功时写入倍率。
-- 返回：识别成功返回 true；空串视为 B。
 ## ASL/IO/Directory.h
 
 #### `Directory`（类型）
@@ -1002,47 +950,6 @@ bool Release() noexcept
 释放锁并关闭文件（幂等）。
 
 - 返回：原本持有锁并成功释放时 true。
-## ASL/IO/FileNameSanitizeFast.h
-
-#### `FileNameSanitizeFast`（类型）
-
-```cpp
-class FileNameSanitizeFast final {
-```
-
-跨平台文件名净化工具（不作文件系统存在性检查）。
-
-#### `FileNameSanitizeFast::FileNameSanitizeFast`（方法）
-
-```cpp
-FileNameSanitizeFast()
-```
-
-静态类，禁止实例化。
-
-#### `FileNameSanitizeFast::Sanitize`（方法）
-
-```cpp
-static SizeType Sanitize(StringView name, String& output, bool windows = true, SizeType maxLength = 255)
-```
-
-净化文件名或单段路径。
-
-- 参数 `name`：原始名称。
-- 参数 `output`：输出字符串（先清空）。
-- 参数 `windows`：是否额外替换 Windows 禁用字符并规避保留名。
-- 参数 `maxLength`：最大字节数；0 表示不限制。
-- 返回：输出字节数。
-#### `FileNameSanitizeFast::IsReserved`（方法）
-
-```cpp
-static bool IsReserved(StringView name) noexcept
-```
-
-判断名称是否为 Windows 保留设备名（大小写不敏感，忽略扩展名）。
-
-- 参数 `name`：文件名。
-- 返回：属于 CON/PRN/AUX/NUL/COM1-9/LPT1-9 返回 true。
 ## ASL/IO/FileSystem.h
 
 #### `GetLastSystemError`（方法）
@@ -2012,6 +1919,330 @@ inline SizeType FileSystemWatcher::PendingCount() const
 函数 `PendingCount`：按参数完成对应操作。
 
 - 返回：操作结果。
+## ASL/IO/IO.h
+
+#### `ByteSizeFormatFast`（类型）
+
+```cpp
+class ByteSizeFormatFast final {
+```
+
+字节数量与人类可读单位的互转工具。
+
+#### `ByteSizeFormatFast::ByteSizeFormatFast`（方法）
+
+```cpp
+ByteSizeFormatFast()
+```
+
+静态类，禁止实例化。
+
+#### `ByteSizeFormatFast::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 bytes, String& output)
+```
+
+把字节数格式化为 B/KB/MB/GB/TB 文本（保留一位小数）。
+
+- 参数 `bytes`：字节数。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `ByteSizeFormatFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt64& output) noexcept
+```
+
+解析带可选单位的字节量文本。
+
+- 参数 `text`：如 "512"、"1.5 KB"、"2 MiB"。
+- 参数 `output`：成功时写入字节数；失败保持不变。
+- 返回：合法且无溢出返回 true。
+#### `ByteSizeFormatFast::ParseUnit`（方法）
+
+```cpp
+static bool ParseUnit(StringView unit, UInt64& scale) noexcept
+```
+
+解析字节单位后缀并给出 1024 进制倍率。
+
+- 参数 `unit`：单位文本（忽略大小写与末尾 i）。
+- 参数 `scale`：成功时写入倍率。
+- 返回：识别成功返回 true；空串视为 B。
+#### `FileNameSanitizeFast`（类型）
+
+```cpp
+class FileNameSanitizeFast final {
+```
+
+跨平台文件名净化工具（不作文件系统存在性检查）。
+
+#### `FileNameSanitizeFast::FileNameSanitizeFast`（方法）
+
+```cpp
+FileNameSanitizeFast()
+```
+
+静态类，禁止实例化。
+
+#### `FileNameSanitizeFast::Sanitize`（方法）
+
+```cpp
+static SizeType Sanitize(StringView name, String& output, bool windows = true, SizeType maxLength = 255)
+```
+
+净化文件名或单段路径。
+
+- 参数 `name`：原始名称。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `windows`：是否额外替换 Windows 禁用字符并规避保留名。
+- 参数 `maxLength`：最大字节数；0 表示不限制。
+- 返回：输出字节数。
+#### `FileNameSanitizeFast::IsReserved`（方法）
+
+```cpp
+static bool IsReserved(StringView name) noexcept
+```
+
+判断名称是否为 Windows 保留设备名（大小写不敏感，忽略扩展名）。
+
+- 参数 `name`：文件名。
+- 返回：属于 CON/PRN/AUX/NUL/COM1-9/LPT1-9 返回 true。
+#### `PathNormalizeFast`（类型）
+
+```cpp
+class PathNormalizeFast final {
+```
+
+POSIX 风格词法路径规范化与组成部分提取工具。
+
+#### `PathNormalizeFast::PathNormalizeFast`（方法）
+
+```cpp
+PathNormalizeFast()
+```
+
+静态类，禁止实例化。
+
+#### `PathNormalizeFast::IsAbsolute`（方法）
+
+```cpp
+static bool IsAbsolute(StringView path) noexcept
+```
+
+判断路径是否以分隔符开头（绝对路径）。
+
+- 参数 `path`：路径文本。
+- 返回：以 '/' 或 '\\' 开头返回 true。
+#### `PathNormalizeFast::Normalize`（方法）
+
+```cpp
+static SizeType Normalize(StringView path, String& output)
+```
+
+规范化路径文本（'\\' 视为分隔符，输出统一用 '/'）。
+
+- 参数 `path`：原始路径。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `PathNormalizeFast::FileName`（方法）
+
+```cpp
+static StringView FileName(StringView path) noexcept
+```
+
+提取最后一个分隔符之后的文件名词。
+
+- 参数 `path`：路径文本。
+- 返回：文件名视图；尾部为分隔符或空路径时为空。
+#### `PathNormalizeFast::Extension`（方法）
+
+```cpp
+static StringView Extension(StringView path) noexcept
+```
+
+提取文件名最后一个点开始的扩展名（含点）。
+
+- 参数 `path`：路径文本。
+- 返回：扩展名视图；无扩展名或以点开头的隐藏文件返回空。
+#### `PathTreeFast`（类型）
+
+```cpp
+class PathTreeFast final {
+```
+
+路径层级、父路径与祖先关系词法工具。
+
+#### `PathTreeFast::PathTreeFast`（方法）
+
+```cpp
+PathTreeFast()
+```
+
+静态类，禁止实例化。
+
+#### `PathTreeFast::Depth`（方法）
+
+```cpp
+static SizeType Depth(StringView path) noexcept
+```
+
+统计路径中的有效段数（忽略分隔符与点段）。
+
+- 参数 `path`：路径文本。
+- 返回：段数；根路径返回 0。
+#### `PathTreeFast::Parent`（方法）
+
+```cpp
+static SizeType Parent(StringView path, String& output)
+```
+
+提取父路径（词法，不检查文件系统）。
+
+- 参数 `path`：路径文本。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：父路径字节数；根路径返回 "/"，无父段返回 "."。
+#### `PathTreeFast::CommonAncestor`（方法）
+
+```cpp
+static SizeType CommonAncestor(StringView left, StringView right, String& output)
+```
+
+计算两条路径的最长公共祖先段。
+
+- 参数 `left`：第一条路径。
+- 参数 `right`：第二条路径。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：祖先路径字节数；无公共段返回 "/" 或 "."。
+#### `PathTreeFast::IsWithin`（方法）
+
+```cpp
+static bool IsWithin(StringView ancestor, StringView path) noexcept
+```
+
+判断 path 是否在 ancestor 之下（按完整段匹配）。
+
+- 参数 `ancestor`：祖先路径。
+- 参数 `path`：待检查路径。
+- 返回：path 的段序列以 ancestor 开头返回 true；根祖先匹配任意路径。
+## ASL/IO/LineAccumulator.h
+
+#### `LineAccumulator`（类型）
+
+```cpp
+class LineAccumulator final {
+```
+
+分块输入行累加器。
+
+#### `LineAccumulator::LineAccumulator`（方法）
+
+```cpp
+LineAccumulator()
+```
+
+构造空累加器。
+
+#### `LineAccumulator::Feed`（方法）
+
+```cpp
+SizeType Feed(StringView chunk, Collections::List<String>& lines)
+```
+
+喂入一段字节，提取其中完整行。
+
+- 参数 `chunk`：输入字节。
+- 参数 `lines`：输出行列表（先清空，不含换行符）。
+- 返回：输出完整行数。
+#### `LineAccumulator::Flush`（方法）
+
+```cpp
+bool Flush(String& last)
+```
+
+取出尚未换行的残留文本。
+
+- 参数 `last`：输出残留文本（先清空）。
+- 返回：残留非空返回 true。
+#### `LineAccumulator::HasPending`（方法）
+
+```cpp
+bool HasPending() const noexcept
+```
+
+是否存在未完成行。
+
+- 返回：有残留返回 true。
+#### `LineAccumulator::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清空状态。
+
+## ASL/IO/LineEndingStyle.h
+
+#### `LineEndingCounts`（类型）
+
+```cpp
+struct LineEndingCounts {
+```
+
+行尾计数。
+
+#### `LineEndingCounts::Lf`（字段）
+
+```cpp
+SizeType Lf
+```
+
+单独 LF 数量。
+
+#### `LineEndingCounts::Crlf`（字段）
+
+```cpp
+SizeType Crlf
+```
+
+CRLF 数量。
+
+#### `LineEndingCounts::Cr`（字段）
+
+```cpp
+SizeType Cr
+```
+
+单独 CR 数量。
+
+#### `LineEndingStyle`（类型）
+
+```cpp
+class LineEndingStyle final {
+```
+
+行尾风格检测工具。
+
+#### `LineEndingStyle::LineEndingStyle`（方法）
+
+```cpp
+LineEndingStyle()
+```
+
+静态类，禁止实例化。
+
+#### `LineEndingStyle::Detect`（方法）
+
+```cpp
+static void Detect(StringView text, LineEndingCounts& counts, String& dominant)
+```
+
+统计行尾并给出主导风格。
+
+- 参数 `text`：输入文本。
+- 参数 `counts`：输出计数（先清零）。
+- 参数 `dominant`：输出 "lf"、"crlf"、"cr" 或 "none"。
 ## ASL/IO/LineTail.h
 
 #### `LineTail`（类型）
@@ -2568,65 +2799,36 @@ inline String Path::GetFullPath(const String& path)
 
 - 参数 `path`：输入参数 `path`。
 - 返回：操作结果。
-## ASL/IO/PathNormalizeFast.h
+## ASL/IO/PathCommonRoot.h
 
-#### `PathNormalizeFast`（类型）
+#### `PathCommonRoot`（类型）
 
 ```cpp
-class PathNormalizeFast final {
+class PathCommonRoot final {
 ```
 
-POSIX 风格词法路径规范化与组成部分提取工具。
+路径公共根提取工具。
 
-#### `PathNormalizeFast::PathNormalizeFast`（方法）
+#### `PathCommonRoot::PathCommonRoot`（方法）
 
 ```cpp
-PathNormalizeFast()
+PathCommonRoot()
 ```
 
 静态类，禁止实例化。
 
-#### `PathNormalizeFast::IsAbsolute`（方法）
+#### `PathCommonRoot::CommonRoot`（方法）
 
 ```cpp
-static bool IsAbsolute(StringView path) noexcept
+static SizeType CommonRoot(StringView left, StringView right, String& output)
 ```
 
-判断路径是否以分隔符开头（绝对路径）。
+求两条路径的按段公共根。
 
-- 参数 `path`：路径文本。
-- 返回：以 '/' 或 '\\' 开头返回 true。
-#### `PathNormalizeFast::Normalize`（方法）
-
-```cpp
-static SizeType Normalize(StringView path, String& output)
-```
-
-规范化路径文本（'\\' 视为分隔符，输出统一用 '/'）。
-
-- 参数 `path`：原始路径。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：输出字节数。
-#### `PathNormalizeFast::FileName`（方法）
-
-```cpp
-static StringView FileName(StringView path) noexcept
-```
-
-提取最后一个分隔符之后的文件名词。
-
-- 参数 `path`：路径文本。
-- 返回：文件名视图；尾部为分隔符或空路径时为空。
-#### `PathNormalizeFast::Extension`（方法）
-
-```cpp
-static StringView Extension(StringView path) noexcept
-```
-
-提取文件名最后一个点开始的扩展名（含点）。
-
-- 参数 `path`：路径文本。
-- 返回：扩展名视图；无扩展名或以点开头的隐藏文件返回空。
+- 参数 `left`：左路径。
+- 参数 `right`：右路径。
+- 参数 `output`：输出公共根（先清空）。
+- 返回：输出字节数；无公共段返回 0。
 ## ASL/IO/PathTemplate.h
 
 #### `PathTemplate`（类型）
@@ -2752,68 +2954,6 @@ bool TryExpand(const Collections::Dictionary<String, String>& values, String& re
 - 参数 `values`：参数字典。
 - 参数 `result`：输出路径。
 - 返回：参数齐全且模板不含 '*' 通配段时 true。
-## ASL/IO/PathTreeFast.h
-
-#### `PathTreeFast`（类型）
-
-```cpp
-class PathTreeFast final {
-```
-
-路径层级、父路径与祖先关系词法工具。
-
-#### `PathTreeFast::PathTreeFast`（方法）
-
-```cpp
-PathTreeFast()
-```
-
-静态类，禁止实例化。
-
-#### `PathTreeFast::Depth`（方法）
-
-```cpp
-static SizeType Depth(StringView path) noexcept
-```
-
-统计路径中的有效段数（忽略分隔符与点段）。
-
-- 参数 `path`：路径文本。
-- 返回：段数；根路径返回 0。
-#### `PathTreeFast::Parent`（方法）
-
-```cpp
-static SizeType Parent(StringView path, String& output)
-```
-
-提取父路径（词法，不检查文件系统）。
-
-- 参数 `path`：路径文本。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：父路径字节数；根路径返回 "/"，无父段返回 "."。
-#### `PathTreeFast::CommonAncestor`（方法）
-
-```cpp
-static SizeType CommonAncestor(StringView left, StringView right, String& output)
-```
-
-计算两条路径的最长公共祖先段。
-
-- 参数 `left`：第一条路径。
-- 参数 `right`：第二条路径。
-- 参数 `output`：输出字符串，先清空后写入。
-- 返回：祖先路径字节数；无公共段返回 "/" 或 "."。
-#### `PathTreeFast::IsWithin`（方法）
-
-```cpp
-static bool IsWithin(StringView ancestor, StringView path) noexcept
-```
-
-判断 path 是否在 ancestor 之下（按完整段匹配）。
-
-- 参数 `ancestor`：祖先路径。
-- 参数 `path`：待检查路径。
-- 返回：path 的段序列以 ancestor 开头返回 true；根祖先匹配任意路径。
 ## ASL/IO/RandomAccess.h
 
 #### `handle`（字段）

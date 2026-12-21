@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransposeFast::Rotate90CounterClockwise（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TransposeFast::Rotate90CounterClockwise</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/Algorithms.h</code> · 第 3692 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static bool Rotate90CounterClockwise(const T* source, T* destination, SizeType size)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>逆时针旋转 size×size 方阵 90 度。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Rotate90CounterClockwise(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>source</code></td><td><code>const T*</code></td><td>源方阵。</td></tr><tr><td><code>destination</code></td><td><code>T*</code></td><td>目标方阵，不得与源重叠。</td></tr><tr><td><code>size</code></td><td><code>SizeType</code></td><td>方阵边长。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：完成返回 true；空指针返回 false，空矩阵返回 true。</li>
+<li><code>T</code>：可拷贝赋值元素类型。</li></ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/Algorithms.h&quot;
+
+ASL::Algorithms::TransposeFast::Rotate90CounterClockwise(nullptr, nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>完成返回 true；空指针返回 false，空矩阵返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/TransposeFast_TransposeFast~18c41808e5.html">TransposeFast::TransposeFast</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/TransposeFast_Transpose~bc9c6b26fc.html">TransposeFast::Transpose</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/TransposeFast_Rotate90Clockwise~05f0d63706.html">TransposeFast::Rotate90Clockwise</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/TransposeFast_Rotate90CounterClockwise~909ce60252.html">TransposeFast::Rotate90CounterClockwise</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/TransposeFast_FlipHorizontal~3ff7f27991.html">TransposeFast::FlipHorizontal</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/TransposeFast_FlipVertical~cc8df620d4.html">TransposeFast::FlipVertical</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

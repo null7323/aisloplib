@@ -364,6 +364,132 @@
 
 ## 2026-12-21
 
+### 全部历史 Fast 头合并、第 998–1037 批四十批扩充与 MITNC 许可
+- 将全部 187 个 `*Fast.h` 按模块合并进对应汇总头（Algorithms/Buffers/CodeDom/Collections/Compression/Configuration/Cryptography/Data/Diagnostics/Dynamic/Formats/IO/Memory/Net/Runtime/Scripting/Serialization/Text），新增 `CodeDom/CodeDom.h`、`Configuration/Configuration.h`、`Dynamic/Dynamic.h` 三个模块汇总头，删除独立 Fast 头；测试包含与构建清单同步，类名保持兼容。
+- 新增第 998–1037 批共 40 个头文件与测试，覆盖 Text、Algorithms、Net、Serialization、Data、Collections、IO、Runtime、Diagnostics、Cryptography、CodeDom、Scripting、Formats 十三个模块。
+- 许可证更新为 **MITNC License（MIT Non-Commercial License）**，仓库根目录新增 `LICENSE`。
+- `ASL/` 头文件总数调整为 1569（含 `Extension/` 共 1699）。
+
+### 键值行解析与格式化
+新增 `ASL/Formats/KvLine.h`（键值行解析与格式化），配套 `tests/Round1037.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 调试断点行集合
+新增 `ASL/Scripting/BreakpointSet.h`（调试断点行集合），配套 `tests/Round1036.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字符串字面量转义
+新增 `ASL/CodeDom/StringLiteral.h`（字符串字面量转义），配套 `tests/Round1035.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 文档注释折行
+新增 `ASL/CodeDom/DocCommentWrap.h`（文档注释折行），配套 `tests/Round1034.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### SDBM 哈希
+新增 `ASL/Cryptography/SdbmHash.h`（SDBM 哈希），配套 `tests/Round1033.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Crockford Base32
+新增 `ASL/Cryptography/Base32Crockford.h`（Crockford Base32），配套 `tests/Round1032.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 状态计数汇总
+新增 `ASL/Diagnostics/StatusSummary.h`（状态计数汇总），配套 `tests/Round1031.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 日志级别解析与判断
+新增 `ASL/Diagnostics/LogSeverity.h`（日志级别解析与判断），配套 `tests/Round1030.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 指数退避延迟
+新增 `ASL/Runtime/Backoff.h`（指数退避延迟），配套 `tests/Round1029.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 时长可读格式化
+新增 `ASL/Runtime/TimeSpanText.h`（时长可读格式化），配套 `tests/Round1028.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 行尾风格检测
+新增 `ASL/IO/LineEndingStyle.h`（行尾风格检测），配套 `tests/Round1027.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 路径公共根提取
+新增 `ASL/IO/PathCommonRoot.h`（路径公共根提取），配套 `tests/Round1026.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 分块行累加器
+新增 `ASL/IO/LineAccumulator.h`（分块行累加器），配套 `tests/Round1025.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 平方根分块区间和
+新增 `ASL/Collections/BlockRangeSum.h`（平方根分块区间和），配套 `tests/Round1024.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 有序整数集合
+新增 `ASL/Collections/SmallOrderedSet.h`（有序整数集合），配套 `tests/Round1023.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 环形滑动均值
+新增 `ASL/Collections/RingAverage.h`（环形滑动均值），配套 `tests/Round1022.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定容整数索引池
+新增 `ASL/Collections/FreeIndexPool.h`（定容整数索引池），配套 `tests/Round1021.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 整数列统计摘要
+新增 `ASL/Data/ColumnStats.h`（整数列统计摘要），配套 `tests/Round1020.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 分页窗口计算
+新增 `ASL/Data/RowWindow.h`（分页窗口计算），配套 `tests/Round1019.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 文本脱敏掩码
+新增 `ASL/Data/MaskText.h`（文本脱敏掩码），配套 `tests/Round1018.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 百分位与中位数统计
+新增 `ASL/Data/RankStats.h`（百分位与中位数统计），配套 `tests/Round1017.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 位标志名称编解码
+新增 `ASL/Serialization/BitFlagText.h`（位标志名称编解码），配套 `tests/Round1016.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Base64 折行编解码
+新增 `ASL/Serialization/Base64LineWrap.h`（Base64 折行编解码），配套 `tests/Round1015.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### JSON 字符串反转义
+新增 `ASL/Serialization/JsonUnescape.h`（JSON 字符串反转义），配套 `tests/Round1014.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Base62 大整数编码
+新增 `ASL/Serialization/Base62.h`（Base62 大整数编码），配套 `tests/Round1013.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Accept-Language 协商
+新增 `ASL/Net/HttpLanguage.h`（Accept-Language 协商），配套 `tests/Round1012.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### ETag 解析格式化与比较
+新增 `ASL/Net/HttpETag.h`（ETag 解析格式化与比较），配套 `tests/Round1011.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 查询串构造器
+新增 `ASL/Net/QueryStringBuilder.h`（查询串构造器），配套 `tests/Round1010.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 主机名通配匹配
+新增 `ASL/Net/HostnameMatch.h`（主机名通配匹配），配套 `tests/Round1009.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### HTTP 方法表
+新增 `ASL/Net/HttpMethodTable.h`（HTTP 方法表），配套 `tests/Round1008.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 模乘与模幂
+新增 `ASL/Algorithms/ModularExponent.h`（模乘与模幂），配套 `tests/Round1007.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 子集和位图 DP
+新增 `ASL/Algorithms/SubsetSumBits.h`（子集和位图 DP），配套 `tests/Round1006.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 差分数组区间加
+新增 `ASL/Algorithms/DifferenceArray.h`（差分数组区间加），配套 `tests/Round1005.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 三数之和小干阈值计数
+新增 `ASL/Algorithms/ThreeSumCount.h`（三数之和小干阈值计数），配套 `tests/Round1004.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 最大连续子数组乘积
+新增 `ASL/Algorithms/MaxProductSubarray.h`（最大连续子数组乘积），配套 `tests/Round1003.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 词频统计与 Top-K
+新增 `ASL/Text/WordFrequency.h`（词频统计与 Top-K），配套 `tests/Round1002.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 句首大写转换
+新增 `ASL/Text/SentenceCase.h`（句首大写转换），配套 `tests/Round1001.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 成对引号括号剥离
+新增 `ASL/Text/TrimQuotes.h`（成对引号括号剥离），配套 `tests/Round1000.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 十六进制颜色解析格式化
+新增 `ASL/Text/HexColor.h`（十六进制颜色解析格式化），配套 `tests/Round999.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 英文序数词格式化
+新增 `ASL/Text/OrdinalFormat.h`（英文序数词格式化），配套 `tests/Round998.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
 ### URL 路径合并与点段消除
 新增 `ASL/Net/UrlPathJoinFast.h`（URL 路径合并与点段消除），配套 `tests/Round997.inl` 对拍测试；接入聚合头、构建清单与模块文档。
 

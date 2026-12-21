@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 202 |
-| 类型 / 别名 | 274 |
-| 方法 / 函数 | 1167 |
+| 头文件 | 175 |
+| 类型 / 别名 | 279 |
+| 方法 / 函数 | 1183 |
 | 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1666 |
-| 已文档化 | 1666 |
+| 符号总数 | 1687 |
+| 已文档化 | 1687 |
 
 ## 头文件
 
@@ -18,7 +18,6 @@
 - `ASL/Algorithms/AdvancedStringAlgorithms.h`
 - `ASL/Algorithms/Algorithm.h`
 - `ASL/Algorithms/Algorithms.h`
-- `ASL/Algorithms/AnagramFast.h`
 - `ASL/Algorithms/ApproximateSearch.h`
 - `ASL/Algorithms/ArticulationAndBridges.h`
 - `ASL/Algorithms/AssignmentProblem.h`
@@ -26,11 +25,8 @@
 - `ASL/Algorithms/BTreeMap.h`
 - `ASL/Algorithms/BallTree.h`
 - `ASL/Algorithms/BinaryLifting.h`
-- `ASL/Algorithms/BinarySearchFast.h`
 - `ASL/Algorithms/BinaryTrie.h`
 - `ASL/Algorithms/BipartiteMatching.h`
-- `ASL/Algorithms/BitReverseFast.h`
-- `ASL/Algorithms/BitonicSearchFast.h`
 - `ASL/Algorithms/BurrowsWheeler.h`
 - `ASL/Algorithms/CartesianTree.h`
 - `ASL/Algorithms/CentroidDecomposition.h`
@@ -38,16 +34,14 @@
 - `ASL/Algorithms/CombinatorialOptimization.h`
 - `ASL/Algorithms/ConsistentHashing.h`
 - `ASL/Algorithms/ContinuedFraction.h`
-- `ASL/Algorithms/ConvexHullFast.h`
 - `ASL/Algorithms/ConvexHullTrick.h`
-- `ASL/Algorithms/CountingSortFast.h`
+- `ASL/Algorithms/DifferenceArray.h`
 - `ASL/Algorithms/DifferenceConstraints.h`
 - `ASL/Algorithms/DinicMaxFlow.h`
 - `ASL/Algorithms/DisjointSparseTable.h`
 - `ASL/Algorithms/DominatorTree.h`
 - `ASL/Algorithms/DoubleArrayTrie.h`
 - `ASL/Algorithms/DynamicConnectivity.h`
-- `ASL/Algorithms/EditDistanceFast.h`
 - `ASL/Algorithms/EulerianPath.h`
 - `ASL/Algorithms/ExactCover.h`
 - `ASL/Algorithms/FastWalshHadamard.h`
@@ -61,34 +55,25 @@
 - `ASL/Algorithms/GraphTheory.h`
 - `ASL/Algorithms/GrayCode.h`
 - `ASL/Algorithms/Hashing.h`
-- `ASL/Algorithms/HeapSortFast.h`
 - `ASL/Algorithms/HeavyLightDecomposition.h`
 - `ASL/Algorithms/HilbertCurve.h`
-- `ASL/Algorithms/HistogramFast.h`
 - `ASL/Algorithms/HyperLogLogLite.h`
 - `ASL/Algorithms/IntervalUnion.h`
 - `ASL/Algorithms/IntroSortLite.h`
-- `ASL/Algorithms/InversionCountFast.h`
 - `ASL/Algorithms/KShortestPaths.h`
-- `ASL/Algorithms/KadaneFast.h`
-- `ASL/Algorithms/LcsFast.h`
 - `ASL/Algorithms/LevenshteinAutomaton.h`
 - `ASL/Algorithms/LiChaoTree.h`
 - `ASL/Algorithms/LinearBasis.h`
 - `ASL/Algorithms/LinearSorts.h`
 - `ASL/Algorithms/LinkCutTree.h`
 - `ASL/Algorithms/LocalitySensitive.h`
-- `ASL/Algorithms/LongestRunFast.h`
 - `ASL/Algorithms/LyndonFactorization.h`
-- `ASL/Algorithms/MajorityFast.h`
 - `ASL/Algorithms/Manacher.h`
-- `ASL/Algorithms/MatrixMultiplyFast.h`
+- `ASL/Algorithms/MaxProductSubarray.h`
 - `ASL/Algorithms/MaximalClique.h`
 - `ASL/Algorithms/MaximumClique.h`
 - `ASL/Algorithms/MaximumIndependentSet.h`
-- `ASL/Algorithms/MedianOfTwoSortedFast.h`
 - `ASL/Algorithms/MedianStream.h`
-- `ASL/Algorithms/MergeKFast.h`
 - `ASL/Algorithms/MergeSortTree.h`
 - `ASL/Algorithms/MerkleTree.h`
 - `ASL/Algorithms/MetricIndex.h`
@@ -99,38 +84,28 @@
 - `ASL/Algorithms/MiscAlgorithms.h`
 - `ASL/Algorithms/MisraGries.h`
 - `ASL/Algorithms/MoAlgorithm.h`
+- `ASL/Algorithms/ModularExponent.h`
 - `ASL/Algorithms/Monotonic.h`
-- `ASL/Algorithms/MonotonicSearchFast.h`
 - `ASL/Algorithms/MortonCode.h`
 - `ASL/Algorithms/MoveToFront.h`
-- `ASL/Algorithms/NextGreaterFast.h`
-- `ASL/Algorithms/NextPermutationFast.h`
 - `ASL/Algorithms/Octree.h`
 - `ASL/Algorithms/OrderStatisticTree.h`
-- `ASL/Algorithms/PairSumFast.h`
-- `ASL/Algorithms/PartitionFast.h`
 - `ASL/Algorithms/PolynomialAlgorithms.h`
 - `ASL/Algorithms/PolynomialInterpolation.h`
-- `ASL/Algorithms/PrefixFunctionFast.h`
-- `ASL/Algorithms/PrefixSumFast.h`
 - `ASL/Algorithms/RadixSort.h`
 - `ASL/Algorithms/RadixSortLsd.h`
 - `ASL/Algorithms/RadixTree.h`
 - `ASL/Algorithms/RangeStructures.h`
 - `ASL/Algorithms/RendezvousHashing.h`
 - `ASL/Algorithms/ReservoirSampling.h`
-- `ASL/Algorithms/RotateFast.h`
 - `ASL/Algorithms/Search.h`
 - `ASL/Algorithms/SearchTrees.h`
 - `ASL/Algorithms/SegmentTree.h`
 - `ASL/Algorithms/SegmentTree2D.h`
 - `ASL/Algorithms/SegmentTreeBeats.h`
 - `ASL/Algorithms/SequenceAlgorithms.h`
-- `ASL/Algorithms/SieveFast.h`
 - `ASL/Algorithms/SimplexNoise.h`
-- `ASL/Algorithms/SlidingWindowFast.h`
 - `ASL/Algorithms/Sort.h`
-- `ASL/Algorithms/SortedSetOpsFast.h`
 - `ASL/Algorithms/Sorting.h`
 - `ASL/Algorithms/SpaceFilling.h`
 - `ASL/Algorithms/SparseTable.h`
@@ -139,23 +114,21 @@
 - `ASL/Algorithms/StreamingSketches.h`
 - `ASL/Algorithms/StringMatching.h`
 - `ASL/Algorithms/StronglyConnectedComponents.h`
-- `ASL/Algorithms/SubsequenceFast.h`
+- `ASL/Algorithms/SubsetSumBits.h`
 - `ASL/Algorithms/SubsetTransform.h`
 - `ASL/Algorithms/SuffixArray.h`
 - `ASL/Algorithms/SuffixAutomaton.h`
 - `ASL/Algorithms/SuffixTree.h`
 - `ASL/Algorithms/TernarySearchTree.h`
+- `ASL/Algorithms/ThreeSumCount.h`
 - `ASL/Algorithms/TimSortLite.h`
-- `ASL/Algorithms/TopKFast.h`
 - `ASL/Algorithms/TopKHeap.h`
-- `ASL/Algorithms/TransposeFast.h`
 - `ASL/Algorithms/TravelingSalesman.h`
 - `ASL/Algorithms/TreapMap.h`
 - `ASL/Algorithms/TreeIsomorphism.h`
 - `ASL/Algorithms/TrieAndKeyValue.h`
 - `ASL/Algorithms/UnionFind.h`
 - `ASL/Algorithms/ZAlgorithm.h`
-- `ASL/Algorithms/ZFunctionFast.h`
 - `ASL/Algorithms/ZOrderMorton.h`
 - `ASL/Algorithms/ZobristHash.h`
 - `Extension/Algorithms/ArraySweepClassics.h`
@@ -843,7 +816,7 @@ static void PushHeap(Iterator first, Iterator last, Compare compare = Compare())
 - 参数 `last`：其类型与用途由方法签名决定。
 - 参数 `compare`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-## ASL/Algorithms/AnagramFast.h
+## ASL/Algorithms/Algorithms.h
 
 #### `AnagramFast`（类型）
 
@@ -893,6 +866,1903 @@ static bool IsPalindromePermutation(StringView text) noexcept
 
 - 参数 `text`：输入字节串。
 - 返回：可以重排为回文返回 true。
+#### `BinarySearchFast`（类型）
+
+```cpp
+class BinarySearchFast final {
+```
+
+有序连续区间的二分/指数搜索工具。
+
+#### `BinarySearchFast::Range`（类型）
+
+```cpp
+struct Range {
+```
+
+等值或插入位置区间。
+
+#### `BinarySearchFast::Range::Begin`（字段）
+
+```cpp
+SizeType Begin
+```
+
+第一个不小于目标值的下标。
+
+#### `BinarySearchFast::Range::End`（字段）
+
+```cpp
+SizeType End
+```
+
+第一个大于目标值的下标（半开区间末端）。
+
+#### `BinarySearchFast::Range::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+区间是否为空。
+
+- 返回：Begin >= End 时返回 true。
+#### `BinarySearchFast::Range::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+区间内元素个数。
+
+- 返回：End - Begin。
+#### `BinarySearchFast::BinarySearchFast`（方法）
+
+```cpp
+BinarySearchFast()
+```
+
+静态类，禁止实例化。
+
+#### `BinarySearchFast::LowerBound`（方法）
+
+```cpp
+static SizeType LowerBound(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+查找第一个满足 !comparison(data[i], value) 的下标。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数（须按 comparison 非递减排列）。
+- 参数 `value`：目标值。
+- 参数 `comparison`：元素与目标的比较器，返回 element < value。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：下界下标，范围 [0, count]。
+#### `BinarySearchFast::UpperBound`（方法）
+
+```cpp
+static SizeType UpperBound(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+查找第一个满足 comparison(value, data[i]) 的下标。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：目标与元素的比较器，返回 value < element。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：上界下标，范围 [0, count]。
+#### `BinarySearchFast::EqualRange`（方法）
+
+```cpp
+static Range EqualRange(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+用同一比较器求等值元素的半开下标区间。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器，返回 element < value。
+- 返回：等值范围；不存在时 Begin == End。
+#### `BinarySearchFast::Contains`（方法）
+
+```cpp
+static bool Contains(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+判断有序数组中是否存在等值元素。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器。
+- 返回：存在返回 true。
+#### `BinarySearchFast::GallopingLowerBound`（方法）
+
+```cpp
+static SizeType GallopingLowerBound(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+指数（galloping）下界搜索：从前端按 1,2,4,... 扩张后折半。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器。
+- 返回：下界下标，与 LowerBound 完全一致。
+#### `BinarySearchFast::Rank`（方法）
+
+```cpp
+static SizeType Rank(const T* data, SizeType count, const T& value, TComparison comparison)
+```
+
+统计严格小于目标值的元素个数（在有序数组中等价于下界）。
+
+- 参数 `data`：有序数组首指针。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：元素与目标的比较器。
+- 返回：小于目标值的元素数。
+#### `BitonicSearchFast`（类型）
+
+```cpp
+class BitonicSearchFast final {
+```
+
+双调（山形）序列峰顶定位与查找工具。
+
+#### `BitonicSearchFast::BitonicSearchFast`（方法）
+
+```cpp
+BitonicSearchFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitonicSearchFast::FindPeak`（方法）
+
+```cpp
+static SizeType FindPeak(const Int32* data, SizeType count) noexcept
+```
+
+求双调序列最大元素下标（并列时取较早者）。
+
+- 参数 `data`：先增后减序列。
+- 参数 `count`：元素个数。
+- 返回：峰顶下标；空序列或空指针返回 0。
+#### `BitonicSearchFast::IsBitonic`（方法）
+
+```cpp
+static bool IsBitonic(const Int32* data, SizeType count) noexcept
+```
+
+判断序列是否先严格递增后严格递减（允许单侧）。
+
+- 参数 `data`：序列。
+- 参数 `count`：元素个数。
+- 返回：符合双调返回 true。
+#### `BitonicSearchFast::Contains`（方法）
+
+```cpp
+static bool Contains(const Int32* data, SizeType count, Int32 target) noexcept
+```
+
+在双调序列中查找目标值。
+
+- 参数 `data`：先增后减序列。
+- 参数 `count`：元素个数。
+- 参数 `target`：目标值。
+- 返回：找到返回 true。
+#### `BitReverseFast`（类型）
+
+```cpp
+class BitReverseFast final {
+```
+
+位序翻转工具。
+
+#### `BitReverseFast::BitReverseFast`（方法）
+
+```cpp
+BitReverseFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitReverseFast::Reverse8`（方法）
+
+```cpp
+static UInt8 Reverse8(UInt8 value) noexcept
+```
+
+翻转 8 位整数的位顺序。
+
+- 参数 `value`：输入字节。
+- 返回：位反转结果。
+#### `BitReverseFast::Reverse16`（方法）
+
+```cpp
+static UInt16 Reverse16(UInt16 value) noexcept
+```
+
+翻转 16 位整数的位顺序。
+
+- 参数 `value`：输入值。
+- 返回：位反转结果。
+#### `BitReverseFast::Reverse32`（方法）
+
+```cpp
+static UInt32 Reverse32(UInt32 value) noexcept
+```
+
+翻转 32 位整数的位顺序。
+
+- 参数 `value`：输入值。
+- 返回：位反转结果。
+#### `BitReverseFast::Reverse64`（方法）
+
+```cpp
+static UInt64 Reverse64(UInt64 value) noexcept
+```
+
+翻转 64 位整数的位顺序。
+
+- 参数 `value`：输入值。
+- 返回：位反转结果。
+#### `BitReverseFast::ReverseBitsInPlace`（方法）
+
+```cpp
+static void ReverseBitsInPlace(UInt8* data, SizeType length) noexcept
+```
+
+原地反转字节序列的整个位序（字节倒序且每字节位翻转）。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
+#### `HullPoint`（类型）
+
+```cpp
+struct HullPoint {
+```
+
+二维整数点。
+
+#### `HullPoint::X`（字段）
+
+```cpp
+Int32 X
+```
+
+X 坐标。
+
+#### `HullPoint::Y`（字段）
+
+```cpp
+Int32 Y
+```
+
+Y 坐标。
+
+#### `ConvexHullFast`（类型）
+
+```cpp
+class ConvexHullFast final {
+```
+
+Andrew 单调链凸包与几何查询工具。
+
+#### `ConvexHullFast::ConvexHullFast`（方法）
+
+```cpp
+ConvexHullFast()
+```
+
+静态类，禁止实例化。
+
+#### `ConvexHullFast::Cross`（方法）
+
+```cpp
+static Int64 Cross(const HullPoint& a, const HullPoint& b, const HullPoint& c) noexcept
+```
+
+计算三点叉积 (b-a)×(c-a)。
+
+- 参数 `a`：基点。
+- 参数 `b`：第二点。
+- 参数 `c`：第三点。
+- 返回：64 位有符号叉积；正数表示左转。
+#### `ConvexHullFast::Build`（方法）
+
+```cpp
+static SizeType Build(const HullPoint* points, SizeType count, HullPoint* scratch, HullPoint* output)
+```
+
+构造逆时针凸包顶点（不含重复的首点）。
+
+- 参数 `points`：输入点数组。
+- 参数 `count`：输入点数。
+- 参数 `scratch`：长度至少 count 的排序工作区。
+- 参数 `output`：输出凸包数组，容量至少 count。
+- 返回：凸包顶点数；参数非法返回 0。
+#### `ConvexHullFast::DoubleArea`（方法）
+
+```cpp
+static UInt64 DoubleArea(const HullPoint* hull, SizeType count) noexcept
+```
+
+用鞋带公式计算凸包面积的两倍。
+
+- 参数 `hull`：逆时针凸包顶点。
+- 参数 `count`：顶点数。
+- 返回：面积绝对值 × 2；顶点不足 3 返回 0。
+#### `ConvexHullFast::Contains`（方法）
+
+```cpp
+static bool Contains(const HullPoint* hull, SizeType count, const HullPoint& point) noexcept
+```
+
+判断点是否位于逆时针凸包内或边上。
+
+- 参数 `hull`：逆时针凸包顶点。
+- 参数 `count`：顶点数。
+- 参数 `point`：待检查点。
+- 返回：在包内或边上返回 true；参数非法返回 false。
+#### `CountingSortFast`（类型）
+
+```cpp
+class CountingSortFast final {
+```
+
+小范围整数键的稳定计数排序工具。
+
+#### `CountingSortFast::CountingSortFast`（方法）
+
+```cpp
+CountingSortFast()
+```
+
+静态类，禁止实例化。
+
+#### `CountingSortFast::Histogram`（方法）
+
+```cpp
+static SizeType Histogram(const T* data, SizeType length, SizeType maxKey, UInt32* counts) noexcept
+```
+
+统计各键值出现次数（键值必须不大于 maxKey）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `maxKey`：最大键值。
+- 参数 `counts`：长度至少为 maxKey+1 的计数数组，调用前覆盖清零。
+- 类型参数 `T`：无符号整数键类型。
+- 返回：实际统计元素数；参数非法返回 0。
+#### `CountingSortFast::Sort`（方法）
+
+```cpp
+static SizeType Sort(const T* data, SizeType length, SizeType maxKey, T* output, UInt32* counts) noexcept
+```
+
+按键值升序稳定排序到独立输出缓冲。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `maxKey`：最大键值。
+- 参数 `output`：输出数组，不得与输入重叠。
+- 参数 `counts`：长度至少为 maxKey+1 的计数数组。
+- 类型参数 `T`：无符号整数键类型。
+- 返回：写出元素数；键值越界或参数非法返回 0。
+#### `CountingSortFast::SortBytes`（方法）
+
+```cpp
+static SizeType SortBytes(const UInt8* data, SizeType length, UInt8* output) noexcept
+```
+
+字节数组计数排序便捷入口（内部使用 256 项计数）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `output`：输出数组，不得与输入重叠。
+- 返回：写出字节数；空输入返回 0。
+#### `EditDistanceFast`（类型）
+
+```cpp
+class EditDistanceFast final {
+```
+
+Levenshtein 编辑距离与阈值带查询。
+
+#### `EditDistanceFast::EditDistanceFast`（方法）
+
+```cpp
+EditDistanceFast()
+```
+
+静态类，禁止实例化。
+
+#### `EditDistanceFast::Levenshtein`（方法）
+
+```cpp
+static SizeType Levenshtein(StringView left, StringView right)
+```
+
+计算完整 Levenshtein 编辑距离（插入/删除/替换各计 1）。
+
+- 参数 `left`：字符串 A。
+- 参数 `right`：字符串 B。
+- 返回：最小编辑次数。
+#### `EditDistanceFast::WithinDistance`（方法）
+
+```cpp
+static bool WithinDistance(StringView left, StringView right, SizeType maxDistance, SizeType* distance = nullptr)
+```
+
+判断编辑距离是否不超过阈值，并可选返回精确距离。
+
+- 参数 `left`：字符串 A。
+- 参数 `right`：字符串 B。
+- 参数 `maxDistance`：允许的最大编辑距离。
+- 参数 `distance`：可选：在距离 ≤ maxDistance 时写入精确值，否则保持不变。
+- 返回：距离 ≤ maxDistance 返回 true，否则 false。
+#### `HeapSortFast`（类型）
+
+```cpp
+class HeapSortFast final {
+```
+
+原地堆排序与最大堆检查工具。
+
+#### `HeapSortFast::HeapSortFast`（方法）
+
+```cpp
+HeapSortFast()
+```
+
+静态类，禁止实例化。
+
+#### `HeapSortFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count)
+```
+
+原地按升序排序（最大堆提取到尾部）。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较与移动的类型。
+#### `HeapSortFast::SortDescending`（方法）
+
+```cpp
+static void SortDescending(T* data, SizeType count)
+```
+
+原地按降序排序（最小堆提取到尾部）。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较与移动的类型。
+#### `HeapSortFast::IsMaxHeap`（方法）
+
+```cpp
+static bool IsMaxHeap(const T* data, SizeType count) noexcept
+```
+
+检查数组是否满足最大堆性质。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：所有父节点都不小于子节点返回 true；空数组返回 true。
+#### `HistogramFast`（类型）
+
+```cpp
+class HistogramFast final {
+```
+
+256 桶字节直方图统计工具。
+
+#### `HistogramFast::HistogramFast`（方法）
+
+```cpp
+HistogramFast()
+```
+
+静态类，禁止实例化。
+
+#### `HistogramFast::Build`（方法）
+
+```cpp
+static void Build(const UInt8* data, SizeType count, SizeType* histogram) noexcept
+```
+
+统计字节数组出现次数，覆盖写入 256 项计数。
+
+- 参数 `data`：字节数组首指针（可为空，此时 count 须为 0）。
+- 参数 `count`：字节数。
+- 参数 `histogram`：调用方提供的 256 项计数数组。
+#### `HistogramFast::Build`（方法）
+
+```cpp
+static void Build(StringView text, SizeType* histogram) noexcept
+```
+
+统计字符串字节的出现次数。
+
+- 参数 `text`：输入文本。
+- 参数 `histogram`：调用方提供的 256 项计数数组。
+#### `HistogramFast::Prefix`（方法）
+
+```cpp
+static void Prefix(const SizeType* histogram, SizeType* prefix) noexcept
+```
+
+计算包含式前缀和：prefix[i] 为字节 0..i 的总数。
+
+- 参数 `histogram`：256 项计数数组。
+- 参数 `prefix`：256 项前缀输出数组。
+#### `HistogramFast::Mode`（方法）
+
+```cpp
+static UInt8 Mode(const SizeType* histogram, SizeType* outCount = nullptr) noexcept
+```
+
+求出现次数最多的字节（并列取较小值）。
+
+- 参数 `histogram`：256 项计数数组。
+- 参数 `outCount`：可选：写入该字节的出现次数。
+- 返回：众数字节；所有计数为 0 时返回 0。
+#### `HistogramFast::CountRange`（方法）
+
+```cpp
+static SizeType CountRange(const SizeType* prefix, UInt8 low, UInt8 high) noexcept
+```
+
+统计值落在闭区间 [low, high] 的字节数，使用前缀数组 O(1) 查询。
+
+- 参数 `prefix`：Prefix 产生的 256 项前缀数组。
+- 参数 `low`：下界字节（含）。
+- 参数 `high`：上界字节（含）。
+- 返回：区间计数；low > high 或空指针返回 0。
+#### `HistogramFast::DistinctCount`（方法）
+
+```cpp
+static SizeType DistinctCount(const SizeType* histogram) noexcept
+```
+
+统计出现次数非零的字节种类数。
+
+- 参数 `histogram`：256 项计数数组。
+- 返回：不同字节值个数。
+#### `HistogramFast::EntropyBits`（方法）
+
+```cpp
+static double EntropyBits(const SizeType* histogram, SizeType total) noexcept
+```
+
+按直方图计算以 2 为底的香农熵（单位 bit/字节）。
+
+- 参数 `histogram`：256 项计数数组。
+- 参数 `total`：字节总数（通常为 Prefix 的最后一项）。
+- 返回：熵值；total 为 0 返回 0。
+#### `InversionCountFast`（类型）
+
+```cpp
+class InversionCountFast final {
+```
+
+逆序对计数与相邻交换距离计算工具。
+
+#### `InversionCountFast::InversionCountFast`（方法）
+
+```cpp
+InversionCountFast()
+```
+
+静态类，禁止实例化。
+
+#### `InversionCountFast::Count`（方法）
+
+```cpp
+static bool Count(const T* data, SizeType count, T* workspace, UInt64& inversions)
+```
+
+统计逆序对数量（i<j 且 data[i]>data[j]）。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `workspace`：长度至少为 count 的外部工作区。
+- 参数 `inversions`：成功时写入逆序对数量。
+- 类型参数 `T`：支持小于比较与拷贝赋值的类型。
+- 返回：成功返回 true；count>1 且空指针时返回 false 且不改输出。
+#### `InversionCountFast::CountNaive`（方法）
+
+```cpp
+static UInt64 CountNaive(const T* data, SizeType count) noexcept
+```
+
+以小规模朴素比较统计逆序对（用于小数组或对拍）。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：逆序对数量；空指针或不足两个元素返回 0。
+#### `KadaneFast`（类型）
+
+```cpp
+class KadaneFast final {
+```
+
+最大与最小连续子段和计算工具。
+
+#### `KadaneFast::KadaneFast`（方法）
+
+```cpp
+KadaneFast()
+```
+
+静态类，禁止实例化。
+
+#### `KadaneFast::MaxSum`（方法）
+
+```cpp
+static T MaxSum(const T* data, SizeType count)
+```
+
+计算最大连续子段和。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持加法与大于比较的有符号数值类型。
+- 返回：最大子段和；空序列或空指针返回 T{}。
+#### `KadaneFast::MaxRange`（方法）
+
+```cpp
+static T MaxRange(const T* data, SizeType count, SizeType& begin, SizeType& end)
+```
+
+计算最大连续子段和并输出区间 [begin, end)。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 参数 `begin`：成功时写入起始下标。
+- 参数 `end`：成功时写入结束下标（不含）。
+- 类型参数 `T`：支持加法与大于比较的有符号数值类型。
+- 返回：最大子段和；空序列返回 T{} 且区间为 [0,0)。
+#### `KadaneFast::MinSum`（方法）
+
+```cpp
+static T MinSum(const T* data, SizeType count)
+```
+
+计算最小连续子段和。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持加法与小于比较的有符号数值类型。
+- 返回：最小子段和；空序列或空指针返回 T{}。
+#### `KadaneFast::MinRange`（方法）
+
+```cpp
+static T MinRange(const T* data, SizeType count, SizeType& begin, SizeType& end)
+```
+
+计算最小连续子段和并输出区间 [begin, end)。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 参数 `begin`：成功时写入起始下标。
+- 参数 `end`：成功时写入结束下标（不含）。
+- 类型参数 `T`：支持加法与小于比较的有符号数值类型。
+- 返回：最小子段和；空序列返回 T{} 且区间为 [0,0)。
+#### `LcsFast`（类型）
+
+```cpp
+class LcsFast final {
+```
+
+位并行最长公共子序列长度计算。
+
+#### `LcsFast::LcsFast`（方法）
+
+```cpp
+LcsFast()
+```
+
+静态类，禁止实例化。
+
+#### `LcsFast::Length`（方法）
+
+```cpp
+static SizeType Length(StringView left, StringView right)
+```
+
+计算两个字符串的最长公共子序列长度。
+
+- 参数 `left`：字符串 A（作为位图列）。
+- 参数 `right`：字符串 B（作为扫描行）。
+- 返回：LCS 长度；任一为空返回 0。
+#### `LongestRunFast`（类型）
+
+```cpp
+class LongestRunFast final {
+```
+
+连续相同字节游程统计工具。
+
+#### `LongestRunFast::LongestRunFast`（方法）
+
+```cpp
+LongestRunFast()
+```
+
+静态类，禁止实例化。
+
+#### `LongestRunFast::LongestRun`（方法）
+
+```cpp
+static SizeType LongestRun(const UInt8* data, SizeType count, UInt8 value, SizeType* start = nullptr) noexcept
+```
+
+统计指定字节值的最长连续游程。
+
+- 参数 `data`：字节数组；count 为 0 时可为空。
+- 参数 `count`：字节数。
+- 参数 `value`：要匹配的字节值。
+- 参数 `start`：可选输出：最长游程起始下标。
+- 返回：最长游程长度；无匹配返回 0。
+#### `LongestRunFast::LongestEqualRun`（方法）
+
+```cpp
+static SizeType LongestEqualRun(const UInt8* data, SizeType count, SizeType& start, UInt8& value) noexcept
+```
+
+统计任意字节值的最长连续游程。
+
+- 参数 `data`：字节数组。
+- 参数 `count`：字节数。
+- 参数 `start`：输出：最长游程起始下标（无数据为 0）。
+- 参数 `value`：输出：最长游程的字节值（无数据为 0）。
+- 返回：最长游程长度。
+#### `LongestRunFast::CountRuns`（方法）
+
+```cpp
+static SizeType CountRuns(const UInt8* data, SizeType count) noexcept
+```
+
+统计字节数组中极大连续游程的段数。
+
+- 参数 `data`：字节数组。
+- 参数 `count`：字节数。
+- 返回：游程段数；空输入返回 0。
+#### `MajorityFast`（类型）
+
+```cpp
+class MajorityFast final {
+```
+
+Boyer-Moore 多数元素候选与确认工具。
+
+#### `MajorityFast::MajorityFast`（方法）
+
+```cpp
+MajorityFast()
+```
+
+静态类，禁止实例化。
+
+#### `MajorityFast::Candidate`（方法）
+
+```cpp
+static bool Candidate(const T* data, SizeType count, T& candidate)
+```
+
+通过投票得到多数候选（不保证真的过半）。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 参数 `candidate`：非空时写入候选值。
+- 类型参数 `T`：支持相等比较与默认构造的类型。
+- 返回：序列非空返回 true；空指针或空序列返回 false。
+#### `MajorityFast::Count`（方法）
+
+```cpp
+static SizeType Count(const T* data, SizeType count, const T& value) noexcept
+```
+
+统计指定值在序列中出现次数。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 参数 `value`：待统计值。
+- 类型参数 `T`：支持相等比较的类型。
+- 返回：出现次数；空指针返回 0。
+#### `MajorityFast::IsMajority`（方法）
+
+```cpp
+static bool IsMajority(const T* data, SizeType count, const T& value) noexcept
+```
+
+判断指定值是否严格超过元素总数的一半。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 参数 `value`：待判断值。
+- 类型参数 `T`：支持相等比较的类型。
+- 返回：出现次数大于 count/2 返回 true。
+#### `MajorityFast::Find`（方法）
+
+```cpp
+static bool Find(const T* data, SizeType count, T& result, SizeType& frequency)
+```
+
+查找严格多数元素并返回其出现次数。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 参数 `result`：找到时写入多数元素。
+- 参数 `frequency`：找到时写入出现次数。
+- 类型参数 `T`：支持相等比较与默认构造的类型。
+- 返回：存在严格多数返回 true；否则返回 false 且输出不变。
+#### `MatrixMultiplyFast`（类型）
+
+```cpp
+class MatrixMultiplyFast final {
+```
+
+行主序整数矩阵基础运算工具。
+
+#### `MatrixMultiplyFast::MatrixMultiplyFast`（方法）
+
+```cpp
+MatrixMultiplyFast()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixMultiplyFast::Multiply`（方法）
+
+```cpp
+static bool Multiply(const Int32* a, SizeType rowsA, SizeType colsA, const Int32* b, SizeType colsB, Int32* scratch, Int64* output) noexcept
+```
+
+计算 A(rowsA×colsA) × B(colsA×colsB)。
+
+- 参数 `a`：左矩阵行主序数据。
+- 参数 `rowsA`：左矩阵行数。
+- 参数 `colsA`：左矩阵列数，也等于 B 行数。
+- 参数 `b`：右矩阵行主序数据。
+- 参数 `colsB`：右矩阵列数。
+- 参数 `scratch`：B 转置工作区，长度 colsA×colsB。
+- 参数 `output`：输出矩阵，长度 rowsA×colsB。
+- 返回：成功返回 true；空指针或维度为 0 返回 false。
+#### `MatrixMultiplyFast::Add`（方法）
+
+```cpp
+static bool Add(const Int64* a, const Int64* b, SizeType count, Int64* output) noexcept
+```
+
+逐元素相加两个 Int64 矩阵。
+
+- 参数 `a`：左矩阵。
+- 参数 `b`：右矩阵。
+- 参数 `count`：元素总数。
+- 参数 `output`：输出数组。
+- 返回：成功返回 true；空指针返回 false，空长度返回 true。
+#### `MatrixMultiplyFast::Trace`（方法）
+
+```cpp
+static bool Trace(const Int64* matrix, SizeType size, Int64& result) noexcept
+```
+
+计算 size×size 方阵的迹。
+
+- 参数 `matrix`：方阵数据。
+- 参数 `size`：边长。
+- 参数 `result`：成功时写入主对角线之和。
+- 返回：成功返回 true；空指针或 size 为 0 返回 false。
+#### `MedianOfTwoSortedFast`（类型）
+
+```cpp
+class MedianOfTwoSortedFast final {
+```
+
+两条升序 Int32 数组的中位数与顺序统计工具。
+
+#### `MedianOfTwoSortedFast::MedianOfTwoSortedFast`（方法）
+
+```cpp
+MedianOfTwoSortedFast()
+```
+
+静态类，禁止实例化。
+
+#### `MedianOfTwoSortedFast::FindMedian`（方法）
+
+```cpp
+static bool FindMedian(const Int32* left, SizeType leftCount, const Int32* right, SizeType rightCount, double& result) noexcept
+```
+
+计算两个升序数组中位数。
+
+- 参数 `left`：第一条升序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：第二条升序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `result`：成功时写入中位数。
+- 返回：至少有一个元素且指针有效返回 true。
+#### `MedianOfTwoSortedFast::Kth`（方法）
+
+```cpp
+static bool Kth(const Int32* left, SizeType leftCount, const Int32* right, SizeType rightCount, SizeType k, Int32& result) noexcept
+```
+
+查找合并后第 k 小元素（0 基）。
+
+- 参数 `left`：第一条升序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：第二条升序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `k`：0 基序号，必须小于两数组长度之和。
+- 参数 `result`：成功时写入第 k 小元素。
+- 返回：参数合法返回 true。
+#### `MergeKFast`（类型）
+
+```cpp
+class MergeKFast final {
+```
+
+k 路有序 UInt32 数组归并工具。
+
+#### `MergeKFast::MergeKFast`（方法）
+
+```cpp
+MergeKFast()
+```
+
+静态类，禁止实例化。
+
+#### `MergeKFast::TotalLength`（方法）
+
+```cpp
+static SizeType TotalLength(const SizeType* lengths, SizeType streamCount) noexcept
+```
+
+统计 k 条输入数组的元素总数。
+
+- 参数 `lengths`：长度数组。
+- 参数 `streamCount`：流个数。
+- 返回：元素总数；空指针返回 0。
+#### `MergeKFast::Merge`（方法）
+
+```cpp
+static SizeType Merge( const UInt32* const* streams, const SizeType* lengths, SizeType streamCount, UInt32* output, SizeType outputCapacity, UInt32* heapValues, SizeType* heapStreams, SizeType* heapPositions, SizeType heapCapacity) noexcept
+```
+
+把 k 条升序 UInt32 数组归并到输出缓冲。
+
+- 参数 `streams`：升序数组指针数组。
+- 参数 `lengths`：每条流的长度。
+- 参数 `streamCount`：流个数。
+- 参数 `output`：输出数组。
+- 参数 `outputCapacity`：输出容量。
+- 参数 `heapValues`：堆值数组，容量至少 streamCount。
+- 参数 `heapStreams`：堆元素所属流下标数组。
+- 参数 `heapPositions`：堆元素在流内的下标数组。
+- 参数 `heapCapacity`：三个堆数组的长度。
+- 返回：实际写出元素数；参数非法返回 0。
+#### `MonotonicSearchFast`（类型）
+
+```cpp
+class MonotonicSearchFast final {
+```
+
+单调、旋转有序序列的定位与查找工具。
+
+#### `MonotonicSearchFast::MonotonicSearchFast`（方法）
+
+```cpp
+MonotonicSearchFast()
+```
+
+静态类，禁止实例化。
+
+#### `MonotonicSearchFast::IsNonDecreasing`（方法）
+
+```cpp
+static bool IsNonDecreasing(const T* data, SizeType count) noexcept
+```
+
+判断序列是否非降有序。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：任一相邻逆序都不存在返回 true；空或单元素返回 true。
+#### `MonotonicSearchFast::RotationPoint`（方法）
+
+```cpp
+static SizeType RotationPoint(const T* data, SizeType count) noexcept
+```
+
+在无重复旋转升序数组中查找最小元素下标（旋转点）。
+
+- 参数 `data`：旋转后的升序数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较且无重复的类型。
+- 返回：最小元素下标；空数组返回 0。
+#### `MonotonicSearchFast::ContainsRotated`（方法）
+
+```cpp
+static bool ContainsRotated(const T* data, SizeType count, const T& value) noexcept
+```
+
+在无重复旋转升序数组中二分查找目标值。
+
+- 参数 `data`：旋转后的升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：目标值。
+- 类型参数 `T`：支持小于与相等比较且无重复的类型。
+- 返回：找到返回 true；空指针或未找到返回 false。
+#### `MonotonicSearchFast::LongestNonDecreasingRun`（方法）
+
+```cpp
+static SizeType LongestNonDecreasingRun(const T* data, SizeType count) noexcept
+```
+
+计算最长连续非降子段长度。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：最长连续非降段长度；空序列返回 0。
+#### `MonotonicSearchFast::LongestStrictlyIncreasingRun`（方法）
+
+```cpp
+static SizeType LongestStrictlyIncreasingRun(const T* data, SizeType count) noexcept
+```
+
+计算最长连续严格递增子段长度。
+
+- 参数 `data`：序列首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：最长连续严格递增段长度；空序列返回 0。
+#### `NextGreaterFast`（类型）
+
+```cpp
+class NextGreaterFast final {
+```
+
+基于单调栈的相邻更大/更小元素定位。
+
+#### `NextGreaterFast::NextGreaterFast`（方法）
+
+```cpp
+NextGreaterFast()
+```
+
+静态类，禁止实例化。
+
+#### `NextGreaterFast::NextGreater`（方法）
+
+```cpp
+static void NextGreater(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个严格更大的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组（长度至少 count）；无解写 InvalidIndex。
+#### `NextGreaterFast::NextGreaterOrEqual`（方法）
+
+```cpp
+static void NextGreaterOrEqual(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个大于等于的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组；无解写 InvalidIndex。
+#### `NextGreaterFast::NextSmaller`（方法）
+
+```cpp
+static void NextSmaller(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个严格更小的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组；无解写 InvalidIndex。
+#### `NextGreaterFast::NextSmallerOrEqual`（方法）
+
+```cpp
+static void NextSmallerOrEqual(const T* data, SizeType count, SizeType* output)
+```
+
+对每个位置求右侧第一个小于等于的元素下标。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组；无解写 InvalidIndex。
+#### `NextPermutationFast`（类型）
+
+```cpp
+class NextPermutationFast final {
+```
+
+数组字典序排列推进与端点判断工具。
+
+#### `NextPermutationFast::NextPermutationFast`（方法）
+
+```cpp
+NextPermutationFast()
+```
+
+静态类，禁止实例化。
+
+#### `NextPermutationFast::NextPermutation`（方法）
+
+```cpp
+static bool NextPermutation(T* data, SizeType count) noexcept
+```
+
+把序列推进到字典序下一个排列。
+
+- 参数 `data`：当前排列数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：可交换且支持小于比较的类型。
+- 返回：存在下一个排列返回 true；已是最后一个排列时反转为首个并返回 false。
+#### `NextPermutationFast::PreviousPermutation`（方法）
+
+```cpp
+static bool PreviousPermutation(T* data, SizeType count) noexcept
+```
+
+把序列回退到字典序上一个排列。
+
+- 参数 `data`：当前排列数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：可交换且支持小于比较的类型。
+- 返回：存在上一个排列返回 true；已是首个排列时反转为末尾并返回 false。
+#### `NextPermutationFast::IsFirst`（方法）
+
+```cpp
+static bool IsFirst(const T* data, SizeType count) noexcept
+```
+
+判断序列是否处于字典序最小排列（非降序，允许重复）。
+
+- 参数 `data`：序列数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：非降序返回 true；空指针或空序列返回 true。
+#### `NextPermutationFast::IsLast`（方法）
+
+```cpp
+static bool IsLast(const T* data, SizeType count) noexcept
+```
+
+判断序列是否处于字典序最大排列（非升序，允许重复）。
+
+- 参数 `data`：序列数组。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：非升序返回 true；空指针或空序列返回 true。
+#### `PairSumFast`（类型）
+
+```cpp
+class PairSumFast final {
+```
+
+升序数组双指针配对求和工具。
+
+#### `PairSumFast::PairSumFast`（方法）
+
+```cpp
+PairSumFast()
+```
+
+静态类，禁止实例化。
+
+#### `PairSumFast::HasPairWithSum`（方法）
+
+```cpp
+static bool HasPairWithSum(const T* data, SizeType count, const T& target)
+```
+
+判断是否存在两个不同下标元素之和等于目标值。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `target`：目标和。
+- 类型参数 `T`：支持加法与小于比较的类型。
+- 返回：存在返回 true；数组为空或不足两个元素返回 false。
+#### `PairSumFast::CountPairsWithSum`（方法）
+
+```cpp
+static SizeType CountPairsWithSum(const T* data, SizeType count, const T& target)
+```
+
+统计和等于目标值的不同下标对数。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `target`：目标和。
+- 类型参数 `T`：支持加法、小于与相等比较的类型。
+- 返回：满足 i<j 且 data[i]+data[j]==target 的对数。
+#### `PairSumFast::CountPairsLessThan`（方法）
+
+```cpp
+static SizeType CountPairsLessThan(const T* data, SizeType count, const T& limit)
+```
+
+统计和严格小于上界的下标对数。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `limit`：严格上界。
+- 类型参数 `T`：支持加法与小于比较的类型。
+- 返回：满足 i<j 且 data[i]+data[j]<limit 的对数。
+#### `PartitionFast`（类型）
+
+```cpp
+class PartitionFast final {
+```
+
+原地数组划分与第 k 小选择算法。
+
+#### `PartitionFast::PartitionFast`（方法）
+
+```cpp
+PartitionFast()
+```
+
+静态类，禁止实例化。
+
+#### `PartitionFast::ThreeWay`（方法）
+
+```cpp
+static SizeType ThreeWay(T* data, SizeType count, const T& pivot, TComparison comparison, SizeType& lessEnd, SizeType& greaterBegin)
+```
+
+荷兰国旗三路划分：小于主元、等于主元、大于主元。
+
+- 参数 `data`：可写数组。
+- 参数 `count`：元素个数。
+- 参数 `pivot`：主元值（按值传入，避免原地搬移影响比较）。
+- 参数 `comparison`：严格弱序比较器。
+- 参数 `lessEnd`：输出：小于主元区间的结束下标（等于区起点）。
+- 参数 `greaterBegin`：输出：大于主元区间的起始下标（等于区终点）。
+- 类型参数 `T`：元素类型，须可移动赋值与拷贝。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：等于主元的元素个数。
+#### `PartitionFast::NthElement`（方法）
+
+```cpp
+static void NthElement(T* data, SizeType count, SizeType nth, TComparison comparison)
+```
+
+将数组重排，使下标 nth 处元素等于整体排序后的该位置元素。
+
+- 参数 `data`：可写数组。
+- 参数 `count`：元素个数。
+- 参数 `nth`：目标下标，须小于 count。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型，须可移动赋值与拷贝。
+- 类型参数 `TComparison`：严格弱序比较器。
+#### `PrefixFunctionFast`（类型）
+
+```cpp
+class PrefixFunctionFast final {
+```
+
+KMP 前缀函数计算与线性模式匹配。
+
+#### `PrefixFunctionFast::PrefixFunctionFast`（方法）
+
+```cpp
+PrefixFunctionFast()
+```
+
+静态类，禁止实例化。
+
+#### `PrefixFunctionFast::Compute`（方法）
+
+```cpp
+static void Compute(const char* data, SizeType length, SizeType* pi) noexcept
+```
+
+计算字节串的前缀函数（最长相等真前后缀长度）。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
+- 参数 `pi`：输出数组，长度至少 length。
+#### `PrefixFunctionFast::FindAll`（方法）
+
+```cpp
+static SizeType FindAll(StringView text, StringView pattern, Collections::List<SizeType>& positions)
+```
+
+查找模式在文本中的全部起始位置（允许重叠）。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：模式；空模式不产生匹配。
+- 参数 `positions`：输出位置列表（先清空）。
+- 返回：匹配次数。
+#### `PrefixFunctionFast::LongestBorder`（方法）
+
+```cpp
+static SizeType LongestBorder(StringView text)
+```
+
+返回串的最长相等真前后缀长度。
+
+- 参数 `text`：文本。
+- 返回：最长 border 长度；空串返回 0。
+#### `PrefixSumFast`（类型）
+
+```cpp
+class PrefixSumFast final {
+```
+
+连续数组前缀和计算工具。
+
+#### `PrefixSumFast::PrefixSumFast`（方法）
+
+```cpp
+PrefixSumFast()
+```
+
+静态类，禁止实例化。
+
+#### `PrefixSumFast::Inclusive`（方法）
+
+```cpp
+static void Inclusive(const T* input, SizeType count, T* output) noexcept
+```
+
+计算包含式前缀和（out[i] = sum(in[0..i])）。
+
+- 参数 `input`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，至少容纳 count 个元素（可与 input 相同）。
+- 类型参数 `T`：整数类型。
+#### `PrefixSumFast::Exclusive`（方法）
+
+```cpp
+static void Exclusive(const T* input, SizeType count, T* output) noexcept
+```
+
+计算排除式前缀和（out[0]=0，out[i+1] 为前 i+1 项和）。
+
+- 参数 `input`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组，至少容纳 count+1 个元素（不可与 input 同址）。
+- 类型参数 `T`：整数类型。
+#### `PrefixSumFast::InclusiveInPlace`（方法）
+
+```cpp
+static void InclusiveInPlace(T* data, SizeType count) noexcept
+```
+
+原地把数组变为包含式前缀和。
+
+- 参数 `data`：待变换数组（就地修改）。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：整数类型。
+#### `PrefixSumFast::RangeSum`（方法）
+
+```cpp
+static T RangeSum(const T* exclusivePrefix, SizeType begin, SizeType end) noexcept
+```
+
+用排除式前缀和查询半开区间 [begin, end) 的元素和。
+
+- 参数 `exclusivePrefix`：长度为 count+1 的排除式前缀和数组。
+- 参数 `begin`：区间起点（含），须不大于 end。
+- 参数 `end`：区间终点（不含）。
+- 类型参数 `T`：整数类型。
+- 返回：区间元素之和；benign 顺序下等于 prefix[end] - prefix[begin]。
+#### `RotateFast`（类型）
+
+```cpp
+class RotateFast final {
+```
+
+数组原地旋转与反转工具。
+
+#### `RotateFast::RotateFast`（方法）
+
+```cpp
+RotateFast()
+```
+
+静态类，禁止实例化。
+
+#### `RotateFast::Reverse`（方法）
+
+```cpp
+static void Reverse(T* data, SizeType count) noexcept
+```
+
+原地反转数组。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：可交换元素类型。
+#### `RotateFast::RotateLeft`（方法）
+
+```cpp
+static void RotateLeft(T* data, SizeType count, SizeType shift) noexcept
+```
+
+原地把数组左循环移动 shift 个位置。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 参数 `shift`：左移位数，超出时按 count 取模。
+- 类型参数 `T`：可交换元素类型。
+#### `RotateFast::RotateRight`（方法）
+
+```cpp
+static void RotateRight(T* data, SizeType count, SizeType shift) noexcept
+```
+
+原地把数组右循环移动 shift 个位置。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 参数 `shift`：右移位数，超出时按 count 取模。
+- 类型参数 `T`：可交换元素类型。
+#### `RotateFast::Rotate`（方法）
+
+```cpp
+static void Rotate(T* data, SizeType count, long long offset) noexcept
+```
+
+原地把数组循环移动若干位（正数右移，负数左移）。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 参数 `offset`：有符号位移量。
+- 类型参数 `T`：可交换元素类型。
+#### `SieveFast`（类型）
+
+```cpp
+class SieveFast final {
+```
+
+素数筛与试除判定工具。
+
+#### `SieveFast::SieveFast`（方法）
+
+```cpp
+SieveFast()
+```
+
+静态类，禁止实例化。
+
+#### `SieveFast::PrimesUpTo`（方法）
+
+```cpp
+static SizeType PrimesUpTo(SizeType limit, Collections::List<SizeType>& primes)
+```
+
+筛出所有不超过 limit 的素数（升序）。
+
+- 参数 `limit`：上界（含）。
+- 参数 `primes`：输出列表（调用前清空）。
+- 返回：写入的素数个数。
+#### `SieveFast::IsPrime`（方法）
+
+```cpp
+static bool IsPrime(SizeType value) noexcept
+```
+
+用试除法判断单个整数是否为素数。
+
+- 参数 `value`：待判定整数。
+- 返回：value 为不小于 2 的素数返回 true。
+#### `SlidingWindowFast`（类型）
+
+```cpp
+class SlidingWindowFast final {
+```
+
+定长滑动窗口最大/最小/总和计算。
+
+#### `SlidingWindowFast::SlidingWindowFast`（方法）
+
+```cpp
+SlidingWindowFast()
+```
+
+静态类，禁止实例化。
+
+#### `SlidingWindowFast::Max`（方法）
+
+```cpp
+static Collections::List<Int64> Max(const Int64* data, SizeType count, SizeType window)
+```
+
+计算每个窗口的最大值。
+
+- 参数 `data`：输入数据数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
+- 返回：长度 count-window+1 的最大值列表。
+#### `SlidingWindowFast::Min`（方法）
+
+```cpp
+static Collections::List<Int64> Min(const Int64* data, SizeType count, SizeType window)
+```
+
+计算每个窗口的最小值。
+
+- 参数 `data`：输入数据数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
+- 返回：长度 count-window+1 的最小值列表。
+#### `SlidingWindowFast::Sum`（方法）
+
+```cpp
+static Collections::List<Int64> Sum(const Int64* data, SizeType count, SizeType window)
+```
+
+计算每个窗口的元素总和。
+
+- 参数 `data`：输入数据数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
+- 返回：长度 count-window+1 的窗口和列表。
+#### `SortedSetOpsFast`（类型）
+
+```cpp
+class SortedSetOpsFast final {
+```
+
+有序数组去重与集合运算。
+
+#### `SortedSetOpsFast::SortedSetOpsFast`（方法）
+
+```cpp
+SortedSetOpsFast()
+```
+
+静态类，禁止实例化。
+
+#### `SortedSetOpsFast::UniqueInPlace`（方法）
+
+```cpp
+static SizeType UniqueInPlace(T* data, SizeType count, TComparison comparison)
+```
+
+原地去除已排序数组中的相邻重复元素。
+
+- 参数 `data`：已按比较器排序的可写数组。
+- 参数 `count`：原始元素个数。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：去重后的元素个数（前缀有效）。
+#### `SortedSetOpsFast::Merge`（方法）
+
+```cpp
+static SizeType Merge(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+归并两个有序数组（保留重复）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 leftCount+rightCount。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：输出元素个数。
+#### `SortedSetOpsFast::Union`（方法）
+
+```cpp
+static SizeType Union(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+求两个有序数组的并集（去重）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 leftCount+rightCount。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：并集元素个数。
+#### `SortedSetOpsFast::Intersect`（方法）
+
+```cpp
+static SizeType Intersect(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+求两个有序数组的交集（每个值只出现一次）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 min(leftCount, rightCount)。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：交集元素个数。
+#### `SortedSetOpsFast::Difference`（方法）
+
+```cpp
+static SizeType Difference(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
+```
+
+求差集 left \ right（保留 left 中不属于 right 的元素，去重）。
+
+- 参数 `left`：左有序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：右有序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `output`：输出缓冲，容量至少 leftCount。
+- 参数 `comparison`：严格弱序比较器。
+- 类型参数 `T`：元素类型。
+- 类型参数 `TComparison`：严格弱序比较器。
+- 返回：差集元素个数。
+#### `SubsequenceFast`（类型）
+
+```cpp
+class SubsequenceFast final {
+```
+
+子序列判定、计数与最长递增长度工具。
+
+#### `SubsequenceFast::SubsequenceFast`（方法）
+
+```cpp
+SubsequenceFast()
+```
+
+静态类，禁止实例化。
+
+#### `SubsequenceFast::IsSubsequence`（方法）
+
+```cpp
+static bool IsSubsequence(StringView pattern, StringView text) noexcept
+```
+
+判断 pattern 是否为 text 的字节子序列。
+
+- 参数 `pattern`：模式视图。
+- 参数 `text`：文本视图。
+- 返回：空模式恒返回 true。
+#### `SubsequenceFast::CountSubsequence`（方法）
+
+```cpp
+static UInt64 CountSubsequence(StringView pattern, StringView text, UInt64* dp) noexcept
+```
+
+统计 pattern 在 text 中的不同子序列索引方案数（饱和到 UInt64 上限）。
+
+- 参数 `pattern`：模式视图。
+- 参数 `text`：文本视图。
+- 参数 `dp`：长度至少 pattern.Length()+1 的 UInt64 数组。
+- 返回：方案数；空模式返回 1，空指针返回 0。
+#### `SubsequenceFast::NextSubsequenceIndex`（方法）
+
+```cpp
+static bool NextSubsequenceIndex(StringView pattern, StringView text, SizeType from, SizeType& end) noexcept
+```
+
+查找从 from 起最早完成模式匹配的结束下标。
+
+- 参数 `pattern`：模式视图。
+- 参数 `text`：文本视图。
+- 参数 `from`：起始文本下标，超过长度按末尾处理。
+- 参数 `end`：成功时写入匹配结束下标。
+- 返回：找到返回 true；空模式在 from 处立即匹配成功。
+#### `SubsequenceFast::LongestIncreasingLength`（方法）
+
+```cpp
+static SizeType LongestIncreasingLength(const Int32* data, SizeType count, Int32* tails) noexcept
+```
+
+计算最长严格递增子序列长度（耐心排序）。
+
+- 参数 `data`：Int32 数组。
+- 参数 `count`：元素个数。
+- 参数 `tails`：长度至少 count 的工作数组。
+- 返回：LIS 长度；空数组返回 0。
+#### `TopKFast`（类型）
+
+```cpp
+class TopKFast final {
+```
+
+从数组中选择最大的 or 最小的 k 个元素。
+
+#### `TopKFast::TopKFast`（方法）
+
+```cpp
+TopKFast()
+```
+
+静态类，禁止实例化。
+
+#### `TopKFast::Largest`（方法）
+
+```cpp
+static SizeType Largest(const T* data, SizeType count, SizeType k, T* output, TComparison comparison)
+```
+
+选出最大的 k 个元素并按降序写入输出。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `k`：需要选出的个数；0 返回 0，大于 count 按 count 处理。
+- 参数 `output`：输出缓冲，容量至少 min(k, count)。
+- 参数 `comparison`：升序比较器。
+- 类型参数 `T`：元素类型，须可拷贝赋值。
+- 类型参数 `TComparison`：升序比较器（a 小于 b 返回 true）。
+- 返回：实际写出元素个数。
+#### `TopKFast::Smallest`（方法）
+
+```cpp
+static SizeType Smallest(const T* data, SizeType count, SizeType k, T* output, TComparison comparison)
+```
+
+选出最小的 k 个元素并按升序写入输出。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `k`：需要选出的个数；0 返回 0，大于 count 按 count 处理。
+- 参数 `output`：输出缓冲，容量至少 min(k, count)。
+- 参数 `comparison`：升序比较器。
+- 类型参数 `T`：元素类型，须可拷贝赋值。
+- 类型参数 `TComparison`：升序比较器（a 小于 b 返回 true）。
+- 返回：实际写出元素个数。
+#### `TransposeFast`（类型）
+
+```cpp
+class TransposeFast final {
+```
+
+行主序矩阵转置、旋转与翻转工具。
+
+#### `TransposeFast::TransposeFast`（方法）
+
+```cpp
+TransposeFast()
+```
+
+静态类，禁止实例化。
+
+#### `TransposeFast::Transpose`（方法）
+
+```cpp
+static bool Transpose(const T* source, T* destination, SizeType rows, SizeType cols)
+```
+
+把 rows×cols 行主序矩阵转置为 cols×rows。
+
+- 参数 `source`：源矩阵。
+- 参数 `destination`：目标矩阵，不得与源重叠。
+- 参数 `rows`：源行数。
+- 参数 `cols`：源列数。
+- 类型参数 `T`：可拷贝赋值元素类型。
+- 返回：完成返回 true；空指针返回 false，空矩阵直接返回 true。
+#### `TransposeFast::Rotate90Clockwise`（方法）
+
+```cpp
+static bool Rotate90Clockwise(const T* source, T* destination, SizeType size)
+```
+
+顺时针旋转 size×size 方阵 90 度。
+
+- 参数 `source`：源方阵。
+- 参数 `destination`：目标方阵，不得与源重叠。
+- 参数 `size`：方阵边长。
+- 类型参数 `T`：可拷贝赋值元素类型。
+- 返回：完成返回 true；空指针返回 false，空矩阵返回 true。
+#### `TransposeFast::Rotate90CounterClockwise`（方法）
+
+```cpp
+static bool Rotate90CounterClockwise(const T* source, T* destination, SizeType size)
+```
+
+逆时针旋转 size×size 方阵 90 度。
+
+- 参数 `source`：源方阵。
+- 参数 `destination`：目标方阵，不得与源重叠。
+- 参数 `size`：方阵边长。
+- 类型参数 `T`：可拷贝赋值元素类型。
+- 返回：完成返回 true；空指针返回 false，空矩阵返回 true。
+#### `TransposeFast::FlipHorizontal`（方法）
+
+```cpp
+static bool FlipHorizontal(const T* source, T* destination, SizeType rows, SizeType cols)
+```
+
+水平翻转 rows×cols 矩阵（每行左右镜像）。
+
+- 参数 `source`：源矩阵。
+- 参数 `destination`：目标矩阵，不得与源重叠。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 类型参数 `T`：可拷贝赋值元素类型。
+- 返回：完成返回 true；空指针返回 false。
+#### `TransposeFast::FlipVertical`（方法）
+
+```cpp
+static bool FlipVertical(const T* source, T* destination, SizeType rows, SizeType cols)
+```
+
+垂直翻转 rows×cols 矩阵（行顺序上下颠倒）。
+
+- 参数 `source`：源矩阵。
+- 参数 `destination`：目标矩阵，不得与源重叠。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 类型参数 `T`：可拷贝赋值元素类型。
+- 返回：完成返回 true；空指针返回 false。
+#### `ZFunctionFast`（类型）
+
+```cpp
+class ZFunctionFast final {
+```
+
+Z 函数计算与基于 Z 盒的线性模式搜索。
+
+#### `ZFunctionFast::ZFunctionFast`（方法）
+
+```cpp
+ZFunctionFast()
+```
+
+静态类，禁止实例化。
+
+#### `ZFunctionFast::ZArray`（方法）
+
+```cpp
+static void ZArray(const char* data, SizeType length, SizeType* z) noexcept
+```
+
+计算字节串的 Z 数组。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
+- 参数 `z`：输出数组，长度至少 length；z[0] 为 length。
+#### `ZFunctionFast::Search`（方法）
+
+```cpp
+static SizeType Search(StringView text, StringView pattern, Collections::List<SizeType>& positions)
+```
+
+线性时间查找模式在文本中的全部起始位置。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：模式；空模式不产生匹配。
+- 参数 `positions`：输出位置列表（先清空）。
+- 返回：匹配次数。
 ## ASL/Algorithms/AssignmentProblem.h
 
 #### `AssignmentMask`（类型）
@@ -1216,276 +3086,6 @@ static bool SolveMaximize(const T* cost, SizeType rows, SizeType columns, const 
 - 参数 `error`：失败原因；成功时清空。
 - 类型参数 `T`：成本（收益）元素类型（整数或浮点）。
 - 返回：成功返回 true。
-## ASL/Algorithms/BinarySearchFast.h
-
-#### `BinarySearchFast`（类型）
-
-```cpp
-class BinarySearchFast final {
-```
-
-有序连续区间的二分/指数搜索工具。
-
-#### `BinarySearchFast::Range`（类型）
-
-```cpp
-struct Range {
-```
-
-等值或插入位置区间。
-
-#### `BinarySearchFast::Range::Begin`（字段）
-
-```cpp
-SizeType Begin
-```
-
-第一个不小于目标值的下标。
-
-#### `BinarySearchFast::Range::End`（字段）
-
-```cpp
-SizeType End
-```
-
-第一个大于目标值的下标（半开区间末端）。
-
-#### `BinarySearchFast::Range::IsEmpty`（方法）
-
-```cpp
-bool IsEmpty() const noexcept
-```
-
-区间是否为空。
-
-- 返回：Begin >= End 时返回 true。
-#### `BinarySearchFast::Range::Count`（方法）
-
-```cpp
-SizeType Count() const noexcept
-```
-
-区间内元素个数。
-
-- 返回：End - Begin。
-#### `BinarySearchFast::BinarySearchFast`（方法）
-
-```cpp
-BinarySearchFast()
-```
-
-静态类，禁止实例化。
-
-#### `BinarySearchFast::LowerBound`（方法）
-
-```cpp
-static SizeType LowerBound(const T* data, SizeType count, const T& value, TComparison comparison)
-```
-
-查找第一个满足 !comparison(data[i], value) 的下标。
-
-- 参数 `data`：有序数组首指针。
-- 参数 `count`：元素个数（须按 comparison 非递减排列）。
-- 参数 `value`：目标值。
-- 参数 `comparison`：元素与目标的比较器，返回 element < value。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：下界下标，范围 [0, count]。
-#### `BinarySearchFast::UpperBound`（方法）
-
-```cpp
-static SizeType UpperBound(const T* data, SizeType count, const T& value, TComparison comparison)
-```
-
-查找第一个满足 comparison(value, data[i]) 的下标。
-
-- 参数 `data`：有序数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `value`：目标值。
-- 参数 `comparison`：目标与元素的比较器，返回 value < element。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：上界下标，范围 [0, count]。
-#### `BinarySearchFast::EqualRange`（方法）
-
-```cpp
-static Range EqualRange(const T* data, SizeType count, const T& value, TComparison comparison)
-```
-
-用同一比较器求等值元素的半开下标区间。
-
-- 参数 `data`：有序数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `value`：目标值。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：元素与目标的比较器，返回 element < value。
-- 返回：等值范围；不存在时 Begin == End。
-#### `BinarySearchFast::Contains`（方法）
-
-```cpp
-static bool Contains(const T* data, SizeType count, const T& value, TComparison comparison)
-```
-
-判断有序数组中是否存在等值元素。
-
-- 参数 `data`：有序数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `value`：目标值。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：元素与目标的比较器。
-- 返回：存在返回 true。
-#### `BinarySearchFast::GallopingLowerBound`（方法）
-
-```cpp
-static SizeType GallopingLowerBound(const T* data, SizeType count, const T& value, TComparison comparison)
-```
-
-指数（galloping）下界搜索：从前端按 1,2,4,... 扩张后折半。
-
-- 参数 `data`：有序数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `value`：目标值。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：元素与目标的比较器。
-- 返回：下界下标，与 LowerBound 完全一致。
-#### `BinarySearchFast::Rank`（方法）
-
-```cpp
-static SizeType Rank(const T* data, SizeType count, const T& value, TComparison comparison)
-```
-
-统计严格小于目标值的元素个数（在有序数组中等价于下界）。
-
-- 参数 `data`：有序数组首指针。
-- 参数 `count`：元素个数。
-- 参数 `value`：目标值。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：元素与目标的比较器。
-- 返回：小于目标值的元素数。
-## ASL/Algorithms/BitReverseFast.h
-
-#### `BitReverseFast`（类型）
-
-```cpp
-class BitReverseFast final {
-```
-
-位序翻转工具。
-
-#### `BitReverseFast::BitReverseFast`（方法）
-
-```cpp
-BitReverseFast()
-```
-
-静态类，禁止实例化。
-
-#### `BitReverseFast::Reverse8`（方法）
-
-```cpp
-static UInt8 Reverse8(UInt8 value) noexcept
-```
-
-翻转 8 位整数的位顺序。
-
-- 参数 `value`：输入字节。
-- 返回：位反转结果。
-#### `BitReverseFast::Reverse16`（方法）
-
-```cpp
-static UInt16 Reverse16(UInt16 value) noexcept
-```
-
-翻转 16 位整数的位顺序。
-
-- 参数 `value`：输入值。
-- 返回：位反转结果。
-#### `BitReverseFast::Reverse32`（方法）
-
-```cpp
-static UInt32 Reverse32(UInt32 value) noexcept
-```
-
-翻转 32 位整数的位顺序。
-
-- 参数 `value`：输入值。
-- 返回：位反转结果。
-#### `BitReverseFast::Reverse64`（方法）
-
-```cpp
-static UInt64 Reverse64(UInt64 value) noexcept
-```
-
-翻转 64 位整数的位顺序。
-
-- 参数 `value`：输入值。
-- 返回：位反转结果。
-#### `BitReverseFast::ReverseBitsInPlace`（方法）
-
-```cpp
-static void ReverseBitsInPlace(UInt8* data, SizeType length) noexcept
-```
-
-原地反转字节序列的整个位序（字节倒序且每字节位翻转）。
-
-- 参数 `data`：字节数组。
-- 参数 `length`：字节数。
-## ASL/Algorithms/BitonicSearchFast.h
-
-#### `BitonicSearchFast`（类型）
-
-```cpp
-class BitonicSearchFast final {
-```
-
-双调（山形）序列峰顶定位与查找工具。
-
-#### `BitonicSearchFast::BitonicSearchFast`（方法）
-
-```cpp
-BitonicSearchFast()
-```
-
-静态类，禁止实例化。
-
-#### `BitonicSearchFast::FindPeak`（方法）
-
-```cpp
-static SizeType FindPeak(const Int32* data, SizeType count) noexcept
-```
-
-求双调序列最大元素下标（并列时取较早者）。
-
-- 参数 `data`：先增后减序列。
-- 参数 `count`：元素个数。
-- 返回：峰顶下标；空序列或空指针返回 0。
-#### `BitonicSearchFast::IsBitonic`（方法）
-
-```cpp
-static bool IsBitonic(const Int32* data, SizeType count) noexcept
-```
-
-判断序列是否先严格递增后严格递减（允许单侧）。
-
-- 参数 `data`：序列。
-- 参数 `count`：元素个数。
-- 返回：符合双调返回 true。
-#### `BitonicSearchFast::Contains`（方法）
-
-```cpp
-static bool Contains(const Int32* data, SizeType count, Int32 target) noexcept
-```
-
-在双调序列中查找目标值。
-
-- 参数 `data`：先增后减序列。
-- 参数 `count`：元素个数。
-- 参数 `target`：目标值。
-- 返回：找到返回 true。
 ## ASL/Algorithms/CentroidDecomposition.h
 
 #### `CentroidDecomposition`（类型）
@@ -1819,155 +3419,60 @@ static bool BoundedCoinChangeWays( SizeType coinCount, const Collections::List<U
 - 参数 `result`：输出：方案数与溢出标志。
 - 返回：参数合法且规模可控返回 true。
 - 说明：问题是「第 c 种硬币最多用 k 枚」。朴素三重循环是 O(种类 · 件数 · 金额)，件数大时不可接受。 正确做法是**同余类前缀和**：固定硬币 c 后，把下标按 c 的同余类 分成若干条链（r, r+c, r+2c, …）， `new[t] = Σ_{j=0..k} old[t − j·c]` 正是该链上一个长度 k+1 的滑动窗口和，于是单枚硬币只需 O(金额)。 这里有**两个必须同时成立的细节**，缺一个就会出错： 窗口里的项必须来自 `old`（本轮硬币处理**之前**的快照）。 如果在推进中直接读被改写的 `ways[t−c]`，前缀和立刻失去意义。 写回 `ways[t]` 与读取 `old[t]` 必须用两张不同的数组 （或一次性快照），不能原地滚。 第一版就是原地滚的写法，400 组随机用例错了 17 组 （例如 coins=[2,1]、limits=[2,1]、amount=6：真值为 0 种方案，错答 1 种）。 也考虑过**二进制拆解**（把 k 枚折成 1、2、4、… 束各做一次 0/1 转移）， 但它不适用于**计数**：k=4 拆成 1+2+1 时两个「1 束」不可区分， 用 1 枚与用 2 枚的同一方案会被重复计入（实测 1500 组里错 463 组）。 拆解只对「最优值」类问题安全，对方案计数不安全。
-## ASL/Algorithms/ConvexHullFast.h
+## ASL/Algorithms/DifferenceArray.h
 
-#### `HullPoint`（类型）
+#### `DifferenceArray`（类型）
 
 ```cpp
-struct HullPoint {
+class DifferenceArray final {
 ```
 
-二维整数点。
+Int64 差分数组工具。
 
-#### `HullPoint::X`（字段）
-
-```cpp
-Int32 X
-```
-
-X 坐标。
-
-#### `HullPoint::Y`（字段）
+#### `DifferenceArray::DifferenceArray`（方法）
 
 ```cpp
-Int32 Y
-```
-
-Y 坐标。
-
-#### `ConvexHullFast`（类型）
-
-```cpp
-class ConvexHullFast final {
-```
-
-Andrew 单调链凸包与几何查询工具。
-
-#### `ConvexHullFast::ConvexHullFast`（方法）
-
-```cpp
-ConvexHullFast()
+DifferenceArray()
 ```
 
 静态类，禁止实例化。
 
-#### `ConvexHullFast::Cross`（方法）
+#### `DifferenceArray::Build`（方法）
 
 ```cpp
-static Int64 Cross(const HullPoint& a, const HullPoint& b, const HullPoint& c) noexcept
+static void Build(const Int64* values, SizeType count, Int64* diff) noexcept
 ```
 
-计算三点叉积 (b-a)×(c-a)。
+由原数组构建差分数组。
 
-- 参数 `a`：基点。
-- 参数 `b`：第二点。
-- 参数 `c`：第三点。
-- 返回：64 位有符号叉积；正数表示左转。
-#### `ConvexHullFast::Build`（方法）
+- 参数 `values`：原数组。
+- 参数 `count`：元素个数。
+- 参数 `diff`：输出差分数组（长度至少 count）。
+#### `DifferenceArray::Apply`（方法）
 
 ```cpp
-static SizeType Build(const HullPoint* points, SizeType count, HullPoint* scratch, HullPoint* output)
+static void Apply(const Int64* diff, SizeType count, Int64* output) noexcept
 ```
 
-构造逆时针凸包顶点（不含重复的首点）。
+由差分数组重建原数组。
 
-- 参数 `points`：输入点数组。
-- 参数 `count`：输入点数。
-- 参数 `scratch`：长度至少 count 的排序工作区。
-- 参数 `output`：输出凸包数组，容量至少 count。
-- 返回：凸包顶点数；参数非法返回 0。
-#### `ConvexHullFast::DoubleArea`（方法）
+- 参数 `diff`：差分数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组（长度至少 count，可与 diff 相同）。
+#### `DifferenceArray::RangeAdd`（方法）
 
 ```cpp
-static UInt64 DoubleArea(const HullPoint* hull, SizeType count) noexcept
+static bool RangeAdd(Int64* diff, SizeType count, SizeType left, SizeType right, Int64 delta) noexcept
 ```
 
-用鞋带公式计算凸包面积的两倍。
+对区间 [left, right) 增加 delta。
 
-- 参数 `hull`：逆时针凸包顶点。
-- 参数 `count`：顶点数。
-- 返回：面积绝对值 × 2；顶点不足 3 返回 0。
-#### `ConvexHullFast::Contains`（方法）
-
-```cpp
-static bool Contains(const HullPoint* hull, SizeType count, const HullPoint& point) noexcept
-```
-
-判断点是否位于逆时针凸包内或边上。
-
-- 参数 `hull`：逆时针凸包顶点。
-- 参数 `count`：顶点数。
-- 参数 `point`：待检查点。
-- 返回：在包内或边上返回 true；参数非法返回 false。
-## ASL/Algorithms/CountingSortFast.h
-
-#### `CountingSortFast`（类型）
-
-```cpp
-class CountingSortFast final {
-```
-
-小范围整数键的稳定计数排序工具。
-
-#### `CountingSortFast::CountingSortFast`（方法）
-
-```cpp
-CountingSortFast()
-```
-
-静态类，禁止实例化。
-
-#### `CountingSortFast::Histogram`（方法）
-
-```cpp
-static SizeType Histogram(const T* data, SizeType length, SizeType maxKey, UInt32* counts) noexcept
-```
-
-统计各键值出现次数（键值必须不大于 maxKey）。
-
-- 参数 `data`：输入数组。
-- 参数 `length`：元素个数。
-- 参数 `maxKey`：最大键值。
-- 参数 `counts`：长度至少为 maxKey+1 的计数数组，调用前覆盖清零。
-- 类型参数 `T`：无符号整数键类型。
-- 返回：实际统计元素数；参数非法返回 0。
-#### `CountingSortFast::Sort`（方法）
-
-```cpp
-static SizeType Sort(const T* data, SizeType length, SizeType maxKey, T* output, UInt32* counts) noexcept
-```
-
-按键值升序稳定排序到独立输出缓冲。
-
-- 参数 `data`：输入数组。
-- 参数 `length`：元素个数。
-- 参数 `maxKey`：最大键值。
-- 参数 `output`：输出数组，不得与输入重叠。
-- 参数 `counts`：长度至少为 maxKey+1 的计数数组。
-- 类型参数 `T`：无符号整数键类型。
-- 返回：写出元素数；键值越界或参数非法返回 0。
-#### `CountingSortFast::SortBytes`（方法）
-
-```cpp
-static SizeType SortBytes(const UInt8* data, SizeType length, UInt8* output) noexcept
-```
-
-字节数组计数排序便捷入口（内部使用 256 项计数）。
-
-- 参数 `data`：输入字节数组。
-- 参数 `length`：字节数。
-- 参数 `output`：输出数组，不得与输入重叠。
-- 返回：写出字节数；空输入返回 0。
+- 参数 `diff`：差分数组。
+- 参数 `count`：元素个数。
+- 参数 `left`：起始下标（含）。
+- 参数 `right`：结束下标（不含）。
+- 参数 `delta`：增量。
+- 返回：区间合法返回 true。
 ## ASL/Algorithms/DominatorTree.h
 
 #### `DominatorTree`（类型）
@@ -2257,48 +3762,6 @@ static std::vector<UInt8> Solve( SizeType nodeCount, const std::vector<DynamicCo
 - 参数 `nodeCount`：顶点数。
 - 参数 `operations`：按时间排列的操作。
 - 返回：每条 Query 的 1/0 结果。
-## ASL/Algorithms/EditDistanceFast.h
-
-#### `EditDistanceFast`（类型）
-
-```cpp
-class EditDistanceFast final {
-```
-
-Levenshtein 编辑距离与阈值带查询。
-
-#### `EditDistanceFast::EditDistanceFast`（方法）
-
-```cpp
-EditDistanceFast()
-```
-
-静态类，禁止实例化。
-
-#### `EditDistanceFast::Levenshtein`（方法）
-
-```cpp
-static SizeType Levenshtein(StringView left, StringView right)
-```
-
-计算完整 Levenshtein 编辑距离（插入/删除/替换各计 1）。
-
-- 参数 `left`：字符串 A。
-- 参数 `right`：字符串 B。
-- 返回：最小编辑次数。
-#### `EditDistanceFast::WithinDistance`（方法）
-
-```cpp
-static bool WithinDistance(StringView left, StringView right, SizeType maxDistance, SizeType* distance = nullptr)
-```
-
-判断编辑距离是否不超过阈值，并可选返回精确距离。
-
-- 参数 `left`：字符串 A。
-- 参数 `right`：字符串 B。
-- 参数 `maxDistance`：允许的最大编辑距离。
-- 参数 `distance`：可选：在距离 ≤ maxDistance 时写入精确值，否则保持不变。
-- 返回：距离 ≤ maxDistance 返回 true，否则 false。
 ## ASL/Algorithms/EulerianPath.h
 
 #### `EulerianKind`（类型）
@@ -4415,58 +5878,6 @@ SizeType RegisterCount() const noexcept
 
 寄存器个数。
 
-## ASL/Algorithms/HeapSortFast.h
-
-#### `HeapSortFast`（类型）
-
-```cpp
-class HeapSortFast final {
-```
-
-原地堆排序与最大堆检查工具。
-
-#### `HeapSortFast::HeapSortFast`（方法）
-
-```cpp
-HeapSortFast()
-```
-
-静态类，禁止实例化。
-
-#### `HeapSortFast::Sort`（方法）
-
-```cpp
-static void Sort(T* data, SizeType count)
-```
-
-原地按升序排序（最大堆提取到尾部）。
-
-- 参数 `data`：数组首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较与移动的类型。
-#### `HeapSortFast::SortDescending`（方法）
-
-```cpp
-static void SortDescending(T* data, SizeType count)
-```
-
-原地按降序排序（最小堆提取到尾部）。
-
-- 参数 `data`：数组首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较与移动的类型。
-#### `HeapSortFast::IsMaxHeap`（方法）
-
-```cpp
-static bool IsMaxHeap(const T* data, SizeType count) noexcept
-```
-
-检查数组是否满足最大堆性质。
-
-- 参数 `data`：数组首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较的类型。
-- 返回：所有父节点都不小于子节点返回 true；空数组返回 true。
 ## ASL/Algorithms/HeavyLightDecomposition.h
 
 #### `HeavyLightDecomposition`（类型）
@@ -4547,143 +5958,6 @@ bool PathSum(UInt32 a, UInt32 b, Int64& sum) const noexcept
 - 参数 `b`：终点。
 - 参数 `sum`：输出和。
 - 返回：两端合法且在同一棵树返回 true。
-## ASL/Algorithms/HistogramFast.h
-
-#### `HistogramFast`（类型）
-
-```cpp
-class HistogramFast final {
-```
-
-256 桶字节直方图统计工具。
-
-#### `HistogramFast::HistogramFast`（方法）
-
-```cpp
-HistogramFast()
-```
-
-静态类，禁止实例化。
-
-#### `HistogramFast::Build`（方法）
-
-```cpp
-static void Build(const UInt8* data, SizeType count, SizeType* histogram) noexcept
-```
-
-统计字节数组出现次数，覆盖写入 256 项计数。
-
-- 参数 `data`：字节数组首指针（可为空，此时 count 须为 0）。
-- 参数 `count`：字节数。
-- 参数 `histogram`：调用方提供的 256 项计数数组。
-#### `HistogramFast::Build`（方法）
-
-```cpp
-static void Build(StringView text, SizeType* histogram) noexcept
-```
-
-统计字符串字节的出现次数。
-
-- 参数 `text`：输入文本。
-- 参数 `histogram`：调用方提供的 256 项计数数组。
-#### `HistogramFast::Prefix`（方法）
-
-```cpp
-static void Prefix(const SizeType* histogram, SizeType* prefix) noexcept
-```
-
-计算包含式前缀和：prefix[i] 为字节 0..i 的总数。
-
-- 参数 `histogram`：256 项计数数组。
-- 参数 `prefix`：256 项前缀输出数组。
-#### `HistogramFast::Mode`（方法）
-
-```cpp
-static UInt8 Mode(const SizeType* histogram, SizeType* outCount = nullptr) noexcept
-```
-
-求出现次数最多的字节（并列取较小值）。
-
-- 参数 `histogram`：256 项计数数组。
-- 参数 `outCount`：可选：写入该字节的出现次数。
-- 返回：众数字节；所有计数为 0 时返回 0。
-#### `HistogramFast::CountRange`（方法）
-
-```cpp
-static SizeType CountRange(const SizeType* prefix, UInt8 low, UInt8 high) noexcept
-```
-
-统计值落在闭区间 [low, high] 的字节数，使用前缀数组 O(1) 查询。
-
-- 参数 `prefix`：Prefix 产生的 256 项前缀数组。
-- 参数 `low`：下界字节（含）。
-- 参数 `high`：上界字节（含）。
-- 返回：区间计数；low > high 或空指针返回 0。
-#### `HistogramFast::DistinctCount`（方法）
-
-```cpp
-static SizeType DistinctCount(const SizeType* histogram) noexcept
-```
-
-统计出现次数非零的字节种类数。
-
-- 参数 `histogram`：256 项计数数组。
-- 返回：不同字节值个数。
-#### `HistogramFast::EntropyBits`（方法）
-
-```cpp
-static double EntropyBits(const SizeType* histogram, SizeType total) noexcept
-```
-
-按直方图计算以 2 为底的香农熵（单位 bit/字节）。
-
-- 参数 `histogram`：256 项计数数组。
-- 参数 `total`：字节总数（通常为 Prefix 的最后一项）。
-- 返回：熵值；total 为 0 返回 0。
-## ASL/Algorithms/InversionCountFast.h
-
-#### `InversionCountFast`（类型）
-
-```cpp
-class InversionCountFast final {
-```
-
-逆序对计数与相邻交换距离计算工具。
-
-#### `InversionCountFast::InversionCountFast`（方法）
-
-```cpp
-InversionCountFast()
-```
-
-静态类，禁止实例化。
-
-#### `InversionCountFast::Count`（方法）
-
-```cpp
-static bool Count(const T* data, SizeType count, T* workspace, UInt64& inversions)
-```
-
-统计逆序对数量（i<j 且 data[i]>data[j]）。
-
-- 参数 `data`：输入数组。
-- 参数 `count`：元素个数。
-- 参数 `workspace`：长度至少为 count 的外部工作区。
-- 参数 `inversions`：成功时写入逆序对数量。
-- 类型参数 `T`：支持小于比较与拷贝赋值的类型。
-- 返回：成功返回 true；count>1 且空指针时返回 false 且不改输出。
-#### `InversionCountFast::CountNaive`（方法）
-
-```cpp
-static UInt64 CountNaive(const T* data, SizeType count) noexcept
-```
-
-以小规模朴素比较统计逆序对（用于小数组或对拍）。
-
-- 参数 `data`：输入数组。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较的类型。
-- 返回：逆序对数量；空指针或不足两个元素返回 0。
 ## ASL/Algorithms/KShortestPaths.h
 
 #### `KShortestEdge`（类型）
@@ -4763,105 +6037,6 @@ static std::vector<KShortestPath> Compute( const std::vector<std::vector<KShorte
 - 参数 `target`：终点。
 - 参数 `k`：路径数。
 - 返回：按代价升序的结果（可能少于 k，若不存在更多路径）。
-## ASL/Algorithms/KadaneFast.h
-
-#### `KadaneFast`（类型）
-
-```cpp
-class KadaneFast final {
-```
-
-最大与最小连续子段和计算工具。
-
-#### `KadaneFast::KadaneFast`（方法）
-
-```cpp
-KadaneFast()
-```
-
-静态类，禁止实例化。
-
-#### `KadaneFast::MaxSum`（方法）
-
-```cpp
-static T MaxSum(const T* data, SizeType count)
-```
-
-计算最大连续子段和。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持加法与大于比较的有符号数值类型。
-- 返回：最大子段和；空序列或空指针返回 T{}。
-#### `KadaneFast::MaxRange`（方法）
-
-```cpp
-static T MaxRange(const T* data, SizeType count, SizeType& begin, SizeType& end)
-```
-
-计算最大连续子段和并输出区间 [begin, end)。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 参数 `begin`：成功时写入起始下标。
-- 参数 `end`：成功时写入结束下标（不含）。
-- 类型参数 `T`：支持加法与大于比较的有符号数值类型。
-- 返回：最大子段和；空序列返回 T{} 且区间为 [0,0)。
-#### `KadaneFast::MinSum`（方法）
-
-```cpp
-static T MinSum(const T* data, SizeType count)
-```
-
-计算最小连续子段和。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持加法与小于比较的有符号数值类型。
-- 返回：最小子段和；空序列或空指针返回 T{}。
-#### `KadaneFast::MinRange`（方法）
-
-```cpp
-static T MinRange(const T* data, SizeType count, SizeType& begin, SizeType& end)
-```
-
-计算最小连续子段和并输出区间 [begin, end)。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 参数 `begin`：成功时写入起始下标。
-- 参数 `end`：成功时写入结束下标（不含）。
-- 类型参数 `T`：支持加法与小于比较的有符号数值类型。
-- 返回：最小子段和；空序列返回 T{} 且区间为 [0,0)。
-## ASL/Algorithms/LcsFast.h
-
-#### `LcsFast`（类型）
-
-```cpp
-class LcsFast final {
-```
-
-位并行最长公共子序列长度计算。
-
-#### `LcsFast::LcsFast`（方法）
-
-```cpp
-LcsFast()
-```
-
-静态类，禁止实例化。
-
-#### `LcsFast::Length`（方法）
-
-```cpp
-static SizeType Length(StringView left, StringView right)
-```
-
-计算两个字符串的最长公共子序列长度。
-
-- 参数 `left`：字符串 A（作为位图列）。
-- 参数 `right`：字符串 B（作为扫描行）。
-- 返回：LCS 长度；任一为空返回 0。
 ## ASL/Algorithms/LevenshteinAutomaton.h
 
 #### `LevenshteinAutomaton`（类型）
@@ -5337,132 +6512,6 @@ static Float64 CollisionProbability(Float64 similarity, SizeType groups, SizeTyp
 - 参数 `bits`：每组位数。
 - 返回：至少一组相同的概率；参数非法时返回 0。
 - 说明：SimHash 的位**不是**独立的，所以这只是个上界估计，不能当作精确召回率。 测试里只用它做「相似度越高、概率越大」的单调性检查，不用来断言具体数值。
-## ASL/Algorithms/LongestRunFast.h
-
-#### `LongestRunFast`（类型）
-
-```cpp
-class LongestRunFast final {
-```
-
-连续相同字节游程统计工具。
-
-#### `LongestRunFast::LongestRunFast`（方法）
-
-```cpp
-LongestRunFast()
-```
-
-静态类，禁止实例化。
-
-#### `LongestRunFast::LongestRun`（方法）
-
-```cpp
-static SizeType LongestRun(const UInt8* data, SizeType count, UInt8 value, SizeType* start = nullptr) noexcept
-```
-
-统计指定字节值的最长连续游程。
-
-- 参数 `data`：字节数组；count 为 0 时可为空。
-- 参数 `count`：字节数。
-- 参数 `value`：要匹配的字节值。
-- 参数 `start`：可选输出：最长游程起始下标。
-- 返回：最长游程长度；无匹配返回 0。
-#### `LongestRunFast::LongestEqualRun`（方法）
-
-```cpp
-static SizeType LongestEqualRun(const UInt8* data, SizeType count, SizeType& start, UInt8& value) noexcept
-```
-
-统计任意字节值的最长连续游程。
-
-- 参数 `data`：字节数组。
-- 参数 `count`：字节数。
-- 参数 `start`：输出：最长游程起始下标（无数据为 0）。
-- 参数 `value`：输出：最长游程的字节值（无数据为 0）。
-- 返回：最长游程长度。
-#### `LongestRunFast::CountRuns`（方法）
-
-```cpp
-static SizeType CountRuns(const UInt8* data, SizeType count) noexcept
-```
-
-统计字节数组中极大连续游程的段数。
-
-- 参数 `data`：字节数组。
-- 参数 `count`：字节数。
-- 返回：游程段数；空输入返回 0。
-## ASL/Algorithms/MajorityFast.h
-
-#### `MajorityFast`（类型）
-
-```cpp
-class MajorityFast final {
-```
-
-Boyer-Moore 多数元素候选与确认工具。
-
-#### `MajorityFast::MajorityFast`（方法）
-
-```cpp
-MajorityFast()
-```
-
-静态类，禁止实例化。
-
-#### `MajorityFast::Candidate`（方法）
-
-```cpp
-static bool Candidate(const T* data, SizeType count, T& candidate)
-```
-
-通过投票得到多数候选（不保证真的过半）。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 参数 `candidate`：非空时写入候选值。
-- 类型参数 `T`：支持相等比较与默认构造的类型。
-- 返回：序列非空返回 true；空指针或空序列返回 false。
-#### `MajorityFast::Count`（方法）
-
-```cpp
-static SizeType Count(const T* data, SizeType count, const T& value) noexcept
-```
-
-统计指定值在序列中出现次数。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 参数 `value`：待统计值。
-- 类型参数 `T`：支持相等比较的类型。
-- 返回：出现次数；空指针返回 0。
-#### `MajorityFast::IsMajority`（方法）
-
-```cpp
-static bool IsMajority(const T* data, SizeType count, const T& value) noexcept
-```
-
-判断指定值是否严格超过元素总数的一半。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 参数 `value`：待判断值。
-- 类型参数 `T`：支持相等比较的类型。
-- 返回：出现次数大于 count/2 返回 true。
-#### `MajorityFast::Find`（方法）
-
-```cpp
-static bool Find(const T* data, SizeType count, T& result, SizeType& frequency)
-```
-
-查找严格多数元素并返回其出现次数。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 参数 `result`：找到时写入多数元素。
-- 参数 `frequency`：找到时写入出现次数。
-- 类型参数 `T`：支持相等比较与默认构造的类型。
-- 返回：存在严格多数返回 true；否则返回 false 且输出不变。
 ## ASL/Algorithms/Manacher.h
 
 #### `PalindromeResult`（类型）
@@ -5569,159 +6618,35 @@ static UInt64 CountAll(const String& text)
 
 - 参数 `text`：输入文本。
 - 返回：回文子串总数，含单字符。
-## ASL/Algorithms/MatrixMultiplyFast.h
+## ASL/Algorithms/MaxProductSubarray.h
 
-#### `MatrixMultiplyFast`（类型）
+#### `MaxProductSubarray`（类型）
 
 ```cpp
-class MatrixMultiplyFast final {
+class MaxProductSubarray final {
 ```
 
-行主序整数矩阵基础运算工具。
+最大连续子数组乘积计算。
 
-#### `MatrixMultiplyFast::MatrixMultiplyFast`（方法）
-
-```cpp
-MatrixMultiplyFast()
-```
-
-静态类，禁止实例化。
-
-#### `MatrixMultiplyFast::Multiply`（方法）
+#### `MaxProductSubarray::MaxProductSubarray`（方法）
 
 ```cpp
-static bool Multiply(const Int32* a, SizeType rowsA, SizeType colsA, const Int32* b, SizeType colsB, Int32* scratch, Int64* output) noexcept
-```
-
-计算 A(rowsA×colsA) × B(colsA×colsB)。
-
-- 参数 `a`：左矩阵行主序数据。
-- 参数 `rowsA`：左矩阵行数。
-- 参数 `colsA`：左矩阵列数，也等于 B 行数。
-- 参数 `b`：右矩阵行主序数据。
-- 参数 `colsB`：右矩阵列数。
-- 参数 `scratch`：B 转置工作区，长度 colsA×colsB。
-- 参数 `output`：输出矩阵，长度 rowsA×colsB。
-- 返回：成功返回 true；空指针或维度为 0 返回 false。
-#### `MatrixMultiplyFast::Add`（方法）
-
-```cpp
-static bool Add(const Int64* a, const Int64* b, SizeType count, Int64* output) noexcept
-```
-
-逐元素相加两个 Int64 矩阵。
-
-- 参数 `a`：左矩阵。
-- 参数 `b`：右矩阵。
-- 参数 `count`：元素总数。
-- 参数 `output`：输出数组。
-- 返回：成功返回 true；空指针返回 false，空长度返回 true。
-#### `MatrixMultiplyFast::Trace`（方法）
-
-```cpp
-static bool Trace(const Int64* matrix, SizeType size, Int64& result) noexcept
-```
-
-计算 size×size 方阵的迹。
-
-- 参数 `matrix`：方阵数据。
-- 参数 `size`：边长。
-- 参数 `result`：成功时写入主对角线之和。
-- 返回：成功返回 true；空指针或 size 为 0 返回 false。
-## ASL/Algorithms/MedianOfTwoSortedFast.h
-
-#### `MedianOfTwoSortedFast`（类型）
-
-```cpp
-class MedianOfTwoSortedFast final {
-```
-
-两条升序 Int32 数组的中位数与顺序统计工具。
-
-#### `MedianOfTwoSortedFast::MedianOfTwoSortedFast`（方法）
-
-```cpp
-MedianOfTwoSortedFast()
+MaxProductSubarray()
 ```
 
 静态类，禁止实例化。
 
-#### `MedianOfTwoSortedFast::FindMedian`（方法）
+#### `MaxProductSubarray::MaxProduct`（方法）
 
 ```cpp
-static bool FindMedian(const Int32* left, SizeType leftCount, const Int32* right, SizeType rightCount, double& result) noexcept
+static Int64 MaxProduct(const Int64* data, SizeType count) noexcept
 ```
 
-计算两个升序数组中位数。
+返回非空数组的最大连续子数组乘积。
 
-- 参数 `left`：第一条升序数组。
-- 参数 `leftCount`：左数组长度。
-- 参数 `right`：第二条升序数组。
-- 参数 `rightCount`：右数组长度。
-- 参数 `result`：成功时写入中位数。
-- 返回：至少有一个元素且指针有效返回 true。
-#### `MedianOfTwoSortedFast::Kth`（方法）
-
-```cpp
-static bool Kth(const Int32* left, SizeType leftCount, const Int32* right, SizeType rightCount, SizeType k, Int32& result) noexcept
-```
-
-查找合并后第 k 小元素（0 基）。
-
-- 参数 `left`：第一条升序数组。
-- 参数 `leftCount`：左数组长度。
-- 参数 `right`：第二条升序数组。
-- 参数 `rightCount`：右数组长度。
-- 参数 `k`：0 基序号，必须小于两数组长度之和。
-- 参数 `result`：成功时写入第 k 小元素。
-- 返回：参数合法返回 true。
-## ASL/Algorithms/MergeKFast.h
-
-#### `MergeKFast`（类型）
-
-```cpp
-class MergeKFast final {
-```
-
-k 路有序 UInt32 数组归并工具。
-
-#### `MergeKFast::MergeKFast`（方法）
-
-```cpp
-MergeKFast()
-```
-
-静态类，禁止实例化。
-
-#### `MergeKFast::TotalLength`（方法）
-
-```cpp
-static SizeType TotalLength(const SizeType* lengths, SizeType streamCount) noexcept
-```
-
-统计 k 条输入数组的元素总数。
-
-- 参数 `lengths`：长度数组。
-- 参数 `streamCount`：流个数。
-- 返回：元素总数；空指针返回 0。
-#### `MergeKFast::Merge`（方法）
-
-```cpp
-static SizeType Merge( const UInt32* const* streams, const SizeType* lengths, SizeType streamCount, UInt32* output, SizeType outputCapacity, UInt32* heapValues, SizeType* heapStreams, SizeType* heapPositions, SizeType heapCapacity) noexcept
-```
-
-把 k 条升序 UInt32 数组归并到输出缓冲。
-
-- 参数 `streams`：升序数组指针数组。
-- 参数 `lengths`：每条流的长度。
-- 参数 `streamCount`：流个数。
-- 参数 `output`：输出数组。
-- 参数 `outputCapacity`：输出容量。
-- 参数 `heapValues`：堆值数组，容量至少 streamCount。
-- 参数 `heapStreams`：堆元素所属流下标数组。
-- 参数 `heapPositions`：堆元素在流内的下标数组。
-- 参数 `heapCapacity`：三个堆数组的长度。
-- 返回：实际写出元素数；参数非法返回 0。
+- 参数 `data`：整数数组。
+- 参数 `count`：元素个数。
+- 返回：最大乘积；空输入返回 0。
 ## ASL/Algorithms/MerkleTree.h
 
 #### `MerkleTreeDefaultHash`（类型）
@@ -6489,6 +7414,48 @@ SizeType Count() const noexcept
 
 元素数。
 
+## ASL/Algorithms/ModularExponent.h
+
+#### `ModularExponent`（类型）
+
+```cpp
+class ModularExponent final {
+```
+
+模乘与模幂工具。
+
+#### `ModularExponent::ModularExponent`（方法）
+
+```cpp
+ModularExponent()
+```
+
+静态类，禁止实例化。
+
+#### `ModularExponent::MulMod`（方法）
+
+```cpp
+static UInt64 MulMod(UInt64 a, UInt64 b, UInt64 modulus) noexcept
+```
+
+模乘 (a * b) mod modulus，避免中间溢出。
+
+- 参数 `a`：乘数。
+- 参数 `b`：乘数。
+- 参数 `modulus`：模数；0 返回 0。
+- 返回：模乘结果。
+#### `ModularExponent::PowMod`（方法）
+
+```cpp
+static UInt64 PowMod(UInt64 base, UInt64 exponent, UInt64 modulus) noexcept
+```
+
+模幂 base^exponent mod modulus。
+
+- 参数 `base`：底数。
+- 参数 `exponent`：指数。
+- 参数 `modulus`：模数；0 或 1 返回 0。
+- 返回：模幂结果。
 ## ASL/Algorithms/Monotonic.h
 
 #### `Monotonic`（类型）
@@ -6617,213 +7584,6 @@ static UInt64 LargestRectangleInHistogram( Collections::Span<const T> input, Com
 
 便利重载：柱状图最大矩形面积。
 
-## ASL/Algorithms/MonotonicSearchFast.h
-
-#### `MonotonicSearchFast`（类型）
-
-```cpp
-class MonotonicSearchFast final {
-```
-
-单调、旋转有序序列的定位与查找工具。
-
-#### `MonotonicSearchFast::MonotonicSearchFast`（方法）
-
-```cpp
-MonotonicSearchFast()
-```
-
-静态类，禁止实例化。
-
-#### `MonotonicSearchFast::IsNonDecreasing`（方法）
-
-```cpp
-static bool IsNonDecreasing(const T* data, SizeType count) noexcept
-```
-
-判断序列是否非降有序。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较的类型。
-- 返回：任一相邻逆序都不存在返回 true；空或单元素返回 true。
-#### `MonotonicSearchFast::RotationPoint`（方法）
-
-```cpp
-static SizeType RotationPoint(const T* data, SizeType count) noexcept
-```
-
-在无重复旋转升序数组中查找最小元素下标（旋转点）。
-
-- 参数 `data`：旋转后的升序数组。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较且无重复的类型。
-- 返回：最小元素下标；空数组返回 0。
-#### `MonotonicSearchFast::ContainsRotated`（方法）
-
-```cpp
-static bool ContainsRotated(const T* data, SizeType count, const T& value) noexcept
-```
-
-在无重复旋转升序数组中二分查找目标值。
-
-- 参数 `data`：旋转后的升序数组。
-- 参数 `count`：元素个数。
-- 参数 `value`：目标值。
-- 类型参数 `T`：支持小于与相等比较且无重复的类型。
-- 返回：找到返回 true；空指针或未找到返回 false。
-#### `MonotonicSearchFast::LongestNonDecreasingRun`（方法）
-
-```cpp
-static SizeType LongestNonDecreasingRun(const T* data, SizeType count) noexcept
-```
-
-计算最长连续非降子段长度。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较的类型。
-- 返回：最长连续非降段长度；空序列返回 0。
-#### `MonotonicSearchFast::LongestStrictlyIncreasingRun`（方法）
-
-```cpp
-static SizeType LongestStrictlyIncreasingRun(const T* data, SizeType count) noexcept
-```
-
-计算最长连续严格递增子段长度。
-
-- 参数 `data`：序列首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较的类型。
-- 返回：最长连续严格递增段长度；空序列返回 0。
-## ASL/Algorithms/NextGreaterFast.h
-
-#### `NextGreaterFast`（类型）
-
-```cpp
-class NextGreaterFast final {
-```
-
-基于单调栈的相邻更大/更小元素定位。
-
-#### `NextGreaterFast::NextGreaterFast`（方法）
-
-```cpp
-NextGreaterFast()
-```
-
-静态类，禁止实例化。
-
-#### `NextGreaterFast::NextGreater`（方法）
-
-```cpp
-static void NextGreater(const T* data, SizeType count, SizeType* output)
-```
-
-对每个位置求右侧第一个严格更大的元素下标。
-
-- 参数 `data`：输入数组。
-- 参数 `count`：元素个数。
-- 参数 `output`：输出数组（长度至少 count）；无解写 InvalidIndex。
-#### `NextGreaterFast::NextGreaterOrEqual`（方法）
-
-```cpp
-static void NextGreaterOrEqual(const T* data, SizeType count, SizeType* output)
-```
-
-对每个位置求右侧第一个大于等于的元素下标。
-
-- 参数 `data`：输入数组。
-- 参数 `count`：元素个数。
-- 参数 `output`：输出数组；无解写 InvalidIndex。
-#### `NextGreaterFast::NextSmaller`（方法）
-
-```cpp
-static void NextSmaller(const T* data, SizeType count, SizeType* output)
-```
-
-对每个位置求右侧第一个严格更小的元素下标。
-
-- 参数 `data`：输入数组。
-- 参数 `count`：元素个数。
-- 参数 `output`：输出数组；无解写 InvalidIndex。
-#### `NextGreaterFast::NextSmallerOrEqual`（方法）
-
-```cpp
-static void NextSmallerOrEqual(const T* data, SizeType count, SizeType* output)
-```
-
-对每个位置求右侧第一个小于等于的元素下标。
-
-- 参数 `data`：输入数组。
-- 参数 `count`：元素个数。
-- 参数 `output`：输出数组；无解写 InvalidIndex。
-## ASL/Algorithms/NextPermutationFast.h
-
-#### `NextPermutationFast`（类型）
-
-```cpp
-class NextPermutationFast final {
-```
-
-数组字典序排列推进与端点判断工具。
-
-#### `NextPermutationFast::NextPermutationFast`（方法）
-
-```cpp
-NextPermutationFast()
-```
-
-静态类，禁止实例化。
-
-#### `NextPermutationFast::NextPermutation`（方法）
-
-```cpp
-static bool NextPermutation(T* data, SizeType count) noexcept
-```
-
-把序列推进到字典序下一个排列。
-
-- 参数 `data`：当前排列数组。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：可交换且支持小于比较的类型。
-- 返回：存在下一个排列返回 true；已是最后一个排列时反转为首个并返回 false。
-#### `NextPermutationFast::PreviousPermutation`（方法）
-
-```cpp
-static bool PreviousPermutation(T* data, SizeType count) noexcept
-```
-
-把序列回退到字典序上一个排列。
-
-- 参数 `data`：当前排列数组。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：可交换且支持小于比较的类型。
-- 返回：存在上一个排列返回 true；已是首个排列时反转为末尾并返回 false。
-#### `NextPermutationFast::IsFirst`（方法）
-
-```cpp
-static bool IsFirst(const T* data, SizeType count) noexcept
-```
-
-判断序列是否处于字典序最小排列（非降序，允许重复）。
-
-- 参数 `data`：序列数组。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较的类型。
-- 返回：非降序返回 true；空指针或空序列返回 true。
-#### `NextPermutationFast::IsLast`（方法）
-
-```cpp
-static bool IsLast(const T* data, SizeType count) noexcept
-```
-
-判断序列是否处于字典序最大排列（非升序，允许重复）。
-
-- 参数 `data`：序列数组。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：支持小于比较的类型。
-- 返回：非升序返回 true；空指针或空序列返回 true。
 ## ASL/Algorithms/Octree.h
 
 #### `OctreeHit`（类型）
@@ -6940,112 +7700,6 @@ SizeType PointCount() const noexcept
 已插入点的数量（按用户下标上限计）。
 
 - 返回：点数组长度。
-## ASL/Algorithms/PairSumFast.h
-
-#### `PairSumFast`（类型）
-
-```cpp
-class PairSumFast final {
-```
-
-升序数组双指针配对求和工具。
-
-#### `PairSumFast::PairSumFast`（方法）
-
-```cpp
-PairSumFast()
-```
-
-静态类，禁止实例化。
-
-#### `PairSumFast::HasPairWithSum`（方法）
-
-```cpp
-static bool HasPairWithSum(const T* data, SizeType count, const T& target)
-```
-
-判断是否存在两个不同下标元素之和等于目标值。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：元素个数。
-- 参数 `target`：目标和。
-- 类型参数 `T`：支持加法与小于比较的类型。
-- 返回：存在返回 true；数组为空或不足两个元素返回 false。
-#### `PairSumFast::CountPairsWithSum`（方法）
-
-```cpp
-static SizeType CountPairsWithSum(const T* data, SizeType count, const T& target)
-```
-
-统计和等于目标值的不同下标对数。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：元素个数。
-- 参数 `target`：目标和。
-- 类型参数 `T`：支持加法、小于与相等比较的类型。
-- 返回：满足 i<j 且 data[i]+data[j]==target 的对数。
-#### `PairSumFast::CountPairsLessThan`（方法）
-
-```cpp
-static SizeType CountPairsLessThan(const T* data, SizeType count, const T& limit)
-```
-
-统计和严格小于上界的下标对数。
-
-- 参数 `data`：升序数组。
-- 参数 `count`：元素个数。
-- 参数 `limit`：严格上界。
-- 类型参数 `T`：支持加法与小于比较的类型。
-- 返回：满足 i<j 且 data[i]+data[j]<limit 的对数。
-## ASL/Algorithms/PartitionFast.h
-
-#### `PartitionFast`（类型）
-
-```cpp
-class PartitionFast final {
-```
-
-原地数组划分与第 k 小选择算法。
-
-#### `PartitionFast::PartitionFast`（方法）
-
-```cpp
-PartitionFast()
-```
-
-静态类，禁止实例化。
-
-#### `PartitionFast::ThreeWay`（方法）
-
-```cpp
-static SizeType ThreeWay(T* data, SizeType count, const T& pivot, TComparison comparison, SizeType& lessEnd, SizeType& greaterBegin)
-```
-
-荷兰国旗三路划分：小于主元、等于主元、大于主元。
-
-- 参数 `data`：可写数组。
-- 参数 `count`：元素个数。
-- 参数 `pivot`：主元值（按值传入，避免原地搬移影响比较）。
-- 参数 `comparison`：严格弱序比较器。
-- 参数 `lessEnd`：输出：小于主元区间的结束下标（等于区起点）。
-- 参数 `greaterBegin`：输出：大于主元区间的起始下标（等于区终点）。
-- 类型参数 `T`：元素类型，须可移动赋值与拷贝。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：等于主元的元素个数。
-#### `PartitionFast::NthElement`（方法）
-
-```cpp
-static void NthElement(T* data, SizeType count, SizeType nth, TComparison comparison)
-```
-
-将数组重排，使下标 nth 处元素等于整体排序后的该位置元素。
-
-- 参数 `data`：可写数组。
-- 参数 `count`：元素个数。
-- 参数 `nth`：目标下标，须小于 count。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型，须可移动赋值与拷贝。
-- 类型参数 `TComparison`：严格弱序比较器。
 ## ASL/Algorithms/PolynomialAlgorithms.h
 
 #### `ContinuedFractionResult`（类型）
@@ -7443,123 +8097,6 @@ static std::vector<Int64> OrConvolution( const std::vector<Int64>& left, const s
 
 OR 卷积：c[k] = Σ_{i|j=k} a[i]·b[j]。
 
-## ASL/Algorithms/PrefixFunctionFast.h
-
-#### `PrefixFunctionFast`（类型）
-
-```cpp
-class PrefixFunctionFast final {
-```
-
-KMP 前缀函数计算与线性模式匹配。
-
-#### `PrefixFunctionFast::PrefixFunctionFast`（方法）
-
-```cpp
-PrefixFunctionFast()
-```
-
-静态类，禁止实例化。
-
-#### `PrefixFunctionFast::Compute`（方法）
-
-```cpp
-static void Compute(const char* data, SizeType length, SizeType* pi) noexcept
-```
-
-计算字节串的前缀函数（最长相等真前后缀长度）。
-
-- 参数 `data`：字节数组。
-- 参数 `length`：字节数。
-- 参数 `pi`：输出数组，长度至少 length。
-#### `PrefixFunctionFast::FindAll`（方法）
-
-```cpp
-static SizeType FindAll(StringView text, StringView pattern, Collections::List<SizeType>& positions)
-```
-
-查找模式在文本中的全部起始位置（允许重叠）。
-
-- 参数 `text`：文本。
-- 参数 `pattern`：模式；空模式不产生匹配。
-- 参数 `positions`：输出位置列表（先清空）。
-- 返回：匹配次数。
-#### `PrefixFunctionFast::LongestBorder`（方法）
-
-```cpp
-static SizeType LongestBorder(StringView text)
-```
-
-返回串的最长相等真前后缀长度。
-
-- 参数 `text`：文本。
-- 返回：最长 border 长度；空串返回 0。
-## ASL/Algorithms/PrefixSumFast.h
-
-#### `PrefixSumFast`（类型）
-
-```cpp
-class PrefixSumFast final {
-```
-
-连续数组前缀和计算工具。
-
-#### `PrefixSumFast::PrefixSumFast`（方法）
-
-```cpp
-PrefixSumFast()
-```
-
-静态类，禁止实例化。
-
-#### `PrefixSumFast::Inclusive`（方法）
-
-```cpp
-static void Inclusive(const T* input, SizeType count, T* output) noexcept
-```
-
-计算包含式前缀和（out[i] = sum(in[0..i])）。
-
-- 参数 `input`：输入数组。
-- 参数 `count`：元素个数。
-- 参数 `output`：输出数组，至少容纳 count 个元素（可与 input 相同）。
-- 类型参数 `T`：整数类型。
-#### `PrefixSumFast::Exclusive`（方法）
-
-```cpp
-static void Exclusive(const T* input, SizeType count, T* output) noexcept
-```
-
-计算排除式前缀和（out[0]=0，out[i+1] 为前 i+1 项和）。
-
-- 参数 `input`：输入数组。
-- 参数 `count`：元素个数。
-- 参数 `output`：输出数组，至少容纳 count+1 个元素（不可与 input 同址）。
-- 类型参数 `T`：整数类型。
-#### `PrefixSumFast::InclusiveInPlace`（方法）
-
-```cpp
-static void InclusiveInPlace(T* data, SizeType count) noexcept
-```
-
-原地把数组变为包含式前缀和。
-
-- 参数 `data`：待变换数组（就地修改）。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：整数类型。
-#### `PrefixSumFast::RangeSum`（方法）
-
-```cpp
-static T RangeSum(const T* exclusivePrefix, SizeType begin, SizeType end) noexcept
-```
-
-用排除式前缀和查询半开区间 [begin, end) 的元素和。
-
-- 参数 `exclusivePrefix`：长度为 count+1 的排除式前缀和数组。
-- 参数 `begin`：区间起点（含），须不大于 end。
-- 参数 `end`：区间终点（不含）。
-- 类型参数 `T`：整数类型。
-- 返回：区间元素之和；benign 顺序下等于 prefix[end] - prefix[begin]。
 ## ASL/Algorithms/RangeStructures.h
 
 #### `IntervalUnion`（类型）
@@ -8033,71 +8570,6 @@ SizeType Distance(UInt32 a, UInt32 b) const noexcept
 - 参数 `a`：第一个节点。
 - 参数 `b`：第二个节点。
 - 返回：边数；不在同一棵树返回 `Unreachable`。
-## ASL/Algorithms/RotateFast.h
-
-#### `RotateFast`（类型）
-
-```cpp
-class RotateFast final {
-```
-
-数组原地旋转与反转工具。
-
-#### `RotateFast::RotateFast`（方法）
-
-```cpp
-RotateFast()
-```
-
-静态类，禁止实例化。
-
-#### `RotateFast::Reverse`（方法）
-
-```cpp
-static void Reverse(T* data, SizeType count) noexcept
-```
-
-原地反转数组。
-
-- 参数 `data`：数组首地址。
-- 参数 `count`：元素个数。
-- 类型参数 `T`：可交换元素类型。
-#### `RotateFast::RotateLeft`（方法）
-
-```cpp
-static void RotateLeft(T* data, SizeType count, SizeType shift) noexcept
-```
-
-原地把数组左循环移动 shift 个位置。
-
-- 参数 `data`：数组首地址。
-- 参数 `count`：元素个数。
-- 参数 `shift`：左移位数，超出时按 count 取模。
-- 类型参数 `T`：可交换元素类型。
-#### `RotateFast::RotateRight`（方法）
-
-```cpp
-static void RotateRight(T* data, SizeType count, SizeType shift) noexcept
-```
-
-原地把数组右循环移动 shift 个位置。
-
-- 参数 `data`：数组首地址。
-- 参数 `count`：元素个数。
-- 参数 `shift`：右移位数，超出时按 count 取模。
-- 类型参数 `T`：可交换元素类型。
-#### `RotateFast::Rotate`（方法）
-
-```cpp
-static void Rotate(T* data, SizeType count, long long offset) noexcept
-```
-
-原地把数组循环移动若干位（正数右移，负数左移）。
-
-- 参数 `data`：数组首地址。
-- 参数 `count`：元素个数。
-- 参数 `offset`：有符号位移量。
-- 类型参数 `T`：可交换元素类型。
 ## ASL/Algorithms/Search.h
 
 #### `Searching`（类型）
@@ -9140,45 +9612,6 @@ static WindowResult MinimumWindowSubstring(StringView source, StringView require
 - 参数 `source`：被搜索的文本。
 - 参数 `required`：需要覆盖的字符集合（按 ASCII 统计）。
 - 返回：窗口位置与长度；不存在时 `Found` 为 false。
-## ASL/Algorithms/SieveFast.h
-
-#### `SieveFast`（类型）
-
-```cpp
-class SieveFast final {
-```
-
-素数筛与试除判定工具。
-
-#### `SieveFast::SieveFast`（方法）
-
-```cpp
-SieveFast()
-```
-
-静态类，禁止实例化。
-
-#### `SieveFast::PrimesUpTo`（方法）
-
-```cpp
-static SizeType PrimesUpTo(SizeType limit, Collections::List<SizeType>& primes)
-```
-
-筛出所有不超过 limit 的素数（升序）。
-
-- 参数 `limit`：上界（含）。
-- 参数 `primes`：输出列表（调用前清空）。
-- 返回：写入的素数个数。
-#### `SieveFast::IsPrime`（方法）
-
-```cpp
-static bool IsPrime(SizeType value) noexcept
-```
-
-用试除法判断单个整数是否为素数。
-
-- 参数 `value`：待判定整数。
-- 返回：value 为不小于 2 的素数返回 true。
 ## ASL/Algorithms/SimplexNoise.h
 
 #### `SimplexNoise`（类型）
@@ -9250,60 +9683,6 @@ float Fractal3(float x, float y, float z, Int32 octaves, float lacunarity = 2.0f
 - 参数 `lacunarity`：每层频率倍数。
 - 参数 `gain`：每层振幅倍数。
 - 返回：约 -1..1 的值。
-## ASL/Algorithms/SlidingWindowFast.h
-
-#### `SlidingWindowFast`（类型）
-
-```cpp
-class SlidingWindowFast final {
-```
-
-定长滑动窗口最大/最小/总和计算。
-
-#### `SlidingWindowFast::SlidingWindowFast`（方法）
-
-```cpp
-SlidingWindowFast()
-```
-
-静态类，禁止实例化。
-
-#### `SlidingWindowFast::Max`（方法）
-
-```cpp
-static Collections::List<Int64> Max(const Int64* data, SizeType count, SizeType window)
-```
-
-计算每个窗口的最大值。
-
-- 参数 `data`：输入数据数组。
-- 参数 `count`：元素个数。
-- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
-- 返回：长度 count-window+1 的最大值列表。
-#### `SlidingWindowFast::Min`（方法）
-
-```cpp
-static Collections::List<Int64> Min(const Int64* data, SizeType count, SizeType window)
-```
-
-计算每个窗口的最小值。
-
-- 参数 `data`：输入数据数组。
-- 参数 `count`：元素个数。
-- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
-- 返回：长度 count-window+1 的最小值列表。
-#### `SlidingWindowFast::Sum`（方法）
-
-```cpp
-static Collections::List<Int64> Sum(const Int64* data, SizeType count, SizeType window)
-```
-
-计算每个窗口的元素总和。
-
-- 参数 `data`：输入数据数组。
-- 参数 `count`：元素个数。
-- 参数 `window`：窗口长度；0 或大于 count 时返回空列表。
-- 返回：长度 count-window+1 的窗口和列表。
 ## ASL/Algorithms/Sort.h
 
 #### `InsertionSort`（方法）
@@ -9809,106 +10188,6 @@ static void NthElement(Iterator first, Iterator nth, Iterator last, Compare comp
 - 参数 `last`：其类型与用途由方法签名决定。
 - 参数 `compare`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-## ASL/Algorithms/SortedSetOpsFast.h
-
-#### `SortedSetOpsFast`（类型）
-
-```cpp
-class SortedSetOpsFast final {
-```
-
-有序数组去重与集合运算。
-
-#### `SortedSetOpsFast::SortedSetOpsFast`（方法）
-
-```cpp
-SortedSetOpsFast()
-```
-
-静态类，禁止实例化。
-
-#### `SortedSetOpsFast::UniqueInPlace`（方法）
-
-```cpp
-static SizeType UniqueInPlace(T* data, SizeType count, TComparison comparison)
-```
-
-原地去除已排序数组中的相邻重复元素。
-
-- 参数 `data`：已按比较器排序的可写数组。
-- 参数 `count`：原始元素个数。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：去重后的元素个数（前缀有效）。
-#### `SortedSetOpsFast::Merge`（方法）
-
-```cpp
-static SizeType Merge(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
-```
-
-归并两个有序数组（保留重复）。
-
-- 参数 `left`：左有序数组。
-- 参数 `leftCount`：左数组长度。
-- 参数 `right`：右有序数组。
-- 参数 `rightCount`：右数组长度。
-- 参数 `output`：输出缓冲，容量至少 leftCount+rightCount。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：输出元素个数。
-#### `SortedSetOpsFast::Union`（方法）
-
-```cpp
-static SizeType Union(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
-```
-
-求两个有序数组的并集（去重）。
-
-- 参数 `left`：左有序数组。
-- 参数 `leftCount`：左数组长度。
-- 参数 `right`：右有序数组。
-- 参数 `rightCount`：右数组长度。
-- 参数 `output`：输出缓冲，容量至少 leftCount+rightCount。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：并集元素个数。
-#### `SortedSetOpsFast::Intersect`（方法）
-
-```cpp
-static SizeType Intersect(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
-```
-
-求两个有序数组的交集（每个值只出现一次）。
-
-- 参数 `left`：左有序数组。
-- 参数 `leftCount`：左数组长度。
-- 参数 `right`：右有序数组。
-- 参数 `rightCount`：右数组长度。
-- 参数 `output`：输出缓冲，容量至少 min(leftCount, rightCount)。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：交集元素个数。
-#### `SortedSetOpsFast::Difference`（方法）
-
-```cpp
-static SizeType Difference(const T* left, SizeType leftCount, const T* right, SizeType rightCount, T* output, TComparison comparison)
-```
-
-求差集 left \ right（保留 left 中不属于 right 的元素，去重）。
-
-- 参数 `left`：左有序数组。
-- 参数 `leftCount`：左数组长度。
-- 参数 `right`：右有序数组。
-- 参数 `rightCount`：右数组长度。
-- 参数 `output`：输出缓冲，容量至少 leftCount。
-- 参数 `comparison`：严格弱序比较器。
-- 类型参数 `T`：元素类型。
-- 类型参数 `TComparison`：严格弱序比较器。
-- 返回：差集元素个数。
 ## ASL/Algorithms/Sorting.h
 
 #### `RadixSortLsd`（类型）
@@ -11378,72 +11657,57 @@ void Clear()
 
 清空。
 
-## ASL/Algorithms/SubsequenceFast.h
+## ASL/Algorithms/SubsetSumBits.h
 
-#### `SubsequenceFast`（类型）
+#### `SubsetSumBits`（类型）
 
 ```cpp
-class SubsequenceFast final {
+class SubsetSumBits final {
 ```
 
-子序列判定、计数与最长递增长度工具。
+子集和位图 DP。
 
-#### `SubsequenceFast::SubsequenceFast`（方法）
+#### `SubsetSumBits::SubsetSumBits`（方法）
 
 ```cpp
-SubsequenceFast()
+SubsetSumBits()
 ```
 
 静态类，禁止实例化。
 
-#### `SubsequenceFast::IsSubsequence`（方法）
+#### `SubsetSumBits::RequiredWords`（方法）
 
 ```cpp
-static bool IsSubsequence(StringView pattern, StringView text) noexcept
+static SizeType RequiredWords(SizeType target) noexcept
 ```
 
-判断 pattern 是否为 text 的字节子序列。
+返回覆盖 0..target 所需的 UInt64 字数。
 
-- 参数 `pattern`：模式视图。
-- 参数 `text`：文本视图。
-- 返回：空模式恒返回 true。
-#### `SubsequenceFast::CountSubsequence`（方法）
+- 参数 `target`：目标和。
+- 返回：字数（至少 1）。
+#### `SubsetSumBits::Compute`（方法）
 
 ```cpp
-static UInt64 CountSubsequence(StringView pattern, StringView text, UInt64* dp) noexcept
+static void Compute(const UInt32* values, SizeType count, SizeType target, UInt64* bits) noexcept
 ```
 
-统计 pattern 在 text 中的不同子序列索引方案数（饱和到 UInt64 上限）。
+计算可达子集和位图。
 
-- 参数 `pattern`：模式视图。
-- 参数 `text`：文本视图。
-- 参数 `dp`：长度至少 pattern.Length()+1 的 UInt64 数组。
-- 返回：方案数；空模式返回 1，空指针返回 0。
-#### `SubsequenceFast::NextSubsequenceIndex`（方法）
+- 参数 `values`：物品重量数组。
+- 参数 `count`：物品个数。
+- 参数 `target`：目标和。
+- 参数 `bits`：工作区，长度至少 RequiredWords(target)。
+#### `SubsetSumBits::IsReachable`（方法）
 
 ```cpp
-static bool NextSubsequenceIndex(StringView pattern, StringView text, SizeType from, SizeType& end) noexcept
+static bool IsReachable(const UInt64* bits, SizeType target) noexcept
 ```
 
-查找从 from 起最早完成模式匹配的结束下标。
+判断子集和位图中目标是否可达。
 
-- 参数 `pattern`：模式视图。
-- 参数 `text`：文本视图。
-- 参数 `from`：起始文本下标，超过长度按末尾处理。
-- 参数 `end`：成功时写入匹配结束下标。
-- 返回：找到返回 true；空模式在 from 处立即匹配成功。
-#### `SubsequenceFast::LongestIncreasingLength`（方法）
-
-```cpp
-static SizeType LongestIncreasingLength(const Int32* data, SizeType count, Int32* tails) noexcept
-```
-
-计算最长严格递增子序列长度（耐心排序）。
-
-- 参数 `data`：Int32 数组。
-- 参数 `count`：元素个数。
-- 参数 `tails`：长度至少 count 的工作数组。
-- 返回：LIS 长度；空数组返回 0。
+- 参数 `bits`：已计算的位图。
+- 参数 `target`：目标和。
+- 返回：可达返回 true。
 ## ASL/Algorithms/SubsetTransform.h
 
 #### `SubsetTransform`（类型）
@@ -12027,56 +12291,48 @@ Int32 DistinctSubstrings() const
 统计文本中不同子串的个数（不含空串）。
 
 - 返回：不同子串数。
-## ASL/Algorithms/TopKFast.h
+## ASL/Algorithms/ThreeSumCount.h
 
-#### `TopKFast`（类型）
+#### `ThreeSumCount`（类型）
 
 ```cpp
-class TopKFast final {
+class ThreeSumCount final {
 ```
 
-从数组中选择最大的 or 最小的 k 个元素。
+有序数组三数组合计数。
 
-#### `TopKFast::TopKFast`（方法）
+#### `ThreeSumCount::ThreeSumCount`（方法）
 
 ```cpp
-TopKFast()
+ThreeSumCount()
 ```
 
 静态类，禁止实例化。
 
-#### `TopKFast::Largest`（方法）
+#### `ThreeSumCount::CountLess`（方法）
 
 ```cpp
-static SizeType Largest(const T* data, SizeType count, SizeType k, T* output, TComparison comparison)
+static SizeType CountLess(const Int64* sorted, SizeType count, Int64 limit) noexcept
 ```
 
-选出最大的 k 个元素并按降序写入输出。
+统计 i<j<k 且三者之和小于阈值的组合数。
 
-- 参数 `data`：输入数组。
+- 参数 `sorted`：升序数组。
 - 参数 `count`：元素个数。
-- 参数 `k`：需要选出的个数；0 返回 0，大于 count 按 count 处理。
-- 参数 `output`：输出缓冲，容量至少 min(k, count)。
-- 参数 `comparison`：升序比较器。
-- 类型参数 `T`：元素类型，须可拷贝赋值。
-- 类型参数 `TComparison`：升序比较器（a 小于 b 返回 true）。
-- 返回：实际写出元素个数。
-#### `TopKFast::Smallest`（方法）
+- 参数 `limit`：严格上界（和须小于该值）。
+- 返回：组合数量。
+#### `ThreeSumCount::CountEqual`（方法）
 
 ```cpp
-static SizeType Smallest(const T* data, SizeType count, SizeType k, T* output, TComparison comparison)
+static SizeType CountEqual(const Int64* sorted, SizeType count, Int64 target) noexcept
 ```
 
-选出最小的 k 个元素并按升序写入输出。
+统计三数之和恰好等于目标的组合数。
 
-- 参数 `data`：输入数组。
+- 参数 `sorted`：升序数组。
 - 参数 `count`：元素个数。
-- 参数 `k`：需要选出的个数；0 返回 0，大于 count 按 count 处理。
-- 参数 `output`：输出缓冲，容量至少 min(k, count)。
-- 参数 `comparison`：升序比较器。
-- 类型参数 `T`：元素类型，须可拷贝赋值。
-- 类型参数 `TComparison`：升序比较器（a 小于 b 返回 true）。
-- 返回：实际写出元素个数。
+- 参数 `target`：目标和。
+- 返回：组合数量。
 ## ASL/Algorithms/TopKHeap.h
 
 #### `TopKHeap`（类型）
@@ -12182,92 +12438,6 @@ void Clear() noexcept
 
 清空结果，并把 Seen 计数归零；容量保持不变。
 
-## ASL/Algorithms/TransposeFast.h
-
-#### `TransposeFast`（类型）
-
-```cpp
-class TransposeFast final {
-```
-
-行主序矩阵转置、旋转与翻转工具。
-
-#### `TransposeFast::TransposeFast`（方法）
-
-```cpp
-TransposeFast()
-```
-
-静态类，禁止实例化。
-
-#### `TransposeFast::Transpose`（方法）
-
-```cpp
-static bool Transpose(const T* source, T* destination, SizeType rows, SizeType cols)
-```
-
-把 rows×cols 行主序矩阵转置为 cols×rows。
-
-- 参数 `source`：源矩阵。
-- 参数 `destination`：目标矩阵，不得与源重叠。
-- 参数 `rows`：源行数。
-- 参数 `cols`：源列数。
-- 类型参数 `T`：可拷贝赋值元素类型。
-- 返回：完成返回 true；空指针返回 false，空矩阵直接返回 true。
-#### `TransposeFast::Rotate90Clockwise`（方法）
-
-```cpp
-static bool Rotate90Clockwise(const T* source, T* destination, SizeType size)
-```
-
-顺时针旋转 size×size 方阵 90 度。
-
-- 参数 `source`：源方阵。
-- 参数 `destination`：目标方阵，不得与源重叠。
-- 参数 `size`：方阵边长。
-- 类型参数 `T`：可拷贝赋值元素类型。
-- 返回：完成返回 true；空指针返回 false，空矩阵返回 true。
-#### `TransposeFast::Rotate90CounterClockwise`（方法）
-
-```cpp
-static bool Rotate90CounterClockwise(const T* source, T* destination, SizeType size)
-```
-
-逆时针旋转 size×size 方阵 90 度。
-
-- 参数 `source`：源方阵。
-- 参数 `destination`：目标方阵，不得与源重叠。
-- 参数 `size`：方阵边长。
-- 类型参数 `T`：可拷贝赋值元素类型。
-- 返回：完成返回 true；空指针返回 false，空矩阵返回 true。
-#### `TransposeFast::FlipHorizontal`（方法）
-
-```cpp
-static bool FlipHorizontal(const T* source, T* destination, SizeType rows, SizeType cols)
-```
-
-水平翻转 rows×cols 矩阵（每行左右镜像）。
-
-- 参数 `source`：源矩阵。
-- 参数 `destination`：目标矩阵，不得与源重叠。
-- 参数 `rows`：行数。
-- 参数 `cols`：列数。
-- 类型参数 `T`：可拷贝赋值元素类型。
-- 返回：完成返回 true；空指针返回 false。
-#### `TransposeFast::FlipVertical`（方法）
-
-```cpp
-static bool FlipVertical(const T* source, T* destination, SizeType rows, SizeType cols)
-```
-
-垂直翻转 rows×cols 矩阵（行顺序上下颠倒）。
-
-- 参数 `source`：源矩阵。
-- 参数 `destination`：目标矩阵，不得与源重叠。
-- 参数 `rows`：行数。
-- 参数 `cols`：列数。
-- 类型参数 `T`：可拷贝赋值元素类型。
-- 返回：完成返回 true；空指针返回 false。
 ## ASL/Algorithms/TravelingSalesman.h
 
 #### `TravelingSalesmanResult`（类型）
@@ -12745,47 +12915,6 @@ static SizeType ShortestPeriod(const String& text)
 
 - 参数 `text`：输入串。
 - 返回：最短周期；无周期时返回串长。
-## ASL/Algorithms/ZFunctionFast.h
-
-#### `ZFunctionFast`（类型）
-
-```cpp
-class ZFunctionFast final {
-```
-
-Z 函数计算与基于 Z 盒的线性模式搜索。
-
-#### `ZFunctionFast::ZFunctionFast`（方法）
-
-```cpp
-ZFunctionFast()
-```
-
-静态类，禁止实例化。
-
-#### `ZFunctionFast::ZArray`（方法）
-
-```cpp
-static void ZArray(const char* data, SizeType length, SizeType* z) noexcept
-```
-
-计算字节串的 Z 数组。
-
-- 参数 `data`：字节数组。
-- 参数 `length`：字节数。
-- 参数 `z`：输出数组，长度至少 length；z[0] 为 length。
-#### `ZFunctionFast::Search`（方法）
-
-```cpp
-static SizeType Search(StringView text, StringView pattern, Collections::List<SizeType>& positions)
-```
-
-线性时间查找模式在文本中的全部起始位置。
-
-- 参数 `text`：文本。
-- 参数 `pattern`：模式；空模式不产生匹配。
-- 参数 `positions`：输出位置列表（先清空）。
-- 返回：匹配次数。
 ## Extension/Algorithms/ArraySweepClassics.h
 
 #### `ArraySweepClassics`（类型）
