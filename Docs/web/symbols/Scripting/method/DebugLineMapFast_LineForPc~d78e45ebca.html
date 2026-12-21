@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DebugLineMapFast::LineForPc（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DebugLineMapFast::LineForPc</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/DebugLineMapFast.h</code> · 第 84 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>static bool LineForPc(const DebugLineEntry* entries, SizeType count, UInt32 pc, UInt32&amp; line, UInt16&amp; column) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>查询 pc 对应的源码行列。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::LineForPc(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>entries</code></td><td><code>const DebugLineEntry*</code></td><td>升序映射数组。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>条目数。</td></tr><tr><td><code>pc</code></td><td><code>UInt32</code></td><td>字节码程序计数器。</td></tr><tr><td><code>line</code></td><td><code>UInt32&amp;</code></td><td>成功时写入 1 基行号。</td></tr><tr><td><code>column</code></td><td><code>UInt16&amp;</code></td><td>成功时写入 0 基列号。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在前驱记录返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/DebugLineMapFast.h&quot;
+
+ASL::UInt32 line{};
+ASL::UInt16 column{};
+ASL::Scripting::DebugLineMapFast::LineForPc(nullptr, 1, 1, line, column);</code></pre>
+<h2>预期结果</h2>
+<p>存在前驱记录返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/method/DebugLineMapFast_DebugLineMapFast~bbaf443a6f.html">DebugLineMapFast::DebugLineMapFast</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/DebugLineMapFast_IsSorted~fcd7cbcf52.html">DebugLineMapFast::IsSorted</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/DebugLineMapFast_Lookup~39d1838d01.html">DebugLineMapFast::Lookup</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/DebugLineMapFast_LineForPc~d78e45ebca.html">DebugLineMapFast::LineForPc</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/DebugLineMapFast_SpanForLine~1e5d9bd3cb.html">DebugLineMapFast::SpanForLine</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

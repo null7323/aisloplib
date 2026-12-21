@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 48 |
-| 类型 / 别名 | 203 |
-| 方法 / 函数 | 1050 |
+| 头文件 | 50 |
+| 类型 / 别名 | 205 |
+| 方法 / 函数 | 1059 |
 | 字段 | 139 |
 | 枚举值 | 113 |
-| 符号总数 | 1505 |
-| 已文档化 | 1505 |
+| 符号总数 | 1516 |
+| 已文档化 | 1516 |
 
 ## 头文件
 
 - `ASL/IO/AtomicFile.h`
+- `ASL/IO/ByteSizeFormatFast.h`
 - `ASL/IO/Directory.h`
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
@@ -27,6 +28,7 @@
 - `ASL/IO/Path.h`
 - `ASL/IO/PathNormalizeFast.h`
 - `ASL/IO/PathTemplate.h`
+- `ASL/IO/PathTreeFast.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
 - `ASL/IO/RecordFraming.h`
@@ -225,6 +227,57 @@ static bool WriteAllText(const String& path, const String& text, bool withBom = 
 - 参数 `text`：文本。
 - 参数 `withBom`：是否写 UTF-8 BOM。
 - 返回：成功时 true。
+## ASL/IO/ByteSizeFormatFast.h
+
+#### `ByteSizeFormatFast`（类型）
+
+```cpp
+class ByteSizeFormatFast final {
+```
+
+字节数量与人类可读单位的互转工具。
+
+#### `ByteSizeFormatFast::ByteSizeFormatFast`（方法）
+
+```cpp
+ByteSizeFormatFast()
+```
+
+静态类，禁止实例化。
+
+#### `ByteSizeFormatFast::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 bytes, String& output)
+```
+
+把字节数格式化为 B/KB/MB/GB/TB 文本（保留一位小数）。
+
+- 参数 `bytes`：字节数。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `ByteSizeFormatFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt64& output) noexcept
+```
+
+解析带可选单位的字节量文本。
+
+- 参数 `text`：如 "512"、"1.5 KB"、"2 MiB"。
+- 参数 `output`：成功时写入字节数；失败保持不变。
+- 返回：合法且无溢出返回 true。
+#### `ByteSizeFormatFast::ParseUnit`（方法）
+
+```cpp
+static bool ParseUnit(StringView unit, UInt64& scale) noexcept
+```
+
+解析字节单位后缀并给出 1024 进制倍率。
+
+- 参数 `unit`：单位文本（忽略大小写与末尾 i）。
+- 参数 `scale`：成功时写入倍率。
+- 返回：识别成功返回 true；空串视为 B。
 ## ASL/IO/Directory.h
 
 #### `Directory`（类型）
@@ -2657,6 +2710,68 @@ bool TryExpand(const Collections::Dictionary<String, String>& values, String& re
 - 参数 `values`：参数字典。
 - 参数 `result`：输出路径。
 - 返回：参数齐全且模板不含 '*' 通配段时 true。
+## ASL/IO/PathTreeFast.h
+
+#### `PathTreeFast`（类型）
+
+```cpp
+class PathTreeFast final {
+```
+
+路径层级、父路径与祖先关系词法工具。
+
+#### `PathTreeFast::PathTreeFast`（方法）
+
+```cpp
+PathTreeFast()
+```
+
+静态类，禁止实例化。
+
+#### `PathTreeFast::Depth`（方法）
+
+```cpp
+static SizeType Depth(StringView path) noexcept
+```
+
+统计路径中的有效段数（忽略分隔符与点段）。
+
+- 参数 `path`：路径文本。
+- 返回：段数；根路径返回 0。
+#### `PathTreeFast::Parent`（方法）
+
+```cpp
+static SizeType Parent(StringView path, String& output)
+```
+
+提取父路径（词法，不检查文件系统）。
+
+- 参数 `path`：路径文本。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：父路径字节数；根路径返回 "/"，无父段返回 "."。
+#### `PathTreeFast::CommonAncestor`（方法）
+
+```cpp
+static SizeType CommonAncestor(StringView left, StringView right, String& output)
+```
+
+计算两条路径的最长公共祖先段。
+
+- 参数 `left`：第一条路径。
+- 参数 `right`：第二条路径。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：祖先路径字节数；无公共段返回 "/" 或 "."。
+#### `PathTreeFast::IsWithin`（方法）
+
+```cpp
+static bool IsWithin(StringView ancestor, StringView path) noexcept
+```
+
+判断 path 是否在 ancestor 之下（按完整段匹配）。
+
+- 参数 `ancestor`：祖先路径。
+- 参数 `path`：待检查路径。
+- 返回：path 的段序列以 ancestor 开头返回 true；根祖先匹配任意路径。
 ## ASL/IO/RandomAccess.h
 
 #### `handle`（字段）

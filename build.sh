@@ -1614,6 +1614,106 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/FileSignatureFast.h"
         # 第 922 批（词法路径规范化与组成提取）
         "ASL/IO/PathNormalizeFast.h"
+        # 第 923 批（字节码宽度表遍历快速路径）
+        "ASL/Scripting/BytecodeWalkFast.h"
+        # 第 924 批（固定容量调用栈帧）
+        "ASL/Scripting/StackFrameFast.h"
+        # 第 925 批（虚拟机寄存器槽与脏位图）
+        "ASL/Scripting/RegisterSlotFast.h"
+        # 第 926 批（前向跳转回填表快速路径）
+        "ASL/Scripting/JumpPatchFast.h"
+        # 第 927 批（虚拟机操作数字压缩与流）
+        "ASL/Scripting/ScriptOperandFast.h"
+        # 第 928 批（脚本名称字符串驻留）
+        "ASL/Scripting/StringInternFast.h"
+        # 第 929 批（字节码栈深度静态校验）
+        "ASL/Scripting/BytecodeVerifyFast.h"
+        # 第 930 批（事件循环就绪队列）
+        "ASL/Scripting/ReadyQueueFast.h"
+        # 第 931 批（调试行号映射表）
+        "ASL/Scripting/DebugLineMapFast.h"
+        # 第 932 批（指令起点偏移表）
+        "ASL/Scripting/InstructionOffsetFast.h"
+        # 第 933 批（动态对象键表快速路径）
+        "ASL/Dynamic/VariantKeyFast.h"
+        # 第 934 批（动态数值饱和转换与溢出检查）
+        "ASL/Dynamic/NumericCoerceFast.h"
+        # 第 935 批（有序键值表交并差归并）
+        "ASL/Dynamic/VariantMergeFast.h"
+        # 第 936 批（动态标量哈希混合）
+        "ASL/Dynamic/VariantHashFast.h"
+        # 第 937 批（动态标量三路比较）
+        "ASL/Dynamic/VariantCompareFast.h"
+        # 第 938 批（定长缓冲代码输出器）
+        "ASL/CodeDom/EmitterBufferFast.h"
+        # 第 939 批（生成代码空白行整理）
+        "ASL/CodeDom/BlankLineFast.h"
+        # 第 940 批（泛型类型名格式与元数解析）
+        "ASL/CodeDom/TypeRefFormatFast.h"
+        # 第 941 批（点分命名空间词法工具）
+        "ASL/CodeDom/CodeNamespaceFast.h"
+        # 第 942 批（多语言标识符转义）
+        "ASL/CodeDom/EscapeIdentifierFast.h"
+        # 第 943 批（缩进作用域栈）
+        "ASL/CodeDom/IndentStackFast.h"
+        # 第 944 批（代码片段精确预留拼接）
+        "ASL/CodeDom/CodeBuilderFast.h"
+        # 第 945 批（编译器诊断格式化与解析）
+        "ASL/CodeDom/DiagnosticFormatFast.h"
+        # 第 946 批（表达式括号平衡与深度）
+        "ASL/CodeDom/ExpressionDepthFast.h"
+        # 第 947 批（增量生成文件指纹表）
+        "ASL/CodeDom/GeneratedFileMapFast.h"
+        # 第 948 批（#region/#endregion 指令扫描）
+        "ASL/CodeDom/CodeRegionFast.h"
+        # 第 949 批（Snowflake 风格 ID 打包与拆解）
+        "ASL/Runtime/IdDecodeFast.h"
+        # 第 950 批（GUID 文本解析与格式化）
+        "ASL/Runtime/GuidTextFast.h"
+        # 第 951 批（SPSC 无锁环形队列）
+        "ASL/Runtime/LockFreeRingFast.h"
+        # 第 952 批（字节量可读格式互转）
+        "ASL/IO/ByteSizeFormatFast.h"
+        # 第 953 批（路径树词法层级与祖先关系）
+        "ASL/IO/PathTreeFast.h"
+        # 第 954 批（HTTP 头名大小写不敏感表）
+        "ASL/Net/HeaderTableFast.h"
+        # 第 955 批（HTTP 状态行解析与生成）
+        "ASL/Net/StatusLineFast.h"
+        # 第 956 批（HTTP chunked 分块帧编解码）
+        "ASL/Net/ChunkedFrameFast.h"
+        # 第 957 批（URL 安全无填充 Base64）
+        "ASL/Net/Base64UrlFast.h"
+        # 第 958 批（二维整数凸包快速路径）
+        "ASL/Algorithms/ConvexHullFast.h"
+        # 第 959 批（k 路有序数组归并）
+        "ASL/Algorithms/MergeKFast.h"
+        # 第 960 批（双调序列二分搜索）
+        "ASL/Algorithms/BitonicSearchFast.h"
+        # 第 961 批（原地堆排序快速路径）
+        "ASL/Algorithms/HeapSortFast.h"
+        # 第 962 批（整数矩阵乘法基础运算）
+        "ASL/Algorithms/MatrixMultiplyFast.h"
+        # 第 963 批（两有序数组中位数与第 k 小）
+        "ASL/Algorithms/MedianOfTwoSortedFast.h"
+        # 第 964 批（子序列判定计数与 LIS）
+        "ASL/Algorithms/SubsequenceFast.h"
+        # 第 965 批（整数键 LRU 索引）
+        "ASL/Collections/LruIndexFast.h"
+        # 第 966 批（定时器截止时刻小顶堆）
+        "ASL/Collections/DeadlineQueueFast.h"
+        # 第 967 批（行级 LCS 差异快速路径）
+        "ASL/Text/LineDiffFast.h"
+        # 第 968 批（规范 Huffman 码表构建）
+        "ASL/Compression/HuffmanTableFast.h"
+        # 第 969 批（长度前缀二进制记录）
+        "ASL/Serialization/BinaryRecordFast.h"
+        # 第 970 批（滑动窗口吞吐统计）
+        "ASL/Diagnostics/ThroughputStatsFast.h"
+        # 第 971 批（ANSI 转义序列剥离）
+        "ASL/Text/AnsiStripFast.h"
+        # 第 972 批（分层配置有序合并）
+        "ASL/Configuration/SettingMergeFast.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

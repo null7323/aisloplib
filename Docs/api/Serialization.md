@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 21 |
-| 类型 / 别名 | 61 |
-| 方法 / 函数 | 452 |
+| 头文件 | 22 |
+| 类型 / 别名 | 62 |
+| 方法 / 函数 | 457 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 601 |
-| 已文档化 | 601 |
+| 符号总数 | 607 |
+| 已文档化 | 607 |
 
 ## 头文件
 
+- `ASL/Serialization/BinaryRecordFast.h`
 - `ASL/Serialization/HexDumpFast.h`
 - `ASL/Serialization/Json.h`
 - `ASL/Serialization/JsonConverter.h`
@@ -36,6 +37,72 @@
 - `ASL/Serialization/Json/JsonCanonical.h`
 - `ASL/Serialization/Json/JsonNode.h`
 
+## ASL/Serialization/BinaryRecordFast.h
+
+#### `BinaryRecordFast`（类型）
+
+```cpp
+class BinaryRecordFast final {
+```
+
+长度前缀二进制记录与字段解析工具。
+
+#### `BinaryRecordFast::BinaryRecordFast`（方法）
+
+```cpp
+BinaryRecordFast()
+```
+
+静态类，禁止实例化。
+
+#### `BinaryRecordFast::BuildFrame`（方法）
+
+```cpp
+static SizeType BuildFrame(StringView payload, String& output)
+```
+
+写出一条 [UInt32 长度][负载] 记录。
+
+- 参数 `payload`：负载视图。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数（4 + 负载长度）。
+#### `BinaryRecordFast::SkipRecord`（方法）
+
+```cpp
+static bool SkipRecord(const UInt8* data, SizeType length, SizeType& offset, SizeType& payloadLength) noexcept
+```
+
+跳过当前完整记录帧。
+
+- 参数 `data`：字节流。
+- 参数 `length`：可用字节数。
+- 参数 `offset`：读写偏移，成功时推进到下一帧。
+- 参数 `payloadLength`：成功时写入负载长度。
+- 返回：头部与负载均完整返回 true；否则返回 false 且不改输出。
+#### `BinaryRecordFast::CountRecords`（方法）
+
+```cpp
+static SizeType CountRecords(const UInt8* data, SizeType length) noexcept
+```
+
+统计从开头连续可解析的完整帧数。
+
+- 参数 `data`：字节流。
+- 参数 `length`：可用字节数。
+- 返回：完整帧数量。
+#### `BinaryRecordFast::ReadField`（方法）
+
+```cpp
+static bool ReadField(const UInt8* payload, SizeType payloadLength, SizeType& offset, StringView& field) noexcept
+```
+
+从记录负载中读取一个 UInt16 长度前缀字段。
+
+- 参数 `payload`：负载字节。
+- 参数 `payloadLength`：负载长度。
+- 参数 `offset`：读写偏移，成功时推进到下一字段。
+- 参数 `field`：成功时写入字段视图。
+- 返回：头部与字段完整返回 true；否则返回 false 且不改输出。
 ## ASL/Serialization/HexDumpFast.h
 
 #### `HexDumpFast`（类型）

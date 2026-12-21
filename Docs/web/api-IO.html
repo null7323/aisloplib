@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--io">ASL API 参考 · IO</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>48</td></tr>
-<tr><td>类型 / 别名</td><td>203</td></tr>
-<tr><td>方法 / 函数</td><td>1050</td></tr>
+<tr><td>头文件</td><td>50</td></tr>
+<tr><td>类型 / 别名</td><td>205</td></tr>
+<tr><td>方法 / 函数</td><td>1059</td></tr>
 <tr><td>字段</td><td>139</td></tr>
 <tr><td>枚举值</td><td>113</td></tr>
-<tr><td>符号总数</td><td>1505</td></tr>
-<tr><td>已文档化</td><td>1505</td></tr>
+<tr><td>符号总数</td><td>1516</td></tr>
+<tr><td>已文档化</td><td>1516</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/IO/AtomicFile.h</code></li><li><code>ASL/IO/Directory.h</code></li><li><code>ASL/IO/File.h</code></li><li><code>ASL/IO/FileEnums.h</code></li><li><code>ASL/IO/FileLock.h</code></li><li><code>ASL/IO/FileSystem.h</code></li><li><code>ASL/IO/FileSystemInfo.h</code></li><li><code>ASL/IO/FileSystemWatcher.h</code></li><li><code>ASL/IO/IO.h</code></li><li><code>ASL/IO/LineTail.h</code></li><li><code>ASL/IO/Path.h</code></li><li><code>ASL/IO/PathNormalizeFast.h</code></li><li><code>ASL/IO/PathTemplate.h</code></li><li><code>ASL/IO/RandomAccess.h</code></li><li><code>ASL/IO/Readers.h</code></li><li><code>ASL/IO/RecordFraming.h</code></li><li><code>ASL/IO/Stream.h</code></li><li><code>ASL/IO/TempDirectory.h</code></li><li><code>ASL/IO/TextReader.h</code></li><li><code>ASL/IO/Compression/Compression.h</code></li><li><code>ASL/IO/Compression/Deflate.h</code></li><li><code>ASL/IO/Compression/DeltaCoding.h</code></li><li><code>ASL/IO/Compression/GZip.h</code></li><li><code>ASL/IO/Compression/Huffman.h</code></li><li><code>ASL/IO/Compression/Lz4.h</code></li><li><code>ASL/IO/Compression/Lz4Frame.h</code></li><li><code>ASL/IO/Compression/Lzw.h</code></li><li><code>ASL/IO/Compression/Rle.h</code></li><li><code>ASL/IO/Compression/Snappy.h</code></li><li><code>ASL/IO/Compression/Zip.h</code></li><li><code>ASL/IO/Compression/ZipStream.h</code></li><li><code>ASL/IO/Compression/ZipStreamReader.h</code></li><li><code>ASL/IO/Enumeration/Enumeration.h</code></li><li><code>ASL/IO/Enumeration/FileSystemEnumerable.h</code></li><li><code>ASL/IO/Hashing/Checksums.h</code></li><li><code>ASL/IO/Hashing/Crc32C.h</code></li><li><code>ASL/IO/Hashing/Hashing.h</code></li><li><code>ASL/IO/Hashing/NonCryptographicHashAlgorithm.h</code></li><li><code>ASL/IO/Hashing/XxHash3.h</code></li><li><code>ASL/IO/IsolatedStorage/IsolatedStorageFile.h</code></li><li><code>ASL/IO/MemoryMappedFiles/MemoryMappedFile.h</code></li><li><code>ASL/IO/MemoryMappedFiles/MemoryMappedFiles.h</code></li><li><code>ASL/IO/Packaging/Package.h</code></li><li><code>ASL/IO/Pipelines/Pipe.h</code></li><li><code>ASL/IO/Pipelines/Pipelines.h</code></li><li><code>ASL/IO/Pipes/PipeStream.h</code></li><li><code>ASL/IO/Pipes/Pipes.h</code></li><li><code>Extension/IO/Glob.h</code></li></ul>
+<ul><li><code>ASL/IO/AtomicFile.h</code></li><li><code>ASL/IO/ByteSizeFormatFast.h</code></li><li><code>ASL/IO/Directory.h</code></li><li><code>ASL/IO/File.h</code></li><li><code>ASL/IO/FileEnums.h</code></li><li><code>ASL/IO/FileLock.h</code></li><li><code>ASL/IO/FileSystem.h</code></li><li><code>ASL/IO/FileSystemInfo.h</code></li><li><code>ASL/IO/FileSystemWatcher.h</code></li><li><code>ASL/IO/IO.h</code></li><li><code>ASL/IO/LineTail.h</code></li><li><code>ASL/IO/Path.h</code></li><li><code>ASL/IO/PathNormalizeFast.h</code></li><li><code>ASL/IO/PathTemplate.h</code></li><li><code>ASL/IO/PathTreeFast.h</code></li><li><code>ASL/IO/RandomAccess.h</code></li><li><code>ASL/IO/Readers.h</code></li><li><code>ASL/IO/RecordFraming.h</code></li><li><code>ASL/IO/Stream.h</code></li><li><code>ASL/IO/TempDirectory.h</code></li><li><code>ASL/IO/TextReader.h</code></li><li><code>ASL/IO/Compression/Compression.h</code></li><li><code>ASL/IO/Compression/Deflate.h</code></li><li><code>ASL/IO/Compression/DeltaCoding.h</code></li><li><code>ASL/IO/Compression/GZip.h</code></li><li><code>ASL/IO/Compression/Huffman.h</code></li><li><code>ASL/IO/Compression/Lz4.h</code></li><li><code>ASL/IO/Compression/Lz4Frame.h</code></li><li><code>ASL/IO/Compression/Lzw.h</code></li><li><code>ASL/IO/Compression/Rle.h</code></li><li><code>ASL/IO/Compression/Snappy.h</code></li><li><code>ASL/IO/Compression/Zip.h</code></li><li><code>ASL/IO/Compression/ZipStream.h</code></li><li><code>ASL/IO/Compression/ZipStreamReader.h</code></li><li><code>ASL/IO/Enumeration/Enumeration.h</code></li><li><code>ASL/IO/Enumeration/FileSystemEnumerable.h</code></li><li><code>ASL/IO/Hashing/Checksums.h</code></li><li><code>ASL/IO/Hashing/Crc32C.h</code></li><li><code>ASL/IO/Hashing/Hashing.h</code></li><li><code>ASL/IO/Hashing/NonCryptographicHashAlgorithm.h</code></li><li><code>ASL/IO/Hashing/XxHash3.h</code></li><li><code>ASL/IO/IsolatedStorage/IsolatedStorageFile.h</code></li><li><code>ASL/IO/MemoryMappedFiles/MemoryMappedFile.h</code></li><li><code>ASL/IO/MemoryMappedFiles/MemoryMappedFiles.h</code></li><li><code>ASL/IO/Packaging/Package.h</code></li><li><code>ASL/IO/Pipelines/Pipe.h</code></li><li><code>ASL/IO/Pipelines/Pipelines.h</code></li><li><code>ASL/IO/Pipes/PipeStream.h</code></li><li><code>ASL/IO/Pipes/Pipes.h</code></li><li><code>Extension/IO/Glob.h</code></li></ul>
 <h2 id="asl-io-atomicfileh">ASL/IO/AtomicFile.h</h2>
 <h4 id="tempfile类型"><code>TempFile</code>（类型）</h4>
 <pre><code class="language-cpp">class TempFile final {</code></pre>
@@ -169,6 +169,25 @@
 <pre><code class="language-cpp">static bool WriteAllText(const String&amp; path, const String&amp; text, bool withBom = false)</code></pre>
 <p>原子写入文本（UTF-8，可选 BOM）。</p>
 <ul><li>参数 <code>path</code>：目标路径。</li><li>参数 <code>text</code>：文本。</li><li>参数 <code>withBom</code>：是否写 UTF-8 BOM。</li><li>返回：成功时 true。</li></ul>
+<h2 id="asl-io-bytesizeformatfasth">ASL/IO/ByteSizeFormatFast.h</h2>
+<h4 id="bytesizeformatfast类型"><code>ByteSizeFormatFast</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteSizeFormatFast final {</code></pre>
+<p>字节数量与人类可读单位的互转工具。</p>
+<h4 id="bytesizeformatfastbytesizeformatfast方法"><code>ByteSizeFormatFast::ByteSizeFormatFast</code>（方法）</h4>
+<pre><code class="language-cpp">ByteSizeFormatFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="bytesizeformatfastformat方法"><code>ByteSizeFormatFast::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Format(UInt64 bytes, String&amp; output)</code></pre>
+<p>把字节数格式化为 B/KB/MB/GB/TB 文本（保留一位小数）。</p>
+<ul><li>参数 <code>bytes</code>：字节数。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：输出字节数。</li></ul>
+<h4 id="bytesizeformatfastparse方法"><code>ByteSizeFormatFast::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(StringView text, UInt64&amp; output) noexcept</code></pre>
+<p>解析带可选单位的字节量文本。</p>
+<ul><li>参数 <code>text</code>：如 "512"、"1.5 KB"、"2 MiB"。</li><li>参数 <code>output</code>：成功时写入字节数；失败保持不变。</li><li>返回：合法且无溢出返回 true。</li></ul>
+<h4 id="bytesizeformatfastparseunit方法"><code>ByteSizeFormatFast::ParseUnit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ParseUnit(StringView unit, UInt64&amp; scale) noexcept</code></pre>
+<p>解析字节单位后缀并给出 1024 进制倍率。</p>
+<ul><li>参数 <code>unit</code>：单位文本（忽略大小写与末尾 i）。</li><li>参数 <code>scale</code>：成功时写入倍率。</li><li>返回：识别成功返回 true；空串视为 B。</li></ul>
 <h2 id="asl-io-directoryh">ASL/IO/Directory.h</h2>
 <h4 id="directory类型"><code>Directory</code>（类型）</h4>
 <pre><code class="language-cpp">class Directory final {</code></pre>
@@ -1132,6 +1151,29 @@
 <pre><code class="language-cpp">bool TryExpand(const Collections::Dictionary&lt;String, String&gt;&amp; values, String&amp; result) const</code></pre>
 <p>用参数填充模板，生成路径。</p>
 <ul><li>参数 <code>values</code>：参数字典。</li><li>参数 <code>result</code>：输出路径。</li><li>返回：参数齐全且模板不含 '*' 通配段时 true。</li></ul>
+<h2 id="asl-io-pathtreefasth">ASL/IO/PathTreeFast.h</h2>
+<h4 id="pathtreefast类型"><code>PathTreeFast</code>（类型）</h4>
+<pre><code class="language-cpp">class PathTreeFast final {</code></pre>
+<p>路径层级、父路径与祖先关系词法工具。</p>
+<h4 id="pathtreefastpathtreefast方法"><code>PathTreeFast::PathTreeFast</code>（方法）</h4>
+<pre><code class="language-cpp">PathTreeFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="pathtreefastdepth方法"><code>PathTreeFast::Depth</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Depth(StringView path) noexcept</code></pre>
+<p>统计路径中的有效段数（忽略分隔符与点段）。</p>
+<ul><li>参数 <code>path</code>：路径文本。</li><li>返回：段数；根路径返回 0。</li></ul>
+<h4 id="pathtreefastparent方法"><code>PathTreeFast::Parent</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Parent(StringView path, String&amp; output)</code></pre>
+<p>提取父路径（词法，不检查文件系统）。</p>
+<ul><li>参数 <code>path</code>：路径文本。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：父路径字节数；根路径返回 "/"，无父段返回 "."。</li></ul>
+<h4 id="pathtreefastcommonancestor方法"><code>PathTreeFast::CommonAncestor</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CommonAncestor(StringView left, StringView right, String&amp; output)</code></pre>
+<p>计算两条路径的最长公共祖先段。</p>
+<ul><li>参数 <code>left</code>：第一条路径。</li><li>参数 <code>right</code>：第二条路径。</li><li>参数 <code>output</code>：输出字符串，先清空后写入。</li><li>返回：祖先路径字节数；无公共段返回 "/" 或 "."。</li></ul>
+<h4 id="pathtreefastiswithin方法"><code>PathTreeFast::IsWithin</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsWithin(StringView ancestor, StringView path) noexcept</code></pre>
+<p>判断 path 是否在 ancestor 之下（按完整段匹配）。</p>
+<ul><li>参数 <code>ancestor</code>：祖先路径。</li><li>参数 <code>path</code>：待检查路径。</li><li>返回：path 的段序列以 ancestor 开头返回 true；根祖先匹配任意路径。</li></ul>
 <h2 id="asl-io-randomaccessh">ASL/IO/RandomAccess.h</h2>
 <h4 id="handle字段"><code>handle</code>（字段）</h4>
 <pre><code class="language-cpp">void* handle = nullptr</code></pre>

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 190 |
-| 类型 / 别名 | 261 |
-| 方法 / 函数 | 1117 |
-| 字段 | 204 |
+| 头文件 | 197 |
+| 类型 / 别名 | 269 |
+| 方法 / 函数 | 1145 |
+| 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1601 |
-| 已文档化 | 1601 |
+| 符号总数 | 1639 |
+| 已文档化 | 1639 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/Algorithms/BinarySearchFast.h`
 - `ASL/Algorithms/BinaryTrie.h`
 - `ASL/Algorithms/BipartiteMatching.h`
+- `ASL/Algorithms/BitonicSearchFast.h`
 - `ASL/Algorithms/BurrowsWheeler.h`
 - `ASL/Algorithms/CartesianTree.h`
 - `ASL/Algorithms/CentroidDecomposition.h`
@@ -36,6 +37,7 @@
 - `ASL/Algorithms/CombinatorialOptimization.h`
 - `ASL/Algorithms/ConsistentHashing.h`
 - `ASL/Algorithms/ContinuedFraction.h`
+- `ASL/Algorithms/ConvexHullFast.h`
 - `ASL/Algorithms/ConvexHullTrick.h`
 - `ASL/Algorithms/CountingSortFast.h`
 - `ASL/Algorithms/DifferenceConstraints.h`
@@ -58,6 +60,7 @@
 - `ASL/Algorithms/GraphTheory.h`
 - `ASL/Algorithms/GrayCode.h`
 - `ASL/Algorithms/Hashing.h`
+- `ASL/Algorithms/HeapSortFast.h`
 - `ASL/Algorithms/HeavyLightDecomposition.h`
 - `ASL/Algorithms/HilbertCurve.h`
 - `ASL/Algorithms/HistogramFast.h`
@@ -77,10 +80,13 @@
 - `ASL/Algorithms/LyndonFactorization.h`
 - `ASL/Algorithms/MajorityFast.h`
 - `ASL/Algorithms/Manacher.h`
+- `ASL/Algorithms/MatrixMultiplyFast.h`
 - `ASL/Algorithms/MaximalClique.h`
 - `ASL/Algorithms/MaximumClique.h`
 - `ASL/Algorithms/MaximumIndependentSet.h`
+- `ASL/Algorithms/MedianOfTwoSortedFast.h`
 - `ASL/Algorithms/MedianStream.h`
+- `ASL/Algorithms/MergeKFast.h`
 - `ASL/Algorithms/MergeSortTree.h`
 - `ASL/Algorithms/MerkleTree.h`
 - `ASL/Algorithms/MetricIndex.h`
@@ -129,6 +135,7 @@
 - `ASL/Algorithms/StreamingSketches.h`
 - `ASL/Algorithms/StringMatching.h`
 - `ASL/Algorithms/StronglyConnectedComponents.h`
+- `ASL/Algorithms/SubsequenceFast.h`
 - `ASL/Algorithms/SubsetTransform.h`
 - `ASL/Algorithms/SuffixArray.h`
 - `ASL/Algorithms/SuffixAutomaton.h`
@@ -1354,6 +1361,58 @@ static SizeType Rank(const T* data, SizeType count, const T& value, TComparison 
 - 类型参数 `T`：元素类型。
 - 类型参数 `TComparison`：元素与目标的比较器。
 - 返回：小于目标值的元素数。
+## ASL/Algorithms/BitonicSearchFast.h
+
+#### `BitonicSearchFast`（类型）
+
+```cpp
+class BitonicSearchFast final {
+```
+
+双调（山形）序列峰顶定位与查找工具。
+
+#### `BitonicSearchFast::BitonicSearchFast`（方法）
+
+```cpp
+BitonicSearchFast()
+```
+
+静态类，禁止实例化。
+
+#### `BitonicSearchFast::FindPeak`（方法）
+
+```cpp
+static SizeType FindPeak(const Int32* data, SizeType count) noexcept
+```
+
+求双调序列最大元素下标（并列时取较早者）。
+
+- 参数 `data`：先增后减序列。
+- 参数 `count`：元素个数。
+- 返回：峰顶下标；空序列或空指针返回 0。
+#### `BitonicSearchFast::IsBitonic`（方法）
+
+```cpp
+static bool IsBitonic(const Int32* data, SizeType count) noexcept
+```
+
+判断序列是否先严格递增后严格递减（允许单侧）。
+
+- 参数 `data`：序列。
+- 参数 `count`：元素个数。
+- 返回：符合双调返回 true。
+#### `BitonicSearchFast::Contains`（方法）
+
+```cpp
+static bool Contains(const Int32* data, SizeType count, Int32 target) noexcept
+```
+
+在双调序列中查找目标值。
+
+- 参数 `data`：先增后减序列。
+- 参数 `count`：元素个数。
+- 参数 `target`：目标值。
+- 返回：找到返回 true。
 ## ASL/Algorithms/CentroidDecomposition.h
 
 #### `CentroidDecomposition`（类型）
@@ -1687,6 +1746,96 @@ static bool BoundedCoinChangeWays( SizeType coinCount, const Collections::List<U
 - 参数 `result`：输出：方案数与溢出标志。
 - 返回：参数合法且规模可控返回 true。
 - 说明：问题是「第 c 种硬币最多用 k 枚」。朴素三重循环是 O(种类 · 件数 · 金额)，件数大时不可接受。 正确做法是**同余类前缀和**：固定硬币 c 后，把下标按 c 的同余类 分成若干条链（r, r+c, r+2c, …）， `new[t] = Σ_{j=0..k} old[t − j·c]` 正是该链上一个长度 k+1 的滑动窗口和，于是单枚硬币只需 O(金额)。 这里有**两个必须同时成立的细节**，缺一个就会出错： 窗口里的项必须来自 `old`（本轮硬币处理**之前**的快照）。 如果在推进中直接读被改写的 `ways[t−c]`，前缀和立刻失去意义。 写回 `ways[t]` 与读取 `old[t]` 必须用两张不同的数组 （或一次性快照），不能原地滚。 第一版就是原地滚的写法，400 组随机用例错了 17 组 （例如 coins=[2,1]、limits=[2,1]、amount=6：真值为 0 种方案，错答 1 种）。 也考虑过**二进制拆解**（把 k 枚折成 1、2、4、… 束各做一次 0/1 转移）， 但它不适用于**计数**：k=4 拆成 1+2+1 时两个「1 束」不可区分， 用 1 枚与用 2 枚的同一方案会被重复计入（实测 1500 组里错 463 组）。 拆解只对「最优值」类问题安全，对方案计数不安全。
+## ASL/Algorithms/ConvexHullFast.h
+
+#### `HullPoint`（类型）
+
+```cpp
+struct HullPoint {
+```
+
+二维整数点。
+
+#### `HullPoint::X`（字段）
+
+```cpp
+Int32 X
+```
+
+X 坐标。
+
+#### `HullPoint::Y`（字段）
+
+```cpp
+Int32 Y
+```
+
+Y 坐标。
+
+#### `ConvexHullFast`（类型）
+
+```cpp
+class ConvexHullFast final {
+```
+
+Andrew 单调链凸包与几何查询工具。
+
+#### `ConvexHullFast::ConvexHullFast`（方法）
+
+```cpp
+ConvexHullFast()
+```
+
+静态类，禁止实例化。
+
+#### `ConvexHullFast::Cross`（方法）
+
+```cpp
+static Int64 Cross(const HullPoint& a, const HullPoint& b, const HullPoint& c) noexcept
+```
+
+计算三点叉积 (b-a)×(c-a)。
+
+- 参数 `a`：基点。
+- 参数 `b`：第二点。
+- 参数 `c`：第三点。
+- 返回：64 位有符号叉积；正数表示左转。
+#### `ConvexHullFast::Build`（方法）
+
+```cpp
+static SizeType Build(const HullPoint* points, SizeType count, HullPoint* scratch, HullPoint* output)
+```
+
+构造逆时针凸包顶点（不含重复的首点）。
+
+- 参数 `points`：输入点数组。
+- 参数 `count`：输入点数。
+- 参数 `scratch`：长度至少 count 的排序工作区。
+- 参数 `output`：输出凸包数组，容量至少 count。
+- 返回：凸包顶点数；参数非法返回 0。
+#### `ConvexHullFast::DoubleArea`（方法）
+
+```cpp
+static UInt64 DoubleArea(const HullPoint* hull, SizeType count) noexcept
+```
+
+用鞋带公式计算凸包面积的两倍。
+
+- 参数 `hull`：逆时针凸包顶点。
+- 参数 `count`：顶点数。
+- 返回：面积绝对值 × 2；顶点不足 3 返回 0。
+#### `ConvexHullFast::Contains`（方法）
+
+```cpp
+static bool Contains(const HullPoint* hull, SizeType count, const HullPoint& point) noexcept
+```
+
+判断点是否位于逆时针凸包内或边上。
+
+- 参数 `hull`：逆时针凸包顶点。
+- 参数 `count`：顶点数。
+- 参数 `point`：待检查点。
+- 返回：在包内或边上返回 true；参数非法返回 false。
 ## ASL/Algorithms/CountingSortFast.h
 
 #### `CountingSortFast`（类型）
@@ -4193,6 +4342,58 @@ SizeType RegisterCount() const noexcept
 
 寄存器个数。
 
+## ASL/Algorithms/HeapSortFast.h
+
+#### `HeapSortFast`（类型）
+
+```cpp
+class HeapSortFast final {
+```
+
+原地堆排序与最大堆检查工具。
+
+#### `HeapSortFast::HeapSortFast`（方法）
+
+```cpp
+HeapSortFast()
+```
+
+静态类，禁止实例化。
+
+#### `HeapSortFast::Sort`（方法）
+
+```cpp
+static void Sort(T* data, SizeType count)
+```
+
+原地按升序排序（最大堆提取到尾部）。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较与移动的类型。
+#### `HeapSortFast::SortDescending`（方法）
+
+```cpp
+static void SortDescending(T* data, SizeType count)
+```
+
+原地按降序排序（最小堆提取到尾部）。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较与移动的类型。
+#### `HeapSortFast::IsMaxHeap`（方法）
+
+```cpp
+static bool IsMaxHeap(const T* data, SizeType count) noexcept
+```
+
+检查数组是否满足最大堆性质。
+
+- 参数 `data`：数组首地址。
+- 参数 `count`：元素个数。
+- 类型参数 `T`：支持小于比较的类型。
+- 返回：所有父节点都不小于子节点返回 true；空数组返回 true。
 ## ASL/Algorithms/HeavyLightDecomposition.h
 
 #### `HeavyLightDecomposition`（类型）
@@ -5240,6 +5441,159 @@ static UInt64 CountAll(const String& text)
 
 - 参数 `text`：输入文本。
 - 返回：回文子串总数，含单字符。
+## ASL/Algorithms/MatrixMultiplyFast.h
+
+#### `MatrixMultiplyFast`（类型）
+
+```cpp
+class MatrixMultiplyFast final {
+```
+
+行主序整数矩阵基础运算工具。
+
+#### `MatrixMultiplyFast::MatrixMultiplyFast`（方法）
+
+```cpp
+MatrixMultiplyFast()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixMultiplyFast::Multiply`（方法）
+
+```cpp
+static bool Multiply(const Int32* a, SizeType rowsA, SizeType colsA, const Int32* b, SizeType colsB, Int32* scratch, Int64* output) noexcept
+```
+
+计算 A(rowsA×colsA) × B(colsA×colsB)。
+
+- 参数 `a`：左矩阵行主序数据。
+- 参数 `rowsA`：左矩阵行数。
+- 参数 `colsA`：左矩阵列数，也等于 B 行数。
+- 参数 `b`：右矩阵行主序数据。
+- 参数 `colsB`：右矩阵列数。
+- 参数 `scratch`：B 转置工作区，长度 colsA×colsB。
+- 参数 `output`：输出矩阵，长度 rowsA×colsB。
+- 返回：成功返回 true；空指针或维度为 0 返回 false。
+#### `MatrixMultiplyFast::Add`（方法）
+
+```cpp
+static bool Add(const Int64* a, const Int64* b, SizeType count, Int64* output) noexcept
+```
+
+逐元素相加两个 Int64 矩阵。
+
+- 参数 `a`：左矩阵。
+- 参数 `b`：右矩阵。
+- 参数 `count`：元素总数。
+- 参数 `output`：输出数组。
+- 返回：成功返回 true；空指针返回 false，空长度返回 true。
+#### `MatrixMultiplyFast::Trace`（方法）
+
+```cpp
+static bool Trace(const Int64* matrix, SizeType size, Int64& result) noexcept
+```
+
+计算 size×size 方阵的迹。
+
+- 参数 `matrix`：方阵数据。
+- 参数 `size`：边长。
+- 参数 `result`：成功时写入主对角线之和。
+- 返回：成功返回 true；空指针或 size 为 0 返回 false。
+## ASL/Algorithms/MedianOfTwoSortedFast.h
+
+#### `MedianOfTwoSortedFast`（类型）
+
+```cpp
+class MedianOfTwoSortedFast final {
+```
+
+两条升序 Int32 数组的中位数与顺序统计工具。
+
+#### `MedianOfTwoSortedFast::MedianOfTwoSortedFast`（方法）
+
+```cpp
+MedianOfTwoSortedFast()
+```
+
+静态类，禁止实例化。
+
+#### `MedianOfTwoSortedFast::FindMedian`（方法）
+
+```cpp
+static bool FindMedian(const Int32* left, SizeType leftCount, const Int32* right, SizeType rightCount, double& result) noexcept
+```
+
+计算两个升序数组中位数。
+
+- 参数 `left`：第一条升序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：第二条升序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `result`：成功时写入中位数。
+- 返回：至少有一个元素且指针有效返回 true。
+#### `MedianOfTwoSortedFast::Kth`（方法）
+
+```cpp
+static bool Kth(const Int32* left, SizeType leftCount, const Int32* right, SizeType rightCount, SizeType k, Int32& result) noexcept
+```
+
+查找合并后第 k 小元素（0 基）。
+
+- 参数 `left`：第一条升序数组。
+- 参数 `leftCount`：左数组长度。
+- 参数 `right`：第二条升序数组。
+- 参数 `rightCount`：右数组长度。
+- 参数 `k`：0 基序号，必须小于两数组长度之和。
+- 参数 `result`：成功时写入第 k 小元素。
+- 返回：参数合法返回 true。
+## ASL/Algorithms/MergeKFast.h
+
+#### `MergeKFast`（类型）
+
+```cpp
+class MergeKFast final {
+```
+
+k 路有序 UInt32 数组归并工具。
+
+#### `MergeKFast::MergeKFast`（方法）
+
+```cpp
+MergeKFast()
+```
+
+静态类，禁止实例化。
+
+#### `MergeKFast::TotalLength`（方法）
+
+```cpp
+static SizeType TotalLength(const SizeType* lengths, SizeType streamCount) noexcept
+```
+
+统计 k 条输入数组的元素总数。
+
+- 参数 `lengths`：长度数组。
+- 参数 `streamCount`：流个数。
+- 返回：元素总数；空指针返回 0。
+#### `MergeKFast::Merge`（方法）
+
+```cpp
+static SizeType Merge( const UInt32* const* streams, const SizeType* lengths, SizeType streamCount, UInt32* output, SizeType outputCapacity, UInt32* heapValues, SizeType* heapStreams, SizeType* heapPositions, SizeType heapCapacity) noexcept
+```
+
+把 k 条升序 UInt32 数组归并到输出缓冲。
+
+- 参数 `streams`：升序数组指针数组。
+- 参数 `lengths`：每条流的长度。
+- 参数 `streamCount`：流个数。
+- 参数 `output`：输出数组。
+- 参数 `outputCapacity`：输出容量。
+- 参数 `heapValues`：堆值数组，容量至少 streamCount。
+- 参数 `heapStreams`：堆元素所属流下标数组。
+- 参数 `heapPositions`：堆元素在流内的下标数组。
+- 参数 `heapCapacity`：三个堆数组的长度。
+- 返回：实际写出元素数；参数非法返回 0。
 ## ASL/Algorithms/MerkleTree.h
 
 #### `MerkleTreeDefaultHash`（类型）
@@ -10783,6 +11137,72 @@ void Clear()
 
 清空。
 
+## ASL/Algorithms/SubsequenceFast.h
+
+#### `SubsequenceFast`（类型）
+
+```cpp
+class SubsequenceFast final {
+```
+
+子序列判定、计数与最长递增长度工具。
+
+#### `SubsequenceFast::SubsequenceFast`（方法）
+
+```cpp
+SubsequenceFast()
+```
+
+静态类，禁止实例化。
+
+#### `SubsequenceFast::IsSubsequence`（方法）
+
+```cpp
+static bool IsSubsequence(StringView pattern, StringView text) noexcept
+```
+
+判断 pattern 是否为 text 的字节子序列。
+
+- 参数 `pattern`：模式视图。
+- 参数 `text`：文本视图。
+- 返回：空模式恒返回 true。
+#### `SubsequenceFast::CountSubsequence`（方法）
+
+```cpp
+static UInt64 CountSubsequence(StringView pattern, StringView text, UInt64* dp) noexcept
+```
+
+统计 pattern 在 text 中的不同子序列索引方案数（饱和到 UInt64 上限）。
+
+- 参数 `pattern`：模式视图。
+- 参数 `text`：文本视图。
+- 参数 `dp`：长度至少 pattern.Length()+1 的 UInt64 数组。
+- 返回：方案数；空模式返回 1，空指针返回 0。
+#### `SubsequenceFast::NextSubsequenceIndex`（方法）
+
+```cpp
+static bool NextSubsequenceIndex(StringView pattern, StringView text, SizeType from, SizeType& end) noexcept
+```
+
+查找从 from 起最早完成模式匹配的结束下标。
+
+- 参数 `pattern`：模式视图。
+- 参数 `text`：文本视图。
+- 参数 `from`：起始文本下标，超过长度按末尾处理。
+- 参数 `end`：成功时写入匹配结束下标。
+- 返回：找到返回 true；空模式在 from 处立即匹配成功。
+#### `SubsequenceFast::LongestIncreasingLength`（方法）
+
+```cpp
+static SizeType LongestIncreasingLength(const Int32* data, SizeType count, Int32* tails) noexcept
+```
+
+计算最长严格递增子序列长度（耐心排序）。
+
+- 参数 `data`：Int32 数组。
+- 参数 `count`：元素个数。
+- 参数 `tails`：长度至少 count 的工作数组。
+- 返回：LIS 长度；空数组返回 0。
 ## ASL/Algorithms/SubsetTransform.h
 
 #### `SubsetTransform`（类型）

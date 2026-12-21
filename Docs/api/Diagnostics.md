@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 20 |
-| 类型 / 别名 | 108 |
-| 方法 / 函数 | 511 |
+| 头文件 | 21 |
+| 类型 / 别名 | 109 |
+| 方法 / 函数 | 521 |
 | 字段 | 134 |
 | 枚举值 | 63 |
-| 符号总数 | 816 |
-| 已文档化 | 816 |
+| 符号总数 | 827 |
+| 已文档化 | 827 |
 
 ## 头文件
 
@@ -27,6 +27,7 @@
 - `ASL/Diagnostics/PrometheusExporter.h`
 - `ASL/Diagnostics/StackTrace.h`
 - `ASL/Diagnostics/Stopwatch.h`
+- `ASL/Diagnostics/ThroughputStatsFast.h`
 - `ASL/Diagnostics/Trace.h`
 - `ASL/Diagnostics/Logging/Logging.h`
 - `ASL/Diagnostics/Tracing/EventSource.h`
@@ -4463,6 +4464,110 @@ ScopedTimer& operator=(const ScopedTimer&)
 提供 `~ScopedTimer` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Diagnostics/ThroughputStatsFast.h
+
+#### `ThroughputStatsFast`（类型）
+
+```cpp
+class ThroughputStatsFast final {
+```
+
+绑定外部数组的滑动窗口数值统计器。
+
+#### `ThroughputStatsFast::ThroughputStatsFast`（方法）
+
+```cpp
+ThroughputStatsFast() noexcept
+```
+
+构造未绑定的空统计器。
+
+#### `ThroughputStatsFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt64* samples, SizeType capacity) noexcept
+```
+
+绑定样本数组并清空统计。
+
+- 参数 `samples`：UInt64 样本数组。
+- 参数 `capacity`：窗口容量。
+- 返回：参数合法返回 true。
+#### `ThroughputStatsFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空窗口与累计和。
+
+#### `ThroughputStatsFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前窗口样本数。
+
+- 返回：不超过容量的样本数。
+#### `ThroughputStatsFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+窗口容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `ThroughputStatsFast::Add`（方法）
+
+```cpp
+bool Add(UInt64 value) noexcept
+```
+
+加入一个样本，满窗口时覆盖最旧样本。
+
+- 参数 `value`：样本值。
+- 返回：未绑定返回 false；成功返回 true。
+#### `ThroughputStatsFast::Sum`（方法）
+
+```cpp
+UInt64 Sum() const noexcept
+```
+
+窗口内所有样本之和（UInt64 自然回绕）。
+
+- 返回：累加和。
+#### `ThroughputStatsFast::Min`（方法）
+
+```cpp
+bool Min(UInt64& value) const noexcept
+```
+
+窗口最小值。
+
+- 参数 `value`：成功时写入最小值。
+- 返回：窗口非空返回 true。
+#### `ThroughputStatsFast::Max`（方法）
+
+```cpp
+bool Max(UInt64& value) const noexcept
+```
+
+窗口最大值。
+
+- 参数 `value`：成功时写入最大值。
+- 返回：窗口非空返回 true。
+#### `ThroughputStatsFast::Average`（方法）
+
+```cpp
+bool Average(double& value) const noexcept
+```
+
+计算窗口均值。
+
+- 参数 `value`：成功时写入均值。
+- 返回：窗口非空返回 true。
 ## ASL/Diagnostics/Trace.h
 
 #### `TraceEventType`（类型）

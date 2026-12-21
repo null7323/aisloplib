@@ -1,6 +1,6 @@
 {
- "headers": 1773,
- "symbols": 47084,
+ "headers": 1823,
+ "symbols": 47448,
  "items": [
   {
    "t": "AgentClient",
@@ -4433,6 +4433,56 @@
    "d": "统计严格小于目标值的元素个数（在有序数组中等价于下界）。"
   },
   {
+   "t": "BitonicSearchFast",
+   "n": "BitonicSearchFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/BitonicSearchFast~cf84800c8a.html",
+   "d": "双调（山形）序列峰顶定位与查找工具。"
+  },
+  {
+   "t": "BitonicSearchFast::BitonicSearchFast",
+   "n": "BitonicSearchFast",
+   "s": "BitonicSearchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitonicSearchFast_BitonicSearchFast~2a8515dd13.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BitonicSearchFast::FindPeak",
+   "n": "FindPeak",
+   "s": "BitonicSearchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitonicSearchFast_FindPeak~a14fc7c53f.html",
+   "d": "求双调序列最大元素下标（并列时取较早者）。"
+  },
+  {
+   "t": "BitonicSearchFast::IsBitonic",
+   "n": "IsBitonic",
+   "s": "BitonicSearchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitonicSearchFast_IsBitonic~4e103d61fc.html",
+   "d": "判断序列是否先严格递增后严格递减（允许单侧）。"
+  },
+  {
+   "t": "BitonicSearchFast::Contains",
+   "n": "Contains",
+   "s": "BitonicSearchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitonicSearchFast_Contains~26c65347aa.html",
+   "d": "在双调序列中查找目标值。"
+  },
+  {
    "t": "CentroidDecomposition",
    "n": "CentroidDecomposition",
    "s": "",
@@ -4761,6 +4811,96 @@
    "m": "Algorithms",
    "h": "Algorithms/method/CombinatorialOptimization_BoundedCoinChangeWays~3d8f8e1ef8.html",
    "d": "有界零钱兑换：每种硬币各有件数上限，求方案数。"
+  },
+  {
+   "t": "HullPoint",
+   "n": "HullPoint",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/HullPoint~8d8c32a256.html",
+   "d": "二维整数点。"
+  },
+  {
+   "t": "HullPoint::X",
+   "n": "X",
+   "s": "HullPoint",
+   "k": "field",
+   "kl": "字段",
+   "m": "Algorithms",
+   "h": "Algorithms/field/HullPoint_X~3c4f3119b7.html",
+   "d": "X 坐标。"
+  },
+  {
+   "t": "HullPoint::Y",
+   "n": "Y",
+   "s": "HullPoint",
+   "k": "field",
+   "kl": "字段",
+   "m": "Algorithms",
+   "h": "Algorithms/field/HullPoint_Y~1f62814ebe.html",
+   "d": "Y 坐标。"
+  },
+  {
+   "t": "ConvexHullFast",
+   "n": "ConvexHullFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/ConvexHullFast~6b7e2a53c1.html",
+   "d": "Andrew 单调链凸包与几何查询工具。"
+  },
+  {
+   "t": "ConvexHullFast::ConvexHullFast",
+   "n": "ConvexHullFast",
+   "s": "ConvexHullFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ConvexHullFast_ConvexHullFast~1b535ededa.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ConvexHullFast::Cross",
+   "n": "Cross",
+   "s": "ConvexHullFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ConvexHullFast_Cross~48857c4088.html",
+   "d": "计算三点叉积 (b-a)×(c-a)。"
+  },
+  {
+   "t": "ConvexHullFast::Build",
+   "n": "Build",
+   "s": "ConvexHullFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ConvexHullFast_Build~6454a6e49f.html",
+   "d": "构造逆时针凸包顶点（不含重复的首点）。"
+  },
+  {
+   "t": "ConvexHullFast::DoubleArea",
+   "n": "DoubleArea",
+   "s": "ConvexHullFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ConvexHullFast_DoubleArea~5a512c806a.html",
+   "d": "用鞋带公式计算凸包面积的两倍。"
+  },
+  {
+   "t": "ConvexHullFast::Contains",
+   "n": "Contains",
+   "s": "ConvexHullFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/ConvexHullFast_Contains~48194fa62b.html",
+   "d": "判断点是否位于逆时针凸包内或边上。"
   },
   {
    "t": "CountingSortFast",
@@ -7373,6 +7513,56 @@
    "d": "寄存器个数。"
   },
   {
+   "t": "HeapSortFast",
+   "n": "HeapSortFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/HeapSortFast~7b76602025.html",
+   "d": "原地堆排序与最大堆检查工具。"
+  },
+  {
+   "t": "HeapSortFast::HeapSortFast",
+   "n": "HeapSortFast",
+   "s": "HeapSortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSortFast_HeapSortFast~8909e7299a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HeapSortFast::Sort",
+   "n": "Sort",
+   "s": "HeapSortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSortFast_Sort~faaf7f23cb.html",
+   "d": "原地按升序排序（最大堆提取到尾部）。"
+  },
+  {
+   "t": "HeapSortFast::SortDescending",
+   "n": "SortDescending",
+   "s": "HeapSortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSortFast_SortDescending~285ef9494e.html",
+   "d": "原地按降序排序（最小堆提取到尾部）。"
+  },
+  {
+   "t": "HeapSortFast::IsMaxHeap",
+   "n": "IsMaxHeap",
+   "s": "HeapSortFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSortFast_IsMaxHeap~723bc46204.html",
+   "d": "检查数组是否满足最大堆性质。"
+  },
+  {
    "t": "HeavyLightDecomposition",
    "n": "HeavyLightDecomposition",
    "s": "",
@@ -8441,6 +8631,136 @@
    "m": "Algorithms",
    "h": "Algorithms/method/Manacher_CountAll~0798c14c11.html",
    "d": "统计所有回文子串的个数（相同内容出现在不同位置分别计数）。"
+  },
+  {
+   "t": "MatrixMultiplyFast",
+   "n": "MatrixMultiplyFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/MatrixMultiplyFast~fe348ddd68.html",
+   "d": "行主序整数矩阵基础运算工具。"
+  },
+  {
+   "t": "MatrixMultiplyFast::MatrixMultiplyFast",
+   "n": "MatrixMultiplyFast",
+   "s": "MatrixMultiplyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MatrixMultiplyFast_MatrixMultiplyFast~b628aaa6bd.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MatrixMultiplyFast::Multiply",
+   "n": "Multiply",
+   "s": "MatrixMultiplyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MatrixMultiplyFast_Multiply~4b7690ec9a.html",
+   "d": "计算 A(rowsA×colsA) × B(colsA×colsB)。"
+  },
+  {
+   "t": "MatrixMultiplyFast::Add",
+   "n": "Add",
+   "s": "MatrixMultiplyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MatrixMultiplyFast_Add~16a80e5c2f.html",
+   "d": "逐元素相加两个 Int64 矩阵。"
+  },
+  {
+   "t": "MatrixMultiplyFast::Trace",
+   "n": "Trace",
+   "s": "MatrixMultiplyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MatrixMultiplyFast_Trace~44fdbec1ed.html",
+   "d": "计算 size×size 方阵的迹。"
+  },
+  {
+   "t": "MedianOfTwoSortedFast",
+   "n": "MedianOfTwoSortedFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/MedianOfTwoSortedFast~1ff741eff2.html",
+   "d": "两条升序 Int32 数组的中位数与顺序统计工具。"
+  },
+  {
+   "t": "MedianOfTwoSortedFast::MedianOfTwoSortedFast",
+   "n": "MedianOfTwoSortedFast",
+   "s": "MedianOfTwoSortedFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MedianOfTwoSortedFast_MedianOfTwoSortedFast~14bb373fc4.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MedianOfTwoSortedFast::FindMedian",
+   "n": "FindMedian",
+   "s": "MedianOfTwoSortedFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MedianOfTwoSortedFast_FindMedian~4b0663b974.html",
+   "d": "计算两个升序数组中位数。"
+  },
+  {
+   "t": "MedianOfTwoSortedFast::Kth",
+   "n": "Kth",
+   "s": "MedianOfTwoSortedFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MedianOfTwoSortedFast_Kth~f8bfc3e07a.html",
+   "d": "查找合并后第 k 小元素（0 基）。"
+  },
+  {
+   "t": "MergeKFast",
+   "n": "MergeKFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/MergeKFast~b67a9c9e8b.html",
+   "d": "k 路有序 UInt32 数组归并工具。"
+  },
+  {
+   "t": "MergeKFast::MergeKFast",
+   "n": "MergeKFast",
+   "s": "MergeKFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MergeKFast_MergeKFast~25433869e4.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MergeKFast::TotalLength",
+   "n": "TotalLength",
+   "s": "MergeKFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MergeKFast_TotalLength~ef00420dd7.html",
+   "d": "统计 k 条输入数组的元素总数。"
+  },
+  {
+   "t": "MergeKFast::Merge",
+   "n": "Merge",
+   "s": "MergeKFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MergeKFast_Merge~9e3f1416c3.html",
+   "d": "把 k 条升序 UInt32 数组归并到输出缓冲。"
   },
   {
    "t": "MerkleTreeDefaultHash",
@@ -14211,6 +14531,66 @@
    "m": "Algorithms",
    "h": "Algorithms/method/MedianStream_Clear~b4613171dc.html",
    "d": "清空。"
+  },
+  {
+   "t": "SubsequenceFast",
+   "n": "SubsequenceFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/SubsequenceFast~a91dc2b095.html",
+   "d": "子序列判定、计数与最长递增长度工具。"
+  },
+  {
+   "t": "SubsequenceFast::SubsequenceFast",
+   "n": "SubsequenceFast",
+   "s": "SubsequenceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SubsequenceFast_SubsequenceFast~89943ce12d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SubsequenceFast::IsSubsequence",
+   "n": "IsSubsequence",
+   "s": "SubsequenceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SubsequenceFast_IsSubsequence~aba2108cda.html",
+   "d": "判断 pattern 是否为 text 的字节子序列。"
+  },
+  {
+   "t": "SubsequenceFast::CountSubsequence",
+   "n": "CountSubsequence",
+   "s": "SubsequenceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SubsequenceFast_CountSubsequence~52ae0fd864.html",
+   "d": "统计 pattern 在 text 中的不同子序列索引方案数（饱和到 UInt64 上限）。"
+  },
+  {
+   "t": "SubsequenceFast::NextSubsequenceIndex",
+   "n": "NextSubsequenceIndex",
+   "s": "SubsequenceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SubsequenceFast_NextSubsequenceIndex~49a6dc9df7.html",
+   "d": "查找从 from 起最早完成模式匹配的结束下标。"
+  },
+  {
+   "t": "SubsequenceFast::LongestIncreasingLength",
+   "n": "LongestIncreasingLength",
+   "s": "SubsequenceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SubsequenceFast_LongestIncreasingLength~ff032bb652.html",
+   "d": "计算最长严格递增子序列长度（耐心排序）。"
   },
   {
    "t": "SubsetTransform",
@@ -29603,6 +29983,66 @@
    "d": "生成帮助文本（Usage + 选项 + 位置参数）。"
   },
   {
+   "t": "BlankLineFast",
+   "n": "BlankLineFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/BlankLineFast~92d2e49d4c.html",
+   "d": "代码文本行尾空白与空行折叠工具。"
+  },
+  {
+   "t": "BlankLineFast::BlankLineFast",
+   "n": "BlankLineFast",
+   "s": "BlankLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/BlankLineFast_BlankLineFast~749502bc92.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BlankLineFast::TrimTrailingWhitespace",
+   "n": "TrimTrailingWhitespace",
+   "s": "BlankLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/BlankLineFast_TrimTrailingWhitespace~1f82fd91e6.html",
+   "d": "移除每行行尾的空格与制表并统一换行为 LF。"
+  },
+  {
+   "t": "BlankLineFast::CollapseBlankLines",
+   "n": "CollapseBlankLines",
+   "s": "BlankLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/BlankLineFast_CollapseBlankLines~cfaf40d7d6.html",
+   "d": "折叠连续空行到最多 maxBlank 行（统一输出 LF）。"
+  },
+  {
+   "t": "BlankLineFast::Clean",
+   "n": "Clean",
+   "s": "BlankLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/BlankLineFast_Clean~66bb560634.html",
+   "d": "先裁剪行尾空白再折叠连续空行。"
+  },
+  {
+   "t": "BlankLineFast::CountBlankLines",
+   "n": "CountBlankLines",
+   "s": "BlankLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/BlankLineFast_CountBlankLines~65f3fe3acd.html",
+   "d": "统计仅含空格或制表的行数。"
+  },
+  {
    "t": "CField",
    "n": "CField",
    "s": "",
@@ -30423,6 +30863,66 @@
    "d": "转成 Markdown 围栏代码块。"
   },
   {
+   "t": "CodeBuilderFast",
+   "n": "CodeBuilderFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/CodeBuilderFast~816e7104a2.html",
+   "d": "代码片段精确预留拼接工具。"
+  },
+  {
+   "t": "CodeBuilderFast::CodeBuilderFast",
+   "n": "CodeBuilderFast",
+   "s": "CodeBuilderFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeBuilderFast_CodeBuilderFast~82823d94d8.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CodeBuilderFast::TotalLength",
+   "n": "TotalLength",
+   "s": "CodeBuilderFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeBuilderFast_TotalLength~88c8769914.html",
+   "d": "计算片段与分隔符拼接后的总字节数。"
+  },
+  {
+   "t": "CodeBuilderFast::AppendParts",
+   "n": "AppendParts",
+   "s": "CodeBuilderFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeBuilderFast_AppendParts~dabeb30b68.html",
+   "d": "把片段按分隔符追加到已有 String（一次预留）。"
+  },
+  {
+   "t": "CodeBuilderFast::AppendQuoted",
+   "n": "AppendQuoted",
+   "s": "CodeBuilderFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeBuilderFast_AppendQuoted~c1603563e1.html",
+   "d": "追加带引号并双写内部引号的字面量。"
+  },
+  {
+   "t": "CodeBuilderFast::AppendLine",
+   "n": "AppendLine",
+   "s": "CodeBuilderFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeBuilderFast_AppendLine~73b0d1273e.html",
+   "d": "追加一行文本与行尾符。"
+  },
+  {
    "t": "CodeBraceStyle",
    "n": "CodeBraceStyle",
    "s": "",
@@ -30601,6 +31101,126 @@
    "m": "CodeDom",
    "h": "CodeDom/method/CodeIdentifierFast_Sanitize~55a5b3206c.html",
    "d": "把任意文本净化为合法标识符（非法字符替换为指定字符）。"
+  },
+  {
+   "t": "CodeNamespaceFast",
+   "n": "CodeNamespaceFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/CodeNamespaceFast~e4090ae553.html",
+   "d": "点分命名空间校验与分段工具。"
+  },
+  {
+   "t": "CodeNamespaceFast::CodeNamespaceFast",
+   "n": "CodeNamespaceFast",
+   "s": "CodeNamespaceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeNamespaceFast_CodeNamespaceFast~e9b4a95cdf.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CodeNamespaceFast::IsValidSegment",
+   "n": "IsValidSegment",
+   "s": "CodeNamespaceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeNamespaceFast_IsValidSegment~3647eccf76.html",
+   "d": "判断段是否为合法标识符（字母或下划线开头）。"
+  },
+  {
+   "t": "CodeNamespaceFast::IsValid",
+   "n": "IsValid",
+   "s": "CodeNamespaceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeNamespaceFast_IsValid~8d64f8dd09.html",
+   "d": "判断点分命名空间是否合法。"
+  },
+  {
+   "t": "CodeNamespaceFast::CountSegments",
+   "n": "CountSegments",
+   "s": "CodeNamespaceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeNamespaceFast_CountSegments~9f26f96212.html",
+   "d": "统计命名空间段数。"
+  },
+  {
+   "t": "CodeNamespaceFast::SegmentAt",
+   "n": "SegmentAt",
+   "s": "CodeNamespaceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeNamespaceFast_SegmentAt~69bf0d5202.html",
+   "d": "提取指定序号的命名空间段视图。"
+  },
+  {
+   "t": "CodeNamespaceFast::Join",
+   "n": "Join",
+   "s": "CodeNamespaceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeNamespaceFast_Join~c831d0a5fb.html",
+   "d": "用点连接命名空间段数组。"
+  },
+  {
+   "t": "CodeRegionFast",
+   "n": "CodeRegionFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/CodeRegionFast~2f8184a8f7.html",
+   "d": "#region/#endregion 指令扫描工具。"
+  },
+  {
+   "t": "CodeRegionFast::CodeRegionFast",
+   "n": "CodeRegionFast",
+   "s": "CodeRegionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeRegionFast_CodeRegionFast~04aa9ebe51.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CodeRegionFast::IsDirectiveLine",
+   "n": "IsDirectiveLine",
+   "s": "CodeRegionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeRegionFast_IsDirectiveLine~61b477cf12.html",
+   "d": "识别单行是否为 #region 或 #endregion 指令。"
+  },
+  {
+   "t": "CodeRegionFast::Balance",
+   "n": "Balance",
+   "s": "CodeRegionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeRegionFast_Balance~047f6fff38.html",
+   "d": "扫描区域嵌套深度并检查配对。"
+  },
+  {
+   "t": "CodeRegionFast::CountRegions",
+   "n": "CountRegions",
+   "s": "CodeRegionFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CodeRegionFast_CountRegions~d161ec0d36.html",
+   "d": "统计 #region 指令的总个数（含未闭合）。"
   },
   {
    "t": "CommentStripFast",
@@ -32893,6 +33513,56 @@
    "d": "生成完整计算着色器源码。"
   },
   {
+   "t": "DiagnosticFormatFast",
+   "n": "DiagnosticFormatFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/DiagnosticFormatFast~878ce66076.html",
+   "d": "编译器诊断文本格式化与前缀解析工具。"
+  },
+  {
+   "t": "DiagnosticFormatFast::DiagnosticFormatFast",
+   "n": "DiagnosticFormatFast",
+   "s": "DiagnosticFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/DiagnosticFormatFast_DiagnosticFormatFast~852de0cc63.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DiagnosticFormatFast::IsSeverity",
+   "n": "IsSeverity",
+   "s": "DiagnosticFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/DiagnosticFormatFast_IsSeverity~9bbb5de8fd.html",
+   "d": "识别 error/warning 级别词。"
+  },
+  {
+   "t": "DiagnosticFormatFast::Format",
+   "n": "Format",
+   "s": "DiagnosticFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/DiagnosticFormatFast_Format~e4a6cb99ef.html",
+   "d": "格式化诊断前缀与消息。"
+  },
+  {
+   "t": "DiagnosticFormatFast::TryParsePrefix",
+   "n": "TryParsePrefix",
+   "s": "DiagnosticFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/DiagnosticFormatFast_TryParsePrefix~83b3f42f3d.html",
+   "d": "解析诊断行前缀 line:col: error/warning: 并提取剩余消息。"
+  },
+  {
    "t": "DiagnosticSeverity",
    "n": "DiagnosticSeverity",
    "s": "",
@@ -33131,6 +33801,186 @@
    "m": "CodeDom",
    "h": "CodeDom/method/DiagnosticParser_ParseAllJson~a70cb9769d.html",
    "d": "解析 JSON 格式的诊断流（多个对象可直接拼接，无需分隔符）。"
+  },
+  {
+   "t": "EmitterBufferFast",
+   "n": "EmitterBufferFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/EmitterBufferFast~8d61b51d5f.html",
+   "d": "绑定外部定长缓冲的代码输出器。"
+  },
+  {
+   "t": "EmitterBufferFast::EmitterBufferFast",
+   "n": "EmitterBufferFast",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_EmitterBufferFast~c59ed373ce.html",
+   "d": "构造未绑定的输出器。"
+  },
+  {
+   "t": "EmitterBufferFast::Bind",
+   "n": "Bind",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_Bind~204b01e562.html",
+   "d": "绑定可写字符数组并重置状态。"
+  },
+  {
+   "t": "EmitterBufferFast::Clear",
+   "n": "Clear",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_Clear~5d93e8c52a.html",
+   "d": "清空输出长度与溢出标记。"
+  },
+  {
+   "t": "EmitterBufferFast::Length",
+   "n": "Length",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_Length~37d4aaf74e.html",
+   "d": "已写入字符数（截断前的请求不计）。"
+  },
+  {
+   "t": "EmitterBufferFast::Capacity",
+   "n": "Capacity",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_Capacity~cf132ad3c6.html",
+   "d": "缓冲容量。"
+  },
+  {
+   "t": "EmitterBufferFast::IsOverflow",
+   "n": "IsOverflow",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_IsOverflow~9160219cba.html",
+   "d": "是否曾发生容量不足。"
+  },
+  {
+   "t": "EmitterBufferFast::Write",
+   "n": "Write",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_Write~6493244c09.html",
+   "d": "追加字符串视图。"
+  },
+  {
+   "t": "EmitterBufferFast::WriteChar",
+   "n": "WriteChar",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_WriteChar~74fb17b97b.html",
+   "d": "追加单个字符。"
+  },
+  {
+   "t": "EmitterBufferFast::WriteIndent",
+   "n": "WriteIndent",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_WriteIndent~f997464699.html",
+   "d": "写入 level×width 个缩进字符。"
+  },
+  {
+   "t": "EmitterBufferFast::ToString",
+   "n": "ToString",
+   "s": "EmitterBufferFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EmitterBufferFast_ToString~be3be36b6c.html",
+   "d": "写出当前缓冲内容到 String。"
+  },
+  {
+   "t": "EscapeIdentifierFast",
+   "n": "EscapeIdentifierFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/EscapeIdentifierFast~3f1a42b9cb.html",
+   "d": "多语言代码标识符转义与还原工具。"
+  },
+  {
+   "t": "EscapeIdentifierFast::EscapeIdentifierFast",
+   "n": "EscapeIdentifierFast",
+   "s": "EscapeIdentifierFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EscapeIdentifierFast_EscapeIdentifierFast~00b1f9b9aa.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "EscapeIdentifierFast::IsCSharpKeyword",
+   "n": "IsCSharpKeyword",
+   "s": "EscapeIdentifierFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EscapeIdentifierFast_IsCSharpKeyword~468468ad9a.html",
+   "d": "判断标识符是否为常见 C# 保留关键字。"
+  },
+  {
+   "t": "EscapeIdentifierFast::EscapeCSharp",
+   "n": "EscapeCSharp",
+   "s": "EscapeIdentifierFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EscapeIdentifierFast_EscapeCSharp~2c27beaa34.html",
+   "d": "按 C# 规则输出标识符（关键字或数字开头加 @）。"
+  },
+  {
+   "t": "EscapeIdentifierFast::EscapeSql",
+   "n": "EscapeSql",
+   "s": "EscapeIdentifierFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EscapeIdentifierFast_EscapeSql~64cb7a7cec.html",
+   "d": "按 SQL Server 规则以 [ ] 包裹并双写 ]。"
+  },
+  {
+   "t": "EscapeIdentifierFast::EscapeBacktick",
+   "n": "EscapeBacktick",
+   "s": "EscapeIdentifierFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EscapeIdentifierFast_EscapeBacktick~7061cc4950.html",
+   "d": "以反引号包裹并双写内部反引号（MySQL/TypeScript 风格）。"
+  },
+  {
+   "t": "EscapeIdentifierFast::Unquote",
+   "n": "Unquote",
+   "s": "EscapeIdentifierFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/EscapeIdentifierFast_Unquote~77d27e99d1.html",
+   "d": "还原成对引用并把双写引号合并为单个。"
   },
   {
    "t": "ExpressionOpCode",
@@ -33441,6 +34291,166 @@
    "m": "CodeDom",
    "h": "CodeDom/method/ParseAdditive~cb5ddfbb52.html",
    "d": "函数 `ParseAdditive`：按参数完成对应操作。"
+  },
+  {
+   "t": "ExpressionDepthFast",
+   "n": "ExpressionDepthFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/ExpressionDepthFast~bdeeb46347.html",
+   "d": "表达式括号平衡、深度与配对定位工具。"
+  },
+  {
+   "t": "ExpressionDepthFast::ExpressionDepthFast",
+   "n": "ExpressionDepthFast",
+   "s": "ExpressionDepthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/ExpressionDepthFast_ExpressionDepthFast~2b6b3d2eb7.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ExpressionDepthFast::MaxDepth",
+   "n": "MaxDepth",
+   "s": "ExpressionDepthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/ExpressionDepthFast_MaxDepth~d4796acb19.html",
+   "d": "扫描括号最大深度并检查配对。"
+  },
+  {
+   "t": "ExpressionDepthFast::IsBalanced",
+   "n": "IsBalanced",
+   "s": "ExpressionDepthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/ExpressionDepthFast_IsBalanced~0a34112a9d.html",
+   "d": "判断表达式括号是否平衡。"
+  },
+  {
+   "t": "ExpressionDepthFast::CountPairs",
+   "n": "CountPairs",
+   "s": "ExpressionDepthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/ExpressionDepthFast_CountPairs~57204be0e9.html",
+   "d": "统计某种括号的有效配对数量。"
+  },
+  {
+   "t": "ExpressionDepthFast::FindMatching",
+   "n": "FindMatching",
+   "s": "ExpressionDepthFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/ExpressionDepthFast_FindMatching~daf429308e.html",
+   "d": "查找与 openPos 处左括号配对的右括号下标。"
+  },
+  {
+   "t": "GeneratedFileEntry",
+   "n": "GeneratedFileEntry",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/GeneratedFileEntry~96a4860392.html",
+   "d": "单个生成文件的路径与内容指纹。"
+  },
+  {
+   "t": "GeneratedFileEntry::Path",
+   "n": "Path",
+   "s": "GeneratedFileEntry",
+   "k": "field",
+   "kl": "字段",
+   "m": "CodeDom",
+   "h": "CodeDom/field/GeneratedFileEntry_Path~780b3439c8.html",
+   "d": "输出路径视图。"
+  },
+  {
+   "t": "GeneratedFileEntry::Hash",
+   "n": "Hash",
+   "s": "GeneratedFileEntry",
+   "k": "field",
+   "kl": "字段",
+   "m": "CodeDom",
+   "h": "CodeDom/field/GeneratedFileEntry_Hash~8085393663.html",
+   "d": "内容指纹（如 FNV-1a 64 位）。"
+  },
+  {
+   "t": "GeneratedFileMapFast",
+   "n": "GeneratedFileMapFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/GeneratedFileMapFast~5be48c55a1.html",
+   "d": "有序生成文件指纹表查询与更新工具。"
+  },
+  {
+   "t": "GeneratedFileMapFast::GeneratedFileMapFast",
+   "n": "GeneratedFileMapFast",
+   "s": "GeneratedFileMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/GeneratedFileMapFast_GeneratedFileMapFast~bf0f277b7c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "GeneratedFileMapFast::ComparePath",
+   "n": "ComparePath",
+   "s": "GeneratedFileMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/GeneratedFileMapFast_ComparePath~69bbf46008.html",
+   "d": "比较两个路径的无符号字节序。"
+  },
+  {
+   "t": "GeneratedFileMapFast::IsSorted",
+   "n": "IsSorted",
+   "s": "GeneratedFileMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/GeneratedFileMapFast_IsSorted~8c4a204cef.html",
+   "d": "判断指纹表是否按路径升序。"
+  },
+  {
+   "t": "GeneratedFileMapFast::Find",
+   "n": "Find",
+   "s": "GeneratedFileMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/GeneratedFileMapFast_Find~bd8786eac6.html",
+   "d": "按路径二分查找指纹。"
+  },
+  {
+   "t": "GeneratedFileMapFast::Upsert",
+   "n": "Upsert",
+   "s": "GeneratedFileMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/GeneratedFileMapFast_Upsert~8ce2dcf6bc.html",
+   "d": "更新已有路径指纹或按序插入新路径。"
+  },
+  {
+   "t": "GeneratedFileMapFast::ChangedCount",
+   "n": "ChangedCount",
+   "s": "GeneratedFileMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/GeneratedFileMapFast_ChangedCount~b471ac8ad1.html",
+   "d": "统计新指纹表中新增或指纹变化的文件数。"
   },
   {
    "t": "GoField",
@@ -34191,6 +35201,106 @@
    "m": "CodeDom",
    "h": "CodeDom/method/GenerationPipeline_Run~c837f8b52e.html",
    "d": "执行：仅生成输入变化的任务。"
+  },
+  {
+   "t": "IndentStackFast",
+   "n": "IndentStackFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/IndentStackFast~7557fdad42.html",
+   "d": "绑定外部数组的缩进作用域栈。"
+  },
+  {
+   "t": "IndentStackFast::IndentStackFast",
+   "n": "IndentStackFast",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_IndentStackFast~eb159e8428.html",
+   "d": "构造未绑定的缩进栈。"
+  },
+  {
+   "t": "IndentStackFast::Bind",
+   "n": "Bind",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_Bind~46117224a0.html",
+   "d": "绑定作用域数组并清空栈。"
+  },
+  {
+   "t": "IndentStackFast::Clear",
+   "n": "Clear",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_Clear~05d34dc2c4.html",
+   "d": "清空所有缩进层。"
+  },
+  {
+   "t": "IndentStackFast::Depth",
+   "n": "Depth",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_Depth~8c3c64bdb3.html",
+   "d": "当前嵌套层数。"
+  },
+  {
+   "t": "IndentStackFast::TotalSteps",
+   "n": "TotalSteps",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_TotalSteps~3680577c61.html",
+   "d": "当前总缩进增量。"
+  },
+  {
+   "t": "IndentStackFast::IndentColumns",
+   "n": "IndentColumns",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_IndentColumns~d45e6b9011.html",
+   "d": "按每层字符宽度计算当前缩进空格数。"
+  },
+  {
+   "t": "IndentStackFast::Push",
+   "n": "Push",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_Push~92d1bc3e70.html",
+   "d": "压入一层缩进增量。"
+  },
+  {
+   "t": "IndentStackFast::Pop",
+   "n": "Pop",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_Pop~b17d04206f.html",
+   "d": "弹出栈顶缩进层。"
+  },
+  {
+   "t": "IndentStackFast::Peek",
+   "n": "Peek",
+   "s": "IndentStackFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IndentStackFast_Peek~ce9ad7e3ab.html",
+   "d": "读取栈顶缩进增量。"
   },
   {
    "t": "IndentWriterFast",
@@ -37521,6 +38631,66 @@
    "m": "CodeDom",
    "h": "CodeDom/method/StructuredBufferGenerator_Generate~95b4b6a201.html",
    "d": "生成结构体声明。"
+  },
+  {
+   "t": "TypeRefFormatFast",
+   "n": "TypeRefFormatFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/TypeRefFormatFast~60fb439066.html",
+   "d": "泛型类型名拆解与格式化工具。"
+  },
+  {
+   "t": "TypeRefFormatFast::TypeRefFormatFast",
+   "n": "TypeRefFormatFast",
+   "s": "TypeRefFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/TypeRefFormatFast_TypeRefFormatFast~1b86e5457c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TypeRefFormatFast::SplitArity",
+   "n": "SplitArity",
+   "s": "TypeRefFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/TypeRefFormatFast_SplitArity~22f2070403.html",
+   "d": "拆解 CLR 风格反引号元数（如 List`1 → List、1）。"
+  },
+  {
+   "t": "TypeRefFormatFast::CountTopLevelCommas",
+   "n": "CountTopLevelCommas",
+   "s": "TypeRefFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/TypeRefFormatFast_CountTopLevelCommas~5eb3897c5f.html",
+   "d": "统计尖括号嵌套中的顶层逗号个数。"
+  },
+  {
+   "t": "TypeRefFormatFast::Format",
+   "n": "Format",
+   "s": "TypeRefFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/TypeRefFormatFast_Format~a03ed5ab70.html",
+   "d": "格式化命名空间、类型名与可选泛型实参列表。"
+  },
+  {
+   "t": "TypeRefFormatFast::JoinArguments",
+   "n": "JoinArguments",
+   "s": "TypeRefFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/TypeRefFormatFast_JoinArguments~8af1bde4ae.html",
+   "d": "用 \", \" 连接多个类型名。"
   },
   {
    "t": "TypeScriptField",
@@ -42741,6 +43911,126 @@
    "m": "Collections",
    "h": "Collections/method/DaryHeap_IsEmpty~5cd06d02a0.html",
    "d": "是否为空。"
+  },
+  {
+   "t": "DeadlineQueueFast",
+   "n": "DeadlineQueueFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/DeadlineQueueFast~d4987a23ba.html",
+   "d": "绑定外部数组的截止时刻小顶堆。"
+  },
+  {
+   "t": "DeadlineQueueFast::DeadlineQueueFast",
+   "n": "DeadlineQueueFast",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_DeadlineQueueFast~f2dd568e2f.html",
+   "d": "构造未绑定的空队列。"
+  },
+  {
+   "t": "DeadlineQueueFast::Bind",
+   "n": "Bind",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_Bind~9b2582dab4.html",
+   "d": "绑定截止时刻与 ID 数组并清空。"
+  },
+  {
+   "t": "DeadlineQueueFast::Clear",
+   "n": "Clear",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_Clear~ab5614756f.html",
+   "d": "清空队列计数。"
+  },
+  {
+   "t": "DeadlineQueueFast::Count",
+   "n": "Count",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_Count~f14e3901c8.html",
+   "d": "当前元素数。"
+  },
+  {
+   "t": "DeadlineQueueFast::Capacity",
+   "n": "Capacity",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_Capacity~2e6689034a.html",
+   "d": "队列容量。"
+  },
+  {
+   "t": "DeadlineQueueFast::IsEmpty",
+   "n": "IsEmpty",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_IsEmpty~9113e6f869.html",
+   "d": "是否为空。"
+  },
+  {
+   "t": "DeadlineQueueFast::IsFull",
+   "n": "IsFull",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_IsFull~95dc0a3688.html",
+   "d": "是否已满。"
+  },
+  {
+   "t": "DeadlineQueueFast::Push",
+   "n": "Push",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_Push~4a7cd6592f.html",
+   "d": "入队一个定时任务。"
+  },
+  {
+   "t": "DeadlineQueueFast::Peek",
+   "n": "Peek",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_Peek~aceaf60d69.html",
+   "d": "读取堆顶（最早截止）任务而不出队。"
+  },
+  {
+   "t": "DeadlineQueueFast::Pop",
+   "n": "Pop",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_Pop~bbea24939c.html",
+   "d": "弹出最早截止任务。"
+  },
+  {
+   "t": "DeadlineQueueFast::CountExpired",
+   "n": "CountExpired",
+   "s": "DeadlineQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DeadlineQueueFast_CountExpired~29ea7d03a5.html",
+   "d": "统计截止时刻不晚于 now 的任务数。"
   },
   {
    "t": "DequeGeometry",
@@ -51491,6 +52781,136 @@
    "m": "Collections",
    "h": "Collections/method/Swap~797daa02e2.html",
    "d": "交换两个 List 的缓冲区、元素个数与容量。"
+  },
+  {
+   "t": "LruIndexFast",
+   "n": "LruIndexFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/LruIndexFast~a90f62d127.html",
+   "d": "绑定外部数组的定长 UInt32 键 LRU 索引。"
+  },
+  {
+   "t": "LruIndexFast::NoKey",
+   "n": "NoKey",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_NoKey~bcc1a2a844.html",
+   "d": "无效键/无淘汰哨兵值。"
+  },
+  {
+   "t": "LruIndexFast::LruIndexFast",
+   "n": "LruIndexFast",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_LruIndexFast~e2434c75f9.html",
+   "d": "构造未绑定的空索引。"
+  },
+  {
+   "t": "LruIndexFast::Bind",
+   "n": "Bind",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_Bind~41659366e5.html",
+   "d": "绑定键与链表数组并清空。"
+  },
+  {
+   "t": "LruIndexFast::Clear",
+   "n": "Clear",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_Clear~25e67708b0.html",
+   "d": "清空索引并标记所有槽位空闲。"
+  },
+  {
+   "t": "LruIndexFast::Count",
+   "n": "Count",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_Count~b8199740d4.html",
+   "d": "当前缓存条目数。"
+  },
+  {
+   "t": "LruIndexFast::Capacity",
+   "n": "Capacity",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_Capacity~3ccb855145.html",
+   "d": "缓存容量。"
+  },
+  {
+   "t": "LruIndexFast::Contains",
+   "n": "Contains",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_Contains~308e8f06ed.html",
+   "d": "查询键是否存在且不改变顺序。"
+  },
+  {
+   "t": "LruIndexFast::Touch",
+   "n": "Touch",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_Touch~43f873bdee.html",
+   "d": "命中键时将其提升到 MRU。"
+  },
+  {
+   "t": "LruIndexFast::InsertOrTouch",
+   "n": "InsertOrTouch",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_InsertOrTouch~8cb16ee640.html",
+   "d": "插入或提升键，必要时淘汰 LRU 条目。"
+  },
+  {
+   "t": "LruIndexFast::LeastRecentKey",
+   "n": "LeastRecentKey",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_LeastRecentKey~373007bd1a.html",
+   "d": "读取最久未使用键。"
+  },
+  {
+   "t": "LruIndexFast::MostRecentKey",
+   "n": "MostRecentKey",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_MostRecentKey~c58e4f60bf.html",
+   "d": "读取最近使用键。"
+  },
+  {
+   "t": "LruIndexFast::Remove",
+   "n": "Remove",
+   "s": "LruIndexFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/LruIndexFast_Remove~e47132ce4b.html",
+   "d": "按键删除条目。"
   },
   {
    "t": "MedianTrackerFast",
@@ -69753,6 +71173,66 @@
    "d": "游程序列的附加位总数（这些位不经过 Huffman 编码）。"
   },
   {
+   "t": "HuffmanTableFast",
+   "n": "HuffmanTableFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Compression",
+   "h": "Compression/type/HuffmanTableFast~3aec469f62.html",
+   "d": "规范 Huffman 码表构建与位反转工具。"
+  },
+  {
+   "t": "HuffmanTableFast::HuffmanTableFast",
+   "n": "HuffmanTableFast",
+   "s": "HuffmanTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Compression",
+   "h": "Compression/method/HuffmanTableFast_HuffmanTableFast~085b564f82.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HuffmanTableFast::CountNonZero",
+   "n": "CountNonZero",
+   "s": "HuffmanTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Compression",
+   "h": "Compression/method/HuffmanTableFast_CountNonZero~59e300593e.html",
+   "d": "统计非零码长符号个数。"
+  },
+  {
+   "t": "HuffmanTableFast::IsKraftValid",
+   "n": "IsKraftValid",
+   "s": "HuffmanTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Compression",
+   "h": "Compression/method/HuffmanTableFast_IsKraftValid~70edaec7d3.html",
+   "d": "校验 Kraft 不等式（最长码长 16 位）。"
+  },
+  {
+   "t": "HuffmanTableFast::BuildCodes",
+   "n": "BuildCodes",
+   "s": "HuffmanTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Compression",
+   "h": "Compression/method/HuffmanTableFast_BuildCodes~33d8fee234.html",
+   "d": "由码长数组生成规范 Huffman 码字。"
+  },
+  {
+   "t": "HuffmanTableFast::BitReverse",
+   "n": "BitReverse",
+   "s": "HuffmanTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Compression",
+   "h": "Compression/method/HuffmanTableFast_BitReverse~2dd60cce22.html",
+   "d": "反转码字的最低 bits 位。"
+  },
+  {
    "t": "BitWriter",
    "n": "BitWriter",
    "s": "",
@@ -73711,6 +75191,56 @@
    "m": "Configuration",
    "h": "Configuration/method/PolicyEvaluator_Clear~e874bc9b4d.html",
    "d": "清空全部规则。"
+  },
+  {
+   "t": "SettingMergeFast",
+   "n": "SettingMergeFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Configuration",
+   "h": "Configuration/type/SettingMergeFast~c418f92d47.html",
+   "d": "有序配置键值表的查询与分层合并工具。"
+  },
+  {
+   "t": "SettingMergeFast::SettingMergeFast",
+   "n": "SettingMergeFast",
+   "s": "SettingMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Configuration",
+   "h": "Configuration/method/SettingMergeFast_SettingMergeFast~a0ac59d4f1.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SettingMergeFast::Lookup",
+   "n": "Lookup",
+   "s": "SettingMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Configuration",
+   "h": "Configuration/method/SettingMergeFast_Lookup~ed3c7950a4.html",
+   "d": "在升序配置表中二分查找键。"
+  },
+  {
+   "t": "SettingMergeFast::Merge",
+   "n": "Merge",
+   "s": "SettingMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Configuration",
+   "h": "Configuration/method/SettingMergeFast_Merge~bf7ec4e547.html",
+   "d": "合并默认层与覆盖层（覆盖层优先）。"
+  },
+  {
+   "t": "SettingMergeFast::CountOverrides",
+   "n": "CountOverrides",
+   "s": "SettingMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Configuration",
+   "h": "Configuration/method/SettingMergeFast_CountOverrides~5749ad06af.html",
+   "d": "统计覆盖层带来的新增或值变更项数。"
   },
   {
    "t": "ConfigLayer",
@@ -112493,6 +114023,116 @@
    "d": "提供 `~ScopedTimer` 相关的功能；具体语义见实现。"
   },
   {
+   "t": "ThroughputStatsFast",
+   "n": "ThroughputStatsFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/ThroughputStatsFast~b3a588d8b0.html",
+   "d": "绑定外部数组的滑动窗口数值统计器。"
+  },
+  {
+   "t": "ThroughputStatsFast::ThroughputStatsFast",
+   "n": "ThroughputStatsFast",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_ThroughputStatsFast~a8be9d7634.html",
+   "d": "构造未绑定的空统计器。"
+  },
+  {
+   "t": "ThroughputStatsFast::Bind",
+   "n": "Bind",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Bind~75c46fbeb4.html",
+   "d": "绑定样本数组并清空统计。"
+  },
+  {
+   "t": "ThroughputStatsFast::Clear",
+   "n": "Clear",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Clear~72caa12f50.html",
+   "d": "清空窗口与累计和。"
+  },
+  {
+   "t": "ThroughputStatsFast::Count",
+   "n": "Count",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Count~6edeb20eed.html",
+   "d": "当前窗口样本数。"
+  },
+  {
+   "t": "ThroughputStatsFast::Capacity",
+   "n": "Capacity",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Capacity~690e2cbf65.html",
+   "d": "窗口容量。"
+  },
+  {
+   "t": "ThroughputStatsFast::Add",
+   "n": "Add",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Add~421caa29c5.html",
+   "d": "加入一个样本，满窗口时覆盖最旧样本。"
+  },
+  {
+   "t": "ThroughputStatsFast::Sum",
+   "n": "Sum",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Sum~d0bb45d431.html",
+   "d": "窗口内所有样本之和（UInt64 自然回绕）。"
+  },
+  {
+   "t": "ThroughputStatsFast::Min",
+   "n": "Min",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Min~45d207bd22.html",
+   "d": "窗口最小值。"
+  },
+  {
+   "t": "ThroughputStatsFast::Max",
+   "n": "Max",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Max~d069a77ad2.html",
+   "d": "窗口最大值。"
+  },
+  {
+   "t": "ThroughputStatsFast::Average",
+   "n": "Average",
+   "s": "ThroughputStatsFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/ThroughputStatsFast_Average~06a597e8b5.html",
+   "d": "计算窗口均值。"
+  },
+  {
    "t": "TraceEventType",
    "n": "TraceEventType",
    "s": "",
@@ -124143,6 +125783,76 @@
    "d": "判断 `IsMemberDefined` 描述的条件是否成立。"
   },
   {
+   "t": "NumericCoerceFast",
+   "n": "NumericCoerceFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Dynamic",
+   "h": "Dynamic/type/NumericCoerceFast~bf926eaab9.html",
+   "d": "动态数值饱和转换与溢出检测工具。"
+  },
+  {
+   "t": "NumericCoerceFast::NumericCoerceFast",
+   "n": "NumericCoerceFast",
+   "s": "NumericCoerceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/NumericCoerceFast_NumericCoerceFast~8a67e537a5.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "NumericCoerceFast::ToInt64Saturated",
+   "n": "ToInt64Saturated",
+   "s": "NumericCoerceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/NumericCoerceFast_ToInt64Saturated~e0ecf730fd.html",
+   "d": "把无符号 64 位值饱和转换为有符号 64 位。"
+  },
+  {
+   "t": "NumericCoerceFast::ToUInt64Saturated",
+   "n": "ToUInt64Saturated",
+   "s": "NumericCoerceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/NumericCoerceFast_ToUInt64Saturated~e18b12dc7a.html",
+   "d": "把有符号 64 位值饱和转换为无符号 64 位。"
+  },
+  {
+   "t": "NumericCoerceFast::ClampInt64",
+   "n": "ClampInt64",
+   "s": "NumericCoerceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/NumericCoerceFast_ClampInt64~9104d093b3.html",
+   "d": "把整数钳制到闭区间 [low, high]（上下界颠倒时先交换）。"
+  },
+  {
+   "t": "NumericCoerceFast::DoubleToInt64",
+   "n": "DoubleToInt64",
+   "s": "NumericCoerceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/NumericCoerceFast_DoubleToInt64~c89a4f3798.html",
+   "d": "把 double 安全转换为 Int64（向零截断）。"
+  },
+  {
+   "t": "NumericCoerceFast::TryAddInt64",
+   "n": "TryAddInt64",
+   "s": "NumericCoerceFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/NumericCoerceFast_TryAddInt64~1669759b42.html",
+   "d": "检测两个 Int64 相加是否溢出。"
+  },
+  {
    "t": "VariantKind",
    "n": "VariantKind",
    "s": "",
@@ -124493,6 +126203,86 @@
    "d": "值相等（文本按内容比较，不区分内联/堆存储）。"
   },
   {
+   "t": "VariantCompareFast",
+   "n": "VariantCompareFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Dynamic",
+   "h": "Dynamic/type/VariantCompareFast~90e3d0cafe.html",
+   "d": "动态标量三路比较工具。"
+  },
+  {
+   "t": "VariantCompareFast::VariantCompareFast",
+   "n": "VariantCompareFast",
+   "s": "VariantCompareFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantCompareFast_VariantCompareFast~a83e587212.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "VariantCompareFast::CompareInt64",
+   "n": "CompareInt64",
+   "s": "VariantCompareFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantCompareFast_CompareInt64~a91c7556ca.html",
+   "d": "比较两个有符号 64 位整数。"
+  },
+  {
+   "t": "VariantCompareFast::CompareUInt64",
+   "n": "CompareUInt64",
+   "s": "VariantCompareFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantCompareFast_CompareUInt64~914393a23d.html",
+   "d": "比较两个无符号 64 位整数。"
+  },
+  {
+   "t": "VariantCompareFast::CompareInt64UInt64",
+   "n": "CompareInt64UInt64",
+   "s": "VariantCompareFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantCompareFast_CompareInt64UInt64~759b076fc9.html",
+   "d": "安全比较有符号与无符号 64 位整数（负数恒小于非负数）。"
+  },
+  {
+   "t": "VariantCompareFast::CompareDouble",
+   "n": "CompareDouble",
+   "s": "VariantCompareFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantCompareFast_CompareDouble~58ce2f185c.html",
+   "d": "比较两个 double（NaN 与任何数视为相等）。"
+  },
+  {
+   "t": "VariantCompareFast::CompareString",
+   "n": "CompareString",
+   "s": "VariantCompareFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantCompareFast_CompareString~49dfc5e0e8.html",
+   "d": "按无符号字节字典序比较两个视图。"
+  },
+  {
+   "t": "VariantCompareFast::CompareBool",
+   "n": "CompareBool",
+   "s": "VariantCompareFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantCompareFast_CompareBool~af22f791de.html",
+   "d": "比较两个布尔值（false 小于 true）。"
+  },
+  {
    "t": "VariantFormat",
    "n": "VariantFormat",
    "s": "",
@@ -124561,6 +126351,96 @@
    "m": "Dynamic",
    "h": "Dynamic/method/VariantFormat_Hash~ae143a987e.html",
    "d": "计算 Variant 的 FNV-1a 64 位哈希（与 Compare 相等语义一致）。"
+  },
+  {
+   "t": "VariantHashFast",
+   "n": "VariantHashFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Dynamic",
+   "h": "Dynamic/type/VariantHashFast~32e48f1383.html",
+   "d": "动态标量值的稳定哈希计算与混合工具。"
+  },
+  {
+   "t": "VariantHashFast::VariantHashFast",
+   "n": "VariantHashFast",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_VariantHashFast~d0dd601c8f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "VariantHashFast::Combine",
+   "n": "Combine",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_Combine~bf34d988ee.html",
+   "d": "混合两段 32 位值（32 位 finalizer 风格）。"
+  },
+  {
+   "t": "VariantHashFast::HashBool",
+   "n": "HashBool",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_HashBool~5786643d3e.html",
+   "d": "计算布尔值哈希。"
+  },
+  {
+   "t": "VariantHashFast::HashInt64",
+   "n": "HashInt64",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_HashInt64~8cb51dd170.html",
+   "d": "计算有符号 64 位整数哈希。"
+  },
+  {
+   "t": "VariantHashFast::HashUInt64",
+   "n": "HashUInt64",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_HashUInt64~1450bf8f0e.html",
+   "d": "计算无符号 64 位整数哈希。"
+  },
+  {
+   "t": "VariantHashFast::HashDouble",
+   "n": "HashDouble",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_HashDouble~924913aef6.html",
+   "d": "按 IEEE 754 位模式计算 double 哈希。"
+  },
+  {
+   "t": "VariantHashFast::HashString",
+   "n": "HashString",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_HashString~63ed3b1eab.html",
+   "d": "按字节计算字符串视图哈希。"
+  },
+  {
+   "t": "VariantHashFast::HashTagged",
+   "n": "HashTagged",
+   "s": "VariantHashFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantHashFast_HashTagged~dbc8cd4134.html",
+   "d": "把类型标签与 64 位有效负载混合为带类型哈希。"
   },
   {
    "t": "VariantJson",
@@ -124641,6 +126521,136 @@
    "m": "Dynamic",
    "h": "Dynamic/method/VariantJson_TryGetDouble~991ab78178.html",
    "d": "尝试读取浮点数（Integer 与 Real 均可）。"
+  },
+  {
+   "t": "VariantKeyFast",
+   "n": "VariantKeyFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Dynamic",
+   "h": "Dynamic/type/VariantKeyFast~e2ddb84c9f.html",
+   "d": "字符串键到 UInt64 值槽的查找与更新工具。"
+  },
+  {
+   "t": "VariantKeyFast::VariantKeyFast",
+   "n": "VariantKeyFast",
+   "s": "VariantKeyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantKeyFast_VariantKeyFast~6c46e17777.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "VariantKeyFast::Hash",
+   "n": "Hash",
+   "s": "VariantKeyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantKeyFast_Hash~159a7f2e95.html",
+   "d": "计算属性键的 32 位 FNV-1a 哈希。"
+  },
+  {
+   "t": "VariantKeyFast::Find",
+   "n": "Find",
+   "s": "VariantKeyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantKeyFast_Find~3593481cb2.html",
+   "d": "按键查找值槽下标。"
+  },
+  {
+   "t": "VariantKeyFast::TryGet",
+   "n": "TryGet",
+   "s": "VariantKeyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantKeyFast_TryGet~facbe38f23.html",
+   "d": "按键读取值。"
+  },
+  {
+   "t": "VariantKeyFast::Upsert",
+   "n": "Upsert",
+   "s": "VariantKeyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantKeyFast_Upsert~760b06dea8.html",
+   "d": "设置键对应的值；键不存在时尝试追加新项。"
+  },
+  {
+   "t": "VariantKeyFast::RemoveAt",
+   "n": "RemoveAt",
+   "s": "VariantKeyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantKeyFast_RemoveAt~203e24a9bc.html",
+   "d": "按下标删除键并前移后续元素。"
+  },
+  {
+   "t": "VariantMergeFast",
+   "n": "VariantMergeFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Dynamic",
+   "h": "Dynamic/type/VariantMergeFast~b25210ee74.html",
+   "d": "两张升序键值表的交、并、差归并工具。"
+  },
+  {
+   "t": "VariantMergeFast::VariantMergeFast",
+   "n": "VariantMergeFast",
+   "s": "VariantMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantMergeFast_VariantMergeFast~237a3c11a6.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "VariantMergeFast::CompareKeys",
+   "n": "CompareKeys",
+   "s": "VariantMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantMergeFast_CompareKeys~a5bf01a168.html",
+   "d": "比较两个键的字典序。"
+  },
+  {
+   "t": "VariantMergeFast::Intersect",
+   "n": "Intersect",
+   "s": "VariantMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantMergeFast_Intersect~01b5c9701c.html",
+   "d": "求两张升序表键的交集并输出两侧对应值。"
+  },
+  {
+   "t": "VariantMergeFast::Union",
+   "n": "Union",
+   "s": "VariantMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantMergeFast_Union~6c5cab4184.html",
+   "d": "求两张升序表键的并集（同键取左值）。"
+  },
+  {
+   "t": "VariantMergeFast::Difference",
+   "n": "Difference",
+   "s": "VariantMergeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Dynamic",
+   "h": "Dynamic/method/VariantMergeFast_Difference~3ad08c8923.html",
+   "d": "求左表相对于右表的差集（仅保留左表独有键）。"
   },
   {
    "t": "Chip8",
@@ -263213,6 +265223,56 @@
    "d": "原子写入文本（UTF-8，可选 BOM）。"
   },
   {
+   "t": "ByteSizeFormatFast",
+   "n": "ByteSizeFormatFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/ByteSizeFormatFast~5767127499.html",
+   "d": "字节数量与人类可读单位的互转工具。"
+  },
+  {
+   "t": "ByteSizeFormatFast::ByteSizeFormatFast",
+   "n": "ByteSizeFormatFast",
+   "s": "ByteSizeFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/ByteSizeFormatFast_ByteSizeFormatFast~8d174dd30a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ByteSizeFormatFast::Format",
+   "n": "Format",
+   "s": "ByteSizeFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/ByteSizeFormatFast_Format~7415892d99.html",
+   "d": "把字节数格式化为 B/KB/MB/GB/TB 文本（保留一位小数）。"
+  },
+  {
+   "t": "ByteSizeFormatFast::Parse",
+   "n": "Parse",
+   "s": "ByteSizeFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/ByteSizeFormatFast_Parse~9f84697138.html",
+   "d": "解析带可选单位的字节量文本。"
+  },
+  {
+   "t": "ByteSizeFormatFast::ParseUnit",
+   "n": "ParseUnit",
+   "s": "ByteSizeFormatFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/ByteSizeFormatFast_ParseUnit~180bb825e1.html",
+   "d": "解析字节单位后缀并给出 1024 进制倍率。"
+  },
+  {
    "t": "Directory",
    "n": "Directory",
    "s": "",
@@ -265811,6 +267871,66 @@
    "m": "IO",
    "h": "IO/method/PathTemplate_TryExpand~dd3c4a7bb0.html",
    "d": "用参数填充模板，生成路径。"
+  },
+  {
+   "t": "PathTreeFast",
+   "n": "PathTreeFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/PathTreeFast~e2e946c51c.html",
+   "d": "路径层级、父路径与祖先关系词法工具。"
+  },
+  {
+   "t": "PathTreeFast::PathTreeFast",
+   "n": "PathTreeFast",
+   "s": "PathTreeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathTreeFast_PathTreeFast~6383725be2.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PathTreeFast::Depth",
+   "n": "Depth",
+   "s": "PathTreeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathTreeFast_Depth~9b1829995f.html",
+   "d": "统计路径中的有效段数（忽略分隔符与点段）。"
+  },
+  {
+   "t": "PathTreeFast::Parent",
+   "n": "Parent",
+   "s": "PathTreeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathTreeFast_Parent~30a48bbaf8.html",
+   "d": "提取父路径（词法，不检查文件系统）。"
+  },
+  {
+   "t": "PathTreeFast::CommonAncestor",
+   "n": "CommonAncestor",
+   "s": "PathTreeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathTreeFast_CommonAncestor~9aa4867e59.html",
+   "d": "计算两条路径的最长公共祖先段。"
+  },
+  {
+   "t": "PathTreeFast::IsWithin",
+   "n": "IsWithin",
+   "s": "PathTreeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathTreeFast_IsWithin~9beac0d258.html",
+   "d": "判断 path 是否在 ancestor 之下（按完整段匹配）。"
   },
   {
    "t": "handle",
@@ -330523,6 +332643,136 @@
    "d": "按根键简称打开（\"HKCU\" / \"HKLM\" / \"HKCR\" / \"HKU\" / \"HKCC\"）"
   },
   {
+   "t": "Base64UrlFast",
+   "n": "Base64UrlFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/Base64UrlFast~1d4374677c.html",
+   "d": "URL 安全无填充 Base64 编解码工具。"
+  },
+  {
+   "t": "Base64UrlFast::Base64UrlFast",
+   "n": "Base64UrlFast",
+   "s": "Base64UrlFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Base64UrlFast_Base64UrlFast~339efb23aa.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Base64UrlFast::EncodedLength",
+   "n": "EncodedLength",
+   "s": "Base64UrlFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Base64UrlFast_EncodedLength~b2fc00067e.html",
+   "d": "计算无填充编码后的字符数。"
+  },
+  {
+   "t": "Base64UrlFast::DecodedLength",
+   "n": "DecodedLength",
+   "s": "Base64UrlFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Base64UrlFast_DecodedLength~1593002830.html",
+   "d": "计算合法文本解码后的精确字节数。"
+  },
+  {
+   "t": "Base64UrlFast::Encode",
+   "n": "Encode",
+   "s": "Base64UrlFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Base64UrlFast_Encode~38840bc433.html",
+   "d": "编码字节串为 URL 安全无填充 Base64。"
+  },
+  {
+   "t": "Base64UrlFast::Decode",
+   "n": "Decode",
+   "s": "Base64UrlFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Base64UrlFast_Decode~48b7204dbc.html",
+   "d": "解码 URL 安全无填充 Base64。"
+  },
+  {
+   "t": "ChunkedFrameFast",
+   "n": "ChunkedFrameFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/ChunkedFrameFast~ff475f05ca.html",
+   "d": "HTTP chunked 单块帧编解码工具。"
+  },
+  {
+   "t": "ChunkedFrameFast::ChunkedFrameFast",
+   "n": "ChunkedFrameFast",
+   "s": "ChunkedFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/ChunkedFrameFast_ChunkedFrameFast~92e4bfe869.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ChunkedFrameFast::HexSize",
+   "n": "HexSize",
+   "s": "ChunkedFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/ChunkedFrameFast_HexSize~3108a77812.html",
+   "d": "解析分块长度行（可含 ';' 扩展参数）。"
+  },
+  {
+   "t": "ChunkedFrameFast::EncodeChunk",
+   "n": "EncodeChunk",
+   "s": "ChunkedFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/ChunkedFrameFast_EncodeChunk~ba2c33e7f6.html",
+   "d": "把一段数据编码为完整分块帧。"
+  },
+  {
+   "t": "ChunkedFrameFast::EncodeFinal",
+   "n": "EncodeFinal",
+   "s": "ChunkedFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/ChunkedFrameFast_EncodeFinal~a06075a898.html",
+   "d": "写出零长度终止块。"
+  },
+  {
+   "t": "ChunkedFrameFast::DecodeChunk",
+   "n": "DecodeChunk",
+   "s": "ChunkedFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/ChunkedFrameFast_DecodeChunk~2e4d02ccbb.html",
+   "d": "从 offset 解码一个非空分块帧。"
+  },
+  {
+   "t": "ChunkedFrameFast::IsFinal",
+   "n": "IsFinal",
+   "s": "ChunkedFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/ChunkedFrameFast_IsFinal~8e34cdfdcc.html",
+   "d": "判断输入是否以零长度终止块开头。"
+  },
+  {
    "t": "CoapType",
    "n": "CoapType",
    "s": "",
@@ -331571,6 +333821,86 @@
    "m": "Net",
    "h": "Net/method/DnsCache_Clear~f97323b66e.html",
    "d": "清空全部条目（含未过期条目）"
+  },
+  {
+   "t": "HeaderTableFast",
+   "n": "HeaderTableFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HeaderTableFast~353f9d37f4.html",
+   "d": "大小写不敏感 HTTP 头名表操作工具。"
+  },
+  {
+   "t": "HeaderTableFast::HeaderTableFast",
+   "n": "HeaderTableFast",
+   "s": "HeaderTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderTableFast_HeaderTableFast~f5dc9d4b30.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HeaderTableFast::LowerAscii",
+   "n": "LowerAscii",
+   "s": "HeaderTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderTableFast_LowerAscii~2bc82071fb.html",
+   "d": "把 ASCII 大写字母折叠为小写。"
+  },
+  {
+   "t": "HeaderTableFast::Hash",
+   "n": "Hash",
+   "s": "HeaderTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderTableFast_Hash~503817c284.html",
+   "d": "计算头名的大小写不敏感哈希。"
+  },
+  {
+   "t": "HeaderTableFast::EqualsIgnoreCase",
+   "n": "EqualsIgnoreCase",
+   "s": "HeaderTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderTableFast_EqualsIgnoreCase~52ab59852e.html",
+   "d": "判断两个头名是否忽略 ASCII 大小写相等。"
+  },
+  {
+   "t": "HeaderTableFast::Find",
+   "n": "Find",
+   "s": "HeaderTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderTableFast_Find~1e19e800e6.html",
+   "d": "按大小写不敏感方式查找头名下标。"
+  },
+  {
+   "t": "HeaderTableFast::Upsert",
+   "n": "Upsert",
+   "s": "HeaderTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderTableFast_Upsert~c340621842.html",
+   "d": "按大小写不敏感方式设置或追加头。"
+  },
+  {
+   "t": "HeaderTableFast::RemoveAt",
+   "n": "RemoveAt",
+   "s": "HeaderTableFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderTableFast_RemoveAt~7d9e89f180.html",
+   "d": "按下标删除头并前移后续元素。"
   },
   {
    "t": "Http3FrameType",
@@ -338811,6 +341141,56 @@
    "m": "Net",
    "h": "Net/method/SseWriter_ContainsNewline~4dd011b593.html",
    "d": "文本是否含 CR/LF。"
+  },
+  {
+   "t": "StatusLineFast",
+   "n": "StatusLineFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/StatusLineFast~962a77efe4.html",
+   "d": "HTTP 状态行解析与生成工具。"
+  },
+  {
+   "t": "StatusLineFast::StatusLineFast",
+   "n": "StatusLineFast",
+   "s": "StatusLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/StatusLineFast_StatusLineFast~d1f169e219.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "StatusLineFast::IsHttpVersion",
+   "n": "IsHttpVersion",
+   "s": "StatusLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/StatusLineFast_IsHttpVersion~d441433a7d.html",
+   "d": "判断文本是否符合 HTTP/主.次 版本格式。"
+  },
+  {
+   "t": "StatusLineFast::Parse",
+   "n": "Parse",
+   "s": "StatusLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/StatusLineFast_Parse~1c83008c46.html",
+   "d": "解析 HTTP 状态行。"
+  },
+  {
+   "t": "StatusLineFast::Build",
+   "n": "Build",
+   "s": "StatusLineFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/StatusLineFast_Build~4a88919529.html",
+   "d": "生成 HTTP 状态行。"
   },
   {
    "t": "StunClass",
@@ -392473,6 +394853,126 @@
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
+   "t": "GuidTextFast",
+   "n": "GuidTextFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/GuidTextFast~ebfbe6ce60.html",
+   "d": "16 字节 GUID 与文本互转工具。"
+  },
+  {
+   "t": "GuidTextFast::GuidTextFast",
+   "n": "GuidTextFast",
+   "s": "GuidTextFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/GuidTextFast_GuidTextFast~2e034b1030.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "GuidTextFast::Parse",
+   "n": "Parse",
+   "s": "GuidTextFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/GuidTextFast_Parse~feae1197c1.html",
+   "d": "解析 GUID 文本为 16 字节。"
+  },
+  {
+   "t": "GuidTextFast::IsValid",
+   "n": "IsValid",
+   "s": "GuidTextFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/GuidTextFast_IsValid~5d16b05ea4.html",
+   "d": "判断文本是否为合法 GUID。"
+  },
+  {
+   "t": "GuidTextFast::Format",
+   "n": "Format",
+   "s": "GuidTextFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/GuidTextFast_Format~cd44542e15.html",
+   "d": "把 16 字节格式化为 GUID 文本。"
+  },
+  {
+   "t": "IdDecodeFast",
+   "n": "IdDecodeFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/IdDecodeFast~68c3d652c7.html",
+   "d": "Snowflake 风格 63 位 ID 的打包与拆解工具。"
+  },
+  {
+   "t": "IdDecodeFast::IdDecodeFast",
+   "n": "IdDecodeFast",
+   "s": "IdDecodeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/IdDecodeFast_IdDecodeFast~34db3d6dda.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IdDecodeFast::Pack",
+   "n": "Pack",
+   "s": "IdDecodeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/IdDecodeFast_Pack~8240e35531.html",
+   "d": "按 41/10/12 位布局打包 ID。"
+  },
+  {
+   "t": "IdDecodeFast::Decode",
+   "n": "Decode",
+   "s": "IdDecodeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/IdDecodeFast_Decode~d1520a6acc.html",
+   "d": "拆解 ID 的时间戳、工作节点与序号。"
+  },
+  {
+   "t": "IdDecodeFast::Timestamp",
+   "n": "Timestamp",
+   "s": "IdDecodeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/IdDecodeFast_Timestamp~c3c3045cbb.html",
+   "d": "提取 ID 中的毫秒时间戳。"
+  },
+  {
+   "t": "IdDecodeFast::WithSequence",
+   "n": "WithSequence",
+   "s": "IdDecodeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/IdDecodeFast_WithSequence~46811c68e4.html",
+   "d": "替换 ID 中的序号字段（保留时间戳与节点）。"
+  },
+  {
+   "t": "IdDecodeFast::IsValid",
+   "n": "IsValid",
+   "s": "IdDecodeFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/IdDecodeFast_IsValid~1a0e7bf832.html",
+   "d": "判断 ID 是否携带非零时间戳且不含符号位。"
+  },
+  {
    "t": "NativeMemory",
    "n": "NativeMemory",
    "s": "",
@@ -393121,6 +395621,106 @@
    "m": "Runtime",
    "h": "Runtime/method/Lazy_bool~0333952620.html",
    "d": "提供 `bool` 相关的功能；具体语义见实现。"
+  },
+  {
+   "t": "LockFreeRingFast",
+   "n": "LockFreeRingFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/LockFreeRingFast~c56a018247.html",
+   "d": "单生产者单消费者 UInt64 无锁环形队列。"
+  },
+  {
+   "t": "LockFreeRingFast::LockFreeRingFast",
+   "n": "LockFreeRingFast",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_LockFreeRingFast~e6438fa594.html",
+   "d": "构造未绑定的空队列。"
+  },
+  {
+   "t": "LockFreeRingFast::Bind",
+   "n": "Bind",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_Bind~3d90fa63dd.html",
+   "d": "绑定外部数组并重置游标（须在无并发访问时调用）。"
+  },
+  {
+   "t": "LockFreeRingFast::Size",
+   "n": "Size",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_Size~90fbe378cb.html",
+   "d": "当前已入队但未出队的数量（并发下为近似值）。"
+  },
+  {
+   "t": "LockFreeRingFast::Capacity",
+   "n": "Capacity",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_Capacity~c9c6ace800.html",
+   "d": "队列容量。"
+  },
+  {
+   "t": "LockFreeRingFast::IsEmpty",
+   "n": "IsEmpty",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_IsEmpty~493cae2c11.html",
+   "d": "只读快照判断是否为空（并发下为近似值）。"
+  },
+  {
+   "t": "LockFreeRingFast::IsFull",
+   "n": "IsFull",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_IsFull~0ece242d1c.html",
+   "d": "只读快照判断是否已满（并发下为近似值）。"
+  },
+  {
+   "t": "LockFreeRingFast::TryPush",
+   "n": "TryPush",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_TryPush~d9b7dd0903.html",
+   "d": "生产者尝试入队一个值。"
+  },
+  {
+   "t": "LockFreeRingFast::TryPop",
+   "n": "TryPop",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_TryPop~30618e47ac.html",
+   "d": "消费者尝试出队一个值。"
+  },
+  {
+   "t": "LockFreeRingFast::Reset",
+   "n": "Reset",
+   "s": "LockFreeRingFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LockFreeRingFast_Reset~2dff62297f.html",
+   "d": "无并发访问时重置游标。"
   },
   {
    "t": "ModuleHost",
@@ -398763,6 +401363,126 @@
    "d": "函数 `Verify`：按参数完成对应操作。"
   },
   {
+   "t": "BytecodeVerifyFast",
+   "n": "BytecodeVerifyFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/BytecodeVerifyFast~9d3f4f0dca.html",
+   "d": "字节码栈深度静态校验工具。"
+  },
+  {
+   "t": "BytecodeVerifyFast::BytecodeVerifyFast",
+   "n": "BytecodeVerifyFast",
+   "s": "BytecodeVerifyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeVerifyFast_BytecodeVerifyFast~554c91ec54.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BytecodeVerifyFast::IsValidEffectTable",
+   "n": "IsValidEffectTable",
+   "s": "BytecodeVerifyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeVerifyFast_IsValidEffectTable~dbddeb320c.html",
+   "d": "检查栈实效表中每项是否处于 -8..8。"
+  },
+  {
+   "t": "BytecodeVerifyFast::Compute",
+   "n": "Compute",
+   "s": "BytecodeVerifyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeVerifyFast_Compute~fdb31c1620.html",
+   "d": "计算字节码执行后的峰值与末尾栈深。"
+  },
+  {
+   "t": "BytecodeVerifyFast::Verify",
+   "n": "Verify",
+   "s": "BytecodeVerifyFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeVerifyFast_Verify~7fa4ccc17d.html",
+   "d": "校验字节码栈深不越过指定上限。"
+  },
+  {
+   "t": "BytecodeWalkFast",
+   "n": "BytecodeWalkFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/BytecodeWalkFast~cd947fda44.html",
+   "d": "按外部宽度表遍历字节码的工具。"
+  },
+  {
+   "t": "BytecodeWalkFast::BytecodeWalkFast",
+   "n": "BytecodeWalkFast",
+   "s": "BytecodeWalkFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeWalkFast_BytecodeWalkFast~41ee025260.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BytecodeWalkFast::IsValidWidthTable",
+   "n": "IsValidWidthTable",
+   "s": "BytecodeWalkFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeWalkFast_IsValidWidthTable~27f7875f4c.html",
+   "d": "检查宽度表中每项是否在 1..8 字节范围内。"
+  },
+  {
+   "t": "BytecodeWalkFast::Next",
+   "n": "Next",
+   "s": "BytecodeWalkFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeWalkFast_Next~67c74244c4.html",
+   "d": "从字节码缓冲读取下一条指令。"
+  },
+  {
+   "t": "BytecodeWalkFast::Count",
+   "n": "Count",
+   "s": "BytecodeWalkFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeWalkFast_Count~612d42592a.html",
+   "d": "统计字节码中完整指令的条数。"
+  },
+  {
+   "t": "BytecodeWalkFast::IsAligned",
+   "n": "IsAligned",
+   "s": "BytecodeWalkFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeWalkFast_IsAligned~0fad9ebdb5.html",
+   "d": "判断字节码能否被宽度表正好完整覆盖。"
+  },
+  {
+   "t": "BytecodeWalkFast::CountOpcode",
+   "n": "CountOpcode",
+   "s": "BytecodeWalkFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/BytecodeWalkFast_CountOpcode~cd05bd7805.html",
+   "d": "统计指定操作码出现次数。"
+  },
+  {
    "t": "ChunkCompactionReport",
    "n": "ChunkCompactionReport",
    "s": "",
@@ -398941,6 +401661,106 @@
    "m": "Scripting",
    "h": "Scripting/method/ScriptCronBridge_PumpUntil~ac580ae346.html",
    "d": "推进到 now：把每条规则 (LastFired, now] 内的全部到期时刻入队。"
+  },
+  {
+   "t": "DebugLineEntry",
+   "n": "DebugLineEntry",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/DebugLineEntry~36d63c8726.html",
+   "d": "一条 PC 到源码位置的映射记录。"
+  },
+  {
+   "t": "DebugLineEntry::Pc",
+   "n": "Pc",
+   "s": "DebugLineEntry",
+   "k": "field",
+   "kl": "字段",
+   "m": "Scripting",
+   "h": "Scripting/field/DebugLineEntry_Pc~0873958c4c.html",
+   "d": "字节码程序计数器。"
+  },
+  {
+   "t": "DebugLineEntry::Line",
+   "n": "Line",
+   "s": "DebugLineEntry",
+   "k": "field",
+   "kl": "字段",
+   "m": "Scripting",
+   "h": "Scripting/field/DebugLineEntry_Line~6230537062.html",
+   "d": "1 基源码行号。"
+  },
+  {
+   "t": "DebugLineEntry::Column",
+   "n": "Column",
+   "s": "DebugLineEntry",
+   "k": "field",
+   "kl": "字段",
+   "m": "Scripting",
+   "h": "Scripting/field/DebugLineEntry_Column~8e009c3123.html",
+   "d": "0 基列号。"
+  },
+  {
+   "t": "DebugLineMapFast",
+   "n": "DebugLineMapFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/DebugLineMapFast~df8c878e51.html",
+   "d": "PC/源码行映射表的二分查询工具。"
+  },
+  {
+   "t": "DebugLineMapFast::DebugLineMapFast",
+   "n": "DebugLineMapFast",
+   "s": "DebugLineMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/DebugLineMapFast_DebugLineMapFast~bbaf443a6f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DebugLineMapFast::IsSorted",
+   "n": "IsSorted",
+   "s": "DebugLineMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/DebugLineMapFast_IsSorted~fcd7cbcf52.html",
+   "d": "判断行映射表是否按 PC 升序。"
+  },
+  {
+   "t": "DebugLineMapFast::Lookup",
+   "n": "Lookup",
+   "s": "DebugLineMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/DebugLineMapFast_Lookup~39d1838d01.html",
+   "d": "查找不超过 pc 的最后一条映射记录。"
+  },
+  {
+   "t": "DebugLineMapFast::LineForPc",
+   "n": "LineForPc",
+   "s": "DebugLineMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/DebugLineMapFast_LineForPc~d78e45ebca.html",
+   "d": "查询 pc 对应的源码行列。"
+  },
+  {
+   "t": "DebugLineMapFast::SpanForLine",
+   "n": "SpanForLine",
+   "s": "DebugLineMapFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/DebugLineMapFast_SpanForLine~1e5d9bd3cb.html",
+   "d": "计算指定源码行在映射表中覆盖的 PC 区间。"
   },
   {
    "t": "ScriptModuleSummary",
@@ -400193,6 +403013,66 @@
    "d": "统计达到阈值的块数量（本地 JIT 的候选规模）。"
   },
   {
+   "t": "InstructionOffsetFast",
+   "n": "InstructionOffsetFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/InstructionOffsetFast~dfb591fceb.html",
+   "d": "字节码指令起点偏移表构建与查询工具。"
+  },
+  {
+   "t": "InstructionOffsetFast::InstructionOffsetFast",
+   "n": "InstructionOffsetFast",
+   "s": "InstructionOffsetFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/InstructionOffsetFast_InstructionOffsetFast~46cfdb0522.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "InstructionOffsetFast::Build",
+   "n": "Build",
+   "s": "InstructionOffsetFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/InstructionOffsetFast_Build~bf71f6b083.html",
+   "d": "按宽度表构建每条指令的起始偏移。"
+  },
+  {
+   "t": "InstructionOffsetFast::IndexOfPc",
+   "n": "IndexOfPc",
+   "s": "InstructionOffsetFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/InstructionOffsetFast_IndexOfPc~64169ce8e8.html",
+   "d": "查找指令起点正好等于 pc 的指令下标。"
+  },
+  {
+   "t": "InstructionOffsetFast::PcAt",
+   "n": "PcAt",
+   "s": "InstructionOffsetFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/InstructionOffsetFast_PcAt~a3260cc72b.html",
+   "d": "按下标读取指令起始偏移。"
+  },
+  {
+   "t": "InstructionOffsetFast::NearestBefore",
+   "n": "NearestBefore",
+   "s": "InstructionOffsetFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/InstructionOffsetFast_NearestBefore~582906c40e.html",
+   "d": "查找起点不超过 pc 的最后一条指令。"
+  },
+  {
    "t": "StaticType",
    "n": "StaticType",
    "s": "",
@@ -400331,6 +403211,106 @@
    "m": "Scripting",
    "h": "Scripting/method/JavaScriptCompiler_Compile~ccb1771002.html",
    "d": "把源码编译为字节码模块。"
+  },
+  {
+   "t": "JumpPatch",
+   "n": "JumpPatch",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/JumpPatch~a37e3a278f.html",
+   "d": "单个跳转回填点：指令操作数起始偏移与目标偏移。"
+  },
+  {
+   "t": "JumpPatch::Site",
+   "n": "Site",
+   "s": "JumpPatch",
+   "k": "field",
+   "kl": "字段",
+   "m": "Scripting",
+   "h": "Scripting/field/JumpPatch_Site~1d8f27f7d2.html",
+   "d": "待写入目标的字节起始偏移。"
+  },
+  {
+   "t": "JumpPatch::Target",
+   "n": "Target",
+   "s": "JumpPatch",
+   "k": "field",
+   "kl": "字段",
+   "m": "Scripting",
+   "h": "Scripting/field/JumpPatch_Target~90cd3ed8c8.html",
+   "d": "目标字节码偏移。"
+  },
+  {
+   "t": "JumpPatchFast",
+   "n": "JumpPatchFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/JumpPatchFast~5262375ed3.html",
+   "d": "跳转回填记录与写入工具。"
+  },
+  {
+   "t": "JumpPatchFast::JumpPatchFast",
+   "n": "JumpPatchFast",
+   "s": "JumpPatchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/JumpPatchFast_JumpPatchFast~0136b62467.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "JumpPatchFast::Record",
+   "n": "Record",
+   "s": "JumpPatchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/JumpPatchFast_Record~aaf42f136d.html",
+   "d": "记录一个跳转补丁点（同 Site 重复时忽略）。"
+  },
+  {
+   "t": "JumpPatchFast::Resolve",
+   "n": "Resolve",
+   "s": "JumpPatchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/JumpPatchFast_Resolve~24784ab5b8.html",
+   "d": "按站点查找目标偏移。"
+  },
+  {
+   "t": "JumpPatchFast::CountTargeting",
+   "n": "CountTargeting",
+   "s": "JumpPatchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/JumpPatchFast_CountTargeting~4db7d2d402.html",
+   "d": "统计指向同一目标的补丁数。"
+  },
+  {
+   "t": "JumpPatchFast::Validate",
+   "n": "Validate",
+   "s": "JumpPatchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/JumpPatchFast_Validate~305e6720e2.html",
+   "d": "校验所有补丁的 4 字节写区与目标都在字节码范围内。"
+  },
+  {
+   "t": "JumpPatchFast::Apply",
+   "n": "Apply",
+   "s": "JumpPatchFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/JumpPatchFast_Apply~7aba26302f.html",
+   "d": "把全部补丁的小端 32 位绝对目标写入字节码。"
   },
   {
    "t": "LuaCompiler",
@@ -401563,6 +404543,136 @@
    "d": "兑现值（Fulfilled）或拒绝原因（Rejected）；Pending 时为 Undefined。"
   },
   {
+   "t": "ReadyQueueFast",
+   "n": "ReadyQueueFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/ReadyQueueFast~74bf598341.html",
+   "d": "绑定外部数组的定长 FIFO 就绪 ID 队列。"
+  },
+  {
+   "t": "ReadyQueueFast::ReadyQueueFast",
+   "n": "ReadyQueueFast",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_ReadyQueueFast~29dd89e3ff.html",
+   "d": "构造未绑定的空队列。"
+  },
+  {
+   "t": "ReadyQueueFast::Bind",
+   "n": "Bind",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Bind~05207c4021.html",
+   "d": "绑定外部缓冲并重置队列。"
+  },
+  {
+   "t": "ReadyQueueFast::Clear",
+   "n": "Clear",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Clear~e54654ee7e.html",
+   "d": "清空队列（不改动底层数组）。"
+  },
+  {
+   "t": "ReadyQueueFast::Count",
+   "n": "Count",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Count~3a62651e97.html",
+   "d": "当前元素数。"
+  },
+  {
+   "t": "ReadyQueueFast::Capacity",
+   "n": "Capacity",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Capacity~2f9c43328d.html",
+   "d": "队列容量。"
+  },
+  {
+   "t": "ReadyQueueFast::IsEmpty",
+   "n": "IsEmpty",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_IsEmpty~6665f3aa1d.html",
+   "d": "队列是否为空。"
+  },
+  {
+   "t": "ReadyQueueFast::IsFull",
+   "n": "IsFull",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_IsFull~56fa7f25f3.html",
+   "d": "队列是否已满。"
+  },
+  {
+   "t": "ReadyQueueFast::Push",
+   "n": "Push",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Push~de2da7064d.html",
+   "d": "入队一个任务 ID。"
+  },
+  {
+   "t": "ReadyQueueFast::Pop",
+   "n": "Pop",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Pop~8d91352fcc.html",
+   "d": "出队最早入队的任务 ID。"
+  },
+  {
+   "t": "ReadyQueueFast::Peek",
+   "n": "Peek",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Peek~0b0988097b.html",
+   "d": "读取队首元素而不出队。"
+  },
+  {
+   "t": "ReadyQueueFast::Contains",
+   "n": "Contains",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Contains~53b255274d.html",
+   "d": "判断队列是否包含指定 ID。"
+  },
+  {
+   "t": "ReadyQueueFast::Remove",
+   "n": "Remove",
+   "s": "ReadyQueueFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ReadyQueueFast_Remove~39bf7d560f.html",
+   "d": "移除队列中第一个匹配的 ID 并前移后续元素。"
+  },
+  {
    "t": "LiveInterval",
    "n": "LiveInterval",
    "s": "",
@@ -402411,6 +405521,116 @@
    "m": "Scripting",
    "h": "Scripting/method/RegisterOptimizer_Format~29ec92f470.html",
    "d": "格式化指令序列为汇编文本。"
+  },
+  {
+   "t": "RegisterSlotFast",
+   "n": "RegisterSlotFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/RegisterSlotFast~4d8ecc13a9.html",
+   "d": "绑定外部寄存器数组与脏位图的寄存器文件。"
+  },
+  {
+   "t": "RegisterSlotFast::RegisterSlotFast",
+   "n": "RegisterSlotFast",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_RegisterSlotFast~16e6bdaa8e.html",
+   "d": "构造未绑定的寄存器文件。"
+  },
+  {
+   "t": "RegisterSlotFast::Bind",
+   "n": "Bind",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_Bind~eb3a0f3270.html",
+   "d": "绑定寄存器值数组与脏位图并清零脏位。"
+  },
+  {
+   "t": "RegisterSlotFast::Set",
+   "n": "Set",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_Set~e31d1d8015.html",
+   "d": "写入寄存器并置脏位。"
+  },
+  {
+   "t": "RegisterSlotFast::Get",
+   "n": "Get",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_Get~6ff4efb5ce.html",
+   "d": "读取寄存器值。"
+  },
+  {
+   "t": "RegisterSlotFast::IsDirty",
+   "n": "IsDirty",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_IsDirty~f391002a96.html",
+   "d": "判断寄存器是否脏。"
+  },
+  {
+   "t": "RegisterSlotFast::ClearDirty",
+   "n": "ClearDirty",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_ClearDirty~d869dce887.html",
+   "d": "清除单个寄存器的脏位。"
+  },
+  {
+   "t": "RegisterSlotFast::FirstDirty",
+   "n": "FirstDirty",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_FirstDirty~c332bb670a.html",
+   "d": "查找从 from 起第一个脏寄存器。"
+  },
+  {
+   "t": "RegisterSlotFast::CountDirty",
+   "n": "CountDirty",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_CountDirty~7cb13f5e7b.html",
+   "d": "统计脏寄存器个数。"
+  },
+  {
+   "t": "RegisterSlotFast::CommitAll",
+   "n": "CommitAll",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_CommitAll~f4bb1029be.html",
+   "d": "清空所有脏位（模拟写回完成）。"
+  },
+  {
+   "t": "RegisterSlotFast::Reset",
+   "n": "Reset",
+   "s": "RegisterSlotFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterSlotFast_Reset~06dfcd4819.html",
+   "d": "清零寄存器值与脏位。"
   },
   {
    "t": "SchemeKind",
@@ -404131,6 +407351,96 @@
    "m": "Scripting",
    "h": "Scripting/method/ScriptModuleCache_MakeKey~9e673ce88e.html",
    "d": "生成稳定的缓存键文本（语言 + 长度 + 哈希）。"
+  },
+  {
+   "t": "ScriptOperandFast",
+   "n": "ScriptOperandFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/ScriptOperandFast~31411757aa.html",
+   "d": "带类型标签的紧凑操作数打包与流读写工具。"
+  },
+  {
+   "t": "ScriptOperandFast::ScriptOperandFast",
+   "n": "ScriptOperandFast",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_ScriptOperandFast~e0ba455d10.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ScriptOperandFast::Pack",
+   "n": "Pack",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_Pack~ff4fe62a7a.html",
+   "d": "把 8 位标签与低 56 位负载打包为 UInt64。"
+  },
+  {
+   "t": "ScriptOperandFast::Tag",
+   "n": "Tag",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_Tag~61491f01be.html",
+   "d": "提取打包操作数的标签。"
+  },
+  {
+   "t": "ScriptOperandFast::Payload",
+   "n": "Payload",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_Payload~998217c7eb.html",
+   "d": "提取打包操作数的 56 位负载。"
+  },
+  {
+   "t": "ScriptOperandFast::PackRegisters",
+   "n": "PackRegisters",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_PackRegisters~5fb6a7948c.html",
+   "d": "把三个 16 位寄存器号打包到一个 UInt64。"
+  },
+  {
+   "t": "ScriptOperandFast::RegisterAt",
+   "n": "RegisterAt",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_RegisterAt~4404c9355d.html",
+   "d": "读取三寄存器打包值中的指定槽。"
+  },
+  {
+   "t": "ScriptOperandFast::Write",
+   "n": "Write",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_Write~086903e2dc.html",
+   "d": "把标签与负载以最短小端形式写入字节流。"
+  },
+  {
+   "t": "ScriptOperandFast::Read",
+   "n": "Read",
+   "s": "ScriptOperandFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ScriptOperandFast_Read~f7ada0eba3.html",
+   "d": "从字节流读取一个紧凑操作数。"
   },
   {
    "t": "ScriptRepl",
@@ -407341,6 +410651,176 @@
    "m": "Scripting",
    "h": "Scripting/method/ScriptValueFormatter_Compact~947906af90.html",
    "d": "紧凑单行格式化（无空格缩进）。"
+  },
+  {
+   "t": "StackFrameFast",
+   "n": "StackFrameFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/StackFrameFast~9df4662f54.html",
+   "d": "绑定外部数组的定长调用栈帧集合。"
+  },
+  {
+   "t": "StackFrameFast::StackFrameFast",
+   "n": "StackFrameFast",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_StackFrameFast~95b6f40822.html",
+   "d": "构造未绑定的空栈。"
+  },
+  {
+   "t": "StackFrameFast::Bind",
+   "n": "Bind",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_Bind~816a0459cc.html",
+   "d": "绑定调用方提供的返回地址与基址数组。"
+  },
+  {
+   "t": "StackFrameFast::Clear",
+   "n": "Clear",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_Clear~5745532459.html",
+   "d": "清空栈帧计数（不改动数组内容）。"
+  },
+  {
+   "t": "StackFrameFast::Depth",
+   "n": "Depth",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_Depth~dc7f6168b6.html",
+   "d": "当前栈深。"
+  },
+  {
+   "t": "StackFrameFast::Capacity",
+   "n": "Capacity",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_Capacity~a840e4a449.html",
+   "d": "栈容量。"
+  },
+  {
+   "t": "StackFrameFast::IsEmpty",
+   "n": "IsEmpty",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_IsEmpty~160eb26ad9.html",
+   "d": "栈是否为空。"
+  },
+  {
+   "t": "StackFrameFast::Push",
+   "n": "Push",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_Push~75c94fa057.html",
+   "d": "压入一帧。"
+  },
+  {
+   "t": "StackFrameFast::Pop",
+   "n": "Pop",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_Pop~92a949acbe.html",
+   "d": "弹出栈顶帧。"
+  },
+  {
+   "t": "StackFrameFast::Peek",
+   "n": "Peek",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_Peek~907b413935.html",
+   "d": "读取栈顶帧而不弹出。"
+  },
+  {
+   "t": "StackFrameFast::UnwindTo",
+   "n": "UnwindTo",
+   "s": "StackFrameFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameFast_UnwindTo~545d8aa45e.html",
+   "d": "将栈回退到指定深度。"
+  },
+  {
+   "t": "StringInternFast",
+   "n": "StringInternFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/StringInternFast~08ce1e293e.html",
+   "d": "基于外部数组的字符串驻留工具。"
+  },
+  {
+   "t": "StringInternFast::StringInternFast",
+   "n": "StringInternFast",
+   "s": "StringInternFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StringInternFast_StringInternFast~51dc431a6b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "StringInternFast::Hash",
+   "n": "Hash",
+   "s": "StringInternFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StringInternFast_Hash~52e65069f9.html",
+   "d": "计算字符串视图的 32 位 FNV-1a 哈希。"
+  },
+  {
+   "t": "StringInternFast::Find",
+   "n": "Find",
+   "s": "StringInternFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StringInternFast_Find~c73d8d3205.html",
+   "d": "在驻留表中查找文本。"
+  },
+  {
+   "t": "StringInternFast::Intern",
+   "n": "Intern",
+   "s": "StringInternFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StringInternFast_Intern~9f166d4cfd.html",
+   "d": "查找或追加字符串，返回稳定驻留下标。"
+  },
+  {
+   "t": "StringInternFast::RemoveAt",
+   "n": "RemoveAt",
+   "s": "StringInternFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StringInternFast_RemoveAt~51fbac5574.html",
+   "d": "按下标删除驻留项并前移后续元素。"
   },
   {
    "t": "TsType",
@@ -411551,6 +415031,66 @@
    "m": "Security",
    "h": "Security/method/X509Certificate2Collection_Clear~e071031806.html",
    "d": "清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。"
+  },
+  {
+   "t": "BinaryRecordFast",
+   "n": "BinaryRecordFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/BinaryRecordFast~292f3592fc.html",
+   "d": "长度前缀二进制记录与字段解析工具。"
+  },
+  {
+   "t": "BinaryRecordFast::BinaryRecordFast",
+   "n": "BinaryRecordFast",
+   "s": "BinaryRecordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/BinaryRecordFast_BinaryRecordFast~6adf8acf08.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BinaryRecordFast::BuildFrame",
+   "n": "BuildFrame",
+   "s": "BinaryRecordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/BinaryRecordFast_BuildFrame~7c20b11450.html",
+   "d": "写出一条 [UInt32 长度][负载] 记录。"
+  },
+  {
+   "t": "BinaryRecordFast::SkipRecord",
+   "n": "SkipRecord",
+   "s": "BinaryRecordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/BinaryRecordFast_SkipRecord~5715fc307a.html",
+   "d": "跳过当前完整记录帧。"
+  },
+  {
+   "t": "BinaryRecordFast::CountRecords",
+   "n": "CountRecords",
+   "s": "BinaryRecordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/BinaryRecordFast_CountRecords~f521c56826.html",
+   "d": "统计从开头连续可解析的完整帧数。"
+  },
+  {
+   "t": "BinaryRecordFast::ReadField",
+   "n": "ReadField",
+   "s": "BinaryRecordFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/BinaryRecordFast_ReadField~a845509f3f.html",
+   "d": "从记录负载中读取一个 UInt16 长度前缀字段。"
   },
   {
    "t": "HexDumpFast",
@@ -426923,6 +430463,56 @@
    "d": "清空全部关键词与内部自动机。"
   },
   {
+   "t": "AnsiStripFast",
+   "n": "AnsiStripFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/AnsiStripFast~db3398cde0.html",
+   "d": "ANSI 终端转义序列剥离与可见长度工具。"
+  },
+  {
+   "t": "AnsiStripFast::AnsiStripFast",
+   "n": "AnsiStripFast",
+   "s": "AnsiStripFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AnsiStripFast_AnsiStripFast~38e97a65c4.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AnsiStripFast::Strip",
+   "n": "Strip",
+   "s": "AnsiStripFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AnsiStripFast_Strip~ed9f5cecff.html",
+   "d": "剥离 ANSI 转义序列。"
+  },
+  {
+   "t": "AnsiStripFast::HasAnsi",
+   "n": "HasAnsi",
+   "s": "AnsiStripFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AnsiStripFast_HasAnsi~eb2c03c0ed.html",
+   "d": "判断文本是否包含 ANSI 转义序列。"
+  },
+  {
+   "t": "AnsiStripFast::VisibleLength",
+   "n": "VisibleLength",
+   "s": "AnsiStripFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AnsiStripFast_VisibleLength~a4c421ede0.html",
+   "d": "统计剥离转义序列后的可见字节数。"
+  },
+  {
    "t": "AnsiText",
    "n": "AnsiText",
    "s": "",
@@ -430241,6 +433831,56 @@
    "m": "Text",
    "h": "Text/method/TryLexicalCast~6ea4cc0798.html",
    "d": "不抛异常版：从字符串视图转换。"
+  },
+  {
+   "t": "LineDiffFast",
+   "n": "LineDiffFast",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/LineDiffFast~7a8b493b1a.html",
+   "d": "按行 LCS 差异计算工具。"
+  },
+  {
+   "t": "LineDiffFast::LineDiffFast",
+   "n": "LineDiffFast",
+   "s": "LineDiffFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineDiffFast_LineDiffFast~28b1fb8f76.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LineDiffFast::RequiredCells",
+   "n": "RequiredCells",
+   "s": "LineDiffFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineDiffFast_RequiredCells~fb59acf2ec.html",
+   "d": "计算 DP 表所需 UInt32 单元数。"
+  },
+  {
+   "t": "LineDiffFast::LcsLength",
+   "n": "LcsLength",
+   "s": "LineDiffFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineDiffFast_LcsLength~ddf09679c7.html",
+   "d": "计算两组行的 LCS 长度。"
+  },
+  {
+   "t": "LineDiffFast::Diff",
+   "n": "Diff",
+   "s": "LineDiffFast",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineDiffFast_Diff~10596f80c2.html",
+   "d": "回溯生成行级操作序列。"
   },
   {
    "t": "LineEndingNormalizeFast",

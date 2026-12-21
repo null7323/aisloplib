@@ -328,6 +328,107 @@
 <ul><li>新增 ASL/Collections/SortFast.h：小分区插入排序 + 三点取中 Hoare 分区 + 堆排序兜底、尾递归消除、零分配；与 std::sort / List::Sort 对拍（Round812，7142 checks）。</li></ul>
 <h3 id="ascii-空白裁剪查表">ASCII 空白裁剪查表</h3>
 <ul><li>新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits&lt;char&gt;::IsWhiteSpace 语义严格对齐（Round811，570 checks）。</li></ul>
+<h2 id="2026-12-21">2026-12-21</h2>
+<h3 id="分层配置有序合并">分层配置有序合并</h3>
+<p>新增 <code>ASL/Configuration/SettingMergeFast.h</code>（分层配置有序合并），配套 <code>tests/Round972.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="ansi-转义序列剥离">ANSI 转义序列剥离</h3>
+<p>新增 <code>ASL/Text/AnsiStripFast.h</code>（ANSI 转义序列剥离），配套 <code>tests/Round971.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="滑动窗口吞吐统计">滑动窗口吞吐统计</h3>
+<p>新增 <code>ASL/Diagnostics/ThroughputStatsFast.h</code>（滑动窗口吞吐统计），配套 <code>tests/Round970.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="长度前缀二进制记录">长度前缀二进制记录</h3>
+<p>新增 <code>ASL/Serialization/BinaryRecordFast.h</code>（长度前缀二进制记录），配套 <code>tests/Round969.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="规范-huffman-码表构建">规范 Huffman 码表构建</h3>
+<p>新增 <code>ASL/Compression/HuffmanTableFast.h</code>（规范 Huffman 码表构建），配套 <code>tests/Round968.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="行级-lcs-差异快速路径">行级 LCS 差异快速路径</h3>
+<p>新增 <code>ASL/Text/LineDiffFast.h</code>（行级 LCS 差异快速路径），配套 <code>tests/Round967.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="定时器截止时刻小顶堆">定时器截止时刻小顶堆</h3>
+<p>新增 <code>ASL/Collections/DeadlineQueueFast.h</code>（定时器截止时刻小顶堆），配套 <code>tests/Round966.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="整数键-lru-索引">整数键 LRU 索引</h3>
+<p>新增 <code>ASL/Collections/LruIndexFast.h</code>（整数键 LRU 索引），配套 <code>tests/Round965.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="子序列判定计数与-lis">子序列判定计数与 LIS</h3>
+<p>新增 <code>ASL/Algorithms/SubsequenceFast.h</code>（子序列判定计数与 LIS），配套 <code>tests/Round964.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="两有序数组中位数与第-k-小">两有序数组中位数与第 k 小</h3>
+<p>新增 <code>ASL/Algorithms/MedianOfTwoSortedFast.h</code>（两有序数组中位数与第 k 小），配套 <code>tests/Round963.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="整数矩阵乘法基础运算">整数矩阵乘法基础运算</h3>
+<p>新增 <code>ASL/Algorithms/MatrixMultiplyFast.h</code>（整数矩阵乘法基础运算），配套 <code>tests/Round962.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="原地堆排序快速路径">原地堆排序快速路径</h3>
+<p>新增 <code>ASL/Algorithms/HeapSortFast.h</code>（原地堆排序快速路径），配套 <code>tests/Round961.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="双调序列二分搜索">双调序列二分搜索</h3>
+<p>新增 <code>ASL/Algorithms/BitonicSearchFast.h</code>（双调序列二分搜索），配套 <code>tests/Round960.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="k-路有序数组归并">k 路有序数组归并</h3>
+<p>新增 <code>ASL/Algorithms/MergeKFast.h</code>（k 路有序数组归并），配套 <code>tests/Round959.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="二维整数凸包快速路径">二维整数凸包快速路径</h3>
+<p>新增 <code>ASL/Algorithms/ConvexHullFast.h</code>（二维整数凸包快速路径），配套 <code>tests/Round958.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="url-安全无填充-base64">URL 安全无填充 Base64</h3>
+<p>新增 <code>ASL/Net/Base64UrlFast.h</code>（URL 安全无填充 Base64），配套 <code>tests/Round957.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="http-chunked-分块帧编解码">HTTP chunked 分块帧编解码</h3>
+<p>新增 <code>ASL/Net/ChunkedFrameFast.h</code>（HTTP chunked 分块帧编解码），配套 <code>tests/Round956.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="http-状态行解析与生成">HTTP 状态行解析与生成</h3>
+<p>新增 <code>ASL/Net/StatusLineFast.h</code>（HTTP 状态行解析与生成），配套 <code>tests/Round955.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="http-头名大小写不敏感表">HTTP 头名大小写不敏感表</h3>
+<p>新增 <code>ASL/Net/HeaderTableFast.h</code>（HTTP 头名大小写不敏感表），配套 <code>tests/Round954.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="路径树词法层级与祖先关系">路径树词法层级与祖先关系</h3>
+<p>新增 <code>ASL/IO/PathTreeFast.h</code>（路径树词法层级与祖先关系），配套 <code>tests/Round953.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="字节量可读格式互转">字节量可读格式互转</h3>
+<p>新增 <code>ASL/IO/ByteSizeFormatFast.h</code>（字节量可读格式互转），配套 <code>tests/Round952.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="spsc-无锁环形队列">SPSC 无锁环形队列</h3>
+<p>新增 <code>ASL/Runtime/LockFreeRingFast.h</code>（SPSC 无锁环形队列），配套 <code>tests/Round951.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="guid-文本解析与格式化">GUID 文本解析与格式化</h3>
+<p>新增 <code>ASL/Runtime/GuidTextFast.h</code>（GUID 文本解析与格式化），配套 <code>tests/Round950.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="snowflake-风格-id-打包与拆解">Snowflake 风格 ID 打包与拆解</h3>
+<p>新增 <code>ASL/Runtime/IdDecodeFast.h</code>（Snowflake 风格 ID 打包与拆解），配套 <code>tests/Round949.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="region-endregion-指令扫描">#region/#endregion 指令扫描</h3>
+<p>新增 <code>ASL/CodeDom/CodeRegionFast.h</code>（#region/#endregion 指令扫描），配套 <code>tests/Round948.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="增量生成文件指纹表">增量生成文件指纹表</h3>
+<p>新增 <code>ASL/CodeDom/GeneratedFileMapFast.h</code>（增量生成文件指纹表），配套 <code>tests/Round947.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="表达式括号平衡与深度">表达式括号平衡与深度</h3>
+<p>新增 <code>ASL/CodeDom/ExpressionDepthFast.h</code>（表达式括号平衡与深度），配套 <code>tests/Round946.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="编译器诊断格式化与解析">编译器诊断格式化与解析</h3>
+<p>新增 <code>ASL/CodeDom/DiagnosticFormatFast.h</code>（编译器诊断格式化与解析），配套 <code>tests/Round945.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="代码片段精确预留拼接">代码片段精确预留拼接</h3>
+<p>新增 <code>ASL/CodeDom/CodeBuilderFast.h</code>（代码片段精确预留拼接），配套 <code>tests/Round944.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="缩进作用域栈">缩进作用域栈</h3>
+<p>新增 <code>ASL/CodeDom/IndentStackFast.h</code>（缩进作用域栈），配套 <code>tests/Round943.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="多语言标识符转义">多语言标识符转义</h3>
+<p>新增 <code>ASL/CodeDom/EscapeIdentifierFast.h</code>（多语言标识符转义），配套 <code>tests/Round942.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="点分命名空间词法工具">点分命名空间词法工具</h3>
+<p>新增 <code>ASL/CodeDom/CodeNamespaceFast.h</code>（点分命名空间词法工具），配套 <code>tests/Round941.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="泛型类型名格式与元数解析">泛型类型名格式与元数解析</h3>
+<p>新增 <code>ASL/CodeDom/TypeRefFormatFast.h</code>（泛型类型名格式与元数解析），配套 <code>tests/Round940.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="生成代码空白行整理">生成代码空白行整理</h3>
+<p>新增 <code>ASL/CodeDom/BlankLineFast.h</code>（生成代码空白行整理），配套 <code>tests/Round939.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="定长缓冲代码输出器">定长缓冲代码输出器</h3>
+<p>新增 <code>ASL/CodeDom/EmitterBufferFast.h</code>（定长缓冲代码输出器），配套 <code>tests/Round938.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="动态标量三路比较">动态标量三路比较</h3>
+<p>新增 <code>ASL/Dynamic/VariantCompareFast.h</code>（动态标量三路比较），配套 <code>tests/Round937.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="动态标量哈希混合">动态标量哈希混合</h3>
+<p>新增 <code>ASL/Dynamic/VariantHashFast.h</code>（动态标量哈希混合），配套 <code>tests/Round936.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="有序键值表交并差归并">有序键值表交并差归并</h3>
+<p>新增 <code>ASL/Dynamic/VariantMergeFast.h</code>（有序键值表交并差归并），配套 <code>tests/Round935.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="动态数值饱和转换与溢出检查">动态数值饱和转换与溢出检查</h3>
+<p>新增 <code>ASL/Dynamic/NumericCoerceFast.h</code>（动态数值饱和转换与溢出检查），配套 <code>tests/Round934.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="动态对象键表快速路径">动态对象键表快速路径</h3>
+<p>新增 <code>ASL/Dynamic/VariantKeyFast.h</code>（动态对象键表快速路径），配套 <code>tests/Round933.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="指令起点偏移表">指令起点偏移表</h3>
+<p>新增 <code>ASL/Scripting/InstructionOffsetFast.h</code>（指令起点偏移表），配套 <code>tests/Round932.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="调试行号映射表">调试行号映射表</h3>
+<p>新增 <code>ASL/Scripting/DebugLineMapFast.h</code>（调试行号映射表），配套 <code>tests/Round931.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="事件循环就绪队列">事件循环就绪队列</h3>
+<p>新增 <code>ASL/Scripting/ReadyQueueFast.h</code>（事件循环就绪队列），配套 <code>tests/Round930.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="字节码栈深度静态校验">字节码栈深度静态校验</h3>
+<p>新增 <code>ASL/Scripting/BytecodeVerifyFast.h</code>（字节码栈深度静态校验），配套 <code>tests/Round929.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="脚本名称字符串驻留">脚本名称字符串驻留</h3>
+<p>新增 <code>ASL/Scripting/StringInternFast.h</code>（脚本名称字符串驻留），配套 <code>tests/Round928.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="虚拟机操作数字压缩与流">虚拟机操作数字压缩与流</h3>
+<p>新增 <code>ASL/Scripting/ScriptOperandFast.h</code>（虚拟机操作数字压缩与流），配套 <code>tests/Round927.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="前向跳转回填表快速路径">前向跳转回填表快速路径</h3>
+<p>新增 <code>ASL/Scripting/JumpPatchFast.h</code>（前向跳转回填表快速路径），配套 <code>tests/Round926.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="虚拟机寄存器槽与脏位图">虚拟机寄存器槽与脏位图</h3>
+<p>新增 <code>ASL/Scripting/RegisterSlotFast.h</code>（虚拟机寄存器槽与脏位图），配套 <code>tests/Round925.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="固定容量调用栈帧">固定容量调用栈帧</h3>
+<p>新增 <code>ASL/Scripting/StackFrameFast.h</code>（固定容量调用栈帧），配套 <code>tests/Round924.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="字节码宽度表遍历快速路径">字节码宽度表遍历快速路径</h3>
+<p>新增 <code>ASL/Scripting/BytecodeWalkFast.h</code>（字节码宽度表遍历快速路径），配套 <code>tests/Round923.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
 <h2 id="2026-12-19">2026-12-19</h2>
 <h3 id="ascii-大小写折叠查表">ASCII 大小写折叠查表</h3>
 <ul><li>新增 ASL/Text/CaseFoldFast.h：256 项小写/大写查表、原地转换、\n  不敏感比较与子串查找（Round810，37 checks）。</li></ul>

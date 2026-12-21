@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadyQueueFast::Pop（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ReadyQueueFast::Pop</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ReadyQueueFast.h</code> · 第 76 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>bool Pop(UInt32&amp; id) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>出队最早入队的任务 ID。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ReadyQueueFast</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>UInt32&amp;</code></td><td>成功时写入任务 ID。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：非空返回 true；空队列返回 false 且不改输出。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ReadyQueueFast.h&quot;
+
+ASL::UInt32 id{};
+using ExampleType = ASL::Scripting::ReadyQueueFast;
+ExampleType instance{};
+instance.Pop(id);</code></pre>
+<h2>预期结果</h2>
+<p>非空返回 true；空队列返回 false 且不改输出。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/method/ReadyQueueFast_ReadyQueueFast~29dd89e3ff.html">ReadyQueueFast::ReadyQueueFast</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Bind~05207c4021.html">ReadyQueueFast::Bind</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Clear~e54654ee7e.html">ReadyQueueFast::Clear</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Count~3a62651e97.html">ReadyQueueFast::Count</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Capacity~2f9c43328d.html">ReadyQueueFast::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_IsEmpty~6665f3aa1d.html">ReadyQueueFast::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_IsFull~56fa7f25f3.html">ReadyQueueFast::IsFull</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Push~de2da7064d.html">ReadyQueueFast::Push</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Pop~8d91352fcc.html">ReadyQueueFast::Pop</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Peek~0b0988097b.html">ReadyQueueFast::Peek</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Contains~53b255274d.html">ReadyQueueFast::Contains</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ReadyQueueFast_Remove~39bf7d560f.html">ReadyQueueFast::Remove</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

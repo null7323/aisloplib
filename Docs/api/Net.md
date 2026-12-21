@@ -4,16 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 93 |
-| 类型 / 别名 | 323 |
-| 方法 / 函数 | 1265 |
+| 头文件 | 97 |
+| 类型 / 别名 | 327 |
+| 方法 / 函数 | 1287 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2608 |
-| 已文档化 | 2608 |
+| 符号总数 | 2634 |
+| 已文档化 | 2634 |
 
 ## 头文件
 
+- `ASL/Net/Base64UrlFast.h`
+- `ASL/Net/ChunkedFrameFast.h`
 - `ASL/Net/CidrBlock.h`
 - `ASL/Net/CoapMessage.h`
 - `ASL/Net/CongestionControlAimd.h`
@@ -21,6 +23,7 @@
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
+- `ASL/Net/HeaderTableFast.h`
 - `ASL/Net/Http3Frame.h`
 - `ASL/Net/HttpHeaderScan.h`
 - `ASL/Net/HttpMiddleware.h`
@@ -58,6 +61,7 @@
 - `ASL/Net/SnmpMessage.h`
 - `ASL/Net/Socks5.h`
 - `ASL/Net/SseWriter.h`
+- `ASL/Net/StatusLineFast.h`
 - `ASL/Net/Stun.h`
 - `ASL/Net/Syslog.h`
 - `ASL/Net/TftpPacket.h`
@@ -108,6 +112,140 @@
 - `Extension/Net/Http/AuthenticationChallenges.h`
 - `Extension/Net/Http/LinkHeader.h`
 
+## ASL/Net/Base64UrlFast.h
+
+#### `Base64UrlFast`（类型）
+
+```cpp
+class Base64UrlFast final {
+```
+
+URL 安全无填充 Base64 编解码工具。
+
+#### `Base64UrlFast::Base64UrlFast`（方法）
+
+```cpp
+Base64UrlFast()
+```
+
+静态类，禁止实例化。
+
+#### `Base64UrlFast::EncodedLength`（方法）
+
+```cpp
+static SizeType EncodedLength(SizeType byteCount) noexcept
+```
+
+计算无填充编码后的字符数。
+
+- 参数 `byteCount`：原始字节数。
+- 返回：Base64Url 字符数；0 字节返回 0。
+#### `Base64UrlFast::DecodedLength`（方法）
+
+```cpp
+static SizeType DecodedLength(StringView text) noexcept
+```
+
+计算合法文本解码后的精确字节数。
+
+- 参数 `text`：Base64Url 文本。
+- 返回：字节数；长度模 4 为 1 或含非法字符返回 0。
+#### `Base64UrlFast::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt8* data, SizeType length, String& output)
+```
+
+编码字节串为 URL 安全无填充 Base64。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字符数；空指针返回 0。
+#### `Base64UrlFast::Decode`（方法）
+
+```cpp
+static SizeType Decode(StringView text, UInt8* output, SizeType capacity) noexcept
+```
+
+解码 URL 安全无填充 Base64。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字节缓冲。
+- 参数 `capacity`：输出容量。
+- 返回：写出字节数；非法字符、尾位非零或容量不足返回 0 且不写缓冲。
+## ASL/Net/ChunkedFrameFast.h
+
+#### `ChunkedFrameFast`（类型）
+
+```cpp
+class ChunkedFrameFast final {
+```
+
+HTTP chunked 单块帧编解码工具。
+
+#### `ChunkedFrameFast::ChunkedFrameFast`（方法）
+
+```cpp
+ChunkedFrameFast()
+```
+
+静态类，禁止实例化。
+
+#### `ChunkedFrameFast::HexSize`（方法）
+
+```cpp
+static bool HexSize(StringView line, SizeType& size) noexcept
+```
+
+解析分块长度行（可含 ';' 扩展参数）。
+
+- 参数 `line`：长度行（不含 CRLF）。
+- 参数 `size`：成功时写入块字节数。
+- 返回：合法十六进制且无溢出返回 true。
+#### `ChunkedFrameFast::EncodeChunk`（方法）
+
+```cpp
+static SizeType EncodeChunk(StringView data, String& output)
+```
+
+把一段数据编码为完整分块帧。
+
+- 参数 `data`：块数据。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
+#### `ChunkedFrameFast::EncodeFinal`（方法）
+
+```cpp
+static SizeType EncodeFinal(String& output)
+```
+
+写出零长度终止块。
+
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：固定为 5（"0\r\n\r\n"）。
+#### `ChunkedFrameFast::DecodeChunk`（方法）
+
+```cpp
+static bool DecodeChunk(StringView input, SizeType& offset, String& output)
+```
+
+从 offset 解码一个非空分块帧。
+
+- 参数 `input`：字节流。
+- 参数 `offset`：读写偏移，成功时推进到下一帧起点。
+- 参数 `output`：成功时追加解码数据；失败保持不变。
+- 返回：成功返回 true；长度行、数据或尾随 CRLF 非法返回 false。
+#### `ChunkedFrameFast::IsFinal`（方法）
+
+```cpp
+static bool IsFinal(StringView input) noexcept
+```
+
+判断输入是否以零长度终止块开头。
+
+- 参数 `input`：字节流。
+- 返回：以 "0\r\n" 开头返回 true。
 ## ASL/Net/CoapMessage.h
 
 #### `CoapType`（类型）
@@ -1026,6 +1164,98 @@ void Clear() noexcept
 
 清空全部条目（含未过期条目）
 
+## ASL/Net/HeaderTableFast.h
+
+#### `HeaderTableFast`（类型）
+
+```cpp
+class HeaderTableFast final {
+```
+
+大小写不敏感 HTTP 头名表操作工具。
+
+#### `HeaderTableFast::HeaderTableFast`（方法）
+
+```cpp
+HeaderTableFast()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderTableFast::LowerAscii`（方法）
+
+```cpp
+static char LowerAscii(char ch) noexcept
+```
+
+把 ASCII 大写字母折叠为小写。
+
+- 参数 `ch`：输入字符。
+- 返回：小写字符；非 ASCII 大写原样返回。
+#### `HeaderTableFast::Hash`（方法）
+
+```cpp
+static UInt32 Hash(StringView name) noexcept
+```
+
+计算头名的大小写不敏感哈希。
+
+- 参数 `name`：头名。
+- 返回：32 位哈希。
+#### `HeaderTableFast::EqualsIgnoreCase`（方法）
+
+```cpp
+static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
+```
+
+判断两个头名是否忽略 ASCII 大小写相等。
+
+- 参数 `left`：左头名。
+- 参数 `right`：右头名。
+- 返回：相等返回 true。
+#### `HeaderTableFast::Find`（方法）
+
+```cpp
+static SizeType Find(const StringView* names, const UInt32* hashes, SizeType count, StringView name) noexcept
+```
+
+按大小写不敏感方式查找头名下标。
+
+- 参数 `names`：头名数组。
+- 参数 `hashes`：对应哈希数组。
+- 参数 `count`：表项数。
+- 参数 `name`：待查找头名。
+- 返回：找到返回下标；未找到返回 count。
+#### `HeaderTableFast::Upsert`（方法）
+
+```cpp
+static SizeType Upsert(StringView* names, UInt32* hashes, UInt64* values, SizeType& count, SizeType capacity, StringView name, UInt64 value)
+```
+
+按大小写不敏感方式设置或追加头。
+
+- 参数 `names`：头名数组。
+- 参数 `hashes`：哈希数组。
+- 参数 `values`：值数组。
+- 参数 `count`：当前项数，追加成功时加 1。
+- 参数 `capacity`：数组容量。
+- 参数 `name`：头名。
+- 参数 `value`：头值。
+- 返回：写入下标；表满或空指针返回当前 count 且不修改。
+#### `HeaderTableFast::RemoveAt`（方法）
+
+```cpp
+static bool RemoveAt(StringView* names, UInt32* hashes, UInt64* values, SizeType& count, SizeType index) noexcept
+```
+
+按下标删除头并前移后续元素。
+
+- 参数 `names`：头名数组。
+- 参数 `hashes`：哈希数组。
+- 参数 `values`：值数组。
+- 参数 `count`：当前项数，成功时减 1。
+- 参数 `index`：目标下标。
+- 返回：下标合法返回 true。
 ## ASL/Net/Http3Frame.h
 
 #### `Http3FrameType`（类型）
@@ -7274,6 +7504,60 @@ static bool ContainsNewline(StringView value)
 
 - 参数 `value`：文本。
 - 返回：含换行返回 true。
+## ASL/Net/StatusLineFast.h
+
+#### `StatusLineFast`（类型）
+
+```cpp
+class StatusLineFast final {
+```
+
+HTTP 状态行解析与生成工具。
+
+#### `StatusLineFast::StatusLineFast`（方法）
+
+```cpp
+StatusLineFast()
+```
+
+静态类，禁止实例化。
+
+#### `StatusLineFast::IsHttpVersion`（方法）
+
+```cpp
+static bool IsHttpVersion(StringView version) noexcept
+```
+
+判断文本是否符合 HTTP/主.次 版本格式。
+
+- 参数 `version`：版本视图。
+- 返回：符合返回 true。
+#### `StatusLineFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, StringView& version, UInt16& status, StringView& reason) noexcept
+```
+
+解析 HTTP 状态行。
+
+- 参数 `line`：状态行文本（不含末尾 CRLF）。
+- 参数 `version`：成功时写入版本视图。
+- 参数 `status`：成功时写入三位状态码。
+- 参数 `reason`：成功时写入原因短语视图，可为空。
+- 返回：格式合法返回 true；否则返回 false 且不改输出。
+#### `StatusLineFast::Build`（方法）
+
+```cpp
+static SizeType Build(StringView version, UInt16 status, StringView reason, String& output)
+```
+
+生成 HTTP 状态行。
+
+- 参数 `version`：版本文本，如 "HTTP/1.1"。
+- 参数 `status`：三位状态码。
+- 参数 `reason`：原因短语，可为空。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：输出字节数。
 ## ASL/Net/Stun.h
 
 #### `StunClass`（类型）

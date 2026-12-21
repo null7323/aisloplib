@@ -362,6 +362,158 @@
 ### ASCII 空白裁剪查表
 - 新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits<char>::IsWhiteSpace 语义严格对齐（Round811，570 checks）。
 
+## 2026-12-21
+
+### 分层配置有序合并
+新增 `ASL/Configuration/SettingMergeFast.h`（分层配置有序合并），配套 `tests/Round972.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### ANSI 转义序列剥离
+新增 `ASL/Text/AnsiStripFast.h`（ANSI 转义序列剥离），配套 `tests/Round971.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 滑动窗口吞吐统计
+新增 `ASL/Diagnostics/ThroughputStatsFast.h`（滑动窗口吞吐统计），配套 `tests/Round970.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 长度前缀二进制记录
+新增 `ASL/Serialization/BinaryRecordFast.h`（长度前缀二进制记录），配套 `tests/Round969.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 规范 Huffman 码表构建
+新增 `ASL/Compression/HuffmanTableFast.h`（规范 Huffman 码表构建），配套 `tests/Round968.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 行级 LCS 差异快速路径
+新增 `ASL/Text/LineDiffFast.h`（行级 LCS 差异快速路径），配套 `tests/Round967.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定时器截止时刻小顶堆
+新增 `ASL/Collections/DeadlineQueueFast.h`（定时器截止时刻小顶堆），配套 `tests/Round966.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 整数键 LRU 索引
+新增 `ASL/Collections/LruIndexFast.h`（整数键 LRU 索引），配套 `tests/Round965.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 子序列判定计数与 LIS
+新增 `ASL/Algorithms/SubsequenceFast.h`（子序列判定计数与 LIS），配套 `tests/Round964.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 两有序数组中位数与第 k 小
+新增 `ASL/Algorithms/MedianOfTwoSortedFast.h`（两有序数组中位数与第 k 小），配套 `tests/Round963.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 整数矩阵乘法基础运算
+新增 `ASL/Algorithms/MatrixMultiplyFast.h`（整数矩阵乘法基础运算），配套 `tests/Round962.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 原地堆排序快速路径
+新增 `ASL/Algorithms/HeapSortFast.h`（原地堆排序快速路径），配套 `tests/Round961.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 双调序列二分搜索
+新增 `ASL/Algorithms/BitonicSearchFast.h`（双调序列二分搜索），配套 `tests/Round960.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### k 路有序数组归并
+新增 `ASL/Algorithms/MergeKFast.h`（k 路有序数组归并），配套 `tests/Round959.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 二维整数凸包快速路径
+新增 `ASL/Algorithms/ConvexHullFast.h`（二维整数凸包快速路径），配套 `tests/Round958.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### URL 安全无填充 Base64
+新增 `ASL/Net/Base64UrlFast.h`（URL 安全无填充 Base64），配套 `tests/Round957.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### HTTP chunked 分块帧编解码
+新增 `ASL/Net/ChunkedFrameFast.h`（HTTP chunked 分块帧编解码），配套 `tests/Round956.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### HTTP 状态行解析与生成
+新增 `ASL/Net/StatusLineFast.h`（HTTP 状态行解析与生成），配套 `tests/Round955.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### HTTP 头名大小写不敏感表
+新增 `ASL/Net/HeaderTableFast.h`（HTTP 头名大小写不敏感表），配套 `tests/Round954.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 路径树词法层级与祖先关系
+新增 `ASL/IO/PathTreeFast.h`（路径树词法层级与祖先关系），配套 `tests/Round953.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字节量可读格式互转
+新增 `ASL/IO/ByteSizeFormatFast.h`（字节量可读格式互转），配套 `tests/Round952.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### SPSC 无锁环形队列
+新增 `ASL/Runtime/LockFreeRingFast.h`（SPSC 无锁环形队列），配套 `tests/Round951.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### GUID 文本解析与格式化
+新增 `ASL/Runtime/GuidTextFast.h`（GUID 文本解析与格式化），配套 `tests/Round950.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Snowflake 风格 ID 打包与拆解
+新增 `ASL/Runtime/IdDecodeFast.h`（Snowflake 风格 ID 打包与拆解），配套 `tests/Round949.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### #region/#endregion 指令扫描
+新增 `ASL/CodeDom/CodeRegionFast.h`（#region/#endregion 指令扫描），配套 `tests/Round948.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 增量生成文件指纹表
+新增 `ASL/CodeDom/GeneratedFileMapFast.h`（增量生成文件指纹表），配套 `tests/Round947.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 表达式括号平衡与深度
+新增 `ASL/CodeDom/ExpressionDepthFast.h`（表达式括号平衡与深度），配套 `tests/Round946.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 编译器诊断格式化与解析
+新增 `ASL/CodeDom/DiagnosticFormatFast.h`（编译器诊断格式化与解析），配套 `tests/Round945.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 代码片段精确预留拼接
+新增 `ASL/CodeDom/CodeBuilderFast.h`（代码片段精确预留拼接），配套 `tests/Round944.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 缩进作用域栈
+新增 `ASL/CodeDom/IndentStackFast.h`（缩进作用域栈），配套 `tests/Round943.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 多语言标识符转义
+新增 `ASL/CodeDom/EscapeIdentifierFast.h`（多语言标识符转义），配套 `tests/Round942.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 点分命名空间词法工具
+新增 `ASL/CodeDom/CodeNamespaceFast.h`（点分命名空间词法工具），配套 `tests/Round941.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 泛型类型名格式与元数解析
+新增 `ASL/CodeDom/TypeRefFormatFast.h`（泛型类型名格式与元数解析），配套 `tests/Round940.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 生成代码空白行整理
+新增 `ASL/CodeDom/BlankLineFast.h`（生成代码空白行整理），配套 `tests/Round939.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定长缓冲代码输出器
+新增 `ASL/CodeDom/EmitterBufferFast.h`（定长缓冲代码输出器），配套 `tests/Round938.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 动态标量三路比较
+新增 `ASL/Dynamic/VariantCompareFast.h`（动态标量三路比较），配套 `tests/Round937.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 动态标量哈希混合
+新增 `ASL/Dynamic/VariantHashFast.h`（动态标量哈希混合），配套 `tests/Round936.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 有序键值表交并差归并
+新增 `ASL/Dynamic/VariantMergeFast.h`（有序键值表交并差归并），配套 `tests/Round935.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 动态数值饱和转换与溢出检查
+新增 `ASL/Dynamic/NumericCoerceFast.h`（动态数值饱和转换与溢出检查），配套 `tests/Round934.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 动态对象键表快速路径
+新增 `ASL/Dynamic/VariantKeyFast.h`（动态对象键表快速路径），配套 `tests/Round933.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 指令起点偏移表
+新增 `ASL/Scripting/InstructionOffsetFast.h`（指令起点偏移表），配套 `tests/Round932.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 调试行号映射表
+新增 `ASL/Scripting/DebugLineMapFast.h`（调试行号映射表），配套 `tests/Round931.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 事件循环就绪队列
+新增 `ASL/Scripting/ReadyQueueFast.h`（事件循环就绪队列），配套 `tests/Round930.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字节码栈深度静态校验
+新增 `ASL/Scripting/BytecodeVerifyFast.h`（字节码栈深度静态校验），配套 `tests/Round929.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 脚本名称字符串驻留
+新增 `ASL/Scripting/StringInternFast.h`（脚本名称字符串驻留），配套 `tests/Round928.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 虚拟机操作数字压缩与流
+新增 `ASL/Scripting/ScriptOperandFast.h`（虚拟机操作数字压缩与流），配套 `tests/Round927.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 前向跳转回填表快速路径
+新增 `ASL/Scripting/JumpPatchFast.h`（前向跳转回填表快速路径），配套 `tests/Round926.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 虚拟机寄存器槽与脏位图
+新增 `ASL/Scripting/RegisterSlotFast.h`（虚拟机寄存器槽与脏位图），配套 `tests/Round925.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 固定容量调用栈帧
+新增 `ASL/Scripting/StackFrameFast.h`（固定容量调用栈帧），配套 `tests/Round924.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字节码宽度表遍历快速路径
+新增 `ASL/Scripting/BytecodeWalkFast.h`（字节码宽度表遍历快速路径），配套 `tests/Round923.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
 ## 2026-12-19
 
 ### ASCII 大小写折叠查表

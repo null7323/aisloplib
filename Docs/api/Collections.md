@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 123 |
-| 类型 / 别名 | 349 |
-| 方法 / 函数 | 2315 |
+| 头文件 | 125 |
+| 类型 / 别名 | 351 |
+| 方法 / 函数 | 2338 |
 | 字段 | 73 |
 | 枚举值 | 5 |
-| 符号总数 | 2742 |
-| 已文档化 | 2742 |
+| 符号总数 | 2767 |
+| 已文档化 | 2767 |
 
 ## 头文件
 
@@ -43,6 +43,7 @@
 - `ASL/Collections/CuckooFilter.h`
 - `ASL/Collections/CuckooFilterLite.h`
 - `ASL/Collections/DaryHeap.h`
+- `ASL/Collections/DeadlineQueueFast.h`
 - `ASL/Collections/Deque.h`
 - `ASL/Collections/Dictionary.h`
 - `ASL/Collections/DisjointSet.h`
@@ -71,6 +72,7 @@
 - `ASL/Collections/LinkedList.h`
 - `ASL/Collections/List.h`
 - `ASL/Collections/LruCacheTtl.h`
+- `ASL/Collections/LruIndexFast.h`
 - `ASL/Collections/LsmMemTable.h`
 - `ASL/Collections/MedianTrackerFast.h`
 - `ASL/Collections/MinMaxHeap.h`
@@ -4920,6 +4922,123 @@ bool IsEmpty() const noexcept
 是否为空。
 
 - 返回：空堆返回 true。
+## ASL/Collections/DeadlineQueueFast.h
+
+#### `DeadlineQueueFast`（类型）
+
+```cpp
+class DeadlineQueueFast final {
+```
+
+绑定外部数组的截止时刻小顶堆。
+
+#### `DeadlineQueueFast::DeadlineQueueFast`（方法）
+
+```cpp
+DeadlineQueueFast() noexcept
+```
+
+构造未绑定的空队列。
+
+#### `DeadlineQueueFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt64* deadlines, UInt32* ids, SizeType capacity) noexcept
+```
+
+绑定截止时刻与 ID 数组并清空。
+
+- 参数 `deadlines`：UInt64 截止时刻数组。
+- 参数 `ids`：UInt32 任务 ID 数组。
+- 参数 `capacity`：容量，两数组均须至少该长度。
+- 返回：参数合法返回 true。
+#### `DeadlineQueueFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空队列计数。
+
+#### `DeadlineQueueFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前元素数。
+
+- 返回：队列长度。
+#### `DeadlineQueueFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+队列容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `DeadlineQueueFast::IsEmpty`（方法）
+
+```cpp
+bool IsEmpty() const noexcept
+```
+
+是否为空。
+
+- 返回：计数为 0 返回 true。
+#### `DeadlineQueueFast::IsFull`（方法）
+
+```cpp
+bool IsFull() const noexcept
+```
+
+是否已满。
+
+- 返回：未绑定或计数等于容量返回 true。
+#### `DeadlineQueueFast::Push`（方法）
+
+```cpp
+bool Push(UInt64 deadline, UInt32 id) noexcept
+```
+
+入队一个定时任务。
+
+- 参数 `deadline`：截止时刻。
+- 参数 `id`：任务 ID。
+- 返回：未满返回 true。
+#### `DeadlineQueueFast::Peek`（方法）
+
+```cpp
+bool Peek(UInt64& deadline, UInt32& id) const noexcept
+```
+
+读取堆顶（最早截止）任务而不出队。
+
+- 参数 `deadline`：成功时写入截止时刻。
+- 参数 `id`：成功时写入任务 ID。
+- 返回：非空返回 true。
+#### `DeadlineQueueFast::Pop`（方法）
+
+```cpp
+bool Pop(UInt64& deadline, UInt32& id) noexcept
+```
+
+弹出最早截止任务。
+
+- 参数 `deadline`：成功时写入截止时刻。
+- 参数 `id`：成功时写入任务 ID。
+- 返回：非空返回 true；空队列输出不变。
+#### `DeadlineQueueFast::CountExpired`（方法）
+
+```cpp
+SizeType CountExpired(UInt64 now) const noexcept
+```
+
+统计截止时刻不晚于 now 的任务数。
+
+- 参数 `now`：当前时刻。
+- 返回：已到期数量。
 ## ASL/Collections/Deque.h
 
 #### `DequeGeometry`（类型）
@@ -13169,6 +13288,133 @@ inline void Swap(List<T, Allocator>& lhs, List<T, Allocator>& rhs) noexcept
 - 参数 `lhs`：第一个列表，交换后持有 rhs 原先的内容。
 - 参数 `rhs`：第二个列表，交换后持有 lhs 原先的内容。
 - 说明：noexcept，常数时间；等价于 lhs.Swap(rhs)。
+## ASL/Collections/LruIndexFast.h
+
+#### `LruIndexFast`（类型）
+
+```cpp
+class LruIndexFast final {
+```
+
+绑定外部数组的定长 UInt32 键 LRU 索引。
+
+#### `LruIndexFast::NoKey`（方法）
+
+```cpp
+static constexpr UInt32 NoKey() noexcept
+```
+
+无效键/无淘汰哨兵值。
+
+- 返回：0xFFFFFFFF。
+#### `LruIndexFast::LruIndexFast`（方法）
+
+```cpp
+LruIndexFast() noexcept
+```
+
+构造未绑定的空索引。
+
+#### `LruIndexFast::Bind`（方法）
+
+```cpp
+bool Bind(UInt32* keys, Int32* prev, Int32* next, SizeType capacity) noexcept
+```
+
+绑定键与链表数组并清空。
+
+- 参数 `keys`：UInt32 键数组。
+- 参数 `prev`：前驱下标数组。
+- 参数 `next`：后继下标数组。
+- 参数 `capacity`：最大缓存槽数。
+- 返回：参数合法返回 true。
+#### `LruIndexFast::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空索引并标记所有槽位空闲。
+
+#### `LruIndexFast::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+当前缓存条目数。
+
+- 返回：活动条目数。
+#### `LruIndexFast::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+缓存容量。
+
+- 返回：绑定容量；未绑定为 0。
+#### `LruIndexFast::Contains`（方法）
+
+```cpp
+bool Contains(UInt32 key) const noexcept
+```
+
+查询键是否存在且不改变顺序。
+
+- 参数 `key`：目标键。
+- 返回：存在返回 true。
+#### `LruIndexFast::Touch`（方法）
+
+```cpp
+bool Touch(UInt32 key) noexcept
+```
+
+命中键时将其提升到 MRU。
+
+- 参数 `key`：目标键。
+- 返回：存在并提升返回 true；未命中返回 false。
+#### `LruIndexFast::InsertOrTouch`（方法）
+
+```cpp
+Int32 InsertOrTouch(UInt32 key, UInt32& evicted) noexcept
+```
+
+插入或提升键，必要时淘汰 LRU 条目。
+
+- 参数 `key`：目标键。
+- 参数 `evicted`：成功时写入被淘汰键；无淘汰为 NoKey()。
+- 返回：写入或提升的槽位下标；未绑定返回 -1。
+#### `LruIndexFast::LeastRecentKey`（方法）
+
+```cpp
+bool LeastRecentKey(UInt32& key) const noexcept
+```
+
+读取最久未使用键。
+
+- 参数 `key`：成功时写入键。
+- 返回：非空返回 true。
+#### `LruIndexFast::MostRecentKey`（方法）
+
+```cpp
+bool MostRecentKey(UInt32& key) const noexcept
+```
+
+读取最近使用键。
+
+- 参数 `key`：成功时写入键。
+- 返回：非空返回 true。
+#### `LruIndexFast::Remove`（方法）
+
+```cpp
+bool Remove(UInt32 key) noexcept
+```
+
+按键删除条目。
+
+- 参数 `key`：目标键。
+- 返回：找到并删除返回 true。
 ## ASL/Collections/MedianTrackerFast.h
 
 #### `MedianTrackerFast`（类型）

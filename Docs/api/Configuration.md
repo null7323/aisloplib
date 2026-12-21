@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 9 |
-| 类型 / 别名 | 33 |
-| 方法 / 函数 | 178 |
+| 头文件 | 10 |
+| 类型 / 别名 | 34 |
+| 方法 / 函数 | 182 |
 | 字段 | 28 |
 | 枚举值 | 20 |
-| 符号总数 | 259 |
-| 已文档化 | 259 |
+| 符号总数 | 264 |
+| 已文档化 | 264 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Configuration/FeatureToggle.h`
 - `ASL/Configuration/IniScanFast.h`
 - `ASL/Configuration/PolicyEvaluator.h`
+- `ASL/Configuration/SettingMergeFast.h`
 - `Extension/Configuration/ConfigProfile.h`
 - `Extension/Configuration/EnvFile.h`
 - `Extension/Configuration/FeatureFlags.h`
@@ -1649,6 +1650,71 @@ void Clear() noexcept
 
 清空全部规则。
 
+## ASL/Configuration/SettingMergeFast.h
+
+#### `SettingMergeFast`（类型）
+
+```cpp
+class SettingMergeFast final {
+```
+
+有序配置键值表的查询与分层合并工具。
+
+#### `SettingMergeFast::SettingMergeFast`（方法）
+
+```cpp
+SettingMergeFast()
+```
+
+静态类，禁止实例化。
+
+#### `SettingMergeFast::Lookup`（方法）
+
+```cpp
+static bool Lookup(const StringView* keys, const UInt64* values, SizeType count, StringView key, UInt64& value) noexcept
+```
+
+在升序配置表中二分查找键。
+
+- 参数 `keys`：升序键数组。
+- 参数 `values`：值数组。
+- 参数 `count`：条目数。
+- 参数 `key`：目标键。
+- 参数 `value`：成功时写入值。
+- 返回：找到返回 true。
+#### `SettingMergeFast::Merge`（方法）
+
+```cpp
+static SizeType Merge( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
+```
+
+合并默认层与覆盖层（覆盖层优先）。
+
+- 参数 `baseKeys`：默认层升序键数组。
+- 参数 `baseValues`：默认层值数组。
+- 参数 `baseCount`：默认层条目数。
+- 参数 `overrideKeys`：覆盖层升序键数组。
+- 参数 `overrideValues`：覆盖层值数组。
+- 参数 `overrideCount`：覆盖层条目数。
+- 参数 `outKeys`：输出升序键数组。
+- 参数 `outValues`：输出值数组。
+- 参数 `capacity`：输出容量。
+- 返回：实际写出条目数；参数非法返回 0。
+#### `SettingMergeFast::CountOverrides`（方法）
+
+```cpp
+static SizeType CountOverrides( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount) noexcept
+```
+
+统计覆盖层带来的新增或值变更项数。
+
+- 参数 `baseKeys`：默认层升序键数组。
+- 参数 `baseValues`：默认层值数组。
+- 参数 `baseCount`：默认层条目数。
+- 参数 `overrideKeys`：覆盖层升序键数组。
+- 参数 `overrideValues`：覆盖层值数组。
+- 参数 `overrideCount`：覆盖层条目数。
+- 返回：新增或改写的配置项数。
 ## Extension/Configuration/ConfigProfile.h
 
 #### `ConfigLayer`（类型）

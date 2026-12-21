@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 37 |
-| 类型 / 别名 | 66 |
-| 方法 / 函数 | 308 |
+| 头文件 | 38 |
+| 类型 / 别名 | 67 |
+| 方法 / 函数 | 313 |
 | 字段 | 58 |
 | 枚举值 | 10 |
-| 符号总数 | 442 |
-| 已文档化 | 442 |
+| 符号总数 | 448 |
+| 已文档化 | 448 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/Compression/GolombRice.h`
 - `ASL/Compression/GolombRiceFast.h`
 - `ASL/Compression/HuffmanCoding.h`
+- `ASL/Compression/HuffmanTableFast.h`
 - `ASL/Compression/IntegerCodecs.h`
 - `ASL/Compression/Lz4Block.h`
 - `ASL/Compression/Lzf.h`
@@ -2378,6 +2379,71 @@ static UInt64 ExtraBitCount(const CodeLengthRun* runs, SizeType runCount) noexce
 - 参数 `runs`：游程序列。
 - 参数 `runCount`：单元个数。
 - 返回：位数之和。
+## ASL/Compression/HuffmanTableFast.h
+
+#### `HuffmanTableFast`（类型）
+
+```cpp
+class HuffmanTableFast final {
+```
+
+规范 Huffman 码表构建与位反转工具。
+
+#### `HuffmanTableFast::HuffmanTableFast`（方法）
+
+```cpp
+HuffmanTableFast()
+```
+
+静态类，禁止实例化。
+
+#### `HuffmanTableFast::CountNonZero`（方法）
+
+```cpp
+static SizeType CountNonZero(const UInt8* lengths, SizeType alphabet) noexcept
+```
+
+统计非零码长符号个数。
+
+- 参数 `lengths`：码长数组。
+- 参数 `alphabet`：符号数。
+- 返回：码长大于 0 的符号个数；空指针返回 0。
+#### `HuffmanTableFast::IsKraftValid`（方法）
+
+```cpp
+static bool IsKraftValid(const UInt8* lengths, SizeType alphabet) noexcept
+```
+
+校验 Kraft 不等式（最长码长 16 位）。
+
+- 参数 `lengths`：码长数组。
+- 参数 `alphabet`：符号数。
+- 返回：所有码长不超过 16 且 Kraft 和不超过 1 返回 true。
+#### `HuffmanTableFast::BuildCodes`（方法）
+
+```cpp
+static bool BuildCodes(const UInt8* lengths, SizeType alphabet, UInt16* codes, UInt32* sortedSymbols, UInt16* blCount) noexcept
+```
+
+由码长数组生成规范 Huffman 码字。
+
+- 参数 `lengths`：码长数组，0 表示未使用符号。
+- 参数 `alphabet`：符号数。
+- 参数 `codes`：输出码字数组，长度 alphabet。
+- 参数 `sortedSymbols`：按码长/符号排序的工作区，长度 alphabet。
+- 参数 `blCount`：长度 17 的码长计数数组。
+- 返回：Kraft 合法且参数有效返回 true；失败不改 codes。
+#### `HuffmanTableFast::BitReverse`（方法）
+
+```cpp
+static UInt16 BitReverse(UInt16 code, UInt32 bits) noexcept
+```
+
+反转码字的最低 bits 位。
+
+- 参数 `code`：原始码字。
+- 参数 `bits`：有效位数，范围 0..16。
+- 返回：反转后的码字。
 ## ASL/Compression/IntegerCodecs.h
 
 #### `BitWriter`（类型）

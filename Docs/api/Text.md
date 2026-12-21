@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 101 |
-| 类型 / 别名 | 204 |
-| 方法 / 函数 | 893 |
+| 头文件 | 103 |
+| 类型 / 别名 | 206 |
+| 方法 / 函数 | 901 |
 | 字段 | 208 |
 | 枚举值 | 123 |
-| 符号总数 | 1428 |
-| 已文档化 | 1428 |
+| 符号总数 | 1438 |
+| 已文档化 | 1438 |
 
 ## 头文件
 
 - `ASL/Text/AffixFast.h`
 - `ASL/Text/AhoCorasick.h`
+- `ASL/Text/AnsiStripFast.h`
 - `ASL/Text/AnsiText.h`
 - `ASL/Text/AsciiTransformFast.h`
 - `ASL/Text/Base32Encoding.h`
@@ -43,6 +44,7 @@
 - `ASL/Text/HtmlEntities.h`
 - `ASL/Text/JoinFast.h`
 - `ASL/Text/LexicalCast.h`
+- `ASL/Text/LineDiffFast.h`
 - `ASL/Text/LineEndingNormalizeFast.h`
 - `ASL/Text/LineIndex.h`
 - `ASL/Text/LineScanFast.h`
@@ -438,6 +440,55 @@ void Clear() noexcept
 清空全部关键词与内部自动机。
 
 - 说明：不抛异常；清空后可继续 AddKeyword 复用同一对象。
+## ASL/Text/AnsiStripFast.h
+
+#### `AnsiStripFast`（类型）
+
+```cpp
+class AnsiStripFast final {
+```
+
+ANSI 终端转义序列剥离与可见长度工具。
+
+#### `AnsiStripFast::AnsiStripFast`（方法）
+
+```cpp
+AnsiStripFast()
+```
+
+静态类，禁止实例化。
+
+#### `AnsiStripFast::Strip`（方法）
+
+```cpp
+static SizeType Strip(StringView text, String& output)
+```
+
+剥离 ANSI 转义序列。
+
+- 参数 `text`：含终端控制序列的文本。
+- 参数 `output`：输出字符串，先清空后写入。
+- 返回：可见字节数。
+#### `AnsiStripFast::HasAnsi`（方法）
+
+```cpp
+static bool HasAnsi(StringView text) noexcept
+```
+
+判断文本是否包含 ANSI 转义序列。
+
+- 参数 `text`：输入文本。
+- 返回：存在至少一个转义序列返回 true。
+#### `AnsiStripFast::VisibleLength`（方法）
+
+```cpp
+static SizeType VisibleLength(StringView text) noexcept
+```
+
+统计剥离转义序列后的可见字节数。
+
+- 参数 `text`：输入文本。
+- 返回：可见字节数。
 ## ASL/Text/AnsiText.h
 
 #### `AnsiText`（类型）
@@ -3615,6 +3666,68 @@ bool TryLexicalCast(StringView text, Target& result)
 - 参数 `result`：输出：转换结果。
 - 类型参数 `Target`：目标类型。
 - 返回：成功时返回 true。
+## ASL/Text/LineDiffFast.h
+
+#### `LineDiffFast`（类型）
+
+```cpp
+class LineDiffFast final {
+```
+
+按行 LCS 差异计算工具。
+
+#### `LineDiffFast::LineDiffFast`（方法）
+
+```cpp
+LineDiffFast()
+```
+
+静态类，禁止实例化。
+
+#### `LineDiffFast::RequiredCells`（方法）
+
+```cpp
+static SizeType RequiredCells(SizeType leftCount, SizeType rightCount) noexcept
+```
+
+计算 DP 表所需 UInt32 单元数。
+
+- 参数 `leftCount`：左行数。
+- 参数 `rightCount`：右行数。
+- 返回：(m+1)*(n+1)；溢出时返回 0。
+#### `LineDiffFast::LcsLength`（方法）
+
+```cpp
+static SizeType LcsLength(const StringView* left, SizeType leftCount, const StringView* right, SizeType rightCount, UInt32* dp, SizeType dpCapacity) noexcept
+```
+
+计算两组行的 LCS 长度。
+
+- 参数 `left`：左行数组。
+- 参数 `leftCount`：左行数。
+- 参数 `right`：右行数组。
+- 参数 `rightCount`：右行数。
+- 参数 `dp`：长度至少 RequiredCells 的 DP 数组。
+- 参数 `dpCapacity`：DP 数组容量。
+- 返回：公共行数；参数非法返回 0。
+#### `LineDiffFast::Diff`（方法）
+
+```cpp
+static bool Diff(const StringView* left, SizeType leftCount, const StringView* right, SizeType rightCount, UInt32* dp, SizeType dpCapacity, UInt8* ops, SizeType opCapacity, SizeType& opCount) noexcept
+```
+
+回溯生成行级操作序列。
+
+- 参数 `left`：左行数组。
+- 参数 `leftCount`：左行数。
+- 参数 `right`：右行数组。
+- 参数 `rightCount`：右行数。
+- 参数 `dp`：DP 数组。
+- 参数 `dpCapacity`：DP 容量。
+- 参数 `ops`：操作数组：1=相等，2=删除左行，3=插入右行。
+- 参数 `opCapacity`：至少 leftCount+rightCount。
+- 参数 `opCount`：成功时写入操作条数。
+- 返回：容量足够返回 true；否则返回 false 且不改输出。
 ## ASL/Text/LineEndingNormalizeFast.h
 
 #### `LineEndingNormalizeFast`（类型）
