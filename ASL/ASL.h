@@ -1988,3 +1988,183 @@
 
 // ---- 第 1077 批：CSV 分隔符检测 ----
 #include "Formats/CsvDelimiterDetect.h"
+
+// ---- 第 1078 批：ASCII 大小写折叠 ----
+#include "Text/AsciiCaseFold.h"
+
+// ---- 第 1079 批：多行文本块缩进 ----
+#include "Text/IndentBlock.h"
+
+// ---- 第 1080 批：字节偏移到行列定位 ----
+#include "Text/LineColumnMap.h"
+
+// ---- 第 1081 批：ASCII 标点剔除 ----
+#include "Text/PunctuationStrip.h"
+
+// ---- 第 1082 批：游程长度编码 ----
+#include "Text/RunLengthEncode.h"
+
+// ---- 第 1083 批：引号感知首次分割 ----
+#include "Text/QuoteAwareSplit.h"
+
+// ---- 第 1084 批：下划线命名转驼峰命名 ----
+#include "Text/SnakeToCamel.h"
+
+// ---- 第 1085 批：子序列匹配 ----
+#include "Text/SubsequenceMatch.h"
+
+// ---- 第 1086 批：区间右旋 ----
+#include "Algorithms/RotateRight.h"
+
+// ---- 第 1087 批：有序区间归并 ----
+#include "Algorithms/MergeSorted.h"
+
+// ---- 第 1088 批：第 K 小元素 ----
+#include "Algorithms/KthSmallest.h"
+
+// ---- 第 1089 批：最长连续等值段 ----
+#include "Algorithms/LongestRun.h"
+
+// ---- 第 1090 批：等势组合位掩码递增 ----
+#include "Algorithms/CombinationNext.h"
+
+// ---- 第 1091 批：前缀异或 ----
+#include "Algorithms/PrefixXor.h"
+
+// ---- 第 1092 批：回文子串计数 ----
+#include "Algorithms/PalindromeCount.h"
+
+// ---- 第 1093 批：位图空闲槽分配 ----
+#include "Collections/FreeSlotBitset.h"
+
+// ---- 第 1094 批：轮询游标 ----
+#include "Collections/RoundRobinSelector.h"
+
+// ---- 第 1095 批：滑动窗口最小值 ----
+#include "Collections/SlidingWindowMin.h"
+
+// ---- 第 1096 批：相邻区间归并 ----
+#include "Collections/MergeAdjacentRanges.h"
+
+// ---- 第 1097 批：优先级桶计数队列 ----
+#include "Collections/PriorityBucketQueue.h"
+
+// ---- 第 1098 批：二维下标扁平化 ----
+#include "Collections/FlattenIndex.h"
+
+// ---- 第 1099 批：Content-Type 头解析 ----
+#include "Net/ContentTypeParse.h"
+
+// ---- 第 1100 批：URL 默认端口归一化 ----
+#include "Net/UrlPortNormalize.h"
+
+// ---- 第 1101 批：IPv4 CIDR 匹配 ----
+#include "Net/Ipv4CidrMatch.h"
+
+// ---- 第 1102 批：HTTP 请求行解析 ----
+#include "Net/HttpRequestLine.h"
+
+// ---- 第 1103 批：Cookie 首对解析 ----
+#include "Net/CookieParse.h"
+
+// ---- 第 1104 批：HTTP 状态码类别 ----
+#include "Net/HttpStatusClass.h"
+
+// ---- 第 1105 批：ZigZag 有符号变长编码映射 ----
+#include "Serialization/ZigZagCodec.h"
+
+// ---- 第 1106 批：单行十六进制转储 ----
+#include "Serialization/HexDumpLine.h"
+
+// ---- 第 1107 批：单字节长度 TLV 编解码 ----
+#include "Serialization/TlvEncode.h"
+
+// ---- 第 1108 批：CSV 字段转义 ----
+#include "Serialization/CsvFieldEscape.h"
+
+// ---- 第 1109 批：无符号 LEB128 解码 ----
+#include "Serialization/VarintDecode.h"
+
+// ---- 第 1110 批：定界行指定列提取 ----
+#include "Data/ColumnFilter.h"
+
+// ---- 第 1111 批：等宽直方图分桶 ----
+#include "Data/HistogramBins.h"
+
+// ---- 第 1112 批：众数统计 ----
+#include "Data/MostFrequent.h"
+
+// ---- 第 1113 批：行掩码筛选 ----
+#include "Data/RowMaskApply.h"
+
+// ---- 第 1114 批：表格最大列数检测 ----
+#include "Data/TableColumnCount.h"
+
+// ---- 第 1115 批：路径层级深度 ----
+#include "IO/PathDepth.h"
+
+// ---- 第 1116 批：父路径提取 ----
+#include "IO/ParentSegment.h"
+
+// ---- 第 1117 批：换行风格归一化 ----
+#include "IO/LineEndingNormalize.h"
+
+// ---- 第 1118 批：文件名主干提取 ----
+#include "IO/FileNameStem.h"
+
+// ---- 第 1119 批：字节对齐向上取整 ----
+#include "IO/ByteSizeAlign.h"
+
+// ---- 第 1120 批：令牌桶限流 ----
+#include "Runtime/TokenBucket.h"
+
+// ---- 第 1121 批：单调序列 ID ----
+#include "Runtime/SequenceId.h"
+
+// ---- 第 1122 批：指数退避延时 ----
+#include "Runtime/BackoffDelay.h"
+
+// ---- 第 1123 批：十六进制时间戳格式化 ----
+#include "Runtime/HexTimestamp.h"
+
+// ---- 第 1124 批：周期日志采样 ----
+#include "Diagnostics/LogSampler.h"
+
+// ---- 第 1125 批：无符号样本概要统计 ----
+#include "Diagnostics/MetricSummary.h"
+
+// ---- 第 1126 批：链路追踪 ID 格式化 ----
+#include "Diagnostics/TraceIdFormat.h"
+
+// ---- 第 1127 批：日志级别阈值判定 ----
+#include "Diagnostics/SeverityThreshold.h"
+
+// ---- 第 1128 批：FNV-1a 32 位哈希 ----
+#include "Cryptography/Fnv1a32.h"
+
+// ---- 第 1129 批：CRC-8/SMBus 校验 ----
+#include "Cryptography/Crc8.h"
+
+// ---- 第 1130 批：32 位字异或折叠校验 ----
+#include "Cryptography/XorFold32.h"
+
+// ---- 第 1131 批：循环密钥异或掩码 ----
+#include "Cryptography/XorMaskApply.h"
+
+// ---- 第 1132 批：using 指令排序 ----
+#include "CodeDom/UsingDirectiveSort.h"
+
+// ---- 第 1133 批：命名空间大括号深度 ----
+#include "CodeDom/NamespaceDepth.h"
+
+// ---- 第 1134 批：C# 逐字字符串转义 ----
+#include "CodeDom/VerbatimStringEscape.h"
+
+// ---- 第 1135 批：INI 节头解析 ----
+#include "Formats/IniSectionParse.h"
+
+// ---- 第 1136 批：键值对行解析 ----
+#include "Formats/KeyEqualsValue.h"
+
+// ---- 第 1137 批：脚本常量池去重注册 ----
+#include "Scripting/ScriptConstantPool.h"

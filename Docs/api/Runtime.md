@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 99 |
-| 方法 / 函数 | 667 |
+| 头文件 | 32 |
+| 类型 / 别名 | 103 |
+| 方法 / 函数 | 675 |
 | 字段 | 16 |
 | 枚举值 | 52 |
-| 符号总数 | 834 |
-| 已文档化 | 834 |
+| 符号总数 | 846 |
+| 已文档化 | 846 |
 
 ## 头文件
 
 - `ASL/Runtime/AtomicSnowflakeId.h`
 - `ASL/Runtime/Backoff.h`
+- `ASL/Runtime/BackoffDelay.h`
 - `ASL/Runtime/ByteOrderText.h`
 - `ASL/Runtime/CompilerServices.h`
 - `ASL/Runtime/Console.h`
@@ -24,6 +25,7 @@
 - `ASL/Runtime/Exceptions.h`
 - `ASL/Runtime/GarbageCollector.h`
 - `ASL/Runtime/Guid.h`
+- `ASL/Runtime/HexTimestamp.h`
 - `ASL/Runtime/InteropServices.h`
 - `ASL/Runtime/Lazy.h`
 - `ASL/Runtime/Math.h`
@@ -34,11 +36,13 @@
 - `ASL/Runtime/Random.h`
 - `ASL/Runtime/Runtime.h`
 - `ASL/Runtime/RuntimeInformation.h`
+- `ASL/Runtime/SequenceId.h`
 - `ASL/Runtime/Simd.h`
 - `ASL/Runtime/SnowflakeId.h`
 - `ASL/Runtime/StringHashCombine.h`
 - `ASL/Runtime/TimeSpanText.h`
 - `ASL/Runtime/TimeZoneInfo.h`
+- `ASL/Runtime/TokenBucket.h`
 - `ASL/Runtime/WeakReference.h`
 - `ASL/Runtime/Loader/AssemblyLoadContext.h`
 - `ASL/Runtime/Serialization/Serialization.h`
@@ -212,6 +216,36 @@ static UInt64 Delay(SizeType attempt, UInt64 baseMs, UInt64 maxMs) noexcept
 - 参数 `baseMs`：首次基础延迟。
 - 参数 `maxMs`：延迟上限。
 - 返回：延迟毫秒数。
+## ASL/Runtime/BackoffDelay.h
+
+#### `BackoffDelay`（类型）
+
+```cpp
+class BackoffDelay final {
+```
+
+指数退避延时工具。
+
+#### `BackoffDelay::BackoffDelay`（方法）
+
+```cpp
+BackoffDelay()
+```
+
+静态类，禁止实例化。
+
+#### `BackoffDelay::Compute`（方法）
+
+```cpp
+static UInt32 Compute(UInt32 attempt, UInt32 baseMillis, UInt32 maxMillis)
+```
+
+按重试次数计算有上限的指数退避毫秒数。
+
+- 参数 `attempt`：重试次数（从 0 开始）。
+- 参数 `baseMillis`：基础延时毫秒数。
+- 参数 `maxMillis`：最大延时毫秒数。
+- 返回：退避延时毫秒数；baseMillis 为 0 时返回 0。
 ## ASL/Runtime/ByteOrderText.h
 
 #### `ByteOrderText`（类型）
@@ -3618,6 +3652,35 @@ SizeType operator()(const Runtime::Guid& value) const noexcept
 提供 `operator` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Runtime/HexTimestamp.h
+
+#### `HexTimestamp`（类型）
+
+```cpp
+class HexTimestamp final {
+```
+
+十六进制时间戳格式化工具。
+
+#### `HexTimestamp::HexTimestamp`（方法）
+
+```cpp
+HexTimestamp()
+```
+
+静态类，禁止实例化。
+
+#### `HexTimestamp::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 epochSeconds, String& output)
+```
+
+将 64 位纪元秒数格式化为 16 位定宽小写十六进制。
+
+- 参数 `epochSeconds`：纪元秒数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数，固定为 16。
 ## ASL/Runtime/InteropServices.h
 
 #### `NativeMemory`（类型）
@@ -5597,6 +5660,35 @@ using Runtime::RuntimeInformation
 
 别名 `Runtime::RuntimeInformation`：等价于声明中的目标类型。
 
+## ASL/Runtime/SequenceId.h
+
+#### `SequenceId`（类型）
+
+```cpp
+class SequenceId final {
+```
+
+单调序列 ID工具。
+
+#### `SequenceId::SequenceId`（方法）
+
+```cpp
+SequenceId()
+```
+
+静态类，禁止实例化。
+
+#### `SequenceId::Next`（方法）
+
+```cpp
+static UInt64 Next(UInt64& state, UInt64 step = 1)
+```
+
+从状态字分配下一个单调递增序号。
+
+- 参数 `state`：当前序号引用，更新为分配后的值。
+- 参数 `step`：步长，为 0 时按 1 处理。
+- 返回：新分配的序号。
 ## ASL/Runtime/Simd.h
 
 #### `SimdLevel`（类型）
@@ -6886,6 +6978,39 @@ String ToString() const
 返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。
 
 - 返回：返回格式化后的文本；失败或对象为空时返回空串。
+## ASL/Runtime/TokenBucket.h
+
+#### `TokenBucket`（类型）
+
+```cpp
+class TokenBucket final {
+```
+
+令牌桶限流工具。
+
+#### `TokenBucket::TokenBucket`（方法）
+
+```cpp
+TokenBucket()
+```
+
+静态类，禁止实例化。
+
+#### `TokenBucket::Consume`（方法）
+
+```cpp
+static bool Consume(UInt32& tokens, UInt32 capacity, UInt32 refillPerTick, UInt32& lastTick, UInt32 now, UInt32 request)
+```
+
+按时间步补充令牌并尝试扣减请求数量。
+
+- 参数 `tokens`：当前令牌数引用。
+- 参数 `capacity`：桶容量。
+- 参数 `refillPerTick`：每个时间步补充量。
+- 参数 `lastTick`：上次刷新时刻引用。
+- 参数 `now`：当前时刻。
+- 参数 `request`：本次请求令牌数。
+- 返回：令牌足够并成功扣减返回 true。
 ## ASL/Runtime/WeakReference.h
 
 #### `WeakReference`（类型）

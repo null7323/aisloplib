@@ -364,6 +364,23 @@
 
 ## 2026-12-21
 
+### 第 1078-1137 批：六十批已有模块扩充与文档同步
+新增 60 个独立工具头与配套测试（第 1078-1137 批），覆盖：
+- `Algorithms`：`RotateRight`（区间右旋）、`MergeSorted`（有序区间归并）、`KthSmallest`（第 K 小元素）、`LongestRun`（最长连续等值段）、`CombinationNext`（等势组合位掩码递增）、`PrefixXor`（前缀异或）、`PalindromeCount`（回文子串计数）
+- `CodeDom`：`UsingDirectiveSort`（using 指令排序）、`NamespaceDepth`（命名空间大括号深度）、`VerbatimStringEscape`（C# 逐字字符串转义）
+- `Collections`：`FreeSlotBitset`（位图空闲槽分配）、`RoundRobinSelector`（轮询游标）、`SlidingWindowMin`（滑动窗口最小值）、`MergeAdjacentRanges`（相邻区间归并）、`PriorityBucketQueue`（优先级桶计数队列）、`FlattenIndex`（二维下标扁平化）
+- `Cryptography`：`Fnv1a32`（FNV-1a 32 位哈希）、`Crc8`（CRC-8/SMBus 校验）、`XorFold32`（32 位字异或折叠校验）、`XorMaskApply`（循环密钥异或掩码）
+- `Data`：`ColumnFilter`（定界行指定列提取）、`HistogramBins`（等宽直方图分桶）、`MostFrequent`（众数统计）、`RowMaskApply`（行掩码筛选）、`TableColumnCount`（表格最大列数检测）
+- `Diagnostics`：`LogSampler`（周期日志采样）、`MetricSummary`（无符号样本概要统计）、`TraceIdFormat`（链路追踪 ID 格式化）、`SeverityThreshold`（日志级别阈值判定）
+- `Formats`：`IniSectionParse`（INI 节头解析）、`KeyEqualsValue`（键值对行解析）
+- `IO`：`PathDepth`（路径层级深度）、`ParentSegment`（父路径提取）、`LineEndingNormalize`（换行风格归一化）、`FileNameStem`（文件名主干提取）、`ByteSizeAlign`（字节对齐向上取整）
+- `Net`：`ContentTypeParse`（Content-Type 头解析）、`UrlPortNormalize`（URL 默认端口归一化）、`Ipv4CidrMatch`（IPv4 CIDR 匹配）、`HttpRequestLine`（HTTP 请求行解析）、`CookieParse`（Cookie 首对解析）、`HttpStatusClass`（HTTP 状态码类别）
+- `Runtime`：`TokenBucket`（令牌桶限流）、`SequenceId`（单调序列 ID）、`BackoffDelay`（指数退避延时）、`HexTimestamp`（十六进制时间戳格式化）
+- `Scripting`：`ScriptConstantPool`（脚本常量池去重注册）
+- `Serialization`：`ZigZagCodec`（ZigZag 有符号变长编码映射）、`HexDumpLine`（单行十六进制转储）、`TlvEncode`（单字节长度 TLV 编解码）、`CsvFieldEscape`（CSV 字段转义）、`VarintDecode`（无符号 LEB128 解码）
+- `Text`：`AsciiCaseFold`（ASCII 大小写折叠）、`IndentBlock`（多行文本块缩进）、`LineColumnMap`（字节偏移到行列定位）、`PunctuationStrip`（ASCII 标点剔除）、`RunLengthEncode`（游程长度编码）、`QuoteAwareSplit`（引号感知首次分割）、`SnakeToCamel`（下划线命名转驼峰命名）、`SubsequenceMatch`（子序列匹配）
+同步接入 `ASL/ASL.h`、`build.sh`、`Docs/Modules.md` 与逐符号网页。
+
 ### MITNC-1.0 许可定稿与第 1038–1077 批四十批扩充
 - 将 `LICENSE` 更新为官方 **MIT + NO CLAUDE License (MITNC-1.0, SPDX: LicenseRef-MITNC-1.0)**：保留 MIT 使用/修改/分发/商用许可，排除 Anthropic 及其关联方、员工、Claude/Claude Code/ClaudeBot 等产品与自动化系统；独立第三方（含联网检索等其他非排除用途）不受限制。
 - 新增第 1038–1077 批共 40 个头文件与测试，覆盖 Text、Algorithms、Net、Serialization、Data、Collections、IO、Runtime、Diagnostics、Cryptography、CodeDom、Scripting、Formats 十三个模块。

@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--diagnostics">ASL API 参考 · Diagnostics</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>24</td></tr>
-<tr><td>类型 / 别名</td><td>116</td></tr>
-<tr><td>方法 / 函数</td><td>551</td></tr>
+<tr><td>头文件</td><td>28</td></tr>
+<tr><td>类型 / 别名</td><td>120</td></tr>
+<tr><td>方法 / 函数</td><td>559</td></tr>
 <tr><td>字段</td><td>134</td></tr>
 <tr><td>枚举值</td><td>72</td></tr>
-<tr><td>符号总数</td><td>873</td></tr>
-<tr><td>已文档化</td><td>873</td></tr>
+<tr><td>符号总数</td><td>885</td></tr>
+<tr><td>已文档化</td><td>885</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
+<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogSampler.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/MetricSummary.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/SeverityThreshold.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/TraceIdFormat.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
 <h2 id="asl-diagnostics-activityh">ASL/Diagnostics/Activity.h</h2>
 <h4 id="activityidgenerator类型"><code>ActivityIdGenerator</code>（类型）</h4>
 <pre><code class="language-cpp">class ActivityIdGenerator {</code></pre>
@@ -1056,6 +1056,17 @@
 <pre><code class="language-cpp">static String Dump(const Collections::List&lt;Byte&gt;&amp; data, UInt32 baseAddress = 0, SizeType bytesPerLine = DefaultBytesPerLine)</code></pre>
 <p>生成 hexdump 文本（列表重载）。</p>
 <ul><li>参数 <code>data</code>：数据列表。</li><li>参数 <code>baseAddress</code>：偏移基数。</li><li>参数 <code>bytesPerLine</code>：每行字节数。</li><li>返回：多行文本。</li></ul>
+<h2 id="asl-diagnostics-logsamplerh">ASL/Diagnostics/LogSampler.h</h2>
+<h4 id="logsampler类型"><code>LogSampler</code>（类型）</h4>
+<pre><code class="language-cpp">class LogSampler final {</code></pre>
+<p>周期日志采样工具。</p>
+<h4 id="logsamplerlogsampler方法"><code>LogSampler::LogSampler</code>（方法）</h4>
+<pre><code class="language-cpp">LogSampler()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="logsamplershouldlog方法"><code>LogSampler::ShouldLog</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ShouldLog(SizeType&amp; counter, SizeType everyN)</code></pre>
+<p>按调用计数每间隔 N 次放行一次日志。</p>
+<ul><li>参数 <code>counter</code>：调用计数引用，每次调用递增。</li><li>参数 <code>everyN</code>：采样间隔，需大于 0。</li><li>返回：本次应当记录日志返回 true。</li></ul>
 <h2 id="asl-diagnostics-logseverityh">ASL/Diagnostics/LogSeverity.h</h2>
 <h4 id="logseveritylevel类型"><code>LogSeverityLevel</code>（类型）</h4>
 <pre><code class="language-cpp">enum class LogSeverityLevel : UInt8 {</code></pre>
@@ -1100,6 +1111,17 @@
 <pre><code class="language-cpp">static bool FromInt(Int32 value, LogSeverityLevel&amp; level) noexcept</code></pre>
 <p>由整数构造级别。</p>
 <ul><li>参数 <code>value</code>：整数 0..5。</li><li>参数 <code>level</code>：输出级别。</li><li>返回：范围合法返回 true。</li></ul>
+<h2 id="asl-diagnostics-metricsummaryh">ASL/Diagnostics/MetricSummary.h</h2>
+<h4 id="metricsummary类型"><code>MetricSummary</code>（类型）</h4>
+<pre><code class="language-cpp">class MetricSummary final {</code></pre>
+<p>无符号样本概要统计工具。</p>
+<h4 id="metricsummarymetricsummary方法"><code>MetricSummary::MetricSummary</code>（方法）</h4>
+<pre><code class="language-cpp">MetricSummary()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="metricsummarycompute方法"><code>MetricSummary::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compute(const UInt64* samples, SizeType count, UInt64&amp; minVal, UInt64&amp; maxVal, UInt64&amp; sum)</code></pre>
+<p>计算无符号 64 位样本的最小值、最大值与总和。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>minVal</code>：输出最小值。</li><li>参数 <code>maxVal</code>：输出最大值。</li><li>参数 <code>sum</code>：输出总和。</li><li>返回：样本非空返回 true。</li></ul>
 <h2 id="asl-diagnostics-metricsh">ASL/Diagnostics/Metrics.h</h2>
 <h4 id="metrictag类型"><code>MetricTag</code>（类型）</h4>
 <pre><code class="language-cpp">struct MetricTag {</code></pre>
@@ -1880,6 +1902,17 @@
 <pre><code class="language-cpp">String Render() const</code></pre>
 <p>渲染当前快照（不清除累积值）。</p>
 <ul><li>返回：Prometheus 文本。</li></ul>
+<h2 id="asl-diagnostics-severitythresholdh">ASL/Diagnostics/SeverityThreshold.h</h2>
+<h4 id="severitythreshold类型"><code>SeverityThreshold</code>（类型）</h4>
+<pre><code class="language-cpp">class SeverityThreshold final {</code></pre>
+<p>日志级别阈值判定工具。</p>
+<h4 id="severitythresholdseveritythreshold方法"><code>SeverityThreshold::SeverityThreshold</code>（方法）</h4>
+<pre><code class="language-cpp">SeverityThreshold()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="severitythresholdallows方法"><code>SeverityThreshold::Allows</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Allows(UInt8 severity, UInt8 threshold)</code></pre>
+<p>判断给定严重级别是否达到输出阈值（数值越小越严重）。</p>
+<ul><li>参数 <code>severity</code>：日志严重级别。</li><li>参数 <code>threshold</code>：允许输出的最低严重数值。</li><li>返回：severity 小于等于 threshold 返回 true。</li></ul>
 <h2 id="asl-diagnostics-stacktraceh">ASL/Diagnostics/StackTrace.h</h2>
 <h4 id="stackframe类型"><code>StackFrame</code>（类型）</h4>
 <pre><code class="language-cpp">class StackFrame {</code></pre>
@@ -2403,6 +2436,17 @@
 <pre><code class="language-cpp">static void Flush()</code></pre>
 <p>提供 <code>Flush</code> 相关的功能；具体语义见实现。</p>
 <ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-diagnostics-traceidformath">ASL/Diagnostics/TraceIdFormat.h</h2>
+<h4 id="traceidformat类型"><code>TraceIdFormat</code>（类型）</h4>
+<pre><code class="language-cpp">class TraceIdFormat final {</code></pre>
+<p>链路追踪 ID 格式化工具。</p>
+<h4 id="traceidformattraceidformat方法"><code>TraceIdFormat::TraceIdFormat</code>（方法）</h4>
+<pre><code class="language-cpp">TraceIdFormat()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="traceidformatformat方法"><code>TraceIdFormat::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Format(UInt64 high, UInt64 low, String&amp; output)</code></pre>
+<p>将高低 64 位字组合为 32 位定宽小写十六进制追踪 ID。</p>
+<ul><li>参数 <code>high</code>：高 64 位。</li><li>参数 <code>low</code>：低 64 位。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数，固定为 32。</li></ul>
 <h2 id="asl-diagnostics-logging-loggingh">ASL/Diagnostics/Logging/Logging.h</h2>
 <h4 id="loglevel类型"><code>LogLevel</code>（类型）</h4>
 <pre><code class="language-cpp">enum class LogLevel : UInt8 {</code></pre>

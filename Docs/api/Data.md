@@ -4,34 +4,70 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 17 |
-| 类型 / 别名 | 98 |
-| 方法 / 函数 | 657 |
+| 头文件 | 22 |
+| 类型 / 别名 | 103 |
+| 方法 / 函数 | 667 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 903 |
-| 已文档化 | 903 |
+| 符号总数 | 918 |
+| 已文档化 | 918 |
 
 ## 头文件
 
+- `ASL/Data/ColumnFilter.h`
 - `ASL/Data/ColumnStats.h`
 - `ASL/Data/ContentDefinedChunking.h`
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
 - `ASL/Data/DatasetSplit.h`
+- `ASL/Data/HistogramBins.h`
 - `ASL/Data/MaskRows.h`
 - `ASL/Data/MaskText.h`
+- `ASL/Data/MostFrequent.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
 - `ASL/Data/RankStats.h`
+- `ASL/Data/RowMaskApply.h`
 - `ASL/Data/RowWindow.h`
 - `ASL/Data/SqlParser.h`
 - `ASL/Data/SqlTypes.h`
+- `ASL/Data/TableColumnCount.h`
 - `ASL/Data/TableDedup.h`
 - `ASL/Data/TableTranspose.h`
 - `ASL/Data/Common/DbCommon.h`
 
+## ASL/Data/ColumnFilter.h
+
+#### `ColumnFilter`（类型）
+
+```cpp
+class ColumnFilter final {
+```
+
+定界行指定列提取工具。
+
+#### `ColumnFilter::ColumnFilter`（方法）
+
+```cpp
+ColumnFilter()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnFilter::Apply`（方法）
+
+```cpp
+static bool Apply(StringView line, char delimiter, SizeType column, String& output)
+```
+
+从单行定界文本中提取 0 起算的第 column 列。
+
+- 参数 `line`：输入行文本。
+- 参数 `delimiter`：列分隔符。
+- 参数 `column`：列下标（从 0 开始）。
+- 参数 `output`：输出列文本（先清空）。
+- 返回：列存在返回 true。
 ## ASL/Data/ColumnStats.h
 
 #### `ColumnStatsSummary`（类型）
@@ -4685,6 +4721,39 @@ static bool Split(SizeType count, SizeType trainCount, SizeType* trainOutput, Si
 - 参数 `trainOutCount`：输出训练数量。
 - 参数 `testOutCount`：输出测试数量。
 - 返回：参数合法返回 true。
+## ASL/Data/HistogramBins.h
+
+#### `HistogramBins`（类型）
+
+```cpp
+class HistogramBins final {
+```
+
+等宽直方图分桶工具。
+
+#### `HistogramBins::HistogramBins`（方法）
+
+```cpp
+HistogramBins()
+```
+
+静态类，禁止实例化。
+
+#### `HistogramBins::Build`（方法）
+
+```cpp
+static SizeType Build(const Int32* data, SizeType count, Int32 minVal, Int32 maxVal, SizeType bins, SizeType* output)
+```
+
+把闭区间 [minVal, maxVal] 均匀划分为 bins 个桶并统计频数。
+
+- 参数 `data`：输入整数数组。
+- 参数 `count`：元素个数。
+- 参数 `minVal`：统计下界（含）。
+- 参数 `maxVal`：统计上界（含）。
+- 参数 `bins`：桶数量。
+- 参数 `output`：频数数组，长度至少为 bins（先清零）。
+- 返回：落入区间的元素个数；参数非法返回 0。
 ## ASL/Data/MaskRows.h
 
 #### `MaskRows`（类型）
@@ -4749,6 +4818,37 @@ static SizeType Mask(StringView input, SizeType keepStart, SizeType keepEnd, cha
 - 参数 `mask`：掩码字符。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出长度（与输入等长）。
+## ASL/Data/MostFrequent.h
+
+#### `MostFrequent`（类型）
+
+```cpp
+class MostFrequent final {
+```
+
+众数统计工具。
+
+#### `MostFrequent::MostFrequent`（方法）
+
+```cpp
+MostFrequent()
+```
+
+静态类，禁止实例化。
+
+#### `MostFrequent::Find`（方法）
+
+```cpp
+static bool Find(const Int32* data, SizeType count, Int32& key, SizeType& frequency)
+```
+
+用哈希计数求数组中出现次数最多的元素。
+
+- 参数 `data`：输入整数数组。
+- 参数 `count`：元素个数。
+- 参数 `key`：输出众数。
+- 参数 `frequency`：输出出现次数。
+- 返回：非空数组返回 true。
 ## ASL/Data/PropertyGraph.h
 
 #### `PropertyGraph`（类型）
@@ -5490,6 +5590,37 @@ static bool Median(const Float64* values, SizeType count, Float64& result)
 - 参数 `count`：样本数。
 - 参数 `result`：输出中位数。
 - 返回：样本非空返回 true。
+## ASL/Data/RowMaskApply.h
+
+#### `RowMaskApply`（类型）
+
+```cpp
+class RowMaskApply final {
+```
+
+行掩码筛选工具。
+
+#### `RowMaskApply::RowMaskApply`（方法）
+
+```cpp
+RowMaskApply()
+```
+
+静态类，禁止实例化。
+
+#### `RowMaskApply::Apply`（方法）
+
+```cpp
+static bool Apply(StringView row, StringView mask, char keepChar, String& output)
+```
+
+按等长掩码保留行中对应字符，其余以空格替代。
+
+- 参数 `row`：输入行文本。
+- 参数 `mask`：等长掩码文本。
+- 参数 `keepChar`：掩码中表示保留的字符，默认 '1'。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：行与掩码长度一致返回 true。
 ## ASL/Data/RowWindow.h
 
 #### `RowWindow`（类型）
@@ -7047,6 +7178,35 @@ bool Equals(const SqlGuid& other) const noexcept
 
 - 参数 `other`：参与比较或合并的另一个对象。
 - 返回：条件成立时返回 `true`，否则返回 `false`。
+## ASL/Data/TableColumnCount.h
+
+#### `TableColumnCount`（类型）
+
+```cpp
+class TableColumnCount final {
+```
+
+表格最大列数检测工具。
+
+#### `TableColumnCount::TableColumnCount`（方法）
+
+```cpp
+TableColumnCount()
+```
+
+静态类，禁止实例化。
+
+#### `TableColumnCount::Detect`（方法）
+
+```cpp
+static SizeType Detect(StringView text, char delimiter)
+```
+
+扫描多行定界文本，返回各行列数的最大值。
+
+- 参数 `text`：表格文本。
+- 参数 `delimiter`：列分隔符。
+- 返回：最大列数；空文本返回 0。
 ## ASL/Data/TableDedup.h
 
 #### `TableDedup`（类型）

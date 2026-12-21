@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 37 |
-| 类型 / 别名 | 164 |
-| 方法 / 函数 | 466 |
+| 头文件 | 40 |
+| 类型 / 别名 | 167 |
+| 方法 / 函数 | 472 |
 | 字段 | 239 |
 | 枚举值 | 52 |
-| 符号总数 | 921 |
-| 已文档化 | 921 |
+| 符号总数 | 930 |
+| 已文档化 | 930 |
 
 ## 头文件
 
@@ -38,6 +38,7 @@
 - `ASL/CodeDom/LineNumberDirective.h`
 - `ASL/CodeDom/MarkdownDocEmitter.h`
 - `ASL/CodeDom/MermaidEmitter.h`
+- `ASL/CodeDom/NamespaceDepth.h`
 - `ASL/CodeDom/OpenApiEmitter.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
@@ -51,6 +52,8 @@
 - `ASL/CodeDom/StructuredBufferGenerator.h`
 - `ASL/CodeDom/TypeScriptEmitter.h`
 - `ASL/CodeDom/UiMarkup.h`
+- `ASL/CodeDom/UsingDirectiveSort.h`
+- `ASL/CodeDom/VerbatimStringEscape.h`
 
 ## ASL/CodeDom/CHeaderEmitter.h
 
@@ -6662,6 +6665,34 @@ static bool IsValidIdentifier(StringView name) noexcept
 
 - 参数 `name`：标识符文本。
 - 返回：合法返回 true。
+## ASL/CodeDom/NamespaceDepth.h
+
+#### `NamespaceDepth`（类型）
+
+```cpp
+class NamespaceDepth final {
+```
+
+命名空间大括号深度工具。
+
+#### `NamespaceDepth::NamespaceDepth`（方法）
+
+```cpp
+NamespaceDepth()
+```
+
+静态类，禁止实例化。
+
+#### `NamespaceDepth::Count`（方法）
+
+```cpp
+static SizeType Count(StringView source)
+```
+
+扫描源码中的最大花括号嵌套深度，跳过字符串与注释。
+
+- 参数 `source`：源码文本。
+- 返回：最大嵌套层数。
 ## ASL/CodeDom/OpenApiEmitter.h
 
 #### `OpenApiParameter`（类型）
@@ -8381,3 +8412,62 @@ static bool GenerateCpp(StringView source, String& code, UiMarkupDiagnostic& dia
 ```
 
 解析并生成等价 C++ 初始化代码。
+
+## ASL/CodeDom/UsingDirectiveSort.h
+
+#### `UsingDirectiveSort`（类型）
+
+```cpp
+class UsingDirectiveSort final {
+```
+
+using 指令排序工具。
+
+#### `UsingDirectiveSort::UsingDirectiveSort`（方法）
+
+```cpp
+UsingDirectiveSort()
+```
+
+静态类，禁止实例化。
+
+#### `UsingDirectiveSort::Sort`（方法）
+
+```cpp
+static SizeType Sort(StringView text, String& output)
+```
+
+提取并字典序排序以 using 开头的指令行。
+
+- 参数 `text`：输入源码文本。
+- 参数 `output`：输出排序后的指令行（先清空）。
+- 返回：排序后的指令行数。
+## ASL/CodeDom/VerbatimStringEscape.h
+
+#### `VerbatimStringEscape`（类型）
+
+```cpp
+class VerbatimStringEscape final {
+```
+
+C# 逐字字符串转义工具。
+
+#### `VerbatimStringEscape::VerbatimStringEscape`（方法）
+
+```cpp
+VerbatimStringEscape()
+```
+
+静态类，禁止实例化。
+
+#### `VerbatimStringEscape::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+将文本包装为 C# 逐字字符串字面量，内部双引号翻倍。
+
+- 参数 `text`：原始文本。
+- 参数 `output`：输出字面量（先清空）。
+- 返回：输出字节数。

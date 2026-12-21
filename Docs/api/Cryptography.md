@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 43 |
-| 类型 / 别名 | 153 |
-| 方法 / 函数 | 637 |
+| 头文件 | 47 |
+| 类型 / 别名 | 157 |
+| 方法 / 函数 | 646 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 990 |
-| 已文档化 | 990 |
+| 符号总数 | 1003 |
+| 已文档化 | 1003 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Cryptography/ChaCha20Poly1305.h`
 - `ASL/Cryptography/ConstantTime.h`
 - `ASL/Cryptography/Crc.h`
+- `ASL/Cryptography/Crc8.h`
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
 - `ASL/Cryptography/Curves.h`
@@ -34,6 +35,7 @@
 - `ASL/Cryptography/Ed25519.h`
 - `ASL/Cryptography/Encoding.h`
 - `ASL/Cryptography/Encoding85.h`
+- `ASL/Cryptography/Fnv1a32.h`
 - `ASL/Cryptography/Hash.h`
 - `ASL/Cryptography/Hkdf.h`
 - `ASL/Cryptography/HmacDrbg.h`
@@ -56,6 +58,8 @@
 - `ASL/Cryptography/Symmetric.h`
 - `ASL/Cryptography/X509Certificate.h`
 - `ASL/Cryptography/X509Verify.h`
+- `ASL/Cryptography/XorFold32.h`
+- `ASL/Cryptography/XorMaskApply.h`
 - `ASL/Cryptography/Xoshiro.h`
 
 ## ASL/Cryptography/AesCmac.h
@@ -2116,6 +2120,35 @@ static Parameters Crc8() noexcept
 CRC-8：poly 0x07，SMBus PEC / 1-Wire / MIFARE 等使用（与 CRC-8/ATM 同参数）。
 
 - 返回：width=8 poly=0x07 init=0x00 refin=false refout=false xorout=0x00 check=0xF4。
+## ASL/Cryptography/Crc8.h
+
+#### `Crc8`（类型）
+
+```cpp
+class Crc8 final {
+```
+
+CRC-8/SMBus 校验工具。
+
+#### `Crc8::Crc8`（方法）
+
+```cpp
+Crc8()
+```
+
+静态类，禁止实例化。
+
+#### `Crc8::Compute`（方法）
+
+```cpp
+static UInt8 Compute(const UInt8* data, SizeType length)
+```
+
+计算 CRC-8/SMBus（多项式 0x07、初值 0x00）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：8 位校验值。
 ## ASL/Cryptography/CryptoStream.h
 
 #### `CryptoStreamMode`（类型）
@@ -4423,6 +4456,45 @@ Z85 解码；文本长度必须是 5 的倍数。
 - 参数 `text`：编码文本。
 - 参数 `output`：输出字节；失败时不修改。
 - 返回：长度非法或字符越界时 false。
+## ASL/Cryptography/Fnv1a32.h
+
+#### `Fnv1a32`（类型）
+
+```cpp
+class Fnv1a32 final {
+```
+
+FNV-1a 32 位哈希工具。
+
+#### `Fnv1a32::Fnv1a32`（方法）
+
+```cpp
+Fnv1a32()
+```
+
+静态类，禁止实例化。
+
+#### `Fnv1a32::Compute`（方法）
+
+```cpp
+static UInt32 Compute(const UInt8* data, SizeType length)
+```
+
+计算字节序列的 FNV-1a 32 位非加密哈希。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：32 位哈希值。
+#### `Fnv1a32::Compute`（方法）
+
+```cpp
+static UInt32 Compute(StringView text)
+```
+
+计算字符串视图的 FNV-1a 32 位哈希。
+
+- 参数 `text`：输入文本。
+- 返回：32 位哈希值。
 ## ASL/Cryptography/Hash.h
 
 #### `Crc32`（类型）
@@ -9259,6 +9331,66 @@ using Cryptography::X509ChainResult
 
 别名 `Cryptography::X509ChainResult`：等价于声明中的目标类型。
 
+## ASL/Cryptography/XorFold32.h
+
+#### `XorFold32`（类型）
+
+```cpp
+class XorFold32 final {
+```
+
+32 位字异或折叠校验工具。
+
+#### `XorFold32::XorFold32`（方法）
+
+```cpp
+XorFold32()
+```
+
+静态类，禁止实例化。
+
+#### `XorFold32::Compute`（方法）
+
+```cpp
+static UInt32 Compute(const UInt8* data, SizeType length)
+```
+
+按小端序把字节流折叠为 32 位异或校验值，尾部补零。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：32 位折叠校验值。
+## ASL/Cryptography/XorMaskApply.h
+
+#### `XorMaskApply`（类型）
+
+```cpp
+class XorMaskApply final {
+```
+
+循环密钥异或掩码工具。
+
+#### `XorMaskApply::XorMaskApply`（方法）
+
+```cpp
+XorMaskApply()
+```
+
+静态类，禁止实例化。
+
+#### `XorMaskApply::Apply`（方法）
+
+```cpp
+static SizeType Apply(UInt8* data, SizeType length, const UInt8* key, SizeType keyLength)
+```
+
+使用循环密钥对字节缓冲区原地异或，常用于轻量混淆。
+
+- 参数 `data`：目标字节数组。
+- 参数 `length`：字节数。
+- 参数 `key`：密钥字节数组。
+- 参数 `keyLength`：密钥长度。
+- 返回：处理的字节数；密钥为空时返回 0。
 ## ASL/Cryptography/Xoshiro.h
 
 #### `SplitMix64Seeder`（类型）

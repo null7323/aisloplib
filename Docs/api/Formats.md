@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 195 |
-| 类型 / 别名 | 637 |
-| 方法 / 函数 | 1124 |
+| 头文件 | 197 |
+| 类型 / 别名 | 639 |
+| 方法 / 函数 | 1128 |
 | 字段 | 1649 |
 | 枚举值 | 271 |
-| 符号总数 | 3681 |
-| 已文档化 | 3681 |
+| 符号总数 | 3687 |
+| 已文档化 | 3687 |
 
 ## 头文件
 
@@ -89,6 +89,7 @@
 - `ASL/Formats/Icns.h`
 - `ASL/Formats/IcoFile.h`
 - `ASL/Formats/Ini.h`
+- `ASL/Formats/IniSectionParse.h`
 - `ASL/Formats/IntelHex.h`
 - `ASL/Formats/Ipv4Packet.h`
 - `ASL/Formats/JUnitXml.h`
@@ -96,6 +97,7 @@
 - `ASL/Formats/JpegSegments.h`
 - `ASL/Formats/Json5.h`
 - `ASL/Formats/Jsonl.h`
+- `ASL/Formats/KeyEqualsValue.h`
 - `ASL/Formats/Kml.h`
 - `ASL/Formats/KtxTexture.h`
 - `ASL/Formats/KvLine.h`
@@ -12188,6 +12190,35 @@ void Clear() noexcept
 
 清空所有节与键。
 
+## ASL/Formats/IniSectionParse.h
+
+#### `IniSectionParse`（类型）
+
+```cpp
+class IniSectionParse final {
+```
+
+INI 节头解析工具。
+
+#### `IniSectionParse::IniSectionParse`（方法）
+
+```cpp
+IniSectionParse()
+```
+
+静态类，禁止实例化。
+
+#### `IniSectionParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, String& section)
+```
+
+解析单行 INI 节头 [section]，忽略首尾空白。
+
+- 参数 `line`：输入行。
+- 参数 `section`：输出节名（先清空）。
+- 返回：合法节头返回 true。
 ## ASL/Formats/IntelHex.h
 
 #### `IntelHexRecord`（类型）
@@ -13140,6 +13171,36 @@ static String Write(const Collections::List<Serialization::JsonValue>& values)
 
 - 参数 `values`：值列表。
 - 返回：每行一个紧凑 JSON，末尾带换行。
+## ASL/Formats/KeyEqualsValue.h
+
+#### `KeyEqualsValue`（类型）
+
+```cpp
+class KeyEqualsValue final {
+```
+
+键值对行解析工具。
+
+#### `KeyEqualsValue::KeyEqualsValue`（方法）
+
+```cpp
+KeyEqualsValue()
+```
+
+静态类，禁止实例化。
+
+#### `KeyEqualsValue::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, String& key, String& value)
+```
+
+按首个等号拆分 key=value 行并去除两侧空白。
+
+- 参数 `line`：输入行。
+- 参数 `key`：输出键名（先清空）。
+- 参数 `value`：输出值（先清空）。
+- 返回：存在非空键名返回 true。
 ## ASL/Formats/Kml.h
 
 #### `KmlPoint`（类型）

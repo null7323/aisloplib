@@ -1749,6 +1749,126 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/ExecutionBudget.h"
         # 第 1077 批（CSV 分隔符检测）
         "ASL/Formats/CsvDelimiterDetect.h"
+        # 第 1078 批（ASCII 大小写折叠）
+        "ASL/Text/AsciiCaseFold.h"
+        # 第 1079 批（多行文本块缩进）
+        "ASL/Text/IndentBlock.h"
+        # 第 1080 批（字节偏移到行列定位）
+        "ASL/Text/LineColumnMap.h"
+        # 第 1081 批（ASCII 标点剔除）
+        "ASL/Text/PunctuationStrip.h"
+        # 第 1082 批（游程长度编码）
+        "ASL/Text/RunLengthEncode.h"
+        # 第 1083 批（引号感知首次分割）
+        "ASL/Text/QuoteAwareSplit.h"
+        # 第 1084 批（下划线命名转驼峰命名）
+        "ASL/Text/SnakeToCamel.h"
+        # 第 1085 批（子序列匹配）
+        "ASL/Text/SubsequenceMatch.h"
+        # 第 1086 批（区间右旋）
+        "ASL/Algorithms/RotateRight.h"
+        # 第 1087 批（有序区间归并）
+        "ASL/Algorithms/MergeSorted.h"
+        # 第 1088 批（第 K 小元素）
+        "ASL/Algorithms/KthSmallest.h"
+        # 第 1089 批（最长连续等值段）
+        "ASL/Algorithms/LongestRun.h"
+        # 第 1090 批（等势组合位掩码递增）
+        "ASL/Algorithms/CombinationNext.h"
+        # 第 1091 批（前缀异或）
+        "ASL/Algorithms/PrefixXor.h"
+        # 第 1092 批（回文子串计数）
+        "ASL/Algorithms/PalindromeCount.h"
+        # 第 1093 批（位图空闲槽分配）
+        "ASL/Collections/FreeSlotBitset.h"
+        # 第 1094 批（轮询游标）
+        "ASL/Collections/RoundRobinSelector.h"
+        # 第 1095 批（滑动窗口最小值）
+        "ASL/Collections/SlidingWindowMin.h"
+        # 第 1096 批（相邻区间归并）
+        "ASL/Collections/MergeAdjacentRanges.h"
+        # 第 1097 批（优先级桶计数队列）
+        "ASL/Collections/PriorityBucketQueue.h"
+        # 第 1098 批（二维下标扁平化）
+        "ASL/Collections/FlattenIndex.h"
+        # 第 1099 批（Content-Type 头解析）
+        "ASL/Net/ContentTypeParse.h"
+        # 第 1100 批（URL 默认端口归一化）
+        "ASL/Net/UrlPortNormalize.h"
+        # 第 1101 批（IPv4 CIDR 匹配）
+        "ASL/Net/Ipv4CidrMatch.h"
+        # 第 1102 批（HTTP 请求行解析）
+        "ASL/Net/HttpRequestLine.h"
+        # 第 1103 批（Cookie 首对解析）
+        "ASL/Net/CookieParse.h"
+        # 第 1104 批（HTTP 状态码类别）
+        "ASL/Net/HttpStatusClass.h"
+        # 第 1105 批（ZigZag 有符号变长编码映射）
+        "ASL/Serialization/ZigZagCodec.h"
+        # 第 1106 批（单行十六进制转储）
+        "ASL/Serialization/HexDumpLine.h"
+        # 第 1107 批（单字节长度 TLV 编解码）
+        "ASL/Serialization/TlvEncode.h"
+        # 第 1108 批（CSV 字段转义）
+        "ASL/Serialization/CsvFieldEscape.h"
+        # 第 1109 批（无符号 LEB128 解码）
+        "ASL/Serialization/VarintDecode.h"
+        # 第 1110 批（定界行指定列提取）
+        "ASL/Data/ColumnFilter.h"
+        # 第 1111 批（等宽直方图分桶）
+        "ASL/Data/HistogramBins.h"
+        # 第 1112 批（众数统计）
+        "ASL/Data/MostFrequent.h"
+        # 第 1113 批（行掩码筛选）
+        "ASL/Data/RowMaskApply.h"
+        # 第 1114 批（表格最大列数检测）
+        "ASL/Data/TableColumnCount.h"
+        # 第 1115 批（路径层级深度）
+        "ASL/IO/PathDepth.h"
+        # 第 1116 批（父路径提取）
+        "ASL/IO/ParentSegment.h"
+        # 第 1117 批（换行风格归一化）
+        "ASL/IO/LineEndingNormalize.h"
+        # 第 1118 批（文件名主干提取）
+        "ASL/IO/FileNameStem.h"
+        # 第 1119 批（字节对齐向上取整）
+        "ASL/IO/ByteSizeAlign.h"
+        # 第 1120 批（令牌桶限流）
+        "ASL/Runtime/TokenBucket.h"
+        # 第 1121 批（单调序列 ID）
+        "ASL/Runtime/SequenceId.h"
+        # 第 1122 批（指数退避延时）
+        "ASL/Runtime/BackoffDelay.h"
+        # 第 1123 批（十六进制时间戳格式化）
+        "ASL/Runtime/HexTimestamp.h"
+        # 第 1124 批（周期日志采样）
+        "ASL/Diagnostics/LogSampler.h"
+        # 第 1125 批（无符号样本概要统计）
+        "ASL/Diagnostics/MetricSummary.h"
+        # 第 1126 批（链路追踪 ID 格式化）
+        "ASL/Diagnostics/TraceIdFormat.h"
+        # 第 1127 批（日志级别阈值判定）
+        "ASL/Diagnostics/SeverityThreshold.h"
+        # 第 1128 批（FNV-1a 32 位哈希）
+        "ASL/Cryptography/Fnv1a32.h"
+        # 第 1129 批（CRC-8/SMBus 校验）
+        "ASL/Cryptography/Crc8.h"
+        # 第 1130 批（32 位字异或折叠校验）
+        "ASL/Cryptography/XorFold32.h"
+        # 第 1131 批（循环密钥异或掩码）
+        "ASL/Cryptography/XorMaskApply.h"
+        # 第 1132 批（using 指令排序）
+        "ASL/CodeDom/UsingDirectiveSort.h"
+        # 第 1133 批（命名空间大括号深度）
+        "ASL/CodeDom/NamespaceDepth.h"
+        # 第 1134 批（C# 逐字字符串转义）
+        "ASL/CodeDom/VerbatimStringEscape.h"
+        # 第 1135 批（INI 节头解析）
+        "ASL/Formats/IniSectionParse.h"
+        # 第 1136 批（键值对行解析）
+        "ASL/Formats/KeyEqualsValue.h"
+        # 第 1137 批（脚本常量池去重注册）
+        "ASL/Scripting/ScriptConstantPool.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

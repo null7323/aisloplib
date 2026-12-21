@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 41 |
-| 类型 / 别名 | 137 |
-| 方法 / 函数 | 660 |
+| 头文件 | 42 |
+| 类型 / 别名 | 138 |
+| 方法 / 函数 | 662 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1183 |
-| 已文档化 | 1183 |
+| 符号总数 | 1186 |
+| 已文档化 | 1186 |
 
 ## 头文件
 
@@ -43,6 +43,7 @@
 - `ASL/Scripting/ScriptAssert.h`
 - `ASL/Scripting/ScriptBatchRunner.h`
 - `ASL/Scripting/ScriptBenchmark.h`
+- `ASL/Scripting/ScriptConstantPool.h`
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
 - `ASL/Scripting/ScriptModuleCache.h`
@@ -6122,6 +6123,36 @@ static String FormatSuite(const SuiteResult& suite)
 
 - 参数 `suite`：汇总结果。
 - 返回：多行描述文本。
+## ASL/Scripting/ScriptConstantPool.h
+
+#### `ScriptConstantPool`（类型）
+
+```cpp
+class ScriptConstantPool final {
+```
+
+脚本常量池去重注册工具。
+
+#### `ScriptConstantPool::ScriptConstantPool`（方法）
+
+```cpp
+ScriptConstantPool()
+```
+
+静态类，禁止实例化。
+
+#### `ScriptConstantPool::Register`（方法）
+
+```cpp
+static bool Register(String& pool, StringView value, UInt32& index)
+```
+
+在以换行分隔的常量池中查找或追加字符串常量。
+
+- 参数 `pool`：常量池文本引用，新增时追加一行。
+- 参数 `value`：待注册常量。
+- 参数 `index`：输出常量下标（从 0 开始）。
+- 返回：注册成功返回 true；常量包含换行时返回 false。
 ## ASL/Scripting/ScriptDiagnosticFormatter.h
 
 #### `ScriptDiagnosticFormatter`（类型）

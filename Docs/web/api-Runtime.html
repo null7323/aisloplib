@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--runtime">ASL API 参考 · Runtime</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>28</td></tr>
-<tr><td>类型 / 别名</td><td>99</td></tr>
-<tr><td>方法 / 函数</td><td>667</td></tr>
+<tr><td>头文件</td><td>32</td></tr>
+<tr><td>类型 / 别名</td><td>103</td></tr>
+<tr><td>方法 / 函数</td><td>675</td></tr>
 <tr><td>字段</td><td>16</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>834</td></tr>
-<tr><td>已文档化</td><td>834</td></tr>
+<tr><td>符号总数</td><td>846</td></tr>
+<tr><td>已文档化</td><td>846</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/ByteOrderText.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/StringHashCombine.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
+<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/BackoffDelay.h</code></li><li><code>ASL/Runtime/ByteOrderText.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/HexTimestamp.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/SequenceId.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/StringHashCombine.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/TokenBucket.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
 <h2 id="asl-runtime-atomicsnowflakeidh">ASL/Runtime/AtomicSnowflakeId.h</h2>
 <h4 id="atomicsnowflakeid类型"><code>AtomicSnowflakeId</code>（类型）</h4>
 <pre><code class="language-cpp">class AtomicSnowflakeId final {</code></pre>
@@ -173,6 +173,17 @@
 <pre><code class="language-cpp">static UInt64 Delay(SizeType attempt, UInt64 baseMs, UInt64 maxMs) noexcept</code></pre>
 <p>计算第 attempt 次重试的延迟毫秒数。</p>
 <ul><li>参数 <code>attempt</code>：从 0 开始的重试序号。</li><li>参数 <code>baseMs</code>：首次基础延迟。</li><li>参数 <code>maxMs</code>：延迟上限。</li><li>返回：延迟毫秒数。</li></ul>
+<h2 id="asl-runtime-backoffdelayh">ASL/Runtime/BackoffDelay.h</h2>
+<h4 id="backoffdelay类型"><code>BackoffDelay</code>（类型）</h4>
+<pre><code class="language-cpp">class BackoffDelay final {</code></pre>
+<p>指数退避延时工具。</p>
+<h4 id="backoffdelaybackoffdelay方法"><code>BackoffDelay::BackoffDelay</code>（方法）</h4>
+<pre><code class="language-cpp">BackoffDelay()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="backoffdelaycompute方法"><code>BackoffDelay::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Compute(UInt32 attempt, UInt32 baseMillis, UInt32 maxMillis)</code></pre>
+<p>按重试次数计算有上限的指数退避毫秒数。</p>
+<ul><li>参数 <code>attempt</code>：重试次数（从 0 开始）。</li><li>参数 <code>baseMillis</code>：基础延时毫秒数。</li><li>参数 <code>maxMillis</code>：最大延时毫秒数。</li><li>返回：退避延时毫秒数；baseMillis 为 0 时返回 0。</li></ul>
 <h2 id="asl-runtime-byteordertexth">ASL/Runtime/ByteOrderText.h</h2>
 <h4 id="byteordertext类型"><code>ByteOrderText</code>（类型）</h4>
 <pre><code class="language-cpp">class ByteOrderText final {</code></pre>
@@ -1509,6 +1520,17 @@
 <pre><code class="language-cpp">SizeType operator()(const Runtime::Guid&amp; value) const noexcept</code></pre>
 <p>提供 <code>operator</code> 相关的功能；具体语义见实现。</p>
 <ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-runtime-hextimestamph">ASL/Runtime/HexTimestamp.h</h2>
+<h4 id="hextimestamp类型"><code>HexTimestamp</code>（类型）</h4>
+<pre><code class="language-cpp">class HexTimestamp final {</code></pre>
+<p>十六进制时间戳格式化工具。</p>
+<h4 id="hextimestamphextimestamp方法"><code>HexTimestamp::HexTimestamp</code>（方法）</h4>
+<pre><code class="language-cpp">HexTimestamp()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="hextimestampformat方法"><code>HexTimestamp::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Format(UInt64 epochSeconds, String&amp; output)</code></pre>
+<p>将 64 位纪元秒数格式化为 16 位定宽小写十六进制。</p>
+<ul><li>参数 <code>epochSeconds</code>：纪元秒数。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数，固定为 16。</li></ul>
 <h2 id="asl-runtime-interopservicesh">ASL/Runtime/InteropServices.h</h2>
 <h4 id="nativememory类型"><code>NativeMemory</code>（类型）</h4>
 <pre><code class="language-cpp">class NativeMemory final {</code></pre>
@@ -2294,6 +2316,17 @@
 <h4 id="runtimeruntimeinformation别名"><code>Runtime::RuntimeInformation</code>（别名）</h4>
 <pre><code class="language-cpp">using Runtime::RuntimeInformation</code></pre>
 <p>别名 <code>Runtime::RuntimeInformation</code>：等价于声明中的目标类型。</p>
+<h2 id="asl-runtime-sequenceidh">ASL/Runtime/SequenceId.h</h2>
+<h4 id="sequenceid类型"><code>SequenceId</code>（类型）</h4>
+<pre><code class="language-cpp">class SequenceId final {</code></pre>
+<p>单调序列 ID工具。</p>
+<h4 id="sequenceidsequenceid方法"><code>SequenceId::SequenceId</code>（方法）</h4>
+<pre><code class="language-cpp">SequenceId()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="sequenceidnext方法"><code>SequenceId::Next</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Next(UInt64&amp; state, UInt64 step = 1)</code></pre>
+<p>从状态字分配下一个单调递增序号。</p>
+<ul><li>参数 <code>state</code>：当前序号引用，更新为分配后的值。</li><li>参数 <code>step</code>：步长，为 0 时按 1 处理。</li><li>返回：新分配的序号。</li></ul>
 <h2 id="asl-runtime-simdh">ASL/Runtime/Simd.h</h2>
 <h4 id="simdlevel类型"><code>SimdLevel</code>（类型）</h4>
 <pre><code class="language-cpp">enum class SimdLevel : UInt8 {</code></pre>
@@ -2806,6 +2839,17 @@
 <pre><code class="language-cpp">String ToString() const</code></pre>
 <p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p>
 <ul><li>返回：返回格式化后的文本；失败或对象为空时返回空串。</li></ul>
+<h2 id="asl-runtime-tokenbucketh">ASL/Runtime/TokenBucket.h</h2>
+<h4 id="tokenbucket类型"><code>TokenBucket</code>（类型）</h4>
+<pre><code class="language-cpp">class TokenBucket final {</code></pre>
+<p>令牌桶限流工具。</p>
+<h4 id="tokenbuckettokenbucket方法"><code>TokenBucket::TokenBucket</code>（方法）</h4>
+<pre><code class="language-cpp">TokenBucket()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="tokenbucketconsume方法"><code>TokenBucket::Consume</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Consume(UInt32&amp; tokens, UInt32 capacity, UInt32 refillPerTick, UInt32&amp; lastTick, UInt32 now, UInt32 request)</code></pre>
+<p>按时间步补充令牌并尝试扣减请求数量。</p>
+<ul><li>参数 <code>tokens</code>：当前令牌数引用。</li><li>参数 <code>capacity</code>：桶容量。</li><li>参数 <code>refillPerTick</code>：每个时间步补充量。</li><li>参数 <code>lastTick</code>：上次刷新时刻引用。</li><li>参数 <code>now</code>：当前时刻。</li><li>参数 <code>request</code>：本次请求令牌数。</li><li>返回：令牌足够并成功扣减返回 true。</li></ul>
 <h2 id="asl-runtime-weakreferenceh">ASL/Runtime/WeakReference.h</h2>
 <h4 id="weakreference类型"><code>WeakReference</code>（类型）</h4>
 <pre><code class="language-cpp">class WeakReference {</code></pre>

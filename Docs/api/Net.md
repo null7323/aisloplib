@@ -4,19 +4,21 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 97 |
-| 类型 / 别名 | 342 |
-| 方法 / 函数 | 1336 |
+| 头文件 | 103 |
+| 类型 / 别名 | 348 |
+| 方法 / 函数 | 1349 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2698 |
-| 已文档化 | 2698 |
+| 符号总数 | 2717 |
+| 已文档化 | 2717 |
 
 ## 头文件
 
 - `ASL/Net/CidrBlock.h`
 - `ASL/Net/CoapMessage.h`
 - `ASL/Net/CongestionControlAimd.h`
+- `ASL/Net/ContentTypeParse.h`
+- `ASL/Net/CookieParse.h`
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
@@ -32,10 +34,13 @@
 - `ASL/Net/HttpMethodTable.h`
 - `ASL/Net/HttpMiddleware.h`
 - `ASL/Net/HttpQueryScan.h`
+- `ASL/Net/HttpRequestLine.h`
 - `ASL/Net/HttpRouter.h`
+- `ASL/Net/HttpStatusClass.h`
 - `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
+- `ASL/Net/Ipv4CidrMatch.h`
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
@@ -69,6 +74,7 @@
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
 - `ASL/Net/UrlHostExtract.h`
+- `ASL/Net/UrlPortNormalize.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
 - `ASL/Net/WebSocketFrame.h`
@@ -317,6 +323,66 @@ static bool FindOption(const CoapMessage& message, UInt32 number, const CoapOpti
 - 参数 `number`：选项编号。
 - 参数 `option`：输出指针；未找到时保持原值。
 - 返回：找到时返回 true。
+## ASL/Net/ContentTypeParse.h
+
+#### `ContentTypeParse`（类型）
+
+```cpp
+class ContentTypeParse final {
+```
+
+Content-Type 头解析工具。
+
+#### `ContentTypeParse::ContentTypeParse`（方法）
+
+```cpp
+ContentTypeParse()
+```
+
+静态类，禁止实例化。
+
+#### `ContentTypeParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView value, String& mime, String& charset)
+```
+
+解析 Content-Type 头中的媒体类型与 charset 参数。
+
+- 参数 `value`：头字段值。
+- 参数 `mime`：输出小写媒体类型（先清空）。
+- 参数 `charset`：输出 charset 值；不存在时清空。
+- 返回：存在非空媒体类型返回 true。
+## ASL/Net/CookieParse.h
+
+#### `CookieParse`（类型）
+
+```cpp
+class CookieParse final {
+```
+
+Cookie 首对解析工具。
+
+#### `CookieParse::CookieParse`（方法）
+
+```cpp
+CookieParse()
+```
+
+静态类，禁止实例化。
+
+#### `CookieParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, String& name, String& value)
+```
+
+解析 Cookie 请求头中的首个 name=value 对，忽略首尾空白。
+
+- 参数 `header`：Cookie 头文本。
+- 参数 `name`：输出名称。
+- 参数 `value`：输出值。
+- 返回：存在合法键值对返回 true。
 ## ASL/Net/DhcpPacket.h
 
 #### `DhcpHeaderSize`（字段）
@@ -1967,6 +2033,37 @@ static int HexValue(char c) noexcept
 
 - 参数 `c`：字符。
 - 返回：0–15；非法返回 -1。
+## ASL/Net/HttpRequestLine.h
+
+#### `HttpRequestLine`（类型）
+
+```cpp
+class HttpRequestLine final {
+```
+
+HTTP 请求行解析工具。
+
+#### `HttpRequestLine::HttpRequestLine`（方法）
+
+```cpp
+HttpRequestLine()
+```
+
+静态类，禁止实例化。
+
+#### `HttpRequestLine::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, String& method, String& target, String& version)
+```
+
+按空格拆分 HTTP 请求行为方法、目标与版本三段。
+
+- 参数 `line`：请求行文本。
+- 参数 `method`：输出请求方法。
+- 参数 `target`：输出请求目标。
+- 参数 `version`：输出协议版本。
+- 返回：恰好三段且均非空返回 true。
 ## ASL/Net/HttpRouter.h
 
 #### `HttpRouteParameter`（类型）
@@ -2104,6 +2201,44 @@ String ToText() const
 把路由表打印成文本（每行一条，便于日志排查）。
 
 - 返回：路由表文本。
+## ASL/Net/HttpStatusClass.h
+
+#### `HttpStatusClass`（类型）
+
+```cpp
+class HttpStatusClass final {
+```
+
+HTTP 状态码类别工具。
+
+#### `HttpStatusClass::HttpStatusClass`（方法）
+
+```cpp
+HttpStatusClass()
+```
+
+静态类，禁止实例化。
+
+#### `HttpStatusClass::ClassOf`（方法）
+
+```cpp
+static UInt8 ClassOf(UInt16 status)
+```
+
+返回 HTTP 状态码所属的 1xx-5xx 类别号。
+
+- 参数 `status`：三位状态码。
+- 返回：1 到 5 表示有效类别，其余返回 0。
+#### `HttpStatusClass::IsSuccess`（方法）
+
+```cpp
+static bool IsSuccess(UInt16 status)
+```
+
+判断状态码是否属于 2xx 成功类别。
+
+- 参数 `status`：三位状态码。
+- 返回：2xx 返回 true。
 ## ASL/Net/Icmpv6Packet.h
 
 #### `Icmpv6Echo`（类型）
@@ -2392,6 +2527,35 @@ static bool ParseResponse(const std::string& text, ImapResponse& response, SizeT
 
 解析一条响应；失败返回 false 且 response 不变。
 
+## ASL/Net/Ipv4CidrMatch.h
+
+#### `Ipv4CidrMatch`（类型）
+
+```cpp
+class Ipv4CidrMatch final {
+```
+
+IPv4 CIDR 匹配工具。
+
+#### `Ipv4CidrMatch::Ipv4CidrMatch`（方法）
+
+```cpp
+Ipv4CidrMatch()
+```
+
+静态类，禁止实例化。
+
+#### `Ipv4CidrMatch::Match`（方法）
+
+```cpp
+static bool Match(StringView address, StringView cidr)
+```
+
+判断点分十进制 IPv4 地址是否落在 CIDR 网段内。
+
+- 参数 `address`：IPv4 地址，如 192.168.1.10。
+- 参数 `cidr`：CIDR 表示，如 192.168.1.0/24。
+- 返回：格式合法且地址命中网段返回 true。
 ## ASL/Net/IrcMessage.h
 
 #### `IrcMessage`（类型）
@@ -9808,6 +9972,35 @@ static bool Extract(StringView url, String& host)
 - 参数 `url`：绝对 URL 文本。
 - 参数 `host`：输出主机（IPv6 不含方括号）。
 - 返回：含合法 scheme 与主机返回 true。
+## ASL/Net/UrlPortNormalize.h
+
+#### `UrlPortNormalize`（类型）
+
+```cpp
+class UrlPortNormalize final {
+```
+
+URL 默认端口归一化工具。
+
+#### `UrlPortNormalize::UrlPortNormalize`（方法）
+
+```cpp
+UrlPortNormalize()
+```
+
+静态类，禁止实例化。
+
+#### `UrlPortNormalize::Normalize`（方法）
+
+```cpp
+static UInt16 Normalize(StringView scheme, UInt16 port)
+```
+
+按协议补全或保留端口号；未知协议保留原端口。
+
+- 参数 `scheme`：协议名（大小写不敏感）。
+- 参数 `port`：输入端口，0 表示未指定。
+- 返回：归一化后的端口，无法确定时返回 0。
 ## ASL/Net/Web.h
 
 #### `WebUtility`（类型）

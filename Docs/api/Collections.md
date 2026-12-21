@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 118 |
-| 类型 / 别名 | 360 |
-| 方法 / 函数 | 2379 |
+| 头文件 | 124 |
+| 类型 / 别名 | 366 |
+| 方法 / 函数 | 2394 |
 | 字段 | 75 |
 | 枚举值 | 5 |
-| 符号总数 | 2819 |
-| 已文档化 | 2819 |
+| 符号总数 | 2840 |
+| 已文档化 | 2840 |
 
 ## 头文件
 
@@ -53,8 +53,10 @@
 - `ASL/Collections/FixedCapacityMap.h`
 - `ASL/Collections/FlatMap.h`
 - `ASL/Collections/FlatSet.h`
+- `ASL/Collections/FlattenIndex.h`
 - `ASL/Collections/ForwardLinkedList.h`
 - `ASL/Collections/FreeIndexPool.h`
+- `ASL/Collections/FreeSlotBitset.h`
 - `ASL/Collections/GapBuffer.h`
 - `ASL/Collections/GapBufferBatch.h`
 - `ASL/Collections/HashSet.h`
@@ -70,6 +72,7 @@
 - `ASL/Collections/List.h`
 - `ASL/Collections/LruCacheTtl.h`
 - `ASL/Collections/LsmMemTable.h`
+- `ASL/Collections/MergeAdjacentRanges.h`
 - `ASL/Collections/MinMaxHeap.h`
 - `ASL/Collections/MinMaxQueue.h`
 - `ASL/Collections/MinMaxStack.h`
@@ -83,6 +86,7 @@
 - `ASL/Collections/PersistentTrie.h`
 - `ASL/Collections/PersistentUnionFind.h`
 - `ASL/Collections/PersistentVector.h`
+- `ASL/Collections/PriorityBucketQueue.h`
 - `ASL/Collections/PriorityQueue.h`
 - `ASL/Collections/Queue.h`
 - `ASL/Collections/RadixHeap.h`
@@ -96,9 +100,11 @@
 - `ASL/Collections/RobinHoodHash.h`
 - `ASL/Collections/RollbackUnionFind.h`
 - `ASL/Collections/Rope.h`
+- `ASL/Collections/RoundRobinSelector.h`
 - `ASL/Collections/SegmentTree.h`
 - `ASL/Collections/SkewHeap.h`
 - `ASL/Collections/SkipList.h`
+- `ASL/Collections/SlidingWindowMin.h`
 - `ASL/Collections/SmallOrderedSet.h`
 - `ASL/Collections/SortedDictionary.h`
 - `ASL/Collections/SortedList.h`
@@ -9653,6 +9659,49 @@ bool operator!=(const FlatSet& other) const
 
 - 参数 `other`：被比较集合。
 - 返回：不等时返回 true。
+## ASL/Collections/FlattenIndex.h
+
+#### `FlattenIndex`（类型）
+
+```cpp
+class FlattenIndex final {
+```
+
+二维下标扁平化工具。
+
+#### `FlattenIndex::FlattenIndex`（方法）
+
+```cpp
+FlattenIndex()
+```
+
+静态类，禁止实例化。
+
+#### `FlattenIndex::ToLinear`（方法）
+
+```cpp
+static SizeType ToLinear(SizeType row, SizeType col, SizeType cols)
+```
+
+将二维行列下标转换为行主序一维下标。
+
+- 参数 `row`：行下标（从 0 开始）。
+- 参数 `col`：列下标（从 0 开始）。
+- 参数 `cols`：每行列数。
+- 返回：一维下标；cols 为 0 时返回 InvalidIndex。
+#### `FlattenIndex::ToRowCol`（方法）
+
+```cpp
+static bool ToRowCol(SizeType linear, SizeType cols, SizeType& row, SizeType& col)
+```
+
+将行主序一维下标还原为行列下标。
+
+- 参数 `linear`：一维下标。
+- 参数 `cols`：每行列数。
+- 参数 `row`：输出行下标。
+- 参数 `col`：输出列下标。
+- 返回：cols 为 0 时返回 false。
 ## ASL/Collections/ForwardLinkedList.h
 
 #### `ForwardLinkedList`（类型）
@@ -10385,6 +10434,48 @@ SizeType Free() const noexcept
 空闲数量。
 
 - 返回：可分配索引数。
+## ASL/Collections/FreeSlotBitset.h
+
+#### `FreeSlotBitset`（类型）
+
+```cpp
+class FreeSlotBitset final {
+```
+
+位图空闲槽分配工具。
+
+#### `FreeSlotBitset::FreeSlotBitset`（方法）
+
+```cpp
+FreeSlotBitset()
+```
+
+静态类，禁止实例化。
+
+#### `FreeSlotBitset::Acquire`（方法）
+
+```cpp
+static bool Acquire(UInt8* bits, SizeType bitCount, SizeType& index)
+```
+
+在位图中查找首个空闲位并置位，返回槽位下标。
+
+- 参数 `bits`：位图字节数组，长度至少为 (bitCount + 7) / 8。
+- 参数 `bitCount`：总位数。
+- 参数 `index`：输出分配到的位下标。
+- 返回：存在空闲位返回 true。
+#### `FreeSlotBitset::Release`（方法）
+
+```cpp
+static bool Release(UInt8* bits, SizeType bitCount, SizeType index)
+```
+
+释放位图中指定槽位。
+
+- 参数 `bits`：位图字节数组。
+- 参数 `bitCount`：总位数。
+- 参数 `index`：待释放的位下标。
+- 返回：下标合法且原为占用状态返回 true。
 ## ASL/Collections/GapBuffer.h
 
 #### `GapBuffer`（类型）
@@ -14306,6 +14397,38 @@ inline void Swap(List<T, Allocator>& lhs, List<T, Allocator>& rhs) noexcept
 - 参数 `lhs`：第一个列表，交换后持有 rhs 原先的内容。
 - 参数 `rhs`：第二个列表，交换后持有 lhs 原先的内容。
 - 说明：noexcept，常数时间；等价于 lhs.Swap(rhs)。
+## ASL/Collections/MergeAdjacentRanges.h
+
+#### `MergeAdjacentRanges`（类型）
+
+```cpp
+class MergeAdjacentRanges final {
+```
+
+相邻区间归并工具。
+
+#### `MergeAdjacentRanges::MergeAdjacentRanges`（方法）
+
+```cpp
+MergeAdjacentRanges()
+```
+
+静态类，禁止实例化。
+
+#### `MergeAdjacentRanges::Merge`（方法）
+
+```cpp
+static SizeType Merge(const Int32* starts, const Int32* ends, SizeType count, Int32* outStarts, Int32* outEnds)
+```
+
+归并按起点升序排列且闭口的重叠或相邻整数区间。
+
+- 参数 `starts`：区间起点数组。
+- 参数 `ends`：区间终点数组（含端点）。
+- 参数 `count`：区间个数。
+- 参数 `outStarts`：输出起点数组。
+- 参数 `outEnds`：输出终点数组。
+- 返回：归并后区间个数。
 ## ASL/Collections/OrderedDictionary.h
 
 #### `OrderedDictionary`（类型）
@@ -15427,6 +15550,48 @@ std::vector<T> ToVector() const
 
 导出为普通数组。
 
+## ASL/Collections/PriorityBucketQueue.h
+
+#### `PriorityBucketQueue`（类型）
+
+```cpp
+class PriorityBucketQueue final {
+```
+
+优先级桶计数队列工具。
+
+#### `PriorityBucketQueue::PriorityBucketQueue`（方法）
+
+```cpp
+PriorityBucketQueue()
+```
+
+静态类，禁止实例化。
+
+#### `PriorityBucketQueue::Push`（方法）
+
+```cpp
+static bool Push(UInt32* counts, SizeType bucketCount, UInt32 priority)
+```
+
+在桶计数数组中入队一个整数优先级。
+
+- 参数 `counts`：各优先级桶的计数数组。
+- 参数 `bucketCount`：桶数量。
+- 参数 `priority`：优先级下标。
+- 返回：下标合法返回 true。
+#### `PriorityBucketQueue::Pop`（方法）
+
+```cpp
+static bool Pop(UInt32* counts, SizeType bucketCount, UInt32& priority)
+```
+
+从最高优先级非空桶中出队一个元素。
+
+- 参数 `counts`：各优先级桶的计数数组。
+- 参数 `bucketCount`：桶数量。
+- 参数 `priority`：输出出队优先级。
+- 返回：队列非空返回 true。
 ## ASL/Collections/PriorityQueue.h
 
 #### `PriorityQueue`（类型）
@@ -17108,6 +17273,35 @@ inline void Swap(Rope& left, Rope& right) noexcept
 
 - 参数 `left`：左操作数。
 - 参数 `right`：右操作数。
+## ASL/Collections/RoundRobinSelector.h
+
+#### `RoundRobinSelector`（类型）
+
+```cpp
+class RoundRobinSelector final {
+```
+
+轮询游标工具。
+
+#### `RoundRobinSelector::RoundRobinSelector`（方法）
+
+```cpp
+RoundRobinSelector()
+```
+
+静态类，禁止实例化。
+
+#### `RoundRobinSelector::Next`（方法）
+
+```cpp
+static SizeType Next(SizeType& cursor, SizeType count)
+```
+
+返回当前游标并将其循环推进到下一位置。
+
+- 参数 `cursor`：游标引用，函数内取模更新。
+- 参数 `count`：可选总数。
+- 返回：count 为 0 时返回 InvalidIndex，否则返回推进前的下标。
 ## ASL/Collections/SkewHeap.h
 
 #### `SkewHeap`（类型）
@@ -17487,6 +17681,37 @@ UInt32 Level() const noexcept
 当前最高层级（诊断用）。
 
 - 返回：层级数。
+## ASL/Collections/SlidingWindowMin.h
+
+#### `SlidingWindowMin`（类型）
+
+```cpp
+class SlidingWindowMin final {
+```
+
+滑动窗口最小值工具。
+
+#### `SlidingWindowMin::SlidingWindowMin`（方法）
+
+```cpp
+SlidingWindowMin()
+```
+
+静态类，禁止实例化。
+
+#### `SlidingWindowMin::Compute`（方法）
+
+```cpp
+static SizeType Compute(const Int32* data, SizeType count, SizeType window, Int32* output)
+```
+
+用单调队列计算每个定长窗口的最小值。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口宽度，需大于 0。
+- 参数 `output`：输出缓冲区，长度为 count - window + 1。
+- 返回：输出窗口最小值个数；参数非法返回 0。
 ## ASL/Collections/SmallOrderedSet.h
 
 #### `SmallOrderedSet`（类型）

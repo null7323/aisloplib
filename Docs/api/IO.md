@@ -4,32 +4,37 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 53 |
-| 类型 / 别名 | 213 |
-| 方法 / 函数 | 1077 |
+| 头文件 | 58 |
+| 类型 / 别名 | 218 |
+| 方法 / 函数 | 1087 |
 | 字段 | 142 |
 | 枚举值 | 113 |
-| 符号总数 | 1545 |
-| 已文档化 | 1545 |
+| 符号总数 | 1560 |
+| 已文档化 | 1560 |
 
 ## 头文件
 
 - `ASL/IO/AtomicFile.h`
+- `ASL/IO/ByteSizeAlign.h`
 - `ASL/IO/Directory.h`
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
 - `ASL/IO/FileExtensionLower.h`
 - `ASL/IO/FileLock.h`
+- `ASL/IO/FileNameStem.h`
 - `ASL/IO/FileSystem.h`
 - `ASL/IO/FileSystemInfo.h`
 - `ASL/IO/FileSystemWatcher.h`
 - `ASL/IO/IO.h`
 - `ASL/IO/LineAccumulator.h`
+- `ASL/IO/LineEndingNormalize.h`
 - `ASL/IO/LineEndingStyle.h`
 - `ASL/IO/LinePrefix.h`
 - `ASL/IO/LineTail.h`
+- `ASL/IO/ParentSegment.h`
 - `ASL/IO/Path.h`
 - `ASL/IO/PathCommonRoot.h`
+- `ASL/IO/PathDepth.h`
 - `ASL/IO/PathSegments.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
@@ -230,6 +235,35 @@ static bool WriteAllText(const String& path, const String& text, bool withBom = 
 - 参数 `text`：文本。
 - 参数 `withBom`：是否写 UTF-8 BOM。
 - 返回：成功时 true。
+## ASL/IO/ByteSizeAlign.h
+
+#### `ByteSizeAlign`（类型）
+
+```cpp
+class ByteSizeAlign final {
+```
+
+字节对齐向上取整工具。
+
+#### `ByteSizeAlign::ByteSizeAlign`（方法）
+
+```cpp
+ByteSizeAlign()
+```
+
+静态类，禁止实例化。
+
+#### `ByteSizeAlign::Align`（方法）
+
+```cpp
+static SizeType Align(SizeType size, SizeType alignment)
+```
+
+将字节数向上对齐到指定边界。
+
+- 参数 `size`：原始字节数。
+- 参数 `alignment`：对齐边界，需大于 0。
+- 返回：对齐后的字节数；alignment 为 0 时返回原值。
 ## ASL/IO/Directory.h
 
 #### `Directory`（类型）
@@ -982,6 +1016,35 @@ bool Release() noexcept
 释放锁并关闭文件（幂等）。
 
 - 返回：原本持有锁并成功释放时 true。
+## ASL/IO/FileNameStem.h
+
+#### `FileNameStem`（类型）
+
+```cpp
+class FileNameStem final {
+```
+
+文件名主干提取工具。
+
+#### `FileNameStem::FileNameStem`（方法）
+
+```cpp
+FileNameStem()
+```
+
+静态类，禁止实例化。
+
+#### `FileNameStem::Extract`（方法）
+
+```cpp
+static SizeType Extract(StringView path, String& output)
+```
+
+提取路径末段中去掉最后一个扩展名后的主干。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出主干（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/FileSystem.h
 
 #### `GetLastSystemError`（方法）
@@ -2214,6 +2277,35 @@ void Reset() noexcept
 
 清空状态。
 
+## ASL/IO/LineEndingNormalize.h
+
+#### `LineEndingNormalize`（类型）
+
+```cpp
+class LineEndingNormalize final {
+```
+
+换行风格归一化工具。
+
+#### `LineEndingNormalize::LineEndingNormalize`（方法）
+
+```cpp
+LineEndingNormalize()
+```
+
+静态类，禁止实例化。
+
+#### `LineEndingNormalize::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+将 CRLF 与裸 CR 统一转换为 LF。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/LineEndingStyle.h
 
 #### `LineEndingCounts`（类型）
@@ -2363,6 +2455,35 @@ void Clear() noexcept
 清空保留的行、残缺行与累计计数，使对象回到初始状态。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/IO/ParentSegment.h
+
+#### `ParentSegment`（类型）
+
+```cpp
+class ParentSegment final {
+```
+
+父路径提取工具。
+
+#### `ParentSegment::ParentSegment`（方法）
+
+```cpp
+ParentSegment()
+```
+
+静态类，禁止实例化。
+
+#### `ParentSegment::Extract`（方法）
+
+```cpp
+static bool Extract(StringView path, String& output)
+```
+
+提取去除最后一段后的父路径，保留原有分隔符。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出父路径（先清空）。
+- 返回：存在父路径返回 true，根段或无分隔符返回 false。
 ## ASL/IO/Path.h
 
 #### `NativePath`（别名）
@@ -2891,6 +3012,34 @@ static SizeType CommonRoot(StringView left, StringView right, String& output)
 - 参数 `right`：右路径。
 - 参数 `output`：输出公共根（先清空）。
 - 返回：输出字节数；无公共段返回 0。
+## ASL/IO/PathDepth.h
+
+#### `PathDepth`（类型）
+
+```cpp
+class PathDepth final {
+```
+
+路径层级深度工具。
+
+#### `PathDepth::PathDepth`（方法）
+
+```cpp
+PathDepth()
+```
+
+静态类，禁止实例化。
+
+#### `PathDepth::Count`（方法）
+
+```cpp
+static SizeType Count(StringView path)
+```
+
+统计路径中的有效层级数，忽略空段与单点段。
+
+- 参数 `path`：路径文本，斜杠与反斜杠均视为分隔符。
+- 返回：有效路径段个数。
 ## ASL/IO/PathSegments.h
 
 #### `PathSegments`（类型）

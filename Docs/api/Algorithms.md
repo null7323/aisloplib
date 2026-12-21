@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 180 |
-| 类型 / 别名 | 284 |
-| 方法 / 函数 | 1193 |
+| 头文件 | 187 |
+| 类型 / 别名 | 291 |
+| 方法 / 函数 | 1207 |
 | 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1702 |
-| 已文档化 | 1702 |
+| 符号总数 | 1723 |
+| 已文档化 | 1723 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/Algorithms/CartesianTree.h`
 - `ASL/Algorithms/CentroidDecomposition.h`
 - `ASL/Algorithms/ChebyshevPolynomial.h`
+- `ASL/Algorithms/CombinationNext.h`
 - `ASL/Algorithms/CombinatorialOptimization.h`
 - `ASL/Algorithms/ConsistentHashing.h`
 - `ASL/Algorithms/ContinuedFraction.h`
@@ -63,12 +64,14 @@
 - `ASL/Algorithms/IntervalUnion.h`
 - `ASL/Algorithms/IntroSortLite.h`
 - `ASL/Algorithms/KShortestPaths.h`
+- `ASL/Algorithms/KthSmallest.h`
 - `ASL/Algorithms/LevenshteinAutomaton.h`
 - `ASL/Algorithms/LiChaoTree.h`
 - `ASL/Algorithms/LinearBasis.h`
 - `ASL/Algorithms/LinearSorts.h`
 - `ASL/Algorithms/LinkCutTree.h`
 - `ASL/Algorithms/LocalitySensitive.h`
+- `ASL/Algorithms/LongestRun.h`
 - `ASL/Algorithms/LyndonFactorization.h`
 - `ASL/Algorithms/Manacher.h`
 - `ASL/Algorithms/MaxProductSubarray.h`
@@ -77,6 +80,7 @@
 - `ASL/Algorithms/MaximumIndependentSet.h`
 - `ASL/Algorithms/MedianStream.h`
 - `ASL/Algorithms/MergeSortTree.h`
+- `ASL/Algorithms/MergeSorted.h`
 - `ASL/Algorithms/MerkleTree.h`
 - `ASL/Algorithms/MetricIndex.h`
 - `ASL/Algorithms/MinCostMaxFlow.h`
@@ -92,15 +96,18 @@
 - `ASL/Algorithms/MoveToFront.h`
 - `ASL/Algorithms/Octree.h`
 - `ASL/Algorithms/OrderStatisticTree.h`
+- `ASL/Algorithms/PalindromeCount.h`
 - `ASL/Algorithms/PeakElement.h`
 - `ASL/Algorithms/PolynomialAlgorithms.h`
 - `ASL/Algorithms/PolynomialInterpolation.h`
+- `ASL/Algorithms/PrefixXor.h`
 - `ASL/Algorithms/RadixSort.h`
 - `ASL/Algorithms/RadixSortLsd.h`
 - `ASL/Algorithms/RadixTree.h`
 - `ASL/Algorithms/RangeStructures.h`
 - `ASL/Algorithms/RendezvousHashing.h`
 - `ASL/Algorithms/ReservoirSampling.h`
+- `ASL/Algorithms/RotateRight.h`
 - `ASL/Algorithms/Search.h`
 - `ASL/Algorithms/SearchTrees.h`
 - `ASL/Algorithms/SegmentTree.h`
@@ -3171,6 +3178,35 @@ static bool Build(const UndirectedEdge* edges, SizeType edgeCount, UInt32 vertex
 
 构建重心树，返回是否成功。
 
+## ASL/Algorithms/CombinationNext.h
+
+#### `CombinationNext`（类型）
+
+```cpp
+class CombinationNext final {
+```
+
+等势组合位掩码递增工具。
+
+#### `CombinationNext::CombinationNext`（方法）
+
+```cpp
+CombinationNext()
+```
+
+静态类，禁止实例化。
+
+#### `CombinationNext::Next`（方法）
+
+```cpp
+static bool Next(UInt32 mask, UInt32& next)
+```
+
+用 Gosper 掩码求具有相同置位个数的下一个组合。
+
+- 参数 `mask`：当前位掩码。
+- 参数 `next`：输出下一个组合掩码。
+- 返回：存在更高位的同势组合返回 true，否则返回 false。
 ## ASL/Algorithms/CombinatorialOptimization.h
 
 #### `KnapsackResult`（类型）
@@ -6101,6 +6137,37 @@ static std::vector<KShortestPath> Compute( const std::vector<std::vector<KShorte
 - 参数 `target`：终点。
 - 参数 `k`：路径数。
 - 返回：按代价升序的结果（可能少于 k，若不存在更多路径）。
+## ASL/Algorithms/KthSmallest.h
+
+#### `KthSmallest`（类型）
+
+```cpp
+class KthSmallest final {
+```
+
+第 K 小元素工具。
+
+#### `KthSmallest::KthSmallest`（方法）
+
+```cpp
+KthSmallest()
+```
+
+静态类，禁止实例化。
+
+#### `KthSmallest::Find`（方法）
+
+```cpp
+static bool Find(Int32* data, SizeType count, SizeType k, Int32& value)
+```
+
+返回数组升序排列后第 k 小的元素（1 起算），使用快速选择平均线性时间。
+
+- 参数 `data`：输入数组，允许被重排。
+- 参数 `count`：元素个数。
+- 参数 `k`：序号（从 1 开始）。
+- 参数 `value`：输出第 k 小的值。
+- 返回：参数合法返回 true。
 ## ASL/Algorithms/LevenshteinAutomaton.h
 
 #### `LevenshteinAutomaton`（类型）
@@ -6576,6 +6643,35 @@ static Float64 CollisionProbability(Float64 similarity, SizeType groups, SizeTyp
 - 参数 `bits`：每组位数。
 - 返回：至少一组相同的概率；参数非法时返回 0。
 - 说明：SimHash 的位**不是**独立的，所以这只是个上界估计，不能当作精确召回率。 测试里只用它做「相似度越高、概率越大」的单调性检查，不用来断言具体数值。
+## ASL/Algorithms/LongestRun.h
+
+#### `LongestRun`（类型）
+
+```cpp
+class LongestRun final {
+```
+
+最长连续等值段工具。
+
+#### `LongestRun::LongestRun`（方法）
+
+```cpp
+LongestRun()
+```
+
+静态类，禁止实例化。
+
+#### `LongestRun::Length`（方法）
+
+```cpp
+static SizeType Length(const Int32* data, SizeType count)
+```
+
+计算数组中相邻元素值相同的最长连续段长度。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 返回：最长等值段长度；空数组返回 0。
 ## ASL/Algorithms/Manacher.h
 
 #### `PalindromeResult`（类型）
@@ -6711,6 +6807,38 @@ static Int64 MaxProduct(const Int64* data, SizeType count) noexcept
 - 参数 `data`：整数数组。
 - 参数 `count`：元素个数。
 - 返回：最大乘积；空输入返回 0。
+## ASL/Algorithms/MergeSorted.h
+
+#### `MergeSorted`（类型）
+
+```cpp
+class MergeSorted final {
+```
+
+有序区间归并工具。
+
+#### `MergeSorted::MergeSorted`（方法）
+
+```cpp
+MergeSorted()
+```
+
+静态类，禁止实例化。
+
+#### `MergeSorted::Apply`（方法）
+
+```cpp
+static SizeType Apply(const Int32* a, SizeType countA, const Int32* b, SizeType countB, Int32* output)
+```
+
+将两个升序数组归并到输出缓冲区。
+
+- 参数 `a`：第一个升序数组。
+- 参数 `countA`：第一个数组长度。
+- 参数 `b`：第二个升序数组。
+- 参数 `countB`：第二个数组长度。
+- 参数 `output`：输出缓冲区，容量至少为 countA + countB。
+- 返回：输出元素个数。
 ## ASL/Algorithms/MerkleTree.h
 
 #### `MerkleTreeDefaultHash`（类型）
@@ -7764,6 +7892,34 @@ SizeType PointCount() const noexcept
 已插入点的数量（按用户下标上限计）。
 
 - 返回：点数组长度。
+## ASL/Algorithms/PalindromeCount.h
+
+#### `PalindromeCount`（类型）
+
+```cpp
+class PalindromeCount final {
+```
+
+回文子串计数工具。
+
+#### `PalindromeCount::PalindromeCount`（方法）
+
+```cpp
+PalindromeCount()
+```
+
+静态类，禁止实例化。
+
+#### `PalindromeCount::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text)
+```
+
+以中心扩展法统计字符串中所有回文子串数量（含单字符）。
+
+- 参数 `text`：输入文本。
+- 返回：回文子串总数。
 ## ASL/Algorithms/PeakElement.h
 
 #### `PeakElement`（类型）
@@ -8191,6 +8347,36 @@ static std::vector<Int64> OrConvolution( const std::vector<Int64>& left, const s
 
 OR 卷积：c[k] = Σ_{i|j=k} a[i]·b[j]。
 
+## ASL/Algorithms/PrefixXor.h
+
+#### `PrefixXor`（类型）
+
+```cpp
+class PrefixXor final {
+```
+
+前缀异或工具。
+
+#### `PrefixXor::PrefixXor`（方法）
+
+```cpp
+PrefixXor()
+```
+
+静态类，禁止实例化。
+
+#### `PrefixXor::Compute`（方法）
+
+```cpp
+static SizeType Compute(const UInt32* data, SizeType count, UInt32* output)
+```
+
+计算无符号 32 位数组的前缀异或序列。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出缓冲区，长度至少为 count。
+- 返回：输出元素个数。
 ## ASL/Algorithms/RangeStructures.h
 
 #### `IntervalUnion`（类型）
@@ -8664,6 +8850,36 @@ SizeType Distance(UInt32 a, UInt32 b) const noexcept
 - 参数 `a`：第一个节点。
 - 参数 `b`：第二个节点。
 - 返回：边数；不在同一棵树返回 `Unreachable`。
+## ASL/Algorithms/RotateRight.h
+
+#### `RotateRight`（类型）
+
+```cpp
+class RotateRight final {
+```
+
+区间右旋工具。
+
+#### `RotateRight::RotateRight`（方法）
+
+```cpp
+RotateRight()
+```
+
+静态类，禁止实例化。
+
+#### `RotateRight::Apply`（方法）
+
+```cpp
+static SizeType Apply(Int32* data, SizeType count, SizeType shift)
+```
+
+将整数区间循环右移指定位数，原地反转三次完成。
+
+- 参数 `data`：待旋转数组。
+- 参数 `count`：元素个数。
+- 参数 `shift`：右移位数，按 count 取模。
+- 返回：规范化的实际右移位数；空区间返回 0。
 ## ASL/Algorithms/Search.h
 
 #### `Searching`（类型）

@@ -4,19 +4,21 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 22 |
-| 类型 / 别名 | 69 |
-| 方法 / 函数 | 483 |
+| 头文件 | 27 |
+| 类型 / 别名 | 74 |
+| 方法 / 函数 | 495 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 640 |
-| 已文档化 | 640 |
+| 符号总数 | 657 |
+| 已文档化 | 657 |
 
 ## 头文件
 
 - `ASL/Serialization/Base62.h`
 - `ASL/Serialization/Base64LineWrap.h`
 - `ASL/Serialization/BitFlagText.h`
+- `ASL/Serialization/CsvFieldEscape.h`
+- `ASL/Serialization/HexDumpLine.h`
 - `ASL/Serialization/HexInt.h`
 - `ASL/Serialization/IntArrayCodec.h`
 - `ASL/Serialization/Json.h`
@@ -31,9 +33,12 @@
 - `ASL/Serialization/Protobuf.h`
 - `ASL/Serialization/QuotedStringList.h`
 - `ASL/Serialization/Serialization.h`
+- `ASL/Serialization/TlvEncode.h`
 - `ASL/Serialization/Utf8CodePointWriter.h`
 - `ASL/Serialization/Utf8JsonReader.h`
 - `ASL/Serialization/Utf8JsonWriter.h`
+- `ASL/Serialization/VarintDecode.h`
+- `ASL/Serialization/ZigZagCodec.h`
 - `ASL/Serialization/Json/JsonCanonical.h`
 - `ASL/Serialization/Json/JsonNode.h`
 
@@ -193,6 +198,65 @@ static bool Decode(StringView text, const StringView* names, SizeType count, UIn
 - 参数 `count`：名称数量。
 - 参数 `flags`：输出位集合（先清零）。
 - 返回：全部名称合法返回 true。
+## ASL/Serialization/CsvFieldEscape.h
+
+#### `CsvFieldEscape`（类型）
+
+```cpp
+class CsvFieldEscape final {
+```
+
+CSV 字段转义工具。
+
+#### `CsvFieldEscape::CsvFieldEscape`（方法）
+
+```cpp
+CsvFieldEscape()
+```
+
+静态类，禁止实例化。
+
+#### `CsvFieldEscape::Escape`（方法）
+
+```cpp
+static SizeType Escape(StringView field, String& output)
+```
+
+必要时为 CSV 字段加双引号并把内部双引号翻倍。
+
+- 参数 `field`：原始字段。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+## ASL/Serialization/HexDumpLine.h
+
+#### `HexDumpLine`（类型）
+
+```cpp
+class HexDumpLine final {
+```
+
+单行十六进制转储工具。
+
+#### `HexDumpLine::HexDumpLine`（方法）
+
+```cpp
+HexDumpLine()
+```
+
+静态类，禁止实例化。
+
+#### `HexDumpLine::Format`（方法）
+
+```cpp
+static SizeType Format(const UInt8* data, SizeType length, String& output)
+```
+
+将字节序列格式化为大写十六进制并以空格分隔。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Serialization/HexInt.h
 
 #### `HexInt`（类型）
@@ -4361,6 +4425,48 @@ ZigZag 解码。
 
 - 参数 `value`：无符号 ZigZag 值。
 - 返回：原始有符号值。
+## ASL/Serialization/TlvEncode.h
+
+#### `TlvEncode`（类型）
+
+```cpp
+class TlvEncode final {
+```
+
+单字节长度 TLV 编解码工具。
+
+#### `TlvEncode::TlvEncode`（方法）
+
+```cpp
+TlvEncode()
+```
+
+静态类，禁止实例化。
+
+#### `TlvEncode::Write`（方法）
+
+```cpp
+static SizeType Write(UInt8 tag, StringView value, String& output)
+```
+
+写入 tag + 单字节长度 + 值的 TLV 记录。
+
+- 参数 `tag`：标签字节。
+- 参数 `value`：值文本。
+- 参数 `output`：输出字符串（追加）。
+- 返回：写入的字节数；值超过 255 字节返回 0。
+#### `TlvEncode::TryRead`（方法）
+
+```cpp
+static bool TryRead(StringView data, UInt8& tag, StringView& value)
+```
+
+从缓冲区读取一条 TLV 记录。
+
+- 参数 `data`：输入字节视图。
+- 参数 `tag`：输出标签字节。
+- 参数 `value`：输出值视图。
+- 返回：记录完整返回 true。
 ## ASL/Serialization/Utf8CodePointWriter.h
 
 #### `Utf8CodePointWriter`（类型）
@@ -5329,6 +5435,75 @@ String ToText() const
 取全部输出（纯内存模式）。空文档返回**空字符串**而不是默认构造的 String—— 后者 CStr() 是 nullptr，调用方 `std::string(writer.ToText().CStr())` 会崩。
 
 - 返回：返回由缓冲字节直接构造的 `String`（按 UTF-8 解释）；空缓冲返回空串而非空指针。
+## ASL/Serialization/VarintDecode.h
+
+#### `VarintDecode`（类型）
+
+```cpp
+class VarintDecode final {
+```
+
+无符号 LEB128 解码工具。
+
+#### `VarintDecode::VarintDecode`（方法）
+
+```cpp
+VarintDecode()
+```
+
+静态类，禁止实例化。
+
+#### `VarintDecode::Decode`（方法）
+
+```cpp
+static bool Decode(const UInt8* data, SizeType length, UInt64& value, SizeType& consumed)
+```
+
+从字节缓冲区解码无符号 LEB128 变长整数。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：可用字节数。
+- 参数 `value`：输出解码值。
+- 参数 `consumed`：输出消耗字节数。
+- 返回：完整终止且不超过 10 字节返回 true。
+## ASL/Serialization/ZigZagCodec.h
+
+#### `ZigZagCodec`（类型）
+
+```cpp
+class ZigZagCodec final {
+```
+
+ZigZag 有符号变长编码映射工具。
+
+#### `ZigZagCodec::ZigZagCodec`（方法）
+
+```cpp
+ZigZagCodec()
+```
+
+静态类，禁止实例化。
+
+#### `ZigZagCodec::Encode`（方法）
+
+```cpp
+static UInt32 Encode(Int32 value)
+```
+
+将有符号 32 位整数映射为无符号 ZigZag 编码值。
+
+- 参数 `value`：有符号整数。
+- 返回：无符号编码值。
+#### `ZigZagCodec::Decode`（方法）
+
+```cpp
+static Int32 Decode(UInt32 encoded)
+```
+
+将 ZigZag 无符号值还原为有符号 32 位整数。
+
+- 参数 `encoded`：无符号编码值。
+- 返回：原始有符号整数。
 ## ASL/Serialization/Json/JsonCanonical.h
 
 #### `AppendQuoted`（方法）

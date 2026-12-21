@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 83 |
-| 类型 / 别名 | 221 |
-| 方法 / 函数 | 940 |
+| 头文件 | 91 |
+| 类型 / 别名 | 229 |
+| 方法 / 函数 | 956 |
 | 字段 | 210 |
 | 枚举值 | 123 |
-| 符号总数 | 1494 |
-| 已文档化 | 1494 |
+| 符号总数 | 1518 |
+| 已文档化 | 1518 |
 
 ## 头文件
 
 - `ASL/Text/AcronymFormat.h`
 - `ASL/Text/AhoCorasick.h`
 - `ASL/Text/AnsiText.h`
+- `ASL/Text/AsciiCaseFold.h`
 - `ASL/Text/Base32Encoding.h`
 - `ASL/Text/Base58.h`
 - `ASL/Text/Base85Encoding.h`
@@ -36,7 +37,9 @@
 - `ASL/Text/GraphemeClusters.h`
 - `ASL/Text/HexColor.h`
 - `ASL/Text/HtmlEntities.h`
+- `ASL/Text/IndentBlock.h`
 - `ASL/Text/LexicalCast.h`
+- `ASL/Text/LineColumnMap.h`
 - `ASL/Text/LineIndex.h`
 - `ASL/Text/MarkdownRenderer.h`
 - `ASL/Text/MorseCode.h`
@@ -49,20 +52,25 @@
 - `ASL/Text/PluralRules.h`
 - `ASL/Text/PorterStemmer.h`
 - `ASL/Text/PrattParser.h`
+- `ASL/Text/PunctuationStrip.h`
+- `ASL/Text/QuoteAwareSplit.h`
 - `ASL/Text/RegularExpressions.h`
 - `ASL/Text/ReverseWords.h`
 - `ASL/Text/RollingHash.h`
 - `ASL/Text/RomanNumeral.h`
 - `ASL/Text/RopeText.h`
+- `ASL/Text/RunLengthEncode.h`
 - `ASL/Text/SecretMasking.h`
 - `ASL/Text/SentenceCase.h`
 - `ASL/Text/Slugify.h`
+- `ASL/Text/SnakeToCamel.h`
 - `ASL/Text/Sparkline.h`
 - `ASL/Text/SprintfFormat.h`
 - `ASL/Text/StringAlgorithms.h`
 - `ASL/Text/StringFormat.h`
 - `ASL/Text/StringSimilarity.h`
 - `ASL/Text/StructuredFormats.h`
+- `ASL/Text/SubsequenceMatch.h`
 - `ASL/Text/TemplateRenderer.h`
 - `ASL/Text/Text.h`
 - `ASL/Text/TextFormatting.h`
@@ -407,6 +415,35 @@ static String Pad(const String& text, SizeType width, WidthAlignment alignment =
 - 参数 `width`：目标列数。
 - 参数 `alignment`：对齐方式。
 - 返回：补齐后的文本；原文本已够宽时原样返回。
+## ASL/Text/AsciiCaseFold.h
+
+#### `AsciiCaseFold`（类型）
+
+```cpp
+class AsciiCaseFold final {
+```
+
+ASCII 大小写折叠工具。
+
+#### `AsciiCaseFold::AsciiCaseFold`（方法）
+
+```cpp
+AsciiCaseFold()
+```
+
+静态类，禁止实例化。
+
+#### `AsciiCaseFold::Fold`（方法）
+
+```cpp
+static SizeType Fold(StringView text, String& output)
+```
+
+将 ASCII 大写字母折叠为小写，其他字节原样保留。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/BaseEncoding.h
 
 #### `MakeDecodeTable`（方法）
@@ -2595,6 +2632,36 @@ static String DecodeLenient(const String& text)
 
 - 参数 `text`：输入文本。
 - 返回：实体还原后的文本；非法实体按策略保留或替换为 U+FFFD。
+## ASL/Text/IndentBlock.h
+
+#### `IndentBlock`（类型）
+
+```cpp
+class IndentBlock final {
+```
+
+多行文本块缩进工具。
+
+#### `IndentBlock::IndentBlock`（方法）
+
+```cpp
+IndentBlock()
+```
+
+静态类，禁止实例化。
+
+#### `IndentBlock::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output, StringView indent = StringView(" "))
+```
+
+为文本中每个非空行添加固定缩进前缀。
+
+- 参数 `text`：输入多行文本。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `indent`：缩进前缀，默认四个空格。
+- 返回：输出字节数。
 ## ASL/Text/LexicalCast.h
 
 #### `BadLexicalCast`（类型）
@@ -2776,6 +2843,37 @@ bool TryLexicalCast(StringView text, Target& result)
 - 参数 `result`：输出：转换结果。
 - 类型参数 `Target`：目标类型。
 - 返回：成功时返回 true。
+## ASL/Text/LineColumnMap.h
+
+#### `LineColumnMap`（类型）
+
+```cpp
+class LineColumnMap final {
+```
+
+字节偏移到行列定位工具。
+
+#### `LineColumnMap::LineColumnMap`（方法）
+
+```cpp
+LineColumnMap()
+```
+
+静态类，禁止实例化。
+
+#### `LineColumnMap::Locate`（方法）
+
+```cpp
+static bool Locate(StringView text, SizeType offset, SizeType& line, SizeType& column)
+```
+
+把文本中的字节偏移转换为 1 起算的行号与列号。
+
+- 参数 `text`：输入文本。
+- 参数 `offset`：字节偏移，允许等于文本长度。
+- 参数 `line`：输出行号（从 1 开始）。
+- 参数 `column`：输出列号（从 1 开始）。
+- 返回：偏移在有效范围内返回 true。
 ## ASL/Text/LineIndex.h
 
 #### `LineIndex`（类型）
@@ -4446,6 +4544,66 @@ static std::string Stem(const std::string& word)
 
 返回 word 的词干。
 
+## ASL/Text/PunctuationStrip.h
+
+#### `PunctuationStrip`（类型）
+
+```cpp
+class PunctuationStrip final {
+```
+
+ASCII 标点剔除工具。
+
+#### `PunctuationStrip::PunctuationStrip`（方法）
+
+```cpp
+PunctuationStrip()
+```
+
+静态类，禁止实例化。
+
+#### `PunctuationStrip::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+剔除文本中的 ASCII 可打印标点字符，保留字母、数字、空白与其他字节。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+## ASL/Text/QuoteAwareSplit.h
+
+#### `QuoteAwareSplit`（类型）
+
+```cpp
+class QuoteAwareSplit final {
+```
+
+引号感知首次分割工具。
+
+#### `QuoteAwareSplit::QuoteAwareSplit`（方法）
+
+```cpp
+QuoteAwareSplit()
+```
+
+静态类，禁止实例化。
+
+#### `QuoteAwareSplit::Split`（方法）
+
+```cpp
+static bool Split(StringView text, char delimiter, String& left, String& right)
+```
+
+在双引号之外查找首个分隔符并将文本拆成两段。
+
+- 参数 `text`：输入文本。
+- 参数 `delimiter`：分隔字符。
+- 参数 `left`：输出左段（先清空）。
+- 参数 `right`：输出右段（先清空）。
+- 返回：找到分隔符返回 true，引号内或不存在时返回 false。
 ## ASL/Text/RegularExpressions.h
 
 #### `RegexOptions`（类型）
@@ -5247,6 +5405,35 @@ static SizeType Reverse(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Text/RunLengthEncode.h
+
+#### `RunLengthEncode`（类型）
+
+```cpp
+class RunLengthEncode final {
+```
+
+游程长度编码工具。
+
+#### `RunLengthEncode::RunLengthEncode`（方法）
+
+```cpp
+RunLengthEncode()
+```
+
+静态类，禁止实例化。
+
+#### `RunLengthEncode::Encode`（方法）
+
+```cpp
+static SizeType Encode(StringView text, String& output)
+```
+
+将连续相同字节编码为“字符 + 十进制重复次数”。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/SecretMasking.h
 
 #### `SecretMasking`（类型）
@@ -5427,6 +5614,36 @@ class Slugify final {
 
 ASCII slug 生成器；全部为静态函数，无状态且线程安全。
 
+## ASL/Text/SnakeToCamel.h
+
+#### `SnakeToCamel`（类型）
+
+```cpp
+class SnakeToCamel final {
+```
+
+下划线命名转驼峰命名工具。
+
+#### `SnakeToCamel::SnakeToCamel`（方法）
+
+```cpp
+SnakeToCamel()
+```
+
+静态类，禁止实例化。
+
+#### `SnakeToCamel::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output, bool upperFirst = false)
+```
+
+将下划线分词标识符转换为小驼峰或大驼峰命名。
+
+- 参数 `text`：输入标识符。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `upperFirst`：为 true 时首字母大写。
+- 返回：输出字节数。
 ## ASL/Text/StringAlgorithms.h
 
 #### `BasicStringAlgorithms`（类型）
@@ -6485,6 +6702,35 @@ static String RenderTable(const std::vector<std::vector<String>>& rows, const Si
 - 参数 `widths`：列宽。
 - 参数 `columnCount`：列数。
 - 返回：渲染文本（含分隔线）。
+## ASL/Text/SubsequenceMatch.h
+
+#### `SubsequenceMatch`（类型）
+
+```cpp
+class SubsequenceMatch final {
+```
+
+子序列匹配工具。
+
+#### `SubsequenceMatch::SubsequenceMatch`（方法）
+
+```cpp
+SubsequenceMatch()
+```
+
+静态类，禁止实例化。
+
+#### `SubsequenceMatch::IsSubsequence`（方法）
+
+```cpp
+static bool IsSubsequence(StringView pattern, StringView text)
+```
+
+判断模式串是否为文本串的子序列（字符顺序一致，允许跳过）。
+
+- 参数 `pattern`：模式串，空串视为任意文本的子序列。
+- 参数 `text`：目标文本。
+- 返回：匹配成功返回 true。
 ## ASL/Text/Text.h
 
 #### `AffixFast`（类型）

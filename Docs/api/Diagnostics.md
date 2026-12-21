@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 24 |
-| 类型 / 别名 | 116 |
-| 方法 / 函数 | 551 |
+| 头文件 | 28 |
+| 类型 / 别名 | 120 |
+| 方法 / 函数 | 559 |
 | 字段 | 134 |
 | 枚举值 | 72 |
-| 符号总数 | 873 |
-| 已文档化 | 873 |
+| 符号总数 | 885 |
+| 已文档化 | 885 |
 
 ## 头文件
 
@@ -23,15 +23,19 @@
 - `ASL/Diagnostics/EventLog.h`
 - `ASL/Diagnostics/HeapSnapshot.h`
 - `ASL/Diagnostics/HexDump.h`
+- `ASL/Diagnostics/LogSampler.h`
 - `ASL/Diagnostics/LogSeverity.h`
+- `ASL/Diagnostics/MetricSummary.h`
 - `ASL/Diagnostics/Metrics.h`
 - `ASL/Diagnostics/Process.h`
 - `ASL/Diagnostics/PrometheusExporter.h`
+- `ASL/Diagnostics/SeverityThreshold.h`
 - `ASL/Diagnostics/StackTrace.h`
 - `ASL/Diagnostics/StatusSummary.h`
 - `ASL/Diagnostics/Stopwatch.h`
 - `ASL/Diagnostics/TagFilter.h`
 - `ASL/Diagnostics/Trace.h`
+- `ASL/Diagnostics/TraceIdFormat.h`
 - `ASL/Diagnostics/Logging/Logging.h`
 - `ASL/Diagnostics/Tracing/EventSource.h`
 - `Extension/Diagnostics/HealthCheck.h`
@@ -2425,6 +2429,35 @@ static String Dump(const Collections::List<Byte>& data, UInt32 baseAddress = 0, 
 - 参数 `baseAddress`：偏移基数。
 - 参数 `bytesPerLine`：每行字节数。
 - 返回：多行文本。
+## ASL/Diagnostics/LogSampler.h
+
+#### `LogSampler`（类型）
+
+```cpp
+class LogSampler final {
+```
+
+周期日志采样工具。
+
+#### `LogSampler::LogSampler`（方法）
+
+```cpp
+LogSampler()
+```
+
+静态类，禁止实例化。
+
+#### `LogSampler::ShouldLog`（方法）
+
+```cpp
+static bool ShouldLog(SizeType& counter, SizeType everyN)
+```
+
+按调用计数每间隔 N 次放行一次日志。
+
+- 参数 `counter`：调用计数引用，每次调用递增。
+- 参数 `everyN`：采样间隔，需大于 0。
+- 返回：本次应当记录日志返回 true。
 ## ASL/Diagnostics/LogSeverity.h
 
 #### `LogSeverityLevel`（类型）
@@ -2542,6 +2575,38 @@ static bool FromInt(Int32 value, LogSeverityLevel& level) noexcept
 - 参数 `value`：整数 0..5。
 - 参数 `level`：输出级别。
 - 返回：范围合法返回 true。
+## ASL/Diagnostics/MetricSummary.h
+
+#### `MetricSummary`（类型）
+
+```cpp
+class MetricSummary final {
+```
+
+无符号样本概要统计工具。
+
+#### `MetricSummary::MetricSummary`（方法）
+
+```cpp
+MetricSummary()
+```
+
+静态类，禁止实例化。
+
+#### `MetricSummary::Compute`（方法）
+
+```cpp
+static bool Compute(const UInt64* samples, SizeType count, UInt64& minVal, UInt64& maxVal, UInt64& sum)
+```
+
+计算无符号 64 位样本的最小值、最大值与总和。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `minVal`：输出最小值。
+- 参数 `maxVal`：输出最大值。
+- 参数 `sum`：输出总和。
+- 返回：样本非空返回 true。
 ## ASL/Diagnostics/Metrics.h
 
 #### `MetricTag`（类型）
@@ -4496,6 +4561,35 @@ String Render() const
 渲染当前快照（不清除累积值）。
 
 - 返回：Prometheus 文本。
+## ASL/Diagnostics/SeverityThreshold.h
+
+#### `SeverityThreshold`（类型）
+
+```cpp
+class SeverityThreshold final {
+```
+
+日志级别阈值判定工具。
+
+#### `SeverityThreshold::SeverityThreshold`（方法）
+
+```cpp
+SeverityThreshold()
+```
+
+静态类，禁止实例化。
+
+#### `SeverityThreshold::Allows`（方法）
+
+```cpp
+static bool Allows(UInt8 severity, UInt8 threshold)
+```
+
+判断给定严重级别是否达到输出阈值（数值越小越严重）。
+
+- 参数 `severity`：日志严重级别。
+- 参数 `threshold`：允许输出的最低严重数值。
+- 返回：severity 小于等于 threshold 返回 true。
 ## ASL/Diagnostics/StackTrace.h
 
 #### `StackFrame`（类型）
@@ -5785,6 +5879,36 @@ static void Flush()
 提供 `Flush` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Diagnostics/TraceIdFormat.h
+
+#### `TraceIdFormat`（类型）
+
+```cpp
+class TraceIdFormat final {
+```
+
+链路追踪 ID 格式化工具。
+
+#### `TraceIdFormat::TraceIdFormat`（方法）
+
+```cpp
+TraceIdFormat()
+```
+
+静态类，禁止实例化。
+
+#### `TraceIdFormat::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 high, UInt64 low, String& output)
+```
+
+将高低 64 位字组合为 32 位定宽小写十六进制追踪 ID。
+
+- 参数 `high`：高 64 位。
+- 参数 `low`：低 64 位。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数，固定为 32。
 ## ASL/Diagnostics/Logging/Logging.h
 
 #### `LogLevel`（类型）
