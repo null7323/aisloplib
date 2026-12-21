@@ -4,19 +4,21 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 18 |
-| 类型 / 别名 | 65 |
-| 方法 / 函数 | 470 |
+| 头文件 | 22 |
+| 类型 / 别名 | 69 |
+| 方法 / 函数 | 483 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 623 |
-| 已文档化 | 623 |
+| 符号总数 | 640 |
+| 已文档化 | 640 |
 
 ## 头文件
 
 - `ASL/Serialization/Base62.h`
 - `ASL/Serialization/Base64LineWrap.h`
 - `ASL/Serialization/BitFlagText.h`
+- `ASL/Serialization/HexInt.h`
+- `ASL/Serialization/IntArrayCodec.h`
 - `ASL/Serialization/Json.h`
 - `ASL/Serialization/JsonConverter.h`
 - `ASL/Serialization/JsonDocument.h`
@@ -27,7 +29,9 @@
 - `ASL/Serialization/JsonSerializer.h`
 - `ASL/Serialization/JsonUnescape.h`
 - `ASL/Serialization/Protobuf.h`
+- `ASL/Serialization/QuotedStringList.h`
 - `ASL/Serialization/Serialization.h`
+- `ASL/Serialization/Utf8CodePointWriter.h`
 - `ASL/Serialization/Utf8JsonReader.h`
 - `ASL/Serialization/Utf8JsonWriter.h`
 - `ASL/Serialization/Json/JsonCanonical.h`
@@ -189,6 +193,90 @@ static bool Decode(StringView text, const StringView* names, SizeType count, UIn
 - 参数 `count`：名称数量。
 - 参数 `flags`：输出位集合（先清零）。
 - 返回：全部名称合法返回 true。
+## ASL/Serialization/HexInt.h
+
+#### `HexInt`（类型）
+
+```cpp
+class HexInt final {
+```
+
+十六进制整数文本工具。
+
+#### `HexInt::HexInt`（方法）
+
+```cpp
+HexInt()
+```
+
+静态类，禁止实例化。
+
+#### `HexInt::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt64& value) noexcept
+```
+
+解析可带 0x/0X 前缀的十六进制整数。
+
+- 参数 `text`：输入文本（不允许空白）。
+- 参数 `value`：输出值。
+- 返回：至少一位数字且无溢出返回 true。
+#### `HexInt::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 value, String& output, bool upper = false, bool prefix = true)
+```
+
+格式化整数为十六进制文本。
+
+- 参数 `value`：整数值。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `upper`：是否大写字母。
+- 参数 `prefix`：是否包含 0x 前缀。
+- 返回：输出字节数。
+## ASL/Serialization/IntArrayCodec.h
+
+#### `IntArrayCodec`（类型）
+
+```cpp
+class IntArrayCodec final {
+```
+
+Int32 小端数组编解码工具。
+
+#### `IntArrayCodec::IntArrayCodec`（方法）
+
+```cpp
+IntArrayCodec()
+```
+
+静态类，禁止实例化。
+
+#### `IntArrayCodec::Encode`（方法）
+
+```cpp
+static SizeType Encode(const Int32* values, SizeType count, Collections::List<UInt8>& output)
+```
+
+编码为 4*count 字节小端序列。
+
+- 参数 `values`：整数数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出字节列表（先清空）。
+- 返回：输出字节数。
+#### `IntArrayCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const UInt8* data, SizeType length, Collections::List<Int32>& output)
+```
+
+解码小端字节序列为 Int32 列表。
+
+- 参数 `data`：字节指针。
+- 参数 `length`：字节数（须为 4 的倍数）。
+- 参数 `output`：输出列表（失败时清空）。
+- 返回：长度合法返回 true。
 ## ASL/Serialization/Json.h
 
 #### `JsonType`（类型）
@@ -3773,6 +3861,49 @@ static bool TryReadFixed64s(const Byte* payload, SizeType length, Collections::L
 - 参数 `length`：载荷字节数。
 - 参数 `values`：输出标量序列。
 - 返回：长度为 8 的倍数时 true。
+## ASL/Serialization/QuotedStringList.h
+
+#### `QuotedStringList`（类型）
+
+```cpp
+class QuotedStringList final {
+```
+
+引号字符串列表编解码工具。
+
+#### `QuotedStringList::QuotedStringList`（方法）
+
+```cpp
+QuotedStringList()
+```
+
+静态类，禁止实例化。
+
+#### `QuotedStringList::Join`（方法）
+
+```cpp
+static SizeType Join(const StringView* items, SizeType count, String& output, char delimiter = ',')
+```
+
+拼接为逗号分隔的带引号列表。
+
+- 参数 `items`：字符串数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `delimiter`：分隔符。
+- 返回：输出字节数。
+#### `QuotedStringList::Split`（方法）
+
+```cpp
+static bool Split(StringView text, Collections::List<String>& output, char delimiter = ',')
+```
+
+解析带引号列表。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出列表（先清空；失败为空）。
+- 参数 `delimiter`：分隔符。
+- 返回：格式合法返回 true。
 ## ASL/Serialization/Serialization.h
 
 #### `BinaryRecordFast`（类型）
@@ -4230,6 +4361,55 @@ ZigZag 解码。
 
 - 参数 `value`：无符号 ZigZag 值。
 - 返回：原始有符号值。
+## ASL/Serialization/Utf8CodePointWriter.h
+
+#### `Utf8CodePointWriter`（类型）
+
+```cpp
+class Utf8CodePointWriter final {
+```
+
+UTF-8 码点写入工具。
+
+#### `Utf8CodePointWriter::Utf8CodePointWriter`（方法）
+
+```cpp
+Utf8CodePointWriter()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8CodePointWriter::IsValid`（方法）
+
+```cpp
+static bool IsValid(UInt32 codePoint) noexcept
+```
+
+判断码点是否可编码。
+
+- 参数 `codePoint`：Unicode 码点。
+- 返回：非代理且不超过 0x10FFFF 返回 true。
+#### `Utf8CodePointWriter::Length`（方法）
+
+```cpp
+static SizeType Length(UInt32 codePoint) noexcept
+```
+
+返回码点的 UTF-8 编码字节数。
+
+- 参数 `codePoint`：Unicode 码点。
+- 返回：1..4；非法返回 0。
+#### `Utf8CodePointWriter::Append`（方法）
+
+```cpp
+static SizeType Append(UInt32 codePoint, String& output)
+```
+
+把码点追加到字符串。
+
+- 参数 `codePoint`：Unicode 码点。
+- 参数 `output`：目标字符串。
+- 返回：追加字节数；非法码点返回 0。
 ## ASL/Serialization/Utf8JsonReader.h
 
 #### `JsonTokenType`（类型）

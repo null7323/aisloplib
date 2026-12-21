@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 50 |
-| 类型 / 别名 | 210 |
-| 方法 / 函数 | 1071 |
+| 头文件 | 53 |
+| 类型 / 别名 | 213 |
+| 方法 / 函数 | 1077 |
 | 字段 | 142 |
 | 枚举值 | 113 |
-| 符号总数 | 1536 |
-| 已文档化 | 1536 |
+| 符号总数 | 1545 |
+| 已文档化 | 1545 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/IO/Directory.h`
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
+- `ASL/IO/FileExtensionLower.h`
 - `ASL/IO/FileLock.h`
 - `ASL/IO/FileSystem.h`
 - `ASL/IO/FileSystemInfo.h`
@@ -25,9 +26,11 @@
 - `ASL/IO/IO.h`
 - `ASL/IO/LineAccumulator.h`
 - `ASL/IO/LineEndingStyle.h`
+- `ASL/IO/LinePrefix.h`
 - `ASL/IO/LineTail.h`
 - `ASL/IO/Path.h`
 - `ASL/IO/PathCommonRoot.h`
+- `ASL/IO/PathSegments.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
@@ -821,6 +824,35 @@ Int64 PreallocationSize
 
 保存 `PreallocationSize` 的状态；类型与取值范围见声明。
 
+## ASL/IO/FileExtensionLower.h
+
+#### `FileExtensionLower`（类型）
+
+```cpp
+class FileExtensionLower final {
+```
+
+小写扩展名提取工具。
+
+#### `FileExtensionLower::FileExtensionLower`（方法）
+
+```cpp
+FileExtensionLower()
+```
+
+静态类，禁止实例化。
+
+#### `FileExtensionLower::Extract`（方法）
+
+```cpp
+static bool Extract(StringView path, String& extension)
+```
+
+提取小写扩展名。
+
+- 参数 `path`：文件路径。
+- 参数 `extension`：输出扩展名（不含点，小写）。
+- 返回：存在非空扩展名返回 true。
 ## ASL/IO/FileLock.h
 
 #### `FileLock`（类型）
@@ -2243,6 +2275,36 @@ static void Detect(StringView text, LineEndingCounts& counts, String& dominant)
 - 参数 `text`：输入文本。
 - 参数 `counts`：输出计数（先清零）。
 - 参数 `dominant`：输出 "lf"、"crlf"、"cr" 或 "none"。
+## ASL/IO/LinePrefix.h
+
+#### `LinePrefix`（类型）
+
+```cpp
+class LinePrefix final {
+```
+
+行前缀添加工具。
+
+#### `LinePrefix::LinePrefix`（方法）
+
+```cpp
+LinePrefix()
+```
+
+静态类，禁止实例化。
+
+#### `LinePrefix::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, StringView prefix, String& output)
+```
+
+给每行文本加前缀。
+
+- 参数 `text`：输入文本。
+- 参数 `prefix`：前缀。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/LineTail.h
 
 #### `LineTail`（类型）
@@ -2829,6 +2891,35 @@ static SizeType CommonRoot(StringView left, StringView right, String& output)
 - 参数 `right`：右路径。
 - 参数 `output`：输出公共根（先清空）。
 - 返回：输出字节数；无公共段返回 0。
+## ASL/IO/PathSegments.h
+
+#### `PathSegments`（类型）
+
+```cpp
+class PathSegments final {
+```
+
+路径分段工具。
+
+#### `PathSegments::PathSegments`（方法）
+
+```cpp
+PathSegments()
+```
+
+静态类，禁止实例化。
+
+#### `PathSegments::Split`（方法）
+
+```cpp
+static SizeType Split(StringView path, Collections::List<String>& segments)
+```
+
+提取路径中的非空非点段。
+
+- 参数 `path`：路径视图。
+- 参数 `segments`：输出段列表（先清空）。
+- 返回：段数量。
 ## ASL/IO/PathTemplate.h
 
 #### `PathTemplate`（类型）

@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--runtime">ASL API 参考 · Runtime</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>26</td></tr>
-<tr><td>类型 / 别名</td><td>97</td></tr>
-<tr><td>方法 / 函数</td><td>661</td></tr>
+<tr><td>头文件</td><td>28</td></tr>
+<tr><td>类型 / 别名</td><td>99</td></tr>
+<tr><td>方法 / 函数</td><td>667</td></tr>
 <tr><td>字段</td><td>16</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>826</td></tr>
-<tr><td>已文档化</td><td>826</td></tr>
+<tr><td>符号总数</td><td>834</td></tr>
+<tr><td>已文档化</td><td>834</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
+<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/ByteOrderText.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/StringHashCombine.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
 <h2 id="asl-runtime-atomicsnowflakeidh">ASL/Runtime/AtomicSnowflakeId.h</h2>
 <h4 id="atomicsnowflakeid类型"><code>AtomicSnowflakeId</code>（类型）</h4>
 <pre><code class="language-cpp">class AtomicSnowflakeId final {</code></pre>
@@ -173,6 +173,21 @@
 <pre><code class="language-cpp">static UInt64 Delay(SizeType attempt, UInt64 baseMs, UInt64 maxMs) noexcept</code></pre>
 <p>计算第 attempt 次重试的延迟毫秒数。</p>
 <ul><li>参数 <code>attempt</code>：从 0 开始的重试序号。</li><li>参数 <code>baseMs</code>：首次基础延迟。</li><li>参数 <code>maxMs</code>：延迟上限。</li><li>返回：延迟毫秒数。</li></ul>
+<h2 id="asl-runtime-byteordertexth">ASL/Runtime/ByteOrderText.h</h2>
+<h4 id="byteordertext类型"><code>ByteOrderText</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteOrderText final {</code></pre>
+<p>字节序文本工具。</p>
+<h4 id="byteordertextbyteordertext方法"><code>ByteOrderText::ByteOrderText</code>（方法）</h4>
+<pre><code class="language-cpp">ByteOrderText()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="byteordertextparse方法"><code>ByteOrderText::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(StringView text, bool&amp; littleEndian) noexcept</code></pre>
+<p>解析字节序名称。</p>
+<ul><li>参数 <code>text</code>：名称文本（大小写不敏感）。</li><li>参数 <code>littleEndian</code>：输出是否小端。</li><li>返回：识别成功返回 true。</li></ul>
+<h4 id="byteordertextformat方法"><code>ByteOrderText::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static const char* Format(bool littleEndian) noexcept</code></pre>
+<p>格式化字节序名称。</p>
+<ul><li>参数 <code>littleEndian</code>：是否小端。</li><li>返回：静态名称。</li></ul>
 <h2 id="asl-runtime-compilerservicesh">ASL/Runtime/CompilerServices.h</h2>
 <h4 id="unsafe类型"><code>Unsafe</code>（类型）</h4>
 <pre><code class="language-cpp">class Unsafe final {</code></pre>
@@ -2675,6 +2690,21 @@
 <pre><code class="language-cpp">static String ToText(UInt64 id)</code></pre>
 <p>把 ID 转成十进制文本（日志与断言用）。</p>
 <ul><li>参数 <code>id</code>：雪花 ID。</li><li>返回：十进制字符串，可直接被 <code>std::stoull</code> 还原。</li><li>说明：复用 <code>StringBuilder::Append(UInt64)</code> 的两位查表转换， 不在本文件里另造一套整数格式化。</li></ul>
+<h2 id="asl-runtime-stringhashcombineh">ASL/Runtime/StringHashCombine.h</h2>
+<h4 id="stringhashcombine类型"><code>StringHashCombine</code>（类型）</h4>
+<pre><code class="language-cpp">class StringHashCombine final {</code></pre>
+<p>哈希组合工具。</p>
+<h4 id="stringhashcombinestringhashcombine方法"><code>StringHashCombine::StringHashCombine</code>（方法）</h4>
+<pre><code class="language-cpp">StringHashCombine()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="stringhashcombinecombine方法"><code>StringHashCombine::Combine</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Combine(UInt64 seed, UInt64 value) noexcept</code></pre>
+<p>把哈希值混入种子。</p>
+<ul><li>参数 <code>seed</code>：当前种子。</li><li>参数 <code>value</code>：附加哈希。</li><li>返回：新种子。</li></ul>
+<h4 id="stringhashcombinecombinebytes方法"><code>StringHashCombine::CombineBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 CombineBytes(UInt64 seed, const void* data, SizeType length) noexcept</code></pre>
+<p>把字节序列混入种子（FNV 变体）。</p>
+<ul><li>参数 <code>seed</code>：当前种子。</li><li>参数 <code>data</code>：字节数据。</li><li>参数 <code>length</code>：字节数。</li><li>返回：新种子。</li></ul>
 <h2 id="asl-runtime-timespantexth">ASL/Runtime/TimeSpanText.h</h2>
 <h4 id="timespantext类型"><code>TimeSpanText</code>（类型）</h4>
 <pre><code class="language-cpp">class TimeSpanText final {</code></pre>

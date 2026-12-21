@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 26 |
-| 类型 / 别名 | 97 |
-| 方法 / 函数 | 661 |
+| 头文件 | 28 |
+| 类型 / 别名 | 99 |
+| 方法 / 函数 | 667 |
 | 字段 | 16 |
 | 枚举值 | 52 |
-| 符号总数 | 826 |
-| 已文档化 | 826 |
+| 符号总数 | 834 |
+| 已文档化 | 834 |
 
 ## 头文件
 
 - `ASL/Runtime/AtomicSnowflakeId.h`
 - `ASL/Runtime/Backoff.h`
+- `ASL/Runtime/ByteOrderText.h`
 - `ASL/Runtime/CompilerServices.h`
 - `ASL/Runtime/Console.h`
 - `ASL/Runtime/Convert.h`
@@ -35,6 +36,7 @@
 - `ASL/Runtime/RuntimeInformation.h`
 - `ASL/Runtime/Simd.h`
 - `ASL/Runtime/SnowflakeId.h`
+- `ASL/Runtime/StringHashCombine.h`
 - `ASL/Runtime/TimeSpanText.h`
 - `ASL/Runtime/TimeZoneInfo.h`
 - `ASL/Runtime/WeakReference.h`
@@ -210,6 +212,45 @@ static UInt64 Delay(SizeType attempt, UInt64 baseMs, UInt64 maxMs) noexcept
 - 参数 `baseMs`：首次基础延迟。
 - 参数 `maxMs`：延迟上限。
 - 返回：延迟毫秒数。
+## ASL/Runtime/ByteOrderText.h
+
+#### `ByteOrderText`（类型）
+
+```cpp
+class ByteOrderText final {
+```
+
+字节序文本工具。
+
+#### `ByteOrderText::ByteOrderText`（方法）
+
+```cpp
+ByteOrderText()
+```
+
+静态类，禁止实例化。
+
+#### `ByteOrderText::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, bool& littleEndian) noexcept
+```
+
+解析字节序名称。
+
+- 参数 `text`：名称文本（大小写不敏感）。
+- 参数 `littleEndian`：输出是否小端。
+- 返回：识别成功返回 true。
+#### `ByteOrderText::Format`（方法）
+
+```cpp
+static const char* Format(bool littleEndian) noexcept
+```
+
+格式化字节序名称。
+
+- 参数 `littleEndian`：是否小端。
+- 返回：静态名称。
 ## ASL/Runtime/CompilerServices.h
 
 #### `Unsafe`（类型）
@@ -6556,6 +6597,47 @@ static String ToText(UInt64 id)
 - 参数 `id`：雪花 ID。
 - 返回：十进制字符串，可直接被 `std::stoull` 还原。
 - 说明：复用 `StringBuilder::Append(UInt64)` 的两位查表转换， 不在本文件里另造一套整数格式化。
+## ASL/Runtime/StringHashCombine.h
+
+#### `StringHashCombine`（类型）
+
+```cpp
+class StringHashCombine final {
+```
+
+哈希组合工具。
+
+#### `StringHashCombine::StringHashCombine`（方法）
+
+```cpp
+StringHashCombine()
+```
+
+静态类，禁止实例化。
+
+#### `StringHashCombine::Combine`（方法）
+
+```cpp
+static UInt64 Combine(UInt64 seed, UInt64 value) noexcept
+```
+
+把哈希值混入种子。
+
+- 参数 `seed`：当前种子。
+- 参数 `value`：附加哈希。
+- 返回：新种子。
+#### `StringHashCombine::CombineBytes`（方法）
+
+```cpp
+static UInt64 CombineBytes(UInt64 seed, const void* data, SizeType length) noexcept
+```
+
+把字节序列混入种子（FNV 变体）。
+
+- 参数 `seed`：当前种子。
+- 参数 `data`：字节数据。
+- 参数 `length`：字节数。
+- 返回：新种子。
 ## ASL/Runtime/TimeSpanText.h
 
 #### `TimeSpanText`（类型）

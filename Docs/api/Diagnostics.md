@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 22 |
-| 类型 / 别名 | 114 |
-| 方法 / 函数 | 544 |
+| 头文件 | 24 |
+| 类型 / 别名 | 116 |
+| 方法 / 函数 | 551 |
 | 字段 | 134 |
 | 枚举值 | 72 |
-| 符号总数 | 864 |
-| 已文档化 | 864 |
+| 符号总数 | 873 |
+| 已文档化 | 873 |
 
 ## 头文件
 
 - `ASL/Diagnostics/Activity.h`
 - `ASL/Diagnostics/Benchmark.h`
 - `ASL/Diagnostics/CodeAnalysis.h`
+- `ASL/Diagnostics/CounterSnapshot.h`
 - `ASL/Diagnostics/Debug.h`
 - `ASL/Diagnostics/Diagnostics.h`
 - `ASL/Diagnostics/EventLog.h`
@@ -29,6 +30,7 @@
 - `ASL/Diagnostics/StackTrace.h`
 - `ASL/Diagnostics/StatusSummary.h`
 - `ASL/Diagnostics/Stopwatch.h`
+- `ASL/Diagnostics/TagFilter.h`
 - `ASL/Diagnostics/Trace.h`
 - `ASL/Diagnostics/Logging/Logging.h`
 - `ASL/Diagnostics/Tracing/EventSource.h`
@@ -1441,6 +1443,59 @@ static constexpr const char* Name = "SetsRequiredMembers"
 ```
 
 保存 `Name` 的状态；类型与取值范围见声明。
+
+## ASL/Diagnostics/CounterSnapshot.h
+
+#### `CounterSnapshot`（类型）
+
+```cpp
+class CounterSnapshot final {
+```
+
+计数器快照工具。
+
+#### `CounterSnapshot::CounterSnapshot`（方法）
+
+```cpp
+CounterSnapshot()
+```
+
+构造零计数。
+
+#### `CounterSnapshot::Add`（方法）
+
+```cpp
+void Add(UInt64 amount) noexcept
+```
+
+累加计数。
+
+- 参数 `amount`：增量。
+#### `CounterSnapshot::Total`（方法）
+
+```cpp
+UInt64 Total() const noexcept
+```
+
+读取累计值。
+
+- 返回：累计值。
+#### `CounterSnapshot::TakeDelta`（方法）
+
+```cpp
+UInt64 TakeDelta() noexcept
+```
+
+取自上快照后的增量并更新快照。
+
+- 返回：增量值。
+#### `CounterSnapshot::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+清零累计与快照。
 
 ## ASL/Diagnostics/Debug.h
 
@@ -4898,6 +4953,36 @@ ScopedTimer& operator=(const ScopedTimer&)
 提供 `~ScopedTimer` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Diagnostics/TagFilter.h
+
+#### `TagFilter`（类型）
+
+```cpp
+class TagFilter final {
+```
+
+标签过滤规则判断。
+
+#### `TagFilter::TagFilter`（方法）
+
+```cpp
+TagFilter()
+```
+
+静态类，禁止实例化。
+
+#### `TagFilter::Allows`（方法）
+
+```cpp
+static bool Allows(StringView tags, StringView include, StringView exclude)
+```
+
+判断标签列表是否通过过滤。
+
+- 参数 `tags`：待判定标签（逗号分隔）。
+- 参数 `include`：包含列表；空表示不限制。
+- 参数 `exclude`：排除列表；命中任一即拒绝。
+- 返回：允许通过返回 true。
 ## ASL/Diagnostics/Trace.h
 
 #### `TraceEventType`（类型）

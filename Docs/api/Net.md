@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 92 |
-| 类型 / 别名 | 337 |
-| 方法 / 函数 | 1324 |
+| 头文件 | 97 |
+| 类型 / 别名 | 342 |
+| 方法 / 函数 | 1336 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2681 |
-| 已文档化 | 2681 |
+| 符号总数 | 2698 |
+| 已文档化 | 2698 |
 
 ## 头文件
 
@@ -20,9 +20,13 @@
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
+- `ASL/Net/HostLabelValidate.h`
 - `ASL/Net/HostnameMatch.h`
 - `ASL/Net/Http3Frame.h`
+- `ASL/Net/HttpBearer.h`
+- `ASL/Net/HttpCacheControl.h`
 - `ASL/Net/HttpETag.h`
+- `ASL/Net/HttpForwardedFor.h`
 - `ASL/Net/HttpHeaderScan.h`
 - `ASL/Net/HttpLanguage.h`
 - `ASL/Net/HttpMethodTable.h`
@@ -64,6 +68,7 @@
 - `ASL/Net/TurnMessage.h`
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
+- `ASL/Net/UrlHostExtract.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
 - `ASL/Net/WebSocketFrame.h`
@@ -960,6 +965,34 @@ void Clear() noexcept
 
 清空全部条目（含未过期条目）
 
+## ASL/Net/HostLabelValidate.h
+
+#### `HostLabelValidate`（类型）
+
+```cpp
+class HostLabelValidate final {
+```
+
+主机名标签校验工具。
+
+#### `HostLabelValidate::HostLabelValidate`（方法）
+
+```cpp
+HostLabelValidate()
+```
+
+静态类，禁止实例化。
+
+#### `HostLabelValidate::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView host) noexcept
+```
+
+校验点分主机名是否合法。
+
+- 参数 `host`：主机名（总长不超过 253）。
+- 返回：标签 1..63、首尾字母数字且字符集合法返回 true。
 ## ASL/Net/HostnameMatch.h
 
 #### `HostnameMatch`（类型）
@@ -1191,6 +1224,86 @@ static std::vector<UInt8> BuildMaxPushId(UInt64 pushId)
 
 MAX_PUSH_ID 载荷。
 
+## ASL/Net/HttpBearer.h
+
+#### `HttpBearer`（类型）
+
+```cpp
+class HttpBearer final {
+```
+
+Bearer 令牌子工具。
+
+#### `HttpBearer::HttpBearer`（方法）
+
+```cpp
+HttpBearer()
+```
+
+静态类，禁止实例化。
+
+#### `HttpBearer::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, String& token)
+```
+
+解析 Authorization 中的 Bearer 令牌子。
+
+- 参数 `header`：头部值。
+- 参数 `token`：输出令牌。
+- 返回：格式合法返回 true。
+#### `HttpBearer::Format`（方法）
+
+```cpp
+static SizeType Format(StringView token, String& output)
+```
+
+生成 Authorization 的 Bearer 头部值。
+
+- 参数 `token`：令牌（非空、无空白与控制字符）。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：合法返回输出长度，否则 0。
+## ASL/Net/HttpCacheControl.h
+
+#### `HttpCacheControl`（类型）
+
+```cpp
+class HttpCacheControl final {
+```
+
+Cache-Control 指令解析工具。
+
+#### `HttpCacheControl::HttpCacheControl`（方法）
+
+```cpp
+HttpCacheControl()
+```
+
+静态类，禁止实例化。
+
+#### `HttpCacheControl::MaxAge`（方法）
+
+```cpp
+static bool MaxAge(StringView header, UInt64& seconds)
+```
+
+提取 max-age 秒数。
+
+- 参数 `header`：Cache-Control 字段值。
+- 参数 `seconds`：输出秒数。
+- 返回：存在且为合法十进制数返回 true。
+#### `HttpCacheControl::HasDirective`（方法）
+
+```cpp
+static bool HasDirective(StringView header, StringView name)
+```
+
+判断是否包含指定指令（忽略参数部分）。
+
+- 参数 `header`：Cache-Control 字段值。
+- 参数 `name`：指令名（大小写不敏感）。
+- 返回：存在返回 true。
 ## ASL/Net/HttpETag.h
 
 #### `HttpETag`（类型）
@@ -1255,6 +1368,35 @@ static bool StrongEquals(StringView left, StringView right)
 - 参数 `left`：左 ETag。
 - 参数 `right`：右 ETag。
 - 返回：弱标记与标签值都相同返回 true。
+## ASL/Net/HttpForwardedFor.h
+
+#### `HttpForwardedFor`（类型）
+
+```cpp
+class HttpForwardedFor final {
+```
+
+X-Forwarded-For 解析工具。
+
+#### `HttpForwardedFor::HttpForwardedFor`（方法）
+
+```cpp
+HttpForwardedFor()
+```
+
+静态类，禁止实例化。
+
+#### `HttpForwardedFor::FirstClient`（方法）
+
+```cpp
+static bool FirstClient(StringView header, String& address)
+```
+
+提取链中最左侧客户端地址（不含端口）。
+
+- 参数 `header`：X-Forwarded-For 值。
+- 参数 `address`：输出地址。
+- 返回：存在有效条目返回 true。
 ## ASL/Net/HttpHeaderScan.h
 
 #### `HttpHeaderView`（类型）
@@ -9637,6 +9779,35 @@ SizeType GetHashCode() const noexcept
 获取 `GetHashCode` 对应的值；只读，不改变对象状态。
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Net/UrlHostExtract.h
+
+#### `UrlHostExtract`（类型）
+
+```cpp
+class UrlHostExtract final {
+```
+
+URL 主机提取工具。
+
+#### `UrlHostExtract::UrlHostExtract`（方法）
+
+```cpp
+UrlHostExtract()
+```
+
+静态类，禁止实例化。
+
+#### `UrlHostExtract::Extract`（方法）
+
+```cpp
+static bool Extract(StringView url, String& host)
+```
+
+从含 scheme:// 的 URL 提取主机名。
+
+- 参数 `url`：绝对 URL 文本。
+- 参数 `host`：输出主机（IPv6 不含方括号）。
+- 返回：含合法 scheme 与主机返回 true。
 ## ASL/Net/Web.h
 
 #### `WebUtility`（类型）

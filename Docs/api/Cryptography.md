@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 41 |
-| 类型 / 别名 | 151 |
-| 方法 / 函数 | 628 |
+| 头文件 | 43 |
+| 类型 / 别名 | 153 |
+| 方法 / 函数 | 637 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 979 |
-| 已文档化 | 979 |
+| 符号总数 | 990 |
+| 已文档化 | 990 |
 
 ## 头文件
 
@@ -27,6 +27,7 @@
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
 - `ASL/Cryptography/Curves.h`
+- `ASL/Cryptography/Djb2Hash.h`
 - `ASL/Cryptography/Dsa.h`
 - `ASL/Cryptography/Ecdh.h`
 - `ASL/Cryptography/Ecdsa.h`
@@ -37,6 +38,7 @@
 - `ASL/Cryptography/Hkdf.h`
 - `ASL/Cryptography/HmacDrbg.h`
 - `ASL/Cryptography/IncrementalHash.h`
+- `ASL/Cryptography/JenkinsOneAtATime.h`
 - `ASL/Cryptography/KeyWrap.h`
 - `ASL/Cryptography/OneTimePassword.h`
 - `ASL/Cryptography/Operations.h`
@@ -2990,6 +2992,57 @@ static Collections::List<Byte> EmptyEarlySecret()
 全零的 early secret（没有 PSK 时）
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Cryptography/Djb2Hash.h
+
+#### `Djb2Hash`（类型）
+
+```cpp
+class Djb2Hash final {
+```
+
+DJB2 哈希工具。
+
+#### `Djb2Hash::Djb2Hash`（方法）
+
+```cpp
+Djb2Hash()
+```
+
+静态类，禁止实例化。
+
+#### `Djb2Hash::Update`（方法）
+
+```cpp
+static UInt64 Update(UInt64 hash, const void* data, SizeType length) noexcept
+```
+
+在已有哈希上继续更新。
+
+- 参数 `hash`：当前哈希。
+- 参数 `data`：字节数据。
+- 参数 `length`：字节数。
+- 返回：更新后的哈希。
+#### `Djb2Hash::Hash`（方法）
+
+```cpp
+static UInt64 Hash(const void* data, SizeType length) noexcept
+```
+
+计算字节缓冲 DJB2 哈希（种子 5381）。
+
+- 参数 `data`：字节数据。
+- 参数 `length`：字节数。
+- 返回：哈希值。
+#### `Djb2Hash::HashString`（方法）
+
+```cpp
+static UInt64 HashString(StringView text) noexcept
+```
+
+计算字符串 DJB2 哈希。
+
+- 参数 `text`：文本。
+- 返回：哈希值。
 ## ASL/Cryptography/Dsa.h
 
 #### `DsaParameters`（类型）
@@ -5338,6 +5391,67 @@ Collections::List<Byte> GetHashAndReset()
 取摘要并把状态复位（下一次 Append 从空开始）——与 .NET 语义一致
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Cryptography/JenkinsOneAtATime.h
+
+#### `JenkinsOneAtATime`（类型）
+
+```cpp
+class JenkinsOneAtATime final {
+```
+
+Jenkins one-at-a-time 哈希工具。
+
+#### `JenkinsOneAtATime::JenkinsOneAtATime`（方法）
+
+```cpp
+JenkinsOneAtATime()
+```
+
+静态类，禁止实例化。
+
+#### `JenkinsOneAtATime::Update`（方法）
+
+```cpp
+static UInt32 Update(UInt32 hash, const void* data, SizeType length) noexcept
+```
+
+逐字节更新哈希状态。
+
+- 参数 `hash`：当前状态。
+- 参数 `data`：字节数据。
+- 参数 `length`：字节数。
+- 返回：更新后的状态。
+#### `JenkinsOneAtATime::Finalize`（方法）
+
+```cpp
+static UInt32 Finalize(UInt32 hash) noexcept
+```
+
+终结哈希（雪崩混合）。
+
+- 参数 `hash`：更新后的状态。
+- 返回：最终哈希值。
+#### `JenkinsOneAtATime::Hash`（方法）
+
+```cpp
+static UInt32 Hash(const void* data, SizeType length) noexcept
+```
+
+计算字节序列哈希。
+
+- 参数 `data`：字节数据。
+- 参数 `length`：字节数。
+- 返回：哈希值；空输入为 0。
+#### `JenkinsOneAtATime::HashString`（方法）
+
+```cpp
+static UInt32 HashString(StringView text) noexcept
+```
+
+计算字符串哈希。
+
+- 参数 `text`：文本。
+- 返回：哈希值。
 ## ASL/Cryptography/KeyWrap.h
 
 #### `AesKeyWrap`（类型）

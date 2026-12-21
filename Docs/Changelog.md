@@ -364,6 +364,131 @@
 
 ## 2026-12-21
 
+### MITNC-1.0 许可定稿与第 1038–1077 批四十批扩充
+- 将 `LICENSE` 更新为官方 **MIT + NO CLAUDE License (MITNC-1.0, SPDX: LicenseRef-MITNC-1.0)**：保留 MIT 使用/修改/分发/商用许可，排除 Anthropic 及其关联方、员工、Claude/Claude Code/ClaudeBot 等产品与自动化系统；独立第三方（含联网检索等其他非排除用途）不受限制。
+- 新增第 1038–1077 批共 40 个头文件与测试，覆盖 Text、Algorithms、Net、Serialization、Data、Collections、IO、Runtime、Diagnostics、Cryptography、CodeDom、Scripting、Formats 十三个模块。
+- `ASL/` 头文件总数调整为 1609（含 `Extension/` 共 1739）。
+
+### CSV 分隔符检测
+新增 `ASL/Formats/CsvDelimiterDetect.h`（CSV 分隔符检测），配套 `tests/Round1077.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 执行步数预算
+新增 `ASL/Scripting/ExecutionBudget.h`（执行步数预算），配套 `tests/Round1076.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 文件头注释格式化
+新增 `ASL/CodeDom/CommentHeaderFormat.h`（文件头注释格式化），配套 `tests/Round1075.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### #line 指令格式化
+新增 `ASL/CodeDom/LineNumberDirective.h`（#line 指令格式化），配套 `tests/Round1074.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Jenkins one-at-a-time 哈希
+新增 `ASL/Cryptography/JenkinsOneAtATime.h`（Jenkins one-at-a-time 哈希），配套 `tests/Round1073.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### DJB2 哈希
+新增 `ASL/Cryptography/Djb2Hash.h`（DJB2 哈希），配套 `tests/Round1072.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 标签过滤
+新增 `ASL/Diagnostics/TagFilter.h`（标签过滤），配套 `tests/Round1071.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 计数快照增量
+新增 `ASL/Diagnostics/CounterSnapshot.h`（计数快照增量），配套 `tests/Round1070.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 哈希种子组合
+新增 `ASL/Runtime/StringHashCombine.h`（哈希种子组合），配套 `tests/Round1069.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字节序名称工具
+新增 `ASL/Runtime/ByteOrderText.h`（字节序名称工具），配套 `tests/Round1068.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 行前缀添加
+新增 `ASL/IO/LinePrefix.h`（行前缀添加），配套 `tests/Round1067.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 小写扩展名提取
+新增 `ASL/IO/FileExtensionLower.h`（小写扩展名提取），配套 `tests/Round1066.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 路径分段
+新增 `ASL/IO/PathSegments.h`（路径分段），配套 `tests/Round1065.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 整数键值索引
+新增 `ASL/Collections/IntValueIndex.h`（整数键值索引），配套 `tests/Round1064.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定容整数栈
+新增 `ASL/Collections/BoundedStack.h`（定容整数栈），配套 `tests/Round1063.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 固定范围桶计数
+新增 `ASL/Collections/BucketCounter.h`（固定范围桶计数），配套 `tests/Round1062.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 整数范围压缩
+新增 `ASL/Collections/RangeCompressor.h`（整数范围压缩），配套 `tests/Round1061.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 表格行去重
+新增 `ASL/Data/TableDedup.h`（表格行去重），配套 `tests/Round1060.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 数据集切分
+新增 `ASL/Data/DatasetSplit.h`（数据集切分），配套 `tests/Round1059.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 行掩码筛选
+新增 `ASL/Data/MaskRows.h`（行掩码筛选），配套 `tests/Round1058.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 表格转置
+新增 `ASL/Data/TableTranspose.h`（表格转置），配套 `tests/Round1057.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 引号字符串列表
+新增 `ASL/Serialization/QuotedStringList.h`（引号字符串列表），配套 `tests/Round1056.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### UTF-8 码点写入
+新增 `ASL/Serialization/Utf8CodePointWriter.h`（UTF-8 码点写入），配套 `tests/Round1055.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 十六进制整数文本
+新增 `ASL/Serialization/HexInt.h`（十六进制整数文本），配套 `tests/Round1054.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Int32 数组小端编解码
+新增 `ASL/Serialization/IntArrayCodec.h`（Int32 数组小端编解码），配套 `tests/Round1053.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 主机名标签校验
+新增 `ASL/Net/HostLabelValidate.h`（主机名标签校验），配套 `tests/Round1052.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### X-Forwarded-For 提取
+新增 `ASL/Net/HttpForwardedFor.h`（X-Forwarded-For 提取），配套 `tests/Round1051.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Bearer 头部工具
+新增 `ASL/Net/HttpBearer.h`（Bearer 头部工具），配套 `tests/Round1050.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Cache-Control 解析
+新增 `ASL/Net/HttpCacheControl.h`（Cache-Control 解析），配套 `tests/Round1049.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### URL 主机提取
+新增 `ASL/Net/UrlHostExtract.h`（URL 主机提取），配套 `tests/Round1048.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 局部峰值定位
+新增 `ASL/Algorithms/PeakElement.h`（局部峰值定位），配套 `tests/Round1047.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 单次交易最大利润
+新增 `ASL/Algorithms/StockProfit.h`（单次交易最大利润），配套 `tests/Round1046.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 重复值检测
+新增 `ASL/Algorithms/DuplicateDetect.h`（重复值检测），配套 `tests/Round1045.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 缺失整数查找
+新增 `ASL/Algorithms/AbsentValue.h`（缺失整数查找），配套 `tests/Round1044.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 唯一奇数次元素
+新增 `ASL/Algorithms/SingleNumber.h`（唯一奇数次元素），配套 `tests/Round1043.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### ROT13 变换
+新增 `ASL/Text/CaesarRot13.h`（ROT13 变换），配套 `tests/Round1042.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 括号配对检查
+新增 `ASL/Text/BracketBalance.h`（括号配对检查），配套 `tests/Round1041.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 词序反转
+新增 `ASL/Text/ReverseWords.h`（词序反转），配套 `tests/Round1040.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 首字母缩写提取
+新增 `ASL/Text/AcronymFormat.h`（首字母缩写提取），配套 `tests/Round1039.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 标题大小写转换
+新增 `ASL/Text/TitleCase.h`（标题大小写转换），配套 `tests/Round1038.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
 ### 全部历史 Fast 头合并、第 998–1037 批四十批扩充与 MITNC 许可
 - 将全部 187 个 `*Fast.h` 按模块合并进对应汇总头（Algorithms/Buffers/CodeDom/Collections/Compression/Configuration/Cryptography/Data/Diagnostics/Dynamic/Formats/IO/Memory/Net/Runtime/Scripting/Serialization/Text），新增 `CodeDom/CodeDom.h`、`Configuration/Configuration.h`、`Dynamic/Dynamic.h` 三个模块汇总头，删除独立 Fast 头；测试包含与构建清单同步，类名保持兼容。
 - 新增第 998–1037 批共 40 个头文件与测试，覆盖 Text、Algorithms、Net、Serialization、Data、Collections、IO、Runtime、Diagnostics、Cryptography、CodeDom、Scripting、Formats 十三个模块。

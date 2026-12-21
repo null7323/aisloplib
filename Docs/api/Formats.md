@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 194 |
-| 类型 / 别名 | 636 |
-| 方法 / 函数 | 1122 |
+| 头文件 | 195 |
+| 类型 / 别名 | 637 |
+| 方法 / 函数 | 1124 |
 | 字段 | 1649 |
 | 枚举值 | 271 |
-| 符号总数 | 3678 |
-| 已文档化 | 3678 |
+| 符号总数 | 3681 |
+| 已文档化 | 3681 |
 
 ## 头文件
 
@@ -44,6 +44,7 @@
 - `ASL/Formats/Cpio.h`
 - `ASL/Formats/Crontab.h`
 - `ASL/Formats/Csv.h`
+- `ASL/Formats/CsvDelimiterDetect.h`
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/DesktopEntry.h`
@@ -4898,6 +4899,36 @@ String WriteAll(const Collections::List<Collections::List<String>>& rows) const
 
 - 参数 `rows`：行序列。
 - 返回：生成的 CSV 文本。
+## ASL/Formats/CsvDelimiterDetect.h
+
+#### `CsvDelimiterDetect`（类型）
+
+```cpp
+class CsvDelimiterDetect final {
+```
+
+CSV 分隔符检测工具。
+
+#### `CsvDelimiterDetect::CsvDelimiterDetect`（方法）
+
+```cpp
+CsvDelimiterDetect()
+```
+
+静态类，禁止实例化。
+
+#### `CsvDelimiterDetect::Detect`（方法）
+
+```cpp
+static bool Detect(StringView sample, char& delimiter, StringView candidates = StringView(",;\t|"))
+```
+
+从样本文本检测最可能的分隔符。
+
+- 参数 `sample`：CSV 样本文本。
+- 参数 `delimiter`：输出分隔符。
+- 参数 `candidates`：候选字符集，默认逗号、分号、制表符、竖线。
+- 返回：存在出现次数大于 0 的候选返回 true。
 ## ASL/Formats/CueSheet.h
 
 #### `CueIndex`（类型）

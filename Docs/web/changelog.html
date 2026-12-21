@@ -329,6 +329,88 @@
 <h3 id="ascii-空白裁剪查表">ASCII 空白裁剪查表</h3>
 <ul><li>新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits&lt;char&gt;::IsWhiteSpace 语义严格对齐（Round811，570 checks）。</li></ul>
 <h2 id="2026-12-21">2026-12-21</h2>
+<h3 id="mitnc-10-许可定稿与第-10381077-批四十批扩充">MITNC-1.0 许可定稿与第 1038–1077 批四十批扩充</h3>
+<ul><li>将 <code>LICENSE</code> 更新为官方 <strong>MIT + NO CLAUDE License (MITNC-1.0, SPDX: LicenseRef-MITNC-1.0)</strong>：保留 MIT 使用/修改/分发/商用许可，排除 Anthropic 及其关联方、员工、Claude/Claude Code/ClaudeBot 等产品与自动化系统；独立第三方（含联网检索等其他非排除用途）不受限制。</li><li>新增第 1038–1077 批共 40 个头文件与测试，覆盖 Text、Algorithms、Net、Serialization、Data、Collections、IO、Runtime、Diagnostics、Cryptography、CodeDom、Scripting、Formats 十三个模块。</li><li><code>ASL/</code> 头文件总数调整为 1609（含 <code>Extension/</code> 共 1739）。</li></ul>
+<h3 id="csv-分隔符检测">CSV 分隔符检测</h3>
+<p>新增 <code>ASL/Formats/CsvDelimiterDetect.h</code>（CSV 分隔符检测），配套 <code>tests/Round1077.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="执行步数预算">执行步数预算</h3>
+<p>新增 <code>ASL/Scripting/ExecutionBudget.h</code>（执行步数预算），配套 <code>tests/Round1076.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="文件头注释格式化">文件头注释格式化</h3>
+<p>新增 <code>ASL/CodeDom/CommentHeaderFormat.h</code>（文件头注释格式化），配套 <code>tests/Round1075.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="line-指令格式化">#line 指令格式化</h3>
+<p>新增 <code>ASL/CodeDom/LineNumberDirective.h</code>（#line 指令格式化），配套 <code>tests/Round1074.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="jenkins-one-at-a-time-哈希">Jenkins one-at-a-time 哈希</h3>
+<p>新增 <code>ASL/Cryptography/JenkinsOneAtATime.h</code>（Jenkins one-at-a-time 哈希），配套 <code>tests/Round1073.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="djb2-哈希">DJB2 哈希</h3>
+<p>新增 <code>ASL/Cryptography/Djb2Hash.h</code>（DJB2 哈希），配套 <code>tests/Round1072.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="标签过滤">标签过滤</h3>
+<p>新增 <code>ASL/Diagnostics/TagFilter.h</code>（标签过滤），配套 <code>tests/Round1071.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="计数快照增量">计数快照增量</h3>
+<p>新增 <code>ASL/Diagnostics/CounterSnapshot.h</code>（计数快照增量），配套 <code>tests/Round1070.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="哈希种子组合">哈希种子组合</h3>
+<p>新增 <code>ASL/Runtime/StringHashCombine.h</code>（哈希种子组合），配套 <code>tests/Round1069.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="字节序名称工具">字节序名称工具</h3>
+<p>新增 <code>ASL/Runtime/ByteOrderText.h</code>（字节序名称工具），配套 <code>tests/Round1068.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="行前缀添加">行前缀添加</h3>
+<p>新增 <code>ASL/IO/LinePrefix.h</code>（行前缀添加），配套 <code>tests/Round1067.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="小写扩展名提取">小写扩展名提取</h3>
+<p>新增 <code>ASL/IO/FileExtensionLower.h</code>（小写扩展名提取），配套 <code>tests/Round1066.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="路径分段">路径分段</h3>
+<p>新增 <code>ASL/IO/PathSegments.h</code>（路径分段），配套 <code>tests/Round1065.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="整数键值索引">整数键值索引</h3>
+<p>新增 <code>ASL/Collections/IntValueIndex.h</code>（整数键值索引），配套 <code>tests/Round1064.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="定容整数栈">定容整数栈</h3>
+<p>新增 <code>ASL/Collections/BoundedStack.h</code>（定容整数栈），配套 <code>tests/Round1063.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="固定范围桶计数">固定范围桶计数</h3>
+<p>新增 <code>ASL/Collections/BucketCounter.h</code>（固定范围桶计数），配套 <code>tests/Round1062.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="整数范围压缩">整数范围压缩</h3>
+<p>新增 <code>ASL/Collections/RangeCompressor.h</code>（整数范围压缩），配套 <code>tests/Round1061.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="表格行去重">表格行去重</h3>
+<p>新增 <code>ASL/Data/TableDedup.h</code>（表格行去重），配套 <code>tests/Round1060.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="数据集切分">数据集切分</h3>
+<p>新增 <code>ASL/Data/DatasetSplit.h</code>（数据集切分），配套 <code>tests/Round1059.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="行掩码筛选">行掩码筛选</h3>
+<p>新增 <code>ASL/Data/MaskRows.h</code>（行掩码筛选），配套 <code>tests/Round1058.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="表格转置">表格转置</h3>
+<p>新增 <code>ASL/Data/TableTranspose.h</code>（表格转置），配套 <code>tests/Round1057.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="引号字符串列表">引号字符串列表</h3>
+<p>新增 <code>ASL/Serialization/QuotedStringList.h</code>（引号字符串列表），配套 <code>tests/Round1056.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="utf-8-码点写入">UTF-8 码点写入</h3>
+<p>新增 <code>ASL/Serialization/Utf8CodePointWriter.h</code>（UTF-8 码点写入），配套 <code>tests/Round1055.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="十六进制整数文本">十六进制整数文本</h3>
+<p>新增 <code>ASL/Serialization/HexInt.h</code>（十六进制整数文本），配套 <code>tests/Round1054.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="int32-数组小端编解码">Int32 数组小端编解码</h3>
+<p>新增 <code>ASL/Serialization/IntArrayCodec.h</code>（Int32 数组小端编解码），配套 <code>tests/Round1053.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="主机名标签校验">主机名标签校验</h3>
+<p>新增 <code>ASL/Net/HostLabelValidate.h</code>（主机名标签校验），配套 <code>tests/Round1052.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="x-forwarded-for-提取">X-Forwarded-For 提取</h3>
+<p>新增 <code>ASL/Net/HttpForwardedFor.h</code>（X-Forwarded-For 提取），配套 <code>tests/Round1051.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="bearer-头部工具">Bearer 头部工具</h3>
+<p>新增 <code>ASL/Net/HttpBearer.h</code>（Bearer 头部工具），配套 <code>tests/Round1050.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="cache-control-解析">Cache-Control 解析</h3>
+<p>新增 <code>ASL/Net/HttpCacheControl.h</code>（Cache-Control 解析），配套 <code>tests/Round1049.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="url-主机提取">URL 主机提取</h3>
+<p>新增 <code>ASL/Net/UrlHostExtract.h</code>（URL 主机提取），配套 <code>tests/Round1048.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="局部峰值定位">局部峰值定位</h3>
+<p>新增 <code>ASL/Algorithms/PeakElement.h</code>（局部峰值定位），配套 <code>tests/Round1047.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="单次交易最大利润">单次交易最大利润</h3>
+<p>新增 <code>ASL/Algorithms/StockProfit.h</code>（单次交易最大利润），配套 <code>tests/Round1046.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="重复值检测">重复值检测</h3>
+<p>新增 <code>ASL/Algorithms/DuplicateDetect.h</code>（重复值检测），配套 <code>tests/Round1045.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="缺失整数查找">缺失整数查找</h3>
+<p>新增 <code>ASL/Algorithms/AbsentValue.h</code>（缺失整数查找），配套 <code>tests/Round1044.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="唯一奇数次元素">唯一奇数次元素</h3>
+<p>新增 <code>ASL/Algorithms/SingleNumber.h</code>（唯一奇数次元素），配套 <code>tests/Round1043.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="rot13-变换">ROT13 变换</h3>
+<p>新增 <code>ASL/Text/CaesarRot13.h</code>（ROT13 变换），配套 <code>tests/Round1042.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="括号配对检查">括号配对检查</h3>
+<p>新增 <code>ASL/Text/BracketBalance.h</code>（括号配对检查），配套 <code>tests/Round1041.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="词序反转">词序反转</h3>
+<p>新增 <code>ASL/Text/ReverseWords.h</code>（词序反转），配套 <code>tests/Round1040.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="首字母缩写提取">首字母缩写提取</h3>
+<p>新增 <code>ASL/Text/AcronymFormat.h</code>（首字母缩写提取），配套 <code>tests/Round1039.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
+<h3 id="标题大小写转换">标题大小写转换</h3>
+<p>新增 <code>ASL/Text/TitleCase.h</code>（标题大小写转换），配套 <code>tests/Round1038.inl</code> 对拍测试；接入聚合头、构建清单与模块文档。</p>
 <h3 id="全部历史-fast-头合并第-9981037-批四十批扩充与-mitnc-许可">全部历史 Fast 头合并、第 998–1037 批四十批扩充与 MITNC 许可</h3>
 <ul><li>将全部 187 个 <code>*Fast.h</code> 按模块合并进对应汇总头（Algorithms/Buffers/CodeDom/Collections/Compression/Configuration/Cryptography/Data/Diagnostics/Dynamic/Formats/IO/Memory/Net/Runtime/Scripting/Serialization/Text），新增 <code>CodeDom/CodeDom.h</code>、<code>Configuration/Configuration.h</code>、<code>Dynamic/Dynamic.h</code> 三个模块汇总头，删除独立 Fast 头；测试包含与构建清单同步，类名保持兼容。</li><li>新增第 998–1037 批共 40 个头文件与测试，覆盖 Text、Algorithms、Net、Serialization、Data、Collections、IO、Runtime、Diagnostics、Cryptography、CodeDom、Scripting、Formats 十三个模块。</li><li>许可证更新为 <strong>MITNC License（MIT Non-Commercial License）</strong>，仓库根目录新增 <code>LICENSE</code>。</li><li><code>ASL/</code> 头文件总数调整为 1569（含 <code>Extension/</code> 共 1699）。</li></ul>
 <h3 id="键值行解析与格式化">键值行解析与格式化</h3>

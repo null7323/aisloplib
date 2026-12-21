@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 13 |
-| 类型 / 别名 | 94 |
-| 方法 / 函数 | 649 |
+| 头文件 | 17 |
+| 类型 / 别名 | 98 |
+| 方法 / 函数 | 657 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 891 |
-| 已文档化 | 891 |
+| 符号总数 | 903 |
+| 已文档化 | 903 |
 
 ## 头文件
 
@@ -19,6 +19,8 @@
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
+- `ASL/Data/DatasetSplit.h`
+- `ASL/Data/MaskRows.h`
 - `ASL/Data/MaskText.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
@@ -26,6 +28,8 @@
 - `ASL/Data/RowWindow.h`
 - `ASL/Data/SqlParser.h`
 - `ASL/Data/SqlTypes.h`
+- `ASL/Data/TableDedup.h`
+- `ASL/Data/TableTranspose.h`
 - `ASL/Data/Common/DbCommon.h`
 
 ## ASL/Data/ColumnStats.h
@@ -4648,6 +4652,71 @@ bool operator>=(const DataValue& other) const
 
 - 参数 `other`：输入参数 `other`。
 - 返回：操作结果。
+## ASL/Data/DatasetSplit.h
+
+#### `DatasetSplit`（类型）
+
+```cpp
+class DatasetSplit final {
+```
+
+数据集顺序切分工具。
+
+#### `DatasetSplit::DatasetSplit`（方法）
+
+```cpp
+DatasetSplit()
+```
+
+静态类，禁止实例化。
+
+#### `DatasetSplit::Split`（方法）
+
+```cpp
+static bool Split(SizeType count, SizeType trainCount, SizeType* trainOutput, SizeType* testOutput, SizeType& trainOutCount, SizeType& testOutCount) noexcept
+```
+
+把 0..count-1 切分为前 trainCount 个训练下标与其余测试下标。
+
+- 参数 `count`：总样本数。
+- 参数 `trainCount`：训练样本数。
+- 参数 `trainOutput`：训练下标输出。
+- 参数 `testOutput`：测试下标输出。
+- 参数 `trainOutCount`：输出训练数量。
+- 参数 `testOutCount`：输出测试数量。
+- 返回：参数合法返回 true。
+## ASL/Data/MaskRows.h
+
+#### `MaskRows`（类型）
+
+```cpp
+class MaskRows final {
+```
+
+行掩码筛选工具。
+
+#### `MaskRows::MaskRows`（方法）
+
+```cpp
+MaskRows()
+```
+
+静态类，禁止实例化。
+
+#### `MaskRows::Select`（方法）
+
+```cpp
+static SizeType Select(const StringView* rows, SizeType rowCount, const UInt8* keep, SizeType keepCount, Collections::List<StringView>& output)
+```
+
+按掩码保留行。
+
+- 参数 `rows`：行视图数组。
+- 参数 `rowCount`：行数。
+- 参数 `keep`：掩码数组（非零保留）。
+- 参数 `keepCount`：掩码长度（不足视为不保留）。
+- 参数 `output`：输出行列表（先清空）。
+- 返回：保留行数。
 ## ASL/Data/MaskText.h
 
 #### `MaskText`（类型）
@@ -6978,6 +7047,68 @@ bool Equals(const SqlGuid& other) const noexcept
 
 - 参数 `other`：参与比较或合并的另一个对象。
 - 返回：条件成立时返回 `true`，否则返回 `false`。
+## ASL/Data/TableDedup.h
+
+#### `TableDedup`（类型）
+
+```cpp
+class TableDedup final {
+```
+
+表格行去重工具。
+
+#### `TableDedup::TableDedup`（方法）
+
+```cpp
+TableDedup()
+```
+
+静态类，禁止实例化。
+
+#### `TableDedup::UniqueRows`（方法）
+
+```cpp
+static SizeType UniqueRows(const StringView* cells, SizeType rows, SizeType columns, Collections::List<SizeType>& keptRows)
+```
+
+输出各唯一行的首次出现行号。
+
+- 参数 `cells`：行优先单元格数组。
+- 参数 `rows`：行数。
+- 参数 `columns`：列数。
+- 参数 `keptRows`：输出保留行下标列表（先清空）。
+- 返回：唯一行数量。
+## ASL/Data/TableTranspose.h
+
+#### `TableTranspose`（类型）
+
+```cpp
+class TableTranspose final {
+```
+
+表格转置工具。
+
+#### `TableTranspose::TableTranspose`（方法）
+
+```cpp
+TableTranspose()
+```
+
+静态类，禁止实例化。
+
+#### `TableTranspose::Transpose`（方法）
+
+```cpp
+static SizeType Transpose(const StringView* cells, SizeType rows, SizeType columns, Collections::List<String>& output)
+```
+
+转置 rows x columns 字符串表格。
+
+- 参数 `cells`：行优先单元格视图。
+- 参数 `rows`：行数。
+- 参数 `columns`：列数。
+- 参数 `output`：输出列优先扁平列表（先清空）。
+- 返回：输出单元格数量。
 ## ASL/Data/Common/DbCommon.h
 
 #### `DbType`（类型）

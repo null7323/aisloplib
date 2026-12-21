@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 175 |
-| 类型 / 别名 | 279 |
-| 方法 / 函数 | 1183 |
+| 头文件 | 180 |
+| 类型 / 别名 | 284 |
+| 方法 / 函数 | 1193 |
 | 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1687 |
-| 已文档化 | 1687 |
+| 符号总数 | 1702 |
+| 已文档化 | 1702 |
 
 ## 头文件
 
+- `ASL/Algorithms/AbsentValue.h`
 - `ASL/Algorithms/AdaptiveHeapSort.h`
 - `ASL/Algorithms/AdvancedStringAlgorithms.h`
 - `ASL/Algorithms/Algorithm.h`
@@ -41,6 +42,7 @@
 - `ASL/Algorithms/DisjointSparseTable.h`
 - `ASL/Algorithms/DominatorTree.h`
 - `ASL/Algorithms/DoubleArrayTrie.h`
+- `ASL/Algorithms/DuplicateDetect.h`
 - `ASL/Algorithms/DynamicConnectivity.h`
 - `ASL/Algorithms/EulerianPath.h`
 - `ASL/Algorithms/ExactCover.h`
@@ -90,6 +92,7 @@
 - `ASL/Algorithms/MoveToFront.h`
 - `ASL/Algorithms/Octree.h`
 - `ASL/Algorithms/OrderStatisticTree.h`
+- `ASL/Algorithms/PeakElement.h`
 - `ASL/Algorithms/PolynomialAlgorithms.h`
 - `ASL/Algorithms/PolynomialInterpolation.h`
 - `ASL/Algorithms/RadixSort.h`
@@ -105,12 +108,14 @@
 - `ASL/Algorithms/SegmentTreeBeats.h`
 - `ASL/Algorithms/SequenceAlgorithms.h`
 - `ASL/Algorithms/SimplexNoise.h`
+- `ASL/Algorithms/SingleNumber.h`
 - `ASL/Algorithms/Sort.h`
 - `ASL/Algorithms/Sorting.h`
 - `ASL/Algorithms/SpaceFilling.h`
 - `ASL/Algorithms/SparseTable.h`
 - `ASL/Algorithms/SpatialIndex.h`
 - `ASL/Algorithms/StableMatching.h`
+- `ASL/Algorithms/StockProfit.h`
 - `ASL/Algorithms/StreamingSketches.h`
 - `ASL/Algorithms/StringMatching.h`
 - `ASL/Algorithms/StronglyConnectedComponents.h`
@@ -190,6 +195,36 @@
 - `Extension/Algorithms/UnionFindClassics.h`
 - `Extension/Algorithms/WaterJug.h`
 
+## ASL/Algorithms/AbsentValue.h
+
+#### `AbsentValue`（类型）
+
+```cpp
+class AbsentValue final {
+```
+
+缺失整数查找工具。
+
+#### `AbsentValue::AbsentValue`（方法）
+
+```cpp
+AbsentValue()
+```
+
+静态类，禁止实例化。
+
+#### `AbsentValue::Find`（方法）
+
+```cpp
+static bool Find(const UInt32* numbers, SizeType count, UInt32& missing) noexcept
+```
+
+查找 0..count 排序/乱序集合中缺失的值。
+
+- 参数 `numbers`：包含 count 个元素的值数组。
+- 参数 `count`：数组长度。
+- 参数 `missing`：输出缺失值。
+- 返回：参数合法返回 true；空集合缺失 0。
 ## ASL/Algorithms/AdvancedStringAlgorithms.h
 
 #### `LyndonPart`（类型）
@@ -3669,6 +3704,35 @@ std::vector<std::string> All() const
 
 全部键（升序）。
 
+## ASL/Algorithms/DuplicateDetect.h
+
+#### `DuplicateDetect`（类型）
+
+```cpp
+class DuplicateDetect final {
+```
+
+重复值检测工具。
+
+#### `DuplicateDetect::DuplicateDetect`（方法）
+
+```cpp
+DuplicateDetect()
+```
+
+静态类，禁止实例化。
+
+#### `DuplicateDetect::HasDuplicate`（方法）
+
+```cpp
+static bool HasDuplicate(const Int32* data, SizeType count) noexcept
+```
+
+判断数组中是否存在重复元素。
+
+- 参数 `data`：数组。
+- 参数 `count`：元素个数。
+- 返回：存在重复返回 true。
 ## ASL/Algorithms/DynamicConnectivity.h
 
 #### `DynamicConnectivityOperation`（类型）
@@ -7700,6 +7764,36 @@ SizeType PointCount() const noexcept
 已插入点的数量（按用户下标上限计）。
 
 - 返回：点数组长度。
+## ASL/Algorithms/PeakElement.h
+
+#### `PeakElement`（类型）
+
+```cpp
+class PeakElement final {
+```
+
+局部峰值定位工具。
+
+#### `PeakElement::PeakElement`（方法）
+
+```cpp
+PeakElement()
+```
+
+静态类，禁止实例化。
+
+#### `PeakElement::Find`（方法）
+
+```cpp
+static bool Find(const Int64* data, SizeType count, SizeType& index) noexcept
+```
+
+查找数组任一局部峰值下标。
+
+- 参数 `data`：数组。
+- 参数 `count`：元素个数。
+- 参数 `index`：输出峰值下标。
+- 返回：数组非空返回 true。
 ## ASL/Algorithms/PolynomialAlgorithms.h
 
 #### `ContinuedFractionResult`（类型）
@@ -9683,6 +9777,36 @@ float Fractal3(float x, float y, float z, Int32 octaves, float lacunarity = 2.0f
 - 参数 `lacunarity`：每层频率倍数。
 - 参数 `gain`：每层振幅倍数。
 - 返回：约 -1..1 的值。
+## ASL/Algorithms/SingleNumber.h
+
+#### `SingleNumber`（类型）
+
+```cpp
+class SingleNumber final {
+```
+
+唯一奇数次元素查找。
+
+#### `SingleNumber::SingleNumber`（方法）
+
+```cpp
+SingleNumber()
+```
+
+静态类，禁止实例化。
+
+#### `SingleNumber::Find`（方法）
+
+```cpp
+static bool Find(const UInt32* data, SizeType count, UInt32& result) noexcept
+```
+
+在其余元素成对出现的数组里找唯一元素。
+
+- 参数 `data`：元素数组。
+- 参数 `count`：元素个数（应为奇数）。
+- 参数 `result`：输出唯一元素。
+- 返回：参数合法且 count 为奇数返回 true。
 ## ASL/Algorithms/Sort.h
 
 #### `InsertionSort`（方法）
@@ -11466,6 +11590,35 @@ static SizeType PreferenceRank(SizeType count, const Collections::List<SizeType>
 - 参数 `person`：查询者。
 - 参数 `other`：被查者。
 - 返回：名次，越小越喜欢；不在表里返回 `kUnmatched`。
+## ASL/Algorithms/StockProfit.h
+
+#### `StockProfit`（类型）
+
+```cpp
+class StockProfit final {
+```
+
+单次交易最大利润计算。
+
+#### `StockProfit::StockProfit`（方法）
+
+```cpp
+StockProfit()
+```
+
+静态类，禁止实例化。
+
+#### `StockProfit::MaxProfit`（方法）
+
+```cpp
+static Int64 MaxProfit(const Int64* prices, SizeType count) noexcept
+```
+
+计算先买后卖的最大利润（允许不交易为 0）。
+
+- 参数 `prices`：价格序列。
+- 参数 `count`：元素个数。
+- 返回：最大利润；不足两天返回 0。
 ## ASL/Algorithms/StreamingSketches.h
 
 #### `ReservoirSampling`（类型）

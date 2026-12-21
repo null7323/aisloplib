@@ -1868,3 +1868,123 @@
 
 // ---- 第 1037 批：键值行解析与格式化 ----
 #include "Formats/KvLine.h"
+
+// ---- 第 1038 批：标题大小写转换 ----
+#include "Text/TitleCase.h"
+
+// ---- 第 1039 批：首字母缩写提取 ----
+#include "Text/AcronymFormat.h"
+
+// ---- 第 1040 批：词序反转 ----
+#include "Text/ReverseWords.h"
+
+// ---- 第 1041 批：括号配对检查 ----
+#include "Text/BracketBalance.h"
+
+// ---- 第 1042 批：ROT13 变换 ----
+#include "Text/CaesarRot13.h"
+
+// ---- 第 1043 批：唯一奇数次元素 ----
+#include "Algorithms/SingleNumber.h"
+
+// ---- 第 1044 批：缺失整数查找 ----
+#include "Algorithms/AbsentValue.h"
+
+// ---- 第 1045 批：重复值检测 ----
+#include "Algorithms/DuplicateDetect.h"
+
+// ---- 第 1046 批：单次交易最大利润 ----
+#include "Algorithms/StockProfit.h"
+
+// ---- 第 1047 批：局部峰值定位 ----
+#include "Algorithms/PeakElement.h"
+
+// ---- 第 1048 批：URL 主机提取 ----
+#include "Net/UrlHostExtract.h"
+
+// ---- 第 1049 批：Cache-Control 解析 ----
+#include "Net/HttpCacheControl.h"
+
+// ---- 第 1050 批：Bearer 头部工具 ----
+#include "Net/HttpBearer.h"
+
+// ---- 第 1051 批：X-Forwarded-For 提取 ----
+#include "Net/HttpForwardedFor.h"
+
+// ---- 第 1052 批：主机名标签校验 ----
+#include "Net/HostLabelValidate.h"
+
+// ---- 第 1053 批：Int32 数组小端编解码 ----
+#include "Serialization/IntArrayCodec.h"
+
+// ---- 第 1054 批：十六进制整数文本 ----
+#include "Serialization/HexInt.h"
+
+// ---- 第 1055 批：UTF-8 码点写入 ----
+#include "Serialization/Utf8CodePointWriter.h"
+
+// ---- 第 1056 批：引号字符串列表 ----
+#include "Serialization/QuotedStringList.h"
+
+// ---- 第 1057 批：表格转置 ----
+#include "Data/TableTranspose.h"
+
+// ---- 第 1058 批：行掩码筛选 ----
+#include "Data/MaskRows.h"
+
+// ---- 第 1059 批：数据集切分 ----
+#include "Data/DatasetSplit.h"
+
+// ---- 第 1060 批：表格行去重 ----
+#include "Data/TableDedup.h"
+
+// ---- 第 1061 批：整数范围压缩 ----
+#include "Collections/RangeCompressor.h"
+
+// ---- 第 1062 批：固定范围桶计数 ----
+#include "Collections/BucketCounter.h"
+
+// ---- 第 1063 批：定容整数栈 ----
+#include "Collections/BoundedStack.h"
+
+// ---- 第 1064 批：整数键值索引 ----
+#include "Collections/IntValueIndex.h"
+
+// ---- 第 1065 批：路径分段 ----
+#include "IO/PathSegments.h"
+
+// ---- 第 1066 批：小写扩展名提取 ----
+#include "IO/FileExtensionLower.h"
+
+// ---- 第 1067 批：行前缀添加 ----
+#include "IO/LinePrefix.h"
+
+// ---- 第 1068 批：字节序名称工具 ----
+#include "Runtime/ByteOrderText.h"
+
+// ---- 第 1069 批：哈希种子组合 ----
+#include "Runtime/StringHashCombine.h"
+
+// ---- 第 1070 批：计数快照增量 ----
+#include "Diagnostics/CounterSnapshot.h"
+
+// ---- 第 1071 批：标签过滤 ----
+#include "Diagnostics/TagFilter.h"
+
+// ---- 第 1072 批：DJB2 哈希 ----
+#include "Cryptography/Djb2Hash.h"
+
+// ---- 第 1073 批：Jenkins one-at-a-time 哈希 ----
+#include "Cryptography/JenkinsOneAtATime.h"
+
+// ---- 第 1074 批：#line 指令格式化 ----
+#include "CodeDom/LineNumberDirective.h"
+
+// ---- 第 1075 批：文件头注释格式化 ----
+#include "CodeDom/CommentHeaderFormat.h"
+
+// ---- 第 1076 批：执行步数预算 ----
+#include "Scripting/ExecutionBudget.h"
+
+// ---- 第 1077 批：CSV 分隔符检测 ----
+#include "Formats/CsvDelimiterDetect.h"

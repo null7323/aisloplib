@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 40 |
-| 类型 / 别名 | 136 |
-| 方法 / 函数 | 654 |
+| 头文件 | 41 |
+| 类型 / 别名 | 137 |
+| 方法 / 函数 | 660 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1176 |
-| 已文档化 | 1176 |
+| 符号总数 | 1183 |
+| 已文档化 | 1183 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Scripting/CronBridge.h`
 - `ASL/Scripting/Disassembler.h`
 - `ASL/Scripting/EventLoop.h`
+- `ASL/Scripting/ExecutionBudget.h`
 - `ASL/Scripting/ForthInterpreter.h`
 - `ASL/Scripting/GraphicsBinding.h`
 - `ASL/Scripting/HostBindings.h`
@@ -2270,6 +2271,70 @@ void InstallNatives()
 
 安装脚本原语：setTimeout / setInterval / clearTimeout / clearInterval / queueMicrotask（绑定本循环实例）。
 
+## ASL/Scripting/ExecutionBudget.h
+
+#### `ExecutionBudget`（类型）
+
+```cpp
+class ExecutionBudget final {
+```
+
+执行步数预算计数器。
+
+#### `ExecutionBudget::ExecutionBudget`（方法）
+
+```cpp
+ExecutionBudget()
+```
+
+构造零预算
+
+#### `ExecutionBudget::Reset`（方法）
+
+```cpp
+void Reset(SizeType limit) noexcept
+```
+
+重置预算总额与剩余。
+
+- 参数 `limit`：总步数上限。
+#### `ExecutionBudget::Consume`（方法）
+
+```cpp
+bool Consume(SizeType cost) noexcept
+```
+
+消耗步数。
+
+- 参数 `cost`：本次消耗步数。
+- 返回：预算足够并扣除返回 true；不足不扣除。
+#### `ExecutionBudget::Remaining`（方法）
+
+```cpp
+SizeType Remaining() const noexcept
+```
+
+剩余步数。
+
+- 返回：剩余额度。
+#### `ExecutionBudget::Limit`（方法）
+
+```cpp
+SizeType Limit() const noexcept
+```
+
+总步数上限。
+
+- 返回：初始额度。
+#### `ExecutionBudget::Exhausted`（方法）
+
+```cpp
+bool Exhausted() const noexcept
+```
+
+是否已耗尽。
+
+- 返回：剩余为 0 返回 true。
 ## ASL/Scripting/ForthInterpreter.h
 
 #### `ForthTokenKind`（类型）

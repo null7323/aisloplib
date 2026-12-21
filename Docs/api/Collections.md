@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 114 |
-| 类型 / 别名 | 355 |
-| 方法 / 函数 | 2362 |
-| 字段 | 73 |
+| 头文件 | 118 |
+| 类型 / 别名 | 360 |
+| 方法 / 函数 | 2379 |
+| 字段 | 75 |
 | 枚举值 | 5 |
-| 符号总数 | 2795 |
-| 已文档化 | 2795 |
+| 符号总数 | 2819 |
+| 已文档化 | 2819 |
 
 ## 头文件
 
@@ -28,6 +28,8 @@
 - `ASL/Collections/BlockRangeSum.h`
 - `ASL/Collections/BloomFilter.h`
 - `ASL/Collections/BoundedQueue.h`
+- `ASL/Collections/BoundedStack.h`
+- `ASL/Collections/BucketCounter.h`
 - `ASL/Collections/BucketQueue.h`
 - `ASL/Collections/ChunkedArray.h`
 - `ASL/Collections/CircularArray.h`
@@ -58,6 +60,7 @@
 - `ASL/Collections/HashSet.h`
 - `ASL/Collections/HeapsAndQueues.h`
 - `ASL/Collections/IndexBinaryHeap.h`
+- `ASL/Collections/IntValueIndex.h`
 - `ASL/Collections/IntervalMap.h`
 - `ASL/Collections/IntervalTree.h`
 - `ASL/Collections/IteratorAccess.h`
@@ -85,6 +88,7 @@
 - `ASL/Collections/RadixHeap.h`
 - `ASL/Collections/RadixTree.h`
 - `ASL/Collections/RandomAccessList.h`
+- `ASL/Collections/RangeCompressor.h`
 - `ASL/Collections/RangeQueries.h`
 - `ASL/Collections/RankSelectBitvector.h`
 - `ASL/Collections/RingAverage.h`
@@ -2359,6 +2363,121 @@ void Clear() noexcept
 
 清空全部位与计数，使过滤器回到刚构造的状态。
 
+## ASL/Collections/BoundedStack.h
+
+#### `BoundedStack`（类型）
+
+```cpp
+class BoundedStack final {
+```
+
+定容 Int32 栈。
+
+#### `BoundedStack::BoundedStack`（方法）
+
+```cpp
+BoundedStack()
+```
+
+构造空栈。
+
+#### `BoundedStack::Initialize`（方法）
+
+```cpp
+void Initialize(SizeType capacity)
+```
+
+初始化容量。
+
+- 参数 `capacity`：最大元素数。
+#### `BoundedStack::Push`（方法）
+
+```cpp
+bool Push(Int32 value)
+```
+
+压栈。
+
+- 参数 `value`：元素。
+- 返回：未满返回 true。
+#### `BoundedStack::Pop`（方法）
+
+```cpp
+bool Pop(Int32& value)
+```
+
+弹栈。
+
+- 参数 `value`：输出栈顶元素。
+- 返回：非空返回 true。
+#### `BoundedStack::Top`（方法）
+
+```cpp
+bool Top(Int32& value) const noexcept
+```
+
+读取栈顶。
+
+- 参数 `value`：输出栈顶元素。
+- 返回：非空返回 true。
+#### `BoundedStack::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+元素数量。
+
+- 返回：当前数量。
+#### `BoundedStack::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+容量。
+
+- 返回：最大容量。
+#### `BoundedStack::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空元素。
+
+## ASL/Collections/BucketCounter.h
+
+#### `BucketCounter`（类型）
+
+```cpp
+class BucketCounter final {
+```
+
+整数范围桶计数工具。
+
+#### `BucketCounter::BucketCounter`（方法）
+
+```cpp
+BucketCounter()
+```
+
+静态类，禁止实例化。
+
+#### `BucketCounter::Count`（方法）
+
+```cpp
+static SizeType Count(const Int32* values, SizeType count, Int32 minValue, SizeType bucketCount, Collections::List<SizeType>& counts)
+```
+
+统计落在 [minValue, minValue+bucketCount) 的值。
+
+- 参数 `values`：整数数组。
+- 参数 `count`：元素个数。
+- 参数 `minValue`：最小桶值。
+- 参数 `bucketCount`：桶数量。
+- 参数 `counts`：输出计数列表（先清空并归零）。
+- 返回：落入范围的元素数量。
 ## ASL/Collections/ChunkedArray.h
 
 #### `ChunkedArray`（类型）
@@ -11646,6 +11765,65 @@ void Clear() noexcept
 清空堆与 id 映射；比较器保持不变，对象可继续使用。
 
 - 说明：positions 一并清空，下一次 Insert 会按需重新扩展到所需 id 槽位。
+## ASL/Collections/IntValueIndex.h
+
+#### `IntValueIndex`（类型）
+
+```cpp
+class IntValueIndex final {
+```
+
+小型整数键值索引。
+
+#### `IntValueIndex::Set`（方法）
+
+```cpp
+bool Set(Int32 key, Int32 value)
+```
+
+设置键值（存在则覆盖）。
+
+- 参数 `key`：键。
+- 参数 `value`：值。
+- 返回：新建返回 true，覆盖返回 false。
+#### `IntValueIndex::Get`（方法）
+
+```cpp
+bool Get(Int32 key, Int32& value) const noexcept
+```
+
+按键查询值。
+
+- 参数 `key`：键。
+- 参数 `value`：输出值。
+- 返回：存在返回 true。
+#### `IntValueIndex::Remove`（方法）
+
+```cpp
+bool Remove(Int32 key)
+```
+
+按键删除。
+
+- 参数 `key`：键。
+- 返回：存在并删除返回 true。
+#### `IntValueIndex::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+键值对数量。
+
+- 返回：数量。
+#### `IntValueIndex::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空索引。
+
 ## ASL/Collections/IntervalTree.h
 
 #### `IntervalEntry`（类型）
@@ -15874,6 +16052,60 @@ void Clear()
 
 清空整棵树（含空键），键数归零。
 
+## ASL/Collections/RangeCompressor.h
+
+#### `IntRangeRun`（类型）
+
+```cpp
+struct IntRangeRun {
+```
+
+连续整数段。
+
+#### `IntRangeRun::Start`（字段）
+
+```cpp
+Int64 Start
+```
+
+起始值。
+
+#### `IntRangeRun::Count`（字段）
+
+```cpp
+SizeType Count
+```
+
+连续元素个数（至少 1）。
+
+#### `RangeCompressor`（类型）
+
+```cpp
+class RangeCompressor final {
+```
+
+整数范围压缩工具。
+
+#### `RangeCompressor::RangeCompressor`（方法）
+
+```cpp
+RangeCompressor()
+```
+
+静态类，禁止实例化。
+
+#### `RangeCompressor::Compress`（方法）
+
+```cpp
+static SizeType Compress(const Int64* sorted, SizeType count, Collections::List<IntRangeRun>& runs)
+```
+
+把升序（允许重复）序列压成连续段。
+
+- 参数 `sorted`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `runs`：输出段列表（先清空）。
+- 返回：段数量。
 ## ASL/Collections/RangeQueries.h
 
 #### `Fenwick2D`（类型）

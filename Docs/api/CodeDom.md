@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 35 |
-| 类型 / 别名 | 162 |
-| 方法 / 函数 | 462 |
+| 头文件 | 37 |
+| 类型 / 别名 | 164 |
+| 方法 / 函数 | 466 |
 | 字段 | 239 |
 | 枚举值 | 52 |
-| 符号总数 | 915 |
-| 已文档化 | 915 |
+| 符号总数 | 921 |
+| 已文档化 | 921 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/CodeDom/CodeBuilder.h`
 - `ASL/CodeDom/CodeDom.h`
 - `ASL/CodeDom/CodeFormatter.h`
+- `ASL/CodeDom/CommentHeaderFormat.h`
 - `ASL/CodeDom/Compiler.h`
 - `ASL/CodeDom/CompilerParameters.h`
 - `ASL/CodeDom/ComputeShaderGenerator.h`
@@ -34,6 +35,7 @@
 - `ASL/CodeDom/JavaEmitter.h`
 - `ASL/CodeDom/JsonSchemaEmitter.h`
 - `ASL/CodeDom/Lexer.h`
+- `ASL/CodeDom/LineNumberDirective.h`
 - `ASL/CodeDom/MarkdownDocEmitter.h`
 - `ASL/CodeDom/MermaidEmitter.h`
 - `ASL/CodeDom/OpenApiEmitter.h`
@@ -2073,6 +2075,37 @@ static String Format(StringView source, const CodeFormatterOptions& options = Co
 - 参数 `source`：源码文本。
 - 参数 `options`：格式选项。
 - 返回：格式化后的文本；空输入返回空串。
+## ASL/CodeDom/CommentHeaderFormat.h
+
+#### `CommentHeaderFormat`（类型）
+
+```cpp
+class CommentHeaderFormat final {
+```
+
+文件头注释格式化工具。
+
+#### `CommentHeaderFormat::CommentHeaderFormat`（方法）
+
+```cpp
+CommentHeaderFormat()
+```
+
+静态类，禁止实例化。
+
+#### `CommentHeaderFormat::Format`（方法）
+
+```cpp
+static SizeType Format(StringView title, StringView author, UInt32 year, String& output)
+```
+
+生成标准文件头注释。
+
+- 参数 `title`：文件标题（非空且不含换行）。
+- 参数 `author`：作者（不含换行）。
+- 参数 `year`：版权年份。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数；参数非法返回 0。
 ## ASL/CodeDom/Compiler.h
 
 #### `CodeDomException`（类型）
@@ -6238,6 +6271,37 @@ SizeType Position() const noexcept
 
 已消费的 token 数。
 
+## ASL/CodeDom/LineNumberDirective.h
+
+#### `LineNumberDirective`（类型）
+
+```cpp
+class LineNumberDirective final {
+```
+
+#line 指令格式化工具。
+
+#### `LineNumberDirective::LineNumberDirective`（方法）
+
+```cpp
+LineNumberDirective()
+```
+
+静态类，禁止实例化。
+
+#### `LineNumberDirective::Format`（方法）
+
+```cpp
+static SizeType Format(UInt32 line, StringView file, String& output, char newline = '\n')
+```
+
+格式化 #line N "file" 指令行。
+
+- 参数 `line`：行号。
+- 参数 `file`：源文件名（不含换行）。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `newline`：行尾字符。
+- 返回：输出字节数；文件名非法返回 0。
 ## ASL/CodeDom/MarkdownDocEmitter.h
 
 #### `MarkdownField`（类型）

@@ -1,6 +1,6 @@
 {
- "headers": 1699,
- "symbols": 47789,
+ "headers": 1739,
+ "symbols": 47942,
  "items": [
   {
    "t": "AgentClient",
@@ -3343,6 +3343,36 @@
    "d": "注册全部扩展工具。"
   },
   {
+   "t": "AbsentValue",
+   "n": "AbsentValue",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/AbsentValue~e012c8d6c3.html",
+   "d": "缺失整数查找工具。"
+  },
+  {
+   "t": "AbsentValue::AbsentValue",
+   "n": "AbsentValue",
+   "s": "AbsentValue",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/AbsentValue_AbsentValue~a86afb501b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AbsentValue::Find",
+   "n": "Find",
+   "s": "AbsentValue",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/AbsentValue_Find~f174bed77a.html",
+   "d": "查找 0..count 排序/乱序集合中缺失的值。"
+  },
+  {
    "t": "LyndonPart",
    "n": "LyndonPart",
    "s": "",
@@ -6631,6 +6661,36 @@
    "m": "Algorithms",
    "h": "Algorithms/method/DoubleArrayTrie_All~59434746ba.html",
    "d": "全部键（升序）。"
+  },
+  {
+   "t": "DuplicateDetect",
+   "n": "DuplicateDetect",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/DuplicateDetect~d7319956e8.html",
+   "d": "重复值检测工具。"
+  },
+  {
+   "t": "DuplicateDetect::DuplicateDetect",
+   "n": "DuplicateDetect",
+   "s": "DuplicateDetect",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/DuplicateDetect_DuplicateDetect~7e1e12d749.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DuplicateDetect::HasDuplicate",
+   "n": "HasDuplicate",
+   "s": "DuplicateDetect",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/DuplicateDetect_HasDuplicate~5b9b564d9d.html",
+   "d": "判断数组中是否存在重复元素。"
   },
   {
    "t": "DynamicConnectivityOperation",
@@ -10923,6 +10983,36 @@
    "d": "已插入点的数量（按用户下标上限计）。"
   },
   {
+   "t": "PeakElement",
+   "n": "PeakElement",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/PeakElement~c5fe9174f4.html",
+   "d": "局部峰值定位工具。"
+  },
+  {
+   "t": "PeakElement::PeakElement",
+   "n": "PeakElement",
+   "s": "PeakElement",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PeakElement_PeakElement~e950e9aad8.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PeakElement::Find",
+   "n": "Find",
+   "s": "PeakElement",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PeakElement_Find~dc76b4f11c.html",
+   "d": "查找数组任一局部峰值下标。"
+  },
+  {
    "t": "ContinuedFractionResult",
    "n": "ContinuedFractionResult",
    "s": "",
@@ -13123,6 +13213,36 @@
    "d": "三维分形叠加。"
   },
   {
+   "t": "SingleNumber",
+   "n": "SingleNumber",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/SingleNumber~7c1a3352d0.html",
+   "d": "唯一奇数次元素查找。"
+  },
+  {
+   "t": "SingleNumber::SingleNumber",
+   "n": "SingleNumber",
+   "s": "SingleNumber",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SingleNumber_SingleNumber~8eedb543cf.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SingleNumber::Find",
+   "n": "Find",
+   "s": "SingleNumber",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SingleNumber_Find~2793c087ed.html",
+   "d": "在其余元素成对出现的数组里找唯一元素。"
+  },
+  {
    "t": "InsertionSort",
    "n": "InsertionSort",
    "s": "",
@@ -14871,6 +14991,36 @@
    "m": "Algorithms",
    "h": "Algorithms/method/StableMatching_PreferenceRank~4eb87fa223.html",
    "d": "逆序扫描偏好表，返回某人对另一人的名次（越界返回一个大值）。"
+  },
+  {
+   "t": "StockProfit",
+   "n": "StockProfit",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/StockProfit~1701abede7.html",
+   "d": "单次交易最大利润计算。"
+  },
+  {
+   "t": "StockProfit::StockProfit",
+   "n": "StockProfit",
+   "s": "StockProfit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/StockProfit_StockProfit~90c03f0d4f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "StockProfit::MaxProfit",
+   "n": "MaxProfit",
+   "s": "StockProfit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/StockProfit_MaxProfit~cc1481f36c.html",
+   "d": "计算先买后卖的最大利润（允许不交易为 0）。"
   },
   {
    "t": "ReservoirSampling",
@@ -32583,6 +32733,36 @@
    "d": "格式化一段 C 风格源码。"
   },
   {
+   "t": "CommentHeaderFormat",
+   "n": "CommentHeaderFormat",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/CommentHeaderFormat~5f1db95125.html",
+   "d": "文件头注释格式化工具。"
+  },
+  {
+   "t": "CommentHeaderFormat::CommentHeaderFormat",
+   "n": "CommentHeaderFormat",
+   "s": "CommentHeaderFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CommentHeaderFormat_CommentHeaderFormat~c87e4497e0.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CommentHeaderFormat::Format",
+   "n": "Format",
+   "s": "CommentHeaderFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CommentHeaderFormat_Format~8b636b1963.html",
+   "d": "生成标准文件头注释。"
+  },
+  {
    "t": "CodeDomException",
    "n": "CodeDomException",
    "s": "",
@@ -37171,6 +37351,36 @@
    "m": "CodeDom",
    "h": "CodeDom/method/TokenStream_Position~979f26ba7f.html",
    "d": "已消费的 token 数。"
+  },
+  {
+   "t": "LineNumberDirective",
+   "n": "LineNumberDirective",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/LineNumberDirective~d724cf1e41.html",
+   "d": "#line 指令格式化工具。"
+  },
+  {
+   "t": "LineNumberDirective::LineNumberDirective",
+   "n": "LineNumberDirective",
+   "s": "LineNumberDirective",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/LineNumberDirective_LineNumberDirective~60cddd8317.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LineNumberDirective::Format",
+   "n": "Format",
+   "s": "LineNumberDirective",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/LineNumberDirective_Format~deb68db122.html",
+   "d": "格式化 #line N \"file\" 指令行。"
   },
   {
    "t": "MarkdownField",
@@ -41941,6 +42151,126 @@
    "m": "Collections",
    "h": "Collections/method/BloomFilter_Clear~bae8c4c0d3.html",
    "d": "清空全部位与计数，使过滤器回到刚构造的状态。"
+  },
+  {
+   "t": "BoundedStack",
+   "n": "BoundedStack",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/BoundedStack~4e86f07733.html",
+   "d": "定容 Int32 栈。"
+  },
+  {
+   "t": "BoundedStack::BoundedStack",
+   "n": "BoundedStack",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_BoundedStack~30dc2d9604.html",
+   "d": "构造空栈。"
+  },
+  {
+   "t": "BoundedStack::Initialize",
+   "n": "Initialize",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_Initialize~087b421d90.html",
+   "d": "初始化容量。"
+  },
+  {
+   "t": "BoundedStack::Push",
+   "n": "Push",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_Push~33d30f2b3d.html",
+   "d": "压栈。"
+  },
+  {
+   "t": "BoundedStack::Pop",
+   "n": "Pop",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_Pop~4d78d5db2a.html",
+   "d": "弹栈。"
+  },
+  {
+   "t": "BoundedStack::Top",
+   "n": "Top",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_Top~bb77ed6615.html",
+   "d": "读取栈顶。"
+  },
+  {
+   "t": "BoundedStack::Count",
+   "n": "Count",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_Count~85fc8d3a87.html",
+   "d": "元素数量。"
+  },
+  {
+   "t": "BoundedStack::Capacity",
+   "n": "Capacity",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_Capacity~0613275dc3.html",
+   "d": "容量。"
+  },
+  {
+   "t": "BoundedStack::Clear",
+   "n": "Clear",
+   "s": "BoundedStack",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BoundedStack_Clear~818eec129b.html",
+   "d": "清空元素。"
+  },
+  {
+   "t": "BucketCounter",
+   "n": "BucketCounter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/BucketCounter~b4fbf7b47d.html",
+   "d": "整数范围桶计数工具。"
+  },
+  {
+   "t": "BucketCounter::BucketCounter",
+   "n": "BucketCounter",
+   "s": "BucketCounter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BucketCounter_BucketCounter~1552596fe5.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BucketCounter::Count",
+   "n": "Count",
+   "s": "BucketCounter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BucketCounter_Count~d055d1fa79.html",
+   "d": "统计落在 [minValue, minValue+bucketCount) 的值。"
   },
   {
    "t": "ChunkedArray",
@@ -51723,6 +52053,66 @@
    "d": "清空堆与 id 映射；比较器保持不变，对象可继续使用。"
   },
   {
+   "t": "IntValueIndex",
+   "n": "IntValueIndex",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/IntValueIndex~18f96b20d3.html",
+   "d": "小型整数键值索引。"
+  },
+  {
+   "t": "IntValueIndex::Set",
+   "n": "Set",
+   "s": "IntValueIndex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IntValueIndex_Set~d1b57ae0fe.html",
+   "d": "设置键值（存在则覆盖）。"
+  },
+  {
+   "t": "IntValueIndex::Get",
+   "n": "Get",
+   "s": "IntValueIndex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IntValueIndex_Get~7480830f58.html",
+   "d": "按键查询值。"
+  },
+  {
+   "t": "IntValueIndex::Remove",
+   "n": "Remove",
+   "s": "IntValueIndex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IntValueIndex_Remove~4c066ce756.html",
+   "d": "按键删除。"
+  },
+  {
+   "t": "IntValueIndex::Count",
+   "n": "Count",
+   "s": "IntValueIndex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IntValueIndex_Count~13f7961273.html",
+   "d": "键值对数量。"
+  },
+  {
+   "t": "IntValueIndex::Clear",
+   "n": "Clear",
+   "s": "IntValueIndex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IntValueIndex_Clear~68522f0f24.html",
+   "d": "清空索引。"
+  },
+  {
    "t": "IntervalEntry",
    "n": "IntervalEntry",
    "s": "",
@@ -56151,6 +56541,66 @@
    "m": "Collections",
    "h": "Collections/method/RadixTree_Clear~74b09ac866.html",
    "d": "清空整棵树（含空键），键数归零。"
+  },
+  {
+   "t": "IntRangeRun",
+   "n": "IntRangeRun",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/IntRangeRun~64d5ea9741.html",
+   "d": "连续整数段。"
+  },
+  {
+   "t": "IntRangeRun::Start",
+   "n": "Start",
+   "s": "IntRangeRun",
+   "k": "field",
+   "kl": "字段",
+   "m": "Collections",
+   "h": "Collections/field/IntRangeRun_Start~5a328b40ab.html",
+   "d": "起始值。"
+  },
+  {
+   "t": "IntRangeRun::Count",
+   "n": "Count",
+   "s": "IntRangeRun",
+   "k": "field",
+   "kl": "字段",
+   "m": "Collections",
+   "h": "Collections/field/IntRangeRun_Count~a1e69b57e3.html",
+   "d": "连续元素个数（至少 1）。"
+  },
+  {
+   "t": "RangeCompressor",
+   "n": "RangeCompressor",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/RangeCompressor~757a1a966c.html",
+   "d": "整数范围压缩工具。"
+  },
+  {
+   "t": "RangeCompressor::RangeCompressor",
+   "n": "RangeCompressor",
+   "s": "RangeCompressor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/RangeCompressor_RangeCompressor~09ae6c48aa.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RangeCompressor::Compress",
+   "n": "Compress",
+   "s": "RangeCompressor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/RangeCompressor_Compress~5a6b9e895b.html",
+   "d": "把升序（允许重复）序列压成连续段。"
   },
   {
    "t": "Fenwick2D",
@@ -91843,6 +92293,56 @@
    "d": "全零的 early secret（没有 PSK 时）"
   },
   {
+   "t": "Djb2Hash",
+   "n": "Djb2Hash",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/Djb2Hash~301d65d1f3.html",
+   "d": "DJB2 哈希工具。"
+  },
+  {
+   "t": "Djb2Hash::Djb2Hash",
+   "n": "Djb2Hash",
+   "s": "Djb2Hash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Djb2Hash_Djb2Hash~6fe858a129.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Djb2Hash::Update",
+   "n": "Update",
+   "s": "Djb2Hash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Djb2Hash_Update~7ee26be75e.html",
+   "d": "在已有哈希上继续更新。"
+  },
+  {
+   "t": "Djb2Hash::Hash",
+   "n": "Hash",
+   "s": "Djb2Hash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Djb2Hash_Hash~e79e10d6f9.html",
+   "d": "计算字节缓冲 DJB2 哈希（种子 5381）。"
+  },
+  {
+   "t": "Djb2Hash::HashString",
+   "n": "HashString",
+   "s": "Djb2Hash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Djb2Hash_HashString~c2cea1589e.html",
+   "d": "计算字符串 DJB2 哈希。"
+  },
+  {
    "t": "DsaParameters",
    "n": "DsaParameters",
    "s": "",
@@ -94261,6 +94761,66 @@
    "m": "Cryptography",
    "h": "Cryptography/method/IncrementalHash_GetHashAndReset~3f5fe30570.html",
    "d": "取摘要并把状态复位（下一次 Append 从空开始）——与 .NET 语义一致"
+  },
+  {
+   "t": "JenkinsOneAtATime",
+   "n": "JenkinsOneAtATime",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/JenkinsOneAtATime~c9aaf1b9ed.html",
+   "d": "Jenkins one-at-a-time 哈希工具。"
+  },
+  {
+   "t": "JenkinsOneAtATime::JenkinsOneAtATime",
+   "n": "JenkinsOneAtATime",
+   "s": "JenkinsOneAtATime",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/JenkinsOneAtATime_JenkinsOneAtATime~0724c12e5d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "JenkinsOneAtATime::Update",
+   "n": "Update",
+   "s": "JenkinsOneAtATime",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/JenkinsOneAtATime_Update~448789c926.html",
+   "d": "逐字节更新哈希状态。"
+  },
+  {
+   "t": "JenkinsOneAtATime::Finalize",
+   "n": "Finalize",
+   "s": "JenkinsOneAtATime",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/JenkinsOneAtATime_Finalize~c2bccf874c.html",
+   "d": "终结哈希（雪崩混合）。"
+  },
+  {
+   "t": "JenkinsOneAtATime::Hash",
+   "n": "Hash",
+   "s": "JenkinsOneAtATime",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/JenkinsOneAtATime_Hash~c3f6eae3a8.html",
+   "d": "计算字节序列哈希。"
+  },
+  {
+   "t": "JenkinsOneAtATime::HashString",
+   "n": "HashString",
+   "s": "JenkinsOneAtATime",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/JenkinsOneAtATime_HashString~26cd4d9e6c.html",
+   "d": "计算字符串哈希。"
   },
   {
    "t": "AesKeyWrap",
@@ -103483,6 +104043,66 @@
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
+   "t": "DatasetSplit",
+   "n": "DatasetSplit",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/DatasetSplit~d413086a2f.html",
+   "d": "数据集顺序切分工具。"
+  },
+  {
+   "t": "DatasetSplit::DatasetSplit",
+   "n": "DatasetSplit",
+   "s": "DatasetSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/DatasetSplit_DatasetSplit~751654c706.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DatasetSplit::Split",
+   "n": "Split",
+   "s": "DatasetSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/DatasetSplit_Split~9b7cdfcc4c.html",
+   "d": "把 0..count-1 切分为前 trainCount 个训练下标与其余测试下标。"
+  },
+  {
+   "t": "MaskRows",
+   "n": "MaskRows",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/MaskRows~defe425000.html",
+   "d": "行掩码筛选工具。"
+  },
+  {
+   "t": "MaskRows::MaskRows",
+   "n": "MaskRows",
+   "s": "MaskRows",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MaskRows_MaskRows~78cab4d433.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MaskRows::Select",
+   "n": "Select",
+   "s": "MaskRows",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MaskRows_Select~2fcea2e1f9.html",
+   "d": "按掩码保留行。"
+  },
+  {
    "t": "MaskText",
    "n": "MaskText",
    "s": "",
@@ -105981,6 +106601,66 @@
    "m": "Data",
    "h": "Data/method/SqlSingleTag-SqlDoubleTag-SqlMoneyTag-SqlDecimalTag-SqlGuid_Equa~2b1b2391ce.html",
    "d": "提供 `Equals` 相关的功能；具体语义见实现。"
+  },
+  {
+   "t": "TableDedup",
+   "n": "TableDedup",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/TableDedup~2963fd1ad3.html",
+   "d": "表格行去重工具。"
+  },
+  {
+   "t": "TableDedup::TableDedup",
+   "n": "TableDedup",
+   "s": "TableDedup",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/TableDedup_TableDedup~a44c7ed0dd.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TableDedup::UniqueRows",
+   "n": "UniqueRows",
+   "s": "TableDedup",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/TableDedup_UniqueRows~935a440063.html",
+   "d": "输出各唯一行的首次出现行号。"
+  },
+  {
+   "t": "TableTranspose",
+   "n": "TableTranspose",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/TableTranspose~5f76a0bb2f.html",
+   "d": "表格转置工具。"
+  },
+  {
+   "t": "TableTranspose::TableTranspose",
+   "n": "TableTranspose",
+   "s": "TableTranspose",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/TableTranspose_TableTranspose~9d37ea96f4.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TableTranspose::Transpose",
+   "n": "Transpose",
+   "s": "TableTranspose",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/TableTranspose_Transpose~ef014b899a.html",
+   "d": "转置 rows x columns 字符串表格。"
   },
   {
    "t": "DbType",
@@ -112143,6 +112823,66 @@
    "d": "保存 `Name` 的状态；类型与取值范围见声明。"
   },
   {
+   "t": "CounterSnapshot",
+   "n": "CounterSnapshot",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/CounterSnapshot~7535a52f9d.html",
+   "d": "计数器快照工具。"
+  },
+  {
+   "t": "CounterSnapshot::CounterSnapshot",
+   "n": "CounterSnapshot",
+   "s": "CounterSnapshot",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/CounterSnapshot_CounterSnapshot~a7505894be.html",
+   "d": "构造零计数。"
+  },
+  {
+   "t": "CounterSnapshot::Add",
+   "n": "Add",
+   "s": "CounterSnapshot",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/CounterSnapshot_Add~09456b0bc6.html",
+   "d": "累加计数。"
+  },
+  {
+   "t": "CounterSnapshot::Total",
+   "n": "Total",
+   "s": "CounterSnapshot",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/CounterSnapshot_Total~330fb2db60.html",
+   "d": "读取累计值。"
+  },
+  {
+   "t": "CounterSnapshot::TakeDelta",
+   "n": "TakeDelta",
+   "s": "CounterSnapshot",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/CounterSnapshot_TakeDelta~b6a91bcc81.html",
+   "d": "取自上快照后的增量并更新快照。"
+  },
+  {
+   "t": "CounterSnapshot::Reset",
+   "n": "Reset",
+   "s": "CounterSnapshot",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/CounterSnapshot_Reset~7f9fa89a58.html",
+   "d": "清零累计与快照。"
+  },
+  {
    "t": "EmitDebugText",
    "n": "EmitDebugText",
    "s": "",
@@ -115961,6 +116701,36 @@
    "m": "Diagnostics",
    "h": "Diagnostics/method/ScopedTimer_-ScopedTimer~2b4d18bf91.html",
    "d": "提供 `~ScopedTimer` 相关的功能；具体语义见实现。"
+  },
+  {
+   "t": "TagFilter",
+   "n": "TagFilter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/TagFilter~a740d5d8a4.html",
+   "d": "标签过滤规则判断。"
+  },
+  {
+   "t": "TagFilter::TagFilter",
+   "n": "TagFilter",
+   "s": "TagFilter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/TagFilter_TagFilter~9808d44f3d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TagFilter::Allows",
+   "n": "Allows",
+   "s": "TagFilter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/TagFilter_Allows~586c5fce61.html",
+   "d": "判断标签列表是否通过过滤。"
   },
   {
    "t": "TraceEventType",
@@ -144531,6 +145301,36 @@
    "m": "Formats",
    "h": "Formats/method/CsvWriter_WriteAll~fff8b4f8cc.html",
    "d": "把整张表写入新文本。"
+  },
+  {
+   "t": "CsvDelimiterDetect",
+   "n": "CsvDelimiterDetect",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/CsvDelimiterDetect~ca4e3c0664.html",
+   "d": "CSV 分隔符检测工具。"
+  },
+  {
+   "t": "CsvDelimiterDetect::CsvDelimiterDetect",
+   "n": "CsvDelimiterDetect",
+   "s": "CsvDelimiterDetect",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/CsvDelimiterDetect_CsvDelimiterDetect~7097f74987.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CsvDelimiterDetect::Detect",
+   "n": "Detect",
+   "s": "CsvDelimiterDetect",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/CsvDelimiterDetect_Detect~ae62e5fd08.html",
+   "d": "从样本文本检测最可能的分隔符。"
   },
   {
    "t": "CueIndex",
@@ -267743,6 +268543,36 @@
    "d": "保存 `PreallocationSize` 的状态；类型与取值范围见声明。"
   },
   {
+   "t": "FileExtensionLower",
+   "n": "FileExtensionLower",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/FileExtensionLower~04eb07af34.html",
+   "d": "小写扩展名提取工具。"
+  },
+  {
+   "t": "FileExtensionLower::FileExtensionLower",
+   "n": "FileExtensionLower",
+   "s": "FileExtensionLower",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileExtensionLower_FileExtensionLower~977a39930f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FileExtensionLower::Extract",
+   "n": "Extract",
+   "s": "FileExtensionLower",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileExtensionLower_Extract~5c70023e0f.html",
+   "d": "提取小写扩展名。"
+  },
+  {
    "t": "FileLock",
    "n": "FileLock",
    "s": "",
@@ -269283,6 +270113,36 @@
    "d": "统计行尾并给出主导风格。"
   },
   {
+   "t": "LinePrefix",
+   "n": "LinePrefix",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/LinePrefix~6a8687b237.html",
+   "d": "行前缀添加工具。"
+  },
+  {
+   "t": "LinePrefix::LinePrefix",
+   "n": "LinePrefix",
+   "s": "LinePrefix",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/LinePrefix_LinePrefix~c4112f9191.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LinePrefix::Apply",
+   "n": "Apply",
+   "s": "LinePrefix",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/LinePrefix_Apply~d110d27451.html",
+   "d": "给每行文本加前缀。"
+  },
+  {
    "t": "LineTail",
    "n": "LineTail",
    "s": "",
@@ -269871,6 +270731,36 @@
    "m": "IO",
    "h": "IO/method/PathCommonRoot_CommonRoot~0106c49f81.html",
    "d": "求两条路径的按段公共根。"
+  },
+  {
+   "t": "PathSegments",
+   "n": "PathSegments",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/PathSegments~dd66b5e660.html",
+   "d": "路径分段工具。"
+  },
+  {
+   "t": "PathSegments::PathSegments",
+   "n": "PathSegments",
+   "s": "PathSegments",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathSegments_PathSegments~b6d40541c6.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PathSegments::Split",
+   "n": "Split",
+   "s": "PathSegments",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathSegments_Split~92f8946402.html",
+   "d": "提取路径中的非空非点段。"
   },
   {
    "t": "PathTemplate",
@@ -335803,6 +336693,36 @@
    "d": "清空全部条目（含未过期条目）"
   },
   {
+   "t": "HostLabelValidate",
+   "n": "HostLabelValidate",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HostLabelValidate~855ea3f57a.html",
+   "d": "主机名标签校验工具。"
+  },
+  {
+   "t": "HostLabelValidate::HostLabelValidate",
+   "n": "HostLabelValidate",
+   "s": "HostLabelValidate",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostLabelValidate_HostLabelValidate~023e1e2785.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HostLabelValidate::IsValid",
+   "n": "IsValid",
+   "s": "HostLabelValidate",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostLabelValidate_IsValid~6e477ee813.html",
+   "d": "校验点分主机名是否合法。"
+  },
+  {
    "t": "HostnameMatch",
    "n": "HostnameMatch",
    "s": "",
@@ -336083,6 +337003,86 @@
    "d": "MAX_PUSH_ID 载荷。"
   },
   {
+   "t": "HttpBearer",
+   "n": "HttpBearer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HttpBearer~da47f781b8.html",
+   "d": "Bearer 令牌子工具。"
+  },
+  {
+   "t": "HttpBearer::HttpBearer",
+   "n": "HttpBearer",
+   "s": "HttpBearer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpBearer_HttpBearer~cf5f851041.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HttpBearer::Parse",
+   "n": "Parse",
+   "s": "HttpBearer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpBearer_Parse~258c10139b.html",
+   "d": "解析 Authorization 中的 Bearer 令牌子。"
+  },
+  {
+   "t": "HttpBearer::Format",
+   "n": "Format",
+   "s": "HttpBearer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpBearer_Format~51850149a5.html",
+   "d": "生成 Authorization 的 Bearer 头部值。"
+  },
+  {
+   "t": "HttpCacheControl",
+   "n": "HttpCacheControl",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HttpCacheControl~cf6f3b2532.html",
+   "d": "Cache-Control 指令解析工具。"
+  },
+  {
+   "t": "HttpCacheControl::HttpCacheControl",
+   "n": "HttpCacheControl",
+   "s": "HttpCacheControl",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpCacheControl_HttpCacheControl~705b808979.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HttpCacheControl::MaxAge",
+   "n": "MaxAge",
+   "s": "HttpCacheControl",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpCacheControl_MaxAge~13ee094215.html",
+   "d": "提取 max-age 秒数。"
+  },
+  {
+   "t": "HttpCacheControl::HasDirective",
+   "n": "HasDirective",
+   "s": "HttpCacheControl",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpCacheControl_HasDirective~bfdc64013d.html",
+   "d": "判断是否包含指定指令（忽略参数部分）。"
+  },
+  {
    "t": "HttpETag",
    "n": "HttpETag",
    "s": "",
@@ -336141,6 +337141,36 @@
    "m": "Net",
    "h": "Net/method/HttpETag_StrongEquals~f4cf383d02.html",
    "d": "按强比较规则比较两个 ETag（弱标记也须一致）。"
+  },
+  {
+   "t": "HttpForwardedFor",
+   "n": "HttpForwardedFor",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HttpForwardedFor~d5e7c19b53.html",
+   "d": "X-Forwarded-For 解析工具。"
+  },
+  {
+   "t": "HttpForwardedFor::HttpForwardedFor",
+   "n": "HttpForwardedFor",
+   "s": "HttpForwardedFor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpForwardedFor_HttpForwardedFor~50f46646f7.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HttpForwardedFor::FirstClient",
+   "n": "FirstClient",
+   "s": "HttpForwardedFor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpForwardedFor_FirstClient~88f2cb1d77.html",
+   "d": "提取链中最左侧客户端地址（不含端口）。"
   },
   {
    "t": "HttpHeaderView",
@@ -345711,6 +346741,36 @@
    "m": "Net",
    "h": "Net/method/UriBuilder_GetHashCode~7ab67511f7.html",
    "d": "获取 `GetHashCode` 对应的值；只读，不改变对象状态。"
+  },
+  {
+   "t": "UrlHostExtract",
+   "n": "UrlHostExtract",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/UrlHostExtract~29d47f870c.html",
+   "d": "URL 主机提取工具。"
+  },
+  {
+   "t": "UrlHostExtract::UrlHostExtract",
+   "n": "UrlHostExtract",
+   "s": "UrlHostExtract",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlHostExtract_UrlHostExtract~0e451c3104.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UrlHostExtract::Extract",
+   "n": "Extract",
+   "s": "UrlHostExtract",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlHostExtract_Extract~d116b9d920.html",
+   "d": "从含 scheme:// 的 URL 提取主机名。"
   },
   {
    "t": "WebUtility",
@@ -394073,6 +395133,46 @@
    "d": "计算第 attempt 次重试的延迟毫秒数。"
   },
   {
+   "t": "ByteOrderText",
+   "n": "ByteOrderText",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/ByteOrderText~ac874dc812.html",
+   "d": "字节序文本工具。"
+  },
+  {
+   "t": "ByteOrderText::ByteOrderText",
+   "n": "ByteOrderText",
+   "s": "ByteOrderText",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ByteOrderText_ByteOrderText~f83186414f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ByteOrderText::Parse",
+   "n": "Parse",
+   "s": "ByteOrderText",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ByteOrderText_Parse~67fa7a0f66.html",
+   "d": "解析字节序名称。"
+  },
+  {
+   "t": "ByteOrderText::Format",
+   "n": "Format",
+   "s": "ByteOrderText",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ByteOrderText_Format~431071baa3.html",
+   "d": "格式化字节序名称。"
+  },
+  {
    "t": "Unsafe",
    "n": "Unsafe",
    "s": "",
@@ -400683,6 +401783,46 @@
    "d": "把 ID 转成十进制文本（日志与断言用）。"
   },
   {
+   "t": "StringHashCombine",
+   "n": "StringHashCombine",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/StringHashCombine~5716fd6b97.html",
+   "d": "哈希组合工具。"
+  },
+  {
+   "t": "StringHashCombine::StringHashCombine",
+   "n": "StringHashCombine",
+   "s": "StringHashCombine",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/StringHashCombine_StringHashCombine~6dd6ba200b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "StringHashCombine::Combine",
+   "n": "Combine",
+   "s": "StringHashCombine",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/StringHashCombine_Combine~cad12142e0.html",
+   "d": "把哈希值混入种子。"
+  },
+  {
+   "t": "StringHashCombine::CombineBytes",
+   "n": "CombineBytes",
+   "s": "StringHashCombine",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/StringHashCombine_CombineBytes~3d1767d36d.html",
+   "d": "把字节序列混入种子（FNV 变体）。"
+  },
+  {
    "t": "TimeSpanText",
    "n": "TimeSpanText",
    "s": "",
@@ -404731,6 +405871,76 @@
    "m": "Scripting",
    "h": "Scripting/method/ScriptEventLoop_InstallNatives~8872d0698f.html",
    "d": "安装脚本原语：setTimeout / setInterval / clearTimeout / clearInterval / queueMicrotask（绑定本循环实例）。"
+  },
+  {
+   "t": "ExecutionBudget",
+   "n": "ExecutionBudget",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/ExecutionBudget~5518cf914f.html",
+   "d": "执行步数预算计数器。"
+  },
+  {
+   "t": "ExecutionBudget::ExecutionBudget",
+   "n": "ExecutionBudget",
+   "s": "ExecutionBudget",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ExecutionBudget_ExecutionBudget~7f72e67668.html",
+   "d": "构造零预算"
+  },
+  {
+   "t": "ExecutionBudget::Reset",
+   "n": "Reset",
+   "s": "ExecutionBudget",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ExecutionBudget_Reset~6fa7f50be8.html",
+   "d": "重置预算总额与剩余。"
+  },
+  {
+   "t": "ExecutionBudget::Consume",
+   "n": "Consume",
+   "s": "ExecutionBudget",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ExecutionBudget_Consume~5e53bdf6e3.html",
+   "d": "消耗步数。"
+  },
+  {
+   "t": "ExecutionBudget::Remaining",
+   "n": "Remaining",
+   "s": "ExecutionBudget",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ExecutionBudget_Remaining~13c54083af.html",
+   "d": "剩余步数。"
+  },
+  {
+   "t": "ExecutionBudget::Limit",
+   "n": "Limit",
+   "s": "ExecutionBudget",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ExecutionBudget_Limit~bf6d82ba3a.html",
+   "d": "总步数上限。"
+  },
+  {
+   "t": "ExecutionBudget::Exhausted",
+   "n": "Exhausted",
+   "s": "ExecutionBudget",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/ExecutionBudget_Exhausted~c0104099f8.html",
+   "d": "是否已耗尽。"
   },
   {
    "t": "ForthTokenKind",
@@ -418023,6 +419233,86 @@
    "d": "解析名称列表为标志位，未知名称返回 false。"
   },
   {
+   "t": "HexInt",
+   "n": "HexInt",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/HexInt~c30ca4ba47.html",
+   "d": "十六进制整数文本工具。"
+  },
+  {
+   "t": "HexInt::HexInt",
+   "n": "HexInt",
+   "s": "HexInt",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/HexInt_HexInt~89ba4a36e5.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HexInt::Parse",
+   "n": "Parse",
+   "s": "HexInt",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/HexInt_Parse~b744a9b2c6.html",
+   "d": "解析可带 0x/0X 前缀的十六进制整数。"
+  },
+  {
+   "t": "HexInt::Format",
+   "n": "Format",
+   "s": "HexInt",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/HexInt_Format~501d6fbebd.html",
+   "d": "格式化整数为十六进制文本。"
+  },
+  {
+   "t": "IntArrayCodec",
+   "n": "IntArrayCodec",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/IntArrayCodec~c92861b5a3.html",
+   "d": "Int32 小端数组编解码工具。"
+  },
+  {
+   "t": "IntArrayCodec::IntArrayCodec",
+   "n": "IntArrayCodec",
+   "s": "IntArrayCodec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/IntArrayCodec_IntArrayCodec~3322e7ab87.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IntArrayCodec::Encode",
+   "n": "Encode",
+   "s": "IntArrayCodec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/IntArrayCodec_Encode~a1d6d60115.html",
+   "d": "编码为 4*count 字节小端序列。"
+  },
+  {
+   "t": "IntArrayCodec::Decode",
+   "n": "Decode",
+   "s": "IntArrayCodec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/IntArrayCodec_Decode~1a7652480a.html",
+   "d": "解码小端字节序列为 Int32 列表。"
+  },
+  {
    "t": "JsonType",
    "n": "JsonType",
    "s": "",
@@ -421783,6 +423073,46 @@
    "d": "把 packed fixed64 载荷拆成标量序列。"
   },
   {
+   "t": "QuotedStringList",
+   "n": "QuotedStringList",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/QuotedStringList~217071c359.html",
+   "d": "引号字符串列表编解码工具。"
+  },
+  {
+   "t": "QuotedStringList::QuotedStringList",
+   "n": "QuotedStringList",
+   "s": "QuotedStringList",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/QuotedStringList_QuotedStringList~bc0385bcce.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "QuotedStringList::Join",
+   "n": "Join",
+   "s": "QuotedStringList",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/QuotedStringList_Join~078dde5e42.html",
+   "d": "拼接为逗号分隔的带引号列表。"
+  },
+  {
+   "t": "QuotedStringList::Split",
+   "n": "Split",
+   "s": "QuotedStringList",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/QuotedStringList_Split~db5703ae1e.html",
+   "d": "解析带引号列表。"
+  },
+  {
    "t": "BinaryRecordFast",
    "n": "BinaryRecordFast",
    "s": "",
@@ -422231,6 +423561,56 @@
    "m": "Serialization",
    "h": "Serialization/method/VarintFast_ZigZagDecode~0cf6642d60.html",
    "d": "ZigZag 解码。"
+  },
+  {
+   "t": "Utf8CodePointWriter",
+   "n": "Utf8CodePointWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/Utf8CodePointWriter~ae46532e3a.html",
+   "d": "UTF-8 码点写入工具。"
+  },
+  {
+   "t": "Utf8CodePointWriter::Utf8CodePointWriter",
+   "n": "Utf8CodePointWriter",
+   "s": "Utf8CodePointWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf8CodePointWriter_Utf8CodePointWriter~b4580f0a39.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Utf8CodePointWriter::IsValid",
+   "n": "IsValid",
+   "s": "Utf8CodePointWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf8CodePointWriter_IsValid~672912570d.html",
+   "d": "判断码点是否可编码。"
+  },
+  {
+   "t": "Utf8CodePointWriter::Length",
+   "n": "Length",
+   "s": "Utf8CodePointWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf8CodePointWriter_Length~901e1b7628.html",
+   "d": "返回码点的 UTF-8 编码字节数。"
+  },
+  {
+   "t": "Utf8CodePointWriter::Append",
+   "n": "Append",
+   "s": "Utf8CodePointWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf8CodePointWriter_Append~1454482995.html",
+   "d": "把码点追加到字符串。"
   },
   {
    "t": "JsonTokenType",
@@ -433143,6 +434523,36 @@
    "d": "哈希同字符类型视图，与拥有字符串保持相同的内容哈希。"
   },
   {
+   "t": "AcronymFormat",
+   "n": "AcronymFormat",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/AcronymFormat~055c03ceff.html",
+   "d": "首字母缩写工具。"
+  },
+  {
+   "t": "AcronymFormat::AcronymFormat",
+   "n": "AcronymFormat",
+   "s": "AcronymFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AcronymFormat_AcronymFormat~27216eb36a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AcronymFormat::Build",
+   "n": "Build",
+   "s": "AcronymFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AcronymFormat_Build~14100d959d.html",
+   "d": "提取文本中每个词的首字母组成缩写。"
+  },
+  {
    "t": "MultiPatternReplacer",
    "n": "MultiPatternReplacer",
    "s": "",
@@ -433771,6 +435181,66 @@
    "m": "Text",
    "h": "Text/method/BoyerMooreSearch_FindNaive~ec4e5c6213.html",
    "d": "朴素搜索（仅用于对拍与基线比较）。"
+  },
+  {
+   "t": "BracketBalance",
+   "n": "BracketBalance",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/BracketBalance~684d7475fc.html",
+   "d": "括号配对检查工具。"
+  },
+  {
+   "t": "BracketBalance::BracketBalance",
+   "n": "BracketBalance",
+   "s": "BracketBalance",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/BracketBalance_BracketBalance~b0920036ed.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BracketBalance::IsBalanced",
+   "n": "IsBalanced",
+   "s": "BracketBalance",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/BracketBalance_IsBalanced~a26bb916b5.html",
+   "d": "判断括号、方括号与花括号是否严格配对。"
+  },
+  {
+   "t": "CaesarRot13",
+   "n": "CaesarRot13",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/CaesarRot13~0aa93bda7f.html",
+   "d": "ROT13 编解码工具。"
+  },
+  {
+   "t": "CaesarRot13::CaesarRot13",
+   "n": "CaesarRot13",
+   "s": "CaesarRot13",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CaesarRot13_CaesarRot13~db0347c1f0.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CaesarRot13::Apply",
+   "n": "Apply",
+   "s": "CaesarRot13",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CaesarRot13_Apply~b21330b122.html",
+   "d": "对 ASCII 字母执行 ROT13 变换。"
   },
   {
    "t": "Diff",
@@ -438381,6 +439851,36 @@
    "m": "Text",
    "h": "Text/method/Regex_Unescape~b092cce7c1.html",
    "d": "反转义：把 \"\\x\" 还原成 \"x\""
+  },
+  {
+   "t": "ReverseWords",
+   "n": "ReverseWords",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/ReverseWords~e042a71ecd.html",
+   "d": "词序反转工具。"
+  },
+  {
+   "t": "ReverseWords::ReverseWords",
+   "n": "ReverseWords",
+   "s": "ReverseWords",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ReverseWords_ReverseWords~09519e06ba.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ReverseWords::Reverse",
+   "n": "Reverse",
+   "s": "ReverseWords",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ReverseWords_Reverse~a5f8459a12.html",
+   "d": "把文本按词逆序重组。"
   },
   {
    "t": "SecretMasking",
@@ -444041,6 +445541,36 @@
    "m": "Text",
    "h": "Text/method/TomlLite_Count~66528b0970.html",
    "d": "条目数。"
+  },
+  {
+   "t": "TitleCase",
+   "n": "TitleCase",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/TitleCase~10ca798864.html",
+   "d": "标题大小写转换工具。"
+  },
+  {
+   "t": "TitleCase::TitleCase",
+   "n": "TitleCase",
+   "s": "TitleCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TitleCase_TitleCase~830be5144c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TitleCase::Apply",
+   "n": "Apply",
+   "s": "TitleCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TitleCase_Apply~ba636973f7.html",
+   "d": "转换为标题大小写。"
   },
   {
    "t": "BraillePattern",

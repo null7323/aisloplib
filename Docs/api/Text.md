@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 78 |
-| 类型 / 别名 | 216 |
-| 方法 / 函数 | 930 |
+| 头文件 | 83 |
+| 类型 / 别名 | 221 |
+| 方法 / 函数 | 940 |
 | 字段 | 210 |
 | 枚举值 | 123 |
-| 符号总数 | 1479 |
-| 已文档化 | 1479 |
+| 符号总数 | 1494 |
+| 已文档化 | 1494 |
 
 ## 头文件
 
+- `ASL/Text/AcronymFormat.h`
 - `ASL/Text/AhoCorasick.h`
 - `ASL/Text/AnsiText.h`
 - `ASL/Text/Base32Encoding.h`
@@ -22,8 +23,10 @@
 - `ASL/Text/Base91.h`
 - `ASL/Text/BaseEncoding.h`
 - `ASL/Text/BoyerMooreSearch.h`
+- `ASL/Text/BracketBalance.h`
 - `ASL/Text/BraillePattern.h`
 - `ASL/Text/CaesarCipher.h`
+- `ASL/Text/CaesarRot13.h`
 - `ASL/Text/Diff.h`
 - `ASL/Text/DisplayWidth.h`
 - `ASL/Text/Eertree.h`
@@ -47,6 +50,7 @@
 - `ASL/Text/PorterStemmer.h`
 - `ASL/Text/PrattParser.h`
 - `ASL/Text/RegularExpressions.h`
+- `ASL/Text/ReverseWords.h`
 - `ASL/Text/RollingHash.h`
 - `ASL/Text/RomanNumeral.h`
 - `ASL/Text/RopeText.h`
@@ -66,6 +70,7 @@
 - `ASL/Text/TextProcessing.h`
 - `ASL/Text/TextRank.h`
 - `ASL/Text/TextStructures.h`
+- `ASL/Text/TitleCase.h`
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
 - `ASL/Text/TrimQuotes.h`
@@ -93,6 +98,35 @@
 - `Extension/Text/UnifiedPatch.h`
 - `Extension/Text/WordDiff.h`
 
+## ASL/Text/AcronymFormat.h
+
+#### `AcronymFormat`（类型）
+
+```cpp
+class AcronymFormat final {
+```
+
+首字母缩写工具。
+
+#### `AcronymFormat::AcronymFormat`（方法）
+
+```cpp
+AcronymFormat()
+```
+
+静态类，禁止实例化。
+
+#### `AcronymFormat::Build`（方法）
+
+```cpp
+static SizeType Build(StringView text, String& output)
+```
+
+提取文本中每个词的首字母组成缩写。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：缩写长度。
 ## ASL/Text/AhoCorasick.h
 
 #### `MultiPatternReplacer`（类型）
@@ -680,6 +714,64 @@ static SizeType FindNaive(StringView text, StringView pattern, SizeType start = 
 - 参数 `start`：起始下标。
 - 参数 `comparisons`：可选：输出字符比较次数。
 - 返回：匹配下标；未找到返回 InvalidIndex。
+## ASL/Text/BracketBalance.h
+
+#### `BracketBalance`（类型）
+
+```cpp
+class BracketBalance final {
+```
+
+括号配对检查工具。
+
+#### `BracketBalance::BracketBalance`（方法）
+
+```cpp
+BracketBalance()
+```
+
+静态类，禁止实例化。
+
+#### `BracketBalance::IsBalanced`（方法）
+
+```cpp
+static bool IsBalanced(StringView text, bool ignoreQuotes = true)
+```
+
+判断括号、方括号与花括号是否严格配对。
+
+- 参数 `text`：输入文本。
+- 参数 `ignoreQuotes`：是否忽略单/双引号内内容。
+- 返回：配对合法返回 true。
+## ASL/Text/CaesarRot13.h
+
+#### `CaesarRot13`（类型）
+
+```cpp
+class CaesarRot13 final {
+```
+
+ROT13 编解码工具。
+
+#### `CaesarRot13::CaesarRot13`（方法）
+
+```cpp
+CaesarRot13()
+```
+
+静态类，禁止实例化。
+
+#### `CaesarRot13::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+对 ASCII 字母执行 ROT13 变换。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/Diff.h
 
 #### `Diff`（类型）
@@ -5126,6 +5218,35 @@ static String Unescape(const String& text)
 
 - 参数 `text`：输入文本（UTF-8 编码）。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Text/ReverseWords.h
+
+#### `ReverseWords`（类型）
+
+```cpp
+class ReverseWords final {
+```
+
+词序反转工具。
+
+#### `ReverseWords::ReverseWords`（方法）
+
+```cpp
+ReverseWords()
+```
+
+静态类，禁止实例化。
+
+#### `ReverseWords::Reverse`（方法）
+
+```cpp
+static SizeType Reverse(StringView text, String& output)
+```
+
+把文本按词逆序重组。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/SecretMasking.h
 
 #### `SecretMasking`（类型）
@@ -10556,6 +10677,35 @@ SizeType Count() const noexcept
 
 条目数。
 
+## ASL/Text/TitleCase.h
+
+#### `TitleCase`（类型）
+
+```cpp
+class TitleCase final {
+```
+
+标题大小写转换工具。
+
+#### `TitleCase::TitleCase`（方法）
+
+```cpp
+TitleCase()
+```
+
+静态类，禁止实例化。
+
+#### `TitleCase::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+转换为标题大小写。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/Transliteration.h
 
 #### `BraillePattern`（类型）
