@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--data">ASL API 参考 · Data</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>22</td></tr>
-<tr><td>类型 / 别名</td><td>103</td></tr>
-<tr><td>方法 / 函数</td><td>667</td></tr>
+<tr><td>头文件</td><td>25</td></tr>
+<tr><td>类型 / 别名</td><td>106</td></tr>
+<tr><td>方法 / 函数</td><td>673</td></tr>
 <tr><td>字段</td><td>70</td></tr>
 <tr><td>枚举值</td><td>78</td></tr>
-<tr><td>符号总数</td><td>918</td></tr>
-<tr><td>已文档化</td><td>918</td></tr>
+<tr><td>符号总数</td><td>927</td></tr>
+<tr><td>已文档化</td><td>927</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Data/ColumnFilter.h</code></li><li><code>ASL/Data/ColumnStats.h</code></li><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DatasetSplit.h</code></li><li><code>ASL/Data/HistogramBins.h</code></li><li><code>ASL/Data/MaskRows.h</code></li><li><code>ASL/Data/MaskText.h</code></li><li><code>ASL/Data/MostFrequent.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/RankStats.h</code></li><li><code>ASL/Data/RowMaskApply.h</code></li><li><code>ASL/Data/RowWindow.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/TableColumnCount.h</code></li><li><code>ASL/Data/TableDedup.h</code></li><li><code>ASL/Data/TableTranspose.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
+<ul><li><code>ASL/Data/ColumnFilter.h</code></li><li><code>ASL/Data/ColumnMean.h</code></li><li><code>ASL/Data/ColumnStats.h</code></li><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DatasetSplit.h</code></li><li><code>ASL/Data/DeterministicShuffle.h</code></li><li><code>ASL/Data/HistogramBins.h</code></li><li><code>ASL/Data/MaskRows.h</code></li><li><code>ASL/Data/MaskText.h</code></li><li><code>ASL/Data/MostFrequent.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/RankStats.h</code></li><li><code>ASL/Data/RowMaskApply.h</code></li><li><code>ASL/Data/RowSum.h</code></li><li><code>ASL/Data/RowWindow.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/TableColumnCount.h</code></li><li><code>ASL/Data/TableDedup.h</code></li><li><code>ASL/Data/TableTranspose.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
 <h2 id="asl-data-columnfilterh">ASL/Data/ColumnFilter.h</h2>
 <h4 id="columnfilter类型"><code>ColumnFilter</code>（类型）</h4>
 <pre><code class="language-cpp">class ColumnFilter final {</code></pre>
@@ -118,6 +118,17 @@
 <pre><code class="language-cpp">static bool Apply(StringView line, char delimiter, SizeType column, String&amp; output)</code></pre>
 <p>从单行定界文本中提取 0 起算的第 column 列。</p>
 <ul><li>参数 <code>line</code>：输入行文本。</li><li>参数 <code>delimiter</code>：列分隔符。</li><li>参数 <code>column</code>：列下标（从 0 开始）。</li><li>参数 <code>output</code>：输出列文本（先清空）。</li><li>返回：列存在返回 true。</li></ul>
+<h2 id="asl-data-columnmeanh">ASL/Data/ColumnMean.h</h2>
+<h4 id="columnmean类型"><code>ColumnMean</code>（类型）</h4>
+<pre><code class="language-cpp">class ColumnMean final {</code></pre>
+<p>矩阵列均值工具。</p>
+<h4 id="columnmeancolumnmean方法"><code>ColumnMean::ColumnMean</code>（方法）</h4>
+<pre><code class="language-cpp">ColumnMean()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="columnmeancompute方法"><code>ColumnMean::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* means)</code></pre>
+<p>计算行主序矩阵每一列的整数均值（向零截断）。</p>
+<ul><li>参数 <code>matrix</code>：行主序矩阵数据。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>means</code>：输出每列均值数组，长度至少为 cols。</li><li>返回：输出的列数；rows 为 0 时返回 0。</li></ul>
 <h2 id="asl-data-columnstatsh">ASL/Data/ColumnStats.h</h2>
 <h4 id="columnstatssummary类型"><code>ColumnStatsSummary</code>（类型）</h4>
 <pre><code class="language-cpp">struct ColumnStatsSummary {</code></pre>
@@ -1978,6 +1989,17 @@
 <pre><code class="language-cpp">static bool Split(SizeType count, SizeType trainCount, SizeType* trainOutput, SizeType* testOutput, SizeType&amp; trainOutCount, SizeType&amp; testOutCount) noexcept</code></pre>
 <p>把 0..count-1 切分为前 trainCount 个训练下标与其余测试下标。</p>
 <ul><li>参数 <code>count</code>：总样本数。</li><li>参数 <code>trainCount</code>：训练样本数。</li><li>参数 <code>trainOutput</code>：训练下标输出。</li><li>参数 <code>testOutput</code>：测试下标输出。</li><li>参数 <code>trainOutCount</code>：输出训练数量。</li><li>参数 <code>testOutCount</code>：输出测试数量。</li><li>返回：参数合法返回 true。</li></ul>
+<h2 id="asl-data-deterministicshuffleh">ASL/Data/DeterministicShuffle.h</h2>
+<h4 id="deterministicshuffle类型"><code>DeterministicShuffle</code>（类型）</h4>
+<pre><code class="language-cpp">class DeterministicShuffle final {</code></pre>
+<p>确定性 Fisher-Yates 洗牌工具。</p>
+<h4 id="deterministicshuffledeterministicshuffle方法"><code>DeterministicShuffle::DeterministicShuffle</code>（方法）</h4>
+<pre><code class="language-cpp">DeterministicShuffle()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="deterministicshuffleapply方法"><code>DeterministicShuffle::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Apply(Int32* data, SizeType count, UInt32 seed)</code></pre>
+<p>使用 xorshift32 对数组做可复现的原地洗牌。</p>
+<ul><li>参数 <code>data</code>：待洗牌数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>seed</code>：随机种子，0 使用默认非零种子。</li><li>返回：元素个数。</li></ul>
 <h2 id="asl-data-histogrambinsh">ASL/Data/HistogramBins.h</h2>
 <h4 id="histogrambins类型"><code>HistogramBins</code>（类型）</h4>
 <pre><code class="language-cpp">class HistogramBins final {</code></pre>
@@ -2311,6 +2333,17 @@
 <pre><code class="language-cpp">static bool Apply(StringView row, StringView mask, char keepChar, String&amp; output)</code></pre>
 <p>按等长掩码保留行中对应字符，其余以空格替代。</p>
 <ul><li>参数 <code>row</code>：输入行文本。</li><li>参数 <code>mask</code>：等长掩码文本。</li><li>参数 <code>keepChar</code>：掩码中表示保留的字符，默认 '1'。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：行与掩码长度一致返回 true。</li></ul>
+<h2 id="asl-data-rowsumh">ASL/Data/RowSum.h</h2>
+<h4 id="rowsum类型"><code>RowSum</code>（类型）</h4>
+<pre><code class="language-cpp">class RowSum final {</code></pre>
+<p>矩阵行和工具。</p>
+<h4 id="rowsumrowsum方法"><code>RowSum::RowSum</code>（方法）</h4>
+<pre><code class="language-cpp">RowSum()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="rowsumcompute方法"><code>RowSum::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* sums)</code></pre>
+<p>计算行主序矩阵每一行的整数和。</p>
+<ul><li>参数 <code>matrix</code>：行主序矩阵数据。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>sums</code>：输出每行和数组，长度至少为 rows。</li><li>返回：输出的行数。</li></ul>
 <h2 id="asl-data-rowwindowh">ASL/Data/RowWindow.h</h2>
 <h4 id="rowwindow类型"><code>RowWindow</code>（类型）</h4>
 <pre><code class="language-cpp">class RowWindow final {</code></pre>

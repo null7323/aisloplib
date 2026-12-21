@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 120 |
-| 方法 / 函数 | 559 |
+| 头文件 | 31 |
+| 类型 / 别名 | 123 |
+| 方法 / 函数 | 565 |
 | 字段 | 134 |
 | 枚举值 | 72 |
-| 符号总数 | 885 |
-| 已文档化 | 885 |
+| 符号总数 | 894 |
+| 已文档化 | 894 |
 
 ## 头文件
 
@@ -23,12 +23,15 @@
 - `ASL/Diagnostics/EventLog.h`
 - `ASL/Diagnostics/HeapSnapshot.h`
 - `ASL/Diagnostics/HexDump.h`
+- `ASL/Diagnostics/LogLevelName.h`
 - `ASL/Diagnostics/LogSampler.h`
 - `ASL/Diagnostics/LogSeverity.h`
 - `ASL/Diagnostics/MetricSummary.h`
 - `ASL/Diagnostics/Metrics.h`
+- `ASL/Diagnostics/PercentileRank.h`
 - `ASL/Diagnostics/Process.h`
 - `ASL/Diagnostics/PrometheusExporter.h`
+- `ASL/Diagnostics/RateFromCounts.h`
 - `ASL/Diagnostics/SeverityThreshold.h`
 - `ASL/Diagnostics/StackTrace.h`
 - `ASL/Diagnostics/StatusSummary.h`
@@ -2429,6 +2432,34 @@ static String Dump(const Collections::List<Byte>& data, UInt32 baseAddress = 0, 
 - 参数 `baseAddress`：偏移基数。
 - 参数 `bytesPerLine`：每行字节数。
 - 返回：多行文本。
+## ASL/Diagnostics/LogLevelName.h
+
+#### `LogLevelName`（类型）
+
+```cpp
+class LogLevelName final {
+```
+
+日志级别名称工具。
+
+#### `LogLevelName::LogLevelName`（方法）
+
+```cpp
+LogLevelName()
+```
+
+静态类，禁止实例化。
+
+#### `LogLevelName::Name`（方法）
+
+```cpp
+static StringView Name(UInt8 level)
+```
+
+把数值日志级别映射为名称文本。
+
+- 参数 `level`：级别数值（0 Trace 到 5 Fatal）。
+- 返回：级别名称，未知级别返回 Unknown。
 ## ASL/Diagnostics/LogSampler.h
 
 #### `LogSampler`（类型）
@@ -3616,6 +3647,36 @@ inline void Instrument::Publish(double value, const MetricTags& tags)
 - 参数 `value`：输入参数 `value`。
 - 参数 `tags`：输入参数 `tags`。
 - 返回：操作结果。
+## ASL/Diagnostics/PercentileRank.h
+
+#### `PercentileRank`（类型）
+
+```cpp
+class PercentileRank final {
+```
+
+有序样本百分位排名工具。
+
+#### `PercentileRank::PercentileRank`（方法）
+
+```cpp
+PercentileRank()
+```
+
+静态类，禁止实例化。
+
+#### `PercentileRank::Percent`（方法）
+
+```cpp
+static SizeType Percent(const Int32* sorted, SizeType count, Int32 value)
+```
+
+计算有序样本中小于等于给定值的元素百分比（0-100）。
+
+- 参数 `sorted`：升序样本数组。
+- 参数 `count`：样本个数。
+- 参数 `value`：目标值。
+- 返回：百分位排名；空样本返回 0。
 ## ASL/Diagnostics/Process.h
 
 #### `ProcessStartInfo`（类型）
@@ -4561,6 +4622,35 @@ String Render() const
 渲染当前快照（不清除累积值）。
 
 - 返回：Prometheus 文本。
+## ASL/Diagnostics/RateFromCounts.h
+
+#### `RateFromCounts`（类型）
+
+```cpp
+class RateFromCounts final {
+```
+
+计数速率换算工具。
+
+#### `RateFromCounts::RateFromCounts`（方法）
+
+```cpp
+RateFromCounts()
+```
+
+静态类，禁止实例化。
+
+#### `RateFromCounts::Compute`（方法）
+
+```cpp
+static UInt64 Compute(UInt64 count, UInt64 elapsedMillis)
+```
+
+按计数与耗时毫秒换算每秒速率（整数除法）。
+
+- 参数 `count`：完成的事件数。
+- 参数 `elapsedMillis`：经过的毫秒数。
+- 返回：每秒事件数；耗时为 0 返回 0。
 ## ASL/Diagnostics/SeverityThreshold.h
 
 #### `SeverityThreshold`（类型）

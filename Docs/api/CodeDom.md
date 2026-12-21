@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 40 |
-| 类型 / 别名 | 167 |
-| 方法 / 函数 | 472 |
+| 头文件 | 42 |
+| 类型 / 别名 | 169 |
+| 方法 / 函数 | 476 |
 | 字段 | 239 |
 | 枚举值 | 52 |
-| 符号总数 | 930 |
-| 已文档化 | 930 |
+| 符号总数 | 936 |
+| 已文档化 | 936 |
 
 ## 头文件
 
+- `ASL/CodeDom/BraceBalanceCheck.h`
 - `ASL/CodeDom/CHeaderEmitter.h`
 - `ASL/CodeDom/CSharpEmitter.h`
 - `ASL/CodeDom/CodeBuilder.h`
@@ -28,6 +29,7 @@
 - `ASL/CodeDom/ExpressionCompiler.h`
 - `ASL/CodeDom/GoEmitter.h`
 - `ASL/CodeDom/GraphQlEmitter.h`
+- `ASL/CodeDom/IdentifierValidate.h`
 - `ASL/CodeDom/IncludeAnalyzer.h`
 - `ASL/CodeDom/IncrementalGenerator.h`
 - `ASL/CodeDom/IrBuilder.h`
@@ -55,6 +57,35 @@
 - `ASL/CodeDom/UsingDirectiveSort.h`
 - `ASL/CodeDom/VerbatimStringEscape.h`
 
+## ASL/CodeDom/BraceBalanceCheck.h
+
+#### `BraceBalanceCheck`（类型）
+
+```cpp
+class BraceBalanceCheck final {
+```
+
+源码花括号平衡校验工具。
+
+#### `BraceBalanceCheck::BraceBalanceCheck`（方法）
+
+```cpp
+BraceBalanceCheck()
+```
+
+静态类，禁止实例化。
+
+#### `BraceBalanceCheck::Check`（方法）
+
+```cpp
+static bool Check(StringView source, SizeType& depth)
+```
+
+校验源码花括号是否配对，跳过字符串与注释。
+
+- 参数 `source`：源码文本。
+- 参数 `depth`：输出结束时剩余深度。
+- 返回：花括号平衡返回 true。
 ## ASL/CodeDom/CHeaderEmitter.h
 
 #### `CField`（类型）
@@ -5135,6 +5166,34 @@ static bool IsValidIdentifier(StringView name) noexcept
 判断是否为合法 GraphQL 标识符（字母或下划线开头）。
 
 - 参数 `name`：标识符文本。
+- 返回：合法返回 true。
+## ASL/CodeDom/IdentifierValidate.h
+
+#### `IdentifierValidate`（类型）
+
+```cpp
+class IdentifierValidate final {
+```
+
+C 标识符合法性校验工具。
+
+#### `IdentifierValidate::IdentifierValidate`（方法）
+
+```cpp
+IdentifierValidate()
+```
+
+静态类，禁止实例化。
+
+#### `IdentifierValidate::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView name)
+```
+
+判断文本是否为合法的 C/C++ 标识符。
+
+- 参数 `name`：候选标识符。
 - 返回：合法返回 true。
 ## ASL/CodeDom/IncludeAnalyzer.h
 

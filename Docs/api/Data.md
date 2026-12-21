@@ -4,23 +4,25 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 22 |
-| 类型 / 别名 | 103 |
-| 方法 / 函数 | 667 |
+| 头文件 | 25 |
+| 类型 / 别名 | 106 |
+| 方法 / 函数 | 673 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 918 |
-| 已文档化 | 918 |
+| 符号总数 | 927 |
+| 已文档化 | 927 |
 
 ## 头文件
 
 - `ASL/Data/ColumnFilter.h`
+- `ASL/Data/ColumnMean.h`
 - `ASL/Data/ColumnStats.h`
 - `ASL/Data/ContentDefinedChunking.h`
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
 - `ASL/Data/DatasetSplit.h`
+- `ASL/Data/DeterministicShuffle.h`
 - `ASL/Data/HistogramBins.h`
 - `ASL/Data/MaskRows.h`
 - `ASL/Data/MaskText.h`
@@ -29,6 +31,7 @@
 - `ASL/Data/QueryBuilder.h`
 - `ASL/Data/RankStats.h`
 - `ASL/Data/RowMaskApply.h`
+- `ASL/Data/RowSum.h`
 - `ASL/Data/RowWindow.h`
 - `ASL/Data/SqlParser.h`
 - `ASL/Data/SqlTypes.h`
@@ -68,6 +71,37 @@ static bool Apply(StringView line, char delimiter, SizeType column, String& outp
 - 参数 `column`：列下标（从 0 开始）。
 - 参数 `output`：输出列文本（先清空）。
 - 返回：列存在返回 true。
+## ASL/Data/ColumnMean.h
+
+#### `ColumnMean`（类型）
+
+```cpp
+class ColumnMean final {
+```
+
+矩阵列均值工具。
+
+#### `ColumnMean::ColumnMean`（方法）
+
+```cpp
+ColumnMean()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnMean::Compute`（方法）
+
+```cpp
+static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* means)
+```
+
+计算行主序矩阵每一列的整数均值（向零截断）。
+
+- 参数 `matrix`：行主序矩阵数据。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `means`：输出每列均值数组，长度至少为 cols。
+- 返回：输出的列数；rows 为 0 时返回 0。
 ## ASL/Data/ColumnStats.h
 
 #### `ColumnStatsSummary`（类型）
@@ -4721,6 +4755,36 @@ static bool Split(SizeType count, SizeType trainCount, SizeType* trainOutput, Si
 - 参数 `trainOutCount`：输出训练数量。
 - 参数 `testOutCount`：输出测试数量。
 - 返回：参数合法返回 true。
+## ASL/Data/DeterministicShuffle.h
+
+#### `DeterministicShuffle`（类型）
+
+```cpp
+class DeterministicShuffle final {
+```
+
+确定性 Fisher-Yates 洗牌工具。
+
+#### `DeterministicShuffle::DeterministicShuffle`（方法）
+
+```cpp
+DeterministicShuffle()
+```
+
+静态类，禁止实例化。
+
+#### `DeterministicShuffle::Apply`（方法）
+
+```cpp
+static SizeType Apply(Int32* data, SizeType count, UInt32 seed)
+```
+
+使用 xorshift32 对数组做可复现的原地洗牌。
+
+- 参数 `data`：待洗牌数组。
+- 参数 `count`：元素个数。
+- 参数 `seed`：随机种子，0 使用默认非零种子。
+- 返回：元素个数。
 ## ASL/Data/HistogramBins.h
 
 #### `HistogramBins`（类型）
@@ -5621,6 +5685,37 @@ static bool Apply(StringView row, StringView mask, char keepChar, String& output
 - 参数 `keepChar`：掩码中表示保留的字符，默认 '1'。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：行与掩码长度一致返回 true。
+## ASL/Data/RowSum.h
+
+#### `RowSum`（类型）
+
+```cpp
+class RowSum final {
+```
+
+矩阵行和工具。
+
+#### `RowSum::RowSum`（方法）
+
+```cpp
+RowSum()
+```
+
+静态类，禁止实例化。
+
+#### `RowSum::Compute`（方法）
+
+```cpp
+static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* sums)
+```
+
+计算行主序矩阵每一行的整数和。
+
+- 参数 `matrix`：行主序矩阵数据。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `sums`：输出每行和数组，长度至少为 rows。
+- 返回：输出的行数。
 ## ASL/Data/RowWindow.h
 
 #### `RowWindow`（类型）

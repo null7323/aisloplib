@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--diagnostics">ASL API 参考 · Diagnostics</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>28</td></tr>
-<tr><td>类型 / 别名</td><td>120</td></tr>
-<tr><td>方法 / 函数</td><td>559</td></tr>
+<tr><td>头文件</td><td>31</td></tr>
+<tr><td>类型 / 别名</td><td>123</td></tr>
+<tr><td>方法 / 函数</td><td>565</td></tr>
 <tr><td>字段</td><td>134</td></tr>
 <tr><td>枚举值</td><td>72</td></tr>
-<tr><td>符号总数</td><td>885</td></tr>
-<tr><td>已文档化</td><td>885</td></tr>
+<tr><td>符号总数</td><td>894</td></tr>
+<tr><td>已文档化</td><td>894</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogSampler.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/MetricSummary.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/SeverityThreshold.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/TraceIdFormat.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
+<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogLevelName.h</code></li><li><code>ASL/Diagnostics/LogSampler.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/MetricSummary.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/PercentileRank.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/RateFromCounts.h</code></li><li><code>ASL/Diagnostics/SeverityThreshold.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/TraceIdFormat.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
 <h2 id="asl-diagnostics-activityh">ASL/Diagnostics/Activity.h</h2>
 <h4 id="activityidgenerator类型"><code>ActivityIdGenerator</code>（类型）</h4>
 <pre><code class="language-cpp">class ActivityIdGenerator {</code></pre>
@@ -1056,6 +1056,17 @@
 <pre><code class="language-cpp">static String Dump(const Collections::List&lt;Byte&gt;&amp; data, UInt32 baseAddress = 0, SizeType bytesPerLine = DefaultBytesPerLine)</code></pre>
 <p>生成 hexdump 文本（列表重载）。</p>
 <ul><li>参数 <code>data</code>：数据列表。</li><li>参数 <code>baseAddress</code>：偏移基数。</li><li>参数 <code>bytesPerLine</code>：每行字节数。</li><li>返回：多行文本。</li></ul>
+<h2 id="asl-diagnostics-loglevelnameh">ASL/Diagnostics/LogLevelName.h</h2>
+<h4 id="loglevelname类型"><code>LogLevelName</code>（类型）</h4>
+<pre><code class="language-cpp">class LogLevelName final {</code></pre>
+<p>日志级别名称工具。</p>
+<h4 id="loglevelnameloglevelname方法"><code>LogLevelName::LogLevelName</code>（方法）</h4>
+<pre><code class="language-cpp">LogLevelName()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="loglevelnamename方法"><code>LogLevelName::Name</code>（方法）</h4>
+<pre><code class="language-cpp">static StringView Name(UInt8 level)</code></pre>
+<p>把数值日志级别映射为名称文本。</p>
+<ul><li>参数 <code>level</code>：级别数值（0 Trace 到 5 Fatal）。</li><li>返回：级别名称，未知级别返回 Unknown。</li></ul>
 <h2 id="asl-diagnostics-logsamplerh">ASL/Diagnostics/LogSampler.h</h2>
 <h4 id="logsampler类型"><code>LogSampler</code>（类型）</h4>
 <pre><code class="language-cpp">class LogSampler final {</code></pre>
@@ -1524,6 +1535,17 @@
 <pre><code class="language-cpp">inline void Instrument::Publish(double value, const MetricTags&amp; tags)</code></pre>
 <p>函数 <code>Publish</code>：按参数完成对应操作。</p>
 <ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>tags</code>：输入参数 <code>tags</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-diagnostics-percentilerankh">ASL/Diagnostics/PercentileRank.h</h2>
+<h4 id="percentilerank类型"><code>PercentileRank</code>（类型）</h4>
+<pre><code class="language-cpp">class PercentileRank final {</code></pre>
+<p>有序样本百分位排名工具。</p>
+<h4 id="percentilerankpercentilerank方法"><code>PercentileRank::PercentileRank</code>（方法）</h4>
+<pre><code class="language-cpp">PercentileRank()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="percentilerankpercent方法"><code>PercentileRank::Percent</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Percent(const Int32* sorted, SizeType count, Int32 value)</code></pre>
+<p>计算有序样本中小于等于给定值的元素百分比（0-100）。</p>
+<ul><li>参数 <code>sorted</code>：升序样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>value</code>：目标值。</li><li>返回：百分位排名；空样本返回 0。</li></ul>
 <h2 id="asl-diagnostics-processh">ASL/Diagnostics/Process.h</h2>
 <h4 id="processstartinfo类型"><code>ProcessStartInfo</code>（类型）</h4>
 <pre><code class="language-cpp">class ProcessStartInfo {</code></pre>
@@ -1902,6 +1924,17 @@
 <pre><code class="language-cpp">String Render() const</code></pre>
 <p>渲染当前快照（不清除累积值）。</p>
 <ul><li>返回：Prometheus 文本。</li></ul>
+<h2 id="asl-diagnostics-ratefromcountsh">ASL/Diagnostics/RateFromCounts.h</h2>
+<h4 id="ratefromcounts类型"><code>RateFromCounts</code>（类型）</h4>
+<pre><code class="language-cpp">class RateFromCounts final {</code></pre>
+<p>计数速率换算工具。</p>
+<h4 id="ratefromcountsratefromcounts方法"><code>RateFromCounts::RateFromCounts</code>（方法）</h4>
+<pre><code class="language-cpp">RateFromCounts()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="ratefromcountscompute方法"><code>RateFromCounts::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Compute(UInt64 count, UInt64 elapsedMillis)</code></pre>
+<p>按计数与耗时毫秒换算每秒速率（整数除法）。</p>
+<ul><li>参数 <code>count</code>：完成的事件数。</li><li>参数 <code>elapsedMillis</code>：经过的毫秒数。</li><li>返回：每秒事件数；耗时为 0 返回 0。</li></ul>
 <h2 id="asl-diagnostics-severitythresholdh">ASL/Diagnostics/SeverityThreshold.h</h2>
 <h4 id="severitythreshold类型"><code>SeverityThreshold</code>（类型）</h4>
 <pre><code class="language-cpp">class SeverityThreshold final {</code></pre>

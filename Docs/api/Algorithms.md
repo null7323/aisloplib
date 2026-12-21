@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 187 |
-| 类型 / 别名 | 291 |
-| 方法 / 函数 | 1207 |
+| 头文件 | 193 |
+| 类型 / 别名 | 297 |
+| 方法 / 函数 | 1219 |
 | 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1723 |
-| 已文档化 | 1723 |
+| 符号总数 | 1741 |
+| 已文档化 | 1741 |
 
 ## 头文件
 
@@ -75,6 +75,7 @@
 - `ASL/Algorithms/LyndonFactorization.h`
 - `ASL/Algorithms/Manacher.h`
 - `ASL/Algorithms/MaxProductSubarray.h`
+- `ASL/Algorithms/MaxSubarraySum.h`
 - `ASL/Algorithms/MaximalClique.h`
 - `ASL/Algorithms/MaximumClique.h`
 - `ASL/Algorithms/MaximumIndependentSet.h`
@@ -85,6 +86,7 @@
 - `ASL/Algorithms/MetricIndex.h`
 - `ASL/Algorithms/MinCostMaxFlow.h`
 - `ASL/Algorithms/MinHash.h`
+- `ASL/Algorithms/MinMaxPair.h`
 - `ASL/Algorithms/MinimumArborescence.h`
 - `ASL/Algorithms/MinimumMeanCycle.h`
 - `ASL/Algorithms/MiscAlgorithms.h`
@@ -94,6 +96,8 @@
 - `ASL/Algorithms/Monotonic.h`
 - `ASL/Algorithms/MortonCode.h`
 - `ASL/Algorithms/MoveToFront.h`
+- `ASL/Algorithms/MovingAverage.h`
+- `ASL/Algorithms/NextPermutation.h`
 - `ASL/Algorithms/Octree.h`
 - `ASL/Algorithms/OrderStatisticTree.h`
 - `ASL/Algorithms/PalindromeCount.h`
@@ -117,6 +121,7 @@
 - `ASL/Algorithms/SimplexNoise.h`
 - `ASL/Algorithms/SingleNumber.h`
 - `ASL/Algorithms/Sort.h`
+- `ASL/Algorithms/SortedInsertPosition.h`
 - `ASL/Algorithms/Sorting.h`
 - `ASL/Algorithms/SpaceFilling.h`
 - `ASL/Algorithms/SparseTable.h`
@@ -140,6 +145,7 @@
 - `ASL/Algorithms/TreeIsomorphism.h`
 - `ASL/Algorithms/TrieAndKeyValue.h`
 - `ASL/Algorithms/UnionFind.h`
+- `ASL/Algorithms/UniqueInPlace.h`
 - `ASL/Algorithms/ZAlgorithm.h`
 - `ASL/Algorithms/ZOrderMorton.h`
 - `ASL/Algorithms/ZobristHash.h`
@@ -6807,6 +6813,36 @@ static Int64 MaxProduct(const Int64* data, SizeType count) noexcept
 - 参数 `data`：整数数组。
 - 参数 `count`：元素个数。
 - 返回：最大乘积；空输入返回 0。
+## ASL/Algorithms/MaxSubarraySum.h
+
+#### `MaxSubarraySum`（类型）
+
+```cpp
+class MaxSubarraySum final {
+```
+
+最大子数组和工具。
+
+#### `MaxSubarraySum::MaxSubarraySum`（方法）
+
+```cpp
+MaxSubarraySum()
+```
+
+静态类，禁止实例化。
+
+#### `MaxSubarraySum::Compute`（方法）
+
+```cpp
+static bool Compute(const Int32* data, SizeType count, Int32& best)
+```
+
+用 Kadane 算法求非空连续子数组的最大和。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `best`：输出最大和。
+- 返回：数组非空返回 true。
 ## ASL/Algorithms/MergeSorted.h
 
 #### `MergeSorted`（类型）
@@ -7476,6 +7512,37 @@ inline void CoverTree::Clear()
 函数 `Clear`：按参数完成对应操作。
 
 - 返回：操作结果。
+## ASL/Algorithms/MinMaxPair.h
+
+#### `MinMaxPair`（类型）
+
+```cpp
+class MinMaxPair final {
+```
+
+一次遍历极值工具。
+
+#### `MinMaxPair::MinMaxPair`（方法）
+
+```cpp
+MinMaxPair()
+```
+
+静态类，禁止实例化。
+
+#### `MinMaxPair::Compute`（方法）
+
+```cpp
+static bool Compute(const Int32* data, SizeType count, Int32& minVal, Int32& maxVal)
+```
+
+一次遍历同时求出整数数组的最小值与最大值。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `minVal`：输出最小值。
+- 参数 `maxVal`：输出最大值。
+- 返回：数组非空返回 true。
 ## ASL/Algorithms/MiscAlgorithms.h
 
 #### `DifferenceConstraint`（类型）
@@ -7776,6 +7843,66 @@ static UInt64 LargestRectangleInHistogram( Collections::Span<const T> input, Com
 
 便利重载：柱状图最大矩形面积。
 
+## ASL/Algorithms/MovingAverage.h
+
+#### `MovingAverage`（类型）
+
+```cpp
+class MovingAverage final {
+```
+
+定长滑动窗口均值工具。
+
+#### `MovingAverage::MovingAverage`（方法）
+
+```cpp
+MovingAverage()
+```
+
+静态类，禁止实例化。
+
+#### `MovingAverage::Apply`（方法）
+
+```cpp
+static SizeType Apply(const Int32* data, SizeType count, SizeType window, Int32* output)
+```
+
+计算整数数组每个定长窗口的整数均值（向零截断）。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `window`：窗口宽度。
+- 参数 `output`：输出数组，长度至少为 count - window + 1。
+- 返回：输出元素个数；参数非法返回 0。
+## ASL/Algorithms/NextPermutation.h
+
+#### `NextPermutation`（类型）
+
+```cpp
+class NextPermutation final {
+```
+
+下一个字典序排列工具。
+
+#### `NextPermutation::NextPermutation`（方法）
+
+```cpp
+NextPermutation()
+```
+
+静态类，禁止实例化。
+
+#### `NextPermutation::Apply`（方法）
+
+```cpp
+static bool Apply(Int32* data, SizeType count)
+```
+
+将数组原地变换为下一个字典序更大的排列。
+
+- 参数 `data`：排列数组，允许被改写。
+- 参数 `count`：元素个数。
+- 返回：存在下一个排列返回 true；已是最大排列时恢复升序并返回 false。
 ## ASL/Algorithms/Octree.h
 
 #### `OctreeHit`（类型）
@@ -10528,6 +10655,36 @@ static void NthElement(Iterator first, Iterator nth, Iterator last, Compare comp
 - 参数 `last`：其类型与用途由方法签名决定。
 - 参数 `compare`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Algorithms/SortedInsertPosition.h
+
+#### `SortedInsertPosition`（类型）
+
+```cpp
+class SortedInsertPosition final {
+```
+
+有序数组插入位置工具。
+
+#### `SortedInsertPosition::SortedInsertPosition`（方法）
+
+```cpp
+SortedInsertPosition()
+```
+
+静态类，禁止实例化。
+
+#### `SortedInsertPosition::Find`（方法）
+
+```cpp
+static SizeType Find(const Int32* data, SizeType count, Int32 value)
+```
+
+在升序数组中二分查找第一个大于等于给定值的位置。
+
+- 参数 `data`：升序数组。
+- 参数 `count`：元素个数。
+- 参数 `value`：待插入值。
+- 返回：插入下标，范围为 [0, count]。
 ## ASL/Algorithms/Sorting.h
 
 #### `RadixSortLsd`（类型）
@@ -13199,6 +13356,35 @@ void Reset() noexcept
 把并查集恢复为"每个元素各成一个集合"的初始状态。
 
 - 说明：不释放缓冲区，只重写 parent / size 并重置计数，适合在循环中复用 同一个对象（例如对多张图的边集反复跑 Kruskal），避免反复分配。
+## ASL/Algorithms/UniqueInPlace.h
+
+#### `UniqueInPlace`（类型）
+
+```cpp
+class UniqueInPlace final {
+```
+
+有序数组原地去重工具。
+
+#### `UniqueInPlace::UniqueInPlace`（方法）
+
+```cpp
+UniqueInPlace()
+```
+
+静态类，禁止实例化。
+
+#### `UniqueInPlace::Apply`（方法）
+
+```cpp
+static SizeType Apply(Int32* data, SizeType count)
+```
+
+对升序数组原地去重，返回去重后的长度。
+
+- 参数 `data`：已排序数组，允许被改写。
+- 参数 `count`：元素个数。
+- 返回：去重后的元素个数。
 ## ASL/Algorithms/ZAlgorithm.h
 
 #### `ZAlgorithm`（类型）

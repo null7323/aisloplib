@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
-| 类型 / 别名 | 103 |
-| 方法 / 函数 | 675 |
+| 头文件 | 35 |
+| 类型 / 别名 | 106 |
+| 方法 / 函数 | 682 |
 | 字段 | 16 |
 | 枚举值 | 52 |
-| 符号总数 | 846 |
-| 已文档化 | 846 |
+| 符号总数 | 856 |
+| 已文档化 | 856 |
 
 ## 头文件
 
@@ -23,11 +23,13 @@
 - `ASL/Runtime/Convert.h`
 - `ASL/Runtime/Environment.h`
 - `ASL/Runtime/Exceptions.h`
+- `ASL/Runtime/FormatMillis.h`
 - `ASL/Runtime/GarbageCollector.h`
 - `ASL/Runtime/Guid.h`
 - `ASL/Runtime/HexTimestamp.h`
 - `ASL/Runtime/InteropServices.h`
 - `ASL/Runtime/Lazy.h`
+- `ASL/Runtime/LeapYearCheck.h`
 - `ASL/Runtime/Math.h`
 - `ASL/Runtime/ModuleHost.h`
 - `ASL/Runtime/Nullable.h`
@@ -43,6 +45,7 @@
 - `ASL/Runtime/TimeSpanText.h`
 - `ASL/Runtime/TimeZoneInfo.h`
 - `ASL/Runtime/TokenBucket.h`
+- `ASL/Runtime/VersionCompareLite.h`
 - `ASL/Runtime/WeakReference.h`
 - `ASL/Runtime/Loader/AssemblyLoadContext.h`
 - `ASL/Runtime/Serialization/Serialization.h`
@@ -3122,6 +3125,35 @@ ASL_NOINLINE static void ThrowNotImplemented()
 函数 `ThrowNotImplemented`：按参数完成对应操作。
 
 - 返回：操作结果。
+## ASL/Runtime/FormatMillis.h
+
+#### `FormatMillis`（类型）
+
+```cpp
+class FormatMillis final {
+```
+
+毫秒时长文本格式化工具。
+
+#### `FormatMillis::FormatMillis`（方法）
+
+```cpp
+FormatMillis()
+```
+
+静态类，禁止实例化。
+
+#### `FormatMillis::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 millis, String& output)
+```
+
+把毫秒数格式化为 XhYmZs 风格的紧凑文本。
+
+- 参数 `millis`：毫秒数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Runtime/GarbageCollector.h
 
 #### `GC`（类型）
@@ -4330,6 +4362,45 @@ explicit operator bool() const
 提供 `bool` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Runtime/LeapYearCheck.h
+
+#### `LeapYearCheck`（类型）
+
+```cpp
+class LeapYearCheck final {
+```
+
+闰年与月份天数工具。
+
+#### `LeapYearCheck::LeapYearCheck`（方法）
+
+```cpp
+LeapYearCheck()
+```
+
+静态类，禁止实例化。
+
+#### `LeapYearCheck::IsLeap`（方法）
+
+```cpp
+static bool IsLeap(UInt32 year)
+```
+
+判断给定年份是否为公历闰年。
+
+- 参数 `year`：年份。
+- 返回：闰年返回 true。
+#### `LeapYearCheck::DaysInMonth`（方法）
+
+```cpp
+static UInt32 DaysInMonth(UInt32 year, UInt32 month)
+```
+
+返回给定年月的天数。
+
+- 参数 `year`：年份。
+- 参数 `month`：月份（1-12）。
+- 返回：天数；月份非法返回 0。
 ## ASL/Runtime/ModuleHost.h
 
 #### `ModuleHost`（类型）
@@ -7011,6 +7082,35 @@ static bool Consume(UInt32& tokens, UInt32 capacity, UInt32 refillPerTick, UInt3
 - 参数 `now`：当前时刻。
 - 参数 `request`：本次请求令牌数。
 - 返回：令牌足够并成功扣减返回 true。
+## ASL/Runtime/VersionCompareLite.h
+
+#### `VersionCompareLite`（类型）
+
+```cpp
+class VersionCompareLite final {
+```
+
+点分版本号比较工具。
+
+#### `VersionCompareLite::VersionCompareLite`（方法）
+
+```cpp
+VersionCompareLite()
+```
+
+静态类，禁止实例化。
+
+#### `VersionCompareLite::Compare`（方法）
+
+```cpp
+static int Compare(StringView a, StringView b)
+```
+
+比较两个点分十进制版本串，缺失段按 0 处理。
+
+- 参数 `a`：版本串 a。
+- 参数 `b`：版本串 b。
+- 返回：a 小于 b 返回 -1，相等返回 0，大于返回 1。
 ## ASL/Runtime/WeakReference.h
 
 #### `WeakReference`（类型）

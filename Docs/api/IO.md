@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 58 |
-| 类型 / 别名 | 218 |
-| 方法 / 函数 | 1087 |
+| 头文件 | 62 |
+| 类型 / 别名 | 222 |
+| 方法 / 函数 | 1095 |
 | 字段 | 142 |
 | 枚举值 | 113 |
-| 符号总数 | 1560 |
-| 已文档化 | 1560 |
+| 符号总数 | 1572 |
+| 已文档化 | 1572 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/IO/Directory.h`
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
+- `ASL/IO/FileExtIs.h`
 - `ASL/IO/FileExtensionLower.h`
 - `ASL/IO/FileLock.h`
 - `ASL/IO/FileNameStem.h`
@@ -35,12 +36,15 @@
 - `ASL/IO/Path.h`
 - `ASL/IO/PathCommonRoot.h`
 - `ASL/IO/PathDepth.h`
+- `ASL/IO/PathExtension.h`
+- `ASL/IO/PathIsAbsoluteLite.h`
 - `ASL/IO/PathSegments.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
 - `ASL/IO/RecordFraming.h`
 - `ASL/IO/Stream.h`
+- `ASL/IO/StripTrailingSlash.h`
 - `ASL/IO/TempDirectory.h`
 - `ASL/IO/TextReader.h`
 - `ASL/IO/Compression/Compression.h`
@@ -858,6 +862,35 @@ Int64 PreallocationSize
 
 保存 `PreallocationSize` 的状态；类型与取值范围见声明。
 
+## ASL/IO/FileExtIs.h
+
+#### `FileExtIs`（类型）
+
+```cpp
+class FileExtIs final {
+```
+
+扩展名大小写不敏感匹配工具。
+
+#### `FileExtIs::FileExtIs`（方法）
+
+```cpp
+FileExtIs()
+```
+
+静态类，禁止实例化。
+
+#### `FileExtIs::Match`（方法）
+
+```cpp
+static bool Match(StringView path, StringView extension)
+```
+
+判断路径扩展名是否与给定扩展名一致（忽略大小写与前导点）。
+
+- 参数 `path`：输入路径。
+- 参数 `extension`：目标扩展名，可带前导点。
+- 返回：匹配返回 true。
 ## ASL/IO/FileExtensionLower.h
 
 #### `FileExtensionLower`（类型）
@@ -3040,6 +3073,63 @@ static SizeType Count(StringView path)
 
 - 参数 `path`：路径文本，斜杠与反斜杠均视为分隔符。
 - 返回：有效路径段个数。
+## ASL/IO/PathExtension.h
+
+#### `PathExtension`（类型）
+
+```cpp
+class PathExtension final {
+```
+
+路径扩展名提取工具。
+
+#### `PathExtension::PathExtension`（方法）
+
+```cpp
+PathExtension()
+```
+
+静态类，禁止实例化。
+
+#### `PathExtension::Extract`（方法）
+
+```cpp
+static bool Extract(StringView path, String& output)
+```
+
+提取路径末段最后一个点之后的扩展名（不含点），忽略点文件。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出扩展名（先清空）。
+- 返回：存在非空扩展名返回 true。
+## ASL/IO/PathIsAbsoluteLite.h
+
+#### `PathIsAbsoluteLite`（类型）
+
+```cpp
+class PathIsAbsoluteLite final {
+```
+
+绝对路径判定工具。
+
+#### `PathIsAbsoluteLite::PathIsAbsoluteLite`（方法）
+
+```cpp
+PathIsAbsoluteLite()
+```
+
+静态类，禁止实例化。
+
+#### `PathIsAbsoluteLite::IsAbsolute`（方法）
+
+```cpp
+static bool IsAbsolute(StringView path)
+```
+
+判断路径是否以分隔符或盘符加分隔符开头。
+
+- 参数 `path`：输入路径。
+- 返回：为绝对路径返回 true。
 ## ASL/IO/PathSegments.h
 
 #### `PathSegments`（类型）
@@ -5345,6 +5435,35 @@ Int64 Seek(Int64 offset, int origin) override
 - 参数 `origin`：基准点，取 `SEEK_SET` / `SEEK_CUR` / `SEEK_END`。
 - 返回：定位后的绝对偏移（由 `Position` 读出）；未打开、偏移超出 `long` 表示范围或 `fseek` 失败时返回 `StreamError`。
 - 说明：内部把 Int64 偏移窄化为 `long`：在 Windows（LLP64）上 `long` 为 32 位， 因此大于约 2 GiB 的偏移无法可靠定位，超大文件请改用分段读取。
+## ASL/IO/StripTrailingSlash.h
+
+#### `StripTrailingSlash`（类型）
+
+```cpp
+class StripTrailingSlash final {
+```
+
+去除末尾路径分隔符工具。
+
+#### `StripTrailingSlash::StripTrailingSlash`（方法）
+
+```cpp
+StripTrailingSlash()
+```
+
+静态类，禁止实例化。
+
+#### `StripTrailingSlash::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView path, String& output)
+```
+
+删除路径末尾多余的分隔符，保留根路径单字符。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/TempDirectory.h
 
 #### `TempDirectory`（类型）

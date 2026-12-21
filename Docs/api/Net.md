@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 103 |
-| 类型 / 别名 | 348 |
-| 方法 / 函数 | 1349 |
+| 头文件 | 107 |
+| 类型 / 别名 | 352 |
+| 方法 / 函数 | 1357 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2717 |
-| 已文档化 | 2717 |
+| 符号总数 | 2729 |
+| 已文档化 | 2729 |
 
 ## 头文件
 
@@ -23,6 +23,7 @@
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
 - `ASL/Net/HostLabelValidate.h`
+- `ASL/Net/HostPortSplit.h`
 - `ASL/Net/HostnameMatch.h`
 - `ASL/Net/Http3Frame.h`
 - `ASL/Net/HttpBearer.h`
@@ -37,10 +38,12 @@
 - `ASL/Net/HttpRequestLine.h`
 - `ASL/Net/HttpRouter.h`
 - `ASL/Net/HttpStatusClass.h`
+- `ASL/Net/HttpVersionParse.h`
 - `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
 - `ASL/Net/Ipv4CidrMatch.h`
+- `ASL/Net/Ipv6BracketStrip.h`
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
@@ -75,6 +78,7 @@
 - `ASL/Net/UriBuilder.h`
 - `ASL/Net/UrlHostExtract.h`
 - `ASL/Net/UrlPortNormalize.h`
+- `ASL/Net/UrlQueryHasKey.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
 - `ASL/Net/WebSocketFrame.h`
@@ -1059,6 +1063,36 @@ static bool IsValid(StringView host) noexcept
 
 - 参数 `host`：主机名（总长不超过 253）。
 - 返回：标签 1..63、首尾字母数字且字符集合法返回 true。
+## ASL/Net/HostPortSplit.h
+
+#### `HostPortSplit`（类型）
+
+```cpp
+class HostPortSplit final {
+```
+
+主机端口拆分工具。
+
+#### `HostPortSplit::HostPortSplit`（方法）
+
+```cpp
+HostPortSplit()
+```
+
+静态类，禁止实例化。
+
+#### `HostPortSplit::Split`（方法）
+
+```cpp
+static bool Split(StringView hostPort, String& host, UInt16& port)
+```
+
+拆分主机与端口，支持方括号 IPv6 形式。
+
+- 参数 `hostPort`：主机端口文本。
+- 参数 `host`：输出主机（先清空）。
+- 参数 `port`：输出端口，未指定时为 0。
+- 返回：成功解析端口返回 true。
 ## ASL/Net/HostnameMatch.h
 
 #### `HostnameMatch`（类型）
@@ -2239,6 +2273,36 @@ static bool IsSuccess(UInt16 status)
 
 - 参数 `status`：三位状态码。
 - 返回：2xx 返回 true。
+## ASL/Net/HttpVersionParse.h
+
+#### `HttpVersionParse`（类型）
+
+```cpp
+class HttpVersionParse final {
+```
+
+HTTP 版本解析工具。
+
+#### `HttpVersionParse::HttpVersionParse`（方法）
+
+```cpp
+HttpVersionParse()
+```
+
+静态类，禁止实例化。
+
+#### `HttpVersionParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView version, UInt8& major, UInt8& minor)
+```
+
+解析形如 HTTP/1.1 的协议版本串。
+
+- 参数 `version`：版本文本。
+- 参数 `major`：输出主版本号。
+- 参数 `minor`：输出次版本号。
+- 返回：格式合法返回 true。
 ## ASL/Net/Icmpv6Packet.h
 
 #### `Icmpv6Echo`（类型）
@@ -2556,6 +2620,35 @@ static bool Match(StringView address, StringView cidr)
 - 参数 `address`：IPv4 地址，如 192.168.1.10。
 - 参数 `cidr`：CIDR 表示，如 192.168.1.0/24。
 - 返回：格式合法且地址命中网段返回 true。
+## ASL/Net/Ipv6BracketStrip.h
+
+#### `Ipv6BracketStrip`（类型）
+
+```cpp
+class Ipv6BracketStrip final {
+```
+
+IPv6 方括号剥离工具。
+
+#### `Ipv6BracketStrip::Ipv6BracketStrip`（方法）
+
+```cpp
+Ipv6BracketStrip()
+```
+
+静态类，禁止实例化。
+
+#### `Ipv6BracketStrip::Extract`（方法）
+
+```cpp
+static bool Extract(StringView host, String& output)
+```
+
+剥离 IPv6 字面量两侧的方括号，非方括号形式原样复制。
+
+- 参数 `host`：主机文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输入为合法方括号形式返回 true。
 ## ASL/Net/IrcMessage.h
 
 #### `IrcMessage`（类型）
@@ -10001,6 +10094,35 @@ static UInt16 Normalize(StringView scheme, UInt16 port)
 - 参数 `scheme`：协议名（大小写不敏感）。
 - 参数 `port`：输入端口，0 表示未指定。
 - 返回：归一化后的端口，无法确定时返回 0。
+## ASL/Net/UrlQueryHasKey.h
+
+#### `UrlQueryHasKey`（类型）
+
+```cpp
+class UrlQueryHasKey final {
+```
+
+查询串键存在检测工具。
+
+#### `UrlQueryHasKey::UrlQueryHasKey`（方法）
+
+```cpp
+UrlQueryHasKey()
+```
+
+静态类，禁止实例化。
+
+#### `UrlQueryHasKey::Contains`（方法）
+
+```cpp
+static bool Contains(StringView query, StringView key)
+```
+
+判断查询串中是否存在指定键，忽略开头的问号。
+
+- 参数 `query`：查询串，可带或不带 '?' 前缀。
+- 参数 `key`：待检测的键名。
+- 返回：键存在返回 true。
 ## ASL/Net/Web.h
 
 #### `WebUtility`（类型）

@@ -4,20 +4,22 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 74 |
-| 方法 / 函数 | 495 |
+| 头文件 | 31 |
+| 类型 / 别名 | 78 |
+| 方法 / 函数 | 505 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 657 |
-| 已文档化 | 657 |
+| 符号总数 | 671 |
+| 已文档化 | 671 |
 
 ## 头文件
 
 - `ASL/Serialization/Base62.h`
 - `ASL/Serialization/Base64LineWrap.h`
 - `ASL/Serialization/BitFlagText.h`
+- `ASL/Serialization/BoolTextParse.h`
 - `ASL/Serialization/CsvFieldEscape.h`
+- `ASL/Serialization/CsvLineSplit.h`
 - `ASL/Serialization/HexDumpLine.h`
 - `ASL/Serialization/HexInt.h`
 - `ASL/Serialization/IntArrayCodec.h`
@@ -30,10 +32,12 @@
 - `ASL/Serialization/JsonSchema.h`
 - `ASL/Serialization/JsonSerializer.h`
 - `ASL/Serialization/JsonUnescape.h`
+- `ASL/Serialization/LengthPrefixedString.h`
 - `ASL/Serialization/Protobuf.h`
 - `ASL/Serialization/QuotedStringList.h`
 - `ASL/Serialization/Serialization.h`
 - `ASL/Serialization/TlvEncode.h`
+- `ASL/Serialization/UInt16BigEndian.h`
 - `ASL/Serialization/Utf8CodePointWriter.h`
 - `ASL/Serialization/Utf8JsonReader.h`
 - `ASL/Serialization/Utf8JsonWriter.h`
@@ -198,6 +202,35 @@ static bool Decode(StringView text, const StringView* names, SizeType count, UIn
 - 参数 `count`：名称数量。
 - 参数 `flags`：输出位集合（先清零）。
 - 返回：全部名称合法返回 true。
+## ASL/Serialization/BoolTextParse.h
+
+#### `BoolTextParse`（类型）
+
+```cpp
+class BoolTextParse final {
+```
+
+布尔文本解析工具。
+
+#### `BoolTextParse::BoolTextParse`（方法）
+
+```cpp
+BoolTextParse()
+```
+
+静态类，禁止实例化。
+
+#### `BoolTextParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, bool& value)
+```
+
+解析常见布尔文本 true/false、1/0、yes/no、on/off，忽略大小写与首尾空白。
+
+- 参数 `text`：输入文本。
+- 参数 `value`：输出布尔值。
+- 返回：识别成功返回 true。
 ## ASL/Serialization/CsvFieldEscape.h
 
 #### `CsvFieldEscape`（类型）
@@ -227,6 +260,38 @@ static SizeType Escape(StringView field, String& output)
 - 参数 `field`：原始字段。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Serialization/CsvLineSplit.h
+
+#### `CsvLineSplit`（类型）
+
+```cpp
+class CsvLineSplit final {
+```
+
+CSV 单行引号感知分割工具。
+
+#### `CsvLineSplit::CsvLineSplit`（方法）
+
+```cpp
+CsvLineSplit()
+```
+
+静态类，禁止实例化。
+
+#### `CsvLineSplit::Split`（方法）
+
+```cpp
+static bool Split(StringView line, char delimiter, String* fields, SizeType maxFields, SizeType& count)
+```
+
+按逗号或指定分隔符拆分单行 CSV，支持双引号转义。
+
+- 参数 `line`：输入行文本。
+- 参数 `delimiter`：分隔符。
+- 参数 `fields`：输出字段数组。
+- 参数 `maxFields`：字段数组容量。
+- 参数 `count`：输出字段数量。
+- 返回：字段未溢出时返回 true。
 ## ASL/Serialization/HexDumpLine.h
 
 #### `HexDumpLine`（类型）
@@ -3170,6 +3235,46 @@ static bool Decode(StringView input, String& output)
 - 参数 `input`：转义文本。
 - 参数 `output`：输出字符串（先清空；失败时为空）。
 - 返回：全部转义合法返回 true。
+## ASL/Serialization/LengthPrefixedString.h
+
+#### `LengthPrefixedString`（类型）
+
+```cpp
+class LengthPrefixedString final {
+```
+
+16 位长度前缀字符串编解码工具。
+
+#### `LengthPrefixedString::LengthPrefixedString`（方法）
+
+```cpp
+LengthPrefixedString()
+```
+
+静态类，禁止实例化。
+
+#### `LengthPrefixedString::Write`（方法）
+
+```cpp
+static SizeType Write(StringView value, String& output)
+```
+
+写出 2 字节大端长度前缀 + 字符串内容的记录。
+
+- 参数 `value`：字符串内容。
+- 参数 `output`：输出缓冲区（追加）。
+- 返回：写入字节数；内容超过 65535 字节返回 0。
+#### `LengthPrefixedString::TryRead`（方法）
+
+```cpp
+static bool TryRead(StringView data, StringView& value)
+```
+
+读取一条长度前缀字符串记录。
+
+- 参数 `data`：输入字节视图。
+- 参数 `value`：输出字符串视图。
+- 返回：记录完整返回 true。
 ## ASL/Serialization/Protobuf.h
 
 #### `WireType`（类型）
@@ -4467,6 +4572,45 @@ static bool TryRead(StringView data, UInt8& tag, StringView& value)
 - 参数 `tag`：输出标签字节。
 - 参数 `value`：输出值视图。
 - 返回：记录完整返回 true。
+## ASL/Serialization/UInt16BigEndian.h
+
+#### `UInt16BigEndian`（类型）
+
+```cpp
+class UInt16BigEndian final {
+```
+
+16 位大端字节读写工具。
+
+#### `UInt16BigEndian::UInt16BigEndian`（方法）
+
+```cpp
+UInt16BigEndian()
+```
+
+静态类，禁止实例化。
+
+#### `UInt16BigEndian::Read`（方法）
+
+```cpp
+static UInt16 Read(const UInt8* data)
+```
+
+从大端字节序读取 16 位无符号整数。
+
+- 参数 `data`：至少 2 字节的输入缓冲区。
+- 返回：读取到的整数。
+#### `UInt16BigEndian::Write`（方法）
+
+```cpp
+static SizeType Write(UInt16 value, UInt8* data)
+```
+
+把 16 位无符号整数按大端字节序写出。
+
+- 参数 `value`：待写出的值。
+- 参数 `data`：至少 2 字节的输出缓冲区。
+- 返回：写出的字节数，固定为 2。
 ## ASL/Serialization/Utf8CodePointWriter.h
 
 #### `Utf8CodePointWriter`（类型）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 47 |
-| 类型 / 别名 | 157 |
-| 方法 / 函数 | 646 |
+| 头文件 | 51 |
+| 类型 / 别名 | 161 |
+| 方法 / 函数 | 654 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 1003 |
-| 已文档化 | 1003 |
+| 符号总数 | 1015 |
+| 已文档化 | 1015 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Cryptography/ChaCha20Poly1305.h`
 - `ASL/Cryptography/ConstantTime.h`
 - `ASL/Cryptography/Crc.h`
+- `ASL/Cryptography/Crc16.h`
 - `ASL/Cryptography/Crc8.h`
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
@@ -37,11 +38,14 @@
 - `ASL/Cryptography/Encoding85.h`
 - `ASL/Cryptography/Fnv1a32.h`
 - `ASL/Cryptography/Hash.h`
+- `ASL/Cryptography/HexNibbleDecode.h`
 - `ASL/Cryptography/Hkdf.h`
 - `ASL/Cryptography/HmacDrbg.h`
 - `ASL/Cryptography/IncrementalHash.h`
 - `ASL/Cryptography/JenkinsOneAtATime.h`
 - `ASL/Cryptography/KeyWrap.h`
+- `ASL/Cryptography/LuhnCheck.h`
+- `ASL/Cryptography/Mix32.h`
 - `ASL/Cryptography/OneTimePassword.h`
 - `ASL/Cryptography/Operations.h`
 - `ASL/Cryptography/Pbkdf2.h`
@@ -2120,6 +2124,35 @@ static Parameters Crc8() noexcept
 CRC-8：poly 0x07，SMBus PEC / 1-Wire / MIFARE 等使用（与 CRC-8/ATM 同参数）。
 
 - 返回：width=8 poly=0x07 init=0x00 refin=false refout=false xorout=0x00 check=0xF4。
+## ASL/Cryptography/Crc16.h
+
+#### `Crc16`（类型）
+
+```cpp
+class Crc16 final {
+```
+
+CRC-16/CCITT-FALSE 校验工具。
+
+#### `Crc16::Crc16`（方法）
+
+```cpp
+Crc16()
+```
+
+静态类，禁止实例化。
+
+#### `Crc16::Compute`（方法）
+
+```cpp
+static UInt16 Compute(const UInt8* data, SizeType length)
+```
+
+计算 CRC-16/CCITT-FALSE（多项式 0x1021、初值 0xFFFF）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：16 位校验值。
 ## ASL/Cryptography/Crc8.h
 
 #### `Crc8`（类型）
@@ -5112,6 +5145,35 @@ static Collections::List<Byte> Derive(const void* password, SizeType passwordLen
 - 参数 `iterations`：输入参数 `iterations`。
 - 参数 `outputLength`：输入参数 `outputLength`。
 - 返回：操作结果。
+## ASL/Cryptography/HexNibbleDecode.h
+
+#### `HexNibbleDecode`（类型）
+
+```cpp
+class HexNibbleDecode final {
+```
+
+十六进制半字节解码工具。
+
+#### `HexNibbleDecode::HexNibbleDecode`（方法）
+
+```cpp
+HexNibbleDecode()
+```
+
+静态类，禁止实例化。
+
+#### `HexNibbleDecode::Decode`（方法）
+
+```cpp
+static bool Decode(char ch, UInt8& value)
+```
+
+把单个十六进制字符解码为 0-15 的半字节值。
+
+- 参数 `ch`：输入字符。
+- 参数 `value`：输出半字节值。
+- 返回：字符合法返回 true。
 ## ASL/Cryptography/Hkdf.h
 
 #### `Hkdf`（类型）
@@ -5566,6 +5628,62 @@ static bool UnwrapWithPadding(const Aes& key, const Byte* ciphertext, SizeType l
 
 RFC 5649 解包；校验 AIV 前缀与 MLI 的合法性
 
+## ASL/Cryptography/LuhnCheck.h
+
+#### `LuhnCheck`（类型）
+
+```cpp
+class LuhnCheck final {
+```
+
+Luhn 校验位验证工具。
+
+#### `LuhnCheck::LuhnCheck`（方法）
+
+```cpp
+LuhnCheck()
+```
+
+静态类，禁止实例化。
+
+#### `LuhnCheck::Validate`（方法）
+
+```cpp
+static bool Validate(StringView digits)
+```
+
+验证纯数字串是否满足 Luhn 模 10 校验。
+
+- 参数 `digits`：数字串，不接受空白或其他字符。
+- 返回：校验通过返回 true。
+## ASL/Cryptography/Mix32.h
+
+#### `Mix32`（类型）
+
+```cpp
+class Mix32 final {
+```
+
+32 位雪崩混合函数工具。
+
+#### `Mix32::Mix32`（方法）
+
+```cpp
+Mix32()
+```
+
+静态类，禁止实例化。
+
+#### `Mix32::Apply`（方法）
+
+```cpp
+static UInt32 Apply(UInt32 value)
+```
+
+执行 MurmurHash3 风格的 32 位雪崩混合（fmix32）。
+
+- 参数 `value`：输入 32 位值。
+- 返回：混合后的 32 位值。
 ## ASL/Cryptography/OneTimePassword.h
 
 #### `OtpHashMode`（类型）

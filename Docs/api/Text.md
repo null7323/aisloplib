@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 91 |
-| 类型 / 别名 | 229 |
-| 方法 / 函数 | 956 |
+| 头文件 | 98 |
+| 类型 / 别名 | 236 |
+| 方法 / 函数 | 970 |
 | 字段 | 210 |
 | 枚举值 | 123 |
-| 符号总数 | 1518 |
-| 已文档化 | 1518 |
+| 符号总数 | 1539 |
+| 已文档化 | 1539 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Text/AhoCorasick.h`
 - `ASL/Text/AnsiText.h`
 - `ASL/Text/AsciiCaseFold.h`
+- `ASL/Text/AsciiWordCount.h`
 - `ASL/Text/Base32Encoding.h`
 - `ASL/Text/Base58.h`
 - `ASL/Text/Base85Encoding.h`
@@ -28,9 +29,12 @@
 - `ASL/Text/BraillePattern.h`
 - `ASL/Text/CaesarCipher.h`
 - `ASL/Text/CaesarRot13.h`
+- `ASL/Text/CollapseWhitespace.h`
+- `ASL/Text/ContainsIgnoreCase.h`
 - `ASL/Text/Diff.h`
 - `ASL/Text/DisplayWidth.h`
 - `ASL/Text/Eertree.h`
+- `ASL/Text/EllipsisMiddle.h`
 - `ASL/Text/Encoding.h`
 - `ASL/Text/EncodingDetection.h`
 - `ASL/Text/GlobMatcher.h`
@@ -38,9 +42,11 @@
 - `ASL/Text/HexColor.h`
 - `ASL/Text/HtmlEntities.h`
 - `ASL/Text/IndentBlock.h`
+- `ASL/Text/KebabCase.h`
 - `ASL/Text/LexicalCast.h`
 - `ASL/Text/LineColumnMap.h`
 - `ASL/Text/LineIndex.h`
+- `ASL/Text/LineReverse.h`
 - `ASL/Text/MarkdownRenderer.h`
 - `ASL/Text/MorseCode.h`
 - `ASL/Text/MustacheTemplate.h`
@@ -71,6 +77,7 @@
 - `ASL/Text/StringSimilarity.h`
 - `ASL/Text/StructuredFormats.h`
 - `ASL/Text/SubsequenceMatch.h`
+- `ASL/Text/SwapCase.h`
 - `ASL/Text/TemplateRenderer.h`
 - `ASL/Text/Text.h`
 - `ASL/Text/TextFormatting.h`
@@ -444,6 +451,34 @@ static SizeType Fold(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Text/AsciiWordCount.h
+
+#### `AsciiWordCount`（类型）
+
+```cpp
+class AsciiWordCount final {
+```
+
+ASCII 单词计数工具。
+
+#### `AsciiWordCount::AsciiWordCount`（方法）
+
+```cpp
+AsciiWordCount()
+```
+
+静态类，禁止实例化。
+
+#### `AsciiWordCount::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text)
+```
+
+统计由 ASCII 空白分隔的非空片段数量。
+
+- 参数 `text`：输入文本。
+- 返回：单词数量。
 ## ASL/Text/BaseEncoding.h
 
 #### `MakeDecodeTable`（方法）
@@ -809,6 +844,65 @@ static SizeType Apply(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Text/CollapseWhitespace.h
+
+#### `CollapseWhitespace`（类型）
+
+```cpp
+class CollapseWhitespace final {
+```
+
+连续空白折叠工具。
+
+#### `CollapseWhitespace::CollapseWhitespace`（方法）
+
+```cpp
+CollapseWhitespace()
+```
+
+静态类，禁止实例化。
+
+#### `CollapseWhitespace::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output, char replacement = ' ')
+```
+
+把连续 ASCII 空白折叠为单个替换字符并去除首尾空白。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `replacement`：折叠后的替换字符，默认空格。
+- 返回：输出字节数。
+## ASL/Text/ContainsIgnoreCase.h
+
+#### `ContainsIgnoreCase`（类型）
+
+```cpp
+class ContainsIgnoreCase final {
+```
+
+忽略大小写子串包含工具。
+
+#### `ContainsIgnoreCase::ContainsIgnoreCase`（方法）
+
+```cpp
+ContainsIgnoreCase()
+```
+
+静态类，禁止实例化。
+
+#### `ContainsIgnoreCase::Contains`（方法）
+
+```cpp
+static bool Contains(StringView text, StringView pattern)
+```
+
+判断文本是否包含指定子串，比较时忽略 ASCII 大小写。
+
+- 参数 `text`：被搜索文本。
+- 参数 `pattern`：模式串，空串视为总是命中。
+- 返回：包含返回 true。
 ## ASL/Text/Diff.h
 
 #### `Diff`（类型）
@@ -1139,6 +1233,37 @@ static Collections::List<String> Split(const String& text, SizeType width)
 - 参数 `text`：文本。
 - 参数 `width`：每段最大列数，至少 1。
 - 返回：段列表；空文本返回含一个空串的列表。
+## ASL/Text/EllipsisMiddle.h
+
+#### `EllipsisMiddle`（类型）
+
+```cpp
+class EllipsisMiddle final {
+```
+
+中间省略截断工具。
+
+#### `EllipsisMiddle::EllipsisMiddle`（方法）
+
+```cpp
+EllipsisMiddle()
+```
+
+静态类，禁止实例化。
+
+#### `EllipsisMiddle::Fit`（方法）
+
+```cpp
+static SizeType Fit(StringView text, SizeType maxLength, String& output, StringView ellipsis = StringView("..."))
+```
+
+在中间放置省略号，把文本压缩到指定最大长度。
+
+- 参数 `text`：输入文本。
+- 参数 `maxLength`：最大输出长度。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `ellipsis`：省略标记，默认三个点。
+- 返回：输出字节数。
 ## ASL/Text/Encoding.h
 
 #### `ConversionResult`（类型）
@@ -2662,6 +2787,35 @@ static SizeType Apply(StringView text, String& output, StringView indent = Strin
 - 参数 `output`：输出字符串（先清空）。
 - 参数 `indent`：缩进前缀，默认四个空格。
 - 返回：输出字节数。
+## ASL/Text/KebabCase.h
+
+#### `KebabCase`（类型）
+
+```cpp
+class KebabCase final {
+```
+
+kebab-case 命名转换工具。
+
+#### `KebabCase::KebabCase`（方法）
+
+```cpp
+KebabCase()
+```
+
+静态类，禁止实例化。
+
+#### `KebabCase::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+将驼峰、下划线或空格命名的文本转换为小写连字符命名。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/LexicalCast.h
 
 #### `BadLexicalCast`（类型）
@@ -2971,6 +3125,35 @@ SizeType Column(SizeType offset) const noexcept
 
 - 参数 `offset`：字节偏移。
 - 返回：列号；越界返回 InvalidIndex。
+## ASL/Text/LineReverse.h
+
+#### `LineReverse`（类型）
+
+```cpp
+class LineReverse final {
+```
+
+行顺序反转工具。
+
+#### `LineReverse::LineReverse`（方法）
+
+```cpp
+LineReverse()
+```
+
+静态类，禁止实例化。
+
+#### `LineReverse::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+反转文本中各行的顺序，保留末尾换行状态。
+
+- 参数 `text`：输入多行文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/MarkdownRenderer.h
 
 #### `MarkdownRenderer`（类型）
@@ -6731,6 +6914,35 @@ static bool IsSubsequence(StringView pattern, StringView text)
 - 参数 `pattern`：模式串，空串视为任意文本的子序列。
 - 参数 `text`：目标文本。
 - 返回：匹配成功返回 true。
+## ASL/Text/SwapCase.h
+
+#### `SwapCase`（类型）
+
+```cpp
+class SwapCase final {
+```
+
+ASCII 大小写互换工具。
+
+#### `SwapCase::SwapCase`（方法）
+
+```cpp
+SwapCase()
+```
+
+静态类，禁止实例化。
+
+#### `SwapCase::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+交换 ASCII 字母的大小写，其他字节保持不变。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/Text.h
 
 #### `AffixFast`（类型）

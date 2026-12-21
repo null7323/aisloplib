@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 197 |
-| 类型 / 别名 | 639 |
-| 方法 / 函数 | 1128 |
+| 头文件 | 199 |
+| 类型 / 别名 | 641 |
+| 方法 / 函数 | 1132 |
 | 字段 | 1649 |
 | 枚举值 | 271 |
-| 符号总数 | 3687 |
-| 已文档化 | 3687 |
+| 符号总数 | 3693 |
+| 已文档化 | 3693 |
 
 ## 头文件
 
@@ -60,6 +60,7 @@
 - `ASL/Formats/ElfFile.h`
 - `ASL/Formats/EmlMessage.h`
 - `ASL/Formats/EnvFile.h`
+- `ASL/Formats/EnvLineParse.h`
 - `ASL/Formats/EthernetFrame.h`
 - `ASL/Formats/ExifTiff.h`
 - `ASL/Formats/Exports.h`
@@ -83,6 +84,7 @@
 - `ASL/Formats/HarFile.h`
 - `ASL/Formats/Hl7.h`
 - `ASL/Formats/HostsFile.h`
+- `ASL/Formats/HostsLineParse.h`
 - `ASL/Formats/ICalendar.h`
 - `ASL/Formats/IccProfile.h`
 - `ASL/Formats/IcmpMessage.h`
@@ -7251,6 +7253,36 @@ void Clear() noexcept
 
 清空文档。
 
+## ASL/Formats/EnvLineParse.h
+
+#### `EnvLineParse`（类型）
+
+```cpp
+class EnvLineParse final {
+```
+
+.env 键值行解析工具。
+
+#### `EnvLineParse::EnvLineParse`（方法）
+
+```cpp
+EnvLineParse()
+```
+
+静态类，禁止实例化。
+
+#### `EnvLineParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, String& key, String& value)
+```
+
+解析 .env 文件中的 KEY=VALUE 行，支持注释、空白与值引号剥离。
+
+- 参数 `line`：输入行。
+- 参数 `key`：输出键名（先清空）。
+- 参数 `value`：输出值（先清空）。
+- 返回：合法键值行返回 true。
 ## ASL/Formats/EthernetFrame.h
 
 #### `EthernetDocument`（类型）
@@ -10471,6 +10503,36 @@ static String Write(const HostsDocument& document)
 
 - 参数 `document`：hosts 文件。
 - 返回：hosts 文本；条目非法时返回空串。
+## ASL/Formats/HostsLineParse.h
+
+#### `HostsLineParse`（类型）
+
+```cpp
+class HostsLineParse final {
+```
+
+hosts 映射行解析工具。
+
+#### `HostsLineParse::HostsLineParse`（方法）
+
+```cpp
+HostsLineParse()
+```
+
+静态类，禁止实例化。
+
+#### `HostsLineParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, String& ip, String& host)
+```
+
+解析 hosts 文件行，输出 IP 与首个主机名，忽略注释。
+
+- 参数 `line`：输入行。
+- 参数 `ip`：输出 IP 文本（先清空）。
+- 参数 `host`：输出主机名（先清空）。
+- 返回：同时存在 IP 与主机名返回 true。
 ## ASL/Formats/ICalendar.h
 
 #### `RecurrenceFrequency`（类型）

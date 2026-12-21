@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 124 |
-| 类型 / 别名 | 366 |
-| 方法 / 函数 | 2394 |
+| 头文件 | 130 |
+| 类型 / 别名 | 372 |
+| 方法 / 函数 | 2406 |
 | 字段 | 75 |
 | 枚举值 | 5 |
-| 符号总数 | 2840 |
-| 已文档化 | 2840 |
+| 符号总数 | 2858 |
+| 已文档化 | 2858 |
 
 ## 头文件
 
@@ -25,17 +25,20 @@
 - `ASL/Collections/BitMatrix.h`
 - `ASL/Collections/BitSet2D.h`
 - `ASL/Collections/BitpackedVector.h`
+- `ASL/Collections/BitsetCount.h`
 - `ASL/Collections/BlockRangeSum.h`
 - `ASL/Collections/BloomFilter.h`
 - `ASL/Collections/BoundedQueue.h`
 - `ASL/Collections/BoundedStack.h`
 - `ASL/Collections/BucketCounter.h`
 - `ASL/Collections/BucketQueue.h`
+- `ASL/Collections/ByteHistogram.h`
 - `ASL/Collections/ChunkedArray.h`
 - `ASL/Collections/CircularArray.h`
 - `ASL/Collections/CircularBuffer.h`
 - `ASL/Collections/Collections.h`
 - `ASL/Collections/CompactBitStructures.h`
+- `ASL/Collections/ConsecutiveGroups.h`
 - `ASL/Collections/ContainerBackends.h`
 - `ASL/Collections/CountingBloomFilter.h`
 - `ASL/Collections/CuckooFilter.h`
@@ -80,6 +83,7 @@
 - `ASL/Collections/OrderedDictionary.h`
 - `ASL/Collections/PackedBitset.h`
 - `ASL/Collections/PairingHeap.h`
+- `ASL/Collections/PartitionIndex.h`
 - `ASL/Collections/PersistentSegmentTree.h`
 - `ASL/Collections/PersistentStack.h`
 - `ASL/Collections/PersistentStructures.h`
@@ -96,6 +100,7 @@
 - `ASL/Collections/RangeQueries.h`
 - `ASL/Collections/RankSelectBitvector.h`
 - `ASL/Collections/RingAverage.h`
+- `ASL/Collections/RingShiftBytes.h`
 - `ASL/Collections/RoaringBitmap.h`
 - `ASL/Collections/RobinHoodHash.h`
 - `ASL/Collections/RollbackUnionFind.h`
@@ -121,6 +126,7 @@
 - `ASL/Collections/Succinct.h`
 - `ASL/Collections/Treap.h`
 - `ASL/Collections/WaveletMatrix.h`
+- `ASL/Collections/WindowRanges.h`
 - `ASL/Collections/Concurrent/BlockingCollection.h`
 - `ASL/Collections/Concurrent/Concurrent.h`
 - `ASL/Collections/Concurrent/ConcurrentBag.h`
@@ -2165,6 +2171,35 @@ void SwapColumns(SizeType a, SizeType b)
 
 - 参数 `a`：第一列。
 - 参数 `b`：第二列。
+## ASL/Collections/BitsetCount.h
+
+#### `BitsetCount`（类型）
+
+```cpp
+class BitsetCount final {
+```
+
+位图置位计数工具。
+
+#### `BitsetCount::BitsetCount`（方法）
+
+```cpp
+BitsetCount()
+```
+
+静态类，禁止实例化。
+
+#### `BitsetCount::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt8* bits, SizeType bitCount)
+```
+
+统计位图中置位为 1 的位数。
+
+- 参数 `bits`：位图字节数组。
+- 参数 `bitCount`：有效位数，超出部分忽略。
+- 返回：置位数量。
 ## ASL/Collections/BlockRangeSum.h
 
 #### `BlockRangeSum`（类型）
@@ -2484,6 +2519,36 @@ static SizeType Count(const Int32* values, SizeType count, Int32 minValue, SizeT
 - 参数 `bucketCount`：桶数量。
 - 参数 `counts`：输出计数列表（先清空并归零）。
 - 返回：落入范围的元素数量。
+## ASL/Collections/ByteHistogram.h
+
+#### `ByteHistogram`（类型）
+
+```cpp
+class ByteHistogram final {
+```
+
+字节频次直方图工具。
+
+#### `ByteHistogram::ByteHistogram`（方法）
+
+```cpp
+ByteHistogram()
+```
+
+静态类，禁止实例化。
+
+#### `ByteHistogram::Build`（方法）
+
+```cpp
+static SizeType Build(const UInt8* data, SizeType length, SizeType* counts)
+```
+
+统计字节流中每个字节值的出现次数。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `counts`：长度 256 的计数数组（先清零）。
+- 返回：统计的字节总数。
 ## ASL/Collections/ChunkedArray.h
 
 #### `ChunkedArray`（类型）
@@ -5301,6 +5366,35 @@ void Resize(SizeType count)
 改变元素个数：保留旧值，新增元素置 0，缩容后再次扩容也不会读到旧值。
 
 - 参数 `count`：新的元素个数。
+## ASL/Collections/ConsecutiveGroups.h
+
+#### `ConsecutiveGroups`（类型）
+
+```cpp
+class ConsecutiveGroups final {
+```
+
+连续递增分组计数工具。
+
+#### `ConsecutiveGroups::ConsecutiveGroups`（方法）
+
+```cpp
+ConsecutiveGroups()
+```
+
+静态类，禁止实例化。
+
+#### `ConsecutiveGroups::Count`（方法）
+
+```cpp
+static SizeType Count(const Int32* data, SizeType count)
+```
+
+统计数组中差值为 1 的极大连续段数量。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 返回：连续段数量；空数组返回 0。
 ## ASL/Collections/ContainerBackends.h
 
 #### `BackendQueue`（类型）
@@ -15134,6 +15228,35 @@ void Clear()
 
 清空堆。
 
+## ASL/Collections/PartitionIndex.h
+
+#### `PartitionIndex`（类型）
+
+```cpp
+class PartitionIndex final {
+```
+
+偶奇稳定分区工具。
+
+#### `PartitionIndex::PartitionIndex`（方法）
+
+```cpp
+PartitionIndex()
+```
+
+静态类，禁止实例化。
+
+#### `PartitionIndex::Apply`（方法）
+
+```cpp
+static SizeType Apply(Int32* data, SizeType count)
+```
+
+把数组中的偶数稳定移到前面、奇数移到后面，原地完成。
+
+- 参数 `data`：待分区数组。
+- 参数 `count`：元素个数。
+- 返回：偶数元素个数。
 ## ASL/Collections/PersistentSegmentTree.h
 
 #### `PersistentSegmentTree`（类型）
@@ -16643,6 +16766,37 @@ void Reset() noexcept
 
 清空样本但保留容量。
 
+## ASL/Collections/RingShiftBytes.h
+
+#### `RingShiftBytes`（类型）
+
+```cpp
+class RingShiftBytes final {
+```
+
+字节数组循环移位工具。
+
+#### `RingShiftBytes::RingShiftBytes`（方法）
+
+```cpp
+RingShiftBytes()
+```
+
+静态类，禁止实例化。
+
+#### `RingShiftBytes::Apply`（方法）
+
+```cpp
+static SizeType Apply(UInt8* data, SizeType length, SizeType shift, bool left = true)
+```
+
+将字节数组按指定方向循环移位，原地完成。
+
+- 参数 `data`：字节数组。
+- 参数 `length`：字节数。
+- 参数 `shift`：移位数量，按 length 取模。
+- 参数 `left`：为 true 时左移，否则右移。
+- 返回：规范化后的实际移位量。
 ## ASL/Collections/RobinHoodHash.h
 
 #### `RobinHoodKeyHash`（类型）
@@ -23134,6 +23288,37 @@ T Maximum() const noexcept
 值域上界。
 
 - 返回：构造时最大元素。
+## ASL/Collections/WindowRanges.h
+
+#### `WindowRanges`（类型）
+
+```cpp
+class WindowRanges final {
+```
+
+定长窗口区间划分工具。
+
+#### `WindowRanges::WindowRanges`（方法）
+
+```cpp
+WindowRanges()
+```
+
+静态类，禁止实例化。
+
+#### `WindowRanges::Apply`（方法）
+
+```cpp
+static SizeType Apply(SizeType count, SizeType window, SizeType* starts, SizeType* ends)
+```
+
+按窗口宽度生成覆盖 [0, count) 的半开区间序列。
+
+- 参数 `count`：元素总数。
+- 参数 `window`：窗口宽度，需大于 0。
+- 参数 `starts`：输出起点数组。
+- 参数 `ends`：输出终点数组。
+- 返回：区间数量；参数非法返回 0。
 ## ASL/Collections/Concurrent/BlockingCollection.h
 
 #### `BlockingCollection`（类型）

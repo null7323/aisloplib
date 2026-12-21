@@ -1869,6 +1869,106 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/KeyEqualsValue.h"
         # 第 1137 批（脚本常量池去重注册）
         "ASL/Scripting/ScriptConstantPool.h"
+        # 第 1138 批（ASCII 单词计数）
+        "ASL/Text/AsciiWordCount.h"
+        # 第 1139 批（连续空白折叠）
+        "ASL/Text/CollapseWhitespace.h"
+        # 第 1140 批（行顺序反转）
+        "ASL/Text/LineReverse.h"
+        # 第 1141 批（中间省略截断）
+        "ASL/Text/EllipsisMiddle.h"
+        # 第 1142 批（kebab-case 命名转换）
+        "ASL/Text/KebabCase.h"
+        # 第 1143 批（ASCII 大小写互换）
+        "ASL/Text/SwapCase.h"
+        # 第 1144 批（忽略大小写子串包含）
+        "ASL/Text/ContainsIgnoreCase.h"
+        # 第 1145 批（有序数组插入位置）
+        "ASL/Algorithms/SortedInsertPosition.h"
+        # 第 1146 批（最大子数组和）
+        "ASL/Algorithms/MaxSubarraySum.h"
+        # 第 1147 批（一次遍历极值）
+        "ASL/Algorithms/MinMaxPair.h"
+        # 第 1148 批（定长滑动窗口均值）
+        "ASL/Algorithms/MovingAverage.h"
+        # 第 1149 批（有序数组原地去重）
+        "ASL/Algorithms/UniqueInPlace.h"
+        # 第 1150 批（下一个字典序排列）
+        "ASL/Algorithms/NextPermutation.h"
+        # 第 1151 批（位图置位计数）
+        "ASL/Collections/BitsetCount.h"
+        # 第 1152 批（字节数组循环移位）
+        "ASL/Collections/RingShiftBytes.h"
+        # 第 1153 批（定长窗口区间划分）
+        "ASL/Collections/WindowRanges.h"
+        # 第 1154 批（连续递增分组计数）
+        "ASL/Collections/ConsecutiveGroups.h"
+        # 第 1155 批（偶奇稳定分区）
+        "ASL/Collections/PartitionIndex.h"
+        # 第 1156 批（字节频次直方图）
+        "ASL/Collections/ByteHistogram.h"
+        # 第 1157 批（查询串键存在检测）
+        "ASL/Net/UrlQueryHasKey.h"
+        # 第 1158 批（HTTP 版本解析）
+        "ASL/Net/HttpVersionParse.h"
+        # 第 1159 批（IPv6 方括号剥离）
+        "ASL/Net/Ipv6BracketStrip.h"
+        # 第 1160 批（主机端口拆分）
+        "ASL/Net/HostPortSplit.h"
+        # 第 1161 批（CSV 单行引号感知分割）
+        "ASL/Serialization/CsvLineSplit.h"
+        # 第 1162 批（16 位大端字节读写）
+        "ASL/Serialization/UInt16BigEndian.h"
+        # 第 1163 批（布尔文本解析）
+        "ASL/Serialization/BoolTextParse.h"
+        # 第 1164 批（16 位长度前缀字符串编解码）
+        "ASL/Serialization/LengthPrefixedString.h"
+        # 第 1165 批（矩阵行和）
+        "ASL/Data/RowSum.h"
+        # 第 1166 批（矩阵列均值）
+        "ASL/Data/ColumnMean.h"
+        # 第 1167 批（确定性 Fisher-Yates 洗牌）
+        "ASL/Data/DeterministicShuffle.h"
+        # 第 1168 批（路径扩展名提取）
+        "ASL/IO/PathExtension.h"
+        # 第 1169 批（去除末尾路径分隔符）
+        "ASL/IO/StripTrailingSlash.h"
+        # 第 1170 批（扩展名大小写不敏感匹配）
+        "ASL/IO/FileExtIs.h"
+        # 第 1171 批（绝对路径判定）
+        "ASL/IO/PathIsAbsoluteLite.h"
+        # 第 1172 批（点分版本号比较）
+        "ASL/Runtime/VersionCompareLite.h"
+        # 第 1173 批（毫秒时长文本格式化）
+        "ASL/Runtime/FormatMillis.h"
+        # 第 1174 批（闰年与月份天数）
+        "ASL/Runtime/LeapYearCheck.h"
+        # 第 1175 批（日志级别名称）
+        "ASL/Diagnostics/LogLevelName.h"
+        # 第 1176 批（有序样本百分位排名）
+        "ASL/Diagnostics/PercentileRank.h"
+        # 第 1177 批（计数速率换算）
+        "ASL/Diagnostics/RateFromCounts.h"
+        # 第 1178 批（Luhn 校验位验证）
+        "ASL/Cryptography/LuhnCheck.h"
+        # 第 1179 批（十六进制半字节解码）
+        "ASL/Cryptography/HexNibbleDecode.h"
+        # 第 1180 批（32 位雪崩混合函数）
+        "ASL/Cryptography/Mix32.h"
+        # 第 1181 批（CRC-16/CCITT-FALSE 校验）
+        "ASL/Cryptography/Crc16.h"
+        # 第 1182 批（源码花括号平衡校验）
+        "ASL/CodeDom/BraceBalanceCheck.h"
+        # 第 1183 批（C 标识符合法性校验）
+        "ASL/CodeDom/IdentifierValidate.h"
+        # 第 1184 批（.env 键值行解析）
+        "ASL/Formats/EnvLineParse.h"
+        # 第 1185 批（hosts 映射行解析）
+        "ASL/Formats/HostsLineParse.h"
+        # 第 1186 批（寄存器名格式化与解析）
+        "ASL/Scripting/RegisterNameFormat.h"
+        # 第 1187 批（整数字面量解析）
+        "ASL/Scripting/IntLiteralParse.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

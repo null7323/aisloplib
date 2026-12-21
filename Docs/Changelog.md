@@ -364,6 +364,23 @@
 
 ## 2026-12-21
 
+### 第 1138-1187 批：五十批已有模块扩充与文档同步
+清理本地历史 `.inl` 测试文件并新增 50 个独立工具头与配套测试（第 1138-1187 批），覆盖：
+- `Algorithms`：`SortedInsertPosition`（有序数组插入位置）、`MaxSubarraySum`（最大子数组和）、`MinMaxPair`（一次遍历极值）、`MovingAverage`（定长滑动窗口均值）、`UniqueInPlace`（有序数组原地去重）、`NextPermutation`（下一个字典序排列）
+- `CodeDom`：`BraceBalanceCheck`（源码花括号平衡校验）、`IdentifierValidate`（C 标识符合法性校验）
+- `Collections`：`BitsetCount`（位图置位计数）、`RingShiftBytes`（字节数组循环移位）、`WindowRanges`（定长窗口区间划分）、`ConsecutiveGroups`（连续递增分组计数）、`PartitionIndex`（偶奇稳定分区）、`ByteHistogram`（字节频次直方图）
+- `Cryptography`：`LuhnCheck`（Luhn 校验位验证）、`HexNibbleDecode`（十六进制半字节解码）、`Mix32`（32 位雪崩混合函数）、`Crc16`（CRC-16/CCITT-FALSE 校验）
+- `Data`：`RowSum`（矩阵行和）、`ColumnMean`（矩阵列均值）、`DeterministicShuffle`（确定性 Fisher-Yates 洗牌）
+- `Diagnostics`：`LogLevelName`（日志级别名称）、`PercentileRank`（有序样本百分位排名）、`RateFromCounts`（计数速率换算）
+- `Formats`：`EnvLineParse`（.env 键值行解析）、`HostsLineParse`（hosts 映射行解析）
+- `IO`：`PathExtension`（路径扩展名提取）、`StripTrailingSlash`（去除末尾路径分隔符）、`FileExtIs`（扩展名大小写不敏感匹配）、`PathIsAbsoluteLite`（绝对路径判定）
+- `Net`：`UrlQueryHasKey`（查询串键存在检测）、`HttpVersionParse`（HTTP 版本解析）、`Ipv6BracketStrip`（IPv6 方括号剥离）、`HostPortSplit`（主机端口拆分）
+- `Runtime`：`VersionCompareLite`（点分版本号比较）、`FormatMillis`（毫秒时长文本格式化）、`LeapYearCheck`（闰年与月份天数）
+- `Scripting`：`RegisterNameFormat`（寄存器名格式化与解析）、`IntLiteralParse`（整数字面量解析）
+- `Serialization`：`CsvLineSplit`（CSV 单行引号感知分割）、`UInt16BigEndian`（16 位大端字节读写）、`BoolTextParse`（布尔文本解析）、`LengthPrefixedString`（16 位长度前缀字符串编解码）
+- `Text`：`AsciiWordCount`（ASCII 单词计数）、`CollapseWhitespace`（连续空白折叠）、`LineReverse`（行顺序反转）、`EllipsisMiddle`（中间省略截断）、`KebabCase`（kebab-case 命名转换）、`SwapCase`（ASCII 大小写互换）、`ContainsIgnoreCase`（忽略大小写子串包含）
+同步接入 `ASL/ASL.h`、`build.sh`、`Docs/Modules.md` 与逐符号网页。
+
 ### 第 1078-1137 批：六十批已有模块扩充与文档同步
 新增 60 个独立工具头与配套测试（第 1078-1137 批），覆盖：
 - `Algorithms`：`RotateRight`（区间右旋）、`MergeSorted`（有序区间归并）、`KthSmallest`（第 K 小元素）、`LongestRun`（最长连续等值段）、`CombinationNext`（等势组合位掩码递增）、`PrefixXor`（前缀异或）、`PalindromeCount`（回文子串计数）

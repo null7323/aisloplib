@@ -1,6 +1,6 @@
 {
- "headers": 1799,
- "symbols": 48129,
+ "headers": 1849,
+ "symbols": 48283,
  "items": [
   {
    "t": "AgentClient",
@@ -9933,6 +9933,36 @@
    "d": "返回非空数组的最大连续子数组乘积。"
   },
   {
+   "t": "MaxSubarraySum",
+   "n": "MaxSubarraySum",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/MaxSubarraySum~d6746657dc.html",
+   "d": "最大子数组和工具。"
+  },
+  {
+   "t": "MaxSubarraySum::MaxSubarraySum",
+   "n": "MaxSubarraySum",
+   "s": "MaxSubarraySum",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MaxSubarraySum_MaxSubarraySum~7a7d8b56c9.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MaxSubarraySum::Compute",
+   "n": "Compute",
+   "s": "MaxSubarraySum",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MaxSubarraySum_Compute~7323c7ec31.html",
+   "d": "用 Kadane 算法求非空连续子数组的最大和。"
+  },
+  {
    "t": "MergeSorted",
    "n": "MergeSorted",
    "s": "",
@@ -10653,6 +10683,36 @@
    "d": "函数 `Clear`：按参数完成对应操作。"
   },
   {
+   "t": "MinMaxPair",
+   "n": "MinMaxPair",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/MinMaxPair~02c5e2b6c3.html",
+   "d": "一次遍历极值工具。"
+  },
+  {
+   "t": "MinMaxPair::MinMaxPair",
+   "n": "MinMaxPair",
+   "s": "MinMaxPair",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MinMaxPair_MinMaxPair~c2a8921d1a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MinMaxPair::Compute",
+   "n": "Compute",
+   "s": "MinMaxPair",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MinMaxPair_Compute~8016ced4bf.html",
+   "d": "一次遍历同时求出整数数组的最小值与最大值。"
+  },
+  {
    "t": "DifferenceConstraint",
    "n": "DifferenceConstraint",
    "s": "",
@@ -10991,6 +11051,66 @@
    "m": "Algorithms",
    "h": "Algorithms/method/Monotonic_LargestRectangleInHistogram~3b6eb941bb.html",
    "d": "便利重载：柱状图最大矩形面积。"
+  },
+  {
+   "t": "MovingAverage",
+   "n": "MovingAverage",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/MovingAverage~047af5fbe3.html",
+   "d": "定长滑动窗口均值工具。"
+  },
+  {
+   "t": "MovingAverage::MovingAverage",
+   "n": "MovingAverage",
+   "s": "MovingAverage",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MovingAverage_MovingAverage~b984a2c756.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MovingAverage::Apply",
+   "n": "Apply",
+   "s": "MovingAverage",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/MovingAverage_Apply~51ec72202b.html",
+   "d": "计算整数数组每个定长窗口的整数均值（向零截断）。"
+  },
+  {
+   "t": "NextPermutation",
+   "n": "NextPermutation",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/NextPermutation~86d61bc643.html",
+   "d": "下一个字典序排列工具。"
+  },
+  {
+   "t": "NextPermutation::NextPermutation",
+   "n": "NextPermutation",
+   "s": "NextPermutation",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/NextPermutation_NextPermutation~f4b95de2af.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "NextPermutation::Apply",
+   "n": "Apply",
+   "s": "NextPermutation",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/NextPermutation_Apply~4e0dd32b0e.html",
+   "d": "将数组原地变换为下一个字典序更大的排列。"
   },
   {
    "t": "OctreeHit",
@@ -13913,6 +14033,36 @@
    "d": "把第 n 小（0 基）的元素放到第 n 个位置，且前面的都不大于它"
   },
   {
+   "t": "SortedInsertPosition",
+   "n": "SortedInsertPosition",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/SortedInsertPosition~6bad547b93.html",
+   "d": "有序数组插入位置工具。"
+  },
+  {
+   "t": "SortedInsertPosition::SortedInsertPosition",
+   "n": "SortedInsertPosition",
+   "s": "SortedInsertPosition",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SortedInsertPosition_SortedInsertPosition~82e4edf0fd.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SortedInsertPosition::Find",
+   "n": "Find",
+   "s": "SortedInsertPosition",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/SortedInsertPosition_Find~08062792a6.html",
+   "d": "在升序数组中二分查找第一个大于等于给定值的位置。"
+  },
+  {
    "t": "RadixSortLsd",
    "n": "RadixSortLsd",
    "s": "",
@@ -16671,6 +16821,36 @@
    "m": "Algorithms",
    "h": "Algorithms/method/UnionFind_Reset~d9af1c7b5b.html",
    "d": "把并查集恢复为\"每个元素各成一个集合\"的初始状态。"
+  },
+  {
+   "t": "UniqueInPlace",
+   "n": "UniqueInPlace",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/UniqueInPlace~ac25d28c01.html",
+   "d": "有序数组原地去重工具。"
+  },
+  {
+   "t": "UniqueInPlace::UniqueInPlace",
+   "n": "UniqueInPlace",
+   "s": "UniqueInPlace",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/UniqueInPlace_UniqueInPlace~eb9232350e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UniqueInPlace::Apply",
+   "n": "Apply",
+   "s": "UniqueInPlace",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/UniqueInPlace_Apply~8f46f1a319.html",
+   "d": "对升序数组原地去重，返回去重后的长度。"
   },
   {
    "t": "ZAlgorithm",
@@ -30823,6 +31003,36 @@
    "d": "生成帮助文本（Usage + 选项 + 位置参数）。"
   },
   {
+   "t": "BraceBalanceCheck",
+   "n": "BraceBalanceCheck",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/BraceBalanceCheck~388909c6d5.html",
+   "d": "源码花括号平衡校验工具。"
+  },
+  {
+   "t": "BraceBalanceCheck::BraceBalanceCheck",
+   "n": "BraceBalanceCheck",
+   "s": "BraceBalanceCheck",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/BraceBalanceCheck_BraceBalanceCheck~ce0f2789b9.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BraceBalanceCheck::Check",
+   "n": "Check",
+   "s": "BraceBalanceCheck",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/BraceBalanceCheck_Check~22887e4fcb.html",
+   "d": "校验源码花括号是否配对，跳过字符串与注释。"
+  },
+  {
    "t": "CField",
    "n": "CField",
    "s": "",
@@ -36191,6 +36401,36 @@
    "m": "CodeDom",
    "h": "CodeDom/method/GraphQlEmitter_IsValidIdentifier~5ba707b932.html",
    "d": "判断是否为合法 GraphQL 标识符（字母或下划线开头）。"
+  },
+  {
+   "t": "IdentifierValidate",
+   "n": "IdentifierValidate",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/IdentifierValidate~ec0b798558.html",
+   "d": "C 标识符合法性校验工具。"
+  },
+  {
+   "t": "IdentifierValidate::IdentifierValidate",
+   "n": "IdentifierValidate",
+   "s": "IdentifierValidate",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IdentifierValidate_IdentifierValidate~b9d2a52993.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IdentifierValidate::IsValid",
+   "n": "IsValid",
+   "s": "IdentifierValidate",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IdentifierValidate_IsValid~a671b2cc8f.html",
+   "d": "判断文本是否为合法的 C/C++ 标识符。"
   },
   {
    "t": "IncludeRecord",
@@ -42243,6 +42483,36 @@
    "d": "交换两列；逐行按位交换，只在两位的当前值不同时才异或翻转。"
   },
   {
+   "t": "BitsetCount",
+   "n": "BitsetCount",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/BitsetCount~dd04e641ac.html",
+   "d": "位图置位计数工具。"
+  },
+  {
+   "t": "BitsetCount::BitsetCount",
+   "n": "BitsetCount",
+   "s": "BitsetCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BitsetCount_BitsetCount~b7ef5f8390.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BitsetCount::Count",
+   "n": "Count",
+   "s": "BitsetCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BitsetCount_Count~b27a345690.html",
+   "d": "统计位图中置位为 1 的位数。"
+  },
+  {
    "t": "BlockRangeSum",
    "n": "BlockRangeSum",
    "s": "",
@@ -42571,6 +42841,36 @@
    "m": "Collections",
    "h": "Collections/method/BucketCounter_Count~d055d1fa79.html",
    "d": "统计落在 [minValue, minValue+bucketCount) 的值。"
+  },
+  {
+   "t": "ByteHistogram",
+   "n": "ByteHistogram",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/ByteHistogram~14b47d5589.html",
+   "d": "字节频次直方图工具。"
+  },
+  {
+   "t": "ByteHistogram::ByteHistogram",
+   "n": "ByteHistogram",
+   "s": "ByteHistogram",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/ByteHistogram_ByteHistogram~9098de69f4.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ByteHistogram::Build",
+   "n": "Build",
+   "s": "ByteHistogram",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/ByteHistogram_Build~47d61a6595.html",
+   "d": "统计字节流中每个字节值的出现次数。"
   },
   {
    "t": "ChunkedArray",
@@ -45441,6 +45741,36 @@
    "m": "Collections",
    "h": "Collections/method/BitpackedVector_Resize~1b176e68af.html",
    "d": "改变元素个数：保留旧值，新增元素置 0，缩容后再次扩容也不会读到旧值。"
+  },
+  {
+   "t": "ConsecutiveGroups",
+   "n": "ConsecutiveGroups",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/ConsecutiveGroups~98a4e1cad1.html",
+   "d": "连续递增分组计数工具。"
+  },
+  {
+   "t": "ConsecutiveGroups::ConsecutiveGroups",
+   "n": "ConsecutiveGroups",
+   "s": "ConsecutiveGroups",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/ConsecutiveGroups_ConsecutiveGroups~03062d6c8c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ConsecutiveGroups::Count",
+   "n": "Count",
+   "s": "ConsecutiveGroups",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/ConsecutiveGroups_Count~3432a427ea.html",
+   "d": "统计数组中差值为 1 的极大连续段数量。"
   },
   {
    "t": "BackendQueue",
@@ -55863,6 +56193,36 @@
    "d": "清空堆。"
   },
   {
+   "t": "PartitionIndex",
+   "n": "PartitionIndex",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/PartitionIndex~783e8804c4.html",
+   "d": "偶奇稳定分区工具。"
+  },
+  {
+   "t": "PartitionIndex::PartitionIndex",
+   "n": "PartitionIndex",
+   "s": "PartitionIndex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/PartitionIndex_PartitionIndex~1691c3c86d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PartitionIndex::Apply",
+   "n": "Apply",
+   "s": "PartitionIndex",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/PartitionIndex_Apply~8200710a59.html",
+   "d": "把数组中的偶数稳定移到前面、奇数移到后面，原地完成。"
+  },
+  {
    "t": "PersistentSegmentTree",
    "n": "PersistentSegmentTree",
    "s": "",
@@ -57431,6 +57791,36 @@
    "m": "Collections",
    "h": "Collections/method/RingAverage_Reset~af9fcf3512.html",
    "d": "清空样本但保留容量。"
+  },
+  {
+   "t": "RingShiftBytes",
+   "n": "RingShiftBytes",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/RingShiftBytes~d7fe285ecf.html",
+   "d": "字节数组循环移位工具。"
+  },
+  {
+   "t": "RingShiftBytes::RingShiftBytes",
+   "n": "RingShiftBytes",
+   "s": "RingShiftBytes",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/RingShiftBytes_RingShiftBytes~2057c0a7de.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RingShiftBytes::Apply",
+   "n": "Apply",
+   "s": "RingShiftBytes",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/RingShiftBytes_Apply~acca57dc40.html",
+   "d": "将字节数组按指定方向循环移位，原地完成。"
   },
   {
    "t": "RobinHoodKeyHash",
@@ -64221,6 +64611,36 @@
    "m": "Collections",
    "h": "Collections/method/WaveletMatrix_Maximum~c924ac668c.html",
    "d": "值域上界。"
+  },
+  {
+   "t": "WindowRanges",
+   "n": "WindowRanges",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/WindowRanges~a705d6c24c.html",
+   "d": "定长窗口区间划分工具。"
+  },
+  {
+   "t": "WindowRanges::WindowRanges",
+   "n": "WindowRanges",
+   "s": "WindowRanges",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/WindowRanges_WindowRanges~0d043aeeb2.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "WindowRanges::Apply",
+   "n": "Apply",
+   "s": "WindowRanges",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/WindowRanges_Apply~ea8b774ea8.html",
+   "d": "按窗口宽度生成覆盖 [0, count) 的半开区间序列。"
   },
   {
    "t": "BlockingCollection",
@@ -91883,6 +92303,36 @@
    "d": "CRC-8：poly 0x07，SMBus PEC / 1-Wire / MIFARE 等使用（与 CRC-8/ATM 同参数）。"
   },
   {
+   "t": "Crc16",
+   "n": "Crc16",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/Crc16~ca59c5e5a2.html",
+   "d": "CRC-16/CCITT-FALSE 校验工具。"
+  },
+  {
+   "t": "Crc16::Crc16",
+   "n": "Crc16",
+   "s": "Crc16",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Crc16_Crc16~2481d8b0c7.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Crc16::Compute",
+   "n": "Compute",
+   "s": "Crc16",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Crc16_Compute~5f8cab9b4c.html",
+   "d": "计算 CRC-16/CCITT-FALSE（多项式 0x1021、初值 0xFFFF）。"
+  },
+  {
    "t": "Crc8",
    "n": "Crc8",
    "s": "",
@@ -94983,6 +95433,36 @@
    "d": "函数 `Derive`：按参数完成对应操作。"
   },
   {
+   "t": "HexNibbleDecode",
+   "n": "HexNibbleDecode",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/HexNibbleDecode~86509361c7.html",
+   "d": "十六进制半字节解码工具。"
+  },
+  {
+   "t": "HexNibbleDecode::HexNibbleDecode",
+   "n": "HexNibbleDecode",
+   "s": "HexNibbleDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/HexNibbleDecode_HexNibbleDecode~471bcc7cd1.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HexNibbleDecode::Decode",
+   "n": "Decode",
+   "s": "HexNibbleDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/HexNibbleDecode_Decode~0b086b57fa.html",
+   "d": "把单个十六进制字符解码为 0-15 的半字节值。"
+  },
+  {
    "t": "Hkdf",
    "n": "Hkdf",
    "s": "",
@@ -95451,6 +95931,66 @@
    "m": "Cryptography",
    "h": "Cryptography/method/AesKeyWrap_UnwrapWithPadding~812459d77d.html",
    "d": "RFC 5649 解包；校验 AIV 前缀与 MLI 的合法性"
+  },
+  {
+   "t": "LuhnCheck",
+   "n": "LuhnCheck",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/LuhnCheck~43d27400d0.html",
+   "d": "Luhn 校验位验证工具。"
+  },
+  {
+   "t": "LuhnCheck::LuhnCheck",
+   "n": "LuhnCheck",
+   "s": "LuhnCheck",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/LuhnCheck_LuhnCheck~0f3c51985b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LuhnCheck::Validate",
+   "n": "Validate",
+   "s": "LuhnCheck",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/LuhnCheck_Validate~51432ed8f3.html",
+   "d": "验证纯数字串是否满足 Luhn 模 10 校验。"
+  },
+  {
+   "t": "Mix32",
+   "n": "Mix32",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/Mix32~72e641c2bb.html",
+   "d": "32 位雪崩混合函数工具。"
+  },
+  {
+   "t": "Mix32::Mix32",
+   "n": "Mix32",
+   "s": "Mix32",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Mix32_Mix32~c9e3af2b6c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Mix32::Apply",
+   "n": "Apply",
+   "s": "Mix32",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Mix32_Apply~c6247d53ab.html",
+   "d": "执行 MurmurHash3 风格的 32 位雪崩混合（fmix32）。"
   },
   {
    "t": "OtpHashMode",
@@ -99751,6 +100291,36 @@
    "m": "Data",
    "h": "Data/method/ColumnFilter_Apply~c092febe5f.html",
    "d": "从单行定界文本中提取 0 起算的第 column 列。"
+  },
+  {
+   "t": "ColumnMean",
+   "n": "ColumnMean",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/ColumnMean~53c9c4e01c.html",
+   "d": "矩阵列均值工具。"
+  },
+  {
+   "t": "ColumnMean::ColumnMean",
+   "n": "ColumnMean",
+   "s": "ColumnMean",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ColumnMean_ColumnMean~a714d336e5.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ColumnMean::Compute",
+   "n": "Compute",
+   "s": "ColumnMean",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ColumnMean_Compute~f4f9a4399e.html",
+   "d": "计算行主序矩阵每一列的整数均值（向零截断）。"
   },
   {
    "t": "ColumnStatsSummary",
@@ -104743,6 +105313,36 @@
    "d": "把 0..count-1 切分为前 trainCount 个训练下标与其余测试下标。"
   },
   {
+   "t": "DeterministicShuffle",
+   "n": "DeterministicShuffle",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/DeterministicShuffle~017887259b.html",
+   "d": "确定性 Fisher-Yates 洗牌工具。"
+  },
+  {
+   "t": "DeterministicShuffle::DeterministicShuffle",
+   "n": "DeterministicShuffle",
+   "s": "DeterministicShuffle",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/DeterministicShuffle_DeterministicShuffle~223aa73bb1.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DeterministicShuffle::Apply",
+   "n": "Apply",
+   "s": "DeterministicShuffle",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/DeterministicShuffle_Apply~6f66d6e148.html",
+   "d": "使用 xorshift32 对数组做可复现的原地洗牌。"
+  },
+  {
    "t": "HistogramBins",
    "n": "HistogramBins",
    "s": "",
@@ -105631,6 +106231,36 @@
    "m": "Data",
    "h": "Data/method/RowMaskApply_Apply~959e34c12e.html",
    "d": "按等长掩码保留行中对应字符，其余以空格替代。"
+  },
+  {
+   "t": "RowSum",
+   "n": "RowSum",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/RowSum~5466eb0bfb.html",
+   "d": "矩阵行和工具。"
+  },
+  {
+   "t": "RowSum::RowSum",
+   "n": "RowSum",
+   "s": "RowSum",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/RowSum_RowSum~41ebb0a392.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RowSum::Compute",
+   "n": "Compute",
+   "s": "RowSum",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/RowSum_Compute~c52d586900.html",
+   "d": "计算行主序矩阵每一行的整数和。"
   },
   {
    "t": "RowWindow",
@@ -114673,6 +115303,36 @@
    "d": "生成 hexdump 文本（列表重载）。"
   },
   {
+   "t": "LogLevelName",
+   "n": "LogLevelName",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/LogLevelName~1bfc6caf6a.html",
+   "d": "日志级别名称工具。"
+  },
+  {
+   "t": "LogLevelName::LogLevelName",
+   "n": "LogLevelName",
+   "s": "LogLevelName",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LogLevelName_LogLevelName~6eb7a3bd91.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LogLevelName::Name",
+   "n": "Name",
+   "s": "LogLevelName",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LogLevelName_Name~04d10dc760.html",
+   "d": "把数值日志级别映射为名称文本。"
+  },
+  {
    "t": "LogSampler",
    "n": "LogSampler",
    "s": "",
@@ -115973,6 +116633,36 @@
    "d": "函数 `Publish`：按参数完成对应操作。"
   },
   {
+   "t": "PercentileRank",
+   "n": "PercentileRank",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/PercentileRank~a830ddb443.html",
+   "d": "有序样本百分位排名工具。"
+  },
+  {
+   "t": "PercentileRank::PercentileRank",
+   "n": "PercentileRank",
+   "s": "PercentileRank",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/PercentileRank_PercentileRank~0740fe8b14.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PercentileRank::Percent",
+   "n": "Percent",
+   "s": "PercentileRank",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/PercentileRank_Percent~5aa46ccf88.html",
+   "d": "计算有序样本中小于等于给定值的元素百分比（0-100）。"
+  },
+  {
    "t": "ProcessStartInfo",
    "n": "ProcessStartInfo",
    "s": "",
@@ -117041,6 +117731,36 @@
    "m": "Diagnostics",
    "h": "Diagnostics/method/PrometheusCollector_Render~bafd728fba.html",
    "d": "渲染当前快照（不清除累积值）。"
+  },
+  {
+   "t": "RateFromCounts",
+   "n": "RateFromCounts",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/RateFromCounts~70aee0994c.html",
+   "d": "计数速率换算工具。"
+  },
+  {
+   "t": "RateFromCounts::RateFromCounts",
+   "n": "RateFromCounts",
+   "s": "RateFromCounts",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/RateFromCounts_RateFromCounts~71a4eab34d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RateFromCounts::Compute",
+   "n": "Compute",
+   "s": "RateFromCounts",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/RateFromCounts_Compute~08879a6030.html",
+   "d": "按计数与耗时毫秒换算每秒速率（整数除法）。"
   },
   {
    "t": "SeverityThreshold",
@@ -148973,6 +149693,36 @@
    "d": "清空文档。"
   },
   {
+   "t": "EnvLineParse",
+   "n": "EnvLineParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/EnvLineParse~4a518bb515.html",
+   "d": ".env 键值行解析工具。"
+  },
+  {
+   "t": "EnvLineParse::EnvLineParse",
+   "n": "EnvLineParse",
+   "s": "EnvLineParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/EnvLineParse_EnvLineParse~e576ab5bda.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "EnvLineParse::Parse",
+   "n": "Parse",
+   "s": "EnvLineParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/EnvLineParse_Parse~3dfd99fc9d.html",
+   "d": "解析 .env 文件中的 KEY=VALUE 行，支持注释、空白与值引号剥离。"
+  },
+  {
    "t": "EthernetDocument",
    "n": "EthernetDocument",
    "s": "",
@@ -152731,6 +153481,36 @@
    "m": "Formats",
    "h": "Formats/method/HostsFile_Write~88d8a2d63e.html",
    "d": "写出 hosts 文本。"
+  },
+  {
+   "t": "HostsLineParse",
+   "n": "HostsLineParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/HostsLineParse~8bdbbe4a10.html",
+   "d": "hosts 映射行解析工具。"
+  },
+  {
+   "t": "HostsLineParse::HostsLineParse",
+   "n": "HostsLineParse",
+   "s": "HostsLineParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/HostsLineParse_HostsLineParse~9a02b49678.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HostsLineParse::Parse",
+   "n": "Parse",
+   "s": "HostsLineParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/HostsLineParse_Parse~1dac2deab6.html",
+   "d": "解析 hosts 文件行，输出 IP 与首个主机名，忽略注释。"
   },
   {
    "t": "RecurrenceFrequency",
@@ -269543,6 +270323,36 @@
    "d": "保存 `PreallocationSize` 的状态；类型与取值范围见声明。"
   },
   {
+   "t": "FileExtIs",
+   "n": "FileExtIs",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/FileExtIs~87239e2a1a.html",
+   "d": "扩展名大小写不敏感匹配工具。"
+  },
+  {
+   "t": "FileExtIs::FileExtIs",
+   "n": "FileExtIs",
+   "s": "FileExtIs",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileExtIs_FileExtIs~a8622e18d6.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FileExtIs::Match",
+   "n": "Match",
+   "s": "FileExtIs",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileExtIs_Match~1a7ee00c19.html",
+   "d": "判断路径扩展名是否与给定扩展名一致（忽略大小写与前导点）。"
+  },
+  {
    "t": "FileExtensionLower",
    "n": "FileExtensionLower",
    "s": "",
@@ -271851,6 +272661,66 @@
    "m": "IO",
    "h": "IO/method/PathDepth_Count~2bc05f3ca0.html",
    "d": "统计路径中的有效层级数，忽略空段与单点段。"
+  },
+  {
+   "t": "PathExtension",
+   "n": "PathExtension",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/PathExtension~459428292f.html",
+   "d": "路径扩展名提取工具。"
+  },
+  {
+   "t": "PathExtension::PathExtension",
+   "n": "PathExtension",
+   "s": "PathExtension",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathExtension_PathExtension~b4d8ec865b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PathExtension::Extract",
+   "n": "Extract",
+   "s": "PathExtension",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathExtension_Extract~2ac51b68cd.html",
+   "d": "提取路径末段最后一个点之后的扩展名（不含点），忽略点文件。"
+  },
+  {
+   "t": "PathIsAbsoluteLite",
+   "n": "PathIsAbsoluteLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/PathIsAbsoluteLite~2d50fc1d3c.html",
+   "d": "绝对路径判定工具。"
+  },
+  {
+   "t": "PathIsAbsoluteLite::PathIsAbsoluteLite",
+   "n": "PathIsAbsoluteLite",
+   "s": "PathIsAbsoluteLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathIsAbsoluteLite_PathIsAbsoluteLite~b9c596e00d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PathIsAbsoluteLite::IsAbsolute",
+   "n": "IsAbsolute",
+   "s": "PathIsAbsoluteLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathIsAbsoluteLite_IsAbsolute~4cff7df150.html",
+   "d": "判断路径是否以分隔符或盘符加分隔符开头。"
   },
   {
    "t": "PathSegments",
@@ -274241,6 +275111,36 @@
    "m": "IO",
    "h": "IO/method/FileStream_Seek~6e41230d58.html",
    "d": "按 C 标准库基准点定位文件位置。"
+  },
+  {
+   "t": "StripTrailingSlash",
+   "n": "StripTrailingSlash",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/StripTrailingSlash~b75c72f0fa.html",
+   "d": "去除末尾路径分隔符工具。"
+  },
+  {
+   "t": "StripTrailingSlash::StripTrailingSlash",
+   "n": "StripTrailingSlash",
+   "s": "StripTrailingSlash",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/StripTrailingSlash_StripTrailingSlash~fdd8a96be3.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "StripTrailingSlash::Apply",
+   "n": "Apply",
+   "s": "StripTrailingSlash",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/StripTrailingSlash_Apply~4bb661aacb.html",
+   "d": "删除路径末尾多余的分隔符，保留根路径单字符。"
   },
   {
    "t": "TempDirectory",
@@ -337903,6 +338803,36 @@
    "d": "校验点分主机名是否合法。"
   },
   {
+   "t": "HostPortSplit",
+   "n": "HostPortSplit",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HostPortSplit~ea5c1e04bc.html",
+   "d": "主机端口拆分工具。"
+  },
+  {
+   "t": "HostPortSplit::HostPortSplit",
+   "n": "HostPortSplit",
+   "s": "HostPortSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostPortSplit_HostPortSplit~5a7d0e4c78.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HostPortSplit::Split",
+   "n": "Split",
+   "s": "HostPortSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HostPortSplit_Split~0bb6cc1663.html",
+   "d": "拆分主机与端口，支持方括号 IPv6 形式。"
+  },
+  {
    "t": "HostnameMatch",
    "n": "HostnameMatch",
    "s": "",
@@ -339183,6 +340113,36 @@
    "d": "判断状态码是否属于 2xx 成功类别。"
   },
   {
+   "t": "HttpVersionParse",
+   "n": "HttpVersionParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HttpVersionParse~c0436837d3.html",
+   "d": "HTTP 版本解析工具。"
+  },
+  {
+   "t": "HttpVersionParse::HttpVersionParse",
+   "n": "HttpVersionParse",
+   "s": "HttpVersionParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpVersionParse_HttpVersionParse~c4001355d2.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HttpVersionParse::Parse",
+   "n": "Parse",
+   "s": "HttpVersionParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpVersionParse_Parse~e2073b1eee.html",
+   "d": "解析形如 HTTP/1.1 的协议版本串。"
+  },
+  {
    "t": "Icmpv6Echo",
    "n": "Icmpv6Echo",
    "s": "",
@@ -339541,6 +340501,36 @@
    "m": "Net",
    "h": "Net/method/Ipv4CidrMatch_Match~066a7dc333.html",
    "d": "判断点分十进制 IPv4 地址是否落在 CIDR 网段内。"
+  },
+  {
+   "t": "Ipv6BracketStrip",
+   "n": "Ipv6BracketStrip",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/Ipv6BracketStrip~cb1323ef1e.html",
+   "d": "IPv6 方括号剥离工具。"
+  },
+  {
+   "t": "Ipv6BracketStrip::Ipv6BracketStrip",
+   "n": "Ipv6BracketStrip",
+   "s": "Ipv6BracketStrip",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Ipv6BracketStrip_Ipv6BracketStrip~d4c2596a1e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Ipv6BracketStrip::Extract",
+   "n": "Extract",
+   "s": "Ipv6BracketStrip",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Ipv6BracketStrip_Extract~eea1dff6ca.html",
+   "d": "剥离 IPv6 字面量两侧的方括号，非方括号形式原样复制。"
   },
   {
    "t": "IrcMessage",
@@ -348081,6 +349071,36 @@
    "m": "Net",
    "h": "Net/method/UrlPortNormalize_Normalize~9739fab0a7.html",
    "d": "按协议补全或保留端口号；未知协议保留原端口。"
+  },
+  {
+   "t": "UrlQueryHasKey",
+   "n": "UrlQueryHasKey",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/UrlQueryHasKey~fd7134f3c3.html",
+   "d": "查询串键存在检测工具。"
+  },
+  {
+   "t": "UrlQueryHasKey::UrlQueryHasKey",
+   "n": "UrlQueryHasKey",
+   "s": "UrlQueryHasKey",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlQueryHasKey_UrlQueryHasKey~2e0dcb8c01.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UrlQueryHasKey::Contains",
+   "n": "Contains",
+   "s": "UrlQueryHasKey",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlQueryHasKey_Contains~c0b98b8d32.html",
+   "d": "判断查询串中是否存在指定键，忽略开头的问号。"
   },
   {
    "t": "WebUtility",
@@ -399453,6 +400473,36 @@
    "d": "函数 `ThrowNotImplemented`：按参数完成对应操作。"
   },
   {
+   "t": "FormatMillis",
+   "n": "FormatMillis",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/FormatMillis~bfc12114bb.html",
+   "d": "毫秒时长文本格式化工具。"
+  },
+  {
+   "t": "FormatMillis::FormatMillis",
+   "n": "FormatMillis",
+   "s": "FormatMillis",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/FormatMillis_FormatMillis~022633af19.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FormatMillis::Format",
+   "n": "Format",
+   "s": "FormatMillis",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/FormatMillis_Format~13d3d8612b.html",
+   "d": "把毫秒数格式化为 XhYmZs 风格的紧凑文本。"
+  },
+  {
    "t": "GC",
    "n": "GC",
    "s": "",
@@ -400651,6 +401701,46 @@
    "m": "Runtime",
    "h": "Runtime/method/Lazy_bool~0333952620.html",
    "d": "提供 `bool` 相关的功能；具体语义见实现。"
+  },
+  {
+   "t": "LeapYearCheck",
+   "n": "LeapYearCheck",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/LeapYearCheck~ff4b269c51.html",
+   "d": "闰年与月份天数工具。"
+  },
+  {
+   "t": "LeapYearCheck::LeapYearCheck",
+   "n": "LeapYearCheck",
+   "s": "LeapYearCheck",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LeapYearCheck_LeapYearCheck~5c86041f87.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LeapYearCheck::IsLeap",
+   "n": "IsLeap",
+   "s": "LeapYearCheck",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LeapYearCheck_IsLeap~104f9ea1ec.html",
+   "d": "判断给定年份是否为公历闰年。"
+  },
+  {
+   "t": "LeapYearCheck::DaysInMonth",
+   "n": "DaysInMonth",
+   "s": "LeapYearCheck",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/LeapYearCheck_DaysInMonth~878b7dbd0b.html",
+   "d": "返回给定年月的天数。"
   },
   {
    "t": "ModuleHost",
@@ -403511,6 +404601,36 @@
    "m": "Runtime",
    "h": "Runtime/method/TokenBucket_Consume~fd51d43b2d.html",
    "d": "按时间步补充令牌并尝试扣减请求数量。"
+  },
+  {
+   "t": "VersionCompareLite",
+   "n": "VersionCompareLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/VersionCompareLite~3979a97bb0.html",
+   "d": "点分版本号比较工具。"
+  },
+  {
+   "t": "VersionCompareLite::VersionCompareLite",
+   "n": "VersionCompareLite",
+   "s": "VersionCompareLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/VersionCompareLite_VersionCompareLite~bf2a37b5f8.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "VersionCompareLite::Compare",
+   "n": "Compare",
+   "s": "VersionCompareLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/VersionCompareLite_Compare~12a10eb254.html",
+   "d": "比较两个点分十进制版本串，缺失段按 0 处理。"
   },
   {
    "t": "WeakReference",
@@ -408273,6 +409393,36 @@
    "d": "统计达到阈值的块数量（本地 JIT 的候选规模）。"
   },
   {
+   "t": "IntLiteralParse",
+   "n": "IntLiteralParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/IntLiteralParse~c4de195e38.html",
+   "d": "整数字面量解析工具。"
+  },
+  {
+   "t": "IntLiteralParse::IntLiteralParse",
+   "n": "IntLiteralParse",
+   "s": "IntLiteralParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/IntLiteralParse_IntLiteralParse~ca165cfbd8.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IntLiteralParse::Parse",
+   "n": "Parse",
+   "s": "IntLiteralParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/IntLiteralParse_Parse~4d025a7cfd.html",
+   "d": "解析带可选符号与 0x/0b/0o 前缀的整数字面量。"
+  },
+  {
    "t": "StaticType",
    "n": "StaticType",
    "s": "",
@@ -410281,6 +411431,46 @@
    "m": "Scripting",
    "h": "Scripting/method/RegisterMachine_TryParseOpcode~bf5f4a90db.html",
    "d": "解析操作码。"
+  },
+  {
+   "t": "RegisterNameFormat",
+   "n": "RegisterNameFormat",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/RegisterNameFormat~6ae5f34203.html",
+   "d": "寄存器名格式化与解析工具。"
+  },
+  {
+   "t": "RegisterNameFormat::RegisterNameFormat",
+   "n": "RegisterNameFormat",
+   "s": "RegisterNameFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterNameFormat_RegisterNameFormat~9e6d9d11ce.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RegisterNameFormat::Format",
+   "n": "Format",
+   "s": "RegisterNameFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterNameFormat_Format~e61cd05a52.html",
+   "d": "把寄存器下标格式化为 rN 形式。"
+  },
+  {
+   "t": "RegisterNameFormat::Parse",
+   "n": "Parse",
+   "s": "RegisterNameFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/RegisterNameFormat_Parse~72f786de29.html",
+   "d": "解析 rN 或 RN 形式的寄存器名。"
   },
   {
    "t": "RegisterOptimizer",
@@ -420693,6 +421883,36 @@
    "d": "解析名称列表为标志位，未知名称返回 false。"
   },
   {
+   "t": "BoolTextParse",
+   "n": "BoolTextParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/BoolTextParse~f00c481ae7.html",
+   "d": "布尔文本解析工具。"
+  },
+  {
+   "t": "BoolTextParse::BoolTextParse",
+   "n": "BoolTextParse",
+   "s": "BoolTextParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/BoolTextParse_BoolTextParse~5b8b290657.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BoolTextParse::Parse",
+   "n": "Parse",
+   "s": "BoolTextParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/BoolTextParse_Parse~a4d92e458c.html",
+   "d": "解析常见布尔文本 true/false、1/0、yes/no、on/off，忽略大小写与首尾空白。"
+  },
+  {
    "t": "CsvFieldEscape",
    "n": "CsvFieldEscape",
    "s": "",
@@ -420721,6 +421941,36 @@
    "m": "Serialization",
    "h": "Serialization/method/CsvFieldEscape_Escape~955e9438b9.html",
    "d": "必要时为 CSV 字段加双引号并把内部双引号翻倍。"
+  },
+  {
+   "t": "CsvLineSplit",
+   "n": "CsvLineSplit",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/CsvLineSplit~e046a9c438.html",
+   "d": "CSV 单行引号感知分割工具。"
+  },
+  {
+   "t": "CsvLineSplit::CsvLineSplit",
+   "n": "CsvLineSplit",
+   "s": "CsvLineSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/CsvLineSplit_CsvLineSplit~681865d141.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CsvLineSplit::Split",
+   "n": "Split",
+   "s": "CsvLineSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/CsvLineSplit_Split~187feb949e.html",
+   "d": "按逗号或指定分隔符拆分单行 CSV，支持双引号转义。"
   },
   {
    "t": "HexDumpLine",
@@ -423823,6 +425073,46 @@
    "d": "反转义 JSON 字符串内容（不包含外层引号）。"
   },
   {
+   "t": "LengthPrefixedString",
+   "n": "LengthPrefixedString",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/LengthPrefixedString~62a7982126.html",
+   "d": "16 位长度前缀字符串编解码工具。"
+  },
+  {
+   "t": "LengthPrefixedString::LengthPrefixedString",
+   "n": "LengthPrefixedString",
+   "s": "LengthPrefixedString",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/LengthPrefixedString_LengthPrefixedString~fdcac4c3d8.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LengthPrefixedString::Write",
+   "n": "Write",
+   "s": "LengthPrefixedString",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/LengthPrefixedString_Write~8e3e343438.html",
+   "d": "写出 2 字节大端长度前缀 + 字符串内容的记录。"
+  },
+  {
+   "t": "LengthPrefixedString::TryRead",
+   "n": "TryRead",
+   "s": "LengthPrefixedString",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/LengthPrefixedString_TryRead~f5f7420757.html",
+   "d": "读取一条长度前缀字符串记录。"
+  },
+  {
    "t": "WireType",
    "n": "WireType",
    "s": "",
@@ -425121,6 +426411,46 @@
    "m": "Serialization",
    "h": "Serialization/method/TlvEncode_TryRead~e6432c5b9b.html",
    "d": "从缓冲区读取一条 TLV 记录。"
+  },
+  {
+   "t": "UInt16BigEndian",
+   "n": "UInt16BigEndian",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/UInt16BigEndian~63087b8244.html",
+   "d": "16 位大端字节读写工具。"
+  },
+  {
+   "t": "UInt16BigEndian::UInt16BigEndian",
+   "n": "UInt16BigEndian",
+   "s": "UInt16BigEndian",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/UInt16BigEndian_UInt16BigEndian~f358447363.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UInt16BigEndian::Read",
+   "n": "Read",
+   "s": "UInt16BigEndian",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/UInt16BigEndian_Read~c5aee3b8f9.html",
+   "d": "从大端字节序读取 16 位无符号整数。"
+  },
+  {
+   "t": "UInt16BigEndian::Write",
+   "n": "Write",
+   "s": "UInt16BigEndian",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/UInt16BigEndian_Write~1e06a5ec1a.html",
+   "d": "把 16 位无符号整数按大端字节序写出。"
   },
   {
    "t": "Utf8CodePointWriter",
@@ -436493,6 +437823,36 @@
    "d": "将 ASCII 大写字母折叠为小写，其他字节原样保留。"
   },
   {
+   "t": "AsciiWordCount",
+   "n": "AsciiWordCount",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/AsciiWordCount~d3c70ea8aa.html",
+   "d": "ASCII 单词计数工具。"
+  },
+  {
+   "t": "AsciiWordCount::AsciiWordCount",
+   "n": "AsciiWordCount",
+   "s": "AsciiWordCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AsciiWordCount_AsciiWordCount~f94038c458.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AsciiWordCount::Count",
+   "n": "Count",
+   "s": "AsciiWordCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AsciiWordCount_Count~58e00c3d57.html",
+   "d": "统计由 ASCII 空白分隔的非空片段数量。"
+  },
+  {
    "t": "MakeDecodeTable",
    "n": "MakeDecodeTable",
    "s": "",
@@ -436903,6 +438263,66 @@
    "d": "对 ASCII 字母执行 ROT13 变换。"
   },
   {
+   "t": "CollapseWhitespace",
+   "n": "CollapseWhitespace",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/CollapseWhitespace~f4247dd7d6.html",
+   "d": "连续空白折叠工具。"
+  },
+  {
+   "t": "CollapseWhitespace::CollapseWhitespace",
+   "n": "CollapseWhitespace",
+   "s": "CollapseWhitespace",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CollapseWhitespace_CollapseWhitespace~a4d58b1c52.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CollapseWhitespace::Apply",
+   "n": "Apply",
+   "s": "CollapseWhitespace",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CollapseWhitespace_Apply~a7939398d6.html",
+   "d": "把连续 ASCII 空白折叠为单个替换字符并去除首尾空白。"
+  },
+  {
+   "t": "ContainsIgnoreCase",
+   "n": "ContainsIgnoreCase",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/ContainsIgnoreCase~a6b592b5ee.html",
+   "d": "忽略大小写子串包含工具。"
+  },
+  {
+   "t": "ContainsIgnoreCase::ContainsIgnoreCase",
+   "n": "ContainsIgnoreCase",
+   "s": "ContainsIgnoreCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ContainsIgnoreCase_ContainsIgnoreCase~8dd88f46e9.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ContainsIgnoreCase::Contains",
+   "n": "Contains",
+   "s": "ContainsIgnoreCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ContainsIgnoreCase_Contains~03c07c2c9a.html",
+   "d": "判断文本是否包含指定子串，比较时忽略 ASCII 大小写。"
+  },
+  {
    "t": "Diff",
    "n": "Diff",
    "s": "",
@@ -437241,6 +438661,36 @@
    "m": "Text",
    "h": "Text/method/DisplayWidth_Split~e440e7edf3.html",
    "d": "按显示宽度切成若干段（每段不超过指定列数）。"
+  },
+  {
+   "t": "EllipsisMiddle",
+   "n": "EllipsisMiddle",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/EllipsisMiddle~54bb378bd2.html",
+   "d": "中间省略截断工具。"
+  },
+  {
+   "t": "EllipsisMiddle::EllipsisMiddle",
+   "n": "EllipsisMiddle",
+   "s": "EllipsisMiddle",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/EllipsisMiddle_EllipsisMiddle~b7f9606f80.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "EllipsisMiddle::Fit",
+   "n": "Fit",
+   "s": "EllipsisMiddle",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/EllipsisMiddle_Fit~1d03347385.html",
+   "d": "在中间放置省略号，把文本压缩到指定最大长度。"
   },
   {
    "t": "ConversionResult",
@@ -438843,6 +440293,36 @@
    "d": "为文本中每个非空行添加固定缩进前缀。"
   },
   {
+   "t": "KebabCase",
+   "n": "KebabCase",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/KebabCase~b196a573ed.html",
+   "d": "kebab-case 命名转换工具。"
+  },
+  {
+   "t": "KebabCase::KebabCase",
+   "n": "KebabCase",
+   "s": "KebabCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/KebabCase_KebabCase~e339bab59a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "KebabCase::Apply",
+   "n": "Apply",
+   "s": "KebabCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/KebabCase_Apply~abb02e5028.html",
+   "d": "将驼峰、下划线或空格命名的文本转换为小写连字符命名。"
+  },
+  {
    "t": "BadLexicalCast",
    "n": "BadLexicalCast",
    "s": "",
@@ -439141,6 +440621,36 @@
    "m": "Text",
    "h": "Text/method/LineIndex_Column~3326cf5931.html",
    "d": "字节偏移在该行内的列号。"
+  },
+  {
+   "t": "LineReverse",
+   "n": "LineReverse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/LineReverse~a78994af3a.html",
+   "d": "行顺序反转工具。"
+  },
+  {
+   "t": "LineReverse::LineReverse",
+   "n": "LineReverse",
+   "s": "LineReverse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineReverse_LineReverse~303427aa1a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LineReverse::Apply",
+   "n": "Apply",
+   "s": "LineReverse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineReverse_Apply~744d88fca6.html",
+   "d": "反转文本中各行的顺序，保留末尾换行状态。"
   },
   {
    "t": "MarkdownRenderer",
@@ -443001,6 +444511,36 @@
    "m": "Text",
    "h": "Text/method/SubsequenceMatch_IsSubsequence~46cd2d5f68.html",
    "d": "判断模式串是否为文本串的子序列（字符顺序一致，允许跳过）。"
+  },
+  {
+   "t": "SwapCase",
+   "n": "SwapCase",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/SwapCase~1b9f446ef3.html",
+   "d": "ASCII 大小写互换工具。"
+  },
+  {
+   "t": "SwapCase::SwapCase",
+   "n": "SwapCase",
+   "s": "SwapCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SwapCase_SwapCase~b8d8dad878.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SwapCase::Apply",
+   "n": "Apply",
+   "s": "SwapCase",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SwapCase_Apply~5521f7380c.html",
+   "d": "交换 ASCII 字母的大小写，其他字节保持不变。"
   },
   {
    "t": "AffixFast",

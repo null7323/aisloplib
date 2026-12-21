@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 42 |
-| 类型 / 别名 | 138 |
-| 方法 / 函数 | 662 |
+| 头文件 | 44 |
+| 类型 / 别名 | 140 |
+| 方法 / 函数 | 667 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1186 |
-| 已文档化 | 1186 |
+| 符号总数 | 1193 |
+| 已文档化 | 1193 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/Scripting/GraphicsBinding.h`
 - `ASL/Scripting/HostBindings.h`
 - `ASL/Scripting/HotPath.h`
+- `ASL/Scripting/IntLiteralParse.h`
 - `ASL/Scripting/JavaScriptCompiler.h`
 - `ASL/Scripting/LuaCompiler.h`
 - `ASL/Scripting/NameTable.h`
@@ -38,6 +39,7 @@
 - `ASL/Scripting/Promise.h`
 - `ASL/Scripting/RegisterAllocator.h`
 - `ASL/Scripting/RegisterMachine.h`
+- `ASL/Scripting/RegisterNameFormat.h`
 - `ASL/Scripting/RegisterOptimizer.h`
 - `ASL/Scripting/SchemeInterpreter.h`
 - `ASL/Scripting/ScriptAssert.h`
@@ -3117,6 +3119,35 @@ SizeType HotBlockCount(UInt64 threshold) const noexcept
 
 - 参数 `threshold`：执行次数阈值。
 - 返回：达标块数。
+## ASL/Scripting/IntLiteralParse.h
+
+#### `IntLiteralParse`（类型）
+
+```cpp
+class IntLiteralParse final {
+```
+
+整数字面量解析工具。
+
+#### `IntLiteralParse::IntLiteralParse`（方法）
+
+```cpp
+IntLiteralParse()
+```
+
+静态类，禁止实例化。
+
+#### `IntLiteralParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Int64& value)
+```
+
+解析带可选符号与 0x/0b/0o 前缀的整数字面量。
+
+- 参数 `text`：字面量文本。
+- 参数 `value`：输出 64 位有符号整数。
+- 返回：解析成功返回 true。
 ## ASL/Scripting/JavaScriptCompiler.h
 
 #### `StaticType`（类型）
@@ -5014,6 +5045,46 @@ static bool TryParseOpcode(StringView text, RegisterOpcode& op)
 - 参数 `text`：名称（大小写不敏感）。
 - 参数 `op`：输出操作码。
 - 返回：成功返回 true。
+## ASL/Scripting/RegisterNameFormat.h
+
+#### `RegisterNameFormat`（类型）
+
+```cpp
+class RegisterNameFormat final {
+```
+
+寄存器名格式化与解析工具。
+
+#### `RegisterNameFormat::RegisterNameFormat`（方法）
+
+```cpp
+RegisterNameFormat()
+```
+
+静态类，禁止实例化。
+
+#### `RegisterNameFormat::Format`（方法）
+
+```cpp
+static SizeType Format(UInt32 index, String& output)
+```
+
+把寄存器下标格式化为 rN 形式。
+
+- 参数 `index`：寄存器下标。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `RegisterNameFormat::Parse`（方法）
+
+```cpp
+static bool Parse(StringView name, UInt32& index)
+```
+
+解析 rN 或 RN 形式的寄存器名。
+
+- 参数 `name`：寄存器名。
+- 参数 `index`：输出寄存器下标。
+- 返回：格式合法返回 true。
 ## ASL/Scripting/RegisterOptimizer.h
 
 #### `RegisterOptimizer`（类型）
