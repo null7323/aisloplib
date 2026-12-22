@@ -4,6 +4,22 @@
 
 ## 2026-12-23
 
+### 第 1532-1551 批：十批检索/索引结构 + 十批音频与结构化文本
+
+在上一轮基础上继续加密两类能力：检索类补齐插值/指数/斐波那契/跳跃/哨兵等不同访问模式，
+并补上并查集、树状数组、线段树与单调队列这四个常用索引结构（全部使用调用方缓冲，零分配）；
+格式侧补 WavPack / Monkey's Audio / S3M / XM 的容器头与 ID3v1 尾标签，
+以及 JSON-LD、微数据、SRT 时间轴、YAML、TOML 的只读扫描。
+
+- `Algorithms`（10）：`TernarySearchLite`（三分收缩，谷/峰两种极值）、`InterpolationSearchLite`（按值比例定位）、
+  `ExponentialSearchFast`（倍增框定 + 二分，含下界）、`FibonacciSearchLite`（加减法划分）、
+  `JumpSearchLite`（√n 跳跃）、`SentinelLinearSearch`（哨兵槽免边界判断）、
+  `UnionFindFast`（路径减半 + 按秩合并）、`FenwickTreeLite`（点更新 / 前缀和 / 前缀下界）、
+  `SegmentTreeLite`（迭代式区间最小值）、`MinQueueFast`（单调队列滑窗最小/最大）。
+- `Formats`（10）：`WavPackHeader`、`MonkeyAudioHeader`、`S3mModule`、`XmModule`、`Id3v1Tag`、
+  `JsonLdItem`（@graph / 数组 / 单对象三种入口）、`MicrodataItem`（itemscope/itemprop 抽取）、
+  `SrtTimes`（cue 分块 + 毫秒时间戳换算）、`YamlDump`（缩进键值与列表项）、`TomlTable`（表头与键值，引号内 # 不截断）。
+
 ### 第 1432-1531 批：五十批性能内核 + 五十批格式解析
 
 性能批次继续把热点循环拆成可预测的常数因子改进，全部零分配、缓冲由调用方提供；

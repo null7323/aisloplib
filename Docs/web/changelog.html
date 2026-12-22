@@ -97,6 +97,12 @@
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
 <h2 id="2026-12-23">2026-12-23</h2>
+<h3 id="第-1532-1551-批十批检索-索引结构--十批音频与结构化文本">第 1532-1551 批：十批检索/索引结构 + 十批音频与结构化文本</h3>
+<p>在上一轮基础上继续加密两类能力：检索类补齐插值/指数/斐波那契/跳跃/哨兵等不同访问模式， 并补上并查集、树状数组、线段树与单调队列这四个常用索引结构（全部使用调用方缓冲，零分配）； 格式侧补 WavPack / Monkey's Audio / S3M / XM 的容器头与 ID3v1 尾标签， 以及 JSON-LD、微数据、SRT 时间轴、YAML、TOML 的只读扫描。</p>
+<ul><li><code>Algorithms</code>（10）：<code>TernarySearchLite</code>（三分收缩，谷/峰两种极值）、<code>InterpolationSearchLite</code>（按值比例定位）、</li></ul>
+<p><code>ExponentialSearchFast</code>（倍增框定 + 二分，含下界）、<code>FibonacciSearchLite</code>（加减法划分）、 <code>JumpSearchLite</code>（√n 跳跃）、<code>SentinelLinearSearch</code>（哨兵槽免边界判断）、 <code>UnionFindFast</code>（路径减半 + 按秩合并）、<code>FenwickTreeLite</code>（点更新 / 前缀和 / 前缀下界）、 <code>SegmentTreeLite</code>（迭代式区间最小值）、<code>MinQueueFast</code>（单调队列滑窗最小/最大）。</p>
+<ul><li><code>Formats</code>（10）：<code>WavPackHeader</code>、<code>MonkeyAudioHeader</code>、<code>S3mModule</code>、<code>XmModule</code>、<code>Id3v1Tag</code>、</li></ul>
+<p><code>JsonLdItem</code>（@graph / 数组 / 单对象三种入口）、<code>MicrodataItem</code>（itemscope/itemprop 抽取）、 <code>SrtTimes</code>（cue 分块 + 毫秒时间戳换算）、<code>YamlDump</code>（缩进键值与列表项）、<code>TomlTable</code>（表头与键值，引号内 # 不截断）。</p>
 <h3 id="第-1432-1531-批五十批性能内核--五十批格式解析">第 1432-1531 批：五十批性能内核 + 五十批格式解析</h3>
 <p>性能批次继续把热点循环拆成可预测的常数因子改进，全部零分配、缓冲由调用方提供； 格式批次补齐文本协议、媒体容器与可执行文件头的只读解析，统一返回布尔结果并可选错误说明。</p>
 <ul><li><code>Algorithms</code>（41）：<code>SumUInt64Fast</code>（四路展开求和）、<code>MinMaxPairScan</code>（1.5n 次比较的极值）、</li></ul>

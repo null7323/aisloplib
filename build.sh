@@ -2529,6 +2529,46 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/GifHeader.h"
         # 第 1531 批（properties属性文件）
         "ASL/Formats/PropertiesFile.h"
+        # 第 1532 批（单峰序列三分搜索）
+        "ASL/Algorithms/TernarySearchLite.h"
+        # 第 1533 批（插值查找）
+        "ASL/Algorithms/InterpolationSearchLite.h"
+        # 第 1534 批（指数查找）
+        "ASL/Algorithms/ExponentialSearchFast.h"
+        # 第 1535 批（斐波那契查找）
+        "ASL/Algorithms/FibonacciSearchLite.h"
+        # 第 1536 批（跳跃查找）
+        "ASL/Algorithms/JumpSearchLite.h"
+        # 第 1537 批（哨兵线性查找）
+        "ASL/Algorithms/SentinelLinearSearch.h"
+        # 第 1538 批（并查集）
+        "ASL/Algorithms/UnionFindFast.h"
+        # 第 1539 批（树状数组）
+        "ASL/Algorithms/FenwickTreeLite.h"
+        # 第 1540 批（区间最小值线段树）
+        "ASL/Algorithms/SegmentTreeLite.h"
+        # 第 1541 批（单调队列滑动最值）
+        "ASL/Algorithms/MinQueueFast.h"
+        # 第 1542 批（WavPack块头）
+        "ASL/Formats/WavPackHeader.h"
+        # 第 1543 批（Monkey音频头）
+        "ASL/Formats/MonkeyAudioHeader.h"
+        # 第 1544 批（S3M模块头）
+        "ASL/Formats/S3mModule.h"
+        # 第 1545 批（XM模块头）
+        "ASL/Formats/XmModule.h"
+        # 第 1546 批（JSON-LD条目）
+        "ASL/Formats/JsonLdItem.h"
+        # 第 1547 批（微数据条目）
+        "ASL/Formats/MicrodataItem.h"
+        # 第 1548 批（SubRip时间轴）
+        "ASL/Formats/SrtTimes.h"
+        # 第 1549 批（YAML扁平扫描）
+        "ASL/Formats/YamlDump.h"
+        # 第 1550 批（TOML表与键值）
+        "ASL/Formats/TomlTable.h"
+        # 第 1551 批（ID3v1尾部标签）
+        "ASL/Formats/Id3v1Tag.h"
         # 第 1282 批（GenBank 平文件）
         "ASL/Formats/GenBankFlat.h"
         # 第 1283 批（UniProt 平文件）
