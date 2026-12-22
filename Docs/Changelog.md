@@ -4,6 +4,40 @@
 
 ## 2026-12-23
 
+### 第 1652-1751 批：五十批性能内核 + 五十批编码、图形与协议解析
+
+性能侧这一轮聚焦"位与字节原语 → 校验和 → 像素与色彩 → 采样与窗函数 → 声道与动态处理"，
+把图像、音频两条数据通路的常用算子补成可直接调用的零分配函数；格式侧转向
+金融与地理编码（ISIN/CUSIP/SEDOL/LEI/MIC/FIGI/BIC、ICD-10/LOINC、geohash/Plus Code/WKT/Shapefile）、
+字体与归档、网络协议（BGP/OSPF/VRRP/ICMPv6/PTP）、数据库与消息中间件（MySQL/PostgreSQL/memcached/
+MQTT/AMQP/STOMP/QUIC）、科研数据（FITS/NetCDF/HDF5/PDB/mmCIF/GFF3/SAM/Newick）与 Web 元数据。
+
+- `Algorithms`（50）：位与字节原语 `HammingDistanceFast`、`ReverseBitsFast`、`SwapEndianBlocks`、
+  `BitSpreadFast`、`BitGatherFast`、`SwapNibblesFast`、`BitPlaneExtract`、`BitPlaneInsert`；
+  整数取整 `NextPowerOfTwoFast`、`AlignUpFast`、`AlignDownFast`、`ModPow2Fast`；
+  定点与编码 `MulShiftFast`、`FixedPointMulFast`、`BcdEncodeFast`、`BcdDecodeFast`；
+  校验和 `Fletcher16Fast`、`Fletcher32Fast`、`Adler32CombineFast`、`XorChecksumFast`；
+  像素与色彩 `Rgb565ToRgb888`、`Rgb888ToRgb565`、`RgbaPremultiplyFast`、`AlphaBlendFast`、
+  `YuvToRgbFast`、`RgbToYuvFast`、`LumaFast`、`ContrastStretch`、`ThresholdFast`、`HistogramCdfFast`；
+  图像算子 `BoxBlurRowFast`、`SobelMagnitudeFast`、`BilinearSampleFast`、`NearestSampleFast`、
+  `WrapIndexFast`、`ClampIndexFast`、`ReflectIndexFast`；音频分析 `WindowHammingFast`、`WindowHannFast`、
+  `GoertzelFast`、`DftMagFast`；重采样与声道 `ResampleLinearFast`、`DownsampleAverageFast`、
+  `UpsampleLinearFast`、`MixdownMonoFast`、`InterleaveChannelsFast`、`DeinterleaveChannelsFast`；
+  动态处理 `SoftClipFast`、`DitherFast`、`DbToLinearFast`。
+- `Formats`（50）：金融与编码 `SwiftMt103`、`Iso20022Header`、`IsinCode`、`CusipCode`、`SedolCode`、
+  `LeiCode`、`MicCode`、`FigiCode`、`BicCode`、`Icd10Code`、`LoincCode`；地理 `GeohashCode`、
+  `OpenLocationCode`、`WktGeometry`、`ShapefileHeader`、`GeoTiffTag`、`EsriPrjText`；
+  字体与归档 `Woff2Header`、`OpenTypeTable`、`ArjHeader`；网络协议 `BgpAttributePath`、`OspfHeader`、
+  `VrrpHeader`、`Icmpv6Header`、`PtpTimestamp`、`RadiusAttributeValue`；数据库与中间件 `MysqlPacket`、
+  `PostgresStartup`、`MemcachedFrame`、`OciManifest`、`DockerManifestList`、`MqttTopicMatch`、
+  `AmqpProtocolHeader`、`StompFrame`、`QuicVarintCodec`；科研数据 `FitsCardImage`、`NetcdfHeader`、
+  `Hdf5Signature`、`PdbHeader`、`CifHeader`、`Gff3Record`、`SamHeader`、`NewickTree`；
+  Web 元数据 `NcxToc`、`IiifManifest`、`HtmlMetaTags`、`SitemapUrlSet`、`JsonFeedDoc`、`SvgViewBox`、
+  `CpeMatch`。
+
+验证：定向套件 2119 项检查全通过；全量 88091 项检查、6 项环境基线失败（IO 临时目录）；
+XmlDoc 65046 块 0 非法；ApiDoc 52676 个公开符号 100% 文档化；站点重建完成。
+
 ### 第 1552-1651 批：五十批性能内核 + 五十批格式与标识符解析
 
 本轮先把性能侧补齐到"位运算 → 随机数/哈希 → 音频度量 → 矩阵/几何 → 文本"五条链路，
