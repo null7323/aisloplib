@@ -54,7 +54,7 @@ namespace ASL::Algorithms
         [[nodiscard]] static bool IsSquare(UInt64 value) noexcept
         {
             UInt64 remainder = 0;
-            RootRemainder(value, remainder);
+            (void)RootRemainder(value, remainder);
             return remainder == 0;
         }
         /// <summary>向上取整的平方根。</summary>
