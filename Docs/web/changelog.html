@@ -123,7 +123,7 @@
 <p><code>RarHeader</code>、<code>CabHeader</code>、<code>TarPax</code>、<code>Zip64</code>。</p>
 <ul><li>文件系统与文档：<code>Iso9660</code>、<code>SquashFsSuper</code>、<code>Ext4Superblock</code>、<code>NtfsBootSector</code>、</li></ul>
 <p><code>FatBootSector</code>、<code>GptHeader</code>、<code>MbrPartition</code>、<code>PdfXref</code>、<code>WasmModuleHeader</code>、 <code>JsonWebKey</code>、<code>JsoncStrip</code>。</p>
-<p>新增文件全部接入 <code>ASL/ASL.h</code>、<code>build.sh</code> 的 MODULE_HEADERS 清单与测试套件； 同时修掉 <code>Collections/Collections.h</code> 与 <code>Compression/Compression.h</code> 中的自包含 <code>#include</code>（以主文件方式做语法检查时会重复定义）。</p>
+<p>新增文件全部接入 <code>ASL/ASL.h</code>、<code>build.sh</code> 的 MODULE_HEADERS 清单与测试套件； 同时把 <code>Collections/Collections.h</code>、<code>Algorithms/Algorithms.h</code> 中未加编译器分支的 <code>__builtin_*</code> 改为 <code>BitOperations</code> 可移植调用（MSVC <code>/W4</code> 构建恢复），并修掉 <code>Collections/Collections.h</code> 与 <code>Compression/Compression.h</code> 中的自包含 <code>#include</code>（以主文件方式做语法检查时会重复定义）。</p>
 <h2 id="2026-12-22">2026-12-22</h2>
 <h3 id="第-1188-1231-批既有模块性能优化与-bug-修复--三十批扩充">第 1188-1231 批：既有模块性能优化与 Bug 修复 + 三十批扩充</h3>
 <p>既有模块性能优化与 Bug 修复（第 1188-1201 批）：</p>

@@ -1482,7 +1482,7 @@ namespace ASL::Algorithms
             SizeType total = 0;
             for (SizeType w = 0; w < words; ++w)
             {
-                total += static_cast<SizeType>(__builtin_popcountll(state[w]));
+                total += static_cast<SizeType>(BitOperations::PopCount(state[w]));
             }
             return total;
         }

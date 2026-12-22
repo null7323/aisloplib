@@ -50,7 +50,7 @@
   `JsonWebKey`、`JsoncStrip`。
 
 新增文件全部接入 `ASL/ASL.h`、`build.sh` 的 MODULE_HEADERS 清单与测试套件；
-同时修掉 `Collections/Collections.h` 与 `Compression/Compression.h` 中的自包含
+同时把 `Collections/Collections.h`、`Algorithms/Algorithms.h` 中未加编译器分支的 `__builtin_*` 改为 `BitOperations` 可移植调用（MSVC `/W4` 构建恢复），并修掉 `Collections/Collections.h` 与 `Compression/Compression.h` 中的自包含
 `#include`（以主文件方式做语法检查时会重复定义）。
 
 ## 2026-12-22

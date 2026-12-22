@@ -512,7 +512,7 @@ namespace ASL::Collections
         static int PopCount(UInt64 value) noexcept
         {
 #if defined(__GNUC__) || defined(__clang__)
-            return __builtin_popcountll(value);
+            return BitOperations::PopCount(value);
 #else
             value = value - ((value >> 1) & 0x5555555555555555ull);
             value = (value & 0x3333333333333333ull) + ((value >> 2) & 0x3333333333333333ull);
@@ -524,7 +524,7 @@ namespace ASL::Collections
         static int CountTrailingZeros(UInt64 value) noexcept
         {
 #if defined(__GNUC__) || defined(__clang__)
-            return __builtin_ctzll(value);
+            return BitOperations::CountTrailingZeros(value);
 #else
             int index = 0;
             while ((value & 1ull) == 0) { value >>= 1; ++index; }
@@ -707,7 +707,7 @@ namespace ASL::Collections
                 word &= mask;
                 if (word != 0)
                 {
-                    return wordIndex * 64 + static_cast<SizeType>(__builtin_ctzll(word));
+                    return wordIndex * 64 + static_cast<SizeType>(BitOperations::CountTrailingZeros(word));
                 }
                 ++wordIndex;
                 if (wordIndex >= wordsCount) { return InvalidIndex; }
@@ -735,7 +735,7 @@ namespace ASL::Collections
                 word &= mask;
                 if (word != 0)
                 {
-                    return wordIndex * 64 + static_cast<SizeType>(__builtin_ctzll(word));
+                    return wordIndex * 64 + static_cast<SizeType>(BitOperations::CountTrailingZeros(word));
                 }
                 ++wordIndex;
                 if (wordIndex >= wordsCount) { return InvalidIndex; }
@@ -761,7 +761,7 @@ namespace ASL::Collections
             {
                 if (word != 0)
                 {
-                    return wordIndex * 64 + static_cast<SizeType>(63 - __builtin_clzll(word));
+                    return wordIndex * 64 + static_cast<SizeType>(63 - BitOperations::CountLeadingZeros(word));
                 }
                 if (wordIndex == 0) { return InvalidIndex; }
                 --wordIndex;
@@ -795,7 +795,7 @@ namespace ASL::Collections
                 const SizeType to = (bitEnd - base < 64) ? bitEnd - base : 64;
                 UInt64 mask = ~0ull << from;
                 if (to < 64) { mask &= (1ull << to) - 1ull; }
-                count += static_cast<SizeType>(__builtin_popcountll(words[w] & mask));
+                count += static_cast<SizeType>(BitOperations::PopCount(words[w] & mask));
             }
             return count;
         }
@@ -820,7 +820,7 @@ namespace ASL::Collections
                 if (remaining < 64) { word &= (1ull << remaining) - 1ull; }
                 while (word != 0)
                 {
-                    const SizeType bit = static_cast<SizeType>(__builtin_ctzll(word));
+                    const SizeType bit = static_cast<SizeType>(BitOperations::CountTrailingZeros(word));
                     output.PushBack(w * 64 + bit);
                     ++found;
                     if (limit != 0 && found >= limit) { return found; }
