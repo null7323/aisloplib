@@ -2,6 +2,57 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-23
+
+### 第 1232-1281 批：五十批性能优化（查表内核 / 位运算 / 批量路径）
+本轮集中做性能：每个模块只做一件事，但都给出可预测的常数因子改进。
+
+- `Algorithms`：`IsqrtLite`（逐位开方，无浮点）、`PopCountTable`（256 项查表）、
+  `ClzCtzFast`（半字二分计数）、`Log2FloorFast`（无除法 floor/ceil(log2)）、
+  `DivModBatch`（固定除数批量商余 + 对齐）、`ModeCountFast`（计数数组众数）、
+  `MatrixTransposeBlocked`（16x16 分块转置）、`FibonacciFast`（快速倍增，含模乘倍增）、
+  `ModInverseFast`（迭代扩展欧几里得）、`SieveWheelFast`（6k±1 轮式筛）、
+  `PrefixProductMod`（模前缀积与 O(1) 区间积）、`RotateArrayFast`（三次反转旋转）。
+- `Text`：`AsciiLowerTable`（256 项小写表）、`WhitespaceMaskScan`（4x64 位空白掩码）、
+  `HexEncodeTable`（半字节直映射）、`DecimalPairTable`（两位一组整数格式化）、
+  `SpaceCollapseScan`（就地空白折叠）、`DelimiterScan`（零拷贝切分偏移）、
+  `NewlineCountScan`（单遍行数与 CR/LF/CRLF 统计）。
+- `Buffers`：`CopySmallFast`（1/2/4/8 字节定长复制分派）、`FillPatternFast`（周期模式填充）、
+  `CompareBytesFast`（字宽公共前缀 + 首差异定位）、`ZeroRegionsFast`（多区间清零与合并）。
+- `Collections`：`BitCountWordsFast`（SWAR 位计数与前缀和）、`NextSetBitFast`（字跳过置位查找）、
+  `SiftHoleFast`（堆挖洞式调整）、`BinarySearchBounds`（下界/上界二分）、
+  `InsertionSortLite`（二分定位插入排序）、`SmallMapLinear`（无分配线性探测映射）。
+- `Cryptography`：`XorBytesFast`（8 字节字异或与掩码循环）、`Crc32Combine`（GF(2) 矩阵幂拼接）、
+  `CtCompareBytes`（常量时间比较与掩码选择）。
+- `Net`：`HeaderNameLookup`（长度分派的常见头名识别）、`HttpMethodClassify`（方法安全/幂等/有体分类）、
+  `UrlSchemeScan`（方案/主机/路径/查询单遍定位）。
+- `Serialization`：`Utf8SequenceLength`（首字节长度判定与序列校验）、
+  `VarintSizeTable`（LEB128 长度上界与批量编解码）。
+- `IO`：`PathSegmentScan`（段偏移 + `..` 折叠 + 深度）、`ExtensionLookup`（扩展名分类）。
+- `Mathematics`：`KahanSum`（Neumaier 补偿求和）、`DotProductFast`（4 路展开点积与余弦）、
+  `MatVecRowFast`（行主序矩阵乘向量）、`SqrtApproxFast`（魔数初值 + 牛顿）、
+  `SinCosTableLookup`（256 项表 + 线性插值）、`ExpApproxFast`（拆分整数部分 + 泰勒）。
+- `Diagnostics`：`HistogramBucketIndex`（2 的幂分桶与分位定位）、`EwmaFast`（无状态 EWMA）。
+- `Runtime`：`ClockTickConvert`（整数 muldiv 防溢出换算）、`ByteOrderDetect`（运行期字节序探测与转换）。
+- `Compression`：`VarintBulkEncode`（容量预检的整批 varint 编解码）。
+
+### 第 1282-1331 批：五十批格式 / 协议 / 工程文件扩充
+- 生物与订阅：`GenBankFlat`、`SwissProtFlat`、`AtomFeed`、`Rss20Feed`、`EpubOpf`。
+- 图形与制造：`SvgPathData`、`DxfLite`、`Gcode`、`ProtoTextFormat`。
+- 包与工程：`RpmHeader`、`LnkShortcut`、`DicomTag`、`ManifestJar`、`CmakeLists`、
+  `PkgConfigFile`、`HclLite`、`DockerfileInstr`、`GitAttributes`、`KnownHosts`、
+  `NpmPackageJson`、`MavenPom`、`SlnProject`、`VcxprojFile`。
+- 音视频：`OggOpus`、`Mp4BoxTree`、`AdtsAac`、`WebpImage`、`JxlCodestream`、`AvifContainer`。
+- 压缩与归档：`ZstdFrame`、`XzStream`、`Bzip2Header`、`LzmaAlone`、`SevenZipHeader`、
+  `RarHeader`、`CabHeader`、`TarPax`、`Zip64`。
+- 文件系统与文档：`Iso9660`、`SquashFsSuper`、`Ext4Superblock`、`NtfsBootSector`、
+  `FatBootSector`、`GptHeader`、`MbrPartition`、`PdfXref`、`WasmModuleHeader`、
+  `JsonWebKey`、`JsoncStrip`。
+
+新增文件全部接入 `ASL/ASL.h`、`build.sh` 的 MODULE_HEADERS 清单与测试套件；
+同时修掉 `Collections/Collections.h` 与 `Compression/Compression.h` 中的自包含
+`#include`（以主文件方式做语法检查时会重复定义）。
+
 ## 2026-12-22
 
 ### 第 1188-1231 批：既有模块性能优化与 Bug 修复 + 三十批扩充

@@ -715,7 +715,6 @@ namespace ASL::Compression
 #include "../Core/Types.h"
 #include "../Collections/List.h"
 #include "../String.h"
-#include "Compression.h"
 
 namespace ASL::Compression
 {

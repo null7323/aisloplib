@@ -1687,7 +1687,6 @@ namespace ASL::Collections
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "Collections.h"
 #include "../Collections/List.h"
 
 namespace ASL::Collections

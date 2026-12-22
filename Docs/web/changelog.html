@@ -96,6 +96,34 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2026-12-23">2026-12-23</h2>
+<h3 id="第-1232-1281-批五十批性能优化查表内核---位运算---批量路径">第 1232-1281 批：五十批性能优化（查表内核 / 位运算 / 批量路径）</h3>
+<p>本轮集中做性能：每个模块只做一件事，但都给出可预测的常数因子改进。</p>
+<ul><li><code>Algorithms</code>：<code>IsqrtLite</code>（逐位开方，无浮点）、<code>PopCountTable</code>（256 项查表）、</li></ul>
+<p><code>ClzCtzFast</code>（半字二分计数）、<code>Log2FloorFast</code>（无除法 floor/ceil(log2)）、 <code>DivModBatch</code>（固定除数批量商余 + 对齐）、<code>ModeCountFast</code>（计数数组众数）、 <code>MatrixTransposeBlocked</code>（16x16 分块转置）、<code>FibonacciFast</code>（快速倍增，含模乘倍增）、 <code>ModInverseFast</code>（迭代扩展欧几里得）、<code>SieveWheelFast</code>（6k±1 轮式筛）、 <code>PrefixProductMod</code>（模前缀积与 O(1) 区间积）、<code>RotateArrayFast</code>（三次反转旋转）。</p>
+<ul><li><code>Text</code>：<code>AsciiLowerTable</code>（256 项小写表）、<code>WhitespaceMaskScan</code>（4x64 位空白掩码）、</li></ul>
+<p><code>HexEncodeTable</code>（半字节直映射）、<code>DecimalPairTable</code>（两位一组整数格式化）、 <code>SpaceCollapseScan</code>（就地空白折叠）、<code>DelimiterScan</code>（零拷贝切分偏移）、 <code>NewlineCountScan</code>（单遍行数与 CR/LF/CRLF 统计）。</p>
+<ul><li><code>Buffers</code>：<code>CopySmallFast</code>（1/2/4/8 字节定长复制分派）、<code>FillPatternFast</code>（周期模式填充）、</li></ul>
+<p><code>CompareBytesFast</code>（字宽公共前缀 + 首差异定位）、<code>ZeroRegionsFast</code>（多区间清零与合并）。</p>
+<ul><li><code>Collections</code>：<code>BitCountWordsFast</code>（SWAR 位计数与前缀和）、<code>NextSetBitFast</code>（字跳过置位查找）、</li></ul>
+<p><code>SiftHoleFast</code>（堆挖洞式调整）、<code>BinarySearchBounds</code>（下界/上界二分）、 <code>InsertionSortLite</code>（二分定位插入排序）、<code>SmallMapLinear</code>（无分配线性探测映射）。</p>
+<ul><li><code>Cryptography</code>：<code>XorBytesFast</code>（8 字节字异或与掩码循环）、<code>Crc32Combine</code>（GF(2) 矩阵幂拼接）、</li></ul>
+<p><code>CtCompareBytes</code>（常量时间比较与掩码选择）。</p>
+<ul><li><code>Net</code>：<code>HeaderNameLookup</code>（长度分派的常见头名识别）、<code>HttpMethodClassify</code>（方法安全/幂等/有体分类）、</li></ul>
+<p><code>UrlSchemeScan</code>（方案/主机/路径/查询单遍定位）。</p>
+<ul><li><code>Serialization</code>：<code>Utf8SequenceLength</code>（首字节长度判定与序列校验）、</li></ul>
+<p><code>VarintSizeTable</code>（LEB128 长度上界与批量编解码）。</p>
+<ul><li><code>IO</code>：<code>PathSegmentScan</code>（段偏移 + <code>..</code> 折叠 + 深度）、<code>ExtensionLookup</code>（扩展名分类）。</li><li><code>Mathematics</code>：<code>KahanSum</code>（Neumaier 补偿求和）、<code>DotProductFast</code>（4 路展开点积与余弦）、</li></ul>
+<p><code>MatVecRowFast</code>（行主序矩阵乘向量）、<code>SqrtApproxFast</code>（魔数初值 + 牛顿）、 <code>SinCosTableLookup</code>（256 项表 + 线性插值）、<code>ExpApproxFast</code>（拆分整数部分 + 泰勒）。</p>
+<ul><li><code>Diagnostics</code>：<code>HistogramBucketIndex</code>（2 的幂分桶与分位定位）、<code>EwmaFast</code>（无状态 EWMA）。</li><li><code>Runtime</code>：<code>ClockTickConvert</code>（整数 muldiv 防溢出换算）、<code>ByteOrderDetect</code>（运行期字节序探测与转换）。</li><li><code>Compression</code>：<code>VarintBulkEncode</code>（容量预检的整批 varint 编解码）。</li></ul>
+<h3 id="第-1282-1331-批五十批格式---协议---工程文件扩充">第 1282-1331 批：五十批格式 / 协议 / 工程文件扩充</h3>
+<ul><li>生物与订阅：<code>GenBankFlat</code>、<code>SwissProtFlat</code>、<code>AtomFeed</code>、<code>Rss20Feed</code>、<code>EpubOpf</code>。</li><li>图形与制造：<code>SvgPathData</code>、<code>DxfLite</code>、<code>Gcode</code>、<code>ProtoTextFormat</code>。</li><li>包与工程：<code>RpmHeader</code>、<code>LnkShortcut</code>、<code>DicomTag</code>、<code>ManifestJar</code>、<code>CmakeLists</code>、</li></ul>
+<p><code>PkgConfigFile</code>、<code>HclLite</code>、<code>DockerfileInstr</code>、<code>GitAttributes</code>、<code>KnownHosts</code>、 <code>NpmPackageJson</code>、<code>MavenPom</code>、<code>SlnProject</code>、<code>VcxprojFile</code>。</p>
+<ul><li>音视频：<code>OggOpus</code>、<code>Mp4BoxTree</code>、<code>AdtsAac</code>、<code>WebpImage</code>、<code>JxlCodestream</code>、<code>AvifContainer</code>。</li><li>压缩与归档：<code>ZstdFrame</code>、<code>XzStream</code>、<code>Bzip2Header</code>、<code>LzmaAlone</code>、<code>SevenZipHeader</code>、</li></ul>
+<p><code>RarHeader</code>、<code>CabHeader</code>、<code>TarPax</code>、<code>Zip64</code>。</p>
+<ul><li>文件系统与文档：<code>Iso9660</code>、<code>SquashFsSuper</code>、<code>Ext4Superblock</code>、<code>NtfsBootSector</code>、</li></ul>
+<p><code>FatBootSector</code>、<code>GptHeader</code>、<code>MbrPartition</code>、<code>PdfXref</code>、<code>WasmModuleHeader</code>、 <code>JsonWebKey</code>、<code>JsoncStrip</code>。</p>
+<p>新增文件全部接入 <code>ASL/ASL.h</code>、<code>build.sh</code> 的 MODULE_HEADERS 清单与测试套件； 同时修掉 <code>Collections/Collections.h</code> 与 <code>Compression/Compression.h</code> 中的自包含 <code>#include</code>（以主文件方式做语法检查时会重复定义）。</p>
 <h2 id="2026-12-22">2026-12-22</h2>
 <h3 id="第-1188-1231-批既有模块性能优化与-bug-修复--三十批扩充">第 1188-1231 批：既有模块性能优化与 Bug 修复 + 三十批扩充</h3>
 <p>既有模块性能优化与 Bug 修复（第 1188-1201 批）：</p>

@@ -2029,6 +2029,206 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/CsvRecordCount.h"
         # 第 1231 批（SemVer 版本号递增）
         "ASL/Formats/SemverBump.h"
+        # 第 1232 批（整数平方根）
+        "ASL/Algorithms/IsqrtLite.h"
+        # 第 1233 批（查表法位计数）
+        "ASL/Algorithms/PopCountTable.h"
+        # 第 1234 批（前导零与尾随零计数）
+        "ASL/Algorithms/ClzCtzFast.h"
+        # 第 1235 批（整数二进制对数）
+        "ASL/Algorithms/Log2FloorFast.h"
+        # 第 1236 批（批量整除取余）
+        "ASL/Algorithms/DivModBatch.h"
+        # 第 1237 批（小范围整数众数统计）
+        "ASL/Algorithms/ModeCountFast.h"
+        # 第 1238 批（分块矩阵转置）
+        "ASL/Algorithms/MatrixTransposeBlocked.h"
+        # 第 1239 批（快速倍增斐波那契）
+        "ASL/Algorithms/FibonacciFast.h"
+        # 第 1240 批（迭代扩展欧几里得求模逆）
+        "ASL/Algorithms/ModInverseFast.h"
+        # 第 1241 批（6k±1 轮式素数筛）
+        "ASL/Algorithms/SieveWheelFast.h"
+        # 第 1242 批（查表法 ASCII 小写转换）
+        "ASL/Text/AsciiLowerTable.h"
+        # 第 1243 批（空白掩码扫描）
+        "ASL/Text/WhitespaceMaskScan.h"
+        # 第 1244 批（查表法十六进制编码）
+        "ASL/Text/HexEncodeTable.h"
+        # 第 1245 批（两位十进制查表格式化）
+        "ASL/Text/DecimalPairTable.h"
+        # 第 1246 批（就地折叠连续空白）
+        "ASL/Text/SpaceCollapseScan.h"
+        # 第 1247 批（零拷贝分隔符切分）
+        "ASL/Text/DelimiterScan.h"
+        # 第 1248 批（换行风格与行数统计）
+        "ASL/Text/NewlineCountScan.h"
+        # 第 1249 批（小尺寸复制分派）
+        "ASL/Buffers/CopySmallFast.h"
+        # 第 1250 批（周期模式填充）
+        "ASL/Buffers/FillPatternFast.h"
+        # 第 1251 批（字节比较）
+        "ASL/Buffers/CompareBytesFast.h"
+        # 第 1252 批（多区间批量清零）
+        "ASL/Buffers/ZeroRegionsFast.h"
+        # 第 1253 批（字级批量位计数）
+        "ASL/Collections/BitCountWordsFast.h"
+        # 第 1254 批（字跳过式置位查找）
+        "ASL/Collections/NextSetBitFast.h"
+        # 第 1255 批（堆的挖洞式调整）
+        "ASL/Collections/SiftHoleFast.h"
+        # 第 1256 批（二分查找边界）
+        "ASL/Collections/BinarySearchBounds.h"
+        # 第 1257 批（二分定位插入排序）
+        "ASL/Collections/InsertionSortLite.h"
+        # 第 1258 批（小容量线性探测映射）
+        "ASL/Collections/SmallMapLinear.h"
+        # 第 1259 批（字宽 XOR 缓冲）
+        "ASL/Cryptography/XorBytesFast.h"
+        # 第 1260 批（CRC-32 拼接）
+        "ASL/Cryptography/Crc32Combine.h"
+        # 第 1261 批（常量时间比较）
+        "ASL/Cryptography/CtCompareBytes.h"
+        # 第 1262 批（常见 HTTP 头名识别）
+        "ASL/Net/HeaderNameLookup.h"
+        # 第 1263 批（HTTP 方法分类）
+        "ASL/Net/HttpMethodClassify.h"
+        # 第 1264 批（URL 方案与主机扫描）
+        "ASL/Net/UrlSchemeScan.h"
+        # 第 1265 批（UTF-8 序列长度判定）
+        "ASL/Serialization/Utf8SequenceLength.h"
+        # 第 1266 批（varint 编码长度查表）
+        "ASL/Serialization/VarintSizeTable.h"
+        # 第 1267 批（路径段扫描）
+        "ASL/IO/PathSegmentScan.h"
+        # 第 1268 批（扩展名分类）
+        "ASL/IO/ExtensionLookup.h"
+        # 第 1269 批（补偿求和）
+        "ASL/Mathematics/KahanSum.h"
+        # 第 1270 批（4 路展开点积）
+        "ASL/Mathematics/DotProductFast.h"
+        # 第 1271 批（行主序矩阵乘向量）
+        "ASL/Mathematics/MatVecRowFast.h"
+        # 第 1272 批（快速平方根）
+        "ASL/Mathematics/SqrtApproxFast.h"
+        # 第 1273 批（正弦/余弦查表）
+        "ASL/Mathematics/SinCosTableLookup.h"
+        # 第 1274 批（指数近似）
+        "ASL/Mathematics/ExpApproxFast.h"
+        # 第 1275 批（直方图分桶）
+        "ASL/Diagnostics/HistogramBucketIndex.h"
+        # 第 1276 批（指数加权移动平均）
+        "ASL/Diagnostics/EwmaFast.h"
+        # 第 1277 批（时钟节拍换算）
+        "ASL/Runtime/ClockTickConvert.h"
+        # 第 1278 批（字节序探测）
+        "ASL/Runtime/ByteOrderDetect.h"
+        # 第 1279 批（批量 varint 编解码）
+        "ASL/Compression/VarintBulkEncode.h"
+        # 第 1280 批（模前缀积）
+        "ASL/Algorithms/PrefixProductMod.h"
+        # 第 1281 批（数组旋转）
+        "ASL/Algorithms/RotateArrayFast.h"
+        # 第 1282 批（GenBank 平文件）
+        "ASL/Formats/GenBankFlat.h"
+        # 第 1283 批（UniProt 平文件）
+        "ASL/Formats/SwissProtFlat.h"
+        # 第 1284 批（Atom 1.0 订阅源）
+        "ASL/Formats/AtomFeed.h"
+        # 第 1285 批（RSS 2.0 订阅源）
+        "ASL/Formats/Rss20Feed.h"
+        # 第 1286 批（EPUB 包文档）
+        "ASL/Formats/EpubOpf.h"
+        # 第 1287 批（SVG path 解析）
+        "ASL/Formats/SvgPathData.h"
+        # 第 1288 批（DXF ASCII 实体）
+        "ASL/Formats/DxfLite.h"
+        # 第 1289 批（G-code 行解析）
+        "ASL/Formats/Gcode.h"
+        # 第 1290 批（protobuf 文本格式）
+        "ASL/Formats/ProtoTextFormat.h"
+        # 第 1291 批（RPM 头部）
+        "ASL/Formats/RpmHeader.h"
+        # 第 1292 批（Windows 快捷方式）
+        "ASL/Formats/LnkShortcut.h"
+        # 第 1293 批（AMQP 帧）
+        "ASL/Formats/AmqpFrame.h"
+        # 第 1294 批（DICOM 数据元素）
+        "ASL/Formats/DicomTag.h"
+        # 第 1295 批（JAR 清单）
+        "ASL/Formats/ManifestJar.h"
+        # 第 1296 批（CMakeLists 命令）
+        "ASL/Formats/CmakeLists.h"
+        # 第 1297 批（pkg-config 文件）
+        "ASL/Formats/PkgConfigFile.h"
+        # 第 1298 批（HCL 属性与块头）
+        "ASL/Formats/HclLite.h"
+        # 第 1299 批（Dockerfile 指令）
+        "ASL/Formats/DockerfileInstr.h"
+        # 第 1300 批（.gitattributes 规则）
+        "ASL/Formats/GitAttributes.h"
+        # 第 1301 批（known_hosts 行）
+        "ASL/Formats/KnownHosts.h"
+        # 第 1302 批（package.json）
+        "ASL/Formats/NpmPackageJson.h"
+        # 第 1303 批（Maven POM）
+        "ASL/Formats/MavenPom.h"
+        # 第 1304 批（解决方案文件）
+        "ASL/Formats/SlnProject.h"
+        # 第 1305 批（MSBuild 工程）
+        "ASL/Formats/VcxprojFile.h"
+        # 第 1306 批（Ogg Opus 头）
+        "ASL/Formats/OggOpus.h"
+        # 第 1307 批（MP4 box 遍历）
+        "ASL/Formats/Mp4BoxTree.h"
+        # 第 1308 批（ADTS AAC 帧头）
+        "ASL/Formats/AdtsAac.h"
+        # 第 1309 批（WebP 容器）
+        "ASL/Formats/WebpImage.h"
+        # 第 1310 批（JPEG XL 码流头）
+        "ASL/Formats/JxlCodestream.h"
+        # 第 1311 批（AVIF 容器）
+        "ASL/Formats/AvifContainer.h"
+        # 第 1312 批（Zstandard 帧头）
+        "ASL/Formats/ZstdFrame.h"
+        # 第 1313 批（XZ 流头）
+        "ASL/Formats/XzStream.h"
+        # 第 1314 批（bzip2 流头）
+        "ASL/Formats/Bzip2Header.h"
+        # 第 1315 批（LZMA 独立格式）
+        "ASL/Formats/LzmaAlone.h"
+        # 第 1316 批（7z 头部）
+        "ASL/Formats/SevenZipHeader.h"
+        # 第 1317 批（RAR 签名）
+        "ASL/Formats/RarHeader.h"
+        # 第 1318 批（CAB 头）
+        "ASL/Formats/CabHeader.h"
+        # 第 1319 批（ISO 9660 卷描述符）
+        "ASL/Formats/Iso9660.h"
+        # 第 1320 批（SquashFS 超级块）
+        "ASL/Formats/SquashFsSuper.h"
+        # 第 1321 批（ext 超级块）
+        "ASL/Formats/Ext4Superblock.h"
+        # 第 1322 批（NTFS 引导扇区）
+        "ASL/Formats/NtfsBootSector.h"
+        # 第 1323 批（FAT 引导扇区）
+        "ASL/Formats/FatBootSector.h"
+        # 第 1324 批（GPT 头）
+        "ASL/Formats/GptHeader.h"
+        # 第 1325 批（MBR 分区表）
+        "ASL/Formats/MbrPartition.h"
+        # 第 1326 批（tar PAX 扩展头）
+        "ASL/Formats/TarPax.h"
+        # 第 1327 批（ZIP64 记录）
+        "ASL/Formats/Zip64.h"
+        # 第 1328 批（PDF 交叉引用表）
+        "ASL/Formats/PdfXref.h"
+        # 第 1329 批（WebAssembly 模块头）
+        "ASL/Formats/WasmModuleHeader.h"
+        # 第 1330 批（JSON Web Key）
+        "ASL/Formats/JsonWebKey.h"
+        # 第 1331 批（JSONC 注释剥离）
+        "ASL/Formats/JsoncStrip.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

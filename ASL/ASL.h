@@ -2408,3 +2408,304 @@
 
 // ---- 第 1231 批：SemVer 版本号递增 ----
 #include "Formats/SemverBump.h"
+
+// ---- 第 1232 批：整数平方根 ----
+#include "Algorithms/IsqrtLite.h"
+
+// ---- 第 1233 批：查表法位计数 ----
+#include "Algorithms/PopCountTable.h"
+
+// ---- 第 1234 批：前导零与尾随零计数 ----
+#include "Algorithms/ClzCtzFast.h"
+
+// ---- 第 1235 批：整数二进制对数 ----
+#include "Algorithms/Log2FloorFast.h"
+
+// ---- 第 1236 批：批量整除取余 ----
+#include "Algorithms/DivModBatch.h"
+
+// ---- 第 1237 批：小范围整数众数统计 ----
+#include "Algorithms/ModeCountFast.h"
+
+// ---- 第 1238 批：分块矩阵转置 ----
+#include "Algorithms/MatrixTransposeBlocked.h"
+
+// ---- 第 1239 批：快速倍增斐波那契 ----
+#include "Algorithms/FibonacciFast.h"
+
+// ---- 第 1240 批：迭代扩展欧几里得求模逆 ----
+#include "Algorithms/ModInverseFast.h"
+
+// ---- 第 1241 批：6k±1 轮式素数筛 ----
+#include "Algorithms/SieveWheelFast.h"
+
+// ---- 第 1242 批：查表法 ASCII 小写转换 ----
+#include "Text/AsciiLowerTable.h"
+
+// ---- 第 1243 批：空白掩码扫描 ----
+#include "Text/WhitespaceMaskScan.h"
+
+// ---- 第 1244 批：查表法十六进制编码 ----
+#include "Text/HexEncodeTable.h"
+
+// ---- 第 1245 批：两位十进制查表格式化 ----
+#include "Text/DecimalPairTable.h"
+
+// ---- 第 1246 批：就地折叠连续空白 ----
+#include "Text/SpaceCollapseScan.h"
+
+// ---- 第 1247 批：零拷贝分隔符切分 ----
+#include "Text/DelimiterScan.h"
+
+// ---- 第 1248 批：换行风格与行数统计 ----
+#include "Text/NewlineCountScan.h"
+
+// ---- 第 1249 批：小尺寸复制分派 ----
+#include "Buffers/CopySmallFast.h"
+
+// ---- 第 1250 批：周期模式填充 ----
+#include "Buffers/FillPatternFast.h"
+
+// ---- 第 1251 批：字节比较 ----
+#include "Buffers/CompareBytesFast.h"
+
+// ---- 第 1252 批：多区间批量清零 ----
+#include "Buffers/ZeroRegionsFast.h"
+
+// ---- 第 1253 批：字级批量位计数 ----
+#include "Collections/BitCountWordsFast.h"
+
+// ---- 第 1254 批：字跳过式置位查找 ----
+#include "Collections/NextSetBitFast.h"
+
+// ---- 第 1255 批：堆的挖洞式调整 ----
+#include "Collections/SiftHoleFast.h"
+
+// ---- 第 1256 批：二分查找边界 ----
+#include "Collections/BinarySearchBounds.h"
+
+// ---- 第 1257 批：二分定位插入排序 ----
+#include "Collections/InsertionSortLite.h"
+
+// ---- 第 1258 批：小容量线性探测映射 ----
+#include "Collections/SmallMapLinear.h"
+
+// ---- 第 1259 批：字宽 XOR 缓冲 ----
+#include "Cryptography/XorBytesFast.h"
+
+// ---- 第 1260 批：CRC-32 拼接 ----
+#include "Cryptography/Crc32Combine.h"
+
+// ---- 第 1261 批：常量时间比较 ----
+#include "Cryptography/CtCompareBytes.h"
+
+// ---- 第 1262 批：常见 HTTP 头名识别 ----
+#include "Net/HeaderNameLookup.h"
+
+// ---- 第 1263 批：HTTP 方法分类 ----
+#include "Net/HttpMethodClassify.h"
+
+// ---- 第 1264 批：URL 方案与主机扫描 ----
+#include "Net/UrlSchemeScan.h"
+
+// ---- 第 1265 批：UTF-8 序列长度判定 ----
+#include "Serialization/Utf8SequenceLength.h"
+
+// ---- 第 1266 批：varint 编码长度查表 ----
+#include "Serialization/VarintSizeTable.h"
+
+// ---- 第 1267 批：路径段扫描 ----
+#include "IO/PathSegmentScan.h"
+
+// ---- 第 1268 批：扩展名分类 ----
+#include "IO/ExtensionLookup.h"
+
+// ---- 第 1269 批：补偿求和 ----
+#include "Mathematics/KahanSum.h"
+
+// ---- 第 1270 批：4 路展开点积 ----
+#include "Mathematics/DotProductFast.h"
+
+// ---- 第 1271 批：行主序矩阵乘向量 ----
+#include "Mathematics/MatVecRowFast.h"
+
+// ---- 第 1272 批：快速平方根 ----
+#include "Mathematics/SqrtApproxFast.h"
+
+// ---- 第 1273 批：正弦/余弦查表 ----
+#include "Mathematics/SinCosTableLookup.h"
+
+// ---- 第 1274 批：指数近似 ----
+#include "Mathematics/ExpApproxFast.h"
+
+// ---- 第 1275 批：直方图分桶 ----
+#include "Diagnostics/HistogramBucketIndex.h"
+
+// ---- 第 1276 批：指数加权移动平均 ----
+#include "Diagnostics/EwmaFast.h"
+
+// ---- 第 1277 批：时钟节拍换算 ----
+#include "Runtime/ClockTickConvert.h"
+
+// ---- 第 1278 批：字节序探测 ----
+#include "Runtime/ByteOrderDetect.h"
+
+// ---- 第 1279 批：批量 varint 编解码 ----
+#include "Compression/VarintBulkEncode.h"
+
+// ---- 第 1280 批：模前缀积 ----
+#include "Algorithms/PrefixProductMod.h"
+
+// ---- 第 1281 批：数组旋转 ----
+#include "Algorithms/RotateArrayFast.h"
+
+// ---- 第 1282 批：GenBank 平文件 ----
+#include "Formats/GenBankFlat.h"
+
+// ---- 第 1283 批：UniProt 平文件 ----
+#include "Formats/SwissProtFlat.h"
+
+// ---- 第 1284 批：Atom 1.0 订阅源 ----
+#include "Formats/AtomFeed.h"
+
+// ---- 第 1285 批：RSS 2.0 订阅源 ----
+#include "Formats/Rss20Feed.h"
+
+// ---- 第 1286 批：EPUB 包文档 ----
+#include "Formats/EpubOpf.h"
+
+// ---- 第 1287 批：SVG path 解析 ----
+#include "Formats/SvgPathData.h"
+
+// ---- 第 1288 批：DXF ASCII 实体 ----
+#include "Formats/DxfLite.h"
+
+// ---- 第 1289 批：G-code 行解析 ----
+#include "Formats/Gcode.h"
+
+// ---- 第 1290 批：protobuf 文本格式 ----
+#include "Formats/ProtoTextFormat.h"
+
+// ---- 第 1291 批：RPM 头部 ----
+#include "Formats/RpmHeader.h"
+
+// ---- 第 1292 批：Windows 快捷方式 ----
+#include "Formats/LnkShortcut.h"
+
+// ---- 第 1293 批：AMQP 帧 ----
+#include "Formats/AmqpFrame.h"
+
+// ---- 第 1294 批：DICOM 数据元素 ----
+#include "Formats/DicomTag.h"
+
+// ---- 第 1295 批：JAR 清单 ----
+#include "Formats/ManifestJar.h"
+
+// ---- 第 1296 批：CMakeLists 命令 ----
+#include "Formats/CmakeLists.h"
+
+// ---- 第 1297 批：pkg-config 文件 ----
+#include "Formats/PkgConfigFile.h"
+
+// ---- 第 1298 批：HCL 属性与块头 ----
+#include "Formats/HclLite.h"
+
+// ---- 第 1299 批：Dockerfile 指令 ----
+#include "Formats/DockerfileInstr.h"
+
+// ---- 第 1300 批：.gitattributes 规则 ----
+#include "Formats/GitAttributes.h"
+
+// ---- 第 1301 批：known_hosts 行 ----
+#include "Formats/KnownHosts.h"
+
+// ---- 第 1302 批：package.json ----
+#include "Formats/NpmPackageJson.h"
+
+// ---- 第 1303 批：Maven POM ----
+#include "Formats/MavenPom.h"
+
+// ---- 第 1304 批：解决方案文件 ----
+#include "Formats/SlnProject.h"
+
+// ---- 第 1305 批：MSBuild 工程 ----
+#include "Formats/VcxprojFile.h"
+
+// ---- 第 1306 批：Ogg Opus 头 ----
+#include "Formats/OggOpus.h"
+
+// ---- 第 1307 批：MP4 box 遍历 ----
+#include "Formats/Mp4BoxTree.h"
+
+// ---- 第 1308 批：ADTS AAC 帧头 ----
+#include "Formats/AdtsAac.h"
+
+// ---- 第 1309 批：WebP 容器 ----
+#include "Formats/WebpImage.h"
+
+// ---- 第 1310 批：JPEG XL 码流头 ----
+#include "Formats/JxlCodestream.h"
+
+// ---- 第 1311 批：AVIF 容器 ----
+#include "Formats/AvifContainer.h"
+
+// ---- 第 1312 批：Zstandard 帧头 ----
+#include "Formats/ZstdFrame.h"
+
+// ---- 第 1313 批：XZ 流头 ----
+#include "Formats/XzStream.h"
+
+// ---- 第 1314 批：bzip2 流头 ----
+#include "Formats/Bzip2Header.h"
+
+// ---- 第 1315 批：LZMA 独立格式 ----
+#include "Formats/LzmaAlone.h"
+
+// ---- 第 1316 批：7z 头部 ----
+#include "Formats/SevenZipHeader.h"
+
+// ---- 第 1317 批：RAR 签名 ----
+#include "Formats/RarHeader.h"
+
+// ---- 第 1318 批：CAB 头 ----
+#include "Formats/CabHeader.h"
+
+// ---- 第 1319 批：ISO 9660 卷描述符 ----
+#include "Formats/Iso9660.h"
+
+// ---- 第 1320 批：SquashFS 超级块 ----
+#include "Formats/SquashFsSuper.h"
+
+// ---- 第 1321 批：ext 超级块 ----
+#include "Formats/Ext4Superblock.h"
+
+// ---- 第 1322 批：NTFS 引导扇区 ----
+#include "Formats/NtfsBootSector.h"
+
+// ---- 第 1323 批：FAT 引导扇区 ----
+#include "Formats/FatBootSector.h"
+
+// ---- 第 1324 批：GPT 头 ----
+#include "Formats/GptHeader.h"
+
+// ---- 第 1325 批：MBR 分区表 ----
+#include "Formats/MbrPartition.h"
+
+// ---- 第 1326 批：tar PAX 扩展头 ----
+#include "Formats/TarPax.h"
+
+// ---- 第 1327 批：ZIP64 记录 ----
+#include "Formats/Zip64.h"
+
+// ---- 第 1328 批：PDF 交叉引用表 ----
+#include "Formats/PdfXref.h"
+
+// ---- 第 1329 批：WebAssembly 模块头 ----
+#include "Formats/WasmModuleHeader.h"
+
+// ---- 第 1330 批：JSON Web Key ----
+#include "Formats/JsonWebKey.h"
+
+// ---- 第 1331 批：JSONC 注释剥离 ----
+#include "Formats/JsoncStrip.h"
+
