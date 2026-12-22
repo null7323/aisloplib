@@ -4,6 +4,41 @@
 
 ## 2026-12-23
 
+### 第 1752-1851 批：五十批序列与堆排序内核 + 五十批棋谱、构建与媒体容器解析
+
+性能侧这一轮转向"序列改写"：极值定位、区间重叠与合并、去重/压缩、索引收集与散播、
+块反转与旋转、模式填充与跨步拷贝、交织/解交织、就地前缀和与差分、滑窗统计与 EMA、
+选择与部分排序、堆操作、二分边界族、向量范数与相似度；全部零分配、可用 SIMD 自动向量化。
+格式侧补上棋谱（PGN/FEN/SAN）、生物信息文本（VCF/Stockholm/PHYLIP/Clustal/taxonomy）、
+各类锁文件与构建描述（go.sum、Cargo/Gemfile/Pipfile/composer/pnpm 锁、.ninja_log、Makefile、
+meson、Bazel）、文本与图像容器（RTF/DjVu/CHM/PSD/XCF/DDS/KTX2/PKM/ASTC/HEIF/AVIF/JXL）、
+音频容器（CAF/AIFF/AU/IT/Matroska），以及密钥与地址编码（PEM/OpenSSH/PGP/JWK/LDIF/iCal、
+Hashids/Sqids、比特币/Monero/Stellar、UUIDv7/Timeflake/ShortUUID）。
+
+- `Algorithms`（50）：`ArgMinMaxFast`、`MinMaxAbsFast`、`RangeOverlapFast`、`IntervalMergeInPlace`、
+  `SortedDedupFast`、`StableCompactFast`、`GatherIndicesFast`、`ScatterIndicesFast`、
+  `ReverseBlocksFast`、`BlockSwapFast`、`PatternFillFast`、`RepeatBlockFast`、`CopyStridedFast`、
+  `Interleave2Fast`、`Deinterleave2Fast`、`PrefixSumInPlace`、`SuffixMaxInPlace`、`PrefixMinInPlace`、
+  `RunningMaxScan`、`WindowSumFast`、`WindowVarianceFast`、`EmaFast`、`Median3Fast`、`Median5Fast`、
+  `PartialSortFast`、`InsertionSortRange`、`SiftUpFast`、`SiftDownArrayFast`、`BuildHeapFast`、
+  `MergeIntoBuffer`、`BinarySearchLastFast`、`LowerBoundExFast`、`UpperBoundExFast`、`EqualRangeFast`、
+  `CountInRangeFast`、`RangeAddFast`、`DifferenceInPlace`、`CumProdFast`、`DotProductBlocks`、
+  `NormL1Fast`、`NormL2Fast`、`CosineSimilarityFast`、`JaccardBitsFast`、`HammingSetFast`、
+  `QuantileRankFast`、`WeightedSumFast`、`AffineBlocks`、`ClampBlocksFast`、`SignCopyFast`、
+  `AbsDiffBlocksFast`。
+- `Formats`（50）：`PgnMoveText`、`FenPosition`、`SanMoveParse`、`VcfHeader`、`StockholmAlignment`、
+  `PhylipDistance`、`ClustalAlignment`、`NcbiTaxonLineage`、`GoSumFile`、`CargoLockFile`、
+  `GemfileLock`、`PackageLockJson`、`PipfileLock`、`ComposerLock`、`PnpmLockYaml`、`NinjaLogEntry`、
+  `MakefileTarget`、`MesonBuildOption`、`BazelWorkspace`、`RtfHeader`、`DjvuHeader`、`ChmHeader`、
+  `PsdHeader`、`XcfHeader`、`DdsHeader`、`Ktx2Header`、`PkmHeader`、`AstcHeader`、`HeifBoxHeader`、
+  `AvifConfig`、`JxlHeader`、`CafInfoChunk`、`AiffHeader`、`AuSampleFormat`、`ItModule`、
+  `MatroskaEbml`、`PemLabelParse`、`OpenSshKey`、`PgpArmorBody`、`JwkKey`、`LdifChangeRecord`、
+  `IcalProperty`、`HashidsDecode`、`SqidsCodec`、`BitcoinAddressCodec`、`MoneroAddressCodec`、
+  `StellarAddressCodec`、`UuidV7Extract`、`TimeflakeParse`、`ShortUuidParse`。
+
+验证：定向套件 2137 项检查全通过；全量 89497 项检查、6 项环境基线失败（IO 临时目录）；
+XmlDoc 65865 块 0 非法；ApiDoc 53441 个公开符号 100% 文档化；站点重建完成。
+
 ### 第 1652-1751 批：五十批性能内核 + 五十批编码、图形与协议解析
 
 性能侧这一轮聚焦"位与字节原语 → 校验和 → 像素与色彩 → 采样与窗函数 → 声道与动态处理"，
