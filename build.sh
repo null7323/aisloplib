@@ -2569,6 +2569,206 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/TomlTable.h"
         # 第 1551 批（ID3v1尾部标签）
         "ASL/Formats/Id3v1Tag.h"
+        # 第 1552 批（批量绝对值）
+        "ASL/Algorithms/AbsArrayFast.h"
+        # 第 1553 批（批量取负）
+        "ASL/Algorithms/NegateArrayFast.h"
+        # 第 1554 批（符号掩码）
+        "ASL/Algorithms/SignMaskBuild.h"
+        # 第 1555 批（符号变化计数）
+        "ASL/Algorithms/CountSignChanges.h"
+        # 第 1556 批（符号位打包）
+        "ASL/Algorithms/CompressSignsFast.h"
+        # 第 1557 批（半字节打包）
+        "ASL/Algorithms/NibblePackFast.h"
+        # 第 1558 批（半字节解包）
+        "ASL/Algorithms/NibbleUnpackFast.h"
+        # 第 1559 批（位交错）
+        "ASL/Algorithms/BitInterleaveFast.h"
+        # 第 1560 批（位解交错）
+        "ASL/Algorithms/BitDeinterleaveFast.h"
+        # 第 1561 批（Morton编码）
+        "ASL/Algorithms/MortonEncodeFast.h"
+        # 第 1562 批（Morton解码）
+        "ASL/Algorithms/MortonDecodeFast.h"
+        # 第 1563 批（格雷码编码）
+        "ASL/Algorithms/GrayEncodeFast.h"
+        # 第 1564 批（格雷码解码）
+        "ASL/Algorithms/GrayDecodeFast.h"
+        # 第 1565 批（批量循环移位）
+        "ASL/Algorithms/BitRotateBlocks.h"
+        # 第 1566 批（奇偶位折叠）
+        "ASL/Algorithms/ParityFoldFast.h"
+        # 第 1567 批（xorshift随机数）
+        "ASL/Algorithms/XorShiftFast.h"
+        # 第 1568 批（PCG32随机数）
+        "ASL/Algorithms/PcgNextFast.h"
+        # 第 1569 批（xoshiro128随机数）
+        "ASL/Algorithms/XoshiroNextFast.h"
+        # 第 1570 批（Murmur3终结混合）
+        "ASL/Algorithms/Murmur3MixFast.h"
+        # 第 1571 批（SipHash轮函数）
+        "ASL/Algorithms/SipRoundFast.h"
+        # 第 1572 批（滚动哈希）
+        "ASL/Algorithms/RollingHashFast.h"
+        # 第 1573 批（Zobrist哈希）
+        "ASL/Algorithms/ZobristHashFast.h"
+        # 第 1574 批（平方差之和）
+        "ASL/Algorithms/SumOfSquaresDiff.h"
+        # 第 1575 批（绝对差均值）
+        "ASL/Algorithms/MeanAbsoluteDiff.h"
+        # 第 1576 批（均方根）
+        "ASL/Algorithms/RmsFast.h"
+        # 第 1577 批（峰值检测）
+        "ASL/Algorithms/PeakDetectFast.h"
+        # 第 1578 批（过零计数）
+        "ASL/Algorithms/ZeroCrossingCount.h"
+        # 第 1579 批（包络跟随）
+        "ASL/Algorithms/EnvelopeFollowFast.h"
+        # 第 1580 批（量化取整）
+        "ASL/Algorithms/QuantizeFast.h"
+        # 第 1581 批（线性转分贝）
+        "ASL/Algorithms/LinearToDbFast.h"
+        # 第 1582 批（立体声混音）
+        "ASL/Algorithms/StereoMixFast.h"
+        # 第 1583 批（淡入淡出增益）
+        "ASL/Algorithms/FadeGainFast.h"
+        # 第 1584 批（矩阵迹）
+        "ASL/Algorithms/MatrixTraceFast.h"
+        # 第 1585 批（矩阵加法）
+        "ASL/Algorithms/MatrixAddFast.h"
+        # 第 1586 批（矩阵数乘）
+        "ASL/Algorithms/MatrixScaleFast.h"
+        # 第 1587 批（矩阵行和）
+        "ASL/Algorithms/MatrixRowSumFast.h"
+        # 第 1588 批（矩阵列和）
+        "ASL/Algorithms/MatrixColSumFast.h"
+        # 第 1589 批（矩阵范数）
+        "ASL/Algorithms/MatrixNormFast.h"
+        # 第 1590 批（方阵原地转置）
+        "ASL/Algorithms/MatrixTransposeInPlace.h"
+        # 第 1591 批（平方距离）
+        "ASL/Algorithms/DistanceSqFast.h"
+        # 第 1592 批（包围盒扫描）
+        "ASL/Algorithms/BoundingBoxScan.h"
+        # 第 1593 批（三角形面积）
+        "ASL/Algorithms/TriangleAreaFast.h"
+        # 第 1594 批（点到直线距离）
+        "ASL/Algorithms/PerpendicularDistance.h"
+        # 第 1595 批（贝塞尔求值）
+        "ASL/Algorithms/BezierEvalFast.h"
+        # 第 1596 批（批量线性插值）
+        "ASL/Algorithms/LerpBlocks.h"
+        # 第 1597 批（批量平滑阶跃）
+        "ASL/Algorithms/SmoothstepBlocks.h"
+        # 第 1598 批（缓动函数）
+        "ASL/Algorithms/EaseInOutFast.h"
+        # 第 1599 批（词数统计）
+        "ASL/Text/WordCountFast.h"
+        # 第 1600 批（句子切分）
+        "ASL/Text/SentenceSplitFast.h"
+        # 第 1601 批（十六进制转储）
+        "ASL/Text/HexDumpTextFast.h"
+        # 第 1602 批（MPEG音频帧头）
+        "ASL/Formats/MpegAudioFrame.h"
+        # 第 1603 批（Ogg Opus头）
+        "ASL/Formats/OpusHead.h"
+        # 第 1604 批（Speex头）
+        "ASL/Formats/SpeexHeader.h"
+        # 第 1605 批（AMR头）
+        "ASL/Formats/AmrHeader.h"
+        # 第 1606 批（VOC头）
+        "ASL/Formats/VocHeader.h"
+        # 第 1607 批（SGI图像头）
+        "ASL/Formats/SgiImage.h"
+        # 第 1608 批（XBM图像）
+        "ASL/Formats/XbmImage.h"
+        # 第 1609 批（Radiance HDR头）
+        "ASL/Formats/RadianceHdr.h"
+        # 第 1610 批（farbfeld图像头）
+        "ASL/Formats/FarbfeldImage.h"
+        # 第 1611 批（DPX头）
+        "ASL/Formats/DpxHeader.h"
+        # 第 1612 批（OpenEXR头）
+        "ASL/Formats/OpenExrHeader.h"
+        # 第 1613 批（JBIG2文件头）
+        "ASL/Formats/Jbig2Header.h"
+        # 第 1614 批（JPEG2000码流头）
+        "ASL/Formats/Jp2Codestream.h"
+        # 第 1615 批（AVI RIFF头）
+        "ASL/Formats/AviHeader.h"
+        # 第 1616 批（Ogg页头）
+        "ASL/Formats/OgvPage.h"
+        # 第 1617 批（TTML字幕）
+        "ASL/Formats/TtmlSubtitles.h"
+        # 第 1618 批（MusicXML乐谱）
+        "ASL/Formats/MusicXmlScore.h"
+        # 第 1619 批（ABC记谱）
+        "ASL/Formats/AbcNotation.h"
+        # 第 1620 批（ChordPro谱）
+        "ASL/Formats/ChordProFile.h"
+        # 第 1621 批（TCX训练数据）
+        "ASL/Formats/TcxActivity.h"
+        # 第 1622 批（FIT文件头）
+        "ASL/Formats/FitFile.h"
+        # 第 1623 批（MARC21记录）
+        "ASL/Formats/MarcRecord.h"
+        # 第 1624 批（MODS元数据）
+        "ASL/Formats/ModsXml.h"
+        # 第 1625 批（都柏林核心元数据）
+        "ASL/Formats/DublinCoreXml.h"
+        # 第 1626 批（RIS引文）
+        "ASL/Formats/RisCitation.h"
+        # 第 1627 批（EndNote引文）
+        "ASL/Formats/EndNoteEnw.h"
+        # 第 1628 批（CSL-JSON引文）
+        "ASL/Formats/CslJson.h"
+        # 第 1629 批（ComicInfo元数据）
+        "ASL/Formats/ComicInfoXml.h"
+        # 第 1630 批（multipart表单体）
+        "ASL/Formats/MultipartFormData.h"
+        # 第 1631 批（RFC2047编码词）
+        "ASL/Formats/MimeEncodedWord.h"
+        # 第 1632 批（Set-Cookie头）
+        "ASL/Formats/SetCookieHeader.h"
+        # 第 1633 批（WWW-Authenticate头）
+        "ASL/Formats/WwwAuthenticateHeader.h"
+        # 第 1634 批（Link头）
+        "ASL/Formats/LinkHeader.h"
+        # 第 1635 批（Accept头）
+        "ASL/Formats/AcceptHeader.h"
+        # 第 1636 批（User-Agent解析）
+        "ASL/Formats/UserAgentParse.h"
+        # 第 1637 批（CIDR网段）
+        "ASL/Formats/CidrRange.h"
+        # 第 1638 批（NanoID生成）
+        "ASL/Formats/NanoidGen.h"
+        # 第 1639 批（ULID生成）
+        "ASL/Formats/UlidGen.h"
+        # 第 1640 批（KSUID解析）
+        "ASL/Formats/KsuidParse.h"
+        # 第 1641 批（Bech32地址）
+        "ASL/Formats/Bech32Address.h"
+        # 第 1642 批（以太坊地址）
+        "ASL/Formats/EthereumAddress.h"
+        # 第 1643 批（Tor洋葱地址）
+        "ASL/Formats/TorOnionAddress.h"
+        # 第 1644 批（ed2k链接）
+        "ASL/Formats/Ed2kLink.h"
+        # 第 1645 批（Gopher URL）
+        "ASL/Formats/GopherUrl.h"
+        # 第 1646 批（XMPP JID）
+        "ASL/Formats/XmppJid.h"
+        # 第 1647 批（LDAP DN）
+        "ASL/Formats/LdapDn.h"
+        # 第 1648 批（SPDX许可证）
+        "ASL/Formats/SpdxLicense.h"
+        # 第 1649 批（CycloneDX清单）
+        "ASL/Formats/CycloneDxJson.h"
+        # 第 1650 批（PURL包地址）
+        "ASL/Formats/PurlSpec.h"
+        # 第 1651 批（CPE名称）
+        "ASL/Formats/CpeName.h"
         # 第 1282 批（GenBank 平文件）
         "ASL/Formats/GenBankFlat.h"
         # 第 1283 批（UniProt 平文件）

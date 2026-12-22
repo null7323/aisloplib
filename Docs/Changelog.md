@@ -4,6 +4,42 @@
 
 ## 2026-12-23
 
+### 第 1552-1651 批：五十批性能内核 + 五十批格式与标识符解析
+
+本轮先把性能侧补齐到"位运算 → 随机数/哈希 → 音频度量 → 矩阵/几何 → 文本"五条链路，
+再将格式侧扩展到音频/图像/视频容器、乐谱与字幕、引文与元数据、HTTP 头、以及各类地址与标识符。
+新增 100 个头文件（性能 47 个 `Algorithms` + 3 个 `Text`，格式 50 个 `Formats`），
+全部 header-only、零分配、缓冲由调用方提供，每个公开符号都带完整 XML 文档。
+
+- `Algorithms`（47）：批量绝对值/取负、符号掩码与符号位打包（`AbsArrayFast`、`NegateArrayFast`、
+  `SignMaskBuild`、`CountSignChanges`、`CompressSignsFast`）；半字节打包解包与位交错/解交错
+  （`NibblePackFast`、`NibbleUnpackFast`、`BitInterleaveFast`、`BitDeinterleaveFast`）；
+  Morton 编解码、格雷码编解码、批量循环移位、奇偶折叠（`MortonEncodeFast`、`MortonDecodeFast`、
+  `GrayEncodeFast`、`GrayDecodeFast`、`BitRotateBlocks`、`ParityFoldFast`）；伪随机与混合函数
+  （`XorShiftFast`、`PcgNextFast`、`XoshiroNextFast`、`Murmur3MixFast`、`SipRoundFast`、
+  `RollingHashFast`、`ZobristHashFast`）；图像/音频度量（`SumOfSquaresDiff`、`MeanAbsoluteDiff`、
+  `RmsFast`、`PeakDetectFast`、`ZeroCrossingCount`、`EnvelopeFollowFast`）；音频处理
+  （`QuantizeFast`、`LinearToDbFast`、`StereoMixFast`、`FadeGainFast`）；矩阵批处理
+  （`MatrixTraceFast`、`MatrixAddFast`、`MatrixScaleFast`、`MatrixRowSumFast`、`MatrixColSumFast`、
+  `MatrixNormFast`、`MatrixTransposeInPlace`）；几何与插值（`DistanceSqFast`、`BoundingBoxScan`、
+  `TriangleAreaFast`、`PerpendicularDistance`、`BezierEvalFast`、`LerpBlocks`、`SmoothstepBlocks`、
+  `EaseInOutFast`）。
+- `Text`（3）：`WordCountFast`（空白分词计数与最长词）、`SentenceSplitFast`（终止符驱动的句子区间）、
+  `HexDumpTextFast`（偏移 + 大写十六进制 + 换行，容量不足按整行截断）。后者与 `Serialization`
+  域的同名工具语义不同，故以 `Text` 前缀区分，避免聚合头下二义。
+- `Formats`（50）：音频容器头 `MpegAudioFrame`、`OpusHeadParser`、`SpeexHeader`、`AmrHeader`、
+  `VocHeader`；图像头 `SgiImageParser`、`XbmImage`、`RadianceHdr`、`FarbfeldImageParser`、
+  `DpxHeader`、`OpenExrHeader`、`Jbig2Header`、`Jp2Codestream`；视频/容器 `AviHeader`、`OgvPage`；
+  乐谱与字幕 `TtmlSubtitles`、`MusicXmlScore`、`AbcNotation`、`ChordProFile`、`TcxActivity`、`FitFile`；
+  书目与元数据 `MarcRecord`、`ModsXml`、`DublinCoreXml`、`RisCitation`、`EndNoteEnw`、`CslJson`、
+  `ComicInfoXml`；HTTP 与 MIME `MultipartFormData`、`MimeEncodedWord`、`SetCookieHeader`、
+  `WwwAuthenticateHeader`、`LinkHeader`、`AcceptHeader`、`UserAgentParse`；地址与标识符 `CidrRange`、
+  `NanoidGen`、`UlidGen`、`KsuidParse`、`Bech32Address`、`EthereumAddress`、`TorOnionAddress`、
+  `Ed2kLink`、`GopherUrl`、`XmppJid`、`LdapDn`、`SpdxLicense`、`CycloneDxJson`、`PurlSpec`、`CpeName`。
+
+验证：定向套件 2058 项检查全通过；全量 86732 项检查、6 项环境基线失败（IO 临时目录）；
+XmlDoc 64241 块 0 非法；ApiDoc 51921 个公开符号 100% 文档化；站点重建完成。
+
 ### 第 1532-1551 批：十批检索/索引结构 + 十批音频与结构化文本
 
 在上一轮基础上继续加密两类能力：检索类补齐插值/指数/斐波那契/跳跃/哨兵等不同访问模式，
