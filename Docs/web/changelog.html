@@ -124,6 +124,32 @@
 <ul><li>文件系统与文档：<code>Iso9660</code>、<code>SquashFsSuper</code>、<code>Ext4Superblock</code>、<code>NtfsBootSector</code>、</li></ul>
 <p><code>FatBootSector</code>、<code>GptHeader</code>、<code>MbrPartition</code>、<code>PdfXref</code>、<code>WasmModuleHeader</code>、 <code>JsonWebKey</code>、<code>JsoncStrip</code>。</p>
 <p>新增文件全部接入 <code>ASL/ASL.h</code>、<code>build.sh</code> 的 MODULE_HEADERS 清单与测试套件； 同时把 <code>Collections/Collections.h</code>、<code>Algorithms/Algorithms.h</code> 中未加编译器分支的 <code>__builtin_*</code> 改为 <code>BitOperations</code> 可移植调用（MSVC <code>/W4</code> 构建恢复），并修掉 <code>Collections/Collections.h</code> 与 <code>Compression/Compression.h</code> 中的自包含 <code>#include</code>（以主文件方式做语法检查时会重复定义）。</p>
+<h3 id="第-1332-1381-批五十批性能优化算术内核---位图---扫描器">第 1332-1381 批：五十批性能优化（算术内核 / 位图 / 扫描器）</h3>
+<ul><li><code>Algorithms</code>：<code>SqrtRemFast</code>（取根同时给出余数）、<code>TrailingOnesScan</code>（尾部 1 计数与掩码）、</li></ul>
+<p><code>BitReverseTable</code>（查表位反转）、<code>MulDivWide</code>（32 位肢拼 128 位 muldiv）、<code>SaturatingMath</code> （饱和加减乘）、<code>RangeMinQueryLite</code>（稀疏表 RMQ，缓冲由调用方提供）、<code>PrefixMaxScan</code>、 <code>TwoPassPartition</code>（稳定二分区）、<code>NthElementLite</code>（三路划分快速选择）、 <code>RunLengthCountFast</code>（游程统计）、<code>SlidingMaxDeque</code>（单调队列滑窗最值）。</p>
+<ul><li><code>Text</code>：<code>AsciiDigitTable</code>（解析含溢出检查）、<code>CharFrequencyScan</code>（256 桶频次）、</li></ul>
+<p><code>WordBoundaryScan</code>、<code>LineStartsScan</code>（行首表 + 二分定位）、<code>QuoteScanFast</code>（转义感知）、 <code>CommonPrefixScan</code>、<code>SuffixMatchScan</code>。</p>
+<ul><li><code>Buffers</code>：<code>ByteSwapBlocks</code>、<code>ExpandBitsFast</code>、<code>PackBitsFast</code>、<code>MemRotateBlocks</code>。</li><li><code>Collections</code>：<code>BitSetUnionFast</code>（字级并/交/差）、<code>RankIndexFast</code>（rank/select 块索引）、</li></ul>
+<p><code>HeapPushPopFast</code>（替换根 / 压入即弹出）、<code>DedupAdjacentFast</code>、<code>RangeAccumulateFast</code> （差分数组）、<code>CircularShiftLite</code>（环形跨度）。</p>
+<ul><li><code>Cryptography</code>：<code>Fnv1a64Fast</code>、<code>Mix64</code>（splitmix64 雪崩）、<code>Crc16CcittFast</code>、<code>Crc8TableFast</code>。</li><li><code>Net</code>：<code>HttpDateParseFast</code>（IMF-fixdate 定长解析）、<code>QueryKeyScan</code>（键值零拷贝定位）、</li></ul>
+<p><code>HostHeaderScan</code>（IPv6 方括号与端口）、<code>StatusLineSplit</code>。</p>
+<ul><li><code>Serialization</code>：<code>VarintZigZagFast</code>、<code>HexParseFast</code>、<code>Utf8EncodeTable</code>、<code>Base64DecodeTable</code>。</li><li><code>IO</code>：<code>PathCompareFast</code>（分隔符/大小写归一）、<code>FileNameHashFast</code>。</li><li><code>Mathematics</code>：<code>PolyEvalFast</code>（Horner 与导数）、<code>MatrixRowMaxFast</code>、<code>NormalizeVectorFast</code>、</li></ul>
+<p><code>ClampArrayFast</code>。</p>
+<ul><li><code>Diagnostics</code>：<code>SampleDownFast</code>（保端点降采样）、<code>PercentileFromSorted</code>（线性插值分位）。</li><li><code>Runtime</code>：<code>IdHashFast</code>。<code>Compression</code>：<code>DeltaZigZagBulk</code>（差值 + zigzag + varint）。</li></ul>
+<h3 id="第-1382-1431-批五十批格式---协议---构建与文本扩充">第 1382-1431 批：五十批格式 / 协议 / 构建与文本扩充</h3>
+<ul><li>订阅与清单：<code>JsonFeed</code>、<code>DashManifest</code>、<code>WebAppManifest</code>、<code>NuspecManifest</code>、</li></ul>
+<p><code>JwtClaims</code>（Base64URL 解码 + 声明读取）。</p>
+<ul><li>构建与工程：<code>GoModFile</code>、<code>GradleDependencies</code>、<code>BazelBuildFile</code>、<code>NinjaBuildFile</code>、</li></ul>
+<p><code>MesonBuildFile</code>、<code>HtaccessRules</code>、<code>SqlMigrationName</code>。</p>
+<ul><li>安全与 URI：<code>SecurityTxt</code>、<code>SpfRecord</code>、<code>DmarcRecord</code>、<code>SshPublicKey</code>、<code>PgpArmor</code>、</li></ul>
+<p><code>OidRegistry</code>、<code>TelUri</code>、<code>GeoUri</code>、<code>MagnetLink</code>、<code>DataUri</code>。</p>
+<ul><li>时间与文本：<code>YamlFrontMatter</code>、<code>LatexCommand</code>、<code>KeepChangelog</code>、<code>ConventionalCommit</code>、</li></ul>
+<p><code>CronNextRun</code>、<code>Iso8601Period</code>、<code>Rfc3339Time</code>、<code>SmpteTimecode</code>、<code>MidiTempo</code>、 <code>CsvColumnType</code>、<code>CborDiagnostic</code>。</p>
+<ul><li>音视频与容器：<code>SbvSubtitles</code>、<code>ApngChunks</code>、<code>Av1Sequence</code>、<code>Vp9Frame</code>、<code>H264Nal</code>、</li></ul>
+<p><code>MatroskaVint</code>、<code>IffChunk</code>、<code>CafChunk</code>、<code>OggVorbis</code>、<code>FlacFrame</code>。</p>
+<ul><li>Markdown：<code>MarkdownTable</code>、<code>MarkdownTaskList</code>、<code>MarkdownHeadingTree</code>、<code>MarkdownLinkRef</code>、</li></ul>
+<p><code>MarkdownCodeFence</code>、<code>MarkdownFootnote</code>、<code>MarkdownBlockQuote</code>。</p>
+<p>新增文件全部接入 <code>ASL/ASL.h</code>、<code>build.sh</code> 的 MODULE_HEADERS 清单与测试套件。</p>
 <h2 id="2026-12-22">2026-12-22</h2>
 <h3 id="第-1188-1231-批既有模块性能优化与-bug-修复--三十批扩充">第 1188-1231 批：既有模块性能优化与 Bug 修复 + 三十批扩充</h3>
 <p>既有模块性能优化与 Bug 修复（第 1188-1201 批）：</p>

@@ -53,6 +53,46 @@
 同时把 `Collections/Collections.h`、`Algorithms/Algorithms.h` 中未加编译器分支的 `__builtin_*` 改为 `BitOperations` 可移植调用（MSVC `/W4` 构建恢复），并修掉 `Collections/Collections.h` 与 `Compression/Compression.h` 中的自包含
 `#include`（以主文件方式做语法检查时会重复定义）。
 
+### 第 1332-1381 批：五十批性能优化（算术内核 / 位图 / 扫描器）
+- `Algorithms`：`SqrtRemFast`（取根同时给出余数）、`TrailingOnesScan`（尾部 1 计数与掩码）、
+  `BitReverseTable`（查表位反转）、`MulDivWide`（32 位肢拼 128 位 muldiv）、`SaturatingMath`
+  （饱和加减乘）、`RangeMinQueryLite`（稀疏表 RMQ，缓冲由调用方提供）、`PrefixMaxScan`、
+  `TwoPassPartition`（稳定二分区）、`NthElementLite`（三路划分快速选择）、
+  `RunLengthCountFast`（游程统计）、`SlidingMaxDeque`（单调队列滑窗最值）。
+- `Text`：`AsciiDigitTable`（解析含溢出检查）、`CharFrequencyScan`（256 桶频次）、
+  `WordBoundaryScan`、`LineStartsScan`（行首表 + 二分定位）、`QuoteScanFast`（转义感知）、
+  `CommonPrefixScan`、`SuffixMatchScan`。
+- `Buffers`：`ByteSwapBlocks`、`ExpandBitsFast`、`PackBitsFast`、`MemRotateBlocks`。
+- `Collections`：`BitSetUnionFast`（字级并/交/差）、`RankIndexFast`（rank/select 块索引）、
+  `HeapPushPopFast`（替换根 / 压入即弹出）、`DedupAdjacentFast`、`RangeAccumulateFast`
+  （差分数组）、`CircularShiftLite`（环形跨度）。
+- `Cryptography`：`Fnv1a64Fast`、`Mix64`（splitmix64 雪崩）、`Crc16CcittFast`、`Crc8TableFast`。
+- `Net`：`HttpDateParseFast`（IMF-fixdate 定长解析）、`QueryKeyScan`（键值零拷贝定位）、
+  `HostHeaderScan`（IPv6 方括号与端口）、`StatusLineSplit`。
+- `Serialization`：`VarintZigZagFast`、`HexParseFast`、`Utf8EncodeTable`、`Base64DecodeTable`。
+- `IO`：`PathCompareFast`（分隔符/大小写归一）、`FileNameHashFast`。
+- `Mathematics`：`PolyEvalFast`（Horner 与导数）、`MatrixRowMaxFast`、`NormalizeVectorFast`、
+  `ClampArrayFast`。
+- `Diagnostics`：`SampleDownFast`（保端点降采样）、`PercentileFromSorted`（线性插值分位）。
+- `Runtime`：`IdHashFast`。`Compression`：`DeltaZigZagBulk`（差值 + zigzag + varint）。
+
+### 第 1382-1431 批：五十批格式 / 协议 / 构建与文本扩充
+- 订阅与清单：`JsonFeed`、`DashManifest`、`WebAppManifest`、`NuspecManifest`、
+  `JwtClaims`（Base64URL 解码 + 声明读取）。
+- 构建与工程：`GoModFile`、`GradleDependencies`、`BazelBuildFile`、`NinjaBuildFile`、
+  `MesonBuildFile`、`HtaccessRules`、`SqlMigrationName`。
+- 安全与 URI：`SecurityTxt`、`SpfRecord`、`DmarcRecord`、`SshPublicKey`、`PgpArmor`、
+  `OidRegistry`、`TelUri`、`GeoUri`、`MagnetLink`、`DataUri`。
+- 时间与文本：`YamlFrontMatter`、`LatexCommand`、`KeepChangelog`、`ConventionalCommit`、
+  `CronNextRun`、`Iso8601Period`、`Rfc3339Time`、`SmpteTimecode`、`MidiTempo`、
+  `CsvColumnType`、`CborDiagnostic`。
+- 音视频与容器：`SbvSubtitles`、`ApngChunks`、`Av1Sequence`、`Vp9Frame`、`H264Nal`、
+  `MatroskaVint`、`IffChunk`、`CafChunk`、`OggVorbis`、`FlacFrame`。
+- Markdown：`MarkdownTable`、`MarkdownTaskList`、`MarkdownHeadingTree`、`MarkdownLinkRef`、
+  `MarkdownCodeFence`、`MarkdownFootnote`、`MarkdownBlockQuote`。
+
+新增文件全部接入 `ASL/ASL.h`、`build.sh` 的 MODULE_HEADERS 清单与测试套件。
+
 ## 2026-12-22
 
 ### 第 1188-1231 批：既有模块性能优化与 Bug 修复 + 三十批扩充
