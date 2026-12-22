@@ -3011,3 +3011,303 @@
 // ---- 第 1431 批：CBOR 诊断记法 ----
 #include "Formats/CborDiagnostic.h"
 
+// ---- 第 1432 批：四路展开求和 ----
+#include "Algorithms/SumUInt64Fast.h"
+
+// ---- 第 1433 批：成对扫描极值 ----
+#include "Algorithms/MinMaxPairScan.h"
+
+// ---- 第 1434 批：无分支条件计数 ----
+#include "Algorithms/CountLessThanFast.h"
+
+// ---- 第 1435 批：无分支二分下界 ----
+#include "Algorithms/LowerBoundBranchless.h"
+
+// ---- 第 1436 批：无分支二分上界 ----
+#include "Algorithms/UpperBoundBranchless.h"
+
+// ---- 第 1437 批：三路二分查找 ----
+#include "Algorithms/BinarySearchFast.h"
+
+// ---- 第 1438 批：允许重叠块拷贝 ----
+#include "Algorithms/CopyOverlapFast.h"
+
+// ---- 第 1439 批：字典序块比较 ----
+#include "Algorithms/CompareBlocksFast.h"
+
+// ---- 第 1440 批：定长块混合哈希 ----
+#include "Algorithms/HashBlocksFast.h"
+
+// ---- 第 1441 批：按块异或折叠 ----
+#include "Algorithms/XorBlocksFast.h"
+
+// ---- 第 1442 批：逐块加减饱和 ----
+#include "Algorithms/AddBlocksFast.h"
+
+// ---- 第 1443 批：乘加与缩放 ----
+#include "Algorithms/MulAddBlocksFast.h"
+
+// ---- 第 1444 批：平方和与内积 ----
+#include "Algorithms/SumSquaresFast.h"
+
+// ---- 第 1445 批：一趟扫描方差 ----
+#include "Algorithms/VarianceOnePassFast.h"
+
+// ---- 第 1446 批：互相关与最佳滞后 ----
+#include "Algorithms/CrossCorrelationFast.h"
+
+// ---- 第 1447 批：滑动窗口和 ----
+#include "Algorithms/MovingSumFast.h"
+
+// ---- 第 1448 批：整数滑动平均 ----
+#include "Algorithms/MovingAverageFixed.h"
+
+// ---- 第 1449 批：异或前缀和 ----
+#include "Algorithms/PrefixXorScan.h"
+
+// ---- 第 1450 批：后缀和与后缀极值 ----
+#include "Algorithms/SuffixSumScan.h"
+
+// ---- 第 1451 批：最小值下标 ----
+#include "Algorithms/ArgMinScan.h"
+
+// ---- 第 1452 批：最大值下标 ----
+#include "Algorithms/ArgMaxScan.h"
+
+// ---- 第 1453 批：前K大有界收集 ----
+#include "Algorithms/TopKSelect.h"
+
+// ---- 第 1454 批：中位数的中位数选主元 ----
+#include "Algorithms/MedianOfMediansLite.h"
+
+// ---- 第 1455 批：三路划分快速选择 ----
+#include "Algorithms/QuickSelectLite.h"
+
+// ---- 第 1456 批：小数组插入排序 ----
+#include "Algorithms/InsertionSortSmall.h"
+
+// ---- 第 1457 批：希尔排序增量 ----
+#include "Algorithms/ShellSortGaps.h"
+
+// ---- 第 1458 批：梳排序 ----
+#include "Algorithms/CombSortLite.h"
+
+// ---- 第 1459 批：二分插入排序 ----
+#include "Algorithms/BinaryInsertionSort.h"
+
+// ---- 第 1460 批：原地归并有序段 ----
+#include "Algorithms/MergeSortedInPlace.h"
+
+// ---- 第 1461 批：字节计数排序 ----
+#include "Algorithms/CountingSortBytes.h"
+
+// ---- 第 1462 批：基256基数排序 ----
+#include "Algorithms/RadixSortU32Lite.h"
+
+// ---- 第 1463 批：分桶直方图 ----
+#include "Algorithms/BucketHistogram.h"
+
+// ---- 第 1464 批：稳定划分 ----
+#include "Algorithms/StablePartitionLite.h"
+
+// ---- 第 1465 批：三路就地划分 ----
+#include "Algorithms/ThreeWayPartition.h"
+
+// ---- 第 1466 批：三值数组分组 ----
+#include "Algorithms/DutchFlagSort.h"
+
+// ---- 第 1467 批：大顶堆建堆与出入堆 ----
+#include "Algorithms/HeapifyFast.h"
+
+// ---- 第 1468 批：区间内堆下沉 ----
+#include "Algorithms/SiftDownRange.h"
+
+// ---- 第 1469 批：定长堆选第K小 ----
+#include "Algorithms/KthSmallestHeap.h"
+
+// ---- 第 1470 批：原地翻转单词 ----
+#include "Text/ReverseWordsFast.h"
+
+// ---- 第 1471 批：空白裁剪边界 ----
+#include "Text/TrimWhitespaceFast.h"
+
+// ---- 第 1472 批：制表符展开 ----
+#include "Text/TabExpandFast.h"
+
+// ---- 第 1473 批：转义需求统计 ----
+#include "Text/EscapeCountFast.h"
+
+// ---- 第 1474 批：UTF-8合法性校验 ----
+#include "Text/Utf8ValidateFast.h"
+
+// ---- 第 1475 批：UTF-8码点计数 ----
+#include "Text/Utf8LengthFast.h"
+
+// ---- 第 1476 批：批量最大公约数 ----
+#include "Algorithms/GcdBulkFast.h"
+
+// ---- 第 1477 批：稀疏数组下标收集 ----
+#include "Algorithms/SparseIndexOfFast.h"
+
+// ---- 第 1478 批：浮点ULP距离 ----
+#include "Algorithms/FloatUlpCompare.h"
+
+// ---- 第 1479 批：括号深度与配对 ----
+#include "Text/BracketDepthScan.h"
+
+// ---- 第 1480 批：缩进宽度分析 ----
+#include "Text/IndentProfileScan.h"
+
+// ---- 第 1481 批：忽略大小写文本哈希 ----
+#include "Text/CaseFoldHashFast.h"
+
+// ---- 第 1482 批：极简CSS规则扫描 ----
+#include "Formats/CssStylesheetMini.h"
+
+// ---- 第 1483 批：iCalendar重复规则 ----
+#include "Formats/IcalendarRrule.h"
+
+// ---- 第 1484 批：vCard联系卡片 ----
+#include "Formats/VcardContact.h"
+
+// ---- 第 1485 批：ASS字幕 ----
+#include "Formats/AssSubtitles.h"
+
+// ---- 第 1486 批：WebVTT字幕 ----
+#include "Formats/WebvttSubtitles.h"
+
+// ---- 第 1487 批：M3U播放列表 ----
+#include "Formats/PlaylistM3u.h"
+
+// ---- 第 1488 批：PLS播放列表 ----
+#include "Formats/PlsPlaylist.h"
+
+// ---- 第 1489 批：ASX播放列表 ----
+#include "Formats/AsxPlaylist.h"
+
+// ---- 第 1490 批：RSS与Atom订阅源 ----
+#include "Formats/RssAtomFeed.h"
+
+// ---- 第 1491 批：OPML大纲 ----
+#include "Formats/OpmlOutline.h"
+
+// ---- 第 1492 批：humans.txt ----
+#include "Formats/HumansTxt.h"
+
+// ---- 第 1493 批：ads.txt记录 ----
+#include "Formats/AdsTxt.h"
+
+// ---- 第 1494 批：Netscape cookie文件 ----
+#include "Formats/NetscapeCookies.h"
+
+// ---- 第 1495 批：WARC记录头 ----
+#include "Formats/WarcRecord.h"
+
+// ---- 第 1496 批：HAR归档 ----
+#include "Formats/HarArchive.h"
+
+// ---- 第 1497 批：HLS媒体播放列表 ----
+#include "Formats/HlsPlaylist.h"
+
+// ---- 第 1498 批：Open Graph元标签 ----
+#include "Formats/OpenGraphTags.h"
+
+// ---- 第 1499 批：ID3v2标签头 ----
+#include "Formats/Id3v2Tag.h"
+
+// ---- 第 1500 批：Vorbis注释块 ----
+#include "Formats/VorbisComment.h"
+
+// ---- 第 1501 批：glTF资产摘要 ----
+#include "Formats/GltfJson.h"
+
+// ---- 第 1502 批：COLLADA场景 ----
+#include "Formats/ColladaXml.h"
+
+// ---- 第 1503 批：X3D场景 ----
+#include "Formats/X3dScene.h"
+
+// ---- 第 1504 批：pcap文件头 ----
+#include "Formats/PcapGlobalHeader.h"
+
+// ---- 第 1505 批：pcapng块 ----
+#include "Formats/PcapngBlock.h"
+
+// ---- 第 1506 批：ELF文件头 ----
+#include "Formats/ElfHeader.h"
+
+// ---- 第 1507 批：Mach-O文件头 ----
+#include "Formats/MachOHeader.h"
+
+// ---- 第 1508 批：tar文件头 ----
+#include "Formats/TarHeader.h"
+
+// ---- 第 1509 批：cpio条目 ----
+#include "Formats/CpioArchive.h"
+
+// ---- 第 1510 批：ZIP扩展字段 ----
+#include "Formats/Zip64Extra.h"
+
+// ---- 第 1511 批：gzip成员头 ----
+#include "Formats/GzipHeader.h"
+
+// ---- 第 1512 批：xz流头与尾 ----
+#include "Formats/XzHeader.h"
+
+// ---- 第 1513 批：Zstandard帧头 ----
+#include "Formats/ZstdFrameHeader.h"
+
+// ---- 第 1514 批：LZ4帧头 ----
+#include "Formats/Lz4FrameHeader.h"
+
+// ---- 第 1515 批：Brotli流识别 ----
+#include "Formats/BrotliStreamHeader.h"
+
+// ---- 第 1516 批：ISOBMFF盒 ----
+#include "Formats/IsoBmffBox.h"
+
+// ---- 第 1517 批：RIFF块 ----
+#include "Formats/WavRiffChunk.h"
+
+// ---- 第 1518 批：AIFF块 ----
+#include "Formats/AiffChunk.h"
+
+// ---- 第 1519 批：au音频头 ----
+#include "Formats/AuHeader.h"
+
+// ---- 第 1520 批：SMF头与音轨 ----
+#include "Formats/MidiFileHeader.h"
+
+// ---- 第 1521 批：MOD模块头 ----
+#include "Formats/ModTrackerHeader.h"
+
+// ---- 第 1522 批：FLAC元数据块 ----
+#include "Formats/FlacMetadataBlock.h"
+
+// ---- 第 1523 批：DICOM头与元素 ----
+#include "Formats/DicomHeader.h"
+
+// ---- 第 1524 批：PNM文件头 ----
+#include "Formats/PnmHeader.h"
+
+// ---- 第 1525 批：BMP文件头 ----
+#include "Formats/BmpHeader.h"
+
+// ---- 第 1526 批：TGA文件头 ----
+#include "Formats/TgaHeader.h"
+
+// ---- 第 1527 批：ICO目录 ----
+#include "Formats/IcoHeader.h"
+
+// ---- 第 1528 批：WebP容器块 ----
+#include "Formats/WebpChunk.h"
+
+// ---- 第 1529 批：JPEG段 ----
+#include "Formats/JpegSegment.h"
+
+// ---- 第 1530 批：GIF文件头 ----
+#include "Formats/GifHeader.h"
+
+// ---- 第 1531 批：properties属性文件 ----
+#include "Formats/PropertiesFile.h"
+

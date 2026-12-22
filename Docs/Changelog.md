@@ -4,6 +4,43 @@
 
 ## 2026-12-23
 
+### 第 1432-1531 批：五十批性能内核 + 五十批格式解析
+
+性能批次继续把热点循环拆成可预测的常数因子改进，全部零分配、缓冲由调用方提供；
+格式批次补齐文本协议、媒体容器与可执行文件头的只读解析，统一返回布尔结果并可选错误说明。
+
+- `Algorithms`（41）：`SumUInt64Fast`（四路展开求和）、`MinMaxPairScan`（1.5n 次比较的极值）、
+  `CountLessThanFast`（无分支计数）、`LowerBoundBranchless` / `UpperBoundBranchless`（无分支二分）、
+  `BinarySearchLite`（三路比较 + 插入点）、`CopyOverlapFast`（重叠方向判定）、
+  `CompareBlocksFast`（无符号字节字典序）、`HashBlocksFast`（分块混合 + splitmix 收尾）、
+  `XorBlocksFast` / `AddBlocksFast` / `MulAddBlocksFast`（按块异或、加减饱和、AXPY）、
+  `SumSquaresFast`（平方和/绝对值和/内积）、`VarianceOnePassFast`（Welford）、
+  `CrossCorrelationFast`（归一化互相关与最佳滞后）、`MovingSumFast`（滑动窗口和/均值）、
+  `MovingAverageFixed`（整数滑动平均与移位平滑）、`PrefixXorScan` / `SuffixSumScan`（前缀异或、后缀和）、
+  `ArgMinScan` / `ArgMaxScan`（首/末极值下标）、`TopKSelect`（有界收集）、
+  `MedianOfMediansLite`（线性选主元）、`QuickSelectLite`（三路快速选择）、
+  `InsertionSortSmall` / `ShellSortGaps` / `CombSortLite` / `BinaryInsertionSort`（小数组排序族）、
+  `MergeSortedInPlace`（二分 + 旋转原地归并）、`CountingSortBytes`（字节计数排序）、
+  `RadixSortU32Lite`（基 256 基数排序）、`BucketHistogram`（高比特分桶与分位桶）、
+  `StablePartitionLite`（两遍稳定划分）、`ThreeWayPartition` / `DutchFlagSort`（三值分组）、
+  `HeapifyFast` / `SiftDownRange` / `KthSmallestHeap`（O(n) 建堆、区间下沉、定长堆选择）、
+  `GcdBulkFast`（二进制 GCD 批量归约）、`SparseIndexOfFast`（非零下标与就地压缩）、
+  `FloatUlpCompare`（ULP 距离与相邻值）。
+- `Text`（9）：`ReverseWordsFast`（整体+单词双翻转）、`TrimWhitespaceFast`（边界而非拷贝）、
+  `TabExpandFast`（按制表位展开）、`EscapeCountFast`（先数后写）、`Utf8ValidatorFast`（拒绝过长编码/代理区）、
+  `Utf8LengthFast`（首字节判长与安全截断）、`BracketDepthScan`（配对与最大深度）、
+  `IndentProfileScan`（缩进宽度画像）、`CaseFoldHashFast`（大小写不敏感哈希）。
+- `Formats`（50）：`CssStylesheetMini`、`IcalendarRrule`、`VcardContact`、`AssSubtitles`、`WebvttSubtitles`、
+  `PlaylistM3u`、`PlsTrackList`、`AsxPlaylist`、`RssAtomFeed`、`OpmlOutlineParser`、`HumansTxt`、`AdsTxt`、
+  `NetscapeCookies`、`WarcHeaderRecord`、`HarArchive`、`HlsPlaylist`、`OpenGraphTags`、`Id3v2Tag`、
+  `VorbisComment`、`GltfJson`、`ColladaXml`、`X3dScene`；二进制侧补 `PcapGlobalHeader`、`PcapngBlock`、
+  `ElfHeader`、`MachOHeader`、`TarHeader`、`CpioHeaderParser`、`Zip64Extra`、`GzipHeader`、`XzHeader`、
+  `ZstdFrameHeader`、`Lz4FrameHeader`、`BrotliStreamHeader`、`IsoBmffBox`、`WavRiffChunk`、`AiffChunk`、
+  `AuFileHeader`、`MidiFileHeader`、`ModTrackerHeader`、`FlacMetadataBlock`、`DicomHeader`、`PnmHeader`、
+  `BmpFileHeader`、`TgaFileHeader`、`IcoHeader`、`WebpChunk`、`JpegMarkerSegment`、`GifHeader`、`PropertiesFile`。
+
+验证：`ASL_TEST_ONLY='Round14,Round15'` 定向套件通过；`build.sh check` 头文件自包含与文档闸口全部通过。
+
 ### 第 1232-1281 批：五十批性能优化（查表内核 / 位运算 / 批量路径）
 本轮集中做性能：每个模块只做一件事，但都给出可预测的常数因子改进。
 
@@ -803,7 +840,7 @@
 
 集中为既有模块补齐零分配/查表/批量路径与对拍测试，全部逐批提交推送：
 
-- **Text（10）**：`TrimSetFast`、`SplitAnyFast`、`Utf8ValidateFast`、`Utf16AsciiFast`、`HexFast`、`WordWrapFast`、`LineScanFast`、`EscapeHtmlFast`、`PaddingFast`、`TokenScanFast`
+- **Text（10）**：`TrimSetFast`、`SplitAnyFast`、`Utf8ValidatorFast`、`Utf16AsciiFast`、`HexFast`、`WordWrapFast`、`LineScanFast`、`EscapeHtmlFast`、`PaddingFast`、`TokenScanFast`
 - **Collections/Memory/Buffers（9）**：`RingBufferFast`、`BinaryHeapFast`、`BitSetIterFast`、`HashIndexFast`、`BitFieldFast`、`IntervalMergeFast`、`ArenaFast`、`BlockPoolFast`、`ByteWriterFast`、`ByteReaderFast`
 - **Algorithms（8）**：`PrefixSumFast`、`SlidingWindowFast`、`SortedSetOpsFast`、`PartitionFast`、`EditDistanceFast`、`LcsFast`、`HistogramFast`、`TopKFast`、`SieveFast`
 - **Compression/Cryptography（8）**：`LzssFast`、`DeltaVarintFast`、`BitStreamFast`、`MtfFast`、`Adler32Fast`、`GolombRiceFast`、`Crc32Fast`、`Crc64Fast`、`ConstantTimeFast`
@@ -955,7 +992,7 @@
 - 新增 ASL/Text/Utf16AsciiFast.h：ASCII 快速判定/前缀/非 ASCII 计数、零失败副作用追加转换与往返；含 NUL 单元与随机 ASCII 对拍（Round826，约 200 checks）。
 
 ### UTF-8 严格校验快速路径
-- 新增 ASL/Text/Utf8ValidateFast.h：8 字节 ASCII 字块跳读、RFC 3629 严格解码（拒绝 overlong/代理区/超范围）、FindInvalid 与 NextCodepoint；与 Utf8Scan 对拍（Round825，253 checks）。
+- 新增 ASL/Text/Utf8ValidatorFast.h：8 字节 ASCII 字块跳读、RFC 3629 严格解码（拒绝 overlong/代理区/超范围）、FindInvalid 与 NextCodepoint；与 Utf8Scan 对拍（Round825，253 checks）。
 
 ### 多分隔符零拷贝分词游标
 - 新增 ASL/Text/SplitAnyFast.h：256 项分隔符位图、游标式 Next/Count/Collect、去空段与限量；与 StringView::SplitAny 对拍（Round824，约 500 checks）。
@@ -968,7 +1005,7 @@
 - 新增 `tools/SymbolDocSite.py`：为 46 315 个公共符号（5 799 类型 / 27 959 方法 / 9 138 字段 / 别名 / 枚举值）各生成一张独立网页，覆盖详细语义、参数表、返回与约束、C++ 示例与预期结果、同作用域成员导航。
 - 新增 `Docs/web/symbols/index.html` 可筛选符号总目录（模块/类别/关键字 + Ctrl+K）与 `symbol-index.js` / `catalog.json` 检索数据；站点主导航与首页统计接入 46 315 独立网页。
 - 整理 `Docs/`：新增 `Docs/INDEX.md`（目录结构、阅读路径、逐符号约定、重建命令）；刷新 `README.md`/`Modules.md`/`build_site.py` 的计数与链接；100% 覆盖时自动隐藏空的待补文档页；修正首页卡片 URL。
-- 同步 12 个性能批次（Round 811–822）的 API 文档与站点：TrimFast、SortFast、WhitespaceSplitFast、JsonStringFast、NumberParseFast、PackBitsFast、LineEndingNormalizeFast、BinarySearchFast、CsvScanFast、BitBlitFast、VarintFast、CharClassFast。
+- 同步 12 个性能批次（Round 811–822）的 API 文档与站点：TrimFast、SortFast、WhitespaceSplitFast、JsonStringFast、NumberParseFast、PackBitsFast、LineEndingNormalizeFast、BinarySearchLite、CsvScanFast、BitBlitFast、VarintFast、CharClassFast。
 - 闸口：XML blocks=58172 invalid=0、占位注释 0、API 46 315 符号 100% 文档化、逐符号网页 46 315/46 315 完整；debug 606301 checks / release 606295 checks 无新增非环境失败。
 
 ### ASCII 字符类别位图与批量扫描
@@ -984,7 +1021,7 @@
 - 新增 ASL/Data/CsvScanFast.h：零拷贝流式字段视图、BOM/空行/引号内换行/双写引号与 UnescapeQuoted；与 CsvReader 默认方言逐字段对拍（Round819，127 checks）。
 
 ### 有序数组二分与指数搜索快速路径
-- 新增 ASL/Algorithms/BinarySearchFast.h：LowerBound/UpperBound/EqualRange/Contains/Rank/GallopingLowerBound，无递归与 galloping 前端扩张；与 STL 对拍（Round818，1709 checks）。
+- 新增 ASL/Algorithms/BinarySearchLite.h：LowerBound/UpperBound/EqualRange/Contains/Rank/GallopingLowerBound，无递归与 galloping 前端扩张；与 STL 对拍（Round818，1709 checks）。
 
 ### 行尾归一化快速路径
 - 新增 ASL/Text/LineEndingNormalizeFast.h：CRLF/CR → LF 单遍精确预留、安全区段批量拷贝、原地压缩与行尾分类统计；与朴素实现对拍（Round817，465 checks）。

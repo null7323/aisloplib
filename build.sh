@@ -2329,6 +2329,206 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/NuspecManifest.h"
         # 第 1431 批（CBOR 诊断记法）
         "ASL/Formats/CborDiagnostic.h"
+        # 第 1432 批（四路展开求和）
+        "ASL/Algorithms/SumUInt64Fast.h"
+        # 第 1433 批（成对扫描极值）
+        "ASL/Algorithms/MinMaxPairScan.h"
+        # 第 1434 批（无分支条件计数）
+        "ASL/Algorithms/CountLessThanFast.h"
+        # 第 1435 批（无分支二分下界）
+        "ASL/Algorithms/LowerBoundBranchless.h"
+        # 第 1436 批（无分支二分上界）
+        "ASL/Algorithms/UpperBoundBranchless.h"
+        # 第 1437 批（三路二分查找）
+        "ASL/Algorithms/BinarySearchFast.h"
+        # 第 1438 批（允许重叠块拷贝）
+        "ASL/Algorithms/CopyOverlapFast.h"
+        # 第 1439 批（字典序块比较）
+        "ASL/Algorithms/CompareBlocksFast.h"
+        # 第 1440 批（定长块混合哈希）
+        "ASL/Algorithms/HashBlocksFast.h"
+        # 第 1441 批（按块异或折叠）
+        "ASL/Algorithms/XorBlocksFast.h"
+        # 第 1442 批（逐块加减饱和）
+        "ASL/Algorithms/AddBlocksFast.h"
+        # 第 1443 批（乘加与缩放）
+        "ASL/Algorithms/MulAddBlocksFast.h"
+        # 第 1444 批（平方和与内积）
+        "ASL/Algorithms/SumSquaresFast.h"
+        # 第 1445 批（一趟扫描方差）
+        "ASL/Algorithms/VarianceOnePassFast.h"
+        # 第 1446 批（互相关与最佳滞后）
+        "ASL/Algorithms/CrossCorrelationFast.h"
+        # 第 1447 批（滑动窗口和）
+        "ASL/Algorithms/MovingSumFast.h"
+        # 第 1448 批（整数滑动平均）
+        "ASL/Algorithms/MovingAverageFixed.h"
+        # 第 1449 批（异或前缀和）
+        "ASL/Algorithms/PrefixXorScan.h"
+        # 第 1450 批（后缀和与后缀极值）
+        "ASL/Algorithms/SuffixSumScan.h"
+        # 第 1451 批（最小值下标）
+        "ASL/Algorithms/ArgMinScan.h"
+        # 第 1452 批（最大值下标）
+        "ASL/Algorithms/ArgMaxScan.h"
+        # 第 1453 批（前K大有界收集）
+        "ASL/Algorithms/TopKSelect.h"
+        # 第 1454 批（中位数的中位数选主元）
+        "ASL/Algorithms/MedianOfMediansLite.h"
+        # 第 1455 批（三路划分快速选择）
+        "ASL/Algorithms/QuickSelectLite.h"
+        # 第 1456 批（小数组插入排序）
+        "ASL/Algorithms/InsertionSortSmall.h"
+        # 第 1457 批（希尔排序增量）
+        "ASL/Algorithms/ShellSortGaps.h"
+        # 第 1458 批（梳排序）
+        "ASL/Algorithms/CombSortLite.h"
+        # 第 1459 批（二分插入排序）
+        "ASL/Algorithms/BinaryInsertionSort.h"
+        # 第 1460 批（原地归并有序段）
+        "ASL/Algorithms/MergeSortedInPlace.h"
+        # 第 1461 批（字节计数排序）
+        "ASL/Algorithms/CountingSortBytes.h"
+        # 第 1462 批（基256基数排序）
+        "ASL/Algorithms/RadixSortU32Lite.h"
+        # 第 1463 批（分桶直方图）
+        "ASL/Algorithms/BucketHistogram.h"
+        # 第 1464 批（稳定划分）
+        "ASL/Algorithms/StablePartitionLite.h"
+        # 第 1465 批（三路就地划分）
+        "ASL/Algorithms/ThreeWayPartition.h"
+        # 第 1466 批（三值数组分组）
+        "ASL/Algorithms/DutchFlagSort.h"
+        # 第 1467 批（大顶堆建堆与出入堆）
+        "ASL/Algorithms/HeapifyFast.h"
+        # 第 1468 批（区间内堆下沉）
+        "ASL/Algorithms/SiftDownRange.h"
+        # 第 1469 批（定长堆选第K小）
+        "ASL/Algorithms/KthSmallestHeap.h"
+        # 第 1470 批（原地翻转单词）
+        "ASL/Text/ReverseWordsFast.h"
+        # 第 1471 批（空白裁剪边界）
+        "ASL/Text/TrimWhitespaceFast.h"
+        # 第 1472 批（制表符展开）
+        "ASL/Text/TabExpandFast.h"
+        # 第 1473 批（转义需求统计）
+        "ASL/Text/EscapeCountFast.h"
+        # 第 1474 批（UTF-8合法性校验）
+        "ASL/Text/Utf8ValidateFast.h"
+        # 第 1475 批（UTF-8码点计数）
+        "ASL/Text/Utf8LengthFast.h"
+        # 第 1476 批（批量最大公约数）
+        "ASL/Algorithms/GcdBulkFast.h"
+        # 第 1477 批（稀疏数组下标收集）
+        "ASL/Algorithms/SparseIndexOfFast.h"
+        # 第 1478 批（浮点ULP距离）
+        "ASL/Algorithms/FloatUlpCompare.h"
+        # 第 1479 批（括号深度与配对）
+        "ASL/Text/BracketDepthScan.h"
+        # 第 1480 批（缩进宽度分析）
+        "ASL/Text/IndentProfileScan.h"
+        # 第 1481 批（忽略大小写文本哈希）
+        "ASL/Text/CaseFoldHashFast.h"
+        # 第 1482 批（极简CSS规则扫描）
+        "ASL/Formats/CssStylesheetMini.h"
+        # 第 1483 批（iCalendar重复规则）
+        "ASL/Formats/IcalendarRrule.h"
+        # 第 1484 批（vCard联系卡片）
+        "ASL/Formats/VcardContact.h"
+        # 第 1485 批（ASS字幕）
+        "ASL/Formats/AssSubtitles.h"
+        # 第 1486 批（WebVTT字幕）
+        "ASL/Formats/WebvttSubtitles.h"
+        # 第 1487 批（M3U播放列表）
+        "ASL/Formats/PlaylistM3u.h"
+        # 第 1488 批（PLS播放列表）
+        "ASL/Formats/PlsPlaylist.h"
+        # 第 1489 批（ASX播放列表）
+        "ASL/Formats/AsxPlaylist.h"
+        # 第 1490 批（RSS与Atom订阅源）
+        "ASL/Formats/RssAtomFeed.h"
+        # 第 1491 批（OPML大纲）
+        "ASL/Formats/OpmlOutline.h"
+        # 第 1492 批（humans.txt）
+        "ASL/Formats/HumansTxt.h"
+        # 第 1493 批（ads.txt记录）
+        "ASL/Formats/AdsTxt.h"
+        # 第 1494 批（Netscape cookie文件）
+        "ASL/Formats/NetscapeCookies.h"
+        # 第 1495 批（WARC记录头）
+        "ASL/Formats/WarcRecord.h"
+        # 第 1496 批（HAR归档）
+        "ASL/Formats/HarArchive.h"
+        # 第 1497 批（HLS媒体播放列表）
+        "ASL/Formats/HlsPlaylist.h"
+        # 第 1498 批（Open Graph元标签）
+        "ASL/Formats/OpenGraphTags.h"
+        # 第 1499 批（ID3v2标签头）
+        "ASL/Formats/Id3v2Tag.h"
+        # 第 1500 批（Vorbis注释块）
+        "ASL/Formats/VorbisComment.h"
+        # 第 1501 批（glTF资产摘要）
+        "ASL/Formats/GltfJson.h"
+        # 第 1502 批（COLLADA场景）
+        "ASL/Formats/ColladaXml.h"
+        # 第 1503 批（X3D场景）
+        "ASL/Formats/X3dScene.h"
+        # 第 1504 批（pcap文件头）
+        "ASL/Formats/PcapGlobalHeader.h"
+        # 第 1505 批（pcapng块）
+        "ASL/Formats/PcapngBlock.h"
+        # 第 1506 批（ELF文件头）
+        "ASL/Formats/ElfHeader.h"
+        # 第 1507 批（Mach-O文件头）
+        "ASL/Formats/MachOHeader.h"
+        # 第 1508 批（tar文件头）
+        "ASL/Formats/TarHeader.h"
+        # 第 1509 批（cpio条目）
+        "ASL/Formats/CpioArchive.h"
+        # 第 1510 批（ZIP扩展字段）
+        "ASL/Formats/Zip64Extra.h"
+        # 第 1511 批（gzip成员头）
+        "ASL/Formats/GzipHeader.h"
+        # 第 1512 批（xz流头与尾）
+        "ASL/Formats/XzHeader.h"
+        # 第 1513 批（Zstandard帧头）
+        "ASL/Formats/ZstdFrameHeader.h"
+        # 第 1514 批（LZ4帧头）
+        "ASL/Formats/Lz4FrameHeader.h"
+        # 第 1515 批（Brotli流识别）
+        "ASL/Formats/BrotliStreamHeader.h"
+        # 第 1516 批（ISOBMFF盒）
+        "ASL/Formats/IsoBmffBox.h"
+        # 第 1517 批（RIFF块）
+        "ASL/Formats/WavRiffChunk.h"
+        # 第 1518 批（AIFF块）
+        "ASL/Formats/AiffChunk.h"
+        # 第 1519 批（au音频头）
+        "ASL/Formats/AuHeader.h"
+        # 第 1520 批（SMF头与音轨）
+        "ASL/Formats/MidiFileHeader.h"
+        # 第 1521 批（MOD模块头）
+        "ASL/Formats/ModTrackerHeader.h"
+        # 第 1522 批（FLAC元数据块）
+        "ASL/Formats/FlacMetadataBlock.h"
+        # 第 1523 批（DICOM头与元素）
+        "ASL/Formats/DicomHeader.h"
+        # 第 1524 批（PNM文件头）
+        "ASL/Formats/PnmHeader.h"
+        # 第 1525 批（BMP文件头）
+        "ASL/Formats/BmpHeader.h"
+        # 第 1526 批（TGA文件头）
+        "ASL/Formats/TgaHeader.h"
+        # 第 1527 批（ICO目录）
+        "ASL/Formats/IcoHeader.h"
+        # 第 1528 批（WebP容器块）
+        "ASL/Formats/WebpChunk.h"
+        # 第 1529 批（JPEG段）
+        "ASL/Formats/JpegSegment.h"
+        # 第 1530 批（GIF文件头）
+        "ASL/Formats/GifHeader.h"
+        # 第 1531 批（properties属性文件）
+        "ASL/Formats/PropertiesFile.h"
         # 第 1282 批（GenBank 平文件）
         "ASL/Formats/GenBankFlat.h"
         # 第 1283 批（UniProt 平文件）
