@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--diagnostics">ASL API 参考 · Diagnostics</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>31</td></tr>
-<tr><td>类型 / 别名</td><td>123</td></tr>
-<tr><td>方法 / 函数</td><td>565</td></tr>
+<tr><td>头文件</td><td>33</td></tr>
+<tr><td>类型 / 别名</td><td>125</td></tr>
+<tr><td>方法 / 函数</td><td>569</td></tr>
 <tr><td>字段</td><td>134</td></tr>
 <tr><td>枚举值</td><td>72</td></tr>
-<tr><td>符号总数</td><td>894</td></tr>
-<tr><td>已文档化</td><td>894</td></tr>
+<tr><td>符号总数</td><td>900</td></tr>
+<tr><td>已文档化</td><td>900</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogLevelName.h</code></li><li><code>ASL/Diagnostics/LogSampler.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/MetricSummary.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/PercentileRank.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/RateFromCounts.h</code></li><li><code>ASL/Diagnostics/SeverityThreshold.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/TraceIdFormat.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
+<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogLevelName.h</code></li><li><code>ASL/Diagnostics/LogLevelParse.h</code></li><li><code>ASL/Diagnostics/LogSampler.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/MetricDelta.h</code></li><li><code>ASL/Diagnostics/MetricSummary.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/PercentileRank.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/RateFromCounts.h</code></li><li><code>ASL/Diagnostics/SeverityThreshold.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/TraceIdFormat.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
 <h2 id="asl-diagnostics-activityh">ASL/Diagnostics/Activity.h</h2>
 <h4 id="activityidgenerator类型"><code>ActivityIdGenerator</code>（类型）</h4>
 <pre><code class="language-cpp">class ActivityIdGenerator {</code></pre>
@@ -1067,6 +1067,17 @@
 <pre><code class="language-cpp">static StringView Name(UInt8 level)</code></pre>
 <p>把数值日志级别映射为名称文本。</p>
 <ul><li>参数 <code>level</code>：级别数值（0 Trace 到 5 Fatal）。</li><li>返回：级别名称，未知级别返回 Unknown。</li></ul>
+<h2 id="asl-diagnostics-loglevelparseh">ASL/Diagnostics/LogLevelParse.h</h2>
+<h4 id="loglevelparse类型"><code>LogLevelParse</code>（类型）</h4>
+<pre><code class="language-cpp">class LogLevelParse final {</code></pre>
+<p>日志级别名称解析工具。</p>
+<h4 id="loglevelparseloglevelparse方法"><code>LogLevelParse::LogLevelParse</code>（方法）</h4>
+<pre><code class="language-cpp">LogLevelParse()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="loglevelparseparse方法"><code>LogLevelParse::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(StringView name, UInt8&amp; level)</code></pre>
+<p>解析日志级别名称（大小写不敏感，忽略首尾空白）。</p>
+<ul><li>参数 <code>name</code>：级别名称，如 Trace/Debug/Info/Warn/Warning/Error/Fatal。</li><li>参数 <code>level</code>：输出级别数值（0-5）。</li><li>返回：识别成功返回 true。</li></ul>
 <h2 id="asl-diagnostics-logsamplerh">ASL/Diagnostics/LogSampler.h</h2>
 <h4 id="logsampler类型"><code>LogSampler</code>（类型）</h4>
 <pre><code class="language-cpp">class LogSampler final {</code></pre>
@@ -1122,6 +1133,17 @@
 <pre><code class="language-cpp">static bool FromInt(Int32 value, LogSeverityLevel&amp; level) noexcept</code></pre>
 <p>由整数构造级别。</p>
 <ul><li>参数 <code>value</code>：整数 0..5。</li><li>参数 <code>level</code>：输出级别。</li><li>返回：范围合法返回 true。</li></ul>
+<h2 id="asl-diagnostics-metricdeltah">ASL/Diagnostics/MetricDelta.h</h2>
+<h4 id="metricdelta类型"><code>MetricDelta</code>（类型）</h4>
+<pre><code class="language-cpp">class MetricDelta final {</code></pre>
+<p>计数器样本增量计算工具。</p>
+<h4 id="metricdeltametricdelta方法"><code>MetricDelta::MetricDelta</code>（方法）</h4>
+<pre><code class="language-cpp">MetricDelta()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="metricdeltacompute方法"><code>MetricDelta::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Compute(const UInt64* samples, SizeType count, UInt64* deltas)</code></pre>
+<p>计算相邻样本之间的非负增量，样本回落时增量记为 0。</p>
+<ul><li>参数 <code>samples</code>：按时间排列的样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>deltas</code>：输出增量数组，长度至少为 count - 1。</li><li>返回：输出增量个数；样本不足 2 个返回 0。</li></ul>
 <h2 id="asl-diagnostics-metricsummaryh">ASL/Diagnostics/MetricSummary.h</h2>
 <h4 id="metricsummary类型"><code>MetricSummary</code>（类型）</h4>
 <pre><code class="language-cpp">class MetricSummary final {</code></pre>

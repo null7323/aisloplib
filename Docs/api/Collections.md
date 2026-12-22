@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 130 |
-| 类型 / 别名 | 372 |
-| 方法 / 函数 | 2406 |
+| 头文件 | 133 |
+| 类型 / 别名 | 375 |
+| 方法 / 函数 | 2415 |
 | 字段 | 75 |
 | 枚举值 | 5 |
-| 符号总数 | 2858 |
-| 已文档化 | 2858 |
+| 符号总数 | 2870 |
+| 已文档化 | 2870 |
 
 ## 头文件
 
@@ -20,12 +20,14 @@
 - `ASL/Collections/BPlusTree.h`
 - `ASL/Collections/BTree.h`
 - `ASL/Collections/BidirectionalMap.h`
+- `ASL/Collections/BinaryHeapOps.h`
 - `ASL/Collections/BinomialHeap.h`
 - `ASL/Collections/BitArray.h`
 - `ASL/Collections/BitMatrix.h`
 - `ASL/Collections/BitSet2D.h`
 - `ASL/Collections/BitpackedVector.h`
 - `ASL/Collections/BitsetCount.h`
+- `ASL/Collections/BitsetRangeOps.h`
 - `ASL/Collections/BlockRangeSum.h`
 - `ASL/Collections/BloomFilter.h`
 - `ASL/Collections/BoundedQueue.h`
@@ -100,6 +102,7 @@
 - `ASL/Collections/RangeQueries.h`
 - `ASL/Collections/RankSelectBitvector.h`
 - `ASL/Collections/RingAverage.h`
+- `ASL/Collections/RingIndex.h`
 - `ASL/Collections/RingShiftBytes.h`
 - `ASL/Collections/RoaringBitmap.h`
 - `ASL/Collections/RobinHoodHash.h`
@@ -1694,6 +1697,49 @@ UInt32 Height() const noexcept
 
 - 返回：根到叶的节点层数。
 - 说明：沿最左路径即可测得高度。由于所有叶子同深度，任何路径长度都等于树高； 该值应为 O(log_t n)，可用于调试时验证平衡不变量。
+## ASL/Collections/BinaryHeapOps.h
+
+#### `BinaryHeapOps`（类型）
+
+```cpp
+class BinaryHeapOps final {
+```
+
+二叉堆下沉与建堆工具。
+
+#### `BinaryHeapOps::BinaryHeapOps`（方法）
+
+```cpp
+BinaryHeapOps()
+```
+
+静态类，禁止实例化。
+
+#### `BinaryHeapOps::SiftDown`（方法）
+
+```cpp
+static SizeType SiftDown(Int32* data, SizeType count, SizeType index, bool maxHeap = true)
+```
+
+在二叉堆中对指定下标执行下沉调整（原地）。
+
+- 参数 `data`：堆数组。
+- 参数 `count`：元素个数。
+- 参数 `index`：起始下标。
+- 参数 `maxHeap`：true 为大根堆，false 为小根堆。
+- 返回：元素最终停留的下标；参数非法返回原下标。
+#### `BinaryHeapOps::Heapify`（方法）
+
+```cpp
+static SizeType Heapify(Int32* data, SizeType count, bool maxHeap = true)
+```
+
+原地把数组整理为二叉堆。
+
+- 参数 `data`：数组。
+- 参数 `count`：元素个数。
+- 参数 `maxHeap`：true 为大根堆，false 为小根堆。
+- 返回：堆元素个数；空数组返回 0。
 ## ASL/Collections/BitArray.h
 
 #### `BitArray`（类型）
@@ -2199,6 +2245,63 @@ static SizeType Count(const UInt8* bits, SizeType bitCount)
 
 - 参数 `bits`：位图字节数组。
 - 参数 `bitCount`：有效位数，超出部分忽略。
+- 返回：置位数量。
+## ASL/Collections/BitsetRangeOps.h
+
+#### `BitsetRangeOps`（类型）
+
+```cpp
+class BitsetRangeOps final {
+```
+
+位图区间置位/清零/计数工具。
+
+#### `BitsetRangeOps::BitsetRangeOps`（方法）
+
+```cpp
+BitsetRangeOps()
+```
+
+静态类，禁止实例化。
+
+#### `BitsetRangeOps::SetRange`（方法）
+
+```cpp
+static SizeType SetRange(UInt8* bits, SizeType bitCount, SizeType from, SizeType to)
+```
+
+把位图中 [from, to) 区间内置位，返回新置位数量。
+
+- 参数 `bits`：位图字节数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `from`：区间起点（含）。
+- 参数 `to`：区间终点（不含），超出 bitCount 时截断。
+- 返回：本次从 0 变为 1 的位数。
+#### `BitsetRangeOps::ClearRange`（方法）
+
+```cpp
+static SizeType ClearRange(UInt8* bits, SizeType bitCount, SizeType from, SizeType to)
+```
+
+把位图中 [from, to) 区间内清位，返回新清零数量。
+
+- 参数 `bits`：位图字节数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `from`：区间起点（含）。
+- 参数 `to`：区间终点（不含），超出 bitCount 时截断。
+- 返回：本次从 1 变为 0 的位数。
+#### `BitsetRangeOps::CountRange`（方法）
+
+```cpp
+static SizeType CountRange(const UInt8* bits, SizeType bitCount, SizeType from, SizeType to)
+```
+
+统计位图 [from, to) 区间内置位数量。
+
+- 参数 `bits`：位图字节数组。
+- 参数 `bitCount`：有效位数。
+- 参数 `from`：区间起点（含）。
+- 参数 `to`：区间终点（不含），超出 bitCount 时截断。
 - 返回：置位数量。
 ## ASL/Collections/BlockRangeSum.h
 
@@ -11958,7 +12061,7 @@ void Clear() noexcept
 class IntValueIndex final {
 ```
 
-小型整数键值索引。
+整数键值索引（期望 O(1) 查询，保持插入顺序）。
 
 #### `IntValueIndex::Set`（方法）
 
@@ -16766,6 +16869,36 @@ void Reset() noexcept
 
 清空样本但保留容量。
 
+## ASL/Collections/RingIndex.h
+
+#### `RingIndex`（类型）
+
+```cpp
+class RingIndex final {
+```
+
+环形下标推进工具。
+
+#### `RingIndex::RingIndex`（方法）
+
+```cpp
+RingIndex()
+```
+
+静态类，禁止实例化。
+
+#### `RingIndex::Advance`（方法）
+
+```cpp
+static SizeType Advance(SizeType index, SizeType delta, SizeType size)
+```
+
+在指定大小的环上推进下标，避免加法溢出。
+
+- 参数 `index`：当前下标，可大于 size。
+- 参数 `delta`：前进步数。
+- 参数 `size`：环大小，需大于 0。
+- 返回：推进后的新下标；size 为 0 返回 InvalidIndex。
 ## ASL/Collections/RingShiftBytes.h
 
 #### `RingShiftBytes`（类型）

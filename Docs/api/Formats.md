@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 199 |
-| 类型 / 别名 | 641 |
-| 方法 / 函数 | 1132 |
+| 头文件 | 201 |
+| 类型 / 别名 | 643 |
+| 方法 / 函数 | 1136 |
 | 字段 | 1649 |
 | 枚举值 | 271 |
-| 符号总数 | 3693 |
-| 已文档化 | 3693 |
+| 符号总数 | 3699 |
+| 已文档化 | 3699 |
 
 ## 头文件
 
@@ -45,6 +45,7 @@
 - `ASL/Formats/Crontab.h`
 - `ASL/Formats/Csv.h`
 - `ASL/Formats/CsvDelimiterDetect.h`
+- `ASL/Formats/CsvRecordCount.h`
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/DesktopEntry.h`
@@ -158,6 +159,7 @@
 - `ASL/Formats/Sarif.h`
 - `ASL/Formats/Sdp.h`
 - `ASL/Formats/Semver.h`
+- `ASL/Formats/SemverBump.h`
 - `ASL/Formats/SemverRange.h`
 - `ASL/Formats/Sexpr.h`
 - `ASL/Formats/Sf2SoundFont.h`
@@ -4933,6 +4935,34 @@ static bool Detect(StringView sample, char& delimiter, StringView candidates = S
 - 参数 `delimiter`：输出分隔符。
 - 参数 `candidates`：候选字符集，默认逗号、分号、制表符、竖线。
 - 返回：存在出现次数大于 0 的候选返回 true。
+## ASL/Formats/CsvRecordCount.h
+
+#### `CsvRecordCount`（类型）
+
+```cpp
+class CsvRecordCount final {
+```
+
+CSV 记录数统计工具。
+
+#### `CsvRecordCount::CsvRecordCount`（方法）
+
+```cpp
+CsvRecordCount()
+```
+
+静态类，禁止实例化。
+
+#### `CsvRecordCount::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text)
+```
+
+统计 CSV 文本中的记录数，正确处理引号内换行与双引号转义。
+
+- 参数 `text`：CSV 文本。
+- 返回：记录数量；空文本返回 0。
 ## ASL/Formats/CueSheet.h
 
 #### `CueIndex`（类型）
@@ -23210,6 +23240,36 @@ bool Satisfies(StringView range) const
 - 参数 `range`：范围；空串表示任意版本。
 - 返回：满足返回 true。
 - 说明：多个范围用 `||` 分隔；同一范围内用空格或逗号分隔多个条件。
+## ASL/Formats/SemverBump.h
+
+#### `SemverBump`（类型）
+
+```cpp
+class SemverBump final {
+```
+
+SemVer 版本号递增工具。
+
+#### `SemverBump::SemverBump`（方法）
+
+```cpp
+SemverBump()
+```
+
+静态类，禁止实例化。
+
+#### `SemverBump::Bump`（方法）
+
+```cpp
+static bool Bump(StringView version, UInt32 component, String& output)
+```
+
+递增三段式语义化版本号的指定段并清零低位段。
+
+- 参数 `version`：输入版本，形如 major.minor.patch。
+- 参数 `component`：0 主版本、1 次版本、2 修订号。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：格式合法且未溢出返回 true。
 ## ASL/Formats/SemverRange.h
 
 #### `SemverVersion`（类型）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 35 |
-| 类型 / 别名 | 106 |
-| 方法 / 函数 | 682 |
+| 头文件 | 37 |
+| 类型 / 别名 | 108 |
+| 方法 / 函数 | 688 |
 | 字段 | 16 |
 | 枚举值 | 52 |
-| 符号总数 | 856 |
-| 已文档化 | 856 |
+| 符号总数 | 864 |
+| 已文档化 | 864 |
 
 ## 头文件
 
@@ -18,9 +18,11 @@
 - `ASL/Runtime/Backoff.h`
 - `ASL/Runtime/BackoffDelay.h`
 - `ASL/Runtime/ByteOrderText.h`
+- `ASL/Runtime/ByteSwapLite.h`
 - `ASL/Runtime/CompilerServices.h`
 - `ASL/Runtime/Console.h`
 - `ASL/Runtime/Convert.h`
+- `ASL/Runtime/DurationParseLite.h`
 - `ASL/Runtime/Environment.h`
 - `ASL/Runtime/Exceptions.h`
 - `ASL/Runtime/FormatMillis.h`
@@ -288,6 +290,54 @@ static const char* Format(bool littleEndian) noexcept
 
 - 参数 `littleEndian`：是否小端。
 - 返回：静态名称。
+## ASL/Runtime/ByteSwapLite.h
+
+#### `ByteSwapLite`（类型）
+
+```cpp
+class ByteSwapLite final {
+```
+
+字节序翻转工具工具。
+
+#### `ByteSwapLite::ByteSwapLite`（方法）
+
+```cpp
+ByteSwapLite()
+```
+
+静态类，禁止实例化。
+
+#### `ByteSwapLite::Swap16`（方法）
+
+```cpp
+static UInt16 Swap16(UInt16 value) noexcept
+```
+
+翻转 16 位整数字节序。
+
+- 参数 `value`：输入值。
+- 返回：字节交换后的值。
+#### `ByteSwapLite::Swap32`（方法）
+
+```cpp
+static UInt32 Swap32(UInt32 value) noexcept
+```
+
+翻转 32 位整数字节序。
+
+- 参数 `value`：输入值。
+- 返回：字节交换后的值。
+#### `ByteSwapLite::Swap64`（方法）
+
+```cpp
+static UInt64 Swap64(UInt64 value) noexcept
+```
+
+翻转 64 位整数字节序。
+
+- 参数 `value`：输入值。
+- 返回：字节交换后的值。
 ## ASL/Runtime/CompilerServices.h
 
 #### `Unsafe`（类型）
@@ -1842,6 +1892,35 @@ static bool TryFromHexString(StringView text, Collections::List<Byte>& output) n
 - 参数 `text`：十六进制视图。
 - 参数 `output`：解码结果。
 - 返回：合法时为 true。
+## ASL/Runtime/DurationParseLite.h
+
+#### `DurationParseLite`（类型）
+
+```cpp
+class DurationParseLite final {
+```
+
+时长文本解析为毫秒工具。
+
+#### `DurationParseLite::DurationParseLite`（方法）
+
+```cpp
+DurationParseLite()
+```
+
+静态类，禁止实例化。
+
+#### `DurationParseLite::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt64& millis)
+```
+
+解析由数字与 h/m/s/ms 单位组成的紧凑时长文本。
+
+- 参数 `text`：时长文本，例如 1h2m3s 或 1500ms。
+- 参数 `millis`：输出毫秒数。
+- 返回：格式合法且无溢出返回 true。
 ## ASL/Runtime/Environment.h
 
 #### `FromWide`（方法）

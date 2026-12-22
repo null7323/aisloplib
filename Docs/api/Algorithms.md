@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 193 |
-| 类型 / 别名 | 297 |
-| 方法 / 函数 | 1219 |
+| 头文件 | 197 |
+| 类型 / 别名 | 301 |
+| 方法 / 函数 | 1229 |
 | 字段 | 206 |
 | 枚举值 | 19 |
-| 符号总数 | 1741 |
-| 已文档化 | 1741 |
+| 符号总数 | 1755 |
+| 已文档化 | 1755 |
 
 ## 头文件
 
@@ -50,6 +50,7 @@
 - `ASL/Algorithms/FastWalshHadamard.h`
 - `ASL/Algorithms/FmIndex.h`
 - `ASL/Algorithms/FractalTreeIndex.h`
+- `ASL/Algorithms/GcdLcm.h`
 - `ASL/Algorithms/GlobalMinCut.h`
 - `ASL/Algorithms/GomoryHuTree.h`
 - `ASL/Algorithms/GraphAlgorithms.h`
@@ -61,8 +62,10 @@
 - `ASL/Algorithms/HeavyLightDecomposition.h`
 - `ASL/Algorithms/HilbertCurve.h`
 - `ASL/Algorithms/HyperLogLogLite.h`
+- `ASL/Algorithms/IntPower.h`
 - `ASL/Algorithms/IntervalUnion.h`
 - `ASL/Algorithms/IntroSortLite.h`
+- `ASL/Algorithms/IsPrime.h`
 - `ASL/Algorithms/KShortestPaths.h`
 - `ASL/Algorithms/KthSmallest.h`
 - `ASL/Algorithms/LevenshteinAutomaton.h`
@@ -109,6 +112,7 @@
 - `ASL/Algorithms/RadixSortLsd.h`
 - `ASL/Algorithms/RadixTree.h`
 - `ASL/Algorithms/RangeStructures.h`
+- `ASL/Algorithms/RangeSum.h`
 - `ASL/Algorithms/RendezvousHashing.h`
 - `ASL/Algorithms/ReservoirSampling.h`
 - `ASL/Algorithms/RotateRight.h`
@@ -4571,6 +4575,46 @@ FmIndexStats Stats() const noexcept
 索引的空间与规模统计。
 
 - 返回：长度、字母表大小、采样步长与字节数估算。
+## ASL/Algorithms/GcdLcm.h
+
+#### `GcdLcm`（类型）
+
+```cpp
+class GcdLcm final {
+```
+
+最大公约数与最小公倍数工具。
+
+#### `GcdLcm::GcdLcm`（方法）
+
+```cpp
+GcdLcm()
+```
+
+静态类，禁止实例化。
+
+#### `GcdLcm::Gcd`（方法）
+
+```cpp
+static Int64 Gcd(Int64 left, Int64 right)
+```
+
+求两个有符号 64 位整数的最大公约数（结果非负）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：最大公约数；两数均为 0 时返回 0。
+#### `GcdLcm::Lcm`（方法）
+
+```cpp
+static Int64 Lcm(Int64 left, Int64 right)
+```
+
+求两个有符号 64 位整数的最小公倍数（结果非负）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：最小公倍数；任一为 0 或结果超出 Int64 正值上限时返回 0。
 ## ASL/Algorithms/GraphAlgorithms.h
 
 #### `kNoVertex`（字段）
@@ -6064,6 +6108,64 @@ bool PathSum(UInt32 a, UInt32 b, Int64& sum) const noexcept
 - 参数 `b`：终点。
 - 参数 `sum`：输出和。
 - 返回：两端合法且在同一棵树返回 true。
+## ASL/Algorithms/IntPower.h
+
+#### `IntPower`（类型）
+
+```cpp
+class IntPower final {
+```
+
+整数幂与溢出检测工具。
+
+#### `IntPower::IntPower`（方法）
+
+```cpp
+IntPower()
+```
+
+静态类，禁止实例化。
+
+#### `IntPower::Pow`（方法）
+
+```cpp
+static bool Pow(Int64 base, UInt32 exponent, Int64& result)
+```
+
+计算整数幂并检测 Int64 正值上限溢出。
+
+- 参数 `base`：底数。
+- 参数 `exponent`：非负指数。
+- 参数 `result`：输出幂结果。
+- 返回：未溢出返回 true；溢出返回 false 且不修改 result。
+## ASL/Algorithms/IsPrime.h
+
+#### `IsPrime`（类型）
+
+```cpp
+class IsPrime final {
+```
+
+试除法素性判定工具。
+
+#### `IsPrime::IsPrime`（方法）
+
+```cpp
+IsPrime()
+```
+
+静态类，禁止实例化。
+
+#### `IsPrime::Check`（方法）
+
+```cpp
+static bool Check(UInt32 value)
+```
+
+用试除法判定 32 位无符号整数是否为素数。
+
+- 参数 `value`：待判定整数。
+- 返回：是素数返回 true。
 ## ASL/Algorithms/KShortestPaths.h
 
 #### `KShortestEdge`（类型）
@@ -8977,6 +9079,50 @@ SizeType Distance(UInt32 a, UInt32 b) const noexcept
 - 参数 `a`：第一个节点。
 - 参数 `b`：第二个节点。
 - 返回：边数；不在同一棵树返回 `Unreachable`。
+## ASL/Algorithms/RangeSum.h
+
+#### `RangeSum`（类型）
+
+```cpp
+class RangeSum final {
+```
+
+前缀和构建与区间求和工具。
+
+#### `RangeSum::RangeSum`（方法）
+
+```cpp
+RangeSum()
+```
+
+静态类，禁止实例化。
+
+#### `RangeSum::Build`（方法）
+
+```cpp
+static SizeType Build(const Int32* data, SizeType count, Int64* prefix)
+```
+
+构建长度为 count + 1 的前缀和数组，prefix[0] = 0。
+
+- 参数 `data`：输入数组，可为空指针当 count 为 0。
+- 参数 `count`：元素个数。
+- 参数 `prefix`：输出前缀和缓冲区，长度至少为 count + 1。
+- 返回：写出的前缀数组长度；参数非法返回 0。
+#### `RangeSum::Query`（方法）
+
+```cpp
+static bool Query(const Int64* prefix, SizeType prefixCount, SizeType left, SizeType right, Int64& sum)
+```
+
+查询半开区间 [left, right) 的元素和。
+
+- 参数 `prefix`：前缀和数组。
+- 参数 `prefixCount`：前缀和数组长度。
+- 参数 `left`：区间起点（含）。
+- 参数 `right`：区间终点（不含）。
+- 参数 `sum`：输出区间和。
+- 返回：区间合法返回 true。
 ## ASL/Algorithms/RotateRight.h
 
 #### `RotateRight`（类型）

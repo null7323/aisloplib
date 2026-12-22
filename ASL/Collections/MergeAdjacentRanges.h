@@ -27,7 +27,7 @@ namespace ASL::Collections
             Int32 curStart = starts[0], curEnd = ends[0];
             for (SizeType i = 1; i < count; ++i)
             {
-                if (starts[i] <= curEnd + 1)
+                if (static_cast<Int64>(starts[i]) <= static_cast<Int64>(curEnd) + 1)
                 {
                     if (ends[i] > curEnd) { curEnd = ends[i]; }
                 }

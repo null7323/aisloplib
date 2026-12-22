@@ -4,6 +4,8 @@
 #define ASL_CODEDOM_USINGDIRECTIVESORT_H
 #include "../Core/Types.h"
 #include "../String.h"
+#include <algorithm>
+#include <vector>
 namespace ASL::CodeDom
 {
     /// <summary>using 指令排序工具。</summary>
@@ -13,58 +15,58 @@ namespace ASL::CodeDom
         /// <summary>静态类，禁止实例化。</summary>
         UsingDirectiveSort() = delete;
         /// <summary>提取并字典序排序以 using 开头的指令行。</summary>
-        /// <param name="text">输入源码文本。</param>
+        /// <param name="text">输入源码文本，行数不设上限。</param>
         /// <param name="output">输出排序后的指令行（先清空）。</param>
         /// <returns>排序后的指令行数。</returns>
         static SizeType Sort(StringView text, String& output)
         {
             output.Clear();
-            SizeType lines[256] = {};
-            SizeType starts[256] = {}, lengths[256] = {}, count = 0;
+            struct LineSpan
+            {
+                SizeType Start;
+                SizeType Length;
+            };
+            std::vector<LineSpan> lines;
             SizeType lineStart = 0;
-            for (SizeType i = 0; i <= text.Length() && count < 256; ++i)
+            for (SizeType i = 0; i <= text.Length(); ++i)
             {
                 if (i == text.Length() || text[i] == '\n')
                 {
                     SizeType end = i;
                     if (end > lineStart && text[end - 1] == '\r') { --end; }
-                    if (end - lineStart >= 5)
+                    if (end - lineStart >= 6)
                     {
-                        bool isUsing = true;
                         const char prefix[5] = {'u','s','i','n','g'};
+                        bool isUsing = true;
                         for (SizeType k = 0; k < 5; ++k)
                         {
                             if (text[lineStart + k] != prefix[k]) { isUsing = false; break; }
                         }
                         if (isUsing && (text[lineStart + 5] == ' ' || text[lineStart + 5] == '\t'))
                         {
-                            starts[count] = lineStart;
-                            lengths[count] = end - lineStart;
-                            lines[count] = count;
-                            ++count;
+                            lines.push_back({lineStart, end - lineStart});
                         }
                     }
                     lineStart = i + 1;
                 }
             }
-            for (SizeType i = 1; i < count; ++i)
+            std::sort(lines.begin(), lines.end(),
+                      [&text](const LineSpan& left, const LineSpan& right)
             {
-                const SizeType cur = lines[i];
-                SizeType j = i;
-                while (j > 0 && CompareLine(text, starts[lines[j - 1]], lengths[lines[j - 1]],
-                                            starts[cur], lengths[cur]) > 0)
+                const int order = CompareLine(text, left.Start, left.Length,
+                                              right.Start, right.Length);
+                if (order != 0) { return order < 0; }
+                return left.Start < right.Start;
+            });
+            for (SizeType i = 0; i < lines.size(); ++i)
+            {
+                for (SizeType k = 0; k < lines[i].Length; ++k)
                 {
-                    lines[j] = lines[j - 1];
-                    --j;
+                    output.PushBack(text[lines[i].Start + k]);
                 }
-                lines[j] = cur;
+                if (i + 1 < lines.size()) { output.PushBack('\n'); }
             }
-            for (SizeType i = 0; i < count; ++i)
-            {
-                for (SizeType k = 0; k < lengths[lines[i]]; ++k) { output.PushBack(text[starts[lines[i]] + k]); }
-                if (i + 1 < count) { output.PushBack('\n'); }
-            }
-            return count;
+            return lines.size();
         }
     private:
         /// <summary>按字节字典序比较两行文本。</summary>

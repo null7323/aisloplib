@@ -36,9 +36,11 @@ namespace ASL::Collections
             current.Count = 1;
             for (SizeType i = 1; i < count; ++i)
             {
-                if (sorted[i] == sorted[i - 1] || sorted[i] == sorted[i - 1] + 1)
+                const Int64 previous = sorted[i - 1];
+                const Int64 value = sorted[i];
+                if (value == previous || (value > previous && value - previous == 1))
                 {
-                    if (sorted[i] != sorted[i - 1]) { ++current.Count; }
+                    if (value != previous) { ++current.Count; }
                 }
                 else
                 {

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 107 |
-| 类型 / 别名 | 352 |
-| 方法 / 函数 | 1357 |
+| 头文件 | 109 |
+| 类型 / 别名 | 354 |
+| 方法 / 函数 | 1361 |
 | 字段 | 584 |
 | 枚举值 | 436 |
-| 符号总数 | 2729 |
-| 已文档化 | 2729 |
+| 符号总数 | 2735 |
+| 已文档化 | 2735 |
 
 ## 头文件
 
@@ -29,6 +29,7 @@
 - `ASL/Net/HttpBearer.h`
 - `ASL/Net/HttpCacheControl.h`
 - `ASL/Net/HttpETag.h`
+- `ASL/Net/HttpFieldSplit.h`
 - `ASL/Net/HttpForwardedFor.h`
 - `ASL/Net/HttpHeaderScan.h`
 - `ASL/Net/HttpLanguage.h`
@@ -77,6 +78,7 @@
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
 - `ASL/Net/UrlHostExtract.h`
+- `ASL/Net/UrlPercentDecode.h`
 - `ASL/Net/UrlPortNormalize.h`
 - `ASL/Net/UrlQueryHasKey.h`
 - `ASL/Net/Web.h`
@@ -1468,6 +1470,36 @@ static bool StrongEquals(StringView left, StringView right)
 - 参数 `left`：左 ETag。
 - 参数 `right`：右 ETag。
 - 返回：弱标记与标签值都相同返回 true。
+## ASL/Net/HttpFieldSplit.h
+
+#### `HttpFieldSplit`（类型）
+
+```cpp
+class HttpFieldSplit final {
+```
+
+HTTP 头字段拆分工具。
+
+#### `HttpFieldSplit::HttpFieldSplit`（方法）
+
+```cpp
+HttpFieldSplit()
+```
+
+静态类，禁止实例化。
+
+#### `HttpFieldSplit::Split`（方法）
+
+```cpp
+static bool Split(StringView line, StringView& name, StringView& value)
+```
+
+按首个冒号拆分 HTTP 头行并裁剪两侧空白。
+
+- 参数 `line`：头行文本。
+- 参数 `name`：输出字段名视图。
+- 参数 `value`：输出字段值视图。
+- 返回：存在非空字段名返回 true。
 ## ASL/Net/HttpForwardedFor.h
 
 #### `HttpForwardedFor`（类型）
@@ -10065,6 +10097,35 @@ static bool Extract(StringView url, String& host)
 - 参数 `url`：绝对 URL 文本。
 - 参数 `host`：输出主机（IPv6 不含方括号）。
 - 返回：含合法 scheme 与主机返回 true。
+## ASL/Net/UrlPercentDecode.h
+
+#### `UrlPercentDecode`（类型）
+
+```cpp
+class UrlPercentDecode final {
+```
+
+URL 百分号解码工具。
+
+#### `UrlPercentDecode::UrlPercentDecode`（方法）
+
+```cpp
+UrlPercentDecode()
+```
+
+静态类，禁止实例化。
+
+#### `UrlPercentDecode::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, String& output)
+```
+
+解码 URL 百分号编码，同时把加号转换为空格。
+
+- 参数 `text`：编码文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：编码合法返回 true；失败时清空输出并返回 false。
 ## ASL/Net/UrlPortNormalize.h
 
 #### `UrlPortNormalize`（类型）

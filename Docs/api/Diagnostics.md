@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 31 |
-| 类型 / 别名 | 123 |
-| 方法 / 函数 | 565 |
+| 头文件 | 33 |
+| 类型 / 别名 | 125 |
+| 方法 / 函数 | 569 |
 | 字段 | 134 |
 | 枚举值 | 72 |
-| 符号总数 | 894 |
-| 已文档化 | 894 |
+| 符号总数 | 900 |
+| 已文档化 | 900 |
 
 ## 头文件
 
@@ -24,8 +24,10 @@
 - `ASL/Diagnostics/HeapSnapshot.h`
 - `ASL/Diagnostics/HexDump.h`
 - `ASL/Diagnostics/LogLevelName.h`
+- `ASL/Diagnostics/LogLevelParse.h`
 - `ASL/Diagnostics/LogSampler.h`
 - `ASL/Diagnostics/LogSeverity.h`
+- `ASL/Diagnostics/MetricDelta.h`
 - `ASL/Diagnostics/MetricSummary.h`
 - `ASL/Diagnostics/Metrics.h`
 - `ASL/Diagnostics/PercentileRank.h`
@@ -2460,6 +2462,35 @@ static StringView Name(UInt8 level)
 
 - 参数 `level`：级别数值（0 Trace 到 5 Fatal）。
 - 返回：级别名称，未知级别返回 Unknown。
+## ASL/Diagnostics/LogLevelParse.h
+
+#### `LogLevelParse`（类型）
+
+```cpp
+class LogLevelParse final {
+```
+
+日志级别名称解析工具。
+
+#### `LogLevelParse::LogLevelParse`（方法）
+
+```cpp
+LogLevelParse()
+```
+
+静态类，禁止实例化。
+
+#### `LogLevelParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView name, UInt8& level)
+```
+
+解析日志级别名称（大小写不敏感，忽略首尾空白）。
+
+- 参数 `name`：级别名称，如 Trace/Debug/Info/Warn/Warning/Error/Fatal。
+- 参数 `level`：输出级别数值（0-5）。
+- 返回：识别成功返回 true。
 ## ASL/Diagnostics/LogSampler.h
 
 #### `LogSampler`（类型）
@@ -2606,6 +2637,36 @@ static bool FromInt(Int32 value, LogSeverityLevel& level) noexcept
 - 参数 `value`：整数 0..5。
 - 参数 `level`：输出级别。
 - 返回：范围合法返回 true。
+## ASL/Diagnostics/MetricDelta.h
+
+#### `MetricDelta`（类型）
+
+```cpp
+class MetricDelta final {
+```
+
+计数器样本增量计算工具。
+
+#### `MetricDelta::MetricDelta`（方法）
+
+```cpp
+MetricDelta()
+```
+
+静态类，禁止实例化。
+
+#### `MetricDelta::Compute`（方法）
+
+```cpp
+static SizeType Compute(const UInt64* samples, SizeType count, UInt64* deltas)
+```
+
+计算相邻样本之间的非负增量，样本回落时增量记为 0。
+
+- 参数 `samples`：按时间排列的样本数组。
+- 参数 `count`：样本个数。
+- 参数 `deltas`：输出增量数组，长度至少为 count - 1。
+- 返回：输出增量个数；样本不足 2 个返回 0。
 ## ASL/Diagnostics/MetricSummary.h
 
 #### `MetricSummary`（类型）

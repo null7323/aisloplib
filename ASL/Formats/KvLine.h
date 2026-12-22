@@ -86,7 +86,8 @@ namespace ASL::Formats
         {
             for (SizeType i = 0; i < text.Length(); ++i)
             {
-                if (text[i] == separator || text[i] == '\n' || text[i] == '\r') { return true; }
+                if (text[i] == separator || text[i] == '\n' || text[i] == '\r' ||
+                    text[i] == '\0') { return true; }
             }
             return false;
         }

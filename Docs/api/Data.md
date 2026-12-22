@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 25 |
-| 类型 / 别名 | 106 |
-| 方法 / 函数 | 673 |
+| 头文件 | 27 |
+| 类型 / 别名 | 108 |
+| 方法 / 函数 | 677 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 927 |
-| 已文档化 | 927 |
+| 符号总数 | 933 |
+| 已文档化 | 933 |
 
 ## 头文件
 
 - `ASL/Data/ColumnFilter.h`
 - `ASL/Data/ColumnMean.h`
+- `ASL/Data/ColumnMinMax.h`
 - `ASL/Data/ColumnStats.h`
 - `ASL/Data/ContentDefinedChunking.h`
 - `ASL/Data/Data.h`
@@ -31,6 +32,7 @@
 - `ASL/Data/QueryBuilder.h`
 - `ASL/Data/RankStats.h`
 - `ASL/Data/RowMaskApply.h`
+- `ASL/Data/RowMean.h`
 - `ASL/Data/RowSum.h`
 - `ASL/Data/RowWindow.h`
 - `ASL/Data/SqlParser.h`
@@ -102,6 +104,38 @@ static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32
 - 参数 `cols`：列数。
 - 参数 `means`：输出每列均值数组，长度至少为 cols。
 - 返回：输出的列数；rows 为 0 时返回 0。
+## ASL/Data/ColumnMinMax.h
+
+#### `ColumnMinMax`（类型）
+
+```cpp
+class ColumnMinMax final {
+```
+
+矩阵列极值工具。
+
+#### `ColumnMinMax::ColumnMinMax`（方法）
+
+```cpp
+ColumnMinMax()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnMinMax::Compute`（方法）
+
+```cpp
+static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* mins, Int32* maxs)
+```
+
+计算行主序矩阵每一列的最小值与最大值。
+
+- 参数 `matrix`：行主序矩阵数据。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `mins`：输出每列最小值数组。
+- 参数 `maxs`：输出每列最大值数组。
+- 返回：输出的列数；行数或列数为 0 返回 0。
 ## ASL/Data/ColumnStats.h
 
 #### `ColumnStatsSummary`（类型）
@@ -4906,13 +4940,13 @@ MostFrequent()
 static bool Find(const Int32* data, SizeType count, Int32& key, SizeType& frequency)
 ```
 
-用哈希计数求数组中出现次数最多的元素。
+通过排序归并计数求数组中出现次数最多的元素。
 
 - 参数 `data`：输入整数数组。
 - 参数 `count`：元素个数。
 - 参数 `key`：输出众数。
 - 参数 `frequency`：输出出现次数。
-- 返回：非空数组返回 true。
+- 返回：非空数组返回 true；并列时返回较小的值。
 ## ASL/Data/PropertyGraph.h
 
 #### `PropertyGraph`（类型）
@@ -5685,6 +5719,37 @@ static bool Apply(StringView row, StringView mask, char keepChar, String& output
 - 参数 `keepChar`：掩码中表示保留的字符，默认 '1'。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：行与掩码长度一致返回 true。
+## ASL/Data/RowMean.h
+
+#### `RowMean`（类型）
+
+```cpp
+class RowMean final {
+```
+
+矩阵行均值工具。
+
+#### `RowMean::RowMean`（方法）
+
+```cpp
+RowMean()
+```
+
+静态类，禁止实例化。
+
+#### `RowMean::Compute`（方法）
+
+```cpp
+static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* means)
+```
+
+计算行主序整数矩阵每一行的均值（向零截断）。
+
+- 参数 `matrix`：行主序矩阵数据。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `means`：输出每行均值数组，长度至少为 rows。
+- 返回：输出的行数；行数或列数为 0 返回 0。
 ## ASL/Data/RowSum.h
 
 #### `RowSum`（类型）

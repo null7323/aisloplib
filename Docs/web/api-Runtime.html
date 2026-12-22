@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--runtime">ASL API 参考 · Runtime</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>35</td></tr>
-<tr><td>类型 / 别名</td><td>106</td></tr>
-<tr><td>方法 / 函数</td><td>682</td></tr>
+<tr><td>头文件</td><td>37</td></tr>
+<tr><td>类型 / 别名</td><td>108</td></tr>
+<tr><td>方法 / 函数</td><td>688</td></tr>
 <tr><td>字段</td><td>16</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>856</td></tr>
-<tr><td>已文档化</td><td>856</td></tr>
+<tr><td>符号总数</td><td>864</td></tr>
+<tr><td>已文档化</td><td>864</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/BackoffDelay.h</code></li><li><code>ASL/Runtime/ByteOrderText.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/FormatMillis.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/HexTimestamp.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/LeapYearCheck.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/SequenceId.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/StringHashCombine.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/TokenBucket.h</code></li><li><code>ASL/Runtime/VersionCompareLite.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
+<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/BackoffDelay.h</code></li><li><code>ASL/Runtime/ByteOrderText.h</code></li><li><code>ASL/Runtime/ByteSwapLite.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/DurationParseLite.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/FormatMillis.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/HexTimestamp.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/LeapYearCheck.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/SequenceId.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/StringHashCombine.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/TokenBucket.h</code></li><li><code>ASL/Runtime/VersionCompareLite.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
 <h2 id="asl-runtime-atomicsnowflakeidh">ASL/Runtime/AtomicSnowflakeId.h</h2>
 <h4 id="atomicsnowflakeid类型"><code>AtomicSnowflakeId</code>（类型）</h4>
 <pre><code class="language-cpp">class AtomicSnowflakeId final {</code></pre>
@@ -199,6 +199,25 @@
 <pre><code class="language-cpp">static const char* Format(bool littleEndian) noexcept</code></pre>
 <p>格式化字节序名称。</p>
 <ul><li>参数 <code>littleEndian</code>：是否小端。</li><li>返回：静态名称。</li></ul>
+<h2 id="asl-runtime-byteswapliteh">ASL/Runtime/ByteSwapLite.h</h2>
+<h4 id="byteswaplite类型"><code>ByteSwapLite</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteSwapLite final {</code></pre>
+<p>字节序翻转工具工具。</p>
+<h4 id="byteswaplitebyteswaplite方法"><code>ByteSwapLite::ByteSwapLite</code>（方法）</h4>
+<pre><code class="language-cpp">ByteSwapLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="byteswapliteswap16方法"><code>ByteSwapLite::Swap16</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Swap16(UInt16 value) noexcept</code></pre>
+<p>翻转 16 位整数字节序。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>返回：字节交换后的值。</li></ul>
+<h4 id="byteswapliteswap32方法"><code>ByteSwapLite::Swap32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Swap32(UInt32 value) noexcept</code></pre>
+<p>翻转 32 位整数字节序。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>返回：字节交换后的值。</li></ul>
+<h4 id="byteswapliteswap64方法"><code>ByteSwapLite::Swap64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Swap64(UInt64 value) noexcept</code></pre>
+<p>翻转 64 位整数字节序。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>返回：字节交换后的值。</li></ul>
 <h2 id="asl-runtime-compilerservicesh">ASL/Runtime/CompilerServices.h</h2>
 <h4 id="unsafe类型"><code>Unsafe</code>（类型）</h4>
 <pre><code class="language-cpp">class Unsafe final {</code></pre>
@@ -788,6 +807,17 @@
 <pre><code class="language-cpp">static bool TryFromHexString(StringView text, Collections::List&lt;Byte&gt;&amp; output) noexcept</code></pre>
 <p>严格 Hex 解码的 Try 版本（失败时 output 清空）。</p>
 <ul><li>参数 <code>text</code>：十六进制视图。</li><li>参数 <code>output</code>：解码结果。</li><li>返回：合法时为 true。</li></ul>
+<h2 id="asl-runtime-durationparseliteh">ASL/Runtime/DurationParseLite.h</h2>
+<h4 id="durationparselite类型"><code>DurationParseLite</code>（类型）</h4>
+<pre><code class="language-cpp">class DurationParseLite final {</code></pre>
+<p>时长文本解析为毫秒工具。</p>
+<h4 id="durationparselitedurationparselite方法"><code>DurationParseLite::DurationParseLite</code>（方法）</h4>
+<pre><code class="language-cpp">DurationParseLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="durationparseliteparse方法"><code>DurationParseLite::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(StringView text, UInt64&amp; millis)</code></pre>
+<p>解析由数字与 h/m/s/ms 单位组成的紧凑时长文本。</p>
+<ul><li>参数 <code>text</code>：时长文本，例如 1h2m3s 或 1500ms。</li><li>参数 <code>millis</code>：输出毫秒数。</li><li>返回：格式合法且无溢出返回 true。</li></ul>
 <h2 id="asl-runtime-environmenth">ASL/Runtime/Environment.h</h2>
 <h4 id="fromwide方法"><code>FromWide</code>（方法）</h4>
 <pre><code class="language-cpp">inline String FromWide(const wchar_t* text, int length = -1)</code></pre>

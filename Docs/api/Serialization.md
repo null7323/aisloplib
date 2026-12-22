@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 31 |
-| 类型 / 别名 | 78 |
-| 方法 / 函数 | 505 |
+| 头文件 | 33 |
+| 类型 / 别名 | 80 |
+| 方法 / 函数 | 510 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 671 |
-| 已文档化 | 671 |
+| 符号总数 | 678 |
+| 已文档化 | 678 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Serialization/BoolTextParse.h`
 - `ASL/Serialization/CsvFieldEscape.h`
 - `ASL/Serialization/CsvLineSplit.h`
+- `ASL/Serialization/HexDecodeBytes.h`
 - `ASL/Serialization/HexDumpLine.h`
 - `ASL/Serialization/HexInt.h`
 - `ASL/Serialization/IntArrayCodec.h`
@@ -38,6 +39,7 @@
 - `ASL/Serialization/Serialization.h`
 - `ASL/Serialization/TlvEncode.h`
 - `ASL/Serialization/UInt16BigEndian.h`
+- `ASL/Serialization/UInt32BigEndian.h`
 - `ASL/Serialization/Utf8CodePointWriter.h`
 - `ASL/Serialization/Utf8JsonReader.h`
 - `ASL/Serialization/Utf8JsonWriter.h`
@@ -291,7 +293,36 @@ static bool Split(StringView line, char delimiter, String* fields, SizeType maxF
 - 参数 `fields`：输出字段数组。
 - 参数 `maxFields`：字段数组容量。
 - 参数 `count`：输出字段数量。
-- 返回：字段未溢出时返回 true。
+- 返回：字段未溢出且引号闭合时返回 true。
+## ASL/Serialization/HexDecodeBytes.h
+
+#### `HexDecodeBytes`（类型）
+
+```cpp
+class HexDecodeBytes final {
+```
+
+十六进制文本解码为字节工具。
+
+#### `HexDecodeBytes::HexDecodeBytes`（方法）
+
+```cpp
+HexDecodeBytes()
+```
+
+静态类，禁止实例化。
+
+#### `HexDecodeBytes::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Collections::List<UInt8>& output)
+```
+
+把偶数长度的十六进制文本解码为字节列表。
+
+- 参数 `text`：十六进制文本，大小写均可。
+- 参数 `output`：输出字节列表（先清空；失败时清空）。
+- 返回：长度与字符合法返回 true。
 ## ASL/Serialization/HexDumpLine.h
 
 #### `HexDumpLine`（类型）
@@ -4611,6 +4642,45 @@ static SizeType Write(UInt16 value, UInt8* data)
 - 参数 `value`：待写出的值。
 - 参数 `data`：至少 2 字节的输出缓冲区。
 - 返回：写出的字节数，固定为 2。
+## ASL/Serialization/UInt32BigEndian.h
+
+#### `UInt32BigEndian`（类型）
+
+```cpp
+class UInt32BigEndian final {
+```
+
+32 位大端读写工具。
+
+#### `UInt32BigEndian::UInt32BigEndian`（方法）
+
+```cpp
+UInt32BigEndian()
+```
+
+静态类，禁止实例化。
+
+#### `UInt32BigEndian::Read`（方法）
+
+```cpp
+static UInt32 Read(const UInt8* data)
+```
+
+从大端字节序读取 32 位无符号整数。
+
+- 参数 `data`：至少 4 字节的输入缓冲区。
+- 返回：读取到的整数。
+#### `UInt32BigEndian::Write`（方法）
+
+```cpp
+static SizeType Write(UInt32 value, UInt8* data)
+```
+
+把 32 位无符号整数按大端字节序写出。
+
+- 参数 `value`：待写出的值。
+- 参数 `data`：至少 4 字节的输出缓冲区。
+- 返回：写出的字节数，固定为 4。
 ## ASL/Serialization/Utf8CodePointWriter.h
 
 #### `Utf8CodePointWriter`（类型）

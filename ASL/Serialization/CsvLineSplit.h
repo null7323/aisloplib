@@ -18,7 +18,7 @@ namespace ASL::Serialization
         /// <param name="fields">输出字段数组。</param>
         /// <param name="maxFields">字段数组容量。</param>
         /// <param name="count">输出字段数量。</param>
-        /// <returns>字段未溢出时返回 true。</returns>
+        /// <returns>字段未溢出且引号闭合时返回 true。</returns>
         [[nodiscard]] static bool Split(StringView line, char delimiter, String* fields,
                                         SizeType maxFields, SizeType& count)
         {
@@ -50,6 +50,11 @@ namespace ASL::Serialization
                     fields[count].Clear();
                 }
                 else { fields[count].PushBack(ch); }
+            }
+            if (inQuotes)
+            {
+                count = 0;
+                return false;
             }
             ++count;
             return true;

@@ -29,7 +29,7 @@
 <div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>line</code></td><td><code>StringView</code></td><td>输入行文本。</td></tr><tr><td><code>delimiter</code></td><td><code>char</code></td><td>分隔符。</td></tr><tr><td><code>fields</code></td><td><code>String*</code></td><td>输出字段数组。</td></tr><tr><td><code>maxFields</code></td><td><code>SizeType</code></td><td>字段数组容量。</td></tr><tr><td><code>count</code></td><td><code>SizeType&amp;</code></td><td>输出字段数量。</td></tr></tbody></table></div>
 <h2>返回值与约束</h2>
 <ul><li><strong>返回类型</strong>：<code>bool</code></li>
-<li><strong>返回说明</strong>：字段未溢出时返回 true。</li>
+<li><strong>返回说明</strong>：字段未溢出且引号闭合时返回 true。</li>
 </ul>
 <h2>示例</h2>
 <pre><code>#include &quot;ASL/Serialization/CsvLineSplit.h&quot;
@@ -37,7 +37,7 @@
 ASL::SizeType count{};
 ASL::Serialization::CsvLineSplit::Split(ASL::StringView(&quot;value&quot;), &#x27;a&#x27;, ASL::String(&quot;value&quot;), 1, count);</code></pre>
 <h2>预期结果</h2>
-<p>字段未溢出时返回 true。</p>
+<p>字段未溢出且引号闭合时返回 true。</p>
 <h2>同作用域成员</h2>
 <ul class="sym-list"><li><a href="../../Serialization/method/CsvLineSplit_CsvLineSplit~681865d141.html">CsvLineSplit::CsvLineSplit</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/CsvLineSplit_Split~187feb949e.html">CsvLineSplit::Split</a> <span class="badge">方法</span></li></ul>
 <footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>

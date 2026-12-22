@@ -18,6 +18,7 @@ namespace ASL::Net
         /// <returns>键存在返回 true。</returns>
         [[nodiscard]] static bool Contains(StringView query, StringView key)
         {
+            if (key.IsEmpty()) { return false; }
             SizeType start = (!query.IsEmpty() && query[0] == '?') ? 1 : 0;
             SizeType i = start;
             while (i <= query.Length())

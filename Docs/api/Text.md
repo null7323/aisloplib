@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 98 |
-| 类型 / 别名 | 236 |
-| 方法 / 函数 | 970 |
+| 头文件 | 103 |
+| 类型 / 别名 | 241 |
+| 方法 / 函数 | 980 |
 | 字段 | 210 |
 | 枚举值 | 123 |
-| 符号总数 | 1539 |
-| 已文档化 | 1539 |
+| 符号总数 | 1554 |
+| 已文档化 | 1554 |
 
 ## 头文件
 
 - `ASL/Text/AcronymFormat.h`
 - `ASL/Text/AhoCorasick.h`
+- `ASL/Text/AlternatingCase.h`
 - `ASL/Text/AnsiText.h`
 - `ASL/Text/AsciiCaseFold.h`
 - `ASL/Text/AsciiWordCount.h`
@@ -31,12 +32,14 @@
 - `ASL/Text/CaesarRot13.h`
 - `ASL/Text/CollapseWhitespace.h`
 - `ASL/Text/ContainsIgnoreCase.h`
+- `ASL/Text/CountChar.h`
 - `ASL/Text/Diff.h`
 - `ASL/Text/DisplayWidth.h`
 - `ASL/Text/Eertree.h`
 - `ASL/Text/EllipsisMiddle.h`
 - `ASL/Text/Encoding.h`
 - `ASL/Text/EncodingDetection.h`
+- `ASL/Text/EscapeBackslash.h`
 - `ASL/Text/GlobMatcher.h`
 - `ASL/Text/GraphemeClusters.h`
 - `ASL/Text/HexColor.h`
@@ -53,6 +56,7 @@
 - `ASL/Text/NaturalSort.h`
 - `ASL/Text/Normalization.h`
 - `ASL/Text/OrdinalFormat.h`
+- `ASL/Text/PadLeft.h`
 - `ASL/Text/PhoneticCodes.h`
 - `ASL/Text/PieceTable.h`
 - `ASL/Text/PluralRules.h`
@@ -75,6 +79,7 @@
 - `ASL/Text/StringAlgorithms.h`
 - `ASL/Text/StringFormat.h`
 - `ASL/Text/StringSimilarity.h`
+- `ASL/Text/StripAffix.h`
 - `ASL/Text/StructuredFormats.h`
 - `ASL/Text/SubsequenceMatch.h`
 - `ASL/Text/SwapCase.h`
@@ -358,6 +363,35 @@ void Clear() noexcept
 清空全部关键词与内部自动机。
 
 - 说明：不抛异常；清空后可继续 AddKeyword 复用同一对象。
+## ASL/Text/AlternatingCase.h
+
+#### `AlternatingCase`（类型）
+
+```cpp
+class AlternatingCase final {
+```
+
+交替大小写转换工具。
+
+#### `AlternatingCase::AlternatingCase`（方法）
+
+```cpp
+AlternatingCase()
+```
+
+静态类，禁止实例化。
+
+#### `AlternatingCase::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+对 ASCII 字母交替应用大小写，首个字母大写，非字母不改变交替状态。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/AnsiText.h
 
 #### `AnsiText`（类型）
@@ -810,7 +844,7 @@ BracketBalance()
 static bool IsBalanced(StringView text, bool ignoreQuotes = true)
 ```
 
-判断括号、方括号与花括号是否严格配对。
+判断括号、方括号与花括号是否严格配对，忽略字符串与注释。
 
 - 参数 `text`：输入文本。
 - 参数 `ignoreQuotes`：是否忽略单/双引号内内容。
@@ -903,6 +937,35 @@ static bool Contains(StringView text, StringView pattern)
 - 参数 `text`：被搜索文本。
 - 参数 `pattern`：模式串，空串视为总是命中。
 - 返回：包含返回 true。
+## ASL/Text/CountChar.h
+
+#### `CountChar`（类型）
+
+```cpp
+class CountChar final {
+```
+
+指定字符出现次数统计工具。
+
+#### `CountChar::CountChar`（方法）
+
+```cpp
+CountChar()
+```
+
+静态类，禁止实例化。
+
+#### `CountChar::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text, char target)
+```
+
+统计文本中目标字节出现的次数。
+
+- 参数 `text`：输入文本。
+- 参数 `target`：目标字节。
+- 返回：出现次数。
 ## ASL/Text/Diff.h
 
 #### `Diff`（类型）
@@ -2422,6 +2485,35 @@ static Collections::List<String> Split(const String& text)
 
 - 参数 `text`：文本。
 - 返回：行列表。
+## ASL/Text/EscapeBackslash.h
+
+#### `EscapeBackslash`（类型）
+
+```cpp
+class EscapeBackslash final {
+```
+
+反斜杠双写转义工具。
+
+#### `EscapeBackslash::EscapeBackslash`（方法）
+
+```cpp
+EscapeBackslash()
+```
+
+静态类，禁止实例化。
+
+#### `EscapeBackslash::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+把文本中的反斜杠替换为双反斜杠。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/GlobMatcher.h
 
 #### `GlobMatcher`（类型）
@@ -3149,7 +3241,7 @@ LineReverse()
 static SizeType Apply(StringView text, String& output)
 ```
 
-反转文本中各行的顺序，保留末尾换行状态。
+反转文本中各行的顺序，保留末尾换行状态，行数不设上限。
 
 - 参数 `text`：输入多行文本。
 - 参数 `output`：输出字符串（先清空）。
@@ -4637,6 +4729,37 @@ static String Format(UInt32 number)
 
 - 参数 `number`：非负整数。
 - 返回：如 "1st"、"12th"。
+## ASL/Text/PadLeft.h
+
+#### `PadLeft`（类型）
+
+```cpp
+class PadLeft final {
+```
+
+左侧填充到指定宽度工具。
+
+#### `PadLeft::PadLeft`（方法）
+
+```cpp
+PadLeft()
+```
+
+静态类，禁止实例化。
+
+#### `PadLeft::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, SizeType width, char fill, String& output)
+```
+
+当文本长度不足时在左侧填充指定字符至目标长度。
+
+- 参数 `text`：输入文本。
+- 参数 `width`：目标最小长度。
+- 参数 `fill`：填充字符。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/PhoneticCodes.h
 
 #### `PhoneticCodes`（类型）
@@ -6746,6 +6869,37 @@ static Float64 NormalizedLevenshtein(StringView a, StringView b)
 - 参数 `b`：第二个视图。
 - 返回：[0,1] 区间内的相似度；两串都为空时为 1。
 - 说明：距离本身无上界（随串长增长），无法跨记录比较；除以最长串长度把它拉回 [0,1]，等价于「编辑代价占串长的比例」。除以 max 而不是 min 是为了让 「空串 vs 任意串」得到 0 而不是除零或负值。 时间复杂度同 Levenshtein，空间复杂度 O(min(m,n))。
+## ASL/Text/StripAffix.h
+
+#### `StripAffix`（类型）
+
+```cpp
+class StripAffix final {
+```
+
+前后缀剥离工具。
+
+#### `StripAffix::StripAffix`（方法）
+
+```cpp
+StripAffix()
+```
+
+静态类，禁止实例化。
+
+#### `StripAffix::Strip`（方法）
+
+```cpp
+static bool Strip(StringView text, StringView prefix, StringView suffix, StringView& inner)
+```
+
+剥离文本首部匹配的前缀与尾部匹配的后缀，返回剩余视图。
+
+- 参数 `text`：输入文本。
+- 参数 `prefix`：前缀，空串表示不处理前缀。
+- 参数 `suffix`：后缀，空串表示不处理后缀。
+- 参数 `inner`：输出剩余视图。
+- 返回：至少剥离了一侧返回 true。
 ## ASL/Text/StructuredFormats.h
 
 #### `StructuredFormats`（类型）

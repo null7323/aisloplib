@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 51 |
-| 类型 / 别名 | 161 |
-| 方法 / 函数 | 654 |
+| 头文件 | 53 |
+| 类型 / 别名 | 163 |
+| 方法 / 函数 | 663 |
 | 字段 | 148 |
 | 枚举值 | 52 |
-| 符号总数 | 1015 |
-| 已文档化 | 1015 |
+| 符号总数 | 1026 |
+| 已文档化 | 1026 |
 
 ## 头文件
 
@@ -48,10 +48,12 @@
 - `ASL/Cryptography/Mix32.h`
 - `ASL/Cryptography/OneTimePassword.h`
 - `ASL/Cryptography/Operations.h`
+- `ASL/Cryptography/ParityCheck.h`
 - `ASL/Cryptography/Pbkdf2.h`
 - `ASL/Cryptography/Pem.h`
 - `ASL/Cryptography/Poly1305.h`
 - `ASL/Cryptography/Random.h`
+- `ASL/Cryptography/RotateBits.h`
 - `ASL/Cryptography/Rsa.h`
 - `ASL/Cryptography/Scrypt.h`
 - `ASL/Cryptography/SdbmHash.h`
@@ -6269,6 +6271,54 @@ static UInt64 GetUInt64()
 获取 `GetUInt64` 对应的值；只读，不改变对象状态。
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Cryptography/ParityCheck.h
+
+#### `ParityCheck`（类型）
+
+```cpp
+class ParityCheck final {
+```
+
+奇偶校验位计算工具。
+
+#### `ParityCheck::ParityCheck`（方法）
+
+```cpp
+ParityCheck()
+```
+
+静态类，禁止实例化。
+
+#### `ParityCheck::ParityBit`（方法）
+
+```cpp
+static UInt8 ParityBit(UInt32 value) noexcept
+```
+
+计算 32 位值的奇偶校验位（1 的个数为奇数时返回 1）。
+
+- 参数 `value`：输入值。
+- 返回：0 或 1。
+#### `ParityCheck::IsEven`（方法）
+
+```cpp
+static bool IsEven(UInt32 value) noexcept
+```
+
+判断 32 位值是否具有偶数个 1。
+
+- 参数 `value`：输入值。
+- 返回：偶校验成立返回 true。
+#### `ParityCheck::FoldParity`（方法）
+
+```cpp
+static UInt8 FoldParity(UInt64 value) noexcept
+```
+
+计算 64 位值全部字节合并后的奇偶校验位。
+
+- 参数 `value`：输入值。
+- 返回：0 或 1。
 ## ASL/Cryptography/Pbkdf2.h
 
 #### `GetName`（方法）
@@ -7298,6 +7348,68 @@ void FillBytes(void* destination, SizeType length) noexcept
 - 参数 `destination`：目标对象或目标缓冲区。
 - 参数 `length`：长度（元素个数或字节数）。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Cryptography/RotateBits.h
+
+#### `RotateBits`（类型）
+
+```cpp
+class RotateBits final {
+```
+
+整数位循环旋转工具。
+
+#### `RotateBits::RotateBits`（方法）
+
+```cpp
+RotateBits()
+```
+
+静态类，禁止实例化。
+
+#### `RotateBits::Rotl32`（方法）
+
+```cpp
+static UInt32 Rotl32(UInt32 value, UInt32 shift) noexcept
+```
+
+32 位值循环左移，移位量按 32 取模。
+
+- 参数 `value`：输入值。
+- 参数 `shift`：左移位数。
+- 返回：旋转结果。
+#### `RotateBits::Rotr32`（方法）
+
+```cpp
+static UInt32 Rotr32(UInt32 value, UInt32 shift) noexcept
+```
+
+32 位值循环右移，移位量按 32 取模。
+
+- 参数 `value`：输入值。
+- 参数 `shift`：右移位数。
+- 返回：旋转结果。
+#### `RotateBits::Rotl64`（方法）
+
+```cpp
+static UInt64 Rotl64(UInt64 value, UInt32 shift) noexcept
+```
+
+64 位值循环左移，移位量按 64 取模。
+
+- 参数 `value`：输入值。
+- 参数 `shift`：左移位数。
+- 返回：旋转结果。
+#### `RotateBits::Rotr64`（方法）
+
+```cpp
+static UInt64 Rotr64(UInt64 value, UInt32 shift) noexcept
+```
+
+64 位值循环右移，移位量按 64 取模。
+
+- 参数 `value`：输入值。
+- 参数 `shift`：右移位数。
+- 返回：旋转结果。
 ## ASL/Cryptography/Rsa.h
 
 #### `RsaPrimitives`（类型）

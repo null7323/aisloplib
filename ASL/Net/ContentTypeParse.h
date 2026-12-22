@@ -43,12 +43,15 @@ namespace ASL::Net
                 SizeType keyEnd = keyStart;
                 while (keyEnd < value.Length() && value[keyEnd] != '=' && value[keyEnd] != ';') { ++keyEnd; }
                 while (keyEnd > keyStart && (value[keyEnd - 1] == ' ' || value[keyEnd - 1] == '\t')) { --keyEnd; }
-                if (keyEnd >= value.Length() || value[keyEnd] != '=')
+                SizeType afterKey = keyEnd;
+                while (afterKey < value.Length() &&
+                       (value[afterKey] == ' ' || value[afterKey] == '\t')) { ++afterKey; }
+                if (afterKey >= value.Length() || value[afterKey] != '=')
                 {
-                    i = keyEnd < value.Length() ? keyEnd + 1 : value.Length();
+                    i = afterKey < value.Length() ? afterKey + 1 : value.Length();
                     continue;
                 }
-                const SizeType valStartRaw = keyEnd + 1;
+                const SizeType valStartRaw = afterKey + 1;
                 SizeType valEnd = valStartRaw;
                 while (valEnd < value.Length() && value[valEnd] != ';') { ++valEnd; }
                 SizeType valStart = valStartRaw;
@@ -67,6 +70,7 @@ namespace ASL::Net
                     }
                     if (match)
                     {
+                        charset.Clear();
                         for (SizeType k = valStart; k < valEnd; ++k) { charset.PushBack(value[k]); }
                     }
                 }

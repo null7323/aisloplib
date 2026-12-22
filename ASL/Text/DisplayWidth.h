@@ -260,6 +260,14 @@ namespace ASL::Text
             SizeType width = 0;
             while (index < length)
             {
+                const unsigned char first = static_cast<unsigned char>(data[index]);
+                if (first < 0x80)
+                {
+                    // ASCII 快路径：0x20-0x7E 占 1 列，控制字符 0 列
+                    width += (first < 0x20 || first == 0x7F) ? 0 : 1;
+                    ++index;
+                    continue;
+                }
                 width += CharWidth::Of(CharWidth::DecodeUtf8(data, length, index));
             }
             return width;

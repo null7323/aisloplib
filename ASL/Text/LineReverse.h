@@ -12,7 +12,7 @@ namespace ASL::Text
     public:
         /// <summary>静态类，禁止实例化。</summary>
         LineReverse() = delete;
-        /// <summary>反转文本中各行的顺序，保留末尾换行状态。</summary>
+        /// <summary>反转文本中各行的顺序，保留末尾换行状态，行数不设上限。</summary>
         /// <param name="text">输入多行文本。</param>
         /// <param name="output">输出字符串（先清空）。</param>
         /// <returns>输出字节数。</returns>
@@ -22,22 +22,17 @@ namespace ASL::Text
             if (text.IsEmpty()) { return 0; }
             const bool trailingNewline = text[text.Length() - 1] == '\n';
             const SizeType bodyLength = trailingNewline ? text.Length() - 1 : text.Length();
-            SizeType starts[256] = {}, ends[256] = {}, count = 0;
-            SizeType lineStart = 0;
-            for (SizeType i = 0; i <= bodyLength && count < 256; ++i)
+            SizeType end = bodyLength;
+            bool firstLine = true;
+            while (true)
             {
-                if (i == bodyLength || text[i] == '\n')
-                {
-                    starts[count] = lineStart;
-                    ends[count] = i;
-                    ++count;
-                    lineStart = i + 1;
-                }
-            }
-            for (SizeType k = count; k > 0; --k)
-            {
-                for (SizeType i = starts[k - 1]; i < ends[k - 1]; ++i) { output.PushBack(text[i]); }
-                if (k > 1) { output.PushBack('\n'); }
+                SizeType start = end;
+                while (start > 0 && text[start - 1] != '\n') { --start; }
+                if (!firstLine) { output.PushBack('\n'); }
+                firstLine = false;
+                for (SizeType i = start; i < end; ++i) { output.PushBack(text[i]); }
+                if (start == 0) { break; }
+                end = start - 1;
             }
             if (trailingNewline) { output.PushBack('\n'); }
             return output.Length();

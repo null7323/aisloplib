@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 42 |
-| 类型 / 别名 | 169 |
-| 方法 / 函数 | 476 |
+| 头文件 | 44 |
+| 类型 / 别名 | 171 |
+| 方法 / 函数 | 480 |
 | 字段 | 239 |
 | 枚举值 | 52 |
-| 符号总数 | 936 |
-| 已文档化 | 936 |
+| 符号总数 | 942 |
+| 已文档化 | 942 |
 
 ## 头文件
 
 - `ASL/CodeDom/BraceBalanceCheck.h`
 - `ASL/CodeDom/CHeaderEmitter.h`
 - `ASL/CodeDom/CSharpEmitter.h`
+- `ASL/CodeDom/CamelToSnake.h`
 - `ASL/CodeDom/CodeBuilder.h`
 - `ASL/CodeDom/CodeDom.h`
 - `ASL/CodeDom/CodeFormatter.h`
@@ -51,6 +52,7 @@
 - `ASL/CodeDom/SourceGenerator.h`
 - `ASL/CodeDom/SqlDdlGenerator.h`
 - `ASL/CodeDom/StringLiteral.h`
+- `ASL/CodeDom/StripLineComment.h`
 - `ASL/CodeDom/StructuredBufferGenerator.h`
 - `ASL/CodeDom/TypeScriptEmitter.h`
 - `ASL/CodeDom/UiMarkup.h`
@@ -470,6 +472,35 @@ static bool IsValidNamespace(StringView name)
 
 - 参数 `name`：命名空间。
 - 返回：合法返回 true。
+## ASL/CodeDom/CamelToSnake.h
+
+#### `CamelToSnake`（类型）
+
+```cpp
+class CamelToSnake final {
+```
+
+驼峰转 snake_case工具。
+
+#### `CamelToSnake::CamelToSnake`（方法）
+
+```cpp
+CamelToSnake()
+```
+
+静态类，禁止实例化。
+
+#### `CamelToSnake::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output)
+```
+
+把驼峰、空格或连字符命名转换为小写下划线命名。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/CodeDom/CodeBuilder.h
 
 #### `CodeLanguage`（类型）
@@ -8186,6 +8217,35 @@ static bool Unescape(StringView text, String& output)
 - 参数 `text`：转义文本。
 - 参数 `output`：输出字符串（先清空；失败时为空）。
 - 返回：转义序列全部合法返回 true。
+## ASL/CodeDom/StripLineComment.h
+
+#### `StripLineComment`（类型）
+
+```cpp
+class StripLineComment final {
+```
+
+剥离行尾注释工具。
+
+#### `StripLineComment::StripLineComment`（方法）
+
+```cpp
+StripLineComment()
+```
+
+静态类，禁止实例化。
+
+#### `StripLineComment::Strip`（方法）
+
+```cpp
+static SizeType Strip(StringView line, String& output)
+```
+
+剥离行内 // 注释，保留字符串与字符字面量中的内容。
+
+- 参数 `line`：输入行文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/CodeDom/StructuredBufferGenerator.h
 
 #### `StructuredBufferLanguage`（类型）
@@ -8498,7 +8558,7 @@ static SizeType Sort(StringView text, String& output)
 
 提取并字典序排序以 using 开头的指令行。
 
-- 参数 `text`：输入源码文本。
+- 参数 `text`：输入源码文本，行数不设上限。
 - 参数 `output`：输出排序后的指令行（先清空）。
 - 返回：排序后的指令行数。
 ## ASL/CodeDom/VerbatimStringEscape.h

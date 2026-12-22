@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 62 |
-| 类型 / 别名 | 222 |
-| 方法 / 函数 | 1095 |
+| 头文件 | 64 |
+| 类型 / 别名 | 224 |
+| 方法 / 函数 | 1099 |
 | 字段 | 142 |
 | 枚举值 | 113 |
-| 符号总数 | 1572 |
-| 已文档化 | 1572 |
+| 符号总数 | 1578 |
+| 已文档化 | 1578 |
 
 ## 头文件
 
@@ -22,6 +22,7 @@
 - `ASL/IO/FileExtIs.h`
 - `ASL/IO/FileExtensionLower.h`
 - `ASL/IO/FileLock.h`
+- `ASL/IO/FileNameOnly.h`
 - `ASL/IO/FileNameStem.h`
 - `ASL/IO/FileSystem.h`
 - `ASL/IO/FileSystemInfo.h`
@@ -38,6 +39,7 @@
 - `ASL/IO/PathDepth.h`
 - `ASL/IO/PathExtension.h`
 - `ASL/IO/PathIsAbsoluteLite.h`
+- `ASL/IO/PathNormalizeSlashes.h`
 - `ASL/IO/PathSegments.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
@@ -1049,6 +1051,35 @@ bool Release() noexcept
 释放锁并关闭文件（幂等）。
 
 - 返回：原本持有锁并成功释放时 true。
+## ASL/IO/FileNameOnly.h
+
+#### `FileNameOnly`（类型）
+
+```cpp
+class FileNameOnly final {
+```
+
+路径末段文件名提取工具。
+
+#### `FileNameOnly::FileNameOnly`（方法）
+
+```cpp
+FileNameOnly()
+```
+
+静态类，禁止实例化。
+
+#### `FileNameOnly::Extract`（方法）
+
+```cpp
+static SizeType Extract(StringView path, String& output)
+```
+
+提取路径最后一段（含扩展名），忽略末尾分隔符。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/FileNameStem.h
 
 #### `FileNameStem`（类型）
@@ -3130,6 +3161,35 @@ static bool IsAbsolute(StringView path)
 
 - 参数 `path`：输入路径。
 - 返回：为绝对路径返回 true。
+## ASL/IO/PathNormalizeSlashes.h
+
+#### `PathNormalizeSlashes`（类型）
+
+```cpp
+class PathNormalizeSlashes final {
+```
+
+路径分隔符归一化工具。
+
+#### `PathNormalizeSlashes::PathNormalizeSlashes`（方法）
+
+```cpp
+PathNormalizeSlashes()
+```
+
+静态类，禁止实例化。
+
+#### `PathNormalizeSlashes::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView path, String& output)
+```
+
+把反斜杠统一为正斜杠并折叠重复分隔符。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/PathSegments.h
 
 #### `PathSegments`（类型）

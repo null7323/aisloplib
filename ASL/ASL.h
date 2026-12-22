@@ -2318,3 +2318,93 @@
 
 // ---- 第 1187 批：整数字面量解析 ----
 #include "Scripting/IntLiteralParse.h"
+
+// ---- 第 1202 批：前后缀剥离 ----
+#include "Text/StripAffix.h"
+
+// ---- 第 1203 批：交替大小写转换 ----
+#include "Text/AlternatingCase.h"
+
+// ---- 第 1204 批：左侧填充到指定宽度 ----
+#include "Text/PadLeft.h"
+
+// ---- 第 1205 批：指定字符出现次数统计 ----
+#include "Text/CountChar.h"
+
+// ---- 第 1206 批：反斜杠双写转义 ----
+#include "Text/EscapeBackslash.h"
+
+// ---- 第 1207 批：最大公约数与最小公倍数 ----
+#include "Algorithms/GcdLcm.h"
+
+// ---- 第 1208 批：整数幂与溢出检测 ----
+#include "Algorithms/IntPower.h"
+
+// ---- 第 1209 批：前缀和构建与区间求和 ----
+#include "Algorithms/RangeSum.h"
+
+// ---- 第 1210 批：试除法素性判定 ----
+#include "Algorithms/IsPrime.h"
+
+// ---- 第 1211 批：位图区间置位/清零/计数 ----
+#include "Collections/BitsetRangeOps.h"
+
+// ---- 第 1212 批：环形下标推进 ----
+#include "Collections/RingIndex.h"
+
+// ---- 第 1213 批：二叉堆下沉与建堆 ----
+#include "Collections/BinaryHeapOps.h"
+
+// ---- 第 1214 批：HTTP 头字段拆分 ----
+#include "Net/HttpFieldSplit.h"
+
+// ---- 第 1215 批：URL 百分号解码 ----
+#include "Net/UrlPercentDecode.h"
+
+// ---- 第 1216 批：32 位大端读写 ----
+#include "Serialization/UInt32BigEndian.h"
+
+// ---- 第 1217 批：十六进制文本解码为字节 ----
+#include "Serialization/HexDecodeBytes.h"
+
+// ---- 第 1218 批：矩阵行均值 ----
+#include "Data/RowMean.h"
+
+// ---- 第 1219 批：矩阵列极值 ----
+#include "Data/ColumnMinMax.h"
+
+// ---- 第 1220 批：路径分隔符归一化 ----
+#include "IO/PathNormalizeSlashes.h"
+
+// ---- 第 1221 批：路径末段文件名提取 ----
+#include "IO/FileNameOnly.h"
+
+// ---- 第 1222 批：时长文本解析为毫秒 ----
+#include "Runtime/DurationParseLite.h"
+
+// ---- 第 1223 批：字节序翻转工具 ----
+#include "Runtime/ByteSwapLite.h"
+
+// ---- 第 1224 批：日志级别名称解析 ----
+#include "Diagnostics/LogLevelParse.h"
+
+// ---- 第 1225 批：计数器样本增量计算 ----
+#include "Diagnostics/MetricDelta.h"
+
+// ---- 第 1226 批：整数位循环旋转 ----
+#include "Cryptography/RotateBits.h"
+
+// ---- 第 1227 批：奇偶校验位计算 ----
+#include "Cryptography/ParityCheck.h"
+
+// ---- 第 1228 批：剥离行尾注释 ----
+#include "CodeDom/StripLineComment.h"
+
+// ---- 第 1229 批：驼峰转 snake_case ----
+#include "CodeDom/CamelToSnake.h"
+
+// ---- 第 1230 批：CSV 记录数统计 ----
+#include "Formats/CsvRecordCount.h"
+
+// ---- 第 1231 批：SemVer 版本号递增 ----
+#include "Formats/SemverBump.h"

@@ -24,7 +24,7 @@
 <h2>签名</h2>
 <pre><code>static SizeType Apply(StringView text, String&amp; output)</code></pre>
 <h2>详细语义</h2>
-<h3>语义</h3><p>反转文本中各行的顺序，保留末尾换行状态。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Apply(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h3>语义</h3><p>反转文本中各行的顺序，保留末尾换行状态，行数不设上限。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Apply(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
 <h2>参数</h2>
 <div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>StringView</code></td><td>输入多行文本。</td></tr><tr><td><code>output</code></td><td><code>String&amp;</code></td><td>输出字符串（先清空）。</td></tr></tbody></table></div>
 <h2>返回值与约束</h2>

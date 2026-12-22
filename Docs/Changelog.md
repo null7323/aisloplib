@@ -2,365 +2,39 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
-## 2026-12-20
-
-### 词法路径规范化与组成提取
-新增 `ASL/IO/PathNormalizeFast.h`（词法路径规范化与组成提取），配套 `tests/Round922.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 魔数文件类型识别
-新增 `ASL/Formats/FileSignatureFast.h`（魔数文件类型识别），配套 `tests/Round921.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 环境变量占位符展开
-新增 `ASL/Configuration/EnvExpandFast.h`（环境变量占位符展开），配套 `tests/Round920.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### LEB128 变长整数编解码
-新增 `ASL/Serialization/Leb128Fast.h`（LEB128 变长整数编解码），配套 `tests/Round919.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### JSON Pointer 转义与分段
-新增 `ASL/Serialization/JsonPointerFast.h`（JSON Pointer 转义与分段），配套 `tests/Round918.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 严格 JSON 语法校验
-新增 `ASL/Serialization/JsonValidateFast.h`（严格 JSON 语法校验），配套 `tests/Round917.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 源码行起始表与行列定位
-新增 `ASL/CodeDom/SourceLineTableFast.h`（源码行起始表与行列定位），配套 `tests/Round916.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### C/C++ 注释剥离与计数
-新增 `ASL/CodeDom/CommentStripFast.h`（C/C++ 注释剥离与计数），配套 `tests/Round915.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 布尔文本解析与格式化
-新增 `ASL/Data/BoolParseFast.h`（布尔文本解析与格式化），配套 `tests/Round914.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 定点十进制解析格式化与缩放
-新增 `ASL/Data/ScaledDecimalFast.h`（定点十进制解析格式化与缩放），配套 `tests/Round913.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 表格行索引稳定排序与排名
-新增 `ASL/Data/TableSortFast.h`（表格行索引稳定排序与排名），配套 `tests/Round912.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### HTTP 状态码分类与解析
-新增 `ASL/Net/HttpStatusFast.h`（HTTP 状态码分类与解析），配套 `tests/Round911.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 查询串解析与百分号解码
-新增 `ASL/Net/QueryStringFast.h`（查询串解析与百分号解码），配套 `tests/Round910.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### IPv6 文本解析与前缀比较
-新增 `ASL/Net/Ipv6TextFast.h`（IPv6 文本解析与前缀比较），配套 `tests/Round909.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### FNV-1a 32/64 位哈希快速路径
-新增 `ASL/Cryptography/FnvHashFast.h`（FNV-1a 32/64 位哈希快速路径），配套 `tests/Round908.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### CRC-8/SMBUS 查表路径
-新增 `ASL/Cryptography/Crc8Fast.h`（CRC-8/SMBUS 查表路径），配套 `tests/Round907.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### CRC-16/CCITT-FALSE 查表路径
-新增 `ASL/Cryptography/Crc16Fast.h`（CRC-16/CCITT-FALSE 查表路径），配套 `tests/Round906.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 频率表归一化快速路径
-新增 `ASL/Compression/FrequencyNormalizeFast.h`（频率表归一化快速路径），配套 `tests/Round905.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 定宽位打包与解包快速路径
-新增 `ASL/Compression/BitPackingWidthFast.h`（定宽位打包与解包快速路径），配套 `tests/Round904.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### ZigZag 映射与差分编码
-新增 `ASL/Compression/ZigZagFast.h`（ZigZag 映射与差分编码），配套 `tests/Round903.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 字典序排列推进快速路径
-新增 `ASL/Algorithms/NextPermutationFast.h`（字典序排列推进快速路径），配套 `tests/Round902.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 矩阵转置旋转与翻转
-新增 `ASL/Algorithms/TransposeFast.h`（矩阵转置旋转与翻转），配套 `tests/Round901.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 归并逆序对计数快速路径
-新增 `ASL/Algorithms/InversionCountFast.h`（归并逆序对计数快速路径），配套 `tests/Round900.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 小整数键稳定计数排序
-新增 `ASL/Algorithms/CountingSortFast.h`（小整数键稳定计数排序），配套 `tests/Round899.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 有序数组双指针配对求和
-新增 `ASL/Algorithms/PairSumFast.h`（有序数组双指针配对求和），配套 `tests/Round898.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 数组原地旋转快速路径
-新增 `ASL/Algorithms/RotateFast.h`（数组原地旋转快速路径），配套 `tests/Round897.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 变位词判定与滑动窗口计数
-新增 `ASL/Algorithms/AnagramFast.h`（变位词判定与滑动窗口计数），配套 `tests/Round896.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 多数元素投票与确认快速路径
-新增 `ASL/Algorithms/MajorityFast.h`（多数元素投票与确认快速路径），配套 `tests/Round895.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 最大最小连续子段和快速路径
-新增 `ASL/Algorithms/KadaneFast.h`（最大最小连续子段和快速路径），配套 `tests/Round894.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 单调与旋转序列定位快速路径
-新增 `ASL/Algorithms/MonotonicSearchFast.h`（单调与旋转序列定位快速路径），配套 `tests/Round893.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 游程编码与解码快速路径
-新增 `ASL/Compression/RunLengthFast.h`（游程编码与解码快速路径），配套 `tests/Round892.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 固定容量有序样本中位数跟踪
-新增 `ASL/Collections/MedianTrackerFast.h`（固定容量有序样本中位数跟踪），配套 `tests/Round891.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 有序数组二分定位与原地增删
-新增 `ASL/Collections/SortedArrayOpsFast.h`（有序数组二分定位与原地增删），配套 `tests/Round890.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 位向量区间操作与置位扫描
-新增 `ASL/Collections/BitSetScanFast.h`（位向量区间操作与置位扫描），配套 `tests/Round889.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### Fenwick 顺序统计快速路径
-新增 `ASL/Collections/OrderStatisticFast.h`（Fenwick 顺序统计快速路径），配套 `tests/Round888.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 定点位向量 Rank/Select 快速路径
-新增 `ASL/Collections/StaticBitVectorFast.h`（定点位向量 Rank/Select 快速路径），配套 `tests/Round887.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 周期缓冲填充与最小周期计算
-新增 `ASL/Buffers/BufferRepeatFast.h`（周期缓冲填充与最小周期计算），配套 `tests/Round886.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 字节序翻转快速路径
-新增 `ASL/Buffers/ByteSwapFast.h`（字节序翻转快速路径），配套 `tests/Round885.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 字节缓冲差异与重叠长度快速路径
-新增 `ASL/Buffers/BufferDiffFast.h`（字节缓冲差异与重叠长度快速路径），配套 `tests/Round884.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 字节模式查找与批量变换快速路径
-新增 `ASL/Buffers/BytePatternFast.h`（字节模式查找与批量变换快速路径），配套 `tests/Round883.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 字符串视图连接快速路径
-新增 `ASL/Text/JoinFast.h`（字符串视图连接快速路径），配套 `tests/Round882.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### Unicode BOM 识别与剥离
-新增 `ASL/Text/BomFast.h`（Unicode BOM 识别与剥离），配套 `tests/Round881.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 子串批量替换与删除快速路径
-新增 `ASL/Text/ReplaceAllFast.h`（子串批量替换与删除快速路径），配套 `tests/Round880.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 文本词行与出现次数度量
-新增 `ASL/Text/WordMetricsFast.h`（文本词行与出现次数度量），配套 `tests/Round879.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### ASCII 大小写变换快速路径
-新增 `ASL/Text/AsciiTransformFast.h`（ASCII 大小写变换快速路径），配套 `tests/Round878.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### shell 通配符匹配快速路径
-新增 `ASL/Text/GlobMatchFast.h`（shell 通配符匹配快速路径），配套 `tests/Round877.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### UTF-8 码位定位与按码位切片
-新增 `ASL/Text/Utf8PositionFast.h`（UTF-8 码位定位与按码位切片），配套 `tests/Round876.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### XML 转义与实体还原快速路径
-新增 `ASL/Text/XmlEscapeFast.h`（XML 转义与实体还原快速路径），配套 `tests/Round875.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 前后缀判定与公共首尾快速路径
-新增 `ASL/Text/AffixFast.h`（前后缀判定与公共首尾快速路径），配套 `tests/Round874.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### ASCII 字节频率统计快速路径
-新增 `ASL/Text/CharFrequencyFast.h`（ASCII 字节频率统计快速路径），配套 `tests/Round873.inl` 对拍测试；接入聚合头、构建清单与模块文档。
-
-### 性能优化 50 批（Round 823–872）
-
-集中为既有模块补齐零分配/查表/批量路径与对拍测试，全部逐批提交推送：
-
-- **Text（10）**：`TrimSetFast`、`SplitAnyFast`、`Utf8ValidateFast`、`Utf16AsciiFast`、`HexFast`、`WordWrapFast`、`LineScanFast`、`EscapeHtmlFast`、`PaddingFast`、`TokenScanFast`
-- **Collections/Memory/Buffers（9）**：`RingBufferFast`、`BinaryHeapFast`、`BitSetIterFast`、`HashIndexFast`、`BitFieldFast`、`IntervalMergeFast`、`ArenaFast`、`BlockPoolFast`、`ByteWriterFast`、`ByteReaderFast`
-- **Algorithms（8）**：`PrefixSumFast`、`SlidingWindowFast`、`SortedSetOpsFast`、`PartitionFast`、`EditDistanceFast`、`LcsFast`、`HistogramFast`、`TopKFast`、`SieveFast`
-- **Compression/Cryptography（8）**：`LzssFast`、`DeltaVarintFast`、`BitStreamFast`、`MtfFast`、`Adler32Fast`、`GolombRiceFast`、`Crc32Fast`、`Crc64Fast`、`ConstantTimeFast`
-- **Net/Data/CodeDom/Dynamic/Serialization/Configuration（10）**：`UrlCodecFast`、`CookieParseFast`、`Ipv4ParseFast`、`CsvEscapeFast`、`DecimalFormatFast`、`TableColumnFast`、`CodeIdentifierFast`、`IndentWriterFast`、`DynamicPathFast`、`JsonNumberFast`、`HexDumpFast`、`IniScanFast`
-
-期间修复：Adler-32 展开公式、CRC-64/XZ 需八字节切片（64 位余数四字节切片丢失高 32 位）、WordWrap 长词硬切丢字符、MTF 空串测试视图、CodeIdentifier 下划线分词、若干测试构造与期望修正。
-
-验收：50 个新头自包含编译；XML `blocks=58575 invalid=0`、占位注释 0；API 1 723 头 46 717 符号 100% 文档化；逐符号网页重新生成覆盖全部符号。
-
-### Rice 编码快速路径
-- 新增 ASL/Compression/GolombRiceFast.h：商一元码+余数定宽 LSB 位流、EstimateK 启发式、严格解码失败不改输出；已知 0x06 位模式与随机/极值往返（Round872，2872 checks）。
-
-### 半开区间归并快速路径
-- 新增 ASL/Collections/IntervalMergeFast.h：已排序单遍合并（可配置相接合并）、SortAndMerge、CoveredLength 与容量不足失败保持计数；与朴素排序合并随机对拍（Round871，约 750 checks）。
-
-### 数值列统计快速路径
-- 新增 ASL/Data/TableColumnFast.h：两遍 Min/Max/Sum/Mean/总体方差与 Sum/Mean 便捷函数，空列确定零值；与朴素统计随机对拍（Round870，约 4000 checks）。
-
-### 跨字位域提取与写入
-- 新增 ASL/Collections/BitFieldFast.h：1..64 位任意偏移跨字 TryExtract/TryDeposit 与 GetBit/SetBit，越界/非法宽度不改存储；与逐位模型随机对拍（Round869，约 13000 checks）。
-
-### 奇数位素数筛
-- 新增 ASL/Algorithms/SieveFast.h：奇数标记表从 p*p 按 2p 步长筛并收集 2+奇数、试除 IsPrime；已知 π(10000)=1229 与 0..2000 全量试除对拍（Round868，约 1200 checks）。
-
-### INI 配置快速扫描
-- 新增 ASL/Configuration/IniScanFast.h：BOM/CRLF 分行、节跟踪、注释跳过、首等号拆分与行号错误、TryGet 首匹配；解析与错误边界对拍（Round867，约 40 checks）。
-
-### 轻量词法扫描游标
-- 新增 ASL/Text/TokenScanFast.h：零拷贝识别标识符/数字（小数与指数）/引号转义字符串/单字符运算符，未闭合归 Unknown；逐 token 类别与文本对拍（Round866，约 50 checks）。
-
-### 文本与数字填充快速路径
-- 新增 ASL/Text/PaddingFast.h：左/右/居中单次预留填充（奇数余量右倾）、有符号整数零填充（符号计宽、INT64_MIN 安全）；边界精确输出对拍（Round865，约 26 checks）。
-
-### 十六进制转储快速路径
-- 新增 ASL/Serialization/HexDumpFast.h：查表写十六进制、每 8 字节分组、ASCII 可打印柱与缺列对齐、自定义宽度/偏移；标准与多行精确输出对拍（Round864，约 20 checks）。
-
-### JSON 数字严格解析与整数格式化
-- 新增 ASL/Serialization/JsonNumberFast.h：手工 JSON 数字文法校验与尾数/指数计算、严格 ParseInt64、AppendInt64 栈逆序取位；与 JsonValue/strtod 对拍（Round863，约 500 checks）。
-
-### 预编译动态值路径
-- 新增 ASL/Dynamic/DynamicPathFast.h：路径预编译为键/下标段、零字符串分配 TryGet、语法错误定位；与 DynamicCoercion::FindPath 在嵌套对象/数组/缺失/越界/语法错误上对拍（Round862，约 80 checks）。
-
-### 缩进感知代码写出器
-- 新增 ASL/CodeDom/IndentWriterFast.h：缩进层级栈、每行自动缩进、空行/Raw 不缩进、Clear 与自定义缩进单元；嵌套块精确保真对拍（Round861，约 20 checks）。
-
-### 代码标识符快速转换与净化
-- 新增 ASL/CodeDom/CodeIdentifierFast.h：ASCII 标识符分类、驼峰/缩写转 snake_case、分隔词转 PascalCase 与非法字符 Sanitize（保证合法标识符）；已知用例与全 ASCII 净化对拍（Round860，约 400 checks）。
-
-### 整数千分位分组快速路径
-- 新增 ASL/Data/DecimalFormatFast.h：栈上逆序取位、首组长度计算与一次预留写分组；含负数/INT64_MIN/u64 上限与自定义分隔符，与朴素分组随机对拍（Round859，约 800 checks）。
-
-### RFC 4180 CSV 字段转义快速路径
-- 新增 ASL/Data/CsvEscapeFast.h：NeedsQuotes 单遍判定、AppendField 引号翻倍批量写、AppendRow 自定义分隔/引号/行尾；与朴素转义对拍（Round858，约 90 checks）。
-
-### IPv4 严格解析与格式化
-- 新增 ASL/Net/Ipv4ParseFast.h：单遍四段严格解析（拒前导零/空白/越界）、主机序 UInt32 与无 snprintf 格式化、AppendNormalized 失败不改输出；与朴素解析随机对拍（Round857，约 700 checks）。
-
-### Cookie 请求头零拷贝解析
-- 新增 ASL/Net/CookieParseFast.h：分号切分、OWS 修剪、首等号拆分、TryGet 首匹配与失败保持输出；引号值/值含等号/重复名/末段无分号边界对拍（Round856，73 checks）。
-
-### URL 百分号编解码快速路径
-- 新增 ASL/Net/UrlCodecFast.h：unreserved 位图、表单空格/+ 保留斜杠模式、严格 %XX 解码失败不改输出；与 HttpQueryScan 组件编解码对拍并全字节往返（Round855，约 90 checks）。
-
-### 常数时间字节工具
-- 新增 ASL/Cryptography/ConstantTimeFast.h：无早退 Equals/IsZero、XorInto、掩码 SelectBytes 与 volatile Zeroize；长度差异与首尾字节差异对拍（Round854，约 110 checks）。
-
-### CRC-64/XZ 切片八字节表快速路径
-- 新增 ASL/Cryptography/Crc64Fast.h：ECMA-182 反射多项式 8×256 切片表、UInt64 流式 Init/Update/Finalize；与 Crc::Compute(Crc64Xz) 随机长度对拍（Round853，约 60 checks）。
-
-### CRC-32/CRC-32C 切片四字节表快速路径
-- 新增 ASL/Cryptography/Crc32Fast.h：IEEE/Castagnoli 4×256 切片表四字节推进、流式 Init/Update/Finalize 与字符串重载；已知向量并与 Crc::Compute 随机长度对拍（Round852，约 90 checks）。
-
-### Adler-32 展开快速路径
-- 新增 ASL/Compression/Adler32Fast.h：16 字节展开延迟取模的 Adler-32、增量 seed 与 zlib 等价 Combine；与 Checksums::Adler32 跨 5552 块随机对拍（Round851，51 checks）。
-
-### 字节 Move-To-Front 变换
-- 新增 ASL/Compression/MtfFast.h：256 项反向位置表 O(1) 定位编码与顺序表解码；与朴素线性查找参考实现随机对拍（Round850，约 160 checks）。
-
-### LSB 优先位流读写器
-- 新增 ASL/Compression/BitStreamFast.h：BitWriterFast 64 位位累加器批量写/对齐/取字节、BitReaderFast 位窗口读取/剩余位数/越界不推进；已知位序与随机混合位宽对拍（Round849，3663 checks）。
-
-### 增量 ZigZag varint 序列
-- 新增 ASL/Compression/DeltaVarintFast.h：首值+相邻差值 ZigZag LEB128 编码、增量 Append、严格解码失败保持输出；随机/极值/压缩收益对拍（Round848，约 300 checks）。
-
-### LZSS 滑动窗口压缩
-- 新增 ASL/Compression/LzssFast.h：4 KB 窗口、3 字节哈希索引、3..18 字节匹配与字节对齐令牌；随机/重复往返与损坏令牌拒绝（Round847，约 250 checks）。
-
-### Top-K 堆筛选快速路径
-- 新增 ASL/Algorithms/TopKFast.h：容量 k 的堆筛选 O(n log k)、Largest 降序与 Smallest 升序输出；与 std::sort 切片随机对拍（Round846，16981 checks）。
-
-### 字节直方图快速路径
-- 新增 ASL/Algorithms/HistogramFast.h：256 项单遍计数、前缀累计、众数/区间计数/不同值数/香农熵；与朴素计数全字节对拍（Round845，约 11000 checks）。
-
-### 位并行 LCS 长度
-- 新增 ASL/Algorithms/LcsFast.h：字节字母表位图 + 多字 borrow 减法状态更新，O(m*n/64) 求最长公共子序列长度；与两行 DP 对拍并覆盖 63/64/65 字边界（Round844，约 300 checks）。
-
-### 编辑距离与阈值带查询
-- 新增 ASL/Algorithms/EditDistanceFast.h：双行滚动 Levenshtein 与 O(k*min) 阈值带剪枝、行最小值早停；与朴素 DP 随机对拍（Round843，约 250 checks）。
-
-### 三路划分与快速选择
-- 新增 ASL/Algorithms/PartitionFast.h：荷兰国旗三路划分、三数取中主元 quickselect 与小分区插入排序；与 std::nth_element/std::sort 对拍（Round842，约 4000 checks）。
-
-### 有序数组去重与集合运算
-- 新增 ASL/Algorithms/SortedSetOpsFast.h：原地去重与单遍双指针归并/并/交/差，零额外分配；与 std::unique/std::merge/std::set_* 随机对拍（Round841，约 1000 checks）。
-
-### 定长滑动窗口统计
-- 新增 ASL/Algorithms/SlidingWindowFast.h：单调队列 O(n) 求窗口最大/最小，增量法求窗口和；与 O(n*w) 朴素扫描随机对拍（Round840，约 6000 checks）。
-
-### 前缀和快速路径
-- 新增 ASL/Algorithms/PrefixSumFast.h：包含/排除式前缀和、原位包含式、O(1) 区间和，模板适配有/无符号整数；与朴素嵌套求和对拍（Round839，约 700 checks）。
-
-### UInt64→UInt32 开放寻址哈希索引
-- 新增 ASL/Collections/HashIndexFast.h：splitmix64 混合、线性探测、墓碑与 0.7 装载率重哈希、Insert/Set/Find/Erase/Reserve；与 unordered_map 4000 步随机对拍（Round838，约 18100 checks）。
-
-### 固定大小块池
-- 新增 ASL/Memory/BlockPoolFast.h：外部存储切分、块内嵌空闲索引链表、O(1) Acquire/Release、归属与对齐校验、Reset；随机/边界与隔离对拍（Round837，约 130 checks）。
-
-### 线性竞技场分配器
-- 新增 ASL/Memory/ArenaFast.h：外部缓冲绑定、任意 2 的幂对齐 bump 分配、Mark/Rewind/Reset、容量与乘法溢出检查；对齐与边界对拍（Round836，32 checks）。
-
-### 位图置位/清零位检索快速路径
-- 新增 ASL/Collections/BitSetIterFast.h：整字跳过 + 尾零计数定位 NextSet/NextClear/PrevSet、区间 CountRange 与限量 CollectSet；与 BitArray 逐位对拍（Round835，约 3000 checks）。
-
-### 连续数组二叉堆快速路径
-- 新增 ASL/Collections/BinaryHeapFast.h：O(n) 原地堆化、无分配 Push/Pop、Top、IsHeap 与原地堆排序；与 std::priority_queue/std::make_heap/std::sort 对拍（Round834，约 5000 checks）。
-
-### 2 的幂容量环形缓冲
-- 新增 ASL/Collections/RingBufferFast.h：位掩码取模、外部存储绑定与容量校验、批量写入/消费与回绕连续视图；与 deque 模型 2000 步随机对拍（Round833，约 10096 checks）。
-
-### 定宽整数顺序读取快速路径
-- 新增 ASL/Buffers/ByteReaderFast.h：单游标顺序读取大小端 U8–U64、切片、Skip 与 Remaining，截断失败不推进游标不修改输出；往返与边界对拍（Round832，约 70 checks）。
-
-### 定宽整数字节写出快速路径
-- 新增 ASL/Buffers/ByteWriterFast.h：U8/U16/U32/U64 大小端追加、零填充、字节追加与原位补写（越界不改缓冲）；字节级精确对拍（Round831，52 checks）。
-
-### HTML 转义快速路径
-- 新增 ASL/Text/EscapeHtmlFast.h：256 项转义宽度表、精确长度预留、安全区段批量拷贝、IsSafe 与 AppendEscaped；与朴素映射对拍（Round830，约 300 checks）。
-
-### 零拷贝行游标
-- 新增 ASL/Text/LineScanFast.h：统一 LF/CRLF/CR 行尾零拷贝扫描、末尾换行不补空行、Count/Collect/LineAt 与行号推进；与朴素切分对拍（Round829，184 checks）。
-
-### 贪心单词换行快速路径
-- 新增 ASL/Text/WordWrapFast.h：单遍扫描回退覆盖行尾空白、硬断行/CRLF 保留、长词可选硬切、精确预留与行数统计；与朴素参考实现对拍（Round828，114 checks）。
-
-### 十六进制查表编解码
-- 新增 ASL/Text/HexFast.h：512 字节大小写双字符表、256 项半字节表、批量编码与严格/可跳空白解码；全字节及随机对拍（Round827，442 checks）。
-
-### UTF-16/UTF-8 纯 ASCII 快速转换
-- 新增 ASL/Text/Utf16AsciiFast.h：ASCII 快速判定/前缀/非 ASCII 计数、零失败副作用追加转换与往返；含 NUL 单元与随机 ASCII 对拍（Round826，约 200 checks）。
-
-### UTF-8 严格校验快速路径
-- 新增 ASL/Text/Utf8ValidateFast.h：8 字节 ASCII 字块跳读、RFC 3629 严格解码（拒绝 overlong/代理区/超范围）、FindInvalid 与 NextCodepoint；与 Utf8Scan 对拍（Round825，253 checks）。
-
-### 多分隔符零拷贝分词游标
-- 新增 ASL/Text/SplitAnyFast.h：256 项分隔符位图、游标式 Next/Count/Collect、去空段与限量；与 StringView::SplitAny 对拍（Round824，约 500 checks）。
-
-### 任意字符集合裁剪快速路径
-- 新增 ASL/Text/TrimSetFast.h：256 项字符集合位图、零拷贝视图/原地收缩、IsAllInSet 与 CountOutside；与朴素集合裁剪对拍（Round823，约 250 checks）。
-
-### 文档大幅优化：逐符号独立网页与目录整理
-
-- 新增 `tools/SymbolDocSite.py`：为 46 315 个公共符号（5 799 类型 / 27 959 方法 / 9 138 字段 / 别名 / 枚举值）各生成一张独立网页，覆盖详细语义、参数表、返回与约束、C++ 示例与预期结果、同作用域成员导航。
-- 新增 `Docs/web/symbols/index.html` 可筛选符号总目录（模块/类别/关键字 + Ctrl+K）与 `symbol-index.js` / `catalog.json` 检索数据；站点主导航与首页统计接入 46 315 独立网页。
-- 整理 `Docs/`：新增 `Docs/INDEX.md`（目录结构、阅读路径、逐符号约定、重建命令）；刷新 `README.md`/`Modules.md`/`build_site.py` 的计数与链接；100% 覆盖时自动隐藏空的待补文档页；修正首页卡片 URL。
-- 同步 12 个性能批次（Round 811–822）的 API 文档与站点：TrimFast、SortFast、WhitespaceSplitFast、JsonStringFast、NumberParseFast、PackBitsFast、LineEndingNormalizeFast、BinarySearchFast、CsvScanFast、BitBlitFast、VarintFast、CharClassFast。
-- 闸口：XML blocks=58172 invalid=0、占位注释 0、API 46 315 符号 100% 文档化、逐符号网页 46 315/46 315 完整；debug 606301 checks / release 606295 checks 无新增非环境失败。
-
-### ASCII 字符类别位图与批量扫描
-- 新增 ASL/Text/CharClassFast.h：256 项 UInt16 类别位图（9 类 ASCII 属性）与 HasAll/CountWith/FindFirstWith/FindFirstWithout 批量扫描；与 CharTraits 全字节对拍（Round822，3328 checks）。
-
-### LEB128 varint 快速编解码
-- 新增 ASL/Serialization/VarintFast.h：精确长度、一次预留追加、严格 10 字节溢出校验、TryDecode/TryDecodeAll 与 ZigZag；与 ProtoWriter/ProtoReader 对拍（Round821，477 checks）。
-
-### 字对齐批量位运算快速路径
-- 新增 ASL/Collections/BitBlitFast.h：UInt64 字对齐 And/Or/Xor/AndNot、任意区间 SetRange、PopCount/FindFirstSet 与尾字掩码保护；与 BitArray 逐位对拍（Round820，26511 checks）。
-
-### RFC 4180 CSV 零拷贝扫描
-- 新增 ASL/Data/CsvScanFast.h：零拷贝流式字段视图、BOM/空行/引号内换行/双写引号与 UnescapeQuoted；与 CsvReader 默认方言逐字段对拍（Round819，127 checks）。
-
-### 有序数组二分与指数搜索快速路径
-- 新增 ASL/Algorithms/BinarySearchFast.h：LowerBound/UpperBound/EqualRange/Contains/Rank/GallopingLowerBound，无递归与 galloping 前端扩张；与 STL 对拍（Round818，1709 checks）。
-
-### 行尾归一化快速路径
-- 新增 ASL/Text/LineEndingNormalizeFast.h：CRLF/CR → LF 单遍精确预留、安全区段批量拷贝、原地压缩与行尾分类统计；与朴素实现对拍（Round817，465 checks）。
-
-### PackBits 行程编码快速路径
-- 新增 ASL/Compression/PackBitsFast.h：单次预留容量、字面段批量拷贝、EncodeInto/DecodeInto/DecodedLength/EncodedBound；与朴素参考实现对拍（Round816，468 checks）。
-
-### 十进制/十六进制整数查表解析
-- 新增 ASL/Text/NumberParseFast.h：256 项数字表、逐位溢出检测、TryParseUInt64/Int64/Int32/Hex64 与 ParseInt64Or；与 LexicalCast/strtoull 严格对拍（Round815，668 checks）。
-
-### JSON 字符串转义查表快速路径
-- 新增 ASL/Serialization/JsonStringFast.h：256 项转义宽度表、精确长度预计算与一次 Reserve、安全区段批量拷贝；与 JsonValue::ToText 全字节对拍（Round814，383 checks）。
-
-### ASCII 空白分词零拷贝游标
-- 新增 ASL/Text/WhitespaceSplitFast.h：256 项空白查表、游标式单遍分词、Count/Collect/EqualsTokens/SkipWhitespace；与 StringView::SplitAny 对拍（Round813，68 checks）。
-
-### 连续数组内省排序快速路径
-- 新增 ASL/Collections/SortFast.h：小分区插入排序 + 三点取中 Hoare 分区 + 堆排序兜底、尾递归消除、零分配；与 std::sort / List::Sort 对拍（Round812，7142 checks）。
-
-### ASCII 空白裁剪查表
-- 新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits<char>::IsWhiteSpace 语义严格对齐（Round811，570 checks）。
+## 2026-12-22
+
+### 第 1188-1231 批：既有模块性能优化与 Bug 修复 + 三十批扩充
+既有模块性能优化与 Bug 修复（第 1188-1201 批）：
+- 第 1188 批 `Text/WordFrequency`：词频统计由 O(n²) 线性查表改为开放寻址哈希计数，TopK 改用 partial_sort。
+- 第 1189 批 `Data/MostFrequent`：众数统计由 O(n²) 双重扫描改为排序归并 O(n log n)，并列取较小值。
+- 第 1190 批 `Algorithms/Search`：修复 Rabin-Karp 首窗口哈希命中未逐字符确认导致的碰撞误报。
+- 第 1191 批 `Text/DisplayWidth`：显示宽度计算增加 ASCII 快路径，避免逐字节 UTF-8 解码。
+- 第 1192 批 `Collections/IntValueIndex`：整数键索引由线性查找改为开放寻址哈希（期望 O(1)），保持插入顺序。
+- 第 1193 批 `Collections/RangeCompressor`：修复相邻判断中 `Int64` 加一溢出的未定义行为。
+- 第 1194 批 `Collections/MergeAdjacentRanges`：修复 `Int32` 区间右端加一溢出导致的漏归并。
+- 第 1195 批 `CodeDom/UsingDirectiveSort`：去除 256 行固定缓冲上限，改用动态数组避免超长输入截断。
+- 第 1196 批 `Text/LineReverse`：去除 256 行固定缓冲上限，改为零分配反向扫描。
+- 第 1197 批 `Net/UrlQueryHasKey`：修复空键匹配尾部空片段的问题。
+- 第 1198 批 `Text/BracketBalance`：补全注释忽略逻辑，并用动态栈移除 256 层深度限制。
+- 第 1199 批 `Net/ContentTypeParse`：修复参数键与等号间含空白时被跳过，以及重复 charset 拼接的问题。
+- 第 1200 批 `Formats/KvLine`：修复键名含 NUL 时未拒绝的问题。
+- 第 1201 批 `Serialization/CsvLineSplit`：未闭合引号返回失败并清零输出计数。
+
+新增 30 个独立工具头与配套测试（第 1202-1231 批）：
+- `Algorithms`：`GcdLcm`（最大公约数与最小公倍数）、`IntPower`（整数幂与溢出检测）、`RangeSum`（前缀和构建与区间求和）、`IsPrime`（试除法素性判定）
+- `CodeDom`：`StripLineComment`（剥离行尾注释）、`CamelToSnake`（驼峰转 snake_case）
+- `Collections`：`BitsetRangeOps`（位图区间置位/清零/计数）、`RingIndex`（环形下标推进）、`BinaryHeapOps`（二叉堆下沉与建堆）
+- `Cryptography`：`RotateBits`（整数位循环旋转）、`ParityCheck`（奇偶校验位计算）
+- `Data`：`RowMean`（矩阵行均值）、`ColumnMinMax`（矩阵列极值）
+- `Diagnostics`：`LogLevelParse`（日志级别名称解析）、`MetricDelta`（计数器样本增量计算）
+- `Formats`：`CsvRecordCount`（CSV 记录数统计）、`SemverBump`（SemVer 版本号递增）
+- `IO`：`PathNormalizeSlashes`（路径分隔符归一化）、`FileNameOnly`（路径末段文件名提取）
+- `Net`：`HttpFieldSplit`（HTTP 头字段拆分）、`UrlPercentDecode`（URL 百分号解码）
+- `Runtime`：`DurationParseLite`（时长文本解析为毫秒）、`ByteSwapLite`（字节序翻转工具）
+- `Serialization`：`UInt32BigEndian`（32 位大端读写）、`HexDecodeBytes`（十六进制文本解码为字节）
+- `Text`：`StripAffix`（前后缀剥离）、`AlternatingCase`（交替大小写转换）、`PadLeft`（左侧填充到指定宽度）、`CountChar`（指定字符出现次数统计）、`EscapeBackslash`（反斜杠双写转义）
+同步接入 `ASL/ASL.h`、`build.sh`、`Docs/Modules.md` 与逐符号网页。
 
 ## 2026-12-21
 
@@ -881,6 +555,366 @@
 
 ### 字节码宽度表遍历快速路径
 新增 `ASL/Scripting/BytecodeWalkFast.h`（字节码宽度表遍历快速路径），配套 `tests/Round923.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+## 2026-12-20
+
+### 词法路径规范化与组成提取
+新增 `ASL/IO/PathNormalizeFast.h`（词法路径规范化与组成提取），配套 `tests/Round922.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 魔数文件类型识别
+新增 `ASL/Formats/FileSignatureFast.h`（魔数文件类型识别），配套 `tests/Round921.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 环境变量占位符展开
+新增 `ASL/Configuration/EnvExpandFast.h`（环境变量占位符展开），配套 `tests/Round920.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### LEB128 变长整数编解码
+新增 `ASL/Serialization/Leb128Fast.h`（LEB128 变长整数编解码），配套 `tests/Round919.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### JSON Pointer 转义与分段
+新增 `ASL/Serialization/JsonPointerFast.h`（JSON Pointer 转义与分段），配套 `tests/Round918.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 严格 JSON 语法校验
+新增 `ASL/Serialization/JsonValidateFast.h`（严格 JSON 语法校验），配套 `tests/Round917.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 源码行起始表与行列定位
+新增 `ASL/CodeDom/SourceLineTableFast.h`（源码行起始表与行列定位），配套 `tests/Round916.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### C/C++ 注释剥离与计数
+新增 `ASL/CodeDom/CommentStripFast.h`（C/C++ 注释剥离与计数），配套 `tests/Round915.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 布尔文本解析与格式化
+新增 `ASL/Data/BoolParseFast.h`（布尔文本解析与格式化），配套 `tests/Round914.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定点十进制解析格式化与缩放
+新增 `ASL/Data/ScaledDecimalFast.h`（定点十进制解析格式化与缩放），配套 `tests/Round913.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 表格行索引稳定排序与排名
+新增 `ASL/Data/TableSortFast.h`（表格行索引稳定排序与排名），配套 `tests/Round912.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### HTTP 状态码分类与解析
+新增 `ASL/Net/HttpStatusFast.h`（HTTP 状态码分类与解析），配套 `tests/Round911.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 查询串解析与百分号解码
+新增 `ASL/Net/QueryStringFast.h`（查询串解析与百分号解码），配套 `tests/Round910.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### IPv6 文本解析与前缀比较
+新增 `ASL/Net/Ipv6TextFast.h`（IPv6 文本解析与前缀比较），配套 `tests/Round909.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### FNV-1a 32/64 位哈希快速路径
+新增 `ASL/Cryptography/FnvHashFast.h`（FNV-1a 32/64 位哈希快速路径），配套 `tests/Round908.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### CRC-8/SMBUS 查表路径
+新增 `ASL/Cryptography/Crc8Fast.h`（CRC-8/SMBUS 查表路径），配套 `tests/Round907.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### CRC-16/CCITT-FALSE 查表路径
+新增 `ASL/Cryptography/Crc16Fast.h`（CRC-16/CCITT-FALSE 查表路径），配套 `tests/Round906.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 频率表归一化快速路径
+新增 `ASL/Compression/FrequencyNormalizeFast.h`（频率表归一化快速路径），配套 `tests/Round905.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定宽位打包与解包快速路径
+新增 `ASL/Compression/BitPackingWidthFast.h`（定宽位打包与解包快速路径），配套 `tests/Round904.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### ZigZag 映射与差分编码
+新增 `ASL/Compression/ZigZagFast.h`（ZigZag 映射与差分编码），配套 `tests/Round903.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字典序排列推进快速路径
+新增 `ASL/Algorithms/NextPermutationFast.h`（字典序排列推进快速路径），配套 `tests/Round902.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 矩阵转置旋转与翻转
+新增 `ASL/Algorithms/TransposeFast.h`（矩阵转置旋转与翻转），配套 `tests/Round901.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 归并逆序对计数快速路径
+新增 `ASL/Algorithms/InversionCountFast.h`（归并逆序对计数快速路径），配套 `tests/Round900.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 小整数键稳定计数排序
+新增 `ASL/Algorithms/CountingSortFast.h`（小整数键稳定计数排序），配套 `tests/Round899.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 有序数组双指针配对求和
+新增 `ASL/Algorithms/PairSumFast.h`（有序数组双指针配对求和），配套 `tests/Round898.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 数组原地旋转快速路径
+新增 `ASL/Algorithms/RotateFast.h`（数组原地旋转快速路径），配套 `tests/Round897.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 变位词判定与滑动窗口计数
+新增 `ASL/Algorithms/AnagramFast.h`（变位词判定与滑动窗口计数），配套 `tests/Round896.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 多数元素投票与确认快速路径
+新增 `ASL/Algorithms/MajorityFast.h`（多数元素投票与确认快速路径），配套 `tests/Round895.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 最大最小连续子段和快速路径
+新增 `ASL/Algorithms/KadaneFast.h`（最大最小连续子段和快速路径），配套 `tests/Round894.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 单调与旋转序列定位快速路径
+新增 `ASL/Algorithms/MonotonicSearchFast.h`（单调与旋转序列定位快速路径），配套 `tests/Round893.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 游程编码与解码快速路径
+新增 `ASL/Compression/RunLengthFast.h`（游程编码与解码快速路径），配套 `tests/Round892.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 固定容量有序样本中位数跟踪
+新增 `ASL/Collections/MedianTrackerFast.h`（固定容量有序样本中位数跟踪），配套 `tests/Round891.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 有序数组二分定位与原地增删
+新增 `ASL/Collections/SortedArrayOpsFast.h`（有序数组二分定位与原地增删），配套 `tests/Round890.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 位向量区间操作与置位扫描
+新增 `ASL/Collections/BitSetScanFast.h`（位向量区间操作与置位扫描），配套 `tests/Round889.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Fenwick 顺序统计快速路径
+新增 `ASL/Collections/OrderStatisticFast.h`（Fenwick 顺序统计快速路径），配套 `tests/Round888.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 定点位向量 Rank/Select 快速路径
+新增 `ASL/Collections/StaticBitVectorFast.h`（定点位向量 Rank/Select 快速路径），配套 `tests/Round887.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 周期缓冲填充与最小周期计算
+新增 `ASL/Buffers/BufferRepeatFast.h`（周期缓冲填充与最小周期计算），配套 `tests/Round886.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字节序翻转快速路径
+新增 `ASL/Buffers/ByteSwapFast.h`（字节序翻转快速路径），配套 `tests/Round885.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字节缓冲差异与重叠长度快速路径
+新增 `ASL/Buffers/BufferDiffFast.h`（字节缓冲差异与重叠长度快速路径），配套 `tests/Round884.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字节模式查找与批量变换快速路径
+新增 `ASL/Buffers/BytePatternFast.h`（字节模式查找与批量变换快速路径），配套 `tests/Round883.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 字符串视图连接快速路径
+新增 `ASL/Text/JoinFast.h`（字符串视图连接快速路径），配套 `tests/Round882.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### Unicode BOM 识别与剥离
+新增 `ASL/Text/BomFast.h`（Unicode BOM 识别与剥离），配套 `tests/Round881.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 子串批量替换与删除快速路径
+新增 `ASL/Text/ReplaceAllFast.h`（子串批量替换与删除快速路径），配套 `tests/Round880.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 文本词行与出现次数度量
+新增 `ASL/Text/WordMetricsFast.h`（文本词行与出现次数度量），配套 `tests/Round879.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### ASCII 大小写变换快速路径
+新增 `ASL/Text/AsciiTransformFast.h`（ASCII 大小写变换快速路径），配套 `tests/Round878.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### shell 通配符匹配快速路径
+新增 `ASL/Text/GlobMatchFast.h`（shell 通配符匹配快速路径），配套 `tests/Round877.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### UTF-8 码位定位与按码位切片
+新增 `ASL/Text/Utf8PositionFast.h`（UTF-8 码位定位与按码位切片），配套 `tests/Round876.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### XML 转义与实体还原快速路径
+新增 `ASL/Text/XmlEscapeFast.h`（XML 转义与实体还原快速路径），配套 `tests/Round875.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 前后缀判定与公共首尾快速路径
+新增 `ASL/Text/AffixFast.h`（前后缀判定与公共首尾快速路径），配套 `tests/Round874.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### ASCII 字节频率统计快速路径
+新增 `ASL/Text/CharFrequencyFast.h`（ASCII 字节频率统计快速路径），配套 `tests/Round873.inl` 对拍测试；接入聚合头、构建清单与模块文档。
+
+### 性能优化 50 批（Round 823–872）
+
+集中为既有模块补齐零分配/查表/批量路径与对拍测试，全部逐批提交推送：
+
+- **Text（10）**：`TrimSetFast`、`SplitAnyFast`、`Utf8ValidateFast`、`Utf16AsciiFast`、`HexFast`、`WordWrapFast`、`LineScanFast`、`EscapeHtmlFast`、`PaddingFast`、`TokenScanFast`
+- **Collections/Memory/Buffers（9）**：`RingBufferFast`、`BinaryHeapFast`、`BitSetIterFast`、`HashIndexFast`、`BitFieldFast`、`IntervalMergeFast`、`ArenaFast`、`BlockPoolFast`、`ByteWriterFast`、`ByteReaderFast`
+- **Algorithms（8）**：`PrefixSumFast`、`SlidingWindowFast`、`SortedSetOpsFast`、`PartitionFast`、`EditDistanceFast`、`LcsFast`、`HistogramFast`、`TopKFast`、`SieveFast`
+- **Compression/Cryptography（8）**：`LzssFast`、`DeltaVarintFast`、`BitStreamFast`、`MtfFast`、`Adler32Fast`、`GolombRiceFast`、`Crc32Fast`、`Crc64Fast`、`ConstantTimeFast`
+- **Net/Data/CodeDom/Dynamic/Serialization/Configuration（10）**：`UrlCodecFast`、`CookieParseFast`、`Ipv4ParseFast`、`CsvEscapeFast`、`DecimalFormatFast`、`TableColumnFast`、`CodeIdentifierFast`、`IndentWriterFast`、`DynamicPathFast`、`JsonNumberFast`、`HexDumpFast`、`IniScanFast`
+
+期间修复：Adler-32 展开公式、CRC-64/XZ 需八字节切片（64 位余数四字节切片丢失高 32 位）、WordWrap 长词硬切丢字符、MTF 空串测试视图、CodeIdentifier 下划线分词、若干测试构造与期望修正。
+
+验收：50 个新头自包含编译；XML `blocks=58575 invalid=0`、占位注释 0；API 1 723 头 46 717 符号 100% 文档化；逐符号网页重新生成覆盖全部符号。
+
+### Rice 编码快速路径
+- 新增 ASL/Compression/GolombRiceFast.h：商一元码+余数定宽 LSB 位流、EstimateK 启发式、严格解码失败不改输出；已知 0x06 位模式与随机/极值往返（Round872，2872 checks）。
+
+### 半开区间归并快速路径
+- 新增 ASL/Collections/IntervalMergeFast.h：已排序单遍合并（可配置相接合并）、SortAndMerge、CoveredLength 与容量不足失败保持计数；与朴素排序合并随机对拍（Round871，约 750 checks）。
+
+### 数值列统计快速路径
+- 新增 ASL/Data/TableColumnFast.h：两遍 Min/Max/Sum/Mean/总体方差与 Sum/Mean 便捷函数，空列确定零值；与朴素统计随机对拍（Round870，约 4000 checks）。
+
+### 跨字位域提取与写入
+- 新增 ASL/Collections/BitFieldFast.h：1..64 位任意偏移跨字 TryExtract/TryDeposit 与 GetBit/SetBit，越界/非法宽度不改存储；与逐位模型随机对拍（Round869，约 13000 checks）。
+
+### 奇数位素数筛
+- 新增 ASL/Algorithms/SieveFast.h：奇数标记表从 p*p 按 2p 步长筛并收集 2+奇数、试除 IsPrime；已知 π(10000)=1229 与 0..2000 全量试除对拍（Round868，约 1200 checks）。
+
+### INI 配置快速扫描
+- 新增 ASL/Configuration/IniScanFast.h：BOM/CRLF 分行、节跟踪、注释跳过、首等号拆分与行号错误、TryGet 首匹配；解析与错误边界对拍（Round867，约 40 checks）。
+
+### 轻量词法扫描游标
+- 新增 ASL/Text/TokenScanFast.h：零拷贝识别标识符/数字（小数与指数）/引号转义字符串/单字符运算符，未闭合归 Unknown；逐 token 类别与文本对拍（Round866，约 50 checks）。
+
+### 文本与数字填充快速路径
+- 新增 ASL/Text/PaddingFast.h：左/右/居中单次预留填充（奇数余量右倾）、有符号整数零填充（符号计宽、INT64_MIN 安全）；边界精确输出对拍（Round865，约 26 checks）。
+
+### 十六进制转储快速路径
+- 新增 ASL/Serialization/HexDumpFast.h：查表写十六进制、每 8 字节分组、ASCII 可打印柱与缺列对齐、自定义宽度/偏移；标准与多行精确输出对拍（Round864，约 20 checks）。
+
+### JSON 数字严格解析与整数格式化
+- 新增 ASL/Serialization/JsonNumberFast.h：手工 JSON 数字文法校验与尾数/指数计算、严格 ParseInt64、AppendInt64 栈逆序取位；与 JsonValue/strtod 对拍（Round863，约 500 checks）。
+
+### 预编译动态值路径
+- 新增 ASL/Dynamic/DynamicPathFast.h：路径预编译为键/下标段、零字符串分配 TryGet、语法错误定位；与 DynamicCoercion::FindPath 在嵌套对象/数组/缺失/越界/语法错误上对拍（Round862，约 80 checks）。
+
+### 缩进感知代码写出器
+- 新增 ASL/CodeDom/IndentWriterFast.h：缩进层级栈、每行自动缩进、空行/Raw 不缩进、Clear 与自定义缩进单元；嵌套块精确保真对拍（Round861，约 20 checks）。
+
+### 代码标识符快速转换与净化
+- 新增 ASL/CodeDom/CodeIdentifierFast.h：ASCII 标识符分类、驼峰/缩写转 snake_case、分隔词转 PascalCase 与非法字符 Sanitize（保证合法标识符）；已知用例与全 ASCII 净化对拍（Round860，约 400 checks）。
+
+### 整数千分位分组快速路径
+- 新增 ASL/Data/DecimalFormatFast.h：栈上逆序取位、首组长度计算与一次预留写分组；含负数/INT64_MIN/u64 上限与自定义分隔符，与朴素分组随机对拍（Round859，约 800 checks）。
+
+### RFC 4180 CSV 字段转义快速路径
+- 新增 ASL/Data/CsvEscapeFast.h：NeedsQuotes 单遍判定、AppendField 引号翻倍批量写、AppendRow 自定义分隔/引号/行尾；与朴素转义对拍（Round858，约 90 checks）。
+
+### IPv4 严格解析与格式化
+- 新增 ASL/Net/Ipv4ParseFast.h：单遍四段严格解析（拒前导零/空白/越界）、主机序 UInt32 与无 snprintf 格式化、AppendNormalized 失败不改输出；与朴素解析随机对拍（Round857，约 700 checks）。
+
+### Cookie 请求头零拷贝解析
+- 新增 ASL/Net/CookieParseFast.h：分号切分、OWS 修剪、首等号拆分、TryGet 首匹配与失败保持输出；引号值/值含等号/重复名/末段无分号边界对拍（Round856，73 checks）。
+
+### URL 百分号编解码快速路径
+- 新增 ASL/Net/UrlCodecFast.h：unreserved 位图、表单空格/+ 保留斜杠模式、严格 %XX 解码失败不改输出；与 HttpQueryScan 组件编解码对拍并全字节往返（Round855，约 90 checks）。
+
+### 常数时间字节工具
+- 新增 ASL/Cryptography/ConstantTimeFast.h：无早退 Equals/IsZero、XorInto、掩码 SelectBytes 与 volatile Zeroize；长度差异与首尾字节差异对拍（Round854，约 110 checks）。
+
+### CRC-64/XZ 切片八字节表快速路径
+- 新增 ASL/Cryptography/Crc64Fast.h：ECMA-182 反射多项式 8×256 切片表、UInt64 流式 Init/Update/Finalize；与 Crc::Compute(Crc64Xz) 随机长度对拍（Round853，约 60 checks）。
+
+### CRC-32/CRC-32C 切片四字节表快速路径
+- 新增 ASL/Cryptography/Crc32Fast.h：IEEE/Castagnoli 4×256 切片表四字节推进、流式 Init/Update/Finalize 与字符串重载；已知向量并与 Crc::Compute 随机长度对拍（Round852，约 90 checks）。
+
+### Adler-32 展开快速路径
+- 新增 ASL/Compression/Adler32Fast.h：16 字节展开延迟取模的 Adler-32、增量 seed 与 zlib 等价 Combine；与 Checksums::Adler32 跨 5552 块随机对拍（Round851，51 checks）。
+
+### 字节 Move-To-Front 变换
+- 新增 ASL/Compression/MtfFast.h：256 项反向位置表 O(1) 定位编码与顺序表解码；与朴素线性查找参考实现随机对拍（Round850，约 160 checks）。
+
+### LSB 优先位流读写器
+- 新增 ASL/Compression/BitStreamFast.h：BitWriterFast 64 位位累加器批量写/对齐/取字节、BitReaderFast 位窗口读取/剩余位数/越界不推进；已知位序与随机混合位宽对拍（Round849，3663 checks）。
+
+### 增量 ZigZag varint 序列
+- 新增 ASL/Compression/DeltaVarintFast.h：首值+相邻差值 ZigZag LEB128 编码、增量 Append、严格解码失败保持输出；随机/极值/压缩收益对拍（Round848，约 300 checks）。
+
+### LZSS 滑动窗口压缩
+- 新增 ASL/Compression/LzssFast.h：4 KB 窗口、3 字节哈希索引、3..18 字节匹配与字节对齐令牌；随机/重复往返与损坏令牌拒绝（Round847，约 250 checks）。
+
+### Top-K 堆筛选快速路径
+- 新增 ASL/Algorithms/TopKFast.h：容量 k 的堆筛选 O(n log k)、Largest 降序与 Smallest 升序输出；与 std::sort 切片随机对拍（Round846，16981 checks）。
+
+### 字节直方图快速路径
+- 新增 ASL/Algorithms/HistogramFast.h：256 项单遍计数、前缀累计、众数/区间计数/不同值数/香农熵；与朴素计数全字节对拍（Round845，约 11000 checks）。
+
+### 位并行 LCS 长度
+- 新增 ASL/Algorithms/LcsFast.h：字节字母表位图 + 多字 borrow 减法状态更新，O(m*n/64) 求最长公共子序列长度；与两行 DP 对拍并覆盖 63/64/65 字边界（Round844，约 300 checks）。
+
+### 编辑距离与阈值带查询
+- 新增 ASL/Algorithms/EditDistanceFast.h：双行滚动 Levenshtein 与 O(k*min) 阈值带剪枝、行最小值早停；与朴素 DP 随机对拍（Round843，约 250 checks）。
+
+### 三路划分与快速选择
+- 新增 ASL/Algorithms/PartitionFast.h：荷兰国旗三路划分、三数取中主元 quickselect 与小分区插入排序；与 std::nth_element/std::sort 对拍（Round842，约 4000 checks）。
+
+### 有序数组去重与集合运算
+- 新增 ASL/Algorithms/SortedSetOpsFast.h：原地去重与单遍双指针归并/并/交/差，零额外分配；与 std::unique/std::merge/std::set_* 随机对拍（Round841，约 1000 checks）。
+
+### 定长滑动窗口统计
+- 新增 ASL/Algorithms/SlidingWindowFast.h：单调队列 O(n) 求窗口最大/最小，增量法求窗口和；与 O(n*w) 朴素扫描随机对拍（Round840，约 6000 checks）。
+
+### 前缀和快速路径
+- 新增 ASL/Algorithms/PrefixSumFast.h：包含/排除式前缀和、原位包含式、O(1) 区间和，模板适配有/无符号整数；与朴素嵌套求和对拍（Round839，约 700 checks）。
+
+### UInt64→UInt32 开放寻址哈希索引
+- 新增 ASL/Collections/HashIndexFast.h：splitmix64 混合、线性探测、墓碑与 0.7 装载率重哈希、Insert/Set/Find/Erase/Reserve；与 unordered_map 4000 步随机对拍（Round838，约 18100 checks）。
+
+### 固定大小块池
+- 新增 ASL/Memory/BlockPoolFast.h：外部存储切分、块内嵌空闲索引链表、O(1) Acquire/Release、归属与对齐校验、Reset；随机/边界与隔离对拍（Round837，约 130 checks）。
+
+### 线性竞技场分配器
+- 新增 ASL/Memory/ArenaFast.h：外部缓冲绑定、任意 2 的幂对齐 bump 分配、Mark/Rewind/Reset、容量与乘法溢出检查；对齐与边界对拍（Round836，32 checks）。
+
+### 位图置位/清零位检索快速路径
+- 新增 ASL/Collections/BitSetIterFast.h：整字跳过 + 尾零计数定位 NextSet/NextClear/PrevSet、区间 CountRange 与限量 CollectSet；与 BitArray 逐位对拍（Round835，约 3000 checks）。
+
+### 连续数组二叉堆快速路径
+- 新增 ASL/Collections/BinaryHeapFast.h：O(n) 原地堆化、无分配 Push/Pop、Top、IsHeap 与原地堆排序；与 std::priority_queue/std::make_heap/std::sort 对拍（Round834，约 5000 checks）。
+
+### 2 的幂容量环形缓冲
+- 新增 ASL/Collections/RingBufferFast.h：位掩码取模、外部存储绑定与容量校验、批量写入/消费与回绕连续视图；与 deque 模型 2000 步随机对拍（Round833，约 10096 checks）。
+
+### 定宽整数顺序读取快速路径
+- 新增 ASL/Buffers/ByteReaderFast.h：单游标顺序读取大小端 U8–U64、切片、Skip 与 Remaining，截断失败不推进游标不修改输出；往返与边界对拍（Round832，约 70 checks）。
+
+### 定宽整数字节写出快速路径
+- 新增 ASL/Buffers/ByteWriterFast.h：U8/U16/U32/U64 大小端追加、零填充、字节追加与原位补写（越界不改缓冲）；字节级精确对拍（Round831，52 checks）。
+
+### HTML 转义快速路径
+- 新增 ASL/Text/EscapeHtmlFast.h：256 项转义宽度表、精确长度预留、安全区段批量拷贝、IsSafe 与 AppendEscaped；与朴素映射对拍（Round830，约 300 checks）。
+
+### 零拷贝行游标
+- 新增 ASL/Text/LineScanFast.h：统一 LF/CRLF/CR 行尾零拷贝扫描、末尾换行不补空行、Count/Collect/LineAt 与行号推进；与朴素切分对拍（Round829，184 checks）。
+
+### 贪心单词换行快速路径
+- 新增 ASL/Text/WordWrapFast.h：单遍扫描回退覆盖行尾空白、硬断行/CRLF 保留、长词可选硬切、精确预留与行数统计；与朴素参考实现对拍（Round828，114 checks）。
+
+### 十六进制查表编解码
+- 新增 ASL/Text/HexFast.h：512 字节大小写双字符表、256 项半字节表、批量编码与严格/可跳空白解码；全字节及随机对拍（Round827，442 checks）。
+
+### UTF-16/UTF-8 纯 ASCII 快速转换
+- 新增 ASL/Text/Utf16AsciiFast.h：ASCII 快速判定/前缀/非 ASCII 计数、零失败副作用追加转换与往返；含 NUL 单元与随机 ASCII 对拍（Round826，约 200 checks）。
+
+### UTF-8 严格校验快速路径
+- 新增 ASL/Text/Utf8ValidateFast.h：8 字节 ASCII 字块跳读、RFC 3629 严格解码（拒绝 overlong/代理区/超范围）、FindInvalid 与 NextCodepoint；与 Utf8Scan 对拍（Round825，253 checks）。
+
+### 多分隔符零拷贝分词游标
+- 新增 ASL/Text/SplitAnyFast.h：256 项分隔符位图、游标式 Next/Count/Collect、去空段与限量；与 StringView::SplitAny 对拍（Round824，约 500 checks）。
+
+### 任意字符集合裁剪快速路径
+- 新增 ASL/Text/TrimSetFast.h：256 项字符集合位图、零拷贝视图/原地收缩、IsAllInSet 与 CountOutside；与朴素集合裁剪对拍（Round823，约 250 checks）。
+
+### 文档大幅优化：逐符号独立网页与目录整理
+
+- 新增 `tools/SymbolDocSite.py`：为 46 315 个公共符号（5 799 类型 / 27 959 方法 / 9 138 字段 / 别名 / 枚举值）各生成一张独立网页，覆盖详细语义、参数表、返回与约束、C++ 示例与预期结果、同作用域成员导航。
+- 新增 `Docs/web/symbols/index.html` 可筛选符号总目录（模块/类别/关键字 + Ctrl+K）与 `symbol-index.js` / `catalog.json` 检索数据；站点主导航与首页统计接入 46 315 独立网页。
+- 整理 `Docs/`：新增 `Docs/INDEX.md`（目录结构、阅读路径、逐符号约定、重建命令）；刷新 `README.md`/`Modules.md`/`build_site.py` 的计数与链接；100% 覆盖时自动隐藏空的待补文档页；修正首页卡片 URL。
+- 同步 12 个性能批次（Round 811–822）的 API 文档与站点：TrimFast、SortFast、WhitespaceSplitFast、JsonStringFast、NumberParseFast、PackBitsFast、LineEndingNormalizeFast、BinarySearchFast、CsvScanFast、BitBlitFast、VarintFast、CharClassFast。
+- 闸口：XML blocks=58172 invalid=0、占位注释 0、API 46 315 符号 100% 文档化、逐符号网页 46 315/46 315 完整；debug 606301 checks / release 606295 checks 无新增非环境失败。
+
+### ASCII 字符类别位图与批量扫描
+- 新增 ASL/Text/CharClassFast.h：256 项 UInt16 类别位图（9 类 ASCII 属性）与 HasAll/CountWith/FindFirstWith/FindFirstWithout 批量扫描；与 CharTraits 全字节对拍（Round822，3328 checks）。
+
+### LEB128 varint 快速编解码
+- 新增 ASL/Serialization/VarintFast.h：精确长度、一次预留追加、严格 10 字节溢出校验、TryDecode/TryDecodeAll 与 ZigZag；与 ProtoWriter/ProtoReader 对拍（Round821，477 checks）。
+
+### 字对齐批量位运算快速路径
+- 新增 ASL/Collections/BitBlitFast.h：UInt64 字对齐 And/Or/Xor/AndNot、任意区间 SetRange、PopCount/FindFirstSet 与尾字掩码保护；与 BitArray 逐位对拍（Round820，26511 checks）。
+
+### RFC 4180 CSV 零拷贝扫描
+- 新增 ASL/Data/CsvScanFast.h：零拷贝流式字段视图、BOM/空行/引号内换行/双写引号与 UnescapeQuoted；与 CsvReader 默认方言逐字段对拍（Round819，127 checks）。
+
+### 有序数组二分与指数搜索快速路径
+- 新增 ASL/Algorithms/BinarySearchFast.h：LowerBound/UpperBound/EqualRange/Contains/Rank/GallopingLowerBound，无递归与 galloping 前端扩张；与 STL 对拍（Round818，1709 checks）。
+
+### 行尾归一化快速路径
+- 新增 ASL/Text/LineEndingNormalizeFast.h：CRLF/CR → LF 单遍精确预留、安全区段批量拷贝、原地压缩与行尾分类统计；与朴素实现对拍（Round817，465 checks）。
+
+### PackBits 行程编码快速路径
+- 新增 ASL/Compression/PackBitsFast.h：单次预留容量、字面段批量拷贝、EncodeInto/DecodeInto/DecodedLength/EncodedBound；与朴素参考实现对拍（Round816，468 checks）。
+
+### 十进制/十六进制整数查表解析
+- 新增 ASL/Text/NumberParseFast.h：256 项数字表、逐位溢出检测、TryParseUInt64/Int64/Int32/Hex64 与 ParseInt64Or；与 LexicalCast/strtoull 严格对拍（Round815，668 checks）。
+
+### JSON 字符串转义查表快速路径
+- 新增 ASL/Serialization/JsonStringFast.h：256 项转义宽度表、精确长度预计算与一次 Reserve、安全区段批量拷贝；与 JsonValue::ToText 全字节对拍（Round814，383 checks）。
+
+### ASCII 空白分词零拷贝游标
+- 新增 ASL/Text/WhitespaceSplitFast.h：256 项空白查表、游标式单遍分词、Count/Collect/EqualsTokens/SkipWhitespace；与 StringView::SplitAny 对拍（Round813，68 checks）。
+
+### 连续数组内省排序快速路径
+- 新增 ASL/Collections/SortFast.h：小分区插入排序 + 三点取中 Hoare 分区 + 堆排序兜底、尾递归消除、零分配；与 std::sort / List::Sort 对拍（Round812，7142 checks）。
+
+### ASCII 空白裁剪查表
+- 新增 ASL/Text/TrimFast.h：256 项空白查表、零分配视图裁剪、原地收缩与 IsBlank；与 CharTraits<char>::IsWhiteSpace 语义严格对齐（Round811，570 checks）。
 
 ## 2026-12-19
 

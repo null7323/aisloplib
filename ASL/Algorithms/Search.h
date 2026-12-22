@@ -212,7 +212,20 @@ namespace ASL::Algorithms
 
             if (windowHash == patternHash)
             {
-                return 0;
+                bool reallyEqual = true;
+                for (SizeType j = 0; j < patternLength; ++j)
+                {
+                    if (*(textFirst + static_cast<Pointer>(j)) !=
+                        *(patternFirst + static_cast<Pointer>(j)))
+                    {
+                        reallyEqual = false;
+                        break;
+                    }
+                }
+                if (reallyEqual)
+                {
+                    return 0;
+                }
             }
 
             for (SizeType i = patternLength; i < textLength; ++i)
