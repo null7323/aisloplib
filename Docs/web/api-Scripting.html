@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--scripting">ASL API 参考 · Scripting</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>44</td></tr>
-<tr><td>类型 / 别名</td><td>140</td></tr>
-<tr><td>方法 / 函数</td><td>667</td></tr>
+<tr><td>头文件</td><td>45</td></tr>
+<tr><td>类型 / 别名</td><td>141</td></tr>
+<tr><td>方法 / 函数</td><td>673</td></tr>
 <tr><td>字段</td><td>238</td></tr>
 <tr><td>枚举值</td><td>148</td></tr>
-<tr><td>符号总数</td><td>1193</td></tr>
-<tr><td>已文档化</td><td>1193</td></tr>
+<tr><td>符号总数</td><td>1200</td></tr>
+<tr><td>已文档化</td><td>1200</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/BreakpointSet.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeDiff.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/ExecutionBudget.h</code></li><li><code>ASL/Scripting/ForthInterpreter.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/IntLiteralParse.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/RegisterMachine.h</code></li><li><code>ASL/Scripting/RegisterNameFormat.h</code></li><li><code>ASL/Scripting/RegisterOptimizer.h</code></li><li><code>ASL/Scripting/SchemeInterpreter.h</code></li><li><code>ASL/Scripting/ScriptAssert.h</code></li><li><code>ASL/Scripting/ScriptBatchRunner.h</code></li><li><code>ASL/Scripting/ScriptBenchmark.h</code></li><li><code>ASL/Scripting/ScriptConstantPool.h</code></li><li><code>ASL/Scripting/ScriptDiagnosticFormatter.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptModuleCache.h</code></li><li><code>ASL/Scripting/ScriptRepl.h</code></li><li><code>ASL/Scripting/ScriptSession.h</code></li><li><code>ASL/Scripting/ScriptSourceMap.h</code></li><li><code>ASL/Scripting/ScriptTemplate.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/ScriptValueFormatter.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
+<ul><li><code>ASL/Scripting/BrainfuckInterpreter.h</code></li><li><code>ASL/Scripting/BreakpointSet.h</code></li><li><code>ASL/Scripting/Bytecode.h</code></li><li><code>ASL/Scripting/BytecodeDiff.h</code></li><li><code>ASL/Scripting/BytecodeMetrics.h</code></li><li><code>ASL/Scripting/BytecodeVerifier.h</code></li><li><code>ASL/Scripting/BytecodeWord.h</code></li><li><code>ASL/Scripting/ChunkCompactor.h</code></li><li><code>ASL/Scripting/CronBridge.h</code></li><li><code>ASL/Scripting/Disassembler.h</code></li><li><code>ASL/Scripting/EventLoop.h</code></li><li><code>ASL/Scripting/ExecutionBudget.h</code></li><li><code>ASL/Scripting/ForthInterpreter.h</code></li><li><code>ASL/Scripting/GraphicsBinding.h</code></li><li><code>ASL/Scripting/HostBindings.h</code></li><li><code>ASL/Scripting/HotPath.h</code></li><li><code>ASL/Scripting/IntLiteralParse.h</code></li><li><code>ASL/Scripting/JavaScriptCompiler.h</code></li><li><code>ASL/Scripting/LuaCompiler.h</code></li><li><code>ASL/Scripting/NameTable.h</code></li><li><code>ASL/Scripting/NativeBinding.h</code></li><li><code>ASL/Scripting/NativeInterop.h</code></li><li><code>ASL/Scripting/Optimizer.h</code></li><li><code>ASL/Scripting/Promise.h</code></li><li><code>ASL/Scripting/RegisterAllocator.h</code></li><li><code>ASL/Scripting/RegisterMachine.h</code></li><li><code>ASL/Scripting/RegisterNameFormat.h</code></li><li><code>ASL/Scripting/RegisterOptimizer.h</code></li><li><code>ASL/Scripting/SchemeInterpreter.h</code></li><li><code>ASL/Scripting/ScriptAssert.h</code></li><li><code>ASL/Scripting/ScriptBatchRunner.h</code></li><li><code>ASL/Scripting/ScriptBenchmark.h</code></li><li><code>ASL/Scripting/ScriptConstantPool.h</code></li><li><code>ASL/Scripting/ScriptDiagnosticFormatter.h</code></li><li><code>ASL/Scripting/ScriptEngine.h</code></li><li><code>ASL/Scripting/ScriptModuleCache.h</code></li><li><code>ASL/Scripting/ScriptRepl.h</code></li><li><code>ASL/Scripting/ScriptSession.h</code></li><li><code>ASL/Scripting/ScriptSourceMap.h</code></li><li><code>ASL/Scripting/ScriptTemplate.h</code></li><li><code>ASL/Scripting/ScriptValue.h</code></li><li><code>ASL/Scripting/ScriptValueFormatter.h</code></li><li><code>ASL/Scripting/Scripting.h</code></li><li><code>ASL/Scripting/TypedScript.h</code></li><li><code>ASL/Scripting/VirtualMachine.h</code></li></ul>
 <h2 id="asl-scripting-brainfuckinterpreterh">ASL/Scripting/BrainfuckInterpreter.h</h2>
 <h4 id="brainfuckresult类型"><code>BrainfuckResult</code>（类型）</h4>
 <pre><code class="language-cpp">struct BrainfuckResult {</code></pre>
@@ -770,6 +770,33 @@
 <pre><code class="language-cpp">static bool Verify(const ScriptModule&amp; module, std::string&amp; error)</code></pre>
 <p>函数 <code>Verify</code>：按参数完成对应操作。</p>
 <ul><li>参数 <code>module</code>：输入参数 <code>module</code>。</li><li>参数 <code>error</code>：输入参数 <code>error</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-scripting-bytecodewordh">ASL/Scripting/BytecodeWord.h</h2>
+<h4 id="bytecodeword类型"><code>BytecodeWord</code>（类型）</h4>
+<pre><code class="language-cpp">class BytecodeWord final {</code></pre>
+<p>字节码指令字编解码工具。</p>
+<h4 id="bytecodewordbytecodeword方法"><code>BytecodeWord::BytecodeWord</code>（方法）</h4>
+<pre><code class="language-cpp">BytecodeWord()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="bytecodewordisvalidoperand方法"><code>BytecodeWord::IsValidOperand</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValidOperand(UInt32 operand) noexcept</code></pre>
+<p>判断操作数是否在 24 位范围内。</p>
+<ul><li>参数 <code>operand</code>：操作数。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="bytecodewordencode方法"><code>BytecodeWord::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Encode(UInt8 opcode, UInt32 operand, UInt32&amp; word) noexcept</code></pre>
+<p>把操作码与操作数打包为 32 位指令字。</p>
+<ul><li>参数 <code>opcode</code>：8 位操作码。</li><li>参数 <code>operand</code>：24 位操作数。</li><li>参数 <code>word</code>：输出指令字。</li><li>返回：操作数合法返回 true。</li></ul>
+<h4 id="bytecodewordopcode方法"><code>BytecodeWord::Opcode</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Opcode(UInt32 word) noexcept</code></pre>
+<p>提取指令字中的操作码。</p>
+<ul><li>参数 <code>word</code>：指令字。</li><li>返回：操作码。</li></ul>
+<h4 id="bytecodewordoperand方法"><code>BytecodeWord::Operand</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Operand(UInt32 word) noexcept</code></pre>
+<p>提取指令字中的操作数。</p>
+<ul><li>参数 <code>word</code>：指令字。</li><li>返回：24 位操作数。</li></ul>
+<h4 id="bytecodewordsetoperand方法"><code>BytecodeWord::SetOperand</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SetOperand(UInt32 word, UInt32 operand, UInt32&amp; output) noexcept</code></pre>
+<p>替换指令字中的操作数，保留操作码。</p>
+<ul><li>参数 <code>word</code>：原指令字。</li><li>参数 <code>operand</code>：新操作数。</li><li>参数 <code>output</code>：输出指令字。</li><li>返回：操作数合法返回 true。</li></ul>
 <h2 id="asl-scripting-chunkcompactorh">ASL/Scripting/ChunkCompactor.h</h2>
 <h4 id="chunkcompactionreport类型"><code>ChunkCompactionReport</code>（类型）</h4>
 <pre><code class="language-cpp">struct ChunkCompactionReport final {</code></pre>

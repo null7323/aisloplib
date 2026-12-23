@@ -4,209 +4,538 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 201 |
-| 类型 / 别名 | 643 |
-| 方法 / 函数 | 1136 |
-| 字段 | 1649 |
-| 枚举值 | 271 |
-| 符号总数 | 3699 |
-| 已文档化 | 3699 |
+| 头文件 | 530 |
+| 类型 / 别名 | 1322 |
+| 方法 / 函数 | 2266 |
+| 字段 | 3379 |
+| 枚举值 | 281 |
+| 符号总数 | 7248 |
+| 已文档化 | 7248 |
 
 ## 头文件
 
+- `ASL/Formats/AbcNotation.h`
+- `ASL/Formats/AcceptHeader.h`
+- `ASL/Formats/AdsTxt.h`
+- `ASL/Formats/AdtsAac.h`
 - `ASL/Formats/AfmMetrics.h`
 - `ASL/Formats/Aiff.h`
+- `ASL/Formats/AiffChunk.h`
+- `ASL/Formats/AiffHeader.h`
+- `ASL/Formats/AmqpFrame.h`
+- `ASL/Formats/AmqpProtocolHeader.h`
+- `ASL/Formats/AmrHeader.h`
 - `ASL/Formats/ApacheConfig.h`
 - `ASL/Formats/ApeTag.h`
+- `ASL/Formats/ApngChunks.h`
 - `ASL/Formats/ArArchive.h`
 - `ASL/Formats/Arff.h`
+- `ASL/Formats/ArjHeader.h`
 - `ASL/Formats/ArpPacket.h`
 - `ASL/Formats/AsciiTable.h`
 - `ASL/Formats/Asn1.h`
+- `ASL/Formats/AssSubtitles.h`
+- `ASL/Formats/AstcHeader.h`
+- `ASL/Formats/AsxPlaylist.h`
+- `ASL/Formats/AtomFeed.h`
+- `ASL/Formats/AuHeader.h`
+- `ASL/Formats/AuSampleFormat.h`
 - `ASL/Formats/AuSound.h`
+- `ASL/Formats/Av1Sequence.h`
+- `ASL/Formats/AviHeader.h`
+- `ASL/Formats/AvifConfig.h`
+- `ASL/Formats/AvifContainer.h`
 - `ASL/Formats/AvroBinary.h`
 - `ASL/Formats/Barcode.h`
 - `ASL/Formats/Base32.h`
 - `ASL/Formats/Base58.h`
 - `ASL/Formats/Base85.h`
 - `ASL/Formats/Base91.h`
+- `ASL/Formats/BazelBuildFile.h`
+- `ASL/Formats/BazelWorkspace.h`
 - `ASL/Formats/BdfFont.h`
+- `ASL/Formats/Bech32Address.h`
 - `ASL/Formats/Bed.h`
 - `ASL/Formats/Bencode.h`
+- `ASL/Formats/BgpAttributePath.h`
 - `ASL/Formats/BgpMessage.h`
 - `ASL/Formats/Bibtex.h`
+- `ASL/Formats/BicCode.h`
+- `ASL/Formats/BitcoinAddressCodec.h`
+- `ASL/Formats/BmpHeader.h`
 - `ASL/Formats/BmpImage.h`
+- `ASL/Formats/BrotliStreamHeader.h`
 - `ASL/Formats/Bson.h`
+- `ASL/Formats/BtrfsSuperblock.h`
+- `ASL/Formats/Bzip2Header.h`
+- `ASL/Formats/Bzip2StreamHeader.h`
+- `ASL/Formats/CabHeader.h`
+- `ASL/Formats/CafChunk.h`
+- `ASL/Formats/CafInfoChunk.h`
+- `ASL/Formats/CargoLockFile.h`
 - `ASL/Formats/Cbor.h`
+- `ASL/Formats/CborDiagnostic.h`
 - `ASL/Formats/ChessFen.h`
+- `ASL/Formats/ChmHeader.h`
+- `ASL/Formats/ChordProFile.h`
+- `ASL/Formats/CidrRange.h`
+- `ASL/Formats/CifHeader.h`
 - `ASL/Formats/Clustal.h`
+- `ASL/Formats/ClustalAlignment.h`
+- `ASL/Formats/CmakeLists.h`
 - `ASL/Formats/CoffObject.h`
+- `ASL/Formats/ColladaXml.h`
+- `ASL/Formats/ComicInfoXml.h`
+- `ASL/Formats/ComposerLock.h`
+- `ASL/Formats/ConventionalCommit.h`
+- `ASL/Formats/CpeMatch.h`
+- `ASL/Formats/CpeName.h`
 - `ASL/Formats/Cpio.h`
+- `ASL/Formats/CpioArchive.h`
+- `ASL/Formats/CramfsSuperblock.h`
+- `ASL/Formats/CronNextRun.h`
 - `ASL/Formats/Crontab.h`
+- `ASL/Formats/CslJson.h`
+- `ASL/Formats/CssStylesheetMini.h`
 - `ASL/Formats/Csv.h`
+- `ASL/Formats/CsvColumnType.h`
 - `ASL/Formats/CsvDelimiterDetect.h`
 - `ASL/Formats/CsvRecordCount.h`
 - `ASL/Formats/CueSheet.h`
+- `ASL/Formats/CusipCode.h`
+- `ASL/Formats/CycloneDxJson.h`
+- `ASL/Formats/DashManifest.h`
+- `ASL/Formats/DataUri.h`
 - `ASL/Formats/Dds.h`
+- `ASL/Formats/DdsHeader.h`
 - `ASL/Formats/DesktopEntry.h`
 - `ASL/Formats/DexHeader.h`
 - `ASL/Formats/Dhcpv4Message.h`
 - `ASL/Formats/DiameterMessage.h`
+- `ASL/Formats/DicomHeader.h`
+- `ASL/Formats/DicomTag.h`
+- `ASL/Formats/DjvuHeader.h`
+- `ASL/Formats/DmarcRecord.h`
 - `ASL/Formats/DnsMessage.h`
 - `ASL/Formats/DnsZone.h`
+- `ASL/Formats/DockerManifestList.h`
+- `ASL/Formats/DockerfileInstr.h`
+- `ASL/Formats/DpxHeader.h`
+- `ASL/Formats/DublinCoreXml.h`
+- `ASL/Formats/DxfLite.h`
 - `ASL/Formats/Ebml.h`
+- `ASL/Formats/Ed2kLink.h`
 - `ASL/Formats/Edifact.h`
 - `ASL/Formats/EditorConfig.h`
 - `ASL/Formats/Edn.h`
 - `ASL/Formats/ElfFile.h`
+- `ASL/Formats/ElfHeader.h`
 - `ASL/Formats/EmlMessage.h`
+- `ASL/Formats/EndNoteEnw.h`
 - `ASL/Formats/EnvFile.h`
 - `ASL/Formats/EnvLineParse.h`
+- `ASL/Formats/EpubOpf.h`
+- `ASL/Formats/EsriPrjText.h`
+- `ASL/Formats/EthereumAddress.h`
 - `ASL/Formats/EthernetFrame.h`
 - `ASL/Formats/ExifTiff.h`
 - `ASL/Formats/Exports.h`
+- `ASL/Formats/Ext4FsSuperblock.h`
+- `ASL/Formats/Ext4Superblock.h`
+- `ASL/Formats/FarbfeldImage.h`
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
+- `ASL/Formats/FatBootSector.h`
+- `ASL/Formats/FenPosition.h`
+- `ASL/Formats/FigiCode.h`
+- `ASL/Formats/FitFile.h`
+- `ASL/Formats/FitsCardImage.h`
 - `ASL/Formats/FitsHeader.h`
 - `ASL/Formats/FixProtocol.h`
+- `ASL/Formats/FlacFrame.h`
 - `ASL/Formats/FlacMetadata.h`
+- `ASL/Formats/FlacMetadataBlock.h`
 - `ASL/Formats/Formats.h`
 - `ASL/Formats/Fstab.h`
+- `ASL/Formats/Gcode.h`
 - `ASL/Formats/Gedcom.h`
+- `ASL/Formats/GemfileLock.h`
+- `ASL/Formats/GenBankFlat.h`
 - `ASL/Formats/GeoJson.h`
+- `ASL/Formats/GeoTiffTag.h`
+- `ASL/Formats/GeoUri.h`
+- `ASL/Formats/GeohashCode.h`
 - `ASL/Formats/GerberLayer.h`
 - `ASL/Formats/Gff3.h`
+- `ASL/Formats/Gff3Record.h`
+- `ASL/Formats/GifHeader.h`
 - `ASL/Formats/GifImage.h`
+- `ASL/Formats/GitAttributes.h`
 - `ASL/Formats/GitConfig.h`
 - `ASL/Formats/GitIgnore.h`
 - `ASL/Formats/GlbFile.h`
+- `ASL/Formats/GltfJson.h`
+- `ASL/Formats/GoModFile.h`
+- `ASL/Formats/GoSumFile.h`
+- `ASL/Formats/GopherUrl.h`
+- `ASL/Formats/GptHeader.h`
+- `ASL/Formats/GptPartitionHeader.h`
 - `ASL/Formats/Gpx.h`
+- `ASL/Formats/GradleDependencies.h`
 - `ASL/Formats/GraphvizDot.h`
+- `ASL/Formats/GzipHeader.h`
+- `ASL/Formats/GzipHeaderParse.h`
+- `ASL/Formats/H264Nal.h`
+- `ASL/Formats/HarArchive.h`
 - `ASL/Formats/HarFile.h`
+- `ASL/Formats/HashidsDecode.h`
+- `ASL/Formats/HclLite.h`
+- `ASL/Formats/Hdf5Signature.h`
+- `ASL/Formats/HeaderReadKernels.h`
+- `ASL/Formats/HeifBoxHeader.h`
 - `ASL/Formats/Hl7.h`
+- `ASL/Formats/HlsPlaylist.h`
 - `ASL/Formats/HostsFile.h`
 - `ASL/Formats/HostsLineParse.h`
+- `ASL/Formats/HtaccessRules.h`
+- `ASL/Formats/HtmlMetaTags.h`
+- `ASL/Formats/HumansTxt.h`
 - `ASL/Formats/ICalendar.h`
+- `ASL/Formats/IcalProperty.h`
+- `ASL/Formats/IcalendarRrule.h`
 - `ASL/Formats/IccProfile.h`
+- `ASL/Formats/Icd10Code.h`
 - `ASL/Formats/IcmpMessage.h`
+- `ASL/Formats/Icmpv6Header.h`
 - `ASL/Formats/Icns.h`
 - `ASL/Formats/IcoFile.h`
+- `ASL/Formats/IcoHeader.h`
+- `ASL/Formats/Id3v1Tag.h`
+- `ASL/Formats/Id3v2Tag.h`
+- `ASL/Formats/IffChunk.h`
+- `ASL/Formats/IiifManifest.h`
 - `ASL/Formats/Ini.h`
 - `ASL/Formats/IniSectionParse.h`
 - `ASL/Formats/IntelHex.h`
 - `ASL/Formats/Ipv4Packet.h`
+- `ASL/Formats/IsinCode.h`
+- `ASL/Formats/Iso20022Header.h`
+- `ASL/Formats/Iso8601Period.h`
+- `ASL/Formats/Iso9660.h`
+- `ASL/Formats/Iso9660Pvd.h`
+- `ASL/Formats/IsoBmffBox.h`
+- `ASL/Formats/ItModule.h`
 - `ASL/Formats/JUnitXml.h`
 - `ASL/Formats/JavaClass.h`
+- `ASL/Formats/Jbig2Header.h`
+- `ASL/Formats/Jffs2Node.h`
+- `ASL/Formats/Jp2Codestream.h`
+- `ASL/Formats/JpegSegment.h`
 - `ASL/Formats/JpegSegments.h`
 - `ASL/Formats/Json5.h`
+- `ASL/Formats/JsonFeed.h`
+- `ASL/Formats/JsonFeedDoc.h`
+- `ASL/Formats/JsonLdItem.h`
+- `ASL/Formats/JsonWebKey.h`
+- `ASL/Formats/JsoncStrip.h`
 - `ASL/Formats/Jsonl.h`
+- `ASL/Formats/JwkKey.h`
+- `ASL/Formats/JwtClaims.h`
+- `ASL/Formats/JxlCodestream.h`
+- `ASL/Formats/JxlHeader.h`
+- `ASL/Formats/KeepChangelog.h`
 - `ASL/Formats/KeyEqualsValue.h`
 - `ASL/Formats/Kml.h`
+- `ASL/Formats/KnownHosts.h`
+- `ASL/Formats/KsuidParse.h`
+- `ASL/Formats/Ktx2Header.h`
 - `ASL/Formats/KtxTexture.h`
 - `ASL/Formats/KvLine.h`
+- `ASL/Formats/LatexCommand.h`
+- `ASL/Formats/LdapDn.h`
 - `ASL/Formats/LdapFilter.h`
 - `ASL/Formats/Ldif.h`
+- `ASL/Formats/LdifChangeRecord.h`
+- `ASL/Formats/LeiCode.h`
+- `ASL/Formats/LinkHeader.h`
+- `ASL/Formats/LnkShortcut.h`
 - `ASL/Formats/LogrotateConf.h`
+- `ASL/Formats/LoincCode.h`
 - `ASL/Formats/Lrc.h`
+- `ASL/Formats/Lz4BlockHeader.h`
+- `ASL/Formats/Lz4FrameHeader.h`
+- `ASL/Formats/LzmaAlone.h`
 - `ASL/Formats/M3u.h`
 - `ASL/Formats/M3u8.h`
 - `ASL/Formats/MachOFile.h`
+- `ASL/Formats/MachOHeader.h`
+- `ASL/Formats/MagnetLink.h`
 - `ASL/Formats/Makefile.h`
+- `ASL/Formats/MakefileTarget.h`
+- `ASL/Formats/ManifestJar.h`
+- `ASL/Formats/MarcRecord.h`
 - `ASL/Formats/Markdown.h`
+- `ASL/Formats/MarkdownBlockQuote.h`
+- `ASL/Formats/MarkdownCodeFence.h`
+- `ASL/Formats/MarkdownFootnote.h`
+- `ASL/Formats/MarkdownHeadingTree.h`
+- `ASL/Formats/MarkdownLinkRef.h`
+- `ASL/Formats/MarkdownTable.h`
+- `ASL/Formats/MarkdownTaskList.h`
+- `ASL/Formats/MatroskaEbml.h`
 - `ASL/Formats/MatroskaInfo.h`
+- `ASL/Formats/MatroskaVint.h`
+- `ASL/Formats/MavenPom.h`
 - `ASL/Formats/Mbox.h`
+- `ASL/Formats/MbrPartition.h`
+- `ASL/Formats/MemcachedFrame.h`
+- `ASL/Formats/MesonBuildFile.h`
+- `ASL/Formats/MesonBuildOption.h`
 - `ASL/Formats/MessagePack.h`
+- `ASL/Formats/MicCode.h`
+- `ASL/Formats/MicrodataItem.h`
 - `ASL/Formats/MidiFile.h`
+- `ASL/Formats/MidiFileHeader.h`
+- `ASL/Formats/MidiTempo.h`
+- `ASL/Formats/MimeEncodedWord.h`
 - `ASL/Formats/MimeMultipart.h`
+- `ASL/Formats/ModTrackerHeader.h`
+- `ASL/Formats/ModsXml.h`
+- `ASL/Formats/MoneroAddressCodec.h`
+- `ASL/Formats/MonkeyAudioHeader.h`
+- `ASL/Formats/Mp4BoxTree.h`
+- `ASL/Formats/MpegAudioFrame.h`
 - `ASL/Formats/MqttPacket.h`
+- `ASL/Formats/MqttTopicMatch.h`
 - `ASL/Formats/Mt940.h`
 - `ASL/Formats/MtlMaterial.h`
+- `ASL/Formats/MultipartFormData.h`
+- `ASL/Formats/MusicXmlScore.h`
+- `ASL/Formats/MysqlPacket.h`
+- `ASL/Formats/NanoidGen.h`
+- `ASL/Formats/NcbiTaxonLineage.h`
+- `ASL/Formats/NcxToc.h`
+- `ASL/Formats/NetcdfHeader.h`
 - `ASL/Formats/NetflowV5.h`
 - `ASL/Formats/Netpbm.h`
 - `ASL/Formats/Netrc.h`
+- `ASL/Formats/NetscapeCookies.h`
 - `ASL/Formats/Netstring.h`
 - `ASL/Formats/Newick.h`
+- `ASL/Formats/NewickTree.h`
 - `ASL/Formats/NginxConfig.h`
+- `ASL/Formats/NinjaBuildFile.h`
+- `ASL/Formats/NinjaLogEntry.h`
 - `ASL/Formats/Nmea.h`
+- `ASL/Formats/NpmPackageJson.h`
 - `ASL/Formats/Nrbf.h`
+- `ASL/Formats/NtfsBootSector.h`
+- `ASL/Formats/NtfsVolumeHeader.h`
 - `ASL/Formats/Ntriples.h`
+- `ASL/Formats/NuspecManifest.h`
 - `ASL/Formats/ObjModel.h`
+- `ASL/Formats/OciManifest.h`
+- `ASL/Formats/OggOpus.h`
 - `ASL/Formats/OggPage.h`
+- `ASL/Formats/OggVorbis.h`
+- `ASL/Formats/OgvPage.h`
+- `ASL/Formats/OidRegistry.h`
+- `ASL/Formats/OpenExrHeader.h`
+- `ASL/Formats/OpenGraphTags.h`
+- `ASL/Formats/OpenLocationCode.h`
+- `ASL/Formats/OpenSshKey.h`
+- `ASL/Formats/OpenTypeTable.h`
 - `ASL/Formats/Opml.h`
+- `ASL/Formats/OpmlOutline.h`
+- `ASL/Formats/OpusHead.h`
 - `ASL/Formats/OrgMode.h`
 - `ASL/Formats/OsmXml.h`
+- `ASL/Formats/OspfHeader.h`
+- `ASL/Formats/PackageLockJson.h`
 - `ASL/Formats/Pcap.h`
+- `ASL/Formats/PcapGlobalHeader.h`
 - `ASL/Formats/PcapNg.h`
+- `ASL/Formats/PcapngBlock.h`
 - `ASL/Formats/PcxImage.h`
 - `ASL/Formats/Pdb.h`
+- `ASL/Formats/PdbHeader.h`
 - `ASL/Formats/PdfWriter.h`
+- `ASL/Formats/PdfXref.h`
 - `ASL/Formats/PeHeader.h`
+- `ASL/Formats/PemLabelParse.h`
 - `ASL/Formats/Pgn.h`
+- `ASL/Formats/PgnMoveText.h`
+- `ASL/Formats/PgpArmor.h`
+- `ASL/Formats/PgpArmorBody.h`
 - `ASL/Formats/Phylip.h`
+- `ASL/Formats/PhylipDistance.h`
+- `ASL/Formats/PipfileLock.h`
+- `ASL/Formats/PkgConfigFile.h`
+- `ASL/Formats/PkmHeader.h`
+- `ASL/Formats/PlaylistM3u.h`
 - `ASL/Formats/Pls.h`
+- `ASL/Formats/PlsPlaylist.h`
 - `ASL/Formats/PlyMesh.h`
 - `ASL/Formats/PngChunks.h`
+- `ASL/Formats/PnmHeader.h`
+- `ASL/Formats/PnpmLockYaml.h`
+- `ASL/Formats/PostgresStartup.h`
+- `ASL/Formats/PropertiesFile.h`
 - `ASL/Formats/PropertyList.h`
+- `ASL/Formats/ProtoTextFormat.h`
 - `ASL/Formats/ProtobufWire.h`
+- `ASL/Formats/PsdHeader.h`
+- `ASL/Formats/PtpTimestamp.h`
+- `ASL/Formats/PurlSpec.h`
+- `ASL/Formats/Qcow2Header.h`
 - `ASL/Formats/Qif.h`
 - `ASL/Formats/QoiImage.h`
 - `ASL/Formats/QrCode.h`
+- `ASL/Formats/QuicVarintCodec.h`
+- `ASL/Formats/RadianceHdr.h`
+- `ASL/Formats/RadiusAttributeValue.h`
+- `ASL/Formats/RarHeader.h`
 - `ASL/Formats/RegFile.h`
 - `ASL/Formats/ResolvConf.h`
+- `ASL/Formats/Rfc3339Time.h`
 - `ASL/Formats/RiffChunk.h`
+- `ASL/Formats/RisCitation.h`
 - `ASL/Formats/RobotsTxt.h`
+- `ASL/Formats/RpmHeader.h`
+- `ASL/Formats/RpmLeadHeader.h`
 - `ASL/Formats/Rrule.h`
+- `ASL/Formats/Rss20Feed.h`
+- `ASL/Formats/RssAtomFeed.h`
+- `ASL/Formats/RtfHeader.h`
+- `ASL/Formats/S3mModule.h`
+- `ASL/Formats/SamHeader.h`
+- `ASL/Formats/SanMoveParse.h`
 - `ASL/Formats/Sarif.h`
+- `ASL/Formats/SbvSubtitles.h`
 - `ASL/Formats/Sdp.h`
+- `ASL/Formats/SecurityTxt.h`
+- `ASL/Formats/SedolCode.h`
 - `ASL/Formats/Semver.h`
 - `ASL/Formats/SemverBump.h`
 - `ASL/Formats/SemverRange.h`
+- `ASL/Formats/SetCookieHeader.h`
+- `ASL/Formats/SevenZipHeader.h`
 - `ASL/Formats/Sexpr.h`
 - `ASL/Formats/Sf2SoundFont.h`
 - `ASL/Formats/Sfz.h`
 - `ASL/Formats/Sgf.h`
+- `ASL/Formats/SgiImage.h`
 - `ASL/Formats/Shapefile.h`
+- `ASL/Formats/ShapefileHeader.h`
+- `ASL/Formats/ShortUuidParse.h`
+- `ASL/Formats/SitemapUrlSet.h`
 - `ASL/Formats/SitemapXml.h`
+- `ASL/Formats/SlnProject.h`
+- `ASL/Formats/SmpteTimecode.h`
+- `ASL/Formats/SpdxLicense.h`
+- `ASL/Formats/SpeexHeader.h`
+- `ASL/Formats/SpfRecord.h`
 - `ASL/Formats/SpiceNetlist.h`
+- `ASL/Formats/SqidsCodec.h`
+- `ASL/Formats/SqlMigrationName.h`
 - `ASL/Formats/SqliteHeader.h`
+- `ASL/Formats/SquashFsHeader.h`
+- `ASL/Formats/SquashFsSuper.h`
 - `ASL/Formats/Srec.h`
+- `ASL/Formats/SrtTimes.h`
 - `ASL/Formats/SshConfig.h`
+- `ASL/Formats/SshPublicKey.h`
+- `ASL/Formats/StellarAddressCodec.h`
 - `ASL/Formats/StlMesh.h`
+- `ASL/Formats/StockholmAlignment.h`
+- `ASL/Formats/StompFrame.h`
 - `ASL/Formats/StunMessage.h`
 - `ASL/Formats/SubRip.h`
 - `ASL/Formats/SubStationAlpha.h`
 - `ASL/Formats/Sudoers.h`
 - `ASL/Formats/SunRaster.h`
+- `ASL/Formats/SvgPathData.h`
+- `ASL/Formats/SvgViewBox.h`
+- `ASL/Formats/SwiftMt103.h`
+- `ASL/Formats/SwissProtFlat.h`
 - `ASL/Formats/SysctlConf.h`
 - `ASL/Formats/Syslog.h`
 - `ASL/Formats/SystemdUnit.h`
 - `ASL/Formats/Tar.h`
+- `ASL/Formats/TarHeader.h`
+- `ASL/Formats/TarPax.h`
 - `ASL/Formats/TcpSegment.h`
+- `ASL/Formats/TcxActivity.h`
+- `ASL/Formats/TelUri.h`
 - `ASL/Formats/TftpMessage.h`
+- `ASL/Formats/TgaHeader.h`
 - `ASL/Formats/TgaImage.h`
 - `ASL/Formats/ThriftBinary.h`
+- `ASL/Formats/TimeflakeParse.h`
 - `ASL/Formats/TmxMap.h`
 - `ASL/Formats/Toml.h`
+- `ASL/Formats/TomlTable.h`
+- `ASL/Formats/TorOnionAddress.h`
 - `ASL/Formats/TorrentFile.h`
 - `ASL/Formats/Tsv.h`
+- `ASL/Formats/TtmlSubtitles.h`
 - `ASL/Formats/Turtle.h`
 - `ASL/Formats/Ubjson.h`
+- `ASL/Formats/UlidGen.h`
+- `ASL/Formats/UserAgentParse.h`
 - `ASL/Formats/Uuencode.h`
+- `ASL/Formats/UuidV7Extract.h`
 - `ASL/Formats/VCard.h`
+- `ASL/Formats/VcardContact.h`
 - `ASL/Formats/Vcd.h`
 - `ASL/Formats/Vcf.h`
+- `ASL/Formats/VcfHeader.h`
+- `ASL/Formats/VcxprojFile.h`
 - `ASL/Formats/Vdf.h`
+- `ASL/Formats/VhdFooter.h`
+- `ASL/Formats/VmdkHeader.h`
 - `ASL/Formats/Vmx.h`
+- `ASL/Formats/VocHeader.h`
+- `ASL/Formats/VorbisComment.h`
+- `ASL/Formats/Vp9Frame.h`
+- `ASL/Formats/VrrpHeader.h`
 - `ASL/Formats/Warc.h`
+- `ASL/Formats/WarcRecord.h`
+- `ASL/Formats/WasmModuleHeader.h`
 - `ASL/Formats/WavAudio.h`
+- `ASL/Formats/WavPackHeader.h`
+- `ASL/Formats/WavRiffChunk.h`
+- `ASL/Formats/WebAppManifest.h`
 - `ASL/Formats/WebVtt.h`
+- `ASL/Formats/WebpChunk.h`
+- `ASL/Formats/WebpImage.h`
+- `ASL/Formats/WebvttSubtitles.h`
+- `ASL/Formats/WimHeader.h`
 - `ASL/Formats/Wkt.h`
+- `ASL/Formats/WktGeometry.h`
+- `ASL/Formats/Woff2Header.h`
+- `ASL/Formats/WwwAuthenticateHeader.h`
 - `ASL/Formats/X12Edi.h`
+- `ASL/Formats/X3dScene.h`
 - `ASL/Formats/Xbel.h`
+- `ASL/Formats/XbmImage.h`
+- `ASL/Formats/XcfHeader.h`
+- `ASL/Formats/XmModule.h`
+- `ASL/Formats/XmppJid.h`
 - `ASL/Formats/Xspf.h`
+- `ASL/Formats/XzHeader.h`
+- `ASL/Formats/XzStream.h`
+- `ASL/Formats/XzStreamHeader.h`
 - `ASL/Formats/YEnc.h`
 - `ASL/Formats/Yaml.h`
+- `ASL/Formats/YamlDump.h`
+- `ASL/Formats/YamlFrontMatter.h`
+- `ASL/Formats/Zip64.h`
+- `ASL/Formats/Zip64Extra.h`
 - `ASL/Formats/ZipStore.h`
+- `ASL/Formats/ZstdBlockHeader.h`
+- `ASL/Formats/ZstdFrame.h`
+- `ASL/Formats/ZstdFrameHeader.h`
 - `Extension/Formats/Csv.h`
 - `Extension/Formats/Gorilla.h`
 - `Extension/Formats/Ini.h`
@@ -216,6 +545,428 @@
 - `Extension/Formats/JsonPath.h`
 - `Extension/Formats/JsonPointer.h`
 
+## ASL/Formats/AbcNotation.h
+
+#### `AbcNotationDocument`（类型）
+
+```cpp
+struct AbcNotationDocument {
+```
+
+ABC 谱头部字段。
+
+#### `AbcNotationDocument::Reference`（字段）
+
+```cpp
+String Reference
+```
+
+X: 参考号。
+
+#### `AbcNotationDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+T: 标题。
+
+#### `AbcNotationDocument::Meter`（字段）
+
+```cpp
+String Meter
+```
+
+M: 拍号（如 4/4）。
+
+#### `AbcNotationDocument::DefaultNoteLength`（字段）
+
+```cpp
+String DefaultNoteLength
+```
+
+L: 默认音符时值（如 1/8）。
+
+#### `AbcNotationDocument::Key`（字段）
+
+```cpp
+String Key
+```
+
+K: 调号，标志头部结束。
+
+#### `AbcNotationDocument::HeaderCount`（字段）
+
+```cpp
+SizeType HeaderCount
+```
+
+识别到的头部字段行数。
+
+#### `AbcNotation`（类型）
+
+```cpp
+class AbcNotation final {
+```
+
+ABC 记谱法解析器。
+
+- 说明：ABC 是纯文本记谱：头部是若干 "字母:值" 行，X 为编号、T 为标题、 M 为拍号、L 为默认时值、K 为调号（必须存在且是最后一条头部字段）， 之后才是音符正文。以 % 开头的行为注释。本类只取头部字段，不解析音符。
+#### `AbcNotation::AbcNotation`（方法）
+
+```cpp
+AbcNotation()
+```
+
+静态类，禁止实例化。
+
+#### `AbcNotation::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, AbcNotationDocument& document)
+```
+
+解析 ABC 头部字段。
+
+- 参数 `text`：文件全文。
+- 参数 `document`：输出摘要。
+- 返回：识别到的头部字段行数。
+#### `AbcNotation::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+粗略判断是否为 ABC 谱。
+
+- 参数 `text`：文件全文。
+- 返回：含 K: 字段返回 true。
+#### `AbcNotation::HasKeyField`（方法）
+
+```cpp
+static bool HasKeyField(const AbcNotationDocument& document) noexcept
+```
+
+判断是否取到了调号。
+
+- 参数 `document`：摘要。
+- 返回：K: 字段非空返回 true。
+## ASL/Formats/AcceptHeader.h
+
+#### `AcceptHeaderInfo`（类型）
+
+```cpp
+struct AcceptHeaderInfo {
+```
+
+Accept 头字段。
+
+#### `AcceptHeaderInfo::MediaTypes`（字段）
+
+```cpp
+Collections::List<String> MediaTypes
+```
+
+媒体类型列表（按出现顺序，已去参数）。
+
+#### `AcceptHeaderInfo::Qualities`（字段）
+
+```cpp
+Collections::List<Float64> Qualities
+```
+
+与 MediaTypes 一一对应的 q 值。
+
+#### `AcceptHeaderInfo::Best`（字段）
+
+```cpp
+String Best
+```
+
+q 值最高的媒体类型。
+
+#### `AcceptHeaderInfo::BestQuality`（字段）
+
+```cpp
+Float64 BestQuality = 0.0
+```
+
+最高 q 值；没有候选时为 0。
+
+#### `AcceptHeader`（类型）
+
+```cpp
+class AcceptHeader final {
+```
+
+Accept 头解析器。
+
+- 说明：头值形如 text/html;q=0.9, application/json。q 缺省视为 1.0， 解析时只累加整数部分与小数点后的十分位、百分位，够用且不引入浮点库。
+#### `AcceptHeader::AcceptHeader`（方法）
+
+```cpp
+AcceptHeader()
+```
+
+静态类，禁止实例化。
+
+#### `AcceptHeader::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView header, AcceptHeaderInfo& info)
+```
+
+解析 Accept 头。
+
+- 参数 `header`：头值。
+- 参数 `info`：输出字段。
+- 返回：解析出的媒体类型条数。
+#### `AcceptHeader::QualityOf`（方法）
+
+```cpp
+static Float64 QualityOf(StringView item) noexcept
+```
+
+取单个候选的 q 值。
+
+- 参数 `item`：形如 text/html;q=0.9 的候选。
+- 返回：q 值；缺省返回 1.0。
+## ASL/Formats/AdsTxt.h
+
+#### `AdsTxtRecord`（类型）
+
+```cpp
+struct AdsTxtRecord {
+```
+
+一条 ads.txt 记录。
+
+#### `AdsTxtRecord::Domain`（字段）
+
+```cpp
+String Domain
+```
+
+广告系统域名。
+
+#### `AdsTxtRecord::PublisherId`（字段）
+
+```cpp
+String PublisherId
+```
+
+发布者账号 ID。
+
+#### `AdsTxtRecord::Relationship`（字段）
+
+```cpp
+String Relationship
+```
+
+关系（DIRECT / RESELLER）。
+
+#### `AdsTxtRecord::AuthorityId`（字段）
+
+```cpp
+String AuthorityId
+```
+
+认证机构 ID（可选的第四段）。
+
+#### `AdsTxtDocument`（类型）
+
+```cpp
+struct AdsTxtDocument {
+```
+
+ads.txt 摘要。
+
+#### `AdsTxtDocument::Records`（字段）
+
+```cpp
+Collections::List<AdsTxtRecord> Records
+```
+
+记录列表。
+
+#### `AdsTxtDocument::Variables`（字段）
+
+```cpp
+Collections::List<String> Variables
+```
+
+变量行（形如 key=value 的行）。
+
+#### `AdsTxt`（类型）
+
+```cpp
+class AdsTxt final {
+```
+
+ads.txt 解析器。
+
+- 说明：每条记录是逗号分隔的三段或四段，段内允许空白；以 # 开头的是注释， 不含逗号且形如 key=value 的行是变量声明（如 contact=、managerdomain=）。 域名统一转小写后保存，便于后续做去重与查找。
+#### `AdsTxt::AdsTxt`（方法）
+
+```cpp
+AdsTxt()
+```
+
+静态类，禁止实例化。
+
+#### `AdsTxt::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, AdsTxtDocument& document)
+```
+
+解析 ads.txt 文本。
+
+- 参数 `text`：文本。
+- 参数 `document`：输出摘要。
+- 返回：记录条数。
+#### `AdsTxt::CountDirect`（方法）
+
+```cpp
+static SizeType CountDirect(const AdsTxtDocument& document) noexcept
+```
+
+统计直接授权（DIRECT）的记录条数。
+
+- 参数 `document`：摘要。
+- 返回：条数（关系字段不区分大小写）。
+## ASL/Formats/AdtsAac.h
+
+#### `AdtsHeader`（类型）
+
+```cpp
+struct AdtsHeader {
+```
+
+ADTS 帧头信息。
+
+#### `AdtsHeader::MpegVersion`（字段）
+
+```cpp
+UInt8 MpegVersion
+```
+
+MPEG 版本（0 = MPEG-4，1 = MPEG-2）。
+
+#### `AdtsHeader::HasCrc`（字段）
+
+```cpp
+bool HasCrc = false
+```
+
+是否带 CRC（protection_absent 取反）。
+
+#### `AdtsHeader::Profile`（字段）
+
+```cpp
+UInt8 Profile
+```
+
+profile（0 = Main，1 = LC，2 = SSR）。
+
+#### `AdtsHeader::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率（Hz）；未知为 0。
+
+#### `AdtsHeader::ChannelConfig`（字段）
+
+```cpp
+UInt8 ChannelConfig
+```
+
+声道配置。
+
+#### `AdtsHeader::FrameLength`（字段）
+
+```cpp
+UInt16 FrameLength
+```
+
+帧长度（含头部）。
+
+#### `AdtsHeader::PayloadLength`（字段）
+
+```cpp
+UInt16 PayloadLength
+```
+
+帧内 AAC 数据长度。
+
+#### `AdtsHeader::BufferFullness`（字段）
+
+```cpp
+UInt16 BufferFullness
+```
+
+缓冲区充满度（0x7FF 表示可变码率）。
+
+#### `AdtsHeader::RawDataBlocks`（字段）
+
+```cpp
+UInt8 RawDataBlocks
+```
+
+每帧 AAC 帧数（0 表示 1 帧）。
+
+#### `AdtsAac`（类型）
+
+```cpp
+class AdtsAac final {
+```
+
+ADTS 帧头解析器。
+
+#### `AdtsAac::AdtsAac`（方法）
+
+```cpp
+AdtsAac()
+```
+
+静态类，禁止实例化。
+
+#### `AdtsAac::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SizeType offset, AdtsHeader& header) noexcept
+```
+
+解析 offset 处的 ADTS 帧头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：起始偏移。
+- 参数 `header`：输出帧头。
+- 返回：头部合法返回 true。
+#### `AdtsAac::CountFrames`（方法）
+
+```cpp
+static SizeType CountFrames(const Byte* data, SizeType count) noexcept
+```
+
+统计从 offset 起连续有效的帧数。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：帧数。
+#### `AdtsAac::SampleRateOf`（方法）
+
+```cpp
+static UInt32 SampleRateOf(UInt8 index) noexcept
+```
+
+采样率索引转频率。
+
+- 参数 `index`：索引 0-12。
+- 返回：频率（Hz）；未知返回 0。
 ## ASL/Formats/AfmMetrics.h
 
 #### `AfmFontMetrics`（类型）
@@ -541,6 +1292,584 @@ static bool Write(const AiffDocument& document, Collections::List<Byte>& output,
 - 参数 `output`：输出字节（成功时写入）。
 - 参数 `error`：失败原因（可选）。
 - 返回：写出成功返回 true。
+## ASL/Formats/AiffChunk.h
+
+#### `AiffFormHeader`（类型）
+
+```cpp
+struct AiffFormHeader {
+```
+
+AIFF 表单头。
+
+#### `AiffFormHeader::HasForm`（字段）
+
+```cpp
+bool HasForm = false
+```
+
+是否命中 FORM 标识。
+
+#### `AiffFormHeader::FormSize`（字段）
+
+```cpp
+UInt32 FormSize
+```
+
+表单长度（大端）。
+
+#### `AiffFormHeader::FormType`（字段）
+
+```cpp
+String FormType
+```
+
+表单类型（AIFF / AIFC）。
+
+#### `AiffChunk`（类型）
+
+```cpp
+struct AiffChunk {
+```
+
+AIFF 子块。
+
+#### `AiffChunk::Id`（字段）
+
+```cpp
+String Id
+```
+
+块标识（COMM / SSND ...）。
+
+#### `AiffChunk::Size`（字段）
+
+```cpp
+UInt32 Size
+```
+
+块体长度（大端）。
+
+#### `AiffChunk::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+块体起始偏移。
+
+#### `AiffChunk::NextOffset`（字段）
+
+```cpp
+SizeType NextOffset
+```
+
+下一个块的偏移（已按偶数字节对齐）。
+
+#### `AiffChunkParser`（类型）
+
+```cpp
+class AiffChunkParser final {
+```
+
+AIFF 块解析器。
+
+- 说明：与 RIFF 结构相似但全部为大端：FORM + 长度 + 类型，之后是 "块标识 + 长度 + 块体"，长度为奇数时补一个填充字节。 大端读取让同一个切分逻辑可以直接复用到 AIFC。
+#### `AiffChunkParser::AiffChunkParser`（方法）
+
+```cpp
+AiffChunkParser()
+```
+
+静态类，禁止实例化。
+
+#### `AiffChunkParser::ParseHeader`（方法）
+
+```cpp
+static bool ParseHeader(const Byte* data, SizeType length, AiffFormHeader& header)
+```
+
+解析 FORM 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `AiffChunkParser::ParseChunk`（方法）
+
+```cpp
+static bool ParseChunk(const Byte* data, SizeType length, SizeType offset, AiffChunk& chunk)
+```
+
+在给定偏移处解析子块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：子块起点。
+- 参数 `chunk`：输出子块。
+- 返回：成功返回 true。
+## ASL/Formats/AiffHeader.h
+
+#### `AiffHeaderInfo`（类型）
+
+```cpp
+struct AiffHeaderInfo {
+```
+
+AIFF 头部字段。
+
+#### `AiffHeaderInfo::FormLength`（字段）
+
+```cpp
+UInt32 FormLength
+```
+
+FORM 块声明的文件字节数（大端）。
+
+#### `AiffHeaderInfo::Channels`（字段）
+
+```cpp
+UInt32 Channels
+```
+
+声道数。
+
+#### `AiffHeaderInfo::FrameCount`（字段）
+
+```cpp
+UInt32 FrameCount
+```
+
+采样帧数。
+
+#### `AiffHeaderInfo::SampleSize`（字段）
+
+```cpp
+UInt32 SampleSize
+```
+
+每样本位数。
+
+#### `AiffHeaderInfo::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率（80 位扩展精度取整数部分）。
+
+#### `AiffHeaderInfo::IsCompressed`（字段）
+
+```cpp
+bool IsCompressed = false
+```
+
+是否为 AIFC（压缩）形式。
+
+#### `AiffHeader`（类型）
+
+```cpp
+class AiffHeader final {
+```
+
+AIFF 头部解析器。
+
+- 说明：起始 12 字节为 'FORM'、大端 32 位长度、形式类型 'AIFF' 或 'AIFC'；紧接着的 首个块必须是 'COMM'，其负载依次为声道数(16)、帧数(32)、位深(16) 与 80 位 扩展精度采样率(10)，因此缓冲至少 38 字节。采样率只取整数部分。
+#### `AiffHeader::AiffHeader`（方法）
+
+```cpp
+AiffHeader()
+```
+
+静态类，禁止实例化。
+
+#### `AiffHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AiffHeaderInfo& info) noexcept
+```
+
+解析文件头与 COMM 块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：FORM、形式类型与 COMM 均匹配返回 true。
+#### `AiffHeader::HasFormType`（方法）
+
+```cpp
+static bool HasFormType(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 AIFF 家族文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：FORM 头与 AIFF/AIFC 形式类型均匹配返回 true。
+#### `AiffHeader::IsCompressed`（方法）
+
+```cpp
+static bool IsCompressed(const AiffHeaderInfo& info) noexcept
+```
+
+判断是否为压缩形式。
+
+- 参数 `info`：头部字段。
+- 返回：形式类型为 AIFC 返回 true。
+## ASL/Formats/AmqpFrame.h
+
+#### `AmqpFrameType`（类型）
+
+```cpp
+enum class AmqpFrameType : UInt8 {
+```
+
+AMQP 帧类型。
+
+#### `Method`（枚举值）
+
+```cpp
+Method = 1
+```
+
+方法帧。
+
+#### `Header`（枚举值）
+
+```cpp
+Header = 2
+```
+
+内容头帧。
+
+#### `Body`（枚举值）
+
+```cpp
+Body = 3
+```
+
+内容体帧。
+
+#### `Heartbeat`（枚举值）
+
+```cpp
+Heartbeat = 8
+```
+
+心跳帧。
+
+#### `AmqpFrame`（类型）
+
+```cpp
+struct AmqpFrame {
+```
+
+AMQP 帧视图。
+
+#### `AmqpFrame::Type`（字段）
+
+```cpp
+AmqpFrameType Type = AmqpFrameType::Method
+```
+
+帧类型。
+
+#### `AmqpFrame::Channel`（字段）
+
+```cpp
+UInt16 Channel
+```
+
+通道号。
+
+#### `AmqpFrame::PayloadSize`（字段）
+
+```cpp
+UInt32 PayloadSize
+```
+
+负载长度。
+
+#### `AmqpFrame::PayloadOffset`（字段）
+
+```cpp
+SizeType PayloadOffset
+```
+
+负载在输入中的偏移。
+
+#### `AmqpFrame::ClassId`（字段）
+
+```cpp
+UInt16 ClassId
+```
+
+方法类 ID（仅方法帧）。
+
+#### `AmqpFrame::MethodId`（字段）
+
+```cpp
+UInt16 MethodId
+```
+
+方法 ID（仅方法帧）。
+
+#### `AmqpFrameCodec`（类型）
+
+```cpp
+class AmqpFrameCodec final {
+```
+
+AMQP 0-9-1 帧解析器。
+
+#### `AmqpFrameCodec::AmqpFrameCodec`（方法）
+
+```cpp
+AmqpFrameCodec()
+```
+
+静态类，禁止实例化。
+
+#### `AmqpFrameCodec::FrameEnd`（字段）
+
+```cpp
+static constexpr Byte FrameEnd = 0xCE
+```
+
+帧结束标记。
+
+#### `AmqpFrameCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SizeType offset, AmqpFrame& frame, SizeType& nextOffset) noexcept
+```
+
+解析 offset 处的一帧。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：起始偏移。
+- 参数 `frame`：输出帧信息。
+- 参数 `nextOffset`：输出下一帧偏移。
+- 返回：帧完整返回 true。
+#### `AmqpFrameCodec::CountFrames`（方法）
+
+```cpp
+static SizeType CountFrames(const Byte* data, SizeType count) noexcept
+```
+
+统计缓冲中的完整帧数。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：帧数（遇到不完整帧停止）。
+#### `AmqpFrameCodec::WriteHeader`（方法）
+
+```cpp
+static SizeType WriteHeader(AmqpFrameType type, UInt16 channel, UInt32 payloadSize, Byte* output, SizeType capacity) noexcept
+```
+
+编码帧头（9 字节，含结束标记之前的长度字段）。
+
+- 参数 `type`：帧类型。
+- 参数 `channel`：通道号。
+- 参数 `payloadSize`：负载长度。
+- 参数 `output`：输出缓冲（至少 7 字节）。
+- 参数 `capacity`：容量。
+- 返回：写入的字节数。
+## ASL/Formats/AmqpProtocolHeader.h
+
+#### `AmqpProtocolHeaderInfo`（类型）
+
+```cpp
+struct AmqpProtocolHeaderInfo {
+```
+
+AMQP 协议头与帧头字段。
+
+#### `AmqpProtocolHeaderInfo::Major`（字段）
+
+```cpp
+UInt8 Major
+```
+
+主版本号。
+
+#### `AmqpProtocolHeaderInfo::Minor`（字段）
+
+```cpp
+UInt8 Minor
+```
+
+次版本号。
+
+#### `AmqpProtocolHeaderInfo::Revision`（字段）
+
+```cpp
+UInt8 Revision
+```
+
+修订号。
+
+#### `AmqpProtocolHeaderInfo::FrameType`（字段）
+
+```cpp
+UInt8 FrameType
+```
+
+帧类型，1 方法、2 头部、3 正文、8 心跳。
+
+#### `AmqpProtocolHeaderInfo::Channel`（字段）
+
+```cpp
+UInt16 Channel
+```
+
+通道号，大端 2 字节。
+
+#### `AmqpProtocolHeaderInfo::FrameSize`（字段）
+
+```cpp
+UInt32 FrameSize
+```
+
+帧负载长度，大端 4 字节。
+
+#### `AmqpProtocolHeader`（类型）
+
+```cpp
+class AmqpProtocolHeader final {
+```
+
+AMQP 协议头解析器。
+
+#### `AmqpProtocolHeader::AmqpProtocolHeader`（方法）
+
+```cpp
+AmqpProtocolHeader()
+```
+
+静态类，禁止实例化。
+
+#### `AmqpProtocolHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AmqpProtocolHeaderInfo& info)
+```
+
+解析协议头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：AMQP 加零字节开头时返回 true。
+#### `AmqpProtocolHeader::ParseFrame`（方法）
+
+```cpp
+static bool ParseFrame(const Byte* data, SizeType length, AmqpProtocolHeaderInfo& info)
+```
+
+解析帧头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：缓冲至少 7 字节时返回 true。
+#### `AmqpProtocolHeader::IsProtocolHeader`（方法）
+
+```cpp
+static bool IsProtocolHeader(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为协议头魔数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：AMQP 加零字节开头时返回 true。
+## ASL/Formats/AmrHeader.h
+
+#### `AmrHeaderFields`（类型）
+
+```cpp
+struct AmrHeaderFields {
+```
+
+AMR 文件头字段。
+
+#### `AmrHeaderFields::Wideband`（字段）
+
+```cpp
+bool Wideband = false
+```
+
+是否宽带（AMR-WB）。
+
+#### `AmrHeaderFields::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+头部字节数：窄带 6，宽带 9。
+
+#### `AmrHeaderFields::Magic`（字段）
+
+```cpp
+String Magic
+```
+
+魔数原文（含结尾换行）。
+
+#### `AmrHeader`（类型）
+
+```cpp
+class AmrHeader final {
+```
+
+AMR 文件头解析器。
+
+- 说明：AMR-NB 文件以 "#!AMR\n" 开头，AMR-WB 以 "#!AMR-WB\n" 开头。 两者共同前缀是 "#!AMR"，只有区分宽带时才继续看 "-WB\n"。 魔数之后是一个接一个的帧，每帧以 1 字节帧头（含帧类型与填充位）开始。
+#### `AmrHeader::AmrHeader`（方法）
+
+```cpp
+AmrHeader()
+```
+
+静态类，禁止实例化。
+
+#### `AmrHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 AMR 魔数头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：命中魔数返回 true。
+#### `AmrHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AmrHeaderFields& fields)
+```
+
+解析 AMR 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：命中魔数返回 true。
+#### `AmrHeader::HeaderBytes`（方法）
+
+```cpp
+static SizeType HeaderBytes(bool wideband) noexcept
+```
+
+求魔数字节数。
+
+- 参数 `wideband`：是否宽带。
+- 返回：窄带返回 6，宽带返回 9。
 ## ASL/Formats/ApacheConfig.h
 
 #### `ApacheDirective`（类型）
@@ -763,6 +2092,86 @@ static bool Parse(const UInt8* data, SizeType size, ApeTag& tag)
 - 参数 `size`：字节数。
 - 参数 `tag`：输出；失败时保持原值。
 - 返回：页脚、项边界与键都合法时返回 true。
+## ASL/Formats/ApngChunks.h
+
+#### `ApngInfo`（类型）
+
+```cpp
+struct ApngInfo {
+```
+
+APNG acTL 与 fcTL 摘要。
+
+#### `ApngInfo::HasAnimationControl`（字段）
+
+```cpp
+bool HasAnimationControl = false
+```
+
+是否找到 acTL 块。
+
+#### `ApngInfo::FrameCount`（字段）
+
+```cpp
+UInt32 FrameCount
+```
+
+动画帧数。
+
+#### `ApngInfo::NumPlays`（字段）
+
+```cpp
+UInt32 NumPlays
+```
+
+循环次数（0 表示无限）。
+
+#### `ApngInfo::FrameControlCount`（字段）
+
+```cpp
+SizeType FrameControlCount
+```
+
+帧控制块数量。
+
+#### `ApngChunks`（类型）
+
+```cpp
+class ApngChunks final {
+```
+
+APNG 块解析器。
+
+#### `ApngChunks::ApngChunks`（方法）
+
+```cpp
+ApngChunks()
+```
+
+静态类，禁止实例化。
+
+#### `ApngChunks::Scan`（方法）
+
+```cpp
+static bool Scan(const Byte* data, SizeType count, ApngInfo& info) noexcept
+```
+
+扫描 PNG 块中的 APNG 相关块。
+
+- 参数 `data`：PNG 数据（自签名起）。
+- 参数 `count`：字节数。
+- 参数 `info`：输出摘要。
+- 返回：是 PNG 返回 true。
+#### `ApngChunks::IsAnimated`（方法）
+
+```cpp
+static bool IsAnimated(const ApngInfo& info) noexcept
+```
+
+是否含动画控制块。
+
+- 参数 `info`：摘要。
+- 返回：含 acTL 返回 true。
 ## ASL/Formats/ArArchive.h
 
 #### `ArMember`（类型）
@@ -990,6 +2399,104 @@ static String Write(const ArffDocument& document)
 
 - 参数 `document`：ARFF 文档。
 - 返回：ARFF 文本；文档非法时返回空串。
+## ASL/Formats/ArjHeader.h
+
+#### `ArjHeaderInfo`（类型）
+
+```cpp
+struct ArjHeaderInfo {
+```
+
+ARJ 基本头字段。
+
+#### `ArjHeaderInfo::HeaderSize`（字段）
+
+```cpp
+UInt16 HeaderSize
+```
+
+基本头长度，含本字段自身与尾部 CRC（最小 30）。
+
+#### `ArjHeaderInfo::ArchiverVersion`（字段）
+
+```cpp
+UInt8 ArchiverVersion
+```
+
+归档程序版本号。
+
+#### `ArjHeaderInfo::MinimumVersion`（字段）
+
+```cpp
+UInt8 MinimumVersion
+```
+
+解压所需的最低版本号。
+
+#### `ArjHeaderInfo::HostOs`（字段）
+
+```cpp
+UInt8 HostOs
+```
+
+宿主操作系统编号（0 为 MS-DOS，2 为 Windows）。
+
+#### `ArjHeaderInfo::Flags`（字段）
+
+```cpp
+UInt8 Flags
+```
+
+归档标志位。
+
+#### `ArjHeaderInfo::FileType`（字段）
+
+```cpp
+UInt8 FileType
+```
+
+成员类型（0 为二进制文件，2 为文本目录）。
+
+#### `ArjHeader`（类型）
+
+```cpp
+class ArjHeader final {
+```
+
+ARJ 基本头解析器。
+
+- 说明：ARJ 每个成员以 0x60 0xEA 两字节魔数开头，随后是 16 位小端的 基本头长度，再往后依次是归档版本、最低版本、宿主系统、标志位、 安全版本、成员类型等单字节字段，头的最后 4 字节是该头的 CRC32。
+#### `ArjHeader::ArjHeader`（方法）
+
+```cpp
+ArjHeader()
+```
+
+静态类，禁止实例化。
+
+#### `ArjHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, ArjHeaderInfo& info) noexcept
+```
+
+解析基本头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：魔数正确且头长度自洽时返回 true。
+#### `ArjHeader::Validate`（方法）
+
+```cpp
+static bool Validate(const Byte* data, SizeType length) noexcept
+```
+
+校验魔数与头长度。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前两字节为 0x60 0xEA 且头长度介于 30 与总长度之间时返回 true。
 ## ASL/Formats/ArpPacket.h
 
 #### `ArpDocument`（类型）
@@ -1347,6 +2854,636 @@ using ASL::Cryptography::Asn1::UniversalTag
 
 别名 `ASL::Cryptography::Asn1::UniversalTag`：等价于声明中的目标类型。
 
+## ASL/Formats/AssSubtitles.h
+
+#### `AssCue`（类型）
+
+```cpp
+struct AssCue {
+```
+
+一条 ASS 字幕事件。
+
+#### `AssCue::Start`（字段）
+
+```cpp
+String Start
+```
+
+起始时间（原始文本，如 0:00:01.00）。
+
+#### `AssCue::End`（字段）
+
+```cpp
+String End
+```
+
+结束时间。
+
+#### `AssCue::Style`（字段）
+
+```cpp
+String Style
+```
+
+样式名。
+
+#### `AssCue::Text`（字段）
+
+```cpp
+String Text
+```
+
+字幕正文（可能含 \N 换行标记）。
+
+#### `AssScript`（类型）
+
+```cpp
+struct AssScript {
+```
+
+ASS 字幕脚本摘要。
+
+#### `AssScript::PlayResX`（字段）
+
+```cpp
+UInt32 PlayResX
+```
+
+脚本宽度（PlayResX）。
+
+#### `AssScript::PlayResY`（字段）
+
+```cpp
+UInt32 PlayResY
+```
+
+脚本高度（PlayResY）。
+
+#### `AssScript::Cues`（字段）
+
+```cpp
+Collections::List<AssCue> Cues
+```
+
+事件列表。
+
+#### `AssSubtitles`（类型）
+
+```cpp
+class AssSubtitles final {
+```
+
+ASS/SSA 字幕解析器。
+
+- 说明：只处理 [Script Info] 的分辨率与 [Events] 的 Dialogue 行。 Dialogue 固定十段，正文本身可能含逗号，因此按"前九段依次切分、 剩余全部作为正文"的方式切，避免把台词里的逗号也当分隔符。
+#### `AssSubtitles::AssSubtitles`（方法）
+
+```cpp
+AssSubtitles()
+```
+
+静态类，禁止实例化。
+
+#### `AssSubtitles::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, AssScript& script)
+```
+
+解析 ASS 脚本。
+
+- 参数 `text`：脚本文本。
+- 参数 `script`：输出摘要。
+- 返回：解析出的事件条数。
+#### `AssSubtitles::CountByStyle`（方法）
+
+```cpp
+static SizeType CountByStyle(const AssScript& script, StringView style)
+```
+
+按样式名统计事件条数。
+
+- 参数 `script`：脚本摘要。
+- 参数 `style`：样式名。
+- 返回：条数。
+## ASL/Formats/AstcHeader.h
+
+#### `AstcHeaderInfo`（类型）
+
+```cpp
+struct AstcHeaderInfo {
+```
+
+ASTC 头部字段。
+
+#### `AstcHeaderInfo::BlockX`（字段）
+
+```cpp
+UInt32 BlockX
+```
+
+块宽度（像素）。
+
+#### `AstcHeaderInfo::BlockY`（字段）
+
+```cpp
+UInt32 BlockY
+```
+
+块高度（像素）。
+
+#### `AstcHeaderInfo::BlockZ`（字段）
+
+```cpp
+UInt32 BlockZ = 1
+```
+
+块深度（像素）；2D 纹理为 1。
+
+#### `AstcHeaderInfo::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度。
+
+#### `AstcHeaderInfo::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度。
+
+#### `AstcHeaderInfo::Depth`（字段）
+
+```cpp
+UInt32 Depth = 1
+```
+
+图像深度；2D 纹理为 1。
+
+#### `AstcHeader`（类型）
+
+```cpp
+class AstcHeader final {
+```
+
+ASTC 头部解析器。
+
+- 说明：头部固定 16 字节：4 字节魔数（小端 0x5CA1AB13，即字节 13 AB A1 5C），随后 依次是块宽、块高、块深（各 1 字节）与图像宽、高、深（各 3 字节小端）。
+#### `AstcHeader::AstcHeader`（方法）
+
+```cpp
+AstcHeader()
+```
+
+静态类，禁止实例化。
+
+#### `AstcHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AstcHeaderInfo& info) noexcept
+```
+
+解析 ASTC 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：魔数匹配且长度不小于 16 返回 true。
+#### `AstcHeader::BlockByteCount`（方法）
+
+```cpp
+static UInt32 BlockByteCount(const AstcHeaderInfo& info) noexcept
+```
+
+计算单个压缩块的字节数（块像素数乘 16）。
+
+- 参数 `info`：头部字段。
+- 返回：压缩块字节数。
+#### `AstcHeader::BlockCount`（方法）
+
+```cpp
+static SizeType BlockCount(const AstcHeaderInfo& info) noexcept
+```
+
+计算覆盖图像所需的压缩块总数。
+
+- 参数 `info`：头部字段。
+- 返回：块数量；宽高为 0 时返回 0。
+## ASL/Formats/AsxPlaylist.h
+
+#### `AsxEntry`（类型）
+
+```cpp
+struct AsxEntry {
+```
+
+ASX 条目。
+
+#### `AsxEntry::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `AsxEntry::Reference`（字段）
+
+```cpp
+String Reference
+```
+
+媒体地址（ref href）。
+
+#### `AsxPlaylist`（类型）
+
+```cpp
+struct AsxPlaylist {
+```
+
+ASX 播放列表摘要。
+
+#### `AsxPlaylist::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（顶层 title）。
+
+#### `AsxPlaylist::Entries`（字段）
+
+```cpp
+Collections::List<AsxEntry> Entries
+```
+
+条目列表。
+
+#### `AsxPlaylistParser`（类型）
+
+```cpp
+class AsxPlaylistParser final {
+```
+
+ASX 播放列表解析器。
+
+- 说明：ASX 是宽松的 XML：这里不建 DOM，而是在 `<entry>` 与 `<ref>` 之间做顺序扫描。遇到 entry 开始新条目， title 填标题，ref 的 href 属性填地址，遇到 entry 结束就收尾。
+#### `AsxPlaylistParser::AsxPlaylistParser`（方法）
+
+```cpp
+AsxPlaylistParser()
+```
+
+静态类，禁止实例化。
+
+#### `AsxPlaylistParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, AsxPlaylist& playlist)
+```
+
+解析 ASX 文本。
+
+- 参数 `text`：文本。
+- 参数 `playlist`：输出摘要。
+- 返回：条目条数。
+## ASL/Formats/AtomFeed.h
+
+#### `AtomEntry`（类型）
+
+```cpp
+struct AtomEntry {
+```
+
+Atom 条目。
+
+#### `AtomEntry::Title`（字段）
+
+```cpp
+String Title
+```
+
+条目标题。
+
+#### `AtomEntry::Id`（字段）
+
+```cpp
+String Id
+```
+
+条目 ID。
+
+#### `AtomEntry::Link`（字段）
+
+```cpp
+String Link
+```
+
+备用链接（rel 缺省或 alternate）。
+
+#### `AtomEntry::Updated`（字段）
+
+```cpp
+String Updated
+```
+
+更新时间。
+
+#### `AtomEntry::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+摘要。
+
+#### `AtomFeedDocument`（类型）
+
+```cpp
+struct AtomFeedDocument {
+```
+
+Atom 1.0 订阅源文档。
+
+#### `AtomFeedDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+feed 标题。
+
+#### `AtomFeedDocument::Id`（字段）
+
+```cpp
+String Id
+```
+
+feed ID。
+
+#### `AtomFeedDocument::Updated`（字段）
+
+```cpp
+String Updated
+```
+
+feed 更新时间。
+
+#### `AtomFeedDocument::Entries`（字段）
+
+```cpp
+Collections::List<AtomEntry> Entries
+```
+
+条目列表。
+
+#### `AtomFeed`（类型）
+
+```cpp
+class AtomFeed final {
+```
+
+Atom 1.0 解析器。
+
+#### `AtomFeed::AtomFeed`（方法）
+
+```cpp
+AtomFeed()
+```
+
+静态类，禁止实例化。
+
+#### `AtomFeed::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, AtomFeedDocument& document, String* error = nullptr)
+```
+
+解析 Atom 文档。
+
+- 参数 `text`：XML 文本。
+- 参数 `document`：输出文档。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `AtomFeed::Write`（方法）
+
+```cpp
+static String Write(const AtomFeedDocument& document)
+```
+
+生成最短合法 Atom 文档。
+
+- 参数 `document`：文档。
+- 返回：XML 文本。
+## ASL/Formats/AuHeader.h
+
+#### `AuFileHeader`（类型）
+
+```cpp
+struct AuFileHeader {
+```
+
+au 文件头摘要。
+
+#### `AuFileHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 .snd 魔数。
+
+#### `AuFileHeader::DataOffset`（字段）
+
+```cpp
+UInt32 DataOffset
+```
+
+数据起始偏移。
+
+#### `AuFileHeader::DataSize`（字段）
+
+```cpp
+UInt32 DataSize
+```
+
+数据长度（0xFFFFFFFF 表示未知）。
+
+#### `AuFileHeader::Encoding`（字段）
+
+```cpp
+UInt32 Encoding
+```
+
+编码方式（1 μ-law、2 8 位线性、3 16 位线性 ...）。
+
+#### `AuFileHeader::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率。
+
+#### `AuFileHeader::Channels`（字段）
+
+```cpp
+UInt32 Channels
+```
+
+声道数。
+
+#### `AuFileHeader::Annotation`（字段）
+
+```cpp
+String Annotation
+```
+
+音色提示文本（注解区）。
+
+#### `AuHeaderParser`（类型）
+
+```cpp
+class AuHeaderParser final {
+```
+
+au 头解析器。
+
+- 说明：所有字段都是大端 32 位整数：魔数 ".snd"、数据偏移、数据长度、编码、 采样率、声道数。数据偏移通常为 24 或更大，超出的部分常常是注解文本， 因此把 28 字节到数据偏移之间的内容当作注释读出，便于展示来源信息。
+#### `AuHeaderParser::AuHeaderParser`（方法）
+
+```cpp
+AuHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `AuHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AuFileHeader& header)
+```
+
+解析 au 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `AuHeaderParser::IsLinear16`（方法）
+
+```cpp
+static bool IsLinear16(const AuFileHeader& header) noexcept
+```
+
+判断是否为未压缩的 16 位线性 PCM。
+
+- 参数 `header`：头信息。
+- 返回：编码为 3 返回 true。
+## ASL/Formats/AuSampleFormat.h
+
+#### `AuSampleFormatInfo`（类型）
+
+```cpp
+struct AuSampleFormatInfo {
+```
+
+AU 文件头字段。
+
+#### `AuSampleFormatInfo::DataOffset`（字段）
+
+```cpp
+UInt32 DataOffset
+```
+
+音频数据起始偏移（字节）。
+
+#### `AuSampleFormatInfo::DataLength`（字段）
+
+```cpp
+UInt32 DataLength
+```
+
+音频数据字节数（0xFFFFFFFF 表示未知）。
+
+#### `AuSampleFormatInfo::Encoding`（字段）
+
+```cpp
+UInt32 Encoding
+```
+
+编码编号（1=μ-law，2=8 位线性，3=16 位线性…）。
+
+#### `AuSampleFormatInfo::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率（Hz）。
+
+#### `AuSampleFormatInfo::Channels`（字段）
+
+```cpp
+UInt32 Channels = 1
+```
+
+声道数（AU 头未显式声明，按 1 处理）。
+
+#### `AuSampleFormat`（类型）
+
+```cpp
+class AuSampleFormat final {
+```
+
+AU 文件头解析器。
+
+- 说明：头部为 6 个大端 32 位字段：魔数 ".snd"（0x2E736E64）、数据偏移、数据长度、 编码、采样率、声道数，共 24 字节。编码 1~7 为标准定义，27 为 A-law。
+#### `AuSampleFormat::AuSampleFormat`（方法）
+
+```cpp
+AuSampleFormat()
+```
+
+静态类，禁止实例化。
+
+#### `AuSampleFormat::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AuSampleFormatInfo& info) noexcept
+```
+
+解析 AU 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：魔数匹配且长度不小于 24 返回 true。
+#### `AuSampleFormat::IsValidEncoding`（方法）
+
+```cpp
+static bool IsValidEncoding(UInt32 encoding) noexcept
+```
+
+判断编码编号是否在标准范围内。
+
+- 参数 `encoding`：编码编号。
+- 返回：取值在 1~27 之间返回 true。
+#### `AuSampleFormat::BitsPerSample`（方法）
+
+```cpp
+static UInt32 BitsPerSample(UInt32 encoding) noexcept
+```
+
+按编码编号推断每样本位数。
+
+- 参数 `encoding`：编码编号。
+- 返回：位深；未知编码返回 0。
 ## ASL/Formats/AuSound.h
 
 #### `AuEncoding`（类型）
@@ -1517,6 +3654,413 @@ static String Write(const AuDocument& document)
 
 写出 AU 字节序列；参数非法时返回空串。
 
+## ASL/Formats/Av1Sequence.h
+
+#### `Av1ObuHeader`（类型）
+
+```cpp
+struct Av1ObuHeader {
+```
+
+AV1 OBU 头。
+
+#### `Av1ObuHeader::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+OBU 类型（1 序列头、2 TD、3 帧头、4 tile group 等）。
+
+#### `Av1ObuHeader::HasExtension`（字段）
+
+```cpp
+bool HasExtension = false
+```
+
+是否有扩展头。
+
+#### `Av1ObuHeader::HasSize`（字段）
+
+```cpp
+bool HasSize = false
+```
+
+是否有长度字段。
+
+#### `Av1ObuHeader::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize = 1
+```
+
+头长度（1 或 2 字节）。
+
+#### `Av1Sequence`（类型）
+
+```cpp
+class Av1Sequence final {
+```
+
+AV1 OBU 头解析器。
+
+#### `Av1Sequence::Av1Sequence`（方法）
+
+```cpp
+Av1Sequence()
+```
+
+静态类，禁止实例化。
+
+#### `Av1Sequence::ParseObu`（方法）
+
+```cpp
+static bool ParseObu(const Byte* data, SizeType count, Av1ObuHeader& header) noexcept
+```
+
+解析一个 OBU 头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `header`：输出头。
+- 返回：成功返回 true。
+#### `Av1Sequence::IsSequenceHeader`（方法）
+
+```cpp
+static bool IsSequenceHeader(const Av1ObuHeader& header) noexcept
+```
+
+是否为序列头 OBU。
+
+- 参数 `header`：OBU 头。
+- 返回：是序列头返回 true。
+#### `Av1Sequence::IsFrameObu`（方法）
+
+```cpp
+static bool IsFrameObu(const Av1ObuHeader& header) noexcept
+```
+
+是否为帧 OBU。
+
+- 参数 `header`：OBU 头。
+- 返回：是帧 OBU 返回 true。
+## ASL/Formats/AviHeader.h
+
+#### `AviHeaderFields`（类型）
+
+```cpp
+struct AviHeaderFields {
+```
+
+AVI 文件头字段。
+
+#### `AviHeaderFields::HasRiff`（字段）
+
+```cpp
+bool HasRiff = false
+```
+
+是否命中 RIFF 标识。
+
+#### `AviHeaderFields::RiffSize`（字段）
+
+```cpp
+UInt32 RiffSize
+```
+
+RIFF 长度字段（文件字节数减 8）。
+
+#### `AviHeaderFields::FormType`（字段）
+
+```cpp
+String FormType
+```
+
+表单类型 FourCC（应为 "AVI "）。
+
+#### `AviHeader`（类型）
+
+```cpp
+class AviHeader final {
+```
+
+AVI 文件头解析器。
+
+- 说明：文件以 "RIFF" + 4 字节小端长度 + "AVI " 开头，之后是 LIST hdrl 等块。 长度字段只覆盖表单类型与其后的块体，因此文件总长等于该值加 8。 本类只解析 12 字节外层头，不深入块结构。
+#### `AviHeader::AviHeader`（方法）
+
+```cpp
+AviHeader()
+```
+
+静态类，禁止实例化。
+
+#### `AviHeader::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 12
+```
+
+外层头字节数。
+
+#### `AviHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 AVI 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：RIFF 与 AVI 标识都匹配返回 true。
+#### `AviHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AviHeaderFields& fields)
+```
+
+解析 AVI 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：解析成功返回 true。
+#### `AviHeader::TotalFileSize`（方法）
+
+```cpp
+static UInt64 TotalFileSize(const AviHeaderFields& fields) noexcept
+```
+
+求文件总长度。
+
+- 参数 `fields`：头字段。
+- 返回：RIFF 长度加 8。
+## ASL/Formats/AvifConfig.h
+
+#### `AvifConfigInfo`（类型）
+
+```cpp
+struct AvifConfigInfo {
+```
+
+AVIF 解码配置字段。
+
+#### `AvifConfigInfo::SeqProfile`（字段）
+
+```cpp
+UInt8 SeqProfile
+```
+
+序列档次（0=Main，1=High，2=Professional）。
+
+#### `AvifConfigInfo::SeqLevelIndex`（字段）
+
+```cpp
+UInt8 SeqLevelIndex
+```
+
+序列级别下标（如 13 表示 5.1）。
+
+#### `AvifConfigInfo::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（来自 ispe box）。
+
+#### `AvifConfigInfo::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（来自 ispe box）。
+
+#### `AvifConfigInfo::HighBitDepth`（字段）
+
+```cpp
+bool HighBitDepth = false
+```
+
+是否高位深（10 或 12 位）。
+
+#### `AvifConfigInfo::TwelveBit`（字段）
+
+```cpp
+bool TwelveBit = false
+```
+
+是否 12 位样本。
+
+#### `AvifConfigInfo::Monochrome`（字段）
+
+```cpp
+bool Monochrome = false
+```
+
+是否单色。
+
+#### `AvifConfigInfo::ChromaSubsamplingX`（字段）
+
+```cpp
+bool ChromaSubsamplingX = false
+```
+
+色度是否水平子采样。
+
+#### `AvifConfigInfo::ChromaSubsamplingY`（字段）
+
+```cpp
+bool ChromaSubsamplingY = false
+```
+
+色度是否垂直子采样。
+
+#### `AvifConfig`（类型）
+
+```cpp
+class AvifConfig final {
+```
+
+AVIF av1C / ispe 配置解析器。
+
+- 说明：av1C 负载首字节为 marker(1) 加 version(7)，合法值固定为 0x81；次字节高 3 位 是 seq_profile、低 5 位是 seq_level_idx_0；第三字节依次为 tier、high_bitdepth、 twelve_bit、monochrome 与两个色度子采样标志。宽高简化处理：由调用方另用 ispe 负载单独读取。
+#### `AvifConfig::AvifConfig`（方法）
+
+```cpp
+AvifConfig()
+```
+
+静态类，禁止实例化。
+
+#### `AvifConfig::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, AvifConfigInfo& info)
+```
+
+解析 av1C 负载（不含 box 头）。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段，宽高保持不变。
+- 返回：marker/version 为 0x81 且长度足够返回 true。
+#### `AvifConfig::ParseIspe`（方法）
+
+```cpp
+static bool ParseIspe(const Byte* data, SizeType length, AvifConfigInfo& info) noexcept
+```
+
+解析 ispe 负载并写入宽高。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：同时保留已有配置字段。
+- 返回：负载不少于 12 字节返回 true。
+#### `AvifConfig::BitsPerSample`（方法）
+
+```cpp
+static UInt32 BitsPerSample(const AvifConfigInfo& info) noexcept
+```
+
+按配置估算每像素位数。
+
+- 参数 `info`：配置字段。
+- 返回：8、10 或 12。
+#### `AvifConfig::IsChroma420`（方法）
+
+```cpp
+static bool IsChroma420(const AvifConfigInfo& info) noexcept
+```
+
+判断是否为 4:2:0 采样。
+
+- 参数 `info`：配置字段。
+- 返回：两个子采样标志同时为真返回 true。
+## ASL/Formats/AvifContainer.h
+
+#### `AvifBrandInfo`（类型）
+
+```cpp
+struct AvifBrandInfo {
+```
+
+ftyp 盒信息。
+
+#### `AvifBrandInfo::MajorBrand`（字段）
+
+```cpp
+char MajorBrand[5] = {0, 0, 0, 0, 0}
+```
+
+主品牌四字符码。
+
+#### `AvifBrandInfo::MinorVersion`（字段）
+
+```cpp
+UInt32 MinorVersion
+```
+
+次版本号。
+
+#### `AvifBrandInfo::CompatibleBrands`（字段）
+
+```cpp
+Collections::List<String> CompatibleBrands
+```
+
+兼容品牌列表。
+
+#### `AvifContainer`（类型）
+
+```cpp
+class AvifContainer final {
+```
+
+AVIF / HEIF 品牌解析器。
+
+#### `AvifContainer::AvifContainer`（方法）
+
+```cpp
+AvifContainer()
+```
+
+静态类，禁止实例化。
+
+#### `AvifContainer::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, AvifBrandInfo& info)
+```
+
+解析 ftyp 盒。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：是 ftyp 盒返回 true。
+#### `AvifContainer::IsAvif`（方法）
+
+```cpp
+static bool IsAvif(const AvifBrandInfo& info)
+```
+
+判断是否为 AVIF（主品牌或兼容品牌含 avif/avis）。
+
+- 参数 `info`：ftyp 信息。
+- 返回：是 AVIF 返回 true。
+#### `AvifContainer::IsHeif`（方法）
+
+```cpp
+static bool IsHeif(const AvifBrandInfo& info)
+```
+
+判断是否为 HEIF（mif1/msf1/heic）。
+
+- 参数 `info`：ftyp 信息。
+- 返回：是 HEIF 返回 true。
 ## ASL/Formats/AvroBinary.h
 
 #### `AvroBinary`（类型）
@@ -2215,6 +4759,157 @@ static bool DecodeText(StringView text, String& output, String* error = nullptr)
 - 参数 `output`：输出文本。
 - 参数 `error`：失败原因（可选）。
 - 返回：成功返回 true。
+## ASL/Formats/BazelBuildFile.h
+
+#### `BazelRule`（类型）
+
+```cpp
+struct BazelRule {
+```
+
+Bazel 规则。
+
+#### `BazelRule::Kind`（字段）
+
+```cpp
+String Kind
+```
+
+规则类型（cc_library、py_binary 等）。
+
+#### `BazelRule::Name`（字段）
+
+```cpp
+String Name
+```
+
+规则名（name = "..."）。
+
+#### `BazelRule::Body`（字段）
+
+```cpp
+String Body
+```
+
+规则体原文（括号内）。
+
+#### `BazelBuildFile`（类型）
+
+```cpp
+class BazelBuildFile final {
+```
+
+BUILD 文件规则提取器。
+
+#### `BazelBuildFile::BazelBuildFile`（方法）
+
+```cpp
+BazelBuildFile()
+```
+
+静态类，禁止实例化。
+
+#### `BazelBuildFile::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<BazelRule>& rules)
+```
+
+提取规则列表。
+
+- 参数 `text`：文件文本。
+- 参数 `rules`：输出规则（先清空）。
+- 返回：规则个数。
+#### `BazelBuildFile::Find`（方法）
+
+```cpp
+static const BazelRule* Find(const Collections::List<BazelRule>& rules, StringView name)
+```
+
+按名字查找规则。
+
+- 参数 `rules`：规则列表。
+- 参数 `name`：规则名。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/BazelWorkspace.h
+
+#### `BazelWorkspaceFields`（类型）
+
+```cpp
+struct BazelWorkspaceFields {
+```
+
+WORKSPACE 仓库规则摘要。
+
+#### `BazelWorkspaceFields::RuleCount`（字段）
+
+```cpp
+SizeType RuleCount
+```
+
+仓库规则总数（http_archive 与 git_repository 之和）。
+
+#### `BazelWorkspaceFields::HttpArchiveCount`（字段）
+
+```cpp
+SizeType HttpArchiveCount
+```
+
+http_archive 规则数。
+
+#### `BazelWorkspaceFields::GitRepositoryCount`（字段）
+
+```cpp
+SizeType GitRepositoryCount
+```
+
+git_repository 规则数。
+
+#### `BazelWorkspaceFields::FirstName`（字段）
+
+```cpp
+String FirstName
+```
+
+首个规则的名称。
+
+#### `BazelWorkspace`（类型）
+
+```cpp
+class BazelWorkspace final {
+```
+
+Bazel WORKSPACE 解析器：按括号配对切出规则调用再读取 name 字段。
+
+#### `BazelWorkspace::BazelWorkspace`（方法）
+
+```cpp
+BazelWorkspace()
+```
+
+静态类，禁止实例化。
+
+#### `BazelWorkspace::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, BazelWorkspaceFields& fields)
+```
+
+解析 WORKSPACE 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：至少有一条仓库规则时返回 true。
+#### `BazelWorkspace::HasGitRepository`（方法）
+
+```cpp
+static bool HasGitRepository(const BazelWorkspaceFields& fields) noexcept
+```
+
+判断是否加载了 git 依赖。
+
+- 参数 `fields`：字段。
+- 返回：git_repository 规则数非零时返回 true。
 ## ASL/Formats/BdfFont.h
 
 #### `BdfProperty`（类型）
@@ -2433,6 +5128,109 @@ static String Write(const BdfFontDocument& document)
 
 写出 BDF 文本；非法文档返回空串。
 
+## ASL/Formats/Bech32Address.h
+
+#### `Bech32AddressInfo`（类型）
+
+```cpp
+struct Bech32AddressInfo {
+```
+
+Bech32 解码结果。
+
+#### `Bech32AddressInfo::Hrp`（字段）
+
+```cpp
+String Hrp
+```
+
+人类可读部分（已转小写）。
+
+#### `Bech32AddressInfo::Data`（字段）
+
+```cpp
+Byte Data[64] = {}
+```
+
+数据部分（每个字节是一个 5 位值）。
+
+#### `Bech32AddressInfo::DataLength`（字段）
+
+```cpp
+SizeType DataLength
+```
+
+数据字节数。
+
+#### `Bech32AddressInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否解码成功。
+
+#### `Bech32Address`（类型）
+
+```cpp
+class Bech32Address final {
+```
+
+Bech32 编码器。
+
+- 说明：文本为 hrp + '1' + 数据字符 + 6 个校验字符，校验多项式模数为 1（非 bech32m）。 全串总长 8~90，hrp 1~83 字符，数据每项必须不大于 31，大小写不可混用。
+#### `Bech32Address::Bech32Address`（方法）
+
+```cpp
+Bech32Address()
+```
+
+静态类，禁止实例化。
+
+#### `Bech32Address::Charset`（字段）
+
+```cpp
+static constexpr const char* Charset = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
+```
+
+数据字符表（32 个）。
+
+#### `Bech32Address::Encode`（方法）
+
+```cpp
+static SizeType Encode(StringView hrp, const Byte* data, SizeType dataLength, char* output, SizeType capacity) noexcept
+```
+
+编码成 bech32 文本（不写结尾 NUL）。
+
+- 参数 `hrp`：人类可读部分。
+- 参数 `data`：5 位值数组，可为 nullptr 表示空数据。
+- 参数 `dataLength`：数据项数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：输出容量。
+- 返回：写入字符数；参数非法或容量不足返回 0。
+#### `Bech32Address::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, Bech32AddressInfo& info)
+```
+
+解码 bech32 文本。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出结果。
+- 返回：校验通过返回 true。
+#### `Bech32Address::Polymod`（方法）
+
+```cpp
+static UInt32 Polymod(const Byte* values, SizeType length) noexcept
+```
+
+校验和多项式。
+
+- 参数 `values`：5 位值序列（已展开 hrp）。
+- 参数 `length`：序列长度。
+- 返回：校验值；合法串返回 1。
 ## ASL/Formats/Bed.h
 
 #### `BedRecord`（类型）
@@ -2730,6 +5528,95 @@ static bool Decode(StringView text, BencodeValue& value)
 - 参数 `text`：Bencode 文本。
 - 参数 `value`：输出值树。
 - 返回：成功返回 true。
+## ASL/Formats/BgpAttributePath.h
+
+#### `BgpAttributePathInfo`（类型）
+
+```cpp
+struct BgpAttributePathInfo {
+```
+
+单条 BGP 路径属性。
+
+#### `BgpAttributePathInfo::Flags`（字段）
+
+```cpp
+UInt8 Flags
+```
+
+属性标志（0x80 可选、0x40 传递、0x10 扩展长度）。
+
+#### `BgpAttributePathInfo::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+属性类型（1 ORIGIN、2 AS_PATH、4 MED、8 COMMUNITY）。
+
+#### `BgpAttributePathInfo::Length`（字段）
+
+```cpp
+UInt16 Length
+```
+
+属性值字节数。
+
+#### `BgpAttributePathInfo::Skipped`（字段）
+
+```cpp
+bool Skipped = false
+```
+
+AS_PATH 的属性值长度依赖 2 字节还是 4 字节 AS 号，此处标记未解码。
+
+#### `BgpAttributePathInfo::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值原始字节；AS_PATH 时为空。
+
+#### `BgpAttributePath`（类型）
+
+```cpp
+class BgpAttributePath final {
+```
+
+BGP 路径属性列表解析器。
+
+- 说明：属性格式为 1 字节标志、1 字节类型、1 或 2 字节长度、若干字节值： 标志位 0x10 置位时长度为 16 位，否则为 8 位。AS_PATH 的取值语义 取决于会话是否协商 4 字节 AS 号，因此只跳过其字节而不解码。
+#### `BgpAttributePath::BgpAttributePath`（方法）
+
+```cpp
+BgpAttributePath()
+```
+
+静态类，禁止实例化。
+
+#### `BgpAttributePath::Parse`（方法）
+
+```cpp
+static SizeType Parse(const Byte* data, SizeType length, Collections::List<BgpAttributePathInfo>& attributes)
+```
+
+解析路径属性序列。
+
+- 参数 `data`：属性段字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `attributes`：输出属性列表。
+- 返回：成功解析出的属性条数。
+#### `BgpAttributePath::CountAsPath`（方法）
+
+```cpp
+static SizeType CountAsPath( const Collections::List<BgpAttributePathInfo>& attributes) noexcept
+```
+
+统计属性段中 AS_PATH 属性的条数。
+
+- 参数 `attributes`：属性列表。
+- 返回：类型为 2 的属性个数。
 ## ASL/Formats/BgpMessage.h
 
 #### `BgpPathAttribute`（类型）
@@ -3004,6 +5891,307 @@ static String Write(const BibtexDocument& document)
 
 - 参数 `document`：BibTeX 文档。
 - 返回：BibTeX 文本；条目非法时返回空串。
+## ASL/Formats/BicCode.h
+
+#### `BicCodeInfo`（类型）
+
+```cpp
+struct BicCodeInfo {
+```
+
+BIC 代码分段结果。
+
+#### `BicCodeInfo::BankCode`（字段）
+
+```cpp
+String BankCode
+```
+
+银行代码（前 4 位字母）。
+
+#### `BicCodeInfo::CountryCode`（字段）
+
+```cpp
+String CountryCode
+```
+
+国家代码（第 5 至第 6 位字母，ISO 3166-1）。
+
+#### `BicCodeInfo::LocationCode`（字段）
+
+```cpp
+String LocationCode
+```
+
+地区代码（第 7 至第 8 位字母数字）。
+
+#### `BicCodeInfo::BranchCode`（字段）
+
+```cpp
+String BranchCode
+```
+
+分行代码（第 9 至第 11 位，8 位 BIC 时为空）。
+
+#### `BicCodeInfo::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+代码总长度，取值 8 或 11；非法时为 0。
+
+#### `BicCode`（类型）
+
+```cpp
+class BicCode final {
+```
+
+BIC 代码解析器。
+
+- 说明：BIC 有 8 位与 11 位两种长度：4 位银行代码 + 2 位国家代码 + 2 位地区代码构成 8 位主码，再补 3 位分行代码则为 11 位。 主要分行常把分行代码写成 XXX，表示由总部处理。
+#### `BicCode::BicCode`（方法）
+
+```cpp
+BicCode()
+```
+
+静态类，禁止实例化。
+
+#### `BicCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, BicCodeInfo& info)
+```
+
+解析 BIC 代码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出分段结果。
+- 返回：长度与字符集合法时返回 true。
+#### `BicCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验长度与字符集。
+
+- 参数 `code`：待校验文本。
+- 返回：8 位或 11 位且各段字符类型正确时返回 true。
+#### `BicCode::HasBranch`（方法）
+
+```cpp
+static bool HasBranch(StringView code) noexcept
+```
+
+判断是否为 11 位带分行代码的 BIC。
+
+- 参数 `code`：待判断文本。
+- 返回：长度为 11 时返回 true。
+## ASL/Formats/BitcoinAddressCodec.h
+
+#### `BitcoinAddressCodecInfo`（类型）
+
+```cpp
+struct BitcoinAddressCodecInfo {
+```
+
+比特币地址字段。
+
+#### `BitcoinAddressCodecInfo::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+版本字节（0 主网 P2PKH，5 主网 P2SH，111/196 测试网）。
+
+#### `BitcoinAddressCodecInfo::Payload`（字段）
+
+```cpp
+Byte Payload[20] = {}
+```
+
+20 字节公钥或脚本哈希。
+
+#### `BitcoinAddressCodecInfo::Checksum`（字段）
+
+```cpp
+Byte Checksum[4] = {}
+```
+
+4 字节校验和（双 SHA-256 前 4 字节，原样保留）。
+
+#### `BitcoinAddressCodecInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+结构是否合法。
+
+#### `BitcoinAddressCodec`（类型）
+
+```cpp
+class BitcoinAddressCodec final {
+```
+
+Base58Check 地址编解码器。
+
+- 说明：地址解码后共 25 字节：1 字节版本号 + 20 字节哈希 + 4 字节校验和；文本首字符为 '1' 时表示前导零字节，因此主网 P2PKH 地址的版本号是 0。本类不计算 SHA-256， 只校验字符集、解码长度与版本号，校验和原样交给调用方比对。
+#### `BitcoinAddressCodec::BitcoinAddressCodec`（方法）
+
+```cpp
+BitcoinAddressCodec()
+```
+
+静态类，禁止实例化。
+
+#### `BitcoinAddressCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView address, BitcoinAddressCodecInfo& info) noexcept
+```
+
+解码地址。
+
+- 参数 `address`：Base58 文本。
+- 参数 `info`：输出字段。
+- 返回：解码长度恰为 25 且版本号已知返回 true。
+#### `BitcoinAddressCodec::Validate`（方法）
+
+```cpp
+static bool Validate(StringView address) noexcept
+```
+
+检查地址结构是否可用。
+
+- 参数 `address`：Base58 文本。
+- 返回：结构合法返回 true。
+#### `BitcoinAddressCodec::Version`（方法）
+
+```cpp
+static UInt8 Version(StringView address) noexcept
+```
+
+取地址版本字节。
+
+- 参数 `address`：Base58 文本。
+- 返回：版本字节；解析失败返回 0xFF。
+## ASL/Formats/BmpHeader.h
+
+#### `BmpFileHeader`（类型）
+
+```cpp
+struct BmpFileHeader {
+```
+
+BMP 头摘要。
+
+#### `BmpFileHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 BM 标识。
+
+#### `BmpFileHeader::FileSize`（字段）
+
+```cpp
+UInt32 FileSize
+```
+
+文件总字节数。
+
+#### `BmpFileHeader::DataOffset`（字段）
+
+```cpp
+UInt32 DataOffset
+```
+
+像素数据偏移。
+
+#### `BmpFileHeader::InfoSize`（字段）
+
+```cpp
+UInt32 InfoSize
+```
+
+信息头长度（40 为 BITMAPINFOHEADER）。
+
+#### `BmpFileHeader::Width`（字段）
+
+```cpp
+Int32 Width
+```
+
+宽度（可能为负，表示从右到左）。
+
+#### `BmpFileHeader::Height`（字段）
+
+```cpp
+Int32 Height
+```
+
+高度（可能为负，表示自上而下）。
+
+#### `BmpFileHeader::BitCount`（字段）
+
+```cpp
+UInt16 BitCount
+```
+
+位深。
+
+#### `BmpFileHeader::Compression`（字段）
+
+```cpp
+UInt32 Compression
+```
+
+压缩方式（0 无压缩、1 RLE8、2 RLE4、3 BITFIELDS）。
+
+#### `BmpHeaderParser`（类型）
+
+```cpp
+class BmpHeaderParser final {
+```
+
+BMP 头解析器。
+
+- 说明：文件头 14 字节（BM、文件长、保留、像素偏移），随后是信息头。 宽高是有符号数：负高度表示位图自上而下存储，负宽度表示自右向左， 因此读的时候必须按有符号解释，不能简单取绝对值。
+#### `BmpHeaderParser::BmpHeaderParser`（方法）
+
+```cpp
+BmpHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `BmpHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, BmpFileHeader& header)
+```
+
+解析 BMP 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `BmpHeaderParser::IsUncompressed`（方法）
+
+```cpp
+static bool IsUncompressed(const BmpFileHeader& header) noexcept
+```
+
+判断是否无压缩。
+
+- 参数 `header`：头信息。
+- 返回：压缩方式为 0 返回 true。
 ## ASL/Formats/BmpImage.h
 
 #### `BmpHeader`（类型）
@@ -3142,6 +6330,79 @@ static String Write(const BmpDocument& document)
 
 写出 BMP 字节序列；非法图像返回空串。
 
+## ASL/Formats/BrotliStreamHeader.h
+
+#### `BrotliStreamHeader`（类型）
+
+```cpp
+struct BrotliStreamHeader {
+```
+
+Brotli 流（无固定魔数）的识别结果。
+
+#### `BrotliStreamHeader::LooksLikeBrotli`（字段）
+
+```cpp
+bool LooksLikeBrotli = false
+```
+
+是否可能是 Brotli 数据。
+
+#### `BrotliStreamHeader::DetectedContainer`（字段）
+
+```cpp
+String DetectedContainer
+```
+
+识别出的其他容器名（gzip / zstd / xz / bzip2 / lz4 / zip），空表示未命中。
+
+#### `BrotliStreamHeader::MagicSize`（字段）
+
+```cpp
+SizeType MagicSize
+```
+
+容器魔数字节数（用于跳过容器头）。
+
+#### `BrotliStreamHeaderParser`（类型）
+
+```cpp
+class BrotliStreamHeaderParser final {
+```
+
+Brotli 流识别器。
+
+- 说明：Brotli 没有魔数，首字节直接是压缩流的窗口位，因此无法"正向"识别， 只能先排除已知容器：gzip、zstd、xz、bzip2、lz4、zip 各有固定魔数， 命中就说明不是裸 Brotli。其余非空数据按 Brotli 处理。
+#### `BrotliStreamHeaderParser::BrotliStreamHeaderParser`（方法）
+
+```cpp
+BrotliStreamHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `BrotliStreamHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, BrotliStreamHeader& header)
+```
+
+识别数据是否为裸 Brotli 流。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出识别结果。
+- 返回：LooksLikeBrotli 的值。
+#### `BrotliStreamHeaderParser::ConflictsWithContainer`（方法）
+
+```cpp
+static bool ConflictsWithContainer(const BrotliStreamHeader& header) noexcept
+```
+
+判断识别结果是否与其他容器冲突。
+
+- 参数 `header`：识别结果。
+- 返回：命中其他容器返回 true。
 ## ASL/Formats/Bson.h
 
 #### `BsonObjectId`（类型）
@@ -3275,6 +6536,700 @@ static Serialization::JsonValue NewObjectIdValue()
 生成 {"$oid": ...} 形式的 JsonValue。
 
 - 返回：ObjectId 的 JSON 表示。
+## ASL/Formats/BtrfsSuperblock.h
+
+#### `BtrfsSuperblock`（类型）
+
+```cpp
+class BtrfsSuperblock final {
+```
+
+Btrfs 超级块解析工具。
+
+#### `BtrfsSuperblock::BtrfsSuperblock`（方法）
+
+```cpp
+BtrfsSuperblock()
+```
+
+静态类，禁止实例化。
+
+#### `BtrfsSuperblock::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+Btrfs 超级块信息。
+
+#### `BtrfsSuperblock::Info::Bytenr`（字段）
+
+```cpp
+UInt64 Bytenr
+```
+
+超级块自身物理地址。
+
+#### `BtrfsSuperblock::Info::Flags`（字段）
+
+```cpp
+UInt64 Flags
+```
+
+标志位。
+
+#### `BtrfsSuperblock::Info::Generation`（字段）
+
+```cpp
+UInt64 Generation
+```
+
+代数。
+
+#### `BtrfsSuperblock::Info::Root`（字段）
+
+```cpp
+UInt64 Root
+```
+
+根树地址。
+
+#### `BtrfsSuperblock::Info::TotalBytes`（字段）
+
+```cpp
+UInt64 TotalBytes
+```
+
+总字节数。
+
+#### `BtrfsSuperblock::Info::BytesUsed`（字段）
+
+```cpp
+UInt64 BytesUsed
+```
+
+已用字节数。
+
+#### `BtrfsSuperblock::Info::SectorSize`（字段）
+
+```cpp
+UInt32 SectorSize
+```
+
+扇区大小。
+
+#### `BtrfsSuperblock::Info::NodeSize`（字段）
+
+```cpp
+UInt32 NodeSize
+```
+
+节点大小。
+
+#### `BtrfsSuperblock::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `BtrfsSuperblock::Magic`（方法）
+
+```cpp
+static StringView Magic() noexcept
+```
+
+返回魔数字符串。
+
+- 返回：魔数 "_BHRfS_M"。
+#### `BtrfsSuperblock::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否以 Btrfs 魔数开头（偏移 64）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `BtrfsSuperblock::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 Btrfs 超级块关键字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+## ASL/Formats/Bzip2Header.h
+
+#### `Bzip2Header`（类型）
+
+```cpp
+struct Bzip2Header {
+```
+
+bzip2 流信息。
+
+#### `Bzip2Header::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否合法。
+
+#### `Bzip2Header::BlockSizeLevel`（字段）
+
+```cpp
+UInt8 BlockSizeLevel
+```
+
+块大小级别（1-9，对应 100KB-900KB）。
+
+#### `Bzip2Header::HasEndMarker`（字段）
+
+```cpp
+bool HasEndMarker = false
+```
+
+流结束标记是否存在（0x177245385090）。
+
+#### `Bzip2Header::HasBlockMagic`（字段）
+
+```cpp
+bool HasBlockMagic = false
+```
+
+块魔数是否匹配（0x314159265359）。
+
+#### `Bzip2HeaderCodec`（类型）
+
+```cpp
+class Bzip2HeaderCodec final {
+```
+
+bzip2 头解析器。
+
+#### `Bzip2HeaderCodec::Bzip2HeaderCodec`（方法）
+
+```cpp
+Bzip2HeaderCodec()
+```
+
+静态类，禁止实例化。
+
+#### `Bzip2HeaderCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, Bzip2Header& header) noexcept
+```
+
+解析流头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `header`：输出信息。
+- 返回：流头合法返回 true。
+#### `Bzip2HeaderCodec::BlockSizeBytes`（方法）
+
+```cpp
+static UInt32 BlockSizeBytes(UInt8 level) noexcept
+```
+
+块大小级别对应的解压缓冲下限（字节）。
+
+- 参数 `level`：级别 1-9。
+- 返回：字节数；非法返回 0。
+## ASL/Formats/Bzip2StreamHeader.h
+
+#### `Bzip2StreamHeader`（类型）
+
+```cpp
+class Bzip2StreamHeader final {
+```
+
+Bzip2 流头解析工具。
+
+#### `Bzip2StreamHeader::Bzip2StreamHeader`（方法）
+
+```cpp
+Bzip2StreamHeader()
+```
+
+静态类，禁止实例化。
+
+#### `Bzip2StreamHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+Bzip2 流头信息。
+
+#### `Bzip2StreamHeader::Info::Level`（字段）
+
+```cpp
+UInt8 Level
+```
+
+块大小级别（1-9）。
+
+#### `Bzip2StreamHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `Bzip2StreamHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 Bzip2 流头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `Bzip2StreamHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 Bzip2 流头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `Bzip2StreamHeader::BlockMagic`（方法）
+
+```cpp
+static UInt64 BlockMagic() noexcept
+```
+
+返回块起始魔数。
+
+- 返回：48 位魔数 0x314159265359。
+#### `Bzip2StreamHeader::EndMagic`（方法）
+
+```cpp
+static UInt64 EndMagic() noexcept
+```
+
+返回流结束魔数。
+
+- 返回：48 位魔数 0x177245385090。
+#### `Bzip2StreamHeader::MatchesMagic`（方法）
+
+```cpp
+static bool MatchesMagic(const UInt8* data, SizeType length, SizeType offset, UInt64 magic) noexcept
+```
+
+判断偏移处是否出现 48 位魔数（大端）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `offset`：起始偏移。
+- 参数 `magic`：目标魔数。
+- 返回：匹配返回 true。
+## ASL/Formats/CabHeader.h
+
+#### `CabHeader`（类型）
+
+```cpp
+struct CabHeader {
+```
+
+CAB 头信息。
+
+#### `CabHeader::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+签名是否正确（MSCF）。
+
+#### `CabHeader::CabinetSize`（字段）
+
+```cpp
+UInt32 CabinetSize
+```
+
+整个 CAB 的字节数。
+
+#### `CabHeader::FilesOffset`（字段）
+
+```cpp
+UInt32 FilesOffset
+```
+
+第一个文件块偏移。
+
+#### `CabHeader::MinorVersion`（字段）
+
+```cpp
+UInt8 MinorVersion
+```
+
+格式次版本。
+
+#### `CabHeader::MajorVersion`（字段）
+
+```cpp
+UInt8 MajorVersion
+```
+
+格式主版本。
+
+#### `CabHeader::FolderCount`（字段）
+
+```cpp
+UInt16 FolderCount
+```
+
+文件夹（压缩流）数量。
+
+#### `CabHeader::FileCount`（字段）
+
+```cpp
+UInt16 FileCount
+```
+
+文件数量。
+
+#### `CabHeader::Flags`（字段）
+
+```cpp
+UInt16 Flags
+```
+
+标志位。
+
+#### `CabHeaderCodec`（类型）
+
+```cpp
+class CabHeaderCodec final {
+```
+
+CAB 头解析器。
+
+#### `CabHeaderCodec::CabHeaderCodec`（方法）
+
+```cpp
+CabHeaderCodec()
+```
+
+静态类，禁止实例化。
+
+#### `CabHeaderCodec::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 36
+```
+
+固定头长度（36 字节）。
+
+#### `CabHeaderCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, CabHeader& header) noexcept
+```
+
+解析 CAB 头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `header`：输出信息。
+- 返回：签名匹配返回 true。
+#### `CabHeaderCodec::HasReserve`（方法）
+
+```cpp
+static bool HasReserve(const CabHeader& header) noexcept
+```
+
+是否带保留字（标志位 0x0004）。
+
+- 参数 `header`：头信息。
+- 返回：带保留字返回 true。
+#### `CabHeaderCodec::FolderTableOffset`（方法）
+
+```cpp
+static SizeType FolderTableOffset(const CabHeader& header, const Byte* data) noexcept
+```
+
+计算文件夹表起始偏移（含可选保留区）。
+
+- 参数 `header`：头信息。
+- 参数 `data`：头数据（用于读取保留区长度）。
+- 返回：偏移。
+## ASL/Formats/CafChunk.h
+
+#### `CafHeader`（类型）
+
+```cpp
+struct CafHeader {
+```
+
+CAF 文件头。
+
+#### `CafHeader::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+签名是否为 caff。
+
+#### `CafHeader::Version`（字段）
+
+```cpp
+UInt16 Version
+```
+
+文件版本。
+
+#### `CafHeader::Channels`（字段）
+
+```cpp
+UInt32 Channels
+```
+
+格式块中描述的声道数。
+
+#### `CafHeader::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率（浮点解析后的近似整数）。
+
+#### `CafHeader::BitsPerChannel`（字段）
+
+```cpp
+UInt32 BitsPerChannel
+```
+
+每采样位深。
+
+#### `CafChunk`（类型）
+
+```cpp
+class CafChunk final {
+```
+
+CAF 解析器。
+
+#### `CafChunk::CafChunk`（方法）
+
+```cpp
+CafChunk()
+```
+
+静态类，禁止实例化。
+
+#### `CafChunk::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, CafHeader& header) noexcept
+```
+
+解析 CAF 头与 desc 块。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：签名匹配返回 true。
+## ASL/Formats/CafInfoChunk.h
+
+#### `CafInfoChunkInfo`（类型）
+
+```cpp
+struct CafInfoChunkInfo {
+```
+
+CAF desc 块字段。
+
+#### `CafInfoChunkInfo::SampleRate`（字段）
+
+```cpp
+Float64 SampleRate = 0.0
+```
+
+采样率（每秒帧数，大端 Float64）。
+
+#### `CafInfoChunkInfo::FormatId`（字段）
+
+```cpp
+String FormatId
+```
+
+格式标识四字符码（如 lpcm、aac）。
+
+#### `CafInfoChunkInfo::BitsPerChannel`（字段）
+
+```cpp
+UInt32 BitsPerChannel
+```
+
+每声道位数（0 表示非 PCM）。
+
+#### `CafInfoChunkInfo::FramesPerPacket`（字段）
+
+```cpp
+UInt32 FramesPerPacket
+```
+
+每包帧数（0 表示可变）。
+
+#### `CafInfoChunkInfo::Channels`（字段）
+
+```cpp
+UInt32 Channels
+```
+
+声道数。
+
+#### `CafInfoChunk`（类型）
+
+```cpp
+class CafInfoChunk final {
+```
+
+CAF 文件头与 desc 块解析器。
+
+- 说明：文件头 8 字节：'caff' 加 16 位版本、16 位标志。随后每个块是 4 字节类型加 8 字节 大端长度。desc 块负载 32 字节：采样率(Float64 大端)、格式标识、格式标志、 每包字节数、每包帧数、声道数、每声道位数。本类要求缓冲至少 52 字节且首个块 必须是 desc。
+#### `CafInfoChunk::CafInfoChunk`（方法）
+
+```cpp
+CafInfoChunk()
+```
+
+静态类，禁止实例化。
+
+#### `CafInfoChunk::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, CafInfoChunkInfo& info)
+```
+
+解析文件头与 desc 块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：caff 头与 desc 块均匹配返回 true。
+#### `CafInfoChunk::FormatVersion`（方法）
+
+```cpp
+static UInt16 FormatVersion(const Byte* data, SizeType length) noexcept
+```
+
+读取头部记录的格式版本号。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：版本号；缓冲不足返回 0。
+#### `CafInfoChunk::IsLinearPcm`（方法）
+
+```cpp
+static bool IsLinearPcm(const CafInfoChunkInfo& info) noexcept
+```
+
+判断是否为线性 PCM 格式。
+
+- 参数 `info`：desc 字段。
+- 返回：格式标识为 lpcm 且位深非 0 返回 true。
+## ASL/Formats/CargoLockFile.h
+
+#### `CargoLockFields`（类型）
+
+```cpp
+struct CargoLockFields {
+```
+
+Cargo.lock 摘要。
+
+#### `CargoLockFields::PackageCount`（字段）
+
+```cpp
+SizeType PackageCount
+```
+
+[[package]] 块数。
+
+#### `CargoLockFields::FirstName`（字段）
+
+```cpp
+String FirstName
+```
+
+首个包的名称。
+
+#### `CargoLockFields::FirstVersion`（字段）
+
+```cpp
+String FirstVersion
+```
+
+首个包的版本。
+
+#### `CargoLockFields::FormatVersion`（字段）
+
+```cpp
+SizeType FormatVersion
+```
+
+锁文件自身的 version 字段（格式版本）。
+
+#### `CargoLockFile`（类型）
+
+```cpp
+class CargoLockFile final {
+```
+
+Cargo.lock 解析器：按 [[package]] 块统计包，块外的 version 是格式版本。
+
+#### `CargoLockFile::CargoLockFile`（方法）
+
+```cpp
+CargoLockFile()
+```
+
+静态类，禁止实例化。
+
+#### `CargoLockFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, CargoLockFields& fields)
+```
+
+解析 Cargo.lock 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：至少有一个 [[package]] 块时返回 true。
+#### `CargoLockFile::HasFirstPackage`（方法）
+
+```cpp
+static bool HasFirstPackage(const CargoLockFields& fields) noexcept
+```
+
+判断是否解析到首个包名。
+
+- 参数 `fields`：字段。
+- 返回：首个包名非空时返回 true。
 ## ASL/Formats/Cbor.h
 
 #### `CborMajorType`（类型）
@@ -4146,6 +8101,38 @@ void SkipValue()
 跳过当前值（递归处理容器）
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/CborDiagnostic.h
+
+#### `CborDiagnostic`（类型）
+
+```cpp
+class CborDiagnostic final {
+```
+
+CBOR 诊断记法输出器。
+
+- 说明：只处理定长头：无符号/负整数、字节串、文本串、数组/映射起始； 输出形如 1、-2、h'0102'、"ab"、[3]、{2}，便于调试与日志。
+#### `CborDiagnostic::CborDiagnostic`（方法）
+
+```cpp
+CborDiagnostic()
+```
+
+静态类，禁止实例化。
+
+#### `CborDiagnostic::Describe`（方法）
+
+```cpp
+static bool Describe(const Byte* data, SizeType count, String& text, SizeType& consumed)
+```
+
+把 CBOR 数据的首项转换为诊断文本。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `text`：输出文本（先清空）。
+- 参数 `consumed`：输出消耗的字节数。
+- 返回：成功返回 true。
 ## ASL/Formats/ChessFen.h
 
 #### `ChessFenDocument`（类型）
@@ -4228,6 +8215,343 @@ static String Write(const ChessFenDocument& document)
 
 写出规范 FEN 文本；非法位置返回空串。
 
+## ASL/Formats/ChmHeader.h
+
+#### `ChmHeaderFields`（类型）
+
+```cpp
+struct ChmHeaderFields {
+```
+
+CHM 头部字段。
+
+#### `ChmHeaderFields::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+ITSF 版本号，常见为 3。
+
+#### `ChmHeaderFields::HeaderLength`（字段）
+
+```cpp
+UInt32 HeaderLength
+```
+
+头部长度，标准值 0x60。
+
+#### `ChmHeaderFields::LanguageId`（字段）
+
+```cpp
+UInt32 LanguageId
+```
+
+语言 ID（LCID）。
+
+#### `ChmHeader`（类型）
+
+```cpp
+class ChmHeader final {
+```
+
+CHM 头部解析器。
+
+- 说明：CHM 以 "ITSF" 魔数开头，其后所有字段都是小端：偏移 4 是版本号，偏移 8 是 头部长度（标准值 0x60），偏移 20 是语言 ID。版本只接受 2 与 3，其余视为 不是有效的 ITSF 头。
+#### `ChmHeader::ChmHeader`（方法）
+
+```cpp
+ChmHeader()
+```
+
+静态类，禁止实例化。
+
+#### `ChmHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, ChmHeaderFields& fields)
+```
+
+解析 CHM 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：魔数匹配且版本合法时返回 true。
+#### `ChmHeader::HasMagic`（方法）
+
+```cpp
+static bool HasMagic(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 "ITSF" 开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前 4 字节匹配时返回 true。
+#### `ChmHeader::IsChinese`（方法）
+
+```cpp
+static bool IsChinese(const ChmHeaderFields& fields) noexcept
+```
+
+判断头部是否声明了中文语言。
+
+- 参数 `fields`：字段。
+- 返回：主语言 ID 为 0x04 时返回 true。
+## ASL/Formats/ChordProFile.h
+
+#### `ChordProFileDocument`（类型）
+
+```cpp
+struct ChordProFileDocument {
+```
+
+ChordPro 文件摘要。
+
+#### `ChordProFileDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+{title:} 指令的值。
+
+#### `ChordProFileDocument::Artist`（字段）
+
+```cpp
+String Artist
+```
+
+{artist:} 指令的值。
+
+#### `ChordProFileDocument::Key`（字段）
+
+```cpp
+String Key
+```
+
+{key:} 指令的值。
+
+#### `ChordProFileDocument::DirectiveCount`（字段）
+
+```cpp
+SizeType DirectiveCount
+```
+
+识别到的指令个数（含未提取值的指令）。
+
+#### `ChordProFileDocument::ChordCount`（字段）
+
+```cpp
+SizeType ChordCount
+```
+
+和弦标注个数（方括号对）。
+
+#### `ChordProFile`（类型）
+
+```cpp
+class ChordProFile final {
+```
+
+ChordPro 文件解析器。
+
+- 说明：ChordPro 用花括号指令描述元数据（如 {title: 标题}、{artist: 演唱者}）， 歌词行里用方括号内联和弦（如 [C]歌词）。指令名以冒号与值分隔， 冒号缺失的花括号块只计数不取值。本类只做单遍字符扫描，不处理转义。
+#### `ChordProFile::ChordProFile`（方法）
+
+```cpp
+ChordProFile()
+```
+
+静态类，禁止实例化。
+
+#### `ChordProFile::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, ChordProFileDocument& document)
+```
+
+解析 ChordPro 文本。
+
+- 参数 `text`：文件全文。
+- 参数 `document`：输出摘要。
+- 返回：识别到的指令个数。
+#### `ChordProFile::HasChords`（方法）
+
+```cpp
+static bool HasChords(const ChordProFileDocument& document) noexcept
+```
+
+判断是否含和弦标注。
+
+- 参数 `document`：摘要。
+- 返回：和弦个数大于 0 返回 true。
+#### `ChordProFile::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+粗略判断是否为 ChordPro 文本。
+
+- 参数 `text`：文件全文。
+- 返回：含花括号块或方括号和弦返回 true。
+## ASL/Formats/CidrRange.h
+
+#### `CidrRangeInfo`（类型）
+
+```cpp
+struct CidrRangeInfo {
+```
+
+CIDR 网段字段。
+
+#### `CidrRangeInfo::Network`（字段）
+
+```cpp
+UInt32 Network
+```
+
+主机序网络地址（主机位已按前缀清零）。
+
+#### `CidrRangeInfo::Prefix`（字段）
+
+```cpp
+UInt8 Prefix
+```
+
+前缀长度 0-32。
+
+#### `CidrRangeInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否解析成功。
+
+#### `CidrRange`（类型）
+
+```cpp
+class CidrRange final {
+```
+
+IPv4 CIDR 解析器。
+
+- 说明：文本形如 192.168.0.0/24。网络地址会按前缀掩掉主机位， 因此 192.168.0.77/24 与 192.168.0.0/24 落在同一个网段。 主机数按 RFC 3021 处理 /31 与 /32（不扣广播地址）。
+#### `CidrRange::CidrRange`（方法）
+
+```cpp
+CidrRange()
+```
+
+静态类，禁止实例化。
+
+#### `CidrRange::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, CidrRangeInfo& info)
+```
+
+解析 CIDR 文本。
+
+- 参数 `text`：形如 192.168.0.0/24 的文本。
+- 参数 `info`：输出字段。
+- 返回：地址与前缀都合法返回 true。
+#### `CidrRange::Contains`（方法）
+
+```cpp
+static bool Contains(const CidrRangeInfo& range, StringView ip)
+```
+
+判断 IP 是否落在网段内。
+
+- 参数 `range`：网段。
+- 参数 `ip`：IPv4 文本。
+- 返回：落在网段内返回 true。
+#### `CidrRange::HostCount`（方法）
+
+```cpp
+static UInt64 HostCount(const CidrRangeInfo& range) noexcept
+```
+
+可用主机数。
+
+- 参数 `range`：网段。
+- 返回：主机数；/31 为 2、/32 为 1，无效网段返回 0。
+## ASL/Formats/CifHeader.h
+
+#### `CifHeaderInfo`（类型）
+
+```cpp
+struct CifHeaderInfo {
+```
+
+mmCIF 头部字段。
+
+#### `CifHeaderInfo::BlockName`（字段）
+
+```cpp
+String BlockName
+```
+
+data_ 之后的数据块名。
+
+#### `CifHeaderInfo::TagCount`（字段）
+
+```cpp
+SizeType TagCount
+```
+
+以 _ 开头的标签条数。
+
+#### `CifHeaderInfo::CellLengthA`（字段）
+
+```cpp
+String CellLengthA
+```
+
+_cell_length_a 标签的值。
+
+#### `CifHeader`（类型）
+
+```cpp
+class CifHeader final {
+```
+
+mmCIF 头部解析器。
+
+- 说明：逐行扫描：data_ 开头的行给出块名，# 开头的行是注释， 下划线开头的行计为标签，标签值与标签用空白分隔。
+#### `CifHeader::CifHeader`（方法）
+
+```cpp
+CifHeader()
+```
+
+静态类，禁止实例化。
+
+#### `CifHeader::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, CifHeaderInfo& info)
+```
+
+解析头部文本。
+
+- 参数 `text`：mmCIF 文本。
+- 参数 `info`：输出字段。
+- 返回：标签条数。
+#### `CifHeader::TagValue`（方法）
+
+```cpp
+static StringView TagValue(StringView line) noexcept
+```
+
+取标签名之后的值。
+
+- 参数 `line`：单行文本。
+- 返回：标签值；没有值返回空视图。
 ## ASL/Formats/Clustal.h
 
 #### `ClustalRecord`（类型）
@@ -4300,6 +8624,142 @@ static String Write(const ClustalDocument& document)
 
 - 参数 `document`：比对文档。
 - 返回：Clustal 文本；记录非法或长度不一致时返回空串。
+## ASL/Formats/ClustalAlignment.h
+
+#### `ClustalFields`（类型）
+
+```cpp
+struct ClustalFields {
+```
+
+Clustal 比对摘要。
+
+#### `ClustalFields::Header`（字段）
+
+```cpp
+String Header
+```
+
+首行声明，如 CLUSTAL W (1.83) multiple sequence alignment。
+
+#### `ClustalFields::SequenceCount`（字段）
+
+```cpp
+SizeType SequenceCount
+```
+
+序列条数（同名行按一条计）。
+
+#### `ClustalFields::BlockCount`（字段）
+
+```cpp
+SizeType BlockCount
+```
+
+比对块数（空行分隔的组数）。
+
+#### `ClustalAlignment`（类型）
+
+```cpp
+class ClustalAlignment final {
+```
+
+Clustal 比对解析器。
+
+- 说明：首行以 CLUSTAL 开头声明版本，随后是若干比对块；每块内每行形如 "name 大写序列"，块之间用空行分隔，块尾还可能跟一行以 * : . 组成的 一致性标记。序列名在每块里重复出现，因此按名称去重统计条数。
+#### `ClustalAlignment::ClustalAlignment`（方法）
+
+```cpp
+ClustalAlignment()
+```
+
+静态类，禁止实例化。
+
+#### `ClustalAlignment::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ClustalFields& fields)
+```
+
+解析 Clustal 比对文本。
+
+- 参数 `text`：比对文本。
+- 参数 `fields`：输出摘要。
+- 返回：首行合法且至少有一条序列时返回 true。
+#### `ClustalAlignment::IsClustalOmega`（方法）
+
+```cpp
+static bool IsClustalOmega(const ClustalFields& fields) noexcept
+```
+
+判断是否为 Clustal Omega 头。
+
+- 参数 `fields`：已解析的摘要。
+- 返回：首行含 "CLUSTAL O" 时返回 true。
+## ASL/Formats/CmakeLists.h
+
+#### `CmakeCommand`（类型）
+
+```cpp
+struct CmakeCommand {
+```
+
+一条 CMake 命令。
+
+#### `CmakeCommand::Name`（字段）
+
+```cpp
+String Name
+```
+
+命令名（小写化）。
+
+#### `CmakeCommand::Arguments`（字段）
+
+```cpp
+String Arguments
+```
+
+参数原文（已去引号、去注释）。
+
+#### `CmakeLists`（类型）
+
+```cpp
+class CmakeLists final {
+```
+
+CMakeLists 解析器（只提取顶层命令）。
+
+#### `CmakeLists::CmakeLists`（方法）
+
+```cpp
+CmakeLists()
+```
+
+静态类，禁止实例化。
+
+#### `CmakeLists::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<CmakeCommand>& commands)
+```
+
+解析命令列表。
+
+- 参数 `text`：文件文本。
+- 参数 `commands`：输出命令（先清空）。
+- 返回：命令个数。
+#### `CmakeLists::Find`（方法）
+
+```cpp
+static const CmakeCommand* Find(const Collections::List<CmakeCommand>& commands, StringView name)
+```
+
+按名称查找第一条命令。
+
+- 参数 `commands`：命令列表。
+- 参数 `name`：命令名（小写）。
+- 返回：命中返回指针，否则 nullptr。
 ## ASL/Formats/CoffObject.h
 
 #### `CoffSection`（类型）
@@ -4462,6 +8922,556 @@ static String Write(const CoffDocument& document)
 
 写出 COFF 字节序列；非法文档返回空串。
 
+## ASL/Formats/ColladaXml.h
+
+#### `ColladaDocument`（类型）
+
+```cpp
+struct ColladaDocument {
+```
+
+COLLADA 文档摘要。
+
+#### `ColladaDocument::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本（version 属性）。
+
+#### `ColladaDocument::UpAxis`（字段）
+
+```cpp
+String UpAxis
+```
+
+上方向轴（up_axis）。
+
+#### `ColladaDocument::GeometryCount`（字段）
+
+```cpp
+SizeType GeometryCount
+```
+
+几何体个数。
+
+#### `ColladaDocument::MaterialCount`（字段）
+
+```cpp
+SizeType MaterialCount
+```
+
+材质个数。
+
+#### `ColladaDocument::VisualSceneCount`（字段）
+
+```cpp
+SizeType VisualSceneCount
+```
+
+可视化场景个数。
+
+#### `ColladaDocument::NodeCount`（字段）
+
+```cpp
+SizeType NodeCount
+```
+
+节点个数。
+
+#### `ColladaXml`（类型）
+
+```cpp
+class ColladaXml final {
+```
+
+COLLADA 解析器。
+
+- 说明：COLLADA 的库元素（library_geometries、library_materials …）可以出现在 任意层级，因此用一次深度优先遍历按本地名计数，而不是写死路径。 命名空间前缀被忽略，只比较本地名，兼容不同导出器。
+#### `ColladaXml::ColladaXml`（方法）
+
+```cpp
+ColladaXml()
+```
+
+静态类，禁止实例化。
+
+#### `ColladaXml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ColladaDocument& document, String* error = nullptr)
+```
+
+解析 COLLADA 文档。
+
+- 参数 `text`：XML 文本。
+- 参数 `document`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `ColladaXml::ContentCount`（方法）
+
+```cpp
+static SizeType ContentCount(const ColladaDocument& document) noexcept
+```
+
+几何体与材质总数。
+
+- 参数 `document`：摘要。
+- 返回：几何体数加材质数。
+## ASL/Formats/ComicInfoXml.h
+
+#### `ComicInfoXmlInfo`（类型）
+
+```cpp
+struct ComicInfoXmlInfo {
+```
+
+ComicInfo.xml 摘要字段。
+
+#### `ComicInfoXmlInfo::Series`（字段）
+
+```cpp
+String Series
+```
+
+系列名（<Series>）。
+
+#### `ComicInfoXmlInfo::Number`（字段）
+
+```cpp
+String Number
+```
+
+期号（<Number>）。
+
+#### `ComicInfoXmlInfo::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（<Title>）。
+
+#### `ComicInfoXmlInfo::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+简介（<Summary>）。
+
+#### `ComicInfoXmlInfo::PageCount`（字段）
+
+```cpp
+Int32 PageCount
+```
+
+页数（<PageCount>）；缺失或非数字为 0。
+
+#### `ComicInfoXml`（类型）
+
+```cpp
+class ComicInfoXml final {
+```
+
+ComicInfo.xml 解析器。
+
+- 说明：只取根元素下的简单文本子元素，不支持命名空间、嵌套同名元素或 CDATA。 元素内容会先做首尾空白裁剪。
+#### `ComicInfoXml::ComicInfoXml`（方法）
+
+```cpp
+ComicInfoXml()
+```
+
+静态类，禁止实例化。
+
+#### `ComicInfoXml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView xml, ComicInfoXmlInfo& info)
+```
+
+解析 ComicInfo.xml 文本。
+
+- 参数 `xml`：XML 文本。
+- 参数 `info`：输出摘要。
+- 返回：至少命中一个已知元素时返回 true。
+#### `ComicInfoXml::HasRoot`（方法）
+
+```cpp
+static bool HasRoot(StringView xml) noexcept
+```
+
+判断文本是否是 ComicInfo 文档。
+
+- 参数 `xml`：XML 文本。
+- 返回：首个非空白字符起以 <ComicInfo 开头返回 true。
+## ASL/Formats/ComposerLock.h
+
+#### `ComposerLockFields`（类型）
+
+```cpp
+struct ComposerLockFields {
+```
+
+composer.lock 摘要。
+
+#### `ComposerLockFields::PackageCount`（字段）
+
+```cpp
+SizeType PackageCount
+```
+
+packages 数组里的条目数（按 name 字段计）。
+
+#### `ComposerLockFields::DevPackageCount`（字段）
+
+```cpp
+SizeType DevPackageCount
+```
+
+packages-dev 数组里的条目数。
+
+#### `ComposerLockFields::ContentHash`（字段）
+
+```cpp
+String ContentHash
+```
+
+content-hash 的值。
+
+#### `ComposerLock`（类型）
+
+```cpp
+class ComposerLock final {
+```
+
+composer.lock 扫描器：以 packages-dev 键为界分别统计两侧的 name 字段。
+
+#### `ComposerLock::ComposerLock`（方法）
+
+```cpp
+ComposerLock()
+```
+
+静态类，禁止实例化。
+
+#### `ComposerLock::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ComposerLockFields& fields)
+```
+
+扫描 composer.lock 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：packages 至少有一条且 content-hash 存在时返回 true。
+#### `ComposerLock::HasDevPackages`（方法）
+
+```cpp
+static bool HasDevPackages(const ComposerLockFields& fields) noexcept
+```
+
+判断是否有开发依赖。
+
+- 参数 `fields`：字段。
+- 返回：packages-dev 非空时返回 true。
+#### `ComposerLock::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `text`：被扫描文本。
+- 参数 `pattern`：目标子串。
+- 返回：不重叠的出现次数。
+## ASL/Formats/ConventionalCommit.h
+
+#### `ConventionalCommit`（类型）
+
+```cpp
+struct ConventionalCommit {
+```
+
+约定式提交摘要。
+
+#### `ConventionalCommit::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（feat / fix 等）。
+
+#### `ConventionalCommit::Scope`（字段）
+
+```cpp
+String Scope
+```
+
+可选范围（括号内）。
+
+#### `ConventionalCommit::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述文本。
+
+#### `ConventionalCommit::Breaking`（字段）
+
+```cpp
+bool Breaking = false
+```
+
+是否为破坏性变更（'!' 或 BREAKING CHANGE）。
+
+#### `ConventionalCommit::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否解析成功。
+
+#### `ConventionalCommit::Parse`（方法）
+
+```cpp
+static ConventionalCommit Parse(StringView line)
+```
+
+解析提交标题行。
+
+- 参数 `line`：标题行（可含正文，仅解析首行）。
+- 返回：解析结果。
+#### `ConventionalCommit::HasBreakingNote`（方法）
+
+```cpp
+static bool HasBreakingNote(StringView body) noexcept
+```
+
+全文是否含 BREAKING CHANGE 标记。
+
+- 参数 `body`：提交正文。
+- 返回：含标记返回 true。
+## ASL/Formats/CpeMatch.h
+
+#### `CpeMatchInfo`（类型）
+
+```cpp
+struct CpeMatchInfo {
+```
+
+CPE 2.3 名称字段。
+
+#### `CpeMatchInfo::Part`（字段）
+
+```cpp
+String Part
+```
+
+部件，a 应用、o 系统、h 硬件。
+
+#### `CpeMatchInfo::Vendor`（字段）
+
+```cpp
+String Vendor
+```
+
+供应商。
+
+#### `CpeMatchInfo::Product`（字段）
+
+```cpp
+String Product
+```
+
+产品名。
+
+#### `CpeMatchInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本。
+
+#### `CpeMatchInfo::PartCount`（字段）
+
+```cpp
+SizeType PartCount
+```
+
+冒号分隔的组件总数。
+
+#### `CpeMatch`（类型）
+
+```cpp
+class CpeMatch final {
+```
+
+CPE 2.3 名称匹配器。
+
+- 说明：名称按冒号切成若干组件，组件内 * 匹配任意串、? 匹配单字符， 反斜杠把后一个字符转义成字面量。两个名称必须组件数相同才比较。
+#### `CpeMatch::CpeMatch`（方法）
+
+```cpp
+CpeMatch()
+```
+
+静态类，禁止实例化。
+
+#### `CpeMatch::Parse`（方法）
+
+```cpp
+static bool Parse(StringView name, CpeMatchInfo& info)
+```
+
+解析名称的各组件。
+
+- 参数 `name`：CPE 名称。
+- 参数 `info`：输出字段。
+- 返回：组件数足够且首组件为 cpe 时返回 true。
+#### `CpeMatch::Matches`（方法）
+
+```cpp
+static bool Matches(StringView pattern, StringView candidate)
+```
+
+判断候选名称是否命中模式。
+
+- 参数 `pattern`：含通配符的模式。
+- 参数 `candidate`：候选名称。
+- 返回：组件数相同且逐组件匹配时返回 true。
+#### `CpeMatch::Validate`（方法）
+
+```cpp
+static bool Validate(StringView name)
+```
+
+校验 CPE 2.3 名称格式。
+
+- 参数 `name`：CPE 名称。
+- 返回：带 cpe:2.3: 前缀、组件不少于 7 个且无空组件时返回 true。
+## ASL/Formats/CpeName.h
+
+#### `CpeNameInfo`（类型）
+
+```cpp
+struct CpeNameInfo {
+```
+
+CPE 字段。
+
+#### `CpeNameInfo::Part`（字段）
+
+```cpp
+String Part
+```
+
+部件（a 应用、o 操作系统、h 硬件）。
+
+#### `CpeNameInfo::Vendor`（字段）
+
+```cpp
+String Vendor
+```
+
+厂商（已反转义）。
+
+#### `CpeNameInfo::Product`（字段）
+
+```cpp
+String Product
+```
+
+产品（已反转义）。
+
+#### `CpeNameInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本（已反转义）。
+
+#### `CpeNameInfo::ComponentCount`（字段）
+
+```cpp
+SizeType ComponentCount
+```
+
+实际切出的段数（合法值为 13）。
+
+#### `CpeNameInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `CpeName`（类型）
+
+```cpp
+class CpeName final {
+```
+
+CPE 2.3 解析器。
+
+- 说明：格式为 cpe:2.3:part:vendor:product:version:update:edition:language: sw_edition:target_sw:target_hw:other，共 13 段。 段内的 "\:" 是转义冒号，切分时必须跳过；"*" 与 "-" 分别表示任意与不适用。
+#### `CpeName::CpeName`（方法）
+
+```cpp
+CpeName()
+```
+
+静态类，禁止实例化。
+
+#### `CpeName::TotalComponents`（字段）
+
+```cpp
+static constexpr SizeType TotalComponents = 13
+```
+
+合法段数。
+
+#### `CpeName::Parse`（方法）
+
+```cpp
+static bool Parse(StringView name, CpeNameInfo& info)
+```
+
+解析 CPE 2.3 名称。
+
+- 参数 `name`：CPE 文本。
+- 参数 `info`：输出字段。
+- 返回：13 段且前两段为 cpe、2.3 时返回 true。
+#### `CpeName::Unescape`（方法）
+
+```cpp
+static String Unescape(StringView field)
+```
+
+去掉反斜杠转义。
+
+- 参数 `field`：段文本。
+- 返回：反转义后的文本。
+#### `CpeName::IsValidPart`（方法）
+
+```cpp
+static bool IsValidPart(char part) noexcept
+```
+
+判断部件字符是否合法。
+
+- 参数 `part`：部件字符。
+- 返回：a、o、h 或通配 * 之一返回 true。
 ## ASL/Formats/Cpio.h
 
 #### `CpioEntry`（类型）
@@ -4569,6 +9579,295 @@ static bool Write(const CpioArchive& archive, Collections::List<Byte>& output, S
 - 参数 `output`：输出字节（成功时写入）。
 - 参数 `error`：失败原因（可选）。
 - 返回：写出成功返回 true。
+## ASL/Formats/CpioArchive.h
+
+#### `CpioEntryHeader`（类型）
+
+```cpp
+struct CpioEntryHeader {
+```
+
+cpio 条目头摘要。
+
+#### `CpioEntryHeader::Magic`（字段）
+
+```cpp
+String Magic
+```
+
+魔数文本（070701 为 newc，070702 为带校验和）。
+
+#### `CpioEntryHeader::Mode`（字段）
+
+```cpp
+UInt32 Mode
+```
+
+权限与文件类型（st_mode）。
+
+#### `CpioEntryHeader::FileSize`（字段）
+
+```cpp
+UInt32 FileSize
+```
+
+文件大小。
+
+#### `CpioEntryHeader::ModifiedTime`（字段）
+
+```cpp
+UInt32 ModifiedTime
+```
+
+修改时间（Unix 秒）。
+
+#### `CpioEntryHeader::Name`（字段）
+
+```cpp
+String Name
+```
+
+条目名（含结尾 NUL 之前的文本）。
+
+#### `CpioHeaderParser`（类型）
+
+```cpp
+class CpioHeaderParser final {
+```
+
+cpio 归档解析器。
+
+- 说明：newc 格式的 13 个字段全部是 8 位十六进制 ASCII，紧随 110 字节头的是 名字（namesize 含结尾 NUL），再补齐到 4 字节边界后才是正文。 这里给出"解析头并算出下一条目偏移"的入口，调用方据此顺序遍历。
+#### `CpioHeaderParser::CpioHeaderParser`（方法）
+
+```cpp
+CpioHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `CpioHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, CpioEntryHeader& entry, SizeType& nextOffset)
+```
+
+解析一个条目头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `entry`：输出条目。
+- 参数 `nextOffset`：输出下一条目的起始偏移。
+- 返回：成功返回 true。
+#### `CpioHeaderParser::IsTrailer`（方法）
+
+```cpp
+static bool IsTrailer(const CpioEntryHeader& entry)
+```
+
+判断是否为归档结束标记。
+
+- 参数 `entry`：条目。
+- 返回：名字为 TRAILER!!! 返回 true。
+## ASL/Formats/CramfsSuperblock.h
+
+#### `CramfsSuperblock`（类型）
+
+```cpp
+class CramfsSuperblock final {
+```
+
+CramFS 超级块解析工具。
+
+#### `CramfsSuperblock::CramfsSuperblock`（方法）
+
+```cpp
+CramfsSuperblock()
+```
+
+静态类，禁止实例化。
+
+#### `CramfsSuperblock::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+CramFS 超级块信息。
+
+#### `CramfsSuperblock::Info::Magic`（字段）
+
+```cpp
+UInt32 Magic
+```
+
+魔数。
+
+#### `CramfsSuperblock::Info::ImageSize`（字段）
+
+```cpp
+UInt32 ImageSize
+```
+
+镜像字节数。
+
+#### `CramfsSuperblock::Info::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+标志位。
+
+#### `CramfsSuperblock::Info::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+是否含标准签名文本。
+
+#### `CramfsSuperblock::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `CramfsSuperblock::Magic`（方法）
+
+```cpp
+static UInt32 Magic() noexcept
+```
+
+返回魔数常量。
+
+- 返回：魔数 0x28CD3D45。
+#### `CramfsSuperblock::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 CramFS 超级块。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `CramfsSuperblock::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析超级块。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：解析成功返回 true。
+#### `CramfsSuperblock::HasSignature`（方法）
+
+```cpp
+static bool HasSignature(const UInt8* data, SizeType length) noexcept
+```
+
+判断偏移 16 处是否为标准签名字符串。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：签名一致返回 true。
+## ASL/Formats/CronNextRun.h
+
+#### `CronExpression`（类型）
+
+```cpp
+struct CronExpression {
+```
+
+简单 cron 表达式（分 时 日 月 周）。
+
+#### `CronExpression::Minute`（字段）
+
+```cpp
+String Minute
+```
+
+分钟字段原文。
+
+#### `CronExpression::Hour`（字段）
+
+```cpp
+String Hour
+```
+
+小时字段原文。
+
+#### `CronExpression::DayOfMonth`（字段）
+
+```cpp
+String DayOfMonth
+```
+
+日字段原文。
+
+#### `CronExpression::Month`（字段）
+
+```cpp
+String Month
+```
+
+月字段原文。
+
+#### `CronExpression::DayOfWeek`（字段）
+
+```cpp
+String DayOfWeek
+```
+
+周字段原文。
+
+#### `CronExpression::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否解析成功。
+
+#### `CronExpression::Parse`（方法）
+
+```cpp
+static CronExpression Parse(StringView text)
+```
+
+解析 5 段 cron 表达式。
+
+- 参数 `text`：表达式文本。
+- 返回：解析结果。
+#### `CronExpression::MatchesField`（方法）
+
+```cpp
+static bool MatchesField(StringView field, Int32 value) noexcept
+```
+
+判断某字段是否匹配给定值。
+
+- 参数 `field`：字段文本（支持 *、a、a-b、*/n、a,b）。
+- 参数 `value`：待匹配值。
+- 返回：匹配返回 true。
+#### `CronExpression::MatchesTime`（方法）
+
+```cpp
+bool MatchesTime(Int32 minute, Int32 hour) const noexcept
+```
+
+判断分钟/小时是否匹配。
+
+- 参数 `minute`：分钟。
+- 参数 `hour`：小时。
+- 返回：匹配返回 true。
 ## ASL/Formats/Crontab.h
 
 #### `CrontabEntry`（类型）
@@ -4689,6 +9988,175 @@ static String Write(const CrontabDocument& document)
 
 - 参数 `document`：crontab 文件。
 - 返回：crontab 文本；条目非法时返回空串。
+## ASL/Formats/CslJson.h
+
+#### `CslJsonInfo`（类型）
+
+```cpp
+struct CslJsonInfo {
+```
+
+CSL-JSON 摘要字段（取自数组首元素）。
+
+#### `CslJsonInfo::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（title）。
+
+#### `CslJsonInfo::Doi`（字段）
+
+```cpp
+String Doi
+```
+
+DOI。
+
+#### `CslJsonInfo::ContainerTitle`（字段）
+
+```cpp
+String ContainerTitle
+```
+
+容器标题（container-title，通常是期刊名）。
+
+#### `CslJsonInfo::FirstAuthor`（字段）
+
+```cpp
+String FirstAuthor
+```
+
+第一作者姓氏（author[0].family）。
+
+#### `CslJsonInfo::Year`（字段）
+
+```cpp
+Int32 Year
+```
+
+issued.date-parts 的首个年份；缺失为 0。
+
+#### `CslJson`（类型）
+
+```cpp
+class CslJson final {
+```
+
+CSL-JSON 解析器。
+
+- 说明：CSL-JSON 的根必须是文献数组，本解析器只处理第一个元素。 年份藏在 issued → date-parts → [[2024,5,1]] 三层嵌套里。
+#### `CslJson::CslJson`（方法）
+
+```cpp
+CslJson()
+```
+
+静态类，禁止实例化。
+
+#### `CslJson::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, CslJsonInfo& info)
+```
+
+解析 CSL-JSON 文本。
+
+- 参数 `text`：JSON 文本。
+- 参数 `info`：输出摘要。
+- 返回：根为对象数组且有首元素时返回 true。
+#### `CslJson::IsUsable`（方法）
+
+```cpp
+static bool IsUsable(const CslJsonInfo& info) noexcept
+```
+
+判断解析结果是否至少含标题或 DOI。
+
+- 参数 `info`：摘要。
+- 返回：两者之一非空返回 true。
+## ASL/Formats/CssStylesheetMini.h
+
+#### `CssRule`（类型）
+
+```cpp
+struct CssRule {
+```
+
+一条 CSS 规则。
+
+#### `CssRule::Selector`（字段）
+
+```cpp
+String Selector
+```
+
+选择器文本（已去空白）。
+
+#### `CssRule::DeclarationCount`（字段）
+
+```cpp
+SizeType DeclarationCount
+```
+
+声明条数（以分号计）。
+
+#### `CssStylesheet`（类型）
+
+```cpp
+struct CssStylesheet {
+```
+
+样式表摘要。
+
+#### `CssStylesheet::Rules`（字段）
+
+```cpp
+Collections::List<CssRule> Rules
+```
+
+规则列表。
+
+#### `CssStylesheetMini`（类型）
+
+```cpp
+class CssStylesheetMini final {
+```
+
+极简 CSS 规则扫描器。
+
+- 说明：只识别"选择器 { 声明 }"这一层结构，跳过注释与 @ 规则的内容， 足以统计规则条数、声明条数并按选择器查找，不构建完整的 CSS 语法树。
+#### `CssStylesheetMini::CssStylesheetMini`（方法）
+
+```cpp
+CssStylesheetMini()
+```
+
+静态类，禁止实例化。
+
+#### `CssStylesheetMini::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, CssStylesheet& sheet)
+```
+
+扫描样式表。
+
+- 参数 `text`：CSS 文本。
+- 参数 `sheet`：输出摘要。
+- 返回：解析出的规则条数。
+#### `CssStylesheetMini::FindRule`（方法）
+
+```cpp
+static const CssRule* FindRule(const CssStylesheet& sheet, StringView selector)
+```
+
+按选择器查找规则。
+
+- 参数 `sheet`：样式表摘要。
+- 参数 `selector`：选择器文本。
+- 返回：命中返回指针，否则 nullptr。
 ## ASL/Formats/Csv.h
 
 #### `CsvOptions`（类型）
@@ -4905,6 +10373,111 @@ String WriteAll(const Collections::List<Collections::List<String>>& rows) const
 
 - 参数 `rows`：行序列。
 - 返回：生成的 CSV 文本。
+## ASL/Formats/CsvColumnType.h
+
+#### `CsvColumnKind`（类型）
+
+```cpp
+enum class CsvColumnKind : UInt8 {
+```
+
+列类型。
+
+#### `Empty`（枚举值）
+
+```cpp
+Empty = 0
+```
+
+未知/空。
+
+#### `Integer`（枚举值）
+
+```cpp
+Integer
+```
+
+整数。
+
+#### `Decimal`（枚举值）
+
+```cpp
+Decimal
+```
+
+小数。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean
+```
+
+布尔。
+
+#### `Date`（枚举值）
+
+```cpp
+Date
+```
+
+日期（YYYY-MM-DD）。
+
+#### `Text`（枚举值）
+
+```cpp
+Text
+```
+
+文本。
+
+#### `CsvColumnType`（类型）
+
+```cpp
+class CsvColumnType final {
+```
+
+单列类型推断。
+
+#### `CsvColumnType::CsvColumnType`（方法）
+
+```cpp
+CsvColumnType()
+```
+
+静态类，禁止实例化。
+
+#### `CsvColumnType::Classify`（方法）
+
+```cpp
+static CsvColumnKind Classify(StringView value)
+```
+
+判断单个单元格的值类型。
+
+- 参数 `value`：单元格文本。
+- 返回：类型。
+#### `CsvColumnType::Merge`（方法）
+
+```cpp
+static CsvColumnKind Merge(CsvColumnKind current, StringView value)
+```
+
+合并两列类型（推断整列）。
+
+- 参数 `current`：当前列类型。
+- 参数 `value`：新单元格。
+- 返回：合并后的类型。
+#### `CsvColumnType::Name`（方法）
+
+```cpp
+static const char* Name(CsvColumnKind kind) noexcept
+```
+
+类型名称。
+
+- 参数 `kind`：类型。
+- 返回：静态名称。
 ## ASL/Formats/CsvDelimiterDetect.h
 
 #### `CsvDelimiterDetect`（类型）
@@ -5184,6 +10757,381 @@ String ToString() const
 生成 CUE 文本。
 
 - 返回：文本。
+## ASL/Formats/CusipCode.h
+
+#### `CusipCodeInfo`（类型）
+
+```cpp
+struct CusipCodeInfo {
+```
+
+CUSIP 代码拆解结果。
+
+#### `CusipCodeInfo::Code`（字段）
+
+```cpp
+String Code
+```
+
+完整 9 位代码。
+
+#### `CusipCodeInfo::Issuer`（字段）
+
+```cpp
+String Issuer
+```
+
+发行方代码（前 6 位）。
+
+#### `CusipCodeInfo::Issue`（字段）
+
+```cpp
+String Issue
+```
+
+证券代码（第 7 至第 8 位）。
+
+#### `CusipCodeInfo::CheckDigit`（字段）
+
+```cpp
+char CheckDigit = '0'
+```
+
+校验位字符。
+
+#### `CusipCode`（类型）
+
+```cpp
+class CusipCode final {
+```
+
+CUSIP 代码解析器。
+
+- 说明：CUSIP 固定 9 位：6 位发行方 + 2 位证券编号 + 1 位校验位。前 8 位 逐位取 1、2 交替权重相乘，字母按 A=10 … Z=35 取值，特殊符号 * = 36、@ = 37、# = 38；乘积的十位与个位分别累加，再用 (10 - 和 mod 10) mod 10 得到校验位。
+#### `CusipCode::CusipCode`（方法）
+
+```cpp
+CusipCode()
+```
+
+静态类，禁止实例化。
+
+#### `CusipCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, CusipCodeInfo& info)
+```
+
+解析 CUSIP 代码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出拆解结果。
+- 返回：代码通过校验时返回 true。
+#### `CusipCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验代码长度、字符集与校验位。
+
+- 参数 `code`：待校验文本。
+- 返回：完全合法返回 true。
+#### `CusipCode::CheckDigit`（方法）
+
+```cpp
+static char CheckDigit(StringView body) noexcept
+```
+
+计算 8 位本体对应的校验位。
+
+- 参数 `body`：前 8 位文本。
+- 返回：校验位字符；本体非法时返回 '0'。
+## ASL/Formats/CycloneDxJson.h
+
+#### `CycloneDxJsonInfo`（类型）
+
+```cpp
+struct CycloneDxJsonInfo {
+```
+
+CycloneDX SBOM 字段。
+
+#### `CycloneDxJsonInfo::BomFormat`（字段）
+
+```cpp
+String BomFormat
+```
+
+bomFormat，应为 CycloneDX。
+
+#### `CycloneDxJsonInfo::SpecVersion`（字段）
+
+```cpp
+String SpecVersion
+```
+
+specVersion，如 1.5。
+
+#### `CycloneDxJsonInfo::SerialNumber`（字段）
+
+```cpp
+String SerialNumber
+```
+
+serialNumber（urn:uuid:...）。
+
+#### `CycloneDxJsonInfo::ComponentCount`（字段）
+
+```cpp
+SizeType ComponentCount
+```
+
+components 数组长度。
+
+#### `CycloneDxJsonInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `CycloneDxJson`（类型）
+
+```cpp
+class CycloneDxJson final {
+```
+
+CycloneDX SBOM 解析器。
+
+- 说明：只读取根对象的 bomFormat、specVersion、serialNumber 与 components 长度， 不展开依赖图与漏洞信息。bomFormat 缺失或不是 CycloneDX 时判为非法。
+#### `CycloneDxJson::CycloneDxJson`（方法）
+
+```cpp
+CycloneDxJson()
+```
+
+静态类，禁止实例化。
+
+#### `CycloneDxJson::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, CycloneDxJsonInfo& info)
+```
+
+解析 SBOM JSON。
+
+- 参数 `text`：JSON 文本。
+- 参数 `info`：输出字段。
+- 返回：根为 CycloneDX 对象返回 true。
+#### `CycloneDxJson::IsSupportedVersion`（方法）
+
+```cpp
+static bool IsSupportedVersion(StringView version)
+```
+
+判断 specVersion 是否是已知规格版本。
+
+- 参数 `version`：版本文本。
+- 返回：1.2 至 1.6 之一返回 true。
+## ASL/Formats/DashManifest.h
+
+#### `DashRepresentation`（类型）
+
+```cpp
+struct DashRepresentation {
+```
+
+DASH 表示（Representation）摘要。
+
+#### `DashRepresentation::Id`（字段）
+
+```cpp
+String Id
+```
+
+表示 ID。
+
+#### `DashRepresentation::Bandwidth`（字段）
+
+```cpp
+UInt64 Bandwidth
+```
+
+带宽（bit/s）。
+
+#### `DashRepresentation::Codecs`（字段）
+
+```cpp
+String Codecs
+```
+
+编码（如 avc1.4d401f）。
+
+#### `DashRepresentation::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+宽度。
+
+#### `DashRepresentation::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+高度。
+
+#### `DashManifest`（类型）
+
+```cpp
+struct DashManifest {
+```
+
+MPD 摘要。
+
+#### `DashManifest::Type`（字段）
+
+```cpp
+String Type
+```
+
+type（static / dynamic）。
+
+#### `DashManifest::Duration`（字段）
+
+```cpp
+String Duration
+```
+
+mediaPresentationDuration。
+
+#### `DashManifest::MinBufferTime`（字段）
+
+```cpp
+String MinBufferTime
+```
+
+minBufferTime。
+
+#### `DashManifest::PeriodCount`（字段）
+
+```cpp
+SizeType PeriodCount
+```
+
+时段（Period）数量。
+
+#### `DashManifest::Representations`（字段）
+
+```cpp
+Collections::List<DashRepresentation> Representations
+```
+
+表示列表。
+
+#### `DashManifestParser`（类型）
+
+```cpp
+class DashManifestParser final {
+```
+
+DASH MPD 解析器。
+
+#### `DashManifestParser::DashManifestParser`（方法）
+
+```cpp
+DashManifestParser()
+```
+
+静态类，禁止实例化。
+
+#### `DashManifestParser::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, DashManifest& manifest, String* error = nullptr)
+```
+
+解析 MPD。
+
+- 参数 `text`：XML 文本。
+- 参数 `manifest`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `DashManifestParser::BestRepresentation`（方法）
+
+```cpp
+static const DashRepresentation* BestRepresentation( const DashManifest& manifest) noexcept
+```
+
+最高带宽表示。
+
+- 参数 `manifest`：清单。
+- 返回：最高带宽的表示指针；空清单返回 nullptr。
+## ASL/Formats/DataUri.h
+
+#### `DataUri`（类型）
+
+```cpp
+struct DataUri {
+```
+
+data URI 摘要。
+
+#### `DataUri::MediaType`（字段）
+
+```cpp
+String MediaType
+```
+
+媒体类型（缺省为 text/plain）。
+
+#### `DataUri::Charset`（字段）
+
+```cpp
+String Charset
+```
+
+charset 参数（可选）。
+
+#### `DataUri::IsBase64`（字段）
+
+```cpp
+bool IsBase64 = false
+```
+
+是否 base64 编码负载。
+
+#### `DataUri::Payload`（字段）
+
+```cpp
+StringView Payload
+```
+
+负载视图（编码后的原文）。
+
+#### `DataUri::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, DataUri& uri)
+```
+
+解析 data URI。
+
+- 参数 `text`：URI 文本。
+- 返回：解析成功返回 true。
+#### `DataUri::DecodedSize`（方法）
+
+```cpp
+SizeType DecodedSize() const noexcept
+```
+
+负载字节数（base64 时按解码后估算）。
+
+- 返回：字节数。
 ## ASL/Formats/Dds.h
 
 #### `DdsImage`（类型）
@@ -5297,6 +11245,113 @@ static bool Encode(const DdsImage& image, std::vector<UInt8>& output)
 - 参数 `image`：RGBA 图像。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：尺寸与像素数组长度合法时返回 true。
+## ASL/Formats/DdsHeader.h
+
+#### `DdsFields`（类型）
+
+```cpp
+struct DdsFields {
+```
+
+DDS 头部字段。
+
+#### `DdsFields::HeaderSize`（字段）
+
+```cpp
+UInt32 HeaderSize
+```
+
+头部长度，固定 124。
+
+#### `DdsFields::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+能力标志位（DDSD_* 掩码组合）。
+
+#### `DdsFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（像素）。
+
+#### `DdsFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（像素）。
+
+#### `DdsFields::MipMapCount`（字段）
+
+```cpp
+UInt32 MipMapCount
+```
+
+mipmap 层数；0 表示未声明。
+
+#### `DdsFields::FourCC`（字段）
+
+```cpp
+String FourCC
+```
+
+像素格式 FourCC，如 DXT5；未压缩格式为空。
+
+#### `DdsHeader`（类型）
+
+```cpp
+class DdsHeader final {
+```
+
+DDS 头部解析器：字段全部小端，FourCC 位于偏移 84。
+
+#### `DdsHeader::DdsHeader`（方法）
+
+```cpp
+DdsHeader()
+```
+
+静态类，禁止实例化。
+
+#### `DdsHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, DdsFields& fields)
+```
+
+解析 DDS 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：魔数与头部长度都合法时返回 true。
+#### `DdsHeader::HasMagic`（方法）
+
+```cpp
+static bool HasMagic(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 "DDS " 开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前 4 字节匹配时返回 true。
+#### `DdsHeader::HasMipMaps`（方法）
+
+```cpp
+static bool HasMipMaps(const DdsFields& fields) noexcept
+```
+
+判断是否声明了 mipmap 链。
+
+- 参数 `fields`：字段。
+- 返回：MipMapCount 大于 1 时返回 true。
 ## ASL/Formats/DesktopEntry.h
 
 #### `DesktopEntryField`（类型）
@@ -5919,6 +11974,417 @@ static String Write(const DiameterDocument& message)
 
 写出 Diameter 消息；非法消息返回空串。
 
+## ASL/Formats/DicomHeader.h
+
+#### `DicomHeader`（类型）
+
+```cpp
+struct DicomHeader {
+```
+
+DICOM 文件头摘要。
+
+#### `DicomHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+第 128 字节处是否命中 DICM 标识。
+
+#### `DicomHeader::FirstElementOffset`（字段）
+
+```cpp
+SizeType FirstElementOffset
+```
+
+首个数据元素相对文件起点的偏移。
+
+#### `DicomDataElement`（类型）
+
+```cpp
+struct DicomDataElement {
+```
+
+DICOM 数据元素头。
+
+#### `DicomDataElement::Group`（字段）
+
+```cpp
+UInt16 Group
+```
+
+组号。
+
+#### `DicomDataElement::Element`（字段）
+
+```cpp
+UInt16 Element
+```
+
+元素号。
+
+#### `DicomDataElement::ValueRepresentation`（字段）
+
+```cpp
+String ValueRepresentation
+```
+
+值表示（如 PN、UI、OB）。
+
+#### `DicomDataElement::Length`（字段）
+
+```cpp
+UInt32 Length
+```
+
+值长度（0xFFFFFFFF 表示未定长序列）。
+
+#### `DicomDataElement::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+值起始偏移。
+
+#### `DicomDataElement::NextOffset`（字段）
+
+```cpp
+SizeType NextOffset
+```
+
+下一个元素偏移。
+
+#### `DicomHeaderParser`（类型）
+
+```cpp
+class DicomHeaderParser final {
+```
+
+DICOM 解析器。
+
+- 说明：文件前 128 字节是导言，第 128..131 字节必须是 "DICM"。之后每个元素是 组号、元素号、值表示、长度（均小端）。显式 VR 下 OB/OW/SQ/UN 会多出 2 字节保留位与 4 字节长度，其余 VR 的长度只有 2 字节，必须分开处理。
+#### `DicomHeaderParser::DicomHeaderParser`（方法）
+
+```cpp
+DicomHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `DicomHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, DicomHeader& header)
+```
+
+检查并解析文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：命中 DICM 返回 true。
+#### `DicomHeaderParser::ParseElement`（方法）
+
+```cpp
+static bool ParseElement(const Byte* data, SizeType length, SizeType offset, bool explicitVr, DicomDataElement& element)
+```
+
+解析一个数据元素头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：元素起点。
+- 参数 `explicitVr`：是否显式 VR。
+- 参数 `element`：输出元素。
+- 返回：成功返回 true。
+## ASL/Formats/DicomTag.h
+
+#### `DicomElement`（类型）
+
+```cpp
+struct DicomElement {
+```
+
+DICOM 数据元素。
+
+#### `DicomElement::Group`（字段）
+
+```cpp
+UInt16 Group
+```
+
+组号。
+
+#### `DicomElement::Element`（字段）
+
+```cpp
+UInt16 Element
+```
+
+元素号。
+
+#### `DicomElement::Vr`（字段）
+
+```cpp
+char Vr[2] = {' ', ' '}
+```
+
+VR（显式 VR 时的两个字符；隐式 VR 为空）。
+
+#### `DicomElement::Length`（字段）
+
+```cpp
+UInt32 Length
+```
+
+值长度。
+
+#### `DicomElement::ValueOffset`（字段）
+
+```cpp
+SizeType ValueOffset
+```
+
+值在输入中的偏移。
+
+#### `DicomElement::TotalSize`（字段）
+
+```cpp
+SizeType TotalSize
+```
+
+元素总长度（含头部）。
+
+#### `DicomTag`（类型）
+
+```cpp
+class DicomTag final {
+```
+
+DICOM 数据元素解析器。
+
+#### `DicomTag::DicomTag`（方法）
+
+```cpp
+DicomTag()
+```
+
+静态类，禁止实例化。
+
+#### `DicomTag::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SizeType offset, DicomElement& element, bool explicitVr = true, bool littleEndian = true) noexcept
+```
+
+解析一个数据元素头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：起始偏移。
+- 参数 `element`：输出元素。
+- 参数 `explicitVr`：是否显式 VR（DICOM 3.0 默认）。
+- 参数 `littleEndian`：是否小端。
+- 返回：头部完整返回 true。
+#### `DicomTag::IsGroupLength`（方法）
+
+```cpp
+static bool IsGroupLength(const DicomElement& element) noexcept
+```
+
+是否为组长度元素（组号偶数、元素号 0x0000）。
+
+- 参数 `element`：元素。
+- 返回：是组长度返回 true。
+#### `DicomTag::IsPrivate`（方法）
+
+```cpp
+static bool IsPrivate(const DicomElement& element) noexcept
+```
+
+是否为私有元素（组号为奇数）。
+
+- 参数 `element`：元素。
+- 返回：私有返回 true。
+#### `DicomTag::CountElements`（方法）
+
+```cpp
+static SizeType CountElements(const Byte* data, SizeType count, bool explicitVr = true, bool littleEndian = true) noexcept
+```
+
+统计缓冲中可连续解析的元素个数。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `explicitVr`：是否显式 VR。
+- 参数 `littleEndian`：是否小端。
+- 返回：元素个数。
+## ASL/Formats/DjvuHeader.h
+
+#### `DjvuFields`（类型）
+
+```cpp
+struct DjvuFields {
+```
+
+DjVu 头部字段。
+
+#### `DjvuFields::FormLength`（字段）
+
+```cpp
+UInt32 FormLength
+```
+
+form 声明的主体长度（字节，大端）。
+
+#### `DjvuFields::FormType`（字段）
+
+```cpp
+String FormType
+```
+
+形式类型：DJVU、DJVM、DJVI 或 PM44。
+
+#### `DjvuFields::IsMultiPage`（字段）
+
+```cpp
+bool IsMultiPage = false
+```
+
+是否为多页文档（DJVM）。
+
+#### `DjvuHeader`（类型）
+
+```cpp
+class DjvuHeader final {
+```
+
+DjVu 头部解析器。
+
+- 说明：文件以 IFF 风格的 "AT&TFORM" 开头：偏移 0 是 "AT&T"，偏移 4 是 "FORM"， 偏移 8 起是 4 字节大端主体长度，偏移 12 起是 4 字符形式类型。DJVU 为单页 文档，DJVM 为多页文档，PM44 是很早期的形式。
+#### `DjvuHeader::DjvuHeader`（方法）
+
+```cpp
+DjvuHeader()
+```
+
+静态类，禁止实例化。
+
+#### `DjvuHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, DjvuFields& fields)
+```
+
+解析 DjVu 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：魔数与形式类型都合法时返回 true。
+#### `DjvuHeader::HasMagic`（方法）
+
+```cpp
+static bool HasMagic(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 "AT&TFORM" 开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前 8 字节匹配时返回 true。
+#### `DjvuHeader::IsKnownForm`（方法）
+
+```cpp
+static bool IsKnownForm(StringView form) noexcept
+```
+
+判断形式类型是否已知。
+
+- 参数 `form`：四字符形式类型。
+- 返回：属于 DJVU / DJVM / DJVI / PM44 时返回 true。
+## ASL/Formats/DmarcRecord.h
+
+#### `DmarcTag`（类型）
+
+```cpp
+struct DmarcTag {
+```
+
+DMARC 标签。
+
+#### `DmarcTag::Name`（字段）
+
+```cpp
+String Name
+```
+
+标签名（小写，如 p、rua）。
+
+#### `DmarcTag::Value`（字段）
+
+```cpp
+String Value
+```
+
+标签值。
+
+#### `DmarcRecord`（类型）
+
+```cpp
+struct DmarcRecord {
+```
+
+DMARC 记录摘要。
+
+#### `DmarcRecord::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否以 v=DMARC1 开头。
+
+#### `DmarcRecord::Tags`（字段）
+
+```cpp
+Collections::List<DmarcTag> Tags
+```
+
+标签列表。
+
+#### `DmarcRecord::Parse`（方法）
+
+```cpp
+static DmarcRecord Parse(StringView text)
+```
+
+解析 DMARC 记录。
+
+- 参数 `text`：记录文本。
+- 返回：解析结果。
+#### `DmarcRecord::Get`（方法）
+
+```cpp
+bool Get(StringView name, String& value) const
+```
+
+取标签值。
+
+- 参数 `name`：标签名（小写）。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
+#### `DmarcRecord::Policy`（方法）
+
+```cpp
+String Policy() const
+```
+
+策略（p 标签）。
+
+- 返回：none/quarantine/reject；缺省返回空串。
 ## ASL/Formats/DnsMessage.h
 
 #### `DnsWireQuestion`（类型）
@@ -6169,6 +12635,469 @@ static String Write(const DnsZoneDocument& zone)
 
 - 参数 `zone`：zone 文件。
 - 返回：zone 文本；记录非法时返回空串。
+## ASL/Formats/DockerManifestList.h
+
+#### `DockerManifestListInfo`（类型）
+
+```cpp
+struct DockerManifestListInfo {
+```
+
+Docker 清单列表字段。
+
+#### `DockerManifestListInfo::MediaType`（字段）
+
+```cpp
+String MediaType
+```
+
+mediaType 字符串。
+
+#### `DockerManifestListInfo::ManifestCount`（字段）
+
+```cpp
+SizeType ManifestCount
+```
+
+manifests 条目数，按 digest 键计数。
+
+#### `DockerManifestListInfo::IsManifestList`（字段）
+
+```cpp
+bool IsManifestList = false
+```
+
+是否为清单列表（manifest.list 或 image.index）。
+
+#### `DockerManifestList`（类型）
+
+```cpp
+class DockerManifestList final {
+```
+
+Docker 清单列表解析器。
+
+#### `DockerManifestList::DockerManifestList`（方法）
+
+```cpp
+DockerManifestList()
+```
+
+静态类，禁止实例化。
+
+#### `DockerManifestList::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, DockerManifestListInfo& info)
+```
+
+扫描清单列表文本。
+
+- 参数 `text`：JSON 文本。
+- 参数 `info`：输出字段。
+- 返回：找到 mediaType 时返回 true。
+#### `DockerManifestList::IsListMediaType`（方法）
+
+```cpp
+static bool IsListMediaType(StringView mediaType) noexcept
+```
+
+判断 mediaType 是否为清单列表类型。
+
+- 参数 `mediaType`：mediaType 文本。
+- 返回：含 manifest.list 或 image.index 时返回 true。
+#### `DockerManifestList::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：子串。
+- 返回：出现次数。
+## ASL/Formats/DockerfileInstr.h
+
+#### `DockerInstruction`（类型）
+
+```cpp
+struct DockerInstruction {
+```
+
+一条 Dockerfile 指令。
+
+#### `DockerInstruction::Name`（字段）
+
+```cpp
+String Name
+```
+
+指令名（大写）。
+
+#### `DockerInstruction::Arguments`（字段）
+
+```cpp
+String Arguments
+```
+
+参数原文（续行已拼接）。
+
+#### `DockerInstruction::Line`（字段）
+
+```cpp
+SizeType Line
+```
+
+源行号（1 基）。
+
+#### `DockerfileInstr`（类型）
+
+```cpp
+class DockerfileInstr final {
+```
+
+Dockerfile 解析器。
+
+#### `DockerfileInstr::DockerfileInstr`（方法）
+
+```cpp
+DockerfileInstr()
+```
+
+静态类，禁止实例化。
+
+#### `DockerfileInstr::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<DockerInstruction>& instructions)
+```
+
+解析指令列表（跳过注释与空行，处理 '\' 续行）。
+
+- 参数 `text`：文本。
+- 参数 `instructions`：输出指令（先清空）。
+- 返回：指令个数。
+#### `DockerfileInstr::Find`（方法）
+
+```cpp
+static const DockerInstruction* Find( const Collections::List<DockerInstruction>& instructions, StringView name)
+```
+
+按指令名查找第一条。
+
+- 参数 `instructions`：指令列表。
+- 参数 `name`：指令名（大写）。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/DpxHeader.h
+
+#### `DpxHeaderFields`（类型）
+
+```cpp
+struct DpxHeaderFields {
+```
+
+DPX 文件头字段。
+
+#### `DpxHeaderFields::BigEndian`（字段）
+
+```cpp
+bool BigEndian = true
+```
+
+文件是否为大端（魔数 "SDPX" 为大端，"XPDS" 为小端）。
+
+#### `DpxHeaderFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（偏移 0x104）。
+
+#### `DpxHeaderFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（偏移 0x108）。
+
+#### `DpxHeaderFields::Version`（字段）
+
+```cpp
+String Version
+```
+
+头部版本串（偏移 8，8 字节）。
+
+#### `DpxHeader`（类型）
+
+```cpp
+class DpxHeader final {
+```
+
+DPX 文件头解析器。
+
+- 说明：头部固定 2048 字节。0-3 字节是魔数：大端文件写 "SDPX"，小端文件写 字节序翻转后的 "XPDS"。8-15 字节是版本串（如 "V2.0"），图像信息从 偏移 0x100 开始，其中 0x104 是宽、0x108 是高。宽度高度的字节序 与魔数方向一致，因此必须按 BigEndian 标志切换读取方式。
+#### `DpxHeader::DpxHeader`（方法）
+
+```cpp
+DpxHeader()
+```
+
+静态类，禁止实例化。
+
+#### `DpxHeader::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 0x10C
+```
+
+解析所需的最小字节数。
+
+#### `DpxHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 DPX 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数匹配且长度足够返回 true。
+#### `DpxHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, DpxHeaderFields& fields)
+```
+
+解析 DPX 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：解析成功返回 true。
+#### `DpxHeader::IsBigEndian`（方法）
+
+```cpp
+static bool IsBigEndian(const DpxHeaderFields& fields) noexcept
+```
+
+判断文件是否大端。
+
+- 参数 `fields`：头字段。
+- 返回：大端返回 true。
+## ASL/Formats/DublinCoreXml.h
+
+#### `DublinCoreFields`（类型）
+
+```cpp
+struct DublinCoreFields {
+```
+
+Dublin Core 元数据字段。
+
+#### `DublinCoreFields::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（dc:title）。
+
+#### `DublinCoreFields::Creator`（字段）
+
+```cpp
+String Creator
+```
+
+责任者（dc:creator）。
+
+#### `DublinCoreFields::Date`（字段）
+
+```cpp
+String Date
+```
+
+日期（dc:date）。
+
+#### `DublinCoreFields::Language`（字段）
+
+```cpp
+String Language
+```
+
+语种（dc:language）。
+
+#### `DublinCoreFields::SubjectCount`（字段）
+
+```cpp
+SizeType SubjectCount
+```
+
+主题元素个数。
+
+#### `DublinCoreXml`（类型）
+
+```cpp
+class DublinCoreXml final {
+```
+
+Dublin Core 元数据解析器。
+
+- 说明：Dublin Core 用带 dc 前缀的 15 个核心元素描述资源：dc:title、dc:creator、 dc:subject、dc:date、dc:language 等，既可内嵌在 XML 文档里， 也可出现在 OAI-PMH 等封装中。本类只取首个标题、责任者、日期、语种， 并统计 dc:subject 个数，不解析命名空间声明与属性。
+#### `DublinCoreXml::DublinCoreXml`（方法）
+
+```cpp
+DublinCoreXml()
+```
+
+静态类，禁止实例化。
+
+#### `DublinCoreXml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, DublinCoreFields& fields)
+```
+
+解析 Dublin Core 字段。
+
+- 参数 `text`：文档全文。
+- 参数 `fields`：输出字段。
+- 返回：含 dc 前缀元素返回 true。
+#### `DublinCoreXml::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+粗略判断是否为 Dublin Core 文档。
+
+- 参数 `text`：文档全文。
+- 返回：含 dc: 前缀元素返回 true。
+#### `DublinCoreXml::HasCreator`（方法）
+
+```cpp
+static bool HasCreator(const DublinCoreFields& fields) noexcept
+```
+
+判断是否取到责任者。
+
+- 参数 `fields`：字段。
+- 返回：责任者非空返回 true。
+## ASL/Formats/DxfLite.h
+
+#### `DxfEntity`（类型）
+
+```cpp
+struct DxfEntity {
+```
+
+DXF 实体。
+
+#### `DxfEntity::Type`（字段）
+
+```cpp
+String Type
+```
+
+实体类型（LINE / CIRCLE / TEXT 等）。
+
+#### `DxfEntity::Layer`（字段）
+
+```cpp
+String Layer
+```
+
+图层名（组码 8）。
+
+#### `DxfEntity::X`（字段）
+
+```cpp
+double X = 0.0
+```
+
+起点 x / 圆心 x（组码 10）。
+
+#### `DxfEntity::Y`（字段）
+
+```cpp
+double Y = 0.0
+```
+
+起点 y / 圆心 y（组码 20）。
+
+#### `DxfEntity::X2`（字段）
+
+```cpp
+double X2 = 0.0
+```
+
+终点 x（组码 11，LINE 有效）。
+
+#### `DxfEntity::Y2`（字段）
+
+```cpp
+double Y2 = 0.0
+```
+
+终点 y（组码 21，LINE 有效）。
+
+#### `DxfEntity::Radius`（字段）
+
+```cpp
+double Radius = 0.0
+```
+
+半径（组码 40，CIRCLE 有效）。
+
+#### `DxfEntity::Text`（字段）
+
+```cpp
+String Text
+```
+
+文本内容（组码 1）。
+
+#### `DxfLite`（类型）
+
+```cpp
+class DxfLite final {
+```
+
+DXF ASCII 解析器（只提取 ENTITIES 段常见实体）。
+
+#### `DxfLite::DxfLite`（方法）
+
+```cpp
+DxfLite()
+```
+
+静态类，禁止实例化。
+
+#### `DxfLite::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<DxfEntity>& entities)
+```
+
+解析实体。
+
+- 参数 `text`：DXF 文本。
+- 参数 `entities`：输出实体列表（先清空）。
+- 返回：解析到的实体个数。
+#### `DxfLite::PairCount`（方法）
+
+```cpp
+static SizeType PairCount(StringView text) noexcept
+```
+
+统计文本中的组码对数。
+
+- 参数 `text`：DXF 文本。
+- 返回：对数。
 ## ASL/Formats/Ebml.h
 
 #### `EbmlElement`（类型）
@@ -6299,6 +13228,94 @@ static bool Parse(const UInt8* data, SizeType size, const std::vector<UInt32>& m
 - 参数 `masterIds`：需要递归展开的主元素 ID 列表。
 - 参数 `elements`：输出顶层元素；失败时保持原值。
 - 返回：所有元素边界与深度都合法时返回 true。
+## ASL/Formats/Ed2kLink.h
+
+#### `Ed2kLinkInfo`（类型）
+
+```cpp
+struct Ed2kLinkInfo {
+```
+
+ed2k 链接字段。
+
+#### `Ed2kLinkInfo::FileName`（字段）
+
+```cpp
+String FileName
+```
+
+文件名（原样，未做百分号解码）。
+
+#### `Ed2kLinkInfo::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+文件字节数。
+
+#### `Ed2kLinkInfo::Hash`（字段）
+
+```cpp
+String Hash
+```
+
+MD4 哈希文本（32 个十六进制字符）。
+
+#### `Ed2kLinkInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `Ed2kLink`（类型）
+
+```cpp
+class Ed2kLink final {
+```
+
+ed2k 链接解析器。
+
+- 说明：格式为 ed2k://|file|name|size|hash|/，字段用竖线包裹且以 "/" 收尾。 文件名里若出现竖线会多切出字段，此类链接直接判为非法。
+#### `Ed2kLink::Ed2kLink`（方法）
+
+```cpp
+Ed2kLink()
+```
+
+静态类，禁止实例化。
+
+#### `Ed2kLink::HashLength`（字段）
+
+```cpp
+static constexpr SizeType HashLength = 32
+```
+
+MD4 哈希文本长度。
+
+#### `Ed2kLink::Parse`（方法）
+
+```cpp
+static bool Parse(StringView link, Ed2kLinkInfo& info)
+```
+
+解析 ed2k 文件链接。
+
+- 参数 `link`：链接文本。
+- 参数 `info`：输出字段。
+- 返回：合法返回 true。
+#### `Ed2kLink::IsMd4Hex`（方法）
+
+```cpp
+static bool IsMd4Hex(StringView text) noexcept
+```
+
+校验是否是 32 位十六进制 MD4 文本。
+
+- 参数 `text`：文本。
+- 返回：长度与字符集都合法返回 true。
 ## ASL/Formats/Edifact.h
 
 #### `EdifactSeparators`（类型）
@@ -7027,6 +14044,119 @@ static bool Parse(const UInt8* data, SizeType size, ElfFile& file)
 - 参数 `size`：字节数。
 - 参数 `file`：输出；失败时保持原值。
 - 返回：头部、节表与符号表都合法时返回 true。
+## ASL/Formats/ElfHeader.h
+
+#### `ElfHeader`（类型）
+
+```cpp
+struct ElfHeader {
+```
+
+ELF 文件头摘要。
+
+#### `ElfHeader::Is64Bit`（字段）
+
+```cpp
+bool Is64Bit = false
+```
+
+是否 64 位（e_ident[4] == 2）。
+
+#### `ElfHeader::BigEndian`（字段）
+
+```cpp
+bool BigEndian = false
+```
+
+是否大端（e_ident[5] == 2）。
+
+#### `ElfHeader::OsAbi`（字段）
+
+```cpp
+UInt8 OsAbi
+```
+
+目标操作系统 ABI（e_ident[7]）。
+
+#### `ElfHeader::Type`（字段）
+
+```cpp
+UInt16 Type
+```
+
+文件类型（ET_REL / ET_EXEC / ET_DYN / ET_CORE）。
+
+#### `ElfHeader::Machine`（字段）
+
+```cpp
+UInt16 Machine
+```
+
+目标机器（EM_*）。
+
+#### `ElfHeader::Entry`（字段）
+
+```cpp
+UInt64 Entry
+```
+
+入口地址。
+
+#### `ElfHeader::ProgramHeaderCount`（字段）
+
+```cpp
+UInt32 ProgramHeaderCount
+```
+
+程序头个数。
+
+#### `ElfHeader::SectionHeaderCount`（字段）
+
+```cpp
+UInt32 SectionHeaderCount
+```
+
+节头个数。
+
+#### `ElfHeaderParser`（类型）
+
+```cpp
+class ElfHeaderParser final {
+```
+
+ELF 头解析器。
+
+- 说明：头部长 52 字节（32 位）或 64 字节（64 位），各字段偏移不同； 这里先由 e_ident 判定字长与字节序，再按对应布局读取， 因此同一个函数就能处理 ELF32 与 ELF64 两种可执行文件。
+#### `ElfHeaderParser::ElfHeaderParser`（方法）
+
+```cpp
+ElfHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `ElfHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, ElfHeader& header)
+```
+
+解析 ELF 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `ElfHeaderParser::IsExecutable`（方法）
+
+```cpp
+static bool IsExecutable(const ElfHeader& header) noexcept
+```
+
+判断是否为可执行文件或共享库。
+
+- 参数 `header`：头信息。
+- 返回：ET_EXEC(2) 或 ET_DYN(3) 返回 true。
 ## ASL/Formats/EmlMessage.h
 
 #### `EmlHeader`（类型）
@@ -7109,6 +14239,112 @@ static String GetHeader(const EmlDocument& document, StringView name)
 
 获取指定名称的首个头字段值（大小写不敏感）。
 
+## ASL/Formats/EndNoteEnw.h
+
+#### `EndNoteEnwInfo`（类型）
+
+```cpp
+struct EndNoteEnwInfo {
+```
+
+ENW 摘要字段。
+
+#### `EndNoteEnwInfo::Type`（字段）
+
+```cpp
+String Type
+```
+
+文献类型（%0，如 Journal Article）。
+
+#### `EndNoteEnwInfo::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（%T）。
+
+#### `EndNoteEnwInfo::Authors`（字段）
+
+```cpp
+Collections::List<String> Authors
+```
+
+全部作者（%A，可重复出现）。
+
+#### `EndNoteEnwInfo::Year`（字段）
+
+```cpp
+String Year
+```
+
+年份（%D）。
+
+#### `EndNoteEnwInfo::Journal`（字段）
+
+```cpp
+String Journal
+```
+
+期刊名（%J）。
+
+#### `EndNoteEnwInfo::Doi`（字段）
+
+```cpp
+String Doi
+```
+
+DOI（%R）。
+
+#### `EndNoteEnw`（类型）
+
+```cpp
+class EndNoteEnw final {
+```
+
+EndNote ENW 解析器。
+
+- 说明：每行形如 "%0 Journal Article"：百分号 + 单字符标签 + 空格 + 值。 同一标签可以重复出现（作者最常见），因此 %A 收进列表而不是覆盖。
+#### `EndNoteEnw::EndNoteEnw`（方法）
+
+```cpp
+EndNoteEnw()
+```
+
+静态类，禁止实例化。
+
+#### `EndNoteEnw::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, EndNoteEnwInfo& info)
+```
+
+解析 ENW 文本。
+
+- 参数 `text`：ENW 文本。
+- 参数 `info`：输出摘要。
+- 返回：解析到的标签行条数；空文本返回 0。
+#### `EndNoteEnw::HasTypeLine`（方法）
+
+```cpp
+static bool HasTypeLine(StringView text) noexcept
+```
+
+判断首行是否是 "%0 类型" 形式。
+
+- 参数 `text`：ENW 文本。
+- 返回：首行以 %0 开头返回 true。
+#### `EndNoteEnw::IsComplete`（方法）
+
+```cpp
+static bool IsComplete(const EndNoteEnwInfo& info) noexcept
+```
+
+判断摘要是否同时含类型与标题。
+
+- 参数 `info`：摘要。
+- 返回：类型和标题都非空返回 true。
 ## ASL/Formats/EnvFile.h
 
 #### `EnvFileOptions`（类型）
@@ -7313,6 +14549,344 @@ static bool Parse(StringView line, String& key, String& value)
 - 参数 `key`：输出键名（先清空）。
 - 参数 `value`：输出值（先清空）。
 - 返回：合法键值行返回 true。
+## ASL/Formats/EpubOpf.h
+
+#### `OpfItem`（类型）
+
+```cpp
+struct OpfItem {
+```
+
+OPF 清单项。
+
+#### `OpfItem::Id`（字段）
+
+```cpp
+String Id
+```
+
+条目 ID。
+
+#### `OpfItem::Href`（字段）
+
+```cpp
+String Href
+```
+
+相对路径。
+
+#### `OpfItem::MediaType`（字段）
+
+```cpp
+String MediaType
+```
+
+媒体类型。
+
+#### `OpfItem::Properties`（字段）
+
+```cpp
+String Properties
+```
+
+属性串（如 cover-image）。
+
+#### `EpubOpfDocument`（类型）
+
+```cpp
+struct EpubOpfDocument {
+```
+
+OPF 包文档。
+
+#### `EpubOpfDocument::Version`（字段）
+
+```cpp
+String Version
+```
+
+package 版本。
+
+#### `EpubOpfDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+dc:title。
+
+#### `EpubOpfDocument::Language`（字段）
+
+```cpp
+String Language
+```
+
+dc:language。
+
+#### `EpubOpfDocument::Identifier`（字段）
+
+```cpp
+String Identifier
+```
+
+dc:identifier。
+
+#### `EpubOpfDocument::Manifest`（字段）
+
+```cpp
+Collections::List<OpfItem> Manifest
+```
+
+清单项。
+
+#### `EpubOpfDocument::Spine`（字段）
+
+```cpp
+Collections::List<String> Spine
+```
+
+spine 引用的清单 ID 顺序。
+
+#### `EpubOpf`（类型）
+
+```cpp
+class EpubOpf final {
+```
+
+OPF 解析器。
+
+#### `EpubOpf::EpubOpf`（方法）
+
+```cpp
+EpubOpf()
+```
+
+静态类，禁止实例化。
+
+#### `EpubOpf::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, EpubOpfDocument& document, String* error = nullptr)
+```
+
+解析 OPF 文本。
+
+- 参数 `text`：XML 文本。
+- 参数 `document`：输出文档。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `EpubOpf::FindItem`（方法）
+
+```cpp
+static const OpfItem* FindItem(const EpubOpfDocument& document, StringView id)
+```
+
+按 ID 查找清单项。
+
+- 参数 `document`：文档。
+- 参数 `id`：清单 ID。
+- 返回：命中返回指针，否则 nullptr。
+#### `EpubOpf::MissingSpineItems`（方法）
+
+```cpp
+static SizeType MissingSpineItems(const EpubOpfDocument& document)
+```
+
+统计阅读顺序中缺失的清单引用数。
+
+- 参数 `document`：文档。
+- 返回：缺失数量。
+## ASL/Formats/EsriPrjText.h
+
+#### `EsriPrjFields`（类型）
+
+```cpp
+struct EsriPrjFields {
+```
+
+.prj 文本的坐标系字段。
+
+#### `EsriPrjFields::ProjectionName`（字段）
+
+```cpp
+String ProjectionName
+```
+
+最外层坐标系名称（投影名或地理坐标系名）。
+
+#### `EsriPrjFields::GeographicName`（字段）
+
+```cpp
+String GeographicName
+```
+
+内层地理坐标系名称。
+
+#### `EsriPrjFields::IsProjected`（字段）
+
+```cpp
+bool IsProjected = false
+```
+
+最外层是否为 PROJCS（投影坐标系）。
+
+#### `EsriPrjText`（类型）
+
+```cpp
+class EsriPrjText final {
+```
+
+Esri .prj 文本解析器。
+
+- 说明：.prj 用 WKT 描述坐标系，投影坐标系形如 PROJCS["WGS 84 / UTM zone 33N",GEOGCS["WGS 84",...],...]， 地理坐标系则直接以 GEOGCS 开头。名称是方括号后的第一个字符串参数， 本解析器只取名称与坐标系层级，不解析投影参数。
+#### `EsriPrjText::EsriPrjText`（方法）
+
+```cpp
+EsriPrjText()
+```
+
+静态类，禁止实例化。
+
+#### `EsriPrjText::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, EsriPrjFields& fields)
+```
+
+解析 .prj 文本。
+
+- 参数 `text`：WKT 文本。
+- 参数 `fields`：输出字段。
+- 返回：以 PROJCS 或 GEOGCS 开头且能取到名称时返回 true。
+#### `EsriPrjText::FirstQuoted`（方法）
+
+```cpp
+static String FirstQuoted(StringView text, SizeType start)
+```
+
+取出指定位置之后的第一个带引号字符串。
+
+- 参数 `text`：源文本。
+- 参数 `start`：搜索起点。
+- 返回：引号内的内容；未找到成对引号时返回空串。
+#### `EsriPrjText::Validate`（方法）
+
+```cpp
+static bool Validate(StringView text) noexcept
+```
+
+快速判断文本是否为坐标系定义。
+
+- 参数 `text`：WKT 文本。
+- 返回：含 PROJCS 或 GEOGCS 方括号结构时返回 true。
+## ASL/Formats/EthereumAddress.h
+
+#### `EthereumAddressInfo`（类型）
+
+```cpp
+struct EthereumAddressInfo {
+```
+
+以太坊地址字段。
+
+#### `EthereumAddressInfo::Hex`（字段）
+
+```cpp
+String Hex
+```
+
+去掉 0x 前缀的小写十六进制（40 个字符）。
+
+#### `EthereumAddressInfo::HasPrefix`（字段）
+
+```cpp
+bool HasPrefix = false
+```
+
+原文是否带 0x 前缀。
+
+#### `EthereumAddressInfo::IsChecksummed`（字段）
+
+```cpp
+bool IsChecksummed = false
+```
+
+是否大小写混写（EIP-55 校验和形态）。
+
+#### `EthereumAddressInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `EthereumAddress`（类型）
+
+```cpp
+class EthereumAddress final {
+```
+
+以太坊地址校验与规范化。
+
+- 说明：地址是 20 字节，文本为可选的 0x 前缀加 40 个十六进制字符。 EIP-55 的校验和需要 Keccak-256，本库不做哈希，只按"是否混用大小写" 识别校验和形态（混写才可能是校验和地址）。
+#### `EthereumAddress::EthereumAddress`（方法）
+
+```cpp
+EthereumAddress()
+```
+
+静态类，禁止实例化。
+
+#### `EthereumAddress::HexLength`（字段）
+
+```cpp
+static constexpr SizeType HexLength = 40
+```
+
+十六进制部分长度。
+
+#### `EthereumAddress::Validate`（方法）
+
+```cpp
+static bool Validate(StringView address) noexcept
+```
+
+校验地址长度与字符集。
+
+- 参数 `address`：地址文本，可带 0x 前缀。
+- 返回：恰好 40 个十六进制字符返回 true。
+#### `EthereumAddress::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView address)
+```
+
+规范化成不带前缀的小写十六进制。
+
+- 参数 `address`：地址文本。
+- 返回：小写十六进制；非法地址返回空串。
+#### `EthereumAddress::IsChecksummed`（方法）
+
+```cpp
+static bool IsChecksummed(StringView address) noexcept
+```
+
+判断是否是混合大小写（校验和式）地址。
+
+- 参数 `address`：地址文本。
+- 返回：合法地址且同时含大小写字母返回 true。
+#### `EthereumAddress::Parse`（方法）
+
+```cpp
+static bool Parse(StringView address, EthereumAddressInfo& info)
+```
+
+解析地址各字段。
+
+- 参数 `address`：地址文本。
+- 参数 `info`：输出字段。
+- 返回：合法返回 true。
 ## ASL/Formats/EthernetFrame.h
 
 #### `EthernetDocument`（类型）
@@ -7589,6 +15163,375 @@ static String Write(const ExportsDocument& document)
 
 - 参数 `document`：exports 文件。
 - 返回：exports 文本；条目非法时返回空串。
+## ASL/Formats/Ext4FsSuperblock.h
+
+#### `Ext4FsSuperblock`（类型）
+
+```cpp
+class Ext4FsSuperblock final {
+```
+
+ext4 超级块解析工具。
+
+#### `Ext4FsSuperblock::Ext4FsSuperblock`（方法）
+
+```cpp
+Ext4FsSuperblock()
+```
+
+静态类，禁止实例化。
+
+#### `Ext4FsSuperblock::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+ext4 超级块信息。
+
+#### `Ext4FsSuperblock::Info::InodesCount`（字段）
+
+```cpp
+UInt32 InodesCount
+```
+
+inode 总数。
+
+#### `Ext4FsSuperblock::Info::BlocksCount`（字段）
+
+```cpp
+UInt32 BlocksCount
+```
+
+块总数。
+
+#### `Ext4FsSuperblock::Info::FreeBlocks`（字段）
+
+```cpp
+UInt32 FreeBlocks
+```
+
+空闲块数。
+
+#### `Ext4FsSuperblock::Info::BlockSize`（字段）
+
+```cpp
+UInt32 BlockSize
+```
+
+块大小（字节）。
+
+#### `Ext4FsSuperblock::Info::InodeSize`（字段）
+
+```cpp
+UInt16 InodeSize
+```
+
+inode 大小（字节）。
+
+#### `Ext4FsSuperblock::Info::Magic`（字段）
+
+```cpp
+UInt16 Magic
+```
+
+魔数（0xEF53）。
+
+#### `Ext4FsSuperblock::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `Ext4FsSuperblock::SuperblockSize`（方法）
+
+```cpp
+static SizeType SuperblockSize() noexcept
+```
+
+返回超级块大小。
+
+- 返回：1024 字节。
+#### `Ext4FsSuperblock::MagicValue`（方法）
+
+```cpp
+static UInt16 MagicValue() noexcept
+```
+
+返回魔数常量。
+
+- 返回：魔数 0xEF53。
+#### `Ext4FsSuperblock::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 ext4 超级块。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `Ext4FsSuperblock::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 ext4 超级块关键字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+## ASL/Formats/Ext4Superblock.h
+
+#### `Ext4SuperBlock`（类型）
+
+```cpp
+struct Ext4SuperBlock {
+```
+
+ext 文件系统超级块摘要。
+
+#### `Ext4SuperBlock::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+魔数是否正确（0xEF53）。
+
+#### `Ext4SuperBlock::InodesCount`（字段）
+
+```cpp
+UInt32 InodesCount
+```
+
+inode 总数。
+
+#### `Ext4SuperBlock::BlocksCountLow`（字段）
+
+```cpp
+UInt32 BlocksCountLow
+```
+
+块总数（低 32 位）。
+
+#### `Ext4SuperBlock::ReservedBlocksCount`（字段）
+
+```cpp
+UInt32 ReservedBlocksCount
+```
+
+保留块数。
+
+#### `Ext4SuperBlock::FreeBlocksCount`（字段）
+
+```cpp
+UInt32 FreeBlocksCount
+```
+
+空闲块数。
+
+#### `Ext4SuperBlock::FreeInodesCount`（字段）
+
+```cpp
+UInt32 FreeInodesCount
+```
+
+空闲 inode 数。
+
+#### `Ext4SuperBlock::BlockSize`（字段）
+
+```cpp
+UInt32 BlockSize
+```
+
+每块字节数。
+
+#### `Ext4SuperBlock::VolumeName`（字段）
+
+```cpp
+char VolumeName[17] = {}
+```
+
+卷标。
+
+#### `Ext4SuperBlock::FeatureCompat`（字段）
+
+```cpp
+UInt32 FeatureCompat
+```
+
+兼容特性标志。
+
+#### `Ext4SuperBlock::FeatureIncompat`（字段）
+
+```cpp
+UInt32 FeatureIncompat
+```
+
+不兼容特性标志。
+
+#### `Ext4SuperBlock::FeatureRoCompat`（字段）
+
+```cpp
+UInt32 FeatureRoCompat
+```
+
+只读兼容特性标志。
+
+#### `Ext4SuperBlock::Is64Bit`（字段）
+
+```cpp
+bool Is64Bit = false
+```
+
+是否为 64 位特性。
+
+#### `Ext4Superblock`（类型）
+
+```cpp
+class Ext4Superblock final {
+```
+
+ext 超级块解析器。
+
+#### `Ext4Superblock::SuperBlockOffset`（字段）
+
+```cpp
+static constexpr SizeType SuperBlockOffset = 1024
+```
+
+静态类，禁止实例化。
+
+#### `Ext4Superblock::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, Ext4SuperBlock& block) noexcept
+```
+
+解析超级块。
+
+- 参数 `data`：镜像数据。
+- 参数 `count`：字节数。
+- 参数 `block`：输出摘要。
+- 返回：魔数匹配返回 true。
+#### `Ext4Superblock::IsBlockSizeValid`（方法）
+
+```cpp
+static bool IsBlockSizeValid(const Ext4SuperBlock& block) noexcept
+```
+
+块大小是否合法（1KB-64KB 且为 2 的幂）。
+
+- 参数 `block`：摘要。
+- 返回：合法返回 true。
+#### `Ext4Superblock::UsedRatio`（方法）
+
+```cpp
+static double UsedRatio(const Ext4SuperBlock& block) noexcept
+```
+
+使用率（已用块 / 总块）。
+
+- 参数 `block`：摘要。
+- 返回：0-1；总块为 0 返回 0。
+## ASL/Formats/FarbfeldImage.h
+
+#### `FarbfeldImageInfo`（类型）
+
+```cpp
+struct FarbfeldImageInfo {
+```
+
+farbfeld 图像头字段。
+
+#### `FarbfeldImageInfo::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+是否命中 "farbfeld" 魔数。
+
+#### `FarbfeldImageInfo::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（32 位大端）。
+
+#### `FarbfeldImageInfo::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（32 位大端）。
+
+#### `FarbfeldImageParser`（类型）
+
+```cpp
+class FarbfeldImageParser final {
+```
+
+farbfeld 图像头解析器。
+
+- 说明：farbfeld 头部固定 16 字节：8 字节魔数 "farbfeld"、4 字节大端宽度、 4 字节大端高度。像素紧跟在头部之后，每像素 8 字节（RGBA 各 16 位大端， 且为线性光值）。本类只解析头部，不做像素转换。
+#### `FarbfeldImageParser::FarbfeldImageParser`（方法）
+
+```cpp
+FarbfeldImageParser()
+```
+
+静态类，禁止实例化。
+
+#### `FarbfeldImageParser::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 16
+```
+
+头部字节数。
+
+#### `FarbfeldImageParser::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 farbfeld 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数匹配且长度足够返回 true。
+#### `FarbfeldImageParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, FarbfeldImageInfo& info)
+```
+
+解析 farbfeld 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：解析成功返回 true。
+#### `FarbfeldImageParser::PixelCount`（方法）
+
+```cpp
+static SizeType PixelCount(const FarbfeldImageInfo& info) noexcept
+```
+
+求像素个数。
+
+- 参数 `info`：头字段。
+- 返回：宽乘高的结果。
 ## ASL/Formats/Fasta.h
 
 #### `FastaRecord`（类型）
@@ -7749,6 +15692,546 @@ static String Write(const FastqFile& file)
 
 - 参数 `file`：FASTQ 文件。
 - 返回：FASTQ 文本；记录非法时返回空串。
+## ASL/Formats/FatBootSector.h
+
+#### `FatBootSector`（类型）
+
+```cpp
+struct FatBootSector {
+```
+
+FAT 引导扇区摘要。
+
+#### `FatBootSector::BytesPerSector`（字段）
+
+```cpp
+UInt16 BytesPerSector
+```
+
+每扇区字节数。
+
+#### `FatBootSector::SectorsPerCluster`（字段）
+
+```cpp
+UInt8 SectorsPerCluster
+```
+
+每簇扇区数。
+
+#### `FatBootSector::ReservedSectors`（字段）
+
+```cpp
+UInt16 ReservedSectors
+```
+
+保留扇区数。
+
+#### `FatBootSector::FatCount`（字段）
+
+```cpp
+UInt8 FatCount
+```
+
+FAT 个数。
+
+#### `FatBootSector::SectorsPerFat`（字段）
+
+```cpp
+UInt16 SectorsPerFat
+```
+
+每个 FAT 的扇区数（FAT12/16）。
+
+#### `FatBootSector::SectorsPerFat32`（字段）
+
+```cpp
+UInt32 SectorsPerFat32
+```
+
+FAT32 下每个 FAT 的扇区数。
+
+#### `FatBootSector::RootEntryCount`（字段）
+
+```cpp
+UInt16 RootEntryCount
+```
+
+根目录项数（FAT12/16）。
+
+#### `FatBootSector::TotalSectors16`（字段）
+
+```cpp
+UInt16 TotalSectors16
+```
+
+总扇区数（16 位字段，0 表示使用 32 位字段）。
+
+#### `FatBootSector::TotalSectors32`（字段）
+
+```cpp
+UInt32 TotalSectors32
+```
+
+总扇区数（32 位字段）。
+
+#### `FatBootSector::RootCluster`（字段）
+
+```cpp
+UInt32 RootCluster
+```
+
+根目录起始簇（FAT32）。
+
+#### `FatBootSector::FatBits`（字段）
+
+```cpp
+UInt8 FatBits
+```
+
+判定出的 FAT 类型（12/16/32）。
+
+#### `FatBootSectorCodec`（类型）
+
+```cpp
+class FatBootSectorCodec final {
+```
+
+FAT 引导扇区解析器。
+
+#### `FatBootSectorCodec::FatBootSectorCodec`（方法）
+
+```cpp
+FatBootSectorCodec()
+```
+
+静态类，禁止实例化。
+
+#### `FatBootSectorCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, FatBootSector& sector) noexcept
+```
+
+解析 BPB。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `sector`：输出摘要。
+- 返回：BPB 合理返回 true。
+#### `FatBootSectorCodec::TotalSectors`（方法）
+
+```cpp
+static UInt32 TotalSectors(const FatBootSector& sector) noexcept
+```
+
+总扇区数。
+
+- 参数 `sector`：摘要。
+- 返回：扇区数。
+#### `FatBootSectorCodec::ClusterSize`（方法）
+
+```cpp
+static UInt32 ClusterSize(const FatBootSector& sector) noexcept
+```
+
+簇大小（字节）。
+
+- 参数 `sector`：摘要。
+- 返回：字节数。
+## ASL/Formats/FenPosition.h
+
+#### `FenFields`（类型）
+
+```cpp
+struct FenFields {
+```
+
+FEN 局面的六个字段。
+
+#### `FenFields::Placement`（字段）
+
+```cpp
+String Placement
+```
+
+棋子布局，8 段以 '/' 分隔。
+
+#### `FenFields::ActiveColor`（字段）
+
+```cpp
+char ActiveColor = 'w'
+```
+
+行棋方：'w' 白方，'b' 黑方。
+
+#### `FenFields::Castling`（字段）
+
+```cpp
+String Castling
+```
+
+易位权限，如 KQkq；无易位为 "-"。
+
+#### `FenFields::EnPassant`（字段）
+
+```cpp
+String EnPassant
+```
+
+吃过路兵目标格；没有则为 "-"。
+
+#### `FenFields::Halfmove`（字段）
+
+```cpp
+SizeType Halfmove
+```
+
+半回合计数。
+
+#### `FenFields::Fullmove`（字段）
+
+```cpp
+SizeType Fullmove = 1
+```
+
+全回合编号，从 1 开始。
+
+#### `FenPosition`（类型）
+
+```cpp
+class FenPosition final {
+```
+
+FEN 局面串解析器：按空格切成 6 段并校验棋盘布局。
+
+#### `FenPosition::FenPosition`（方法）
+
+```cpp
+FenPosition()
+```
+
+静态类，禁止实例化。
+
+#### `FenPosition::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, FenFields& fields)
+```
+
+解析 FEN 局面串。
+
+- 参数 `text`：局面串。
+- 参数 `fields`：输出字段。
+- 返回：成功返回段数 6，失败返回 0。
+#### `FenPosition::IsPlacement`（方法）
+
+```cpp
+static bool IsPlacement(StringView placement) noexcept
+```
+
+判断棋盘段是否合法。
+
+- 参数 `placement`：棋盘段。
+- 返回：8 段且每段合计 8 格时返回 true。
+#### `FenPosition::CountSquares`（方法）
+
+```cpp
+static SizeType CountSquares(StringView rank) noexcept
+```
+
+统计一段棋盘的格数。
+
+- 参数 `rank`：单行棋盘段。
+- 返回：字母按 1 格、数字按数值累加的结果。
+## ASL/Formats/FigiCode.h
+
+#### `FigiCodeInfo`（类型）
+
+```cpp
+struct FigiCodeInfo {
+```
+
+FIGI 代码拆解结果。
+
+#### `FigiCodeInfo::Code`（字段）
+
+```cpp
+String Code
+```
+
+完整 12 位代码。
+
+#### `FigiCodeInfo::Prefix`（字段）
+
+```cpp
+String Prefix
+```
+
+前缀（前 2 位，标识数据提供方，如 BB、GG）。
+
+#### `FigiCodeInfo::Body`（字段）
+
+```cpp
+String Body
+```
+
+工具编号（第 4 至第 11 位，共 8 位）。
+
+#### `FigiCodeInfo::CheckDigit`（字段）
+
+```cpp
+char CheckDigit = '0'
+```
+
+校验位字符。
+
+#### `FigiCode`（类型）
+
+```cpp
+class FigiCode final {
+```
+
+FIGI 代码解析器。
+
+- 说明：FIGI 固定 12 位：2 位前缀 + 1 位固定字母 G + 8 位工具编号 + 1 位校验位。校验算法与 CUSIP 相同：前 11 位逐位取 1、2 交替权重， 字母按 A=10 … Z=35 取值，乘积分十位与个位累加后再对 10 取补。
+#### `FigiCode::FigiCode`（方法）
+
+```cpp
+FigiCode()
+```
+
+静态类，禁止实例化。
+
+#### `FigiCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, FigiCodeInfo& info)
+```
+
+解析 FIGI 代码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出拆解结果。
+- 返回：代码通过校验时返回 true。
+#### `FigiCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验代码长度、前缀与校验位。
+
+- 参数 `code`：待校验文本。
+- 返回：完全合法返回 true。
+#### `FigiCode::CheckDigit`（方法）
+
+```cpp
+static char CheckDigit(StringView body) noexcept
+```
+
+计算 11 位本体对应的校验位。
+
+- 参数 `body`：前 11 位文本。
+- 返回：校验位字符；本体非法时返回 '0'。
+## ASL/Formats/FitFile.h
+
+#### `FitFileInfo`（类型）
+
+```cpp
+struct FitFileInfo {
+```
+
+FIT 文件头字段。
+
+#### `FitFileInfo::HeaderSize`（字段）
+
+```cpp
+UInt8 HeaderSize = 12
+```
+
+头长度（12 或 14，14 时末尾多 2 字节 CRC）。
+
+#### `FitFileInfo::ProtocolVersion`（字段）
+
+```cpp
+UInt8 ProtocolVersion
+```
+
+协议版本（高 4 位主版本，低 4 位次版本）。
+
+#### `FitFileInfo::ProfileVersion`（字段）
+
+```cpp
+UInt16 ProfileVersion
+```
+
+Profile 版本（16 位小端，2130 表示 21.30）。
+
+#### `FitFileInfo::DataSize`（字段）
+
+```cpp
+UInt32 DataSize
+```
+
+数据区字节数（32 位小端）。
+
+#### `FitFileInfo::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+是否命中 ".FIT" 魔数。
+
+#### `FitFile`（类型）
+
+```cpp
+class FitFile final {
+```
+
+FIT 文件头解析器。
+
+- 说明：头 12 字节：1 字节头长度、1 字节协议版本、2 字节小端 Profile 版本、 4 字节小端数据区长度、4 字节 ".FIT" 魔数；头长度为 14 时尾部还有 2 字节小端头校验。数据区之后是文件 CRC。本类只解析头部。
+#### `FitFile::FitFile`（方法）
+
+```cpp
+FitFile()
+```
+
+静态类，禁止实例化。
+
+#### `FitFile::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 12
+```
+
+头部固定字节数。
+
+#### `FitFile::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 FIT 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数与头长度都合法返回 true。
+#### `FitFile::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, FitFileInfo& info)
+```
+
+解析 FIT 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：解析成功返回 true。
+#### `FitFile::ProfileMajor`（方法）
+
+```cpp
+static UInt16 ProfileMajor(UInt16 profileVersion) noexcept
+```
+
+取 Profile 主版本。
+
+- 参数 `profileVersion`：Profile 版本字段。
+- 返回：版本除以 100 的商。
+#### `FitFile::ProfileMinor`（方法）
+
+```cpp
+static UInt16 ProfileMinor(UInt16 profileVersion) noexcept
+```
+
+取 Profile 次版本。
+
+- 参数 `profileVersion`：Profile 版本字段。
+- 返回：版本对 100 取余。
+## ASL/Formats/FitsCardImage.h
+
+#### `FitsCardImageInfo`（类型）
+
+```cpp
+struct FitsCardImageInfo {
+```
+
+FITS 卡片字段。
+
+#### `FitsCardImageInfo::Keyword`（字段）
+
+```cpp
+String Keyword
+```
+
+最后一行的关键字（前 8 列）。
+
+#### `FitsCardImageInfo::Value`（字段）
+
+```cpp
+String Value
+```
+
+等号后的值。
+
+#### `FitsCardImageInfo::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+斜杠后的注释。
+
+#### `FitsCardImageInfo::CardCount`（字段）
+
+```cpp
+SizeType CardCount
+```
+
+扫描到的卡片总数。
+
+#### `FitsCardImage`（类型）
+
+```cpp
+class FitsCardImage final {
+```
+
+FITS 卡片解析器。
+
+- 说明：头部由若干固定 80 字节卡片组成：0 到 7 列是关键字，第 8 列是等号， 之后到斜杠是值，斜杠之后是注释。不带等号的卡片只计数不取值。
+#### `FitsCardImage::FitsCardImage`（方法）
+
+```cpp
+FitsCardImage()
+```
+
+静态类，禁止实例化。
+
+#### `FitsCardImage::Parse`（方法）
+
+```cpp
+static SizeType Parse(const char* data, SizeType length, FitsCardImageInfo& info)
+```
+
+逐卡片解析。
+
+- 参数 `data`：头部字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段，保存最后一行。
+- 返回：卡片总数。
+#### `FitsCardImage::CleanValue`（方法）
+
+```cpp
+static String CleanValue(StringView text)
+```
+
+去掉值两侧空白与单引号。
+
+- 参数 `text`：值文本。
+- 返回：干净的值。
 ## ASL/Formats/FitsHeader.h
 
 #### `FitsCard`（类型）
@@ -7910,6 +16393,93 @@ static String Write(const FixMessage& message, char separator = '\x01')
 - 参数 `message`：FIX 消息。
 - 参数 `separator`：分隔符（默认 SOH 0x01，可用 |）。
 - 返回：FIX 文本；非法字段时返回空串。
+## ASL/Formats/FlacFrame.h
+
+#### `FlacFrameHeader`（类型）
+
+```cpp
+struct FlacFrameHeader {
+```
+
+FLAC 帧头摘要。
+
+#### `FlacFrameHeader::BlockSize`（字段）
+
+```cpp
+UInt32 BlockSize
+```
+
+块大小（样本数）。
+
+#### `FlacFrameHeader::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率。
+
+#### `FlacFrameHeader::Channels`（字段）
+
+```cpp
+UInt32 Channels
+```
+
+声道数。
+
+#### `FlacFrameHeader::BitsPerSample`（字段）
+
+```cpp
+UInt32 BitsPerSample
+```
+
+位深。
+
+#### `FlacFrameHeader::Number`（字段）
+
+```cpp
+UInt64 Number
+```
+
+帧或样本号（可变块为帧号）。
+
+#### `FlacFrameHeader::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+头长度（字节）。
+
+#### `FlacFrame`（类型）
+
+```cpp
+class FlacFrame final {
+```
+
+FLAC 帧头解析器。
+
+#### `FlacFrame::FlacFrame`（方法）
+
+```cpp
+FlacFrame()
+```
+
+静态类，禁止实例化。
+
+#### `FlacFrame::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SizeType offset, FlacFrameHeader& header) noexcept
+```
+
+解析 offset 处的帧头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：起始偏移。
+- 参数 `header`：输出头信息。
+- 返回：同步码正确且字段可读返回 true。
 ## ASL/Formats/FlacMetadata.h
 
 #### `FlacStreamInfo`（类型）
@@ -8188,6 +16758,108 @@ static bool Parse(const UInt8* data, SizeType size, FlacMetadata& metadata)
 - 参数 `size`：字节数。
 - 参数 `metadata`：输出；失败时保持原值。
 - 返回：魔数、块链与各块内容都合法时返回 true。
+## ASL/Formats/FlacMetadataBlock.h
+
+#### `FlacMetadataBlock`（类型）
+
+```cpp
+struct FlacMetadataBlock {
+```
+
+FLAC 元数据块头。
+
+#### `FlacMetadataBlock::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+块类型（0 STREAMINFO、4 VORBIS_COMMENT ...）。
+
+#### `FlacMetadataBlock::IsLast`（字段）
+
+```cpp
+bool IsLast = false
+```
+
+是否为最后一个元数据块。
+
+#### `FlacMetadataBlock::Length`（字段）
+
+```cpp
+UInt32 Length
+```
+
+块体字节数（24 位）。
+
+#### `FlacMetadataBlock::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+块体起始偏移。
+
+#### `FlacMetadataBlock::NextOffset`（字段）
+
+```cpp
+SizeType NextOffset
+```
+
+下一个块的偏移。
+
+#### `FlacMetadataBlockParser`（类型）
+
+```cpp
+class FlacMetadataBlockParser final {
+```
+
+FLAC 元数据块解析器。
+
+- 说明：文件以 "fLaC" 开头，之后是若干元数据块：1 位"最后块"标志 + 7 位类型 + 24 位大端长度 + 块体。路由器靠这 1 位判断何时停止，因此解析顺序 必须从第一个块开始依次进行，不能随机跳转。
+#### `FlacMetadataBlockParser::FlacMetadataBlockParser`（方法）
+
+```cpp
+FlacMetadataBlockParser()
+```
+
+静态类，禁止实例化。
+
+#### `FlacMetadataBlockParser::HasStreamMarker`（方法）
+
+```cpp
+static bool HasStreamMarker(const Byte* data, SizeType length) noexcept
+```
+
+检查流标记。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：命中 fLaC 返回 true。
+#### `FlacMetadataBlockParser::ParseBlock`（方法）
+
+```cpp
+static bool ParseBlock(const Byte* data, SizeType length, SizeType offset, FlacMetadataBlock& block)
+```
+
+在给定偏移处解析元数据块头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：块头起点。
+- 参数 `block`：输出块信息。
+- 返回：成功返回 true。
+#### `FlacMetadataBlockParser::CountBlocks`（方法）
+
+```cpp
+static SizeType CountBlocks(const Byte* data, SizeType length) noexcept
+```
+
+统计元数据块个数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：块个数；不是 FLAC 返回 0。
 ## ASL/Formats/Formats.h
 
 #### `SignatureKind`（类型）
@@ -8477,6 +17149,89 @@ static String Write(const FstabDocument& document)
 
 - 参数 `document`：fstab 文档。
 - 返回：fstab 文本；条目非法时返回空串。
+## ASL/Formats/Gcode.h
+
+#### `GcodeWord`（类型）
+
+```cpp
+struct GcodeWord {
+```
+
+G-code 字（一个字母加一个可选数值）。
+
+#### `GcodeWord::Letter`（字段）
+
+```cpp
+char Letter = 'G'
+```
+
+字母（大写）。
+
+#### `GcodeWord::Value`（字段）
+
+```cpp
+double Value = 0.0
+```
+
+数值。
+
+#### `GcodeWord::HasValue`（字段）
+
+```cpp
+bool HasValue = false
+```
+
+是否带数值。
+
+#### `Gcode`（类型）
+
+```cpp
+class Gcode final {
+```
+
+G-code 解析器。
+
+#### `Gcode::Gcode`（方法）
+
+```cpp
+Gcode()
+```
+
+静态类，禁止实例化。
+
+#### `Gcode::ParseLine`（方法）
+
+```cpp
+static SizeType ParseLine(StringView line, Collections::List<GcodeWord>& words)
+```
+
+解析一行 G-code（忽略 ';' 注释与括号注释，跳过行号 N）。
+
+- 参数 `line`：行文本。
+- 参数 `words`：输出字列表（先清空）。
+- 返回：解析出的字数。
+#### `Gcode::Find`（方法）
+
+```cpp
+static bool Find(const Collections::List<GcodeWord>& words, char letter, double& value)
+```
+
+取指定字母的第一个字。
+
+- 参数 `words`：字列表。
+- 参数 `letter`：字母（大写）。
+- 参数 `value`：输出数值。
+- 返回：存在返回 true。
+#### `Gcode::IsRapidMove`（方法）
+
+```cpp
+static bool IsRapidMove(const Collections::List<GcodeWord>& words)
+```
+
+判断是否为快速定位（G0/G00）。
+
+- 参数 `words`：字列表。
+- 返回：是 G0 返回 true。
 ## ASL/Formats/Gedcom.h
 
 #### `GedcomRecord`（类型）
@@ -8643,6 +17398,208 @@ static String Unescape(StringView text)
 
 - 参数 `text`：转义文本。
 - 返回：原文。
+## ASL/Formats/GemfileLock.h
+
+#### `GemfileLockFields`（类型）
+
+```cpp
+struct GemfileLockFields {
+```
+
+Gemfile.lock 摘要。
+
+#### `GemfileLockFields::GemCount`（字段）
+
+```cpp
+SizeType GemCount
+```
+
+GEM 段下的 gem 条数。
+
+#### `GemfileLockFields::FirstGem`（字段）
+
+```cpp
+String FirstGem
+```
+
+首个 gem 名称。
+
+#### `GemfileLockFields::FirstVersion`（字段）
+
+```cpp
+String FirstVersion
+```
+
+首个 gem 的版本。
+
+#### `GemfileLockFields::HasGemSection`（字段）
+
+```cpp
+bool HasGemSection = false
+```
+
+是否出现 GEM 段。
+
+#### `GemfileLock`（类型）
+
+```cpp
+class GemfileLock final {
+```
+
+Gemfile.lock 解析器。
+
+- 说明：文件按顶格的段名分行（GEM、PLATFORMS、DEPENDENCIES 等）。GEM 段里以 4 个 空格缩进、形如 "名称 (1.2.3)" 的行是 gem 条目；6 空格缩进的是该 gem 的依赖， 2 空格缩进的是 remote: 与 specs: 说明，都不计入条数。
+#### `GemfileLock::GemfileLock`（方法）
+
+```cpp
+GemfileLock()
+```
+
+静态类，禁止实例化。
+
+#### `GemfileLock::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GemfileLockFields& fields)
+```
+
+解析 Gemfile.lock 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：找到 GEM 段且至少有一个 gem 时返回 true。
+#### `GemfileLock::CountIndent`（方法）
+
+```cpp
+static SizeType CountIndent(StringView line) noexcept
+```
+
+统计行首空格数。
+
+- 参数 `line`：文本行。
+- 返回：行首空格个数（制表符按 1 计）。
+#### `GemfileLock::HasGems`（方法）
+
+```cpp
+static bool HasGems(const GemfileLockFields& fields) noexcept
+```
+
+判断是否解析到 gem。
+
+- 参数 `fields`：字段。
+- 返回：gem 条数非零时返回 true。
+## ASL/Formats/GenBankFlat.h
+
+#### `GenBankRecord`（类型）
+
+```cpp
+struct GenBankRecord {
+```
+
+GenBank 记录。
+
+#### `GenBankRecord::Locus`（字段）
+
+```cpp
+String Locus
+```
+
+LOCUS 行首字段（序列标识）。
+
+#### `GenBankRecord::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+序列长度（LOCUS 行第二字段）。
+
+#### `GenBankRecord::Accession`（字段）
+
+```cpp
+String Accession
+```
+
+ACCESSION 行内容。
+
+#### `GenBankRecord::Version`（字段）
+
+```cpp
+String Version
+```
+
+VERSION 行内容。
+
+#### `GenBankRecord::Definition`（字段）
+
+```cpp
+String Definition
+```
+
+DEFINITION 行内容（多行拼接）。
+
+#### `GenBankRecord::Organism`（字段）
+
+```cpp
+String Organism
+```
+
+ORGANISM 行内容。
+
+#### `GenBankRecord::Sequence`（字段）
+
+```cpp
+String Sequence
+```
+
+ORIGIN 段拼出的序列（小写字母转大写，去掉数字与空白）。
+
+#### `GenBankRecord::FeatureLines`（字段）
+
+```cpp
+SizeType FeatureLines
+```
+
+FEATURES 段的原始行数。
+
+#### `GenBankFlat`（类型）
+
+```cpp
+class GenBankFlat final {
+```
+
+GenBank 平文件解析器。
+
+#### `GenBankFlat::GenBankFlat`（方法）
+
+```cpp
+GenBankFlat()
+```
+
+静态类，禁止实例化。
+
+#### `GenBankFlat::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GenBankRecord& record, String* error = nullptr)
+```
+
+解析第一条 GenBank 记录。
+
+- 参数 `text`：文件文本。
+- 参数 `record`：输出记录；失败时保持原值。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `GenBankFlat::RecordCount`（方法）
+
+```cpp
+static SizeType RecordCount(StringView text)
+```
+
+统计文本中的记录条数（按 LOCUS 行计数）。
+
+- 参数 `text`：文件文本。
+- 返回：记录条数。
 ## ASL/Formats/GeoJson.h
 
 #### `GeoGeometry`（类型）
@@ -8859,6 +17816,276 @@ static bool ComputeBounds(const GeoDocument& document, double& minLongitude, dou
 - 参数 `maxLongitude`：输出最大经度。
 - 参数 `maxLatitude`：输出最大纬度。
 - 返回：至少有一个点返回 true。
+## ASL/Formats/GeoTiffTag.h
+
+#### `GeoTiffTagInfo`（类型）
+
+```cpp
+struct GeoTiffTagInfo {
+```
+
+GeoKey 目录字段。
+
+#### `GeoTiffTagInfo::DirectoryVersion`（字段）
+
+```cpp
+UInt16 DirectoryVersion
+```
+
+键目录版本，固定为 1。
+
+#### `GeoTiffTagInfo::KeyRevision`（字段）
+
+```cpp
+UInt16 KeyRevision
+```
+
+键修订主版本，固定为 1。
+
+#### `GeoTiffTagInfo::MinorRevision`（字段）
+
+```cpp
+UInt16 MinorRevision
+```
+
+键修订次版本，通常为 0。
+
+#### `GeoTiffTagInfo::KeyCount`（字段）
+
+```cpp
+UInt16 KeyCount
+```
+
+GeoKey 条目数量。
+
+#### `GeoTiffTagInfo::FirstKeyId`（字段）
+
+```cpp
+UInt16 FirstKeyId
+```
+
+首个键的编号（1024 为 GTModelTypeGeoKey）。
+
+#### `GeoTiffTagInfo::FirstTagLocation`（字段）
+
+```cpp
+UInt16 FirstTagLocation
+```
+
+首个键的值来源标签，0 表示值直接写在 Value 中。
+
+#### `GeoTiffTagInfo::FirstCount`（字段）
+
+```cpp
+UInt16 FirstCount
+```
+
+首个键的值个数。
+
+#### `GeoTiffTagInfo::FirstValue`（字段）
+
+```cpp
+UInt16 FirstValue
+```
+
+首个键的值，或指向其他 TIFF 标签的偏移。
+
+#### `GeoTiffTag`（类型）
+
+```cpp
+class GeoTiffTag final {
+```
+
+GeoTIFF 键目录解析器。
+
+- 说明：GeoKeyDirectoryTag（34735）是 UInt16 数组：前 4 个元素为版本、修订与 键数量，之后每个键占 4 个 UInt16（键编号、值来源标签、值个数、值）。 本解析器只读取头部与首个键，足以判断坐标系是否写入文件。
+#### `GeoTiffTag::GeoTiffTag`（方法）
+
+```cpp
+GeoTiffTag()
+```
+
+静态类，禁止实例化。
+
+#### `GeoTiffTag::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, GeoTiffTagInfo& info) noexcept
+```
+
+解析键目录载荷。
+
+- 参数 `data`：指向键目录首字节的缓冲。
+- 参数 `length`：可用字节数。
+- 参数 `info`：输出字段。
+- 返回：头部完整时返回 true。
+#### `GeoTiffTag::FindGeoKeyDirectory`（方法）
+
+```cpp
+static bool FindGeoKeyDirectory(const Byte* entries, SizeType entryCount, SizeType& payloadOffset, SizeType& payloadCount) noexcept
+```
+
+在 TIFF 目录项列表中查找 34735 标签。
+
+- 参数 `entries`：目录项数组，每项 12 字节。
+- 参数 `entryCount`：目录项个数。
+- 参数 `payloadOffset`：输出标签值偏移。
+- 参数 `payloadCount`：输出标签值个数。
+- 返回：找到 GeoKeyDirectoryTag 时返回 true。
+## ASL/Formats/GeoUri.h
+
+#### `GeoUri`（类型）
+
+```cpp
+struct GeoUri {
+```
+
+geo URI 摘要。
+
+#### `GeoUri::Latitude`（字段）
+
+```cpp
+double Latitude = 0.0
+```
+
+纬度。
+
+#### `GeoUri::Longitude`（字段）
+
+```cpp
+double Longitude = 0.0
+```
+
+经度。
+
+#### `GeoUri::Altitude`（字段）
+
+```cpp
+double Altitude = 0.0
+```
+
+海拔（未提供时为 0）。
+
+#### `GeoUri::HasAltitude`（字段）
+
+```cpp
+bool HasAltitude = false
+```
+
+是否带海拔。
+
+#### `GeoUri::Uncertainty`（字段）
+
+```cpp
+double Uncertainty = 0.0
+```
+
+不确定性（u 参数，米）。
+
+#### `GeoUri::HasUncertainty`（字段）
+
+```cpp
+bool HasUncertainty = false
+```
+
+是否有不确定性参数。
+
+#### `GeoUri::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GeoUri& uri)
+```
+
+解析 geo URI。
+
+- 参数 `text`：URI 文本。
+- 返回：解析成功返回 true。
+## ASL/Formats/GeohashCode.h
+
+#### `GeohashPoint`（类型）
+
+```cpp
+struct GeohashPoint {
+```
+
+geohash 解码得到的中心点。
+
+#### `GeohashPoint::Latitude`（字段）
+
+```cpp
+Float64 Latitude = 0.0
+```
+
+纬度（度），范围 -90 至 90。
+
+#### `GeohashPoint::Longitude`（字段）
+
+```cpp
+Float64 Longitude = 0.0
+```
+
+经度（度），范围 -180 至 180。
+
+#### `GeohashPoint::Precision`（字段）
+
+```cpp
+SizeType Precision
+```
+
+编码长度，即精度（字符个数）。
+
+#### `GeohashCode`（类型）
+
+```cpp
+class GeohashCode final {
+```
+
+geohash 编解码器。
+
+- 说明：geohash 用 32 个字符（0-9 与除 a、i、l、o 外的 22 个小写字母） 表示一块矩形区域。编码时经度与纬度交替二分：经度先分，每个字符 携带 5 位，字符越多区域越小。解码只能得到格子中心点，精度由 字符个数决定。
+#### `GeohashCode::GeohashCode`（方法）
+
+```cpp
+GeohashCode()
+```
+
+静态类，禁止实例化。
+
+#### `GeohashCode::Encode`（方法）
+
+```cpp
+static SizeType Encode(Float64 latitude, Float64 longitude, SizeType precision, char* buffer, SizeType capacity) noexcept
+```
+
+把经纬度编码为 geohash。
+
+- 参数 `latitude`：纬度，超出范围时按边界截断。
+- 参数 `longitude`：经度，超出范围时按边界截断。
+- 参数 `precision`：编码字符个数，1 至 12。
+- 参数 `buffer`：调用方提供的输出缓冲。
+- 参数 `capacity`：缓冲可容纳的字符数。
+- 返回：写入的字符个数；参数非法或空间不足返回 0。
+#### `GeohashCode::Decode`（方法）
+
+```cpp
+static bool Decode(StringView hash, GeohashPoint& point) noexcept
+```
+
+把 geohash 解码成中心点。
+
+- 参数 `hash`：geohash 文本。
+- 参数 `point`：输出中心点与精度。
+- 返回：编码合法时返回 true。
+#### `GeohashCode::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView hash) noexcept
+```
+
+校验 geohash 文本。
+
+- 参数 `hash`：待校验文本。
+- 返回：长度 1 至 12 且全部字符属于 base32 表时返回 true。
 ## ASL/Formats/GerberLayer.h
 
 #### `GerberAperture`（类型）
@@ -9125,6 +18352,257 @@ static String Write(const Gff3Document& document)
 
 - 参数 `document`：GFF3 文件。
 - 返回：GFF3 文本；特征非法时返回空串。
+## ASL/Formats/Gff3Record.h
+
+#### `Gff3RecordFields`（类型）
+
+```cpp
+struct Gff3RecordFields {
+```
+
+GFF3 记录字段。
+
+#### `Gff3RecordFields::SeqId`（字段）
+
+```cpp
+String SeqId
+```
+
+第 1 列：序列编号。
+
+#### `Gff3RecordFields::Source`（字段）
+
+```cpp
+String Source
+```
+
+第 2 列：来源。
+
+#### `Gff3RecordFields::Type`（字段）
+
+```cpp
+String Type
+```
+
+第 3 列：特征类型。
+
+#### `Gff3RecordFields::Start`（字段）
+
+```cpp
+SizeType Start
+```
+
+第 4 列：起始位置，1 基。
+
+#### `Gff3RecordFields::End`（字段）
+
+```cpp
+SizeType End
+```
+
+第 5 列：结束位置。
+
+#### `Gff3RecordFields::Score`（字段）
+
+```cpp
+String Score
+```
+
+第 6 列：得分文本。
+
+#### `Gff3RecordFields::Strand`（字段）
+
+```cpp
+char Strand = '.'
+```
+
+第 7 列：链方向。
+
+#### `Gff3RecordFields::Phase`（字段）
+
+```cpp
+UInt8 Phase
+```
+
+第 8 列：相位。
+
+#### `Gff3RecordFields::Attributes`（字段）
+
+```cpp
+String Attributes
+```
+
+第 9 列：属性原文。
+
+#### `Gff3RecordFields::AttributeCount`（字段）
+
+```cpp
+SizeType AttributeCount
+```
+
+属性条数，按分号切分。
+
+#### `Gff3Record`（类型）
+
+```cpp
+class Gff3Record final {
+```
+
+GFF3 记录解析器。
+
+- 说明：一行必须由制表符分隔出 9 列，少于 9 列或注释行一律判为无效。 属性列以分号分隔键值对，空属性列计 0 条。
+#### `Gff3Record::Gff3Record`（方法）
+
+```cpp
+Gff3Record()
+```
+
+静态类，禁止实例化。
+
+#### `Gff3Record::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, Gff3RecordFields& fields)
+```
+
+解析单行记录。
+
+- 参数 `line`：一行文本。
+- 参数 `fields`：输出字段。
+- 返回：列数足够且非注释行时返回 true。
+#### `Gff3Record::CountAttributes`（方法）
+
+```cpp
+static SizeType CountAttributes(StringView attributes) noexcept
+```
+
+统计属性条数。
+
+- 参数 `attributes`：属性列文本。
+- 返回：分号分隔的键值对条数。
+#### `Gff3Record::IsComment`（方法）
+
+```cpp
+static bool IsComment(StringView line) noexcept
+```
+
+判断是否为注释行。
+
+- 参数 `line`：一行文本。
+- 返回：以 # 开头时返回 true。
+## ASL/Formats/GifHeader.h
+
+#### `GifHeader`（类型）
+
+```cpp
+struct GifHeader {
+```
+
+GIF 头摘要。
+
+#### `GifHeader::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本文本（87a / 89a）。
+
+#### `GifHeader::Width`（字段）
+
+```cpp
+UInt16 Width
+```
+
+逻辑屏幕宽度。
+
+#### `GifHeader::Height`（字段）
+
+```cpp
+UInt16 Height
+```
+
+逻辑屏幕高度。
+
+#### `GifHeader::HasGlobalColorTable`（字段）
+
+```cpp
+bool HasGlobalColorTable = false
+```
+
+是否带全局调色板。
+
+#### `GifHeader::GlobalColorCount`（字段）
+
+```cpp
+SizeType GlobalColorCount
+```
+
+全局调色板颜色数（2 的幂）。
+
+#### `GifHeader::BackgroundIndex`（字段）
+
+```cpp
+UInt8 BackgroundIndex
+```
+
+背景色索引。
+
+#### `GifHeader::PixelAspectRatio`（字段）
+
+```cpp
+UInt8 PixelAspectRatio
+```
+
+像素宽高比字节（0 表示未指定）。
+
+#### `GifHeader::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+调色板与图像数据的起始偏移。
+
+#### `GifHeaderParser`（类型）
+
+```cpp
+class GifHeaderParser final {
+```
+
+GIF 头解析器。
+
+- 说明：头是 6 字节签名（GIF87a/GIF89a）加 7 字节逻辑屏幕描述符。 描述符的 packed 字段低 3 位给出"颜色数 = 2^(n+1)"， 因此全局调色板字节数要据此推进，否则后续块解析会错位。
+#### `GifHeaderParser::GifHeaderParser`（方法）
+
+```cpp
+GifHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `GifHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, GifHeader& header)
+```
+
+解析 GIF 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `GifHeaderParser::SupportsAnimation`（方法）
+
+```cpp
+static bool SupportsAnimation(const GifHeader& header) noexcept
+```
+
+判断是否为 89a 版本（支持动画扩展）。
+
+- 参数 `header`：头信息。
+- 返回：版本为 89a 返回 true。
 ## ASL/Formats/GifImage.h
 
 #### `GifExtension`（类型）
@@ -9343,6 +18821,89 @@ static String Write(const GifDocument& document)
 
 写出 GIF 字节序列；非法文档返回空串。
 
+## ASL/Formats/GitAttributes.h
+
+#### `GitAttributeRule`（类型）
+
+```cpp
+struct GitAttributeRule {
+```
+
+一条属性规则。
+
+#### `GitAttributeRule::Pattern`（字段）
+
+```cpp
+String Pattern
+```
+
+匹配模式。
+
+#### `GitAttributeRule::Attributes`（字段）
+
+```cpp
+String Attributes
+```
+
+属性串（原样，空格分隔）。
+
+#### `GitAttributeRule::Negated`（字段）
+
+```cpp
+bool Negated = false
+```
+
+是否为否定规则（以 '!' 开头）。
+
+#### `GitAttributes`（类型）
+
+```cpp
+class GitAttributes final {
+```
+
+.gitattributes 解析器。
+
+#### `GitAttributes::GitAttributes`（方法）
+
+```cpp
+GitAttributes()
+```
+
+静态类，禁止实例化。
+
+#### `GitAttributes::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<GitAttributeRule>& rules)
+```
+
+解析规则列表。
+
+- 参数 `text`：文件文本。
+- 参数 `rules`：输出规则（先清空）。
+- 返回：规则个数。
+#### `GitAttributes::MatchLast`（方法）
+
+```cpp
+static const GitAttributeRule* MatchLast( const Collections::List<GitAttributeRule>& rules, StringView fileName)
+```
+
+查找匹配给定文件名的最后一条规则。
+
+- 参数 `rules`：规则列表。
+- 参数 `fileName`：文件名。
+- 返回：命中返回指针，否则 nullptr。
+#### `GitAttributes::HasAttribute`（方法）
+
+```cpp
+static bool HasAttribute(StringView attributes, StringView name)
+```
+
+判断属性串中是否包含指定属性。
+
+- 参数 `attributes`：属性串。
+- 参数 `name`：属性名。
+- 返回：包含返回 true。
 ## ASL/Formats/GitConfig.h
 
 #### `GitConfigEntry`（类型）
@@ -9644,6 +19205,661 @@ static bool Write(const GlbFile& file, std::vector<UInt8>& output)
 - 参数 `file`：容器内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：JSON 与长度都合法时返回 true。
+## ASL/Formats/GltfJson.h
+
+#### `GltfAsset`（类型）
+
+```cpp
+struct GltfAsset {
+```
+
+glTF 资产摘要。
+
+#### `GltfAsset::Version`（字段）
+
+```cpp
+String Version
+```
+
+规范版本（asset.version）。
+
+#### `GltfAsset::Generator`（字段）
+
+```cpp
+String Generator
+```
+
+生成器名称。
+
+#### `GltfAsset::MeshCount`（字段）
+
+```cpp
+SizeType MeshCount
+```
+
+网格个数。
+
+#### `GltfAsset::NodeCount`（字段）
+
+```cpp
+SizeType NodeCount
+```
+
+节点个数。
+
+#### `GltfAsset::MaterialCount`（字段）
+
+```cpp
+SizeType MaterialCount
+```
+
+材质个数。
+
+#### `GltfAsset::BufferCount`（字段）
+
+```cpp
+SizeType BufferCount
+```
+
+缓冲个数。
+
+#### `GltfAsset::SceneNames`（字段）
+
+```cpp
+Collections::List<String> SceneNames
+```
+
+场景名称列表。
+
+#### `GltfJson`（类型）
+
+```cpp
+class GltfJson final {
+```
+
+glTF 解析器。
+
+- 说明：只读顶层计数与 asset 块，不解析 accessor 与二进制缓冲； 数组字段只取长度，因此对超大模型也不会把节点数据全部搬进内存。
+#### `GltfJson::GltfJson`（方法）
+
+```cpp
+GltfJson()
+```
+
+静态类，禁止实例化。
+
+#### `GltfJson::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, GltfAsset& asset, String* error = nullptr)
+```
+
+解析 glTF JSON。
+
+- 参数 `text`：JSON 文本。
+- 参数 `asset`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `GltfJson::IsVersion2`（方法）
+
+```cpp
+static bool IsVersion2(const GltfAsset& asset)
+```
+
+判断是否为 2.x 规范。
+
+- 参数 `asset`：摘要。
+- 返回：版本以 2. 开头返回 true。
+## ASL/Formats/GoModFile.h
+
+#### `GoModuleRequirement`（类型）
+
+```cpp
+struct GoModuleRequirement {
+```
+
+go.mod 依赖项。
+
+#### `GoModuleRequirement::Path`（字段）
+
+```cpp
+String Path
+```
+
+模块路径。
+
+#### `GoModuleRequirement::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本。
+
+#### `GoModuleRequirement::Indirect`（字段）
+
+```cpp
+bool Indirect = false
+```
+
+是否 indirect 依赖。
+
+#### `GoModFile`（类型）
+
+```cpp
+struct GoModFile {
+```
+
+go.mod 摘要。
+
+#### `GoModFile::Module`（字段）
+
+```cpp
+String Module
+```
+
+module 路径。
+
+#### `GoModFile::GoVersion`（字段）
+
+```cpp
+String GoVersion
+```
+
+go 版本。
+
+#### `GoModFile::Requires`（字段）
+
+```cpp
+Collections::List<GoModuleRequirement> Requires
+```
+
+依赖列表。
+
+#### `GoModFile::Parse`（方法）
+
+```cpp
+static GoModFile Parse(StringView text)
+```
+
+解析 go.mod 文本。
+
+- 参数 `text`：文件文本。
+- 返回：解析结果。
+## ASL/Formats/GoSumFile.h
+
+#### `GoSumFields`（类型）
+
+```cpp
+struct GoSumFields {
+```
+
+go.sum 摘要。
+
+#### `GoSumFields::EntryCount`（字段）
+
+```cpp
+SizeType EntryCount
+```
+
+条目数（每个模块版本一行）。
+
+#### `GoSumFields::FirstModule`（字段）
+
+```cpp
+String FirstModule
+```
+
+首个模块路径。
+
+#### `GoSumFields::FirstVersion`（字段）
+
+```cpp
+String FirstVersion
+```
+
+首个模块版本。
+
+#### `GoSumFields::FirstHash`（字段）
+
+```cpp
+String FirstHash
+```
+
+首个模块的校验和。
+
+#### `GoSumFile`（类型）
+
+```cpp
+class GoSumFile final {
+```
+
+go.sum 解析器。
+
+- 说明：每行由空格分成三列：模块路径、版本、校验和。模块路径可以带 /go.mod 后缀 表示只校验其 go.mod 文件；以 # 开头的注释行与空行不计入条目数。
+#### `GoSumFile::GoSumFile`（方法）
+
+```cpp
+GoSumFile()
+```
+
+静态类，禁止实例化。
+
+#### `GoSumFile::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, GoSumFields& fields)
+```
+
+解析 go.sum 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：合法条目数。
+#### `GoSumFile::IsGoModEntry`（方法）
+
+```cpp
+static bool IsGoModEntry(StringView module) noexcept
+```
+
+判断条目是否只针对 go.mod。
+
+- 参数 `module`：模块路径
+- 返回：路径以 /go.mod 结尾时返回 true。
+#### `GoSumFile::IsChecksum`（方法）
+
+```cpp
+static bool IsChecksum(StringView hash) noexcept
+```
+
+判断校验和是否带 h1: 前缀。
+
+- 参数 `hash`：校验和文本。
+- 返回：以 h1: 开头时返回 true。
+## ASL/Formats/GopherUrl.h
+
+#### `GopherUrlInfo`（类型）
+
+```cpp
+struct GopherUrlInfo {
+```
+
+Gopher URL 字段。
+
+#### `GopherUrlInfo::Type`（字段）
+
+```cpp
+char Type = '1'
+```
+
+条目类型字符（0 文本、1 目录、7 搜索等）。
+
+#### `GopherUrlInfo::Host`（字段）
+
+```cpp
+String Host
+```
+
+主机名。
+
+#### `GopherUrlInfo::Port`（字段）
+
+```cpp
+UInt16 Port = 70
+```
+
+端口，缺省 70。
+
+#### `GopherUrlInfo::Selector`（字段）
+
+```cpp
+String Selector
+```
+
+选择器（类型字符之后的路径）。
+
+#### `GopherUrlInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `GopherUrl`（类型）
+
+```cpp
+class GopherUrl final {
+```
+
+Gopher URL 解析器。
+
+- 说明：形如 gopher://example.com:70/1/about：路径首字符是条目类型， 其后（可选的 "/" 之后）是选择器。端口缺省 70，路径缺省时类型取 '1'。
+#### `GopherUrl::GopherUrl`（方法）
+
+```cpp
+GopherUrl()
+```
+
+静态类，禁止实例化。
+
+#### `GopherUrl::DefaultPort`（字段）
+
+```cpp
+static constexpr UInt16 DefaultPort = 70
+```
+
+默认端口。
+
+#### `GopherUrl::Parse`（方法）
+
+```cpp
+static bool Parse(StringView url, GopherUrlInfo& info)
+```
+
+解析 Gopher URL。
+
+- 参数 `url`：URL 文本。
+- 参数 `info`：输出字段。
+- 返回：scheme 与主机都存在返回 true。
+#### `GopherUrl::IsKnownType`（方法）
+
+```cpp
+static bool IsKnownType(char type) noexcept
+```
+
+判断类型字符是否在 RFC 1436 的定义内。
+
+- 参数 `type`：类型字符。
+- 返回：属于 0-9、+、T、g、I、h、s 之一返回 true。
+## ASL/Formats/GptHeader.h
+
+#### `GptGuid`（类型）
+
+```cpp
+struct GptGuid {
+```
+
+GUID（混合端序）。
+
+#### `GptGuid::Bytes`（字段）
+
+```cpp
+Byte Bytes[16] = {}
+```
+
+前三个字段按小端存放的 8 字节原始值。
+
+#### `GptGuid::ToText`（方法）
+
+```cpp
+String ToText() const
+```
+
+格式化为 8-4-4-4-12 文本。
+
+- 返回：GUID 文本。
+#### `GptGuid::IsZero`（方法）
+
+```cpp
+bool IsZero() const noexcept
+```
+
+是否为空 GUID。
+
+- 返回：全零返回 true。
+#### `GptHeader`（类型）
+
+```cpp
+struct GptHeader {
+```
+
+GPT 头摘要。
+
+#### `GptHeader::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+签名是否为 "EFI PART"。
+
+#### `GptHeader::Revision`（字段）
+
+```cpp
+UInt32 Revision
+```
+
+修订版本。
+
+#### `GptHeader::HeaderSize`（字段）
+
+```cpp
+UInt32 HeaderSize
+```
+
+头大小。
+
+#### `GptHeader::PartitionEntryLba`（字段）
+
+```cpp
+UInt64 PartitionEntryLba
+```
+
+分区项起始 LBA。
+
+#### `GptHeader::PartitionEntryCount`（字段）
+
+```cpp
+UInt32 PartitionEntryCount
+```
+
+分区项个数。
+
+#### `GptHeader::PartitionEntrySize`（字段）
+
+```cpp
+UInt32 PartitionEntrySize
+```
+
+单个分区项大小。
+
+#### `GptHeader::DiskGuid`（字段）
+
+```cpp
+GptGuid DiskGuid
+```
+
+磁盘 GUID。
+
+#### `GptHeader::EntryTableBytes`（方法）
+
+```cpp
+UInt64 EntryTableBytes() const noexcept
+```
+
+分区项表总字节数。
+
+- 返回：字节数。
+#### `GptHeaderCodec`（类型）
+
+```cpp
+class GptHeaderCodec final {
+```
+
+GPT 头解析器。
+
+#### `GptHeaderCodec::GptHeaderCodec`（方法）
+
+```cpp
+GptHeaderCodec()
+```
+
+静态类，禁止实例化。
+
+#### `GptHeaderCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SizeType offset, GptHeader& header) noexcept
+```
+
+解析 offset 处的 GPT 头（通常为 512 或 4096）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：头偏移。
+- 参数 `header`：输出摘要。
+- 返回：签名匹配返回 true。
+#### `GptHeaderCodec::NextProbe`（方法）
+
+```cpp
+static SizeType NextProbe(SizeType offset, SizeType sectorSize, bool fromEnd) noexcept
+```
+
+在 GPT 头之后按固定步长查找偏移（如备份头）。
+
+- 参数 `offset`：主头偏移。
+- 参数 `sectorSize`：扇区大小。
+- 参数 `fromEnd`：是否从头向尾部移动。
+- 返回：建议的搜索偏移。
+## ASL/Formats/GptPartitionHeader.h
+
+#### `GptPartitionHeader`（类型）
+
+```cpp
+class GptPartitionHeader final {
+```
+
+GPT 分区表头解析工具。
+
+#### `GptPartitionHeader::GptPartitionHeader`（方法）
+
+```cpp
+GptPartitionHeader()
+```
+
+静态类，禁止实例化。
+
+#### `GptPartitionHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+GPT 头信息。
+
+#### `GptPartitionHeader::Info::Revision`（字段）
+
+```cpp
+UInt32 Revision
+```
+
+修订版本。
+
+#### `GptPartitionHeader::Info::HeaderSize`（字段）
+
+```cpp
+UInt32 HeaderSize
+```
+
+头长度。
+
+#### `GptPartitionHeader::Info::CurrentLba`（字段）
+
+```cpp
+UInt64 CurrentLba
+```
+
+当前 LBA。
+
+#### `GptPartitionHeader::Info::BackupLba`（字段）
+
+```cpp
+UInt64 BackupLba
+```
+
+备份 LBA。
+
+#### `GptPartitionHeader::Info::FirstUsableLba`（字段）
+
+```cpp
+UInt64 FirstUsableLba
+```
+
+首个可用 LBA。
+
+#### `GptPartitionHeader::Info::LastUsableLba`（字段）
+
+```cpp
+UInt64 LastUsableLba
+```
+
+最后可用 LBA。
+
+#### `GptPartitionHeader::Info::PartitionEntryLba`（字段）
+
+```cpp
+UInt64 PartitionEntryLba
+```
+
+分区项数组 LBA。
+
+#### `GptPartitionHeader::Info::PartitionEntryCount`（字段）
+
+```cpp
+UInt32 PartitionEntryCount
+```
+
+分区项数量。
+
+#### `GptPartitionHeader::Info::PartitionEntrySize`（字段）
+
+```cpp
+UInt32 PartitionEntrySize
+```
+
+单项字节数。
+
+#### `GptPartitionHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `GptPartitionHeader::Signature`（方法）
+
+```cpp
+static StringView Signature() noexcept
+```
+
+返回签名视图。
+
+- 返回：签名 "EFI PART"。
+#### `GptPartitionHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 GPT 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `GptPartitionHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 GPT 头关键字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
 ## ASL/Formats/Gpx.h
 
 #### `GpxPoint`（类型）
@@ -9905,6 +20121,86 @@ static bool TryParseCoordinate(StringView text, double& value) noexcept
 - 参数 `text`：文本。
 - 参数 `value`：输出值。
 - 返回：合法返回 true。
+## ASL/Formats/GradleDependencies.h
+
+#### `GradleDependency`（类型）
+
+```cpp
+struct GradleDependency {
+```
+
+Gradle 依赖坐标。
+
+#### `GradleDependency::Configuration`（字段）
+
+```cpp
+String Configuration
+```
+
+配置名（implementation / api / testImplementation 等）。
+
+#### `GradleDependency::Group`（字段）
+
+```cpp
+String Group
+```
+
+group。
+
+#### `GradleDependency::Artifact`（字段）
+
+```cpp
+String Artifact
+```
+
+artifact。
+
+#### `GradleDependency::Version`（字段）
+
+```cpp
+String Version
+```
+
+version（可能为空）。
+
+#### `GradleDependencies`（类型）
+
+```cpp
+class GradleDependencies final {
+```
+
+build.gradle 依赖提取器。
+
+#### `GradleDependencies::GradleDependencies`（方法）
+
+```cpp
+GradleDependencies()
+```
+
+静态类，禁止实例化。
+
+#### `GradleDependencies::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<GradleDependency>& dependencies)
+```
+
+提取所有字符串形式的依赖。
+
+- 参数 `text`：文件文本。
+- 参数 `dependencies`：输出依赖（先清空）。
+- 返回：依赖个数。
+#### `GradleDependencies::Find`（方法）
+
+```cpp
+static const GradleDependency* Find( const Collections::List<GradleDependency>& dependencies, StringView artifact)
+```
+
+按 artifact 查找依赖。
+
+- 参数 `dependencies`：依赖列表。
+- 参数 `artifact`：构件名。
+- 返回：命中返回指针，否则 nullptr。
 ## ASL/Formats/GraphvizDot.h
 
 #### `DotAttribute`（类型）
@@ -10057,6 +20353,467 @@ static String Write(const DotGraph& graph)
 
 - 参数 `graph`：图文档。
 - 返回：DOT 文本；语句非法时返回空串。
+## ASL/Formats/GzipHeader.h
+
+#### `GzipHeader`（类型）
+
+```cpp
+struct GzipHeader {
+```
+
+gzip 成员头摘要。
+
+#### `GzipHeader::CompressionMethod`（字段）
+
+```cpp
+UInt8 CompressionMethod
+```
+
+压缩方法（8 表示 deflate）。
+
+#### `GzipHeader::Flags`（字段）
+
+```cpp
+UInt8 Flags
+```
+
+标志字节。
+
+#### `GzipHeader::ModifiedTime`（字段）
+
+```cpp
+UInt32 ModifiedTime
+```
+
+修改时间（Unix 秒）。
+
+#### `GzipHeader::OperatingSystem`（字段）
+
+```cpp
+UInt8 OperatingSystem
+```
+
+操作系统标识。
+
+#### `GzipHeader::OriginalName`（字段）
+
+```cpp
+String OriginalName
+```
+
+原始文件名（FNAME 标志存在时）。
+
+#### `GzipHeader::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+注释（FCOMMENT 标志存在时）。
+
+#### `GzipHeader::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+头总长度（含各可选字段）。
+
+#### `GzipHeader::HasHeaderCrc`（字段）
+
+```cpp
+bool HasHeaderCrc = false
+```
+
+是否带头校验（FHCRC）。
+
+#### `GzipHeaderParser`（类型）
+
+```cpp
+class GzipHeaderParser final {
+```
+
+gzip 头解析器。
+
+- 说明：固定 10 字节之后按标志位依次出现 FEXTRA（带长度，可跳过）、FNAME、 FCOMMENT（NUL 结尾）与 FHCRC（2 字节）。必须按这个顺序逐个消费， 否则后续字段会错位；返回值给出头长，调用方从这里开始解 deflate 数据。
+#### `GzipHeaderParser::GzipHeaderParser`（方法）
+
+```cpp
+GzipHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `GzipHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, GzipHeader& header)
+```
+
+解析 gzip 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `GzipHeaderParser::HasFlag`（方法）
+
+```cpp
+static bool HasFlag(const GzipHeader& header, UInt8 flag) noexcept
+```
+
+判断标志位是否置位。
+
+- 参数 `header`：头信息。
+- 参数 `flag`：标志位。
+- 返回：置位返回 true。
+## ASL/Formats/GzipHeaderParse.h
+
+#### `GzipHeaderParse`（类型）
+
+```cpp
+class GzipHeaderParse final {
+```
+
+Gzip 头解析工具。
+
+#### `GzipHeaderParse::GzipHeaderParse`（方法）
+
+```cpp
+GzipHeaderParse()
+```
+
+静态类，禁止实例化。
+
+#### `GzipHeaderParse::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+Gzip 头信息。
+
+#### `GzipHeaderParse::Info::Flags`（字段）
+
+```cpp
+UInt8 Flags
+```
+
+标志字节。
+
+#### `GzipHeaderParse::Info::ModificationTime`（字段）
+
+```cpp
+UInt32 ModificationTime
+```
+
+修改时间（Unix 秒）。
+
+#### `GzipHeaderParse::Info::ExtraFlags`（字段）
+
+```cpp
+UInt8 ExtraFlags
+```
+
+额外标志。
+
+#### `GzipHeaderParse::Info::OperatingSystem`（字段）
+
+```cpp
+UInt8 OperatingSystem
+```
+
+操作系统代码。
+
+#### `GzipHeaderParse::Info::IsText`（字段）
+
+```cpp
+bool IsText = false
+```
+
+文本标志。
+
+#### `GzipHeaderParse::Info::HasExtra`（字段）
+
+```cpp
+bool HasExtra = false
+```
+
+额外字段标志。
+
+#### `GzipHeaderParse::Info::HasName`（字段）
+
+```cpp
+bool HasName = false
+```
+
+文件名标志。
+
+#### `GzipHeaderParse::Info::HasComment`（字段）
+
+```cpp
+bool HasComment = false
+```
+
+注释标志。
+
+#### `GzipHeaderParse::Info::HasHeaderCrc`（字段）
+
+```cpp
+bool HasHeaderCrc = false
+```
+
+头校验标志。
+
+#### `GzipHeaderParse::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `GzipHeaderParse::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 Gzip 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `GzipHeaderParse::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 Gzip 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `GzipHeaderParse::OperatingSystemName`（方法）
+
+```cpp
+static StringView OperatingSystemName(UInt8 os) noexcept
+```
+
+返回操作系统代码名称。
+
+- 参数 `os`：操作系统代码。
+- 返回：名称视图。
+## ASL/Formats/H264Nal.h
+
+#### `H264NalHeader`（类型）
+
+```cpp
+struct H264NalHeader {
+```
+
+NAL 单元头摘要。
+
+#### `H264NalHeader::Forbidden`（字段）
+
+```cpp
+bool Forbidden = false
+```
+
+是否禁止位（应为 0）。
+
+#### `H264NalHeader::ReferenceIdc`（字段）
+
+```cpp
+UInt8 ReferenceIdc
+```
+
+nal_ref_idc（0-3）。
+
+#### `H264NalHeader::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+NAL 类型（1 非 IDR 片、5 IDR 片、7 SPS、8 PPS 等）。
+
+#### `H264Nal`（类型）
+
+```cpp
+class H264Nal final {
+```
+
+H.264 解析器。
+
+#### `H264Nal::H264Nal`（方法）
+
+```cpp
+H264Nal()
+```
+
+静态类，禁止实例化。
+
+#### `H264Nal::ParseHeader`（方法）
+
+```cpp
+static bool ParseHeader(const Byte* data, SizeType count, H264NalHeader& header) noexcept
+```
+
+解析 NAL 头（起始码之后）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `header`：输出头。
+- 返回：成功返回 true。
+#### `H264Nal::IsIdr`（方法）
+
+```cpp
+static bool IsIdr(const H264NalHeader& header) noexcept
+```
+
+是否为 IDR 片。
+
+- 参数 `header`：NAL 头。
+- 返回：IDR 返回 true。
+#### `H264Nal::IsParameterSet`（方法）
+
+```cpp
+static bool IsParameterSet(const H264NalHeader& header) noexcept
+```
+
+是否为参数集（SPS 7 / PPS 8）。
+
+- 参数 `header`：NAL 头。
+- 返回：参数集返回 true。
+#### `H264Nal::FindStartCode`（方法）
+
+```cpp
+static SizeType FindStartCode(const Byte* data, SizeType count, SizeType from = 0) noexcept
+```
+
+查找 Annex-B 起始码位置。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `from`：起始偏移。
+- 返回：起始码偏移（3 或 4 字节）；未找到返回 count。
+## ASL/Formats/HarArchive.h
+
+#### `HarRequestEntry`（类型）
+
+```cpp
+struct HarRequestEntry {
+```
+
+HAR 中的一次请求。
+
+#### `HarRequestEntry::Method`（字段）
+
+```cpp
+String Method
+```
+
+HTTP 方法。
+
+#### `HarRequestEntry::Url`（字段）
+
+```cpp
+String Url
+```
+
+请求 URL。
+
+#### `HarRequestEntry::Status`（字段）
+
+```cpp
+Int32 Status
+```
+
+响应状态码。
+
+#### `HarRequestEntry::TimeMilliseconds`（字段）
+
+```cpp
+Int64 TimeMilliseconds
+```
+
+耗时（毫秒）。
+
+#### `HarArchive`（类型）
+
+```cpp
+struct HarArchive {
+```
+
+HAR 摘要。
+
+#### `HarArchive::Version`（字段）
+
+```cpp
+String Version
+```
+
+HAR 版本（log.version）。
+
+#### `HarArchive::Creator`（字段）
+
+```cpp
+String Creator
+```
+
+创建者名称。
+
+#### `HarArchive::Entries`（字段）
+
+```cpp
+Collections::List<HarRequestEntry> Entries
+```
+
+请求列表。
+
+#### `HarArchiveParser`（类型）
+
+```cpp
+class HarArchiveParser final {
+```
+
+HAR 解析器。
+
+- 说明：只需沿 log → entries[] → request/response 取三层字段， 因此直接用 JSON DOM 读取而不再另建模型；缺失字段一律留默认值， 单个条目字段不全也不会影响其余条目。
+#### `HarArchiveParser::HarArchiveParser`（方法）
+
+```cpp
+HarArchiveParser()
+```
+
+静态类，禁止实例化。
+
+#### `HarArchiveParser::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, HarArchive& archive, String* error = nullptr)
+```
+
+解析 HAR 文本。
+
+- 参数 `text`：JSON 文本。
+- 参数 `archive`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `HarArchiveParser::CountMethod`（方法）
+
+```cpp
+static SizeType CountMethod(const HarArchive& archive, StringView method)
+```
+
+统计指定方法出现的次数。
+
+- 参数 `archive`：摘要。
+- 参数 `method`：HTTP 方法。
+- 返回：次数。
 ## ASL/Formats/HarFile.h
 
 #### `HarNameValue`（类型）
@@ -10369,6 +21126,420 @@ String ToJson(bool pretty = true) const
 
 - 参数 `pretty`：是否多行缩进输出。
 - 返回：JSON 文本。
+## ASL/Formats/HashidsDecode.h
+
+#### `HashidsDecodeInfo`（类型）
+
+```cpp
+struct HashidsDecodeInfo {
+```
+
+Hashids 编码参数。
+
+#### `HashidsDecodeInfo::Alphabet`（字段）
+
+```cpp
+String Alphabet = "abcdefghijklmnopqrstuvwxyz012345"
+```
+
+自定义字母表（至少 16 个互不相同的字符，不能含逗号）。
+
+#### `HashidsDecodeInfo::Salt`（字段）
+
+```cpp
+String Salt
+```
+
+盐；其长度用于旋转字母表索引，为空表示不旋转。
+
+#### `HashidsDecode`（类型）
+
+```cpp
+class HashidsDecode final {
+```
+
+Hashids 简化编解码器。
+
+- 说明：真实 hashids 还包含抽签、保护字符与拆分洗牌，这里只保留"自定义字母表 + 盐" 的核心语义：哈希按分隔符切成若干块，每块是字母表进制的大整数，取位时索引按 盐长度旋转（digit = (字母表下标 + 基数 - 盐长度 % 基数) % 基数）。
+#### `HashidsDecode::HashidsDecode`（方法）
+
+```cpp
+HashidsDecode()
+```
+
+静态类，禁止实例化。
+
+#### `HashidsDecode::Decode`（方法）
+
+```cpp
+static SizeType Decode(StringView hash, StringView alphabet, StringView salt, UInt64* output, SizeType capacity) noexcept
+```
+
+把哈希解码成整数序列。
+
+- 参数 `hash`：哈希文本。
+- 参数 `alphabet`：自定义字母表。
+- 参数 `salt`：盐。
+- 参数 `output`：调用方数组。
+- 参数 `capacity`：数组容量。
+- 返回：解码出的整数个数；参数非法或含越界字符返回 0。
+#### `HashidsDecode::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt64* values, SizeType count, StringView alphabet, StringView salt, char* output, SizeType capacity) noexcept
+```
+
+把整数序列编码成哈希文本（不写结尾 NUL）。
+
+- 参数 `values`：整数数组。
+- 参数 `count`：整数个数。
+- 参数 `alphabet`：自定义字母表。
+- 参数 `salt`：盐。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数；参数非法或容量不足返回 0。
+#### `HashidsDecode::IsValidAlphabet`（方法）
+
+```cpp
+static bool IsValidAlphabet(StringView alphabet) noexcept
+```
+
+判断字母表是否可用。
+
+- 参数 `alphabet`：字母表。
+- 返回：长度不小于 16、字符互不相同且不含逗号返回 true。
+## ASL/Formats/HclLite.h
+
+#### `HclEntry`（类型）
+
+```cpp
+struct HclEntry {
+```
+
+HCL 条目。
+
+#### `HclEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名（块类型或属性名）。
+
+#### `HclEntry::Labels`（字段）
+
+```cpp
+String Labels
+```
+
+标签串（块头引号标签以空格连接）。
+
+#### `HclEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值（字符串去引号；其它原样）。
+
+#### `HclEntry::Depth`（字段）
+
+```cpp
+Int32 Depth
+```
+
+嵌套深度。
+
+#### `HclEntry::IsBlock`（字段）
+
+```cpp
+bool IsBlock = false
+```
+
+是否为块头。
+
+#### `HclLite`（类型）
+
+```cpp
+class HclLite final {
+```
+
+HCL 轻量解析器（块头与字符串/数字属性）。
+
+#### `HclLite::HclLite`（方法）
+
+```cpp
+HclLite()
+```
+
+静态类，禁止实例化。
+
+#### `HclLite::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<HclEntry>& entries)
+```
+
+提取块头与简单属性。
+
+- 参数 `text`：HCL 文本。
+- 参数 `entries`：输出条目（先清空）。
+- 返回：条目个数。
+#### `HclLite::Find`（方法）
+
+```cpp
+static const HclEntry* Find(const Collections::List<HclEntry>& entries, StringView key)
+```
+
+按键名查找第一个条目。
+
+- 参数 `entries`：条目列表。
+- 参数 `key`：键名。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/Hdf5Signature.h
+
+#### `Hdf5SignatureInfo`（类型）
+
+```cpp
+struct Hdf5SignatureInfo {
+```
+
+HDF5 签名与超块字段。
+
+#### `Hdf5SignatureInfo::SuperblockVersion`（字段）
+
+```cpp
+UInt8 SuperblockVersion
+```
+
+超块版本号。
+
+#### `Hdf5SignatureInfo::OffsetSize`（字段）
+
+```cpp
+UInt8 OffsetSize
+```
+
+偏移字段字节数。
+
+#### `Hdf5SignatureInfo::LengthSize`（字段）
+
+```cpp
+UInt8 LengthSize
+```
+
+长度字段字节数。
+
+#### `Hdf5SignatureInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+签名与超块是否都有效。
+
+#### `Hdf5Signature`（类型）
+
+```cpp
+class Hdf5Signature final {
+```
+
+HDF5 签名解析器。
+
+- 说明：文件以 8 字节签名 0x89 HDF 回车 换行 0x1A 换行 开头，紧随超块： 第 8 字节是超块版本，第 13、14 字节分别是偏移与长度字段的字节数。
+#### `Hdf5Signature::Hdf5Signature`（方法）
+
+```cpp
+Hdf5Signature()
+```
+
+静态类，禁止实例化。
+
+#### `Hdf5Signature::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Hdf5SignatureInfo& info)
+```
+
+解析签名与超块字段。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：签名匹配且缓冲足够时返回 true。
+#### `Hdf5Signature::IsSignature`（方法）
+
+```cpp
+static bool IsSignature(const Byte* data, SizeType length) noexcept
+```
+
+判断 8 字节签名是否匹配。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：签名一致时返回 true。
+## ASL/Formats/HeaderReadKernels.h
+
+#### `HeaderReadKernels`（类型）
+
+```cpp
+class HeaderReadKernels final {
+```
+
+二进制头读取内核工具。
+
+#### `HeaderReadKernels::HeaderReadKernels`（方法）
+
+```cpp
+HeaderReadKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderReadKernels::ReadU16BE`（方法）
+
+```cpp
+static UInt16 ReadU16BE(const UInt8* data) noexcept
+```
+
+读取大端 16 位无符号整数。
+
+- 参数 `data`：至少 2 字节。
+- 返回：读取值。
+#### `HeaderReadKernels::ReadU32BE`（方法）
+
+```cpp
+static UInt32 ReadU32BE(const UInt8* data) noexcept
+```
+
+读取大端 32 位无符号整数。
+
+- 参数 `data`：至少 4 字节。
+- 返回：读取值。
+#### `HeaderReadKernels::ReadU32LE`（方法）
+
+```cpp
+static UInt32 ReadU32LE(const UInt8* data) noexcept
+```
+
+读取小端 32 位无符号整数。
+
+- 参数 `data`：至少 4 字节。
+- 返回：读取值。
+#### `HeaderReadKernels::MagicEquals`（方法）
+
+```cpp
+static bool MagicEquals(const UInt8* data, SizeType length, const UInt8* magic, SizeType magicLength) noexcept
+```
+
+比较缓冲区前缀与魔数字节。
+
+- 参数 `data`：输入缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `magic`：魔数字节。
+- 参数 `magicLength`：魔数长度。
+- 返回：前缀一致返回 true。
+#### `HeaderReadKernels::IsPrintableAscii`（方法）
+
+```cpp
+static bool IsPrintableAscii(StringView text) noexcept
+```
+
+判断文本是否全部由可打印 ASCII 组成。
+
+- 参数 `text`：输入文本。
+- 返回：全部可打印（含空串）返回 true。
+## ASL/Formats/HeifBoxHeader.h
+
+#### `HeifBoxHeaderInfo`（类型）
+
+```cpp
+struct HeifBoxHeaderInfo {
+```
+
+ISOBMFF box 头部字段。
+
+#### `HeifBoxHeaderInfo::Type`（字段）
+
+```cpp
+String Type
+```
+
+box 类型的四个 ASCII 字符（如 ftyp、meta、mdat）。
+
+#### `HeifBoxHeaderInfo::Length`（字段）
+
+```cpp
+UInt64 Length
+```
+
+box 总字节数；0 表示延伸到文件末尾。
+
+#### `HeifBoxHeaderInfo::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize = 8
+```
+
+头部字节数（8 或 16）。
+
+#### `HeifBoxHeaderInfo::UsesLargeLength`（字段）
+
+```cpp
+bool UsesLargeLength = false
+```
+
+是否使用 64 位扩展长度。
+
+#### `HeifBoxHeader`（类型）
+
+```cpp
+class HeifBoxHeader final {
+```
+
+ISOBMFF box 头部解析器。
+
+- 说明：头部为 4 字节大端长度加 4 字节类型。长度为 1 时紧随其后 8 字节大端 largesize（头部共 16 字节）；长度为 0 表示 box 一直延续到文件末尾；长度在 2~7 之间属于非法值。
+#### `HeifBoxHeader::HeifBoxHeader`（方法）
+
+```cpp
+HeifBoxHeader()
+```
+
+静态类，禁止实例化。
+
+#### `HeifBoxHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, HeifBoxHeaderInfo& info)
+```
+
+解析 box 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：头部完整且长度合法返回 true。
+#### `HeifBoxHeader::IsContainerType`（方法）
+
+```cpp
+static bool IsContainerType(StringView type) noexcept
+```
+
+判断是否为容器型 box（内部还嵌套 box）。
+
+- 参数 `type`：box 类型。
+- 返回：类型属于容器集合返回 true。
+#### `HeifBoxHeader::PayloadOffset`（方法）
+
+```cpp
+static SizeType PayloadOffset(const HeifBoxHeaderInfo& info) noexcept
+```
+
+计算负载起始偏移（头部之后）。
+
+- 参数 `info`：头部字段。
+- 返回：负载在 box 内的偏移。
 ## ASL/Formats/Hl7.h
 
 #### `Hl7Segment`（类型）
@@ -10461,6 +21632,124 @@ static String EscapeComponent(StringView text)
 
 - 参数 `text`：原文。
 - 返回：转义后的文本（不含 ^ 分隔符）。
+## ASL/Formats/HlsPlaylist.h
+
+#### `HlsSegment`（类型）
+
+```cpp
+struct HlsSegment {
+```
+
+HLS 分片。
+
+#### `HlsSegment::Uri`（字段）
+
+```cpp
+String Uri
+```
+
+分片地址。
+
+#### `HlsSegment::Duration`（字段）
+
+```cpp
+Float64 Duration = 0.0
+```
+
+时长（秒）。
+
+#### `HlsSegment::Discontinuity`（字段）
+
+```cpp
+bool Discontinuity = false
+```
+
+是否为不连续序列的起点。
+
+#### `HlsMediaPlaylist`（类型）
+
+```cpp
+struct HlsMediaPlaylist {
+```
+
+HLS 媒体播放列表摘要。
+
+#### `HlsMediaPlaylist::HasHeader`（字段）
+
+```cpp
+bool HasHeader = false
+```
+
+是否以 #EXTM3U 开头。
+
+#### `HlsMediaPlaylist::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+EXT-X-VERSION。
+
+#### `HlsMediaPlaylist::TargetDuration`（字段）
+
+```cpp
+UInt32 TargetDuration
+```
+
+EXT-X-TARGETDURATION（秒）。
+
+#### `HlsMediaPlaylist::MediaSequence`（字段）
+
+```cpp
+UInt64 MediaSequence
+```
+
+EXT-X-MEDIA-SEQUENCE。
+
+#### `HlsMediaPlaylist::HasEndList`（字段）
+
+```cpp
+bool HasEndList = false
+```
+
+是否为点播（存在 EXT-X-ENDLIST）。
+
+#### `HlsMediaPlaylist::Segments`（字段）
+
+```cpp
+Collections::List<HlsSegment> Segments
+```
+
+分片列表。
+
+#### `HlsPlaylist`（类型）
+
+```cpp
+class HlsPlaylist final {
+```
+
+HLS 媒体播放列表解析器。
+
+- 说明：#EXTINF 行给出时长（秒，可带小数）与可选标题，紧随其后的地址行 才是分片 URI；#EXT-X-DISCONTINUITY 标记会作用到下一个分片上。 主播放列表（含 EXT-X-STREAM-INF）在这里按普通行忽略，只统计分片。
+#### `HlsPlaylist::HlsPlaylist`（方法）
+
+```cpp
+HlsPlaylist()
+```
+
+静态类，禁止实例化。
+
+#### `HlsPlaylist::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, HlsMediaPlaylist& playlist)
+```
+
+解析播放列表。
+
+- 参数 `text`：M3U8 文本。
+- 参数 `playlist`：输出摘要。
+- 返回：分片条数。
 ## ASL/Formats/HostsFile.h
 
 #### `HostsEntry`（类型）
@@ -10563,6 +21852,249 @@ static bool Parse(StringView line, String& ip, String& host)
 - 参数 `ip`：输出 IP 文本（先清空）。
 - 参数 `host`：输出主机名（先清空）。
 - 返回：同时存在 IP 与主机名返回 true。
+## ASL/Formats/HtaccessRules.h
+
+#### `HtaccessDirective`（类型）
+
+```cpp
+struct HtaccessDirective {
+```
+
+.htaccess 指令行。
+
+#### `HtaccessDirective::Name`（字段）
+
+```cpp
+String Name
+```
+
+指令名（大小写不敏感比较，保留原样）。
+
+#### `HtaccessDirective::Argument`（字段）
+
+```cpp
+String Argument
+```
+
+参数原文。
+
+#### `HtaccessDirective::Scope`（字段）
+
+```cpp
+String Scope
+```
+
+所在区块（如 IfModule mod_rewrite.c）。
+
+#### `HtaccessRules`（类型）
+
+```cpp
+class HtaccessRules final {
+```
+
+.htaccess 解析器。
+
+#### `HtaccessRules::HtaccessRules`（方法）
+
+```cpp
+HtaccessRules()
+```
+
+静态类，禁止实例化。
+
+#### `HtaccessRules::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<HtaccessDirective>& directives)
+```
+
+解析指令列表。
+
+- 参数 `text`：文件文本。
+- 参数 `directives`：输出指令（先清空）。
+- 返回：指令个数。
+#### `HtaccessRules::CountOf`（方法）
+
+```cpp
+static SizeType CountOf(const Collections::List<HtaccessDirective>& directives, StringView name)
+```
+
+统计指定指令出现次数（大小写不敏感）。
+
+- 参数 `directives`：指令列表。
+- 参数 `name`：指令名。
+- 返回：次数。
+## ASL/Formats/HtmlMetaTags.h
+
+#### `HtmlMetaTagsInfo`（类型）
+
+```cpp
+struct HtmlMetaTagsInfo {
+```
+
+单条 meta 标签字段。
+
+#### `HtmlMetaTagsInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+name 或 property 属性的值。
+
+#### `HtmlMetaTagsInfo::Content`（字段）
+
+```cpp
+String Content
+```
+
+content 属性的值。
+
+#### `HtmlMetaTagsInfo::IsProperty`（字段）
+
+```cpp
+bool IsProperty = false
+```
+
+键是否取自 property 属性。
+
+#### `HtmlMetaTags`（类型）
+
+```cpp
+class HtmlMetaTags final {
+```
+
+HTML meta 标签抽取器。
+
+- 说明：逐个定位 meta 起始标签并按 > 截断，再从中取 name、property、 content 三个属性；没有 name 也没有 property 的标签跳过不计数。 结果写入调用方数组，超出容量时只计数不写入。
+#### `HtmlMetaTags::HtmlMetaTags`（方法）
+
+```cpp
+HtmlMetaTags()
+```
+
+静态类，禁止实例化。
+
+#### `HtmlMetaTags::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView html, HtmlMetaTagsInfo* output, SizeType capacity)
+```
+
+抽取全部 meta 标签。
+
+- 参数 `html`：HTML 文本。
+- 参数 `output`：调用方数组，可为空。
+- 参数 `capacity`：数组容量。
+- 返回：命中的 meta 标签总数。
+#### `HtmlMetaTags::Attribute`（方法）
+
+```cpp
+static StringView Attribute(StringView tag, StringView name)
+```
+
+取标签里的属性值。
+
+- 参数 `tag`：标签文本。
+- 参数 `name`：属性名。
+- 返回：属性值；未找到返回空视图。
+## ASL/Formats/HumansTxt.h
+
+#### `HumansEntry`（类型）
+
+```cpp
+struct HumansEntry {
+```
+
+humans.txt 的一条键值记录。
+
+#### `HumansEntry::Section`（字段）
+
+```cpp
+String Section
+```
+
+所属小节（如 TEAM）。
+
+#### `HumansEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名（冒号之前）。
+
+#### `HumansEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+值（冒号之后）。
+
+#### `HumansTxtDocument`（类型）
+
+```cpp
+struct HumansTxtDocument {
+```
+
+humans.txt 摘要。
+
+#### `HumansTxtDocument::Entries`（字段）
+
+```cpp
+Collections::List<HumansEntry> Entries
+```
+
+记录列表。
+
+#### `HumansTxtDocument::Sections`（字段）
+
+```cpp
+Collections::List<String> Sections
+```
+
+小节列表（按出现顺序去重）。
+
+#### `HumansTxt`（类型）
+
+```cpp
+class HumansTxt final {
+```
+
+humans.txt 解析器。
+
+- 说明：文件由 "/ * 小节名 * /" 分段，段内是 "键: 值" 这样的行； 以 # 开头的是注释。这里把每条记录连同其所属小节一起输出， 便于按小节过滤或整体转成字典。
+#### `HumansTxt::HumansTxt`（方法）
+
+```cpp
+HumansTxt()
+```
+
+静态类，禁止实例化。
+
+#### `HumansTxt::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, HumansTxtDocument& document)
+```
+
+解析 humans.txt 文本。
+
+- 参数 `text`：文本。
+- 参数 `document`：输出摘要。
+- 返回：记录条数。
+#### `HumansTxt::CountInSection`（方法）
+
+```cpp
+static SizeType CountInSection(const HumansTxtDocument& document, StringView section)
+```
+
+按小节统计记录条数。
+
+- 参数 `document`：摘要。
+- 参数 `section`：小节名。
+- 返回：条数。
 ## ASL/Formats/ICalendar.h
 
 #### `RecurrenceFrequency`（类型）
@@ -11633,6 +23165,183 @@ static bool ExpandEvent(const CalendarEvent& event, const Time::DateTime& window
 - 参数 `out`：输出列表；失败时被清空。
 - 参数 `error`：失败原因；成功时被清空。
 - 返回：成功时为 true（"窗口内没有实例"也返回 true）。
+## ASL/Formats/IcalProperty.h
+
+#### `IcalPropertyInfo`（类型）
+
+```cpp
+struct IcalPropertyInfo {
+```
+
+iCalendar 统计字段。
+
+#### `IcalPropertyInfo::EventCount`（字段）
+
+```cpp
+SizeType EventCount
+```
+
+VEVENT 块数量。
+
+#### `IcalPropertyInfo::FirstStart`（字段）
+
+```cpp
+String FirstStart
+```
+
+首个 DTSTART 的值。
+
+#### `IcalPropertyInfo::IsCalendar`（字段）
+
+```cpp
+bool IsCalendar = false
+```
+
+是否含 BEGIN:VCALENDAR。
+
+#### `IcalPropertyInfo::HasCalendarEnd`（字段）
+
+```cpp
+bool HasCalendarEnd = false
+```
+
+是否含 END:VCALENDAR。
+
+#### `IcalProperty`（类型）
+
+```cpp
+class IcalProperty final {
+```
+
+iCalendar 属性解析器。
+
+- 说明：只做文本级统计：按 CRLF 或 LF 分行，"BEGIN:VEVENT" 计数即事件数，首个 "DTSTART" 之后的冒号到行尾为该事件的开始时间（带 TZID 等参数时同样适用）。
+#### `IcalProperty::IcalProperty`（方法）
+
+```cpp
+IcalProperty()
+```
+
+静态类，禁止实例化。
+
+#### `IcalProperty::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, IcalPropertyInfo& info)
+```
+
+统计日历内容。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出字段。
+- 返回：至少含一个 VEVENT 块返回 true。
+#### `IcalProperty::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView text, StringView needle) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `text`：文本。
+- 参数 `needle`：子串。
+- 返回：出现次数；子串为空返回 0。
+## ASL/Formats/IcalendarRrule.h
+
+#### `IcalendarRule`（类型）
+
+```cpp
+struct IcalendarRule {
+```
+
+RRULE 重复规则。
+
+#### `IcalendarRule::Frequency`（字段）
+
+```cpp
+String Frequency
+```
+
+频率（DAILY / WEEKLY / MONTHLY / YEARLY）。
+
+#### `IcalendarRule::Interval`（字段）
+
+```cpp
+UInt32 Interval = 1
+```
+
+间隔倍数，缺省 1。
+
+#### `IcalendarRule::Count`（字段）
+
+```cpp
+UInt32 Count
+```
+
+重复次数，0 表示未指定。
+
+#### `IcalendarRule::Until`（字段）
+
+```cpp
+String Until
+```
+
+截止时间（UNTIL 的原始文本）。
+
+#### `IcalendarRule::ByDay`（字段）
+
+```cpp
+String ByDay
+```
+
+星期列表（BYDAY 的原始文本）。
+
+#### `IcalendarRule::ByMonthDay`（字段）
+
+```cpp
+String ByMonthDay
+```
+
+每月第几号（BYMONTHDAY 的原始文本）。
+
+#### `IcalendarRrule`（类型）
+
+```cpp
+class IcalendarRrule final {
+```
+
+RRULE 解析器。
+
+- 说明：规则是"分号分隔的键值对"，键名固定而值可为逗号列表； 这里只把常用键提取成字段，其余键被忽略但仍计入键值对总数， 便于调用方判断是否含有未支持的条件。
+#### `IcalendarRrule::IcalendarRrule`（方法）
+
+```cpp
+IcalendarRrule()
+```
+
+静态类，禁止实例化。
+
+#### `IcalendarRrule::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, IcalendarRule& rule)
+```
+
+解析 RRULE 行。
+
+- 参数 `text`：形如 "RRULE:FREQ=WEEKLY;INTERVAL=2" 的文本。
+- 参数 `rule`：输出规则。
+- 返回：解析出的键值对个数。
+#### `IcalendarRrule::IsWeekly`（方法）
+
+```cpp
+static bool IsWeekly(const IcalendarRule& rule)
+```
+
+判断是否为按周重复。
+
+- 参数 `rule`：规则。
+- 返回：频率为 WEEKLY 返回 true。
 ## ASL/Formats/IccProfile.h
 
 #### `IccTag`（类型）
@@ -11775,6 +23484,104 @@ static bool Parse(const UInt8* data, SizeType size, IccProfile& profile)
 - 参数 `size`：字节数。
 - 参数 `profile`：输出；失败时保持原值。
 - 返回：头、签名与标签表都合法时返回 true。
+## ASL/Formats/Icd10Code.h
+
+#### `Icd10Fields`（类型）
+
+```cpp
+struct Icd10Fields {
+```
+
+ICD-10 编码拆解结果。
+
+#### `Icd10Fields::Code`（字段）
+
+```cpp
+String Code
+```
+
+规范化后的编码（不含小数点）。
+
+#### `Icd10Fields::Chapter`（字段）
+
+```cpp
+String Chapter
+```
+
+章字母（首位，如 A 表示传染病章）。
+
+#### `Icd10Fields::Category`（字段）
+
+```cpp
+String Category
+```
+
+类目（第 2 至第 3 位的两位数字）。
+
+#### `Icd10Fields::Subcategory`（字段）
+
+```cpp
+String Subcategory
+```
+
+亚目（小数点之后的 1 至 4 位）。
+
+#### `Icd10Fields::HasDot`（字段）
+
+```cpp
+bool HasDot = false
+```
+
+是否带小数点书写。
+
+#### `Icd10Code`（类型）
+
+```cpp
+class Icd10Code final {
+```
+
+ICD-10 编码解析器。
+
+- 说明：ICD-10 编码形如 A00 到 Z99，可再带一个小数点和 1 至 4 位亚目， 例如 I10、E11.9、S72.001。临床系统里也常见省略小数点的写法 （E119），因此 Normalize 会把小数点去掉后再比较。
+#### `Icd10Code::Icd10Code`（方法）
+
+```cpp
+Icd10Code()
+```
+
+静态类，禁止实例化。
+
+#### `Icd10Code::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, Icd10Fields& fields)
+```
+
+解析编码。
+
+- 参数 `code`：待解析文本。
+- 参数 `fields`：输出字段。
+- 返回：编码合法时返回 true。
+#### `Icd10Code::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验编码结构。
+
+- 参数 `code`：待校验文本。
+- 返回：章字母 + 两位数字 + 可选小数点 + 至多 4 位亚目时返回 true。
+#### `Icd10Code::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView code)
+```
+
+去掉小数点后的规范形式。
+
+- 参数 `code`：原始文本。
+- 返回：不含小数点的编码；入参非法时原样返回。
 ## ASL/Formats/IcmpMessage.h
 
 #### `IcmpDocument`（类型）
@@ -11865,6 +23672,114 @@ static String Write(const IcmpDocument& packet)
 
 写出 ICMP 报文并重算校验和；非法报文返回空串。
 
+## ASL/Formats/Icmpv6Header.h
+
+#### `Icmpv6HeaderInfo`（类型）
+
+```cpp
+struct Icmpv6HeaderInfo {
+```
+
+ICMPv6 报文头字段。
+
+#### `Icmpv6HeaderInfo::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+报文类型（1 目标不可达、128 Echo 请求、135 邻居请求等）。
+
+#### `Icmpv6HeaderInfo::Code`（字段）
+
+```cpp
+UInt8 Code
+```
+
+类型对应的代码。
+
+#### `Icmpv6HeaderInfo::Checksum`（字段）
+
+```cpp
+UInt16 Checksum
+```
+
+报文校验和（含 IPv6 伪首部）。
+
+#### `Icmpv6HeaderInfo::Kind`（字段）
+
+```cpp
+String Kind
+```
+
+类型的中文可读名称。
+
+#### `Icmpv6HeaderInfo::IsEcho`（字段）
+
+```cpp
+bool IsEcho = false
+```
+
+是否属于 Echo 请求或应答（128、129）。
+
+#### `Icmpv6HeaderInfo::IsNdp`（字段）
+
+```cpp
+bool IsNdp = false
+```
+
+是否属于邻居发现报文（133 至 136）。
+
+#### `Icmpv6Header`（类型）
+
+```cpp
+class Icmpv6Header final {
+```
+
+ICMPv6 报文头解析器。
+
+- 说明：ICMPv6 头 4 字节：类型、代码、校验和。类型决定后续字段的含义： 128 与 129 是 Echo 请求与应答，携带标识符与序号；133 至 136 属于 邻居发现，分别是路由器请求、路由器通告、邻居请求与邻居通告。 校验和覆盖 IPv6 伪首部，单看报文本身无法验证。
+#### `Icmpv6Header::Icmpv6Header`（方法）
+
+```cpp
+Icmpv6Header()
+```
+
+静态类，禁止实例化。
+
+#### `Icmpv6Header::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Icmpv6HeaderInfo& info) noexcept
+```
+
+解析报文头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：缓冲不小于 4 字节时返回 true。
+#### `Icmpv6Header::TypeName`（方法）
+
+```cpp
+static StringView TypeName(UInt8 type) noexcept
+```
+
+把类型编号翻译成名称。
+
+- 参数 `type`：类型编号。
+- 返回：名称视图；未知类型返回 Unknown。
+#### `Icmpv6Header::IsWellFormed`（方法）
+
+```cpp
+static bool IsWellFormed(const Byte* data, SizeType length) noexcept
+```
+
+校验头部长度。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：缓冲不小于 4 字节时返回 true。
 ## ASL/Formats/Icns.h
 
 #### `IcnsEntry`（类型）
@@ -12054,6 +23969,523 @@ static String Write(const IcoDocument& document)
 
 写出 ICO/CUR 字节序列；非法文档返回空串。
 
+## ASL/Formats/IcoHeader.h
+
+#### `IcoHeader`（类型）
+
+```cpp
+struct IcoHeader {
+```
+
+图标目录头。
+
+#### `IcoHeader::Reserved`（字段）
+
+```cpp
+UInt16 Reserved
+```
+
+保留字段（应为 0）。
+
+#### `IcoHeader::Type`（字段）
+
+```cpp
+UInt16 Type
+```
+
+类型（1 图标、2 光标）。
+
+#### `IcoHeader::Count`（字段）
+
+```cpp
+SizeType Count
+```
+
+图像个数。
+
+#### `IcoDirEntry`（类型）
+
+```cpp
+struct IcoDirEntry {
+```
+
+图标目录项。
+
+#### `IcoDirEntry::Width`（字段）
+
+```cpp
+UInt8 Width
+```
+
+宽度（0 表示 256）。
+
+#### `IcoDirEntry::Height`（字段）
+
+```cpp
+UInt8 Height
+```
+
+高度（0 表示 256）。
+
+#### `IcoDirEntry::ColorCount`（字段）
+
+```cpp
+UInt8 ColorCount
+```
+
+调色板颜色数（0 表示真彩）。
+
+#### `IcoDirEntry::Planes`（字段）
+
+```cpp
+UInt16 Planes
+```
+
+颜色平面数（光标为热点 X）。
+
+#### `IcoDirEntry::BitCount`（字段）
+
+```cpp
+UInt16 BitCount
+```
+
+每像素位数（光标为热点 Y）。
+
+#### `IcoDirEntry::BytesInResource`（字段）
+
+```cpp
+UInt32 BytesInResource
+```
+
+图像数据字节数。
+
+#### `IcoDirEntry::ImageOffset`（字段）
+
+```cpp
+UInt32 ImageOffset
+```
+
+图像数据在文件中的偏移。
+
+#### `IcoHeaderParser`（类型）
+
+```cpp
+class IcoHeaderParser final {
+```
+
+ICO 目录解析器。
+
+- 说明：目录是 6 字节头加 count 个 16 字节项。宽高字段只有一个字节， 值为 0 时实际表示 256 像素，这是 ICO 格式里唯一需要特别解释的约定。 各图像数据按 ImageOffset 与 BytesInResource 定位，通常是 PNG 或 DIB。
+#### `IcoHeaderParser::IcoHeaderParser`（方法）
+
+```cpp
+IcoHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `IcoHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, IcoHeader& header)
+```
+
+解析目录头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `IcoHeaderParser::ParseEntry`（方法）
+
+```cpp
+static bool ParseEntry(const Byte* data, SizeType length, SizeType index, IcoDirEntry& entry)
+```
+
+解析第 index 个目录项。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `index`：目录项序号。
+- 参数 `entry`：输出目录项。
+- 返回：成功返回 true。
+#### `IcoHeaderParser::PixelSize`（方法）
+
+```cpp
+static SizeType PixelSize(UInt8 value) noexcept
+```
+
+把宽高字段换算成像素值。
+
+- 参数 `value`：目录项中的宽或高字节。
+- 返回：像素数（0 换算为 256）。
+## ASL/Formats/Id3v1Tag.h
+
+#### `Id3v1Fields`（类型）
+
+```cpp
+struct Id3v1Fields {
+```
+
+ID3v1 标签字段。
+
+#### `Id3v1Fields::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（30 字节）。
+
+#### `Id3v1Fields::Artist`（字段）
+
+```cpp
+String Artist
+```
+
+艺术家（30 字节）。
+
+#### `Id3v1Fields::Album`（字段）
+
+```cpp
+String Album
+```
+
+专辑（30 字节）。
+
+#### `Id3v1Fields::Year`（字段）
+
+```cpp
+String Year
+```
+
+年份（4 字节）。
+
+#### `Id3v1Fields::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+备注（28 字节，v1.1 起最后两字节为音轨号）。
+
+#### `Id3v1Fields::Track`（字段）
+
+```cpp
+UInt8 Track
+```
+
+音轨号（ID3v1.1，0 表示未设置）。
+
+#### `Id3v1Fields::Genre`（字段）
+
+```cpp
+UInt8 Genre
+```
+
+流派编号。
+
+#### `Id3v1TagParser`（类型）
+
+```cpp
+class Id3v1TagParser final {
+```
+
+ID3v1 标签解析器。
+
+- 说明：标签固定在文件最后 128 字节，以 "TAG" 开头：30+30+30 字节的标题、艺术家、 专辑，4 字节年份，30 字节备注，最后 1 字节流派。备注倒数第二个字节为 0 且最后一个字节非 0 时按 ID3v1.1 解释成音轨号，此时备注只取 28 字节。
+#### `Id3v1TagParser::Id3v1TagParser`（方法）
+
+```cpp
+Id3v1TagParser()
+```
+
+静态类，禁止实例化。
+
+#### `Id3v1TagParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Id3v1Fields& fields)
+```
+
+解析文件末尾的 ID3v1 标签。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：命中 TAG 返回 true。
+#### `Id3v1TagParser::HasTrack`（方法）
+
+```cpp
+static bool HasTrack(const Id3v1Fields& fields) noexcept
+```
+
+判断标签是否含音轨号。
+
+- 参数 `fields`：字段。
+- 返回：音轨号非零返回 true。
+## ASL/Formats/Id3v2Tag.h
+
+#### `Id3v2Frame`（类型）
+
+```cpp
+struct Id3v2Frame {
+```
+
+ID3v2 文本帧。
+
+#### `Id3v2Frame::Id`（字段）
+
+```cpp
+String Id
+```
+
+四字符帧 ID（如 TIT2）。
+
+#### `Id3v2Frame::Text`（字段）
+
+```cpp
+String Text
+```
+
+解码后的文本。
+
+#### `Id3v2Tag`（类型）
+
+```cpp
+struct Id3v2Tag {
+```
+
+ID3v2 标签摘要。
+
+#### `Id3v2Tag::MajorVersion`（字段）
+
+```cpp
+UInt8 MajorVersion
+```
+
+主版本号（2、3、4）。
+
+#### `Id3v2Tag::Revision`（字段）
+
+```cpp
+UInt8 Revision
+```
+
+修订号。
+
+#### `Id3v2Tag::PayloadSize`（字段）
+
+```cpp
+SizeType PayloadSize
+```
+
+标签长度（不含 10 字节头）。
+
+#### `Id3v2Tag::Frames`（字段）
+
+```cpp
+Collections::List<Id3v2Frame> Frames
+```
+
+文本帧列表。
+
+#### `Id3v2TagParser`（类型）
+
+```cpp
+class Id3v2TagParser final {
+```
+
+ID3v2 标签解析器。
+
+- 说明：标签头用 10 字节：标识、版本、标志、4 字节同步安全长度（每字节只用 7 位）。 帧头在 v2.3 是 4 字节大端长度，v2.4 起改为同步安全长度。 文本帧首字节是编码方式，这里只解码 0（ISO-8859-1）与 3（UTF-8）， 其余编码按字节原样保存，避免引入编码依赖。
+#### `Id3v2TagParser::Id3v2TagParser`（方法）
+
+```cpp
+Id3v2TagParser()
+```
+
+静态类，禁止实例化。
+
+#### `Id3v2TagParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(const Byte* data, SizeType length, Id3v2Tag& tag)
+```
+
+解析 ID3v2 标签。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `tag`：输出标签。
+- 返回：解析出的文本帧个数；不是 ID3v2 返回 0。
+#### `Id3v2TagParser::TextOf`（方法）
+
+```cpp
+static String TextOf(const Id3v2Tag& tag, StringView frameId)
+```
+
+按帧 ID 取文本。
+
+- 参数 `tag`：标签。
+- 参数 `frameId`：帧 ID。
+- 返回：文本；缺失返回空串。
+## ASL/Formats/IffChunk.h
+
+#### `IffChunk`（类型）
+
+```cpp
+struct IffChunk {
+```
+
+IFF 块。
+
+#### `IffChunk::Id`（字段）
+
+```cpp
+char Id[5] = {0, 0, 0, 0, 0}
+```
+
+四字符块 ID。
+
+#### `IffChunk::Size`（字段）
+
+```cpp
+UInt32 Size
+```
+
+负载长度。
+
+#### `IffChunk::PayloadOffset`（字段）
+
+```cpp
+SizeType PayloadOffset
+```
+
+负载起始偏移。
+
+#### `IffChunkScan`（类型）
+
+```cpp
+class IffChunkScan final {
+```
+
+IFF 块遍历器。
+
+#### `IffChunkScan::IffChunkScan`（方法）
+
+```cpp
+IffChunkScan()
+```
+
+静态类，禁止实例化。
+
+#### `IffChunkScan::Enumerate`（方法）
+
+```cpp
+static SizeType Enumerate(const Byte* data, SizeType count, SizeType offset, UInt64 length, Collections::List<IffChunk>& chunks)
+```
+
+遍历容器块内的子块。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：子块区起始偏移。
+- 参数 `length`：子块区长度（0 表示到结尾）。
+- 参数 `chunks`：输出块列表（先清空）。
+- 返回：块个数。
+#### `IffChunkScan::Find`（方法）
+
+```cpp
+static const IffChunk* Find(const Collections::List<IffChunk>& chunks, const char* id)
+```
+
+按 ID 查找块。
+
+- 参数 `chunks`：块列表。
+- 参数 `id`：四字符 ID。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/IiifManifest.h
+
+#### `IiifManifestInfo`（类型）
+
+```cpp
+struct IiifManifestInfo {
+```
+
+IIIF 清单字段。
+
+#### `IiifManifestInfo::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型，取 Manifest 或 Collection。
+
+#### `IiifManifestInfo::SequenceCount`（字段）
+
+```cpp
+SizeType SequenceCount
+```
+
+序列条数，按 sc:Sequence 标记计数。
+
+#### `IiifManifestInfo::ItemCount`（字段）
+
+```cpp
+SizeType ItemCount
+```
+
+画布条数，按 sc:Canvas 标记计数。
+
+#### `IiifManifestInfo::IsCollection`（字段）
+
+```cpp
+bool IsCollection = false
+```
+
+是否为集合类型。
+
+#### `IiifManifest`（类型）
+
+```cpp
+class IiifManifest final {
+```
+
+IIIF 清单解析器。
+
+- 说明：只做字符串扫描：先看文本里出现 Collection 还是 Manifest， 再按 sc:Sequence 与 sc:Canvas 标记统计序列与画布条数。
+#### `IiifManifest::IiifManifest`（方法）
+
+```cpp
+IiifManifest()
+```
+
+静态类，禁止实例化。
+
+#### `IiifManifest::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, IiifManifestInfo& info)
+```
+
+扫描清单文本。
+
+- 参数 `text`：JSON-LD 文本。
+- 参数 `info`：输出字段。
+- 返回：识别出 Manifest 或 Collection 时返回 true。
+#### `IiifManifest::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：子串。
+- 返回：出现次数。
 ## ASL/Formats/Ini.h
 
 #### `IniOptions`（类型）
@@ -12526,6 +24958,709 @@ static String Write(const Ipv4Document& packet)
 
 写出 IPv4 报文并重算首部校验和；非法报文返回空串。
 
+## ASL/Formats/IsinCode.h
+
+#### `IsinCodeInfo`（类型）
+
+```cpp
+struct IsinCodeInfo {
+```
+
+ISIN 代码拆解结果。
+
+#### `IsinCodeInfo::Code`（字段）
+
+```cpp
+String Code
+```
+
+完整 12 位代码。
+
+#### `IsinCodeInfo::CountryCode`（字段）
+
+```cpp
+String CountryCode
+```
+
+国家或地区码（前两位大写字母）。
+
+#### `IsinCodeInfo::Nsin`（字段）
+
+```cpp
+String Nsin
+```
+
+NSIN 本体（第 3 至第 11 位，共 9 位）。
+
+#### `IsinCodeInfo::CheckDigit`（字段）
+
+```cpp
+char CheckDigit = '0'
+```
+
+校验位字符。
+
+#### `IsinCode`（类型）
+
+```cpp
+class IsinCode final {
+```
+
+ISIN 代码解析器。
+
+- 说明：ISIN 固定 12 位：2 位国家码 + 9 位 NSIN + 1 位校验位。校验采用 Luhn 算法，但需先把字母展开成两位数字（A=10 … Z=35），因此 US0378331005 实际参与计算的是 14 位数字序列。
+#### `IsinCode::IsinCode`（方法）
+
+```cpp
+IsinCode()
+```
+
+静态类，禁止实例化。
+
+#### `IsinCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, IsinCodeInfo& info)
+```
+
+解析 ISIN 代码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出拆解结果。
+- 返回：代码通过校验时返回 true。
+#### `IsinCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验代码的长度、字符集与 Luhn 校验位。
+
+- 参数 `code`：待校验文本。
+- 返回：完全合法返回 true。
+#### `IsinCode::CheckDigit`（方法）
+
+```cpp
+static char CheckDigit(StringView body) noexcept
+```
+
+计算 11 位本体对应的校验位。
+
+- 参数 `body`：含国家码与 NSIN 的 11 位文本。
+- 返回：校验位字符；本体非法时返回 '0'。
+## ASL/Formats/Iso20022Header.h
+
+#### `Iso20022Fields`（类型）
+
+```cpp
+struct Iso20022Fields {
+```
+
+ISO 20022 报文头部字段。
+
+#### `Iso20022Fields::RootElement`（字段）
+
+```cpp
+String RootElement
+```
+
+根元素名（规范报文固定为 Document）。
+
+#### `Iso20022Fields::Namespace`（字段）
+
+```cpp
+String Namespace
+```
+
+默认命名空间 URI。
+
+#### `Iso20022Fields::MessageType`（字段）
+
+```cpp
+String MessageType
+```
+
+消息类型（命名空间最后一段，如 pain.001.001.09）。
+
+#### `Iso20022Fields::Version`（字段）
+
+```cpp
+String Version
+```
+
+消息版本（消息类型最后一段，如 09）。
+
+#### `Iso20022Header`（类型）
+
+```cpp
+class Iso20022Header final {
+```
+
+ISO 20022 XML 头部解析器。
+
+- 说明：规范报文的根元素形如 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">， 命名空间尾部既编码了业务域（pain、pacs、camt），也编码了消息版本。 解析器只读取根元素名、默认命名空间以及由它派生的消息类型与版本， 不做 XML 语法层面的完整校验。
+#### `Iso20022Header::Iso20022Header`（方法）
+
+```cpp
+Iso20022Header()
+```
+
+静态类，禁止实例化。
+
+#### `Iso20022Header::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Iso20022Fields& fields)
+```
+
+解析报文头。
+
+- 参数 `text`：XML 文本。
+- 参数 `fields`：输出字段。
+- 返回：同时找到 Document 根元素与默认命名空间时返回 true。
+#### `Iso20022Header::MessageTypeFromNamespace`（方法）
+
+```cpp
+static String MessageTypeFromNamespace(StringView nameSpace)
+```
+
+从命名空间 URI 提取消息类型。
+
+- 参数 `nameSpace`：命名空间 URI。
+- 返回：最后一个冒号之后的部分；无冒号时返回整串。
+#### `Iso20022Header::Validate`（方法）
+
+```cpp
+static bool Validate(StringView text) noexcept
+```
+
+快速判断文本是否像一份 ISO 20022 报文。
+
+- 参数 `text`：XML 文本。
+- 返回：含 Document 根元素且命名空间前缀匹配时返回 true。
+## ASL/Formats/Iso8601Period.h
+
+#### `Iso8601Period`（类型）
+
+```cpp
+struct Iso8601Period {
+```
+
+ISO 8601 持续时间。
+
+#### `Iso8601Period::Years`（字段）
+
+```cpp
+Int64 Years
+```
+
+年（按 365 天折算）。
+
+#### `Iso8601Period::Months`（字段）
+
+```cpp
+Int64 Months
+```
+
+月（按 30 天折算）。
+
+#### `Iso8601Period::Days`（字段）
+
+```cpp
+Int64 Days
+```
+
+日。
+
+#### `Iso8601Period::Hours`（字段）
+
+```cpp
+Int64 Hours
+```
+
+时。
+
+#### `Iso8601Period::Minutes`（字段）
+
+```cpp
+Int64 Minutes
+```
+
+分。
+
+#### `Iso8601Period::Seconds`（字段）
+
+```cpp
+double Seconds = 0.0
+```
+
+秒（可含小数，保留整数部分）。
+
+#### `Iso8601Period::HasTimePart`（字段）
+
+```cpp
+bool HasTimePart = false
+```
+
+是否带 T 段。
+
+#### `Iso8601Period::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Iso8601Period& period)
+```
+
+解析 ISO 8601 持续时间。
+
+- 参数 `text`：文本（如 P1Y2M3DT4H5M6S）。
+- 返回：解析成功返回 true。
+#### `Iso8601Period::TotalSeconds`（方法）
+
+```cpp
+double TotalSeconds() const noexcept
+```
+
+折算为总秒数（年 365 天、月 30 天）。
+
+- 返回：秒数。
+## ASL/Formats/Iso9660.h
+
+#### `Iso9660Volume`（类型）
+
+```cpp
+struct Iso9660Volume {
+```
+
+ISO 9660 主卷描述符摘要。
+
+#### `Iso9660Volume::DescriptorType`（字段）
+
+```cpp
+UInt8 DescriptorType
+```
+
+描述符类型（1 = 主卷，255 = 终止符）。
+
+#### `Iso9660Volume::HasStandardId`（字段）
+
+```cpp
+bool HasStandardId = false
+```
+
+标准标识（CD001）。
+
+#### `Iso9660Volume::VolumeId`（字段）
+
+```cpp
+String VolumeId
+```
+
+卷标识。
+
+#### `Iso9660Volume::VolumeSpaceSize`（字段）
+
+```cpp
+UInt32 VolumeSpaceSize
+```
+
+总扇区数。
+
+#### `Iso9660Volume::LogicalBlockSize`（字段）
+
+```cpp
+UInt32 LogicalBlockSize
+```
+
+逻辑块大小（字节）。
+
+#### `Iso9660Volume::RootDirectoryBlock`（字段）
+
+```cpp
+UInt32 RootDirectoryBlock
+```
+
+根目录记录所在的逻辑块号。
+
+#### `Iso9660Volume::RootDirectorySize`（字段）
+
+```cpp
+UInt32 RootDirectorySize
+```
+
+根目录记录长度。
+
+#### `Iso9660Volume::VolumeSetId`（字段）
+
+```cpp
+String VolumeSetId
+```
+
+卷集标识。
+
+#### `Iso9660`（类型）
+
+```cpp
+class Iso9660 final {
+```
+
+ISO 9660 解析器。
+
+#### `Iso9660::Iso9660`（方法）
+
+```cpp
+Iso9660()
+```
+
+静态类，禁止实例化。
+
+#### `Iso9660::PrimaryVolumeOffset`（字段）
+
+```cpp
+static constexpr SizeType PrimaryVolumeOffset = 16 * 2048
+```
+
+主卷描述符起始偏移（第 16 扇区）。
+
+#### `Iso9660::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, Iso9660Volume& volume)
+```
+
+解析主卷描述符。
+
+- 参数 `data`：镜像数据。
+- 参数 `count`：字节数。
+- 参数 `volume`：输出摘要。
+- 返回：找到主卷描述符返回 true。
+#### `Iso9660::TotalBytes`（方法）
+
+```cpp
+static UInt64 TotalBytes(const Iso9660Volume& volume) noexcept
+```
+
+统计总扇区数对应的字节数。
+
+- 参数 `volume`：卷摘要。
+- 返回：字节数。
+## ASL/Formats/Iso9660Pvd.h
+
+#### `Iso9660Pvd`（类型）
+
+```cpp
+class Iso9660Pvd final {
+```
+
+ISO 9660 主卷描述符解析工具。
+
+#### `Iso9660Pvd::Iso9660Pvd`（方法）
+
+```cpp
+Iso9660Pvd()
+```
+
+静态类，禁止实例化。
+
+#### `Iso9660Pvd::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+ISO 9660 主卷描述符信息。
+
+#### `Iso9660Pvd::Info::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+描述符类型（1 为主卷）。
+
+#### `Iso9660Pvd::Info::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+描述符版本。
+
+#### `Iso9660Pvd::Info::VolumeSpaceSize`（字段）
+
+```cpp
+UInt32 VolumeSpaceSize
+```
+
+卷空间逻辑块数。
+
+#### `Iso9660Pvd::Info::LogicalBlockSize`（字段）
+
+```cpp
+UInt16 LogicalBlockSize
+```
+
+逻辑块字节数。
+
+#### `Iso9660Pvd::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `Iso9660Pvd::SectorSize`（方法）
+
+```cpp
+static SizeType SectorSize() noexcept
+```
+
+返回扇区大小。
+
+- 返回：2048 字节。
+#### `Iso9660Pvd::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 ISO 9660 主卷描述符。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `Iso9660Pvd::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析主卷描述符关键字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `Iso9660Pvd::ExtractVolumeId`（方法）
+
+```cpp
+static SizeType ExtractVolumeId(const UInt8* data, SizeType length, String& output)
+```
+
+提取偏移 40 处的 32 字节卷标识（去除尾部空格）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：卷标识长度；数据非法返回 0。
+## ASL/Formats/IsoBmffBox.h
+
+#### `IsoBmffBox`（类型）
+
+```cpp
+struct IsoBmffBox {
+```
+
+一个 ISOBMFF 盒的头。
+
+#### `IsoBmffBox::Type`（字段）
+
+```cpp
+String Type
+```
+
+盒类型（四字符，如 ftyp、moov、mdat）。
+
+#### `IsoBmffBox::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+32 位长度字段的原始值。
+
+#### `IsoBmffBox::LargeSize`（字段）
+
+```cpp
+bool LargeSize = false
+```
+
+是否使用 64 位 largesize。
+
+#### `IsoBmffBox::ExtendsToEnd`（字段）
+
+```cpp
+bool ExtendsToEnd = false
+```
+
+长度字段为 0（表示延伸到文件末尾）。
+
+#### `IsoBmffBox::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+盒体起始偏移（相对本盒起点之后的偏移量）。
+
+#### `IsoBmffBoxParser`（类型）
+
+```cpp
+class IsoBmffBoxParser final {
+```
+
+ISOBMFF 盒头解析器。
+
+- 说明：长度字段有三种含义：0 表示延伸到文件末尾，1 表示后面还有 8 字节的 largesize，其余值就是盒总长。盒类型总是紧随长度字段的四个字节， 因此先读长度再读类型，偏移按是否为 largesize 决定。
+#### `IsoBmffBoxParser::IsoBmffBoxParser`（方法）
+
+```cpp
+IsoBmffBoxParser()
+```
+
+静态类，禁止实例化。
+
+#### `IsoBmffBoxParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, SizeType offset, IsoBmffBox& box)
+```
+
+在给定偏移处解析一个盒头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：盒起点偏移。
+- 参数 `box`：输出盒头。
+- 返回：成功返回 true。
+#### `IsoBmffBoxParser::NextOffset`（方法）
+
+```cpp
+static SizeType NextOffset(const IsoBmffBox& box, SizeType offset) noexcept
+```
+
+求下一个同级盒的偏移。
+
+- 参数 `box`：当前盒头。
+- 参数 `offset`：当前盒起点偏移。
+- 返回：下一个盒的偏移。
+## ASL/Formats/ItModule.h
+
+#### `ItModuleInfo`（类型）
+
+```cpp
+struct ItModuleInfo {
+```
+
+IT 模块头部字段。
+
+#### `ItModuleInfo::SongName`（字段）
+
+```cpp
+String SongName
+```
+
+歌曲名（26 字节定长，遇 NUL 截断）。
+
+#### `ItModuleInfo::OrderCount`（字段）
+
+```cpp
+UInt32 OrderCount
+```
+
+订单表条目数（模式顺序长度）。
+
+#### `ItModuleInfo::InstrumentCount`（字段）
+
+```cpp
+UInt32 InstrumentCount
+```
+
+乐器数。
+
+#### `ItModuleInfo::SampleCount`（字段）
+
+```cpp
+UInt32 SampleCount
+```
+
+样本数。
+
+#### `ItModuleInfo::PatternCount`（字段）
+
+```cpp
+UInt32 PatternCount
+```
+
+模式数。
+
+#### `ItModuleInfo::InitialSpeed`（字段）
+
+```cpp
+UInt32 InitialSpeed
+```
+
+初始速度（tick 数）。
+
+#### `ItModuleInfo::InitialTempo`（字段）
+
+```cpp
+UInt32 InitialTempo
+```
+
+初始节拍（BPM）。
+
+#### `ItModule`（类型）
+
+```cpp
+class ItModule final {
+```
+
+IT 模块头部解析器。
+
+- 说明：头部以 "IMPM" 开头，偏移 4 起是 26 字节歌曲名；偏移 30 起为订单/乐器/样本/ 模式数量（各 16 位小端），偏移 48 起为全局音量、混音音量、初始速度、初始节拍。 本类要求至少 56 字节以覆盖到消息长度字段。
+#### `ItModule::ItModule`（方法）
+
+```cpp
+ItModule()
+```
+
+静态类，禁止实例化。
+
+#### `ItModule::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, ItModuleInfo& info)
+```
+
+解析模块头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：IMPM 标识命中且长度足够返回 true。
+#### `ItModule::HasSignature`（方法）
+
+```cpp
+static bool HasSignature(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 IMPM 标识开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：标识匹配返回 true。
+#### `ItModule::HasMessage`（方法）
+
+```cpp
+static bool HasMessage(const Byte* data, SizeType length) noexcept
+```
+
+判断头部是否带内嵌消息。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：消息长度字段非 0 返回 true。
 ## ASL/Formats/JUnitXml.h
 
 #### `JUnitResult`（类型）
@@ -12982,6 +26117,427 @@ static String Write(const JavaClassDocument& document)
 
 写出 .class 字节序列；非法文档返回空串。
 
+## ASL/Formats/Jbig2Header.h
+
+#### `Jbig2HeaderFields`（类型）
+
+```cpp
+struct Jbig2HeaderFields {
+```
+
+JBIG2 文件头字段。
+
+#### `Jbig2HeaderFields::Flags`（字段）
+
+```cpp
+UInt8 Flags
+```
+
+标志字节（偏移 8）。
+
+#### `Jbig2HeaderFields::Sequential`（字段）
+
+```cpp
+bool Sequential = true
+```
+
+是否顺序组织（true）还是随机访问组织。
+
+#### `Jbig2HeaderFields::PageCountKnown`（字段）
+
+```cpp
+bool PageCountKnown = true
+```
+
+是否包含页数（标志位第 1 位为 0 表示已知）。
+
+#### `Jbig2HeaderFields::PageCount`（字段）
+
+```cpp
+UInt32 PageCount
+```
+
+页数（32 位大端，仅 PageCountKnown 为真时有效）。
+
+#### `Jbig2Header`（类型）
+
+```cpp
+class Jbig2Header final {
+```
+
+JBIG2 文件头解析器。
+
+- 说明：文件头是 8 字节魔数 0x97 0x4A 0x42 0x32 0x0D 0x0A 0x1A 0x0A， 紧跟 1 字节标志：第 0 位为 0 表示顺序组织、为 1 表示随机访问； 第 1 位为 0 表示随后的 4 字节大端字段给出页数、为 1 表示页数未知。 该 4 字节页数字段仅在页数已知时出现。
+#### `Jbig2Header::Jbig2Header`（方法）
+
+```cpp
+Jbig2Header()
+```
+
+静态类，禁止实例化。
+
+#### `Jbig2Header::MagicSize`（字段）
+
+```cpp
+static constexpr SizeType MagicSize = 8
+```
+
+魔数长度。
+
+#### `Jbig2Header::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 JBIG2 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数匹配返回 true。
+#### `Jbig2Header::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Jbig2HeaderFields& fields)
+```
+
+解析 JBIG2 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：魔数匹配且标志字节存在返回 true。
+#### `Jbig2Header::IsRandomAccess`（方法）
+
+```cpp
+static bool IsRandomAccess(const Jbig2HeaderFields& fields) noexcept
+```
+
+判断是否为随机访问组织。
+
+- 参数 `fields`：头字段。
+- 返回：非顺序组织返回 true。
+## ASL/Formats/Jffs2Node.h
+
+#### `Jffs2Node`（类型）
+
+```cpp
+class Jffs2Node final {
+```
+
+JFFS2 节点头解析工具。
+
+#### `Jffs2Node::Jffs2Node`（方法）
+
+```cpp
+Jffs2Node()
+```
+
+静态类，禁止实例化。
+
+#### `Jffs2Node::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+JFFS2 节点头信息。
+
+#### `Jffs2Node::Info::Magic`（字段）
+
+```cpp
+UInt16 Magic
+```
+
+魔数（应为 0x1985）。
+
+#### `Jffs2Node::Info::NodeType`（字段）
+
+```cpp
+UInt16 NodeType
+```
+
+节点类型码。
+
+#### `Jffs2Node::Info::TotalLength`（字段）
+
+```cpp
+UInt32 TotalLength
+```
+
+节点总长度。
+
+#### `Jffs2Node::Info::HeaderCrc`（字段）
+
+```cpp
+UInt32 HeaderCrc
+```
+
+头校验和。
+
+#### `Jffs2Node::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `Jffs2Node::Magic`（方法）
+
+```cpp
+static UInt16 Magic() noexcept
+```
+
+返回魔数常量。
+
+- 返回：魔数 0x1985。
+#### `Jffs2Node::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 JFFS2 节点头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `Jffs2Node::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析节点头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：解析成功返回 true。
+#### `Jffs2Node::NodeTypeName`（方法）
+
+```cpp
+static StringView NodeTypeName(UInt16 nodeType) noexcept
+```
+
+返回节点类型名称。
+
+- 参数 `nodeType`：节点类型码。
+- 返回：名称视图。
+## ASL/Formats/Jp2Codestream.h
+
+#### `Jp2CodestreamFields`（类型）
+
+```cpp
+struct Jp2CodestreamFields {
+```
+
+JPEG 2000 码流头字段。
+
+#### `Jp2CodestreamFields::Rsiz`（字段）
+
+```cpp
+UInt16 Rsiz
+```
+
+编码风格（SIZ 段的 Rsiz）。
+
+#### `Jp2CodestreamFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+参考网格宽度（SIZ 段的 Xsiz）。
+
+#### `Jp2CodestreamFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+参考网格高度（SIZ 段的 Ysiz）。
+
+#### `Jp2CodestreamFields::Components`（字段）
+
+```cpp
+UInt16 Components
+```
+
+分量个数（SIZ 段的 Csiz）。
+
+#### `Jp2Codestream`（类型）
+
+```cpp
+class Jp2Codestream final {
+```
+
+JPEG 2000 码流头解析器。
+
+- 说明：码流以 SOC 标记 0xFF4F 开头，紧跟 SIZ 段：0xFF51 标记、2 字节大端段长 Lsiz、2 字节 Rsiz、4 字节 Xsiz、4 字节 Ysiz、4 字节 XOsiz、4 字节 YOsiz 以及瓦片与分量参数；Csiz（2 字节）位于段内偏移 38，即文件偏移 40。 本类只取 Rsiz、Xsiz、Ysiz、Csiz，不解析分量位深与子采样。
+#### `Jp2Codestream::Jp2Codestream`（方法）
+
+```cpp
+Jp2Codestream()
+```
+
+静态类，禁止实例化。
+
+#### `Jp2Codestream::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 42
+```
+
+解析所需的最小字节数。
+
+#### `Jp2Codestream::IsRawCodestream`（方法）
+
+```cpp
+static bool IsRawCodestream(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为裸码流（以 SOC 开头）。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前两字节为 0xFF4F 返回 true。
+#### `Jp2Codestream::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断码流头是否完整可用。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：SOC 与 SIZ 标记都存在返回 true。
+#### `Jp2Codestream::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Jp2CodestreamFields& fields)
+```
+
+解析 SOC 与 SIZ 段。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：解析成功返回 true。
+#### `Jp2Codestream::SegmentLength`（方法）
+
+```cpp
+static UInt16 SegmentLength(const Byte* data, SizeType length) noexcept
+```
+
+求 SIZ 段声明的段长。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：段长；缓冲不足返回 0。
+## ASL/Formats/JpegSegment.h
+
+#### `JpegMarkerSegment`（类型）
+
+```cpp
+struct JpegMarkerSegment {
+```
+
+一个 JPEG 段。
+
+#### `JpegMarkerSegment::Marker`（字段）
+
+```cpp
+UInt8 Marker
+```
+
+标记字节（不含 0xFF 前缀）。
+
+#### `JpegMarkerSegment::Length`（字段）
+
+```cpp
+UInt16 Length
+```
+
+段长度（含长度字段自身，独立标记为 0）。
+
+#### `JpegMarkerSegment::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+段体起始偏移。
+
+#### `JpegMarkerSegment::NextOffset`（字段）
+
+```cpp
+SizeType NextOffset
+```
+
+下一个段的偏移。
+
+#### `JpegMarkerSegment::Standalone`（字段）
+
+```cpp
+bool Standalone = false
+```
+
+是否为独立标记（无长度字段）。
+
+#### `JpegSegmentParser`（类型）
+
+```cpp
+class JpegSegmentParser final {
+```
+
+JPEG 段解析器。
+
+- 说明：段以 0xFF 加标记开始，标记之前可以有任意多个 0xFF 填充。 大部分标记后面紧跟 2 字节长度（含自身），但 TEM(0x01) 与 RST0..RST7(0xD0..0xD7) 以及 SOI/EOI 是独立标记，没有长度字段，跳转方式不同。
+#### `JpegSegmentParser::JpegSegmentParser`（方法）
+
+```cpp
+JpegSegmentParser()
+```
+
+静态类，禁止实例化。
+
+#### `JpegSegmentParser::HasSoi`（方法）
+
+```cpp
+static bool HasSoi(const Byte* data, SizeType length) noexcept
+```
+
+检查 SOI 标记。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：以 FFD8 开头返回 true。
+#### `JpegSegmentParser::ParseSegment`（方法）
+
+```cpp
+static bool ParseSegment(const Byte* data, SizeType length, SizeType offset, JpegMarkerSegment& segment)
+```
+
+在给定偏移处解析一个段。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：段起点（应指向 0xFF）。
+- 参数 `segment`：输出段信息。
+- 返回：成功返回 true。
+#### `JpegSegmentParser::IsStartOfFrame`（方法）
+
+```cpp
+static bool IsStartOfFrame(UInt8 marker) noexcept
+```
+
+判断是否为帧起始标记（C0..CF，排除 C4/D8/CC 之外的伪起始）。
+
+- 参数 `marker`：标记字节。
+- 返回：是 SOFn 返回 true。
 ## ASL/Formats/JpegSegments.h
 
 #### `JpegSegment`（类型）
@@ -13186,6 +26742,462 @@ static String Serialize(const Serialization::JsonValue& value, const Json5WriteO
 - 参数 `value`：输入值。
 - 参数 `options`：输出选项。
 - 返回：JSON5 文本。
+## ASL/Formats/JsonFeed.h
+
+#### `JsonFeedItem`（类型）
+
+```cpp
+struct JsonFeedItem {
+```
+
+JSON Feed 条目。
+
+#### `JsonFeedItem::Id`（字段）
+
+```cpp
+String Id
+```
+
+条目 ID。
+
+#### `JsonFeedItem::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `JsonFeedItem::Url`（字段）
+
+```cpp
+String Url
+```
+
+链接。
+
+#### `JsonFeedItem::Summary`（字段）
+
+```cpp
+String Summary
+```
+
+内容摘要。
+
+#### `JsonFeedDocument`（类型）
+
+```cpp
+struct JsonFeedDocument {
+```
+
+JSON Feed 文档。
+
+#### `JsonFeedDocument::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本（如 https://jsonfeed.org/version/1.1）。
+
+#### `JsonFeedDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `JsonFeedDocument::HomePageUrl`（字段）
+
+```cpp
+String HomePageUrl
+```
+
+站点主页。
+
+#### `JsonFeedDocument::FeedUrl`（字段）
+
+```cpp
+String FeedUrl
+```
+
+订阅源地址。
+
+#### `JsonFeedDocument::Items`（字段）
+
+```cpp
+Collections::List<JsonFeedItem> Items
+```
+
+条目列表。
+
+#### `JsonFeed`（类型）
+
+```cpp
+class JsonFeed final {
+```
+
+JSON Feed 解析器。
+
+#### `JsonFeed::JsonFeed`（方法）
+
+```cpp
+JsonFeed()
+```
+
+静态类，禁止实例化。
+
+#### `JsonFeed::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, JsonFeedDocument& document, String* error = nullptr)
+```
+
+解析 JSON Feed。
+
+- 参数 `text`：JSON 文本。
+- 参数 `document`：输出文档。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `JsonFeed::ItemCount`（方法）
+
+```cpp
+static SizeType ItemCount(const JsonFeedDocument& document) noexcept
+```
+
+统计条目数。
+
+- 参数 `document`：文档。
+- 返回：条目数。
+#### `JsonFeed::FindItem`（方法）
+
+```cpp
+static const JsonFeedItem* FindItem(const JsonFeedDocument& document, StringView id)
+```
+
+按 ID 查找条目。
+
+- 参数 `document`：文档。
+- 参数 `id`：条目 ID。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/JsonFeedDoc.h
+
+#### `JsonFeedDocInfo`（类型）
+
+```cpp
+struct JsonFeedDocInfo {
+```
+
+JSON Feed 文档字段。
+
+#### `JsonFeedDocInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+version 字段值。
+
+#### `JsonFeedDocInfo::Title`（字段）
+
+```cpp
+String Title
+```
+
+title 字段值。
+
+#### `JsonFeedDocInfo::ItemCount`（字段）
+
+```cpp
+SizeType ItemCount
+```
+
+条目数，按 items 里的 id 键计数。
+
+#### `JsonFeedDoc`（类型）
+
+```cpp
+class JsonFeedDoc final {
+```
+
+JSON Feed 文档解析器。
+
+- 说明：version 必须含 jsonfeed.org 才算合法 JSON Feed；标题取第一个 title 字符串值，条目数按 id 键出现次数统计。
+#### `JsonFeedDoc::JsonFeedDoc`（方法）
+
+```cpp
+JsonFeedDoc()
+```
+
+静态类，禁止实例化。
+
+#### `JsonFeedDoc::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, JsonFeedDocInfo& info)
+```
+
+扫描 Feed 文本。
+
+- 参数 `text`：JSON 文本。
+- 参数 `info`：输出字段。
+- 返回：version 指向 jsonfeed.org 时返回 true。
+#### `JsonFeedDoc::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `text`：JSON 文本。
+- 参数 `pattern`：子串。
+- 返回：出现次数。
+## ASL/Formats/JsonLdItem.h
+
+#### `JsonLdItem`（类型）
+
+```cpp
+struct JsonLdItem {
+```
+
+JSON-LD 条目摘要。
+
+#### `JsonLdItem::Type`（字段）
+
+```cpp
+String Type
+```
+
+@type（数组取第一项）。
+
+#### `JsonLdItem::Id`（字段）
+
+```cpp
+String Id
+```
+
+@id。
+
+#### `JsonLdItem::Name`（字段）
+
+```cpp
+String Name
+```
+
+name。
+
+#### `JsonLdItemParser`（类型）
+
+```cpp
+class JsonLdItemParser final {
+```
+
+JSON-LD 条目抽取器。
+
+- 说明：顶层可以是单个对象、对象数组，或带 "@graph" 的对象（常见于网页内嵌的 schema.org 数据）。三者都按同一套字段规则抽取；@type 允许是字符串或 字符串数组，数组时取第一项，便于快速分类。
+#### `JsonLdItemParser::JsonLdItemParser`（方法）
+
+```cpp
+JsonLdItemParser()
+```
+
+静态类，禁止实例化。
+
+#### `JsonLdItemParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<JsonLdItem>& items, String* error = nullptr)
+```
+
+解析 JSON-LD 文本。
+
+- 参数 `text`：JSON 文本。
+- 参数 `items`：输出条目列表（追加写入）。
+- 参数 `error`：可选错误说明。
+- 返回：新增条目个数。
+## ASL/Formats/JsonWebKey.h
+
+#### `JsonWebKey`（类型）
+
+```cpp
+struct JsonWebKey {
+```
+
+单个 JWK。
+
+#### `JsonWebKey::KeyType`（字段）
+
+```cpp
+String KeyType
+```
+
+密钥类型（kty）。
+
+#### `JsonWebKey::Use`（字段）
+
+```cpp
+String Use
+```
+
+用途（use）。
+
+#### `JsonWebKey::Algorithm`（字段）
+
+```cpp
+String Algorithm
+```
+
+算法（alg）。
+
+#### `JsonWebKey::KeyId`（字段）
+
+```cpp
+String KeyId
+```
+
+密钥 ID（kid）。
+
+#### `JsonWebKey::Curve`（字段）
+
+```cpp
+String Curve
+```
+
+曲线（crv，EC 密钥）。
+
+#### `JsonWebKey::ModulusOrX`（字段）
+
+```cpp
+String ModulusOrX
+```
+
+RSA 模数 / EC x 坐标（n / x）。
+
+#### `JsonWebKey::ExponentOrY`（字段）
+
+```cpp
+String ExponentOrY
+```
+
+RSA 指数 / EC y 坐标（e / y）。
+
+#### `JsonWebKeyParser`（类型）
+
+```cpp
+class JsonWebKeyParser final {
+```
+
+JWK 解析器。
+
+#### `JsonWebKeyParser::JsonWebKeyParser`（方法）
+
+```cpp
+JsonWebKeyParser()
+```
+
+静态类，禁止实例化。
+
+#### `JsonWebKeyParser::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, JsonWebKey& key, String* error = nullptr)
+```
+
+解析单个 JWK 对象文本。
+
+- 参数 `text`：JSON 文本。
+- 参数 `key`：输出密钥。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `JsonWebKeyParser::ParseSet`（方法）
+
+```cpp
+static bool ParseSet(StringView text, Collections::List<JsonWebKey>& keys, String* error = nullptr)
+```
+
+解析 JWK Set（{"keys":[...]}）。
+
+- 参数 `text`：JSON 文本。
+- 参数 `keys`：输出密钥列表（先清空）。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `JsonWebKeyParser::FindById`（方法）
+
+```cpp
+static const JsonWebKey* FindById(const Collections::List<JsonWebKey>& keys, StringView keyId)
+```
+
+按键 ID 查找。
+
+- 参数 `keys`：密钥列表。
+- 参数 `keyId`：密钥 ID。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/JsoncStrip.h
+
+#### `JsoncStripOptions`（类型）
+
+```cpp
+struct JsoncStripOptions {
+```
+
+配置选项。
+
+#### `JsoncStripOptions::RemoveTrailingCommas`（字段）
+
+```cpp
+bool RemoveTrailingCommas = true
+```
+
+是否删除尾随逗号。
+
+#### `JsoncStripOptions::PreserveOffsets`（字段）
+
+```cpp
+bool PreserveOffsets = false
+```
+
+是否把注释替换为空格（保留偏移，便于错误定位）。
+
+#### `JsoncStrip`（类型）
+
+```cpp
+class JsoncStrip final {
+```
+
+JSONC（带注释 JSON）转换为标准 JSON。
+
+#### `JsoncStrip::JsoncStrip`（方法）
+
+```cpp
+JsoncStrip()
+```
+
+静态类，禁止实例化。
+
+#### `JsoncStrip::Convert`（方法）
+
+```cpp
+static bool Convert(StringView text, String& output, const JsoncStripOptions& options = JsoncStripOptions())
+```
+
+去除注释与（可选）尾随逗号。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出文本（先清空）。
+- 参数 `options`：选项。
+- 返回：成功返回 true；字符串未闭合返回 false。
+#### `JsoncStrip::CountComments`（方法）
+
+```cpp
+static SizeType CountComments(StringView text)
+```
+
+统计注释行数（不修改文本）。
+
+- 参数 `text`：输入文本。
+- 返回：注释条数。
 ## ASL/Formats/Jsonl.h
 
 #### `JsonlOptions`（类型）
@@ -13263,6 +27275,444 @@ static String Write(const Collections::List<Serialization::JsonValue>& values)
 
 - 参数 `values`：值列表。
 - 返回：每行一个紧凑 JSON，末尾带换行。
+## ASL/Formats/JwkKey.h
+
+#### `JwkKeyInfo`（类型）
+
+```cpp
+struct JwkKeyInfo {
+```
+
+JWK 字段。
+
+#### `JwkKeyInfo::Kty`（字段）
+
+```cpp
+String Kty
+```
+
+密钥类型（RSA、EC、oct、OKP）。
+
+#### `JwkKeyInfo::Alg`（字段）
+
+```cpp
+String Alg
+```
+
+算法标识（如 RS256），可缺省。
+
+#### `JwkKeyInfo::Kid`（字段）
+
+```cpp
+String Kid
+```
+
+密钥标识，可缺省。
+
+#### `JwkKeyInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否解析成功。
+
+#### `JwkKey`（类型）
+
+```cpp
+class JwkKey final {
+```
+
+JWK 解析器。
+
+- 说明：只做字符串扫描，不构建完整 JSON 语法树：对象须以 '{' 开头、'}' 结尾，且必须含 "kty" 成员；"alg" 与 "kid" 缺失时保留空串。转义字符与嵌套对象不做特殊处理。
+#### `JwkKey::JwkKey`（方法）
+
+```cpp
+JwkKey()
+```
+
+静态类，禁止实例化。
+
+#### `JwkKey::Parse`（方法）
+
+```cpp
+static bool Parse(StringView json, JwkKeyInfo& info)
+```
+
+解析 JWK 对象。
+
+- 参数 `json`：JSON 文本。
+- 参数 `info`：输出字段。
+- 返回：对象形态合法且含 kty 返回 true。
+#### `JwkKey::TryGetValue`（方法）
+
+```cpp
+static bool TryGetValue(StringView json, StringView key, String& value)
+```
+
+取出指定成员名的字符串值。
+
+- 参数 `json`：JSON 文本。
+- 参数 `key`：成员名（不含引号）。
+- 参数 `value`：输出字符串值。
+- 返回：成员存在且值以双引号包裹返回 true。
+## ASL/Formats/JwtClaims.h
+
+#### `JwtClaims`（类型）
+
+```cpp
+struct JwtClaims {
+```
+
+JWT 三段结构。
+
+#### `JwtClaims::Header`（字段）
+
+```cpp
+String Header
+```
+
+头部 JSON 原文。
+
+#### `JwtClaims::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+载荷 JSON 原文。
+
+#### `JwtClaims::Signature`（字段）
+
+```cpp
+String Signature
+```
+
+签名段原文（未校验）。
+
+#### `JwtClaims::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+签名段是否非空。
+
+#### `JwtClaims::Parse`（方法）
+
+```cpp
+static bool Parse(StringView token, JwtClaims& claims, String* error = nullptr)
+```
+
+拆分并解码头部/载荷（不做签名校验）。
+
+- 参数 `token`：紧凑序列化 JWT。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `JwtClaims::GetClaim`（方法）
+
+```cpp
+bool GetClaim(const char* name, String& value) const
+```
+
+读取字符串声明。
+
+- 参数 `name`：声明名。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
+#### `JwtClaims::GetNumber`（方法）
+
+```cpp
+bool GetNumber(const char* name, Int64& value) const
+```
+
+读取数值声明（如 exp/iat）。
+
+- 参数 `name`：声明名。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
+## ASL/Formats/JxlCodestream.h
+
+#### `JxlCodestreamInfo`（类型）
+
+```cpp
+struct JxlCodestreamInfo {
+```
+
+JPEG XL 码流信息。
+
+#### `JxlCodestreamInfo::IsContainer`（字段）
+
+```cpp
+bool IsContainer = false
+```
+
+是否为容器（盒式）格式。
+
+#### `JxlCodestreamInfo::BitsPerSample`（字段）
+
+```cpp
+UInt32 BitsPerSample
+```
+
+位宽（1-32）。
+
+#### `JxlCodestreamInfo::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+高度（行数）。
+
+#### `JxlCodestreamInfo::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+宽度（列数）。
+
+#### `JxlCodestreamInfo::Grayscale`（字段）
+
+```cpp
+bool Grayscale = false
+```
+
+是否为灰度。
+
+#### `JxlCodestreamInfo::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+码流头长度。
+
+#### `JxlCodestream`（类型）
+
+```cpp
+class JxlCodestream final {
+```
+
+JPEG XL 码流头解析器（仅解析签名与尺寸字段）。
+
+#### `JxlCodestream::JxlCodestream`（方法）
+
+```cpp
+JxlCodestream()
+```
+
+静态类，禁止实例化。
+
+#### `JxlCodestream::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, JxlCodestreamInfo& info) noexcept
+```
+
+解析码流头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：签名匹配且尺寸可读返回 true。
+## ASL/Formats/JxlHeader.h
+
+#### `JxlHeaderInfo`（类型）
+
+```cpp
+struct JxlHeaderInfo {
+```
+
+JPEG XL 文件头字段。
+
+#### `JxlHeaderInfo::IsContainer`（字段）
+
+```cpp
+bool IsContainer = false
+```
+
+是否为容器（盒式）格式。
+
+#### `JxlHeaderInfo::IsBareStream`（字段）
+
+```cpp
+bool IsBareStream = false
+```
+
+是否为裸码流。
+
+#### `JxlHeaderInfo::BoxType`（字段）
+
+```cpp
+String BoxType
+```
+
+首个 box 类型（容器格式有效，如 jxlc、jxlp）。
+
+#### `JxlHeaderInfo::BoxLength`（字段）
+
+```cpp
+UInt32 BoxLength
+```
+
+首个 box 长度（不含签名的 4 字节大端值）。
+
+#### `JxlHeader`（类型）
+
+```cpp
+class JxlHeader final {
+```
+
+JPEG XL 文件头解析器。
+
+- 说明：容器签名 12 字节：00 00 00 0C 'J' 'X' 'L' ' ' 0D 0A 87 0A，之后是标准 ISOBMFF box（4 字节长度加 4 字节类型）。裸码流仅以 0xFF 0x0A 开头。
+#### `JxlHeader::JxlHeader`（方法）
+
+```cpp
+JxlHeader()
+```
+
+静态类，禁止实例化。
+
+#### `JxlHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, JxlHeaderInfo& info)
+```
+
+解析文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：签名匹配返回 true。
+#### `JxlHeader::HasSignature`（方法）
+
+```cpp
+static bool HasSignature(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为容器签名。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：12 字节签名全部匹配返回 true。
+#### `JxlHeader::IsCodestreamBox`（方法）
+
+```cpp
+static bool IsCodestreamBox(StringView type) noexcept
+```
+
+判断 box 类型是否承载码流。
+
+- 参数 `type`：box 类型。
+- 返回：类型为 jxlc、jxlp 或 jxll 返回 true。
+## ASL/Formats/KeepChangelog.h
+
+#### `ChangelogEntry`（类型）
+
+```cpp
+struct ChangelogEntry {
+```
+
+变更条目。
+
+#### `ChangelogEntry::Category`（字段）
+
+```cpp
+String Category
+```
+
+分类（Added / Changed / Fixed 等）。
+
+#### `ChangelogEntry::Text`（字段）
+
+```cpp
+String Text
+```
+
+条目文本（去掉前导 "- "）。
+
+#### `ChangelogVersion`（类型）
+
+```cpp
+struct ChangelogVersion {
+```
+
+版本段。
+
+#### `ChangelogVersion::Heading`（字段）
+
+```cpp
+String Heading
+```
+
+版本标题原文（如 "## [1.2.0] - 2024-01-01"）。
+
+#### `ChangelogVersion::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本号（方括号内；无则取标题剩余部分）。
+
+#### `ChangelogVersion::Date`（字段）
+
+```cpp
+String Date
+```
+
+发布日期。
+
+#### `ChangelogVersion::Entries`（字段）
+
+```cpp
+Collections::List<ChangelogEntry> Entries
+```
+
+条目列表。
+
+#### `KeepChangelog`（类型）
+
+```cpp
+class KeepChangelog final {
+```
+
+Keep a Changelog 解析器。
+
+#### `KeepChangelog::KeepChangelog`（方法）
+
+```cpp
+KeepChangelog()
+```
+
+静态类，禁止实例化。
+
+#### `KeepChangelog::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<ChangelogVersion>& versions)
+```
+
+解析版本段与条目。
+
+- 参数 `text`：Markdown 文本。
+- 参数 `versions`：输出版本段（先清空）。
+- 返回：版本段个数。
+#### `KeepChangelog::EntryCount`（方法）
+
+```cpp
+static SizeType EntryCount(const Collections::List<ChangelogVersion>& versions)
+```
+
+统计条目总数。
+
+- 参数 `versions`：版本段。
+- 返回：条目数。
 ## ASL/Formats/KeyEqualsValue.h
 
 #### `KeyEqualsValue`（类型）
@@ -13429,6 +27879,328 @@ static String Write(const KmlDocument& document)
 
 - 参数 `document`：KML 文档。
 - 返回：KML 文本；几何非法时返回空串。
+## ASL/Formats/KnownHosts.h
+
+#### `KnownHostEntry`（类型）
+
+```cpp
+struct KnownHostEntry {
+```
+
+known_hosts 条目。
+
+#### `KnownHostEntry::Hosts`（字段）
+
+```cpp
+String Hosts
+```
+
+主机模式串（逗号分隔，可能为哈希形式）。
+
+#### `KnownHostEntry::KeyType`（字段）
+
+```cpp
+String KeyType
+```
+
+密钥类型（ssh-rsa 等）。
+
+#### `KnownHostEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+Base64 密钥。
+
+#### `KnownHostEntry::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+注释。
+
+#### `KnownHostEntry::HasMarker`（字段）
+
+```cpp
+bool HasMarker = false
+```
+
+是否带 @revoked / @cert-authority 标记。
+
+#### `KnownHosts`（类型）
+
+```cpp
+class KnownHosts final {
+```
+
+known_hosts 解析器。
+
+#### `KnownHosts::KnownHosts`（方法）
+
+```cpp
+KnownHosts()
+```
+
+静态类，禁止实例化。
+
+#### `KnownHosts::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<KnownHostEntry>& entries)
+```
+
+解析全部有效行。
+
+- 参数 `text`：文件文本。
+- 参数 `entries`：输出条目（先清空）。
+- 返回：条目个数。
+#### `KnownHosts::MatchesHost`（方法）
+
+```cpp
+static bool MatchesHost(StringView hosts, StringView host)
+```
+
+判断主机模式串是否匹配主机名。
+
+- 参数 `hosts`：模式串（逗号分隔）。
+- 参数 `host`：主机名。
+- 返回：匹配返回 true。
+## ASL/Formats/KsuidParse.h
+
+#### `KsuidParseInfo`（类型）
+
+```cpp
+struct KsuidParseInfo {
+```
+
+KSUID 解析结果。
+
+#### `KsuidParseInfo::Raw`（字段）
+
+```cpp
+Byte Raw[20] = {}
+```
+
+原始 20 字节：4 字节时间偏移 + 16 字节载荷。
+
+#### `KsuidParseInfo::Timestamp`（字段）
+
+```cpp
+UInt32 Timestamp
+```
+
+Unix 时间戳（秒）。
+
+#### `KsuidParseInfo::PayloadHex`（字段）
+
+```cpp
+String PayloadHex
+```
+
+载荷十六进制文本（32 个字符）。
+
+#### `KsuidParseInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否解析成功。
+
+#### `KsuidParse`（类型）
+
+```cpp
+class KsuidParse final {
+```
+
+KSUID 编码与解析。
+
+- 说明：20 字节原始值 = 4 字节大端时间偏移（相对 2014-05-13T16:53:20Z）+ 16 字节载荷， 整体按 62 进制大端编码成 27 个字符。编码结果长度固定，因此字典序即时间序。
+#### `KsuidParse::KsuidParse`（方法）
+
+```cpp
+KsuidParse()
+```
+
+静态类，禁止实例化。
+
+#### `KsuidParse::Epoch`（字段）
+
+```cpp
+static constexpr UInt32 Epoch = 1400000000u
+```
+
+时间基准（Unix 秒）。
+
+#### `KsuidParse::Base62`（字段）
+
+```cpp
+static constexpr const char* Base62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+```
+
+Base62 字符表。
+
+#### `KsuidParse::TextLength`（字段）
+
+```cpp
+static constexpr SizeType TextLength = 27
+```
+
+文本长度。
+
+#### `KsuidParse::RawLength`（字段）
+
+```cpp
+static constexpr SizeType RawLength = 20
+```
+
+原始字节数。
+
+#### `KsuidParse::Encode`（方法）
+
+```cpp
+static bool Encode(const Byte* raw, SizeType length, char* output, SizeType capacity) noexcept
+```
+
+把 20 字节原始值编码成 27 字符（不写结尾 NUL）。
+
+- 参数 `raw`：原始字节，长度不足 20 返回 false。
+- 参数 `length`：原始字节数。
+- 参数 `output`：输出缓冲，至少 27 字节。
+- 参数 `capacity`：输出容量。
+- 返回：成功返回 true。
+#### `KsuidParse::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, KsuidParseInfo& info)
+```
+
+解析 27 字符 KSUID 文本。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出结果。
+- 返回：长度、字符与数值范围都合法返回 true。
+#### `KsuidParse::TimestampOf`（方法）
+
+```cpp
+static UInt32 TimestampOf(const Byte* raw, SizeType length) noexcept
+```
+
+取 4 字节大端时间偏移并换算成 Unix 秒。
+
+- 参数 `raw`：原始字节。
+- 参数 `length`：字节数。
+- 返回：Unix 秒；参数非法返回 0。
+## ASL/Formats/Ktx2Header.h
+
+#### `Ktx2HeaderInfo`（类型）
+
+```cpp
+struct Ktx2HeaderInfo {
+```
+
+KTX2 头部字段。
+
+#### `Ktx2HeaderInfo::VkFormat`（字段）
+
+```cpp
+UInt32 VkFormat
+```
+
+Vulkan 格式枚举；0 表示 Basis 超压缩。
+
+#### `Ktx2HeaderInfo::TypeSize`（字段）
+
+```cpp
+UInt32 TypeSize = 1
+```
+
+单像素类型字节数。
+
+#### `Ktx2HeaderInfo::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+像素宽度。
+
+#### `Ktx2HeaderInfo::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+像素高度。
+
+#### `Ktx2HeaderInfo::Depth`（字段）
+
+```cpp
+UInt32 Depth
+```
+
+像素深度；0 或 1 表示无深度。
+
+#### `Ktx2HeaderInfo::LevelCount`（字段）
+
+```cpp
+UInt32 LevelCount = 1
+```
+
+Mip 层级数。
+
+#### `Ktx2Header`（类型）
+
+```cpp
+class Ktx2Header final {
+```
+
+KTX2 头部解析器。
+
+- 说明：12 字节标识为 0xAB 'K' 'T' 'X' ' ' '2' '0' 0xBB CR LF 0x1A LF，随后是小端 32 位字段：vkFormat(12)、typeSize(16)、宽(20)、高(24)、深(28)、层数(32)、 面数(36)、层级数(40)。本类只读到层级数，因此要求至少 48 字节。
+#### `Ktx2Header::Ktx2Header`（方法）
+
+```cpp
+Ktx2Header()
+```
+
+静态类，禁止实例化。
+
+#### `Ktx2Header::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Ktx2HeaderInfo& info) noexcept
+```
+
+解析 KTX2 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：标识匹配且长度足够返回 true。
+#### `Ktx2Header::HasIdentifier`（方法）
+
+```cpp
+static bool HasIdentifier(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 KTX2 标识开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：12 字节标识全部匹配返回 true。
+#### `Ktx2Header::IsSupercompressed`（方法）
+
+```cpp
+static bool IsSupercompressed(const Ktx2HeaderInfo& info) noexcept
+```
+
+判断是否为超压缩（Basis Universal）纹理。
+
+- 参数 `info`：头部字段。
+- 返回：vkFormat 为 0 返回 true。
 ## ASL/Formats/KtxTexture.h
 
 #### `KtxHeader`（类型）
@@ -13668,6 +28440,171 @@ static SizeType Format(StringView key, StringView value, String& output, char se
 - 参数 `output`：输出字符串（先清空）。
 - 参数 `separator`：分隔符。
 - 返回：成功返回输出字节数；非法输入返回 0。
+## ASL/Formats/LatexCommand.h
+
+#### `LatexCommand`（类型）
+
+```cpp
+struct LatexCommand {
+```
+
+LaTeX 命令出现位置。
+
+#### `LatexCommand::Name`（字段）
+
+```cpp
+String Name
+```
+
+命令名（不含反斜杠）。
+
+#### `LatexCommand::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+命令在原文中的偏移。
+
+#### `LatexCommandScan`（类型）
+
+```cpp
+class LatexCommandScan final {
+```
+
+LaTeX 扫描器。
+
+#### `LatexCommandScan::LatexCommandScan`（方法）
+
+```cpp
+LatexCommandScan()
+```
+
+静态类，禁止实例化。
+
+#### `LatexCommandScan::Scan`（方法）
+
+```cpp
+static SizeType Scan(StringView text, Collections::List<LatexCommand>& commands)
+```
+
+扫描命令（跳过 \\ 转义与注释）。
+
+- 参数 `text`：文档文本。
+- 参数 `commands`：输出命令（先清空）。
+- 返回：命令个数。
+#### `LatexCommandScan::CountOf`（方法）
+
+```cpp
+static SizeType CountOf(const Collections::List<LatexCommand>& commands, StringView name)
+```
+
+统计指定命令出现次数。
+
+- 参数 `commands`：命令列表。
+- 参数 `name`：命令名。
+- 返回：次数。
+#### `LatexCommandScan::Environments`（方法）
+
+```cpp
+static SizeType Environments(StringView text, Collections::List<String>& environments)
+```
+
+提取 \begin{env} 中的环境名列表。
+
+- 参数 `text`：文档文本。
+- 参数 `environments`：输出环境名（先清空）。
+- 返回：环境个数。
+## ASL/Formats/LdapDn.h
+
+#### `LdapDnInfo`（类型）
+
+```cpp
+struct LdapDnInfo {
+```
+
+DN 字段。
+
+#### `LdapDnInfo::Rdns`（字段）
+
+```cpp
+Collections::List<String> Rdns
+```
+
+全部 RDN 原文（按书写顺序，未反转义）。
+
+#### `LdapDnInfo::FirstCn`（字段）
+
+```cpp
+String FirstCn
+```
+
+第一个 cn 属性的值（未反转义）。
+
+#### `LdapDnInfo::Count`（字段）
+
+```cpp
+SizeType Count
+```
+
+RDN 数量。
+
+#### `LdapDnInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `LdapDn`（类型）
+
+```cpp
+class LdapDn final {
+```
+
+LDAP DN 解析器。
+
+- 说明：形如 cn=foo,ou=bar,dc=example,dc=com。逗号是 RDN 分隔符， 反斜杠转义的 "\," 属于值本身；本解析器只按未转义的逗号切分， 不展开多值 RDN（cn=a+uid=b 整体作为一条 RDN）。
+#### `LdapDn::LdapDn`（方法）
+
+```cpp
+LdapDn()
+```
+
+静态类，禁止实例化。
+
+#### `LdapDn::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView dn, LdapDnInfo& info)
+```
+
+解析 DN。
+
+- 参数 `dn`：DN 文本。
+- 参数 `info`：输出字段。
+- 返回：RDN 数量；空串返回 0。
+#### `LdapDn::AttributeOf`（方法）
+
+```cpp
+static String AttributeOf(StringView rdn)
+```
+
+取一条 RDN 的属性名。
+
+- 参数 `rdn`：形如 cn=foo 的文本。
+- 返回：等号之前的部分；无等号返回整段。
+#### `LdapDn::ValueOf`（方法）
+
+```cpp
+static String ValueOf(StringView rdn)
+```
+
+取一条 RDN 的值。
+
+- 参数 `rdn`：形如 cn=foo 的文本。
+- 返回：等号之后的部分；无等号返回空串。
 ## ASL/Formats/LdapFilter.h
 
 #### `LdapFilterType`（类型）
@@ -13942,6 +28879,372 @@ static String Write(const LdifDocument& document)
 
 - 参数 `document`：LDIF 文档。
 - 返回：LDIF 文本；条目非法时返回空串。
+## ASL/Formats/LdifChangeRecord.h
+
+#### `LdifChangeRecordInfo`（类型）
+
+```cpp
+struct LdifChangeRecordInfo {
+```
+
+LDIF 记录字段。
+
+#### `LdifChangeRecordInfo::Dn`（字段）
+
+```cpp
+String Dn
+```
+
+dn 行的值。
+
+#### `LdifChangeRecordInfo::ChangeType`（字段）
+
+```cpp
+String ChangeType
+```
+
+changetype 行的值（add、delete、modify、modrdn）。
+
+#### `LdifChangeRecordInfo::AttributeCount`（字段）
+
+```cpp
+SizeType AttributeCount
+```
+
+属性（"attr: value"）行数。
+
+#### `LdifChangeRecordInfo::IsModify`（字段）
+
+```cpp
+bool IsModify = false
+```
+
+是否为 modify 变更记录。
+
+#### `LdifChangeRecord`（类型）
+
+```cpp
+class LdifChangeRecord final {
+```
+
+LDIF 变更记录解析器。
+
+- 说明：逐行扫描：空行与 '#' 注释行跳过，"dn:" 与 "changetype:" 取出值，"add:"、 "delete:"、"replace:" 是修改操作关键字不计入属性，"version:" 与 "control:" 也是元数据；其余 "名: 值" 行计入属性条数，单行 "-" 为记录分隔符。
+#### `LdifChangeRecord::LdifChangeRecord`（方法）
+
+```cpp
+LdifChangeRecord()
+```
+
+静态类，禁止实例化。
+
+#### `LdifChangeRecord::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, LdifChangeRecordInfo& info)
+```
+
+解析一条 LDIF 记录。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出字段。
+- 返回：存在 dn 行返回 true。
+#### `LdifChangeRecord::IsChangeRecord`（方法）
+
+```cpp
+static bool IsChangeRecord(StringView text) noexcept
+```
+
+判断文本是否为变更记录。
+
+- 参数 `text`：文本。
+- 返回：含 changetype 行返回 true。
+## ASL/Formats/LeiCode.h
+
+#### `LeiCodeInfo`（类型）
+
+```cpp
+struct LeiCodeInfo {
+```
+
+LEI 代码拆解结果。
+
+#### `LeiCodeInfo::Code`（字段）
+
+```cpp
+String Code
+```
+
+完整 20 位代码。
+
+#### `LeiCodeInfo::Lou`（字段）
+
+```cpp
+String Lou
+```
+
+本地运营单位代码（前 4 位，由 LOU 发放）。
+
+#### `LeiCodeInfo::EntityId`（字段）
+
+```cpp
+String EntityId
+```
+
+实体编号（第 5 至第 18 位）。
+
+#### `LeiCodeInfo::CheckDigits`（字段）
+
+```cpp
+String CheckDigits
+```
+
+两位校验数字。
+
+#### `LeiCode`（类型）
+
+```cpp
+class LeiCode final {
+```
+
+LEI 代码解析器。
+
+- 说明：按 ISO 17442，LEI 固定 20 位：前 18 位为大写字母或数字的本体， 后 2 位是校验数字。校验沿用 IBAN 的模 97 方案：把字母按 A=10 … Z=35 展开，本体之后补两位 0 求余，校验值 = 98 - 余数； 因此含校验位的 20 位整体对 97 取余必须等于 1。
+#### `LeiCode::LeiCode`（方法）
+
+```cpp
+LeiCode()
+```
+
+静态类，禁止实例化。
+
+#### `LeiCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, LeiCodeInfo& info)
+```
+
+解析 LEI 代码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出拆解结果。
+- 返回：代码通过模 97 校验时返回 true。
+#### `LeiCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验长度、字符集与模 97 校验位。
+
+- 参数 `code`：待校验文本。
+- 返回：完全合法返回 true。
+#### `LeiCode::CheckDigits`（方法）
+
+```cpp
+static String CheckDigits(StringView body)
+```
+
+计算 18 位本体对应的两位校验数字。
+
+- 参数 `body`：前 18 位文本。
+- 返回：两位校验数字文本；本体非法时返回空串。
+## ASL/Formats/LinkHeader.h
+
+#### `LinkHeaderInfo`（类型）
+
+```cpp
+struct LinkHeaderInfo {
+```
+
+Link 头字段。
+
+#### `LinkHeaderInfo::Targets`（字段）
+
+```cpp
+Collections::List<String> Targets
+```
+
+链接目标（去掉尖括号与可选锚点）。
+
+#### `LinkHeaderInfo::Relations`（字段）
+
+```cpp
+Collections::List<String> Relations
+```
+
+与 Targets 一一对应的 rel 值。
+
+#### `LinkHeaderInfo::Count`（字段）
+
+```cpp
+SizeType Count
+```
+
+链接条数。
+
+#### `LinkHeader`（类型）
+
+```cpp
+class LinkHeader final {
+```
+
+Link 头解析器。
+
+- 说明：头值形如 </page/2>; rel="next", </page/9>; rel="last"。 尖括号外直到下一个不在引号内的逗号属于该链接的参数区； 只记录 rel，其余参数忽略。
+#### `LinkHeader::LinkHeader`（方法）
+
+```cpp
+LinkHeader()
+```
+
+静态类，禁止实例化。
+
+#### `LinkHeader::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView header, LinkHeaderInfo& info)
+```
+
+解析 Link 头。
+
+- 参数 `header`：头值。
+- 参数 `info`：输出字段。
+- 返回：解析出的链接条数。
+#### `LinkHeader::Find`（方法）
+
+```cpp
+static bool Find(const LinkHeaderInfo& info, StringView relation, String& target)
+```
+
+按 rel 查找第一个匹配的链接目标。
+
+- 参数 `info`：已解析的字段。
+- 参数 `relation`：rel 值，如 next。
+- 参数 `target`：输出目标。
+- 返回：命中返回 true。
+## ASL/Formats/LnkShortcut.h
+
+#### `LnkShortcutInfo`（类型）
+
+```cpp
+struct LnkShortcutInfo {
+```
+
+快捷方式信息。
+
+#### `LnkShortcutInfo::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+头部是否有效。
+
+#### `LnkShortcutInfo::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+LinkFlags 位域。
+
+#### `LnkShortcutInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+NAME_STRING（描述）。
+
+#### `LnkShortcutInfo::RelativePath`（字段）
+
+```cpp
+String RelativePath
+```
+
+RELATIVE_PATH（相对路径）。
+
+#### `LnkShortcutInfo::WorkingDirectory`（字段）
+
+```cpp
+String WorkingDirectory
+```
+
+WORKING_DIR（工作目录）。
+
+#### `LnkShortcutInfo::Arguments`（字段）
+
+```cpp
+String Arguments
+```
+
+COMMAND_LINE_ARGUMENTS（命令行参数）。
+
+#### `LnkShortcutInfo::IconLocation`（字段）
+
+```cpp
+String IconLocation
+```
+
+ICON_LOCATION（图标位置）。
+
+#### `LnkShortcut`（类型）
+
+```cpp
+class LnkShortcut final {
+```
+
+Shell Link 解析器。
+
+#### `LnkShortcut::LnkShortcut`（方法）
+
+```cpp
+LnkShortcut()
+```
+
+静态类，禁止实例化。
+
+#### `LnkShortcut::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 0x4C
+```
+
+头部固定大小（0x4C）。
+
+#### `LnkShortcut::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, LnkShortcutInfo& info) noexcept
+```
+
+解析快捷方式。
+
+- 参数 `data`：文件数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：头部合法返回 true。
+#### `LnkShortcut::HasIdList`（方法）
+
+```cpp
+static bool HasIdList(const LnkShortcutInfo& info) noexcept
+```
+
+判断是否包含链接目标 IDList。
+
+- 参数 `info`：信息。
+- 返回：包含返回 true。
+#### `LnkShortcut::IsUnicode`（方法）
+
+```cpp
+static bool IsUnicode(const LnkShortcutInfo& info) noexcept
+```
+
+判断是否为 Unicode 字符串段。
+
+- 参数 `info`：信息。
+- 返回：Unicode 返回 true。
 ## ASL/Formats/LogrotateConf.h
 
 #### `LogrotateDirective`（类型）
@@ -14046,6 +29349,88 @@ static String Write(const LogrotateDocument& document)
 
 - 参数 `document`：配置文档。
 - 返回：配置文本；块非法时返回空串。
+## ASL/Formats/LoincCode.h
+
+#### `LoincCodeInfo`（类型）
+
+```cpp
+struct LoincCodeInfo {
+```
+
+LOINC 编码拆解结果。
+
+#### `LoincCodeInfo::Code`（字段）
+
+```cpp
+String Code
+```
+
+完整编码文本（形如 12345-5）。
+
+#### `LoincCodeInfo::NumberPart`（字段）
+
+```cpp
+String NumberPart
+```
+
+数字部分（连字符之前的 5 位）。
+
+#### `LoincCodeInfo::CheckDigit`（字段）
+
+```cpp
+char CheckDigit = '0'
+```
+
+校验位字符。
+
+#### `LoincCode`（类型）
+
+```cpp
+class LoincCode final {
+```
+
+LOINC 编码解析器。
+
+- 说明：LOINC 编码由 5 位数字、一个连字符和 1 位校验数字组成。校验时把 5 位数字自左向右按 2、1、2、1、2 加权，乘积的十位与个位分别 累加，校验位为 (10 - 和 mod 10) mod 10。
+#### `LoincCode::LoincCode`（方法）
+
+```cpp
+LoincCode()
+```
+
+静态类，禁止实例化。
+
+#### `LoincCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, LoincCodeInfo& info)
+```
+
+解析编码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出字段。
+- 返回：编码通过校验时返回 true。
+#### `LoincCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验编码格式与校验位。
+
+- 参数 `code`：待校验文本。
+- 返回：格式为 5 位数字 + 连字符 + 1 位数字且校验位正确时返回 true。
+#### `LoincCode::CheckDigit`（方法）
+
+```cpp
+static char CheckDigit(StringView number) noexcept
+```
+
+计算 5 位数字部分对应的校验位。
+
+- 参数 `number`：5 位数字文本。
+- 返回：校验位字符；入参非法时返回 '0'。
 ## ASL/Formats/Lrc.h
 
 #### `LrcLine`（类型）
@@ -14158,6 +29543,371 @@ static String Write(const LrcDocument& doc)
 
 - 参数 `doc`：歌词文档。
 - 返回：LRC 文本；时间负数时返回空串。
+## ASL/Formats/Lz4BlockHeader.h
+
+#### `Lz4BlockHeader`（类型）
+
+```cpp
+class Lz4BlockHeader final {
+```
+
+LZ4 帧头解析工具。
+
+#### `Lz4BlockHeader::Lz4BlockHeader`（方法）
+
+```cpp
+Lz4BlockHeader()
+```
+
+静态类，禁止实例化。
+
+#### `Lz4BlockHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+LZ4 帧头信息。
+
+#### `Lz4BlockHeader::Info::Magic`（字段）
+
+```cpp
+UInt32 Magic
+```
+
+帧魔数。
+
+#### `Lz4BlockHeader::Info::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+版本号（应为 1）。
+
+#### `Lz4BlockHeader::Info::BlockIndependence`（字段）
+
+```cpp
+bool BlockIndependence = false
+```
+
+块是否独立。
+
+#### `Lz4BlockHeader::Info::BlockChecksum`（字段）
+
+```cpp
+bool BlockChecksum = false
+```
+
+块校验和标志。
+
+#### `Lz4BlockHeader::Info::ContentSize`（字段）
+
+```cpp
+bool ContentSize = false
+```
+
+内容大小标志。
+
+#### `Lz4BlockHeader::Info::ContentChecksum`（字段）
+
+```cpp
+bool ContentChecksum = false
+```
+
+内容校验和标志。
+
+#### `Lz4BlockHeader::Info::DictionaryId`（字段）
+
+```cpp
+bool DictionaryId = false
+```
+
+字典 ID 标志。
+
+#### `Lz4BlockHeader::Info::BlockMaxSizeCode`（字段）
+
+```cpp
+UInt8 BlockMaxSizeCode
+```
+
+最大块大小代码。
+
+#### `Lz4BlockHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `Lz4BlockHeader::Magic`（方法）
+
+```cpp
+static UInt32 Magic() noexcept
+```
+
+返回魔数常量。
+
+- 返回：魔数 0x184D2204。
+#### `Lz4BlockHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 LZ4 帧头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：合法返回 true。
+#### `Lz4BlockHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否带 LZ4 帧魔数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `Lz4BlockHeader::BlockMaxSize`（方法）
+
+```cpp
+static SizeType BlockMaxSize(UInt8 code) noexcept
+```
+
+按块大小代码返回最大块字节数。
+
+- 参数 `code`：块大小代码（4-7）。
+- 返回：字节数；非法返回 0。
+## ASL/Formats/Lz4FrameHeader.h
+
+#### `Lz4FrameHeader`（类型）
+
+```cpp
+struct Lz4FrameHeader {
+```
+
+LZ4 帧头摘要。
+
+#### `Lz4FrameHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 04 22 4D 18 魔数。
+
+#### `Lz4FrameHeader::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+格式版本（应为 1）。
+
+#### `Lz4FrameHeader::BlockIndependent`（字段）
+
+```cpp
+bool BlockIndependent = false
+```
+
+块之间是否相互独立。
+
+#### `Lz4FrameHeader::HasBlockChecksum`（字段）
+
+```cpp
+bool HasBlockChecksum = false
+```
+
+是否带块校验和。
+
+#### `Lz4FrameHeader::HasContentSize`（字段）
+
+```cpp
+bool HasContentSize = false
+```
+
+是否声明内容大小。
+
+#### `Lz4FrameHeader::HasContentChecksum`（字段）
+
+```cpp
+bool HasContentChecksum = false
+```
+
+是否带内容校验和。
+
+#### `Lz4FrameHeader::ContentSize`（字段）
+
+```cpp
+UInt64 ContentSize
+```
+
+内容大小（仅在声明时有效）。
+
+#### `Lz4FrameHeader::MaxBlockSize`（字段）
+
+```cpp
+UInt32 MaxBlockSize
+```
+
+最大块大小（字节）。
+
+#### `Lz4FrameHeader::DictionaryId`（字段）
+
+```cpp
+UInt32 DictionaryId
+```
+
+字典 ID；0 表示未使用。
+
+#### `Lz4FrameHeader::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+帧头总字节数。
+
+#### `Lz4FrameHeaderParser`（类型）
+
+```cpp
+class Lz4FrameHeaderParser final {
+```
+
+LZ4 帧头解析器。
+
+- 说明：4 字节魔数之后是 FLG 与 BD 两个字节：FLG 低两位是版本（必须为 01）， 依次还有块独立、块校验、内容大小、内容校验、字典 ID 等标志； BD 的高 4 位查表得到最大块大小。可选字段按标志顺序出现， 最后是头校验字节。
+#### `Lz4FrameHeaderParser::Lz4FrameHeaderParser`（方法）
+
+```cpp
+Lz4FrameHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `Lz4FrameHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Lz4FrameHeader& header)
+```
+
+解析帧头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+## ASL/Formats/LzmaAlone.h
+
+#### `LzmaAloneHeader`（类型）
+
+```cpp
+struct LzmaAloneHeader {
+```
+
+LZMA 独立格式头信息。
+
+#### `LzmaAloneHeader::LiteralContextBits`（字段）
+
+```cpp
+UInt32 LiteralContextBits
+```
+
+字面量上下文位数（lc）。
+
+#### `LzmaAloneHeader::LiteralPositionBits`（字段）
+
+```cpp
+UInt32 LiteralPositionBits
+```
+
+字面量位置位数（lp）。
+
+#### `LzmaAloneHeader::PositionBits`（字段）
+
+```cpp
+UInt32 PositionBits
+```
+
+位置位数（pb）。
+
+#### `LzmaAloneHeader::DictionarySize`（字段）
+
+```cpp
+UInt32 DictionarySize
+```
+
+字典大小（字节）。
+
+#### `LzmaAloneHeader::UncompressedSize`（字段）
+
+```cpp
+UInt64 UncompressedSize
+```
+
+解压后大小（0xFFFFFFFFFFFFFFFF 表示未知）。
+
+#### `LzmaAloneHeader::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize = 13
+```
+
+头长度（固定 13 字节）。
+
+#### `LzmaAlone`（类型）
+
+```cpp
+class LzmaAlone final {
+```
+
+LZMA 独立格式头解析器。
+
+#### `LzmaAlone::LzmaAlone`（方法）
+
+```cpp
+LzmaAlone()
+```
+
+静态类，禁止实例化。
+
+#### `LzmaAlone::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, LzmaAloneHeader& header) noexcept
+```
+
+解析 13 字节头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `header`：输出信息。
+- 返回：头合法返回 true。
+#### `LzmaAlone::HasKnownSize`（方法）
+
+```cpp
+static bool HasKnownSize(const LzmaAloneHeader& header) noexcept
+```
+
+解压大小是否已知。
+
+- 参数 `header`：头信息。
+- 返回：已知返回 true。
+#### `LzmaAlone::MemoryRequirement`（方法）
+
+```cpp
+static UInt64 MemoryRequirement(const LzmaAloneHeader& header) noexcept
+```
+
+估算解码器内存需求（字典 + 若干表）。
+
+- 参数 `header`：头信息。
+- 返回：字节数。
 ## ASL/Formats/M3u.h
 
 #### `M3uEntry`（类型）
@@ -14680,6 +30430,180 @@ static String Write(const MachODocument& document)
 
 写出 Mach-O 字节序列；多切片输出 Fat 容器。
 
+## ASL/Formats/MachOHeader.h
+
+#### `MachOHeader`（类型）
+
+```cpp
+struct MachOHeader {
+```
+
+Mach-O 文件头摘要。
+
+#### `MachOHeader::Is64Bit`（字段）
+
+```cpp
+bool Is64Bit = false
+```
+
+是否 64 位（magic 为 FEEDFACF）。
+
+#### `MachOHeader::LittleEndian`（字段）
+
+```cpp
+bool LittleEndian = true
+```
+
+是否小端（magic 反序）。
+
+#### `MachOHeader::CpuType`（字段）
+
+```cpp
+UInt32 CpuType
+```
+
+CPU 类型（CPU_TYPE_*）。
+
+#### `MachOHeader::CpuSubtype`（字段）
+
+```cpp
+UInt32 CpuSubtype
+```
+
+CPU 子类型。
+
+#### `MachOHeader::FileType`（字段）
+
+```cpp
+UInt32 FileType
+```
+
+文件类型（MH_OBJECT / MH_EXECUTE / MH_DYLIB ...）。
+
+#### `MachOHeader::CommandCount`（字段）
+
+```cpp
+UInt32 CommandCount
+```
+
+加载命令个数。
+
+#### `MachOHeader::CommandBytes`（字段）
+
+```cpp
+UInt32 CommandBytes
+```
+
+加载命令区总字节数。
+
+#### `MachOHeader::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+标志位。
+
+#### `MachOHeaderParser`（类型）
+
+```cpp
+class MachOHeaderParser final {
+```
+
+Mach-O 头解析器。
+
+- 说明：四种魔数分别对应 32/64 位与两种字节序：0xFEEDFACE 与 0xFEEDFACF 表示 文件字节序与读取方一致（小端平台即小端文件），0xCEFAEDFE 与 0xCFFAEDFE 是反序写法。识别出字长后按对应偏移读取后续字段。
+#### `MachOHeaderParser::MachOHeaderParser`（方法）
+
+```cpp
+MachOHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `MachOHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, MachOHeader& header)
+```
+
+解析 Mach-O 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `MachOHeaderParser::IsExecutable`（方法）
+
+```cpp
+static bool IsExecutable(const MachOHeader& header) noexcept
+```
+
+判断是否为可执行文件。
+
+- 参数 `header`：头信息。
+- 返回：MH_EXECUTE(2) 返回 true。
+## ASL/Formats/MagnetLink.h
+
+#### `MagnetLink`（类型）
+
+```cpp
+struct MagnetLink {
+```
+
+magnet 链接摘要。
+
+#### `MagnetLink::HasInfoHash`（字段）
+
+```cpp
+bool HasInfoHash = false
+```
+
+是否带 xt=urn:btih。
+
+#### `MagnetLink::InfoHash`（字段）
+
+```cpp
+String InfoHash
+```
+
+info hash（40 位十六进制或 Base32，原样保留）。
+
+#### `MagnetLink::DisplayName`（字段）
+
+```cpp
+String DisplayName
+```
+
+显示名（dn 参数）。
+
+#### `MagnetLink::Trackers`（字段）
+
+```cpp
+Collections::List<String> Trackers
+```
+
+tracker 列表（tr 参数，可多次出现）。
+
+#### `MagnetLink::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, MagnetLink& link)
+```
+
+解析 magnet 链接。
+
+- 参数 `text`：链接文本。
+- 返回：解析成功返回 true。
+#### `MagnetLink::IsHexInfoHash`（方法）
+
+```cpp
+bool IsHexInfoHash() const
+```
+
+info hash 是否为 40 位十六进制形式。
+
+- 返回：是十六进制返回 true。
 ## ASL/Formats/Makefile.h
 
 #### `MakeVariable`（类型）
@@ -14800,6 +30724,268 @@ static String Write(const MakeDocument& document)
 
 - 参数 `document`：Makefile 文档。
 - 返回：Makefile 文本；条目非法时返回空串。
+## ASL/Formats/MakefileTarget.h
+
+#### `MakefileFields`（类型）
+
+```cpp
+struct MakefileFields {
+```
+
+Makefile 目标摘要。
+
+#### `MakefileFields::TargetCount`（字段）
+
+```cpp
+SizeType TargetCount
+```
+
+规则目标数（不含 .PHONY 里的伪目标）。
+
+#### `MakefileFields::FirstTarget`（字段）
+
+```cpp
+String FirstTarget
+```
+
+首个目标名。
+
+#### `MakefileFields::HasPhony`（字段）
+
+```cpp
+bool HasPhony = false
+```
+
+是否出现 .PHONY 声明。
+
+#### `MakefileFields::PhonyCount`（字段）
+
+```cpp
+SizeType PhonyCount
+```
+
+.PHONY 里声明的伪目标数。
+
+#### `MakefileTarget`（类型）
+
+```cpp
+class MakefileTarget final {
+```
+
+Makefile 规则行解析器：跳过命令行、注释、赋值与 .PHONY 声明。
+
+#### `MakefileTarget::MakefileTarget`（方法）
+
+```cpp
+MakefileTarget()
+```
+
+静态类，禁止实例化。
+
+#### `MakefileTarget::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, MakefileFields& fields)
+```
+
+解析 Makefile 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：至少识别到一个规则目标时返回 true。
+#### `MakefileTarget::IsTargetName`（方法）
+
+```cpp
+static bool IsTargetName(StringView target) noexcept
+```
+
+判断目标名是否可用。
+
+- 参数 `target`：冒号前的文本。
+- 返回：非空且不含赋值、展开、注释符号时返回 true。
+#### `MakefileTarget::CountWords`（方法）
+
+```cpp
+static SizeType CountWords(StringView text) noexcept
+```
+
+统计空白分隔的单词数。
+
+- 参数 `text`：文本。
+- 返回：单词个数。
+## ASL/Formats/ManifestJar.h
+
+#### `ManifestAttribute`（类型）
+
+```cpp
+struct ManifestAttribute {
+```
+
+清单属性。
+
+#### `ManifestAttribute::Name`（字段）
+
+```cpp
+String Name
+```
+
+属性名。
+
+#### `ManifestAttribute::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值（已拼接续行）。
+
+#### `ManifestJar`（类型）
+
+```cpp
+class ManifestJar final {
+```
+
+MANIFEST.MF 解析器。
+
+#### `ManifestJar::ManifestJar`（方法）
+
+```cpp
+ManifestJar()
+```
+
+静态类，禁止实例化。
+
+#### `ManifestJar::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<ManifestAttribute>& attributes)
+```
+
+解析清单文本。
+
+- 参数 `text`：文本。
+- 参数 `attributes`：输出属性列表（先清空）。
+- 返回：解析到的属性数。
+#### `ManifestJar::Find`（方法）
+
+```cpp
+static bool Find(const Collections::List<ManifestAttribute>& attributes, StringView name, String& value)
+```
+
+按名称查找属性值。
+
+- 参数 `attributes`：属性列表。
+- 参数 `name`：属性名。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
+## ASL/Formats/MarcRecord.h
+
+#### `MarcRecordFields`（类型）
+
+```cpp
+struct MarcRecordFields {
+```
+
+MARC21 记录字段摘要。
+
+#### `MarcRecordFields::RecordLength`（字段）
+
+```cpp
+SizeType RecordLength
+```
+
+记录总长度（记录头 0-4 字节的 5 位数字）。
+
+#### `MarcRecordFields::Status`（字段）
+
+```cpp
+char Status = ' '
+```
+
+记录状态（记录头第 5 字节，如 n 新记录、c 更正）。
+
+#### `MarcRecordFields::BaseAddress`（字段）
+
+```cpp
+SizeType BaseAddress
+```
+
+数据基地址（记录头 12-16 字节，目录之后的字段数据起点）。
+
+#### `MarcRecordFields::FieldCount`（字段）
+
+```cpp
+SizeType FieldCount
+```
+
+目录项个数。
+
+#### `MarcRecordFields::ControlNumber`（字段）
+
+```cpp
+String ControlNumber
+```
+
+001 控制号（字段数据去掉结尾 0x1E）。
+
+#### `MarcRecord`（类型）
+
+```cpp
+class MarcRecord final {
+```
+
+MARC21 记录解析器。
+
+- 说明：记录头固定 24 字节：0-4 记录长度、5 记录状态、6 记录类型、7 书目级别、 12-16 数据基地址，20-23 为 "4500" 目录项映射。目录从偏移 24 开始， 每项 12 字节：3 字节标签、4 字节字段长度、5 字节起始位置，直到 0x1E 结束。字段数据位于基地址加起始位置处，以 0x1E 结束，整条记录以 0x1D 结束。
+#### `MarcRecord::MarcRecord`（方法）
+
+```cpp
+MarcRecord()
+```
+
+静态类，禁止实例化。
+
+#### `MarcRecord::LeaderSize`（字段）
+
+```cpp
+static constexpr SizeType LeaderSize = 24
+```
+
+记录头字节数。
+
+#### `MarcRecord::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断记录头是否合法。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：长度足够且关键字段为数字返回 true。
+#### `MarcRecord::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, MarcRecordFields& fields)
+```
+
+解析记录头与 001 控制号。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出摘要。
+- 返回：解析成功返回 true。
+#### `MarcRecord::IsControlField`（方法）
+
+```cpp
+static bool IsControlField(StringView tag) noexcept
+```
+
+判断标签是否为控制字段（00X）。
+
+- 参数 `tag`：三字符标签。
+- 返回：以两个 0 开头返回 true。
 ## ASL/Formats/Markdown.h
 
 #### `MarkdownOptions`（类型）
@@ -14868,6 +31054,559 @@ static String ToPlainText(StringView text)
 
 - 参数 `text`：完整文档文本。
 - 返回：纯文本，空行折叠为单个换行。
+## ASL/Formats/MarkdownBlockQuote.h
+
+#### `MarkdownBlockQuote`（类型）
+
+```cpp
+struct MarkdownBlockQuote {
+```
+
+引用块。
+
+#### `MarkdownBlockQuote::Depth`（字段）
+
+```cpp
+SizeType Depth = 1
+```
+
+引用层级（'>' 个数）。
+
+#### `MarkdownBlockQuote::Text`（字段）
+
+```cpp
+String Text
+```
+
+引用文本（多行以 \n 连接）。
+
+#### `MarkdownBlockQuoteParser`（类型）
+
+```cpp
+class MarkdownBlockQuoteParser final {
+```
+
+Markdown 引用块解析器。
+
+#### `MarkdownBlockQuoteParser::MarkdownBlockQuoteParser`（方法）
+
+```cpp
+MarkdownBlockQuoteParser()
+```
+
+静态类，禁止实例化。
+
+#### `MarkdownBlockQuoteParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<MarkdownBlockQuote>& quotes)
+```
+
+提取引用块。
+
+- 参数 `text`：Markdown 文本。
+- 参数 `quotes`：输出引用块（先清空）。
+- 返回：引用块个数。
+## ASL/Formats/MarkdownCodeFence.h
+
+#### `MarkdownCodeBlock`（类型）
+
+```cpp
+struct MarkdownCodeBlock {
+```
+
+代码块。
+
+#### `MarkdownCodeBlock::Language`（字段）
+
+```cpp
+String Language
+```
+
+语言标记（可为空）。
+
+#### `MarkdownCodeBlock::Content`（字段）
+
+```cpp
+String Content
+```
+
+代码内容。
+
+#### `MarkdownCodeBlock::StartLine`（字段）
+
+```cpp
+SizeType StartLine
+```
+
+起始行号（1 基）。
+
+#### `MarkdownCodeFence`（类型）
+
+```cpp
+class MarkdownCodeFence final {
+```
+
+围栏代码块解析器。
+
+#### `MarkdownCodeFence::MarkdownCodeFence`（方法）
+
+```cpp
+MarkdownCodeFence()
+```
+
+静态类，禁止实例化。
+
+#### `MarkdownCodeFence::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<MarkdownCodeBlock>& blocks)
+```
+
+提取所有围栏代码块。
+
+- 参数 `text`：Markdown 文本。
+- 参数 `blocks`：输出代码块（先清空）。
+- 返回：代码块个数。
+#### `MarkdownCodeFence::TotalLines`（方法）
+
+```cpp
+static SizeType TotalLines(const Collections::List<MarkdownCodeBlock>& blocks)
+```
+
+统计代码行总数。
+
+- 参数 `blocks`：代码块。
+- 返回：行数。
+## ASL/Formats/MarkdownFootnote.h
+
+#### `MarkdownFootnote`（类型）
+
+```cpp
+struct MarkdownFootnote {
+```
+
+脚注定义。
+
+#### `MarkdownFootnote::Label`（字段）
+
+```cpp
+String Label
+```
+
+标签名（不含 [^ 与 ]）。
+
+#### `MarkdownFootnote::Text`（字段）
+
+```cpp
+String Text
+```
+
+脚注正文。
+
+#### `MarkdownFootnoteParser`（类型）
+
+```cpp
+class MarkdownFootnoteParser final {
+```
+
+Markdown 脚注解析器。
+
+#### `MarkdownFootnoteParser::MarkdownFootnoteParser`（方法）
+
+```cpp
+MarkdownFootnoteParser()
+```
+
+静态类，禁止实例化。
+
+#### `MarkdownFootnoteParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<MarkdownFootnote>& footnotes)
+```
+
+收集脚注定义。
+
+- 参数 `text`：Markdown 文本。
+- 参数 `footnotes`：输出脚注（先清空）。
+- 返回：脚注个数。
+#### `MarkdownFootnoteParser::Find`（方法）
+
+```cpp
+static const MarkdownFootnote* Find( const Collections::List<MarkdownFootnote>& footnotes, StringView label)
+```
+
+按标签查找脚注。
+
+- 参数 `footnotes`：脚注列表。
+- 参数 `label`：标签。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/MarkdownHeadingTree.h
+
+#### `MarkdownHeading`（类型）
+
+```cpp
+struct MarkdownHeading {
+```
+
+标题节点。
+
+#### `MarkdownHeading::Level`（字段）
+
+```cpp
+SizeType Level = 1
+```
+
+级别（1-6）。
+
+#### `MarkdownHeading::Text`（字段）
+
+```cpp
+String Text
+```
+
+标题文本。
+
+#### `MarkdownHeading::Parent`（字段）
+
+```cpp
+SizeType Parent = InvalidIndex
+```
+
+父标题下标（无父为 InvalidIndex）。
+
+#### `MarkdownHeadingTree`（类型）
+
+```cpp
+class MarkdownHeadingTree final {
+```
+
+Markdown 标题解析器。
+
+#### `MarkdownHeadingTree::MarkdownHeadingTree`（方法）
+
+```cpp
+MarkdownHeadingTree()
+```
+
+静态类，禁止实例化。
+
+#### `MarkdownHeadingTree::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<MarkdownHeading>& headings)
+```
+
+提取标题并记录父子关系。
+
+- 参数 `text`：Markdown 文本。
+- 参数 `headings`：输出标题（先清空）。
+- 返回：标题个数。
+#### `MarkdownHeadingTree::MaxLevel`（方法）
+
+```cpp
+static SizeType MaxLevel(const Collections::List<MarkdownHeading>& headings) noexcept
+```
+
+最大标题级别。
+
+- 参数 `headings`：标题列表。
+- 返回：最大级别；空列表返回 0。
+## ASL/Formats/MarkdownLinkRef.h
+
+#### `MarkdownLinkDefinition`（类型）
+
+```cpp
+struct MarkdownLinkDefinition {
+```
+
+引用式链接定义。
+
+#### `MarkdownLinkDefinition::Label`（字段）
+
+```cpp
+String Label
+```
+
+标签（小写化）。
+
+#### `MarkdownLinkDefinition::Target`（字段）
+
+```cpp
+String Target
+```
+
+目标地址。
+
+#### `MarkdownLinkDefinition::Title`（字段）
+
+```cpp
+String Title
+```
+
+可选标题。
+
+#### `MarkdownLinkRef`（类型）
+
+```cpp
+class MarkdownLinkRef final {
+```
+
+Markdown 链接定义解析器。
+
+#### `MarkdownLinkRef::MarkdownLinkRef`（方法）
+
+```cpp
+MarkdownLinkRef()
+```
+
+静态类，禁止实例化。
+
+#### `MarkdownLinkRef::Collect`（方法）
+
+```cpp
+static SizeType Collect(StringView text, Collections::List<MarkdownLinkDefinition>& definitions)
+```
+
+收集 "[label]: target \"title\"" 形式的定义。
+
+- 参数 `text`：Markdown 文本。
+- 参数 `definitions`：输出定义（先清空）。
+- 返回：定义个数。
+#### `MarkdownLinkRef::Find`（方法）
+
+```cpp
+static const MarkdownLinkDefinition* Find( const Collections::List<MarkdownLinkDefinition>& definitions, StringView label)
+```
+
+按标签查找定义。
+
+- 参数 `definitions`：定义列表。
+- 参数 `label`：标签（大小写不敏感）。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/MarkdownTable.h
+
+#### `MarkdownTable`（类型）
+
+```cpp
+struct MarkdownTable {
+```
+
+Markdown 表格。
+
+#### `MarkdownTable::Header`（字段）
+
+```cpp
+Collections::List<String> Header
+```
+
+表头单元格。
+
+#### `MarkdownTable::Rows`（字段）
+
+```cpp
+Collections::List<Collections::List<String>> Rows
+```
+
+数据行（每行单元格列表）。
+
+#### `MarkdownTable::Alignments`（字段）
+
+```cpp
+String Alignments
+```
+
+列对齐（'l' / 'c' / 'r'）。
+
+#### `MarkdownTable::ColumnCount`（方法）
+
+```cpp
+SizeType ColumnCount() const
+```
+
+列数。
+
+#### `MarkdownTableParser`（类型）
+
+```cpp
+class MarkdownTableParser final {
+```
+
+Markdown 表格解析器。
+
+#### `MarkdownTableParser::MarkdownTableParser`（方法）
+
+```cpp
+MarkdownTableParser()
+```
+
+静态类，禁止实例化。
+
+#### `MarkdownTableParser::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, MarkdownTable& table)
+```
+
+解析第一张表格。
+
+- 参数 `text`：Markdown 文本。
+- 参数 `table`：输出表格。
+- 返回：找到表格返回 true。
+## ASL/Formats/MarkdownTaskList.h
+
+#### `MarkdownTask`（类型）
+
+```cpp
+struct MarkdownTask {
+```
+
+任务列表项。
+
+#### `MarkdownTask::Checked`（字段）
+
+```cpp
+bool Checked = false
+```
+
+是否已完成。
+
+#### `MarkdownTask::Text`（字段）
+
+```cpp
+String Text
+```
+
+任务文本。
+
+#### `MarkdownTask::Indent`（字段）
+
+```cpp
+SizeType Indent
+```
+
+缩进级别（每 2 个空格记 1 级）。
+
+#### `MarkdownTaskList`（类型）
+
+```cpp
+class MarkdownTaskList final {
+```
+
+Markdown 任务列表解析器。
+
+#### `MarkdownTaskList::MarkdownTaskList`（方法）
+
+```cpp
+MarkdownTaskList()
+```
+
+静态类，禁止实例化。
+
+#### `MarkdownTaskList::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<MarkdownTask>& tasks)
+```
+
+解析任务项。
+
+- 参数 `text`：文本。
+- 参数 `tasks`：输出任务（先清空）。
+- 返回：任务个数。
+#### `MarkdownTaskList::CompletedCount`（方法）
+
+```cpp
+static SizeType CompletedCount(const Collections::List<MarkdownTask>& tasks)
+```
+
+统计已完成任务数。
+
+- 参数 `tasks`：任务列表。
+- 返回：已完成个数。
+## ASL/Formats/MatroskaEbml.h
+
+#### `MatroskaEbmlInfo`（类型）
+
+```cpp
+struct MatroskaEbmlInfo {
+```
+
+EBML 头字段。
+
+#### `MatroskaEbmlInfo::DocType`（字段）
+
+```cpp
+String DocType
+```
+
+文档类型（matroska 或 webm）。
+
+#### `MatroskaEbmlInfo::DocTypeVersion`（字段）
+
+```cpp
+UInt32 DocTypeVersion
+```
+
+文档类型版本。
+
+#### `MatroskaEbmlInfo::EbmlHeaderLength`（字段）
+
+```cpp
+SizeType EbmlHeaderLength
+```
+
+EBML 头负载字节数。
+
+#### `MatroskaEbmlInfo::IsWebm`（字段）
+
+```cpp
+bool IsWebm = false
+```
+
+是否为 WebM 文档。
+
+#### `MatroskaEbml`（类型）
+
+```cpp
+class MatroskaEbml final {
+```
+
+EBML 头解析器。
+
+- 说明：起始 4 字节为 0x1A45DFA3，随后是可变长整数（VINT）表示的头部长度，再往后是 若干个 ID + 长度 + 负载的元素。本类只识别 DocType(0x4282) 与 DocTypeVersion(0x4287)，长度未知（全 1）的元素按越界处理。
+#### `MatroskaEbml::MatroskaEbml`（方法）
+
+```cpp
+MatroskaEbml()
+```
+
+静态类，禁止实例化。
+
+#### `MatroskaEbml::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, MatroskaEbmlInfo& info)
+```
+
+解析 EBML 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：标识匹配且 DocType 非空返回 true。
+#### `MatroskaEbml::HasSignature`（方法）
+
+```cpp
+static bool HasSignature(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 EBML 标识开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：4 字节标识匹配返回 true。
 ## ASL/Formats/MatroskaInfo.h
 
 #### `MatroskaTrack`（类型）
@@ -15026,6 +31765,242 @@ static bool Parse(const UInt8* data, SizeType size, MatroskaInfo& info)
 - 参数 `size`：字节数。
 - 参数 `info`：输出；失败时保持原值。
 - 返回：Segment、Info 与轨道字段都合法时返回 true。
+## ASL/Formats/MatroskaVint.h
+
+#### `EbmlVint`（类型）
+
+```cpp
+struct EbmlVint {
+```
+
+EBML 变长整数（vint）。
+
+#### `EbmlVint::Value`（字段）
+
+```cpp
+UInt64 Value
+```
+
+解析出的值（已去掉长度标记位）。
+
+#### `EbmlVint::Length`（字段）
+
+```cpp
+UInt8 Length
+```
+
+编码长度（1-8）。
+
+#### `EbmlVint::Unknown`（字段）
+
+```cpp
+bool Unknown = false
+```
+
+是否为"未知长度"（全 1）。
+
+#### `MatroskaVint`（类型）
+
+```cpp
+class MatroskaVint final {
+```
+
+EBML vint 解析器。
+
+#### `MatroskaVint::MatroskaVint`（方法）
+
+```cpp
+MatroskaVint()
+```
+
+静态类，禁止实例化。
+
+#### `MatroskaVint::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, EbmlVint& vint) noexcept
+```
+
+解析 vint。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `vint`：输出结果。
+- 返回：成功返回 true。
+#### `MatroskaVint::Write`（方法）
+
+```cpp
+static SizeType Write(UInt64 value, Byte* output, SizeType capacity) noexcept
+```
+
+按 vint 长度写出编码（用于回写）。
+
+- 参数 `value`：值。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入字节数；容量不足或值过大返回 0。
+## ASL/Formats/MavenPom.h
+
+#### `MavenDependency`（类型）
+
+```cpp
+struct MavenDependency {
+```
+
+Maven 依赖坐标。
+
+#### `MavenDependency::GroupId`（字段）
+
+```cpp
+String GroupId
+```
+
+groupId。
+
+#### `MavenDependency::ArtifactId`（字段）
+
+```cpp
+String ArtifactId
+```
+
+artifactId。
+
+#### `MavenDependency::Version`（字段）
+
+```cpp
+String Version
+```
+
+version。
+
+#### `MavenDependency::Scope`（字段）
+
+```cpp
+String Scope
+```
+
+scope。
+
+#### `MavenPomInfo`（类型）
+
+```cpp
+struct MavenPomInfo {
+```
+
+POM 摘要。
+
+#### `MavenPomInfo::GroupId`（字段）
+
+```cpp
+String GroupId
+```
+
+groupId（可能继承自 parent）。
+
+#### `MavenPomInfo::ArtifactId`（字段）
+
+```cpp
+String ArtifactId
+```
+
+artifactId。
+
+#### `MavenPomInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+version（可能继承自 parent）。
+
+#### `MavenPomInfo::Packaging`（字段）
+
+```cpp
+String Packaging
+```
+
+packaging。
+
+#### `MavenPomInfo::ParentGroupId`（字段）
+
+```cpp
+String ParentGroupId
+```
+
+parent groupId。
+
+#### `MavenPomInfo::ParentArtifactId`（字段）
+
+```cpp
+String ParentArtifactId
+```
+
+parent artifactId。
+
+#### `MavenPomInfo::ParentVersion`（字段）
+
+```cpp
+String ParentVersion
+```
+
+parent version。
+
+#### `MavenPomInfo::Dependencies`（字段）
+
+```cpp
+Collections::List<MavenDependency> Dependencies
+```
+
+依赖列表。
+
+#### `MavenPomInfo::Coordinate`（方法）
+
+```cpp
+String Coordinate() const
+```
+
+拼接 groupId:artifactId:version 坐标（缺失部分留空段）。
+
+- 返回：坐标字符串。
+#### `MavenPom`（类型）
+
+```cpp
+class MavenPom final {
+```
+
+POM 解析器。
+
+#### `MavenPom::MavenPom`（方法）
+
+```cpp
+MavenPom()
+```
+
+静态类，禁止实例化。
+
+#### `MavenPom::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, MavenPomInfo& info, String* error = nullptr)
+```
+
+解析 pom.xml。
+
+- 参数 `text`：XML 文本。
+- 参数 `info`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `MavenPom::FindDependency`（方法）
+
+```cpp
+static const MavenDependency* FindDependency(const MavenPomInfo& info, StringView artifactId)
+```
+
+按 artifactId 查找依赖。
+
+- 参数 `info`：POM 摘要。
+- 参数 `artifactId`：构件名。
+- 返回：命中返回指针，否则 nullptr。
 ## ASL/Formats/Mbox.h
 
 #### `MboxMessage`（类型）
@@ -15130,6 +32105,391 @@ static String Join(const Collections::List<MboxMessage>& messages)
 
 - 参数 `messages`：消息列表。
 - 返回：mbox 文本。
+## ASL/Formats/MbrPartition.h
+
+#### `MbrPartitionEntry`（类型）
+
+```cpp
+struct MbrPartitionEntry {
+```
+
+MBR 分区项。
+
+#### `MbrPartitionEntry::BootFlag`（字段）
+
+```cpp
+UInt8 BootFlag
+```
+
+引导标志（0x80 可引导）。
+
+#### `MbrPartitionEntry::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+分区类型。
+
+#### `MbrPartitionEntry::StartLba`（字段）
+
+```cpp
+UInt32 StartLba
+```
+
+起始 LBA。
+
+#### `MbrPartitionEntry::SectorCount`（字段）
+
+```cpp
+UInt32 SectorCount
+```
+
+扇区数。
+
+#### `MbrPartitionEntry::IsBootable`（方法）
+
+```cpp
+bool IsBootable() const noexcept
+```
+
+是否可引导。
+
+- 返回：可引导返回 true。
+#### `MbrPartitionEntry::IsExtended`（方法）
+
+```cpp
+bool IsExtended() const noexcept
+```
+
+是否扩展分区（类型 0x05 / 0x0F / 0x85）。
+
+- 返回：是扩展分区返回 true。
+#### `MbrTable`（类型）
+
+```cpp
+struct MbrTable {
+```
+
+MBR 摘要。
+
+#### `MbrTable::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+签名是否有效（0x55AA）。
+
+#### `MbrTable::DiskSignature`（字段）
+
+```cpp
+UInt32 DiskSignature
+```
+
+磁盘签名（偏移 0x1B8）。
+
+#### `MbrTable::Entries`（字段）
+
+```cpp
+MbrPartitionEntry Entries[4] = {}
+```
+
+四个主分区项。
+
+#### `MbrTable::PartitionCount`（方法）
+
+```cpp
+SizeType PartitionCount() const noexcept
+```
+
+非空分区数量。
+
+- 返回：数量。
+#### `MbrPartitionCodec`（类型）
+
+```cpp
+class MbrPartitionCodec final {
+```
+
+MBR 解析器。
+
+#### `MbrPartitionCodec::MbrPartitionCodec`（方法）
+
+```cpp
+MbrPartitionCodec()
+```
+
+静态类，禁止实例化。
+
+#### `MbrPartitionCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, MbrTable& table) noexcept
+```
+
+解析 MBR（前 512 字节）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `table`：输出摘要。
+- 返回：签名有效返回 true。
+#### `MbrPartitionCodec::HasProtectiveMbr`（方法）
+
+```cpp
+static bool HasProtectiveMbr(const MbrTable& table) noexcept
+```
+
+判断是否包含 GPT 保护分区（类型 0xEE）。
+
+- 参数 `table`：MBR 摘要。
+- 返回：包含返回 true。
+## ASL/Formats/MemcachedFrame.h
+
+#### `MemcachedFrameInfo`（类型）
+
+```cpp
+struct MemcachedFrameInfo {
+```
+
+memcached 文本命令字段。
+
+#### `MemcachedFrameInfo::Command`（字段）
+
+```cpp
+String Command
+```
+
+命令，如 set / get / delete。
+
+#### `MemcachedFrameInfo::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名。
+
+#### `MemcachedFrameInfo::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+标志位。
+
+#### `MemcachedFrameInfo::ExpiryTime`（字段）
+
+```cpp
+UInt32 ExpiryTime
+```
+
+过期时间（秒）。
+
+#### `MemcachedFrameInfo::DataBytes`（字段）
+
+```cpp
+SizeType DataBytes
+```
+
+数据字节数。
+
+#### `MemcachedFrameInfo::NoReply`（字段）
+
+```cpp
+bool NoReply = false
+```
+
+是否带 noreply 后缀。
+
+#### `MemcachedFrame`（类型）
+
+```cpp
+class MemcachedFrame final {
+```
+
+memcached 文本协议解析器。
+
+#### `MemcachedFrame::MemcachedFrame`（方法）
+
+```cpp
+MemcachedFrame()
+```
+
+静态类，禁止实例化。
+
+#### `MemcachedFrame::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, MemcachedFrameInfo& info)
+```
+
+解析一行命令。
+
+- 参数 `line`：命令行文本。
+- 参数 `info`：输出字段。
+- 返回：命令与键齐备时返回 true。
+#### `MemcachedFrame::IsStorageCommand`（方法）
+
+```cpp
+static bool IsStorageCommand(StringView command) noexcept
+```
+
+判断是否为存储类命令。
+
+- 参数 `command`：命令文本。
+- 返回：set / add / replace / append / prepend 之一返回 true。
+## ASL/Formats/MesonBuildFile.h
+
+#### `MesonCall`（类型）
+
+```cpp
+struct MesonCall {
+```
+
+meson.build 函数调用。
+
+#### `MesonCall::Function`（字段）
+
+```cpp
+String Function
+```
+
+函数名。
+
+#### `MesonCall::FirstArgument`（字段）
+
+```cpp
+String FirstArgument
+```
+
+第一个字符串参数（若为字符串字面量）。
+
+#### `MesonCall::Arguments`（字段）
+
+```cpp
+String Arguments
+```
+
+参数原文。
+
+#### `MesonBuildFile`（类型）
+
+```cpp
+class MesonBuildFile final {
+```
+
+meson.build 调用提取器。
+
+#### `MesonBuildFile::MesonBuildFile`（方法）
+
+```cpp
+MesonBuildFile()
+```
+
+静态类，禁止实例化。
+
+#### `MesonBuildFile::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<MesonCall>& calls)
+```
+
+提取主要调用（project/executable/library/dependency 等）。
+
+- 参数 `text`：文件文本。
+- 参数 `calls`：输出调用（先清空）。
+- 返回：调用个数。
+#### `MesonBuildFile::Find`（方法）
+
+```cpp
+static const MesonCall* Find(const Collections::List<MesonCall>& calls, StringView function)
+```
+
+按函数名查找第一个调用。
+
+- 参数 `calls`：调用列表。
+- 参数 `function`：函数名。
+- 返回：命中返回指针，否则 nullptr。
+## ASL/Formats/MesonBuildOption.h
+
+#### `MesonOptionFields`（类型）
+
+```cpp
+struct MesonOptionFields {
+```
+
+首个 Meson 选项的字段。
+
+#### `MesonOptionFields::Name`（字段）
+
+```cpp
+String Name
+```
+
+选项名称。
+
+#### `MesonOptionFields::Type`（字段）
+
+```cpp
+String Type
+```
+
+选项类型，如 boolean、combo、string。
+
+#### `MesonOptionFields::Value`（字段）
+
+```cpp
+String Value
+```
+
+默认值文本，如 true、debug。
+
+#### `MesonOptionFields::OptionCount`（字段）
+
+```cpp
+SizeType OptionCount
+```
+
+文件里的选项总数。
+
+#### `MesonBuildOption`（类型）
+
+```cpp
+class MesonBuildOption final {
+```
+
+meson_options.txt 解析器：按括号配对切出 option(...) 调用再读取字段。
+
+#### `MesonBuildOption::MesonBuildOption`（方法）
+
+```cpp
+MesonBuildOption()
+```
+
+静态类，禁止实例化。
+
+#### `MesonBuildOption::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, MesonOptionFields& fields)
+```
+
+解析 meson_options.txt 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：至少解析到一个含名称与类型的选项时返回 true。
+#### `MesonBuildOption::IsBoolean`（方法）
+
+```cpp
+static bool IsBoolean(const MesonOptionFields& fields) noexcept
+```
+
+判断首个选项是否为布尔类型。
+
+- 参数 `fields`：字段。
+- 返回：类型为 boolean 时返回 true。
 ## ASL/Formats/MessagePack.h
 
 #### `MessagePackType`（类型）
@@ -15679,6 +33039,150 @@ bool SkipValue() noexcept
 跳过一个完整值（含整个子树），用计数迭代而不是递归。
 
 - 返回：格式不完整时 false，此时位置回到调用前。
+## ASL/Formats/MicCode.h
+
+#### `MicCodeInfo`（类型）
+
+```cpp
+struct MicCodeInfo {
+```
+
+MIC 市场识别代码字段。
+
+#### `MicCodeInfo::Code`（字段）
+
+```cpp
+String Code
+```
+
+4 位代码原文。
+
+#### `MicCodeInfo::IsTest`（字段）
+
+```cpp
+bool IsTest = false
+```
+
+是否属于测试用代码（末位为 Z）。
+
+#### `MicCodeInfo::IsSegment`（字段）
+
+```cpp
+bool IsSegment = false
+```
+
+是否属于分段代码（第 3 位为操作单位分隔码 X）。
+
+#### `MicCode`（类型）
+
+```cpp
+class MicCode final {
+```
+
+MIC 代码解析器。
+
+- 说明：ISO 10383 规定 MIC 为 4 位大写字母数字：前 2 位表示国家或地区， 第 3 位表示市场类型，第 4 位区分同一国家内的不同市场。以 Z 结尾 的代码属于测试环境，不得用于真实成交数据。
+#### `MicCode::MicCode`（方法）
+
+```cpp
+MicCode()
+```
+
+静态类，禁止实例化。
+
+#### `MicCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, MicCodeInfo& info)
+```
+
+解析 MIC 代码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出字段。
+- 返回：4 位且字符合法时返回 true。
+#### `MicCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验代码长度与字符集。
+
+- 参数 `code`：待校验文本。
+- 返回：恰为 4 位大写字母或数字时返回 true。
+#### `MicCode::IsTestCode`（方法）
+
+```cpp
+static bool IsTestCode(StringView code) noexcept
+```
+
+判断是否为测试用代码。
+
+- 参数 `code`：待判断文本。
+- 返回：长度为 4 且末位为 Z 时返回 true。
+## ASL/Formats/MicrodataItem.h
+
+#### `MicrodataItem`（类型）
+
+```cpp
+struct MicrodataItem {
+```
+
+微数据条目摘要。
+
+#### `MicrodataItem::ItemType`（字段）
+
+```cpp
+String ItemType
+```
+
+itemtype 属性值。
+
+#### `MicrodataItem::ItemName`（字段）
+
+```cpp
+String ItemName
+```
+
+带 name 属性时的名称。
+
+#### `MicrodataItem::Properties`（字段）
+
+```cpp
+Collections::List<String> Properties
+```
+
+范围内出现的 itemprop 值（按出现顺序）。
+
+#### `MicrodataItemParser`（类型）
+
+```cpp
+class MicrodataItemParser final {
+```
+
+微数据（microdata）抽取器。
+
+- 说明：微数据靠属性而不是标签表达结构，因此只需逐个扫描标签： 遇到 itemscope 说明进入一个条目，遇到 itemtype 记下类型， 其余标签上的 itemprop 收集成属性名列表。属性名可能带 "a.b" 这样的路径， 这里按原样保留，交由调用方解释。
+#### `MicrodataItemParser::MicrodataItemParser`（方法）
+
+```cpp
+MicrodataItemParser()
+```
+
+静态类，禁止实例化。
+
+#### `MicrodataItemParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView html, MicrodataItem& item)
+```
+
+抽取第一个微数据条目。
+
+- 参数 `html`：HTML 文本。
+- 参数 `item`：输出条目。
+- 返回：itemprop 个数。
 ## ASL/Formats/MidiFile.h
 
 #### `MidiEvent`（类型）
@@ -15840,6 +33344,307 @@ static bool Write(const MidiFile& file, std::vector<UInt8>& output)
 - 参数 `file`：文件内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：格式、轨道与事件都合法时返回 true。
+## ASL/Formats/MidiFileHeader.h
+
+#### `MidiFileHeader`（类型）
+
+```cpp
+struct MidiFileHeader {
+```
+
+SMF 文件头摘要。
+
+#### `MidiFileHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 MThd 标识。
+
+#### `MidiFileHeader::Format`（字段）
+
+```cpp
+UInt16 Format
+```
+
+格式类型（0 单轨、1 多轨同步、2 多序列）。
+
+#### `MidiFileHeader::TrackCount`（字段）
+
+```cpp
+UInt16 TrackCount
+```
+
+音轨块个数。
+
+#### `MidiFileHeader::Division`（字段）
+
+```cpp
+UInt16 Division
+```
+
+时间分割（正数表示每四分音符的 tick 数）。
+
+#### `MidiFileHeader::HeaderLength`（字段）
+
+```cpp
+UInt32 HeaderLength
+```
+
+头长度（通常 6）。
+
+#### `MidiTrackChunk`（类型）
+
+```cpp
+struct MidiTrackChunk {
+```
+
+SMF 音轨块头。
+
+#### `MidiTrackChunk::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 MTrk 标识。
+
+#### `MidiTrackChunk::Length`（字段）
+
+```cpp
+UInt32 Length
+```
+
+块体字节数。
+
+#### `MidiTrackChunk::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+块体起始偏移。
+
+#### `MidiFileHeaderParser`（类型）
+
+```cpp
+class MidiFileHeaderParser final {
+```
+
+SMF 解析器。
+
+- 说明：头块是 "MThd" + 长度（大端，通常 6）+ 格式 + 音轨数 + 时间分割； 音轨块是 "MTrk" + 长度 + 事件流。长度字段决定跳过多少字节， 因此即使事件流内容不解码，也能安全地逐块遍历整个文件。
+#### `MidiFileHeaderParser::MidiFileHeaderParser`（方法）
+
+```cpp
+MidiFileHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `MidiFileHeaderParser::ParseHeader`（方法）
+
+```cpp
+static bool ParseHeader(const Byte* data, SizeType length, MidiFileHeader& header)
+```
+
+解析头块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `MidiFileHeaderParser::ParseTrack`（方法）
+
+```cpp
+static bool ParseTrack(const Byte* data, SizeType length, SizeType offset, MidiTrackChunk& track)
+```
+
+在给定偏移处解析音轨块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：块起点。
+- 参数 `track`：输出音轨块。
+- 返回：成功返回 true。
+## ASL/Formats/MidiTempo.h
+
+#### `MidiTempoEvent`（类型）
+
+```cpp
+struct MidiTempoEvent {
+```
+
+MIDI 速度事件（FF 51 03 tttttt）。
+
+#### `MidiTempoEvent::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+事件在数据中的偏移。
+
+#### `MidiTempoEvent::MicrosecondsPerQuarter`（字段）
+
+```cpp
+UInt32 MicrosecondsPerQuarter
+```
+
+每四分音符微秒数。
+
+#### `MidiTempoEvent::BeatsPerMinute`（方法）
+
+```cpp
+double BeatsPerMinute() const noexcept
+```
+
+每分钟拍数（BPM）。
+
+- 返回：BPM；非法值返回 0。
+#### `MidiTempo`（类型）
+
+```cpp
+class MidiTempo final {
+```
+
+MIDI 速度事件扫描器。
+
+#### `MidiTempo::MidiTempo`（方法）
+
+```cpp
+MidiTempo()
+```
+
+静态类，禁止实例化。
+
+#### `MidiTempo::Scan`（方法）
+
+```cpp
+static SizeType Scan(const Byte* data, SizeType count, Collections::List<MidiTempoEvent>& events)
+```
+
+扫描所有速度元事件。
+
+- 参数 `data`：MIDI 数据（可含任意段）。
+- 参数 `count`：字节数。
+- 参数 `events`：输出事件（先清空）。
+- 返回：事件个数。
+#### `MidiTempo::MicrosecondsFromBpm`（方法）
+
+```cpp
+static UInt32 MicrosecondsFromBpm(double beatsPerMinute) noexcept
+```
+
+由 BPM 求每四分音符微秒数。
+
+- 参数 `beatsPerMinute`：BPM。
+- 返回：微秒数；非法返回 0。
+#### `MidiTempo::Write`（方法）
+
+```cpp
+static SizeType Write(UInt32 microseconds, Byte* output, SizeType capacity) noexcept
+```
+
+编码一个速度事件到缓冲。
+
+- 参数 `microseconds`：每四分音符微秒数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入字节数（6）；容量不足返回 0。
+## ASL/Formats/MimeEncodedWord.h
+
+#### `MimeEncodedWordInfo`（类型）
+
+```cpp
+struct MimeEncodedWordInfo {
+```
+
+编码字摘要字段。
+
+#### `MimeEncodedWordInfo::Charset`（字段）
+
+```cpp
+String Charset
+```
+
+字符集名（如 UTF-8、ISO-8859-1）。
+
+#### `MimeEncodedWordInfo::Encoding`（字段）
+
+```cpp
+char Encoding = 'B'
+```
+
+传输编码：'B'（Base64）或 'Q'（Quoted-Printable）。
+
+#### `MimeEncodedWordInfo::Payload`（字段）
+
+```cpp
+String Payload
+```
+
+未解码的载荷文本。
+
+#### `MimeEncodedWordInfo::DecodedLength`（字段）
+
+```cpp
+SizeType DecodedLength
+```
+
+解码后的字节数；解码失败为 0。
+
+#### `MimeEncodedWord`（类型）
+
+```cpp
+class MimeEncodedWord final {
+```
+
+RFC 2047 编码字解析与解码。
+
+- 说明：编码字固定为 =?charset?encoding?payload?=，只支持 B 与 Q 两种传输编码。 Q 编码里下划线代表空格，=XX 是两位十六进制；解码结果写入调用方缓冲， 不做字符集转换（输出就是原始字节）。
+#### `MimeEncodedWord::MimeEncodedWord`（方法）
+
+```cpp
+MimeEncodedWord()
+```
+
+静态类，禁止实例化。
+
+#### `MimeEncodedWord::IsEncodedWord`（方法）
+
+```cpp
+static bool IsEncodedWord(StringView word) noexcept
+```
+
+判断文本是否是编码字。
+
+- 参数 `word`：文本。
+- 返回：形如 =?charset?X?...?= 返回 true。
+#### `MimeEncodedWord::Parse`（方法）
+
+```cpp
+static bool Parse(StringView word, MimeEncodedWordInfo& info)
+```
+
+拆出字符集、编码方式与载荷。
+
+- 参数 `word`：编码字文本。
+- 参数 `info`：输出摘要。
+- 返回：结构完整返回 true。
+#### `MimeEncodedWord::Decode`（方法）
+
+```cpp
+static SizeType Decode(StringView word, char* output, SizeType capacity)
+```
+
+把编码字解码到调用方缓冲。
+
+- 参数 `word`：编码字文本。
+- 参数 `output`：输出缓冲，可为 nullptr 表示只算长度。
+- 参数 `capacity`：输出容量。
+- 返回：写入字节数；失败或容量不足返回 0。
 ## ASL/Formats/MimeMultipart.h
 
 #### `MimePart`（类型）
@@ -15999,6 +33804,640 @@ String Build() const
 生成多段文本（CRLF 分隔）。
 
 - 返回：完整正文。
+## ASL/Formats/ModTrackerHeader.h
+
+#### `ModTrackerHeader`（类型）
+
+```cpp
+struct ModTrackerHeader {
+```
+
+MOD 模块头摘要。
+
+#### `ModTrackerHeader::Title`（字段）
+
+```cpp
+String Title
+```
+
+模块标题（20 字节，去掉尾部 NUL）。
+
+#### `ModTrackerHeader::SongLength`（字段）
+
+```cpp
+UInt8 SongLength
+```
+
+歌曲长度（订单表条目数）。
+
+#### `ModTrackerHeader::RestartPosition`（字段）
+
+```cpp
+UInt8 RestartPosition
+```
+
+重复起始位置。
+
+#### `ModTrackerHeader::Signature`（字段）
+
+```cpp
+String Signature
+```
+
+签名（M.K.、4CHN、FLT4 ...）。
+
+#### `ModTrackerHeader::PatternCount`（字段）
+
+```cpp
+SizeType PatternCount
+```
+
+位数最多的模式序号加一，即模式个数。
+
+#### `ModTrackerHeader::SampleCount`（字段）
+
+```cpp
+SizeType SampleCount
+```
+
+长度非零的采样个数。
+
+#### `ModTrackerHeaderParser`（类型）
+
+```cpp
+class ModTrackerHeaderParser final {
+```
+
+MOD 模块头解析器。
+
+- 说明：1084 字节的固定布局：20 字节标题、31 个 30 字节的采样定义、 1 字节歌曲长度、1 字节重复位置、128 字节订单表、4 字节签名。 模式个数由订单表里的最大值推出（订单表项是模式序号）， 采样个数按"采样长度非零"统计，因为 31 个槽位常常没填满。
+#### `ModTrackerHeaderParser::ModTrackerHeaderParser`（方法）
+
+```cpp
+ModTrackerHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `ModTrackerHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, ModTrackerHeader& header)
+```
+
+解析 MOD 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `ModTrackerHeaderParser::HasSignature`（方法）
+
+```cpp
+static bool HasSignature(const ModTrackerHeader& header) noexcept
+```
+
+判断签名是否为已知扩展格式。
+
+- 参数 `header`：头信息。
+- 返回：签名非空返回 true。
+## ASL/Formats/ModsXml.h
+
+#### `ModsXmlDocument`（类型）
+
+```cpp
+struct ModsXmlDocument {
+```
+
+MODS 元数据摘要。
+
+#### `ModsXmlDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（第一个 title 元素文本）。
+
+#### `ModsXmlDocument::NamePart`（字段）
+
+```cpp
+String NamePart
+```
+
+名称（第一个 namePart 元素文本）。
+
+#### `ModsXmlDocument::SubjectCount`（字段）
+
+```cpp
+SizeType SubjectCount
+```
+
+主题元素个数。
+
+#### `ModsXml`（类型）
+
+```cpp
+class ModsXml final {
+```
+
+MODS 元数据解析器。
+
+- 说明：MODS（Metadata Object Description Schema）以 mods 为根元素， 标题写在 titleInfo/title，责任者写在 name/namePart，主题在 subject 里。 本类只取第一个标题、第一个名称部分并统计 subject 个数， 不处理命名空间前缀、属性与嵌套角色。
+#### `ModsXml::ModsXml`（方法）
+
+```cpp
+ModsXml()
+```
+
+静态类，禁止实例化。
+
+#### `ModsXml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ModsXmlDocument& document)
+```
+
+解析 MODS 摘要。
+
+- 参数 `text`：文档全文。
+- 参数 `document`：输出摘要。
+- 返回：含 mods 根元素返回 true。
+#### `ModsXml::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+粗略判断是否为 MODS 文档。
+
+- 参数 `text`：文档全文。
+- 返回：含 mods 根元素返回 true。
+#### `ModsXml::HasSubjects`（方法）
+
+```cpp
+static bool HasSubjects(const ModsXmlDocument& document) noexcept
+```
+
+判断是否含主题。
+
+- 参数 `document`：摘要。
+- 返回：主题个数大于 0 返回 true。
+## ASL/Formats/MoneroAddressCodec.h
+
+#### `MoneroAddressCodecInfo`（类型）
+
+```cpp
+struct MoneroAddressCodecInfo {
+```
+
+Monero 地址字段。
+
+#### `MoneroAddressCodecInfo::NetworkPrefix`（字段）
+
+```cpp
+UInt8 NetworkPrefix
+```
+
+网络前缀字节（18 标准、19 集成、42 子地址）。
+
+#### `MoneroAddressCodecInfo::IsSubAddress`（字段）
+
+```cpp
+bool IsSubAddress = false
+```
+
+是否为子地址。
+
+#### `MoneroAddressCodecInfo::IsIntegrated`（字段）
+
+```cpp
+bool IsIntegrated = false
+```
+
+是否为集成地址。
+
+#### `MoneroAddressCodecInfo::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+地址字符数（标准 95，集成 106）。
+
+#### `MoneroAddressCodec`（类型）
+
+```cpp
+class MoneroAddressCodec final {
+```
+
+Monero 地址解析器。
+
+- 说明：CryptoNote 的 Base58 变体把字节流按 8 字节一块编码成 11 个字符（末块不足时更短）， 前 8 字节由"网络前缀 + 花费公钥前 7 字节"组成。因此首块 11 个字符还原出的 大端整数最高字节就是网络前缀，本类据此判定地址类型，不校验 4 字节校验和。
+#### `MoneroAddressCodec::MoneroAddressCodec`（方法）
+
+```cpp
+MoneroAddressCodec()
+```
+
+静态类，禁止实例化。
+
+#### `MoneroAddressCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView address, MoneroAddressCodecInfo& info) noexcept
+```
+
+解析地址前缀与类型。
+
+- 参数 `address`：地址文本。
+- 参数 `info`：输出字段。
+- 返回：长度与前缀均合法返回 true。
+#### `MoneroAddressCodec::Validate`（方法）
+
+```cpp
+static bool Validate(StringView address) noexcept
+```
+
+检查地址结构是否可用。
+
+- 参数 `address`：地址文本。
+- 返回：结构与前缀合法返回 true。
+#### `MoneroAddressCodec::IsKnownPrefix`（方法）
+
+```cpp
+static bool IsKnownPrefix(UInt8 prefix) noexcept
+```
+
+判断前缀是否为主网已知前缀。
+
+- 参数 `prefix`：网络前缀字节。
+- 返回：18、19、42 之一返回 true。
+#### `MoneroAddressCodec::IsSubAddressPrefix`（方法）
+
+```cpp
+static bool IsSubAddressPrefix(UInt8 prefix) noexcept
+```
+
+判断前缀是否为子地址前缀。
+
+- 参数 `prefix`：网络前缀字节。
+- 返回：前缀为 42 返回 true。
+## ASL/Formats/MonkeyAudioHeader.h
+
+#### `MonkeyAudioHeader`（类型）
+
+```cpp
+struct MonkeyAudioHeader {
+```
+
+Monkey's Audio 头摘要。
+
+#### `MonkeyAudioHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 MAC 标识。
+
+#### `MonkeyAudioHeader::Version`（字段）
+
+```cpp
+UInt16 Version
+```
+
+格式版本（如 3980）。
+
+#### `MonkeyAudioHeader::DescriptorBytes`（字段）
+
+```cpp
+UInt32 DescriptorBytes
+```
+
+描述符字节数。
+
+#### `MonkeyAudioHeader::HeaderBytes`（字段）
+
+```cpp
+UInt32 HeaderBytes
+```
+
+头部字节数。
+
+#### `MonkeyAudioHeader::CompressionLevel`（字段）
+
+```cpp
+UInt16 CompressionLevel
+```
+
+压缩等级（1000 普通、2000 快速、3000 高压缩）。
+
+#### `MonkeyAudioHeader::BlocksPerFrame`（字段）
+
+```cpp
+UInt32 BlocksPerFrame
+```
+
+每帧块数。
+
+#### `MonkeyAudioHeader::TotalFrames`（字段）
+
+```cpp
+UInt32 TotalFrames
+```
+
+总帧数。
+
+#### `MonkeyAudioHeader::BitsPerSample`（字段）
+
+```cpp
+UInt16 BitsPerSample
+```
+
+位深。
+
+#### `MonkeyAudioHeader::Channels`（字段）
+
+```cpp
+UInt16 Channels
+```
+
+声道数。
+
+#### `MonkeyAudioHeader::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率。
+
+#### `MonkeyAudioHeaderParser`（类型）
+
+```cpp
+class MonkeyAudioHeaderParser final {
+```
+
+Monkey's Audio 头解析器。
+
+- 说明：魔数是 "MAC " 加 16 位版本；3.98 起版本号大于 3980 的文件在固定 6 字节之后 跟一个变长描述符，描述符长度写在偏移 8 处，音频头随后开始。 因此必须先读描述符长度，再按它跳到压缩参数区。
+#### `MonkeyAudioHeaderParser::MonkeyAudioHeaderParser`（方法）
+
+```cpp
+MonkeyAudioHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `MonkeyAudioHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, MonkeyAudioHeader& header)
+```
+
+解析文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `MonkeyAudioHeaderParser::IsHighCompression`（方法）
+
+```cpp
+static bool IsHighCompression(const MonkeyAudioHeader& header) noexcept
+```
+
+判断是否为高压缩等级。
+
+- 参数 `header`：头信息。
+- 返回：压缩等级为 3000 返回 true。
+## ASL/Formats/Mp4BoxTree.h
+
+#### `Mp4Box`（类型）
+
+```cpp
+struct Mp4Box {
+```
+
+一个 box 的位置与类型。
+
+#### `Mp4Box::Type`（字段）
+
+```cpp
+char Type[5] = {0, 0, 0, 0, 0}
+```
+
+box 类型四字符码。
+
+#### `Mp4Box::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+box 起始偏移。
+
+#### `Mp4Box::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+box 总长度（含头部）。
+
+#### `Mp4Box::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize = 8
+```
+
+头部长度（8 或 16）。
+
+#### `Mp4BoxTree`（类型）
+
+```cpp
+class Mp4BoxTree final {
+```
+
+ISO BMFF box 遍历器。
+
+#### `Mp4BoxTree::Mp4BoxTree`（方法）
+
+```cpp
+Mp4BoxTree()
+```
+
+静态类，禁止实例化。
+
+#### `Mp4BoxTree::Enumerate`（方法）
+
+```cpp
+static SizeType Enumerate(const Byte* data, SizeType count, SizeType offset, UInt64 length, Collections::List<Mp4Box>& boxes)
+```
+
+枚举 [offset, offset+length) 范围内的 box。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：起始偏移。
+- 参数 `length`：扫描长度（0 表示到结尾）。
+- 参数 `boxes`：输出 box 列表（先清空）。
+- 返回：box 个数（遇到越界即停止）。
+#### `Mp4BoxTree::Find`（方法）
+
+```cpp
+static const Mp4Box* Find(const Collections::List<Mp4Box>& boxes, const char* type)
+```
+
+按四字符码查找 box。
+
+- 参数 `boxes`：box 列表。
+- 参数 `type`：四字符码。
+- 返回：命中返回指针，否则 nullptr。
+#### `Mp4BoxTree::IsBmff`（方法）
+
+```cpp
+static bool IsBmff(const Byte* data, SizeType count) noexcept
+```
+
+判断文件是否为 ISO BMFF（首个 box 类型属于常见集合）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：是 BMFF 返回 true。
+## ASL/Formats/MpegAudioFrame.h
+
+#### `MpegAudioFrameFields`（类型）
+
+```cpp
+struct MpegAudioFrameFields {
+```
+
+MPEG Layer III 帧头字段。
+
+#### `MpegAudioFrameFields::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+版本位：3 = MPEG-1，2 = MPEG-2，0 = MPEG-2.5。
+
+#### `MpegAudioFrameFields::Layer`（字段）
+
+```cpp
+UInt8 Layer = 3
+```
+
+层号，恒为 3（Layer III）。
+
+#### `MpegAudioFrameFields::BitrateIndex`（字段）
+
+```cpp
+UInt8 BitrateIndex
+```
+
+比特率索引（1-14，0 与 15 非法）。
+
+#### `MpegAudioFrameFields::SampleRateIndex`（字段）
+
+```cpp
+UInt8 SampleRateIndex
+```
+
+采样率索引（0-2，3 非法）。
+
+#### `MpegAudioFrameFields::ChannelMode`（字段）
+
+```cpp
+UInt8 ChannelMode
+```
+
+声道模式：0 立体声，1 联合立体声，2 双声道，3 单声道。
+
+#### `MpegAudioFrameFields::BitrateKbps`（字段）
+
+```cpp
+UInt32 BitrateKbps
+```
+
+比特率，单位 kbps。
+
+#### `MpegAudioFrameFields::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率，单位 Hz。
+
+#### `MpegAudioFrameFields::Padding`（字段）
+
+```cpp
+bool Padding = false
+```
+
+帧填充位。
+
+#### `MpegAudioFrameFields::FrameLength`（字段）
+
+```cpp
+UInt32 FrameLength
+```
+
+整帧字节数（含 4 字节帧头）。
+
+#### `MpegAudioFrame`（类型）
+
+```cpp
+class MpegAudioFrame final {
+```
+
+MPEG Layer III 帧头解析器。
+
+- 说明：帧头 4 字节：11 位同步字 0x7FF、2 位版本、2 位层、1 位保护、4 位比特率索引、 2 位采样率索引、1 位填充、1 位私有、2 位声道模式。本类只接受 Layer III； 帧长按 144*比特率/采样率+填充 计算，MPEG-2/2.5 的 Layer III 系数为 72。
+#### `MpegAudioFrame::MpegAudioFrame`（方法）
+
+```cpp
+MpegAudioFrame()
+```
+
+静态类，禁止实例化。
+
+#### `MpegAudioFrame::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断 4 字节是否为合法 Layer III 帧头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `MpegAudioFrame::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, MpegAudioFrameFields& fields)
+```
+
+解析帧头并计算帧长。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：合法帧头返回 true。
+#### `MpegAudioFrame::ChannelCount`（方法）
+
+```cpp
+static UInt32 ChannelCount(UInt8 channelMode) noexcept
+```
+
+由声道模式求声道数。
+
+- 参数 `channelMode`：声道模式位（0-3）。
+- 返回：单声道返回 1，其余返回 2。
 ## ASL/Formats/MqttPacket.h
 
 #### `MqttType`（类型）
@@ -16273,6 +34712,98 @@ static String Write(const MqttPacket& packet)
 
 写出 MQTT 报文；非法报文返回空串。
 
+## ASL/Formats/MqttTopicMatch.h
+
+#### `MqttTopicMatchInfo`（类型）
+
+```cpp
+struct MqttTopicMatchInfo {
+```
+
+MQTT 主题过滤器信息。
+
+#### `MqttTopicMatchInfo::Filter`（字段）
+
+```cpp
+String Filter
+```
+
+过滤器原文。
+
+#### `MqttTopicMatchInfo::Depth`（字段）
+
+```cpp
+SizeType Depth
+```
+
+层级数，按斜杠切分。
+
+#### `MqttTopicMatchInfo::HasWildcard`（字段）
+
+```cpp
+bool HasWildcard = false
+```
+
+是否含 + 或 # 通配符。
+
+#### `MqttTopicMatch`（类型）
+
+```cpp
+class MqttTopicMatch final {
+```
+
+MQTT 主题过滤器匹配器。
+
+#### `MqttTopicMatch::MqttTopicMatch`（方法）
+
+```cpp
+MqttTopicMatch()
+```
+
+静态类，禁止实例化。
+
+#### `MqttTopicMatch::Parse`（方法）
+
+```cpp
+static bool Parse(StringView filter, MqttTopicMatchInfo& info)
+```
+
+解析过滤器。
+
+- 参数 `filter`：过滤器文本。
+- 参数 `info`：输出字段。
+- 返回：过滤器合法时返回 true。
+#### `MqttTopicMatch::Matches`（方法）
+
+```cpp
+static bool Matches(StringView filter, StringView topic) noexcept
+```
+
+判断主题是否命中过滤器。
+
+- 参数 `filter`：过滤器文本。
+- 参数 `topic`：主题文本。
+- 返回：逐层匹配成功返回 true。
+#### `MqttTopicMatch::ValidateFilter`（方法）
+
+```cpp
+static bool ValidateFilter(StringView filter) noexcept
+```
+
+校验过滤器语法。
+
+- 参数 `filter`：过滤器文本。
+- 返回：通配符位于完整层级时返回 true。
+#### `MqttTopicMatch::Depth`（方法）
+
+```cpp
+static SizeType Depth(StringView filter) noexcept
+```
+
+统计主题层级数。
+
+- 参数 `filter`：过滤器或主题文本。
+- 返回：层级数。
 ## ASL/Formats/Mt940.h
 
 #### `Mt940Balance`（类型）
@@ -16619,6 +35150,596 @@ static String Write(const Collections::List<MtlMaterial>& materials)
 
 - 参数 `materials`：材质列表。
 - 返回：MTL 文本；空名称/重复名/非法不透明度返回空串。
+## ASL/Formats/MultipartFormData.h
+
+#### `MultipartFormDataInfo`（类型）
+
+```cpp
+struct MultipartFormDataInfo {
+```
+
+multipart/form-data 摘要字段。
+
+#### `MultipartFormDataInfo::Boundary`（字段）
+
+```cpp
+String Boundary
+```
+
+从 Content-Type 取出的 boundary 值。
+
+#### `MultipartFormDataInfo::Names`（字段）
+
+```cpp
+Collections::List<String> Names
+```
+
+各 part 的 name 属性（按出现顺序）。
+
+#### `MultipartFormDataInfo::PartCount`（字段）
+
+```cpp
+SizeType PartCount
+```
+
+part 总数，含解析不出 name 的 part。
+
+#### `MultipartFormData`（类型）
+
+```cpp
+class MultipartFormData final {
+```
+
+multipart/form-data 解析器。
+
+- 说明：Content-Type 形如 multipart/form-data; boundary=----X1，boundary 可能带引号。 正文里每个 part 以 "--boundary" 开始，之后是头部与空行，再是内容； 结尾分隔符是 "--boundary--"。这里只统计 part 数量与 name，不保存内容。
+#### `MultipartFormData::MultipartFormData`（方法）
+
+```cpp
+MultipartFormData()
+```
+
+静态类，禁止实例化。
+
+#### `MultipartFormData::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView contentType, StringView body, MultipartFormDataInfo& info)
+```
+
+解析 multipart 请求。
+
+- 参数 `contentType`：Content-Type 头值。
+- 参数 `body`：请求体字节。
+- 参数 `info`：输出摘要。
+- 返回：part 数量；boundary 缺失返回 0。
+#### `MultipartFormData::ExtractBoundary`（方法）
+
+```cpp
+static String ExtractBoundary(StringView contentType)
+```
+
+从 Content-Type 取 boundary 参数。
+
+- 参数 `contentType`：Content-Type 头值。
+- 返回：boundary 值；不存在返回空串。
+## ASL/Formats/MusicXmlScore.h
+
+#### `MusicXmlScoreInfo`（类型）
+
+```cpp
+struct MusicXmlScoreInfo {
+```
+
+MusicXML 乐谱摘要。
+
+#### `MusicXmlScoreInfo::Title`（字段）
+
+```cpp
+String Title
+```
+
+作品标题（work-title 元素文本）。
+
+#### `MusicXmlScoreInfo::MeasureCount`（字段）
+
+```cpp
+SizeType MeasureCount
+```
+
+小节数（measure 元素个数）。
+
+#### `MusicXmlScoreInfo::HasPartList`（字段）
+
+```cpp
+bool HasPartList = false
+```
+
+是否含 part-list 元素。
+
+#### `MusicXmlScore`（类型）
+
+```cpp
+class MusicXmlScore final {
+```
+
+MusicXML 乐谱解析器。
+
+- 说明：MusicXML 的根元素是 score-partwise（分谱）或 score-timewise（按时值）。 本类只统计 measure 元素个数、取 work-title 的文本作为标题， 并检查是否出现 part-list。单个声部内部的音符、时值与连线都不解析。
+#### `MusicXmlScore::MusicXmlScore`（方法）
+
+```cpp
+MusicXmlScore()
+```
+
+静态类，禁止实例化。
+
+#### `MusicXmlScore::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, MusicXmlScoreInfo& info)
+```
+
+解析乐谱摘要。
+
+- 参数 `text`：文档全文。
+- 参数 `info`：输出摘要。
+- 返回：根元素匹配返回 true。
+#### `MusicXmlScore::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+粗略判断是否为 MusicXML。
+
+- 参数 `text`：文档全文。
+- 返回：含 score-partwise 或 score-timewise 返回 true。
+#### `MusicXmlScore::CountMeasures`（方法）
+
+```cpp
+static SizeType CountMeasures(StringView text) noexcept
+```
+
+统计小节个数。
+
+- 参数 `text`：文档全文。
+- 返回：measure 元素个数。
+## ASL/Formats/MysqlPacket.h
+
+#### `MysqlPacketInfo`（类型）
+
+```cpp
+struct MysqlPacketInfo {
+```
+
+MySQL 协议包头部与首个负载字节。
+
+#### `MysqlPacketInfo::PayloadLength`（字段）
+
+```cpp
+SizeType PayloadLength
+```
+
+负载长度，由前 3 字节按小端拼出。
+
+#### `MysqlPacketInfo::Sequence`（字段）
+
+```cpp
+UInt8 Sequence
+```
+
+包序号，0 到 255 循环。
+
+#### `MysqlPacketInfo::Command`（字段）
+
+```cpp
+UInt8 Command
+```
+
+负载首字节，即命令编号。
+
+#### `MysqlPacketInfo::Split`（字段）
+
+```cpp
+bool Split = false
+```
+
+负载长度达到上限，需要后续分片。
+
+#### `MysqlPacket`（类型）
+
+```cpp
+class MysqlPacket final {
+```
+
+MySQL 协议包解析器。
+
+#### `MysqlPacket::MysqlPacket`（方法）
+
+```cpp
+MysqlPacket()
+```
+
+静态类，禁止实例化。
+
+#### `MysqlPacket::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, MysqlPacketInfo& info)
+```
+
+解析包头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：长度自洽且缓冲足够时返回 true。
+#### `MysqlPacket::HasPayload`（方法）
+
+```cpp
+static bool HasPayload(const MysqlPacketInfo& info) noexcept
+```
+
+判断包头之后是否还有负载。
+
+- 参数 `info`：字段。
+- 返回：负载长度大于 0 时返回 true。
+#### `MysqlPacket::CommandName`（方法）
+
+```cpp
+static StringView CommandName(UInt8 command) noexcept
+```
+
+把命令编号翻成名称。
+
+- 参数 `command`：命令编号。
+- 返回：命令名称；未知编号返回 UNKNOWN。
+## ASL/Formats/NanoidGen.h
+
+#### `NanoidGenInfo`（类型）
+
+```cpp
+struct NanoidGenInfo {
+```
+
+NanoID 生成结果。
+
+#### `NanoidGenInfo::Text`（字段）
+
+```cpp
+String Text
+```
+
+生成的标识文本。
+
+#### `NanoidGenInfo::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+实际写入的字符数。
+
+#### `NanoidGenInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否生成成功。
+
+#### `NanoidGen`（类型）
+
+```cpp
+class NanoidGen final {
+```
+
+NanoID 生成器。
+
+- 说明：默认字符集 64 个字符（URL 安全），默认长度 21。 随机源是固定种子的线性同余发生器，输出完全确定， 便于测试与跨平台复现；真实场景请传入自己的种子。
+#### `NanoidGen::NanoidGen`（方法）
+
+```cpp
+NanoidGen()
+```
+
+静态类，禁止实例化。
+
+#### `NanoidGen::DefaultLength`（字段）
+
+```cpp
+static constexpr SizeType DefaultLength = 21
+```
+
+默认长度。
+
+#### `NanoidGen::AlphabetSize`（字段）
+
+```cpp
+static constexpr SizeType AlphabetSize = 64
+```
+
+字符集大小。
+
+#### `NanoidGen::DefaultSeed`（字段）
+
+```cpp
+static constexpr UInt64 DefaultSeed = 0x2545F4914F6CDD1Dull
+```
+
+默认种子。
+
+#### `NanoidGen::Alphabet`（方法）
+
+```cpp
+static constexpr const char* Alphabet() noexcept
+```
+
+NanoID 默认字符集。
+
+- 返回：64 个字符的常量字符串。
+#### `NanoidGen::Generate`（方法）
+
+```cpp
+static SizeType Generate(char* output, SizeType capacity, SizeType length = DefaultLength, UInt64 seed = DefaultSeed) noexcept
+```
+
+把标识写入调用方缓冲（不含结尾 NUL）。
+
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 参数 `length`：需要的字符数。
+- 参数 `seed`：随机源种子。
+- 返回：写入的字符数；缓冲不足或参数非法返回 0。
+#### `NanoidGen::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+校验文本是否只含默认字符集内的字符。
+
+- 参数 `text`：文本。
+- 返回：非空且字符全部合法返回 true。
+## ASL/Formats/NcbiTaxonLineage.h
+
+#### `NcbiTaxonFields`（类型）
+
+```cpp
+struct NcbiTaxonFields {
+```
+
+一条 NCBI 分类名称记录。
+
+#### `NcbiTaxonFields::TaxId`（字段）
+
+```cpp
+UInt64 TaxId
+```
+
+分类号（tax_id）。
+
+#### `NcbiTaxonFields::ScientificName`（字段）
+
+```cpp
+String ScientificName
+```
+
+名称文本（name_txt）。
+
+#### `NcbiTaxonFields::UniqueName`（字段）
+
+```cpp
+String UniqueName
+```
+
+唯一名（unique name），常与名称相同。
+
+#### `NcbiTaxonFields::NameClass`（字段）
+
+```cpp
+String NameClass
+```
+
+名称类别（name class），如 scientific name。
+
+#### `NcbiTaxonLineage`（类型）
+
+```cpp
+class NcbiTaxonLineage final {
+```
+
+NCBI taxonomy names.dmp 解析器。
+
+- 说明：names.dmp 每行由制表符与竖线分隔成 8 列：tax_id | name_txt | unique name | name class |。竖线本身也占一列，因此字段位于第 0、2、4、6 列。本解析取第一条 合法记录（常见用法是取首行的科学名）。
+#### `NcbiTaxonLineage::NcbiTaxonLineage`（方法）
+
+```cpp
+NcbiTaxonLineage()
+```
+
+静态类，禁止实例化。
+
+#### `NcbiTaxonLineage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, NcbiTaxonFields& fields)
+```
+
+解析一条 names.dmp 记录。
+
+- 参数 `text`：单行记录文本。
+- 参数 `fields`：输出字段。
+- 返回：tax_id 为数字且列数足够时返回 true。
+#### `NcbiTaxonLineage::IsScientificName`（方法）
+
+```cpp
+static bool IsScientificName(const NcbiTaxonFields& fields) noexcept
+```
+
+判断记录名称类别是否为科学名。
+
+- 参数 `fields`：字段。
+- 返回：name class 等于 scientific name 时返回 true。
+## ASL/Formats/NcxToc.h
+
+#### `NcxTocInfo`（类型）
+
+```cpp
+struct NcxTocInfo {
+```
+
+NCX 目录字段。
+
+#### `NcxTocInfo::NavPointCount`（字段）
+
+```cpp
+SizeType NavPointCount
+```
+
+navPoint 元素个数。
+
+#### `NcxTocInfo::FirstText`（字段）
+
+```cpp
+String FirstText
+```
+
+首个 text 元素的文本。
+
+#### `NcxToc`（类型）
+
+```cpp
+class NcxToc final {
+```
+
+NCX 目录解析器。
+
+#### `NcxToc::NcxToc`（方法）
+
+```cpp
+NcxToc()
+```
+
+静态类，禁止实例化。
+
+#### `NcxToc::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, NcxTocInfo& info)
+```
+
+统计目录条目。
+
+- 参数 `text`：NCX XML 文本。
+- 参数 `info`：输出字段。
+- 返回：navPoint 元素个数。
+#### `NcxToc::ElementText`（方法）
+
+```cpp
+static StringView ElementText(StringView text, StringView openTag, StringView closeTag)
+```
+
+取首个元素标签之间的文本。
+
+- 参数 `text`：XML 文本。
+- 参数 `openTag`：起始标签。
+- 参数 `closeTag`：结束标签。
+- 返回：元素文本；未找到返回空视图。
+#### `NcxToc::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `text`：文本。
+- 参数 `pattern`：子串。
+- 返回：出现次数。
+## ASL/Formats/NetcdfHeader.h
+
+#### `NetcdfHeaderInfo`（类型）
+
+```cpp
+struct NetcdfHeaderInfo {
+```
+
+NetCDF classic 头字段。
+
+#### `NetcdfHeaderInfo::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+格式版本，1 为 classic，2 为 64 位偏移。
+
+#### `NetcdfHeaderInfo::NumRecords`（字段）
+
+```cpp
+UInt64 NumRecords
+```
+
+无限维记录数。
+
+#### `NetcdfHeaderInfo::DimListOffset`（字段）
+
+```cpp
+UInt64 DimListOffset
+```
+
+维度表起始偏移。
+
+#### `NetcdfHeaderInfo::IsOffset64`（字段）
+
+```cpp
+bool IsOffset64 = false
+```
+
+是否使用 64 位偏移。
+
+#### `NetcdfHeader`（类型）
+
+```cpp
+class NetcdfHeader final {
+```
+
+NetCDF classic 头解析器。
+
+- 说明：魔数为 CDF 加版本字节：版本 1 后续计数与偏移都是 4 字节， 版本 2 则都是 8 字节，且全部按大端存放。
+#### `NetcdfHeader::NetcdfHeader`（方法）
+
+```cpp
+NetcdfHeader()
+```
+
+静态类，禁止实例化。
+
+#### `NetcdfHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, NetcdfHeaderInfo& info)
+```
+
+解析头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：魔数匹配且长度足够时返回 true。
+#### `NetcdfHeader::HasMagic`（方法）
+
+```cpp
+static bool HasMagic(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 NetCDF classic 魔数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：CDF 加版本 1 或 2 时返回 true。
 ## ASL/Formats/NetflowV5.h
 
 #### `NetflowV5Record`（类型）
@@ -17082,6 +36203,119 @@ String ToString() const
 生成 .netrc 文本。
 
 - 返回：文本。
+## ASL/Formats/NetscapeCookies.h
+
+#### `CookieRecord`（类型）
+
+```cpp
+struct CookieRecord {
+```
+
+一条 cookie 记录。
+
+#### `CookieRecord::Domain`（字段）
+
+```cpp
+String Domain
+```
+
+域。
+
+#### `CookieRecord::HostOnly`（字段）
+
+```cpp
+bool HostOnly = false
+```
+
+是否仅对该域生效（TRUE/FALSE）。
+
+#### `CookieRecord::Path`（字段）
+
+```cpp
+String Path
+```
+
+路径。
+
+#### `CookieRecord::Secure`（字段）
+
+```cpp
+bool Secure = false
+```
+
+是否仅 HTTPS。
+
+#### `CookieRecord::Expires`（字段）
+
+```cpp
+Int64 Expires
+```
+
+过期时间（Unix 秒）。
+
+#### `CookieRecord::Name`（字段）
+
+```cpp
+String Name
+```
+
+名称。
+
+#### `CookieRecord::Value`（字段）
+
+```cpp
+String Value
+```
+
+值。
+
+#### `CookieRecord::HttpOnly`（字段）
+
+```cpp
+bool HttpOnly = false
+```
+
+是否带 HttpOnly 前缀。
+
+#### `NetscapeCookies`（类型）
+
+```cpp
+class NetscapeCookies final {
+```
+
+Netscape cookie 文件解析器。
+
+- 说明：每行七个制表符分隔字段；以 #HttpOnly_ 开头的行不是注释， 而是带 HttpOnly 标记的记录，去前缀后照常解析。 用制表符而不是空格分隔，是因为值里可能含空格。
+#### `NetscapeCookies::NetscapeCookies`（方法）
+
+```cpp
+NetscapeCookies()
+```
+
+静态类，禁止实例化。
+
+#### `NetscapeCookies::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<CookieRecord>& cookies)
+```
+
+解析 cookie 文件。
+
+- 参数 `text`：文本。
+- 参数 `cookies`：输出记录列表。
+- 返回：记录条数。
+#### `NetscapeCookies::Find`（方法）
+
+```cpp
+static const CookieRecord* Find(const Collections::List<CookieRecord>& cookies, StringView name)
+```
+
+按名称查找 cookie。
+
+- 参数 `cookies`：记录列表。
+- 参数 `name`：名称。
+- 返回：命中返回指针，否则 nullptr。
 ## ASL/Formats/Netstring.h
 
 #### `Netstring`（类型）
@@ -17224,6 +36458,78 @@ static String Write(const NewickNode& root)
 
 - 参数 `root`：根节点。
 - 返回：Newick 文本；节点非法时返回空串。
+## ASL/Formats/NewickTree.h
+
+#### `NewickTreeInfo`（类型）
+
+```cpp
+struct NewickTreeInfo {
+```
+
+Newick 树统计字段。
+
+#### `NewickTreeInfo::LeafCount`（字段）
+
+```cpp
+SizeType LeafCount
+```
+
+叶节点数。
+
+#### `NewickTreeInfo::Depth`（字段）
+
+```cpp
+SizeType Depth
+```
+
+最大嵌套深度，即括号层数峰值。
+
+#### `NewickTreeInfo::HasBranchLength`（字段）
+
+```cpp
+bool HasBranchLength = false
+```
+
+是否带枝长，即出现过冒号。
+
+#### `NewickTree`（类型）
+
+```cpp
+class NewickTree final {
+```
+
+Newick 树解析器。
+
+- 说明：左括号加深一层并刷新峰值，右括号退一层；逗号、右括号与冒号都会 结束当前名称片段。名称在冒号前结束的算叶节点，冒号之后的数字是 枝长，不重复计数。
+#### `NewickTree::NewickTree`（方法）
+
+```cpp
+NewickTree()
+```
+
+静态类，禁止实例化。
+
+#### `NewickTree::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, NewickTreeInfo& info)
+```
+
+统计叶节点与深度。
+
+- 参数 `text`：Newick 文本。
+- 参数 `info`：输出字段。
+- 返回：叶节点数。
+#### `NewickTree::IsBalanced`（方法）
+
+```cpp
+static bool IsBalanced(StringView text) noexcept
+```
+
+检查括号是否配对。
+
+- 参数 `text`：Newick 文本。
+- 返回：配对且不出现多余右括号时返回 true。
 ## ASL/Formats/NginxConfig.h
 
 #### `NginxConfigNode`（类型）
@@ -17312,6 +36618,162 @@ static String Write(const NginxConfigDocument& document)
 
 - 参数 `document`：配置文档。
 - 返回：配置文本；非法节点时返回空串。
+## ASL/Formats/NinjaBuildFile.h
+
+#### `NinjaEdge`（类型）
+
+```cpp
+struct NinjaEdge {
+```
+
+ninja 构建边（build 语句）。
+
+#### `NinjaEdge::Outputs`（字段）
+
+```cpp
+String Outputs
+```
+
+输出列表原文（空格分隔）。
+
+#### `NinjaEdge::Rule`（字段）
+
+```cpp
+String Rule
+```
+
+规则名。
+
+#### `NinjaEdge::Inputs`（字段）
+
+```cpp
+String Inputs
+```
+
+输入列表原文。
+
+#### `NinjaBuildFile`（类型）
+
+```cpp
+struct NinjaBuildFile {
+```
+
+build.ninja 摘要。
+
+#### `NinjaBuildFile::RequiredVersion`（字段）
+
+```cpp
+String RequiredVersion
+```
+
+ninja_required_version。
+
+#### `NinjaBuildFile::Edges`（字段）
+
+```cpp
+Collections::List<NinjaEdge> Edges
+```
+
+构建边列表。
+
+#### `NinjaBuildFile::Parse`（方法）
+
+```cpp
+static NinjaBuildFile Parse(StringView text)
+```
+
+解析 build.ninja。
+
+- 参数 `text`：文件文本。
+- 返回：解析结果。
+## ASL/Formats/NinjaLogEntry.h
+
+#### `NinjaLogFields`（类型）
+
+```cpp
+struct NinjaLogFields {
+```
+
+.ninja_log 摘要。
+
+#### `NinjaLogFields::EntryCount`（字段）
+
+```cpp
+SizeType EntryCount
+```
+
+条目数（不含 # ninja log 头行）。
+
+#### `NinjaLogFields::HeaderVersion`（字段）
+
+```cpp
+String HeaderVersion
+```
+
+头行声明的版本，如 5。
+
+#### `NinjaLogFields::FirstStart`（字段）
+
+```cpp
+UInt64 FirstStart
+```
+
+首条记录的起始时间（毫秒）。
+
+#### `NinjaLogFields::FirstEnd`（字段）
+
+```cpp
+UInt64 FirstEnd
+```
+
+首条记录的结束时间（毫秒）。
+
+#### `NinjaLogFields::FirstOutput`（字段）
+
+```cpp
+String FirstOutput
+```
+
+首条记录的输出文件路径。
+
+#### `NinjaLogEntry`（类型）
+
+```cpp
+class NinjaLogEntry final {
+```
+
+.ninja_log 解析器。
+
+- 说明：首行是 "# ninja log v5" 形式的版本声明，其后每条记录由制表符分成五列： 起始毫秒、结束毫秒、输出文件 mtime、输出路径、命令哈希。列数不足的行 （例如被截断的尾部）直接跳过。
+#### `NinjaLogEntry::NinjaLogEntry`（方法）
+
+```cpp
+NinjaLogEntry()
+```
+
+静态类，禁止实例化。
+
+#### `NinjaLogEntry::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, NinjaLogFields& fields)
+```
+
+解析 .ninja_log 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：条目数。
+#### `NinjaLogEntry::FirstDuration`（方法）
+
+```cpp
+static UInt64 FirstDuration(const NinjaLogFields& fields) noexcept
+```
+
+计算首条记录的耗时。
+
+- 参数 `fields`：字段。
+- 返回：结束减起始的毫秒数；数据异常时返回 0。
 ## ASL/Formats/Nmea.h
 
 #### `NmeaSentence`（类型）
@@ -17406,6 +36868,136 @@ static String WriteAll(const Collections::List<NmeaSentence>& sentences)
 
 - 参数 `sentences`：语句列表。
 - 返回：NMEA 文本；任一句非法时返回空串。
+## ASL/Formats/NpmPackageJson.h
+
+#### `NpmDependency`（类型）
+
+```cpp
+struct NpmDependency {
+```
+
+一条依赖声明。
+
+#### `NpmDependency::Name`（字段）
+
+```cpp
+String Name
+```
+
+包名。
+
+#### `NpmDependency::Range`（字段）
+
+```cpp
+String Range
+```
+
+版本范围。
+
+#### `NpmPackageInfo`（类型）
+
+```cpp
+struct NpmPackageInfo {
+```
+
+package.json 摘要。
+
+#### `NpmPackageInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+name 字段。
+
+#### `NpmPackageInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+version 字段。
+
+#### `NpmPackageInfo::Main`（字段）
+
+```cpp
+String Main
+```
+
+main 字段。
+
+#### `NpmPackageInfo::License`（字段）
+
+```cpp
+String License
+```
+
+license 字段。
+
+#### `NpmPackageInfo::Dependencies`（字段）
+
+```cpp
+Collections::List<NpmDependency> Dependencies
+```
+
+dependencies。
+
+#### `NpmPackageInfo::DevDependencies`（字段）
+
+```cpp
+Collections::List<NpmDependency> DevDependencies
+```
+
+devDependencies。
+
+#### `NpmPackageInfo::Scripts`（字段）
+
+```cpp
+Collections::List<String> Scripts
+```
+
+scripts 名称列表。
+
+#### `NpmPackageJson`（类型）
+
+```cpp
+class NpmPackageJson final {
+```
+
+package.json 解析器。
+
+#### `NpmPackageJson::NpmPackageJson`（方法）
+
+```cpp
+NpmPackageJson()
+```
+
+静态类，禁止实例化。
+
+#### `NpmPackageJson::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, NpmPackageInfo& info, String* error = nullptr)
+```
+
+解析 package.json。
+
+- 参数 `text`：JSON 文本。
+- 参数 `info`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `NpmPackageJson::FindDependency`（方法）
+
+```cpp
+static bool FindDependency(const Collections::List<NpmDependency>& dependencies, StringView name, String& range)
+```
+
+按名称查找依赖。
+
+- 参数 `dependencies`：依赖列表。
+- 参数 `name`：包名。
+- 参数 `range`：输出版本范围。
+- 返回：命中返回 true。
 ## ASL/Formats/Nrbf.h
 
 #### `RecordType`（类型）
@@ -18182,6 +37774,251 @@ static String ToJson(const NrbfValue& value, bool indented = true)
 - 参数 `indented`：true 时按每层 2 空格换行缩进；false 时输出单行紧凑文本。
 - 返回：JSON 文本；遇到未知种类时该节点输出字面量 null。
 - 说明：输出是"便于阅读"的近似 JSON，不保证严格合规：TimeSpan 写成 `"N ticks"` 字符串， 控制字符（制表、回车等）不转义，对象成员名重复时不会去重。 因此不要把它当作可被标准解析器消费的数据交换格式。
+## ASL/Formats/NtfsBootSector.h
+
+#### `NtfsBootSector`（类型）
+
+```cpp
+struct NtfsBootSector {
+```
+
+NTFS 引导扇区摘要。
+
+#### `NtfsBootSector::HasNtfsId`（字段）
+
+```cpp
+bool HasNtfsId = false
+```
+
+OEM 标识是否为 "NTFS "。
+
+#### `NtfsBootSector::BytesPerSector`（字段）
+
+```cpp
+UInt16 BytesPerSector
+```
+
+每扇区字节数。
+
+#### `NtfsBootSector::SectorsPerCluster`（字段）
+
+```cpp
+UInt8 SectorsPerCluster
+```
+
+每簇扇区数。
+
+#### `NtfsBootSector::ReservedSectors`（字段）
+
+```cpp
+UInt16 ReservedSectors
+```
+
+保留扇区数。
+
+#### `NtfsBootSector::TotalSectors`（字段）
+
+```cpp
+UInt64 TotalSectors
+```
+
+总扇区数（64 位）。
+
+#### `NtfsBootSector::MftCluster`（字段）
+
+```cpp
+UInt64 MftCluster
+```
+
+MFT 起始簇号。
+
+#### `NtfsBootSector::MftMirrorCluster`（字段）
+
+```cpp
+UInt64 MftMirrorCluster
+```
+
+MFT 镜像起始簇号。
+
+#### `NtfsBootSector::ClustersPerFileRecord`（字段）
+
+```cpp
+Int32 ClustersPerFileRecord
+```
+
+每条文件记录字节数（负数表示 2^n）。
+
+#### `NtfsBootSector::VolumeSerial`（字段）
+
+```cpp
+UInt64 VolumeSerial
+```
+
+卷序列号。
+
+#### `NtfsBootSectorCodec`（类型）
+
+```cpp
+class NtfsBootSectorCodec final {
+```
+
+NTFS 引导扇区解析器。
+
+#### `NtfsBootSectorCodec::NtfsBootSectorCodec`（方法）
+
+```cpp
+NtfsBootSectorCodec()
+```
+
+静态类，禁止实例化。
+
+#### `NtfsBootSectorCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, NtfsBootSector& sector) noexcept
+```
+
+解析引导扇区。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `sector`：输出摘要。
+- 返回：识别为 NTFS 返回 true。
+#### `NtfsBootSectorCodec::ClusterSize`（方法）
+
+```cpp
+static UInt32 ClusterSize(const NtfsBootSector& sector) noexcept
+```
+
+每簇字节数。
+
+- 参数 `sector`：摘要。
+- 返回：字节数。
+#### `NtfsBootSectorCodec::FileRecordSize`（方法）
+
+```cpp
+static UInt32 FileRecordSize(const NtfsBootSector& sector) noexcept
+```
+
+文件记录大小（字节）。
+
+- 参数 `sector`：摘要。
+- 返回：字节数。
+## ASL/Formats/NtfsVolumeHeader.h
+
+#### `NtfsVolumeHeader`（类型）
+
+```cpp
+class NtfsVolumeHeader final {
+```
+
+NTFS 卷启动扇区解析工具。
+
+#### `NtfsVolumeHeader::NtfsVolumeHeader`（方法）
+
+```cpp
+NtfsVolumeHeader()
+```
+
+静态类，禁止实例化。
+
+#### `NtfsVolumeHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+NTFS 卷头信息。
+
+#### `NtfsVolumeHeader::Info::BytesPerSector`（字段）
+
+```cpp
+UInt16 BytesPerSector
+```
+
+每扇区字节数。
+
+#### `NtfsVolumeHeader::Info::SectorsPerCluster`（字段）
+
+```cpp
+UInt8 SectorsPerCluster
+```
+
+每簇扇区数。
+
+#### `NtfsVolumeHeader::Info::TotalSectors`（字段）
+
+```cpp
+UInt64 TotalSectors
+```
+
+总扇区数。
+
+#### `NtfsVolumeHeader::Info::MftCluster`（字段）
+
+```cpp
+UInt64 MftCluster
+```
+
+MFT 起始簇。
+
+#### `NtfsVolumeHeader::Info::MftRecordSize`（字段）
+
+```cpp
+UInt32 MftRecordSize
+```
+
+MFT 记录字节数。
+
+#### `NtfsVolumeHeader::Info::VolumeSerial`（字段）
+
+```cpp
+UInt64 VolumeSerial
+```
+
+卷序列号。
+
+#### `NtfsVolumeHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `NtfsVolumeHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 NTFS 启动扇区。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `NtfsVolumeHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 NTFS 卷头关键字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `NtfsVolumeHeader::ClusterSize`（方法）
+
+```cpp
+static UInt32 ClusterSize(const Info& info) noexcept
+```
+
+计算簇字节数。
+
+- 参数 `info`：已解析头信息。
+- 返回：簇字节数。
 ## ASL/Formats/Ntriples.h
 
 #### `NTripleTerm`（类型）
@@ -18337,6 +38174,108 @@ static String Escape(StringView value)
 
 - 参数 `value`：原文。
 - 返回：转义文本。
+## ASL/Formats/NuspecManifest.h
+
+#### `NuspecDependency`（类型）
+
+```cpp
+struct NuspecDependency {
+```
+
+NuGet 依赖。
+
+#### `NuspecDependency::Id`（字段）
+
+```cpp
+String Id
+```
+
+依赖 ID。
+
+#### `NuspecDependency::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本范围。
+
+#### `NuspecManifest`（类型）
+
+```cpp
+struct NuspecManifest {
+```
+
+.nuspec 摘要。
+
+#### `NuspecManifest::Id`（字段）
+
+```cpp
+String Id
+```
+
+包 ID。
+
+#### `NuspecManifest::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本。
+
+#### `NuspecManifest::Authors`（字段）
+
+```cpp
+String Authors
+```
+
+作者。
+
+#### `NuspecManifest::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述。
+
+#### `NuspecManifest::Dependencies`（字段）
+
+```cpp
+Collections::List<NuspecDependency> Dependencies
+```
+
+依赖列表。
+
+#### `NuspecManifestParser`（类型）
+
+```cpp
+class NuspecManifestParser final {
+```
+
+.nuspec 解析器。
+
+#### `NuspecManifestParser::NuspecManifestParser`（方法）
+
+```cpp
+NuspecManifestParser()
+```
+
+静态类，禁止实例化。
+
+#### `NuspecManifestParser::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, NuspecManifest& manifest, String* error = nullptr)
+```
+
+解析 nuspec。
+
+- 参数 `text`：XML 文本。
+- 参数 `manifest`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
 ## ASL/Formats/ObjModel.h
 
 #### `ObjVertex`（类型）
@@ -18601,6 +38540,196 @@ static bool Format(const ObjModel& model, std::string& output)
 - 参数 `model`：模型。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：索引、浮点与分组名都合法时返回 true。
+## ASL/Formats/OciManifest.h
+
+#### `OciManifestInfo`（类型）
+
+```cpp
+struct OciManifestInfo {
+```
+
+OCI 镜像清单字段。
+
+#### `OciManifestInfo::SchemaVersion`（字段）
+
+```cpp
+SizeType SchemaVersion
+```
+
+schemaVersion 数值。
+
+#### `OciManifestInfo::MediaType`（字段）
+
+```cpp
+String MediaType
+```
+
+mediaType 字符串。
+
+#### `OciManifestInfo::LayerCount`（字段）
+
+```cpp
+SizeType LayerCount
+```
+
+层数，按 layers 里的 digest 键计数。
+
+#### `OciManifestInfo::IsIndex`（字段）
+
+```cpp
+bool IsIndex = false
+```
+
+mediaType 是否表示索引（image.index）。
+
+#### `OciManifest`（类型）
+
+```cpp
+class OciManifest final {
+```
+
+OCI 镜像清单解析器。
+
+- 说明：只做字符串扫描，不引入 JSON 解析器：先定位 schemaVersion 键取数字， 再取第一个 mediaType 的字符串值，最后按 digest 键统计层数。
+#### `OciManifest::OciManifest`（方法）
+
+```cpp
+OciManifest()
+```
+
+静态类，禁止实例化。
+
+#### `OciManifest::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, OciManifestInfo& info)
+```
+
+扫描清单文本。
+
+- 参数 `text`：清单 JSON 文本。
+- 参数 `info`：输出字段。
+- 返回：找到 schemaVersion 键时返回 true。
+#### `OciManifest::ReadString`（方法）
+
+```cpp
+static StringView ReadString(StringView text, StringView key)
+```
+
+取键后面第一个字符串值。
+
+- 参数 `text`：JSON 文本。
+- 参数 `key`：含引号的键文本。
+- 返回：字符串值；未找到返回空视图。
+#### `OciManifest::CountKey`（方法）
+
+```cpp
+static SizeType CountKey(StringView text, StringView key)
+```
+
+统计键出现的次数。
+
+- 参数 `text`：JSON 文本。
+- 参数 `key`：含引号的键文本。
+- 返回：出现次数。
+## ASL/Formats/OggOpus.h
+
+#### `OpusHead`（类型）
+
+```cpp
+struct OpusHead {
+```
+
+OpusHead 信息。
+
+#### `OpusHead::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+版本号。
+
+#### `OpusHead::Channels`（字段）
+
+```cpp
+UInt8 Channels
+```
+
+声道数。
+
+#### `OpusHead::PreSkip`（字段）
+
+```cpp
+UInt16 PreSkip
+```
+
+预跳过样本数。
+
+#### `OpusHead::InputSampleRate`（字段）
+
+```cpp
+UInt32 InputSampleRate
+```
+
+原始采样率。
+
+#### `OpusHead::OutputGain`（字段）
+
+```cpp
+Int16 OutputGain
+```
+
+输出增益（Q7.8 定点，需除以 256）。
+
+#### `OpusHead::MappingFamily`（字段）
+
+```cpp
+UInt8 MappingFamily
+```
+
+声道映射族。
+
+#### `OggOpus`（类型）
+
+```cpp
+class OggOpus final {
+```
+
+Ogg Opus 解析器。
+
+#### `OggOpus::OggOpus`（方法）
+
+```cpp
+OggOpus()
+```
+
+静态类，禁止实例化。
+
+#### `OggOpus::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, OpusHead& head, SizeType& tagsOffset, SizeType& tagsSize) noexcept
+```
+
+解析 Ogg 页并读取 Opus 头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `head`：输出 OpusHead。
+- 参数 `tagsOffset`：输出 OpusTags 负载偏移。
+- 参数 `tagsSize`：输出 OpusTags 负载长度。
+- 返回：找到 OpusHead 返回 true。
+#### `OggOpus::GainFactor`（方法）
+
+```cpp
+static double GainFactor(const OpusHead& head) noexcept
+```
+
+输出增益（线性倍数）。
+
+- 参数 `head`：OpusHead。
+- 返回：增益倍数。
 ## ASL/Formats/OggPage.h
 
 #### `OggPage`（类型）
@@ -18762,6 +38891,746 @@ static bool Write(const OggPage& page, std::vector<UInt8>& output)
 - 参数 `page`：页内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：段表与负载一致且结构合法时返回 true。
+## ASL/Formats/OggVorbis.h
+
+#### `VorbisIdentification`（类型）
+
+```cpp
+struct VorbisIdentification {
+```
+
+Vorbis 标识头信息。
+
+#### `VorbisIdentification::Found`（字段）
+
+```cpp
+bool Found = false
+```
+
+是否找到标识头。
+
+#### `VorbisIdentification::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+Vorbis 版本。
+
+#### `VorbisIdentification::Channels`（字段）
+
+```cpp
+UInt8 Channels
+```
+
+声道数。
+
+#### `VorbisIdentification::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率。
+
+#### `VorbisIdentification::NominalBitrate`（字段）
+
+```cpp
+Int32 NominalBitrate
+```
+
+标称码率（bit/s）。
+
+#### `OggVorbis`（类型）
+
+```cpp
+class OggVorbis final {
+```
+
+Ogg Vorbis 解析器。
+
+#### `OggVorbis::OggVorbis`（方法）
+
+```cpp
+OggVorbis()
+```
+
+静态类，禁止实例化。
+
+#### `OggVorbis::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, VorbisIdentification& info) noexcept
+```
+
+从 Ogg 页中解析 Vorbis 标识头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：找到标识头返回 true。
+#### `OggVorbis::IsIdentification`（方法）
+
+```cpp
+static bool IsIdentification(const Byte* payload, SizeType count) noexcept
+```
+
+是否为 Vorbis 标识包。
+
+- 参数 `payload`：包负载。
+- 参数 `count`：字节数。
+- 返回：是标识包返回 true。
+## ASL/Formats/OgvPage.h
+
+#### `OgvPageFields`（类型）
+
+```cpp
+struct OgvPageFields {
+```
+
+Ogg 页头字段。
+
+#### `OgvPageFields::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+码流版本（固定为 0）。
+
+#### `OgvPageFields::HeaderType`（字段）
+
+```cpp
+UInt8 HeaderType
+```
+
+头类型标志：0x01 续页，0x02 首页，0x04 末页。
+
+#### `OgvPageFields::GranulePosition`（字段）
+
+```cpp
+UInt64 GranulePosition
+```
+
+粒度位置（64 位小端，音视频帧号或采样偏移）。
+
+#### `OgvPageFields::SerialNumber`（字段）
+
+```cpp
+UInt32 SerialNumber
+```
+
+码流序号（32 位小端）。
+
+#### `OgvPageFields::SequenceNumber`（字段）
+
+```cpp
+UInt32 SequenceNumber
+```
+
+页序号（32 位小端）。
+
+#### `OgvPageFields::Checksum`（字段）
+
+```cpp
+UInt32 Checksum
+```
+
+页校验值（32 位小端，CRC-32）。
+
+#### `OgvPageFields::SegmentCount`（字段）
+
+```cpp
+UInt8 SegmentCount
+```
+
+段数（0-255）。
+
+#### `OgvPage`（类型）
+
+```cpp
+class OgvPage final {
+```
+
+Ogg 页头解析器。
+
+- 说明：页头 27 字节：4 字节 "OggS"、1 字节版本、1 字节头类型、8 字节粒度位置、 4 字节码流序号、4 字节页序号、4 字节校验值、1 字节段数；随后是段数 个段长度表字节（可继续跟 255 表示更长）。本类只解析固定的 27 字节头， 不校验 CRC，也不拼接数据包。
+#### `OgvPage::OgvPage`（方法）
+
+```cpp
+OgvPage()
+```
+
+静态类，禁止实例化。
+
+#### `OgvPage::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 27
+```
+
+固定页头字节数。
+
+#### `OgvPage::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 Ogg 页。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回："OggS" 与版本 0 都满足返回 true。
+#### `OgvPage::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, OgvPageFields& fields)
+```
+
+解析 Ogg 页头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：解析成功返回 true。
+#### `OgvPage::IsFirstPage`（方法）
+
+```cpp
+static bool IsFirstPage(const OgvPageFields& fields) noexcept
+```
+
+判断是否首页。
+
+- 参数 `fields`：头字段。
+- 返回：头类型第 1 位置位返回 true。
+#### `OgvPage::IsLastPage`（方法）
+
+```cpp
+static bool IsLastPage(const OgvPageFields& fields) noexcept
+```
+
+判断是否末页。
+
+- 参数 `fields`：头字段。
+- 返回：头类型第 2 位置位返回 true。
+## ASL/Formats/OidRegistry.h
+
+#### `OidRegistry`（类型）
+
+```cpp
+class OidRegistry final {
+```
+
+OID 名称表与格式校验。
+
+#### `OidRegistry::OidRegistry`（方法）
+
+```cpp
+OidRegistry()
+```
+
+静态类，禁止实例化。
+
+#### `OidRegistry::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+OID 点分文本是否合法。
+
+- 参数 `text`：文本（如 1.2.840.113549.1.1.11）。
+- 返回：合法返回 true。
+#### `OidRegistry::Name`（方法）
+
+```cpp
+static const char* Name(StringView text) noexcept
+```
+
+取常见 OID 的短名。
+
+- 参数 `text`：OID 文本。
+- 返回：名称；未知返回空串。
+#### `OidRegistry::ComponentCount`（方法）
+
+```cpp
+static SizeType ComponentCount(StringView text) noexcept
+```
+
+分量个数。
+
+- 参数 `text`：OID 文本。
+- 返回：分量个数；非法返回 0。
+## ASL/Formats/OpenExrHeader.h
+
+#### `OpenExrHeaderFields`（类型）
+
+```cpp
+struct OpenExrHeaderFields {
+```
+
+OpenEXR 文件头字段。
+
+#### `OpenExrHeaderFields::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+版本字段（小端 32 位，低 8 位是版本号，高位是标志位）。
+
+#### `OpenExrHeaderFields::HasDataWindow`（字段）
+
+```cpp
+bool HasDataWindow = false
+```
+
+是否找到 dataWindow 属性。
+
+#### `OpenExrHeaderFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（dataWindow 的宽度）。
+
+#### `OpenExrHeaderFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（dataWindow 的高度）。
+
+#### `OpenExrHeader`（类型）
+
+```cpp
+class OpenExrHeader final {
+```
+
+OpenEXR 文件头解析器。
+
+- 说明：文件以 4 字节魔数 0x76 0x2F 0x31 0x01 开头，紧跟 4 字节小端版本字段 （低 8 位是版本号，高位是标志位）。之后是若干属性，每个属性由 "名称\0"、"类型\0"、4 字节小端长度与值组成。本类只扫描 dataWindow 属性（类型 box2i，16 字节，四个小端 int32：xMin、yMin、xMax、yMax）， 并用 xMax-xMin+1、yMax-yMin+1 作为宽高，不解析通道与压缩方式。
+#### `OpenExrHeader::OpenExrHeader`（方法）
+
+```cpp
+OpenExrHeader()
+```
+
+静态类，禁止实例化。
+
+#### `OpenExrHeader::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 8
+```
+
+解析所需的最小字节数。
+
+#### `OpenExrHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 OpenEXR 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数匹配返回 true。
+#### `OpenExrHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, OpenExrHeaderFields& fields)
+```
+
+解析 OpenEXR 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：魔数匹配返回 true（dataWindow 缺失时宽高为 0）。
+#### `OpenExrHeader::IsTiled`（方法）
+
+```cpp
+static bool IsTiled(const OpenExrHeaderFields& fields) noexcept
+```
+
+判断是否为平铺（tiled）文件。
+
+- 参数 `fields`：头字段。
+- 返回：版本字段的第 9 位置位返回 true。
+## ASL/Formats/OpenGraphTags.h
+
+#### `OpenGraphTags`（类型）
+
+```cpp
+struct OpenGraphTags {
+```
+
+Open Graph 元数据。
+
+#### `OpenGraphTags::Title`（字段）
+
+```cpp
+String Title
+```
+
+og:title。
+
+#### `OpenGraphTags::Description`（字段）
+
+```cpp
+String Description
+```
+
+og:description。
+
+#### `OpenGraphTags::Image`（字段）
+
+```cpp
+String Image
+```
+
+og:image。
+
+#### `OpenGraphTags::Url`（字段）
+
+```cpp
+String Url
+```
+
+og:url。
+
+#### `OpenGraphTags::SiteName`（字段）
+
+```cpp
+String SiteName
+```
+
+og:site_name。
+
+#### `OpenGraphTags::Type`（字段）
+
+```cpp
+String Type
+```
+
+og:type。
+
+#### `OpenGraphTags::TagCount`（字段）
+
+```cpp
+SizeType TagCount
+```
+
+命中的 og 标签个数。
+
+#### `OpenGraphTagsParser`（类型）
+
+```cpp
+class OpenGraphTagsParser final {
+```
+
+Open Graph 标签解析器。
+
+- 说明：只扫描 <meta> 标签：属性顺序不固定，因此先取出整个标签文本， 再分别找 property 与 content 两个属性的值。同名标签以首次出现为准， 与浏览器的处理一致。
+#### `OpenGraphTagsParser::OpenGraphTagsParser`（方法）
+
+```cpp
+OpenGraphTagsParser()
+```
+
+静态类，禁止实例化。
+
+#### `OpenGraphTagsParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, OpenGraphTags& tags)
+```
+
+解析 HTML 文本中的 og 标签。
+
+- 参数 `text`：HTML 文本。
+- 参数 `tags`：输出元数据。
+- 返回：命中的 og 标签个数。
+## ASL/Formats/OpenLocationCode.h
+
+#### `OpenLocationFields`（类型）
+
+```cpp
+struct OpenLocationFields {
+```
+
+Plus Code 拆解结果。
+
+#### `OpenLocationFields::Code`（字段）
+
+```cpp
+String Code
+```
+
+规范化后的代码（大写，保留加号）。
+
+#### `OpenLocationFields::SeparatorIndex`（字段）
+
+```cpp
+SizeType SeparatorIndex
+```
+
+加号所在下标。
+
+#### `OpenLocationFields::IsFull`（字段）
+
+```cpp
+bool IsFull = false
+```
+
+是否为完整代码（加号前恰好 8 位）。
+
+#### `OpenLocationFields::PrefixLength`（字段）
+
+```cpp
+SizeType PrefixLength
+```
+
+加号之前的字符个数。
+
+#### `OpenLocationCode`（类型）
+
+```cpp
+class OpenLocationCode final {
+```
+
+Plus Code 解析器。
+
+- 说明：开放位置代码用 20 个字符（2 至 9 与 C、F、G、H、J、M、P、Q、R、 V、W、X）描述一块矩形区域，第 9 个字符位置固定为加号，形如 8FVC9G8F+6W。加号前 8 位为完整代码，短代码则省略前面的高位， 需要配合参考点才能还原绝对位置。
+#### `OpenLocationCode::OpenLocationCode`（方法）
+
+```cpp
+OpenLocationCode()
+```
+
+静态类，禁止实例化。
+
+#### `OpenLocationCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, OpenLocationFields& fields)
+```
+
+解析 Plus Code。
+
+- 参数 `code`：待解析文本。
+- 参数 `fields`：输出字段。
+- 返回：代码结构合法时返回 true。
+#### `OpenLocationCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验 Plus Code 结构。
+
+- 参数 `code`：待校验文本。
+- 返回：含且仅含一个加号、其余字符均在字符表内时返回 true。
+#### `OpenLocationCode::SeparatorIndex`（方法）
+
+```cpp
+static SizeType SeparatorIndex(StringView code) noexcept
+```
+
+查找加号下标。
+
+- 参数 `code`：待查找文本。
+- 返回：加号下标；不存在或出现多次时返回 NPos。
+#### `OpenLocationCode::IsFull`（方法）
+
+```cpp
+static bool IsFull(StringView code) noexcept
+```
+
+判断是否为完整代码。
+
+- 参数 `code`：待判断文本。
+- 返回：加号前恰好 8 位且加号后为 2 位时返回 true。
+## ASL/Formats/OpenSshKey.h
+
+#### `OpenSshKeyInfo`（类型）
+
+```cpp
+struct OpenSshKeyInfo {
+```
+
+OpenSSH 公钥字段。
+
+#### `OpenSshKeyInfo::Algorithm`（字段）
+
+```cpp
+String Algorithm
+```
+
+算法名（如 ssh-rsa、ssh-ed25519）。
+
+#### `OpenSshKeyInfo::PayloadLength`（字段）
+
+```cpp
+SizeType PayloadLength
+```
+
+base64 公钥串的字符数。
+
+#### `OpenSshKeyInfo::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+注释（通常为 user@host），可为空。
+
+#### `OpenSshKey`（类型）
+
+```cpp
+class OpenSshKey final {
+```
+
+OpenSSH 单行公钥解析器。
+
+- 说明：格式为 "算法 base64 注释"，三段以空格分隔，注释可省略。本类只做结构与字符集 检查，不校验 base64 负载内容与密钥长度。
+#### `OpenSshKey::OpenSshKey`（方法）
+
+```cpp
+OpenSshKey()
+```
+
+静态类，禁止实例化。
+
+#### `OpenSshKey::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, OpenSshKeyInfo& info)
+```
+
+解析公钥首行。
+
+- 参数 `text`：文本（多行时只看第一行）。
+- 参数 `info`：输出字段。
+- 返回：算法与合法 base64 负载均存在返回 true。
+#### `OpenSshKey::IsBase64`（方法）
+
+```cpp
+static bool IsBase64(StringView text) noexcept
+```
+
+判断是否为 base64 字符组成。
+
+- 参数 `text`：待检查文本。
+- 返回：非空且仅含 A-Z a-z 0-9 + / = 返回 true。
+#### `OpenSshKey::IsSupportedAlgorithm`（方法）
+
+```cpp
+static bool IsSupportedAlgorithm(StringView algorithm) noexcept
+```
+
+判断算法名是否常见。
+
+- 参数 `algorithm`：算法名。
+- 返回：RSA / Ed25519 / ECDSA / SK 系列返回 true。
+## ASL/Formats/OpenTypeTable.h
+
+#### `OpenTypeTableInfo`（类型）
+
+```cpp
+struct OpenTypeTableInfo {
+```
+
+OpenType 表目录项。
+
+#### `OpenTypeTableInfo::Tag`（字段）
+
+```cpp
+String Tag
+```
+
+4 个 ASCII 字符的表标签（如 cmap、glyf、head）。
+
+#### `OpenTypeTableInfo::Checksum`（字段）
+
+```cpp
+UInt32 Checksum
+```
+
+表校验和（大端）。
+
+#### `OpenTypeTableInfo::Offset`（字段）
+
+```cpp
+UInt32 Offset
+```
+
+表在文件中的偏移（大端）。
+
+#### `OpenTypeTableInfo::Length`（字段）
+
+```cpp
+UInt32 Length
+```
+
+表长度（大端）。
+
+#### `OpenTypeTable`（类型）
+
+```cpp
+class OpenTypeTable final {
+```
+
+OpenType 表目录解析器。
+
+- 说明：sfnt 容器以 4 字节版本开头：0x00010000 为 TrueType 轮廓， OTTO 为 CFF 轮廓，true 为旧版 Apple 字体。偏移 4 处是表数量， 偏移 12 处开始是表目录，每项 16 字节：标签、校验和、偏移、长度。
+#### `OpenTypeTable::OpenTypeTable`（方法）
+
+```cpp
+OpenTypeTable()
+```
+
+静态类，禁止实例化。
+
+#### `OpenTypeTable::Parse`（方法）
+
+```cpp
+static SizeType Parse(const Byte* data, SizeType length, Collections::List<OpenTypeTableInfo>& tables)
+```
+
+解析表目录。
+
+- 参数 `data`：字体文件字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `tables`：输出表目录列表。
+- 返回：成功解析出的目录项个数；非 sfnt 文件返回 0。
+#### `OpenTypeTable::NumTables`（方法）
+
+```cpp
+static UInt16 NumTables(const Byte* data, SizeType length) noexcept
+```
+
+读取声明的表数量。
+
+- 参数 `data`：字体文件字节缓冲。
+- 参数 `length`：字节数。
+- 返回：表数量；缓冲不足时返回 0。
+#### `OpenTypeTable::IsSfnt`（方法）
+
+```cpp
+static bool IsSfnt(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为受支持的 sfnt 版本。
+
+- 参数 `data`：字体文件字节缓冲。
+- 参数 `length`：字节数。
+- 返回：版本为 0x00010000、OTTO 或 true 时返回 true。
 ## ASL/Formats/Opml.h
 
 #### `OpmlOutline`（类型）
@@ -18932,6 +39801,226 @@ static String Write(const OpmlDocument& document)
 
 - 参数 `document`：文档。
 - 返回：OPML 文本。
+## ASL/Formats/OpmlOutline.h
+
+#### `OpmlNode`（类型）
+
+```cpp
+struct OpmlNode {
+```
+
+OPML 大纲节点。
+
+#### `OpmlNode::Text`（字段）
+
+```cpp
+String Text
+```
+
+显示文本（text 或 title 属性）。
+
+#### `OpmlNode::XmlUrl`（字段）
+
+```cpp
+String XmlUrl
+```
+
+订阅地址（xmlUrl 属性）。
+
+#### `OpmlNode::HtmlUrl`（字段）
+
+```cpp
+String HtmlUrl
+```
+
+网页地址（htmlUrl 属性）。
+
+#### `OpmlNode::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（type 属性，如 rss）。
+
+#### `OpmlFlatDocument`（类型）
+
+```cpp
+struct OpmlFlatDocument {
+```
+
+OPML 文档摘要。
+
+#### `OpmlFlatDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+文档标题。
+
+#### `OpmlFlatDocument::Nodes`（字段）
+
+```cpp
+Collections::List<OpmlNode> Nodes
+```
+
+节点列表（已拍平）。
+
+#### `OpmlOutlineParser`（类型）
+
+```cpp
+class OpmlOutlineParser final {
+```
+
+OPML 大纲解析器。
+
+- 说明：outline 元素可以互相嵌套，这里不还原层级，而是把所有节点按出现顺序拍平， 每个节点保留自己的属性。属性值可能用双引号也可能用单引号包裹， 解析时两种都接受。
+#### `OpmlOutlineParser::OpmlOutlineParser`（方法）
+
+```cpp
+OpmlOutlineParser()
+```
+
+静态类，禁止实例化。
+
+#### `OpmlOutlineParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, OpmlFlatDocument& document)
+```
+
+解析 OPML 文本。
+
+- 参数 `text`：XML 文本。
+- 参数 `document`：输出摘要。
+- 返回：节点条数。
+#### `OpmlOutlineParser::FeedCount`（方法）
+
+```cpp
+static SizeType FeedCount(const OpmlFlatDocument& document) noexcept
+```
+
+统计带订阅地址的节点个数。
+
+- 参数 `document`：文档摘要。
+- 返回：带 xmlUrl 的节点个数。
+## ASL/Formats/OpusHead.h
+
+#### `OpusHeadInfo`（类型）
+
+```cpp
+struct OpusHeadInfo {
+```
+
+OpusHead 头字段。
+
+#### `OpusHeadInfo::Version`（字段）
+
+```cpp
+UInt8 Version = 1
+```
+
+头部版本（当前为 1）。
+
+#### `OpusHeadInfo::ChannelCount`（字段）
+
+```cpp
+UInt8 ChannelCount
+```
+
+声道数。
+
+#### `OpusHeadInfo::PreSkip`（字段）
+
+```cpp
+UInt16 PreSkip
+```
+
+解码前应丢弃的采样数（16 位小端）。
+
+#### `OpusHeadInfo::InputSampleRate`（字段）
+
+```cpp
+UInt32 InputSampleRate
+```
+
+原始输入采样率（32 位小端）。
+
+#### `OpusHeadInfo::OutputGain`（字段）
+
+```cpp
+Int16 OutputGain
+```
+
+输出增益（Q7.8 定点，16 位小端）。
+
+#### `OpusHeadInfo::MappingFamily`（字段）
+
+```cpp
+UInt8 MappingFamily
+```
+
+声道映射族。
+
+#### `OpusHeadParser`（类型）
+
+```cpp
+class OpusHeadParser final {
+```
+
+Ogg Opus 标识头解析器。
+
+- 说明：OpusHead 包固定以 8 字节魔数 "OpusHead" 开头，随后依次是 1 字节版本、 1 字节声道数、2 字节预跳过采样数（小端）、4 字节输入采样率（小端）、 2 字节输出增益（小端）、1 字节映射族，最后是随映射族变化的映射表。 前 19 字节是解析所需的最小长度。
+#### `OpusHeadParser::OpusHeadParser`（方法）
+
+```cpp
+OpusHeadParser()
+```
+
+静态类，禁止实例化。
+
+#### `OpusHeadParser::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 19
+```
+
+标识头的最小字节数。
+
+#### `OpusHeadParser::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 OpusHead 标识头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数与长度都满足返回 true。
+#### `OpusHeadParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, OpusHeadInfo& info)
+```
+
+解析 OpusHead。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：解析成功返回 true。
+#### `OpusHeadParser::IsStereo`（方法）
+
+```cpp
+static bool IsStereo(const OpusHeadInfo& info) noexcept
+```
+
+判断是否为立体声。
+
+- 参数 `info`：头字段。
+- 返回：声道数为 2 返回 true。
 ## ASL/Formats/OrgMode.h
 
 #### `OrgHeading`（类型）
@@ -19270,6 +40359,202 @@ static String Write(const OsmDocument& document)
 
 写出 OSM XML；非法文档返回空串。
 
+## ASL/Formats/OspfHeader.h
+
+#### `OspfHeaderInfo`（类型）
+
+```cpp
+struct OspfHeaderInfo {
+```
+
+OSPFv2 报文头字段。
+
+#### `OspfHeaderInfo::Version`（字段）
+
+```cpp
+UInt8 Version = 2
+```
+
+协议版本，OSPFv2 固定为 2。
+
+#### `OspfHeaderInfo::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+报文类型（1 Hello、2 DBD、3 LSR、4 LSU、5 LSAck）。
+
+#### `OspfHeaderInfo::Length`（字段）
+
+```cpp
+UInt16 Length
+```
+
+报文总长度，含 24 字节报文头。
+
+#### `OspfHeaderInfo::RouterId`（字段）
+
+```cpp
+UInt32 RouterId
+```
+
+产生报文的路由器 ID。
+
+#### `OspfHeaderInfo::AreaId`（字段）
+
+```cpp
+UInt32 AreaId
+```
+
+报文所属区域 ID，骨干区域为 0。
+
+#### `OspfHeaderInfo::Checksum`（字段）
+
+```cpp
+UInt16 Checksum
+```
+
+报文头校验和。
+
+#### `OspfHeaderInfo::AuthType`（字段）
+
+```cpp
+UInt16 AuthType
+```
+
+认证类型（0 无认证、1 明文、2 MD5）。
+
+#### `OspfHeader`（类型）
+
+```cpp
+class OspfHeader final {
+```
+
+OSPFv2 报文头解析器。
+
+- 说明：OSPFv2 报文头固定 24 字节，全部字段按网络字节序：版本、类型、 报文长度、路由器 ID、区域 ID、校验和、认证类型以及 8 字节认证字段。 报文长度字段包含报文头自身，因此合法取值不小于 24。
+#### `OspfHeader::OspfHeader`（方法）
+
+```cpp
+OspfHeader()
+```
+
+静态类，禁止实例化。
+
+#### `OspfHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, OspfHeaderInfo& info) noexcept
+```
+
+解析报文头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：缓冲不小于 24 字节且版本与长度自洽时返回 true。
+#### `OspfHeader::Validate`（方法）
+
+```cpp
+static bool Validate(const Byte* data, SizeType length) noexcept
+```
+
+校验版本与长度字段。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：版本为 2 且报文长度不小于 24 时返回 true。
+## ASL/Formats/PackageLockJson.h
+
+#### `PackageLockJsonFields`（类型）
+
+```cpp
+struct PackageLockJsonFields {
+```
+
+package-lock.json 摘要。
+
+#### `PackageLockJsonFields::LockfileVersion`（字段）
+
+```cpp
+Int64 LockfileVersion
+```
+
+lockfileVersion 数值。
+
+#### `PackageLockJsonFields::Name`（字段）
+
+```cpp
+String Name
+```
+
+根包名称。
+
+#### `PackageLockJsonFields::PackageCount`（字段）
+
+```cpp
+SizeType PackageCount
+```
+
+包条目数（按 "node_modules/ 开头的键统计）。
+
+#### `PackageLockJsonFields::HasPackages`（字段）
+
+```cpp
+bool HasPackages = false
+```
+
+是否出现 packages 对象。
+
+#### `PackageLockJson`（类型）
+
+```cpp
+class PackageLockJson final {
+```
+
+package-lock.json 轻量扫描器：只取版本、名称与包条目数，不做完整 JSON 解析。
+
+#### `PackageLockJson::PackageLockJson`（方法）
+
+```cpp
+PackageLockJson()
+```
+
+静态类，禁止实例化。
+
+#### `PackageLockJson::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PackageLockJsonFields& fields)
+```
+
+扫描 package-lock.json 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：lockfileVersion 与 packages 都存在时返回 true。
+#### `PackageLockJson::IsModern`（方法）
+
+```cpp
+static bool IsModern(const PackageLockJsonFields& fields) noexcept
+```
+
+判断锁文件是否 v2 及以上。
+
+- 参数 `fields`：字段。
+- 返回：lockfileVersion 大于等于 2 时返回 true。
+#### `PackageLockJson::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `text`：被扫描文本。
+- 参数 `pattern`：目标子串。
+- 返回：不重叠的出现次数。
 ## ASL/Formats/Pcap.h
 
 #### `PcapRecord`（类型）
@@ -19434,6 +40719,115 @@ static double Timestamp(const PcapRecord& record, bool nanosecond) noexcept
 - 参数 `record`：记录。
 - 参数 `nanosecond`：文件是否为纳秒精度。
 - 返回：秒数。
+## ASL/Formats/PcapGlobalHeader.h
+
+#### `PcapGlobalHeader`（类型）
+
+```cpp
+struct PcapGlobalHeader {
+```
+
+pcap 全局头。
+
+#### `PcapGlobalHeader::Magic`（字段）
+
+```cpp
+String Magic
+```
+
+魔数原始文本（A1B2C3D4 或 A1B23C4D，纳秒精度）。
+
+#### `PcapGlobalHeader::BigEndian`（字段）
+
+```cpp
+bool BigEndian = false
+```
+
+是否为大端字节序。
+
+#### `PcapGlobalHeader::Nanosecond`（字段）
+
+```cpp
+bool Nanosecond = false
+```
+
+是否纳秒时间戳精度。
+
+#### `PcapGlobalHeader::MajorVersion`（字段）
+
+```cpp
+UInt16 MajorVersion
+```
+
+主版本号。
+
+#### `PcapGlobalHeader::MinorVersion`（字段）
+
+```cpp
+UInt16 MinorVersion
+```
+
+次版本号。
+
+#### `PcapGlobalHeader::SnapLength`（字段）
+
+```cpp
+UInt32 SnapLength
+```
+
+抓包快照长度。
+
+#### `PcapGlobalHeader::LinkType`（字段）
+
+```cpp
+UInt32 LinkType
+```
+
+链路层类型（LINKTYPE_*）。
+
+#### `PcapGlobalHeaderParser`（类型）
+
+```cpp
+class PcapGlobalHeaderParser final {
+```
+
+pcap 文件头解析器。
+
+- 说明：魔数同时决定字节序与时间戳精度：0xA1B2C3D4 / 0xA1B23C4D 是小端读出的值， 若按大端读出这两个值就说明文件是大端序。后续所有整数字段都要按该字节序读， 因此解析结果里把字节序一并返回，供包记录头继续使用。
+#### `PcapGlobalHeaderParser::PcapGlobalHeaderParser`（方法）
+
+```cpp
+PcapGlobalHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `PcapGlobalHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, PcapGlobalHeader& header)
+```
+
+解析 24 字节全局头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `PcapGlobalHeaderParser::ParsePacketHeader`（方法）
+
+```cpp
+static bool ParsePacketHeader(const Byte* data, SizeType length, bool bigEndian, UInt32& capturedLength, UInt32& originalLength) noexcept
+```
+
+解析 16 字节包记录头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `bigEndian`：全局头给出的字节序。
+- 参数 `capturedLength`：输出抓取长度。
+- 参数 `originalLength`：输出原始长度。
+- 返回：成功返回 true。
 ## ASL/Formats/PcapNg.h
 
 #### `PcapNgInterface`（类型）
@@ -19623,6 +41017,97 @@ static double TimestampSeconds(const PcapNgPacket& packet, const PcapNgInterface
 - 参数 `packet`：数据包。
 - 参数 `interfaceInfo`：所属接口。
 - 返回：秒数（接口缺失按微秒解释）。
+## ASL/Formats/PcapngBlock.h
+
+#### `PcapngBlock`（类型）
+
+```cpp
+struct PcapngBlock {
+```
+
+pcapng 块头。
+
+#### `PcapngBlock::Type`（字段）
+
+```cpp
+UInt32 Type
+```
+
+块类型（0x0A0D0D0A 为节头块）。
+
+#### `PcapngBlock::TotalLength`（字段）
+
+```cpp
+UInt32 TotalLength
+```
+
+块总长度（含块头与尾部长度字段）。
+
+#### `PcapngBlock::BodyLength`（字段）
+
+```cpp
+UInt32 BodyLength
+```
+
+块体长度。
+
+#### `PcapngBlock::BigEndian`（字段）
+
+```cpp
+bool BigEndian = false
+```
+
+是否大端字节序。
+
+#### `PcapngBlockParser`（类型）
+
+```cpp
+class PcapngBlockParser final {
+```
+
+pcapng 块解析器。
+
+- 说明：块由"类型、总长、块体、总长"组成，且总长必须是 4 的倍数。 字节序由节头块（SHB）里的字节序魔数决定：该魔数在小端下读出为 0x1A2B3C4D。解析时把两种字节序都试一次即可判定，无需外部提示。
+#### `PcapngBlockParser::PcapngBlockParser`（方法）
+
+```cpp
+PcapngBlockParser()
+```
+
+静态类，禁止实例化。
+
+#### `PcapngBlockParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, PcapngBlock& block)
+```
+
+解析一个块头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `block`：输出块信息。
+- 返回：成功返回 true。
+#### `PcapngBlockParser::IsSectionHeader`（方法）
+
+```cpp
+static bool IsSectionHeader(const PcapngBlock& block) noexcept
+```
+
+判断是否为节头块。
+
+- 参数 `block`：块信息。
+- 返回：是节头块返回 true。
+#### `PcapngBlockParser::AlignLength`（方法）
+
+```cpp
+static UInt32 AlignLength(UInt32 length) noexcept
+```
+
+求块长度按 4 字节对齐后的值。
+
+- 参数 `length`：原始长度。
+- 返回：对齐后的长度。
 ## ASL/Formats/PcxImage.h
 
 #### `PcxHeader`（类型）
@@ -19945,6 +41430,87 @@ static String Write(const PdbDocument& document)
 
 - 参数 `document`：结构文档。
 - 返回：PDB 文本；原子非法时返回空串。
+## ASL/Formats/PdbHeader.h
+
+#### `PdbHeaderInfo`（类型）
+
+```cpp
+struct PdbHeaderInfo {
+```
+
+PDB 文件统计字段。
+
+#### `PdbHeaderInfo::AtomCount`（字段）
+
+```cpp
+SizeType AtomCount
+```
+
+ATOM 记录数。
+
+#### `PdbHeaderInfo::HetAtomCount`（字段）
+
+```cpp
+SizeType HetAtomCount
+```
+
+HETATM 记录数。
+
+#### `PdbHeaderInfo::Classification`（字段）
+
+```cpp
+String Classification
+```
+
+HEADER 记录的分子分类。
+
+#### `PdbHeaderInfo::Title`（字段）
+
+```cpp
+String Title
+```
+
+TITLE 记录拼接出的标题。
+
+#### `PdbHeader`（类型）
+
+```cpp
+class PdbHeader final {
+```
+
+PDB 文件解析器。
+
+- 说明：逐行判断记录名：ATOM 与 HETATM 只计数，HEADER 取第 11 到 50 列作为 分类，TITLE 取第 11 列之后的内容并按空格拼接。
+#### `PdbHeader::PdbHeader`（方法）
+
+```cpp
+PdbHeader()
+```
+
+静态类，禁止实例化。
+
+#### `PdbHeader::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, PdbHeaderInfo& info)
+```
+
+统计结构记录。
+
+- 参数 `text`：PDB 文本。
+- 参数 `info`：输出字段。
+- 返回：原子与杂原子记录数之和。
+#### `PdbHeader::RecordBody`（方法）
+
+```cpp
+static StringView RecordBody(StringView line, StringView keyword) noexcept
+```
+
+取关键字之后的内容。
+
+- 参数 `line`：行文本。
+- 参数 `keyword`：记录关键字。
+- 返回：关键字之后的内容；不匹配返回空视图。
 ## ASL/Formats/PdfWriter.h
 
 #### `PdfTextOptions`（类型）
@@ -20080,6 +41646,113 @@ static String EscapeText(StringView text)
 
 - 参数 `text`：原始文本。
 - 返回：可直接放进 (...) 的字符串。
+## ASL/Formats/PdfXref.h
+
+#### `PdfXrefInfo`（类型）
+
+```cpp
+struct PdfXrefInfo {
+```
+
+PDF 交叉引用表摘要。
+
+#### `PdfXrefInfo::FoundXref`（字段）
+
+```cpp
+bool FoundXref = false
+```
+
+是否找到 xref 关键字。
+
+#### `PdfXrefInfo::FirstObject`（字段）
+
+```cpp
+UInt32 FirstObject
+```
+
+首个对象号。
+
+#### `PdfXrefInfo::EntryCount`（字段）
+
+```cpp
+UInt32 EntryCount
+```
+
+条目数量。
+
+#### `PdfXrefInfo::HasPrev`（字段）
+
+```cpp
+bool HasPrev = false
+```
+
+是否为增量更新的 trailer（/Prev）。
+
+#### `PdfXrefInfo::DeclaredSize`（字段）
+
+```cpp
+UInt64 DeclaredSize
+```
+
+trailer 中的 /Size。
+
+#### `PdfXrefInfo::RootObject`（字段）
+
+```cpp
+UInt32 RootObject
+```
+
+trailer 中的 /Root 引用对象号。
+
+#### `PdfXrefInfo::XrefOffset`（字段）
+
+```cpp
+SizeType XrefOffset
+```
+
+xref 起始偏移。
+
+#### `PdfXref`（类型）
+
+```cpp
+class PdfXref final {
+```
+
+PDF 交叉引用表解析器（只解析经典 xref，不处理流对象）。
+
+#### `PdfXref::PdfXref`（方法）
+
+```cpp
+PdfXref()
+```
+
+静态类，禁止实例化。
+
+#### `PdfXref::FindStartXref`（方法）
+
+```cpp
+static bool FindStartXref(const Byte* data, SizeType count, SizeType& offset) noexcept
+```
+
+从文件末尾向前查找 "startxref" 并读取偏移。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：输出 xref 偏移。
+- 返回：找到返回 true。
+#### `PdfXref::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SizeType offset, PdfXrefInfo& info) noexcept
+```
+
+在给定偏移处解析 xref 表头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `offset`：xref 偏移。
+- 参数 `info`：输出摘要。
+- 返回：解析成功返回 true。
 ## ASL/Formats/PeHeader.h
 
 #### `PeSection`（类型）
@@ -20258,6 +41931,96 @@ static String Write(const PeDocument& document)
 
 写出 PE 文件；非法文档返回空串。
 
+## ASL/Formats/PemLabelParse.h
+
+#### `PemLabelParseInfo`（类型）
+
+```cpp
+struct PemLabelParseInfo {
+```
+
+PEM 封装字段。
+
+#### `PemLabelParseInfo::Label`（字段）
+
+```cpp
+String Label
+```
+
+BEGIN 行声明的标签（如 CERTIFICATE）。
+
+#### `PemLabelParseInfo::BodyLineCount`（字段）
+
+```cpp
+SizeType BodyLineCount
+```
+
+标签与结束标签之间的内容行数。
+
+#### `PemLabelParseInfo::IsMatched`（字段）
+
+```cpp
+bool IsMatched = false
+```
+
+结束标签的标签名是否与开始标签一致。
+
+#### `PemLabelParseInfo::IsClosed`（字段）
+
+```cpp
+bool IsClosed = false
+```
+
+是否找到结束标记行。
+
+#### `PemLabelParse`（类型）
+
+```cpp
+class PemLabelParse final {
+```
+
+PEM 标签解析器。
+
+- 说明：只关心结构行：以 "-----BEGIN " 开头的行提供标签，以 "-----END " 开头的行闭合 封装，两者标签去掉尾部连字符后必须相同。中间的空行不计入内容行数， CRLF 与 LF 均按行分隔处理。
+#### `PemLabelParse::PemLabelParse`（方法）
+
+```cpp
+PemLabelParse()
+```
+
+静态类，禁止实例化。
+
+#### `PemLabelParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PemLabelParseInfo& info)
+```
+
+解析 PEM 封装结构。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出字段。
+- 返回：找到 BEGIN 行返回 true。
+#### `PemLabelParse::IsPem`（方法）
+
+```cpp
+static bool IsPem(StringView text) noexcept
+```
+
+判断文本是否包含 PEM 开始标记。
+
+- 参数 `text`：文本。
+- 返回：含 "-----BEGIN " 返回 true。
+#### `PemLabelParse::ExtractLabel`（方法）
+
+```cpp
+static String ExtractLabel(StringView rest)
+```
+
+从标记后的文本取出标签名。
+
+- 参数 `rest`：去掉 "-----BEGIN " 后的剩余文本。
+- 返回：去掉尾部连字符与首尾空白的标签。
 ## ASL/Formats/Pgn.h
 
 #### `PgnTag`（类型）
@@ -20362,6 +42125,280 @@ static String Write(const PgnGame& game)
 
 - 参数 `game`：对局。
 - 返回：PGN 文本；标签或注释非法时返回空串。
+## ASL/Formats/PgnMoveText.h
+
+#### `PgnMoveTextInfo`（类型）
+
+```cpp
+struct PgnMoveTextInfo {
+```
+
+PGN 棋谱摘要。
+
+#### `PgnMoveTextInfo::EventName`（字段）
+
+```cpp
+String EventName
+```
+
+Event 标签的值；没有该标签时为空。
+
+#### `PgnMoveTextInfo::TagCount`（字段）
+
+```cpp
+SizeType TagCount
+```
+
+标签行数（每行以 '[' 开头的标签对计一条）。
+
+#### `PgnMoveTextInfo::MoveCount`（字段）
+
+```cpp
+SizeType MoveCount
+```
+
+着法数（按 "数字 + 点" 的着法编号统计）。
+
+#### `PgnMoveText`（类型）
+
+```cpp
+class PgnMoveText final {
+```
+
+PGN 棋谱解析器：标签行不作着法统计，避免把标签里的数字算成着法。
+
+#### `PgnMoveText::PgnMoveText`（方法）
+
+```cpp
+PgnMoveText()
+```
+
+静态类，禁止实例化。
+
+#### `PgnMoveText::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PgnMoveTextInfo& info)
+```
+
+解析 PGN 文本。
+
+- 参数 `text`：完整棋谱文本。
+- 参数 `info`：输出摘要。
+- 返回：至少识别到一个标签或一个着法编号时返回 true。
+#### `PgnMoveText::CountMoveNumbers`（方法）
+
+```cpp
+static SizeType CountMoveNumbers(StringView line) noexcept
+```
+
+统计一段着法文本里的着法编号个数。
+
+- 参数 `line`：着法文本行。
+- 返回：形如 1. 或 12... 的编号个数。
+#### `PgnMoveText::ReadQuoted`（方法）
+
+```cpp
+static StringView ReadQuoted(StringView line) noexcept
+```
+
+读取标签行中第一个双引号对之间的文本。
+
+- 参数 `line`：标签行。
+- 返回：引号内文本；缺失引号时返回空视图。
+## ASL/Formats/PgpArmor.h
+
+#### `PgpArmorBlock`（类型）
+
+```cpp
+struct PgpArmorBlock {
+```
+
+PGP armor 块摘要。
+
+#### `PgpArmorBlock::Type`（字段）
+
+```cpp
+String Type
+```
+
+块类型（如 PGP PUBLIC KEY BLOCK）。
+
+#### `PgpArmorBlock::HasHeaders`（字段）
+
+```cpp
+bool HasHeaders = false
+```
+
+是否含头部字段。
+
+#### `PgpArmorBlock::PayloadLength`（字段）
+
+```cpp
+SizeType PayloadLength
+```
+
+Base64 负载长度（不含换行）。
+
+#### `PgpArmorBlock::HasChecksum`（字段）
+
+```cpp
+bool HasChecksum = false
+```
+
+校验和行是否存在。
+
+#### `PgpArmorBlock::Complete`（字段）
+
+```cpp
+bool Complete = false
+```
+
+是否正确闭合。
+
+#### `PgpArmor`（类型）
+
+```cpp
+class PgpArmor final {
+```
+
+PGP armor 解析器。
+
+#### `PgpArmor::PgpArmor`（方法）
+
+```cpp
+PgpArmor()
+```
+
+静态类，禁止实例化。
+
+#### `PgpArmor::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PgpArmorBlock& block)
+```
+
+解析 armor 块结构。
+
+- 参数 `text`：文本。
+- 参数 `block`：输出摘要。
+- 返回：找到 BEGIN 行返回 true。
+#### `PgpArmor::IsArmored`（方法）
+
+```cpp
+static bool IsArmored(StringView text) noexcept
+```
+
+是否为 armor 文本。
+
+- 参数 `text`：文本。
+- 返回：含 BEGIN 行返回 true。
+## ASL/Formats/PgpArmorBody.h
+
+#### `PgpArmorBodyInfo`（类型）
+
+```cpp
+struct PgpArmorBodyInfo {
+```
+
+PGP armor 主体字段。
+
+#### `PgpArmorBodyInfo::Type`（字段）
+
+```cpp
+String Type
+```
+
+BEGIN 行中 "PGP " 之后的类型（如 MESSAGE、SIGNATURE）。
+
+#### `PgpArmorBodyInfo::Checksum`（字段）
+
+```cpp
+String Checksum
+```
+
+CRC24 校验行的值（不含前导等号）。
+
+#### `PgpArmorBodyInfo::Base64LineCount`（字段）
+
+```cpp
+SizeType Base64LineCount
+```
+
+base64 负载行数。
+
+#### `PgpArmorBodyInfo::PayloadLength`（字段）
+
+```cpp
+SizeType PayloadLength
+```
+
+base64 负载字符数（不计换行）。
+
+#### `PgpArmorBodyInfo::HasChecksum`（字段）
+
+```cpp
+bool HasChecksum = false
+```
+
+是否存在以等号开头的 CRC 行。
+
+#### `PgpArmorBodyInfo::IsClosed`（字段）
+
+```cpp
+bool IsClosed = false
+```
+
+是否遇到 END 行。
+
+#### `PgpArmorBody`（类型）
+
+```cpp
+class PgpArmorBody final {
+```
+
+PGP armor 主体解析器。
+
+- 说明：从 "-----BEGIN PGP " 行开始统计，到 "-----END PGP " 行结束。含冒号的行按头部 字段跳过，以等号开头的 5 字符行是 CRC24 校验行，其余非空行计入 base64 负载。
+#### `PgpArmorBody::PgpArmorBody`（方法）
+
+```cpp
+PgpArmorBody()
+```
+
+静态类，禁止实例化。
+
+#### `PgpArmorBody::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PgpArmorBodyInfo& info)
+```
+
+解析 armor 主体。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出字段。
+- 返回：找到 BEGIN 行返回 true。
+#### `PgpArmorBody::IsArmored`（方法）
+
+```cpp
+static bool IsArmored(StringView text) noexcept
+```
+
+判断文本是否为 PGP armor。
+
+- 参数 `text`：文本。
+- 返回：含 "-----BEGIN PGP " 返回 true。
+#### `PgpArmorBody::DecodedByteCount`（方法）
+
+```cpp
+static SizeType DecodedByteCount(const PgpArmorBodyInfo& info) noexcept
+```
+
+按字符数换算 base64 负载的解码字节数。
+
+- 参数 `info`：主体字段。
+- 返回：解码后字节数（向上取整到 3 字节组）。
 ## ASL/Formats/Phylip.h
 
 #### `PhylipRecord`（类型）
@@ -20442,6 +42479,418 @@ static String Write(const PhylipDocument& document)
 
 - 参数 `document`：比对文档。
 - 返回：PHYLIP 文本；记录非法时返回空串。
+## ASL/Formats/PhylipDistance.h
+
+#### `PhylipDistanceInfo`（类型）
+
+```cpp
+struct PhylipDistanceInfo {
+```
+
+PHYLIP 距离矩阵摘要。
+
+#### `PhylipDistanceInfo::Dimension`（字段）
+
+```cpp
+SizeType Dimension
+```
+
+矩阵维数（首行给出的条目数）。
+
+#### `PhylipDistanceInfo::FirstName`（字段）
+
+```cpp
+String FirstName
+```
+
+首行数据里的名称。
+
+#### `PhylipDistanceInfo::FirstDistance`（字段）
+
+```cpp
+Float64 FirstDistance
+```
+
+首行数据里的第一个距离值。
+
+#### `PhylipDistanceInfo::ValueCount`（字段）
+
+```cpp
+SizeType ValueCount
+```
+
+实际读到的距离值个数。
+
+#### `PhylipDistance`（类型）
+
+```cpp
+class PhylipDistance final {
+```
+
+PHYLIP 距离矩阵解析器：首行是维数，随后每行 "name d1 d2 ..."。
+
+#### `PhylipDistance::PhylipDistance`（方法）
+
+```cpp
+PhylipDistance()
+```
+
+静态类，禁止实例化。
+
+#### `PhylipDistance::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PhylipDistanceInfo& info)
+```
+
+解析距离矩阵。
+
+- 参数 `text`：矩阵文本。
+- 参数 `info`：输出摘要。
+- 返回：维数合法且数据行数匹配时返回 true。
+#### `PhylipDistance::IsSquare`（方法）
+
+```cpp
+static bool IsSquare(const PhylipDistanceInfo& info) noexcept
+```
+
+判断矩阵是否为方阵。
+
+- 参数 `info`：已解析的摘要。
+- 返回：数值个数等于 N*N 时返回 true。
+## ASL/Formats/PipfileLock.h
+
+#### `PipfileLockFields`（类型）
+
+```cpp
+struct PipfileLockFields {
+```
+
+Pipfile.lock 摘要。
+
+#### `PipfileLockFields::DefaultCount`（字段）
+
+```cpp
+SizeType DefaultCount
+```
+
+default 段里的包数（按 version 字段计）。
+
+#### `PipfileLockFields::DevelopCount`（字段）
+
+```cpp
+SizeType DevelopCount
+```
+
+develop 段里的包数（按 version 字段计）。
+
+#### `PipfileLockFields::FirstVersion`（字段）
+
+```cpp
+String FirstVersion
+```
+
+第一个 version 字段的取值，如 ==2.0.1。
+
+#### `PipfileLockFields::HasMetaHash`（字段）
+
+```cpp
+bool HasMetaHash = false
+```
+
+是否出现 _meta 里的 sha256 字段。
+
+#### `PipfileLock`（类型）
+
+```cpp
+class PipfileLock final {
+```
+
+Pipfile.lock 轻量扫描器。
+
+- 说明：文件是 JSON：_meta 记录 pipfile-spec 与 hash，default / develop 两个对象各自 保存一份包表。扫描时按出现顺序记下当前所属段，落在 default 或 develop 段内的 version 字段才计为包条目。
+#### `PipfileLock::PipfileLock`（方法）
+
+```cpp
+PipfileLock()
+```
+
+静态类，禁止实例化。
+
+#### `PipfileLock::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PipfileLockFields& fields)
+```
+
+扫描 Pipfile.lock 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：default 或 develop 段至少解析到一个包时返回 true。
+#### `PipfileLock::HasDevelop`（方法）
+
+```cpp
+static bool HasDevelop(const PipfileLockFields& fields) noexcept
+```
+
+判断是否有开发依赖。
+
+- 参数 `fields`：字段。
+- 返回：develop 段非空时返回 true。
+## ASL/Formats/PkgConfigFile.h
+
+#### `PkgConfigFile`（类型）
+
+```cpp
+struct PkgConfigFile {
+```
+
+pkg-config 文件内容。
+
+#### `PkgConfigFile::Name`（字段）
+
+```cpp
+String Name
+```
+
+Name 字段。
+
+#### `PkgConfigFile::Description`（字段）
+
+```cpp
+String Description
+```
+
+Description 字段。
+
+#### `PkgConfigFile::Version`（字段）
+
+```cpp
+String Version
+```
+
+Version 字段。
+
+#### `PkgConfigFile::Requires`（字段）
+
+```cpp
+String Requires
+```
+
+Requires 字段。
+
+#### `PkgConfigFile::Libs`（字段）
+
+```cpp
+String Libs
+```
+
+Libs 字段。
+
+#### `PkgConfigFile::Cflags`（字段）
+
+```cpp
+String Cflags
+```
+
+Cflags 字段。
+
+#### `PkgConfigFile::VariableCount`（字段）
+
+```cpp
+SizeType VariableCount
+```
+
+解析到的变量个数。
+
+#### `PkgConfigFile::Parse`（方法）
+
+```cpp
+static PkgConfigFile Parse(StringView text)
+```
+
+解析 .pc 文本。
+
+- 参数 `text`：文件文本。
+- 返回：无论是否为空都返回解析结果。
+## ASL/Formats/PkmHeader.h
+
+#### `PkmHeaderInfo`（类型）
+
+```cpp
+struct PkmHeaderInfo {
+```
+
+PKM 头部字段。
+
+#### `PkmHeaderInfo::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+版本号（1 表示 "PKM 10"，2 表示 "PKM 20"）。
+
+#### `PkmHeaderInfo::Format`（字段）
+
+```cpp
+UInt16 Format
+```
+
+ETC 格式编号（0=ETC1，1=ETC2 RGB，2=ETC2 RGBA，3=ETC2 RGBA8）。
+
+#### `PkmHeaderInfo::Width`（字段）
+
+```cpp
+UInt16 Width
+```
+
+图像宽度（像素）。
+
+#### `PkmHeaderInfo::Height`（字段）
+
+```cpp
+UInt16 Height
+```
+
+图像高度（像素）。
+
+#### `PkmHeader`（类型）
+
+```cpp
+class PkmHeader final {
+```
+
+PKM 头部解析器。
+
+- 说明：前 6 字节是魔数 "PKM 10" 或 "PKM 20"，紧接着是大端 16 位的格式号、宽度、 高度，共 12 字节。ETC1 数据块的解码侧按 4x4 分块，尺寸须为 4 的倍数。
+#### `PkmHeader::PkmHeader`（方法）
+
+```cpp
+PkmHeader()
+```
+
+静态类，禁止实例化。
+
+#### `PkmHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, PkmHeaderInfo& info) noexcept
+```
+
+解析 PKM 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：魔数匹配且长度不小于 12 返回 true。
+#### `PkmHeader::IsEtc1`（方法）
+
+```cpp
+static bool IsEtc1(UInt16 format) noexcept
+```
+
+判断是否为 ETC1 格式。
+
+- 参数 `format`：格式编号。
+- 返回：格式号为 0 返回 true。
+#### `PkmHeader::IsEtc2`（方法）
+
+```cpp
+static bool IsEtc2(UInt16 format) noexcept
+```
+
+判断格式号是否属于 ETC2 家族（1~3）。
+
+- 参数 `format`：格式编号。
+- 返回：格式号在 1~3 之间返回 true。
+## ASL/Formats/PlaylistM3u.h
+
+#### `M3uTrack`（类型）
+
+```cpp
+struct M3uTrack {
+```
+
+M3U 条目。
+
+#### `M3uTrack::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（EXTINF 逗号之后的部分）。
+
+#### `M3uTrack::Url`（字段）
+
+```cpp
+String Url
+```
+
+媒体地址。
+
+#### `M3uTrack::DurationMilliseconds`（字段）
+
+```cpp
+Int64 DurationMilliseconds
+```
+
+时长（毫秒），0 表示未声明。
+
+#### `M3uTrackList`（类型）
+
+```cpp
+struct M3uTrackList {
+```
+
+M3U 播放列表摘要。
+
+#### `M3uTrackList::HasHeader`（字段）
+
+```cpp
+bool HasHeader = false
+```
+
+是否带 #EXTM3U 头。
+
+#### `M3uTrackList::Entries`（字段）
+
+```cpp
+Collections::List<M3uTrack> Entries
+```
+
+条目列表。
+
+#### `PlaylistM3u`（类型）
+
+```cpp
+class PlaylistM3u final {
+```
+
+M3U 播放列表解析器。
+
+- 说明：#EXTINF 行给出时长与标题，紧随其后的非注释行才是地址； 没有 EXTINF 的裸地址也算一个无标题条目。时长写成秒（可带小数）， 这里按毫秒保存整数部分，避免浮点舍入。
+#### `PlaylistM3u::PlaylistM3u`（方法）
+
+```cpp
+PlaylistM3u()
+```
+
+静态类，禁止实例化。
+
+#### `PlaylistM3u::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, M3uTrackList& playlist)
+```
+
+解析 M3U 文本。
+
+- 参数 `text`：文本。
+- 参数 `playlist`：输出摘要。
+- 返回：条目条数。
 ## ASL/Formats/Pls.h
 
 #### `PlsEntry`（类型）
@@ -20538,6 +42987,92 @@ static String Write(const PlsPlaylist& playlist)
 
 - 参数 `playlist`：播放列表。
 - 返回：PLS 文本；下标非法时返回空串。
+## ASL/Formats/PlsPlaylist.h
+
+#### `PlsTrack`（类型）
+
+```cpp
+struct PlsTrack {
+```
+
+PLS 条目。
+
+#### `PlsTrack::File`（字段）
+
+```cpp
+String File
+```
+
+媒体地址（FileN）。
+
+#### `PlsTrack::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题（TitleN）。
+
+#### `PlsTrack::Length`（字段）
+
+```cpp
+Int64 Length = -1
+```
+
+时长秒数（LengthN），-1 表示未知。
+
+#### `PlsTrackList`（类型）
+
+```cpp
+struct PlsTrackList {
+```
+
+PLS 播放列表摘要。
+
+#### `PlsTrackList::DeclaredCount`（字段）
+
+```cpp
+SizeType DeclaredCount
+```
+
+声明的条目总数（NumberOfEntries），0 表示未声明。
+
+#### `PlsTrackList::Entries`（字段）
+
+```cpp
+Collections::List<PlsTrack> Entries
+```
+
+条目列表。
+
+#### `PlsPlaylistParser`（类型）
+
+```cpp
+class PlsPlaylistParser final {
+```
+
+PLS 播放列表解析器。
+
+- 说明：PLS 是 INI 风格：键名后缀是条目序号，FileN / TitleN / LengthN 需要按序号 归并到同一条目。序号可能不连续，因此用"序号到条目下标"的线性查找归并， 条目数量通常在几十条以内，线性查找比建表更省。
+#### `PlsPlaylistParser::PlsPlaylistParser`（方法）
+
+```cpp
+PlsPlaylistParser()
+```
+
+静态类，禁止实例化。
+
+#### `PlsPlaylistParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, PlsTrackList& playlist)
+```
+
+解析 PLS 文本。
+
+- 参数 `text`：文本。
+- 参数 `playlist`：输出摘要。
+- 返回：条目条数。
 ## ASL/Formats/PlyMesh.h
 
 #### `PlyVertex`（类型）
@@ -20708,6 +43243,360 @@ static bool ReadDimensions(const PngDocument& document, UInt32& width, UInt32& h
 
 读取 IHDR 中的宽高（需先成功解析）。
 
+## ASL/Formats/PnmHeader.h
+
+#### `PnmHeader`（类型）
+
+```cpp
+struct PnmHeader {
+```
+
+PNM 文件头摘要。
+
+#### `PnmHeader::Magic`（字段）
+
+```cpp
+String Magic
+```
+
+魔数（P1..P6）。
+
+#### `PnmHeader::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+宽度。
+
+#### `PnmHeader::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+高度。
+
+#### `PnmHeader::MaxValue`（字段）
+
+```cpp
+UInt32 MaxValue
+```
+
+最大采样值（P1/P4 恒为 1）。
+
+#### `PnmHeader::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+像素数据起始偏移。
+
+#### `PnmHeader::IsAscii`（字段）
+
+```cpp
+bool IsAscii = false
+```
+
+是否为 ASCII 编码（P1/P2/P3）。
+
+#### `PnmHeaderParser`（类型）
+
+```cpp
+class PnmHeaderParser final {
+```
+
+PNM 头解析器。
+
+- 说明：头部是空白分隔的若干个十进制数，'#' 到行尾是注释，可以出现在任意两个 标记之间。P1/P4 只有宽高两个数（最大值为 1），其余格式还有最大采样值。 头部之后恰好一个空白字节，数据从这里开始。
+#### `PnmHeaderParser::PnmHeaderParser`（方法）
+
+```cpp
+PnmHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `PnmHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, PnmHeader& header)
+```
+
+解析 PNM 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `PnmHeaderParser::PixelCount`（方法）
+
+```cpp
+static SizeType PixelCount(const PnmHeader& header) noexcept
+```
+
+计算像素数量。
+
+- 参数 `header`：头信息。
+- 返回：宽乘高。
+## ASL/Formats/PnpmLockYaml.h
+
+#### `PnpmLockFields`（类型）
+
+```cpp
+struct PnpmLockFields {
+```
+
+pnpm-lock.yaml 摘要。
+
+#### `PnpmLockFields::LockfileVersion`（字段）
+
+```cpp
+String LockfileVersion
+```
+
+lockfileVersion 的值，如 6.0。
+
+#### `PnpmLockFields::HasImporters`（字段）
+
+```cpp
+bool HasImporters = false
+```
+
+是否出现顶层 importers: 键。
+
+#### `PnpmLockFields::HasPackages`（字段）
+
+```cpp
+bool HasPackages = false
+```
+
+是否出现顶层 packages: 键。
+
+#### `PnpmLockFields::TopLevelKeyCount`（字段）
+
+```cpp
+SizeType TopLevelKeyCount
+```
+
+顶层键总数。
+
+#### `PnpmLockYaml`（类型）
+
+```cpp
+class PnpmLockYaml final {
+```
+
+pnpm-lock.yaml 解析器。
+
+- 说明：YAML 的顶格键没有缩进，值为 "键: 值" 或 "键:" 后接缩进块。这里只关心 lockfileVersion 的值以及 importers / packages 两个顶层键是否存在， 因此按顶格行判断，缩进行一律跳过。
+#### `PnpmLockYaml::PnpmLockYaml`（方法）
+
+```cpp
+PnpmLockYaml()
+```
+
+静态类，禁止实例化。
+
+#### `PnpmLockYaml::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, PnpmLockFields& fields)
+```
+
+解析 pnpm-lock.yaml 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出摘要。
+- 返回：版本号存在且出现 importers 或 packages 键时返回 true。
+#### `PnpmLockYaml::IsVersion6`（方法）
+
+```cpp
+static bool IsVersion6(const PnpmLockFields& fields) noexcept
+```
+
+判断是否 pnpm v6 格式。
+
+- 参数 `fields`：字段。
+- 返回：版本号以 6 开头时返回 true。
+## ASL/Formats/PostgresStartup.h
+
+#### `PostgresStartupInfo`（类型）
+
+```cpp
+struct PostgresStartupInfo {
+```
+
+PostgreSQL 启动包字段。
+
+#### `PostgresStartupInfo::MessageLength`（字段）
+
+```cpp
+UInt32 MessageLength
+```
+
+报文总长度，大端 4 字节且含长度自身。
+
+#### `PostgresStartupInfo::ProtocolVersion`（字段）
+
+```cpp
+UInt32 ProtocolVersion
+```
+
+协议版本号，3.0 为 196608。
+
+#### `PostgresStartupInfo::User`（字段）
+
+```cpp
+String User
+```
+
+user 参数。
+
+#### `PostgresStartupInfo::Database`（字段）
+
+```cpp
+String Database
+```
+
+database 参数。
+
+#### `PostgresStartupInfo::ApplicationName`（字段）
+
+```cpp
+String ApplicationName
+```
+
+application_name 参数。
+
+#### `PostgresStartupInfo::ParameterCount`（字段）
+
+```cpp
+SizeType ParameterCount
+```
+
+参数键值对条数。
+
+#### `PostgresStartup`（类型）
+
+```cpp
+class PostgresStartup final {
+```
+
+PostgreSQL 启动包解析器。
+
+#### `PostgresStartup::PostgresStartup`（方法）
+
+```cpp
+PostgresStartup()
+```
+
+静态类，禁止实例化。
+
+#### `PostgresStartup::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, PostgresStartupInfo& info)
+```
+
+解析启动包。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：魔数与协议版本匹配时返回 true。
+#### `PostgresStartup::IsVersion30`（方法）
+
+```cpp
+static bool IsVersion30(UInt32 version) noexcept
+```
+
+判断协议版本是否为 3.0。
+
+- 参数 `version`：协议版本号。
+- 返回：等于 196608 时返回 true。
+## ASL/Formats/PropertiesFile.h
+
+#### `PropertyLine`（类型）
+
+```cpp
+struct PropertyLine {
+```
+
+一条属性。
+
+#### `PropertyLine::Key`（字段）
+
+```cpp
+String Key
+```
+
+键。
+
+#### `PropertyLine::Value`（字段）
+
+```cpp
+String Value
+```
+
+值。
+
+#### `PropertiesFile`（类型）
+
+```cpp
+struct PropertiesFile {
+```
+
+.properties 文件摘要。
+
+#### `PropertiesFile::Entries`（字段）
+
+```cpp
+Collections::List<PropertyLine> Entries
+```
+
+属性列表（按出现顺序）。
+
+#### `PropertiesFileParser`（类型）
+
+```cpp
+class PropertiesFileParser final {
+```
+
+.properties 解析器。
+
+- 说明：键值分隔符可以是 '='、':'，也可以只有空白；'#' 与 '!' 开头是注释。 行尾反斜杠表示续行，续行的前导空白会被去掉。 转义序列（\n、\t、\\ 等）在这里展开，\uXXXX 保留原文以免依赖 UTF-16 解码。
+#### `PropertiesFileParser::PropertiesFileParser`（方法）
+
+```cpp
+PropertiesFileParser()
+```
+
+静态类，禁止实例化。
+
+#### `PropertiesFileParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, PropertiesFile& file)
+```
+
+解析属性文件。
+
+- 参数 `text`：文本。
+- 参数 `file`：输出摘要。
+- 返回：属性条数。
+#### `PropertiesFileParser::ValueOf`（方法）
+
+```cpp
+static String ValueOf(const PropertiesFile& file, StringView key)
+```
+
+按键查找值。
+
+- 参数 `file`：摘要。
+- 参数 `key`：键。
+- 返回：值；缺失返回空串。
 ## ASL/Formats/PropertyList.h
 
 #### `PlistType`（类型）
@@ -21275,6 +44164,80 @@ static Collections::List<Byte> WriteBinary(const PlistValue& value)
 
 - 参数 `value`：根值。
 - 返回：字节序列（以 bplist00 开头）。
+## ASL/Formats/ProtoTextFormat.h
+
+#### `ProtoTextField`（类型）
+
+```cpp
+struct ProtoTextField {
+```
+
+文本格式中的一条字段。
+
+#### `ProtoTextField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名（可含点路径前缀）。
+
+#### `ProtoTextField::Value`（字段）
+
+```cpp
+String Value
+```
+
+字段值（字符串保留引号内原文，去掉引号）。
+
+#### `ProtoTextField::Depth`（字段）
+
+```cpp
+Int32 Depth
+```
+
+嵌套深度（按花括号计）。
+
+#### `ProtoTextFormat`（类型）
+
+```cpp
+class ProtoTextFormat final {
+```
+
+protobuf 文本格式解析器。
+
+#### `ProtoTextFormat::ProtoTextFormat`（方法）
+
+```cpp
+ProtoTextFormat()
+```
+
+静态类，禁止实例化。
+
+#### `ProtoTextFormat::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<ProtoTextField>& fields, String* error = nullptr)
+```
+
+解析文本格式。
+
+- 参数 `text`：输入文本。
+- 参数 `fields`：输出字段列表（先清空）。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `ProtoTextFormat::Find`（方法）
+
+```cpp
+static bool Find(const Collections::List<ProtoTextField>& fields, StringView name, String& value)
+```
+
+按字段名取第一个值。
+
+- 参数 `fields`：字段列表。
+- 参数 `name`：字段名。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
 ## ASL/Formats/ProtobufWire.h
 
 #### `ProtobufWireType`（类型）
@@ -21604,6 +44567,427 @@ bool SkipField(ProtobufWireType type)
 
 - 参数 `type`：wire type。
 - 返回：成功返回 true（group 返回 false）。
+## ASL/Formats/PsdHeader.h
+
+#### `PsdFields`（类型）
+
+```cpp
+struct PsdFields {
+```
+
+PSD 头部字段。
+
+#### `PsdFields::Version`（字段）
+
+```cpp
+UInt16 Version
+```
+
+版本：1 为 PSD，2 为 PSB。
+
+#### `PsdFields::Channels`（字段）
+
+```cpp
+UInt16 Channels
+```
+
+通道数（含 alpha 通道）。
+
+#### `PsdFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（像素）。
+
+#### `PsdFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（像素）。
+
+#### `PsdFields::BitDepth`（字段）
+
+```cpp
+UInt16 BitDepth
+```
+
+每通道位深：1、8、16 或 32。
+
+#### `PsdFields::ColorMode`（字段）
+
+```cpp
+UInt16 ColorMode
+```
+
+颜色模式：1 灰度、3 RGB、4 CMYK。
+
+#### `PsdHeader`（类型）
+
+```cpp
+class PsdHeader final {
+```
+
+PSD 头部解析器。
+
+- 说明：26 字节文件头全部大端：偏移 0 是 "8BPS"，4 是版本（1 或 2），6 起 6 字节 保留，12 是通道数，14 是高，18 是宽，22 是位深，24 是颜色模式。宽或高为 0 的文件头视为损坏。
+#### `PsdHeader::PsdHeader`（方法）
+
+```cpp
+PsdHeader()
+```
+
+静态类，禁止实例化。
+
+#### `PsdHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, PsdFields& fields)
+```
+
+解析 PSD 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：魔数、版本与尺寸都合法时返回 true。
+#### `PsdHeader::HasMagic`（方法）
+
+```cpp
+static bool HasMagic(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 "8BPS" 开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前 4 字节匹配时返回 true。
+#### `PsdHeader::IsRgb`（方法）
+
+```cpp
+static bool IsRgb(const PsdFields& fields) noexcept
+```
+
+判断是否为 RGB 图像。
+
+- 参数 `fields`：字段。
+- 返回：颜色模式为 3 时返回 true。
+## ASL/Formats/PtpTimestamp.h
+
+#### `PtpTimestampInfo`（类型）
+
+```cpp
+struct PtpTimestampInfo {
+```
+
+PTP 时间戳字段。
+
+#### `PtpTimestampInfo::Seconds`（字段）
+
+```cpp
+UInt64 Seconds
+```
+
+自 PTP 纪元起算的整秒数（48 位无符号）。
+
+#### `PtpTimestampInfo::Nanoseconds`（字段）
+
+```cpp
+UInt32 Nanoseconds
+```
+
+秒内偏移的纳秒数，取值范围 0 至 999999999。
+
+#### `PtpTimestamp`（类型）
+
+```cpp
+class PtpTimestamp final {
+```
+
+PTP 时间戳编解码器。
+
+- 说明：IEEE 1588 时间戳固定 10 字节，全部按大端：前 6 字节是 48 位秒计数， 后 4 字节是 32 位纳秒。纳秒字段超过 999999999 属于非法时间戳， 换算成统一纳秒数便于与系统时间或硬件时间戳比较。
+#### `PtpTimestamp::PtpTimestamp`（方法）
+
+```cpp
+PtpTimestamp()
+```
+
+静态类，禁止实例化。
+
+#### `PtpTimestamp::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, PtpTimestampInfo& info) noexcept
+```
+
+解析 10 字节时间戳。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：缓冲不小于 10 字节且纳秒字段合法时返回 true。
+#### `PtpTimestamp::ToNanoseconds`（方法）
+
+```cpp
+static UInt64 ToNanoseconds(const PtpTimestampInfo& info) noexcept
+```
+
+换算成自纪元起的总纳秒数。
+
+- 参数 `info`：时间戳。
+- 返回：总纳秒数。
+#### `PtpTimestamp::FromNanoseconds`（方法）
+
+```cpp
+static PtpTimestampInfo FromNanoseconds(UInt64 totalNanoseconds) noexcept
+```
+
+构造给定总纳秒数对应的时间戳。
+
+- 参数 `totalNanoseconds`：自纪元起的总纳秒数。
+- 返回：拆分后的时间戳；秒数超出 48 位时按 48 位截断。
+#### `PtpTimestamp::Validate`（方法）
+
+```cpp
+static bool Validate(const PtpTimestampInfo& info) noexcept
+```
+
+判断纳秒字段是否在合法范围。
+
+- 参数 `info`：时间戳。
+- 返回：纳秒小于 10 亿时返回 true。
+## ASL/Formats/PurlSpec.h
+
+#### `PurlSpecInfo`（类型）
+
+```cpp
+struct PurlSpecInfo {
+```
+
+purl 字段。
+
+#### `PurlSpecInfo::Type`（字段）
+
+```cpp
+String Type
+```
+
+包类型（小写，如 npm、pypi、maven）。
+
+#### `PurlSpecInfo::Namespace`（字段）
+
+```cpp
+String Namespace
+```
+
+命名空间（可能为空，多段用 / 连接）。
+
+#### `PurlSpecInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+包名（必填）。
+
+#### `PurlSpecInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本（@ 之后）。
+
+#### `PurlSpecInfo::Qualifiers`（字段）
+
+```cpp
+String Qualifiers
+```
+
+限定符原文（? 之后）。
+
+#### `PurlSpecInfo::Subpath`（字段）
+
+```cpp
+String Subpath
+```
+
+子路径（# 之后）。
+
+#### `PurlSpecInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `PurlSpec`（类型）
+
+```cpp
+class PurlSpec final {
+```
+
+purl 解析器。
+
+- 说明：形如 pkg:type/namespace/name@version?qualifiers#subpath。 类型与命名空间按规范转小写，包名保留原大小写；本解析器不做百分号解码。 路径里第一段是类型，最后一段是包名，中间的段拼回命名空间。
+#### `PurlSpec::PurlSpec`（方法）
+
+```cpp
+PurlSpec()
+```
+
+静态类，禁止实例化。
+
+#### `PurlSpec::HasScheme`（方法）
+
+```cpp
+static bool HasScheme(StringView purl) noexcept
+```
+
+判断文本是否带 pkg: 前缀（大小写不敏感）。
+
+- 参数 `purl`：purl 文本。
+- 返回：带前缀返回 true。
+#### `PurlSpec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView purl, PurlSpecInfo& info)
+```
+
+解析 purl。
+
+- 参数 `purl`：purl 文本。
+- 参数 `info`：输出字段。
+- 返回：类型与包名都存在返回 true。
+## ASL/Formats/Qcow2Header.h
+
+#### `Qcow2Header`（类型）
+
+```cpp
+class Qcow2Header final {
+```
+
+QCOW2 镜像头解析工具。
+
+#### `Qcow2Header::Qcow2Header`（方法）
+
+```cpp
+Qcow2Header()
+```
+
+静态类，禁止实例化。
+
+#### `Qcow2Header::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+QCOW2 头信息。
+
+#### `Qcow2Header::Info::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+版本号（2 或 3）。
+
+#### `Qcow2Header::Info::ClusterBits`（字段）
+
+```cpp
+UInt32 ClusterBits
+```
+
+簇位数。
+
+#### `Qcow2Header::Info::VirtualSize`（字段）
+
+```cpp
+UInt64 VirtualSize
+```
+
+虚拟磁盘字节数。
+
+#### `Qcow2Header::Info::L1Size`（字段）
+
+```cpp
+UInt32 L1Size
+```
+
+L1 表项数。
+
+#### `Qcow2Header::Info::L1TableOffset`（字段）
+
+```cpp
+UInt64 L1TableOffset
+```
+
+L1 表偏移。
+
+#### `Qcow2Header::Info::SnapshotCount`（字段）
+
+```cpp
+UInt32 SnapshotCount
+```
+
+快照数量。
+
+#### `Qcow2Header::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `Qcow2Header::HeaderSize`（方法）
+
+```cpp
+static SizeType HeaderSize() noexcept
+```
+
+返回头固定长度。
+
+- 返回：72 字节。
+#### `Qcow2Header::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 QCOW2 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `Qcow2Header::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 QCOW2 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `Qcow2Header::ClusterSize`（方法）
+
+```cpp
+static UInt64 ClusterSize(UInt32 clusterBits) noexcept
+```
+
+由簇位数计算簇字节数。
+
+- 参数 `clusterBits`：簇位数（9-21）。
+- 返回：簇字节数；越界返回 0。
 ## ASL/Formats/Qif.h
 
 #### `QifRecord`（类型）
@@ -22037,6 +45421,348 @@ static bool Encode(StringView text, QrEccLevel ecc, QrCode& out)
 - 参数 `ecc`：纠错等级。
 - 参数 `out`：输出结果。
 - 返回：成功返回 true（超长或空文本返回 false）。
+## ASL/Formats/QuicVarintCodec.h
+
+#### `QuicVarintCodecInfo`（类型）
+
+```cpp
+struct QuicVarintCodecInfo {
+```
+
+QUIC 变长整数解码结果。
+
+#### `QuicVarintCodecInfo::Value`（字段）
+
+```cpp
+UInt64 Value
+```
+
+解码出的数值。
+
+#### `QuicVarintCodecInfo::EncodedSize`（字段）
+
+```cpp
+SizeType EncodedSize
+```
+
+占用的字节数，取 1、2、4 或 8。
+
+#### `QuicVarintCodec`（类型）
+
+```cpp
+class QuicVarintCodec final {
+```
+
+QUIC 变长整数编解码器。
+
+- 说明：首字节高 2 位决定后续字节数：0 表示 1 字节、1 表示 2 字节、 2 表示 4 字节、3 表示 8 字节；首字节低 6 位始终是数值高位。
+#### `QuicVarintCodec::QuicVarintCodec`（方法）
+
+```cpp
+QuicVarintCodec()
+```
+
+静态类，禁止实例化。
+
+#### `QuicVarintCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const Byte* data, SizeType length, QuicVarintCodecInfo& info)
+```
+
+解码变长整数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：缓冲长度足够时返回 true。
+#### `QuicVarintCodec::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 value, Byte* buffer, SizeType capacity)
+```
+
+编码变长整数。
+
+- 参数 `value`：待编码数值。
+- 参数 `buffer`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入的字节数；失败返回 0。
+#### `QuicVarintCodec::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(UInt64 value) noexcept
+```
+
+计算编码所需字节数。
+
+- 参数 `value`：数值。
+- 返回：1、2、4、8；超出 62 位范围返回 0。
+## ASL/Formats/RadianceHdr.h
+
+#### `RadianceHdrFields`（类型）
+
+```cpp
+struct RadianceHdrFields {
+```
+
+Radiance HDR 头字段。
+
+#### `RadianceHdrFields::Signature`（字段）
+
+```cpp
+String Signature
+```
+
+签名行（"#?RADIANCE" 或 "#?RGBE"）。
+
+#### `RadianceHdrFields::Format`（字段）
+
+```cpp
+String Format
+```
+
+FORMAT 行取值（通常为 32-bit_rle_rgbe）。
+
+#### `RadianceHdrFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度。
+
+#### `RadianceHdrFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度。
+
+#### `RadianceHdrFields::TopDown`（字段）
+
+```cpp
+bool TopDown = true
+```
+
+扫描行是否自上而下（分辨率行以 -Y 开头）。
+
+#### `RadianceHdr`（类型）
+
+```cpp
+class RadianceHdr final {
+```
+
+Radiance HDR 头解析器。
+
+- 说明：头部是若干文本行，以空行结束：首行签名 "#?RADIANCE" 或 "#?RGBE"， 中间是 VARIABLE=value 形式的变量，最后一行是分辨率行，形如 "-Y 512 +X 768"（自上而下）或 "+Y 512 -X 768"（自下而上）。 像素数据是 4 字节 RGBE，这里不涉及。
+#### `RadianceHdr::RadianceHdr`（方法）
+
+```cpp
+RadianceHdr()
+```
+
+静态类，禁止实例化。
+
+#### `RadianceHdr::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, RadianceHdrFields& fields)
+```
+
+解析 HDR 文本头。
+
+- 参数 `text`：头部文本。
+- 参数 `fields`：输出字段。
+- 返回：签名与分辨率行都就绪返回 true。
+#### `RadianceHdr::IsRgbe`（方法）
+
+```cpp
+static bool IsRgbe(const RadianceHdrFields& fields) noexcept
+```
+
+判断 FORMAT 是否 RGBE。
+
+- 参数 `fields`：头字段。
+- 返回：格式为 32-bit_rle_rgbe 返回 true。
+#### `RadianceHdr::IsValid`（方法）
+
+```cpp
+static bool IsValid(const RadianceHdrFields& fields) noexcept
+```
+
+判断宽高是否都已赋值。
+
+- 参数 `fields`：头字段。
+- 返回：宽高都非零返回 true。
+## ASL/Formats/RadiusAttributeValue.h
+
+#### `RadiusAttributeValueInfo`（类型）
+
+```cpp
+struct RadiusAttributeValueInfo {
+```
+
+单条 RADIUS 属性。
+
+#### `RadiusAttributeValueInfo::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+属性类型（1 字节）。
+
+#### `RadiusAttributeValueInfo::Length`（字段）
+
+```cpp
+UInt8 Length
+```
+
+属性总长度，含类型与长度两个字节。
+
+#### `RadiusAttributeValueInfo::Value`（字段）
+
+```cpp
+String Value
+```
+
+属性值字节对应的文本。
+
+#### `RadiusAttributeValueInfo::VendorId`（字段）
+
+```cpp
+UInt32 VendorId
+```
+
+供应商编号，仅供应商私有属性有效。
+
+#### `RadiusAttributeValueInfo::IsVendor`（字段）
+
+```cpp
+bool IsVendor = false
+```
+
+是否为供应商私有属性（Type 26）。
+
+#### `RadiusAttributeValueInfo::SubAttributeCount`（字段）
+
+```cpp
+SizeType SubAttributeCount
+```
+
+供应商子属性条数。
+
+#### `RadiusAttributeValue`（类型）
+
+```cpp
+class RadiusAttributeValue final {
+```
+
+RADIUS 属性解析器。
+
+#### `RadiusAttributeValue::RadiusAttributeValue`（方法）
+
+```cpp
+RadiusAttributeValue()
+```
+
+静态类，禁止实例化。
+
+#### `RadiusAttributeValue::Parse`（方法）
+
+```cpp
+static SizeType Parse(const Byte* data, SizeType length, Collections::List<RadiusAttributeValueInfo>& attributes)
+```
+
+逐条解析属性序列。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `attributes`：输出属性列表。
+- 返回：解析出的属性条数。
+#### `RadiusAttributeValue::CountSubAttributes`（方法）
+
+```cpp
+static SizeType CountSubAttributes(const Byte* data, SizeType length)
+```
+
+统计供应商子属性条数。
+
+- 参数 `data`：子属性字节。
+- 参数 `length`：字节数。
+- 返回：子属性条数。
+## ASL/Formats/RarHeader.h
+
+#### `RarSignature`（类型）
+
+```cpp
+struct RarSignature {
+```
+
+RAR 签名信息。
+
+#### `RarSignature::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+版本号（4 或 5）。
+
+#### `RarSignature::SignatureSize`（字段）
+
+```cpp
+SizeType SignatureSize
+```
+
+签名长度。
+
+#### `RarSignature::StartCrcValid`（字段）
+
+```cpp
+bool StartCrcValid = false
+```
+
+RAR5 起始头 CRC 是否校验通过。
+
+#### `RarSignature::EncryptedHeaders`（字段）
+
+```cpp
+bool EncryptedHeaders = false
+```
+
+RAR4 是否带加密标记（主头 flags 位 0x0080）。
+
+#### `RarHeader`（类型）
+
+```cpp
+class RarHeader final {
+```
+
+RAR 签名解析器。
+
+#### `RarHeader::RarHeader`（方法）
+
+```cpp
+RarHeader()
+```
+
+静态类，禁止实例化。
+
+#### `RarHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, RarSignature& signature) noexcept
+```
+
+解析 RAR 签名。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `signature`：输出信息。
+- 返回：识别成功返回 true。
 ## ASL/Formats/RegFile.h
 
 #### `RegValueType`（类型）
@@ -22271,6 +45997,91 @@ static String Write(const ResolvDocument& document)
 
 - 参数 `document`：配置文档。
 - 返回：配置文本；条目非法时返回空串。
+## ASL/Formats/Rfc3339Time.h
+
+#### `Rfc3339Time`（类型）
+
+```cpp
+struct Rfc3339Time {
+```
+
+RFC 3339 时间。
+
+#### `Rfc3339Time::Year`（字段）
+
+```cpp
+Int32 Year
+```
+
+年。
+
+#### `Rfc3339Time::Month`（字段）
+
+```cpp
+Int32 Month
+```
+
+月（1-12）。
+
+#### `Rfc3339Time::Day`（字段）
+
+```cpp
+Int32 Day
+```
+
+日（1-31）。
+
+#### `Rfc3339Time::Hour`（字段）
+
+```cpp
+Int32 Hour
+```
+
+时（0-23）。
+
+#### `Rfc3339Time::Minute`（字段）
+
+```cpp
+Int32 Minute
+```
+
+分（0-59）。
+
+#### `Rfc3339Time::Second`（字段）
+
+```cpp
+Int32 Second
+```
+
+秒（0-60）。
+
+#### `Rfc3339Time::OffsetMinutes`（字段）
+
+```cpp
+Int32 OffsetMinutes
+```
+
+时区偏移分钟数（东正西负）。
+
+#### `Rfc3339Time::Utc`（字段）
+
+```cpp
+bool Utc = false
+```
+
+是否为 UTC（Z 结尾）。
+
+#### `Rfc3339Time::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Rfc3339Time& value)
+```
+
+解析 RFC 3339 时间戳。
+
+- 参数 `text`：文本。
+- 参数 `value`：输出时间。
+- 返回：成功返回 true。
 ## ASL/Formats/RiffChunk.h
 
 #### `RiffNode`（类型）
@@ -22377,6 +46188,97 @@ static String Write(const RiffDocument& document)
 
 写出 RIFF/RIFX 字节序列；非法文档返回空串。
 
+## ASL/Formats/RisCitation.h
+
+#### `RisEntry`（类型）
+
+```cpp
+struct RisEntry {
+```
+
+一条 RIS 标签。
+
+#### `RisEntry::Tag`（字段）
+
+```cpp
+String Tag
+```
+
+两字符标签（TY、AU、TI、PY、ER ...）。
+
+#### `RisEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+标签值（去掉前导空格与尾随空白）。
+
+#### `RisCitationDocument`（类型）
+
+```cpp
+struct RisCitationDocument {
+```
+
+RIS 文献摘要。
+
+#### `RisCitationDocument::Entries`（字段）
+
+```cpp
+Collections::List<RisEntry> Entries
+```
+
+按出现顺序保存的标签列表。
+
+#### `RisCitation`（类型）
+
+```cpp
+class RisCitation final {
+```
+
+RIS 参考文献解析器。
+
+- 说明：RIS 每行形如 "TY - JOUR"：前两字符是标签，第 5 字符固定为连字符， 其后的内容为值。一条记录以 TY 开始、ER 结束，AU、KW 等标签可重复。 本类只把每行拆成标签与值，不合并记录、不解码转义。
+#### `RisCitation::RisCitation`（方法）
+
+```cpp
+RisCitation()
+```
+
+静态类，禁止实例化。
+
+#### `RisCitation::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, RisCitationDocument& document)
+```
+
+解析 RIS 文本。
+
+- 参数 `text`：文件全文。
+- 参数 `document`：输出摘要。
+- 返回：识别到的标签行数。
+#### `RisCitation::ValueOf`（方法）
+
+```cpp
+static String ValueOf(const RisCitationDocument& document, StringView tag)
+```
+
+取指定标签的第一个值。
+
+- 参数 `document`：摘要。
+- 参数 `tag`：标签名。
+- 返回：标签值；不存在返回空串。
+#### `RisCitation::HasReference`（方法）
+
+```cpp
+static bool HasReference(const RisCitationDocument& document) noexcept
+```
+
+判断是否含记录类型行。
+
+- 参数 `document`：摘要。
+- 返回：存在 TY 标签返回 true。
 ## ASL/Formats/RobotsTxt.h
 
 #### `RobotsRule`（类型）
@@ -22512,6 +46414,255 @@ static bool MatchPattern(StringView pattern, StringView path)
 - 参数 `pattern`：规则模式。
 - 参数 `path`：请求路径。
 - 返回：匹配返回 true。
+## ASL/Formats/RpmHeader.h
+
+#### `RpmHeaderInfo`（类型）
+
+```cpp
+struct RpmHeaderInfo {
+```
+
+RPM 包头部信息。
+
+#### `RpmHeaderInfo::HasLead`（字段）
+
+```cpp
+bool HasLead = false
+```
+
+lead 魔数是否正确。
+
+#### `RpmHeaderInfo::MajorVersion`（字段）
+
+```cpp
+UInt8 MajorVersion
+```
+
+主版本（lead 第 4 字节）。
+
+#### `RpmHeaderInfo::MinorVersion`（字段）
+
+```cpp
+UInt8 MinorVersion
+```
+
+次版本（lead 第 5 字节）。
+
+#### `RpmHeaderInfo::PackageType`（字段）
+
+```cpp
+UInt16 PackageType
+```
+
+包类型（0 二进制、1 源码）。
+
+#### `RpmHeaderInfo::SignatureIndexCount`（字段）
+
+```cpp
+UInt32 SignatureIndexCount
+```
+
+签名头索引条目数。
+
+#### `RpmHeaderInfo::SignatureDataLength`（字段）
+
+```cpp
+UInt32 SignatureDataLength
+```
+
+签名头数据区长度。
+
+#### `RpmHeaderInfo::HeaderIndexCount`（字段）
+
+```cpp
+UInt32 HeaderIndexCount
+```
+
+主头索引条目数。
+
+#### `RpmHeaderInfo::HeaderDataLength`（字段）
+
+```cpp
+UInt32 HeaderDataLength
+```
+
+主头数据区长度。
+
+#### `RpmHeaderInfo::PayloadOffset`（字段）
+
+```cpp
+SizeType PayloadOffset
+```
+
+主头之后的负载偏移。
+
+#### `RpmHeader`（类型）
+
+```cpp
+class RpmHeader final {
+```
+
+RPM 头部解析器。
+
+#### `RpmHeader::RpmHeader`（方法）
+
+```cpp
+RpmHeader()
+```
+
+静态类，禁止实例化。
+
+#### `RpmHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, RpmHeaderInfo& info) noexcept
+```
+
+解析 RPM 头部结构（不解析具体标签）。
+
+- 参数 `data`：文件头部数据。
+- 参数 `count`：可用字节数。
+- 参数 `info`：输出信息。
+- 返回：结构完整返回 true。
+#### `RpmHeader::LeadNameLength`（方法）
+
+```cpp
+static SizeType LeadNameLength(const Byte* data, SizeType count) noexcept
+```
+
+lead 的 66 字节名称。
+
+- 参数 `data`：lead 数据。
+- 参数 `count`：字节数。
+- 返回：名称长度（遇到 NUL 截止）。
+## ASL/Formats/RpmLeadHeader.h
+
+#### `RpmLeadHeader`（类型）
+
+```cpp
+class RpmLeadHeader final {
+```
+
+RPM lead 头解析工具。
+
+#### `RpmLeadHeader::RpmLeadHeader`（方法）
+
+```cpp
+RpmLeadHeader()
+```
+
+静态类，禁止实例化。
+
+#### `RpmLeadHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+RPM lead 信息。
+
+#### `RpmLeadHeader::Info::Major`（字段）
+
+```cpp
+UInt8 Major
+```
+
+主版本号。
+
+#### `RpmLeadHeader::Info::Minor`（字段）
+
+```cpp
+UInt8 Minor
+```
+
+次版本号。
+
+#### `RpmLeadHeader::Info::PackageType`（字段）
+
+```cpp
+UInt16 PackageType
+```
+
+包类型码。
+
+#### `RpmLeadHeader::Info::Architecture`（字段）
+
+```cpp
+UInt16 Architecture
+```
+
+架构编号。
+
+#### `RpmLeadHeader::Info::IsSource`（字段）
+
+```cpp
+bool IsSource = false
+```
+
+是否为源码包。
+
+#### `RpmLeadHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `RpmLeadHeader::HeaderSize`（方法）
+
+```cpp
+static SizeType HeaderSize() noexcept
+```
+
+返回 lead 固定长度。
+
+- 返回：96 字节。
+#### `RpmLeadHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 RPM lead。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `RpmLeadHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 RPM lead。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `RpmLeadHeader::ExtractName`（方法）
+
+```cpp
+static SizeType ExtractName(const UInt8* data, SizeType length, String& name)
+```
+
+提取偏移 10 处的 NUL 结尾包名（最多 66 字节）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `name`：输出字符串（先清空）。
+- 返回：名称长度；数据非法返回 0。
+#### `RpmLeadHeader::PackageTypeName`（方法）
+
+```cpp
+static StringView PackageTypeName(UInt16 packageType) noexcept
+```
+
+返回包类型名称。
+
+- 参数 `packageType`：类型码。
+- 返回：名称视图。
 ## ASL/Formats/Rrule.h
 
 #### `RruleFrequency`（类型）
@@ -22674,6 +46825,607 @@ static bool Matches(const Rrule& rule, Int32 year, Int32 month, Int32 day, Int32
 
 判断给定公历日期与星期（1=周一..7=周日）是否命中规则。
 
+## ASL/Formats/Rss20Feed.h
+
+#### `RssItem`（类型）
+
+```cpp
+struct RssItem {
+```
+
+RSS 条目。
+
+#### `RssItem::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `RssItem::Link`（字段）
+
+```cpp
+String Link
+```
+
+链接。
+
+#### `RssItem::Guid`（字段）
+
+```cpp
+String Guid
+```
+
+GUID（去重键）。
+
+#### `RssItem::PubDate`（字段）
+
+```cpp
+String PubDate
+```
+
+发布时间（RFC 822 文本）。
+
+#### `RssItem::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述。
+
+#### `Rss20Document`（类型）
+
+```cpp
+struct Rss20Document {
+```
+
+RSS 2.0 频道文档。
+
+#### `Rss20Document::Title`（字段）
+
+```cpp
+String Title
+```
+
+频道标题。
+
+#### `Rss20Document::Link`（字段）
+
+```cpp
+String Link
+```
+
+频道链接。
+
+#### `Rss20Document::Description`（字段）
+
+```cpp
+String Description
+```
+
+频道描述。
+
+#### `Rss20Document::Language`（字段）
+
+```cpp
+String Language
+```
+
+语言。
+
+#### `Rss20Document::Items`（字段）
+
+```cpp
+Collections::List<RssItem> Items
+```
+
+条目列表。
+
+#### `Rss20Feed`（类型）
+
+```cpp
+class Rss20Feed final {
+```
+
+RSS 2.0 解析器。
+
+#### `Rss20Feed::Rss20Feed`（方法）
+
+```cpp
+Rss20Feed()
+```
+
+静态类，禁止实例化。
+
+#### `Rss20Feed::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Rss20Document& document, String* error = nullptr)
+```
+
+解析 RSS 文档。
+
+- 参数 `text`：XML 文本。
+- 参数 `document`：输出文档。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `Rss20Feed::ItemCount`（方法）
+
+```cpp
+static SizeType ItemCount(const Rss20Document& document) noexcept
+```
+
+统计条目数。
+
+- 参数 `document`：文档。
+- 返回：条目数。
+## ASL/Formats/RssAtomFeed.h
+
+#### `FeedItem`（类型）
+
+```cpp
+struct FeedItem {
+```
+
+订阅源条目。
+
+#### `FeedItem::Title`（字段）
+
+```cpp
+String Title
+```
+
+标题。
+
+#### `FeedItem::Link`（字段）
+
+```cpp
+String Link
+```
+
+链接。
+
+#### `FeedItem::Identifier`（字段）
+
+```cpp
+String Identifier
+```
+
+唯一标识（RSS 的 guid / Atom 的 id）。
+
+#### `FeedItem::Published`（字段）
+
+```cpp
+String Published
+```
+
+发布时间文本。
+
+#### `FeedDocument`（类型）
+
+```cpp
+struct FeedDocument {
+```
+
+订阅源摘要。
+
+#### `FeedDocument::IsAtom`（字段）
+
+```cpp
+bool IsAtom = false
+```
+
+是否为 Atom 格式。
+
+#### `FeedDocument::Title`（字段）
+
+```cpp
+String Title
+```
+
+频道标题。
+
+#### `FeedDocument::Link`（字段）
+
+```cpp
+String Link
+```
+
+频道主页。
+
+#### `FeedDocument::Items`（字段）
+
+```cpp
+Collections::List<FeedItem> Items
+```
+
+条目列表。
+
+#### `RssAtomFeed`（类型）
+
+```cpp
+class RssAtomFeed final {
+```
+
+RSS / Atom 订阅源解析器。
+
+- 说明：两种格式的条目分别是 <item> 与 <entry>，字段名也不同 （pubDate / guid 对 updated / id），因此用一次不区分大小写的标签定位， 再按字段名分别取值。Atom 的 link 是带 href 属性的空标签，需要单独处理。
+#### `RssAtomFeed::RssAtomFeed`（方法）
+
+```cpp
+RssAtomFeed()
+```
+
+静态类，禁止实例化。
+
+#### `RssAtomFeed::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, FeedDocument& document)
+```
+
+解析订阅源文本。
+
+- 参数 `text`：XML 文本。
+- 参数 `document`：输出摘要。
+- 返回：条目条数。
+## ASL/Formats/RtfHeader.h
+
+#### `RtfFields`（类型）
+
+```cpp
+struct RtfFields {
+```
+
+RTF 头部字段。
+
+#### `RtfFields::Version`（字段）
+
+```cpp
+Int32 Version
+```
+
+RTF 版本号，即 {\rtf1 里的 1。
+
+#### `RtfFields::HasAnsi`（字段）
+
+```cpp
+bool HasAnsi = false
+```
+
+是否声明 \ansi 字符集。
+
+#### `RtfFields::HasDefaultFont`（字段）
+
+```cpp
+bool HasDefaultFont = false
+```
+
+是否声明默认字体 \deff0。
+
+#### `RtfFields::HasFontTable`（字段）
+
+```cpp
+bool HasFontTable = false
+```
+
+是否含字体表 \fonttbl。
+
+#### `RtfHeader`（类型）
+
+```cpp
+class RtfHeader final {
+```
+
+RTF 头部解析器。
+
+- 说明：RTF 文件以 "{\rtf" 紧跟版本号开头，随后是字符集（\ansi / \mac / \pc）、 默认字体号（\deff0）与字体表（\fonttbl）。版本号只能是紧随其后的十进制 数字，缺失即视为非法文件。
+#### `RtfHeader::RtfHeader`（方法）
+
+```cpp
+RtfHeader()
+```
+
+静态类，禁止实例化。
+
+#### `RtfHeader::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, RtfFields& fields)
+```
+
+解析 RTF 头部。
+
+- 参数 `text`：文件开头的文本。
+- 参数 `fields`：输出字段。
+- 返回：以 {\rtf 加版本号开头时返回 true。
+#### `RtfHeader::IsVersion1`（方法）
+
+```cpp
+static bool IsVersion1(const RtfFields& fields) noexcept
+```
+
+判断是否为 RTF 1.x。
+
+- 参数 `fields`：字段。
+- 返回：版本号等于 1 时返回 true。
+## ASL/Formats/S3mModule.h
+
+#### `S3mModule`（类型）
+
+```cpp
+struct S3mModule {
+```
+
+S3M 模块头摘要。
+
+#### `S3mModule::Title`（字段）
+
+```cpp
+String Title
+```
+
+歌曲标题（28 字节，以 NUL 结尾）。
+
+#### `S3mModule::OrderCount`（字段）
+
+```cpp
+UInt16 OrderCount
+```
+
+订单表条目数。
+
+#### `S3mModule::InstrumentCount`（字段）
+
+```cpp
+UInt16 InstrumentCount
+```
+
+乐器个数。
+
+#### `S3mModule::PatternCount`（字段）
+
+```cpp
+UInt16 PatternCount
+```
+
+模式个数。
+
+#### `S3mModule::InitialSpeed`（字段）
+
+```cpp
+UInt8 InitialSpeed
+```
+
+初始速度。
+
+#### `S3mModule::InitialTempo`（字段）
+
+```cpp
+UInt8 InitialTempo
+```
+
+初始速度（BPM）。
+
+#### `S3mModule::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否存在 SCRM 魔数。
+
+#### `S3mModuleParser`（类型）
+
+```cpp
+class S3mModuleParser final {
+```
+
+S3M 模块头解析器。
+
+- 说明：96 字节的头部里字段位置固定：28 字节标题、0x20 处的三个 16 位计数、 0x2C 处的 "SCRM" 魔数、0x31/0x32 的速度与节拍。魔数不在文件开头， 因此必须按固定偏移检查，不能靠前缀识别。
+#### `S3mModuleParser::S3mModuleParser`（方法）
+
+```cpp
+S3mModuleParser()
+```
+
+静态类，禁止实例化。
+
+#### `S3mModuleParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, S3mModule& module)
+```
+
+解析模块头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `module`：输出头信息。
+- 返回：命中 SCRM 返回 true。
+#### `S3mModuleParser::HasExplicitTempo`（方法）
+
+```cpp
+static bool HasExplicitTempo(const S3mModule& module) noexcept
+```
+
+判断速度是否被显式设定（0 表示播放时再定）。
+
+- 参数 `module`：头信息。
+- 返回：速度非零返回 true。
+## ASL/Formats/SamHeader.h
+
+#### `SamHeaderInfo`（类型）
+
+```cpp
+struct SamHeaderInfo {
+```
+
+SAM 头部字段。
+
+#### `SamHeaderInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+@HD 行里的 VN 值，即格式版本。
+
+#### `SamHeaderInfo::ReferenceCount`（字段）
+
+```cpp
+SizeType ReferenceCount
+```
+
+@SQ 行数，即参考序列数。
+
+#### `SamHeaderInfo::ReadGroupCount`（字段）
+
+```cpp
+SizeType ReadGroupCount
+```
+
+@RG 行数。
+
+#### `SamHeader`（类型）
+
+```cpp
+class SamHeader final {
+```
+
+SAM 头部解析器。
+
+- 说明：头部行以 @ 开头，字段用制表符分隔。解析只关心 @HD 的 VN 值、 @SQ 与 @RG 的行数，其余头部行仅计入行数。
+#### `SamHeader::SamHeader`（方法）
+
+```cpp
+SamHeader()
+```
+
+静态类，禁止实例化。
+
+#### `SamHeader::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, SamHeaderInfo& info)
+```
+
+解析头部文本。
+
+- 参数 `text`：SAM 文本。
+- 参数 `info`：输出字段。
+- 返回：头部行数。
+#### `SamHeader::TagValue`（方法）
+
+```cpp
+static StringView TagValue(StringView line, StringView tag)
+```
+
+取制表符分隔字段中某个标签的值。
+
+- 参数 `line`：单行文本。
+- 参数 `tag`：含冒号的标签，如 VN:。
+- 返回：标签值；未找到返回空视图。
+## ASL/Formats/SanMoveParse.h
+
+#### `SanFields`（类型）
+
+```cpp
+struct SanFields {
+```
+
+SAN 着法的解析结果。
+
+#### `SanFields::Piece`（字段）
+
+```cpp
+char Piece = 'P'
+```
+
+棋子字母：K/Q/R/B/N；兵为 'P'。
+
+#### `SanFields::Capture`（字段）
+
+```cpp
+bool Capture = false
+```
+
+是否为吃子着法（含 'x'）。
+
+#### `SanFields::Check`（字段）
+
+```cpp
+bool Check = false
+```
+
+是否将军或绝杀（含 '+' 或 '#'）。
+
+#### `SanFields::Castle`（字段）
+
+```cpp
+bool Castle = false
+```
+
+是否易位（O-O / O-O-O / 0-0 / 0-0-0）。
+
+#### `SanFields::Target`（字段）
+
+```cpp
+String Target
+```
+
+目标格，如 f3；易位或无法定位时为空。
+
+#### `SanMoveParse`（类型）
+
+```cpp
+class SanMoveParse final {
+```
+
+SAN 着法解析器：首字母是棋子，'x' 吃子，末两位字母数字是目标格。
+
+#### `SanMoveParse::SanMoveParse`（方法）
+
+```cpp
+SanMoveParse()
+```
+
+静态类，禁止实例化。
+
+#### `SanMoveParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SanFields& fields)
+```
+
+解析一条 SAN 着法。
+
+- 参数 `text`：着法文本。
+- 参数 `fields`：输出字段。
+- 返回：文本含非法字符或为空时返回 false。
+#### `SanMoveParse::IsWellFormed`（方法）
+
+```cpp
+static bool IsWellFormed(StringView move) noexcept
+```
+
+判断着法文本是否只含 SAN 合法字符。
+
+- 参数 `move`：着法文本。
+- 返回：非空且全部字符合法时返回 true。
+#### `SanMoveParse::LastSquare`（方法）
+
+```cpp
+static String LastSquare(StringView move)
+```
+
+取着法末尾的目标格。
+
+- 参数 `move`：着法文本。
+- 返回：形如 f3 的两字符格名；无法定位时为空串。
 ## ASL/Formats/Sarif.h
 
 #### `SarifLocation`（类型）
@@ -22906,6 +47658,67 @@ static bool IsValidLevel(StringView level) noexcept
 
 - 参数 `level`：级别。
 - 返回：合法返回 true。
+## ASL/Formats/SbvSubtitles.h
+
+#### `SbvCue`（类型）
+
+```cpp
+struct SbvCue {
+```
+
+SBV 字幕块。
+
+#### `SbvCue::Start`（字段）
+
+```cpp
+String Start
+```
+
+起始时间文本（0:00:01.000）。
+
+#### `SbvCue::End`（字段）
+
+```cpp
+String End
+```
+
+结束时间文本。
+
+#### `SbvCue::Text`（字段）
+
+```cpp
+String Text
+```
+
+字幕文本（多行以 \n 连接）。
+
+#### `SbvSubtitles`（类型）
+
+```cpp
+class SbvSubtitles final {
+```
+
+SBV 解析器。
+
+#### `SbvSubtitles::SbvSubtitles`（方法）
+
+```cpp
+SbvSubtitles()
+```
+
+静态类，禁止实例化。
+
+#### `SbvSubtitles::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<SbvCue>& cues)
+```
+
+解析 SBV 文本。
+
+- 参数 `text`：文件文本。
+- 参数 `cues`：输出字幕（先清空）。
+- 返回：字幕条数。
 ## ASL/Formats/Sdp.h
 
 #### `SdpMedia`（类型）
@@ -23034,6 +47847,153 @@ static bool Format(const SdpDocument& document, std::string& output)
 - 参数 `document`：文档内容。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：行与媒体字段合法时返回 true。
+## ASL/Formats/SecurityTxt.h
+
+#### `SecurityTxtField`（类型）
+
+```cpp
+struct SecurityTxtField {
+```
+
+security.txt 字段。
+
+#### `SecurityTxtField::Name`（字段）
+
+```cpp
+String Name
+```
+
+字段名（小写）。
+
+#### `SecurityTxtField::Value`（字段）
+
+```cpp
+String Value
+```
+
+字段值。
+
+#### `SecurityTxt`（类型）
+
+```cpp
+class SecurityTxt final {
+```
+
+security.txt 解析器。
+
+#### `SecurityTxt::SecurityTxt`（方法）
+
+```cpp
+SecurityTxt()
+```
+
+静态类，禁止实例化。
+
+#### `SecurityTxt::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<SecurityTxtField>& fields)
+```
+
+解析字段列表（支持 '#' 注释与 ':' 分隔）。
+
+- 参数 `text`：文件文本。
+- 参数 `fields`：输出字段（先清空）。
+- 返回：字段个数。
+#### `SecurityTxt::Find`（方法）
+
+```cpp
+static bool Find(const Collections::List<SecurityTxtField>& fields, StringView name, String& value)
+```
+
+取指定字段（小写名）的第一个值。
+
+- 参数 `fields`：字段列表。
+- 参数 `name`：字段名（小写）。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
+## ASL/Formats/SedolCode.h
+
+#### `SedolCodeInfo`（类型）
+
+```cpp
+struct SedolCodeInfo {
+```
+
+SEDOL 代码拆解结果。
+
+#### `SedolCodeInfo::Code`（字段）
+
+```cpp
+String Code
+```
+
+完整 7 位代码。
+
+#### `SedolCodeInfo::Body`（字段）
+
+```cpp
+String Body
+```
+
+代码本体（前 6 位）。
+
+#### `SedolCodeInfo::CheckDigit`（字段）
+
+```cpp
+char CheckDigit = '0'
+```
+
+校验位字符。
+
+#### `SedolCode`（类型）
+
+```cpp
+class SedolCode final {
+```
+
+SEDOL 代码解析器。
+
+- 说明：SEDOL 固定 7 位，全部为大写字母或数字，且不含元音字母。 前 6 位按 1、3、1、7、3、9 加权，第 7 位校验位权重为 1， 全部乘积之和能被 10 整除即为合法，例如 0263494。
+#### `SedolCode::SedolCode`（方法）
+
+```cpp
+SedolCode()
+```
+
+静态类，禁止实例化。
+
+#### `SedolCode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView code, SedolCodeInfo& info)
+```
+
+解析 SEDOL 代码。
+
+- 参数 `code`：待解析文本。
+- 参数 `info`：输出拆解结果。
+- 返回：代码通过校验时返回 true。
+#### `SedolCode::Validate`（方法）
+
+```cpp
+static bool Validate(StringView code) noexcept
+```
+
+校验代码长度、字符集与加权校验位。
+
+- 参数 `code`：待校验文本。
+- 返回：完全合法返回 true。
+#### `SedolCode::CheckDigit`（方法）
+
+```cpp
+static char CheckDigit(StringView body) noexcept
+```
+
+计算 6 位本体对应的校验位。
+
+- 参数 `body`：前 6 位文本。
+- 返回：校验位字符；本体非法时返回 '0'。
 ## ASL/Formats/Semver.h
 
 #### `SemanticVersion`（类型）
@@ -23392,6 +48352,230 @@ static Int32 Compare(const SemverVersion& left, const SemverVersion& right)
 
 比较两个 SemVer 版本号，返回 -1/0/1（忽略构建元数据）。
 
+## ASL/Formats/SetCookieHeader.h
+
+#### `SetCookieHeaderInfo`（类型）
+
+```cpp
+struct SetCookieHeaderInfo {
+```
+
+Set-Cookie 头字段。
+
+#### `SetCookieHeaderInfo::Name`（字段）
+
+```cpp
+String Name
+```
+
+cookie 名。
+
+#### `SetCookieHeaderInfo::Value`（字段）
+
+```cpp
+String Value
+```
+
+cookie 值。
+
+#### `SetCookieHeaderInfo::Expires`（字段）
+
+```cpp
+String Expires
+```
+
+Expires 属性的原样文本。
+
+#### `SetCookieHeaderInfo::MaxAge`（字段）
+
+```cpp
+Int64 MaxAge
+```
+
+Max-Age 属性值（秒）。
+
+#### `SetCookieHeaderInfo::HasMaxAge`（字段）
+
+```cpp
+bool HasMaxAge = false
+```
+
+是否出现 Max-Age 属性（MaxAge 为 0 时据此区分）。
+
+#### `SetCookieHeaderInfo::Domain`（字段）
+
+```cpp
+String Domain
+```
+
+Domain 属性。
+
+#### `SetCookieHeaderInfo::Path`（字段）
+
+```cpp
+String Path
+```
+
+Path 属性。
+
+#### `SetCookieHeaderInfo::HttpOnly`（字段）
+
+```cpp
+bool HttpOnly = false
+```
+
+HttpOnly 标志。
+
+#### `SetCookieHeaderInfo::Secure`（字段）
+
+```cpp
+bool Secure = false
+```
+
+Secure 标志。
+
+#### `SetCookieHeader`（类型）
+
+```cpp
+class SetCookieHeader final {
+```
+
+Set-Cookie 头解析器。
+
+- 说明：第一段是 name=value，其后是分号分隔的属性。属性名大小写不敏感， 值两侧空白会被裁掉；属性值里不再按逗号拆分（Expires 含逗号）。
+#### `SetCookieHeader::SetCookieHeader`（方法）
+
+```cpp
+SetCookieHeader()
+```
+
+静态类，禁止实例化。
+
+#### `SetCookieHeader::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, SetCookieHeaderInfo& info)
+```
+
+解析 Set-Cookie 头。
+
+- 参数 `header`：头值（不含 "Set-Cookie:" 前缀）。
+- 参数 `info`：输出字段。
+- 返回：存在合法的 name=value 段返回 true。
+#### `SetCookieHeader::IsSessionCookie`（方法）
+
+```cpp
+static bool IsSessionCookie(const SetCookieHeaderInfo& info) noexcept
+```
+
+判断是否是会话 cookie。
+
+- 参数 `info`：字段。
+- 返回：既无 Max-Age 也无 Expires 返回 true。
+## ASL/Formats/SevenZipHeader.h
+
+#### `SevenZipHeader`（类型）
+
+```cpp
+struct SevenZipHeader {
+```
+
+7z 起始头信息。
+
+#### `SevenZipHeader::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+签名是否匹配。
+
+#### `SevenZipHeader::MajorVersion`（字段）
+
+```cpp
+UInt8 MajorVersion
+```
+
+格式主版本。
+
+#### `SevenZipHeader::MinorVersion`（字段）
+
+```cpp
+UInt8 MinorVersion
+```
+
+格式次版本。
+
+#### `SevenZipHeader::StartHeaderCrcValid`（字段）
+
+```cpp
+bool StartHeaderCrcValid = false
+```
+
+起始头 CRC 是否校验通过。
+
+#### `SevenZipHeader::NextHeaderOffset`（字段）
+
+```cpp
+UInt64 NextHeaderOffset
+```
+
+下一头相对起始头的偏移。
+
+#### `SevenZipHeader::NextHeaderSize`（字段）
+
+```cpp
+UInt64 NextHeaderSize
+```
+
+下一头长度。
+
+#### `SevenZipHeader::NextHeaderCrc`（字段）
+
+```cpp
+UInt32 NextHeaderCrc
+```
+
+下一头 CRC。
+
+#### `SevenZipHeaderCodec`（类型）
+
+```cpp
+class SevenZipHeaderCodec final {
+```
+
+7z 头解析器。
+
+#### `SevenZipHeaderCodec::SevenZipHeaderCodec`（方法）
+
+```cpp
+SevenZipHeaderCodec()
+```
+
+静态类，禁止实例化。
+
+#### `SevenZipHeaderCodec::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SevenZipHeader& header) noexcept
+```
+
+解析 32 字节签名头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `header`：输出信息。
+- 返回：签名匹配返回 true。
+#### `SevenZipHeaderCodec::NextHeaderPosition`（方法）
+
+```cpp
+static UInt64 NextHeaderPosition(const SevenZipHeader& header) noexcept
+```
+
+下一头在文件中的绝对偏移。
+
+- 参数 `header`：头信息。
+- 返回：偏移（相对文件起始）。
 ## ASL/Formats/Sexpr.h
 
 #### `SexprNode`（类型）
@@ -23962,6 +49146,124 @@ static String Write(const SgfCollection& collection)
 
 - 参数 `collection`：SGF 集合。
 - 返回：SGF 文本；结构非法时返回空串。
+## ASL/Formats/SgiImage.h
+
+#### `SgiImageInfo`（类型）
+
+```cpp
+struct SgiImageInfo {
+```
+
+SGI RGB 文件头字段。
+
+#### `SgiImageInfo::Storage`（字段）
+
+```cpp
+UInt8 Storage
+```
+
+存储格式：0 未压缩，1 RLE。
+
+#### `SgiImageInfo::BytesPerChannel`（字段）
+
+```cpp
+UInt8 BytesPerChannel = 1
+```
+
+每通道字节数（1 或 2）。
+
+#### `SgiImageInfo::Dimension`（字段）
+
+```cpp
+UInt16 Dimension
+```
+
+维度（2 或 3）。
+
+#### `SgiImageInfo::Width`（字段）
+
+```cpp
+UInt16 Width
+```
+
+图像宽度。
+
+#### `SgiImageInfo::Height`（字段）
+
+```cpp
+UInt16 Height
+```
+
+图像高度。
+
+#### `SgiImageInfo::ChannelCount`（字段）
+
+```cpp
+UInt16 ChannelCount
+```
+
+通道数（1 灰度，3 RGB，4 RGBA）。
+
+#### `SgiImageParser`（类型）
+
+```cpp
+class SgiImageParser final {
+```
+
+SGI RGB 文件头解析器。
+
+- 说明：头部固定 512 字节，多字节字段全部为大端：0-1 字节是魔数 0x01DA， 2 字节是存储格式，3 字节是每通道字节数，4-5 字节是维度， 6-7、8-9、10-11 字节分别是宽、高、通道数。解析只读取前 12 字节， 颜色表与图像名不参与。
+#### `SgiImageParser::SgiImageParser`（方法）
+
+```cpp
+SgiImageParser()
+```
+
+静态类，禁止实例化。
+
+#### `SgiImageParser::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 SGI RGB 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数匹配返回 true。
+#### `SgiImageParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, SgiImageInfo& info)
+```
+
+解析 SGI 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：解析成功返回 true。
+#### `SgiImageParser::IsRunLengthEncoded`（方法）
+
+```cpp
+static bool IsRunLengthEncoded(const SgiImageInfo& info) noexcept
+```
+
+判断是否使用 RLE 压缩。
+
+- 参数 `info`：头字段。
+- 返回：存储格式为 1 返回 true。
+#### `SgiImageParser::PixelCount`（方法）
+
+```cpp
+static SizeType PixelCount(const SgiImageInfo& info) noexcept
+```
+
+求像素个数。
+
+- 参数 `info`：头字段。
+- 返回：宽乘高的结果。
 ## ASL/Formats/Shapefile.h
 
 #### `ShpPoint`（类型）
@@ -24100,6 +49402,295 @@ static String Write(const ShpDocument& document)
 
 写出 .shp 字节序列；非法文档返回空串。
 
+## ASL/Formats/ShapefileHeader.h
+
+#### `ShapefileHeaderInfo`（类型）
+
+```cpp
+struct ShapefileHeaderInfo {
+```
+
+Shapefile 文件头字段。
+
+#### `ShapefileHeaderInfo::FileCode`（字段）
+
+```cpp
+UInt32 FileCode
+```
+
+文件码，固定为 9994（大端）。
+
+#### `ShapefileHeaderInfo::FileLength`（字段）
+
+```cpp
+UInt32 FileLength
+```
+
+文件总长度，单位为 16 位字（大端）。
+
+#### `ShapefileHeaderInfo::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+版本号，固定为 1000（小端）。
+
+#### `ShapefileHeaderInfo::ShapeType`（字段）
+
+```cpp
+UInt32 ShapeType
+```
+
+几何类型（小端，0 表示空、1 点、3 折线、5 多边形）。
+
+#### `ShapefileHeaderInfo::XMin`（字段）
+
+```cpp
+Float64 XMin = 0.0
+```
+
+包围盒最小 X（小端双精度）。
+
+#### `ShapefileHeaderInfo::YMin`（字段）
+
+```cpp
+Float64 YMin = 0.0
+```
+
+包围盒最小 Y（小端双精度）。
+
+#### `ShapefileHeaderInfo::XMax`（字段）
+
+```cpp
+Float64 XMax = 0.0
+```
+
+包围盒最大 X（小端双精度）。
+
+#### `ShapefileHeaderInfo::YMax`（字段）
+
+```cpp
+Float64 YMax = 0.0
+```
+
+包围盒最大 Y（小端双精度）。
+
+#### `ShapefileHeader`（类型）
+
+```cpp
+class ShapefileHeader final {
+```
+
+Shapefile 文件头解析器。
+
+- 说明：.shp 文件的前 100 字节是文件头：文件码 9994 与文件长度按大端存放， 版本号、几何类型与包围盒按小端存放。头之后的记录同样先写大端的 记录号与内容长度，再写小端几何数据。
+#### `ShapefileHeader::ShapefileHeader`（方法）
+
+```cpp
+ShapefileHeader()
+```
+
+静态类，禁止实例化。
+
+#### `ShapefileHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, ShapefileHeaderInfo& info) noexcept
+```
+
+解析 100 字节文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：缓冲足够且文件码与版本号正确时返回 true。
+#### `ShapefileHeader::Validate`（方法）
+
+```cpp
+static bool Validate(const Byte* data, SizeType length) noexcept
+```
+
+校验文件头魔数与版本号。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：长度不小于 100、文件码为 9994 且版本为 1000 时返回 true。
+## ASL/Formats/ShortUuidParse.h
+
+#### `ShortUuidParseInfo`（类型）
+
+```cpp
+struct ShortUuidParseInfo {
+```
+
+ShortUUID 字段。
+
+#### `ShortUuidParseInfo::Bytes`（字段）
+
+```cpp
+Byte Bytes[16] = {}
+```
+
+解码出的 16 字节 UUID。
+
+#### `ShortUuidParseInfo::ByteCount`（字段）
+
+```cpp
+SizeType ByteCount
+```
+
+解码出的字节数（固定 16）。
+
+#### `ShortUuidParseInfo::CharacterCount`（字段）
+
+```cpp
+SizeType CharacterCount
+```
+
+输入字符数。
+
+#### `ShortUuidParseInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否解析成功。
+
+#### `ShortUuidParse`（类型）
+
+```cpp
+class ShortUuidParse final {
+```
+
+ShortUUID 解析器。
+
+- 说明：Base57 字母表去掉了 0、1、I、O、l 五个易混字符，16 字节 UUID 最多需要 22 个 字符表示（57^22 大于 2^128）。本类把 16 字节当成一个大端无符号整数编解码， 输入超过 22 或出现字母表外字符即判非法。
+#### `ShortUuidParse::ShortUuidParse`（方法）
+
+```cpp
+ShortUuidParse()
+```
+
+静态类，禁止实例化。
+
+#### `ShortUuidParse::Alphabet`（字段）
+
+```cpp
+static constexpr const char* Alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+```
+
+Base57 字母表。
+
+#### `ShortUuidParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, ShortUuidParseInfo& info) noexcept
+```
+
+解析 ShortUUID 文本。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出字段。
+- 返回：字符全部属于字母表且未溢出返回 true。
+#### `ShortUuidParse::Encode`（方法）
+
+```cpp
+static SizeType Encode(const Byte* bytes, SizeType length, char* output, SizeType capacity) noexcept
+```
+
+把 16 字节 UUID 编码成 22 个字符。
+
+- 参数 `bytes`：字节缓冲。
+- 参数 `length`：字节数，至少 16。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数（固定 22）；参数非法返回 0。
+#### `ShortUuidParse::IsAlphabetChar`（方法）
+
+```cpp
+static bool IsAlphabetChar(char ch) noexcept
+```
+
+判断字符是否属于 Base57 字母表。
+
+- 参数 `ch`：字符。
+- 返回：属于返回 true。
+## ASL/Formats/SitemapUrlSet.h
+
+#### `SitemapUrlSetInfo`（类型）
+
+```cpp
+struct SitemapUrlSetInfo {
+```
+
+站点地图字段。
+
+#### `SitemapUrlSetInfo::IsSitemapIndex`（字段）
+
+```cpp
+bool IsSitemapIndex = false
+```
+
+是否为 sitemapindex 索引文件。
+
+#### `SitemapUrlSetInfo::LocCount`（字段）
+
+```cpp
+SizeType LocCount
+```
+
+loc 元素条数。
+
+#### `SitemapUrlSet`（类型）
+
+```cpp
+class SitemapUrlSet final {
+```
+
+站点地图解析器。
+
+#### `SitemapUrlSet::SitemapUrlSet`（方法）
+
+```cpp
+SitemapUrlSet()
+```
+
+静态类，禁止实例化。
+
+#### `SitemapUrlSet::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView xml, SitemapUrlSetInfo& info)
+```
+
+判定类型并统计 loc。
+
+- 参数 `xml`：XML 文本。
+- 参数 `info`：输出字段。
+- 返回：loc 元素条数。
+#### `SitemapUrlSet::IsUrlSet`（方法）
+
+```cpp
+static bool IsUrlSet(StringView xml) noexcept
+```
+
+判断是否为 urlset 文件。
+
+- 参数 `xml`：XML 文本。
+- 返回：出现 urlset 根元素时返回 true。
+#### `SitemapUrlSet::CountOccurrences`（方法）
+
+```cpp
+static SizeType CountOccurrences(StringView xml, StringView pattern) noexcept
+```
+
+统计子串出现次数。
+
+- 参数 `xml`：XML 文本。
+- 参数 `pattern`：子串。
+- 返回：出现次数。
 ## ASL/Formats/SitemapXml.h
 
 #### `SitemapUrl`（类型）
@@ -24196,6 +49787,477 @@ static String Write(const SitemapDocument& document)
 
 - 参数 `document`：站点地图文档。
 - 返回：XML 文本；URL 非法时返回空串。
+## ASL/Formats/SlnProject.h
+
+#### `SlnProjectEntry`（类型）
+
+```cpp
+struct SlnProjectEntry {
+```
+
+.sln 中的工程条目。
+
+#### `SlnProjectEntry::TypeGuid`（字段）
+
+```cpp
+String TypeGuid
+```
+
+工程类型 GUID（不带花括号）。
+
+#### `SlnProjectEntry::Name`（字段）
+
+```cpp
+String Name
+```
+
+工程名。
+
+#### `SlnProjectEntry::Path`（字段）
+
+```cpp
+String Path
+```
+
+工程文件相对路径。
+
+#### `SlnProjectEntry::Guid`（字段）
+
+```cpp
+String Guid
+```
+
+工程 GUID（不带花括号）。
+
+#### `SlnProject`（类型）
+
+```cpp
+class SlnProject final {
+```
+
+.sln 解析器。
+
+#### `SlnProject::SlnProject`（方法）
+
+```cpp
+SlnProject()
+```
+
+静态类，禁止实例化。
+
+#### `SlnProject::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<SlnProjectEntry>& projects, String* formatVersion = nullptr)
+```
+
+提取工程条目与版本行。
+
+- 参数 `text`：文件文本。
+- 参数 `projects`：输出工程（先清空）。
+- 参数 `formatVersion`：输出版本行（可为空指针）。
+- 返回：工程个数。
+#### `SlnProject::CountByExtension`（方法）
+
+```cpp
+static SizeType CountByExtension(const Collections::List<SlnProjectEntry>& projects, StringView extension)
+```
+
+按扩展名统计工程个数。
+
+- 参数 `projects`：工程列表。
+- 参数 `extension`：扩展名（不含点，大小写不敏感）。
+- 返回：个数。
+## ASL/Formats/SmpteTimecode.h
+
+#### `SmpteTimecode`（类型）
+
+```cpp
+struct SmpteTimecode {
+```
+
+SMPTE 时间码（HH:MM:SS:FF）。
+
+#### `SmpteTimecode::Hours`（字段）
+
+```cpp
+Int32 Hours
+```
+
+小时。
+
+#### `SmpteTimecode::Minutes`（字段）
+
+```cpp
+Int32 Minutes
+```
+
+分钟。
+
+#### `SmpteTimecode::Seconds`（字段）
+
+```cpp
+Int32 Seconds
+```
+
+秒。
+
+#### `SmpteTimecode::Frames`（字段）
+
+```cpp
+Int32 Frames
+```
+
+帧。
+
+#### `SmpteTimecode::DropFrame`（字段）
+
+```cpp
+bool DropFrame = false
+```
+
+是否 drop-frame（';' 分隔）。
+
+#### `SmpteTimecode::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SmpteTimecode& value)
+```
+
+解析时间码。
+
+- 参数 `text`：文本。
+- 参数 `value`：输出时间码。
+- 返回：成功返回 true。
+#### `SmpteTimecode::ToFrames`（方法）
+
+```cpp
+Int64 ToFrames(Int32 framesPerSecond) const noexcept
+```
+
+换算为帧数。
+
+- 参数 `framesPerSecond`：帧率（如 24/25/30）。
+- 返回：总帧数。
+#### `SmpteTimecode::FromFrames`（方法）
+
+```cpp
+static bool FromFrames(Int64 frames, Int32 framesPerSecond, SmpteTimecode& value)
+```
+
+由帧数构造时间码。
+
+- 参数 `frames`：总帧数。
+- 参数 `framesPerSecond`：帧率。
+- 参数 `value`：输出时间码。
+- 返回：成功返回 true。
+## ASL/Formats/SpdxLicense.h
+
+#### `SpdxLicenseInfo`（类型）
+
+```cpp
+struct SpdxLicenseInfo {
+```
+
+SPDX 标识符字段。
+
+#### `SpdxLicenseInfo::Id`（字段）
+
+```cpp
+String Id
+```
+
+标识符原文。
+
+#### `SpdxLicenseInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+字符集与长度是否合法。
+
+#### `SpdxLicenseInfo::IsCommon`（字段）
+
+```cpp
+bool IsCommon = false
+```
+
+是否是常见 OSI 许可。
+
+#### `SpdxLicense`（类型）
+
+```cpp
+class SpdxLicense final {
+```
+
+SPDX 许可证标识符校验。
+
+- 说明：SPDX 短标识符由字母、数字、点与连字符组成（如 Apache-2.0、BSD-3-Clause）， 不含空格与下划线。本解析器不做完整许可清单比对，只识别若干常见项。
+#### `SpdxLicense::SpdxLicense`（方法）
+
+```cpp
+SpdxLicense()
+```
+
+静态类，禁止实例化。
+
+#### `SpdxLicense::MaxLength`（字段）
+
+```cpp
+static constexpr SizeType MaxLength = 64
+```
+
+标识符最大长度。
+
+#### `SpdxLicense::Validate`（方法）
+
+```cpp
+static bool Validate(StringView id) noexcept
+```
+
+校验标识符字符集与长度。
+
+- 参数 `id`：标识符。
+- 返回：非空、不超长且只含 [A-Za-z0-9.-] 返回 true。
+#### `SpdxLicense::IsCommon`（方法）
+
+```cpp
+static bool IsCommon(StringView id) noexcept
+```
+
+判断是否是常见 OSI 许可。
+
+- 参数 `id`：标识符。
+- 返回：属于常见列表返回 true（大小写不敏感）。
+#### `SpdxLicense::Parse`（方法）
+
+```cpp
+static bool Parse(StringView id, SpdxLicenseInfo& info)
+```
+
+解析标识符。
+
+- 参数 `id`：标识符。
+- 参数 `info`：输出字段。
+- 返回：合法返回 true。
+## ASL/Formats/SpeexHeader.h
+
+#### `SpeexHeaderFields`（类型）
+
+```cpp
+struct SpeexHeaderFields {
+```
+
+Speex 头字段。
+
+#### `SpeexHeaderFields::Magic`（字段）
+
+```cpp
+String Magic
+```
+
+标识串（8 字节，固定为 "Speex"）。
+
+#### `SpeexHeaderFields::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本串（20 字节，如 "1.2rc1"）。
+
+#### `SpeexHeaderFields::SampleRate`（字段）
+
+```cpp
+UInt32 SampleRate
+```
+
+采样率（偏移 36，32 位小端）。
+
+#### `SpeexHeaderFields::Mode`（字段）
+
+```cpp
+UInt32 Mode
+```
+
+编码模式：0 窄带，1 宽带，2 超宽带。
+
+#### `SpeexHeaderFields::ModeVersion`（字段）
+
+```cpp
+UInt32 ModeVersion
+```
+
+码流模式版本（偏移 44）。
+
+#### `SpeexHeaderFields::ChannelCount`（字段）
+
+```cpp
+UInt32 ChannelCount
+```
+
+声道数（偏移 48）。
+
+#### `SpeexHeaderFields::Bitrate`（字段）
+
+```cpp
+UInt32 Bitrate
+```
+
+目标比特率（偏移 52）。
+
+#### `SpeexHeaderFields::FrameSize`（字段）
+
+```cpp
+UInt32 FrameSize
+```
+
+每帧采样数（偏移 56）。
+
+#### `SpeexHeaderFields::Vbr`（字段）
+
+```cpp
+bool Vbr = false
+```
+
+是否启用可变码率（偏移 60）。
+
+#### `SpeexHeader`（类型）
+
+```cpp
+class SpeexHeader final {
+```
+
+Speex 头解析器。
+
+- 说明：Speex 标识头长度固定 80 字节：前 8 字节是 "Speex "（带尾随空格）， 8-27 字节是版本串，之后是 32 位小端整数序列：版本号、头长度、 采样率、模式、模式版本、声道数、比特率、帧长、VBR 标志等。
+#### `SpeexHeader::SpeexHeader`（方法）
+
+```cpp
+SpeexHeader()
+```
+
+静态类，禁止实例化。
+
+#### `SpeexHeader::HeaderSize`（字段）
+
+```cpp
+static constexpr SizeType HeaderSize = 80
+```
+
+头部固定字节数。
+
+#### `SpeexHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 Speex 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数匹配且长度足够返回 true。
+#### `SpeexHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, SpeexHeaderFields& fields)
+```
+
+解析 Speex 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：解析成功返回 true。
+#### `SpeexHeader::IsWideband`（方法）
+
+```cpp
+static bool IsWideband(const SpeexHeaderFields& fields) noexcept
+```
+
+判断是否宽带或更宽的模式。
+
+- 参数 `fields`：头字段。
+- 返回：模式大于等于 1 返回 true。
+## ASL/Formats/SpfRecord.h
+
+#### `SpfMechanism`（类型）
+
+```cpp
+struct SpfMechanism {
+```
+
+SPF 机制。
+
+#### `SpfMechanism::Qualifier`（字段）
+
+```cpp
+char Qualifier = '+'
+```
+
+限定符（+ - ~ ?）。
+
+#### `SpfMechanism::Name`（字段）
+
+```cpp
+String Name
+```
+
+机制名（all / ip4 / include 等，小写）。
+
+#### `SpfMechanism::Value`（字段）
+
+```cpp
+String Value
+```
+
+参数（如 include 的域名）。
+
+#### `SpfRecord`（类型）
+
+```cpp
+struct SpfRecord {
+```
+
+SPF 记录摘要。
+
+#### `SpfRecord::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否以 v=spf1 开头。
+
+#### `SpfRecord::Mechanisms`（字段）
+
+```cpp
+Collections::List<SpfMechanism> Mechanisms
+```
+
+机制列表。
+
+#### `SpfRecord::Parse`（方法）
+
+```cpp
+static SpfRecord Parse(StringView text)
+```
+
+解析 SPF 记录。
+
+- 参数 `text`：记录文本（可带引号）。
+- 返回：解析结果。
+#### `SpfRecord::IsStrict`（方法）
+
+```cpp
+bool IsStrict() const
+```
+
+是否以 -all 结尾（严格策略）。
+
+- 返回：严格拒绝返回 true。
 ## ASL/Formats/SpiceNetlist.h
 
 #### `SpiceElement`（类型）
@@ -24366,6 +50428,147 @@ static String Write(const SpiceNetlistDocument& document)
 
 写出 SPICE 网表文本；非法文档返回空串。
 
+## ASL/Formats/SqidsCodec.h
+
+#### `SqidsCodecInfo`（类型）
+
+```cpp
+struct SqidsCodecInfo {
+```
+
+Sqids 编码参数。
+
+#### `SqidsCodecInfo::Alphabet`（字段）
+
+```cpp
+String Alphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
+```
+
+字母表（默认 36 个字符，至少 2 个）。
+
+#### `SqidsCodec`（类型）
+
+```cpp
+class SqidsCodec final {
+```
+
+Sqids 简化编解码器。
+
+- 说明：真实 sqids 会用前一个数值洗牌字母表并插入保护字符，这里只保留"字母表进制 + 逗号分隔"的核心语义：每个整数按字母表进制写成一个块，块间以分隔符连接， 解码时逐块回读。数值 0 编码为字母表首字符。
+#### `SqidsCodec::SqidsCodec`（方法）
+
+```cpp
+SqidsCodec()
+```
+
+静态类，禁止实例化。
+
+#### `SqidsCodec::DefaultAlphabet`（字段）
+
+```cpp
+static constexpr const char* DefaultAlphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
+```
+
+默认字母表。
+
+#### `SqidsCodec::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt64* values, SizeType count, StringView alphabet, char* output, SizeType capacity) noexcept
+```
+
+把整数序列编码成文本（不写结尾 NUL）。
+
+- 参数 `values`：整数数组。
+- 参数 `count`：整数个数。
+- 参数 `alphabet`：字母表。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数；参数非法或容量不足返回 0。
+#### `SqidsCodec::Decode`（方法）
+
+```cpp
+static SizeType Decode(StringView text, StringView alphabet, UInt64* output, SizeType capacity) noexcept
+```
+
+把文本解码成整数序列。
+
+- 参数 `text`：文本。
+- 参数 `alphabet`：字母表。
+- 参数 `output`：调用方数组。
+- 参数 `capacity`：数组容量。
+- 返回：解码出的整数个数；含越界字符返回 0。
+#### `SqidsCodec::IsDefaultAlphabetChar`（方法）
+
+```cpp
+static bool IsDefaultAlphabetChar(char ch) noexcept
+```
+
+判断字符是否属于默认字母表。
+
+- 参数 `ch`：字符。
+- 返回：属于返回 true。
+## ASL/Formats/SqlMigrationName.h
+
+#### `SqlMigrationName`（类型）
+
+```cpp
+struct SqlMigrationName {
+```
+
+迁移文件名摘要。
+
+#### `SqlMigrationName::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本前缀（数字或 V1_2 形式，原样）。
+
+#### `SqlMigrationName::Description`（字段）
+
+```cpp
+String Description
+```
+
+描述部分（下划线转空格）。
+
+#### `SqlMigrationName::Direction`（字段）
+
+```cpp
+String Direction
+```
+
+方向（up/down；未知为空）。
+
+#### `SqlMigrationName::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否可解析。
+
+#### `SqlMigrationName::Parse`（方法）
+
+```cpp
+static SqlMigrationName Parse(StringView fileName)
+```
+
+解析形如 "20240101_create_users.sql" 的文件名。
+
+- 参数 `fileName`：文件名（可含路径）。
+- 返回：解析结果。
+#### `SqlMigrationName::IsTimestampVersion`（方法）
+
+```cpp
+bool IsTimestampVersion() const
+```
+
+版本是否全为数字（时间戳式迁移）。
+
+- 返回：全数字返回 true。
 ## ASL/Formats/SqliteHeader.h
 
 #### `SqliteHeader`（类型）
@@ -24552,6 +50755,242 @@ static bool ReadVarint(StringView input, SizeType& offset, UInt64& value)
 
 解码一个 SQLite varint（1–9 字节大端）；失败不改 offset。
 
+## ASL/Formats/SquashFsHeader.h
+
+#### `SquashFsHeader`（类型）
+
+```cpp
+class SquashFsHeader final {
+```
+
+SquashFS 超级块头解析工具。
+
+#### `SquashFsHeader::SquashFsHeader`（方法）
+
+```cpp
+SquashFsHeader()
+```
+
+静态类，禁止实例化。
+
+#### `SquashFsHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+解析后的 SquashFS 超级块信息。
+
+#### `SquashFsHeader::Info::Magic`（字段）
+
+```cpp
+UInt32 Magic
+```
+
+魔数原始值。
+
+#### `SquashFsHeader::Info::InodeCount`（字段）
+
+```cpp
+UInt32 InodeCount
+```
+
+inode 总数。
+
+#### `SquashFsHeader::Info::ModificationTime`（字段）
+
+```cpp
+UInt32 ModificationTime
+```
+
+修改时间戳。
+
+#### `SquashFsHeader::Info::BlockSize`（字段）
+
+```cpp
+UInt32 BlockSize
+```
+
+块大小。
+
+#### `SquashFsHeader::Info::Compression`（字段）
+
+```cpp
+UInt16 Compression
+```
+
+压缩算法编号。
+
+#### `SquashFsHeader::Info::LittleEndian`（字段）
+
+```cpp
+bool LittleEndian = false
+```
+
+是否小端布局。
+
+#### `SquashFsHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+是否大端布局。
+
+#### `SquashFsHeader::Magic`（方法）
+
+```cpp
+static UInt32 Magic() noexcept
+```
+
+返回小端魔数。
+
+- 返回：魔数 0x73717368。
+#### `SquashFsHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 SquashFS 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：长度足够且魔数匹配返回 true。
+#### `SquashFsHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析超级块头字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：解析成功返回 true。
+#### `SquashFsHeader::CompressionName`（方法）
+
+```cpp
+static StringView CompressionName(UInt16 id) noexcept
+```
+
+返回压缩算法名称。
+
+- 参数 `id`：压缩编号。
+- 返回：名称视图。
+## ASL/Formats/SquashFsSuper.h
+
+#### `SquashFsSuperBlock`（类型）
+
+```cpp
+struct SquashFsSuperBlock {
+```
+
+SquashFS 超级块摘要。
+
+#### `SquashFsSuperBlock::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+魔数是否匹配。
+
+#### `SquashFsSuperBlock::MajorVersion`（字段）
+
+```cpp
+UInt16 MajorVersion
+```
+
+格式版本（主.次）。
+
+#### `SquashFsSuperBlock::MinorVersion`（字段）
+
+```cpp
+UInt16 MinorVersion
+```
+
+次版本。
+
+#### `SquashFsSuperBlock::BlockSize`（字段）
+
+```cpp
+UInt32 BlockSize
+```
+
+块大小（字节）。
+
+#### `SquashFsSuperBlock::InodeCount`（字段）
+
+```cpp
+UInt32 InodeCount
+```
+
+inode 总数。
+
+#### `SquashFsSuperBlock::CreationTime`（字段）
+
+```cpp
+UInt32 CreationTime
+```
+
+创建时间（Unix 秒）。
+
+#### `SquashFsSuperBlock::CompressionId`（字段）
+
+```cpp
+UInt16 CompressionId
+```
+
+压缩算法 ID（1 gzip、2 lzma、3 lzo、4 xz、5 lz4、6 zstd）。
+
+#### `SquashFsSuperBlock::Flags`（字段）
+
+```cpp
+UInt16 Flags
+```
+
+压缩选项标志。
+
+#### `SquashFsSuper`（类型）
+
+```cpp
+class SquashFsSuper final {
+```
+
+SquashFS 超级块解析器。
+
+#### `SquashFsSuper::SquashFsSuper`（方法）
+
+```cpp
+SquashFsSuper()
+```
+
+静态类，禁止实例化。
+
+#### `SquashFsSuper::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, SquashFsSuperBlock& block) noexcept
+```
+
+解析超级块（96 字节）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `block`：输出摘要。
+- 返回：魔数匹配返回 true。
+#### `SquashFsSuper::CompressionName`（方法）
+
+```cpp
+static const char* CompressionName(UInt16 compressionId) noexcept
+```
+
+压缩算法名称。
+
+- 参数 `compressionId`：压缩算法 ID。
+- 返回：静态名称；未知返回 "unknown"。
 ## ASL/Formats/Srec.h
 
 #### `SrecRecord`（类型）
@@ -24626,6 +51065,102 @@ static String Write(const Collections::List<SrecRecord>& records)
 
 - 参数 `records`：记录列表。
 - 返回：S-record 文本；记录非法时返回空串。
+## ASL/Formats/SrtTimes.h
+
+#### `SrtSubtitleCue`（类型）
+
+```cpp
+struct SrtSubtitleCue {
+```
+
+一条 SRT 字幕。
+
+#### `SrtSubtitleCue::Index`（字段）
+
+```cpp
+SizeType Index
+```
+
+字幕序号（文件里写的那个）。
+
+#### `SrtSubtitleCue::Start`（字段）
+
+```cpp
+String Start
+```
+
+起始时间文本。
+
+#### `SrtSubtitleCue::End`（字段）
+
+```cpp
+String End
+```
+
+结束时间文本。
+
+#### `SrtSubtitleCue::Text`（字段）
+
+```cpp
+String Text
+```
+
+正文（多行以换行拼接）。
+
+#### `SrtDocument`（类型）
+
+```cpp
+struct SrtDocument {
+```
+
+SRT 字幕摘要。
+
+#### `SrtDocument::Cues`（字段）
+
+```cpp
+Collections::List<SrtSubtitleCue> Cues
+```
+
+字幕列表。
+
+#### `SrtTimes`（类型）
+
+```cpp
+class SrtTimes final {
+```
+
+SubRip 字幕解析器。
+
+- 说明：每块由"序号行 + 时间轴行 + 若干正文行 + 空行"组成。 时间轴形如 00:00:01,000 --> 00:00:03,000，逗号是毫秒分隔符； 正文可能跨多行，因此只在遇到空行时才结束当前字幕。
+#### `SrtTimes::SrtTimes`（方法）
+
+```cpp
+SrtTimes()
+```
+
+静态类，禁止实例化。
+
+#### `SrtTimes::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, SrtDocument& document)
+```
+
+解析 SRT 文本。
+
+- 参数 `text`：文本。
+- 参数 `document`：输出摘要。
+- 返回：字幕条数。
+#### `SrtTimes::ParseTimestamp`（方法）
+
+```cpp
+static Int64 ParseTimestamp(StringView text) noexcept
+```
+
+把 SRT 时间戳换算成毫秒。
+
+- 参数 `text`：形如 00:00:01,000 的文本。
+- 返回：毫秒数；无法解析返回 0。
 ## ASL/Formats/SshConfig.h
 
 #### `SshOption`（类型）
@@ -24738,6 +51273,186 @@ static String Write(const SshConfigDocument& document)
 
 - 参数 `document`：配置文件。
 - 返回：配置文本；缺键或值非法时返回空串。
+## ASL/Formats/SshPublicKey.h
+
+#### `SshPublicKey`（类型）
+
+```cpp
+struct SshPublicKey {
+```
+
+OpenSSH 公钥。
+
+#### `SshPublicKey::Options`（字段）
+
+```cpp
+String Options
+```
+
+选项串（可选，逗号分隔）。
+
+#### `SshPublicKey::KeyType`（字段）
+
+```cpp
+String KeyType
+```
+
+密钥类型（ssh-ed25519 等）。
+
+#### `SshPublicKey::Key`（字段）
+
+```cpp
+String Key
+```
+
+Base64 密钥数据。
+
+#### `SshPublicKey::Comment`（字段）
+
+```cpp
+String Comment
+```
+
+注释。
+
+#### `SshPublicKeyParser`（类型）
+
+```cpp
+class SshPublicKeyParser final {
+```
+
+OpenSSH 公钥解析器。
+
+#### `SshPublicKeyParser::SshPublicKeyParser`（方法）
+
+```cpp
+SshPublicKeyParser()
+```
+
+静态类，禁止实例化。
+
+#### `SshPublicKeyParser::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, SshPublicKey& key)
+```
+
+解析单行公钥。
+
+- 参数 `line`：行文本。
+- 参数 `key`：输出公钥。
+- 返回：结构完整返回 true。
+#### `SshPublicKeyParser::IsKeyType`（方法）
+
+```cpp
+static bool IsKeyType(StringView field) noexcept
+```
+
+是否为已知公钥类型前缀。
+
+- 参数 `field`：字段。
+- 返回：是密钥类型返回 true。
+## ASL/Formats/StellarAddressCodec.h
+
+#### `StellarAddressCodecInfo`（类型）
+
+```cpp
+struct StellarAddressCodecInfo {
+```
+
+Stellar 地址字段。
+
+#### `StellarAddressCodecInfo::VersionByte`（字段）
+
+```cpp
+UInt8 VersionByte
+```
+
+版本字节（0x30 账户，0x90 种子，0x60 多路账户）。
+
+#### `StellarAddressCodecInfo::IsPublicKey`（字段）
+
+```cpp
+bool IsPublicKey = false
+```
+
+是否为账户公钥（版本 0x30，文本以 G 开头）。
+
+#### `StellarAddressCodecInfo::IsSeed`（字段）
+
+```cpp
+bool IsSeed = false
+```
+
+是否为密钥种子（版本 0x90，文本以 S 开头）。
+
+#### `StellarAddressCodecInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+校验是否通过。
+
+#### `StellarAddressCodec`（类型）
+
+```cpp
+class StellarAddressCodec final {
+```
+
+Stellar StrKey 地址解析器。
+
+- 说明：地址固定 56 个字符，是 35 字节内容的 RFC 4648 base32（无填充）编码：1 字节版本 加 32 字节负载，再加 2 字节小端 CRC16-XModem。CRC 覆盖前 33 字节，不匹配即 视为无效地址。
+#### `StellarAddressCodec::StellarAddressCodec`（方法）
+
+```cpp
+StellarAddressCodec()
+```
+
+静态类，禁止实例化。
+
+#### `StellarAddressCodec::Parse`（方法）
+
+```cpp
+static bool Parse(StringView address, StellarAddressCodecInfo& info) noexcept
+```
+
+解析地址。
+
+- 参数 `address`：地址文本。
+- 参数 `info`：输出字段。
+- 返回：长度、base32 字符集与 CRC 全部通过返回 true。
+#### `StellarAddressCodec::Validate`（方法）
+
+```cpp
+static bool Validate(StringView address) noexcept
+```
+
+检查地址是否可用。
+
+- 参数 `address`：地址文本。
+- 返回：校验通过返回 true。
+#### `StellarAddressCodec::VersionByte`（方法）
+
+```cpp
+static UInt8 VersionByte(StringView address) noexcept
+```
+
+取版本字节。
+
+- 参数 `address`：地址文本。
+- 返回：版本字节；解析失败返回 0xFF。
+#### `StellarAddressCodec::Crc16XModem`（方法）
+
+```cpp
+static UInt16 Crc16XModem(const Byte* data, SizeType length) noexcept
+```
+
+计算 CRC16-XModem。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：16 位校验值。
 ## ASL/Formats/StlMesh.h
 
 #### `StlTriangle`（类型）
@@ -24885,6 +51600,159 @@ static bool WriteAscii(const StlMesh& mesh, std::string& output)
 - 参数 `mesh`：网格。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：名称与浮点都合法时返回 true。
+## ASL/Formats/StockholmAlignment.h
+
+#### `StockholmFields`（类型）
+
+```cpp
+struct StockholmFields {
+```
+
+Stockholm 比对摘要。
+
+#### `StockholmFields::Version`（字段）
+
+```cpp
+String Version
+```
+
+头行版本，如 1.0。
+
+#### `StockholmFields::SequenceCount`（字段）
+
+```cpp
+SizeType SequenceCount
+```
+
+序列条数（同名行按一条计）。
+
+#### `StockholmFields::AnnotationCount`（字段）
+
+```cpp
+SizeType AnnotationCount
+```
+
+注释行数（以 # 开头但不含头行）。
+
+#### `StockholmFields::HasTerminator`（字段）
+
+```cpp
+bool HasTerminator = false
+```
+
+是否遇到 // 结束标记。
+
+#### `StockholmAlignment`（类型）
+
+```cpp
+class StockholmAlignment final {
+```
+
+Stockholm 比对格式解析器。
+
+- 说明：首行固定为 # STOCKHOLM 1.0，之后每行形如 "name sequence"，按空格或制表符 分隔；以 # 开头的是注释（如 #=GC SS_cons），// 结束一条比对记录。同名序列 会在多个块里重复出现，因此序列数按名称去重统计。
+#### `StockholmAlignment::StockholmAlignment`（方法）
+
+```cpp
+StockholmAlignment()
+```
+
+静态类，禁止实例化。
+
+#### `StockholmAlignment::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, StockholmFields& fields)
+```
+
+解析 Stockholm 比对文本。
+
+- 参数 `text`：比对文本。
+- 参数 `fields`：输出摘要。
+- 返回：头行合法且至少有一条序列时返回 true。
+#### `StockholmAlignment::IsComplete`（方法）
+
+```cpp
+static bool IsComplete(const StockholmFields& fields) noexcept
+```
+
+判断比对是否带结束标记。
+
+- 参数 `fields`：已解析的摘要。
+- 返回：出现过 // 时返回 true。
+## ASL/Formats/StompFrame.h
+
+#### `StompFrameInfo`（类型）
+
+```cpp
+struct StompFrameInfo {
+```
+
+STOMP 帧字段。
+
+#### `StompFrameInfo::Command`（字段）
+
+```cpp
+String Command
+```
+
+命令，如 CONNECT / SEND / MESSAGE。
+
+#### `StompFrameInfo::HeaderCount`（字段）
+
+```cpp
+SizeType HeaderCount
+```
+
+头部条数。
+
+#### `StompFrameInfo::Body`（字段）
+
+```cpp
+String Body
+```
+
+正文，不含结尾 NUL。
+
+#### `StompFrame`（类型）
+
+```cpp
+class StompFrame final {
+```
+
+STOMP 帧解析器。
+
+- 说明：帧结构为 命令换行、若干 头部名:值 行、空行、正文、NUL。 解析时只识别首个空行作为正文分界，正文末尾的 NUL 一并去掉。
+#### `StompFrame::StompFrame`（方法）
+
+```cpp
+StompFrame()
+```
+
+静态类，禁止实例化。
+
+#### `StompFrame::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, StompFrameInfo& info)
+```
+
+解析整帧。
+
+- 参数 `text`：帧文本，可含结尾 NUL。
+- 参数 `info`：输出字段。
+- 返回：命令非空且带换行时返回 true。
+#### `StompFrame::HeaderValue`（方法）
+
+```cpp
+static StringView HeaderValue(StringView text, StringView name)
+```
+
+取指定头部的值。
+
+- 参数 `text`：帧文本。
+- 参数 `name`：头部名。
+- 返回：头部值；未找到返回空视图。
 ## ASL/Formats/StunMessage.h
 
 #### `StunType`（类型）
@@ -25436,6 +52304,427 @@ static String Write(const SunRasterImage& image)
 
 写出 Sun Raster 字节序列；非法图像返回空串。
 
+## ASL/Formats/SvgPathData.h
+
+#### `SvgPathCommand`（类型）
+
+```cpp
+struct SvgPathCommand {
+```
+
+path 中的一条命令。
+
+#### `SvgPathCommand::Letter`（字段）
+
+```cpp
+char Letter = 'M'
+```
+
+命令字母（大写或小写，保持原样）。
+
+#### `SvgPathCommand::Count`（字段）
+
+```cpp
+SizeType Count
+```
+
+参数个数。
+
+#### `SvgPathCommand::Params`（字段）
+
+```cpp
+double Params[7] = {}
+```
+
+参数值（最多 7 个）。
+
+#### `SvgPathData`（类型）
+
+```cpp
+class SvgPathData final {
+```
+
+SVG path d 属性解析器。
+
+#### `SvgPathData::SvgPathData`（方法）
+
+```cpp
+SvgPathData()
+```
+
+静态类，禁止实例化。
+
+#### `SvgPathData::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Collections::List<SvgPathCommand>& commands, String* error = nullptr)
+```
+
+解析 d 属性。
+
+- 参数 `text`：属性文本。
+- 参数 `commands`：输出命令列表（先清空）。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `SvgPathData::CommandCount`（方法）
+
+```cpp
+static SizeType CommandCount(StringView text) noexcept
+```
+
+统计命令总数（不解析参数）。
+
+- 参数 `text`：属性文本。
+- 返回：命令字母个数。
+#### `SvgPathData::ParametersFor`（方法）
+
+```cpp
+static SizeType ParametersFor(char upper) noexcept
+```
+
+取命令所需的参数个数。
+
+- 参数 `upper`：大写命令字母。
+- 返回：参数个数。
+## ASL/Formats/SvgViewBox.h
+
+#### `SvgViewBoxInfo`（类型）
+
+```cpp
+struct SvgViewBoxInfo {
+```
+
+SVG 根标签字段。
+
+#### `SvgViewBoxInfo::ViewBox`（字段）
+
+```cpp
+String ViewBox
+```
+
+viewBox 属性原文。
+
+#### `SvgViewBoxInfo::MinX`（字段）
+
+```cpp
+Float64 MinX
+```
+
+viewBox 的最小 x。
+
+#### `SvgViewBoxInfo::MinY`（字段）
+
+```cpp
+Float64 MinY
+```
+
+viewBox 的最小 y。
+
+#### `SvgViewBoxInfo::BoxWidth`（字段）
+
+```cpp
+Float64 BoxWidth
+```
+
+viewBox 的宽度。
+
+#### `SvgViewBoxInfo::BoxHeight`（字段）
+
+```cpp
+Float64 BoxHeight
+```
+
+viewBox 的高度。
+
+#### `SvgViewBoxInfo::WidthAttribute`（字段）
+
+```cpp
+String WidthAttribute
+```
+
+width 属性原文。
+
+#### `SvgViewBoxInfo::HeightAttribute`（字段）
+
+```cpp
+String HeightAttribute
+```
+
+height 属性原文。
+
+#### `SvgViewBox`（类型）
+
+```cpp
+class SvgViewBox final {
+```
+
+SVG 根标签解析器。
+
+#### `SvgViewBox::SvgViewBox`（方法）
+
+```cpp
+SvgViewBox()
+```
+
+静态类，禁止实例化。
+
+#### `SvgViewBox::Parse`（方法）
+
+```cpp
+static bool Parse(StringView svg, SvgViewBoxInfo& info)
+```
+
+解析根标签属性。
+
+- 参数 `svg`：SVG 文本。
+- 参数 `info`：输出字段。
+- 返回：存在 svg 标签且带 viewBox 时返回 true。
+#### `SvgViewBox::Attribute`（方法）
+
+```cpp
+static StringView Attribute(StringView text, StringView name)
+```
+
+取属性值。
+
+- 参数 `text`：标签文本。
+- 参数 `name`：属性名。
+- 返回：属性值；未找到返回空视图。
+## ASL/Formats/SwiftMt103.h
+
+#### `SwiftMt103Fields`（类型）
+
+```cpp
+struct SwiftMt103Fields {
+```
+
+MT103 报文关键字段。
+
+#### `SwiftMt103Fields::SenderBic`（字段）
+
+```cpp
+String SenderBic
+```
+
+发报行 BIC（块 1 逻辑终端地址的前 8 位）。
+
+#### `SwiftMt103Fields::ReceiverBic`（字段）
+
+```cpp
+String ReceiverBic
+```
+
+收报行 BIC（块 2 逻辑终端地址的前 8 位）。
+
+#### `SwiftMt103Fields::MessageType`（字段）
+
+```cpp
+String MessageType
+```
+
+报文类型（块 2 中的三位数字，MT103 为 103）。
+
+#### `SwiftMt103Fields::Reference`（字段）
+
+```cpp
+String Reference
+```
+
+发报行参考号（:20: 字段）。
+
+#### `SwiftMt103Fields::ValueDate`（字段）
+
+```cpp
+String ValueDate
+```
+
+起息日 YYMMDD（:32A: 字段前 6 位）。
+
+#### `SwiftMt103Fields::Currency`（字段）
+
+```cpp
+String Currency
+```
+
+币种三字母（:32A: 字段第 7 至第 9 位）。
+
+#### `SwiftMt103Fields::Amount`（字段）
+
+```cpp
+String Amount
+```
+
+金额文本（:32A: 字段剩余部分，保留原始分隔符）。
+
+#### `SwiftMt103Fields::OrderingCustomer`（字段）
+
+```cpp
+String OrderingCustomer
+```
+
+汇款人信息首行（:50K: 字段）。
+
+#### `SwiftMt103`（类型）
+
+```cpp
+class SwiftMt103 final {
+```
+
+SWIFT MT103 报文解析器。
+
+- 说明：报文由若干花括号块构成：块 1 是基本报头 {1:F01BANKBEBBXXXX...}， 块 2 是应用报头 {2:I103BANKDEFFXXXXN}，块 4 是正文并含 ":20:"、":32A:"、":50K:" 等字段行。本解析器只取关键字段， 不校验 BIC 与金额本身的合法性。
+#### `SwiftMt103::SwiftMt103`（方法）
+
+```cpp
+SwiftMt103()
+```
+
+静态类，禁止实例化。
+
+#### `SwiftMt103::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SwiftMt103Fields& fields)
+```
+
+解析 MT103 报文。
+
+- 参数 `text`：报文全文。
+- 参数 `fields`：输出字段。
+- 返回：报文类型为 103 且取到发报行参考号时返回 true。
+#### `SwiftMt103::ExtractField`（方法）
+
+```cpp
+static StringView ExtractField(StringView text, StringView tag) noexcept
+```
+
+取出形如 ":20:" 的字段值。
+
+- 参数 `text`：报文全文。
+- 参数 `tag`：字段标签，含首尾冒号。
+- 返回：字段值视图（已去除首尾空白）；字段不存在时返回空视图。
+#### `SwiftMt103::Validate`（方法）
+
+```cpp
+static bool Validate(const SwiftMt103Fields& fields) noexcept
+```
+
+判断已解析字段是否构成一笔完整汇款。
+
+- 参数 `fields`：字段。
+- 返回：收发报行 BIC 均为 8 位、参考号与三位币种均非空时返回 true。
+## ASL/Formats/SwissProtFlat.h
+
+#### `SwissProtRecord`（类型）
+
+```cpp
+struct SwissProtRecord {
+```
+
+UniProt 记录。
+
+#### `SwissProtRecord::Identifier`（字段）
+
+```cpp
+String Identifier
+```
+
+ID 行第一个字段（条目名）。
+
+#### `SwissProtRecord::Status`（字段）
+
+```cpp
+String Status
+```
+
+ID 行状态（Reviewed / Unreviewed）。
+
+#### `SwissProtRecord::Accession`（字段）
+
+```cpp
+String Accession
+```
+
+AC 行主登录号。
+
+#### `SwissProtRecord::Description`（字段）
+
+```cpp
+String Description
+```
+
+DE 行描述（多行拼接）。
+
+#### `SwissProtRecord::Organism`（字段）
+
+```cpp
+String Organism
+```
+
+OS 行物种（多行拼接）。
+
+#### `SwissProtRecord::GeneName`（字段）
+
+```cpp
+String GeneName
+```
+
+GN 行基因名。
+
+#### `SwissProtRecord::DeclaredLength`（字段）
+
+```cpp
+SizeType DeclaredLength
+```
+
+SQ 声明的序列长度。
+
+#### `SwissProtRecord::Sequence`（字段）
+
+```cpp
+String Sequence
+```
+
+序列（去掉空白与数字后的大写字母）。
+
+#### `SwissProtFlat`（类型）
+
+```cpp
+class SwissProtFlat final {
+```
+
+UniProt 平文件解析器。
+
+#### `SwissProtFlat::SwissProtFlat`（方法）
+
+```cpp
+SwissProtFlat()
+```
+
+静态类，禁止实例化。
+
+#### `SwissProtFlat::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, SwissProtRecord& record, String* error = nullptr)
+```
+
+解析第一条记录。
+
+- 参数 `text`：文件文本。
+- 参数 `record`：输出记录。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `SwissProtFlat::IsLengthConsistent`（方法）
+
+```cpp
+static bool IsLengthConsistent(const SwissProtRecord& record)
+```
+
+判断序列长度是否与 SQ 声明一致。
+
+- 参数 `record`：记录。
+- 返回：一致或未声明返回 true。
 ## ASL/Formats/SysctlConf.h
 
 #### `SysctlEntry`（类型）
@@ -26292,6 +53581,177 @@ bool ExtractToDirectory(const String& destination)
 
 - 参数 `destination`：目标对象或目标缓冲区。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Formats/TarHeader.h
+
+#### `TarHeader`（类型）
+
+```cpp
+struct TarHeader {
+```
+
+tar 成员头摘要。
+
+#### `TarHeader::Name`（字段）
+
+```cpp
+String Name
+```
+
+文件名（不含 prefix）。
+
+#### `TarHeader::Prefix`（字段）
+
+```cpp
+String Prefix
+```
+
+Ustar 的前缀目录。
+
+#### `TarHeader::LinkName`（字段）
+
+```cpp
+String LinkName
+```
+
+链接目标（符号链接/硬链接）。
+
+#### `TarHeader::Size`（字段）
+
+```cpp
+UInt64 Size
+```
+
+文件大小（字节）。
+
+#### `TarHeader::ModifiedTime`（字段）
+
+```cpp
+Int64 ModifiedTime
+```
+
+修改时间（Unix 秒）。
+
+#### `TarHeader::TypeFlag`（字段）
+
+```cpp
+char TypeFlag = '0'
+```
+
+类型标志（'0' 普通文件、'5' 目录、'2' 符号链接）。
+
+#### `TarHeader::IsUstar`（字段）
+
+```cpp
+bool IsUstar = false
+```
+
+是否带 ustar 魔数。
+
+#### `TarHeaderParser`（类型）
+
+```cpp
+class TarHeaderParser final {
+```
+
+tar 头解析器。
+
+- 说明：数值字段是八进制 ASCII，可能用 NUL 或空格补齐；大小字段还允许 首字节置位的 GNU base-256 形式（用于超过 8GB 的文件），这里一并支持。 头长度固定 512 字节，正文按大小向上取整到 512 的倍数。
+#### `TarHeaderParser::TarHeaderParser`（方法）
+
+```cpp
+TarHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `TarHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, TarHeader& header)
+```
+
+解析 512 字节头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `TarHeaderParser::PaddedSize`（方法）
+
+```cpp
+static UInt64 PaddedSize(UInt64 size) noexcept
+```
+
+求正文占用的字节数（按 512 对齐）。
+
+- 参数 `size`：文件大小。
+- 返回：对齐后的字节数。
+## ASL/Formats/TarPax.h
+
+#### `PaxRecord`（类型）
+
+```cpp
+struct PaxRecord {
+```
+
+PAX 扩展记录。
+
+#### `PaxRecord::Key`（字段）
+
+```cpp
+String Key
+```
+
+关键字（如 path、size、mtime）。
+
+#### `PaxRecord::Value`（字段）
+
+```cpp
+String Value
+```
+
+值。
+
+#### `TarPax`（类型）
+
+```cpp
+class TarPax final {
+```
+
+PAX 扩展头解析器。
+
+#### `TarPax::TarPax`（方法）
+
+```cpp
+TarPax()
+```
+
+静态类，禁止实例化。
+
+#### `TarPax::Parse`（方法）
+
+```cpp
+static SizeType Parse(const Byte* data, SizeType count, Collections::List<PaxRecord>& records)
+```
+
+解析 PAX 负载（"len key=value\n" 序列）。
+
+- 参数 `data`：负载。
+- 参数 `count`：字节数。
+- 参数 `records`：输出记录（先清空）。
+- 返回：记录个数；格式非法时返回已解析个数。
+#### `TarPax::Find`（方法）
+
+```cpp
+static bool Find(const Collections::List<PaxRecord>& records, StringView key, String& value)
+```
+
+按关键字查找值。
+
+- 参数 `records`：记录列表。
+- 参数 `key`：关键字。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
 ## ASL/Formats/TcpSegment.h
 
 #### `TcpDocument`（类型）
@@ -26430,6 +53890,151 @@ static String Write(const TcpDocument& segment)
 
 写出 TCP 段并计算校验和（缺少地址时校验和为 0）；非法段返回空串。
 
+## ASL/Formats/TcxActivity.h
+
+#### `TcxActivityInfo`（类型）
+
+```cpp
+struct TcxActivityInfo {
+```
+
+TCX 活动摘要。
+
+#### `TcxActivityInfo::Sport`（字段）
+
+```cpp
+String Sport
+```
+
+运动类型（Activity 元素的 Sport 属性，如 Running）。
+
+#### `TcxActivityInfo::TrackpointCount`（字段）
+
+```cpp
+SizeType TrackpointCount
+```
+
+Trackpoint 元素个数。
+
+#### `TcxActivityInfo::TotalTimeSeconds`（字段）
+
+```cpp
+String TotalTimeSeconds
+```
+
+总时长秒数（TotalTimeSeconds 元素文本）。
+
+#### `TcxActivityInfo::DistanceMeters`（字段）
+
+```cpp
+String DistanceMeters
+```
+
+总距离米数（DistanceMeters 元素文本）。
+
+#### `TcxActivityInfo::LapCount`（字段）
+
+```cpp
+SizeType LapCount
+```
+
+Lap 元素个数。
+
+#### `TcxActivity`（类型）
+
+```cpp
+class TcxActivity final {
+```
+
+TCX 训练数据解析器。
+
+- 说明：TCX（Training Center XML）是 Garmin 的训练记录格式：Activities 下每个 Activity 带 Sport 属性，内含若干 Lap，Lap 里有 TotalTimeSeconds、 DistanceMeters 与由 Trackpoint 组成的 Track。本类用字符串扫描取这些 摘要，逐点的心率、经纬度、时间戳不解析。
+#### `TcxActivity::TcxActivity`（方法）
+
+```cpp
+TcxActivity()
+```
+
+静态类，禁止实例化。
+
+#### `TcxActivity::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, TcxActivityInfo& info)
+```
+
+解析 TCX 摘要。
+
+- 参数 `text`：文档全文。
+- 参数 `info`：输出摘要。
+- 返回：含 Activities 根元素返回 true。
+#### `TcxActivity::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+粗略判断是否为 TCX 文档。
+
+- 参数 `text`：文档全文。
+- 返回：含 Activities 元素返回 true。
+#### `TcxActivity::HasDistance`（方法）
+
+```cpp
+static bool HasDistance(const TcxActivityInfo& info) noexcept
+```
+
+判断是否带距离。
+
+- 参数 `info`：摘要。
+- 返回：距离字段非空返回 true。
+## ASL/Formats/TelUri.h
+
+#### `TelUri`（类型）
+
+```cpp
+struct TelUri {
+```
+
+tel URI 摘要。
+
+#### `TelUri::Number`（字段）
+
+```cpp
+String Number
+```
+
+电话号码（保留 '+' 前缀）。
+
+#### `TelUri::Parameters`（字段）
+
+```cpp
+Collections::List<String> Parameters
+```
+
+参数名值对（如 ext=123）。
+
+#### `TelUri::Parse`（方法）
+
+```cpp
+static TelUri Parse(StringView text)
+```
+
+解析 tel URI。
+
+- 参数 `text`：URI 文本。
+- 返回：解析结果。
+#### `TelUri::GetParameter`（方法）
+
+```cpp
+bool GetParameter(StringView name, String& value) const
+```
+
+取参数值。
+
+- 参数 `name`：参数名。
+- 参数 `value`：输出值。
+- 返回：命中返回 true。
 ## ASL/Formats/TftpMessage.h
 
 #### `TftpOption`（类型）
@@ -26552,6 +54157,159 @@ static String Write(const TftpDocument& packet)
 
 写出 TFTP 报文；非法报文返回空串。
 
+## ASL/Formats/TgaHeader.h
+
+#### `TgaFileHeader`（类型）
+
+```cpp
+struct TgaFileHeader {
+```
+
+TGA 头摘要。
+
+#### `TgaFileHeader::IdLength`（字段）
+
+```cpp
+UInt8 IdLength
+```
+
+图像 ID 字段长度。
+
+#### `TgaFileHeader::ColorMapType`（字段）
+
+```cpp
+UInt8 ColorMapType
+```
+
+调色板类型（0 无、1 有）。
+
+#### `TgaFileHeader::ImageType`（字段）
+
+```cpp
+UInt8 ImageType
+```
+
+图像类型（1 索引、2 真彩、3 灰度；加 8 表示 RLE）。
+
+#### `TgaFileHeader::ColorMapFirstIndex`（字段）
+
+```cpp
+UInt16 ColorMapFirstIndex
+```
+
+调色板首项索引。
+
+#### `TgaFileHeader::ColorMapLength`（字段）
+
+```cpp
+UInt16 ColorMapLength
+```
+
+调色板长度（项数）。
+
+#### `TgaFileHeader::ColorMapDepth`（字段）
+
+```cpp
+UInt8 ColorMapDepth
+```
+
+调色板每项位数。
+
+#### `TgaFileHeader::XOrigin`（字段）
+
+```cpp
+UInt16 XOrigin
+```
+
+水平原点。
+
+#### `TgaFileHeader::YOrigin`（字段）
+
+```cpp
+UInt16 YOrigin
+```
+
+垂直原点。
+
+#### `TgaFileHeader::Width`（字段）
+
+```cpp
+UInt16 Width
+```
+
+宽度。
+
+#### `TgaFileHeader::Height`（字段）
+
+```cpp
+UInt16 Height
+```
+
+高度。
+
+#### `TgaFileHeader::PixelDepth`（字段）
+
+```cpp
+UInt8 PixelDepth
+```
+
+像素位数。
+
+#### `TgaFileHeader::Descriptor`（字段）
+
+```cpp
+UInt8 Descriptor
+```
+
+图像描述（低 4 位为 alpha 位数，最高位表示自上而下）。
+
+#### `TgaFileHeader::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+像素数据偏移（含 ID 字段与调色板）。
+
+#### `TgaHeaderParser`（类型）
+
+```cpp
+class TgaHeaderParser final {
+```
+
+TGA 头解析器。
+
+- 说明：TGA 没有魔数，只能按 18 字节固定布局解释，因此校验依赖字段合理性： 图像类型必须在 0..11，像素位数必须在 8/15/16/24/32 之间。 数据偏移 = 18 + ID 长度 + 调色板项数 × 每项字节数。
+#### `TgaHeaderParser::TgaHeaderParser`（方法）
+
+```cpp
+TgaHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `TgaHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, TgaFileHeader& header)
+```
+
+解析 TGA 头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：字段合理返回 true。
+#### `TgaHeaderParser::IsRle`（方法）
+
+```cpp
+static bool IsRle(const TgaFileHeader& header) noexcept
+```
+
+判断是否使用 RLE 压缩。
+
+- 参数 `header`：头信息。
+- 返回：图像类型大于等于 9 返回 true。
 ## ASL/Formats/TgaImage.h
 
 #### `TgaHeader`（类型）
@@ -27089,6 +54847,100 @@ bool Skip(ThriftType type)
 
 - 参数 `type`：值类型。
 - 返回：成功返回 true。
+## ASL/Formats/TimeflakeParse.h
+
+#### `TimeflakeParseInfo`（类型）
+
+```cpp
+struct TimeflakeParseInfo {
+```
+
+Timeflake 字段。
+
+#### `TimeflakeParseInfo::Millis`（字段）
+
+```cpp
+UInt64 Millis
+```
+
+前 48 位毫秒时间戳。
+
+#### `TimeflakeParseInfo::CharacterCount`（字段）
+
+```cpp
+SizeType CharacterCount
+```
+
+Base62 文本字符数（固定 22）。
+
+#### `TimeflakeParseInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否解析成功。
+
+#### `TimeflakeParse`（类型）
+
+```cpp
+class TimeflakeParse final {
+```
+
+Timeflake 解析器。
+
+- 说明：Timeflake 是 16 字节值：48 位毫秒时间戳加 80 位随机数，写成定长 22 个 Base62 字符。62^22 略大于 2^128，任意 16 字节值都能装进 22 位；解码时乘加溢出即判非法。
+#### `TimeflakeParse::TimeflakeParse`（方法）
+
+```cpp
+TimeflakeParse()
+```
+
+静态类，禁止实例化。
+
+#### `TimeflakeParse::Alphabet`（字段）
+
+```cpp
+static constexpr const char* Alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+```
+
+Base62 字母表。
+
+#### `TimeflakeParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, TimeflakeParseInfo& info) noexcept
+```
+
+解析 Timeflake 文本。
+
+- 参数 `text`：文本。
+- 参数 `info`：输出字段。
+- 返回：长度恰为 22 且字符全部属于 Base62 返回 true。
+#### `TimeflakeParse::DecodeMillis`（方法）
+
+```cpp
+static bool DecodeMillis(StringView text, UInt64& millis) noexcept
+```
+
+解码毫秒时间戳。
+
+- 参数 `text`：文本。
+- 参数 `millis`：输出毫秒数。
+- 返回：文本合法返回 true。
+#### `TimeflakeParse::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 millis, const Byte* random, char* output, SizeType capacity) noexcept
+```
+
+把毫秒时间戳与 10 字节随机数编码成 22 个字符。
+
+- 参数 `millis`：毫秒时间戳（只取低 48 位）。
+- 参数 `random`：10 字节随机数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数（固定 22）；参数非法返回 0。
 ## ASL/Formats/TmxMap.h
 
 #### `TmxTileset`（类型）
@@ -28618,6 +56470,186 @@ inline Expected<Document, ParseError> Parse(StringView text)
 
 - 参数 `text`：UTF-8 源文本。
 - 返回：成功时为文档，失败时为带行列号的 ParseError。
+## ASL/Formats/TomlTable.h
+
+#### `TomlKeyValue`（类型）
+
+```cpp
+struct TomlKeyValue {
+```
+
+TOML 中的一条键值。
+
+#### `TomlKeyValue::Table`（字段）
+
+```cpp
+String Table
+```
+
+所属表名（点号分隔的路径），顶层为空。
+
+#### `TomlKeyValue::Key`（字段）
+
+```cpp
+String Key
+```
+
+键名。
+
+#### `TomlKeyValue::Value`（字段）
+
+```cpp
+String Value
+```
+
+值的原始文本（已去空白）。
+
+#### `TomlTable`（类型）
+
+```cpp
+class TomlTable final {
+```
+
+TOML 表与键值扫描器。
+
+- 说明：只识别 "[table]" 与 "key = value" 两种行，数组表 "[[table]]" 记成同名表。 '#' 之后是注释（引号内除外），因此值里含 '#' 时不会被截断。 值保持原始文本，类型解释留给调用方。
+#### `TomlTable::TomlTable`（方法）
+
+```cpp
+TomlTable()
+```
+
+静态类，禁止实例化。
+
+#### `TomlTable::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<TomlKeyValue>& entries)
+```
+
+解析 TOML 文本。
+
+- 参数 `text`：文本。
+- 参数 `entries`：输出条目列表（追加写入）。
+- 返回：新增条目个数。
+#### `TomlTable::Get`（方法）
+
+```cpp
+static String Get(const Collections::List<TomlKeyValue>& entries, StringView table, StringView key)
+```
+
+按表名与键名取第一个匹配值。
+
+- 参数 `entries`：条目列表。
+- 参数 `table`：表名。
+- 参数 `key`：键名。
+- 返回：值；缺失返回空串。
+## ASL/Formats/TorOnionAddress.h
+
+#### `TorOnionAddressInfo`（类型）
+
+```cpp
+struct TorOnionAddressInfo {
+```
+
+onion 地址字段。
+
+#### `TorOnionAddressInfo::Host`（字段）
+
+```cpp
+String Host
+```
+
+56 字符的 v3 主机名（不含 .onion 后缀）。
+
+#### `TorOnionAddressInfo::Port`（字段）
+
+```cpp
+UInt16 Port
+```
+
+端口；未给出为 0。
+
+#### `TorOnionAddressInfo::HasPort`（字段）
+
+```cpp
+bool HasPort = false
+```
+
+是否给出了端口。
+
+#### `TorOnionAddressInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `TorOnionAddress`（类型）
+
+```cpp
+class TorOnionAddress final {
+```
+
+Tor v3 .onion 地址解析器。
+
+- 说明：v3 地址是 56 个 Base32（小写 a-z 与 2-7）字符加 ".onion"， 对应 32 字节公钥加 2 字节校验和与版本号。可带 :port。 v2 的 16 字符地址已废弃，这里不识别。
+#### `TorOnionAddress::TorOnionAddress`（方法）
+
+```cpp
+TorOnionAddress()
+```
+
+静态类，禁止实例化。
+
+#### `TorOnionAddress::HostLength`（字段）
+
+```cpp
+static constexpr SizeType HostLength = 56
+```
+
+主机名长度（不含 .onion）。
+
+#### `TorOnionAddress::Suffix`（字段）
+
+```cpp
+static constexpr const char* Suffix = ".onion"
+```
+
+后缀。
+
+#### `TorOnionAddress::Parse`（方法）
+
+```cpp
+static bool Parse(StringView address, TorOnionAddressInfo& info)
+```
+
+解析 onion 地址。
+
+- 参数 `address`：地址文本，可带端口。
+- 参数 `info`：输出字段。
+- 返回：合法返回 true。
+#### `TorOnionAddress::Validate`（方法）
+
+```cpp
+static bool Validate(StringView address)
+```
+
+校验 onion 地址整体（含端口）。
+
+- 参数 `address`：地址文本。
+- 返回：合法返回 true。
+#### `TorOnionAddress::IsBase32`（方法）
+
+```cpp
+static bool IsBase32(StringView text) noexcept
+```
+
+校验小写 Base32 字母表（a-z 与 2-7）。
+
+- 参数 `text`：文本。
+- 返回：非空且字符全部合法返回 true。
 ## ASL/Formats/TorrentFile.h
 
 #### `TorrentFileEntry`（类型）
@@ -28895,6 +56927,94 @@ static String Write(const TsvTable& table)
 
 - 参数 `table`：TSV 表格。
 - 返回：TSV 文本；列数不一致时返回空串。
+## ASL/Formats/TtmlSubtitles.h
+
+#### `TtmlCue`（类型）
+
+```cpp
+struct TtmlCue {
+```
+
+一条 TTML 字幕。
+
+#### `TtmlCue::Begin`（字段）
+
+```cpp
+String Begin
+```
+
+开始时间（begin 属性原文，如 00:00:01.000）。
+
+#### `TtmlCue::End`（字段）
+
+```cpp
+String End
+```
+
+结束时间（end 属性原文）。
+
+#### `TtmlCue::Text`（字段）
+
+```cpp
+String Text
+```
+
+字幕正文（已去掉首尾空白）。
+
+#### `TtmlSubtitlesDocument`（类型）
+
+```cpp
+struct TtmlSubtitlesDocument {
+```
+
+TTML 字幕摘要。
+
+#### `TtmlSubtitlesDocument::Cues`（字段）
+
+```cpp
+Collections::List<TtmlCue> Cues
+```
+
+字幕列表。
+
+#### `TtmlSubtitles`（类型）
+
+```cpp
+class TtmlSubtitles final {
+```
+
+TTML 字幕解析器。
+
+- 说明：TTML 是 XML 方言，字幕段落写作 `<p begin="..." end="...">正文</p>`。 这里只做字符串扫描：找到 <p 后取到最近的 > 之间的属性区，用双引号 取 begin 与 end 的属性值，正文取到最近的 </p>。不处理嵌套 span 与命名空间，也不解析时间表达式。
+#### `TtmlSubtitles::TtmlSubtitles`（方法）
+
+```cpp
+TtmlSubtitles()
+```
+
+静态类，禁止实例化。
+
+#### `TtmlSubtitles::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, TtmlSubtitlesDocument& document)
+```
+
+解析 TTML 文本中的字幕段落。
+
+- 参数 `text`：文档全文。
+- 参数 `document`：输出摘要。
+- 返回：字幕条数。
+#### `TtmlSubtitles::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+粗略判断文本是否为 TTML。
+
+- 参数 `text`：文档全文。
+- 返回：含有 <tt 根元素返回 true。
 ## ASL/Formats/Turtle.h
 
 #### `TurtlePrefix`（类型）
@@ -29201,6 +57321,198 @@ static String Write(const UbjsonValue& value)
 
 写出二进制 UBJSON 文档；结构非法时返回空串。
 
+## ASL/Formats/UlidGen.h
+
+#### `UlidGenInfo`（类型）
+
+```cpp
+struct UlidGenInfo {
+```
+
+ULID 解析结果。
+
+#### `UlidGenInfo::Timestamp`（字段）
+
+```cpp
+UInt64 Timestamp
+```
+
+前 10 个字符还原出的毫秒时间戳。
+
+#### `UlidGenInfo::Text`（字段）
+
+```cpp
+String Text
+```
+
+规范化后的 26 字符文本（大写）。
+
+#### `UlidGenInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否解析成功。
+
+#### `UlidGen`（类型）
+
+```cpp
+class UlidGen final {
+```
+
+ULID 编码与解析。
+
+- 说明：26 个 Crockford Base32 字符：前 10 个字符承载 48 位毫秒时间戳 （首字符只有 3 位有效），后 16 个字符承载 80 位随机数。 字符表去掉了 I、L、O、U，解析时 I/L 归一为 1、O 归一为 0。
+#### `UlidGen::UlidGen`（方法）
+
+```cpp
+UlidGen()
+```
+
+静态类，禁止实例化。
+
+#### `UlidGen::Length`（字段）
+
+```cpp
+static constexpr SizeType Length = 26
+```
+
+文本长度。
+
+#### `UlidGen::Crockford`（字段）
+
+```cpp
+static constexpr const char* Crockford = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+```
+
+Crockford Base32 字符表。
+
+#### `UlidGen::Encode`（方法）
+
+```cpp
+static bool Encode(UInt64 timestamp, const Byte* random, SizeType randomLength, char* output, SizeType capacity) noexcept
+```
+
+编码成 26 字符（不写结尾 NUL）。
+
+- 参数 `timestamp`：毫秒时间戳（低 48 位有效）。
+- 参数 `random`：随机字节；为空时用时间戳派生确定序列。
+- 参数 `randomLength`：随机字节数。
+- 参数 `output`：输出缓冲，至少 26 字节。
+- 参数 `capacity`：输出容量。
+- 返回：成功返回 true。
+#### `UlidGen::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UlidGenInfo& info)
+```
+
+解析 ULID 文本。
+
+- 参数 `text`：26 字符文本。
+- 参数 `info`：输出结果。
+- 返回：长度与字符都合法返回 true。
+#### `UlidGen::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text)
+```
+
+校验文本形态。
+
+- 参数 `text`：文本。
+- 返回：合法 ULID 返回 true。
+## ASL/Formats/UserAgentParse.h
+
+#### `UserAgentParseInfo`（类型）
+
+```cpp
+struct UserAgentParseInfo {
+```
+
+User-Agent 识别结果。
+
+#### `UserAgentParseInfo::Browser`（字段）
+
+```cpp
+String Browser
+```
+
+浏览器名：Edge / Opera / Chrome / Firefox / Safari / Other。
+
+#### `UserAgentParseInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+浏览器主版本号文本；取不到为空串。
+
+#### `UserAgentParseInfo::OperatingSystem`（字段）
+
+```cpp
+String OperatingSystem
+```
+
+操作系统：Windows / macOS / Linux / Android / iOS / Unknown。
+
+#### `UserAgentParseInfo::IsMobile`（字段）
+
+```cpp
+bool IsMobile = false
+```
+
+是否移动端。
+
+#### `UserAgentParse`（类型）
+
+```cpp
+class UserAgentParse final {
+```
+
+User-Agent 解析器。
+
+- 说明：纯关键字匹配，不做完整 UA 数据库。判断顺序很重要：Edge 与 Opera 的 UA 都含 Chrome 字样，iOS 上的 Chrome 也含 Safari，所以必须从最具体的开始判。
+#### `UserAgentParse::UserAgentParse`（方法）
+
+```cpp
+UserAgentParse()
+```
+
+静态类，禁止实例化。
+
+#### `UserAgentParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView userAgent, UserAgentParseInfo& info)
+```
+
+解析 User-Agent。
+
+- 参数 `userAgent`：头值。
+- 参数 `info`：输出字段。
+- 返回：非空输入返回 true。
+#### `UserAgentParse::DetectBrowser`（方法）
+
+```cpp
+static String DetectBrowser(StringView userAgent)
+```
+
+识别浏览器名。
+
+- 参数 `userAgent`：头值。
+- 返回：浏览器名；认不出返回 Other。
+#### `UserAgentParse::DetectOperatingSystem`（方法）
+
+```cpp
+static String DetectOperatingSystem(StringView userAgent)
+```
+
+识别操作系统。
+
+- 参数 `userAgent`：头值。
+- 返回：系统名；认不出返回 Unknown。
 ## ASL/Formats/Uuencode.h
 
 #### `UuFileInfo`（类型）
@@ -29319,6 +57631,99 @@ static bool TryParseMode(StringView text, UInt32& mode) noexcept
 - 参数 `text`：文本。
 - 参数 `mode`：输出权限。
 - 返回：合法返回 true。
+## ASL/Formats/UuidV7Extract.h
+
+#### `UuidV7ExtractInfo`（类型）
+
+```cpp
+struct UuidV7ExtractInfo {
+```
+
+UUIDv7 字段。
+
+#### `UuidV7ExtractInfo::Millis`（字段）
+
+```cpp
+UInt64 Millis
+```
+
+前 48 位毫秒时间戳（Unix 纪元）。
+
+#### `UuidV7ExtractInfo::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+版本号（第 7 字节高 4 位，RFC 9562 要求 7）。
+
+#### `UuidV7ExtractInfo::Variant`（字段）
+
+```cpp
+UInt8 Variant
+```
+
+变体位（第 9 字节高 2 位，RFC 要求 2 即二进制 10）。
+
+#### `UuidV7ExtractInfo::IsV7`（字段）
+
+```cpp
+bool IsV7 = false
+```
+
+是否同时满足版本 7 与变体 2。
+
+#### `UuidV7Extract`（类型）
+
+```cpp
+class UuidV7Extract final {
+```
+
+UUIDv7 解析器。
+
+- 说明：UUIDv7 的 16 字节大端布局为 48 位毫秒时间戳、4 位版本、12 位随机、2 位变体、 62 位随机。时间戳即前 6 字节按大端拼成的整数，可无损还原为生成时刻。
+#### `UuidV7Extract::UuidV7Extract`（方法）
+
+```cpp
+UuidV7Extract()
+```
+
+静态类，禁止实例化。
+
+#### `UuidV7Extract::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, UuidV7ExtractInfo& info) noexcept
+```
+
+解析 16 字节 UUID。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：字节数不少于 16 返回 true。
+#### `UuidV7Extract::ExtractMillis`（方法）
+
+```cpp
+static UInt64 ExtractMillis(const Byte* data, SizeType length) noexcept
+```
+
+提取毫秒时间戳。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：毫秒数；不足 16 字节返回 0。
+#### `UuidV7Extract::IsV7`（方法）
+
+```cpp
+static bool IsV7(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 RFC 9562 的 UUIDv7。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：版本 7 且变体 2 返回 true。
 ## ASL/Formats/VCard.h
 
 #### `VCardParameter`（类型）
@@ -29467,6 +57872,84 @@ static bool Format(const VCardDocument& document, std::string& output)
 - 参数 `document`：卡片内容。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：字段合法时返回 true。
+## ASL/Formats/VcardContact.h
+
+#### `VcardContact`（类型）
+
+```cpp
+struct VcardContact {
+```
+
+联系卡片摘要。
+
+#### `VcardContact::FullName`（字段）
+
+```cpp
+String FullName
+```
+
+格式化姓名（FN）。
+
+#### `VcardContact::FamilyName`（字段）
+
+```cpp
+String FamilyName
+```
+
+结构化姓名的姓（N 的第一段）。
+
+#### `VcardContact::Organization`（字段）
+
+```cpp
+String Organization
+```
+
+组织（ORG 的第一段）。
+
+#### `VcardContact::Emails`（字段）
+
+```cpp
+Collections::List<String> Emails
+```
+
+电子邮箱列表。
+
+#### `VcardContact::Phones`（字段）
+
+```cpp
+Collections::List<String> Phones
+```
+
+电话号码列表。
+
+#### `VcardContactParser`（类型）
+
+```cpp
+class VcardContactParser final {
+```
+
+vCard 解析器。
+
+- 说明：每行形如 "属性;参数:值"，属性名可能带 "item1." 这样的分组前缀， 大小写不敏感。只抽取常用字段，忽略 BASE64 折行与其他属性。
+#### `VcardContactParser::VcardContactParser`（方法）
+
+```cpp
+VcardContactParser()
+```
+
+静态类，禁止实例化。
+
+#### `VcardContactParser::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, VcardContact& contact)
+```
+
+解析 vCard 文本。
+
+- 参数 `text`：vCard 文本。
+- 参数 `contact`：输出联系人。
+- 返回：识别出的属性行数。
 ## ASL/Formats/Vcd.h
 
 #### `VcdSignal`（类型）
@@ -29795,6 +58278,191 @@ static String Write(const VcfDocument& document)
 
 - 参数 `document`：VCF 文件。
 - 返回：VCF 文本；记录非法时返回空串。
+## ASL/Formats/VcfHeader.h
+
+#### `VcfHeaderInfo`（类型）
+
+```cpp
+struct VcfHeaderInfo {
+```
+
+VCF 文本头摘要。
+
+#### `VcfHeaderInfo::Version`（字段）
+
+```cpp
+String Version
+```
+
+文件格式版本，如 4.2。
+
+#### `VcfHeaderInfo::MetaCount`（字段）
+
+```cpp
+SizeType MetaCount
+```
+
+## 元信息行数。
+
+#### `VcfHeaderInfo::SampleCount`（字段）
+
+```cpp
+SizeType SampleCount
+```
+
+样本列数（表头行 FORMAT 之后的列数）。
+
+#### `VcfHeaderInfo::HasColumnHeader`（字段）
+
+```cpp
+bool HasColumnHeader = false
+```
+
+是否出现 #CHROM 表头行。
+
+#### `VcfHeader`（类型）
+
+```cpp
+class VcfHeader final {
+```
+
+VCF 文本头解析器。
+
+- 说明：首部由若干 ## 元信息行组成，其中 ##fileformat=VCFv4.2 给出格式版本； 之后是制表符分隔的 #CHROM 表头行。表头固定 8 列固定字段，出现 FORMAT 列（第 9 列）时其后的每一列都是一个样本。
+#### `VcfHeader::VcfHeader`（方法）
+
+```cpp
+VcfHeader()
+```
+
+静态类，禁止实例化。
+
+#### `VcfHeader::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, VcfHeaderInfo& info)
+```
+
+解析 VCF 文本头。
+
+- 参数 `text`：文件文本（可只含头部）。
+- 参数 `info`：输出摘要。
+- 返回：同时找到版本与 #CHROM 表头行时返回 true。
+#### `VcfHeader::IsVersion4`（方法）
+
+```cpp
+static bool IsVersion4(const VcfHeaderInfo& info) noexcept
+```
+
+判断版本号是否属于 4.x 系列。
+
+- 参数 `info`：已解析的头摘要。
+- 返回：版本以 "4." 开头时返回 true。
+## ASL/Formats/VcxprojFile.h
+
+#### `VcxprojInfo`（类型）
+
+```cpp
+struct VcxprojInfo {
+```
+
+工程文件摘要。
+
+#### `VcxprojInfo::RootNamespace`（字段）
+
+```cpp
+String RootNamespace
+```
+
+RootNamespace。
+
+#### `VcxprojInfo::ProjectGuid`（字段）
+
+```cpp
+String ProjectGuid
+```
+
+ProjectGuid（含花括号原文）。
+
+#### `VcxprojInfo::Configuration`（字段）
+
+```cpp
+String Configuration
+```
+
+配置名（第一个 ItemGroup 中出现的 Condition）。
+
+#### `VcxprojInfo::Platform`（字段）
+
+```cpp
+String Platform
+```
+
+平台名。
+
+#### `VcxprojInfo::CompileItems`（字段）
+
+```cpp
+Collections::List<String> CompileItems
+```
+
+编译单元（ClCompile Include）。
+
+#### `VcxprojInfo::IncludeItems`（字段）
+
+```cpp
+Collections::List<String> IncludeItems
+```
+
+头文件（ClInclude Include）。
+
+#### `VcxprojInfo::ProjectReferences`（字段）
+
+```cpp
+Collections::List<String> ProjectReferences
+```
+
+工程引用（ProjectReference Include）。
+
+#### `VcxprojFile`（类型）
+
+```cpp
+class VcxprojFile final {
+```
+
+MSBuild 工程解析器。
+
+#### `VcxprojFile::VcxprojFile`（方法）
+
+```cpp
+VcxprojFile()
+```
+
+静态类，禁止实例化。
+
+#### `VcxprojFile::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, VcxprojInfo& info, String* error = nullptr)
+```
+
+解析工程文件。
+
+- 参数 `text`：XML 文本。
+- 参数 `info`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `VcxprojFile::ContainsSource`（方法）
+
+```cpp
+static bool ContainsSource(const VcxprojInfo& info, StringView path)
+```
+
+判断工程是否包含指定源文件（路径比较大小写不敏感）。
+
+- 参数 `info`：工程摘要。
+- 参数 `path`：源文件路径。
+- 返回：包含返回 true。
 ## ASL/Formats/Vdf.h
 
 #### `VdfNode`（类型）
@@ -29942,6 +58610,221 @@ static String Escape(StringView value)
 
 - 参数 `value`：原文。
 - 返回：转义文本。
+## ASL/Formats/VhdFooter.h
+
+#### `VhdFooter`（类型）
+
+```cpp
+class VhdFooter final {
+```
+
+VHD 页脚解析工具。
+
+#### `VhdFooter::VhdFooter`（方法）
+
+```cpp
+VhdFooter()
+```
+
+静态类，禁止实例化。
+
+#### `VhdFooter::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+VHD 页脚信息。
+
+#### `VhdFooter::Info::Features`（字段）
+
+```cpp
+UInt32 Features
+```
+
+特性位。
+
+#### `VhdFooter::Info::FormatVersion`（字段）
+
+```cpp
+UInt32 FormatVersion
+```
+
+格式版本。
+
+#### `VhdFooter::Info::OriginalSize`（字段）
+
+```cpp
+UInt64 OriginalSize
+```
+
+原始磁盘字节数。
+
+#### `VhdFooter::Info::CurrentSize`（字段）
+
+```cpp
+UInt64 CurrentSize
+```
+
+当前磁盘字节数。
+
+#### `VhdFooter::Info::DiskType`（字段）
+
+```cpp
+UInt32 DiskType
+```
+
+磁盘类型码。
+
+#### `VhdFooter::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `VhdFooter::FooterSize`（方法）
+
+```cpp
+static SizeType FooterSize() noexcept
+```
+
+返回页脚固定长度。
+
+- 返回：512 字节。
+#### `VhdFooter::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 VHD 页脚。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `VhdFooter::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 VHD 页脚关键字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `VhdFooter::DiskTypeName`（方法）
+
+```cpp
+static StringView DiskTypeName(UInt32 diskType) noexcept
+```
+
+返回磁盘类型名称。
+
+- 参数 `diskType`：类型码。
+- 返回：名称视图。
+## ASL/Formats/VmdkHeader.h
+
+#### `VmdkHeader`（类型）
+
+```cpp
+class VmdkHeader final {
+```
+
+VMDK 稀疏头解析工具。
+
+#### `VmdkHeader::VmdkHeader`（方法）
+
+```cpp
+VmdkHeader()
+```
+
+静态类，禁止实例化。
+
+#### `VmdkHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+VMDK 稀疏头信息。
+
+#### `VmdkHeader::Info::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+版本号。
+
+#### `VmdkHeader::Info::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+标志位。
+
+#### `VmdkHeader::Info::CapacitySectors`（字段）
+
+```cpp
+UInt64 CapacitySectors
+```
+
+容量扇区数。
+
+#### `VmdkHeader::Info::GrainSize`（字段）
+
+```cpp
+UInt64 GrainSize
+```
+
+粒度字节数。
+
+#### `VmdkHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `VmdkHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 VMDK 稀疏头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `VmdkHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 VMDK 稀疏头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `VmdkHeader::CapacityBytes`（方法）
+
+```cpp
+static UInt64 CapacityBytes(const Info& info) noexcept
+```
+
+把容量扇区数换算为字节数。
+
+- 参数 `info`：已解析的头信息。
+- 返回：容量字节数。
 ## ASL/Formats/Vmx.h
 
 #### `VmxEntry`（类型）
@@ -30014,6 +58897,382 @@ static String Write(const VmxDocument& document)
 
 - 参数 `document`：VMX 配置。
 - 返回：VMX 文本；条目非法时返回空串。
+## ASL/Formats/VocHeader.h
+
+#### `VocHeaderFields`（类型）
+
+```cpp
+struct VocHeaderFields {
+```
+
+VOC 文件头字段。
+
+#### `VocHeaderFields::HeaderSize`（字段）
+
+```cpp
+UInt16 HeaderSize
+```
+
+头长度（偏移 20，16 位小端，通常为 26）。
+
+#### `VocHeaderFields::Version`（字段）
+
+```cpp
+UInt16 Version
+```
+
+版本号（偏移 22，高字节为主版本，低字节为次版本）。
+
+#### `VocHeaderFields::Checksum`（字段）
+
+```cpp
+UInt16 Checksum
+```
+
+校验值（偏移 24，满足 ~version + 0x1234）。
+
+#### `VocHeaderFields::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+第一个数据块的起点（等于头长度）。
+
+#### `VocHeader`（类型）
+
+```cpp
+class VocHeader final {
+```
+
+VOC 文件头解析器。
+
+- 说明：文件头以 20 字节魔数 "Creative Voice File" + 0x1A 开头，紧跟 16 位小端的 头长度、版本号与校验值。数据块从头长度处开始，每块由 1 字节类型、 3 字节小端长度与块体组成；0 号块可能是静音块，8 号块表示扩展块。
+#### `VocHeader::VocHeader`（方法）
+
+```cpp
+VocHeader()
+```
+
+静态类，禁止实例化。
+
+#### `VocHeader::MagicSize`（字段）
+
+```cpp
+static constexpr SizeType MagicSize = 20
+```
+
+魔数长度（含 0x1A 结束符）。
+
+#### `VocHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const Byte* data, SizeType length) noexcept
+```
+
+判断是否为 VOC 文件。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：魔数匹配返回 true。
+#### `VocHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, VocHeaderFields& fields)
+```
+
+解析 VOC 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：解析成功返回 true。
+#### `VocHeader::VersionMajor`（方法）
+
+```cpp
+static UInt8 VersionMajor(UInt16 version) noexcept
+```
+
+取主版本号。
+
+- 参数 `version`：版本字段。
+- 返回：高字节。
+#### `VocHeader::VersionMinor`（方法）
+
+```cpp
+static UInt8 VersionMinor(UInt16 version) noexcept
+```
+
+取次版本号。
+
+- 参数 `version`：版本字段。
+- 返回：低字节。
+## ASL/Formats/VorbisComment.h
+
+#### `VorbisCommentBlock`（类型）
+
+```cpp
+struct VorbisCommentBlock {
+```
+
+Vorbis 注释块。
+
+#### `VorbisCommentBlock::Vendor`（字段）
+
+```cpp
+String Vendor
+```
+
+编码器名称。
+
+#### `VorbisCommentBlock::Comments`（字段）
+
+```cpp
+Collections::List<String> Comments
+```
+
+全部 "KEY=value" 条目。
+
+#### `VorbisComment`（类型）
+
+```cpp
+class VorbisComment final {
+```
+
+Vorbis 注释解析器。
+
+- 说明：块布局是小端长度前缀加原始字节：厂商串长度、厂商串、条目数， 然后是每条目（长度 + "KEY=value"）。键名大小写不敏感， 因此查找时把两边都折叠再比较，但条目本身按原样保留。
+#### `VorbisComment::VorbisComment`（方法）
+
+```cpp
+VorbisComment()
+```
+
+静态类，禁止实例化。
+
+#### `VorbisComment::Parse`（方法）
+
+```cpp
+static SizeType Parse(const Byte* data, SizeType length, VorbisCommentBlock& block)
+```
+
+解析注释块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `block`：输出注释块。
+- 返回：解析出的条目个数。
+#### `VorbisComment::ValueOf`（方法）
+
+```cpp
+static String ValueOf(const VorbisCommentBlock& block, StringView key)
+```
+
+按键名取第一个匹配的值。
+
+- 参数 `block`：注释块。
+- 参数 `key`：键名（大小写不敏感）。
+- 返回：值；缺失返回空串。
+## ASL/Formats/Vp9Frame.h
+
+#### `Vp9FrameInfo`（类型）
+
+```cpp
+struct Vp9FrameInfo {
+```
+
+VP9 帧标记与帧类型。
+
+#### `Vp9FrameInfo::FrameMarker`（字段）
+
+```cpp
+UInt8 FrameMarker
+```
+
+帧标记（0x2，2 位）。
+
+#### `Vp9FrameInfo::Profile`（字段）
+
+```cpp
+UInt8 Profile
+```
+
+profile（0-3）。
+
+#### `Vp9FrameInfo::KeyFrame`（字段）
+
+```cpp
+bool KeyFrame = false
+```
+
+是否关键帧。
+
+#### `Vp9FrameInfo::ShowFrame`（字段）
+
+```cpp
+bool ShowFrame = false
+```
+
+是否显示帧。
+
+#### `Vp9FrameInfo::ErrorResilient`（字段）
+
+```cpp
+bool ErrorResilient = false
+```
+
+是否错误隐藏帧。
+
+#### `Vp9FrameInfo::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize = 1
+```
+
+帧头长度（字节，至少 1）。
+
+#### `Vp9Frame`（类型）
+
+```cpp
+class Vp9Frame final {
+```
+
+VP9 帧头解析器。
+
+#### `Vp9Frame::Vp9Frame`（方法）
+
+```cpp
+Vp9Frame()
+```
+
+静态类，禁止实例化。
+
+#### `Vp9Frame::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, Vp9FrameInfo& info) noexcept
+```
+
+解析帧头首字节（及 profile 位）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：帧标记正确返回 true。
+## ASL/Formats/VrrpHeader.h
+
+#### `VrrpHeaderInfo`（类型）
+
+```cpp
+struct VrrpHeaderInfo {
+```
+
+VRRP 通告报文头字段。
+
+#### `VrrpHeaderInfo::Version`（字段）
+
+```cpp
+UInt8 Version
+```
+
+协议版本，VRRPv2 为 2，VRRPv3 为 3。
+
+#### `VrrpHeaderInfo::Type`（字段）
+
+```cpp
+UInt8 Type
+```
+
+报文类型，通告报文为 1。
+
+#### `VrrpHeaderInfo::Vrid`（字段）
+
+```cpp
+UInt8 Vrid
+```
+
+虚拟路由器标识，取值 1 至 255。
+
+#### `VrrpHeaderInfo::Priority`（字段）
+
+```cpp
+UInt8 Priority
+```
+
+本机优先级，取值 1 至 255，255 表示拥有虚拟 IP。
+
+#### `VrrpHeaderInfo::CountIp`（字段）
+
+```cpp
+UInt8 CountIp
+```
+
+通告中包含的虚拟 IP 地址个数。
+
+#### `VrrpHeaderInfo::AuthType`（字段）
+
+```cpp
+UInt8 AuthType
+```
+
+认证类型（0 无、1 明文、2 IP 认证头）。
+
+#### `VrrpHeaderInfo::AdverInt`（字段）
+
+```cpp
+UInt8 AdverInt
+```
+
+通告间隔，单位为秒（VRRPv2）。
+
+#### `VrrpHeaderInfo::Checksum`（字段）
+
+```cpp
+UInt16 Checksum
+```
+
+报文校验和。
+
+#### `VrrpHeader`（类型）
+
+```cpp
+class VrrpHeader final {
+```
+
+VRRP 报文头解析器。
+
+- 说明：VRRPv2 通告头固定 8 字节：首字节高 4 位为版本、低 4 位为类型， 之后依次是虚拟路由器标识、优先级、虚拟 IP 个数、认证类型、 通告间隔，最后 2 字节为校验和。虚拟 IP 地址紧随头部。
+#### `VrrpHeader::VrrpHeader`（方法）
+
+```cpp
+VrrpHeader()
+```
+
+静态类，禁止实例化。
+
+#### `VrrpHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, VrrpHeaderInfo& info) noexcept
+```
+
+解析通告报文头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：缓冲不小于 8 字节且版本与标识合法时返回 true。
+#### `VrrpHeader::Validate`（方法）
+
+```cpp
+static bool Validate(const Byte* data, SizeType length) noexcept
+```
+
+校验版本与虚拟路由器标识。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：版本为 2 或 3 且标识非零时返回 true。
 ## ASL/Formats/Warc.h
 
 #### `WarcHeader`（类型）
@@ -30118,6 +59377,198 @@ static String Write(const WarcFile& file)
 
 - 参数 `file`：WARC 文件。
 - 返回：WARC 文本；缺失内容长度或非法字段时返回空串。
+## ASL/Formats/WarcRecord.h
+
+#### `WarcHeaderRecord`（类型）
+
+```cpp
+struct WarcHeaderRecord {
+```
+
+WARC 记录头摘要。
+
+#### `WarcHeaderRecord::Version`（字段）
+
+```cpp
+String Version
+```
+
+协议版本（如 1.1）。
+
+#### `WarcHeaderRecord::RecordType`（字段）
+
+```cpp
+String RecordType
+```
+
+记录类型（response / request / warcinfo ...）。
+
+#### `WarcHeaderRecord::TargetUri`（字段）
+
+```cpp
+String TargetUri
+```
+
+目标 URI。
+
+#### `WarcHeaderRecord::Date`（字段）
+
+```cpp
+String Date
+```
+
+记录日期文本。
+
+#### `WarcHeaderRecord::ContentType`（字段）
+
+```cpp
+String ContentType
+```
+
+内容类型。
+
+#### `WarcHeaderRecord::ContentLength`（字段）
+
+```cpp
+UInt64 ContentLength
+```
+
+内容长度（字节）。
+
+#### `WarcHeaderRecord::HeaderCount`（字段）
+
+```cpp
+SizeType HeaderCount
+```
+
+记录头的配对条数。
+
+#### `WarcRecordParser`（类型）
+
+```cpp
+class WarcRecordParser final {
+```
+
+WARC 记录头解析器。
+
+- 说明：记录以 "WARC/1.1" 版本行开始，随后是 "字段: 值" 的头部，空行结束。 头部字段名大小写不敏感，长度字段是无符号十进制；正文不在这里解析， 调用方按 ContentLength 自行跳过。
+#### `WarcRecordParser::WarcRecordParser`（方法）
+
+```cpp
+WarcRecordParser()
+```
+
+静态类，禁止实例化。
+
+#### `WarcRecordParser::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, WarcHeaderRecord& record)
+```
+
+解析首个记录头。
+
+- 参数 `text`：记录文本。
+- 参数 `record`：输出摘要。
+- 返回：成功解析返回 true。
+## ASL/Formats/WasmModuleHeader.h
+
+#### `WasmSection`（类型）
+
+```cpp
+struct WasmSection {
+```
+
+WebAssembly 段。
+
+#### `WasmSection::Id`（字段）
+
+```cpp
+UInt8 Id
+```
+
+段 ID（1 type、2 import、3 function、10 code、11 data 等）。
+
+#### `WasmSection::Size`（字段）
+
+```cpp
+UInt32 Size
+```
+
+负载长度。
+
+#### `WasmSection::PayloadOffset`（字段）
+
+```cpp
+SizeType PayloadOffset
+```
+
+负载起始偏移。
+
+#### `WasmSection::Name`（方法）
+
+```cpp
+const char* Name() const noexcept
+```
+
+段名（按规范 ID 映射）。
+
+- 返回：静态名称；未知返回 "custom/unknown"。
+#### `WasmModuleHeader`（类型）
+
+```cpp
+class WasmModuleHeader final {
+```
+
+WebAssembly 模块头解析器。
+
+#### `WasmModuleHeader::WasmModuleHeader`（方法）
+
+```cpp
+WasmModuleHeader()
+```
+
+静态类，禁止实例化。
+
+#### `WasmModuleHeader::Magic`（字段）
+
+```cpp
+static constexpr UInt32 Magic = 0x6D736100u
+```
+
+魔法与版本。
+
+#### `WasmModuleHeader::Version`（字段）
+
+```cpp
+static constexpr UInt32 Version = 1
+```
+
+当前二进制版本。
+
+#### `WasmModuleHeader::Parse`（方法）
+
+```cpp
+static SizeType Parse(const Byte* data, SizeType count, Collections::List<WasmSection>& sections)
+```
+
+解析模块头与段表（不解码段内容）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `sections`：输出段表（先清空）。
+- 返回：段个数；头非法返回 0。
+#### `WasmModuleHeader::IsWasm`（方法）
+
+```cpp
+static bool IsWasm(const Byte* data, SizeType count) noexcept
+```
+
+判断缓冲是否为 wasm 模块。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：是 wasm 返回 true。
 ## ASL/Formats/WavAudio.h
 
 #### `WavFormat`（类型）
@@ -30224,6 +59675,338 @@ static String Write(const WavDocument& document)
 
 写出 WAVE 字节序列；非法文档返回空串。
 
+## ASL/Formats/WavPackHeader.h
+
+#### `WavPackHeader`（类型）
+
+```cpp
+struct WavPackHeader {
+```
+
+WavPack 块头摘要。
+
+#### `WavPackHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 wvpk 标识。
+
+#### `WavPackHeader::Version`（字段）
+
+```cpp
+UInt16 Version
+```
+
+格式版本（4 或 5）。
+
+#### `WavPackHeader::TotalSamples`（字段）
+
+```cpp
+UInt32 TotalSamples
+```
+
+整条流的样本总数。
+
+#### `WavPackHeader::BlockSamples`（字段）
+
+```cpp
+UInt32 BlockSamples
+```
+
+本块包含的样本数。
+
+#### `WavPackHeader::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+标志位（采样率索引、声道数、压缩模式等）。
+
+#### `WavPackHeader::BlockSize`（字段）
+
+```cpp
+SizeType BlockSize
+```
+
+块总字节数（含 32 字节头）。
+
+#### `WavPackHeaderParser`（类型）
+
+```cpp
+class WavPackHeaderParser final {
+```
+
+WavPack 块头解析器。
+
+- 说明：块头固定 32 字节：ckID、ckSize、version、两个单字节索引、total_samples、 block_index、block_samples、flags、crc。ckSize 不含前 8 字节， 因此块总长要加回去，才能定位下一个块。
+#### `WavPackHeaderParser::WavPackHeaderParser`（方法）
+
+```cpp
+WavPackHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `WavPackHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, WavPackHeader& header)
+```
+
+解析块头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `WavPackHeaderParser::Channels`（方法）
+
+```cpp
+static UInt32 Channels(const WavPackHeader& header) noexcept
+```
+
+从标志位取声道数。
+
+- 参数 `header`：头信息。
+- 返回：声道数（1 或 2）。
+## ASL/Formats/WavRiffChunk.h
+
+#### `WavRiffHeader`（类型）
+
+```cpp
+struct WavRiffHeader {
+```
+
+RIFF 文件头摘要。
+
+#### `WavRiffHeader::HasRiff`（字段）
+
+```cpp
+bool HasRiff = false
+```
+
+是否命中 RIFF 标识。
+
+#### `WavRiffHeader::RiffSize`（字段）
+
+```cpp
+UInt32 RiffSize
+```
+
+RIFF 长度字段。
+
+#### `WavRiffHeader::FormType`（字段）
+
+```cpp
+String FormType
+```
+
+表单类型（WAVE / AVI / WEBP ...）。
+
+#### `WavRiffChunk`（类型）
+
+```cpp
+struct WavRiffChunk {
+```
+
+一个 RIFF 子块。
+
+#### `WavRiffChunk::Id`（字段）
+
+```cpp
+String Id
+```
+
+块标识（fmt /data /LIST ...）。
+
+#### `WavRiffChunk::Size`（字段）
+
+```cpp
+UInt32 Size
+```
+
+块体长度。
+
+#### `WavRiffChunk::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+块体起始偏移。
+
+#### `WavRiffChunk::NextOffset`（字段）
+
+```cpp
+SizeType NextOffset
+```
+
+下一个块的偏移（已按偶数字节对齐）。
+
+#### `WavRiffChunkParser`（类型）
+
+```cpp
+class WavRiffChunkParser final {
+```
+
+RIFF 块解析器。
+
+- 说明：RIFF 子块只有"4 字节标识 + 4 字节小端长度 + 块体"， 但块体长度为奇数时尾部还有一个不对齐的填充字节， 因此下一个块的偏移要按 2 字节向上取整，否则后续标识会全部错位。
+#### `WavRiffChunkParser::WavRiffChunkParser`（方法）
+
+```cpp
+WavRiffChunkParser()
+```
+
+静态类，禁止实例化。
+
+#### `WavRiffChunkParser::ParseHeader`（方法）
+
+```cpp
+static bool ParseHeader(const Byte* data, SizeType length, WavRiffHeader& header)
+```
+
+解析 RIFF 文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `WavRiffChunkParser::ParseChunk`（方法）
+
+```cpp
+static bool ParseChunk(const Byte* data, SizeType length, SizeType offset, WavRiffChunk& chunk)
+```
+
+在给定偏移处解析一个子块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：子块起点。
+- 参数 `chunk`：输出子块。
+- 返回：成功返回 true。
+## ASL/Formats/WebAppManifest.h
+
+#### `WebAppIcon`（类型）
+
+```cpp
+struct WebAppIcon {
+```
+
+图标项。
+
+#### `WebAppIcon::Source`（字段）
+
+```cpp
+String Source
+```
+
+图标地址。
+
+#### `WebAppIcon::Sizes`（字段）
+
+```cpp
+String Sizes
+```
+
+尺寸（如 192x192）。
+
+#### `WebAppIcon::Type`（字段）
+
+```cpp
+String Type
+```
+
+类型（如 image/png）。
+
+#### `WebAppManifest`（类型）
+
+```cpp
+struct WebAppManifest {
+```
+
+Web App Manifest 摘要。
+
+#### `WebAppManifest::Name`（字段）
+
+```cpp
+String Name
+```
+
+name。
+
+#### `WebAppManifest::ShortName`（字段）
+
+```cpp
+String ShortName
+```
+
+short_name。
+
+#### `WebAppManifest::StartUrl`（字段）
+
+```cpp
+String StartUrl
+```
+
+start_url。
+
+#### `WebAppManifest::Display`（字段）
+
+```cpp
+String Display
+```
+
+display（standalone / fullscreen / minimal-ui / browser）。
+
+#### `WebAppManifest::ThemeColor`（字段）
+
+```cpp
+String ThemeColor
+```
+
+theme_color。
+
+#### `WebAppManifest::BackgroundColor`（字段）
+
+```cpp
+String BackgroundColor
+```
+
+background_color。
+
+#### `WebAppManifest::Icons`（字段）
+
+```cpp
+Collections::List<WebAppIcon> Icons
+```
+
+图标列表。
+
+#### `WebAppManifest::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, WebAppManifest& manifest, String* error = nullptr)
+```
+
+解析 manifest JSON。
+
+- 参数 `text`：JSON 文本。
+- 参数 `manifest`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `WebAppManifest::IsInstallable`（方法）
+
+```cpp
+bool IsInstallable() const
+```
+
+是否满足可安装的最基本条件（name/short_name 与 start_url）。
+
+- 返回：满足返回 true。
 ## ASL/Formats/WebVtt.h
 
 #### `WebVttCue`（类型）
@@ -30362,6 +60145,416 @@ static std::string FormatTime(UInt64 milliseconds)
 
 - 参数 `milliseconds`：毫秒数。
 - 返回：时间文本。
+## ASL/Formats/WebpChunk.h
+
+#### `WebpHeader`（类型）
+
+```cpp
+struct WebpHeader {
+```
+
+WebP 容器头。
+
+#### `WebpHeader::HasRiff`（字段）
+
+```cpp
+bool HasRiff = false
+```
+
+是否命中 RIFF 标识。
+
+#### `WebpHeader::RiffSize`（字段）
+
+```cpp
+UInt32 RiffSize
+```
+
+RIFF 长度字段。
+
+#### `WebpHeader::HasWebp`（字段）
+
+```cpp
+bool HasWebp = false
+```
+
+是否命中 WEBP 表单类型。
+
+#### `WebpChunk`（类型）
+
+```cpp
+struct WebpChunk {
+```
+
+WebP 子块。
+
+#### `WebpChunk::FourCc`（字段）
+
+```cpp
+String FourCc
+```
+
+四字符块名（VP8 / VP8L / VP8X / ALPH / ANIM ...）。
+
+#### `WebpChunk::Size`（字段）
+
+```cpp
+UInt32 Size
+```
+
+块体字节数。
+
+#### `WebpChunk::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+块体起始偏移。
+
+#### `WebpChunk::NextOffset`（字段）
+
+```cpp
+SizeType NextOffset
+```
+
+下一个块的偏移（已按偶数字节对齐）。
+
+#### `WebpChunkParser`（类型）
+
+```cpp
+class WebpChunkParser final {
+```
+
+WebP 块解析器。
+
+- 说明：WebP 沿用 RIFF 布局：RIFF + 长度 + WEBP，之后是若干"四字符块名 + 小端长度 + 块体"，长度为奇数时补一个填充字节。无损图是单个 VP8L，有损图是 VP8， 带 alpha、动画或元数据的扩展格式则以 VP8X 开头。
+#### `WebpChunkParser::WebpChunkParser`（方法）
+
+```cpp
+WebpChunkParser()
+```
+
+静态类，禁止实例化。
+
+#### `WebpChunkParser::ParseHeader`（方法）
+
+```cpp
+static bool ParseHeader(const Byte* data, SizeType length, WebpHeader& header)
+```
+
+解析容器头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `WebpChunkParser::ParseChunk`（方法）
+
+```cpp
+static bool ParseChunk(const Byte* data, SizeType length, SizeType offset, WebpChunk& chunk)
+```
+
+在给定偏移处解析子块。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：子块起点。
+- 参数 `chunk`：输出子块。
+- 返回：成功返回 true。
+## ASL/Formats/WebpImage.h
+
+#### `WebpInfo`（类型）
+
+```cpp
+struct WebpInfo {
+```
+
+WebP 图像信息。
+
+#### `WebpInfo::Extended`（字段）
+
+```cpp
+bool Extended = false
+```
+
+是否带 VP8X 扩展块。
+
+#### `WebpInfo::HasAlpha`（字段）
+
+```cpp
+bool HasAlpha = false
+```
+
+是否有 alpha。
+
+#### `WebpInfo::Animated`（字段）
+
+```cpp
+bool Animated = false
+```
+
+是否为动画。
+
+#### `WebpInfo::CanvasWidth`（字段）
+
+```cpp
+UInt32 CanvasWidth
+```
+
+画布宽度（VP8X 中为 1 基）。
+
+#### `WebpInfo::CanvasHeight`（字段）
+
+```cpp
+UInt32 CanvasHeight
+```
+
+画布高度。
+
+#### `WebpInfo::BitstreamType`（字段）
+
+```cpp
+char BitstreamType[5] = {0, 0, 0, 0, 0}
+```
+
+位流类型（"VP8 "、"VP8L" 或空）。
+
+#### `WebpImage`（类型）
+
+```cpp
+class WebpImage final {
+```
+
+WebP 容器解析器。
+
+#### `WebpImage::WebpImage`（方法）
+
+```cpp
+WebpImage()
+```
+
+静态类，禁止实例化。
+
+#### `WebpImage::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, WebpInfo& info) noexcept
+```
+
+解析 RIFF/WEBP 头部与首个位流块。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：是合法 WebP 返回 true。
+## ASL/Formats/WebvttSubtitles.h
+
+#### `WebvttCue`（类型）
+
+```cpp
+struct WebvttCue {
+```
+
+一条 WebVTT 字幕。
+
+#### `WebvttCue::Identifier`（字段）
+
+```cpp
+String Identifier
+```
+
+可选的 cue 标识。
+
+#### `WebvttCue::Start`（字段）
+
+```cpp
+String Start
+```
+
+起始时间戳。
+
+#### `WebvttCue::End`（字段）
+
+```cpp
+String End
+```
+
+结束时间戳。
+
+#### `WebvttCue::Text`（字段）
+
+```cpp
+String Text
+```
+
+正文（多行以换行拼接）。
+
+#### `WebvttDocument`（类型）
+
+```cpp
+struct WebvttDocument {
+```
+
+WebVTT 文件摘要。
+
+#### `WebvttDocument::HasHeader`（字段）
+
+```cpp
+bool HasHeader = false
+```
+
+是否以 WEBVTT 头开始。
+
+#### `WebvttDocument::Cues`（字段）
+
+```cpp
+Collections::List<WebvttCue> Cues
+```
+
+字幕列表。
+
+#### `WebvttSubtitles`（类型）
+
+```cpp
+class WebvttSubtitles final {
+```
+
+WebVTT 字幕解析器。
+
+- 说明：cue 以含 "-->" 的行为界，时间戳分列两侧；其后直到空行为正文。 含 "-->" 的上一行若不是空行也不是时间轴，就是 cue 标识。 NOTE/STYLE/REGION 块整块跳过，不计入字幕。
+#### `WebvttSubtitles::WebvttSubtitles`（方法）
+
+```cpp
+WebvttSubtitles()
+```
+
+静态类，禁止实例化。
+
+#### `WebvttSubtitles::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, WebvttDocument& document)
+```
+
+解析 WebVTT 文本。
+
+- 参数 `text`：文本。
+- 参数 `document`：输出摘要。
+- 返回：字幕条数。
+## ASL/Formats/WimHeader.h
+
+#### `WimHeader`（类型）
+
+```cpp
+class WimHeader final {
+```
+
+WIM 文件头解析工具。
+
+#### `WimHeader::WimHeader`（方法）
+
+```cpp
+WimHeader()
+```
+
+静态类，禁止实例化。
+
+#### `WimHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+WIM 头信息。
+
+#### `WimHeader::Info::HeaderSize`（字段）
+
+```cpp
+UInt32 HeaderSize
+```
+
+头长度（应为 208）。
+
+#### `WimHeader::Info::Version`（字段）
+
+```cpp
+UInt32 Version
+```
+
+格式版本。
+
+#### `WimHeader::Info::Flags`（字段）
+
+```cpp
+UInt32 Flags
+```
+
+标志位。
+
+#### `WimHeader::Info::ImageCount`（字段）
+
+```cpp
+UInt32 ImageCount
+```
+
+映像数量。
+
+#### `WimHeader::Info::PartNumber`（字段）
+
+```cpp
+UInt16 PartNumber
+```
+
+分卷编号。
+
+#### `WimHeader::Info::TotalParts`（字段）
+
+```cpp
+UInt16 TotalParts
+```
+
+总分卷数。
+
+#### `WimHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `WimHeader::HeaderSize`（方法）
+
+```cpp
+static SizeType HeaderSize() noexcept
+```
+
+返回 WIM 头固定长度。
+
+- 返回：208 字节。
+#### `WimHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否以 WIM 签名开头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `WimHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 WIM 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
 ## ASL/Formats/Wkt.h
 
 #### `Wkt`（类型）
@@ -30394,6 +60587,258 @@ static String Write(const GeoGeometry& geometry)
 
 - 参数 `geometry`：几何。
 - 返回：WKT 文本；不支持的类型返回空串。
+## ASL/Formats/WktGeometry.h
+
+#### `WktGeometryInfo`（类型）
+
+```cpp
+struct WktGeometryInfo {
+```
+
+WKT 几何摘要。
+
+#### `WktGeometryInfo::Type`（字段）
+
+```cpp
+String Type
+```
+
+几何类型名（大写，如 POINT、LINESTRING、POLYGON）。
+
+#### `WktGeometryInfo::CoordinateCount`（字段）
+
+```cpp
+SizeType CoordinateCount
+```
+
+坐标点个数（按逗号分隔计数）。
+
+#### `WktGeometryInfo::Dimension`（字段）
+
+```cpp
+SizeType Dimension
+```
+
+每个坐标的分量个数，二维为 2，带高程或测量值为 3。
+
+#### `WktGeometry`（类型）
+
+```cpp
+class WktGeometry final {
+```
+
+WKT 几何文本解析器。
+
+- 说明：WKT 以类型关键字开头，随后是可选维度标记与括号内的坐标序列， 例如 POINT (1 2)、LINESTRING (1 2, 3 4)、POINT Z (1 2 3)。 本解析器只统计类型名、坐标点个数与分量个数，不构造几何对象。
+#### `WktGeometry::WktGeometry`（方法）
+
+```cpp
+WktGeometry()
+```
+
+静态类，禁止实例化。
+
+#### `WktGeometry::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, WktGeometryInfo& info)
+```
+
+解析 WKT 几何文本。
+
+- 参数 `text`：WKT 文本。
+- 参数 `info`：输出摘要。
+- 返回：存在类型名与成对括号时返回 true。
+#### `WktGeometry::GeometryType`（方法）
+
+```cpp
+static String GeometryType(StringView text)
+```
+
+取出类型关键字。
+
+- 参数 `text`：WKT 文本。
+- 返回：开头连续的字母组成的类型名；开头不是字母时返回空串。
+#### `WktGeometry::CountCoordinates`（方法）
+
+```cpp
+static SizeType CountCoordinates(StringView body) noexcept
+```
+
+统计括号内以逗号分隔的坐标个数。
+
+- 参数 `body`：括号内的正文。
+- 返回：坐标个数；正文为空时返回 0。
+## ASL/Formats/Woff2Header.h
+
+#### `Woff2HeaderInfo`（类型）
+
+```cpp
+struct Woff2HeaderInfo {
+```
+
+WOFF2 文件头字段。
+
+#### `Woff2HeaderInfo::Flavor`（字段）
+
+```cpp
+UInt32 Flavor
+```
+
+原始字体格式（flavor），如 OTTO 表示 CFF 轮廓。
+
+#### `Woff2HeaderInfo::Length`（字段）
+
+```cpp
+UInt32 Length
+```
+
+整个 WOFF2 文件的字节长度。
+
+#### `Woff2HeaderInfo::NumTables`（字段）
+
+```cpp
+UInt16 NumTables
+```
+
+表目录项数量。
+
+#### `Woff2HeaderInfo::Reserved`（字段）
+
+```cpp
+UInt16 Reserved
+```
+
+保留字段，必须为 0。
+
+#### `Woff2HeaderInfo::TotalSfntSize`（字段）
+
+```cpp
+UInt32 TotalSfntSize
+```
+
+解压后 sfnt 的总字节数。
+
+#### `Woff2Header`（类型）
+
+```cpp
+class Woff2Header final {
+```
+
+WOFF2 文件头解析器。
+
+- 说明：WOFF2 头固定 48 字节，全部字段按大端存放，开头是魔数 wOF2。 紧随其后是 flavor、文件长度、表数量、保留字段与解压后的 sfnt 大小；本解析器只读取这前 20 字节，足以判断文件与解压规模。
+#### `Woff2Header::Woff2Header`（方法）
+
+```cpp
+Woff2Header()
+```
+
+静态类，禁止实例化。
+
+#### `Woff2Header::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Woff2HeaderInfo& info) noexcept
+```
+
+解析文件头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `info`：输出字段。
+- 返回：魔数正确且缓冲不小于 20 字节时返回 true。
+#### `Woff2Header::Validate`（方法）
+
+```cpp
+static bool Validate(const Byte* data, SizeType length) noexcept
+```
+
+校验魔数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前 4 字节为 wOF2 且缓冲不小于 20 字节时返回 true。
+## ASL/Formats/WwwAuthenticateHeader.h
+
+#### `WwwAuthenticateHeaderInfo`（类型）
+
+```cpp
+struct WwwAuthenticateHeaderInfo {
+```
+
+WWW-Authenticate 头字段。
+
+#### `WwwAuthenticateHeaderInfo::Scheme`（字段）
+
+```cpp
+String Scheme
+```
+
+认证方案（Basic / Bearer / Digest / Negotiate）。
+
+#### `WwwAuthenticateHeaderInfo::Realm`（字段）
+
+```cpp
+String Realm
+```
+
+realm 参数；未给出为空串。
+
+#### `WwwAuthenticateHeaderInfo::Nonce`（字段）
+
+```cpp
+String Nonce
+```
+
+nonce 参数（Digest 用）。
+
+#### `WwwAuthenticateHeaderInfo::Error`（字段）
+
+```cpp
+String Error
+```
+
+error 参数（Bearer 用）。
+
+#### `WwwAuthenticateHeader`（类型）
+
+```cpp
+class WwwAuthenticateHeader final {
+```
+
+WWW-Authenticate 头解析器。
+
+- 说明：头值形如 Bearer realm="api", error="invalid_token"。第一个词是认证方案， 之后是逗号分隔的 auth-param；参数值可能带双引号也可能不带。 本解析器只处理第一个挑战，不处理逗号分隔的多方案。
+#### `WwwAuthenticateHeader::WwwAuthenticateHeader`（方法）
+
+```cpp
+WwwAuthenticateHeader()
+```
+
+静态类，禁止实例化。
+
+#### `WwwAuthenticateHeader::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, WwwAuthenticateHeaderInfo& info)
+```
+
+解析 WWW-Authenticate 头。
+
+- 参数 `header`：头值。
+- 参数 `info`：输出字段。
+- 返回：能取出非空方案返回 true。
+#### `WwwAuthenticateHeader::IsKnownScheme`（方法）
+
+```cpp
+static bool IsKnownScheme(StringView scheme)
+```
+
+判断方案是否是常见认证方案。
+
+- 参数 `scheme`：方案名。
+- 返回：Basic / Bearer / Digest / Negotiate 之一返回 true。
 ## ASL/Formats/X12Edi.h
 
 #### `X12Segment`（类型）
@@ -30466,6 +60911,95 @@ static String Write(const X12Document& document)
 
 - 参数 `document`：交换文档。
 - 返回：X12 文本；非法段时返回空串。
+## ASL/Formats/X3dScene.h
+
+#### `X3dSceneSummary`（类型）
+
+```cpp
+struct X3dSceneSummary {
+```
+
+X3D 场景摘要。
+
+#### `X3dSceneSummary::Version`（字段）
+
+```cpp
+String Version
+```
+
+规范版本（version 属性）。
+
+#### `X3dSceneSummary::Profile`（字段）
+
+```cpp
+String Profile
+```
+
+档次（profile 属性）。
+
+#### `X3dSceneSummary::ShapeCount`（字段）
+
+```cpp
+SizeType ShapeCount
+```
+
+Shape 节点个数。
+
+#### `X3dSceneSummary::TransformCount`（字段）
+
+```cpp
+SizeType TransformCount
+```
+
+Transform 节点个数。
+
+#### `X3dSceneSummary::GroupCount`（字段）
+
+```cpp
+SizeType GroupCount
+```
+
+Group 节点个数。
+
+#### `X3dScene`（类型）
+
+```cpp
+class X3dScene final {
+```
+
+X3D 场景解析器。
+
+- 说明：X3D 的节点名字母大小写敏感，但实际文件里既有 <Shape> 也有 <shape>，所以比较前统一折叠到小写。遍历整棵树并按名字计数， 不区分节点出现在 Scene 的哪一层。
+#### `X3dScene::X3dScene`（方法）
+
+```cpp
+X3dScene()
+```
+
+静态类，禁止实例化。
+
+#### `X3dScene::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, X3dSceneSummary& summary, String* error = nullptr)
+```
+
+解析 X3D 文档。
+
+- 参数 `text`：XML 文本。
+- 参数 `summary`：输出摘要。
+- 参数 `error`：可选错误说明。
+- 返回：成功返回 true。
+#### `X3dScene::RenderableCount`（方法）
+
+```cpp
+static SizeType RenderableCount(const X3dSceneSummary& summary) noexcept
+```
+
+可渲染节点总数。
+
+- 参数 `summary`：摘要。
+- 返回：Shape 节点个数。
 ## ASL/Formats/Xbel.h
 
 #### `XbelNodeKind`（类型）
@@ -30668,6 +61202,423 @@ static String Write(const XbelDocument& document)
 
 - 参数 `document`：文档。
 - 返回：XBEL 文本。
+## ASL/Formats/XbmImage.h
+
+#### `XbmImageFields`（类型）
+
+```cpp
+struct XbmImageFields {
+```
+
+XBM 图像字段。
+
+#### `XbmImageFields::Name`（字段）
+
+```cpp
+String Name
+```
+
+符号前缀（即 width/height 之前的名字）。
+
+#### `XbmImageFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（像素）。
+
+#### `XbmImageFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（像素）。
+
+#### `XbmImageFields::HasBits`（字段）
+
+```cpp
+bool HasBits = false
+```
+
+是否存在位数组声明。
+
+#### `XbmImage`（类型）
+
+```cpp
+class XbmImage final {
+```
+
+XBM 文本头解析器。
+
+- 说明：XBM 是 C 源码形式的单色位图，头部形如： `#define 名字_width 宽`、`#define 名字_height 高`， 随后是 `static unsigned char 名字_bits[] = { ... }`。 这里只用字符串扫描取前缀与宽高，不解析位数组内容。
+#### `XbmImage::XbmImage`（方法）
+
+```cpp
+XbmImage()
+```
+
+静态类，禁止实例化。
+
+#### `XbmImage::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, XbmImageFields& fields)
+```
+
+解析 XBM 文本头。
+
+- 参数 `text`：文件全文。
+- 参数 `fields`：输出字段。
+- 返回：找到宽高定义返回 true。
+#### `XbmImage::LooksLikeXbm`（方法）
+
+```cpp
+static bool LooksLikeXbm(StringView text) noexcept
+```
+
+粗略判断文本是否像 XBM。
+
+- 参数 `text`：文件全文。
+- 返回：同时含 #define 与 _bits 返回 true。
+#### `XbmImage::IsValid`（方法）
+
+```cpp
+static bool IsValid(const XbmImageFields& fields) noexcept
+```
+
+判断字段是否构成有效图像。
+
+- 参数 `fields`：字段。
+- 返回：宽高都非零返回 true。
+## ASL/Formats/XcfHeader.h
+
+#### `XcfFields`（类型）
+
+```cpp
+struct XcfFields {
+```
+
+XCF 头部字段。
+
+#### `XcfFields::Version`（字段）
+
+```cpp
+String Version
+```
+
+版本串：v001 起用整数坐标，早期为 file。
+
+#### `XcfFields::Width`（字段）
+
+```cpp
+UInt32 Width
+```
+
+图像宽度（大端）。
+
+#### `XcfFields::Height`（字段）
+
+```cpp
+UInt32 Height
+```
+
+图像高度（大端）。
+
+#### `XcfFields::BaseType`（字段）
+
+```cpp
+UInt32 BaseType
+```
+
+基础类型：0 RGB、1 灰度、2 索引。
+
+#### `XcfHeader`（类型）
+
+```cpp
+class XcfHeader final {
+```
+
+XCF 头部解析器。
+
+- 说明：偏移 0 起是 9 字节魔数 "gimp xcf "，偏移 9 起是 4 字符版本串（v001 或 file），偏移 13 是它的 NUL 终止符，偏移 14、18、22 分别是大端表示的宽、 高与基础类型。
+#### `XcfHeader::XcfHeader`（方法）
+
+```cpp
+XcfHeader()
+```
+
+静态类，禁止实例化。
+
+#### `XcfHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, XcfFields& fields)
+```
+
+解析 XCF 头部。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `fields`：输出字段。
+- 返回：魔数、版本串与尺寸都合法时返回 true。
+#### `XcfHeader::HasMagic`（方法）
+
+```cpp
+static bool HasMagic(const Byte* data, SizeType length) noexcept
+```
+
+判断缓冲是否以 "gimp xcf " 开头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：前 9 字节匹配时返回 true。
+#### `XcfHeader::IsRgb`（方法）
+
+```cpp
+static bool IsRgb(const XcfFields& fields) noexcept
+```
+
+判断是否为 RGB 图像。
+
+- 参数 `fields`：字段。
+- 返回：基础类型为 0 时返回 true。
+## ASL/Formats/XmModule.h
+
+#### `XmModule`（类型）
+
+```cpp
+struct XmModule {
+```
+
+XM 模块头摘要。
+
+#### `XmModule::Name`（字段）
+
+```cpp
+String Name
+```
+
+模块名（20 字节）。
+
+#### `XmModule::Tracker`（字段）
+
+```cpp
+String Tracker
+```
+
+跟踪器名（20 字节）。
+
+#### `XmModule::Version`（字段）
+
+```cpp
+UInt16 Version
+```
+
+格式版本（0x0104 等）。
+
+#### `XmModule::SongLength`（字段）
+
+```cpp
+UInt16 SongLength
+```
+
+歌曲长度（订单表条目数）。
+
+#### `XmModule::ChannelCount`（字段）
+
+```cpp
+UInt16 ChannelCount
+```
+
+声道数。
+
+#### `XmModule::PatternCount`（字段）
+
+```cpp
+UInt16 PatternCount
+```
+
+模式个数。
+
+#### `XmModule::InstrumentCount`（字段）
+
+```cpp
+UInt16 InstrumentCount
+```
+
+乐器个数。
+
+#### `XmModule::InitialSpeed`（字段）
+
+```cpp
+UInt16 InitialSpeed
+```
+
+初始速度。
+
+#### `XmModule::InitialTempo`（字段）
+
+```cpp
+UInt16 InitialTempo
+```
+
+初始节拍（BPM）。
+
+#### `XmModule::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中扩展模块标识。
+
+#### `XmModuleParser`（类型）
+
+```cpp
+class XmModuleParser final {
+```
+
+XM 模块头解析器。
+
+- 说明：文件以 17 字节的 "Extended Module: " 标识开头，随后是 20 字节模块名、 0x1A 分隔符、20 字节跟踪器名，再之后是小端字段。 头部长度字段（偏移 60）在规范里固定为 276，但读取时仍以实际字段为准。
+#### `XmModuleParser::XmModuleParser`（方法）
+
+```cpp
+XmModuleParser()
+```
+
+静态类，禁止实例化。
+
+#### `XmModuleParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, XmModule& module)
+```
+
+解析模块头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `module`：输出头信息。
+- 返回：成功返回 true。
+#### `XmModuleParser::IsModernVersion`（方法）
+
+```cpp
+static bool IsModernVersion(const XmModule& module) noexcept
+```
+
+判断是否为新版（1.04 及以上）格式。
+
+- 参数 `module`：头信息。
+- 返回：版本不低于 0x0104 返回 true。
+## ASL/Formats/XmppJid.h
+
+#### `XmppJidInfo`（类型）
+
+```cpp
+struct XmppJidInfo {
+```
+
+JID 字段。
+
+#### `XmppJidInfo::Node`（字段）
+
+```cpp
+String Node
+```
+
+本地部分（@ 之前）。
+
+#### `XmppJidInfo::Domain`（字段）
+
+```cpp
+String Domain
+```
+
+域部分（必填）。
+
+#### `XmppJidInfo::Resource`（字段）
+
+```cpp
+String Resource
+```
+
+资源部分（/ 之后）。
+
+#### `XmppJidInfo::HasNode`（字段）
+
+```cpp
+bool HasNode = false
+```
+
+是否含本地部分。
+
+#### `XmppJidInfo::HasResource`（字段）
+
+```cpp
+bool HasResource = false
+```
+
+是否含资源部分。
+
+#### `XmppJidInfo::IsValid`（字段）
+
+```cpp
+bool IsValid = false
+```
+
+是否合法。
+
+#### `XmppJid`（类型）
+
+```cpp
+class XmppJid final {
+```
+
+XMPP JID 解析器。
+
+- 说明：格式为 [node@]domain[/resource]。分隔符是第一个 '@' 与第一个 '/'， 资源部分允许再含 '@' 与 '/'，本地部分不允许。Bare JID 去掉资源部分。
+#### `XmppJid::XmppJid`（方法）
+
+```cpp
+XmppJid()
+```
+
+静态类，禁止实例化。
+
+#### `XmppJid::Parse`（方法）
+
+```cpp
+static bool Parse(StringView jid, XmppJidInfo& info)
+```
+
+解析 JID。
+
+- 参数 `jid`：JID 文本。
+- 参数 `info`：输出字段。
+- 返回：域部分非空且各段自洽时返回 true。
+#### `XmppJid::Bare`（方法）
+
+```cpp
+static String Bare(StringView jid)
+```
+
+取 Bare JID（去掉资源部分）。
+
+- 参数 `jid`：JID 文本。
+- 返回：规范化后的 bare JID；非法输入返回空串。
+#### `XmppJid::IsFullJid`（方法）
+
+```cpp
+static bool IsFullJid(StringView jid)
+```
+
+判断 JID 是否带资源部分。
+
+- 参数 `jid`：JID 文本。
+- 返回：含非空资源部分返回 true。
 ## ASL/Formats/Xspf.h
 
 #### `XspfTrack`（类型）
@@ -30772,6 +61723,310 @@ static String Write(const XspfPlaylist& playlist)
 
 - 参数 `playlist`：播放列表。
 - 返回：XML 文本；曲目缺 location 或 duration 非法时返回空串。
+## ASL/Formats/XzHeader.h
+
+#### `XzHeader`（类型）
+
+```cpp
+struct XzHeader {
+```
+
+xz 流头摘要。
+
+#### `XzHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 FD 37 7A 58 5A 00 魔数。
+
+#### `XzHeader::StreamFlags`（字段）
+
+```cpp
+UInt8 StreamFlags
+```
+
+流标志（高 4 位为校验类型）。
+
+#### `XzHeader::CheckType`（字段）
+
+```cpp
+UInt8 CheckType
+```
+
+校验类型（0 无、1 CRC32、4 CRC64、10 SHA-256）。
+
+#### `XzHeader::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+头长度（固定 12 字节）。
+
+#### `XzFooter`（类型）
+
+```cpp
+struct XzFooter {
+```
+
+xz 流尾摘要。
+
+#### `XzFooter::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+尾部魔数 YZ 是否命中。
+
+#### `XzFooter::IndexSize`（字段）
+
+```cpp
+UInt32 IndexSize
+```
+
+索引区大小（不含填充）。
+
+#### `XzFooter::StreamFlags`（字段）
+
+```cpp
+UInt8 StreamFlags
+```
+
+反向读取的流标志。
+
+#### `XzHeaderParser`（类型）
+
+```cpp
+class XzHeaderParser final {
+```
+
+xz 容器头解析器。
+
+- 说明：流头是 6 字节魔数 + 2 字节流标志 + 4 字节 CRC32；尾部是 4 字节 CRC32 + 4 字节反向索引大小 + 2 字节流标志 + "YZ"。尾部字段按小端读取， 索引大小与实际索引字节数一致，因此可以据此定位块表。
+#### `XzHeaderParser::XzHeaderParser`（方法）
+
+```cpp
+XzHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `XzHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, XzHeader& header)
+```
+
+解析流头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
+#### `XzHeaderParser::ParseFooter`（方法）
+
+```cpp
+static bool ParseFooter(const Byte* data, SizeType length, XzFooter& footer)
+```
+
+解析流尾。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `footer`：输出尾部信息。
+- 返回：成功返回 true。
+## ASL/Formats/XzStream.h
+
+#### `XzStreamInfo`（类型）
+
+```cpp
+struct XzStreamInfo {
+```
+
+XZ 流头信息。
+
+#### `XzStreamInfo::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+魔数是否正确。
+
+#### `XzStreamInfo::StreamFlags`（字段）
+
+```cpp
+UInt8 StreamFlags
+```
+
+流标志（校验类型等高 4 位）。
+
+#### `XzStreamInfo::CheckType`（字段）
+
+```cpp
+UInt8 CheckType
+```
+
+校验类型（0 无、1 CRC32、4 CRC64、10 SHA-256）。
+
+#### `XzStreamInfo::HeaderCrcValid`（字段）
+
+```cpp
+bool HeaderCrcValid = false
+```
+
+流头 CRC32 是否校验通过。
+
+#### `XzStreamInfo::DataOffset`（字段）
+
+```cpp
+SizeType DataOffset
+```
+
+数据起始偏移（含头 CRC 后）。
+
+#### `XzStream`（类型）
+
+```cpp
+class XzStream final {
+```
+
+XZ 流头解析器。
+
+#### `XzStream::XzStream`（方法）
+
+```cpp
+XzStream()
+```
+
+静态类，禁止实例化。
+
+#### `XzStream::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, XzStreamInfo& info) noexcept
+```
+
+解析 XZ 流头（魔数 + 流标志 + CRC32）。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：魔数正确返回 true。
+#### `XzStream::IsXz`（方法）
+
+```cpp
+static bool IsXz(const Byte* data, SizeType count) noexcept
+```
+
+判断缓冲是否以 XZ 魔数开头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：是 XZ 返回 true。
+## ASL/Formats/XzStreamHeader.h
+
+#### `XzStreamHeader`（类型）
+
+```cpp
+class XzStreamHeader final {
+```
+
+XZ 流头解析工具。
+
+#### `XzStreamHeader::XzStreamHeader`（方法）
+
+```cpp
+XzStreamHeader()
+```
+
+静态类，禁止实例化。
+
+#### `XzStreamHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+XZ 流头信息。
+
+#### `XzStreamHeader::Info::FlagByte0`（字段）
+
+```cpp
+UInt8 FlagByte0
+```
+
+流标志第一个字节。
+
+#### `XzStreamHeader::Info::CheckType`（字段）
+
+```cpp
+UInt8 CheckType
+```
+
+校验类型字节。
+
+#### `XzStreamHeader::Info::HeaderCrc`（字段）
+
+```cpp
+UInt32 HeaderCrc
+```
+
+CRC32 字段值。
+
+#### `XzStreamHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `XzStreamHeader::HeaderSize`（方法）
+
+```cpp
+static SizeType HeaderSize() noexcept
+```
+
+返回流头长度。
+
+- 返回：固定 12 字节。
+#### `XzStreamHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否为 XZ 流头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `XzStreamHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析 XZ 流头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：成功返回 true。
+#### `XzStreamHeader::CheckName`（方法）
+
+```cpp
+static StringView CheckName(UInt8 checkType) noexcept
+```
+
+返回校验类型名称。
+
+- 参数 `checkType`：类型字节。
+- 返回：名称视图。
 ## ASL/Formats/YEnc.h
 
 #### `YEncFileInfo`（类型）
@@ -31100,6 +62355,364 @@ static Serialization::JsonValue Parse(const StringView& text)
 
 - 参数 `text`：YAML 文本。
 - 返回：JSON 值（失败为 null）。
+## ASL/Formats/YamlDump.h
+
+#### `YamlEntry`（类型）
+
+```cpp
+struct YamlEntry {
+```
+
+YAML 中的一条扁平行。
+
+#### `YamlEntry::Key`（字段）
+
+```cpp
+String Key
+```
+
+键；列表项为空。
+
+#### `YamlEntry::Value`（字段）
+
+```cpp
+String Value
+```
+
+值（已去引号）。
+
+#### `YamlEntry::Indent`（字段）
+
+```cpp
+SizeType Indent
+```
+
+行首缩进空格数。
+
+#### `YamlDump`（类型）
+
+```cpp
+class YamlDump final {
+```
+
+YAML 扁平键值扫描器。
+
+- 说明：只处理最常见的两层：缩进决定层级、一行一个键值、以 "- " 开头的是列表项、 引号包裹的值去掉引号。"---" 与 "..." 文档分隔、注释行被跳过。 不做锚点、块标量与多行折叠，因此适合读配置而不是完整 YAML。
+#### `YamlDump::YamlDump`（方法）
+
+```cpp
+YamlDump()
+```
+
+静态类，禁止实例化。
+
+#### `YamlDump::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Collections::List<YamlEntry>& entries)
+```
+
+解析 YAML 文本。
+
+- 参数 `text`：文本。
+- 参数 `entries`：输出条目列表（追加写入）。
+- 返回：新增条目个数。
+## ASL/Formats/YamlFrontMatter.h
+
+#### `FrontMatterSplit`（类型）
+
+```cpp
+struct FrontMatterSplit {
+```
+
+front matter 与正文的偏移。
+
+#### `FrontMatterSplit::Found`（字段）
+
+```cpp
+bool Found = false
+```
+
+是否找到 front matter。
+
+#### `FrontMatterSplit::MatterOffset`（字段）
+
+```cpp
+SizeType MatterOffset
+```
+
+front matter 内容起始（'---' 行之后）。
+
+#### `FrontMatterSplit::MatterLength`（字段）
+
+```cpp
+SizeType MatterLength
+```
+
+front matter 内容长度（不含两侧 ---）。
+
+#### `FrontMatterSplit::BodyOffset`（字段）
+
+```cpp
+SizeType BodyOffset
+```
+
+正文起始偏移。
+
+#### `YamlFrontMatter`（类型）
+
+```cpp
+class YamlFrontMatter final {
+```
+
+front matter 解析器。
+
+#### `YamlFrontMatter::YamlFrontMatter`（方法）
+
+```cpp
+YamlFrontMatter()
+```
+
+静态类，禁止实例化。
+
+#### `YamlFrontMatter::Split`（方法）
+
+```cpp
+static FrontMatterSplit Split(StringView text)
+```
+
+切分 front matter。
+
+- 参数 `text`：文档文本。
+- 返回：切分结果；无 front matter 时 BodyOffset 为 0。
+#### `YamlFrontMatter::Matter`（方法）
+
+```cpp
+static StringView Matter(StringView text)
+```
+
+取 front matter 内容视图。
+
+- 参数 `text`：文档文本。
+- 返回：内容视图；无 front matter 返回空视图。
+#### `YamlFrontMatter::Body`（方法）
+
+```cpp
+static StringView Body(StringView text)
+```
+
+取正文视图。
+
+- 参数 `text`：文档文本。
+- 返回：正文视图。
+## ASL/Formats/Zip64.h
+
+#### `Zip64EndRecord`（类型）
+
+```cpp
+struct Zip64EndRecord {
+```
+
+ZIP64 尾部记录摘要。
+
+#### `Zip64EndRecord::HasSignature`（字段）
+
+```cpp
+bool HasSignature = false
+```
+
+签名 0x06064B50 是否匹配。
+
+#### `Zip64EndRecord::RecordSize`（字段）
+
+```cpp
+UInt64 RecordSize
+```
+
+记录大小。
+
+#### `Zip64EndRecord::TotalEntries`（字段）
+
+```cpp
+UInt64 TotalEntries
+```
+
+此记录的条目总数。
+
+#### `Zip64EndRecord::CentralDirectorySize`（字段）
+
+```cpp
+UInt64 CentralDirectorySize
+```
+
+中央目录大小。
+
+#### `Zip64EndRecord::CentralDirectoryOffset`（字段）
+
+```cpp
+UInt64 CentralDirectoryOffset
+```
+
+中央目录起始偏移。
+
+#### `Zip64`（类型）
+
+```cpp
+class Zip64 final {
+```
+
+ZIP64 解析器。
+
+#### `Zip64::Zip64`（方法）
+
+```cpp
+Zip64()
+```
+
+静态类，禁止实例化。
+
+#### `Zip64::EndSignature`（字段）
+
+```cpp
+static constexpr UInt32 EndSignature = 0x06064B50u
+```
+
+ZIP64 尾部记录签名。
+
+#### `Zip64::LocatorSignature`（字段）
+
+```cpp
+static constexpr UInt32 LocatorSignature = 0x07064B50u
+```
+
+ZIP64 定位器签名。
+
+#### `Zip64::ParseEnd`（方法）
+
+```cpp
+static bool ParseEnd(const Byte* data, SizeType count, Zip64EndRecord& record) noexcept
+```
+
+解析 ZIP64 尾部记录。
+
+- 参数 `data`：数据（从记录签名开始）。
+- 参数 `count`：字节数。
+- 参数 `record`：输出摘要。
+- 返回：签名匹配返回 true。
+#### `Zip64::ParseLocator`（方法）
+
+```cpp
+static bool ParseLocator(const Byte* data, SizeType count, UInt64& offset, UInt32& disk) noexcept
+```
+
+从定位器读取尾部记录偏移。
+
+- 参数 `data`：定位器数据（20 字节）。
+- 参数 `count`：字节数。
+- 参数 `offset`：输出尾部记录绝对偏移。
+- 参数 `disk`：输出磁盘号。
+- 返回：签名匹配返回 true。
+#### `Zip64::HasZip64Extra`（方法）
+
+```cpp
+static bool HasZip64Extra(const Byte* extra, SizeType count) noexcept
+```
+
+判断是否含 ZIP64 额外字段（头部 ID 0x0001）。
+
+- 参数 `extra`：额外字段数据。
+- 参数 `count`：字节数。
+- 返回：含 ZIP64 返回 true。
+## ASL/Formats/Zip64Extra.h
+
+#### `Zip64Extra`（类型）
+
+```cpp
+struct Zip64Extra {
+```
+
+Zip64 扩展字段内容。
+
+#### `Zip64Extra::Present`（字段）
+
+```cpp
+bool Present = false
+```
+
+是否存在 Zip64 扩展字段。
+
+#### `Zip64Extra::UncompressedSize`（字段）
+
+```cpp
+UInt64 UncompressedSize
+```
+
+原始（未压缩）大小。
+
+#### `Zip64Extra::CompressedSize`（字段）
+
+```cpp
+UInt64 CompressedSize
+```
+
+压缩后大小。
+
+#### `Zip64Extra::LocalHeaderOffset`（字段）
+
+```cpp
+UInt64 LocalHeaderOffset
+```
+
+本地文件头偏移。
+
+#### `Zip64Extra::DiskStart`（字段）
+
+```cpp
+UInt32 DiskStart
+```
+
+起始分卷号。
+
+#### `Zip64ExtraParser`（类型）
+
+```cpp
+class Zip64ExtraParser final {
+```
+
+ZIP 扩展字段解析器。
+
+- 说明：扩展区是一串"2 字节 ID + 2 字节长度 + 载荷"，Zip64 的 ID 是 0x0001。 其载荷只填"原头部里被置为 0xFFFFFFFF 的字段"，且顺序固定， 因此按顺序消费 8 字节即可，遇到长度不足就停止，不会越界。
+#### `Zip64ExtraParser::Zip64ExtraParser`（方法）
+
+```cpp
+Zip64ExtraParser()
+```
+
+静态类，禁止实例化。
+
+#### `Zip64ExtraParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, Zip64Extra& extra)
+```
+
+在扩展区中查找 Zip64 字段。
+
+- 参数 `data`：扩展区字节。
+- 参数 `length`：字节数。
+- 参数 `extra`：输出内容。
+- 返回：找到 Zip64 字段返回 true。
+#### `Zip64ExtraParser::Count`（方法）
+
+```cpp
+static SizeType Count(const Byte* data, SizeType length) noexcept
+```
+
+统计扩展字段个数。
+
+- 参数 `data`：扩展区字节。
+- 参数 `length`：字节数。
+- 返回：字段个数。
 ## ASL/Formats/ZipStore.h
 
 #### `ZipEntry`（类型）
@@ -31190,6 +62803,327 @@ static String Write(const ZipDocument& document)
 
 写出 ZIP 存储归档；非法文档返回空串。
 
+## ASL/Formats/ZstdBlockHeader.h
+
+#### `ZstdBlockHeader`（类型）
+
+```cpp
+class ZstdBlockHeader final {
+```
+
+Zstandard 帧头解析工具。
+
+#### `ZstdBlockHeader::ZstdBlockHeader`（方法）
+
+```cpp
+ZstdBlockHeader()
+```
+
+静态类，禁止实例化。
+
+#### `ZstdBlockHeader::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+Zstandard 帧头信息。
+
+#### `ZstdBlockHeader::Info::Magic`（字段）
+
+```cpp
+UInt32 Magic
+```
+
+帧魔数。
+
+#### `ZstdBlockHeader::Info::Descriptor`（字段）
+
+```cpp
+UInt8 Descriptor
+```
+
+帧头描述字节。
+
+#### `ZstdBlockHeader::Info::WindowDescriptor`（字段）
+
+```cpp
+UInt8 WindowDescriptor
+```
+
+窗口描述字节。
+
+#### `ZstdBlockHeader::Info::ContentSizeFlag`（字段）
+
+```cpp
+UInt8 ContentSizeFlag
+```
+
+内容大小标志。
+
+#### `ZstdBlockHeader::Info::SingleSegment`（字段）
+
+```cpp
+bool SingleSegment = false
+```
+
+是否单段帧。
+
+#### `ZstdBlockHeader::Info::ContentChecksum`（字段）
+
+```cpp
+bool ContentChecksum = false
+```
+
+是否带内容校验和。
+
+#### `ZstdBlockHeader::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `ZstdBlockHeader::Magic`（方法）
+
+```cpp
+static UInt32 Magic() noexcept
+```
+
+返回帧魔数。
+
+- 返回：魔数 0xFD2FB528。
+#### `ZstdBlockHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断数据是否以 Zstandard 魔数开头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `ZstdBlockHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, Info& info) noexcept
+```
+
+解析帧头描述与窗口描述。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `info`：输出信息。
+- 返回：合法返回 true。
+#### `ZstdBlockHeader::WindowSize`（方法）
+
+```cpp
+static UInt64 WindowSize(UInt8 descriptor) noexcept
+```
+
+由窗口描述字节计算窗口大小。
+
+- 参数 `descriptor`：窗口描述字节。
+- 返回：窗口字节数。
+## ASL/Formats/ZstdFrame.h
+
+#### `ZstdFrameInfo`（类型）
+
+```cpp
+struct ZstdFrameInfo {
+```
+
+Zstandard 帧信息。
+
+#### `ZstdFrameInfo::Skippable`（字段）
+
+```cpp
+bool Skippable = false
+```
+
+是否为可跳过帧（skippable）。
+
+#### `ZstdFrameInfo::SingleSegment`（字段）
+
+```cpp
+bool SingleSegment = false
+```
+
+是否为单段帧。
+
+#### `ZstdFrameInfo::HasChecksum`（字段）
+
+```cpp
+bool HasChecksum = false
+```
+
+是否带校验和。
+
+#### `ZstdFrameInfo::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+帧头长度（不含魔数）。
+
+#### `ZstdFrameInfo::WindowSize`（字段）
+
+```cpp
+UInt64 WindowSize
+```
+
+窗口大小（字节）。
+
+#### `ZstdFrameInfo::ContentSize`（字段）
+
+```cpp
+UInt64 ContentSize
+```
+
+解压后内容大小（0 表示未知）。
+
+#### `ZstdFrameInfo::DictionaryId`（字段）
+
+```cpp
+UInt32 DictionaryId
+```
+
+字典 ID（0 表示无）。
+
+#### `ZstdFrame`（类型）
+
+```cpp
+class ZstdFrame final {
+```
+
+Zstandard 帧头解析器。
+
+#### `ZstdFrame::ZstdFrame`（方法）
+
+```cpp
+ZstdFrame()
+```
+
+静态类，禁止实例化。
+
+#### `ZstdFrame::Magic`（字段）
+
+```cpp
+static constexpr UInt32 Magic = 0xFD2FB528u
+```
+
+帧魔数。
+
+#### `ZstdFrame::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType count, ZstdFrameInfo& info) noexcept
+```
+
+解析帧头。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `info`：输出信息。
+- 返回：合法返回 true。
+## ASL/Formats/ZstdFrameHeader.h
+
+#### `ZstdFrameHeader`（类型）
+
+```cpp
+struct ZstdFrameHeader {
+```
+
+Zstandard 帧头摘要。
+
+#### `ZstdFrameHeader::HasMagic`（字段）
+
+```cpp
+bool HasMagic = false
+```
+
+是否命中 28 B5 2F FD 魔数。
+
+#### `ZstdFrameHeader::Skippable`（字段）
+
+```cpp
+bool Skippable = false
+```
+
+是否为可跳过帧（skippable magic）。
+
+#### `ZstdFrameHeader::SingleSegment`（字段）
+
+```cpp
+bool SingleSegment = false
+```
+
+单段模式（无窗口描述符）。
+
+#### `ZstdFrameHeader::HasChecksum`（字段）
+
+```cpp
+bool HasChecksum = false
+```
+
+是否带内容校验和。
+
+#### `ZstdFrameHeader::ContentSize`（字段）
+
+```cpp
+UInt64 ContentSize
+```
+
+内容大小；0 表示未声明。
+
+#### `ZstdFrameHeader::DictionaryId`（字段）
+
+```cpp
+UInt32 DictionaryId
+```
+
+字典 ID；0 表示未使用字典。
+
+#### `ZstdFrameHeader::HeaderSize`（字段）
+
+```cpp
+SizeType HeaderSize
+```
+
+帧头总字节数。
+
+#### `ZstdFrameHeaderParser`（类型）
+
+```cpp
+class ZstdFrameHeaderParser final {
+```
+
+Zstandard 帧头解析器。
+
+- 说明：帧头描述符的两个高位给出"内容大小字段宽度"（0、1、2、4、8 字节）， 单段标志置位时窗口描述符被省略。字典 ID 宽度由另一组位决定， 因此必须按位依次消费，不能假设固定布局。
+#### `ZstdFrameHeaderParser::ZstdFrameHeaderParser`（方法）
+
+```cpp
+ZstdFrameHeaderParser()
+```
+
+静态类，禁止实例化。
+
+#### `ZstdFrameHeaderParser::Parse`（方法）
+
+```cpp
+static bool Parse(const Byte* data, SizeType length, ZstdFrameHeader& header)
+```
+
+解析帧头。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `header`：输出头信息。
+- 返回：成功返回 true。
 ## Extension/Formats/Csv.h
 
 #### `CsvOptions`（类型）

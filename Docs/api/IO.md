@@ -4,24 +4,26 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 64 |
-| 类型 / 别名 | 224 |
-| 方法 / 函数 | 1099 |
-| 字段 | 142 |
-| 枚举值 | 113 |
-| 符号总数 | 1578 |
-| 已文档化 | 1578 |
+| 头文件 | 75 |
+| 类型 / 别名 | 237 |
+| 方法 / 函数 | 1154 |
+| 字段 | 144 |
+| 枚举值 | 122 |
+| 符号总数 | 1657 |
+| 已文档化 | 1657 |
 
 ## 头文件
 
 - `ASL/IO/AtomicFile.h`
 - `ASL/IO/ByteSizeAlign.h`
 - `ASL/IO/Directory.h`
+- `ASL/IO/ExtensionLookup.h`
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
 - `ASL/IO/FileExtIs.h`
 - `ASL/IO/FileExtensionLower.h`
 - `ASL/IO/FileLock.h`
+- `ASL/IO/FileNameHashFast.h`
 - `ASL/IO/FileNameOnly.h`
 - `ASL/IO/FileNameStem.h`
 - `ASL/IO/FileSystem.h`
@@ -29,25 +31,34 @@
 - `ASL/IO/FileSystemWatcher.h`
 - `ASL/IO/IO.h`
 - `ASL/IO/LineAccumulator.h`
+- `ASL/IO/LineEndingKernels.h`
 - `ASL/IO/LineEndingNormalize.h`
 - `ASL/IO/LineEndingStyle.h`
 - `ASL/IO/LinePrefix.h`
 - `ASL/IO/LineTail.h`
+- `ASL/IO/NumberedLines.h`
 - `ASL/IO/ParentSegment.h`
 - `ASL/IO/Path.h`
 - `ASL/IO/PathCommonRoot.h`
+- `ASL/IO/PathCompareFast.h`
 - `ASL/IO/PathDepth.h`
 - `ASL/IO/PathExtension.h`
 - `ASL/IO/PathIsAbsoluteLite.h`
+- `ASL/IO/PathListSplitter.h`
+- `ASL/IO/PathMatchKernels.h`
 - `ASL/IO/PathNormalizeSlashes.h`
+- `ASL/IO/PathScanKernels.h`
+- `ASL/IO/PathSegmentScan.h`
 - `ASL/IO/PathSegments.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
 - `ASL/IO/RecordFraming.h`
 - `ASL/IO/Stream.h`
+- `ASL/IO/StreamScanKernels.h`
 - `ASL/IO/StripTrailingSlash.h`
 - `ASL/IO/TempDirectory.h`
+- `ASL/IO/TempNameGen.h`
 - `ASL/IO/TextReader.h`
 - `ASL/IO/Compression/Compression.h`
 - `ASL/IO/Compression/Deflate.h`
@@ -357,6 +368,126 @@ static void EnumerateFiles(const String& path, const String& pattern, bool recur
 
 递归枚举（深度优先，先文件后子目录）
 
+## ASL/IO/ExtensionLookup.h
+
+#### `ExtensionLookup`（类型）
+
+```cpp
+class ExtensionLookup final {
+```
+
+按扩展名做粗粒度分类（大小写不敏感）。
+
+- 说明：先定位最后一个 '.'，再按长度分派到固定字符串比较； 分类结果用于选择读取策略，避免反复做字符串比较。
+#### `ExtensionLookup::Category`（类型）
+
+```cpp
+enum class Category {
+```
+
+文件类别。
+
+#### `ExtensionLookup::Unknown`（枚举值）
+
+```cpp
+Unknown = 0
+```
+
+未知。
+
+#### `ExtensionLookup::Text`（枚举值）
+
+```cpp
+Text
+```
+
+纯文本。
+
+#### `ExtensionLookup::StructuredText`（枚举值）
+
+```cpp
+StructuredText
+```
+
+结构化文本（JSON/XML/INI 等）。
+
+#### `ExtensionLookup::SourceCode`（枚举值）
+
+```cpp
+SourceCode
+```
+
+源码。
+
+#### `ExtensionLookup::Image`（枚举值）
+
+```cpp
+Image
+```
+
+图像。
+
+#### `ExtensionLookup::Audio`（枚举值）
+
+```cpp
+Audio
+```
+
+音频。
+
+#### `ExtensionLookup::Video`（枚举值）
+
+```cpp
+Video
+```
+
+视频。
+
+#### `ExtensionLookup::Archive`（枚举值）
+
+```cpp
+Archive
+```
+
+归档/压缩。
+
+#### `ExtensionLookup::Binary`（枚举值）
+
+```cpp
+Binary
+```
+
+可执行/目标文件。
+
+#### `ExtensionLookup::ExtensionLookup`（方法）
+
+```cpp
+ExtensionLookup()
+```
+
+静态类，禁止实例化。
+
+#### `ExtensionLookup::Classify`（方法）
+
+```cpp
+static Category Classify(const char* path, SizeType length) noexcept
+```
+
+分类路径的扩展名。
+
+- 参数 `path`：路径或文件名。
+- 参数 `length`：长度。
+- 返回：类别。
+#### `ExtensionLookup::CategoryName`（方法）
+
+```cpp
+static const char* CategoryName(Category category) noexcept
+```
+
+取类别的短名。
+
+- 参数 `category`：类别。
+- 返回：静态字符串。
 ## ASL/IO/File.h
 
 #### `File`（类型）
@@ -1051,6 +1182,69 @@ bool Release() noexcept
 释放锁并关闭文件（幂等）。
 
 - 返回：原本持有锁并成功释放时 true。
+## ASL/IO/FileNameHashFast.h
+
+#### `FileNameHashFast`（类型）
+
+```cpp
+class FileNameHashFast final {
+```
+
+文件名的稳定哈希与等价判定。
+
+- 说明：目录索引常需要"文件名 → 桶"的映射；这里把 ASCII 大写折叠为小写后 做 FNV-1a，保证大小写不同的同名文件命中同一个桶。
+#### `FileNameHashFast::FileNameHashFast`（方法）
+
+```cpp
+FileNameHashFast()
+```
+
+静态类，禁止实例化。
+
+#### `FileNameHashFast::Hash`（方法）
+
+```cpp
+static UInt64 Hash(StringView name, bool ignoreCase = true) noexcept
+```
+
+计算文件名哈希。
+
+- 参数 `name`：文件名。
+- 参数 `ignoreCase`：是否忽略 ASCII 大小写。
+- 返回：64 位哈希。
+#### `FileNameHashFast::Equals`（方法）
+
+```cpp
+static bool Equals(StringView left, StringView right, bool ignoreCase = true) noexcept
+```
+
+比较两个文件名（可选忽略大小写）。
+
+- 参数 `left`：左文件名。
+- 参数 `right`：右文件名。
+- 参数 `ignoreCase`：是否忽略大小写。
+- 返回：相同返回 true。
+#### `FileNameHashFast::Bucket`（方法）
+
+```cpp
+static SizeType Bucket(StringView name, SizeType bucketCount) noexcept
+```
+
+映射到桶下标。
+
+- 参数 `name`：文件名。
+- 参数 `bucketCount`：桶数（2 的幂）。
+- 返回：桶下标。
+#### `FileNameHashFast::Extension`（方法）
+
+```cpp
+static StringView Extension(StringView name) noexcept
+```
+
+取扩展名（含点，大小写保留）。
+
+- 参数 `name`：文件名。
+- 返回：扩展名视图；无扩展名返回空视图。
 ## ASL/IO/FileNameOnly.h
 
 #### `FileNameOnly`（类型）
@@ -2341,6 +2535,76 @@ void Reset() noexcept
 
 清空状态。
 
+## ASL/IO/LineEndingKernels.h
+
+#### `LineEndingKernels`（类型）
+
+```cpp
+class LineEndingKernels final {
+```
+
+换行风格检测与转换内核工具。
+
+#### `LineEndingKernels::LineEndingKernels`（方法）
+
+```cpp
+LineEndingKernels()
+```
+
+静态类，禁止实例化。
+
+#### `LineEndingKernels::Detect`（方法）
+
+```cpp
+static UInt8 Detect(StringView text) noexcept
+```
+
+检测文本换行风格。
+
+- 参数 `text`：输入文本。
+- 返回：0 无换行、1 LF、2 CRLF、3 CR；多风格时 CRLF 优先。
+#### `LineEndingKernels::ToLf`（方法）
+
+```cpp
+static SizeType ToLf(StringView text, String& output)
+```
+
+把所有换行统一为 LF。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LineEndingKernels::ToCrlf`（方法）
+
+```cpp
+static SizeType ToCrlf(StringView text, String& output)
+```
+
+把所有换行统一为 CRLF。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LineEndingKernels::CountBreaks`（方法）
+
+```cpp
+static SizeType CountBreaks(StringView text) noexcept
+```
+
+统计换行中断序列数量。
+
+- 参数 `text`：输入文本。
+- 返回：换行数量。
+#### `LineEndingKernels::HasMixedEndings`（方法）
+
+```cpp
+static bool HasMixedEndings(StringView text) noexcept
+```
+
+判断文本是否混用多种换行风格。
+
+- 参数 `text`：输入文本。
+- 返回：混用返回 true。
 ## ASL/IO/LineEndingNormalize.h
 
 #### `LineEndingNormalize`（类型）
@@ -2519,6 +2783,70 @@ void Clear() noexcept
 清空保留的行、残缺行与累计计数，使对象回到初始状态。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/IO/NumberedLines.h
+
+#### `NumberedLines`（类型）
+
+```cpp
+class NumberedLines final {
+```
+
+行号前缀格式化工具。
+
+#### `NumberedLines::NumberedLines`（方法）
+
+```cpp
+NumberedLines()
+```
+
+静态类，禁止实例化。
+
+#### `NumberedLines::CountLines`（方法）
+
+```cpp
+static SizeType CountLines(StringView text) noexcept
+```
+
+统计文本行数。
+
+- 参数 `text`：输入文本。
+- 返回：行数。
+#### `NumberedLines::LineNumberWidth`（方法）
+
+```cpp
+static SizeType LineNumberWidth(SizeType lineCount) noexcept
+```
+
+返回给定最大行号的十进制位数。
+
+- 参数 `lineCount`：行数。
+- 返回：位数（至少 1）。
+#### `NumberedLines::FormatLine`（方法）
+
+```cpp
+static SizeType FormatLine(UInt32 lineNumber, StringView content, SizeType width, String& output)
+```
+
+格式化单行行号前缀。
+
+- 参数 `lineNumber`：行号。
+- 参数 `content`：行内容。
+- 参数 `width`：行号最小宽度。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `NumberedLines::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView text, String& output, SizeType startLine = 1, SizeType width = 0)
+```
+
+为多行文本添加行号前缀。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `startLine`：起始行号。
+- 参数 `width`：行号最小宽度，0 表示自动。
+- 返回：输出字节数。
 ## ASL/IO/ParentSegment.h
 
 #### `ParentSegment`（类型）
@@ -3076,6 +3404,57 @@ static SizeType CommonRoot(StringView left, StringView right, String& output)
 - 参数 `right`：右路径。
 - 参数 `output`：输出公共根（先清空）。
 - 返回：输出字节数；无公共段返回 0。
+## ASL/IO/PathCompareFast.h
+
+#### `PathCompareFast`（类型）
+
+```cpp
+class PathCompareFast final {
+```
+
+路径比较（大小写不敏感、分隔符归一）。
+
+- 说明：Windows 路径常见反斜杠与正斜杠混用、盘符大小写不一； 比较时把 '\\' 视为 '/'、字母折叠为小写，避免先规范化再比较的分配。
+#### `PathCompareFast::PathCompareFast`（方法）
+
+```cpp
+PathCompareFast()
+```
+
+静态类，禁止实例化。
+
+#### `PathCompareFast::Equals`（方法）
+
+```cpp
+static bool Equals(StringView left, StringView right) noexcept
+```
+
+比较两个路径是否等价。
+
+- 参数 `left`：左路径。
+- 参数 `right`：右路径。
+- 返回：等价返回 true。
+#### `PathCompareFast::Hash`（方法）
+
+```cpp
+static UInt64 Hash(StringView path) noexcept
+```
+
+路径哈希（与 Equals 一致的等价类）。
+
+- 参数 `path`：路径。
+- 返回：64 位哈希。
+#### `PathCompareFast::Compare`（方法）
+
+```cpp
+static int Compare(StringView left, StringView right) noexcept
+```
+
+比较两个路径的字典序（按归一化字符）。
+
+- 参数 `left`：左路径。
+- 参数 `right`：右路径。
+- 返回：左小返回 -1，相等返回 0，左大返回 1。
 ## ASL/IO/PathDepth.h
 
 #### `PathDepth`（类型）
@@ -3161,6 +3540,143 @@ static bool IsAbsolute(StringView path)
 
 - 参数 `path`：输入路径。
 - 返回：为绝对路径返回 true。
+## ASL/IO/PathListSplitter.h
+
+#### `PathListSplitter`（类型）
+
+```cpp
+class PathListSplitter final {
+```
+
+PATH 风格路径列表拆分工具。
+
+#### `PathListSplitter::PathListSplitter`（方法）
+
+```cpp
+PathListSplitter()
+```
+
+静态类，禁止实例化。
+
+#### `PathListSplitter::Split`（方法）
+
+```cpp
+static SizeType Split(StringView text, bool windowsSeparator, Collections::List<String>& entries)
+```
+
+拆分 PATH 列表为路径段列表。
+
+- 参数 `text`：路径列表文本。
+- 参数 `windowsSeparator`：true 用分号分隔，false 用冒号分隔。
+- 参数 `entries`：输出段列表（先清空）。
+- 返回：段数量。
+#### `PathListSplitter::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text, bool windowsSeparator) noexcept
+```
+
+统计非空路径段数量。
+
+- 参数 `text`：路径列表文本。
+- 参数 `windowsSeparator`：是否使用分号。
+- 返回：非空段数量。
+#### `PathListSplitter::Contains`（方法）
+
+```cpp
+static bool Contains(StringView text, StringView entry, bool windowsSeparator) noexcept
+```
+
+判断路径列表是否包含指定段。
+
+- 参数 `text`：路径列表文本。
+- 参数 `entry`：目标路径段。
+- 参数 `windowsSeparator`：是否使用分号。
+- 返回：包含返回 true。
+#### `PathListSplitter::Join`（方法）
+
+```cpp
+static SizeType Join(const StringView* entries, SizeType count, bool windowsSeparator, String& output)
+```
+
+拼接路径段为 PATH 列表文本。
+
+- 参数 `entries`：路径段数组。
+- 参数 `count`：段数量。
+- 参数 `windowsSeparator`：是否使用分号。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+## ASL/IO/PathMatchKernels.h
+
+#### `PathMatchKernels`（类型）
+
+```cpp
+class PathMatchKernels final {
+```
+
+通配符与路径匹配内核工具。
+
+#### `PathMatchKernels::PathMatchKernels`（方法）
+
+```cpp
+PathMatchKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PathMatchKernels::GlobMatch`（方法）
+
+```cpp
+static bool GlobMatch(StringView pattern, StringView text) noexcept
+```
+
+通配符匹配，支持 '*'（任意序列）与 '?'（单字符）。
+
+- 参数 `pattern`：模式串。
+- 参数 `text`：目标文本。
+- 返回：匹配返回 true。
+#### `PathMatchKernels::MatchesExtension`（方法）
+
+```cpp
+static bool MatchesExtension(StringView path, StringView extension) noexcept
+```
+
+判断路径扩展名是否匹配（忽略大小写与前导点）。
+
+- 参数 `path`：输入路径。
+- 参数 `extension`：目标扩展名，可带前导点。
+- 返回：匹配返回 true。
+#### `PathMatchKernels::IsHidden`（方法）
+
+```cpp
+static bool IsHidden(StringView name) noexcept
+```
+
+判断末段名称是否为隐藏文件（以点开头且长度大于 1）。
+
+- 参数 `name`：文件或路径名。
+- 返回：隐藏返回 true。
+#### `PathMatchKernels::StemLength`（方法）
+
+```cpp
+static SizeType StemLength(StringView path) noexcept
+```
+
+返回末段文件名去掉扩展名后的长度。
+
+- 参数 `path`：输入路径。
+- 返回：主干长度。
+#### `PathMatchKernels::NormalizeSeparators`（方法）
+
+```cpp
+static SizeType NormalizeSeparators(StringView path, String& output)
+```
+
+把反斜杠统一为正斜杠并折叠重复分隔符。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/PathNormalizeSlashes.h
 
 #### `PathNormalizeSlashes`（类型）
@@ -3190,6 +3706,154 @@ static SizeType Apply(StringView path, String& output)
 - 参数 `path`：输入路径。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/IO/PathScanKernels.h
+
+#### `PathScanKernels`（类型）
+
+```cpp
+class PathScanKernels final {
+```
+
+路径扫描内核工具。
+
+#### `PathScanKernels::PathScanKernels`（方法）
+
+```cpp
+PathScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PathScanKernels::FindExtension`（方法）
+
+```cpp
+static StringView FindExtension(StringView path) noexcept
+```
+
+提取扩展名（不含点），点文件不算扩展名。
+
+- 参数 `path`：输入路径。
+- 返回：扩展名视图；不存在返回空视图。
+#### `PathScanKernels::BaseName`（方法）
+
+```cpp
+static StringView BaseName(StringView path) noexcept
+```
+
+提取路径末段名称（忽略末尾分隔符）。
+
+- 参数 `path`：输入路径。
+- 返回：末段视图。
+#### `PathScanKernels::DirName`（方法）
+
+```cpp
+static StringView DirName(StringView path) noexcept
+```
+
+提取目录部分（不含最后一段与分隔符）。
+
+- 参数 `path`：输入路径。
+- 返回：目录视图；无分隔符返回空视图。
+#### `PathScanKernels::Join`（方法）
+
+```cpp
+static SizeType Join(StringView left, StringView right, String& output)
+```
+
+拼接两段路径，自动补一个正斜杠。
+
+- 参数 `left`：左段。
+- 参数 `right`：右段。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `PathScanKernels::HasTrailingSeparator`（方法）
+
+```cpp
+static bool HasTrailingSeparator(StringView path) noexcept
+```
+
+判断路径是否以分隔符结尾。
+
+- 参数 `path`：输入路径。
+- 返回：以分隔符结尾返回 true。
+## ASL/IO/PathSegmentScan.h
+
+#### `PathSegmentScan`（类型）
+
+```cpp
+class PathSegmentScan final {
+```
+
+路径段扫描（归一化重复分隔符与 . / ..）。
+
+- 说明：输出为段偏移数组，调用方可以据此原地折叠路径； ".." 段通过弹出上一个普通段处理，整个过程不分配内存。
+#### `PathSegmentScan::Segment`（类型）
+
+```cpp
+struct Segment {
+```
+
+段位置。
+
+#### `PathSegmentScan::Segment::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+段起始偏移。
+
+#### `PathSegmentScan::Segment::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+段长度。
+
+#### `PathSegmentScan::PathSegmentScan`（方法）
+
+```cpp
+PathSegmentScan()
+```
+
+静态类，禁止实例化。
+
+#### `PathSegmentScan::Scan`（方法）
+
+```cpp
+static SizeType Scan(const char* path, SizeType length, Segment* segments, SizeType capacity) noexcept
+```
+
+扫描路径中的有效段（跳过空段与 "."，处理 ".."）。
+
+- 参数 `path`：路径文本。
+- 参数 `length`：长度。
+- 参数 `segments`：输出段数组。
+- 参数 `capacity`：数组容量。
+- 返回：有效段个数。
+#### `PathSegmentScan::Depth`（方法）
+
+```cpp
+static SizeType Depth(const char* path, SizeType length) noexcept
+```
+
+统计路径分段深度（等价于 Scan 的段数）。
+
+- 参数 `path`：路径文本。
+- 参数 `length`：长度。
+- 返回：深度。
+#### `PathSegmentScan::HasParentReference`（方法）
+
+```cpp
+static bool HasParentReference(const char* path, SizeType length) noexcept
+```
+
+判断路径是否包含父目录跳转。
+
+- 参数 `path`：路径文本。
+- 参数 `length`：长度。
+- 返回：含有 ".." 段返回 true。
 ## ASL/IO/PathSegments.h
 
 #### `PathSegments`（类型）
@@ -5495,6 +6159,83 @@ Int64 Seek(Int64 offset, int origin) override
 - 参数 `origin`：基准点，取 `SEEK_SET` / `SEEK_CUR` / `SEEK_END`。
 - 返回：定位后的绝对偏移（由 `Position` 读出）；未打开、偏移超出 `long` 表示范围或 `fseek` 失败时返回 `StreamError`。
 - 说明：内部把 Int64 偏移窄化为 `long`：在 Windows（LLP64）上 `long` 为 32 位， 因此大于约 2 GiB 的偏移无法可靠定位，超大文件请改用分段读取。
+## ASL/IO/StreamScanKernels.h
+
+#### `StreamScanKernels`（类型）
+
+```cpp
+class StreamScanKernels final {
+```
+
+字节流扫描内核工具。
+
+#### `StreamScanKernels::StreamScanKernels`（方法）
+
+```cpp
+StreamScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `StreamScanKernels::CountByte`（方法）
+
+```cpp
+static SizeType CountByte(const UInt8* data, SizeType length, UInt8 value) noexcept
+```
+
+统计指定字节出现次数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：目标字节。
+- 返回：出现次数。
+#### `StreamScanKernels::FindByte`（方法）
+
+```cpp
+static SizeType FindByte(const UInt8* data, SizeType length, UInt8 value) noexcept
+```
+
+查找字节首次出现位置。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：目标字节。
+- 返回：下标；未找到返回 InvalidIndex。
+#### `StreamScanKernels::FindSequence`（方法）
+
+```cpp
+static SizeType FindSequence(const UInt8* data, SizeType length, const UInt8* needle, SizeType needleLength) noexcept
+```
+
+查找字节序列首次出现位置。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `needle`：模式字节。
+- 参数 `needleLength`：模式长度。
+- 返回：下标；未找到返回 InvalidIndex。
+#### `StreamScanKernels::SkipWhitespace`（方法）
+
+```cpp
+static SizeType SkipWhitespace(const UInt8* data, SizeType length, SizeType start) noexcept
+```
+
+从指定位置跳过 ASCII 空白。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `start`：起始下标。
+- 返回：首个非空白下标。
+#### `StreamScanKernels::ReadUInt32LE`（方法）
+
+```cpp
+static UInt32 ReadUInt32LE(const UInt8* data) noexcept
+```
+
+按小端序读取 32 位无符号整数。
+
+- 参数 `data`：至少 4 字节输入。
+- 返回：读取值。
 ## ASL/IO/StripTrailingSlash.h
 
 #### `StripTrailingSlash`（类型）
@@ -5631,6 +6372,72 @@ void Discard() noexcept
 
 立即递归删除（幂等）。
 
+## ASL/IO/TempNameGen.h
+
+#### `TempNameGen`（类型）
+
+```cpp
+class TempNameGen final {
+```
+
+临时文件名生成与清洗工具。
+
+#### `TempNameGen::TempNameGen`（方法）
+
+```cpp
+TempNameGen()
+```
+
+静态类，禁止实例化。
+
+#### `TempNameGen::Build`（方法）
+
+```cpp
+static SizeType Build(UInt64 processId, UInt64 counter, UInt64 timestamp, String& output)
+```
+
+生成确定性的临时文件名。
+
+- 参数 `processId`：进程号。
+- 参数 `counter`：计数器。
+- 参数 `timestamp`：时间戳。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `TempNameGen::BuildWithExtension`（方法）
+
+```cpp
+static SizeType BuildWithExtension(UInt64 processId, UInt64 counter, UInt64 timestamp, StringView extension, String& output)
+```
+
+生成带扩展名的临时文件名（扩展名可带或不带点）。
+
+- 参数 `processId`：进程号。
+- 参数 `counter`：计数器。
+- 参数 `timestamp`：时间戳。
+- 参数 `extension`：扩展名。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `TempNameGen::Sanitize`（方法）
+
+```cpp
+static SizeType Sanitize(StringView candidate, String& output)
+```
+
+把任意文本清洗为安全文件名字符。
+
+- 参数 `candidate`：候选名称。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `TempNameGen::IsSafeName`（方法）
+
+```cpp
+static bool IsSafeName(StringView name) noexcept
+```
+
+判断名称是否不含路径分隔符且不是特殊目录名。
+
+- 参数 `name`：候选名称。
+- 返回：安全返回 true。
 ## ASL/IO/TextReader.h
 
 #### `HasCharacterType`（类型）

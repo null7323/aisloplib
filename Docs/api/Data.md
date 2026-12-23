@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 108 |
-| 方法 / 函数 | 677 |
+| 头文件 | 35 |
+| 类型 / 别名 | 116 |
+| 方法 / 函数 | 721 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 933 |
-| 已文档化 | 933 |
+| 符号总数 | 985 |
+| 已文档化 | 985 |
 
 ## 头文件
 
+- `ASL/Data/BinKernels.h`
 - `ASL/Data/ColumnFilter.h`
 - `ASL/Data/ColumnMean.h`
 - `ASL/Data/ColumnMinMax.h`
@@ -24,13 +25,18 @@
 - `ASL/Data/DataValue.h`
 - `ASL/Data/DatasetSplit.h`
 - `ASL/Data/DeterministicShuffle.h`
+- `ASL/Data/GroupIndices.h`
 - `ASL/Data/HistogramBins.h`
 - `ASL/Data/MaskRows.h`
 - `ASL/Data/MaskText.h`
+- `ASL/Data/MatrixStatsKernels.h`
 - `ASL/Data/MostFrequent.h`
+- `ASL/Data/OneHotEncoder.h`
+- `ASL/Data/OutlierFilter.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
 - `ASL/Data/RankStats.h`
+- `ASL/Data/ReservoirSampleKernels.h`
 - `ASL/Data/RowMaskApply.h`
 - `ASL/Data/RowMean.h`
 - `ASL/Data/RowSum.h`
@@ -39,9 +45,92 @@
 - `ASL/Data/SqlTypes.h`
 - `ASL/Data/TableColumnCount.h`
 - `ASL/Data/TableDedup.h`
+- `ASL/Data/TableFilterKernels.h`
 - `ASL/Data/TableTranspose.h`
+- `ASL/Data/VectorOpsKernels.h`
 - `ASL/Data/Common/DbCommon.h`
 
+## ASL/Data/BinKernels.h
+
+#### `BinKernels`（类型）
+
+```cpp
+class BinKernels final {
+```
+
+等宽分箱统计内核工具。
+
+#### `BinKernels::BinKernels`（方法）
+
+```cpp
+BinKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BinKernels::EqualWidthBinIndex`（方法）
+
+```cpp
+static SizeType EqualWidthBinIndex(Int32 value, Int32 minimum, Int32 maximum, SizeType bins) noexcept
+```
+
+计算值所在的等宽桶下标。
+
+- 参数 `value`：输入值。
+- 参数 `minimum`：区间下界（含）。
+- 参数 `maximum`：区间上界（含）。
+- 参数 `bins`：桶数量。
+- 返回：桶下标；越界或参数非法返回 InvalidIndex。
+#### `BinKernels::Histogram`（方法）
+
+```cpp
+static SizeType Histogram(const Int32* data, SizeType count, Int32 minimum, Int32 maximum, SizeType bins, SizeType* output) noexcept
+```
+
+按等宽桶统计频数（越界值忽略）。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `minimum`：区间下界。
+- 参数 `maximum`：区间上界。
+- 参数 `bins`：桶数量。
+- 参数 `output`：输出缓冲，长度至少 bins（先清零）。
+- 返回：落入区间内的元素个数。
+#### `BinKernels::Cumulative`（方法）
+
+```cpp
+static SizeType Cumulative(const SizeType* counts, SizeType bins, SizeType* output) noexcept
+```
+
+计算包含式前缀累计频数。
+
+- 参数 `counts`：桶计数。
+- 参数 `bins`：桶数量。
+- 参数 `output`：输出前缀数组。
+- 返回：输出桶数量。
+#### `BinKernels::MostPopulated`（方法）
+
+```cpp
+static bool MostPopulated(const SizeType* counts, SizeType bins, SizeType& index) noexcept
+```
+
+找出计数最大的桶（并列取最小下标）。
+
+- 参数 `counts`：桶计数。
+- 参数 `bins`：桶数量。
+- 参数 `index`：输出桶下标。
+- 返回：存在非零计数返回 true。
+#### `BinKernels::ZeroBins`（方法）
+
+```cpp
+static SizeType ZeroBins(SizeType* counts, SizeType bins) noexcept
+```
+
+清零桶计数数组。
+
+- 参数 `counts`：计数数组。
+- 参数 `bins`：桶数量。
+- 返回：清零元素个数。
 ## ASL/Data/ColumnFilter.h
 
 #### `ColumnFilter`（类型）
@@ -4819,6 +4908,72 @@ static SizeType Apply(Int32* data, SizeType count, UInt32 seed)
 - 参数 `count`：元素个数。
 - 参数 `seed`：随机种子，0 使用默认非零种子。
 - 返回：元素个数。
+## ASL/Data/GroupIndices.h
+
+#### `GroupIndices`（类型）
+
+```cpp
+class GroupIndices final {
+```
+
+键值分组编号工具工具。
+
+#### `GroupIndices::GroupIndices`（方法）
+
+```cpp
+GroupIndices()
+```
+
+静态类，禁止实例化。
+
+#### `GroupIndices::Assign`（方法）
+
+```cpp
+static SizeType Assign(const Int32* keys, SizeType count, Int32* groupIds)
+```
+
+为每个键分配按首次出现顺序递增的组号。
+
+- 参数 `keys`：键数组。
+- 参数 `count`：元素个数。
+- 参数 `groupIds`：输出组号数组。
+- 返回：不同组的数量；参数非法返回 0。
+#### `GroupIndices::CountDistinct`（方法）
+
+```cpp
+static SizeType CountDistinct(const Int32* keys, SizeType count)
+```
+
+统计不同键的数量。
+
+- 参数 `keys`：键数组。
+- 参数 `count`：元素个数。
+- 返回：不同键数量。
+#### `GroupIndices::FirstIndexPerGroup`（方法）
+
+```cpp
+static SizeType FirstIndexPerGroup(const Int32* keys, SizeType count, SizeType* firstIndices, SizeType capacity)
+```
+
+输出每个组首次出现的下标。
+
+- 参数 `keys`：键数组。
+- 参数 `count`：元素个数。
+- 参数 `firstIndices`：输出数组。
+- 参数 `capacity`：输出容量。
+- 返回：组数；容量不足返回 0。
+#### `GroupIndices::Validate`（方法）
+
+```cpp
+static bool Validate(const Int32* keys, SizeType count, const Int32* groupIds)
+```
+
+校验组号是否连续且与键一致。
+
+- 参数 `keys`：键数组。
+- 参数 `count`：元素个数。
+- 参数 `groupIds`：组号数组。
+- 返回：一致返回 true。
 ## ASL/Data/HistogramBins.h
 
 #### `HistogramBins`（类型）
@@ -4916,6 +5071,89 @@ static SizeType Mask(StringView input, SizeType keepStart, SizeType keepEnd, cha
 - 参数 `mask`：掩码字符。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出长度（与输入等长）。
+## ASL/Data/MatrixStatsKernels.h
+
+#### `MatrixStatsKernels`（类型）
+
+```cpp
+class MatrixStatsKernels final {
+```
+
+矩阵统计与归一化内核工具。
+
+#### `MatrixStatsKernels::MatrixStatsKernels`（方法）
+
+```cpp
+MatrixStatsKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixStatsKernels::RowMin`（方法）
+
+```cpp
+static SizeType RowMin(const Int32* matrix, SizeType rows, SizeType cols, Int32* output) noexcept
+```
+
+计算每行最小值。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `output`：输出数组，长度至少 rows。
+- 返回：输出行数；参数非法返回 0。
+#### `MatrixStatsKernels::RowMax`（方法）
+
+```cpp
+static SizeType RowMax(const Int32* matrix, SizeType rows, SizeType cols, Int32* output) noexcept
+```
+
+计算每行最大值。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `output`：输出数组，长度至少 rows。
+- 返回：输出行数；参数非法返回 0。
+#### `MatrixStatsKernels::ColumnSum`（方法）
+
+```cpp
+static SizeType ColumnSum(const Int32* matrix, SizeType rows, SizeType cols, Int64* output) noexcept
+```
+
+计算每列和（64 位累加）。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `output`：输出数组，长度至少 cols。
+- 返回：输出列数；参数非法返回 0。
+#### `MatrixStatsKernels::TotalSum`（方法）
+
+```cpp
+static Int64 TotalSum(const Int32* matrix, SizeType rows, SizeType cols) noexcept
+```
+
+计算矩阵所有元素总和。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 返回：总和；参数非法返回 0。
+#### `MatrixStatsKernels::NormalizeMinMax`（方法）
+
+```cpp
+static SizeType NormalizeMinMax(const Int32* data, SizeType count, Int32 low, Int32 high, Int32* output) noexcept
+```
+
+把数组线性映射到 [low, high] 区间。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `low`：输出下界。
+- 参数 `high`：输出上界。
+- 参数 `output`：输出数组。
+- 返回：输出元素个数；空数组返回 0。
 ## ASL/Data/MostFrequent.h
 
 #### `MostFrequent`（类型）
@@ -4947,6 +5185,145 @@ static bool Find(const Int32* data, SizeType count, Int32& key, SizeType& freque
 - 参数 `key`：输出众数。
 - 参数 `frequency`：输出出现次数。
 - 返回：非空数组返回 true；并列时返回较小的值。
+## ASL/Data/OneHotEncoder.h
+
+#### `OneHotEncoder`（类型）
+
+```cpp
+class OneHotEncoder final {
+```
+
+独热编码与解码工具。
+
+#### `OneHotEncoder::OneHotEncoder`（方法）
+
+```cpp
+OneHotEncoder()
+```
+
+静态类，禁止实例化。
+
+#### `OneHotEncoder::EncodeRow`（方法）
+
+```cpp
+static SizeType EncodeRow(Int32 label, SizeType classes, UInt8* output) noexcept
+```
+
+对单个标签编码为一行独热字节。
+
+- 参数 `label`：标签值。
+- 参数 `classes`：类别数量。
+- 参数 `output`：输出缓冲区，长度至少 classes。
+- 返回：写入字节数；标签非法返回 0。
+#### `OneHotEncoder::DecodeRow`（方法）
+
+```cpp
+static bool DecodeRow(const UInt8* row, SizeType classes, Int32& label) noexcept
+```
+
+解码一行独热字节为标签。
+
+- 参数 `row`：独热行字节。
+- 参数 `classes`：类别数量。
+- 参数 `label`：输出标签。
+- 返回：恰有一个 1 返回 true。
+#### `OneHotEncoder::Encode`（方法）
+
+```cpp
+static SizeType Encode(const Int32* labels, SizeType count, SizeType classes, UInt8* output) noexcept
+```
+
+批量编码标签数组为独热矩阵。
+
+- 参数 `labels`：标签数组。
+- 参数 `count`：标签个数。
+- 参数 `classes`：类别数量。
+- 参数 `output`：输出矩阵，容量至少 count * classes。
+- 返回：输出总字节数；存在非法标签返回 0。
+#### `OneHotEncoder::Decode`（方法）
+
+```cpp
+static bool Decode(const UInt8* matrix, SizeType rows, SizeType classes, Int32* labels) noexcept
+```
+
+批量解码独热矩阵为标签数组。
+
+- 参数 `matrix`：独热矩阵。
+- 参数 `rows`：行数。
+- 参数 `classes`：类别数量。
+- 参数 `labels`：输出标签数组。
+- 返回：每行都合法返回 true。
+## ASL/Data/OutlierFilter.h
+
+#### `OutlierFilter`（类型）
+
+```cpp
+class OutlierFilter final {
+```
+
+区间离群值过滤工具工具。
+
+#### `OutlierFilter::OutlierFilter`（方法）
+
+```cpp
+OutlierFilter()
+```
+
+静态类，禁止实例化。
+
+#### `OutlierFilter::IsOutlier`（方法）
+
+```cpp
+static bool IsOutlier(Int32 value, Int32 low, Int32 high) noexcept
+```
+
+判断值是否落在闭区间之外。
+
+- 参数 `value`：输入值。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 返回：越界返回 true。
+#### `OutlierFilter::CountInRange`（方法）
+
+```cpp
+static SizeType CountInRange(const Int32* data, SizeType count, Int32 low, Int32 high) noexcept
+```
+
+统计落在区间内的元素个数。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 返回：区间内元素数。
+#### `OutlierFilter::FilterInRange`（方法）
+
+```cpp
+static SizeType FilterInRange(const Int32* data, SizeType count, Int32 low, Int32 high, Int32* output) noexcept
+```
+
+筛掉区间外元素，保留顺序。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 参数 `output`：输出数组。
+- 返回：输出元素个数。
+#### `OutlierFilter::ClampOutliers`（方法）
+
+```cpp
+static SizeType ClampOutliers(const Int32* data, SizeType count, Int32 low, Int32 high, Int32* output) noexcept
+```
+
+把区间外元素钳制到边界。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 参数 `output`：输出数组。
+- 返回：输出元素个数。
 ## ASL/Data/PropertyGraph.h
 
 #### `PropertyGraph`（类型）
@@ -5688,6 +6065,73 @@ static bool Median(const Float64* values, SizeType count, Float64& result)
 - 参数 `count`：样本数。
 - 参数 `result`：输出中位数。
 - 返回：样本非空返回 true。
+## ASL/Data/ReservoirSampleKernels.h
+
+#### `ReservoirSampleKernels`（类型）
+
+```cpp
+class ReservoirSampleKernels final {
+```
+
+蓄水池抽样与确定性洗牌工具。
+
+#### `ReservoirSampleKernels::ReservoirSampleKernels`（方法）
+
+```cpp
+ReservoirSampleKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ReservoirSampleKernels::NextRandom`（方法）
+
+```cpp
+static UInt32 NextRandom(UInt32& state) noexcept
+```
+
+推进 xorshift32 随机状态。
+
+- 参数 `state`：非零状态引用。
+- 返回：随机值。
+#### `ReservoirSampleKernels::Sample`（方法）
+
+```cpp
+static SizeType Sample(const Int32* data, SizeType count, SizeType k, UInt32 seed, Int32* output) noexcept
+```
+
+按确定性蓄水池算法抽取 k 个元素。
+
+- 参数 `data`：输入数组。
+- 参数 `count`：元素个数。
+- 参数 `k`：抽样数量。
+- 参数 `seed`：随机种子。
+- 参数 `output`：输出缓冲区，容量至少 k。
+- 返回：实际抽样数量。
+#### `ReservoirSampleKernels::SelectIndices`（方法）
+
+```cpp
+static SizeType SelectIndices(SizeType count, SizeType k, UInt32 seed, SizeType* indices) noexcept
+```
+
+按确定性蓄水池算法抽取 k 个下标。
+
+- 参数 `count`：总体个数。
+- 参数 `k`：抽样数量。
+- 参数 `seed`：随机种子。
+- 参数 `indices`：输出下标数组。
+- 返回：实际抽样数量。
+#### `ReservoirSampleKernels::Shuffle`（方法）
+
+```cpp
+static SizeType Shuffle(Int32* data, SizeType count, UInt32 seed) noexcept
+```
+
+对数组做确定性 Fisher-Yates 洗牌。
+
+- 参数 `data`：数组。
+- 参数 `count`：元素个数。
+- 参数 `seed`：随机种子。
+- 返回：处理元素个数。
 ## ASL/Data/RowMaskApply.h
 
 #### `RowMaskApply`（类型）
@@ -7398,6 +7842,91 @@ static SizeType UniqueRows(const StringView* cells, SizeType rows, SizeType colu
 - 参数 `columns`：列数。
 - 参数 `keptRows`：输出保留行下标列表（先清空）。
 - 返回：唯一行数量。
+## ASL/Data/TableFilterKernels.h
+
+#### `TableFilterKernels`（类型）
+
+```cpp
+class TableFilterKernels final {
+```
+
+表格列统计与行筛选内核工具。
+
+#### `TableFilterKernels::TableFilterKernels`（方法）
+
+```cpp
+TableFilterKernels()
+```
+
+静态类，禁止实例化。
+
+#### `TableFilterKernels::SumColumn`（方法）
+
+```cpp
+static bool SumColumn(const Int32* rows, SizeType rowCount, SizeType cols, SizeType column, Int64& sum) noexcept
+```
+
+计算指定列的元素和。
+
+- 参数 `rows`：行主序数据。
+- 参数 `rowCount`：行数。
+- 参数 `cols`：列数。
+- 参数 `column`：列下标。
+- 参数 `sum`：输出和。
+- 返回：参数合法返回 true。
+#### `TableFilterKernels::ColumnNonZeroCount`（方法）
+
+```cpp
+static SizeType ColumnNonZeroCount(const Int32* rows, SizeType rowCount, SizeType cols, SizeType column) noexcept
+```
+
+统计指定列非零元素个数。
+
+- 参数 `rows`：行主序数据。
+- 参数 `rowCount`：行数。
+- 参数 `cols`：列数。
+- 参数 `column`：列下标。
+- 返回：非零个数；参数非法返回 0。
+#### `TableFilterKernels::Transpose`（方法）
+
+```cpp
+static SizeType Transpose(const Int32* source, SizeType rows, SizeType cols, Int32* destination) noexcept
+```
+
+转置整数矩阵。
+
+- 参数 `source`：源矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `destination`：目标矩阵。
+- 返回：写入元素个数。
+#### `TableFilterKernels::FindRow`（方法）
+
+```cpp
+static SizeType FindRow(const Int32* rows, SizeType rowCount, SizeType cols, const Int32* target) noexcept
+```
+
+查找与目标行完全相同的首行下标。
+
+- 参数 `rows`：行主序数据。
+- 参数 `rowCount`：行数。
+- 参数 `cols`：列数。
+- 参数 `target`：目标行。
+- 返回：行下标；未找到返回 InvalidIndex。
+#### `TableFilterKernels::KeepCells`（方法）
+
+```cpp
+static SizeType KeepCells(const StringView* cells, SizeType count, const SizeType* keep, SizeType keepCount, StringView* output) noexcept
+```
+
+按列下标列表挑选单元格。
+
+- 参数 `cells`：输入单元格数组。
+- 参数 `count`：输入单元格数量。
+- 参数 `keep`：要保留的下标数组。
+- 参数 `keepCount`：保留数量。
+- 参数 `output`：输出数组。
+- 返回：输出单元格数量；下标越界返回 0。
 ## ASL/Data/TableTranspose.h
 
 #### `TableTranspose`（类型）
@@ -7429,6 +7958,87 @@ static SizeType Transpose(const StringView* cells, SizeType rows, SizeType colum
 - 参数 `columns`：列数。
 - 参数 `output`：输出列优先扁平列表（先清空）。
 - 返回：输出单元格数量。
+## ASL/Data/VectorOpsKernels.h
+
+#### `VectorOpsKernels`（类型）
+
+```cpp
+class VectorOpsKernels final {
+```
+
+向量逐元素运算内核工具。
+
+#### `VectorOpsKernels::VectorOpsKernels`（方法）
+
+```cpp
+VectorOpsKernels()
+```
+
+静态类，禁止实例化。
+
+#### `VectorOpsKernels::Add`（方法）
+
+```cpp
+static SizeType Add(const Int32* left, const Int32* right, SizeType count, Int32* output) noexcept
+```
+
+向量逐元素饱和加。
+
+- 参数 `left`：左向量。
+- 参数 `right`：右向量。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出向量。
+- 返回：输出元素个数。
+#### `VectorOpsKernels::Sub`（方法）
+
+```cpp
+static SizeType Sub(const Int32* left, const Int32* right, SizeType count, Int32* output) noexcept
+```
+
+向量逐元素饱和减。
+
+- 参数 `left`：左向量。
+- 参数 `right`：右向量。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出向量。
+- 返回：输出元素个数。
+#### `VectorOpsKernels::Mul`（方法）
+
+```cpp
+static SizeType Mul(const Int32* left, const Int32* right, SizeType count, Int32* output) noexcept
+```
+
+向量逐元素饱和乘。
+
+- 参数 `left`：左向量。
+- 参数 `right`：右向量。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出向量。
+- 返回：输出元素个数。
+#### `VectorOpsKernels::Dot`（方法）
+
+```cpp
+static Int64 Dot(const Int32* left, const Int32* right, SizeType count) noexcept
+```
+
+计算两个向量的点积（64 位累加）。
+
+- 参数 `left`：左向量。
+- 参数 `right`：右向量。
+- 参数 `count`：元素个数。
+- 返回：点积；参数非法返回 0。
+#### `VectorOpsKernels::Fill`（方法）
+
+```cpp
+static SizeType Fill(Int32* data, SizeType count, Int32 value) noexcept
+```
+
+把向量填充为指定值。
+
+- 参数 `data`：向量。
+- 参数 `count`：元素个数。
+- 参数 `value`：填充值。
+- 返回：写入元素个数。
 ## ASL/Data/Common/DbCommon.h
 
 #### `DbType`（类型）

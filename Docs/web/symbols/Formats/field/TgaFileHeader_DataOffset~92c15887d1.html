@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TgaFileHeader::DataOffset（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>TgaFileHeader::DataOffset</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/TgaHeader.h</code> · 第 36 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>SizeType DataOffset</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>像素数据偏移（含 ID 字段与调色板）。</p><h3>要点</h3><p>字段类型：<code>SizeType DataOffset</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/TgaHeader.h&quot;
+
+using ExampleType = ASL::Formats::TgaFileHeader;
+ExampleType value{};
+auto field = value.DataOffset;  // 字段类型：SizeType DataOffset</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/field/TgaFileHeader_IdLength~b28afa4df3.html">TgaFileHeader::IdLength</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_ColorMapType~599ea9a308.html">TgaFileHeader::ColorMapType</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_ImageType~5eb1c6e60c.html">TgaFileHeader::ImageType</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_ColorMapFirstIndex~036441989e.html">TgaFileHeader::ColorMapFirstIndex</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_ColorMapLength~208baf9c48.html">TgaFileHeader::ColorMapLength</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_ColorMapDepth~7af666a7a6.html">TgaFileHeader::ColorMapDepth</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_XOrigin~92541ef32d.html">TgaFileHeader::XOrigin</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_YOrigin~b1f124f8a9.html">TgaFileHeader::YOrigin</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_Width~ac235b2e77.html">TgaFileHeader::Width</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_Height~d391d8b478.html">TgaFileHeader::Height</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_PixelDepth~cad209cc04.html">TgaFileHeader::PixelDepth</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_Descriptor~fbd7106702.html">TgaFileHeader::Descriptor</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/TgaFileHeader_DataOffset~92c15887d1.html">TgaFileHeader::DataOffset</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

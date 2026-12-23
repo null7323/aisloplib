@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 44 |
-| 类型 / 别名 | 171 |
-| 方法 / 函数 | 480 |
-| 字段 | 239 |
+| 头文件 | 46 |
+| 类型 / 别名 | 174 |
+| 方法 / 函数 | 491 |
+| 字段 | 243 |
 | 枚举值 | 52 |
-| 符号总数 | 942 |
-| 已文档化 | 942 |
+| 符号总数 | 960 |
+| 已文档化 | 960 |
 
 ## 头文件
 
@@ -45,6 +45,7 @@
 - `ASL/CodeDom/OpenApiEmitter.h`
 - `ASL/CodeDom/ParameterStructGenerator.h`
 - `ASL/CodeDom/Preprocessor.h`
+- `ASL/CodeDom/PreprocessorDirective.h`
 - `ASL/CodeDom/ProtoSchemaGenerator.h`
 - `ASL/CodeDom/PythonEmitter.h`
 - `ASL/CodeDom/RustEmitter.h`
@@ -54,6 +55,7 @@
 - `ASL/CodeDom/StringLiteral.h`
 - `ASL/CodeDom/StripLineComment.h`
 - `ASL/CodeDom/StructuredBufferGenerator.h`
+- `ASL/CodeDom/TokenScanKernels.h`
 - `ASL/CodeDom/TypeScriptEmitter.h`
 - `ASL/CodeDom/UiMarkup.h`
 - `ASL/CodeDom/UsingDirectiveSort.h`
@@ -7150,6 +7152,110 @@ bool Process(StringView source, String& output, String& error)
 - 参数 `output`：输出文本。
 - 参数 `error`：失败原因。
 - 返回：成功返回 true。
+## ASL/CodeDom/PreprocessorDirective.h
+
+#### `PreprocessorDirective`（类型）
+
+```cpp
+class PreprocessorDirective final {
+```
+
+预处理指令行解析工具。
+
+#### `PreprocessorDirective::PreprocessorDirective`（方法）
+
+```cpp
+PreprocessorDirective()
+```
+
+静态类，禁止实例化。
+
+#### `PreprocessorDirective::Info`（类型）
+
+```cpp
+struct Info {
+```
+
+预处理指令解析结果。
+
+#### `PreprocessorDirective::Info::Directive`（字段）
+
+```cpp
+StringView Directive
+```
+
+指令名视图（不含 #）。
+
+#### `PreprocessorDirective::Info::Argument`（字段）
+
+```cpp
+StringView Argument
+```
+
+指令参数视图（已裁剪）。
+
+#### `PreprocessorDirective::Info::IsAngled`（字段）
+
+```cpp
+bool IsAngled = false
+```
+
+是否为尖括号包含路径。
+
+#### `PreprocessorDirective::Info::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `PreprocessorDirective::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, Info& info) noexcept
+```
+
+解析单行预处理指令。
+
+- 参数 `line`：输入行。
+- 参数 `info`：输出信息。
+- 返回：合法指令返回 true。
+#### `PreprocessorDirective::IncludePath`（方法）
+
+```cpp
+static bool IncludePath(StringView line, String& path, bool& angled)
+```
+
+提取 #include 的路径并判断是否尖括号形式。
+
+- 参数 `line`：输入行。
+- 参数 `path`：输出路径（先清空）。
+- 参数 `angled`：输出是否尖括号。
+- 返回：合法 include 返回 true。
+#### `PreprocessorDirective::DefineName`（方法）
+
+```cpp
+static bool DefineName(StringView line, StringView& name, StringView& value) noexcept
+```
+
+提取 #define 的宏名与替换文本。
+
+- 参数 `line`：输入行。
+- 参数 `name`：输出宏名视图。
+- 参数 `value`：输出替换文本视图（可为空）。
+- 返回：合法 define 返回 true。
+#### `PreprocessorDirective::IsDirective`（方法）
+
+```cpp
+static bool IsDirective(StringView line, StringView directive) noexcept
+```
+
+判断行是否为指定名称的预处理指令。
+
+- 参数 `line`：输入行。
+- 参数 `directive`：指令名（不含 #）。
+- 返回：匹配返回 true。
 ## ASL/CodeDom/ProtoSchemaGenerator.h
 
 #### `ProtoField`（类型）
@@ -8304,6 +8410,79 @@ static String Generate(StructuredBufferLanguage language, Graphics::Compute::Sha
 
 生成结构体声明。
 
+## ASL/CodeDom/TokenScanKernels.h
+
+#### `TokenScanKernels`（类型）
+
+```cpp
+class TokenScanKernels final {
+```
+
+源码词法扫描内核工具。
+
+#### `TokenScanKernels::TokenScanKernels`（方法）
+
+```cpp
+TokenScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `TokenScanKernels::IsIdentifierStart`（方法）
+
+```cpp
+static bool IsIdentifierStart(char ch) noexcept
+```
+
+判断是否可作为标识符首字符。
+
+- 参数 `ch`：字符。
+- 返回：合法返回 true。
+#### `TokenScanKernels::IsIdentifierPart`（方法）
+
+```cpp
+static bool IsIdentifierPart(char ch) noexcept
+```
+
+判断是否可作为标识符后续字符。
+
+- 参数 `ch`：字符。
+- 返回：合法返回 true。
+#### `TokenScanKernels::ScanIdentifier`（方法）
+
+```cpp
+static bool ScanIdentifier(StringView text, SizeType start, SizeType& end) noexcept
+```
+
+扫描标识符并输出结束偏移。
+
+- 参数 `text`：源码文本。
+- 参数 `start`：起始下标。
+- 参数 `end`：输出结束下标（不含）。
+- 返回：起始位置为标识符首字符返回 true。
+#### `TokenScanKernels::ScanNumber`（方法）
+
+```cpp
+static bool ScanNumber(StringView text, SizeType start, SizeType& end) noexcept
+```
+
+扫描十进制数字字面量并输出结束偏移。
+
+- 参数 `text`：源码文本。
+- 参数 `start`：起始下标。
+- 参数 `end`：输出结束下标（不含）。
+- 返回：起始位置为数字返回 true。
+#### `TokenScanKernels::StripComments`（方法）
+
+```cpp
+static SizeType StripComments(StringView source, String& output)
+```
+
+剥离 // 与 /* */ 注释，保留字符串与换行。
+
+- 参数 `source`：源码文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/CodeDom/TypeScriptEmitter.h
 
 #### `TypeScriptField`（类型）

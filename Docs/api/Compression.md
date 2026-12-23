@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 25 |
-| 类型 / 别名 | 67 |
-| 方法 / 函数 | 313 |
+| 头文件 | 27 |
+| 类型 / 别名 | 69 |
+| 方法 / 函数 | 322 |
 | 字段 | 58 |
 | 枚举值 | 10 |
-| 符号总数 | 448 |
-| 已文档化 | 448 |
+| 符号总数 | 459 |
+| 已文档化 | 459 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Compression/Deflate.h`
 - `ASL/Compression/DeflateStream.h`
 - `ASL/Compression/DeltaEncoding.h`
+- `ASL/Compression/DeltaZigZagBulk.h`
 - `ASL/Compression/EliasFano.h`
 - `ASL/Compression/GZip.h`
 - `ASL/Compression/GZipStreamDecoder.h`
@@ -38,6 +39,7 @@
 - `ASL/Compression/Simple8b.h`
 - `ASL/Compression/SimpleCodecs.h`
 - `ASL/Compression/StreamVByte.h`
+- `ASL/Compression/VarintBulkEncode.h`
 - `ASL/Compression/VarintG8iu.h`
 
 ## ASL/Compression/Bwt.h
@@ -2347,6 +2349,62 @@ UInt64 TotalOutput() const noexcept
 累计交付给调用方的字节数。
 
 - 返回：输出总量。
+## ASL/Compression/DeltaZigZagBulk.h
+
+#### `DeltaZigZagBulk`（类型）
+
+```cpp
+class DeltaZigZagBulk final {
+```
+
+单调序列的差值 zigzag varint 批量编码。
+
+- 说明：时间戳、递增 ID 这类序列相邻差值很小，先差分再 zigzag， 绝大多数值压到 1-2 字节；解码端只需累加还原。
+#### `DeltaZigZagBulk::DeltaZigZagBulk`（方法）
+
+```cpp
+DeltaZigZagBulk()
+```
+
+静态类，禁止实例化。
+
+#### `DeltaZigZagBulk::Encode`（方法）
+
+```cpp
+static SizeType Encode(const Int64* values, SizeType count, Byte* output, SizeType capacity) noexcept
+```
+
+编码差值序列。
+
+- 参数 `values`：已排序的输入序列。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入字节数；容量不足返回 0 且不写。
+#### `DeltaZigZagBulk::Decode`（方法）
+
+```cpp
+static SizeType Decode(const Byte* input, SizeType count, Int64* values, SizeType capacity) noexcept
+```
+
+解码差值序列。
+
+- 参数 `input`：输入缓冲。
+- 参数 `count`：字节数。
+- 参数 `values`：输出数组。
+- 参数 `capacity`：输出容量（元素个数）。
+- 返回：解码出的元素个数。
+#### `DeltaZigZagBulk::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(const Int64* values, SizeType count) noexcept
+```
+
+编码后的字节数上界。
+
+- 参数 `values`：输入序列。
+- 参数 `count`：元素个数。
+- 返回：字节数。
 ## ASL/Compression/GZip.h
 
 #### `GZipHeader`（类型）
@@ -4443,6 +4501,73 @@ static double AverageRunLength(const UInt8* data, SizeType size) noexcept
 - 参数 `size`：输入字节数。
 - 返回：size / 游程段数；空输入返回 0。
 - 说明：该值大于 2 通常意味着 RLE 有收益：平均每段超过 2 字节时，重复段 （2 字节开销）比字面量（n + 1 字节）更省。返回值是实数，便于观察 "接近 3 但没到"这种临界数据。
+## ASL/Compression/VarintBulkEncode.h
+
+#### `VarintBulkEncode`（类型）
+
+```cpp
+class VarintBulkEncode final {
+```
+
+LEB128 变长整数的整批编解码。
+
+- 说明：单值编码把"是否继续"的判定收进循环条件，常见 1 字节值只需一次写； 批量接口先按上界检查容量再写入，避免中途失败留下半截数据。
+#### `VarintBulkEncode::VarintBulkEncode`（方法）
+
+```cpp
+VarintBulkEncode()
+```
+
+静态类，禁止实例化。
+
+#### `VarintBulkEncode::EncodeOne`（方法）
+
+```cpp
+static SizeType EncodeOne(UInt64 value, Byte* output, SizeType capacity) noexcept
+```
+
+编码单个值。
+
+- 参数 `value`：输入值。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `VarintBulkEncode::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt64* values, SizeType count, Byte* output, SizeType capacity) noexcept
+```
+
+批量编码。
+
+- 参数 `values`：值数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入的总字节数；容量不足返回 0 且不写。
+#### `VarintBulkEncode::Decode`（方法）
+
+```cpp
+static SizeType Decode(const Byte* input, SizeType count, UInt64* values, SizeType capacity) noexcept
+```
+
+批量解码。
+
+- 参数 `input`：输入缓冲。
+- 参数 `count`：输入字节数。
+- 参数 `values`：输出值数组。
+- 参数 `capacity`：输出容量（元素个数）。
+- 返回：解码出的元素个数；数据被截断时返回已解码个数。
+#### `VarintBulkEncode::SizeOf`（方法）
+
+```cpp
+static SizeType SizeOf(UInt64 value) noexcept
+```
+
+单值编码所需字节数。
+
+- 参数 `value`：输入值。
+- 返回：1-10。
 ## ASL/Compression/VarintG8iu.h
 
 #### `VarintG8iu`（类型）

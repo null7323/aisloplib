@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 44 |
-| 类型 / 别名 | 140 |
-| 方法 / 函数 | 667 |
+| 头文件 | 45 |
+| 类型 / 别名 | 141 |
+| 方法 / 函数 | 673 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1193 |
-| 已文档化 | 1193 |
+| 符号总数 | 1200 |
+| 已文档化 | 1200 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Scripting/BytecodeDiff.h`
 - `ASL/Scripting/BytecodeMetrics.h`
 - `ASL/Scripting/BytecodeVerifier.h`
+- `ASL/Scripting/BytecodeWord.h`
 - `ASL/Scripting/ChunkCompactor.h`
 - `ASL/Scripting/CronBridge.h`
 - `ASL/Scripting/Disassembler.h`
@@ -1788,6 +1789,78 @@ static bool Verify(const ScriptModule& module, std::string& error)
 - 参数 `module`：输入参数 `module`。
 - 参数 `error`：输入参数 `error`。
 - 返回：操作结果。
+## ASL/Scripting/BytecodeWord.h
+
+#### `BytecodeWord`（类型）
+
+```cpp
+class BytecodeWord final {
+```
+
+字节码指令字编解码工具。
+
+#### `BytecodeWord::BytecodeWord`（方法）
+
+```cpp
+BytecodeWord()
+```
+
+静态类，禁止实例化。
+
+#### `BytecodeWord::IsValidOperand`（方法）
+
+```cpp
+static bool IsValidOperand(UInt32 operand) noexcept
+```
+
+判断操作数是否在 24 位范围内。
+
+- 参数 `operand`：操作数。
+- 返回：合法返回 true。
+#### `BytecodeWord::Encode`（方法）
+
+```cpp
+static bool Encode(UInt8 opcode, UInt32 operand, UInt32& word) noexcept
+```
+
+把操作码与操作数打包为 32 位指令字。
+
+- 参数 `opcode`：8 位操作码。
+- 参数 `operand`：24 位操作数。
+- 参数 `word`：输出指令字。
+- 返回：操作数合法返回 true。
+#### `BytecodeWord::Opcode`（方法）
+
+```cpp
+static UInt8 Opcode(UInt32 word) noexcept
+```
+
+提取指令字中的操作码。
+
+- 参数 `word`：指令字。
+- 返回：操作码。
+#### `BytecodeWord::Operand`（方法）
+
+```cpp
+static UInt32 Operand(UInt32 word) noexcept
+```
+
+提取指令字中的操作数。
+
+- 参数 `word`：指令字。
+- 返回：24 位操作数。
+#### `BytecodeWord::SetOperand`（方法）
+
+```cpp
+static bool SetOperand(UInt32 word, UInt32 operand, UInt32& output) noexcept
+```
+
+替换指令字中的操作数，保留操作码。
+
+- 参数 `word`：原指令字。
+- 参数 `operand`：新操作数。
+- 参数 `output`：输出指令字。
+- 返回：操作数合法返回 true。
 ## ASL/Scripting/ChunkCompactor.h
 
 #### `ChunkCompactionReport`（类型）

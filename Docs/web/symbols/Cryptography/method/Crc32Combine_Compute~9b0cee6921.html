@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crc32Combine::Compute（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Crc32Combine::Compute</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Crc32Combine.h</code> · 第 23 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 Compute(const Byte* data, SizeType count, UInt32 initial = 0) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算一段数据的 CRC-32。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Compute(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const Byte*</code></td><td>数据。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>字节数。</td></tr><tr><td><code>initial</code></td><td><code>UInt32</code></td><td>初始值（首段用 0）。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：CRC-32 值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Crc32Combine.h&quot;
+
+ASL::Cryptography::Crc32Combine::Compute(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>CRC-32 值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/method/Crc32Combine_Crc32Combine~1684357eff.html">Crc32Combine::Crc32Combine</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32Combine_Compute~9b0cee6921.html">Crc32Combine::Compute</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32Combine_Combine~1b3ab20b56.html">Crc32Combine::Combine</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

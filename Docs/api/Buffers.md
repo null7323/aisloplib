@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 26 |
-| 类型 / 别名 | 58 |
-| 方法 / 函数 | 506 |
-| 字段 | 17 |
+| 头文件 | 34 |
+| 类型 / 别名 | 67 |
+| 方法 / 函数 | 541 |
+| 字段 | 19 |
 | 枚举值 | 6 |
-| 符号总数 | 587 |
-| 已文档化 | 587 |
+| 符号总数 | 633 |
+| 已文档化 | 633 |
 
 ## 头文件
 
@@ -18,13 +18,21 @@
 - `ASL/Buffers/ArrayPool.h`
 - `ASL/Buffers/ArrayPoolBufferWriter.h`
 - `ASL/Buffers/Buffers.h`
+- `ASL/Buffers/ByteSwapBlocks.h`
+- `ASL/Buffers/CompareBytesFast.h`
+- `ASL/Buffers/CopySmallFast.h`
+- `ASL/Buffers/ExpandBitsFast.h`
+- `ASL/Buffers/FillPatternFast.h`
+- `ASL/Buffers/MemRotateBlocks.h`
 - `ASL/Buffers/MemoryExtensions.h`
 - `ASL/Buffers/MemoryPool.h`
 - `ASL/Buffers/OperationStatus.h`
+- `ASL/Buffers/PackBitsFast.h`
 - `ASL/Buffers/ScopedBuffer.h`
 - `ASL/Buffers/SearchValues.h`
 - `ASL/Buffers/Sequence.h`
 - `ASL/Buffers/VariableLength.h`
+- `ASL/Buffers/ZeroRegionsFast.h`
 - `ASL/Buffers/Binary/Binary.h`
 - `ASL/Buffers/Binary/BinaryPrimitives.h`
 - `ASL/Buffers/Binary/BitStream.h`
@@ -1159,6 +1167,354 @@ static bool PatchU32LE(String& output, SizeType offset, UInt32 value)
 - 参数 `offset`：起始偏移。
 - 参数 `value`：写入值。
 - 返回：偏移与长度在范围内返回 true；否则不改缓冲返回 false。
+## ASL/Buffers/ByteSwapBlocks.h
+
+#### `ByteSwapBlocks`（类型）
+
+```cpp
+class ByteSwapBlocks final {
+```
+
+定宽元素数组的就地字节序交换。
+
+- 说明：逐元素做位拼接翻转，长度按元素而非字节计； 对从大端文件读入的整型数组，可以一次转换整块数据。
+#### `ByteSwapBlocks::ByteSwapBlocks`（方法）
+
+```cpp
+ByteSwapBlocks()
+```
+
+静态类，禁止实例化。
+
+#### `ByteSwapBlocks::Swap16`（方法）
+
+```cpp
+static SizeType Swap16(UInt16* data, SizeType count) noexcept
+```
+
+就地交换 16 位数组。
+
+- 参数 `data`：数据。
+- 参数 `count`：元素个数。
+- 返回：处理的元素个数。
+#### `ByteSwapBlocks::Swap32`（方法）
+
+```cpp
+static SizeType Swap32(UInt32* data, SizeType count) noexcept
+```
+
+就地交换 32 位数组。
+
+- 参数 `data`：数据。
+- 参数 `count`：元素个数。
+- 返回：处理的元素个数。
+#### `ByteSwapBlocks::Swap64`（方法）
+
+```cpp
+static SizeType Swap64(UInt64* data, SizeType count) noexcept
+```
+
+就地交换 64 位数组。
+
+- 参数 `data`：数据。
+- 参数 `count`：元素个数。
+- 返回：处理的元素个数。
+#### `ByteSwapBlocks::IsLittleEndian`（方法）
+
+```cpp
+static bool IsLittleEndian() noexcept
+```
+
+判断主机是否小端（供调用方决定是否需要交换）。
+
+- 返回：小端返回 true。
+## ASL/Buffers/CompareBytesFast.h
+
+#### `CompareBytesFast`（类型）
+
+```cpp
+class CompareBytesFast final {
+```
+
+字节序列比较（按 8 字节块跳过相同前缀）。
+
+- 说明：相同前缀是常见情形（路径、键名、UTF-8 文本）， 按机器字比较可把"逐字节相等"的判断成本降到 1/8， 命中差异后再用尾随零定位首个不同字节。
+#### `CompareBytesFast::CompareBytesFast`（方法）
+
+```cpp
+CompareBytesFast()
+```
+
+静态类，禁止实例化。
+
+#### `CompareBytesFast::CommonPrefix`（方法）
+
+```cpp
+static SizeType CommonPrefix(const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+计算公共前缀长度。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `count`：比较的字节数。
+- 返回：公共前缀字节数。
+#### `CompareBytesFast::Compare`（方法）
+
+```cpp
+static int Compare(const Byte* left, SizeType leftCount, const Byte* right, SizeType rightCount) noexcept
+```
+
+三值比较（字典序）。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `leftCount`：左长度。
+- 参数 `rightCount`：右长度。
+- 返回：左小返回 -1，相等返回 0，左大返回 1。
+#### `CompareBytesFast::Equal`（方法）
+
+```cpp
+static bool Equal(const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+判断两段字节是否完全相同。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `count`：字节数。
+- 返回：相同返回 true。
+## ASL/Buffers/CopySmallFast.h
+
+#### `CopySmallFast`（类型）
+
+```cpp
+class CopySmallFast final {
+```
+
+小尺寸（1/2/4/8 字节）复制的分派。
+
+- 说明：长度已知且较小时，按机器字长分派到定长整型读写， 比通用 memcpy 的运行时分支更短；非对齐访问按字节回退。
+#### `CopySmallFast::CopySmallFast`（方法）
+
+```cpp
+CopySmallFast()
+```
+
+静态类，禁止实例化。
+
+#### `CopySmallFast::Copy`（方法）
+
+```cpp
+static SizeType Copy(Byte* destination, const Byte* source, SizeType count) noexcept
+```
+
+复制不超过 8 字节的数据。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `source`：源缓冲。
+- 参数 `count`：字节数（0-8）。
+- 返回：实际复制的字节数。
+#### `CopySmallFast::Equals`（方法）
+
+```cpp
+static bool Equals(const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+判断两个不超过 8 字节的缓冲是否相等。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `count`：字节数（0-8）。
+- 返回：相等返回 true。
+## ASL/Buffers/ExpandBitsFast.h
+
+#### `ExpandBitsFast`（类型）
+
+```cpp
+class ExpandBitsFast final {
+```
+
+把打包位展开为 0/1 字节序列。
+
+- 说明：位图可视化、掩码导出常用"一位一字节"的形式； 展开时先取整字节再按位移出，避免每次测试单个位。
+#### `ExpandBitsFast::ExpandBitsFast`（方法）
+
+```cpp
+ExpandBitsFast()
+```
+
+静态类，禁止实例化。
+
+#### `ExpandBitsFast::Expand8`（方法）
+
+```cpp
+static SizeType Expand8(Byte value, Byte* output) noexcept
+```
+
+展开单个字节的 8 位。
+
+- 参数 `value`：位字节。
+- 参数 `output`：输出 8 个字节。
+- 返回：写入的字节数（8）。
+#### `ExpandBitsFast::Expand`（方法）
+
+```cpp
+static SizeType Expand(const Byte* packed, SizeType bytes, Byte* output) noexcept
+```
+
+展开整段打包位（低位在前）。
+
+- 参数 `packed`：打包数据。
+- 参数 `bytes`：打包字节数。
+- 参数 `output`：输出缓冲，长度不小于 bytes*8。
+- 返回：写入的字节数。
+#### `ExpandBitsFast::CountSet`（方法）
+
+```cpp
+static SizeType CountSet(const Byte* packed, SizeType bytes) noexcept
+```
+
+统计展开后 1 的个数。
+
+- 参数 `packed`：打包数据。
+- 参数 `bytes`：打包字节数。
+- 返回：置位个数。
+#### `ExpandBitsFast::At`（方法）
+
+```cpp
+static Byte At(const Byte* packed, SizeType bytes, SizeType index) noexcept
+```
+
+按位下标取 0/1 字节。
+
+- 参数 `packed`：打包数据。
+- 参数 `bytes`：打包字节数。
+- 参数 `index`：位下标。
+- 返回：0 或 1；越界返回 0。
+## ASL/Buffers/FillPatternFast.h
+
+#### `FillPatternFast`（类型）
+
+```cpp
+class FillPatternFast final {
+```
+
+用短周期模式填充缓冲。
+
+- 说明：先把模式按 2 的幂次倍增扩展到不超过 8 字节，再按机器字写出， 尾部不足一个字的字节逐个补齐；适合位图、掩码与调试图案。
+#### `FillPatternFast::FillPatternFast`（方法）
+
+```cpp
+FillPatternFast()
+```
+
+静态类，禁止实例化。
+
+#### `FillPatternFast::Fill`（方法）
+
+```cpp
+static SizeType Fill(Byte* destination, SizeType count, const Byte* pattern, SizeType patternLength) noexcept
+```
+
+用模式重复填充。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `count`：字节数。
+- 参数 `pattern`：模式字节。
+- 参数 `patternLength`：模式长度（1-8）。
+- 返回：填充的字节数。
+#### `FillPatternFast::FillByte`（方法）
+
+```cpp
+static SizeType FillByte(Byte* destination, SizeType count, Byte value) noexcept
+```
+
+用单字节值填充。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `count`：字节数。
+- 参数 `value`：填充值。
+- 返回：填充的字节数。
+#### `FillPatternFast::Matches`（方法）
+
+```cpp
+static bool Matches(const Byte* data, SizeType count, const Byte* pattern, SizeType patternLength) noexcept
+```
+
+检查缓冲是否为给定模式的周期重复。
+
+- 参数 `data`：缓冲。
+- 参数 `count`：字节数。
+- 参数 `pattern`：模式。
+- 参数 `patternLength`：模式长度。
+- 返回：完全匹配返回 true。
+## ASL/Buffers/MemRotateBlocks.h
+
+#### `MemRotateBlocks`（类型）
+
+```cpp
+class MemRotateBlocks final {
+```
+
+字节序列的循环移位（三次反转）。
+
+- 说明：左移 k 字节 = 反转前 k、反转剩余、整体反转；除输入外不需要额外空间， 适合环形缓冲区与抓包数据的对齐操作。
+#### `MemRotateBlocks::MemRotateBlocks`（方法）
+
+```cpp
+MemRotateBlocks()
+```
+
+静态类，禁止实例化。
+
+#### `MemRotateBlocks::RotateLeft`（方法）
+
+```cpp
+static SizeType RotateLeft(Byte* data, SizeType length, SizeType shift) noexcept
+```
+
+左移（向低地址方向）若干字节。
+
+- 参数 `data`：缓冲。
+- 参数 `length`：字节数。
+- 参数 `shift`：左移字节数（自动取模）。
+- 返回：实际移动的字节数。
+#### `MemRotateBlocks::RotateRight`（方法）
+
+```cpp
+static SizeType RotateRight(Byte* data, SizeType length, SizeType shift) noexcept
+```
+
+右移若干字节。
+
+- 参数 `data`：缓冲。
+- 参数 `length`：字节数。
+- 参数 `shift`：右移字节数（自动取模）。
+- 返回：实际移动的字节数。
+#### `MemRotateBlocks::Reverse`（方法）
+
+```cpp
+static SizeType Reverse(Byte* data, SizeType begin, SizeType end) noexcept
+```
+
+反转区间 [begin, end)。
+
+- 参数 `data`：缓冲。
+- 参数 `begin`：起点。
+- 参数 `end`：终点（不含）。
+- 返回：交换次数。
+#### `MemRotateBlocks::Wrap`（方法）
+
+```cpp
+static SizeType Wrap(SizeType index, SizeType capacity) noexcept
+```
+
+把指针按环形缓冲语义换算（读落后于写时跨过末尾）。
+
+- 参数 `index`：逻辑下标。
+- 参数 `capacity`：容量。
+- 返回：实际下标。
 ## ASL/Buffers/MemoryExtensions.h
 
 #### `MemoryExtensions`（类型）
@@ -1826,6 +2182,84 @@ static inline const char* Name(OperationStatus status) noexcept
 
 - 参数 `status`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Buffers/PackBitsFast.h
+
+#### `PackBitsFast`（类型）
+
+```cpp
+class PackBitsFast final {
+```
+
+把 0/1 字节序列打包成位。
+
+- 说明：每个输入字节只取最低位；按 8 个一组累加，尾部不足一组时补零， 因此输出长度恒为 (count+7)/8，调用方可以精确分配。
+#### `PackBitsFast::PackBitsFast`（方法）
+
+```cpp
+PackBitsFast()
+```
+
+静态类，禁止实例化。
+
+#### `PackBitsFast::PackedSize`（方法）
+
+```cpp
+static SizeType PackedSize(SizeType count) noexcept
+```
+
+所需输出字节数。
+
+- 参数 `count`：输入元素个数。
+- 返回：(count+7)/8。
+#### `PackBitsFast::Pack`（方法）
+
+```cpp
+static SizeType Pack(const Byte* values, SizeType count, Byte* output, SizeType capacity) noexcept
+```
+
+打包 0/1 序列（低位在前）。
+
+- 参数 `values`：输入序列。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：输出容量（字节）。
+- 返回：写入字节数；容量不足返回 0。
+#### `PackBitsFast::SetBit`（方法）
+
+```cpp
+static bool SetBit(Byte* data, SizeType bytes, SizeType index) noexcept
+```
+
+设置指定位。
+
+- 参数 `data`：位缓冲。
+- 参数 `bytes`：缓冲字节数。
+- 参数 `index`：位下标。
+- 返回：写入成功返回 true。
+#### `PackBitsFast::ClearBit`（方法）
+
+```cpp
+static bool ClearBit(Byte* data, SizeType bytes, SizeType index) noexcept
+```
+
+清除指定位。
+
+- 参数 `data`：位缓冲。
+- 参数 `bytes`：缓冲字节数。
+- 参数 `index`：位下标。
+- 返回：操作成功返回 true。
+#### `PackBitsFast::TestBit`（方法）
+
+```cpp
+static Byte TestBit(const Byte* data, SizeType bytes, SizeType index) noexcept
+```
+
+读取指定位。
+
+- 参数 `data`：位缓冲。
+- 参数 `bytes`：缓冲字节数。
+- 参数 `index`：位下标。
+- 返回：0 或 1；越界返回 0。
 ## ASL/Buffers/ScopedBuffer.h
 
 #### `ScopedBufferEmptyByte`（字段）
@@ -3298,6 +3732,75 @@ static bool TryDecodeFixedLittleEndian(const Byte* data, SizeType length, SizeTy
 - 参数 `width`：字段宽度，必须为 1..8。
 - 参数 `value`：成功时写入结果；失败时保持原值不变。
 - 返回：成功返回 true；宽度非法、指针为空或数据不足时返回 false。
+## ASL/Buffers/ZeroRegionsFast.h
+
+#### `ZeroRegionsFast`（类型）
+
+```cpp
+class ZeroRegionsFast final {
+```
+
+把多个不连续区间清零（按 8 字节字写）。
+
+- 说明：回收/复位场景常需要清掉若干互不相邻的区段；合并相邻区间后再按字写， 避免对每个区间各调用一次 memset 的函数调用与对齐处理开销。
+#### `ZeroRegionsFast::Region`（类型）
+
+```cpp
+struct Region {
+```
+
+半开区间 [Offset, Offset+Length)。
+
+#### `ZeroRegionsFast::Region::Offset`（字段）
+
+```cpp
+SizeType Offset
+```
+
+起始偏移。
+
+#### `ZeroRegionsFast::Region::Length`（字段）
+
+```cpp
+SizeType Length
+```
+
+字节数。
+
+#### `ZeroRegionsFast::ZeroRegionsFast`（方法）
+
+```cpp
+ZeroRegionsFast()
+```
+
+静态类，禁止实例化。
+
+#### `ZeroRegionsFast::Zero`（方法）
+
+```cpp
+static SizeType Zero(Byte* buffer, SizeType bufferSize, const Region* regions, SizeType count) noexcept
+```
+
+清零若干区间（要求按 Offset 升序、互不重叠）。
+
+- 参数 `buffer`：缓冲。
+- 参数 `bufferSize`：缓冲总长度。
+- 参数 `regions`：区间数组。
+- 参数 `count`：区间个数。
+- 返回：实际清零的字节数。
+#### `ZeroRegionsFast::ZeroMerged`（方法）
+
+```cpp
+static SizeType ZeroMerged(Byte* buffer, SizeType bufferSize, Region* regions, SizeType count) noexcept
+```
+
+合并相邻/重叠区间后清零。
+
+- 参数 `buffer`：缓冲。
+- 参数 `bufferSize`：缓冲总长度。
+- 参数 `regions`：区间数组（会被就地排序）。
+- 参数 `count`：区间个数。
+- 返回：实际清零的字节数。
 ## ASL/Buffers/Binary/BinaryPrimitives.h
 
 #### `ReverseBytes`（方法）

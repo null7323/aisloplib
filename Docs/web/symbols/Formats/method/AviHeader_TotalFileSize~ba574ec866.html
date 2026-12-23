@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AviHeader::TotalFileSize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AviHeader::TotalFileSize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/AviHeader.h</code> · 第 66 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>static UInt64 TotalFileSize(const AviHeaderFields&amp; fields) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>求文件总长度。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TotalFileSize(...)</code> 直接调用，无需实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>fields</code></td><td><code>const AviHeaderFields&amp;</code></td><td>头字段。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：RIFF 长度加 8。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/AviHeader.h&quot;
+
+ASL::Formats::AviHeader::TotalFileSize({});</code></pre>
+<h2>预期结果</h2>
+<p>RIFF 长度加 8。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/AviHeader_AviHeader~5bd5e58f17.html">AviHeader::AviHeader</a> <span class="badge">方法</span></li><li><a href="../../Formats/field/AviHeader_HeaderSize~36274c0cc4.html">AviHeader::HeaderSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/method/AviHeader_IsValid~21c0d86adf.html">AviHeader::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AviHeader_Parse~5020337c4a.html">AviHeader::Parse</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/AviHeader_TotalFileSize~ba574ec866.html">AviHeader::TotalFileSize</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

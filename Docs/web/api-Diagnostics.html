@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--diagnostics">ASL API 参考 · Diagnostics</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>33</td></tr>
-<tr><td>类型 / 别名</td><td>125</td></tr>
-<tr><td>方法 / 函数</td><td>569</td></tr>
-<tr><td>字段</td><td>134</td></tr>
+<tr><td>头文件</td><td>42</td></tr>
+<tr><td>类型 / 别名</td><td>136</td></tr>
+<tr><td>方法 / 函数</td><td>617</td></tr>
+<tr><td>字段</td><td>141</td></tr>
 <tr><td>枚举值</td><td>72</td></tr>
-<tr><td>符号总数</td><td>900</td></tr>
-<tr><td>已文档化</td><td>900</td></tr>
+<tr><td>符号总数</td><td>966</td></tr>
+<tr><td>已文档化</td><td>966</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/LogLevelName.h</code></li><li><code>ASL/Diagnostics/LogLevelParse.h</code></li><li><code>ASL/Diagnostics/LogSampler.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/MetricDelta.h</code></li><li><code>ASL/Diagnostics/MetricSummary.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/PercentileRank.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/RateFromCounts.h</code></li><li><code>ASL/Diagnostics/SeverityThreshold.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/TraceIdFormat.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
+<ul><li><code>ASL/Diagnostics/Activity.h</code></li><li><code>ASL/Diagnostics/Benchmark.h</code></li><li><code>ASL/Diagnostics/CodeAnalysis.h</code></li><li><code>ASL/Diagnostics/CounterSnapshot.h</code></li><li><code>ASL/Diagnostics/Debug.h</code></li><li><code>ASL/Diagnostics/Diagnostics.h</code></li><li><code>ASL/Diagnostics/DurationBuckets.h</code></li><li><code>ASL/Diagnostics/EventLog.h</code></li><li><code>ASL/Diagnostics/EwmaFast.h</code></li><li><code>ASL/Diagnostics/HeapSnapshot.h</code></li><li><code>ASL/Diagnostics/HexDump.h</code></li><li><code>ASL/Diagnostics/HistogramBucketIndex.h</code></li><li><code>ASL/Diagnostics/HistogramKernels.h</code></li><li><code>ASL/Diagnostics/LogFormatKernels.h</code></li><li><code>ASL/Diagnostics/LogLevelName.h</code></li><li><code>ASL/Diagnostics/LogLevelParse.h</code></li><li><code>ASL/Diagnostics/LogSampler.h</code></li><li><code>ASL/Diagnostics/LogSeverity.h</code></li><li><code>ASL/Diagnostics/MetricDelta.h</code></li><li><code>ASL/Diagnostics/MetricSummary.h</code></li><li><code>ASL/Diagnostics/Metrics.h</code></li><li><code>ASL/Diagnostics/PercentileFromSorted.h</code></li><li><code>ASL/Diagnostics/PercentileRank.h</code></li><li><code>ASL/Diagnostics/Process.h</code></li><li><code>ASL/Diagnostics/PrometheusExporter.h</code></li><li><code>ASL/Diagnostics/RateFromCounts.h</code></li><li><code>ASL/Diagnostics/SampleDownFast.h</code></li><li><code>ASL/Diagnostics/SampleSummary.h</code></li><li><code>ASL/Diagnostics/SeverityThreshold.h</code></li><li><code>ASL/Diagnostics/StackTrace.h</code></li><li><code>ASL/Diagnostics/StatusSummary.h</code></li><li><code>ASL/Diagnostics/Stopwatch.h</code></li><li><code>ASL/Diagnostics/StopwatchKernels.h</code></li><li><code>ASL/Diagnostics/TagFilter.h</code></li><li><code>ASL/Diagnostics/Trace.h</code></li><li><code>ASL/Diagnostics/TraceIdFormat.h</code></li><li><code>ASL/Diagnostics/Logging/Logging.h</code></li><li><code>ASL/Diagnostics/Tracing/EventSource.h</code></li><li><code>Extension/Diagnostics/HealthCheck.h</code></li><li><code>Extension/Diagnostics/ProgressGroup.h</code></li><li><code>Extension/Diagnostics/ProgressReporter.h</code></li><li><code>Extension/Diagnostics/StopwatchScope.h</code></li></ul>
 <h2 id="asl-diagnostics-activityh">ASL/Diagnostics/Activity.h</h2>
 <h4 id="activityidgenerator类型"><code>ActivityIdGenerator</code>（类型）</h4>
 <pre><code class="language-cpp">class ActivityIdGenerator {</code></pre>
@@ -864,6 +864,39 @@
 <pre><code class="language-cpp">bool Average(double&amp; value) const noexcept</code></pre>
 <p>计算窗口均值。</p>
 <ul><li>参数 <code>value</code>：成功时写入均值。</li><li>返回：窗口非空返回 true。</li></ul>
+<h2 id="asl-diagnostics-durationbucketsh">ASL/Diagnostics/DurationBuckets.h</h2>
+<h4 id="durationbuckets类型"><code>DurationBuckets</code>（类型）</h4>
+<pre><code class="language-cpp">class DurationBuckets final {</code></pre>
+<p>耗时对数量化直方图工具。</p>
+<h4 id="durationbucketsdurationbuckets方法"><code>DurationBuckets::DurationBuckets</code>（方法）</h4>
+<pre><code class="language-cpp">DurationBuckets()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="durationbucketshistogram类型"><code>DurationBuckets::Histogram</code>（类型）</h4>
+<pre><code class="language-cpp">struct Histogram {</code></pre>
+<p>32 桶耗时直方图。</p>
+<h4 id="durationbucketshistogrambuckets字段"><code>DurationBuckets::Histogram::Buckets</code>（字段）</h4>
+<pre><code class="language-cpp">UInt32 Buckets[32] = {}</code></pre>
+<p>各桶计数（下标 0 为零耗时，1-31 为二进制量级，32 归入 31）。</p>
+<h4 id="durationbucketsbucketof方法"><code>DurationBuckets::BucketOf</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 BucketOf(UInt64 durationMicros) noexcept</code></pre>
+<p>计算耗时所属的对数量级桶。</p>
+<ul><li>参数 <code>durationMicros</code>：耗时微秒。</li><li>返回：桶下标（0-31）。</li></ul>
+<h4 id="durationbucketsbuild方法"><code>DurationBuckets::Build</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Build(const UInt64* durations, SizeType count, Histogram&amp; histogram) noexcept</code></pre>
+<p>累计耗时样本到直方图。</p>
+<ul><li>参数 <code>durations</code>：耗时数组。</li><li>参数 <code>count</code>：样本数量。</li><li>参数 <code>histogram</code>：输出直方图（先清零）。</li><li>返回：输出样本数。</li></ul>
+<h4 id="durationbucketsupperbound方法"><code>DurationBuckets::UpperBound</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 UpperBound(UInt32 bucket) noexcept</code></pre>
+<p>返回桶上界（含）。</p>
+<ul><li>参数 <code>bucket</code>：桶下标。</li><li>返回：上界微秒；桶 31 返回最大值。</li></ul>
+<h4 id="durationbucketslowerbound方法"><code>DurationBuckets::LowerBound</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 LowerBound(UInt32 bucket) noexcept</code></pre>
+<p>返回桶下界（含）。</p>
+<ul><li>参数 <code>bucket</code>：桶下标。</li><li>返回：下界微秒；桶 0 返回 0。</li></ul>
+<h4 id="durationbucketstotalcount方法"><code>DurationBuckets::TotalCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType TotalCount(const Histogram&amp; histogram) noexcept</code></pre>
+<p>统计直方图样本总数。</p>
+<ul><li>参数 <code>histogram</code>：直方图。</li><li>返回：样本总数。</li></ul>
 <h2 id="asl-diagnostics-eventlogh">ASL/Diagnostics/EventLog.h</h2>
 <h4 id="eventlogentrytype类型"><code>EventLogEntryType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class EventLogEntryType : UInt16 {</code></pre>
@@ -953,6 +986,30 @@
 <pre><code class="language-cpp">static bool SourceExists(const String&amp; source)</code></pre>
 <p>事件源是否存在（对应 EventLog.SourceExists）——任意日志下注册过都算</p>
 <ul><li>参数 <code>source</code>：源对象或源数据。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-diagnostics-ewmafasth">ASL/Diagnostics/EwmaFast.h</h2>
+<h4 id="ewmafast类型"><code>EwmaFast</code>（类型）</h4>
+<pre><code class="language-cpp">class EwmaFast final {</code></pre>
+<p>指数加权移动平均（单状态更新，无分配）。</p>
+<ul><li>说明：更新式 y += alpha * (x - y) 在 alpha 较小时数值稳定， 且只需一次乘加；另给出由"半衰期样本数"换算 alpha 的辅助函数。</li></ul>
+<h4 id="ewmafastewmafast方法"><code>EwmaFast::EwmaFast</code>（方法）</h4>
+<pre><code class="language-cpp">EwmaFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="ewmafastupdate方法"><code>EwmaFast::Update</code>（方法）</h4>
+<pre><code class="language-cpp">static double Update(double&amp; state, double sample, double alpha) noexcept</code></pre>
+<p>更新一次。</p>
+<ul><li>参数 <code>state</code>：当前平均值（就地更新）。</li><li>参数 <code>sample</code>：新样本。</li><li>参数 <code>alpha</code>：平滑系数 (0,1]。</li><li>返回：更新后的平均值。</li></ul>
+<h4 id="ewmafastupdateall方法"><code>EwmaFast::UpdateAll</code>（方法）</h4>
+<pre><code class="language-cpp">static double UpdateAll(double&amp; state, const double* samples, SizeType count, double alpha) noexcept</code></pre>
+<p>批量更新。</p>
+<ul><li>参数 <code>state</code>：当前平均值。</li><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本数。</li><li>参数 <code>alpha</code>：平滑系数。</li><li>返回：更新后的平均值。</li></ul>
+<h4 id="ewmafastalphaforspan方法"><code>EwmaFast::AlphaForSpan</code>（方法）</h4>
+<pre><code class="language-cpp">static double AlphaForSpan(double span) noexcept</code></pre>
+<p>按等效窗口长度换算 alpha。</p>
+<ul><li>参数 <code>span</code>：等效窗口样本数。</li><li>返回：alpha = 2/(span+1)；非法输入返回 1。</li></ul>
+<h4 id="ewmafastseed方法"><code>EwmaFast::Seed</code>（方法）</h4>
+<pre><code class="language-cpp">static double Seed(const double* samples, SizeType count) noexcept</code></pre>
+<p>预热：直接用前 n 个样本的算术平均作为初值。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本数。</li><li>返回：初值；空数组返回 0。</li></ul>
 <h2 id="asl-diagnostics-heapsnapshoth">ASL/Diagnostics/HeapSnapshot.h</h2>
 <h4 id="heapsnapshotclockorigin方法"><code>HeapSnapshotClockOrigin</code>（方法）</h4>
 <pre><code class="language-cpp">inline std::chrono::steady_clock::time_point HeapSnapshotClockOrigin() noexcept</code></pre>
@@ -1056,6 +1113,84 @@
 <pre><code class="language-cpp">static String Dump(const Collections::List&lt;Byte&gt;&amp; data, UInt32 baseAddress = 0, SizeType bytesPerLine = DefaultBytesPerLine)</code></pre>
 <p>生成 hexdump 文本（列表重载）。</p>
 <ul><li>参数 <code>data</code>：数据列表。</li><li>参数 <code>baseAddress</code>：偏移基数。</li><li>参数 <code>bytesPerLine</code>：每行字节数。</li><li>返回：多行文本。</li></ul>
+<h2 id="asl-diagnostics-histogrambucketindexh">ASL/Diagnostics/HistogramBucketIndex.h</h2>
+<h4 id="histogrambucketindex类型"><code>HistogramBucketIndex</code>（类型）</h4>
+<pre><code class="language-cpp">class HistogramBucketIndex final {</code></pre>
+<p>按 2 的幂分桶的直方图索引。</p>
+<ul><li>说明：延迟/尺寸分布通常跨越多个数量级，按最高有效位分桶即可得到 直观的对数刻度；索引只需一次位宽度计算，无需浮点对数。</li></ul>
+<h4 id="histogrambucketindexhistogrambucketindex方法"><code>HistogramBucketIndex::HistogramBucketIndex</code>（方法）</h4>
+<pre><code class="language-cpp">HistogramBucketIndex()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="histogrambucketindexindex方法"><code>HistogramBucketIndex::Index</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Index(UInt64 value, SizeType bucketCount) noexcept</code></pre>
+<p>取分桶下标。</p>
+<ul><li>参数 <code>value</code>：样本值。</li><li>参数 <code>bucketCount</code>：桶数量上限。</li><li>返回：桶下标；0 归入 0 号桶，超出上限钳制到最后一个桶。</li></ul>
+<h4 id="histogrambucketindexbucketlowerbound方法"><code>HistogramBucketIndex::BucketLowerBound</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 BucketLowerBound(SizeType bucket) noexcept</code></pre>
+<p>桶的代表值（该桶下界）。</p>
+<ul><li>参数 <code>bucket</code>：桶下标。</li><li>返回：下界值。</li></ul>
+<h4 id="histogrambucketindexaccumulate方法"><code>HistogramBucketIndex::Accumulate</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Accumulate(const UInt64* values, SizeType count, SizeType* buckets, SizeType bucketCount)</code></pre>
+<p>批量统计到计数数组。</p>
+<ul><li>参数 <code>values</code>：样本数组。</li><li>参数 <code>count</code>：样本数。</li><li>参数 <code>buckets</code>：计数数组。</li><li>参数 <code>bucketCount</code>：桶数量。</li><li>返回：参与统计的样本数。</li></ul>
+<h4 id="histogrambucketindexlocate方法"><code>HistogramBucketIndex::Locate</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Locate(const SizeType* buckets, SizeType bucketCount, SizeType targetRank) noexcept</code></pre>
+<p>求累计样本数达到目标的桶（分位数定位）。</p>
+<ul><li>参数 <code>buckets</code>：计数数组。</li><li>参数 <code>bucketCount</code>：桶数量。</li><li>参数 <code>targetRank</code>：目标累计数。</li><li>返回：桶下标；未达到返回 bucketCount。</li></ul>
+<h2 id="asl-diagnostics-histogramkernelsh">ASL/Diagnostics/HistogramKernels.h</h2>
+<h4 id="histogramkernels类型"><code>HistogramKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class HistogramKernels final {</code></pre>
+<p>样本分桶与滑动统计内核工具。</p>
+<h4 id="histogramkernelshistogramkernels方法"><code>HistogramKernels::HistogramKernels</code>（方法）</h4>
+<pre><code class="language-cpp">HistogramKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="histogramkernelsbucketize方法"><code>HistogramKernels::Bucketize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Bucketize(const Int64* values, SizeType count, Int64 minimum, Int64 maximum, SizeType buckets, UInt32* output) noexcept</code></pre>
+<p>把 64 位有符号值分桶统计（忽略越界值）。</p>
+<ul><li>参数 <code>values</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>minimum</code>：区间下界。</li><li>参数 <code>maximum</code>：区间上界。</li><li>参数 <code>buckets</code>：桶数量。</li><li>参数 <code>output</code>：输出桶计数（先清零）。</li><li>返回：落入区间内的样本数。</li></ul>
+<h4 id="histogramkernelsmovingaverage方法"><code>HistogramKernels::MovingAverage</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType MovingAverage(const UInt64* samples, SizeType count, SizeType window, UInt64* output) noexcept</code></pre>
+<p>计算无符号样本滑动窗口均值。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>window</code>：窗口宽度。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：输出个数；参数非法返回 0。</li></ul>
+<h4 id="histogramkernelsmaxdrawdown方法"><code>HistogramKernels::MaxDrawdown</code>（方法）</h4>
+<pre><code class="language-cpp">static bool MaxDrawdown(const UInt64* samples, SizeType count, UInt64&amp; drawdown) noexcept</code></pre>
+<p>计算最大回撤。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>drawdown</code>：输出最大回撤值。</li><li>返回：非空返回 true。</li></ul>
+<h4 id="histogramkernelscumulativesum方法"><code>HistogramKernels::CumulativeSum</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CumulativeSum(const UInt64* samples, SizeType count, UInt64* output) noexcept</code></pre>
+<p>计算累计和。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：输出个数。</li></ul>
+<h4 id="histogramkernelscountabove方法"><code>HistogramKernels::CountAbove</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountAbove(const UInt64* samples, SizeType count, UInt64 threshold) noexcept</code></pre>
+<p>统计严格大于阈值的样本个数。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>threshold</code>：阈值。</li><li>返回：个数。</li></ul>
+<h2 id="asl-diagnostics-logformatkernelsh">ASL/Diagnostics/LogFormatKernels.h</h2>
+<h4 id="logformatkernels类型"><code>LogFormatKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class LogFormatKernels final {</code></pre>
+<p>日志前缀与转义内核工具。</p>
+<h4 id="logformatkernelslogformatkernels方法"><code>LogFormatKernels::LogFormatKernels</code>（方法）</h4>
+<pre><code class="language-cpp">LogFormatKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="logformatkernelslevelname方法"><code>LogFormatKernels::LevelName</code>（方法）</h4>
+<pre><code class="language-cpp">static StringView LevelName(UInt8 level) noexcept</code></pre>
+<p>把数值日志级别映射为名称。</p>
+<ul><li>参数 <code>level</code>：级别数值（0-5）。</li><li>返回：名称视图。</li></ul>
+<h4 id="logformatkernelsformatprefix方法"><code>LogFormatKernels::FormatPrefix</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FormatPrefix(UInt8 level, UInt64 timestamp, String&amp; output)</code></pre>
+<p>格式化日志前缀 [Level][timestamp]。</p>
+<ul><li>参数 <code>level</code>：级别数值。</li><li>参数 <code>timestamp</code>：时间戳。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数。</li></ul>
+<h4 id="logformatkernelsescapevalue方法"><code>LogFormatKernels::EscapeValue</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EscapeValue(StringView text, String&amp; output)</code></pre>
+<p>转义日志值中的反斜杠、换行、制表符与控制字符。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数。</li></ul>
+<h4 id="logformatkernelscountlinesstartingwith方法"><code>LogFormatKernels::CountLinesStartingWith</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountLinesStartingWith(StringView text, StringView prefix) noexcept</code></pre>
+<p>统计以指定前缀开头的行数。</p>
+<ul><li>参数 <code>text</code>：多行文本。</li><li>参数 <code>prefix</code>：行前缀。</li><li>返回：匹配行数。</li></ul>
+<h4 id="logformatkernelspadright方法"><code>LogFormatKernels::PadRight</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType PadRight(StringView text, SizeType width, char fill, String&amp; output)</code></pre>
+<p>右侧填充文本到最小宽度。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>width</code>：目标最小宽度。</li><li>参数 <code>fill</code>：填充字符。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数。</li></ul>
 <h2 id="asl-diagnostics-loglevelnameh">ASL/Diagnostics/LogLevelName.h</h2>
 <h4 id="loglevelname类型"><code>LogLevelName</code>（类型）</h4>
 <pre><code class="language-cpp">class LogLevelName final {</code></pre>
@@ -1557,6 +1692,30 @@
 <pre><code class="language-cpp">inline void Instrument::Publish(double value, const MetricTags&amp; tags)</code></pre>
 <p>函数 <code>Publish</code>：按参数完成对应操作。</p>
 <ul><li>参数 <code>value</code>：输入参数 <code>value</code>。</li><li>参数 <code>tags</code>：输入参数 <code>tags</code>。</li><li>返回：操作结果。</li></ul>
+<h2 id="asl-diagnostics-percentilefromsortedh">ASL/Diagnostics/PercentileFromSorted.h</h2>
+<h4 id="percentilefromsorted类型"><code>PercentileFromSorted</code>（类型）</h4>
+<pre><code class="language-cpp">class PercentileFromSorted final {</code></pre>
+<p>已排序样本的分位数（线性插值）。</p>
+<ul><li>说明：采用与常见监控系统一致的线性插值定义：位置 p*(n-1)， 取相邻两点按小数部分加权，因此不需要复制或再排序样本。</li></ul>
+<h4 id="percentilefromsortedpercentilefromsorted方法"><code>PercentileFromSorted::PercentileFromSorted</code>（方法）</h4>
+<pre><code class="language-cpp">PercentileFromSorted()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="percentilefromsortedvalue方法"><code>PercentileFromSorted::Value</code>（方法）</h4>
+<pre><code class="language-cpp">static double Value(const double* sorted, SizeType count, double percentile) noexcept</code></pre>
+<p>计算分位数。</p>
+<ul><li>参数 <code>sorted</code>：升序样本。</li><li>参数 <code>count</code>：样本数。</li><li>参数 <code>percentile</code>：分位（0-100）。</li><li>返回：分位值；空样本返回 0。</li></ul>
+<h4 id="percentilefromsortedmedian方法"><code>PercentileFromSorted::Median</code>（方法）</h4>
+<pre><code class="language-cpp">static double Median(const double* sorted, SizeType count) noexcept</code></pre>
+<p>中位数。</p>
+<ul><li>参数 <code>sorted</code>：升序样本。</li><li>参数 <code>count</code>：样本数。</li><li>返回：中位数。</li></ul>
+<h4 id="percentilefromsortedinterquartilerange方法"><code>PercentileFromSorted::InterquartileRange</code>（方法）</h4>
+<pre><code class="language-cpp">static double InterquartileRange(const double* sorted, SizeType count) noexcept</code></pre>
+<p>四分位距（75% - 25%）。</p>
+<ul><li>参数 <code>sorted</code>：升序样本。</li><li>参数 <code>count</code>：样本数。</li><li>返回：四分位距。</li></ul>
+<h4 id="percentilefromsortedindexof方法"><code>PercentileFromSorted::IndexOf</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType IndexOf(SizeType count, double percentile) noexcept</code></pre>
+<p>取指定分位对应的样本下标（不插值）。</p>
+<ul><li>参数 <code>count</code>：样本数。</li><li>参数 <code>percentile</code>：分位（0-100）。</li><li>返回：下标。</li></ul>
 <h2 id="asl-diagnostics-percentilerankh">ASL/Diagnostics/PercentileRank.h</h2>
 <h4 id="percentilerank类型"><code>PercentileRank</code>（类型）</h4>
 <pre><code class="language-cpp">class PercentileRank final {</code></pre>
@@ -1957,6 +2116,70 @@
 <pre><code class="language-cpp">static UInt64 Compute(UInt64 count, UInt64 elapsedMillis)</code></pre>
 <p>按计数与耗时毫秒换算每秒速率（整数除法）。</p>
 <ul><li>参数 <code>count</code>：完成的事件数。</li><li>参数 <code>elapsedMillis</code>：经过的毫秒数。</li><li>返回：每秒事件数；耗时为 0 返回 0。</li></ul>
+<h2 id="asl-diagnostics-sampledownfasth">ASL/Diagnostics/SampleDownFast.h</h2>
+<h4 id="sampledownfast类型"><code>SampleDownFast</code>（类型）</h4>
+<pre><code class="language-cpp">class SampleDownFast final {</code></pre>
+<p>等间隔抽样（保留首尾）。</p>
+<ul><li>说明：指标序列降采样时最关心趋势与端点；这里用定点步长 （累加而不是每步乘法）选出近似等距的下标，并保证最后一个样本入选。</li></ul>
+<h4 id="sampledownfastsampledownfast方法"><code>SampleDownFast::SampleDownFast</code>（方法）</h4>
+<pre><code class="language-cpp">SampleDownFast()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="sampledownfastsample方法"><code>SampleDownFast::Sample</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Sample(const Int32* values, SizeType count, Int32* output, SizeType capacity) noexcept</code></pre>
+<p>抽样到输出数组。</p>
+<ul><li>参数 <code>values</code>：输入序列。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出数组。</li><li>参数 <code>capacity</code>：输出容量。</li><li>返回：写入的样本数。</li></ul>
+<h4 id="sampledownfastsourceindex方法"><code>SampleDownFast::SourceIndex</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SourceIndex(SizeType count, SizeType sampleCount, SizeType index) noexcept</code></pre>
+<p>取指定比例的抽样下标。</p>
+<ul><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>sampleCount</code>：希望样本数。</li><li>参数 <code>index</code>：第 index 个样本的原始下标。</li><li>返回：调整后的样本数。</li></ul>
+<h4 id="sampledownfastmean方法"><code>SampleDownFast::Mean</code>（方法）</h4>
+<pre><code class="language-cpp">static double Mean(const Int32* values, SizeType count) noexcept</code></pre>
+<p>计算平均值（抽样后比较趋势时使用）。</p>
+<ul><li>参数 <code>values</code>：序列。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：平均值；空序列返回 0。</li></ul>
+<h2 id="asl-diagnostics-samplesummaryh">ASL/Diagnostics/SampleSummary.h</h2>
+<h4 id="samplesummary类型"><code>SampleSummary</code>（类型）</h4>
+<pre><code class="language-cpp">class SampleSummary final {</code></pre>
+<p>样本概要统计工具工具。</p>
+<h4 id="samplesummarysamplesummary方法"><code>SampleSummary::SampleSummary</code>（方法）</h4>
+<pre><code class="language-cpp">SampleSummary()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="samplesummarystats类型"><code>SampleSummary::Stats</code>（类型）</h4>
+<pre><code class="language-cpp">struct Stats {</code></pre>
+<p>样本概要统计结果。</p>
+<h4 id="samplesummarystatsmin字段"><code>SampleSummary::Stats::Min</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Min</code></pre>
+<p>最小值。</p>
+<h4 id="samplesummarystatsmax字段"><code>SampleSummary::Stats::Max</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Max</code></pre>
+<p>最大值。</p>
+<h4 id="samplesummarystatsmean字段"><code>SampleSummary::Stats::Mean</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Mean</code></pre>
+<p>整数均值。</p>
+<h4 id="samplesummarystatslast字段"><code>SampleSummary::Stats::Last</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Last</code></pre>
+<p>末样本值。</p>
+<h4 id="samplesummarystatsdelta字段"><code>SampleSummary::Stats::Delta</code>（字段）</h4>
+<pre><code class="language-cpp">UInt64 Delta</code></pre>
+<p>末值减首值（回落时 0）。</p>
+<h4 id="samplesummarystatscount字段"><code>SampleSummary::Stats::Count</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Count</code></pre>
+<p>样本个数。</p>
+<h4 id="samplesummarycompute方法"><code>SampleSummary::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Compute(const UInt64* samples, SizeType count, Stats&amp; stats) noexcept</code></pre>
+<p>计算无符号样本概要。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>stats</code>：输出统计。</li><li>返回：非空返回 true。</li></ul>
+<h4 id="samplesummaryrange方法"><code>SampleSummary::Range</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Range(const Stats&amp; stats) noexcept</code></pre>
+<p>返回极差。</p>
+<ul><li>参数 <code>stats</code>：统计数据。</li><li>返回：最大值减最小值。</li></ul>
+<h4 id="samplesummarynormalize方法"><code>SampleSummary::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Normalize(const UInt64* samples, SizeType count, UInt32* output, UInt32 scale = 1000) noexcept</code></pre>
+<p>把样本线性归一化到 [0, scale]。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>output</code>：输出数组。</li><li>参数 <code>scale</code>：目标上界。</li><li>返回：输出个数；参数非法返回 0。</li></ul>
+<h4 id="samplesummarycountgreater方法"><code>SampleSummary::CountGreater</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountGreater(const UInt64* samples, SizeType count, UInt64 threshold) noexcept</code></pre>
+<p>统计严格大于阈值的样本个数。</p>
+<ul><li>参数 <code>samples</code>：样本数组。</li><li>参数 <code>count</code>：样本个数。</li><li>参数 <code>threshold</code>：阈值。</li><li>返回：个数。</li></ul>
 <h2 id="asl-diagnostics-severitythresholdh">ASL/Diagnostics/SeverityThreshold.h</h2>
 <h4 id="severitythreshold类型"><code>SeverityThreshold</code>（类型）</h4>
 <pre><code class="language-cpp">class SeverityThreshold final {</code></pre>
@@ -2161,6 +2384,33 @@
 <pre><code class="language-cpp">~ScopedTimer()</code></pre>
 <p>提供 <code>~ScopedTimer</code> 相关的功能；具体语义见实现。</p>
 <ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-diagnostics-stopwatchkernelsh">ASL/Diagnostics/StopwatchKernels.h</h2>
+<h4 id="stopwatchkernels类型"><code>StopwatchKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class StopwatchKernels final {</code></pre>
+<p>计时与比例换算内核工具。</p>
+<h4 id="stopwatchkernelsstopwatchkernels方法"><code>StopwatchKernels::StopwatchKernels</code>（方法）</h4>
+<pre><code class="language-cpp">StopwatchKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="stopwatchkernelselapsedmillis方法"><code>StopwatchKernels::ElapsedMillis</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ElapsedMillis(UInt64 startTicks, UInt64 endTicks, UInt64 ticksPerSecond) noexcept</code></pre>
+<p>按频率把起止 tick 差换算为毫秒。</p>
+<ul><li>参数 <code>startTicks</code>：起始 tick。</li><li>参数 <code>endTicks</code>：结束 tick。</li><li>参数 <code>ticksPerSecond</code>：每秒 tick 数。</li><li>返回：毫秒数；参数非法返回 0。</li></ul>
+<h4 id="stopwatchkernelsformatelapsed方法"><code>StopwatchKernels::FormatElapsed</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FormatElapsed(UInt64 millis, String&amp; output)</code></pre>
+<p>把毫秒格式化为 mm:ss.mmm。</p>
+<ul><li>参数 <code>millis</code>：毫秒数。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出字节数。</li></ul>
+<h4 id="stopwatchkernelsbasispoints方法"><code>StopwatchKernels::BasisPoints</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 BasisPoints(UInt64 part, UInt64 total) noexcept</code></pre>
+<p>把部分/总量换算为万分比整数。</p>
+<ul><li>参数 <code>part</code>：部分量。</li><li>参数 <code>total</code>：总量。</li><li>返回：万分比（向下取整）；总量为 0 返回 0。</li></ul>
+<h4 id="stopwatchkernelsaverage方法"><code>StopwatchKernels::Average</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Average(UInt64 total, UInt64 count) noexcept</code></pre>
+<p>计算整数均值。</p>
+<ul><li>参数 <code>total</code>：总量。</li><li>参数 <code>count</code>：计数。</li><li>返回：均值；计数为 0 返回 0。</li></ul>
+<h4 id="stopwatchkernelssaturatingsub方法"><code>StopwatchKernels::SaturatingSub</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 SaturatingSub(UInt64 left, UInt64 right) noexcept</code></pre>
+<p>饱和减法。</p>
+<ul><li>参数 <code>left</code>：左值。</li><li>参数 <code>right</code>：右值。</li><li>返回：left 大于 right 时为差，否则为 0。</li></ul>
 <h2 id="asl-diagnostics-tagfilterh">ASL/Diagnostics/TagFilter.h</h2>
 <h4 id="tagfilter类型"><code>TagFilter</code>（类型）</h4>
 <pre><code class="language-cpp">class TagFilter final {</code></pre>

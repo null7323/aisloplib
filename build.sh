@@ -3269,6 +3269,206 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/JsonWebKey.h"
         # 第 1331 批（JSONC 注释剥离）
         "ASL/Formats/JsoncStrip.h"
+        # 第 1852 批（ASCII 空白裁剪与折叠内核）
+        "ASL/Text/WhitespaceKernels.h"
+        # 第 1853 批（ASCII 大小写批量转换与忽略大小写匹配内核）
+        "ASL/Text/AsciiCaseKernels.h"
+        # 第 1854 批（UTF-8 校验与码点扫描内核）
+        "ASL/Text/Utf8ScanKernels.h"
+        # 第 1855 批（多行文本扫描内核）
+        "ASL/Text/LineScanKernels.h"
+        # 第 1856 批（十六进制编解码内核）
+        "ASL/Text/HexKernels.h"
+        # 第 1857 批（十进制数字扫描与格式化内核）
+        "ASL/Text/NumberScanKernels.h"
+        # 第 1858 批（整型数组统计内核）
+        "ASL/Algorithms/ArrayStatsKernels.h"
+        # 第 1859 批（排序与选择内核）
+        "ASL/Algorithms/SortKernels.h"
+        # 第 1860 批（有序数组二分查找内核）
+        "ASL/Algorithms/BinarySearchKernels.h"
+        # 第 1861 批（32/64 位位运算内核）
+        "ASL/Algorithms/BitKernels.h"
+        # 第 1862 批（滑动窗口统计内核）
+        "ASL/Algorithms/SlidingStatsKernels.h"
+        # 第 1863 批（整型矩阵运算内核）
+        "ASL/Algorithms/MatrixKernels.h"
+        # 第 1864 批（向量距离与相似度内核）
+        "ASL/Algorithms/DistanceKernels.h"
+        # 第 1865 批（前缀和/差分/极值内核）
+        "ASL/Algorithms/PrefixKernels.h"
+        # 第 1866 批（游程编码与压缩内核）
+        "ASL/Algorithms/CompressionKernels.h"
+        # 第 1867 批（区间与数值钳制内核）
+        "ASL/Algorithms/RangeKernels.h"
+        # 第 1868 批（序列原地改写内核）
+        "ASL/Algorithms/SequenceKernels.h"
+        # 第 1869 批（二叉堆操作内核）
+        "ASL/Algorithms/HeapKernels.h"
+        # 第 1870 批（64 位字位集批处理内核）
+        "ASL/Collections/BitsetKernels.h"
+        # 第 1871 批（环形字节缓冲操作内核）
+        "ASL/Collections/RingBufferKernels.h"
+        # 第 1872 批（开放寻址整型映射内核）
+        "ASL/Collections/IntMapKernels.h"
+        # 第 1873 批（字节频次统计内核）
+        "ASL/Collections/ByteHistogramKernels.h"
+        # 第 1874 批（位图区间置位/清零/计数内核）
+        "ASL/Collections/RangeSetKernels.h"
+        # 第 1875 批（LEB128 变长整数编解码内核）
+        "ASL/Serialization/VarintKernels.h"
+        # 第 1876 批（Base64 编解码内核）
+        "ASL/Serialization/Base64Kernels.h"
+        # 第 1877 批（CRC32/Adler32/Fletcher 校验内核）
+        "ASL/Serialization/ChecksumKernels.h"
+        # 第 1878 批（JSON 字符串转义内核）
+        "ASL/Serialization/JsonEscapeKernels.h"
+        # 第 1879 批（矩阵统计与归一化内核）
+        "ASL/Data/MatrixStatsKernels.h"
+        # 第 1880 批（表格列统计与行筛选内核）
+        "ASL/Data/TableFilterKernels.h"
+        # 第 1881 批（等宽分箱统计内核）
+        "ASL/Data/BinKernels.h"
+        # 第 1882 批（向量逐元素运算内核）
+        "ASL/Data/VectorOpsKernels.h"
+        # 第 1883 批（IPv4 地址解析与分类内核）
+        "ASL/Net/Ipv4Kernels.h"
+        # 第 1884 批（HTTP 头文本扫描内核）
+        "ASL/Net/HttpHeaderKernels.h"
+        # 第 1885 批（URL 百分号编码与结构扫描内核）
+        "ASL/Net/UrlScanKernels.h"
+        # 第 1886 批（MAC 地址解析与分类内核）
+        "ASL/Net/MacKernels.h"
+        # 第 1887 批（路径扫描内核）
+        "ASL/IO/PathScanKernels.h"
+        # 第 1888 批（换行风格检测与转换内核）
+        "ASL/IO/LineEndingKernels.h"
+        # 第 1889 批（通配符与路径匹配内核）
+        "ASL/IO/PathMatchKernels.h"
+        # 第 1890 批（字节流扫描内核）
+        "ASL/IO/StreamScanKernels.h"
+        # 第 1891 批（版本号解析与比较内核）
+        "ASL/Runtime/VersionKernels.h"
+        # 第 1892 批（时长与日期计算内核）
+        "ASL/Runtime/TimeFormatKernels.h"
+        # 第 1893 批（位域提取与插入内核）
+        "ASL/Runtime/BitfieldKernels.h"
+        # 第 1894 批（计时与比例换算内核）
+        "ASL/Diagnostics/StopwatchKernels.h"
+        # 第 1895 批（日志前缀与转义内核）
+        "ASL/Diagnostics/LogFormatKernels.h"
+        # 第 1896 批（样本分桶与滑动统计内核）
+        "ASL/Diagnostics/HistogramKernels.h"
+        # 第 1897 批（哈希混合与状态推进内核）
+        "ASL/Cryptography/HashMixKernels.h"
+        # 第 1898 批（RFC 4648 Base32 编解码内核）
+        "ASL/Cryptography/Base32Kernels.h"
+        # 第 1899 批（循环密钥异或流内核）
+        "ASL/Cryptography/XorStreamKernels.h"
+        # 第 1900 批（源码词法扫描内核）
+        "ASL/CodeDom/TokenScanKernels.h"
+        # 第 1901 批（二进制头读取内核）
+        "ASL/Formats/HeaderReadKernels.h"
+        # 第 1902 批（SquashFS 超级块头解析）
+        "ASL/Formats/SquashFsHeader.h"
+        # 第 1903 批（CramFS 超级块解析）
+        "ASL/Formats/CramfsSuperblock.h"
+        # 第 1904 批（JFFS2 节点头解析）
+        "ASL/Formats/Jffs2Node.h"
+        # 第 1905 批（LZ4 帧头解析）
+        "ASL/Formats/Lz4BlockHeader.h"
+        # 第 1906 批（Zstandard 帧头解析）
+        "ASL/Formats/ZstdBlockHeader.h"
+        # 第 1907 批（Bzip2 流头解析）
+        "ASL/Formats/Bzip2StreamHeader.h"
+        # 第 1908 批（XZ 流头解析）
+        "ASL/Formats/XzStreamHeader.h"
+        # 第 1909 批（Gzip 头解析）
+        "ASL/Formats/GzipHeaderParse.h"
+        # 第 1910 批（RPM lead 头解析）
+        "ASL/Formats/RpmLeadHeader.h"
+        # 第 1911 批（WIM 文件头解析）
+        "ASL/Formats/WimHeader.h"
+        # 第 1912 批（VHD 页脚解析）
+        "ASL/Formats/VhdFooter.h"
+        # 第 1913 批（QCOW2 镜像头解析）
+        "ASL/Formats/Qcow2Header.h"
+        # 第 1914 批（VMDK 稀疏头解析）
+        "ASL/Formats/VmdkHeader.h"
+        # 第 1915 批（ISO 9660 主卷描述符解析）
+        "ASL/Formats/Iso9660Pvd.h"
+        # 第 1916 批（ext4 超级块解析）
+        "ASL/Formats/Ext4FsSuperblock.h"
+        # 第 1917 批（Btrfs 超级块解析）
+        "ASL/Formats/BtrfsSuperblock.h"
+        # 第 1918 批（NTFS 卷启动扇区解析）
+        "ASL/Formats/NtfsVolumeHeader.h"
+        # 第 1919 批（GPT 分区表头解析）
+        "ASL/Formats/GptPartitionHeader.h"
+        # 第 1920 批（文本两端对齐与换行）
+        "ASL/Text/TextJustify.h"
+        # 第 1921 批（阅读时长估算工具）
+        "ASL/Text/ReadingTime.h"
+        # 第 1922 批（行级差异统计）
+        "ASL/Text/LineDiffStat.h"
+        # 第 1923 批（UTF-16 代理对与 UTF-8 转换）
+        "ASL/Text/Utf16Surrogate.h"
+        # 第 1924 批（UTF-8 码点边界工具）
+        "ASL/Text/Utf8Boundary.h"
+        # 第 1925 批（禁用词屏蔽工具）
+        "ASL/Text/WordCensor.h"
+        # 第 1926 批（Cookie 头全量键值解析）
+        "ASL/Net/CookieList.h"
+        # 第 1927 批（HTTP Range 请求头解析）
+        "ASL/Net/HttpRangeHeader.h"
+        # 第 1928 批（Content-Disposition 头解析）
+        "ASL/Net/ContentDisposition.h"
+        # 第 1929 批（HTTP 日期与 Unix 时间戳转换）
+        "ASL/Net/HttpDateEpoch.h"
+        # 第 1930 批（URL 路径点段规范化）
+        "ASL/Net/UrlPathNormalize.h"
+        # 第 1931 批（低位优先位写入器）
+        "ASL/Serialization/BitWriterLite.h"
+        # 第 1932 批（Quoted-Printable 编解码）
+        "ASL/Serialization/QuotedPrintableCodec.h"
+        # 第 1933 批（UTF-16LE 编解码）
+        "ASL/Serialization/Utf16LeCodec.h"
+        # 第 1934 批（XML 文本转义与反转义）
+        "ASL/Serialization/XmlEscapeCodec.h"
+        # 第 1935 批（CSV 字段与行写入器）
+        "ASL/Serialization/CsvWriterLite.h"
+        # 第 1936 批（键值分组编号工具）
+        "ASL/Data/GroupIndices.h"
+        # 第 1937 批（区间离群值过滤工具）
+        "ASL/Data/OutlierFilter.h"
+        # 第 1938 批（独热编码与解码）
+        "ASL/Data/OneHotEncoder.h"
+        # 第 1939 批（蓄水池抽样与确定性洗牌）
+        "ASL/Data/ReservoirSampleKernels.h"
+        # 第 1940 批（行号前缀格式化）
+        "ASL/IO/NumberedLines.h"
+        # 第 1941 批（临时文件名生成与清洗）
+        "ASL/IO/TempNameGen.h"
+        # 第 1942 批（PATH 风格路径列表拆分）
+        "ASL/IO/PathListSplitter.h"
+        # 第 1943 批（时区偏移解析与格式化）
+        "ASL/Runtime/TimeZoneOffsetParse.h"
+        # 第 1944 批（计时 tick 单位换算）
+        "ASL/Runtime/TickConverter.h"
+        # 第 1945 批（整数区间列表解析）
+        "ASL/Runtime/RangeListParse.h"
+        # 第 1946 批（样本概要统计工具）
+        "ASL/Diagnostics/SampleSummary.h"
+        # 第 1947 批（耗时对数量化直方图）
+        "ASL/Diagnostics/DurationBuckets.h"
+        # 第 1948 批（XTEA 64 位分组加解密）
+        "ASL/Cryptography/XteaBlock.h"
+        # 第 1949 批（模运算工具）
+        "ASL/Cryptography/ModularArithmetic.h"
+        # 第 1950 批（预处理指令行解析）
+        "ASL/CodeDom/PreprocessorDirective.h"
+        # 第 1951 批（字节码指令字编解码）
+        "ASL/Scripting/BytecodeWord.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

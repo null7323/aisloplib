@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 100 |
-| 类型 / 别名 | 366 |
-| 方法 / 函数 | 2031 |
-| 字段 | 652 |
+| 头文件 | 110 |
+| 类型 / 别名 | 376 |
+| 方法 / 函数 | 2076 |
+| 字段 | 655 |
 | 枚举值 | 54 |
-| 符号总数 | 3103 |
-| 已文档化 | 3103 |
+| 符号总数 | 3161 |
+| 已文档化 | 3161 |
 
 ## 头文件
 
@@ -21,6 +21,7 @@
 - `ASL/Mathematics/BigIntCore.h`
 - `ASL/Mathematics/BoundaryValue.h`
 - `ASL/Mathematics/BrentMinimizer.h`
+- `ASL/Mathematics/ClampArrayFast.h`
 - `ASL/Mathematics/CoinProblem.h`
 - `ASL/Mathematics/Combinatorics.h`
 - `ASL/Mathematics/ComputationalGeometry.h`
@@ -32,8 +33,10 @@
 - `ASL/Mathematics/DdSketch.h`
 - `ASL/Mathematics/DistributionFitting.h`
 - `ASL/Mathematics/Distributions.h`
+- `ASL/Mathematics/DotProductFast.h`
 - `ASL/Mathematics/Dual.h`
 - `ASL/Mathematics/EmpiricalDistribution.h`
+- `ASL/Mathematics/ExpApproxFast.h`
 - `ASL/Mathematics/FixedPointDecimal.h`
 - `ASL/Mathematics/Float.h`
 - `ASL/Mathematics/Fourier.h`
@@ -54,17 +57,20 @@
 - `ASL/Mathematics/Interval.h`
 - `ASL/Mathematics/IntervalSet.h`
 - `ASL/Mathematics/Josephus.h`
+- `ASL/Mathematics/KahanSum.h`
 - `ASL/Mathematics/KalmanFilter.h`
 - `ASL/Mathematics/Kriging.h`
 - `ASL/Mathematics/LagrangeInterpolation.h`
 - `ASL/Mathematics/LinearAlgebraLite.h`
 - `ASL/Mathematics/LinearProgramming.h`
 - `ASL/Mathematics/MarkovChain.h`
+- `ASL/Mathematics/MatVecRowFast.h`
 - `ASL/Mathematics/Mathematics.h`
 - `ASL/Mathematics/Matrix.h`
 - `ASL/Mathematics/MatrixDecomposition.h`
 - `ASL/Mathematics/MatrixFunctions.h`
 - `ASL/Mathematics/MatrixProfile.h`
+- `ASL/Mathematics/MatrixRowMaxFast.h`
 - `ASL/Mathematics/MinHash.h`
 - `ASL/Mathematics/ModularArithmetic.h`
 - `ASL/Mathematics/ModularPolynomial.h`
@@ -73,6 +79,7 @@
 - `ASL/Mathematics/NelderMead.h`
 - `ASL/Mathematics/NetworkFlow.h`
 - `ASL/Mathematics/NonlinearLeastSquares.h`
+- `ASL/Mathematics/NormalizeVectorFast.h`
 - `ASL/Mathematics/NumberTheory.h`
 - `ASL/Mathematics/NumberTheoryFunctions.h`
 - `ASL/Mathematics/NumericTypes.h`
@@ -83,6 +90,7 @@
 - `ASL/Mathematics/OptimizationMethods.h`
 - `ASL/Mathematics/PartitionNumbers.h`
 - `ASL/Mathematics/PermutationRank.h`
+- `ASL/Mathematics/PolyEvalFast.h`
 - `ASL/Mathematics/Polynomial.h`
 - `ASL/Mathematics/Quadrature.h`
 - `ASL/Mathematics/Rational.h`
@@ -98,6 +106,7 @@
 - `ASL/Mathematics/Series.h`
 - `ASL/Mathematics/SimHash.h`
 - `ASL/Mathematics/SimplexLinearProgram.h`
+- `ASL/Mathematics/SinCosTableLookup.h`
 - `ASL/Mathematics/Sketches.h`
 - `ASL/Mathematics/SparseEigen.h`
 - `ASL/Mathematics/SparseLinearSystems.h`
@@ -105,6 +114,7 @@
 - `ASL/Mathematics/SpecialFunctions.h`
 - `ASL/Mathematics/SpecialMatrices.h`
 - `ASL/Mathematics/Spline.h`
+- `ASL/Mathematics/SqrtApproxFast.h`
 - `ASL/Mathematics/StatisticalInference.h`
 - `ASL/Mathematics/Statistics.h`
 - `ASL/Mathematics/StreamingStatistics.h`
@@ -3147,6 +3157,64 @@ BvpSolution<T> SolveBvpFiniteDifference( TFunction&& function, T a, T ya, T b, T
 - 类型参数 `T`：标量类型（浮点）。
 - 返回：求解结果，含轨迹、迭代次数、残差与收敛标志。
 - 说明：与打靶法互补：不需要初值斜率猜测，也不沿积分路径放大误差， 适用于打靶法难收敛的强非线性/刚性边值问题。离散为中心差分 （截断误差 O(h²)），Newton 迭代的雅可比是三对角的，用追赶法求解； df/dy 与 df/dy' 由中心差分数值求导得到，调用方只需提供 f。 对角占优时追赶法稳定；若主元退化（如 fy 为大负值破坏占优）则 返回 Converged=false。收敛判定依赖初值（线性插值）足够接近真解； 多解问题（如 y''=2y³ 的 ±1/x 双分支）边界值通常已定出分支。
+## ASL/Mathematics/ClampArrayFast.h
+
+#### `ClampArrayFast`（类型）
+
+```cpp
+class ClampArrayFast final {
+```
+
+把数组元素夹紧到 [low, high]。
+
+- 说明：单遍读写，改变与否用返回值报告，便于调用方决定是否重算依赖量 （例如图像处理中判断是否需要重新归一化）。
+#### `ClampArrayFast::ClampArrayFast`（方法）
+
+```cpp
+ClampArrayFast()
+```
+
+静态类，禁止实例化。
+
+#### `ClampArrayFast::Clamp`（方法）
+
+```cpp
+static SizeType Clamp(Int32* data, SizeType count, Int32 low, Int32 high) noexcept
+```
+
+就地夹紧 32 位整数数组。
+
+- 参数 `data`：数组。
+- 参数 `count`：元素个数。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 返回：被改写的元素个数。
+#### `ClampArrayFast::ClampDouble`（方法）
+
+```cpp
+static SizeType ClampDouble(double* data, SizeType count, double low, double high) noexcept
+```
+
+就地夹紧双精度数组。
+
+- 参数 `data`：数组。
+- 参数 `count`：元素个数。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 返回：被改写的元素个数。
+#### `ClampArrayFast::InRange`（方法）
+
+```cpp
+static bool InRange(const Int32* data, SizeType count, Int32 low, Int32 high) noexcept
+```
+
+判断数组是否全部落在区间内。
+
+- 参数 `data`：数组。
+- 参数 `count`：元素个数。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 返回：全部在区间内返回 true。
 ## ASL/Mathematics/CoinProblem.h
 
 #### `CoinProblem`（类型）
@@ -4852,6 +4920,61 @@ T Quantile(T probability) const
 
 - 参数 `probability`：概率，取值 [0,1]。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Mathematics/DotProductFast.h
+
+#### `DotProductFast`（类型）
+
+```cpp
+class DotProductFast final {
+```
+
+向量的点积与相关度量（4 路展开）。
+
+- 说明：用 4 个独立累加器打断浮点加法的依赖链，剩下的尾部单独处理； 同时给出余弦相似度与 L2 距离，避免调用方重复扫描。
+#### `DotProductFast::DotProductFast`（方法）
+
+```cpp
+DotProductFast()
+```
+
+静态类，禁止实例化。
+
+#### `DotProductFast::Dot`（方法）
+
+```cpp
+static double Dot(const double* left, const double* right, SizeType count) noexcept
+```
+
+计算点积。
+
+- 参数 `left`：左向量。
+- 参数 `right`：右向量。
+- 参数 `count`：维数。
+- 返回：点积。
+#### `DotProductFast::SquaredDistance`（方法）
+
+```cpp
+static double SquaredDistance(const double* left, const double* right, SizeType count) noexcept
+```
+
+计算平方欧氏距离。
+
+- 参数 `left`：左向量。
+- 参数 `right`：右向量。
+- 参数 `count`：维数。
+- 返回：平方距离。
+#### `DotProductFast::Cosine`（方法）
+
+```cpp
+static double Cosine(const double* left, const double* right, SizeType count) noexcept
+```
+
+计算余弦相似度。
+
+- 参数 `left`：左向量。
+- 参数 `right`：右向量。
+- 参数 `count`：维数。
+- 返回：相似度；任一向量为零向量返回 0。
 ## ASL/Mathematics/Dual.h
 
 #### `Dual`（类型）
@@ -5766,6 +5889,63 @@ Kolmogorov–Smirnov 统计量：ECDF 与给定参考 CDF 的最大偏差。
 - 参数 `referenceCdf`：参考分布的 CDF 回调，参数为 x，返回 F(x)。
 - 返回：D = max_i max(i/n − F(x_i), F(x_i) − (i−1)/n)；未拟合时返回 0。
 - 说明：用标准的两侧公式，在同一批样本点上同时考虑「阶跃前」与「阶跃后」两侧， 这是与 scipy.stats.kstest 对齐的定义。
+## ASL/Mathematics/ExpApproxFast.h
+
+#### `ExpApproxFast`（类型）
+
+```cpp
+class ExpApproxFast final {
+```
+
+以 e 为底的指数近似。
+
+- 说明：把 x 拆成 k*ln2 + r（|r| ≤ ln2/2），2^k 用指数位直接构造， e^r 用 6 阶泰勒多项式，相对误差约 1e-8；适合批量衰减/权重计算。
+#### `ExpApproxFast::ExpApproxFast`（方法）
+
+```cpp
+ExpApproxFast()
+```
+
+静态类，禁止实例化。
+
+#### `ExpApproxFast::E`（字段）
+
+```cpp
+static constexpr double E = 2.71828182845904523536
+```
+
+自然常数 e。
+
+#### `ExpApproxFast::Exp`（方法）
+
+```cpp
+static double Exp(double x) noexcept
+```
+
+e^x 近似。
+
+- 参数 `x`：指数。
+- 返回：e^x；下溢返回 0，上溢返回极大值。
+#### `ExpApproxFast::ExpNeg`（方法）
+
+```cpp
+static double ExpNeg(double x) noexcept
+```
+
+e^(-x) 近似（用于衰减因子）。
+
+- 参数 `x`：正数。
+- 返回：e^(-x)。
+#### `ExpApproxFast::Tanh`（方法）
+
+```cpp
+static double Tanh(double x) noexcept
+```
+
+双曲正切近似。
+
+- 参数 `x`：输入。
+- 返回：tanh(x)。
 ## ASL/Mathematics/Fourier.h
 
 #### `ComplexValue`（类型）
@@ -10624,6 +10804,69 @@ static IntervalSet Difference(const IntervalSet& first, const IntervalSet& secon
 - 参数 `first`：被减集合。
 - 参数 `second`：要移除的集合。
 - 返回：差集。
+## ASL/Mathematics/KahanSum.h
+
+#### `KahanSum`（类型）
+
+```cpp
+class KahanSum final {
+```
+
+补偿求和：抵消浮点累加的舍入误差。
+
+- 说明：Kahan 的经典形式在"加数大于累加和"时会丢补偿项， Neumaier 变体同时比较两者大小，因此对正负混合、量级悬殊的数据也稳定。
+#### `KahanSum::KahanSum`（方法）
+
+```cpp
+KahanSum()
+```
+
+静态类，禁止实例化。
+
+#### `KahanSum::Sum`（方法）
+
+```cpp
+static double Sum(const double* values, SizeType count) noexcept
+```
+
+对数组求和（高精度）。
+
+- 参数 `values`：数据。
+- 参数 `count`：元素个数。
+- 返回：补偿后的和。
+#### `KahanSum::Mean`（方法）
+
+```cpp
+static double Mean(const double* values, SizeType count) noexcept
+```
+
+对数组求均值（高精度）。
+
+- 参数 `values`：数据。
+- 参数 `count`：元素个数。
+- 返回：均值；空数组返回 0。
+#### `KahanSum::SumSquares`（方法）
+
+```cpp
+static double SumSquares(const double* values, SizeType count) noexcept
+```
+
+对数组求平方和（高精度）。
+
+- 参数 `values`：数据。
+- 参数 `count`：元素个数。
+- 返回：平方和。
+#### `KahanSum::NaiveSum`（方法）
+
+```cpp
+static double NaiveSum(const double* values, SizeType count) noexcept
+```
+
+朴素求和（作为对照）。
+
+- 参数 `values`：数据。
+- 参数 `count`：元素个数。
+- 返回：直接累加结果。
 ## ASL/Mathematics/KalmanFilter.h
 
 #### `AllFinite`（方法）
@@ -12816,6 +13059,67 @@ Row ExpectedHittingTimes(SizeType target) const
 
 - 参数 `target`：目标状态。
 - 返回：长度为状态数的期望步数。
+## ASL/Mathematics/MatVecRowFast.h
+
+#### `MatVecRowFast`（类型）
+
+```cpp
+class MatVecRowFast final {
+```
+
+行主序矩阵与向量相乘。
+
+- 说明：外层遍历行、内层遍历列，连续访问矩阵内存；点积用 4 路累加， 避免每行一次的依赖链停顿，适合逐行扫描的稀疏/分块场景。
+#### `MatVecRowFast::MatVecRowFast`（方法）
+
+```cpp
+MatVecRowFast()
+```
+
+静态类，禁止实例化。
+
+#### `MatVecRowFast::Multiply`（方法）
+
+```cpp
+static SizeType Multiply(const double* matrix, SizeType rows, SizeType cols, const double* vector, double* output) noexcept
+```
+
+计算 y = A * x。
+
+- 参数 `matrix`：行主序矩阵，长度 rows*cols。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `vector`：向量，长度 cols。
+- 参数 `output`：输出，长度 rows。
+- 返回：写入的行数。
+#### `MatVecRowFast::RowSums`（方法）
+
+```cpp
+static SizeType RowSums(const double* matrix, SizeType rows, SizeType cols, double* output) noexcept
+```
+
+计算行和。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `output`：输出行和，长度 rows。
+- 返回：写入的行数。
+#### `MatVecRowFast::MultiplyAdd`（方法）
+
+```cpp
+static SizeType MultiplyAdd(const double* matrix, SizeType rows, SizeType cols, const double* vector, double beta, double* output) noexcept
+```
+
+计算矩阵-向量乘并带回代：y = A*x + beta*y。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `vector`：输入向量。
+- 参数 `beta`：现有 y 的系数。
+- 参数 `output`：输入输出向量，长度 rows。
+- 返回：写入的行数。
 ## ASL/Mathematics/Matrix.h
 
 #### `Matrix`（类型）
@@ -13561,6 +13865,64 @@ static MatrixFunctionResult<T> ExpmScaled(const Matrix<T>& matrix, Float64 time)
 - 参数 `time`：标量时间 t。
 - 返回：结果结构体。
 - 说明：直接把 A 的每个元素乘以 t 再走 Expm，比「先 expm 再逐元素求幂」更稳 （后者在 t 很大时会把中间误差指数放大）。t = 0 返回单位阵。
+## ASL/Mathematics/MatrixRowMaxFast.h
+
+#### `MatrixRowMaxFast`（类型）
+
+```cpp
+class MatrixRowMaxFast final {
+```
+
+行主序矩阵的行/列极值与索引。
+
+- 说明：行方向连续访问，一次扫描同时记录最大值与首次出现位置； 列方向按跨行跳跃访问，适合需要列统计的小矩阵。
+#### `MatrixRowMaxFast::MatrixRowMaxFast`（方法）
+
+```cpp
+MatrixRowMaxFast()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixRowMaxFast::RowMax`（方法）
+
+```cpp
+static SizeType RowMax(const Int32* matrix, SizeType rows, SizeType cols, Int32* rowMax, SizeType* rowIndex) noexcept
+```
+
+计算每行最大值与列下标。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `rowMax`：输出每行最大值，长度 rows。
+- 参数 `rowIndex`：输出每行最大值所在列，长度 rows。
+- 返回：写入的行数。
+#### `MatrixRowMaxFast::ColumnMax`（方法）
+
+```cpp
+static SizeType ColumnMax(const Int32* matrix, SizeType rows, SizeType cols, Int32* columnMax) noexcept
+```
+
+计算每列最大值。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `columnMax`：输出每列最大值，长度 cols。
+- 返回：写入的列数。
+#### `MatrixRowMaxFast::GlobalMax`（方法）
+
+```cpp
+static Int32 GlobalMax(const Int32* matrix, SizeType rows, SizeType cols) noexcept
+```
+
+全矩阵最大值。
+
+- 参数 `matrix`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 返回：最大值；空矩阵返回 0。
 ## ASL/Mathematics/MinHash.h
 
 #### `DeriveMinHash`（方法）
@@ -15835,6 +16197,72 @@ BIC = n·ln(RSS/n) + k·ln(n)。对参数个数的惩罚比 AIC 重（ln n 而�
 - 参数 `sampleCount`：样本数 n（必须为正）。
 - 参数 `parameterCount`：参数个数 k（必须 ≥ 0）。
 - 返回：BIC；n ≤ 0、k < 0 或 RSS 非有限/为负时返回 NaN。
+## ASL/Mathematics/NormalizeVectorFast.h
+
+#### `NormalizeVectorFast`（类型）
+
+```cpp
+class NormalizeVectorFast final {
+```
+
+向量归一化与缩放。
+
+- 说明：先求平方和再开方（牛顿迭代，不依赖 cmath）；零向量直接返回 false， 避免产生 NaN 传播到后续几何计算。
+#### `NormalizeVectorFast::NormalizeVectorFast`（方法）
+
+```cpp
+NormalizeVectorFast()
+```
+
+静态类，禁止实例化。
+
+#### `NormalizeVectorFast::Length`（方法）
+
+```cpp
+static double Length(const double* values, SizeType count) noexcept
+```
+
+求向量长度。
+
+- 参数 `values`：分量数组。
+- 参数 `count`：维数。
+- 返回：欧氏长度。
+#### `NormalizeVectorFast::Normalize`（方法）
+
+```cpp
+static bool Normalize(double* values, SizeType count) noexcept
+```
+
+就地归一化。
+
+- 参数 `values`：分量数组（就地修改）。
+- 参数 `count`：维数。
+- 返回：归一化成功返回 true；零向量返回 false 且不修改。
+#### `NormalizeVectorFast::Scale`（方法）
+
+```cpp
+static SizeType Scale(double* values, SizeType count, double factor) noexcept
+```
+
+按比例缩放。
+
+- 参数 `values`：分量数组。
+- 参数 `count`：维数。
+- 参数 `factor`：缩放因子。
+- 返回：处理的元素个数。
+#### `NormalizeVectorFast::Direction`（方法）
+
+```cpp
+static bool Direction(const double* from, const double* to, SizeType count, double* output) noexcept
+```
+
+两点间单位方向向量。
+
+- 参数 `from`：起点。
+- 参数 `to`：终点。
+- 参数 `count`：维数。
+- 参数 `output`：输出单位向量。
+- 返回：两点重合返回 false（输出置零）。
 ## ASL/Mathematics/NumberTheory.h
 
 #### `CrtResult`（类型）
@@ -18932,6 +19360,73 @@ static void Minimize(double startX, double startY, double tolerance, double (*fu
 - 参数 `function`：二元函数指针。
 - 参数 `outputX`：输出 x。
 - 参数 `outputY`：输出 y。
+## ASL/Mathematics/PolyEvalFast.h
+
+#### `PolyEvalFast`（类型）
+
+```cpp
+class PolyEvalFast final {
+```
+
+多项式求值与导数（Horner 法）。
+
+- 说明：系数按升幂给出（coeffs[0] 为常数项）；Horner 法只需 n 次乘加， 且每一步的中间值都可复用求出导数（同步 Horner）。
+#### `PolyEvalFast::PolyEvalFast`（方法）
+
+```cpp
+PolyEvalFast()
+```
+
+静态类，禁止实例化。
+
+#### `PolyEvalFast::Evaluate`（方法）
+
+```cpp
+static double Evaluate(const double* coefficients, SizeType count, double x) noexcept
+```
+
+求多项式在 x 处的值。
+
+- 参数 `coefficients`：系数（升幂）。
+- 参数 `count`：系数个数（次数 = count-1）。
+- 参数 `x`：自变量。
+- 返回：函数值；空系数返回 0。
+#### `PolyEvalFast::EvaluateWithDerivative`（方法）
+
+```cpp
+static double EvaluateWithDerivative(const double* coefficients, SizeType count, double x, double& derivative) noexcept
+```
+
+同时求值与导数。
+
+- 参数 `coefficients`：系数（升幂）。
+- 参数 `count`：系数个数。
+- 参数 `x`：自变量。
+- 参数 `derivative`：输出导数值。
+- 返回：函数值。
+#### `PolyEvalFast::EvaluateInteger`（方法）
+
+```cpp
+static Int64 EvaluateInteger(const Int64* coefficients, SizeType count, Int64 x) noexcept
+```
+
+整数系数多项式求值（Int64 溢出按回绕处理）。
+
+- 参数 `coefficients`：系数（升幂）。
+- 参数 `count`：系数个数。
+- 参数 `x`：自变量。
+- 返回：函数值。
+#### `PolyEvalFast::Degree`（方法）
+
+```cpp
+static SizeType Degree(const double* coefficients, SizeType count) noexcept
+```
+
+求多项式的次数（末尾非零系数的最高次）。
+
+- 参数 `coefficients`：系数（升幂）。
+- 参数 `count`：系数个数。
+- 返回：次数；全零返回 0。
 ## ASL/Mathematics/Polynomial.h
 
 #### `PolynomialRoot`（类型）
@@ -24400,6 +24895,82 @@ static double Solve(SizeType variableCount, SizeType constraintCount, const doub
 - 参数 `matrix`：约束矩阵（行主序 conCount*varCount）。
 - 参数 `bounds`：右端（长度 >= constraintCount）。
 - 返回：最优目标值。
+## ASL/Mathematics/SinCosTableLookup.h
+
+#### `SinCosTableLookup`（类型）
+
+```cpp
+class SinCosTableLookup final {
+```
+
+正弦/余弦的查表近似（256 项表 + 线性插值）。
+
+- 说明：表覆盖四分之一周期，其它象限靠符号与对称性映射； 插值把最大绝对误差压到约 1e-6，开销只有一次乘加。
+#### `SinCosTableLookup::SinCosTableLookup`（方法）
+
+```cpp
+SinCosTableLookup()
+```
+
+静态类，禁止实例化。
+
+#### `SinCosTableLookup::Pi`（字段）
+
+```cpp
+static constexpr double Pi = 3.14159265358979323846
+```
+
+常量 π。
+
+#### `SinCosTableLookup::TwoPi`（字段）
+
+```cpp
+static constexpr double TwoPi = 6.28318530717958647692
+```
+
+常量 2π。
+
+#### `SinCosTableLookup::Sin`（方法）
+
+```cpp
+static double Sin(double radians) noexcept
+```
+
+正弦近似。
+
+- 参数 `radians`：弧度。
+- 返回：sin(radians) 的近似值。
+#### `SinCosTableLookup::Cos`（方法）
+
+```cpp
+static double Cos(double radians) noexcept
+```
+
+余弦近似。
+
+- 参数 `radians`：弧度。
+- 返回：cos(radians) 的近似值。
+#### `SinCosTableLookup::SinCos`（方法）
+
+```cpp
+static void SinCos(double radians, double& sine, double& cosine) noexcept
+```
+
+同时求正弦与余弦（只归一化一次）。
+
+- 参数 `radians`：弧度。
+- 参数 `sine`：输出正弦。
+- 参数 `cosine`：输出余弦。
+#### `SinCosTableLookup::FromDegrees`（方法）
+
+```cpp
+static double FromDegrees(double degrees) noexcept
+```
+
+角度转弧度。
+
+- 参数 `degrees`：角度。
+- 返回：弧度。
 ## ASL/Mathematics/Sketches.h
 
 #### `Derive`（方法）
@@ -26711,6 +27282,72 @@ Numerics::Vector2 Evaluate(float t) const
 
 - 参数 `t`：整体参数（整数部分 = 段下标）。
 - 返回：曲线点。
+## ASL/Mathematics/SqrtApproxFast.h
+
+#### `SqrtApproxFast`（类型）
+
+```cpp
+class SqrtApproxFast final {
+```
+
+浮点平方根近似（位技巧初值 + 牛顿迭代）。
+
+- 说明：用 0x5FE6EB50C7B537A9 这类魔数给出倒数平方根的初值， 两次牛顿迭代即可到近 1e-6 相对误差；适合图形/物理的快速路径。
+#### `SqrtApproxFast::SqrtApproxFast`（方法）
+
+```cpp
+SqrtApproxFast()
+```
+
+静态类，禁止实例化。
+
+#### `SqrtApproxFast::InverseSqrt`（方法）
+
+```cpp
+static double InverseSqrt(double value, int iterations = 2) noexcept
+```
+
+快速倒数平方根。
+
+- 参数 `value`：正数。
+- 参数 `iterations`：牛顿迭代次数（建议 1-3）。
+- 返回：1/sqrt(value)；非正数返回 0。
+#### `SqrtApproxFast::Sqrt`（方法）
+
+```cpp
+static double Sqrt(double value, int iterations = 2) noexcept
+```
+
+快速平方根。
+
+- 参数 `value`：非负数。
+- 参数 `iterations`：牛顿迭代次数。
+- 返回：sqrt(value)；负数返回 0。
+#### `SqrtApproxFast::Length3`（方法）
+
+```cpp
+static double Length3(double x, double y, double z) noexcept
+```
+
+向量长度（3 维）。
+
+- 参数 `x`：x 分量。
+- 参数 `y`：y 分量。
+- 参数 `z`：z 分量。
+- 返回：向量长度。
+#### `SqrtApproxFast::Distance2`（方法）
+
+```cpp
+static double Distance2(double x0, double y0, double x1, double y1) noexcept
+```
+
+两点距离（2 维）。
+
+- 参数 `x0`：起点 x。
+- 参数 `y0`：起点 y。
+- 参数 `x1`：终点 x。
+- 参数 `y1`：终点 y。
+- 返回：欧氏距离。
 ## ASL/Mathematics/StatisticalInference.h
 
 #### `TTestResult`（类型）

@@ -1,5 +1,5 @@
 {
-  "headers": 1879,
+  "headers": 2599,
   "modules": [
     {
       "module": "ASL.h",
@@ -23,12 +23,12 @@
     },
     {
       "module": "Algorithms",
-      "headers": 197,
-      "types": 301,
-      "methods": 1229,
-      "fields": 206,
-      "symbols": 1755,
-      "documented": 1755,
+      "headers": 430,
+      "types": 538,
+      "methods": 2235,
+      "fields": 219,
+      "symbols": 3011,
+      "documented": 3011,
       "undocumented": 0
     },
     {
@@ -43,12 +43,12 @@
     },
     {
       "module": "Buffers",
-      "headers": 26,
-      "types": 58,
-      "methods": 506,
-      "fields": 17,
-      "symbols": 587,
-      "documented": 587,
+      "headers": 34,
+      "types": 67,
+      "methods": 541,
+      "fields": 19,
+      "symbols": 633,
+      "documented": 633,
       "undocumented": 0
     },
     {
@@ -83,22 +83,22 @@
     },
     {
       "module": "CodeDom",
-      "headers": 44,
-      "types": 171,
-      "methods": 480,
-      "fields": 239,
-      "symbols": 942,
-      "documented": 942,
+      "headers": 46,
+      "types": 174,
+      "methods": 491,
+      "fields": 243,
+      "symbols": 960,
+      "documented": 960,
       "undocumented": 0
     },
     {
       "module": "Collections",
-      "headers": 133,
-      "types": 375,
-      "methods": 2415,
-      "fields": 75,
-      "symbols": 2870,
-      "documented": 2870,
+      "headers": 150,
+      "types": 392,
+      "methods": 2506,
+      "fields": 77,
+      "symbols": 2980,
+      "documented": 2980,
       "undocumented": 0
     },
     {
@@ -113,12 +113,12 @@
     },
     {
       "module": "Compression",
-      "headers": 25,
-      "types": 67,
-      "methods": 313,
+      "headers": 27,
+      "types": 69,
+      "methods": 322,
       "fields": 58,
-      "symbols": 448,
-      "documented": 448,
+      "symbols": 459,
+      "documented": 459,
       "undocumented": 0
     },
     {
@@ -143,22 +143,22 @@
     },
     {
       "module": "Cryptography",
-      "headers": 53,
-      "types": 163,
-      "methods": 663,
-      "fields": 148,
-      "symbols": 1026,
-      "documented": 1026,
+      "headers": 65,
+      "types": 175,
+      "methods": 723,
+      "fields": 152,
+      "symbols": 1102,
+      "documented": 1102,
       "undocumented": 0
     },
     {
       "module": "Data",
-      "headers": 27,
-      "types": 108,
-      "methods": 677,
+      "headers": 35,
+      "types": 116,
+      "methods": 721,
       "fields": 70,
-      "symbols": 933,
-      "documented": 933,
+      "symbols": 985,
+      "documented": 985,
       "undocumented": 0
     },
     {
@@ -173,12 +173,12 @@
     },
     {
       "module": "Diagnostics",
-      "headers": 33,
-      "types": 125,
-      "methods": 569,
-      "fields": 134,
-      "symbols": 900,
-      "documented": 900,
+      "headers": 42,
+      "types": 136,
+      "methods": 617,
+      "fields": 141,
+      "symbols": 966,
+      "documented": 966,
       "undocumented": 0
     },
     {
@@ -223,12 +223,12 @@
     },
     {
       "module": "Formats",
-      "headers": 201,
-      "types": 643,
-      "methods": 1136,
-      "fields": 1649,
-      "symbols": 3699,
-      "documented": 3699,
+      "headers": 530,
+      "types": 1322,
+      "methods": 2266,
+      "fields": 3379,
+      "symbols": 7248,
+      "documented": 7248,
       "undocumented": 0
     },
     {
@@ -283,12 +283,12 @@
     },
     {
       "module": "IO",
-      "headers": 64,
-      "types": 224,
-      "methods": 1099,
-      "fields": 142,
-      "symbols": 1578,
-      "documented": 1578,
+      "headers": 75,
+      "types": 237,
+      "methods": 1154,
+      "fields": 144,
+      "symbols": 1657,
+      "documented": 1657,
       "undocumented": 0
     },
     {
@@ -333,12 +333,12 @@
     },
     {
       "module": "Mathematics",
-      "headers": 100,
-      "types": 366,
-      "methods": 2031,
-      "fields": 652,
-      "symbols": 3103,
-      "documented": 3103,
+      "headers": 110,
+      "types": 376,
+      "methods": 2076,
+      "fields": 655,
+      "symbols": 3161,
+      "documented": 3161,
       "undocumented": 0
     },
     {
@@ -373,12 +373,12 @@
     },
     {
       "module": "Net",
-      "headers": 109,
-      "types": 354,
-      "methods": 1361,
-      "fields": 584,
-      "symbols": 2735,
-      "documented": 2735,
+      "headers": 125,
+      "types": 377,
+      "methods": 1436,
+      "fields": 611,
+      "symbols": 2886,
+      "documented": 2886,
       "undocumented": 0
     },
     {
@@ -453,22 +453,22 @@
     },
     {
       "module": "Runtime",
-      "headers": 37,
-      "types": 108,
-      "methods": 688,
-      "fields": 16,
-      "symbols": 864,
-      "documented": 864,
+      "headers": 46,
+      "types": 118,
+      "methods": 742,
+      "fields": 18,
+      "symbols": 930,
+      "documented": 930,
       "undocumented": 0
     },
     {
       "module": "Scripting",
-      "headers": 44,
-      "types": 140,
-      "methods": 667,
+      "headers": 45,
+      "types": 141,
+      "methods": 673,
       "fields": 238,
-      "symbols": 1193,
-      "documented": 1193,
+      "symbols": 1200,
+      "documented": 1200,
       "undocumented": 0
     },
     {
@@ -483,12 +483,12 @@
     },
     {
       "module": "Serialization",
-      "headers": 33,
-      "types": 80,
-      "methods": 510,
+      "headers": 48,
+      "types": 95,
+      "methods": 590,
       "fields": 56,
-      "symbols": 678,
-      "documented": 678,
+      "symbols": 773,
+      "documented": 773,
       "undocumented": 0
     },
     {
@@ -523,12 +523,12 @@
     },
     {
       "module": "Text",
-      "headers": 103,
-      "types": 241,
-      "methods": 980,
-      "fields": 210,
-      "symbols": 1554,
-      "documented": 1554,
+      "headers": 141,
+      "types": 283,
+      "methods": 1165,
+      "fields": 221,
+      "symbols": 1792,
+      "documented": 1792,
       "undocumented": 0
     },
     {

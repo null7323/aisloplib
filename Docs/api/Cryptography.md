@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 53 |
-| 类型 / 别名 | 163 |
-| 方法 / 函数 | 663 |
-| 字段 | 148 |
+| 头文件 | 65 |
+| 类型 / 别名 | 175 |
+| 方法 / 函数 | 723 |
+| 字段 | 152 |
 | 枚举值 | 52 |
-| 符号总数 | 1026 |
-| 已文档化 | 1026 |
+| 符号总数 | 1102 |
+| 已文档化 | 1102 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Cryptography/Argon2.h`
 - `ASL/Cryptography/Asn1.h`
 - `ASL/Cryptography/Base32Crockford.h`
+- `ASL/Cryptography/Base32Kernels.h`
 - `ASL/Cryptography/Base45.h`
 - `ASL/Cryptography/Blake2.h`
 - `ASL/Cryptography/Blake3.h`
@@ -25,9 +26,13 @@
 - `ASL/Cryptography/ConstantTime.h`
 - `ASL/Cryptography/Crc.h`
 - `ASL/Cryptography/Crc16.h`
+- `ASL/Cryptography/Crc16CcittFast.h`
+- `ASL/Cryptography/Crc32Combine.h`
 - `ASL/Cryptography/Crc8.h`
+- `ASL/Cryptography/Crc8TableFast.h`
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
+- `ASL/Cryptography/CtCompareBytes.h`
 - `ASL/Cryptography/Curves.h`
 - `ASL/Cryptography/Djb2Hash.h`
 - `ASL/Cryptography/Dsa.h`
@@ -37,7 +42,9 @@
 - `ASL/Cryptography/Encoding.h`
 - `ASL/Cryptography/Encoding85.h`
 - `ASL/Cryptography/Fnv1a32.h`
+- `ASL/Cryptography/Fnv1a64Fast.h`
 - `ASL/Cryptography/Hash.h`
+- `ASL/Cryptography/HashMixKernels.h`
 - `ASL/Cryptography/HexNibbleDecode.h`
 - `ASL/Cryptography/Hkdf.h`
 - `ASL/Cryptography/HmacDrbg.h`
@@ -46,6 +53,8 @@
 - `ASL/Cryptography/KeyWrap.h`
 - `ASL/Cryptography/LuhnCheck.h`
 - `ASL/Cryptography/Mix32.h`
+- `ASL/Cryptography/Mix64.h`
+- `ASL/Cryptography/ModularArithmetic.h`
 - `ASL/Cryptography/OneTimePassword.h`
 - `ASL/Cryptography/Operations.h`
 - `ASL/Cryptography/ParityCheck.h`
@@ -64,9 +73,12 @@
 - `ASL/Cryptography/Symmetric.h`
 - `ASL/Cryptography/X509Certificate.h`
 - `ASL/Cryptography/X509Verify.h`
+- `ASL/Cryptography/XorBytesFast.h`
 - `ASL/Cryptography/XorFold32.h`
 - `ASL/Cryptography/XorMaskApply.h`
+- `ASL/Cryptography/XorStreamKernels.h`
 - `ASL/Cryptography/Xoshiro.h`
+- `ASL/Cryptography/XteaBlock.h`
 
 ## ASL/Cryptography/AesCmac.h
 
@@ -1374,6 +1386,84 @@ static int ValueOf(char ch) noexcept
 
 - 参数 `ch`：输入字符。
 - 返回：0-31 或 -1。
+## ASL/Cryptography/Base32Kernels.h
+
+#### `Base32Kernels`（类型）
+
+```cpp
+class Base32Kernels final {
+```
+
+RFC 4648 Base32 编解码内核工具。
+
+#### `Base32Kernels::Base32Kernels`（方法）
+
+```cpp
+Base32Kernels()
+```
+
+静态类，禁止实例化。
+
+#### `Base32Kernels::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(SizeType length, bool padded = true) noexcept
+```
+
+计算 Base32 编码长度。
+
+- 参数 `length`：输入字节数。
+- 参数 `padded`：是否含 '=' 填充。
+- 返回：输出字符数。
+#### `Base32Kernels::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt8* data, SizeType length, char* output, SizeType capacity, bool padded = true) noexcept
+```
+
+Base32 编码。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出缓冲区（不写结尾零）。
+- 参数 `capacity`：输出容量。
+- 参数 `padded`：是否补齐 '='。
+- 返回：写入字符数；容量不足返回 0。
+#### `Base32Kernels::Decode`（方法）
+
+```cpp
+static bool Decode(const char* text, SizeType length, UInt8* output, SizeType capacity, SizeType& written) noexcept
+```
+
+Base32 解码（大小写不敏感，支持填充）。
+
+- 参数 `text`：编码文本。
+- 参数 `length`：字符数。
+- 参数 `output`：输出缓冲区。
+- 参数 `capacity`：输出容量。
+- 参数 `written`：输出字节数（失败清零）。
+- 返回：合法且容量足够返回 true。
+#### `Base32Kernels::IsBase32Char`（方法）
+
+```cpp
+static bool IsBase32Char(char ch) noexcept
+```
+
+判断字符是否为 Base32 字母表字符（含填充）。
+
+- 参数 `ch`：字符。
+- 返回：合法返回 true。
+#### `Base32Kernels::Validate`（方法）
+
+```cpp
+static bool Validate(const char* text, SizeType length) noexcept
+```
+
+校验 Base32 文本格式与填充。
+
+- 参数 `text`：输入文本。
+- 参数 `length`：字符数。
+- 返回：合法返回 true。
 ## ASL/Cryptography/Base45.h
 
 #### `Base45`（类型）
@@ -2155,6 +2245,110 @@ static UInt16 Compute(const UInt8* data, SizeType length)
 - 参数 `data`：输入字节数组。
 - 参数 `length`：字节数。
 - 返回：16 位校验值。
+## ASL/Cryptography/Crc16CcittFast.h
+
+#### `Crc16CcittFast`（类型）
+
+```cpp
+class Crc16CcittFast final {
+```
+
+CRC-16/CCITT-FALSE（多项式 0x1021，初值 0xFFFF）。
+
+- 说明：用 256 项查表把逐位循环摊到编译期；表在首次调用时按位生成， 之后每次更新只需一次查表与一次异或移位。
+#### `Crc16CcittFast::Crc16CcittFast`（方法）
+
+```cpp
+Crc16CcittFast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc16CcittFast::Polynomial`（字段）
+
+```cpp
+static constexpr UInt16 Polynomial = 0x1021u
+```
+
+多项式。
+
+#### `Crc16CcittFast::Compute`（方法）
+
+```cpp
+static UInt16 Compute(const Byte* data, SizeType count) noexcept
+```
+
+计算 CRC。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：CRC 值。
+#### `Crc16CcittFast::Update`（方法）
+
+```cpp
+static UInt16 Update(UInt16 crc, const Byte* data, SizeType count) noexcept
+```
+
+在已有 CRC 上追加数据。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：更新后的 CRC。
+#### `Crc16CcittFast::Step`（方法）
+
+```cpp
+static UInt16 Step(UInt16 crc, Byte value) noexcept
+```
+
+单字节更新（供流式调用）。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `value`：字节。
+- 返回：更新后的 CRC。
+## ASL/Cryptography/Crc32Combine.h
+
+#### `Crc32Combine`（类型）
+
+```cpp
+class Crc32Combine final {
+```
+
+CRC-32（IEEE 反射多项式）拼接。
+
+- 说明：combine(crc1, crc2, len2) 等价于把两段数据连起来算一次 CRC， 因此分块并行计算后可以低成本合并，不必重新扫描数据。
+#### `Crc32Combine::Crc32Combine`（方法）
+
+```cpp
+Crc32Combine()
+```
+
+静态类，禁止实例化。
+
+#### `Crc32Combine::Compute`（方法）
+
+```cpp
+static UInt32 Compute(const Byte* data, SizeType count, UInt32 initial = 0) noexcept
+```
+
+计算一段数据的 CRC-32。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 参数 `initial`：初始值（首段用 0）。
+- 返回：CRC-32 值。
+#### `Crc32Combine::Combine`（方法）
+
+```cpp
+static UInt32 Combine(UInt32 first, UInt32 second, UInt64 secondLength) noexcept
+```
+
+拼接两段 CRC。
+
+- 参数 `first`：前一段的 CRC。
+- 参数 `second`：后一段的 CRC。
+- 参数 `secondLength`：后一段的字节数。
+- 返回：拼接后的 CRC。
 ## ASL/Cryptography/Crc8.h
 
 #### `Crc8`（类型）
@@ -2184,6 +2378,67 @@ static UInt8 Compute(const UInt8* data, SizeType length)
 - 参数 `data`：输入字节数组。
 - 参数 `length`：字节数。
 - 返回：8 位校验值。
+## ASL/Cryptography/Crc8TableFast.h
+
+#### `Crc8TableFast`（类型）
+
+```cpp
+class Crc8TableFast final {
+```
+
+CRC-8（poly 0x07，init 0x00）查表实现。
+
+- 说明：8 位 CRC 常见于传感器总线与短报文校验；256 项表把逐位循环 压缩成一次查表与一次异或，适合逐字节流式更新。
+#### `Crc8TableFast::Crc8TableFast`（方法）
+
+```cpp
+Crc8TableFast()
+```
+
+静态类，禁止实例化。
+
+#### `Crc8TableFast::Polynomial`（字段）
+
+```cpp
+static constexpr Byte Polynomial = 0x07u
+```
+
+多项式。
+
+#### `Crc8TableFast::Compute`（方法）
+
+```cpp
+static Byte Compute(const Byte* data, SizeType count) noexcept
+```
+
+计算 CRC。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：CRC-8 值。
+#### `Crc8TableFast::Update`（方法）
+
+```cpp
+static Byte Update(Byte crc, const Byte* data, SizeType count) noexcept
+```
+
+在已有 CRC 上追加数据。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：更新后的 CRC。
+#### `Crc8TableFast::Step`（方法）
+
+```cpp
+static Byte Step(Byte crc, Byte value) noexcept
+```
+
+单字节更新。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `value`：字节。
+- 返回：更新后的 CRC。
 ## ASL/Cryptography/CryptoStream.h
 
 #### `CryptoStreamMode`（类型）
@@ -2730,6 +2985,74 @@ static UInt64 Hash64(const UInt8* data, SizeType length, UInt64 basis = Basis64(
 - 参数 `length`：字节数。
 - 参数 `basis`：初始状态，默认为标准基数。
 - 返回：64 位哈希值；空输入返回 basis。
+## ASL/Cryptography/CtCompareBytes.h
+
+#### `CtCompareBytes`（类型）
+
+```cpp
+class CtCompareBytes final {
+```
+
+常量时间字节比较（供 MAC/令牌校验使用）。
+
+- 说明：不用提前返回：差异累积到掩码里，最后一次性判定； 循环次数只取决于长度，不泄漏首个不同字节的位置。
+#### `CtCompareBytes::CtCompareBytes`（方法）
+
+```cpp
+CtCompareBytes()
+```
+
+静态类，禁止实例化。
+
+#### `CtCompareBytes::Equal`（方法）
+
+```cpp
+static bool Equal(const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+常量时间比较两段等长数据。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `count`：字节数。
+- 返回：完全相同返回 true；任一为空或长度不等返回 false。
+#### `CtCompareBytes::Equal`（方法）
+
+```cpp
+static bool Equal(const Byte* left, SizeType leftCount, const Byte* right, SizeType rightCount) noexcept
+```
+
+比较两段不同长度的数据（长度不等直接失败）。
+
+- 参数 `left`：左缓冲。
+- 参数 `leftCount`：左长度。
+- 参数 `right`：右缓冲。
+- 参数 `rightCount`：右长度。
+- 返回：长度与内容都相同返回 true。
+#### `CtCompareBytes::DifferenceMask`（方法）
+
+```cpp
+static Byte DifferenceMask(const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+返回差异掩码（0 表示相同，非 0 表示存在差异）。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `count`：字节数。
+- 返回：所有字节异或的按位或。
+#### `CtCompareBytes::Select`（方法）
+
+```cpp
+static UInt32 Select(bool flag, UInt32 whenTrue, UInt32 whenFalse) noexcept
+```
+
+常量时间选择：flag 为真取 whenTrue，否则取 whenFalse。
+
+- 参数 `flag`：选择位。
+- 参数 `whenTrue`：真值分支。
+- 参数 `whenFalse`：假值分支。
+- 返回：选中的值。
 ## ASL/Cryptography/Curves.h
 
 #### `X25519`（类型）
@@ -4530,6 +4853,85 @@ static UInt32 Compute(StringView text)
 
 - 参数 `text`：输入文本。
 - 返回：32 位哈希值。
+## ASL/Cryptography/Fnv1a64Fast.h
+
+#### `Fnv1a64Fast`（类型）
+
+```cpp
+class Fnv1a64Fast final {
+```
+
+FNV-1a 64 位非加密哈希。
+
+- 说明：每字节一次异或 + 一次乘法，实现极短；质数与偏移基为规范常量， 增量接口允许把多次写入串成一条哈希（例如分块计算）。
+#### `Fnv1a64Fast::Fnv1a64Fast`（方法）
+
+```cpp
+Fnv1a64Fast()
+```
+
+静态类，禁止实例化。
+
+#### `Fnv1a64Fast::OffsetBasis`（字段）
+
+```cpp
+static constexpr UInt64 OffsetBasis = 14695981039346656037ull
+```
+
+FNV 偏移基。
+
+#### `Fnv1a64Fast::Prime`（字段）
+
+```cpp
+static constexpr UInt64 Prime = 1099511628211ull
+```
+
+FNV 质数。
+
+#### `Fnv1a64Fast::Hash`（方法）
+
+```cpp
+static UInt64 Hash(const Byte* data, SizeType count) noexcept
+```
+
+计算字节序列哈希。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：64 位哈希。
+#### `Fnv1a64Fast::HashText`（方法）
+
+```cpp
+static UInt64 HashText(StringView text) noexcept
+```
+
+计算文本哈希。
+
+- 参数 `text`：文本。
+- 返回：64 位哈希。
+#### `Fnv1a64Fast::Update`（方法）
+
+```cpp
+static UInt64 Update(UInt64 hash, const Byte* data, SizeType count) noexcept
+```
+
+在已有哈希上继续累加。
+
+- 参数 `hash`：当前哈希值。
+- 参数 `data`：追加数据。
+- 参数 `count`：字节数。
+- 返回：更新后的哈希。
+#### `Fnv1a64Fast::Bucket`（方法）
+
+```cpp
+static SizeType Bucket(UInt64 hash, SizeType bucketCount) noexcept
+```
+
+把哈希映射到 2 的幂大小的桶。
+
+- 参数 `hash`：哈希值。
+- 参数 `bucketCount`：桶数（2 的幂）。
+- 返回：桶下标。
 ## ASL/Cryptography/Hash.h
 
 #### `Crc32`（类型）
@@ -5147,6 +5549,77 @@ static Collections::List<Byte> Derive(const void* password, SizeType passwordLen
 - 参数 `iterations`：输入参数 `iterations`。
 - 参数 `outputLength`：输入参数 `outputLength`。
 - 返回：操作结果。
+## ASL/Cryptography/HashMixKernels.h
+
+#### `HashMixKernels`（类型）
+
+```cpp
+class HashMixKernels final {
+```
+
+哈希混合与状态推进内核工具。
+
+#### `HashMixKernels::HashMixKernels`（方法）
+
+```cpp
+HashMixKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HashMixKernels::SplitMix64`（方法）
+
+```cpp
+static UInt64 SplitMix64(UInt64& state) noexcept
+```
+
+推进 SplitMix64 状态并返回混合值。
+
+- 参数 `state`：状态引用。
+- 返回：64 位伪随机输出。
+#### `HashMixKernels::Fnv1a64`（方法）
+
+```cpp
+static UInt64 Fnv1a64(const UInt8* data, SizeType length) noexcept
+```
+
+计算 FNV-1a 64 位哈希。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：哈希值。
+#### `HashMixKernels::Wang32`（方法）
+
+```cpp
+static UInt32 Wang32(UInt32 value) noexcept
+```
+
+Thomas Wang 32 位整数混合函数。
+
+- 参数 `value`：输入值。
+- 返回：混合后的值。
+#### `HashMixKernels::Combine`（方法）
+
+```cpp
+static UInt64 Combine(UInt64 seed, UInt64 value) noexcept
+```
+
+把两个哈希值组合为一个。
+
+- 参数 `seed`：种子哈希。
+- 参数 `value`：附加哈希。
+- 返回：组合结果。
+#### `HashMixKernels::RotateMix`（方法）
+
+```cpp
+static UInt64 RotateMix(UInt64 value, UInt32 rotation) noexcept
+```
+
+循环左移后乘以奇常数混合。
+
+- 参数 `value`：输入值。
+- 参数 `rotation`：移位量（按 64 取模）。
+- 返回：混合结果。
 ## ASL/Cryptography/HexNibbleDecode.h
 
 #### `HexNibbleDecode`（类型）
@@ -5686,6 +6159,147 @@ static UInt32 Apply(UInt32 value)
 
 - 参数 `value`：输入 32 位值。
 - 返回：混合后的 32 位值。
+## ASL/Cryptography/Mix64.h
+
+#### `Mix64`（类型）
+
+```cpp
+class Mix64 final {
+```
+
+splitmix64 风格的 64 位雪崩混合。
+
+- 说明：两次乘加 + 三次移位异或即可让单个输入位的改变扩散到全部输出位， 常用于把顺序 ID 打散成均匀分布的哈希值（非加密用途）。
+#### `Mix64::Mix64`（方法）
+
+```cpp
+Mix64()
+```
+
+静态类，禁止实例化。
+
+#### `Mix64::Mix`（方法）
+
+```cpp
+static UInt64 Mix(UInt64 value) noexcept
+```
+
+混合一个 64 位值。
+
+- 参数 `value`：输入值。
+- 返回：混合后的值。
+#### `Mix64::MixWithSeed`（方法）
+
+```cpp
+static UInt64 MixWithSeed(UInt64 value, UInt64 seed) noexcept
+```
+
+带种子的混合。
+
+- 参数 `value`：输入值。
+- 参数 `seed`：种子。
+- 返回：混合后的值。
+#### `Mix64::Avalanche32`（方法）
+
+```cpp
+static UInt32 Avalanche32(UInt32 value) noexcept
+```
+
+把 32 位值扩散为 32 位（乘加 + 异或移位）。
+
+- 参数 `value`：输入值。
+- 返回：混合后的 32 位值。
+#### `Mix64::Bounded`（方法）
+
+```cpp
+static UInt64 Bounded(UInt64 value, UInt64 range) noexcept
+```
+
+映射到区间 [0, range)。
+
+- 参数 `value`：输入值。
+- 参数 `range`：区间上界（为 0 返回 0）。
+- 返回：映射结果。
+## ASL/Cryptography/ModularArithmetic.h
+
+#### `ModularArithmetic`（类型）
+
+```cpp
+class ModularArithmetic final {
+```
+
+模运算工具工具。
+
+#### `ModularArithmetic::ModularArithmetic`（方法）
+
+```cpp
+ModularArithmetic()
+```
+
+静态类，禁止实例化。
+
+#### `ModularArithmetic::Gcd`（方法）
+
+```cpp
+static UInt64 Gcd(UInt64 left, UInt64 right) noexcept
+```
+
+求两个无符号整数的最大公约数。
+
+- 参数 `left`：第一个数。
+- 参数 `right`：第二个数。
+- 返回：最大公约数。
+#### `ModularArithmetic::Add`（方法）
+
+```cpp
+static bool Add(UInt64 left, UInt64 right, UInt64 modulus, UInt64& result) noexcept
+```
+
+计算 (a + b) mod modulus（防溢出）。
+
+- 参数 `left`：加数。
+- 参数 `right`：加数。
+- 参数 `modulus`：模数，需大于 0。
+- 参数 `result`：输出结果。
+- 返回：模数非零返回 true。
+#### `ModularArithmetic::Multiply`（方法）
+
+```cpp
+static bool Multiply(UInt64 left, UInt64 right, UInt64 modulus, UInt64& result) noexcept
+```
+
+计算 (a * b) mod modulus（逐位加倍防溢出）。
+
+- 参数 `left`：乘数。
+- 参数 `right`：乘数。
+- 参数 `modulus`：模数，需大于 0。
+- 参数 `result`：输出结果。
+- 返回：模数非零返回 true。
+#### `ModularArithmetic::Power`（方法）
+
+```cpp
+static bool Power(UInt64 base, UInt64 exponent, UInt64 modulus, UInt64& result) noexcept
+```
+
+计算模幂 base^exponent mod modulus。
+
+- 参数 `base`：底数。
+- 参数 `exponent`：指数。
+- 参数 `modulus`：模数，需大于 0。
+- 参数 `result`：输出结果。
+- 返回：模数非零返回 true。
+#### `ModularArithmetic::Inverse`（方法）
+
+```cpp
+static bool Inverse(UInt64 value, UInt64 modulus, UInt64& inverse) noexcept
+```
+
+求模逆元（扩展欧几里得，模数需小于 2^63）。
+
+- 参数 `value`：待求逆的值。
+- 参数 `modulus`：模数。
+- 参数 `inverse`：输出逆元。
+- 返回：存在逆元返回 true。
 ## ASL/Cryptography/OneTimePassword.h
 
 #### `OtpHashMode`（类型）
@@ -9561,6 +10175,75 @@ using Cryptography::X509ChainResult
 
 别名 `Cryptography::X509ChainResult`：等价于声明中的目标类型。
 
+## ASL/Cryptography/XorBytesFast.h
+
+#### `XorBytesFast`（类型）
+
+```cpp
+class XorBytesFast final {
+```
+
+字节缓冲异或（8 字节字批处理）。
+
+- 说明：掩码/密钥长度远小于数据时，异或本身是带宽瓶颈； 按 8 字节字写比逐字节写减少约 7/8 的存储指令。
+#### `XorBytesFast::XorBytesFast`（方法）
+
+```cpp
+XorBytesFast()
+```
+
+静态类，禁止实例化。
+
+#### `XorBytesFast::ApplyInPlace`（方法）
+
+```cpp
+static SizeType ApplyInPlace(Byte* data, SizeType count, const Byte* mask, SizeType maskLength) noexcept
+```
+
+就地异或掩码（掩码循环复用）。
+
+- 参数 `data`：待处理缓冲。
+- 参数 `count`：字节数。
+- 参数 `mask`：掩码。
+- 参数 `maskLength`：掩码长度（可为 0，此时直接返回）。
+- 返回：处理的字节数。
+#### `XorBytesFast::Combine`（方法）
+
+```cpp
+static SizeType Combine(Byte* destination, const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+异或结果写入目标缓冲。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `left`：左操作数。
+- 参数 `right`：右操作数。
+- 参数 `count`：字节数。
+- 返回：写入的字节数。
+#### `XorBytesFast::ApplyByte`（方法）
+
+```cpp
+static SizeType ApplyByte(Byte* data, SizeType count, Byte value) noexcept
+```
+
+把固定单字节掩码应用到缓冲。
+
+- 参数 `data`：缓冲。
+- 参数 `count`：字节数。
+- 参数 `value`：掩码字节。
+- 返回：处理的字节数。
+#### `XorBytesFast::DifferenceCount`（方法）
+
+```cpp
+static SizeType DifferenceCount(const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+统计异或结果中非零字节个数。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `count`：字节数。
+- 返回：不同字节的个数。
 ## ASL/Cryptography/XorFold32.h
 
 #### `XorFold32`（类型）
@@ -9621,6 +10304,89 @@ static SizeType Apply(UInt8* data, SizeType length, const UInt8* key, SizeType k
 - 参数 `key`：密钥字节数组。
 - 参数 `keyLength`：密钥长度。
 - 返回：处理的字节数；密钥为空时返回 0。
+## ASL/Cryptography/XorStreamKernels.h
+
+#### `XorStreamKernels`（类型）
+
+```cpp
+class XorStreamKernels final {
+```
+
+循环密钥异或流内核工具。
+
+#### `XorStreamKernels::XorStreamKernels`（方法）
+
+```cpp
+XorStreamKernels()
+```
+
+静态类，禁止实例化。
+
+#### `XorStreamKernels::Xor`（方法）
+
+```cpp
+static SizeType Xor(UInt8* data, SizeType length, const UInt8* key, SizeType keyLength) noexcept
+```
+
+原地异或字节流与循环密钥。
+
+- 参数 `data`：目标字节。
+- 参数 `length`：字节数。
+- 参数 `key`：密钥字节。
+- 参数 `keyLength`：密钥长度。
+- 返回：处理字节数；密钥为空返回 0。
+#### `XorStreamKernels::XorOffset`（方法）
+
+```cpp
+static SizeType XorOffset(UInt8* data, SizeType length, const UInt8* key, SizeType keyLength, SizeType offset) noexcept
+```
+
+带起始偏移的原地循环密钥异或。
+
+- 参数 `data`：目标字节。
+- 参数 `length`：字节数。
+- 参数 `key`：密钥字节。
+- 参数 `keyLength`：密钥长度。
+- 参数 `offset`：密钥起始偏移。
+- 返回：处理字节数；密钥为空返回 0。
+#### `XorStreamKernels::RepeatKey`（方法）
+
+```cpp
+static SizeType RepeatKey(const UInt8* key, SizeType keyLength, UInt8* output, SizeType length) noexcept
+```
+
+把密钥循环展开到输出缓冲区。
+
+- 参数 `key`：密钥字节。
+- 参数 `keyLength`：密钥长度。
+- 参数 `output`：输出缓冲区。
+- 参数 `length`：输出字节数。
+- 返回：写入字节数；密钥为空返回 0。
+#### `XorStreamKernels::XorBuffers`（方法）
+
+```cpp
+static SizeType XorBuffers(const UInt8* left, const UInt8* right, SizeType length, UInt8* output) noexcept
+```
+
+把两段等长字节异或写入输出缓冲区。
+
+- 参数 `left`：左字节。
+- 参数 `right`：右字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出缓冲区。
+- 返回：输出字节数。
+#### `XorStreamKernels::Fold`（方法）
+
+```cpp
+static UInt8 Fold(const UInt8* data, SizeType length, SizeType blockSize) noexcept
+```
+
+把字节流按块宽折叠为单字节异或值。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `blockSize`：块宽（大于 0）。
+- 返回：折叠结果；参数非法返回 0。
 ## ASL/Cryptography/Xoshiro.h
 
 #### `SplitMix64Seeder`（类型）
@@ -9839,3 +10605,65 @@ void GetState(StateType state[4]) const noexcept
 把当前状态导出到 4 字数组。
 
 - 参数 `state`：接收 4 个状态字的数组，长度至少为 4。
+## ASL/Cryptography/XteaBlock.h
+
+#### `XteaBlock`（类型）
+
+```cpp
+class XteaBlock final {
+```
+
+XTEA 64 位分组加解密工具。
+
+#### `XteaBlock::XteaBlock`（方法）
+
+```cpp
+XteaBlock()
+```
+
+静态类，禁止实例化。
+
+#### `XteaBlock::BlockSize`（方法）
+
+```cpp
+static SizeType BlockSize() noexcept
+```
+
+返回分组字节数。
+
+- 返回：固定 8 字节。
+#### `XteaBlock::DeriveKeyWords`（方法）
+
+```cpp
+static SizeType DeriveKeyWords(const UInt8 key[16], UInt32 words[4]) noexcept
+```
+
+把 16 字节密钥按小端拆为 4 个 32 位字。
+
+- 参数 `key`：密钥字节。
+- 参数 `words`：输出 4 个字。
+- 返回：写入字数（固定 4）；密钥为空返回 0。
+#### `XteaBlock::EncryptBlock`（方法）
+
+```cpp
+static bool EncryptBlock(UInt32& v0, UInt32& v1, const UInt8 key[16]) noexcept
+```
+
+加密一个 64 位分组（64 轮 XTEA）。
+
+- 参数 `v0`：左半字引用。
+- 参数 `v1`：右半字引用。
+- 参数 `key`：16 字节密钥。
+- 返回：密钥非空返回 true。
+#### `XteaBlock::DecryptBlock`（方法）
+
+```cpp
+static bool DecryptBlock(UInt32& v0, UInt32& v1, const UInt8 key[16]) noexcept
+```
+
+解密一个 64 位分组（64 轮 XTEA）。
+
+- 参数 `v0`：左半字引用。
+- 参数 `v1`：右半字引用。
+- 参数 `key`：16 字节密钥。
+- 返回：密钥非空返回 true。

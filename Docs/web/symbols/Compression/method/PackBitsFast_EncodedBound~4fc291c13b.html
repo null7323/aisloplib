@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackBitsFast::EncodedBound（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PackBitsFast::EncodedBound</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/Compression.h</code> · 第 1419 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType EncodedBound(SizeType inputLength) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>估算编码后最大字节数（不含安全余量之外的额外头）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::EncodedBound(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>inputLength</code></td><td><code>SizeType</code></td><td>原始字节数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：Encode 输出长度的上界。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/Compression.h&quot;
+
+ASL::Compression::PackBitsFast::EncodedBound(1);</code></pre>
+<h2>预期结果</h2>
+<p>Encode 输出长度的上界。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/method/PackBitsFast_PackBitsFast~a087b53b75.html">PackBitsFast::PackBitsFast</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/PackBitsFast_EncodedBound~4fc291c13b.html">PackBitsFast::EncodedBound</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/PackBitsFast_EncodeInto~63f04ea541.html">PackBitsFast::EncodeInto</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/PackBitsFast_Encode~080217f44f.html">PackBitsFast::Encode</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/PackBitsFast_DecodeInto~70d511e7b8.html">PackBitsFast::DecodeInto</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/PackBitsFast_Decode~e38ee66ca8.html">PackBitsFast::Decode</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/PackBitsFast_DecodedLength~9503998baf.html">PackBitsFast::DecodedLength</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

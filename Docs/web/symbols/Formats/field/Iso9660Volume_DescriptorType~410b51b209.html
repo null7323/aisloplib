@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iso9660Volume::DescriptorType（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>Iso9660Volume::DescriptorType</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/Iso9660.h</code> · 第 13 行 · 命名空间 <code>ASL::Formats</code></p>
+<h2>签名</h2>
+<pre><code>UInt8 DescriptorType</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>描述符类型（1 = 主卷，255 = 终止符）。</p><h3>要点</h3><p>字段类型：<code>UInt8 DescriptorType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/Iso9660.h&quot;
+
+using ExampleType = ASL::Formats::Iso9660Volume;
+ExampleType value{};
+auto field = value.DescriptorType;  // 字段类型：UInt8 DescriptorType</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/field/Iso9660Volume_DescriptorType~410b51b209.html">Iso9660Volume::DescriptorType</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/Iso9660Volume_HasStandardId~e2317a6fc6.html">Iso9660Volume::HasStandardId</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/Iso9660Volume_VolumeId~27f4a601e6.html">Iso9660Volume::VolumeId</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/Iso9660Volume_VolumeSpaceSize~6e85a0156e.html">Iso9660Volume::VolumeSpaceSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/Iso9660Volume_LogicalBlockSize~a0ec797984.html">Iso9660Volume::LogicalBlockSize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/Iso9660Volume_RootDirectoryBlock~9e13ea0eb2.html">Iso9660Volume::RootDirectoryBlock</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/Iso9660Volume_RootDirectorySize~e623358819.html">Iso9660Volume::RootDirectorySize</a> <span class="badge">字段</span></li><li><a href="../../Formats/field/Iso9660Volume_VolumeSetId~3de985e627.html">Iso9660Volume::VolumeSetId</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

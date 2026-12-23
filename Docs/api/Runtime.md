@@ -4,21 +4,24 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 37 |
-| 类型 / 别名 | 108 |
-| 方法 / 函数 | 688 |
-| 字段 | 16 |
+| 头文件 | 46 |
+| 类型 / 别名 | 118 |
+| 方法 / 函数 | 742 |
+| 字段 | 18 |
 | 枚举值 | 52 |
-| 符号总数 | 864 |
-| 已文档化 | 864 |
+| 符号总数 | 930 |
+| 已文档化 | 930 |
 
 ## 头文件
 
 - `ASL/Runtime/AtomicSnowflakeId.h`
 - `ASL/Runtime/Backoff.h`
 - `ASL/Runtime/BackoffDelay.h`
+- `ASL/Runtime/BitfieldKernels.h`
+- `ASL/Runtime/ByteOrderDetect.h`
 - `ASL/Runtime/ByteOrderText.h`
 - `ASL/Runtime/ByteSwapLite.h`
+- `ASL/Runtime/ClockTickConvert.h`
 - `ASL/Runtime/CompilerServices.h`
 - `ASL/Runtime/Console.h`
 - `ASL/Runtime/Convert.h`
@@ -29,6 +32,7 @@
 - `ASL/Runtime/GarbageCollector.h`
 - `ASL/Runtime/Guid.h`
 - `ASL/Runtime/HexTimestamp.h`
+- `ASL/Runtime/IdHashFast.h`
 - `ASL/Runtime/InteropServices.h`
 - `ASL/Runtime/Lazy.h`
 - `ASL/Runtime/LeapYearCheck.h`
@@ -38,16 +42,21 @@
 - `ASL/Runtime/Object.h`
 - `ASL/Runtime/OperatingSystem.h`
 - `ASL/Runtime/Random.h`
+- `ASL/Runtime/RangeListParse.h`
 - `ASL/Runtime/Runtime.h`
 - `ASL/Runtime/RuntimeInformation.h`
 - `ASL/Runtime/SequenceId.h`
 - `ASL/Runtime/Simd.h`
 - `ASL/Runtime/SnowflakeId.h`
 - `ASL/Runtime/StringHashCombine.h`
+- `ASL/Runtime/TickConverter.h`
+- `ASL/Runtime/TimeFormatKernels.h`
 - `ASL/Runtime/TimeSpanText.h`
 - `ASL/Runtime/TimeZoneInfo.h`
+- `ASL/Runtime/TimeZoneOffsetParse.h`
 - `ASL/Runtime/TokenBucket.h`
 - `ASL/Runtime/VersionCompareLite.h`
+- `ASL/Runtime/VersionKernels.h`
 - `ASL/Runtime/WeakReference.h`
 - `ASL/Runtime/Loader/AssemblyLoadContext.h`
 - `ASL/Runtime/Serialization/Serialization.h`
@@ -251,6 +260,191 @@ static UInt32 Compute(UInt32 attempt, UInt32 baseMillis, UInt32 maxMillis)
 - 参数 `baseMillis`：基础延时毫秒数。
 - 参数 `maxMillis`：最大延时毫秒数。
 - 返回：退避延时毫秒数；baseMillis 为 0 时返回 0。
+## ASL/Runtime/BitfieldKernels.h
+
+#### `BitfieldKernels`（类型）
+
+```cpp
+class BitfieldKernels final {
+```
+
+位域提取与插入内核工具。
+
+#### `BitfieldKernels::BitfieldKernels`（方法）
+
+```cpp
+BitfieldKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BitfieldKernels::Mask`（方法）
+
+```cpp
+static UInt64 Mask(UInt8 width) noexcept
+```
+
+生成低 width 位全为 1 的掩码。
+
+- 参数 `width`：位数（0-64）。
+- 返回：掩码。
+#### `BitfieldKernels::Extract`（方法）
+
+```cpp
+static UInt64 Extract(UInt64 value, UInt8 offset, UInt8 width) noexcept
+```
+
+从 64 位值中提取位域。
+
+- 参数 `value`：源值。
+- 参数 `offset`：起始位偏移。
+- 参数 `width`：位宽。
+- 返回：提取结果（右对齐）。
+#### `BitfieldKernels::Insert`（方法）
+
+```cpp
+static UInt64 Insert(UInt64 base, UInt64 field, UInt8 offset, UInt8 width) noexcept
+```
+
+把位域插入 64 位值（覆盖对应位）。
+
+- 参数 `base`：基础值。
+- 参数 `field`：待插入值。
+- 参数 `offset`：起始位偏移。
+- 参数 `width`：位宽。
+- 返回：插入后的值。
+#### `BitfieldKernels::SignExtend`（方法）
+
+```cpp
+static Int64 SignExtend(UInt64 value, UInt8 bits) noexcept
+```
+
+把位域按符号扩展为 64 位有符号整数。
+
+- 参数 `value`：位域值。
+- 参数 `bits`：位宽。
+- 返回：符号扩展结果。
+#### `BitfieldKernels::Merge`（方法）
+
+```cpp
+static UInt64 Merge(UInt64 a, UInt64 b, UInt64 mask) noexcept
+```
+
+按掩码合并两个值：掩码位取 b，其余取 a。
+
+- 参数 `a`：基础值。
+- 参数 `b`：覆盖值。
+- 参数 `mask`：选择掩码。
+- 返回：合并结果。
+## ASL/Runtime/ByteOrderDetect.h
+
+#### `ByteOrderDetect`（类型）
+
+```cpp
+class ByteOrderDetect final {
+```
+
+运行期字节序探测与主机序转换。
+
+- 说明：探测用 16 位常量在内存中的首字节判断，不依赖编译期宏； 转换函数在探测为小端时执行位翻转，否则原样返回。
+#### `ByteOrderDetect::ByteOrderDetect`（方法）
+
+```cpp
+ByteOrderDetect()
+```
+
+静态类，禁止实例化。
+
+#### `ByteOrderDetect::IsLittleEndian`（方法）
+
+```cpp
+static bool IsLittleEndian() noexcept
+```
+
+是否小端主机。
+
+- 返回：小端返回 true。
+#### `ByteOrderDetect::Swap16`（方法）
+
+```cpp
+static UInt16 Swap16(UInt16 value) noexcept
+```
+
+16 位字节翻转。
+
+- 参数 `value`：输入。
+- 返回：翻转后的值。
+#### `ByteOrderDetect::Swap32`（方法）
+
+```cpp
+static UInt32 Swap32(UInt32 value) noexcept
+```
+
+32 位字节翻转。
+
+- 参数 `value`：输入。
+- 返回：翻转后的值。
+#### `ByteOrderDetect::Swap64`（方法）
+
+```cpp
+static UInt64 Swap64(UInt64 value) noexcept
+```
+
+64 位字节翻转。
+
+- 参数 `value`：输入。
+- 返回：翻转后的值。
+#### `ByteOrderDetect::ToLittleEndian`（方法）
+
+```cpp
+static UInt32 ToLittleEndian(UInt32 value) noexcept
+```
+
+主机序转小端。
+
+- 参数 `value`：主机序值。
+- 返回：小端表示。
+#### `ByteOrderDetect::FromLittleEndian`（方法）
+
+```cpp
+static UInt32 FromLittleEndian(UInt32 value) noexcept
+```
+
+小端转主机序。
+
+- 参数 `value`：小端值。
+- 返回：主机序值。
+#### `ByteOrderDetect::ToBigEndian`（方法）
+
+```cpp
+static UInt32 ToBigEndian(UInt32 value) noexcept
+```
+
+主机序转大端。
+
+- 参数 `value`：主机序值。
+- 返回：大端表示。
+#### `ByteOrderDetect::FromBigEndian`（方法）
+
+```cpp
+static UInt32 FromBigEndian(UInt32 value) noexcept
+```
+
+大端转主机序。
+
+- 参数 `value`：大端值。
+- 返回：主机序值。
+#### `ByteOrderDetect::Classify`（方法）
+
+```cpp
+static int Classify(const Byte* bytes, SizeType count) noexcept
+```
+
+从字节序列推测字节序（以 0x0102 为例）。
+
+- 参数 `bytes`：至少 2 字节。
+- 参数 `count`：字节数。
+- 返回：0 未知，1 小端，2 大端。
 ## ASL/Runtime/ByteOrderText.h
 
 #### `ByteOrderText`（类型）
@@ -338,6 +532,82 @@ static UInt64 Swap64(UInt64 value) noexcept
 
 - 参数 `value`：输入值。
 - 返回：字节交换后的值。
+## ASL/Runtime/ClockTickConvert.h
+
+#### `ClockTickConvert`（类型）
+
+```cpp
+class ClockTickConvert final {
+```
+
+时钟节拍与毫秒/微秒之间的整数换算。
+
+- 说明：换算全程用整数"先除后乘 + 余数补乘"的 muldiv，避免 先乘后除导致的 64 位溢出，也避免浮点引入的精度抖动。
+#### `ClockTickConvert::ClockTickConvert`（方法）
+
+```cpp
+ClockTickConvert()
+```
+
+静态类，禁止实例化。
+
+#### `ClockTickConvert::ToMillis`（方法）
+
+```cpp
+static UInt64 ToMillis(UInt64 ticks, UInt64 frequency) noexcept
+```
+
+节拍转毫秒。
+
+- 参数 `ticks`：节拍数。
+- 参数 `frequency`：每秒节拍数（如 10000000 表示 100ns 精度）。
+- 返回：毫秒数。
+#### `ClockTickConvert::ToMicros`（方法）
+
+```cpp
+static UInt64 ToMicros(UInt64 ticks, UInt64 frequency) noexcept
+```
+
+节拍转微秒。
+
+- 参数 `ticks`：节拍数。
+- 参数 `frequency`：每秒节拍数。
+- 返回：微秒数。
+#### `ClockTickConvert::FromMillis`（方法）
+
+```cpp
+static UInt64 FromMillis(UInt64 millis, UInt64 frequency) noexcept
+```
+
+毫秒转节拍。
+
+- 参数 `millis`：毫秒数。
+- 参数 `frequency`：每秒节拍数。
+- 返回：节拍数。
+#### `ClockTickConvert::MulDiv`（方法）
+
+```cpp
+static UInt64 MulDiv(UInt64 value, UInt64 numerator, UInt64 denominator) noexcept
+```
+
+通用 muldiv：value * numerator / denominator。
+
+- 参数 `value`：被乘数。
+- 参数 `numerator`：乘数。
+- 参数 `denominator`：除数（为 0 返回 0）。
+- 返回：结果（溢出时饱和到 64 位最大值）。
+#### `ClockTickConvert::ElapsedMillis`（方法）
+
+```cpp
+static UInt64 ElapsedMillis(UInt64 startTicks, UInt64 endTicks, UInt64 frequency) noexcept
+```
+
+计算两个节拍差对应的毫秒。
+
+- 参数 `startTicks`：起始节拍。
+- 参数 `endTicks`：结束节拍。
+- 参数 `frequency`：每秒节拍数。
+- 返回：毫秒差；end 小于 start 返回 0。
 ## ASL/Runtime/CompilerServices.h
 
 #### `Unsafe`（类型）
@@ -3792,6 +4062,68 @@ static SizeType Format(UInt64 epochSeconds, String& output)
 - 参数 `epochSeconds`：纪元秒数。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数，固定为 16。
+## ASL/Runtime/IdHashFast.h
+
+#### `IdHashFast`（类型）
+
+```cpp
+class IdHashFast final {
+```
+
+顺序 ID 的打散与桶分配。
+
+- 说明：自增 ID 的低位规律性强，直接取模会严重偏斜； 先做一次乘法混合再取模，可让连续 ID 均匀落到各个桶。
+#### `IdHashFast::IdHashFast`（方法）
+
+```cpp
+IdHashFast()
+```
+
+静态类，禁止实例化。
+
+#### `IdHashFast::Hash`（方法）
+
+```cpp
+static UInt64 Hash(UInt64 id) noexcept
+```
+
+混合单个 ID。
+
+- 参数 `id`：输入 ID。
+- 返回：混合后的值。
+#### `IdHashFast::Bucket`（方法）
+
+```cpp
+static SizeType Bucket(UInt64 id, SizeType bucketCount) noexcept
+```
+
+映射到桶下标。
+
+- 参数 `id`：输入 ID。
+- 参数 `bucketCount`：桶数。
+- 返回：桶下标；桶数为 0 返回 0。
+#### `IdHashFast::Sequence`（方法）
+
+```cpp
+static SizeType Sequence(UInt64 seed, SizeType count, UInt64* output) noexcept
+```
+
+生成连续的伪随机序列（同一种子可复现）。
+
+- 参数 `seed`：种子。
+- 参数 `count`：个数。
+- 参数 `output`：输出数组。
+- 返回：写入个数。
+#### `IdHashFast::Fold`（方法）
+
+```cpp
+static UInt32 Fold(UInt64 id) noexcept
+```
+
+把 64 位 ID 折成 32 位（保持低位分布）。
+
+- 参数 `id`：输入 ID。
+- 返回：32 位值。
 ## ASL/Runtime/InteropServices.h
 
 #### `NativeMemory`（类型）
@@ -5365,6 +5697,96 @@ void NextBytes(Collections::List<Byte>& buffer)
 
 - 参数 `buffer`：目标缓冲区。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Runtime/RangeListParse.h
+
+#### `RangeListParse`（类型）
+
+```cpp
+class RangeListParse final {
+```
+
+整数区间列表解析工具。
+
+#### `RangeListParse::RangeListParse`（方法）
+
+```cpp
+RangeListParse()
+```
+
+静态类，禁止实例化。
+
+#### `RangeListParse::Range`（类型）
+
+```cpp
+struct Range {
+```
+
+闭区间片段。
+
+#### `RangeListParse::Range::Start`（字段）
+
+```cpp
+Int32 Start
+```
+
+区间起点。
+
+#### `RangeListParse::Range::End`（字段）
+
+```cpp
+Int32 End
+```
+
+区间终点。
+
+#### `RangeListParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Range* ranges, SizeType capacity, SizeType& count) noexcept
+```
+
+解析逗号分隔的整数或区间列表。
+
+- 参数 `text`：输入文本，如 1-5,8,10-12。
+- 参数 `ranges`：输出数组。
+- 参数 `capacity`：数组容量。
+- 参数 `count`：输出元素个数。
+- 返回：全部合法且未溢出返回 true。
+#### `RangeListParse::Format`（方法）
+
+```cpp
+static SizeType Format(const Range* ranges, SizeType count, String& output)
+```
+
+把区间列表格式化为文本。
+
+- 参数 `ranges`：区间数组。
+- 参数 `count`：区间数量。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `RangeListParse::Contains`（方法）
+
+```cpp
+static bool Contains(const Range* ranges, SizeType count, Int32 value) noexcept
+```
+
+判断值是否落在任一区间内。
+
+- 参数 `ranges`：区间数组。
+- 参数 `count`：区间数量。
+- 参数 `value`：目标值。
+- 返回：命中返回 true。
+#### `RangeListParse::TotalCount`（方法）
+
+```cpp
+static UInt64 TotalCount(const Range* ranges, SizeType count) noexcept
+```
+
+统计区间覆盖的整数总数。
+
+- 参数 `ranges`：区间数组。
+- 参数 `count`：区间数量。
+- 返回：元素总数。
 ## ASL/Runtime/Runtime.h
 
 #### `DottedVersionFast`（类型）
@@ -6880,6 +7302,146 @@ static UInt64 CombineBytes(UInt64 seed, const void* data, SizeType length) noexc
 - 参数 `data`：字节数据。
 - 参数 `length`：字节数。
 - 返回：新种子。
+## ASL/Runtime/TickConverter.h
+
+#### `TickConverter`（类型）
+
+```cpp
+class TickConverter final {
+```
+
+计时 tick 单位换算工具。
+
+#### `TickConverter::TickConverter`（方法）
+
+```cpp
+TickConverter()
+```
+
+静态类，禁止实例化。
+
+#### `TickConverter::Convert`（方法）
+
+```cpp
+static bool Convert(UInt64 ticks, UInt64 fromFrequency, UInt64 toFrequency, UInt64& result) noexcept
+```
+
+在两种频率之间换算 tick 数（向下取整）。
+
+- 参数 `ticks`：源 tick 数。
+- 参数 `fromFrequency`：源频率，需大于 0。
+- 参数 `toFrequency`：目标频率。
+- 参数 `result`：输出目标 tick 数。
+- 返回：源频率非零且中间乘积不溢出返回 true。
+#### `TickConverter::ToNanos`（方法）
+
+```cpp
+static bool ToNanos(UInt64 ticks, UInt64 frequency, UInt64& nanos) noexcept
+```
+
+把 tick 换算为纳秒。
+
+- 参数 `ticks`：tick 数。
+- 参数 `frequency`：每秒 tick 数。
+- 参数 `nanos`：输出纳秒数。
+- 返回：成功返回 true。
+#### `TickConverter::ToMicros`（方法）
+
+```cpp
+static bool ToMicros(UInt64 ticks, UInt64 frequency, UInt64& micros) noexcept
+```
+
+把 tick 换算为微秒。
+
+- 参数 `ticks`：tick 数。
+- 参数 `frequency`：每秒 tick 数。
+- 参数 `micros`：输出微秒数。
+- 返回：成功返回 true。
+#### `TickConverter::FromMillis`（方法）
+
+```cpp
+static bool FromMillis(UInt64 millis, UInt64 frequency, UInt64& ticks) noexcept
+```
+
+把毫秒换算为 tick。
+
+- 参数 `millis`：毫秒数。
+- 参数 `frequency`：每秒 tick 数。
+- 参数 `ticks`：输出 tick 数。
+- 返回：成功返回 true。
+## ASL/Runtime/TimeFormatKernels.h
+
+#### `TimeFormatKernels`（类型）
+
+```cpp
+class TimeFormatKernels final {
+```
+
+时长与日期计算内核工具。
+
+#### `TimeFormatKernels::TimeFormatKernels`（方法）
+
+```cpp
+TimeFormatKernels()
+```
+
+静态类，禁止实例化。
+
+#### `TimeFormatKernels::FormatDuration`（方法）
+
+```cpp
+static SizeType FormatDuration(UInt64 seconds, String& output)
+```
+
+把秒数格式化为紧凑时长（如 1d1h1m1s）。
+
+- 参数 `seconds`：秒数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `TimeFormatKernels::ParseDuration`（方法）
+
+```cpp
+static bool ParseDuration(StringView text, UInt64& seconds) noexcept
+```
+
+解析由 d/h/m/s 组成的紧凑时长。
+
+- 参数 `text`：时长文本。
+- 参数 `seconds`：输出秒数。
+- 返回：合法且无溢出返回 true。
+#### `TimeFormatKernels::IsLeapYear`（方法）
+
+```cpp
+static bool IsLeapYear(UInt32 year) noexcept
+```
+
+判断公历闰年。
+
+- 参数 `year`：年份。
+- 返回：闰年返回 true。
+#### `TimeFormatKernels::DaysInMonth`（方法）
+
+```cpp
+static UInt32 DaysInMonth(UInt32 year, UInt32 month) noexcept
+```
+
+返回给定年月的天数。
+
+- 参数 `year`：年份。
+- 参数 `month`：月份（1-12）。
+- 返回：天数；月份非法返回 0。
+#### `TimeFormatKernels::DayOfWeek`（方法）
+
+```cpp
+static SizeType DayOfWeek(UInt32 year, UInt32 month, UInt32 day) noexcept
+```
+
+计算公历日期的星期（0 为星期日）。
+
+- 参数 `year`：年份。
+- 参数 `month`：月份。
+- 参数 `day`：日。
+- 返回：星期下标；日期非法返回 InvalidIndex。
 ## ASL/Runtime/TimeSpanText.h
 
 #### `TimeSpanText`（类型）
@@ -7128,6 +7690,68 @@ String ToString() const
 返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。
 
 - 返回：返回格式化后的文本；失败或对象为空时返回空串。
+## ASL/Runtime/TimeZoneOffsetParse.h
+
+#### `TimeZoneOffsetParse`（类型）
+
+```cpp
+class TimeZoneOffsetParse final {
+```
+
+时区偏移解析与格式化工具。
+
+#### `TimeZoneOffsetParse::TimeZoneOffsetParse`（方法）
+
+```cpp
+TimeZoneOffsetParse()
+```
+
+静态类，禁止实例化。
+
+#### `TimeZoneOffsetParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Int32& offsetMinutes) noexcept
+```
+
+解析时区偏移（Z、±HH:MM、±HHMM）。
+
+- 参数 `text`：偏移文本。
+- 参数 `offsetMinutes`：输出相对 UTC 的分钟数。
+- 返回：合法返回 true。
+#### `TimeZoneOffsetParse::Format`（方法）
+
+```cpp
+static SizeType Format(Int32 offsetMinutes, String& output)
+```
+
+格式化时区偏移为 Z 或 ±HH:MM。
+
+- 参数 `offsetMinutes`：偏移分钟数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数；越界返回 0。
+#### `TimeZoneOffsetParse::IsValidOffset`（方法）
+
+```cpp
+static bool IsValidOffset(Int32 offsetMinutes) noexcept
+```
+
+判断偏移分钟数是否在合法范围（±14 小时）。
+
+- 参数 `offsetMinutes`：偏移分钟数。
+- 返回：合法返回 true。
+#### `TimeZoneOffsetParse::AdjustEpoch`（方法）
+
+```cpp
+static Int64 AdjustEpoch(Int64 epochSeconds, Int32 fromOffsetMinutes, Int32 toOffsetMinutes) noexcept
+```
+
+把按旧时区记录的 Unix 秒调整到新时区。
+
+- 参数 `epochSeconds`：原 Unix 秒。
+- 参数 `fromOffsetMinutes`：原偏移分钟。
+- 参数 `toOffsetMinutes`：新偏移分钟。
+- 返回：调整后 Unix 秒。
 ## ASL/Runtime/TokenBucket.h
 
 #### `TokenBucket`（类型）
@@ -7190,6 +7814,78 @@ static int Compare(StringView a, StringView b)
 - 参数 `a`：版本串 a。
 - 参数 `b`：版本串 b。
 - 返回：a 小于 b 返回 -1，相等返回 0，大于返回 1。
+## ASL/Runtime/VersionKernels.h
+
+#### `VersionKernels`（类型）
+
+```cpp
+class VersionKernels final {
+```
+
+版本号解析与比较内核工具。
+
+#### `VersionKernels::VersionKernels`（方法）
+
+```cpp
+VersionKernels()
+```
+
+静态类，禁止实例化。
+
+#### `VersionKernels::Parse`（方法）
+
+```cpp
+static bool Parse(StringView version, UInt32 parts[3]) noexcept
+```
+
+解析 1-3 段点分十进制版本号（缺省段补 0）。
+
+- 参数 `version`：版本文本。
+- 参数 `parts`：输出三段数值。
+- 返回：格式合法返回 true。
+#### `VersionKernels::Compare`（方法）
+
+```cpp
+static int Compare(StringView left, StringView right) noexcept
+```
+
+比较两个版本串。
+
+- 参数 `left`：左版本。
+- 参数 `right`：右版本。
+- 返回：左小于右返回 -1，相等返回 0，大于返回 1。
+#### `VersionKernels::IsCompatible`（方法）
+
+```cpp
+static bool IsCompatible(StringView required, StringView actual) noexcept
+```
+
+判断实际版本是否兼容需求版本（主版本相同且不低于需求版本）。
+
+- 参数 `required`：需求版本。
+- 参数 `actual`：实际版本。
+- 返回：兼容返回 true。
+#### `VersionKernels::ToString`（方法）
+
+```cpp
+static SizeType ToString(const UInt32 parts[3], String& output)
+```
+
+把三段版本号格式化为文本。
+
+- 参数 `parts`：三段数值。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `VersionKernels::IsStable`（方法）
+
+```cpp
+static bool IsStable(StringView version) noexcept
+```
+
+判断版本号是否仅由数字与点组成且合法。
+
+- 参数 `version`：版本文本。
+- 返回：稳定格式返回 true。
 ## ASL/Runtime/WeakReference.h
 
 #### `WeakReference`（类型）

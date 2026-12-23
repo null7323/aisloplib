@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SumUInt64Fast（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>SumUInt64Fast</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/SumUInt64Fast.h</code> · 第 14 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>class SumUInt64Fast final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>四路展开的整数求和。</p><h3>补充说明</h3><p>串行累加把每次加法串进同一条依赖链，四路累加器把它拆成四条独立链， 收尾时再两两合并，循环末尾剩余的不足四个元素单独补齐。 这样即使编译器未做向量化，加法延迟也能被指令级并行掩盖。</p><h3>要点</h3><p>类型种类：类；定义于 <code>ASL/Algorithms/SumUInt64Fast.h</code> 第 14 行。 成员规模：当前头文件内该作用域共收录 607 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/SumUInt64Fast.h&quot;
+
+// 类型：四路展开的整数求和。
+using ExampleType = ASL::Algorithms::SumUInt64Fast;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/type/AbsArrayFast~2f94734b06.html">AbsArrayFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/AbsDiffBlocksFast~e0d13f8145.html">AbsDiffBlocksFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/AbsentValue~e012c8d6c3.html">AbsentValue</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/AddBlocksFast~57e1e095bf.html">AddBlocksFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/Adler32CombineFast~9853210a21.html">Adler32CombineFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/LyndonPart~9325342caf.html">LyndonPart</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/LyndonFactorization~a15b9d3f2f.html">LyndonFactorization</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/BurrowsWheeler~2a23d64f0e.html">BurrowsWheeler</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/StringMatching~beecf7b0fe.html">StringMatching</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/ApproximateMatch~ad22119420.html">ApproximateMatch</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/ApproximateSearch~e6bb082014.html">ApproximateSearch</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/MoveToFront~860e52db47.html">MoveToFront</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/AffineBlocks~a24fe36376.html">AffineBlocks</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/Sequence~bcc24b902c.html">Sequence</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/AnagramFast~36aa51e380.html">AnagramFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/BinarySearchFast~3ba329ef8d.html">BinarySearchFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/BitonicSearchFast~f3bc07ce74.html">BitonicSearchFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/BitReverseFast~6bb5495cbc.html">BitReverseFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/HullPoint~36c0ee4362.html">HullPoint</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/ConvexHullFast~e8e3b49958.html">ConvexHullFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/CountingSortFast~dbb0f5f4c2.html">CountingSortFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/EditDistanceFast~3d07e98973.html">EditDistanceFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/HeapSortFast~4e647468d7.html">HeapSortFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/HistogramFast~253bb10140.html">HistogramFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/InversionCountFast~9aa7fb2888.html">InversionCountFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/KadaneFast~42288e657f.html">KadaneFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/LcsFast~7263f88ef8.html">LcsFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/LongestRunFast~24a630819b.html">LongestRunFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/MajorityFast~a9c202f29d.html">MajorityFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/MatrixMultiplyFast~1c9fa5c114.html">MatrixMultiplyFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/MedianOfTwoSortedFast~7724eaedc5.html">MedianOfTwoSortedFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/MergeKFast~b99e5fc550.html">MergeKFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/MonotonicSearchFast~2b5c37276d.html">MonotonicSearchFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/NextGreaterFast~f4522fa004.html">NextGreaterFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/NextPermutationFast~a81270ef7e.html">NextPermutationFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/PairSumFast~0e6d63b635.html">PairSumFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/PartitionFast~f6024ff223.html">PartitionFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/PrefixFunctionFast~edf0e0827f.html">PrefixFunctionFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/PrefixSumFast~e75456268d.html">PrefixSumFast</a> <span class="badge">类型</span></li><li><a href="../../Algorithms/type/RotateFast~d9925914fa.html">RotateFast</a> <span class="badge">类型</span></li><li class="muted">… 另有 567 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

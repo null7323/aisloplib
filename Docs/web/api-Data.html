@@ -97,16 +97,43 @@
     <article><h1 id="asl-api-参考--data">ASL API 参考 · Data</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>27</td></tr>
-<tr><td>类型 / 别名</td><td>108</td></tr>
-<tr><td>方法 / 函数</td><td>677</td></tr>
+<tr><td>头文件</td><td>35</td></tr>
+<tr><td>类型 / 别名</td><td>116</td></tr>
+<tr><td>方法 / 函数</td><td>721</td></tr>
 <tr><td>字段</td><td>70</td></tr>
 <tr><td>枚举值</td><td>78</td></tr>
-<tr><td>符号总数</td><td>933</td></tr>
-<tr><td>已文档化</td><td>933</td></tr>
+<tr><td>符号总数</td><td>985</td></tr>
+<tr><td>已文档化</td><td>985</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Data/ColumnFilter.h</code></li><li><code>ASL/Data/ColumnMean.h</code></li><li><code>ASL/Data/ColumnMinMax.h</code></li><li><code>ASL/Data/ColumnStats.h</code></li><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DatasetSplit.h</code></li><li><code>ASL/Data/DeterministicShuffle.h</code></li><li><code>ASL/Data/HistogramBins.h</code></li><li><code>ASL/Data/MaskRows.h</code></li><li><code>ASL/Data/MaskText.h</code></li><li><code>ASL/Data/MostFrequent.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/RankStats.h</code></li><li><code>ASL/Data/RowMaskApply.h</code></li><li><code>ASL/Data/RowMean.h</code></li><li><code>ASL/Data/RowSum.h</code></li><li><code>ASL/Data/RowWindow.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/TableColumnCount.h</code></li><li><code>ASL/Data/TableDedup.h</code></li><li><code>ASL/Data/TableTranspose.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
+<ul><li><code>ASL/Data/BinKernels.h</code></li><li><code>ASL/Data/ColumnFilter.h</code></li><li><code>ASL/Data/ColumnMean.h</code></li><li><code>ASL/Data/ColumnMinMax.h</code></li><li><code>ASL/Data/ColumnStats.h</code></li><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DatasetSplit.h</code></li><li><code>ASL/Data/DeterministicShuffle.h</code></li><li><code>ASL/Data/GroupIndices.h</code></li><li><code>ASL/Data/HistogramBins.h</code></li><li><code>ASL/Data/MaskRows.h</code></li><li><code>ASL/Data/MaskText.h</code></li><li><code>ASL/Data/MatrixStatsKernels.h</code></li><li><code>ASL/Data/MostFrequent.h</code></li><li><code>ASL/Data/OneHotEncoder.h</code></li><li><code>ASL/Data/OutlierFilter.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/RankStats.h</code></li><li><code>ASL/Data/ReservoirSampleKernels.h</code></li><li><code>ASL/Data/RowMaskApply.h</code></li><li><code>ASL/Data/RowMean.h</code></li><li><code>ASL/Data/RowSum.h</code></li><li><code>ASL/Data/RowWindow.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/TableColumnCount.h</code></li><li><code>ASL/Data/TableDedup.h</code></li><li><code>ASL/Data/TableFilterKernels.h</code></li><li><code>ASL/Data/TableTranspose.h</code></li><li><code>ASL/Data/VectorOpsKernels.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
+<h2 id="asl-data-binkernelsh">ASL/Data/BinKernels.h</h2>
+<h4 id="binkernels类型"><code>BinKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class BinKernels final {</code></pre>
+<p>等宽分箱统计内核工具。</p>
+<h4 id="binkernelsbinkernels方法"><code>BinKernels::BinKernels</code>（方法）</h4>
+<pre><code class="language-cpp">BinKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="binkernelsequalwidthbinindex方法"><code>BinKernels::EqualWidthBinIndex</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EqualWidthBinIndex(Int32 value, Int32 minimum, Int32 maximum, SizeType bins) noexcept</code></pre>
+<p>计算值所在的等宽桶下标。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>minimum</code>：区间下界（含）。</li><li>参数 <code>maximum</code>：区间上界（含）。</li><li>参数 <code>bins</code>：桶数量。</li><li>返回：桶下标；越界或参数非法返回 InvalidIndex。</li></ul>
+<h4 id="binkernelshistogram方法"><code>BinKernels::Histogram</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Histogram(const Int32* data, SizeType count, Int32 minimum, Int32 maximum, SizeType bins, SizeType* output) noexcept</code></pre>
+<p>按等宽桶统计频数（越界值忽略）。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>minimum</code>：区间下界。</li><li>参数 <code>maximum</code>：区间上界。</li><li>参数 <code>bins</code>：桶数量。</li><li>参数 <code>output</code>：输出缓冲，长度至少 bins（先清零）。</li><li>返回：落入区间内的元素个数。</li></ul>
+<h4 id="binkernelscumulative方法"><code>BinKernels::Cumulative</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Cumulative(const SizeType* counts, SizeType bins, SizeType* output) noexcept</code></pre>
+<p>计算包含式前缀累计频数。</p>
+<ul><li>参数 <code>counts</code>：桶计数。</li><li>参数 <code>bins</code>：桶数量。</li><li>参数 <code>output</code>：输出前缀数组。</li><li>返回：输出桶数量。</li></ul>
+<h4 id="binkernelsmostpopulated方法"><code>BinKernels::MostPopulated</code>（方法）</h4>
+<pre><code class="language-cpp">static bool MostPopulated(const SizeType* counts, SizeType bins, SizeType&amp; index) noexcept</code></pre>
+<p>找出计数最大的桶（并列取最小下标）。</p>
+<ul><li>参数 <code>counts</code>：桶计数。</li><li>参数 <code>bins</code>：桶数量。</li><li>参数 <code>index</code>：输出桶下标。</li><li>返回：存在非零计数返回 true。</li></ul>
+<h4 id="binkernelszerobins方法"><code>BinKernels::ZeroBins</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ZeroBins(SizeType* counts, SizeType bins) noexcept</code></pre>
+<p>清零桶计数数组。</p>
+<ul><li>参数 <code>counts</code>：计数数组。</li><li>参数 <code>bins</code>：桶数量。</li><li>返回：清零元素个数。</li></ul>
 <h2 id="asl-data-columnfilterh">ASL/Data/ColumnFilter.h</h2>
 <h4 id="columnfilter类型"><code>ColumnFilter</code>（类型）</h4>
 <pre><code class="language-cpp">class ColumnFilter final {</code></pre>
@@ -2011,6 +2038,29 @@
 <pre><code class="language-cpp">static SizeType Apply(Int32* data, SizeType count, UInt32 seed)</code></pre>
 <p>使用 xorshift32 对数组做可复现的原地洗牌。</p>
 <ul><li>参数 <code>data</code>：待洗牌数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>seed</code>：随机种子，0 使用默认非零种子。</li><li>返回：元素个数。</li></ul>
+<h2 id="asl-data-groupindicesh">ASL/Data/GroupIndices.h</h2>
+<h4 id="groupindices类型"><code>GroupIndices</code>（类型）</h4>
+<pre><code class="language-cpp">class GroupIndices final {</code></pre>
+<p>键值分组编号工具工具。</p>
+<h4 id="groupindicesgroupindices方法"><code>GroupIndices::GroupIndices</code>（方法）</h4>
+<pre><code class="language-cpp">GroupIndices()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="groupindicesassign方法"><code>GroupIndices::Assign</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Assign(const Int32* keys, SizeType count, Int32* groupIds)</code></pre>
+<p>为每个键分配按首次出现顺序递增的组号。</p>
+<ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>groupIds</code>：输出组号数组。</li><li>返回：不同组的数量；参数非法返回 0。</li></ul>
+<h4 id="groupindicescountdistinct方法"><code>GroupIndices::CountDistinct</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountDistinct(const Int32* keys, SizeType count)</code></pre>
+<p>统计不同键的数量。</p>
+<ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：不同键数量。</li></ul>
+<h4 id="groupindicesfirstindexpergroup方法"><code>GroupIndices::FirstIndexPerGroup</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FirstIndexPerGroup(const Int32* keys, SizeType count, SizeType* firstIndices, SizeType capacity)</code></pre>
+<p>输出每个组首次出现的下标。</p>
+<ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>firstIndices</code>：输出数组。</li><li>参数 <code>capacity</code>：输出容量。</li><li>返回：组数；容量不足返回 0。</li></ul>
+<h4 id="groupindicesvalidate方法"><code>GroupIndices::Validate</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Validate(const Int32* keys, SizeType count, const Int32* groupIds)</code></pre>
+<p>校验组号是否连续且与键一致。</p>
+<ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>groupIds</code>：组号数组。</li><li>返回：一致返回 true。</li></ul>
 <h2 id="asl-data-histogrambinsh">ASL/Data/HistogramBins.h</h2>
 <h4 id="histogrambins类型"><code>HistogramBins</code>（类型）</h4>
 <pre><code class="language-cpp">class HistogramBins final {</code></pre>
@@ -2044,6 +2094,33 @@
 <pre><code class="language-cpp">static SizeType Mask(StringView input, SizeType keepStart, SizeType keepEnd, char mask, String&amp; output)</code></pre>
 <p>保留首尾字符，中间替换为掩码。</p>
 <ul><li>参数 <code>input</code>：原文。</li><li>参数 <code>keepStart</code>：保留开头字符数。</li><li>参数 <code>keepEnd</code>：保留结尾字符数。</li><li>参数 <code>mask</code>：掩码字符。</li><li>参数 <code>output</code>：输出字符串（先清空）。</li><li>返回：输出长度（与输入等长）。</li></ul>
+<h2 id="asl-data-matrixstatskernelsh">ASL/Data/MatrixStatsKernels.h</h2>
+<h4 id="matrixstatskernels类型"><code>MatrixStatsKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class MatrixStatsKernels final {</code></pre>
+<p>矩阵统计与归一化内核工具。</p>
+<h4 id="matrixstatskernelsmatrixstatskernels方法"><code>MatrixStatsKernels::MatrixStatsKernels</code>（方法）</h4>
+<pre><code class="language-cpp">MatrixStatsKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="matrixstatskernelsrowmin方法"><code>MatrixStatsKernels::RowMin</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RowMin(const Int32* matrix, SizeType rows, SizeType cols, Int32* output) noexcept</code></pre>
+<p>计算每行最小值。</p>
+<ul><li>参数 <code>matrix</code>：行主序矩阵。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>output</code>：输出数组，长度至少 rows。</li><li>返回：输出行数；参数非法返回 0。</li></ul>
+<h4 id="matrixstatskernelsrowmax方法"><code>MatrixStatsKernels::RowMax</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RowMax(const Int32* matrix, SizeType rows, SizeType cols, Int32* output) noexcept</code></pre>
+<p>计算每行最大值。</p>
+<ul><li>参数 <code>matrix</code>：行主序矩阵。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>output</code>：输出数组，长度至少 rows。</li><li>返回：输出行数；参数非法返回 0。</li></ul>
+<h4 id="matrixstatskernelscolumnsum方法"><code>MatrixStatsKernels::ColumnSum</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ColumnSum(const Int32* matrix, SizeType rows, SizeType cols, Int64* output) noexcept</code></pre>
+<p>计算每列和（64 位累加）。</p>
+<ul><li>参数 <code>matrix</code>：行主序矩阵。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>output</code>：输出数组，长度至少 cols。</li><li>返回：输出列数；参数非法返回 0。</li></ul>
+<h4 id="matrixstatskernelstotalsum方法"><code>MatrixStatsKernels::TotalSum</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 TotalSum(const Int32* matrix, SizeType rows, SizeType cols) noexcept</code></pre>
+<p>计算矩阵所有元素总和。</p>
+<ul><li>参数 <code>matrix</code>：行主序矩阵。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>返回：总和；参数非法返回 0。</li></ul>
+<h4 id="matrixstatskernelsnormalizeminmax方法"><code>MatrixStatsKernels::NormalizeMinMax</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType NormalizeMinMax(const Int32* data, SizeType count, Int32 low, Int32 high, Int32* output) noexcept</code></pre>
+<p>把数组线性映射到 [low, high] 区间。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>low</code>：输出下界。</li><li>参数 <code>high</code>：输出上界。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：输出元素个数；空数组返回 0。</li></ul>
 <h2 id="asl-data-mostfrequenth">ASL/Data/MostFrequent.h</h2>
 <h4 id="mostfrequent类型"><code>MostFrequent</code>（类型）</h4>
 <pre><code class="language-cpp">class MostFrequent final {</code></pre>
@@ -2055,6 +2132,52 @@
 <pre><code class="language-cpp">static bool Find(const Int32* data, SizeType count, Int32&amp; key, SizeType&amp; frequency)</code></pre>
 <p>通过排序归并计数求数组中出现次数最多的元素。</p>
 <ul><li>参数 <code>data</code>：输入整数数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>key</code>：输出众数。</li><li>参数 <code>frequency</code>：输出出现次数。</li><li>返回：非空数组返回 true；并列时返回较小的值。</li></ul>
+<h2 id="asl-data-onehotencoderh">ASL/Data/OneHotEncoder.h</h2>
+<h4 id="onehotencoder类型"><code>OneHotEncoder</code>（类型）</h4>
+<pre><code class="language-cpp">class OneHotEncoder final {</code></pre>
+<p>独热编码与解码工具。</p>
+<h4 id="onehotencoderonehotencoder方法"><code>OneHotEncoder::OneHotEncoder</code>（方法）</h4>
+<pre><code class="language-cpp">OneHotEncoder()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="onehotencoderencoderow方法"><code>OneHotEncoder::EncodeRow</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType EncodeRow(Int32 label, SizeType classes, UInt8* output) noexcept</code></pre>
+<p>对单个标签编码为一行独热字节。</p>
+<ul><li>参数 <code>label</code>：标签值。</li><li>参数 <code>classes</code>：类别数量。</li><li>参数 <code>output</code>：输出缓冲区，长度至少 classes。</li><li>返回：写入字节数；标签非法返回 0。</li></ul>
+<h4 id="onehotencoderdecoderow方法"><code>OneHotEncoder::DecodeRow</code>（方法）</h4>
+<pre><code class="language-cpp">static bool DecodeRow(const UInt8* row, SizeType classes, Int32&amp; label) noexcept</code></pre>
+<p>解码一行独热字节为标签。</p>
+<ul><li>参数 <code>row</code>：独热行字节。</li><li>参数 <code>classes</code>：类别数量。</li><li>参数 <code>label</code>：输出标签。</li><li>返回：恰有一个 1 返回 true。</li></ul>
+<h4 id="onehotencoderencode方法"><code>OneHotEncoder::Encode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Encode(const Int32* labels, SizeType count, SizeType classes, UInt8* output) noexcept</code></pre>
+<p>批量编码标签数组为独热矩阵。</p>
+<ul><li>参数 <code>labels</code>：标签数组。</li><li>参数 <code>count</code>：标签个数。</li><li>参数 <code>classes</code>：类别数量。</li><li>参数 <code>output</code>：输出矩阵，容量至少 count * classes。</li><li>返回：输出总字节数；存在非法标签返回 0。</li></ul>
+<h4 id="onehotencoderdecode方法"><code>OneHotEncoder::Decode</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Decode(const UInt8* matrix, SizeType rows, SizeType classes, Int32* labels) noexcept</code></pre>
+<p>批量解码独热矩阵为标签数组。</p>
+<ul><li>参数 <code>matrix</code>：独热矩阵。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>classes</code>：类别数量。</li><li>参数 <code>labels</code>：输出标签数组。</li><li>返回：每行都合法返回 true。</li></ul>
+<h2 id="asl-data-outlierfilterh">ASL/Data/OutlierFilter.h</h2>
+<h4 id="outlierfilter类型"><code>OutlierFilter</code>（类型）</h4>
+<pre><code class="language-cpp">class OutlierFilter final {</code></pre>
+<p>区间离群值过滤工具工具。</p>
+<h4 id="outlierfilteroutlierfilter方法"><code>OutlierFilter::OutlierFilter</code>（方法）</h4>
+<pre><code class="language-cpp">OutlierFilter()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="outlierfilterisoutlier方法"><code>OutlierFilter::IsOutlier</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsOutlier(Int32 value, Int32 low, Int32 high) noexcept</code></pre>
+<p>判断值是否落在闭区间之外。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>low</code>：下界。</li><li>参数 <code>high</code>：上界。</li><li>返回：越界返回 true。</li></ul>
+<h4 id="outlierfiltercountinrange方法"><code>OutlierFilter::CountInRange</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountInRange(const Int32* data, SizeType count, Int32 low, Int32 high) noexcept</code></pre>
+<p>统计落在区间内的元素个数。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>low</code>：下界。</li><li>参数 <code>high</code>：上界。</li><li>返回：区间内元素数。</li></ul>
+<h4 id="outlierfilterfilterinrange方法"><code>OutlierFilter::FilterInRange</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FilterInRange(const Int32* data, SizeType count, Int32 low, Int32 high, Int32* output) noexcept</code></pre>
+<p>筛掉区间外元素，保留顺序。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>low</code>：下界。</li><li>参数 <code>high</code>：上界。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：输出元素个数。</li></ul>
+<h4 id="outlierfilterclampoutliers方法"><code>OutlierFilter::ClampOutliers</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ClampOutliers(const Int32* data, SizeType count, Int32 low, Int32 high, Int32* output) noexcept</code></pre>
+<p>把区间外元素钳制到边界。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>low</code>：下界。</li><li>参数 <code>high</code>：上界。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：输出元素个数。</li></ul>
 <h2 id="asl-data-propertygraphh">ASL/Data/PropertyGraph.h</h2>
 <h4 id="propertygraph类型"><code>PropertyGraph</code>（类型）</h4>
 <pre><code class="language-cpp">struct PropertyGraph final {</code></pre>
@@ -2333,6 +2456,29 @@
 <pre><code class="language-cpp">static bool Median(const Float64* values, SizeType count, Float64&amp; result)</code></pre>
 <p>计算中位数（偶数个样本取中间两值平均）。</p>
 <ul><li>参数 <code>values</code>：样本数组。</li><li>参数 <code>count</code>：样本数。</li><li>参数 <code>result</code>：输出中位数。</li><li>返回：样本非空返回 true。</li></ul>
+<h2 id="asl-data-reservoirsamplekernelsh">ASL/Data/ReservoirSampleKernels.h</h2>
+<h4 id="reservoirsamplekernels类型"><code>ReservoirSampleKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class ReservoirSampleKernels final {</code></pre>
+<p>蓄水池抽样与确定性洗牌工具。</p>
+<h4 id="reservoirsamplekernelsreservoirsamplekernels方法"><code>ReservoirSampleKernels::ReservoirSampleKernels</code>（方法）</h4>
+<pre><code class="language-cpp">ReservoirSampleKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="reservoirsamplekernelsnextrandom方法"><code>ReservoirSampleKernels::NextRandom</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 NextRandom(UInt32&amp; state) noexcept</code></pre>
+<p>推进 xorshift32 随机状态。</p>
+<ul><li>参数 <code>state</code>：非零状态引用。</li><li>返回：随机值。</li></ul>
+<h4 id="reservoirsamplekernelssample方法"><code>ReservoirSampleKernels::Sample</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Sample(const Int32* data, SizeType count, SizeType k, UInt32 seed, Int32* output) noexcept</code></pre>
+<p>按确定性蓄水池算法抽取 k 个元素。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>k</code>：抽样数量。</li><li>参数 <code>seed</code>：随机种子。</li><li>参数 <code>output</code>：输出缓冲区，容量至少 k。</li><li>返回：实际抽样数量。</li></ul>
+<h4 id="reservoirsamplekernelsselectindices方法"><code>ReservoirSampleKernels::SelectIndices</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SelectIndices(SizeType count, SizeType k, UInt32 seed, SizeType* indices) noexcept</code></pre>
+<p>按确定性蓄水池算法抽取 k 个下标。</p>
+<ul><li>参数 <code>count</code>：总体个数。</li><li>参数 <code>k</code>：抽样数量。</li><li>参数 <code>seed</code>：随机种子。</li><li>参数 <code>indices</code>：输出下标数组。</li><li>返回：实际抽样数量。</li></ul>
+<h4 id="reservoirsamplekernelsshuffle方法"><code>ReservoirSampleKernels::Shuffle</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Shuffle(Int32* data, SizeType count, UInt32 seed) noexcept</code></pre>
+<p>对数组做确定性 Fisher-Yates 洗牌。</p>
+<ul><li>参数 <code>data</code>：数组。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>seed</code>：随机种子。</li><li>返回：处理元素个数。</li></ul>
 <h2 id="asl-data-rowmaskapplyh">ASL/Data/RowMaskApply.h</h2>
 <h4 id="rowmaskapply类型"><code>RowMaskApply</code>（类型）</h4>
 <pre><code class="language-cpp">class RowMaskApply final {</code></pre>
@@ -3016,6 +3162,33 @@
 <pre><code class="language-cpp">static SizeType UniqueRows(const StringView* cells, SizeType rows, SizeType columns, Collections::List&lt;SizeType&gt;&amp; keptRows)</code></pre>
 <p>输出各唯一行的首次出现行号。</p>
 <ul><li>参数 <code>cells</code>：行优先单元格数组。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>columns</code>：列数。</li><li>参数 <code>keptRows</code>：输出保留行下标列表（先清空）。</li><li>返回：唯一行数量。</li></ul>
+<h2 id="asl-data-tablefilterkernelsh">ASL/Data/TableFilterKernels.h</h2>
+<h4 id="tablefilterkernels类型"><code>TableFilterKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class TableFilterKernels final {</code></pre>
+<p>表格列统计与行筛选内核工具。</p>
+<h4 id="tablefilterkernelstablefilterkernels方法"><code>TableFilterKernels::TableFilterKernels</code>（方法）</h4>
+<pre><code class="language-cpp">TableFilterKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="tablefilterkernelssumcolumn方法"><code>TableFilterKernels::SumColumn</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SumColumn(const Int32* rows, SizeType rowCount, SizeType cols, SizeType column, Int64&amp; sum) noexcept</code></pre>
+<p>计算指定列的元素和。</p>
+<ul><li>参数 <code>rows</code>：行主序数据。</li><li>参数 <code>rowCount</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>column</code>：列下标。</li><li>参数 <code>sum</code>：输出和。</li><li>返回：参数合法返回 true。</li></ul>
+<h4 id="tablefilterkernelscolumnnonzerocount方法"><code>TableFilterKernels::ColumnNonZeroCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ColumnNonZeroCount(const Int32* rows, SizeType rowCount, SizeType cols, SizeType column) noexcept</code></pre>
+<p>统计指定列非零元素个数。</p>
+<ul><li>参数 <code>rows</code>：行主序数据。</li><li>参数 <code>rowCount</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>column</code>：列下标。</li><li>返回：非零个数；参数非法返回 0。</li></ul>
+<h4 id="tablefilterkernelstranspose方法"><code>TableFilterKernels::Transpose</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Transpose(const Int32* source, SizeType rows, SizeType cols, Int32* destination) noexcept</code></pre>
+<p>转置整数矩阵。</p>
+<ul><li>参数 <code>source</code>：源矩阵。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>destination</code>：目标矩阵。</li><li>返回：写入元素个数。</li></ul>
+<h4 id="tablefilterkernelsfindrow方法"><code>TableFilterKernels::FindRow</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FindRow(const Int32* rows, SizeType rowCount, SizeType cols, const Int32* target) noexcept</code></pre>
+<p>查找与目标行完全相同的首行下标。</p>
+<ul><li>参数 <code>rows</code>：行主序数据。</li><li>参数 <code>rowCount</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>target</code>：目标行。</li><li>返回：行下标；未找到返回 InvalidIndex。</li></ul>
+<h4 id="tablefilterkernelskeepcells方法"><code>TableFilterKernels::KeepCells</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType KeepCells(const StringView* cells, SizeType count, const SizeType* keep, SizeType keepCount, StringView* output) noexcept</code></pre>
+<p>按列下标列表挑选单元格。</p>
+<ul><li>参数 <code>cells</code>：输入单元格数组。</li><li>参数 <code>count</code>：输入单元格数量。</li><li>参数 <code>keep</code>：要保留的下标数组。</li><li>参数 <code>keepCount</code>：保留数量。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：输出单元格数量；下标越界返回 0。</li></ul>
 <h2 id="asl-data-tabletransposeh">ASL/Data/TableTranspose.h</h2>
 <h4 id="tabletranspose类型"><code>TableTranspose</code>（类型）</h4>
 <pre><code class="language-cpp">class TableTranspose final {</code></pre>
@@ -3027,6 +3200,33 @@
 <pre><code class="language-cpp">static SizeType Transpose(const StringView* cells, SizeType rows, SizeType columns, Collections::List&lt;String&gt;&amp; output)</code></pre>
 <p>转置 rows x columns 字符串表格。</p>
 <ul><li>参数 <code>cells</code>：行优先单元格视图。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>columns</code>：列数。</li><li>参数 <code>output</code>：输出列优先扁平列表（先清空）。</li><li>返回：输出单元格数量。</li></ul>
+<h2 id="asl-data-vectoropskernelsh">ASL/Data/VectorOpsKernels.h</h2>
+<h4 id="vectoropskernels类型"><code>VectorOpsKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class VectorOpsKernels final {</code></pre>
+<p>向量逐元素运算内核工具。</p>
+<h4 id="vectoropskernelsvectoropskernels方法"><code>VectorOpsKernels::VectorOpsKernels</code>（方法）</h4>
+<pre><code class="language-cpp">VectorOpsKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="vectoropskernelsadd方法"><code>VectorOpsKernels::Add</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Add(const Int32* left, const Int32* right, SizeType count, Int32* output) noexcept</code></pre>
+<p>向量逐元素饱和加。</p>
+<ul><li>参数 <code>left</code>：左向量。</li><li>参数 <code>right</code>：右向量。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出向量。</li><li>返回：输出元素个数。</li></ul>
+<h4 id="vectoropskernelssub方法"><code>VectorOpsKernels::Sub</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Sub(const Int32* left, const Int32* right, SizeType count, Int32* output) noexcept</code></pre>
+<p>向量逐元素饱和减。</p>
+<ul><li>参数 <code>left</code>：左向量。</li><li>参数 <code>right</code>：右向量。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出向量。</li><li>返回：输出元素个数。</li></ul>
+<h4 id="vectoropskernelsmul方法"><code>VectorOpsKernels::Mul</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Mul(const Int32* left, const Int32* right, SizeType count, Int32* output) noexcept</code></pre>
+<p>向量逐元素饱和乘。</p>
+<ul><li>参数 <code>left</code>：左向量。</li><li>参数 <code>right</code>：右向量。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出向量。</li><li>返回：输出元素个数。</li></ul>
+<h4 id="vectoropskernelsdot方法"><code>VectorOpsKernels::Dot</code>（方法）</h4>
+<pre><code class="language-cpp">static Int64 Dot(const Int32* left, const Int32* right, SizeType count) noexcept</code></pre>
+<p>计算两个向量的点积（64 位累加）。</p>
+<ul><li>参数 <code>left</code>：左向量。</li><li>参数 <code>right</code>：右向量。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：点积；参数非法返回 0。</li></ul>
+<h4 id="vectoropskernelsfill方法"><code>VectorOpsKernels::Fill</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Fill(Int32* data, SizeType count, Int32 value) noexcept</code></pre>
+<p>把向量填充为指定值。</p>
+<ul><li>参数 <code>data</code>：向量。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>value</code>：填充值。</li><li>返回：写入元素个数。</li></ul>
 <h2 id="asl-data-common-dbcommonh">ASL/Data/Common/DbCommon.h</h2>
 <h4 id="dbtype类型"><code>DbType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class DbType : Int32 {</code></pre>

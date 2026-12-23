@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 33 |
-| 类型 / 别名 | 125 |
-| 方法 / 函数 | 569 |
-| 字段 | 134 |
+| 头文件 | 42 |
+| 类型 / 别名 | 136 |
+| 方法 / 函数 | 617 |
+| 字段 | 141 |
 | 枚举值 | 72 |
-| 符号总数 | 900 |
-| 已文档化 | 900 |
+| 符号总数 | 966 |
+| 已文档化 | 966 |
 
 ## 头文件
 
@@ -20,9 +20,14 @@
 - `ASL/Diagnostics/CounterSnapshot.h`
 - `ASL/Diagnostics/Debug.h`
 - `ASL/Diagnostics/Diagnostics.h`
+- `ASL/Diagnostics/DurationBuckets.h`
 - `ASL/Diagnostics/EventLog.h`
+- `ASL/Diagnostics/EwmaFast.h`
 - `ASL/Diagnostics/HeapSnapshot.h`
 - `ASL/Diagnostics/HexDump.h`
+- `ASL/Diagnostics/HistogramBucketIndex.h`
+- `ASL/Diagnostics/HistogramKernels.h`
+- `ASL/Diagnostics/LogFormatKernels.h`
 - `ASL/Diagnostics/LogLevelName.h`
 - `ASL/Diagnostics/LogLevelParse.h`
 - `ASL/Diagnostics/LogSampler.h`
@@ -30,14 +35,18 @@
 - `ASL/Diagnostics/MetricDelta.h`
 - `ASL/Diagnostics/MetricSummary.h`
 - `ASL/Diagnostics/Metrics.h`
+- `ASL/Diagnostics/PercentileFromSorted.h`
 - `ASL/Diagnostics/PercentileRank.h`
 - `ASL/Diagnostics/Process.h`
 - `ASL/Diagnostics/PrometheusExporter.h`
 - `ASL/Diagnostics/RateFromCounts.h`
+- `ASL/Diagnostics/SampleDownFast.h`
+- `ASL/Diagnostics/SampleSummary.h`
 - `ASL/Diagnostics/SeverityThreshold.h`
 - `ASL/Diagnostics/StackTrace.h`
 - `ASL/Diagnostics/StatusSummary.h`
 - `ASL/Diagnostics/Stopwatch.h`
+- `ASL/Diagnostics/StopwatchKernels.h`
 - `ASL/Diagnostics/TagFilter.h`
 - `ASL/Diagnostics/Trace.h`
 - `ASL/Diagnostics/TraceIdFormat.h`
@@ -1946,6 +1955,92 @@ bool Average(double& value) const noexcept
 
 - 参数 `value`：成功时写入均值。
 - 返回：窗口非空返回 true。
+## ASL/Diagnostics/DurationBuckets.h
+
+#### `DurationBuckets`（类型）
+
+```cpp
+class DurationBuckets final {
+```
+
+耗时对数量化直方图工具。
+
+#### `DurationBuckets::DurationBuckets`（方法）
+
+```cpp
+DurationBuckets()
+```
+
+静态类，禁止实例化。
+
+#### `DurationBuckets::Histogram`（类型）
+
+```cpp
+struct Histogram {
+```
+
+32 桶耗时直方图。
+
+#### `DurationBuckets::Histogram::Buckets`（字段）
+
+```cpp
+UInt32 Buckets[32] = {}
+```
+
+各桶计数（下标 0 为零耗时，1-31 为二进制量级，32 归入 31）。
+
+#### `DurationBuckets::BucketOf`（方法）
+
+```cpp
+static UInt32 BucketOf(UInt64 durationMicros) noexcept
+```
+
+计算耗时所属的对数量级桶。
+
+- 参数 `durationMicros`：耗时微秒。
+- 返回：桶下标（0-31）。
+#### `DurationBuckets::Build`（方法）
+
+```cpp
+static SizeType Build(const UInt64* durations, SizeType count, Histogram& histogram) noexcept
+```
+
+累计耗时样本到直方图。
+
+- 参数 `durations`：耗时数组。
+- 参数 `count`：样本数量。
+- 参数 `histogram`：输出直方图（先清零）。
+- 返回：输出样本数。
+#### `DurationBuckets::UpperBound`（方法）
+
+```cpp
+static UInt64 UpperBound(UInt32 bucket) noexcept
+```
+
+返回桶上界（含）。
+
+- 参数 `bucket`：桶下标。
+- 返回：上界微秒；桶 31 返回最大值。
+#### `DurationBuckets::LowerBound`（方法）
+
+```cpp
+static UInt64 LowerBound(UInt32 bucket) noexcept
+```
+
+返回桶下界（含）。
+
+- 参数 `bucket`：桶下标。
+- 返回：下界微秒；桶 0 返回 0。
+#### `DurationBuckets::TotalCount`（方法）
+
+```cpp
+static SizeType TotalCount(const Histogram& histogram) noexcept
+```
+
+统计直方图样本总数。
+
+- 参数 `histogram`：直方图。
+- 返回：样本总数。
 ## ASL/Diagnostics/EventLog.h
 
 #### `EventLogEntryType`（类型）
@@ -2173,6 +2268,71 @@ static bool SourceExists(const String& source)
 
 - 参数 `source`：源对象或源数据。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Diagnostics/EwmaFast.h
+
+#### `EwmaFast`（类型）
+
+```cpp
+class EwmaFast final {
+```
+
+指数加权移动平均（单状态更新，无分配）。
+
+- 说明：更新式 y += alpha * (x - y) 在 alpha 较小时数值稳定， 且只需一次乘加；另给出由"半衰期样本数"换算 alpha 的辅助函数。
+#### `EwmaFast::EwmaFast`（方法）
+
+```cpp
+EwmaFast()
+```
+
+静态类，禁止实例化。
+
+#### `EwmaFast::Update`（方法）
+
+```cpp
+static double Update(double& state, double sample, double alpha) noexcept
+```
+
+更新一次。
+
+- 参数 `state`：当前平均值（就地更新）。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数 (0,1]。
+- 返回：更新后的平均值。
+#### `EwmaFast::UpdateAll`（方法）
+
+```cpp
+static double UpdateAll(double& state, const double* samples, SizeType count, double alpha) noexcept
+```
+
+批量更新。
+
+- 参数 `state`：当前平均值。
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本数。
+- 参数 `alpha`：平滑系数。
+- 返回：更新后的平均值。
+#### `EwmaFast::AlphaForSpan`（方法）
+
+```cpp
+static double AlphaForSpan(double span) noexcept
+```
+
+按等效窗口长度换算 alpha。
+
+- 参数 `span`：等效窗口样本数。
+- 返回：alpha = 2/(span+1)；非法输入返回 1。
+#### `EwmaFast::Seed`（方法）
+
+```cpp
+static double Seed(const double* samples, SizeType count) noexcept
+```
+
+预热：直接用前 n 个样本的算术平均作为初值。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本数。
+- 返回：初值；空数组返回 0。
 ## ASL/Diagnostics/HeapSnapshot.h
 
 #### `HeapSnapshotClockOrigin`（方法）
@@ -2434,6 +2594,228 @@ static String Dump(const Collections::List<Byte>& data, UInt32 baseAddress = 0, 
 - 参数 `baseAddress`：偏移基数。
 - 参数 `bytesPerLine`：每行字节数。
 - 返回：多行文本。
+## ASL/Diagnostics/HistogramBucketIndex.h
+
+#### `HistogramBucketIndex`（类型）
+
+```cpp
+class HistogramBucketIndex final {
+```
+
+按 2 的幂分桶的直方图索引。
+
+- 说明：延迟/尺寸分布通常跨越多个数量级，按最高有效位分桶即可得到 直观的对数刻度；索引只需一次位宽度计算，无需浮点对数。
+#### `HistogramBucketIndex::HistogramBucketIndex`（方法）
+
+```cpp
+HistogramBucketIndex()
+```
+
+静态类，禁止实例化。
+
+#### `HistogramBucketIndex::Index`（方法）
+
+```cpp
+static SizeType Index(UInt64 value, SizeType bucketCount) noexcept
+```
+
+取分桶下标。
+
+- 参数 `value`：样本值。
+- 参数 `bucketCount`：桶数量上限。
+- 返回：桶下标；0 归入 0 号桶，超出上限钳制到最后一个桶。
+#### `HistogramBucketIndex::BucketLowerBound`（方法）
+
+```cpp
+static UInt64 BucketLowerBound(SizeType bucket) noexcept
+```
+
+桶的代表值（该桶下界）。
+
+- 参数 `bucket`：桶下标。
+- 返回：下界值。
+#### `HistogramBucketIndex::Accumulate`（方法）
+
+```cpp
+static SizeType Accumulate(const UInt64* values, SizeType count, SizeType* buckets, SizeType bucketCount)
+```
+
+批量统计到计数数组。
+
+- 参数 `values`：样本数组。
+- 参数 `count`：样本数。
+- 参数 `buckets`：计数数组。
+- 参数 `bucketCount`：桶数量。
+- 返回：参与统计的样本数。
+#### `HistogramBucketIndex::Locate`（方法）
+
+```cpp
+static SizeType Locate(const SizeType* buckets, SizeType bucketCount, SizeType targetRank) noexcept
+```
+
+求累计样本数达到目标的桶（分位数定位）。
+
+- 参数 `buckets`：计数数组。
+- 参数 `bucketCount`：桶数量。
+- 参数 `targetRank`：目标累计数。
+- 返回：桶下标；未达到返回 bucketCount。
+## ASL/Diagnostics/HistogramKernels.h
+
+#### `HistogramKernels`（类型）
+
+```cpp
+class HistogramKernels final {
+```
+
+样本分桶与滑动统计内核工具。
+
+#### `HistogramKernels::HistogramKernels`（方法）
+
+```cpp
+HistogramKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HistogramKernels::Bucketize`（方法）
+
+```cpp
+static SizeType Bucketize(const Int64* values, SizeType count, Int64 minimum, Int64 maximum, SizeType buckets, UInt32* output) noexcept
+```
+
+把 64 位有符号值分桶统计（忽略越界值）。
+
+- 参数 `values`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `minimum`：区间下界。
+- 参数 `maximum`：区间上界。
+- 参数 `buckets`：桶数量。
+- 参数 `output`：输出桶计数（先清零）。
+- 返回：落入区间内的样本数。
+#### `HistogramKernels::MovingAverage`（方法）
+
+```cpp
+static SizeType MovingAverage(const UInt64* samples, SizeType count, SizeType window, UInt64* output) noexcept
+```
+
+计算无符号样本滑动窗口均值。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `window`：窗口宽度。
+- 参数 `output`：输出数组。
+- 返回：输出个数；参数非法返回 0。
+#### `HistogramKernels::MaxDrawdown`（方法）
+
+```cpp
+static bool MaxDrawdown(const UInt64* samples, SizeType count, UInt64& drawdown) noexcept
+```
+
+计算最大回撤。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `drawdown`：输出最大回撤值。
+- 返回：非空返回 true。
+#### `HistogramKernels::CumulativeSum`（方法）
+
+```cpp
+static SizeType CumulativeSum(const UInt64* samples, SizeType count, UInt64* output) noexcept
+```
+
+计算累计和。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `output`：输出数组。
+- 返回：输出个数。
+#### `HistogramKernels::CountAbove`（方法）
+
+```cpp
+static SizeType CountAbove(const UInt64* samples, SizeType count, UInt64 threshold) noexcept
+```
+
+统计严格大于阈值的样本个数。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `threshold`：阈值。
+- 返回：个数。
+## ASL/Diagnostics/LogFormatKernels.h
+
+#### `LogFormatKernels`（类型）
+
+```cpp
+class LogFormatKernels final {
+```
+
+日志前缀与转义内核工具。
+
+#### `LogFormatKernels::LogFormatKernels`（方法）
+
+```cpp
+LogFormatKernels()
+```
+
+静态类，禁止实例化。
+
+#### `LogFormatKernels::LevelName`（方法）
+
+```cpp
+static StringView LevelName(UInt8 level) noexcept
+```
+
+把数值日志级别映射为名称。
+
+- 参数 `level`：级别数值（0-5）。
+- 返回：名称视图。
+#### `LogFormatKernels::FormatPrefix`（方法）
+
+```cpp
+static SizeType FormatPrefix(UInt8 level, UInt64 timestamp, String& output)
+```
+
+格式化日志前缀 [Level][timestamp]。
+
+- 参数 `level`：级别数值。
+- 参数 `timestamp`：时间戳。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LogFormatKernels::EscapeValue`（方法）
+
+```cpp
+static SizeType EscapeValue(StringView text, String& output)
+```
+
+转义日志值中的反斜杠、换行、制表符与控制字符。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LogFormatKernels::CountLinesStartingWith`（方法）
+
+```cpp
+static SizeType CountLinesStartingWith(StringView text, StringView prefix) noexcept
+```
+
+统计以指定前缀开头的行数。
+
+- 参数 `text`：多行文本。
+- 参数 `prefix`：行前缀。
+- 返回：匹配行数。
+#### `LogFormatKernels::PadRight`（方法）
+
+```cpp
+static SizeType PadRight(StringView text, SizeType width, char fill, String& output)
+```
+
+右侧填充文本到最小宽度。
+
+- 参数 `text`：输入文本。
+- 参数 `width`：目标最小宽度。
+- 参数 `fill`：填充字符。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Diagnostics/LogLevelName.h
 
 #### `LogLevelName`（类型）
@@ -3708,6 +4090,70 @@ inline void Instrument::Publish(double value, const MetricTags& tags)
 - 参数 `value`：输入参数 `value`。
 - 参数 `tags`：输入参数 `tags`。
 - 返回：操作结果。
+## ASL/Diagnostics/PercentileFromSorted.h
+
+#### `PercentileFromSorted`（类型）
+
+```cpp
+class PercentileFromSorted final {
+```
+
+已排序样本的分位数（线性插值）。
+
+- 说明：采用与常见监控系统一致的线性插值定义：位置 p*(n-1)， 取相邻两点按小数部分加权，因此不需要复制或再排序样本。
+#### `PercentileFromSorted::PercentileFromSorted`（方法）
+
+```cpp
+PercentileFromSorted()
+```
+
+静态类，禁止实例化。
+
+#### `PercentileFromSorted::Value`（方法）
+
+```cpp
+static double Value(const double* sorted, SizeType count, double percentile) noexcept
+```
+
+计算分位数。
+
+- 参数 `sorted`：升序样本。
+- 参数 `count`：样本数。
+- 参数 `percentile`：分位（0-100）。
+- 返回：分位值；空样本返回 0。
+#### `PercentileFromSorted::Median`（方法）
+
+```cpp
+static double Median(const double* sorted, SizeType count) noexcept
+```
+
+中位数。
+
+- 参数 `sorted`：升序样本。
+- 参数 `count`：样本数。
+- 返回：中位数。
+#### `PercentileFromSorted::InterquartileRange`（方法）
+
+```cpp
+static double InterquartileRange(const double* sorted, SizeType count) noexcept
+```
+
+四分位距（75% - 25%）。
+
+- 参数 `sorted`：升序样本。
+- 参数 `count`：样本数。
+- 返回：四分位距。
+#### `PercentileFromSorted::IndexOf`（方法）
+
+```cpp
+static SizeType IndexOf(SizeType count, double percentile) noexcept
+```
+
+取指定分位对应的样本下标（不插值）。
+
+- 参数 `count`：样本数。
+- 参数 `percentile`：分位（0-100）。
+- 返回：下标。
 ## ASL/Diagnostics/PercentileRank.h
 
 #### `PercentileRank`（类型）
@@ -4712,6 +5158,182 @@ static UInt64 Compute(UInt64 count, UInt64 elapsedMillis)
 - 参数 `count`：完成的事件数。
 - 参数 `elapsedMillis`：经过的毫秒数。
 - 返回：每秒事件数；耗时为 0 返回 0。
+## ASL/Diagnostics/SampleDownFast.h
+
+#### `SampleDownFast`（类型）
+
+```cpp
+class SampleDownFast final {
+```
+
+等间隔抽样（保留首尾）。
+
+- 说明：指标序列降采样时最关心趋势与端点；这里用定点步长 （累加而不是每步乘法）选出近似等距的下标，并保证最后一个样本入选。
+#### `SampleDownFast::SampleDownFast`（方法）
+
+```cpp
+SampleDownFast()
+```
+
+静态类，禁止实例化。
+
+#### `SampleDownFast::Sample`（方法）
+
+```cpp
+static SizeType Sample(const Int32* values, SizeType count, Int32* output, SizeType capacity) noexcept
+```
+
+抽样到输出数组。
+
+- 参数 `values`：输入序列。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组。
+- 参数 `capacity`：输出容量。
+- 返回：写入的样本数。
+#### `SampleDownFast::SourceIndex`（方法）
+
+```cpp
+static SizeType SourceIndex(SizeType count, SizeType sampleCount, SizeType index) noexcept
+```
+
+取指定比例的抽样下标。
+
+- 参数 `count`：元素个数。
+- 参数 `sampleCount`：希望样本数。
+- 参数 `index`：第 index 个样本的原始下标。
+- 返回：调整后的样本数。
+#### `SampleDownFast::Mean`（方法）
+
+```cpp
+static double Mean(const Int32* values, SizeType count) noexcept
+```
+
+计算平均值（抽样后比较趋势时使用）。
+
+- 参数 `values`：序列。
+- 参数 `count`：元素个数。
+- 返回：平均值；空序列返回 0。
+## ASL/Diagnostics/SampleSummary.h
+
+#### `SampleSummary`（类型）
+
+```cpp
+class SampleSummary final {
+```
+
+样本概要统计工具工具。
+
+#### `SampleSummary::SampleSummary`（方法）
+
+```cpp
+SampleSummary()
+```
+
+静态类，禁止实例化。
+
+#### `SampleSummary::Stats`（类型）
+
+```cpp
+struct Stats {
+```
+
+样本概要统计结果。
+
+#### `SampleSummary::Stats::Min`（字段）
+
+```cpp
+UInt64 Min
+```
+
+最小值。
+
+#### `SampleSummary::Stats::Max`（字段）
+
+```cpp
+UInt64 Max
+```
+
+最大值。
+
+#### `SampleSummary::Stats::Mean`（字段）
+
+```cpp
+UInt64 Mean
+```
+
+整数均值。
+
+#### `SampleSummary::Stats::Last`（字段）
+
+```cpp
+UInt64 Last
+```
+
+末样本值。
+
+#### `SampleSummary::Stats::Delta`（字段）
+
+```cpp
+UInt64 Delta
+```
+
+末值减首值（回落时 0）。
+
+#### `SampleSummary::Stats::Count`（字段）
+
+```cpp
+SizeType Count
+```
+
+样本个数。
+
+#### `SampleSummary::Compute`（方法）
+
+```cpp
+static bool Compute(const UInt64* samples, SizeType count, Stats& stats) noexcept
+```
+
+计算无符号样本概要。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `stats`：输出统计。
+- 返回：非空返回 true。
+#### `SampleSummary::Range`（方法）
+
+```cpp
+static UInt64 Range(const Stats& stats) noexcept
+```
+
+返回极差。
+
+- 参数 `stats`：统计数据。
+- 返回：最大值减最小值。
+#### `SampleSummary::Normalize`（方法）
+
+```cpp
+static SizeType Normalize(const UInt64* samples, SizeType count, UInt32* output, UInt32 scale = 1000) noexcept
+```
+
+把样本线性归一化到 [0, scale]。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `output`：输出数组。
+- 参数 `scale`：目标上界。
+- 返回：输出个数；参数非法返回 0。
+#### `SampleSummary::CountGreater`（方法）
+
+```cpp
+static SizeType CountGreater(const UInt64* samples, SizeType count, UInt64 threshold) noexcept
+```
+
+统计严格大于阈值的样本个数。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本个数。
+- 参数 `threshold`：阈值。
+- 返回：个数。
 ## ASL/Diagnostics/SeverityThreshold.h
 
 #### `SeverityThreshold`（类型）
@@ -5198,6 +5820,80 @@ ScopedTimer& operator=(const ScopedTimer&)
 提供 `~ScopedTimer` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Diagnostics/StopwatchKernels.h
+
+#### `StopwatchKernels`（类型）
+
+```cpp
+class StopwatchKernels final {
+```
+
+计时与比例换算内核工具。
+
+#### `StopwatchKernels::StopwatchKernels`（方法）
+
+```cpp
+StopwatchKernels()
+```
+
+静态类，禁止实例化。
+
+#### `StopwatchKernels::ElapsedMillis`（方法）
+
+```cpp
+static UInt64 ElapsedMillis(UInt64 startTicks, UInt64 endTicks, UInt64 ticksPerSecond) noexcept
+```
+
+按频率把起止 tick 差换算为毫秒。
+
+- 参数 `startTicks`：起始 tick。
+- 参数 `endTicks`：结束 tick。
+- 参数 `ticksPerSecond`：每秒 tick 数。
+- 返回：毫秒数；参数非法返回 0。
+#### `StopwatchKernels::FormatElapsed`（方法）
+
+```cpp
+static SizeType FormatElapsed(UInt64 millis, String& output)
+```
+
+把毫秒格式化为 mm:ss.mmm。
+
+- 参数 `millis`：毫秒数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `StopwatchKernels::BasisPoints`（方法）
+
+```cpp
+static UInt32 BasisPoints(UInt64 part, UInt64 total) noexcept
+```
+
+把部分/总量换算为万分比整数。
+
+- 参数 `part`：部分量。
+- 参数 `total`：总量。
+- 返回：万分比（向下取整）；总量为 0 返回 0。
+#### `StopwatchKernels::Average`（方法）
+
+```cpp
+static UInt64 Average(UInt64 total, UInt64 count) noexcept
+```
+
+计算整数均值。
+
+- 参数 `total`：总量。
+- 参数 `count`：计数。
+- 返回：均值；计数为 0 返回 0。
+#### `StopwatchKernels::SaturatingSub`（方法）
+
+```cpp
+static UInt64 SaturatingSub(UInt64 left, UInt64 right) noexcept
+```
+
+饱和减法。
+
+- 参数 `left`：左值。
+- 参数 `right`：右值。
+- 返回：left 大于 right 时为差，否则为 0。
 ## ASL/Diagnostics/TagFilter.h
 
 #### `TagFilter`（类型）

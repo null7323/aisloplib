@@ -4,38 +4,47 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 109 |
-| 类型 / 别名 | 354 |
-| 方法 / 函数 | 1361 |
-| 字段 | 584 |
-| 枚举值 | 436 |
-| 符号总数 | 2735 |
-| 已文档化 | 2735 |
+| 头文件 | 125 |
+| 类型 / 别名 | 377 |
+| 方法 / 函数 | 1436 |
+| 字段 | 611 |
+| 枚举值 | 462 |
+| 符号总数 | 2886 |
+| 已文档化 | 2886 |
 
 ## 头文件
 
 - `ASL/Net/CidrBlock.h`
 - `ASL/Net/CoapMessage.h`
 - `ASL/Net/CongestionControlAimd.h`
+- `ASL/Net/ContentDisposition.h`
 - `ASL/Net/ContentTypeParse.h`
+- `ASL/Net/CookieList.h`
 - `ASL/Net/CookieParse.h`
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
+- `ASL/Net/HeaderNameLookup.h`
+- `ASL/Net/HostHeaderScan.h`
 - `ASL/Net/HostLabelValidate.h`
 - `ASL/Net/HostPortSplit.h`
 - `ASL/Net/HostnameMatch.h`
 - `ASL/Net/Http3Frame.h`
 - `ASL/Net/HttpBearer.h`
 - `ASL/Net/HttpCacheControl.h`
+- `ASL/Net/HttpDateEpoch.h`
+- `ASL/Net/HttpDateParseFast.h`
 - `ASL/Net/HttpETag.h`
 - `ASL/Net/HttpFieldSplit.h`
 - `ASL/Net/HttpForwardedFor.h`
+- `ASL/Net/HttpHeaderKernels.h`
 - `ASL/Net/HttpHeaderScan.h`
 - `ASL/Net/HttpLanguage.h`
+- `ASL/Net/HttpMethodClassify.h`
 - `ASL/Net/HttpMethodTable.h`
 - `ASL/Net/HttpMiddleware.h`
 - `ASL/Net/HttpQueryScan.h`
+- `ASL/Net/HttpRangeHeader.h`
 - `ASL/Net/HttpRequestLine.h`
 - `ASL/Net/HttpRouter.h`
 - `ASL/Net/HttpStatusClass.h`
@@ -44,11 +53,13 @@
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
 - `ASL/Net/Ipv4CidrMatch.h`
+- `ASL/Net/Ipv4Kernels.h`
 - `ASL/Net/Ipv6BracketStrip.h`
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
 - `ASL/Net/MacAddressBits.h`
+- `ASL/Net/MacKernels.h`
 - `ASL/Net/MemcachedText.h`
 - `ASL/Net/MimeTypes.h`
 - `ASL/Net/ModbusFrame.h`
@@ -59,6 +70,7 @@
 - `ASL/Net/Pop3Parser.h`
 - `ASL/Net/ProxyProtocol.h`
 - `ASL/Net/QpackStatic.h`
+- `ASL/Net/QueryKeyScan.h`
 - `ASL/Net/QueryStringBuilder.h`
 - `ASL/Net/QuicPacket.h`
 - `ASL/Net/RadiusPacket.h`
@@ -71,6 +83,7 @@
 - `ASL/Net/SnmpMessage.h`
 - `ASL/Net/Socks5.h`
 - `ASL/Net/SseWriter.h`
+- `ASL/Net/StatusLineSplit.h`
 - `ASL/Net/Stun.h`
 - `ASL/Net/Syslog.h`
 - `ASL/Net/TftpPacket.h`
@@ -78,9 +91,12 @@
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
 - `ASL/Net/UrlHostExtract.h`
+- `ASL/Net/UrlPathNormalize.h`
 - `ASL/Net/UrlPercentDecode.h`
 - `ASL/Net/UrlPortNormalize.h`
 - `ASL/Net/UrlQueryHasKey.h`
+- `ASL/Net/UrlScanKernels.h`
+- `ASL/Net/UrlSchemeScan.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
 - `ASL/Net/WebSocketFrame.h`
@@ -329,6 +345,68 @@ static bool FindOption(const CoapMessage& message, UInt32 number, const CoapOpti
 - 参数 `number`：选项编号。
 - 参数 `option`：输出指针；未找到时保持原值。
 - 返回：找到时返回 true。
+## ASL/Net/ContentDisposition.h
+
+#### `ContentDisposition`（类型）
+
+```cpp
+class ContentDisposition final {
+```
+
+Content-Disposition 头解析工具。
+
+#### `ContentDisposition::ContentDisposition`（方法）
+
+```cpp
+ContentDisposition()
+```
+
+静态类，禁止实例化。
+
+#### `ContentDisposition::Type`（方法）
+
+```cpp
+static StringView Type(StringView header) noexcept
+```
+
+提取处置类型（第一个分号前的词）。
+
+- 参数 `header`：头字段值。
+- 返回：类型视图。
+#### `ContentDisposition::IsAttachment`（方法）
+
+```cpp
+static bool IsAttachment(StringView header) noexcept
+```
+
+判断处置类型是否为 attachment。
+
+- 参数 `header`：头字段值。
+- 返回：是 attachment 返回 true。
+#### `ContentDisposition::Parameter`（方法）
+
+```cpp
+static bool Parameter(StringView header, StringView key, String& value, bool& quoted)
+```
+
+按参数名提取参数值（支持引号与反斜杠转义）。
+
+- 参数 `header`：头字段值。
+- 参数 `key`：参数名（忽略大小写）。
+- 参数 `value`：输出参数值（先清空）。
+- 参数 `quoted`：输出是否带引号。
+- 返回：找到返回 true。
+#### `ContentDisposition::FileName`（方法）
+
+```cpp
+static bool FileName(StringView header, String& filename)
+```
+
+提取文件名参数（优先 filename，其次 filename*）。
+
+- 参数 `header`：头字段值。
+- 参数 `filename`：输出文件名（先清空）。
+- 返回：找到返回 true。
 ## ASL/Net/ContentTypeParse.h
 
 #### `ContentTypeParse`（类型）
@@ -359,6 +437,95 @@ static bool Parse(StringView value, String& mime, String& charset)
 - 参数 `mime`：输出小写媒体类型（先清空）。
 - 参数 `charset`：输出 charset 值；不存在时清空。
 - 返回：存在非空媒体类型返回 true。
+## ASL/Net/CookieList.h
+
+#### `CookieList`（类型）
+
+```cpp
+class CookieList final {
+```
+
+Cookie 头全量键值解析工具。
+
+#### `CookieList::CookieList`（方法）
+
+```cpp
+CookieList()
+```
+
+静态类，禁止实例化。
+
+#### `CookieList::Pair`（类型）
+
+```cpp
+struct Pair {
+```
+
+Cookie 键值对视图。
+
+#### `CookieList::Pair::Name`（字段）
+
+```cpp
+StringView Name
+```
+
+名称视图。
+
+#### `CookieList::Pair::Value`（字段）
+
+```cpp
+StringView Value
+```
+
+值视图。
+
+#### `CookieList::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, Pair* pairs, SizeType capacity, SizeType& count) noexcept
+```
+
+解析 Cookie 头中所有 name=value 对。
+
+- 参数 `header`：Cookie 头文本。
+- 参数 `pairs`：输出数组。
+- 参数 `capacity`：数组容量。
+- 参数 `count`：输出键值对数量。
+- 返回：全部项合法且未溢出返回 true。
+#### `CookieList::Find`（方法）
+
+```cpp
+static bool Find(StringView header, StringView name, StringView& value) noexcept
+```
+
+查找指定名称的 Cookie 值。
+
+- 参数 `header`：Cookie 头文本。
+- 参数 `name`：名称（区分大小写）。
+- 参数 `value`：输出值视图。
+- 返回：找到返回 true。
+#### `CookieList::Count`（方法）
+
+```cpp
+static SizeType Count(StringView header) noexcept
+```
+
+统计 Cookie 键值对数量。
+
+- 参数 `header`：Cookie 头文本。
+- 返回：合法键值对数量。
+#### `CookieList::Format`（方法）
+
+```cpp
+static SizeType Format(const Pair* pairs, SizeType count, String& output)
+```
+
+把键值对格式化为 Cookie 头文本。
+
+- 参数 `pairs`：键值对数组。
+- 参数 `count`：数量。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Net/CookieParse.h
 
 #### `CookieParse`（类型）
@@ -1037,6 +1204,223 @@ void Clear() noexcept
 
 清空全部条目（含未过期条目）
 
+## ASL/Net/HeaderNameLookup.h
+
+#### `HeaderNameLookup`（类型）
+
+```cpp
+class HeaderNameLookup final {
+```
+
+常见 HTTP 头名的大小写不敏感识别。
+
+- 说明：先按长度与首字母分派，再做逐字符比较，避免为每个头名建哈希； 识别结果是枚举，后续 switch 比字符串比较更快。
+#### `HeaderNameLookup::Field`（类型）
+
+```cpp
+enum class Field {
+```
+
+常见头字段标识。
+
+#### `HeaderNameLookup::Unknown`（枚举值）
+
+```cpp
+Unknown = 0
+```
+
+未知字段。
+
+#### `HeaderNameLookup::ContentLength`（枚举值）
+
+```cpp
+ContentLength
+```
+
+Content-Length。
+
+#### `HeaderNameLookup::ContentType`（枚举值）
+
+```cpp
+ContentType
+```
+
+Content-Type。
+
+#### `HeaderNameLookup::Host`（枚举值）
+
+```cpp
+Host
+```
+
+Host。
+
+#### `HeaderNameLookup::Connection`（枚举值）
+
+```cpp
+Connection
+```
+
+Connection。
+
+#### `HeaderNameLookup::TransferEncoding`（枚举值）
+
+```cpp
+TransferEncoding
+```
+
+Transfer-Encoding。
+
+#### `HeaderNameLookup::Accept`（枚举值）
+
+```cpp
+Accept
+```
+
+Accept。
+
+#### `HeaderNameLookup::AcceptEncoding`（枚举值）
+
+```cpp
+AcceptEncoding
+```
+
+Accept-Encoding。
+
+#### `HeaderNameLookup::UserAgent`（枚举值）
+
+```cpp
+UserAgent
+```
+
+User-Agent。
+
+#### `HeaderNameLookup::Cookie`（枚举值）
+
+```cpp
+Cookie
+```
+
+Cookie。
+
+#### `HeaderNameLookup::CacheControl`（枚举值）
+
+```cpp
+CacheControl
+```
+
+Cache-Control。
+
+#### `HeaderNameLookup::Authorization`（枚举值）
+
+```cpp
+Authorization
+```
+
+Authorization。
+
+#### `HeaderNameLookup::Referer`（枚举值）
+
+```cpp
+Referer
+```
+
+Referer。
+
+#### `HeaderNameLookup::ETag`（枚举值）
+
+```cpp
+ETag
+```
+
+ETag。
+
+#### `HeaderNameLookup::Server`（枚举值）
+
+```cpp
+Server
+```
+
+Server。
+
+#### `HeaderNameLookup::Date`（枚举值）
+
+```cpp
+Date
+```
+
+Date。
+
+#### `HeaderNameLookup::HeaderNameLookup`（方法）
+
+```cpp
+HeaderNameLookup()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderNameLookup::Identify`（方法）
+
+```cpp
+static Field Identify(const char* name, SizeType length) noexcept
+```
+
+识别头字段名。
+
+- 参数 `name`：字段名（不含冒号）。
+- 参数 `length`：字节数。
+- 返回：识别到的字段；未知返回 Unknown。
+#### `HeaderNameLookup::Name`（方法）
+
+```cpp
+static const char* Name(Field field) noexcept
+```
+
+取字段的规范名称。
+
+- 参数 `field`：字段标识。
+- 返回：规范名（静态存储）；未知返回空串。
+## ASL/Net/HostHeaderScan.h
+
+#### `HostHeaderScan`（类型）
+
+```cpp
+class HostHeaderScan final {
+```
+
+Host 头 / authority 的主机与端口拆分。
+
+- 说明：同时处理 IPv6 方括号形式（[::1]:8080）与普通主机名， 端口缺省时返回 0，由调用方决定默认值（http 80 / https 443）。
+#### `HostHeaderScan::HostHeaderScan`（方法）
+
+```cpp
+HostHeaderScan()
+```
+
+静态类，禁止实例化。
+
+#### `HostHeaderScan::Split`（方法）
+
+```cpp
+static bool Split(StringView value, StringView& host, UInt16& port) noexcept
+```
+
+拆分主机与端口。
+
+- 参数 `value`：Host 头文本。
+- 参数 `host`：输出主机（IPv6 不含方括号）。
+- 参数 `port`：输出端口；缺省为 0。
+- 返回：格式合法返回 true。
+#### `HostHeaderScan::IsLoopback`（方法）
+
+```cpp
+static bool IsLoopback(StringView host) noexcept
+```
+
+判断主机名是否为回环地址文本。
+
+- 参数 `host`：主机名。
+- 返回：是回环返回 true。
 ## ASL/Net/HostLabelValidate.h
 
 #### `HostLabelValidate`（类型）
@@ -1406,6 +1790,162 @@ static bool HasDirective(StringView header, StringView name)
 - 参数 `header`：Cache-Control 字段值。
 - 参数 `name`：指令名（大小写不敏感）。
 - 返回：存在返回 true。
+## ASL/Net/HttpDateEpoch.h
+
+#### `HttpDateEpoch`（类型）
+
+```cpp
+class HttpDateEpoch final {
+```
+
+HTTP 日期与 Unix 时间戳转换工具。
+
+#### `HttpDateEpoch::HttpDateEpoch`（方法）
+
+```cpp
+HttpDateEpoch()
+```
+
+静态类，禁止实例化。
+
+#### `HttpDateEpoch::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, Int64& epochSeconds) noexcept
+```
+
+解析 IMF-fixdate 为 Unix 秒。
+
+- 参数 `text`：日期文本，如 Sun, 06 Nov 1994 08:49:37 GMT。
+- 参数 `epochSeconds`：输出 Unix 秒。
+- 返回：合法返回 true。
+#### `HttpDateEpoch::Format`（方法）
+
+```cpp
+static SizeType Format(Int64 epochSeconds, String& output)
+```
+
+把 Unix 秒格式化为 IMF-fixdate。
+
+- 参数 `epochSeconds`：Unix 秒。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数；负时间戳返回 0。
+#### `HttpDateEpoch::MonthIndex`（方法）
+
+```cpp
+static UInt32 MonthIndex(StringView name) noexcept
+```
+
+月份英文缩写转序号（1-12）。
+
+- 参数 `name`：三字母月份名。
+- 返回：月份序号；非法返回 0。
+#### `HttpDateEpoch::MonthName`（方法）
+
+```cpp
+static StringView MonthName(UInt32 month) noexcept
+```
+
+月份序号转英文缩写。
+
+- 参数 `month`：月份（1-12）。
+- 返回：缩写；非法返回空视图。
+## ASL/Net/HttpDateParseFast.h
+
+#### `HttpDateTime`（类型）
+
+```cpp
+struct HttpDateTime {
+```
+
+HTTP 日期（RFC 7231 IMF-fixdate）的定长解析。
+
+- 说明：格式固定为 "Sun, 06 Nov 1994 08:49:37 GMT"，因此按位置取字段， 不做分词、不分配；月份走 12 项名称表，数字字段做范围校验。
+#### `HttpDateTime::Year`（字段）
+
+```cpp
+Int32 Year
+```
+
+年（如 1994）。
+
+#### `HttpDateTime::Month`（字段）
+
+```cpp
+Int32 Month
+```
+
+月（1-12）。
+
+#### `HttpDateTime::Day`（字段）
+
+```cpp
+Int32 Day
+```
+
+日（1-31）。
+
+#### `HttpDateTime::Hour`（字段）
+
+```cpp
+Int32 Hour
+```
+
+时（0-23）。
+
+#### `HttpDateTime::Minute`（字段）
+
+```cpp
+Int32 Minute
+```
+
+分（0-59）。
+
+#### `HttpDateTime::Second`（字段）
+
+```cpp
+Int32 Second
+```
+
+秒（0-60，允许闰秒）。
+
+#### `HttpDateParseFast`（类型）
+
+```cpp
+class HttpDateParseFast final {
+```
+
+HTTP 日期解析器。
+
+#### `HttpDateParseFast::HttpDateParseFast`（方法）
+
+```cpp
+HttpDateParseFast()
+```
+
+静态类，禁止实例化。
+
+#### `HttpDateParseFast::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, HttpDateTime& value)
+```
+
+解析 IMF-fixdate。
+
+- 参数 `text`：日期文本（29 字节）。
+- 参数 `value`：输出时间。
+- 返回：格式与取值合法返回 true。
+#### `HttpDateParseFast::LooksLikeDate`（方法）
+
+```cpp
+static bool LooksLikeDate(StringView text) noexcept
+```
+
+判断文本是否像 HTTP 日期。
+
+- 参数 `text`：日期文本。
+- 返回：格式匹配返回 true。
 ## ASL/Net/HttpETag.h
 
 #### `HttpETag`（类型）
@@ -1529,6 +2069,78 @@ static bool FirstClient(StringView header, String& address)
 - 参数 `header`：X-Forwarded-For 值。
 - 参数 `address`：输出地址。
 - 返回：存在有效条目返回 true。
+## ASL/Net/HttpHeaderKernels.h
+
+#### `HttpHeaderKernels`（类型）
+
+```cpp
+class HttpHeaderKernels final {
+```
+
+HTTP 头文本扫描内核工具。
+
+#### `HttpHeaderKernels::HttpHeaderKernels`（方法）
+
+```cpp
+HttpHeaderKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HttpHeaderKernels::TrimOws`（方法）
+
+```cpp
+static StringView TrimOws(StringView text) noexcept
+```
+
+裁剪首尾空格与制表符。
+
+- 参数 `text`：输入文本。
+- 返回：裁剪后的视图。
+#### `HttpHeaderKernels::EqualsIgnoreCase`（方法）
+
+```cpp
+static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
+```
+
+忽略 ASCII 大小写比较文本。
+
+- 参数 `left`：左文本。
+- 参数 `right`：右文本。
+- 返回：相等返回 true。
+#### `HttpHeaderKernels::StartsWithIgnoreCase`（方法）
+
+```cpp
+static bool StartsWithIgnoreCase(StringView text, StringView prefix) noexcept
+```
+
+忽略大小写判断前缀。
+
+- 参数 `text`：文本。
+- 参数 `prefix`：前缀。
+- 返回：匹配返回 true。
+#### `HttpHeaderKernels::FindHeaderValue`（方法）
+
+```cpp
+static bool FindHeaderValue(StringView headers, StringView name, StringView& value) noexcept
+```
+
+在多行头文本中查找指定字段值。
+
+- 参数 `headers`：CRLF/LF 分隔的头文本。
+- 参数 `name`：字段名（大小写不敏感）。
+- 参数 `value`：输出字段值视图。
+- 返回：找到返回 true。
+#### `HttpHeaderKernels::CountHeaderLines`（方法）
+
+```cpp
+static SizeType CountHeaderLines(StringView headers) noexcept
+```
+
+统计头文本中包含冒号的行数。
+
+- 参数 `headers`：头文本。
+- 返回：头字段行数。
 ## ASL/Net/HttpHeaderScan.h
 
 #### `HttpHeaderView`（类型）
@@ -1679,6 +2291,164 @@ static bool Best(StringView acceptLanguage, const StringView* supported, SizeTyp
 - 参数 `supportedCount`：支持语言数量。
 - 参数 `matched`：输出命中的支持语言标签。
 - 返回：找到 q>0 的匹配返回 true。
+## ASL/Net/HttpMethodClassify.h
+
+#### `HttpMethodClassify`（类型）
+
+```cpp
+class HttpMethodClassify final {
+```
+
+HTTP 方法的静态属性分类。
+
+- 说明：方法名长度分布在 3-7 之间，按"长度 + 首字节"分派后逐字符比较， 比查表字符串映射少了哈希与内存访问。
+#### `HttpMethodClassify::Method`（类型）
+
+```cpp
+enum class Method {
+```
+
+标准方法标识。
+
+#### `HttpMethodClassify::Unknown`（枚举值）
+
+```cpp
+Unknown = 0
+```
+
+未知方法。
+
+#### `HttpMethodClassify::Get`（枚举值）
+
+```cpp
+Get
+```
+
+GET。
+
+#### `HttpMethodClassify::Head`（枚举值）
+
+```cpp
+Head
+```
+
+HEAD。
+
+#### `HttpMethodClassify::Post`（枚举值）
+
+```cpp
+Post
+```
+
+POST。
+
+#### `HttpMethodClassify::Put`（枚举值）
+
+```cpp
+Put
+```
+
+PUT。
+
+#### `HttpMethodClassify::Delete`（枚举值）
+
+```cpp
+Delete
+```
+
+DELETE。
+
+#### `HttpMethodClassify::Options`（枚举值）
+
+```cpp
+Options
+```
+
+OPTIONS。
+
+#### `HttpMethodClassify::Patch`（枚举值）
+
+```cpp
+Patch
+```
+
+PATCH。
+
+#### `HttpMethodClassify::Connect`（枚举值）
+
+```cpp
+Connect
+```
+
+CONNECT。
+
+#### `HttpMethodClassify::Trace`（枚举值）
+
+```cpp
+Trace
+```
+
+TRACE。
+
+#### `HttpMethodClassify::HttpMethodClassify`（方法）
+
+```cpp
+HttpMethodClassify()
+```
+
+静态类，禁止实例化。
+
+#### `HttpMethodClassify::Identify`（方法）
+
+```cpp
+static Method Identify(const char* name, SizeType length) noexcept
+```
+
+识别方法名（大小写敏感，按 RFC 7231 规定区分）。
+
+- 参数 `name`：方法名。
+- 参数 `length`：长度。
+- 返回：方法标识。
+#### `HttpMethodClassify::IsSafe`（方法）
+
+```cpp
+static bool IsSafe(Method method) noexcept
+```
+
+是否安全方法（只读，不改变服务器状态）。
+
+- 参数 `method`：方法标识。
+- 返回：安全返回 true。
+#### `HttpMethodClassify::IsIdempotent`（方法）
+
+```cpp
+static bool IsIdempotent(Method method) noexcept
+```
+
+是否幂等方法。
+
+- 参数 `method`：方法标识。
+- 返回：幂等返回 true。
+#### `HttpMethodClassify::HasRequestBody`（方法）
+
+```cpp
+static bool HasRequestBody(Method method) noexcept
+```
+
+是否通常带请求体。
+
+- 参数 `method`：方法标识。
+- 返回：带体返回 true。
+#### `HttpMethodClassify::IsCacheable`（方法）
+
+```cpp
+static bool IsCacheable(Method method) noexcept
+```
+
+是否可缓存响应（默认语义）。
+
+- 参数 `method`：方法标识。
+- 返回：可缓存返回 true。
 ## ASL/Net/HttpMethodTable.h
 
 #### `HttpMethodTable`（类型）
@@ -2099,6 +2869,126 @@ static int HexValue(char c) noexcept
 
 - 参数 `c`：字符。
 - 返回：0–15；非法返回 -1。
+## ASL/Net/HttpRangeHeader.h
+
+#### `HttpRangeHeader`（类型）
+
+```cpp
+class HttpRangeHeader final {
+```
+
+HTTP Range 请求头解析工具。
+
+#### `HttpRangeHeader::HttpRangeHeader`（方法）
+
+```cpp
+HttpRangeHeader()
+```
+
+静态类，禁止实例化。
+
+#### `HttpRangeHeader::Range`（类型）
+
+```cpp
+struct Range {
+```
+
+Range 范围信息。
+
+#### `HttpRangeHeader::Range::Start`（字段）
+
+```cpp
+UInt64 Start
+```
+
+起始字节。
+
+#### `HttpRangeHeader::Range::End`（字段）
+
+```cpp
+UInt64 End
+```
+
+结束字节或后缀长度。
+
+#### `HttpRangeHeader::Range::HasStart`（字段）
+
+```cpp
+bool HasStart = false
+```
+
+是否给出起点。
+
+#### `HttpRangeHeader::Range::HasEnd`（字段）
+
+```cpp
+bool HasEnd = false
+```
+
+是否给出终点。
+
+#### `HttpRangeHeader::Range::Suffix`（字段）
+
+```cpp
+bool Suffix = false
+```
+
+是否为后缀范围。
+
+#### `HttpRangeHeader::Range::Valid`（字段）
+
+```cpp
+bool Valid = false
+```
+
+解析是否成功。
+
+#### `HttpRangeHeader::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, Range& range) noexcept
+```
+
+解析单段 Range 头。
+
+- 参数 `header`：Range 头值。
+- 参数 `range`：输出范围。
+- 返回：合法返回 true。
+#### `HttpRangeHeader::IsSatisfiable`（方法）
+
+```cpp
+static bool IsSatisfiable(const Range& range, UInt64 size) noexcept
+```
+
+判断范围对给定长度是否可满足。
+
+- 参数 `range`：已解析范围。
+- 参数 `size`：资源总字节数。
+- 返回：可满足返回 true。
+#### `HttpRangeHeader::Resolve`（方法）
+
+```cpp
+static bool Resolve(const Range& range, UInt64 size, UInt64& first, UInt64& last) noexcept
+```
+
+把范围解析为闭区间起止字节。
+
+- 参数 `range`：已解析范围。
+- 参数 `size`：资源总字节数。
+- 参数 `first`：输出起始字节。
+- 参数 `last`：输出结束字节（含）。
+- 返回：可满足返回 true。
+#### `HttpRangeHeader::Format`（方法）
+
+```cpp
+static SizeType Format(const Range& range, String& output)
+```
+
+格式化范围为 Range 头文本。
+
+- 参数 `range`：范围信息。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Net/HttpRequestLine.h
 
 #### `HttpRequestLine`（类型）
@@ -2652,6 +3542,77 @@ static bool Match(StringView address, StringView cidr)
 - 参数 `address`：IPv4 地址，如 192.168.1.10。
 - 参数 `cidr`：CIDR 表示，如 192.168.1.0/24。
 - 返回：格式合法且地址命中网段返回 true。
+## ASL/Net/Ipv4Kernels.h
+
+#### `Ipv4Kernels`（类型）
+
+```cpp
+class Ipv4Kernels final {
+```
+
+IPv4 地址解析与分类内核工具。
+
+#### `Ipv4Kernels::Ipv4Kernels`（方法）
+
+```cpp
+Ipv4Kernels()
+```
+
+静态类，禁止实例化。
+
+#### `Ipv4Kernels::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt32& value) noexcept
+```
+
+解析点分十进制 IPv4 地址。
+
+- 参数 `text`：地址文本。
+- 参数 `value`：输出主机序 32 位地址。
+- 返回：合法返回 true。
+#### `Ipv4Kernels::Format`（方法）
+
+```cpp
+static SizeType Format(UInt32 value, String& output)
+```
+
+把 IPv4 地址格式化为点分十进制。
+
+- 参数 `value`：主机序地址。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `Ipv4Kernels::IsPrivate`（方法）
+
+```cpp
+static bool IsPrivate(UInt32 value) noexcept
+```
+
+判断是否为私有地址（10/8、172.16/12、192.168/16）。
+
+- 参数 `value`：主机序地址。
+- 返回：私有地址返回 true。
+#### `Ipv4Kernels::IsLoopback`（方法）
+
+```cpp
+static bool IsLoopback(UInt32 value) noexcept
+```
+
+判断是否为环回地址（127/8）。
+
+- 参数 `value`：主机序地址。
+- 返回：环回地址返回 true。
+#### `Ipv4Kernels::Mask`（方法）
+
+```cpp
+static UInt32 Mask(UInt32 value, UInt8 prefix) noexcept
+```
+
+按前缀长度屏蔽地址主机位。
+
+- 参数 `value`：主机序地址。
+- 参数 `prefix`：前缀长度（0-32）。
+- 返回：网络地址。
 ## ASL/Net/Ipv6BracketStrip.h
 
 #### `Ipv6BracketStrip`（类型）
@@ -3039,6 +4000,77 @@ bool IsUnicast() const noexcept
 
 - 返回：首字节 bit0 为 0 返回 true。
 - 说明：直接以 I/G 位为准：bit0 为 0 即为单播；广播地址的 bit0 为 1， 已被 IsMulticast 排除，无需再单独判全 FF。
+## ASL/Net/MacKernels.h
+
+#### `MacKernels`（类型）
+
+```cpp
+class MacKernels final {
+```
+
+MAC 地址解析与分类内核工具。
+
+#### `MacKernels::MacKernels`（方法）
+
+```cpp
+MacKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MacKernels::ParseMac`（方法）
+
+```cpp
+static bool ParseMac(StringView text, UInt8 address[6]) noexcept
+```
+
+解析冒号或连字符分隔的 MAC 地址。
+
+- 参数 `text`：MAC 文本。
+- 参数 `address`：输出 6 字节地址。
+- 返回：合法返回 true。
+#### `MacKernels::FormatMac`（方法）
+
+```cpp
+static SizeType FormatMac(const UInt8 address[6], String& output, bool upper = false)
+```
+
+格式化 MAC 地址为冒号分隔文本。
+
+- 参数 `address`：6 字节地址。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `upper`：是否大写。
+- 返回：输出字节数（固定 17）。
+#### `MacKernels::IsMulticast`（方法）
+
+```cpp
+static bool IsMulticast(const UInt8 address[6]) noexcept
+```
+
+判断是否为组播 MAC（首字节最低位为 1）。
+
+- 参数 `address`：6 字节地址。
+- 返回：组播返回 true。
+#### `MacKernels::IsLocallyAdministered`（方法）
+
+```cpp
+static bool IsLocallyAdministered(const UInt8 address[6]) noexcept
+```
+
+判断是否为本地管理 MAC（首字节次低位为 1）。
+
+- 参数 `address`：6 字节地址。
+- 返回：本地管理返回 true。
+#### `MacKernels::ToUInt64`（方法）
+
+```cpp
+static UInt64 ToUInt64(const UInt8 address[6]) noexcept
+```
+
+把 6 字节 MAC 地址按大端组装为 48 位整数。
+
+- 参数 `address`：6 字节地址。
+- 返回：48 位整数值。
 ## ASL/Net/MemcachedText.h
 
 #### `MemcachedStatus`（类型）
@@ -6032,6 +7064,59 @@ static bool DecodeFields(const UInt8* data, SizeType size, std::vector<QpackFiel
 
 解码一组字段行（要求全部字节消耗完）。
 
+## ASL/Net/QueryKeyScan.h
+
+#### `QueryKeyScan`（类型）
+
+```cpp
+class QueryKeyScan final {
+```
+
+查询串中键值的零拷贝定位。
+
+- 说明：按 '&' 切分后逐段比较键，命中后再找 '='； 返回值只是原文偏移，调用方需要时再做百分号解码，避免无谓分配。
+#### `QueryKeyScan::QueryKeyScan`（方法）
+
+```cpp
+QueryKeyScan()
+```
+
+静态类，禁止实例化。
+
+#### `QueryKeyScan::Count`（方法）
+
+```cpp
+static SizeType Count(StringView query) noexcept
+```
+
+统计键值对个数。
+
+- 参数 `query`：查询串（不含 '?'）。
+- 返回：非空段个数。
+#### `QueryKeyScan::Find`（方法）
+
+```cpp
+static bool Find(StringView query, StringView key, SizeType& valueOffset, SizeType& valueLength) noexcept
+```
+
+查找键对应的值位置。
+
+- 参数 `query`：查询串。
+- 参数 `key`：键名。
+- 参数 `valueOffset`：输出值在原文中的偏移。
+- 参数 `valueLength`：输出值长度。
+- 返回：命中返回 true（无等号时值长度为 0）。
+#### `QueryKeyScan::Contains`（方法）
+
+```cpp
+static bool Contains(StringView query, StringView key) noexcept
+```
+
+判断键是否存在（值可空）。
+
+- 参数 `query`：查询串。
+- 参数 `key`：键名。
+- 返回：存在返回 true。
 ## ASL/Net/QueryStringBuilder.h
 
 #### `QueryStringBuilder`（类型）
@@ -8517,6 +9602,86 @@ static bool ContainsNewline(StringView value)
 
 - 参数 `value`：文本。
 - 返回：含换行返回 true。
+## ASL/Net/StatusLineSplit.h
+
+#### `HttpStatusLine`（类型）
+
+```cpp
+struct HttpStatusLine {
+```
+
+HTTP 状态行（"HTTP/1.1 200 OK"）拆分。
+
+- 说明：固定三段结构，版本与状态码都做位置校验，原因短语允许为空； 输出全部是视图，不产生字符串分配。
+#### `HttpStatusLine::MajorVersion`（字段）
+
+```cpp
+Int32 MajorVersion
+```
+
+主版本号。
+
+#### `HttpStatusLine::MinorVersion`（字段）
+
+```cpp
+Int32 MinorVersion
+```
+
+次版本号。
+
+#### `HttpStatusLine::StatusCode`（字段）
+
+```cpp
+Int32 StatusCode
+```
+
+状态码。
+
+#### `HttpStatusLine::Reason`（字段）
+
+```cpp
+StringView Reason
+```
+
+原因短语视图。
+
+#### `StatusLineSplit`（类型）
+
+```cpp
+class StatusLineSplit final {
+```
+
+状态行解析器。
+
+#### `StatusLineSplit::StatusLineSplit`（方法）
+
+```cpp
+StatusLineSplit()
+```
+
+静态类，禁止实例化。
+
+#### `StatusLineSplit::Parse`（方法）
+
+```cpp
+static bool Parse(StringView line, HttpStatusLine& value) noexcept
+```
+
+解析状态行。
+
+- 参数 `line`：整行文本（不含 CRLF）。
+- 参数 `value`：输出拆分结果。
+- 返回：格式合法返回 true。
+#### `StatusLineSplit::StatusClass`（方法）
+
+```cpp
+static Int32 StatusClass(Int32 statusCode) noexcept
+```
+
+状态码分类（1xx-5xx，其它返回 0）。
+
+- 参数 `statusCode`：状态码。
+- 返回：分类号。
 ## ASL/Net/Stun.h
 
 #### `StunClass`（类型）
@@ -10097,6 +11262,75 @@ static bool Extract(StringView url, String& host)
 - 参数 `url`：绝对 URL 文本。
 - 参数 `host`：输出主机（IPv6 不含方括号）。
 - 返回：含合法 scheme 与主机返回 true。
+## ASL/Net/UrlPathNormalize.h
+
+#### `UrlPathNormalize`（类型）
+
+```cpp
+class UrlPathNormalize final {
+```
+
+URL 路径点段规范化工具。
+
+#### `UrlPathNormalize::UrlPathNormalize`（方法）
+
+```cpp
+UrlPathNormalize()
+```
+
+静态类，禁止实例化。
+
+#### `UrlPathNormalize::Normalize`（方法）
+
+```cpp
+static SizeType Normalize(StringView path, String& output)
+```
+
+按 RFC 3986 移除点段并折叠重复斜杠。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `UrlPathNormalize::IsAbsolute`（方法）
+
+```cpp
+static bool IsAbsolute(StringView path) noexcept
+```
+
+判断路径是否以斜杠开头。
+
+- 参数 `path`：输入路径。
+- 返回：绝对路径返回 true。
+#### `UrlPathNormalize::SegmentCount`（方法）
+
+```cpp
+static SizeType SegmentCount(StringView path) noexcept
+```
+
+统计非空段数量。
+
+- 参数 `path`：输入路径。
+- 返回：段数量。
+#### `UrlPathNormalize::HasDotSegments`（方法）
+
+```cpp
+static bool HasDotSegments(StringView path) noexcept
+```
+
+判断路径是否含 '.' 或 '..' 段。
+
+- 参数 `path`：输入路径。
+- 返回：含点段返回 true。
+#### `UrlPathNormalize::FileName`（方法）
+
+```cpp
+static StringView FileName(StringView path) noexcept
+```
+
+提取路径最后一个非空段。
+
+- 参数 `path`：输入路径。
+- 返回：末段视图。
 ## ASL/Net/UrlPercentDecode.h
 
 #### `UrlPercentDecode`（类型）
@@ -10184,6 +11418,199 @@ static bool Contains(StringView query, StringView key)
 - 参数 `query`：查询串，可带或不带 '?' 前缀。
 - 参数 `key`：待检测的键名。
 - 返回：键存在返回 true。
+## ASL/Net/UrlScanKernels.h
+
+#### `UrlScanKernels`（类型）
+
+```cpp
+class UrlScanKernels final {
+```
+
+URL 百分号编码与结构扫描内核工具。
+
+#### `UrlScanKernels::UrlScanKernels`（方法）
+
+```cpp
+UrlScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `UrlScanKernels::PercentEncode`（方法）
+
+```cpp
+static SizeType PercentEncode(StringView input, String& output, bool encodeSlash = false)
+```
+
+对 URL 文本做百分号编码。
+
+- 参数 `input`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 参数 `encodeSlash`：是否编码 '/'。
+- 返回：输出字节数。
+#### `UrlScanKernels::PercentDecode`（方法）
+
+```cpp
+static bool PercentDecode(StringView input, String& output)
+```
+
+百分号解码（'+' 保持字面量）。
+
+- 参数 `input`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：编码合法返回 true。
+#### `UrlScanKernels::HasScheme`（方法）
+
+```cpp
+static bool HasScheme(StringView url) noexcept
+```
+
+判断 URL 是否带合法协议前缀。
+
+- 参数 `url`：URL 文本。
+- 返回：存在协议返回 true。
+#### `UrlScanKernels::ExtractPath`（方法）
+
+```cpp
+static StringView ExtractPath(StringView url) noexcept
+```
+
+提取 URL 的路径部分。
+
+- 参数 `url`：URL 文本。
+- 返回：路径视图；不存在返回空视图。
+#### `UrlScanKernels::ExtractQuery`（方法）
+
+```cpp
+static StringView ExtractQuery(StringView url) noexcept
+```
+
+提取 URL 的查询串（不含 '?'）。
+
+- 参数 `url`：URL 文本。
+- 返回：查询串视图。
+## ASL/Net/UrlSchemeScan.h
+
+#### `UrlSchemeScan`（类型）
+
+```cpp
+class UrlSchemeScan final {
+```
+
+URL 组成部件的零拷贝定位。
+
+- 说明：只扫描一遍：先找 "://"，再找路径/查询/片段的起点， 输出全部是 (偏移, 长度)，调用方按需切片，不做字符串分配。
+#### `UrlSchemeScan::Parts`（类型）
+
+```cpp
+struct Parts {
+```
+
+各部分在原文中的位置。
+
+#### `UrlSchemeScan::Parts::SchemeOffset`（字段）
+
+```cpp
+SizeType SchemeOffset
+```
+
+方案（如 https）偏移。
+
+#### `UrlSchemeScan::Parts::SchemeLength`（字段）
+
+```cpp
+SizeType SchemeLength
+```
+
+方案长度。
+
+#### `UrlSchemeScan::Parts::AuthorityOffset`（字段）
+
+```cpp
+SizeType AuthorityOffset
+```
+
+主机（含端口）偏移。
+
+#### `UrlSchemeScan::Parts::AuthorityLength`（字段）
+
+```cpp
+SizeType AuthorityLength
+```
+
+主机（含端口）长度。
+
+#### `UrlSchemeScan::Parts::PathOffset`（字段）
+
+```cpp
+SizeType PathOffset
+```
+
+路径偏移（不含查询）。
+
+#### `UrlSchemeScan::Parts::PathLength`（字段）
+
+```cpp
+SizeType PathLength
+```
+
+路径长度。
+
+#### `UrlSchemeScan::Parts::QueryOffset`（字段）
+
+```cpp
+SizeType QueryOffset
+```
+
+查询串偏移（不含 '?'）。
+
+#### `UrlSchemeScan::Parts::QueryLength`（字段）
+
+```cpp
+SizeType QueryLength
+```
+
+查询串长度。
+
+#### `UrlSchemeScan::Parts::HasAuthority`（字段）
+
+```cpp
+bool HasAuthority = false
+```
+
+是否带 "://" 分隔。
+
+#### `UrlSchemeScan::UrlSchemeScan`（方法）
+
+```cpp
+UrlSchemeScan()
+```
+
+静态类，禁止实例化。
+
+#### `UrlSchemeScan::Scan`（方法）
+
+```cpp
+static Parts Scan(const char* url, SizeType length) noexcept
+```
+
+解析 URL 部件位置。
+
+- 参数 `url`：URL 文本。
+- 参数 `length`：长度。
+- 返回：部件位置；缺少方案分隔时 HasAuthority 为 false。
+#### `UrlSchemeScan::SchemeIs`（方法）
+
+```cpp
+static bool SchemeIs(const char* url, SizeType length, const char* scheme) noexcept
+```
+
+判断方案是否为给定值（大小写不敏感）。
+
+- 参数 `url`：URL 文本。
+- 参数 `length`：长度。
+- 参数 `scheme`：待比较的方案。
+- 返回：相同返回 true。
 ## ASL/Net/Web.h
 
 #### `WebUtility`（类型）

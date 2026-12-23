@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitRotateBlocks::Rotl64（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BitRotateBlocks::Rotl64</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/BitRotateBlocks.h</code> · 第 42 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static UInt64 Rotl64(UInt64 value, int bits) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>64 位循环左移。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Rotl64(...)</code> 直接调用，无需实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>UInt64</code></td><td>待移位的值。</td></tr><tr><td><code>bits</code></td><td><code>int</code></td><td>左移位数，按 64 取模。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：循环左移后的值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/BitRotateBlocks.h&quot;
+
+ASL::Algorithms::BitRotateBlocks::Rotl64(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>循环左移后的值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/BitRotateBlocks_BitRotateBlocks~d6f3b9f321.html">BitRotateBlocks::BitRotateBlocks</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BitRotateBlocks_Rotl32~c54ada8609.html">BitRotateBlocks::Rotl32</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BitRotateBlocks_Rotr32~ade481b0b9.html">BitRotateBlocks::Rotr32</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BitRotateBlocks_Rotl64~ccd934a389.html">BitRotateBlocks::Rotl64</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/BitRotateBlocks_RotateArray~b053a9ca80.html">BitRotateBlocks::RotateArray</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

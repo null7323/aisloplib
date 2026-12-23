@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindowHannFast::CoherentGain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WindowHannFast::CoherentGain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/WindowHannFast.h</code> · 第 46 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static Float32 CoherentGain() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>相干增益（直流增益）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CoherentGain(...)</code> 直接调用，无需实例。 返回类型：<code>Float32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float32</code></li>
+<li><strong>返回说明</strong>：系数和除以长度得到的常数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/WindowHannFast.h&quot;
+
+ASL::Algorithms::WindowHannFast::CoherentGain();</code></pre>
+<h2>预期结果</h2>
+<p>系数和除以长度得到的常数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/WindowHannFast_WindowHannFast~e92b4982e7.html">WindowHannFast::WindowHannFast</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/WindowHannFast_Value~a00f3ba1bc.html">WindowHannFast::Value</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/WindowHannFast_Fill~20d0bd4dde.html">WindowHannFast::Fill</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/WindowHannFast_CoherentGain~4bfdad475b.html">WindowHannFast::CoherentGain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>
