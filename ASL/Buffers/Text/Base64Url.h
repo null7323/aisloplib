@@ -137,9 +137,11 @@ namespace ASL::Buffers::Text
         [[nodiscard]] static bool TryDecode(const String& text, Collections::List<Byte>& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             UInt32 buffer = 0;
             Int32 bits = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 Int32 value = DecodeCharacter(text[i]);
                 if (value == -2)

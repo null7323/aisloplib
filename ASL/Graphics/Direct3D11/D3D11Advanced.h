@@ -683,6 +683,7 @@ namespace ASL::Graphics::Direct3D11
         {
             out.Reset();
             error.Clear();
+            error.Reserve(size);
             if (bytecode == nullptr || size == 0)
             {
                 error = "D3D11ShaderReflection::Reflect requires non-empty bytecode";
@@ -830,7 +831,8 @@ namespace ASL::Graphics::Direct3D11
             text += Detail::UnsignedText(boundResources.Count());
             text += " bound resource(s)\n";
 
-            for (SizeType index = 0; index < inputParameters.Count(); ++index)
+            const SizeType inputParametersCount = inputParameters.Count();
+            for (SizeType index = 0; index < inputParametersCount; ++index)
             {
                 text += "  input ";
                 text += Detail::UnsignedText(static_cast<UInt64>(index));
@@ -840,7 +842,8 @@ namespace ASL::Graphics::Direct3D11
                 text += Detail::UnsignedText(inputParameters[index].BindPoint);
                 text += ")\n";
             }
-            for (SizeType index = 0; index < constantBuffers.Count(); ++index)
+            const SizeType constantBuffersCount = constantBuffers.Count();
+            for (SizeType index = 0; index < constantBuffersCount; ++index)
             {
                 text += "  cbuffer ";
                 text += Detail::UnsignedText(static_cast<UInt64>(index));
@@ -852,7 +855,8 @@ namespace ASL::Graphics::Direct3D11
                 text += Detail::UnsignedText(constantBuffers[index].Size);
                 text += " bytes)\n";
             }
-            for (SizeType index = 0; index < boundResources.Count(); ++index)
+            const SizeType boundResourcesCount = boundResources.Count();
+            for (SizeType index = 0; index < boundResourcesCount; ++index)
             {
                 text += "  resource ";
                 text += Detail::UnsignedText(static_cast<UInt64>(index));
@@ -1454,7 +1458,8 @@ namespace ASL::Graphics::Direct3D11
         {
             if (context == nullptr || renderTargets.Count() == 0) { return; }
             ID3D11RenderTargetView* views[Detail::RenderTargetCapacity] = {};
-            for (SizeType index = 0; index < renderTargets.Count(); ++index)
+            const SizeType renderTargetsCount = renderTargets.Count();
+            for (SizeType index = 0; index < renderTargetsCount; ++index)
             {
                 views[index] = renderTargets[index].Get();
             }

@@ -251,7 +251,8 @@ namespace ASL::IO::Enumeration
                 return String("*");
             }
             StringBuilder builder;
-            for (SizeType i = 0; i < expression.Length(); ++i)
+            const SizeType expressionLength = expression.Length();
+            for (SizeType i = 0; i < expressionLength; ++i)
             {
                 builder.Append(expression[i]);
             }
@@ -362,7 +363,8 @@ namespace ASL::IO::Enumeration
         [[nodiscard]] String Extension() const
         {
             SizeType dot = InvalidIndex;
-            for (SizeType i = 0; i < FileName.Length(); ++i)
+            const SizeType FileNameLength = FileName.Length();
+            for (SizeType i = 0; i < FileNameLength; ++i)
             {
                 if (FileName[i] == '.')
                 {

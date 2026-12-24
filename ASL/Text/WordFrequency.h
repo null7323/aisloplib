@@ -38,6 +38,7 @@ namespace ASL::Text
         static SizeType Count(StringView text, Collections::List<WordFrequencyEntry>& result)
         {
             result.Clear();
+            result.Reserve(text.Length());
             std::vector<WordFrequencyEntry> entries;
             Collect(text, entries);
             std::sort(entries.begin(), entries.end(), EntryLess);
@@ -57,6 +58,7 @@ namespace ASL::Text
                              Collections::List<WordFrequencyEntry>& result)
         {
             result.Clear();
+            result.Reserve(text.Length());
             if (k == 0) { return 0; }
             std::vector<WordFrequencyEntry> entries;
             Collect(text, entries);
@@ -92,7 +94,8 @@ namespace ASL::Text
             std::vector<SizeType> slots;
             String word;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text[index];
                 if (!IsWordChar(ch))
@@ -148,7 +151,8 @@ namespace ASL::Text
         {
             slots.assign(capacity, 0);
             const SizeType mask = capacity - 1;
-            for (SizeType i = 0; i < entries.size(); ++i)
+            const SizeType entriesSize = entries.size();
+            for (SizeType i = 0; i < entriesSize; ++i)
             {
                 SizeType slot = static_cast<SizeType>(HashWord(entries[i].Word)) & mask;
                 while (slots[slot] != 0) { slot = (slot + 1) & mask; }
@@ -162,7 +166,8 @@ namespace ASL::Text
         [[nodiscard]] static UInt64 HashWord(const String& word) noexcept
         {
             UInt64 hash = 1469598103934665603ull;
-            for (SizeType i = 0; i < word.Length(); ++i)
+            const SizeType wordLength = word.Length();
+            for (SizeType i = 0; i < wordLength; ++i)
             {
                 hash ^= static_cast<UInt8>(word[i]);
                 hash *= 1099511628211ull;

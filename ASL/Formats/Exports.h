@@ -48,7 +48,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             ExportsDocument document;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
@@ -126,7 +127,8 @@ namespace ASL::Formats
         {
             Collections::List<String> tokens;
             SizeType i = 0;
-            while (i < line.Length())
+            const SizeType lineLength = line.Length();
+            while (i < lineLength)
             {
                 while (i < line.Length() && (line[i] == ' ' || line[i] == '\t')) { ++i; }
                 if (i >= line.Length()) { break; }

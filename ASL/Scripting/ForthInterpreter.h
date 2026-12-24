@@ -373,7 +373,8 @@ namespace ASL::Scripting
         {
             SizeType position = 0;
             bool inParen = false;
-            while (position < source.Length())
+            const SizeType sourceLength = source.Length();
+            while (position < sourceLength)
             {
                 const char c = source.Data()[position];
                 if (inParen)

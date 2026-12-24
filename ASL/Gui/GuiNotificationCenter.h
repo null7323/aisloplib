@@ -172,7 +172,8 @@ namespace ASL::Gui
         /// <returns>下标；未找到返回 -1。</returns>
         [[nodiscard]] Int32 IndexOfId(StringView id) const
         {
-            for (SizeType index = 0; index < Items.Count(); ++index)
+            const SizeType ItemsCount = Items.Count();
+            for (SizeType index = 0; index < ItemsCount; ++index)
             {
                 if (StringView(Items[index].Id) == id) { return static_cast<Int32>(index); }
             }

@@ -252,7 +252,8 @@ namespace ASL::Scripting
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i];
                 char b = right[i];

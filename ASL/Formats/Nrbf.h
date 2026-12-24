@@ -266,7 +266,8 @@ namespace ASL::Formats::Nrbf
         /// <remarks>线性扫描，复杂度 O(成员数)；成员通常只有几个到几十个，无需额外建索引。</remarks>
         [[nodiscard]] const NrbfValue* FindMember(const String& name) const
         {
-            for (SizeType i = 0; i < members.Count(); ++i)
+            const SizeType membersCount = members.Count();
+            for (SizeType i = 0; i < membersCount; ++i)
             {
                 if (members[i].First.CompareTo(name) == 0)
                 {

@@ -168,7 +168,8 @@ namespace ASL::Formats
 
         static void SkipSpaceAndComments(StringView text, SizeType& index)
         {
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 SkipSpace(text, index);
                 if (index < text.Length() && text[index] == '%')
@@ -183,7 +184,8 @@ namespace ASL::Formats
         [[nodiscard]] static StringView ReadWord(StringView text, SizeType& index)
         {
             const SizeType start = index;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text[index];
                 if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') ||
@@ -205,7 +207,8 @@ namespace ASL::Formats
             int depth = 1;
             int braceDepth = 0;
             bool quoted = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text[index++];
                 if (open == '(')
@@ -231,7 +234,8 @@ namespace ASL::Formats
             const SizeType start = index;
             int depth = 0;
             bool quoted = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text[index];
                 if (ch == '"') { quoted = !quoted; }
@@ -321,7 +325,8 @@ namespace ASL::Formats
         {
             String output;
             output.Reserve(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }

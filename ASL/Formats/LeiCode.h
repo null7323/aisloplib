@@ -79,7 +79,8 @@ namespace ASL::Formats
         static int Remainder(StringView text) noexcept
         {
             int remainder = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch >= '0' && ch <= '9')

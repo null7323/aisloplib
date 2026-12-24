@@ -152,7 +152,8 @@ namespace ASL::Configuration
         {
             if (value.IsEmpty()) { return; }
             output.Reserve(output.Length() + value.Length());
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 output.PushBack(value[i]);
             }
@@ -219,7 +220,8 @@ namespace ASL::Configuration
                 pos = 3;
             }
             SizeType lineNumber = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 SizeType end = pos;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r')

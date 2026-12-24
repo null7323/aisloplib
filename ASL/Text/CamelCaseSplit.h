@@ -27,7 +27,8 @@ namespace ASL::Text
         static SizeType Split(StringView text, String* words, SizeType capacity)
         {
             SizeType count = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 while (i < text.Length() && !((text[i] >= 'a' && text[i] <= 'z') ||
                                               (text[i] >= 'A' && text[i] <= 'Z') ||
@@ -63,6 +64,7 @@ namespace ASL::Text
         static SizeType JoinLower(StringView text, char separator, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             String words[32];
             const SizeType count = Split(text, words, 32);
             for (SizeType i = 0; i < count; ++i)

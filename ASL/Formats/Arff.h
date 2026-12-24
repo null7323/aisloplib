@@ -432,7 +432,8 @@ namespace ASL::Formats
             SizeType depth = 0;
             bool quoted = false;
             char quote = '\0';
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (quoted)
@@ -464,7 +465,8 @@ namespace ASL::Formats
             SizeType depth = 0;
             bool quoted = false;
             char quote = '\0';
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (quoted)
@@ -539,7 +541,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Quote(StringView text)
         {
             bool needsQuote = text.IsEmpty();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == ',' || ch == ' ' || ch == '\t' || ch == '{' || ch == '}' ||
@@ -566,7 +569,8 @@ namespace ASL::Formats
         {
             String output;
             output.Reserve(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }

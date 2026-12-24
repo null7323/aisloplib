@@ -40,7 +40,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType CountClass(StringView text, UInt32 mask) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 const bool digit = IsDigit(ch);

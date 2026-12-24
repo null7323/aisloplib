@@ -62,7 +62,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static SizeType Count(StringView args) noexcept
         {
             int depth = 0; char quote = '\0'; SizeType count = 1;
-            for (SizeType i = 0; i < args.Length(); ++i)
+            const SizeType argsLength = args.Length();
+            for (SizeType i = 0; i < argsLength; ++i)
             {
                 const char ch = args[i];
                 if (quote != '\0')

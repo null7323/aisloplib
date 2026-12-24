@@ -110,7 +110,8 @@ namespace ASL::Gui
         /// <returns>下标；全部收起返回 -1。</returns>
         [[nodiscard]] Int32 ExpandedIndex() const noexcept
         {
-            for (SizeType index = 0; index < Sections.Count(); ++index)
+            const SizeType SectionsCount = Sections.Count();
+            for (SizeType index = 0; index < SectionsCount; ++index)
             {
                 if (Sections[index].IsExpanded) { return static_cast<Int32>(index); }
             }

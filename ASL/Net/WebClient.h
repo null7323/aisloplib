@@ -108,7 +108,8 @@ namespace ASL::Net
         {
             Collections::List<Byte> bytes;
             bytes.Resize(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 bytes[i] = static_cast<Byte>(text[i]);
             }

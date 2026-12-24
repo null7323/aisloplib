@@ -254,7 +254,8 @@ namespace ASL::Collections::Concurrent
         void CopyTo(List<T>& destination) const
         {
             std::lock_guard<std::mutex> lock(mutex);
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 destination.PushBack(items[i]);
             }

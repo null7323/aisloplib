@@ -840,7 +840,8 @@ namespace ASL::Gui
         [[nodiscard]] UInt64 TotalUpdateCount() const noexcept
         {
             UInt64 total = 0;
-            for (SizeType index = 0; index < bindings.Count(); ++index)
+            const SizeType bindingsCount = bindings.Count();
+            for (SizeType index = 0; index < bindingsCount; ++index)
             {
                 if (bindings[index] != nullptr)
                 {
@@ -1167,7 +1168,8 @@ namespace ASL::Gui
         [[nodiscard]] UiElement* SelectAndCreate(const String& key, const TItem& item) const
         {
             const String& resolvedKey = key.IsEmpty() ? defaultKey : key;
-            for (SizeType index = 0; index < templates.Count(); ++index)
+            const SizeType templatesCount = templates.Count();
+            for (SizeType index = 0; index < templatesCount; ++index)
             {
                 if (templates[index].Key != resolvedKey)
                 {
@@ -1678,7 +1680,8 @@ namespace ASL::Gui
         /// <param name="text">原文。</param>
         static void AppendXmlEscaped(String& output, const String& text)
         {
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 switch (text[index])
                 {

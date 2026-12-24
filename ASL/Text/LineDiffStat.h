@@ -44,7 +44,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsIdentical(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 if (left[i] != right[i]) { return false; }
             }

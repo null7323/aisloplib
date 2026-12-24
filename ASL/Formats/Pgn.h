@@ -78,7 +78,8 @@ namespace ASL::Formats
                 ++i;
                 String value;
                 bool closed = false;
-                while (i < text.Length())
+                const SizeType textLength = text.Length();
+                while (i < textLength)
                 {
                     const char ch = text[i++];
                     if (ch == '"') { closed = true; break; }
@@ -101,7 +102,8 @@ namespace ASL::Formats
                 game.Tags.PushBack(std::move(tag));
                 SkipSpace(text, i);
             }
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 SkipSpace(text, i);
                 if (i >= text.Length()) { break; }

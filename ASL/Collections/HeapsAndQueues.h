@@ -272,7 +272,8 @@ namespace ASL::Collections
         bool Top(T& output) const
         {
             // 每次从 0 扫描：后续可能 Push 比 current_ 更小的键，游标不能只增不减
-            for (SizeType k = 0; k < buckets_.size(); ++k)
+            const SizeType buckets_Size = buckets_.size();
+            for (SizeType k = 0; k < buckets_Size; ++k)
             {
                 if (!buckets_[k].empty())
                 {

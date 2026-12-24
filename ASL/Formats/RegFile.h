@@ -73,7 +73,8 @@ namespace ASL::Formats
             RegDocument document;
             bool sawHeader = false;
             RegKey* current = nullptr;
-            while (start < input.Length())
+            const SizeType inputLength = input.Length();
+            while (start < inputLength)
             {
                 SizeType end = start;
                 while (end < input.Length() && input[end] != '\n') { ++end; }
@@ -234,7 +235,8 @@ namespace ASL::Formats
             {
                 return false;
             }
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 const char ch = path[i];
                 if (ch == '[' || ch == ']' || ch == '\r' || ch == '\n')
@@ -284,7 +286,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 16) { return false; }
             UInt64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const int digit = HexDigit(text[i]);
                 if (digit < 0) { return false; }
@@ -349,7 +352,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool ReadContinuations(StringView input, SizeType& offset,
                                                     String& combined)
         {
-            while (offset < input.Length())
+            const SizeType inputLength = input.Length();
+            while (offset < inputLength)
             {
                 SizeType end = offset;
                 while (end < input.Length() && input[end] != '\n') { ++end; }
@@ -391,7 +395,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool UnescapeString(StringView text, String& output)
         {
             String result;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\\')
                 {
@@ -410,7 +415,8 @@ namespace ASL::Formats
         [[nodiscard]] static String EscapeString(StringView text)
         {
             String result;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\\' || text[i] == '"') { result.PushBack('\\'); }
                 result.PushBack(text[i]);

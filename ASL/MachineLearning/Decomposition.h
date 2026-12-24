@@ -46,7 +46,8 @@ namespace ASL::MachineLearning
             std::vector<Float64> result(matrix.size(), 0.0);
             for (SizeType i = 0; i < matrix.size(); ++i)
             {
-                for (SizeType j = 0; j < vector.size(); ++j)
+                const SizeType vectorSize = vector.size();
+                for (SizeType j = 0; j < vectorSize; ++j)
                 {
                     result[i] += matrix[i][j] * vector[j];
                 }
@@ -157,10 +158,12 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("PcaModel is not fitted");
             }
             MlDataView::Row scores;
-            for (SizeType k = 0; k < components_.Count(); ++k)
+            const SizeType components_Count = components_.Count();
+            for (SizeType k = 0; k < components_Count; ++k)
             {
                 Float64 score = 0.0;
-                for (SizeType c = 0; c < row.Count(); ++c)
+                const SizeType rowCount = row.Count();
+                for (SizeType c = 0; c < rowCount; ++c)
                 {
                     score += components_[k][c] * (row[c] - mean_[c]);
                 }
@@ -179,7 +182,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("PcaModel is not fitted");
             }
             MlDataView::Row result;
-            for (SizeType c = 0; c < mean_.Count(); ++c)
+            const SizeType mean_Count = mean_.Count();
+            for (SizeType c = 0; c < mean_Count; ++c)
             {
                 Float64 value = mean_[c];
                 for (SizeType k = 0; k < scores.Count() && k < components_.Count(); ++k)

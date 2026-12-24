@@ -23,7 +23,8 @@ namespace ASL::IO
         [[nodiscard]] static UInt64 Hash(StringView name, bool ignoreCase = true) noexcept
         {
             UInt64 hash = 14695981039346656037ull;
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 char ch = name.Data()[i];
                 if (ignoreCase && ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }
@@ -41,7 +42,8 @@ namespace ASL::IO
                                          bool ignoreCase = true) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left.Data()[i];
                 char b = right.Data()[i];

@@ -943,7 +943,8 @@ namespace ASL::Reflection::Metadata
         /// <returns>下标或 -1。</returns>
         [[nodiscard]] Int32 FindStream(const char* name) const noexcept
         {
-            for (SizeType index = 0; index < streams.Count(); ++index)
+            const SizeType streamsCount = streams.Count();
+            for (SizeType index = 0; index < streamsCount; ++index)
             {
                 if (streams[index].Name.Equals(StringView(name)))
                 {

@@ -58,7 +58,8 @@ namespace ASL::Text
         /// <returns>全是 &lt; 0x80 返回 true（空文本返回 true）。</returns>
         [[nodiscard]] static bool IsAscii(StringView text) noexcept
         {
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (static_cast<unsigned char>(text[index]) >= 0x80) { return false; }
             }
@@ -77,7 +78,8 @@ namespace ASL::Text
             out.Bytes = text.Length();
             SizeType position = 0;
             bool valid = true;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 UInt32 codePoint = 0;
                 SizeType consumed = DecodeAt(text, position, codePoint);
@@ -172,7 +174,8 @@ namespace ASL::Text
             SizeType position = 0;
             SizeType codePoints = 0;
             bool ok = true;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 if (codePoints == codePointIndex)
                 {

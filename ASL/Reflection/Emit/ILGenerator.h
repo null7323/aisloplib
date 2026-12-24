@@ -654,7 +654,8 @@ namespace ASL::Reflection::Emit
         [[nodiscard]] Collections::List<Byte> ToBytes() const
         {
             Collections::List<Byte> output = code;
-            for (SizeType i = 0; i < patches.Count(); ++i)
+            const SizeType patchesCount = patches.Count();
+            for (SizeType i = 0; i < patchesCount; ++i)
             {
                 const Patch& patch = patches[i];
                 if (patch.labelId >= labelPositions.Count() ||
@@ -698,7 +699,8 @@ namespace ASL::Reflection::Emit
         {
             Int32 current = 0;
             Int32 maximum = 0;
-            for (SizeType i = 0; i < emittedOpcodes.Count(); ++i)
+            const SizeType emittedOpcodesCount = emittedOpcodes.Count();
+            for (SizeType i = 0; i < emittedOpcodesCount; ++i)
             {
                 const OpCode* opcode = emittedOpcodes[i];
                 if (opcode == nullptr)

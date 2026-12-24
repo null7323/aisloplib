@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkovChain::Stationary（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MarkovChain::Stationary</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/MarkovChain.h</code> · 第 266 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>Row Stationary() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>平稳分布：解 (Pᵀ − I)π = 0 且 Σπ = 1。把最后一行替换为全 1、 右端项取 eₙ 即可得到唯一解（周期链也适用）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MarkovChain</code> 实例。 返回类型：<code>Row</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Row</code></li>
+<li><strong>返回说明</strong>：平稳分布。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/MarkovChain.h&quot;
+
+using ExampleType = ASL::Mathematics::MarkovChain;
+ExampleType instance{};
+instance.Stationary();</code></pre>
+<h2>预期结果</h2>
+<p>平稳分布。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/alias/MarkovChain_Row~18e02f4e13.html">MarkovChain::Row</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/method/MarkovChain_MarkovChain~4409db0dfe.html">MarkovChain::MarkovChain</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_MarkovChain~980b6eed74.html">MarkovChain::MarkovChain</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_Uniform~8c2bff65c7.html">MarkovChain::Uniform</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_StateCount~21950bae94.html">MarkovChain::StateCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_RowAt~066842bd44.html">MarkovChain::RowAt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_TransitionAt~528df4980a.html">MarkovChain::TransitionAt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_IsStochastic~ff04f04a8d.html">MarkovChain::IsStochastic</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_ToMatrix~b1bd9ea649.html">MarkovChain::ToMatrix</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_Step~bd9e4107c3.html">MarkovChain::Step</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_Propagate~db82d6c597.html">MarkovChain::Propagate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_Stationary~8891307bdc.html">MarkovChain::Stationary</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_StationaryByIteration~3129f8ef49.html">MarkovChain::StationaryByIteration</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_AbsorbingStates~e5351404cc.html">MarkovChain::AbsorbingStates</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MarkovChain_ExpectedHittingTimes~9b76bf9bd7.html">MarkovChain::ExpectedHittingTimes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

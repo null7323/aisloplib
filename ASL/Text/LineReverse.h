@@ -19,6 +19,7 @@ namespace ASL::Text
         static SizeType Apply(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (text.IsEmpty()) { return 0; }
             const bool trailingNewline = text[text.Length() - 1] == '\n';
             const SizeType bodyLength = trailingNewline ? text.Length() - 1 : text.Length();

@@ -452,6 +452,7 @@ namespace ASL::Algorithms
                       Collections::List<OctreeHit>& hits) const
         {
             hits.Clear();
+            hits.Reserve(count);
             if (!IsFinite(query) || points_.IsEmpty())
             {
                 return false;

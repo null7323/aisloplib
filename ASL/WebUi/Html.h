@@ -33,7 +33,8 @@ namespace ASL::WebUi
         {
             String output;
             output.Reserve(text.Length() + 8);
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 switch (text[index])
                 {

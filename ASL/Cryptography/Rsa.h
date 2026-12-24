@@ -620,6 +620,7 @@ namespace ASL::Cryptography
             ++index;
 
             message.Clear();
+            message.Reserve(length);
             for (SizeType i = index; i < block.Count(); ++i)
             {
                 message.PushBack(block[i]);

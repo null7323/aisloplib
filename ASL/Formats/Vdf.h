@@ -35,7 +35,8 @@ namespace ASL::Formats
         /// <returns>子节点指针；不存在返回 nullptr。</returns>
         [[nodiscard]] const VdfNode* Find(StringView key) const
         {
-            for (SizeType index = 0; index < Children.Count(); ++index)
+            const SizeType ChildrenCount = Children.Count();
+            for (SizeType index = 0; index < ChildrenCount; ++index)
             {
                 if (StringView(Children[index].Key) == key) { return &Children[index]; }
             }
@@ -58,7 +59,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 Count() const
         {
             Int32 total = 1;
-            for (SizeType index = 0; index < Children.Count(); ++index)
+            const SizeType ChildrenCount = Children.Count();
+            for (SizeType index = 0; index < ChildrenCount; ++index)
             {
                 total += Children[index].Count();
             }
@@ -77,7 +79,8 @@ namespace ASL::Formats
         /// <returns>节点指针；不存在返回 nullptr。</returns>
         [[nodiscard]] const VdfNode* Find(StringView key) const
         {
-            for (SizeType index = 0; index < Nodes.Count(); ++index)
+            const SizeType NodesCount = Nodes.Count();
+            for (SizeType index = 0; index < NodesCount; ++index)
             {
                 if (StringView(Nodes[index].Key) == key) { return &Nodes[index]; }
             }
@@ -89,7 +92,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 Count() const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Nodes.Count(); ++index)
+            const SizeType NodesCount = Nodes.Count();
+            for (SizeType index = 0; index < NodesCount; ++index)
             {
                 total += Nodes[index].Count();
             }

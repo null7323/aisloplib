@@ -64,7 +64,8 @@ namespace ASL::Formats
             GerberDocument document;
             Int32 currentAperture = 0;
             SizeType pos = 0;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 while (pos < input.Length() &&
                        (input[pos] == ' ' || input[pos] == '\n' || input[pos] == '\r' ||
@@ -241,7 +242,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             Int32 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 result = result * 10 + (text[i] - '0');

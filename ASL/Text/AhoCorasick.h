@@ -430,7 +430,8 @@ namespace ASL::Text
             };
 
             Collections::List<Candidate> candidates;
-            for (SizeType index = 0; index < keywords_.Count(); ++index)
+            const SizeType keywords_Count = keywords_.Count();
+            for (SizeType index = 0; index < keywords_Count; ++index)
             {
                 if (occurrences[index] == 0)
                 {

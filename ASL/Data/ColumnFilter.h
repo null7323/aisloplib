@@ -22,6 +22,7 @@ namespace ASL::Data
                                         SizeType column, String& output)
         {
             output.Clear();
+            output.Reserve(line.Length());
             SizeType seen = 0, start = 0;
             for (SizeType i = 0; i <= line.Length(); ++i)
             {

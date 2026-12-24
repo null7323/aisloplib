@@ -20,8 +20,10 @@ namespace ASL::IO
         static SizeType Split(StringView path, Collections::List<String>& segments)
         {
             segments.Clear();
+            segments.Reserve(path.Length());
             SizeType pos = 0;
-            while (pos < path.Length())
+            const SizeType pathLength = path.Length();
+            while (pos < pathLength)
             {
                 while (pos < path.Length() && (path[pos] == '/' || path[pos] == '\\')) { ++pos; }
                 if (pos >= path.Length()) { break; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteHistogram::DistinctBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ByteHistogram::DistinctBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/SimpleCodecs.h</code> · 第 1206 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>SizeType DistinctBytes() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>统计出现过的不同字节值个数。</p><h3>补充说明</h3><p>与熵配合判断数据规模：256 种字节均匀分布时该值为 256 且熵接近 8。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ByteHistogram</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：0..256；空输入返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/SimpleCodecs.h&quot;
+
+using ExampleType = ASL::Compression::ByteHistogram;
+ExampleType instance{};
+instance.DistinctBytes();</code></pre>
+<h2>预期结果</h2>
+<p>0..256；空输入返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/field/ByteHistogram_Counts~9ee676b5b6.html">ByteHistogram::Counts</a> <span class="badge">字段</span></li><li><a href="../../Compression/field/ByteHistogram_Total~52064e535f.html">ByteHistogram::Total</a> <span class="badge">字段</span></li><li><a href="../../Compression/method/ByteHistogram_EntropyBitsPerByte~28081532ee.html">ByteHistogram::EntropyBitsPerByte</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/ByteHistogram_MostFrequent~fc1429f012.html">ByteHistogram::MostFrequent</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/ByteHistogram_MostFrequentRatio~8bac093b69.html">ByteHistogram::MostFrequentRatio</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/ByteHistogram_DistinctBytes~b5a47cd623.html">ByteHistogram::DistinctBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

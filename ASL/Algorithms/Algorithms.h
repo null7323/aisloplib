@@ -110,7 +110,8 @@ namespace ASL::Algorithms
             if (left.Length() != right.Length()) { return false; }
             if (left.Length() == 0) { return true; }
             SizeType difference[256] = {};
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 ++difference[static_cast<unsigned char>(left[i])];
                 --difference[static_cast<unsigned char>(right[i])];
@@ -156,7 +157,8 @@ namespace ASL::Algorithms
         [[nodiscard]] static bool IsPalindromePermutation(StringView text) noexcept
         {
             SizeType counts[256] = {};
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 ++counts[static_cast<unsigned char>(text[i])];
             }
@@ -1457,7 +1459,8 @@ namespace ASL::Algorithms
             for (SizeType i = 0; i < words; ++i) { state[i] = 0; }
             Collections::List<UInt64> shifted;
             shifted.Resize(words);
-            for (SizeType k = 0; k < right.Length(); ++k)
+            const SizeType rightLength = right.Length();
+            for (SizeType k = 0; k < rightLength; ++k)
             {
                 const SizeType code = static_cast<unsigned char>(right[k]);
                 const SizeType base = code * words;
@@ -2781,6 +2784,7 @@ namespace ASL::Algorithms
                                 Collections::List<SizeType>& positions)
         {
             positions.Clear();
+            positions.Reserve(pattern.Length());
             if (pattern.IsEmpty() || pattern.Length() > text.Length()) { return 0; }
             const SizeType patternLength = pattern.Length();
             const SizeType textLength = text.Length();
@@ -3423,7 +3427,8 @@ namespace ASL::Algorithms
             if (dp == nullptr) { return 0; }
             for (SizeType j = 0; j <= pattern.Length(); ++j) { dp[j] = 0; }
             dp[0] = 1ull;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 for (SizeType j = pattern.Length(); j > 0; --j)
@@ -3815,6 +3820,7 @@ namespace ASL::Algorithms
                                Collections::List<SizeType>& positions)
         {
             positions.Clear();
+            positions.Reserve(pattern.Length());
             const SizeType patternLength = pattern.Length();
             const SizeType textLength = text.Length();
             if (patternLength == 0 || patternLength > textLength) { return 0; }

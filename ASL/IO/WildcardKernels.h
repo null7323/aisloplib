@@ -19,7 +19,8 @@ namespace ASL::IO
         [[nodiscard]] static bool Match(StringView pattern, StringView text) noexcept
         {
             SizeType p = 0, t = 0, star = pattern.Length(), matched = 0;
-            while (t < text.Length())
+            const SizeType textLength = text.Length();
+            while (t < textLength)
             {
                 if (p < pattern.Length() && (pattern[p] == '?' || pattern[p] == text[t]))
                 {
@@ -52,7 +53,8 @@ namespace ASL::IO
         [[nodiscard]] static bool MatchIgnoreCase(StringView pattern, StringView text) noexcept
         {
             SizeType p = 0, t = 0, star = pattern.Length(), matched = 0;
-            while (t < text.Length())
+            const SizeType textLength = text.Length();
+            while (t < textLength)
             {
                 if (p < pattern.Length() &&
                     (pattern[p] == '?' || FoldAscii(pattern[p]) == FoldAscii(text[t])))
@@ -77,7 +79,8 @@ namespace ASL::IO
         /// <returns>包含 * 或 ? 返回 true。</returns>
         [[nodiscard]] static bool HasWildcard(StringView pattern) noexcept
         {
-            for (SizeType i = 0; i < pattern.Length(); ++i)
+            const SizeType patternLength = pattern.Length();
+            for (SizeType i = 0; i < patternLength; ++i)
             {
                 if (pattern[i] == '*' || pattern[i] == '?') { return true; }
             }

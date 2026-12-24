@@ -173,7 +173,8 @@ namespace ASL::Mathematics
         /// <summary>判断子句是否包含某个文字。</summary><param name="literal">待查找的文字。</param><returns>找到完全相同的文字时返回 true。</returns>
         [[nodiscard]] bool Contains(Literal literal) const noexcept
         {
-            for (SizeType index = 0; index < literals_.Count(); ++index)
+            const SizeType literals_Count = literals_.Count();
+            for (SizeType index = 0; index < literals_Count; ++index)
             { if (literals_[index] == literal) { return true; } }
             return false;
         }
@@ -181,7 +182,8 @@ namespace ASL::Mathematics
         /// <summary>判断子句是否为恒真子句。</summary><returns>同时含有某变量及其否定时返回 true。</returns><remarks>对每个文字查找其否定，长度 k 时最坏 O(k 平方)。</remarks>
         [[nodiscard]] bool IsTautology() const noexcept
         {
-            for (SizeType index = 0; index < literals_.Count(); ++index)
+            const SizeType literals_Count = literals_.Count();
+            for (SizeType index = 0; index < literals_Count; ++index)
             {
                 for (SizeType other = index + 1; other < literals_.Count(); ++other)
                 { if (literals_[other] == literals_[index].Negated()) { return true; } }
@@ -193,7 +195,8 @@ namespace ASL::Mathematics
         /// <returns>任一文字为真时返回 true；空子句返回 false。</returns>
         [[nodiscard]] bool IsSatisfiedBy(const List<bool>& assignment) const noexcept
         {
-            for (SizeType index = 0; index < literals_.Count(); ++index)
+            const SizeType literals_Count = literals_.Count();
+            for (SizeType index = 0; index < literals_Count; ++index)
             {
                 const Int32 variable = literals_[index].Variable();
                 if (variable < 0) { continue; }
@@ -248,7 +251,8 @@ namespace ASL::Mathematics
         void AddClause(const List<Literal>& literals)
         {
             Clause clause; clause.Reserve(literals.Count());
-            for (SizeType index = 0; index < literals.Count(); ++index)
+            const SizeType literalsCount = literals.Count();
+            for (SizeType index = 0; index < literalsCount; ++index)
             { GrowToCover(literals[index]); clause.Push(literals[index]); }
             clauses_.Add(clause);
         }
@@ -263,7 +267,8 @@ namespace ASL::Mathematics
         [[nodiscard]] SizeType LiteralCount() const noexcept
         {
             SizeType total = 0;
-            for (SizeType index = 0; index < clauses_.Count(); ++index)
+            const SizeType clauses_Count = clauses_.Count();
+            for (SizeType index = 0; index < clauses_Count; ++index)
             { total += clauses_[index].Count(); }
             return total;
         }
@@ -279,7 +284,8 @@ namespace ASL::Mathematics
         [[nodiscard]] SizeType EmptyClauseCount() const noexcept
         {
             SizeType total = 0;
-            for (SizeType index = 0; index < clauses_.Count(); ++index)
+            const SizeType clauses_Count = clauses_.Count();
+            for (SizeType index = 0; index < clauses_Count; ++index)
             { total += clauses_[index].IsEmpty() ? 1 : 0; }
             return total;
         }
@@ -288,7 +294,8 @@ namespace ASL::Mathematics
         [[nodiscard]] SizeType UnitClauseCount() const noexcept
         {
             SizeType total = 0;
-            for (SizeType index = 0; index < clauses_.Count(); ++index)
+            const SizeType clauses_Count = clauses_.Count();
+            for (SizeType index = 0; index < clauses_Count; ++index)
             { total += clauses_[index].IsUnit() ? 1 : 0; }
             return total;
         }
@@ -301,7 +308,8 @@ namespace ASL::Mathematics
         [[nodiscard]] bool IsTriviallyUnsat() const noexcept
         {
             if (HasEmptyClause()) { return true; }
-            for (SizeType first = 0; first < clauses_.Count(); ++first)
+            const SizeType clauses_Count = clauses_.Count();
+            for (SizeType first = 0; first < clauses_Count; ++first)
             {
                 if (!clauses_[first].IsUnit()) { continue; }
                 const Literal unit = clauses_[first][0].Negated();
@@ -315,7 +323,8 @@ namespace ASL::Mathematics
         /// <returns>所有子句都被满足时返回 true；含空子句时恒为 false。</returns>
         [[nodiscard]] bool Evaluate(const List<bool>& assignment) const noexcept
         {
-            for (SizeType index = 0; index < clauses_.Count(); ++index)
+            const SizeType clauses_Count = clauses_.Count();
+            for (SizeType index = 0; index < clauses_Count; ++index)
             { if (!clauses_[index].IsSatisfiedBy(assignment)) { return false; } }
             return true;
         }
@@ -331,7 +340,8 @@ namespace ASL::Mathematics
             builder.Append("p cnf "); builder.Append(static_cast<UInt64>(variableCount_));
             builder.Append(' '); builder.Append(static_cast<UInt64>(clauses_.Count()));
             builder.Append('\n');
-            for (SizeType index = 0; index < clauses_.Count(); ++index)
+            const SizeType clauses_Count = clauses_.Count();
+            for (SizeType index = 0; index < clauses_Count; ++index)
             {
                 for (SizeType position = 0; position < clauses_[index].Count(); ++position)
                 { builder.Append(static_cast<Int64>(clauses_[index][position].ToDimacs())); builder.Append(' '); }

@@ -19,6 +19,7 @@ namespace ASL::Formats
         [[nodiscard]] static bool Parse(StringView line, String& section)
         {
             section.Clear();
+            section.Reserve(line.Length());
             SizeType b = 0, e = line.Length();
             while (b < e && (line[b] == ' ' || line[b] == '\t')) { ++b; }
             while (e > b && (line[e - 1] == ' ' || line[e - 1] == '\t')) { --e; }

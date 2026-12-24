@@ -20,13 +20,16 @@ namespace ASL::IO
         static SizeType Apply(StringView text, StringView prefix, String& output)
         {
             output.Clear();
+            output.Reserve(prefix.Length());
             if (text.IsEmpty()) { return 0; }
             bool lineStart = true;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (lineStart)
                 {
-                    for (SizeType p = 0; p < prefix.Length(); ++p) { output.PushBack(prefix[p]); }
+                    const SizeType prefixLength = prefix.Length();
+                    for (SizeType p = 0; p < prefixLength; ++p) { output.PushBack(prefix[p]); }
                     lineStart = false;
                 }
                 const char ch = text[i];

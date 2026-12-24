@@ -20,9 +20,11 @@ namespace ASL::Text
         static SizeType Reverse(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             Collections::List<String> words;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 while (i < text.Length() && IsSpace(text[i])) { ++i; }
                 if (i >= text.Length()) { break; }

@@ -302,7 +302,8 @@ namespace ASL::Formats
             {
                 SizeType pos = 0;
                 String text;
-                while (pos < rdata.Length())
+                const SizeType rdataLength = rdata.Length();
+                while (pos < rdataLength)
                 {
                     const UInt8 len = static_cast<UInt8>(rdata[pos++]);
                     if (len > rdata.Length() - pos) { return Fail(error, "truncated TXT"); }
@@ -377,7 +378,8 @@ namespace ASL::Formats
         {
             if (token.IsEmpty()) { return false; }
             Int32 result = 0;
-            for (SizeType i = 0; i < token.Length(); ++i)
+            const SizeType tokenLength = token.Length();
+            for (SizeType i = 0; i < tokenLength; ++i)
             {
                 if (token[i] < '0' || token[i] > '9') { return false; }
                 result = result * 10 + (token[i] - '0');

@@ -164,7 +164,8 @@ namespace ASL::Formats
             if (castling.Equals(StringView("-"))) { return true; }
             if (castling.IsEmpty() || castling.Length() > 4) { return false; }
             bool seen[4] = {false, false, false, false};
-            for (SizeType i = 0; i < castling.Length(); ++i)
+            const SizeType castlingLength = castling.Length();
+            for (SizeType i = 0; i < castlingLength; ++i)
             {
                 int index = -1;
                 if (castling[i] == 'K') { index = 0; }
@@ -190,7 +191,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 6) { return false; }
             Int32 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 result = result * 10 + (text[i] - '0');

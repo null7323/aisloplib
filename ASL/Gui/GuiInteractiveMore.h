@@ -1072,7 +1072,8 @@ namespace ASL::Gui
         /// <returns>下标或 -1。</returns>
         [[nodiscard]] Int32 IndexAt(const UiPoint& point) const noexcept
         {
-            for (SizeType index = 0; index < Palette.size(); ++index)
+            const SizeType PaletteSize = Palette.size();
+            for (SizeType index = 0; index < PaletteSize; ++index)
             {
                 if (GetSwatchRect(static_cast<Int32>(index)).Contains(point))
                 {

@@ -924,7 +924,8 @@ namespace ASL::Mathematics
             {
                 return false;
             }
-            for (SizeType index = 0; index < piles.size(); ++index)
+            const SizeType pilesSize = piles.size();
+            for (SizeType index = 0; index < pilesSize; ++index)
             {
                 const SizeType target = piles[index] ^ xorValue;
                 if (target < piles[index])

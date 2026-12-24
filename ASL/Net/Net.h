@@ -293,11 +293,13 @@ namespace ASL::Net
                                             String& header)
         {
             header.Clear();
+            header.Reserve(password.Length());
             if (user.IsEmpty() || HasControl(user) || HasControl(password))
             {
                 return false;
             }
-            for (SizeType index = 0; index < user.Length(); ++index)
+            const SizeType userLength = user.Length();
+            for (SizeType index = 0; index < userLength; ++index)
             {
                 if (user[index] == ':') { return false; }
             }
@@ -307,7 +309,8 @@ namespace ASL::Net
                 plain.PushBack(user[index]);
             }
             plain.PushBack(':');
-            for (SizeType index = 0; index < password.Length(); ++index)
+            const SizeType passwordLength = password.Length();
+            for (SizeType index = 0; index < passwordLength; ++index)
             {
                 plain.PushBack(password[index]);
             }
@@ -325,7 +328,9 @@ namespace ASL::Net
                                          String& password)
         {
             user.Clear();
+            user.Reserve(header.Length());
             password.Clear();
+            password.Reserve(header.Length());
             const StringView trimmed = TrimAscii(header);
             const SizeType schemeLength = 5;
             if (trimmed.Length() <= schemeLength) { return false; }
@@ -387,7 +392,8 @@ namespace ASL::Net
         /// <returns>含 0x00-0x1F 或 0x7F 返回 true。</returns>
         [[nodiscard]] static bool HasControl(StringView text) noexcept
         {
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[index]);
                 if (ch < 0x20 || ch == 0x7F) { return true; }
@@ -415,7 +421,8 @@ namespace ASL::Net
                                                      StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left[index];
                 char b = right[index];
@@ -462,7 +469,8 @@ namespace ASL::Net
         {
             SizeType pos = 0;
             SizeType value = 0;
-            while (pos < line.Length())
+            const SizeType lineLength = line.Length();
+            while (pos < lineLength)
             {
                 const int digit = HexValue(line[pos]);
                 if (digit < 0) { break; }
@@ -503,7 +511,8 @@ namespace ASL::Net
             }
             output.PushBack('\r');
             output.PushBack('\n');
-            for (SizeType i = 0; i < data.Length(); ++i)
+            const SizeType dataLength = data.Length();
+            for (SizeType i = 0; i < dataLength; ++i)
             {
                 output.PushBack(data[i]);
             }
@@ -749,7 +758,8 @@ namespace ASL::Net
         [[nodiscard]] static UInt32 Hash(StringView name) noexcept
         {
             UInt32 state = 2166136261u;
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 state ^= static_cast<UInt32>(
                     static_cast<unsigned char>(LowerAscii(name[i])));
@@ -766,7 +776,8 @@ namespace ASL::Net
                                                      StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 if (LowerAscii(left[i]) != LowerAscii(right[i])) { return false; }
             }
@@ -886,9 +897,11 @@ namespace ASL::Net
                                         bool requirePort = false)
         {
             host.Clear();
+            host.Reserve(text.Length());
             port = 0;
             if (text.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[index]);
                 if (ch <= 0x20 || ch >= 0x7F) { return false; }
@@ -961,7 +974,8 @@ namespace ASL::Net
             if (host.IsEmpty()) { return String(); }
             bool needsBrackets = false;
             SizeType colonCount = 0;
-            for (SizeType index = 0; index < host.Length(); ++index)
+            const SizeType hostLength = host.Length();
+            for (SizeType index = 0; index < hostLength; ++index)
             {
                 if (host[index] == ':') { ++colonCount; }
             }
@@ -1547,11 +1561,13 @@ namespace ASL::Net
                                               String& value)
         {
             value.Clear();
+            value.Reserve(name.Length());
             SizeType position = 0;
             while (position < text.Length() && text[position] != ';') { ++position; }
             if (position >= text.Length()) { return false; }
             ++position;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 while (position < text.Length() &&
                        (text[position] == ' ' || text[position] == '\t'))
@@ -1675,7 +1691,8 @@ namespace ASL::Net
         [[nodiscard]] static bool IsToken(StringView text) noexcept
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (!IsTokenChar(text[index])) { return false; }
             }
@@ -1687,7 +1704,8 @@ namespace ASL::Net
         /// <param name="output">目标字符串。</param>
         static void AppendLower(StringView text, String& output)
         {
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 char ch = text[index];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }
@@ -1703,7 +1721,8 @@ namespace ASL::Net
                                                      StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left[index];
                 char b = right[index];
@@ -2151,7 +2170,8 @@ namespace ASL::Net
         {
             output.Clear();
             output.Reserve(version.Length() + 5 + reason.Length());
-            for (SizeType i = 0; i < version.Length(); ++i)
+            const SizeType versionLength = version.Length();
+            for (SizeType i = 0; i < versionLength; ++i)
             {
                 output.PushBack(version[i]);
             }
@@ -2162,7 +2182,8 @@ namespace ASL::Net
             if (!reason.IsEmpty())
             {
                 output.PushBack(' ');
-                for (SizeType i = 0; i < reason.Length(); ++i)
+                const SizeType reasonLength = reason.Length();
+                for (SizeType i = 0; i < reasonLength; ++i)
                 {
                     output.PushBack(reason[i]);
                 }
@@ -2241,7 +2262,8 @@ namespace ASL::Net
             if (text.IsEmpty()) { return; }
             const UInt8* table = SafeTable();
             output.Reserve(output.Length() + text.Length() * 3);
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char value = static_cast<unsigned char>(text[i]);
                 if (table[value] != 0 ||
@@ -2272,7 +2294,8 @@ namespace ASL::Net
         {
             String decoded;
             decoded.Reserve(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '%')
@@ -2345,6 +2368,7 @@ namespace ASL::Net
         static SizeType RemoveDotSegments(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             const SizeType length = path.Length();
             if (length == 0) { return 0; }
             const bool leadingSlash = path[0] == '/';
@@ -2418,7 +2442,8 @@ namespace ASL::Net
         {
             output.Clear();
             SizeType referenceEnd = reference.Length();
-            for (SizeType index = 0; index < reference.Length(); ++index)
+            const SizeType referenceLength = reference.Length();
+            for (SizeType index = 0; index < referenceLength; ++index)
             {
                 if (reference[index] == '?' || reference[index] == '#')
                 {
@@ -2436,7 +2461,8 @@ namespace ASL::Net
                 return RemoveDotSegments(path, output);
             }
             SizeType lastSlash = InvalidIndex;
-            for (SizeType index = 0; index < basePath.Length(); ++index)
+            const SizeType basePathLength = basePath.Length();
+            for (SizeType index = 0; index < basePathLength; ++index)
             {
                 if (basePath[index] == '/') { lastSlash = index; }
             }

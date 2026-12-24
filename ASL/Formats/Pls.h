@@ -288,7 +288,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool EqualsAsciiIgnoreCase(StringView left, StringView right)
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left[index];
                 char b = right[index];
@@ -303,7 +304,8 @@ namespace ASL::Formats
         {
             String output;
             output.Reserve(text.Length());
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 char ch = text[index];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }

@@ -87,7 +87,8 @@ namespace ASL::Net
         static String ToLowerScheme(const String& text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 builder.Append(ToLowerCharacter(text[i]));
             }
@@ -101,7 +102,8 @@ namespace ASL::Net
         {
             SizeType start = 0;
             SizeType at = InvalidIndex;
-            for (SizeType i = 0; i < authority.Length(); ++i)
+            const SizeType authorityLength = authority.Length();
+            for (SizeType i = 0; i < authorityLength; ++i)
             {
                 if (authority[i] == '@')
                 {
@@ -219,7 +221,8 @@ namespace ASL::Net
 
             // scheme:
             SizeType colon = InvalidIndex;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == ':')
                 {
@@ -418,7 +421,8 @@ namespace ASL::Net
             {
                 // IPv6 字面量需要重新加方括号
                 bool ipv6Literal = false;
-                for (SizeType i = 0; i < host.Length(); ++i)
+                const SizeType hostLength = host.Length();
+                for (SizeType i = 0; i < hostLength; ++i)
                 {
                     if (host[i] == ':')
                     {
@@ -620,7 +624,8 @@ namespace ASL::Net
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] static String ExtractFragment(const String& text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '#')
                 {
@@ -641,7 +646,8 @@ namespace ASL::Net
         {
             static const char* hexDigits = "0123456789ABCDEF";
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 Byte character = static_cast<Byte>(text[i]);
                 bool unreserved = (character >= 'A' && character <= 'Z') ||
@@ -668,7 +674,8 @@ namespace ASL::Net
         [[nodiscard]] static String UnescapeDataString(const String& text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '%' && i + 2 < text.Length())
                 {

@@ -25,7 +25,8 @@ namespace ASL::Formats
             SizeType counts[8] = {};
             const SizeType candidateCount = candidates.Length() < 8 ? candidates.Length() : 8;
             bool inQuotes = false;
-            for (SizeType i = 0; i < sample.Length(); ++i)
+            const SizeType sampleLength = sample.Length();
+            for (SizeType i = 0; i < sampleLength; ++i)
             {
                 const char ch = sample[i];
                 if (ch == '"')

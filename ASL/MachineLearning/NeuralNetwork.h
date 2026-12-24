@@ -235,7 +235,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] SizeType MaxLayerWidth() const noexcept
         {
             SizeType width = 0;
-            for (SizeType i = 0; i < layers_.Count(); ++i)
+            const SizeType layers_Count = layers_.Count();
+            for (SizeType i = 0; i < layers_Count; ++i)
             {
                 if (layers_[i].inputs > width) { width = layers_[i].inputs; }
                 if (layers_[i].outputs > width) { width = layers_[i].outputs; }
@@ -267,7 +268,8 @@ namespace ASL::MachineLearning
                 }
             }
             activations.push_back(current);
-            for (SizeType layerIndex = 0; layerIndex < layers_.Count(); ++layerIndex)
+            const SizeType layers_Count = layers_.Count();
+            for (SizeType layerIndex = 0; layerIndex < layers_Count; ++layerIndex)
             {
                 const Layer& layer = layers_[layerIndex];
                 const bool isOutput = layerIndex + 1 == layers_.Count();
@@ -331,7 +333,8 @@ namespace ASL::MachineLearning
             Float64 total = 0.0;
             std::vector<std::vector<Float64>> activations;
             std::vector<std::vector<Float64>> preActivations;
-            for (SizeType row = 0; row < data.Count(); ++row)
+            const SizeType dataCount = data.Count();
+            for (SizeType row = 0; row < dataCount; ++row)
             {
                 activations.clear();
                 preActivations.clear();
@@ -365,7 +368,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] std::vector<Float64> Snapshot() const
         {
             std::vector<Float64> snapshot;
-            for (SizeType layerIndex = 0; layerIndex < layers_.Count(); ++layerIndex)
+            const SizeType layers_Count = layers_.Count();
+            for (SizeType layerIndex = 0; layerIndex < layers_Count; ++layerIndex)
             {
                 const Layer& layer = layers_[layerIndex];
                 snapshot.insert(snapshot.end(), layer.weights.begin(), layer.weights.end());
@@ -759,7 +763,8 @@ namespace ASL::MachineLearning
                     current[i] = (current[i] - inputMean_[i]) * inputInvStd_[i];
                 }
             }
-            for (SizeType layerIndex = 0; layerIndex < layers_.Count(); ++layerIndex)
+            const SizeType layers_Count = layers_.Count();
+            for (SizeType layerIndex = 0; layerIndex < layers_Count; ++layerIndex)
             {
                 const Layer& layer = layers_[layerIndex];
                 const bool isOutput = layerIndex + 1 == layers_.Count();

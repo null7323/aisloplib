@@ -19,8 +19,10 @@ namespace ASL::IO
         [[nodiscard]] static bool Extract(StringView path, String& extension)
         {
             extension.Clear();
+            extension.Reserve(path.Length());
             SizeType nameStart = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (path[i] == '/' || path[i] == '\\') { nameStart = i + 1; }
             }

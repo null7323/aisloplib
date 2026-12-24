@@ -49,7 +49,8 @@ namespace ASL::Runtime
         {
             const StringView target(lower);
             if (text.Length() != target.Length()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }

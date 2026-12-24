@@ -553,7 +553,8 @@ namespace ASL::Net::Html
         /// <returns>属性值；不存在返回空串。</returns>
         [[nodiscard]] String GetAttribute(const StringView& attributeName) const
         {
-            for (SizeType index = 0; index < Attributes.Count(); ++index)
+            const SizeType AttributesCount = Attributes.Count();
+            for (SizeType index = 0; index < AttributesCount; ++index)
             {
                 if (Attributes[index].First == attributeName)
                 {
@@ -568,7 +569,8 @@ namespace ASL::Net::Html
         /// <returns>存在时 true。</returns>
         [[nodiscard]] bool HasAttribute(const StringView& attributeName) const noexcept
         {
-            for (SizeType index = 0; index < Attributes.Count(); ++index)
+            const SizeType AttributesCount = Attributes.Count();
+            for (SizeType index = 0; index < AttributesCount; ++index)
             {
                 if (Attributes[index].First == attributeName)
                 {

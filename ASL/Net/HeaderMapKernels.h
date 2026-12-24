@@ -19,7 +19,8 @@ namespace ASL::Net
         [[nodiscard]] static bool EqualsIgnoreCase(StringView a, StringView b) noexcept
         {
             if (a.Length() != b.Length()) { return false; }
-            for (SizeType i = 0; i < a.Length(); ++i)
+            const SizeType aLength = a.Length();
+            for (SizeType i = 0; i < aLength; ++i)
             {
                 char x = a[i], y = b[i];
                 if (x >= 'A' && x <= 'Z') { x = static_cast<char>(x - 'A' + 'a'); }
@@ -38,6 +39,7 @@ namespace ASL::Net
         [[nodiscard]] static bool Find(const StringView* names, const StringView* values, SizeType count, StringView key, String& output)
         {
             output.Clear();
+            output.Reserve(key.Length());
             for (SizeType i = 0; i < count; ++i)
             {
                 if (EqualsIgnoreCase(names[i], key))

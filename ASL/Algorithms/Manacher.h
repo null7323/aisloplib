@@ -76,7 +76,8 @@ namespace ASL::Algorithms
         static void UnifiedRadii(const String& text, Collections::List<SizeType>& radii)
         {
             String prepared;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char character = text[i];
                 prepared += String("#");
@@ -123,13 +124,15 @@ namespace ASL::Algorithms
         static void OddRadii(const String& text, Collections::List<SizeType>& radii)
         {
             radii.Clear();
+            radii.Reserve(text.Length());
             if (text.IsEmpty())
             {
                 return;
             }
             Collections::List<SizeType> unified;
             UnifiedRadii(text, unified);
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 radii.Add((unified[2 * i + 1] + 1) / 2);
             }
@@ -145,13 +148,15 @@ namespace ASL::Algorithms
         static void EvenRadii(const String& text, Collections::List<SizeType>& radii)
         {
             radii.Clear();
+            radii.Reserve(text.Length());
             if (text.IsEmpty())
             {
                 return;
             }
             Collections::List<SizeType> unified;
             UnifiedRadii(text, unified);
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 radii.Add((i == 0) ? 0 : ((unified[2 * i] - 1) / 2));
             }

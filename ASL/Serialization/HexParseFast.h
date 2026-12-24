@@ -31,7 +31,8 @@ namespace ASL::Serialization
         /// <returns>合法返回 true（空串视为合法）。</returns>
         [[nodiscard]] static bool IsHex(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (Nibble(text.Data()[i]) < 0) { return false; }
             }
@@ -65,7 +66,8 @@ namespace ASL::Serialization
             value = 0;
             if (text.Length() == 0 || text.Length() > 8) { return false; }
             UInt32 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const Int32 nibble = Nibble(text.Data()[i]);
                 if (nibble < 0) { return false; }

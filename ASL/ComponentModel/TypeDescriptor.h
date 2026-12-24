@@ -179,7 +179,8 @@ namespace ASL::ComponentModel
         /// <returns>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</returns>
         [[nodiscard]] const PropertyDescriptor* Find(const String& name) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (name.CompareTo(String(items[i].Name())) == 0)
                 {
@@ -194,7 +195,8 @@ namespace ASL::ComponentModel
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] SizeType IndexOf(const String& name) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (name.CompareTo(String(items[i].Name())) == 0)
                 {

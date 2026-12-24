@@ -101,7 +101,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool DecodeBytes(StringView text, Byte* bytes) noexcept
         {
             Byte buffer[16] = {};
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const int digit = AlphabetIndex(text.Data()[index]);
                 if (digit < 0) { return false; }

@@ -27,9 +27,11 @@ namespace ASL::Text
         static SizeType Wrap(StringView text, SizeType maxWidth, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (maxWidth == 0) { return 0; }
             SizeType lineWidth = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 while (i < text.Length() && IsSpace(text[i])) { ++i; }
                 if (i >= text.Length()) { break; }
@@ -74,7 +76,8 @@ namespace ASL::Text
         {
             if (text.IsEmpty()) { return 0; }
             SizeType count = 1;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\n' && i + 1 < text.Length()) { ++count; }
             }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DnsEndPoint::ToString（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Network.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Network.html">Network</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DnsEndPoint::ToString</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Network/EndPoint.h</code> · 第 181 行 · 命名空间 <code>ASL::Network</code></p>
+<h2>签名</h2>
+<pre><code>String ToString() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DnsEndPoint</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：返回格式化后的文本；失败或对象为空时返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Network/EndPoint.h&quot;
+
+using ExampleType = ASL::Network::DnsEndPoint;
+ExampleType instance{};
+instance.ToString();</code></pre>
+<h2>预期结果</h2>
+<p>返回格式化后的文本；失败或对象为空时返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Network/method/DnsEndPoint_DnsEndPoint~aa3b9b3a6e.html">DnsEndPoint::DnsEndPoint</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_DnsEndPoint~295c4ce395.html">DnsEndPoint::DnsEndPoint</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_DnsEndPoint~eea1ec9e6a.html">DnsEndPoint::DnsEndPoint</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_Host~890de5c9a5.html">DnsEndPoint::Host</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_SetHost~1553f97d69.html">DnsEndPoint::SetHost</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_Port~ed87fb87d4.html">DnsEndPoint::Port</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_SetPort~369099046c.html">DnsEndPoint::SetPort</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_Family~bd510f7d95.html">DnsEndPoint::Family</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_GetAddressFamily~1448eba440.html">DnsEndPoint::GetAddressFamily</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_SetAddressFamily~0df3cd3402.html">DnsEndPoint::SetAddressFamily</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_ToString~467453112f.html">DnsEndPoint::ToString</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_Equals~48e861c426.html">DnsEndPoint::Equals</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_operator~ba329ad885.html">DnsEndPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_operator~9d4dfc44e5.html">DnsEndPoint::operator</a> <span class="badge">方法</span></li><li><a href="../../Network/method/DnsEndPoint_GetHashCode~e40103002f.html">DnsEndPoint::GetHashCode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

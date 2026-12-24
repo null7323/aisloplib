@@ -44,7 +44,8 @@ namespace ASL::Formats
             info = ShortUuidParseInfo();
             if (text.IsEmpty() || text.Length() > 22) { return false; }
             Byte buffer[16] = {};
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const int digit = AlphabetIndex(text.Data()[index]);
                 if (digit < 0) { return false; }

@@ -408,7 +408,8 @@ namespace ASL::Algorithms
         {
             Collections::List<UInt32> symbols;
             symbols.Resize(bwtRanks.Count());
-            for (SizeType index = 0; index < bwtRanks.Count(); ++index)
+            const SizeType bwtRanksCount = bwtRanks.Count();
+            for (SizeType index = 0; index < bwtRanksCount; ++index)
             {
                 symbols[index] = sortedSymbols[bwtRanks[index]];
             }

@@ -196,7 +196,8 @@ namespace ASL::Text
                 const SizeType digitsStart = cursor;
                 UInt64 value = 0;
                 bool overflow = false;
-                while (cursor < text.Length())
+                const SizeType textLength = text.Length();
+                while (cursor < textLength)
                 {
                     const char ch = text[cursor];
                     UInt32 digit = 0;
@@ -293,7 +294,8 @@ namespace ASL::Text
             error = String();
             output = String();
             SizeType cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 if (text[cursor] != '&')
                 {

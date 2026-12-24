@@ -131,7 +131,8 @@ namespace ASL::Formats
 
         [[nodiscard]] static SizeType FindSpace(StringView text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == ' ' || text[i] == '\t') { return i; }
             }

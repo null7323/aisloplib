@@ -222,7 +222,8 @@ namespace ASL::CodeDom
             Float64 fraction = 0.1;
             bool afterDot = false;
             bool any = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c == '.')

@@ -65,7 +65,8 @@ namespace ASL::Formats
             Gff3Document document;
             SizeType start = 0;
             bool sawVersion = false;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
@@ -188,7 +189,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             UInt64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 value = value * 10ull + static_cast<UInt64>(text[i] - '0');

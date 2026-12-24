@@ -144,7 +144,8 @@ namespace ASL::Scripting
         [[nodiscard]] static UInt64 HashSource(StringView source) noexcept
         {
             UInt64 hash = 1469598103934665603ULL;
-            for (SizeType i = 0; i < source.Length(); ++i)
+            const SizeType sourceLength = source.Length();
+            for (SizeType i = 0; i < sourceLength; ++i)
             {
                 hash ^= static_cast<UInt8>(source[i]);
                 hash *= 1099511628211ULL;

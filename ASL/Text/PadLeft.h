@@ -21,11 +21,13 @@ namespace ASL::Text
         static SizeType Apply(StringView text, SizeType width, char fill, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (width > text.Length())
             {
                 for (SizeType i = text.Length(); i < width; ++i) { output.PushBack(fill); }
             }
-            for (SizeType i = 0; i < text.Length(); ++i) { output.PushBack(text[i]); }
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i) { output.PushBack(text[i]); }
             return output.Length();
         }
     };

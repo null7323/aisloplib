@@ -114,7 +114,8 @@ namespace ASL::Formats
             TmxMapDocument document;
             int current = 0; // 1=layer, 2=objectgroup, 3=object, 4=data
             SizeType pos = 0;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 const SizeType open = input.IndexOf('<', pos);
                 if (open == InvalidIndex) { break; }
@@ -384,7 +385,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Escape(StringView text)
         {
             String result;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '&') { result.Append(String("&amp;")); }
@@ -423,7 +425,8 @@ namespace ASL::Formats
                                                 String& output)
         {
             SizeType pos = 0;
-            while (pos < attributes.Length())
+            const SizeType attributesLength = attributes.Length();
+            while (pos < attributesLength)
             {
                 const SizeType equals = attributes.IndexOf('=', pos);
                 if (equals == InvalidIndex) { return false; }
@@ -482,7 +485,8 @@ namespace ASL::Formats
         {
             String result;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (text[i] == '&')
                 {
@@ -543,7 +547,8 @@ namespace ASL::Formats
                                            String* error)
         {
             SizeType pos = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 while (pos < text.Length() &&
                        (text[pos] == ' ' || text[pos] == '\n' || text[pos] == '\r' ||

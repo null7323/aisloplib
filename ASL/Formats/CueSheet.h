@@ -54,7 +54,8 @@ namespace ASL::Formats
         /// <returns>帧数；未找到返回 -1。</returns>
         [[nodiscard]] Int32 IndexFrames(Int32 number) const
         {
-            for (SizeType index = 0; index < Indexes.Count(); ++index)
+            const SizeType IndexesCount = Indexes.Count();
+            for (SizeType index = 0; index < IndexesCount; ++index)
             {
                 if (Indexes[index].Number == number) { return Indexes[index].Frames; }
             }
@@ -93,7 +94,8 @@ namespace ASL::Formats
             Int32 part = 0;
             SizeType digits = 0;
             ok = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c == ':')
@@ -168,7 +170,8 @@ namespace ASL::Formats
             if (!Title.IsEmpty()) { AppendField(output, "TITLE", Title); }
             if (!Performer.IsEmpty()) { AppendField(output, "PERFORMER", Performer); }
             if (!Songwriter.IsEmpty()) { AppendField(output, "SONGWRITER", Songwriter); }
-            for (SizeType index = 0; index < Comments.Count(); ++index)
+            const SizeType CommentsCount = Comments.Count();
+            for (SizeType index = 0; index < CommentsCount; ++index)
             {
                 output.Append("REM ");
                 output.Append(Comments[index]);
@@ -182,7 +185,8 @@ namespace ASL::Formats
                 output.Append(FileType.IsEmpty() ? String("WAVE") : FileType);
                 output.PushBack('\n');
             }
-            for (SizeType index = 0; index < Tracks.Count(); ++index)
+            const SizeType TracksCount = Tracks.Count();
+            for (SizeType index = 0; index < TracksCount; ++index)
             {
                 const CueTrack& track = Tracks[index];
                 output.Append("  TRACK ");
@@ -239,7 +243,8 @@ namespace ASL::Formats
         static void TokenizeLine(StringView line, Collections::List<String>& tokens)
         {
             SizeType index = 0;
-            while (index < line.Length())
+            const SizeType lineLength = line.Length();
+            while (index < lineLength)
             {
                 while (index < line.Length() &&
                        (line.Data()[index] == ' ' || line.Data()[index] == '\t'))
@@ -384,7 +389,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             Int32 result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c < '0' || c > '9') { return false; }
@@ -430,7 +436,8 @@ namespace ASL::Formats
         static void AppendQuoted(String& out, const String& value)
         {
             bool needQuote = value.IsEmpty();
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 const char c = value.Data()[index];
                 if (c == ' ' || c == '\t' || c == '"') { needQuote = true; }

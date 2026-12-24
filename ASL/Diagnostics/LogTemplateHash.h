@@ -19,7 +19,9 @@ namespace ASL::Diagnostics
         static SizeType Normalize(StringView message, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < message.Length();)
+            output.Reserve(message.Length());
+            const SizeType messageLength = message.Length();
+            for (SizeType i = 0; i < messageLength;)
             {
                 if (message[i] >= '0' && message[i] <= '9')
                 {
@@ -38,7 +40,8 @@ namespace ASL::Diagnostics
         [[nodiscard]] static UInt32 Hash(StringView templateText) noexcept
         {
             UInt32 hash = 0x811C9DC5u;
-            for (SizeType i = 0; i < templateText.Length(); ++i)
+            const SizeType templateTextLength = templateText.Length();
+            for (SizeType i = 0; i < templateTextLength; ++i)
             {
                 hash ^= static_cast<UInt32>(static_cast<UInt8>(templateText[i]));
                 hash *= 0x01000193u;

@@ -98,7 +98,8 @@ namespace ASL::Net::Http::Headers
             if (pos >= text.Length() || text[pos] != '"') { return false; }
             const SizeType start = pos;
             ++pos;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 if (text[pos] == '\\')
                 {
@@ -139,7 +140,8 @@ namespace ASL::Net::Http::Headers
         [[nodiscard]] inline bool NeedsQuoting(const String& value) noexcept
         {
             if (value.IsEmpty()) { return true; }
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 if (!IsTokenChar(value[i])) { return true; }
             }
@@ -154,7 +156,8 @@ namespace ASL::Net::Http::Headers
             if (!NeedsQuoting(value)) { return value; }
             StringBuilder builder;
             builder.Append('"');
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 if (value[i] == '"' || value[i] == '\\') { builder.Append('\\'); }
                 builder.Append(value[i]);
@@ -201,7 +204,8 @@ namespace ASL::Net::Http::Headers
         {
             if (text.IsEmpty()) { return false; }
             value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c < '0' || c > '9') { return false; }
@@ -237,7 +241,8 @@ namespace ASL::Net::Http::Headers
         [[nodiscard]] inline UInt64 Fnv1a(const String& text) noexcept
         {
             UInt64 hash = 1469598103934665603ull;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 hash ^= static_cast<unsigned char>(text[i]);
                 hash *= 1099511628211ull;
@@ -318,7 +323,8 @@ namespace ASL::Net::Http::Headers
             static const char digits[] = "0123456789ABCDEF";
             StringBuilder builder;
             builder.Append("utf-8''");
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const unsigned char c = static_cast<unsigned char>(value[i]);
                 const bool attrChar = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')
@@ -477,7 +483,8 @@ namespace ASL::Net::Http::Headers
         /// <returns>全部参数合法返回 true；尾随分号或非参数内容返回 false。</returns>
         inline bool TryParseParameters(const String& text, SizeType& pos, ParameterList& parameters)
         {
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 SkipOws(text, pos);
                 if (pos >= text.Length()) { return false; }   // 尾随 ';' 非法
@@ -703,7 +710,8 @@ namespace ASL::Net::Http::Headers
             if (text.IsEmpty()) { return false; }
             bool dotSeen = false;
             bool digitSeen = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] >= '0' && text[i] <= '9') { digitSeen = true; continue; }
                 if (text[i] == '.' && !dotSeen) { dotSeen = true; continue; }
@@ -1353,7 +1361,8 @@ namespace ASL::Net::Http::Headers
             RangeHeaderValue parsed;
             parsed.unitValue = unit;
 
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 HeadersDetail::SkipOws(text, pos);
                 if (pos >= text.Length()) { break; }
@@ -1429,7 +1438,8 @@ namespace ASL::Net::Http::Headers
             StringBuilder builder;
             builder.Append(unitValue);
             builder.Append('=');
-            for (SizeType i = 0; i < ranges.Count(); ++i)
+            const SizeType rangesCount = ranges.Count();
+            for (SizeType i = 0; i < rangesCount; ++i)
             {
                 if (i != 0) { builder.Append(", "); }
                 builder.Append(ranges[i].ToString());
@@ -1929,7 +1939,8 @@ namespace ASL::Net::Http::Headers
         {
             CacheControlHeaderValue parsed;
             SizeType pos = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 HeadersDetail::SkipOws(text, pos);
                 if (pos >= text.Length()) { break; }
@@ -2027,7 +2038,8 @@ namespace ASL::Net::Http::Headers
                 }
                 else { parts.PushBack(String("private")); }
             }
-            for (SizeType i = 0; i < extensions.Count(); ++i)
+            const SizeType extensionsCount = extensions.Count();
+            for (SizeType i = 0; i < extensionsCount; ++i)
             {
                 parts.PushBack(extensions[i].ToString());
             }

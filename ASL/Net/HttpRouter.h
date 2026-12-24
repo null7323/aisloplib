@@ -175,7 +175,8 @@ namespace ASL::Net
             SplitPath(purePath, segments);
             const String upperMethod = String(method.Trim()).ToUpper();
             Int64 bestScore = -1;
-            for (SizeType index = 0; index < routes.Count(); ++index)
+            const SizeType routesCount = routes.Count();
+            for (SizeType index = 0; index < routesCount; ++index)
             {
                 const HttpRoute& route = routes[index];
                 if (route.Method != String("*") && route.Method != upperMethod) { continue; }
@@ -212,7 +213,8 @@ namespace ASL::Net
         [[nodiscard]] String ToText() const
         {
             String text;
-            for (SizeType index = 0; index < routes.Count(); ++index)
+            const SizeType routesCount = routes.Count();
+            for (SizeType index = 0; index < routesCount; ++index)
             {
                 text.Append(routes[index].Method);
                 text.PushBack(' ');
@@ -250,7 +252,8 @@ namespace ASL::Net
         static bool IsValidParamName(StringView name)
         {
             if (name.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < name.Length(); ++index)
+            const SizeType nameLength = name.Length();
+            for (SizeType index = 0; index < nameLength; ++index)
             {
                 const char c = name.Data()[index];
                 const bool letter = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');

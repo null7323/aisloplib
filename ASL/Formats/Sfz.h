@@ -163,7 +163,8 @@ namespace ASL::Formats
         {
             String output;
             output.Reserve(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }

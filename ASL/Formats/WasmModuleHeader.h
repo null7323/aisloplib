@@ -59,6 +59,7 @@ namespace ASL::Formats
                               Collections::List<WasmSection>& sections)
         {
             sections.Clear();
+            sections.Reserve(count);
             if (data == nullptr || count < 8) { return 0; }
             if (Byte(data[0]) != 0x00 || data[1] != 0x61 || data[2] != 0x73 || data[3] != 0x6D)
             {

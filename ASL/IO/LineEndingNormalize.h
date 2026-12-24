@@ -19,7 +19,9 @@ namespace ASL::IO
         static SizeType Apply(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\r')

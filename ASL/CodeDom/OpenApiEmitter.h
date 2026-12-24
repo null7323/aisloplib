@@ -377,7 +377,8 @@ namespace ASL::CodeDom
             }
             if (!needsQuote) { return value; }
             String output("\"");
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char ch = value[i];
                 if (ch == '\\' || ch == '"')
@@ -400,7 +401,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static String QuoteSingle(const String& value)
         {
             String output;
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 if (value[i] == '\'') { output.Append(String("''")); }
                 else { output.PushBack(value[i]); }

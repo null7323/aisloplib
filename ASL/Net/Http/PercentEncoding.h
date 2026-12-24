@@ -63,7 +63,8 @@ namespace ASL::Net::Http
 
             String encoded;
             encoded.Reserve(value.Length());
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const unsigned char byte = static_cast<unsigned char>(value[i]);
                 if (IsAllowed(byte, mode))
@@ -92,7 +93,8 @@ namespace ASL::Net::Http
         {
             String decoded;
             decoded.Reserve(value.Length());
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char character = value[i];
                 if (character != '%')
@@ -133,7 +135,8 @@ namespace ASL::Net::Http
         {
             String decoded;
             decoded.Reserve(value.Length());
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char character = value[i];
                 if (character == '%' && value.Length() - i >= 3)

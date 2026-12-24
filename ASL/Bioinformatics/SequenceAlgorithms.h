@@ -483,7 +483,8 @@ namespace ASL::Bioinformatics
             stats.Length = sequence.Length();
             SizeType currentRun = 0;
             char previousBase = '\0';
-            for (SizeType index = 0; index < sequence.Length(); ++index)
+            const SizeType sequenceLength = sequence.Length();
+            for (SizeType index = 0; index < sequenceLength; ++index)
             {
                 const char base = SequenceAlgorithmsDetail::ToUpper(sequence[index]);
                 SizeType slot = 4;

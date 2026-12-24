@@ -45,7 +45,8 @@ namespace ASL::Formats
         {
             SizeType count = 0;
             SizeType cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 SizeType end = cursor;
                 while (end < text.Length() && text[end] != '\n') { ++end; }

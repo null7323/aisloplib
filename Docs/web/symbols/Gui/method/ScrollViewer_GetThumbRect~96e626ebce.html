@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScrollViewer::GetThumbRect（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScrollViewer::GetThumbRect</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiControls.h</code> · 第 2371 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>UiRect GetThumbRect() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>滑块矩形（表面坐标）；无滚动条时为空矩形。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScrollViewer</code> 实例。 返回类型：<code>UiRect</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UiRect</code></li>
+<li><strong>返回说明</strong>：返回 <code>UiRect</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiControls.h&quot;
+
+using ExampleType = ASL::Gui::ScrollViewer;
+ExampleType instance{};
+instance.GetThumbRect();</code></pre>
+<h2>预期结果</h2>
+<p>返回类型为 <code>UiRect</code>；返回值语义以 &lt;summary&gt; 与 &lt;returns&gt; 为准。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/ScrollViewer_ScrollOffsetY~3e8b07326b.html">ScrollViewer::ScrollOffsetY</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ScrollViewer_ScrollOffsetX~07b7ad4ff5.html">ScrollViewer::ScrollOffsetX</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ScrollViewer_ContentHeight~581a60fbfd.html">ScrollViewer::ContentHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ScrollViewer_ContentWidth~ec36a4fce7.html">ScrollViewer::ContentWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ScrollViewer_CanScrollHorizontally~ef8e75605a.html">ScrollViewer::CanScrollHorizontally</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ScrollViewer_ShowScrollBar~d12b4af04c.html">ScrollViewer::ShowScrollBar</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ScrollViewer_ShowHorizontalScrollBar~8d48fdeb31.html">ScrollViewer::ShowHorizontalScrollBar</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ScrollViewer_ScrollBarWidth~8a2414c0ce.html">ScrollViewer::ScrollBarWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ScrollViewer_FromArgb~8e6108f515.html">ScrollViewer::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_FromArgb~ee408b9dc2.html">ScrollViewer::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_IsFocusable~62b9655522.html">ScrollViewer::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_OnKeyPressed~e43a39df36.html">ScrollViewer::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_MeasureOverride~fa27ef4bd5.html">ScrollViewer::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_ArrangeOverride~f2f7b63ec9.html">ScrollViewer::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_RenderSelfAndChildren~f1b0aaa6b5.html">ScrollViewer::RenderSelfAndChildren</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_MaxOffset~11d3b03beb.html">ScrollViewer::MaxOffset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_HasScrollBar~c1d4b9efce.html">ScrollViewer::HasScrollBar</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_ScrollTo~0239813114.html">ScrollViewer::ScrollTo</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_MaxOffsetX~f45064ab63.html">ScrollViewer::MaxOffsetX</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_HasHorizontalScrollBar~70ae096138.html">ScrollViewer::HasHorizontalScrollBar</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_ScrollToX~ce7b39287a.html">ScrollViewer::ScrollToX</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_GetHorizontalThumbRect~d3fd8e1302.html">ScrollViewer::GetHorizontalThumbRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_GetThumbRect~96e626ebce.html">ScrollViewer::GetThumbRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_HitTest~9319166ff4.html">ScrollViewer::HitTest</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_OnMouseWheel~1e6d3bb716.html">ScrollViewer::OnMouseWheel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_OnMousePressed~aee372bf53.html">ScrollViewer::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_OnMouseMove~d40043ec7b.html">ScrollViewer::OnMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_OnMouseReleased~51281580c9.html">ScrollViewer::OnMouseReleased</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_ScrollUp~0472d8a6ab.html">ScrollViewer::ScrollUp</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_ScrollDown~42ffc4970e.html">ScrollViewer::ScrollDown</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_ScrollLeft~c101733afa.html">ScrollViewer::ScrollLeft</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ScrollViewer_ScrollRight~6398ed5338.html">ScrollViewer::ScrollRight</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

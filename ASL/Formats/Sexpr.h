@@ -53,7 +53,8 @@ namespace ASL::Formats
             Collections::List<SexprNode> roots;
             Collections::List<SexprNode> stack;
             SizeType pos = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 const char ch = text[pos];
                 if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') { ++pos; continue; }

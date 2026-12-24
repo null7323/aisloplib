@@ -131,7 +131,8 @@ namespace ASL::Formats
             const String agent = Lowercase(userAgent);
             const RobotsGroup* best = nullptr;
             SizeType bestLength = 0;
-            for (SizeType index = 0; index < Groups.Count(); ++index)
+            const SizeType GroupsCount = Groups.Count();
+            for (SizeType index = 0; index < GroupsCount; ++index)
             {
                 const RobotsGroup& group = Groups[index];
                 for (SizeType agentIndex = 0; agentIndex < group.Agents.Count(); ++agentIndex)
@@ -209,7 +210,8 @@ namespace ASL::Formats
             SizeType pathIndex = 0;
             SizeType starPattern = InvalidIndex;
             SizeType starPath = 0;
-            while (pathIndex < path.Length())
+            const SizeType pathLength = path.Length();
+            while (pathIndex < pathLength)
             {
                 if (patternIndex >= patternLength)
                 {
@@ -256,7 +258,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 if (LowerChar(left.Data()[index]) != LowerChar(right.Data()[index]))
                 {
@@ -273,7 +276,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool StartsWithIgnoreCase(StringView text, StringView prefix) noexcept
         {
             if (prefix.Length() > text.Length()) { return false; }
-            for (SizeType index = 0; index < prefix.Length(); ++index)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType index = 0; index < prefixLength; ++index)
             {
                 if (LowerChar(text.Data()[index]) != LowerChar(prefix.Data()[index]))
                 {
@@ -297,7 +301,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Lowercase(StringView text)
         {
             String result;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 result.PushBack(LowerChar(text.Data()[index]));
             }
@@ -313,7 +318,8 @@ namespace ASL::Formats
             Float64 fraction = 0.1;
             bool inFraction = false;
             bool seen = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c == '.')

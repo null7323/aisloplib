@@ -472,7 +472,8 @@ namespace ASL::Text
                 return false;
             }
             bool previousSeparator = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch == separator)

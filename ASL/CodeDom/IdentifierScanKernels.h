@@ -34,7 +34,8 @@ namespace ASL::CodeDom
         static SizeType Scan(StringView text, StringView* output, SizeType capacity)
         {
             SizeType count = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (!IsStart(text[i])) { ++i; continue; }
                 if (count >= capacity) { return 0; }
@@ -52,7 +53,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static SizeType CountKeywords(StringView text, const StringView* keywords, SizeType count)
         {
             SizeType total = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (!IsStart(text[i])) { ++i; continue; }
                 const SizeType begin = i++;

@@ -71,7 +71,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             const char* alphabet = Alphabet();
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 bool found = false;

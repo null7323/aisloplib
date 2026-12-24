@@ -67,7 +67,8 @@ namespace ASL::Formats
             String pixels;
             pixels.Reserve(static_cast<SizeType>(pixelCount * 4));
             SizeType pos = 14;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 if (input.SubView(pos).StartsWith(StringView(
                         "\x00\x00\x00\x00\x00\x00\x01", 7)))

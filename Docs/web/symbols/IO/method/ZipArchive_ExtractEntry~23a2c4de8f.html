@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZipArchive::ExtractEntry（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ZipArchive::ExtractEntry</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Compression/Zip.h</code> · 第 686 行 · 命名空间 <code>ASL::IO::Compression</code></p>
+<h2>签名</h2>
+<pre><code>bool ExtractEntry(const String&amp; fullName, Collections::List&lt;Byte&gt;&amp; output) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>ExtractEntry</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ZipArchive</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>fullName</code></td><td><code>const String&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr><tr><td><code>output</code></td><td><code>Collections::List&lt;Byte&gt;&amp;</code></td><td>输出缓冲；成功时被写入结果。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Compression/Zip.h&quot;
+
+// 准备 output（类型 Collections::List&lt;Byte&gt;&amp;）
+using ExampleType = ASL::IO::Compression::ZipArchive;
+ExampleType instance{};
+instance.ExtractEntry(ASL::String(&quot;value&quot;), output);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/ZipArchive_ZipArchive~004870e00e.html">ZipArchive::ZipArchive</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_Open~bffd693357.html">ZipArchive::Open</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_OpenFromMemory~39175e4c8c.html">ZipArchive::OpenFromMemory</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_Close~6ab3fe627b.html">ZipArchive::Close</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_IsOpen~a19a6c5627.html">ZipArchive::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_Mode~2303830ead.html">ZipArchive::Mode</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_EntryCount~5ca9302b00.html">ZipArchive::EntryCount</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_EntryAt~ad7d62f165.html">ZipArchive::EntryAt</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_Entries~7208056ce5.html">ZipArchive::Entries</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_Contains~51d0123c20.html">ZipArchive::Contains</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_FindEntry~6441200aab.html">ZipArchive::FindEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_ExtractEntry~6434f33079.html">ZipArchive::ExtractEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_ExtractEntry~23a2c4de8f.html">ZipArchive::ExtractEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_ExtractToDirectory~5d7bd34293.html">ZipArchive::ExtractToDirectory</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_AddEntry~6c8a45335e.html">ZipArchive::AddEntry</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_AddDirectory~44224c21a5.html">ZipArchive::AddDirectory</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_ToBytes~53e6e7cead.html">ZipArchive::ToBytes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/ZipArchive_SaveTo~c0deed5e49.html">ZipArchive::SaveTo</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -96,7 +96,8 @@ namespace ASL::Security
                 return false;
             }
             UInt32 parsed = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char character = text[index];
                 if (character < '0' || character > '9')
@@ -273,7 +274,8 @@ namespace ASL::Security
             String text;
             SecretSharingDetail::AppendHexByte(text, Index);
             text.PushBack(':');
-            for (SizeType index = 0; index < Data.Count(); ++index)
+            const SizeType DataCount = Data.Count();
+            for (SizeType index = 0; index < DataCount; ++index)
             {
                 SecretSharingDetail::AppendHexByte(text, Data[index]);
             }

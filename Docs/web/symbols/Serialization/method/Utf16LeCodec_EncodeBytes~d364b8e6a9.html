@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utf16LeCodec::EncodeBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Serialization.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Serialization.html">Serialization</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Utf16LeCodec::EncodeBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Serialization/Utf16LeCodec.h</code> · 第 86 行 · 命名空间 <code>ASL::Serialization</code></p>
+<h2>签名</h2>
+<pre><code>static bool EncodeBytes(StringView utf8, String&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把 UTF-8 文本编码为 UTF-16LE 字节流（不含 BOM）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::EncodeBytes(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>utf8</code></td><td><code>StringView</code></td><td>UTF-8 文本。</td></tr><tr><td><code>output</code></td><td><code>String&amp;</code></td><td>输出字符串（先清空，内容为原始字节）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：合法返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Serialization/Utf16LeCodec.h&quot;
+
+ASL::String output{};
+ASL::Serialization::Utf16LeCodec::EncodeBytes(ASL::StringView(&quot;value&quot;), output);</code></pre>
+<h2>预期结果</h2>
+<p>合法返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Serialization/method/Utf16LeCodec_Utf16LeCodec~392c74074f.html">Utf16LeCodec::Utf16LeCodec</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf16LeCodec_Encode~2c54a16b79.html">Utf16LeCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf16LeCodec_Decode~1dfeefcb92.html">Utf16LeCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf16LeCodec_EncodeBytes~d364b8e6a9.html">Utf16LeCodec::EncodeBytes</a> <span class="badge">方法</span></li><li><a href="../../Serialization/method/Utf16LeCodec_DecodeBytes~6027c29ab9.html">Utf16LeCodec::DecodeBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -212,7 +212,8 @@ namespace ASL::Security::Claims
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         [[nodiscard]] bool HasClaim(const String& claimType, const String& claimValue) const
         {
-            for (SizeType i = 0; i < claims.Count(); ++i)
+            const SizeType claimsCount = claims.Count();
+            for (SizeType i = 0; i < claimsCount; ++i)
             {
                 if (claims[i].Type().CompareTo(claimType) == 0 &&
                     claims[i].Value().CompareTo(claimValue) == 0)
@@ -228,7 +229,8 @@ namespace ASL::Security::Claims
         /// <returns>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</returns>
         [[nodiscard]] const Claim* FindFirst(const String& claimType) const
         {
-            for (SizeType i = 0; i < claims.Count(); ++i)
+            const SizeType claimsCount = claims.Count();
+            for (SizeType i = 0; i < claimsCount; ++i)
             {
                 if (claims[i].Type().CompareTo(claimType) == 0)
                 {
@@ -244,7 +246,8 @@ namespace ASL::Security::Claims
         [[nodiscard]] Collections::List<Claim> FindAll(const String& claimType) const
         {
             Collections::List<Claim> result;
-            for (SizeType i = 0; i < claims.Count(); ++i)
+            const SizeType claimsCount = claims.Count();
+            for (SizeType i = 0; i < claimsCount; ++i)
             {
                 if (claims[i].Type().CompareTo(claimType) == 0)
                 {
@@ -356,7 +359,8 @@ namespace ASL::Security::Claims
         [[nodiscard]] Collections::List<Claim> FindAll(const String& claimType) const
         {
             Collections::List<Claim> result;
-            for (SizeType i = 0; i < identities.Count(); ++i)
+            const SizeType identitiesCount = identities.Count();
+            for (SizeType i = 0; i < identitiesCount; ++i)
             {
                 const Collections::List<Claim> found = identities[i].FindAll(claimType);
                 for (SizeType c = 0; c < found.Count(); ++c)
@@ -372,7 +376,8 @@ namespace ASL::Security::Claims
         /// <returns>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</returns>
         [[nodiscard]] const Claim* FindFirst(const String& claimType) const
         {
-            for (SizeType i = 0; i < identities.Count(); ++i)
+            const SizeType identitiesCount = identities.Count();
+            for (SizeType i = 0; i < identitiesCount; ++i)
             {
                 const Claim* claim = identities[i].FindFirst(claimType);
                 if (claim != nullptr)
@@ -389,7 +394,8 @@ namespace ASL::Security::Claims
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         [[nodiscard]] bool HasClaim(const String& claimType, const String& claimValue) const
         {
-            for (SizeType i = 0; i < identities.Count(); ++i)
+            const SizeType identitiesCount = identities.Count();
+            for (SizeType i = 0; i < identitiesCount; ++i)
             {
                 if (identities[i].HasClaim(claimType, claimValue))
                 {

@@ -122,6 +122,7 @@ namespace ASL::IO::Compression
                              const String& originalName = String())
         {
             output.Clear();
+            output.Reserve(originalName.Length());
 
             // ---- 固定 10 字节头 ----
             output.PushBack(0x1F);
@@ -139,7 +140,8 @@ namespace ASL::IO::Compression
 
             if (!originalName.IsEmpty())
             {
-                for (SizeType i = 0; i < originalName.Length(); ++i)
+                const SizeType originalNameLength = originalName.Length();
+                for (SizeType i = 0; i < originalNameLength; ++i)
                 {
                     output.PushBack(static_cast<Byte>(originalName[i]));
                 }

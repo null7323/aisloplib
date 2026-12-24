@@ -127,7 +127,8 @@ namespace ASL::Caching
         /// <returns>下标或 -1。</returns>
         [[nodiscard]] Int64 IndexOf(const String& key) const
         {
-            for (SizeType index = 0; index < entries.Count(); ++index)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType index = 0; index < entriesCount; ++index)
             {
                 if (entries[index].Key == key)
                 {

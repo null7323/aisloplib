@@ -75,7 +75,8 @@ namespace ASL::Net
             port = 0;
             if (text.Length() == 0 || text.Length() > 5) { return false; }
             UInt32 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text.Data()[i];
                 if (ch < '0' || ch > '9') { return false; }

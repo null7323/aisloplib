@@ -26,7 +26,8 @@ namespace ASL::Serialization
             if (maxFields == 0) { return false; }
             bool inQuotes = false;
             fields[0].Clear();
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 const char ch = line[i];
                 if (inQuotes)

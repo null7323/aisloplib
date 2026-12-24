@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CronExpression::TryParse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Time.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Time.html">Time</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CronExpression::TryParse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Time/CronExpression.h</code> · 第 564 行 · 命名空间 <code>ASL::Time</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryParse(StringView text, CronExpression&amp; result)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析 5 段或 6 段 Cron 表达式。失败时不改动 。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryParse(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>StringView</code></td><td>表达式文本，允许首尾空白。</td></tr><tr><td><code>result</code></td><td><code>CronExpression&amp;</code></td><td>解析结果。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Time/CronExpression.h&quot;
+
+ASL::CronExpression result{};
+ASL::Time::CronExpression::TryParse(ASL::StringView(&quot;value&quot;), result);</code></pre>
+<h2>预期结果</h2>
+<p>成功时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Time/method/CronExpression_CronExpression~82559996ff.html">CronExpression::CronExpression</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronExpression_TryParse~4d7098b41b.html">CronExpression::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronExpression_Parse~5de65539a7.html">CronExpression::Parse</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronExpression_TryGetNextAfter~15b934e64b.html">CronExpression::TryGetNextAfter</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronExpression_TryGetPreviousBefore~c14da4b8b7.html">CronExpression::TryGetPreviousBefore</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronExpression_HasSecondsField~f8b0cabea7.html">CronExpression::HasSecondsField</a> <span class="badge">方法</span></li><li><a href="../../Time/method/CronExpression_ToString~a3aaa1d45b.html">CronExpression::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -382,7 +382,8 @@ namespace ASL::Collections
                 return false;
             }
             SizeType right = 0;
-            for (SizeType left = 0; left < items.Count(); ++left)
+            const SizeType itemsCount = items.Count();
+            for (SizeType left = 0; left < itemsCount; ++left)
             {
                 while (right < other.items.Count() &&
                        compare(other.items[right], items[left]))
@@ -432,7 +433,8 @@ namespace ASL::Collections
             {
                 return false;
             }
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (!Equivalent(items[i], other.items[i]))
                 {

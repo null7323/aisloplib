@@ -18,7 +18,8 @@ namespace ASL::Serialization
         /// <returns>需要加引号返回 true。</returns>
         [[nodiscard]] static bool NeedsQuotes(StringView field, char delimiter = ',') noexcept
         {
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 const char ch = field[i];
                 if (ch == delimiter || ch == '"' || ch == '\r' || ch == '\n') { return true; }
@@ -35,7 +36,8 @@ namespace ASL::Serialization
             const SizeType start = output.Length();
             const bool quote = NeedsQuotes(field, delimiter);
             if (quote) { output.PushBack('"'); }
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 if (quote && field[i] == '"') { output.PushBack('"'); }
                 output.PushBack(field[i]);
@@ -74,6 +76,7 @@ namespace ASL::Serialization
                                 char delimiter = ',')
         {
             output.Clear();
+            output.Reserve(count);
             if (fields != nullptr)
             {
                 for (SizeType i = 0; i < count; ++i)

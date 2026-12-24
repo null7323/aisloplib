@@ -281,7 +281,8 @@ namespace ASL::Formats
                                             const std::string& name,
                                             SizeType& index)
         {
-            for (SizeType position = 0; position < format.size(); ++position)
+            const SizeType formatSize = format.size();
+            for (SizeType position = 0; position < formatSize; ++position)
             {
                 if (Lower(format[position]) == Lower(name))
                 {
@@ -470,7 +471,8 @@ namespace ASL::Formats
             const std::vector<std::string>& fields)
         {
             std::string result;
-            for (SizeType index = 0; index < fields.size(); ++index)
+            const SizeType fieldsSize = fields.size();
+            for (SizeType index = 0; index < fieldsSize; ++index)
             {
                 if (index != 0)
                 {

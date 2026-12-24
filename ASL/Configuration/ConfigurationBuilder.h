@@ -807,7 +807,8 @@ namespace ASL::Configuration
         [[nodiscard]] Collections::List<String> Keys() const
         {
             Collections::Dictionary<String, bool> seen;
-            for (SizeType i = 0; i < providers.Count(); ++i)
+            const SizeType providersCount = providers.Count();
+            for (SizeType i = 0; i < providersCount; ++i)
             {
                 const Collections::List<String> providerKeys = providers[i]->Keys();
                 for (SizeType j = 0; j < providerKeys.Count(); ++j)

@@ -21,7 +21,8 @@ namespace ASL::Net
         {
             name.Clear(); value.Clear();
             SizeType eq = InvalidIndex;
-            for (SizeType i = 0; i < header.Length(); ++i)
+            const SizeType headerLength = header.Length();
+            for (SizeType i = 0; i < headerLength; ++i)
             {
                 if (header[i] == ';') { break; }
                 if (header[i] == '=' && eq == InvalidIndex) { eq = i; }

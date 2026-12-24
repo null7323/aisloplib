@@ -106,7 +106,8 @@ namespace ASL::Formats
             SizeType candidateIndex = 0;
             SizeType starAt = StringView::NPos;
             SizeType starCandidate = 0;
-            while (candidateIndex < candidate.Length())
+            const SizeType candidateLength = candidate.Length();
+            while (candidateIndex < candidateLength)
             {
                 bool matched = false;
                 if (patternIndex < pattern.Length())

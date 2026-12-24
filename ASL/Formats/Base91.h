@@ -100,7 +100,8 @@ namespace ASL::Formats
             unsigned int accumulator = 0;
             int bitCount = 0;
             int pending = -1;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch >= 128 || map[ch] < 0)

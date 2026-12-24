@@ -237,7 +237,8 @@ namespace ASL::CodeDom
             {
                 if (i != 0)
                 {
-                    for (SizeType j = 0; j < separator.Length(); ++j)
+                    const SizeType separatorLength = separator.Length();
+                    for (SizeType j = 0; j < separatorLength; ++j)
                     {
                         output.PushBack(separator[j]);
                     }
@@ -260,7 +261,8 @@ namespace ASL::CodeDom
                                                      String& output)
         {
             SizeType length = 2;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 ++length;
                 if (text[i] == quote) { ++length; }
@@ -286,12 +288,14 @@ namespace ASL::CodeDom
         {
             output.Reserve(output.Length() + text.Length() + eol.Length());
             SizeType added = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 output.PushBack(text[i]);
                 ++added;
             }
-            for (SizeType i = 0; i < eol.Length(); ++i)
+            const SizeType eolLength = eol.Length();
+            for (SizeType i = 0; i < eolLength; ++i)
             {
                 output.PushBack(eol[i]);
                 ++added;
@@ -363,7 +367,8 @@ namespace ASL::CodeDom
             output.Clear();
             output.Reserve(text.Length() + 4);
             bool previousLowerOrDigit = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '-' || ch == ' ' || ch == '.' || ch == '/')
@@ -432,7 +437,8 @@ namespace ASL::CodeDom
             output.Clear();
             output.Reserve(text.Length());
             bool capitalize = true;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (!IsPart(ch) || ch == '_')
@@ -474,7 +480,8 @@ namespace ASL::CodeDom
         {
             output.Clear();
             output.Reserve(text.Length() + 1);
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (i == 0)
@@ -560,7 +567,8 @@ namespace ASL::CodeDom
         {
             if (ns.IsEmpty()) { return 0; }
             SizeType count = 1;
-            for (SizeType i = 0; i < ns.Length(); ++i)
+            const SizeType nsLength = ns.Length();
+            for (SizeType i = 0; i < nsLength; ++i)
             {
                 if (ns[i] == '.') { ++count; }
             }
@@ -1023,6 +1031,7 @@ namespace ASL::CodeDom
                                                String& output)
         {
             output.Clear();
+            output.Reserve(code.Length());
             AppendUInt(output, line);
             output.PushBack(':');
             AppendUInt(output, column);
@@ -1106,7 +1115,8 @@ namespace ASL::CodeDom
         static void Append(String& output, StringView text)
         {
             output.Reserve(output.Length() + text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 output.PushBack(text[i]);
             }
@@ -1202,7 +1212,8 @@ namespace ASL::CodeDom
                 }
                 return allowed;
             }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 buffer_[length_++] = text[i];
             }
@@ -1328,6 +1339,7 @@ namespace ASL::CodeDom
         [[nodiscard]] static SizeType EscapeCSharp(StringView name, String& output)
         {
             output.Clear();
+            output.Reserve(name.Length());
             const bool prefix = IsCSharpKeyword(name) ||
                                 (!name.IsEmpty() && name[0] >= '0' && name[0] <= '9');
             if (prefix) { output.PushBack('@'); }
@@ -1342,8 +1354,10 @@ namespace ASL::CodeDom
         [[nodiscard]] static SizeType EscapeSql(StringView name, String& output)
         {
             output.Clear();
+            output.Reserve(name.Length());
             output.PushBack('[');
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 if (name[i] == ']') { output.PushBack(']'); }
                 output.PushBack(name[i]);
@@ -1360,8 +1374,10 @@ namespace ASL::CodeDom
                                                        String& output)
         {
             output.Clear();
+            output.Reserve(name.Length());
             output.PushBack('`');
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 if (name[i] == '`') { output.PushBack('`'); }
                 output.PushBack(name[i]);
@@ -1421,7 +1437,8 @@ namespace ASL::CodeDom
         static void Append(String& output, StringView text)
         {
             output.Reserve(output.Length() + text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 output.PushBack(text[i]);
             }
@@ -1573,7 +1590,8 @@ namespace ASL::CodeDom
                 {
                     const char quote = ch;
                     ++i;
-                    while (i < text.Length())
+                    const SizeType textLength = text.Length();
+                    while (i < textLength)
                     {
                         const char c = text[i++];
                         if (c == '\\' && i < text.Length()) { ++i; }
@@ -1799,7 +1817,8 @@ namespace ASL::CodeDom
             SizeType effectiveLength = path.Length();
             SizeType lastSeparator = InvalidIndex;
             SizeType lastDot = InvalidIndex;
-            for (SizeType index = 0; index < path.Length(); ++index)
+            const SizeType pathLength = path.Length();
+            for (SizeType index = 0; index < pathLength; ++index)
             {
                 const char ch = path[index];
                 if (ch == '/' || ch == '\\')
@@ -1874,7 +1893,8 @@ namespace ASL::CodeDom
             }
             StringView pending;
             bool hasPending = false;
-            while (position < source.Length())
+            const SizeType sourceLength = source.Length();
+            while (position < sourceLength)
             {
                 StringView line = NextLine(source, position);
                 const StringView trimmed = TrimAscii(line);
@@ -2320,7 +2340,8 @@ namespace ASL::CodeDom
         {
             if (source.IsEmpty()) { return 0; }
             SizeType lines = 1;
-            for (SizeType i = 0; i < source.Length(); ++i)
+            const SizeType sourceLength = source.Length();
+            for (SizeType i = 0; i < sourceLength; ++i)
             {
                 if (source[i] == '\n') { ++lines; }
             }
@@ -2339,7 +2360,8 @@ namespace ASL::CodeDom
             if (source.IsEmpty()) { return 0; }
             SizeType lines = 1;
             if (starts != nullptr && capacity > 0) { starts[0] = 0; }
-            for (SizeType i = 0; i < source.Length(); ++i)
+            const SizeType sourceLength = source.Length();
+            for (SizeType i = 0; i < sourceLength; ++i)
             {
                 if (source[i] == '\n')
                 {
@@ -2391,7 +2413,8 @@ namespace ASL::CodeDom
         {
             if (lineStart >= source.Length()) { return 0; }
             SizeType pos = lineStart;
-            while (pos < source.Length())
+            const SizeType sourceLength = source.Length();
+            while (pos < sourceLength)
             {
                 const char ch = source[pos];
                 if (ch == '\r' || ch == '\n') { break; }
@@ -2438,7 +2461,8 @@ namespace ASL::CodeDom
         {
             if (name.IsEmpty()) { return false; }
             SizeType tick = static_cast<SizeType>(-1);
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 if (name[i] == '`')
                 {
@@ -2473,7 +2497,8 @@ namespace ASL::CodeDom
             SizeType depth = 0;
             SizeType commas = 0;
             bool hasAngle = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '<') { ++depth; hasAngle = true; }
@@ -2500,6 +2525,7 @@ namespace ASL::CodeDom
                                                String& output)
         {
             output.Clear();
+            output.Reserve(name.Length());
             Append(output, ns);
             if (!ns.IsEmpty() && !name.IsEmpty())
             {
@@ -2530,6 +2556,7 @@ namespace ASL::CodeDom
                                                       String& output)
         {
             output.Clear();
+            output.Reserve(count);
             if (names == nullptr) { return 0; }
             for (SizeType i = 0; i < count; ++i)
             {
@@ -2543,7 +2570,8 @@ namespace ASL::CodeDom
         static void Append(String& output, StringView text)
         {
             output.Reserve(output.Length() + text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 output.PushBack(text[i]);
             }

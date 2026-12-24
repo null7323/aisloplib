@@ -17,7 +17,8 @@ namespace ASL::Serialization
         /// <returns>需要转义返回 true。</returns>
         [[nodiscard]] static bool NeedsEscape(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch < 0x20u || ch == '"' || ch == '\\') { return true; }
@@ -30,7 +31,8 @@ namespace ASL::Serialization
         [[nodiscard]] static SizeType EscapedSize(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch == '"' || ch == '\\' || ch == '\b' || ch == '\f' ||
@@ -47,8 +49,10 @@ namespace ASL::Serialization
         static SizeType Escape(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             static const char hex[] = "0123456789abcdef";
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch == '"') { output.PushBack('\\'); output.PushBack('"'); }
@@ -78,7 +82,9 @@ namespace ASL::Serialization
         [[nodiscard]] static bool Unescape(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch != '\\') { output.PushBack(ch); continue; }

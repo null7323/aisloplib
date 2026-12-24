@@ -156,7 +156,8 @@ namespace ASL::Formats
 
             SizeType line = 1;
             SizeType currentSection = static_cast<SizeType>(-1);
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 const SizeType lineStart = position;
                 while (position < text.Length() && text[position] != '\n' && text[position] != '\r')
@@ -279,7 +280,8 @@ namespace ASL::Formats
         [[nodiscard]] String Serialize() const
         {
             String output;
-            for (SizeType sectionIndex = 0; sectionIndex < sections_.Count(); ++sectionIndex)
+            const SizeType sections_Count = sections_.Count();
+            for (SizeType sectionIndex = 0; sectionIndex < sections_Count; ++sectionIndex)
             {
                 const Section& section = sections_[sectionIndex];
                 output += String("[");
@@ -598,7 +600,8 @@ namespace ASL::Formats
                 return value;
             }
             String escaped = String("\"");
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 const char ch = value[index];
                 if (ch == '"' || ch == '\\')

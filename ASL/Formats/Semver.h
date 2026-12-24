@@ -254,7 +254,8 @@ namespace ASL::Formats
             if (text.Length() == 0 || text.Length() > 10) { return false; }
             if (text.Length() > 1 && text.Data()[0] == '0') { return false; }
             Int64 result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c < '0' || c > '9') { return false; }
@@ -375,7 +376,8 @@ namespace ASL::Formats
         static bool IsNumeric(StringView text)
         {
             if (text.Length() == 0) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c < '0' || c > '9') { return false; }
@@ -471,7 +473,8 @@ namespace ASL::Formats
         bool GroupSatisfied(StringView group) const
         {
             SizeType index = 0;
-            while (index < group.Length())
+            const SizeType groupLength = group.Length();
+            while (index < groupLength)
             {
                 while (index < group.Length() &&
                        (group.Data()[index] == ' ' || group.Data()[index] == '\t' ||

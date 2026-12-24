@@ -111,7 +111,8 @@ namespace ASL::Security
             SizeType position = 0;
             bool sawIterations = false;
             bool sawLength = false;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 SizeType comma = position;
                 while (comma < text.Length() && text[comma] != ',')

@@ -28,7 +28,9 @@ namespace ASL::Net
         {
             static const char hex[] = "0123456789ABCDEF";
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const UInt8 byte = static_cast<UInt8>(text[i]);
                 if (IsUnreserved(text[i])) { output.PushBack(text[i]); }
@@ -48,7 +50,9 @@ namespace ASL::Net
         static bool DecodeComponent(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] != '%')
                 {

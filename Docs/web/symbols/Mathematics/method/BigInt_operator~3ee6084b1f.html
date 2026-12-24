@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigInt::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BigInt::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/BigInt.h</code> · 第 591 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>BigInt&amp; operator%=(const BigInt&amp; other)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>BigInt</code> 对象调用。 返回类型：<code>BigInt&amp; operator%=</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const BigInt&amp;</code></td><td>输入参数 <code>other</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BigInt&amp; operator%=</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/BigInt.h&quot;
+
+using ExampleType = ASL::Mathematics::BigInt;
+ExampleType instance{};
+instance.operator(1);</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/alias/BigInt_Limb~a437631936.html">BigInt::Limb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/alias/BigInt_DoubleLimb~e938f30a21.html">BigInt::DoubleLimb</a> <span class="badge">别名</span></li><li><a href="../../Mathematics/method/BigInt_BigInt~c40a149ae2.html">BigInt::BigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_BigInt~be3890a532.html">BigInt::BigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_BigInt~20230d49de.html">BigInt::BigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_BigInt~0384547ef0.html">BigInt::BigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_BigInt~04be99a9cd.html">BigInt::BigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_BigInt~8f8e8d9f1d.html">BigInt::BigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_BigInt~9c486a8072.html">BigInt::BigInt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Parse~52eb7456ec.html">BigInt::Parse</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Parse~fa402b98b8.html">BigInt::Parse</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Parse~b7af8ca377.html">BigInt::Parse</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Zero~7361634162.html">BigInt::Zero</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_One~3abec962ea.html">BigInt::One</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_IsZero~26ae4a368e.html">BigInt::IsZero</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_IsOne~62efa0471d.html">BigInt::IsOne</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_IsEven~3b6c867f61.html">BigInt::IsEven</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_IsOdd~15bbb268da.html">BigInt::IsOdd</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Sign~bf6a061a1d.html">BigInt::Sign</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_BitLength~578edae0d3.html">BigInt::BitLength</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_LimbCount~1ea65c993f.html">BigInt::LimbCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_GetBit~c505387f07.html">BigInt::GetBit</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_SetBit~92364082eb.html">BigInt::SetBit</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_IsPowerOfTwo~b83dd5d06e.html">BigInt::IsPowerOfTwo</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Abs~9d7c0f1ab5.html">BigInt::Abs</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Negate~2c2a93a4eb.html">BigInt::Negate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_operator~ffdfa71bc4.html">BigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_operator~530e9b158d.html">BigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_~4db8ee0417.html">BigInt::~</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Add~0dae166d64.html">BigInt::Add</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Subtract~d202c10f25.html">BigInt::Subtract</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Multiply~53c153d339.html">BigInt::Multiply</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Divide~2c22cc8d8b.html">BigInt::Divide</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_Modulo~6b52aa14b4.html">BigInt::Modulo</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_DivRem~686d40bc51.html">BigInt::DivRem</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_operator~4e66a034a6.html">BigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_operator~68f8cad9c8.html">BigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_operator~4839387e48.html">BigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_operator~20aeb87da5.html">BigInt::operator</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/BigInt_operator~4da9eb21ec.html">BigInt::operator</a> <span class="badge">方法</span></li><li class="muted">… 另有 37 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -312,7 +312,8 @@ namespace ASL::Formats
                     result[i] = result[i + 1];
                 }
                 result[result.size() - 1] = 0;
-                for (SizeType i = 0; i < generator.size(); ++i)
+                const SizeType generatorSize = generator.size();
+                for (SizeType i = 0; i < generatorSize; ++i)
                 {
                     result[i] ^= GfMultiply(generator[i], factor);
                 }
@@ -345,7 +346,8 @@ namespace ASL::Formats
             };
             append(4, 4);
             append(static_cast<Int32>(text.Length()), 8);
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 append(static_cast<Int32>(static_cast<UInt8>(text.Data()[index])), 8);
             }

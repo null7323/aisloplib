@@ -235,9 +235,10 @@ namespace ASL::Geometry
             }
             // 总数 1 + 3r(r+1)。
             result.reserve(static_cast<SizeType>(1 + 3 * radius * (radius + 1)));
+            std::vector<HexCoord> layer;
             for (Int32 ring = 0; ring <= radius; ++ring)
             {
-                const std::vector<HexCoord> layer = Ring(center, ring);
+                layer = Ring(center, ring);
                 result.insert(result.end(), layer.begin(), layer.end());
             }
             return result;

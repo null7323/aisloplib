@@ -2342,7 +2342,8 @@ namespace ASL::Gui
         friend class XamlPropertyBinderAccess;
         [[nodiscard]] static bool IsInteger(const String& text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
             }

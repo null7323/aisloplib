@@ -1311,7 +1311,8 @@ namespace ASL::Scripting
         [[nodiscard]] static UInt32 Hash(StringView text) noexcept
         {
             UInt32 state = 2166136261u;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 state ^= static_cast<UInt32>(static_cast<unsigned char>(text[i]));
                 state *= 16777619u;

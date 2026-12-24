@@ -99,9 +99,11 @@ namespace ASL::Formats
         static bool DecodeBase64Url(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             UInt32 buffer = 0;
             int bits = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch == '=') { break; }

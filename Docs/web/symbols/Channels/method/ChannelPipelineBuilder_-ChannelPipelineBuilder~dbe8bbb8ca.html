@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChannelPipelineBuilder::~ChannelPipelineBuilder（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Channels.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Channels.html">Channels</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ChannelPipelineBuilder::~ChannelPipelineBuilder</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Channels/ChannelPipeline.h</code> · 第 454 行 · 命名空间 <code>ASL::Channels</code></p>
+<h2>签名</h2>
+<pre><code>~ChannelPipelineBuilder()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>析构：释放本对象持有的全部通道。</p><h3>补充说明</h3><p>通道归 builder 所有，Build() 返回的 reader 指针指向这些通道内部的 读端对象，因此 builder 析构（或再次调用 Source 重建）后该指针失效； 需要延长生命周期时请把元素读完再销毁 builder。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ChannelPipelineBuilder</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Channels/ChannelPipeline.h&quot;
+
+using ExampleType = ASL::Channels::ChannelPipelineBuilder;
+ExampleType instance{};
+instance.~ChannelPipelineBuilder();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Channels/method/ChannelPipelineBuilder_ChannelPipelineBuilder~c1918a7af3.html">ChannelPipelineBuilder::ChannelPipelineBuilder</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_-ChannelPipelineBuilder~dbe8bbb8ca.html">ChannelPipelineBuilder::~ChannelPipelineBuilder</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_Source~4bb7e16d73.html">ChannelPipelineBuilder::Source</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_Map~f0a73b610d.html">ChannelPipelineBuilder::Map</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_Where~f1f703a0e1.html">ChannelPipelineBuilder::Where</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_Build~fa3dae0942.html">ChannelPipelineBuilder::Build</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_Input~83d4dd5297.html">ChannelPipelineBuilder::Input</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_StageCount~7b895c1a9e.html">ChannelPipelineBuilder::StageCount</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_FilteredCount~db67eb9cec.html">ChannelPipelineBuilder::FilteredCount</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_Step~6dc980b97d.html">ChannelPipelineBuilder::Step</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPipelineBuilder_Complete~e4dc146e63.html">ChannelPipelineBuilder::Complete</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

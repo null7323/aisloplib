@@ -85,7 +85,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             Collections::List<Collections::List<Byte>> decoded;
             SizeType offset = 0;
-            while (offset < text.Length())
+            const SizeType textLength = text.Length();
+            while (offset < textLength)
             {
                 Collections::List<Byte> value;
                 SizeType next = offset;

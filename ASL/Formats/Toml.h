@@ -438,7 +438,8 @@ namespace ASL::Formats::Toml
         /// <returns>未找到返回 nullptr。</returns>
         [[nodiscard]] const Value* TryGet(StringView key) const noexcept
         {
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 if (entries[i].Key == key) { return &entries[i].Value; }
             }

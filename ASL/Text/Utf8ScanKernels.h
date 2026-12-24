@@ -18,7 +18,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsValid(StringView text) noexcept
         {
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 UInt32 codePoint = 0;
                 SizeType consumed = 0;
@@ -33,7 +34,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType CodePointCount(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if ((static_cast<UInt8>(text[i]) & 0xC0u) != 0x80u) { ++total; }
             }

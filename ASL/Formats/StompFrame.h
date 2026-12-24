@@ -41,7 +41,8 @@ namespace ASL::Formats
             if (result.Command.IsEmpty()) { return false; }
             SizeType offset = firstBreak + 1;
             bool bodyStarted = false;
-            while (offset < text.Length())
+            const SizeType textLength = text.Length();
+            while (offset < textLength)
             {
                 const SizeType lineBreak = text.IndexOf('\n', offset);
                 const SizeType lineEnd = lineBreak == StringView::NPos ? text.Length() : lineBreak;
@@ -72,7 +73,8 @@ namespace ASL::Formats
             const SizeType firstBreak = text.IndexOf('\n');
             if (firstBreak == StringView::NPos) { return StringView(); }
             SizeType offset = firstBreak + 1;
-            while (offset < text.Length())
+            const SizeType textLength = text.Length();
+            while (offset < textLength)
             {
                 const SizeType lineBreak = text.IndexOf('\n', offset);
                 const SizeType lineEnd = lineBreak == StringView::NPos ? text.Length() : lineBreak;

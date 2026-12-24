@@ -35,7 +35,8 @@ namespace ASL::Formats
         [[nodiscard]] String JoinedPath(char separator = '/') const
         {
             String result;
-            for (SizeType index = 0; index < Path.Count(); ++index)
+            const SizeType PathCount = Path.Count();
+            for (SizeType index = 0; index < PathCount; ++index)
             {
                 if (index > 0) { result.PushBack(separator); }
                 result.Append(Path[index]);
@@ -85,7 +86,8 @@ namespace ASL::Formats
         {
             if (!IsMultiFile) { return SingleFileLength; }
             Int64 total = 0;
-            for (SizeType index = 0; index < Files.Count(); ++index)
+            const SizeType FilesCount = Files.Count();
+            for (SizeType index = 0; index < FilesCount; ++index)
             {
                 total += Files[index].Length;
             }
@@ -178,7 +180,8 @@ namespace ASL::Formats
             if (AnnounceList.Count() > 0)
             {
                 BencodeValue tiers = BencodeValue::MakeList();
-                for (SizeType tierIndex = 0; tierIndex < AnnounceList.Count(); ++tierIndex)
+                const SizeType AnnounceListCount = AnnounceList.Count();
+                for (SizeType tierIndex = 0; tierIndex < AnnounceListCount; ++tierIndex)
                 {
                     BencodeValue tier = BencodeValue::MakeList();
                     const Collections::List<String>& urls = AnnounceList[tierIndex];

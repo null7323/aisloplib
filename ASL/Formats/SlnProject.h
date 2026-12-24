@@ -35,9 +35,11 @@ namespace ASL::Formats
                               String* formatVersion = nullptr)
         {
             projects.Clear();
+            projects.Reserve(text.Length());
             if (formatVersion != nullptr) { formatVersion->Clear(); }
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n'
@@ -127,7 +129,8 @@ namespace ASL::Formats
         static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left.Data()[index];
                 char b = right.Data()[index];

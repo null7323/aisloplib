@@ -257,7 +257,8 @@ namespace ASL::Gui
         [[nodiscard]] static String Normalize(const String& value)
         {
             String result;
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char character = value[i];
                 if (character >= 'A' && character <= 'Z')
@@ -700,7 +701,8 @@ namespace ASL::Gui
         void WarmUp(StringView text)
         {
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 SizeType consumed = 0;
                 const UInt32 codePoint =

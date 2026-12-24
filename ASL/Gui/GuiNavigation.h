@@ -469,7 +469,8 @@ namespace ASL::Gui
         /// <returns>在集合中返回 true。</returns>
         [[nodiscard]] bool IsItemSelected(const TreeViewItem* item) const noexcept
         {
-            for (SizeType index = 0; index < selectedItems.Count(); ++index)
+            const SizeType selectedItemsCount = selectedItems.Count();
+            for (SizeType index = 0; index < selectedItemsCount; ++index)
             {
                 if (selectedItems[index] == item) { return true; }
             }
@@ -511,7 +512,8 @@ namespace ASL::Gui
         [[nodiscard]] Collections::List<TreeViewItem*> FlattenVisible() const
         {
             Collections::List<TreeViewItem*> output;
-            for (SizeType index = 0; index < items.Count(); ++index)
+            const SizeType itemsCount = items.Count();
+            for (SizeType index = 0; index < itemsCount; ++index)
             {
                 CollectVisible(items[index], output);
             }
@@ -560,7 +562,8 @@ namespace ASL::Gui
         /// <returns>节点指针；未找到为 nullptr。</returns>
         [[nodiscard]] TreeViewItem* FindByText(const String& text) const
         {
-            for (SizeType index = 0; index < items.Count(); ++index)
+            const SizeType itemsCount = items.Count();
+            for (SizeType index = 0; index < itemsCount; ++index)
             {
                 TreeViewItem* found = FindByTextRecursive(items[index], text);
                 if (found != nullptr) { return found; }
@@ -852,7 +855,8 @@ namespace ASL::Gui
                                                        const String& prefix) noexcept
         {
             if (prefix.Length() > text.Length()) { return false; }
-            for (SizeType index = 0; index < prefix.Length(); ++index)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType index = 0; index < prefixLength; ++index)
             {
                 char left = text[index];
                 char right = prefix[index];
@@ -922,7 +926,8 @@ namespace ASL::Gui
             {
                 top = top->parentItem;
             }
-            for (SizeType index = 0; index < items.Count(); ++index)
+            const SizeType itemsCount = items.Count();
+            for (SizeType index = 0; index < itemsCount; ++index)
             {
                 if (items[index] == top)
                 {
@@ -2096,7 +2101,8 @@ namespace ASL::Gui
         {
             Int32 width = MinPanelWidth;
             Int32 height = 0;
-            for (SizeType index = 0; index < items.Count(); ++index)
+            const SizeType itemsCount = items.Count();
+            for (SizeType index = 0; index < itemsCount; ++index)
             {
                 const MenuItem* item = items[index];
                 if (!item->IsSeparator && item->MeasureWidth() > width)

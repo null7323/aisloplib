@@ -39,7 +39,8 @@ namespace ASL::Text
             value = 0;
             if (text.Length() == 0) { return false; }
             UInt64 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const Int32 digit = Value(text.Data()[i]);
                 if (digit < 0) { return false; }
@@ -85,7 +86,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType CountDigits(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 total += IsDigit(text.Data()[i]) ? 1u : 0u;
             }

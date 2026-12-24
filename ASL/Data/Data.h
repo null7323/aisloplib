@@ -324,7 +324,8 @@ namespace ASL::Data
                                                char delimiter = ',',
                                                char quote = '"') noexcept
         {
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 const char ch = field[i];
                 if (ch == delimiter || ch == quote || ch == '\r' || ch == '\n')
@@ -349,7 +350,8 @@ namespace ASL::Data
                 return;
             }
             SizeType quotes = 0;
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 if (field[i] == quote) { ++quotes; }
             }
@@ -570,7 +572,9 @@ namespace ASL::Data
                                    char quote = '"')
         {
             output.Clear();
-            for (SizeType i = 0; i < inner.Length(); ++i)
+            output.Reserve(inner.Length());
+            const SizeType innerLength = inner.Length();
+            for (SizeType i = 0; i < innerLength; ++i)
             {
                 if (inner[i] == quote && i + 1 < inner.Length() && inner[i + 1] == quote)
                 {
@@ -780,6 +784,7 @@ namespace ASL::Data
                           bool trim = true)
         {
             fields.Clear();
+            fields.Reserve(line.Length());
             if (widths == nullptr || fieldCount == 0) { return false; }
             SizeType position = 0;
             for (SizeType index = 0; index < fieldCount; ++index)
@@ -827,6 +832,7 @@ namespace ASL::Data
                                SizeType count, String& output, char pad = ' ')
         {
             output.Clear();
+            output.Reserve(count);
             if (fields == nullptr || widths == nullptr || count == 0) { return 0; }
             for (SizeType index = 0; index < count; ++index)
             {
@@ -889,7 +895,8 @@ namespace ASL::Data
             UInt32 fractionDigits = 0;
             bool afterDot = false;
             bool sawDigit = false;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 const char ch = text[pos];
                 if (ch >= '0' && ch <= '9')
@@ -1069,7 +1076,8 @@ namespace ASL::Data
             if (text.IsEmpty()) { return false; }
             SizeType colon1 = InvalidIndex;
             SizeType colon2 = InvalidIndex;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] != ':') { continue; }
                 if (colon1 == InvalidIndex)

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TemplatedControl::~TemplatedControl（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TemplatedControl::~TemplatedControl</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiTemplates.h</code> · 第 435 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>~TemplatedControl() override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>销毁时先清空模板树。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TemplatedControl</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiTemplates.h&quot;
+
+using ExampleType = ASL::Gui::TemplatedControl;
+ExampleType instance{};
+instance.~TemplatedControl();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/TemplatedControl_GetTypeName~23259fb1a9.html">TemplatedControl::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TemplatedControl_-TemplatedControl~22a1c0514f.html">TemplatedControl::~TemplatedControl</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TemplatedControl_SetTemplate~e86f383b5a.html">TemplatedControl::SetTemplate</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TemplatedControl_Template~b40a0f6383.html">TemplatedControl::Template</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TemplatedControl_ApplyTemplate~c92d91a42a.html">TemplatedControl::ApplyTemplate</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TemplatedControl_TemplateRoot~0e755dce8f.html">TemplatedControl::TemplateRoot</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TemplatedControl_MeasureOverride~d8bd5b5f89.html">TemplatedControl::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TemplatedControl_ArrangeOverride~50420c682a.html">TemplatedControl::ArrangeOverride</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

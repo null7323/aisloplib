@@ -280,7 +280,8 @@ namespace ASL::Collections::Frozen
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         [[nodiscard]] bool ContainsValue(const TValue& value) const
         {
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 if (entries[i].Value == value)
                 {
@@ -354,7 +355,8 @@ namespace ASL::Collections::Frozen
         {
             Collections::List<TKey> keys;
             keys.Reserve(entries.Count());
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 keys.PushBack(entries[i].Key);
             }
@@ -367,7 +369,8 @@ namespace ASL::Collections::Frozen
         {
             Collections::List<TValue> values;
             values.Reserve(entries.Count());
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 values.PushBack(entries[i].Value);
             }

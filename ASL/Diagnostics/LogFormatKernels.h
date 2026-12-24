@@ -56,8 +56,10 @@ namespace ASL::Diagnostics
         static SizeType EscapeValue(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             static const char hex[] = "0123456789ABCDEF";
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch == '\\') { output.PushBack('\\'); output.PushBack('\\'); }
@@ -82,7 +84,8 @@ namespace ASL::Diagnostics
         [[nodiscard]] static SizeType CountLinesStartingWith(StringView text, StringView prefix) noexcept
         {
             SizeType count = 0, position = 0;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 SizeType end = position;
                 while (end < text.Length() && text[end] != '\n') { ++end; }
@@ -106,7 +109,9 @@ namespace ASL::Diagnostics
         static SizeType PadRight(StringView text, SizeType width, char fill, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i) { output.PushBack(text[i]); }
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i) { output.PushBack(text[i]); }
             for (SizeType i = text.Length(); i < width; ++i) { output.PushBack(fill); }
             return output.Length();
         }

@@ -387,7 +387,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("SupportVectorMachineModel is not fitted");
             }
             Float64 score = bias_;
-            for (SizeType i = 0; i < supportVectors_.Count(); ++i)
+            const SizeType supportVectors_Count = supportVectors_.Count();
+            for (SizeType i = 0; i < supportVectors_Count; ++i)
             {
                 score += coefficients_[i] *
                          Kernels::Compute(kernel_, supportVectors_[i], row);
@@ -409,7 +410,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Predict(const MlDataView& data) const
         {
             MlDataView::Row result;
-            for (SizeType r = 0; r < data.Count(); ++r) { result.Add(Predict(data.Features(r))); }
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r) { result.Add(Predict(data.Features(r))); }
             return result;
         }
     };
@@ -551,7 +553,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("LinearSvmModel is not fitted");
             }
             Float64 score = bias_;
-            for (SizeType c = 0; c < weights_.Count(); ++c) { score += weights_[c] * row[c]; }
+            const SizeType weights_Count = weights_.Count();
+            for (SizeType c = 0; c < weights_Count; ++c) { score += weights_[c] * row[c]; }
             return score;
         }
 
@@ -571,7 +574,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Predict(const MlDataView& data) const
         {
             MlDataView::Row result;
-            for (SizeType r = 0; r < data.Count(); ++r) { result.Add(Predict(data.Features(r))); }
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r) { result.Add(Predict(data.Features(r))); }
             return result;
         }
     };

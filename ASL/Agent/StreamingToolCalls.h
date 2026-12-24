@@ -170,7 +170,8 @@ namespace ASL::Agent
         [[nodiscard]] Serialization::JsonValue ToRawResponse() const
         {
             Serialization::JsonValue toolCalls = Serialization::JsonValue::MakeArray();
-            for (SizeType position = 0; position < calls_.Count(); ++position)
+            const SizeType calls_Count = calls_.Count();
+            for (SizeType position = 0; position < calls_Count; ++position)
             {
                 const StreamedToolCall& call = calls_[position];
 

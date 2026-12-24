@@ -20,9 +20,12 @@ namespace ASL::Net
         [[nodiscard]] static bool Parse(StringView value, String& mime, String& charset)
         {
             mime.Clear();
+            mime.Reserve(value.Length());
             charset.Clear();
+            charset.Reserve(value.Length());
             SizeType semi = value.Length();
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 if (value[i] == ';') { semi = i; break; }
             }

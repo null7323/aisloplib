@@ -77,7 +77,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static Fingerprint FingerprintOf(StringView text) noexcept
         {
             Fingerprint hash = 14695981039346656037ull;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 hash ^= static_cast<unsigned char>(text[i]);
                 hash *= 1099511628211ull;

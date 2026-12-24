@@ -811,6 +811,7 @@ namespace ASL::Runtime
                                                     Collections::List<Byte>& output)
         {
             output.Clear();
+            output.Reserve(length);
             UInt32 accumulator = 0;
             SizeType quartet = 0;
             int padding = 0;

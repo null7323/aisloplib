@@ -234,7 +234,8 @@ namespace ASL::Formats
         static void EncodePackBits(StringView line, String& output)
         {
             SizeType i = 0;
-            while (i < line.Length())
+            const SizeType lineLength = line.Length();
+            while (i < lineLength)
             {
                 SizeType run = 1;
                 while (i + run < line.Length() && line[i + run] == line[i] && run < 128)

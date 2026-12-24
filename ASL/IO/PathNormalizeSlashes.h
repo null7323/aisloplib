@@ -19,8 +19,10 @@ namespace ASL::IO
         static SizeType Apply(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             bool previousSlash = false;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 char ch = path[i];
                 if (ch == '\\') { ch = '/'; }

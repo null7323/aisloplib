@@ -427,7 +427,8 @@ namespace ASL::Xml
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         inline void AppendEscapedText(StringBuilder& builder, const String& text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {
@@ -445,7 +446,8 @@ namespace ASL::Xml
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         inline void AppendEscapedAttribute(StringBuilder& builder, const String& text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {

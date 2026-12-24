@@ -162,7 +162,8 @@ namespace ASL::MachineLearning
         {
             std::vector<UInt32> symbols;
             symbols.reserve(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 symbols.push_back(static_cast<UInt32>(
                     static_cast<UInt8>(text[i])));

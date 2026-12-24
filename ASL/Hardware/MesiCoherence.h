@@ -339,7 +339,8 @@ namespace ASL::Hardware
             const UInt64 tag = TagOf(address);
             const SizeType coreIndex =
                 caches_.empty() ? 0 : static_cast<SizeType>(except) % caches_.size();
-            for (SizeType i = 0; i < caches_.size(); ++i)
+            const SizeType caches_Size = caches_.size();
+            for (SizeType i = 0; i < caches_Size; ++i)
             {
                 if (i == coreIndex)
                 {

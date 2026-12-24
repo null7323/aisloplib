@@ -110,7 +110,8 @@ namespace ASL::Net::Mail
         {
             SizeType at = InvalidIndex;
             Int32 atCount = 0;
-            for (SizeType i = 0; i < address.Length(); ++i)
+            const SizeType addressLength = address.Length();
+            for (SizeType i = 0; i < addressLength; ++i)
             {
                 if (address[i] == '@')
                 {
@@ -226,9 +227,12 @@ namespace ASL::Net::Mail
         [[nodiscard]] Collections::List<MailAddress> AllRecipients() const
         {
             Collections::List<MailAddress> recipients;
-            for (SizeType i = 0; i < to.Count(); ++i) recipients.PushBack(to[i]);
-            for (SizeType i = 0; i < cc.Count(); ++i) recipients.PushBack(cc[i]);
-            for (SizeType i = 0; i < bcc.Count(); ++i) recipients.PushBack(bcc[i]);
+            const SizeType toCount = to.Count();
+            for (SizeType i = 0; i < toCount; ++i) recipients.PushBack(to[i]);
+            const SizeType ccCount = cc.Count();
+            for (SizeType i = 0; i < ccCount; ++i) recipients.PushBack(cc[i]);
+            const SizeType bccCount = bcc.Count();
+            for (SizeType i = 0; i < bccCount; ++i) recipients.PushBack(bcc[i]);
             return recipients;
         }
 

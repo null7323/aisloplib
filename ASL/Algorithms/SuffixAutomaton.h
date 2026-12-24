@@ -287,7 +287,8 @@ namespace ASL::Algorithms
             }
 
             Int32 state = 0;
-            for (SizeType index = 0; index < pattern.Length(); ++index)
+            const SizeType patternLength = pattern.Length();
+            for (SizeType index = 0; index < patternLength; ++index)
             {
                 state = FindTransition(state, pattern[index]);
                 if (state < 0)
@@ -336,7 +337,8 @@ namespace ASL::Algorithms
             SizeType matched = 0;
             SizeType bestLength = 0;
             SizeType bestEnd = 0;
-            for (SizeType index = 0; index < other.Length(); ++index)
+            const SizeType otherLength = other.Length();
+            for (SizeType index = 0; index < otherLength; ++index)
             {
                 const char symbol = other[index];
                 Int32 next = FindTransition(state, symbol);

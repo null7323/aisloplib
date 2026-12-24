@@ -206,7 +206,8 @@ namespace ASL::Net::Http
         inline SizeType HuffmanEncodedLength(const String& text) noexcept
         {
             UInt64 totalBits = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const UInt32 symbol = static_cast<UInt32>(static_cast<unsigned char>(text[i]));
                 totalBits += HuffmanCodes[symbol].BitLength;
@@ -227,7 +228,8 @@ inline void HuffmanEncode(const String& text, TOutput& output)
         {
             UInt64 accumulator = 0;
             Int32 pendingBits = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const UInt32 symbol = static_cast<UInt32>(static_cast<unsigned char>(text[i]));
                 const UInt32 code = HuffmanCodes[symbol].Code;

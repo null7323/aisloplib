@@ -20,7 +20,8 @@ namespace ASL::Serialization
         {
             if (pos >= text.Length() || text[pos] != '"') { return false; }
             ++pos;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 const char ch = text[pos++];
                 if (ch == '\\')
@@ -62,7 +63,8 @@ namespace ASL::Serialization
                 return depth == 0;
             }
             SizeType start = pos;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 const char c = text[pos];
                 if (c == ',' || c == '}' || c == ']' || c == ' ' || c == '\n' || c == '\r' || c == '\t') { break; }
@@ -83,7 +85,8 @@ namespace ASL::Serialization
             const bool isObject = (text[pos] == '{');
             ++pos;
             SizeType count = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 while (pos < text.Length() && (text[pos] == ' ' || text[pos] == '\n' || text[pos] == '\r' || text[pos] == '\t')) { ++pos; }
                 if (pos >= text.Length()) { return 0; }

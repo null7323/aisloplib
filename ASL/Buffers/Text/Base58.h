@@ -355,7 +355,8 @@ namespace ASL::Buffers::Text
             Collections::List<Byte> result;
             UInt32 accumulator = 0;
             Int32 count = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char character = text[index];
                 if (character == 'z' && count == 0)

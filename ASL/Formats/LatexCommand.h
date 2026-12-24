@@ -29,8 +29,10 @@ namespace ASL::Formats
         static SizeType Scan(StringView text, Collections::List<LatexCommand>& commands)
         {
             commands.Clear();
+            commands.Reserve(text.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text.Data()[index];
                 if (ch == '%')
@@ -88,6 +90,7 @@ namespace ASL::Formats
         static SizeType Environments(StringView text, Collections::List<String>& environments)
         {
             environments.Clear();
+            environments.Reserve(text.Length());
             Collections::List<LatexCommand> commands;
             Scan(text, commands);
             for (SizeType index = 0; index < commands.Count(); ++index)

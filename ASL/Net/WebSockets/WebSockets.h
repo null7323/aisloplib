@@ -678,7 +678,8 @@ namespace ASL::Net::WebSockets
                 Collections::List<Byte> payload;
                 payload.PushBack(static_cast<Byte>((static_cast<UInt16>(status) >> 8) & 0xFF));
                 payload.PushBack(static_cast<Byte>(static_cast<UInt16>(status) & 0xFF));
-                for (SizeType i = 0; i < description.Length(); ++i)
+                const SizeType descriptionLength = description.Length();
+                for (SizeType i = 0; i < descriptionLength; ++i)
                 {
                     payload.PushBack(static_cast<Byte>(description[i]));
                 }
@@ -696,7 +697,8 @@ namespace ASL::Net::WebSockets
             Collections::List<Byte> payload;
             payload.PushBack(static_cast<Byte>((static_cast<UInt16>(status) >> 8) & 0xFF));
             payload.PushBack(static_cast<Byte>(static_cast<UInt16>(status) & 0xFF));
-            for (SizeType i = 0; i < description.Length(); ++i)
+            const SizeType descriptionLength = description.Length();
+            for (SizeType i = 0; i < descriptionLength; ++i)
             {
                 payload.PushBack(static_cast<Byte>(description[i]));
             }

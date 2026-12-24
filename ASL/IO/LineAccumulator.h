@@ -23,7 +23,9 @@ namespace ASL::IO
         SizeType Feed(StringView chunk, Collections::List<String>& lines)
         {
             lines.Clear();
-            for (SizeType i = 0; i < chunk.Length(); ++i)
+            lines.Reserve(chunk.Length());
+            const SizeType chunkLength = chunk.Length();
+            for (SizeType i = 0; i < chunkLength; ++i)
             {
                 const char ch = chunk[i];
                 if (ch == '\n')

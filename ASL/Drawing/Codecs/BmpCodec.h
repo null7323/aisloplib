@@ -308,6 +308,7 @@ namespace ASL::Drawing::Codecs
             const ASL::SizeType imageSize = stride * static_cast<ASL::SizeType>(height);
             const UInt32 fileSize = static_cast<UInt32>(14 + 40 + imageSize);
 
+            output.Reserve(14 + 40 + static_cast<SizeType>(imageSize));
             output.PushBack('B');
             output.PushBack('M');
             WriteUInt32(output, fileSize);

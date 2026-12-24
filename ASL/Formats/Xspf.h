@@ -59,7 +59,8 @@ namespace ASL::Formats
             bool sawRoot = false;
             bool inTrack = false;
             SizeType pos = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 if (text[pos] != '<')
                 {
@@ -289,7 +290,8 @@ namespace ASL::Formats
         [[nodiscard]] static String DecodeEntities(StringView text)
         {
             String out;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] != '&') { out.PushBack(text[index]); continue; }
                 const SizeType semi = text.IndexOf(';', index + 1);
@@ -364,7 +366,8 @@ namespace ASL::Formats
         [[nodiscard]] static String EscapeXml(StringView text)
         {
             String out;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 switch (text[index])
                 {
@@ -383,7 +386,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             Int64 value = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text[index];
                 if (ch < '0' || ch > '9') { return false; }

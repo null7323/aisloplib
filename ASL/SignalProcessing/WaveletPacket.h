@@ -328,7 +328,8 @@ namespace ASL::SignalProcessing
              */
             Collections::List<bool> split;
             split.Resize(nodes.Count(), false);
-            for (SizeType slot = 0; slot < nodes.Count(); ++slot)
+            const SizeType nodesCount = nodes.Count();
+            for (SizeType slot = 0; slot < nodesCount; ++slot)
             {
                 split[slot] = false;
             }
@@ -569,7 +570,8 @@ namespace ASL::SignalProcessing
         /// <returns>节点下标；不存在时返回 SizeType 最大值。</returns>
         [[nodiscard]] SizeType FindPath(const String& path) const noexcept
         {
-            for (SizeType slot = 0; slot < nodes.Count(); ++slot)
+            const SizeType nodesCount = nodes.Count();
+            for (SizeType slot = 0; slot < nodesCount; ++slot)
             {
                 if (nodes[slot].Path == path)
                 {

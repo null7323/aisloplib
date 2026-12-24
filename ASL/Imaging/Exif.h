@@ -535,7 +535,8 @@ namespace ASL::Imaging
         [[nodiscard]] const Entry* FindEntry(Tag tag) const noexcept
         {
             const UInt16 tagValue = static_cast<UInt16>(tag);
-            for (SizeType index = 0; index < entries.Count(); ++index)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType index = 0; index < entriesCount; ++index)
             {
                 if (entries[index].tagValue == tagValue)
                 {

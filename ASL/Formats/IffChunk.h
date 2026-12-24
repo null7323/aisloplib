@@ -34,6 +34,7 @@ namespace ASL::Formats
                                   Collections::List<IffChunk>& chunks)
         {
             chunks.Clear();
+            chunks.Reserve(count);
             if (data == nullptr) { return 0; }
             const UInt64 end = length == 0 ? count
                                            : (offset + length > count ? count : offset + length);

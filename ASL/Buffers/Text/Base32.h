@@ -117,11 +117,13 @@ namespace ASL::Buffers::Text
                                                 Collections::List<Byte>& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             const bool hex = alphabet[0] == '0';
             UInt32 buffer = 0;
             UInt32 bits = 0;
             bool sawPadding = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char character = text[i];
                 if (character == '=')

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button::Text（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>Button::Text</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/Gui.h</code> · 第 1815 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>String Text</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按钮文本。</p><h3>要点</h3><p>字段类型：<code>String Text</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/Gui.h&quot;
+
+using ExampleType = ASL::Gui::Button;
+ExampleType value{};
+auto field = value.Text;  // 字段类型：String Text</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/Button_GetTypeName~6ee91fa184.html">Button::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_GetAutomationName~5a50580db6.html">Button::GetAutomationName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Button_Text~439aebbbcf.html">Button::Text</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Button_Foreground~8ee7cad4cf.html">Button::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Button_FromArgb~8f71be1a24.html">Button::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_FromArgb~e70a3a8e53.html">Button::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_FromArgb~f8739fab99.html">Button::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_FromArgb~ee202eede6.html">Button::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Button_FontScale~cb825c673f.html">Button::FontScale</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Button_RippleEnabled~74decedd1a.html">Button::RippleEnabled</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Button_FromArgb~4c26dec9bc.html">Button::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Button_RippleDurationMs~014518fac1.html">Button::RippleDurationMs</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Button_Command~484a468ec9.html">Button::Command</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Button_RippleNowMs~f4394c3540.html">Button::RippleNowMs</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_StartRipple~243aee6661.html">Button::StartRipple</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_StartRipple~f56fe95507.html">Button::StartRipple</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_IsRippleActive~b3823951cd.html">Button::IsRippleActive</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_Button~93e3555b5c.html">Button::Button</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_SetText~ed9da06932.html">Button::SetText</a> <span class="badge">方法</span></li><li><a href="../../Gui/alias/Button_ClickToken~ff25263bc9.html">Button::ClickToken</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/Button_AddClickHandler~1d5bb58b91.html">Button::AddClickHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_RemoveClickHandler~f72333b663.html">Button::RemoveClickHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_MeasureOverride~64337bcc6b.html">Button::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_IsFocusable~f3341039fe.html">Button::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_OnKeyPressed~ddf88e1d9d.html">Button::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_OnMousePressed~e3e0d981a4.html">Button::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_OnMouseReleased~3651b152e6.html">Button::OnMouseReleased</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_OnMouseMove~d389d6c9df.html">Button::OnMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_AsButton~3363afdcaa.html">Button::AsButton</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_ApplyThemeForeground~da5b5bd65c.html">Button::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_OnRender~d74fa01a8f.html">Button::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_OnAnimationTick~b9a7b85d7f.html">Button::OnAnimationTick</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_PerformClick~62fa44fef7.html">Button::PerformClick</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Button_OnAccessKey~7747e21bbe.html">Button::OnAccessKey</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

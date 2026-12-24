@@ -41,7 +41,8 @@ namespace ASL::Net
         [[nodiscard]] static SizeType CountReplies(StringView text)
         {
             SizeType count = 0, cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 SizeType end = cursor;
                 while (end < text.Length() && text[end] != '\n') { ++end; }

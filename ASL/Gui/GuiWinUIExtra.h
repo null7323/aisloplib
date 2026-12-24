@@ -2892,7 +2892,8 @@ namespace ASL::Gui
             if (x <= 0 || Text.IsEmpty()) { return 0; }
             // 单次线性扫描：CharOffsetX 每次重新测前缀是 O(n^2)，这里只测当前字符
             Int32 offset = 0;
-            for (SizeType index = 0; index < Text.Length(); ++index)
+            const SizeType TextLength = Text.Length();
+            for (SizeType index = 0; index < TextLength; ++index)
             {
                 offset += GuiFontMetrics::MeasureWidth(
                     StringView(Text.Data() + index, 1), FontScale);

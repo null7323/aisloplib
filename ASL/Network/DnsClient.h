@@ -143,7 +143,8 @@ namespace ASL::Network
                 return false;
             }
             SizeType position = 0;
-            while (position < Rdata.Count())
+            const SizeType RdataCount = Rdata.Count();
+            while (position < RdataCount)
             {
                 const UInt8 segmentLength = Rdata[position++];
                 if (position + segmentLength > Rdata.Count())
@@ -360,7 +361,8 @@ namespace ASL::Network
             output.PushBack(static_cast<Byte>((Additional.Count() >> 8) & 0xFFu));
             output.PushBack(static_cast<Byte>(Additional.Count() & 0xFFu));
 
-            for (SizeType index = 0; index < Questions.Count(); ++index)
+            const SizeType QuestionsCount = Questions.Count();
+            for (SizeType index = 0; index < QuestionsCount; ++index)
             {
                 EncodeName(output, Questions[index].Name);
                 output.PushBack(static_cast<Byte>((Questions[index].Type >> 8) & 0xFFu));

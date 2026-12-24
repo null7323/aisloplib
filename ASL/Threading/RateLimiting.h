@@ -1209,7 +1209,8 @@ namespace ASL::Threading
             Int64 advanced = elapsed / state->segmentDuration.count();
             if (advanced >= state->segments)
             {
-                for (SizeType i = 0; i < state->usedPerSegment.Count(); ++i)
+                const SizeType segmentCount = state->usedPerSegment.Count();
+                for (SizeType i = 0; i < segmentCount; ++i)
                 {
                     state->usedPerSegment[i] = 0;
                 }

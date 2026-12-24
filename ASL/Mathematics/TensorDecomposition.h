@@ -134,7 +134,8 @@ namespace ASL::Mathematics
         [[nodiscard]] bool IsEmpty() const noexcept
         {
             if (Shape.IsEmpty() || Data.IsEmpty()) { return true; }
-            for (SizeType index = 0; index < Shape.Count(); ++index)
+            const SizeType ShapeCount = Shape.Count();
+            for (SizeType index = 0; index < ShapeCount; ++index)
             {
                 if (Shape[index] == 0) { return true; }
             }
@@ -163,7 +164,8 @@ namespace ASL::Mathematics
             if (indices.Count() != Order()) { return static_cast<T>(0); }
             const Collections::List<SizeType> strides = Strides();
             SizeType flat = 0;
-            for (SizeType index = 0; index < indices.Count(); ++index)
+            const SizeType indicesCount = indices.Count();
+            for (SizeType index = 0; index < indicesCount; ++index)
             {
                 if (indices[index] >= Shape[index]) { return static_cast<T>(0); }
                 flat += indices[index] * strides[index];
@@ -195,7 +197,8 @@ namespace ASL::Mathematics
         [[nodiscard]] T FrobeniusNorm() const
         {
             T sum = static_cast<T>(0);
-            for (SizeType index = 0; index < Data.Count(); ++index)
+            const SizeType DataCount = Data.Count();
+            for (SizeType index = 0; index < DataCount; ++index)
             {
                 sum += Data[index] * Data[index];
             }

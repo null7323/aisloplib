@@ -73,7 +73,8 @@ namespace ASL::Formats
             document.Type = static_cast<StunType>(type);
             document.TransactionId = String(input.SubView(8, 12));
             SizeType pos = 20;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 if (pos + 4 > input.Length()) { return Fail(error, "truncated attribute"); }
                 StunAttribute attribute;

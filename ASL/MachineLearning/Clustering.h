@@ -58,7 +58,8 @@ namespace ASL::MachineLearning
                                                      const std::vector<Float64>& second) noexcept
         {
             Float64 sum = 0.0;
-            for (SizeType i = 0; i < first.size(); ++i)
+            const SizeType firstSize = first.size();
+            for (SizeType i = 0; i < firstSize; ++i)
             {
                 const Float64 delta = first[i] - second[i];
                 sum += delta * delta;

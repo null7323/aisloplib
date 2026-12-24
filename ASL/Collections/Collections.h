@@ -1372,7 +1372,8 @@ namespace ASL::Collections
             if (slots_.IsEmpty()) { return false; }
             const SizeType mask = slots_.Count() - 1;
             SizeType index = static_cast<SizeType>(Mix(key)) & mask;
-            for (SizeType probe = 0; probe < slots_.Count(); ++probe)
+            const SizeType slots_Count = slots_.Count();
+            for (SizeType probe = 0; probe < slots_Count; ++probe)
             {
                 const Slot& slot = slots_[index];
                 if (slot.State == 0) { return false; }

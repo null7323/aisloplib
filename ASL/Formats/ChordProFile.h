@@ -40,7 +40,8 @@ namespace ASL::Formats
         {
             ChordProFileDocument result;
             SizeType position = 0;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 const char current = text.Data()[position];
                 if (current == '{')

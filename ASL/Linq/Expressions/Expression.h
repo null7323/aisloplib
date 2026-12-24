@@ -341,7 +341,8 @@ namespace ASL::Linq::Expressions
         /// <returns>命中时返回首个同名绑定的值；未找到返回 <c>Null</c> 型 <c>EvalValue</c>。</returns>
         [[nodiscard]] EvalValue Lookup(const String& name) const
         {
-            for (SizeType i = 0; i < bindings.Count(); ++i)
+            const SizeType bindingsCount = bindings.Count();
+            for (SizeType i = 0; i < bindingsCount; ++i)
             {
                 if (bindings[i].First.CompareTo(name) == 0)
                 {
@@ -1181,7 +1182,8 @@ namespace ASL::Linq::Expressions
         {
             StringBuilder builder;
             builder.Append("(");
-            for (SizeType i = 0; i < parameters.Count(); ++i)
+            const SizeType parametersCount = parameters.Count();
+            for (SizeType i = 0; i < parametersCount; ++i)
             {
                 if (i > 0)
                 {

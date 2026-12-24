@@ -64,7 +64,8 @@ namespace ASL::Formats
         static bool IsMd4Hex(StringView text) noexcept
         {
             if (text.Length() != HashLength) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 const bool digit = ch >= '0' && ch <= '9';
@@ -82,7 +83,8 @@ namespace ASL::Formats
         static UInt64 ToUInt64(StringView text) noexcept
         {
             UInt64 value = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch < '0' || ch > '9') { break; }

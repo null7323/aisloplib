@@ -71,7 +71,8 @@ namespace ASL::Formats
         {
             UInt32 a = 1;
             UInt32 b = 0;
-            for (SizeType i = 0; i < data.Length(); ++i)
+            const SizeType dataLength = data.Length();
+            for (SizeType i = 0; i < dataLength; ++i)
             {
                 a = (a + static_cast<unsigned char>(data[i])) % 65521u;
                 b = (b + a) % 65521u;

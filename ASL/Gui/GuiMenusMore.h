@@ -354,7 +354,8 @@ namespace ASL::Gui
                 return -1;
             }
             Int32 y = menu.Y + Padding.Top;
-            for (SizeType index = 0; index < Items.size(); ++index)
+            const SizeType ItemsSize = Items.size();
+            for (SizeType index = 0; index < ItemsSize; ++index)
             {
                 const PopupMenuItem& item = Items[index];
                 const Int32 slot = item.Separator ? SeparatorHeight

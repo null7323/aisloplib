@@ -90,7 +90,8 @@ namespace ASL::Data
             case SqlLiteralKind::Text:
             {
                 String escaped;
-                for (SizeType i = 0; i < Text.Length(); ++i)
+                const SizeType TextLength = Text.Length();
+                for (SizeType i = 0; i < TextLength; ++i)
                 {
                     if (Text[i] == '\'')
                     {
@@ -181,14 +182,16 @@ namespace ASL::Data
             case SqlStatementKind::Select:
             {
                 String result = Distinct ? String("SELECT DISTINCT ") : String("SELECT ");
-                for (SizeType i = 0; i < Columns.Count(); ++i)
+                const SizeType ColumnsCount = Columns.Count();
+                for (SizeType i = 0; i < ColumnsCount; ++i)
                 {
                     if (i != 0) { result += String(", "); }
                     result += Columns[i];
                 }
                 result += String(" FROM ") + Table;
                 AppendWhere(result);
-                for (SizeType i = 0; i < OrderBy.Count(); ++i)
+                const SizeType OrderByCount = OrderBy.Count();
+                for (SizeType i = 0; i < OrderByCount; ++i)
                 {
                     result += (i == 0) ? String(" ORDER BY ") : String(", ");
                     result += OrderBy[i].Column;
@@ -213,7 +216,8 @@ namespace ASL::Data
                 if (!AssignmentColumns.IsEmpty())
                 {
                     result += String(" (");
-                    for (SizeType i = 0; i < AssignmentColumns.Count(); ++i)
+                    const SizeType AssignmentColumnsCount = AssignmentColumns.Count();
+                    for (SizeType i = 0; i < AssignmentColumnsCount; ++i)
                     {
                         if (i != 0) { result += String(", "); }
                         result += AssignmentColumns[i];
@@ -221,7 +225,8 @@ namespace ASL::Data
                     result += String(")");
                 }
                 result += String(" VALUES (");
-                for (SizeType i = 0; i < Values.Count(); ++i)
+                const SizeType ValuesCount = Values.Count();
+                for (SizeType i = 0; i < ValuesCount; ++i)
                 {
                     if (i != 0) { result += String(", "); }
                     result += Values[i].ToSql();
@@ -232,7 +237,8 @@ namespace ASL::Data
             case SqlStatementKind::Update:
             {
                 String result = String("UPDATE ") + Table + String(" SET ");
-                for (SizeType i = 0; i < AssignmentColumns.Count(); ++i)
+                const SizeType AssignmentColumnsCount = AssignmentColumns.Count();
+                for (SizeType i = 0; i < AssignmentColumnsCount; ++i)
                 {
                     if (i != 0) { result += String(", "); }
                     result += AssignmentColumns[i] + String(" = ");
@@ -261,7 +267,8 @@ namespace ASL::Data
                 return;
             }
             target += String(" WHERE ");
-            for (SizeType i = 0; i < Where.Count(); ++i)
+            const SizeType WhereCount = Where.Count();
+            for (SizeType i = 0; i < WhereCount; ++i)
             {
                 target += ExpressionToSql(Where[i]);
             }

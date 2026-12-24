@@ -241,7 +241,8 @@ namespace ASL::MachineLearning
         /// <summary>UCB1 选择。</summary>
         [[nodiscard]] SizeType SelectUcb1() const noexcept
         {
-            for (SizeType index = 0; index < arms_.size(); ++index)
+            const SizeType arms_Size = arms_.size();
+            for (SizeType index = 0; index < arms_Size; ++index)
             {
                 if (arms_[index].Pulls == 0)
                 {

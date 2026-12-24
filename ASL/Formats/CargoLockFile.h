@@ -79,7 +79,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             SizeType result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] < '0' || text[index] > '9') { return false; }
                 result = result * 10 + static_cast<SizeType>(text[index] - '0');

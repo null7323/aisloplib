@@ -30,9 +30,11 @@ namespace ASL::Formats
                             const JsoncStripOptions& options = JsoncStripOptions())
         {
             output.Clear();
+            output.Reserve(text.Length());
             SizeType index = 0;
             bool inString = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text.Data()[index];
                 if (inString)
@@ -112,7 +114,8 @@ namespace ASL::Formats
             SizeType total = 0;
             SizeType index = 0;
             bool inString = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text.Data()[index];
                 if (inString)

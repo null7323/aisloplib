@@ -64,7 +64,8 @@ namespace ASL::Scripting
         /// <returns>存在返回 true。</returns>
         [[nodiscard]] bool NextAtOrAfter(Int32 line, Int32& foundLine) const noexcept
         {
-            for (SizeType i = 0; i < lines_.Count(); ++i)
+            const SizeType lines_Count = lines_.Count();
+            for (SizeType i = 0; i < lines_Count; ++i)
             {
                 if (lines_[i] >= line)
                 {

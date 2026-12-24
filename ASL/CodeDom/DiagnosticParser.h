@@ -643,7 +643,8 @@ namespace ASL::CodeDom
         {
             SizeType found = 0;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char character = text[index];
                 if (character != '{')

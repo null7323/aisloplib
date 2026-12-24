@@ -96,7 +96,8 @@ namespace ASL::Gui
                 value = *found;
                 return true;
             }
-            for (SizeType i = 0; i < merged.Count(); ++i)
+            const SizeType mergedCount = merged.Count();
+            for (SizeType i = 0; i < mergedCount; ++i)
             {
                 if (merged[i]->TryGetString(key, value)) { return true; }
             }
@@ -115,7 +116,8 @@ namespace ASL::Gui
                 value = *found;
                 return true;
             }
-            for (SizeType i = 0; i < merged.Count(); ++i)
+            const SizeType mergedCount = merged.Count();
+            for (SizeType i = 0; i < mergedCount; ++i)
             {
                 if (merged[i]->TryGetColor(key, value)) { return true; }
             }
@@ -675,7 +677,8 @@ namespace ASL::Gui
         /// <summary>查找状态下标；未找到返回 -1。</summary>
         [[nodiscard]] Int32 FindState(StringView name) const
         {
-            for (SizeType index = 0; index < states.Count(); ++index)
+            const SizeType statesCount = states.Count();
+            for (SizeType index = 0; index < statesCount; ++index)
             {
                 if (states[index].Name.View() == name)
                 {

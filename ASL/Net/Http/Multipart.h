@@ -92,7 +92,8 @@ namespace ASL::Net::Http
         [[nodiscard]] String FindHeader(const String& name) const
         {
             const String lowered = name.ToLower();
-            for (SizeType index = 0; index < Headers.Count(); ++index)
+            const SizeType HeadersCount = Headers.Count();
+            for (SizeType index = 0; index < HeadersCount; ++index)
             {
                 if (Headers[index].Name.ToLower() == lowered)
                 {
@@ -207,7 +208,8 @@ namespace ASL::Net::Http
         static void ParseDispositionParameters(const String& value, MultipartPart& part)
         {
             SizeType position = 0;
-            while (position < value.Length())
+            const SizeType valueLength = value.Length();
+            while (position < valueLength)
             {
                 SizeType semicolon = position;
                 while (semicolon < value.Length() && value[semicolon] != ';')

@@ -838,7 +838,8 @@ namespace ASL::Text
         [[nodiscard]] static UInt16 ParsePort(StringView text) noexcept
         {
             UInt32 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c < '0' || c > '9')

@@ -20,7 +20,9 @@ namespace ASL::Formats
         [[nodiscard]] static bool Parse(StringView line, String& key, String& value)
         {
             key.Clear();
+            key.Reserve(line.Length());
             value.Clear();
+            value.Reserve(line.Length());
             SizeType b = 0, e = line.Length();
             while (b < e && (line[b] == ' ' || line[b] == '\t')) { ++b; }
             if (b >= e || line[b] == '#') { return false; }

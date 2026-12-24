@@ -1195,7 +1195,8 @@ namespace ASL
             {
                 // 256 位位图：4 个 UInt64，建立成本固定，长串下 O(1) 判定。
                 UInt64 separatorBits[4] = {0, 0, 0, 0};
-                for (SizeType i = 0; i < separators.Length(); ++i)
+                const SizeType separatorsLength = separators.Length();
+                for (SizeType i = 0; i < separatorsLength; ++i)
                 {
                     const UInt32 code = static_cast<UInt32>(
                         static_cast<UInt8>(separators[i]));

@@ -177,7 +177,8 @@ namespace ASL::Formats
         {
             Collections::List<String> tokens;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const char ch = text[i];
                 if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') { ++i; continue; }

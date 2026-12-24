@@ -20,6 +20,7 @@ namespace ASL::Formats
         [[nodiscard]] static bool Bump(StringView version, UInt32 component, String& output)
         {
             output.Clear();
+            output.Reserve(version.Length());
             if (component > 2) { return false; }
             UInt32 parts[3] = {0, 0, 0};
             SizeType index = 0;

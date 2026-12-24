@@ -170,7 +170,8 @@ namespace ASL::Collections::ObjectModel
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] SizeType IndexOf(const T& value) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (items[i] == value)
                 {

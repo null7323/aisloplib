@@ -69,7 +69,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             Collections::List<MtlMaterial> materials;
             SizeType pos = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 SizeType end = pos;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
@@ -235,7 +236,8 @@ namespace ASL::Formats
         static void SplitTokens(const String& line, Collections::List<String>& parts)
         {
             SizeType start = 0;
-            while (start < line.Length())
+            const SizeType lineLength = line.Length();
+            while (start < lineLength)
             {
                 while (start < line.Length() && (line[start] == ' ' || line[start] == '\t')) { ++start; }
                 if (start >= line.Length()) { break; }
@@ -250,7 +252,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 63) { return false; }
             char buffer[64];
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (!((ch >= '0' && ch <= '9') || ch == '.' || ch == '-' || ch == '+' ||

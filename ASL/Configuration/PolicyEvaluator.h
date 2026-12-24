@@ -145,7 +145,8 @@ namespace ASL::Configuration
             {
                 return false;
             }
-            for (SizeType i = 0; i < pattern.Length(); ++i)
+            const SizeType patternLength = pattern.Length();
+            for (SizeType i = 0; i < patternLength; ++i)
             {
                 if (pattern[i] != value[i])
                 {

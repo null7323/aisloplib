@@ -34,7 +34,8 @@ namespace ASL::Formats
         [[nodiscard]] static String EscapeHtml(StringView text)
         {
             String result;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text.Data()[i])
                 {
@@ -309,7 +310,8 @@ namespace ASL::Formats
         {
             char marker = '\0';
             Int32 count = 0;
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 const char c = line.Data()[i];
                 if (c == ' ') { continue; }

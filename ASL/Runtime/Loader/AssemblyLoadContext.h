@@ -290,7 +290,8 @@ namespace ASL::Runtime::Loader
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] UInt32 StreamAbsoluteOffset(const String& name) const
         {
-            for (SizeType i = 0; i < streams.Count(); ++i)
+            const SizeType streamsCount = streams.Count();
+            for (SizeType i = 0; i < streamsCount; ++i)
             {
                 if (streams[i].name.CompareTo(name) == 0)
                 {

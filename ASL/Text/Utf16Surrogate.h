@@ -78,6 +78,7 @@ namespace ASL::Text
         static SizeType ToUtf8(const UInt16* units, SizeType count, String& output)
         {
             output.Clear();
+            output.Reserve(count);
             SizeType index = 0;
             while (index < count)
             {

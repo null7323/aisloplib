@@ -18,7 +18,8 @@ namespace ASL::IO
         [[nodiscard]] static UInt8 Detect(StringView text) noexcept
         {
             bool lf = false, crlf = false, cr = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {
@@ -39,7 +40,9 @@ namespace ASL::IO
         static SizeType ToLf(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\r')
@@ -58,7 +61,9 @@ namespace ASL::IO
         static SizeType ToCrlf(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\r')
@@ -82,7 +87,8 @@ namespace ASL::IO
         [[nodiscard]] static SizeType CountBreaks(StringView text) noexcept
         {
             SizeType breaks = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {
@@ -99,7 +105,8 @@ namespace ASL::IO
         [[nodiscard]] static bool HasMixedEndings(StringView text) noexcept
         {
             bool lf = false, crlf = false, cr = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {

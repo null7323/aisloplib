@@ -27,6 +27,7 @@ namespace ASL::Serialization
                                String& output)
         {
             output.Clear();
+            output.Reserve(count);
             if (names == nullptr) { return 0; }
             for (SizeType index = 0; index < count && index < 64; ++index)
             {
@@ -50,7 +51,8 @@ namespace ASL::Serialization
             flags = 0;
             if (names == nullptr) { return false; }
             SizeType position = 0;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 SizeType end = position;
                 while (end < text.Length() && text[end] != '|' && text[end] != ',') { ++end; }
@@ -93,7 +95,8 @@ namespace ASL::Serialization
                                                      StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i];
                 char b = right[i];

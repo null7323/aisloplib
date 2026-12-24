@@ -228,7 +228,8 @@ namespace ASL::Net::Security
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         static void AppendString(Collections::List<Byte>& output, const String& text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 output.PushBack(static_cast<Byte>(text[i]));
             }

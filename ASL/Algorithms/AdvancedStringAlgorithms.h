@@ -313,7 +313,8 @@ namespace ASL::Algorithms
             }
             PrefixFunction(pattern, prefix);
             SizeType matched = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 while (matched > 0 && text[i] != pattern[matched])
                 {
@@ -343,7 +344,8 @@ namespace ASL::Algorithms
             }
             UInt64 targetHash = 0;
             UInt64 windowHash = 0;
-            for (SizeType i = 0; i < pattern.Length(); ++i)
+            const SizeType patternLength = pattern.Length();
+            for (SizeType i = 0; i < patternLength; ++i)
             {
                 targetHash = (targetHash * Base + static_cast<unsigned char>(pattern[i])) % Modulus;
                 windowHash = (windowHash * Base + static_cast<unsigned char>(text[i])) % Modulus;
@@ -464,7 +466,8 @@ namespace ASL::Algorithms
                                 Collections::List<ApproximateMatch>& results)
         {
             const SizeType maxWindow = pattern.Length() + maxErrors;
-            for (SizeType end = 0; end < text.Length(); ++end)
+            const SizeType textLength = text.Length();
+            for (SizeType end = 0; end < textLength; ++end)
             {
                 const SizeType first = (end + 1 > maxWindow) ? (end + 1 - maxWindow) : 0;
                 SizeType best = static_cast<SizeType>(-1);

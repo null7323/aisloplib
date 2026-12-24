@@ -38,7 +38,8 @@ namespace ASL::Formats
         {
             table = MarkdownTable();
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')
@@ -128,7 +129,8 @@ namespace ASL::Formats
         {
             if (!IsRow(line)) { return false; }
             bool hasDash = false;
-            for (SizeType index = 0; index < line.Length(); ++index)
+            const SizeType lineLength = line.Length();
+            for (SizeType index = 0; index < lineLength; ++index)
             {
                 const char ch = line.Data()[index];
                 if (ch == '-') { hasDash = true; continue; }

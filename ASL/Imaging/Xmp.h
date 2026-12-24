@@ -1013,7 +1013,8 @@ namespace ASL::Imaging
         /// <summary>按限定名查找属性，未找到返回 nullptr。</summary>
         [[nodiscard]] const Property* FindProperty(const StringView& qualifiedName) const
         {
-            for (SizeType index = 0; index < properties.Count(); ++index)
+            const SizeType propertiesCount = properties.Count();
+            for (SizeType index = 0; index < propertiesCount; ++index)
             {
                 if (properties[index].QualifiedName.Equals(qualifiedName))
                 {

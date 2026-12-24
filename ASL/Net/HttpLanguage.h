@@ -32,7 +32,8 @@ namespace ASL::Net
             bool found = false;
             Float64 bestQ = 0.0;
             SizeType position = 0;
-            while (position < acceptLanguage.Length())
+            const SizeType acceptLanguageLength = acceptLanguage.Length();
+            while (position < acceptLanguageLength)
             {
                 SizeType end = position;
                 while (end < acceptLanguage.Length() && acceptLanguage[end] != ',') { ++end; }
@@ -154,7 +155,8 @@ namespace ASL::Net
                                                      StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i];
                 char b = right[i];

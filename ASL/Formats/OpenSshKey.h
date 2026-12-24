@@ -63,7 +63,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsBase64(StringView text) noexcept
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 const bool digit = ch >= '0' && ch <= '9';

@@ -121,7 +121,8 @@ namespace ASL::Scripting
             InterferenceGraph graph;
             graph.NodeCount = NodeCount(intervals);
             graph.Neighbors.resize(graph.NodeCount);
-            for (SizeType left = 0; left < intervals.size(); ++left)
+            const SizeType intervalsSize = intervals.size();
+            for (SizeType left = 0; left < intervalsSize; ++left)
             {
                 for (SizeType right = left + 1; right < intervals.size(); ++right)
                 {
@@ -450,7 +451,8 @@ namespace ASL::Scripting
                 }
             }
 
-            for (SizeType left = 0; left < intervals.size(); ++left)
+            const SizeType intervalsSize = intervals.size();
+            for (SizeType left = 0; left < intervalsSize; ++left)
             {
                 for (SizeType right = left + 1; right < intervals.size(); ++right)
                 {

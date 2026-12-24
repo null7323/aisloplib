@@ -304,6 +304,7 @@ namespace ASL::Resources
         static bool TryFormat(const String& pattern, const Collections::List<String>& arguments, String& out)
         {
             out.Clear();
+            out.Reserve(pattern.Length());
             bool success = true;
             const SizeType length = pattern.Length();
             SizeType i = 0;
@@ -379,6 +380,7 @@ namespace ASL::Resources
                                    String& out)
         {
             out.Clear();
+            out.Reserve(pattern.Length());
             bool success = true;
             const SizeType length = pattern.Length();
             SizeType i = 0;
@@ -471,7 +473,8 @@ namespace ASL::Resources
         static void AppendText(Collections::List<UInt8>& bytes, const String& text)
         {
             const char* source = text.CStr();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 bytes.Add(static_cast<UInt8>(source[i]));
             }
@@ -630,6 +633,7 @@ namespace ASL::Resources
         static bool Deserialize(const UInt8* data, SizeType size, ResourceBundle& out, String& error)
         {
             error.Clear();
+            error.Reserve(size);
             if (data == nullptr || size < MagicLength)
             {
                 error = String("input shorter than ASLRES1 magic");

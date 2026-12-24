@@ -49,7 +49,8 @@ namespace ASL::Globalization
         [[nodiscard]] static String ToUpperAscii(StringView text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char character = text[i];
                 builder.Append(character >= 'a' && character <= 'z'
@@ -68,7 +69,8 @@ namespace ASL::Globalization
             {
                 return false;
             }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9')
                 {

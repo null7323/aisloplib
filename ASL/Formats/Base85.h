@@ -198,7 +198,8 @@ namespace ASL::Formats
                 map[static_cast<unsigned char>(alphabet[i])] = static_cast<int>(i);
             }
             Collections::List<Byte> bytes;
-            for (SizeType offset = 0; offset < text.Length(); offset += 5)
+            const SizeType textLength = text.Length();
+            for (SizeType offset = 0; offset < textLength; offset += 5)
             {
                 unsigned long long value = 0;
                 for (int i = 0; i < 5; ++i)

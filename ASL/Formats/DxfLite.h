@@ -41,11 +41,13 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<DxfEntity>& entities)
         {
             entities.Clear();
+            entities.Reserve(text.Length());
             DxfEntity current;
             bool active = false;
             int code = -1;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const StringView line = ReadLine(text, index);
                 if (line.Length() == 0) { continue; }
@@ -80,7 +82,8 @@ namespace ASL::Formats
         {
             SizeType lines = 0;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const StringView line = ReadLine(text, index);
                 if (line.Length() > 0) { ++lines; }

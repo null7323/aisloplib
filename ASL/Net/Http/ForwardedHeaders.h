@@ -315,7 +315,8 @@ namespace ASL::Net::Http
         /// <returns>可信时 true。</returns>
         [[nodiscard]] bool IsTrusted(const ASL::Network::IPAddress& address) const
         {
-            for (SizeType i = 0; i < trusted_.Count(); ++i)
+            const SizeType trusted_Count = trusted_.Count();
+            for (SizeType i = 0; i < trusted_Count; ++i)
             {
                 if (trusted_[i].Contains(address)) { return true; }
             }

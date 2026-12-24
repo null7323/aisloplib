@@ -66,7 +66,8 @@ namespace ASL::Formats
         {
             if (body.IsEmpty()) { return 0; }
             SizeType count = 1;
-            for (SizeType index = 0; index < body.Length(); ++index)
+            const SizeType bodyLength = body.Length();
+            for (SizeType index = 0; index < bodyLength; ++index)
             {
                 if (body.Data()[index] == ',') { ++count; }
             }
@@ -80,7 +81,8 @@ namespace ASL::Formats
         {
             SizeType count = 0;
             bool inToken = false;
-            for (SizeType index = 0; index < body.Length(); ++index)
+            const SizeType bodyLength = body.Length();
+            for (SizeType index = 0; index < bodyLength; ++index)
             {
                 const char ch = body.Data()[index];
                 if (ch == ',') { break; }

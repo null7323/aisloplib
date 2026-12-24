@@ -59,7 +59,8 @@ namespace ASL::Formats
             BedDocument document;
             SizeType start = 0;
             Int32 line = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 ++line;
                 SizeType end = start;
@@ -196,7 +197,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             UInt64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 value = value * 10ull + static_cast<UInt64>(text[i] - '0');

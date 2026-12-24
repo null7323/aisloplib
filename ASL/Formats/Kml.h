@@ -74,7 +74,8 @@ namespace ASL::Formats
             bool inPlacemark = false;
             bool inGeometry = false;
             SizeType pos = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 if (text[pos] != '<')
                 {
@@ -361,7 +362,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Decode(StringView text)
         {
             String out;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] != '&') { out.PushBack(text[index]); continue; }
                 const SizeType semi = text.IndexOf(';', index + 1);
@@ -386,7 +388,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Escape(StringView text)
         {
             String out;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 switch (text[index])
                 {
@@ -406,7 +409,8 @@ namespace ASL::Formats
         {
             Collections::List<KmlPoint> points;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 while (index < text.Length() &&
                        (text[index] == ' ' || text[index] == '\t' ||
@@ -462,7 +466,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 63) { return false; }
             char buffer[64];
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (!((ch >= '0' && ch <= '9') || ch == '.' || ch == '-' || ch == '+' ||

@@ -88,7 +88,8 @@ namespace ASL::Net
         [[nodiscard]] bool TryFind(StringView method, Int32& tag) const
         {
             const String name(method);
-            for (SizeType index = 0; index < entries.Count(); ++index)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType index = 0; index < entriesCount; ++index)
             {
                 if (entries[index].Method == name)
                 {
@@ -114,7 +115,8 @@ namespace ASL::Net
                                      String("Invalid Request"), JsonValue(nullptr));
                 }
                 JsonValue responses = JsonValue::MakeArray();
-                for (SizeType index = 0; index < request.Count(); ++index)
+                const SizeType requestCount = request.Count();
+                for (SizeType index = 0; index < requestCount; ++index)
                 {
                     const JsonValue single = HandleSingle(request[index]);
                     if (!single.IsNull()) { responses.Add(single); }

@@ -158,7 +158,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool EqualsIgnoreCase(StringView a, StringView b)
         {
             if (a.Length() != b.Length()) { return false; }
-            for (SizeType i = 0; i < a.Length(); ++i)
+            const SizeType aLength = a.Length();
+            for (SizeType i = 0; i < aLength; ++i)
             {
                 char x = a[i]; char y = b[i];
                 if (x >= 'A' && x <= 'Z') { x = static_cast<char>(x - 'A' + 'a'); }
@@ -180,7 +181,8 @@ namespace ASL::Formats
         static void AppendValue(String& output, StringView value)
         {
             bool needsQuote = value.IsEmpty();
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 if (value[i] == '#') { needsQuote = true; }
             }

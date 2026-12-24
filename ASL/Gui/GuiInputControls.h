@@ -2322,7 +2322,8 @@ namespace ASL::Gui
             noexcept
         {
             if (prefix.Length() > text.Length()) { return false; }
-            for (SizeType index = 0; index < prefix.Length(); ++index)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType index = 0; index < prefixLength; ++index)
             {
                 char left = text[index];
                 char right = prefix[index];

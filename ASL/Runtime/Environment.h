@@ -376,7 +376,8 @@ namespace ASL::Runtime
         {
             StringBuilder builder;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 char current = text[index];
 #if defined(_WIN32)

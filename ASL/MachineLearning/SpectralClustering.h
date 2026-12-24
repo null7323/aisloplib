@@ -75,7 +75,8 @@ namespace ASL::MachineLearning
                                                      const std::vector<Float64>& second) noexcept
         {
             Float64 sum = 0.0;
-            for (SizeType i = 0; i < first.size(); ++i)
+            const SizeType firstSize = first.size();
+            for (SizeType i = 0; i < firstSize; ++i)
             {
                 const Float64 delta = first[i] - second[i];
                 sum += delta * delta;
@@ -318,7 +319,8 @@ namespace ASL::MachineLearning
             }
             const SizeType rows = static_cast<SizeType>(trainingRows_.size());
             std::vector<Float64> query(row.Count());
-            for (SizeType c = 0; c < row.Count(); ++c) { query[c] = row[c]; }
+            const SizeType rowCount = row.Count();
+            for (SizeType c = 0; c < rowCount; ++c) { query[c] = row[c]; }
 
             SizeType best = 0;
             Float64 bestAffinity = -1.0;

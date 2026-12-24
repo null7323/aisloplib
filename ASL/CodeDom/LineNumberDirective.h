@@ -22,7 +22,9 @@ namespace ASL::CodeDom
                                char newline = '\n')
         {
             output.Clear();
-            for (SizeType i = 0; i < file.Length(); ++i)
+            output.Reserve(file.Length());
+            const SizeType fileLength = file.Length();
+            for (SizeType i = 0; i < fileLength; ++i)
             {
                 if (file[i] == '\n' || file[i] == '\r' || file[i] == '\0') { return 0; }
             }

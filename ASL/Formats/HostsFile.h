@@ -106,7 +106,8 @@ namespace ASL::Formats
         {
             Collections::List<String> tokens;
             SizeType i = 0;
-            while (i < line.Length())
+            const SizeType lineLength = line.Length();
+            while (i < lineLength)
             {
                 while (i < line.Length() && (line[i] == ' ' || line[i] == '\t')) { ++i; }
                 if (i >= line.Length()) { break; }

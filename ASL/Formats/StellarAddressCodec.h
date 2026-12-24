@@ -104,7 +104,8 @@ namespace ASL::Formats
             UInt32 buffer = 0;
             SizeType bits = 0;
             written = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 int digit = -1;
                 for (SizeType position = 0; position < 32; ++position)

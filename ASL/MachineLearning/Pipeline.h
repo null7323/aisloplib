@@ -55,7 +55,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView TransformData(const MlDataView& data) const
         {
             MlDataView transformed;
-            for (SizeType i = 0; i < data.Count(); ++i)
+            const SizeType dataCount = data.Count();
+            for (SizeType i = 0; i < dataCount; ++i)
             {
                 transformed.Add(transformer_.Transform(data.Features(i)), data.Label(i));
             }
@@ -119,7 +120,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Predict(const MlDataView& data) const
         {
             MlDataView::Row result;
-            for (SizeType i = 0; i < data.Count(); ++i)
+            const SizeType dataCount = data.Count();
+            for (SizeType i = 0; i < dataCount; ++i)
             {
                 result.Add(Predict(data.Features(i)));
             }

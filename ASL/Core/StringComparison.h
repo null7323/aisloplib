@@ -134,7 +134,8 @@ namespace ASL
         {
             // FNV-1a（32 位）后按平台宽度扩展；忽略大小写时先折叠 ASCII
             UInt32 hash = 2166136261u;
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 char character = value[i];
                 if (ASL::IsIgnoreCase(comparison))

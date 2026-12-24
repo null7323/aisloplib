@@ -95,7 +95,8 @@ namespace ASL::Text
             {
                 return false;
             }
-            for (SizeType index = 0; index < pattern.Length(); ++index)
+            const SizeType patternLength = pattern.Length();
+            for (SizeType index = 0; index < patternLength; ++index)
             {
                 if (!EqualsIgnoreCase(text[position + index], pattern[index]))
                 {
@@ -161,7 +162,8 @@ namespace ASL::Text
             if (value.Length() == mask.Length())
             {
                 bool equal = true;
-                for (SizeType index = 0; index < value.Length(); ++index)
+                const SizeType valueLength = value.Length();
+                for (SizeType index = 0; index < valueLength; ++index)
                 {
                     if (value[index] != mask[index])
                     {
@@ -174,7 +176,8 @@ namespace ASL::Text
                     return true;
                 }
             }
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 if (value[index] != '*')
                 {

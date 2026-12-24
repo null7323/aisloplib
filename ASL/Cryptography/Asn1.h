@@ -898,7 +898,8 @@ namespace ASL::Cryptography::Asn1
         void WriteUtf8String(const String& text)
         {
             WriteTagAndLength(TagClass::Universal, UniversalTag::Utf8String, false, text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 buffer.PushBack(static_cast<Byte>(text[i]));
             }
@@ -910,7 +911,8 @@ namespace ASL::Cryptography::Asn1
         void WriteUtcTime(const String& isoTime)
         {
             StringBuilder digitBuilder;
-            for (SizeType i = 0; i < isoTime.Length(); ++i)
+            const SizeType isoTimeLength = isoTime.Length();
+            for (SizeType i = 0; i < isoTimeLength; ++i)
             {
                 const char value = isoTime[i];
                 if (value >= '0' && value <= '9')
@@ -937,7 +939,8 @@ namespace ASL::Cryptography::Asn1
         void WriteGeneralizedTime(const String& isoTime)
         {
             StringBuilder digits;
-            for (SizeType i = 0; i < isoTime.Length(); ++i)
+            const SizeType isoTimeLength = isoTime.Length();
+            for (SizeType i = 0; i < isoTimeLength; ++i)
             {
                 const char value = isoTime[i];
                 if (value >= '0' && value <= '9')
@@ -961,7 +964,8 @@ namespace ASL::Cryptography::Asn1
         {
             WriteTagAndLength(TagClass::Universal, UniversalTag::PrintableString, false,
                               text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 buffer.PushBack(static_cast<Byte>(text[i]));
             }

@@ -21,7 +21,8 @@ namespace ASL::CodeDom
         {
             String openTag;
             openTag.PushBack('<');
-            for (SizeType i = 0; i < tag.Length(); ++i) { openTag.PushBack(tag[i]); }
+            const SizeType tagLength = tag.Length();
+            for (SizeType i = 0; i < tagLength; ++i) { openTag.PushBack(tag[i]); }
             openTag.PushBack('>');
             SizeType begin = 0;
             while (begin + openTag.Length() <= line.Length())
@@ -54,7 +55,9 @@ namespace ASL::CodeDom
         [[nodiscard]] static SizeType StripXmlTags(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length();)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength;)
             {
                 if (text[i] == '<')
                 {

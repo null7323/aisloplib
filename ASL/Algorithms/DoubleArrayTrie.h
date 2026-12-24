@@ -192,7 +192,8 @@ namespace ASL::Algorithms
             {
                 lengths.push_back(0);
             }
-            for (SizeType index = 0; index < key.size(); ++index)
+            const SizeType keySize = key.size();
+            for (SizeType index = 0; index < keySize; ++index)
             {
                 const SizeType child = Step(state, static_cast<UInt8>(key[index]));
                 if (child == InvalidNode)

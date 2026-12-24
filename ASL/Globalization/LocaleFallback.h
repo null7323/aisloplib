@@ -67,7 +67,8 @@ namespace ASL::Globalization
             if (!language && segment.Length() == 4)
             {
                 script = true;
-                for (SizeType i = 0; i < segment.Length(); ++i)
+                const SizeType segmentLength = segment.Length();
+                for (SizeType i = 0; i < segmentLength; ++i)
                 {
                     if (!IsAsciiLetter(segment[i]))
                     {
@@ -78,7 +79,8 @@ namespace ASL::Globalization
             }
 
             Collections::List<char> buffer;
-            for (SizeType i = 0; i < segment.Length(); ++i)
+            const SizeType segmentLength = segment.Length();
+            for (SizeType i = 0; i < segmentLength; ++i)
             {
                 char current = segment[i];
                 if (language || script)

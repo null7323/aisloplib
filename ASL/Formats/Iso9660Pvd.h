@@ -63,6 +63,7 @@ namespace ASL::Formats
         static SizeType ExtractVolumeId(const UInt8* data, SizeType length, String& output)
         {
             output.Clear();
+            output.Reserve(length);
             if (!IsValid(data, length)) { return 0; }
             SizeType end = 32;
             while (end > 0 && data[40 + end - 1] == ' ') { --end; }

@@ -30,6 +30,7 @@ namespace ASL::Serialization
                                SizeType width = 76, bool crlf = true)
         {
             output.Clear();
+            output.Reserve(length);
             const String encoded =
                 Cryptography::Base64::Encode(data, length, false);
             if (encoded.IsEmpty() || width == 0)

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeBuilder::IsInterface（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Reflection.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Reflection.html">Reflection</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TypeBuilder::IsInterface</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Reflection/Emit/AssemblyBuilder.h</code> · 第 336 行 · 命名空间 <code>ASL::Reflection::Emit</code></p>
+<h2>签名</h2>
+<pre><code>bool IsInterface() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>是否为接口。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TypeBuilder</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：true 时输出 <code>interface</code>，并省略 <code>extends</code> 与 <code>beforefieldinit</code>；默认 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Reflection/Emit/AssemblyBuilder.h&quot;
+
+using ExampleType = ASL::Reflection::Emit::TypeBuilder;
+ExampleType instance{};
+instance.IsInterface();</code></pre>
+<h2>预期结果</h2>
+<p>true 时输出 <code>interface</code>，并省略 <code>extends</code> 与 <code>beforefieldinit</code>；默认 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Reflection/method/TypeBuilder_TypeBuilder~b31fd5ae19.html">TypeBuilder::TypeBuilder</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_Name~2d08ea5cf2.html">TypeBuilder::Name</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_BaseType~dbb4759d34.html">TypeBuilder::BaseType</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_IsPublic~b8a8ea950a.html">TypeBuilder::IsPublic</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_IsInterface~821529db09.html">TypeBuilder::IsInterface</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_IsAbstract~8fb27ef502.html">TypeBuilder::IsAbstract</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_IsSealed~81bfe58b26.html">TypeBuilder::IsSealed</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_SetInterface~6c6e7e0552.html">TypeBuilder::SetInterface</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_SetSealed~7965c27ed3.html">TypeBuilder::SetSealed</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_SetAbstract~a92d58f27e.html">TypeBuilder::SetAbstract</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_DefineField~d6e5da5840.html">TypeBuilder::DefineField</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_DefineMethod~0d6de88e1c.html">TypeBuilder::DefineMethod</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_DefineConstructor~4dd4643521.html">TypeBuilder::DefineConstructor</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_Fields~3e8095c004.html">TypeBuilder::Fields</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_Methods~8b5ff51869.html">TypeBuilder::Methods</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_Fields~d12e97b504.html">TypeBuilder::Fields</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_Methods~a24c45e096.html">TypeBuilder::Methods</a> <span class="badge">方法</span></li><li><a href="../../Reflection/method/TypeBuilder_FullName~41a73f076c.html">TypeBuilder::FullName</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

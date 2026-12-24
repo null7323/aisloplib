@@ -204,7 +204,8 @@ namespace ASL::MachineLearning
         {
             std::vector<std::pair<Float64, SizeType>> candidates;
             candidates.reserve(rows_.Count());
-            for (SizeType i = 0; i < rows_.Count(); ++i)
+            const SizeType rows_Count = rows_.Count();
+            for (SizeType i = 0; i < rows_Count; ++i)
             {
                 if (i == excludeSelf) { continue; }
                 candidates.emplace_back(MlAnomalyDetail::SquaredDistance(query, rows_[i]), i);
@@ -344,7 +345,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row TrainingScores() const
         {
             MlDataView::Row result;
-            for (SizeType i = 0; i < scores_.size(); ++i) { result.Add(scores_[i]); }
+            const SizeType scores_Size = scores_.size();
+            for (SizeType i = 0; i < scores_Size; ++i) { result.Add(scores_[i]); }
             return result;
         }
 
@@ -611,7 +613,8 @@ namespace ASL::MachineLearning
             MlAnomalyDetail::RequireRow(row, dimension_, fitted_,
                                         "IsolationForest is not fitted");
             Float64 sum = 0.0;
-            for (SizeType t = 0; t < forest_.size(); ++t)
+            const SizeType forest_Size = forest_.size();
+            for (SizeType t = 0; t < forest_Size; ++t)
             {
                 sum += PathLength(forest_[t], row, 0);
             }

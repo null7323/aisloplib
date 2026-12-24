@@ -89,7 +89,8 @@ namespace ASL::Text
                 return false;
             }
             const SizeType length = text.Length();
-            for (SizeType alternative = 0; alternative < alternatives_.Count(); ++alternative)
+            const SizeType alternatives_Count = alternatives_.Count();
+            for (SizeType alternative = 0; alternative < alternatives_Count; ++alternative)
             {
                 if (MatchTokens(alternatives_[alternative], text, length))
                 {
@@ -186,7 +187,8 @@ namespace ASL::Text
                 return false;
             }
             SizeType start = 0;
-            while (start < pattern.Length())
+            const SizeType patternLength = pattern.Length();
+            while (start < patternLength)
             {
                 if (pattern[start] == '\\')
                 {

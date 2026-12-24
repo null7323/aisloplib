@@ -118,7 +118,8 @@ namespace ASL::Formats
         /// <returns>下标；未找到返回 InvalidIndex。</returns>
         [[nodiscard]] static SizeType IndexOf(StringView alphabet, char ch) noexcept
         {
-            for (SizeType index = 0; index < alphabet.Length(); ++index)
+            const SizeType alphabetLength = alphabet.Length();
+            for (SizeType index = 0; index < alphabetLength; ++index)
             {
                 if (alphabet.Data()[index] == ch) { return index; }
             }

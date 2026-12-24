@@ -19,7 +19,8 @@ namespace ASL::IO
         [[nodiscard]] static bool GlobMatch(StringView pattern, StringView text) noexcept
         {
             SizeType p = 0, t = 0, star = InvalidIndex, mark = 0;
-            while (t < text.Length())
+            const SizeType textLength = text.Length();
+            while (t < textLength)
             {
                 if (p < pattern.Length() && (pattern[p] == '?' || pattern[p] == text[t]))
                 {
@@ -48,7 +49,8 @@ namespace ASL::IO
         [[nodiscard]] static bool MatchesExtension(StringView path, StringView extension) noexcept
         {
             SizeType start = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (path[i] == '/' || path[i] == '\\') { start = i + 1; }
             }
@@ -94,8 +96,10 @@ namespace ASL::IO
         static SizeType NormalizeSeparators(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             bool previousSlash = false;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 char ch = path[i];
                 if (ch == '\\') { ch = '/'; }

@@ -310,7 +310,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 9) { return false; }
             Int32 result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c < '0' || c > '9') { return false; }

@@ -151,7 +151,8 @@ namespace ASL::Scripting
         {
             SizeType best = Executed.size();
             UInt64 most = 0;
-            for (SizeType i = 0; i < Executed.size(); ++i)
+            const SizeType ExecutedSize = Executed.size();
+            for (SizeType i = 0; i < ExecutedSize; ++i)
             {
                 if (Executed[i] > most)
                 {

@@ -19,12 +19,14 @@ namespace ASL::Net
         [[nodiscard]] static bool Extract(StringView host, String& output)
         {
             output.Clear();
+            output.Reserve(host.Length());
             if (host.Length() >= 2 && host[0] == '[' && host[host.Length() - 1] == ']')
             {
                 for (SizeType i = 1; i + 1 < host.Length(); ++i) { output.PushBack(host[i]); }
                 return true;
             }
-            for (SizeType i = 0; i < host.Length(); ++i) { output.PushBack(host[i]); }
+            const SizeType hostLength = host.Length();
+            for (SizeType i = 0; i < hostLength; ++i) { output.PushBack(host[i]); }
             return false;
         }
     };

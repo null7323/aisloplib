@@ -74,7 +74,8 @@ namespace ASL::Mathematics
             const T one = ScalarTraits<T>::One();
             const T zero = ScalarTraits<T>::Zero();
             const T tolerance = Tolerance();
-            for (SizeType row = 0; row < transition.size(); ++row)
+            const SizeType transitionSize = transition.size();
+            for (SizeType row = 0; row < transitionSize; ++row)
             {
                 T sum = zero;
                 for (SizeType column = 0; column < transition[row].size(); ++column)
@@ -205,7 +206,8 @@ namespace ASL::Mathematics
         [[nodiscard]] Matrix<T> ToMatrix() const
         {
             Matrix<T> result(transition_.size(), transition_.size());
-            for (SizeType row = 0; row < transition_.size(); ++row)
+            const SizeType transition_Size = transition_.size();
+            for (SizeType row = 0; row < transition_Size; ++row)
             {
                 for (SizeType column = 0; column < transition_.size(); ++column)
                 {
@@ -357,7 +359,8 @@ namespace ASL::Mathematics
         [[nodiscard]] Collections::List<SizeType> AbsorbingStates() const
         {
             Collections::List<SizeType> result;
-            for (SizeType state = 0; state < transition_.size(); ++state)
+            const SizeType transition_Size = transition_.size();
+            for (SizeType state = 0; state < transition_Size; ++state)
             {
                 if (transition_[state][state] == ScalarTraits<T>::One())
                 {

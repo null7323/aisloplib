@@ -117,7 +117,8 @@ namespace ASL::Net
         [[nodiscard]] static String HtmlEncode(const String& value)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 switch (value[i])
                 {
@@ -139,7 +140,8 @@ namespace ASL::Net
         {
             StringBuilder builder;
             SizeType index = 0;
-            while (index < value.Length())
+            const SizeType valueLength = value.Length();
+            while (index < valueLength)
             {
                 if (value[index] != '&')
                 {
@@ -217,7 +219,8 @@ namespace ASL::Net
         [[nodiscard]] static String UrlEncode(const String& value)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 Byte character = static_cast<Byte>(value[i]);
                 bool unreserved = (character >= 'A' && character <= 'Z') ||
@@ -266,7 +269,8 @@ namespace ASL::Net
                 return -1;
             };
 
-            while (index < value.Length())
+            const SizeType valueLength = value.Length();
+            while (index < valueLength)
             {
                 char character = value[index];
                 if (character == '+')
@@ -914,7 +918,8 @@ namespace ASL::Net
         static String NormalizeHost(const String& host)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < host.Length(); ++i)
+            const SizeType hostLength = host.Length();
+            for (SizeType i = 0; i < hostLength; ++i)
             {
                 char character = host[i];
                 builder.Append((character >= 'A' && character <= 'Z')
@@ -1084,7 +1089,8 @@ namespace ASL::Net
             cookie.SetDomain(uri.Host());
 
             SizeType index = firstSemicolon == InvalidIndex ? header.Length() : firstSemicolon;
-            while (index < header.Length())
+            const SizeType headerLength = header.Length();
+            while (index < headerLength)
             {
                 ++index;   // 跳过 ';'
                 while (index < header.Length() && header[index] == ' ')

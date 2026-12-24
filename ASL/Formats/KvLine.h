@@ -26,7 +26,9 @@ namespace ASL::Formats
                           char separator = '=', bool trim = true)
         {
             key.Clear();
+            key.Reserve(line.Length());
             value.Clear();
+            value.Reserve(line.Length());
             const StringView body = trim ? Trim(line) : line;
             if (body.IsEmpty() || body[0] == '#' || body[0] == ';') { return false; }
             SizeType position = 0;
@@ -55,13 +57,16 @@ namespace ASL::Formats
                                char separator = '=')
         {
             output.Clear();
+            output.Reserve(key.Length());
             if (key.IsEmpty() || HasControlOr(key, separator) || HasControl(value))
             {
                 return 0;
             }
-            for (SizeType i = 0; i < key.Length(); ++i) { output.PushBack(key[i]); }
+            const SizeType keyLength = key.Length();
+            for (SizeType i = 0; i < keyLength; ++i) { output.PushBack(key[i]); }
             output.PushBack(separator);
-            for (SizeType i = 0; i < value.Length(); ++i) { output.PushBack(value[i]); }
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i) { output.PushBack(value[i]); }
             return output.Length();
         }
 
@@ -84,7 +89,8 @@ namespace ASL::Formats
         /// <returns>含非法字符返回 true。</returns>
         [[nodiscard]] static bool HasControlOr(StringView text, char separator) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == separator || text[i] == '\n' || text[i] == '\r' ||
                     text[i] == '\0') { return true; }
@@ -97,7 +103,8 @@ namespace ASL::Formats
         /// <returns>含控制换行返回 true。</returns>
         [[nodiscard]] static bool HasControl(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\n' || text[i] == '\r' || text[i] == '\0') { return true; }
             }

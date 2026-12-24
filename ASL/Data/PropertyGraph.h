@@ -133,7 +133,8 @@ namespace ASL::Data
         {
             Collections::List<UInt64> result;
             const bool filterByKind = !kind.IsEmpty();
-            for (SizeType index = 0; index < Edges.Count(); ++index)
+            const SizeType EdgesCount = Edges.Count();
+            for (SizeType index = 0; index < EdgesCount; ++index)
             {
                 const Edge& edge = Edges[index];
                 if (filterByKind && !(edge.Kind.View() == kind))
@@ -163,7 +164,8 @@ namespace ASL::Data
             Serialization::JsonValue root = Serialization::JsonValue::MakeObject();
 
             Serialization::JsonValue nodesJson = Serialization::JsonValue::MakeArray();
-            for (SizeType index = 0; index < Nodes.Count(); ++index)
+            const SizeType NodesCount = Nodes.Count();
+            for (SizeType index = 0; index < NodesCount; ++index)
             {
                 const Node& node = Nodes[index];
                 Serialization::JsonValue entry = Serialization::JsonValue::MakeObject();
@@ -174,7 +176,8 @@ namespace ASL::Data
             root.Set("nodes", nodesJson);
 
             Serialization::JsonValue edgesJson = Serialization::JsonValue::MakeArray();
-            for (SizeType index = 0; index < Edges.Count(); ++index)
+            const SizeType EdgesCount = Edges.Count();
+            for (SizeType index = 0; index < EdgesCount; ++index)
             {
                 const Edge& edge = Edges[index];
                 Serialization::JsonValue entry = Serialization::JsonValue::MakeObject();
@@ -294,7 +297,8 @@ namespace ASL::Data
         /// <returns>存在为 true。</returns>
         [[nodiscard]] bool HasNode(UInt64 id) const noexcept
         {
-            for (SizeType index = 0; index < Nodes.Count(); ++index)
+            const SizeType NodesCount = Nodes.Count();
+            for (SizeType index = 0; index < NodesCount; ++index)
             {
                 if (Nodes[index].Id == id)
                 {

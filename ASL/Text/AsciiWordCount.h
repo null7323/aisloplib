@@ -19,7 +19,8 @@ namespace ASL::Text
         {
             SizeType words = 0;
             bool inWord = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 const bool space = ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r';

@@ -20,7 +20,8 @@ namespace ASL::Net
         {
             seconds = 0;
             SizeType position = 0;
-            while (position < header.Length())
+            const SizeType headerLength = header.Length();
+            while (position < headerLength)
             {
                 SizeType end = position;
                 while (end < header.Length() && header[end] != ',') { ++end; }
@@ -47,7 +48,8 @@ namespace ASL::Net
         [[nodiscard]] static bool HasDirective(StringView header, StringView name)
         {
             SizeType position = 0;
-            while (position < header.Length())
+            const SizeType headerLength = header.Length();
+            while (position < headerLength)
             {
                 SizeType end = position;
                 while (end < header.Length() && header[end] != ',') { ++end; }
@@ -93,7 +95,8 @@ namespace ASL::Net
         {
             if (text.IsEmpty()) { return false; }
             UInt64 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch < '0' || ch > '9') { return false; }
@@ -111,7 +114,8 @@ namespace ASL::Net
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i], b = right[i];
                 if (a >= 'A' && a <= 'Z') { a = static_cast<char>(a - 'A' + 'a'); }

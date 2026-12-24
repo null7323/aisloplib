@@ -22,6 +22,7 @@ namespace ASL::CodeDom
                                String& output)
         {
             output.Clear();
+            output.Reserve(author.Length());
             if (title.IsEmpty() || HasNewline(title) || HasNewline(author)) { return 0; }
             AppendLine(StringView("File: "), title, output);
             AppendLine(StringView("Author: "), author, output);
@@ -36,7 +37,8 @@ namespace ASL::CodeDom
         /// <returns>含非法字符返回 true。</returns>
         [[nodiscard]] static bool HasNewline(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\n' || text[i] == '\r' || text[i] == '\0') { return true; }
             }
@@ -49,8 +51,10 @@ namespace ASL::CodeDom
         static void AppendLine(StringView label, StringView value, String& output)
         {
             output.Append(StringView("// "));
-            for (SizeType i = 0; i < label.Length(); ++i) { output.PushBack(label[i]); }
-            for (SizeType i = 0; i < value.Length(); ++i) { output.PushBack(value[i]); }
+            const SizeType labelLength = label.Length();
+            for (SizeType i = 0; i < labelLength; ++i) { output.PushBack(label[i]); }
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i) { output.PushBack(value[i]); }
             output.PushBack('\n');
         }
         /// <summary>追加十进制整数。</summary>

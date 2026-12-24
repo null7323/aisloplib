@@ -127,7 +127,8 @@ namespace ASL::Formats
             SizeType written = 0;
             UInt32 accumulator = 0;
             int bits = 0;
-            for (SizeType index = 0; index < payload.Length(); ++index)
+            const SizeType payloadLength = payload.Length();
+            for (SizeType index = 0; index < payloadLength; ++index)
             {
                 const int value = Base64Value(payload.Data()[index]);
                 if (value < 0) { break; }

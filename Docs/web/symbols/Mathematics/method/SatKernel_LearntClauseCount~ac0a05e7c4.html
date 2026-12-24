@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SatKernel::LearntClauseCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SatKernel::LearntClauseCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/SatSolving.h</code> · 第 635 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>SizeType LearntClauseCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>学习子句条数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SatKernel</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：学习库当前条数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/SatSolving.h&quot;
+
+using ExampleType = ASL::Mathematics::SatKernel;
+ExampleType instance{};
+instance.LearntClauseCount();</code></pre>
+<h2>预期结果</h2>
+<p>学习库当前条数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/type/SatKernel_Watcher~ccadbf240b.html">SatKernel::Watcher</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/SatKernel_OrderEntry~772f151e59.html">SatKernel::OrderEntry</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/SatKernel_OrderLess~bcd85dc20d.html">SatKernel::OrderLess</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/SatKernel_LearntEntry~89f8f968be.html">SatKernel::LearntEntry</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/SatKernel_Reset~2b16109b03.html">SatKernel::Reset</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_EnsureVars~f90b76c44d.html">SatKernel::EnsureVars</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_VariableCount~9b2aaf096e.html">SatKernel::VariableCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_LearntClauseCount~ac0a05e7c4.html">SatKernel::LearntClauseCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_IsTriviallyUnsat~2109a0adf1.html">SatKernel::IsTriviallyUnsat</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_TotalDecisions~ead042b689.html">SatKernel::TotalDecisions</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_TotalPropagations~90f77c5850.html">SatKernel::TotalPropagations</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_TotalConflicts~5f16281b60.html">SatKernel::TotalConflicts</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_DecisionLevel~5f02a2acd7.html">SatKernel::DecisionLevel</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_NoteDecision~dc49bb5d2a.html">SatKernel::NoteDecision</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_NoteConflict~419df23ca9.html">SatKernel::NoteConflict</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_NewDecisionLevel~19357d4048.html">SatKernel::NewDecisionLevel</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_DecisionCodeOfLevel~f75074eff2.html">SatKernel::DecisionCodeOfLevel</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_ValueOfCode~f6890f76dc.html">SatKernel::ValueOfCode</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_Enqueue~288b8f8603.html">SatKernel::Enqueue</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_EnqueueCode~e66d5abd04.html">SatKernel::EnqueueCode</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_CancelUntil~522c79023a.html">SatKernel::CancelUntil</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_AddProblemClause~0331478bc8.html">SatKernel::AddProblemClause</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_Propagate~e45ed57a7c.html">SatKernel::Propagate</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_PickBranchLiteral~643efe1684.html">SatKernel::PickBranchLiteral</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_Analyze~6f5d325551.html">SatKernel::Analyze</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_AddLearntClause~50aab23853.html">SatKernel::AddLearntClause</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_ReduceDb~04673f5eac.html">SatKernel::ReduceDb</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/SatKernel_Model~3c42fdefa9.html">SatKernel::Model</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

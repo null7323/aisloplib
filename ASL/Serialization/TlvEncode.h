@@ -22,7 +22,8 @@ namespace ASL::Serialization
             if (value.Length() > 255) { return 0; }
             output.PushBack(static_cast<char>(tag));
             output.PushBack(static_cast<char>(value.Length()));
-            for (SizeType i = 0; i < value.Length(); ++i) { output.PushBack(value[i]); }
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i) { output.PushBack(value[i]); }
             return value.Length() + 2;
         }
         /// <summary>从缓冲区读取一条 TLV 记录。</summary>

@@ -34,9 +34,11 @@ namespace ASL::Formats
         {
             if (error != nullptr) { error->Clear(); }
             fields.Clear();
+            fields.Reserve(text.Length());
             Int32 depth = 0;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text.Data()[index];
                 if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n' || ch == ',' || ch == ';')

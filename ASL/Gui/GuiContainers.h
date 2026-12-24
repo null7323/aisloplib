@@ -732,7 +732,8 @@ namespace ASL::Gui
             const Int32 stripTop = finalRect.Y + Padding.Top;
             const Int32 stripHeight = (TabHeight > 0) ? TabHeight : 0;
             Int32 cursor = finalRect.X + Padding.Left;
-            for (SizeType index = 0; index < tabs.Count(); ++index)
+            const SizeType tabsCount = tabs.Count();
+            for (SizeType index = 0; index < tabsCount; ++index)
             {
                 const TabItem* tab = tabs[index];
                 if (tab->Visibility == UiVisibility::Collapsed) { continue; }
@@ -1070,7 +1071,8 @@ namespace ASL::Gui
                 return -1;
             }
             Int32 cursor = finalRect.X + Padding.Left;
-            for (SizeType index = 0; index < tabs.Count(); ++index)
+            const SizeType tabsCount = tabs.Count();
+            for (SizeType index = 0; index < tabsCount; ++index)
             {
                 const TabItem* tab = tabs[index];
                 if (tab->Visibility == UiVisibility::Collapsed)
@@ -1321,7 +1323,8 @@ namespace ASL::Gui
         [[nodiscard]] SizeType CountPlaceable() const
         {
             SizeType count = 0;
-            for (SizeType index = 0; index < children.Count(); ++index)
+            const SizeType childrenCount = children.Count();
+            for (SizeType index = 0; index < childrenCount; ++index)
             {
                 if (children[index]->Visibility != UiVisibility::Collapsed)
                 {

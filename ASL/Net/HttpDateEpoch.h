@@ -116,7 +116,8 @@ namespace ASL::Net
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i], b = right[i];
                 if (a >= 'A' && a <= 'Z') { a = static_cast<char>(a - 'A' + 'a'); }
@@ -132,7 +133,8 @@ namespace ASL::Net
         [[nodiscard]] static bool ParseFixed(StringView text, UInt32& value) noexcept
         {
             value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 value = value * 10 + static_cast<UInt32>(text[i] - '0');

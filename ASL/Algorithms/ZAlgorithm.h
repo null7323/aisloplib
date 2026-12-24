@@ -98,6 +98,7 @@ namespace ASL::Algorithms
         {
             error = String();
             positions.Clear();
+            positions.Reserve(pattern.Length());
             if (pattern.IsEmpty())
             {
                 error = String("ZAlgorithm::FindAll: pattern is empty");
@@ -166,6 +167,7 @@ namespace ASL::Algorithms
         static void FindPeriods(const String& text, Collections::List<SizeType>& periods)
         {
             periods.Clear();
+            periods.Reserve(text.Length());
             const SizeType length = text.Length();
             if (length == 0)
             {

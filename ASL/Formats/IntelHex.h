@@ -61,7 +61,8 @@ namespace ASL::Formats
             Collections::List<IntelHexRecord> records;
             SizeType start = 0;
             bool sawEof = false;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }

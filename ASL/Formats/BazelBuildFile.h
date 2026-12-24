@@ -31,8 +31,10 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<BazelRule>& rules)
         {
             rules.Clear();
+            rules.Reserve(text.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text.Data()[index];
                 if (ch == '#')

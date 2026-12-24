@@ -47,7 +47,8 @@ namespace ASL::Text
         /// <returns>匹配返回 true。</returns>
         [[nodiscard]] static bool MatchesAt(StringView text, SizeType offset, StringView target)
         {
-            for (SizeType i = 0; i < target.Length(); ++i)
+            const SizeType targetLength = target.Length();
+            for (SizeType i = 0; i < targetLength; ++i)
             {
                 if (text[offset + i] != target[i]) { return false; }
             }
@@ -61,7 +62,8 @@ namespace ASL::Text
         [[nodiscard]] static bool MatchesEnd(StringView text, SizeType end, StringView target)
         {
             const SizeType start = end - target.Length();
-            for (SizeType i = 0; i < target.Length(); ++i)
+            const SizeType targetLength = target.Length();
+            for (SizeType i = 0; i < targetLength; ++i)
             {
                 if (text[start + i] != target[i]) { return false; }
             }

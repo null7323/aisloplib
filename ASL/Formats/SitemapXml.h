@@ -166,7 +166,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Unescape(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '&' && text.SubView(i).StartsWith(StringView("&amp;")))
                 {
@@ -192,7 +193,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Escape(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '&') { output.Append(String("&amp;")); }

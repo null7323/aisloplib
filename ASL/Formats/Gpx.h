@@ -66,7 +66,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 PointCount() const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Segments.Count(); ++index)
+            const SizeType SegmentsCount = Segments.Count();
+            for (SizeType index = 0; index < SegmentsCount; ++index)
             {
                 total += static_cast<Int32>(Segments[index].Points.Count());
             }
@@ -104,11 +105,13 @@ namespace ASL::Formats
         [[nodiscard]] Int32 PointCount() const
         {
             Int32 total = static_cast<Int32>(Waypoints.Count());
-            for (SizeType index = 0; index < Routes.Count(); ++index)
+            const SizeType RoutesCount = Routes.Count();
+            for (SizeType index = 0; index < RoutesCount; ++index)
             {
                 total += static_cast<Int32>(Routes[index].Points.Count());
             }
-            for (SizeType index = 0; index < Tracks.Count(); ++index)
+            const SizeType TracksCount = Tracks.Count();
+            for (SizeType index = 0; index < TracksCount; ++index)
             {
                 total += Tracks[index].PointCount();
             }

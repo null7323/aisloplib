@@ -467,7 +467,8 @@ namespace ASL::Mathematics
         [[nodiscard]] T MaxAbs() const noexcept
         {
             T best = T(0);
-            for (SizeType i = 0; i < elements.Count(); ++i)
+            const SizeType elementsCount = elements.Count();
+            for (SizeType i = 0; i < elementsCount; ++i)
             {
                 const T candidate = Magnitude(elements[i]);
                 if (candidate > best) { best = candidate; }
@@ -483,7 +484,8 @@ namespace ASL::Mathematics
                           "FrobeniusNorm needs a scalar type closed under division "
                           "(float, BigFloat, Rational or Decimal).");
             T total = ScalarTraits<T>::Zero();
-            for (SizeType i = 0; i < elements.Count(); ++i)
+            const SizeType elementsCount = elements.Count();
+            for (SizeType i = 0; i < elementsCount; ++i)
             {
                 total = total + elements[i] * elements[i];
             }
@@ -767,7 +769,8 @@ namespace ASL::Mathematics
         [[nodiscard]] bool ApproximatelyEquals(const Matrix& other, const T& tolerance) const noexcept
         {
             if (rowCount != other.rowCount || columnCount != other.columnCount) { return false; }
-            for (SizeType i = 0; i < elements.Count(); ++i)
+            const SizeType elementsCount = elements.Count();
+            for (SizeType i = 0; i < elementsCount; ++i)
             {
                 const T difference = elements[i] - other.elements[i];
                 if (Magnitude(difference) > tolerance) { return false; }
@@ -781,7 +784,8 @@ namespace ASL::Mathematics
         [[nodiscard]] bool operator==(const Matrix& other) const noexcept
         {
             if (rowCount != other.rowCount || columnCount != other.columnCount) { return false; }
-            for (SizeType i = 0; i < elements.Count(); ++i)
+            const SizeType elementsCount = elements.Count();
+            for (SizeType i = 0; i < elementsCount; ++i)
             {
                 if (!(elements[i] == other.elements[i])) { return false; }
             }

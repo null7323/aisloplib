@@ -55,7 +55,8 @@ namespace ASL::Net
                 if (equals - start == key.Length())
                 {
                     bool matched = true;
-                    for (SizeType i = 0; i < key.Length(); ++i)
+                    const SizeType keyLength = key.Length();
+                    for (SizeType i = 0; i < keyLength; ++i)
                     {
                         if (query.Data()[start + i] != key.Data()[i])
                         {

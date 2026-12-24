@@ -21,7 +21,8 @@ namespace ASL::Text
             value = 0;
             if (text.IsEmpty()) { return false; }
             UInt64 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch < '0' || ch > '9') { return false; }
@@ -99,7 +100,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsAllDigits(StringView text) noexcept
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
             }

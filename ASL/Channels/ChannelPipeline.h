@@ -96,17 +96,18 @@ namespace ASL::Channels
             while (source.TryPeek(item))
             {
                 bool delivered = false;
+                SizeType index = cursor;
                 for (SizeType probe = 0; probe < targetCount; ++probe)
                 {
-                    const SizeType index = (cursor + probe) % targetCount;
                     if (writers[index].TryWrite(item))
                     {
                         T discarded{};
                         (void)source.TryRead(discarded);
-                        cursor = (index + 1) % targetCount;
+                        cursor = (index + 1 == targetCount) ? 0 : index + 1;
                         delivered = true;
                         break;
                     }
+                    index = (index + 1 == targetCount) ? 0 : index + 1;
                 }
                 if (!delivered)
                 {

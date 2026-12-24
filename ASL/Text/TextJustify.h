@@ -19,7 +19,8 @@ namespace ASL::Text
         {
             SizeType count = 0;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 while (index < text.Length() && IsSpace(text[index])) { ++index; }
                 if (index >= text.Length()) { break; }
@@ -35,7 +36,8 @@ namespace ASL::Text
         {
             StringView best;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 while (index < text.Length() && IsSpace(text[index])) { ++index; }
                 const SizeType start = index;
@@ -53,6 +55,7 @@ namespace ASL::Text
         static SizeType Justify(StringView line, SizeType width, String& output)
         {
             output.Clear();
+            output.Reserve(line.Length());
             StringView words[64];
             SizeType wordCount = 0, letters = 0;
             SizeType index = 0;
@@ -101,10 +104,12 @@ namespace ASL::Text
         static SizeType WrapWords(StringView text, SizeType width, Collections::List<String>& lines)
         {
             lines.Clear();
+            lines.Reserve(text.Length());
             if (width == 0) { width = 1; }
             String current;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 while (index < text.Length() && IsSpace(text[index])) { ++index; }
                 const SizeType start = index;

@@ -88,7 +88,8 @@ namespace ASL::Formats
         static StringView StripComment(StringView line) noexcept
         {
             char quote = 0;
-            for (SizeType index = 0; index < line.Length(); ++index)
+            const SizeType lineLength = line.Length();
+            for (SizeType index = 0; index < lineLength; ++index)
             {
                 const char ch = line.Data()[index];
                 if (quote != 0)

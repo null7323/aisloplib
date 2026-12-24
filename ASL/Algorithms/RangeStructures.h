@@ -1064,6 +1064,7 @@ namespace ASL::Algorithms
             // 先用三色标记求深度并检测环；路径按「离根近 → 远」的顺序回填。
             std::vector<UInt8> state(count, 0);
             std::vector<UInt32> path;
+            path.reserve(count);
             depth_.assign(count, 0);
             for (SizeType start = 0; start < count; ++start)
             {

@@ -50,7 +50,8 @@ namespace ASL::Formats
             SizeType i = 0;
             SizeType checksumStart = InvalidIndex;
             Int32 declaredChecksum = -1;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const SizeType fieldStart = i;
                 const SizeType equals = text.IndexOf('=', i);
@@ -138,7 +139,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             Int64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 value = value * 10 + (text[i] - '0');

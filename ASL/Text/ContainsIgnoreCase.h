@@ -23,7 +23,8 @@ namespace ASL::Text
             for (SizeType i = 0; i + pattern.Length() <= text.Length(); ++i)
             {
                 bool match = true;
-                for (SizeType k = 0; k < pattern.Length(); ++k)
+                const SizeType patternLength = pattern.Length();
+                for (SizeType k = 0; k < patternLength; ++k)
                 {
                     if (Lower(text[i + k]) != Lower(pattern[k])) { match = false; break; }
                 }

@@ -231,7 +231,8 @@ namespace ASL::Bioinformatics
         {
             String rna;
             rna.Reserve(dna.Length());
-            for (SizeType index = 0; index < dna.Length(); ++index)
+            const SizeType dnaLength = dna.Length();
+            for (SizeType index = 0; index < dnaLength; ++index)
             {
                 const char base = ToUpper(dna[index]);
                 rna.PushBack(base == 'T' ? 'U' : base);
@@ -246,7 +247,8 @@ namespace ASL::Bioinformatics
         {
             String dna;
             dna.Reserve(rna.Length());
-            for (SizeType index = 0; index < rna.Length(); ++index)
+            const SizeType rnaLength = rna.Length();
+            for (SizeType index = 0; index < rnaLength; ++index)
             {
                 const char base = ToUpper(rna[index]);
                 dna.PushBack(base == 'U' ? 'T' : base);
@@ -261,7 +263,8 @@ namespace ASL::Bioinformatics
         {
             SizeType gc = 0;
             SizeType total = 0;
-            for (SizeType index = 0; index < sequence.Length(); ++index)
+            const SizeType sequenceLength = sequence.Length();
+            for (SizeType index = 0; index < sequenceLength; ++index)
             {
                 switch (ToUpper(sequence[index]))
                 {

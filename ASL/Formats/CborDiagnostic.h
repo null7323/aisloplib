@@ -25,6 +25,7 @@ namespace ASL::Formats
         static bool Describe(const Byte* data, SizeType count, String& text, SizeType& consumed)
         {
             text.Clear();
+            text.Reserve(count);
             consumed = 0;
             if (data == nullptr || count == 0) { return false; }
             const Byte initial = data[0];

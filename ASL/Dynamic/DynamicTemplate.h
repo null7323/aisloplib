@@ -58,7 +58,8 @@ namespace ASL::Dynamic
             error.Clear();
             String rendered;
             SizeType cursor = 0;
-            while (cursor < templateText.Length())
+            const SizeType templateTextLength = templateText.Length();
+            while (cursor < templateTextLength)
             {
                 const SizeType open = templateText.SubView(cursor).IndexOf(StringView("{{"));
                 if (open == InvalidIndex)
@@ -126,7 +127,8 @@ namespace ASL::Dynamic
         [[nodiscard]] static String EscapeHtml(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {

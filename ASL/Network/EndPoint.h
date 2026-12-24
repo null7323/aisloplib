@@ -80,7 +80,8 @@ namespace ASL::Network
         /// <returns>小写形式。</returns>
         [[nodiscard]] static String LowerAscii(const String& text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char character = text[i];
                 if (character >= 'A' && character <= 'Z')

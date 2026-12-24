@@ -87,7 +87,8 @@ namespace ASL::Text
             String output;
             output.Reserve((data.size() + 4) / 5 * 8);
             SizeType i = 0;
-            while (i < data.size())
+            const SizeType dataSize = data.size();
+            while (i < dataSize)
             {
                 const SizeType remaining = data.size() - i;
                 UInt64 buffer = 0;
@@ -116,7 +117,8 @@ namespace ASL::Text
             output.reserve(text.Length() * 5 / 8);
             UInt64 buffer = 0;
             Int32 bits = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c == '=') { break; }
@@ -199,7 +201,8 @@ namespace ASL::Text
             if (text.Length() == 0) { return true; }
             std::vector<UInt8> bytes;   // 低位在前（256 进制）
             bytes.reserve(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const Int32 digit = ValueOf(text[i]);
                 if (digit < 0) { return false; }
@@ -257,7 +260,8 @@ namespace ASL::Text
         {
             String output;
             output.Reserve((data.size() + 3) / 4 * 5);
-            for (SizeType i = 0; i < data.size(); i += 4)
+            const SizeType dataSize = data.size();
+            for (SizeType i = 0; i < dataSize; i += 4)
             {
                 UInt32 value = 0;
                 for (SizeType k = 0; k < 4; ++k)
@@ -282,7 +286,8 @@ namespace ASL::Text
             output.clear();
             if (text.Length() % 5 != 0) { return false; }
             output.reserve(text.Length() / 5 * 4);
-            for (SizeType i = 0; i < text.Length(); i += 5)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; i += 5)
             {
                 UInt64 value = 0;
                 for (SizeType k = 0; k < 5; ++k)

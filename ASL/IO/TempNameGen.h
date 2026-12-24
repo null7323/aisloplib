@@ -56,7 +56,9 @@ namespace ASL::IO
         static SizeType Sanitize(StringView candidate, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < candidate.Length(); ++i)
+            output.Reserve(candidate.Length());
+            const SizeType candidateLength = candidate.Length();
+            for (SizeType i = 0; i < candidateLength; ++i)
             {
                 const char ch = candidate[i];
                 const bool safe = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
@@ -71,7 +73,8 @@ namespace ASL::IO
         [[nodiscard]] static bool IsSafeName(StringView name) noexcept
         {
             if (name.IsEmpty() || name == StringView(".") || name == StringView("..")) { return false; }
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 const char ch = name[i];
                 if (ch == '/' || ch == '\\' || ch == ':' || ch == '\0') { return false; }

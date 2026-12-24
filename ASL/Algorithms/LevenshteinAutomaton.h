@@ -49,7 +49,8 @@ namespace ASL::Algorithms
         {
             std::vector<char> states = startStates_;
             std::vector<char> next;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 Step(states, text.Data()[index], next);
                 states.swap(next);
@@ -73,7 +74,8 @@ namespace ASL::Algorithms
             std::vector<char> states = startStates_;
             if (MinAcceptDistance(states) >= 0) { return true; }
             std::vector<char> next;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 Step(states, text.Data()[index], next);
                 // 允许在任意位置重新开始匹配（近似子串）
@@ -98,7 +100,8 @@ namespace ASL::Algorithms
             if (MinAcceptDistance(startStates_) >= 0) { results.PushBack(String()); }
             if (pattern_.IsEmpty()) { return results; }
             String alphabet;
-            for (SizeType index = 0; index < pattern_.Length(); ++index)
+            const SizeType pattern_Length = pattern_.Length();
+            for (SizeType index = 0; index < pattern_Length; ++index)
             {
                 const char c = pattern_.Data()[index];
                 bool exists = false;
@@ -213,7 +216,8 @@ namespace ASL::Algorithms
                 return;
             }
             std::vector<char> next;
-            for (SizeType index = 0; index < alphabet.Length(); ++index)
+            const SizeType alphabetLength = alphabet.Length();
+            for (SizeType index = 0; index < alphabetLength; ++index)
             {
                 if (static_cast<Int32>(results.Count()) >= maxResults) { return; }
                 Step(states, alphabet.Data()[index], next);

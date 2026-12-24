@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3D11VertexDeclaration::Build（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>D3D11VertexDeclaration::Build</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Direct3D11/D3D11Advanced.h</code> · 第 936 行 · 命名空间 <code>ASL::Graphics::Direct3D11</code></p>
+<h2>签名</h2>
+<pre><code>bool Build(ID3D11Device* device, const D3D11InputElementDesc* elements, SizeType count, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按元素数组建立输入布局，并自动推导偏移与每槽 stride。</p><h3>补充说明</h3><p>该重载不持有顶点着色器，因此内部会编译一段签名桩来满足 CreateInputLayout 对&quot;必须有输入签名&quot;的要求（详见 <code>Detail::MakeInputSignatureBlob</code>）。已有 VS 字节码时优先用 <code>BuildFromShader</code>：省一次编译，并让 D3D 直接按真实签名校验。 失败时对象保持 Reset 后的状态，不会留下半成品布局。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>D3D11VertexDeclaration</code> 实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>device</code></td><td><code>ID3D11Device*</code></td><td>创建布局用的设备。</td></tr><tr><td><code>elements</code></td><td><code>const D3D11InputElementDesc*</code></td><td>元素数组，顺序即着色器输入签名的声明顺序。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>元素个数（1..32）。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>输出：失败原因（成功时清空）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：布局创建成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Direct3D11/D3D11Advanced.h&quot;
+
+ASL::String error{};
+using ExampleType = ASL::Graphics::Direct3D11::D3D11VertexDeclaration;
+ExampleType instance{};
+instance.Build(nullptr, nullptr, 1, error);</code></pre>
+<h2>预期结果</h2>
+<p>布局创建成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/D3D11VertexDeclaration_Build~9a4bb59a98.html">D3D11VertexDeclaration::Build</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11VertexDeclaration_BuildFromShader~97ac7ef2b1.html">D3D11VertexDeclaration::BuildFromShader</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11VertexDeclaration_Raw~6ff4662f96.html">D3D11VertexDeclaration::Raw</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11VertexDeclaration_Stride~4f8c917264.html">D3D11VertexDeclaration::Stride</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11VertexDeclaration_SlotCount~a3d7443720.html">D3D11VertexDeclaration::SlotCount</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11VertexDeclaration_IsValid~246e363536.html">D3D11VertexDeclaration::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/D3D11VertexDeclaration_Reset~edf36d6abf.html">D3D11VertexDeclaration::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

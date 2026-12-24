@@ -38,7 +38,8 @@ namespace ASL::Formats
             SizeType level = 0;
             String token;
             bool inBranch = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text[index];
                 if (ch == '(')
@@ -76,7 +77,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsBalanced(StringView text) noexcept
         {
             SizeType level = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] == '(')
                 {

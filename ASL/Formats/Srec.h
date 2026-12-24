@@ -56,7 +56,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             Collections::List<SrecRecord> records;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }

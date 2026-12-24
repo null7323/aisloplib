@@ -258,7 +258,8 @@ namespace ASL::Buffers
             {
                 const T left = firstValue;
                 const T right = secondValue;
-                for (SizeType i = 0; i < haystack.Count(); ++i)
+                const SizeType haystackCount = haystack.Count();
+                for (SizeType i = 0; i < haystackCount; ++i)
                 {
                     if (haystack[i] == left || haystack[i] == right)
                     {
@@ -275,7 +276,8 @@ namespace ASL::Buffers
                 const UInt64 word1 = words[1];
                 const UInt64 word2 = words[2];
                 const UInt64 word3 = words[3];
-                for (SizeType i = 0; i < haystack.Count(); ++i)
+                const SizeType haystackCount = haystack.Count();
+                for (SizeType i = 0; i < haystackCount; ++i)
                 {
                     const unsigned char byte = ToByte(haystack[i]);
                     const UInt64 mask = byte < 64 ? word0

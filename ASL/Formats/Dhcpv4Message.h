@@ -99,7 +99,8 @@ namespace ASL::Formats
             while (fileLength < 128 && input[108 + fileLength] != '\0') { ++fileLength; }
             packet.BootFile = String(input.SubView(108, fileLength));
             SizeType pos = 240;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 const UInt8 code = static_cast<UInt8>(input[pos++]);
                 if (code == 0) { continue; }

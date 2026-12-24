@@ -51,6 +51,7 @@ namespace ASL::Net
                           SizeType limit = InvalidIndex)
         {
             parameters.Clear();
+            parameters.Reserve(query.Length());
             StringView body = query;
             if (!body.IsEmpty() && body[0] == '?') { body = body.SubString(1); }
             SizeType start = 0;
@@ -119,7 +120,8 @@ namespace ASL::Net
         {
             static constexpr char digits[] = "0123456789ABCDEF";
             String encoded;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const unsigned char c = static_cast<unsigned char>(text[index]);
                 if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
@@ -147,7 +149,8 @@ namespace ASL::Net
         {
             String decoded;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char c = text[index];
                 if (c == '+')

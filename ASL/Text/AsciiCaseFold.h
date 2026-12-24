@@ -19,7 +19,9 @@ namespace ASL::Text
         static SizeType Fold(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 output.PushBack(ch >= 'A' && ch <= 'Z' ? static_cast<char>(ch - 'A' + 'a') : ch);

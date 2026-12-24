@@ -18,7 +18,8 @@ namespace ASL::IO
         [[nodiscard]] static StringView FindExtension(StringView path) noexcept
         {
             SizeType start = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (IsSeparator(path[i])) { start = i + 1; }
             }
@@ -65,10 +66,13 @@ namespace ASL::IO
         static SizeType Join(StringView left, StringView right, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < left.Length(); ++i) { output.PushBack(left[i]); }
+            output.Reserve(left.Length());
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i) { output.PushBack(left[i]); }
             if (!left.IsEmpty() && !right.IsEmpty() && !IsSeparator(left[left.Length() - 1]) &&
                 !IsSeparator(right[0])) { output.PushBack('/'); }
-            for (SizeType i = 0; i < right.Length(); ++i) { output.PushBack(right[i]); }
+            const SizeType rightLength = right.Length();
+            for (SizeType i = 0; i < rightLength; ++i) { output.PushBack(right[i]); }
             return output.Length();
         }
         /// <summary>判断路径是否以分隔符结尾。</summary>

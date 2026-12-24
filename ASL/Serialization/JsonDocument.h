@@ -495,7 +495,8 @@ namespace ASL::Serialization
                 return name;
             }
             StringBuilder builder;
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 char character = name[i];
                 bool isUpper = character >= 'A' && character <= 'Z';

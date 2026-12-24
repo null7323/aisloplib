@@ -547,7 +547,8 @@ namespace ASL::Gui
         /// <returns>行下标；不存在返回 -1。</returns>
         [[nodiscard]] Int32 IndexOf(const String& label) const
         {
-            for (SizeType index = 0; index < Items.Count(); ++index)
+            const SizeType ItemsCount = Items.Count();
+            for (SizeType index = 0; index < ItemsCount; ++index)
             {
                 if (Items[index].Label == label)
                 {

@@ -60,7 +60,8 @@ namespace ASL::Globalization
         {
             Collections::List<CodePointPosition> points;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 UInt32 codePoint = 0;
                 SizeType consumed = ::ASL::Text::Utf8Codec::DecodeUtf8(text.Data() + index, text.Length() - index,
@@ -429,8 +430,10 @@ namespace ASL::Globalization
         [[nodiscard]] static bool DecodeLabel(const String& label, Collections::List<UInt32>& output)
         {
             output.Clear();
+            output.Reserve(label.Length());
             SizeType delimiter = InvalidIndex;
-            for (SizeType i = 0; i < label.Length(); ++i)
+            const SizeType labelLength = label.Length();
+            for (SizeType i = 0; i < labelLength; ++i)
             {
                 if (label[i] == '-')
                 {
@@ -516,7 +519,8 @@ namespace ASL::Globalization
         {
             Collections::List<UInt32> points;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 UInt32 codePoint = 0;
                 SizeType consumed = ::ASL::Text::Utf8Codec::DecodeUtf8(text.Data() + index, text.Length() - index,
@@ -537,7 +541,8 @@ namespace ASL::Globalization
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         static bool IsAsciiOnly(const String& text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (static_cast<UInt8>(text[i]) >= 0x80)
                 {

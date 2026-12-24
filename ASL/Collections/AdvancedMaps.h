@@ -543,7 +543,8 @@ namespace ASL::Collections
         SizeType Keys(Collections::List<TKey>& keys) const
         {
             keys.Clear();
-            for (SizeType i = 0; i < entries_.Count(); ++i)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType i = 0; i < entries_Count; ++i)
             {
                 keys.Add(entries_[i].Key);
             }
@@ -558,7 +559,8 @@ namespace ASL::Collections
         {
             keys.Clear();
             values.Clear();
-            for (SizeType i = 0; i < entries_.Count(); ++i)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType i = 0; i < entries_Count; ++i)
             {
                 keys.Add(entries_[i].Key);
                 values.Add(entries_[i].Value);

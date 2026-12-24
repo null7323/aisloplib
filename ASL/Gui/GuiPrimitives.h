@@ -547,7 +547,8 @@ namespace ASL::Gui
         /// <returns>命令指针；未绑定返回 nullptr。</returns>
         [[nodiscard]] GuiCommand* Find(const KeyGesture& gesture) const noexcept
         {
-            for (SizeType i = 0; i < bindings.Count(); ++i)
+            const SizeType bindingsCount = bindings.Count();
+            for (SizeType i = 0; i < bindingsCount; ++i)
             {
                 if (bindings[i].Gesture.Matches(gesture.Key, gesture.Modifiers))
                 {

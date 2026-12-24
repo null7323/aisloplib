@@ -19,7 +19,8 @@ namespace ASL::Serialization
         inline void AppendQuoted(StringBuilder& output, const String& text)
         {
             output.Append('"');
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 switch (ch)

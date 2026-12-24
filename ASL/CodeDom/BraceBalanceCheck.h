@@ -20,7 +20,8 @@ namespace ASL::CodeDom
         {
             SizeType current = 0;
             bool inString = false, inLineComment = false, inBlockComment = false;
-            for (SizeType i = 0; i < source.Length(); ++i)
+            const SizeType sourceLength = source.Length();
+            for (SizeType i = 0; i < sourceLength; ++i)
             {
                 const char ch = source[i];
                 const char next = i + 1 < source.Length() ? source[i + 1] : '\0';

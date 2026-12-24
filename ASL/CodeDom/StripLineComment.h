@@ -19,9 +19,11 @@ namespace ASL::CodeDom
         static SizeType Strip(StringView line, String& output)
         {
             output.Clear();
+            output.Reserve(line.Length());
             char quote = 0;
             SizeType end = line.Length();
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 const char ch = line[i];
                 if (quote != 0)

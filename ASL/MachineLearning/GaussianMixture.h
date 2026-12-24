@@ -209,7 +209,8 @@ namespace ASL::MachineLearning
         {
             SizeType best = 0;
             Float64 bestScore = -1.0;
-            for (SizeType component = 0; component < components_.size();
+            const SizeType components_Size = components_.size();
+            for (SizeType component = 0; component < components_Size;
                  ++component)
             {
                 const Float64 score = components_[component].Weight

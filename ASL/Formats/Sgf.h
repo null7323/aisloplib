@@ -191,7 +191,8 @@ namespace ASL::Formats
         {
             ++position;  // '['
             String value;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 const char ch = text[position++];
                 if (ch == ']')

@@ -425,6 +425,7 @@ namespace ASL::Microsoft::Win32
             {
                 // 二进制：十六进制
                 StringBuilder builder;
+                builder.Reserve(size * 2);
                 static const char* digits = "0123456789ABCDEF";
                 for (SizeType i = 0; i < size; ++i)
                 {

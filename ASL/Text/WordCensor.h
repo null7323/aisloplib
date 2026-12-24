@@ -20,7 +20,8 @@ namespace ASL::Text
         {
             if (word.IsEmpty()) { return false; }
             SizeType index = 0;
-            while (index < banned.Length())
+            const SizeType bannedLength = banned.Length();
+            while (index < bannedLength)
             {
                 while (index < banned.Length() && IsSeparator(banned[index])) { ++index; }
                 const SizeType start = index;
@@ -41,8 +42,10 @@ namespace ASL::Text
         static SizeType Apply(StringView text, StringView banned, char mask, String& output)
         {
             output.Clear();
+            output.Reserve(banned.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 if (!IsWordChar(text[index]))
                 {
@@ -70,7 +73,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType CountBanned(StringView text, StringView banned) noexcept
         {
             SizeType total = 0, index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 if (!IsWordChar(text[index])) { ++index; continue; }
                 const SizeType start = index;
@@ -110,7 +114,8 @@ namespace ASL::Text
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i], b = right[i];
                 if (a >= 'A' && a <= 'Z') { a = static_cast<char>(a - 'A' + 'a'); }

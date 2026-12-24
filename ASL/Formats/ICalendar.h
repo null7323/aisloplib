@@ -171,7 +171,8 @@ namespace ASL::Formats
             {
                 return false;
             }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 if (IcalToUpper(left[index]) != IcalToUpper(right[index]))
                 {
@@ -579,7 +580,8 @@ namespace ASL::Formats
             bool inTime = false;
             Int64 totalTicks = 0;
 
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 if (IcalToUpper(text[cursor]) == 'T')
                 {
@@ -737,7 +739,8 @@ namespace ASL::Formats
                 return String(text);
             }
             StringBuilder builder;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char character = text[index];
                 if (character != '\\' || index + 1 >= text.Length())
@@ -777,7 +780,8 @@ namespace ASL::Formats
         [[nodiscard]] inline String IcalEscapeText(StringView text)
         {
             StringBuilder builder;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char character = text[index];
                 switch (character)
@@ -822,6 +826,7 @@ namespace ASL::Formats
         inline void IcalUnfoldLines(const String& text, Collections::List<IcalLogicalLine>& lines)
         {
             lines.Clear();
+            lines.Reserve(text.Length());
             SizeType position = 0;
             const SizeType length = text.Length();
             if (length >= 3 && static_cast<UInt8>(text[0]) == 0xEFu &&
@@ -903,7 +908,8 @@ namespace ASL::Formats
             constexpr SizeType MaxOctets = 75;
             SizeType index = 0;
             SizeType budget = MaxOctets;
-            while (index < line.Length())
+            const SizeType lineLength = line.Length();
+            while (index < lineLength)
             {
                 const SizeType sequence = IcalUtf8Length(static_cast<UInt8>(line[index]));
                 const SizeType available = line.Length() - index;
@@ -936,7 +942,8 @@ namespace ASL::Formats
             bool quoted = false;
             bool sawSemicolon = false;
             SizeType semicolon = 0;
-            for (SizeType index = 0; index < line.Length(); ++index)
+            const SizeType lineLength = line.Length();
+            for (SizeType index = 0; index < lineLength; ++index)
             {
                 const char character = line[index];
                 if (character == '"')
@@ -1400,7 +1407,8 @@ namespace ASL::Formats
         /// <returns>存在时为 true。</returns>
         [[nodiscard]] bool HasOrdinalByDay() const noexcept
         {
-            for (SizeType index = 0; index < ByDay.Count(); ++index)
+            const SizeType ByDayCount = ByDay.Count();
+            for (SizeType index = 0; index < ByDayCount; ++index)
             {
                 if (ByDay[index].Ordinal != 0)
                 {
@@ -1414,7 +1422,8 @@ namespace ASL::Formats
         /// <returns>存在时为 true。</returns>
         [[nodiscard]] bool HasPlainByDay() const noexcept
         {
-            for (SizeType index = 0; index < ByDay.Count(); ++index)
+            const SizeType ByDayCount = ByDay.Count();
+            for (SizeType index = 0; index < ByDayCount; ++index)
             {
                 if (ByDay[index].Ordinal == 0)
                 {
@@ -1467,7 +1476,8 @@ namespace ASL::Formats
             if (!ByDay.IsEmpty())
             {
                 builder.Append(";BYDAY=");
-                for (SizeType index = 0; index < ByDay.Count(); ++index)
+                const SizeType ByDayCount = ByDay.Count();
+                for (SizeType index = 0; index < ByDayCount; ++index)
                 {
                     if (index != 0)
                     {
@@ -2737,7 +2747,8 @@ namespace ASL::Formats
             {
                 return false;
             }
-            for (SizeType index = 0; index < RRules.Count(); ++index)
+            const SizeType RRulesCount = RRules.Count();
+            for (SizeType index = 0; index < RRulesCount; ++index)
             {
                 if (!(RRules[index] == other.RRules[index]))
                 {
@@ -2955,6 +2966,7 @@ namespace ASL::Formats
         [[nodiscard]] bool Parse(const String& text, String& error)
         {
             error.Clear();
+            error.Reserve(text.Length());
             Collections::List<Implementation::IcalLogicalLine> lines;
             Implementation::IcalUnfoldLines(text, lines);
             if (lines.IsEmpty())
@@ -3152,7 +3164,8 @@ namespace ASL::Formats
                                                         StringView(calendarScale_)));
             }
 
-            for (SizeType index = 0; index < events_.Count(); ++index)
+            const SizeType events_Count = events_.Count();
+            for (SizeType index = 0; index < events_Count; ++index)
             {
                 const CalendarEvent& event = events_[index];
                 Implementation::IcalAppendFoldedLine(builder, StringView("BEGIN:VEVENT"));

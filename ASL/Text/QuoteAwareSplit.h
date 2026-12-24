@@ -22,9 +22,12 @@ namespace ASL::Text
                                         String& left, String& right)
         {
             left.Clear();
+            left.Reserve(text.Length());
             right.Clear();
+            right.Reserve(text.Length());
             bool inQuotes = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '"') { inQuotes = !inQuotes; continue; }

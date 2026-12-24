@@ -20,13 +20,16 @@ namespace ASL::Text
         static SizeType Apply(StringView text, String& output, StringView indent = StringView("    "))
         {
             output.Clear();
+            output.Reserve(indent.Length());
             bool lineStart = true;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (lineStart && ch != '\n')
                 {
-                    for (SizeType k = 0; k < indent.Length(); ++k) { output.PushBack(indent[k]); }
+                    const SizeType indentLength = indent.Length();
+                    for (SizeType k = 0; k < indentLength; ++k) { output.PushBack(indent[k]); }
                 }
                 output.PushBack(ch);
                 lineStart = (ch == '\n');

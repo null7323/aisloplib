@@ -24,8 +24,10 @@ namespace ASL::Text
         static SizeType Apply(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             bool startOfSentence = true;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 char ch = text[index];
                 if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z'))

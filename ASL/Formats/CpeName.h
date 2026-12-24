@@ -65,7 +65,8 @@ namespace ASL::Formats
         static String Unescape(StringView field)
         {
             String result;
-            for (SizeType index = 0; index < field.Length(); ++index)
+            const SizeType fieldLength = field.Length();
+            for (SizeType index = 0; index < fieldLength; ++index)
             {
                 const char ch = field.Data()[index];
                 if (ch == '\\' && index + 1 < field.Length())

@@ -20,6 +20,7 @@ namespace ASL::IO
         static bool Compute(StringView base, StringView target, String& output)
         {
             output.Clear();
+            output.Reserve(base.Length());
             if (base.IsEmpty() || target.IsEmpty()) { return false; }
             String bp[64], tp[64];
             SizeType nb = 0, nt = 0;

@@ -41,7 +41,8 @@ namespace ASL::Formats
             if (!IsFence(text, index)) { return split; }
             const SizeType matterBegin = EndOfLine(text, index);
             SizeType cursor = matterBegin;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 if (IsFence(text, cursor))
                 {

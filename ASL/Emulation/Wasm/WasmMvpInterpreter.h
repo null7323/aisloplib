@@ -1012,7 +1012,8 @@ namespace ASL::Emulation::Wasm
             open.reserve(8);
 
             SizeType pc = 0;
-            while (pc < code.size())
+            const SizeType codeSize = code.size();
+            while (pc < codeSize)
             {
                 const SizeType opPc = pc;
                 const UInt8 opcode = code[pc++];
@@ -2617,7 +2618,8 @@ namespace ASL::Emulation::Wasm
                 error = String("argument count mismatch");
                 return results;
             }
-            for (SizeType i = 0; i < arguments.size(); ++i)
+            const SizeType argumentsSize = arguments.size();
+            for (SizeType i = 0; i < argumentsSize; ++i)
             {
                 if (arguments[i].Type != signature.Parameters[i])
                 {

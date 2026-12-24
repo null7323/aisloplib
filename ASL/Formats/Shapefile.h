@@ -81,7 +81,8 @@ namespace ASL::Formats
                 document.Bounds[i] = ReadLEDouble(input, 36 + i * 8);
             }
             SizeType pos = 100;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 if (pos + 8 > input.Length()) { return Fail(error, "truncated record header"); }
                 const UInt32 number = ReadBE32(input, pos);

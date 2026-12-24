@@ -19,9 +19,11 @@ namespace ASL::CodeDom
         static SizeType Apply(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             output.PushBack('@');
             output.PushBack('"');
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '"') { output.PushBack('"'); }
                 output.PushBack(text[i]);

@@ -48,7 +48,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             X12Document document;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '~') { ++end; }
@@ -138,7 +139,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool ValidTag(StringView tag)
         {
             if (tag.Length() < 2 || tag.Length() > 3) { return false; }
-            for (SizeType i = 0; i < tag.Length(); ++i)
+            const SizeType tagLength = tag.Length();
+            for (SizeType i = 0; i < tagLength; ++i)
             {
                 const char ch = tag[i];
                 if (!((ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9'))) { return false; }

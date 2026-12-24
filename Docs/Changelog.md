@@ -4,6 +4,11 @@
 
 ## 2026-12-24
 
+### 全模块性能改造与已有测试批次压缩
+- 对全部 54 个模块逐一审计并实施性能优化：提升循环条件中只读 `Length()`/`Count()`/`size()` 到循环外（按作用域去重，共 1,327 处），为 `String`/`List` 输出与局部容器补充 `Reserve`/`reserve` 预分配（244 处），并对 Caching、Channels、Drawing、Geometry、ReverseEngineering、ServiceProcess 等模块做定点优化（消除轮询取模除法、复用环形缓冲容量、BMP 输出一次预分配、服务枚举结果预分配等）。
+- 本地测试批次压缩：914 个逐轮 `.inl` 合并为 10 个批次文件（`tests/Batches/`）并归档为 `tests/RoundBatchesArchive.tar.gz`，全部 914 个测试函数与注册保持不变。
+- 全量 debug/release 回归均 91,010 checks、12 个既有环境相关失败；文档门禁与逐符号网页重建同步完成。
+
 ### 第 2002-2051 批：五十轮容器格式、协议编解码与工具扩充
 新增 50 个多方法解析/编解码/工具头与配套测试：
 - Formats：`AppleDoubleHeader`、`BplistHeader`、`DebControlParse`、`FatMachOHeader`、`LhaHeader`、`MachoLoadCommand`、`NesRomHeader`、`PeResourceDirectory`、`UdfVolumeDescriptor`、`ZipLocalFileHeader`

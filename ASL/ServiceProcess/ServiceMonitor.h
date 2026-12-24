@@ -325,6 +325,7 @@ namespace ASL::ServiceProcess
                 if (ok != 0)
                 {
                     auto* entries = reinterpret_cast<ENUM_SERVICE_STATUS_PROCESSW*>(buffer.data());
+                    result.Reserve(static_cast<SizeType>(count));
                     for (DWORD i = 0; i < count; ++i)
                     {
                         ServiceSnapshot snapshot;
@@ -515,6 +516,7 @@ namespace ASL::ServiceProcess
                 if (ok != 0)
                 {
                     auto* entries = reinterpret_cast<ENUM_SERVICE_STATUSW*>(buffer.data());
+                    result.Reserve(static_cast<SizeType>(count));
                     for (DWORD i = 0; i < count; ++i)
                     {
                         ServiceSnapshot snapshot;

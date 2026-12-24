@@ -270,7 +270,8 @@ namespace ASL::Text
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] const Group& Groups(const char* name) const
         {
-            for (SizeType i = 0; i < groupNames.Count(); ++i)
+            const SizeType groupNamesCount = groupNames.Count();
+            for (SizeType i = 0; i < groupNamesCount; ++i)
             {
                 if (groupNames[i] == name)
                 {
@@ -285,7 +286,8 @@ namespace ASL::Text
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         [[nodiscard]] bool HasGroup(const char* name) const noexcept
         {
-            for (SizeType i = 0; i < groupNames.Count(); ++i)
+            const SizeType groupNamesCount = groupNames.Count();
+            for (SizeType i = 0; i < groupNamesCount; ++i)
             {
                 if (groupNames[i] == name)
                 {
@@ -379,7 +381,9 @@ namespace ASL::Text
                                Collections::List<SizeType>& byteOffsets)
         {
             codePoints.Clear();
+            codePoints.Reserve(text.Length());
             byteOffsets.Clear();
+            byteOffsets.Reserve(text.Length());
 
             const Byte* bytes = reinterpret_cast<const Byte*>(text.Data());
             SizeType length = text.Length();

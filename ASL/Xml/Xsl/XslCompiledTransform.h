@@ -84,7 +84,8 @@ namespace ASL::Xml::Xsl
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         [[nodiscard]] inline bool IsWhitespaceOnly(const String& text)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char value = text[i];
                 if (value != ' ' && value != '\t' && value != '\r' && value != '\n')
@@ -101,7 +102,8 @@ namespace ASL::Xml::Xsl
         [[nodiscard]] inline String EscapeText(const String& text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {
@@ -120,7 +122,8 @@ namespace ASL::Xml::Xsl
         [[nodiscard]] inline String EscapeAttribute(const String& text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {

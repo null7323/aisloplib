@@ -1062,7 +1062,8 @@ namespace ASL::Mathematics
             SpectralTarget target)
         {
             std::vector<SizeType> order(realParts.size());
-            for (SizeType i = 0; i < realParts.size(); ++i) { order[i] = i; }
+            const SizeType realPartsSize = realParts.size();
+            for (SizeType i = 0; i < realPartsSize; ++i) { order[i] = i; }
             std::stable_sort(order.begin(), order.end(),
                              [&realParts, &imaginaryParts, target](SizeType left, SizeType right)
                              {

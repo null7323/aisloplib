@@ -114,7 +114,8 @@ namespace ASL::Agent
         [[nodiscard]] Serialization::JsonValue ToolsJson() const
         {
             Serialization::JsonValue tools = Serialization::JsonValue::MakeArray();
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 tools.Add(entries_[index].Definition);
             }
@@ -134,7 +135,8 @@ namespace ASL::Agent
         [[nodiscard]] Serialization::JsonValue ToolsJsonAnthropic() const
         {
             Serialization::JsonValue tools = Serialization::JsonValue::MakeArray();
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 const Serialization::JsonValue& definition = entries_[index].Definition;
                 const Serialization::JsonValue function = definition.Get("function");
@@ -159,7 +161,8 @@ namespace ASL::Agent
         [[nodiscard]] Serialization::JsonValue ToolsJsonGemini() const
         {
             Serialization::JsonValue declarations = Serialization::JsonValue::MakeArray();
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 const Serialization::JsonValue& definition = entries_[index].Definition;
                 const Serialization::JsonValue function = definition.Get("function");
@@ -359,7 +362,8 @@ namespace ASL::Agent
         /// <returns>找到返回下标；否则返回 InvalidIndex。</returns>
         [[nodiscard]] SizeType FindIndex(const StringView& name) const noexcept
         {
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 if (entries_[index].Name.View() == name)
                 {

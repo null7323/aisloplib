@@ -99,7 +99,8 @@ namespace ASL::Runtime
         {
             value = 0;
             if (text.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (!IsDigit(text[i])) { return false; }
                 value = value * 10u + static_cast<UInt32>(text[i] - '0');

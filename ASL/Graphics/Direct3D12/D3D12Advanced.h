@@ -2020,7 +2020,8 @@ namespace ASL::Graphics::Direct3D12
             {
                 return D3D12_RESOURCE_STATE_COMMON;
             }
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 if (entries[i].Resource == resource)
                 {

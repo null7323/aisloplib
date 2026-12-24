@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextBox::SetCaretIndex（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TextBox::SetCaretIndex</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/Gui.h</code> · 第 2385 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void SetCaretIndex(SizeType index) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>设置插入点（越界钳制），并清除选区。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TextBox</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>新插入点。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/Gui.h&quot;
+
+using ExampleType = ASL::Gui::TextBox;
+ExampleType instance{};
+instance.SetCaretIndex(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/TextBox_GetTypeName~0c1e317ec2.html">TextBox::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_GetAutomationName~21c007c2d3.html">TextBox::GetAutomationName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TextBox_Text~d91f5e5347.html">TextBox::Text</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_HasFocus~09622ac74d.html">TextBox::HasFocus</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_Foreground~56749027c8.html">TextBox::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TextBox_FromArgb~2c43ec004b.html">TextBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TextBox_MaxLength~654d01d2e3.html">TextBox::MaxLength</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_Placeholder~80b0cf109a.html">TextBox::Placeholder</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_TextAlignment~7328f241d8.html">TextBox::TextAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TextBox_FromArgb~f4545fd519.html">TextBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_FromArgb~33077a475b.html">TextBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TextBox_ScrollOffsetX~def57f1939.html">TextBox::ScrollOffsetX</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_IsReadOnly~b80d0dc394.html">TextBox::IsReadOnly</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_IsUndoEnabled~b088534e8e.html">TextBox::IsUndoEnabled</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_HasValidationError~ba2ee75010.html">TextBox::HasValidationError</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBox_ValidationMessage~614c6b242d.html">TextBox::ValidationMessage</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TextBox_FromArgb~ac4ea1586b.html">TextBox::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_void~593c8b84a1.html">TextBox::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TextBox_ClipboardText~f04bef7dee.html">TextBox::ClipboardText</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TextBox_TextBox~1681fca6b8.html">TextBox::TextBox</a> <span class="badge">方法</span></li><li><a href="../../Gui/alias/TextBox_TextChangedToken~80641cf037.html">TextBox::TextChangedToken</a> <span class="badge">别名</span></li><li><a href="../../Gui/method/TextBox_AddTextChangedHandler~dd5d41c0cf.html">TextBox::AddTextChangedHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_RemoveTextChangedHandler~301091cebf.html">TextBox::RemoveTextChangedHandler</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_CaretIndex~39777f8673.html">TextBox::CaretIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_SetCaretIndex~6414c9ac43.html">TextBox::SetCaretIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_ViewportWidth~555d9ec4b3.html">TextBox::ViewportWidth</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_TextStartX~1f7dc9b930.html">TextBox::TextStartX</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_MaxScrollOffsetX~b7d364acfe.html">TextBox::MaxScrollOffsetX</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_ClampScrollOffset~5764e16187.html">TextBox::ClampScrollOffset</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_ScrollToCaret~4c805368ce.html">TextBox::ScrollToCaret</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_SelectionStart~38d5a3811e.html">TextBox::SelectionStart</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_SelectionEnd~9fd1dce5b8.html">TextBox::SelectionEnd</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_SelectionLength~0f6a552a54.html">TextBox::SelectionLength</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_HasSelection~de3b0ba623.html">TextBox::HasSelection</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_SelectedText~e1b707f742.html">TextBox::SelectedText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_Select~95dcd5ca54.html">TextBox::Select</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_SelectAll~e1c399e240.html">TextBox::SelectAll</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_ClearSelection~4910fef33c.html">TextBox::ClearSelection</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_CanUndo~77aefab0cf.html">TextBox::CanUndo</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBox_CanRedo~b2b166354a.html">TextBox::CanRedo</a> <span class="badge">方法</span></li><li class="muted">… 另有 17 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -19,8 +19,10 @@ namespace ASL::Serialization
         [[nodiscard]] static bool Decode(StringView text, Collections::List<UInt8>& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if ((text.Length() % 2u) != 0u) { return false; }
-            for (SizeType i = 0; i < text.Length(); i += 2)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; i += 2)
             {
                 const int high = Nibble(text[i]);
                 const int low = Nibble(text[i + 1]);

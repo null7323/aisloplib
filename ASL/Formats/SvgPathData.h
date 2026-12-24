@@ -34,8 +34,10 @@ namespace ASL::Formats
         {
             if (error != nullptr) { error->Clear(); }
             commands.Clear();
+            commands.Reserve(text.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text.Data()[index];
                 if (IsSpace(ch) || ch == ',') { ++index; continue; }
@@ -72,7 +74,8 @@ namespace ASL::Formats
         [[nodiscard]] static SizeType CommandCount(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (IsCommand(Upper(text.Data()[index]))) { ++total; }
             }

@@ -45,7 +45,8 @@ namespace ASL::Text
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 if (Lower(left[i]) != Lower(right[i])) { return false; }
             }
@@ -58,7 +59,8 @@ namespace ASL::Text
         [[nodiscard]] static bool StartsWithIgnoreCase(StringView text, StringView prefix) noexcept
         {
             if (prefix.Length() > text.Length()) { return false; }
-            for (SizeType i = 0; i < prefix.Length(); ++i)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType i = 0; i < prefixLength; ++i)
             {
                 if (Lower(text[i]) != Lower(prefix[i])) { return false; }
             }

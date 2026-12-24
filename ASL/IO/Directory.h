@@ -31,6 +31,7 @@ namespace ASL::IO
                               Collections::List<String>& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             if (path.IsEmpty())
             {
                 return false;

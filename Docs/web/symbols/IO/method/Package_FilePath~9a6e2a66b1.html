@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package::FilePath（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-IO.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-IO.html">IO</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Package::FilePath</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/IO/Packaging/Package.h</code> · 第 438 行 · 命名空间 <code>ASL::IO::Packaging</code></p>
+<h2>签名</h2>
+<pre><code>const String&amp; FilePath() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>FilePath</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Package</code> 实例。 返回类型：<code>const String&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const String&amp;</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/IO/Packaging/Package.h&quot;
+
+using ExampleType = ASL::IO::Packaging::Package;
+ExampleType instance{};
+instance.FilePath();</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../IO/method/Package_Package~085310b30b.html">Package::Package</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_-Package~59cba66c2f.html">Package::~Package</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_Package~ec229e3e8d.html">Package::Package</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_operator~e026fcb562.html">Package::operator</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_TryOpen~675b82c7cc.html">Package::TryOpen</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_Close~37c6fb856f.html">Package::Close</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_IsOpen~c021245876.html">Package::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_FilePath~9a6e2a66b1.html">Package::FilePath</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_PartCount~a6f7f421fc.html">Package::PartCount</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_PartAt~13fd80de2d.html">Package::PartAt</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_Parts~4a6b134933.html">Package::Parts</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_Parts~ab037fc21f.html">Package::Parts</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_GetPart~5128062f95.html">Package::GetPart</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_CreatePart~76a5f02e3e.html">Package::CreatePart</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_CreatePart~b9a471470b.html">Package::CreatePart</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_DeletePart~7546c4dfec.html">Package::DeletePart</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_Relationships~aa3cdcc62e.html">Package::Relationships</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_Relationships~00a254a628.html">Package::Relationships</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_CreateRelationship~3acce32034.html">Package::CreateRelationship</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_ContentTypes~410ee49352.html">Package::ContentTypes</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_SetDefaultContentType~37dbc4d250.html">Package::SetDefaultContentType</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_Flush~a1aa8974df.html">Package::Flush</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_SaveToFile~6a5520f7a4.html">Package::SaveToFile</a> <span class="badge">方法</span></li><li><a href="../../IO/method/Package_ToBytes~387bea6f74.html">Package::ToBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

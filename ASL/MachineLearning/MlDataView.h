@@ -58,7 +58,8 @@ namespace ASL::MachineLearning
             MlDataView result;
             result.featureCount_ = featureCount_;
             result.featureNames_ = featureNames_;
-            for (SizeType i = 0; i < indices.Count(); ++i)
+            const SizeType indicesCount = indices.Count();
+            for (SizeType i = 0; i < indicesCount; ++i)
             {
                 result.rows_.Add(rows_[indices[i]]);
                 result.labels_.Add(labels_[indices[i]]);
@@ -154,7 +155,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] Row GetColumn(SizeType column) const
         {
             Row result;
-            for (SizeType i = 0; i < rows_.Count(); ++i)
+            const SizeType rows_Count = rows_.Count();
+            for (SizeType i = 0; i < rows_Count; ++i)
             {
                 result.Add(rows_[i][column]);
             }
@@ -181,7 +183,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView Shuffled(UInt32 seed) const
         {
             Collections::List<SizeType> indices;
-            for (SizeType i = 0; i < rows_.Count(); ++i)
+            const SizeType rows_Count = rows_.Count();
+            for (SizeType i = 0; i < rows_Count; ++i)
             {
                 indices.Add(i);
             }
@@ -265,7 +268,8 @@ namespace ASL::MachineLearning
         {
             MlDataView result;
             result.SetFeatureNames(featureNames_);
-            for (SizeType i = 0; i < rows_.Count(); ++i)
+            const SizeType rows_Count = rows_.Count();
+            for (SizeType i = 0; i < rows_Count; ++i)
             {
                 if (predicate(rows_[i], labels_[i]))
                 {

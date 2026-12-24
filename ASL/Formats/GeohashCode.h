@@ -84,7 +84,8 @@ namespace ASL::Formats
             Float64 latLow = -90.0, latHigh = 90.0;
             Float64 lonLow = -180.0, lonHigh = 180.0;
             bool even = true;
-            for (SizeType index = 0; index < hash.Length(); ++index)
+            const SizeType hashLength = hash.Length();
+            for (SizeType index = 0; index < hashLength; ++index)
             {
                 const int code = IndexOf(hash.Data()[index]);
                 for (int mask = 16; mask > 0; mask >>= 1)
@@ -113,7 +114,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsValid(StringView hash) noexcept
         {
             if (hash.IsEmpty() || hash.Length() > 12) { return false; }
-            for (SizeType index = 0; index < hash.Length(); ++index)
+            const SizeType hashLength = hash.Length();
+            for (SizeType index = 0; index < hashLength; ++index)
             {
                 if (IndexOf(hash.Data()[index]) < 0) { return false; }
             }

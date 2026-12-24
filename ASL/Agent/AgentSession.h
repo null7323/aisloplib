@@ -171,7 +171,8 @@ namespace ASL::Agent
             root.Set("system", Serialization::JsonValue(SystemPrompt()));
 
             Serialization::JsonValue array = Serialization::JsonValue::MakeArray();
-            for (SizeType index = 0; index < messages_.Count(); ++index)
+            const SizeType messages_Count = messages_.Count();
+            for (SizeType index = 0; index < messages_Count; ++index)
             {
                 const AiChatMessage& message = messages_[index];
                 Serialization::JsonValue entry = Serialization::JsonValue::MakeObject();

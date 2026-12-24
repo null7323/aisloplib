@@ -290,7 +290,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 63) { return false; }
             char buffer[64];
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (!((ch >= '0' && ch <= '9') || ch == '.' || ch == '-' || ch == '+' ||

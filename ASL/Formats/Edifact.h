@@ -116,7 +116,8 @@ namespace ASL::Formats
         /// <returns>段指针；未找到返回 nullptr。</returns>
         [[nodiscard]] const EdifactSegment* Find(StringView tag) const
         {
-            for (SizeType index = 0; index < Segments.Count(); ++index)
+            const SizeType SegmentsCount = Segments.Count();
+            for (SizeType index = 0; index < SegmentsCount; ++index)
             {
                 if (StringView(Segments[index].Tag) == tag) { return &Segments[index]; }
             }
@@ -129,7 +130,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 CountOf(StringView tag) const
         {
             Int32 count = 0;
-            for (SizeType index = 0; index < Segments.Count(); ++index)
+            const SizeType SegmentsCount = Segments.Count();
+            for (SizeType index = 0; index < SegmentsCount; ++index)
             {
                 if (StringView(Segments[index].Tag) == tag) { ++count; }
             }
@@ -205,7 +207,8 @@ namespace ASL::Formats
                 terminated = true;
             };
 
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char c = text.Data()[index++];
                 if (c == '\r' || c == '\n') { continue; }
@@ -319,7 +322,8 @@ namespace ASL::Formats
         static String Escape(StringView value, const EdifactSeparators& separators)
         {
             String result;
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 const char c = value.Data()[index];
                 if (c == separators.Release || c == separators.Component ||

@@ -278,7 +278,8 @@ namespace ASL::Algorithms
             if (pattern.Length() == 0) { return nodes_.empty() ? -1 : 0; }
             Int32 node = 0;
             SizeType pos = 0;
-            while (pos < pattern.Length())
+            const SizeType patternLength = pattern.Length();
+            while (pos < patternLength)
             {
                 Int32 found = -1;
                 for (const Int32 child : nodes_[static_cast<SizeType>(node)].children)

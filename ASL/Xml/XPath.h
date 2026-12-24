@@ -203,7 +203,8 @@ namespace ASL::Xml
             {
                 return false;
             }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9')
                 {
@@ -219,7 +220,8 @@ namespace ASL::Xml
         inline Int64 ParseInt64(const String& text)
         {
             Int64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9')
                 {
@@ -250,6 +252,7 @@ namespace ASL::Xml
                                bool& absolute)
         {
             steps.Clear();
+            steps.Reserve(expression.Length());
             absolute = false;
 
             String path = TrimCopy(expression);

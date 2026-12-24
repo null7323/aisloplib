@@ -63,7 +63,8 @@ namespace ASL::Xml::Resolvers
             String directory = baseUri;
             SizeType separator = 0;
             bool found = false;
-            for (SizeType i = 0; i < baseUri.Length(); ++i)
+            const SizeType baseUriLength = baseUri.Length();
+            for (SizeType i = 0; i < baseUriLength; ++i)
             {
                 if (baseUri[i] == '/' || baseUri[i] == '\\')
                 {

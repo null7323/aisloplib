@@ -537,7 +537,8 @@ namespace ASL::Net
                               std::vector<UInt8>& output)
         {
             output.assign((coils.size() + 7) / 8, 0);
-            for (SizeType index = 0; index < coils.size(); ++index)
+            const SizeType coilsSize = coils.size();
+            for (SizeType index = 0; index < coilsSize; ++index)
             {
                 if (coils[index])
                 {

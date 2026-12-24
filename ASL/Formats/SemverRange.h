@@ -141,7 +141,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsDigits(StringView text)
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
             }
@@ -151,7 +152,8 @@ namespace ASL::Formats
         [[nodiscard]] static UInt64 ToUInt(StringView text)
         {
             UInt64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 value = value * 10 + static_cast<UInt64>(text[i] - '0');
             }

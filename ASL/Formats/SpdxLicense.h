@@ -37,7 +37,8 @@ namespace ASL::Formats
         static bool Validate(StringView id) noexcept
         {
             if (id.IsEmpty() || id.Length() > MaxLength) { return false; }
-            for (SizeType index = 0; index < id.Length(); ++index)
+            const SizeType idLength = id.Length();
+            for (SizeType index = 0; index < idLength; ++index)
             {
                 const char ch = id.Data()[index];
                 const bool digit = ch >= '0' && ch <= '9';

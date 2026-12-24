@@ -320,7 +320,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsBinary(StringView value)
         {
             if (value.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char ch = value[i];
                 if (ch != '0' && ch != '1' && ch != 'x' && ch != 'X' && ch != 'z' && ch != 'Z')
@@ -347,7 +348,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             UInt64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch < '0' || ch > '9') { return false; }

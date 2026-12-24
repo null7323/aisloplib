@@ -473,7 +473,8 @@ namespace ASL::Cryptography
             {
                 normalized = StringView(known);
             }
-            for (SizeType i = 0; i < extensions_.Count(); ++i)
+            const SizeType extensions_Count = extensions_.Count();
+            for (SizeType i = 0; i < extensions_Count; ++i)
             {
                 if (extensions_[i].Oid.Equals(normalized))
                 {

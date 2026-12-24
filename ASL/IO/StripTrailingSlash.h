@@ -19,7 +19,9 @@ namespace ASL::IO
         static SizeType Apply(StringView path, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < path.Length(); ++i) { output.PushBack(path[i]); }
+            output.Reserve(path.Length());
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i) { output.PushBack(path[i]); }
             while (output.Length() > 1)
             {
                 const char last = output[output.Length() - 1];

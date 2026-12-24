@@ -19,6 +19,7 @@ namespace ASL::Net
         [[nodiscard]] static bool Parse(StringView header, String& token)
         {
             token.Clear();
+            token.Reserve(header.Length());
             const StringView t = Trim(header);
             if (t.Length() <= 6 || !EqualsIgnoreCase(t.SubString(0, 6), StringView("Bearer"))) { return false; }
             if (t[6] != ' ' && t[6] != '\t') { return false; }
@@ -40,8 +41,10 @@ namespace ASL::Net
         [[nodiscard]] static SizeType Format(StringView token, String& output)
         {
             output.Clear();
+            output.Reserve(token.Length());
             if (token.IsEmpty()) { return 0; }
-            for (SizeType i = 0; i < token.Length(); ++i)
+            const SizeType tokenLength = token.Length();
+            for (SizeType i = 0; i < tokenLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(token[i]);
                 if (ch <= 0x20 || ch >= 0x7F) { return 0; }
@@ -68,7 +71,8 @@ namespace ASL::Net
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i], b = right[i];
                 if (a >= 'A' && a <= 'Z') { a = static_cast<char>(a - 'A' + 'a'); }

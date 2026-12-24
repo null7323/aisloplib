@@ -181,7 +181,8 @@ namespace ASL::Net
         [[nodiscard]] static bool AsciiCaseEqual(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left[index];
                 char b = right[index];

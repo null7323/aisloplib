@@ -238,6 +238,7 @@ namespace ASL::IO
         [[nodiscard]] static bool ReadAllLines(const String& path, Collections::List<String>& lines)
         {
             lines.Clear();
+            lines.Reserve(path.Length());
             String text;
             if (!ReadAllText(path, text))
             {

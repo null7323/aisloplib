@@ -257,7 +257,8 @@ namespace ASL::Mathematics
                                          const std::vector<T>& b) noexcept
         {
             T sum = ScalarTraits<T>::Zero();
-            for (SizeType i = 0; i < a.size(); ++i) { sum += a[i] * b[i]; }
+            const SizeType aSize = a.size();
+            for (SizeType i = 0; i < aSize; ++i) { sum += a[i] * b[i]; }
             return sum;
         }
 
@@ -298,7 +299,8 @@ namespace ASL::Mathematics
             const Collections::List<T> product = matrix.Multiply(ToList(solution));
             T squareSum = ScalarTraits<T>::Zero();
             T rightSquareSum = ScalarTraits<T>::Zero();
-            for (SizeType i = 0; i < right.size(); ++i)
+            const SizeType rightSize = right.size();
+            for (SizeType i = 0; i < rightSize; ++i)
             {
                 const T delta = product[i] - right[i];
                 squareSum += delta * delta;

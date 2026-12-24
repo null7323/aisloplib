@@ -461,6 +461,7 @@ namespace ASL::Dynamic
         [[nodiscard]] static bool SplitPath(const String& path, Collections::List<String>& parts)
         {
             parts.Clear();
+            parts.Reserve(path.Length());
             SizeType start = 0;
             for (;;)
             {
@@ -490,7 +491,8 @@ namespace ASL::Dynamic
         [[nodiscard]] const DynamicValue* FindPath(const Collections::List<String>& parts) const
         {
             const DynamicValue* node = &root;
-            for (SizeType i = 0; i < parts.Count(); ++i)
+            const SizeType partsCount = parts.Count();
+            for (SizeType i = 0; i < partsCount; ++i)
             {
                 if (!node->IsObject())
                 {

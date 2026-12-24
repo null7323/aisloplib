@@ -39,7 +39,8 @@ namespace ASL::Formats
             LinkHeaderInfo result;
             SizeType count = 0;
             SizeType cursor = 0;
-            while (cursor < header.Length())
+            const SizeType headerLength = header.Length();
+            while (cursor < headerLength)
             {
                 const SizeType open = header.IndexOf('<', cursor);
                 if (open == StringView::NPos) { break; }

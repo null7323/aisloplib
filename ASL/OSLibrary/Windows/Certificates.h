@@ -218,7 +218,8 @@ namespace ASL::OSLibrary::Windows
         [[nodiscard]] static bool EqualsIgnoreCase(const String& left, const String& right)
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left[index];
                 char b = right[index];

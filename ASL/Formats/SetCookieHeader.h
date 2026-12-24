@@ -93,7 +93,8 @@ namespace ASL::Formats
         static bool SameIgnoreCase(StringView text, StringView pattern) noexcept
         {
             if (text.Length() != pattern.Length()) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 char left = text.Data()[index];
                 if (left >= 'A' && left <= 'Z') { left = static_cast<char>(left + 32); }

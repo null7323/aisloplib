@@ -19,7 +19,8 @@ namespace ASL::IO
         [[nodiscard]] static bool Match(StringView path, StringView extension)
         {
             SizeType start = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (path[i] == '/' || path[i] == '\\') { start = i + 1; }
             }

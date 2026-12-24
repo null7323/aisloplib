@@ -22,7 +22,8 @@ namespace ASL::Net
             if (text.IsEmpty()) { return false; }
             UInt32 result = 0;
             SizeType parts = 0, index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType start = index;
                 UInt32 octet = 0;

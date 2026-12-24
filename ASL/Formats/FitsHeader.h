@@ -56,7 +56,8 @@ namespace ASL::Formats
             }
             FitsHeader header;
             bool ended = false;
-            for (SizeType offset = 0; offset < text.Length(); offset += 80)
+            const SizeType textLength = text.Length();
+            for (SizeType offset = 0; offset < textLength; offset += 80)
             {
                 const StringView card(text.Data() + offset, 80);
                 const StringView keyword = StringView(card.Data(), 8).TrimEnd(' ');

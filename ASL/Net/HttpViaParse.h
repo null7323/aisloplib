@@ -42,7 +42,8 @@ namespace ASL::Net
         {
             if (headerValue.IsEmpty()) { return 0; }
             SizeType count = 0, i = 0;
-            while (i < headerValue.Length())
+            const SizeType headerValueLength = headerValue.Length();
+            while (i < headerValueLength)
             {
                 SizeType end = i;
                 int depth = 0;

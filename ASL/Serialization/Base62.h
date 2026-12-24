@@ -70,6 +70,7 @@ namespace ASL::Serialization
         [[nodiscard]] static bool Decode(StringView text, Collections::List<UInt8>& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (text.IsEmpty()) { return true; }
             SizeType position = 0;
             while (position < text.Length() && text[position] == '0') { ++position; }
@@ -116,7 +117,8 @@ namespace ASL::Serialization
         [[nodiscard]] static bool IsValid(StringView text) noexcept
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (ValueOf(text[index]) < 0) { return false; }
             }

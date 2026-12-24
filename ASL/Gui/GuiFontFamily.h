@@ -206,7 +206,8 @@ namespace ASL::Gui
                 if (stem == baseStem || stem.Length() <= baseStem.Length()) { continue; }
                 // 只认同词干延伸出来的文件：arial -> arialbd / ariali / arialbi
                 bool prefixed = true;
-                for (SizeType i = 0; i < baseStem.Length(); ++i)
+                const SizeType baseStemLength = baseStem.Length();
+                for (SizeType i = 0; i < baseStemLength; ++i)
                 {
                     if (stem[i] != baseStem[i]) { prefixed = false; break; }
                 }
@@ -238,7 +239,8 @@ namespace ASL::Gui
         [[nodiscard]] static bool EqualsIgnoreCase(const String& left, const String& right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i];
                 char b = right[i];
@@ -370,7 +372,8 @@ namespace ASL::Gui
         [[nodiscard]] bool Covers(UInt32 codePoint) const
         {
             Glyph glyph;
-            for (SizeType i = 0; i < chain.Count(); ++i)
+            const SizeType chainCount = chain.Count();
+            for (SizeType i = 0; i < chainCount; ++i)
             {
                 if (chain[i]->GetGlyph(codePoint, glyph) && glyph.Coverage != nullptr)
                 {

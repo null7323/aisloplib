@@ -20,13 +20,15 @@ namespace ASL::Net
         static SizeType Normalize(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             if (path.IsEmpty()) { return 0; }
             const bool absolute = path[0] == '/';
             const bool trailing = path[path.Length() - 1] == '/' ||
                 EndsWithSegment(path, StringView(".")) || EndsWithSegment(path, StringView(".."));
             std::vector<StringView> segments;
             SizeType index = 0;
-            while (index < path.Length())
+            const SizeType pathLength = path.Length();
+            while (index < pathLength)
             {
                 while (index < path.Length() && path[index] == '/') { ++index; }
                 if (index >= path.Length()) { break; }
@@ -64,7 +66,8 @@ namespace ASL::Net
         [[nodiscard]] static SizeType SegmentCount(StringView path) noexcept
         {
             SizeType count = 0, index = 0;
-            while (index < path.Length())
+            const SizeType pathLength = path.Length();
+            while (index < pathLength)
             {
                 while (index < path.Length() && path[index] == '/') { ++index; }
                 if (index >= path.Length()) { break; }
@@ -79,7 +82,8 @@ namespace ASL::Net
         [[nodiscard]] static bool HasDotSegments(StringView path) noexcept
         {
             SizeType index = 0;
-            while (index < path.Length())
+            const SizeType pathLength = path.Length();
+            while (index < pathLength)
             {
                 while (index < path.Length() && path[index] == '/') { ++index; }
                 const SizeType start = index;
@@ -110,7 +114,8 @@ namespace ASL::Net
             if (path.Length() < segment.Length()) { return false; }
             const SizeType start = path.Length() - segment.Length();
             if (start > 0 && path[start - 1] != '/') { return false; }
-            for (SizeType i = 0; i < segment.Length(); ++i)
+            const SizeType segmentLength = segment.Length();
+            for (SizeType i = 0; i < segmentLength; ++i)
             {
                 if (path[start + i] != segment[i]) { return false; }
             }

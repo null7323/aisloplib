@@ -87,7 +87,8 @@ namespace ASL::Formats
             BdfGlyph glyph;
             SizeType start = 0;
             Int32 lineNumber = 0;
-            while (start < input.Length())
+            const SizeType inputLength = input.Length();
+            while (start < inputLength)
             {
                 SizeType end = start;
                 while (end < input.Length() && input[end] != '\n') { ++end; }
@@ -322,7 +323,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool ValidHexRow(StringView row)
         {
             if (row.IsEmpty() || row.Length() % 2 != 0) { return false; }
-            for (SizeType i = 0; i < row.Length(); ++i)
+            const SizeType rowLength = row.Length();
+            for (SizeType i = 0; i < rowLength; ++i)
             {
                 const char ch = row[i];
                 const bool digit = ch >= '0' && ch <= '9';

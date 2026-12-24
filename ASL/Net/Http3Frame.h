@@ -150,7 +150,8 @@ namespace ASL::Net
             std::vector<UInt8>& payload)
         {
             payload.clear();
-            for (SizeType left = 0; left < settings.size(); ++left)
+            const SizeType settingsSize = settings.size();
+            for (SizeType left = 0; left < settingsSize; ++left)
             {
                 for (SizeType right = left + 1; right < settings.size(); ++right)
                 {
@@ -179,7 +180,8 @@ namespace ASL::Net
         {
             settings.clear();
             SizeType offset = 0;
-            while (offset < payload.size())
+            const SizeType payloadSize = payload.size();
+            while (offset < payloadSize)
             {
                 Http3Setting setting;
                 SizeType part = 0;

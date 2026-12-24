@@ -19,6 +19,7 @@ namespace ASL::Serialization
         [[nodiscard]] static bool Encode(StringView utf8, Collections::List<UInt16>& units)
         {
             units.Clear();
+            units.Reserve(utf8.Length());
             const char* data = utf8.Data();
             const SizeType length = utf8.Length();
             SizeType index = 0;
@@ -85,6 +86,7 @@ namespace ASL::Serialization
         [[nodiscard]] static bool EncodeBytes(StringView utf8, String& output)
         {
             output.Clear();
+            output.Reserve(utf8.Length());
             Collections::List<UInt16> units;
             if (!Encode(utf8, units)) { return false; }
             for (SizeType i = 0; i < units.Count(); ++i)

@@ -19,6 +19,7 @@ namespace ASL::IO
         [[nodiscard]] static bool Extract(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             if (path.Length() < 2) { return false; }
             SizeType cut = InvalidIndex;
             for (SizeType i = path.Length(); i > 0; --i)

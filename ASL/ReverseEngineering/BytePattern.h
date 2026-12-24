@@ -192,6 +192,8 @@ namespace ASL::ReverseEngineering
                 return false;
             }
             pattern.Length = values.Count();
+            pattern.Values.Reserve(values.Count());
+            pattern.Mask.Reserve(mask.Count());
             for (SizeType index = 0; index < values.Count(); ++index)
             {
                 pattern.Values.Add(values[index]);

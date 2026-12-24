@@ -108,7 +108,8 @@ namespace ASL::Net::Http
         {
             value = 0;
             if (text.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 SizeType digit = 0;

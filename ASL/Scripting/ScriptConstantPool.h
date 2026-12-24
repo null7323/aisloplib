@@ -19,7 +19,8 @@ namespace ASL::Scripting
         /// <returns>注册成功返回 true；常量包含换行时返回 false。</returns>
         [[nodiscard]] static bool Register(String& pool, StringView value, UInt32& index)
         {
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 if (value[i] == '\n' || value[i] == '\r') { return false; }
             }

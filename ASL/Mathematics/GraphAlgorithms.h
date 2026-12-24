@@ -276,7 +276,8 @@ namespace ASL::Mathematics
         {
             std::vector<Edge> edges;
             edges.reserve(edgeCount_);
-            for (SizeType vertex = 0; vertex < adjacency_.size(); ++vertex)
+            const SizeType adjacency_Size = adjacency_.size();
+            for (SizeType vertex = 0; vertex < adjacency_Size; ++vertex)
             {
                 for (const Edge& edge : adjacency_[vertex]) { edges.push_back(edge); }
             }

@@ -138,7 +138,8 @@ namespace ASL::Collections::Frozen
             {
                 return false;
             }
-            for (SizeType i = 0; i < elements.Count(); ++i)
+            const SizeType elementsCount = elements.Count();
+            for (SizeType i = 0; i < elementsCount; ++i)
             {
                 if (!other.Contains(elements[i]))
                 {
@@ -210,7 +211,8 @@ namespace ASL::Collections::Frozen
             {
                 return false;
             }
-            for (SizeType i = 0; i < other.Count(); ++i)
+            const SizeType otherCount = other.Count();
+            for (SizeType i = 0; i < otherCount; ++i)
             {
                 if (!Contains(other[i]))
                 {

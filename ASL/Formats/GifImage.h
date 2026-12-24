@@ -418,7 +418,8 @@ namespace ASL::Formats
         static void WriteSubBlocks(StringView data, String& output)
         {
             SizeType pos = 0;
-            while (pos < data.Length())
+            const SizeType dataLength = data.Length();
+            while (pos < dataLength)
             {
                 const SizeType chunk = data.Length() - pos > 255 ? 255 : data.Length() - pos;
                 output.PushBack(static_cast<char>(chunk));

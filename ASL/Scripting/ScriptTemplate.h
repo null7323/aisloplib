@@ -58,7 +58,8 @@ namespace ASL::Scripting
             }
             String rendered;
             SizeType cursor = 0;
-            while (cursor < templateText.Length())
+            const SizeType templateTextLength = templateText.Length();
+            while (cursor < templateTextLength)
             {
                 const SizeType hit = FindText(templateText, open, cursor);
                 if (hit == InvalidIndex)
@@ -129,7 +130,8 @@ namespace ASL::Scripting
         [[nodiscard]] static String EscapeHtml(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {
@@ -159,7 +161,8 @@ namespace ASL::Scripting
             for (SizeType i = from; i <= last; ++i)
             {
                 bool matched = true;
-                for (SizeType k = 0; k < needle.Length(); ++k)
+                const SizeType needleLength = needle.Length();
+                for (SizeType k = 0; k < needleLength; ++k)
                 {
                     if (text[i + k] != needle[k]) { matched = false; break; }
                 }

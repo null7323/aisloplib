@@ -74,7 +74,8 @@ namespace ASL::Formats
             bool sawTitle = false;
             SpiceSubckt* current = nullptr;
             SizeType start = 0;
-            while (start < input.Length())
+            const SizeType inputLength = input.Length();
+            while (start < inputLength)
             {
                 SizeType end = start;
                 while (end < input.Length() && input[end] != '\n') { ++end; }
@@ -232,7 +233,8 @@ namespace ASL::Formats
         static void Tokenize(StringView line, Collections::List<String>& tokens)
         {
             SizeType pos = 0;
-            while (pos < line.Length())
+            const SizeType lineLength = line.Length();
+            while (pos < lineLength)
             {
                 while (pos < line.Length() &&
                        (line[pos] == ' ' || line[pos] == '\t')) { ++pos; }

@@ -23,7 +23,8 @@ namespace ASL::Runtime
             SizeType index = 0;
             UInt64 total = 0;
             bool any = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 if (text[index] < '0' || text[index] > '9') { return false; }
                 UInt64 value = 0;

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextMenu::MeasureOverride（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ContextMenu::MeasureOverride</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiNavigation.h</code> · 第 2006 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>UiSize MeasureOverride(const UiSize&amp; available) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>测量：宽度取最宽项，高度为各项行高之和。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ContextMenu</code> 实例。 返回类型：<code>UiSize</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>available</code></td><td><code>const UiSize&amp;</code></td><td>父级给出的可用空间（本控件不看它）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UiSize</code></li>
+<li><strong>返回说明</strong>：面板内容尺寸。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiNavigation.h&quot;
+
+using ExampleType = ASL::Gui::ContextMenu;
+ExampleType instance{};
+instance.MeasureOverride(1);</code></pre>
+<h2>预期结果</h2>
+<p>面板内容尺寸。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/ContextMenu_ItemHeight~c332fe819a.html">ContextMenu::ItemHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/ContextMenu_HighlightIndex~99f4a3e3b3.html">ContextMenu::HighlightIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/ContextMenu_void~172249a552.html">ContextMenu::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_FromArgb~75cac0f0c9.html">ContextMenu::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_ContextMenu~536de2c6ae.html">ContextMenu::ContextMenu</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_-ContextMenu~9e316e2b76.html">ContextMenu::~ContextMenu</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_ContextMenu~158cac3983.html">ContextMenu::ContextMenu</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_operator~1519d8d12e.html">ContextMenu::operator</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_AddItem~6ccf5be0bf.html">ContextMenu::AddItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_ItemCount~dc12fa1d4f.html">ContextMenu::ItemCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_ItemAt~a155c01ca4.html">ContextMenu::ItemAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_ShowAt~550e682331.html">ContextMenu::ShowAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_IsFocusable~1fac8b7342.html">ContextMenu::IsFocusable</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_SetHighlight~3a9ad7f37a.html">ContextMenu::SetHighlight</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_OnKeyPressed~1d7e8aaf24.html">ContextMenu::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_Close~c6b0603c4f.html">ContextMenu::Close</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_IsOpen~ca6c6f26b3.html">ContextMenu::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_GetPanelRect~9ade062602.html">ContextMenu::GetPanelRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_MeasureOverride~32ce8d5dc0.html">ContextMenu::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_OnRender~847988b722.html">ContextMenu::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_RenderSelfAndChildren~aeee9580c8.html">ContextMenu::RenderSelfAndChildren</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/ContextMenu_OnMousePressed~ec10ce7874.html">ContextMenu::OnMousePressed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

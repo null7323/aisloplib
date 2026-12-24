@@ -120,6 +120,7 @@ namespace ASL::Formats
                                            : static_cast<SizeType>(characters);
             if (offset + bytes > count) { return false; }
             value.Clear();
+            value.Reserve(count);
             if (!unicode)
             {
                 for (SizeType i = 0; i < bytes; ++i) { value.PushBack(static_cast<char>(data[offset + i])); }

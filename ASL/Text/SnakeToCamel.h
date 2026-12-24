@@ -20,9 +20,11 @@ namespace ASL::Text
         static SizeType Apply(StringView text, String& output, bool upperFirst = false)
         {
             output.Clear();
+            output.Reserve(text.Length());
             bool nextUpper = upperFirst;
             bool emitted = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '_')

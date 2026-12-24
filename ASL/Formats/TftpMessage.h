@@ -68,7 +68,8 @@ namespace ASL::Formats
                 {
                     return Fail(error, "unsupported transfer mode");
                 }
-                while (pos < input.Length())
+                const SizeType inputLength = input.Length();
+                while (pos < inputLength)
                 {
                     TftpOption option;
                     if (!ReadCString(input, pos, option.Name, error)) { return false; }

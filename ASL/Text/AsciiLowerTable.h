@@ -31,7 +31,8 @@ namespace ASL::Text
             String result;
             result.Resize(text.Length());
             const char* source = text.Data();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 result[i] = Map(source[i]);
             }

@@ -73,7 +73,8 @@ namespace ASL::Security
             Collections::List<UInt32> otherCodePoints;
             String normalized;
 
-            for (SizeType index = 0; index < password.Length();)
+            const SizeType passwordLength = password.Length();
+            for (SizeType index = 0; index < passwordLength;)
             {
                 SizeType consumed = 1;
                 const UInt32 codePoint = DecodeCodePoint(password.Data() + index,

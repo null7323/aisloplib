@@ -39,6 +39,7 @@ namespace ASL::Formats
                               Collections::List<RadiusAttributeValueInfo>& attributes)
         {
             attributes.Clear();
+            attributes.Reserve(length);
             if (data == nullptr) { return 0; }
             SizeType offset = 0;
             while (offset + 2 <= length)

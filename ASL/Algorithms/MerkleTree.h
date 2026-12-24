@@ -247,7 +247,8 @@ namespace ASL::Algorithms
             }
             const HashType maximum = static_cast<HashType>(-1);
             HashType value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c < '0' || c > '9')

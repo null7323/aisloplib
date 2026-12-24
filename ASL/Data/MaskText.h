@@ -28,6 +28,7 @@ namespace ASL::Data
                              char mask, String& output)
         {
             output.Clear();
+            output.Reserve(input.Length());
             const SizeType length = input.Length();
             if (keepStart >= length || keepEnd >= length || keepStart + keepEnd >= length)
             {

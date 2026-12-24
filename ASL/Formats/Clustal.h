@@ -49,7 +49,8 @@ namespace ASL::Formats
             ClustalDocument document;
             SizeType start = 0;
             bool sawHeader = false;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
@@ -145,7 +146,8 @@ namespace ASL::Formats
 
         [[nodiscard]] static SizeType FindSpace(StringView line)
         {
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 if (line[i] == ' ' || line[i] == '\t') { return i; }
             }

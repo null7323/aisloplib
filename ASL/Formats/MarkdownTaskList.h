@@ -31,8 +31,10 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<MarkdownTask>& tasks)
         {
             tasks.Clear();
+            tasks.Reserve(text.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')

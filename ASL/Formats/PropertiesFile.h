@@ -144,7 +144,8 @@ namespace ASL::Formats
         static String Unescape(StringView text)
         {
             String result;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char value = text.Data()[index];
                 if (value != '\\' || index + 1 >= text.Length())

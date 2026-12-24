@@ -22,7 +22,8 @@ namespace ASL::Text
             if (count == 0) { return false; }
             for (SizeType c = 0; c < count; ++c) { widths[c] = 0; }
             SizeType cursor = 0, col = 0, width = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 const char ch = text[cursor];
                 if (ch == '\n')

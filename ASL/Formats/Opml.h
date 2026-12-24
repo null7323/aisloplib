@@ -40,7 +40,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 Count() const
         {
             Int32 total = 1;
-            for (SizeType index = 0; index < Children.Count(); ++index)
+            const SizeType ChildrenCount = Children.Count();
+            for (SizeType index = 0; index < ChildrenCount; ++index)
             {
                 total += Children[index].Count();
             }
@@ -71,7 +72,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 OutlineCount() const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Outlines.Count(); ++index)
+            const SizeType OutlinesCount = Outlines.Count();
+            for (SizeType index = 0; index < OutlinesCount; ++index)
             {
                 total += Outlines[index].Count();
             }
@@ -208,7 +210,8 @@ namespace ASL::Formats
         static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left.Data()[index];
                 char b = right.Data()[index];

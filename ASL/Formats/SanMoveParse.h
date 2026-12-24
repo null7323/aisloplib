@@ -58,7 +58,8 @@ namespace ASL::Formats
         static bool IsWellFormed(StringView move) noexcept
         {
             if (move.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < move.Length(); ++index)
+            const SizeType moveLength = move.Length();
+            for (SizeType index = 0; index < moveLength; ++index)
             {
                 const char ch = move[index];
                 if (ch >= 'a' && ch <= 'h') { continue; }

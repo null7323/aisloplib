@@ -22,7 +22,8 @@ namespace ASL::Net
             SizeType prefix = 33;
             if (!ParseIpv4(address, ip)) { return false; }
             SizeType slash = cidr.Length();
-            for (SizeType i = 0; i < cidr.Length(); ++i)
+            const SizeType cidrLength = cidr.Length();
+            for (SizeType i = 0; i < cidrLength; ++i)
             {
                 if (cidr[i] == '/') { slash = i; break; }
             }

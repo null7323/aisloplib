@@ -518,7 +518,8 @@ namespace ASL::Serialization::Protobuf
         /// <returns>字段条目指针；不存在返回 nullptr。</returns>
         [[nodiscard]] const ProtoField* FindField(UInt32 fieldNumber) const noexcept
         {
-            for (SizeType index = 0; index < fields.Count(); ++index)
+            const SizeType fieldsCount = fields.Count();
+            for (SizeType index = 0; index < fieldsCount; ++index)
             {
                 if (fields[index].FieldNumber == fieldNumber)
                 {
@@ -754,7 +755,8 @@ namespace ASL::Serialization::Protobuf
         /// <param name="output">输出缓冲。</param>
         void EncodeTo(Collections::List<Byte>& output) const
         {
-            for (SizeType fieldIndex = 0; fieldIndex < fields.Count(); ++fieldIndex)
+            const SizeType fieldsCount = fields.Count();
+            for (SizeType fieldIndex = 0; fieldIndex < fieldsCount; ++fieldIndex)
             {
                 const ProtoField& field = fields[fieldIndex];
                 for (SizeType valueIndex = 0; valueIndex < field.Values.Count(); ++valueIndex)

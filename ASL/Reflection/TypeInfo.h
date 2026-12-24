@@ -600,7 +600,8 @@ namespace ASL::Reflection
         /// <returns>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</returns>
         [[nodiscard]] const FieldInfo* FindField(const char* fieldName) const noexcept
         {
-            for (SizeType i = 0; i < fields.Count(); ++i)
+            const SizeType fieldsCount = fields.Count();
+            for (SizeType i = 0; i < fieldsCount; ++i)
             {
                 if (std::strcmp(fields[i].Name(), fieldName) == 0)
                 {
@@ -615,7 +616,8 @@ namespace ASL::Reflection
         /// <returns>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</returns>
         [[nodiscard]] const MethodInfo* FindMethod(const char* methodName) const noexcept
         {
-            for (SizeType i = 0; i < methods.Count(); ++i)
+            const SizeType methodsCount = methods.Count();
+            for (SizeType i = 0; i < methodsCount; ++i)
             {
                 if (std::strcmp(methods[i].Name(), methodName) == 0)
                 {
@@ -649,7 +651,8 @@ namespace ASL::Reflection
             StringBuilder builder;
             builder.Append(name);
             builder.Append(" { ");
-            for (SizeType i = 0; i < fields.Count(); ++i)
+            const SizeType fieldsCount = fields.Count();
+            for (SizeType i = 0; i < fieldsCount; ++i)
             {
                 if (i > 0)
                 {

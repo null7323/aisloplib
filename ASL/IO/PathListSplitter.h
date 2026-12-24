@@ -20,6 +20,7 @@ namespace ASL::IO
         static SizeType Split(StringView text, bool windowsSeparator, Collections::List<String>& entries)
         {
             entries.Clear();
+            entries.Reserve(text.Length());
             const char separator = windowsSeparator ? ';' : ':';
             SizeType index = 0;
             while (index <= text.Length())
@@ -85,6 +86,7 @@ namespace ASL::IO
                              String& output)
         {
             output.Clear();
+            output.Reserve(count);
             if (entries == nullptr) { return 0; }
             const char separator = windowsSeparator ? ';' : ':';
             for (SizeType i = 0; i < count; ++i)

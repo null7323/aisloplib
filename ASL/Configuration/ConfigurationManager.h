@@ -224,7 +224,8 @@ namespace ASL::Configuration
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         [[nodiscard]] bool Contains(const String& name) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (items[i].Name().CompareTo(name) == 0)
                 {
@@ -381,7 +382,8 @@ namespace ASL::Configuration
         /// <returns>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</returns>
         [[nodiscard]] const ConfigurationSection* GetSection(const String& name) const
         {
-            for (SizeType i = 0; i < customSections.Count(); ++i)
+            const SizeType customSectionsCount = customSections.Count();
+            for (SizeType i = 0; i < customSectionsCount; ++i)
             {
                 if (customSections[i].Name().CompareTo(name) == 0)
                 {
@@ -468,7 +470,8 @@ namespace ASL::Configuration
                 builder.Append("  </connectionStrings>\n");
             }
 
-            for (SizeType i = 0; i < customSections.Count(); ++i)
+            const SizeType customSectionsCount = customSections.Count();
+            for (SizeType i = 0; i < customSectionsCount; ++i)
             {
                 const ConfigurationSection& section = customSections[i];
                 builder.Append("  <");
@@ -498,7 +501,8 @@ namespace ASL::Configuration
         [[nodiscard]] static String EscapeAttribute(const String& text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {

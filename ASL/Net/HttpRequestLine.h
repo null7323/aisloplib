@@ -22,7 +22,8 @@ namespace ASL::Net
         {
             method.Clear(); target.Clear(); version.Clear();
             SizeType spaces[2] = {InvalidIndex, InvalidIndex}, count = 0;
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 if (line[i] == ' ')
                 {

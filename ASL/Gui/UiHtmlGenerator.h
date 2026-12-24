@@ -164,7 +164,8 @@ namespace ASL::Gui
         [[nodiscard]] static String EscapeText(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {

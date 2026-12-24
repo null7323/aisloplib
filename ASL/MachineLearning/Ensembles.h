@@ -249,7 +249,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("RandomForestClassifier is not fitted");
             }
             Collections::List<Float64> votes;
-            for (SizeType t = 0; t < trees_.size(); ++t)
+            const SizeType trees_Size = trees_.size();
+            for (SizeType t = 0; t < trees_Size; ++t)
             {
                 votes.Add(trees_[t].Predict(MlEnsembleDetail::Project(row, subsets_[t])));
             }
@@ -262,7 +263,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Predict(const MlDataView& data) const
         {
             MlDataView::Row result;
-            for (SizeType r = 0; r < data.Count(); ++r) { result.Add(Predict(data.Features(r))); }
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r) { result.Add(Predict(data.Features(r))); }
             return result;
         }
 
@@ -277,7 +279,8 @@ namespace ASL::MachineLearning
             }
             const Float64 predicted = Predict(row);
             SizeType agreed = 0;
-            for (SizeType t = 0; t < trees_.size(); ++t)
+            const SizeType trees_Size = trees_.size();
+            for (SizeType t = 0; t < trees_Size; ++t)
             {
                 if (trees_[t].Predict(MlEnsembleDetail::Project(row, subsets_[t])) == predicted)
                 {
@@ -495,7 +498,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("AdaBoostClassifier is not fitted");
             }
             Float64 score = 0.0;
-            for (SizeType m = 0; m < stumps_.size(); ++m)
+            const SizeType stumps_Size = stumps_.size();
+            for (SizeType m = 0; m < stumps_Size; ++m)
             {
                 score += alphas_[m] * Evaluate(stumps_[m], row);
             }
@@ -516,7 +520,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Predict(const MlDataView& data) const
         {
             MlDataView::Row result;
-            for (SizeType r = 0; r < data.Count(); ++r) { result.Add(Predict(data.Features(r))); }
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r) { result.Add(Predict(data.Features(r))); }
             return result;
         }
     };
@@ -699,7 +704,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("GradientBoostingRegressor is not fitted");
             }
             Float64 prediction = baseValue_;
-            for (SizeType m = 0; m < stumps_.size(); ++m)
+            const SizeType stumps_Size = stumps_.size();
+            for (SizeType m = 0; m < stumps_Size; ++m)
             {
                 const Stump& stump = stumps_[m];
                 prediction += learningRate_ *
@@ -715,7 +721,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Predict(const MlDataView& data) const
         {
             MlDataView::Row result;
-            for (SizeType r = 0; r < data.Count(); ++r) { result.Add(Predict(data.Features(r))); }
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r) { result.Add(Predict(data.Features(r))); }
             return result;
         }
     };

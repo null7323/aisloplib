@@ -77,7 +77,8 @@ namespace ASL::Formats
             SizeType symbols = 0;
             SizeType padding = 0;
             SizeType expectedPadding = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') { continue; }

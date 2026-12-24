@@ -359,6 +359,7 @@ namespace ASL::Compression
         {
             error = String();
             out.Clear();
+            out.Reserve(size);
             if (input == nullptr && size != 0)
             {
                 error = String("BwtCodec::Compress: input is null but size is not zero");

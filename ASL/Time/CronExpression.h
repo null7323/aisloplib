@@ -100,7 +100,8 @@ namespace ASL::Time
                 return false;
             }
             UInt32 accumulated = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char character = text[index];
                 if (character < '0' || character > '9')
@@ -221,7 +222,8 @@ namespace ASL::Time
             }
 
             SizeType cursor = 0;
-            while (cursor < field.Length())
+            const SizeType fieldLength = field.Length();
+            while (cursor < fieldLength)
             {
                 SizeType comma = cursor;
                 while (comma < field.Length() && field[comma] != ',')
@@ -563,7 +565,8 @@ namespace ASL::Time
         {
             std::vector<StringView> fields;
             SizeType cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 while (cursor < text.Length() && Implementation::CronIsSpace(text[cursor]))
                 {

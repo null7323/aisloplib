@@ -42,7 +42,8 @@ namespace ASL::Serialization
         {
             if (text.Length() == 0 || text.Length() % 4 != 0) { return false; }
             SizeType padding = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text.Data()[i];
                 if (ch == '=')

@@ -20,7 +20,8 @@ namespace ASL::IO
         static void SplitNameExt(StringView path, StringView& stem, StringView& ext) noexcept
         {
             SizeType start = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (path[i] == '/' || path[i] == '\\') { start = i + 1; }
             }

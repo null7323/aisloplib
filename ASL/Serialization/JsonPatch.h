@@ -148,7 +148,8 @@ namespace ASL::Serialization
                 return false;
             }
             SizeType value = 0;
-            for (SizeType i = 0; i < token.Length(); ++i)
+            const SizeType tokenLength = token.Length();
+            for (SizeType i = 0; i < tokenLength; ++i)
             {
                 const char character = token[i];
                 if (character < '0' || character > '9')

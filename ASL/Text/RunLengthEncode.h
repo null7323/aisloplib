@@ -19,8 +19,10 @@ namespace ASL::Text
         static SizeType Encode(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const char ch = text[i];
                 SizeType j = i + 1;

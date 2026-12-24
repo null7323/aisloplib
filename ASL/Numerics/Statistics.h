@@ -474,7 +474,8 @@ namespace ASL::Numerics
             text.Append('\n');
 
             UInt64 peak = 0;
-            for (SizeType i = 0; i < countsValue.Count(); ++i)
+            const SizeType countsValueCount = countsValue.Count();
+            for (SizeType i = 0; i < countsValueCount; ++i)
             {
                 if (countsValue[i] > peak) { peak = countsValue[i]; }
             }

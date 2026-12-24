@@ -151,7 +151,8 @@ namespace ASL::Mathematics
             {
                 return static_cast<T>(0);
             }
-            for (SizeType i = 0; i < nodes_.Count(); ++i)
+            const SizeType nodes_Count = nodes_.Count();
+            for (SizeType i = 0; i < nodes_Count; ++i)
             {
                 if (x == nodes_[i])
                 {
@@ -178,7 +179,8 @@ namespace ASL::Mathematics
         {
             output.Clear();
             output.Reserve(positions.Count());
-            for (SizeType i = 0; i < positions.Count(); ++i)
+            const SizeType positionsCount = positions.Count();
+            for (SizeType i = 0; i < positionsCount; ++i)
             {
                 output.Add(Evaluate(positions[i]));
             }

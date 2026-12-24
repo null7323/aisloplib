@@ -140,7 +140,8 @@ namespace ASL::Time
             Int64 total = 0;
             Int64 number = 0;
             bool hasDigit = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c >= '0' && c <= '9')
@@ -228,7 +229,8 @@ namespace ASL::Time
                 return ((query - minimum) % step) == 0;
             }
             Int32 value = 0;
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 if (field[i] < '0' || field[i] > '9') { return false; }
                 value = value * 10 + (field[i] - '0');

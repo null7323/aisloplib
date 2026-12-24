@@ -21,7 +21,8 @@ namespace ASL::Formats
         {
             key.Clear(); value.Clear();
             SizeType eq = InvalidIndex;
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 if (line[i] == '=') { eq = i; break; }
             }

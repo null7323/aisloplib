@@ -73,7 +73,8 @@ namespace ASL::Formats
             if (at == StringView::NPos) { return StringView(); }
             const SizeType begin = at + tag.Length();
             SizeType end = begin;
-            while (end < text.Length())
+            const SizeType textLength = text.Length();
+            while (end < textLength)
             {
                 const char ch = text.Data()[end];
                 if (ch == '\r' || ch == '\n') { break; }

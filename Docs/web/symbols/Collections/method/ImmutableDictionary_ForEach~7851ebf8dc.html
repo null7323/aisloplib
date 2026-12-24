@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImmutableDictionary::ForEach（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ImmutableDictionary::ForEach</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Immutable/Immutable.h</code> · 第 1081 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>void ForEach(TAction action) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>遍历（只读）</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ImmutableDictionary</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>action</code></td><td><code>TAction</code></td><td>对每个元素执行的回调。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回格式化后的文本；失败或对象为空时返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Immutable/Immutable.h&quot;
+
+using ExampleType = ASL::Collections::ImmutableDictionary;
+ExampleType instance{};
+instance.ForEach([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>返回格式化后的文本；失败或对象为空时返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/method/ImmutableDictionary_ImmutableDictionary~7a91871d80.html">ImmutableDictionary::ImmutableDictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_Empty~c253174db9.html">ImmutableDictionary::Empty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_IsDefault~21591821d9.html">ImmutableDictionary::IsDefault</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_Count~f0d8c33fc6.html">ImmutableDictionary::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_IsEmpty~8155634f57.html">ImmutableDictionary::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_ContainsKey~fc0a897c3d.html">ImmutableDictionary::ContainsKey</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_TryGetValue~2b85a85689.html">ImmutableDictionary::TryGetValue</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_GetValueOrDefault~50367d3aa7.html">ImmutableDictionary::GetValueOrDefault</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_Add~3357f18983.html">ImmutableDictionary::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_Add~c4d564d4cb.html">ImmutableDictionary::Add</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_SetItem~632250c5ca.html">ImmutableDictionary::SetItem</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_Remove~e8e9948871.html">ImmutableDictionary::Remove</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_Clear~fdac65c67a.html">ImmutableDictionary::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_ToDictionary~241fac2d45.html">ImmutableDictionary::ToDictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/ImmutableDictionary_ForEach~7851ebf8dc.html">ImmutableDictionary::ForEach</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

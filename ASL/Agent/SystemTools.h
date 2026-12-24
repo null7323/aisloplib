@@ -941,7 +941,8 @@ namespace ASL::Agent
             SizeType t = 0;
             SizeType star = InvalidIndex;
             SizeType starMatch = 0;
-            while (t < text.Length())
+            const SizeType textLength = text.Length();
+            while (t < textLength)
             {
                 if (p < pattern.Length() && (pattern[p] == '?' || pattern[p] == text[t]))
                 {

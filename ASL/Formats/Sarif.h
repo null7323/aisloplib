@@ -64,7 +64,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 CountOf(StringView level) const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Results.Count(); ++index)
+            const SizeType ResultsCount = Results.Count();
+            for (SizeType index = 0; index < ResultsCount; ++index)
             {
                 if (StringView(Results[index].Level) == level) { ++total; }
             }
@@ -87,7 +88,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 ResultCount() const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Runs.Count(); ++index)
+            const SizeType RunsCount = Runs.Count();
+            for (SizeType index = 0; index < RunsCount; ++index)
             {
                 total += static_cast<Int32>(Runs[index].Results.Count());
             }

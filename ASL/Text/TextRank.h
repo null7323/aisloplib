@@ -108,7 +108,8 @@ namespace ASL::Text
             Collections::List<String> sentences;
             String current;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const unsigned char byte = static_cast<unsigned char>(text.Data()[index]);
                 bool delimiter = false;
@@ -162,7 +163,8 @@ namespace ASL::Text
         {
             Collections::List<String> tokens;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const unsigned char byte = static_cast<unsigned char>(text.Data()[index]);
                 if (IsAsciiWordChar(static_cast<char>(byte)))

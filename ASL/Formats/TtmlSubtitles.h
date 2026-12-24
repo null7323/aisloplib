@@ -45,7 +45,8 @@ namespace ASL::Formats
         {
             TtmlSubtitlesDocument result;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 const SizeType open = text.IndexOf(StringView("<p"), start);
                 if (open == StringView::NPos) { break; }

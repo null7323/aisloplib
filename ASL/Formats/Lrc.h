@@ -191,7 +191,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsAllDigits(StringView text)
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
             }
@@ -201,7 +202,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Lower(StringView text)
         {
             String out;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }
@@ -246,7 +248,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 9) { return false; }
             Int64 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch < '0' || ch > '9') { return false; }

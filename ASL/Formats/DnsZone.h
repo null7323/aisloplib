@@ -56,7 +56,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             DnsZoneDocument zone;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
@@ -181,7 +182,8 @@ namespace ASL::Formats
         {
             Collections::List<String> tokens;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 while (i < text.Length() && (text[i] == ' ' || text[i] == '\t')) { ++i; }
                 if (i >= text.Length()) { break; }
@@ -213,7 +215,8 @@ namespace ASL::Formats
         {
             String output;
             output.Reserve(text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 if (ch >= 'a' && ch <= 'z') { ch = static_cast<char>(ch - 'a' + 'A'); }
@@ -226,7 +229,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             UInt64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch < '0' || ch > '9') { return false; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashIndexFast::Erase（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HashIndexFast::Erase</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Collections.h</code> · 第 1393 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>bool Erase(UInt64 key) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按键删除条目（写入墓碑）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HashIndexFast</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>UInt64</code></td><td>键。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：键存在并删除返回 true；不存在返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Collections.h&quot;
+
+using ExampleType = ASL::Collections::HashIndexFast;
+ExampleType instance{};
+instance.Erase(1);</code></pre>
+<h2>预期结果</h2>
+<p>键存在并删除返回 true；不存在返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/type/HashIndexFast_Slot~2b7d7fde17.html">HashIndexFast::Slot</a> <span class="badge">类型</span></li><li><a href="../../Collections/method/HashIndexFast_HashIndexFast~85009e08d0.html">HashIndexFast::HashIndexFast</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Mix~ecb2b763c6.html">HashIndexFast::Mix</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Count~b569d23635.html">HashIndexFast::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Capacity~3a2f26a392.html">HashIndexFast::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Clear~eac5fd64da.html">HashIndexFast::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Reserve~e603424318.html">HashIndexFast::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Insert~79a2b02e31.html">HashIndexFast::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Set~5b5d598f42.html">HashIndexFast::Set</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Find~5b26747765.html">HashIndexFast::Find</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Erase~976e2c7b7f.html">HashIndexFast::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/HashIndexFast_Slots~87750bb959.html">HashIndexFast::Slots</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

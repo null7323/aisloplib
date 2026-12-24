@@ -31,8 +31,10 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<GitAttributeRule>& rules)
         {
             rules.Clear();
+            rules.Reserve(text.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')
@@ -85,7 +87,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool HasAttribute(StringView attributes, StringView name)
         {
             SizeType index = 0;
-            while (index < attributes.Length())
+            const SizeType attributesLength = attributes.Length();
+            while (index < attributesLength)
             {
                 while (index < attributes.Length()
                        && (attributes.Data()[index] == ' ' || attributes.Data()[index] == '\t'))
@@ -116,7 +119,8 @@ namespace ASL::Formats
             SizeType t = 0;
             SizeType starP = InvalidIndex;
             SizeType starT = 0;
-            while (t < text.Length())
+            const SizeType textLength = text.Length();
+            while (t < textLength)
             {
                 if (p < pattern.Length()
                     && (pattern.Data()[p] == '?' || pattern.Data()[p] == text.Data()[t]))

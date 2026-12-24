@@ -208,7 +208,8 @@ namespace ASL::CodeDom
             [[nodiscard]] static String Unescape(StringView text)
             {
                 String result;
-                for (SizeType i = 0; i < text.Length(); ++i)
+                const SizeType textLength = text.Length();
+                for (SizeType i = 0; i < textLength; ++i)
                 {
                     if (text[i] != '\\' || i + 1 >= text.Length())
                     {
@@ -730,7 +731,8 @@ namespace ASL::CodeDom
         static void AppendQuoted(StringBuilder& builder, StringView text)
         {
             builder.Append('"');
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {

@@ -38,7 +38,8 @@ namespace ASL::Text
         [[nodiscard]] static String ToLower(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char c = text[i];
                 if (c >= 'A' && c <= 'Z') { c = static_cast<char>(c + 32); }
@@ -136,7 +137,8 @@ namespace ASL::Text
         {
             // 找最后一个空格
             SizeType lastSpace = StringView::NPos;
-            for (SizeType i = 0; i < full.Length(); ++i)
+            const SizeType fullLength = full.Length();
+            for (SizeType i = 0; i < fullLength; ++i)
             {
                 if (full[i] == ' ') { lastSpace = i; }
             }

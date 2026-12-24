@@ -24,9 +24,11 @@ namespace ASL::Serialization
         [[nodiscard]] static bool Decode(StringView input, String& output)
         {
             output.Clear();
+            output.Reserve(input.Length());
             String result;
             SizeType position = 0;
-            while (position < input.Length())
+            const SizeType inputLength = input.Length();
+            while (position < inputLength)
             {
                 const char ch = input[position++];
                 if (ch != '\\')

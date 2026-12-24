@@ -49,7 +49,8 @@ namespace ASL::Formats
             }
             const SizeType total = hrp.Length() + 7 + dataLength;
             if (total > 90 || capacity < total) { return 0; }
-            for (SizeType index = 0; index < hrp.Length(); ++index)
+            const SizeType hrpLength = hrp.Length();
+            for (SizeType index = 0; index < hrpLength; ++index)
             {
                 output[index] = LowerChar(hrp.Data()[index]);
             }
@@ -90,7 +91,8 @@ namespace ASL::Formats
             if (text.Length() < 8 || text.Length() > 90) { return false; }
             bool hasLower = false;
             bool hasUpper = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch >= 'a' && ch <= 'z') { hasLower = true; }

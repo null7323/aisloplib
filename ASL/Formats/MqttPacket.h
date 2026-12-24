@@ -259,10 +259,12 @@ namespace ASL::Formats
                 return true;
             case MqttType::Subscribe:
             case MqttType::Unsubscribe:
+            {
                 if (offset + 2 > body.Length()) { return Fail(error, "missing packet id"); }
                 packet.PacketId = ReadBE16(body, offset);
                 offset += 2;
-                while (offset < body.Length())
+                const SizeType bodyLength = body.Length();
+                while (offset < bodyLength)
                 {
                     MqttTopicFilter subscription;
                     if (!ReadString(body, offset, subscription.Filter, error)) { return false; }
@@ -278,6 +280,7 @@ namespace ASL::Formats
                     packet.Subscriptions.PushBack(std::move(subscription));
                 }
                 return packet.Subscriptions.Count() > 0;
+            }
             case MqttType::SubAck:
                 if (body.Length() < 3) { return Fail(error, "invalid SUBACK length"); }
                 packet.PacketId = ReadBE16(body, 0);

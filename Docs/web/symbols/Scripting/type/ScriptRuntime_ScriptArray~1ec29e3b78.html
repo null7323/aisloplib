@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptRuntime::ScriptArray（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>ScriptRuntime::ScriptArray</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ScriptValue.h</code> · 第 760 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>struct ScriptArray final {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>数组池元素。</p><h3>要点</h3><p>类型种类：结构体；定义于 <code>ASL/Scripting/ScriptValue.h</code> 第 760 行。 成员规模：当前头文件内该作用域共收录 69 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ScriptValue.h&quot;
+
+// 类型：数组池元素。
+using ExampleType = ASL::Scripting::ScriptRuntime::ScriptArray;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/type/ScriptRuntime_ScriptArray~1ec29e3b78.html">ScriptRuntime::ScriptArray</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptRuntime_ScriptField~2a4ce37492.html">ScriptRuntime::ScriptField</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptRuntime_ScriptObject~bc34f161f0.html">ScriptRuntime::ScriptObject</a> <span class="badge">类型</span></li><li><a href="../../Scripting/type/ScriptRuntime_FunctionInfo~9baaa9436b.html">ScriptRuntime::FunctionInfo</a> <span class="badge">类型</span></li><li><a href="../../Scripting/field/ScriptRuntime_InvalidEnvironment~e6cb93ba7f.html">ScriptRuntime::InvalidEnvironment</a> <span class="badge">字段</span></li><li><a href="../../Scripting/method/ScriptRuntime_ScriptRuntime~ee9367f8b0.html">ScriptRuntime::ScriptRuntime</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_ScriptRuntime~a11df69390.html">ScriptRuntime::ScriptRuntime</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_operator~87c7dfbd70.html">ScriptRuntime::operator</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_ResetSteps~f79c639a80.html">ScriptRuntime::ResetSteps</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_Steps~6d3aafd324.html">ScriptRuntime::Steps</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_RestoreSteps~dcadf3b904.html">ScriptRuntime::RestoreSteps</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_Tick~beecfbdfa7.html">ScriptRuntime::Tick</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_SetMaxSteps~88f98a5128.html">ScriptRuntime::SetMaxSteps</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_MaxSteps~11901d9a43.html">ScriptRuntime::MaxSteps</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_BeginExecution~8ac69f37d5.html">ScriptRuntime::BeginExecution</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_EndExecution~3f5649f88b.html">ScriptRuntime::EndExecution</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_Output~041617bdad.html">ScriptRuntime::Output</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_Output~4ac4f74991.html">ScriptRuntime::Output</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_ClearOutput~a5aa6abf19.html">ScriptRuntime::ClearOutput</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_HostError~ed35b4aa31.html">ScriptRuntime::HostError</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_SetHostError~3c594a8ded.html">ScriptRuntime::SetHostError</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_SetHostError~3add0a8616.html">ScriptRuntime::SetHostError</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_ClearHostError~ddfc995d29.html">ScriptRuntime::ClearHostError</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CreateArray~d19d24d12a.html">ScriptRuntime::CreateArray</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_KeysOf~5405eca7fd.html">ScriptRuntime::KeysOf</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CreateObject~30b2b99ed9.html">ScriptRuntime::CreateObject</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CreateNamedObject~854d793fb3.html">ScriptRuntime::CreateNamedObject</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CreateEnvironment~fbcfa70917.html">ScriptRuntime::CreateEnvironment</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CreateEnvironment~833a81f1e6.html">ScriptRuntime::CreateEnvironment</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_GetCapture~91a1aff9ba.html">ScriptRuntime::GetCapture</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_SetCapture~5117a9b202.html">ScriptRuntime::SetCapture</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CreateFunction~028b649da2.html">ScriptRuntime::CreateFunction</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_GetFunction~2af7697784.html">ScriptRuntime::GetFunction</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CreateHostFunction~c16f5c15a4.html">ScriptRuntime::CreateHostFunction</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_RegisterHost~8c3790239f.html">ScriptRuntime::RegisterHost</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_RegisterNative~7b766d5f4a.html">ScriptRuntime::RegisterNative</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_CallHost~35475473c0.html">ScriptRuntime::CallHost</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_Arrays~4aace64d96.html">ScriptRuntime::Arrays</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_Arrays~2bcc0cf002.html">ScriptRuntime::Arrays</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptRuntime_Objects~07ced2ed8b.html">ScriptRuntime::Objects</a> <span class="badge">方法</span></li><li class="muted">… 另有 29 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

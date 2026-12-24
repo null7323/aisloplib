@@ -47,7 +47,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             Hl7Message message;
             SizeType pos = 0;
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 SizeType end = pos;
                 while (end < text.Length() && text[end] != '\r' && text[end] != '\n') { ++end; }
@@ -127,7 +128,8 @@ namespace ASL::Formats
         {
             Collections::List<String> parts;
             String current;
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 const char ch = field[i];
                 if (ch == '^')
@@ -164,7 +166,8 @@ namespace ASL::Formats
         [[nodiscard]] static String EscapeComponent(StringView text)
         {
             String out;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {

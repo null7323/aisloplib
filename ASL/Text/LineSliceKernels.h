@@ -19,7 +19,8 @@ namespace ASL::Text
         {
             if (text.IsEmpty()) { return 0; }
             SizeType lines = 1;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\n' && i + 1 < text.Length()) { ++lines; }
             }
@@ -36,7 +37,8 @@ namespace ASL::Text
             start = 0; length = 0;
             SizeType current = 0;
             SizeType cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 SizeType end = cursor;
                 while (end < text.Length() && text[end] != '\n') { ++end; }
@@ -59,6 +61,7 @@ namespace ASL::Text
         [[nodiscard]] static bool LineAt(StringView text, SizeType index, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             SizeType start = 0, length = 0;
             if (!LineBounds(text, index, start, length)) { return false; }
             for (SizeType i = 0; i < length; ++i) { output.PushBack(text[start + i]); }
@@ -70,7 +73,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType MaxLineLength(StringView text) noexcept
         {
             SizeType best = 0, cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 SizeType end = cursor;
                 while (end < text.Length() && text[end] != '\n') { ++end; }

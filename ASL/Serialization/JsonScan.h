@@ -37,7 +37,8 @@ namespace ASL::Serialization
         /// <param name="position">游标。</param>
         static void SkipWhitespace(StringView text, SizeType& position) noexcept
         {
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 const char c = text[position];
                 if (c == ' ' || c == '\t' || c == '\r' || c == '\n') { ++position; }
@@ -85,7 +86,8 @@ namespace ASL::Serialization
             if (position >= text.Length() || text[position] != '"') { return false; }
             SizeType cursor = position + 1;
             String decoded;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 const char c = text[cursor];
                 if (c == '"')
@@ -222,7 +224,8 @@ namespace ASL::Serialization
         {
             const SizeType saved = position;
             SizeType cursor = position + 1;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 const char c = text[cursor];
                 if (c == '"')

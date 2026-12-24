@@ -52,7 +52,8 @@ namespace ASL::Formats
             if (error != nullptr) { error->Clear(); }
             GitIgnoreDocument document;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
@@ -183,7 +184,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Unescape(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\\' && i + 1 < text.Length()) { output.PushBack(text[++i]); }
                 else { output.PushBack(text[i]); }
@@ -197,7 +199,8 @@ namespace ASL::Formats
             SizeType t = 0;
             SizeType star = InvalidIndex;
             SizeType starText = 0;
-            while (t < text.Length())
+            const SizeType textLength = text.Length();
+            while (t < textLength)
             {
                 if (p < pattern.Length() && pattern[p] == '\\' && p + 1 < pattern.Length())
                 {

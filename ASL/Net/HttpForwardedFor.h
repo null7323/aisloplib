@@ -19,6 +19,7 @@ namespace ASL::Net
         [[nodiscard]] static bool FirstClient(StringView header, String& address)
         {
             address.Clear();
+            address.Reserve(header.Length());
             SizeType end = 0;
             while (end < header.Length() && header[end] != ',') { ++end; }
             StringView item = header.SubString(0, end);

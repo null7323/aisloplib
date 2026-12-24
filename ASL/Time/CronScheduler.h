@@ -179,7 +179,8 @@ namespace ASL::Time
         bool TryNextFire(const DateTime& after, DateTime& fire, SizeType& index) const
         {
             bool found = false;
-            for (SizeType i = 0; i < entries_.size(); ++i)
+            const SizeType entries_Size = entries_.size();
+            for (SizeType i = 0; i < entries_Size; ++i)
             {
                 DateTime candidate;
                 if (!entries_[i].Expression.TryGetNextAfter(after, candidate))
@@ -204,7 +205,8 @@ namespace ASL::Time
         bool TryPreviousFire(const DateTime& before, DateTime& fire, SizeType& index) const
         {
             bool found = false;
-            for (SizeType i = 0; i < entries_.size(); ++i)
+            const SizeType entries_Size = entries_.size();
+            for (SizeType i = 0; i < entries_Size; ++i)
             {
                 DateTime candidate;
                 if (!entries_[i].Expression.TryGetPreviousBefore(before, candidate))
@@ -232,7 +234,8 @@ namespace ASL::Time
                                Collections::List<FireHit>& hits) const
         {
             hits.Clear();
-            for (SizeType i = 0; i < entries_.size(); ++i)
+            const SizeType entries_Size = entries_.size();
+            for (SizeType i = 0; i < entries_Size; ++i)
             {
                 DateTime candidate;
                 if (entries_[i].Expression.TryGetNextAfter(from, candidate) && candidate <= to)

@@ -19,8 +19,10 @@ namespace ASL::IO
         static SizeType Extract(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             SizeType start = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (path[i] == '/' || path[i] == '\\') { start = i + 1; }
             }

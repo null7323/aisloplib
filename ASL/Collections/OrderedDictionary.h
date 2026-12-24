@@ -290,7 +290,8 @@ namespace ASL::Collections
         [[nodiscard]] List<TKey> Keys() const
         {
             List<TKey> result(items.Count());
-            for (SizeType i = 0; i < items.Count(); ++i) { result[i] = items[i].Key; }
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i) { result[i] = items[i].Key; }
             return result;
         }
 
@@ -299,7 +300,8 @@ namespace ASL::Collections
         [[nodiscard]] List<TValue> Values() const
         {
             List<TValue> result(items.Count());
-            for (SizeType i = 0; i < items.Count(); ++i) { result[i] = items[i].Value; }
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i) { result[i] = items[i].Value; }
             return result;
         }
 

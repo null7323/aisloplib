@@ -141,7 +141,8 @@ namespace ASL::Formats
         {
             SizeType count = 0;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 while (i < text.Length() && (text[i] == ' ' || text[i] == '\t')) { ++i; }
                 if (i >= text.Length()) { break; }

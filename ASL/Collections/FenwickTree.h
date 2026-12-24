@@ -39,7 +39,8 @@ namespace ASL::Collections
             : tree(initialValues.Count() + 1u, 0u)
             , elementCount(initialValues.Count())
         {
-            for (SizeType index = 0; index < initialValues.Count(); ++index)
+            const SizeType initialValuesCount = initialValues.Count();
+            for (SizeType index = 0; index < initialValuesCount; ++index)
             {
                 Add(static_cast<Int32>(index), initialValues[index]);
             }

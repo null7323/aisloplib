@@ -119,7 +119,8 @@ namespace ASL::Formats
             {
                 width = column.MinWidth;
             }
-            for (SizeType rowIndex = 0; rowIndex < rows.Count(); ++rowIndex)
+            const SizeType rowsCount = rows.Count();
+            for (SizeType rowIndex = 0; rowIndex < rowsCount; ++rowIndex)
             {
                 const Collections::List<String>& cells = rows[rowIndex];
                 if (index < cells.Count())
@@ -150,7 +151,8 @@ namespace ASL::Formats
         {
             String cleaned;
             cleaned.Reserve(text.Length());
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const unsigned char value = static_cast<unsigned char>(text[index]);
                 const bool control = value < 0x20 || value == 0x7F;
@@ -254,7 +256,8 @@ namespace ASL::Formats
             {
                 output.PushBack(style.Vertical);
             }
-            for (SizeType index = 0; index < widths.Count(); ++index)
+            const SizeType widthsCount = widths.Count();
+            for (SizeType index = 0; index < widthsCount; ++index)
             {
                 if (index > 0)
                 {
@@ -340,7 +343,8 @@ namespace ASL::Formats
                 AppendSeparator(output, widths, style);
             }
 
-            for (SizeType rowIndex = 0; rowIndex < rows.Count(); ++rowIndex)
+            const SizeType rowsCount = rows.Count();
+            for (SizeType rowIndex = 0; rowIndex < rowsCount; ++rowIndex)
             {
                 output.PushBack('\n');
                 AppendRow(output, rows[rowIndex], widths, style);

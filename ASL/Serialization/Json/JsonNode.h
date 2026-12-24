@@ -474,7 +474,8 @@ namespace ASL::Serialization
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] SizeType IndexOfKey(const String& key) const
         {
-            for (SizeType i = 0; i < members.Count(); ++i)
+            const SizeType membersCount = members.Count();
+            for (SizeType i = 0; i < membersCount; ++i)
             {
                 if (members[i].First == key)
                 {

@@ -248,7 +248,8 @@ namespace Mathematics
         {
             if (sorted_.IsEmpty()) { return 0.0; }
             Float64 sum = 0.0;
-            for (SizeType index = 0; index < sorted_.Count(); ++index) { sum += sorted_[index]; }
+            const SizeType sorted_Count = sorted_.Count();
+            for (SizeType index = 0; index < sorted_Count; ++index) { sum += sorted_[index]; }
             return sum / static_cast<Float64>(sorted_.Count());
         }
 

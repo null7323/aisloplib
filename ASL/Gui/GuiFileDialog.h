@@ -111,7 +111,8 @@ namespace ASL::Gui
         [[nodiscard]] String BuildFilterString() const
         {
             String result;
-            for (SizeType i = 0; i < Filters.Count(); ++i)
+            const SizeType FiltersCount = Filters.Count();
+            for (SizeType i = 0; i < FiltersCount; ++i)
             {
                 result.Append(Filters[i].Description.View());
                 result.PushBack('\0');

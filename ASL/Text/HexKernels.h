@@ -60,7 +60,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsHex(StringView text) noexcept
         {
             if ((text.Length() % 2u) != 0u) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (Nibble(text[i]) < 0) { return false; }
             }
@@ -87,6 +88,7 @@ namespace ASL::Text
                                    const char* digits)
         {
             output.Clear();
+            output.Reserve(length);
             if (data == nullptr) { return 0; }
             for (SizeType i = 0; i < length; ++i)
             {

@@ -1015,7 +1015,8 @@ namespace ASL::Data::SqlTypes
             }
             StringBuilder builder;
             static const char* digits = "0123456789ABCDEF";
-            for (SizeType i = 0; i < bytes.Count(); ++i)
+            const SizeType bytesCount = bytes.Count();
+            for (SizeType i = 0; i < bytesCount; ++i)
             {
                 builder.Append(digits[(bytes[i] >> 4) & 0x0F]);
                 builder.Append(digits[bytes[i] & 0x0F]);
@@ -1036,7 +1037,8 @@ namespace ASL::Data::SqlTypes
             {
                 return SqlBoolean(false);
             }
-            for (SizeType i = 0; i < bytes.Count(); ++i)
+            const SizeType bytesCount = bytes.Count();
+            for (SizeType i = 0; i < bytesCount; ++i)
             {
                 if (bytes[i] != other.bytes[i])
                 {

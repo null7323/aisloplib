@@ -22,7 +22,8 @@ namespace ASL::Net
             name = StringView();
             value = StringView();
             SizeType colon = InvalidIndex;
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 if (line[i] == ':') { colon = i; break; }
             }

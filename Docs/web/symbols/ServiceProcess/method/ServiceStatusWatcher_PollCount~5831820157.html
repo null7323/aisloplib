@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceStatusWatcher::PollCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ServiceProcess.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ServiceProcess.html">ServiceProcess</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ServiceStatusWatcher::PollCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ServiceProcess/ServiceMonitor.h</code> · 第 693 行 · 命名空间 <code>ASL::ServiceProcess</code></p>
+<h2>签名</h2>
+<pre><code>Int32 PollCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最近一次 WaitForStatus 的查询次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ServiceStatusWatcher</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：大于或等于 0 的次数；尚未调用 WaitForStatus 时为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ServiceProcess/ServiceMonitor.h&quot;
+
+using ExampleType = ASL::ServiceProcess::ServiceStatusWatcher;
+ExampleType instance{};
+instance.PollCount();</code></pre>
+<h2>预期结果</h2>
+<p>大于或等于 0 的次数；尚未调用 WaitForStatus 时为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ServiceProcess/method/ServiceStatusWatcher_ServiceStatusWatcher~c0f15f6ccd.html">ServiceStatusWatcher::ServiceStatusWatcher</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/method/ServiceStatusWatcher_WaitForStatus~e872eaf650.html">ServiceStatusWatcher::WaitForStatus</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/method/ServiceStatusWatcher_Sample~742d7dece7.html">ServiceStatusWatcher::Sample</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/method/ServiceStatusWatcher_PollCount~5831820157.html">ServiceStatusWatcher::PollCount</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

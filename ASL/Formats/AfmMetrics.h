@@ -90,7 +90,8 @@ namespace ASL::Formats
             bool inChars = false;
             bool inKernPairs = false;
             SizeType start = 0;
-            while (start < input.Length())
+            const SizeType inputLength = input.Length();
+            while (start < inputLength)
             {
                 SizeType end = start;
                 while (end < input.Length() && input[end] != '\n') { ++end; }
@@ -335,7 +336,8 @@ namespace ASL::Formats
         {
             bool hasName = false;
             SizeType pos = 0;
-            while (pos < line.Length())
+            const SizeType lineLength = line.Length();
+            while (pos < lineLength)
             {
                 const SizeType semi = line.IndexOf(';', pos);
                 const StringView part = (semi == InvalidIndex

@@ -321,7 +321,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             Int64 value = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch < '0' || ch > '9') { return false; }

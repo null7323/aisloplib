@@ -572,11 +572,12 @@ namespace ASL::Timers
                                            ? 1u
                                            : policy.Options().MaxAttempts;
             String lastError;
+            String error;
 
             for (UInt32 attempt = 1; attempt <= maxAttempts; ++attempt)
             {
                 result.Attempts = attempt;
-                String error;
+                error.Clear();
                 if (operation(error))
                 {
                     result.Succeeded = true;

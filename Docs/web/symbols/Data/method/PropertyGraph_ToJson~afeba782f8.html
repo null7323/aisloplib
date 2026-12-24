@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PropertyGraph::ToJson（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PropertyGraph::ToJson</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/PropertyGraph.h</code> · 第 162 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>Serialization::JsonValue ToJson() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>导出为 {&quot;nodes&quot;:[...],&quot;edges&quot;:[...]}。每个节点形如 {&quot;id&quot;:...,&quot;properties&quot;:...}，每条边形如 {&quot;id&quot;:...,&quot;from&quot;:...,&quot;to&quot;:...,&quot;kind&quot;:...,&quot;properties&quot;:...}。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PropertyGraph</code> 实例。 返回类型：<code>Serialization::JsonValue</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Serialization::JsonValue</code></li>
+<li><strong>返回说明</strong>：快照 JSON（对象）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/PropertyGraph.h&quot;
+
+using ExampleType = ASL::Data::PropertyGraph;
+ExampleType instance{};
+instance.ToJson();</code></pre>
+<h2>预期结果</h2>
+<p>快照 JSON（对象）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/type/PropertyGraph_Node~90cfa11f45.html">PropertyGraph::Node</a> <span class="badge">类型</span></li><li><a href="../../Data/type/PropertyGraph_Edge~da1b9241fc.html">PropertyGraph::Edge</a> <span class="badge">类型</span></li><li><a href="../../Data/field/PropertyGraph_Nodes~8a7ec309e3.html">PropertyGraph::Nodes</a> <span class="badge">字段</span></li><li><a href="../../Data/field/PropertyGraph_Edges~dccb07f653.html">PropertyGraph::Edges</a> <span class="badge">字段</span></li><li><a href="../../Data/method/PropertyGraph_AddNode~c950b1f8bc.html">PropertyGraph::AddNode</a> <span class="badge">方法</span></li><li><a href="../../Data/method/PropertyGraph_AddEdge~1ef036ada9.html">PropertyGraph::AddEdge</a> <span class="badge">方法</span></li><li><a href="../../Data/method/PropertyGraph_Neighbors~0168e19915.html">PropertyGraph::Neighbors</a> <span class="badge">方法</span></li><li><a href="../../Data/method/PropertyGraph_ToJson~afeba782f8.html">PropertyGraph::ToJson</a> <span class="badge">方法</span></li><li><a href="../../Data/method/PropertyGraph_TryFromJson~7b1ccee0e7.html">PropertyGraph::TryFromJson</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

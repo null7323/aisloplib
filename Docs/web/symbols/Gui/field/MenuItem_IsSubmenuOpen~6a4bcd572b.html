@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenuItem::IsSubmenuOpen（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>MenuItem::IsSubmenuOpen</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiNavigation.h</code> · 第 1171 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool IsSubmenuOpen = false</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>子菜单是否处于展开状态（由所在容器或本项点击切换）。</p><h3>要点</h3><p>字段类型：<code>bool IsSubmenuOpen = false</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiNavigation.h&quot;
+
+using ExampleType = ASL::Gui::MenuItem;
+ExampleType value{};
+auto field = value.IsSubmenuOpen;  // 字段类型：bool IsSubmenuOpen = false</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/field/MenuItem_Text~0b43fa01cb.html">MenuItem::Text</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/MenuItem_IsSeparator~e9536dde2e.html">MenuItem::IsSeparator</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/MenuItem_IsCheckable~ade1caf963.html">MenuItem::IsCheckable</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/MenuItem_IsChecked~11d19fbc9d.html">MenuItem::IsChecked</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/MenuItem_IsHighlighted~a777ca02fb.html">MenuItem::IsHighlighted</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/MenuItem_FromArgb~3efb1d3a0d.html">MenuItem::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/MenuItem_IsSubmenuOpen~6a4bcd572b.html">MenuItem::IsSubmenuOpen</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/MenuItem_ItemHeight~b7cb87b0c4.html">MenuItem::ItemHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/MenuItem_void~51337e79e0.html">MenuItem::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/MenuItem_Children~1266018a41.html">MenuItem::Children</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/MenuItem_FromArgb~5dec88dca9.html">MenuItem::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_FromArgb~1693fdfadf.html">MenuItem::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_MenuItem~5e3d245bb4.html">MenuItem::MenuItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_-MenuItem~e3035099cd.html">MenuItem::~MenuItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_MenuItem~a555fd9374.html">MenuItem::MenuItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_operator~62353dd4e5.html">MenuItem::operator</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_AddItem~a8edfbdde8.html">MenuItem::AddItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_ItemCount~7ec61201ed.html">MenuItem::ItemCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_ItemAt~f06d5b4aff.html">MenuItem::ItemAt</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_HasChildren~73487889ff.html">MenuItem::HasChildren</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_Invoke~a24df91504.html">MenuItem::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_MeasureWidth~4e201b23af.html">MenuItem::MeasureWidth</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_MeasureOverride~6e1db403d4.html">MenuItem::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_RenderItem~e6d5e5637a.html">MenuItem::RenderItem</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_OnRender~eb1de8dd47.html">MenuItem::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/MenuItem_OnMousePressed~c0e44d1ec3.html">MenuItem::OnMousePressed</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

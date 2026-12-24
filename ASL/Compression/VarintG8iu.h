@@ -60,7 +60,8 @@ namespace ASL::Compression
             }
             output.reserve(values.size() * 2 + 8);
             SizeType index = 0;
-            while (index < values.size())
+            const SizeType valuesSize = values.size();
+            while (index < valuesSize)
             {
                 const SizeType block =
                     (values.size() - index) < BlockSize

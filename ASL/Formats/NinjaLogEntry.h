@@ -78,7 +78,8 @@ namespace ASL::Formats
         static UInt64 ToNumber(StringView text) noexcept
         {
             UInt64 value = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text[index];
                 if (ch < '0' || ch > '9') { break; }

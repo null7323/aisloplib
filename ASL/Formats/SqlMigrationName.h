@@ -77,7 +77,8 @@ namespace ASL::Formats
         [[nodiscard]] bool IsTimestampVersion() const
         {
             if (Version.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < Version.Length(); ++index)
+            const SizeType VersionLength = Version.Length();
+            for (SizeType index = 0; index < VersionLength; ++index)
             {
                 if (Version[index] < '0' || Version[index] > '9') { return false; }
             }

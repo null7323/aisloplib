@@ -94,7 +94,8 @@ namespace ASL::Net
             UInt8 values[6] = {0, 0, 0, 0, 0, 0};
             SizeType count = 0;
             Int32 high = -1;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c == ':' || c == '-' || c == '.') { continue; }

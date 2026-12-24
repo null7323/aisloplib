@@ -184,7 +184,8 @@ namespace ASL::Formats
         {
             Collections::List<String> tokens;
             SizeType i = 0;
-            while (i < line.Length())
+            const SizeType lineLength = line.Length();
+            while (i < lineLength)
             {
                 while (i < line.Length() && (line[i] == ' ' || line[i] == '\t')) { ++i; }
                 if (i >= line.Length()) { break; }
@@ -208,7 +209,8 @@ namespace ASL::Formats
         {
             if (field.IsEmpty()) { return false; }
             bool digit = false;
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 const char ch = field[i];
                 if (ch >= '0' && ch <= '9') { digit = true; continue; }

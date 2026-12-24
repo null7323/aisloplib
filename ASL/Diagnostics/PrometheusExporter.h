@@ -381,7 +381,8 @@ namespace ASL::Diagnostics::Metrics
             std::string result;
             if (text.Data() != nullptr)
             {
-                for (SizeType i = 0; i < text.Length(); ++i)
+                const SizeType textLength = text.Length();
+                for (SizeType i = 0; i < textLength; ++i)
                 {
                     const char c = text.Data()[i];
                     if (IsLetter(c) || c == '_' || c == ':' || (IsDigit(c) && i != 0))
@@ -407,7 +408,8 @@ namespace ASL::Diagnostics::Metrics
             std::string result;
             if (text.Data() != nullptr)
             {
-                for (SizeType i = 0; i < text.Length(); ++i)
+                const SizeType textLength = text.Length();
+                for (SizeType i = 0; i < textLength; ++i)
                 {
                     const char c = text.Data()[i];
                     if (IsLetter(c) || c == '_' || (IsDigit(c) && i != 0))

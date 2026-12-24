@@ -89,7 +89,8 @@ namespace ASL::CodeDom
             }
             buffer.Append(lineEnding);
             ++lineCount;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] == '\n')
                 {

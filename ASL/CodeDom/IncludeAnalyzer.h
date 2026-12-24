@@ -91,7 +91,8 @@ namespace ASL::CodeDom
             const String key(path.Data(), path.Length());
             sources_.push_back(key);
             SizeType cursor = 0;
-            while (cursor < content.Length())
+            const SizeType contentLength = content.Length();
+            while (cursor < contentLength)
             {
                 SizeType end = cursor;
                 while (end < content.Length() && content[end] != '\n') { ++end; }

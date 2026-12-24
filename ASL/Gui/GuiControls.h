@@ -446,7 +446,8 @@ namespace ASL::Gui
         /// <returns>已选中返回 true。</returns>
         [[nodiscard]] bool IsSelected(Int32 index) const noexcept
         {
-            for (SizeType position = 0; position < selection.Count(); ++position)
+            const SizeType selectionCount = selection.Count();
+            for (SizeType position = 0; position < selectionCount; ++position)
             {
                 if (selection[position] == index) { return true; }
             }
@@ -461,7 +462,8 @@ namespace ASL::Gui
         /// <returns>可用返回 true。</returns>
         [[nodiscard]] bool IsItemEnabled(Int32 index) const noexcept
         {
-            for (SizeType position = 0; position < DisabledIndices.Count(); ++position)
+            const SizeType DisabledIndicesCount = DisabledIndices.Count();
+            for (SizeType position = 0; position < DisabledIndicesCount; ++position)
             {
                 if (DisabledIndices[position] == index) { return false; }
             }
@@ -1451,7 +1453,8 @@ namespace ASL::Gui
                                                        const String& prefix) noexcept
         {
             if (prefix.Length() > text.Length()) { return false; }
-            for (SizeType index = 0; index < prefix.Length(); ++index)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType index = 0; index < prefixLength; ++index)
             {
                 char left = text[index];
                 char right = prefix[index];

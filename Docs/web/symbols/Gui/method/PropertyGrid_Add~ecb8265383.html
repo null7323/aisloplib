@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PropertyGrid::Add（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PropertyGrid::Add</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiTables.h</code> · 第 562 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>void Add(const String&amp; name, const String&amp; value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>追加条目。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PropertyGrid</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>const String&amp;</code></td><td>名称。</td></tr><tr><td><code>value</code></td><td><code>const String&amp;</code></td><td>值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiTables.h&quot;
+
+using ExampleType = ASL::Gui::PropertyGrid;
+ExampleType instance{};
+instance.Add(ASL::String(&quot;value&quot;), ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/PropertyGrid_GetTypeName~b4df7b69d4.html">PropertyGrid::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/PropertyGrid_Entries~8c29c2a1db.html">PropertyGrid::Entries</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/PropertyGrid_NameWidth~570116b8cd.html">PropertyGrid::NameWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/PropertyGrid_RowHeight~d7658a87e6.html">PropertyGrid::RowHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/PropertyGrid_FromArgb~7d67572a24.html">PropertyGrid::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_FromArgb~9e80f3308a.html">PropertyGrid::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_FromArgb~eb2a580870.html">PropertyGrid::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_FromArgb~86f6e2efaf.html">PropertyGrid::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_FromArgb~d8f4f02836.html">PropertyGrid::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/PropertyGrid_FontScale~e18579a68a.html">PropertyGrid::FontScale</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/PropertyGrid_Add~ecb8265383.html">PropertyGrid::Add</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_Clear~e4101e7c13.html">PropertyGrid::Clear</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_ApplyThemeForeground~1078a89197.html">PropertyGrid::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_ApplyThemeSurface~84a32ee71b.html">PropertyGrid::ApplyThemeSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_MeasureOverride~b9338fc5e9.html">PropertyGrid::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/PropertyGrid_OnRender~7d9a6490ca.html">PropertyGrid::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -290,7 +290,8 @@ namespace ASL::Imaging
                                std::vector<UInt8>& output)
         {
             SizeType index = 0;
-            while (index < line.size())
+            const SizeType lineSize = line.size();
+            while (index < lineSize)
             {
                 const UInt8 value = line[index];
                 SizeType run = 1;

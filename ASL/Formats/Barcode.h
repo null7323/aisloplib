@@ -62,7 +62,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsDigits(StringView text) noexcept
         {
             if (text.Length() == 0) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text.Data()[i];
                 if (c < '0' || c > '9') { return false; }
@@ -114,7 +115,8 @@ namespace ASL::Formats
         {
             String runs;
             SizeType index = 0;
-            while (index < modules.Length())
+            const SizeType modulesLength = modules.Length();
+            while (index < modulesLength)
             {
                 const char value = modules.Data()[index];
                 SizeType count = 0;
@@ -318,7 +320,8 @@ namespace ASL::Formats
         static bool EncodeCode128(StringView text, BarcodeSymbol& out)
         {
             if (text.Length() == 0) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text.Data()[i];
                 if (c < 32 || c > 126) { return false; }

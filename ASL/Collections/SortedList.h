@@ -158,7 +158,8 @@ namespace ASL::Collections
         /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
         [[nodiscard]] bool ContainsValue(const TValue& value) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (items[i].Second == value)
                 {
@@ -369,7 +370,8 @@ namespace ASL::Collections
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] SizeType IndexOfValue(const TValue& value) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (items[i].Second == value)
                 {
@@ -437,7 +439,8 @@ namespace ASL::Collections
         {
             Collections::List<TKey> keys;
             keys.Reserve(items.Count());
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 keys.PushBack(items[i].First);
             }
@@ -450,7 +453,8 @@ namespace ASL::Collections
         {
             Collections::List<TValue> values;
             values.Reserve(items.Count());
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 values.PushBack(items[i].Second);
             }

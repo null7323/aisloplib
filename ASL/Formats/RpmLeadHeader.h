@@ -65,6 +65,7 @@ namespace ASL::Formats
         static SizeType ExtractName(const UInt8* data, SizeType length, String& name)
         {
             name.Clear();
+            name.Reserve(length);
             if (!IsValid(data, length)) { return 0; }
             for (SizeType i = 0; i < 66 && 10 + i < length; ++i)
             {

@@ -19,8 +19,10 @@ namespace ASL::Serialization
         static SizeType Escape(StringView field, String& output)
         {
             output.Clear();
+            output.Reserve(field.Length());
             bool needsQuote = false;
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 const char ch = field[i];
                 if (ch == ',' || ch == '"' || ch == '\n' || ch == '\r') { needsQuote = true; break; }

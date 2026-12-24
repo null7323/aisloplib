@@ -21,7 +21,8 @@ namespace ASL::Text
         {
             quoted = false;
             char active = '\0';
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\\' && active != '\0')
@@ -48,7 +49,8 @@ namespace ASL::Text
         {
             bool quoted = false;
             SizeType count = 0, from = 0;
-            while (from < text.Length())
+            const SizeType textLength = text.Length();
+            while (from < textLength)
             {
                 const SizeType hit = FindUnquoted(text.SubView(from), needle, quoted);
                 const StringView tail = text.SubView(from);
@@ -65,6 +67,7 @@ namespace ASL::Text
         [[nodiscard]] static bool Unquote(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (text.Length() < 2) { return false; }
             const char quote = text[0];
             if ((quote != '"' && quote != '\'') || text[text.Length() - 1] != quote) { return false; }

@@ -267,7 +267,8 @@ namespace ASL::IO::Compression
         [[nodiscard]] String Name() const
         {
             SizeType start = 0;
-            for (SizeType i = 0; i < FullName.Length(); ++i)
+            const SizeType FullNameLength = FullName.Length();
+            for (SizeType i = 0; i < FullNameLength; ++i)
             {
                 if (FullName[i] == '/')
                 {
@@ -282,7 +283,8 @@ namespace ASL::IO::Compression
         [[nodiscard]] String DirectoryName() const
         {
             SizeType last = InvalidIndex;
-            for (SizeType i = 0; i < FullName.Length(); ++i)
+            const SizeType FullNameLength = FullName.Length();
+            for (SizeType i = 0; i < FullNameLength; ++i)
             {
                 if (FullName[i] == '/')
                 {
@@ -818,7 +820,8 @@ namespace ASL::IO::Compression
             Collections::List<Byte> output;
             if (mode != ZipArchiveMode::Create) { return output; }
             Collections::List<UInt64> offsets;
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 const ZipArchiveEntry& entry = entries[i];
                 const Collections::List<Byte>& payload = payloads[i];
@@ -963,7 +966,8 @@ namespace ASL::IO::Compression
         static String ToArchiveName(const String& relative)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < relative.Length(); ++i)
+            const SizeType relativeLength = relative.Length();
+            for (SizeType i = 0; i < relativeLength; ++i)
             {
                 builder.Append(relative[i] == '\\' ? '/' : relative[i]);
             }

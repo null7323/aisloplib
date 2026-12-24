@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoordinatorState（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Transactions.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Transactions.html">Transactions</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>CoordinatorState</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Transactions/TransactionProtocols.h</code> · 第 259 行 · 命名空间 <code>ASL::Transactions</code></p>
+<h2>签名</h2>
+<pre><code>enum class CoordinatorState : UInt8 {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>类型 <code>CoordinatorState</code>：职责与用法见下列公开成员。</p><h3>要点</h3><p>类型种类：枚举类型；定义于 <code>ASL/Transactions/TransactionProtocols.h</code> 第 259 行。 成员规模：当前头文件内该作用域共收录 84 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Transactions/TransactionProtocols.h&quot;
+
+// 类型：类型 `CoordinatorState`：职责与用法见下列公开成员。
+using ExampleType = ASL::Transactions::CoordinatorState;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Transactions/method/ToHex16~9f83a7c1c8.html">ToHex16</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/TryParseHex16~871c59563b.html">TryParseHex16</a> <span class="badge">方法</span></li><li><a href="../../Transactions/type/LamportClock~75dc32b3f0.html">LamportClock</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/TimestampOrder~43230bdfed.html">TimestampOrder</a> <span class="badge">类型</span></li><li><a href="../../Transactions/enumvalue/Equal~e876cbb5ac.html">Equal</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Less~4e65e78128.html">Less</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Greater~b4becefd6f.html">Greater</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/method/CompareTimestamps~02da987b5a.html">CompareTimestamps</a> <span class="badge">方法</span></li><li><a href="../../Transactions/type/ClockRelation~f945d6963e.html">ClockRelation</a> <span class="badge">类型</span></li><li><a href="../../Transactions/enumvalue/Equal~2b6cc40311.html">Equal</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Before~539ab4762c.html">Before</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/After~ea75432d9c.html">After</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Concurrent~34fd486de2.html">Concurrent</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/type/VectorClock~4b5fec0867.html">VectorClock</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/LwwRegister~1f03c072ca.html">LwwRegister</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/GCounter~853b4dfd38.html">GCounter</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/PNCounter~5dea658a06.html">PNCounter</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/OrSet~6ffb37f3c0.html">OrSet</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/LwwSetBias~43a7564ee7.html">LwwSetBias</a> <span class="badge">类型</span></li><li><a href="../../Transactions/enumvalue/AddWins~4344e4bad9.html">AddWins</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/RemoveWins~e0bb57bbf4.html">RemoveWins</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/type/LwwElementSet~83d66dd49d.html">LwwElementSet</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/Saga~f3c749a366.html">Saga</a> <span class="badge">类型</span></li><li><a href="../../Transactions/method/Number~cb60cd7a03.html">Number</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/Label~fc8f7f4d13.html">Label</a> <span class="badge">方法</span></li><li><a href="../../Transactions/type/CompensationStack~72e221a8b1.html">CompensationStack</a> <span class="badge">类型</span></li><li><a href="../../Transactions/type/ParticipantVote~3fef3293ee.html">ParticipantVote</a> <span class="badge">类型</span></li><li><a href="../../Transactions/enumvalue/Commit~1ec1448edc.html">Commit</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Abort~74f43c1196.html">Abort</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/ReadOnly~396e63e381.html">ReadOnly</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/type/CoordinatorState~80c258a716.html">CoordinatorState</a> <span class="badge">类型</span></li><li><a href="../../Transactions/enumvalue/Init~6d7c2f7203.html">Init</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Preparing~41e90482f1.html">Preparing</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Prepared~f80381fdb2.html">Prepared</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Committing~aef7e32567.html">Committing</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Committed~1829adc31c.html">Committed</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Aborting~60b42a4d91.html">Aborting</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/Aborted~ad19455084.html">Aborted</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/enumvalue/InDoubt~e0efcbb3c0.html">InDoubt</a> <span class="badge">枚举值</span></li><li><a href="../../Transactions/type/Participant~d5429e9127.html">Participant</a> <span class="badge">类型</span></li><li class="muted">… 另有 44 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

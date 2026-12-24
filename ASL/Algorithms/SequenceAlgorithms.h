@@ -439,7 +439,8 @@ namespace ASL::Algorithms
             Int32 need[256] = {};
             Int32 have[256] = {};
             SizeType distinct = 0;
-            for (SizeType index = 0; index < required.Length(); ++index)
+            const SizeType requiredLength = required.Length();
+            for (SizeType index = 0; index < requiredLength; ++index)
             {
                 const unsigned char key =
                     static_cast<unsigned char>(required[index]);
@@ -451,7 +452,8 @@ namespace ASL::Algorithms
             SizeType bestStart = 0;
             SizeType bestLength = 0;
             bool found = false;
-            for (SizeType right = 0; right < source.Length(); ++right)
+            const SizeType sourceLength = source.Length();
+            for (SizeType right = 0; right < sourceLength; ++right)
             {
                 const unsigned char key =
                     static_cast<unsigned char>(source[right]);

@@ -541,7 +541,8 @@ namespace ASL::IO
             bool trailingSeparator = false;
             SizeType index = root.Length();
 
-            while (index < path.Length())
+            const SizeType pathLength = path.Length();
+            while (index < pathLength)
             {
                 while (index < path.Length() && IsSeparator(path[index]))
                 {

@@ -30,8 +30,10 @@ namespace ASL::Text
         static bool Decode(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (text[i] != '\\' || i + 1 >= text.Length() || text[i + 1] != 'u')
                 {

@@ -31,12 +31,14 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<DockerInstruction>& instructions)
         {
             instructions.Clear();
+            instructions.Reserve(text.Length());
             DockerInstruction pending;
             bool hasPending = false;
             bool continued = false;
             SizeType lineNumber = 0;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')
@@ -110,7 +112,8 @@ namespace ASL::Formats
         static String Upper(StringView view)
         {
             String result;
-            for (SizeType index = 0; index < view.Length(); ++index)
+            const SizeType viewLength = view.Length();
+            for (SizeType index = 0; index < viewLength; ++index)
             {
                 char ch = view.Data()[index];
                 if (ch >= 'a' && ch <= 'z') { ch = static_cast<char>(ch - 'a' + 'A'); }

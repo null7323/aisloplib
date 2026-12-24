@@ -401,7 +401,8 @@ namespace ASL::Cryptography
                                                         Argon2Parameters& parameters)
         {
             SizeType position = 0;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 if (position + 2 > text.Length() || text[position + 1] != '=')
                 {

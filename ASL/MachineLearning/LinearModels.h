@@ -241,7 +241,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("LinearRegressionModel is not fitted");
             }
             Float64 result = bias_;
-            for (SizeType c = 0; c < weights_.Count(); ++c) { result += weights_[c] * row[c]; }
+            const SizeType weights_Count = weights_.Count();
+            for (SizeType c = 0; c < weights_Count; ++c) { result += weights_[c] * row[c]; }
             return result;
         }
 
@@ -251,7 +252,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Predict(const MlDataView& data) const
         {
             MlDataView::Row result;
-            for (SizeType r = 0; r < data.Count(); ++r) { result.Add(Predict(data.Features(r))); }
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r) { result.Add(Predict(data.Features(r))); }
             return result;
         }
     };
@@ -371,7 +373,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("LogisticRegressionModel is not fitted");
             }
             Float64 score = bias_;
-            for (SizeType c = 0; c < weights_.Count(); ++c) { score += weights_[c] * row[c]; }
+            const SizeType weights_Count = weights_.Count();
+            for (SizeType c = 0; c < weights_Count; ++c) { score += weights_[c] * row[c]; }
             return MlLinearDetail::Sigmoid(score);
         }
 

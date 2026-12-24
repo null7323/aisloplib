@@ -211,7 +211,8 @@ namespace ASL::Formats
 
         [[nodiscard]] static SizeType FindAssign(StringView line)
         {
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 if (line[i] == '=') { return i; }
                 if (line[i] == ':' || line[i] == '?' || line[i] == '+')

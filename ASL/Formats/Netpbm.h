@@ -304,7 +304,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 9) { return false; }
             Int64 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 result = result * 10 + (text[i] - '0');

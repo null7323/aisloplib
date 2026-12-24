@@ -350,7 +350,8 @@ namespace ASL::Algorithms
         {
             if (left.empty() || left.size() != right.size()) { return 0.0; }
             SizeType equal = 0;
-            for (SizeType i = 0; i < left.size(); ++i)
+            const SizeType leftSize = left.size();
+            for (SizeType i = 0; i < leftSize; ++i)
             {
                 if (left[i] == right[i]) { ++equal; }
             }

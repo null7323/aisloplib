@@ -207,7 +207,8 @@ namespace ASL::Formats
         static String Escape(const String& value)
         {
             String result;
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 switch (value[index])
                 {

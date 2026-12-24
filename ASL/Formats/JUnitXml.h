@@ -68,7 +68,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 CountOf(JUnitResult result) const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Cases.Count(); ++index)
+            const SizeType CasesCount = Cases.Count();
+            for (SizeType index = 0; index < CasesCount; ++index)
             {
                 if (Cases[index].Result == result) { ++total; }
             }
@@ -89,7 +90,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 TestCount() const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Suites.Count(); ++index)
+            const SizeType SuitesCount = Suites.Count();
+            for (SizeType index = 0; index < SuitesCount; ++index)
             {
                 total += Suites[index].TestCount();
             }
@@ -102,7 +104,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 CountOf(JUnitResult result) const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Suites.Count(); ++index)
+            const SizeType SuitesCount = Suites.Count();
+            for (SizeType index = 0; index < SuitesCount; ++index)
             {
                 total += Suites[index].CountOf(result);
             }

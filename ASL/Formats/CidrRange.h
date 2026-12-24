@@ -99,7 +99,8 @@ namespace ASL::Formats
             SizeType octets = 0;
             SizeType value = 0;
             bool digit = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch >= '0' && ch <= '9')

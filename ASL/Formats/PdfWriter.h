@@ -164,7 +164,8 @@ namespace ASL::Formats
             pdf.Append("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
             offsets.push_back(static_cast<Int32>(pdf.Length()));
             pdf.Append("2 0 obj\n<< /Type /Pages /Kids [");
-            for (SizeType index = 0; index < pages_.size(); ++index)
+            const SizeType pages_Size = pages_.size();
+            for (SizeType index = 0; index < pages_Size; ++index)
             {
                 if (index > 0) { pdf.Append(" "); }
                 AppendInt(pdf, static_cast<Int32>(4 + index * 2));
@@ -220,7 +221,8 @@ namespace ASL::Formats
         [[nodiscard]] static String EscapeText(StringView text)
         {
             String result;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c == '(' || c == ')' || c == '\\')

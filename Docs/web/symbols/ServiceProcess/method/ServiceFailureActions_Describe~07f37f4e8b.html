@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceFailureActions::Describe（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-ServiceProcess.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-ServiceProcess.html">ServiceProcess</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ServiceFailureActions::Describe</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/ServiceProcess/ServiceMonitor.h</code> · 第 848 行 · 命名空间 <code>ASL::ServiceProcess</code></p>
+<h2>签名</h2>
+<pre><code>static String Describe(SERVICE_FAILURE_ACTIONS* actions)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把 QueryServiceConfig2 返回的失败动作结构描述成单行文本。</p><h3>补充说明</h3><p>只读取传入结构，不访问 SCM、不修改内容。若字段在旧 SDK 中不存在， 对应片段会被跳过并在注释处说明，函数仍返回其余可用信息。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Describe(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>actions</code></td><td><code>SERVICE_FAILURE_ACTIONS*</code></td><td>已填充的失败动作结构，可以为空指针。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：包含复位周期与各动作的文本；输入为空时返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/ServiceProcess/ServiceMonitor.h&quot;
+
+ASL::ServiceProcess::ServiceFailureActions::Describe(nullptr);</code></pre>
+<h2>预期结果</h2>
+<p>包含复位周期与各动作的文本；输入为空时返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../ServiceProcess/method/ServiceFailureActions_Query~5c165f3e4d.html">ServiceFailureActions::Query</a> <span class="badge">方法</span></li><li><a href="../../ServiceProcess/method/ServiceFailureActions_Describe~07f37f4e8b.html">ServiceFailureActions::Describe</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

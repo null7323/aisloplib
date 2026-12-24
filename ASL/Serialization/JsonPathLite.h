@@ -190,7 +190,8 @@ namespace ASL::Serialization
             if (root == nullptr || path.Length() == 0 || path[0] != '$') { return false; }
             std::shared_ptr<Node> current = root;
             SizeType cursor = 1;
-            while (cursor < path.Length())
+            const SizeType pathLength = path.Length();
+            while (cursor < pathLength)
             {
                 if (path[cursor] == '.')
                 {

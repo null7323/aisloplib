@@ -20,7 +20,8 @@ namespace ASL::Text
         [[nodiscard]] static bool Match(StringView pattern, StringView text, char escape = '\\') noexcept
         {
             SizeType p = 0, t = 0, star = pattern.Length(), matched = 0;
-            while (t < text.Length())
+            const SizeType textLength = text.Length();
+            while (t < textLength)
             {
                 if (p < pattern.Length())
                 {
@@ -34,7 +35,8 @@ namespace ASL::Text
                 if (star < pattern.Length()) { p = star + 1; t = ++matched; }
                 else { return false; }
             }
-            while (p < pattern.Length())
+            const SizeType patternLength = pattern.Length();
+            while (p < patternLength)
             {
                 if (pattern[p] == '%') { ++p; continue; }
                 if (pattern[p] == escape && p + 1 < pattern.Length() && escape != '%' && escape != '_')

@@ -21,7 +21,8 @@ namespace ASL::Formats
             SizeType records = 0;
             bool inQuotes = false;
             bool hasContent = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (inQuotes)

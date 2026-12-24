@@ -30,6 +30,7 @@ namespace ASL::Collections
                                  Collections::List<IntRangeRun>& runs)
         {
             runs.Clear();
+            runs.Reserve(count);
             if (sorted == nullptr || count == 0) { return 0; }
             IntRangeRun current;
             current.Start = sorted[0];

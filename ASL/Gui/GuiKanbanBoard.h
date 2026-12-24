@@ -99,7 +99,8 @@ namespace ASL::Gui
         [[nodiscard]] Int32 CardCount() const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Columns.Count(); ++index)
+            const SizeType ColumnsCount = Columns.Count();
+            for (SizeType index = 0; index < ColumnsCount; ++index)
             {
                 total += static_cast<Int32>(Columns[index].Cards.Count());
             }
@@ -163,7 +164,8 @@ namespace ASL::Gui
         /// <returns>找到返回 true。</returns>
         [[nodiscard]] bool FindCard(StringView id, Int32& column, Int32& row) const
         {
-            for (SizeType columnIndex = 0; columnIndex < Columns.Count(); ++columnIndex)
+            const SizeType ColumnsCount = Columns.Count();
+            for (SizeType columnIndex = 0; columnIndex < ColumnsCount; ++columnIndex)
             {
                 const auto& cards = Columns[columnIndex].Cards;
                 for (SizeType cardIndex = 0; cardIndex < cards.Count(); ++cardIndex)

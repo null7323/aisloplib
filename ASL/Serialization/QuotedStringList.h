@@ -23,6 +23,7 @@ namespace ASL::Serialization
                              char delimiter = ',')
         {
             output.Clear();
+            output.Reserve(count);
             if (items == nullptr) { return 0; }
             for (SizeType i = 0; i < count; ++i)
             {
@@ -47,6 +48,7 @@ namespace ASL::Serialization
                                          char delimiter = ',')
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (text.IsEmpty()) { return true; }
             SizeType pos = 0;
             while (pos <= text.Length())
@@ -55,7 +57,8 @@ namespace ASL::Serialization
                 ++pos;
                 String item;
                 bool closed = false;
-                while (pos < text.Length())
+                const SizeType textLength = text.Length();
+                while (pos < textLength)
                 {
                     const char ch = text[pos++];
                     if (ch == '\\')

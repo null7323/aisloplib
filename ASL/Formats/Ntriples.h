@@ -116,7 +116,8 @@ namespace ASL::Formats
         static String Escape(StringView value)
         {
             String result;
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 const char c = value.Data()[index];
                 switch (c)
@@ -138,7 +139,8 @@ namespace ASL::Formats
         /// <param name="position">当前位置。</param>
         static void SkipSpace(StringView line, SizeType& position)
         {
-            while (position < line.Length())
+            const SizeType lineLength = line.Length();
+            while (position < lineLength)
             {
                 const char c = line.Data()[position];
                 if (c == ' ' || c == '\t')
@@ -254,7 +256,8 @@ namespace ASL::Formats
             {
                 position += 2;
                 const SizeType start = position;
-                while (position < line.Length())
+                const SizeType lineLength = line.Length();
+                while (position < lineLength)
                 {
                     const char current = line.Data()[position];
                     const bool valid = (current >= 'A' && current <= 'Z') ||
@@ -335,7 +338,8 @@ namespace ASL::Formats
                 {
                     ++position;
                     const SizeType start = position;
-                    while (position < line.Length())
+                    const SizeType lineLength = line.Length();
+                    while (position < lineLength)
                     {
                         const char current = line.Data()[position];
                         const bool valid = (current >= 'A' && current <= 'Z') ||

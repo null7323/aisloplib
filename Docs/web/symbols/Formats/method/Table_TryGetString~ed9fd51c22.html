@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table::TryGetString（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Formats.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Formats.html">Formats</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Table::TryGetString</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Formats/Toml.h</code> · 第 496 行 · 命名空间 <code>ASL::Formats::Toml</code></p>
+<h2>签名</h2>
+<pre><code>bool TryGetString(StringView key, String&amp; result) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按键取字符串。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Table</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>StringView</code></td><td>键。</td></tr><tr><td><code>result</code></td><td><code>String&amp;</code></td><td>输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：是否成功。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Formats/Toml.h&quot;
+
+ASL::String result{};
+using ExampleType = ASL::Formats::Toml::Table;
+ExampleType instance{};
+instance.TryGetString(ASL::StringView(&quot;value&quot;), result);</code></pre>
+<h2>预期结果</h2>
+<p>是否成功。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Formats/method/Table_Count~635ad8289e.html">Table::Count</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_IsEmpty~1a5f355115.html">Table::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_KeyAt~6ba9fd98df.html">Table::KeyAt</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_ValueAt~f277ddfed3.html">Table::ValueAt</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGet~289c53fa63.html">Table::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_Contains~32261d5b73.html">Table::Contains</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGetPath~bf88a14a19.html">Table::TryGetPath</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGetTable~20c357beec.html">Table::TryGetTable</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGetArray~ed1f31027f.html">Table::TryGetArray</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGetString~ed9fd51c22.html">Table::TryGetString</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGetInteger~d5ba92e40a.html">Table::TryGetInteger</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGetFloat~3f1e0590ff.html">Table::TryGetFloat</a> <span class="badge">方法</span></li><li><a href="../../Formats/method/Table_TryGetBoolean~043f02d6cf.html">Table::TryGetBoolean</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

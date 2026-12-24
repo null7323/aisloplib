@@ -65,7 +65,8 @@ namespace ASL::Dynamic
             if (error != nullptr) { error->Clear(); }
             CompiledPath compiled;
             SizeType pos = 0;
-            while (pos < path.Length())
+            const SizeType pathLength = path.Length();
+            while (pos < pathLength)
             {
                 if (path[pos] == '.')
                 {
@@ -466,7 +467,8 @@ namespace ASL::Dynamic
         [[nodiscard]] static UInt32 HashString(StringView text) noexcept
         {
             UInt32 seed = 2166136261u;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 seed ^= static_cast<UInt32>(static_cast<unsigned char>(text[i]));
                 seed *= 16777619u;
@@ -517,7 +519,8 @@ namespace ASL::Dynamic
         [[nodiscard]] static UInt32 Hash(StringView key) noexcept
         {
             UInt32 state = 2166136261u;
-            for (SizeType i = 0; i < key.Length(); ++i)
+            const SizeType keyLength = key.Length();
+            for (SizeType i = 0; i < keyLength; ++i)
             {
                 state ^= static_cast<UInt32>(static_cast<unsigned char>(key[i]));
                 state *= 16777619u;

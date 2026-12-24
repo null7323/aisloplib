@@ -209,7 +209,8 @@ namespace ASL::CodeDom
         /// <param name="value">原注释。</param>
         static void AppendComment(String& target, const String& value)
         {
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 const char c = value[index];
                 if (c == '\n' || c == '\r')

@@ -59,6 +59,7 @@ namespace ASL::CodeDom
         [[nodiscard]] static bool IncludePath(StringView line, String& path, bool& angled)
         {
             path.Clear();
+            path.Reserve(line.Length());
             angled = false;
             Info info;
             if (!Parse(line, info) || info.Directive != StringView("include")) { return false; }

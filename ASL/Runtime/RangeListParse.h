@@ -78,6 +78,7 @@ namespace ASL::Runtime
         static SizeType Format(const Range* ranges, SizeType count, String& output)
         {
             output.Clear();
+            output.Reserve(count);
             if (ranges == nullptr) { return 0; }
             for (SizeType i = 0; i < count; ++i)
             {
@@ -141,7 +142,8 @@ namespace ASL::Runtime
         {
             value = 0;
             if (text.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 const UInt64 next = static_cast<UInt64>(value) * 10u +

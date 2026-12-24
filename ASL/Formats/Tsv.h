@@ -46,7 +46,8 @@ namespace ASL::Formats
             bool inQuotes = false;
             bool fieldStarted = false;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const char ch = text[i];
                 if (inQuotes)
@@ -147,7 +148,8 @@ namespace ASL::Formats
 
         [[nodiscard]] static bool NeedsQuote(StringView field)
         {
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 const char ch = field[i];
                 if (ch == '\t' || ch == '\n' || ch == '\r' || ch == '"') { return true; }

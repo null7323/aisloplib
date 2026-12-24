@@ -344,6 +344,7 @@ namespace ASL::Compression
                                          SizeType maxOutputBytes, String& error)
         {
             out.Clear();
+            out.Reserve(size);
 
             if (size == 0)
             {
@@ -433,6 +434,7 @@ namespace ASL::Compression
                                          SizeType maxOutputBytes, String& error)
         {
             out.Clear();
+            out.Reserve(size);
 
             if (size == 0)
             {

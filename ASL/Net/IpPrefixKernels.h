@@ -29,7 +29,8 @@ namespace ASL::Net
         {
             network = 0; prefix = 0;
             SizeType slash = text.Length();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '/') { if (slash != text.Length()) { return false; } slash = i; break; }
             }

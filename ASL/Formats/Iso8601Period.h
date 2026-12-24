@@ -86,7 +86,8 @@ namespace ASL::Formats
         static Int64 ToInt(StringView text) noexcept
         {
             Int64 value = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch < '0' || ch > '9') { break; }
@@ -102,7 +103,8 @@ namespace ASL::Formats
             double value = 0.0;
             bool fraction = false;
             double scale = 1.0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch == '.' || ch == ',')

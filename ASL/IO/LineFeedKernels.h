@@ -19,7 +19,9 @@ namespace ASL::IO
         static SizeType ToLf(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {
@@ -37,7 +39,9 @@ namespace ASL::IO
         static SizeType ToCrLf(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {
@@ -58,7 +62,8 @@ namespace ASL::IO
         static void CountStyles(StringView text, SizeType& crlf, SizeType& lf, SizeType& cr)
         {
             crlf = 0; lf = 0; cr = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {

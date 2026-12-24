@@ -59,7 +59,8 @@ namespace ASL::Formats
         {
             SizeType count = 0;
             SizeType index = 0;
-            while (index < line.Length())
+            const SizeType lineLength = line.Length();
+            while (index < lineLength)
             {
                 if (line[index] < '0' || line[index] > '9')
                 {

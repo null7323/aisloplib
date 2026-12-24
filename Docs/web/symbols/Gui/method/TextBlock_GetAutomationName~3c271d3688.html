@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextBlock::GetAutomationName（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TextBlock::GetAutomationName</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/Gui.h</code> · 第 1745 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>String GetAutomationName() const override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>可访问性名称：优先显式名称，其次文本内容。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TextBlock</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：返回 <code>String</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/Gui.h&quot;
+
+using ExampleType = ASL::Gui::TextBlock;
+ExampleType instance{};
+instance.GetAutomationName();</code></pre>
+<h2>预期结果</h2>
+<p>返回由输入计算得到的 String 文本；具体格式由语义说明决定。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/TextBlock_GetTypeName~037823619f.html">TextBlock::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBlock_GetAutomationName~3c271d3688.html">TextBlock::GetAutomationName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/TextBlock_Text~a82ce272c5.html">TextBlock::Text</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBlock_Foreground~eb961b4402.html">TextBlock::Foreground</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/TextBlock_FontScale~fbda395d81.html">TextBlock::FontScale</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/TextBlock_SetText~6d18c977eb.html">TextBlock::SetText</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBlock_MeasureOverride~3b57005c22.html">TextBlock::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBlock_AsTextBlock~f6616a2ae4.html">TextBlock::AsTextBlock</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/TextBlock_OnRender~65f7b1a500.html">TextBlock::OnRender</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

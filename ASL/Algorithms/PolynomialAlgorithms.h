@@ -308,7 +308,8 @@ namespace ASL::Algorithms
         [[nodiscard]] Rational Evaluate(Int64 x) const
         {
             Rational result(0, 1);
-            for (SizeType i = 0; i < points_.size(); ++i)
+            const SizeType points_Size = points_.size();
+            for (SizeType i = 0; i < points_Size; ++i)
             {
                 Rational term(points_[i].second, 1);
                 for (SizeType j = 0; j < points_.size(); ++j)
@@ -981,7 +982,8 @@ namespace ASL::Algorithms
             const std::vector<Int64>& values, SizeType size)
         {
             std::vector<Int64> result(size, 0);
-            for (SizeType index = 0; index < values.size(); ++index)
+            const SizeType valuesSize = values.size();
+            for (SizeType index = 0; index < valuesSize; ++index)
             {
                 result[index] = values[index];
             }

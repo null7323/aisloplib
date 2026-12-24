@@ -40,7 +40,8 @@ namespace ASL::Text
             if (text.Length() == 0) { return; }
             starts.PushBack(0);
             SizeType position = 0;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 const char c = text[position];
                 if (c == '\r')

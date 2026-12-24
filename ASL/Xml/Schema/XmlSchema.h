@@ -909,7 +909,8 @@ namespace ASL::Xml::Schema
         /// <returns>匹配的全局元素指针；未找到时返回 nullptr，指针指向列表内部元素，列表修改后失效。</returns>
         [[nodiscard]] const XmlSchemaElement* FindElement(const String& elementName) const
         {
-            for (SizeType i = 0; i < globalElements.Count(); ++i)
+            const SizeType globalElementsCount = globalElements.Count();
+            for (SizeType i = 0; i < globalElementsCount; ++i)
             {
                 if (globalElements[i].ElementName().CompareTo(elementName) == 0)
                 {
@@ -924,7 +925,8 @@ namespace ASL::Xml::Schema
         /// <returns>匹配的全局属性指针；未找到时返回 nullptr。</returns>
         [[nodiscard]] const XmlSchemaAttribute* FindAttribute(const String& attributeName) const
         {
-            for (SizeType i = 0; i < globalAttributes.Count(); ++i)
+            const SizeType globalAttributesCount = globalAttributes.Count();
+            for (SizeType i = 0; i < globalAttributesCount; ++i)
             {
                 if (globalAttributes[i].AttributeName().CompareTo(attributeName) == 0)
                 {
@@ -939,7 +941,8 @@ namespace ASL::Xml::Schema
         /// <returns>匹配的复杂类型指针；未找到时返回 nullptr。</returns>
         [[nodiscard]] const XmlSchemaComplexType* FindComplexType(const String& typeName) const
         {
-            for (SizeType i = 0; i < complexTypes.Count(); ++i)
+            const SizeType complexTypesCount = complexTypes.Count();
+            for (SizeType i = 0; i < complexTypesCount; ++i)
             {
                 if (complexTypes[i].TypeName().CompareTo(typeName) == 0)
                 {

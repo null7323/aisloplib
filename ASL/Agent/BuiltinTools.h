@@ -833,7 +833,8 @@ namespace ASL::Agent
             }
 
             UInt64 value = 0;
-            for (SizeType position = 0; position < token.Length(); ++position)
+            const SizeType tokenLength = token.Length();
+            for (SizeType position = 0; position < tokenLength; ++position)
             {
                 const char digit = token[position];
                 if (digit < '0' || digit > '9')
@@ -997,7 +998,8 @@ namespace ASL::Agent
         {
             std::string lowered;
             lowered.reserve(symbol.Length());
-            for (SizeType i = 0; i < symbol.Length(); ++i)
+            const SizeType symbolLength = symbol.Length();
+            for (SizeType i = 0; i < symbolLength; ++i)
             {
                 const char character = symbol[i];
                 lowered.push_back((character >= 'A' && character <= 'Z')

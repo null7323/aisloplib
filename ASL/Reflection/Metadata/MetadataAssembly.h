@@ -150,7 +150,8 @@ namespace ASL::Reflection::Metadata
         /// </remarks>
         [[nodiscard]] bool TryFindType(StringView fullName, SizeType& index) const
         {
-            for (SizeType position = 0; position < types.Count(); ++position)
+            const SizeType typesCount = types.Count();
+            for (SizeType position = 0; position < typesCount; ++position)
             {
                 if (types[position].FullName.Equals(fullName))
                 {

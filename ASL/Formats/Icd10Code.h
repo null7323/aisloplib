@@ -77,7 +77,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Normalize(StringView code)
         {
             String result;
-            for (SizeType index = 0; index < code.Length(); ++index)
+            const SizeType codeLength = code.Length();
+            for (SizeType index = 0; index < codeLength; ++index)
             {
                 const char ch = code.Data()[index];
                 if (ch == '.') { continue; }

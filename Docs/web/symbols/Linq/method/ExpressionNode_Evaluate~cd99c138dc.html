@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExpressionNode::Evaluate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Linq.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Linq.html">Linq</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ExpressionNode::Evaluate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Linq/Expressions/Expression.h</code> · 第 658 行 · 命名空间 <code>ASL::Linq::Expressions</code></p>
+<h2>签名</h2>
+<pre><code>EvalValue Evaluate(const EvaluationContext&amp; context) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按 <code>Type</code> 分派求值，效果等同于访问者模式对各类节点执行的 Visit。</p><h3>补充说明</h3><p>用 switch 内联分派而非虚调用；新增节点类型时须同步扩展此处和 <code>Describe</code>。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ExpressionNode</code> 实例。 返回类型：<code>EvalValue</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>context</code></td><td><code>const EvaluationContext&amp;</code></td><td>参数绑定表，供 <code>Parameter</code> 节点按名取值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>EvalValue</code></li>
+<li><strong>返回说明</strong>：返回本节点的求值结果；未识别的类型返回 <code>Null</code> 型值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Linq/Expressions/Expression.h&quot;
+
+using ExampleType = ASL::Linq::Expressions::ExpressionNode;
+ExampleType instance{};
+instance.Evaluate({});</code></pre>
+<h2>预期结果</h2>
+<p>返回本节点的求值结果；未识别的类型返回 <code>Null</code> 型值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Linq/field/ExpressionNode_Type~c70a094548.html">ExpressionNode::Type</a> <span class="badge">字段</span></li><li><a href="../../Linq/field/ExpressionNode_Children~0687242944.html">ExpressionNode::Children</a> <span class="badge">字段</span></li><li><a href="../../Linq/field/ExpressionNode_ConstantValue~2cb1b7cb1a.html">ExpressionNode::ConstantValue</a> <span class="badge">字段</span></li><li><a href="../../Linq/field/ExpressionNode_Name~3e039a7399.html">ExpressionNode::Name</a> <span class="badge">字段</span></li><li><a href="../../Linq/method/ExpressionNode_Evaluate~cd99c138dc.html">ExpressionNode::Evaluate</a> <span class="badge">方法</span></li><li><a href="../../Linq/method/ExpressionNode_Describe~65b75505b9.html">ExpressionNode::Describe</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

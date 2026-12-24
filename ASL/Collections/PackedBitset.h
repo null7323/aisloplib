@@ -247,7 +247,8 @@ namespace ASL::Collections
         [[nodiscard]] bool IsSubsetOf(const PackedBitset& other) const noexcept
         {
             if (bitCount != other.bitCount) { return false; }
-            for (SizeType i = 0; i < words.size(); ++i)
+            const SizeType wordsSize = words.size();
+            for (SizeType i = 0; i < wordsSize; ++i)
             {
                 if ((words[i] & ~other.words[i]) != 0u) { return false; }
             }

@@ -116,7 +116,8 @@ namespace ASL::Bioinformatics
                 return matrix;
             }
             std::vector<SizeType> depth(Nodes.size(), 0);
-            for (SizeType node = 0; node < Nodes.size(); ++node)
+            const SizeType NodesSize = Nodes.size();
+            for (SizeType node = 0; node < NodesSize; ++node)
             {
                 SizeType current = node;
                 SizeType steps = 0;

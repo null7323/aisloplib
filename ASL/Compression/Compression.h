@@ -527,7 +527,8 @@ namespace ASL::Compression
             SizeType offset = 0;
             Int64 previous = 0;
             bool first = true;
-            while (offset < input.Length())
+            const SizeType inputLength = input.Length();
+            while (offset < inputLength)
             {
                 UInt64 zigzag = 0;
                 const SizeType startOffset = offset;
@@ -1239,7 +1240,8 @@ namespace ASL::Compression
         {
             String decoded;
             SizeType pos = 0;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 const unsigned char control = static_cast<unsigned char>(input[pos++]);
                 if (control < 128)
@@ -1490,7 +1492,8 @@ namespace ASL::Compression
             const SizeType previous = output.Length();
             output.Reserve(previous + bound);
             SizeType i = 0;
-            while (i < input.Length())
+            const SizeType inputLength = input.Length();
+            while (i < inputLength)
             {
                 const signed char code = static_cast<signed char>(input[i++]);
                 if (code >= 0)
@@ -1540,7 +1543,8 @@ namespace ASL::Compression
         {
             SizeType total = 0;
             SizeType i = 0;
-            while (i < input.Length())
+            const SizeType inputLength = input.Length();
+            while (i < inputLength)
             {
                 const signed char code = static_cast<signed char>(input[i++]);
                 if (code >= 0)

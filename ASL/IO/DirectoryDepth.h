@@ -18,7 +18,8 @@ namespace ASL::IO
         [[nodiscard]] static SizeType Of(StringView path) noexcept
         {
             SizeType depth = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (path[i] != '/' && path[i] != '\\') { continue; }
                 if (i == 0) { continue; }

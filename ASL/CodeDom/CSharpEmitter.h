@@ -333,7 +333,8 @@ namespace ASL::CodeDom
         /// <param name="value">原文。</param>
         static void AppendXmlEscaped(String& text, const String& value)
         {
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 const char c = value[index];
                 switch (c)

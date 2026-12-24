@@ -344,7 +344,8 @@ namespace ASL::Memory
         {
             AddressRangeSet result;
             SizeType j = 0;
-            for (SizeType i = 0; i < ranges_.Count(); ++i)
+            const SizeType ranges_Count = ranges_.Count();
+            for (SizeType i = 0; i < ranges_Count; ++i)
             {
                 AddressRange remainder = ranges_[i];
                 while (j < other.ranges_.Count() && other.ranges_[j].End <= remainder.Start)

@@ -18,7 +18,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType CountEscapes(StringView text) noexcept
         {
             SizeType count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\\' && i + 1 < text.Length()) { ++count; ++i; }
             }
@@ -31,7 +32,9 @@ namespace ASL::Text
         static SizeType UnescapeLite(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\\')
                 {
@@ -55,7 +58,9 @@ namespace ASL::Text
         {
             static const char hex[] = "0123456789ABCDEF";
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const UInt8 byte = static_cast<UInt8>(text[i]);
                 if (byte < 0x20u || byte == 0x7Fu)

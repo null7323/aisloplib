@@ -347,7 +347,8 @@ namespace ASL::Globalization
         {
             StringBuilder builder;
             SizeType index = 0;
-            while (index < pattern.Length())
+            const SizeType patternLength = pattern.Length();
+            while (index < patternLength)
             {
                 char character = pattern[index];
                 if (character == '\\' && index + 1 < pattern.Length())
@@ -524,7 +525,8 @@ namespace ASL::Globalization
         [[nodiscard]] static String ToUpper(const String& text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 builder.Append(ToUpperAscii(text[i]));
             }
@@ -537,7 +539,8 @@ namespace ASL::Globalization
         [[nodiscard]] static String ToLower(const String& text)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 builder.Append(ToLowerAscii(text[i]));
             }
@@ -551,7 +554,8 @@ namespace ASL::Globalization
         {
             StringBuilder builder;
             bool startOfWord = true;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char character = text[i];
                 bool separator = character == ' ' || character == '\t' || character == '-' ||

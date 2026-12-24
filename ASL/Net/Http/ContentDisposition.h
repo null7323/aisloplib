@@ -242,7 +242,8 @@ namespace ASL::Net::Http
         {
             ++pos;   // 跳过开引号
             out = String();
-            while (pos < text.Length())
+            const SizeType textLength = text.Length();
+            while (pos < textLength)
             {
                 const char current = text[pos];
                 if (current == '"')
@@ -447,7 +448,8 @@ namespace ASL::Net::Http
         inline void AppendPercentEncoded(String& out, StringView value)
         {
             static const char digits[] = "0123456789ABCDEF";
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const unsigned char byte = static_cast<unsigned char>(value[i]);
                 if (IsAttrChar(byte))
@@ -466,7 +468,8 @@ namespace ASL::Net::Http
         /// <returns>全部为可打印 ASCII 且不含双引号 / 反斜杠时 true。</returns>
         [[nodiscard]] inline bool IsPlainAsciiName(StringView value) noexcept
         {
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const unsigned char byte = static_cast<unsigned char>(value[i]);
                 if (byte >= 0x80u || byte < 0x20u || byte == 0x7Fu)
@@ -488,7 +491,8 @@ namespace ASL::Net::Http
         inline void AppendQuotedValue(String& out, StringView value, bool asciiFallback)
         {
             out.Append('"');
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const unsigned char byte = static_cast<unsigned char>(value[i]);
                 if (byte >= 0x80u)

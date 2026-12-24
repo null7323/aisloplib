@@ -74,7 +74,8 @@ namespace ASL::Formats
         {
             Collections::List<StringView> tokens;
             SizeType index = 0;
-            while (index < line.Length())
+            const SizeType lineLength = line.Length();
+            while (index < lineLength)
             {
                 while (index < line.Length() && IsSpace(line[index])) { ++index; }
                 const SizeType start = index;
@@ -98,7 +99,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             SizeType result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text[index];
                 if (ch < '0' || ch > '9') { return false; }

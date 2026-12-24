@@ -234,7 +234,8 @@ namespace ASL::Reflection::Emit
             builder.Append(' ');
             builder.Append(methodName.CStr());
             builder.Append('(');
-            for (SizeType i = 0; i < parameters.Count(); ++i)
+            const SizeType parametersCount = parameters.Count();
+            for (SizeType i = 0; i < parametersCount; ++i)
             {
                 if (i > 0)
                 {
@@ -579,7 +580,8 @@ namespace ASL::Reflection::Emit
             builder.Append(versionText.CStr());
             builder.Append("\n}\n\n");
 
-            for (SizeType m = 0; m < modules.Count(); ++m)
+            const SizeType modulesCount = modules.Count();
+            for (SizeType m = 0; m < modulesCount; ++m)
             {
                 const ModuleBuilder& module = modules[m];
                 builder.Append(".module ");

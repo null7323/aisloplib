@@ -174,7 +174,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool Unescape(StringView text, String& output)
         {
             String value;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch != '\\')
@@ -197,7 +198,8 @@ namespace ASL::Formats
 
         static void AppendEscaped(String& output, StringView value)
         {
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char ch = value[i];
                 if (ch == '\n') { output.Append(String("\\n")); }

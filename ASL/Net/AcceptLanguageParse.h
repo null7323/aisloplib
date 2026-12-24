@@ -68,7 +68,8 @@ namespace ASL::Net
         static SizeType Parse(StringView header, StringView* languages, double* qualities, SizeType capacity)
         {
             SizeType count = 0, i = 0;
-            while (i < header.Length())
+            const SizeType headerLength = header.Length();
+            while (i < headerLength)
             {
                 SizeType end = i;
                 while (end < header.Length() && header[end] != ',') { ++end; }

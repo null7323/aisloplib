@@ -65,7 +65,8 @@ namespace ASL::Formats
             if (needle.IsEmpty()) { return 0; }
             SizeType count = 0;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType found = text.IndexOf(needle, index);
                 if (found == StringView::NPos) { break; }

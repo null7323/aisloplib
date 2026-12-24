@@ -119,7 +119,8 @@ namespace ASL::Text
             Int32 normalized = shift % 26;
             if (normalized < 0) { normalized += 26; }
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char c = text[i];
                 if (c >= 'a' && c <= 'z')
@@ -220,7 +221,8 @@ namespace ASL::Text
         [[nodiscard]] static String Encode(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char upper = text[i];
                 if (upper >= 'a' && upper <= 'z') { upper = static_cast<char>(upper - 32); }

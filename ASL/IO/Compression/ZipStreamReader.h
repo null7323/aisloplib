@@ -299,7 +299,8 @@ namespace ASL::IO::Compression
         /// <returns>找到返回指针，否则返回 nullptr。</returns>
         [[nodiscard]] const ZipArchiveEntry* FindEntry(const String& fullName) const
         {
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 if (entries_[index].FullName == fullName)
                 {

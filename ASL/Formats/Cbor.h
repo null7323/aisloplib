@@ -329,7 +329,8 @@ namespace ASL::Formats::Cbor
         {
             WriteTypeAndValue(CborMajorType::TextString, static_cast<UInt64>(text.Length()));
             const char* characters = text.CStr();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 buffer.PushBack(static_cast<Byte>(characters[i]));
             }

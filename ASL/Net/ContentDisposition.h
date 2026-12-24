@@ -47,10 +47,12 @@ namespace ASL::Net
                                               String& value, bool& quoted)
         {
             value.Clear();
+            value.Reserve(header.Length());
             quoted = false;
             SizeType index = 0;
             while (index < header.Length() && header[index] != ';') { ++index; }
-            while (index < header.Length())
+            const SizeType headerLength = header.Length();
+            while (index < headerLength)
             {
                 ++index;
                 while (index < header.Length() && (header[index] == ' ' || header[index] == '\t')) { ++index; }
@@ -117,7 +119,8 @@ namespace ASL::Net
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i], b = right[i];
                 if (a >= 'A' && a <= 'Z') { a = static_cast<char>(a - 'A' + 'a'); }

@@ -25,9 +25,11 @@ namespace ASL::CodeDom
                                bool includeQuotes = true)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (includeQuotes) { output.PushBack(quote); }
             static const char* digits = "0123456789abcdef";
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch == static_cast<unsigned char>(quote)) { output.PushBack('\\'); output.PushBack(quote); }
@@ -58,9 +60,11 @@ namespace ASL::CodeDom
         [[nodiscard]] static bool Unescape(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             String result;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const char ch = text[i++];
                 if (ch != '\\')

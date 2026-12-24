@@ -1450,7 +1450,8 @@ namespace ASL::Gui
         void NeutralElement(UiElement& element) const
         {
             std::vector<std::pair<Int32, SizeType>> matches;
-            for (SizeType index = 0; index < rules.size(); ++index)
+            const SizeType rulesSize = rules.size();
+            for (SizeType index = 0; index < rulesSize; ++index)
             {
                 if (rules[index].Selector.Matches(element))
                 {
@@ -1473,7 +1474,8 @@ namespace ASL::Gui
         void ApplyElement(UiElement& element) const
         {
             std::vector<std::pair<Int32, SizeType>> matches;
-            for (SizeType index = 0; index < rules.size(); ++index)
+            const SizeType rulesSize = rules.size();
+            for (SizeType index = 0; index < rulesSize; ++index)
             {
                 if (rules[index].Selector.Matches(element))
                 {

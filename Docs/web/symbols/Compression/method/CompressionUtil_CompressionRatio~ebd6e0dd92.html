@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompressionUtil::CompressionRatio（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CompressionUtil::CompressionRatio</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/Deflate.h</code> · 第 2951 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>static double CompressionRatio(SizeType originalSize, SizeType compressedSize) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>压缩比：压缩后体积除以原始体积。</p><h3>补充说明</h3><p>返回值不带百分号，调用方自行格式化；原始为 0 视为&quot;没有可比信息&quot;，用 0 而不是 1 或无穷大，避免上层算出 NaN 后到处传播。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::CompressionRatio(...)</code> 直接调用，无需实例。 返回类型：<code>double</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>originalSize</code></td><td><code>SizeType</code></td><td>原始字节数。</td></tr><tr><td><code>compressedSize</code></td><td><code>SizeType</code></td><td>压缩后字节数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>double</code></li>
+<li><strong>返回说明</strong>：比值，小于 1 表示变小；原始为 0 时返回 0 以避免除零。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/Deflate.h&quot;
+
+ASL::Compression::CompressionUtil::CompressionRatio(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>比值，小于 1 表示变小；原始为 0 时返回 0 以避免除零。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/method/CompressionUtil_CompressionUtil~7d2795157b.html">CompressionUtil::CompressionUtil</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CompressionUtil_CompressString~ba6933ef57.html">CompressionUtil::CompressString</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CompressionUtil_DecompressString~6046b793dc.html">CompressionUtil::DecompressString</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CompressionUtil_CompressionRatio~ebd6e0dd92.html">CompressionUtil::CompressionRatio</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/CompressionUtil_LooksLikeZlib~c80ec87b3d.html">CompressionUtil::LooksLikeZlib</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

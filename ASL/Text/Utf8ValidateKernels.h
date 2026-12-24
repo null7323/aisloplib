@@ -18,7 +18,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType FirstInvalid(StringView text) noexcept
         {
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const UInt8 lead = static_cast<UInt8>(text[i]);
                 SizeType extra = 0;
@@ -55,7 +56,8 @@ namespace ASL::Text
         {
             if (!Validate(text)) { return 0; }
             SizeType count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const UInt8 lead = static_cast<UInt8>(text[i]);
                 if ((lead & 0xC0u) != 0x80u) { ++count; }

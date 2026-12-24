@@ -41,7 +41,8 @@ namespace ASL::Formats
             result.HasMetaHash = text.Contains(StringView("\"sha256\""));
             Int32 section = 0;
             SizeType cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 if (text[cursor] != '"')
                 {

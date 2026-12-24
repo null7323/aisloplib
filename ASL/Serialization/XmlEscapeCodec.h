@@ -17,7 +17,8 @@ namespace ASL::Serialization
         /// <returns>需要返回 true。</returns>
         [[nodiscard]] static bool NeedsEscape(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '&' || ch == '<' || ch == '>' || ch == '"' || ch == '\'') { return true; }
@@ -30,7 +31,8 @@ namespace ASL::Serialization
         [[nodiscard]] static SizeType EscapedSize(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '&') { total += 5; }
@@ -47,7 +49,9 @@ namespace ASL::Serialization
         static SizeType Escape(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '&') { output.Append(StringView("&amp;")); }
@@ -66,7 +70,9 @@ namespace ASL::Serialization
         [[nodiscard]] static bool Unescape(StringView text, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            output.Reserve(text.Length());
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] != '&') { output.PushBack(text[i]); continue; }
                 SizeType semicolon = i + 1;

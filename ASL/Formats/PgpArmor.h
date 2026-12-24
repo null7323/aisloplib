@@ -36,7 +36,8 @@ namespace ASL::Formats
             block = PgpArmorBlock();
             SizeType index = 0;
             bool started = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')

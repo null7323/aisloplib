@@ -59,7 +59,8 @@ namespace ASL::Formats
         /// <returns>命中返回 true。</returns>
         [[nodiscard]] bool Get(StringView name, String& value) const
         {
-            for (SizeType index = 0; index < Tags.Count(); ++index)
+            const SizeType TagsCount = Tags.Count();
+            for (SizeType index = 0; index < TagsCount; ++index)
             {
                 if (Tags[index].Name == String(name))
                 {
@@ -83,7 +84,8 @@ namespace ASL::Formats
         static String ToLower(StringView view)
         {
             String result;
-            for (SizeType index = 0; index < view.Length(); ++index)
+            const SizeType viewLength = view.Length();
+            for (SizeType index = 0; index < viewLength; ++index)
             {
                 char ch = view.Data()[index];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }

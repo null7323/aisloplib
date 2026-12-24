@@ -133,7 +133,8 @@ namespace ASL::Formats
         {
             Collections::List<String> lines;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 SizeType end = start;
                 while (end < text.Length() && text[end] != '\n' && text[end] != '\r') { ++end; }
@@ -149,7 +150,8 @@ namespace ASL::Formats
         {
             Collections::List<String> tokens;
             SizeType i = 0;
-            while (i < line.Length())
+            const SizeType lineLength = line.Length();
+            while (i < lineLength)
             {
                 while (i < line.Length() && (line[i] == ' ' || line[i] == '\t')) { ++i; }
                 if (i >= line.Length()) { break; }
@@ -162,7 +164,8 @@ namespace ASL::Formats
 
         [[nodiscard]] static SizeType FindSpace(StringView line)
         {
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 if (line[i] == ' ' || line[i] == '\t') { return i; }
             }
@@ -172,7 +175,8 @@ namespace ASL::Formats
         [[nodiscard]] static String StripSpaces(StringView text)
         {
             String output;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] != ' ' && text[i] != '\t') { output.PushBack(text[i]); }
             }
@@ -182,7 +186,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool ValidSequence(StringView text)
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') ||

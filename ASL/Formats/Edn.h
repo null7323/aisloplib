@@ -94,7 +94,8 @@ namespace ASL::Formats
 
         static void Skip(StringView text, SizeType& i)
         {
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const char ch = text[i];
                 if (ch == ';')
@@ -145,7 +146,8 @@ namespace ASL::Formats
                 return Fail(error, "unexpected closing delimiter");
             }
             const SizeType start = i;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const char c = text[i];
                 if (c == ';' || c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == ',' ||
@@ -193,7 +195,8 @@ namespace ASL::Formats
         {
             ++i;
             String output;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const char ch = text[i++];
                 if (ch == '"')

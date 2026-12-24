@@ -18,7 +18,8 @@ namespace ASL::Algorithms
         [[nodiscard]] static SizeType Count(StringView text)
         {
             SizeType total = 0;
-            for (SizeType center = 0; center < text.Length(); ++center)
+            const SizeType textLength = text.Length();
+            for (SizeType center = 0; center < textLength; ++center)
             {
                 total += Expand(text, center + 1, center);
                 total += Expand(text, center + 1, center + 1);

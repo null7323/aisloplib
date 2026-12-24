@@ -57,7 +57,8 @@ namespace ASL::Formats
         /// <returns>全部可打印（含空串）返回 true。</returns>
         [[nodiscard]] static bool IsPrintableAscii(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch < 0x20u || ch > 0x7Eu) { return false; }

@@ -100,6 +100,7 @@ namespace ASL::Text
                             SizeType start = 0, SizeType limit = InvalidIndex)
         {
             matches.Clear();
+            matches.Reserve(pattern.Length());
             const SizeType patternLength = pattern.Length();
             if (patternLength == 0) { return; }
             SizeType shift[AlphabetSize];

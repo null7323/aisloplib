@@ -19,7 +19,8 @@ namespace ASL::Text
         {
             if (text.IsEmpty()) { return 0; }
             SizeType lines = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\n') { ++lines; }
             }
@@ -31,7 +32,8 @@ namespace ASL::Text
         /// <returns>首行视图。</returns>
         [[nodiscard]] static StringView FirstLine(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\n') { return text.SubView(0, i); }
             }

@@ -57,7 +57,8 @@ namespace ASL::Formats
             const SizeType tail = code.Length() - separator - 1;
             if (tail != 0 && tail < 2) { return false; }
             if (tail > 1 && tail % 2 == 1) { return false; }
-            for (SizeType index = 0; index < code.Length(); ++index)
+            const SizeType codeLength = code.Length();
+            for (SizeType index = 0; index < codeLength; ++index)
             {
                 if (index == separator) { continue; }
                 if (!IsInAlphabet(code.Data()[index])) { return false; }

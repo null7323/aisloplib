@@ -43,6 +43,7 @@ namespace ASL::IO
         static SizeType FormatLine(UInt32 lineNumber, StringView content, SizeType width, String& output)
         {
             output.Clear();
+            output.Reserve(content.Length());
             char digits[16] = {};
             SizeType count = 0;
             UInt32 value = lineNumber;
@@ -51,7 +52,8 @@ namespace ASL::IO
             for (SizeType pad = count; pad < width; ++pad) { output.PushBack(' '); }
             while (count > 0) { output.PushBack(digits[--count]); }
             output.Append(StringView(": "));
-            for (SizeType i = 0; i < content.Length(); ++i) { output.PushBack(content[i]); }
+            const SizeType contentLength = content.Length();
+            for (SizeType i = 0; i < contentLength; ++i) { output.PushBack(content[i]); }
             return output.Length();
         }
         /// <summary>为多行文本添加行号前缀。</summary>
@@ -63,6 +65,7 @@ namespace ASL::IO
         static SizeType Apply(StringView text, String& output, SizeType startLine = 1, SizeType width = 0)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (text.IsEmpty()) { return 0; }
             if (width == 0) { width = LineNumberWidth(startLine + CountLines(text) - 1); }
             SizeType lineNumber = startLine;

@@ -1067,7 +1067,8 @@ namespace ASL::Mathematics
         {
             Collections::List<Prediction> predictions;
             predictions.Reserve(targets.Count());
-            for (SizeType i = 0; i < targets.Count(); ++i)
+            const SizeType targetsCount = targets.Count();
+            for (SizeType i = 0; i < targetsCount; ++i)
             {
                 predictions.Add(Predict(targets[i].X, targets[i].Y));
             }

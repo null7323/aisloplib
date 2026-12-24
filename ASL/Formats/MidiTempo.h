@@ -37,6 +37,7 @@ namespace ASL::Formats
         static SizeType Scan(const Byte* data, SizeType count, Collections::List<MidiTempoEvent>& events)
         {
             events.Clear();
+            events.Reserve(count);
             if (data == nullptr || count < 6) { return 0; }
             for (SizeType index = 0; index + 6 <= count; ++index)
             {

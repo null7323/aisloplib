@@ -676,6 +676,7 @@ namespace ASL::Formats::PropertyList
         inline void Utf8ToUtf16Be(const String& text, Collections::List<Byte>& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             const SizeType length = text.Length();
             SizeType index = 0;
             while (index < length)
@@ -813,7 +814,8 @@ namespace ASL::Formats::PropertyList
         /// <param name="text">原始文本。</param>
         inline void AppendXmlEscaped(String& output, const String& text)
         {
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 switch (text[index])
                 {
@@ -832,7 +834,8 @@ namespace ASL::Formats::PropertyList
         {
             String result;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 if (text[index] != '&')
                 {

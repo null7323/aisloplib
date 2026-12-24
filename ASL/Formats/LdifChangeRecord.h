@@ -39,7 +39,8 @@ namespace ASL::Formats
         {
             info = LdifChangeRecordInfo();
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType start = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')

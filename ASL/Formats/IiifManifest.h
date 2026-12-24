@@ -61,7 +61,8 @@ namespace ASL::Formats
             if (pattern.IsEmpty()) { return 0; }
             SizeType count = 0;
             SizeType start = 0;
-            while (start < text.Length())
+            const SizeType textLength = text.Length();
+            while (start < textLength)
             {
                 const SizeType at = text.IndexOf(pattern, start);
                 if (at == StringView::NPos) { break; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion::OnMousePressed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Accordion::OnMousePressed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiWinUIAccordion.h</code> · 第 300 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>bool OnMousePressed(const MouseButtonEventArgs&amp; args) override</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>鼠标点击标题：聚焦并切换展开状态。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Accordion</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>args</code></td><td><code>const MouseButtonEventArgs&amp;</code></td><td>事件参数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：命中标题返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiWinUIAccordion.h&quot;
+
+using ExampleType = ASL::Gui::Accordion;
+ExampleType instance{};
+instance.OnMousePressed({});</code></pre>
+<h2>预期结果</h2>
+<p>命中标题返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/Accordion_GetTypeName~7c88d77abc.html">Accordion::GetTypeName</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/Accordion_Sections~436fbe2329.html">Accordion::Sections</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Accordion_FocusedIndex~e5c8876e24.html">Accordion::FocusedIndex</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Accordion_HeaderHeight~0fc63d915c.html">Accordion::HeaderHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Accordion_Spacing~3138c52fd5.html">Accordion::Spacing</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Accordion_ContentInset~e12dabf37f.html">Accordion::ContentInset</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/Accordion_IsSingleExpand~5953fbf352.html">Accordion::IsSingleExpand</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/Accordion_FromArgb~55af4c9e87.html">Accordion::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_FromArgb~ac699e1a87.html">Accordion::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_FromArgb~8293eccb46.html">Accordion::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_FromArgb~c4c6451258.html">Accordion::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_FromArgb~8b4ac4c295.html">Accordion::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_FromArgb~a84a11fac7.html">Accordion::FromArgb</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_void~2199bc1fbf.html">Accordion::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_AddSection~919102b938.html">Accordion::AddSection</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_SyncSections~20dd27abf9.html">Accordion::SyncSections</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_SyncChildVisibility~5ba5dd4381.html">Accordion::SyncChildVisibility</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_IsExpanded~eb062c5020.html">Accordion::IsExpanded</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_ExpandedIndex~b6da8806eb.html">Accordion::ExpandedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_SetExpanded~98619925ca.html">Accordion::SetExpanded</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_Toggle~503c4803cd.html">Accordion::Toggle</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_SetFocusedIndex~b1a9ad30fe.html">Accordion::SetFocusedIndex</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_HeaderRect~ac57e6880d.html">Accordion::HeaderRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_ContentRect~3b3fc7d047.html">Accordion::ContentRect</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_MeasureOverride~722d32d82e.html">Accordion::MeasureOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_ArrangeOverride~64cad1aa28.html">Accordion::ArrangeOverride</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_OnRender~fd1c9424e5.html">Accordion::OnRender</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_OnMousePressed~0462e22fdb.html">Accordion::OnMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_OnKeyPressed~a66ae1364e.html">Accordion::OnKeyPressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_ApplyThemeForeground~0bd10a79d7.html">Accordion::ApplyThemeForeground</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/Accordion_ApplyThemeSurface~a9f1d2c14a.html">Accordion::ApplyThemeSurface</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

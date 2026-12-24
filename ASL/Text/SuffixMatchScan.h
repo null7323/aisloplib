@@ -39,7 +39,8 @@ namespace ASL::Text
         {
             if (suffix.Length() > text.Length()) { return false; }
             const SizeType offset = text.Length() - suffix.Length();
-            for (SizeType i = 0; i < suffix.Length(); ++i)
+            const SizeType suffixLength = suffix.Length();
+            for (SizeType i = 0; i < suffixLength; ++i)
             {
                 char a = text.Data()[offset + i];
                 char b = suffix.Data()[i];

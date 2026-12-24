@@ -147,7 +147,8 @@ namespace ASL::Gui
             for (SizeType start = 0; start + needle.Length() <= text.Length(); ++start)
             {
                 bool matched = true;
-                for (SizeType i = 0; i < needle.Length(); ++i)
+                const SizeType needleLength = needle.Length();
+                for (SizeType i = 0; i < needleLength; ++i)
                 {
                     char left = text[start + i];
                     char right = needle[i];
@@ -166,7 +167,8 @@ namespace ASL::Gui
         {
             std::vector<Int32> result;
             result.reserve(Rows.size());
-            for (SizeType row = 0; row < Rows.size(); ++row)
+            const SizeType RowsSize = Rows.size();
+            for (SizeType row = 0; row < RowsSize; ++row)
             {
                 bool keep = FilterText.IsEmpty();
                 if (!keep)

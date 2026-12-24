@@ -283,7 +283,8 @@ namespace ASL::Net
         /// <returns>出现至少一次返回 true。</returns>
         static bool Contains(StringView text, char target) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == target)
                 {

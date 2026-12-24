@@ -72,7 +72,8 @@ namespace ASL::CodeDom
             {
                 return false;
             }
-            for (SizeType i = 0; i < prefix.Length(); ++i)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType i = 0; i < prefixLength; ++i)
             {
                 if (text[i] != prefix[i])
                 {
@@ -121,7 +122,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static Int64 CountNewlines(StringView text) noexcept
         {
             Int64 count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\n')
                 {

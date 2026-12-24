@@ -58,9 +58,11 @@ namespace ASL::Cryptography
         [[nodiscard]] static bool Decode(StringView text, Collections::List<UInt8>& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             UInt32 buffer = 0;
             UInt32 bits = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '-') { continue; }
                 const int value = ValueOf(text[i]);

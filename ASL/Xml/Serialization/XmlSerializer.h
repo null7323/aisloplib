@@ -710,6 +710,7 @@ namespace ASL::Xml::Serialization
             Collections::List<const XmlElement*> children;
             Implementation::CollectChildElements(parent, name, children);
             value.Clear();
+            value.Reserve(name.Length());
             for (SizeType i = 0; i < children.Count(); ++i)
             {
                 TElement item{};

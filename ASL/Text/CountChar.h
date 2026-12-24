@@ -19,7 +19,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType Count(StringView text, char target)
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == target) { ++total; }
             }

@@ -36,6 +36,7 @@ namespace ASL::Formats
                                   Collections::List<Mp4Box>& boxes)
         {
             boxes.Clear();
+            boxes.Reserve(count);
             if (data == nullptr) { return 0; }
             SizeType cursor = offset;
             const UInt64 end = length == 0 ? count : (offset + length > count ? count : offset + length);

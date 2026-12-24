@@ -105,7 +105,8 @@ namespace ASL::Cryptography
         {
             if ((text.Length() % 2) != 0) { return false; }
             const UInt8* table = NibbleTable();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (table[static_cast<unsigned char>(text[i])] == 0xFFu) { return false; }
             }
@@ -152,7 +153,8 @@ namespace ASL::Cryptography
             if (bytes.IsEmpty()) { return; }
             output.Reserve(output.Length() + bytes.Length() * 2);
             const char* table = upper ? UpperPairTable() : LowerPairTable();
-            for (SizeType i = 0; i < bytes.Length(); ++i)
+            const SizeType bytesLength = bytes.Length();
+            for (SizeType i = 0; i < bytesLength; ++i)
             {
                 const unsigned char value = static_cast<unsigned char>(bytes[i]);
                 output.PushBack(table[value * 2]);
@@ -183,7 +185,8 @@ namespace ASL::Cryptography
             SizeType pos = 0;
             SizeType digits = 0;
             UInt8 high = 0;
-            while (pos < hex.Length())
+            const SizeType hexLength = hex.Length();
+            while (pos < hexLength)
             {
                 const char ch = hex[pos++];
                 const UInt8 value = table[static_cast<unsigned char>(ch)];
@@ -544,6 +547,7 @@ namespace ASL::Cryptography
         [[nodiscard]] static bool Decode(const char* text, SizeType length, Collections::List<Byte>& output)
         {
             output.Clear();
+            output.Reserve(length);
             UInt64 accumulator = 0;
             int bitsCollected = 0;
 

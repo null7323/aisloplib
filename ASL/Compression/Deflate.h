@@ -2563,6 +2563,7 @@ namespace ASL::Compression
         {
             error = String();
             out.Clear();
+            out.Reserve(size);
 
             out.PushBack(0x78);
             out.PushBack(ZlibFlags(level, false));
@@ -2618,6 +2619,7 @@ namespace ASL::Compression
         {
             error = String();
             out.Clear();
+            out.Reserve(size);
             if (dictionary == nullptr)
             {
                 dictionarySize = 0;

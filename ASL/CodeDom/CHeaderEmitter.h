@@ -261,7 +261,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static bool IsValidIdentifier(StringView name) noexcept
         {
             if (name.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 const char ch = name[i];
                 const bool alpha = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == '_';

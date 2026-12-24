@@ -29,8 +29,10 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<CmakeCommand>& commands)
         {
             commands.Clear();
+            commands.Reserve(text.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const char ch = text.Data()[index];
                 if (ch == '#')

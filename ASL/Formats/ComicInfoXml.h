@@ -93,7 +93,8 @@ namespace ASL::Formats
         static Int32 ToInt(StringView text) noexcept
         {
             Int32 value = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text.Data()[index];
                 if (ch < '0' || ch > '9') { break; }

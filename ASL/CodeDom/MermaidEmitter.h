@@ -253,7 +253,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static bool IsValidIdentifier(StringView name) noexcept
         {
             if (name.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 const char ch = name[i];
                 const bool alpha = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == '_';
@@ -270,7 +271,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static String EscapeLabel(const String& label)
         {
             String output;
-            for (SizeType i = 0; i < label.Length(); ++i)
+            const SizeType labelLength = label.Length();
+            for (SizeType i = 0; i < labelLength; ++i)
             {
                 const char ch = label[i];
                 if (ch == '"') { output.Append(String("#quot;")); }

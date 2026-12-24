@@ -95,7 +95,8 @@ namespace ASL::Formats
             OsmDocument document;
             SizeType pos = 0;
             int current = 0; // 0=root, 1=node, 2=way, 3=relation
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 const SizeType open = input.IndexOf('<', pos);
                 if (open == InvalidIndex) { break; }
@@ -337,7 +338,8 @@ namespace ASL::Formats
         [[nodiscard]] static String Escape(StringView text)
         {
             String result;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '&') { result.Append(String("&amp;")); }
@@ -353,7 +355,8 @@ namespace ASL::Formats
         {
             String result;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (text[i] == '&')
                 {
@@ -388,7 +391,8 @@ namespace ASL::Formats
         {
             const StringView needle(key);
             SizeType pos = 0;
-            while (pos < attributes.Length())
+            const SizeType attributesLength = attributes.Length();
+            while (pos < attributesLength)
             {
                 const SizeType equals = attributes.IndexOf('=', pos);
                 if (equals == InvalidIndex) { return false; }

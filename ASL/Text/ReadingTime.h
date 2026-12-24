@@ -18,7 +18,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType WordCount(StringView text) noexcept
         {
             SizeType count = 0, index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 while (index < text.Length() && IsSpace(text[index])) { ++index; }
                 if (index >= text.Length()) { break; }
@@ -35,7 +36,8 @@ namespace ASL::Text
         {
             if (includeSpaces) { return text.Length(); }
             SizeType count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (!IsSpace(text[i])) { ++count; }
             }

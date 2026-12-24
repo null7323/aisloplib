@@ -473,7 +473,8 @@ namespace ASL::Formats
         [[nodiscard]] String EscapeField(const String& field) const
         {
             bool needsQuote = field.IsEmpty() && false;   // 空字段不需要引号，除非整行只有一个空字段由调用方处理
-            for (SizeType index = 0; index < field.Length(); ++index)
+            const SizeType fieldLength = field.Length();
+            for (SizeType index = 0; index < fieldLength; ++index)
             {
                 const char value = field[index];
                 if (value == options_.Delimiter || value == options_.Quote ||
@@ -507,7 +508,8 @@ namespace ASL::Formats
         /// <param name="out">输出文本，内容被追加。</param>
         void WriteRow(const Collections::List<String>& row, String& out) const
         {
-            for (SizeType index = 0; index < row.Count(); ++index)
+            const SizeType rowCount = row.Count();
+            for (SizeType index = 0; index < rowCount; ++index)
             {
                 if (index != 0)
                 {
@@ -524,7 +526,8 @@ namespace ASL::Formats
         [[nodiscard]] String WriteAll(const Collections::List<Collections::List<String>>& rows) const
         {
             String out;
-            for (SizeType index = 0; index < rows.Count(); ++index)
+            const SizeType rowsCount = rows.Count();
+            for (SizeType index = 0; index < rowsCount; ++index)
             {
                 WriteRow(rows[index], out);
             }

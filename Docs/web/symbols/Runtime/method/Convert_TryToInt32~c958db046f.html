@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert::TryToInt32（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Convert::TryToInt32</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/Convert.h</code> · 第 1288 行 · 命名空间 <code>ASL::Runtime</code></p>
+<h2>签名</h2>
+<pre><code>static bool TryToInt32(const char* text, Int32&amp; result) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>同上，C 字符串版（不构造 String）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::TryToInt32(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const char*</code></td><td>十进制文本。</td></tr><tr><td><code>result</code></td><td><code>Int32&amp;</code></td><td>解析结果（失败时不修改）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/Convert.h&quot;
+
+ASL::Int32 result{};
+ASL::Runtime::Convert::TryToInt32(&quot;value&quot;, result);</code></pre>
+<h2>预期结果</h2>
+<p>成功时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/method/Convert_Convert~0d3ff7b2ab.html">Convert::Convert</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~781a5b90d4.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~b9e1c624e2.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~8714b4b30a.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~0b5a48e807.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~33f6d9c51d.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~6851e72b75.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~c27330d677.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToString~33d366e932.html">Convert::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToInt64~43cb392602.html">Convert::ToInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToInt64~d6639e83e0.html">Convert::ToInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToInt64~43668b71d1.html">Convert::ToInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToInt32~815ff347c2.html">Convert::ToInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToInt32~1b180cf7b2.html">Convert::ToInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToInt32~c98c127b35.html">Convert::ToInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToDouble~7206720aa3.html">Convert::ToDouble</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToDouble~8eaf414c37.html">Convert::ToDouble</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToDouble~aa0ab58c21.html">Convert::ToDouble</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToBoolean~5753db7c0c.html">Convert::ToBoolean</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToBoolean~3e2349b91e.html">Convert::ToBoolean</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToBoolean~cee746f4fe.html">Convert::ToBoolean</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToIntegral~5247deeb09.html">Convert::ToIntegral</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToIntegral~0e009d96d7.html">Convert::ToIntegral</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_ToIntegral~241f252a25.html">Convert::ToIntegral</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt16~b352ab7a88.html">Convert::TryToInt16</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt16~8cbd2b463d.html">Convert::TryToInt16</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt16~79ed27678f.html">Convert::TryToInt16</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt32~38063bedc7.html">Convert::TryToInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt32~c958db046f.html">Convert::TryToInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt32~6400828db4.html">Convert::TryToInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt64~d070d25139.html">Convert::TryToInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt64~6701ae5fd0.html">Convert::TryToInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToInt64~800c068431.html">Convert::TryToInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToUInt32~820db8b9f8.html">Convert::TryToUInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToUInt32~bf523c4d4e.html">Convert::TryToUInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToUInt32~e745e7ca99.html">Convert::TryToUInt32</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToUInt64~080885b15e.html">Convert::TryToUInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToUInt64~26ace4e549.html">Convert::TryToUInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToUInt64~5093163364.html">Convert::TryToUInt64</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Convert_TryToIntegral~17c0f1b1c1.html">Convert::TryToIntegral</a> <span class="badge">方法</span></li><li class="muted">… 另有 29 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

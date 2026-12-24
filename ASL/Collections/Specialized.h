@@ -284,7 +284,8 @@ namespace ASL::Collections::Specialized
         [[nodiscard]] inline String FoldKey(const String& key)
         {
             StringBuilder builder;
-            for (SizeType i = 0; i < key.Length(); ++i)
+            const SizeType keyLength = key.Length();
+            for (SizeType i = 0; i < keyLength; ++i)
             {
                 char character = key[i];
                 builder.Append((character >= 'A' && character <= 'Z')
@@ -323,7 +324,8 @@ namespace ASL::Collections::Specialized
         {
             if (caseSensitive)
             {
-                for (SizeType i = 0; i < entries.Count(); ++i)
+                const SizeType entriesCount = entries.Count();
+                for (SizeType i = 0; i < entriesCount; ++i)
                 {
                     if (entries[i].Key == name)
                     {
@@ -333,7 +335,8 @@ namespace ASL::Collections::Specialized
                 return InvalidIndex;
             }
             String folded = Implementation::FoldKey(name);
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 if (Implementation::FoldKey(entries[i].Key) == folded)
                 {
@@ -610,7 +613,8 @@ namespace ASL::Collections::Specialized
         /// <remarks>O(n) 线性扫描；不能直接当布尔用，判断存在性请用 <c>Contains</c>。</remarks>
         [[nodiscard]] SizeType IndexOf(const String& value) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (items[i] == value)
                 {
@@ -846,7 +850,8 @@ namespace ASL::Collections::Specialized
         /// <remarks>O(n) 顺序扫描，不建哈希；元素很少（个位数）时比哈希表更快且更省内存。</remarks>
         [[nodiscard]] SizeType IndexOf(const String& key) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (items[i].first == key)
                 {
@@ -1108,7 +1113,8 @@ namespace ASL::Collections::Specialized
         /// <remarks>O(n) 线性扫描；按下标访问走 <c>Get(SizeType)</c>，不经过这里。</remarks>
         [[nodiscard]] SizeType IndexOf(const String& key) const
         {
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 if (items[i].first == key)
                 {

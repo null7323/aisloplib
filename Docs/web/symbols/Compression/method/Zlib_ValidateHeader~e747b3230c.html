@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zlib::ValidateHeader（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Compression.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Compression.html">Compression</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Zlib::ValidateHeader</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Compression/Deflate.h</code> · 第 2802 行 · 命名空间 <code>ASL::Compression</code></p>
+<h2>签名</h2>
+<pre><code>static bool ValidateHeader(const UInt8* data, SizeType size, String&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>只校验 2 字节 zlib 头，用于在完整解压前快速判别与诊断。</p><h3>补充说明</h3><p>依次检查：CM 必须是 8（DEFLATE）、CINFO 不得大于 7（窗口不超过 32 KiB）、 (CMF*256 + FLG) 必须被 31 整除（FCHECK）、FDICT 必须为 0（本实现不支持 预置字典，若置位则数据无法在缺少字典时解出，必须明确报错而不是解出垃圾）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ValidateHeader(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const UInt8*</code></td><td>流起点。</td></tr><tr><td><code>size</code></td><td><code>SizeType</code></td><td>字节数。</td></tr><tr><td><code>error</code></td><td><code>String&amp;</code></td><td>不合法时的具体原因；合法时被清空。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：头部可被本实现解压时返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Compression/Deflate.h&quot;
+
+ASL::String error{};
+ASL::Compression::Zlib::ValidateHeader(1, 1, error);</code></pre>
+<h2>预期结果</h2>
+<p>头部可被本实现解压时返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Compression/method/Zlib_Compress~cc82bf10b7.html">Zlib::Compress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_Compress~aae7aa1dbe.html">Zlib::Compress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_CompressWithDictionary~0b4b8409e1.html">Zlib::CompressWithDictionary</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_DecompressWithDictionary~0f2dde0b02.html">Zlib::DecompressWithDictionary</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_Decompress~c9732327fb.html">Zlib::Decompress</a> <span class="badge">方法</span></li><li><a href="../../Compression/method/Zlib_ValidateHeader~e747b3230c.html">Zlib::ValidateHeader</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

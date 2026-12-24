@@ -47,8 +47,10 @@ namespace ASL::Text
         static SizeType Collapse(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             bool pending = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (IsWhite(ch)) { if (!output.IsEmpty()) { pending = true; } continue; }
@@ -63,7 +65,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType Count(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (IsWhite(text[i])) { ++total; }
             }

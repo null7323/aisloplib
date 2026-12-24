@@ -275,7 +275,8 @@ namespace ASL::Scripting
         [[nodiscard]] String Disassemble() const
         {
             String text;
-            for (SizeType index = 0; index < Code.Count(); ++index)
+            const SizeType CodeCount = Code.Count();
+            for (SizeType index = 0; index < CodeCount; ++index)
             {
                 const RegisterInstruction& instruction = Code[index];
                 text.Append(OpcodeName(instruction.Op));

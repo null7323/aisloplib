@@ -756,7 +756,8 @@ namespace ASL::Serialization
         {
             const UInt8* table = EscapeWidthTable();
             SizeType total = quoted ? 2 : 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 total += table[static_cast<unsigned char>(text[i])];
             }
@@ -776,7 +777,8 @@ namespace ASL::Serialization
             if (quoted) { output.PushBack('"'); }
             const UInt8* table = EscapeWidthTable();
             SizeType safeStart = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char code = static_cast<unsigned char>(text[i]);
                 const UInt8 width = table[code];

@@ -43,6 +43,7 @@ namespace ASL::Compression
         static bool Compress(const void* data, SizeType length, Collections::List<Byte>& output)
         {
             output.Clear();
+            output.Reserve(length);
             if (data == nullptr && length != 0) { return false; }
             const Byte* bytes = static_cast<const Byte*>(data);
             if (length == 0) { return true; }
@@ -144,6 +145,7 @@ namespace ASL::Compression
                                Collections::List<Byte>& output)
         {
             output.Clear();
+            output.Reserve(length);
             if (data == nullptr && length != 0) { return false; }
             const Byte* bytes = static_cast<const Byte*>(data);
             SizeType position = 0;

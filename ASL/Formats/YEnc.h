@@ -396,7 +396,8 @@ namespace ASL::Formats
         static bool DecodeBodyLine(StringView line, Collections::List<Byte>& output,
                                    UInt64& decodedCount, String* error)
         {
-            for (SizeType index = 0; index < line.Length(); ++index)
+            const SizeType lineLength = line.Length();
+            for (SizeType index = 0; index < lineLength; ++index)
             {
                 const unsigned char raw = static_cast<unsigned char>(line.Data()[index]);
                 UInt32 value = raw;
@@ -506,7 +507,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             UInt64 result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 if (c < '0' || c > '9') { return false; }
@@ -524,7 +526,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 8) { return false; }
             UInt32 result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text.Data()[index];
                 UInt32 digit = 0;

@@ -184,7 +184,8 @@ namespace ASL::Formats
         {
             if (value.IsEmpty()) { return false; }
             if (value[0] == ' ' || value[0] == '\t' || value[value.Length() - 1] == ' ') { return true; }
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char ch = value[i];
                 if (ch == '\t' || ch == '\n' || ch == '#' || ch == ';' ||
@@ -199,7 +200,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool Unescape(StringView text, String& output)
         {
             String value;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch != '\\') { value.PushBack(ch); continue; }

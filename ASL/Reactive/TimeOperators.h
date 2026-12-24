@@ -129,7 +129,8 @@ namespace ASL::Reactive
         [[nodiscard]] Int32 NextDueIndex(Int64 limitMs) const
         {
             Int32 best = -1;
-            for (SizeType i = 0; i < items.Count(); ++i)
+            const SizeType itemsCount = items.Count();
+            for (SizeType i = 0; i < itemsCount; ++i)
             {
                 const Item& candidate = items[i];
                 if (candidate.dueMs > limitMs)

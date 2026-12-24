@@ -25,7 +25,9 @@ namespace ASL::Net
         [[nodiscard]] static bool Format(StringView value, bool weak, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < value.Length(); ++i)
+            output.Reserve(value.Length());
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 if (value[i] == '"' || value[i] == '\\') { return false; }
             }
@@ -45,6 +47,7 @@ namespace ASL::Net
         {
             weak = false;
             value.Clear();
+            value.Reserve(header.Length());
             StringView text = Trim(header);
             if (text.Length() >= 2 && text[0] == 'W' && text[1] == '/')
             {

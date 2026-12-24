@@ -155,7 +155,8 @@ namespace ASL::Formats
                                             LdapNode& node, String* error)
         {
             const SizeType start = offset;
-            while (offset < input.Length())
+            const SizeType inputLength = input.Length();
+            while (offset < inputLength)
             {
                 const char ch = input[offset];
                 if (ch == '=' || ch == ')' || ch == '(' || ch == '*' || ch == '<' ||

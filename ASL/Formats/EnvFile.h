@@ -100,7 +100,8 @@ namespace ASL::Formats
         {
             String result;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 if (text[index] != '$' || index + 1 >= text.Length())
                 {
@@ -272,7 +273,8 @@ namespace ASL::Formats
             {
                 return true;
             }
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 const char ch = value[index];
                 if (ch == '"' || ch == '\'' || ch == '\\' || ch == '\r' ||
@@ -315,7 +317,8 @@ namespace ASL::Formats
             }
 
             SizeType line = 1;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 const SizeType lineStart = position;
                 while (position < text.Length() && text[position] != '\n' && text[position] != '\r')
@@ -413,7 +416,8 @@ namespace ASL::Formats
         [[nodiscard]] String Serialize() const
         {
             String output;
-            for (SizeType i = 0; i < entries_.Count(); ++i)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType i = 0; i < entries_Count; ++i)
             {
                 output += entries_[i].Name;
                 output += String("=");
@@ -493,7 +497,8 @@ namespace ASL::Formats
             {
                 return false;
             }
-            for (SizeType i = 0; i < key.Length(); ++i)
+            const SizeType keyLength = key.Length();
+            for (SizeType i = 0; i < keyLength; ++i)
             {
                 const char ch = key[i];
                 const bool valid = (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') ||

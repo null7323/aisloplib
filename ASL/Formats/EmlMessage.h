@@ -47,7 +47,8 @@ namespace ASL::Formats
             EmlDocument document;
             SizeType start = 0;
             bool inHeaders = true;
-            while (start < input.Length())
+            const SizeType inputLength = input.Length();
+            while (start < inputLength)
             {
                 SizeType end = start;
                 while (end < input.Length() && input[end] != '\n') { ++end; }

@@ -31,8 +31,10 @@ namespace ASL::Formats
         static SizeType ParseLine(StringView line, Collections::List<GcodeWord>& words)
         {
             words.Clear();
+            words.Reserve(line.Length());
             SizeType index = 0;
-            while (index < line.Length())
+            const SizeType lineLength = line.Length();
+            while (index < lineLength)
             {
                 const char ch = line.Data()[index];
                 if (ch == ';') { break; }

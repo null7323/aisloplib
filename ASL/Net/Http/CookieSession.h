@@ -23,7 +23,8 @@ namespace ASL::Net::Http
         {
             const String expected("Set-Cookie");
             if (name.Length() != expected.Length()) { return false; }
-            for (SizeType i = 0; i < name.Length(); ++i)
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
             {
                 char left = name[i];
                 char right = expected[i];

@@ -45,7 +45,8 @@ namespace ASL::Formats
             bool inOrigin = false;
             bool sawLocus = false;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 SizeType end = index;
                 while (end < text.Length() && text.Data()[end] != '\n' && text.Data()[end] != '\r')
@@ -129,7 +130,8 @@ namespace ASL::Formats
         /// <param name="sequence">输出序列。</param>
         static void AppendSequence(StringView line, String& sequence)
         {
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 char ch = line.Data()[i];
                 if (ch >= 'a' && ch <= 'z') { ch = static_cast<char>(ch - 'a' + 'A'); }

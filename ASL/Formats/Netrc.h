@@ -59,7 +59,8 @@ namespace ASL::Formats
         /// <returns>记录指针；找不到返回 nullptr。</returns>
         [[nodiscard]] const NetrcEntry* Find(StringView machine) const
         {
-            for (SizeType index = 0; index < Entries.Count(); ++index)
+            const SizeType EntriesCount = Entries.Count();
+            for (SizeType index = 0; index < EntriesCount; ++index)
             {
                 if (StringView(Entries[index].Machine) == machine) { return &Entries[index]; }
             }

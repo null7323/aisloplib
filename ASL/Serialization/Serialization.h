@@ -494,7 +494,8 @@ namespace ASL::Serialization
         {
             output.Clear();
             output.Reserve(token.Length());
-            for (SizeType i = 0; i < token.Length(); ++i)
+            const SizeType tokenLength = token.Length();
+            for (SizeType i = 0; i < tokenLength; ++i)
             {
                 const char ch = token[i];
                 if (ch == '~') { output.PushBack('~'); output.PushBack('0'); }
@@ -510,7 +511,8 @@ namespace ASL::Serialization
         /// <returns>成功返回 true；~ 后不是 0 或 1 返回 false。</returns>
         [[nodiscard]] static bool UnescapeToken(StringView token, String& output)
         {
-            for (SizeType i = 0; i < token.Length(); ++i)
+            const SizeType tokenLength = token.Length();
+            for (SizeType i = 0; i < tokenLength; ++i)
             {
                 if (token[i] == '~')
                 {
@@ -568,7 +570,8 @@ namespace ASL::Serialization
         {
             if (pointer.IsEmpty() || !IsValid(pointer)) { return 0; }
             SizeType count = 0;
-            for (SizeType i = 0; i < pointer.Length(); ++i)
+            const SizeType pointerLength = pointer.Length();
+            for (SizeType i = 0; i < pointerLength; ++i)
             {
                 if (pointer[i] == '/') { ++count; }
             }

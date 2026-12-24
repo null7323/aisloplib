@@ -340,7 +340,8 @@ namespace ASL::ComponentModel::DataAnnotations
                 return true;
             }
             // 全是空白也视为未填写
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 char character = value[i];
                 if (character != ' ' && character != '\t' && character != '\r' && character != '\n')

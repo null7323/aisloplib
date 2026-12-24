@@ -33,7 +33,8 @@ namespace ASL::IO
         static void Detect(StringView text, LineEndingCounts& counts, String& dominant)
         {
             counts = LineEndingCounts();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {

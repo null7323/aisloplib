@@ -192,7 +192,8 @@ namespace ASL::Compression
         {
             std::vector<Int64> deltas;
             deltas.reserve(values.size());
-            for (SizeType i = 0; i < values.size(); ++i)
+            const SizeType valuesSize = values.size();
+            for (SizeType i = 0; i < valuesSize; ++i)
             {
                 deltas.push_back((i == 0) ? values[i] : (values[i] - values[i - 1]));
             }
@@ -229,7 +230,8 @@ namespace ASL::Compression
         {
             std::vector<UInt8> output;
             SizeType i = 0;
-            while (i < data.size())
+            const SizeType dataSize = data.size();
+            while (i < dataSize)
             {
                 const UInt8 value = data[i];
                 SizeType run = 1;

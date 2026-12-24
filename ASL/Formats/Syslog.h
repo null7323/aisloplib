@@ -112,7 +112,8 @@ namespace ASL::Formats
                 int depth = 0;
                 bool inQuote = false;
                 bool complete = false;
-                while (pos < text.Length())
+                const SizeType textLength = text.Length();
+                while (pos < textLength)
                 {
                     const char ch = text[pos++];
                     if (ch == '\\' && pos < text.Length())
@@ -201,7 +202,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty() || text.Length() > 5) { return false; }
             Int32 result = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] < '0' || text[i] > '9') { return false; }
                 result = result * 10 + (text[i] - '0');
@@ -212,7 +214,8 @@ namespace ASL::Formats
 
         [[nodiscard]] static bool ValidHeader(const String& field)
         {
-            for (SizeType i = 0; i < field.Length(); ++i)
+            const SizeType fieldLength = field.Length();
+            for (SizeType i = 0; i < fieldLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(field[i]);
                 if (ch <= 32 || ch == 127) { return false; }
@@ -226,7 +229,8 @@ namespace ASL::Formats
             if (data[0] != '[') { return false; }
             int depth = 0;
             bool inQuote = false;
-            for (SizeType i = 0; i < data.Length(); ++i)
+            const SizeType dataLength = data.Length();
+            for (SizeType i = 0; i < dataLength; ++i)
             {
                 const char ch = data[i];
                 if (ch == '\\')

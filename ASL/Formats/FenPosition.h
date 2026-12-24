@@ -69,7 +69,8 @@ namespace ASL::Formats
         static SizeType CountSquares(StringView rank) noexcept
         {
             SizeType squares = 0;
-            for (SizeType index = 0; index < rank.Length(); ++index)
+            const SizeType rankLength = rank.Length();
+            for (SizeType index = 0; index < rankLength; ++index)
             {
                 squares += (rank[index] >= '1' && rank[index] <= '8') ? static_cast<SizeType>(rank[index] - '0') : 1;
             }
@@ -82,7 +83,8 @@ namespace ASL::Formats
         {
             if (text.IsEmpty()) { return false; }
             SizeType result = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] < '0' || text[index] > '9') { return false; }
                 result = result * 10 + static_cast<SizeType>(text[index] - '0');

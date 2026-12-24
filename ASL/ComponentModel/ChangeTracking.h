@@ -491,7 +491,8 @@ namespace ASL::ComponentModel
         {
             StringBuilder builder;
             builder.Append('[');
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 if (i != 0)
                 {
@@ -518,7 +519,8 @@ namespace ASL::ComponentModel
         /// </remarks>
         void ApplyTo(ObservableModel& target) const
         {
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType i = 0; i < entriesCount; ++i)
             {
                 target.RaisePropertyChanged(entries[i].PropertyName,
                                             entries[i].OldValue,
@@ -540,7 +542,8 @@ namespace ASL::ComponentModel
         {
             static const char HexDigits[] = "0123456789abcdef";
             builder.Append('"');
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char character = value[i];
                 switch (character)
@@ -611,6 +614,7 @@ namespace ASL::ComponentModel
         [[nodiscard]] static bool TryParse(const String& path, Collections::List<String>& segments)
         {
             segments.Clear();
+            segments.Reserve(path.Length());
             if (path.IsEmpty())
             {
                 return false;

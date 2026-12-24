@@ -162,11 +162,8 @@ namespace ASL::Media
                 }
                 else if (std::memcmp(chunkId, "data", 4) == 0)
                 {
-                    rawData.Reserve(chunkSize);
-                    for (UInt32 i = 0; i < chunkSize; ++i)
-                    {
-                        rawData.PushBack(data[chunkData + i]);
-                    }
+                    rawData.Reserve(rawData.Count() + chunkSize);
+                    rawData.AddRange(data + chunkData, chunkSize);
                 }
 
                 // 块按偶数字节对齐

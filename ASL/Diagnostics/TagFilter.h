@@ -32,7 +32,8 @@ namespace ASL::Diagnostics
         [[nodiscard]] static bool ContainsAny(StringView tags, StringView list)
         {
             SizeType pos = 0;
-            while (pos < list.Length())
+            const SizeType listLength = list.Length();
+            while (pos < listLength)
             {
                 SizeType end = pos;
                 while (end < list.Length() && list[end] != ',') { ++end; }
@@ -40,7 +41,8 @@ namespace ASL::Diagnostics
                 pos = end < list.Length() ? end + 1 : end;
                 if (target.IsEmpty()) { continue; }
                 SizeType tagPos = 0;
-                while (tagPos < tags.Length())
+                const SizeType tagsLength = tags.Length();
+                while (tagPos < tagsLength)
                 {
                     SizeType tagEnd = tagPos;
                     while (tagEnd < tags.Length() && tags[tagEnd] != ',') { ++tagEnd; }
@@ -68,7 +70,8 @@ namespace ASL::Diagnostics
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i], b = right[i];
                 if (a >= 'A' && a <= 'Z') { a = static_cast<char>(a - 'A' + 'a'); }

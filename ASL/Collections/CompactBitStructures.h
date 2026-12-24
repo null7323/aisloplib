@@ -437,7 +437,8 @@ namespace ASL::Collections
             std::vector<UInt8> data{'X', 'R', 'B', 1};
             WriteVarUInt(data, values.size());
             UInt64 previous = 0;
-            for (SizeType i = 0; i < values.size(); ++i)
+            const SizeType valuesSize = values.size();
+            for (SizeType i = 0; i < valuesSize; ++i)
             {
                 UInt64 current = values[i];
                 WriteVarUInt(data, i == 0 ? current : current - previous);

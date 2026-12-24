@@ -19,7 +19,8 @@ namespace ASL::Data
         [[nodiscard]] static SizeType Detect(StringView text, char delimiter)
         {
             SizeType best = 0, current = 1;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\n' || ch == '\r')

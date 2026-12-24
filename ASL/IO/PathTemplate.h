@@ -326,7 +326,8 @@ namespace ASL::IO
         [[nodiscard]] Collections::List<String> ParameterNames() const
         {
             Collections::List<String> result;
-            for (SizeType i = 0; i < segments_.Count(); ++i)
+            const SizeType segments_Count = segments_.Count();
+            for (SizeType i = 0; i < segments_Count; ++i)
             {
                 if (segments_[i].Kind == SegmentKind::Parameter ||
                     segments_[i].Kind == SegmentKind::CatchAll)
@@ -400,7 +401,8 @@ namespace ASL::IO
         {
             if (!valid_) { return false; }
             std::string output;
-            for (SizeType i = 0; i < segments_.Count(); ++i)
+            const SizeType segments_Count = segments_.Count();
+            for (SizeType i = 0; i < segments_Count; ++i)
             {
                 const Segment& segment = segments_[i];
                 output.push_back('/');

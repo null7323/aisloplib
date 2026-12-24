@@ -131,7 +131,8 @@ namespace ASL::Gui
         [[nodiscard]] Int32 FilteredCount() const
         {
             Int32 count = 0;
-            for (SizeType index = 0; index < Items.Count(); ++index)
+            const SizeType ItemsCount = Items.Count();
+            for (SizeType index = 0; index < ItemsCount; ++index)
             {
                 if (Matches(Items[index])) { ++count; }
             }
@@ -182,7 +183,8 @@ namespace ASL::Gui
         {
             if (position < 0) { return nullptr; }
             Int32 current = 0;
-            for (SizeType index = 0; index < Items.Count(); ++index)
+            const SizeType ItemsCount = Items.Count();
+            for (SizeType index = 0; index < ItemsCount; ++index)
             {
                 if (!Matches(Items[index])) { continue; }
                 if (current == position) { return &Items[index]; }
@@ -418,7 +420,8 @@ namespace ASL::Gui
             for (SizeType start = 0; start + needle.Length() <= text.Length(); ++start)
             {
                 bool match = true;
-                for (SizeType index = 0; index < needle.Length(); ++index)
+                const SizeType needleLength = needle.Length();
+                for (SizeType index = 0; index < needleLength; ++index)
                 {
                     if (LowerChar(text.Data()[start + index]) !=
                         LowerChar(needle.Data()[index]))

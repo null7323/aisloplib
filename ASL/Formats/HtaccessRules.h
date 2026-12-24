@@ -31,9 +31,11 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<HtaccessDirective>& directives)
         {
             directives.Clear();
+            directives.Reserve(text.Length());
             Collections::List<String> scopes;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')
@@ -94,7 +96,8 @@ namespace ASL::Formats
         static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left.Data()[index];
                 char b = right.Data()[index];

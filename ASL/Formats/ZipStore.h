@@ -199,7 +199,8 @@ namespace ASL::Formats
         [[nodiscard]] static UInt32 Crc32(StringView data)
         {
             UInt32 crc = 0xFFFFFFFFu;
-            for (SizeType i = 0; i < data.Length(); ++i)
+            const SizeType dataLength = data.Length();
+            for (SizeType i = 0; i < dataLength; ++i)
             {
                 crc ^= static_cast<UInt32>(static_cast<unsigned char>(data[i]));
                 for (int bit = 0; bit < 8; ++bit)

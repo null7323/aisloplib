@@ -271,7 +271,8 @@ namespace ASL::Algorithms
             stats.Count = count_;
             stats.Bands = bands_;
             stats.Rows = rows_;
-            for (SizeType band = 0; band < buckets_.Count(); ++band)
+            const SizeType buckets_Count = buckets_.Count();
+            for (SizeType band = 0; band < buckets_Count; ++band)
             {
                 const Collections::Dictionary<UInt64, Collections::List<SizeType>>& table =
                     buckets_[band];

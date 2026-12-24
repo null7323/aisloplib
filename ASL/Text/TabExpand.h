@@ -20,9 +20,11 @@ namespace ASL::Text
         static SizeType Expand(StringView text, SizeType tabStop, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (tabStop == 0) { return 0; }
             SizeType column = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\t')
                 {
@@ -46,7 +48,8 @@ namespace ASL::Text
         {
             if (tabStop == 0) { return text.Length(); }
             SizeType column = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\t') { column += tabStop - (column % tabStop); }
                 else if (text[i] == '\n') { column = 0; }

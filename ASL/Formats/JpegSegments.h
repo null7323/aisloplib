@@ -49,7 +49,8 @@ namespace ASL::Formats
             SizeType pos = 2;
             bool sawScan = false;
             bool sawEnd = false;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 if (static_cast<UInt8>(input[pos]) != 0xFF)
                 {

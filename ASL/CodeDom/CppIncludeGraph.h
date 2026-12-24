@@ -44,7 +44,8 @@ namespace ASL::CodeDom
         static SizeType Scan(StringView text, StringView* targets, bool* systemFlags, SizeType capacity)
         {
             SizeType count = 0, cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 SizeType end = cursor;
                 while (end < text.Length() && text[end] != '\n') { ++end; }

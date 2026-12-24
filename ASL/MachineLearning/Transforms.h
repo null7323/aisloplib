@@ -85,7 +85,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("MinMaxNormalizer is not fitted");
             }
             MlDataView::Row result;
-            for (SizeType c = 0; c < row.Count(); ++c)
+            const SizeType rowCount = row.Count();
+            for (SizeType c = 0; c < rowCount; ++c)
             {
                 const Float64 span = maximum_[c] - minimum_[c];
                 result.Add(span == 0.0 ? 0.0 : (row[c] - minimum_[c]) / span);
@@ -99,7 +100,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView Transform(const MlDataView& data) const
         {
             MlDataView result;
-            for (SizeType r = 0; r < data.Count(); ++r)
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r)
             {
                 result.Add(Transform(data.Features(r)), data.Label(r));
             }
@@ -175,7 +177,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowInvalidOperation("MeanVarianceNormalizer is not fitted");
             }
             MlDataView::Row result;
-            for (SizeType c = 0; c < row.Count(); ++c)
+            const SizeType rowCount = row.Count();
+            for (SizeType c = 0; c < rowCount; ++c)
             {
                 result.Add(deviation_[c] == 0.0 ? 0.0 : (row[c] - mean_[c]) / deviation_[c]);
             }
@@ -188,7 +191,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView Transform(const MlDataView& data) const
         {
             MlDataView result;
-            for (SizeType r = 0; r < data.Count(); ++r)
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r)
             {
                 result.Add(Transform(data.Features(r)), data.Label(r));
             }
@@ -231,7 +235,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Transform(const MlDataView::Row& row) const
         {
             MlDataView::Row result;
-            for (SizeType c = 0; c < row.Count(); ++c)
+            const SizeType rowCount = row.Count();
+            for (SizeType c = 0; c < rowCount; ++c)
             {
                 result.Add(std::isnan(row[c]) ? mean_[c] : row[c]);
             }
@@ -289,7 +294,8 @@ namespace ASL::MachineLearning
         [[nodiscard]] MlDataView::Row Encode(Float64 value) const
         {
             MlDataView::Row result;
-            for (SizeType i = 0; i < categories_.Count(); ++i)
+            const SizeType categories_Count = categories_.Count();
+            for (SizeType i = 0; i < categories_Count; ++i)
             {
                 result.Add(categories_[i] == value ? 1.0 : 0.0);
             }
@@ -307,7 +313,8 @@ namespace ASL::MachineLearning
                 Runtime::ThrowHelper::ThrowArgumentOutOfRange("column");
             }
             MlDataView result;
-            for (SizeType r = 0; r < data.Count(); ++r)
+            const SizeType dataCount = data.Count();
+            for (SizeType r = 0; r < dataCount; ++r)
             {
                 MlDataView::Row row;
                 for (SizeType c = 0; c < data.FeatureCount(); ++c)

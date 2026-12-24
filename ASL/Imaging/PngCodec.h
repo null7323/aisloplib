@@ -759,6 +759,7 @@ namespace ASL::Imaging
         {
             error = String();
             rgba.Clear();
+            rgba.Reserve(size);
             info = PngInfo{};
 
             if (data == nullptr)

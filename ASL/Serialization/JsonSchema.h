@@ -92,7 +92,8 @@ namespace ASL::Serialization
         [[nodiscard]] static String EscapePointerToken(const String& token)
         {
             String result;
-            for (SizeType index = 0; index < token.Length(); ++index)
+            const SizeType tokenLength = token.Length();
+            for (SizeType index = 0; index < tokenLength; ++index)
             {
                 const char character = token[index];
                 if (character == '~')
@@ -130,7 +131,8 @@ namespace ASL::Serialization
         {
             SizeType count = 0;
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const unsigned char lead = static_cast<unsigned char>(text[index]);
                 SizeType width = 1;

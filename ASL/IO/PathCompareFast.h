@@ -23,7 +23,8 @@ namespace ASL::IO
         [[nodiscard]] static bool Equals(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 if (Normalize(left.Data()[i]) != Normalize(right.Data()[i])) { return false; }
             }
@@ -35,7 +36,8 @@ namespace ASL::IO
         [[nodiscard]] static UInt64 Hash(StringView path) noexcept
         {
             UInt64 hash = 14695981039346656037ull;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 hash ^= static_cast<Byte>(Normalize(path.Data()[i]));
                 hash *= 1099511628211ull;

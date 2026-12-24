@@ -82,6 +82,7 @@ namespace ASL::Formats
                              String* error = nullptr)
         {
             keys.Clear();
+            keys.Reserve(text.Length());
             if (error != nullptr) { error->Clear(); }
             Serialization::JsonDocument document;
             if (!Serialization::JsonDocument::TryParse(String(text), document, {}, error))

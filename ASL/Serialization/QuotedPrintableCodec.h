@@ -17,7 +17,8 @@ namespace ASL::Serialization
         /// <returns>需要编码返回 true。</returns>
         [[nodiscard]] static bool NeedsEncoding(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch == '=' || ch < 0x20u || ch > 0x7Eu) { return true; }
@@ -31,9 +32,11 @@ namespace ASL::Serialization
         static SizeType Encode(StringView input, String& output)
         {
             output.Clear();
+            output.Reserve(input.Length());
             static const char hex[] = "0123456789ABCDEF";
             SizeType lineLength = 0;
-            for (SizeType i = 0; i < input.Length(); ++i)
+            const SizeType inputLength = input.Length();
+            for (SizeType i = 0; i < inputLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(input[i]);
                 if (ch == '\r' || ch == '\n')
@@ -72,7 +75,9 @@ namespace ASL::Serialization
         [[nodiscard]] static bool Decode(StringView input, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < input.Length(); ++i)
+            output.Reserve(input.Length());
+            const SizeType inputLength = input.Length();
+            for (SizeType i = 0; i < inputLength; ++i)
             {
                 const char ch = input[i];
                 if (ch != '=') { output.PushBack(ch); continue; }

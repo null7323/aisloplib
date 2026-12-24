@@ -75,7 +75,8 @@ namespace ASL::Gui
         [[nodiscard]] Int32 LineCount() const
         {
             Int32 count = 1;
-            for (SizeType i = 0; i < Text.Length(); ++i)
+            const SizeType TextLength = Text.Length();
+            for (SizeType i = 0; i < TextLength; ++i)
             {
                 if (Text[i] == '\n') { ++count; }
             }
@@ -593,7 +594,8 @@ namespace ASL::Gui
         {
             if (line <= 0) { return 0; }
             Int32 current = 0;
-            for (SizeType i = 0; i < Text.Length(); ++i)
+            const SizeType TextLength = Text.Length();
+            for (SizeType i = 0; i < TextLength; ++i)
             {
                 if (Text[i] != '\n') { continue; }
                 ++current;

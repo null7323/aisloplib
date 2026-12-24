@@ -21,6 +21,7 @@ namespace ASL::CodeDom
         static SizeType Sort(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             struct LineSpan
             {
                 SizeType Start;

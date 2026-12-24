@@ -68,9 +68,11 @@ namespace ASL::CodeDom
         static SizeType StripComments(StringView source, String& output)
         {
             output.Clear();
+            output.Reserve(source.Length());
             char quote = 0;
             bool lineComment = false, blockComment = false;
-            for (SizeType i = 0; i < source.Length(); ++i)
+            const SizeType sourceLength = source.Length();
+            for (SizeType i = 0; i < sourceLength; ++i)
             {
                 const char ch = source[i];
                 if (lineComment)

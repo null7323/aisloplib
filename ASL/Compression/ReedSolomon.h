@@ -240,7 +240,8 @@ namespace ASL::Compression
             }
             std::vector<UInt8> work(data);
             work.resize(data.size() + parity_, 0);
-            for (SizeType index = 0; index < data.size(); ++index)
+            const SizeType dataSize = data.size();
+            for (SizeType index = 0; index < dataSize; ++index)
             {
                 const UInt8 coefficient = work[index];
                 if (coefficient == 0)
@@ -412,7 +413,8 @@ namespace ASL::Compression
             SizeType shift = 1;
             UInt8 lastDiscrepancy = 1;
 
-            for (SizeType step = 0; step < syndromes.size(); ++step)
+            const SizeType syndromesSize = syndromes.size();
+            for (SizeType step = 0; step < syndromesSize; ++step)
             {
                 UInt8 discrepancy = syndromes[step];
                 for (SizeType index = 1;

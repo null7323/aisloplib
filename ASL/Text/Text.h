@@ -87,7 +87,8 @@ namespace ASL::Text
         [[nodiscard]] static bool StartsWith(StringView text, StringView prefix) noexcept
         {
             if (prefix.Length() > text.Length()) { return false; }
-            for (SizeType i = 0; i < prefix.Length(); ++i)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType i = 0; i < prefixLength; ++i)
             {
                 if (text[i] != prefix[i]) { return false; }
             }
@@ -102,7 +103,8 @@ namespace ASL::Text
         {
             if (suffix.Length() > text.Length()) { return false; }
             const SizeType offset = text.Length() - suffix.Length();
-            for (SizeType i = 0; i < suffix.Length(); ++i)
+            const SizeType suffixLength = suffix.Length();
+            for (SizeType i = 0; i < suffixLength; ++i)
             {
                 if (text[offset + i] != suffix[i]) { return false; }
             }
@@ -117,7 +119,8 @@ namespace ASL::Text
                                                         StringView prefix) noexcept
         {
             if (prefix.Length() > text.Length()) { return false; }
-            for (SizeType i = 0; i < prefix.Length(); ++i)
+            const SizeType prefixLength = prefix.Length();
+            for (SizeType i = 0; i < prefixLength; ++i)
             {
                 if (LowerByte(text[i]) != LowerByte(prefix[i])) { return false; }
             }
@@ -133,7 +136,8 @@ namespace ASL::Text
         {
             if (suffix.Length() > text.Length()) { return false; }
             const SizeType offset = text.Length() - suffix.Length();
-            for (SizeType i = 0; i < suffix.Length(); ++i)
+            const SizeType suffixLength = suffix.Length();
+            for (SizeType i = 0; i < suffixLength; ++i)
             {
                 if (LowerByte(text[offset + i]) != LowerByte(suffix[i])) { return false; }
             }
@@ -253,7 +257,8 @@ namespace ASL::Text
         {
             SizeType i = 0;
             bool found = false;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (ConsumeEscape(text, i)) { found = true; }
                 else { ++i; }
@@ -268,7 +273,8 @@ namespace ASL::Text
         {
             SizeType i = 0;
             SizeType visible = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (ConsumeEscape(text, i)) { continue; }
                 ++visible;
@@ -417,7 +423,8 @@ namespace ASL::Text
             output.Clear();
             output.Resize(text.Length());
             char* target = output.MutableData();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 target[i] = (ch >= 'a' && ch <= 'z') ? static_cast<char>(ch - 32) : ch;
@@ -434,7 +441,8 @@ namespace ASL::Text
             output.Clear();
             output.Resize(text.Length());
             char* target = output.MutableData();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 char ch = text[i];
                 target[i] = (ch >= 'A' && ch <= 'Z') ? static_cast<char>(ch + 32) : ch;
@@ -516,6 +524,7 @@ namespace ASL::Text
         [[nodiscard]] static bool Decode(StringView text, Collections::List<UInt8>& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (text.IsEmpty()) { return true; }
             SizeType position = 0;
             while (position < text.Length() && text[position] == '0') { ++position; }
@@ -564,7 +573,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsValid(StringView text) noexcept
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (ValueOf(text[index]) < 0) { return false; }
             }
@@ -815,7 +825,8 @@ namespace ASL::Text
         {
             const UInt8* table = LowerTable();
             String result;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 result.PushBack(static_cast<char>(
                     table[static_cast<unsigned char>(text[index])]));
@@ -830,7 +841,8 @@ namespace ASL::Text
         {
             const UInt8* table = UpperTable();
             String result;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 result.PushBack(static_cast<char>(
                     table[static_cast<unsigned char>(text[index])]));
@@ -870,7 +882,8 @@ namespace ASL::Text
         {
             if (left.Length() != right.Length()) { return false; }
             const UInt8* table = LowerTable();
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 if (table[static_cast<unsigned char>(left[index])] !=
                     table[static_cast<unsigned char>(right[index])])
@@ -917,7 +930,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsUpper(StringView text) noexcept
         {
             if (text.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char c = text[index];
                 if (c < 'A' || c > 'Z') { return false; }
@@ -1056,7 +1070,8 @@ namespace ASL::Text
             if (text.IsEmpty()) { return false; }
             const UInt16 mask = static_cast<UInt16>(required);
             const UInt16* table = FlagTable();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if ((table[static_cast<unsigned char>(text[i])] & mask) != mask)
                 {
@@ -1076,7 +1091,8 @@ namespace ASL::Text
             const UInt16 mask = static_cast<UInt16>(required);
             const UInt16* table = FlagTable();
             SizeType count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if ((table[static_cast<unsigned char>(text[i])] & mask) == mask)
                 {
@@ -1160,7 +1176,8 @@ namespace ASL::Text
         {
             if (counts == nullptr) { return 0; }
             for (SizeType i = 0; i < 256; ++i) { counts[i] = 0; }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 ++counts[static_cast<unsigned char>(text[i])];
             }
@@ -1179,7 +1196,8 @@ namespace ASL::Text
         {
             bool seen[256] = {};
             SizeType distinct = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char value = static_cast<unsigned char>(text[i]);
                 if (!seen[value])
@@ -1199,7 +1217,8 @@ namespace ASL::Text
         {
             if (text.IsEmpty()) { return 0; }
             SizeType counts[256] = {};
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 ++counts[static_cast<unsigned char>(text[i])];
             }
@@ -1223,7 +1242,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType LetterCount(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) { ++total; }
@@ -1237,7 +1257,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType DigitCount(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[i]);
                 if (ch >= '0' && ch <= '9') { ++total; }
@@ -1251,7 +1272,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType WhitespaceCount(StringView text) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n' ||
@@ -1270,7 +1292,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType CountChar(StringView text, char value) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == value) { ++total; }
             }
@@ -1304,8 +1327,10 @@ namespace ASL::Text
         [[nodiscard]] static bool Canonical(StringView name, String& canonical)
         {
             canonical.Clear();
+            canonical.Reserve(name.Length());
             String compact;
-            for (SizeType index = 0; index < name.Length(); ++index)
+            const SizeType nameLength = name.Length();
+            for (SizeType index = 0; index < nameLength; ++index)
             {
                 char ch = name[index];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }
@@ -1469,7 +1494,8 @@ namespace ASL::Text
         {
             const UInt8* table = EscapeWidthTable();
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 total += table[static_cast<unsigned char>(text[i])];
             }
@@ -1482,7 +1508,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsSafe(StringView text) noexcept
         {
             const UInt8* table = EscapeWidthTable();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (table[static_cast<unsigned char>(text[i])] != 1) { return false; }
             }
@@ -1498,7 +1525,8 @@ namespace ASL::Text
             const UInt8* table = EscapeWidthTable();
             output.Reserve(output.Length() + EscapedLength(text));
             SizeType safeStart = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 switch (text[i])
                 {
@@ -1629,7 +1657,8 @@ namespace ASL::Text
         /// <returns>含有 *、? 或字符类返回 true。</returns>
         [[nodiscard]] static bool HasWildcard(StringView pattern) noexcept
         {
-            for (SizeType i = 0; i < pattern.Length(); ++i)
+            const SizeType patternLength = pattern.Length();
+            for (SizeType i = 0; i < patternLength; ++i)
             {
                 const char ch = pattern[i];
                 if (ch == '\\' && i + 1 < pattern.Length())
@@ -1674,7 +1703,8 @@ namespace ASL::Text
             }
             bool matched = false;
             bool first = true;
-            while (p < pattern.Length())
+            const SizeType patternLength = pattern.Length();
+            while (p < patternLength)
             {
                 if (pattern[p] == ']' && !first)
                 {
@@ -1727,6 +1757,7 @@ namespace ASL::Text
         static SizeType Strip(StringView html, String& output)
         {
             output.Clear();
+            output.Reserve(html.Length());
             const SizeType length = html.Length();
             SizeType position = 0;
             while (position < length)
@@ -1890,7 +1921,8 @@ namespace ASL::Text
             {
                 if (i != 0)
                 {
-                    for (SizeType j = 0; j < separator.Length(); ++j)
+                    const SizeType separatorLength = separator.Length();
+                    for (SizeType j = 0; j < separatorLength; ++j)
                     {
                         output.PushBack(separator[j]);
                     }
@@ -1917,12 +1949,14 @@ namespace ASL::Text
                                                    char quote, String& output)
         {
             output.Clear();
+            output.Reserve(separator.Length());
             if (items == nullptr || count == 0) { return 0; }
             for (SizeType i = 0; i < count; ++i)
             {
                 if (i != 0)
                 {
-                    for (SizeType j = 0; j < separator.Length(); ++j)
+                    const SizeType separatorLength = separator.Length();
+                    for (SizeType j = 0; j < separatorLength; ++j)
                     {
                         output.PushBack(separator[j]);
                     }
@@ -2139,7 +2173,8 @@ namespace ASL::Text
         [[nodiscard]] static Counts Count(StringView text) noexcept
         {
             Counts result;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {
@@ -2175,7 +2210,8 @@ namespace ASL::Text
         /// <returns>无 CR 返回 true。</returns>
         [[nodiscard]] static bool IsNormalized(StringView text) noexcept
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r') { return false; }
             }
@@ -2191,7 +2227,8 @@ namespace ASL::Text
             if (extra == 0) { return; }
             output.Reserve(output.Length() + extra);
             SizeType safeStart = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\r')
@@ -2408,7 +2445,8 @@ namespace ASL::Text
         [[nodiscard]] static StringView SkipLeadingSpace(StringView text) noexcept
         {
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const unsigned char code = static_cast<unsigned char>(text[i]);
                 if (code != 0x20u && (code < 0x09u || code > 0x0Du)) { break; }
@@ -2478,7 +2516,8 @@ namespace ASL::Text
             const UInt8* table = DecimalDigitTable();
             UInt64 value = 0;
             constexpr UInt64 limit = static_cast<UInt64>(-1);
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const UInt8 digit = table[static_cast<unsigned char>(text[i])];
                 if (digit == 0xFFu) { return false; }
@@ -2839,7 +2878,8 @@ namespace ASL::Text
         [[nodiscard]] static bool IsAsciiWord(StringView word) noexcept
         {
             if (word.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < word.Length(); ++index)
+            const SizeType wordLength = word.Length();
+            for (SizeType index = 0; index < wordLength; ++index)
             {
                 if (static_cast<unsigned char>(word[index]) >= 0x80) { return false; }
             }
@@ -2970,7 +3010,8 @@ namespace ASL::Text
         [[nodiscard]] static bool MatchesAt(StringView text, SizeType pos,
                                              StringView needle) noexcept
         {
-            for (SizeType i = 0; i < needle.Length(); ++i)
+            const SizeType needleLength = needle.Length();
+            for (SizeType i = 0; i < needleLength; ++i)
             {
                 if (text[pos + i] != needle[i]) { return false; }
             }
@@ -3019,7 +3060,8 @@ namespace ASL::Text
         [[nodiscard]] static bool NeedsQuote(StringView text) noexcept
         {
             if (text.IsEmpty()) { return true; }
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const unsigned char ch = static_cast<unsigned char>(text[index]);
                 const bool safe = (ch >= 'a' && ch <= 'z') ||
@@ -3041,16 +3083,19 @@ namespace ASL::Text
         [[nodiscard]] static SizeType Quote(StringView text, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (!NeedsQuote(text))
             {
-                for (SizeType index = 0; index < text.Length(); ++index)
+                const SizeType textLength = text.Length();
+                for (SizeType index = 0; index < textLength; ++index)
                 {
                     output.PushBack(text[index]);
                 }
                 return output.Length();
             }
             output.PushBack('\'');
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 const char ch = text[index];
                 if (ch == '\'')
@@ -3075,6 +3120,7 @@ namespace ASL::Text
                                                 SizeType count, String& output)
         {
             output.Clear();
+            output.Reserve(count);
             if (arguments == nullptr) { return 0; }
             String part;
             for (SizeType index = 0; index < count; ++index)
@@ -3139,7 +3185,8 @@ namespace ASL::Text
         {
             Cursor cursor;
             cursor.Source = text;
-            for (SizeType i = 0; i < separators.Length(); ++i)
+            const SizeType separatorsLength = separators.Length();
+            for (SizeType i = 0; i < separatorsLength; ++i)
             {
                 cursor.Separators[static_cast<unsigned char>(separators[i])] = 1;
             }
@@ -3258,8 +3305,10 @@ namespace ASL::Text
                                                bool trim = true)
         {
             output.Clear();
+            output.Reserve(text.Length());
             bool pendingSpace = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (IsSpace(text[index]))
                 {
@@ -3284,7 +3333,8 @@ namespace ASL::Text
         {
             SizeType count = 0;
             bool inside = false;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (IsSpace(text[index]))
                 {
@@ -3304,7 +3354,8 @@ namespace ASL::Text
         /// <returns>全为空白返回 true。</returns>
         [[nodiscard]] static bool IsBlank(StringView text) noexcept
         {
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (!IsSpace(text[index])) { return false; }
             }
@@ -3631,7 +3682,8 @@ namespace ASL::Text
         {
             if (table == nullptr) { return; }
             std::memset(table, 0, 256);
-            for (SizeType i = 0; i < chars.Length(); ++i)
+            const SizeType charsLength = chars.Length();
+            for (SizeType i = 0; i < charsLength; ++i)
             {
                 table[static_cast<unsigned char>(chars[i])] = 1;
             }
@@ -3717,7 +3769,8 @@ namespace ASL::Text
             if (chars.IsEmpty()) { return false; }
             UInt8 table[256];
             BuildTable(chars, table);
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (table[static_cast<unsigned char>(text[i])] == 0) { return false; }
             }
@@ -3735,7 +3788,8 @@ namespace ASL::Text
             UInt8 table[256];
             BuildTable(chars, table);
             SizeType count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (table[static_cast<unsigned char>(text[i])] == 0) { ++count; }
             }
@@ -3836,7 +3890,8 @@ namespace ASL::Text
         /// <returns>全部为 ASCII 并完成追加返回 true。</returns>
         static bool AppendUtf16(StringView text, Collections::List<UInt16>& output)
         {
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (static_cast<unsigned char>(text[i]) >= 0x80u) { return false; }
             }
@@ -3894,7 +3949,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType CountCodePoints(StringView text) noexcept
         {
             SizeType count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if ((static_cast<unsigned char>(text[i]) & 0xC0u) != 0x80u) { ++count; }
             }
@@ -4053,7 +4109,8 @@ namespace ASL::Text
         {
             SizeType position = 0;
             SizeType count = 0;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 position += EffectiveLength(text, position);
                 ++count;
@@ -4072,9 +4129,11 @@ namespace ASL::Text
                                                 StringView suffix = StringView())
         {
             output.Clear();
+            output.Reserve(suffix.Length());
             if (text.Length() <= maxBytes)
             {
-                for (SizeType index = 0; index < text.Length(); ++index)
+                const SizeType textLength = text.Length();
+                for (SizeType index = 0; index < textLength; ++index)
                 {
                     output.PushBack(text[index]);
                 }
@@ -4089,7 +4148,8 @@ namespace ASL::Text
             }
             if (appendSuffix)
             {
-                for (SizeType index = 0; index < suffix.Length(); ++index)
+                const SizeType suffixLength = suffix.Length();
+                for (SizeType index = 0; index < suffixLength; ++index)
                 {
                     output.PushBack(suffix[index]);
                 }
@@ -4510,7 +4570,8 @@ namespace ASL::Text
         {
             SizeType words = 0;
             bool inWord = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (IsSpace(text[i]))
                 {
@@ -4532,7 +4593,8 @@ namespace ASL::Text
         {
             if (text.IsEmpty()) { return 0; }
             SizeType lines = 1;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '\r')
                 {
@@ -4554,7 +4616,8 @@ namespace ASL::Text
         {
             SizeType current = 0;
             SizeType best = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\r' || ch == '\n')
@@ -4582,7 +4645,8 @@ namespace ASL::Text
         {
             SizeType current = 0;
             SizeType best = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (IsSpace(text[i]))
                 {
@@ -4676,7 +4740,8 @@ namespace ASL::Text
         {
             if (width == 0)
             {
-                for (SizeType i = 0; i < text.Length(); ++i)
+                const SizeType textLength = text.Length();
+                for (SizeType i = 0; i < textLength; ++i)
                 {
                     const char ch = text[i];
                     if (ch == '\r')
@@ -4695,7 +4760,8 @@ namespace ASL::Text
             SizeType column = 0;
             SizeType lastSpace = InvalidIndex;
             SizeType lineStart = output.Length();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 if (ch == '\r' || ch == '\n')
@@ -4796,7 +4862,8 @@ namespace ASL::Text
         {
             output.Clear();
             output.Reserve(EscapedLength(text, false));
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 AppendEscaped(output, text[i], false);
             }
@@ -4811,7 +4878,8 @@ namespace ASL::Text
         {
             output.Clear();
             output.Reserve(EscapedLength(text, true));
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 AppendEscaped(output, text[i], true);
             }
@@ -4826,7 +4894,8 @@ namespace ASL::Text
                                                      bool attribute) noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 total += EscapeWidth(text[i], attribute);
             }

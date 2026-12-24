@@ -203,7 +203,8 @@ namespace ASL::Transactions
         {
             Collections::List<String> result;
             result.Reserve(entries.Count());
-            for (SizeType index = 0; index < entries.Count(); ++index)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType index = 0; index < entriesCount; ++index)
             {
                 result.PushBack(entries[index].Description);
             }
@@ -646,7 +647,8 @@ namespace ASL::Transactions
         /// <returns>记录下标；不存在时返回 -1。</returns>
         [[nodiscard]] Int32 IndexOfKey(const String& key) const
         {
-            for (SizeType index = 0; index < records.Count(); ++index)
+            const SizeType recordsCount = records.Count();
+            for (SizeType index = 0; index < recordsCount; ++index)
             {
                 if (records[index].Key == key)
                 {
@@ -1039,7 +1041,8 @@ namespace ASL::Transactions
         [[nodiscard]] Collections::List<OutboxMessage> Messages(OutboxStatus status) const
         {
             Collections::List<OutboxMessage> result;
-            for (SizeType index = 0; index < messages.Count(); ++index)
+            const SizeType messagesCount = messages.Count();
+            for (SizeType index = 0; index < messagesCount; ++index)
             {
                 if (messages[index].Status == status)
                 {
@@ -1055,7 +1058,8 @@ namespace ASL::Transactions
         [[nodiscard]] SizeType Count(OutboxStatus status) const
         {
             SizeType total = 0;
-            for (SizeType index = 0; index < messages.Count(); ++index)
+            const SizeType messagesCount = messages.Count();
+            for (SizeType index = 0; index < messagesCount; ++index)
             {
                 if (messages[index].Status == status)
                 {
@@ -1118,7 +1122,8 @@ namespace ASL::Transactions
         [[nodiscard]] String Join(const String& separator = String("\n")) const
         {
             String joined;
-            for (SizeType index = 0; index < entries.Count(); ++index)
+            const SizeType entriesCount = entries.Count();
+            for (SizeType index = 0; index < entriesCount; ++index)
             {
                 if (index > 0)
                 {

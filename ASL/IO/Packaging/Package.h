@@ -189,7 +189,8 @@ namespace ASL::IO::Packaging
         void SetText(const String& text)
         {
             content.Clear();
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 content.PushBack(static_cast<Byte>(text[i]));
             }
@@ -276,7 +277,8 @@ namespace ASL::IO::Packaging
         [[nodiscard]] static String CreatePartUri(const String& relativeUri)
         {
             StringBuilder normalizedBuilder;
-            for (SizeType i = 0; i < relativeUri.Length(); ++i)
+            const SizeType relativeUriLength = relativeUri.Length();
+            for (SizeType i = 0; i < relativeUriLength; ++i)
             {
                 const char ch = relativeUri[i];
                 normalizedBuilder.Append(ch == '\\' ? '/' : ch);
@@ -368,7 +370,8 @@ namespace ASL::IO::Packaging
         [[nodiscard]] static String GetRelationshipsPartUri(const String& partUri)
         {
             SizeType slash = InvalidIndex;
-            for (SizeType i = 0; i < partUri.Length(); ++i)
+            const SizeType partUriLength = partUri.Length();
+            for (SizeType i = 0; i < partUriLength; ++i)
             {
                 if (partUri[i] == '/')
                 {
@@ -649,7 +652,8 @@ namespace ASL::IO::Packaging
             }
             // 相对目标：相对于源部件所在目录
             SizeType slash = InvalidIndex;
-            for (SizeType i = 0; i < sourcePartUri.Length(); ++i)
+            const SizeType sourcePartUriLength = sourcePartUri.Length();
+            for (SizeType i = 0; i < sourcePartUriLength; ++i)
             {
                 if (sourcePartUri[i] == '/')
                 {

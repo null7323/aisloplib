@@ -138,7 +138,8 @@ namespace ASL::Net::Http
         [[nodiscard]] bool TryGet(const String& name, String& value) const
         {
             const std::string needle = AsciiLower(std::string(name.Data(), name.Length()));
-            for (SizeType i = 0; i < Headers.Count(); ++i)
+            const SizeType HeadersCount = Headers.Count();
+            for (SizeType i = 0; i < HeadersCount; ++i)
             {
                 const SecurityHeader& header = Headers[i];
                 const std::string current(header.Name.Data(), header.Name.Length());

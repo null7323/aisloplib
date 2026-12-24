@@ -21,7 +21,8 @@ namespace ASL::Serialization
             if (value.Length() > 65535) { return 0; }
             output.PushBack(static_cast<char>((value.Length() >> 8) & 0xFFu));
             output.PushBack(static_cast<char>(value.Length() & 0xFFu));
-            for (SizeType i = 0; i < value.Length(); ++i) { output.PushBack(value[i]); }
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i) { output.PushBack(value[i]); }
             return value.Length() + 2;
         }
         /// <summary>读取一条长度前缀字符串记录。</summary>

@@ -73,6 +73,7 @@ namespace ASL::Runtime
                                          Collections::List<UInt32>& parts)
         {
             parts.Clear();
+            parts.Reserve(text.Length());
             if (text.IsEmpty()) { return false; }
             SizeType start = 0;
             while (start <= text.Length())

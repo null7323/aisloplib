@@ -31,11 +31,13 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<MarkdownCodeBlock>& blocks)
         {
             blocks.Clear();
+            blocks.Reserve(text.Length());
             SizeType index = 0;
             SizeType lineNumber = 0;
             MarkdownCodeBlock current;
             bool open = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')

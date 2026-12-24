@@ -24,8 +24,10 @@ namespace ASL::Net
         static SizeType EncodeComponent(StringView input, String& output)
         {
             output.Clear();
+            output.Reserve(input.Length());
             static const char* digits = "0123456789ABCDEF";
-            for (SizeType i = 0; i < input.Length(); ++i)
+            const SizeType inputLength = input.Length();
+            for (SizeType i = 0; i < inputLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(input[i]);
                 if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') ||
@@ -79,6 +81,7 @@ namespace ASL::Net
                               SizeType count, String& output)
         {
             output.Clear();
+            output.Reserve(count);
             if (keys == nullptr || values == nullptr || count == 0) { return 0; }
             output.PushBack('?');
             for (SizeType i = 0; i < count; ++i)

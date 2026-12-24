@@ -53,7 +53,8 @@ namespace ASL::Text
         {
             millis = 0;
             SizeType i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const SizeType start = i;
                 UInt64 value = 0;

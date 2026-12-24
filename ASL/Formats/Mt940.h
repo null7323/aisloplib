@@ -78,7 +78,8 @@ namespace ASL::Formats
             bool sawClosing = false;
             bool sawEnd = false;
             SizeType start = 0;
-            while (start < input.Length())
+            const SizeType inputLength = input.Length();
+            while (start < inputLength)
             {
                 SizeType end = start;
                 while (end < input.Length() && input[end] != '\n') { ++end; }
@@ -284,7 +285,8 @@ namespace ASL::Formats
         {
             bool comma = false;
             bool digit = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == ',')
                 {

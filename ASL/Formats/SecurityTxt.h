@@ -29,8 +29,10 @@ namespace ASL::Formats
         static SizeType Parse(StringView text, Collections::List<SecurityTxtField>& fields)
         {
             fields.Clear();
+            fields.Reserve(text.Length());
             SizeType index = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] != '\n' && text.Data()[index] != '\r')
@@ -79,7 +81,8 @@ namespace ASL::Formats
         static String ToLower(StringView view)
         {
             String result;
-            for (SizeType index = 0; index < view.Length(); ++index)
+            const SizeType viewLength = view.Length();
+            for (SizeType index = 0; index < viewLength; ++index)
             {
                 char ch = view.Data()[index];
                 if (ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }

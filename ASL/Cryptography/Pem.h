@@ -50,7 +50,8 @@ namespace ASL::Cryptography
         /// <returns>值指针；不存在返回 nullptr。</returns>
         [[nodiscard]] const String* FindHeader(StringView name) const
         {
-            for (SizeType index = 0; index < Headers.Count(); ++index)
+            const SizeType HeadersCount = Headers.Count();
+            for (SizeType index = 0; index < HeadersCount; ++index)
             {
                 if (EqualsIgnoreCase(StringView(Headers[index].Name), name))
                 {
@@ -120,7 +121,8 @@ namespace ASL::Cryptography
         [[nodiscard]] static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 if (FoldAscii(left.Data()[index]) != FoldAscii(right.Data()[index]))
                 {
@@ -141,7 +143,8 @@ namespace ASL::Cryptography
             for (SizeType start = 0; start + pattern.Length() <= text.Length(); ++start)
             {
                 bool match = true;
-                for (SizeType index = 0; index < pattern.Length(); ++index)
+                const SizeType patternLength = pattern.Length();
+                for (SizeType index = 0; index < patternLength; ++index)
                 {
                     if (FoldAscii(text.Data()[start + index]) != FoldAscii(pattern.Data()[index]))
                     {

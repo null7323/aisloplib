@@ -286,7 +286,8 @@ namespace ASL::CodeDom
             const char mark = dialect == SqlDialect::MySql ? '`' : '"';
             String text;
             text.PushBack(mark);
-            for (SizeType index = 0; index < name.Length(); ++index)
+            const SizeType nameLength = name.Length();
+            for (SizeType index = 0; index < nameLength; ++index)
             {
                 const char c = name[index];
                 if (c == mark) { text.PushBack(mark); }

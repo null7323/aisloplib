@@ -431,7 +431,8 @@ namespace ASL::Imaging
                                   std::vector<UInt8>& output)
         {
             SizeType position = 0;
-            while (position < values.size())
+            const SizeType valuesSize = values.size();
+            while (position < valuesSize)
             {
                 SizeType run = 1;
                 while (position + run < values.size() && run < 127

@@ -44,7 +44,8 @@ namespace ASL::Net
         /// <returns>包含 @ 返回 true。</returns>
         [[nodiscard]] static bool HasCredentials(StringView authority) noexcept
         {
-            for (SizeType i = 0; i < authority.Length(); ++i)
+            const SizeType authorityLength = authority.Length();
+            for (SizeType i = 0; i < authorityLength; ++i)
             {
                 if (authority[i] == '@') { return true; }
             }

@@ -256,7 +256,8 @@ namespace ASL::CodeDom
             }
             String joined;
             joined.Reserve(source.Length());
-            for (SizeType i = 0; i < source.Length(); ++i)
+            const SizeType sourceLength = source.Length();
+            for (SizeType i = 0; i < sourceLength; ++i)
             {
                 if (source[i] == '\\' && i + 1 < source.Length()
                     && (source[i + 1] == '\n' || source[i + 1] == '\r'))
@@ -544,7 +545,8 @@ namespace ASL::CodeDom
                 error = "macro expansion too deep";
                 return false;
             }
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char c = text[i];
                 if (c == '"' || c == '\'')
@@ -676,7 +678,8 @@ namespace ASL::CodeDom
                 {
                     const char quote = c;
                     ++i;
-                    while (i < text.Length())
+                    const SizeType textLength = text.Length();
+                    while (i < textLength)
                     {
                         if (text[i] == '\\' && i + 1 < text.Length())
                         {
@@ -720,7 +723,8 @@ namespace ASL::CodeDom
                                const std::vector<String>& arguments, String& output, String& error)
         {
             (void)error;
-            for (SizeType i = 0; i < body.Length(); ++i)
+            const SizeType bodyLength = body.Length();
+            for (SizeType i = 0; i < bodyLength; ++i)
             {
                 const char c = body[i];
                 if (!IsIdentifierStart(c))
@@ -735,7 +739,8 @@ namespace ASL::CodeDom
                 }
                 const StringView name = body.SubString(i, end - i);
                 bool replaced = false;
-                for (SizeType p = 0; p < parameters.size(); ++p)
+                const SizeType parametersSize = parameters.size();
+                for (SizeType p = 0; p < parametersSize; ++p)
                 {
                     if (parameters[p] == name)
                     {

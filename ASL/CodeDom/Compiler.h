@@ -1421,7 +1421,8 @@ namespace ASL::CodeDom
             builder.Append("\n");
             Implementation::Indent(builder, indent);
             builder.Append("{\n");
-            for (SizeType i = 0; i < members.Count(); ++i)
+            const SizeType membersCount = members.Count();
+            for (SizeType i = 0; i < membersCount; ++i)
             {
                 members[i]->Emit(builder, indent + 1);
                 if (i + 1 < members.Count())

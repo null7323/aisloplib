@@ -20,8 +20,10 @@ namespace ASL::Net
         static SizeType PercentEncode(StringView input, String& output, bool encodeSlash = false)
         {
             output.Clear();
+            output.Reserve(input.Length());
             static const char hex[] = "0123456789ABCDEF";
-            for (SizeType i = 0; i < input.Length(); ++i)
+            const SizeType inputLength = input.Length();
+            for (SizeType i = 0; i < inputLength; ++i)
             {
                 const unsigned char ch = static_cast<unsigned char>(input[i]);
                 const bool unreserved = (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') ||
@@ -40,7 +42,9 @@ namespace ASL::Net
         [[nodiscard]] static bool PercentDecode(StringView input, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < input.Length(); ++i)
+            output.Reserve(input.Length());
+            const SizeType inputLength = input.Length();
+            for (SizeType i = 0; i < inputLength; ++i)
             {
                 if (input[i] != '%') { output.PushBack(input[i]); continue; }
                 if (i + 2 >= input.Length()) { output.Clear(); return false; }
@@ -97,7 +101,8 @@ namespace ASL::Net
         [[nodiscard]] static StringView ExtractQuery(StringView url) noexcept
         {
             SizeType question = InvalidIndex;
-            for (SizeType i = 0; i < url.Length(); ++i)
+            const SizeType urlLength = url.Length();
+            for (SizeType i = 0; i < urlLength; ++i)
             {
                 if (url[i] == '?') { question = i; break; }
                 if (url[i] == '#') { return StringView(); }

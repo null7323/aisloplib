@@ -2470,7 +2470,8 @@ namespace ASL::Text
         /// <param name="output">接收字节的输出串。</param>
         static void AppendSequence(const std::vector<UInt32>& sequence, String& output)
         {
-            for (SizeType index = 0; index < sequence.size(); ++index)
+            const SizeType sequenceSize = sequence.size();
+            for (SizeType index = 0; index < sequenceSize; ++index)
             {
                 AppendUtf8(sequence[index], output);
             }
@@ -2488,7 +2489,8 @@ namespace ASL::Text
             const bool composing = (value & 1u) == 0u;
             std::vector<UInt32> sequence;
             sequence.reserve(codePoints.size() + codePoints.size() / 2 + 4);
-            for (SizeType index = 0; index < codePoints.size(); ++index)
+            const SizeType codePointsSize = codePoints.size();
+            for (SizeType index = 0; index < codePointsSize; ++index)
             {
                 DecomposeRune(codePoints[index], compatible, sequence);
             }

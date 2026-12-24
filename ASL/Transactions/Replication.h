@@ -390,7 +390,8 @@ namespace ASL::Transactions
             }
             Collections::Dictionary<String, UInt64> parsed;
             SizeType cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 SizeType separator = cursor;
                 while (separator < text.Length() && text[separator] != '=')
@@ -831,7 +832,8 @@ namespace ASL::Transactions
         /// <returns>含至少一个标签时返回 true。</returns>
         [[nodiscard]] bool Contains(const T& value) const
         {
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 if (entries_[index].Value == value)
                 {
@@ -846,7 +848,8 @@ namespace ASL::Transactions
         [[nodiscard]] Collections::List<T> Elements() const
         {
             Collections::List<T> result;
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 if (!result.Contains(entries_[index].Value))
                 {
@@ -865,7 +868,8 @@ namespace ASL::Transactions
         [[nodiscard]] String ToString() const
         {
             Collections::List<String> tags;
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 tags.Add(entries_[index].Tag);
             }
@@ -997,7 +1001,8 @@ namespace ASL::Transactions
         /// <returns>包含返回 true。</returns>
         [[nodiscard]] bool Contains(const T& value) const
         {
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 if (entries_[index].Value == value)
                 {
@@ -1012,7 +1017,8 @@ namespace ASL::Transactions
         [[nodiscard]] Collections::List<T> Elements() const
         {
             Collections::List<T> result;
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 if (entries_[index].Stamp.Present)
                 {
@@ -1034,7 +1040,8 @@ namespace ASL::Transactions
             // 不排序会让 Equals（以及由此实现的交换律验证）误判不等。
             Collections::List<String> parts;
             parts.Reserve(entries_.Count());
-            for (SizeType index = 0; index < entries_.Count(); ++index)
+            const SizeType entries_Count = entries_.Count();
+            for (SizeType index = 0; index < entries_Count; ++index)
             {
                 String part = entries_[index].Stamp.Present ? String("1:") : String("0:");
                 part += Implementation::ToHex16(entries_[index].Stamp.Counter);

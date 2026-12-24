@@ -264,7 +264,8 @@ namespace ASL::Net::Http
             {
                 return false;
             }
-            for (SizeType i = 0; i < left.Length(); ++i)
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
             {
                 char a = left[i];
                 char b = right[i];
@@ -1200,7 +1201,8 @@ namespace ASL::Net::Http
             value = 0;
             SizeType index = 0;
             bool any = false;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 char character = text[index];
                 UInt32 digit = 0;

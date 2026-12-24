@@ -57,7 +57,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 Count() const
         {
             Int32 total = 1;
-            for (SizeType index = 0; index < Children.Count(); ++index)
+            const SizeType ChildrenCount = Children.Count();
+            for (SizeType index = 0; index < ChildrenCount; ++index)
             {
                 total += Children[index].Count();
             }
@@ -82,7 +83,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 BookmarkCount() const
         {
             Int32 total = 0;
-            for (SizeType index = 0; index < Nodes.Count(); ++index)
+            const SizeType NodesCount = Nodes.Count();
+            for (SizeType index = 0; index < NodesCount; ++index)
             {
                 total += CountBookmarks(Nodes[index]);
             }

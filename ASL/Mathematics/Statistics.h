@@ -355,7 +355,8 @@ namespace ASL::Mathematics::Statistics
         double covariance = 0.0;
         double varianceX = 0.0;
         double totalY = 0.0;
-        for (SizeType i = 0; i < x.Count(); ++i)
+        const SizeType xCount = x.Count();
+        for (SizeType i = 0; i < xCount; ++i)
         {
             const double dx = static_cast<double>(x[i]) - averageX;
             const double dy = static_cast<double>(y[i]) - averageY;

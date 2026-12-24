@@ -234,7 +234,8 @@ namespace ASL::IO
         static void Append(String& output, StringView text)
         {
             output.Reserve(output.Length() + text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 output.PushBack(text[i]);
             }
@@ -292,7 +293,9 @@ namespace ASL::IO
                                   bool windows = true, SizeType maxLength = 255)
         {
             output.Clear();
-            for (SizeType index = 0; index < name.Length(); ++index)
+            output.Reserve(name.Length());
+            const SizeType nameLength = name.Length();
+            for (SizeType index = 0; index < nameLength; ++index)
             {
                 const unsigned char ch = static_cast<unsigned char>(name[index]);
                 bool invalid = ch < 0x20 || ch == 0x7F || ch == '/' || ch == '\\';
@@ -382,7 +385,8 @@ namespace ASL::IO
                                                      StringView right) noexcept
         {
             if (left.Length() != right.Length()) { return false; }
-            for (SizeType index = 0; index < left.Length(); ++index)
+            const SizeType leftLength = left.Length();
+            for (SizeType index = 0; index < leftLength; ++index)
             {
                 char a = left[index];
                 char b = right[index];
@@ -490,7 +494,8 @@ namespace ASL::IO
         [[nodiscard]] static StringView FileName(StringView path) noexcept
         {
             SizeType lastSeparator = static_cast<SizeType>(-1);
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (IsSeparator(path[i])) { lastSeparator = i; }
             }
@@ -505,7 +510,8 @@ namespace ASL::IO
         [[nodiscard]] static StringView Extension(StringView path) noexcept
         {
             SizeType baseStart = 0;
-            for (SizeType i = 0; i < path.Length(); ++i)
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
             {
                 if (IsSeparator(path[i])) { baseStart = i + 1; }
             }
@@ -561,7 +567,8 @@ namespace ASL::IO
         {
             SizeType depth = 0;
             SizeType pos = 0;
-            while (pos < path.Length())
+            const SizeType pathLength = path.Length();
+            while (pos < pathLength)
             {
                 while (pos < path.Length() && IsSep(path[pos])) { ++pos; }
                 if (pos >= path.Length()) { break; }
@@ -580,6 +587,7 @@ namespace ASL::IO
         [[nodiscard]] static SizeType Parent(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             const bool absolute = !path.IsEmpty() && IsSep(path[0]);
             Collections::List<StringView> parts;
             Split(path, parts);
@@ -608,6 +616,7 @@ namespace ASL::IO
                                                        String& output)
         {
             output.Clear();
+            output.Reserve(left.Length());
             const bool absolute = (!left.IsEmpty() && IsSep(left[0])) &&
                                   (!right.IsEmpty() && IsSep(right[0]));
             Collections::List<StringView> a;
@@ -670,7 +679,8 @@ namespace ASL::IO
         static void Append(String& output, StringView text)
         {
             output.Reserve(output.Length() + text.Length());
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 output.PushBack(text[i]);
             }

@@ -19,6 +19,7 @@ namespace ASL::IO
         static SizeType Extract(StringView path, String& output)
         {
             output.Clear();
+            output.Reserve(path.Length());
             if (path.IsEmpty()) { return 0; }
             SizeType end = path.Length();
             while (end > 0 && (path[end - 1] == '/' || path[end - 1] == '\\')) { --end; }

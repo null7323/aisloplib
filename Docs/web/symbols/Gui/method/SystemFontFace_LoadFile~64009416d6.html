@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SystemFontFace::LoadFile（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SystemFontFace::LoadFile</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/GuiSystemFont.h</code> · 第 309 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>static Memory::SharedPointer&lt;SystemFontFace&gt; LoadFile( const String&amp; path, Float32 points, Float32 dpi = 96.0f)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>从字体文件直接加载（跳过家族名解析）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::LoadFile(...)</code> 直接调用，无需实例。 返回类型：<code>Memory::SharedPointer&lt;SystemFontFace&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>path</code></td><td><code>const String&amp;</code></td><td>.ttf / .otf 路径。</td></tr><tr><td><code>points</code></td><td><code>Float32</code></td><td>字号（磅）。</td></tr><tr><td><code>dpi</code></td><td><code>Float32</code></td><td>目标 DPI；≤0 按 96 处理。High DPI 时传 96×缩放。（默认 <code>96.0f</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Memory::SharedPointer&lt;SystemFontFace&gt;</code></li>
+<li><strong>返回说明</strong>：成功返回字体对象；失败返回空指针。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/GuiSystemFont.h&quot;
+
+ASL::Gui::SystemFontFace::LoadFile(ASL::String(&quot;value&quot;), 1.0);</code></pre>
+<h2>预期结果</h2>
+<p>成功返回字体对象；失败返回空指针。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/SystemFontFace_Load~3f8549e751.html">SystemFontFace::Load</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_LoadFile~64009416d6.html">SystemFontFace::LoadFile</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_LoadFileAtDpi~5aabc52ccd.html">SystemFontFace::LoadFileAtDpi</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_SourcePath~ae60e746f6.html">SystemFontFace::SourcePath</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_Points~5c0384af53.html">SystemFontFace::Points</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_Dpi~37a0cce5f9.html">SystemFontFace::Dpi</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_ForScale~9ed81a1050.html">SystemFontFace::ForScale</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_AtDpi~2da09f522c.html">SystemFontFace::AtDpi</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_FamilyName~1075841264.html">SystemFontFace::FamilyName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_PixelSize~6848df6773.html">SystemFontFace::PixelSize</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_Font~701a006bfd.html">SystemFontFace::Font</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_Ascent~de721dd41d.html">SystemFontFace::Ascent</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_LineHeight~9827a4d367.html">SystemFontFace::LineHeight</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_GetGlyph~656f7a2262.html">SystemFontFace::GetGlyph</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_ClearCache~7d5b347580.html">SystemFontFace::ClearCache</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_SetCoverageGamma~60042fafa8.html">SystemFontFace::SetCoverageGamma</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/SystemFontFace_CoverageGamma~d6e4e575e7.html">SystemFontFace::CoverageGamma</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

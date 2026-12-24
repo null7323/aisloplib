@@ -631,7 +631,8 @@ namespace ASL::Scripting
         /// <returns>值；不存在为 undefined。</returns>
         [[nodiscard]] ScriptValue GetGlobal(std::string_view name) const
         {
-            for (SizeType i = 0; i < dynamicNames.size(); ++i)
+            const SizeType dynamicNamesSize = dynamicNames.size();
+            for (SizeType i = 0; i < dynamicNamesSize; ++i)
             {
                 if (std::string_view(dynamicNames[i]) == name)
                 {

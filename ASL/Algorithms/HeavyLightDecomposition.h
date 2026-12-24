@@ -63,6 +63,7 @@ namespace ASL::Algorithms
             // 1) 三色标记求深度、根与父子树大小所需的处理顺序。
             std::vector<UInt8> state(count, 0);
             std::vector<UInt32> path;
+            path.reserve(count);
             depth_.assign(count, 0);
             rootOf_.assign(count, 0);
             std::vector<UInt32> order;

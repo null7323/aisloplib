@@ -189,7 +189,8 @@ namespace ASL::Net::Http
         [[nodiscard]] static String Join(const std::vector<std::string>& items)
         {
             std::string result;
-            for (SizeType i = 0; i < items.size(); ++i)
+            const SizeType itemsSize = items.size();
+            for (SizeType i = 0; i < itemsSize; ++i)
             {
                 if (i != 0) { result += ", "; }
                 result += items[i];

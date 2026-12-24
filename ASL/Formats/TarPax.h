@@ -30,6 +30,7 @@ namespace ASL::Formats
         static SizeType Parse(const Byte* data, SizeType count, Collections::List<PaxRecord>& records)
         {
             records.Clear();
+            records.Reserve(count);
             if (data == nullptr) { return 0; }
             SizeType offset = 0;
             while (offset < count)

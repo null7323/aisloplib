@@ -255,7 +255,8 @@ namespace ASL::Collections
         [[nodiscard]] ImmutableArray<T> AddRange(const List<T>& values) const
         {
             List<T> copy = CloneItems();
-            for (SizeType i = 0; i < values.Count(); ++i)
+            const SizeType valuesCount = values.Count();
+            for (SizeType i = 0; i < valuesCount; ++i)
             {
                 copy.PushBack(values[i]);
             }
@@ -527,7 +528,8 @@ namespace ASL::Collections
         [[nodiscard]] ImmutableList<T> AddRange(const List<T>& values) const
         {
             List<T> copy = CloneItems();
-            for (SizeType i = 0; i < values.Count(); ++i)
+            const SizeType valuesCount = values.Count();
+            for (SizeType i = 0; i < valuesCount; ++i)
             {
                 copy.PushBack(values[i]);
             }
@@ -1140,7 +1142,8 @@ namespace ASL::Collections
         [[nodiscard]] static ImmutableHashSet<T> Create(const List<T>& source)
         {
             HashSet<T> set;
-            for (SizeType i = 0; i < source.Count(); ++i)
+            const SizeType sourceCount = source.Count();
+            for (SizeType i = 0; i < sourceCount; ++i)
             {
                 set.Insert(source[i]);
             }

@@ -121,7 +121,8 @@ namespace ASL::Data
         [[nodiscard]] inline String NormalizeParameterName(const String& name)
         {
             SizeType start = 0;
-            while (start < name.Length())
+            const SizeType nameLength = name.Length();
+            while (start < nameLength)
             {
                 const char ch = name[start];
                 if (ch == '@' || ch == '$' || ch == '?' || ch == ':')
@@ -207,7 +208,8 @@ namespace ASL::Data
 
             String result;
             result.Append(open);
-            for (SizeType i = 0; i < identifier.Length(); ++i)
+            const SizeType identifierLength = identifier.Length();
+            for (SizeType i = 0; i < identifierLength; ++i)
             {
                 const char ch = identifier[i];
                 if (ch == close)
@@ -317,7 +319,8 @@ namespace ASL::Data
         [[nodiscard]] inline SizeType CountPlaceholders(const String& text) noexcept
         {
             SizeType count = 0;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 if (text[i] == '?')
                 {
@@ -509,7 +512,8 @@ namespace ASL::Data
             }
             else
             {
-                for (SizeType i = 0; i < selectColumns.Count(); ++i)
+                const SizeType selectColumnsCount = selectColumns.Count();
+                for (SizeType i = 0; i < selectColumnsCount; ++i)
                 {
                     if (i > 0)
                     {
@@ -531,7 +535,8 @@ namespace ASL::Data
             if (groupColumns.Count() > 0)
             {
                 sql += " GROUP BY ";
-                for (SizeType i = 0; i < groupColumns.Count(); ++i)
+                const SizeType groupColumnsCount = groupColumns.Count();
+                for (SizeType i = 0; i < groupColumnsCount; ++i)
                 {
                     if (i > 0)
                     {
@@ -545,7 +550,8 @@ namespace ASL::Data
             if (orderTerms.Count() > 0)
             {
                 sql += " ORDER BY ";
-                for (SizeType i = 0; i < orderTerms.Count(); ++i)
+                const SizeType orderTermsCount = orderTerms.Count();
+                for (SizeType i = 0; i < orderTermsCount; ++i)
                 {
                     if (i > 0)
                     {
@@ -670,7 +676,8 @@ namespace ASL::Data
             String sql("INSERT INTO ");
             sql += SqlDialectInfo::QuoteIdentifier(dialect, targetTable);
             sql += " (";
-            for (SizeType i = 0; i < columns.Count(); ++i)
+            const SizeType columnsCount = columns.Count();
+            for (SizeType i = 0; i < columnsCount; ++i)
             {
                 if (i > 0)
                 {
@@ -679,7 +686,8 @@ namespace ASL::Data
                 sql += SqlDialectInfo::QuoteIdentifier(dialect, columns[i]);
             }
             sql += ") VALUES (";
-            for (SizeType i = 0; i < parameters.Count(); ++i)
+            const SizeType parametersCount = parameters.Count();
+            for (SizeType i = 0; i < parametersCount; ++i)
             {
                 if (i > 0)
                 {
@@ -782,7 +790,8 @@ namespace ASL::Data
             String sql("UPDATE ");
             sql += SqlDialectInfo::QuoteIdentifier(dialect, targetTable);
             sql += " SET ";
-            for (SizeType i = 0; i < assignments.Count(); ++i)
+            const SizeType assignmentsCount = assignments.Count();
+            for (SizeType i = 0; i < assignmentsCount; ++i)
             {
                 if (i > 0)
                 {
@@ -796,7 +805,8 @@ namespace ASL::Data
             if (whereParts.Count() > 0)
             {
                 sql += " WHERE ";
-                for (SizeType i = 0; i < whereParts.Count(); ++i)
+                const SizeType wherePartsCount = whereParts.Count();
+                for (SizeType i = 0; i < wherePartsCount; ++i)
                 {
                     if (i > 0)
                     {
@@ -888,7 +898,8 @@ namespace ASL::Data
             if (whereParts.Count() > 0)
             {
                 sql += " WHERE ";
-                for (SizeType i = 0; i < whereParts.Count(); ++i)
+                const SizeType wherePartsCount = whereParts.Count();
+                for (SizeType i = 0; i < wherePartsCount; ++i)
                 {
                     if (i > 0)
                     {
@@ -1025,7 +1036,8 @@ namespace ASL::Data
             {
                 return false;
             }
-            for (SizeType i = 0; i < identifier.Length(); ++i)
+            const SizeType identifierLength = identifier.Length();
+            for (SizeType i = 0; i < identifierLength; ++i)
             {
                 const char ch = identifier[i];
                 const bool allowed = (ch >= 'A' && ch <= 'Z')

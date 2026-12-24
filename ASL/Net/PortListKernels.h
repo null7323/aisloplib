@@ -21,7 +21,8 @@ namespace ASL::Net
         {
             if (text.IsEmpty()) { return 0; }
             SizeType written = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 const SizeType start = i;
                 UInt32 low = 0;
@@ -78,6 +79,7 @@ namespace ASL::Net
         static SizeType Format(const UInt16* ports, SizeType count, String& output)
         {
             output.Clear();
+            output.Reserve(count);
             char digits[5];
             for (SizeType i = 0; i < count; ++i)
             {

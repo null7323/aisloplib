@@ -73,7 +73,8 @@ namespace ASL::Serialization
         static bool FromUtf8(StringView text, UInt32* output, SizeType capacity)
         {
             SizeType count = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 if (count >= capacity) { return false; }
                 UInt32 code = 0;

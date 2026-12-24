@@ -53,7 +53,8 @@ namespace ASL::Algorithms
         [[nodiscard]] const Node* Find(StringView word) const noexcept
         {
             const Node* current = root_.get();
-            for (SizeType i = 0; i < word.Length(); ++i)
+            const SizeType wordLength = word.Length();
+            for (SizeType i = 0; i < wordLength; ++i)
             {
                 const SizeType index = static_cast<SizeType>(word[i] - 'a');
                 if (index >= 26) { return nullptr; }
@@ -70,7 +71,8 @@ namespace ASL::Algorithms
             // 幂等：已存在的整词不再累加 PrefixCount（否则重复插入会让计数虚高）
             if (Contains(word)) { return; }
             Node* current = root_.get();
-            for (SizeType i = 0; i < word.Length(); ++i)
+            const SizeType wordLength = word.Length();
+            for (SizeType i = 0; i < wordLength; ++i)
             {
                 const SizeType index = static_cast<SizeType>(word[i] - 'a');
                 if (index >= 26) { return; }

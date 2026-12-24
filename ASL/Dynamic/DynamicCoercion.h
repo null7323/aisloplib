@@ -45,7 +45,8 @@ namespace ASL::Dynamic
             const DynamicValue* current = &root;
             SizeType position = 0;
             bool expectKey = true;
-            while (position < path.Length())
+            const SizeType pathLength = path.Length();
+            while (position < pathLength)
             {
                 const char ch = path[position];
                 if (ch == '.')

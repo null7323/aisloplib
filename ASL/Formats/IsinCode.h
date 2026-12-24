@@ -111,7 +111,8 @@ namespace ASL::Formats
         static SizeType Expand(StringView code, UInt8* digits, SizeType capacity) noexcept
         {
             SizeType count = 0;
-            for (SizeType index = 0; index < code.Length(); ++index)
+            const SizeType codeLength = code.Length();
+            for (SizeType index = 0; index < codeLength; ++index)
             {
                 const char ch = code.Data()[index];
                 if (ch >= '0' && ch <= '9')

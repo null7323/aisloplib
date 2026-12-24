@@ -21,8 +21,10 @@ namespace ASL::Data
         [[nodiscard]] static bool Apply(StringView row, StringView mask, char keepChar, String& output)
         {
             output.Clear();
+            output.Reserve(mask.Length());
             if (row.Length() != mask.Length()) { return false; }
-            for (SizeType i = 0; i < row.Length(); ++i)
+            const SizeType rowLength = row.Length();
+            for (SizeType i = 0; i < rowLength; ++i)
             {
                 output.PushBack(mask[i] == keepChar ? row[i] : ' ');
             }

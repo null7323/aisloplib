@@ -402,7 +402,8 @@ namespace ASL::Net
             {
                 frame.push_back(mask[i]);
             }
-            for (SizeType i = 0; i < payload.size(); ++i)
+            const SizeType payloadSize = payload.size();
+            for (SizeType i = 0; i < payloadSize; ++i)
             {
                 frame.push_back(static_cast<UInt8>(payload[i] ^ mask[i % 4]));
             }

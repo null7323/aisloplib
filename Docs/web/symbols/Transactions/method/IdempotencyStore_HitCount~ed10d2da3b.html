@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdempotencyStore::HitCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Transactions.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Transactions.html">Transactions</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IdempotencyStore::HitCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Transactions/TransactionProtocols.h</code> · 第 825 行 · 命名空间 <code>ASL::Transactions</code></p>
+<h2>签名</h2>
+<pre><code>UInt64 HitCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>累计命中次数，用于观察重复请求的比例。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IdempotencyStore</code> 实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：命中总次数；只由 Clear 归零。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Transactions/TransactionProtocols.h&quot;
+
+using ExampleType = ASL::Transactions::IdempotencyStore;
+ExampleType instance{};
+instance.HitCount();</code></pre>
+<h2>预期结果</h2>
+<p>命中总次数；只由 Clear 归零。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Transactions/method/IdempotencyStore_Remember~42388ac522.html">IdempotencyStore::Remember</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_TryGet~15caf19aeb.html">IdempotencyStore::TryGet</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_ExecuteOnce~d8067b4eab.html">IdempotencyStore::ExecuteOnce</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Remove~75b5e45edd.html">IdempotencyStore::Remove</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Count~cb7e5aef7f.html">IdempotencyStore::Count</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_HitCount~ed10d2da3b.html">IdempotencyStore::HitCount</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_PurgeExpired~b27643186f.html">IdempotencyStore::PurgeExpired</a> <span class="badge">方法</span></li><li><a href="../../Transactions/method/IdempotencyStore_Clear~47423feaa0.html">IdempotencyStore::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

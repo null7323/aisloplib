@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GaussianProcess::GaussianRelativeJitter（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>GaussianProcess::GaussianRelativeJitter</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/Kriging.h</code> · 第 1215 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr Float64 GaussianRelativeJitter = 1e-6</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>高斯核（解析上几乎秩亏）建议的抖动量（相对于 signalVariance）：1e-6。</p><h3>要点</h3><p>字段类型：<code>Float64 GaussianRelativeJitter = 1e-6</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/Kriging.h&quot;
+
+using ExampleType = ASL::Mathematics::GaussianProcess;
+ExampleType value{};
+auto field = value.GaussianRelativeJitter;  // 字段类型：Float64 GaussianRelativeJitter = 1e-6</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/field/GaussianProcess_RecommendedRelativeJitter~098a4b33c8.html">GaussianProcess::RecommendedRelativeJitter</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/field/GaussianProcess_GaussianRelativeJitter~70adabda45.html">GaussianProcess::GaussianRelativeJitter</a> <span class="badge">字段</span></li><li><a href="../../Mathematics/type/GaussianProcess_GpPrediction~e7e24570b7.html">GaussianProcess::GpPrediction</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/type/GaussianProcess_HyperparameterPoint~336af892cc.html">GaussianProcess::HyperparameterPoint</a> <span class="badge">类型</span></li><li><a href="../../Mathematics/method/GaussianProcess_GaussianProcess~1eb65793c3.html">GaussianProcess::GaussianProcess</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_SetTrainingData~6a017bf01c.html">GaussianProcess::SetTrainingData</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_SetKernel~34fa358efc.html">GaussianProcess::SetKernel</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_Build~c0fe7f92d5.html">GaussianProcess::Build</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_Predict~6363fc04ae.html">GaussianProcess::Predict</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_LogMarginalLikelihoodCurve~282ded2309.html">GaussianProcess::LogMarginalLikelihoodCurve</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_TrainingCount~40b10b6ccf.html">GaussianProcess::TrainingCount</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_IsBuilt~9b3b2feed0.html">GaussianProcess::IsBuilt</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/GaussianProcess_LastError~2732048a46.html">GaussianProcess::LastError</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

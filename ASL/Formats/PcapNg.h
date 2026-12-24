@@ -375,7 +375,8 @@ namespace ASL::Formats
                                  const String& value)
         {
             Collections::List<Byte> bytes;
-            for (SizeType index = 0; index < value.Length(); ++index)
+            const SizeType valueLength = value.Length();
+            for (SizeType index = 0; index < valueLength; ++index)
             {
                 bytes.PushBack(static_cast<Byte>(value.Data()[index]));
             }

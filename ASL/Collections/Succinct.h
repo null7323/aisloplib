@@ -718,7 +718,8 @@ namespace ASL::Collections
         [[nodiscard]] SizeType SpaceBytes() const noexcept
         {
             SizeType total = 0;
-            for (SizeType i = 0; i < nodes.Count(); ++i)
+            const SizeType nodesCount = nodes.Count();
+            for (SizeType i = 0; i < nodesCount; ++i)
             {
                 total += nodes[i].bits.SpaceBytes();
             }

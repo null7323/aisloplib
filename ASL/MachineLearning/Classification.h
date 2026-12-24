@@ -75,7 +75,8 @@ namespace ASL::MachineLearning
             SizeType k = neighbors < 1 ? 1 : neighbors;
             if (k > rows_.Count()) { k = rows_.Count(); }
             std::vector<SizeType> order(rows_.Count());
-            for (SizeType i = 0; i < rows_.Count(); ++i) { order[i] = i; }
+            const SizeType rows_Count = rows_.Count();
+            for (SizeType i = 0; i < rows_Count; ++i) { order[i] = i; }
             // 按距离排序，距离相同保持原顺序（插入排序，k 通常很小）
             for (SizeType i = 1; i < order.size(); ++i)
             {
@@ -208,7 +209,8 @@ namespace ASL::MachineLearning
             Float64 bestScore = 0.0;
             Float64 bestLabel = 0.0;
             static constexpr Float64 logTwoPi = 1.8378770664093453;
-            for (SizeType c = 0; c < classes_.Count(); ++c)
+            const SizeType classes_Count = classes_.Count();
+            for (SizeType c = 0; c < classes_Count; ++c)
             {
                 Float64 score = logPrior_[c];
                 for (SizeType j = 0; j < columns_; ++j)

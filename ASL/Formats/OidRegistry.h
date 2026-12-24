@@ -21,7 +21,8 @@ namespace ASL::Formats
             if (text.Data()[0] < '0' || text.Data()[0] > '2') { return false; }
             SizeType index = 0;
             SizeType components = 0;
-            while (index < text.Length())
+            const SizeType textLength = text.Length();
+            while (index < textLength)
             {
                 const SizeType begin = index;
                 while (index < text.Length() && text.Data()[index] >= '0' && text.Data()[index] <= '9')
@@ -80,7 +81,8 @@ namespace ASL::Formats
         {
             if (!IsValid(text)) { return 0; }
             SizeType count = 1;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text.Data()[index] == '.') { ++count; }
             }

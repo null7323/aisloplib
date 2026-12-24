@@ -63,7 +63,8 @@ namespace ASL::Formats
         [[nodiscard]] static bool IsTargetName(StringView target) noexcept
         {
             if (target.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < target.Length(); ++index)
+            const SizeType targetLength = target.Length();
+            for (SizeType index = 0; index < targetLength; ++index)
             {
                 const char ch = target[index];
                 if (ch == '=' || ch == '$' || ch == '(' || ch == ')' || ch == '{' || ch == '}' || ch == '#') { return false; }
@@ -76,7 +77,8 @@ namespace ASL::Formats
         static SizeType CountWords(StringView text) noexcept
         {
             SizeType count = 0;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text[index] == ' ' || text[index] == '\t') { continue; }
                 ++count;

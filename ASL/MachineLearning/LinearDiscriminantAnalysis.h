@@ -272,7 +272,8 @@ namespace ASL::MachineLearning
             const Collections::List<Float64> projected = Transform(row);
             Float64 bestDistance = 0.0;
             SizeType bestIndex = 0;
-            for (SizeType k = 0; k < projectedCentroids_.size(); ++k)
+            const SizeType projectedCentroids_Size = projectedCentroids_.size();
+            for (SizeType k = 0; k < projectedCentroids_Size; ++k)
             {
                 const MlDataView::Row& centroid = projectedCentroids_[k];
                 Float64 distance = 0.0;

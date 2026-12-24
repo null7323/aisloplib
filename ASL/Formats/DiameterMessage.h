@@ -72,7 +72,8 @@ namespace ASL::Formats
             message.HopByHopId = ReadBE32(input, 12);
             message.EndToEndId = ReadBE32(input, 16);
             SizeType pos = 20;
-            while (pos < input.Length())
+            const SizeType inputLength = input.Length();
+            while (pos < inputLength)
             {
                 if (pos + 8 > input.Length()) { return Fail(error, "truncated AVP"); }
                 DiameterAvp avp;

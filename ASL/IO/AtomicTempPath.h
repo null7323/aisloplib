@@ -19,7 +19,9 @@ namespace ASL::IO
         static SizeType ForTarget(StringView target, String& temporary)
         {
             temporary.Clear();
-            for (SizeType i = 0; i < target.Length(); ++i) { temporary.PushBack(target[i]); }
+            temporary.Reserve(target.Length());
+            const SizeType targetLength = target.Length();
+            for (SizeType i = 0; i < targetLength; ++i) { temporary.PushBack(target[i]); }
             for (SizeType i = 0; i < 4; ++i) { temporary.PushBack('.'); }
             temporary.PushBack('t'); temporary.PushBack('m'); temporary.PushBack('p');
             return temporary.Length();
@@ -33,7 +35,9 @@ namespace ASL::IO
         {
             static const char hex[] = "0123456789abcdef";
             temporary.Clear();
-            for (SizeType i = 0; i < target.Length(); ++i) { temporary.PushBack(target[i]); }
+            temporary.Reserve(target.Length());
+            const SizeType targetLength = target.Length();
+            for (SizeType i = 0; i < targetLength; ++i) { temporary.PushBack(target[i]); }
             temporary.PushBack('.');
             char digits[16]; SizeType n = 0;
             UInt64 v = tag;

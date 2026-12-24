@@ -124,7 +124,9 @@ namespace ASL::Buffers::Text
                                             String& error)
         {
             output.Clear();
+            output.Reserve(text.Length());
             error.Clear();
+            error.Reserve(text.Length());
             const SizeType length = text.Length();
             SizeType position = 0;
             while (position < length)

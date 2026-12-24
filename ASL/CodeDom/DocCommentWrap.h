@@ -23,6 +23,7 @@ namespace ASL::CodeDom
         static SizeType Wrap(StringView text, SizeType width, String& output)
         {
             output.Clear();
+            output.Reserve(text.Length());
             if (width < 5) { width = 5; }
             const StringView prefix("/// ");
             String line;
@@ -39,7 +40,8 @@ namespace ASL::CodeDom
                     hasWord = false;
                 }
             };
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 while (position < text.Length() &&
                        (text[position] == ' ' || text[position] == '\t' ||

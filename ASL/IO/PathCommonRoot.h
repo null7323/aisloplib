@@ -23,6 +23,7 @@ namespace ASL::IO
         static SizeType CommonRoot(StringView left, StringView right, String& output)
         {
             output.Clear();
+            output.Reserve(left.Length());
             const SizeType limit = left.Length() < right.Length() ? left.Length() : right.Length();
             SizeType common = 0;
             while (common < limit &&

@@ -339,7 +339,8 @@ namespace ASL::Mathematics
             double maxField = 0.0;
 
             SizeType position = 0;
-            while (position < text.Length())
+            const SizeType textLength = text.Length();
+            while (position < textLength)
             {
                 SizeType lineEnd = position;
                 while (lineEnd < text.Length() && text[lineEnd] != '\n') { ++lineEnd; }

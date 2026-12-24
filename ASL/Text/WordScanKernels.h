@@ -26,7 +26,8 @@ namespace ASL::Text
         {
             SizeType count = 0;
             bool inWord = false;
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const bool now = IsWordChar(text[i]);
                 if (now && !inWord) { ++count; }
@@ -44,7 +45,8 @@ namespace ASL::Text
         {
             start = 0; length = 0;
             SizeType current = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 while (i < text.Length() && !IsWordChar(text[i])) { ++i; }
                 if (i >= text.Length()) { break; }
@@ -61,7 +63,8 @@ namespace ASL::Text
         [[nodiscard]] static SizeType LongestWordLength(StringView text) noexcept
         {
             SizeType best = 0, i = 0;
-            while (i < text.Length())
+            const SizeType textLength = text.Length();
+            while (i < textLength)
             {
                 while (i < text.Length() && !IsWordChar(text[i])) { ++i; }
                 const SizeType begin = i;

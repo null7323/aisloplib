@@ -272,7 +272,8 @@ namespace ASL::Gui
         /// <returns>包含返回 true。</returns>
         [[nodiscard]] bool HasClass(StringView name) const
         {
-            for (SizeType index = 0; index < Classes.Count(); ++index)
+            const SizeType ClassesCount = Classes.Count();
+            for (SizeType index = 0; index < ClassesCount; ++index)
             {
                 if (Classes[index].View() == name) { return true; }
             }
@@ -880,7 +881,8 @@ namespace ASL::Gui
         {
             Collections::List<SizeType> order;
             order.Resize(children.Count(), 0);
-            for (SizeType index = 0; index < children.Count(); ++index)
+            const SizeType childrenCount = children.Count();
+            for (SizeType index = 0; index < childrenCount; ++index)
             {
                 order[index] = index;
             }
@@ -1246,11 +1248,13 @@ namespace ASL::Gui
         {
             bool hasColumnGroup = false;
             bool hasRowGroup = false;
-            for (SizeType index = 0; index < columns.Count(); ++index)
+            const SizeType columnsCount = columns.Count();
+            for (SizeType index = 0; index < columnsCount; ++index)
             {
                 if (!columns[index].SharedGroup.IsEmpty()) { hasColumnGroup = true; }
             }
-            for (SizeType index = 0; index < rowDefs.Count(); ++index)
+            const SizeType rowDefsCount = rowDefs.Count();
+            for (SizeType index = 0; index < rowDefsCount; ++index)
             {
                 if (!rowDefs[index].SharedGroup.IsEmpty()) { hasRowGroup = true; }
             }
@@ -1258,7 +1262,8 @@ namespace ASL::Gui
 
             const UiSize probe(SharedSizeProbeWidth > 0 ? SharedSizeProbeWidth : 4096,
                                SharedSizeProbeHeight > 0 ? SharedSizeProbeHeight : 4096);
-            for (SizeType index = 0; index < children.Count(); ++index)
+            const SizeType childrenCount = children.Count();
+            for (SizeType index = 0; index < childrenCount; ++index)
             {
                 UiElement* child = children[index].Get();
                 if (child->Visibility == UiVisibility::Collapsed) { continue; }

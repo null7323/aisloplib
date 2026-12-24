@@ -232,7 +232,8 @@ namespace ASL::Reflection::Metadata
         /// </remarks>
         [[nodiscard]] bool TryRvaToOffset(UInt32 rva, UInt32& offset) const noexcept
         {
-            for (SizeType index = 0; index < sections.Count(); ++index)
+            const SizeType sectionsCount = sections.Count();
+            for (SizeType index = 0; index < sectionsCount; ++index)
             {
                 const SectionHeader& header = sections[index];
                 if (rva < header.VirtualAddress)

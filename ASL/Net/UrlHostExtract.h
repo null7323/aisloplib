@@ -19,6 +19,7 @@ namespace ASL::Net
         [[nodiscard]] static bool Extract(StringView url, String& host)
         {
             host.Clear();
+            host.Reserve(url.Length());
             SizeType schemeEnd = InvalidIndex;
             for (SizeType i = 0; i + 2 < url.Length(); ++i)
             {

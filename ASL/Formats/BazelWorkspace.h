@@ -34,7 +34,8 @@ namespace ASL::Formats
             if (text.IsEmpty()) { return false; }
             BazelWorkspaceFields result;
             SizeType cursor = 0;
-            while (cursor < text.Length())
+            const SizeType textLength = text.Length();
+            while (cursor < textLength)
             {
                 const SizeType http = text.IndexOf(StringView("http_archive("), cursor);
                 const SizeType git = text.IndexOf(StringView("git_repository("), cursor);

@@ -132,7 +132,8 @@ namespace ASL::Agent
                 return true;
             }
 
-            for (SizeType index = 0; index < AllowedRoots.Count(); ++index)
+            const SizeType AllowedRootsCount = AllowedRoots.Count();
+            for (SizeType index = 0; index < AllowedRootsCount; ++index)
             {
                 const String& rootText = AllowedRoots[index];
                 if (rootText.IsEmpty())
@@ -179,7 +180,8 @@ namespace ASL::Agent
                 return false;
             }
 
-            for (SizeType index = 0; index < DeniedCommands.Count(); ++index)
+            const SizeType DeniedCommandsCount = DeniedCommands.Count();
+            for (SizeType index = 0; index < DeniedCommandsCount; ++index)
             {
                 const String& denied = DeniedCommands[index];
                 if (denied.IsEmpty())

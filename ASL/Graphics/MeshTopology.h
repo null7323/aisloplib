@@ -99,7 +99,8 @@ namespace ASL::Graphics
                 return false;
             }
             SizeType index = 0;
-            while (index < edges.size())
+            const SizeType edgesSize = edges.size();
+            while (index < edgesSize)
             {
                 SizeType end = index + 1;
                 while (end < edges.size() && edges[end].First == edges[index].First

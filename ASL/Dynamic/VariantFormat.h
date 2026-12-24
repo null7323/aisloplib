@@ -378,7 +378,8 @@ namespace ASL::Dynamic
         [[nodiscard]] static String QuoteText(StringView text)
         {
             String output("\"");
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
                 switch (ch)

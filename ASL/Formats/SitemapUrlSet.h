@@ -54,7 +54,8 @@ namespace ASL::Formats
             if (pattern.IsEmpty()) { return 0; }
             SizeType count = 0;
             SizeType start = 0;
-            while (start < xml.Length())
+            const SizeType xmlLength = xml.Length();
+            while (start < xmlLength)
             {
                 const SizeType at = xml.IndexOf(pattern, start);
                 if (at == StringView::NPos) { break; }

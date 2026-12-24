@@ -22,9 +22,11 @@ namespace ASL::Text
                             StringView ellipsis = StringView("..."))
         {
             output.Clear();
+            output.Reserve(ellipsis.Length());
             if (text.Length() <= maxLength)
             {
-                for (SizeType i = 0; i < text.Length(); ++i) { output.PushBack(text[i]); }
+                const SizeType textLength = text.Length();
+                for (SizeType i = 0; i < textLength; ++i) { output.PushBack(text[i]); }
                 return output.Length();
             }
             if (maxLength <= ellipsis.Length())
@@ -39,7 +41,8 @@ namespace ASL::Text
             const SizeType head = keep / 2;
             const SizeType tail = keep - head;
             for (SizeType i = 0; i < head; ++i) { output.PushBack(text[i]); }
-            for (SizeType i = 0; i < ellipsis.Length(); ++i) { output.PushBack(ellipsis[i]); }
+            const SizeType ellipsisLength = ellipsis.Length();
+            for (SizeType i = 0; i < ellipsisLength; ++i) { output.PushBack(ellipsis[i]); }
             for (SizeType i = text.Length() - tail; i < text.Length(); ++i) { output.PushBack(text[i]); }
             return output.Length();
         }

@@ -52,7 +52,8 @@ namespace ASL::Formats
         /// <returns>命中返回 true。</returns>
         [[nodiscard]] bool GetParameter(StringView name, String& value) const
         {
-            for (SizeType index = 0; index < Parameters.Count(); ++index)
+            const SizeType ParametersCount = Parameters.Count();
+            for (SizeType index = 0; index < ParametersCount; ++index)
             {
                 const StringView parameter(Parameters[index]);
                 const SizeType equals = parameter.IndexOf(StringView("="));

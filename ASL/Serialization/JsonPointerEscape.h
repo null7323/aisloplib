@@ -19,7 +19,9 @@ namespace ASL::Serialization
         static SizeType Escape(StringView token, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < token.Length(); ++i)
+            output.Reserve(token.Length());
+            const SizeType tokenLength = token.Length();
+            for (SizeType i = 0; i < tokenLength; ++i)
             {
                 if (token[i] == '~') { output.PushBack('~'); output.PushBack('0'); }
                 else if (token[i] == '/') { output.PushBack('~'); output.PushBack('1'); }
@@ -34,7 +36,9 @@ namespace ASL::Serialization
         static SizeType Unescape(StringView token, String& output)
         {
             output.Clear();
-            for (SizeType i = 0; i < token.Length(); ++i)
+            output.Reserve(token.Length());
+            const SizeType tokenLength = token.Length();
+            for (SizeType i = 0; i < tokenLength; ++i)
             {
                 if (token[i] == '~')
                 {

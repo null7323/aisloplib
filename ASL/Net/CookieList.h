@@ -133,6 +133,7 @@ namespace ASL::Net
         static SizeType Format(const Pair* pairs, SizeType count, String& output)
         {
             output.Clear();
+            output.Reserve(count);
             if (pairs == nullptr) { return 0; }
             for (SizeType i = 0; i < count; ++i)
             {

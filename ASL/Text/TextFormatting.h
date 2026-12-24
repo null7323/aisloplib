@@ -99,7 +99,8 @@ namespace ASL::Text
         [[nodiscard]] static String Format(StringView format, Int64 integer, StringView text)
         {
             String output;
-            for (SizeType i = 0; i < format.Length(); ++i)
+            const SizeType formatLength = format.Length();
+            for (SizeType i = 0; i < formatLength; ++i)
             {
                 if (format[i] != '%')
                 {

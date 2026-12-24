@@ -70,7 +70,8 @@ namespace ASL::Scripting
             }
             std::vector<SizeType> jumpTable(program.Length(), static_cast<SizeType>(-1));
             std::vector<SizeType> stack;
-            for (SizeType i = 0; i < program.Length(); ++i)
+            const SizeType programLength = program.Length();
+            for (SizeType i = 0; i < programLength; ++i)
             {
                 if (program[i] == '[')
                 {

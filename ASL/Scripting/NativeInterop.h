@@ -744,7 +744,8 @@ namespace ASL::Scripting
             if (path.IsEmpty()) { return false; }
             SizeType lastDot = 0;
             bool found = false;
-            for (SizeType index = 0; index < path.Length(); ++index)
+            const SizeType pathLength = path.Length();
+            for (SizeType index = 0; index < pathLength; ++index)
             {
                 if (path.Data()[index] == '.')
                 {
@@ -815,7 +816,8 @@ namespace ASL::Scripting
         {
             if (segment.IsEmpty()) { return false; }
             Int64 value = 0;
-            for (SizeType i = 0; i < segment.Length(); ++i)
+            const SizeType segmentLength = segment.Length();
+            for (SizeType i = 0; i < segmentLength; ++i)
             {
                 const char c = segment.Data()[i];
                 if (c < '0' || c > '9') { return false; }

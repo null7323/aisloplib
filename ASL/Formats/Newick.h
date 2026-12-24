@@ -108,7 +108,8 @@ namespace ASL::Formats
                 ++i;
                 String name;
                 bool closed = false;
-                while (i < text.Length())
+                const SizeType textLength = text.Length();
+                while (i < textLength)
                 {
                     const char ch = text[i++];
                     if (ch == '\'')

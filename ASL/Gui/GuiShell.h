@@ -476,7 +476,8 @@ namespace ASL::Gui
                 return -1;
             }
             Int32 cursorX = finalRect.X;
-            for (SizeType index = 0; index < Items.size(); ++index)
+            const SizeType ItemsSize = Items.size();
+            for (SizeType index = 0; index < ItemsSize; ++index)
             {
                 const Int32 textWidth =
                     GuiFontMetrics::MeasureWidth(Items[index].View(), FontScale);

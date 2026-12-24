@@ -48,7 +48,8 @@ namespace ASL::Text
             std::vector<String> fields;
             String current;
             bool inQuotes = false;
-            for (SizeType i = 0; i < line.Length(); ++i)
+            const SizeType lineLength = line.Length();
+            for (SizeType i = 0; i < lineLength; ++i)
             {
                 const char c = line[i];
                 if (inQuotes)
@@ -97,6 +98,7 @@ namespace ASL::Text
                                                                  SizeType count)
         {
             std::vector<String> fields;
+            fields.reserve(count);
             SizeType position = 0;
             for (SizeType i = 0; i < count; ++i)
             {
@@ -309,7 +311,8 @@ namespace ASL::Text
             if (root == nullptr) { return false; }
             std::shared_ptr<JsonNode> current = root;
             SizeType cursor = 0;
-            while (cursor < pointer.Length())
+            const SizeType pointerLength = pointer.Length();
+            while (cursor < pointerLength)
             {
                 if (pointer[cursor] != '/') { return false; }
                 ++cursor;
@@ -366,7 +369,8 @@ namespace ASL::Text
             // 分词
             std::vector<String> tokens;
             String current;
-            for (SizeType i = 0; i < expression.Length(); ++i)
+            const SizeType expressionLength = expression.Length();
+            for (SizeType i = 0; i < expressionLength; ++i)
             {
                 const char c = expression[i];
                 if (c == '(' || c == ')')

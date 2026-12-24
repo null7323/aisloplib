@@ -20,6 +20,7 @@ namespace ASL::Net
         [[nodiscard]] static bool Split(StringView hostPort, String& host, UInt16& port)
         {
             host.Clear();
+            host.Reserve(hostPort.Length());
             port = 0;
             SizeType colon = InvalidIndex;
             SizeType start = 0;
@@ -38,7 +39,8 @@ namespace ASL::Net
             }
             else
             {
-                for (SizeType i = 0; i < hostPort.Length(); ++i)
+                const SizeType hostPortLength = hostPort.Length();
+                for (SizeType i = 0; i < hostPortLength; ++i)
                 {
                     if (hostPort[i] == ':') { colon = i; break; }
                 }

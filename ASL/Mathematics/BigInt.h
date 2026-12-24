@@ -270,7 +270,8 @@ namespace ASL::Mathematics
             // String 不保证以 '\0' 结尾，这里先拷到连续缓冲
             Collections::List<char> buffer;
             buffer.Resize(text.Length() + 1);
-            for (SizeType i = 0; i < text.Length(); ++i)
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
             {
                 buffer[i] = text[i];
             }
@@ -384,7 +385,8 @@ namespace ASL::Mathematics
                 return false;
             }
             int bitsSet = 0;
-            for (SizeType i = 0; i < magnitude.Count(); ++i)
+            const SizeType magnitudeCount = magnitude.Count();
+            for (SizeType i = 0; i < magnitudeCount; ++i)
             {
                 bitsSet += BitOperations::PopCount(magnitude[i]);
                 if (bitsSet > 1)

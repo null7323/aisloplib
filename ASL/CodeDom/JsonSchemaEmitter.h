@@ -244,7 +244,8 @@ namespace ASL::CodeDom
         [[nodiscard]] static String Quote(const String& value)
         {
             String output("\"");
-            for (SizeType i = 0; i < value.Length(); ++i)
+            const SizeType valueLength = value.Length();
+            for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char ch = value[i];
                 switch (ch)

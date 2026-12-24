@@ -38,7 +38,8 @@ namespace ASL::Formats
         /// <returns>子节点指针；不存在返回 nullptr。</returns>
         [[nodiscard]] const GedcomRecord* FindChild(StringView tag) const
         {
-            for (SizeType index = 0; index < Children.Count(); ++index)
+            const SizeType ChildrenCount = Children.Count();
+            for (SizeType index = 0; index < ChildrenCount; ++index)
             {
                 if (StringView(Children[index].Tag) == tag) { return &Children[index]; }
             }
@@ -60,7 +61,8 @@ namespace ASL::Formats
         [[nodiscard]] Int32 CountChildren(StringView tag) const
         {
             Int32 count = 0;
-            for (SizeType index = 0; index < Children.Count(); ++index)
+            const SizeType ChildrenCount = Children.Count();
+            for (SizeType index = 0; index < ChildrenCount; ++index)
             {
                 if (StringView(Children[index].Tag) == tag) { ++count; }
             }
@@ -89,7 +91,8 @@ namespace ASL::Formats
                 wrapped.PushBack('@');
                 wanted = StringView(wrapped);
             }
-            for (SizeType index = 0; index < Records.Count(); ++index)
+            const SizeType RecordsCount = Records.Count();
+            for (SizeType index = 0; index < RecordsCount; ++index)
             {
                 if (StringView(Records[index].Xref) == wanted) { return &Records[index]; }
             }
@@ -101,7 +104,8 @@ namespace ASL::Formats
         /// <returns>记录指针；未找到返回 nullptr。</returns>
         [[nodiscard]] const GedcomRecord* FindRecordByTag(StringView tag) const
         {
-            for (SizeType index = 0; index < Records.Count(); ++index)
+            const SizeType RecordsCount = Records.Count();
+            for (SizeType index = 0; index < RecordsCount; ++index)
             {
                 if (StringView(Records[index].Tag) == tag) { return &Records[index]; }
             }
@@ -265,7 +269,8 @@ namespace ASL::Formats
         static String Escape(StringView text)
         {
             String result;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 if (text.Data()[index] == '@') { result.PushBack('@'); }
                 result.PushBack(text.Data()[index]);
@@ -279,7 +284,8 @@ namespace ASL::Formats
         static String Unescape(StringView text)
         {
             String result;
-            for (SizeType index = 0; index < text.Length(); ++index)
+            const SizeType textLength = text.Length();
+            for (SizeType index = 0; index < textLength; ++index)
             {
                 result.PushBack(text.Data()[index]);
                 if (text.Data()[index] == '@' && index + 1 < text.Length() &&
@@ -306,7 +312,8 @@ namespace ASL::Formats
         static bool IsValidTag(StringView tag) noexcept
         {
             if (tag.IsEmpty()) { return false; }
-            for (SizeType index = 0; index < tag.Length(); ++index)
+            const SizeType tagLength = tag.Length();
+            for (SizeType index = 0; index < tagLength; ++index)
             {
                 const char c = tag.Data()[index];
                 const bool ok = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
